@@ -4,7 +4,7 @@ December 1, 2026, 3:24 PM MT. Repo: https://github.com/BrandonChurch93/Swamp-Tem
 
 Read by Brandon on December 1, 2026. His words: "Your plans sound awesome! Everything looks good to me." The choices listed at the end stay open; the draft's own answer stands until he says otherwise. The master plan is not written yet.
 
-Changed December 1, 2026, 3:55 PM MT, on Brandon's words after Look Round 1: "it would be nice if the bridge was like broken, and we had to walk through the water. I think that would be like really cinematic". Areas 2 and 3 are rewritten and area 2a, the crossing, is added. The manager placed the stone disc in the shallows and dropped the snapping board, since the broken boardwalk now does that job; both are open to change.
+Changed December 1, 2026, 3:51 PM MT, on Brandon's words after Look Round 1: "it would be nice if the bridge was like broken, and we had to walk through the water. I think that would be like really cinematic". Areas 2 and 3 are rewritten and area 2a, the crossing, is added. The manager placed the stone disc in the shallows and dropped the snapping board, since the broken boardwalk now does that job; both are open to change.
 
 Draft 2 folds in your notes: an escape ending, an alligator, life under the water, one creature to fight, one trap run, and an answer for busy hands. Nothing here is decided until you say so. Minutes and distances are my estimates for planning, not measurements.
 
