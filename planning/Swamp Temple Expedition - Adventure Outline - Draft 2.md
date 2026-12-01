@@ -4,6 +4,8 @@ December 1, 2026, 3:24 PM MT. Repo: https://github.com/BrandonChurch93/Swamp-Tem
 
 Read by Brandon on December 1, 2026. His words: "Your plans sound awesome! Everything looks good to me." The choices listed at the end stay open; the draft's own answer stands until he says otherwise. The master plan is not written yet.
 
+Changed December 1, 2026, 3:55 PM MT, on Brandon's words after Look Round 1: "it would be nice if the bridge was like broken, and we had to walk through the water. I think that would be like really cinematic". Areas 2 and 3 are rewritten and area 2a, the crossing, is added. The manager placed the stone disc in the shallows and dropped the snapping board, since the broken boardwalk now does that job; both are open to change.
+
 Draft 2 folds in your notes: an escape ending, an alligator, life under the water, one creature to fight, one trap run, and an answer for busy hands. Nothing here is decided until you say so. Minutes and distances are my estimates for planning, not measurements.
 
 ## In one line
@@ -42,8 +44,9 @@ Black still water, low fog, huge buttressed trunks, hanging moss, green-gold lig
 | # | Area | What you see | What you do | Minutes |
 |---|------|--------------|-------------|---------|
 | 1 | The landing | A flat boat nudges a rotten dock. Fog, frogs, fireflies starting up. A long wake crosses the water behind you. | Step off. Pull the machete out of a mooring post. Lift the lantern off its hook. | 1 |
-| 2 | The boardwalk | Broken planks over black water, winding between giant trunks. | Cut the first hanging vine curtain. A big alligator glides under the planks beneath your feet and its eyes shine back in your lantern. Find a carved stone disc half sunk in the mud. | 3 |
-| 3 | The causeway | An old stone causeway rising out of the water, lined with carved heads wrapped in roots. | A rotten board snaps and drops away as you step off the last plank. Cut through the thick vines that close the way. A snake slides off a statue into the water. | 2 |
+| 2 | The boardwalk | Broken planks over black water, winding between giant trunks. Past the vine curtain the boardwalk is gone: snapped posts, a few planks hanging and floating, then open black water. The causeway and the temple show far off through the fog. | Cut the first hanging vine curtain. Walk to the broken end. A big alligator glides past just below you, its eyes shine back in your lantern, and it slides under. | 2 |
+| 2a | The crossing | About 25 metres of waist-deep black water between the broken boardwalk and the causeway. Duckweed, drifting leaves, roots and old posts under the surface. | Climb down and wade across with the lantern held up. Things brush past under the water. The alligator's eyes shine once more, off to one side. Find the carved stone disc in the shallows by the causeway steps. | 2 |
+| 3 | The causeway | An old stone causeway rising out of the water on worn steps, lined with carved heads wrapped in roots. | Climb out of the water. Cut through the thick vines that close the way. A snake slides off a statue into the water. | 2 |
 | 4 | The gate | A temple front, mostly swallowed by a giant tree. A round stone door with an empty socket. | Hack the vines off the door. Fit the stone disc and turn it with both hands. The door rolls aside. | 2 |
 | 5 | The log run | A corridor where spiked logs swing across on thick ropes, one after another. | Time your walk between them, or cut their ropes with the machete and watch them crash down. | 1 |
 | 6 | The hall of roots | A long hall, roots hanging like curtains, murals under moss, thick webs across the far end. | Cut the hanging roots to uncover the murals. Cut into the webs and the giant spider drops. It rears before each strike: step back, then hit it. Lantern light makes it flinch. Three or four good hits and it falls. | 4 |
@@ -52,7 +55,7 @@ Black still water, low fog, huge buttressed trunks, hanging moss, green-gold lig
 | 8 | The heart | A round chamber open to the sky. A huge tree has grown up through the altar and holds a jade idol in its roots. Last sunlight pours down through it. | Cut the roots away from the idol and take it. | 2 |
 | 9 | The escape | The tree groans. Roots tear at the walls. Water bursts in from every side and starts to rise. | Run. The flooded room is chest-deep and climbing. The hall of roots is coming down, with daylight breaking through the roof. The round door is rolling shut: get through the gap. Out on the causeway the temple sinks behind you, alligators scatter from the wave, and the boat is waiting. Last look back: only the crown of the tree above the water, and the idol in your hand. | 2 |
 
-Total: about 20 minutes with the side room. Walking distance in: roughly 100 metres. The escape runs back through areas 7, 6 and 4, so it reuses the world already built and adds the flood and the collapse.
+Total: about 21 minutes with the side room. Walking distance in: roughly 100 metres. The escape runs back through areas 7, 6 and 4, so it reuses the world already built and adds the flood and the collapse.
 
 ## Everything you can do
 
@@ -68,7 +71,7 @@ Total: about 20 minutes with the side room. Walking distance in: roughly 100 met
 
 1. The boat arrives through fog and a wake crosses behind it.
 2. The first vine curtain is cut and the swamp opens up.
-3. The alligator passes under the planks.
+3. The alligator passes the broken end of the boardwalk, and then you wade across.
 4. The stone door rolls aside.
 5. A rope is cut and a log crashes down.
 6. The spider drops out of the webs.
