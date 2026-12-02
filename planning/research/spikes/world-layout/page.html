@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Swamp Temple Expedition - World Layout check</title>
+<style>html,body{margin:0;height:100%;background:#333;overflow:hidden;font:13px system-ui,sans-serif;color:#eee}canvas{display:block}#bar{position:fixed;left:8px;top:8px;background:rgba(0,0,0,.6);padding:6px 8px;border-radius:4px}#bar.hide{display:none}select{font:inherit}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<div id="bar">View <select id="pick"></select> <label><input type="checkbox" id="roof" checked> roofs</label> <span id="info"></span></div>
+<script type="module">
+// Throwaway check page: loads the World Layout data and draws every solid as a flat grey box or cylinder.
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+const q = new URLSearchParams(location.search);
+const doc = await (await fetch('/layout.json')).json();
+const GREY = { floor: 0x8a8a8a, wall: 0xa8a8a8, ceiling: 0x6e6e6e, step: 0x989898, pillar: 0xb6b6b6, platform: 0x9e9e9e, plinth: 0xb2b2b2, statue: 0xc8c8c8, prop: 0xdadada, tree: 0x5c5c5c, root: 0x666666, rock: 0x7c7c7c, water: 0x4c5864, void: 0xf2f0e2 };
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(1); renderer.setSize(innerWidth, innerHeight); document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x3a3a3a);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x555555, 1.6));
+const sun = new THREE.DirectionalLight(0xffffff, 1.4); sun.position.set(...doc.sun.on_arrival.direction_to_sun.map((v, i) => v * 100 + (i === 1 ? 40 : 0))); scene.add(sun);
+const roofs = [], waters = [], movers = {}, byName = {};
+for (const area of doc.areas) for (const s of area.solids) {
+  const [sx, sy, sz] = s.size; let geo;
+  if (s.shape === 'cylinder') {
+    if (s.axis === 'z') { geo = new THREE.CylinderGeometry(sx / 2, sx / 2, sz, 32); geo.rotateX(Math.PI / 2); }
+    else { const taper = (s.kind === 'tree' && sy > 8) ? 0.45 : 1; geo = new THREE.CylinderGeometry(sx / 2 * taper, sx / 2, sy, 32); }
+  } else geo = new THREE.BoxGeometry(sx, sy, sz);
+  const mat = s.kind === 'water' ? new THREE.MeshLambertMaterial({ color: GREY.water, transparent: true, opacity: 0.6, depthWrite: false })
+    : s.kind === 'void' ? new THREE.MeshBasicMaterial({ color: GREY.void }) : new THREE.MeshLambertMaterial({ color: GREY[s.kind] ?? 0x999999 });
+  if (s.kind === 'void' && !/hole|gap|opening/i.test(s.name)) continue;   // pockets and other empty spaces are not drawn; holes to the sky are drawn as pale patches
+  const m = new THREE.Mesh(geo, mat); m.position.set(...s.centre); m.rotation.y = THREE.MathUtils.degToRad(s.turn_y_deg || 0); m.name = s.name;
+  if (s.kind === 'void') m.scale.set(1.0, 1.3, 1.0);   // a pale patch stands for a hole in a roof or wall
+  if (s.kind === 'ceiling') roofs.push(m); if (s.kind === 'water') waters.push(m);
+  if (s.moves) movers[s.name] = { m, rest: m.position.clone(), travel: s.travel || null };
+  byName[s.name] = m; scene.add(m);
+}
+const highWater = new THREE.Mesh(new THREE.BoxGeometry(400, 0.02, 400), new THREE.MeshLambertMaterial({ color: GREY.water, transparent: true, opacity: 0.75, depthWrite: false })); highWater.visible = false; scene.add(highWater);
+const cams = {}; for (const area of doc.areas) for (const c of area.cameras) cams[c.scene.split(' ')[0]] = c;
+const camera = new THREE.PerspectiveCamera(50, innerWidth / innerHeight, 0.05, 600);
+const controls = new OrbitControls(camera, renderer.domElement);
+const head = new THREE.DirectionalLight(0xffffff, 1.0); head.position.set(0.4, 0.6, 0); camera.add(head); camera.add(head.target); head.target.position.set(0, 0, -1); scene.add(camera);   // a lamp at the camera so faces toward it are not black
+function draw() { renderer.render(scene, camera); }
+window.setCamera = (key) => {
+  for (const k in movers) movers[k].m.position.copy(movers[k].rest);
+  for (const k in byName) byName[k].visible = true;
+  highWater.visible = false; for (const w of waters) w.visible = true;
+  if (key === 'over' || !cams[key]) {
+    camera.fov = 50; camera.position.set(38, 46, 46); controls.target.set(0, 0, 8); controls.enabled = true; for (const r of roofs) r.visible = document.getElementById('roof').checked;
+    document.getElementById('info').textContent = 'Overview. Drag to turn, wheel to zoom.';
+  } else {
+    const c = cams[key]; camera.fov = c.vfov_deg; camera.position.set(...c.p); controls.target.set(...c.look_at); controls.enabled = false; for (const r of roofs) r.visible = true;
+    for (const name of (c.moved || [])) if (movers[name]) { if (movers[name].travel) movers[name].m.position.add(new THREE.Vector3(...movers[name].travel)); else movers[name].m.visible = false; }
+    for (const name in (c.offsets || {})) if (movers[name]) movers[name].m.position.add(new THREE.Vector3(...c.offsets[name]));
+    for (const name of (c.hidden || [])) if (byName[name]) byName[name].visible = false;
+    if (c.water_level_y_in_picture !== undefined) { highWater.position.y = c.water_level_y_in_picture; highWater.visible = true; for (const w of waters) w.visible = false; }
+    document.getElementById('info').textContent = c.fit;
+  }
+  camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); controls.update(); camera.lookAt(controls.target); draw();
+};
+const pick = document.getElementById('pick'); pick.add(new Option('Overview', 'over')); for (const k of Object.keys(cams).sort()) pick.add(new Option(cams[k].scene, k));
+pick.onchange = () => window.setCamera(pick.value); document.getElementById('roof').onchange = () => window.setCamera(pick.value);
+controls.addEventListener('change', draw); addEventListener('resize', () => { renderer.setSize(innerWidth, innerHeight); window.setCamera(pick.value); });
+if (q.get('bar') === '0') document.getElementById('bar').className = 'hide';
+if (q.get('roof') === '0') document.getElementById('roof').checked = false;
+pick.value = q.get('cam') || 'over'; window.setCamera(pick.value);
+window.ready = true;
+</script></body></html>

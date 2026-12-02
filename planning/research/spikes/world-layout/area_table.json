@@ -1,0 +1,267 @@
+[
+ {
+  "id": "1",
+  "name": "The landing",
+  "size": "dock platform 4.0 x 2.5; boat rest 4.5 beyond it",
+  "walk_m": 12.1,
+  "walk_s": 9,
+  "stops": [
+   [
+    6,
+    "Step off onto the platform. Pull the machete out of the mooring post (3 s). Lift the lantern off its hook (3 s)."
+   ]
+  ],
+  "stop_s": 6,
+  "area_s": 15,
+  "optional": false,
+  "wet_m": 0,
+  "running_m": 12.1,
+  "running_s": 15
+ },
+ {
+  "id": "2",
+  "name": "The boardwalk",
+  "size": "boardwalk 21 long in all (6.4 of it counted in the landing), 1.2 wide, one bend, to the break",
+  "walk_m": 13.9,
+  "walk_s": 11,
+  "stops": [
+   [
+    5,
+    "Cut the hanging vine curtain (5 s)."
+   ],
+   [
+    8,
+    "The broken end. The alligator glides past below, its eyes shine in the lantern, it slides under (8 s)."
+   ]
+  ],
+  "stop_s": 13,
+  "area_s": 24,
+  "optional": false,
+  "wet_m": 0,
+  "running_m": 26.0,
+  "running_s": 39
+ },
+ {
+  "id": "2a",
+  "name": "The crossing",
+  "size": "18.3 of open water, waist-deep",
+  "walk_m": 17.6,
+  "walk_s": 14,
+  "stops": [
+   [
+    4,
+    "Climb down off the broken end (4 s). Lantern held up."
+   ],
+   [
+    3,
+    "The alligator eyes shine once more, off to the right (3 s)."
+   ],
+   [
+    5,
+    "Find the carved stone disc in the shallows and lift it (5 s)."
+   ]
+  ],
+  "stop_s": 12,
+  "area_s": 26,
+  "optional": false,
+  "wet_m": 17.6,
+  "running_m": 43.7,
+  "running_s": 65
+ },
+ {
+  "id": "3",
+  "name": "The causeway",
+  "size": "flight 1.75 (six risers), then 16 long; paved way 2.2 wide",
+  "walk_m": 20.8,
+  "walk_s": 16,
+  "stops": [
+   [
+    6,
+    "Cut through the thick vines (5 s). A snake slides off the near left head into the water (1 s)."
+   ]
+  ],
+  "stop_s": 6,
+  "area_s": 22,
+  "optional": false,
+  "wet_m": 2.7,
+  "running_m": 64.5,
+  "running_s": 87
+ },
+ {
+  "id": "4",
+  "name": "The gate",
+  "size": "forecourt 3.4 deep x 11 wide; door 2.6 across",
+  "walk_m": 4.0,
+  "walk_s": 3,
+  "stops": [
+   [
+    17,
+    "Hack the vines off the door (6 s). Fit the stone disc into the socket and turn it with both hands (6 s). The door rolls aside (5 s)."
+   ]
+  ],
+  "stop_s": 17,
+  "area_s": 20,
+  "optional": false,
+  "wet_m": 0,
+  "running_m": 68.5,
+  "running_s": 107
+ },
+ {
+  "id": "5",
+  "name": "The log run",
+  "size": "12 long x 2.5 wide x 3.2 high",
+  "walk_m": 13.0,
+  "walk_s": 10,
+  "stops": [
+   [
+    6,
+    "Just inside the round door: watch the logs swing and pick the moment (6 s)."
+   ]
+  ],
+  "stop_s": 6,
+  "area_s": 16,
+  "optional": false,
+  "wet_m": 0,
+  "running_m": 81.5,
+  "running_s": 123
+ },
+ {
+  "id": "6",
+  "name": "The hall of roots",
+  "size": "15 long x 5 wide x 6.5 high",
+  "walk_m": 34.5,
+  "walk_s": 27,
+  "stops": [
+   [
+    6,
+    "Cut the hanging roots on the right (6 s)."
+   ],
+   [
+    5,
+    "Hold the lantern up to the murals (5 s)."
+   ],
+   [
+    2,
+    "Cut through the thin roots (2 s)."
+   ],
+   [
+    4,
+    "Cut into the webs (4 s). The spider drops."
+   ],
+   [
+    25,
+    "Back up the hall as the spider comes, to the near end by the murals. Fight: it rears, step back, hit it; three or four hits (25 s). The spider stands at z -18.5, 2.5 m off (picture 08)."
+   ]
+  ],
+  "stop_s": 42,
+  "area_s": 69,
+  "optional": false,
+  "wet_m": 0,
+  "running_m": 115.9,
+  "running_s": 191
+ },
+ {
+  "id": "7",
+  "name": "The flooded room",
+  "size": "stair 3.3, then 7.0 long x 4.1 wide; waist-deep floor 3.7 under the roof; wading ledge on three sides (landing 1.2, right 1.4, back 1.4); deep pool to the left wall, 2.0 deep",
+  "walk_m": 15.5,
+  "walk_s": 12,
+  "stops": [
+   [
+    3,
+    "Wade in. Look round the room (3 s)."
+   ],
+   [
+    8,
+    "At the kerb. Head under: look into the pool, find the ring on the sunken head among fish and sunken statues, and pull it (8 s)."
+   ],
+   [
+    4,
+    "Pull the ring that is half in the water (4 s)."
+   ],
+   [
+    4,
+    "Pull the right ring on the back wall (4 s)."
+   ],
+   [
+    8,
+    "Pull the left ring on the back wall (4 s). The far door sinks (4 s)."
+   ]
+  ],
+  "stop_s": 27,
+  "area_s": 39,
+  "optional": false,
+  "wet_m": 13.2,
+  "running_m": 131.4,
+  "running_s": 230
+ },
+ {
+  "id": "7a",
+  "name": "Side room (optional)",
+  "size": "passage 3.2 long x 1.0 wide; cell 2.5 x 2.8 x 2.2 high",
+  "walk_m": 8.2,
+  "walk_s": 6,
+  "stops": [
+   [
+    10,
+    "Read the journal. Its last page warns against taking the idol (10 s)."
+   ]
+  ],
+  "stop_s": 10,
+  "area_s": 16,
+  "optional": true,
+  "wet_m": 6.9,
+  "running_m": 131.4,
+  "running_s": 230
+ },
+ {
+  "id": "8",
+  "name": "The heart",
+  "size": "passage 2.1; round chamber 10 across",
+  "walk_m": 7.4,
+  "walk_s": 6,
+  "stops": [
+   [
+    3,
+    "Into the chamber. Look up at the tree (3 s)."
+   ],
+   [
+    10,
+    "Cut the roots away from the idol (6 s). Take it (4 s)."
+   ]
+  ],
+  "stop_s": 13,
+  "area_s": 19,
+  "optional": false,
+  "wet_m": 2.8,
+  "running_m": 138.9,
+  "running_s": 249
+ },
+ {
+  "id": "9",
+  "name": "The escape",
+  "size": "the whole route back, then 36 by boat",
+  "walk_m": 72.6,
+  "walk_s": 56,
+  "stops": [
+   [
+    2,
+    "Through the gap of the round door as it rolls shut (2 s)."
+   ],
+   [
+    3,
+    "Into the boat (3 s)."
+   ],
+   [
+    6,
+    "Last look back: the crown of the tree above the water, the idol in the hand (6 s)."
+   ]
+  ],
+  "stop_s": 11,
+  "area_s": 67,
+  "boat_m": 36.2,
+  "wet_m": 42.6,
+  "running_m": 211.5,
+  "running_s": 316
+ }
+]

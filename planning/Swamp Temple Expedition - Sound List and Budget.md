@@ -2,6 +2,10 @@
 
 December 1, 2026, 7:37 PM MT. Draft for Brandon, written by the Desert/Swamp VR manager. Manager chat: https://www.perplexity.ai/computer/tasks/e3024a60-59ab-4d07-9194-addf68eb2230 . Repo: https://github.com/BrandonChurch93/Swamp-Temple-Expedition
 
+Changed December 1, 2026, 11:59 PM MT: U01 and U02 changed in words only. A pick-up message is floating letters and makes no sound, so these two rows are not bought. They stay in the list and in the counts so that no id or total shifts. No count, length or credit changed.
+
+Changed December 2, 2026, 12:25 AM MT: U04 changed in words only, to name both things it is used for (the flood, and a fall off the broken end of the boardwalk). No count, length or credit changed.
+
 Nothing has been generated. No ElevenLabs call of any kind has been made for this project, and none will be made until you give this project a number. The master plan is still on hold.
 
 Labels: MEASURED is something read from a real result. STATED is something a source says that nobody here has tested. UNKNOWN is not known yet. PROPOSAL is my recommendation.
@@ -343,10 +347,10 @@ Sounds that are not part of the world, kept quiet and made of real materials. 5 
 
 | ID | Sound | What you hear and where | Type | Seconds | Files | Credits | Priority |
 |---|---|---|---|---|---|---|---|
-| U01 | Pick-up message appears | A paper card, soft. At the start, and when a tool is dropped. | One-shot | 0.5 | 2 | 12 | Must |
-| U02 | Message clears |  | One-shot | 0.5 | 1 | 6 | Should |
+| U01 | Pick-up message appears | Not bought: a pick-up message makes no sound (the manager's call, December 1, 2026). The row is kept so that the ids and the counts do not shift. | One-shot | 0.5 | 2 | 12 | Must |
+| U02 | Message clears | Not bought, as U01. | One-shot | 0.5 | 1 | 6 | Should |
 | U03 | Set-back, struck | A dull blow and the world drops away. The log and the spider. | One-shot | 1.5 | 2 | 34 | Must |
-| U04 | Set-back, water | The surface closes over. The flood. | One-shot | 2 | 1 | 22 | Must |
+| U04 | Set-back, water | The surface closes over. The flood, and a fall off the broken end of the boardwalk into the water. | One-shot | 2 | 1 | 22 | Must |
 | U05 | Return | Air and sound come back. | One-shot | 1.5 | 1 | 17 | Should |
 
 ## Not on the list

@@ -1,0 +1,28 @@
+   placed: far right post top [ 4.8   0.3  63.78] -> [ 5.89  0.3  62.73]
+01 p [ 2.57  0.49 67.61] yaw 4.4 pitch -9.0 vfov 39.7 | mean 24 worst 58 leaning post at the deck PASS
+02 p [ 0.51  0.55 42.6 ] yaw 0.4 pitch -13.1 vfov 42.7 | mean 362 worst 619 flight bottom right FAIL (fourth pass: held on the deck at the broken end; ends against y, z)
+   placed: fallen head in the water [-4.4 -0.7 23.2] -> [-3.23 -0.7  22.88]
+03 p [-1.00e-02  1.17e+00  3.70e+01] yaw 0.0 pitch -4.7 vfov 28.9 | mean 57 worst 110 near right head PASS
+   placed: fallen head left [-6.  -0.8 10. ] -> [-6.   -0.03  6.55]
+   placed: fallen head right [ 6.  -0.8 10. ] -> [ 6.   -0.13  6.79]
+04 p [-0.07  0.95 24.55] yaw 0.4 pitch -0.4 vfov 45.0 | mean 31 worst 80 far left head PASS
+05 p [-0.08  1.07 12.5 ] yaw 0.0 pitch 4.1 vfov 29.2 | mean 40 worst 72 base tier right foot PASS
+06 p [-0.08  0.82 -1.15] yaw 2.8 pitch 4.5 vfov 39.0 | mean 54 worst 77 left pier at the roof PASS
+   placed: near roof hole [  0.    6.5 -22.4] -> [  0.3    6.5  -21.95]
+   placed: gap high in the right wall [  2.5   5.4 -17.5] -> [  2.5    2.72 -18.05]
+07 p [  0.08   0.27 -15.09] yaw -2.1 pitch 14.3 vfov 58.8 | mean 24 worst 47 far end floor left PASS
+09 p [ 3.000e-02  7.000e-02 -3.286e+01] yaw -0.6 pitch -4.5 vfov 49.0 | mean 30 worst 62 doorway near jamb at the water PASS
+10 p [ -0.49  -1.51 -32.27] yaw 5.9 pitch -8.8 vfov 42.2 | mean 47 worst 79 back wall left at the surface PASS
+LOOK p [-3.0e-02  5.5e-01  4.6e+01] yaw 0.0 pitch -5.8 vfov 31.1 | mean 65 worst 115 near left head PASS
+   placed: skull [ -7.5   -0.26 -36.4 ] -> [ -7.5   -0.38 -36.06]
+   placed: journal [ -6.28  -0.82 -37.48] -> [ -5.91  -0.82 -36.94]
+   placed: rusted lantern [ -6.15  -0.9  -36.4 ] -> [ -6.06  -0.9  -36.13]
+   placed: can at the right [ -5.7   -0.85 -37.8 ] -> [ -5.63  -0.85 -37.41]
+11 p [ -4.44   0.25 -36.68] yaw -92.5 pitch -25.7 vfov 44.5 | mean 0 worst 0 right jamb inner edge (upright line, across only) PASS
+   placed: left pier foot [ -1.9  -1.  -44.6] -> [ -2.81  -1.   -47.11]
+   placed: right pier edge [  2.2   0.4 -44.6] -> [  3.06   0.16 -47.11]
+12 p [ -0.3    0.23 -39.8 ] yaw 1.5 pitch -0.5 vfov 34.6 | mean 55 worst 100 wall top right of the trunk PASS
+14 p [ 3.5   4.9  34.78] yaw -6.5 pitch -4.8 vfov 24.0 | mean 65 worst 106 temple top left PASS
+08 same as 07; wall shift 0 0 score 1.0
+13 same as 07; wall shift 12 0 score 0.62
+12b [ -0.54   0.29 -46.31] err [47. 50.]

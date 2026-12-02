@@ -15,11 +15,11 @@ The pictures the manager put to Brandon for his last look on Dec 1, 2026 (scene 
 | No. | Scene | File under references/drafts/ | sha256 (first 16) | Note |
 |---|---|---|---|---|
 | 01 | The landing | scene-round-1/Swamp Temple Expedition - SR1 01 Landing - 2720x1530.png | 33ced7cddd514acf |  |
-| 02 | The broken boardwalk | scene-round-2/Swamp Temple Expedition - SR2 02 Break - 2720x1530.png | aa1aa17e559c585a |  |
+| 02 | The broken boardwalk | scene-round-2/Swamp Temple Expedition - SR2 02 Break - 2720x1530.png | aa1aa17e559c585a | The target for the broken end, the water, the light and the mood. Not a target for how large the temple stands beyond the break: the picture draws the temple front, the flight and the stone heads about 2.8 times larger than they stand from the broken end, and the causeway longer than the World Layout has it (World Layout, fourth pass, Dec 2). |
 | 03 | The crossing | scene-round-2/Swamp Temple Expedition - SR2 03 Crossing - 2720x1530.png | 387180adfe01ffda |  |
 | 04 | The causeway steps | scene-round-1/Swamp Temple Expedition - SR1 04 Causeway Steps - 2720x1530.png | 8d91d80bb7b8fed5 |  |
 | 05 | The gate | scene-round-1/Swamp Temple Expedition - SR1 05 Gate - 2720x1530.png | fb13cad9a239068d |  |
-| 06 | The log run | scene-round-1/Swamp Temple Expedition - SR1 06 Log Run - 2480x1395.png | 0c230dbfcc74b6c2 | Smaller than the others (2480x1395). |
+| 06 | The log run | scene-round-1/Swamp Temple Expedition - SR1 06 Log Run - 2480x1395.png | 0c230dbfcc74b6c2 | Smaller than the others (2480x1395). The warm light near the camera on the left is the walker's lantern. The small warm glow low on the left wall, 6 to 8 m in, is not built (the manager's call, Dec 2). |
 | 07 | The hall of roots | scene-round-1/Swamp Temple Expedition - SR1 07 Hall of Roots - 2720x1530.png | 7e7be7d136de1e3c | The orange light on the near wall is the walker's lantern. |
 | 08 | The spider | scene-round-1/Swamp Temple Expedition - SR1 08 Spider - 2720x1530.png | 65ee7607eb553d8b |  |
 | 09 | The flooded room | scene-round-3/Swamp Temple Expedition - SR3 09 Flooded Room - 2720x1530.png | 3cd57ad785e5c640 | Changed in round 3. |
@@ -28,7 +28,7 @@ The pictures the manager put to Brandon for his last look on Dec 1, 2026 (scene 
 | 12 | The heart | scene-round-3/Swamp Temple Expedition - SR3 12 Heart Fix - 2720x1530.png | 2d7c96110ca383a1 | Changed in round 3 (the fix of 8:13 PM MT). |
 | 12b | The idol, close | scene-round-3/Swamp Temple Expedition - SR3 12b Idol Close - 2720x1530.png | 7fc57bc3c807c33e | Changed in round 3. The idol's form is the one item the manager flagged for Brandon. |
 | 13 | The escape, inside | scene-round-3/Swamp Temple Expedition - SR3 13 Escape Inside - 2720x1530.png | a7f6f2ec30091380 | Changed in round 3. Stands for the look of the collapse, not for where the round door is (the door is at the gate). |
-| 14 | The escape, outside | scene-round-3/Swamp Temple Expedition - SR3 14 Escape Outside - 2720x1530.png | aff2e42cc31594bb | Changed in round 3. |
+| 14 | The escape, outside | scene-round-3/Swamp Temple Expedition - SR3 14 Escape Outside - 2720x1530.png | aff2e42cc31594bb | Changed in round 3. The warm light in the boat is the walker's lantern (the manager's call, Dec 2). |
 
 ## Things the walker holds and meets
 
