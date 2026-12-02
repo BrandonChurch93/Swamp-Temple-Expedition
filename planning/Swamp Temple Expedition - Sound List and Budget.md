@@ -8,11 +8,71 @@ Changed December 2, 2026, 12:25 AM MT: U04 changed in words only, to name both t
 
 Changed December 2, 2026, 6:48 AM MT: the sound model is now my pick, v3, the newer of the two. ElevenLabs has deprecated v2 and removes it on March 1, 2027 (STATED: https://elevenlabs.io/docs/overview/models). The model test is still made on both models and you still hear both, labelled A and B, and may overrule the pick by ear. Two lines changed: the last line under the model test, and step 1 of the order of spending. No count, length or credit changed.
 
-Nothing has been generated. No ElevenLabs call of any kind has been made for this project, and none will be made until you give this project a number. The master plan is still on hold.
+Changed December 2, 2026, 12:37 PM MT: your words of that morning are written in. The cap now comes in two steps, with your sound test first. What changed: the line under these notes; the new section just below it; one line under What you are asked to approve; one line under the model test; the order of spending; one line under Open questions for you. No cue, count, length or credit of the list changed.
+
+Nothing has been generated. No ElevenLabs call of any kind has been made for this project as of December 2, 2026, 12:37 PM MT. The first call is made only in the build, once you have started it. Your words, December 2, 2026, 10:50 AM MT: "Awesome, yeah everything you just said sounds great to me. Let's get the models to work on this as soon as you're done with the plan." I read that as lifting your hold on the final plan. The start line you paste says so, and your paste is your word for it.
 
 Labels: MEASURED is something read from a real result. STATED is something a source says that nobody here has tested. UNKNOWN is not known yet. PROPOSAL is my recommendation.
 
+## December 2, 2026: your sound test, and the cap in two steps
+
+Your words, December 2, 2026, 10:42 AM MT: "I think I'm OK with a 15,000 budget each. But I think we need to have a sound test upfront probably wants the first like a couple thousand tokens are spent. They can put together videos of the sound effects and I can listen to them before proving more budget spend so I think we need like a beginning cap of like two or 3000 and then once that sounds good and as approved then they get access to the full 15,000 to finish the project."
+
+Your message was voice-typed. I read it as: 15,000 credits for each project; a sound test first, inside a first cap of about 2,000 or 3,000 credits; the test comes to you as videos you can listen to; nothing more is spent until you have approved it; then the build may use the full 15,000.
+
+- The full cap is 15,000 credits. That is your own number.
+- The first cap is 3,000 credits, for the sound test. You named no single number: your words are "a beginning cap of like two or 3000". 3,000 is the upper of the two and my recommendation, and it is what I told you on December 2, 2026. It is not your number. The start line you paste names it, and your paste is your word for it. If you want 2,000, tell me before you paste and I change the plan first.
+- 600 of the first cap are kept for your notes on the test, so the test itself is bought inside 2,400. The 600 is my number.
+- The cap goes to 15,000 only after you have heard the sound test and approved it in your own words. Until then nothing past the test is bought. The credits kept for your notes then go to 2,000, as in the budget table below. That table is the plan for the full cap.
+
+Your words, in the same message: "For the sound on 11 labs, don't forget on model v4 were able to put brackets and explain the sounds like [this]"
+
+I read it as: on ElevenLabs' v4 model a sound can be described in square brackets.
+
+- STATED on ElevenLabs' own pages, read December 2, 2026: Eleven v4 is a speech model, and it takes tags in square brackets (https://elevenlabs.io/docs/help-center/product/core-capabilities/text-to-speech/how-do-audio-tags-work-with-eleven-v3-and-v4). Its tags can put a sound inside a spoken line, as in "[thunder rumbling] It's getting closer." (https://elevenlabs.io/blog/elevenlabs-audio-tags-list). The sound-effects generator has its own two models, v3 and v2, and no v4 (https://elevenlabs.io/docs/overview/models). Its page asks for a plain description and says nothing of brackets (https://elevenlabs.io/docs/overview/capabilities/sound-effects).
+- So your sentence is right about v4, and v4 is not the model that makes sound effects. UNKNOWN: whether v4 gives a usable sound from bracket tags alone, with no spoken line.
+- The sound test lets you hear it. The same three sounds as the model test are each made once the bracket way on v4, and you hear each beside the same sound from the sound-effects model. Each is named plainly as what it is.
+
+### The sound test
+
+The sound test is the first thing bought and the first sound you hear. It comes as short videos: plain text on a dark ground names each sound as it plays.
+
+| Part | What it is | Credits |
+|---|---|---|
+| The model test | A01 Swamp at dusk, as a 15 second loop, C14 Spider hiss and M07 Round door stops, each made once on v3 and once on v2, labelled A and B without the model name. The first paid call is C14 on v3, the shortest of them, and it checks the price | 420 |
+| The bracket test | The same three sounds, each made once on v4 from bracket tags | 81 |
+| The test list | One file of each of 60 cues, 131.7 seconds, on v3 | 1,459 |
+| Planned | | 1,960 |
+| Left for second takes of test files that fail a free check | | 440 |
+| The most the test may cost: 3,000 less 600 | | 2,400 |
+| Kept for your notes on the test | | 600 |
+| The first cap | | 3,000 |
+
+- The model test and the test list are counted at 11 credits a second. MEASURED on v2 on your account; UNKNOWN on v3 until the first call. If the first call is not charged 11 a second, buying stops, the numbers come to me, and I resize the test list so that the test still fits the first cap. The first cap is never passed.
+- The bracket test is counted at the v4 price MEASURED on your account in the Worst Job build on November 27, 2026 (26 credits for 58 characters; the ledger is under Sources): three texts of at most 60 characters, 81 credits. STATED for this use. If the first of the three is charged more than 60 credits, the other two are not made.
+- The bracket clips are heard in the sound test and nowhere else. No voice ships in the world or in the film.
+- The test list is my choice: one file of each cue in the table below, so that every group and every kind of sound is heard. No cue leaves the list because of the test. A test take that passes the free checks is kept as that cue's file and is not bought twice.
+
+| Group | Cues in the test | The ids |
+|---|---|---|
+| A. Beds | 2 of 19 | A04 A07 |
+| L. Life around you | 5 of 17 | L01 L02 L05 L10 L11 |
+| C. Creatures | 7 of 20 | C01 C05 C11 C12 C16 C17 C19 |
+| F. Feet, water and body | 10 of 19 | F02 F03 F04 F05 F06 F08 F09 F10 F15 F16 |
+| H. Machete and lantern | 12 of 25 | H02 H04 H05 H06 H07 H09 H12 H15 H17 H18 H20 H21 |
+| P. Things you pick up | 6 of 15 | P02 P03 P07 P11 P13 P14 |
+| M. The door, the rings and the log run | 8 of 19 | M01 M02 M05 M06 M09 M10 M11 M14 |
+| E. The escape | 5 of 16 | E01 E06 E08 E11 E12 |
+| B. The boat | 2 of 5 | B01 B02 |
+| U. Messages and set-backs | 3 of 5 | U03 U04 U05 |
+| The whole test list | 60 of 160 | |
+
+- The test reaches you as one review: the model test, the bracket test and one short video for each group. It asks one thing: approve the sound test, or send notes. Your notes on the test are worked at once from what is left of the first cap, and the test comes again with what changed.
+- The videos come to you as attachments in the project chat. The sound files are kept in a private repo of your account, Swamp-Temple-Expedition-Sound, which the build creates on the word of the start line. None is committed to the public repo as a file of its own or published at an address by itself. That is my rule for now. STATED in ElevenLabs' creative terms, Exhibit 4, section 2: you may not "make Output available as isolated audio files or samples, or as part of any sound, sample, effects, or music library or other collection of sounds" (https://elevenlabs.io/creative-terms). Where generated sound may live is still yours to say.
+
 ## What you are asked to approve
+
+This is what you were asked on December 1, 2026. The cap is answered: the section above.
 
 - A credit cap for this project's sound effects. PROPOSAL: 15,000 credits.
 - The model. PROPOSAL: ElevenLabs Sound Effects v3, after a six-clip side-by-side test against v2 that you judge by ear. The test is inside the cap.
@@ -84,7 +144,7 @@ The test, six clips for your ears:
 | M07 Round door stops | 2.5 s | 28 | Heavy stone with real weight |
 | Total for both models | | 420 | |
 
-- Same prompt, same length, one take on each model. The clips are labelled A and B without the model name so you judge by ear. I tell you which was which at the second review stop, or sooner if you ask.
+- Same prompt, same length, one take on each model. The clips are labelled A and B without the model name so you judge by ear. I tell you which was which once you have answered the sound test, or sooner if you ask.
 - A test clip good enough to keep saves its first-pass call.
 - Looping: ElevenLabs' own pages disagree on whether v3 supports the loop switch. The test bed settles it by measuring the seam. If v3 cannot loop, beds are made without the switch and joined end to start on this side at no cost, or made on v2 if you prefer its beds.
 - The Swamp and Desert tests use different sounds, so together they give you twelve clips across a wildlife bed, fire, heavy stone, breaking pottery and both creatures.
@@ -106,12 +166,15 @@ Full research, with every source: `planning/ElevenLabs Sound Effects - Model and
 
 ## Order of spending
 
-1. The model test, on both models. You hear it once, labelled A and B. The model is my pick, v3, and the rest of the list is bought on it without waiting for an answer. If one of the two sounds better to you, say so and the model is changed.
-2. One take of every bed.
-3. One take of every Must one-shot, key events first: the round door, the log run, the spider, the rings, the idol and the escape.
-4. One take of every Should sound, then every Could sound.
+Changed December 2, 2026: the sound test comes first, and the rest waits for your approval of it.
+
+1. The sound test, inside the first cap: the model test on both models, the bracket test, and one file of each cue of the test list on v3, my pick. Then it comes to you, and nothing more is bought until you have approved it. If one of the two models sounds better to you, say so and the model is changed before the rest is bought.
+2. One take of every bed not yet kept.
+3. One take of every Must one-shot not yet kept, key events first: the round door, the log run, the spider, the rings, the idol and the escape.
+4. One take of every Should sound, then every Could sound, not yet kept.
 5. Second takes of failed sounds, only after the whole first pass.
-6. Your notes, from the held credits.
+6. Nothing is bought: short reels of everything kept come to you, with the credits spent. Nothing waits for an answer.
+7. Your notes, from the held credits.
 
 A cap that runs short cuts from the bottom of this order, so the least important sounds go first.
 
@@ -370,6 +433,8 @@ Sounds that are not part of the world, kept quiet and made of real materials. 5 
 2. Sound Effects v3 after the six-clip test. Yes or no.
 3. The player's breath and effort sounds. PROPOSAL: none.
 4. Anything missing, or anything on the list you do not want.
+
+December 2, 2026: 1 is answered (the section near the top). On 2, you hear both models in the sound test, before the rest is bought. 3 and 4 are not answered: the list stands as it is until you say otherwise.
 
 ## Sources
 
