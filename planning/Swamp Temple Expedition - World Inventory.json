@@ -1,6 +1,6 @@
 {
  "project": "Swamp Temple Expedition",
- "written": "December 1, 2026, 8:32 PM MT",
+ "written": "December 1, 2026, 8:33 PM MT",
  "written_by": "The lead, for the manager and Brandon. A list of what has to exist, not a plan.",
  "repo": "https://github.com/BrandonChurch93/Swamp-Temple-Expedition",
  "outline": "planning/Swamp Temple Expedition - Adventure Outline - Draft 2.md",
@@ -38,7 +38,8 @@
     "2",
     "2a",
     "3",
-    "4"
+    "4",
+    "9"
    ]
   },
   {
@@ -51,7 +52,8 @@
    "areas": [
     "2a",
     "3",
-    "4"
+    "4",
+    "9"
    ]
   },
   {
@@ -63,7 +65,8 @@
    },
    "areas": [
     "3",
-    "4"
+    "4",
+    "9"
    ]
   },
   {
@@ -119,7 +122,8 @@
     "height": 1530
    },
    "areas": [
-    "7"
+    "7",
+    "9"
    ]
   },
   {
@@ -130,7 +134,8 @@
     "height": 1530
    },
    "areas": [
-    "7"
+    "7",
+    "9"
    ]
   },
   {
@@ -3901,26 +3906,31 @@
     {
      "name": "Flooded room, as in area 7",
      "count": 1,
-     "size_m": "as area 7",
-     "material": "as area 7",
+     "size_m": "ESTIMATED 7 long, 4.1 wide, 3.7 high, the same reading as area 7; its cross-check that disagrees gives a back wall 2.6 wide. Both are written down in area 7.",
+     "material": "block stone walls and roof slabs, carved heads with rings, water; the same as area 7",
      "also_in": [
       "7"
      ],
      "picture": [
-      "none (the outline asks for it; no picture shows it)"
-     ]
+      "references/drafts/scene-round-3/Swamp Temple Expedition - SR3 09 Flooded Room - 2720x1530.png",
+      "references/drafts/scene-round-2/Swamp Temple Expedition - SR2 10 Under the Water - 2720x1530.png"
+     ],
+     "note": "No picture shows this room during the escape. The pictures named show it on the way in; the outline has the water chest-deep and climbing on the way out."
     },
     {
      "name": "Causeway, as in area 3",
      "count": 1,
-     "size_m": "as area 3",
-     "material": "as area 3",
+     "size_m": "ESTIMATED 25 long, 2.2 wide in SR1 04 Causeway Steps; under 8 long and 4 wide in SR2 02 Break and SR2 03 Crossing. Both are written down in area 3, neither is chosen.",
+     "material": "worn paving slabs, kerb stones, steps, carved heads on plinths; the same as area 3",
      "also_in": [
       "3"
      ],
      "picture": [
-      "none (the outline asks for it; no picture shows it)"
-     ]
+      "references/drafts/scene-round-1/Swamp Temple Expedition - SR1 04 Causeway Steps - 2720x1530.png",
+      "references/drafts/scene-round-2/Swamp Temple Expedition - SR2 02 Break - 2720x1530.png",
+      "references/drafts/scene-round-2/Swamp Temple Expedition - SR2 03 Crossing - 2720x1530.png"
+     ],
+     "note": "No picture shows the causeway during the escape. The pictures named show it on the way in."
     }
    ],
    "moving": [

@@ -1,6 +1,6 @@
 # Swamp Temple Expedition - World Inventory
 
-December 1, 2026, 8:32 PM MT. Written by the lead for the manager and Brandon. Repo: https://github.com/BrandonChurch93/Swamp-Temple-Expedition
+December 1, 2026, 8:33 PM MT. Written by the lead for the manager and Brandon. Repo: https://github.com/BrandonChurch93/Swamp-Temple-Expedition
 
 This is a list of what the accepted pictures and the outline say has to exist in the world. It is not a plan: nothing here says how anything gets made. The same content as data is in "Swamp Temple Expedition - World Inventory.json" in this folder.
 
@@ -20,15 +20,15 @@ This is a list of what the accepted pictures and the outline say has to exist in
 | Short name | File | Size | Areas that cite it |
 |---|---|---|---|
 | SR1 01 Landing | references/drafts/scene-round-1/Swamp Temple Expedition - SR1 01 Landing - 2720x1530.png | 2720x1530 | 1, 2, 9 |
-| SR2 02 Break | references/drafts/scene-round-2/Swamp Temple Expedition - SR2 02 Break - 2720x1530.png | 2720x1530 | 2, 2a, 3, 4 |
-| SR2 03 Crossing | references/drafts/scene-round-2/Swamp Temple Expedition - SR2 03 Crossing - 2720x1530.png | 2720x1530 | 2a, 3, 4 |
-| SR1 04 Causeway Steps | references/drafts/scene-round-1/Swamp Temple Expedition - SR1 04 Causeway Steps - 2720x1530.png | 2720x1530 | 3, 4 |
+| SR2 02 Break | references/drafts/scene-round-2/Swamp Temple Expedition - SR2 02 Break - 2720x1530.png | 2720x1530 | 2, 2a, 3, 4, 9 |
+| SR2 03 Crossing | references/drafts/scene-round-2/Swamp Temple Expedition - SR2 03 Crossing - 2720x1530.png | 2720x1530 | 2a, 3, 4, 9 |
+| SR1 04 Causeway Steps | references/drafts/scene-round-1/Swamp Temple Expedition - SR1 04 Causeway Steps - 2720x1530.png | 2720x1530 | 3, 4, 9 |
 | SR1 05 Gate | references/drafts/scene-round-1/Swamp Temple Expedition - SR1 05 Gate - 2720x1530.png | 2720x1530 | 4, 7a |
 | SR1 06 Log Run | references/drafts/scene-round-1/Swamp Temple Expedition - SR1 06 Log Run - 2480x1395.png | 2480x1395 | 5 |
 | SR1 07 Hall of Roots | references/drafts/scene-round-1/Swamp Temple Expedition - SR1 07 Hall of Roots - 2720x1530.png | 2720x1530 | 6 |
 | SR1 08 Spider | references/drafts/scene-round-1/Swamp Temple Expedition - SR1 08 Spider - 2720x1530.png | 2720x1530 | 6 |
-| SR3 09 Flooded Room | references/drafts/scene-round-3/Swamp Temple Expedition - SR3 09 Flooded Room - 2720x1530.png | 2720x1530 | 7 |
-| SR2 10 Under the Water | references/drafts/scene-round-2/Swamp Temple Expedition - SR2 10 Under the Water - 2720x1530.png | 2720x1530 | 7 |
+| SR3 09 Flooded Room | references/drafts/scene-round-3/Swamp Temple Expedition - SR3 09 Flooded Room - 2720x1530.png | 2720x1530 | 7, 9 |
+| SR2 10 Under the Water | references/drafts/scene-round-2/Swamp Temple Expedition - SR2 10 Under the Water - 2720x1530.png | 2720x1530 | 7, 9 |
 | SR1 11 Explorer Camp | references/drafts/scene-round-1/Swamp Temple Expedition - SR1 11 Explorer Camp - 2720x1530.png | 2720x1530 | 7a |
 | SR3 12 Heart | references/drafts/scene-round-3/Swamp Temple Expedition - SR3 12 Heart - 2720x1530.png | 2720x1530 | 8 |
 | SR3 12 Heart Fix | references/drafts/scene-round-3/Swamp Temple Expedition - SR3 12 Heart Fix - 2720x1530.png | 2720x1530 | 8 |
@@ -762,8 +762,8 @@ Pictures: SR3 13 Escape Inside, SR3 14 Escape Outside.
 | Giant trunks in silhouette | about 12 | ESTIMATED 1 to 2.5 across | bark | 1, 2, 2a, 3, 4 | SR3 14 Escape Outside |
 | Hanging moss | many strands | ESTIMATED 1 to 3 long | moss in silhouette | 1, 2, 2a, 3 | SR3 14 Escape Outside |
 | Duckweed | 3 patches | ESTIMATED 2 to 6 across | green floating plants | 1, 2, 2a | SR3 14 Escape Outside |
-| Flooded room, as in area 7 | 1 | as area 7 | as area 7 | 7 | none |
-| Causeway, as in area 3 | 1 | as area 3 | as area 3 | 3 | none |
+| Flooded room, as in area 7. Note: No picture shows this room during the escape. The pictures named show it on the way in; the outline has the water chest-deep and climbing on the way out. | 1 | ESTIMATED 7 long, 4.1 wide, 3.7 high, the same reading as area 7; its cross-check that disagrees gives a back wall 2.6 wide. Both are written down in area 7. | block stone walls and roof slabs, carved heads with rings, water; the same as area 7 | 7 | SR3 09 Flooded Room, SR2 10 Under the Water |
+| Causeway, as in area 3. Note: No picture shows the causeway during the escape. The pictures named show it on the way in. | 1 | ESTIMATED 25 long, 2.2 wide in SR1 04 Causeway Steps; under 8 long and 4 wide in SR2 02 Break and SR2 03 Crossing. Both are written down in area 3, neither is chosen. | worn paving slabs, kerb stones, steps, carved heads on plinths; the same as area 3 | 3 | SR1 04 Causeway Steps, SR2 02 Break, SR2 03 Crossing |
 
 #### Things that move or react
 
