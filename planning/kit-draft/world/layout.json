@@ -1,0 +1,8079 @@
+{
+ "project": "Swamp Temple Expedition",
+ "written": "December 1, 2026, 11:31 PM MT",
+ "written_by": "A helper of the Desert/Swamp VR manager. Planning data, not the build.",
+ "units": "metres",
+ "up": "+y",
+ "forward_into_site": "-z",
+ "origin": "The centre of the round door's threshold at the gate, on the forecourt paving, where area 4 meets area 5. +x is the walker's right when facing in.",
+ "labels": {
+  "ESTIMATED": "A size read off a picture (by the inventory or in this step).",
+  "STATED": "A brief, the outline or the manager says so.",
+  "CHOSEN": "Picked in this step where the sources give a range, disagree or say nothing.",
+  "MEASURED": "A number that came from code."
+ },
+ "eye_height_m": 1.65,
+ "walk_speed_m_s": 1.3,
+ "water_level_y": -1.2,
+ "waist_deep_m": 1.0,
+ "compass": "CHOSEN: the way in (-z) faces west, so +x is north.",
+ "sun": {
+  "on_arrival": {
+   "compass_turn_deg": 290,
+   "height_deg": 15,
+   "direction_to_sun": [
+    0.33,
+    0.259,
+    -0.908
+   ],
+   "basis": "CHOSEN",
+   "note": "Low sun ahead and to the right of the way in. 20 degrees right of -z."
+  },
+  "at_escape_outside": {
+   "compass_turn_deg": 300,
+   "height_deg": -4,
+   "direction_to_sun": [
+    0.5,
+    -0.07,
+    -0.866
+   ],
+   "basis": "CHOSEN",
+   "note": "Dusk: the sun is down; a red band low in the sky, stars above. Holds from the round door out. Inside the temple the escape keeps the last daylight (area 9, light)."
+  }
+ },
+ "wade_speed_m_s": 0.7,
+ "units_list": [
+  "landing",
+  "boardwalk",
+  "crossing",
+  "causeway",
+  "gate",
+  "logrun",
+  "roots",
+  "flooded",
+  "sideroom",
+  "heart",
+  "escape"
+ ],
+ "areas": [
+  {
+   "id": "1",
+   "name": "The landing",
+   "bounds": {
+    "min": [
+     -18,
+     -2.2,
+     44
+    ],
+    "max": [
+     24,
+     16,
+     72
+    ]
+   },
+   "fog_end_m": 40,
+   "water_level_y": -1.2,
+   "bed_y": -2.2,
+   "note": "Open to the sky. Fog distance ESTIMATED 40 m (inventory). Escape: the boat is no longer here (see area 9).",
+   "solids": [
+    {
+     "name": "Swamp water, landing",
+     "kind": "water",
+     "shape": "box",
+     "centre": [
+      3.0,
+      -1.21,
+      58.0
+     ],
+     "size": [
+      42,
+      0.02,
+      28
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": "One water level for the whole site on arrival: y -1.2."
+    },
+    {
+     "name": "Bed under the landing",
+     "kind": "floor",
+     "shape": "box",
+     "centre": [
+      3.0,
+      -2.3,
+      58.0
+     ],
+     "size": [
+      42,
+      0.2,
+      28
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": "Bottom under the path, 1.0 m below the surface (waist-deep, outline)."
+    },
+    {
+     "name": "Landing platform of the dock",
+     "kind": "platform",
+     "shape": "box",
+     "centre": [
+      4.15,
+      -0.75,
+      62.4
+     ],
+     "size": [
+      2.5,
+      0.1,
+      4.0
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": "4 long, 2.5 wide, deck 0.5 above the water (inventory). Set square to the frame (CHOSEN); picture 01 sees it at an angle."
+    },
+    {
+     "name": "Boardwalk, first run from the platform",
+     "kind": "platform",
+     "shape": "box",
+     "centre": [
+      2.95,
+      -0.75,
+      57.2
+     ],
+     "size": [
+      1.2,
+      0.1,
+      6.4
+     ],
+     "turn_y_deg": 0.8951737102110754,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": "1.2 wide (inventory). Leaves the far left of the platform. The inventory has 12 m in frame; the first 6.4 m is in this area, the rest in area 2."
+    },
+    {
+     "name": "Flat boat",
+     "kind": "prop",
+     "shape": "box",
+     "centre": [
+      3.1,
+      -1.125,
+      67.2
+     ],
+     "size": [
+      1.2,
+      0.45,
+      4.5
+     ],
+     "turn_y_deg": 0,
+     "moves": true,
+     "basis": "CHOSEN",
+     "note": "Rest: bow against the near corner of the platform. 1.2 wide (ESTIMATED), 4.5 long (CHOSEN: only the front 1.5 m is pictured). Travel: drifts in the last 3 m along -z and nudges the dock. At the end it waits at the foot of the causeway flight (area 9), about 43 m from here in a straight line. RULED: the flood lifts it off its mooring and the water running in toward the temple carries it there."
+    },
+    {
+     "name": "Alligator (wake)",
+     "kind": "prop",
+     "shape": "box",
+     "centre": [
+      -4.0,
+      -1.35,
+      55.0
+     ],
+     "size": [
+      0.9,
+      0.4,
+      3.8
+     ],
+     "turn_y_deg": 40,
+     "moves": true,
+     "basis": "ESTIMATED",
+     "note": "Rest at the first sight: 15 m from the bow, ahead and left (picture 01). 3.8 long is CHOSEN from the inventory 3.5 to 4. Line through the water (field \"line\"): away from the landing, past the broken end of the boardwalk, to the duckweed right of the causeway steps. About 50 m in all.",
+     "line": [
+      [
+       -4.0,
+       -1.2,
+       55.0
+      ],
+      [
+       -9.0,
+       -1.2,
+       48.0
+      ],
+      [
+       -7.0,
+       -1.2,
+       41.0
+      ],
+      [
+       4.0,
+       -1.2,
+       38.6
+      ],
+      [
+       8.0,
+       -1.2,
+       34.0
+      ],
+      [
+       7.0,
+       -1.2,
+       28.5
+      ]
+     ]
+    },
+    {
+     "name": "Sunken plank beside the dock",
+     "kind": "prop",
+     "shape": "box",
+     "centre": [
+      1.6,
+      -1.9,
+      63.2
+     ],
+     "size": [
+      0.25,
+      0.05,
+      1.5
+     ],
+     "turn_y_deg": 50,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": ""
+    },
+    {
+     "name": "Pale roots under the surface beside the dock",
+     "kind": "root",
+     "shape": "box",
+     "centre": [
+      1.4,
+      -1.95,
+      62.4
+     ],
+     "size": [
+      3.0,
+      0.3,
+      2.0
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": "Not on the path."
+    },
+    {
+     "name": "Near mooring post (machete stuck in its top, iron hook with the lantern)",
+     "kind": "pillar",
+     "shape": "box",
+     "centre": [
+      3.79,
+      -0.95,
+      64.38
+     ],
+     "size": [
+      0.2,
+      2.5,
+      0.2
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": "0.2 thick (ESTIMATED). Top 1.0 above the deck (CHOSEN, low end of 1.0 to 1.5). Position read from picture 01."
+    },
+    {
+     "name": "Dock post, far right",
+     "kind": "pillar",
+     "shape": "box",
+     "centre": [
+      5.89,
+      -0.95,
+      62.73
+     ],
+     "size": [
+      0.2,
+      2.5,
+      0.2
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": "0.2 thick (ESTIMATED). Top 1.0 above the deck (CHOSEN, low end of 1.0 to 1.5). Position read from picture 01. Placed from picture 01 by its solved camera, so it is not a check on that camera."
+    },
+    {
+     "name": "Dock post, leaning, left",
+     "kind": "pillar",
+     "shape": "box",
+     "centre": [
+      2.87,
+      -0.95,
+      60.6
+     ],
+     "size": [
+      0.2,
+      2.5,
+      0.2
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": "0.2 thick (ESTIMATED). Top 1.0 above the deck (CHOSEN, low end of 1.0 to 1.5). Position read from picture 01."
+    },
+    {
+     "name": "Dock post, far left",
+     "kind": "pillar",
+     "shape": "box",
+     "centre": [
+      1.8,
+      -0.95,
+      59.5
+     ],
+     "size": [
+      0.2,
+      2.5,
+      0.2
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": "0.2 thick (ESTIMATED). Top 1.0 above the deck (CHOSEN, low end of 1.0 to 1.5). Position read from picture 01."
+    },
+    {
+     "name": "Dock post, centre far",
+     "kind": "pillar",
+     "shape": "box",
+     "centre": [
+      3.59,
+      -0.95,
+      58.6
+     ],
+     "size": [
+      0.2,
+      2.5,
+      0.2
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": "0.2 thick (ESTIMATED). Top 1.0 above the deck (CHOSEN, low end of 1.0 to 1.5). Position read from picture 01."
+    },
+    {
+     "name": "Dock post, right far",
+     "kind": "pillar",
+     "shape": "box",
+     "centre": [
+      4.52,
+      -0.95,
+      60.2
+     ],
+     "size": [
+      0.2,
+      2.5,
+      0.2
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": "0.2 thick (ESTIMATED). Top 1.0 above the deck (CHOSEN, low end of 1.0 to 1.5). Position read from picture 01."
+    },
+    {
+     "name": "Boardwalk post",
+     "kind": "pillar",
+     "shape": "box",
+     "centre": [
+      2.2,
+      -0.95,
+      56.0
+     ],
+     "size": [
+      0.2,
+      2.5,
+      0.2
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": "0.2 thick (ESTIMATED). Top 1.0 above the deck (CHOSEN, low end of 1.0 to 1.5). Position read from picture 01."
+    },
+    {
+     "name": "Giant trunk beside the dock (left of the boardwalk)",
+     "kind": "tree",
+     "shape": "cylinder",
+     "centre": [
+      1.2,
+      6.9,
+      58.0
+     ],
+     "size": [
+      3.0,
+      18.2,
+      3.0
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": "Read from picture 01. Width is at the water line; the trunk narrows to about 0.4 of it above the buttress. Top is out of every frame: 16 m is CHOSEN.",
+     "axis": "y"
+    },
+    {
+     "name": "Trunk, left",
+     "kind": "tree",
+     "shape": "cylinder",
+     "centre": [
+      -2.85,
+      6.9,
+      51.0
+     ],
+     "size": [
+      2.5,
+      18.2,
+      2.5
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": "Read from picture 01. Width is at the water line; the trunk narrows to about 0.4 of it above the buttress. Top is out of every frame: 16 m is CHOSEN.",
+     "axis": "y"
+    },
+    {
+     "name": "Trunk, right of the boardwalk",
+     "kind": "tree",
+     "shape": "cylinder",
+     "centre": [
+      5.2,
+      6.9,
+      55.5
+     ],
+     "size": [
+      2.2,
+      18.2,
+      2.2
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": "Read from picture 01. Width is at the water line; the trunk narrows to about 0.4 of it above the buttress. Top is out of every frame: 16 m is CHOSEN.",
+     "axis": "y"
+    },
+    {
+     "name": "Trunk, far right",
+     "kind": "tree",
+     "shape": "cylinder",
+     "centre": [
+      13.6,
+      6.9,
+      48.3
+     ],
+     "size": [
+      2.5,
+      18.2,
+      2.5
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": "Read from picture 01. Width is at the water line; the trunk narrows to about 0.4 of it above the buttress. Top is out of every frame: 16 m is CHOSEN.",
+     "axis": "y"
+    },
+    {
+     "name": "Trunk, right near",
+     "kind": "tree",
+     "shape": "cylinder",
+     "centre": [
+      9.0,
+      6.9,
+      61.0
+     ],
+     "size": [
+      2.8,
+      18.2,
+      2.8
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": "Read from picture 01 (right edge of frame). Width is at the water line; the trunk narrows to about 0.4 of it above the buttress. Top is out of every frame: 16 m is CHOSEN.",
+     "axis": "y"
+    },
+    {
+     "name": "Trunk, far left",
+     "kind": "tree",
+     "shape": "cylinder",
+     "centre": [
+      -11.0,
+      6.9,
+      50.0
+     ],
+     "size": [
+      2.4,
+      18.2,
+      2.4
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": "Read loosely from picture 01; in the fog. Width is at the water line; the trunk narrows to about 0.4 of it above the buttress. Top is out of every frame: 16 m is CHOSEN.",
+     "axis": "y"
+    },
+    {
+     "name": "Trunk, left far",
+     "kind": "tree",
+     "shape": "cylinder",
+     "centre": [
+      -8.0,
+      6.9,
+      58.0
+     ],
+     "size": [
+      2.2,
+      18.2,
+      2.2
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": "Read loosely from picture 01; in the fog. Width is at the water line; the trunk narrows to about 0.4 of it above the buttress. Top is out of every frame: 16 m is CHOSEN.",
+     "axis": "y"
+    }
+   ],
+   "openings": [
+    {
+     "name": "Boardwalk on toward the break",
+     "centre": [
+      2.9,
+      -0.7,
+      54.0
+     ],
+     "width": 1.2,
+     "height": 0,
+     "leads_to": "2",
+     "basis": "CHOSEN"
+    }
+   ],
+   "path": [
+    {
+     "p": [
+      3.1,
+      -1.1,
+      66.0
+     ],
+     "stop_s": 0,
+     "note": "In the boat (floor about 0.1 above the water)."
+    },
+    {
+     "p": [
+      3.4,
+      -0.7,
+      64.2
+     ],
+     "stop_s": 6,
+     "note": "Step off onto the platform. Pull the machete out of the mooring post (3 s). Lift the lantern off its hook (3 s)."
+    },
+    {
+     "p": [
+      3.0,
+      -0.7,
+      60.4
+     ],
+     "stop_s": 0,
+     "note": "Onto the boardwalk at the far left of the platform."
+    },
+    {
+     "p": [
+      2.9,
+      -0.7,
+      54.0
+     ],
+     "stop_s": 0,
+     "note": "Along the first run."
+    }
+   ],
+   "fires": [
+    {
+     "name": "Low sun through the fog between the trunks",
+     "p": [
+      12.0,
+      9.0,
+      40.0
+     ],
+     "state": "sun shaft",
+     "note": "Outdoor shafts come from the one site sun (see \"sun\"). Point is where the brightest fan starts in picture 01, ESTIMATED."
+    }
+   ],
+   "cameras": [
+    {
+     "picture": "references/drafts/scene-round-1/Swamp Temple Expedition - SR1 01 Landing - 2720x1530.png",
+     "scene": "01 The landing",
+     "picture_size": [
+      2720,
+      1530
+     ],
+     "p": [
+      2.575,
+      0.488,
+      67.611
+     ],
+     "look_at": [
+      2.951,
+      -0.291,
+      62.686
+     ],
+     "vfov_deg": 39.72,
+     "fit": "MEASURED over 10 points: mean 24 px (0.9 percent of width), worst 58 px (2.1 percent) at leaning post at the deck. Passes. Placed from this picture, not a check on it: far right post top.",
+     "fit_numbers": {
+      "points": 10,
+      "mean_px": 23.5,
+      "worst_px": 57.6,
+      "mean_pct": 0.87,
+      "worst_pct": 2.12,
+      "passes": true
+     }
+    }
+   ],
+   "unit": "landing",
+   "floor_y": -0.7,
+   "floor_note": "dock and boardwalk deck",
+   "water_note": "Level on the way in.",
+   "doors": [
+    {
+     "name": "Boardwalk on toward the break",
+     "p": [
+      2.9,
+      -0.7,
+      54.0
+     ],
+     "width": 1.2,
+     "height": 0,
+     "from_unit": "landing",
+     "to_unit": "boardwalk"
+    }
+   ],
+   "obstacles": []
+  },
+  {
+   "id": "2",
+   "name": "The boardwalk",
+   "bounds": {
+    "min": [
+     -12,
+     -2.2,
+     38
+    ],
+    "max": [
+     14,
+     16,
+     56
+    ]
+   },
+   "fog_end_m": 45,
+   "water_level_y": -1.2,
+   "bed_y": -2.2,
+   "note": "Length is UNKNOWN in the inventory. CHOSEN: 14.6 m in this area (21 m of boardwalk from the platform to the break), with one bend round the big trunk so it winds as the outline says. Escape: not walked again (the boat leaves from the causeway).",
+   "solids": [
+    {
+     "name": "Swamp water, boardwalk",
+     "kind": "water",
+     "shape": "box",
+     "centre": [
+      1.0,
+      -1.21,
+      47.0
+     ],
+     "size": [
+      26,
+      0.02,
+      18
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": ""
+    },
+    {
+     "name": "Bed under the boardwalk",
+     "kind": "floor",
+     "shape": "box",
+     "centre": [
+      1.0,
+      -2.3,
+      47.0
+     ],
+     "size": [
+      26,
+      0.2,
+      18
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": ""
+    },
+    {
+     "name": "Boardwalk, bend 1",
+     "kind": "platform",
+     "shape": "box",
+     "centre": [
+      2.2,
+      -0.75,
+      51.5
+     ],
+     "size": [
+      1.4,
+      0.1,
+      5.192
+     ],
+     "turn_y_deg": -164.4,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": "Not pictured (the middle of the boardwalk). CHOSEN."
+    },
+    {
+     "name": "Boardwalk, bend 2",
+     "kind": "platform",
+     "shape": "box",
+     "centre": [
+      0.75,
+      -0.75,
+      47.5
+     ],
+     "size": [
+      1.4,
+      0.1,
+      3.354
+     ],
+     "turn_y_deg": -153.4,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": "Not pictured. CHOSEN."
+    },
+    {
+     "name": "Boardwalk, last run to the break",
+     "kind": "platform",
+     "shape": "box",
+     "centre": [
+      0.0,
+      -0.75,
+      43.0
+     ],
+     "size": [
+      1.4,
+      0.1,
+      6.0
+     ],
+     "turn_y_deg": 180.0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": "1.4 wide (ESTIMATED). Ends broken at z 40. On the temple axis, so picture 02 looks straight at the door."
+    },
+    {
+     "name": "Vine curtain across the boardwalk",
+     "kind": "prop",
+     "shape": "box",
+     "centre": [
+      0.0,
+      1.05,
+      44.5
+     ],
+     "size": [
+      1.8,
+      3.5,
+      0.3
+     ],
+     "turn_y_deg": 0,
+     "moves": true,
+     "basis": "CHOSEN",
+     "note": "Not pictured: size and place CHOSEN. Cut by the walker: strands fall up to 3.5 m and float. 4.5 m before the break."
+    },
+    {
+     "name": "Fallen branch across the planks",
+     "kind": "prop",
+     "shape": "box",
+     "centre": [
+      -0.2,
+      -0.64,
+      41.3
+     ],
+     "size": [
+      3.0,
+      0.12,
+      0.12
+     ],
+     "turn_y_deg": 20,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": "Picture 02."
+    },
+    {
+     "name": "Loose plank standing on end at the break",
+     "kind": "prop",
+     "shape": "box",
+     "centre": [
+      0.625,
+      -0.5,
+      40.05
+     ],
+     "size": [
+      0.25,
+      1.2,
+      0.1
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": "Picture 02. The outline also asks for planks hanging and floating: not pictured."
+    },
+    {
+     "name": "Snapped posts at the break",
+     "kind": "pillar",
+     "shape": "box",
+     "centre": [
+      -0.675,
+      -1.55,
+      39.475
+     ],
+     "size": [
+      0.15,
+      1.3,
+      0.15
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": "Outline asks for snapped posts; not pictured."
+    },
+    {
+     "name": "Near trunk left of the break",
+     "kind": "tree",
+     "shape": "cylinder",
+     "centre": [
+      -4.6,
+      6.9,
+      37.6
+     ],
+     "size": [
+      2.8,
+      18.2,
+      2.8
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": "Picture 02. Width is at the water line; the trunk narrows to about 0.4 of it above the buttress. Top is out of every frame: 16 m is CHOSEN.",
+     "axis": "y"
+    },
+    {
+     "name": "Near trunk right of the break",
+     "kind": "tree",
+     "shape": "cylinder",
+     "centre": [
+      4.7,
+      6.9,
+      38.0
+     ],
+     "size": [
+      2.8,
+      18.2,
+      2.8
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": "Picture 02. Width is at the water line; the trunk narrows to about 0.4 of it above the buttress. Top is out of every frame: 16 m is CHOSEN.",
+     "axis": "y"
+    },
+    {
+     "name": "Trunk, boardwalk left",
+     "kind": "tree",
+     "shape": "cylinder",
+     "centre": [
+      -5.5,
+      6.9,
+      47.0
+     ],
+     "size": [
+      2.4,
+      18.2,
+      2.4
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": "The outline has the boardwalk winding between giant trunks; not pictured. Width is at the water line; the trunk narrows to about 0.4 of it above the buttress. Top is out of every frame: 16 m is CHOSEN.",
+     "axis": "y"
+    },
+    {
+     "name": "Trunk, boardwalk right",
+     "kind": "tree",
+     "shape": "cylinder",
+     "centre": [
+      4.6,
+      6.9,
+      47.5
+     ],
+     "size": [
+      2.6,
+      18.2,
+      2.6
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": "Not pictured. Width is at the water line; the trunk narrows to about 0.4 of it above the buttress. Top is out of every frame: 16 m is CHOSEN.",
+     "axis": "y"
+    }
+   ],
+   "openings": [
+    {
+     "name": "Broken end, climb down into the water",
+     "centre": [
+      0,
+      -0.7,
+      40.0
+     ],
+     "width": 1.4,
+     "height": 0,
+     "leads_to": "2a",
+     "basis": "CHOSEN"
+    }
+   ],
+   "path": [
+    {
+     "p": [
+      1.5,
+      -0.7,
+      49.0
+     ],
+     "stop_s": 0,
+     "note": "Round the bend."
+    },
+    {
+     "p": [
+      0,
+      -0.7,
+      46.0
+     ],
+     "stop_s": 0,
+     "note": ""
+    },
+    {
+     "p": [
+      0,
+      -0.7,
+      44.8
+     ],
+     "stop_s": 5,
+     "note": "Cut the hanging vine curtain (5 s)."
+    },
+    {
+     "p": [
+      0,
+      -0.7,
+      40.6
+     ],
+     "stop_s": 8,
+     "note": "The broken end. The alligator glides past below, its eyes shine in the lantern, it slides under (8 s)."
+    }
+   ],
+   "fires": [],
+   "cameras": [
+    {
+     "picture": "references/drafts/scene-round-2/Swamp Temple Expedition - SR2 02 Break - 2720x1530.png",
+     "scene": "02 The broken boardwalk",
+     "picture_size": [
+      2720,
+      1530
+     ],
+     "p": [
+      0.508,
+      0.55,
+      42.6
+     ],
+     "look_at": [
+      0.537,
+      -0.583,
+      37.73
+     ],
+     "vfov_deg": 42.72,
+     "fit": "MEASURED over 14 points: mean 362 px (13.3 percent of width), worst 619 px (22.7 percent) at flight bottom right. Does not pass. RULED (Dec 2, 2026): held on the deck at the broken end (x within the deck's width, z 40.6 to 42.6, 1.25 to 1.85 m over the deck; heading, pitch and lens free), near things first. The two corners of the deck's broken end are weighted ten times and sit 122 px and 55 px from the picture, so the broken planks lie across the bottom of the frame about where the picture has them; the temple top is held inside the frame. The solve ends against two limits: the back of the range (z 42.6, 2.6 m behind the end of the deck) and the lowest height (1.25 m over the deck). The 12 far points (flight, round door, temple, stone heads): mean 407 px, worst 619 px. The picture draws them about 2.8 times larger than they stand from the deck, so no camera on the deck sits both the planks and the temple. MEASURED without the temple top held in the frame: the deck corners sit within 9 px and 47 px, but the temple top leaves the frame. The earlier free solve stood over the water at z 35.5, 5.1 m past the broken end (mean 83 px, worst 198 px) and could not show the planks.",
+     "fit_numbers": {
+      "points": 14,
+      "mean_px": 361.8,
+      "worst_px": 618.7,
+      "mean_pct": 13.3,
+      "worst_pct": 22.74,
+      "passes": false
+     }
+    },
+    {
+     "picture": "references/drafts/round-2/Swamp Temple Expedition - R2 A2 - 2720x1530.png",
+     "scene": "LOOK The boardwalk before the break (look pick R2 A2)",
+     "picture_size": [
+      2720,
+      1530
+     ],
+     "p": [
+      -0.032,
+      0.55,
+      46.0
+     ],
+     "look_at": [
+      -0.031,
+      0.044,
+      41.026
+     ],
+     "vfov_deg": 31.07,
+     "fit": "MEASURED over 6 points: mean 65 px (2.4 percent of width), worst 115 px (4.2 percent) at near left head. Passes. The look pick itself (R2 A2). Held on the last run of the boardwalk as drawn (x within 0.7 m of the axis, z 40.3 to 46, 1.25 to 2.05 m over the deck). The solve ends pressed against two of those limits: the back end of the last run (6 m behind the break) and the lowest height (1.25 m over the deck), with a long lens. The picture draws the stone heads further apart and the temple further off than the layout has them from the boardwalk, and shows the causeway at the water with no flight. This is the nearest camera on the boardwalk; the place is not bent to it. Weak pass.",
+     "fit_numbers": {
+      "points": 6,
+      "mean_px": 65.0,
+      "worst_px": 114.6,
+      "mean_pct": 2.39,
+      "worst_pct": 4.21,
+      "passes": true
+     },
+     "hidden": [
+      "Vine curtain across the boardwalk"
+     ],
+     "note": "The vine curtain is left out of the grey view: in the picture it is already cut and lies on the planks."
+    }
+   ],
+   "unit": "boardwalk",
+   "floor_y": -0.7,
+   "floor_note": "boardwalk deck",
+   "water_note": "Level on the way in.",
+   "doors": [
+    {
+     "name": "Broken end, climb down into the water",
+     "p": [
+      0,
+      -0.7,
+      40.0
+     ],
+     "width": 1.4,
+     "height": 0,
+     "from_unit": "boardwalk",
+     "to_unit": "crossing"
+    }
+   ],
+   "obstacles": []
+  },
+  {
+   "id": "2a",
+   "name": "The crossing",
+   "bounds": {
+    "min": [
+     -10,
+     -2.2,
+     21.75
+    ],
+    "max": [
+     10,
+     16,
+     40
+    ]
+   },
+   "fog_end_m": 45,
+   "water_level_y": -1.2,
+   "bed_y": -2.2,
+   "note": "Length CHOSEN 18.25 m from the break to the water edge of the flight. The outline says about 25; the inventory read 18 to 25 off picture 02. Width 20 (inventory). Escape: crossed by boat, not on foot; the wave rolls over it (1 to 1.5 m high, picture 14).",
+   "solids": [
+    {
+     "name": "Swamp water, crossing",
+     "kind": "water",
+     "shape": "box",
+     "centre": [
+      0.0,
+      -1.21,
+      30.875
+     ],
+     "size": [
+      20,
+      0.02,
+      18.25
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": ""
+    },
+    {
+     "name": "Bed under the crossing",
+     "kind": "floor",
+     "shape": "box",
+     "centre": [
+      0.0,
+      -2.3,
+      30.0
+     ],
+     "size": [
+      20,
+      0.2,
+      20.0
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": "Waist-deep: 1.0 m (outline). Picture 03 reads 0.5 to 1.0 near the camera."
+    },
+    {
+     "name": "Old post, left 1",
+     "kind": "pillar",
+     "shape": "box",
+     "centre": [
+      -4.4,
+      -0.7,
+      29.0
+     ],
+     "size": [
+      0.2,
+      3.0,
+      0.2
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": "Picture 03."
+    },
+    {
+     "name": "Old post, left 2",
+     "kind": "pillar",
+     "shape": "box",
+     "centre": [
+      -3.6,
+      -0.9,
+      27.0
+     ],
+     "size": [
+      0.2,
+      2.6,
+      0.2
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": "Picture 03."
+    },
+    {
+     "name": "Old post, left 3",
+     "kind": "pillar",
+     "shape": "box",
+     "centre": [
+      -5.5,
+      -1.3,
+      32.5
+     ],
+     "size": [
+      0.2,
+      1.8,
+      0.2
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": "Inventory counts 3 on the left; this one is placed loosely."
+    },
+    {
+     "name": "Old post, right 1",
+     "kind": "pillar",
+     "shape": "box",
+     "centre": [
+      2.2,
+      -1.2,
+      24.4
+     ],
+     "size": [
+      0.2,
+      2.0,
+      0.2
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": "Picture 03."
+    },
+    {
+     "name": "Old post, right 2",
+     "kind": "pillar",
+     "shape": "box",
+     "centre": [
+      3.0,
+      -1.1,
+      27.0
+     ],
+     "size": [
+      0.2,
+      2.2,
+      0.2
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": "Picture 03."
+    },
+    {
+     "name": "Fallen head lying in the water, left of the steps",
+     "kind": "statue",
+     "shape": "box",
+     "centre": [
+      -3.23,
+      -1.3,
+      22.88
+     ],
+     "size": [
+      1.8,
+      1.8,
+      1.2
+     ],
+     "turn_y_deg": 15,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": "1.8 long, 1.0 showing above the water (inventory). Picture 03. Placed from picture 03 by its solved camera, so it is not a check on that camera."
+    },
+    {
+     "name": "Stone disc in the shallows by the steps",
+     "kind": "prop",
+     "shape": "cylinder",
+     "centre": [
+      1.3,
+      -1.94,
+      23.0
+     ],
+     "size": [
+      0.85,
+      0.12,
+      0.85
+     ],
+     "turn_y_deg": 0,
+     "moves": true,
+     "basis": "CHOSEN",
+     "note": "Not pictured in place. Size UNKNOWN: 0.85 is the socket hole it has to fit (picture 05). Picked up here and carried to the gate, about 23 m.",
+     "axis": "y"
+    },
+    {
+     "name": "Pale roots under the surface on the path",
+     "kind": "root",
+     "shape": "box",
+     "centre": [
+      0.6,
+      -2.05,
+      33.0
+     ],
+     "size": [
+      4.0,
+      0.3,
+      1.2
+     ],
+     "turn_y_deg": 25,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": "Picture 03 foreground. The path steps over them."
+    },
+    {
+     "name": "Sunken plank on the path",
+     "kind": "prop",
+     "shape": "box",
+     "centre": [
+      -0.8,
+      -2.1,
+      34.5
+     ],
+     "size": [
+      0.3,
+      0.06,
+      2.5
+     ],
+     "turn_y_deg": 35,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": "Picture 03 foreground."
+    },
+    {
+     "name": "Trunk, crossing left",
+     "kind": "tree",
+     "shape": "cylinder",
+     "centre": [
+      -7.2,
+      6.9,
+      28.0
+     ],
+     "size": [
+      2.8,
+      18.2,
+      2.8
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": "Picture 03. Width is at the water line; the trunk narrows to about 0.4 of it above the buttress. Top is out of every frame: 16 m is CHOSEN.",
+     "axis": "y"
+    },
+    {
+     "name": "Trunk, crossing right 1",
+     "kind": "tree",
+     "shape": "cylinder",
+     "centre": [
+      6.6,
+      6.9,
+      27.5
+     ],
+     "size": [
+      2.6,
+      18.2,
+      2.6
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": "Picture 03. Width is at the water line; the trunk narrows to about 0.4 of it above the buttress. Top is out of every frame: 16 m is CHOSEN.",
+     "axis": "y"
+    },
+    {
+     "name": "Trunk, crossing right 2",
+     "kind": "tree",
+     "shape": "cylinder",
+     "centre": [
+      8.0,
+      6.9,
+      31.5
+     ],
+     "size": [
+      2.6,
+      18.2,
+      2.6
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": "Picture 03. Width is at the water line; the trunk narrows to about 0.4 of it above the buttress. Top is out of every frame: 16 m is CHOSEN.",
+     "axis": "y"
+    },
+    {
+     "name": "Trunk, crossing left far",
+     "kind": "tree",
+     "shape": "cylinder",
+     "centre": [
+      -8.5,
+      6.9,
+      34.0
+     ],
+     "size": [
+      2.4,
+      18.2,
+      2.4
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": "Inventory counts 6 near; placed loosely. Width is at the water line; the trunk narrows to about 0.4 of it above the buttress. Top is out of every frame: 16 m is CHOSEN.",
+     "axis": "y"
+    },
+    {
+     "name": "Trunk, crossing right far",
+     "kind": "tree",
+     "shape": "cylinder",
+     "centre": [
+      8.8,
+      6.9,
+      36.0
+     ],
+     "size": [
+      2.4,
+      18.2,
+      2.4
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": "Placed loosely. Width is at the water line; the trunk narrows to about 0.4 of it above the buttress. Top is out of every frame: 16 m is CHOSEN.",
+     "axis": "y"
+    },
+    {
+     "name": "Trunk behind the platform, left",
+     "kind": "tree",
+     "shape": "cylinder",
+     "centre": [
+      -8.5,
+      6.9,
+      17.0
+     ],
+     "size": [
+      2.2,
+      18.2,
+      2.2
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": "Picture 03 (behind the retaining wall). Width is at the water line; the trunk narrows to about 0.4 of it above the buttress. Top is out of every frame: 16 m is CHOSEN.",
+     "axis": "y"
+    }
+   ],
+   "openings": [
+    {
+     "name": "Up the causeway flight",
+     "centre": [
+      0,
+      -1.2,
+      21.75
+     ],
+     "width": 4.0,
+     "height": 0,
+     "leads_to": "3",
+     "basis": "ESTIMATED"
+    }
+   ],
+   "path": [
+    {
+     "p": [
+      0,
+      -2.2,
+      39.4
+     ],
+     "stop_s": 4,
+     "note": "Climb down off the broken end (4 s). Lantern held up."
+    },
+    {
+     "p": [
+      -0.6,
+      -2.2,
+      33.0
+     ],
+     "stop_s": 0,
+     "note": "Wade. Things brush past under the water."
+    },
+    {
+     "p": [
+      0.6,
+      -2.2,
+      28.0
+     ],
+     "stop_s": 3,
+     "note": "The alligator eyes shine once more, off to the right (3 s)."
+    },
+    {
+     "p": [
+      1.2,
+      -2.2,
+      23.9
+     ],
+     "stop_s": 5,
+     "note": "Find the carved stone disc in the shallows and lift it (5 s)."
+    }
+   ],
+   "fires": [],
+   "cameras": [
+    {
+     "picture": "references/drafts/scene-round-2/Swamp Temple Expedition - SR2 03 Crossing - 2720x1530.png",
+     "scene": "03 The crossing",
+     "picture_size": [
+      2720,
+      1530
+     ],
+     "p": [
+      -0.006,
+      1.171,
+      37.0
+     ],
+     "look_at": [
+      -0.002,
+      0.765,
+      32.017
+     ],
+     "vfov_deg": 28.86,
+     "fit": "MEASURED over 8 points: mean 57 px (2.1 percent of width), worst 110 px (4.1 percent) at near right head. Passes. Placed from this picture, not a check on it: fallen head in the water.",
+     "fit_numbers": {
+      "points": 8,
+      "mean_px": 57.1,
+      "worst_px": 110.4,
+      "mean_pct": 2.1,
+      "worst_pct": 4.06,
+      "passes": true
+     }
+    }
+   ],
+   "unit": "crossing",
+   "floor_y": -2.2,
+   "floor_note": "swamp bed, waded",
+   "water_note": "Level on the way in.",
+   "doors": [
+    {
+     "name": "Up the causeway flight",
+     "p": [
+      0,
+      -1.2,
+      21.75
+     ],
+     "width": 4.0,
+     "height": 0,
+     "from_unit": "crossing",
+     "to_unit": "causeway"
+    }
+   ],
+   "obstacles": [
+    {
+     "name": "The crossing (the alligator; falling in off the path)",
+     "start_point": [
+      0,
+      -0.7,
+      40.6
+     ],
+     "start_unit": "boardwalk",
+     "faces": [
+      0,
+      0,
+      -1
+     ],
+     "basis": "CHOSEN",
+     "note": "A walker is set back to the broken end of the boardwalk, facing the temple."
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "name": "The causeway",
+   "bounds": {
+    "min": [
+     -9,
+     -2.2,
+     4
+    ],
+    "max": [
+     9,
+     16,
+     21.75
+    ]
+   },
+   "fog_end_m": 35,
+   "water_level_y": -1.2,
+   "bed_y": -2.2,
+   "note": "Length CHOSEN: 16 m from the forecourt edge (z 4) to the top of the flight (z 20). Ratios MEASURED in the pictures give 12 m (03), about 20 m (04) and about 23 m (02). The inventory had 25 m against under 8 m. Deck 1.2 above the water (CHOSEN; inventory 1.0 and 1.2). Escape: run back along it with the temple sinking behind; the water rises over the deck.",
+   "solids": [
+    {
+     "name": "Flight step 1",
+     "kind": "step",
+     "shape": "box",
+     "centre": [
+      0.0,
+      -1.2,
+      20.175
+     ],
+     "size": [
+      4,
+      2.0,
+      0.35
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": "Riser 0.2 (inventory), tread 0.35 (CHOSEN). Steps 1 to 5 are dry, step 6 is awash, 7 to 10 are under water."
+    },
+    {
+     "name": "Flight step 2",
+     "kind": "step",
+     "shape": "box",
+     "centre": [
+      0.0,
+      -1.3,
+      20.525
+     ],
+     "size": [
+      4,
+      1.8,
+      0.35
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": ""
+    },
+    {
+     "name": "Flight step 3",
+     "kind": "step",
+     "shape": "box",
+     "centre": [
+      0.0,
+      -1.4,
+      20.875
+     ],
+     "size": [
+      4,
+      1.6,
+      0.35
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": ""
+    },
+    {
+     "name": "Flight step 4",
+     "kind": "step",
+     "shape": "box",
+     "centre": [
+      0.0,
+      -1.5,
+      21.225
+     ],
+     "size": [
+      4,
+      1.4,
+      0.35
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": ""
+    },
+    {
+     "name": "Flight step 5",
+     "kind": "step",
+     "shape": "box",
+     "centre": [
+      0.0,
+      -1.6,
+      21.575
+     ],
+     "size": [
+      4,
+      1.2,
+      0.35
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": ""
+    },
+    {
+     "name": "Flight step 6",
+     "kind": "step",
+     "shape": "box",
+     "centre": [
+      0.0,
+      -1.7,
+      21.925
+     ],
+     "size": [
+      4,
+      1.0,
+      0.35
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": ""
+    },
+    {
+     "name": "Flight step 7",
+     "kind": "step",
+     "shape": "box",
+     "centre": [
+      0.0,
+      -1.8,
+      22.275
+     ],
+     "size": [
+      4,
+      0.8,
+      0.35
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": ""
+    },
+    {
+     "name": "Flight step 8",
+     "kind": "step",
+     "shape": "box",
+     "centre": [
+      0.0,
+      -1.9,
+      22.625
+     ],
+     "size": [
+      4,
+      0.6,
+      0.35
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": ""
+    },
+    {
+     "name": "Flight step 9",
+     "kind": "step",
+     "shape": "box",
+     "centre": [
+      0.0,
+      -2.0,
+      22.975
+     ],
+     "size": [
+      4,
+      0.4,
+      0.35
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": ""
+    },
+    {
+     "name": "Flight step 10",
+     "kind": "step",
+     "shape": "box",
+     "centre": [
+      0.0,
+      -2.1,
+      23.325
+     ],
+     "size": [
+      4,
+      0.2,
+      0.35
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": ""
+    },
+    {
+     "name": "Swamp water, causeway left",
+     "kind": "water",
+     "shape": "box",
+     "centre": [
+      -5.2,
+      -1.21,
+      12.875
+     ],
+     "size": [
+      7.6,
+      0.02,
+      17.75
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": ""
+    },
+    {
+     "name": "Swamp water, causeway right",
+     "kind": "water",
+     "shape": "box",
+     "centre": [
+      5.2,
+      -1.21,
+      12.875
+     ],
+     "size": [
+      7.6,
+      0.02,
+      17.75
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": ""
+    },
+    {
+     "name": "Bed beside the causeway",
+     "kind": "floor",
+     "shape": "box",
+     "centre": [
+      0.0,
+      -2.3,
+      12.0
+     ],
+     "size": [
+      18,
+      0.2,
+      16.0
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": ""
+    },
+    {
+     "name": "Flight side wall, left",
+     "kind": "wall",
+     "shape": "box",
+     "centre": [
+      -2.2,
+      -1.05,
+      21.05
+     ],
+     "size": [
+      0.4,
+      2.3,
+      2.1
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": "0.4 wide, 1.3 high, sloping with the steps in pictures 02 and 03; drawn as a block."
+    },
+    {
+     "name": "Flight side wall, right",
+     "kind": "wall",
+     "shape": "box",
+     "centre": [
+      2.2,
+      -1.05,
+      21.05
+     ],
+     "size": [
+      0.4,
+      2.3,
+      2.1
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": ""
+    },
+    {
+     "name": "Head platform, left wing",
+     "kind": "platform",
+     "shape": "box",
+     "centre": [
+      -3.2,
+      -1.1,
+      18.5
+     ],
+     "size": [
+      3.6,
+      2.2,
+      3.0
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": "Retaining wall 1.2 above the water (inventory). 10 m wide in all, 3 m deep (CHOSEN from pictures 02 and 03)."
+    },
+    {
+     "name": "Head platform, right wing",
+     "kind": "platform",
+     "shape": "box",
+     "centre": [
+      3.2,
+      -1.1,
+      18.5
+     ],
+     "size": [
+      3.6,
+      2.2,
+      3.0
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": ""
+    },
+    {
+     "name": "Causeway deck (paved way)",
+     "kind": "floor",
+     "shape": "box",
+     "centre": [
+      0.0,
+      -1.1,
+      12.0
+     ],
+     "size": [
+      2.8,
+      2.2,
+      16.0
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": "2.2 paved between kerbs (inventory, picture 04), 2.8 over the kerbs. The flight below it is 4 wide (pictures 02 and 03); picture 04 shows steps as narrow as the paved way."
+    },
+    {
+     "name": "Kerb, left",
+     "kind": "wall",
+     "shape": "box",
+     "centre": [
+      -1.25,
+      0.125,
+      12.0
+     ],
+     "size": [
+      0.3,
+      0.25,
+      16.0
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": "0.3 wide, 0.25 high."
+    },
+    {
+     "name": "Kerb, right",
+     "kind": "wall",
+     "shape": "box",
+     "centre": [
+      1.25,
+      0.125,
+      12.0
+     ],
+     "size": [
+      0.3,
+      0.25,
+      16.0
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": ""
+    },
+    {
+     "name": "Plinth of the near left head",
+     "kind": "plinth",
+     "shape": "box",
+     "centre": [
+      -3.4,
+      0.3,
+      18.6
+     ],
+     "size": [
+      2.0,
+      0.6,
+      2.0
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": "Carved with ripple rings. 0.6 high, 2 wide."
+    },
+    {
+     "name": "Plinth of the near right head",
+     "kind": "plinth",
+     "shape": "box",
+     "centre": [
+      3.4,
+      0.3,
+      18.6
+     ],
+     "size": [
+      2.0,
+      0.6,
+      2.0
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": ""
+    },
+    {
+     "name": "Near left head (wrapped in roots)",
+     "kind": "statue",
+     "shape": "box",
+     "centre": [
+      -3.4,
+      1.9,
+      18.6
+     ],
+     "size": [
+      1.8,
+      2.6,
+      1.8
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": "2.6 tall on its plinth (CHOSEN from 2.6 to 2.8), 1.8 wide."
+    },
+    {
+     "name": "Near right head (flat disc and fringe)",
+     "kind": "statue",
+     "shape": "box",
+     "centre": [
+      3.4,
+      1.9,
+      18.6
+     ],
+     "size": [
+      1.8,
+      2.6,
+      1.8
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": ""
+    },
+    {
+     "name": "Plinth of the far left head",
+     "kind": "plinth",
+     "shape": "box",
+     "centre": [
+      -4.3,
+      -1.65,
+      5.5
+     ],
+     "size": [
+      2.0,
+      1.1,
+      2.0
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": "Stands in the water beside the causeway (picture 04)."
+    },
+    {
+     "name": "Plinth of the far right head",
+     "kind": "plinth",
+     "shape": "box",
+     "centre": [
+      4.3,
+      -1.65,
+      5.5
+     ],
+     "size": [
+      2.0,
+      1.1,
+      2.0
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": ""
+    },
+    {
+     "name": "Far left head (wrapped in roots)",
+     "kind": "statue",
+     "shape": "box",
+     "centre": [
+      -4.3,
+      0.15,
+      5.5
+     ],
+     "size": [
+      1.8,
+      2.5,
+      1.8
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": "2.5 tall (inventory)."
+    },
+    {
+     "name": "Far right head (plain, brow band)",
+     "kind": "statue",
+     "shape": "box",
+     "centre": [
+      4.3,
+      0.15,
+      5.5
+     ],
+     "size": [
+      1.8,
+      2.5,
+      1.8
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": ""
+    },
+    {
+     "name": "Fallen head in the water, left",
+     "kind": "statue",
+     "shape": "box",
+     "centre": [
+      -6.0,
+      -1.4,
+      6.55
+     ],
+     "size": [
+      2.2,
+      1.6,
+      1.6
+     ],
+     "turn_y_deg": -20,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": "2.2 long, tilted (picture 04). Placed from picture 04 by its solved camera, so it is not a check on that camera."
+    },
+    {
+     "name": "Fallen head in the water, right",
+     "kind": "statue",
+     "shape": "box",
+     "centre": [
+      6.0,
+      -1.4,
+      6.79
+     ],
+     "size": [
+      2.2,
+      1.6,
+      1.6
+     ],
+     "turn_y_deg": 25,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": "2.2 long, on its side (picture 04). Placed from picture 04 by its solved camera, so it is not a check on that camera."
+    },
+    {
+     "name": "Thick vines that close the way",
+     "kind": "prop",
+     "shape": "box",
+     "centre": [
+      0.0,
+      1.75,
+      16.4
+     ],
+     "size": [
+      2.6,
+      3.5,
+      0.4
+     ],
+     "turn_y_deg": 0,
+     "moves": true,
+     "basis": "CHOSEN",
+     "note": "The outline has them closing the way; pictures show vines at the sides only. Place CHOSEN: where the paved way leaves the head platform. Cut by the walker; pieces fall up to 3.5 m."
+    }
+   ],
+   "openings": [
+    {
+     "name": "Onto the forecourt",
+     "centre": [
+      0,
+      0,
+      4.0
+     ],
+     "width": 2.2,
+     "height": 0,
+     "leads_to": "4",
+     "basis": "CHOSEN"
+    }
+   ],
+   "path": [
+    {
+     "p": [
+      0,
+      -1.2,
+      21.75
+     ],
+     "stop_s": 0,
+     "note": "Out of the water onto the flight."
+    },
+    {
+     "p": [
+      0,
+      0,
+      20.0
+     ],
+     "stop_s": 0,
+     "note": "Top of the flight."
+    },
+    {
+     "p": [
+      0,
+      0,
+      16.9
+     ],
+     "stop_s": 6,
+     "note": "Cut through the thick vines (5 s). A snake slides off the near left head into the water (1 s)."
+    },
+    {
+     "p": [
+      0,
+      0,
+      4.0
+     ],
+     "stop_s": 0,
+     "note": "Between the heads to the forecourt."
+    }
+   ],
+   "fires": [],
+   "cameras": [
+    {
+     "picture": "references/drafts/scene-round-1/Swamp Temple Expedition - SR1 04 Causeway Steps - 2720x1530.png",
+     "scene": "04 The causeway steps",
+     "picture_size": [
+      2720,
+      1530
+     ],
+     "p": [
+      -0.066,
+      0.947,
+      24.553
+     ],
+     "look_at": [
+      -0.03,
+      0.91,
+      19.554
+     ],
+     "vfov_deg": 45.03,
+     "fit": "MEASURED over 10 points: mean 31 px (1.1 percent of width), worst 80 px (2.9 percent) at far left head. Passes. Placed from this picture, not a check on it: fallen head left. Placed from this picture, not a check on it: fallen head right.",
+     "fit_numbers": {
+      "points": 10,
+      "mean_px": 31.0,
+      "worst_px": 79.7,
+      "mean_pct": 1.14,
+      "worst_pct": 2.93,
+      "passes": true
+     }
+    }
+   ],
+   "unit": "causeway",
+   "floor_y": 0,
+   "floor_note": "causeway deck; the flight climbs from the bed",
+   "water_note": "Level on the way in.",
+   "doors": [
+    {
+     "name": "Onto the forecourt",
+     "p": [
+      0,
+      0,
+      4.0
+     ],
+     "width": 2.2,
+     "height": 0,
+     "from_unit": "causeway",
+     "to_unit": "gate"
+    }
+   ],
+   "obstacles": []
+  },
+  {
+   "id": "4",
+   "name": "The gate",
+   "bounds": {
+    "min": [
+     -9,
+     -2.2,
+     -3.2
+    ],
+    "max": [
+     9,
+     20,
+     4
+    ]
+   },
+   "fog_end_m": 25,
+   "water_level_y": -1.2,
+   "bed_y": -2.2,
+   "note": "Forecourt 4 deep, temple front 11 wide and 5.5 high (inventory). Tier heights and setbacks are CHOSEN from picture 05. Escape: the round door is rolling shut; the walker gets through a gap about 0.5 m wide at its left edge as seen from outside (x -1.5 to -1.0).",
+   "solids": [
+    {
+     "name": "Forecourt paving",
+     "kind": "floor",
+     "shape": "box",
+     "centre": [
+      0.0,
+      -1.1,
+      2.3
+     ],
+     "size": [
+      11.0,
+      2.2,
+      3.4
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": "Slabs 0.5 to 0.9. Top at y 0, level with the causeway."
+    },
+    {
+     "name": "Sill slabs under the door",
+     "kind": "floor",
+     "shape": "box",
+     "centre": [
+      0.0,
+      -1.1,
+      -0.2
+     ],
+     "size": [
+      3.0,
+      2.2,
+      1.6
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": "The origin of the frame is the centre of this threshold."
+    },
+    {
+     "name": "Water round the forecourt, left",
+     "kind": "water",
+     "shape": "box",
+     "centre": [
+      -7.25,
+      -1.21,
+      0.4
+     ],
+     "size": [
+      3.5,
+      0.02,
+      7.2
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": ""
+    },
+    {
+     "name": "Water round the forecourt, right",
+     "kind": "water",
+     "shape": "box",
+     "centre": [
+      7.25,
+      -1.21,
+      0.4
+     ],
+     "size": [
+      3.5,
+      0.02,
+      7.2
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": ""
+    },
+    {
+     "name": "Temple front, base tier, left",
+     "kind": "wall",
+     "shape": "box",
+     "centre": [
+      -3.75,
+      0.55,
+      -0.35
+     ],
+     "size": [
+      3.5,
+      1.1,
+      1.3
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": "11 wide over all (inventory). Ripple-ring relief panels on its face."
+    },
+    {
+     "name": "Temple front, base tier, right",
+     "kind": "wall",
+     "shape": "box",
+     "centre": [
+      3.75,
+      0.55,
+      -0.35
+     ],
+     "size": [
+      3.5,
+      1.1,
+      1.3
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": ""
+    },
+    {
+     "name": "Temple front, second tier, left",
+     "kind": "wall",
+     "shape": "box",
+     "centre": [
+      -3.325,
+      1.725,
+      -1.15
+     ],
+     "size": [
+      2.65,
+      1.25,
+      1.3
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": ""
+    },
+    {
+     "name": "Temple front, second tier, right",
+     "kind": "wall",
+     "shape": "box",
+     "centre": [
+      3.325,
+      1.725,
+      -1.15
+     ],
+     "size": [
+      2.65,
+      1.25,
+      1.3
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": ""
+    },
+    {
+     "name": "Temple front, third tier, left",
+     "kind": "wall",
+     "shape": "box",
+     "centre": [
+      -3.15,
+      3.05,
+      -1.95
+     ],
+     "size": [
+      2.3,
+      1.4,
+      1.3
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": ""
+    },
+    {
+     "name": "Temple front, third tier, right",
+     "kind": "wall",
+     "shape": "box",
+     "centre": [
+      3.15,
+      3.05,
+      -1.95
+     ],
+     "size": [
+      2.3,
+      1.4,
+      1.3
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": ""
+    },
+    {
+     "name": "Top blocks, left",
+     "kind": "wall",
+     "shape": "box",
+     "centre": [
+      -2.9,
+      4.625,
+      -2.7
+     ],
+     "size": [
+      2.0,
+      1.75,
+      1.0
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": "Two groups of three blocks (inventory). Top at 5.5."
+    },
+    {
+     "name": "Top blocks, right",
+     "kind": "wall",
+     "shape": "box",
+     "centre": [
+      2.9,
+      4.625,
+      -2.7
+     ],
+     "size": [
+      2.0,
+      1.75,
+      1.0
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": ""
+    },
+    {
+     "name": "Door jamb, left",
+     "kind": "wall",
+     "shape": "box",
+     "centre": [
+      -1.75,
+      1.5,
+      -0.2
+     ],
+     "size": [
+      0.5,
+      3.0,
+      1.6
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": "Opening 3.0 wide, 3.0 high (inventory)."
+    },
+    {
+     "name": "Door jamb, right",
+     "kind": "wall",
+     "shape": "box",
+     "centre": [
+      1.75,
+      1.5,
+      -0.2
+     ],
+     "size": [
+      0.5,
+      3.0,
+      1.6
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": ""
+    },
+    {
+     "name": "Door lintel",
+     "kind": "wall",
+     "shape": "box",
+     "centre": [
+      0.0,
+      3.375,
+      -0.2
+     ],
+     "size": [
+      4.0,
+      0.75,
+      1.6
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": ""
+    },
+    {
+     "name": "Wall above the lintel",
+     "kind": "wall",
+     "shape": "box",
+     "centre": [
+      0.0,
+      4.075,
+      -1.95
+     ],
+     "size": [
+      4.0,
+      0.65,
+      1.3
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": "Under the tree."
+    },
+    {
+     "name": "Round stone door",
+     "kind": "prop",
+     "shape": "cylinder",
+     "centre": [
+      0,
+      1.45,
+      -0.15
+     ],
+     "size": [
+      2.6,
+      2.6,
+      0.3
+     ],
+     "turn_y_deg": 0,
+     "moves": true,
+     "basis": "CHOSEN",
+     "note": "2.6 across (CHOSEN from 2.4 to 2.7), 0.3 thick. Rest: shut, centred in the opening. Travel: rolls 2.9 m to the walker's right (+x) into a pocket behind the right jamb. CHOSEN: picture 13 leaves the last gap at the door's right edge seen from inside, so the pocket is on the +x side. Socket hole 0.85 across, right through the door.",
+     "axis": "z",
+     "travel": [
+      2.9,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "Pocket for the round door",
+     "kind": "void",
+     "shape": "box",
+     "centre": [
+      2.9,
+      1.45,
+      -0.15
+     ],
+     "size": [
+      2.8,
+      2.9,
+      0.3
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": "Slot inside the right jamb and base tiers. No picture shows a slot."
+    },
+    {
+     "name": "Leafy vines and hanging roots over the door",
+     "kind": "prop",
+     "shape": "box",
+     "centre": [
+      -0.6,
+      1.8,
+      0.25
+     ],
+     "size": [
+      1.8,
+      3.2,
+      0.4
+     ],
+     "turn_y_deg": 0,
+     "moves": true,
+     "basis": "ESTIMATED",
+     "note": "About 12 leafy strands over the left half and 15 thin roots (picture 05). Hacked off by the walker; they fall up to 3 m."
+    },
+    {
+     "name": "Giant tree on the roof (front trunk)",
+     "kind": "tree",
+     "shape": "cylinder",
+     "centre": [
+      -0.1,
+      11.875,
+      -2.0
+     ],
+     "size": [
+      2.5,
+      16.25,
+      2.5
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": "2.5 thick at the roof line (inventory). Roots up to 0.4 thick pour over the lintel and both sides. See choices: one tree or two.",
+     "axis": "y"
+    },
+    {
+     "name": "Trunk in the fog, left of the front",
+     "kind": "tree",
+     "shape": "cylinder",
+     "centre": [
+      -7.6,
+      6.9,
+      -1.5
+     ],
+     "size": [
+      1.8,
+      18.2,
+      1.8
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": "Picture 05. Width is at the water line; the trunk narrows to about 0.4 of it above the buttress. Top is out of every frame: 16 m is CHOSEN.",
+     "axis": "y"
+    },
+    {
+     "name": "Trunk in the fog, right of the front",
+     "kind": "tree",
+     "shape": "cylinder",
+     "centre": [
+      7.8,
+      6.9,
+      0.5
+     ],
+     "size": [
+      1.8,
+      18.2,
+      1.8
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": "Picture 05. Width is at the water line; the trunk narrows to about 0.4 of it above the buttress. Top is out of every frame: 16 m is CHOSEN.",
+     "axis": "y"
+    }
+   ],
+   "openings": [
+    {
+     "name": "Round door opening",
+     "centre": [
+      0,
+      1.5,
+      0
+     ],
+     "width": 3.0,
+     "height": 3.0,
+     "leads_to": "5",
+     "basis": "ESTIMATED"
+    }
+   ],
+   "path": [
+    {
+     "p": [
+      0,
+      0,
+      1.2
+     ],
+     "stop_s": 17,
+     "note": "Hack the vines off the door (6 s). Fit the stone disc into the socket and turn it with both hands (6 s). The door rolls aside (5 s)."
+    },
+    {
+     "p": [
+      0,
+      0,
+      0
+     ],
+     "stop_s": 0,
+     "note": "Through the door."
+    }
+   ],
+   "fires": [],
+   "cameras": [
+    {
+     "picture": "references/drafts/scene-round-1/Swamp Temple Expedition - SR1 05 Gate - 2720x1530.png",
+     "scene": "05 The gate",
+     "picture_size": [
+      2720,
+      1530
+     ],
+     "p": [
+      -0.08,
+      1.07,
+      12.5
+     ],
+     "look_at": [
+      -0.076,
+      1.43,
+      7.513
+     ],
+     "vfov_deg": 29.16,
+     "fit": "MEASURED over 11 points: mean 40 px (1.5 percent of width), worst 72 px (2.6 percent) at base tier right foot. Passes.",
+     "fit_numbers": {
+      "points": 11,
+      "mean_px": 40.4,
+      "worst_px": 71.8,
+      "mean_pct": 1.48,
+      "worst_pct": 2.64,
+      "passes": true
+     }
+    }
+   ],
+   "unit": "gate",
+   "floor_y": 0,
+   "floor_note": "forecourt paving",
+   "water_note": "Beside the forecourt only; the forecourt is dry.",
+   "doors": [
+    {
+     "name": "Round door opening",
+     "p": [
+      0,
+      1.5,
+      0
+     ],
+     "width": 3.0,
+     "height": 3.0,
+     "from_unit": "gate",
+     "to_unit": "logrun"
+    }
+   ],
+   "obstacles": []
+  },
+  {
+   "id": "5",
+   "name": "The log run",
+   "bounds": {
+    "min": [
+     -1.85,
+     -0.3,
+     -13.0
+    ],
+    "max": [
+     1.85,
+     3.7,
+     -1.0
+    ]
+   },
+   "note": "Straight corridor on the temple axis, 12 long (CHOSEN from 12 to 20), 2.5 wide, 3.2 high (inventory). Floor y 0. Escape: passed through again (ruling). RULED: the logs are not a trap then; a log still hanging hangs dead, a cut one lies fallen. Water knee-deep and rising. RULED (Dec 2): the three logs are passed in one go. 0.4 m lies between them: no place to wait. Each log swings opposite to the one before it, about 3 s a swing on its 2.2 m ropes; 2.0 m at 1.3 m/s is half a swing, so a walker who goes as the first log swings clear meets each next log swinging clear. The builder tunes swing time, phase and width, and logs it. A rope may still be cut and the log crashes down.",
+   "solids": [
+    {
+     "name": "Floor slabs",
+     "kind": "floor",
+     "shape": "box",
+     "centre": [
+      0.0,
+      -0.15,
+      -7.0
+     ],
+     "size": [
+      2.5,
+      0.3,
+      12.0
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": ""
+    },
+    {
+     "name": "Left wall",
+     "kind": "wall",
+     "shape": "box",
+     "centre": [
+      -1.55,
+      1.6,
+      -7.0
+     ],
+     "size": [
+      0.6,
+      3.2,
+      12.0
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": ""
+    },
+    {
+     "name": "Right wall",
+     "kind": "wall",
+     "shape": "box",
+     "centre": [
+      1.55,
+      1.6,
+      -7.0
+     ],
+     "size": [
+      0.6,
+      3.2,
+      12.0
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": ""
+    },
+    {
+     "name": "Roof slabs, near",
+     "kind": "ceiling",
+     "shape": "box",
+     "centre": [
+      0.0,
+      3.45,
+      -4.35
+     ],
+     "size": [
+      3.7,
+      0.5,
+      6.7
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": ""
+    },
+    {
+     "name": "Roof slabs, far",
+     "kind": "ceiling",
+     "shape": "box",
+     "centre": [
+      0.0,
+      3.45,
+      -11.35
+     ],
+     "size": [
+      3.7,
+      0.5,
+      3.3
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": ""
+    },
+    {
+     "name": "Hole in the roof",
+     "kind": "void",
+     "shape": "box",
+     "centre": [
+      0.0,
+      3.45,
+      -8.7
+     ],
+     "size": [
+      2.5,
+      0.5,
+      2.0
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": "2 long, full width, about half way (inventory). Just beyond the piers (picture 06)."
+    },
+    {
+     "name": "Wall pier, left",
+     "kind": "pillar",
+     "shape": "box",
+     "centre": [
+      -1.175,
+      1.6,
+      -7.45
+     ],
+     "size": [
+      0.15,
+      3.2,
+      0.5
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": "0.5 wide. Proud 0.15 (CHOSEN; the inventory reads 0.4, which would leave 1.7 m clear)."
+    },
+    {
+     "name": "Wall pier, right",
+     "kind": "pillar",
+     "shape": "box",
+     "centre": [
+      1.175,
+      1.6,
+      -7.45
+     ],
+     "size": [
+      0.15,
+      3.2,
+      0.5
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": ""
+    },
+    {
+     "name": "Beam between the piers",
+     "kind": "ceiling",
+     "shape": "box",
+     "centre": [
+      0.0,
+      3.05,
+      -7.45
+     ],
+     "size": [
+      2.5,
+      0.3,
+      0.5
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": "Picture 06."
+    },
+    {
+     "name": "Spiked log 1",
+     "kind": "prop",
+     "shape": "cylinder",
+     "centre": [
+      0,
+      1.0,
+      -2.4
+     ],
+     "size": [
+      0.45,
+      0.45,
+      1.6
+     ],
+     "turn_y_deg": 0,
+     "moves": true,
+     "basis": "CHOSEN",
+     "note": "0.45 thick, 1.6 long (CHOSEN from 1.6 to 2.2), lying along the corridor, centre 1.0 above the floor. Rest: hanging on the axis. Travel: swings across the corridor about 0.8 m to each side (CHOSEN; a still cannot show it). Two ropes 0.05 thick, 2.2 long, to the roof. When its ropes are cut it drops 0.78 m to the floor. Logs are 2.0 m apart (CHOSEN); picture 06 has them 1 to 1.5 m apart.",
+     "axis": "z",
+     "length": 1.6,
+     "travel": [
+      0.8,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "Spiked log 2",
+     "kind": "prop",
+     "shape": "cylinder",
+     "centre": [
+      0,
+      0.8,
+      -4.4
+     ],
+     "size": [
+      0.45,
+      0.45,
+      1.6
+     ],
+     "turn_y_deg": 0,
+     "moves": true,
+     "basis": "CHOSEN",
+     "note": "0.45 thick, 1.6 long (CHOSEN from 1.6 to 2.2), lying along the corridor, centre 0.8 above the floor. Rest: hanging on the axis. Travel: swings across the corridor about 0.8 m to each side (CHOSEN; a still cannot show it). Two ropes 0.05 thick, 2.2 long, to the roof. When its ropes are cut it drops 0.58 m to the floor. Logs are 2.0 m apart (CHOSEN); picture 06 has them 1 to 1.5 m apart.",
+     "axis": "z",
+     "length": 1.6,
+     "travel": [
+      0.8,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "Spiked log 3",
+     "kind": "prop",
+     "shape": "cylinder",
+     "centre": [
+      0,
+      1.2,
+      -6.4
+     ],
+     "size": [
+      0.45,
+      0.45,
+      1.6
+     ],
+     "turn_y_deg": 0,
+     "moves": true,
+     "basis": "CHOSEN",
+     "note": "0.45 thick, 1.6 long (CHOSEN from 1.6 to 2.2), lying along the corridor, centre 1.2 above the floor. Rest: hanging on the axis. Travel: swings across the corridor about 0.8 m to each side (CHOSEN; a still cannot show it). Two ropes 0.05 thick, 2.2 long, to the roof. When its ropes are cut it drops 0.97 m to the floor. Logs are 2.0 m apart (CHOSEN); picture 06 has them 1 to 1.5 m apart.",
+     "axis": "z",
+     "length": 1.6,
+     "travel": [
+      0.8,
+      0,
+      0
+     ]
+    }
+   ],
+   "openings": [
+    {
+     "name": "From the round door",
+     "centre": [
+      0,
+      1.5,
+      -1.0
+     ],
+     "width": 2.5,
+     "height": 3.0,
+     "leads_to": "4",
+     "basis": "CHOSEN"
+    },
+    {
+     "name": "To the hall of roots",
+     "centre": [
+      0,
+      1.6,
+      -13.0
+     ],
+     "width": 2.5,
+     "height": 3.2,
+     "leads_to": "6",
+     "basis": "CHOSEN"
+    }
+   ],
+   "path": [
+    {
+     "p": [
+      0,
+      0,
+      -0.6
+     ],
+     "stop_s": 6,
+     "note": "Just inside the round door: watch the logs swing and pick the moment (6 s)."
+    },
+    {
+     "p": [
+      0,
+      0,
+      -3.4
+     ],
+     "stop_s": 0,
+     "note": "Between the first and second log: 0.4 m, not a place to wait. Or cut a rope and the log crashes down."
+    },
+    {
+     "p": [
+      0,
+      0,
+      -5.4
+     ],
+     "stop_s": 0,
+     "note": "Between the second and third log: not a place to wait."
+    },
+    {
+     "p": [
+      0,
+      0,
+      -7.6
+     ],
+     "stop_s": 0,
+     "note": "Past the piers, under the hole in the roof."
+    },
+    {
+     "p": [
+      0,
+      0,
+      -13.0
+     ],
+     "stop_s": 0,
+     "note": "End of the corridor."
+    }
+   ],
+   "fires": [
+    {
+     "name": "Hole in the roof of the log run",
+     "p": [
+      0,
+      3.45,
+      -8.7
+     ],
+     "state": "sun shaft",
+     "note": "Shaft fans down and to the right across the logs (picture 06)."
+    }
+   ],
+   "cameras": [
+    {
+     "picture": "references/drafts/scene-round-1/Swamp Temple Expedition - SR1 06 Log Run - 2480x1395.png",
+     "scene": "06 The log run",
+     "picture_size": [
+      2480,
+      1395
+     ],
+     "p": [
+      -0.076,
+      0.822,
+      -1.15
+     ],
+     "look_at": [
+      0.169,
+      1.214,
+      -6.129
+     ],
+     "vfov_deg": 39.05,
+     "fit": "MEASURED over 8 points: mean 54 px (2.2 percent of width), worst 77 px (3.1 percent) at left pier at the roof. Passes.",
+     "fit_numbers": {
+      "points": 8,
+      "mean_px": 53.8,
+      "worst_px": 76.5,
+      "mean_pct": 2.17,
+      "worst_pct": 3.09,
+      "passes": true
+     },
+     "moved": [
+      "Round stone door"
+     ],
+     "offsets": {
+      "Spiked log 1": [
+       -0.8,
+       0.2,
+       0
+      ],
+      "Spiked log 3": [
+       0.8,
+       0.2,
+       0
+      ]
+     },
+     "note": "ESTIMATED from the picture: the first log is drawn swung to the left wall and the third to the right wall; the second hangs near the middle. Held inside the corridor, just past the round door, which is drawn rolled open for this view. Left free, the solve backs out through the doorway with a longer lens."
+    }
+   ],
+   "unit": "logrun",
+   "floor_y": 0,
+   "floor_note": "floor slabs",
+   "water_level_y": null,
+   "water_note": "Dry on the way in.",
+   "doors": [
+    {
+     "name": "From the round door",
+     "p": [
+      0,
+      1.5,
+      -1.0
+     ],
+     "width": 2.5,
+     "height": 3.0,
+     "from_unit": "logrun",
+     "to_unit": "gate"
+    },
+    {
+     "name": "To the hall of roots",
+     "p": [
+      0,
+      1.6,
+      -13.0
+     ],
+     "width": 2.5,
+     "height": 3.2,
+     "from_unit": "logrun",
+     "to_unit": "roots"
+    }
+   ],
+   "obstacles": [
+    {
+     "name": "The spiked logs",
+     "start_point": [
+      0,
+      0,
+      -0.6
+     ],
+     "start_unit": "logrun",
+     "faces": [
+      0,
+      0,
+      -1
+     ],
+     "basis": "CHOSEN",
+     "note": "A walker hit by a log is set back to just inside the round door, on the sill, 1.0 m before the near end of the first log (z -1.6). The point stands on the gate's sill, 0.4 m outside the log run's box, on purpose."
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "name": "The hall of roots",
+   "bounds": {
+    "min": [
+     -3.3,
+     -0.3,
+     -28.0
+    ],
+    "max": [
+     3.3,
+     6.9,
+     -13.0
+    ]
+   },
+   "note": "Straight hall on the axis, 15 long, 5 wide (CHOSEN from 4 to 5.5), 6.5 to the crown. Floor y 0. Escape: blocks fall from the roof, water bursts in through both side walls about 2.5 to 3 m up, floor awash; per ruling the round door is not here.",
+   "solids": [
+    {
+     "name": "Floor slabs",
+     "kind": "floor",
+     "shape": "box",
+     "centre": [
+      0.0,
+      -0.15,
+      -20.5
+     ],
+     "size": [
+      5.0,
+      0.3,
+      15.0
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": ""
+    },
+    {
+     "name": "Left wall",
+     "kind": "wall",
+     "shape": "box",
+     "centre": [
+      -2.9,
+      3.25,
+      -20.5
+     ],
+     "size": [
+      0.8,
+      6.5,
+      15.0
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": ""
+    },
+    {
+     "name": "Right wall, lower",
+     "kind": "wall",
+     "shape": "box",
+     "centre": [
+      2.9,
+      2.45,
+      -20.5
+     ],
+     "size": [
+      0.8,
+      4.9,
+      15.0
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": ""
+    },
+    {
+     "name": "Right wall, upper, near",
+     "kind": "wall",
+     "shape": "box",
+     "centre": [
+      2.9,
+      5.7,
+      -15.0
+     ],
+     "size": [
+      0.8,
+      1.6,
+      4.0
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": ""
+    },
+    {
+     "name": "Right wall, upper, far",
+     "kind": "wall",
+     "shape": "box",
+     "centre": [
+      2.9,
+      5.7,
+      -23.0
+     ],
+     "size": [
+      0.8,
+      1.6,
+      10.0
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": ""
+    },
+    {
+     "name": "Gap high in the right wall",
+     "kind": "void",
+     "shape": "box",
+     "centre": [
+      2.9,
+      2.72,
+      -18.05
+     ],
+     "size": [
+      0.8,
+      1.0,
+      1.0
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": "1 across (inventory). A second shaft comes in here and lands on the floor mid hall. Placed from picture 07 by its solved camera, so it is not a check on that camera."
+    },
+    {
+     "name": "Stepped vault, course 1, left",
+     "kind": "ceiling",
+     "shape": "box",
+     "centre": [
+      -2.2,
+      4.415,
+      -20.5
+     ],
+     "size": [
+      0.6,
+      0.83,
+      15.0
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": "Stepped stone vault, crown at 6.5 (CHOSEN from 6 to 7)."
+    },
+    {
+     "name": "Stepped vault, course 1, right",
+     "kind": "ceiling",
+     "shape": "box",
+     "centre": [
+      2.2,
+      4.415,
+      -20.5
+     ],
+     "size": [
+      0.6,
+      0.83,
+      15.0
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": ""
+    },
+    {
+     "name": "Stepped vault, course 2, left",
+     "kind": "ceiling",
+     "shape": "box",
+     "centre": [
+      -1.9,
+      5.245,
+      -20.5
+     ],
+     "size": [
+      1.2,
+      0.83,
+      15.0
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": ""
+    },
+    {
+     "name": "Stepped vault, course 2, right",
+     "kind": "ceiling",
+     "shape": "box",
+     "centre": [
+      1.9,
+      5.245,
+      -20.5
+     ],
+     "size": [
+      1.2,
+      0.83,
+      15.0
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": ""
+    },
+    {
+     "name": "Stepped vault, course 3, left",
+     "kind": "ceiling",
+     "shape": "box",
+     "centre": [
+      -1.6,
+      6.075,
+      -20.5
+     ],
+     "size": [
+      1.8,
+      0.83,
+      15.0
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": ""
+    },
+    {
+     "name": "Stepped vault, course 3, right",
+     "kind": "ceiling",
+     "shape": "box",
+     "centre": [
+      1.6,
+      6.075,
+      -20.5
+     ],
+     "size": [
+      1.8,
+      0.83,
+      15.0
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": ""
+    },
+    {
+     "name": "Vault crown, entry end",
+     "kind": "ceiling",
+     "shape": "box",
+     "centre": [
+      0.0,
+      6.7,
+      -17.25
+     ],
+     "size": [
+      1.4,
+      0.4,
+      8.5
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": ""
+    },
+    {
+     "name": "Vault crown, middle",
+     "kind": "ceiling",
+     "shape": "box",
+     "centre": [
+      0.0,
+      6.7,
+      -24.75
+     ],
+     "size": [
+      1.4,
+      0.4,
+      2.9
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": ""
+    },
+    {
+     "name": "Near hole in the roof",
+     "kind": "void",
+     "shape": "box",
+     "centre": [
+      0.3,
+      6.7,
+      -21.95
+     ],
+     "size": [
+      1.4,
+      0.4,
+      1.8
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": "1.5 to 2 across (inventory). Its place along the hall is CHOSEN from picture 07. Placed from picture 07 by its solved camera, so it is not a check on that camera."
+    },
+    {
+     "name": "Hole in the roof above the webs",
+     "kind": "void",
+     "shape": "box",
+     "centre": [
+      0.0,
+      6.7,
+      -27.1
+     ],
+     "size": [
+      1.4,
+      0.4,
+      1.8
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": ""
+    },
+    {
+     "name": "Far wall, left of the way on",
+     "kind": "wall",
+     "shape": "box",
+     "centre": [
+      -1.85,
+      3.25,
+      -28.3
+     ],
+     "size": [
+      1.3,
+      6.5,
+      0.6
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": "No picture shows what is behind the webs."
+    },
+    {
+     "name": "Far wall, right of the way on",
+     "kind": "wall",
+     "shape": "box",
+     "centre": [
+      1.85,
+      3.25,
+      -28.3
+     ],
+     "size": [
+      1.3,
+      6.5,
+      0.6
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": ""
+    },
+    {
+     "name": "Far wall, above the way on",
+     "kind": "wall",
+     "shape": "box",
+     "centre": [
+      0.0,
+      4.95,
+      -28.3
+     ],
+     "size": [
+      2.4,
+      3.1,
+      0.6
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": ""
+    },
+    {
+     "name": "Entry wall, left of the way in",
+     "kind": "wall",
+     "shape": "box",
+     "centre": [
+      -1.875,
+      3.25,
+      -12.7
+     ],
+     "size": [
+      1.25,
+      6.5,
+      0.6
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": "The join to the log run is not pictured."
+    },
+    {
+     "name": "Entry wall, right of the way in",
+     "kind": "wall",
+     "shape": "box",
+     "centre": [
+      1.875,
+      3.25,
+      -12.7
+     ],
+     "size": [
+      1.25,
+      6.5,
+      0.6
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": ""
+    },
+    {
+     "name": "Entry wall, above the way in",
+     "kind": "wall",
+     "shape": "box",
+     "centre": [
+      0.0,
+      4.85,
+      -12.7
+     ],
+     "size": [
+      2.5,
+      3.3,
+      0.6
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": ""
+    },
+    {
+     "name": "Square pier, left 1",
+     "kind": "pillar",
+     "shape": "box",
+     "centre": [
+      -2.35,
+      2.0,
+      -15.0
+     ],
+     "size": [
+      0.3,
+      4.0,
+      0.8
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": "0.8 wide (inventory), 0.3 proud (CHOSEN). Ripple-ring reliefs on the left ones."
+    },
+    {
+     "name": "Square pier, left 2",
+     "kind": "pillar",
+     "shape": "box",
+     "centre": [
+      -2.35,
+      2.0,
+      -19.5
+     ],
+     "size": [
+      0.3,
+      4.0,
+      0.8
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": ""
+    },
+    {
+     "name": "Square pier, left 3",
+     "kind": "pillar",
+     "shape": "box",
+     "centre": [
+      -2.35,
+      2.0,
+      -24.0
+     ],
+     "size": [
+      0.3,
+      4.0,
+      0.8
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": ""
+    },
+    {
+     "name": "Square pier, right 1",
+     "kind": "pillar",
+     "shape": "box",
+     "centre": [
+      2.35,
+      2.0,
+      -15.0
+     ],
+     "size": [
+      0.3,
+      4.0,
+      0.8
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": ""
+    },
+    {
+     "name": "Square pier, right 2",
+     "kind": "pillar",
+     "shape": "box",
+     "centre": [
+      2.35,
+      2.0,
+      -19.5
+     ],
+     "size": [
+      0.3,
+      4.0,
+      0.8
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": ""
+    },
+    {
+     "name": "Square pier, right 3",
+     "kind": "pillar",
+     "shape": "box",
+     "centre": [
+      2.35,
+      2.0,
+      -24.0
+     ],
+     "size": [
+      0.3,
+      4.0,
+      0.8
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": ""
+    },
+    {
+     "name": "Hanging roots, thick, near left",
+     "kind": "root",
+     "shape": "box",
+     "centre": [
+      -1.7,
+      2.75,
+      -15.25
+     ],
+     "size": [
+      1.4,
+      5.5,
+      2.5
+     ],
+     "turn_y_deg": 0,
+     "moves": true,
+     "basis": "ESTIMATED",
+     "note": "About 40 thick strands, 3 to 6 long. Cut by the walker; pieces fall."
+    },
+    {
+     "name": "Hanging roots, thin, across the hall",
+     "kind": "root",
+     "shape": "box",
+     "centre": [
+      0.0,
+      3.15,
+      -20.45
+     ],
+     "size": [
+      4.4,
+      5.7,
+      0.3
+     ],
+     "turn_y_deg": 0,
+     "moves": true,
+     "basis": "ESTIMATED",
+     "note": "About 60 thin strands across the hall. Cut by the walker."
+    },
+    {
+     "name": "Hanging roots, thick, right (over the murals)",
+     "kind": "root",
+     "shape": "box",
+     "centre": [
+      2.05,
+      2.75,
+      -16.1
+     ],
+     "size": [
+      0.7,
+      5.5,
+      3.0
+     ],
+     "turn_y_deg": 0,
+     "moves": true,
+     "basis": "ESTIMATED",
+     "note": "5 thick strands in front of the painted reliefs on the right wall. Cut to uncover the murals."
+    },
+    {
+     "name": "Murals on the right wall",
+     "kind": "prop",
+     "shape": "box",
+     "centre": [
+      2.475,
+      1.7,
+      -16.1
+     ],
+     "size": [
+      0.05,
+      1.8,
+      3.0
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": "Three painted reliefs and blocks, 0.7 to 1.0 across each."
+    },
+    {
+     "name": "Roots sprawling over the floor on the path",
+     "kind": "root",
+     "shape": "box",
+     "centre": [
+      0.3,
+      0.05,
+      -16.5
+     ],
+     "size": [
+      3.0,
+      0.1,
+      0.4
+     ],
+     "turn_y_deg": 30,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": "About 12 in all, up to 0.12 thick; the path steps over them."
+    },
+    {
+     "name": "Webs across the far end",
+     "kind": "prop",
+     "shape": "box",
+     "centre": [
+      0.0,
+      2.5,
+      -27.05
+     ],
+     "size": [
+      4.0,
+      5.0,
+      0.3
+     ],
+     "turn_y_deg": 0,
+     "moves": true,
+     "basis": "ESTIMATED",
+     "note": "3 to 4 wide, 5 high (inventory). Cut into by the walker."
+    },
+    {
+     "name": "Web sheets on the left wall",
+     "kind": "prop",
+     "shape": "box",
+     "centre": [
+      -2.4,
+      2.5,
+      -20.0
+     ],
+     "size": [
+      0.2,
+      4.0,
+      4.0
+     ],
+     "turn_y_deg": 0,
+     "moves": true,
+     "basis": "ESTIMATED",
+     "note": "Picture 08."
+    },
+    {
+     "name": "Giant spider",
+     "kind": "prop",
+     "shape": "box",
+     "centre": [
+      0,
+      4.5,
+      -27.0
+     ],
+     "size": [
+      1.2,
+      0.8,
+      1.7
+     ],
+     "turn_y_deg": 0,
+     "moves": true,
+     "basis": "ESTIMATED",
+     "note": "Body about 1.2 wide, leg span about 2.6 (read from picture 08; the design study was not opened). Rest: in the webs at the far end, 4.5 up. Travel: drops 4 m to the floor, then comes up the hall about 8.5 m to the fight place at z -18.5 (picture 08). Rears before each strike. The walker's fight stop is at z -16.0, 2.5 m before it.",
+     "travel": [
+      0,
+      -3.9,
+      8.5
+     ]
+    }
+   ],
+   "openings": [
+    {
+     "name": "From the log run",
+     "centre": [
+      0,
+      1.6,
+      -13.0
+     ],
+     "width": 2.5,
+     "height": 3.2,
+     "leads_to": "5",
+     "basis": "CHOSEN"
+    },
+    {
+     "name": "Way on behind the webs",
+     "centre": [
+      0,
+      1.7,
+      -28.0
+     ],
+     "width": 2.4,
+     "height": 3.4,
+     "leads_to": "7",
+     "basis": "CHOSEN"
+    }
+   ],
+   "path": [
+    {
+     "p": [
+      0,
+      0,
+      -14.6
+     ],
+     "stop_s": 6,
+     "note": "Cut the hanging roots on the right (6 s)."
+    },
+    {
+     "p": [
+      0.8,
+      0,
+      -16.0
+     ],
+     "stop_s": 5,
+     "note": "Hold the lantern up to the murals (5 s)."
+    },
+    {
+     "p": [
+      0,
+      0,
+      -20.0
+     ],
+     "stop_s": 2,
+     "note": "Cut through the thin roots (2 s)."
+    },
+    {
+     "p": [
+      0,
+      0,
+      -25.6
+     ],
+     "stop_s": 4,
+     "note": "Cut into the webs (4 s). The spider drops."
+    },
+    {
+     "p": [
+      0,
+      0,
+      -16.0
+     ],
+     "stop_s": 25,
+     "note": "Back up the hall as the spider comes, to the near end by the murals. Fight: it rears, step back, hit it; three or four hits (25 s). The spider stands at z -18.5, 2.5 m off (picture 08)."
+    },
+    {
+     "p": [
+      0,
+      0,
+      -27.0
+     ],
+     "stop_s": 0,
+     "note": "Through the cut webs."
+    },
+    {
+     "p": [
+      0,
+      0,
+      -28.0
+     ],
+     "stop_s": 0,
+     "note": ""
+    }
+   ],
+   "fires": [
+    {
+     "name": "Near hole in the roof of the hall",
+     "p": [
+      0,
+      6.7,
+      -22.4
+     ],
+     "state": "sun shaft",
+     "note": "One shaft straight down the middle of the hall."
+    },
+    {
+     "name": "Gap high in the right wall",
+     "p": [
+      2.9,
+      5.4,
+      -17.5
+     ],
+     "state": "sun shaft",
+     "note": "Slants down to the left; bright patch about 2 m long on the floor near (0.6, 0, -17.5)."
+    },
+    {
+     "name": "Hole in the roof above the webs",
+     "p": [
+      0,
+      6.7,
+      -27.1
+     ],
+     "state": "sun shaft",
+     "note": "A soft glow through the webs."
+    }
+   ],
+   "cameras": [
+    {
+     "picture": "references/drafts/scene-round-1/Swamp Temple Expedition - SR1 07 Hall of Roots - 2720x1530.png",
+     "scene": "07 The hall of roots",
+     "picture_size": [
+      2720,
+      1530
+     ],
+     "p": [
+      0.075,
+      0.275,
+      -15.086
+     ],
+     "look_at": [
+      -0.107,
+      1.506,
+      -19.928
+     ],
+     "vfov_deg": 58.84,
+     "fit": "MEASURED over 5 points: mean 24 px (0.9 percent of width), worst 47 px (1.7 percent) at far end floor left. Passes. Placed from this picture, not a check on it: near roof hole. Placed from this picture, not a check on it: gap high in the right wall.",
+     "fit_numbers": {
+      "points": 5,
+      "mean_px": 24.2,
+      "worst_px": 47.4,
+      "mean_pct": 0.89,
+      "worst_pct": 1.74,
+      "passes": true
+     },
+     "hidden": [
+      "Hanging roots, thin, across the hall"
+     ],
+     "note": "The thin curtain of roots across the hall is left out of the grey view; the picture sees through it. The solve puts this camera low (about 0.3 m over the floor) with a wide lens. Held at eye height it does not pass (worst 161 px). Only five fixed points."
+    },
+    {
+     "picture": "references/drafts/scene-round-1/Swamp Temple Expedition - SR1 08 Spider - 2720x1530.png",
+     "scene": "08 The spider",
+     "picture_size": [
+      2720,
+      1530
+     ],
+     "p": [
+      0.075,
+      0.275,
+      -15.086
+     ],
+     "look_at": [
+      -0.107,
+      1.506,
+      -19.928
+     ],
+     "vfov_deg": 58.84,
+     "fit": "Takes the solved camera of picture 07. MEASURED: the right wall of this picture sits 0 px across and 0 px up or down from where 07 has it (match score 1.00). Fit of 07: mean 24 px, worst 47 px (1.74 percent of width). Passes.",
+     "fit_numbers": {
+      "same_as": "07",
+      "wall_shift_px": [
+       0,
+       0
+      ],
+      "mean_px": 24.2,
+      "worst_px": 47.4,
+      "mean_pct": 0.89,
+      "worst_pct": 1.74,
+      "passes": true
+     },
+     "hidden": [
+      "Hanging roots, thin, across the hall"
+     ],
+     "note": "The thin curtain of roots across the hall is left out of the grey view; the picture sees through it. The solve puts this camera low (about 0.3 m over the floor) with a wide lens. Held at eye height it does not pass (worst 161 px). Only five fixed points."
+    }
+   ],
+   "unit": "roots",
+   "floor_y": 0,
+   "floor_note": "floor slabs",
+   "water_level_y": null,
+   "water_note": "Dry on the way in.",
+   "doors": [
+    {
+     "name": "From the log run",
+     "p": [
+      0,
+      1.6,
+      -13.0
+     ],
+     "width": 2.5,
+     "height": 3.2,
+     "from_unit": "roots",
+     "to_unit": "logrun"
+    },
+    {
+     "name": "Way on behind the webs",
+     "p": [
+      0,
+      1.7,
+      -28.0
+     ],
+     "width": 2.4,
+     "height": 3.4,
+     "from_unit": "roots",
+     "to_unit": "flooded"
+    }
+   ],
+   "obstacles": [
+    {
+     "name": "The spider",
+     "start_point": [
+      0,
+      0,
+      -25.6
+     ],
+     "start_unit": "roots",
+     "faces": [
+      0,
+      0,
+      -1
+     ],
+     "basis": "CHOSEN",
+     "note": "A walker beaten by the spider is set back to the cut webs, where the fight starts. The spider is whole again, back up in the webs, and drops again a beat (not under 1 s, set and logged by the builder) after the walker's return; hits landed before do not count. What was cut stays cut. The fight itself is 9.6 m back up the hall: the walker at z -16.0, the spider at z -18.5."
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "name": "The flooded room",
+   "bounds": {
+    "min": [
+     -2.65,
+     -2.5,
+     -39.5
+    ],
+    "max": [
+     2.65,
+     3.4,
+     -28.6
+    ]
+   },
+   "water_level_y": -1.2,
+   "bed_y": -2.2,
+   "note": "7 long, 4.1 wide, 3.7 high (inventory). Its own water level is y -1.2, the same as the swamp (CHOSEN: the room floods because its floor is below the swamp). Floor y -2.2 where the walker wades: waist-deep, 1.0 m. RULED (third pass): the waist-deep floor is a wading ledge on three sides (landing at the foot of the stair, right wall, back wall, widened at the left end to the side doorway); everything else out to the left wall is a deep pool, floor y -3.2, 2.0 m under the surface, with a kerb along the edge; the walker looks into it and does not walk into it. The floor steps down 2.2 m from the hall on a stair behind the webs (CHOSEN). Escape: chest-deep (1.4 m, level y -0.8) and climbing when the walker comes back through.",
+   "solids": [
+    {
+     "name": "Step down 1",
+     "kind": "step",
+     "shape": "box",
+     "centre": [
+      0.0,
+      -1.35,
+      -28.75
+     ],
+     "size": [
+      2.4,
+      2.3,
+      0.3
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": "Eleven risers of 0.2 from the hall floor (y 0) to the room floor (y -2.2). Not pictured, except that picture 09 shows a sunken slab that reads as the last step. The water starts at step 6."
+    },
+    {
+     "name": "Step down 2",
+     "kind": "step",
+     "shape": "box",
+     "centre": [
+      0.0,
+      -1.45,
+      -29.05
+     ],
+     "size": [
+      2.4,
+      2.1,
+      0.3
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": ""
+    },
+    {
+     "name": "Step down 3",
+     "kind": "step",
+     "shape": "box",
+     "centre": [
+      0.0,
+      -1.55,
+      -29.35
+     ],
+     "size": [
+      2.4,
+      1.9,
+      0.3
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": ""
+    },
+    {
+     "name": "Step down 4",
+     "kind": "step",
+     "shape": "box",
+     "centre": [
+      0.0,
+      -1.65,
+      -29.65
+     ],
+     "size": [
+      2.4,
+      1.7,
+      0.3
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": ""
+    },
+    {
+     "name": "Step down 5",
+     "kind": "step",
+     "shape": "box",
+     "centre": [
+      0.0,
+      -1.75,
+      -29.95
+     ],
+     "size": [
+      2.4,
+      1.5,
+      0.3
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": ""
+    },
+    {
+     "name": "Step down 6",
+     "kind": "step",
+     "shape": "box",
+     "centre": [
+      0.0,
+      -1.85,
+      -30.25
+     ],
+     "size": [
+      2.4,
+      1.3,
+      0.3
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": ""
+    },
+    {
+     "name": "Step down 7",
+     "kind": "step",
+     "shape": "box",
+     "centre": [
+      0.0,
+      -1.95,
+      -30.55
+     ],
+     "size": [
+      2.4,
+      1.1,
+      0.3
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": ""
+    },
+    {
+     "name": "Step down 8",
+     "kind": "step",
+     "shape": "box",
+     "centre": [
+      0.0,
+      -2.05,
+      -30.85
+     ],
+     "size": [
+      2.4,
+      0.9,
+      0.3
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": ""
+    },
+    {
+     "name": "Step down 9",
+     "kind": "step",
+     "shape": "box",
+     "centre": [
+      0.0,
+      -2.15,
+      -31.15
+     ],
+     "size": [
+      2.4,
+      0.7,
+      0.3
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": ""
+    },
+    {
+     "name": "Step down 10",
+     "kind": "step",
+     "shape": "box",
+     "centre": [
+      0.0,
+      -2.25,
+      -31.45
+     ],
+     "size": [
+      2.4,
+      0.5,
+      0.3
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": ""
+    },
+    {
+     "name": "Stair side wall, left",
+     "kind": "wall",
+     "shape": "box",
+     "centre": [
+      -1.5,
+      0.6,
+      -30.25
+     ],
+     "size": [
+      0.6,
+      5.6,
+      3.3
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": ""
+    },
+    {
+     "name": "Stair side wall, right",
+     "kind": "wall",
+     "shape": "box",
+     "centre": [
+      1.5,
+      0.6,
+      -30.25
+     ],
+     "size": [
+      0.6,
+      5.6,
+      3.3
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": ""
+    },
+    {
+     "name": "Stair roof",
+     "kind": "ceiling",
+     "shape": "box",
+     "centre": [
+      0.0,
+      3.65,
+      -30.25
+     ],
+     "size": [
+      3.6,
+      0.5,
+      3.3
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": ""
+    },
+    {
+     "name": "Entry wall of the room above the stair mouth",
+     "kind": "wall",
+     "shape": "box",
+     "centre": [
+      0.0,
+      2.45,
+      -31.905
+     ],
+     "size": [
+      4.1,
+      1.9,
+      0.01
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": ""
+    },
+    {
+     "name": "Entry wall, left of the stair mouth",
+     "kind": "wall",
+     "shape": "box",
+     "centre": [
+      -1.925,
+      -0.35,
+      -31.6
+     ],
+     "size": [
+      1.45,
+      3.7,
+      0.6
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": ""
+    },
+    {
+     "name": "Entry wall, right of the stair mouth",
+     "kind": "wall",
+     "shape": "box",
+     "centre": [
+      1.925,
+      -0.35,
+      -31.6
+     ],
+     "size": [
+      1.45,
+      3.7,
+      0.6
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": ""
+    },
+    {
+     "name": "Wading ledge: landing at the foot of the stair",
+     "kind": "floor",
+     "shape": "box",
+     "centre": [
+      0.0,
+      -2.85,
+      -32.5
+     ],
+     "size": [
+      4.1,
+      1.3,
+      1.2
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "STATED",
+     "note": "RULED (third pass): the waist-deep floor is a wading ledge on three sides. Landing 1.2 deep across the width of the room."
+    },
+    {
+     "name": "Wading ledge: along the right wall",
+     "kind": "floor",
+     "shape": "box",
+     "centre": [
+      1.35,
+      -2.85,
+      -35.3
+     ],
+     "size": [
+      1.4,
+      1.3,
+      4.4
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "STATED",
+     "note": "1.4 wide (RULED about 1.3; CHOSEN 1.4 so that 0.9 m stays clear past the wall heads, which stand 0.35 m into it)."
+    },
+    {
+     "name": "Wading ledge: in front of the back wall",
+     "kind": "floor",
+     "shape": "box",
+     "centre": [
+      0.0,
+      -2.85,
+      -38.2
+     ],
+     "size": [
+      4.1,
+      1.3,
+      1.4
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "STATED",
+     "note": "1.4 deep (RULED about 1.3; CHOSEN 1.4 to match the right ledge). The two back rings and the far door are reached from it."
+    },
+    {
+     "name": "Wading ledge: back ledge widened at the left end to the side doorway",
+     "kind": "floor",
+     "shape": "box",
+     "centre": [
+      -1.35,
+      -2.85,
+      -36.75
+     ],
+     "size": [
+      1.4,
+      1.3,
+      1.5
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": "The side doorway (z -37.3 to -36.1) does not meet a 1.4 m back ledge, so the ledge is widened at the left end to z -36.0, 1.4 wide, as ruled."
+    },
+    {
+     "name": "Floor of the deep pool, main part",
+     "kind": "floor",
+     "shape": "box",
+     "centre": [
+      -0.7,
+      -3.35,
+      -34.55
+     ],
+     "size": [
+      2.7,
+      0.3,
+      2.9
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": "RULED (third pass): everything off the ledge, out to the left wall, is the deep pool, floor 2.0 m under the surface. The walker looks into it and does not walk into it."
+    },
+    {
+     "name": "Floor of the deep pool, far part",
+     "kind": "floor",
+     "shape": "box",
+     "centre": [
+      0.0,
+      -3.35,
+      -36.75
+     ],
+     "size": [
+      1.3,
+      0.3,
+      1.5
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": ""
+    },
+    {
+     "name": "Kerb along the landing",
+     "kind": "step",
+     "shape": "box",
+     "centre": [
+      -0.7,
+      -2.625,
+      -33.2
+     ],
+     "size": [
+      2.7,
+      1.15,
+      0.2
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": "RULED: a raised stone kerb under the water marks the edge of the ledge. 0.2 wide, top 0.15 above the ledge (CHOSEN). It stands on the pool side of the edge, so it takes no width from the ledge. The collider stops a step off it: see field \"walk_keep_out\"."
+    },
+    {
+     "name": "Kerb along the right ledge",
+     "kind": "step",
+     "shape": "box",
+     "centre": [
+      0.55,
+      -2.625,
+      -35.4
+     ],
+     "size": [
+      0.2,
+      1.15,
+      4.2
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": ""
+    },
+    {
+     "name": "Kerb along the back ledge",
+     "kind": "step",
+     "shape": "box",
+     "centre": [
+      0.0,
+      -2.625,
+      -37.4
+     ],
+     "size": [
+      0.9,
+      1.15,
+      0.2
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": ""
+    },
+    {
+     "name": "Kerb along the widened left end, side",
+     "kind": "step",
+     "shape": "box",
+     "centre": [
+      -0.55,
+      -2.625,
+      -36.75
+     ],
+     "size": [
+      0.2,
+      1.15,
+      1.5
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": ""
+    },
+    {
+     "name": "Kerb along the widened left end, front",
+     "kind": "step",
+     "shape": "box",
+     "centre": [
+      -1.25,
+      -2.625,
+      -35.9
+     ],
+     "size": [
+      1.6,
+      1.15,
+      0.2
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": ""
+    },
+    {
+     "name": "Water of the flooded room",
+     "kind": "water",
+     "shape": "box",
+     "centre": [
+      0.0,
+      -1.21,
+      -34.5
+     ],
+     "size": [
+      4.1,
+      0.02,
+      8.8
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": "Level y -1.2 on the way in. Escape: y -0.8 and rising."
+    },
+    {
+     "name": "Left wall, near part",
+     "kind": "wall",
+     "shape": "box",
+     "centre": [
+      -2.35,
+      -0.35,
+      -34.0
+     ],
+     "size": [
+      0.6,
+      3.7,
+      4.2
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": ""
+    },
+    {
+     "name": "Left wall, beyond the doorway",
+     "kind": "wall",
+     "shape": "box",
+     "centre": [
+      -2.35,
+      -0.35,
+      -38.1
+     ],
+     "size": [
+      0.6,
+      3.7,
+      1.6
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": ""
+    },
+    {
+     "name": "Left wall, above the doorway",
+     "kind": "wall",
+     "shape": "box",
+     "centre": [
+      -2.35,
+      1.0,
+      -36.7
+     ],
+     "size": [
+      0.6,
+      1.0,
+      1.2
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": ""
+    },
+    {
+     "name": "Right wall",
+     "kind": "wall",
+     "shape": "box",
+     "centre": [
+      2.35,
+      -0.35,
+      -35.4
+     ],
+     "size": [
+      0.6,
+      3.7,
+      7.0
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": ""
+    },
+    {
+     "name": "Back wall, left of the far door",
+     "kind": "wall",
+     "shape": "box",
+     "centre": [
+      -1.375,
+      -0.35,
+      -39.2
+     ],
+     "size": [
+      1.35,
+      3.7,
+      0.6
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": ""
+    },
+    {
+     "name": "Back wall, right of the far door",
+     "kind": "wall",
+     "shape": "box",
+     "centre": [
+      1.375,
+      -0.35,
+      -39.2
+     ],
+     "size": [
+      1.35,
+      3.7,
+      0.6
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": ""
+    },
+    {
+     "name": "Back wall, above the far door",
+     "kind": "wall",
+     "shape": "box",
+     "centre": [
+      0.0,
+      0.95,
+      -39.2
+     ],
+     "size": [
+      1.4,
+      1.1,
+      0.6
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": ""
+    },
+    {
+     "name": "Far door (the block that carries the middle head)",
+     "kind": "prop",
+     "shape": "box",
+     "centre": [
+      0.0,
+      -0.9,
+      -39.2
+     ],
+     "size": [
+      1.4,
+      2.6,
+      0.6
+     ],
+     "turn_y_deg": 0,
+     "moves": true,
+     "basis": "CHOSEN",
+     "note": "No picture shows the far door. CHOSEN: the block of the back wall under the one head that has no ring. Rest: shut. Travel: sinks 2.6 m into the floor when the rings are pulled in order.",
+     "travel": [
+      0,
+      -2.6,
+      0
+     ]
+    },
+    {
+     "name": "Roof slabs, main",
+     "kind": "ceiling",
+     "shape": "box",
+     "centre": [
+      0.0,
+      1.75,
+      -34.45
+     ],
+     "size": [
+      5.3,
+      0.5,
+      5.1
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": ""
+    },
+    {
+     "name": "Roof slabs, back strip",
+     "kind": "ceiling",
+     "shape": "box",
+     "centre": [
+      1.125,
+      1.75,
+      -38.25
+     ],
+     "size": [
+      3.05,
+      0.5,
+      2.5
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": ""
+    },
+    {
+     "name": "Roof slabs, back left edge",
+     "kind": "ceiling",
+     "shape": "box",
+     "centre": [
+      -2.125,
+      1.75,
+      -38.25
+     ],
+     "size": [
+      1.05,
+      0.5,
+      2.5
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": ""
+    },
+    {
+     "name": "Hole in the roof, back left",
+     "kind": "void",
+     "shape": "box",
+     "centre": [
+      -1.0,
+      1.75,
+      -37.6
+     ],
+     "size": [
+      1.2,
+      0.5,
+      1.2
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": "1.2 across (inventory)."
+    },
+    {
+     "name": "Carved head on the back wall, left (ring)",
+     "kind": "statue",
+     "shape": "box",
+     "centre": [
+      -1.19,
+      -0.4,
+      -38.725
+     ],
+     "size": [
+      0.7,
+      0.9,
+      0.35
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": "0.9 tall, 0.35 proud, chin 0.3 above the water."
+    },
+    {
+     "name": "Carved head on the back wall, middle (no ring)",
+     "kind": "statue",
+     "shape": "box",
+     "centre": [
+      0.0,
+      -0.4,
+      -38.725
+     ],
+     "size": [
+      0.7,
+      0.9,
+      0.35
+     ],
+     "turn_y_deg": 0,
+     "moves": true,
+     "basis": "ESTIMATED",
+     "note": "Rides on the far door.",
+     "travel": [
+      0,
+      -2.6,
+      0
+     ]
+    },
+    {
+     "name": "Carved head on the back wall, right (ring)",
+     "kind": "statue",
+     "shape": "box",
+     "centre": [
+      1.19,
+      -0.4,
+      -38.725
+     ],
+     "size": [
+      0.7,
+      0.9,
+      0.35
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": ""
+    },
+    {
+     "name": "Carved head on the right wall, far (ring half in the water)",
+     "kind": "statue",
+     "shape": "box",
+     "centre": [
+      1.875,
+      -0.75,
+      -37.8
+     ],
+     "size": [
+      0.35,
+      1.0,
+      0.8
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": "1.0 tall."
+    },
+    {
+     "name": "Carved head on the right wall, near (no ring)",
+     "kind": "statue",
+     "shape": "box",
+     "centre": [
+      1.875,
+      0.0,
+      -35.95
+     ],
+     "size": [
+      0.35,
+      1.2,
+      0.9
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": "1.2 tall."
+    },
+    {
+     "name": "Ring head under the surface, in the pool",
+     "kind": "statue",
+     "shape": "box",
+     "centre": [
+      0.2,
+      -2.55,
+      -33.65
+     ],
+     "size": [
+      0.5,
+      1.3,
+      0.7
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": "RULED: stands in the pool at the edge of the ledge, 1.3 tall (picture 10 reads 1.2 to 1.4), its top 0.7 under the surface and 0.15 above the kerb. The ring hangs at its brow on the near side, 0.5 m from the landing and from the right ledge. Place CHOSEN: the near right corner of the pool (picture 10 has it close on the right)."
+    },
+    {
+     "name": "Ring, back wall left head",
+     "kind": "prop",
+     "shape": "cylinder",
+     "centre": [
+      -1.19,
+      -0.8,
+      -38.45
+     ],
+     "size": [
+      0.3,
+      0.05,
+      0.3
+     ],
+     "turn_y_deg": 0,
+     "moves": true,
+     "basis": "CHOSEN",
+     "note": "Ring 0.3 across, 0.05 thick. Pull distance not shown: 0.2 m CHOSEN.",
+     "axis": "y",
+     "travel": [
+      0,
+      0,
+      0.2
+     ]
+    },
+    {
+     "name": "Ring, back wall right head",
+     "kind": "prop",
+     "shape": "cylinder",
+     "centre": [
+      1.19,
+      -0.8,
+      -38.45
+     ],
+     "size": [
+      0.3,
+      0.05,
+      0.3
+     ],
+     "turn_y_deg": 0,
+     "moves": true,
+     "basis": "CHOSEN",
+     "note": "Ring 0.3 across, 0.05 thick. Pull distance not shown: 0.2 m CHOSEN.",
+     "axis": "y",
+     "travel": [
+      0,
+      0,
+      0.2
+     ]
+    },
+    {
+     "name": "Ring, right wall far head (half in the water)",
+     "kind": "prop",
+     "shape": "cylinder",
+     "centre": [
+      1.6,
+      -1.2,
+      -37.8
+     ],
+     "size": [
+      0.3,
+      0.05,
+      0.3
+     ],
+     "turn_y_deg": 0,
+     "moves": true,
+     "basis": "CHOSEN",
+     "note": "Ring 0.3 across, 0.05 thick. Pull distance not shown: 0.2 m CHOSEN.",
+     "axis": "y",
+     "travel": [
+      -0.2,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "Ring under the surface",
+     "kind": "prop",
+     "shape": "cylinder",
+     "centre": [
+      0.2,
+      -1.87,
+      -33.4
+     ],
+     "size": [
+      0.3,
+      0.05,
+      0.3
+     ],
+     "turn_y_deg": 0,
+     "moves": true,
+     "basis": "CHOSEN",
+     "note": "Ring 0.3 across, 0.05 thick. Pull distance not shown: 0.2 m CHOSEN.",
+     "axis": "y",
+     "travel": [
+      0,
+      0,
+      0.2
+     ]
+    },
+    {
+     "name": "Sunken head, toppled, wrapped in roots",
+     "kind": "statue",
+     "shape": "box",
+     "centre": [
+      -0.8,
+      -2.8,
+      -35.0
+     ],
+     "size": [
+      2.0,
+      0.8,
+      1.0
+     ],
+     "turn_y_deg": 20,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": "1.8 to 2.2 long (inventory, from picture 10). RULED: lies in the pool."
+    },
+    {
+     "name": "Sunken head, pitted, on its side",
+     "kind": "statue",
+     "shape": "box",
+     "centre": [
+      -1.2,
+      -2.9,
+      -33.9
+     ],
+     "size": [
+      1.4,
+      0.6,
+      0.8
+     ],
+     "turn_y_deg": -10,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": "In the pool."
+    },
+    {
+     "name": "Sunken boulder or broken piece",
+     "kind": "rock",
+     "shape": "box",
+     "centre": [
+      0.0,
+      -2.9,
+      -35.5
+     ],
+     "size": [
+      0.8,
+      0.6,
+      0.7
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": "In the pool."
+    },
+    {
+     "name": "Sunken plank",
+     "kind": "prop",
+     "shape": "box",
+     "centre": [
+      -0.3,
+      -3.12,
+      -34.3
+     ],
+     "size": [
+      1.5,
+      0.06,
+      0.3
+     ],
+     "turn_y_deg": -15,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": "Picture 09. In the pool."
+    },
+    {
+     "name": "Pale roots on the floor under the water",
+     "kind": "root",
+     "shape": "box",
+     "centre": [
+      -1.6,
+      -3.1,
+      -34.6
+     ],
+     "size": [
+      0.8,
+      0.2,
+      2.6
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": "Picture 09; on the pool floor by the left wall."
+    }
+   ],
+   "pool": {
+    "parts": [
+     {
+      "min": [
+       -2.05,
+       -3.2,
+       -36.0
+      ],
+      "max": [
+       0.65,
+       -2.2,
+       -33.1
+      ]
+     },
+     {
+      "min": [
+       -0.65,
+       -3.2,
+       -37.5
+      ],
+      "max": [
+       0.65,
+       -2.2,
+       -36.0
+      ]
+     }
+    ],
+    "depth_m": 2.0,
+    "floor_y": -3.2,
+    "basis": "STATED",
+    "note": "RULED (third pass): the deep pool runs from the ledge out to the left wall, floor 2.0 m under the surface. The sunken heads, the boulder, the plank, the fish and the ring head are in it. Fish: a shoal of small pale fish, 0.5 to 1.5 m under the surface (picture 10; no boxes)."
+   },
+   "ledge": {
+    "basis": "STATED",
+    "landing_m": 1.2,
+    "right_m": 1.4,
+    "back_m": 1.4,
+    "left_end_widened_to_z": -36.0,
+    "clear_past_right_wall_heads_m": 0.9,
+    "clear_past_back_wall_heads_m": 0.9,
+    "clear_elsewhere_m": 1.25,
+    "note": "Clear width is from the keep-out line to the wall or to the face of a wall head (0.35 m proud). RULED 0.9 m or more past the right wall heads: it is 0.9."
+   },
+   "walk_keep_out": [
+    {
+     "name": "Deep pool, main part, with its kerb",
+     "min": [
+      -2.05,
+      -3.2,
+      -36.15
+     ],
+     "max": [
+      0.8,
+      -1.2,
+      -32.95
+     ],
+     "basis": "CHOSEN",
+     "note": "The walker is stopped 0.15 m short of the edge of the ledge (a step off the kerb)."
+    },
+    {
+     "name": "Deep pool, far part, with its kerb",
+     "min": [
+      -0.8,
+      -3.2,
+      -37.65
+     ],
+     "max": [
+      0.8,
+      -1.2,
+      -36.0
+     ],
+     "basis": "CHOSEN"
+    }
+   ],
+   "openings": [
+    {
+     "name": "From the hall, down the stair",
+     "centre": [
+      0,
+      1.7,
+      -28.6
+     ],
+     "width": 2.4,
+     "height": 3.4,
+     "leads_to": "6",
+     "basis": "CHOSEN"
+    },
+    {
+     "name": "Doorway in the left wall (the narrow side passage)",
+     "centre": [
+      -2.05,
+      -0.85,
+      -36.7
+     ],
+     "width": 1.2,
+     "height": 2.7,
+     "leads_to": "7a",
+     "basis": "ESTIMATED"
+    },
+    {
+     "name": "Far door, when it opens",
+     "centre": [
+      0,
+      -0.9,
+      -38.900000000000006
+     ],
+     "width": 1.4,
+     "height": 2.6,
+     "leads_to": "8",
+     "basis": "CHOSEN"
+    }
+   ],
+   "path": [
+    {
+     "p": [
+      0,
+      -1.0,
+      -30.1
+     ],
+     "stop_s": 0,
+     "note": "Down the stair; the water starts here."
+    },
+    {
+     "p": [
+      0,
+      -2.2,
+      -32.2
+     ],
+     "stop_s": 3,
+     "note": "Wade in. Look round the room (3 s)."
+    },
+    {
+     "p": [
+      0.2,
+      -2.2,
+      -32.7
+     ],
+     "stop_s": 8,
+     "note": "At the kerb. Head under: look into the pool, find the ring on the sunken head among fish and sunken statues, and pull it (8 s)."
+    },
+    {
+     "p": [
+      1.4,
+      -2.2,
+      -32.6
+     ],
+     "stop_s": 0,
+     "note": "Along the ledge by the right wall."
+    },
+    {
+     "p": [
+      1.25,
+      -2.2,
+      -35.95
+     ],
+     "stop_s": 0,
+     "note": "Past the wall head."
+    },
+    {
+     "p": [
+      1.4,
+      -2.2,
+      -37.7
+     ],
+     "stop_s": 4,
+     "note": "Pull the ring that is half in the water (4 s)."
+    },
+    {
+     "p": [
+      1.0,
+      -2.2,
+      -38.3
+     ],
+     "stop_s": 4,
+     "note": "Pull the right ring on the back wall (4 s)."
+    },
+    {
+     "p": [
+      -1.0,
+      -2.2,
+      -38.3
+     ],
+     "stop_s": 8,
+     "note": "Pull the left ring on the back wall (4 s). The far door sinks (4 s)."
+    },
+    {
+     "p": [
+      0,
+      -2.2,
+      -38.9
+     ],
+     "stop_s": 0,
+     "note": "Through the far door."
+    }
+   ],
+   "fires": [
+    {
+     "name": "Hole in the roof of the flooded room",
+     "p": [
+      -1.0,
+      1.75,
+      -37.6
+     ],
+     "state": "sun shaft",
+     "note": "Slants down to the right onto the water in front of the back wall."
+    }
+   ],
+   "cameras": [
+    {
+     "picture": "references/drafts/scene-round-3/Swamp Temple Expedition - SR3 09 Flooded Room - 2720x1530.png",
+     "scene": "09 The flooded room",
+     "picture_size": [
+      2720,
+      1530
+     ],
+     "p": [
+      0.028,
+      0.066,
+      -32.861
+     ],
+     "look_at": [
+      -0.027,
+      -0.329,
+      -37.845
+     ],
+     "vfov_deg": 49.01,
+     "fit": "MEASURED over 12 points: mean 30 px (1.1 percent of width), worst 62 px (2.3 percent) at doorway near jamb at the water. Passes.",
+     "fit_numbers": {
+      "points": 12,
+      "mean_px": 30.4,
+      "worst_px": 62.3,
+      "mean_pct": 1.12,
+      "worst_pct": 2.29,
+      "passes": true
+     }
+    },
+    {
+     "picture": "references/drafts/scene-round-2/Swamp Temple Expedition - SR2 10 Under the Water - 2720x1530.png",
+     "scene": "10 Under the water",
+     "picture_size": [
+      2720,
+      1530
+     ],
+     "p": [
+      -0.492,
+      -1.512,
+      -32.274
+     ],
+     "look_at": [
+      0.018,
+      -2.281,
+      -37.188
+     ],
+     "vfov_deg": 42.23,
+     "fit": "MEASURED over 5 points: mean 47 px (1.7 percent of width), worst 79 px (2.9 percent) at back wall left at the surface. Passes. RULED (third pass): the pool now runs from the ledge out to the left wall, and the camera is held over the landing at the foot of the stair, under the surface. The far floor line is checked up and down only, as in the second pass (then mean 39 px, worst 63 px). MEASURED with the two ends of that line taken as full points (the foot of the left wall at the far end of the pool, and the far right corner of the pool floor): mean 158 px, worst 303 px, does not pass. The picture has the deep floor running flat to the back wall and to the right wall; the layout has the back ledge (1.4 m, and 2.9 m at the left end by the side doorway) and the right ledge there. The left side now agrees in kind (deep to the left wall) but not as a point. Weak pass; it did not move toward clean.",
+     "fit_numbers": {
+      "points": 5,
+      "mean_px": 47.5,
+      "worst_px": 79.2,
+      "mean_pct": 1.75,
+      "worst_pct": 2.91,
+      "passes": true
+     }
+    }
+   ],
+   "unit": "flooded",
+   "floor_y": -2.2,
+   "floor_note": "wading ledge on three sides; the pool floor is y -3.2 and is not walked",
+   "water_note": "Level on the way in.",
+   "doors": [
+    {
+     "name": "From the hall, down the stair",
+     "p": [
+      0,
+      1.7,
+      -28.6
+     ],
+     "width": 2.4,
+     "height": 3.4,
+     "from_unit": "flooded",
+     "to_unit": "roots"
+    },
+    {
+     "name": "Doorway in the left wall (the narrow side passage)",
+     "p": [
+      -2.05,
+      -0.85,
+      -36.7
+     ],
+     "width": 1.2,
+     "height": 2.7,
+     "from_unit": "flooded",
+     "to_unit": "sideroom"
+    },
+    {
+     "name": "Far door, when it opens",
+     "p": [
+      0,
+      -0.9,
+      -38.900000000000006
+     ],
+     "width": 1.4,
+     "height": 2.6,
+     "from_unit": "flooded",
+     "to_unit": "heart"
+    }
+   ],
+   "obstacles": []
+  },
+  {
+   "id": "7a",
+   "name": "Side room (optional)",
+   "bounds": {
+    "min": [
+     -8.3,
+     -2.5,
+     -39.45
+    ],
+    "max": [
+     -2.65,
+     1.7,
+     -35.45
+    ]
+   },
+   "note": "Cell 2.5 deep, 2.8 wide, 2.2 high (inventory). Floor y -1.0, 0.2 above the water, so it is dry on the way in (CHOSEN). Reached by a passage 1.0 wide and 3.15 long from the doorway in the left wall of the flooded room. Escape: under water; not entered.",
+   "solids": [
+    {
+     "name": "Side passage step up 1",
+     "kind": "step",
+     "shape": "box",
+     "centre": [
+      -3.05,
+      -2.25,
+      -36.7
+     ],
+     "size": [
+      0.3,
+      0.5,
+      1.0
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": "Six risers of 0.2 up out of the water to the dry cell (CHOSEN; the passage is not pictured)."
+    },
+    {
+     "name": "Side passage step up 2",
+     "kind": "step",
+     "shape": "box",
+     "centre": [
+      -3.35,
+      -2.15,
+      -36.7
+     ],
+     "size": [
+      0.3,
+      0.7,
+      1.0
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": ""
+    },
+    {
+     "name": "Side passage step up 3",
+     "kind": "step",
+     "shape": "box",
+     "centre": [
+      -3.65,
+      -2.05,
+      -36.7
+     ],
+     "size": [
+      0.3,
+      0.9,
+      1.0
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": ""
+    },
+    {
+     "name": "Side passage step up 4",
+     "kind": "step",
+     "shape": "box",
+     "centre": [
+      -3.95,
+      -1.95,
+      -36.7
+     ],
+     "size": [
+      0.3,
+      1.1,
+      1.0
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": ""
+    },
+    {
+     "name": "Side passage step up 5",
+     "kind": "step",
+     "shape": "box",
+     "centre": [
+      -4.25,
+      -1.85,
+      -36.7
+     ],
+     "size": [
+      0.3,
+      1.3,
+      1.0
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": ""
+    },
+    {
+     "name": "Side passage step up 6",
+     "kind": "step",
+     "shape": "box",
+     "centre": [
+      -4.55,
+      -1.75,
+      -36.7
+     ],
+     "size": [
+      0.3,
+      1.5,
+      1.0
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": ""
+    },
+    {
+     "name": "Side passage floor, wet end",
+     "kind": "floor",
+     "shape": "box",
+     "centre": [
+      -2.475,
+      -2.35,
+      -36.7
+     ],
+     "size": [
+      0.85,
+      0.3,
+      1.2
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": ""
+    },
+    {
+     "name": "Side passage landing",
+     "kind": "floor",
+     "shape": "box",
+     "centre": [
+      -4.95,
+      -1.75,
+      -36.7
+     ],
+     "size": [
+      0.5,
+      1.5,
+      1.0
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": ""
+    },
+    {
+     "name": "Side passage wall, north",
+     "kind": "wall",
+     "shape": "box",
+     "centre": [
+      -3.925,
+      -0.85,
+      -35.95
+     ],
+     "size": [
+      2.55,
+      2.7,
+      0.5
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": ""
+    },
+    {
+     "name": "Side passage wall, south",
+     "kind": "wall",
+     "shape": "box",
+     "centre": [
+      -3.925,
+      -0.85,
+      -37.45
+     ],
+     "size": [
+      2.55,
+      2.7,
+      0.5
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": ""
+    },
+    {
+     "name": "Side passage roof",
+     "kind": "ceiling",
+     "shape": "box",
+     "centre": [
+      -3.925,
+      0.7,
+      -36.7
+     ],
+     "size": [
+      2.55,
+      0.4,
+      2.0
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": ""
+    },
+    {
+     "name": "Water in the side passage",
+     "kind": "water",
+     "shape": "box",
+     "centre": [
+      -3.075,
+      -1.21,
+      -36.7
+     ],
+     "size": [
+      2.05,
+      0.02,
+      1.0
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": ""
+    },
+    {
+     "name": "Cell floor",
+     "kind": "floor",
+     "shape": "box",
+     "centre": [
+      -6.45,
+      -1.15,
+      -37.45
+     ],
+     "size": [
+      2.5,
+      0.3,
+      2.8
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": "The doorway is at the left end of the cell as the walker comes in: picture 11 has the left wall just outside the left jamb and the back wall running on behind the right jamb."
+    },
+    {
+     "name": "Cell back wall",
+     "kind": "wall",
+     "shape": "box",
+     "centre": [
+      -8.0,
+      0.1,
+      -37.45
+     ],
+     "size": [
+      0.6,
+      2.2,
+      2.8
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": ""
+    },
+    {
+     "name": "Cell wall, left of the camera",
+     "kind": "wall",
+     "shape": "box",
+     "centre": [
+      -6.45,
+      0.1,
+      -35.75
+     ],
+     "size": [
+      2.5,
+      2.2,
+      0.6
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": ""
+    },
+    {
+     "name": "Cell wall, right of the camera",
+     "kind": "wall",
+     "shape": "box",
+     "centre": [
+      -6.45,
+      0.1,
+      -39.15
+     ],
+     "size": [
+      2.5,
+      2.2,
+      0.6
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": ""
+    },
+    {
+     "name": "Jamb, left of the camera",
+     "kind": "wall",
+     "shape": "box",
+     "centre": [
+      -5.35,
+      0.1,
+      -36.15
+     ],
+     "size": [
+      0.3,
+      2.2,
+      0.2
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": "Jambs 0.9 apart (CHOSEN from 0.8 to 1.0)."
+    },
+    {
+     "name": "Jamb, right of the camera",
+     "kind": "wall",
+     "shape": "box",
+     "centre": [
+      -5.35,
+      0.1,
+      -38.0
+     ],
+     "size": [
+      0.3,
+      2.2,
+      1.7
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": ""
+    },
+    {
+     "name": "Cell roof, main",
+     "kind": "ceiling",
+     "shape": "box",
+     "centre": [
+      -6.45,
+      1.4,
+      -37.85
+     ],
+     "size": [
+      2.5,
+      0.4,
+      2.0
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": ""
+    },
+    {
+     "name": "Cell roof, edge",
+     "kind": "ceiling",
+     "shape": "box",
+     "centre": [
+      -6.05,
+      1.4,
+      -36.45
+     ],
+     "size": [
+      1.7,
+      0.4,
+      0.8
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": ""
+    },
+    {
+     "name": "Opening in the cell roof",
+     "kind": "void",
+     "shape": "box",
+     "centre": [
+      -7.3,
+      1.4,
+      -36.45
+     ],
+     "size": [
+      0.8,
+      0.4,
+      0.8
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": "Picture 11 has a beam of light from above onto the skull; the outline calls the cell dry and names no opening. Size CHOSEN 0.8."
+    },
+    {
+     "name": "Skeleton sitting against the back wall",
+     "kind": "prop",
+     "shape": "box",
+     "centre": [
+      -7.1,
+      -0.57,
+      -36.06
+     ],
+     "size": [
+      1.2,
+      0.85,
+      0.6
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": "0.85 to the top of the skull; legs stretch 1.2 along the floor. Placed from picture 11 by its solved camera, so it is not a check on that camera."
+    },
+    {
+     "name": "Bedroll",
+     "kind": "prop",
+     "shape": "box",
+     "centre": [
+      -6.9,
+      -0.96,
+      -36.55
+     ],
+     "size": [
+      1.4,
+      0.08,
+      0.9
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": ""
+    },
+    {
+     "name": "Raised slab",
+     "kind": "platform",
+     "shape": "box",
+     "centre": [
+      -5.83,
+      -0.92,
+      -37.01
+     ],
+     "size": [
+      1.6,
+      0.15,
+      0.9
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": "1.6 by 0.9, 0.15 high. Placed from picture 11 by its solved camera, so it is not a check on that camera."
+    },
+    {
+     "name": "Journal on the raised slab",
+     "kind": "prop",
+     "shape": "box",
+     "centre": [
+      -5.91,
+      -0.82,
+      -36.93
+     ],
+     "size": [
+      0.45,
+      0.05,
+      0.35
+     ],
+     "turn_y_deg": 0,
+     "moves": true,
+     "basis": "ESTIMATED",
+     "note": "0.45 across both pages. Picked up and read by the walker. Placed from picture 11 by its solved camera, so it is not a check on that camera."
+    },
+    {
+     "name": "Rusted lantern on its side",
+     "kind": "prop",
+     "shape": "box",
+     "centre": [
+      -6.06,
+      -0.92,
+      -36.13
+     ],
+     "size": [
+      0.3,
+      0.15,
+      0.2
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": "Placed from picture 11 by its solved camera, so it is not a check on that camera."
+    },
+    {
+     "name": "Cans, mug and candle stub",
+     "kind": "prop",
+     "shape": "box",
+     "centre": [
+      -5.68,
+      -0.79,
+      -37.41
+     ],
+     "size": [
+      0.5,
+      0.12,
+      0.4
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": "Three cans, a tin mug, a candle stub (not lit). Placed from picture 11 by its solved camera, so it is not a check on that camera."
+    }
+   ],
+   "openings": [
+    {
+     "name": "Doorway from the flooded room",
+     "centre": [
+      -2.05,
+      -0.85,
+      -36.7
+     ],
+     "width": 1.2,
+     "height": 2.7,
+     "leads_to": "7",
+     "basis": "ESTIMATED"
+    },
+    {
+     "name": "Between the jambs into the cell",
+     "centre": [
+      -5.2,
+      0.0,
+      -36.7
+     ],
+     "width": 0.9,
+     "height": 2.0,
+     "leads_to": "7a",
+     "basis": "CHOSEN"
+    }
+   ],
+   "path": [
+    {
+     "p": [
+      -2.05,
+      -2.2,
+      -36.7
+     ],
+     "stop_s": 0,
+     "note": "Optional. Into the narrow side passage."
+    },
+    {
+     "p": [
+      -4.7,
+      -1.0,
+      -36.7
+     ],
+     "stop_s": 0,
+     "note": "Up six steps out of the water."
+    },
+    {
+     "p": [
+      -5.9,
+      -1.0,
+      -36.9
+     ],
+     "stop_s": 10,
+     "note": "Read the journal. Its last page warns against taking the idol (10 s)."
+    },
+    {
+     "p": [
+      -2.05,
+      -2.2,
+      -36.7
+     ],
+     "stop_s": 0,
+     "note": "Back the same way."
+    }
+   ],
+   "fires": [
+    {
+     "name": "Opening in the roof of the cell",
+     "p": [
+      -7.3,
+      1.4,
+      -36.400000000000006
+     ],
+     "state": "sun shaft",
+     "note": "One soft beam onto the back wall and the skull."
+    }
+   ],
+   "cameras": [
+    {
+     "picture": "references/drafts/scene-round-1/Swamp Temple Expedition - SR1 11 Explorer Camp - 2720x1530.png",
+     "scene": "11 The explorer camp",
+     "picture_size": [
+      2720,
+      1530
+     ],
+     "p": [
+      -4.445,
+      0.25,
+      -36.677
+     ],
+     "look_at": [
+      -8.945,
+      -1.92,
+      -36.483
+     ],
+     "vfov_deg": 44.54,
+     "fit": "MEASURED over 3 points: mean 0 px (0.0 percent of width), worst 0 px (0.0 percent) at right jamb inner edge (upright line, across only). Passes. Placed from this picture, not a check on it: skull. Placed from this picture, not a check on it: journal. Placed from this picture, not a check on it: rusted lantern. Placed from this picture, not a check on it: can at the right. Camera set by hand, then nudged: 45 degree lens, 1.3 m above the cell floor, tilted down 24 degrees, about a metre in front of the jambs. The only fixed lines are the two jambs and the back left corner, so this fit is loose. The skeleton, journal, rusted lantern and cans were then placed where this camera sees them. A free solve with the first-draft places of those things did not pass (worst 288 px).",
+     "fit_numbers": {
+      "points": 3,
+      "mean_px": 0.0,
+      "worst_px": 0.0,
+      "mean_pct": 0.0,
+      "worst_pct": 0.0,
+      "passes": true
+     }
+    }
+   ],
+   "unit": "sideroom",
+   "floor_y": -1.0,
+   "floor_note": "cell floor; the passage climbs to it",
+   "water_level_y": null,
+   "water_note": "The cell is dry. The low end of the passage stands in the water of the flooded room (y -1.2).",
+   "doors": [
+    {
+     "name": "Doorway from the flooded room",
+     "p": [
+      -2.05,
+      -0.85,
+      -36.7
+     ],
+     "width": 1.2,
+     "height": 2.7,
+     "from_unit": "sideroom",
+     "to_unit": "flooded"
+    },
+    {
+     "name": "Between the jambs into the cell",
+     "p": [
+      -5.2,
+      0.0,
+      -36.7
+     ],
+     "width": 0.9,
+     "height": 2.0,
+     "from_unit": "sideroom",
+     "to_unit": "sideroom"
+    }
+   ],
+   "obstacles": []
+  },
+  {
+   "id": "8",
+   "name": "The heart",
+   "bounds": {
+    "min": [
+     -5.6,
+     -2.5,
+     -52.2
+    ],
+    "max": [
+     5.6,
+     22,
+     -39.5
+    ]
+   },
+   "note": "Round chamber 10 across (basis: the idol at 0.3 m, STATED), open to the sky, wall 3.2 high. Floor y -1.0, 0.2 above the water level (CHOSEN). The tree stands 1.1 m behind the centre so the wall sweeps round behind it as in picture 12. Escape: starts here; water bursts in from every side and rises.",
+   "solids": [
+    {
+     "name": "Step up to the heart 1",
+     "kind": "step",
+     "shape": "box",
+     "centre": [
+      0.0,
+      -2.25,
+      -39.65
+     ],
+     "size": [
+      1.4,
+      0.5,
+      0.3
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": "Six risers of 0.2 up out of the water (CHOSEN; not pictured)."
+    },
+    {
+     "name": "Step up to the heart 2",
+     "kind": "step",
+     "shape": "box",
+     "centre": [
+      0.0,
+      -2.15,
+      -39.95
+     ],
+     "size": [
+      1.4,
+      0.7,
+      0.3
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": ""
+    },
+    {
+     "name": "Step up to the heart 3",
+     "kind": "step",
+     "shape": "box",
+     "centre": [
+      0.0,
+      -2.05,
+      -40.25
+     ],
+     "size": [
+      1.4,
+      0.9,
+      0.3
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": ""
+    },
+    {
+     "name": "Step up to the heart 4",
+     "kind": "step",
+     "shape": "box",
+     "centre": [
+      0.0,
+      -1.95,
+      -40.55
+     ],
+     "size": [
+      1.4,
+      1.1,
+      0.3
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": ""
+    },
+    {
+     "name": "Step up to the heart 5",
+     "kind": "step",
+     "shape": "box",
+     "centre": [
+      0.0,
+      -1.85,
+      -40.85
+     ],
+     "size": [
+      1.4,
+      1.3,
+      0.3
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": ""
+    },
+    {
+     "name": "Step up to the heart 6",
+     "kind": "step",
+     "shape": "box",
+     "centre": [
+      0.0,
+      -1.75,
+      -41.15
+     ],
+     "size": [
+      1.4,
+      1.5,
+      0.3
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": ""
+    },
+    {
+     "name": "Passage wall, left",
+     "kind": "wall",
+     "shape": "box",
+     "centre": [
+      -1.0,
+      -0.65,
+      -40.55
+     ],
+     "size": [
+      0.6,
+      3.1,
+      2.1
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": ""
+    },
+    {
+     "name": "Passage wall, right",
+     "kind": "wall",
+     "shape": "box",
+     "centre": [
+      1.0,
+      -0.65,
+      -40.55
+     ],
+     "size": [
+      0.6,
+      3.1,
+      2.1
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": ""
+    },
+    {
+     "name": "Passage roof",
+     "kind": "ceiling",
+     "shape": "box",
+     "centre": [
+      0.0,
+      1.1,
+      -40.4
+     ],
+     "size": [
+      2.6,
+      0.4,
+      1.8
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": ""
+    },
+    {
+     "name": "Passage landing",
+     "kind": "floor",
+     "shape": "box",
+     "centre": [
+      0.0,
+      -1.75,
+      -41.45
+     ],
+     "size": [
+      1.4,
+      1.5,
+      0.3
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": ""
+    },
+    {
+     "name": "Water at the foot of the steps",
+     "kind": "water",
+     "shape": "box",
+     "centre": [
+      0.0,
+      -1.21,
+      -40.25
+     ],
+     "size": [
+      1.4,
+      0.02,
+      1.5
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": ""
+    },
+    {
+     "name": "Chamber paving",
+     "kind": "floor",
+     "shape": "cylinder",
+     "centre": [
+      0.0,
+      -1.15,
+      -46.6
+     ],
+     "size": [
+      11.2,
+      0.3,
+      11.2
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": "Slabs 0.5 to 1.0.",
+     "axis": "y"
+    },
+    {
+     "name": "Chamber wall, run 1",
+     "kind": "wall",
+     "shape": "box",
+     "centre": [
+      2.028,
+      0.6,
+      -41.703
+     ],
+     "size": [
+      2.228,
+      3.2,
+      0.6
+     ],
+     "turn_y_deg": 22.5,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": "Round chamber drawn as 15 straight runs plus the way in. 3.2 high (CHOSEN from 2.8 to 3.5), tops broken. Large ripple-ring reliefs 1.4 to 2 across on the runs behind the tree."
+    },
+    {
+     "name": "Chamber wall, run 2",
+     "kind": "wall",
+     "shape": "box",
+     "centre": [
+      3.748,
+      0.6,
+      -42.852
+     ],
+     "size": [
+      2.228,
+      3.2,
+      0.6
+     ],
+     "turn_y_deg": 45.0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": ""
+    },
+    {
+     "name": "Chamber wall, run 3",
+     "kind": "wall",
+     "shape": "box",
+     "centre": [
+      4.897,
+      0.6,
+      -44.572
+     ],
+     "size": [
+      2.228,
+      3.2,
+      0.6
+     ],
+     "turn_y_deg": 67.5,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": ""
+    },
+    {
+     "name": "Chamber wall, run 4",
+     "kind": "wall",
+     "shape": "box",
+     "centre": [
+      5.3,
+      0.6,
+      -46.6
+     ],
+     "size": [
+      2.228,
+      3.2,
+      0.6
+     ],
+     "turn_y_deg": 90.0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": ""
+    },
+    {
+     "name": "Chamber wall, run 5",
+     "kind": "wall",
+     "shape": "box",
+     "centre": [
+      4.897,
+      0.6,
+      -48.628
+     ],
+     "size": [
+      2.228,
+      3.2,
+      0.6
+     ],
+     "turn_y_deg": 112.5,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": ""
+    },
+    {
+     "name": "Chamber wall, run 6",
+     "kind": "wall",
+     "shape": "box",
+     "centre": [
+      3.748,
+      0.6,
+      -50.348
+     ],
+     "size": [
+      2.228,
+      3.2,
+      0.6
+     ],
+     "turn_y_deg": 135.0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": ""
+    },
+    {
+     "name": "Chamber wall, run 7",
+     "kind": "wall",
+     "shape": "box",
+     "centre": [
+      2.028,
+      0.6,
+      -51.497
+     ],
+     "size": [
+      2.228,
+      3.2,
+      0.6
+     ],
+     "turn_y_deg": 157.5,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": ""
+    },
+    {
+     "name": "Chamber wall, run 8",
+     "kind": "wall",
+     "shape": "box",
+     "centre": [
+      0.0,
+      0.6,
+      -51.9
+     ],
+     "size": [
+      2.228,
+      3.2,
+      0.6
+     ],
+     "turn_y_deg": 180.0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": ""
+    },
+    {
+     "name": "Chamber wall, run 9",
+     "kind": "wall",
+     "shape": "box",
+     "centre": [
+      -2.028,
+      0.6,
+      -51.497
+     ],
+     "size": [
+      2.228,
+      3.2,
+      0.6
+     ],
+     "turn_y_deg": 202.5,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": ""
+    },
+    {
+     "name": "Chamber wall, run 10",
+     "kind": "wall",
+     "shape": "box",
+     "centre": [
+      -3.748,
+      0.6,
+      -50.348
+     ],
+     "size": [
+      2.228,
+      3.2,
+      0.6
+     ],
+     "turn_y_deg": 225.0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": ""
+    },
+    {
+     "name": "Chamber wall, run 11",
+     "kind": "wall",
+     "shape": "box",
+     "centre": [
+      -4.897,
+      0.6,
+      -48.628
+     ],
+     "size": [
+      2.228,
+      3.2,
+      0.6
+     ],
+     "turn_y_deg": 247.5,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": ""
+    },
+    {
+     "name": "Chamber wall, run 12",
+     "kind": "wall",
+     "shape": "box",
+     "centre": [
+      -5.3,
+      0.6,
+      -46.6
+     ],
+     "size": [
+      2.228,
+      3.2,
+      0.6
+     ],
+     "turn_y_deg": 270.0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": ""
+    },
+    {
+     "name": "Chamber wall, run 13",
+     "kind": "wall",
+     "shape": "box",
+     "centre": [
+      -4.897,
+      0.6,
+      -44.572
+     ],
+     "size": [
+      2.228,
+      3.2,
+      0.6
+     ],
+     "turn_y_deg": 292.5,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": ""
+    },
+    {
+     "name": "Chamber wall, run 14",
+     "kind": "wall",
+     "shape": "box",
+     "centre": [
+      -3.748,
+      0.6,
+      -42.852
+     ],
+     "size": [
+      2.228,
+      3.2,
+      0.6
+     ],
+     "turn_y_deg": 315.0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": ""
+    },
+    {
+     "name": "Chamber wall, run 15",
+     "kind": "wall",
+     "shape": "box",
+     "centre": [
+      -2.028,
+      0.6,
+      -41.703
+     ],
+     "size": [
+      2.228,
+      3.2,
+      0.6
+     ],
+     "turn_y_deg": 337.5,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": ""
+    },
+    {
+     "name": "Fluted pier, near left",
+     "kind": "pillar",
+     "shape": "box",
+     "centre": [
+      -3.26,
+      0.4,
+      -47.56
+     ],
+     "size": [
+      0.9,
+      2.8,
+      0.9
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": "0.9 wide, 2.8 high (over 2.5). Free-standing inside the chamber: picture 12 has it well inside the frame. Placed from picture 12 by its solved camera, so it is not a check on that camera."
+    },
+    {
+     "name": "Pier with roots, near right",
+     "kind": "pillar",
+     "shape": "box",
+     "centre": [
+      3.46,
+      0.6,
+      -47.51
+     ],
+     "size": [
+      0.8,
+      3.2,
+      0.8
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": "0.8 wide, over 3 high. Placed from picture 12 by its solved camera, so it is not a check on that camera."
+    },
+    {
+     "name": "Giant tree of the heart, root flare",
+     "kind": "tree",
+     "shape": "cylinder",
+     "centre": [
+      -0.1,
+      -0.55,
+      -47.7
+     ],
+     "size": [
+      2.8,
+      0.9,
+      2.8
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": "Flare 2.8 across at the paving (ESTIMATED; drawn so the altar front stands clear of it).",
+     "axis": "y"
+    },
+    {
+     "name": "Giant tree of the heart, trunk",
+     "kind": "tree",
+     "shape": "cylinder",
+     "centre": [
+      -0.1,
+      10.95,
+      -47.7
+     ],
+     "size": [
+      1.5,
+      22.1,
+      1.5
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": "1.5 thick at the idol, 1.2 above it. Crown out of frame: 22 m is CHOSEN so the crown shows above the temple front from the causeway.",
+     "axis": "y"
+    },
+    {
+     "name": "Altar under the tree",
+     "kind": "plinth",
+     "shape": "box",
+     "centre": [
+      -0.1,
+      -0.765,
+      -46.6
+     ],
+     "size": [
+      1.65,
+      0.47,
+      0.8
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": "1.65 wide, 0.47 high (basis: idol 0.3 m)."
+    },
+    {
+     "name": "Idol",
+     "kind": "prop",
+     "shape": "box",
+     "centre": [
+      -0.1,
+      0.25,
+      -46.9
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.3
+     ],
+     "turn_y_deg": 0,
+     "moves": true,
+     "basis": "STATED",
+     "note": "0.3 tall (STATED). Held 1.1 above the paving in the roots at the front of the trunk. Its form is open with Brandon. Travel: lifted out and carried all the way back to the boat."
+    },
+    {
+     "name": "Roots round the idol",
+     "kind": "root",
+     "shape": "box",
+     "centre": [
+      -0.1,
+      0.2,
+      -46.675
+     ],
+     "size": [
+      0.8,
+      0.6,
+      0.15
+     ],
+     "turn_y_deg": 0,
+     "moves": true,
+     "basis": "ESTIMATED",
+     "note": "One gripping root 0.06 thick and thin hair roots (picture 12); a thick cracked root across the knees in picture 12b. Cut away by the walker."
+    },
+    {
+     "name": "Thick root across the altar front",
+     "kind": "root",
+     "shape": "box",
+     "centre": [
+      -0.1,
+      -0.75,
+      -46.1
+     ],
+     "size": [
+      1.8,
+      0.5,
+      0.2
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": ""
+    },
+    {
+     "name": "Stepping slabs in front of the altar",
+     "kind": "floor",
+     "shape": "box",
+     "centre": [
+      0.1,
+      -0.97,
+      -45.0
+     ],
+     "size": [
+      2.6,
+      0.06,
+      1.2
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": "About 6 slabs."
+    },
+    {
+     "name": "Puddle in front of the altar",
+     "kind": "water",
+     "shape": "box",
+     "centre": [
+      0.05,
+      -1.0,
+      -43.9
+     ],
+     "size": [
+      2.3,
+      0.02,
+      0.6
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": "2 to 2.5 long, 0.5 wide."
+    },
+    {
+     "name": "Fallen slab carved with ripple rings, near left",
+     "kind": "rock",
+     "shape": "box",
+     "centre": [
+      -2.6,
+      -0.5,
+      -43.6
+     ],
+     "size": [
+      1.4,
+      1.0,
+      0.3
+     ],
+     "turn_y_deg": 35,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": "Leaning."
+    },
+    {
+     "name": "Fallen fragment carved with ripple rings, near right",
+     "kind": "rock",
+     "shape": "box",
+     "centre": [
+      2.9,
+      -0.7,
+      -43.4
+     ],
+     "size": [
+      1.2,
+      0.6,
+      0.5
+     ],
+     "turn_y_deg": -30,
+     "moves": false,
+     "basis": "ESTIMATED",
+     "note": ""
+    }
+   ],
+   "openings": [
+    {
+     "name": "From the flooded room through the far door",
+     "centre": [
+      0,
+      -0.9,
+      -39.50000000000001
+     ],
+     "width": 1.4,
+     "height": 2.6,
+     "leads_to": "7",
+     "basis": "CHOSEN"
+    },
+    {
+     "name": "Way in to the chamber",
+     "centre": [
+      0,
+      0.30000000000000004,
+      -41.6
+     ],
+     "width": 1.4,
+     "height": 2.6,
+     "leads_to": "8",
+     "basis": "CHOSEN"
+    }
+   ],
+   "path": [
+    {
+     "p": [
+      0,
+      -2.2,
+      -39.5
+     ],
+     "stop_s": 0,
+     "note": "Through the far door."
+    },
+    {
+     "p": [
+      0,
+      -1.0,
+      -41.3
+     ],
+     "stop_s": 0,
+     "note": "Up six steps out of the water."
+    },
+    {
+     "p": [
+      0,
+      -1.0,
+      -41.6
+     ],
+     "stop_s": 3,
+     "note": "Into the chamber. Look up at the tree (3 s)."
+    },
+    {
+     "p": [
+      0.3,
+      -1.0,
+      -44.0
+     ],
+     "stop_s": 0,
+     "note": "Across the paving and the puddle."
+    },
+    {
+     "p": [
+      -0.1,
+      -1.0,
+      -45.9
+     ],
+     "stop_s": 10,
+     "note": "Cut the roots away from the idol (6 s). Take it (4 s)."
+    }
+   ],
+   "fires": [
+    {
+     "name": "Open sky over the heart",
+     "p": [
+      2.5,
+      9.0,
+      -45.0
+     ],
+     "state": "sun shaft",
+     "note": "Last sunlight pours down from the upper right through the tree, fanning down and to the left across the right half of the chamber."
+    }
+   ],
+   "cameras": [
+    {
+     "picture": "references/drafts/scene-round-3/Swamp Temple Expedition - SR3 12 Heart Fix - 2720x1530.png",
+     "scene": "12 The heart",
+     "picture_size": [
+      2720,
+      1530
+     ],
+     "p": [
+      -0.301,
+      0.225,
+      -39.8
+     ],
+     "look_at": [
+      -0.175,
+      0.179,
+      -44.798
+     ],
+     "vfov_deg": 34.62,
+     "fit": "MEASURED over 9 points: mean 55 px (2.0 percent of width), worst 100 px (3.7 percent) at wall top right of the trunk. Passes. Placed from this picture, not a check on it: left pier foot. Placed from this picture, not a check on it: right pier edge.",
+     "fit_numbers": {
+      "points": 9,
+      "mean_px": 54.6,
+      "worst_px": 99.7,
+      "mean_pct": 2.01,
+      "worst_pct": 3.67,
+      "passes": true
+     }
+    },
+    {
+     "picture": "references/drafts/scene-round-3/Swamp Temple Expedition - SR3 12b Idol Close - 2720x1530.png",
+     "scene": "12b The idol, close",
+     "picture_size": [
+      2720,
+      1530
+     ],
+     "p": [
+      -0.539,
+      0.287,
+      -46.315
+     ],
+     "look_at": [
+      2.156,
+      -0.398,
+      -50.47
+     ],
+     "vfov_deg": 40.0,
+     "fit": "Set by hand from the idol's height and place in the frame (0.3 m tall, STATED), lens fixed at 40 degrees: camera 0.73 m from the idol, to its front left, looking toward the wall at the right. MEASURED on the idol's top and foot only: mean 49 px, worst 50 px (1.8 percent of width). The wall behind is out of focus and cannot be checked. The thick root across the idol's knees is in this picture and not in picture 12. Passes on the idol only.",
+     "fit_numbers": {
+      "mean_px": 48.6,
+      "worst_px": 49.9,
+      "mean_pct": 1.79,
+      "worst_pct": 1.83,
+      "n": 2,
+      "passes": true,
+      "hand_set": true
+     },
+     "hidden": [
+      "Roots round the idol"
+     ],
+     "note": "The box for the roots round the idol is left out of the grey view so the idol shows."
+    }
+   ],
+   "unit": "heart",
+   "floor_y": -1.0,
+   "floor_note": "chamber floor",
+   "water_level_y": null,
+   "water_note": "The chamber is dry. The foot of the steps up from the flooded room stands in its water (y -1.2).",
+   "doors": [
+    {
+     "name": "From the flooded room through the far door",
+     "p": [
+      0,
+      -0.9,
+      -39.50000000000001
+     ],
+     "width": 1.4,
+     "height": 2.6,
+     "from_unit": "heart",
+     "to_unit": "flooded"
+    },
+    {
+     "name": "Way in to the chamber",
+     "p": [
+      0,
+      0.30000000000000004,
+      -41.6
+     ],
+     "width": 1.4,
+     "height": 2.6,
+     "from_unit": "heart",
+     "to_unit": "heart"
+    }
+   ],
+   "obstacles": []
+  },
+  {
+   "id": "9",
+   "name": "The escape",
+   "bounds": {
+    "min": [
+     -18,
+     -2.5,
+     -52.2
+    ],
+    "max": [
+     24,
+     22,
+     72
+    ]
+   },
+   "note": "Runs back the way in. No boxes are copied: see \"changes\" for what is different in each reused area. Own path, own cameras. The escape outside is at dusk (see \"sun\").",
+   "solids": [
+    {
+     "name": "Flat boat, waiting",
+     "kind": "prop",
+     "shape": "box",
+     "centre": [
+      0.0,
+      -1.125,
+      24.4
+     ],
+     "size": [
+      1.2,
+      0.45,
+      4.5
+     ],
+     "turn_y_deg": 0,
+     "moves": true,
+     "basis": "CHOSEN",
+     "note": "The same boat as at the landing. Rest at the end: bow against the lowest dry step of the causeway flight, on the axis, bow toward the temple. RULED: the flood lifted it off its mooring and carried it here. Travel: backs away along the line in field \"line\", about 36 m, with the bow still toward the temple as in picture 14.",
+     "line": [
+      [
+       0,
+       -1.2,
+       24.4
+      ],
+      [
+       0.5,
+       -1.2,
+       31.0
+      ],
+      [
+       2.3,
+       -1.2,
+       38.0
+      ],
+      [
+       4.6,
+       -1.2,
+       44.0
+      ],
+      [
+       6.8,
+       -1.2,
+       51.0
+      ],
+      [
+       8.3,
+       -1.2,
+       58.0
+      ]
+     ]
+    },
+    {
+     "name": "Alligators scattering from the wave",
+     "kind": "prop",
+     "shape": "box",
+     "centre": [
+      -6.0,
+      -1.35,
+      33.0
+     ],
+     "size": [
+      0.9,
+      0.4,
+      3.8
+     ],
+     "turn_y_deg": 70,
+     "moves": true,
+     "basis": "ESTIMATED",
+     "note": "Picture 14: two pairs of eyes (near left, middle right) and 3 or 4 dark shapes in the wave. Rest positions CHOSEN; they move off sideways about 10 m. RULED (Dec 2): two alligators scatter, the big one and one more (the two pairs of eyes of picture 14). The 3 or 4 dark shapes in the wave are logs and wreckage. Field \"line\" is the animal near left (this box). Field \"line_2\" is the second animal, middle right: rest and line CHOSEN, clear of the boat's line; it moves off to the right about 9 m. Which of the two is the big one is not set.",
+     "line": [
+      [
+       -6,
+       -1.2,
+       33
+      ],
+      [
+       -14,
+       -1.2,
+       37
+      ]
+     ],
+     "line_2": [
+      [
+       5.0,
+       -1.2,
+       34.0
+      ],
+      [
+       13.0,
+       -1.2,
+       38.0
+      ]
+     ]
+    },
+    {
+     "name": "The wave",
+     "kind": "water",
+     "shape": "box",
+     "centre": [
+      0.0,
+      -0.575,
+      27.75
+     ],
+     "size": [
+      20,
+      1.25,
+      1.5
+     ],
+     "turn_y_deg": 0,
+     "moves": true,
+     "basis": "ESTIMATED",
+     "note": "1 to 1.5 m high, across the whole width, about 12 m from the bow in picture 14. Travel: rolls outward from the temple, at least 30 m.",
+     "travel": [
+      0,
+      0,
+      30
+     ]
+    },
+    {
+     "name": "Falling blocks in the hall",
+     "kind": "rock",
+     "shape": "box",
+     "centre": [
+      -0.3,
+      3.25,
+      -21.75
+     ],
+     "size": [
+      0.6,
+      0.5,
+      0.5
+     ],
+     "turn_y_deg": 0,
+     "moves": true,
+     "basis": "ESTIMATED",
+     "note": "Three in the air in picture 13, 0.4 to 0.6 m each. Travel: fall up to 6.5 m from the roof.",
+     "travel": [
+      0,
+      -6.5,
+      0
+     ]
+    }
+   ],
+   "openings": [],
+   "path": [
+    {
+     "p": [
+      -0.1,
+      -1.0,
+      -45.9
+     ],
+     "stop_s": 0,
+     "note": "Idol in hand. The tree groans; water bursts in."
+    },
+    {
+     "p": [
+      0,
+      -1.0,
+      -41.6
+     ],
+     "stop_s": 0,
+     "note": ""
+    },
+    {
+     "p": [
+      0,
+      -2.2,
+      -39.5
+     ],
+     "stop_s": 0,
+     "note": "Down into the water."
+    },
+    {
+     "p": [
+      0,
+      -2.2,
+      -38.95
+     ],
+     "stop_s": 0,
+     "note": "Flooded room, chest-deep and climbing."
+    },
+    {
+     "p": [
+      1.4,
+      -2.2,
+      -38.3
+     ],
+     "stop_s": 0,
+     "note": "Along the ledge."
+    },
+    {
+     "p": [
+      1.25,
+      -2.2,
+      -35.95
+     ],
+     "stop_s": 0,
+     "note": ""
+    },
+    {
+     "p": [
+      1.4,
+      -2.2,
+      -32.6
+     ],
+     "stop_s": 0,
+     "note": ""
+    },
+    {
+     "p": [
+      0,
+      -2.2,
+      -32.2
+     ],
+     "stop_s": 0,
+     "note": ""
+    },
+    {
+     "p": [
+      0,
+      0,
+      -28.6
+     ],
+     "stop_s": 0,
+     "note": "Up the stair. Top of the stair."
+    },
+    {
+     "p": [
+      0,
+      0,
+      -13.0
+     ],
+     "stop_s": 0,
+     "note": "Hall of roots coming down, knee-deep and rising."
+    },
+    {
+     "p": [
+      0,
+      0,
+      -1.0
+     ],
+     "stop_s": 0,
+     "note": "Log run, knee-deep. The logs hang dead or lie fallen."
+    },
+    {
+     "p": [
+      -1.2,
+      0,
+      0
+     ],
+     "stop_s": 2,
+     "note": "Through the gap of the round door as it rolls shut (2 s)."
+    },
+    {
+     "p": [
+      0,
+      0,
+      4.0
+     ],
+     "stop_s": 0,
+     "note": "Forecourt."
+    },
+    {
+     "p": [
+      0,
+      0,
+      20.0
+     ],
+     "stop_s": 0,
+     "note": "Causeway, which holds; the temple goes down behind."
+    },
+    {
+     "p": [
+      0,
+      -1.1,
+      22.9
+     ],
+     "stop_s": 3,
+     "note": "Into the boat (3 s)."
+    },
+    {
+     "p": [
+      0.5,
+      -1.1,
+      31.0
+     ],
+     "stop_s": 0,
+     "note": "By boat from here: not walked."
+    },
+    {
+     "p": [
+      2.3,
+      -1.1,
+      38.0
+     ],
+     "stop_s": 6,
+     "note": "Last look back: the crown of the tree above the water, the idol in the hand (6 s)."
+    },
+    {
+     "p": [
+      8.3,
+      -1.1,
+      58.0
+     ],
+     "stop_s": 0,
+     "note": "The boat carries on away."
+    }
+   ],
+   "boat_from_index": 15,
+   "water": {
+    "basis": "STATED",
+    "inside": "RULED: inside, the water rises room by room as the walker runs. Levels are on the up axis of the temple, when the walker is in that room.",
+    "inside_levels": [
+     {
+      "area": "8",
+      "level_y": -1.2,
+      "note": "Bursts in and starts to rise."
+     },
+     {
+      "area": "7",
+      "level_y": -0.8,
+      "note": "Chest-deep."
+     },
+     {
+      "area": "6",
+      "level_y": 0.5,
+      "note": "Knee-deep and rising."
+     },
+     {
+      "area": "5",
+      "level_y": 0.5,
+      "note": "Knee-deep."
+     }
+    ],
+    "outside": "RULED: outside, the level of the swamp holds at y -1.2 and the causeway holds. The temple goes down.",
+    "temple_goes_down": {
+     "areas": [
+      "4 (the front and the round door, not the forecourt paving)",
+      "5",
+      "6",
+      "7",
+      "7a",
+      "8"
+     ],
+     "in_picture_14_m": 4.2,
+     "settled_m": 10.0,
+     "basis": "ESTIMATED 4.2 from picture 14 (the third tier just awash); settled 10 is CHOSEN",
+     "note": "Settled point, at the last look back: only the crown of the tree is above the water. With 10 m down, the top of the front is 5.7 m under and the top of the heart trunk (y 22) stands 13 m clear."
+    },
+    "caught": "RULED (Dec 2): the water gets the walker when it closes over his eyes. In each room it reaches a standing walker's eyes at about twice the time the room takes at this file's speeds (a planning number); the builder sets the rise in each room and logs it. A walker who keeps moving at this file's speeds is never caught. After a set-back the room's water starts again from its level in inside_levels. Outside the round door nothing catches the walker."
+   },
+   "boat": {
+    "basis": "STATED",
+    "note": "RULED: the flood lifts the boat off its mooring at the landing and the water running in toward the temple carries it to the foot of the causeway flight, where it waits.",
+    "from_p": [
+     3.1,
+     -1.2,
+     67.2
+    ],
+    "to_p": [
+     0,
+     -1.2,
+     24.4
+    ]
+   },
+   "changes": [
+    {
+     "area": "8",
+     "what": "The tree groans, roots tear at the walls, water bursts in through the wall from every side and starts to rise from y -1.2."
+    },
+    {
+     "area": "7",
+     "what": "Water chest-deep (1.4 m over the waist-deep floor, y -0.8) and climbing. The far door stays down. The side passage and the cell are under water. The pool is still kept out of.",
+     "water_level_y": -0.8
+    },
+    {
+     "area": "6",
+     "water_level_y": 0.5,
+     "what": "Water knee-deep (0.5 m, y 0.5) and rising. Blocks fall from the roof; new daylight breaks through it; torrents burst through both side walls 2.5 to 3 m up; hanging roots whip."
+    },
+    {
+     "area": "5",
+     "what": "RULED: the logs are not a trap in the escape. Any log still hanging has stopped swinging and hangs dead on the axis; any log the walker cut down lies fallen where it fell. Water knee-deep (0.5 m, y 0.5) and rising.",
+     "logs": "dead or fallen",
+     "water_level_y": 0.5
+    },
+    {
+     "area": "4",
+     "what": "The round door rolls shut from its pocket on the +x side. RULED (Dec 2): it follows the walker, not a clock: it rolls as he comes down the log run, is down to its last gap, about 0.5 m at x -1.5 to -1.0, as he reaches it, and shuts behind him once he is through. It never opens again and never shuts him in; what catches a walker who stops in the log run is the water."
+    },
+    {
+     "area": "3",
+     "what": "RULED: the causeway holds and the swamp level holds (y -1.2); the temple goes down behind the walker. The boat waits at the foot of the flight.",
+     "water_level_y": -1.2
+    },
+    {
+     "area": "2a",
+     "what": "Crossed by boat. The wave, 1 to 1.5 m high, rolls out over it. Two alligators scatter (RULED, Dec 2: the big one and one more; the two pairs of eyes of picture 14). The 3 or 4 dark shapes in the wave are logs and wreckage."
+    },
+    {
+     "area": "2",
+     "what": "Not walked. The boat passes to the right of the broken end."
+    },
+    {
+     "area": "1",
+     "what": "Not reached. Dusk, stars, fireflies."
+    }
+   ],
+   "light": "RULED (Dec 2): inside, in areas 8 to 5 of the escape, the light is the last daylight through the roof holes, as picture 13 shows it, paler than on the way in. From the round door out it is dusk (see sun, at_escape_outside).",
+   "fires": [],
+   "cameras": [
+    {
+     "picture": "references/drafts/scene-round-3/Swamp Temple Expedition - SR3 14 Escape Outside - 2720x1530.png",
+     "scene": "14 The escape, outside",
+     "picture_size": [
+      2720,
+      1530
+     ],
+     "p": [
+      3.5,
+      4.9,
+      34.785
+     ],
+     "look_at": [
+      2.939,
+      4.48,
+      29.834
+     ],
+     "vfov_deg": 23.98,
+     "fit": "MEASURED over 5 points: mean 65 px (2.4 percent of width), worst 106 px (3.9 percent) at temple top left. Passes. RULED: outside, the swamp level holds and the temple goes down while the causeway holds; the picture shows it part-way.",
+     "fit_numbers": {
+      "points": 5,
+      "mean_px": 64.6,
+      "worst_px": 105.6,
+      "mean_pct": 2.38,
+      "worst_pct": 3.88,
+      "passes": true
+     },
+     "temple_drop_m_in_picture": 4.2,
+     "p_with_the_temple_down": [
+      3.5,
+      0.7,
+      34.785
+     ],
+     "water_level_y_in_picture": 3.0,
+     "hidden": [
+      "Flat boat, waiting",
+      "Alligators scattering from the wave",
+      "The wave",
+      "Falling blocks in the hall"
+     ],
+     "note": "ESTIMATED: the picture has the water at about 3.0 on the temple (the third tier just awash): the temple is 4.2 m down, part-way to the settled point. The camera is stored on the up axis of the temple; in the world, where the swamp holds at y -1.2, it is 4.2 m lower (field \"p_with_the_temple_down\"). The grey view draws this as water 4.2 m up a still temple, which is the same from the boat except for the causeway: ruled to hold, drawn awash, and not seen above the water in the picture. Held near the line of the boat and 0.9 to 1.9 m over that water, because the picture is taken from the boat. The boat, wave and alligators are left out of the grey view."
+    },
+    {
+     "picture": "references/drafts/scene-round-3/Swamp Temple Expedition - SR3 13 Escape Inside - 2720x1530.png",
+     "scene": "13 The escape, inside",
+     "picture_size": [
+      2720,
+      1530
+     ],
+     "p": [
+      0.075,
+      0.275,
+      -15.086
+     ],
+     "look_at": [
+      -0.107,
+      1.506,
+      -19.928
+     ],
+     "vfov_deg": 58.84,
+     "fit": "Takes the solved camera of picture 07. MEASURED: the right wall of this picture sits 12 px across and 0 px up or down from where 07 has it (match score 0.62). Fit of 07: mean 24 px, worst 47 px (1.74 percent of width). The picture matches the hall as seen walking in; in the escape the walker faces the other way. Per ruling the round door it shows at the end of the hall is at the gate, not here: the picture stands for the look of the collapse. Water does not race over the floor (logged; timing). Passes.",
+     "fit_numbers": {
+      "same_as": "07",
+      "wall_shift_px": [
+       12,
+       0
+      ],
+      "mean_px": 24.2,
+      "worst_px": 47.4,
+      "mean_pct": 0.89,
+      "worst_pct": 1.74,
+      "passes": true
+     },
+     "hidden": [
+      "Hanging roots, thin, across the hall"
+     ],
+     "note": "The thin curtain of roots across the hall is left out of the grey view; the picture sees through it. The solve puts this camera low (about 0.3 m over the floor) with a wide lens. Held at eye height it does not pass (worst 161 px). Only five fixed points."
+    }
+   ],
+   "unit": "escape",
+   "floor_y": null,
+   "floor_note": "runs over the floors of areas 8 to 3",
+   "water_level_y": null,
+   "water_note": "See field \"water\": levels change as the walker runs.",
+   "doors": [
+    {
+     "name": "Runs back through every door of areas 8 to 3",
+     "p": null,
+     "width": null,
+     "height": null,
+     "from_unit": "escape",
+     "to_unit": "escape"
+    }
+   ],
+   "obstacles": [
+    {
+     "name": "The rising water in the heart",
+     "start_point": [
+      -0.1,
+      -1.0,
+      -45.9
+     ],
+     "start_unit": "heart",
+     "faces": [
+      0,
+      0,
+      1
+     ],
+     "basis": "CHOSEN",
+     "note": "Set back to the altar, idol in hand. The water starts again from the burst."
+    },
+    {
+     "name": "The rising water in the flooded room",
+     "start_point": [
+      0,
+      -2.2,
+      -38.95
+     ],
+     "start_unit": "flooded",
+     "faces": [
+      0,
+      0,
+      1
+     ],
+     "basis": "CHOSEN",
+     "note": "Set back to the far door of the flooded room, where the walker came into it. The water is chest-deep again (y -0.8) and climbing."
+    },
+    {
+     "name": "The rising water in the hall of roots",
+     "start_point": [
+      0,
+      0,
+      -28.6
+     ],
+     "start_unit": "roots",
+     "faces": [
+      0,
+      0,
+      1
+     ],
+     "basis": "CHOSEN",
+     "note": "Set back to the top of the flooded room stair. The water is knee-deep again (y 0.5) and rising."
+    },
+    {
+     "name": "The rising water in the log run",
+     "start_point": [
+      0,
+      0,
+      -13.0
+     ],
+     "start_unit": "logrun",
+     "faces": [
+      0,
+      0,
+      1
+     ],
+     "basis": "CHOSEN",
+     "note": "Set back to the log run's door from the hall. The water is knee-deep again (y 0.5) and rising."
+    }
+   ]
+  }
+ ],
+ "choices": [
+  {
+   "what": "How long the causeway is and how many steps it has",
+   "options": [
+    "25 m with 3 narrow steps (picture 04 by eye)",
+    "Under 8 m with 6 wide steps (pictures 02 and 03 by eye)",
+    "16 m of deck with a flight 4 m wide, six risers above the water and a paved way 2.2 m wide"
+   ],
+   "recommended": "16 m, flight 4 m wide, six risers, paved way 2.2 m",
+   "why": "Measured ratios in the three pictures give 12, 20 and 23 m, so 16 m sits inside all three. It keeps the wide flight of 02 and 03 and the narrow paved way of 04.",
+   "who": "manager",
+   "number": 1,
+   "ruled": "Accepted as recommended: 16 m, flight 4 m wide, six risers, paved way 2.2 m. The pictures support it; nothing is shortened to fit the film."
+  },
+  {
+   "what": "How far the crossing is",
+   "options": [
+    "25 m (outline)",
+    "18 m (low end of the reading from picture 02)"
+   ],
+   "recommended": "18 m",
+   "why": "Picture 02 reads 18 to 25; 18 is the reading the picture supports best at the near end.",
+   "who": "manager",
+   "number": 2,
+   "ruled": "Accepted as recommended: 18 m."
+  },
+  {
+   "what": "How long the boardwalk is",
+   "options": [
+    "21 m from the platform to the break with one bend (12 m pictured at the start, 3 m at the end)",
+    "Longer, with more bends"
+   ],
+   "recommended": "21 m with one bend",
+   "why": "Length is UNKNOWN in the inventory. One bend round the big trunk gives the winding the outline asks for.",
+   "who": "manager",
+   "number": 3,
+   "ruled": "Accepted as recommended: 21 m with one bend."
+  },
+  {
+   "what": "Water level and the height of the deck and dock",
+   "options": [
+    "Water 1.0 m below the causeway deck",
+    "Water 1.2 m below the deck (six risers of 0.2 m, as two pictures show)"
+   ],
+   "recommended": "1.2 m below the deck; dock deck 0.5 m above the water",
+   "why": "Pictures 02 and 03 both show six risers. One level for the whole site.",
+   "who": "manager",
+   "number": 4,
+   "ruled": "Accepted as recommended: water 1.2 m below the deck; dock deck 0.5 m above the water."
+  },
+  {
+   "what": "How the inside fits behind the temple front (15)",
+   "options": [
+    "One straight line on the axis: log run, hall, stair down, flooded room, steps up, heart. About 51 m deep behind an 11 m front",
+    "A folded plan that turns back on itself"
+   ],
+   "recommended": "One straight line",
+   "why": "Both corridor pictures look straight and no picture shows a turn. A fold would need the temple to be about 30 m wide. The floor is at y 0 through the log run and the hall, steps down 2.2 m to the flooded room, then up 1.2 m to the heart.",
+   "who": "manager",
+   "number": 5,
+   "ruled": "Accepted as recommended: one straight line on the axis."
+  },
+  {
+   "what": "Whether the tree on the roof and the tree of the heart are one tree (13)",
+   "options": [
+    "Two trees",
+    "One tree with two trunks: the main trunk in the heart, a second trunk of the same tree on the front roof, joined by the roots that run over the roofs and hang through every roof hole",
+    "One single trunk (needs the heart straight behind the front, which the straight plan does not allow)"
+   ],
+   "recommended": "One tree with two trunks",
+   "why": "Keeps both pictures as they are and gives one tree by name. The heart trunk is drawn 22 m tall so its crown shows above the front from the causeway: the outside promises the inside. It is also the crown left above the water in the last look back.",
+   "who": "manager",
+   "number": 6,
+   "ruled": "Accepted as recommended: one tree with two trunks."
+  },
+  {
+   "what": "Whether the wall of the heart is curved (14)",
+   "options": [
+    "Round, 10 m across",
+    "Straight runs"
+   ],
+   "recommended": "Round, 10 m across",
+   "why": "The outline says round and picture 12 shows the wall sweeping behind the tree. Drawn as 15 short straight runs.",
+   "who": "manager",
+   "number": 7,
+   "ruled": "Accepted as recommended: round, 10 m across."
+  },
+  {
+   "what": "Size of the heart",
+   "options": [
+    "10 m across (idol 0.3 m, STATED)",
+    "14 m across (altar taken as 0.7 m high)"
+   ],
+   "recommended": "10 m across",
+   "why": "Ruling: use the idol at 0.3 m.",
+   "who": "manager",
+   "number": 8,
+   "ruled": "Accepted as recommended: 10 m across."
+  },
+  {
+   "what": "Where the far door and the side passage are in the flooded room (11)",
+   "options": [
+    "Side passage is the open doorway in the left wall; the far door is the block of the back wall that carries the middle head, which sinks into the floor",
+    "Side passage is the open doorway; the far door is in the right wall near the camera, out of frame",
+    "The open doorway is the far door and the side passage is somewhere unseen"
+   ],
+   "recommended": "Left doorway is the side passage; far door is the middle block of the back wall",
+   "why": "The pictured doorway is narrow and already open, which fits a side passage. The middle head on the back wall is the only one without a ring, so it can ride on the door. It keeps the route straight on the axis.",
+   "who": "manager",
+   "number": 9,
+   "ruled": "Accepted as recommended: the left doorway is the side passage; the far door is the middle block of the back wall. Four rings: back wall left, back wall right, right wall far (half in the water), and one under the surface. The middle head with no ring rides on the far door."
+  },
+  {
+   "what": "How deep the flooded room is",
+   "options": [
+    "Waist-deep, 1.0 m, everywhere (outline). The under-water things are made smaller to fit",
+    "Waist-deep at the sides and the way in, with a sunken middle about 2 m deep"
+   ],
+   "recommended": "Sunken middle about 2 m deep",
+   "why": "Picture 10 reads about 1.9 m of water and a ring head 1.2 to 1.4 m tall; neither fits under 1.0 m. The walker still wades waist-deep, as the outline says.",
+   "who": "manager",
+   "number": 10,
+   "ruled": "Changed: take the sunken middle. The walker wades waist-deep (1.0 m) on the way in, the sides and to every ring and door; the middle is a pool about 2.0 m deep with a kerb, looked into and not walked into; the ring head stands in it at the kerb, 1.2 to 1.4 tall."
+  },
+  {
+   "what": "Which way the round door rolls (4)",
+   "options": [
+    "To the walker's right going in (+x)",
+    "To the left (-x)"
+   ],
+   "recommended": "To the right",
+   "why": "Picture 13 leaves the last gap of daylight at the door's right edge seen from inside, so the door comes from the +x side. The heavy roots in picture 05 are on the left half.",
+   "who": "manager",
+   "number": 11,
+   "ruled": "Accepted as recommended: the door rolls to the walker's right."
+  },
+  {
+   "what": "Where the boat waits at the end (12)",
+   "options": [
+    "At the foot of the causeway flight, bow toward the temple",
+    "At the landing, where it was left (the walker would have to wade the crossing and run the boardwalk)"
+   ],
+   "recommended": "At the foot of the causeway flight",
+   "why": "The outline has it waiting out on the causeway.",
+   "who": "manager",
+   "number": 12,
+   "ruled": "Ruled: at the foot of the causeway flight. The flood lifts the boat off its mooring and the water running in toward the temple carries it there. Nothing for Brandon."
+  },
+  {
+   "what": "Log run: length, and how the logs hang and swing",
+   "options": [
+    "12 m long; three logs lying along the corridor, 2.0 m apart, all before the piers, swinging 0.8 m to each side",
+    "15 m or more; logs further apart"
+   ],
+   "recommended": "12 m; logs 2.0 m apart, swing 0.8 m to each side",
+   "why": "Picture 06 puts all three logs before the piers and 1 to 1.5 m apart. 2.0 m gives room to stand between them. Swing distance cannot be read from a still.",
+   "who": "manager",
+   "number": 13,
+   "ruled": "Accepted as recommended: 12 m; logs 2.0 m apart, swing 0.8 m to each side. In the escape the logs hang dead or lie fallen."
+  },
+  {
+   "what": "Sun direction",
+   "options": [
+    "On arrival 20 degrees to the right of the way in, 15 degrees high; at the escape the glow is 30 degrees to the right and the sun is 4 degrees below the horizon",
+    "Straight behind the temple (as pictures 04 and 14 show)"
+   ],
+   "recommended": "20 degrees to the right on arrival",
+   "why": "Pictures 01, 02, 03 and 05 have it at the upper right; 04 has it straight ahead; 14 has the red band behind and left of the temple. One direction cannot fit all of them. Compass is CHOSEN: the way in faces west.",
+   "who": "manager",
+   "number": 14,
+   "ruled": "Accepted as recommended: 20 degrees to the right on arrival."
+  },
+  {
+   "what": "The small warm glow low on the left wall of the log run",
+   "options": [
+    "No fixed light: daylight from the roof hole on wet stone and leaves",
+    "A fixed light"
+   ],
+   "recommended": "No fixed light",
+   "why": "Nothing burns there in the outline and the ruling on carried light covers the near wall only.",
+   "who": "manager",
+   "number": 15,
+   "ruled": "Accepted as recommended: no fixed light."
+  },
+  {
+   "what": "The opening in the roof of the explorer cell",
+   "options": [
+    "A small opening above the skeleton (picture 11 shows a beam)",
+    "No opening: the cell is lit by the lantern only"
+   ],
+   "recommended": "A small opening",
+   "why": "The picture has the beam; the outline says only that the cell is dry.",
+   "who": "manager",
+   "number": 16,
+   "ruled": "Accepted as recommended: a small opening."
+  },
+  {
+   "what": "Step heights between the rooms",
+   "options": [
+    "Hall floor at y 0; eleven risers down to the flooded room at y -2.2; six risers up to the heart and to the cell at y -1.0",
+    "All floors level, with the water held in a basin"
+   ],
+   "recommended": "Stairs as listed",
+   "why": "The flooded room has to be lower than the hall to hold water at the swamp level. The stairs sit where no picture looks.",
+   "who": "manager",
+   "number": 17,
+   "ruled": "Accepted as recommended: stairs as listed."
+  },
+  {
+   "what": "Where the doorway of the explorer cell sits",
+   "options": [
+    "At the left end of the cell as the walker comes in (picture 11 has the left wall just outside the left jamb)",
+    "In the middle of the cell wall"
+   ],
+   "recommended": "At the left end",
+   "why": "Picture 11 only sits on the layout this way.",
+   "who": "manager",
+   "number": 18,
+   "ruled": "Accepted as recommended: at the left end."
+  },
+  {
+   "what": "Where the two near piers of the heart stand",
+   "options": [
+    "Beside the altar, about 3 m left and right of it (where the solved camera of picture 12 puts them)",
+    "Near the way in, framing the view"
+   ],
+   "recommended": "Beside the altar",
+   "why": "Picture 12 has the foot of the left pier level with the foot of the altar.",
+   "who": "manager",
+   "number": 19,
+   "ruled": "Accepted as recommended: beside the altar."
+  },
+  {
+   "what": "How high the gap in the right wall of the hall is",
+   "options": [
+    "About 2.7 m up (where the solved camera of picture 07 puts it)",
+    "High, about 5.4 m up (as the inventory words it)"
+   ],
+   "recommended": "About 2.7 m up, and check it again when the hall is built",
+   "why": "The camera for 07 rests on five points only, so this is a weak reading.",
+   "who": "manager",
+   "number": 20,
+   "ruled": "Accepted as recommended: about 2.7 m up; check again when the hall is built."
+  },
+  {
+   "what": "Which picture sets the length of the causeway",
+   "options": [
+    "Keep 16 m: pictures 03 and 04 sit on it and picture 02 does not",
+    "Use 23 m so picture 02 sits: then 03 and 04 do not, and the walk grows by 7 m each way"
+   ],
+   "recommended": "Keep 16 m",
+   "why": "Two pictures out of three sit on 16 m.",
+   "who": "manager",
+   "number": 21,
+   "ruled": "Accepted as recommended: keep 16 m. Picture 02 does not sit and is listed as a difference."
+  }
+ ],
+ "could_not_determine": [
+  "The size of the stone disc: no picture shows it against anything. The socket hole reads 0.85 m.",
+  "How far the spiked logs swing and how fast: not readable from a still.",
+  "How far a ring pulls out and how far the disc turns.",
+  "What is behind the webs, behind the far door and at both ends of the log run: not pictured. The joins are CHOSEN.",
+  "The middle of the boardwalk and the vine curtain: not pictured.",
+  "The back and sides of the temple outside: not pictured, and not drawn.",
+  "The top of every tree: out of frame.",
+  "How far the temple has to go down by the last look back: 10 m is CHOSEN. Picture 14 shows it 4.2 m down, part-way.",
+  "The spider design study and the other close studies were not opened in this step (not scenes).",
+  "A camera for picture 02 that sits on the layout: the picture draws the causeway about 23 m long, the layout has 16 m.",
+  "Where the camera of picture 07 (and 08 and 13) really stands: five fixed points only. The solve puts it 0.3 m over the floor.",
+  "Where the camera of picture 11 stands: only the two jambs and one corner are fixed lines."
+ ],
+ "rulings": {
+  "source": "MANAGER-RULINGS.md, 11:18 PM MT, 1 December 2026",
+  "note_on_length": "The film is three minutes or less and is cut from the walk. The walk itself is meant to be long. A longer route is never a fault, and nothing is shortened to fit the film.",
+  "changed": [
+   "The flooded room has a deep pool, about 2.0 m, with a kerb at its edge; the walker wades waist-deep beside it and does not walk into it. Where the pool lies is in the third-pass line below.",
+   "In the escape the logs of the log run are not a trap: they hang dead or lie fallen. Water knee-deep there and rising.",
+   "Inside, the water rises room by room as the walker runs. Outside, the swamp level holds and the temple goes down while the causeway holds; by the last look back only the crown of the tree is above the water.",
+   "The flood lifts the boat off its mooring and carries it to the foot of the causeway flight.",
+   "Third pass, 11:31 PM: wading ledge on three sides, pool to the left wall.",
+   "Fourth pass, Dec 2, 2026, 12:27 AM MT: the camera of picture 02 was re-solved held on the deck at the broken end, by the manager's ruling.",
+   "Fifth pass, Dec 2, 2026, 1:20 AM MT: the spider fight is at the near end of the hall (walker z -16.0, spider z -18.5); the logs are passed in one go and the set-back point is just inside the round door; the escape has one set-back point for each room and the water catches at the eyes; the round door follows the walker; two alligators in the escape; the escape inside keeps the last daylight."
+  ]
+ },
+ "differences": [
+  "02 (does not pass, worst 619 px, 22.7 percent of width): look target only for how far the stone heads and the temple stand beyond the break, and for the length of the causeway. Held on the deck at the broken end, the broken planks lie across the bottom of the frame as the picture has them; the picture draws the temple front, the flight and the heads about 2.8 times larger than they stand from there, and the causeway about 23 m long where the layout has 16 m.",
+  "07 (weak pass): look target only for the camera height. The solve puts it 0.3 m over the floor with a wide lens; held at eye height it does not pass.",
+  "08 (weak pass): look target only for the camera height. The solve puts it 0.3 m over the floor with a wide lens; held at eye height it does not pass. Same camera as 07.",
+  "13 (weak pass): look target only for the camera height and for where the round door is. The solve puts it 0.3 m over the floor with a wide lens; held at eye height it does not pass. Same camera as 07. The picture shows the round door at the end of the hall; the door is at the gate, behind this camera, and the glare of the closing door is seen from the log run.",
+  "10 (weak pass, worst 79 px, 2.9 percent of width): look target only for the right side and the back of the deep floor. The picture has the room deep to the right wall and flat to the back wall; the layout has the wading ledge there. The depth sits; the far floor line is checked up and down only.",
+  "11 (weak pass): look target only for where the camera stands. Set by hand on the two jambs and one corner.",
+  "12b (weak pass): look target only for everything but the idol. Set by hand on the idol alone.",
+  "14 (weak pass): look target only for the camera's place and for the causeway. Held near the boat's line; the picture shows no causeway above the water, and the ruling has the causeway hold.",
+  "LOOK (weak pass, worst 115 px, 4.2 percent of width): look target only for how far the stone heads and the temple stand beyond the break, and for the causeway lying at the water with no flight."
+ ]
+}

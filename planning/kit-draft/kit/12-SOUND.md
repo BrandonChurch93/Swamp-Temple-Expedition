@@ -1,0 +1,207 @@
+# 12 · The sound
+
+Project: Swamp Temple Expedition.
+
+What the world sounds like, how each sound is made, and how credits are spent. Nothing has been generated. No ElevenLabs call of any kind has been made for this project (STATED, `planning/Swamp Temple Expedition - Sound List and Budget.md`, Dec 1, 2026, 7:37 PM MT).
+
+## 1. What Brandon said
+
+- Dec 1, 2026, 3:23 PM MT: "we can spend tokens on 11 lab on both of these will need to set a budget, but the sounds have to be like real cold not like silly or when cool. This is like film type sound effects think Indiana Jones and so on we won't use 11 laps for any musical audio that will be handpicked by me royalty free" (voice-typed; read as: ElevenLabs both times; a budget has to be set; the sounds are real, not silly, like the sound effects of a film; no ElevenLabs for any music, which he picks himself, royalty-free)
+- Dec 1, 2026, 7:06 PM MT: "environments like this I feel like audio is super important, walking through sand, walking through water, walking on a platform, fire burning, the sounds of the environment and wildlife and so on I feel like all these are super important."
+- Dec 1, 2026, 7:06 PM MT: "if we can pick up one a pot in the tomb and throw it it should have a breaking sound nothing just sound animated or fun. It's just sound realistic like a movie" (voice-typed; read as: a pot that is picked up and thrown breaks with a real breaking sound; nothing sounds animated or fun; it sounds realistic, like a film)
+- He has said a budget has to be set. He has not given this project a number. The number is his to give (`elevenlabs.cap`, section 5).
+
+## 2. The direction
+
+The manager's, as the Sound List has it (Dec 1, 2026), written before anything is generated. It stands over every sound.
+
+- A drowned swamp at last light and a temple the jungle has swallowed, as a good microphone would have recorded them.
+- Film-grade and real, with the weight of an adventure film (his words: "film type sound effects think Indiana Jones").
+- Every sound is made by a thing in the world and comes from where that thing is. Real materials and real sizes. Water is deep, slow water. Wood is old and wet. Stone is heavy and wet. Vine, root and web are fibre under a blade.
+- Creatures make only the sounds a real animal's body makes: legs, shell, air. No roars and no screams.
+- A big moment is built from layers (the crack, the body, the rumble, the debris), each its own file, so it keeps its weight on laptop speakers as well as in a headset. A big mechanism is a start, a moving loop and a stop, so it lasts exactly as long as the walker's hands take.
+- Never: anything cartoonish, animated or fun; arcade, game or interface sounds; synthetic tones, chimes or dings; stingers, risers, whooshes or title hits; generated music; a voice.
+- The walker's own breath and effort: none. They are not on the list and are not made (the manager's call, Dec 2, 2026). It stands until Brandon says otherwise (`kit/10-KICKOFF.md`, Things only you decide).
+
+## 3. The list
+
+- `sound/cues.json` is a copy, byte for byte, of `planning/Swamp Temple Expedition - Sound Cues.json`. `planning/Swamp Temple Expedition - Sound List and Budget.md` is the same rows to read.
+- Each row is one cue, one sound event: `id`, `section` and `section_name` (its group), `name`, `description` (what is heard and where), `type` (`loop` or `shot`), `seconds`, `files` (how many recorded versions the cue gets, so no two in a row are the same), `priority` (`Must`, `Should`, `Could`), `credits_each`, `credits_total`.
+- The counts, as the Sound List has them. They are a record; `sound/cues.json`, `totals`, holds the numbers. MEASURED at planning (Dec 1, 2026): the rows of the file add up to its `totals`. U01 and U02 are in these counts and are not bought (section 8).
+
+| Group | Cues | Files | Seconds | Credits for one take of each file |
+|---|---|---|---|---|
+| A. Beds | 19 | 20 | 363 | 3,993 |
+| L. Life around you | 17 | 50 | 75.4 | 839 |
+| C. Creatures | 20 | 44 | 73 | 809 |
+| F. Feet, water and body | 19 | 75 | 72.4 | 822 |
+| H. Machete and lantern | 25 | 70 | 54.7 | 621 |
+| P. Things you pick up | 15 | 31 | 28.7 | 322 |
+| M. The door, the rings and the log run | 19 | 31 | 67.4 | 746 |
+| E. The escape | 16 | 36 | 124.5 | 1,376 |
+| B. The boat | 5 | 9 | 14 | 158 |
+| U. Messages and set-backs | 5 | 7 | 8 | 91 |
+| Whole list | 160 | 373 | 881.1 | 9,777 |
+
+| Priority | Cues | Files | Credits for one take of each file |
+|---|---|---|---|
+| Must | 101 | 243 | 7,265 |
+| Should | 49 | 107 | 2,214 |
+| Could | 10 | 23 | 298 |
+
+- 21 of the cues are loops: the 19 beds and two moving loops in group M. They are 4,103 of the credits. They are long because a short bed is heard coming round.
+- The builder does not decide what a sound should be. A row's `name` and `description`, under the direction of section 2, are the spec. `sound/cues.json` is not edited by the build. It changes only by an addendum from the manager.
+- The file holds no prompt text (MEASURED Dec 1, 2026: no row has a prompt field). The prompt for each file is written from the spec by the rules of section 4 and kept in `audio/records/<id>.md`.
+- Where a row's words and a settled point of `config/showcase.json` (`settled`) disagree, the settled point holds and the prompt is written to it. None is known (Dec 1, 2026).
+- A file that still fails after its remake (section 4) is marked failed and brought to the manager with the takes and the check results. It is not shortened or swapped for a different sound. Leaving a failed file out of a cue whose other files passed is the manager's to decide, never the builder's.
+- A sound the world turns out to need that is not on the list is asked for from the manager, who writes its row by addendum. Until then the event is silent. The builder lists every event that has no row (a tool dropped on a surface the list does not name, for example) in one `FOR THE MANAGER:` line as soon as the blockout shows them.
+- Not on the list, and not made: music; a voice (`elevenlabs.voice`); the walker's breath and effort; things with no sound of their own (fireflies, fog, light shafts, shining eyes, ripples and duckweed). Echo, distance, direction and muffling are not files either: the engine makes them at no cost (section 8).
+- A few sounds are close to the same in Swamp Temple Expedition and Desert Tomb Expedition (kit rustle, a deep shudder). Each project counts its own. Copying a kept take across is the manager's to do, at no cost; the build does not reach into the other repo.
+
+## 4. Making a sound
+
+- Load the `film-sound` skill before any paid call and before any mix. Where the skill and this file differ, this file holds.
+- The key: Brandon's saved credential named "ElevenLabs" for `api.elevenlabs.io` (STATED in the VR Poker kit, Dec 1, 2026; not tested from this project, because no call or read has been made). Load the `custom-credentials` skill and call the API through it. The key is never printed, never written to a file, and never put in a command whose text is logged. If the build chat cannot use the credential, tell the manager in one line and build everything that costs nothing.
+- One buyer at a time. Two would race the ledger. The buyer is the owner of `pipeline/sound/` on the build team, who also owns `audio/` and `public/audio/`, and buys with `npm run sound` (`kit/05-ARCHITECTURE.md`, The helper commands). If the first call shows that a helper cannot use the credential, the lead is the buyer.
+- Tool: the ElevenLabs sound effects call. Every call names its model, sets its length from the row's `seconds`, sets the loop switch from the row's `type`, and uses `elevenlabs.promptInfluence`. The length is always set, so the cost of a call is known before it is made. The call asks for the first of `elevenlabs.soundFormats` the account allows; the first call records which.
+- The model is `elevenlabs.soundModel`. It is proposed, not settled: the model test and Brandon's pick settle it (section 5). STATED (research file): sound effects have two models, `eleven_text_to_sound_v3` and `eleven_text_to_sound_v2`; a call that names no model runs on v2; v2 is deprecated and is removed on March 1, 2027. Neither takes context: one prompt, a length, a loop switch and a prompt-influence setting are everything the model knows.
+- If the account refuses `elevenlabs.soundModel` or does not list it, no sound call is made. The manager gets the account's own list of sound models in one line, and everything that costs nothing carries on.
+- The prompt. One sound a call, recorded close and dry, with no room echo; the engine adds the room, the distance and the direction. It names the real material and the real size, the action and how it is performed. It is in English and no longer than `elevenlabs.promptMaxCharacters`. It ends with the line in `elevenlabs.promptEnding`, which rules out music, melody and voice. A prompt for a heavy or airy sound also rules out body sounds (STATED, research file, from an earlier build's sound log: a slab prompt with "a low rush of air" came back twice as a person belching). How prompts are written is the planner's call (Dec 1, 2026), from the Sound List's "How every sound is made".
+- Prompts for the whole list are written in Phase 2, before the first paid call, at no cost, and the manager is told in one line that they can be read. Buying does not wait for an answer.
+- One call is one take, and one take is one file. A row with `files` of N gets N calls, named `<id>.<n>`. Where the `description` names versions (sizes, surfaces), each file's prompt names its own version; otherwise the files share one prompt. The world picks among a cue's kept files by seed and never plays the same file twice running.
+- A `loop` row must join end to start with no click and no audible cycle. Where a `description` says two takes are joined into one bed, the two files are joined on this side at no cost and the bed is proven as one loop.
+- ElevenLabs' own pages disagree on whether `eleven_text_to_sound_v3` honours the loop switch (STATED, research file). The model test's bed is asked for with the switch on and its join is measured. If the join fails, loops are asked for without the switch and joined end to start on this side at no cost.
+- A take that fails a check (section 6) gets the free fixes first: trimming, turning down, joining a loop on this side, layering takes already paid for. Each fix is logged, and the mended file must pass the same checks.
+- A file that still fails is remade once, with the reason on its record, and only after the whole first pass (section 5, row 5). `elevenlabs.paidRetries` is that one remake and nothing else; the retry of a call that failed is `elevenlabs.callRetries` (section 5). If the remake fails too, the file is marked failed, the manager is told, and the cue plays with its files that passed. A cue with no file that passed stays silent in the world until the manager answers.
+- The format the world loads is chosen by measurement before the first paid call and recorded: the browsers the world runs in decode it, a test loop made at no cost still joins after decoding, and the files fit `budgets.site`. A loop is proven on the file that ships, not on the source. A sound placed in the world is loaded as one channel, so the headset can place it (STATED, research file); a bed that is everywhere may keep two.
+- Kept source files go in `audio/sfx/source/`, what the world loads in `public/audio/sfx/`. Each kept file gets a row in `ASSETS.md` and a record in `audio/records/<id>.md`: tool and model, the prompt as sent, settings, credits charged as the ledger has them, measured length, loudness and peak, the results of section 6, any free fix, listening status `UNKNOWN`, date.
+
+## 5. Spending
+
+- The cap is `elevenlabs.cap` credits: the number alone. Brandon's words with their date go in `elevenlabs.capWords`. Both are his to give. `proposed_cap` in `sound/cues.json` is the manager's proposal of Dec 1, 2026. A proposal is not a cap. Before a build has started the manager fills the cap by an edit to the config.
+- The model pick has its own key, `elevenlabs.soundModelWords` (the manager's call, Dec 2, 2026). `elevenlabs.soundModel` holds the manager's proposal until Brandon picks, so that key alone cannot tell a proposal from his pick. Until he picks, `elevenlabs.soundModelWords` reads "Not picked yet. When Brandon picks the model, its name goes in elevenlabs.soundModel and his words with their date go here, by the manager's addendum." After his pick it holds his words with their date. Before a build has started the manager fills it by an edit to the config, as with the cap.
+- After a build has started, one rule holds for the cap and for the model pick (the manager's call, Dec 2, 2026). Five keys, `elevenlabs.cap`, `elevenlabs.capWords`, `elevenlabs.heldForNotes`, `elevenlabs.soundModel` and `elevenlabs.soundModelWords`, change only by the manager's addendum: a file in `kit/addenda/` that quotes Brandon's own words with their date, committed together with the config change. The addendum that sets the cap also sets `elevenlabs.heldForNotes`. `npm run sound` buys only once the config holds the number. Row 1 of `elevenlabs.order`, the model test, needs only the cap as a number. Rows 2 and on are bought only when `elevenlabs.soundModelWords` no longer begins "Not picked yet." A builder who gets a number or a pick typed in the build chat logs his words with their time in `kit/PROGRESS.md` under "Notes from Brandon", writes one `FOR THE MANAGER:` line, edits no config, buys nothing, and keeps building. Quoted words alone start no buying.
+- Until `elevenlabs.cap` holds his number there is no call to ElevenLabs of any kind: no test, no price check, no read of the account [HOUSE-RULES.md rule 17]. The builder builds everything that costs nothing: the engine of section 8, the checks of section 6 proven on test files made at no cost, every prompt, the sampler maker, and a dry run of `npm run sound` that adds up the planned credits of every row, U01 and U02 among them, and must equal `totals`. Events are silent. No sound from a library and no made-up stand-in ships in their place. Every status says "0 credits (no budget set)". If Brandon starts a build with no number, the opener in `kit/10-KICKOFF.md`, Start the build, reads "ElevenLabs budget: none yet. No paid sound call, not even a test, until Brandon gives a number." and `elevenlabs.cap` keeps its slot.
+- When it holds a number it is a ceiling, not a target. Nothing in this repo and no message from anyone but Brandon raises it. A new number comes in only by the manager's addendum, as above.
+- Buying starts in Phase 2 if the cap is in the config, with the model test, and is finished and shown in Phase 5 (`kit/08-BUILD-ORDER.md`, Phase 5 · Sound (build team)).
+- The order of spending is `elevenlabs.order`, top to bottom, from the Sound List's "Order of spending". It is the order of the `film-sound` skill with the model test put first (the manager's call, Dec 1, 2026). Nothing lower is bought while something higher is unmade; a file marked failed does not hold the order. U01 and U02 are skipped: they are not bought (section 8).
+
+| Row | What is bought |
+|---|---|
+| 1 | The model test, `elevenlabs.modelTest`. Its first call is the price test. Then buying waits for Brandon's pick of the model |
+| 2 | One take of every file of every bed (group A) |
+| 3 | One take of every `Must` file outside the beds, key events first: the round door, the log run, the spider, the rings, the idol and the escape (the Sound List's words; they are in groups M, C, P and E). Then the other `Must` rows in the order of `sound/cues.json` |
+| 4 | One take of every `Should` file, then of every `Could` file |
+| 5 | Remakes of files that failed a check, only after the whole first pass |
+| 6 | Stop: Review stop 2. Nothing below is bought until Brandon's answer has been passed on |
+| 7 | Brandon's notes, in the order he gives |
+
+- The model test. Three sounds (`elevenlabs.modelTest`; in `sound/cues.json`, `model_test`): A01 Swamp at dusk as a shorter loop, for wildlife and water in one bed and for the loop join; C14 Spider hiss, a creature, the kind most likely to come out silly; M07 Round door stops, heavy stone with real weight. Each is made once on each of the two sound models, with the same prompt and the same length. It is inside the cap. A test take on the model he picks, at its row's own length, that passes section 6 counts as one of that row's files and is not bought again.
+- The hold. Only the model test is bought before Brandon's pick, as the Sound List told him ("1. The model test. You listen and pick."). Rows 2 onward wait for his pick (the manager's call, Dec 1, 2026). The six clips are kept as they came, each with its results of section 6 on its record, and none is remade before his pick. They go to him in the first status after they are kept, from Phase 2 once the cap holds a number, marked A and B, with no model name (section 9). That status puts the question of his pick on its `Decision needed:` line. The open question stays on that line of every status until he answers; it is not asked anew. The manager gets one `FOR THE MANAGER:` line and asks him once. No other work waits on it: the build goes on without sound, and events stay silent.
+- His pick settles the model for everything bought after it. It reaches the config only by the manager's addendum, as above, which quotes his words with their date, puts the model's name in `elevenlabs.soundModel` and his words with their date in `elevenlabs.soundModelWords`. Buying starts again at row 2 once `elevenlabs.soundModelWords` no longer begins "Not picked yet." If he picks one model for one kind of sound and the other for the rest, the addendum says which rows are made on which.
+- His pick comes before the first pass (rows 2 to 4) and is no part of Review stop 2. If Review stop 2 would come before the first pass is bought, Review stop 2 moves to after it (the manager's call, Dec 1, 2026).
+- The price test. Before the first paid call the account's remaining credits are read. The first paid call is the shortest sound of the model test on `elevenlabs.soundModel` (the first listed, where two are equally short), so the least is at risk if the price is not the one counted on (the planner's call, Dec 1, 2026). What was charged is compared with `elevenlabs.statedPrices.soundCreditsPerSecond` times the seconds asked for, rounded to the nearest credit. The first call on the other model is compared the same way. If either differs, buying stops, the whole list is counted again at the charged price, and the manager gets the numbers at once. Nothing more is bought until the manager has passed on Brandon's answer.
+- What is known about the price, labelled as the research file labels it (`planning/ElevenLabs Sound Effects - Model and Price Research.md`). MEASURED on Brandon's account, Nov 25 to 29, 2026, on 159 sound-effect calls of another build, all on `eleven_text_to_sound_v2`: `elevenlabs.statedPrices.soundCreditsPerSecond` credits for each second asked for, and a loop costs the same as a one-shot. UNKNOWN: the price of `eleven_text_to_sound_v3` on his account, and what is left on his account. STATED by a third-party test on a Free plan: v2 and v3 cost the same. STATED on ElevenLabs' own overview page: 40 credits a second. So every count in this kit is at a price not yet measured in this project or on the proposed model, until the price test.
+- The research file names one more test: a call with no length set, STATED by the third-party test to cost a flat amount. The build does not make that call unless the manager says so by addendum, because its length and its cost are not known before it is made (the planner's call, Dec 1, 2026).
+- The ledger is `audio/LEDGER.csv`, one row a call: time in Mountain Time, cue id and file number, model, seconds, loop switch, planned credits, credits charged, running total for this project, and a note (a test clip; a remake or a retry and its reason; a failed call). The running total, out of the cap, is in every status.
+- One rule for every paid call. Before the call, its cost at the measured price (the price above until it is measured) is written in the ledger as planned credits. The call is made only if the running total plus that cost is at or under the limit. After the call the row gets what was charged. Credits charged are the cost the API reports with the reply (STATED, research file: a `character-cost` header). Where it reports none, they are the drop between a read of the account just before the call and one just after.
+- The limit. For rows 1 to 5 it is `elevenlabs.cap` less `elevenlabs.heldForNotes`, the credits kept for Brandon's notes (the manager's proposal in the Sound List, not Brandon's number; the manager sets it with the cap, by the same edit or the same addendum). For row 7 it is `elevenlabs.cap`.
+- Quality is never trimmed to fit the cap (`elevenlabs.capNote`). Nothing is made cheaper to fit: no fewer files, no shorter versions, no dropped sounds, no cheaper settings. If the list cannot be finished inside the limit, calls stop when the next call in the order would pass it. Then the build tells Brandon in its status, and the manager in one `FOR THE MANAGER:` line, what is unmade by id and what it would cost. It reports; it does not ask for more. The build works on everything else, and the unmade events stay silent.
+- After each call the projection is run again: the running total plus every file still to buy in rows 1 to 4, at the measured price. The first time it goes over the limit, the manager gets the numbers at once (bought, left to buy, the shortfall) and buying carries on in order.
+- The account's remaining credits are read at the start and the end of every task that buys, with one buyer at a time. Beyond that the account's balance is a cross-check only, because Brandon's other projects spend from the same account.
+- A failed paid call. `work.retries` does not apply to a paid call. After an error or a timeout: read the account, write in the ledger what was charged, and try again once at most (`elevenlabs.callRetries`). That retry is not the file's remake.
+- The ledger row is written before the next call. The ledger and the kept files of a cue are committed and pushed before the next cue is started (the planner's call, Dec 1, 2026). Every task that will buy first reads the account and the last row. A row with planned credits and no credits charged is a call that was cut off. It is closed by the failed-call rule before anything else is bought; where the charge cannot be told, the planned credits are booked.
+- A gate asks that the ledger adds up: every kept file has a row, the rows sum to the running total, and the total is at or under the cap. It does not ask that the ledger equals the account.
+- The order stops at Review stop 2 (`kit/08-BUILD-ORDER.md`, The three review stops). By then the first pass and its remakes are bought. What waits there is the credits kept for his notes (`elevenlabs.heldForNotes`). Where the buying ends after Phase 5 is marked done, the block of stop 2 comes in the first status after row 5 of `elevenlabs.order` ends, in whatever phase the build then is (the manager's call, Dec 2, 2026), as `kit/08-BUILD-ORDER.md`, The three review stops, says for stop 2. After it, no paid call is made until Brandon's answer has been passed on. Everything that costs nothing carries on.
+- The same audio is not made over and over [HOUSE-RULES.md rule 17]. A file is made again only as its one remake after a failed check, as the one retry after a failed call, or on a note from Brandon, and each is logged with its reason.
+
+## 6. Checks that need no ears
+
+Nobody in the build can hear. A status never says a sound is good; it says what was measured. How a sound sounds stays `UNKNOWN` until Brandon has listened at Review stop 2 (the model test, earlier), and how the mix sounds stays `UNKNOWN` until the whole-film preview of Review stop 3.
+
+The numbers are in `elevenlabs.checks`, the planner's starting numbers (Dec 1, 2026). A level is measured over slices of `elevenlabs.checks.levelWindowSeconds`. A stretch is silence while its level stays more than `elevenlabs.checks.silenceBelowPeakDb` dB under the file's own loudest peak.
+
+- The file exists and decodes. Its length differs from its row's `seconds` by no more than `elevenlabs.checks.lengthToleranceFraction` of it.
+- No clipping: nowhere in the decoded take are there `elevenlabs.checks.clipRunSamples` samples in a row at or over full scale. Not silent: the loudest peak is above `elevenlabs.checks.peakMinDb`. A take that is not clipped and peaks over `mix.truePeakMaxDb` is turned down at no cost before it is kept. That is not a failed take and buys no remake.
+- `shot`: no silence longer than `elevenlabs.checks.oneSilenceMaxSeconds` between two sounding parts.
+- `loop`: the step from the last sample to the first is no bigger than `elevenlabs.checks.loopJoinStepMaxRatio` times the largest step between two neighbouring samples in the `elevenlabs.checks.loopJoinWindowSeconds` on each side of the join; the loudness of the first and last second within `elevenlabs.checks.loopEndsLoudnessMaxDb` dB. The take is checked as it comes back, and the loop is proven again on the file the world loads. A join that is mended on this side at no cost, or that fails only on the file that ships, is not a failed take.
+- Blind description: where a tool that takes audio is callable, each kept file is described by it with no hint of what it should be, and the description is put on the record. A description that misses the thing in the row's `name` and `description`, or names something section 2 rules out (music, a voice, a cartoon effect), fails the take. This is a tool's description, labelled as such, never a claim about how it sounds. STATED (research file): a listening model can catch a wrong sound; it cannot judge quality.
+- The blind description runs only with tools that cost no ElevenLabs credits. Where none is callable, the record says `not run`, and that is not a failure.
+- The checks are listed with the other machine checks in `kit/07-QUALITY-BAR.md`, Sound checks. Sound never blocks a gate that is about the picture.
+
+## 7. Music
+
+- No music is generated (`music.generated`, `elevenlabs.musicGenerated`; his 3:23 PM words above). No ElevenLabs music call is made, not even a test.
+- The music is a royalty-free file Brandon picks himself. There is none yet (`music.file`). It is asked for during the build, not before it.
+- A file he supplies is treated as cleared [HOUSE-RULES.md rule 16]. No licence question is raised. It is kept under `music.sourceDir`. The original file is kept untouched there; a trimmed or extended copy is saved as a new file beside it.
+- Until his file arrives the film is cut on a marked grid (`music.grid`). When it arrives it is mapped with the `beat-sync` skill and the cut is re-timed in whole bars. The final render waits for his file.
+- Nothing on the list does the music's job: no stinger, riser or title hit is made.
+- In the film the sounds sit under his music as separate stems, so the sound can change without rendering the picture again (`kit/01-BRIEF.md`, The soundtrack). The live world plays no music (the manager's call, Dec 2, 2026). It stands until Brandon says otherwise (`kit/10-KICKOFF.md`, Things only you decide).
+
+## 8. In the world
+
+- Every sound comes from the thing that makes it, at its place, heard from the walker's head. Steps come from the feet, a tool from the hand that holds it, a creature from its body, a fire from the fire.
+- The files are dry. The engine adds the room, the distance and the direction, so the same sound is right in a small room and in a great hall. Each area has its own room, worked out from its size in `world/layout.json` and kept in `mix.rooms`. A shut door muffles what is behind it, and with the walker's head under the water everything above it is muffled and the bed A13 takes over (`mix.muffle`).
+- Beds by area. Each area plays the beds the table gives it, all at once, each of a different length, so the pattern does not come round. A bed the list calls placed plays from its place; the others are everywhere in their area. Beds cross over at the edges of areas with no cut.
+
+| Bed | Where it plays (the list's words, with the units) |
+|---|---|
+| A01 Swamp at dusk | Frogs and insects in chorus, steady and wide, no single call standing out. Outside, all the way to the gate. Two takes joined into one long bed. Units: `landing`, `boardwalk`, `crossing`, `causeway`, `gate` |
+| A02 Insect layer | Crickets and katydids, higher and closer. Outside, over A01. Units: `landing`, `boardwalk`, `crossing`, `causeway`, `gate` |
+| A03 Canopy air | Light wind through leaves and hanging moss. Outside. Units: `landing`, `boardwalk`, `crossing`, `causeway`, `gate` |
+| A04 Water on wood | Slow lapping against posts, planks and roots. Placed at the dock, the boardwalk and the causeway edge. Units: `landing`, `boardwalk`, `causeway` |
+| A05 Open water | Soft surface movement all round you. The crossing. Units: `crossing` |
+| A06 Boat hull | Water slapping under a flat wooden hull. Placed at the boat. Units: `landing`, and `escape` at the causeway, where the walker reaches it |
+| A07 Lantern flame | Soft hiss of an oil lantern, close. On the lantern, always. Units: `hands`, everywhere |
+| A08 Insects at the lantern | A small swarm circling the glass. On the lantern, outside. Units: `hands`, outside |
+| A09 Temple air | Big wet stone rooms, slow air, no events. Inside. Units: `logrun`, `roots`, `flooded`, `sideroom`, `heart` |
+| A10 Drips | Irregular drips in a stone chamber. Inside, placed. Units: `logrun`, `roots`, `flooded`, `sideroom`, `heart` |
+| A11 Log run ropes | Thick ropes and timber creaking under load. Placed in the log run. Units: `logrun` |
+| A12 Flooded room | Water lapping on stone walls, hollow. The flooded room. Units: `flooded` |
+| A13 Under the water | Muffled pressure, slow low movement, a few bubbles. Head under. Units: `crossing`, `flooded` |
+| A14 The heart | Open roof, evening air, the leaves of the great tree high above. The heart. Units: `heart` |
+| A15 Flood roar | A great volume of water rushing through stone corridors. The escape. Units: `escape` |
+| A16 Rising water | Churning water close around the legs. The escape. Units: `escape` |
+| A17 Collapse rumble | Deep continuous rumble with grit falling. The escape. Units: `escape` |
+| A18 Falling grit | Grit and dust pouring from the ceiling. The escape, placed. Units: `escape` |
+| A19 After | Night swamp settling, disturbed water going calm. The last look back. Units: `escape`, at its end |
+
+- Life. The sounds of group L play at seeded times and places, `mix.lifeGapSeconds` apart, where the thing could be, so no area plays the same minute twice. The seed makes the same walk sound the same every time.
+- Footsteps by surface. His 7:06 PM words name three: sand, water, a platform. In this world water is F04 to F08 and F10, and a platform is the boat deck and the old planks, F01 to F03. There is no sand to walk on, so the list has no sand row. A step plays every `walk.stepLengthM` of ground covered, from the feet, and the surface under the walker picks the row.
+
+| Row | Surface | Where (the list's words) |
+|---|---|---|
+| F01 | Boat deck | A hollow knock and the hull rocking. Landing and ending. |
+| F02 | Old planks | Steps on wet boards. Dock and boardwalk. |
+| F03 | Plank creaks | A board taking your weight. |
+| F04 | Mud and shallows | By the causeway steps. |
+| F05 | Climbing down into the water | At the broken end of the boardwalk. |
+| F06 | Wading, waist-deep | One stride pushing through water. The crossing and the flooded room. |
+| F07 | Wading fast, chest-deep | The escape. |
+| F08 | Climbing out | Water pouring off you onto stone. |
+| F09 | Wet stone | Causeway and temple floors. |
+| F10 | Stone under a skin of water | The steps, and every floor once the flood starts. |
+| F11 | Stone with leaf litter and roots | Hall of roots, the heart. |
+| F12 | Running on wet stone | The escape. |
+| F13 | Wet boots | A squelch for a while after wading. |
+
+- Fire. His 7:06 PM words name fire burning. In this world the one fire is the lantern's flame: a bed on the lantern itself, always (A07), with insects at the glass outside (A08, L09).
+- The walker's own actions. Group H is what the machete and the lantern do: drawn and sheathed, swung, cutting vine, root, web, rope and reed, hitting stone, wood, water and the spider, clipped to the belt, dropped and picked up. Group P is the things picked up: loose stones thrown into water and onto stone, wood and mud, the journal, the old tools, the stone disc and the idol. In water the walker's body is heard too: wading, climbing in and out, a hand through water, the head going under and coming up (group F).
+- A thing's sound follows what it does: how hard it lands, how fast it is swung, how far it is thrown, what it lands on. Speed and force choose the file and its level; the surface chooses the row. Each play is shifted a little in pitch and level by seed (`mix.variation`). Nothing plays at one fixed loudness every time.
+- The mechanisms. A big move plays its start, then its moving loop for as long as the walker's hands keep it moving, then its stop.
+- No interface sounds. No chime, tick or tone tells the walker that a thing was picked up, done, right or wrong.
+- A pick-up message makes no sound. The message look is floating words (`messages.look`, "floating words, warm white, soft shadow, no panel"): letters and nothing else, so nothing in the world makes a sound for one (the manager's call, Dec 1, 2026; `kit/02-SUBJECT.md`, The pick-up messages). U01 and U02, the list's rows for a message appearing and clearing, stay in `sound/cues.json` so that the ids and the counts do not shift, and the list marks them not bought. They are not bought while `messages.look` is floating words. Their credits stay unspent, and they do not hold the order.
+- The set-back sounds of group U stay, as the world's own sounds: what happened to the walker, made of real materials, never a tone. A set-back's sound plays at the walker's head with the flash, the world's sound drops away, and the return brings it back (`kit/02-SUBJECT.md`, How danger works). Which cue plays for which cause: a fall off the broken end of the boardwalk into the water, U04; a swinging log, U03; the spider's strike, U03; the rising water in the escape (each room is one obstacle: the heart, the flooded room, the hall of roots and the log run, each with its point in `world/layout.json`), U04. The return is U05. The config carries the same ids, in the `cue` of each entry of `danger.causes` and in `danger.returnCue`.
+- Levels, starting numbers in `mix`: beds sit `mix.bedsBelowEventsDb` under a near event. Nobody in the build can hear: the numbers are kept by measurement and settled by Brandon's ear at Review stop 3, in the whole-film preview, the first mix he hears.
+- Sound never changes a pixel and never times the world. An event's time comes from the world's fixed clock, not from the audio clock.
+- In `capture` nothing plays live. The soundtrack of a video is mixed afterwards from the world's own event log (`npm run mix`): every event with its time, id and place, so the same take always gives the same soundtrack.
+- The sound of a finished video (previews, samplers, the film) is brought to `mix.programLufs`, with no peak over `mix.truePeakMaxDb`. In the film the world's sound sits `mix.soundUnderMusicDb` under his music, one number, which leaves the live mix unchanged.
+
+## 9. What Brandon hears
+
+- The model test: one short video, named by `export.files.soundModelTest`. It plays each of the three sounds twice, marked A and B, with no model name, while plain text on the screen shows the cue's id, its `name` and the letter. Which model is A is picked by seed for each sound and written in `audio/records/model-test.md`. The manager tells him which was which after he picks.
+- Sound samplers: one short video for each group of `sound/cues.json` that has kept sounds, named by `export.files.soundSampler`. It plays each kept file once while plain text on the screen shows the cue's id, its `name` and its `description`, so he knows what he is hearing on his phone and a note can be as short as an id and two words.
+- The model test goes to him in the first status after it is kept, from Phase 2 once the cap holds a number, and his pick is asked for there (section 5). His pick comes before the first pass. Review stop 2 shows the whole first pass of the sound list on the model he picked, one sampler a group, with the credits spent of the cap; the model test again beside them (`kit/08-BUILD-ORDER.md`, The three review stops). What waits there is the credits kept for his notes (`elevenlabs.heldForNotes`). The stop holds every further paid ElevenLabs call.
+- The film: the whole-film preview at Review stop 3 carries the soundtrack mixed from the performer's take, under his music if his file has arrived and on the marked grid if it has not. It is the first mix he hears; the samplers are single sounds, not a mix.
+- How any of it sounds is `UNKNOWN` until he has listened. No status and no report says otherwise.
+- His notes on a sound are treated as severe faults in his words [quality-bar.md, rule 43]. That rule is about the picture; using it for a sound is the planner's call (Dec 1, 2026). They are worked in the order he gives, with what is left under the cap.

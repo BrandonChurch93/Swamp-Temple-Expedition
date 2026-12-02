@@ -1,0 +1,349 @@
+# 07 · The quality bar
+
+Project: Swamp Temple Expedition
+
+## The standard
+
+Brandon's words (Dec 1, 2026, Mountain Time):
+
+- 4:34 PM, the bar: "remember what we're really doing here is making a visual showcase. The end product should be so visually appealing that a user is just shocked that it's possible that this was made with AI."
+- 3:29 PM, on the pictures: "we can keep iterating from there until they're perfect, and we use those as our actual quality metrics that we're building towards."
+- 4:34 PM, his look pick (Round 2, picture A2, the heavier treatment): "I think I like the heavier treatment. I appreciate the sunrays poking through. I like when experiences do stuff like that with lighting. It really makes it feel more atmospherical and real."
+- 6:26 PM, the film: "the actual showcase video it's going to be created with AI not me so we need to really work on that so it looks like an actual human is doing stuff and not a robot. That's probably gonna take some trial and error, which is totally fine. Just wanted to point that out now and buy more human like I don't mean it just makes a bunch of noticeable mistakes. It needs to feel fluent smooth with style." (voice-typed; read as: by more human-like he does not mean noticeable mistakes)
+- 3:23 PM, on danger: "it doesn't have to be everywhere it's not a video game. It's like an actual experience. Could be just one or two offs."
+
+A strong finished result, in the planner's words (Dec 1, 2026):
+
+1. A still from any unit's test view can be laid beside its picture and read as a frame of the same film.
+2. Every lit surface is lit by a thing the viewer can find: the low sun through the canopy and the fog, the sky, a hole in a roof and the lantern. Nothing is bright and even.
+3. The alligator and the spider move like animals. The film looks played by a confident person, not flown by a camera.
+4. The walker can finish the whole route, is never stuck, and never sees anything that belongs to a game.
+
+The approved picture is the one key in `keys`, id `LOOK`: Brandon's own look pick. It is in `references/approved/` with `MANIFEST.sha256` from the day the kit is made final; until then it is in `references/drafts/`, as `kit/06-ASSETS.md`, The approved images, and `keys.LOOK` say. The scene and thing pictures in `keysPending` (`S01` and on, `T-A` and on) are targets pending his last look (`keysPendingWords`). Until his words are there they are called pending pictures, never approved pictures. An entry moves from `keysPending` to `keys` by the manager's edit to the config, with Brandon's words and the time, before a build has started, and by addendum once one has.
+
+See `kit/shared/quality-bar.md` for the quality method. In this project a "scene" is a unit (`units`), and "the whole film" is the view `whole.film`: the whole-film preview of Phase 6 (`kit/08-BUILD-ORDER.md`, Phase 6 · The whole piece and the film preview).
+
+## Three kinds of automated check
+
+### Machine checks
+
+Test the current build before asking anyone to judge it. Verify that it builds, tests pass and required files exist. Fix failed checks before judging the affected work; if no fix is available, record the failure and what is blocked. Don't relabel a placeholder as finished.
+
+The shared checks:
+
+| Check | From | Pass evidence |
+| --- | --- | --- |
+| The approved picture matches `references/approved/MANIFEST.sha256` | Every task | Every hash equal (`AGENTS.md`, Stop conditions) |
+| `npm run build` and the tests of `kit/05-ARCHITECTURE.md`, Tests | Phase 0 | Exit 0; the test report kept |
+| `npm run caps`, `npm run budget` | Phase 0, and whenever the heaviest scene changes | The record in `kit/PROGRESS.md` |
+| `npm run world` | Phase 0, and after every addendum that changes `world/` | `world/inventory.json` and `world/layout.json` have the sha256 in `world`; every unit in `units` has its area in the layout; the plan is drawn |
+| Stand-ins | Phase 2 | For a unit: no part in state `stand-in` in `parts/PARTS.json`, no flagged pixel in the `standins` view |
+| `npm run hostcheck` | Phase 2 | The clean build fits `budgets.site`; the result for `host.xrCheck` is recorded |
+| The sound checks of `kit/12-SOUND.md`, 6. Checks that need no ears | Phase 5 | One record per kept file |
+| `npm run gate -- --phase N` | Every gate | Every gate line printed as met, with its evidence |
+
+The checks this project adds. Each runs with no drawing unless its row says a frame is read, so none waits on wall time (`kit/05-ARCHITECTURE.md`, Tests). A failed row is a failed machine check, not a critic's opinion.
+
+| Check | From | What it reads | What fails it |
+| --- | --- | --- | --- |
+| The route can be finished | Phase 2, and at every gate after | `npm run walk` plays one kept list of inputs through the whole route of `kit/02-SUBJECT.md`, The route, from the seed in `seed`, and reports the state at the end | The walker does not end in the boat at the causeway with the idol in hand; an area of the route is not reached in its order; the list needed a set-back to get through; the same list gives two different end states |
+| The optional room can be skipped | Phase 2 | `npm run walk` with a second list that leaves out the side room (`sideroom`) | The route cannot be finished without it |
+| Every set-back goes to the start of its obstacle | Phase 2 for the mechanisms, again when each creature is built | `npm run walk` with one list for each way the walker can be caught: a fall off the broken end of the boardwalk into the water beside the path (back to the broken end of the boardwalk, facing the temple; the alligator never sets the walker back and never touches the walker, SP6), a log in the log run on the way in (back to just inside the round door, on the sill, 1.0 m before the near end of the first log; in the escape the logs hang dead or lie fallen and catch nobody, SP16), the spider's strike in the hall of roots (back to the cut webs, where the fight starts), the rising water in the escape (each room is one obstacle: the heart, the flooded room, the hall of roots and the log run, each with its point in `world/layout.json`). It reads where the walker stands after the flash, against the point `world/layout.json` gives under `obstacles` in the area of each. It also reads what is ruled for each cause (the manager's call, Dec 2, 2026). After the spider's strike the spider is whole again, back up in the webs, and drops again a beat after the walker's return; hits landed before do not count, and what was cut stays cut. In the escape the water gets the walker when it closes over his eyes; after a set-back the room's water starts again from its level; outside the round door nothing catches the walker. A set-back in the escape puts that room back as it stood when the walker came into it on the way out: its water at that level, and what falls or breaks there standing again, to fall again as he goes. Rooms behind him stay as they are, and what he did on the way in stays done. His set-back point is that of the room furthest toward the way out that he has come into: it is set as he passes that room's doorway going out, it never moves back, and where he stands when he is caught does not change it (the manager's call, Dec 2, 2026; `kit/02-SUBJECT.md`, How danger works). In each of the four rooms three scripted walkers are run. One stops: he is caught and set back to that room's point. One turns back: he is caught and set back to that room's point. One keeps moving toward the way out at a quarter of `walk.walkSpeedMps` (a quarter of `walk.wadeSpeedMps` where he is in water): he is never caught and never shut in. A quarter is the test's number, not one the build tunes, and it does not weaken the rule: a slower walker who is caught is a fault too. One more list turns back through a doorway into the room behind and stops there: it reads that the walker stands at the point of the room he turned back from | The walker is anywhere but the start of that one obstacle (`danger.setBack`); something done before the obstacle is undone; a tool is gone from the walker; the flash is not `danger.flashSeconds` long; any state that ends the walk; in the escape, a walker who keeps moving toward the way out is caught, however slowly he goes; a walker who stops or turns back in a room is never caught; a walker caught after he turned back through a doorway stands anywhere but at the point of the room furthest toward the way out that he has come into; after a set-back in the escape the room is not as it stood when the walker came into it on the way out, or a room behind him has changed; anything that falls (a block from the roof, a root, a log) lands on the walker or closes the way; a torrent through a wall sets the walker back; the round door shuts the walker in, opens again, or is shut before he reaches it; the walker is caught outside the round door |
+| The three logs can be passed | Phase 2 | `npm run walk` on the log run on the way in. The logs are passed in one go along a wall, not on the axis: the path points on the axis mark the way and are not a rail (`kit/02-SUBJECT.md`, How danger works). Scripted walkers, each with a body `walk.bodyWidthM` wide, start from the sill 0.1 s apart through one whole swing and walk at `walk.walkSpeedMps` without stopping along the builder's logged line. It reads which starts reach the far side of the third log untouched. One more list starts outside the window, is hit, and ends on the sill. Half a second and 0.1 s are the test's numbers, not numbers the build tunes. The builder tunes the swing's time, phase and width and the walker's line, each logged in `kit/PROGRESS.md` under "Decisions made by the Builder" (the manager's call, Dec 2, 2026) | The passing starts do not make one unbroken window of at least half a second in each swing; a walker on the logged line touches a wall or a pier; a log waits for the walker; the builder's line, swing time, phase or width is not logged; the logs' places, sizes or spacing, the rope length or `walk.walkSpeedMps` was changed to make the window |
+| Places start in the state before the walker acts | Phase 2 on stand-ins, then for each unit as it lands | The state at the tick the walker first enters each area, from the route list of `npm run walk` (settled point SP1) | Any of these is not so at first entry: the machete is in the mooring post and the lantern on its hook, the vine curtain closes the boardwalk, the vines close the causeway and cover the door, the round door is shut, the roots cover the murals, the webs are whole, the idol is held in the roots; a picture's state that cannot be reached by doing what the route asks |
+| No tool can be lost | Phase 2 | `npm run walk` with lists that drop or throw each tool, and each thing of `messages.neededLater`, into every place the walker cannot reach. The known places are those of `messages.unreachable`: in the deep pool of the flooded room past its kerb, in the water beside the boardwalk or the causeway away from the path, behind a shut door, under the water of the escape. The shut door of the tests is the round door once it has rolled shut. The crossing is waist-deep and a tool dropped there on the way in is within reach, so it is not one of them. In the escape a thing that has gone under the rising water counts as out of reach whatever the depth: nobody is asked to stop and feel for it. A thing cannot be reached when it rests where the walker's hand cannot get to it from the floor he is allowed on; the places named are the known ones, not the whole rule, and a thing left where the walker can no longer go is out of reach by the rule itself (the manager's call, Dec 2, 2026; `kit/02-SUBJECT.md`, The pick-up messages). It reads where the thing is after `messages.returnSeconds`. A thing that comes back to a hand takes the hand that held it, or the other if that one is full; if both are full, what the first hand holds goes to its own `returnsTo`, or is let fall if it has none, and the thing takes that hand. It stays in the hand, with no grip asked of the walker, until that hand next closes and opens. For such a thing the lists are run with the other hand free and with both hands full. After any set-back in the escape the idol is in the walker's hand, wherever it was | A thing is not back at its `returnsTo` (the machete in its sheath, the lantern on its belt hook, the stone disc on the ground in front of the walker, within reach, and the idol in the walker's hand: the hand that held it, or the other if that one is full); the idol comes back to the ground and not to a hand; a thing that came back to a hand leaves it before that hand next closes and opens; after a set-back in the escape the idol is not in the walker's hand; a tool rests outside the walker's allowed floor (the `path` view) for longer than that; a state from which the route cannot be finished |
+| The way forward stays shut until the tools are picked up | Phase 2 | `npm run walk` with one list for each tool left behind, walked to the first vine curtain on the boardwalk | The curtain can be cut through while the machete or the lantern is not with the walker; the message that names the missing thing and where it was left does not show (`messages`) |
+| No message is fixed to the screen | Phase 2 | The scene and the `messages` view: every message is a thing in the world with a place. Two frames of the same tick are drawn with the head turned two ways | A message sits at the same place in both frames; a message is a child of the camera; any words are drawn over the picture by the page while the walker is in the world |
+| Light comes from a thing | Phase 3, then for each unit as it lands | The `light` view and `parts/PARTS.json`: every light, live or baked, carries the id of a part that can be found in the world (the low sun through the canopy and the fog, the sky, a hole in a roof and the lantern) and belongs to one group of `look.lightGroups`. Each judged view is drawn again with every one of those parts switched off. Fireflies are glow, not lights: each is a small bright point that lights nothing round it, so none belongs to a light group. They are switched off with the lights for this second draw (the planner's call, Dec 2, 2026) | A light with no part or in no group; a judged view that is not black with every source off; any fill or ambient light that no part explains |
+| Determinism | Phase 2 | `npm run determinism`: a take recorded twice; one frame drawn alone, in a run, and in a different order; a search of the source | The two takes differ; the frame differs by one byte for the same take and tick; `Math.random`, `Date.now` or `performance.now` in anything that reaches a pixel or a decision |
+| Nothing on screen is a health bar, a score or a menu | Phase 2 | The config (`danger.healthBar` and `danger.gameOver` are false), the state, and a list of everything drawn while the walker is in the world, in `live` and in `capture` | Anything drawn that is not a part in `parts/PARTS.json` or a message in `messages`; a bar, a counter, a number, a crosshair, a button or a menu over the picture; a state named for health, lives, points or a game over |
+| The film is at most `film.maxSeconds` | Phase 1 on the rough cut, Phase 6 on the preview, Phase 7 on both final cuts | `ffprobe` on each file, and the cut list | The With Prompt cut is longer than `film.maxSeconds`; the body is longer than `film.bodySeconds`; the frame count is not the length times `film.fps`; the nine moments are not in the order of `film.moments` |
+| No file over the limits | Every commit, and `npm run hostcheck` | The tracked files and the clean build in `dist/` | A shipped file over `repo.hostedFileMaxMb` MB; a tracked file over `repo.maxFileMb` MB |
+
+### Measures
+
+Run the measures for the unit being judged. Record measured results separately from reviewer opinions. When a measure fails, log what it found and investigate the cause; don't change the work just to improve a number.
+
+Every measure is read by code from the scene, from `world/layout.json` or from unmarked files. Nothing is drawn on a picture or on a render to measure it (`AGENTS.md`, Blocked turns).
+
+| Measure | Pass line | What it catches |
+| --- | --- | --- |
+| Patches of each test still against the same patches of its picture (`quality.measures.patchesPerView` each) | No pass line. It falls or holds from round to round; a rise is explained in the log | Light that drifts bright or even; colour that drifts |
+| Sizes and places in the scene against `world/layout.json` | Every difference is listed. A size that differs from the layout is a fault (settled point SP4) | A room, a thing or a creature of the wrong size or in the wrong place |
+| Texture detail in the `texels` view, from each test view and from the nearest point the performer's path comes to a surface. For `roots`, `spider` and `escape` the walker's still, `<unit>.walker`, is read in place of the test view | `quality.measures.texelsPerPixelMin` texture points per pixel, or more, on everything in a judged view | Blurry where it should be sharp |
+| A creature's feet, at every tick of its clip | No planted foot moves; no leg fails to reach its step; nothing passes through the floor or a wall. The largest slide is recorded beside the planning test's (under 0.001 mm on a grey rig, MEASURED Dec 1, 2026, `spikes/creature-motion/RESULTS.md`) | Feet that skate; legs that stretch or float |
+| A creature's timing | Recorded each round: which legs land on the same tick; whether left and right are mirror copies; whether two strikes of a take are the same | Unison and mirror motion, the first things that made the planning rigs read as puppets |
+| The performer's path, over each clip and over `whole.film` | The rules in `performer`: the head starts a turn before the body; every turn eases in and out; no reach is a straight line or at a constant speed; no two reaches of a take are the same | A walk that reads as a camera on a rail; hands that move like a machine |
+| The length of the performer's whole unhurried play of the route, every stop and the side room (`sideroom`) included. Read in Phase 2 on the blockout from the input list of the performer's first whole take (`npm run walk` reports the length), and again in Phase 6 | At least `walk.minPlayMinutes`, the manager's call (Dec 1, 2026), resting on Brandon's words of 2:58 PM ("at least 10 or 15"). Recorded beside `walk.measured`, which is what `world/layout.json` gives for the path walked without stopping to look: the shortest a full pass can be, not how long a visit is. A short play is not a fault the builder fixes. Nothing is padded, nothing is shortened and the walker is not slowed: one `FOR THE MANAGER:` line with the length. A short play holds no gate: the phase's other checks decide whether the phase is done, and the build goes on. The manager answers by addendum | A walk shorter than he asked for |
+| The hands and the tools, at every tick | No finger inside a tool; a tool does not jump when it is taken, hung or put back; a tool that is not held rides where `hands` says | A tool that floats, snaps or passes through the hand |
+| The water, at every tick | The surface level equals the state; every ripple starts at the walker or at a thing that touched the water; the view changes to the look under the surface on the tick the walker's eyes cross it (the `water` view) | Water that rises or falls on its own; ripples from nowhere; a head under the water that still sees the room |
+| The pick-up messages over a scripted walk | Each message is inside the view, turned to the walker, in front of everything near it, sized to read at `messages.readDistanceM`, and drawn as `messages.look` says; no line lies across another thing the walker must take; the times in `messages` hold | Words nobody can read; words through a wall; a message that never goes; a panel, a box or a card behind the words |
+| Frame time per tier | Recorded for every tier. The rough tier is aimed at `budgets.rough`. That aim is STATED, the result is recorded, and it is not a gate | A world too heavy to walk live |
+| The shipped site | `budgets.site`, `repo.hostedFileMaxMb` | A site that will not deploy or load |
+| Sound | `mix`; `kit/12-SOUND.md`, 6. Checks that need no ears | Clipping, a sound of the wrong length, a sound out of step with its cause |
+
+### Deliverable checks
+
+At the phases named in the build order, verify that the expected files or live versions exist and match the current build. Record the evidence or the missing item.
+
+- At every gate: what the phase's "Brandon receives" line names (`kit/08-BUILD-ORDER.md`) exists, carries its name from `export`, was made from the commit in its record, and was attached to a delivered message. A video has frames equal to its length times its rate, opens on a phone (H.264, AAC), and carries sound when its take has sound.
+- From Phase 2 on, after every publish: the live address opens signed out in a fresh browser and a still is kept (`kit/05-ARCHITECTURE.md`, Hosting and the live address).
+- Phase 1: the rough cut is at most `film.maxSeconds`, shows the nine moments in order, and the question for the prompt text is in the same message.
+- Phase 3: the look-sample unit beside its pictures (`boardwalk.look` beside `LOOK`, `boardwalk.test` beside its scene picture), its clip and the human-motion test clip exist and were delivered (Review stop 1).
+- Phase 5: `audio/LEDGER.csv` adds up: every kept file has a row, the rows sum to the total, and the total is at or under `elevenlabs.cap`. `CREDITS.md` carries every line `ASSETS.md` asks for.
+- Phase 6: the whole-film preview, the freeze logged with its commit, and one still of every unit at its test view beside its picture with its number, taken on the frozen commit (Review stop 3). A unit whose test view stands at no picture's camera ("None" under Beside in the table of Judged views: `alligator` and `hands`) is shown as its still beside its look targets, marked "look targets: what this was made from", not as a camera match. The mark is in the words that go with the pictures, never drawn on a still or on a picture (`AGENTS.md`, Blocked turns).
+- Phase 7: `kit/09-QA-GAUNTLET.md`.
+
+### Sound checks
+
+Check files, cues and sync where applicable. Direct listening and measured results are separate evidence. See `kit/shared/HOUSE-RULES.md`, Music and sound. This project has no voice.
+
+Nobody in the build can hear. Direct listening is Brandon's: the model test when it reaches him, the whole first pass of the sound list at Review stop 2, and the mix in the whole-film preview at Review stop 3 (`kit/12-SOUND.md`, 9. What Brandon hears). What the build can prove:
+
+- Every kept file passes `kit/12-SOUND.md`, 6. Checks that need no ears, and has its record.
+- In a clip, every sound event of the take starts within one frame of its cause.
+- Every sound comes from the place of the thing that makes it: the state gives each event a part in `parts/PARTS.json`.
+- The ledger adds up, as the Phase 5 line under Deliverable checks says, and the cap is not passed (`kit/12-SOUND.md`, 5. Spending; house rule 17).
+- No file of generated music and no voice file exists (`elevenlabs.musicGenerated`, `elevenlabs.voice`).
+- No pick-up message makes a sound: no sound event of a take has a message as its cause. Cues U01 and U02 stay in `sound/cues.json` and are not bought while `messages.look` is floating words. They have no file and no row in `audio/LEDGER.csv`, and their credits stay unspent.
+- The model test went to Brandon in the first status after it was kept, from Phase 2 once the cap holds a number. No call was made before the config held the cap, and only the model test was bought before `elevenlabs.soundModelWords` held his words on the sound model (until then it reads "Not picked yet. ..."). Five keys change only by the manager's addendum: `elevenlabs.cap`, `elevenlabs.capWords`, `elevenlabs.heldForNotes`, `elevenlabs.soundModel` and `elevenlabs.soundModelWords` (`kit/12-SOUND.md`, 5. Spending). No file was remade for pay more than `elevenlabs.paidRetries` time.
+
+A check that needs ears is recorded as `UNKNOWN until Brandon has listened`, never as a pass.
+
+## Freshness
+
+Keep the source revision with each still, clip and measure. When a shared change can affect a previously judged unit, compare fresh evidence with the kept evidence. Record any regression on the carried fault list; no fixed number of fixes applies. A change to `look` in the config, to the look settings in `src/core/` or to `src/world/` can affect every unit. A unit that is `Accepted by Brandon` may not be changed by one: The critics, Until the sets exist.
+
+## Judged views
+
+Each unit has one fixed test view, `<unit>.test` in `views`: the camera of its first scene picture, taken from `world/layout.json`. The two exceptions are `alligator.test` and `hands.test`, below. It is judged as a still and as a clip. The look-sample unit has a second view, `boardwalk.look`: the camera of `LOOK`, taken from `world/layout.json`, judged as a still beside `LOOK`, because `LOOK` is the only key. The whole piece is the view `whole.film`. Rule 29 asks for four fixed stills and one fixed clip a scene; one test view a unit is the manager's call for this project (Dec 1, 2026), and the compare stills below carry the rest.
+
+A camera whose match to its picture is weak or fails is still the view's camera. What that picture is not a target for is listed in `world/layout.json` under `differences` and in `kit/06-ASSETS.md`, Settled differences.
+
+Tiers and sizes for judging:
+
+- A judged still is always made at the film tier, at the size of the picture it sits beside, read from that picture's file. Most are 2720x1530; `S06` is 2480x1395. A judged still with no picture at its camera ("None" under Beside in the table below) is `formats.captureFovDegrees` wide and is made at `formats.sceneStill`. The pictures named as its look targets are what the critics read for the look of the thing.
+- A judged clip is `quality.clipSeconds` long and follows the performer's path through the unit. It is made at the preview tier and `formats.preview` in working rounds, and at the film tier for the record round and when it is shown at a review stop (the planner's call, Dec 1, 2026).
+- `whole.film` is always made at the preview tier and at `formats.preview`.
+- A still is taken in the state its picture shows, which is the state after the walker has acted there (settled point SP1). The state before it is checked by the machine checks, not by R1.
+- `boardwalk.look` is taken at the same tick as `boardwalk.test`, so the two stills show one state from two cameras (the planner's call, Dec 1, 2026).
+- A low view is a test view whose camera stands more than 1 m below the walker's eye, which is the floor plus `walk.eyeHeightM` (MEASURED from `world/layout.json`; the manager's call, Dec 2, 2026). This project has three, on one camera that stands 0.28 m over the floor: `roots.test`, `spider.test` and `escape.test`.
+- A low view's test still is judged by R1 only. Each of the three units also has a walker's still, `<unit>.walker` in `views` (`roots.walker`, `spider.walker`, `escape.walker`): the same place in plan, the same heading, the same state and the same tick as `<unit>.test`, raised to `walk.eyeHeightM` over the floor, level, `formats.captureFovDegrees` wide, made at the film tier and at `formats.sceneStill`, with no picture beside it. Each walker's still has look targets, named in its `lookTargets` in `views`: its unit's pictures, the first of them the picture the unit's test view sits beside (`roots.walker`: `S07`, `S08`; `spider.walker`: `S08`, `T-E`; `escape.walker`: `S13`, `S14`). They are read for the look of the place and of the thing in it, not for the camera (the manager's call, Dec 2, 2026). Every critic but R1 judges the walker's still; R1 still does not judge it. R3's crops and the texels measure read the walker's still in place of the test still.
+- Every other test view is judged by every critic, as any test view is. That includes the raised ones, `crossing.test` and `causeway.test`.
+- The walker's stills are for the critics. They are not added to a review stop: there every unit is shown as its test still beside its picture, and a unit whose test view stands at no picture's camera (`alligator` and `hands`) as its still beside its look targets, marked "look targets: what this was made from" in the words that go with the pictures, not as a camera match.
+- No unit is passed on a still alone.
+
+Compare stills (the planner's call, Dec 1, 2026). They are made with `npm run compare`, are used by R1 only, and are not further views in `views`:
+
+- A unit with more than one scene picture gets one compare still from the camera of each further picture, taken from `world/layout.json`.
+- A thing with a sheet (`T-A` and on) gets a still of the thing alone on plain grey, laid out as its sheet.
+
+| Unit | Views | Beside | The clip, along the performer's path |
+| --- | --- | --- | --- |
+| `landing` | `landing.test`, the camera of `S01` | `S01` | The boat nudges the dock; the walker steps off, pulls the machete out of the post and lifts the lantern off its hook |
+| `boardwalk` | `boardwalk.test`, the camera of `S02`; `boardwalk.look`, the camera of `LOOK` | `S02`; `LOOK` | The first vine curtain is cut and the walk goes on to the broken end |
+| `crossing` | `crossing.test`, the camera of `S03` | `S03` | The climb down, the wade with the lantern held up, the stone disc found in the shallows |
+| `causeway` | `causeway.test`, the camera of `S04` | `S04`; `T-G`, `T-H` | The climb out of the water, the thick vines cut, the snake sliding off a statue |
+| `gate` | `gate.test`, the camera of `S05` | `S05`; `T-J`, `T-C` | The vines hacked off the door, the disc fitted and turned with both hands, the door rolling aside |
+| `logrun` | `logrun.test`, the camera of `S06` | `S06` | A walk between two logs, a rope cut, a log crashing down |
+| `roots` | `roots.test`, the camera of `S07`; `roots.walker`, the walker's still | `S07`; `S08` by its compare still | The hanging roots cut and the murals uncovered |
+| `flooded` | `flooded.test`, the camera of `S09` | `S09`; `S10` by its compare still; `T-I` | The wade in at the foot of the stair, the head put under at the edge of the deep pool, fish scattering from the hand, a ring pulled from the ledge |
+| `sideroom` | `sideroom.test`, the camera of `S11` | `S11` | The journal picked up and its pages turned |
+| `heart` | `heart.test`, the camera of `S12` | `S12`; `S12b` by its compare still; `T-D` | The roots cut away, the idol lifted out, the water bursting in |
+| `escape` | `escape.test`, the camera of `S13`; `escape.walker`, the walker's still | `S13`; `S14` by its compare still | The run through the rising water, the gap of the closing door, the boat, the look back |
+| `alligator` | `alligator.test`, at the walker's eye height from the walker's stop at the broken end of the boardwalk, see below | None. `S02` and `T-F` are look targets for the animal | It glides past just below the broken end, its eyes shine in the lantern, it slides under |
+| `spider` | `spider.test`, the camera of `S08`; `spider.walker`, the walker's still | `S08`; `T-E` | It drops out of the webs, rears, strikes, flinches from the lantern, is hit, and falls |
+| `hands` | `hands.test`, see below | None. `T-A` and `T-B` are look targets for the tools | The machete drawn, a cut, the machete sheathed; the lantern lifted off the belt hook, held up, and hooked back |
+
+- The whole piece: `whole.film`, the whole-film preview, from Phase 6 on. It is at most `film.maxSeconds` long.
+- `alligator.test` is not the camera of `S02`. From that camera the alligator's line through the water is hidden under the planks. It is a view at the walker's eye height (`walk.eyeHeightM`) from the walker's stop at the broken end of the boardwalk, the path point `world/layout.json` gives at [0, -0.7, 40.6], looking down at the water just past the end of the deck, at the tick the alligator glides past below with its eyes shining in the lantern. `S02` and `T-F` are the look targets for the animal (form, hide, eyes, how much of it shows above the water), not for where it swims. The builder places the view and records the place and the tick in `kit/PROGRESS.md` under "Decisions made by the Builder". The still has no picture beside it, is `formats.captureFovDegrees` wide and is made at `formats.sceneStill` (the manager's call, Dec 2, 2026). `boardwalk.test` stays the camera of `S02`.
+- `hands.test` has no scene picture. It is the walker's own view, at the walker's eye height (`walk.eyeHeightM`), of both hands with the machete and the lantern held up, taken in the look-sample unit on the performer's path, in that unit's light: on the boardwalk, in the shadow of the trunks where the lantern's light shows. The builder places the view and records the place and the tick in `kit/PROGRESS.md` under "Decisions made by the Builder" (the manager's call, Dec 2, 2026). The still has no picture beside it, is `formats.captureFovDegrees` wide and is made at `formats.sceneStill`; `T-A` and `T-B` are its look targets. What the walker's own hands and arms look like is settled by no picture. The planner's call (Dec 1, 2026): plain bare hands in the look of the pictures' period, no gloves unless a picture shows them, pending Brandon's eye at Review stop 1.
+- A view no picture shows (`kit/02-SUBJECT.md`, Views no picture shows) is judged for its make against the pictures of the same unit and against `LOOK`. Its working picture guides the build. It is never a critic target and is never shown to Brandon as approved.
+- While the build team is still changing things [quality-bar.md, rule 51], the fixed test views are the `<unit>.test` stills and the three walker's stills. A number from a film shot counts only after the freeze [quality-bar.md, rule 52].
+- A place is never a stand-in in anything Brandon is asked to judge (`AGENTS.md`, What matters most).
+
+See `kit/shared/quality-bar.md`, rules 28–37 and 51–53.
+
+## Packs
+
+Use neutral file names, consistent formatting and full-detail crops where they show a fault. Send files, not repo access. Keep the key to the names private until the reviews are in. No picture in a pack is larger than the largest a reviewer sees unscaled (measured in Phase 0); a larger still goes as crops. Nothing in a pack carries a grid, cells, numbered squares, rulers or lines. A fault is shown by a plain crop and its place is given in words (`AGENTS.md`, Blocked turns).
+
+## The critics
+
+See `kit/shared/quality-bar.md`, rules 28–37. Use the prompts below to find faults, not to create extra pass scores.
+
+MEASURED at planning (Dec 1, 2026): `studio-workflow` at commit f3d58b2 has no `anchors/` folder. The Delivered and Sent back pictures of rule 28, the held-out pictures of rule 37 and `anchors/SENT-BACK.md` of rule 44 do not exist.
+
+Phase 0 looks again at the newest commit.
+
+- If the folder is there: copy it to `kit/anchors/`, ask the manager in one line which four and four this project uses, run the test of rule 37, and score by rules 28 to 36 as written.
+- If it is not there, which is expected: rule 37 says what to do. Say so in the first status, and until the sets exist use rule 35 and Brandon's eye. The rest of this section is how this project does that. It is the planner's reading of rule 37 (Dec 1, 2026), as the VR Poker kit has it.
+
+### Until the sets exist
+
+The number a unit carries:
+
+- A score is made by ranking a still among the comparison pictures [quality-bar.md, rules 31 to 33]. Without them the scale cannot give a 7 or more, so no unit is given more than 6.
+- A unit with a stand-in anywhere in it is recorded 4. A unit with no stand-in and an open severe fault is recorded 6 [quality-bar.md, rule 35]. Rule 35 gives these as ceilings; with no scale to rank a unit lower, the ceiling is the number recorded (the planner's reading, Dec 1, 2026).
+- A unit with no stand-in and no open severe fault is recorded `6, clear`. This 6 is not a score from the scale. It is the planner's stand-in (Dec 1, 2026), so that a status always carries a number and the number never reads as a pass.
+- `clear` means the reviewers have nothing severe open against the unit and it is waiting for Brandon's eye. It does not mean the unit is weaker than his finished work; nobody has been able to measure that. Its open major and minor faults stay on its list and are still worked.
+- Every status that gives a number says in one line that the 6 is a stand-in and not a pass.
+- The project's score is the lowest unit's number, as always [quality-bar.md, rule 3]. The units are the fourteen in `units`: `landing`, `boardwalk`, `crossing`, `causeway`, `gate`, `logrun`, `roots`, `flooded`, `sideroom`, `heart`, `escape`, `alligator`, `spider` and `hands`.
+
+What `clear` does, and what only Brandon's word does:
+
+- A rule that moves work on when a unit "reaches 7" or "reaches the bar" is read as "is `clear`": rule 50 (the quality team spreads from the look sample, `boardwalk`, to every unit) and the phase gates of `kit/08-BUILD-ORDER.md`.
+- A rule that finishes something is not met by `clear`: rules 4, 13 and 14, and every line of the shared "Never". A `clear` unit is not finished, not complete and not a pass.
+- Only Brandon's word finishes a unit. When he says in his own words that it looks good, write `Accepted by Brandon` beside it, with his words and the date [HOUSE-RULES.md, 3c]. No more quality work is done on it. His eye is given its chance at the review stops.
+- House rule 3c was written for a whole film and is marked there as general "to be confirmed by Brandon". Using it unit by unit is the planner's reading (Dec 1, 2026).
+- A change to something shared (`look` in the config, the light, `src/core/`, `src/world/`) made after a unit is accepted may not change that unit. Compare fresh evidence with the kept evidence (Freshness, above). If the accepted unit has changed, put the change back or narrow it until the unit is as it was.
+
+Working the units:
+
+- Which unit is worked on first: one with a stand-in; then the most open severe faults; then the most open major faults; then the one furthest from its picture by R1. Between two that are equal, the order of `AGENTS.md`, What matters most, decides: the places first, then the film looking played by a person, then the creatures.
+- A gain, for rules 16 and 17, is what rule 16 says: a higher score or fewer open severe faults. This is the one place the kit says it. Here a higher score can only be the step from 4 to 6 when the last stand-in goes. After that, a gain is fewer open severe faults.
+- Rules 16 and 17 run as written. Two rounds in a row with no gain: change how the unit is made (`kit/04-LOOK.md`, 10. The ladder; `kit/03-METHOD.md`, The fallback chain). In a `clear` unit the change is aimed at its open major faults; a part with no open fault is not remade.
+- Two more rounds with no gain after that change: the next status says so in its `Decision needed:` line, shows the unit beside its picture (beside its look targets, marked so in the words that go with the pictures, if it has no picture at its camera), and asks the quality check question for that unit alone. The question is repeated on the `FOR THE MANAGER:` line. Nothing waits for the answer.
+- A unit is `parked` only then, after rule 17. Quality work moves to the next unit. It comes back to a parked unit when Brandon answers (rules 24 to 27, for that unit), when a note of his touches it [quality-bar.md, rule 43], or when a shared change has made it worse.
+- When every unit is `parked` or `Accepted by Brandon`, the quality team stops and the quality clock stops with it [quality-bar.md, rule 7]. The next status says so. Rule 17 would come back to a parked unit "when the other scenes are done"; here that moment is this stop, because no unit is left that can show a gain. The hours left stay on the clock for Brandon's notes.
+
+How it ends:
+
+- Review stop 3 shows, besides the whole-film preview and the live address, one still of every unit at its test view beside its picture, with its number. A unit whose test view stands at no picture's camera ("None" under Beside in the table of Judged views: `alligator` and `hands`) is shown as its still beside its look targets, marked "look targets: what this was made from", not as a camera match. The mark is in the words that go with the pictures, never drawn on a still or on a picture (`AGENTS.md`, Blocked turns). The build is frozen first (`kit/08-BUILD-ORDER.md`, Phase 6 · The whole piece and the film preview): the stills are taken on the frozen commit and the `REVIEW` block names it. The block says in so many words that approving stop 3 accepts every unit shown (`review.stops`, stop 3, `accepts`).
+- His approval of stop 3, in his own words: write `Accepted by Brandon` beside every unit shown, with his words and the date. Approving stop 3 ends the quality work [HOUSE-RULES.md, 3c], and the hours left go unused and are reported as unused. That is meant.
+- Notes from him in place of approval go on the fault lists as severe, in his words [quality-bar.md, rule 43], and are worked (`kit/08-BUILD-ORDER.md`, A review round). The freeze binds the teams and the critics, not Brandon: a note of his at stop 3 that changes a camera, the timing, the cut or the sound is worked as a review round, the freeze is then logged again on the new commit, and a new preview and new stills go to him.
+- The quality hours used up first, with a unit not accepted: rule 15 applies as written. Run the quality check of rules 18 to 27. Its first and last lines are fixed. Its second line says in one sentence that the 6 is a stand-in and why.
+- After the quality check is sent, the "Quality check:" line in `kit/PROGRESS.md` ends in `waiting`, so it is not sent twice; it ends in `answered` once Brandon's answer is logged. What the build team does while it waits, and when the wake-up is paused, is in `AGENTS.md`, Waits.
+- Three waits in this build have no limit: the quality check, the wait for his answer, and the wait after a blocked turn. They are written in `AGENTS.md`, Waits, and are not restated here. The wake-up is paused only at these three. The manager brings Brandon's answer in his words; it cannot release a hold itself (`AGENTS.md`, The manager).
+
+### The severity scale
+
+See `kit/shared/quality-bar.md`, rules 38–45. `kit/FAULTS.md` is made by the builder in Phase 0 and holds one list a unit [quality-bar.md, rule 38]. Kinds added for this project [rule 40]:
+
+- Looks like a game: a health bar, a score, a floating menu, anything arcade. His words: "it's not a video game. It's like an actual experience." (Dec 1, 2026, 3:23 PM MT)
+- Moves like a machine: the performer or a creature. A straight path, a constant speed, a turn that starts and stops at once, two movements alike, two sides in step, a thing that is perfectly still when it should be alive.
+- Light does not come from a thing: a room or a surface lit with no fire, lamp or opening to explain it. Here the things are the low sun through the canopy and the fog, the sky, the holes in the roofs and the lantern (settled point SP10). The groups in `look.lightGroups` are `sun`, `sky`, `openings`, `lantern` and `dusk`.
+
+There is no list of faults from earlier projects to check by name [rule 44]: the file does not exist. Check each unit instead, before its first number, for each kind of rule 40 and for the three above, by name.
+
+### R1 · Match
+
+Compare the same views against their approved or pending pictures. Look for meaningful differences in design, light and composition.
+
+- The targets. `LOOK` is the approved picture. A pending picture (`keysPending`) is used only as a pending target: what differs from it is listed and worked, and the fault's line says "against a pending picture". When Brandon's last look changes or drops a pending picture, every fault raised against it is read again against what he chose. A working picture is never a target.
+- `LOOK` is not the target for its alligator, its vine stems or its carved heads: `S02`, `T-F`, `T-G` and `T-H` show them as built (settled point SP14).
+- A line under `differences` in `world/layout.json` (`kit/06-ASSETS.md`, Settled differences) reads "look target only for" a thing. For that thing the picture is a target for the look and not for where it stands or how large it is; the layout wins (settled point SP4). The lines are given to the reviewer as agreed, like the settled points, and are not faults.
+- First question, each round, to two fresh reviewers: here is a target picture and an attempt at the same view; list what differs that a viewer would notice, largest first, under shape, colour, material, light, scale and mood. A settled point (`settled`) is given to the reviewer as agreed and is not a fault.
+- Second question, to three fresh reviewers: here is a target and two attempts, marked A and B with nothing to say which is which, in random order; which is closer, for detail up close, for materials, for light, and as a whole picture. This shows which way a round moved, and it is logged. It is not a gain for rules 16 and 17, and it is never turned into a score.
+- The reviewer is not told which pictures are pending. The log is.
+
+### R2 · Jury (retired)
+
+Do not run the old blind photo test. Use the shared comparison method above.
+
+### R3 · Surface and detail
+
+Check detail at delivery size. Look for unwanted softness, stretching, seams or inconsistent material. Use full-size crops of the test stills and of the nearest frames of each clip: bark, moss, rotten planks, wet stone, the water's surface and its edge against trunks and posts, vines and roots, the spider's hair, the alligator's hide, the blade of the machete and the glass of the lantern. For `roots`, `spider` and `escape` the crops come from the walker's still, `<unit>.walker`, not from the test still. Also for this project: scattered pieces that visibly repeat; a seam where baked light meets the carried light; a surface that is clean where the pictures show it worn, wet or dirty.
+
+### R4 · Motion
+
+Check clarity, continuity and timing in motion or during use. From the clips, by a reviewer that can watch video; if none can, from sheets of frames in a row, and the status says the motion was not watched [quality-bar.md, rule 32]. For this project also: water that slides, pops or ripples from nowhere; rays that flicker or jump as the walker moves; cut vines and roots that vanish or hang in the air; fog, dust or haze that slides with the camera, pops or bands; pieces that fall through the floor or through each other; the flash and the set-back.
+
+### R4 blockout · Early layout only
+
+Check framing, movement, pacing and use before judging finish. At Phase 2: the route against `world/layout.json`, the whole walk on grey stand-ins from start to end, whether each obstacle can be read before it catches the walker, the grey creature walking, and the first motion test clip.
+
+### R5 · The whole
+
+Check that the parts feel like one product and that nothing important is lost between them. On `whole.film`: do the places look made by the same hands, under light that carries from one to the next; do the nine moments come in the order of `film.moments`; can a viewer who has read nothing say what happened; does anything read as a game.
+
+### R6 · Scroll stop
+
+Check what the opening shows and whether it gives a reason to keep watching. Run on the first seconds of each cut, With Prompt and Without Prompt, at phone size: on the rough cut in Phase 1, on the preview in Phase 6 and on the final cuts (`kit/01-BRIEF.md`, Rules for the opening).
+
+### R7 · Compression
+
+Check the delivered encode for detail loss, banding and blocky areas. Run on `whole.film` and on both final cuts: banding in the fog, the rays and the dark water; blocks in the spray of the escape and in the murk under the surface. These are fixed in the picture first (`kit/04-LOOK.md`, 7. Grain and banding), then in the encode.
+
+### R8 · Interface (the pick-up messages, the hands, the set-back)
+
+Check legibility, focus, layout, feedback and whether someone can use it without help.
+
+- The look of the messages is `messages.look`: floating words. Plain serif letters in warm white with a soft dark shadow behind them, and nothing else: no panel, box, tag, card, underline, arrow, glow or icon. It is the manager's pick from the design study (Dec 1, 2026), shown to Brandon at 11:50 PM MT, who answered at 11:51 PM MT: "These look great!" His eye can still change it. This project has no picture of this look; its two other studies in `references/drafts/design-studies/` are there for reference only. A study picture guides the look and is not a critic target.
+- Reading the messages: a fresh reviewer gets stills of every message in `messages.items`, of a dropped-tool message and of a left-behind message, from the walker's eye at `messages.readDistanceM`, at the rough tier, once as the desktop draws it and once as the headset emulator draws it, each against the brightest and the darkest place that message can stand in. It writes down what each says. A wrong or missing word is a severe fault. The test is first run in Phase 2, where it sets the letter size, and again whenever the letters, the shadow or the light of the place they stand in changes.
+- If the letters cannot be read against a bright place, the fix is the same letters with a stronger shadow, never a card.
+- A line that lies across another thing the walker must take is a fault. Where two things are close, the line moves to the free side of its own thing.
+- A message makes no sound. A sound that starts when a message shows or goes is a fault (`kit/12-SOUND.md`, 8. In the world).
+- The hands: a fresh reviewer gets the `hands` clip and is asked what is held in each hand, where each tool goes when it is put away, and whether anything jumps, floats or passes through a hand.
+- The set-back: a fresh reviewer gets a clip of each set-back with no explanation and is asked what just happened, where the walker is now, and what it would do next. Any answer but "I was caught and put back at the start of this" is a fault. So is a flash that reads as a crash, a cut or a loading screen.
+- Use, at Phase 6: a fresh agent that has only the live address walks the route with mouse and keys, with no help beyond what the page and the messages give. Where it gets stuck is a severe fault.
+- Anything a reviewer calls a menu, a meter or a score is the fault kind "Looks like a game".
+- The page around the world: `kit/02-SUBJECT.md`, The app.
+
+### R9 · Alive (the creatures and the performer)
+
+Does it move like an animal. Does it look played by a person. A fresh reviewer that can watch video gets the clip with no sound and no notes. If no reviewer can watch video, use sheets of frames in a row with the take's notes hidden, and say so in the status.
+
+The creatures (units `spider` and `alligator`, and the small ones wherever a clip shows them). The starting point is the planning test: grey rigs written in code with no surface, a scorpion at 5.6 and a spider at 5.3 of 10 by the tester's own eye from frames, no action at 7, both read as a puppet (`spikes/creature-motion/RESULTS.md`, Dec 1, 2026; `kit/03-METHOD.md`, The creatures). The questions:
+
+- What animal is this, and how heavy is it.
+- What is it about to do, and at what second can you tell. The spider rears before each strike. A viewer should have time to step back.
+- Which legs move together. Do the left and right sides copy each other. Does any foot slide.
+- When it holds still, is it alive: a tremor, mouthparts or claws working, a foot planted again.
+- Do the tail, the abdomen and the claws follow the body late, or move with it as one block.
+- When it is hit, does it bend and stumble, or is it shoved like a box.
+- Are any two strikes the same. Does each action have its own timing.
+- Does the spider flinch from the lantern's light, and does the flinch start on the side the light falls on.
+- The alligator, which is seen and never fought, and was not in the planning test: does its wake come before it; does it glide with body and tail working, or slide like a log; do its eyes shine only when the lantern is on them; does it go under without a pop. The small ones: do the fish turn together and scatter from the hand, each a little differently; does the snake pour off the statue; do frogs, bats, fireflies and insects each keep their own time.
+- Does anything make it look like a puppet, a toy or a machine, and at what second.
+
+The performer (every unit's clip, the human-motion test clip, and `whole.film`). The questions:
+
+- Is a person playing this, or is a camera being moved. Which, and at what second can you tell.
+- Before each turn, where is the person looking. Do the eyes and head go first and the body follow.
+- Do turns ease in and out. Is there a small rise and fall with each step.
+- Does the person stop to look at things, and for how long.
+- Do the hands reach in curves and settle, or travel straight and stop dead. Are any two reaches alike.
+- When something heavy is lifted (the stone disc in two hands, a ring pulled against its stone, the idol), does its weight show.
+- Is there a stumble, a fumble or a mistake put in to look human. That is a fault too: he asked for "fluent smooth with style", not for mistakes.
+
+An answer that does not fit what the take's notes say is happening is a fault at the place named. R9 finds faults; it does not release anything. Whether the film feels human is Brandon's to say at Review stop 1, and the full film is not recorded before his words (`kit/08-BUILD-ORDER.md`, The three review stops). How many rounds that takes is UNKNOWN.
+
+### The pick · Not part of any round
+
+The portfolio screenshot and the frame the looping video starts on (`kit/01-BRIEF.md`, The card; where that names the shot, it wins). Otherwise, the planner's call (Dec 1, 2026): three candidate stills from the frozen film at the film tier, one of them from the look-sample unit; three fresh reviewers each pick the one they would stop on at phone size; the most picked is used and the other two are listed in the same message, so Brandon can swap. Not a pass gate.
+
+## The pass bar
+
+See `kit/shared/quality-bar.md`, rules 1–5 and 11–15, and `kit/shared/HOUSE-RULES.md`, Seeing the work. Use the exact QUALITY CHECK in shared rules 18–27, subject to house rules. While the comparison sets do not exist, The critics, Until the sets exist, says what a unit's number means, what finishes a unit and how the quality work ends.
+
+`quality.aim` and `quality.minimum` are the shared ones. `quality.hours` is Brandon's to pick: the number alone goes there, and his words with their date go in `quality.pickedOn`. The build is not started while either is missing (`kit/10-KICKOFF.md`, Before you start). All are read from the config; this file does not repeat them.
+
+## What to do with a critic's issues
+
+Fix the cause, not the symptom. See `kit/shared/quality-bar.md`, rules 38–45, for adding, closing or declining faults. Record work outside the current phase for the phase that owns it.
+
+- A fault in the other team's folders goes to `kit/REQUESTS.md` [quality-bar.md, rule 48].
+- The fault kinds this project adds are under The critics, The severity scale.
+- Settled departures from the pictures: the lines of `settled` in the config, SP1 to SP16 and the layout entry, each with where it came from. Nothing else. The SP points are the manager's rulings (Dec 1, 2026), each following Brandon's words or the outline, and Brandon's word changes any of them. Only a point that rests on a pending picture waits for his last look, with that picture: SP3, SP6, SP7, SP8, SP10, SP12 and SP14 (each `from` names its picture). Rule 45 is read as covering them (the planner's reading, Dec 1, 2026). A fault that asks for one of them to be undone is declined with the line's id [quality-bar.md, rule 45]. The lines under `differences` in `world/layout.json` are declined the same way: a fault that asks for the layout to bend to a picture on one of them is declined with that line.
+- A fault that asks for a pending picture to be followed against a key is declined: the key wins (`kit/06-ASSETS.md`, The approved images).
+
+## Rounds and their limits
+
+Log the judged revision, checks, evidence, findings and next action in `kit/PROGRESS.md`. Resume an interrupted round from its saved evidence rather than restarting it. Do not add per-unit critic quotas or a fix-once rule. See `kit/shared/quality-bar.md`, rules 6–10 and 46–54, and `kit/shared/HOUSE-RULES.md`, Seeing the work. For phase-end status format see `kit/shared/status.md`; use the house rule for any difference in preview format.
+
+The review stops: the three in `review.stops`. They are the manager's proposal (Dec 1, 2026) until `review.words` holds Brandon's answer. Each holds only the one thing it names; everything else is built while it waits, and none of them pauses the build (`kit/08-BUILD-ORDER.md`, The three review stops). The manager may not release any of them.
+
+Other limits Brandon gave:
+
+- The film's length, `film.maxSeconds`. His words (Dec 1, 2026, 2:58 PM MT): "the whole thing should be put together in a three minute or less showcase video maybe with some cuts not like beginning to end obviously we would want a few more minutes of gameplay than that. I'd say maybe at least 10 or 15"
+- The ElevenLabs cap, `elevenlabs.cap` (his words: `elevenlabs.capWords`). It limits paid calls and nothing else. Until it holds a number there is no call, not even a test. Once it does, only the model test is bought before Brandon has picked the sound model, which is when `elevenlabs.soundModelWords` holds his words. When it would be passed, paid calls stop, the manager gets the number, and all other work goes on (`kit/12-SOUND.md`, 5. Spending).
+- None on hours of build work, on rounds, or on any phase.
+
+## The plateau rule
+
+See `kit/shared/quality-bar.md`, rules 16–17. They run as written. What a gain is, and when a unit is `parked`: The critics, Until the sets exist.
+
+## The record round
+
+See `kit/shared/quality-bar.md`, rules 52–54, and `kit/shared/HOUSE-RULES.md`, Seeing the work, for Brandon's acceptance. If a later fix affects what was judged, refresh affected evidence subject to those rules.
