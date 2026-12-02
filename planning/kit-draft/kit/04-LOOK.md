@@ -101,7 +101,7 @@ Study references: photographs of real cypress and mangrove swamps at low sun, of
 | `light` | The baked and live light without surfaces, one light group at a time (`look.lightGroups`) |
 | `fires` | In this project no fire stands but the lantern, and the `fires` key of `world/layout.json` holds the sun shafts. So this view shows which sun shafts are on and how far each one's light reaches |
 | `water` | The water alone: the surface, its ripples and wakes, the depth under it and where the look under the surface begins |
-| `colliders` | The shapes that stop the walker and the things, and the walker's own shape, `walk.bodyWidthM` wide |
+| `colliders` | The shapes that stop the walker and the things, and the walker's own shape, round, seen from above, and `walk.bodyWidthM` across |
 | `path` | The performer's path and the walker's allowed floor |
 | `messages` | Where each pick-up message floats, its size and its reading distance |
 
