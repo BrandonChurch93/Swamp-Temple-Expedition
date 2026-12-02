@@ -108,14 +108,14 @@ Study references: photographs of real cypress and mangrove swamps at low sun, of
 
 ## 10. The ladder
 
-After 2 rounds in a row with no gain on a scene, stop tuning and change how it is made [quality-bar.md, rule 16]. A gain means what `kit/07-QUALITY-BAR.md`, The critics, Until the sets exist, says. After 2 more rounds with no gain following that change, the unit is `parked` and the work moves to the next lowest scene [quality-bar.md, rule 17]. The next status says in one line that the unit is parked and shows it beside its picture (a unit with no picture at its camera: beside its look targets, 4. The lens and camera). The question is not put on the `Decision needed:` line; it goes on a `FOR THE MANAGER:` line. Brandon is asked once for all parked units together, at Review stop 3 or at the quality check, whichever comes first. This departs from `kit/shared/quality-bar.md`, rule 17, in one thing, when he is asked (the manager's call, Dec 2, 2026; `kit/00-README.md` lists it among the departures). Nothing waits for the answer. Log every rung.
+After 2 rounds in a row with no gain on a scene, stop tuning and change how it is made [quality-bar.md, rule 16]. A gain means what `kit/07-QUALITY-BAR.md`, The critics, Until the sets exist, says. After 2 more rounds with no gain following that change, the unit is `parked` and the work moves to the next lowest scene [quality-bar.md, rule 17]. The next status says in one line that the unit is parked and shows it beside its picture (a unit with no picture at its camera: beside its look targets, 4. The lens and camera). That line comes after `Decision needed:`, which stays the first line of the status. A parked unit is given no question of its own. One `FOR THE MANAGER:` line names the unit, its number and what was tried. Parked units are shown together at Review stop 3 or at the quality check, whichever comes first, and Brandon's one answer there covers them. This departs from `kit/shared/quality-bar.md`, rule 17, in one thing: the question for that unit alone is not asked (the manager's call, Dec 2, 2026; `kit/00-README.md` lists it among the departures). Nothing waits. Log every rung.
 
 1. Fix camera/framing fit, light rig, or grade against the approved image.
 2. Change the technique for the failing part (`kit/03-METHOD.md`).
 3. Restage within the approved composition so the weakness is not where the eye lands.
 4. Enter the fallback chain (`kit/03-METHOD.md`, The fallback chain).
 
-For a unit whose pictures are still pending, "the approved picture" in this section means its pending picture, shown as pending.
+For a unit whose pictures are still pending, "its picture", "the approved image" and "the approved composition" in this section mean its pending picture, shown as pending.
 
 When a picture looks wrong, check these first:
 
