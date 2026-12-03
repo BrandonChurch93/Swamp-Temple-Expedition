@@ -1,7 +1,7 @@
 // The proofs of the walk's table (kit/08-BUILD-ORDER.md, Phase 1, step 2), by program, with no drawing.
 // Each proof takes a table and gives back what is wrong with it, in words; an empty list is a pass.
 // The tests run them on the real table and on broken copies of it.
-import { HAND_VERBS, hitsToFall, messagesShowing, play, startWalk, step } from './step.ts';
+import { HAND_VERBS, fightOf, hitsToFall, messagesShowing, play, startWalk, step } from './step.ts';
 import { allActs, allBeats, allSetBacks, allStates, outlineOf, type ConfigTimes } from './table.ts';
 import type { ActRow, Input, WalkTable, Walker } from './types.ts';
 
@@ -32,7 +32,9 @@ export interface Explored {
 /**
  * Every state of the walk that any list of inputs can bring about from the first state: every row,
  * every input of the hands on every tool, and waits of both of the messages' times.
- * After a set-back every count of hits the seed can draw is followed, so no fight is left out.
+ * A walk starts with every count of hits the seed can draw, and after a creature's own set-back, which draws
+ * the count anew, every count is followed again, so no fight is left out. Every other set-back leaves the fight
+ * as it stands (the lead's ruling of Dec 3, 2026, 5:08 AM MT), and so does the walk of the states.
  */
 export function explore(table: WalkTable, seed: number): Explored {
   const times = [table.numbers.dropSeconds, table.numbers.returnSeconds];
@@ -68,8 +70,8 @@ export function explore(table: WalkTable, seed: number): Explored {
     for (const input of [...(inputsAt.get(w.at) ?? []), ...handInputs]) {
       const r = step(table, w, input);
       if (!r.ok) continue;
-      const setBack = r.events.some((e) => e.kind === 'setBack');
-      for (const fight of setBack ? fights : [r.walker.fight]) out.push({ key: add({ ...r.walker, fight }), act: r.act });
+      const anew = r.events.some((e) => e.kind === 'setBack' && fightOf(table, e.id) !== null);
+      for (const fight of anew ? fights : [r.walker.fight]) out.push({ key: add({ ...r.walker, fight }), act: r.act });
     }
     next.set(keyOf(w), out);
   }
@@ -399,6 +401,16 @@ export function proveTimesOnRows(table: WalkTable, times: ConfigTimes): string[]
     }
   }
   for (const b of lasting) if (!times.lasts.some((w) => w.creature === b.creature)) faults.push(`a beat of \`${b.creature}\` carries a length, and the config gives it none`);
+  // The times of a unit's own numbers: each on one mechanism of its unit that an act sets off, with the config's number.
+  const taking = table.areas.flatMap((a) => a.mechanisms.filter((m) => m.lastsSeconds !== undefined).map((m) => ({ unit: a.unit, m })));
+  for (const want of times.takes) {
+    const path = `units.${want.unit}.build.${want.key}`;
+    if (!good(want.seconds)) faults.push(`\`${path}\` is ${String(want.seconds)} in the config, no number above zero`);
+    const rows = taking.filter((x) => x.unit === want.unit && x.m.lastsSeconds === want.seconds);
+    if (rows.length !== 1) faults.push(`\`${path}\` stands on ${rows.length} mechanisms of its unit, not on one`);
+    for (const x of rows) if (x.m.setOffBy.length === 0) faults.push(`the mechanism "${x.m.id}" that takes \`${path}\` is set off by no act`);
+  }
+  for (const x of taking) if (!times.takes.some((w) => w.unit === x.unit && w.seconds === x.m.lastsSeconds)) faults.push(`a mechanism "${x.m.id}" of \`${x.unit}\` takes ${x.m.lastsSeconds} s, and the config gives its unit no such time`);
   return faults;
 }
 
@@ -425,6 +437,66 @@ export function proveFreeActsStay(table: WalkTable, seed: number): string[] {
       if (!out.ok) faults.push(`\`${f.id}\` cannot be done in \`${s}\`: ${out.why ?? ''}`);
       else if (out.act !== f.id || JSON.stringify(out.walker) !== JSON.stringify(before)) faults.push(`\`${f.id}\` done in \`${s}\` moves the walker on: it is the row \`${out.act}\` there, and leads to \`${out.walker.at}\``);
     }
+  }
+  return faults;
+}
+
+/**
+ * The acts that are a step of the walker's feet (types.ts, ActRow.step). Each is the walker's, names no thing and
+ * passes no line; its two states are one place, so that the place cannot tell it; and its `from` is of the obstacle
+ * of a set-back, whose facing says which way is back. A state is left by one such act at most.
+ */
+export function proveStepActs(table: WalkTable): string[] {
+  const faults: string[] = [];
+  const states = new Map(allStates(table).map((s) => [s.id, s]));
+  const placeOf = (id: string): string => states.get(id)?.place ?? id;
+  const inObstacle = new Set(allSetBacks(table).flatMap((sb) => sb.obstacle));
+  const left = new Map<string, number>();
+  for (const r of allActs(table)) {
+    if (r.step === undefined) continue;
+    left.set(r.from, (left.get(r.from) ?? 0) + 1);
+    if (r.by !== 'walker') faults.push(`${r.id} is a step and is not the walker's.`);
+    if (r.thing !== undefined) faults.push(`${r.id} is a step and names a thing: the feet tell a step, a system tells an act on a thing.`);
+    if (r.line !== undefined) faults.push(`${r.id} is a step and the passing of a line: it is one or the other.`);
+    if (r.from === r.to) faults.push(`${r.id} is a step and leads nowhere.`);
+    if (placeOf(r.from) !== placeOf(r.to)) faults.push(`${r.id} is a step between two places (${placeOf(r.from)}, ${placeOf(r.to)}): a going into another place is told by the place.`);
+    if (!inObstacle.has(r.from)) faults.push(`${r.id} is a step out of ${r.from}, which is of no set-back's obstacle: nothing says which way is back.`);
+  }
+  for (const [from, n] of left) if (n > 1) faults.push(`${from} is left by ${n} steps of the feet: the walk tells one.`);
+  // A going with no thing between two states of one place, told by no step, no head and no line, happens at once: his feet stand there already.
+  for (const r of allActs(table)) {
+    if (r.by !== 'walker' || r.thing !== undefined || r.step !== undefined || r.head !== undefined || r.line !== undefined || r.from === r.to) continue;
+    if (placeOf(r.from) === placeOf(r.to)) faults.push(`${r.id} goes between two states of one place and is told by no step and by no head: it happens in the tick after its state is come to.`);
+  }
+  return faults;
+}
+
+/**
+ * The acts that the walker's head tells against the water he stands in (types.ts, ActRow.head). Each is the
+ * walker's, names no thing, passes no line and is no step. A state is left by one such act at most; a state
+ * that a head going under leads to is left by a head coming up, so that nobody stays under; and a head coming up
+ * leads to no state that a head coming up leaves. The places of its two states are not held to be one: the
+ * ledge of the flooded room is one shape under a place for each count of its catches.
+ */
+export function proveHeadActs(table: WalkTable): string[] {
+  const faults: string[] = [];
+  const left = new Map<string, string[]>();
+  for (const r of allActs(table)) {
+    if (r.head === undefined) continue;
+    left.set(r.from, [...(left.get(r.from) ?? []), r.head]);
+    if (r.by !== 'walker') faults.push(`${r.id} is told by the head and is not the walker's.`);
+    if (r.thing !== undefined) faults.push(`${r.id} is told by the head and names a thing: a system tells an act on a thing.`);
+    if (r.line !== undefined || r.step !== undefined) faults.push(`${r.id} is told by the head and by the feet: it is one or the other.`);
+    if (r.from === r.to) faults.push(`${r.id} is told by the head and leads nowhere.`);
+  }
+  for (const [from, kinds] of left) if (kinds.length > 1) faults.push(`${from} is left by ${kinds.length} acts of the head: the walk tells one.`);
+  for (const r of allActs(table)) {
+    if (r.head !== 'under') continue;
+    if (!(left.get(r.to) ?? []).includes('up')) faults.push(`${r.id} leads under the water to ${r.to}, which no head coming up leaves.`);
+  }
+  for (const r of allActs(table)) {
+    if (r.head !== 'up') continue;
+    if ((left.get(r.to) ?? []).includes('up')) faults.push(`${r.id} brings the head up to ${r.to}, which a head coming up leaves: the two would follow each other in one breath.`);
   }
   return faults;
 }

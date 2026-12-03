@@ -19,10 +19,11 @@ const HALL = { floorM: 40, placeAcrossM: 5, placeAlongM: 1, placeHighM: 1, handR
 /**
  * The world of the test hall. `apart` puts the place of the step back one place's length behind the place of the
  * rear, up the hall; without it the two are the same place, as src/walk/WALK.md has them.
+ * `from` is for a broken copy: the same hall on sources whose config a test has changed.
  */
-export function hallWorld(apart: boolean): World {
+export function hallWorld(apart: boolean, from: typeof sources = sources): World {
   // A first world, only to read the names of the states and the places of the fight.
-  const n = spiderNumbers(makeWorld(sources, systems));
+  const n = spiderNumbers(makeWorld(from, systems));
   const place = (state: string, backM: number): { state: string; shape: Shape } => ({
     state,
     shape: { kind: 'box', centre: [n.walkerFight[0], n.floorY + HALL.placeHighM / 2, n.walkerFight[2] + backM], size: [HALL.placeAcrossM, HALL.placeHighM, HALL.placeAlongM], turnYDeg: 0 },
@@ -30,7 +31,7 @@ export function hallWorld(apart: boolean): World {
   const floor = flatFloor({ x: n.fight[0], y: n.floorY, z: n.fight[2] }, HALL.floorM);
   const ground: Ground = { ...floor, places: [place(n.states.rears, 0), place(n.states.opening, apart ? HALL.placeAlongM : 0)] };
   // The hands' own system stands in the hall with the creatures': the spider reads the swing and the light from what the hands hand over.
-  return makeWorld(sources, [idleSystem('test hall', ground), ...handsSystems, ...systems]);
+  return makeWorld(from, [idleSystem('test hall', ground), ...handsSystems, ...systems]);
 }
 
 /** How the walker is driven in one tick of a test. */
@@ -55,7 +56,7 @@ export function inputsOf(world: World, drive: Drive): TickInputs {
   return out;
 }
 
-export interface Tick { state: WorldState; events: TickEvent[]; spider: SpiderSlot }
+export interface Tick { state: WorldState; events: TickEvent[]; spider: SpiderSlot; inputs: TickInputs; from: number }
 
 /** Steps a state by a driver, tick by tick, until the driver says stop or the ticks run out. Every tick is kept. */
 export function run(world: World, from: WorldState, maxTicks: number, driver: (state: WorldState, spider: SpiderSlot) => Drive | null): Tick[] {
@@ -64,9 +65,11 @@ export function run(world: World, from: WorldState, maxTicks: number, driver: (s
   for (let i = 0; i < maxTicks; i += 1) {
     const drive = driver(state, slotOf<SpiderSlot>(state, SPIDER));
     if (drive === null) break;
-    const stepped = stepState(world, state, inputsOf(world, drive));
+    const inputs = inputsOf(world, drive);
+    const from = state.tick;
+    const stepped = stepState(world, state, inputs);
     state = stepped.state;
-    out.push({ state, events: stepped.events, spider: slotOf<SpiderSlot>(state, SPIDER) });
+    out.push({ state, events: stepped.events, spider: slotOf<SpiderSlot>(state, SPIDER), inputs, from });
   }
   return out;
 }
@@ -82,7 +85,7 @@ export function atCutWebs(world: World, seed: number): WorldState {
  * A walker who fights as the outline has it: he backs up the hall to his place, steps back as the spider rears,
  * steps in and hits it as it stands off, until it has fallen. `hits` false leaves the hits out.
  */
-export function fighter(world: World, how: { hits: boolean; stepsBack: boolean; lamp?: boolean }): (state: WorldState, spider: SpiderSlot) => Drive | null {
+export function fighter(world: World, how: { hits: boolean; stepsBack: boolean; lamp?: boolean; stopsShort?: boolean }): (state: WorldState, spider: SpiderSlot) => Drive | null {
   const n = spiderNumbers(world);
   const reach = { aheadM: HALL.bladeAheadM, highM: HALL.bladeHighM };
   let flinched = false;
@@ -92,7 +95,11 @@ export function fighter(world: World, how: { hits: boolean; stepsBack: boolean; 
     const behind = z - n.walkerFight[2];
     if (spider.action === 'fallen') return null;
     if (at === n.states.webs) return { forward: behind < 0 ? -1 : 0 };
+    // He backs all the way to his place while the spider is still on its way; `stopsShort` has him stand as soon as the table is in the fight.
+    if (!how.stopsShort && spider.action === 'come' && behind < 0) return { forward: -1 };
     if (at === n.states.rears) {
+      // He goes on back to his place while he is before it, whatever the spider does, and only then stands: a step back is told from where he has stood.
+      if (!how.stopsShort && behind < 0) return { forward: -1 };
       // The lantern goes up to the first rear; once the spider has flinched from it, the fight goes on by the step back.
       if (spider.action === 'flinch') flinched = true;
       if (how.lamp && !flinched) return { lampHighM: spider.action === 'rear' ? HALL.lampHighM : undefined };
@@ -104,6 +111,21 @@ export function fighter(world: World, how: { hits: boolean; stepsBack: boolean; 
     }
     return {};
   };
+}
+
+/**
+ * A run as a take of the page: its preset, its seed and its inputs as a list, each written at the tick its step
+ * leaves, an input only where it differs from the one before it (a written input holds until the next).
+ */
+export function takeOf(preset: string, seed: number, ticks: readonly Tick[]): { preset: string; seed: number; inputs: ({ tick: number } & TickInputs)[] } {
+  const inputs: ({ tick: number } & TickInputs)[] = [];
+  let last = '';
+  for (const t of ticks) {
+    const now = JSON.stringify(t.inputs);
+    if (now !== last) inputs.push({ tick: t.from, ...t.inputs });
+    last = now;
+  }
+  return { preset, seed, inputs };
 }
 
 export const feetOf = (state: WorldState): Vec3 => state.walker.feet;

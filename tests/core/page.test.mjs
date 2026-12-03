@@ -12,12 +12,18 @@
 // of shown frames, its notice). The one timeout below only decides when a page that never answers is given up.
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { gzipSync } from 'node:zlib';
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { launchBrowser, openPage } from '../../tools/lib/browser.mjs';
 import { ROOT, rootPath } from '../../tools/lib/config.mjs';
 import { serveDist } from '../../tools/lib/serve.mjs';
+import { RIG_WORD, SMALL_RIG } from './small-world/small-world.ts';
+import { TURN_WORD, TURNS } from '../../src/capture/headset.ts';
+import { START_PRESET } from '../../src/capture/presets.ts';
+import { BOX } from './small-world/system.ts';
 
 // The timeouts of this file, in one place. They are constants of the tests, not settings of the world.
 // Sized from the measured time of a frame, not picked: MEASURED Dec 2, 2026 on the lead's machine
@@ -84,7 +90,7 @@ async function frameHash(page, index) {
   return createHash('sha256').update(Buffer.from(got.base64, 'base64')).digest('hex');
 }
 
-const TAKE = { preset: 'start', seed: 1936, inputs: [] };
+const TAKE = { preset: START_PRESET, seed: 1936, inputs: [] };
 
 beforeAll(async () => {
   const vite = rootPath('node_modules', 'vite', 'bin', 'vite.js');
@@ -111,12 +117,16 @@ describe('the page in capture mode', () => {
     expect(got.info.frameRate).toEqual({ film: 30, preview: 30, capture: 30 });
     expect(got.info.tickHz).toBe(60);
     expect(got.info.seed).toBe(1936);
-    expect(got.info.preset).toBe('start');
+    expect(got.info.preset).toBe(START_PRESET);
     expect(got.info.tier.name).toBe('rough');
     expect([got.info.format.width, got.info.format.height]).toEqual([SIZE.width, SIZE.height]);
     expect(got.info.standIns.length).toBeGreaterThan(0);
     expect(got.info.hashes.config).toMatch(/^[0-9a-f]{64}$/);
     expect(got.info.versions.three).toBeTruthy();
+    // The SDK is installed and is not in the page: the page reports it so, and not beside what it is built from.
+    expect(got.info.versions.iwsdk).toBeUndefined();
+    expect(Object.keys(got.info.installedNotInPage)).toEqual(['@iwsdk/core']);
+    expect(got.info.installedNotInPage['@iwsdk/core']).toMatch(/^\d+\.\d+\.\d+/);
     // Only the extensions proved portable are given to the render path; what three.js asks for besides is refused.
     for (const name of got.info.graphics.extensionsUsed) expect(['EXT_color_buffer_float', 'EXT_color_buffer_half_float']).toContain(name);
     expect(got.info.graphics.extensionsUsed.length).toBeGreaterThan(0);
@@ -162,7 +172,7 @@ describe('the page in capture mode', () => {
       return window.showcase.state();
     });
     expect(fresh.tick).toBe(0);
-    expect(fresh.preset).toBe('start');
+    expect(fresh.preset).toBe(START_PRESET);
     const grouped = await page.evaluate(() => {
       window.showcase.step(5);
       window.showcase.step(7);
@@ -374,7 +384,7 @@ async function worldPage(query = {}, site = 'light') {
 
 /** Walk in for two seconds, stop by the box, close the main hand, open it and turn, then lower the head. */
 const WALK_TAKE = {
-  preset: 'start',
+  preset: START_PRESET,
   frames: 2 * CONFIG.clock.captureFps * 2,
   inputs: [
     { tick: 0, move: { forward: 1 } },
@@ -408,7 +418,7 @@ describe('the world on the page', () => {
     expect(got.world.state).toBe(true);
     expect(got.world.drawings).toEqual(['small']);
     expect(got.world.byDefault).toEqual({ live: 'world', autopilot: 'world', capture: 'testscene', probe: 'testscene' });
-    expect(got.presets.find((p) => p.name === 'start').built).toBe(true);
+    expect(got.presets.find((p) => p.name === START_PRESET).built).toBe(true);
     // Every stand-in of the list the picture is drawn from, by its flag.
     expect(got.standIns.map((s) => s.part)).toContain('small.floor');
     expect(got.standIns.find((s) => s.part === 'small.log').pieces).toBe(2);
@@ -417,7 +427,7 @@ describe('the world on the page', () => {
     expect(got.start.tick).toBe(0);
     expect(got.start.scene).toBe('world');
     expect(got.start.standIn).toBe(true);
-    expect(got.start.preset).toBe('start');
+    expect(got.start.preset).toBe(START_PRESET);
     expect(got.start.walker.feet).toEqual([0, 0, 0]);
     expect(got.start.walker.head.p[1]).toBe(CONFIG.walk.eyeHeightM);
     expect(got.start.slots.small.taken).toBe(false);
@@ -431,7 +441,9 @@ describe('the world on the page', () => {
     expect(got.end.walker.grip.main).toBe(true);
     expect(got.end.slots.small.taken).toBe(true);
     expect(got.events.placeholder).toBe(false);
-    expect(got.events.events.map((e) => [e.tick, e.event.kind, e.event.from])).toEqual([[3 * HZ + 6, 'cue', 'small']]);
+    // A cue is set off by the one who draws its source, at the source's place: here the small system, where its box
+    // lies, in the tick the hand closed on it. The walk itself sets off none, at the first tick or at any other.
+    expect(got.events.events.map((e) => [e.tick, e.event.kind, e.event.from, e.event.p])).toEqual([[3 * HZ + 6, 'cue', 'small', BOX]]);
     expect(got.past).toMatch(/cannot run in the past/);
     expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
   });
@@ -468,8 +480,8 @@ describe('the world on the page', () => {
       if (p.built) expect(p.why).toBeUndefined();
       else expect(p.why).toMatch(/No folder hands in a floor/);
     }
-    expect(got.presets.find((p) => p.name === 'start')).toMatchObject({ built: true });
-    expect(got.presets.find((p) => p.name === 'start').why).toBeUndefined();
+    expect(got.presets.find((p) => p.name === START_PRESET)).toMatchObject({ built: true });
+    expect(got.presets.find((p) => p.name === START_PRESET).why).toBeUndefined();
     expect(got.at.preset).toBe(last);
     expect(got.at.presetBuilt).toBe(true);
     expect(got.at.presetLacks).toBe(null);
@@ -479,11 +491,161 @@ describe('the world on the page', () => {
     expect(said.filter((line) => line.includes('is not a preset'))).toEqual([]);
   });
 
+  test('the words of the list are drawn as letters in the world: turned to the walker, and gone when their line leaves the list', async () => {
+    const { page, said } = await worldPage();
+    const got = await page.evaluate(async (take) => {
+      const s = window.showcase;
+      await s.loadTake(take);
+      await s.frame(0);
+      const start = { state: s.state(), scene: s.info().scene };
+      await s.frame(take.frames / 2 - 1);
+      const walked = { state: s.state(), scene: s.info().scene };
+      await s.frame(take.frames - 1);
+      const end = { state: s.state(), scene: s.info().scene };
+      s.setDiagnostic('messages');
+      await s.frame(0);
+      const marked = s.info().scene;
+      s.setDiagnostic(null);
+      return { start, walked, end, marked };
+    }, WALK_TAKE);
+    // At the start the one line of the small world is drawn where the list puts it, and it faces the walker's eyes.
+    for (const at of [got.start, got.walked]) {
+      expect(at.state.slots.small.taken).toBe(false);
+      expect(at.scene.words).toBe(1);
+      expect(at.scene.wordsDrawn.map((w) => [w.id, w.text])).toEqual([['small.take', 'Take the box.']]);
+      const [w] = at.scene.wordsDrawn;
+      const eyes = at.state.walker.head.p;
+      const to = [0, 1, 2].map((i) => eyes[i] - w.at[i]);
+      const far = Math.hypot(...to);
+      for (const i of [0, 1, 2]) expect(w.faces[i]).toBeCloseTo(to[i] / far, 9);
+      // The line is as long as its letters, and a capital is as high as the list says: nothing of it is sized by the screen.
+      expect(w.lineM).toBeGreaterThan(4 * 0.06);
+      expect(w.lineM).toBeLessThan(13 * 0.06);
+      expect(w.sheetM[0]).toBeGreaterThan(w.lineM);
+    }
+    // The walker has moved, so the line has turned with him: it is turned about its own place, not carried by the view.
+    expect(got.walked.state.walker.feet).not.toEqual(got.start.state.walker.feet);
+    expect(got.walked.scene.wordsDrawn[0].faces).not.toEqual(got.start.scene.wordsDrawn[0].faces);
+    expect(got.walked.scene.wordsDrawn[0].at).toEqual(got.start.scene.wordsDrawn[0].at);
+    // The letters of a line are filled once, however often it is turned.
+    expect(got.walked.scene.wordsFilled).toBe(1);
+    // The box is taken: its line has left the list, and nothing of it is drawn.
+    expect(got.end.state.slots.small.taken).toBe(true);
+    expect(got.end.scene.words).toBe(0);
+    expect(got.end.scene.wordsDrawn).toEqual([]);
+    expect(got.marked.words).toBe(1);
+    expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
+  });
+
+  test('the reading test on the grey world: a line at messages.readDistanceM in the desktop view stands where the world puts it, warm white on its shadow, and turns out of the view with the world', async () => {
+    const size = CONFIG.formats.preview;
+    const E = CONFIG.engine;
+    const { page, said } = await worldPage({ reading: 1 });
+    const got = await page.evaluate(async ({ size, preset }) => {
+      const s = window.showcase;
+      s.setFormat({ width: size.width, height: size.height });
+      await s.loadTake({ preset, frames: 8, inputs: [{ tick: 0, turnDeg: 1 }, { tick: 8, turnDeg: 0 }] });
+      await s.frame(0);
+      const still = { state: s.state(), info: s.info(), px: s.pixels() };
+      await s.frame(4);
+      const turned = { state: s.state(), px: s.pixels() };
+      return { still, turned };
+    }, { size, preset: START_PRESET });
+    const [W, H] = [size.width, size.height];
+    expect([got.still.px.width, got.still.px.height]).toEqual([W, H]);
+    const rgbOf = (px) => Buffer.from(px.base64, 'base64');
+    // Light as the screen shows it, from a byte of the picture; and the light of a pixel, the eye's weights on its three.
+    const light = (byte) => (byte <= 10 ? byte / 3294.6 : ((byte / 255 + 0.055) / 1.055) ** 2.4);
+    const lightAt = (rgb, x, y) => 0.2126 * light(rgb[3 * (y * W + x)]) + 0.7152 * light(rgb[3 * (y * W + x) + 1]) + 0.0722 * light(rgb[3 * (y * W + x) + 2]);
+    // The grey world has no colour: a pixel that is warmer than grey is a letter's.
+    const warm = (rgb, x, y) => rgb[3 * (y * W + x)] - rgb[3 * (y * W + x) + 2] > 12;
+    const boxOfWarm = (rgb, y0, y1) => {
+      const box = { x0: W, x1: -1, y0: H, y1: -1, count: 0 };
+      for (let y = Math.max(0, y0); y < Math.min(H, y1); y += 1) {
+        for (let x = 0; x < W; x += 1) {
+          if (!warm(rgb, x, y)) continue;
+          box.count += 1;
+          if (x < box.x0) box.x0 = x;
+          if (x > box.x1) box.x1 = x;
+          if (y < box.y0) box.y0 = y;
+          if (y > box.y1) box.y1 = y;
+        }
+      }
+      return box;
+    };
+    // Where a point of the world falls in the picture, for eyes that look along -z: the view is formats.captureFovDegrees wide.
+    const perM = W / 2 / Math.tan((CONFIG.formats.captureFovDegrees * Math.PI) / 360);
+    const eyes = got.still.state.walker.head.p;
+    const fall = (p) => [W / 2 + (perM * (p[0] - eyes[0])) / (eyes[2] - p[2]), H / 2 - (perM * (p[1] - eyes[1])) / (eyes[2] - p[2])];
+    const lines = got.still.info.scene.wordsDrawn.filter((w) => w.id.startsWith('small.read.'));
+    expect(lines.map((w) => w.id)).toEqual(['small.read.dark', 'small.read.bright']);
+    const info = got.still.info.words;
+    expect(info).toMatchObject({ letterHeightM: E.wordsLetterHeightM, readDistanceM: CONFIG.messages.readDistanceM, fixedToScreen: false });
+    const rgb = rgbOf(got.still.px);
+    const measured = {};
+    for (const w of lines) {
+      // The line is at the reading distance from the eyes, at the letter size of the config.
+      expect(Math.hypot(...[0, 1, 2].map((i) => w.at[i] - eyes[i]))).toBeCloseTo(CONFIG.messages.readDistanceM, 9);
+      const [cx, cy] = fall(w.at);
+      const far = eyes[2] - w.at[2];
+      const band = (perM * w.sheetM[1]) / far;
+      const box = boxOfWarm(rgb, Math.floor(cy - band), Math.ceil(cy + band));
+      expect(box.count).toBeGreaterThan(200);
+      // The letters lie where the world puts the line: about its middle, as long as the line is at that distance.
+      const long = (perM * w.lineM) / far;
+      expect(Math.abs((box.x0 + box.x1 + 1) / 2 - cx)).toBeLessThan(4);
+      expect(Math.abs(box.x1 + 1 - box.x0 - long)).toBeLessThan(0.04 * long);
+      expect(box.x0).toBeGreaterThan(0);
+      expect(box.x1).toBeLessThan(W - 1);
+      // The light of the letters, of the shadow close round them and of what lies behind the line.
+      const lights = [];
+      for (let y = box.y0; y <= box.y1; y += 1) for (let x = box.x0; x <= box.x1; x += 1) lights.push(lightAt(rgb, x, y));
+      lights.sort((a, b) => a - b);
+      const letter = lights[Math.floor(lights.length * 0.98)];
+      const shadow = lights[Math.floor(lights.length * 0.02)];
+      // What lies behind the line: the picture just past the line's sheet, on the side of the picture's middle.
+      const behind = lightAt(rgb, Math.round(cx), Math.round(cy + (cy < H / 2 ? 1.2 : -1.2) * band));
+      const ratio = (a, b) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+      measured[w.id] = { box, capitalPx: info.capitalPxAtReadDistance, linePx: long, letter, shadow, behind, letterToBehind: ratio(letter, behind), letterToShadow: ratio(letter, shadow) };
+      // Warm white: the letter's own pixels are the brightest of the picture here, and brighter than what lies behind.
+      expect(letter).toBeGreaterThan(behind);
+      expect(letter).toBeGreaterThan(0.6);
+      // The shadow is never lighter than what lies behind the line: it is a shadow, and nothing glows.
+      expect(shadow).toBeLessThanOrEqual(behind + 1e-3);
+    }
+    // Against the dark the letters stand by themselves; against the bright floor it is the shadow that carries them.
+    expect(measured['small.read.dark'].behind).toBeLessThan(0.01);
+    expect(measured['small.read.bright'].behind).toBeGreaterThan(0.3);
+    expect(measured['small.read.bright'].letterToShadow).toBeGreaterThan(measured['small.read.bright'].letterToBehind);
+    // The floor of the reading: against the bright floor the letters stand three times as light as the shadow round them, and more.
+    expect(measured['small.read.bright'].letterToShadow).toBeGreaterThan(3);
+    // Never fixed to the screen: the walker turns, and the letters move across the picture as the world does.
+    const yaw = (q) => (2 * Math.atan2(q[1], q[3]) * 180) / Math.PI;
+    const turnedBy = yaw(got.turned.state.walker.head.q) - yaw(got.still.state.walker.head.q);
+    expect(Math.abs(turnedBy)).toBeGreaterThan(2);
+    expect(Math.abs(turnedBy)).toBeLessThan(15);
+    const [, cy] = fall(lines[0].at);
+    const band = (perM * lines[0].sheetM[1]) / (eyes[2] - lines[0].at[2]);
+    const before = boxOfWarm(rgb, Math.floor(cy - band), Math.ceil(cy + band));
+    const after = boxOfWarm(rgbOf(got.turned.px), Math.floor(cy - 3 * band), Math.ceil(cy + 3 * band));
+    const moved = (after.x0 + after.x1) / 2 - (before.x0 + before.x1) / 2;
+    if (process.env.WORDS_DUMP) {
+      mkdirSync(process.env.WORDS_DUMP, { recursive: true });
+      writeFileSync(join(process.env.WORDS_DUMP, 'reading-rough.rgb'), rgb);
+      writeFileSync(join(process.env.WORDS_DUMP, 'reading-rough.json'), JSON.stringify({ width: W, height: H, turnedBy, moved, measured, head: got.still.state.walker.head, lines }, null, 1));
+    }
+    // A turn to the left (the head's turn about the upright grows) carries the world, and the letters with it, to the right.
+    expect(Math.abs(moved)).toBeGreaterThan(0.8 * perM * Math.tan((Math.abs(turnedBy) * Math.PI) / 180));
+    expect(Math.abs(moved)).toBeLessThan(1.3 * perM * Math.tan((Math.abs(turnedBy) * Math.PI) / 180));
+    expect(Math.sign(moved)).toBe(Math.sign(turnedBy));
+    expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
+  });
+
   test('a frame of a run of a list of inputs is drawn from the state at its tick: in any order, and frame B after frame A equals B on a fresh load', async () => {
     const [A, B] = [20, 100];
     const first = await worldPage();
     const loaded = await first.page.evaluate((t) => window.showcase.loadTake(t), WALK_TAKE);
-    expect(loaded).toMatchObject({ preset: 'start', presetBuilt: true, presetLacks: null, inputs: 5, inputsHandled: 5, standIn: true, scene: 'world' });
+    expect(loaded).toMatchObject({ preset: START_PRESET, presetBuilt: true, presetLacks: null, inputs: 5, inputsHandled: 5, standIn: true, scene: 'world' });
     const a = await frameHash(first.page, A);
     const bAfterA = await frameHash(first.page, B);
     const atB = await first.page.evaluate(() => window.showcase.state());
@@ -497,7 +659,8 @@ describe('the world on the page', () => {
     expect(shades).toBeGreaterThan(8);
     // What happened in the take, through its last frame, wherever the run stands.
     const events = await first.page.evaluate(() => window.showcase.events());
-    expect(events.events.map((e) => [e.tick, e.event.kind])).toEqual([[2 * HZ + 6, 'cue']]);
+    // The one cue of the take is the small system's, at its box: none comes from the walk at the first tick.
+    expect(events.events.map((e) => [e.tick, e.event.kind, e.event.from, e.event.p])).toEqual([[2 * HZ + 6, 'cue', 'small', BOX]]);
     expect(events.through).toBe(((WALK_TAKE.frames - 1) * HZ) / CONFIG.clock.captureFps);
 
     const second = await worldPage();
@@ -523,6 +686,73 @@ describe('the world on the page', () => {
     expect(await frameHash(page, 20)).toBe(plain);
   });
 
+  test('a rig that moves by itself reads against floor and wall from the walker\'s eyes at 2.5 m, by the pixels; drawn as a thing like any other, its top is the floor\'s grey', async () => {
+    const size = CONFIG.formats.preview;
+    const [W, H] = [size.width, size.height];
+    const drawn = async (word) => {
+      const { page } = await worldPage({ [RIG_WORD.key]: word });
+      const got = await page.evaluate(async ({ size, preset }) => {
+        const s = window.showcase;
+        s.setFormat({ width: size.width, height: size.height });
+        await s.loadTake({ preset, frames: 2, inputs: [] });
+        await s.frame(0);
+        return { state: s.state(), scene: s.info().scene, px: s.pixels() };
+      }, { size, preset: START_PRESET });
+      expect([got.px.width, got.px.height]).toEqual([W, H]);
+      return { ...got, rgb: Buffer.from(got.px.base64, 'base64') };
+    };
+    const told = await drawn(RIG_WORD.told);
+    const untold = await drawn(RIG_WORD.untold);
+    expect(told.scene.rigParts).toEqual([SMALL_RIG.part]);
+    expect(untold.scene.rigParts).toEqual([]);
+    // Where a point of the world falls in the picture, for eyes that look along -z: the view is formats.captureFovDegrees wide.
+    const eyes = told.state.walker.head.p;
+    expect(untold.state.walker.head.p).toEqual(eyes);
+    const perM = W / 2 / Math.tan((CONFIG.formats.captureFovDegrees * Math.PI) / 360);
+    const fall = (p) => [Math.round(W / 2 + (perM * (p[0] - eyes[0])) / (eyes[2] - p[2])), Math.round(H / 2 - (perM * (p[1] - eyes[1])) / (eyes[2] - p[2]))];
+    // The grey world has no colour: a pixel's three bytes are one grey.
+    const greyAt = (rgb, p) => {
+      const [x, y] = fall(p);
+      expect(x >= 0 && x < W && y >= 0 && y < H, `the point ${p} falls in the picture`).toBe(true);
+      const at = 3 * (y * W + x);
+      expect([rgb[at + 1], rgb[at + 2]]).toEqual([rgb[at], rgb[at]]);
+      return rgb[at];
+    };
+    // The rig's box stands with its near face 2.5 m ahead of the eyes. Its top and its near face, just under the top edge;
+    // the floor behind it; the far wall and the left wall, at the height of the eyes.
+    const [at, box] = [SMALL_RIG.at, SMALL_RIG.size];
+    const nearFace = at[2] + box[2] / 2;
+    expect(eyes[2] - nearFace).toBeCloseTo(2.5, 6);
+    const points = {
+      top: [at[0], at[1] + box[1] / 2, at[2]],
+      near: [at[0], at[1] + box[1] / 2 - 0.1, nearFace],
+      floor: [0.2, 0, -5.5],
+      farWall: [0, eyes[1], -9.5],
+      leftWall: [-3.7, eyes[1], -6],
+    };
+    const grey = (side) => Object.fromEntries(Object.entries(points).map(([name, p]) => [name, greyAt(side.rgb, p)]));
+    const [is, was] = [grey(told), grey(untold)];
+    // The room is the same room in both pictures.
+    expect([is.floor, is.farWall, is.leftWall]).toEqual([was.floor, was.farWall, was.leftWall]);
+    // Drawn as a thing like any other, the rig's top is the floor's grey (the finding of creatures_builder, MEASURED by it at 209 to 210 of 255).
+    expect(Math.abs(was.top - was.floor)).toBeLessThanOrEqual(1);
+    // In its own greys each face of the rig that the eyes see stands apart from the floor and from both walls by a
+    // tenth of the way from black to white, and more (the test's own bar, in words), and it is no black shape.
+    const tenth = 255 / 10;
+    for (const face of ['top', 'near']) {
+      for (const room of ['floor', 'farWall', 'leftWall']) expect(Math.abs(is[face] - is[room]), `${face} ${is[face]} against ${room} ${is[room]}`).toBeGreaterThanOrEqual(tenth);
+      expect(is[face], face).toBeGreaterThan(tenth);
+    }
+    // And its faces differ among themselves, by the way each looks: its shape still reads.
+    expect(is.top).not.toBe(is.near);
+    if (process.env.RIG_DUMP) {
+      mkdirSync(process.env.RIG_DUMP, { recursive: true });
+      writeFileSync(join(process.env.RIG_DUMP, 'rig-told.rgb'), told.rgb);
+      writeFileSync(join(process.env.RIG_DUMP, 'rig-untold.rgb'), untold.rgb);
+      writeFileSync(join(process.env.RIG_DUMP, 'rig.json'), JSON.stringify({ width: W, height: H, is, was, share: CONFIG.engine.standInRigGreyShare01, points: Object.fromEntries(Object.entries(points).map(([n, p]) => [n, fall(p)])) }));
+    }
+  });
+
   test('live draws the world when a folder hands over a thing to draw, steps it in real time, and autopilot says the performer is not built', async () => {
     const live = await openAt({ tier: 'rough' }, undefined, { width: 480, height: 320 }, 'light');
     const first = await canvasInWindow(live.page);
@@ -544,7 +774,7 @@ describe('the world on the page', () => {
 
   test('the site as it ships makes the one state from its own cut of the config and the world files, and names what its folders hand in to draw', async () => {
     const { page } = await worldPage({}, 'shipped');
-    const got = await page.evaluate(() => ({ world: window.showcase.info().world, notBuilt: window.showcase.info().notBuilt, standIns: window.showcase.info().standIns, state: (window.showcase.step(30), window.showcase.state()) }));
+    const got = await page.evaluate(() => ({ world: window.showcase.info().world, notBuilt: window.showcase.info().notBuilt, standIns: window.showcase.info().standIns, scene: window.showcase.info().scene, state: (window.showcase.step(30), window.showcase.state()) }));
     // Which folders hand over a drawing is the repo's own to say: the page names them, and what a visitor's page stands on follows from the list.
     expect(Array.isArray(got.world.drawings)).toBe(true);
     const stands = got.world.drawings.length > 0 ? 'world' : 'testscene';
@@ -554,9 +784,16 @@ describe('the world on the page', () => {
       expect(got.standIns).toEqual([]);
       expect(got.state.standIn).toBe(false);
     } else expect(got.notBuilt.things).toBeUndefined();
+    // The rigs that move by themselves: where a creature's folder holds a drawing, the site names the parts of it to
+    // the drawer, each one a part that stands in the picture, and the rooms' and the hands' parts are not among them.
+    const creatures = rootPath('src', 'creatures');
+    const rigFolders = readdirSync(creatures, { withFileTypes: true }).filter((entry) => entry.isDirectory() && existsSync(join(creatures, entry.name, 'draw.ts')));
+    expect(got.scene.rigParts.length > 0).toBe(rigFolders.length > 0);
+    expect(got.scene.rigParts.filter((part) => !got.scene.standInParts.includes(part))).toEqual([]);
+    if (got.world.drawings.length > rigFolders.length) expect(got.scene.rigParts.length).toBeLessThan(got.scene.standInParts.length);
     expect(got.state.tick).toBe(30);
     expect(got.state.walker.head.p.length).toBe(3);
-    expect(got.state.preset).toBe('start');
+    expect(got.state.preset).toBe(START_PRESET);
   });
 
   test('a world that no folder draws says so and is empty; a world that one folder draws names it, and a visitor is shown it', async () => {
@@ -578,6 +815,224 @@ describe('the world on the page', () => {
     expect(one.standIns.length).toBeGreaterThan(0);
     expect(one.state.tick).toBe(30);
     expect(one.state.walker.head.p).toEqual(none.state.walker.head.p);
+  });
+
+  test('autopilot plays a take that is handed in as a file of the site named in the address: it ends in the state and at the tick that `npm run walk` gives for its inputs, and holds there; the page makes no take', async () => {
+    const { runWalk } = await import('../../src/walk/play-node.ts');
+    const { INPUT_LIST_FORMAT } = await import('../../src/walk/inputs.ts');
+    const { tickHz, captureFps } = CONFIG.clock;
+    const scratch = mkdtempSync(join(tmpdir(), 'core-autopilot-'));
+    // A short list on the world as it ships: stand, turn, stand. A tick more where it would not end on a frame's tick: a list's take names its frames and not its ticks.
+    const played = (more) => {
+      const file = join(scratch, `turn-${more}.json`);
+      writeFileSync(file, JSON.stringify({ format: INPUT_LIST_FORMAT, what: 'A test of the engine: stand, turn, stand.', preset: START_PRESET, steps: [{ do: 'wait', seconds: 0.25 }, { do: 'turn to', yawDeg: 25 }, { do: 'wait', seconds: 0.25 + more / tickHz }] }));
+      return runWalk(ROOT, file, false);
+    };
+    let walked = played(0);
+    for (let more = 1; walked.report.take.ticks % (tickHz / captureFps) !== 0; more += 1) walked = played(more);
+    const { ticks } = walked.report.take;
+    const ended = walked.report.endedIn;
+    // The turn took ticks of its own: the take is more than its two waits.
+    expect(ticks).toBeGreaterThan(tickHz / 2 + 1);
+    // Handed in as the lead hands one in: a copy of the take's file in a folder of the site.
+    mkdirSync(join(dirs.shipped, 'takes'), { recursive: true });
+    writeFileSync(join(dirs.shipped, 'takes', 'core-test.take.json'), JSON.stringify(walked.take));
+    const { page, said } = await openAt({ mode: 'autopilot', tier: 'rough', take: 'takes/core-test.take.json', stats: '1' });
+    await page.evaluate(() => window.showcase.ready);
+    // Played in real time to its end, in whole ticks. The line of `?stats=1` says the take and its end, on the page itself.
+    await waitOnPage(page, () => window.showcase.info().world.autopilot.ended);
+    expect((await page.evaluate(() => window.showcase.state())).tick).toBe(ticks);
+    await waitOnPage(page, (words) => document.getElementById('stats').textContent.includes(words), `take takes/core-test.take.json: ended at tick ${ticks}`);
+    // In a test its clock is stepped like any other: past the take's end the state holds.
+    const state = await page.evaluate((t) => {
+      window.showcase.step(0);
+      window.showcase.step(t);
+      return window.showcase.state();
+    }, tickHz);
+    expect(state.tick).toBe(ticks);
+    expect(state.walker.feet).toEqual(ended.feet);
+    expect(state.walker.rig.yawDeg).toBe(ended.headingDeg);
+    expect(state.walker.gait).toBe(ended.gait);
+    expect(state.walker.table.at).toBe(ended.tableState);
+    const info = await page.evaluate(() => window.showcase.info());
+    expect(info.world.autopilot).toMatchObject({ take: 'takes/core-test.take.json', loaded: true, endTick: ticks, ended: true, fault: null });
+    expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
+    // A file that is not there, and a word that is no file of the site: said, and the walker stands at the start.
+    for (const word of ['takes/none.take.json', 'https://elsewhere.invalid/a.json', '../a.json']) {
+      const other = await openAt({ mode: 'autopilot', tier: 'rough', take: word, stats: '1' });
+      await waitOnPage(other.page, (words) => document.getElementById('stats').textContent.includes(words), `take ${word}: not played`);
+      const got = await other.page.evaluate(async () => {
+        await window.showcase.ready;
+        window.showcase.step(0);
+        const stood = window.showcase.state().tick;
+        window.showcase.step(30);
+        return { info: window.showcase.info(), state: window.showcase.state(), stood };
+      });
+      expect(got.info.world.autopilot).toMatchObject({ take: word, loaded: false, ended: false });
+      expect(got.info.world.autopilot.fault, word).toMatch(/is not played/);
+      expect(got.state.tick).toBe(got.stood + 30);
+      expect(got.state.walker.rig.yawDeg).not.toBe(ended.headingDeg);
+    }
+    // The same take packed with gzip (the lead's ruling of 7:46 AM MT, Dec 3, 2026: a whole take is over the size a
+    // hosted file may have): told by its bytes, unpacked by the browser, and the same take inside, by its id and its end.
+    const plainText = JSON.stringify(walked.take);
+    const packedBytes = gzipSync(Buffer.from(plainText));
+    writeFileSync(join(dirs.shipped, 'takes', 'core-test.take.json.gz'), packedBytes);
+    // A packed file under a plain name is told all the same; a packed file cut short is a fault and is not played.
+    writeFileSync(join(dirs.shipped, 'takes', 'core-test-packed.take.json'), packedBytes);
+    writeFileSync(join(dirs.shipped, 'takes', 'core-test-cut.take.json.gz'), packedBytes.subarray(0, Math.floor(packedBytes.length / 2)));
+    const idAndEnd = async (file) => {
+      const opened = await openAt({ mode: 'autopilot', tier: 'rough', take: file });
+      return opened.page.evaluate(async (t) => {
+        const ready = await window.showcase.ready;
+        if (!ready.world.autopilot.loaded) return { autopilot: ready.world.autopilot, id: ready.take ? ready.take.id : null };
+        window.showcase.step(0);
+        window.showcase.step(t);
+        const info = window.showcase.info();
+        const state = window.showcase.state();
+        return { autopilot: info.world.autopilot, id: info.take.id, tick: state.tick, feet: state.walker.feet, yawDeg: state.walker.rig.yawDeg };
+      }, ticks + tickHz);
+    };
+    const plain = await idAndEnd('takes/core-test.take.json');
+    expect(plain.autopilot).toMatchObject({ loaded: true, ended: true, endTick: ticks, packed: false, bytes: Buffer.byteLength(plainText) });
+    expect(plain.id).toBe(info.take.id);
+    for (const file of ['takes/core-test.take.json.gz', 'takes/core-test-packed.take.json']) {
+      const packed = await idAndEnd(file);
+      expect(packed.autopilot, file).toMatchObject({ loaded: true, ended: true, endTick: ticks, packed: true, bytes: packedBytes.length, fault: null });
+      expect({ ...packed, autopilot: null }, file).toEqual({ ...plain, autopilot: null });
+    }
+    expect(packedBytes.length).toBeLessThan(Buffer.byteLength(plainText));
+    const cut = await idAndEnd('takes/core-test-cut.take.json.gz');
+    expect(cut.autopilot).toMatchObject({ loaded: false, ended: false, packed: true });
+    expect(cut.autopilot.fault).toMatch(/is not played: it is packed with gzip and cannot be unpacked/);
+    expect(cut.id).toBeNull();
+    // A file of the site that holds no take is said too.
+    writeFileSync(join(dirs.shipped, 'takes', 'core-test-none.json'), JSON.stringify({ format: walked.take.format, take: { preset: START_PRESET, inputs: [] } }));
+    const empty = await openAt({ mode: 'autopilot', tier: 'rough', take: 'takes/core-test-none.json' });
+    const none = await empty.page.evaluate(async () => (await window.showcase.ready).world.autopilot);
+    expect(none.loaded).toBe(false);
+    expect(none.fault).toMatch(/is not played: its take names no count of frames and holds no input/);
+  });
+
+  test('a look is given its part in the address, as `npm run look -- --part` gives it: the page draws the world for it and the still says what the picture holds of the part', async () => {
+    // A part by its row in the register, and the view the look draws it at: both read, none written here.
+    const register = JSON.parse(readFileSync(rootPath('parts', 'PARTS.json'), 'utf8'));
+    const [unit, rows] = Object.entries(register.units).map(([name, u]) => [name, u.parts]).find(([name, parts]) => parts.length > 0 && Object.keys(CONFIG.views).includes(`${name}.test`));
+    const part = rows[0].id;
+    const view = `${unit}.test`;
+    const look = async (query) => {
+      const { page } = await openAt({ mode: 'capture', tier: 'rough', ...query });
+      return page.evaluate(async (v) => {
+        await window.showcase.ready;
+        const record = await window.showcase.still(v);
+        const info = window.showcase.info();
+        return { record, scene: info.scene.name, part: info.world.part };
+      }, view);
+    };
+    // As the helper opens it: capture, the part, and the mark of a look.
+    const given = await look({ part, look: '1' });
+    const { ownPixels, ofPixels, ...listed } = given.record.part;
+    expect(listed).toEqual({ id: part, inList: true, unit, pieces: expect.any(Number), standIn: true });
+    expect(listed.pieces).toBeGreaterThan(0);
+    // What info() says of the part is what the list holds; the pixels belong to a picture, so to the still's record.
+    expect(given.part).toEqual(listed);
+    // The part's own pixels in this picture, counted by code: some of it shows from where its unit starts, and not the whole picture is it.
+    expect(ofPixels).toBe(given.record.width * given.record.height);
+    expect(ownPixels).toBeGreaterThan(0);
+    expect(ownPixels).toBeLessThan(ofPixels);
+    expect(given.record.preset).toBe(unit);
+    expect(given.record.view).toBe(view);
+    expect(given.record.drawCalls).toBeGreaterThan(0);
+    // With no part the page in capture draws the heavy test scene, as before, and its still names no part.
+    const none = await look({});
+    expect(none.record.part).toBeUndefined();
+    expect(none.scene).not.toBe(given.scene);
+    expect(none.record.scene).toBe(none.scene);
+    expect(given.record.scene).toBe(given.scene);
+    // A word that is no part of the world: the look is drawn all the same, and says that the list does not hold it.
+    const unknown = await look({ part: `${part}-no-such-part`, look: '1' });
+    expect(unknown.record.scene).toBe(given.scene);
+    expect(unknown.record.part).toMatchObject({ id: `${part}-no-such-part`, inList: false });
+    expect(unknown.record.part.why).toMatch(/holds no stand-in of this part/);
+    // Counted all the same, from the same list: no pixel is a thing's that the list does not hold.
+    expect(unknown.record.part).toMatchObject({ ownPixels: 0, ofPixels });
+    // The address may still ask for the test scene, which holds no part of the world.
+    const other = await look({ part, look: '1', scene: 'testscene' });
+    expect(other.record.scene).toBe(none.scene);
+    expect(other.record.part).toMatchObject({ id: part, inList: false });
+    expect(other.record.part.why).toMatch(/heavy test scene/);
+    expect(other.record.part.ownPixels).toBeUndefined();
+  });
+
+  test('a built model is drawn: its .glb is loaded with its colour and normal maps and stands under the light groups, the same picture on every load', async () => {
+    const { sheetGlb } = await import('./small-world/glb.mjs');
+    const { PUBLIC_DIR, MODEL_ENDING } = await import('../../src/core/models.ts');
+    const { SMALL_MODEL, MODEL_WORD } = await import('./small-world/small-world.ts');
+    // Two files of one sheet in one colour, warm: one whose surface faces straight out, one whose normal map leans it to its right, towards the far light.
+    const colour = [0.9, 0.5, 0.1];
+    const folder = 'models-of-the-tests';
+    mkdirSync(join(dirs.light, folder), { recursive: true });
+    writeFileSync(join(dirs.light, folder, `straight${MODEL_ENDING}`), sheetGlb({ colour, normal: [0, 0, 1] }));
+    writeFileSync(join(dirs.light, folder, `leaning${MODEL_ENDING}`), sheetGlb({ colour, normal: [0.6, 0, 0.8] }));
+    const file = (name) => `${PUBLIC_DIR}/${folder}/${name}${MODEL_ENDING}`;
+    // The groups by the names of the config: the kit's first two are the sun and the sky.
+    const [far, dome] = CONFIG.look.lightGroups;
+    const drawn = async (query) => {
+      const { page, said } = await worldPage(query);
+      const got = await page.evaluate(async (view) => {
+        const record = await window.showcase.still(view);
+        const pixels = window.showcase.pixels();
+        return { record, pixels, scene: window.showcase.info().scene };
+      }, Object.keys(CONFIG.views)[0]);
+      return { ...got, rgb: Buffer.from(got.pixels.base64, 'base64'), said };
+    };
+    const bare = await drawn({});
+    const lit = await drawn({ [MODEL_WORD.key]: file('straight'), [MODEL_WORD.far]: far, [MODEL_WORD.dome]: dome });
+    // The list names one model, and it is drawn, under the two groups.
+    expect(bare.scene.models).toBe(0);
+    expect(lit.scene.models).toBe(1);
+    expect(lit.scene.modelsDrawn).toEqual({ named: 1, drawn: 1, loading: 0, failed: [], lightGroups: [far, dome] });
+    expect(lit.record.drawCalls).toBe(bare.record.drawCalls + 1);
+    expect(lit.record.triangles).toBe(bare.record.triangles + 2);
+    expect(lit.said.filter((line) => !line.includes('silent-world'))).toEqual([]);
+    // Where the picture changed is where the sheet stands: a good share of the picture, and not the whole of it.
+    const changed = [];
+    for (let i = 0; i < lit.rgb.length; i += 3) if (lit.rgb[i] !== bare.rgb[i] || lit.rgb[i + 1] !== bare.rgb[i + 1] || lit.rgb[i + 2] !== bare.rgb[i + 2]) changed.push(i);
+    const all = lit.rgb.length / 3;
+    expect(changed.length).toBeGreaterThan(all / 200);
+    expect(changed.length).toBeLessThan(all / 2);
+    const mean = (rgb) => [0, 1, 2].map((c) => changed.reduce((sum, i) => sum + rgb[i + c], 0) / changed.length);
+    // The colour of its map: warm, where the stand-ins behind it are grey.
+    const [r, g, b] = mean(lit.rgb);
+    const [r0, g0, b0] = mean(bare.rgb);
+    expect(Math.abs(r0 - b0)).toBeLessThan(3);
+    expect(r).toBeGreaterThan(g + 20);
+    expect(g).toBeGreaterThan(b + 20);
+    // The light is the groups': with none it is dark, the far light alone lights it, and the soft light adds to that.
+    const dark = await drawn({ [MODEL_WORD.key]: file('straight') });
+    const farOnly = await drawn({ [MODEL_WORD.key]: file('straight'), [MODEL_WORD.far]: far });
+    expect(dark.scene.modelsDrawn.lightGroups).toEqual([]);
+    expect(farOnly.scene.modelsDrawn.lightGroups).toEqual([far]);
+    expect(Math.max(...mean(dark.rgb))).toBeLessThan(4);
+    expect(mean(farOnly.rgb)[0]).toBeGreaterThan(40);
+    expect(mean(lit.rgb)[0]).toBeGreaterThan(mean(farOnly.rgb)[0] + 5);
+    // The normal map: the sheet whose surface leans towards the far light is brighter under it than the one that faces straight out.
+    const leaning = await drawn({ [MODEL_WORD.key]: file('leaning'), [MODEL_WORD.far]: far });
+    expect(mean(leaning.rgb)[0]).toBeGreaterThan(mean(farOnly.rgb)[0] + 10);
+    // The same picture on a fresh load, byte for byte: a still waits for the model's file.
+    const again = await drawn({ [MODEL_WORD.key]: file('straight'), [MODEL_WORD.far]: far, [MODEL_WORD.dome]: dome });
+    expect(again.rgb.equals(lit.rgb)).toBe(true);
+    // A look of the model's part counts its own pixels: about as many as the picture changed by (one sample against the tier's).
+    const looked = await drawn({ [MODEL_WORD.key]: file('straight'), [MODEL_WORD.far]: far, part: SMALL_MODEL.part });
+    expect(looked.record.part).toMatchObject({ id: SMALL_MODEL.part, inList: false });
+    expect(Math.abs(looked.record.part.ownPixels - changed.length)).toBeLessThan(changed.length / 10);
+    // A file that is not there, and a path that is no model's: said, with the reason, and the world is drawn without it.
+    const missing = await drawn({ [MODEL_WORD.key]: file('none'), [MODEL_WORD.far]: far });
+    expect(missing.scene.modelsDrawn).toMatchObject({ named: 1, drawn: 0, loading: 0, failed: [{ file: file('none'), why: expect.stringMatching(/404/) }] });
+    expect(missing.rgb.equals(bare.rgb)).toBe(true);
+    const outside = await drawn({ [MODEL_WORD.key]: `${folder}/straight${MODEL_ENDING}`, [MODEL_WORD.far]: far });
+    expect(outside.scene.modelsDrawn.failed).toEqual([{ file: `${folder}/straight${MODEL_ENDING}`, why: expect.stringMatching(new RegExp(`under ${PUBLIC_DIR}/`)) }]);
+    expect(outside.rgb.equals(bare.rgb)).toBe(true);
   });
 
   test('the small world of these tests is in their own build only: the site as it ships does not hold it', () => {
@@ -637,7 +1092,8 @@ describe('the world on the page', () => {
     const took = await state();
     expect(took.walker.grip).toEqual({ main: true, other: false });
     expect(took.slots.small.taken).toBe(true);
-    expect((await page.evaluate(() => window.showcase.events())).events.map((e) => e.event.kind)).toEqual(['cue']);
+    // Its cue is the only event so far: set off by the system that draws the box, where the box lies, in this tick.
+    expect((await page.evaluate(() => window.showcase.events())).events.map((e) => [e.tick, e.event.kind, e.event.from, e.event.p])).toEqual([[took.tick, 'cue', 'small', BOX]]);
     await page.mouse.down();
     await page.mouse.up();
     await page.mouse.down({ button: 'right' });
@@ -694,7 +1150,12 @@ describe('the page in the headset emulator', () => {
     expect(await device()).toMatchObject({ name: 'headset', used: false, inSession: false, drawnInto: false });
     // The page says how far the headset is built, and no longer that no device moves a walker.
     const said0 = (await page.evaluate(() => window.showcase.info())).notBuilt;
-    expect(said0.headset).toMatch(/Nothing is drawn into the session/);
+    expect(said0.headset).toMatch(/imports nothing of @iwsdk\/core/);
+    expect(said0.headset).toMatch(/through WebXR itself/);
+    expect(said0.headset).toMatch(/Walking and turning take a controller's sticks; bare hands reach and grab/);
+    expect(said0.headset).toMatch(/installed and is not in the page/);
+    expect(said0.headset).toMatch(/iwer\) is a dev dependency of its own/);
+    expect(said0.headset).toMatch(/no full-screen pass/);
     expect(said0.controls).toBeUndefined();
     // Before a session the walker stands.
     await step(3);
@@ -708,7 +1169,7 @@ describe('the page in the headset emulator', () => {
       e.controllers.right.position.set(0.25, 1.1, -0.4);
       e.controllers.left.position.set(-0.25, 1.0, -0.3);
     });
-    expect(await page.evaluate(() => window.showcase.enterHeadset())).toMatchObject({ inSession: true, drawnInto: false });
+    expect(await page.evaluate(() => window.showcase.enterHeadset())).toMatchObject({ inSession: true });
     await seen();
     expect(await device()).toMatchObject({ used: true, inSession: true });
     await step(1);
@@ -779,6 +1240,61 @@ describe('the page in the headset emulator', () => {
     expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
   });
 
+  test('an emulator run with smooth turning switched on by the page\'s address: the main hand\'s stick turns the walker a tick\'s share of walk.turn.smoothDegreesPerSecond each tick; with no word it snaps; a word that is no way to turn is repaired, with a note', async () => {
+    const T = CONFIG.walk.turn;
+    const HZ = CONFIG.clock.tickHz;
+    const TICKS = 20;
+    const turnBetween = (a, b) => ((((b.walker.rig.yawDeg - a.walker.rig.yawDeg) % 360) + 540) % 360) - 180;
+    // One run: the page is opened with the word or without it, a session is entered in the emulator, the main hand's
+    // stick is pushed right and held, and TICKS ticks are made.
+    const run = async (word) => {
+      const { page, said } = await openAt({ mode: 'capture', tier: 'rough', scene: 'world', device: 'headset', ...(word === null ? {} : { [TURN_WORD]: word }) }, EMULATOR, SIZE, 'light');
+      const state = () => page.evaluate(() => window.showcase.state());
+      const device = async () => (await page.evaluate(() => window.showcase.info())).world.device;
+      const seen = async () => {
+        const from = (await device()).frames;
+        await waitOnPage(page, (n) => window.showcase.info().world.device.frames >= n + 2, from);
+      };
+      await page.evaluate(() => {
+        window.emulator.primaryInputMode = 'controller';
+        window.emulator.position.set(0, 1.6, 0);
+      });
+      expect(await page.evaluate(() => window.showcase.enterHeadset())).toMatchObject({ inSession: true });
+      await seen();
+      await page.evaluate(() => window.showcase.step(1));
+      const before = await state();
+      await page.evaluate(() => window.emulator.controllers.right.updateAxes('thumbstick', 1, 0));
+      await seen();
+      await page.evaluate((t) => window.showcase.step(t), TICKS);
+      const turned = turnBetween(before, await state());
+      const told = await device();
+      await page.evaluate(() => window.showcase.leaveHeadset());
+      return { turned, told, said: said.filter((line) => !line.includes('silent-world')) };
+    };
+    const smoothShare = (T.smoothDegreesPerSecond * TICKS) / HZ;
+    // The two ways must turn the walker by different angles over these ticks, or the test would tell nothing.
+    expect(Math.abs(smoothShare - T.snapDegrees)).toBeGreaterThan(1);
+    const [snap, smooth] = TURNS;
+    expect(T.headset).toBe(snap);
+    // No word: the config's way, one snap however long the stick is held.
+    const plain = await run(null);
+    expect(plain.told).toMatchObject({ turn: snap });
+    expect(plain.turned).toBeCloseTo(0 - T.snapDegrees, 9);
+    expect(plain.said).toEqual([]);
+    // Switched on: the stick held right for TICKS ticks turns the walker by their share of a second's turn.
+    const on = await run(smooth);
+    expect(on.told).toMatchObject({ turn: smooth });
+    expect(on.told.turnWord).toContain(TURN_WORD);
+    expect(on.turned).toBeCloseTo(0 - smoothShare, 9);
+    expect(on.said).toEqual([]);
+    // A word that is no way to turn is repaired to the nearest, and the page says so.
+    const mended = await run(smooth.slice(0, 3));
+    expect(mended.told).toMatchObject({ turn: smooth });
+    expect(mended.turned).toBeCloseTo(0 - smoothShare, 9);
+    expect(mended.said.length).toBe(1);
+    expect(mended.said[0]).toMatch(/is not a way to turn/);
+  });
+
   test('an emulator run on the site as it ships: the same page a visitor gets enters a session, and the head and a squeeze reach state()', async () => {
     const { page, said } = await openAt({ mode: 'capture', tier: 'rough', scene: 'world', device: 'headset' }, EMULATOR, SIZE, 'shipped');
     const state = () => page.evaluate(() => window.showcase.state());
@@ -792,7 +1308,7 @@ describe('the page in the headset emulator', () => {
       window.emulator.primaryInputMode = 'controller';
       window.emulator.position.set(0, 1.6, 0);
     });
-    expect(await page.evaluate(() => window.showcase.enterHeadset())).toMatchObject({ inSession: true, drawnInto: false });
+    expect(await page.evaluate(() => window.showcase.enterHeadset())).toMatchObject({ inSession: true });
     await seen();
     await step(1);
     const entered = await state();
@@ -815,13 +1331,255 @@ describe('the page in the headset emulator', () => {
     expect(moved.walker.grip.main).toBe(true);
     expect(moved.walker.grip.other).toBe(false);
     const info = await page.evaluate(() => window.showcase.info());
-    expect(info.world.device).toMatchObject({ name: 'headset', used: true, inSession: true, drawnInto: false });
+    // The world as it ships is drawn into the session: the scene alone, with no pass after it.
+    expect(info.world.device).toMatchObject({ name: 'headset', used: true, inSession: true, drawnInto: true, passes: ['scene'] });
     // On the site as it ships a preset is built only where a folder hands in its floor; one that is not says why.
     expect(info.presets.length).toBeGreaterThan(0);
     for (const p of info.presets) expect(p.built ? p.why === undefined : typeof p.why === 'string' && p.why.length > 0).toBe(true);
     expect(moved.presetBuilt).toBe(info.presets.find((p) => p.name === moved.preset).built);
     await page.evaluate(() => window.showcase.leaveHeadset());
     expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
+  });
+
+  test('an emulator run: the world is drawn into the session, both eyes; each eye holds drawn pixels, the two differ, the picture follows the rig of the state, and only the scene\'s pass ran', async () => {
+    const { page, said } = await openAt({ mode: 'capture', tier: 'rough', scene: 'world', device: 'headset' }, EMULATOR, SIZE, 'light');
+    const step = (ticks) => page.evaluate((t) => window.showcase.step(t), ticks);
+    const eyes = () => page.evaluate(() => window.showcase.headsetEyes());
+    await page.evaluate(() => {
+      window.emulator.stereoEnabled = true;
+      window.emulator.primaryInputMode = 'controller';
+      window.emulator.position.set(0, 1.6, 0);
+    });
+    const flat = () => page.evaluate((view) => window.showcase.still(view).then((r) => ({ width: r.width, height: r.height, drawCalls: r.drawCalls > 0 })), Object.keys(CONFIG.views)[0]);
+    const flatBefore = await flat();
+    expect(flatBefore.drawCalls).toBe(true);
+    await page.evaluate(() => window.showcase.enterHeadset());
+    const first = await eyes();
+    expect(first.eyes.length).toBe(2);
+    for (const eye of first.eyes) {
+      expect(eye.pixels).toBeGreaterThan(0);
+      // The small world stands all round the walker: more than half of an eye is drawn.
+      expect(eye.drawn).toBeGreaterThan(eye.pixels / 2);
+    }
+    // Two eyes a little apart see two pictures; and each has its own part of the layer.
+    expect(first.eyes[0].mark).not.toBe(first.eyes[1].mark);
+    expect(first.eyes[0].part).not.toEqual(first.eyes[1].part);
+    expect(first.passes).toEqual(['scene']);
+    // With the head held still, the same tick is the same picture; the other hand's stick walks the walker, and
+    // the picture goes with the rig of the state.
+    const again = await eyes();
+    expect(again.eyes.map((e) => e.mark)).toEqual(first.eyes.map((e) => e.mark));
+    await page.evaluate(() => window.emulator.controllers.left.updateAxes('thumbstick', 0, -1));
+    await waitOnPage(page, (n) => window.showcase.info().world.device.frames >= n + 2, (await page.evaluate(() => window.showcase.info())).world.device.frames);
+    await step(HZ);
+    const walked = await eyes();
+    expect(walked.tick).toBe(first.tick + HZ);
+    expect((await page.evaluate(() => window.showcase.state())).walker.rig.p[2]).toBeLessThan(-0.5);
+    expect(walked.eyes[0].mark).not.toBe(first.eyes[0].mark);
+    expect(walked.eyes[1].mark).not.toBe(first.eyes[1].mark);
+    // Each eye stands where the device has it on the rig of the state: the two a little apart, and their middle
+    // at the head of the state, before the walk and after it.
+    const middle = (two) => [0, 1, 2].map((i) => (two.eyes[0].at[i] + two.eyes[1].at[i]) / 2);
+    const head = (await page.evaluate(() => window.showcase.state())).walker.head.p;
+    expect(head[2]).toBeLessThan(-0.5);
+    middle(walked).forEach((v, i) => expect(v).toBeCloseTo(head[i], 4));
+    middle(first).forEach((v, i) => expect(v).toBeCloseTo([0, 1.6, 0][i], 4));
+    expect(Math.abs(walked.eyes[0].at[0] - walked.eyes[1].at[0])).toBeGreaterThan(0.01);
+    const told = (await page.evaluate(() => window.showcase.info())).world.device;
+    expect(told).toMatchObject({ name: 'headset', inSession: true, drawnInto: true, passes: ['scene'] });
+    expect(told.framesDrawn).toBeGreaterThan(1);
+    // The flat view still draws beside the session, at its own size, from the same state.
+    expect(await flat()).toEqual(flatBefore);
+    await page.evaluate(() => window.showcase.leaveHeadset());
+    expect((await page.evaluate(() => window.showcase.info())).world.device.inSession).toBe(false);
+    // And after the session the flat view draws as before it.
+    expect(await flat()).toEqual(flatBefore);
+    expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
+  });
+
+  test('an emulator run: the words that float are drawn into the session too, each eye: a line against the dark adds drawn pixels, and the pictures are not the ones without it', async () => {
+    const size = CONFIG.formats.preview;
+    const eyesOf = async (query) => {
+      const { page, said } = await openAt({ mode: 'capture', tier: 'rough', scene: 'world', device: 'headset', ...query }, EMULATOR, size, 'light');
+      await page.evaluate((eyeHeightM) => {
+        window.emulator.stereoEnabled = true;
+        window.emulator.primaryInputMode = 'controller';
+        window.emulator.position.set(0, eyeHeightM, 0);
+      }, CONFIG.walk.eyeHeightM);
+      await page.evaluate(() => window.showcase.enterHeadset());
+      const got = await page.evaluate(() => window.showcase.headsetEyes());
+      const scene = (await page.evaluate(() => window.showcase.info())).scene;
+      expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
+      return { ...got, words: scene.words, drawnWords: scene.wordsDrawn.length };
+    };
+    const plain = await eyesOf({});
+    const read = await eyesOf({ reading: 1 });
+    // The two lines of the reading test, over what the small world says by itself.
+    expect(read.words - plain.words).toBe(2);
+    expect(read.drawnWords - plain.drawnWords).toBe(2);
+    expect(read.passes).toEqual(['scene']);
+    expect(read.eyes.length).toBe(2);
+    read.eyes.forEach((eye, i) => {
+      expect(eye.part).toEqual(plain.eyes[i].part);
+      // The upper line floats against the dark above the walls, where nothing else is drawn.
+      expect(eye.drawn).toBeGreaterThan(plain.eyes[i].drawn);
+      expect(eye.mark).not.toBe(plain.eyes[i].mark);
+    });
+  });
+
+  test('an emulator run: the greys of the stand-ins in a session are the flat view\'s, within one step of 255: the drawer applies the flat view\'s curve and the display\'s transfer itself where no last pass runs', async () => {
+    const size = CONFIG.formats.preview;
+    // The two presets the greys were measured at on the site as it ships: the start, and the hall of roots.
+    const hall = Object.keys(CONFIG.units).find((unit) => unit === 'roots');
+    for (const preset of [START_PRESET, hall]) {
+      const { page, said } = await openAt({ mode: 'capture', tier: 'rough', scene: 'world', device: 'headset', preset }, EMULATOR, size);
+      await page.evaluate((eyeHeightM) => {
+        window.emulator.stereoEnabled = true;
+        window.emulator.primaryInputMode = 'controller';
+        window.emulator.position.set(0, eyeHeightM, 0);
+      }, CONFIG.walk.eyeHeightM);
+      // The flat view of the same state, through its last pass.
+      const flat = await page.evaluate(async (take) => {
+        await window.showcase.loadTake(take);
+        await window.showcase.frame(0);
+        return window.showcase.pixels();
+      }, { preset, seed: CONFIG.seed, inputs: [] });
+      const rgb = Buffer.from(flat.base64, 'base64');
+      expect(rgb.length).toBe(flat.width * flat.height * 3);
+      const counted = new Map();
+      for (let i = 0; i < rgb.length; i += 3) {
+        const colour = (rgb[i] << 16) | (rgb[i + 1] << 8) | rgb[i + 2];
+        counted.set(colour, (counted.get(colour) ?? 0) + 1);
+      }
+      // A colour of the flat view counts where it fills more than a speck of the picture.
+      const flatColours = [...counted.entries()].filter(([, n]) => n >= 16).map(([c]) => [c >> 16, (c >> 8) & 255, c & 255]);
+      await page.evaluate(() => window.showcase.enterHeadset());
+      const got = await page.evaluate(() => window.showcase.headsetEyes());
+      expect(got.passes).toEqual(['scene']);
+      expect(got.eyes.length).toBe(2);
+      for (const eye of got.eyes) {
+        // The four colours that fill most of the eye, the dark where nothing stands left out.
+        const main = eye.colours.filter(([r, g, b]) => r + g + b > 0).slice(0, 4);
+        expect(main.length, preset).toBe(4);
+        for (const [r, g, b, n] of main) {
+          const nearest = Math.min(...flatColours.map((f) => Math.max(Math.abs(f[0] - r), Math.abs(f[1] - g), Math.abs(f[2] - b))));
+          expect(nearest, `${preset}: ${r},${g},${b} fills ${n} pixels of an eye and is no colour of the flat view`).toBeLessThanOrEqual(1);
+        }
+      }
+      expect((await page.evaluate(() => window.showcase.info())).world.device.colour).toMatch(/filmic curve and the display's transfer/);
+      expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
+    }
+  });
+
+  test('an emulator run: a session the device ends by itself is over for the page too; the flat view draws as before, the ticks go on, and the page enters again', async () => {
+    // The session the page was given is kept by the test, so that it can be ended from outside the page's own code, as a device does.
+    const kept = `${EMULATOR}
+;(() => { const xr = navigator.xr; const ask = xr.requestSession.bind(xr); xr.requestSession = async (...a) => { const s = await ask(...a); window.sessionGiven = s; return s; }; })();`;
+    const { page, said } = await openAt({ mode: 'capture', tier: 'rough', scene: 'world', device: 'headset' }, kept, SIZE, 'light');
+    const device = async () => (await page.evaluate(() => window.showcase.info())).world.device;
+    const flat = () => page.evaluate((view) => window.showcase.still(view).then((r) => ({ width: r.width, height: r.height, drawCalls: r.drawCalls > 0 })), Object.keys(CONFIG.views)[0]);
+    await page.evaluate(() => {
+      window.emulator.stereoEnabled = true;
+      window.emulator.primaryInputMode = 'controller';
+    });
+    const flatBefore = await flat();
+    await page.evaluate(() => window.showcase.enterHeadset());
+    const first = await page.evaluate(() => window.showcase.headsetEyes());
+    expect(first.eyes.length).toBe(2);
+    expect(await device()).toMatchObject({ inSession: true, drawnInto: true });
+    await page.evaluate(() => window.sessionGiven.end());
+    await waitOnPage(page, () => window.showcase.info().world.device.inSession === false);
+    const drawnTill = (await device()).framesDrawn;
+    expect(await flat()).toEqual(flatBefore);
+    const tick = (await page.evaluate(() => window.showcase.state())).tick;
+    await page.evaluate(() => window.showcase.step(3));
+    expect((await page.evaluate(() => window.showcase.state())).tick).toBe(tick + 3);
+    // No frame of the ended session was drawn after its end.
+    expect((await device()).framesDrawn).toBe(drawnTill);
+    // And the page enters again: a new session is asked, and both eyes are drawn.
+    await page.evaluate(() => window.showcase.enterHeadset());
+    const again = await page.evaluate(() => window.showcase.headsetEyes());
+    expect(again.eyes.length).toBe(2);
+    for (const eye of again.eyes) expect(eye.drawn).toBeGreaterThan(eye.pixels / 2);
+    expect(await device()).toMatchObject({ inSession: true });
+    expect((await device()).framesDrawn).toBeGreaterThan(drawnTill);
+    await page.evaluate(() => window.showcase.leaveHeadset());
+    expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
+  });
+
+  test('an emulator run: the same inputs give the same state with a session and without one', async () => {
+    const address = { mode: 'capture', tier: 'rough', scene: 'world', device: 'headset' };
+    const TICKS = HZ;
+    // With a session: the emulator's head and hands stand, one tick is made, then the other hand's stick walks.
+    const { page } = await openAt(address, EMULATOR, SIZE, 'light');
+    const state = (on) => on.evaluate(() => window.showcase.state());
+    const seen = async () => {
+      const from = (await page.evaluate(() => window.showcase.info())).world.device.frames;
+      await waitOnPage(page, (n) => window.showcase.info().world.device.frames >= n + 2, from);
+    };
+    await page.evaluate(() => {
+      const e = window.emulator;
+      e.primaryInputMode = 'controller';
+      e.position.set(0.1, 1.5, 0.05);
+      e.controllers.right.position.set(0.25, 1.1, -0.4);
+      e.controllers.left.position.set(-0.25, 1.0, -0.3);
+    });
+    await page.evaluate(() => window.showcase.enterHeadset());
+    await seen();
+    await page.evaluate(() => window.showcase.step(1));
+    const stood = await state(page);
+    // The rig stands at the world's origin and looks straight in, so the poses of the state are the device's own.
+    expect(stood.walker.rig).toEqual({ p: [0, 0, 0], yawDeg: 0 });
+    await page.evaluate(() => window.emulator.controllers.left.updateAxes('thumbstick', 0, -1));
+    await seen();
+    await page.evaluate((t) => window.showcase.step(t), TICKS);
+    const within = await state(page);
+    expect(within.walker.rig.p[2]).toBeLessThan(-0.5);
+
+    // Without a session: the same poses and the same push, as a list of inputs (inputs() plays up to its last input's tick).
+    const other = await openAt(address, EMULATOR, SIZE, 'light');
+    const poses = { head: stood.walker.head, hands: stood.walker.hands };
+    await other.page.evaluate(({ list, ticks }) => {
+      window.showcase.inputs(list);
+      window.showcase.step(ticks);
+    }, { list: [{ tick: 0, ...poses }, { tick: 1, ...poses, move: { forward: 1, right: 0 } }], ticks: TICKS });
+    const without = await state(other.page);
+    expect((await other.page.evaluate(() => window.showcase.info())).world.device.inSession).toBe(false);
+    expect(without.tick).toBe(within.tick);
+    expect(JSON.stringify(without.walker)).toBe(JSON.stringify(within.walker));
+    expect(JSON.stringify(without.slots)).toBe(JSON.stringify(within.slots));
+    await page.evaluate(() => window.showcase.leaveHeadset());
+  });
+
+  test('an emulator run: the start panel shows one button where the browser can give a session, a session is asked only from its press, and the control beside it switches smooth turning on', async () => {
+    // The page's own asking is counted: the browser's requestSession is wrapped before the page's code runs.
+    const COUNTED = `${EMULATOR};(() => { const xr = navigator.xr; const real = xr.requestSession.bind(xr); window.sessionsAsked = 0; xr.requestSession = (...a) => { window.sessionsAsked += 1; return real(...a); }; })();`;
+    const { page } = await openAt({ mode: 'live', tier: 'rough', scene: 'world' }, COUNTED, SIZE, 'light');
+    const headset = async () => (await page.evaluate(() => window.showcase.info())).world.headset;
+    await waitOnPage(page, () => !document.getElementById('startPanel').hidden);
+    expect(await page.evaluate(() => document.querySelectorAll('#startPanel button').length)).toBe(1);
+    // The panel is there and no session was asked for; nor is one after frames of the flat view.
+    expect(await page.evaluate(() => window.sessionsAsked)).toBe(0);
+    await waitOnPage(page, () => window.showcase.info().shown.frames >= 3);
+    expect(await page.evaluate(() => window.sessionsAsked)).toBe(0);
+    expect(await headset()).toMatchObject({ inSession: false, drawnInto: false, turn: CONFIG.walk.turn.headset });
+    // The control beside the button: smooth turning on, and off again.
+    await page.check('#smooth');
+    expect((await headset()).turn).toBe(TURNS[1]);
+    await page.uncheck('#smooth');
+    expect((await headset()).turn).toBe(TURNS[0]);
+    expect(await page.evaluate(() => window.sessionsAsked)).toBe(0);
+    // The press.
+    await page.click('#enter');
+    await waitOnPage(page, () => window.showcase.info().world.headset.framesDrawn >= 2);
+    expect(await page.evaluate(() => window.sessionsAsked)).toBe(1);
+    expect(await headset()).toMatchObject({ inSession: true, drawnInto: true, passes: ['scene'] });
+    await page.evaluate(() => window.showcase.leaveHeadset());
+
+    // A browser with no WebXR: the panel stays away.
+    const bare = await openAt({ mode: 'live', tier: 'rough', scene: 'world' }, 'delete Navigator.prototype.xr;', SIZE, 'light');
+    await waitOnPage(bare.page, () => window.showcase.info().shown.frames >= 3);
+    expect(await bare.page.evaluate(() => document.getElementById('startPanel').hidden)).toBe(true);
   });
 
   test('in a browser with no WebXR the page has no session to enter, and says s', async () => {

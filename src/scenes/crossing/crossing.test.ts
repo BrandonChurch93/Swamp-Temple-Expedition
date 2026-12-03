@@ -4,14 +4,13 @@
 import { describe, expect, it } from 'vitest';
 import { standInsOf } from '../../core/draw.ts';
 import { allSetBacks } from '../../walk/table.ts';
-import { buildOf, partOf, pointAt, thingOf, within } from '../area.ts';
+import { partOf, pointAt, thingOf } from '../area.ts';
 import { reachAt } from '../reach.ts';
 import { makeState, stillInputs } from '../../walk/state.ts';
-import { actsIn, drawn, farFrom, lastStateOf, layoutFaults, partsFaults, pathFaults, pathOf, SEED, sources, stateIn, tableIn, tick, walkTo, wayStates, world } from '../../../tests/scenes/checks.ts';
+import { actsIn, drawn, farFrom, foundIn, lastStateOf, layoutFaults, partsFaults, pathFaults, pathOf, SEED, sources, stateIn, tableIn, tick, walkTo, wayStates, world } from '../../../tests/scenes/checks.ts';
 import type { TickEvent } from '../../walk/contract.ts';
-import { UNIT, statesOfTheFall, type CrossingBuild, type CrossingSlot } from './system.ts';
+import { UNIT, statesOfTheFall } from './system.ts';
 
-const build = buildOf<CrossingBuild>(sources, UNIT);
 const disc = thingOf(sources, UNIT, 'disc');
 const part = partOf(UNIT, disc.name);
 const setBack = allSetBacks(world.table).find((row) => row.obstacle.some((s) => s.startsWith(`${UNIT}.`)))!;
@@ -36,21 +35,20 @@ describe('the crossing', () => {
     expect(pathFaults(stateIn(UNIT, lastStateOf(UNIT)), pathOf(UNIT))).toEqual([]);
   });
 
-  it('has the disc in the shallows while the table has it found, and gone once it is lifted, at every state the route stands in', () => {
+  it('keeps no state of the disc found in the shallows, hands over no shape for it, and draws it in no state the route stands in', () => {
+    // The table finds one thing here, and the layout names it.
+    const found = foundIn(UNIT);
+    expect(found.length).toBe(1);
     const seen = new Set<boolean>();
     for (const stateId of wayStates()) {
       const state = stateIn(UNIT, stateId);
-      const found = tableIn(stateId).tools[build.disc.tool] === 'found';
-      seen.add(found);
-      expect((state.slots[UNIT] as CrossingSlot).disc, stateId).toBe(found);
-      expect(standInsOf(drawn(UNIT, state)).filter((t) => t.part === part).length, stateId).toBe(found ? 1 : 0);
-      const reach = reachAt(world, state).filter((r) => r.unit === UNIT);
-      expect(reach.length, stateId).toBe(found ? 1 : 0);
-      // The lifting is the hands' act to report; a hand at the disc is within its reach shape.
-      if (found) {
-        expect(reach[0]).toMatchObject({ by: 'hands', verb: build.disc.verb, thing: build.disc.tool, part });
-        expect(within(reach[0].shape, disc.centre)).toBe(true);
-      }
+      seen.add(tableIn(stateId).tools[found[0].tool.id] === 'found');
+      // The scene keeps nothing of it (the lead's ruling of 7:25 AM MT): its slot is the same in every state.
+      expect(state.slots[UNIT], stateId).toBeNull();
+      // The disc is the hands' to draw in every state (the lead's ruling 5): the scene draws it in none.
+      expect(standInsOf(drawn(UNIT, state)).filter((t) => t.part === part).length, stateId).toBe(0);
+      // The lifting is the hands' act, by the hands' own measure (the lead's ruling of 6:01 AM MT): the scene hands over no shape for it.
+      expect(reachAt(world, state).filter((r) => r.unit === UNIT), stateId).toEqual([]);
     }
     expect([...seen].sort()).toEqual([false, true]);
   });

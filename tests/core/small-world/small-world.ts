@@ -2,7 +2,7 @@
 // drawing contract, until the folders of the units deliver theirs. A room with a floor from an outline, two
 // walls, a pool of water, a pillar, a log that swings with the tick, a box to take, and one line of words.
 // Every size here is the test's own and stands in no world: nothing of it ships.
-import { NO_TURN, turnAboutY, type DrawList, type FolderDrawing, type PlanPoint, type Vec3 } from '../../../src/core/draw.ts';
+import { NO_TURN, turnAboutY, type DrawList, type FolderDrawing, type GroupLight, type PlanPoint, type Vec3, type WorldLook } from '../../../src/core/draw.ts';
 import type { ColliderPicture } from '../../../src/core/standins.ts';
 import type { World } from '../../../src/walk/contract.ts';
 
@@ -20,7 +20,19 @@ export const SMALL_FLOOR: PlanPoint[] = [[-4, -10], [4, -10], [4, 2], [-4, 2]];
 export const SMALL_POOL: PlanPoint[] = [[-4, -16], [4, -16], [4, -10], [-4, -10]];
 export const SMALL_PATH: Vec3[] = [[0, 0, 0], [0, 0, -6], [2, 0, -9], [2, -0.4, -14]];
 
-export function smallWorld(unit: string): FolderDrawing<SmallPart> {
+/** The lines of the reading test: one sentence at the distance a message is read from, at the letter size of the config. */
+export interface Reading {
+  letterHeightM: number;
+  readDistanceM: number;
+  eyeHeightM: number;
+}
+
+/** The sentence of the reading test: the test's own, with every letter of the alphabet in it. */
+export const READING_TEXT = 'The quick brown fox jumps over the lazy dog.';
+/** How far above and below the eyes the two lines of the reading test float, in metres: the upper against nothing, the lower against the floor. */
+export const READING_OFF_M = 0.45;
+
+export function smallWorld(unit: string, reading?: Reading): FolderDrawing<SmallPart> {
   return {
     slot: 'small',
     draw(part, tick) {
@@ -35,12 +47,65 @@ export function smallWorld(unit: string): FolderDrawing<SmallPart> {
         { is: 'standin', part: 'small.log', piece: 'spike', unit, standIn: true, shape: { kind: 'box', size: [0.75, 0.05, 0.05] }, pose: { p: [-1.5, 1.2, -6], q: swing } },
         { is: 'standin', part: 'small.box', unit, standIn: true, shape: { kind: 'box', size: [0.4, 0.4, 0.4] }, pose: { p: [0.8, 0.2, -3], q: turnAboutY(30) } },
       ];
-      return part.taken ? list : [...list, { is: 'words', id: 'small.take', unit, text: 'Take the box.', at: [0.8, 1.1, -3], letterHeightM: 0.06, why: 'the box was never picked up' }];
+      // Straight ahead of the start, at the reading distance from the eyes: one line against the dark above the walls, one against the floor.
+      const [up, ahead] = reading ? [READING_OFF_M, -Math.sqrt(reading.readDistanceM * reading.readDistanceM - READING_OFF_M * READING_OFF_M)] : [0, 0];
+      const read: DrawList = reading
+        ? [
+            { is: 'words', id: 'small.read.dark', unit, text: READING_TEXT, at: [0, reading.eyeHeightM + up, ahead], letterHeightM: reading.letterHeightM },
+            { is: 'words', id: 'small.read.bright', unit, text: READING_TEXT, at: [0, reading.eyeHeightM - up, ahead], letterHeightM: reading.letterHeightM },
+          ]
+        : [];
+      return part.taken ? [...list, ...read] : [...list, ...read, { is: 'words', id: 'small.take', unit, text: 'Take the box.', at: [0.8, 1.1, -3], letterHeightM: 0.06, why: 'the box was never picked up' }];
+    },
+  };
+}
+
+/** The one part of the small rig, and where its box stands: its near face 2.5 m ahead of the start, its top below the eyes. */
+export const SMALL_RIG: { slot: string; part: string; size: Vec3; at: Vec3 } = { slot: 'smallrig', part: 'small.rig', size: [1.2, 0.9, 1.0], at: [-0.9, 0.45, -3.0] };
+
+/** The word of the address that adds the small rig to the page, and its value that tells the seam it is a rig that moves by itself. */
+export const RIG_WORD = { key: 'rig', told: 'told', untold: 'untold' } as const;
+
+/**
+ * A rig that moves by itself, as the tests have one: a box on the floor that turns with the tick, handed in by a
+ * drawing of its own, as a creature's folder hands in its rig. It has no part in the state: the tick alone moves it.
+ */
+export function smallRig(unit: string): FolderDrawing<undefined> {
+  return {
+    slot: SMALL_RIG.slot,
+    draw(_part, tick) {
+      return [{ is: 'standin', part: SMALL_RIG.part, piece: 'body', unit, standIn: true, shape: { kind: 'box', size: SMALL_RIG.size }, pose: { p: SMALL_RIG.at, q: turnAboutY(90 * tick) } }];
     },
   };
 }
 
 /** What stops the walker in the small world, as the `colliders` view is handed it. */
+/**
+ * A built model in the small world: the address names its file (`model=<path from the root of the repo>`), and
+ * it stands before the walker at the start, a little to the left, with its face to him.
+ */
+export const MODEL_WORD = { key: 'model', far: 'far', dome: 'dome' } as const;
+export const SMALL_MODEL: { slot: string; part: string; at: Vec3 } = { slot: 'smallmodel', part: 'small.model', at: [-0.7, 1.3, -3] };
+
+export function smallModel(unit: string, file: string): FolderDrawing<undefined> {
+  return {
+    slot: SMALL_MODEL.slot,
+    draw: () => [{ is: 'model', part: SMALL_MODEL.part, unit, standIn: false, file, pose: { p: SMALL_MODEL.at, q: NO_TURN } }],
+  };
+}
+
+/**
+ * The look of the small world: a light from far off, from the walker's right and a little above and behind
+ * him, and a soft light from all round, each under the name of the group the address gives it; a group the
+ * address does not name is off. The numbers are the test's own and no look of the world.
+ */
+export function smallLook(far: string | null, dome: string | null): WorldLook {
+  const lights: Record<string, GroupLight> = {};
+  if (far) lights[far] = { kind: 'far', to: [1, 0.5, 1], colour: [1, 1, 1], strength: 3 };
+  if (dome) lights[dome] = { kind: 'dome', above: [1, 1, 1], below: [0.2, 0.2, 0.2], strength: 1 };
+  return { lights: () => lights };
+}
+
 export const SMALL_COLLIDERS: ColliderPicture[] = [
   { shape: { kind: 'wall', outline: [[-4, 2], [-4, -10], [4, -10]], heightM: 3, thicknessM: 0.4, closed: false }, pose: { p: [0, 0, 0], q: NO_TURN } },
   { shape: { kind: 'cylinder', size: [0.8, 3, 0.8], axis: 'y' }, pose: { p: [2.5, 1.5, -7], q: NO_TURN } },

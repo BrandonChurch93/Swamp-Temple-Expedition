@@ -31,6 +31,7 @@ export interface PageConfig {
     standInGreyRight01: number;
     standInGreyBack01: number;
     standInGreyWater01: number;
+    standInRigGreyShare01: number;
     standInRoundSidesCount: number;
     cameraNearM: number;
     cameraFarM: number;
@@ -44,6 +45,19 @@ export interface PageConfig {
     desktopHandWheelStepM: number;
     windowResizeRestMs: number;
     probeFramesCount: number;
+    wordsLetterHeightM: number;
+    wordsColourRed01: number;
+    wordsColourGreen01: number;
+    wordsColourBlue01: number;
+    wordsShadowReachLetterHeights: number;
+    wordsShadowDropLetterHeights: number;
+    wordsShadowStrength01: number;
+    wordsShadowSpreadTimes: number;
+    wordsStrongerShadow01: number;
+    wordsStrongerShadowStrength01: number;
+    wordsStrongerShadowSpreadTimes: number;
+    wordsPictureLetterHeightPx: number;
+    wordsPictureMaxWidthPx: number;
     headsetStickDeadZone01: number;
     headsetSnapStick01: number;
     headsetGripClosed01: number;
@@ -105,6 +119,7 @@ export const PAGE_PATHS: Record<string, 'number' | 'string'> = {
   'engine.standInGreyRight01': 'number',
   'engine.standInGreyBack01': 'number',
   'engine.standInGreyWater01': 'number',
+  'engine.standInRigGreyShare01': 'number',
   'engine.standInRoundSidesCount': 'number',
   'engine.cameraNearM': 'number',
   'engine.cameraFarM': 'number',
@@ -118,6 +133,19 @@ export const PAGE_PATHS: Record<string, 'number' | 'string'> = {
   'engine.desktopHandWheelStepM': 'number',
   'engine.windowResizeRestMs': 'number',
   'engine.probeFramesCount': 'number',
+  'engine.wordsLetterHeightM': 'number',
+  'engine.wordsColourRed01': 'number',
+  'engine.wordsColourGreen01': 'number',
+  'engine.wordsColourBlue01': 'number',
+  'engine.wordsShadowReachLetterHeights': 'number',
+  'engine.wordsShadowDropLetterHeights': 'number',
+  'engine.wordsShadowStrength01': 'number',
+  'engine.wordsShadowSpreadTimes': 'number',
+  'engine.wordsStrongerShadow01': 'number',
+  'engine.wordsStrongerShadowStrength01': 'number',
+  'engine.wordsStrongerShadowSpreadTimes': 'number',
+  'engine.wordsPictureLetterHeightPx': 'number',
+  'engine.wordsPictureMaxWidthPx': 'number',
   'engine.headsetStickDeadZone01': 'number',
   'engine.headsetSnapStick01': 'number',
   'engine.headsetGripClosed01': 'number',

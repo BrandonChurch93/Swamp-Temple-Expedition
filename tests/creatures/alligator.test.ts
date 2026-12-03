@@ -14,7 +14,7 @@ import { distFlat } from '../../src/creatures/math.ts';
 import { systems } from '../../src/creatures/systems.ts';
 import { actOf, beatOf, creatureOf } from '../../src/creatures/table.ts';
 import { ALLIGATOR_PARTS, drawing } from '../../src/creatures/alligator/draw.ts';
-import { ALLIGATOR, ALLIGATOR_DOES, BEATS, alligatorNumbers, noseOf, piecesOf, shows, type AlligatorBeat, type AlligatorSlot } from '../../src/creatures/alligator/rig.ts';
+import { ALLIGATOR, ALLIGATOR_DOES, BEATS, alligatorNumbers, noseOf, onLine, piecesOf, shows, type AlligatorBeat, type AlligatorSlot } from '../../src/creatures/alligator/rig.ts';
 import { alligatorSystem } from '../../src/creatures/alligator/system.ts';
 import { limitsOf, sameFrameFaults } from './checks.ts';
 import { ROOT, sources } from './hall.ts';
@@ -158,7 +158,8 @@ describe('the alligator: every line of its `does` is played, each started by the
     expect(from.walker.table.at).toBe(n.states.wake);
     const run = play(world, from, MAX_TICKS);
     const first = startSlot(world, from);
-    expect(first).toEqual({ beat: BEATS.indexOf('wake'), animals: [{ line: 0, alongM: 0, deepM: 0 }] });
+    // The beat begins with the walk, where nothing can be set off yet: its cues are owed to the first step.
+    expect(first).toEqual({ beat: BEATS.indexOf('wake'), animals: [{ line: 0, alongM: 0, deepM: 0 }], owes: true });
     // It glides at the config's speed from the first tick, and is at the end of the stretch when the speed has covered it.
     expect(run.ticks[0].slot.animals[0].alongM).toBeCloseTo(n.glideTickM, 12);
     const arrives = Math.ceil(n.toM.wake / n.glideTickM - 1e-9);
@@ -176,6 +177,38 @@ describe('the alligator: every line of its `does` is played, each started by the
     expect(clockFaults(leap, first).join('\n')).toMatch(/moves .* m in a tick/);
     const aside = layoutLines().map((line) => line.map((p): Vec3 => [p[0] + n.size[2], p[1], p[2] + n.size[2]]));
     expect(lineFaults(run, aside).join('\n')).toMatch(/the nose of animal 0 is .* m off the lines of the layout/);
+  });
+
+  it('sets off the cues of a beat that begins as the state is made, at the first tick, once, at its nose: the wake at the start of the walk', () => {
+    const world = worldWith({});
+    const n = alligatorNumbers(world);
+    const beat = beatOfName(world, 'wake');
+    expect(beat.cues?.length ?? 0).toBeGreaterThan(0);
+    const from = stateAt(world, unitOfArea(world, beat.area));
+    const first = startSlot(world, from);
+    const run = play(world, from, FIRST_ACT);
+    /** The cues the alligator sets off in a run: the tick, the cue and where. */
+    const cued = (r: Played) => r.ticks.flatMap((t) => t.events.flatMap((e) => (e.kind === 'cue' && e.from === ALLIGATOR ? [{ tick: t.tick, cue: e.cue, p: e.p }] : [])));
+    // At the first tick, each cue of the beat once, at the nose as the animal lay when the state was made; none after it, and the mark is gone.
+    expect(cued(run)).toEqual((beat.cues ?? []).map((cue) => ({ tick: from.tick + 1, cue, p: noseOf(first.animals[0], n) })));
+    expect(run.ticks.every((t) => t.slot.owes === undefined)).toBe(true);
+    // Nobody else sets one of them off: no act is reported twice.
+    const others = run.ticks.flatMap((t) => t.events.flatMap((e) => (e.kind === 'cue' && e.from !== ALLIGATOR && (beat.cues ?? []).includes(e.cue) ? [e.from] : [])));
+    expect(others).toEqual([]);
+    // The same holds for a beat on a state at which a preset or a set-back makes the state: the pass at the end of the boardwalk.
+    const pass = beatOfName(world, 'pass');
+    const made = stateAt(world, unitOfArea(world, pass.area), n.states.pass);
+    const madeSlot = alligatorSystem.make({ world, seed, preset: made.preset, table: made.walker.table } as Parameters<typeof alligatorSystem.make>[0]);
+    expect(madeSlot.owes).toBe(true);
+    const there = play(world, { ...made, slots: { ...made.slots, [ALLIGATOR]: madeSlot } }, FIRST_ACT);
+    expect(cued(there)).toEqual((pass.cues ?? []).map((cue) => ({ tick: made.tick + 1, cue, p: noseOf(madeSlot.animals[0], n) })));
+    // A beat that hangs on an act owes none: its cues go with the act, and they are the walk's.
+    const eyes = alligatorSystem.make({ world, seed, preset: made.preset, table: { ...made.walker.table, at: n.states.eyes } } as Parameters<typeof alligatorSystem.make>[0]);
+    expect(eyes.beat).toBe(BEATS.indexOf('eyes'));
+    expect(eyes.owes).toBeUndefined();
+    // Broken: the same start with the mark taken off the slot sets off nothing.
+    const { owes: _owes, ...bare } = first;
+    expect(cued(play(world, { ...from, slots: { ...from.slots, [ALLIGATOR]: bare } }, FIRST_ACT))).toEqual([]);
   });
 
   it('glides past just below the broken end of the boardwalk as the table comes to the end of the boardwalk, and slides under', () => {
@@ -290,7 +323,17 @@ describe('the alligator: every line of its `does` is played, each started by the
     // The two lines are the layout's own two of the escape.
     const escape = layoutLines().slice(1);
     expect(escape.length).toBe(2);
-    last.slot.animals.forEach((a, i) => expect(distFlat(noseOf({ ...a, deepM: 0 }, n), escape[i].at(-1)!)).toBeCloseTo(0, 9));
+    last.slot.animals.forEach((a, i) => expect(distFlat(noseOf({ ...a, deepM: 0 }, n), escape[a.line - 1].at(-1)!)).toBeCloseTo(0, 9));
+    // The big one is the second line's (kit/addenda/008, rule 6): it starts where the way in left it lying, turned end
+    // for end, its nose where its tail lay; the other starts further from there. Broken: the two lines the other way round.
+    const tail = onLine(n.lines[0], n.lines[0].lengthM - n.size[2]).p;
+    const starts = begun.slot.animals.map((a) => distFlat(noseOf({ ...a, alongM: 0, deepM: 0 }, n), tail));
+    expect(begun.slot.animals[0].line).toBe(escape.length);
+    expect(starts[0]).toBeLessThan(starts[1]);
+    expect(starts[0]).toBeLessThan(n.size[0]);
+    const swapped = [...begun.slot.animals].reverse().map((a) => distFlat(noseOf({ ...a, alongM: 0, deepM: 0 }, n), tail));
+    expect(swapped[0]).toBeGreaterThan(n.size[0]);
+    if (process.env.CREATURES_PRINT) console.log(`the big one's nose at the start of its line of the escape lies ${(starts[0] * 1000).toFixed(1)} mm from where its tail lay at the end of the way in; the other's ${(starts[1] * 1000).toFixed(1)} mm`);
     expect(clockFaults({ world, ticks: run.ticks.slice(FIRST_ACT - 1) }, begun.slot)).toEqual([]);
     expect(lineFaults(run)).toEqual([]);
   });

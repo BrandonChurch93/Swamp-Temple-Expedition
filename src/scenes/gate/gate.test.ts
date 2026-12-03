@@ -1,6 +1,6 @@
 // The gate (src/scenes/gate/): what it draws against world/layout.json, its floors to the door and through it,
 // the vines over the door, the stone disc, the socket and the round door at every state of the table, the acts
-// the scene reports (cut, fit, turn) and none of another folder, and the same frame from the same tick. And the
+// the scene reports (cut, fit, turn, and the hands' letting go of a part-turned disc) and none of another folder, and the same frame from the same tick. And the
 // round door in the escape (the lead's ruling of Dec 3, 2026, 3:18 AM MT): it follows the walker to its last
 // gap, the gate reports the walker through it once, and it slams shut behind him for good.
 import { describe, expect, it } from 'vitest';
@@ -9,6 +9,7 @@ import { areaOf, buildOf, partOf, pointAt, shapeOf, solidOf, thingOf } from '../
 import { cutBuildOf, cutRow } from '../cut.ts';
 import { reachAt } from '../reach.ts';
 import { makeState, makeWorld, movingOf, stillInputs } from '../../walk/state.ts';
+import { allActs } from '../../walk/table.ts';
 import { systems } from '../systems.ts';
 import { actsIn, bladeHand, cutFaults, drawn, fallTicks, farFrom, handAt, lastStateOf, layoutFaults, partsFaults, pathFaults, pathOf, refusedIn, SEED, sources, stateIn, swing, tableBefore, tableIn, tick, walkTo, wayStates, world } from '../../../tests/scenes/checks.ts';
 import type { TickEvent, TickInputs, Vec3, World, WorldState } from '../../walk/contract.ts';
@@ -18,7 +19,7 @@ const slotOf = (state: WorldState) => state.slots[UNIT] as GateSlot;
 const door = thingOf(sources, UNIT, 'door');
 const part = partOf(UNIT, door.name);
 const travel = door.travel as number[];
-const { fit, turn } = discRows(world);
+const { fit, turn, letGo } = discRows(world);
 const socket = socketShape(sources).centre;
 const front = socket[2] + (door.size as number[])[2];
 const { through, follows, shut } = shutRows(world);
@@ -73,6 +74,31 @@ describe('the gate', () => {
     expect(cutFaults(UNIT, (slot) => (slot as GateSlot).vines)).toEqual([]);
   });
 
+  it('hands over nothing to do at the socket while the walker is on the way back for the disc', () => {
+    // The states of the way back: where the table leads from the socket other than by the fit, until it is at the socket again.
+    const acts = allActs(world.table);
+    const back: string[] = [];
+    const open = acts.filter((a) => a.from === fit.from && a.id !== fit.id && a.to !== fit.from).map((a) => a.to);
+    while (open.length > 0) {
+      const id = open.pop() as string;
+      if (id === fit.from || back.includes(id)) continue;
+      back.push(id);
+      open.push(...acts.filter((a) => a.from === id).map((a) => a.to));
+    }
+    expect(back.length).toBeGreaterThan(0);
+    expect(back).not.toContain(fit.to);
+    const before = tableIn(fit.from);
+    const without = { ...before, tools: { ...before.tools, [fit.thing as string]: 'found' as const } };
+    for (const stateId of back) {
+      const state = stateIn(UNIT, { ...without, at: stateId });
+      expect(slotOf(state).disc, stateId).toBe('none');
+      expect(doorOf(state).stands, stateId).toBe('shut');
+      expect(reachAt(world, state).filter((r) => r.unit === UNIT && r.part === part), stateId).toEqual([]);
+    }
+    // At the socket again, with or without it: the fit is what a hand does there.
+    expect(reachAt(world, stateIn(UNIT, without)).filter((r) => r.unit === UNIT && r.part === part).map((r) => `${r.verb} ${r.thing} ${r.by}`)).toEqual([`${fit.verb} ${fit.thing} scene`]);
+  });
+
   it('has the disc, the socket and the door as the table says, at every state the route stands in', () => {
     const way = wayStates();
     const seen = new Set<string>();
@@ -100,9 +126,12 @@ describe('the gate', () => {
       const disc = things.filter((t) => t.piece === 'disc');
       expect(disc.length, stateId).toBe(wanted === 'none' ? 0 : 1);
       if (disc.length) expect([disc[0].pose.p[0], disc[0].pose.p[1]], stateId).toEqual([centre[0], centre[1]]);
-      // What a hand can do at the socket: fit it, then turn it, then nothing; each the scene's to report.
+      // What a hand can do at the socket: fit it where the fit leads from, turn it where the turn leads from, and
+      // nothing in any other state (on the way back for the disc, behind the open door); each the scene's to report.
       const reach = reachAt(world, state).filter((r) => r.unit === UNIT && r.part === part);
-      expect(reach.map((r) => `${r.verb} ${r.thing} ${r.by}`), stateId).toEqual(wanted === 'none' ? [`${fit.verb} ${fit.thing} scene`] : wanted === 'fitted' ? [`${turn.verb} ${turn.thing} scene`] : []);
+      expect(reach.map((r) => `${r.verb} ${r.thing} ${r.by}`), stateId).toEqual(stateId === fit.from ? [`${fit.verb} ${fit.thing} scene`] : stateId === turn.from ? [`${turn.verb} ${turn.thing} scene`] : []);
+      if (stateId === fit.from) expect(wanted).toBe('none');
+      if (stateId === turn.from) expect(wanted).toBe('fitted');
     });
     expect([...seen].sort()).toEqual(['fitted', 'home', 'none']);
   });
@@ -149,12 +178,12 @@ describe('the gate', () => {
     const short = turnDisc(start, 60, events);
     expect(slotOf(short)).toMatchObject({ disc: 'fitted' });
     expect(Math.abs(slotOf(short).turnedDeg)).toBeCloseTo(60, 6);
-    expect(actsIn(events)).toEqual([]);
+    expect(actsIn(events).filter((id) => id !== letGo?.id)).toEqual([]);
     // On from where it stands, to home.
     let home = turnDisc(short, 60, events);
     expect(slotOf(home).disc).toBe('home');
     expect(home.walker.table.at).toBe(turn.to);
-    expect(actsIn(events)).toEqual([turn.id]);
+    expect(actsIn(events).filter((id) => id !== letGo?.id)).toEqual([turn.id]);
     // The door rolls: part of the way after part of its ticks, all the way after all, and the walker goes through.
     const total = rollTicks(world);
     const offsetOf = (state: WorldState) => movingOf(world, state).filter((m) => m.system === UNIT).flatMap((m) => m.moving.shapes).find((s) => s.id === part)!.shape.centre[0] - door.centre[0];
@@ -167,7 +196,59 @@ describe('the gate', () => {
     expect(slotOf(home).rolledTicks).toBe(total);
     const path = pathOf(UNIT);
     expect(farFrom(walkTo(home, path[path.length - 1], { events }), path[path.length - 1])).toBeLessThan(0.06);
-    expect(actsIn(events).filter((id) => id !== turn.id && !id.startsWith(turn.to))).toEqual([]);
+    expect(actsIn(events).filter((id) => id !== turn.id && id !== letGo?.id && !id.startsWith(turn.to))).toEqual([]);
+  });
+
+  it('says once, at the socket and with its cue, that hands which turned the disc some way let go of it before it locks, and at no other letting go', () => {
+    // The row is the table's: the act that changes no state, of the mechanism the turn sets off, in the state the turn starts from.
+    expect(letGo).toBeDefined();
+    const row = letGo as NonNullable<typeof letGo>;
+    expect(row.holds).toEqual([turn.from]);
+    expect(row.cues.length).toBeGreaterThan(0);
+    const start = stateIn(UNIT, tableBefore(turn.id));
+    const said = (events: TickEvent[]) => events.filter((e) => e.kind === 'cue' && e.from === row.id);
+    // One hand on it turns nothing and lets go of nothing that moved.
+    let events: TickEvent[] = [];
+    turnDisc(start, 180, events, ['main']);
+    expect(actsIn(events)).toEqual([]);
+    // Both hands that grip it and do not turn it let go of a disc that never moved.
+    events = [];
+    let still = tick(start, atSocket(start, 0, true), events);
+    for (let i = 0; i < 3; i++) still = tick(still, atSocket(still, 0, true), events);
+    still = tick(still, atSocket(still, 0, false), events);
+    expect(actsIn(events)).toEqual([]);
+    expect(said(events)).toEqual([]);
+    // Turned some way and let go: said once, in the tick the hands open, at the middle of the socket; the state stays, the disc rests where it was turned to.
+    events = [];
+    const short = turnDisc(start, 60, events);
+    expect(actsIn(events)).toEqual([row.id]);
+    expect(said(events).map((e) => (e.kind === 'cue' ? e.cue : ''))).toEqual(row.cues);
+    for (const e of said(events)) expect(e.kind === 'cue' ? e.p : undefined).toEqual([socket[0], socket[1], socket[2]]);
+    expect(short.walker.table.at).toBe(turn.from);
+    expect(slotOf(short)).toMatchObject({ disc: 'fitted', turning: false, handsDeg: null });
+    expect(Math.abs(slotOf(short).turnedDeg)).toBeCloseTo(60, 6);
+    expect(refusedIn(events)).toEqual([]);
+    // Not again while it rests, and not by hands that take hold of it again without turning it.
+    events = [];
+    let rests = short;
+    for (let i = 0; i < 5; i++) rests = tick(rests, stillInputs(world), events);
+    rests = tick(rests, atSocket(rests, 60, true), events);
+    rests = tick(rests, atSocket(rests, 60, true), events);
+    rests = tick(rests, atSocket(rests, 60, false), events);
+    expect(actsIn(events)).toEqual([]);
+    // Hands that slip off the socket while they turn it have let go as well.
+    events = [];
+    let slips = tick(rests, atSocket(rests, 60, true), events);
+    slips = tick(slips, atSocket(slips, 70, true), events);
+    slips = tick(slips, { ...stillInputs(world), grip: { main: true, other: true } }, events);
+    slips = tick(slips, { ...stillInputs(world), grip: { main: true, other: true } }, events);
+    expect(actsIn(events)).toEqual([row.id]);
+    // Turned home, it locks: the turn is said, and the hands that open after it let go of a locked disc.
+    events = [];
+    const home = turnDisc(short, 60, events);
+    expect(slotOf(home).disc).toBe('home');
+    expect(actsIn(events)).toEqual([turn.id]);
+    expect(said(events)).toEqual([]);
   });
 
   it('rolls the door shut after the walker in the escape: by where he is, to its last gap and never back', () => {

@@ -79,6 +79,8 @@ function actLine(r: ActRow, table: WalkTable): string {
   let line = r.from === r.to ? `${actName(r)}: the walker stays in ${code(r.from)}.` : `${actName(r)}: leads to ${code(r.to)}.`;
   if (parts.length) line += ` It asks for ${parts.join('; ')}.`;
   if (r.line) line += ` It is the passing of the line through a set-back point, across the way, going ${r.line === 'out' ? 'out' : 'back'}: the walk sets it off from where the walker's feet are.`;
+  if (r.step) line += ` It is a step of the feet, not a place: the two states are one place, and the walk sets it off when the walker's feet have gone the ground of one step (walk.stepLengthM) ${r.step}, from where they stood as the table came to ${code(r.from)} or from the farthest forward they have stood there since.`;
+  if (r.head) line += ` It is told by the walker's head, not by a place: he stands where both states are, and the walk sets it off when the walker's eyes are ${r.head === 'under' ? 'below the surface of the water at his feet' : 'at the surface of the water at his feet or above it, or when he stands in no water'}.`;
   if (given) line += ` It puts the ${given.id} in the hand${given.hands > 1 ? 's' : ''}.`;
   if (r.uses) line += ` The ${r.uses} stays there and is not carried on.`;
   if (r.hits) line += ` It is a hit on the ${r.hits}; at the last hit it leads to ${code(r.toWhenDown ?? r.to)}.`;
@@ -126,7 +128,7 @@ function areaSection(a: AreaRows, subject: string, table: WalkTable, told: Told)
 
   out.push('States:', '');
   for (const s of a.states) {
-    const notes = [s.room ? `in the room of ${code(s.room)}` : '', s.place ? `the same place as ${code(s.place)}` : '', s.noReach ? 'a thing let go here cannot be reached' : ''].filter(Boolean);
+    const notes = [s.room ? `in the room of ${code(s.room)}` : '', s.place ? `the same place as ${code(s.place)}` : '', s.stop !== undefined ? `made by a preset, it stands at stop ${s.stop} of the area's path in ${code('world/layout.json')}, counted from 0` : '', s.noReach ? 'a thing let go here cannot be reached' : ''].filter(Boolean);
     out.push(`- ${code(s.id)}: ${s.what}${notes.length ? ` (${notes.join('; ')})` : ''}.`);
     mark(`The state ${code(s.id)}`, s.open);
   }
@@ -149,7 +151,7 @@ function areaSection(a: AreaRows, subject: string, table: WalkTable, told: Told)
     out.push('', 'Mechanisms:', '');
     for (const m of a.mechanisms) {
       const by = [...m.setOffBy.map((id) => { const r = told.acts.get(id); return r ? actName(r) : code(id); }), ...(m.hands ?? []).map((v) => `the hand input ${code(v)}`)];
-      out.push(`- ${m.id}. Set off by ${list(by)}. It changes: ${end(m.changes)}${cuesOf(m.cues, table)}`);
+      out.push(`- ${m.id}. Set off by ${list(by)}. It changes: ${end(m.changes)}${m.lastsSeconds === undefined ? '' : ` It takes ${m.lastsSeconds} s.`}${cuesOf(m.cues, table)}`);
       mark(`The mechanism "${m.id}"`, m.open);
     }
   }
@@ -181,7 +183,7 @@ function areaSection(a: AreaRows, subject: string, table: WalkTable, told: Told)
       const atStates = beats.flatMap((x) => ('state' in x.on ? [x.on.state] : [])).map(code);
       const on = [atActs.length ? `at ${list(atActs)}` : '', atStates.length ? `as the walker comes to ${list(atStates)}` : ''].filter(Boolean).join(', and ');
       const first = told.words.get(key);
-      out.push(`- The ${b.creature}, ${on}: ${first === undefined ? end(b.part ?? b.words) : `the same words as in area ${first}.`}${b.lastsSeconds === undefined ? '' : ` It lasts ${b.lastsSeconds} s.`}${cuesOf(b.cues, table)}`);
+      out.push(`- The ${b.creature}, ${on}: ${first === undefined ? end(b.part ?? b.words) : `the same words as in area ${first}.`}${b.lastsSeconds === undefined ? '' : ` It lasts ${b.lastsSeconds} s.`}${cuesOf(b.cues, table)}${beats.some((x) => x.open?.ruled) ? ' The words are the config\'s; a ruling reads them, under the open points below.' : ''}`);
       if (first === undefined) told.words.set(key, a.area);
       mark(`The beats of the ${b.creature}`, b.open);
     }
@@ -253,11 +255,11 @@ const tellOf = (table: WalkTable): Told => ({ rows: outlineRows(table), acts: ne
 const LATER: { what: string; from: string; to?: string; now: string }[] = [
   {
     what: 'The timing of the logs: what counts as passable, and the check that is run on it', from: 'A log can be dodged or cut down.', to: '- The check is run in Phase 2 on stand-in logs',
-    now: 'the check is `src/walk/logs.test.ts`, on stand-in logs until the unit\'s own swing is handed in. It is given the swing\'s time and phase, the reach of the spikes and the walker\'s line from `walk.build` (`logSwingSeconds`, `logSwingPhaseTurns`, `logSpikeReachM`, `logLineSide`, `logLineGapFromWallM`, `logLineStepInAlongM`), and the swing\'s width from `world/layout.json`',
+    now: 'the check is `src/walk/logs.test.ts`. It runs on the logs of the unit\'s own folder where a system hands them in, and on stand-in logs where none does; its last line says which. It is given the swing\'s time and phase, the reach of the spikes and the walker\'s line from `walk.build` (`logSwingSeconds`, `logSwingPhaseTurns`, `logSpikeReachM`, `logLineSide`, `logLineGapFromWallM`, `logLineStepInAlongM`), and the swing\'s width from `world/layout.json`',
   },
   {
     what: 'The timing of the spider\'s strike', from: 'The spider shows each strike before it comes',
-    now: 'the drop after a set-back is `walk.build.spiderDropAfterReturnSeconds`, read by `spiderDropTicks` in `src/walk/timing.ts`. How long the spider rears before a strike is the creature\'s own, in `src/creatures/`, and is not in the walk',
+    now: 'the drop after a set-back comes not sooner than `walk.build.spiderDropAfterReturnSeconds` after the return, read by `spiderDropTicks` in `src/walk/timing.ts`, and not before the walker stands off from the place it lands on (`kit/addenda/008-the-layouts-sixth-pass.md`, rule 10), which the creature tests. How long the spider rears before a strike is the creature\'s own, in `src/creatures/`, and is not in the walk',
   },
   {
     what: 'The timing of the water, of the round door and of what falls in the escape', from: '- The water gets the walker when it closes over his eyes', to: '- Nothing that falls in the escape lands on the walker',
@@ -273,7 +275,7 @@ const LATER: { what: string; from: string; to?: string; now: string }[] = [
   },
   {
     what: 'How far the stone disc is turned before it locks: a number for the config. The table has the turning as one act with a length, and no measure of it', from: '| Finds, carries, fits and turns the stone disc',
-    now: 'still open: the measure belongs to the mechanism of the gate, in its unit\'s folder, which reports the act `turn` to the table when the disc locks',
+    now: 'the number is in the config, `units.gate.build.disc.turnHomeDeg`, and is read by the mechanism of the gate in its unit\'s folder, which reports the act `turn` to the table when the disc locks. The walk has no measure of it',
   },
   {
     what: 'The rows of the side room from the ledge at every count of rings pulled', from: '- Area 7: The stair comes down into waist-deep water',

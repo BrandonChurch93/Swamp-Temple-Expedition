@@ -1,11 +1,17 @@
 // The spider's system: its part of the one state, stepped once a tick (src/walk/contract.ts).
 //
 // What starts each action is the table's (src/walk/WALK.md, the hall of roots), never a clock of the spider's own:
-//   drops      the table comes to the state of the cut webs; after a set-back, spiderDropTicks (src/walk/timing.ts)
-//              after the walker's return.
+//   drops      when both hold (kit/addenda/008, rule 10): the drop is due (the table comes to the state of the
+//              cut webs; after a set-back, spiderDropTicks of src/walk/timing.ts after the walker's return), and
+//              the walker stands the fight's distance or more from the place it lands on, seen from above. That
+//              distance is the layout's own, between its place in the fight and the walker's there (`fightGapM`).
+//              Until then it waits up in the webs, in plain sight; there is no time-out. The webs strain once, as
+//              the drop falls due; the landing's cue goes off as it lands. The distance is asked as the drop
+//              starts: a walker who comes back under it while it falls is not stopped and it lands all the same.
 //   comes      it has landed: it follows the walker up the hall, keeps the fight's distance from him, and never
 //              goes past its place in the fight (world/layout.json).
-//   rears      the table stands in the state of the rear and the spider is at its place.
+//   rears      the table stands in the state of the rear and the spider has come as far as it may: to its place,
+//              or to the fight's distance from a walker who stands short of his own.
 //   strikes    the table's step back (the strike goes past); or the rear has run its length and the walker has
 //              not stepped back (the strike gets a walker who is in its reach: the set-back).
 //   stands off after a strike, for the length the table gives the beat (beatTicks). If no hit comes, it rears
@@ -21,13 +27,23 @@ import { add, bodyTurn, clamp, dist, distFlat, dot, facing, sub, turnBetween, tu
 import { handsRead } from '../hands.ts';
 import { spiderShapes } from '../reach.ts';
 import { beatOf, routeIndex } from '../table.ts';
-import { PAIRS, SIDES, SPIDER, SPIDER_DOES, carryAt, floorUnder, headingTo, homeOf, spiderNumbers, spiderPose, standing, type Foot, type SpiderAction, type SpiderNumbers, type SpiderSlot } from './rig.ts';
+import { PAIRS, SIDES, SPIDER, SPIDER_DOES, carryAt, floorUnder, headingTo, homeOf, plantsAgain, spiderNumbers, spiderPose, standing, type Foot, type SpiderAction, type SpiderNumbers, type SpiderSlot } from './rig.ts';
 
 /** The actions in which the feet step to keep under the body. */
-const GAITS: readonly SpiderAction[] = ['come', 'standOff'];
+export const GAITS: readonly SpiderAction[] = ['come', 'standOff'];
 
 function cue(ctx: TickContext, starts: string, p: Vec3): void {
   for (const id of beatOf(ctx.world, SPIDER, starts).cues ?? []) ctx.cue(id, p);
+}
+
+/**
+ * The cues of the drop, in the order the table's row has them: the webs strain as the drop falls due (every cue
+ * but the last), and the spider lands (the last). Kit/addenda/008, rule 10: the strain goes off when the table
+ * comes to the state of the cut webs, the landing's cue with the landing.
+ */
+function dropCues(world: World): { strain: string[]; lands: string[] } {
+  const cues = beatOf(world, SPIDER, SPIDER_DOES.drops).cues ?? [];
+  return { strain: cues.slice(0, -1), lands: cues.slice(-1) };
 }
 
 /** A new action, from the tick it begins: it leads on from the carry the body has now. */
@@ -41,10 +57,18 @@ function inWebs(world: World, tick: number, dropAt: number): SpiderSlot {
   return { ...standing(world, 'webs', tick, { p: n.landed, yawDeg: n.upHallDeg }, 0), dropAt };
 }
 
-/** The feet one tick on: a step that has run its length is planted; in a gait, a foot that lies too far from its place steps. */
+/** The feet one tick on: a step that has run its length is planted; in a gait, a foot that lies too far from its place steps; in a hold, one plants again. */
 function stepFeet(slot: SpiderSlot, body: SpiderSlot['body'], before: SpiderSlot['body'], tick: number, world: World, n: SpiderNumbers, gait: boolean): Foot[] {
   const feet: Foot[] = slot.feet.map((f) => (f.began >= 0 && tick - f.began >= n.stepTicks ? { p: f.to, from: f.to, to: f.to, began: -1 } : f));
-  if (!gait) return feet;
+  if (gait) gaitSteps(feet, body, before, tick, world, n);
+  // In a hold a foot plants again (./rig.ts, plantsAgain): lifted in a step and set down at its place under the body.
+  const again = plantsAgain(slot, feet, tick, n);
+  if (again >= 0) feet[again] = { p: feet[again].p, from: feet[again].p, to: homeOf(world, n, body, again), began: tick };
+  return feet;
+}
+
+/** The steps of a gait at a tick: a foot that lies too far from its place steps, in the order of the gait. */
+function gaitSteps(feet: Foot[], body: SpiderSlot['body'], before: SpiderSlot['body'], tick: number, world: World, n: SpiderNumbers): void {
   // The two sets of four that step in turn: a leg and its neighbours never leave the floor together.
   const set = (leg: number): number => ((leg % PAIRS) + (leg < PAIRS ? 0 : 1)) % SIDES;
   const moved: Vec3 = sub(body.p, before.p);
@@ -62,20 +86,22 @@ function stepFeet(slot: SpiderSlot, body: SpiderSlot['body'], before: SpiderSlot
     const z = home[2] + moved[2] * (n.stepTicks + lead);
     feet[leg] = { p: feet[leg].p, from: feet[leg].p, to: [x, floorUnder(world, n, x, z), z], began: tick };
   }
-  return feet;
+}
+
+/**
+ * How far up the hall from where it landed the spider may come at this tick: the fight's distance behind the
+ * walker, and never past its place in the fight. Where the walker stands at his place or behind it, that is its
+ * place; where he stops short of his place, it stops short of its own, and is never onto him.
+ */
+function wantedM(ctx: TickContext, n: SpiderNumbers): number {
+  return clamp(dot(sub(ctx.walker.feet, n.landed), facing(n.upHallDeg)) - n.fightGapM, 0, n.travelM);
 }
 
 /** The body one tick on in a gait: it turns to the walker, and in the coming it goes up the hall after him. */
-function stepBody(slot: SpiderSlot, ctx: TickContext, n: SpiderNumbers, toFight: boolean): { body: SpiderSlot['body']; cameM: number } {
+function stepBody(slot: SpiderSlot, ctx: TickContext, n: SpiderNumbers): { body: SpiderSlot['body']; cameM: number } {
   const dt = ctx.world.tickSeconds;
   let cameM = slot.cameM;
-  if (slot.action === 'come') {
-    // Along the hall from where it landed: the fight's distance behind the walker, and never past its place in the fight.
-    const along = facing(n.upHallDeg);
-    const walkerM = dot(sub(ctx.walker.feet, n.landed), along);
-    const wanted = toFight ? n.travelM : clamp(walkerM - n.fightGapM, 0, n.travelM);
-    cameM = Math.min(Math.max(cameM, wanted), cameM + n.comeSpeedMps * dt, n.travelM);
-  }
+  if (slot.action === 'come') cameM = Math.min(Math.max(cameM, wantedM(ctx, n)), cameM + n.comeSpeedMps * dt, n.travelM);
   const along = facing(n.upHallDeg);
   const p: Vec3 = [n.landed[0] + along[0] * cameM, n.landed[1], n.landed[2] + along[2] * cameM];
   const want = headingTo(p, ctx.walker.feet, slot.body.yawDeg);
@@ -93,7 +119,7 @@ function step(slot: SpiderSlot, ctx: TickContext): SpiderSlot {
 
   // The body and the feet of this tick.
   const gait = GAITS.includes(slot.action);
-  const moved = gait ? stepBody(slot, ctx, n, inFight) : { body: slot.body, cameM: slot.cameM };
+  const moved = gait ? stepBody(slot, ctx, n) : { body: slot.body, cameM: slot.cameM };
   let now: SpiderSlot = { ...slot, body: moved.body, cameM: moved.cameM, feet: stepFeet(slot, moved.body, slot.body, tick, world, n, gait) };
   const pose = spiderPose(now, tick, world);
 
@@ -132,16 +158,26 @@ function step(slot: SpiderSlot, ctx: TickContext): SpiderSlot {
       const cut = at === n.states.webs && was !== n.states.webs && slot.dropAt < 0;
       const due = slot.dropAt >= 0 && tick >= slot.dropAt && (at === n.states.webs || inFight);
       const late = slot.dropAt < 0 && inFight;
-      if (!cut && !due && !late) return now;
-      cue(ctx, SPIDER_DOES.drops, pose.p);
-      return begin(now, 'drop', tick, n, { dropAt: -1 });
+      if (!slot.waits && !cut && !due && !late) return now;
+      // The webs strain once, as the drop falls due: the cues of the beat but its last.
+      if (!slot.waits) for (const id of dropCues(ctx.world).strain) ctx.cue(id, pose.p);
+      // It drops only onto a place the walker stands the fight's distance from, or more, seen from above; until
+      // then it waits in the webs, in plain sight, however long he stays (kit/addenda/008, rule 10).
+      if (distFlat(ctx.walker.feet, n.landed) < n.fightGapM) return { ...now, dropAt: -1, waits: true };
+      const { waits: _waits, ...free } = now;
+      return begin(free, 'drop', tick, n, { dropAt: -1 });
     }
-    case 'drop':
-      return t >= n.dropTicks ? begin(now, 'land', tick, n) : now;
+    case 'drop': {
+      if (t < n.dropTicks) return now;
+      // It lands: the last cue of the beat, where its body comes down.
+      for (const id of dropCues(ctx.world).lands) ctx.cue(id, pose.p);
+      return begin(now, 'land', tick, n);
+    }
     case 'land':
       return t >= n.landTicks ? begin(now, 'come', tick, n) : now;
     case 'come': {
-      const there = inFight && now.cameM >= n.travelM && now.feet.every((f) => f.began < 0);
+      // It has come as far as it may: to its place, or to the fight's distance from a walker who stands short of his.
+      const there = inFight && now.cameM >= wantedM(ctx, n) && now.feet.every((f) => f.began < 0);
       if (!there) return now;
       cue(ctx, SPIDER_DOES.rears, pose.p);
       return begin(now, 'rear', tick, n);

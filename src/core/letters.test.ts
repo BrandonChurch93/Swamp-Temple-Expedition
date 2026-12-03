@@ -1,0 +1,227 @@
+import { createHash } from 'node:crypto';
+import { resolve } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { readRawConfig } from './config-facts.ts';
+import { finalSize } from './page-config.ts';
+import { facing, fill, letterPicture, lineSize, lineWidth, type LetterFont, type LetterNumbers, type PathStep } from './letters.ts';
+import { wordsNumbers } from './words.ts';
+import { wordsFont } from './words-font.ts';
+
+const ROOT = resolve(__dirname, '..', '..');
+const CONFIG = readRawConfig(ROOT) as Record<string, any>;
+
+/** A font of one letter, a square as high as a capital, for the sums that can be done by hand. */
+const SQUARE: readonly PathStep[] = [{ type: 'M', x: 0, y: 0 }, { type: 'L', x: 100, y: 0 }, { type: 'L', x: 100, y: 100 }, { type: 'L', x: 0, y: 100 }, { type: 'Z' }];
+const squares: LetterFont = {
+  capHeight: 100,
+  glyph: (letter) => {
+    if (letter === ' ') return { advance: 50, path: [] };
+    if (letter !== 'o') throw new Error(`no letter ${letter}`);
+    return { advance: 120, path: SQUARE };
+  },
+};
+
+/** Numbers of the tests' own: they are what is filled here, and no setting of the look. */
+const PLAIN: LetterNumbers = { pixelsPerLetterHeight: 48, maxWidthPx: 4096, shadowReachLetterHeights: 0.2, shadowDropLetterHeights: 0.05 };
+
+/** Every text of a message that the config holds. */
+function messageTexts(): string[] {
+  const m = CONFIG.messages;
+  const out: string[] = [];
+  for (const item of m.items) for (const key of ['take', 'dropped', 'leftBehind']) if (typeof item[key] === 'string') out.push(item[key]);
+  for (const item of m.neededLater) if (typeof item.dropped === 'string') out.push(item.dropped);
+  return out;
+}
+
+describe('the letters of the words in the world', () => {
+  it('fills a shape by how much of each pixel it covers, with no sample taken', () => {
+    // A square from 1.5 to 5.25 across and 1 to 3 down: a half pixel, three whole ones and a quarter, in each of two rows.
+    const box: PathStep[] = [{ type: 'M', x: 1.5, y: 1 }, { type: 'L', x: 5.25, y: 1 }, { type: 'L', x: 5.25, y: 3 }, { type: 'L', x: 1.5, y: 3 }, { type: 'Z' }];
+    const got = fill(8, 4, (edges) => edges(box, (x) => x, (y) => y));
+    const row = [0, 128, 255, 255, 255, 64, 0, 0];
+    expect([...got]).toEqual([...new Array(8).fill(0), ...row, ...row, ...new Array(8).fill(0)]);
+    // The same square run the other way round covers the same.
+    const back = [box[0], box[3], box[2], box[1], box[4]] as PathStep[];
+    expect([...fill(8, 4, (edges) => edges(back, (x) => x, (y) => y))]).toEqual([...got]);
+  });
+
+  it('fills a slanted edge to the share of each pixel under it', () => {
+    // A triangle over a square of 4 pixels: the half of it. Each row holds what the slope leaves.
+    const tri: PathStep[] = [{ type: 'M', x: 0, y: 0 }, { type: 'L', x: 4, y: 4 }, { type: 'L', x: 0, y: 4 }, { type: 'Z' }];
+    const got = fill(4, 4, (edges) => edges(tri, (x) => x, (y) => y));
+    let sum = 0;
+    for (const v of got) sum += v;
+    expect(sum / 255).toBeCloseTo(8, 1);
+    expect([...got.subarray(12, 16)]).toEqual([255, 255, 255, 128]);
+    expect([...got.subarray(0, 4)]).toEqual([128, 0, 0, 0]);
+  });
+
+  it('sets a line as wide as its letters, one after another, in heights of a capital', () => {
+    expect(lineWidth(squares, 'oo o')).toBeCloseTo((120 + 120 + 50 + 120) / 100, 12);
+    expect(() => lineWidth(squares, 'ox')).toThrow(/no letter x/);
+    const size = lineSize(squares, 'oo o', PLAIN);
+    expect(size.lineLetterHeights).toBeCloseTo(4.1, 12);
+    // The sheet is the line and the room its shadow takes, on every side.
+    expect(size.widthLetterHeights).toBeGreaterThan(4.1 + 2 * PLAIN.shadowReachLetterHeights - 1e-9);
+    expect(size.heightLetterHeights).toBeGreaterThan(1 + 2 * PLAIN.shadowReachLetterHeights - 1e-9);
+  });
+
+  it('fills a line into two channels: the letters whole, and their shadow lower and soft', () => {
+    const p = letterPicture(squares, 'o', PLAIN);
+    expect(p.data.length).toBe(2 * p.widthPx * p.heightPx);
+    expect(p.pixelsPerLetterHeight).toBe(PLAIN.pixelsPerLetterHeight);
+    const at = (x: number, y: number, c: number) => p.data[2 * (y * p.widthPx + x) + c];
+    // The square is a capital high: that many rows are covered whole, and the same count of columns.
+    const [cx, cy] = [Math.floor(p.widthPx / 2) - Math.round(0.1 * PLAIN.pixelsPerLetterHeight), Math.floor(p.heightPx / 2)];
+    let [tall, wide] = [0, 0];
+    for (let y = 0; y < p.heightPx; y += 1) tall += at(cx, y, 0) / 255;
+    for (let x = 0; x < p.widthPx; x += 1) wide += at(x, cy, 0) / 255;
+    expect(tall).toBeCloseTo(PLAIN.pixelsPerLetterHeight, 1);
+    expect(wide).toBeCloseTo(PLAIN.pixelsPerLetterHeight, 1);
+    // The picture's border is empty in both channels, so nothing is cut off at the sheet's edge.
+    for (let x = 0; x < p.widthPx; x += 1) for (const y of [0, p.heightPx - 1]) expect(at(x, y, 0) + at(x, y, 1)).toBe(0);
+    for (let y = 0; y < p.heightPx; y += 1) for (const x of [0, p.widthPx - 1]) expect(at(x, y, 0) + at(x, y, 1)).toBe(0);
+    // The shadow reaches past the letter, further below it than above it, and is dark under the letter's middle.
+    const reachOf = (step: number): number => {
+      let n = 0;
+      for (let y = cy; y >= 0 && y < p.heightPx; y += step) if (at(cx, y, 0) === 0 && at(cx, y, 1) > 0) n += 1;
+      return n;
+    };
+    expect(reachOf(1)).toBeGreaterThan(reachOf(-1));
+    expect(reachOf(-1)).toBeGreaterThan(0);
+    expect(at(cx, cy, 1)).toBe(255);
+  });
+
+  it('moves two letters together or apart where the font says so: the line is shorter, and the second letter stands nearer', () => {
+    // The same squares; after an "o" the next "o" is brought 30 units nearer (a square is 100 wide, its step 120).
+    const paired: LetterFont = { ...squares, kern: (before, after) => (before === 'o' && after === 'o' ? -30 : 0) };
+    expect(lineWidth(squares, 'oo')).toBeCloseTo(2.4, 12);
+    expect(lineWidth(paired, 'oo')).toBeCloseTo(2.1, 12);
+    // A pair the font does not move, and a letter alone, are as they were.
+    expect(lineWidth(paired, 'o o')).toBe(lineWidth(squares, 'o o'));
+    expect(lineWidth(paired, 'o')).toBe(lineWidth(squares, 'o'));
+    // In the picture: the gap between the two squares along the middle row is 20 units apart and none where they are moved
+    // 30 nearer (they then lie 10 units over each other), so the covered pixels of the row are fewer by those 10 units.
+    const covered = (font: LetterFont): number => {
+      const p = letterPicture(font, 'oo', { ...PLAIN, shadowReachLetterHeights: 0, shadowDropLetterHeights: 0 });
+      const row = Math.floor(p.heightPx / 2);
+      let [sum, gaps, inside] = [0, 0, false];
+      for (let x = 0; x < p.widthPx; x += 1) {
+        const v = p.data[2 * (row * p.widthPx + x)];
+        sum += Math.min(v, 255) / 255;
+        if (v > 0 && !inside) gaps += 1;
+        inside = v > 0;
+      }
+      return gaps * 1000 + sum;
+    };
+    const perUnit = PLAIN.pixelsPerLetterHeight / squares.capHeight;
+    // Apart: two runs of covered pixels, 200 units in all. Paired: one run, 190 units.
+    expect(covered(squares)).toBeCloseTo(2000 + 200 * perUnit, 1);
+    expect(covered(paired)).toBeCloseTo(1000 + 190 * perUnit, 1);
+  });
+
+  it('fills a line that would be too wide smaller, and never wider than allowed', () => {
+    const text = 'o'.repeat(40);
+    const p = letterPicture(squares, text, { ...PLAIN, maxWidthPx: 512 });
+    expect(p.widthPx).toBeLessThanOrEqual(512);
+    expect(p.pixelsPerLetterHeight).toBeLessThan(PLAIN.pixelsPerLetterHeight);
+    expect(p.lineLetterHeights).toBeCloseTo(48, 9);
+  });
+
+  it('turns a line to the eyes about its own place, upright, and never with the head', () => {
+    const at: [number, number, number] = [2, 1.5, -3];
+    for (const eyes of [[2, 1.5, 0], [5, 1.65, -3], [-1, 0.4, -7], [2.4, 3, -2.2]] as [number, number, number][]) {
+      const f = facing(at, eyes);
+      const far = Math.hypot(eyes[0] - at[0], eyes[1] - at[1], eyes[2] - at[2]);
+      for (let i = 0; i < 3; i += 1) expect(f.out[i]).toBeCloseTo((eyes[i] - at[i]) / far, 12);
+      const dot = (a: number[], b: number[]) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+      for (const v of [f.right, f.up, f.out]) expect(dot(v, v)).toBeCloseTo(1, 12);
+      expect(dot(f.right, f.up)).toBeCloseTo(0, 12);
+      expect(dot(f.right, f.out)).toBeCloseTo(0, 12);
+      expect(dot(f.up, f.out)).toBeCloseTo(0, 12);
+      // The line runs flat, neither end higher, and its top is up.
+      expect(f.right[1]).toBe(0);
+      expect(f.up[1]).toBeGreaterThan(0);
+      // Read from the eyes the line runs from left to right: right crossed with up comes out toward the eyes.
+      const cross = [f.right[1] * f.up[2] - f.right[2] * f.up[1], f.right[2] * f.up[0] - f.right[0] * f.up[2], f.right[0] * f.up[1] - f.right[1] * f.up[0]];
+      for (let i = 0; i < 3; i += 1) expect(cross[i]).toBeCloseTo(f.out[i], 12);
+    }
+    // Eyes due south of the words: the line runs east.
+    const south = facing([0, 0, 0], [0, 0, 5]);
+    expect([south.right, south.up, south.out].map((v) => v.map((n) => n + 0))).toEqual([[1, 0, 0], [0, 1, 0], [0, 0, 1]]);
+    // Right above the words, and at the words' own place, the answer still stands.
+    for (const eyes of [[2, 9, -3], [2, 1.5, -3]] as [number, number, number][]) {
+      const f = facing(at, eyes);
+      for (const v of [...f.right, ...f.up, ...f.out]) expect(Number.isFinite(v)).toBe(true);
+    }
+  });
+});
+
+describe('the font of the words', () => {
+  const font = wordsFont();
+
+  it('holds every letter of every message of the config', () => {
+    const texts = messageTexts();
+    expect(texts.length).toBeGreaterThan(0);
+    for (const text of texts) expect(lineWidth(font, text)).toBeGreaterThan(0);
+    expect(() => font.glyph('\u4e2d')).toThrow(/holds no letter/);
+  });
+
+  it('sets the longest message inside the widest picture at the size of the config', () => {
+    const n = wordsNumbers(CONFIG.engine);
+    for (const text of messageTexts()) {
+      const p = lineSize(font, text, n);
+      expect(Math.ceil(p.widthLetterHeights * n.pixelsPerLetterHeight)).toBeLessThanOrEqual(n.maxWidthPx);
+    }
+  });
+
+  it('fills the same text into the same bytes, on every machine', () => {
+    // A line of the test's own, with capitals, small letters, figures and marks.
+    const text = 'Hamburgefonstiv, 0123456789. Quay?';
+    const a = letterPicture(font, text, PLAIN);
+    const b = letterPicture(font, text, PLAIN);
+    expect(Buffer.from(a.data).equals(Buffer.from(b.data))).toBe(true);
+    const hash = createHash('sha256').update(`${a.widthPx}x${a.heightPx}:`).update(a.data).digest('hex');
+    // The record of the letters: it moves only with the font file or with the way a line is filled. It moved once
+    // since it was first written: when the font's own pairs came into the line (the letters stand as the font sets them).
+    expect(hash).toBe('efa20682be8bcfff43ce9d2b17b101e945dd1a317d1d6ed427db8e8de8c7b799');
+  });
+});
+
+describe('the numbers of the words\' look', () => {
+  it('are the keys of engine, and the stronger shadow of the fallback is one key', () => {
+    const e = CONFIG.engine;
+    const look = wordsNumbers(e);
+    expect(look.colour).toEqual([e.wordsColourRed01, e.wordsColourGreen01, e.wordsColourBlue01]);
+    expect(look.pixelsPerLetterHeight).toBe(e.wordsPictureLetterHeightPx);
+    expect(look.maxWidthPx).toBe(e.wordsPictureMaxWidthPx);
+    expect(look.shadowReachLetterHeights).toBe(e.wordsShadowReachLetterHeights);
+    expect(look.shadowDropLetterHeights).toBe(e.wordsShadowDropLetterHeights);
+    const none = wordsNumbers({ ...e, wordsStrongerShadow01: 0 });
+    const full = wordsNumbers({ ...e, wordsStrongerShadow01: 1 });
+    const half = wordsNumbers({ ...e, wordsStrongerShadow01: 0.5 });
+    expect([none.shadowStrength01, none.shadowSpreadTimes]).toEqual([e.wordsShadowStrength01, e.wordsShadowSpreadTimes]);
+    expect([full.shadowStrength01, full.shadowSpreadTimes]).toEqual([e.wordsStrongerShadowStrength01, e.wordsStrongerShadowSpreadTimes]);
+    expect(half.shadowStrength01).toBeCloseTo((e.wordsShadowStrength01 + e.wordsStrongerShadowStrength01) / 2, 12);
+    expect(half.shadowSpreadTimes).toBeCloseTo((e.wordsShadowSpreadTimes + e.wordsStrongerShadowSpreadTimes) / 2, 12);
+    // The fallback is stronger, and a share past its ends is held to them.
+    expect(full.shadowStrength01).toBeGreaterThan(none.shadowStrength01);
+    expect(full.shadowSpreadTimes).toBeGreaterThan(none.shadowSpreadTimes);
+    expect(wordsNumbers({ ...e, wordsStrongerShadow01: 7 })).toEqual(full);
+    expect(wordsNumbers({ ...e, wordsStrongerShadow01: -1 })).toEqual(none);
+    // Sharp at the film tier: at the film's final size a capital at messages.readDistanceM fills no more pixels of the
+    // frame than it has in its picture, so the picture is never stretched there.
+    const final = finalSize(CONFIG as { film: { finalResolution: string } });
+    expect(final).not.toBeNull();
+    const perM = final!.width / 2 / Math.tan((CONFIG.formats.captureFovDegrees * Math.PI) / 360);
+    const capitalPx = (perM * e.wordsLetterHeightM) / CONFIG.messages.readDistanceM;
+    expect(capitalPx).toBeGreaterThan(20);
+    expect(capitalPx).toBeLessThanOrEqual(look.pixelsPerLetterHeight);
+    // Readable at the rough tier: at formats.preview the small letters of a line are a dozen pixels and more.
+    const roughPx = (capitalPx * CONFIG.formats.preview.width) / final!.width;
+    expect(roughPx).toBeGreaterThan(18);
+    // The look of the config: warm white, the red above the blue, and the letters no card.
+    expect(look.colour[0]).toBeGreaterThan(look.colour[2]);
+    expect(CONFIG.messages.look).toMatch(/warm white/);
+  });
+});

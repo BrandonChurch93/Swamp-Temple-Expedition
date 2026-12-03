@@ -1,18 +1,20 @@
 // The landing (src/scenes/landing/): what it draws against world/layout.json, its floors from the boat to the
-// first run, the machete and the lantern at the mooring post at every state of the table, and the same frame
-// from the same tick.
+// first run, the machete and the lantern at every state of the table (the hands draw them and take them), the cue of
+// the start of the walk set off once at the bow, and the same frame from the same tick.
 import { describe, expect, it } from 'vitest';
 import { standInsOf } from '../../core/draw.ts';
-import { buildOf, partOf, thingOf, within } from '../area.ts';
+import { buildOf, grown, partOf, shapeOf, thingOf, within } from '../area.ts';
 import { reachAt } from '../reach.ts';
+import { gapTo } from '../../walk/geometry.ts';
 import { makeState, stillInputs } from '../../walk/state.ts';
 import { step } from '../../walk/step.ts';
-import { actsIn, drawn, handAt, lastStateOf, layoutFaults, partsFaults, pathFaults, pathOf, SEED, sources, stateIn, tableIn, tick, wayStates, world } from '../../../tests/scenes/checks.ts';
+import { actsIn, drawn, foundIn, handAt, lastStateOf, layoutFaults, partsFaults, pathFaults, pathOf, SEED, sources, stateIn, tableIn, tick, wayStates, world } from '../../../tests/scenes/checks.ts';
 import type { TickEvent, WorldState } from '../../walk/contract.ts';
-import { UNIT, boatFloor, toolShape, type LandingBuild, type LandingSlot } from './system.ts';
+import { UNIT, boatFloor, bowPoint, type LandingBuild } from './system.ts';
 
 const build = buildOf<LandingBuild>(sources, UNIT);
-const tools = Object.keys(build.tools);
+/** The things the table has found here, each with the act that takes it and where a hand grips it (the hands' own measure). */
+const tools = foundIn(UNIT);
 const post = partOf(UNIT, thingOf(sources, UNIT, 'post').name);
 const toolsDrawn = (state: WorldState) => standInsOf(drawn(UNIT, state)).filter((t) => t.part === post && t.piece !== undefined).map((t) => t.piece).sort();
 
@@ -33,40 +35,69 @@ describe('the landing', () => {
     expect(pathFaults(stateIn(UNIT, lastStateOf(UNIT)), pathOf(UNIT))).toEqual([]);
   });
 
-  it('has each tool at the post while the table has it found, and gone once it is taken, at every state the route stands in', () => {
+  it('keeps no state of the tools found at the post, hands over no shape for them, and draws neither in any state the route stands in', () => {
+    expect(tools.length).toBeGreaterThan(0);
     for (const stateId of wayStates()) {
       const state = stateIn(UNIT, stateId);
-      const found = tools.filter((tool) => tableIn(stateId).tools[tool] === 'found').sort();
-      expect(Object.keys(state.slots[UNIT] as LandingSlot).filter((tool) => (state.slots[UNIT] as LandingSlot)[tool]).sort(), stateId).toEqual(found);
-      expect(toolsDrawn(state), stateId).toEqual(found);
-      const reach = reachAt(world, state).filter((r) => r.unit === UNIT);
-      expect(reach.map((r) => r.thing).sort(), stateId).toEqual(found);
-      // The taking is the hands' act to report, and a hand at the tool is within its reach shape.
-      for (const r of reach) {
-        expect(r).toMatchObject({ by: 'hands', verb: build.tools[r.thing].verb, part: post });
-        expect(within(r.shape, toolShape(sources, r.thing).centre)).toBe(true);
-      }
+      // The scene keeps nothing of them (the lead's ruling of 7:25 AM MT): its slot is the same in every state.
+      expect(state.slots[UNIT], stateId).toBeNull();
+      // The tools are the hands' to draw in every state (the lead's ruling 5): the scene draws neither.
+      expect(toolsDrawn(state), stateId).toEqual([]);
+      // The taking is the hands' act, by the hands' own measure (the lead's ruling of 6:01 AM MT): the scene hands over no shape for it.
+      expect(reachAt(world, state).filter((r) => r.unit === UNIT), stateId).toEqual([]);
     }
     // Each tool before and after its own taking, by the table's own act.
-    const dock = tableIn(wayStates().find((s) => tools.every((tool) => tableIn(s).tools[tool] === 'found') && step(world.table, tableIn(s), { verb: build.tools[tools[0]].verb, thing: tools[0] }).ok) as string);
-    for (const tool of tools) {
-      const taken = step(world.table, dock, { verb: build.tools[tool].verb, thing: tool });
-      expect(taken.ok).toBe(true);
+    const dock = tableIn(tools[0].take.from);
+    for (const { tool, take } of tools) {
+      const taken = step(world.table, dock, { verb: take.verb, thing: take.thing });
+      expect(taken.ok, tool.id).toBe(true);
       const before = stateIn(UNIT, dock.at);
       const after = tick({ ...before, walker: { ...before.walker, table: taken.walker } }, stillInputs(world));
-      expect(toolsDrawn(before)).toEqual([...tools].sort());
-      expect(toolsDrawn(after)).toEqual(tools.filter((t) => t !== tool).sort());
+      expect(after.slots[UNIT], tool.id).toBeNull();
+      expect(toolsDrawn(before)).toEqual([]);
+      expect(toolsDrawn(after)).toEqual([]);
     }
   });
 
   it('reports no act of its own: the tools are the hands to take', () => {
     const events: TickEvent[] = [];
-    // In the state in which the tools can be taken, with the hands closing and opening at them.
-    const dock = wayStates().find((s) => tools.every((tool) => step(world.table, tableIn(s), { verb: build.tools[tool].verb, thing: tool }).ok)) as string;
+    // In the state in which the tools can be taken, with the hands closing and opening where a hand grips them.
+    const dock = wayStates().find((s) => tools.every(({ take }) => step(world.table, tableIn(s), { verb: take.verb, thing: take.thing }).ok)) as string;
     let state = stateIn(UNIT, dock);
-    for (let i = 0; i < 30; i++) state = tick(state, { ...handAt(state, i % 4 < 2 ? 'main' : 'other', toolShape(sources, tools[i % tools.length]).centre), grip: { main: i % 2 === 0, other: i % 2 === 1 } }, events);
+    for (let i = 0; i < 30; i++) state = tick(state, { ...handAt(state, i % 4 < 2 ? 'main' : 'other', tools[i % tools.length].at), grip: { main: i % 2 === 0, other: i % 2 === 1 } }, events);
     expect(state.walker.table.at).toBe(dock);
     expect(actsIn(events)).toEqual([]);
+  });
+
+  it('sets off the cue of the start of the walk once, at the bow of the boat, at the first tick of a walk that starts in the boat', () => {
+    // The table names the cue (src/walk/WALK.md, the start of the walk); the scene draws the boat, so it sets it off.
+    const cues = world.table.start.cues;
+    expect(cues.length).toBeGreaterThan(0);
+    const mine = (events: TickEvent[]) => events.flatMap((e) => (e.kind === 'cue' && e.from === UNIT ? [e] : []));
+    const events: TickEvent[] = [];
+    const start = makeState(world, SEED, UNIT);
+    expect(start.walker.table.at).toBe(world.table.first);
+    let state = tick(start, stillInputs(world), events);
+    expect(mine(events).map((e) => e.cue)).toEqual(cues);
+    // Where: at the rim of the boat's hull, in the middle of the end that lies toward the platform of the dock.
+    const hull = shapeOf(thingOf(sources, UNIT, 'boat'));
+    const dock = shapeOf(thingOf(sources, UNIT, 'platform'));
+    const bow = bowPoint(sources);
+    for (const e of mine(events)) expect(e.p).toEqual(bow);
+    if (hull.kind !== 'box') throw new Error('the boat of the layout is no box');
+    expect(within(grown(hull, 1e-6), bow)).toBe(true);
+    expect(bow[1]).toBeCloseTo(hull.centre[1] + hull.size[1] / 2, 9);
+    expect(Math.hypot(bow[0] - hull.centre[0], bow[2] - hull.centre[2])).toBeCloseTo(Math.max(hull.size[0], hull.size[2]) / 2, 9);
+    const stern = [2 * hull.centre[0] - bow[0], bow[1], 2 * hull.centre[2] - bow[2]];
+    expect(gapTo(dock, bow[0], bow[2])).toBeLessThan(gapTo(dock, stern[0], stern[2]));
+    // Once: not again while he stands in the boat, and not in a walk that begins further along the way.
+    for (let i = 0; i < 120; i++) state = tick(state, stillInputs(world), events);
+    expect(mine(events).length).toBe(cues.length);
+    for (const stateId of wayStates().filter((s) => s !== world.table.first)) {
+      const later: TickEvent[] = [];
+      tick(stateIn(UNIT, stateId), stillInputs(world), later);
+      expect(mine(later), stateId).toEqual([]);
+    }
   });
 
   it('draws the same frame from the same tick', () => {

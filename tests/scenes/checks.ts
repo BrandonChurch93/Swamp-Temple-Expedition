@@ -4,6 +4,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { faultsOf, standInsOf, type DrawList, type FolderDrawing, type StandIn } from '../../src/core/draw.ts';
 import { Stream } from '../../src/core/random.ts';
+import { foundPose, gripPoint } from '../../src/hands/places.ts';
 import { areaOf, buildOf, partOf, roleOf } from '../../src/scenes/area.ts';
 import { systems } from '../../src/scenes/systems.ts';
 import type { TickEvent, TickInputs, Vec3, World, WorldState } from '../../src/walk/contract.ts';
@@ -11,8 +12,8 @@ import { headingOf, turned } from '../../src/walk/geometry.ts';
 import { readWalkSources } from '../../src/walk/sources-node.ts';
 import { makeState, makeWorld, stepState, stillInputs } from '../../src/walk/state.ts';
 import { startWalk, step } from '../../src/walk/step.ts';
-import { allStates, outlineOf } from '../../src/walk/table.ts';
-import type { Walker } from '../../src/walk/types.ts';
+import { allActs, allStates, outlineOf } from '../../src/walk/table.ts';
+import type { ActRow, ToolRow, Walker } from '../../src/walk/types.ts';
 
 export const ROOT = resolve(__dirname, '..', '..');
 export const sources = readWalkSources(ROOT);
@@ -20,6 +21,22 @@ export const world: World = makeWorld(sources, systems);
 export const SEED = sources.config.seed;
 
 const drawings = import.meta.glob<{ drawing: FolderDrawing }>('../../src/scenes/*/draw.ts', { eager: true });
+
+/** A thing the table has found in a unit: its row, the act that takes it for the first time, and where a hand grips it while it waits. */
+export interface Found { tool: ToolRow; take: ActRow; at: Vec3 }
+
+/**
+ * The things that are found in a unit, by the table (the act that gives each for the first time starts from a
+ * state of the unit) and by the hands' own measure of where each waits (src/hands/places.ts): the scenes keep
+ * nothing of them.
+ */
+export function foundIn(unit: string): Found[] {
+  const units = new Map(allStates(world.table).map((s) => [s.id, s.unit]));
+  return world.table.tools.flatMap((tool) => {
+    const take = allActs(world.table).find((a) => a.gives === tool.id);
+    return take && units.get(take.from) === unit ? [{ tool, take, at: gripPoint(world, tool, foundPose(world, tool)) }] : [];
+  });
+}
 
 /** The drawing of a unit's folder. */
 export function drawingOf(unit: string): FolderDrawing {
@@ -124,8 +141,15 @@ export function layoutFaults(unit: string, list: DrawList): string[] {
   const build = buildOf(sources, unit);
   const things = standInsOf(list);
   for (const thing of list) if (thing.is !== 'standin' || thing.unit !== unit || thing.standIn !== true) faults.push(`a thing of the list is no stand-in of ${unit}`);
+  // A thing a hand carries (a tool of the table, named among the unit's things by its id) is the hands' thing in
+  // every state: src/hands/ draws it where it lies found, and no scene draws it (the lead's ruling 5, 4:00 AM MT).
+  const carried = world.table.tools.map((t) => build.things[t.id]).filter((name) => name !== undefined);
   for (const solid of areaOf(sources, unit).solids) {
     if (build.others.includes(solid.name)) continue;
+    if (carried.includes(solid.name)) {
+      if (things.some((t) => t.part === partOf(unit, solid.name))) faults.push(`"${solid.name}" is drawn, and it is the hands' to draw`);
+      continue;
+    }
     // A thing that moves and that the unit names as its own (its vines, its door) has no role among the still things.
     const role = solid.moves && Object.values(build.things).includes(solid.name) ? 'solids' : roleOf(sources, unit, solid.kind);
     const found = things.filter((t) => t.part === partOf(unit, solid.name) && t.piece === undefined);

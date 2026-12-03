@@ -1,0 +1,503 @@
+// The reading test of the pick-up messages in the desktop view (kit/08-BUILD-ORDER.md, Phase 2, step 4): on the
+// site as it is built, the walker walks in from the boat, stops where a start message is messages.readDistanceM
+// from his eyes and looks at it; the frame is read back as pixels. Held, for each start message: the whole line
+// is inside the frame; its letters are drawn where the state has the line, from end to end, so nothing stands
+// before them; a capital is as many pixels high as engine.wordsLetterHeightM gives at that distance; the letters
+// are brighter than the ground they float before. The dropped words are read the same way: he takes every thing
+// at the dock, lets one down on the floor ahead of him, stands until its words show above it and looks down at
+// them. The ground is measured too, and the brightest and the darkest of the places are written, with every
+// number, to out/work/hands/reading/ beside the unmarked frames.
+// Read the same way, further: a start message at a tick past its reading place, where its letters may stand
+// no higher in the frame than at the reading place; the dropped words that show once, at reading distance, for
+// a walker gone more than messages.dropFarM from the thing; and the lines at the shut way forward, for a walker
+// who took nothing, which stand one over the other with empty rows between them.
+// Not read here: the emulator's view (the page draws nothing into a headset session yet).
+// It fails on a broken copy of what it guards: words handed in at another place or another height of a letter,
+// the words above a dropped thing not handed in, the far words handed in at another distance or not at all,
+// and the lines at the shut way not stacked.
+import { execFileSync } from 'node:child_process';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { launchBrowser, openPage } from '../../tools/lib/browser.mjs';
+import { encodePng, writeOut } from '../../tools/lib/capture.mjs';
+import { readConfig, rootPath } from '../../tools/lib/config.mjs';
+import { serveDist } from '../../tools/lib/serve.mjs';
+import { handHeld, lookOf, turnOf } from '../../src/capture/hand-rest.ts';
+import { headingOf, turnedBy } from '../../src/walk/geometry.ts';
+import { HANDS, HAND_NAMES, buildOf } from '../../src/hands/numbers.ts';
+import { gripPoint } from '../../src/hands/places.ts';
+import { lineLengthM, nearestOn, shutSolid, shutWay } from '../../src/hands/messages.ts';
+import { Walk, inRig, sources } from '../../src/hands/testing.ts';
+
+const config = readConfig();
+const dir = rootPath('out', 'work', 'test-hands-reading', 'dist');
+const out = (name) => rootPath('out', 'work', 'hands', 'reading', name);
+/** How long the build, or the one test, may take in all: the file's own bound, no number of the world. */
+const TEST_MS = 720000;
+const DEG = 180 / Math.PI;
+let server;
+let launched;
+const contexts = [];
+
+beforeAll(async () => {
+  execFileSync(process.execPath, [rootPath('node_modules', 'vite', 'bin', 'vite.js'), 'build', '--outDir', dir, '--emptyOutDir', '-l', 'error', '--bypass-lock'], { cwd: rootPath(), stdio: 'pipe' });
+  server = await serveDist({ dir });
+  launched = await launchBrowser();
+}, TEST_MS);
+
+afterAll(async () => {
+  for (const context of contexts) await context.close().catch(() => undefined);
+  await launched?.browser.close().catch(() => undefined);
+  await server?.close();
+}, TEST_MS);
+
+/** How bright a pixel is, from 0 to 1: the relative luminance of sRGB. */
+const bright = (r, g, b) => {
+  const lin = (v) => { const x = v / 255; return x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; };
+  return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+};
+const middle = (list) => [...list].sort((a, b) => a - b)[Math.floor(list.length / 2)];
+
+describe('the pick-up messages read on the built page, in the desktop view', () => {
+  it('stand whole in the frame, the start messages at messages.readDistanceM and the dropped words above their thing, their letters drawn from end to end where the state has them, as high as the engine\'s key gives, and brighter than their ground', async () => {
+    const node = new Walk();
+    const n = buildOf(node.world);
+    const size = config.formats.preview;
+    const opened = await openPage(launched.browser, size);
+    contexts.push(opened.context);
+    opened.context.setDefaultTimeout(TEST_MS);
+    const { page } = opened;
+    const said = [];
+    page.on('pageerror', (e) => said.push(e.message));
+    await page.goto(`${server.url}?${new URLSearchParams({ mode: 'capture', tier: 'rough', scene: 'world' }).toString()}`, { waitUntil: 'load' });
+    await page.waitForFunction(() => Boolean(window.showcase && window.showcase.ready));
+    await page.evaluate((format) => window.showcase.setFormat(format), size);
+    const info = await page.evaluate(() => window.showcase.info());
+    expect(info.words.fixedToScreen).toBe(false);
+    expect(info.words.readDistanceM).toBe(config.messages.readDistanceM);
+
+    const preset = (await page.evaluate(() => window.showcase.state())).preset;
+    const load = (inputs) => page.evaluate((take) => window.showcase.loadTake(take), { preset, seed: config.seed, inputs });
+    const frameOf = (tick) => Math.ceil((tick / config.clock.tickHz) * config.clock.captureFps);
+    const tickOf = (frame) => (frame * config.clock.tickHz) / config.clock.captureFps;
+    const drawn = (frame) => page.evaluate(async (f) => { await window.showcase.frame(f); return { state: window.showcase.state(), pixels: window.showcase.pixels() }; }, frame);
+    const stateAt = (frame) => page.evaluate(async (f) => { await window.showcase.frame(f); return window.showcase.state(); }, frame);
+    // The hands rest where a desktop rests them, before and below the eyes, so that the eyes are in neither.
+    const eye = config.walk.eyeHeightM;
+    const hands = Object.fromEntries(HAND_NAMES.map((hand) => [hand, handHeld(hand, [0, eye, 0], 0, config.engine, { yawDeg: 0, pitchDeg: 0, reachM: config.engine.desktopHandNearM })]));
+    const walk = { tick: 0, hands, move: { forward: 1 } };
+    const apartOf = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+    const read = config.messages.readDistanceM;
+    const perM = size.width / 2 / Math.tan((config.formats.captureFovDegrees * Math.PI) / 360);
+
+    const records = [];
+    /** The frame read last, for what is read across more than one line of it. */
+    let lastRead = null;
+    /**
+     * He stands and looks at the middle of a line of words, the rig turned and the head tilted to it, and the frame
+     * is read back. `base` is the inputs up to `stopTick`, `was` the state there. `rowsUp` is how many capitals'
+     * heights above and below the line's middle the letters are looked for: less where another line stands near.
+     * `name` is what the record and the kept frame are called, where one message is read more than once.
+     */
+    const lookAndRead = async (id, text, base, stopTick, was, held = { hands }, rowsUp = 3, name = id) => {
+      // There he stops and looks at the middle of the line: the rig turns, the head tilts.
+      const wordsOf = (s) => s.slots[HANDS].messages.find((m) => m.id === id);
+      const at = wordsOf(was).at;
+      const eyes = was.walker.head.p;
+      const turnDeg = headingOf(at[0] - eyes[0], at[2] - eyes[2]) - lookOf(was.walker.head.q).yawDeg;
+      const tilt = Math.atan2(at[1] - eyes[1], Math.hypot(at[0] - eyes[0], at[2] - eyes[2])) * DEG;
+      const head = { p: [0, eye, 0], q: turnOf(0, tilt) };
+      const looks = [...base, { tick: stopTick, ...held, head, turnDeg }, { tick: stopTick + 1, ...held, head }];
+      await load(looks);
+      const got = await drawn(frameOf(stopTick + 1) + 1);
+      const state = got.state;
+      const far = apartOf(state.walker.head.p, wordsOf(state).at);
+      expect(wordsOf(state).showing).toBe(true);
+      expect(wordsOf(state).at).toEqual(at);
+
+      // Where the state has the line in the frame: from the eyes' own turn and the width of the view.
+      const inFrame = (p) => {
+        const q = state.walker.head.q;
+        const v = turnedBy([p[0] - state.walker.head.p[0], p[1] - state.walker.head.p[1], p[2] - state.walker.head.p[2]], [-q[0], -q[1], -q[2], q[3]]);
+        return [size.width / 2 + (perM * v[0]) / -v[2], size.height / 2 - (perM * v[1]) / -v[2]];
+      };
+      const [cx, cy] = inFrame(at);
+      // The height of a capital as the state has it for this line: the engine's, or less nearer than reading distance.
+      const letterM = wordsOf(state).letterHeightM;
+      expect(letterM).toBeGreaterThan(0);
+      expect(letterM).toBeLessThanOrEqual(config.engine.wordsLetterHeightM);
+      const capitalPx = (perM * letterM) / far;
+      const halfPx = (perM * lineLengthM(node.world, text, letterM)) / 2 / far;
+      // The whole line is inside the frame, with a capital's height to spare all round.
+      expect(cx - halfPx - capitalPx, `${id} left`).toBeGreaterThan(0);
+      expect(cx + halfPx + capitalPx, `${id} right`).toBeLessThan(size.width);
+      expect(cy - 2 * capitalPx).toBeGreaterThan(0);
+      expect(cy + 2 * capitalPx).toBeLessThan(size.height);
+
+      // The pixels. The grey stand-ins and the sky are without colour: a pixel of a letter is warm, redder than blue.
+      const rgb = Buffer.from(got.pixels.base64, 'base64');
+      // The frame is kept, unmarked, whether the reading holds or not.
+      writeOut(out(`${name}.png`), encodePng(rgb, size.width, size.height));
+      expect([got.pixels.width, got.pixels.height]).toEqual([size.width, size.height]);
+      const px = (x, y) => { const i = (y * size.width + x) * 3; return [rgb[i], rgb[i + 1], rgb[i + 2]]; };
+      // Where the state has the other lines that show in this view: their letters are not this line's, and their
+      // pixels are left out of what is read for it.
+      const eyesNow = state.walker.head.p;
+      const aheadOfHim = (p) => (p[0] - eyesNow[0]) * (at[0] - eyesNow[0]) + (p[1] - eyesNow[1]) * (at[1] - eyesNow[1]) + (p[2] - eyesNow[2]) * (at[2] - eyesNow[2]) > 0;
+      const others = state.slots[HANDS].messages.filter((m) => m.showing && m.id !== id && m.at && aheadOfHim(m.at)).map((m) => {
+        const away = apartOf(state.walker.head.p, m.at);
+        const [x, y] = inFrame(m.at);
+        const capital = (perM * m.letterHeightM) / away;
+        return { x, y, half: (perM * lineLengthM(node.world, m.text, m.letterHeightM)) / 2 / away + capital, up: capital };
+      });
+      const anothers = (x, y) => others.some((o) => Math.abs(x - o.x) <= o.half && Math.abs(y - o.y) <= o.up);
+      const box = { x0: Math.max(0, Math.floor(cx - halfPx - 2 * capitalPx)), x1: Math.min(size.width - 1, Math.ceil(cx + halfPx + 2 * capitalPx)), y0: Math.max(0, Math.floor(cy - rowsUp * capitalPx)), y1: Math.min(size.height - 1, Math.ceil(cy + rowsUp * capitalPx)) };
+      let warmest = 0;
+      for (let y = box.y0; y <= box.y1; y += 1) for (let x = box.x0; x <= box.x1; x += 1) { if (anothers(x, y)) continue; const [r, , b] = px(x, y); warmest = Math.max(warmest, r - b); }
+      expect(warmest, `${id}: no warm pixel where the state has the line`).toBeGreaterThan(0);
+      lastRead = { px, cx, cy, capitalPx, halfPx, warmest };
+      const letters = [];
+      const ground = [];
+      let [left, right, top, low] = [Infinity, -Infinity, Infinity, -Infinity];
+      for (let y = box.y0; y <= box.y1; y += 1) for (let x = box.x0; x <= box.x1; x += 1) {
+        if (anothers(x, y)) continue;
+        const [r, g, b] = px(x, y);
+        if (r - b > warmest / 2) {
+          letters.push(bright(r, g, b));
+          [left, right, top, low] = [Math.min(left, x), Math.max(right, x), Math.min(top, y), Math.max(low, y)];
+        } else if (Math.abs(x - cx) > halfPx + capitalPx || Math.abs(y - cy) > 2 * capitalPx) ground.push(bright(r, g, b));
+      }
+      // Drawn from end to end where the state has the line: the first and the last letter are there, and no letter beyond.
+      expect(Math.abs(left - (cx - halfPx)), `${id}: the first letter`).toBeLessThan(capitalPx);
+      expect(Math.abs(right - (cx + halfPx)), `${id}: the last letter`).toBeLessThan(capitalPx);
+      // As high as the engine's key gives: a capital and the tall small letters, and no more than twice a capital.
+      const highPx = low - top + 1;
+      expect(highPx, `${id}: the height of the letters`).toBeGreaterThanOrEqual(Math.floor(capitalPx));
+      expect(highPx).toBeLessThan(2 * capitalPx);
+      expect(Math.abs((top + low) / 2 - cy)).toBeLessThan(capitalPx);
+      // Brighter than the ground they float before.
+      expect(ground.length).toBeGreaterThan(0);
+      const [lettersAre, groundIs] = [middle(letters), middle(ground)];
+      expect(lettersAre, `${id}: letters ${lettersAre} on ground ${groundIs}`).toBeGreaterThan(groundIs);
+      const record = {
+        message: name, text, tick: state.tick, eyes: state.walker.head.p, at, distanceM: far, letterHeightM: letterM,
+        capitalPx, lettersHighPx: highPx, lineFromPx: left, lineToPx: right, lettersBrightness: lettersAre, groundBrightness: groundIs,
+        groundDarkest: Math.min(...ground), groundBrightest: Math.max(...ground), contrast: (lettersAre + 0.05) / (groundIs + 0.05), still: `${name}.png`,
+      };
+      return record;
+    };
+
+    for (const item of config.messages.items) {
+      const id = `${item.thing}.take`;
+      // He walks ahead from the boat until the words are at reading distance from his eyes.
+      expect((await load([walk])).presetBuilt).toBe(true);
+      let frame = 0;
+      let state = await stateAt(frame);
+      const wordsOf = (s) => s.slots[HANDS].messages.find((m) => m.id === id);
+      expect(wordsOf(state).showing, id).toBe(true);
+      expect(wordsOf(state).text).toBe(item.take);
+      expect(apartOf(state.walker.head.p, wordsOf(state).at), `${id} at the start`).toBeGreaterThan(read);
+      let step = 0;
+      const bound = frameOf(config.clock.tickHz * config.messages.returnSeconds);
+      while (apartOf(state.walker.head.p, wordsOf(state).at) > read && frame < bound) {
+        const before = state.walker.head.p;
+        frame += 1;
+        state = await stateAt(frame);
+        step = Math.max(step, apartOf(before, state.walker.head.p));
+      }
+      expect(frame, id).toBeLessThan(bound);
+      // There he stops and looks at the middle of the line.
+      const record = await lookAndRead(id, item.take, [walk], tickOf(frame), state);
+      // At reading distance, within what he walks between two frames.
+      expect(Math.abs(record.distanceM - read), `${id} is ${record.distanceM} m from the eyes`).toBeLessThanOrEqual(step);
+      // The engine's own sum of a capital at reading distance is the same size, and no larger: nearer than
+      // reading distance the state makes the letters smaller by as much as the words are nearer.
+      expect(record.capitalPx / info.words.capitalPxAtReadDistance).toBeCloseTo(1, 9);
+      expect(record.letterHeightM).toBeCloseTo((config.engine.wordsLetterHeightM * record.distanceM) / read, 12);
+      records.push(record);
+
+      // Past the reading place (the lead's ruling, Dec 3, 2026, 5:30 AM MT): he walks on until the words are half
+      // as far from his eyes, stops and looks at them. They are whole in the frame, beside their thing, and their
+      // letters stand no higher in it than at the reading place.
+      await load([walk]);
+      state = await stateAt(frame);
+      while (apartOf(state.walker.head.p, wordsOf(state).at) > read / 2 && frame < bound) { frame += 1; state = await stateAt(frame); }
+      expect(frame, `${id} past the reading place`).toBeLessThan(bound);
+      expect(wordsOf(state).showing, `${id} past the reading place`).toBe(true);
+      const past = await lookAndRead(id, item.take, [walk], tickOf(frame), state, { hands }, 3, `${id}.past`);
+      expect(past.distanceM, `${id} past the reading place`).toBeLessThan(record.distanceM - step);
+      expect(past.letterHeightM).toBeLessThan(record.letterHeightM);
+      expect(past.capitalPx, `${id}: a capital past the reading place`).toBeLessThanOrEqual(record.capitalPx * (1 + 1e-9));
+      // By pixel: no higher than at the reading place, within the one pixel at each edge that a frame's raster gives.
+      expect(past.lettersHighPx, `${id}: ${past.lettersHighPx} px past the reading place, ${record.lettersHighPx} px at it`).toBeLessThanOrEqual(record.lettersHighPx + 2);
+      records.push(past);
+    }
+    /** Every point of the walker's path, area after area, as the layout has it. */
+    const route = sources.layout.areas.flatMap((area) => area.path.map((point) => point.p));
+    /** The inputs that turn him at `state` toward a point of the path and walk him on. */
+    const toward = (state, p, held) => {
+      const turnDeg = headingOf(p[0] - state.walker.feet[0], p[2] - state.walker.feet[2]) - lookOf(state.walker.head.q).yawDeg;
+      return [{ tick: state.tick, ...held, move: { forward: 1 }, turnDeg }, { tick: state.tick + 1, ...held, move: { forward: 1 } }];
+    };
+    const onPlan = (a, b) => Math.hypot(a[0] - b[0], a[2] - b[2]);
+
+    // The dropped words, above the thing where it lies: he walks to the dock and takes every thing in its hand,
+    // so that no words to take one float there; he lets one down on the floor ahead of him, keeps the others
+    // where he took them, and stands until its words show; then he looks down at them.
+    const stateAtTick = (tick) => stateAt(frameOf(tick));
+    for (const item of config.messages.items) {
+      const id = `${item.thing}.dropped`;
+      const tool = node.world.table.tools.find((t) => t.id === item.thing);
+      const hand = config.hands.items[item.thing].hand;
+      expect(HAND_NAMES).toContain(hand);
+      expect((await load([walk])).presetBuilt).toBe(true);
+      let state = await stateAt(0);
+      const bound = config.clock.tickHz * config.messages.returnSeconds;
+      while (state.walker.table.at !== tool.foundIn && state.tick < bound) state = await stateAtTick(state.tick + 1);
+      expect(state.walker.table.at, id).toBe(tool.foundIn);
+      const stand = { tick: state.tick + 1, hands };
+      await load([walk, stand]);
+      state = await stateAtTick(stand.tick + 1);
+      const taken = Object.fromEntries(config.messages.items.map((other) => [config.hands.items[other.thing].hand, inRig(state, gripPoint(node.world, node.world.table.tools.find((t) => t.id === other.thing), state.slots[HANDS].things[other.thing].pose))]));
+      expect(Object.keys(taken).sort()).toEqual([...HAND_NAMES].sort());
+      const reach = (point) => ({ ...taken, [hand]: inRig(state, point) });
+      const grip = (closed) => Object.fromEntries(HAND_NAMES.map((name) => [name, closed || name !== hand]));
+      const take = { tick: state.tick + 1, hands: taken, grip: grip(true) };
+      await load([walk, stand, take]);
+      state = await stateAtTick(take.tick + 1);
+      for (const other of config.messages.items) expect(state.walker.table.tools[other.thing], `${id}: the ${other.thing}`).toBe('hand');
+      // Down ahead of him, a reach above the floor and as far ahead as the words are read from.
+      const feet = state.walker.feet;
+      const way = lookOf(state.walker.head.q).yawDeg;
+      const aheadM = read / 2;
+      const down = [feet[0] - Math.sin((way * Math.PI) / 180) * aheadM, feet[1] + n.reachM * 2, feet[2] - Math.cos((way * Math.PI) / 180) * aheadM];
+      const carry = { tick: state.tick + 1, hands: reach(down), grip: grip(true) };
+      const open = { ...carry, tick: carry.tick + 2, grip: grip(false) };
+      const held = { hands: { ...taken, [hand]: hands[hand] }, grip: grip(false) };
+      const rest = { tick: open.tick + 2, ...held };
+      const base = [walk, stand, take, carry, open, rest];
+      await load(base);
+      state = await stateAtTick(rest.tick + 1);
+      expect(state.walker.table.tools[tool.id], id).toBe('down');
+      const wordsOf = (s) => s.slots[HANDS].messages.find((m) => m.id === id);
+      expect(wordsOf(state).showing, `${id} at once`).toBe(false);
+      const until = state.tick + bound;
+      while (!wordsOf(state).showing && state.tick < until) state = await stateAtTick(state.tick + 1);
+      expect(wordsOf(state).showing, id).toBe(true);
+      expect(wordsOf(state).text).toBe(item.dropped);
+      // Above the thing where it lies, and nowhere beside it.
+      const lies = state.slots[HANDS].things[tool.id].pose.p;
+      expect(wordsOf(state).at[1]).toBeGreaterThan(lies[1]);
+      expect([wordsOf(state).at[0], wordsOf(state).at[2]]).toEqual([lies[0], lies[2]]);
+      records.push(await lookAndRead(id, item.dropped, base, state.tick + 1, state, held));
+
+      // The same words once more for a walker gone far: he walks on along his path, to its first point more than
+      // messages.dropFarM from the thing, until the words show at reading distance, toward the thing; there he
+      // stops, turns to them and looks.
+      const farId = `${id}.far`;
+      const farOf = (s) => s.slots[HANDS].messages.find((m) => m.id === farId);
+      expect(farOf(state).showing, `${farId} near the thing`).toBe(false);
+      const on = route.find((p) => onPlan(p, lies) > config.messages.dropFarM && onPlan(p, route[0]) > onPlan(lies, route[0]));
+      expect(on, farId).toBeDefined();
+      const going = [...base, ...toward(state, on, held)];
+      await load(going);
+      const farBound = state.tick + bound;
+      let walked = 0;
+      while (!farOf(state).showing && state.tick < farBound) {
+        const before = state.walker.head.p;
+        state = await stateAtTick(state.tick + 1);
+        walked = Math.max(walked, apartOf(before, state.walker.head.p));
+      }
+      expect(farOf(state).showing, farId).toBe(true);
+      expect(farOf(state).text).toBe(item.dropped);
+      expect(farOf(state).floats).toBe('far');
+      expect(onPlan(state.walker.head.p, lies), `${farId}: the walker from the thing`).toBeGreaterThan(config.messages.dropFarM);
+      // Toward the thing: the line's middle lies on the plan between his eyes and the thing.
+      const [toWords, toThing] = [farOf(state).at, lies].map((p) => headingOf(p[0] - state.walker.head.p[0], p[2] - state.walker.head.p[2]));
+      expect(Math.abs(((toWords - toThing + 540) % 360) - 180), `${farId}: toward the thing`).toBeLessThan((Math.atan2(walked, read) * DEG) + 1e-6);
+      const far = await lookAndRead(farId, item.dropped, going, state.tick, state, held);
+      // At reading distance from his eyes, within what he walks between two frames, with the engine's own capital.
+      expect(Math.abs(far.distanceM - read), `${farId} is ${far.distanceM} m from the eyes`).toBeLessThanOrEqual(walked);
+      expect(far.letterHeightM).toBe(config.engine.wordsLetterHeightM);
+      records.push(far);
+    }
+
+    // The lines at the shut way forward (kit/02-SUBJECT.md, The pick-up messages): he takes nothing and walks his
+    // path, point after point, until the table has him at the way that is shut for want of his things. A line for
+    // each thing he left shows there; he stops, turns to each and looks. The lines stand one over the other.
+    const way = shutWay(node.world);
+    expect(way).not.toBeNull();
+    let shutWayRecord = null;
+    {
+      let state = await (async () => { await load([walk]); return stateAt(0); })();
+      const steps = [];
+      // No longer than the whole of his path takes twice over at a walk.
+      const bound = (2 * config.clock.tickHz * route.slice(1).reduce((sum, p, i) => sum + onPlan(p, route[i]), 0)) / config.walk.walkSpeedMps;
+      const perFrameM = config.walk.walkSpeedMps / config.clock.captureFps;
+      const curtain = shutSolid(node.world);
+      expect(curtain, 'the solid that shuts the way').not.toBeNull();
+      const offCurtain = (s) => nearestOn(curtain, s.walker.head.p).awayM;
+      const shutShows = (s) => s.slots[HANDS].messages.some((m) => m.floats === 'shut way' && m.showing);
+      // The tick at which the table has him in the state before the shut way, and how far from the solid he is then.
+      let stepped = null;
+      for (const p of route.slice(1)) {
+        if (shutShows(state)) break;
+        steps.push(...toward(state, p, { hands }));
+        await load(steps);
+        let apart = Infinity;
+        // On toward the point until he is as near to it as he gets.
+        while (!shutShows(state) && onPlan(state.walker.feet, p) < apart && state.tick < bound) {
+          apart = onPlan(state.walker.feet, p);
+          if (stepped === null && state.walker.table.at === way.from) stepped = { tick: state.tick, offM: offCurtain(state) };
+          // No line of the shut way while he is farther from its solid than reading distance, whatever the table's state.
+          expect(offCurtain(state), `no line of the shut way at tick ${state.tick}`).toBeGreaterThan(read);
+          state = await stateAtTick(state.tick + 2);
+        }
+      }
+      expect(state.walker.table.at, 'the walker at the shut way').toBe(way.from);
+      // The table stepped into that state well before the solid; the lines waited until he was within reading distance of it.
+      expect(stepped, 'the table in the state before the shut way, and no line yet').not.toBeNull();
+      expect(stepped.offM).toBeGreaterThan(read);
+      expect(offCurtain(state)).toBeLessThanOrEqual(read);
+      expect(offCurtain(state)).toBeGreaterThan(read - perFrameM);
+      shutWayRecord = { tableSteppedAtTick: stepped.tick, tableSteppedOffSolidM: stepped.offM, linesShowAtTick: state.tick, linesShowOffSolidM: offCurtain(state), solid: curtain.name };
+      const lines = config.messages.items.map((item) => ({ item, id: `${item.thing}.leftBehind` }));
+      const lineOf = (id) => state.slots[HANDS].messages.find((m) => m.id === id);
+      for (const { item, id } of lines) {
+        expect(way.wants).toContain(item.thing);
+        expect(lineOf(id).showing, id).toBe(true);
+        expect(lineOf(id).text).toBe(item.leftBehind);
+        expect(lineOf(id).floats).toBe('shut way');
+      }
+      const lineM = config.engine.wordsLetterHeightM + n.wordsLineGapM;
+      const perLinePx = (perM * lineM) / read;
+      // Each line is read with the rows of its neighbours left out: a line stands a letter and a gap from the next.
+      const rowsUp = lineM / config.engine.wordsLetterHeightM / 2 + 0.25;
+      const stacked = [...lines].sort((a, b) => lineOf(a.id).at[1] - lineOf(b.id).at[1]);
+      for (const [i, { item, id }] of stacked.entries()) {
+        if (i > 0) expect(lineOf(id).at[1] - lineOf(stacked[i - 1].id).at[1], `${id} over ${stacked[i - 1].id}`).toBeCloseTo(lineM, 9);
+        // Before the solid that shuts the way, where he looks as he comes: nearer to his eyes than the solid is, and not in it.
+        const lineAt = lineOf(id).at;
+        expect(nearestOn(curtain, lineAt).awayM, `${id} before the solid`).toBeGreaterThan(0);
+        expect(onPlan(lineAt, state.walker.head.p), `${id} nearer than the solid`).toBeLessThan(offCurtain(state) + perFrameM);
+        const record = await lookAndRead(id, item.leftBehind, steps, state.tick, state, { hands }, rowsUp);
+        // At reading distance from his eyes or a letter's height before the solid's face, within what he walks in a frame and the lift of a stacked line.
+        expect(record.distanceM, `${id} is ${record.distanceM} m from the eyes`).toBeGreaterThan(read - config.engine.wordsLetterHeightM - 2 * perFrameM);
+        expect(record.distanceM).toBeLessThan(Math.hypot(read + perFrameM, lineM * i) + 1e-9);
+        expect(record.letterHeightM).toBe(config.engine.wordsLetterHeightM);
+        records.push(record);
+        if (i > 0) continue;
+        // In the frame that looks at the lowest line: the rows that hold letters, from its middle up to the middle
+        // of the highest, fall into as many runs as there are lines, with rows that hold none between them. No
+        // line lies across another.
+        const { px, cx, cy, capitalPx, halfPx, warmest } = lastRead;
+        const rows = [];
+        for (let y = Math.round(cy); y >= Math.max(0, Math.round(cy - perLinePx * (stacked.length - 1))); y -= 1) {
+          let warm = false;
+          for (let x = Math.max(0, Math.floor(cx - halfPx - 2 * capitalPx)); x <= Math.min(size.width - 1, Math.ceil(cx + halfPx + 2 * capitalPx)) && !warm; x += 1) { const [r, , b] = px(x, y); warm = r - b > warmest / 2; }
+          rows.push(warm);
+        }
+        const runs = rows.filter((warm, at) => warm && (at === 0 || !rows[at - 1])).length;
+        expect(runs, `the lines at the shut way stand in ${runs} runs of rows`).toBe(stacked.length);
+      }
+    }
+    // Every pair of lines at the shut way stands one over the other with empty rows between (the lead's ruling of
+    // Dec 3, 2026, 6:51 AM MT). Left behind with left behind is read above. Here: dropped with left behind (he
+    // takes the first thing only, carries it to the solid that shuts the way and lets it down before it), and
+    // dropped with dropped (he takes every thing, carries all there and lets all down before it). Each line is
+    // read, and in each frame the rows that hold warm pixels, over the whole frame, fall into as many runs as
+    // lines stand there.
+    const pairs = [];
+    for (const carried of [config.messages.items.slice(0, 1), config.messages.items]) {
+      const pair = carried.length < config.messages.items.length ? 'dropped-leftBehind' : 'dropped-dropped';
+      const handOf = (item) => config.hands.items[item.thing].hand;
+      const toolOfItem = (item) => node.world.table.tools.find((t) => t.id === item.thing);
+      expect((await load([walk])).presetBuilt).toBe(true);
+      let state = await stateAt(0);
+      const dockBound = config.clock.tickHz * config.messages.returnSeconds;
+      while (state.walker.table.at !== toolOfItem(carried[0]).foundIn && state.tick < dockBound) state = await stateAtTick(state.tick + 1);
+      expect(state.walker.table.at, pair).toBe(toolOfItem(carried[0]).foundIn);
+      const stand = { tick: state.tick + 1, hands };
+      await load([walk, stand]);
+      state = await stateAtTick(stand.tick + 1);
+      const closed = Object.fromEntries(HAND_NAMES.map((name) => [name, carried.some((item) => handOf(item) === name)]));
+      const open = Object.fromEntries(HAND_NAMES.map((name) => [name, false]));
+      const take = { tick: state.tick + 1, hands: { ...hands, ...Object.fromEntries(carried.map((item) => [handOf(item), inRig(state, gripPoint(node.world, toolOfItem(item), state.slots[HANDS].things[item.thing].pose))])) }, grip: closed };
+      await load([walk, stand, take]);
+      state = await stateAtTick(take.tick + 1);
+      for (const item of config.messages.items) expect(state.walker.table.tools[item.thing], `${pair}: the ${item.thing}`).toBe(carried.includes(item) ? 'hand' : 'found');
+
+      // On along his path, what he took in his hands, until his eyes are within reading distance of the solid.
+      const carry = { hands, grip: closed };
+      const steps = [walk, stand, take];
+      const curtain = shutSolid(node.world);
+      const offCurtain = (s) => nearestOn(curtain, s.walker.head.p).awayM;
+      const bound = state.tick + (2 * config.clock.tickHz * route.slice(1).reduce((sum, p, i) => sum + onPlan(p, route[i]), 0)) / config.walk.walkSpeedMps;
+      const stridePerFrameM = config.walk.walkSpeedMps / config.clock.captureFps;
+      // From the point of his path he stands nearest, on.
+      const nearest = route.reduce((best, p, i) => (onPlan(p, state.walker.feet) < onPlan(route[best], state.walker.feet) ? i : best), 0);
+      for (const p of route.slice(nearest + 1)) {
+        if (offCurtain(state) <= read) break;
+        steps.push(...toward(state, p, carry));
+        await load(steps);
+        let apart = Infinity;
+        while (offCurtain(state) > read && onPlan(state.walker.feet, p) < apart && state.tick < bound) {
+          apart = onPlan(state.walker.feet, p);
+          // As many frames at once as he can walk without coming within reading distance of the solid or passing the point.
+          const frames = Math.max(1, Math.floor(Math.min(offCurtain(state) - read, apart) / stridePerFrameM) - 1);
+          state = await stateAtTick(tickOf(frameOf(state.tick) + frames));
+        }
+      }
+      expect(offCurtain(state), `${pair}: at the solid`).toBeLessThanOrEqual(read);
+      expect(state.walker.table.at, pair).toBe(way.from);
+
+      // He stops there and lets down what he carries: before the solid, half the reading distance ahead, each thing on its hand's side.
+      const stop = { tick: state.tick + 1, ...carry };
+      await load([...steps, stop]);
+      state = await stateAtTick(stop.tick + 1);
+      const feet = state.walker.feet;
+      const wayRad = (lookOf(state.walker.head.q).yawDeg * Math.PI) / 180;
+      const downOf = (i) => {
+        const side = (i - (carried.length - 1) / 2) * config.walk.bodyWidthM;
+        return [feet[0] - Math.sin(wayRad) * (read / 2) + Math.cos(wayRad) * side, feet[1] + n.reachM * 2, feet[2] - Math.cos(wayRad) * (read / 2) - Math.sin(wayRad) * side];
+      };
+      const reached = { ...hands, ...Object.fromEntries(carried.map((item, i) => [handOf(item), inRig(state, downOf(i))])) };
+      const reach = { tick: state.tick + 1, hands: reached, grip: closed };
+      const lets = { tick: reach.tick + 2, hands: reached, grip: open };
+      const rest = { tick: lets.tick + 2, hands, grip: open };
+      const base = [...steps, stop, reach, lets, rest];
+      await load(base);
+      state = await stateAtTick(rest.tick + 1);
+      for (const item of carried) {
+        expect(state.walker.table.tools[item.thing], `${pair}: the ${item.thing}`).toBe('down');
+        // Before the solid, not in it or past it.
+        expect(nearestOn(curtain, state.slots[HANDS].things[item.thing].pose.p).awayM, `${pair}: the ${item.thing} lies before the solid`).toBeGreaterThan(0);
+        // At once: its words above it are not yet due.
+        expect(state.slots[HANDS].messages.find((m) => m.id === `${item.thing}.dropped`).showing).toBe(false);
+      }
+      const standing = state.slots[HANDS].messages.filter((m) => m.floats === 'shut way' && m.showing);
+      expect(standing.map((m) => m.id).sort(), pair).toEqual(config.messages.items.map((item) => (carried.includes(item) ? `${item.thing}.dropped.shutWay` : `${item.thing}.leftBehind`)).sort());
+      expect(standing.length).toBe(config.messages.items.length);
+      const rowsUp = (config.engine.wordsLetterHeightM + n.wordsLineGapM) / config.engine.wordsLetterHeightM / 2 + 0.25;
+      for (const m of standing) {
+        const record = await lookAndRead(m.id, m.text, base, state.tick + 1, state, { hands, grip: open }, rowsUp, `pair.${pair}.${m.id}`);
+        const { px, warmest } = lastRead;
+        const rows = [];
+        for (let y = 0; y < size.height; y += 1) {
+          let warm = false;
+          for (let x = 0; x < size.width && !warm; x += 1) { const [r, , b] = px(x, y); warm = r - b > warmest / 2; }
+          rows.push(warm);
+        }
+        const runs = rows.filter((warm, at) => warm && (at === 0 || !rows[at - 1])).length;
+        expect(runs, `${pair}, looking at ${m.id}: the lines stand in ${runs} runs of rows`).toBe(standing.length);
+        pairs.push({ pair, ...record, runsOfRows: runs, firstWarmRow: rows.indexOf(true), lastWarmRow: rows.lastIndexOf(true), emptyRowsBetween: rows.slice(rows.indexOf(true), rows.lastIndexOf(true) + 1).filter((warm) => !warm).length });
+      }
+    }
+
+    // The brightest and the darkest place a start message floats in, of those read here.
+    const byGround = [...records].sort((a, b) => a.groundBrightness - b.groundBrightness);
+    writeOut(out('reading.json'), `${JSON.stringify({ view: 'desktop', format: size, widthOfViewDegrees: config.formats.captureFovDegrees, readDistanceM: read, letterHeightM: config.engine.wordsLetterHeightM, darkestPlace: byGround[0].message, brightestPlace: byGround.at(-1).message, emulator: 'not read by this test', shutWay: shutWayRecord, pairsAtTheShutWay: pairs, messages: records }, null, 2)}\n`);
+    // Each thing's start message at and past its reading place, its dropped words above it and far, its line at the shut way.
+    expect(records.length).toBe(5 * config.messages.items.length);
+    expect(said).toEqual([]);
+  }, TEST_MS);
+});

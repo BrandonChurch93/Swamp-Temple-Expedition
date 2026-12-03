@@ -11,9 +11,10 @@ import { floorAt, makeState, makeWorld, slotOf, stepState, stillInputs } from '.
 import { actsFrom } from '../../walk/step.ts';
 import { allActs } from '../../walk/table.ts';
 import type { ActRow } from '../../walk/types.ts';
-import { carriedOf, takesOf, type GoneSlot } from './takes.ts';
+import { carriedOf, heldOf, takesOf, wallParts, type GoneSlot } from './takes.ts';
 import { idleSystem } from '../../walk/testworld.ts';
-import { actsOn, areaOf, groundOf, joinsOf, partRows, poseOf, routeAreas, shapeOf, slotAt, statesOf, thingsOf, walkShape, wayOf, wayTo, type FarArea, type Mechanism, type Reach } from './blockout.ts';
+import { actsOn, areaOf, FLOOR_KINDS, groundOf, holds, joinsOf, partRows, poseOf, routeAreas, shapeOf, slotAt, statesOf, thingsOf, walkShape, wayOf, wayTo, type FarArea, type Mechanism, type OwnPart, type Reach } from './blockout.ts';
+import { BY_WALKER, TOOL_IN_HAND, TOOL_RIDES } from './words.ts';
 
 const EPS = 1e-9;
 const same = (a: readonly number[], b: readonly number[]): boolean => a.length === b.length && a.every((v, i) => Math.abs(v - b[i]) <= EPS);
@@ -27,17 +28,19 @@ export const FAR_UNITS = (sources: WalkSources): string[] => {
 };
 
 /** What a thing the state moves is drawn as, in the place of the layout's rest: its sizes and its place. */
-export interface Moved { size: readonly number[]; p: readonly number[] }
+/** Where a state has a thing, and its sizes there as a box; `asLaid` for a thing that keeps the layout's own shape and only stands elsewhere. */
+export interface Moved { size: readonly number[]; p: readonly number[]; asLaid?: boolean }
 
 /**
  * Every thing world/layout.json names for the unit is drawn once, at its size and place (or where `moved` says
  * the state has it; `gone` names the parts the state has taken away), and the list has no fault of the contract.
  */
-export function drawnFaults(sources: WalkSources, unit: string, list: DrawList, moved: Record<string, Moved> = {}, gone: readonly string[] = []): string[] {
+export function drawnFaults(sources: WalkSources, unit: string, list: DrawList, moved: Record<string, Moved> = {}, gone: readonly string[] = [], own: readonly string[] = []): string[] {
   const faults = [...faultsOf(list, Object.keys(sources.config.units))];
   const standIns = standInsOf(list);
   for (const s of standIns) if (s.unit !== unit) faults.push(`${s.part}: its unit is ${s.unit}, not ${unit}`);
-  const known = new Set<string>();
+  // A part of the unit's own (`own`) is no thing of the layout: the unit's test holds where it stands.
+  const known = new Set<string>(own);
   for (const thing of thingsOf(sources, unit)) {
     known.add(thing.part);
     const drawn = standIns.filter((s) => s.part === thing.part);
@@ -48,7 +51,7 @@ export function drawnFaults(sources: WalkSources, unit: string, list: DrawList, 
     const at = moved[thing.part];
     const p = at ? at.p : poseOf(thing.solid).p;
     if (!same(s.pose.p, p)) faults.push(`${thing.part}: it stands at ${s.pose.p.join(', ')}, not at ${p.join(', ')}`);
-    if (at && want.kind !== 'water') {
+    if (at && !at.asLaid && want.kind !== 'water') {
       if (s.shape.kind !== 'box' || !same(s.shape.size, at.size)) faults.push(`${thing.part}: its sizes are not ${at.size.join(', ')}`);
       continue;
     }
@@ -74,7 +77,7 @@ export function drawnFaults(sources: WalkSources, unit: string, list: DrawList, 
 
 /** The floors of an area as the layout lists them: what stands in for a neighbour's ground in a test. */
 function layoutFloors(area: FarArea): Ground {
-  const floors = area.solids.filter((s) => ['floor', 'step', 'platform'].includes(s.kind) && !s.moves && s.size !== undefined).map((s) => ({ id: `${area.id}/${s.name}`, shape: walkShape(s) }));
+  const floors = area.solids.filter((s) => FLOOR_KINDS.includes(s.kind) && !s.moves && s.size !== undefined).map((s) => ({ id: `${area.id}/${s.name}`, shape: walkShape(s) }));
   return { floors, solids: [], waters: [], places: [] };
 }
 
@@ -140,13 +143,13 @@ export function frameFaults(draw: (tick: number) => DrawList, ticks: readonly nu
 }
 
 /** The folder's parts.json is the list of what its draw.ts draws: the same ids, each row a stand-in in the form of the tools. */
-export function partsFaults(sources: WalkSources, unit: string, file: unknown, list: DrawList): string[] {
+export function partsFaults(sources: WalkSources, unit: string, file: unknown, list: DrawList, own: readonly OwnPart[] = [], others: readonly string[] = []): string[] {
   const faults: string[] = [];
-  const want = partRows(sources, unit);
+  const want = partRows(sources, unit, own, others);
   if (JSON.stringify(file) !== JSON.stringify(want)) faults.push('parts.json is not the list the layout gives');
   const rows = (file as { parts?: { id: string }[] }).parts ?? [];
   const drawn = new Set(standInsOf(list).map((s) => s.part));
-  for (const row of rows) if (!drawn.has(row.id)) faults.push(`${row.id}: a row of parts.json that draw.ts does not draw at rest`);
+  for (const row of rows) if (!drawn.has(row.id) && !own.some((o) => o.part === row.id)) faults.push(`${row.id}: a row of parts.json that draw.ts does not draw at rest`);
   for (const part of drawn) if (!rows.some((r) => r.id === part)) faults.push(`${part}: drawn, and no row of parts.json`);
   if (new Set(rows.map((r) => r.id)).size !== rows.length) faults.push('an id stands twice in parts.json');
   for (const row of rows) if (/\s/.test(row.id)) faults.push(`${row.id}: a space in an id`);
@@ -182,23 +185,29 @@ export function takeFaults(sources: WalkSources, world: World, unit: string, mec
   const seed = sources.config.seed;
   const takes = takesOf(sources, world.table, unit).filter((t) => t.gone);
   if (takes.length === 0) faults.push(`no act of the table takes a thing of ${unit} away`);
-  // What the hands carry off is drawn until they have it, and stops nobody's body either way.
+  // What the hands carry off is the hands' to draw in every state: the unit draws none of it, and it stops nobody's body either way.
   const carried = carriedOf(sources, world.table, unit);
   const own = statesOf(world.table, sources, unit);
   const atTheEnd = world.table.areas[world.table.areas.length - 1].states;
   let most = 0;
   for (const state of own.concat(atTheEnd)) {
     const way = wayTo(world.table, seed, state.id);
-    const gone = takes.concat(carried).filter((t) => way.some((r) => r.area === areaOf(sources, unit).id && actsOn(r, t.verb, t.thing))).flatMap((t) => t.parts.map((p) => p.part));
-    most = Math.max(most, gone.length);
+    const cut = takes.concat(carried).filter((t) => way.some((r) => r.area === areaOf(sources, unit).id && actsOn(r, t.verb, t.thing))).flatMap((t) => t.parts.map((p) => p.part));
+    most = Math.max(most, cut.length);
+    // What is cut into and held in the way (takes.ts, `heldOf`) stands until the table has stood where the fight is over.
+    const held = heldOf(sources, world.table, unit);
+    const over = held.until.includes(state.id) || way.some((r) => held.until.includes(r.from));
+    const gone = cut.filter((id) => over || !held.parts.includes(id));
     const slot = slotAt(mech, world, seed, state.id);
     const list = drawAt(slot);
-    for (const fault of drawnFaults(sources, unit, list, {}, gone)) faults.push(`${state.id}: ${fault}`);
+    const hands = carried.flatMap((t) => t.parts.map((p) => p.part));
+    for (const fault of drawnFaults(sources, unit, list, {}, [...new Set([...gone, ...hands])], wallParts(world, unit).map((wall) => wall.own.part))) faults.push(`${state.id}: ${fault}`);
     const drawn = new Set(standInsOf(list).map((s) => s.part));
     const solid = new Set(movingAt(slot).filter((m) => m.solid).map((m) => m.id));
     for (const take of takes.concat(carried)) for (const part of take.parts) {
       const away = gone.includes(part.part);
-      if (drawn.has(part.part) === away) faults.push(`${state.id}: "${part.name}" is ${away ? 'still drawn' : 'not drawn'}`);
+      if (carried.includes(take)) { if (drawn.has(part.part)) faults.push(`${state.id}: "${part.name}" is drawn, and it is the hands' to draw`); }
+      else if (drawn.has(part.part) === away) faults.push(`${state.id}: "${part.name}" is ${away ? 'still drawn' : 'not drawn'}`);
       if (!carried.includes(take) && solid.has(part.name) === away) faults.push(`${state.id}: "${part.name}" ${away ? 'still stops the body' : 'does not stop the body'}`);
     }
   }
@@ -206,13 +215,51 @@ export function takeFaults(sources: WalkSources, world: World, unit: string, mec
   return faults;
 }
 
+
+/**
+ * Where a test stands the walker for a state of the table: at the first point of the layout's path of the area that
+ * lies in no place a going of this state leads to by his feet, so that the walk takes no step of its own. Where that point lies
+ * in no place of a state of the unit (`unit`: their ids; the stair down to the flooded room), he stands at the
+ * first such point in a place of the state itself, or else of a state of the unit, where there is one, so that he
+ * stands in the room the table speaks of.
+ */
+export function standOf(world: World, area: { path: readonly { p: readonly number[] }[] }, at: string, unit: readonly string[]): readonly number[] | undefined {
+  // A going that the walker's eyes tell against the water (types.ts, ActRow.head) leads to no other place: both states are one.
+  const leads = actsFrom(world.table, at).filter((r) => r.by === BY_WALKER && r.thing === undefined && r.head === undefined).map((r) => r.to);
+  const within = (states: (state: string) => boolean, p: readonly number[]): boolean => world.ground.places.some((pl) => states(pl.state) && inside(pl.shape, p[0], p[2]));
+  const free = area.path.map((x) => x.p).filter((p) => !within((state) => leads.includes(state), p));
+  const ofUnit = (state: string): boolean => unit.includes(state);
+  if (free.length === 0 || within(ofUnit, free[0])) return free[0];
+  return free.find((p) => within((state) => state === at, p)) ?? free.find((p) => within(ofUnit, p)) ?? free[0];
+}
+/**
+ * Every point of the path at which a test stands the walker for a state of the table: the one `standOf` gives, and
+ * after it every other point of the path that lies in a place of the state itself and in no place a going of the
+ * state leads to (the stop before a thing to cut, a body's width from it).
+ */
+export function standsOf(world: World, area: { path: readonly { p: readonly number[] }[] }, at: string, unit: readonly string[]): (readonly number[])[] {
+  const first = standOf(world, area, at, unit);
+  if (!first) return [];
+  const leads = actsFrom(world.table, at).filter((r) => r.by === BY_WALKER && r.thing === undefined && r.head === undefined).map((r) => r.to);
+  const within = (states: (state: string) => boolean, p: readonly number[]): boolean => world.ground.places.some((pl) => states(pl.state) && inside(pl.shape, p[0], p[2]));
+  const more = area.path.map((x) => x.p).filter((p) => p !== first && !within((state) => leads.includes(state), p) && within((state) => state === at, p));
+  return [first, ...more.filter((p, i) => more.findIndex((q) => q.every((v, k) => v === p[k])) === i && !p.every((v, k) => v === first[k]))];
+}
+/** A hand's point drawn back from a thing: a body's width behind where he stands, away from the thing, at the hand's own height. */
+export function drawnBack(sources: WalkSources, stand: readonly number[], thing: readonly number[], hand: readonly number[]): number[] {
+  const [dx, dz] = [stand[0] - thing[0], stand[2] - thing[2]];
+  const far = Math.hypot(dx, dz);
+  const by = sources.config.walk.bodyWidthM as number;
+  return far === 0 ? [stand[0], hand[1], stand[2]] : [stand[0] + (dx / far) * by, hand[1], stand[2] + (dz / far) * by];
+}
 /**
  * The report of a unit's acts, at every state of the table that names one: the walker stands in the area with no
  * tool in his hand, then the hand that holds the row's tool comes into the reach shape (or a hand closes in it),
  * and the table must hear that act once and no other act on a thing. A row of the state on a thing that is another
  * folder's (a creature, a thing the hands carry) must not be heard at all, with every tool at the thing and a hand closed.
  */
-export function reportFaults<S>(sources: WalkSources, sys: System<S>, unit: string, reachesOf: (slot: S, world: World) => Reach[], foreign: (row: ActRow) => boolean): string[] {
+/** `handStays` is the check as it stood before: the hand is not drawn back where it rests in the shape (a broken copy, for the tests). */
+export function reportFaults<S>(sources: WalkSources, sys: System<S>, unit: string, reachesOf: (slot: S, world: World) => Reach[], foreign: (row: ActRow) => boolean, handStays = false): string[] {
   const faults: string[] = [];
   const w = makeWorld(sources, [sys as System]);
   const seed = sources.config.seed;
@@ -221,24 +268,31 @@ export function reportFaults<S>(sources: WalkSources, sys: System<S>, unit: stri
   const hands = Object.keys(stillInputs(w).hands) as HandName[];
   let heard = 0;
   for (const at of statesOf(w.table, sources, unit)) {
-    const rows = actsFrom(w.table, at.id).filter((r) => r.by === 'walker' && r.thing !== undefined);
+    const rows = actsFrom(w.table, at.id).filter((r) => r.by === BY_WALKER && r.thing !== undefined);
     if (rows.length === 0) continue;
-    // He stands at a point of the path that lies in no place a going of this state leads to, so that the walk takes no step of its own.
-    const leads = actsFrom(w.table, at.id).filter((r) => r.by === 'walker' && r.thing === undefined).map((r) => r.to);
-    const stand = area.path.map((x) => x.p).find((p) => !w.ground.places.some((pl) => leads.includes(pl.state) && inside(pl.shape, p[0], p[2])));
-    if (!stand) { faults.push(`${at.id}: no point of the path lies outside the places its goings lead to`); continue; }
+    const stands = standsOf(w, area, at.id, statesOf(w.table, sources, unit).map((state) => state.id));
+    if (stands.length === 0) { faults.push(`${at.id}: no point of the path lies outside the places its goings lead to`); continue; }
+    for (const stand of stands) {
     const base = makeState(w, seed, unit);
     // A thing an act of this state gives the walker lies where it is found; every other tool rides or is in a hand.
     const found = actsFrom(w.table, at.id).map((r) => r.gives);
     const tools = (place: (tool: string) => string) => Object.fromEntries(Object.keys(base.walker.table.tools).map((t) => [t, found.includes(t) ? 'found' : place(t)]));
     const placed = { ...base, walker: { ...base.walker, rig: { ...base.walker.rig, p: [...stand] }, feet: [...stand], table: { ...base.walker.table, at: at.id, tools: tools(() => 'rides') } } } as WorldState;
-    const rested = stepState(w, placed, stillInputs(w)).state;
+    // He rests standing. Where the state does not hold him so and he stands in water, it is a state under the water
+    // (the walk tells it by his eyes against the surface): he rests with his eyes halfway down the water at his feet.
+    let rest = stillInputs(w);
+    let rested = stepState(w, placed, rest).state;
+    if (rested.walker.table.at !== at.id && rested.walker.depthM > 0) {
+      rest = { ...rest, head: { ...rest.head, p: [rest.head.p[0], rested.walker.depthM / 2, rest.head.p[2]] } };
+      rested = stepState(w, placed, rest).state;
+    }
     if (rested.walker.table.at !== at.id) { faults.push(`${at.id}: the walker at rest left the state for ${rested.walker.table.at}`); continue; }
-    const thingActs = (state: WorldState, inputs: TickInputs, ticks: number): string[] => {
+    // `first`, where given, is what the first tick is stepped with, before the ticks with `inputs`.
+    const thingActs = (state: WorldState, inputs: TickInputs, ticks: number, first?: TickInputs): string[] => {
       const acts: string[] = [];
       let s = state;
-      for (let i = 0; i < ticks; i += 1) {
-        const stepped = stepState(w, s, inputs);
+      for (let i = first ? -1 : 0; i < ticks; i += 1) {
+        const stepped = stepState(w, s, i < 0 ? first! : inputs);
         s = stepped.state;
         // One act of the table gives several events of a tick (the going, each mechanism it sets off): it is counted once a tick.
         // Only the acts on a thing are a folder's to report.
@@ -251,13 +305,13 @@ export function reportFaults<S>(sources: WalkSources, sys: System<S>, unit: stri
     const reaches = reachesOf(slotOf<S>(rested, unit), w);
     for (const row of rows) {
       const tool = row.needs?.inHand?.[0];
-      const inHand = { ...rested, walker: { ...rested.walker, table: { ...rested.walker.table, tools: tools((t) => (tool === undefined || t === tool ? 'hand' : 'rides')) } } } as WorldState;
+      const inHand = { ...rested, walker: { ...rested.walker, table: { ...rested.walker.table, tools: tools((t) => (tool === undefined || t === tool ? TOOL_IN_HAND : TOOL_RIDES)) } } } as WorldState;
       const reach = reaches.find((r) => r.verb === row.verb && r.thing === row.thing);
       if (foreign(row)) {
         if (reach) faults.push(`${at.id}: a reach shape stands for "${row.verb} ${row.thing}", which is another folder's to report`);
         const named = area.solids.filter((s) => s.size !== undefined && row.thing!.toLowerCase().split(/[^a-z0-9]+/).every((word) => s.name.toLowerCase().split(/[^a-z0-9]+/).includes(word)));
         for (const solid of named) for (const hand of hands) {
-          const inputs = withHandAt(stillInputs(w), rested.walker.rig, hand, solid.centre);
+          const inputs = withHandAt(rest, rested.walker.rig, hand, solid.centre);
           const acts = thingActs(inHand, { ...inputs, grip: { ...inputs.grip, [hand]: true } }, 3);
           if (acts.length > 0) faults.push(`${at.id}: "${row.verb} ${row.thing}" is another folder's, and ${unit} reported ${acts.join(', ')}`);
         }
@@ -266,10 +320,19 @@ export function reportFaults<S>(sources: WalkSources, sys: System<S>, unit: stri
       if (!reach) { faults.push(`${at.id}: no reach shape stands for "${row.verb} ${row.thing}"`); continue; }
       const configHand = tool === undefined ? undefined : sources.config.hands.items[tool]?.hand;
       const hand = hands.find((h) => h === configHand) ?? hands[0];
-      const inputs = withHandAt(stillInputs(w), rested.walker.rig, hand, reach.shape.centre);
-      const acts = thingActs(inHand, reach.by === 'grip' ? { ...inputs, grip: { ...inputs.grip, [hand]: true } } : inputs, 4);
-      if (acts.length !== 1 || acts[0] !== row.id) faults.push(`${at.id}: "${row.verb} ${row.thing}" was to be reported once, and the table heard [${acts.join(', ')}]`);
+      const inputs = withHandAt(rest, rested.walker.rig, hand, reach.shape.centre);
+      // A tool's act counts as the hand comes into the shape. Where he stands so near that the hand at rest is in
+      // it already (the stop of the path before the thin roots), the hand is drawn back out of it first.
+      let first: TickInputs | undefined;
+      if (!handStays && reach.by === 'tool' && holds(reach.shape, rested.walker.hands[hand].p)) {
+        const back = drawnBack(sources, stand, reach.shape.centre, rested.walker.hands[hand].p);
+        if (holds(reach.shape, back)) { faults.push(`${at.id}, standing at (${stand.join(', ')}): the hand cannot be drawn back out of the shape of "${row.verb} ${row.thing}"`); continue; }
+        first = withHandAt(rest, rested.walker.rig, hand, back);
+      }
+      const acts = thingActs(inHand, reach.by === 'grip' ? { ...inputs, grip: { ...inputs.grip, [hand]: true } } : inputs, 4, first);
+      if (acts.length !== 1 || acts[0] !== row.id) faults.push(`${at.id}, standing at (${stand.join(', ')}): "${row.verb} ${row.thing}" was to be reported once, and the table heard [${acts.join(', ')}]`);
       else heard += 1;
+    }
     }
   }
   if (heard === 0) faults.push(`no act of ${unit} was heard at any state`);

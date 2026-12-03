@@ -1,5 +1,6 @@
 // What the walk's table is made from: the checked config, the two world files and the sound list.
 // The loader of src/core checks the config; this file only names the parts the table reads.
+import type { HandRestKeys } from '../capture/hand-rest.ts';
 import type { ShowcaseConfig } from '../core/config.ts';
 
 export interface LayoutObstacle { name: string; start_point: number[]; start_unit: string; faces?: number[] }
@@ -50,9 +51,13 @@ export interface WalkBuild {
 
 /** The config as the table reads it. */
 export type WalkConfig = ShowcaseConfig & {
+  /** A unit's own numbers, each the build's starting number (config, units.<unit>.build): the table reads the times of UNIT_SECONDS (table.ts). */
+  units: Record<string, { build?: Record<string, unknown> }>;
   danger: { flashSeconds: number; returnCue: string; causes: DangerCause[] };
   walk: {
     eyeHeightM: number; bodyWidthM: number; walkSpeedMps: number; wadeSpeedMps: number; runSpeedMps: number;
+    /** The ground covered by one step (kit/12-SOUND.md: a footstep sounds every one of it). A step of the table is this long (types.ts, ActRow.step). */
+    stepLengthM: number;
     turn: { snapDegrees: number; smoothDegreesPerSecond: number };
     /** The walk's own numbers, each the build's starting number (config, walk.build). */
     build: WalkBuild;
@@ -66,6 +71,8 @@ export type WalkConfig = ShowcaseConfig & {
   };
   creatures: Record<string, BigCreature | SmallCreature[] | string> & { small: SmallCreature[] };
   elevenlabs: { list: { file: string } };
+  /** Where a hand rests that no input moves: the three keys of src/capture/hand-rest.ts, the engine's. */
+  engine: HandRestKeys;
 };
 
 export interface WalkSources {

@@ -4,7 +4,7 @@
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { Pose, System, TickContext, TickInputs, Vec3, World, WorldState } from '../walk/contract.ts';
-import { quatOfYaw, turned } from '../walk/geometry.ts';
+import { headingOf, quatOfYaw, turned } from '../walk/geometry.ts';
 import { readWalkSources } from '../walk/sources-node.ts';
 import { makeState, makeWorld, stepState, stillInputs } from '../walk/state.ts';
 import { wayFloor } from '../walk/testworld.ts';
@@ -22,7 +22,7 @@ export const sources = readWalkSources(ROOT);
 /** The acts that a test asks the stand-in of the scenes to report at the next tick, and what the table said to each. */
 export interface Told { acts: Input[]; said: StepResult[] }
 
-/** The sources with the engine's letter height set to a test's own number, for the tests that run before the engine's key is in the config. */
+/** The sources with the engine's letter height set to a test's own number, so that a test shows the hands read the key and hold no number of their own. */
 export function withLetterHeight(heightM: number): WalkSources {
   const config = sources.config as unknown as { engine?: object };
   return { ...sources, config: { ...sources.config, engine: { ...config.engine, wordsLetterHeightM: heightM } } as unknown as WalkSources['config'] };
@@ -111,6 +111,23 @@ export class Walk {
   to(state: string): this {
     for (const act of wayTo(this.world, this.table.at, state)) this.scene(act);
     if (this.table.at !== state) throw new Error(`The hands' tests: the walker did not get to ${state}, he is at ${this.table.at}.`);
+    return this;
+  }
+
+  /**
+   * The walker walks on his own feet toward a point of the floor, the hands where they are, until he is there or
+   * `until` holds: the table's state is moved by nothing here. The bound is the file's own, no number of the world.
+   */
+  walkTo(p: Vec3, until: (w: this) => boolean = () => false): this {
+    const nearM = sources.config.walk.bodyWidthM / 10;
+    for (let i = 0; i < 20000 && !until(this); i += 1) {
+      const feet = this.state.walker.feet;
+      if (Math.hypot(p[0] - feet[0], p[2] - feet[2]) <= nearM) break;
+      const turnDeg = headingOf(p[0] - feet[0], p[2] - feet[2]) - this.state.walker.rig.yawDeg;
+      const stepped = stepState(this.world, this.state, { ...handInputs(this.world, this.state, {}), move: { forward: 1, right: 0, run: false }, turnDeg });
+      this.state = stepped.state;
+      this.events.push(...stepped.events);
+    }
     return this;
   }
 

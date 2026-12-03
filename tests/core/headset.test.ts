@@ -4,7 +4,7 @@ import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { readRawConfig } from '../../src/core/config-facts.ts';
 import { MAIN_HAND_SIDE, OTHER_HAND_SIDE } from '../../src/capture/hand-side.ts';
-import { HeadsetDevice, PAD_OF_SOURCE, readTracked, type FrameLike, type HeadsetNumbers, type Tracked, type TrackedHand } from '../../src/capture/headset.ts';
+import { HeadsetDevice, PAD_OF_SOURCE, readTracked, TURNS, type FrameLike, type HeadsetNumbers, type Tracked, type TrackedHand } from '../../src/capture/headset.ts';
 import type { Pose, TickInputs } from '../../src/walk/contract.ts';
 
 const ROOT = resolve(__dirname, '..', '..');
@@ -89,6 +89,31 @@ describe('the headset as a device, on written poses', () => {
     for (let i = 0; i < config.clock.tickHz; i += 1) turned += d.take(STILL).turnDeg;
     expect(turned).toBeCloseTo(-config.walk.turn.smoothDegreesPerSecond, 9);
     expect(() => new HeadsetDevice(numbers('glide'))).toThrow(/turns by "snap" or "smooth"/);
+    // The two ways have their names in one place, and the config's own way is one of them.
+    expect([...TURNS]).toContain(config.walk.turn.headset);
+    expect(TURNS.length).toBe(2);
+    for (const way of TURNS) expect(() => new HeadsetDevice(numbers(way))).not.toThrow();
+  });
+
+  it('lets the walker switch the way the stick turns him while he walks: smooth on, and back to the snap; a word that is no way to turn is refused', () => {
+    const d = new HeadsetDevice(numbers(TURNS[0]));
+    const pushed = tracked(at(0, 1.6, 0), controller(at(0.2, 1, -0.3), 0, [1, 0]));
+    const rest = tracked(at(0, 1.6, 0), controller(at(0.2, 1, -0.3), 0, [0, 0]));
+    const share = config.walk.turn.smoothDegreesPerSecond / config.clock.tickHz;
+    d.read(pushed);
+    expect(d.take(STILL).turnDeg).toBeCloseTo(0 - config.walk.turn.snapDegrees, 9);
+    d.setTurn(TURNS[1]);
+    expect(d.turn).toBe(TURNS[1]);
+    expect(d.take(STILL).turnDeg).toBeCloseTo(0 - share, 9);
+    expect(d.take(STILL).turnDeg).toBeCloseTo(0 - share, 9);
+    // Back to the snap with the stick at rest: the next flick is one snap.
+    d.read(rest);
+    d.setTurn(TURNS[0]);
+    expect(d.take(STILL).turnDeg).toBeCloseTo(0, 9);
+    d.read(pushed);
+    expect(d.take(STILL).turnDeg).toBeCloseTo(0 - config.walk.turn.snapDegrees, 9);
+    expect(d.take(STILL).turnDeg).toBeCloseTo(0, 9);
+    expect(() => d.setTurn('sideways')).toThrow(/is not a way to turn/);
   });
 
   it('reads a frame of a session by the layout WebXR gives a controller and a bare hand', () => {

@@ -7,8 +7,12 @@
 //
 // Nothing here reads a clock or a random number: the picture is a function of what it is handed.
 import * as THREE from 'three';
-import { standInsOf, type DrawList, type PlanPoint, type Pose, type StandIn, type StandInShape, type Vec3, type Words } from './draw.ts';
-import { viewHeightDegrees, type DrawableScene, type FrameRenderer, type GradeNumbers, type SampleContext } from './renderer.ts';
+import { standInsOf, type BuiltModel, type DrawList, type Lights, type PlanPoint, type Pose, type StandIn, type StandInShape, type Vec3, type Words } from './draw.ts';
+import type { ModelsDrawer } from './models.ts';
+import { countWhite } from './count-white.ts';
+import { WordsDrawer, type WordsNumbers } from './words.ts';
+import { wordsFont } from './words-font.ts';
+import { DISPLAY_GLSL, viewHeightDegrees, type DrawableScene, type FrameRenderer, type GradeNumbers, type SampleContext } from './renderer.ts';
 
 /** The views this drawer can show beside the clean picture. */
 export const STANDIN_VIEWS = ['standins', 'ids', 'colliders', 'water', 'path', 'messages'] as const;
@@ -27,8 +31,15 @@ export interface StandInNumbers {
   greyBack01: number;
   /** The one grey of a sheet of water. */
   greyWater01: number;
+  /**
+   * The share of those greys that a rig which moves by itself is drawn with (engine.standInRigGreyShare01):
+   * a set of greys of its own, still one fixed flat grey for each face by its direction.
+   */
+  rigGreyShare01: number;
   /** How many flat sides a round stand-in is drawn with. */
   roundSides: number;
+  /** The look of the words that float in the world. Left out, the words of a list are counted and not drawn. */
+  words?: WordsNumbers;
 }
 
 /** A shape that stops the walker or a thing, as the `colliders` view is handed it. */
@@ -42,6 +53,17 @@ export interface WorldPicture {
   things: DrawList;
   /** The walker's eyes: the camera. */
   eyes: Pose;
+  /**
+   * The walker's rig, from the state: its point on the floor and its heading. In a session the eyes are laid
+   * on it from the device's own head pose, every display frame; the flat view does not read it.
+   */
+  rig?: Pose;
+  /**
+   * The ids of the parts of the rigs that move by themselves at this tick (the creatures): the engine knows
+   * them by the folder their drawing lies in, and no folder writes anything for it. Their stand-ins are drawn
+   * in the rig's own set of greys, so that the walker tells them from the floor and the walls.
+   */
+  rigParts?: readonly string[];
   /** For `colliders`: the shapes that stop, and the walker's own round shape. */
   colliders?: readonly ColliderPicture[];
   walker?: { feet: Vec3; headY: number; widthM: number };
@@ -50,6 +72,8 @@ export interface WorldPicture {
   floor?: readonly { outline: readonly PlanPoint[]; y: number }[];
   /** For `messages`: the distance a message is sized to be read at (messages.readDistanceM). */
   readDistanceM?: number;
+  /** The light at this tick, by group, where the look hands it in (./draw.ts, WorldLook): the built models stand under it. */
+  lights?: Lights;
 }
 
 // The colours of the diagnostic views. They are marks, no setting of the world and no part of the look:
@@ -216,13 +240,16 @@ uniform vec4 uGrey;   // middle, up, right, back
 uniform vec3 uTint;   // the colour the grey is multiplied by
 uniform float uFlat;  // 1: the tint alone, with no grey by the face
 uniform float uMark;  // 1: a diagnostic view, where the grey is a share of its lightest so that a mark keeps its colour
+uniform float uDisplay;  // 1: a session's draw, where no last pass runs: the flat view's curve and the display's transfer are applied here
 in vec3 vNormal;
 out vec4 outColor;
+${DISPLAY_GLSL}
 void main() {
   vec3 n = normalize(vNormal) * (gl_FrontFacing ? 1.0 : -1.0);
   float grey = uGrey.x + uGrey.y * n.y + uGrey.z * n.x + uGrey.w * n.z;
   if (uMark > 0.5) grey /= uGrey.x + abs(uGrey.y) + abs(uGrey.z) + abs(uGrey.w);
-  outColor = vec4(uFlat > 0.5 ? uTint : uTint * grey, 1.0);
+  vec3 c = uFlat > 0.5 ? uTint : uTint * grey;
+  outColor = vec4(uDisplay > 0.5 ? toSrgb(filmic(c)) : c, 1.0);
 }
 `;
 
@@ -235,6 +262,11 @@ interface Kept {
 const plain = (v: Vec3): [number, number, number] => [v[0], v[1], v[2]];
 
 /** The grey world: what the frame renderer draws once the page draws the world. */
+/** The passes a frame of a session is made of: the scene, once for each eye, and nothing after it. */
+export const SESSION_PASSES: readonly string[] = ['scene'];
+/** What a session's draw does to the colour it writes, said where the page says what ran. */
+export const SESSION_COLOUR = 'the flat view\'s filmic curve and the display\'s transfer, applied in the drawer\'s own shaders; no grade of a look, no vignette, no pattern against banding';
+
 export class StandInWorld implements DrawableScene {
   readonly name = 'world';
   /** The seed of the state the picture is drawn from: the frame interface sets it with the state. */
@@ -246,17 +278,35 @@ export class StandInWorld implements DrawableScene {
   private readonly numbers: StandInNumbers;
   private readonly scene = new THREE.Scene();
   private readonly marks = new THREE.Group();
+  /** The rig of a session, where the state has the walker's rig, and the camera three lays each eye on. */
+  private readonly sessionRig = new THREE.Group();
+  private readonly sessionCamera: THREE.PerspectiveCamera;
   private readonly kept = new Map<string, Kept>();
   private picture: WorldPicture = { things: [], eyes: { p: [0, 0, 0], q: [0, 0, 0, 1] } };
+  /** The parts of the picture that are rigs which move by themselves. */
+  private rigs: ReadonlySet<string> = new Set();
   private marksOf: string | null = null;
   private marksStale = true;
   /** How many shapes were built since the start: a thing that only moves builds none. */
   private builtCount = 0;
+  /** The drawer of the words that float, where the look of the words was handed in. */
+  private readonly words: WordsDrawer | null;
+  /** One for every material of the drawer: 1 only while a session's draw runs, 0 for every draw of the flat view. */
+  private readonly display = { value: 0 };
+  /** The drawer of the built models, where the page handed one in (./models.ts). */
+  private readonly models: ModelsDrawer | null;
 
-  constructor(numbers: StandInNumbers) {
+  constructor(numbers: StandInNumbers, models: ModelsDrawer | null = null) {
     this.numbers = numbers;
+    this.models = models;
+    if (models) this.scene.add(models.group);
     this.camera = new THREE.PerspectiveCamera(40, 16 / 9, numbers.nearM, numbers.farM);
     this.scene.add(this.marks);
+    this.sessionCamera = new THREE.PerspectiveCamera(40, 1, numbers.nearM, numbers.farM);
+    this.sessionRig.add(this.sessionCamera);
+    this.scene.add(this.sessionRig);
+    this.words = numbers.words ? new WordsDrawer(numbers.words, wordsFont) : null;
+    if (this.words) this.scene.add(this.words.group);
   }
 
   /** True while the list holds a stand-in: the flag is read from the list the picture is drawn from. */
@@ -276,6 +326,7 @@ export class StandInWorld implements DrawableScene {
         uTint: { value: new THREE.Vector3(...plain(tint)) },
         uFlat: { value: flat ? 1 : 0 },
         uMark: { value: 0 },
+        uDisplay: this.display,
       },
     });
   }
@@ -297,6 +348,7 @@ export class StandInWorld implements DrawableScene {
   /** Hands the drawer what stands at a tick. What it has built under a part and piece is kept and only moved. */
   show(picture: WorldPicture): void {
     this.picture = picture;
+    this.rigs = new Set(picture.rigParts ?? []);
     this.marksStale = true;
     const seen = new Set<string>();
     for (const thing of standInsOf(picture.things)) {
@@ -321,7 +373,11 @@ export class StandInWorld implements DrawableScene {
       this.drop(kept);
       this.kept.delete(key);
     }
+    this.models?.show(picture.things.filter((t): t is BuiltModel => t.is === 'model'), picture.lights);
     StandInWorld.place(this.camera, picture.eyes);
+    if (picture.rig) StandInWorld.place(this.sessionRig, picture.rig);
+    // The words of the list, each turned to the walker's eyes about its own place.
+    this.words?.show(picture.things.filter((t): t is Words => t.is === 'words'), picture.eyes.p);
   }
 
   private drop(kept: Kept): void {
@@ -348,8 +404,12 @@ export class StandInWorld implements DrawableScene {
     const dim: Vec3 = [DIM, DIM, DIM];
     const waterGrey: Vec3 = [this.numbers.greyWater01, this.numbers.greyWater01, this.numbers.greyWater01];
     switch (view) {
-      case null:
-        return water ? { tint: waterGrey, flat: true, shown: true } : { tint: grey, flat: false, shown: true };
+      case null: {
+        if (water) return { tint: waterGrey, flat: true, shown: true };
+        // A rig that moves by itself has a set of greys of its own: the grey of each face's direction, times one share.
+        const share = this.numbers.rigGreyShare01;
+        return { tint: this.rigs.has(thing.part) ? [share, share, share] : grey, flat: false, shown: true };
+      }
       case 'standins':
         return { tint: thing.standIn ? MARK_STANDIN : grey, flat: false, shown: true };
       case 'ids':
@@ -400,7 +460,9 @@ export class StandInWorld implements DrawableScene {
       for (const w of words) {
         // Where it floats and how large: a sheet as high as its letters and as long as its line at half a letter's height a letter, turned to the walker about the upright.
         const turn = Math.atan2(p.eyes.p[0] - w.at[0], p.eyes.p[2] - w.at[2]);
-        const size: Vec3 = [Math.max(1, w.text.length) * 0.5 * w.letterHeightM, w.letterHeightM, LIFT_M];
+        // As long as its letters are where the engine draws them; without the words' look, half a letter's height a letter.
+        const lineM = this.words ? this.words.sizeOf(w).lineM : Math.max(1, w.text.length) * 0.5 * w.letterHeightM;
+        const size: Vec3 = [lineM, w.letterHeightM, LIFT_M];
         out.push({ shape: { kind: 'box', size }, pose: { p: w.at, q: [0, Math.sin(turn / 2), 0, Math.cos(turn / 2)] }, tint: MARK_WORDS, what: `words ${w.id}` });
         if (p.readDistanceM && p.readDistanceM > 0) out.push({ shape: { kind: 'cylinder', size: [2 * p.readDistanceM, LIFT_M, 2 * p.readDistanceM], axis: 'y' }, pose: { p: [w.at[0], (p.walker ? p.walker.feet[1] : w.at[1]) + LIFT_M, w.at[2]], q: upright }, tint: MARK_READ, what: `reading distance ${w.id}` });
       }
@@ -417,6 +479,11 @@ export class StandInWorld implements DrawableScene {
       u.uMark.value = view === null ? 0 : 1;
       kept.mesh.visible = shown;
     }
+    // A built model wears its file's materials in the picture. A view marks by colour, so there it is flat: its
+    // part's colour in `ids`, away in `colliders` as the stand-ins are, and dim elsewhere, where the marks are others'.
+    this.models?.dress(view === null ? null : (thing) => (view === 'ids' ? colourOfName(thing.part) : view === 'colliders' ? null : [DIM, DIM, DIM]));
+    // The letters belong to the picture; a diagnostic view shows its own marks in their place.
+    if (this.words) this.words.group.visible = view === null;
     if (!this.marksStale && this.marksOf === view) return;
     for (const child of [...this.marks.children]) {
       this.marks.remove(child);
@@ -433,6 +500,31 @@ export class StandInWorld implements DrawableScene {
     this.marksStale = false;
   }
 
+  /**
+   * Draws the one scene straight into the layer of a session (kit/08-BUILD-ORDER.md, Phase 2, step 2): the same
+   * list as the flat view, plain and unlit, with no full-screen pass and no pass of the look. The rig stands
+   * where the picture has it (the state's, tick by tick), and three's own session manager lays each eye on it
+   * from the device's head pose of this display frame. It is called only inside a frame of the session, with
+   * the session's layer bound. Answers the passes that ran.
+   */
+  drawInSession(renderer: THREE.WebGLRenderer): readonly string[] {
+    if (!this.picture.rig) throw new Error('The picture names no rig of the walker, so a session has nothing to stand its eyes on.');
+    this.dress(null);
+    this.sessionRig.updateMatrixWorld(true);
+    renderer.setClearColor(0x000000, 1);
+    renderer.clear();
+    // No last pass runs in a session, so the drawer's own shaders apply the flat view's curve and the display's transfer while this draw runs.
+    this.display.value = 1;
+    if (this.words) this.words.display.value = 1;
+    try {
+      renderer.render(this.scene, this.sessionCamera);
+    } finally {
+      this.display.value = 0;
+      if (this.words) this.words.display.value = 0;
+    }
+    return SESSION_PASSES;
+  }
+
   drawSample(ctx: SampleContext): void {
     this.dress(ctx.diagnostic);
     const r = ctx.frame.renderer;
@@ -441,6 +533,49 @@ export class StandInWorld implements DrawableScene {
     r.clear();
     r.render(this.scene, ctx.camera);
     ctx.accumulate();
+  }
+
+  /**
+   * How many pixels of a picture of this size are a part's own: where a piece of the part is the nearest thing
+   * of the list, through the camera as it stands. Counted by drawing the list once more into a target of its
+   * own, the part's pieces white and every other stand-in and built model black, one sample through the middle of each pixel,
+   * and counting the white. The picture the page holds is not touched; the words that float and the marks of a
+   * view are no stand-ins and hide nothing here. The next draw dresses the list again.
+   */
+  ownPixels(renderer: THREE.WebGLRenderer, part: string, width: number, height: number): number {
+    const marksShown = this.marks.visible;
+    try {
+      for (const kept of this.kept.values()) {
+        const u = (kept.mesh.material as THREE.RawShaderMaterial).uniforms;
+        const own = kept.thing.part === part ? 1 : 0;
+        u.uTint.value.set(own, own, own);
+        u.uFlat.value = 1;
+        u.uMark.value = 0;
+        kept.mesh.visible = true;
+      }
+      this.models?.dress((thing) => (thing.part === part ? [1, 1, 1] : [0, 0, 0]));
+      this.marks.visible = false;
+      if (this.words) this.words.group.visible = false;
+      const aspect = width / height;
+      this.camera.aspect = aspect;
+      this.camera.fov = viewHeightDegrees(this.numbers.fovWidthDegrees, aspect);
+      this.camera.clearViewOffset();
+      this.camera.updateProjectionMatrix();
+      return countWhite(renderer, width, height, () => renderer.render(this.scene, this.camera));
+    } finally {
+      this.marks.visible = marksShown;
+    }
+  }
+
+  /**
+   * Resolves once the files of every built model of the picture are loaded, or have failed, and lays the
+   * picture again with them. A frame that is asked for by its tick waits on this, so that it is the same frame
+   * on every load; the loop of a visitor's page does not wait, and draws a model from the frame its file is there.
+   */
+  async settled(): Promise<void> {
+    if (!this.models) return;
+    await this.models.settled();
+    this.show(this.picture);
   }
 
   /** What stands in the picture, counted from the list it is drawn from. */
@@ -453,8 +588,14 @@ export class StandInWorld implements DrawableScene {
       things: this.picture.things.length,
       standIns: flagged.length,
       standInParts: parts,
+      // The parts drawn in the set of greys of a rig that moves by itself, as the picture names them.
+      rigParts: [...this.rigs],
       words: this.picture.things.filter((t) => t.is === 'words').length,
+      wordsDrawn: this.words ? this.words.drawn() : [],
+      wordsFilled: this.words ? this.words.filled : 0,
       models: this.picture.things.filter((t) => t.is === 'model').length,
+      // The built models as they are drawn: how many the list names, how many are drawn, the files on their way and the files that failed.
+      modelsDrawn: this.models ? this.models.describe() : null,
       shapesBuilt: this.builtCount,
       passesASample: ['scene'],
       diagnostics: [...STANDIN_VIEWS],

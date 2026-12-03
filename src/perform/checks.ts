@@ -1,0 +1,246 @@
+// The checks of the performer's motion that need no eyes (kit/03-METHOD.md, The performer), made at every tick
+// of a list of inputs: the list is played through the walk, and each tick's inputs and state are read.
+// A check gives back what is wrong, in words; an empty list is a pass. The limits are performer.build's.
+import type { HandName, TickInputs, Vec3, World, WorldState } from '../walk/contract.ts';
+import { makeState, movingOf, slotOf, stepState } from '../walk/state.ts';
+import { inside, topOf, yawOf } from '../walk/geometry.ts';
+import { lookOf } from '../capture/hand-rest.ts';
+import { HANDS } from '../hands/numbers.ts';
+import type { HandsSlot } from '../hands/slot.ts';
+import { apart, less, lengthOf, wrap } from './motion.ts';
+import { buildOf } from './numbers.ts';
+import { clearOf, type Reach } from './performer.ts';
+import { reachAt } from '../scenes/reach.ts';
+import { actsFrom } from '../walk/step.ts';
+
+export interface Played { preset: string; seed: number; inputs: readonly TickInputs[] }
+
+/** The most of each measure over a take, for the report and for setting the limits. */
+export interface Measures {
+  ticks: number;
+  feetMps: number; feetMps2: number; turnDegPerSecond: number; turnDegPerSecond2: number; headDegPerSecond: number; headDegPerSecond2: number;
+  handMps: number; handMps2: number; leastHeadHandM: number; leastHandsM: number; leastWorldM: number; longestHeldSeconds: number; mostHeldBackM: number;
+}
+
+const HAND_NAMES: readonly HandName[] = ['main', 'other'];
+/** A hair for the sums of the floats and the rounding of the inputs. */
+const HAIR = 1e-9;
+
+/**
+ * The watch of a take: it is shown every tick (the state before it, its inputs, the state after it) and keeps
+ * what is wrong. `faults` holds at most `most` lines; `measures` is the whole take's.
+ */
+export function motionWatch(world: World, most = 20): { see: (was: WorldState, inputs: TickInputs, state: WorldState) => void; faults: string[]; measures: Measures } {
+  const n = buildOf(world);
+  const dt = world.tickSeconds;
+  const faults: string[] = [];
+  const say = (tick: number, what: string): void => { if (faults.length < most) faults.push(`tick ${tick}: ${what}`); };
+  const m: Measures = { ticks: 0, feetMps: 0, feetMps2: 0, turnDegPerSecond: 0, turnDegPerSecond2: 0, headDegPerSecond: 0, headDegPerSecond2: 0, handMps: 0, handMps2: 0, leastHeadHandM: Infinity, leastHandsM: Infinity, leastWorldM: Infinity, longestHeldSeconds: 0, mostHeldBackM: 0 };
+  // The round of the inputs is one part in roundTo: a rate made from two of them is off by that over a tick, a change of a rate by twice that.
+  const grain = 4 / n.roundTo / dt / dt;
+  let feetV: [number, number] | null = null;
+  let turnRate: number | null = null;
+  let headRate: [number, number] | null = null;
+  let look: { yawDeg: number; pitchDeg: number } | null = null;
+  const handV: Record<HandName, Vec3 | null> = { main: null, other: null };
+  let before: TickInputs | null = null;
+  let heldSpeed = 0;
+  let heldHeading = 0;
+  let heldBack = 0;
+  let inStep = 0;
+  let i = -1;
+  const see = (was: WorldState, inputs: TickInputs, state: WorldState): void => {
+    i += 1;
+    m.ticks += 1;
+    const tick = state.tick;
+    const w = state.walker;
+    const movingNow = movingOf(world, state);
+    const headYaw = yawOf(inputs.head.q);
+
+    // The head turns before the body: the body turns only toward where the head is already turned, never past it, and a turn starts only once the head leads by performer.build.bodyFollowsBeyondDeg.
+    if (inputs.turnDeg !== 0) {
+      if (Math.sign(headYaw) !== Math.sign(inputs.turnDeg)) say(tick, `the body turns ${inputs.turnDeg > 0 ? 'left' : 'right'} while the head is turned ${headYaw.toFixed(2)} degrees the other way: the head does not lead`);
+      if (before && before.turnDeg === 0 && Math.abs(headYaw) + Math.abs(inputs.turnDeg) < n.bodyFollowsBeyondDeg - 1e-3) say(tick, `the body starts to turn with the head only ${Math.abs(headYaw).toFixed(2)} degrees ahead of it`);
+    }
+
+    // Speeds and turn rates change smoothly.
+    // The feet's own going: what a floor that moves carries him (a boat under way) is the world's and is taken off, as the walk adds it (src/walk/state.ts).
+    const stoodOn = movingOf(world, was).flatMap((x) => x.moving.floors).find((f) => inside(f.shape, was.walker.feet[0], was.walker.feet[2]) && topOf(f.shape) === was.walker.feet[1]);
+    const carriedTo = stoodOn && movingNow.flatMap((x) => x.moving.floors).find((f) => f.id === stoodOn.id);
+    const carried = stoodOn && carriedTo ? [carriedTo.shape.centre[0] - stoodOn.shape.centre[0], carriedTo.shape.centre[2] - stoodOn.shape.centre[2]] : [0, 0];
+    const v: [number, number] = [(w.feet[0] - was.walker.feet[0] - carried[0]) / dt, (w.feet[2] - was.walker.feet[2] - carried[1]) / dt];
+    // On a floor that carries him his own going is told only to the grain of the inputs: under it he stands.
+    const own = Math.hypot(v[0], v[1]);
+    const speed = stoodOn && own < 1 / n.roundTo / dt ? 0 : own;
+    m.feetMps = Math.max(m.feetMps, speed);
+    // He presses against a thing where the walk gives his feet less way than his inputs ask (src/walk/state.ts, part 1):
+    // the way so lost is added up for as long as it goes on, tick after tick.
+    const gaits = world.sources.config.walk;
+    const askedM = Math.min(1, Math.hypot(inputs.move.forward, inputs.move.right)) * (was.walker.waterYM !== null ? gaits.wadeSpeedMps : inputs.move.run ? gaits.runSpeedMps : gaits.walkSpeedMps) * dt;
+    heldBack = askedM - own * dt > 1 / n.roundTo ? heldBack + askedM - own * dt : 0;
+    m.mostHeldBackM = Math.max(m.mostHeldBackM, heldBack);
+    if (feetV) {
+      const change = Math.hypot(v[0] - feetV[0], v[1] - feetV[1]) / dt;
+      m.feetMps2 = Math.max(m.feetMps2, change);
+      if (change > n.smoothFeetMps2 + grain) say(tick, `the speed of the feet changes by ${change.toFixed(2)} m/s2, over ${n.smoothFeetMps2}`);
+      const same = Math.abs(speed - Math.hypot(feetV[0], feetV[1])) < HAIR;
+      heldSpeed = speed > 0 && same ? heldSpeed + 1 : 0;
+      const turnedBy = speed > 0 && Math.hypot(feetV[0], feetV[1]) > 0 ? Math.abs(wrap((Math.atan2(v[0], v[1]) - Math.atan2(feetV[0], feetV[1])) * (180 / Math.PI))) : 1;
+      heldHeading = speed > 0 && turnedBy < HAIR ? heldHeading + 1 : 0;
+      m.longestHeldSeconds = Math.max(m.longestHeldSeconds, heldSpeed * dt, heldHeading * dt);
+      if (heldSpeed * dt > n.heldSeconds) { say(tick, `the speed of the feet has stayed the same for over ${n.heldSeconds} s`); heldSpeed = 0; }
+      if (heldHeading * dt > n.heldSeconds) { say(tick, `the feet have gone a straight line for over ${n.heldSeconds} s`); heldHeading = 0; }
+    }
+    feetV = v;
+    const rate = inputs.turnDeg / dt;
+    m.turnDegPerSecond = Math.max(m.turnDegPerSecond, Math.abs(rate));
+    if (turnRate !== null) {
+      const change = Math.abs(rate - turnRate) / dt;
+      m.turnDegPerSecond2 = Math.max(m.turnDegPerSecond2, change);
+      if (change > n.smoothTurnDegPerSecond2 + grain) say(tick, `the body's rate of turn changes by ${change.toFixed(0)} degrees/s2, over ${n.smoothTurnDegPerSecond2}`);
+    }
+    turnRate = rate;
+    // The head's look in the world: the body's heading and the head's turn on it.
+    const now = { yawDeg: w.rig.yawDeg + headYaw, pitchDeg: lookOf(inputs.head.q).pitchDeg };
+    if (look) {
+      const r: [number, number] = [wrap(now.yawDeg - look.yawDeg) / dt, (now.pitchDeg - look.pitchDeg) / dt];
+      m.headDegPerSecond = Math.max(m.headDegPerSecond, Math.hypot(r[0], r[1]));
+      if (headRate) {
+        const change = Math.hypot(r[0] - headRate[0], r[1] - headRate[1]) / dt;
+        m.headDegPerSecond2 = Math.max(m.headDegPerSecond2, change);
+        if (change > n.smoothHeadDegPerSecond2 + grain) say(tick, `the head's rate of turn changes by ${change.toFixed(0)} degrees/s2, over ${n.smoothHeadDegPerSecond2}`);
+      }
+      headRate = r;
+    }
+    look = now;
+    const hv = {} as Record<HandName, Vec3>;
+    for (const hand of HAND_NAMES) {
+      const at = inputs.hands[hand].p;
+      hv[hand] = before ? [(at[0] - before.hands[hand].p[0]) / dt, (at[1] - before.hands[hand].p[1]) / dt, (at[2] - before.hands[hand].p[2]) / dt] : [0, 0, 0];
+      m.handMps = Math.max(m.handMps, lengthOf(hv[hand]));
+      const last = handV[hand];
+      if (last && i > 1) {
+        const change = lengthOf(less(hv[hand], last)) / dt;
+        m.handMps2 = Math.max(m.handMps2, change);
+        if (change > n.smoothHandMps2 + grain) say(tick, `the speed of the ${hand} hand changes by ${change.toFixed(1)} m/s2, over ${n.smoothHandMps2}`);
+      }
+      handV[hand] = hv[hand];
+    }
+    // The two hands are never in step: they do not move alike, tick after tick.
+    inStep = before && lengthOf(hv.main) > 0 && lengthOf(less(hv.main, hv.other)) < HAIR ? inStep + 1 : 0;
+    if (inStep > 1) { say(tick, 'the two hands move in step'); inStep = 0; }
+
+    // A pause is never frozen: the head and each hand are somewhere else at every tick.
+    if (before) {
+      if (JSON.stringify(before.head) === JSON.stringify(inputs.head)) say(tick, 'the head is frozen');
+      for (const hand of HAND_NAMES) if (JSON.stringify(before.hands[hand]) === JSON.stringify(inputs.hands[hand])) say(tick, `the ${hand} hand is frozen`);
+    }
+
+    // The hands and the head keep clear of each other and of the world.
+    const slot = HANDS in state.slots ? slotOf<HandsSlot>(state, HANDS) : null;
+    for (const hand of HAND_NAMES) {
+      const gap = apart(w.hands[hand].p, w.head.p);
+      m.leastHeadHandM = Math.min(m.leastHeadHandM, gap);
+      if (gap < n.clearHeadHandM) say(tick, `the ${hand} hand is ${gap.toFixed(3)} m from the eyes, under ${n.clearHeadHandM}`);
+    }
+    const both = slot !== null && slot.hands.main.holds !== null && slot.hands.main.holds === slot.hands.other.holds;
+    const between = apart(w.hands.main.p, w.hands.other.p);
+    m.leastHandsM = Math.min(m.leastHandsM, between);
+    if (!both && between < n.clearHandsM) say(tick, `the hands are ${between.toFixed(3)} m apart, under ${n.clearHandsM}`);
+    const solids = [...world.ground.solids, ...movingNow.flatMap((x) => x.moving.shapes.filter((s) => s.solid))];
+    for (const [name, p] of [['head', w.head.p], ['main hand', w.hands.main.p], ['other hand', w.hands.other.p]] as const) {
+      for (const solid of solids) {
+        const gap = clearOf(solid.shape, p);
+        m.leastWorldM = Math.min(m.leastWorldM, gap);
+        if (gap < n.clearWorldM) { say(tick, `the ${name} is ${gap.toFixed(3)} m from \`${solid.id}\`, under ${n.clearWorldM}`); break; }
+      }
+    }
+    before = inputs;
+  };
+  return { see, faults, measures: m };
+}
+
+/**
+ * One touching: a hand within performer.build.clearWorldM of a solid, from its first tick to its last. `tool`: the
+ * act that names it is done with a tool in the hand. `thingWithin`: what that act reaches for lies within the solid
+ * as the world has it, so the hand that takes hold of it is inside the solid by the world's own shapes.
+ */
+export interface Touching { hand: HandName; solid: string; from: number; ticks: number; leastM: number; insideTicks: number; act: string | null; tool: boolean; thingWithin: boolean }
+
+/**
+ * The watch of what the hands touch (the lead's ruling of Dec 3, 2026, 6:38 AM MT): a hand comes within
+ * performer.build.clearWorldM of a solid only where an act of the table has it touch that thing, and it never goes
+ * inside one. A touching is named by its act: the act the table could take at a tick of the touching while the
+ * hand was at what the scene hands in to reach for it. `faults` names each touching no act names; each touching in
+ * an act done with a tool (the tool touches, the hand stays out); and each hand inside a solid, but for the solid
+ * that the thing of its act itself lies within (a ring under the water of the pool, within the pool's solid).
+ * Call `end` after the last tick.
+ */
+export function touchWatch(world: World): { see: (was: WorldState, inputs: TickInputs, state: WorldState) => void; end: () => void; touchings: Touching[]; faults: string[] } {
+  const n = buildOf(world);
+  const touchings: Touching[] = [];
+  const faults: string[] = [];
+  const open = new Map<string, Touching>();
+  const close = (t: Touching): void => {
+    touchings.push(t);
+    if (t.act === null) faults.push(`tick ${t.from}: the ${t.hand} hand is within ${n.clearWorldM} m of \`${t.solid}\` for ${t.ticks} ticks (${t.leastM.toFixed(3)} m at the least), and no act of the table has it touch that`);
+    else if (t.tool) faults.push(`tick ${t.from}: the ${t.hand} hand is within ${n.clearWorldM} m of \`${t.solid}\` for ${t.ticks} ticks in \`${t.act}\`, an act done with a tool: the tool touches it, the hand stays out`);
+    else if (t.insideTicks > 0 && !t.thingWithin) faults.push(`tick ${t.from}: the ${t.hand} hand is inside \`${t.solid}\` for ${t.insideTicks} ticks (\`${t.act}\`)`);
+  };
+  const see = (was: WorldState, _inputs: TickInputs, state: WorldState): void => {
+    const w = state.walker;
+    const solids = [...world.ground.solids, ...movingOf(world, state).flatMap((x) => x.moving.shapes.filter((s) => s.solid))];
+    const acts = [...actsFrom(world.table, was.walker.table.at), ...actsFrom(world.table, w.table.at)];
+    const reaches = reachAt(world, state).filter((r) => acts.some((a) => a.verb === r.verb && a.thing === r.thing));
+    for (const hand of HAND_NAMES) {
+      const p = w.hands[hand].p;
+      const at = reaches.find((r) => clearOf(r.shape, p) < n.clearWorldM);
+      const seen = new Set<string>();
+      for (const solid of solids) {
+        const gap = clearOf(solid.shape, p);
+        if (gap >= n.clearWorldM) continue;
+        const key = `${hand} ${solid.id}`;
+        seen.add(key);
+        const t = open.get(key) ?? { hand, solid: solid.id, from: state.tick, ticks: 0, leastM: Infinity, insideTicks: 0, act: null, tool: false, thingWithin: false };
+        t.ticks += 1;
+        t.leastM = Math.min(t.leastM, gap);
+        if (gap <= 0) t.insideTicks += 1;
+        if (t.act === null && at) {
+          t.act = `${at.verb} ${at.thing}`;
+          t.tool = acts.some((a) => a.verb === at.verb && a.thing === at.thing && (a.needs?.inHand ?? []).length > 0);
+          t.thingWithin = clearOf(solid.shape, at.shape.centre) <= 0;
+        }
+        open.set(key, t);
+      }
+      for (const [key, t] of [...open]) if (t.hand === hand && !seen.has(key)) { open.delete(key); close(t); }
+    }
+  };
+  const end = (): void => { for (const t of open.values()) close(t); open.clear(); };
+  return { see, end, touchings, faults };
+}
+
+/** Plays the inputs of a take through the walk and checks every tick. */
+export function motionOf(world: World, take: Played, most = 20): { faults: string[]; measures: Measures } {
+  const watch = motionWatch(world, most);
+  let state = makeState(world, take.seed, take.preset);
+  for (const inputs of take.inputs) {
+    const was = state;
+    state = stepState(world, state, inputs).state;
+    watch.see(was, inputs, state);
+  }
+  return { faults: watch.faults, measures: watch.measures };
+}
+
+/** The faults of the reaches of a take: a reach that goes straight, and two reaches that are alike (the same bow in the same time). */
+export function reachFaults(reaches: readonly Reach[]): string[] {
+  const faults: string[] = [];
+  const seen = new Map<string, Reach>();
+  for (const r of reaches) {
+    if (r.lengthM > 0 && lengthOf(r.bow) < r.lengthM / 100) faults.push(`tick ${r.tick}: the reach of the ${r.hand} hand goes straight`);
+    const key = `${r.ticks} ${r.bow.map((v) => v.toFixed(4)).join(' ')}`;
+    const twin = seen.get(key);
+    if (twin) faults.push(`tick ${r.tick}: the reach of the ${r.hand} hand is the reach of tick ${twin.tick} again`);
+    seen.set(key, r);
+  }
+  return faults;
+}

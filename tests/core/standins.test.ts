@@ -20,7 +20,7 @@ const e = config.engine;
 const numbers: StandInNumbers = {
   fovWidthDegrees: config.formats.captureFovDegrees, nearM: e.cameraNearM, farM: e.cameraFarM,
   greyMiddle01: e.standInGreyMiddle01, greyUp01: e.standInGreyUp01, greyRight01: e.standInGreyRight01, greyBack01: e.standInGreyBack01,
-  greyWater01: e.standInGreyWater01, roundSides: e.standInRoundSidesCount,
+  greyWater01: e.standInGreyWater01, rigGreyShare01: e.standInRigGreyShare01, roundSides: e.standInRoundSidesCount,
 };
 const SIDES = e.standInRoundSidesCount;
 
@@ -208,6 +208,52 @@ describe('the drawer of stand-ins, on the small world', () => {
     expect((words[1].shape as unknown as { size: number[] }).size[0]).toBe(2 * config.messages.readDistanceM);
     world.show(picture(0, true));
     expect(world.marksFor('messages')).toEqual([]);
+  });
+
+  it('gives a rig that moves by itself a set of greys of its own, in the plain picture alone, and names its parts', () => {
+    const share = e.standInRigGreyShare01;
+    const world = new StandInWorld(numbers);
+    const things = standInsOf(picture(0).things);
+    const [log, box] = [things.find((t) => t.part === 'small.log')!, things.find((t) => t.part === 'small.box')!];
+    // Nothing is a rig until the picture names one.
+    world.show(picture(0));
+    expect(world.describe().rigParts).toEqual([]);
+    expect(world.tintOf(log, null)).toEqual({ tint: [1, 1, 1], flat: false, shown: true });
+    // The picture names the log's part: both of its pieces take the share, each face still by its direction (not flat).
+    world.show({ ...picture(0), rigParts: ['small.log'] });
+    expect(world.describe().rigParts).toEqual(['small.log']);
+    for (const piece of things.filter((t) => t.part === 'small.log')) expect(world.tintOf(piece, null)).toEqual({ tint: [share, share, share], flat: false, shown: true });
+    expect(world.tintOf(box, null)).toEqual({ tint: [1, 1, 1], flat: false, shown: true });
+    // Water stays water, whatever the picture names.
+    const pool = things.find((t) => t.shape.kind === 'water')!;
+    world.show({ ...picture(0), rigParts: [pool.part] });
+    expect(world.tintOf(pool, null).tint).toEqual([e.standInGreyWater01, e.standInGreyWater01, e.standInGreyWater01]);
+    // The diagnostic views mark a rig as they mark any thing.
+    world.show({ ...picture(0), rigParts: ['small.log'] });
+    const plainWorld = new StandInWorld(numbers);
+    plainWorld.show(picture(0));
+    for (const view of STANDIN_VIEWS) expect(world.tintOf(log, view), view).toEqual(plainWorld.tintOf(log, view));
+    // The next picture names none: the log is a thing like any other again.
+    world.show(picture(1));
+    expect(world.tintOf(log, null).tint).toEqual([1, 1, 1]);
+  });
+
+  it('keeps the rig\'s greys apart from the room\'s: its lightest face is darker than the darkest face of a room and than the water', () => {
+    const share = e.standInRigGreyShare01;
+    expect(share).toBeGreaterThan(0);
+    expect(share).toBeLessThan(1);
+    // The grey of a face by its direction: the middle, and what is added or taken for up, +x and +z.
+    const steps = [e.standInGreyUp01, e.standInGreyRight01, e.standInGreyBack01].map(Math.abs);
+    const faces = steps.flatMap((step) => [e.standInGreyMiddle01 + step, e.standInGreyMiddle01 - step]);
+    const roomDarkest = Math.min(...faces, e.standInGreyWater01);
+    const rigLightest = share * Math.max(...faces);
+    const rigDarkest = share * Math.min(...faces);
+    // The test's own bar, in words: the rig's lightest face has at most two thirds of the light of the room's darkest,
+    // and its darkest face is still a grey, above black.
+    expect(rigLightest).toBeLessThanOrEqual((2 / 3) * roomDarkest);
+    expect(rigDarkest).toBeGreaterThan(0);
+    // Each face keeps its own grey by its direction: the six are six different greys, as a stand-in's are.
+    expect(new Set(faces.map((f) => share * f)).size).toBe(6);
   });
 
   it('draws the six views a blockout can show and refuses a view it cannot', () => {

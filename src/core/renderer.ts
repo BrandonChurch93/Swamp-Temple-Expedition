@@ -83,6 +83,21 @@ void main() {
 }
 `;
 
+/**
+ * The filmic curve and the display's transfer, as the last pass applies them: `toSrgb(filmic(c))` on linear light.
+ * One source. The last pass reads them here, and so do the drawers that write straight into the layer of a
+ * session, where no last pass runs (src/core/standins.ts, src/core/words.ts).
+ */
+export const DISPLAY_GLSL = /* glsl */ `// A filmic curve (the fitted ACES curve of K. Narkowicz), on linear light.
+vec3 filmic(vec3 x) {
+  return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0);
+}
+vec3 toSrgb(vec3 c) {
+  vec3 lo = c * 12.92;
+  vec3 hi = 1.055 * pow(max(c, vec3(0.0)), vec3(1.0 / 2.4)) - 0.055;
+  return mix(lo, hi, step(vec3(0.0031308), c));
+}`;
+
 const GRADE_FRAG = /* glsl */ `
 precision highp float;
 uniform sampler2D tAccum;
@@ -96,15 +111,7 @@ uniform float uVignette;
 uniform int uPlain;
 out vec4 outColor;
 
-// A filmic curve (the fitted ACES curve of K. Narkowicz), on linear light.
-vec3 filmic(vec3 x) {
-  return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0);
-}
-vec3 toSrgb(vec3 c) {
-  vec3 lo = c * 12.92;
-  vec3 hi = 1.055 * pow(max(c, vec3(0.0)), vec3(1.0 / 2.4)) - 0.055;
-  return mix(lo, hi, step(vec3(0.0031308), c));
-}
+${DISPLAY_GLSL}
 // A fixed pattern of half a step, so that smooth ramps do not band at 8 bits.
 float pattern(vec2 p) {
   return fract(52.9829189 * fract(dot(p, vec2(0.06711056, 0.00583715)))) - 0.5;
@@ -195,8 +202,11 @@ export class FrameRenderer {
 
   constructor(canvas: HTMLCanvasElement) {
     this.canvas = canvas;
+    // `depth: true`: the flat view draws into its own targets and needs no depth on the canvas, but the layer of a
+    // session takes its depth from what the context was asked for (three's session manager), and the grey world
+    // drawn straight into that layer needs one.
     const gl = canvas.getContext('webgl2', {
-      antialias: false, alpha: false, depth: false, stencil: false, premultipliedAlpha: false,
+      antialias: false, alpha: false, depth: true, stencil: false, premultipliedAlpha: false,
       preserveDrawingBuffer: true, powerPreference: 'default', desynchronized: false,
     });
     if (!gl) throw new Error('This browser gives no WebGL2 context, and the world is drawn with WebGL2.');

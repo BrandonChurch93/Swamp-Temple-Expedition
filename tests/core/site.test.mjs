@@ -35,7 +35,19 @@ const CARRIED = [
   { address: 'http://www.w3.org/1999/xhtml', script: /^assets\/renderer-[\w-]+\.js$/, from: 'three' },
   // three.js: a line of comment inside the text of a shader, naming the paper a formula is from. Shader text is never fetched.
   { address: 'https://jcgt.org/published/0007/04/01/', script: /^assets\/renderer-[\w-]+\.js$/, from: 'three' },
+  // opentype.js, which reads the font of the words: the XML namespace it would hand to document.createElementNS for a drawing. A name, not a call.
+  { address: 'http://www.w3.org/2000/svg', script: /^assets\/interface-[\w-]+\.js$/, from: 'opentype.js' },
+  // opentype.js: two addresses inside the words of an error it would print, each naming where its own project wrote of the matter. Words, never fetched.
+  { address: 'https://github.com/opentypejs/opentype.js/issues/183#issuecomment-1147228025', script: /^assets\/interface-[\w-]+\.js$/, from: 'opentype.js' },
+  { address: 'https://github.com/opentypejs/opentype.js/issues/675', script: /^assets\/interface-[\w-]+\.js$/, from: 'opentype.js' },
 ];
+
+/** The text of a built file without the addresses a package carries in it, each taken out as the one exact string it is. */
+function withoutCarried(f) {
+  let text = f.text;
+  for (const c of CARRIED) if (c.script.test(f.name)) text = text.split(c.address).join('');
+  return text;
+}
 
 /** The licence texts of the packages, word for word as installed: they name addresses, and nothing reads them. */
 const NOTICES = 'THIRD-PARTY-NOTICES.txt';
@@ -74,6 +86,35 @@ describe('the built site carries only what the page reads', () => {
     expect(hits).toEqual([]);
   });
 
+  it('holds no code of a package the page reports as installed and not in the page: the notices, made from the bundle\'s own modules, name none of them', () => {
+    const said = /installedNotInPage:\s*\{([^}]*)\}/.exec(readFileSync(rootPath('vite.config.ts'), 'utf8'));
+    expect(said).not.toBeNull();
+    const names = [...said[1].matchAll(/'([^']+)':/g)].map((m) => m[1]);
+    expect(names.length).toBeGreaterThan(0);
+    const installed = JSON.parse(readFileSync(rootPath('package.json'), 'utf8'));
+    const notices = readFileSync(join(dir, NOTICES), 'utf8');
+    const shipped = [...notices.matchAll(/^Package: (.+)$/gm)].map((m) => m[1]);
+    expect(shipped.length).toBeGreaterThan(0);
+    for (const name of names) {
+      // Installed, as the page says; and neither it nor a package of its family has a module in the bundle.
+      expect(Object.keys({ ...installed.dependencies, ...installed.devDependencies })).toContain(name);
+      const family = name.startsWith('@') ? `${name.split('/')[0]}/` : name;
+      expect(shipped.filter((p) => p === name || p.startsWith(family))).toEqual([]);
+    }
+    // And no file of the page's own code imports one.
+    const code = [];
+    const walk = (folder) => {
+      for (const entry of readdirSync(folder, { withFileTypes: true })) {
+        const at = join(folder, entry.name);
+        if (entry.isDirectory()) walk(at);
+        else if (/\.(ts|mjs|js)$/.test(entry.name) && !/\.test\./.test(entry.name)) code.push(at);
+      }
+    };
+    walk(rootPath('src'));
+    const imports = code.filter((file) => names.some((name) => new RegExp(`from\\s+['"]${name}|import\\(\\s*['"]${name}|import\\s+['"]${name}`).test(readFileSync(file, 'utf8'))));
+    expect(imports).toEqual([]);
+  });
+
   it('holds the word "perplexity" in no file, in any case of letters', () => {
     const hits = built().filter((f) => /perplexity/i.test(f.text)).map((f) => f.name);
     expect(hits).toEqual([]);
@@ -106,7 +147,8 @@ describe('the built site carries only what the page reads', () => {
       for (const f of files) if (f.text.includes(text.slice(0, 60)) || f.text.includes(asWritten.slice(0, 60))) found.push(`${f.name}: ${text.slice(0, 60)}`);
     }
     expect(found).toEqual([]);
-    for (const f of files) expect(f.text, f.name).not.toMatch(/github\.com|sparkjs/i);
+    // No address of a service besides: what a package carries in its own words (CARRIED) is taken out first, each as its one exact string.
+    for (const f of files) expect(withoutCarried(f), f.name).not.toMatch(/github\.com|sparkjs/i);
     // The notes of the two world files name him, and the walk's table reads their words: only the world's data may.
     for (const f of files) if (!/^assets\/_virtual_showcase-world-[\w-]+\.js$/.test(f.name)) expect(f.text, f.name).not.toMatch(/Brandon/i);
   });
@@ -170,6 +212,30 @@ describe('the notices of the packages that ship', () => {
     expect(text).toContain(`${copyright}\n\n${permission}`);
     // And the whole file as installed.
     expect(text).toContain(licence.replace(/\n$/, ''));
+  });
+
+  it('name the font of the words as installed: its package, its copyright line and the whole text of its licence (addendum 004, rule 17)', () => {
+    const text = readFileSync(join(dir, NOTICES), 'utf8');
+    // The package is the one src/core/words-font.ts imports the font file from, read from that line.
+    const line = read('src', 'core', 'words-font.ts').match(/^import fontFile from '((?:@[^/']+\/)?[^/']+)\/[^']+\?inline';$/m);
+    expect(line).not.toBeNull();
+    const name = line[1];
+    const installed = JSON.parse(read('node_modules', ...name.split('/'), 'package.json'));
+    const licence = read('node_modules', ...name.split('/'), 'LICENSE');
+    expect(installed.license).toBe('OFL-1.1');
+    expect(text).toContain(`Package: ${name}\nVersion: ${installed.version}\nLicence field: ${installed.license}\n`);
+    const copyright = licence.split('\n').find((l) => /^Copyright\b/.test(l));
+    expect(text).toContain(`Copyright line: ${copyright}\n`);
+    expect(licence).toContain('SIL OPEN FONT LICENSE Version 1.1');
+    expect(text).toContain(licence.replace(/\n$/, ''));
+    // The font's bytes are in a script and in no file of their own: nothing of it is fetched at run time.
+    const files = filesUnder(dir).map((file) => relative(dir, file));
+    expect(files.filter((file) => /\.(woff2?|ttf|otf)$/i.test(file))).toEqual([]);
+    const entry = text.slice(text.indexOf(`Package: ${name}\n`));
+    expect(entry.slice(0, entry.indexOf('\n\n'))).toMatch(/^In the built scripts: 1 module, \d+ bytes$/m);
+    expect(entry.slice(0, entry.indexOf('\n\n'))).not.toContain('Ships as a file:');
+    // And the reader of the font, whose code the scripts hold too.
+    expect(text).toMatch(/^Package: opentype\.js$/m);
   });
 
   it('name every package whose code the built scripts hold, and no package twice', () => {

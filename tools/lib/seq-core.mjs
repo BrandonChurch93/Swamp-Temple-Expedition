@@ -13,6 +13,7 @@ export function seqSettings(config) {
   if (typeof s.format !== 'string' || typeof config?.formats?.[s.format]?.width !== 'number') wrong.push('tools.seq.format (a key of formats)');
   if (typeof s.blockout?.secondsPerArea !== 'number' || !(s.blockout.secondsPerArea > 0)) wrong.push('tools.seq.blockout.secondsPerArea');
   if (typeof s.blockout?.file !== 'string' || typeof config?.export?.files?.[s.blockout.file] !== 'string') wrong.push('tools.seq.blockout.file (a key of export.files)');
+  if (typeof s.blockout?.trialFile !== 'string' || !s.blockout.trialFile) wrong.push('tools.seq.blockout.trialFile');
   const clock = config?.clock ?? {};
   if (!Number.isInteger(clock.tickHz) || !Number.isInteger(clock.captureFps) || clock.tickHz % clock.captureFps !== 0) wrong.push('clock.tickHz and clock.captureFps');
   if (wrong.length) throw new Error(`config/showcase.json does not hold ${wrong.join(', ')}`);
@@ -20,8 +21,28 @@ export function seqSettings(config) {
   if (format.fps !== clock.captureFps) throw new Error(`formats.${s.format}.fps (${format.fps}) is not clock.captureFps (${clock.captureFps}): a frame of a take is one step of the capture clock`);
   return {
     folder: s.folder, tier: s.tier, format: s.format, width: format.width, height: format.height, fps: format.fps,
-    ticksPerFrame: clock.tickHz / clock.captureFps, secondsPerArea: s.blockout.secondsPerArea, pattern: config.export.files[s.blockout.file],
+    ticksPerFrame: clock.tickHz / clock.captureFps, secondsPerArea: s.blockout.secondsPerArea, pattern: config.export.files[s.blockout.file], trialFile: s.blockout.trialFile,
   };
+}
+
+/** What `npm run seq -- --motion` reads of the config beside seqSettings: the name of the clip's file and of a trial's. */
+export function motionSettings(config) {
+  const m = config?.tools?.seq?.motion ?? {};
+  const wrong = [];
+  if (typeof m.file !== 'string' || typeof config?.export?.files?.[m.file] !== 'string') wrong.push('tools.seq.motion.file (a key of export.files)');
+  if (typeof m.trialFile !== 'string' || !m.trialFile) wrong.push('tools.seq.motion.trialFile');
+  if (wrong.length) throw new Error(`config/showcase.json does not hold ${wrong.join(', ')}`);
+  return { pattern: config.export.files[m.file], trialFile: m.trialFile };
+}
+
+/**
+ * The plan of a motion clip: one run, every frame of the take from its first to its last, and the areas the
+ * take enters beside it. Nothing is cut and nothing is seen twice.
+ */
+export function motionPlan({ settings, entries, takeFrames }) {
+  if (!Number.isInteger(takeFrames) || takeFrames < 1) throw new Error(`the take names no whole number of frames (${JSON.stringify(takeFrames)}): a motion clip is the take from its first frame to its last`);
+  const areas = entries.map((e) => e.unit);
+  return { runs: [{ unit: null, areas, ...runOf({ from: 0, count: takeFrames, takeFrames }) }], frames: takeFrames, seconds: takeFrames / settings.fps, standIn: false, notEntered: [], shared: [] };
 }
 
 /** The areas of the route in their order: each unit of `units` that is one area of its own, the first unit that names that area. */
@@ -136,15 +157,18 @@ export function runOf({ from = 0, count, takeFrames }) {
 /**
  * The plan of the preview of the blockout walk. `entries` is the list { unit, tick }: the tick at which the
  * walker of the take first stands in each area, as the walk reports it. Each area gets `secondsPerArea` from
- * that tick, in the order of the route. Without `entries` (no walk yet) the runs follow one another from
+ * that tick, in the order of the route, and ends sooner where the walker enters the next area sooner or where the
+ * take ends (`short` names each such part: { unit, next, frames, seconds, askedSeconds }; `next` is null and
+ * `takeEnds` true where it is the end of the take that ends the last part). Without `entries` (no walk yet) the runs follow one another from
  * frame 0 of the take, and the plan says that it is a stand-in. The preview wants every area of the route
  * (`whole`, as step 7 has it); a check of a take that walks a part of the route (`whole: false`) plans the
- * areas the take enters and names the rest. Returns { runs, frames, seconds, standIn, notEntered }.
+ * areas the take enters and names the rest. Returns { runs, frames, seconds, askedSeconds, standIn, notEntered, short, shared }
+ * (`shared`: see sharedFrames).
  */
 export function blockoutPlan({ settings, areas, entries = null, takeFrames = null, secondsPerArea = settings.secondsPerArea, whole = true }) {
   const count = Math.round(secondsPerArea * settings.fps);
   if (!(count >= 1)) throw new Error(`${secondsPerArea} s in an area is less than one frame`);
-  const runs = []; const notEntered = [];
+  const runs = []; const notEntered = []; const short = [];
   if (entries === null) {
     areas.forEach((area, i) => runs.push({ unit: area.unit, ...runOf({ from: i * count, count, takeFrames }) }));
   } else {
@@ -154,6 +178,7 @@ export function blockoutPlan({ settings, areas, entries = null, takeFrames = nul
     if (strange.length) throw new Error(`the walk's file names an area that is no area of the route (units): ${strange.join(', ')}`);
     notEntered.push(...missing);
     let before = -1;
+    const entered = [];
     for (const area of areas) {
       const entry = entries.find((e) => e.unit === area.unit);
       if (!entry) continue;
@@ -161,11 +186,57 @@ export function blockoutPlan({ settings, areas, entries = null, takeFrames = nul
       if (entry.tick < before) throw new Error(`the walker enters ${area.unit} at tick ${entry.tick}, before the area ahead of it on the route (tick ${before})`);
       before = entry.tick;
       // The first frame at or after the tick: a frame lands on a whole tick (clock.tickHz over clock.captureFps).
-      runs.push({ unit: area.unit, tick: entry.tick, ...runOf({ from: Math.ceil(entry.tick / settings.ticksPerFrame), count, takeFrames }) });
+      const from = Math.ceil(entry.tick / settings.ticksPerFrame);
+      if (takeFrames !== null && from >= takeFrames) throw new Error(`the walker enters ${area.unit} at tick ${entry.tick}, frame ${from}; the take holds ${takeFrames} frames`);
+      entered.push({ unit: area.unit, tick: entry.tick, from });
     }
+    entered.forEach((part, i) => {
+      // A part ends where the next area's part begins in the take: every frame of the preview is one tick of the
+      // take, in the take's order, drawn once (the lead's ruling of Dec 3, 2026). A part that comes out shorter
+      // than the seconds asked is named in `short`; nothing is padded. A part with no frame left is no run.
+      // The last part ends where the take ends, shorter and named like any shorter part (ruling of 5:08 AM MT).
+      const next = entered[i + 1] ?? null;
+      const left = next ? next.from - part.from : takeFrames === null ? count : takeFrames - part.from;
+      const frames = Math.min(count, left);
+      if (frames < count) short.push({ unit: part.unit, next: next ? next.unit : null, ...(next ? {} : { takeEnds: true }), frames, seconds: frames / settings.fps, askedSeconds: count / settings.fps });
+      if (frames >= 1) runs.push({ unit: part.unit, tick: part.tick, ...runOf({ from: part.from, count: frames, takeFrames }) });
+    });
   }
   if (!runs.length) throw new Error('the walk\'s file enters no area of the route');
-  return { runs, frames: runs.length * count, seconds: runs.length * count / settings.fps, standIn: entries === null, notEntered };
+  const frames = runs.reduce((sum, run) => sum + run.count, 0);
+  return { runs, frames, seconds: frames / settings.fps, askedSeconds: count / settings.fps, standIn: entries === null, notEntered, short, shared: sharedFrames(runs) };
+}
+
+/**
+ * The figure the disk rule (work.freeDiskGb) is held to. Without the flag it is the machine's own, read where the run
+ * starts. `--free-disk-gb <GB>` hands the check a figure in its place, so that a test never rests on the disk of the
+ * machine it runs on; the rule and its number stay as they are, and a figure under the number is refused in the same
+ * words. A preview never takes a figure that was handed in, and neither does a run of frames at a tier above the one
+ * a test draws at (tools.seq.tier): the frames the film is made of are drawn only where the machine's own disk is read.
+ */
+export function diskFigure({ flag, need, preview = false, tier = null, testTier = null }) {
+  if (typeof need !== 'number' || !(need > 0)) throw new Error('config/showcase.json is missing: work.freeDiskGb');
+  if (flag === undefined) return { handed: false, need, free: null };
+  if (preview) throw new Error('--free-disk-gb is not taken for a preview: a preview is drawn only where the free disk of the machine itself is read (work.freeDiskGb)');
+  if (tier !== testTier) throw new Error(`--free-disk-gb is taken at the ${testTier} tier only (tools.seq.tier), where a test draws: frames of the ${tier} tier are drawn only where the free disk of the machine itself is read (work.freeDiskGb)`);
+  const free = typeof flag === 'string' && flag.trim() !== '' ? Number(flag) : NaN;
+  if (!Number.isFinite(free) || free < 0) throw new Error('--free-disk-gb takes a number of GB that is not negative: the figure the disk rule is given in the place of the machine\'s own, for a test');
+  if (free < need) throw new Error(`Free disk is ${free.toFixed(1)} GB and a render needs ${need} GB (work.freeDiskGb). Nothing was drawn. The figure was handed in by --free-disk-gb.`);
+  return { handed: true, need, free };
+}
+
+/**
+ * Where a run reaches into the run after it, so that frames of the take stand in both runs and would be seen
+ * twice. Returns [{ unit, next, frames }]; empty where no frame is shared. The plan of the blockout preview ends
+ * each part where the next begins, so its own answer here is always empty: the tool holds it to that.
+ */
+export function sharedFrames(runs) {
+  const out = [];
+  for (let i = 0; i + 1 < runs.length; i += 1) {
+    const frames = runs[i].from + runs[i].count - runs[i + 1].from;
+    if (frames > 0) out.push({ unit: runs[i].unit, next: runs[i + 1].unit, frames: Math.min(frames, runs[i].count) });
+  }
+  return out;
 }
 
 /** The name of a frame's file: its place in what is written, not its index in the take. */

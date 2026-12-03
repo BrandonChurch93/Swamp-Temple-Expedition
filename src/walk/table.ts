@@ -14,15 +14,21 @@ import { everywhere } from './everywhere.ts';
  * The times the config gives a row of the table (addendum 006, rule 11), each with the thing or the creature it
  * belongs to: the seconds within which the swarm has gathered at a thing held up, the least seconds between two
  * taps on it, and the seconds a creature stands off. `strict` fails in words on one that is no number above zero.
+ * And the times a unit's own numbers give a change of its mechanisms (the lead's ruling of Dec 3, 2026, 5:08 AM MT:
+ * how long the far door and the falling blocks take are the far scenes' own starting numbers), by the unit and its key.
  */
 export interface ConfigTimes {
   within: { thing: string; seconds: number }[];
   leastGap: { thing: string; seconds: number }[];
   lasts: { creature: string; seconds: number }[];
+  takes: { unit: string; key: string; seconds: number }[];
 }
 
+/** The keys of `units.<unit>.build` that are the seconds a change of a mechanism takes: the far door's sinking, the blocks' fall. */
+export const UNIT_SECONDS = ['doorSinkSeconds', 'blockFallSeconds'] as const;
+
 export function timesOf(config: WalkSources['config'], strict = false): ConfigTimes {
-  const out: ConfigTimes = { within: [], leastGap: [], lasts: [] };
+  const out: ConfigTimes = { within: [], leastGap: [], lasts: [], takes: [] };
   const good = (value: unknown, path: string): value is number => {
     if (value === undefined) return false;
     if (typeof value === 'number' && Number.isFinite(value) && value > 0) return true;
@@ -35,6 +41,12 @@ export function timesOf(config: WalkSources['config'], strict = false): ConfigTi
   for (const [creature, c] of Object.entries(config.creatures)) {
     if (Array.isArray(c) || typeof c === 'string') continue;
     if (good(c.standOffSeconds, `creatures.${creature}.standOffSeconds`)) out.lasts.push({ creature, seconds: c.standOffSeconds });
+  }
+  for (const [unit, u] of Object.entries(config.units)) {
+    for (const key of UNIT_SECONDS) {
+      const seconds = u.build?.[key];
+      if (good(seconds, `units.${unit}.build.${key}`)) out.takes.push({ unit, key, seconds });
+    }
   }
   return out;
 }
@@ -76,6 +88,8 @@ export interface ActOptions {
   wayForward?: boolean;
   turn?: 'right' | 'wrong';
   line?: 'out' | 'back';
+  step?: 'back';
+  head?: 'under' | 'up';
   open?: OpenMark;
 }
 
@@ -110,13 +124,14 @@ export class AreaBuilder {
   }
 
   /** A state of this area. Its id is the unit's id and a short word of the table's own. */
-  state(key: string, what: string, extra: { noReach?: boolean; room?: string; at?: string; open?: OpenMark } = {}): string {
+  state(key: string, what: string, extra: { noReach?: boolean; room?: string; at?: string; stop?: number; open?: OpenMark } = {}): string {
     const id = `${this.rows.unit}.${key}`;
+    if (extra.stop !== undefined && this.layoutArea.path[extra.stop] === undefined) fail(`the state \`${id}\` stands at stop ${extra.stop} of the path of area ${this.rows.area}, which world/layout.json does not have.`);
     if (extra.room !== undefined) this.t.unit(extra.room);
     if (this.t.states.has(id)) fail(`the state \`${id}\` is written twice.`);
-    const { at, ...rest } = extra;
+    const { at, stop, ...rest } = extra;
     const same = at === undefined ? undefined : this.t.states.get(at) ?? fail(`the state \`${id}\` shares the place of \`${at}\`, which is no state.`);
-    const row: StateRow = { id, area: this.rows.area, unit: this.rows.unit, what, ...rest, ...(same ? { place: same.place ?? same.id } : {}) };
+    const row: StateRow = { id, area: this.rows.area, unit: this.rows.unit, what, ...rest, ...(same ? { place: same.place ?? same.id } : {}), ...(stop === undefined ? {} : { stop }) };
     this.rows.states.push(row);
     this.t.states.set(id, row);
     return id;
@@ -193,6 +208,18 @@ export class AreaBuilder {
     const far = this.layoutArea.path.map((s) => Math.hypot(s.p[0] - solid.centre[0], s.p[2] - solid.centre[2]));
     return far.indexOf(Math.min(...far));
   }
+  /**
+   * The first stop of the layout's path that stands in the area's water: under the top of a sheet of it, inside
+   * the sheet seen from above. Nothing where the path has none: a state then stands at the path's first point.
+   */
+  stopInWater(): number | undefined {
+    const sheets = this.layoutArea.solids.filter((x) => x.kind === 'water' && x.size !== undefined);
+    const at = this.layoutArea.path.findIndex((s) => sheets.some((w) => {
+      const [sx, sy, sz] = w.size as number[];
+      return s.p[1] < w.centre[1] + sy / 2 && Math.abs(s.p[0] - w.centre[0]) <= sx / 2 && Math.abs(s.p[2] - w.centre[2]) <= sz / 2;
+    }));
+    return at < 0 ? undefined : at;
+  }
   /** A creature with a unit of its own, by its key in creatures. */
   creature(id: string): string {
     const c = this.t.src.config.creatures[id];
@@ -209,15 +236,21 @@ export class AreaBuilder {
   mustCarry(): string[] { return this.t.src.config.messages.items.map((i) => i.thing); }
 
   /** A mechanism of world/inventory.json, by its name there, with the acts that set it off. */
-  mechanism(name: string, setOffBy: (ActRow | string)[], changes: string, open?: OpenMark): MechanismRow {
+  mechanism(name: string, setOffBy: (ActRow | string)[], changes: string, open?: OpenMark, lastsSeconds?: number): MechanismRow {
     const m = this.t.src.inventory.mechanisms.find((x) => x.name === name) ?? fail(`\`${name}\` is no mechanism of world/inventory.json.`);
     const hands = setOffBy.filter((a): a is string => typeof a === 'string');
     const row: MechanismRow = {
       id: m.name, area: this.rows.area, setOffBy: setOffBy.filter((a): a is ActRow => typeof a !== 'string').map((a) => a.id),
-      ...(hands.length > 0 ? { hands } : {}), changes, ...(open ? { open } : {}),
+      ...(hands.length > 0 ? { hands } : {}), changes, ...(lastsSeconds === undefined ? {} : { lastsSeconds }), ...(open ? { open } : {}),
     };
     this.rows.mechanisms.push(row);
     return row;
+  }
+
+  /** The seconds a change of this area's unit takes, as the unit's own numbers in the config have them, by their key there. */
+  unitSeconds(key: (typeof UNIT_SECONDS)[number]): number {
+    const found = this.t.times().takes.find((x) => x.unit === this.rows.unit && x.key === key);
+    return found ? found.seconds : fail(`\`units.${this.rows.unit}.build\` has no \`${key}\` in the config.`);
   }
 
   /** The cues that rows set off, by their names in the sound list (elevenlabs.list.file). A name that is not there fails. */
