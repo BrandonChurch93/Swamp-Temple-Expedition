@@ -15,6 +15,8 @@ export interface OpenMark {
   reading: string;
   /** True where the section rules the point; false where it leaves the reading to the builder. */
   ruled: boolean;
+  /** For a point that is not of that section: the first words of each line of kit/02-SUBJECT.md it rests on. */
+  where?: string[];
 }
 
 export interface StateRow {
@@ -24,6 +26,8 @@ export interface StateRow {
   what: string;
   /** A thing let go here cannot be reached (messages.unreachable): under the water of the escape, or left as the boat goes. */
   noReach?: boolean;
+  /** The unit of the room it stands in, where that is not the area's own unit (the escape runs through the rooms of the way in). */
+  room?: string;
   open?: OpenMark;
 }
 

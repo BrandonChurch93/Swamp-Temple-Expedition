@@ -3,7 +3,7 @@
 import type { ShowcaseConfig } from '../core/config.ts';
 
 export interface LayoutObstacle { name: string; start_point: number[]; start_unit: string }
-export interface LayoutArea { id: string; name: string; unit: string; obstacles: LayoutObstacle[] }
+export interface LayoutArea { id: string; name: string; unit: string; obstacles: LayoutObstacle[]; solids: { name: string }[] }
 export interface WorldLayout { areas: LayoutArea[] }
 export interface InventoryMechanism { name: string; areas: string[] }
 export interface InventoryCreature { name: string }

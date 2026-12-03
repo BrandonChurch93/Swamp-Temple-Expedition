@@ -49,8 +49,9 @@ export class AreaBuilder {
   }
 
   /** A state of this area. Its id is the unit's id and a short word of the table's own. */
-  state(key: string, what: string, extra: { noReach?: boolean; open?: OpenMark } = {}): string {
+  state(key: string, what: string, extra: { noReach?: boolean; room?: string; open?: OpenMark } = {}): string {
     const id = `${this.rows.unit}.${key}`;
+    if (extra.room !== undefined) this.t.unit(extra.room);
     if (this.t.states.has(id)) fail(`the state \`${id}\` is written twice.`);
     const row: StateRow = { id, area: this.rows.area, unit: this.rows.unit, what, ...extra };
     this.rows.states.push(row);
@@ -106,6 +107,10 @@ export class AreaBuilder {
   }
 
   tool(id: string): string { return this.t.tool(id); }
+  /** A solid of this area in world/layout.json, by its name there. */
+  solid(name: string): string {
+    return (this.layoutArea.solids.find((x) => x.name === name) ?? fail(`\`${name}\` is no solid of area ${this.rows.area} in world/layout.json.`)).name;
+  }
   /** A creature with a unit of its own, by its key in creatures. */
   creature(id: string): string {
     const c = this.t.src.config.creatures[id];
