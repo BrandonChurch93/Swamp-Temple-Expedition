@@ -291,13 +291,14 @@ function methodOf(s: FarSolid): string {
 export interface OwnPart { part: string; name: string; method: string }
 
 /** The rows of a unit's parts.json: one for each thing it draws, each a stand-in made in the unit's draw.ts. */
-export function partRows(sources: WalkSources, unit: string, own: readonly OwnPart[] = []): { unit: string; parts: PartRow[] } {
+export function partRows(sources: WalkSources, unit: string, own: readonly OwnPart[] = [], others: readonly string[] = []): { unit: string; parts: PartRow[] } {
   const files = [`src/scenes/${unit}/draw.ts`];
   const row = (id: string, name: string, method: string): PartRow => ({ id, name, method, state: 'stand-in', madeOf: { by: 'stand-in', files } });
   return {
     unit,
     parts: [
-      ...thingsOf(sources, unit).map((t) => row(t.part, t.name, methodOf(t.solid))),
+      // A thing of the layout that another folder draws (`others`: the idol, which is the hands') has its row in that folder's list.
+      ...thingsOf(sources, unit).filter((t) => !others.includes(t.part)).map((t) => row(t.part, t.name, methodOf(t.solid))),
       ...joinsOf(sources, unit).map((j) => row(j.part, j.name, METHOD.place)),
       ...own.map((o) => row(o.part, o.name, o.method)),
     ],

@@ -157,6 +157,12 @@ export function travellers(world: World): { thing: Thing; inRoom: number }[] {
   });
 }
 
+/**
+ * Whether the escape has released what runs with the boat (the wave): from the act of the table at the boat on,
+ * which is where this folder starts it running. Before that it is drawn nowhere (./draw.ts).
+ */
+export const released = (slot: Pick<EscapeSlot, 'at'>, world: World): boolean => boarding(world.sources, world.table).carried.includes(slot.at);
+
 /** How far a traveller stands from its place in the layout with this slot. */
 export function travelBy(slot: EscapeSlot, world: World, of: { thing: Thing; inRoom: number }): Vec3 {
   const travel = of.thing.solid.travel!;

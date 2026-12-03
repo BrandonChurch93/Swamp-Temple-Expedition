@@ -386,18 +386,6 @@
       }
     },
     {
-      "id": "heart.idol",
-      "name": "Idol",
-      "method": "Hero things",
-      "state": "stand-in",
-      "madeOf": {
-        "by": "stand-in",
-        "files": [
-          "src/scenes/heart/draw.ts"
-        ]
-      }
-    },
-    {
       "id": "heart.roots-round-the-idol",
       "name": "Roots round the idol",
       "method": "Scenery from the pictures",

@@ -141,9 +141,9 @@ export function frameFaults(draw: (tick: number) => DrawList, ticks: readonly nu
 }
 
 /** The folder's parts.json is the list of what its draw.ts draws: the same ids, each row a stand-in in the form of the tools. */
-export function partsFaults(sources: WalkSources, unit: string, file: unknown, list: DrawList, own: readonly OwnPart[] = []): string[] {
+export function partsFaults(sources: WalkSources, unit: string, file: unknown, list: DrawList, own: readonly OwnPart[] = [], others: readonly string[] = []): string[] {
   const faults: string[] = [];
-  const want = partRows(sources, unit, own);
+  const want = partRows(sources, unit, own, others);
   if (JSON.stringify(file) !== JSON.stringify(want)) faults.push('parts.json is not the list the layout gives');
   const rows = (file as { parts?: { id: string }[] }).parts ?? [];
   const drawn = new Set(standInsOf(list).map((s) => s.part));
@@ -183,7 +183,7 @@ export function takeFaults(sources: WalkSources, world: World, unit: string, mec
   const seed = sources.config.seed;
   const takes = takesOf(sources, world.table, unit).filter((t) => t.gone);
   if (takes.length === 0) faults.push(`no act of the table takes a thing of ${unit} away`);
-  // What the hands carry off is drawn until they have it, and stops nobody's body either way.
+  // What the hands carry off is the hands' to draw in every state: the unit draws none of it, and it stops nobody's body either way.
   const carried = carriedOf(sources, world.table, unit);
   const own = statesOf(world.table, sources, unit);
   const atTheEnd = world.table.areas[world.table.areas.length - 1].states;
@@ -194,12 +194,14 @@ export function takeFaults(sources: WalkSources, world: World, unit: string, mec
     most = Math.max(most, gone.length);
     const slot = slotAt(mech, world, seed, state.id);
     const list = drawAt(slot);
-    for (const fault of drawnFaults(sources, unit, list, {}, gone)) faults.push(`${state.id}: ${fault}`);
+    const hands = carried.flatMap((t) => t.parts.map((p) => p.part));
+    for (const fault of drawnFaults(sources, unit, list, {}, [...new Set([...gone, ...hands])])) faults.push(`${state.id}: ${fault}`);
     const drawn = new Set(standInsOf(list).map((s) => s.part));
     const solid = new Set(movingAt(slot).filter((m) => m.solid).map((m) => m.id));
     for (const take of takes.concat(carried)) for (const part of take.parts) {
       const away = gone.includes(part.part);
-      if (drawn.has(part.part) === away) faults.push(`${state.id}: "${part.name}" is ${away ? 'still drawn' : 'not drawn'}`);
+      if (carried.includes(take)) { if (drawn.has(part.part)) faults.push(`${state.id}: "${part.name}" is drawn, and it is the hands' to draw`); }
+      else if (drawn.has(part.part) === away) faults.push(`${state.id}: "${part.name}" is ${away ? 'still drawn' : 'not drawn'}`);
       if (!carried.includes(take) && solid.has(part.name) === away) faults.push(`${state.id}: "${part.name}" ${away ? 'still stops the body' : 'does not stop the body'}`);
     }
   }

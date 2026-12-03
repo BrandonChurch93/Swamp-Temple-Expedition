@@ -1,11 +1,12 @@
 // The escape (area 9) as grey stand-ins: every thing world/layout.json names for it, at its size and place: the
-// flat boat where it has been carried to along its line, the wave gone on with it, the blocks of the hall where
-// they fell, and the rising water of the rooms as a sheet at the height the walk is handed. The round door is the
-// gate's to draw; the creatures are the creatures'.
+// flat boat where it has been carried to along its line, the blocks of the hall where they fell, and the rising
+// water of the rooms as a sheet at the height the walk is handed. The wave is drawn only from the tick the escape
+// releases it, as it runs on with the boat: before that nothing of it is drawn, in no state and at no height (the
+// lead's ruling of Dec 3, 2026, 4:20 AM MT). The round door is the gate's to draw; the creatures are the creatures'.
 import type { FolderDrawing, PlanPoint, StandIn } from '../../core/draw.ts';
 import type { World } from '../../walk/contract.ts';
 import { drawThings, standIn } from '../logrun/blockout.ts';
-import { boatBy, boatOf, mechanism, rising, travelBy, travellers, UNIT, waterOf, type EscapeSlot } from './system.ts';
+import { boatBy, boatOf, mechanism, released, rising, travelBy, travellers, UNIT, waterOf, type EscapeSlot } from './system.ts';
 
 /** The rising water where it stands at a slot: one sheet at its surface, over what the walk is handed as water. None where none stands. */
 export function risingOf(slot: EscapeSlot, world: World): StandIn[] {
@@ -27,7 +28,10 @@ export const drawing: FolderDrawing<EscapeSlot | undefined> = {
     const things = drawThings(world.sources, UNIT, (thing) => {
       if (thing.part === boat) return [standIn(thing, boatBy(slot, world.sources))];
       const of = moved.find((m) => m.thing.part === thing.part);
-      return of ? [standIn(thing, travelBy(slot, world, of))] : undefined;
+      if (!of) return undefined;
+      // What runs with the boat (the wave) is not in the scene until it is released.
+      if (of.inRoom < 0 && !released(slot, world)) return [];
+      return [standIn(thing, travelBy(slot, world, of))];
     });
     return [...things, ...risingOf(slot, world)];
   },

@@ -1,6 +1,6 @@
 // The escape's folder: every thing of the layout drawn at its size and place, floors that hold the walker along
 // the way out, the water of each room, the blocks of the hall, the boat and the wave as the state has them at every
-// state of the table that names them, the boarding of the boat reported once and the act at the round door left
+// state of the table that names them, nothing of the wave in the scene before the escape releases it, the boarding of the boat reported once and the act at the round door left
 // to the gate, and the same frame from the same tick. Each test also shows a broken copy of what it guards failing.
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -14,7 +14,7 @@ import { systems } from '../systems.ts';
 import { areaOf, boundsOf, slotAt, statesOf, walkedInto } from '../logrun/blockout.ts';
 import { drawnFaults, frameFaults, partsFaults, withOneMoved, withoutFloorAt, type Moved } from '../logrun/checks.ts';
 import { drawing, risingOf } from './draw.ts';
-import { boarding, boatFloor, boatOf, lengthOf, mechanism, pointAlong, reachOf, rising, roomAt, roomsOf, system, travellers, UNIT, waterOf, wayOut, type EscapeSlot } from './system.ts';
+import { boarding, boatFloor, boatOf, lengthOf, mechanism, pointAlong, reachOf, released, rising, roomAt, roomsOf, system, travelBy, travellers, UNIT, waterOf, wayOut, type EscapeSlot } from './system.ts';
 
 const ROOT = resolve(__dirname, '../../..');
 const sources = readWalkSources(ROOT);
@@ -49,6 +49,26 @@ function movedAt(slot: EscapeSlot): Record<string, Moved> {
   return out;
 }
 
+/** The wave: what of the layout runs with the boat, and is in the scene only from the tick the escape releases it. */
+const wave = travellers(world).filter((t) => t.inRoom < 0);
+const waveParts = wave.map((t) => t.thing.part);
+/** The parts a slot does not draw: the wave, until it is released. */
+const heldBack = (slot: EscapeSlot): string[] => (released(slot, world) ? [] : waveParts);
+/** Every state of the whole table, in its order: the wave is in none of them before the release. */
+const everyState = world.table.areas.flatMap((a) => a.states);
+
+/** What of the wave a drawing of the escape has in the scene before the release: at every state of the table, at rest, and with the boat's metres at any share. */
+function waveBefore(draw: (slot: EscapeSlot | undefined) => DrawList): string[] {
+  const found: string[] = [];
+  const has = (list: DrawList): boolean => list.some((t) => t.is === 'standin' && waveParts.includes(t.part));
+  if (has(draw(undefined))) found.push('at rest');
+  for (const state of everyState) {
+    if (board.carried.includes(state.id)) continue;
+    for (const boatM of [0, length / 3, length]) if (has(draw({ ...at(state.id), boatM }))) found.push(`${state.id} with the boat ${boatM} m on`);
+  }
+  return found;
+}
+
 /** A state of the walk with the walker put at a point in a state of the table, the idol in his hand. */
 function stateAt(id: string, p: readonly number[], w: World = world): WorldState {
   const base = makeState(w, seed, UNIT);
@@ -60,20 +80,56 @@ function stateAt(id: string, p: readonly number[], w: World = world): WorldState
 const acts = (events: readonly TickEvent[]): string[] => [...new Set(events.flatMap((e) => (e.kind === 'table' && e.act !== undefined ? [e.act] : [])))];
 
 describe('the escape, drawn', () => {
-  it('draws every thing of the layout at its size and place: the boat on its line, the wave with it, the blocks where they fell', () => {
-    expect(drawnFaults(sources, UNIT, drawing.draw(undefined, 0, world))).toEqual([]);
+  it('draws every thing of the layout at its size and place: the boat on its line, the blocks where they fell, and the wave with the boat once it is released', () => {
+    expect(drawnFaults(sources, UNIT, drawing.draw(undefined, 0, world), {}, waveParts)).toEqual([]);
     for (const state of states) {
       for (const boatM of [0, length / 3, length]) {
         const slot = { ...at(state.id), boatM };
-        expect(drawnFaults(sources, UNIT, drawing.draw(slot, 0, world), movedAt(slot), [], [rising.part]), `${state.id} with the boat ${boatM} m on`).toEqual([]);
+        expect(drawnFaults(sources, UNIT, drawing.draw(slot, 0, world), movedAt(slot), heldBack(slot), [rising.part]), `${state.id} with the boat ${boatM} m on`).toEqual([]);
       }
     }
   });
   it('fails on a broken copy: one thing moved, one left out, a boat carried off read as waiting', () => {
     const list = drawing.draw(undefined, 0, world);
-    expect(drawnFaults(sources, UNIT, withOneMoved(list, list[0].is === 'standin' ? list[0].part : ''))).not.toEqual([]);
-    expect(drawnFaults(sources, UNIT, list.slice(1))).not.toEqual([]);
-    expect(drawnFaults(sources, UNIT, drawing.draw({ ...mechanism.rest(world), boatM: length }, 0, world))).not.toEqual([]);
+    expect(drawnFaults(sources, UNIT, withOneMoved(list, list[0].is === 'standin' ? list[0].part : ''), {}, waveParts)).not.toEqual([]);
+    expect(drawnFaults(sources, UNIT, list.slice(1), {}, waveParts)).not.toEqual([]);
+    expect(drawnFaults(sources, UNIT, drawing.draw({ ...mechanism.rest(world), boatM: length }, 0, world), {}, waveParts)).not.toEqual([]);
+  });
+  it('has nothing of the wave in the scene in any state before the escape releases it, and draws it from that tick on as it runs', () => {
+    expect(wave.length).toBe(1);
+    expect(everyState.filter((s) => !board.carried.includes(s.id)).length).toBeGreaterThan(states.length);
+    expect(waveBefore((slot) => drawing.draw(slot, 0, world))).toEqual([]);
+    // No shape of it is handed to the walk either: no water, floor or solid of the ground or of what moves bears its name.
+    const named = (o: unknown): boolean => JSON.stringify(o).includes(JSON.stringify(wave[0].thing.name));
+    expect(named(system.ground?.(sources))).toBe(false);
+    for (const state of everyState) if (!board.carried.includes(state.id)) expect(named(system.moving?.(at(state.id), 0, world)), state.id).toBe(false);
+    // From the release on: drawn once in every state, moved on by as much of its travel as the boat has of its line.
+    for (const id of board.carried) {
+      for (const boatM of [0, length / 3, length]) {
+        const slot = { ...at(id), boatM };
+        const drawn = drawing.draw(slot, 0, world).filter((t) => t.is === 'standin' && waveParts.includes(t.part));
+        expect(drawn.length, `${id} with the boat ${boatM} m on`).toBe(1);
+        const by = travelBy(slot, world, wave[0]);
+        wave[0].thing.solid.travel!.forEach((v, i) => expect(by[i]).toBeCloseTo((v * boatM) / length, 9));
+      }
+    }
+    // The tick of the release: the step that takes the act at the boat is the first whose slot draws it.
+    const first = board.carried[0];
+    const before = everyState[everyState.findIndex((s) => s.id === first) - 1];
+    expect(drawing.draw(at(before.id), 0, world).some((t) => t.is === 'standin' && waveParts.includes(t.part))).toBe(false);
+    expect(drawing.draw(at(first), 0, world).some((t) => t.is === 'standin' && waveParts.includes(t.part))).toBe(true);
+  });
+  it('fails on a broken copy: a drawing that has the wave at rest in every state, as the layout alone gives it', () => {
+    const broken = (slot: EscapeSlot | undefined): DrawList => {
+      const list = drawing.draw(slot, 0, world);
+      if (list.some((t) => t.is === 'standin' && waveParts.includes(t.part))) return list;
+      const shown = drawing.draw({ ...at(board.carried[0]), boatM: 0 }, 0, world).filter((t) => t.is === 'standin' && waveParts.includes(t.part));
+      return [...list, ...shown];
+    };
+    expect(waveBefore(broken)).not.toEqual([]);
+    // And one that lets it out a state early, at the run to the boat, is caught too.
+    const early = (slot: EscapeSlot | undefined): DrawList => (slot && slot.at === states[states.length - 1 - board.carried.filter((id) => states.some((s) => s.id === id)).length].id ? broken(slot) : drawing.draw(slot, 0, world));
+    expect(waveBefore(early)).not.toEqual([]);
   });
   it('draws the same frame from the same tick, and a copy that counts its calls does not', () => {
     const slot = { ...at(states[states.length - 1].id), boatM: length / 2 };
@@ -84,7 +140,8 @@ describe('the escape, drawn', () => {
   });
   it('keeps a parts.json that is the list of what it draws, and a list with a row less is caught', () => {
     const file = JSON.parse(readFileSync(resolve(ROOT, 'src/scenes', UNIT, 'parts.json'), 'utf8')) as { unit: string; parts: unknown[] };
-    const list = drawing.draw(undefined, 0, world);
+    // The list with everything of the escape in it: the first slot that has the wave released.
+    const list = drawing.draw({ ...at(board.carried[0]), boatM: 0 }, 0, world);
     expect(partsFaults(sources, UNIT, file, list, [rising])).toEqual([]);
     expect(partsFaults(sources, UNIT, { ...file, parts: file.parts.slice(1) }, list, [rising])).not.toEqual([]);
     // The rising water is a part of the escape's own, and a file without its row is caught.
