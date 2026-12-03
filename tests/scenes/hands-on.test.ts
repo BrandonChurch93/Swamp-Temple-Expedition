@@ -161,7 +161,7 @@ class Walk {
   /**
    * One beat on the desktop. The hands first, one at a time as a person aims them (its key held, the mouse, the
    * wheel), no faster than the test lets a mouse go; the head is lowered where a hand is asked lower than it
-   * reaches standing. Then one tick with the turn, the step and the buttons.
+   * reaches standing. Then the buttons, one after the other, and one tick with the turn and the step.
    */
   private deskBeat(move: Partial<Pick<TickInputs, 'move' | 'turnDeg'>>): void {
     const desk = this.desk as DesktopDevice;
@@ -212,10 +212,12 @@ class Walk {
     const turned = Math.max(-most, Math.min(most, turn));
     if (turned !== 0) desk.mouseMove(-turned / n.mouseDegreesPerPixel, 0);
     desk.key('KeyW', (move.move?.forward ?? 0) > 0 && turned === turn);
-    for (const h of BOTH) {
-      if (this.carry[h].closed === this.shut[h]) continue;
+    // The buttons one after the other, a tick apart, as two fingers press them; the last one in the tick of the turn and the step.
+    const due = BOTH.filter((h) => this.carry[h].closed !== this.shut[h]);
+    for (const [k, h] of due.entries()) {
       desk.press(BUTTON[h]);
       this.shut[h] = this.carry[h].closed;
+      if (k < due.length - 1) one(desk.take());
     }
     const inputs = desk.take();
     // What the device hands in is what was asked of it: a hand that is asked somewhere is there, to within the miss the test allows.
