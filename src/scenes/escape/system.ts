@@ -15,7 +15,8 @@ import { areaOf, boundsOf, boxBetween, follow, kept, groundOf, METHOD, partId, r
 import { GRIPPING } from '../logrun/takes.ts';
 import { placesOf as heartPlaces } from '../heart/system.ts';
 import { alongOf, lengthOf, pointAlong, UNIT, wayOut } from './way.ts';
-import { sunkAtMake, sunkAtTick } from './sinking.ts';
+import { sinkingOf, sunkAtMake, sunkAtTick } from './sinking.ts';
+import { BY_WALKER, START_UNIT_KEY } from '../logrun/words.ts';
 
 export { alongOf, lengthOf, pointAlong, UNIT, wayOut };
 
@@ -63,7 +64,7 @@ export function roomsOf(world: World): Room[] {
   const heights = area.water?.inside_levels ?? [];
   const found = area.obstacles.flatMap((o) => {
     const row = rows.find((r) => r.id === o.name);
-    const room = routeAreas(sources).find((a) => a.unit === o['start_unit']);
+    const room = routeAreas(sources).find((a) => a.unit === o[START_UNIT_KEY]);
     const from = heights.find((l) => l.area === room?.id);
     return row && room && from ? [{ row, area: room, fromYM: from.level_y }] : [];
   });
@@ -106,7 +107,7 @@ function boardingAfresh(sources: WalkSources, table: WalkTable): { verb: string;
   const boat = boatOf(sources);
   const act = thingActs(table, sources, UNIT).find((a) => !GRIPPING.includes(a.verb) && thingsNamed([boat], a.thing).length > 0);
   const area = areaOf(sources, UNIT);
-  const row = table.areas.find((a) => a.area === area.id)?.acts.find((r) => r.by === 'walker' && r.verb === act?.verb && r.thing === act?.thing);
+  const row = table.areas.find((a) => a.area === area.id)?.acts.find((r) => r.by === BY_WALKER && r.verb === act?.verb && r.thing === act?.thing);
   if (!act || !row) throw new Error('The escape: the walk\'s table has no act at the boat.');
   const carried = [row.to];
   for (let i = 0; i < carried.length; i += 1) for (const next of actsFrom(table, carried[i])) if (!carried.includes(next.to)) carried.push(next.to);
@@ -120,7 +121,7 @@ export function boatBy(slot: EscapeSlot, sources: WalkSources): Vec3 {
   return [at[0] - line[0][0], at[1] - line[0][1], at[2] - line[0][2]];
 }
 
-/** The things that move by a travel of the layout: those that stand in a room fall when the walker comes into it; the others go with the boat. */
+/** The things that move by a travel of the layout: those that stand in a room fall at the act by which the table sets their fall off (`fallActs`); the others go with the boat. */
 export function travellers(world: World): { thing: Thing; inRoom: number }[] {
   const rooms = roomsOf(world);
   return thingsOf(world.sources, UNIT).filter((t) => t.solid.moves && t.solid.travel !== undefined && t.solid.line === undefined).map((thing) => {
@@ -207,17 +208,30 @@ export const mechanism: Mechanism<EscapeSlot> = {
     const water = roomAt(world, row.to);
     let next = slot;
     // A room's water starts from its own height when the walker comes into the room, and again after a set-back.
-    if (water !== slot.water || row.by !== 'walker') next = { ...next, water, surfaceYM: water < 0 ? 0 : rooms[water].fromYM };
+    if (water !== slot.water || row.by !== BY_WALKER) next = { ...next, water, surfaceYM: water < 0 ? 0 : rooms[water].fromYM };
     const board = boarding(world.sources, world.table);
     // A slot that stood in the row's own state takes the row as it happens; a slot made at a later state has it behind it.
     const live = slot.at === row.from;
     // The wave is released with nothing of its way made; a slot made aboard has the whole of it behind it.
     if (row.to === board.from) next = { ...next, waveShare: 0 };
     else if (board.carried.includes(row.to) && !live) next = { ...next, waveShare: 1 };
-    const falls = travellers(world).filter((t) => t.inRoom >= 0 && t.inRoom === water && !next.fell.includes(t.thing.part)).map((t) => t.thing.part);
+    // The blocks of a room start to fall at the act by which the table sets their fall off, when it leads into their room.
+    const falls = fallActs(world).includes(row.id) ? travellers(world).filter((t) => t.inRoom >= 0 && t.inRoom === water && !next.fell.includes(t.thing.part)).map((t) => t.thing.part) : [];
     return falls.length === 0 ? next : { ...next, fell: [...next.fell, ...falls], fallen: [...next.fallen, ...falls.map(() => (live ? 0 : 1))] };
   },
 };
+
+/**
+ * The acts of the table at which blocks start to fall: those that set off a mechanism of the area to which the
+ * table gives a length (src/walk/types.ts, `MechanismRow.lastsSeconds`: the seconds of the blocks' fall,
+ * `units.escape.build.blockFallSeconds`).
+ */
+export function fallActs(world: Pick<World, 'sources' | 'table'>): string[] {
+  return kept(world.table, 'the acts the blocks fall at', () => {
+    const area = areaOf(world.sources, UNIT);
+    return (world.table.areas.find((a) => a.area === area.id)?.mechanisms ?? []).filter((m) => m.lastsSeconds !== undefined).flatMap((m) => m.setOffBy);
+  }, world.sources);
+}
 
 /** The height the walker stands at on the boat: that of the first point of the way out that lies on the boat as it waits. */
 export function deckYM(sources: WalkSources): number {
@@ -278,11 +292,22 @@ export function stepOn(world: World): Floor | null {
 const RISING_NAME = 'The rising water';
 export const rising: OwnPart = { part: partId(UNIT, RISING_NAME), name: RISING_NAME, method: METHOD.water };
 
-/** The water that stands in the rooms at this slot: one sheet over every room, its top at the surface. None outside. */
-export function waterOf(slot: EscapeSlot, world: World): Water[] {
+/**
+ * The areas the rising water stands over: the rooms of the way out, and with them every other area of the temple
+ * that goes down whole (the side passage and the cell: world/layout.json, the escape's `changes` for the flooded
+ * room, "The side passage and the cell are under water"). The water has one surface, that of the room the walker is in.
+ */
+export function underWater(world: World): FarArea[] {
+  const rooms = roomsOf(world).map((r) => r.area);
+  const whole = sinkingOf(world).whole;
+  return [...rooms, ...routeAreas(world.sources).filter((a) => whole.includes(a.unit) && !rooms.some((r) => r.id === a.id))];
+}
+
+/** The water that stands in the rooms at this slot: one sheet over every area it stands over, its top at the surface. None outside. */
+export function waterOf(slot: EscapeSlot, world: World, over: FarArea[] = underWater(world)): Water[] {
   const rooms = roomsOf(world);
   if (slot.water < 0 || rooms.length === 0) return [];
-  const all = rooms.map((r) => boundsOf(r.area));
+  const all = over.map((a) => boundsOf(a));
   const min = [0, 1, 2].map((k) => Math.min(...all.map((b) => b.min[k])));
   const max = [0, 1, 2].map((k) => Math.max(...all.map((b) => b.max[k])));
   if (slot.surfaceYM <= min[1]) return [];
@@ -324,7 +349,7 @@ export function placesOf(sources: WalkSources, table: WalkTable): Place[] {
   let out = 0;
   for (const state of walkedInto(table, sources, UNIT)) {
     const row = rows.find((r) => r.obstacle.includes(state.id));
-    const room = row === undefined ? undefined : routeAreas(sources).find((a) => a.unit === area.obstacles.find((o) => o.name === row.id)?.['start_unit']);
+    const room = row === undefined ? undefined : routeAreas(sources).find((a) => a.unit === area.obstacles.find((o) => o.name === row.id)?.[START_UNIT_KEY]);
     let shapes: Shape[];
     if (room) {
       const b = boundsOf(room);

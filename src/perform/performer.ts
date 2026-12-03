@@ -67,6 +67,9 @@ export class Performer {
   /** The surface of the water at his feet at the tick before, whether it stands over the floor or under it. */
   private levelWas: number | null = null;
   private readonly hands: Record<HandName, Hand>;
+  /** The solid things of a tick, kept for that tick; and where his feet stood at the tick before. */
+  private solidsTick = -1; private solidsKept: Shape[] = [];
+  private feetWas: Vec3 | null = null;
   private readonly headDrift: ((s: number) => number)[];
   private readonly paceDrift: ((s: number) => number)[];
 
@@ -126,6 +129,13 @@ export class Performer {
     return [x, p[1] - rig.p[1], z];
   }
 
+  /** A point of the rig's frame in the world, as the rig stands after a turn of `turnDeg`. */
+  private outOfRig(p: Vec3, turnDeg: number): Vec3 {
+    const rig = this.state.walker.rig;
+    const [x, z] = turned(p[0], p[2], rig.yawDeg + turnDeg);
+    return [rig.p[0] + x, rig.p[1] + p[1], rig.p[2] + z];
+  }
+
   /** Where a hand is in the world, as the state has it. */
   handAt(hand: HandName): Vec3 { return this.state.walker.hands[hand].p; }
   handSpeed(hand: HandName): number { return lengthOf(this.hands[hand].v); }
@@ -149,7 +159,23 @@ export class Performer {
 
   /** The solid things as they stand at this tick. */
   solids(): Shape[] {
-    return [...this.world.ground.solids.map((s) => s.shape), ...movingOf(this.world, this.state).flatMap((m) => m.moving.shapes.filter((s) => s.solid).map((s) => s.shape))];
+    if (this.solidsTick !== this.state.tick) {
+      this.solidsKept = [...this.world.ground.solids.map((s) => s.shape), ...movingOf(this.world, this.state).flatMap((m) => m.moving.shapes.filter((s) => s.solid).map((s) => s.shape))];
+      this.solidsTick = this.state.tick;
+    }
+    return this.solidsKept;
+  }
+
+  /** How far a point of the world is from the nearest solid thing: under 0 inside one, by as much as its nearest side is away. */
+  gapAt(at: Vec3): number {
+    let least = Infinity;
+    for (const s of this.solids()) {
+      const up = Math.max(0, at[1] - topOf(s), bottomOf(s) - at[1]);
+      if (up >= least) continue;
+      const flat = gapOrDepth(s, at[0], at[2]);
+      least = Math.min(least, up > 0 ? Math.hypot(Math.max(0, flat), up) : flat);
+    }
+    return least;
   }
 
   /** The highest surface of the waters over a point of the plan, whether it stands over the floor there or under it. */
@@ -225,6 +251,8 @@ export class Performer {
     this.legFrom = [this.state.walker.feet[0], this.state.walker.feet[2]];
   }
   get walking(): boolean { return this.way.length > 0; }
+  /** How many points of the way he was given he has still to come to. */
+  get wayLeft(): number { return this.way.length; }
   /** True once the feet stand still. */
   get feetStill(): boolean { return this.way.length === 0 && this.speed === 0; }
 
@@ -251,12 +279,12 @@ export class Performer {
   grip(hand: HandName, closed: boolean): void { this.hands[hand].closed = closed; }
 
   private aimOf(hand: HandName, aim: HandAim, turnDeg: number): Vec3 {
-    if (aim === null) return this.restOf(hand);
+    if (aim === null) return this.restOf(hand, turnDeg);
     return this.inRig(typeof aim === 'function' ? aim() : aim, turnDeg);
   }
 
   /** The rest of a hand at this tick: the desktop place (handAtRest), its own slow drift, and the swing of the arm with the steps. */
-  private restOf(hand: HandName): Vec3 {
+  private restOf(hand: HandName, turnDeg: number): Vec3 {
     const h = this.hands[hand];
     const head = this.headPose();
     // The hands hang from the body, not from the look: the place is taken with the head upright and half its turn.
@@ -268,7 +296,34 @@ export class Performer {
     // One arm swings with one foot, the other with the other: half a step apart, and each a little off by its drift.
     const swing = this.n.armSwingM * amount * Math.sin(Math.PI * this.stepPhase + (side > 0 ? 0 : Math.PI) + h.drift[3](t));
     const [fx, fz] = turned(0, -1, this.headYaw / 2);
-    return [rest[0] + this.n.idleHandM * h.drift[0](t) + fx * swing, rest[1] + this.n.idleHandM * h.drift[1](t) + Math.abs(swing) * 0.3, rest[2] + this.n.idleHandM * h.drift[2](t) + fz * swing];
+    const at: Vec3 = [rest[0] + this.n.idleHandM * h.drift[0](t) + fx * swing, rest[1] + this.n.idleHandM * h.drift[1](t) + Math.abs(swing) * 0.3, rest[2] + this.n.idleHandM * h.drift[2](t) + fz * swing];
+    const near = this.carriedIn(at, turnDeg);
+    return [at[0] * near, at[1], at[2] * near];
+  }
+
+  /**
+   * How much of its way out from the middle of his body a hand at rest keeps (the lead's ruling of Dec 3, 2026,
+   * 6:38 AM MT: a hand is kept clear of what no act has it touch): all of it in the open, less as its place comes
+   * near a solid thing, as a person carries a hand in where he passes a wall or stands before one. The body is
+   * kept half its width from what stops it, so a hand carried in by this share stands HAND_KEEPS_M clear of a
+   * wall its own place would touch; the share falls smoothly with the gap, never at once. The gap is the least
+   * of the place's own and that of the place as his steps and his turn carry it within the time a hand settles in.
+   */
+  private carriedIn(at: Vec3, turnDeg: number): number {
+    const keeps = this.n.clearHandsM;
+    const half = this.world.sources.config.walk.bodyWidthM / 2;
+    const feet = this.state.walker.feet;
+    const lead = this.n.handSettleSeconds / this.dt;
+    const went: [number, number] = this.feetWas ? [feet[0] - this.feetWas[0], feet[2] - this.feetWas[2]] : [0, 0];
+    // Where the place is now, and where his steps and his turn carry it half way and all the way through that time.
+    let gap = Infinity;
+    for (const share of [0, 1 / 2, 1]) {
+      const place = this.outOfRig(at, turnDeg * (1 + lead * share));
+      gap = Math.min(gap, this.gapAt([place[0] + went[0] * lead * share, place[1], place[2] + went[1] * lead * share]));
+    }
+    // The two hands carried in keep clear of each other: never nearer the middle than their own clearance asks.
+    const least = this.n.clearHandsM / this.engine().desktopHandSideM;
+    return gap >= keeps ? 1 : clamp((half - keeps) / (half - gap), least, 1);
   }
 
   // ---- one tick -----------------------------------------------------------------------------------------
@@ -356,8 +411,20 @@ export class Performer {
     this.asideWas = aside;
     const wantYaw = clamp(aside, -n.headMaxYawDeg, n.headMaxYawDeg);
     const wantPitch = clamp(this.easedPitch + n.idleHeadDeg * 0.6 * this.headDrift[1](t), -n.headMaxPitchDeg, n.headMaxPitchDeg);
-    [this.headYaw, this.headYawV] = eased(this.headYaw, this.headYawV, wantYaw, n.headSettleSeconds, dt);
-    [this.headPitch, this.headPitchV] = eased(this.headPitch, this.headPitchV, wantPitch, n.headSettleSeconds, dt);
+    const [yawTo, yawV] = eased(this.headYaw, this.headYawV, wantYaw, n.headSettleSeconds, dt);
+    const [pitchTo, pitchV] = eased(this.headPitch, this.headPitchV, wantPitch, n.headSettleSeconds, dt);
+    // A head sets off no more sharply than a person's: where what he looks to has moved far at once, the rate of
+    // his look changes by performer.build.smoothHeadDegPerSecond2 at the most, and the spring has the rest of the way.
+    const gain = Math.hypot(yawV - this.headYawV, pitchV - this.headPitchV);
+    const most = n.smoothHeadDegPerSecond2 * dt;
+    if (gain <= most) {
+      [this.headYaw, this.headYawV, this.headPitch, this.headPitchV] = [yawTo, yawV, pitchTo, pitchV];
+    } else {
+      this.headYawV += (yawV - this.headYawV) * (most / gain);
+      this.headPitchV += (pitchV - this.headPitchV) * (most / gain);
+      this.headYaw += this.headYawV * dt;
+      this.headPitch += this.headPitchV * dt;
+    }
 
     // 3. The body follows the head, late and eased: it turns only while the head is turned from it, toward the head, and never past it.
     const beyond = Math.abs(this.headYaw) - n.bodyFollowsBeyondDeg;
@@ -446,6 +513,7 @@ export class Performer {
     }
     const inputs: TickInputs = { head, hands: { main: hands.main, other: hands.other }, grip: { main: this.hands.main.closed, other: this.hands.other.closed }, move, turnDeg };
     const stepped = stepState(this.world, this.state, inputs);
+    this.feetWas = this.state.walker.feet;
     this.watch?.(this.state, inputs, stepped.state);
     this.state = stepped.state;
     this.inputs.push(inputs);

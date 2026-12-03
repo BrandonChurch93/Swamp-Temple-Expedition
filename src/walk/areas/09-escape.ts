@@ -119,5 +119,6 @@ export function escape(b: AreaBuilder): void {
   for (const name of ['Flood roar', 'Rising water', 'Falling grit']) b.bed(name, take, [squeeze], indoors);
   b.bed('Collapse rumble', take, [look], ends('the sound list names no event that ends this bed. The temple still sinks once the walker is outside, so the table lets the rumble run on, and ends it at the last look back, where the bed of the end starts'));
   b.bed('After', look, [], ends(`the sound list has ${b.cueWords('After')}. The table starts it at the act of the last look back, and it runs to the end of the walk`));
-  b.wet(heart, farDoor, behindFarDoor, flooded, behindStairTop, roots, behindHallDoor);
+  // The water rises in every room of the escape: every state in which it can get the walker, the obstacle's and its point's (wet.test.ts).
+  b.wet(...new Set(caught.flatMap((r) => [r.to, r.from])));
 }
