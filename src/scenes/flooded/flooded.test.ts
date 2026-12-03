@@ -6,12 +6,12 @@ import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import type { DrawList } from '../../core/draw.ts';
 import { readWalkSources } from '../../walk/sources-node.ts';
-import type { WorldState } from '../../walk/contract.ts';
-import { makeState, makeWorld, slotOf, stepState, stillInputs } from '../../walk/state.ts';
-import { areaOf, groundOf, routeAreas, slotAt, statesOf, walkedInto, wayTo, type Mechanism } from '../logrun/blockout.ts';
+import type { Place, WorldState } from '../../walk/contract.ts';
+import { floorAt, makeState, makeWorld, slotOf, stepState, stillInputs } from '../../walk/state.ts';
+import { areaOf, boundsOf, groundOf, routeAreas, slotAt, statesOf, walkedInto, wayTo, type Mechanism } from '../logrun/blockout.ts';
 import { drawnFaults, floorWorld, frameFaults, partsFaults, reportFaults, walkFaults, withOneMoved, withoutFloorAt, type Moved } from '../logrun/checks.ts';
 import { drawing } from './draw.ts';
-import { down as wholly, heldAt, mechanism, reachOf, ringsOf, sinkersOf, sunkBy, system, UNIT, type FloodedSlot } from './system.ts';
+import { down as wholly, heldAt, mechanism, reachOf, ringsOf, sinkersOf, sunkBy, system, UNIT, wadedFrom, type FloodedSlot } from './system.ts';
 
 const ROOT = resolve(__dirname, '../../..');
 const sources = readWalkSources(ROOT);
@@ -101,6 +101,30 @@ function doorFaults(mech: Mechanism<FloodedSlot>): string[] {
   if (up === 0 || sunk === 0) faults.push(`the far door is up at ${up} states and sunk at ${sunk}`);
   return faults;
 }
+
+describe('the room for the table starts at the foot of the stair, waist-deep', () => {
+  const ground = system.ground!(sources);
+  const waist = (sources.layout as unknown as { waist_deep_m: number }).waist_deep_m;
+  const inPlace = (places: readonly Place[], p: readonly number[]): boolean =>
+    places.some((place) => place.shape.kind === 'box' && Math.abs(p[0] - place.shape.centre[0]) <= place.shape.size[0] / 2 && Math.abs(p[2] - place.shape.centre[2]) <= place.shape.size[2] / 2);
+  /** What is wrong with the places along the path of the layout: a point stands in a place of a state where, and only where, the floor under it lies waist-deep under the room's water. */
+  const stairFaults = (places: readonly Place[]): string[] => area.path.flatMap((point): string[] => {
+    const top = floorAt(ground, point.p[0], point.p[2]);
+    const deep = top !== null && top <= area.water_level_y! - waist + 1e-6;
+    return inPlace(places, point.p) === deep ? [] : [`the path point ${point.p.join(', ')} is ${deep ? 'waist-deep and in no place of a state' : 'not waist-deep and in a place of a state'}`];
+  });
+  it('gives the stair down to the water no place of a state, and every waist-deep stop of the path one', () => {
+    expect(wadedFrom(sources)).toBeLessThan(boundsOf(area).max[2]);
+    expect(area.path.some((point) => !inPlace(ground.places, point.p))).toBe(true);
+    expect(area.path.filter((point) => inPlace(ground.places, point.p)).length).toBeGreaterThan(3);
+    expect(stairFaults(ground.places)).toEqual([]);
+  });
+  it('fails on a broken copy: places that reach up the stair to the door of the room', () => {
+    const b = boundsOf(area);
+    const upTheStair = ground.places.map((place): Place => (place.shape.kind !== 'box' ? place : { ...place, shape: { ...place.shape, centre: [place.shape.centre[0], place.shape.centre[1], (b.min[2] + b.max[2]) / 2], size: [place.shape.size[0], place.shape.size[1], b.max[2] - b.min[2]] } }));
+    expect(stairFaults(upTheStair)).not.toEqual([]);
+  });
+});
 
 describe('the far door', () => {
   it('stands until the last catch holds and is sunk from then on, at every state of the table from the room to the end', () => {

@@ -221,6 +221,25 @@ describe('the logged lines of steps 3 to 6 and of the live address', () => {
     expect(told.evidence).toMatch(/^short, which does not hold this gate/);
   });
 
+  it('the first whole take is read from the last line that logs it: the newest measurement counts, and so with the fallback and the line to the manager', () => {
+    const line = 'first whole take';
+    const short = least - 3;
+    const base = without('take');
+    // Long at first, short once mended: the gate reads the mended take.
+    const mended = lineOf(repo({ log: [...base, rows.take(least + 0.5), rows.take(short)] }), line);
+    expect(mended).toMatchObject({ status: FAIL, evidence: expect.stringMatching(new RegExp(`the take is ${short} min.*no line logs the fallback`)) });
+    // Short at first, long once measured again in a line of its own.
+    const longer = lineOf(repo({ log: [...base, rows.take(short), rows.take(least + 0.5)] }), line);
+    expect(longer.status).toBe(PASS);
+    expect(longer.evidence).toMatch(new RegExp(`^${least + 0.5} min, not under`));
+    // The fallback measured twice: the last of its lines is the one read.
+    expect(lineOf(repo({ log: [...base, rows.take(short), rows.fallback(least + 0.5), rows.fallback(short + 1)] }), line)).toMatchObject({ status: FAIL, evidence: expect.stringMatching(/still short after the fallback/) });
+    expect(lineOf(repo({ log: [...base, rows.take(short), rows.fallback(short + 1), rows.fallback(least + 0.5)] }), line).status).toBe(PASS);
+    const told = lineOf(repo({ log: [...base, rows.take(short), rows.fallback(short + 1), rows.told(short + 0.5), rows.told(short + 1)] }), line);
+    expect(told.status).toBe(PASS);
+    expect(told.evidence).toContain(`still short at ${short + 1} min`);
+  });
+
   it('the blockout at the deployed address: waits for the address, then for the logged line that names it', () => {
     const line = 'the blockout plays';
     expect(lineOf(repo({ live: 'none' }), line)).toMatchObject({ status: NOT_THERE, evidence: expect.stringMatching(/Live address/) });

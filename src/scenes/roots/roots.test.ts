@@ -8,10 +8,11 @@ import { describe, expect, it } from 'vitest';
 import type { DrawList } from '../../core/draw.ts';
 import { placeOf } from '../../walk/step.ts';
 import { readWalkSources } from '../../walk/sources-node.ts';
+import type { MovingShape, Shape } from '../../walk/contract.ts';
 import { makeWorld } from '../../walk/state.ts';
-import { areaOf, creatureWords, groundOf, slotAt, statesOf, walkedInto } from '../logrun/blockout.ts';
+import { areaOf, creatureWords, follow, groundOf, slotAt, statesOf, walkedInto, walkShape } from '../logrun/blockout.ts';
 import { drawnFaults, floorWorld, frameFaults, partsFaults, reportFaults, takeFaults, walkFaults, withOneMoved, withoutFloorAt } from '../logrun/checks.ts';
-import { takeReaches, takesOf } from '../logrun/takes.ts';
+import { heldOf, takeReaches, takesOf, TO_THE_WALL } from '../logrun/takes.ts';
 import { drawing } from './draw.ts';
 import { mechanism, system, UNIT } from './system.ts';
 
@@ -75,6 +76,95 @@ describe('the roots and the webs', () => {
   it('fail on a broken copy: a mechanism that takes no row of the table', () => {
     const broken = { ...mechanism, on: (slot: ReturnType<typeof mechanism.rest>) => slot };
     expect(takeFaults(sources, world, UNIT, broken, (slot) => drawing.draw(slot, 0, world), (slot) => system.moving!(slot, 0, world).shapes)).not.toEqual([]);
+  });
+});
+
+describe('the cut webs, held in the way until the spider has fallen (kit/addenda/008, rule 10)', () => {
+  const rows = world.table.areas.find((a) => a.area === area.id)!.acts;
+  const hit = rows.find((r) => r.hits !== undefined && r.toWhenDown !== undefined)!;
+  const backTo = [...new Set(rows.filter((r) => r.by === 'danger').map((r) => r.to))];
+  const cut = rows.find((r) => r.by === 'walker' && r.thing !== undefined && backTo.includes(r.to))!;
+  const held = heldOf(sources, world.table, UNIT);
+  const names = takesOf(sources, world.table, UNIT).flatMap((t) => t.parts).filter((p) => held.parts.includes(p.part)).map((p) => p.name);
+  const solidAt = (slot: ReturnType<typeof mechanism.rest>): string[] => system.moving!(slot, 0, world).shapes.filter((m) => m.solid).map((m) => m.id);
+  const drawnAt = (slot: ReturnType<typeof mechanism.rest>): string[] => drawing.draw(slot, 0, world).flatMap((t) => (t.is === 'standin' ? [t.part] : []));
+  /** The states of the fight: from the state the cut leads to, by the table's rows, as far as the state the last hit leads to. */
+  const fight = (() => {
+    const seen = [cut.to];
+    for (let n = 0; n < seen.length; n += 1) for (const r of rows) if (r.from === seen[n] && r.to !== hit.toWhenDown && !seen.includes(r.to) && r.to !== cut.from) seen.push(r.to);
+    return seen;
+  })();
+  /** What is wrong with the held webs at the states of the fight and after it, for a way of making the slot at a state. */
+  const heldFaults = (slotOf: (state: string) => ReturnType<typeof mechanism.rest>): string[] => {
+    const faults: string[] = [];
+    for (const state of fight) {
+      const slot = slotOf(state);
+      for (const name of names) if (!solidAt(slot).includes(name)) faults.push(`${state}: "${name}" does not stop the body`);
+      for (const part of held.parts) if (!drawnAt(slot).includes(part)) faults.push(`${state}: ${part} is not drawn`);
+    }
+    const after = [hit.toWhenDown!, ...rows.filter((r) => r.from === hit.toWhenDown).map((r) => r.to), world.table.last];
+    for (const state of after) {
+      const slot = slotOf(state);
+      for (const name of names) if (solidAt(slot).includes(name)) faults.push(`${state}: "${name}" still stops the body`);
+      for (const part of held.parts) if (drawnAt(slot).includes(part)) faults.push(`${state}: ${part} is still drawn`);
+    }
+    return faults;
+  };
+  it('are the things whose cut leads to where the fight\'s set-back returns, held until the state the last hit leads to', () => {
+    expect(held.until).toEqual([hit.toWhenDown]);
+    expect(held.parts.length).toBeGreaterThan(0);
+    expect(held.parts).toEqual(takesOf(sources, world.table, UNIT).filter((t) => t.verb === cut.verb && t.thing === cut.thing).flatMap((t) => t.parts.map((p) => p.part)));
+    expect(fight.length).toBeGreaterThan(1);
+    expect(fight).not.toContain(hit.toWhenDown);
+  });
+  it('stop the body and are drawn at every state of the fight, and are gone once the spider has fallen and from then on', () => {
+    expect(heldFaults((state) => slotAt(mechanism, world, seed, state))).toEqual([]);
+    // Before the cut they stand as any thing that can be cut; the cut itself is reported once (the acts' test).
+    expect(names.every((name) => solidAt(slotAt(mechanism, world, seed, cut.from)).includes(name))).toBe(true);
+  });
+  it('open at the tick the table comes to the state the last hit leads to, and stay shut through a set-back', () => {
+    const atCut = slotAt(mechanism, world, seed, cut.to);
+    for (const row of rows.filter((r) => r.by === 'danger')) {
+      const back = system.putBack!(follow(mechanism, atCut, world, row.from), { world, row } as never);
+      expect(names.every((name) => solidAt(back).includes(name)), row.id).toBe(true);
+    }
+    const fallen = follow(mechanism, follow(mechanism, atCut, world, hit.from), world, hit.toWhenDown!);
+    expect(names.some((name) => solidAt(fallen).includes(name))).toBe(false);
+  });
+  /** The box of a shape that stands square to the hall. */
+  const span = (shape: Shape): { min: number[]; max: number[] } | undefined =>
+    shape.kind === 'box' && shape.turnYDeg === 0 ? { min: shape.centre.map((c, i) => c - shape.size[i] / 2), max: shape.centre.map((c, i) => c + shape.size[i] / 2) } : undefined;
+  /** How wide the hall stands open beside and between what stops the body where the held webs hang, from the outermost solid on one side to that on the other. */
+  const openAt = (shapes: readonly MovingShape[]): number[] => takesOf(sources, world.table, UNIT).flatMap((t) => t.parts).filter((p) => held.parts.includes(p.part)).flatMap((p) => {
+    const webs = span(walkShape(p.solid))!;
+    const across = [...world.ground.solids.map((solid) => solid.shape), ...shapes.filter((m) => m.solid).map((m) => m.shape)].map(span)
+      .filter((b): b is { min: number[]; max: number[] } => b !== undefined && [1, 2].every((i) => b.min[i] < webs.max[i] && b.max[i] > webs.min[i])).sort((a, b) => a.min[0] - b.min[0]);
+    const open: number[] = [];
+    let reached = across[0].max[0];
+    for (const b of across) { if (b.min[0] - reached > 1e-9) open.push(b.min[0] - reached); reached = Math.max(reached, b.max[0]); }
+    return open;
+  });
+  const body = sources.config.walk.bodyWidthM;
+  it('reach both walls by a named stand-in solid while they stand: no body passes beside them, before the cut and through the fight', () => {
+    for (const state of [cut.from, ...fight]) {
+      const shapes = system.moving!(slotAt(mechanism, world, seed, state), 0, world).shapes;
+      expect(shapes.filter((m) => m.id.startsWith(TO_THE_WALL)).length, state).toBe(2 * held.parts.length);
+      expect(openAt(shapes).filter((m) => m >= body), state).toEqual([]);
+    }
+    // Once the spider has fallen the way is open across the hall, and nothing of the stand-in is left.
+    const after = system.moving!(slotAt(mechanism, world, seed, hit.toWhenDown!), 0, world).shapes;
+    expect(after.some((m) => m.id.startsWith(TO_THE_WALL))).toBe(false);
+    expect(openAt(after).some((m) => m >= body)).toBe(true);
+  });
+  it('fails on a broken copy: the webs at the layout\'s width alone, which a body passes on either side', () => {
+    const shapes = system.moving!(slotAt(mechanism, world, seed, cut.to), 0, world).shapes.filter((m) => !m.id.startsWith(TO_THE_WALL));
+    expect(openAt(shapes).filter((m) => m >= body).length).toBe(2);
+  });
+  it('fail on a broken copy: webs that are gone with the cut, and webs that never open', () => {
+    const goneWithTheCut = (state: string) => { const { shut: _shut, ...slot } = slotAt(mechanism, world, seed, state); return slot; };
+    expect(heldFaults(goneWithTheCut)).not.toEqual([]);
+    const neverOpen = (state: string) => ({ ...slotAt(mechanism, world, seed, state), at: cut.to, shut: held.parts });
+    expect(heldFaults(neverOpen)).not.toEqual([]);
   });
 });
 
