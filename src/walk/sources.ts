@@ -1,5 +1,6 @@
 // What the walk's table is made from: the checked config, the two world files and the sound list.
 // The loader of src/core checks the config; this file only names the parts the table reads.
+import type { HandRestKeys } from '../capture/hand-rest.ts';
 import type { ShowcaseConfig } from '../core/config.ts';
 
 export interface LayoutObstacle { name: string; start_point: number[]; start_unit: string; faces?: number[] }
@@ -66,6 +67,8 @@ export type WalkConfig = ShowcaseConfig & {
   };
   creatures: Record<string, BigCreature | SmallCreature[] | string> & { small: SmallCreature[] };
   elevenlabs: { list: { file: string } };
+  /** Where a hand rests that no input moves: the three keys of src/capture/hand-rest.ts, the engine's. */
+  engine: HandRestKeys;
 };
 
 export interface WalkSources {

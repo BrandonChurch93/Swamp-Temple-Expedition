@@ -8,6 +8,8 @@
 // Nothing here reads a clock or a random number: the picture is a function of what it is handed.
 import * as THREE from 'three';
 import { standInsOf, type DrawList, type PlanPoint, type Pose, type StandIn, type StandInShape, type Vec3, type Words } from './draw.ts';
+import { WordsDrawer, type WordsNumbers } from './words.ts';
+import { wordsFont } from './words-font.ts';
 import { viewHeightDegrees, type DrawableScene, type FrameRenderer, type GradeNumbers, type SampleContext } from './renderer.ts';
 
 /** The views this drawer can show beside the clean picture. */
@@ -29,6 +31,8 @@ export interface StandInNumbers {
   greyWater01: number;
   /** How many flat sides a round stand-in is drawn with. */
   roundSides: number;
+  /** The look of the words that float in the world. Left out, the words of a list are counted and not drawn. */
+  words?: WordsNumbers;
 }
 
 /** A shape that stops the walker or a thing, as the `colliders` view is handed it. */
@@ -252,11 +256,15 @@ export class StandInWorld implements DrawableScene {
   private marksStale = true;
   /** How many shapes were built since the start: a thing that only moves builds none. */
   private builtCount = 0;
+  /** The drawer of the words that float, where the look of the words was handed in. */
+  private readonly words: WordsDrawer | null;
 
   constructor(numbers: StandInNumbers) {
     this.numbers = numbers;
     this.camera = new THREE.PerspectiveCamera(40, 16 / 9, numbers.nearM, numbers.farM);
     this.scene.add(this.marks);
+    this.words = numbers.words ? new WordsDrawer(numbers.words, wordsFont) : null;
+    if (this.words) this.scene.add(this.words.group);
   }
 
   /** True while the list holds a stand-in: the flag is read from the list the picture is drawn from. */
@@ -322,6 +330,8 @@ export class StandInWorld implements DrawableScene {
       this.kept.delete(key);
     }
     StandInWorld.place(this.camera, picture.eyes);
+    // The words of the list, each turned to the walker's eyes about its own place.
+    this.words?.show(picture.things.filter((t): t is Words => t.is === 'words'), picture.eyes.p);
   }
 
   private drop(kept: Kept): void {
@@ -400,7 +410,9 @@ export class StandInWorld implements DrawableScene {
       for (const w of words) {
         // Where it floats and how large: a sheet as high as its letters and as long as its line at half a letter's height a letter, turned to the walker about the upright.
         const turn = Math.atan2(p.eyes.p[0] - w.at[0], p.eyes.p[2] - w.at[2]);
-        const size: Vec3 = [Math.max(1, w.text.length) * 0.5 * w.letterHeightM, w.letterHeightM, LIFT_M];
+        // As long as its letters are where the engine draws them; without the words' look, half a letter's height a letter.
+        const lineM = this.words ? this.words.sizeOf(w).lineM : Math.max(1, w.text.length) * 0.5 * w.letterHeightM;
+        const size: Vec3 = [lineM, w.letterHeightM, LIFT_M];
         out.push({ shape: { kind: 'box', size }, pose: { p: w.at, q: [0, Math.sin(turn / 2), 0, Math.cos(turn / 2)] }, tint: MARK_WORDS, what: `words ${w.id}` });
         if (p.readDistanceM && p.readDistanceM > 0) out.push({ shape: { kind: 'cylinder', size: [2 * p.readDistanceM, LIFT_M, 2 * p.readDistanceM], axis: 'y' }, pose: { p: [w.at[0], (p.walker ? p.walker.feet[1] : w.at[1]) + LIFT_M, w.at[2]], q: upright }, tint: MARK_READ, what: `reading distance ${w.id}` });
       }
@@ -417,6 +429,8 @@ export class StandInWorld implements DrawableScene {
       u.uMark.value = view === null ? 0 : 1;
       kept.mesh.visible = shown;
     }
+    // The letters belong to the picture; a diagnostic view shows its own marks in their place.
+    if (this.words) this.words.group.visible = view === null;
     if (!this.marksStale && this.marksOf === view) return;
     for (const child of [...this.marks.children]) {
       this.marks.remove(child);
@@ -454,6 +468,8 @@ export class StandInWorld implements DrawableScene {
       standIns: flagged.length,
       standInParts: parts,
       words: this.picture.things.filter((t) => t.is === 'words').length,
+      wordsDrawn: this.words ? this.words.drawn() : [],
+      wordsFilled: this.words ? this.words.filled : 0,
       models: this.picture.things.filter((t) => t.is === 'model').length,
       shapesBuilt: this.builtCount,
       passesASample: ['scene'],

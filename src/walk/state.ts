@@ -1,5 +1,6 @@
 // The one state and its tick (./contract.ts): made from the config, the layout, a seed and a preset, and
 // stepped one tick from the inputs of that tick. No drawing, no clock of the wall, no unseeded chance.
+import { handAtRest, HAND_REST_PATHS, type HandRestKeys } from '../capture/hand-rest.ts';
 import { Stream } from '../core/random.ts';
 import type {
   Floor, Ground, HandName, MakeContext, Moving, Pose, PutBackContext, Shape, Stepped, System, TickContext, TickEvent, TickInputs, Vec3, WalkerPart, World, WorldState,
@@ -245,11 +246,25 @@ function placed(world: World, rig: WalkerPart['rig'], inputs: Pick<TickInputs, '
   };
 }
 
-/** The inputs of a walker who stands still: the head at the config's eye height, the hands beside it, nothing asked for. */
+/** The three numbers of the config that say where a hand rests, each checked to be a number: a config without one fails here, in words. */
+function restKeys(world: World): HandRestKeys {
+  for (const path of HAND_REST_PATHS) {
+    let at: unknown = world.sources.config;
+    for (const key of path.split('.')) at = at !== null && typeof at === 'object' ? (at as Record<string, unknown>)[key] : undefined;
+    if (typeof at !== 'number' || !Number.isFinite(at)) throw new Error(`The config has no number \`${path}\`: a hand that no input moves has no place to rest.`);
+  }
+  return world.sources.config.engine;
+}
+
+/**
+ * The inputs of a walker who stands still: the head at the config's eye height, looking straight ahead, each hand
+ * at rest (the lead's ruling 4, Dec 3, 2026: beside, below and before the head, never at the head, by the one
+ * function of src/capture/hand-rest.ts), nothing gripped and nothing asked for.
+ */
 export function stillInputs(world: World): TickInputs {
-  const eye = world.sources.config.walk.eyeHeightM;
-  const at = (): Pose => ({ p: [0, eye, 0], q: [0, 0, 0, 1] });
-  return { head: at(), hands: { main: at(), other: at() }, grip: { main: false, other: false }, move: { forward: 0, right: 0, run: false }, turnDeg: 0 };
+  const head: Pose = { p: [0, world.sources.config.walk.eyeHeightM, 0], q: [0, 0, 0, 1] };
+  const engine = restKeys(world);
+  return { head, hands: { main: handAtRest('main', head, engine), other: handAtRest('other', head, engine) }, grip: { main: false, other: false }, move: { forward: 0, right: 0, run: false }, turnDeg: 0 };
 }
 
 /** The first word of the name of a set-back point's preset; the state the set-back puts the walker back to follows it. */
