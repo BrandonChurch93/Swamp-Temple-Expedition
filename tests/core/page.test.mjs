@@ -20,6 +20,7 @@ import { ROOT, rootPath } from '../../tools/lib/config.mjs';
 import { serveDist } from '../../tools/lib/serve.mjs';
 import { RIG_WORD, SMALL_RIG } from './small-world/small-world.ts';
 import { TURN_WORD, TURNS } from '../../src/capture/headset.ts';
+import { BOX } from './small-world/system.ts';
 
 // The timeouts of this file, in one place. They are constants of the tests, not settings of the world.
 // Sized from the measured time of a frame, not picked: MEASURED Dec 2, 2026 on the lead's machine
@@ -433,7 +434,9 @@ describe('the world on the page', () => {
     expect(got.end.walker.grip.main).toBe(true);
     expect(got.end.slots.small.taken).toBe(true);
     expect(got.events.placeholder).toBe(false);
-    expect(got.events.events.map((e) => [e.tick, e.event.kind, e.event.from])).toEqual([[3 * HZ + 6, 'cue', 'small']]);
+    // A cue is set off by the one who draws its source, at the source's place: here the small system, where its box
+    // lies, in the tick the hand closed on it. The walk itself sets off none, at the first tick or at any other.
+    expect(got.events.events.map((e) => [e.tick, e.event.kind, e.event.from, e.event.p])).toEqual([[3 * HZ + 6, 'cue', 'small', BOX]]);
     expect(got.past).toMatch(/cannot run in the past/);
     expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
   });
@@ -649,7 +652,8 @@ describe('the world on the page', () => {
     expect(shades).toBeGreaterThan(8);
     // What happened in the take, through its last frame, wherever the run stands.
     const events = await first.page.evaluate(() => window.showcase.events());
-    expect(events.events.map((e) => [e.tick, e.event.kind])).toEqual([[2 * HZ + 6, 'cue']]);
+    // The one cue of the take is the small system's, at its box: none comes from the walk at the first tick.
+    expect(events.events.map((e) => [e.tick, e.event.kind, e.event.from, e.event.p])).toEqual([[2 * HZ + 6, 'cue', 'small', BOX]]);
     expect(events.through).toBe(((WALK_TAKE.frames - 1) * HZ) / CONFIG.clock.captureFps);
 
     const second = await worldPage();
@@ -863,7 +867,8 @@ describe('the world on the page', () => {
     const took = await state();
     expect(took.walker.grip).toEqual({ main: true, other: false });
     expect(took.slots.small.taken).toBe(true);
-    expect((await page.evaluate(() => window.showcase.events())).events.map((e) => e.event.kind)).toEqual(['cue']);
+    // Its cue is the only event so far: set off by the system that draws the box, where the box lies, in this tick.
+    expect((await page.evaluate(() => window.showcase.events())).events.map((e) => [e.tick, e.event.kind, e.event.from, e.event.p])).toEqual([[took.tick, 'cue', 'small', BOX]]);
     await page.mouse.down();
     await page.mouse.up();
     await page.mouse.down({ button: 'right' });
@@ -920,7 +925,8 @@ describe('the page in the headset emulator', () => {
     expect(await device()).toMatchObject({ name: 'headset', used: false, inSession: false, drawnInto: false });
     // The page says how far the headset is built, and no longer that no device moves a walker.
     const said0 = (await page.evaluate(() => window.showcase.info())).notBuilt;
-    expect(said0.headset).toMatch(/Nothing is drawn into the session/);
+    expect(said0.headset).toMatch(/imports nothing of @iwsdk\/core/);
+    expect(said0.headset).toMatch(/no full-screen pass/);
     expect(said0.controls).toBeUndefined();
     // Before a session the walker stands.
     await step(3);
@@ -934,7 +940,7 @@ describe('the page in the headset emulator', () => {
       e.controllers.right.position.set(0.25, 1.1, -0.4);
       e.controllers.left.position.set(-0.25, 1.0, -0.3);
     });
-    expect(await page.evaluate(() => window.showcase.enterHeadset())).toMatchObject({ inSession: true, drawnInto: false });
+    expect(await page.evaluate(() => window.showcase.enterHeadset())).toMatchObject({ inSession: true });
     await seen();
     expect(await device()).toMatchObject({ used: true, inSession: true });
     await step(1);
@@ -1073,7 +1079,7 @@ describe('the page in the headset emulator', () => {
       window.emulator.primaryInputMode = 'controller';
       window.emulator.position.set(0, 1.6, 0);
     });
-    expect(await page.evaluate(() => window.showcase.enterHeadset())).toMatchObject({ inSession: true, drawnInto: false });
+    expect(await page.evaluate(() => window.showcase.enterHeadset())).toMatchObject({ inSession: true });
     await seen();
     await step(1);
     const entered = await state();
@@ -1096,13 +1102,143 @@ describe('the page in the headset emulator', () => {
     expect(moved.walker.grip.main).toBe(true);
     expect(moved.walker.grip.other).toBe(false);
     const info = await page.evaluate(() => window.showcase.info());
-    expect(info.world.device).toMatchObject({ name: 'headset', used: true, inSession: true, drawnInto: false });
+    // The world as it ships is drawn into the session: the scene alone, with no pass after it.
+    expect(info.world.device).toMatchObject({ name: 'headset', used: true, inSession: true, drawnInto: true, passes: ['scene'] });
     // On the site as it ships a preset is built only where a folder hands in its floor; one that is not says why.
     expect(info.presets.length).toBeGreaterThan(0);
     for (const p of info.presets) expect(p.built ? p.why === undefined : typeof p.why === 'string' && p.why.length > 0).toBe(true);
     expect(moved.presetBuilt).toBe(info.presets.find((p) => p.name === moved.preset).built);
     await page.evaluate(() => window.showcase.leaveHeadset());
     expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
+  });
+
+  test('an emulator run: the world is drawn into the session, both eyes; each eye holds drawn pixels, the two differ, the picture follows the rig of the state, and only the scene\'s pass ran', async () => {
+    const { page, said } = await openAt({ mode: 'capture', tier: 'rough', scene: 'world', device: 'headset' }, EMULATOR, SIZE, 'light');
+    const step = (ticks) => page.evaluate((t) => window.showcase.step(t), ticks);
+    const eyes = () => page.evaluate(() => window.showcase.headsetEyes());
+    await page.evaluate(() => {
+      window.emulator.stereoEnabled = true;
+      window.emulator.primaryInputMode = 'controller';
+      window.emulator.position.set(0, 1.6, 0);
+    });
+    const flat = () => page.evaluate((view) => window.showcase.still(view).then((r) => ({ width: r.width, height: r.height, drawCalls: r.drawCalls > 0 })), Object.keys(CONFIG.views)[0]);
+    const flatBefore = await flat();
+    expect(flatBefore.drawCalls).toBe(true);
+    await page.evaluate(() => window.showcase.enterHeadset());
+    const first = await eyes();
+    expect(first.eyes.length).toBe(2);
+    for (const eye of first.eyes) {
+      expect(eye.pixels).toBeGreaterThan(0);
+      // The small world stands all round the walker: more than half of an eye is drawn.
+      expect(eye.drawn).toBeGreaterThan(eye.pixels / 2);
+    }
+    // Two eyes a little apart see two pictures; and each has its own part of the layer.
+    expect(first.eyes[0].mark).not.toBe(first.eyes[1].mark);
+    expect(first.eyes[0].part).not.toEqual(first.eyes[1].part);
+    expect(first.passes).toEqual(['scene']);
+    // With the head held still, the same tick is the same picture; the other hand's stick walks the walker, and
+    // the picture goes with the rig of the state.
+    const again = await eyes();
+    expect(again.eyes.map((e) => e.mark)).toEqual(first.eyes.map((e) => e.mark));
+    await page.evaluate(() => window.emulator.controllers.left.updateAxes('thumbstick', 0, -1));
+    await waitOnPage(page, (n) => window.showcase.info().world.device.frames >= n + 2, (await page.evaluate(() => window.showcase.info())).world.device.frames);
+    await step(HZ);
+    const walked = await eyes();
+    expect(walked.tick).toBe(first.tick + HZ);
+    expect((await page.evaluate(() => window.showcase.state())).walker.rig.p[2]).toBeLessThan(-0.5);
+    expect(walked.eyes[0].mark).not.toBe(first.eyes[0].mark);
+    expect(walked.eyes[1].mark).not.toBe(first.eyes[1].mark);
+    // Each eye stands where the device has it on the rig of the state: the two a little apart, and their middle
+    // at the head of the state, before the walk and after it.
+    const middle = (two) => [0, 1, 2].map((i) => (two.eyes[0].at[i] + two.eyes[1].at[i]) / 2);
+    const head = (await page.evaluate(() => window.showcase.state())).walker.head.p;
+    expect(head[2]).toBeLessThan(-0.5);
+    middle(walked).forEach((v, i) => expect(v).toBeCloseTo(head[i], 4));
+    middle(first).forEach((v, i) => expect(v).toBeCloseTo([0, 1.6, 0][i], 4));
+    expect(Math.abs(walked.eyes[0].at[0] - walked.eyes[1].at[0])).toBeGreaterThan(0.01);
+    const told = (await page.evaluate(() => window.showcase.info())).world.device;
+    expect(told).toMatchObject({ name: 'headset', inSession: true, drawnInto: true, passes: ['scene'] });
+    expect(told.framesDrawn).toBeGreaterThan(1);
+    // The flat view still draws beside the session, at its own size, from the same state.
+    expect(await flat()).toEqual(flatBefore);
+    await page.evaluate(() => window.showcase.leaveHeadset());
+    expect((await page.evaluate(() => window.showcase.info())).world.device.inSession).toBe(false);
+    expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
+  });
+
+  test('an emulator run: the same inputs give the same state with a session and without one', async () => {
+    const address = { mode: 'capture', tier: 'rough', scene: 'world', device: 'headset' };
+    const TICKS = HZ;
+    // With a session: the emulator's head and hands stand, one tick is made, then the other hand's stick walks.
+    const { page } = await openAt(address, EMULATOR, SIZE, 'light');
+    const state = (on) => on.evaluate(() => window.showcase.state());
+    const seen = async () => {
+      const from = (await page.evaluate(() => window.showcase.info())).world.device.frames;
+      await waitOnPage(page, (n) => window.showcase.info().world.device.frames >= n + 2, from);
+    };
+    await page.evaluate(() => {
+      const e = window.emulator;
+      e.primaryInputMode = 'controller';
+      e.position.set(0.1, 1.5, 0.05);
+      e.controllers.right.position.set(0.25, 1.1, -0.4);
+      e.controllers.left.position.set(-0.25, 1.0, -0.3);
+    });
+    await page.evaluate(() => window.showcase.enterHeadset());
+    await seen();
+    await page.evaluate(() => window.showcase.step(1));
+    const stood = await state(page);
+    // The rig stands at the world's origin and looks straight in, so the poses of the state are the device's own.
+    expect(stood.walker.rig).toEqual({ p: [0, 0, 0], yawDeg: 0 });
+    await page.evaluate(() => window.emulator.controllers.left.updateAxes('thumbstick', 0, -1));
+    await seen();
+    await page.evaluate((t) => window.showcase.step(t), TICKS);
+    const within = await state(page);
+    expect(within.walker.rig.p[2]).toBeLessThan(-0.5);
+
+    // Without a session: the same poses and the same push, as a list of inputs (inputs() plays up to its last input's tick).
+    const other = await openAt(address, EMULATOR, SIZE, 'light');
+    const poses = { head: stood.walker.head, hands: stood.walker.hands };
+    await other.page.evaluate(({ list, ticks }) => {
+      window.showcase.inputs(list);
+      window.showcase.step(ticks);
+    }, { list: [{ tick: 0, ...poses }, { tick: 1, ...poses, move: { forward: 1, right: 0 } }], ticks: TICKS });
+    const without = await state(other.page);
+    expect((await other.page.evaluate(() => window.showcase.info())).world.device.inSession).toBe(false);
+    expect(without.tick).toBe(within.tick);
+    expect(JSON.stringify(without.walker)).toBe(JSON.stringify(within.walker));
+    expect(JSON.stringify(without.slots)).toBe(JSON.stringify(within.slots));
+    await page.evaluate(() => window.showcase.leaveHeadset());
+  });
+
+  test('an emulator run: the start panel shows one button where the browser can give a session, a session is asked only from its press, and the control beside it switches smooth turning on', async () => {
+    // The page's own asking is counted: the browser's requestSession is wrapped before the page's code runs.
+    const COUNTED = `${EMULATOR};(() => { const xr = navigator.xr; const real = xr.requestSession.bind(xr); window.sessionsAsked = 0; xr.requestSession = (...a) => { window.sessionsAsked += 1; return real(...a); }; })();`;
+    const { page } = await openAt({ mode: 'live', tier: 'rough', scene: 'world' }, COUNTED, SIZE, 'light');
+    const headset = async () => (await page.evaluate(() => window.showcase.info())).world.headset;
+    await waitOnPage(page, () => !document.getElementById('start').hidden);
+    expect(await page.evaluate(() => document.querySelectorAll('#start button').length)).toBe(1);
+    // The panel is there and no session was asked for; nor is one after frames of the flat view.
+    expect(await page.evaluate(() => window.sessionsAsked)).toBe(0);
+    await waitOnPage(page, () => window.showcase.info().shown.frames >= 3);
+    expect(await page.evaluate(() => window.sessionsAsked)).toBe(0);
+    expect(await headset()).toMatchObject({ inSession: false, drawnInto: false, turn: CONFIG.walk.turn.headset });
+    // The control beside the button: smooth turning on, and off again.
+    await page.check('#smooth');
+    expect((await headset()).turn).toBe(TURNS[1]);
+    await page.uncheck('#smooth');
+    expect((await headset()).turn).toBe(TURNS[0]);
+    expect(await page.evaluate(() => window.sessionsAsked)).toBe(0);
+    // The press.
+    await page.click('#enter');
+    await waitOnPage(page, () => window.showcase.info().world.headset.framesDrawn >= 2);
+    expect(await page.evaluate(() => window.sessionsAsked)).toBe(1);
+    expect(await headset()).toMatchObject({ inSession: true, drawnInto: true, passes: ['scene'] });
+    await page.evaluate(() => window.showcase.leaveHeadset());
+
+    // A browser with no WebXR: the panel stays away.
+    const bare = await openAt({ mode: 'live', tier: 'rough', scene: 'world' }, 'delete Navigator.prototype.xr;', SIZE, 'light');
+    await waitOnPage(bare.page, () => window.showcase.info().shown.frames >= 3);
+    expect(await bare.page.evaluate(() => document.getElementById('start').hidden)).toBe(true);
   });
 
   test('in a browser with no WebXR the page has no session to enter, and says s', async () => {
