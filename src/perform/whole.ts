@@ -369,6 +369,18 @@ function withTool(c: Ctx, act: Input, tool: string, done: () => boolean): void {
 }
 
 /** An act done by a hand that closes on a thing of a scene: he comes to it along the way, reaches, closes, pulls a little and lets go. */
+/**
+ * What a hand grips deep under the water he stands in is reached with the head under the surface: lowered to the
+ * height the config has for a lowered head (engine.desktopLoweredHeadM), and held there until the grip is done.
+ */
+function headUnder(p: Performer, y: number): void {
+  const surface = p.surfaceAt(p.feet[0], p.feet[2]);
+  if (surface === null || surface - y <= p.n.armReachM / 2) return;
+  const cfg = p.world.sources.config as unknown as { engine: { desktopLoweredHeadM: number }; walk: { eyeHeightM: number } };
+  p.duckM = Math.max(p.duckM, cfg.walk.eyeHeightM - cfg.engine.desktopLoweredHeadM);
+  p.until(() => p.state.walker.head.p[1] < surface, 4);
+}
+
 function withGrip(c: Ctx, act: Input, done: () => boolean): void {
   const p = c.p;
   const r = c.r;
@@ -388,6 +400,7 @@ function withGrip(c: Ctx, act: Input, done: () => boolean): void {
   const hand = freeHand(c);
   const at = pointIn(p, found.shape, 0.1);
   bendFor(p, at[1]);
+  headUnder(p, at[1]);
   lookAt(p, at, 0.7);
   handTo(p, hand, at, 0.07, 1.2);
   p.grip(hand, true);
