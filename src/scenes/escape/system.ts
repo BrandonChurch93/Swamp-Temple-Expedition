@@ -272,9 +272,9 @@ export const mechanism: Mechanism<EscapeSlot> = {
     // A room's water starts from its own height where the room is made at once (a preset, a set-back). Where the
     // walker himself comes into the room, `comeInto` says where it stands: no sheet appears at once.
     // The walker himself goes out through the gap of the round door: the sheet stays as it stood, and rises no more,
-    // until the door is shut for good (the step of the system ends it).
-    if (live && slot.water >= 0 && water < 0 && row.id === shutRows(world).through.id) next = { ...next, kept: true, riseMps: 0, ...NO_CLIMB };
-    else if (water !== slot.water || row.by !== BY_WALKER) {
+    // until the door is shut for good (the step of the system ends it), over a further row he takes outside too.
+    if (live && slot.water >= 0 && water < 0 && (slot.kept || row.id === shutRows(world).through.id)) next = { ...next, kept: true, riseMps: 0, ...NO_CLIMB };
+    else if (slot.kept || water !== slot.water || row.by !== BY_WALKER) {
       const comes = live && row.by === BY_WALKER && water >= 0;
       next = { ...next, kept: false, water, ...(water < 0 ? { surfaceYM: 0, riseMps: 0, ...NO_CLIMB } : comes ? comeInto(world, rooms[water], slot.water < 0 ? undefined : slot.surfaceYM) : { surfaceYM: rooms[water].fromYM, riseMps: rooms[water].riseMps, ...NO_CLIMB }) };
     }
@@ -474,7 +474,9 @@ export const system: System<EscapeSlot> = {
   },
   // After a set-back the room's water starts again from its own height, at once: the set-back stands behind the flash.
   putBack(slot, back) {
-    const next = follow(mechanism, slot, back.world, back.row.to);
+    const went = follow(mechanism, slot, back.world, back.row.to);
+    // A sheet kept at the round door is behind the flash: the state he is put back to says which water stands.
+    const next = went.kept ? { ...went, kept: false, water: roomAt(back.world, back.row.to), surfaceYM: 0 } : went;
     const room = roomsOf(back.world)[next.water];
     return { ...next, surfaceYM: room ? room.fromYM : next.surfaceYM, riseMps: room ? room.riseMps : next.riseMps, ...NO_CLIMB, alongM: alongOf(wayOut(back.world.sources), back.walker.feet), fallen: next.fallen.map(() => 1), waveShare: released(next, back.world) ? next.waveShare : 0 };
   },

@@ -542,7 +542,6 @@ describe('the far half, walked in one walk with the hands of src/hands/', () => 
     // The round door stood open behind him for some ticks, and was shut for good for some: both were looked at.
     expect(got.openTicks).toBeGreaterThan(0);
     expect(got.shutTicks).toBeGreaterThan(1);
-    console.log('FARTICKS', got.ticks, got.setBacks, got.openTicks, got.shutTicks);
     expect(got.trail).toEqual(want.trail);
     // What is heard is the outline whole. He puts the light back where it rides, once, before the rings (a hand must be
     // free to close on a ring), and the outline carries that act (the lead's rulings of 9:00 and 9:26 AM MT).

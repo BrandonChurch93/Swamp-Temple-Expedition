@@ -7,11 +7,11 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import type { DrawList } from '../../core/draw.ts';
-import type { Ground, System, TickEvent, TickInputs, World, WorldState } from '../../walk/contract.ts';
+import type { Ground, Shape, System, TickEvent, TickInputs, World, WorldState } from '../../walk/contract.ts';
 import { readWalkSources } from '../../walk/sources-node.ts';
 import { floorAt, makeState, makeWorld, slotOf, stepState, stillInputs } from '../../walk/state.ts';
 import { actsFrom } from '../../walk/step.ts';
-import { topOf } from '../../walk/geometry.ts';
+import { bottomOf, topOf } from '../../walk/geometry.ts';
 import { systems } from '../systems.ts';
 import { areaOf, boundsOf, follow, slotAt, statesOf, walkedInto, type FarArea } from '../logrun/blockout.ts';
 import { drawnFaults, frameFaults, partsFaults, withOneMoved, withoutFloorAt, type Moved } from '../logrun/checks.ts';
@@ -22,6 +22,8 @@ import { BY_WALKER } from '../logrun/words.ts';
 import { moveToward } from '../../walk/drive.ts';
 import { waterNext } from '../../walk/timing.ts';
 import { lowestBetween } from './way.ts';
+import { system as logs, UNIT as LOGRUN } from '../logrun/system.ts';
+import { shutRows } from '../gate/system.ts';
 
 const ROOT = resolve(__dirname, '../../..');
 const sources = readWalkSources(ROOT);
@@ -621,12 +623,12 @@ describe('the water as a walker walks from room to room on the site, and stands 
    * Given a share of his speed, he goes on at that share from his coming in to a body's width before the end of
    * the room's stretch of the way out; `reached` says that he came there.
    */
-  function goesInto(sys: System<EscapeSlot>, room: (typeof rooms)[number], before: (typeof rooms)[number], stands = false, slowly?: number): { at: string[]; surface: number[]; feet: number[]; eyes: number[]; setBacks: string[]; cameIn: number; reached: boolean } {
+  function goesInto(sys: System<EscapeSlot>, room: (typeof rooms)[number], before: (typeof rooms)[number], stands = false, slowly?: number, by: readonly (readonly number[])[] = []): { at: string[]; surface: number[]; feet: number[]; eyes: number[]; setBacks: string[]; cameIn: number; reached: boolean } {
     const w = sys === system ? world : makeWorld(sources, systems.map((s) => (s.name === UNIT ? (sys as System) : s)));
     const still = stillInputs(w);
     let state = stateAt(before.back, before.point, w);
     const [from, to] = [alongOf(way, before.point), slowly === undefined ? alongOf(way, room.point) + sources.config.walk.bodyWidthM * 2 : room.endM - sources.config.walk.bodyWidthM];
-    const stops = [...way.filter((p) => alongOf(way, p) > from + 1e-9 && alongOf(way, p) < to - 1e-9), pointAlong(way, to)];
+    const stops = [...way.filter((p) => alongOf(way, p) > from + 1e-9 && alongOf(way, p) < to - 1e-9), ...by, pointAlong(way, to)];
     const shown = { at: [state.walker.table.at], surface: [slotOf<EscapeSlot>(state, UNIT).surfaceYM], feet: [state.walker.feet[1]], eyes: [state.walker.head.p[1]], setBacks: [] as string[], cameIn: -1, reached: false };
     const bound = Math.round(2 * before.seconds * hz) + (slowly === undefined ? 0 : Math.ceil((2 * room.seconds * hz) / slowly));
     const inRoom = (): boolean => roomAt(world, state.walker.table.at) === rooms.indexOf(room);
@@ -700,7 +702,7 @@ describe('the water as a walker walks from room to room on the site, and stands 
   function slowFaults(sys: System<EscapeSlot>, list: readonly (typeof rooms)[number][]): string[] {
     const faults: string[] = [];
     for (const room of list) {
-      const shown = goesInto(sys, room, rooms[rooms.indexOf(room) - 1], false, slow);
+      const shown = goesInto(sys, room, rooms[rooms.indexOf(room) - 1], false, slow, room === laneRoom ? lane : []);
       if (shown.cameIn < 0) { faults.push(`${room.id}: he never comes into the room`); continue; }
       const took = shown.at.length - 1 - shown.cameIn;
       if (shown.setBacks.length > 0) faults.push(`${room.id}: he is set back ${took} ticks after his coming in, and kept moving`);
@@ -732,13 +734,24 @@ describe('the water as a walker walks from room to room on the site, and stands 
   it('sets back a walker who stands still from his coming into a room at about twice the room\'s time, the climb included, in every room after the first (kit/02-SUBJECT.md, How danger works)', { timeout: 300000 }, () => {
     expect(standsFaults(system, rooms.slice(1))).toEqual([]);
   });
-  // The last room is left out: this plain walker goes the layout's path points in a straight line, and in the log
-  // run he does not get on from the room's point along that line (measured here: he stays on the point and is
-  // set back as one who stands; addendum 008, rule 12, has the dead logs passed in the lane beside them). The far
-  // half's walk goes the log run by its lane (src/scenes/logrun/walk.test.ts).
-  const slowRooms = rooms.slice(1, -1);
-  it('never catches a walker who keeps moving toward the way out from his coming in, at a share of his speed at which he takes longer than a standing walker has, in every room after the first and before the last', { timeout: 600000 }, () => {
+  // The log run's dead logs hang and lie across the middle line of the way out, and a walker who goes straight at
+  // them is stopped by the first he meets (measured by code, Dec 3, 2026: he stands from z -7.41 on, before the
+  // log at z -6.4). Addendum 008, rule 12, has them passed in the lane on the side of the gap: beside the solids
+  // that stand at the left of the logs' stretch, as the far half's walk goes it (src/scenes/logrun/walk.test.ts).
+  type Box = Extract<Shape, { kind: 'box' }>;
+  const hung = (logs.moving?.(makeState(world, seed, UNIT).slots[LOGRUN] as never, 0, world)?.shapes ?? []).filter((m) => m.solid).map((m) => m.shape).filter((x): x is Box => x.kind === 'box');
+  const [zNear, zFar] = [Math.max(...hung.map((x) => x.centre[2] + x.size[2] / 2)), Math.min(...hung.map((x) => x.centre[2] - x.size[2] / 2))];
+  const clear = sources.config.walk.bodyWidthM / 2 + sources.config.walk.bodyWidthM / 20;
+  const leftFaces = world.ground.solids.map((x) => x.shape).filter((x): x is Box => x.kind === 'box' && x.centre[0] < 0 && x.centre[2] - x.size[2] / 2 < zNear && x.centre[2] + x.size[2] / 2 > zFar - (zNear - zFar) / 2 && topOf(x) > 0 && bottomOf(x) < sources.config.walk.eyeHeightM).map((x) => x.centre[0] + x.size[0] / 2);
+  const laneX = Math.max(...leftFaces) + clear;
+  const lane = [[laneX, 0, zFar - (zNear - zFar) / 4], [laneX, 0, zNear + clear]];
+  /** The room whose stretch of the way out holds the logs. */
+  const laneRoom = rooms.find((room) => alongOf(way, room.point) < alongOf(way, [0, 0, zFar]) && room.endM > alongOf(way, [0, 0, zNear]));
+  const slowRooms = rooms.slice(1);
+  it('never catches a walker who keeps moving toward the way out from his coming in, at a share of his speed at which he takes longer than a standing walker has, in every room after the first, the log run by the lane beside its dead logs', { timeout: 600000 }, () => {
     expect(slowRooms.length).toBeGreaterThan(0);
+    expect(hung.length).toBeGreaterThan(0);
+    expect(laneRoom).toBe(rooms[rooms.length - 1]);
     expect(climbed.every((room) => slowRooms.includes(room))).toBe(true);
     expect(slowFaults(system, slowRooms)).toEqual([]);
   });
@@ -746,11 +759,58 @@ describe('the water as a walker walks from room to room on the site, and stands 
     type Step = Parameters<typeof system.step>;
     const deaf = { ...system, step: (slot: EscapeSlot, tick: Step[1]) => { const next = system.step(slot, tick); return next.water >= 0 && next.water === slot.water ? { ...next, surfaceYM: Math.max(next.surfaceYM, slot.surfaceYM + slot.riseMps * tick.world.tickSeconds) } : next; } };
     expect(slowFaults(deaf, climbed.slice(0, 1))).not.toEqual([]);
+    // In the log run too, where he goes by the lane.
+    expect(slowFaults(deaf, rooms.slice(-1))).not.toEqual([]);
   });
   it('fails on a broken copy: a water that rises from the floor at the rate of the room made at once, as it stood before the ruling of 11:18', { timeout: 300000 }, () => {
     type Step = Parameters<typeof system.step>;
     const slow = { ...system, step: (slot: EscapeSlot, tick: Step[1]) => { const next = system.step(slot, tick); return next.water >= 0 && next.water !== slot.water ? { ...next, riseMps: rooms[next.water].riseMps } : next; } };
     expect(standsFaults(slow, climbed.slice(0, 1))).not.toEqual([]);
+  });
+});
+
+describe('the sheet kept at the round door (the lead\'s ruling of Dec 3, 2026, 11:58 AM MT)', () => {
+  const through = shutRows(world).through;
+  const last = rooms.length - 1;
+  /** A row the walker takes himself from the state outside the gap, into a state with no water of a room. */
+  const further = actsFrom(world.table, through.to).find((row) => row.by === BY_WALKER && roomAt(world, row.to) < 0);
+  /**
+   * What is wrong with it: through the gap the sheet is not kept as it stood, or is drawn no more; a further row
+   * outside ends it; a slot made at once outside the door keeps one; or a set-back leaves it kept, where the
+   * room he is put back to starts from its own height.
+   */
+  function keptFaults(on: typeof mechanism.on, putBack: NonNullable<typeof system.putBack>): string[] {
+    const faults: string[] = [];
+    const made = slotAt(mechanism, world, seed, through.from);
+    const inside = { ...made, surfaceYM: (made.surfaceYM + rooms[last].floorYM + sources.config.walk.eyeHeightM) / 2 };
+    const out = on(inside, through, world);
+    if (!out.kept || out.water !== inside.water || out.surfaceYM !== inside.surfaceYM) faults.push('through the gap: the sheet is not kept as it stood');
+    if (waterOf(out, world).length !== waterOf(inside, world).length) faults.push('through the gap: the sheet is drawn no more');
+    if (further) {
+      const on2 = on({ ...out, at: further.from }, further, world);
+      if (!on2.kept || on2.water !== inside.water || on2.surfaceYM !== inside.surfaceYM) faults.push(`${further.id}: a further row outside the door ends the kept sheet`);
+    }
+    const atOnce = slotAt({ ...mechanism, on }, world, seed, through.to);
+    if (atOnce.kept || atOnce.water >= 0) faults.push('made at once outside the door: a sheet is kept');
+    const state = makeState(world, seed, UNIT);
+    const back = putBack({ ...out, kept: true, at: through.to }, { world, seed, tick: 0, before: state, walker: { ...state.walker, feet: [...rooms[last].point] }, row: { id: rooms[last].id, to: rooms[last].back, point: rooms[last].point } } as never) as EscapeSlot;
+    if (back.kept || back.water !== last || back.surfaceYM !== rooms[last].fromYM) faults.push(`behind a set-back: kept ${back.kept}, water ${back.water}, at ${back.surfaceYM}`);
+    return faults;
+  }
+  it('is kept as it stood when he takes the row through the gap himself, over a further row outside too; is not there in a slot made at once outside; and is dropped behind a set-back', () => {
+    expect(rooms[last].back).not.toBe(through.to);
+    expect(further).toBeDefined();
+    expect(waterOf(slotAt(mechanism, world, seed, through.from), world).length).toBeGreaterThan(0);
+    expect(keptFaults(mechanism.on, system.putBack!)).toEqual([]);
+  });
+  it('fails on a broken copy: a sheet gone at the gap; one that a further row ends; one kept in a slot made at once; one that a set-back leaves kept', () => {
+    const gone: typeof mechanism.on = (slot, row, w) => { const next = mechanism.on(slot, row, w); return next.kept ? { ...next, kept: false, water: -1, surfaceYM: 0 } : next; };
+    expect(keptFaults(gone, system.putBack!).join('\n')).toMatch(/not kept as it stood/);
+    const ended: typeof mechanism.on = (slot, row, w) => { const next = mechanism.on(slot, row, w); return row.id !== through.id && next.kept ? { ...next, kept: false, water: -1, surfaceYM: 0 } : next; };
+    expect(keptFaults(ended, system.putBack!).join('\n')).toMatch(/a further row outside the door ends the kept sheet/);
+    const always: typeof mechanism.on = (slot, row, w) => { const next = mechanism.on(slot, row, w); return row.id === through.id && slot.water >= 0 ? { ...next, kept: true, water: slot.water, surfaceYM: slot.surfaceYM } : next; };
+    expect(keptFaults(always, system.putBack!).join('\n')).toMatch(/made at once outside the door/);
+    expect(keptFaults(mechanism.on, (slot) => slot).join('\n')).toMatch(/behind a set-back/);
   });
 });
 
