@@ -116,6 +116,47 @@ describe('a floor that moves: the boat', () => {
   });
 });
 
+describe('a walker who is made where a floor that moves lies: the boat he starts in', () => {
+  // The boat lies under the start from the first tick, its deck a step over the floor, and goes from a later tick on.
+  const deckM = cfg.walk.build.stepRiseM / 2;
+  const boatAt = (tick: number): Shape => boxAt((T.boatMps * Math.max(0, tick - T.boatFromSeconds * hz)) / hz, 0, T.boatAcrossM, T.boatAlongM, 0, deckM);
+  const seen: number[] = [];
+  const boat: System<{ feetYM: number }> = {
+    name: 'boat', ground: () => ground,
+    make: (at) => { seen.push(at.walker.feet[1]); return { feetYM: at.walker.feet[1] }; },
+    step: (slot) => slot,
+    moving: (_slot, tick) => ({ shapes: [], waters: [], floors: [{ id: 'boat', shape: boatAt(tick) }] }),
+  };
+  const world = makeWorld(sources, [boat]);
+  const first = makeState(world, cfg.seed, PRESET);
+
+  it('stands on the boat\'s deck, not on the floor under it, and the systems are made with him there', () => {
+    expect(first.walker.feet[1]).toBe(topOf(boatAt(0)));
+    expect(first.walker.rig.p[1]).toBe(topOf(boatAt(0)));
+    expect(first.walker.feet[1]).toBeCloseTo(base.p[1] + deckM, 9);
+    expect(first.walker.head.p[1] - first.walker.feet[1]).toBeCloseTo(cfg.walk.eyeHeightM, 9);
+    expect((first.slots.boat as { feetYM: number }).feetYM).toBe(first.walker.feet[1]);
+    // Fails on a broken copy: placed by the ground's floors alone he stands under the deck, where the walk made him first.
+    expect(seen[0]).toBe(base.p[1]);
+    expect(seen[0]).not.toBe(first.walker.feet[1]);
+  });
+
+  it('is carried from there when the boat goes, and stands still while it lies', () => {
+    const lies = play(world, first, T.boatFromSeconds * hz, stand).state;
+    expect(lies.walker.feet).toEqual(first.walker.feet);
+    const SECONDS = 2;
+    const gone = play(world, lies, SECONDS * hz, stand).state;
+    expect(placeOf(gone).forwardM).toBeCloseTo(T.boatMps * SECONDS, 9);
+    expect(gone.walker.feet[1]).toBe(topOf(boatAt(gone.tick)));
+  });
+
+  it('is made the same way twice, and on the floor where no boat lies under him', () => {
+    expect(JSON.stringify(makeState(world, cfg.seed, PRESET))).toBe(JSON.stringify(first));
+    const away = makeWorld(sources, [tickSystem('boat', () => ({ shapes: [], waters: [], floors: [{ id: 'boat', shape: boxAt(T.boatForwardM + T.boatAlongM, 0, T.boatAcrossM, T.boatAlongM, 0, deckM) }] }))]);
+    expect(makeState(away, cfg.seed, PRESET).walker.feet[1]).toBe(base.p[1]);
+  });
+});
+
 describe('a solid thing that comes to stand where the walker is', () => {
   // The thing is not there at first; from one tick on it stands over the place the walker has walked to.
   const thing = boxAt(T.thingForwardM, 0, T.thingSideM, T.thingSideM, 0, T.thingHighM);
