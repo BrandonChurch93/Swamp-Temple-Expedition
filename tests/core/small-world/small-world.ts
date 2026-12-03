@@ -76,8 +76,12 @@ export const VIEW_CAMERAS = 'cameras';
  */
 export const VIEW_STATE = 'state';
 
-/** The word of the address that adds the small rig to the page, and its value that tells the seam it is a rig that moves by itself. */
-export const RIG_WORD = { key: 'rig', told: 'told', untold: 'untold' } as const;
+/**
+ * The word of the address that adds the small rig to the page, and its value that tells the seam it is a rig that
+ * moves by itself. `model` adds no small rig: it tells the seam that the slot of the built model (`model` in the
+ * address) is such a rig, as the site does where a creature's folder hands in a built model for its part.
+ */
+export const RIG_WORD = { key: 'rig', told: 'told', untold: 'untold', model: 'model' } as const;
 
 /**
  * A rig that moves by itself, as the tests have one: a box on the floor that turns with the tick, handed in by a
