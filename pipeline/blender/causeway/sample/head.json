@@ -209,7 +209,7 @@
     0.64,
     0.2,
     0.745,
-    0.012,
+    0,
     0.02,
     0.035,
     0.022,
@@ -217,7 +217,7 @@
     0.6,
     3
    ],
-   "note": "Starting number, STATED, a choice of the builder where the sheet shows nothing (the side behind the ear lies under roots there, and was bare on the model): the cloth of the headband hangs down behind the ear as a flap in low relief. From how many to how many metres behind the block's axis; from which to which share of the head's height; how far it stands out, in metres (0 leaves the side bare); how soft its edge; how far inside its edge a groove runs, the groove's width and depth, in metres; from which share of half the layout's width a side begins; a count of pleats across it. New in v64. Since v65 the flap stands lower and its groove is deeper: at 0.028 m the stone's side reached the plinth's edge (MEASURED on v64: x from -1.000 to 0.998 m) (before: [0.3, 0.64, 0.2, 0.745, 0.028, 0.02, 0.035, 0.022, 0.014, 0.6, 3])."
+   "note": "Starting number. The side behind the ear is bare since v68: the lead ruled on Dec 3, 2026, 4:21 PM MT that there is no flap, since the sheet shows nothing there (how far it stands out is 0, which leaves the side bare and draws none of what follows). In v64 to v67 the cloth of the headband hung down behind the ear as a flap in low relief, a choice of the builder. From how many to how many metres behind the block's axis; from which to which share of the head's height; how far it stands out, in metres (0 leaves the side bare); how soft its edge; how far inside its edge a groove runs, the groove's width and depth, in metres; from which share of half the layout's width a side begins; a count of pleats across it. New in v64. Since v65 the flap stands lower and its groove is deeper: at 0.028 m the stone's side reached the plinth's edge (MEASURED on v64: x from -1.000 to 0.998 m) (before: [0.3, 0.64, 0.2, 0.745, 0.028, 0.02, 0.035, 0.022, 0.014, 0.6, 3]). (before v68: [0.3, 0.64, 0.2, 0.745, 0.012, 0.02, 0.035, 0.022, 0.02, 0.6, 3])"
   },
   "bandJointWidthM": {
    "v": 0.032,

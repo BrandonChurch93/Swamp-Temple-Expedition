@@ -26,7 +26,9 @@ missing = [t for t in C["tiers"] if isinstance(C["tiers"][t], dict) and t not in
 if missing:
     raise SystemExit("no record for: " + ", ".join(missing))
 table = {
-    "what": "The table of the made models of the sample causeway head: a record for each tier of the config, each written by the bake (sculpt_head.py --export --record --tier) and joined by join_records.py. Read by code by src/scenes/" + unit + "/sample/ and its test.",
+    "what": "The table of the made models of the sample causeway head: a record for each tier of the config, each written by the bake (sculpt_head.py --export --record --tier) and joined by join_records.py. It lies beside the files it names. Read by code by src/scenes/" + unit + "/sample/ and its test.",
+    "maps": {},
+    "mapsNote": "The sheets that lie beside the files, by material name, as the look reads them: none, since the maps of the head lie inside its files.",
     "tiers": {t: tiers[t] for t in C["tiers"] if t in tiers},
 }
 out = os.path.join(ROOT, C["units"][unit]["build"]["models"])

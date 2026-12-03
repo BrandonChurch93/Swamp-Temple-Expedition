@@ -3,7 +3,7 @@
 // that no file of this branch imports Blender's module. Each guard is shown to fail on a broken copy.
 import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { ROOT, sources } from '../../../../tests/scenes/checks.ts';
 import { areaOf } from '../../area.ts';
@@ -226,6 +226,9 @@ describe('the sample causeway head: a file for each tier', () => {
 
   it('has the table the config names, with a record a tier: the config\'s thing, the config\'s file, counts and map sides', () => {
     expect(JSON.parse(readFileSync(join(ROOT, keys.models), 'utf8'))).toEqual(headTable);
+    // the look reads the same table from the folder of the files for the sheets of a material: none lie beside this head's files
+    expect(dirname(keys.models)).toBe(dirname(keys.file));
+    expect(headTable.maps).toEqual({});
     expect(lighter.length).toBeGreaterThan(0);
     expect(tierFaults(headTable, keys, TIERS, FULL)).toEqual([]);
   });

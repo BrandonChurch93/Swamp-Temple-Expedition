@@ -4,12 +4,13 @@
 // causeway's own drawing hands to the engine (src/core/draw.ts, `BuiltModel`). Which thing of the layout
 // it is, the model's file and how light it is at a lighter tier are the config's
 // (`units.<unit>.build.sampleHead`); the table of the made files, one record a tier, is the one the
-// config names (`units.<unit>.build.models`), written by the bake.
+// config names (`units.<unit>.build.models`), written by the bake; it lies beside the files it names, where
+// the look reads the same table for the sheets of a material (`maps`: none, the head's maps lie in its files).
 import { turnAboutY, type BuiltModel } from '../../../core/draw.ts';
 import type { LayoutSolid, WalkSources } from '../../../walk/sources.ts';
 import { areaOf, partOf, solidOf } from '../../area.ts';
 import { UNIT } from '../system.ts';
-import table from './model.json';
+import table from '../../../../public/models/causeway/models.json';
 
 /** One made file of the head, as the bake recorded it. */
 export interface HeadRecord {
@@ -19,7 +20,7 @@ export interface HeadRecord {
 }
 
 /** The table of the made models, as the bake wrote it: a record for each tier. */
-export const headTable = table as unknown as { tiers: Record<string, HeadRecord> };
+export const headTable = table as unknown as { maps: Record<string, unknown>; tiers: Record<string, HeadRecord> };
 
 /** What the config holds of the sample head. */
 export interface SampleHeadKeys {
