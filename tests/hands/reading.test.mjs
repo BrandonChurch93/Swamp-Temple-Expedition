@@ -25,7 +25,7 @@ import { handHeld, lookOf, turnOf } from '../../src/capture/hand-rest.ts';
 import { headingOf, turnedBy } from '../../src/walk/geometry.ts';
 import { HANDS, HAND_NAMES, buildOf } from '../../src/hands/numbers.ts';
 import { gripPoint } from '../../src/hands/places.ts';
-import { lineLengthM, shutWay } from '../../src/hands/messages.ts';
+import { lineLengthM, nearestOn, shutSolid, shutWay } from '../../src/hands/messages.ts';
 import { Walk, inRig, sources } from '../../src/hands/testing.ts';
 
 const config = readConfig();
@@ -326,24 +326,40 @@ describe('the pick-up messages read on the built page, in the desktop view', () 
     // each thing he left shows there; he stops, turns to each and looks. The lines stand one over the other.
     const way = shutWay(node.world);
     expect(way).not.toBeNull();
+    let shutWayRecord = null;
     {
       let state = await (async () => { await load([walk]); return stateAt(0); })();
       const steps = [];
       // No longer than the whole of his path takes twice over at a walk.
       const bound = (2 * config.clock.tickHz * route.slice(1).reduce((sum, p, i) => sum + onPlan(p, route[i]), 0)) / config.walk.walkSpeedMps;
       const perFrameM = config.walk.walkSpeedMps / config.clock.captureFps;
+      const curtain = shutSolid(node.world);
+      expect(curtain, 'the solid that shuts the way').not.toBeNull();
+      const offCurtain = (s) => nearestOn(curtain, s.walker.head.p).awayM;
+      const shutShows = (s) => s.slots[HANDS].messages.some((m) => m.floats === 'shut way' && m.showing);
+      // The tick at which the table has him in the state before the shut way, and how far from the solid he is then.
+      let stepped = null;
       for (const p of route.slice(1)) {
-        if (state.walker.table.at === way.from) break;
+        if (shutShows(state)) break;
         steps.push(...toward(state, p, { hands }));
         await load(steps);
         let apart = Infinity;
         // On toward the point until he is as near to it as he gets.
-        while (state.walker.table.at !== way.from && onPlan(state.walker.feet, p) < apart && state.tick < bound) {
+        while (!shutShows(state) && onPlan(state.walker.feet, p) < apart && state.tick < bound) {
           apart = onPlan(state.walker.feet, p);
+          if (stepped === null && state.walker.table.at === way.from) stepped = { tick: state.tick, offM: offCurtain(state) };
+          // No line of the shut way while he is farther from its solid than reading distance, whatever the table's state.
+          expect(offCurtain(state), `no line of the shut way at tick ${state.tick}`).toBeGreaterThan(read);
           state = await stateAtTick(state.tick + 2);
         }
       }
       expect(state.walker.table.at, 'the walker at the shut way').toBe(way.from);
+      // The table stepped into that state well before the solid; the lines waited until he was within reading distance of it.
+      expect(stepped, 'the table in the state before the shut way, and no line yet').not.toBeNull();
+      expect(stepped.offM).toBeGreaterThan(read);
+      expect(offCurtain(state)).toBeLessThanOrEqual(read);
+      expect(offCurtain(state)).toBeGreaterThan(read - perFrameM);
+      shutWayRecord = { tableSteppedAtTick: stepped.tick, tableSteppedOffSolidM: stepped.offM, linesShowAtTick: state.tick, linesShowOffSolidM: offCurtain(state), solid: curtain.name };
       const lines = config.messages.items.map((item) => ({ item, id: `${item.thing}.leftBehind` }));
       const lineOf = (id) => state.slots[HANDS].messages.find((m) => m.id === id);
       for (const { item, id } of lines) {
@@ -359,9 +375,13 @@ describe('the pick-up messages read on the built page, in the desktop view', () 
       const stacked = [...lines].sort((a, b) => lineOf(a.id).at[1] - lineOf(b.id).at[1]);
       for (const [i, { item, id }] of stacked.entries()) {
         if (i > 0) expect(lineOf(id).at[1] - lineOf(stacked[i - 1].id).at[1], `${id} over ${stacked[i - 1].id}`).toBeCloseTo(lineM, 9);
+        // Before the solid that shuts the way, where he looks as he comes: nearer to his eyes than the solid is, and not in it.
+        const lineAt = lineOf(id).at;
+        expect(nearestOn(curtain, lineAt).awayM, `${id} before the solid`).toBeGreaterThan(0);
+        expect(onPlan(lineAt, state.walker.head.p), `${id} nearer than the solid`).toBeLessThan(offCurtain(state) + perFrameM);
         const record = await lookAndRead(id, item.leftBehind, steps, state.tick, state, { hands }, rowsUp);
-        // At reading distance from his eyes, within what he walks in a frame and the lift of a stacked line.
-        expect(record.distanceM, `${id} is ${record.distanceM} m from the eyes`).toBeGreaterThan(read - perFrameM);
+        // At reading distance from his eyes or a letter's height before the solid's face, within what he walks in a frame and the lift of a stacked line.
+        expect(record.distanceM, `${id} is ${record.distanceM} m from the eyes`).toBeGreaterThan(read - config.engine.wordsLetterHeightM - 2 * perFrameM);
         expect(record.distanceM).toBeLessThan(Math.hypot(read + perFrameM, lineM * i) + 1e-9);
         expect(record.letterHeightM).toBe(config.engine.wordsLetterHeightM);
         records.push(record);
@@ -382,7 +402,7 @@ describe('the pick-up messages read on the built page, in the desktop view', () 
     }
     // The brightest and the darkest place a start message floats in, of those read here.
     const byGround = [...records].sort((a, b) => a.groundBrightness - b.groundBrightness);
-    writeOut(out('reading.json'), `${JSON.stringify({ view: 'desktop', format: size, widthOfViewDegrees: config.formats.captureFovDegrees, readDistanceM: read, letterHeightM: config.engine.wordsLetterHeightM, darkestPlace: byGround[0].message, brightestPlace: byGround.at(-1).message, emulator: 'not read: the page draws nothing into a headset session yet', messages: records }, null, 2)}\n`);
+    writeOut(out('reading.json'), `${JSON.stringify({ view: 'desktop', format: size, widthOfViewDegrees: config.formats.captureFovDegrees, readDistanceM: read, letterHeightM: config.engine.wordsLetterHeightM, darkestPlace: byGround[0].message, brightestPlace: byGround.at(-1).message, emulator: 'not read by this test', shutWay: shutWayRecord, messages: records }, null, 2)}\n`);
     // Each thing's start message at and past its reading place, its dropped words above it and far, its line at the shut way.
     expect(records.length).toBe(5 * config.messages.items.length);
     expect(said).toEqual([]);
