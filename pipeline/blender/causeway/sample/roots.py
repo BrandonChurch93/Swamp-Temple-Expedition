@@ -154,7 +154,7 @@ def lay(N, L, size, foot, seed):
         sway = (np.radians(sw[0]) * rng.uniform(0.4, 1.0) * (1.0 if r_top < sw[2] else 0.4), rng.uniform(0, 2 * np.pi), 2 * np.pi * sw[1] * rng.uniform(0.6, 1.4))
         nf = 0 if (depth >= fk[7] or r_top * fk[3] < fk[6]) else int(rng.integers(1, int(fk[0]) + 1))
         forks = sorted(rng.uniform(max(fk[1], t0 + 0.08), max(fk[2], t0 + 0.12), nf).tolist())
-        drift, thin, keep = 0.0, 1.0, None
+        drift, thin, keep = 0.0, 1.0, {}
         on_ground, a_ground, gdist, grun, dive = False, None, 0.0, 0.0, -1
         my_run = ft[0] * rng.uniform(0.35, 1.0)
         for i in range(int(N("rootMaxM") / step)):
@@ -199,13 +199,13 @@ def lay(N, L, size, foot, seed):
             side = np.cross(n, tdir)
             here = az(p)
             want = a_ground if on_ground else a0 + (a1 - a0) * u + sway[0] * np.sin(sway[1] + sway[2] * t)
-            for lo_a, hi_a, lo_z, hi_z, air in opens:  # one eye, the nose and the mouth stay open
+            for io, (lo_a, hi_a, lo_z, hi_z, air) in enumerate(opens):  # what stays open: one eye, the nose and the mouth; the ear
                 la, ha = np.radians(lo_a - air), np.radians(hi_a + air)
-                if keep is None:  # a root keeps to one side of the open face all its way down
+                if io not in keep:  # a root keeps to one side of each open place all its way down
                     aim = a1 if depth == 0 else here
-                    keep = -1 if aim < (la + ha) / 2 else 1
+                    keep[io] = -1 if aim < (la + ha) / 2 else 1
                 if lo_z < zf < hi_z + 0.05:
-                    want = min(want, la) if keep < 0 else max(want, ha)
+                    want = min(want, la) if keep[io] < 0 else max(want, ha)
             err = (want - here + np.pi) % (2 * np.pi) - np.pi
             sgn = 1.0 if ((az(p + side * e) - here + np.pi) % (2 * np.pi) - np.pi) > 0 else -1.0
             steer = 0.0 if dive >= 0 else float(np.clip(N("rootSteer") * err, -1.2, 1.2)) * sgn
