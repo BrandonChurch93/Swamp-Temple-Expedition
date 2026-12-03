@@ -9,6 +9,7 @@ import type { WalkSources } from '../../walk/sources.ts';
 import { actsFrom } from '../../walk/step.ts';
 import { buildWalkTable } from '../../walk/table.ts';
 import type { ActRow, WalkTable } from '../../walk/types.ts';
+import { sunkAtMake, sunkAtTick } from '../escape/sinking.ts';
 import { areaOf, boundsOf, boxBetween, follow, groundOf, grown, kept, report, slotAt, statesOf, thingActs, thingsOf, walkShape, walkedInto, wayTo, type Mechanism, type Reach, type Seen, type Thing } from '../logrun/blockout.ts';
 import { inSceneForm, reachMarginM } from '../logrun/takes.ts';
 
@@ -140,13 +141,13 @@ export function placesOf(sources: WalkSources, table: WalkTable): Place[] {
 export const system: System<FloodedSlot> = {
   name: UNIT,
   ground: (sources): Ground => groundOf(sources, UNIT, placesOf(sources, buildWalkTable(sources))),
-  make: (at) => slotAt(mechanism, at.world, at.seed, at.table.at),
+  make: (at) => sunkAtMake(slotAt(mechanism, at.world, at.seed, at.table.at), at),
   step(before, tick) {
     let slot = follow(mechanism, before, tick.world, tick.table().at);
     report(tick, reachOf(slot, tick.world), (_reach, row) => { const next = mechanism.on(slot, row, tick.world); slot = { ...next, at: row.to }; });
     slot = follow(mechanism, slot, tick.world, tick.table().at);
     // The door goes down by the tick, in the seconds the config gives the whole of its way.
-    return slot.sunk && slot.share < 1 ? { ...slot, share: wholeAt(slot.share + tick.world.tickSeconds / buildOf(tick.world.sources).doorSinkSeconds) } : slot;
+    return sunkAtTick(slot.sunk && slot.share < 1 ? { ...slot, share: wholeAt(slot.share + tick.world.tickSeconds / buildOf(tick.world.sources).doorSinkSeconds) } : slot, before, tick);
   },
   // The far door stops the body until it is wholly down, where it stands on its way; down, its top lies at the floor and it stops nobody.
   moving: (slot, _tick, world) => ({

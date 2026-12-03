@@ -9,6 +9,7 @@ import { allSetBacks, buildWalkTable } from '../../walk/table.ts';
 import { actsFrom } from '../../walk/step.ts';
 import type { ActRow, WalkTable } from '../../walk/types.ts';
 import { topOf } from '../../walk/geometry.ts';
+import { sunkAtMake, sunkAtTick } from '../escape/sinking.ts';
 import { areaOf, boundsOf, boxBetween, follow, groundOf, grown, report, slotAt, span, stateRow, thingActs, thingsOf, withMet, type Mechanism, type Reach, type Seen, type Thing } from './blockout.ts';
 
 import { inSceneForm } from './takes.ts';
@@ -119,14 +120,14 @@ export function placesOf(sources: WalkSources, table: WalkTable): Place[] {
 export const system: System<LogRunSlot> = {
   name: UNIT,
   ground: (sources): Ground => groundOf(sources, UNIT, placesOf(sources, buildWalkTable(sources))),
-  make: (at) => slotAt(mechanism, at.world, at.seed, at.table.at),
+  make: (at) => sunkAtMake(slotAt(mechanism, at.world, at.seed, at.table.at), at),
   step(before, tick) {
     let slot = follow(mechanism, before, tick.world, tick.table().at);
     const logs = logsOf(tick.world.sources);
     const met = report(tick, reachOf(slot, tick.world), (reach, row) => {
       slot = { ...withLogDown(slot, logs.length, logs.findIndex((l) => l.part === reach.id)), at: row.to };
     }, before.met);
-    return withMet(follow(mechanism, slot, tick.world, tick.table().at), met);
+    return sunkAtTick(withMet(follow(mechanism, slot, tick.world, tick.table().at), met), before, tick);
   },
   moving(slot, tick, world): Moving {
     return {
