@@ -88,6 +88,8 @@ export function walkTheFarHalf(systems: readonly System[], say: (line: string) =
   const heard: { act: string; by: string }[] = [];
   let setBacks = 0;
   const eyes = (): number[] => [...s.walker.head.p];
+  /** An act that changes no state (a row of the table's free acts: a hand drawn through the water on its way to a ring) is no fault beside another. */
+  const changesNone = (i: Input): boolean => w.table.free.some((r) => r.verb === i.verb && r.thing === i.thing);
 
   /** Where each hand is, in the rig's frame: it goes toward where it is asked at a speed below a swing's, or at a swing's and a half. */
   const cur: Record<HandName, number[]> = { main: [...REST.hands.main.p], other: [...REST.hands.other.p] };
@@ -114,7 +116,8 @@ export function walkTheFarHalf(systems: readonly System[], say: (line: string) =
     const stepped = stepState(w, s, inputs);
     s = stepped.state;
     for (const e of stepped.events) {
-      if (e.kind === 'table' && e.act !== undefined && trail[trail.length - 1] !== e.act) trail.push(e.act);
+      // The trail is the way through the table's states: an act that changes none (a row of the free acts) is not on it.
+      if (e.kind === 'table' && e.act !== undefined && !w.table.free.some((r) => r.id === e.act) && trail[trail.length - 1] !== e.act) trail.push(e.act);
       if (e.kind === 'setBack') setBacks += 1;
     }
   };
@@ -147,7 +150,7 @@ export function walkTheFarHalf(systems: readonly System[], say: (line: string) =
     for (const x of got) heard.push({ act: `${verb} ${thing}`, by: x.by });
     if (got.length !== 1) faults.push(`${s.walker.table.at}: ${verb} ${thing} reported ${got.length} times (${got.map((x) => x.by).join(', ')})`);
     else if (got[0].by !== by) faults.push(`${verb} ${thing}: reported by ${got[0].by}, and it is for ${by} to report`);
-    const others = log.slice(from).filter((x) => x.input.thing !== undefined && !(x.input.verb === verb && x.input.thing === thing));
+    const others = log.slice(from).filter((x) => x.input.thing !== undefined && !(x.input.verb === verb && x.input.thing === thing) && !changesNone(x.input));
     for (const x of others) faults.push(`${s.walker.table.at}: ${x.by} also reported ${x.input.verb} ${x.input.thing} while the hands did ${verb} ${thing}`);
   };
 
@@ -243,7 +246,7 @@ export function walkTheFarHalf(systems: readonly System[], say: (line: string) =
       } else {
         // The blade comes to the shape below the speed of a swing, which cuts nothing; then it swings through it, to and fro.
         abs[hand] = goal; settle(); still(2);
-        if (log.slice(from).some((x) => x.input.thing !== undefined)) faults.push(`${at}: ${verb} ${thing} was reported with the blade brought in below the speed of a swing`);
+        if (log.slice(from).some((x) => x.input.thing !== undefined && !changesNone(x.input))) faults.push(`${at}: ${verb} ${thing} was reported with the blade brought in below the speed of a swing`);
         fast[hand] = true;
         for (let i = 0; i < 8 && s.walker.table.at === at; i += 1) { abs[hand] = [goal[0], goal[1] + (i % 2 === 0 ? 0.75 : -0.75) * swing, goal[2]]; step(); }
         fast[hand] = false;
@@ -452,6 +455,12 @@ const telling = (system: System, times: number): System => ({
   ...system,
   step: (slot: unknown, tick: TickContext) => system.step(slot, { ...tick, act: (input, where) => { let got: ReturnType<TickContext['act']> = { ok: false, walker: tick.table(), why: 'not told', events: [] }; for (let i = 0; i < times; i += 1) got = tick.act(input, where); return got; } }),
 });
+/** A system that reports one act more at every tick, beside its own. */
+const alsoTelling = (system: System, input: Input): System => ({
+  ...system,
+  step: (slot: unknown, tick: TickContext) => { tick.act(input); return system.step(slot, tick); },
+});
+const beside = (name: string, input: Input, haltOnFault: boolean): Walked => walkTheFarHalf(gatherSystems().map((x) => (x.name === name ? alsoTelling(x, input) : x)), undefined, haltOnFault);
 const broken = (name: string, times: number): Walked => walkTheFarHalf(gatherSystems().map((x) => (x.name === name ? telling(x, times) : x)), undefined, true);
 
 describe('the far half, walked in one walk with the hands of src/hands/', () => {
@@ -472,5 +481,22 @@ describe('the far half, walked in one walk with the hands of src/hands/', () => 
     expect(broken(logrun.UNIT, 2).faults.join('\n')).toMatch(/reported 2 times/);
     expect(broken(logrun.UNIT, 0).faults.join('\n')).toMatch(/reported 0 times/);
     expect(broken(HANDS, 0).faults.join('\n')).toMatch(/reported 0 times/);
+  });
+
+  it('takes an act that changes no state, reported by another system beside the hands\' act, for no fault; and finds one at once on a broken copy: an act that changes a state reported so', { timeout: 900000 }, () => {
+    const table = makeWorld(sources, gatherSystems()).table;
+    const wet = statesOf(table, sources, flooded.UNIT).map((s) => s.id);
+    // A row of the free acts with a thing, that holds in the flooded room: the hand drawn through its water.
+    const free = table.free.find((r) => r.thing !== undefined && r.holds !== 'every state' && r.holds.some((id) => wet.includes(id)));
+    expect(free).toBeDefined();
+    const got = beside(flooded.UNIT, { verb: free!.verb, thing: free!.thing }, false);
+    expect(got.faults).toEqual([]);
+    expect(got.setBacks).toBe(0);
+    expect(got.trail).toEqual(outlined().trail);
+    // The last act of the far half on a thing that leads from one state to another, reported at every tick by a folder that is not its reporter.
+    const moving = table.areas.flatMap((a) => a.acts).filter((r) => r.by === 'walker' && r.thing !== undefined && r.to !== r.from && r.from.startsWith(`${escape.UNIT}.`));
+    const last = moving[moving.length - 1];
+    expect(last).toBeDefined();
+    expect(beside(flooded.UNIT, { verb: last.verb, thing: last.thing }, true).faults.join('\n')).toMatch(new RegExp(`${flooded.UNIT} also reported ${last.verb} ${last.thing}`));
   });
 });

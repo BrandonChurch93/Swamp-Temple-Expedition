@@ -5,9 +5,9 @@
 import type { FolderDrawing } from '../../core/draw.ts';
 import { thingOf } from '../area.ts';
 import { standInOf, stillStandIns } from '../standins.ts';
-import { UNIT, type LandingSlot } from './system.ts';
+import { UNIT } from './system.ts';
 
-export const drawing: FolderDrawing<LandingSlot> = {
+export const drawing: FolderDrawing<null> = {
   slot: UNIT,
   draw: (_slot, _tick, world) => [...stillStandIns(world.sources, UNIT), standInOf(UNIT, thingOf(world.sources, UNIT, 'boat'))],
 };

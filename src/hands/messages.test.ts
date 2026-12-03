@@ -13,8 +13,9 @@ import { wordsPlace } from '../walk/words.ts';
 import { drawing } from './draw.ts';
 import { HAND_NAMES, buildOf, letterHeightOf, type HandName } from './numbers.ts';
 import { apart, foundPose, gripPoint, sizeOf, solidOf, topOfThing } from './places.ts';
-import { lineLengthM, linePoints, linesApart, shutWay, takeAt, takeWords, wordsOf, type FarWords, type Message } from './messages.ts';
-import { before, foundRound, readPlace } from './sight.ts';
+import { lineLengthM, linePoints, linesApart, nearestOn, shutSolid, shutWay, takeAt, takeWords, wordsOf, type FarWords, type Message } from './messages.ts';
+import type { LayoutSolid } from '../walk/sources.ts';
+import { before, foundRound, insideSolid, readPlace } from './sight.ts';
 import { Walk, sources, ticksUntil, withLetterHeight } from './testing.ts';
 import { stepState, stillInputs } from '../walk/state.ts';
 
@@ -523,55 +524,188 @@ describe('the lines of two things in one view', () => {
 });
 
 describe('the words at the way forward that is shut', () => {
-  it('name each thing the walker lacks: left behind for one never taken, the dropped words at once for one let go, none for one out of reach or with the walker', () => {
+  const route = sources.layout.areas.flatMap((a) => a.path.map((x): Vec3 => [x.p[0], x.p[1], x.p[2]]));
+  const solids = sources.layout.areas.flatMap((a) => a.solids);
+  const shutLines = (w: Walk): Message[] => shown(w).filter((m) => m.floats === 'shut way');
+  const curtainOf = (w: Walk): LayoutSolid => shutSolid(w.world) as LayoutSolid;
+  const off = (w: Walk): number => nearestOn(curtainOf(w), w.state.walker.head.p).awayM;
+  /** He walks the layout's path on his own feet, point after point up to the one nearest the solid that shuts the way, until `until` holds. */
+  const toCurtain = (w: Walk, until: (w: Walk) => boolean): Walk => {
+    const last = route.reduce((best, p, i) => (nearestOn(curtainOf(w), p).awayM < nearestOn(curtainOf(w), route[best]).awayM ? i : best), 0);
+    for (const p of route.slice(0, last + 1)) { if (until(w)) break; w.walkTo(p, until); }
+    return w;
+  };
+  const within = (w: Walk): boolean => off(w) <= w.world.table.numbers.readDistanceM;
+  /** No line stands inside or behind a solid: from his eyes the way to every point of it is clear of every solid of the layout. */
+  const clearOfSolids = (w: Walk, m: Message): void => {
+    const eyes = w.state.walker.head.p;
+    for (const p of linePoints(w.world, m.at as Vec3, eyes, m.text, m.letterHeightM)) {
+      for (const s of solids) { const part = insideSolid(eyes, p, s); expect(part === null || part[0] <= 0, `${m.id} behind or in "${s.name}"`).toBe(true); }
+    }
+  };
+  /** Two lines in his view: one over the other with a line's step between, or side by side; never nearer. */
+  const apartInView = (w: Walk, a: Message, b: Message): ReturnType<typeof linesApart> => {
+    const stepM = letterHeightOf(w.world) + buildOf(w.world).wordsLineGapM;
+    const eyes = w.state.walker.head.p;
+    const now = linesApart(w.world, a, b, eyes);
+    // Up: the farther line brought along his sight to the nearer one's distance on the plan, worked out here on its own.
+    const plan = (m: Message): number => Math.hypot((m.at as Vec3)[0] - eyes[0], (m.at as Vec3)[2] - eyes[2]);
+    const [nearer, farther] = plan(a) <= plan(b) ? [a, b] : [b, a];
+    const upM = (((farther.at as Vec3)[1] - eyes[1]) * plan(nearer)) / plan(farther) - ((nearer.at as Vec3)[1] - eyes[1]);
+    expect(now.acrossM < now.sideBySideM && Math.abs(upM) < stepM - 1e-9, `${a.id} and ${b.id}: ${now.acrossM} m across, ${upM} m up`).toBe(false);
+    return now;
+  };
+
+  it('are placed when he comes within messages.readDistanceM of the solid that shuts it, before that solid where he looks as he comes, and not when the table steps into the state before it', () => {
     const way = shutWay(new Walk().world) as { from: string; wants: string[] };
     expect(way.wants.sort()).toEqual(items.map((i) => i.thing).sort());
-    const [first, second] = items;
-
-    // Nothing taken: both left behind, each line at reading distance toward its thing, one over the other, still in the world.
     const none = dock(new Walk()).to(way.from);
-    expect(shown(none).map((m) => m.id).sort()).toEqual([...items.map((i) => `${i.thing}.leftBehind`), ...items.map((i) => `${i.thing}.take`)].sort());
+    const numbers = none.world.table.numbers;
+    const solid = curtainOf(none);
+    expect(solid).not.toBeNull();
+    expect(solids).toContain(solid);
+
+    // The table is in the state before the shut way while he still stands far from it: no line of it shows.
+    expect(none.table.at).toBe(way.from);
+    expect(off(none)).toBeGreaterThan(numbers.readDistanceM);
+    expect(shutLines(none)).toEqual([]);
+
+    // He walks on: the lines show at the first tick that has his eyes within reading distance of the solid.
+    let before = Infinity;
+    toCurtain(none, (w) => { if (shutLines(w).length > 0) return true; before = off(w); return false; });
+    expect(before).toBeGreaterThan(numbers.readDistanceM);
+    expect(off(none)).toBeLessThanOrEqual(numbers.readDistanceM);
+    expect(off(none)).toBeGreaterThan(0);
+    expect(none.table.at).toBe(way.from);
+    expect(shutLines(none).map((m) => m.id).sort()).toEqual(items.map((i) => `${i.thing}.leftBehind`).sort());
+
+    const eyes = none.state.walker.head.p;
+    const near = nearestOn(solid, eyes);
+    const letterM = letterHeightOf(none.world);
     const lines = items.map((i) => message(none, `${i.thing}.leftBehind`));
     for (const [i, item] of items.entries()) {
       expect(lines[i].text).toBe(item.leftBehind);
       expect(lines[i].floats).toBe('shut way');
+      // Before the solid: on his way to its nearest point, at reading distance or a letter's height before its face, whichever is nearer.
+      const at = lines[i].at as Vec3;
+      const far = Math.hypot(at[0] - eyes[0], at[2] - eyes[2]);
+      expect(far).toBeCloseTo(Math.min(numbers.readDistanceM, near.awayM - letterM), 9);
+      expect(Math.hypot(near.p[0] - at[0], near.p[1] - at[2])).toBeCloseTo(near.awayM - far, 9);
+      expect(nearestOn(solid, at).awayM).toBeGreaterThan(0);
+      clearOfSolids(none, lines[i]);
     }
-    const numbers = none.world.table.numbers;
-    const flat = (m: Message, thing: string): number => {
-      const to = foundPose(none.world, toolOf(none, thing)).p;
-      const at = m.at as Vec3;
-      return apart([at[0], 0, at[2]], [to[0], 0, to[2]]);
-    };
-    for (const [i, item] of items.entries()) {
-      // Toward its thing: nearer to it than the eyes are, by the reading distance.
-      const eyes = none.state.walker.head.p;
-      const to = foundPose(none.world, toolOf(none, item.thing)).p;
-      expect(Math.hypot(to[0] - eyes[0], to[2] - eyes[2]) - flat(lines[i], item.thing)).toBeCloseTo(numbers.readDistanceM, 6);
-    }
-    const gap = letterHeightOf(none.world) + buildOf(none.world).wordsLineGapM;
-    expect(Math.abs((lines[1].at as Vec3)[1] - (lines[0].at as Vec3)[1])).toBeCloseTo(gap, 9);
+    // One over the other with a line's step between, the lower one at the height of his eyes.
+    const step = letterM + buildOf(none.world).wordsLineGapM;
+    expect(Math.min(...lines.map((m) => (m.at as Vec3)[1]))).toBeCloseTo(eyes[1], 9);
+    expect(Math.abs((lines[1].at as Vec3)[1] - (lines[0].at as Vec3)[1])).toBeCloseTo(step, 9);
+    const pair = apartInView(none, lines[0], lines[1]);
+    expect(pair.acrossM).toBeLessThan(pair.sideBySideM);
+
+    // Still in the world: they stay where they were placed while he stands, and as he steps back out of reading distance.
     const were = lines.map((m) => m.at);
     none.wait(3);
     expect(items.map((i) => message(none, `${i.thing}.leftBehind`).at)).toEqual(were);
+    none.walkTo(route[0], (w) => off(w) > numbers.readDistanceM * 2);
+    expect(off(none)).toBeGreaterThan(numbers.readDistanceM);
+    expect(none.table.at).toBe(way.from);
+    expect(items.map((i) => message(none, `${i.thing}.leftBehind`).at)).toEqual(were);
 
-    // One taken and let down on the way, the other never taken.
+    // The table's state is the walk's: once it leaves the state before the shut way the lines go.
+    dock(none);
+    expect(none.table.at).not.toBe(way.from);
+    expect(shutLines(none)).toEqual([]);
+  });
+
+  it('name each thing the walker lacks: left behind for one never taken, the dropped words at once for one let go, none for one out of reach or with the walker', () => {
+    const way = shutWay(new Walk().world) as { from: string; wants: string[] };
+    const [first, second] = items;
+
+    // One taken and let down at the dock, the other never taken: nothing until he is at the solid, then both at once.
     const one = letDown(dock(new Walk()), 'main', first.thing).to(way.from);
-    expect(one.state.tick).toBeLessThan(ticksUntil(one.world, numbers.dropSeconds));
-    expect(message(one, `${first.thing}.dropped.shutWay`).showing).toBe(true);
-    expect(message(one, `${first.thing}.dropped.shutWay`).text).toBe(first.dropped);
+    const numbers = one.world.table.numbers;
+    expect(shutLines(one)).toEqual([]);
+    toCurtain(one, within);
+    one.tick();
+    const said = message(one, `${first.thing}.dropped.shutWay`);
+    expect(said.showing).toBe(true);
+    expect(said.text).toBe(first.dropped);
     expect(message(one, `${first.thing}.leftBehind`).showing).toBe(false);
     expect(message(one, `${second.thing}.leftBehind`).showing).toBe(true);
     expect(message(one, `${second.thing}.dropped.shutWay`).showing).toBe(false);
+    // The dropped words: at reading distance from where he stood as they showed, in the direction of the thing.
+    const lies = (one.hands.things[first.thing].pose as Pose).p;
+    const at = said.at as Vec3;
+    const eyes = one.state.walker.head.p;
+    const toThing = Math.hypot(lies[0] - eyes[0], lies[2] - eyes[2]);
+    expect(toThing - Math.hypot(lies[0] - at[0], lies[2] - at[2])).toBeGreaterThan(numbers.readDistanceM * 0.9);
+    expect(toThing - Math.hypot(lies[0] - at[0], lies[2] - at[2])).toBeLessThanOrEqual(numbers.readDistanceM + 1e-9);
+    clearOfSolids(one, said);
+    clearOfSolids(one, message(one, `${second.thing}.leftBehind`));
 
     // One out of reach: it has no words; it comes back by itself.
     const lost = letFall(dock(new Walk()), 'main', first.thing).to(way.from);
     expect(lost.table.tools[first.thing]).toBe('lost');
     expect(shown(lost).filter((m) => m.thing === first.thing)).toEqual([]);
+    toCurtain(lost, (w) => within(w) || lost.table.tools[first.thing] !== 'lost');
+    lost.tick();
+    expect(shown(lost).filter((m) => m.thing === first.thing)).toEqual([]);
+    toCurtain(lost, within);
+    lost.tick();
+    expect(shown(lost).filter((m) => m.thing === first.thing)).toEqual([]);
+    expect(shutLines(lost).map((m) => m.id)).toEqual([`${second.thing}.leftBehind`]);
 
     // Both with the walker: no words at all.
     const both = dock(new Walk());
     items.forEach((item, i) => grip(both, HAND_NAMES[i], item.thing));
     both.to(way.from);
+    toCurtain(both, within);
+    both.tick();
+    expect(within(both)).toBe(true);
     expect(shown(both)).toEqual([]);
+  });
+
+  it('stand one over the other with a line\'s step between in every pair: dropped with left behind, dropped with dropped, and clear of every solid', () => {
+    const way = shutWay(new Walk().world) as { from: string; wants: string[] };
+    const [first, second] = items;
+    /** A point of the floor's air before the solid, a part of its width off its middle, where a hand lets a thing go. */
+    const beforeSolid = (w: Walk, share: number): Vec3 => {
+      const s = curtainOf(w);
+      const feet = w.state.walker.feet;
+      const mid = nearestOn(s, [s.centre[0], 0, feet[2]]);
+      const out = (feet[2] - mid.p[1]) / 2;
+      return [s.centre[0] + ((s.size as number[])[0] * share) / 2, feet[1] + buildOf(w.world).reachM * 2, mid.p[1] + out];
+    };
+
+    // Dropped with left behind: he carries the first to the solid, where the line of the second already stands, and lets it down before the solid.
+    const one = dock(new Walk());
+    grip(one, 'main', first.thing);
+    one.to(way.from);
+    toCurtain(one, within);
+    one.tick();
+    expect(shutLines(one).map((m) => m.id)).toEqual([`${second.thing}.leftBehind`]);
+    const stood = message(one, `${second.thing}.leftBehind`).at;
+    one.tick({ main: { at: beforeSolid(one, 0) } }).tick({ main: { closed: false } }).wait(2);
+    // At once: long before its words above it are due.
+    expect(message(one, `${first.thing}.dropped`).showing).toBe(false);
+    expect(one.table.tools[first.thing]).toBe('down');
+    expect(shutLines(one).map((m) => m.id).sort()).toEqual([`${first.thing}.dropped.shutWay`, `${second.thing}.leftBehind`].sort());
+    expect(message(one, `${second.thing}.leftBehind`).at).toEqual(stood);
+    const mixed = apartInView(one, message(one, `${first.thing}.dropped.shutWay`), message(one, `${second.thing}.leftBehind`));
+    expect(mixed.acrossM, 'the two lines stand in one view, one over the other').toBeLessThan(mixed.sideBySideM);
+    for (const m of shutLines(one)) clearOfSolids(one, m);
+
+    // Dropped with dropped: he carries both to the solid and lets both down before it.
+    const two = dock(new Walk());
+    items.forEach((item, i) => grip(two, HAND_NAMES[i], item.thing));
+    two.to(way.from);
+    toCurtain(two, within);
+    two.tick();
+    expect(shutLines(two)).toEqual([]);
+    two.tick({ [HAND_NAMES[0]]: { at: beforeSolid(two, 0.2) }, [HAND_NAMES[1]]: { at: beforeSolid(two, -0.2) } }).tick({ [HAND_NAMES[0]]: { closed: false }, [HAND_NAMES[1]]: { closed: false } }).wait(2);
+    for (const item of items) expect(two.table.tools[item.thing]).toBe('down');
+    expect(shutLines(two).map((m) => m.id).sort()).toEqual(items.map((i) => `${i.thing}.dropped.shutWay`).sort());
+    const dropped = apartInView(two, message(two, `${first.thing}.dropped.shutWay`), message(two, `${second.thing}.dropped.shutWay`));
+    expect(dropped.acrossM, 'the two lines stand in one view, one over the other').toBeLessThan(dropped.sideBySideM);
+    for (const m of shutLines(two)) clearOfSolids(two, m);
   });
 });
