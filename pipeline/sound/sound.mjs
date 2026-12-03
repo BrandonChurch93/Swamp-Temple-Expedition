@@ -66,13 +66,18 @@ function privatePushed(config) {
   return { ok: false, why: 'the private sound repo holds commits that are not pushed' };
 }
 
-// Commits as the build's own commits are made: the author and the last line of the newest commit.
-function commitAs(cwd, message) {
-  const name = git(rootPath(), ['log', '-1', '--format=%an']).out;
-  const mail = git(rootPath(), ['log', '-1', '--format=%ae']).out;
-  const trailer = git(rootPath(), ['log', '-1', '--format=%B']).out.split('\n').filter((l) => l.startsWith('Co-authored-by:')).pop();
-  if (!trailer) return { ok: false, err: 'the newest commit carries no Co-authored-by line to copy' };
-  return git(cwd, ['-c', `user.name=${name}`, '-c', `user.email=${mail}`, 'commit', '-m', `${message}\n\n${trailer}`]);
+// Commits as the build's own commits are made: the author and the Co-authored-by line of the
+// newest commit on the build's own branch (repo.branch) that carries one.
+function commitAs(cwd, message, config) {
+  const ref = `origin/${config.repo.branch}`;
+  const log = git(rootPath(), ['log', '-30', '--format=%H%x00%an%x00%ae%x00%B%x01', ref]);
+  if (!log.ok) return { ok: false, err: `the commits of ${ref} cannot be read` };
+  for (const entry of log.out.split('\x01')) {
+    const [, name, mail, body] = entry.trim().split('\x00');
+    const trailer = String(body || '').split('\n').filter((l) => l.startsWith('Co-authored-by:')).pop();
+    if (name && mail && trailer) return git(cwd, ['-c', `user.name=${name}`, '-c', `user.email=${mail}`, 'commit', '-m', `${message}\n\n${trailer}`]);
+  }
+  return { ok: false, err: `no commit of ${ref} carries a Co-authored-by line to copy` };
 }
 
 function livePorts(config) {
@@ -104,7 +109,7 @@ function livePorts(config) {
       const what = file ? `kept ${call.take}` : `a call for ${call.take} that kept no file`;
       if (file) {
         git(privateDir, ['add', '-A']);
-        const c = commitAs(privateDir, `Sound: ${call.take} as bought`);
+        const c = commitAs(privateDir, `Sound: ${call.take} as bought`, config);
         if (!c.ok) return { ok: false, why: `the commit in the private sound repo failed: ${c.err.split('\n').pop()}` };
         git(privateDir, ['fetch', 'origin']);
         const m = git(privateDir, ['merge', '--no-edit', '@{u}']);
@@ -119,7 +124,7 @@ function livePorts(config) {
       if (staged.some((f) => !allowed.has(f))) return { ok: false, why: `files are staged that are no part of this cue: ${staged.filter((f) => !allowed.has(f)).join(', ')}` };
       console.log(`staged for this cue: ${staged.join(', ') || 'nothing'}`);
       if (staged.length) {
-        const c = commitAs(rootPath(), `Sound: the ledger row and the record of ${what}`);
+        const c = commitAs(rootPath(), `Sound: the ledger row and the record of ${what}`, config);
         if (!c.ok) return { ok: false, why: `the commit in this repo failed: ${c.err.split('\n').pop()}` };
       }
       const p = git(rootPath(), ['push', 'origin', `HEAD:refs/heads/${branch}`]);
@@ -234,6 +239,16 @@ async function main() {
       process.exitCode = 2;
       return undefined;
     }
+    // Before any paid call the planned credits of every row must equal the list's own totals (kit/12-SOUND.md, 5).
+    if (!listTotals(cues).equal) {
+      console.log('\ncalls that went out: 0; kept: 0');
+      console.log('STOPPED: the rows of the sound list do not add up to its own totals: no paid call is made');
+      process.exitCode = 2;
+      return undefined;
+    }
+    // A dry run comes before every kind of call: it is printed and kept as text before anything is bought.
+    printDryRun(kind, config, cues, prompts);
+    console.log(`\nBUYING "${kind}" now, one call after another, by the one rule for every paid call.`);
     const calls = callsOf(kind, config, cues, prompts);
     const ports = livePorts(config);
     const res = await buy({ calls, config, cues, ports, row: 1 });
