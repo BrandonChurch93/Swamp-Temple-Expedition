@@ -27,7 +27,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: stills of four more set-back places go to Brandon, drawn fresh on `main`.
 - Open step: owed by the build: the stone's place for Phase 3's clip (addendum 008, rule 15).
 - Open step: the quality team (three helpers, late; Decisions): the lead opens each look they push and sends it.
-- Open step: rulings owed: the boardwalk's rows as `built` on its switch (whole readings first); the far trunks; the page copy's name; a resting hand before the lantern's words; two views' states; the alligator's side at the look's tick.
+- Open step: rulings owed: the boardwalk's rows as `built` on its switch (whole readings first); the far trunks; the page copy's name; the slow mover's lane in the log run; the near water seen steeply.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
 
@@ -571,7 +571,7 @@ Every agent goes here when it starts (AGENTS.md, Working rules). Each works on a
 
 | Agent | Started | Limit | Branch | Work | State |
 | --- | --- | --- | --- | --- | --- |
-| `engine_builder` | Dec 2, 2026, 6:08 PM MT | 1:35 PM MT, Dec 3 | `agent/core` | A session's passes with the look in the page's test; a resting hand's keys | waits for two rulings; `1e4d6a2` in batch 12; `6b703b8` (green) for batch 13 |
+| `engine_builder` | Dec 2, 2026, 6:08 PM MT | 1:35 PM MT, Dec 3 | `agent/core` | The judged views' one tick with the alligator where `LOOK` has it; the hands' red | working; `1e4d6a2` in batch 12; `6b703b8` (green) for batch 13 |
 | `walk_builder` | Dec 2, 2026, 9:07 PM MT | 1:35 PM MT, Dec 3 | `agent/walk` | The escape's water held under his eyes; the wading speed by the water's depth | working; `7c6e518` (green in the newest three) for batch 13 |
 | `tools_builder` | Dec 2, 2026, 6:08 PM MT | 1:35 PM MT, Dec 3 | `agent/tools` | The rough cut's smaller copy for the page; Phase 3's gate checks; judged views drawn one by one | working; merged at `8be5931`; `6672622` (green) for batch 13 |
 | `sound_builder` | Dec 2, 2026, 11:54 PM MT | none | `agent/sound` | The one buyer of sound; merged at `f4e0fc4` | stopped; waits for the brief on Review stop 2 |
@@ -580,7 +580,7 @@ Every agent goes here when it starts (AGENTS.md, Working rules). Each works on a
 | `hands_builder` | Dec 3, 2026, 2:35 AM MT | 1:35 PM MT | `agent/hands`; bake `agent/hands-bake` | Both hands, the machete and the lantern by Blender script; the words clear of solids | working; `1d0d034` in batch 12; its two reds there mended first |
 | `creatures_builder` | Dec 3, 2026, 2:35 AM MT | 1:35 PM MT | `agent/creatures` | The alligator's hand-in with the generated hide; then legs, plates, trunk, eye, folds; then the spider | working; the hand-in green on core `791d59a`; next on batch 12 with it |
 | `perform_builder` | Dec 3, 2026, 3:45 AM MT | 1:35 PM MT | `agent/perform` | The dressed alligator's skin against the walker in the take's report, with creatures | working; `4ce11a9` (green in the newest three) for batch 13 |
-| `look_builder` | Dec 3, 2026, 7:46 AM MT | 1:35 PM MT | `agent/look` | Quality team: light, fog, shafts, water, grade and surfaces at `boardwalk.look` beside `LOOK` | working; `3e99f4f` (green) for batch 13; `b7f3e93` (lichen in blotches, calmer ripples) under test |
+| `look_builder` | Dec 3, 2026, 7:46 AM MT | 1:35 PM MT | `agent/look` | Quality team: light, fog, shafts, water, grade and surfaces at `boardwalk.look` beside `LOOK` | working; `b7f3e93` (green: lichen in blotches, calmer ripples) for batch 13 |
 | `hero_builder` | Dec 3, 2026, 8:18 AM MT | 1:35 PM MT | `agent/hero` | Quality team: one causeway head with its roots by Blender script from `T-G` | working; v25 `b1e1c25` in batch 12; v42 `54f69f6` (green) for batch 13; v45 bakes |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts that import `bpy`; never merged into `main` (addendum 004, rule 13), read from the branch.
@@ -1050,6 +1050,9 @@ none
 - Dec 3, 2026, 12:22 PM MT: the manager's commit `cd53b5d` is on `main` (its notes under `planning/`, no kit file). `tools_builder` found two reds of the hands' tests on batch 12's head; `hands_builder` mends them first.
 - Dec 3, 2026, 12:22 PM MT: green by their builders' runs (STATED): the engine's `6b703b8`, the head's v42 `54f69f6`, and together walk's `7c6e518`, far's `956ce41`, perform's `4ce11a9`: batch 13's heads. Far's `3ea0792` and the look's `b7f3e93` run their four.
 - Dec 3, 2026, 12:22 PM MT: the status of this turn follows this commit, with fifteen files (Latest pictures). The manager's mail goes in the next turn, after batch 12's job has ended.
+- Dec 3, 2026, 12:27 PM MT: ruled for engine and hands: a desktop's resting hand stays 0.15 m down, 0.45 m out; no resting hand lies in his sight to a message's words when he looks at them.
+- Dec 3, 2026, 12:27 PM MT: ruled for the engine: both judged views of the boardwalk take the one tick at which the alligator lies at the right of the deck's end, as `LOOK` has it, found by code.
+- Dec 3, 2026, 12:27 PM MT: ruled for `perform_builder`: seeds other than the config's are not held. Green by its builder's run (STATED): the look's `b7f3e93`, batch 13's look head. The status of this turn follows this commit.
 
 ## From planning (Dec 1, 2026)
 
