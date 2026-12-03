@@ -11,7 +11,7 @@ import { floorAt, makeState, makeWorld, slotOf, stepState, stillInputs } from '.
 import { actsFrom } from '../../walk/step.ts';
 import { allActs } from '../../walk/table.ts';
 import type { ActRow } from '../../walk/types.ts';
-import { carriedOf, takesOf, type GoneSlot } from './takes.ts';
+import { carriedOf, heldOf, takesOf, type GoneSlot } from './takes.ts';
 import { idleSystem } from '../../walk/testworld.ts';
 import { actsOn, areaOf, groundOf, joinsOf, partRows, poseOf, routeAreas, shapeOf, slotAt, statesOf, thingsOf, walkShape, wayOf, wayTo, type FarArea, type Mechanism, type OwnPart, type Reach } from './blockout.ts';
 
@@ -191,8 +191,12 @@ export function takeFaults(sources: WalkSources, world: World, unit: string, mec
   let most = 0;
   for (const state of own.concat(atTheEnd)) {
     const way = wayTo(world.table, seed, state.id);
-    const gone = takes.concat(carried).filter((t) => way.some((r) => r.area === areaOf(sources, unit).id && actsOn(r, t.verb, t.thing))).flatMap((t) => t.parts.map((p) => p.part));
-    most = Math.max(most, gone.length);
+    const cut = takes.concat(carried).filter((t) => way.some((r) => r.area === areaOf(sources, unit).id && actsOn(r, t.verb, t.thing))).flatMap((t) => t.parts.map((p) => p.part));
+    most = Math.max(most, cut.length);
+    // What is cut into and held in the way (takes.ts, `heldOf`) stands until the table has stood where the fight is over.
+    const held = heldOf(sources, world.table, unit);
+    const over = held.until.includes(state.id) || way.some((r) => held.until.includes(r.from));
+    const gone = cut.filter((id) => over || !held.parts.includes(id));
     const slot = slotAt(mech, world, seed, state.id);
     const list = drawAt(slot);
     const hands = carried.flatMap((t) => t.parts.map((p) => p.part));
