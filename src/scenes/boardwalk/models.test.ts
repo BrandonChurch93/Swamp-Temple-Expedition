@@ -354,6 +354,49 @@ describe('the built models of the boardwalk', () => {
     expect(seen).toBeGreaterThan(0);
   });
 
+  it('lays the masks of the look on the top of the deck: moss in patches on a part of the boards and never evenly, wet over most of them', () => {
+    // What look_builder reads from COLOR_0 (its mail of Dec 3, 2026, 3:10 PM MT): red is moss, over MOSSY on about a third of
+    // the top and never even; green is wet, MOSSY to 1 over most of the top. The shares are that mail's, kept here as the test's own bounds.
+    const MOSSY = 0.6; const share = [0.15, 0.5];
+    const decks = area.solids.filter((solid) => solid.kind === 'platform');
+    expect(decks.length).toBeGreaterThan(0);
+    for (const solid of decks) {
+      const thing = things.filter((t) => t.part === `${UNIT}.${slug(solid.name)}`)[0];
+      const glb = readGlb(resolve(ROOT, thing.file));
+      const top = solid.centre[1] + solid.size[1] / 2;
+      let all = 0; let mossy = 0; let bare = 0; let wet = 0;
+      for (const mesh of glb.json.meshes) for (const prim of mesh.primitives) {
+        const at = (key: string): { p0: number; stride: number; kind: number } => {
+          const acc = glb.json.accessors[prim.attributes[key]]; const view = glb.json.bufferViews[acc.bufferView];
+          return { p0: (view.byteOffset ?? 0) + (acc.byteOffset ?? 0), stride: view.byteStride ?? 0, kind: acc.componentType };
+        };
+        const pos = at('POSITION'); const col = at('COLOR_0');
+        const point = (i: number): number[] => [0, 4, 8].map((o) => glb.bin.readFloatLE(pos.p0 + i * (pos.stride || 12) + o));
+        const colour = (i: number): number[] => [0, 1].map((c) => (col.kind === 5126 ? glb.bin.readFloatLE(col.p0 + i * (col.stride || 16) + c * 4)
+          : col.kind === 5123 ? glb.bin.readUInt16LE(col.p0 + i * (col.stride || 8) + c * 2) / 65535 : glb.bin.readUInt8(col.p0 + i * (col.stride || 4) + c) / 255));
+        const ia = glb.json.accessors[prim.indices as number]; const iv = glb.json.bufferViews[ia.bufferView]; const i0 = (iv.byteOffset ?? 0) + (ia.byteOffset ?? 0);
+        const index = (i: number): number => (ia.componentType === 5125 ? glb.bin.readUInt32LE(i0 + i * 4) : glb.bin.readUInt16LE(i0 + i * 2));
+        for (let f = 0; f < ia.count; f += 3) {
+          const ids = [index(f), index(f + 1), index(f + 2)]; const [a, b, c] = ids.map(point);
+          const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]]; const v = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
+          const n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]]; const twice = Math.hypot(...n);
+          // The faces that look up, at the height of the layout's deck top: the top of the boards, not their sides, ends or the beams under them.
+          if (twice < 1e-12 || n[1] / twice < 0.8 || Math.abs((a[1] + b[1] + c[1]) / 3 - top) > 0.03) continue;
+          const colours = ids.map(colour); const red = (colours[0][0] + colours[1][0] + colours[2][0]) / 3; const green = (colours[0][1] + colours[1][1] + colours[2][1]) / 3;
+          all += twice; wet += twice * green;
+          if (red > MOSSY) mossy += twice;
+          if (red < MOSSY / 2) bare += twice;
+        }
+      }
+      // The boards' tops cover most of the layout's deck.
+      expect(all / 2, thing.file).toBeGreaterThan(0.5 * solid.size[0] * solid.size[2]);
+      expect(mossy / all, `${thing.file}: share of the top that is mossy`).toBeGreaterThan(share[0]);
+      expect(mossy / all, `${thing.file}: share of the top that is mossy`).toBeLessThan(share[1]);
+      expect(bare / all, `${thing.file}: share of the top that is bare of moss`).toBeGreaterThan(share[0]);
+      expect(wet / all, `${thing.file}: wet, the mean over the top`).toBeGreaterThan(MOSSY);
+    }
+  });
+
   it('stands each model where world/layout.json has its thing', () => {
     const built = area.solids.filter((solid) => things.some((thing) => thing.part === `${UNIT}.${slug(solid.name)}`));
     expect(built.length).toBeGreaterThanOrEqual(area.solids.filter((solid) => solid.kind !== 'water').length);
