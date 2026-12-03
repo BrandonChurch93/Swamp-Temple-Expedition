@@ -8,12 +8,21 @@
 // the camera and the point, and right of the deck. There is a row of ticks at which that holds for every dry
 // point from both cameras, with the animal afloat; then it slides under. The check is shown failing on two broken
 // copies: an animal that slides under as it passes, and a deck so wide that it hides the water.
+//
+// The tick of the stills (the lead's ruling of Dec 3, 2026, 3:06 PM MT, on kit/07-QUALITY-BAR.md, Judged views:
+// "The tick lies within the walker's 8 s stop at the broken end" and "the builder picks the tick, through both
+// cameras, at which most of it shows from the camera of `LOOK`"): the tick the views name lies in that row of
+// ticks and in the walker's stop at the point the preset puts him on, and of those ticks it is the one at which
+// the largest share of the skin's points shows from the camera of the look's own picture. The stop is the
+// layout's: the `stop_s` of the path point of the preset's row (walk_builder's word of Dec 3, 2026, 3:09 PM MT).
+// It is shown failing on three broken copies of the views' tick: one before the row, one past the stop, and one
+// in both at which less of the animal shows.
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import type { Vec3, World, WorldState } from '../../src/walk/contract.ts';
 import type { LayoutSolid } from '../../src/walk/sources.ts';
-import { makeState, makeWorld, slotOf, stepState, stillInputs } from '../../src/walk/state.ts';
+import { makeState, makeWorld, setBackPresets, slotOf, stepState, stillInputs } from '../../src/walk/state.ts';
 import { add, cross, dot, sub, turned, unit } from '../../src/creatures/math.ts';
 import { systems } from '../../src/creatures/systems.ts';
 import { modelFile } from '../../src/creatures/alligator/draw.ts';
@@ -26,7 +35,7 @@ import { ROOT, sources } from './hall.ts';
 /** A camera of world/layout.json: where it stands, what it looks at, how high it sees in degrees, and the size of its picture. */
 interface Camera { picture: string; p: number[]; look_at: number[]; vfov_deg: number; picture_size: number[] }
 /** What this test reads of an area of the layout beside its solids: its cameras and the height of its water. */
-interface SeenArea { id: string; cameras?: Camera[]; water_level_y: number; solids: LayoutSolid[]; path: { p: number[] }[] }
+interface SeenArea { id: string; unit?: string; cameras?: Camera[]; water_level_y: number; solids: LayoutSolid[]; path: { p: number[]; stop_s?: number }[] }
 /** What this test reads of a view of the config: its camera in words, and the state its still is drawn in. */
 interface View { camera?: string; state?: { preset: string; tick: number } }
 interface Key { file: string; now?: string }
@@ -93,9 +102,12 @@ function inFrame(camera: Camera, p: Vec3): boolean {
 /** What one tick shows: how deep the animal lies, how many points of its skin lie over the water, and of those how many show from each camera and how many of them right of the deck. */
 interface Shown { tick: number; deepM: number; dry: number; seen: number[]; right: number[] }
 
+/** What the play gives: a row for each tick, the judged views with their keys and ticks, the walker's stop after the preset in ticks, and which of the views is the look's own. */
+interface Judged { rows: Shown[]; views: string[]; keys: string[]; ticks: number[]; hz: number; rightOfX: number; stop: { first: number; last: number }; look: number; wholeAt: (tick: number) => number[] }
+
 /** The stills' world, played from the preset with no inputs until the animal has slid under: what each tick shows from the cameras of the judged views of the pass's area. */
-function judged(from: Sources): { rows: Shown[]; views: string[]; keys: string[]; ticks: number[]; hz: number; rightOfX: number; wholeAt: (tick: number) => number[] } {
-  const config = from.config as unknown as { seed: number; clock: { tickHz: number }; views: Record<string, View>; keys: Record<string, Key> };
+function judged(from: Sources): Judged {
+  const config = from.config as unknown as { seed: number; clock: { tickHz: number }; look: { target: string }; views: Record<string, View>; keys: Record<string, Key> };
   const world: World = makeWorld(from, systems);
   const n = alligatorNumbers(world);
   const area = areasOf(from).find((a) => a.id === n.beats.pass.area)!;
@@ -121,6 +133,10 @@ function judged(from: Sources): { rows: Shown[]; views: string[]; keys: string[]
   const showsFrom = (camera: Camera, p: Vec3): boolean => inFrame(camera, p) && !hides.some((s) => between(s, camera.p as Vec3, p));
   const preset = views[0].state.preset;
   const first = makeState(world, config.seed, preset);
+  // The walker's stop at the point the preset puts him on: the layout's own seconds at that path point, from the preset's first tick.
+  const back = setBackPresets(world).find((x) => x.name === preset)!.row;
+  const stopS = areasOf(from).find((a) => a.unit === back.pointUnit)!.path.find((at) => at.p.every((v, i) => v === back.point[i]))!.stop_s ?? 0;
+  const stop = { first: 0, last: Math.round(stopS * config.clock.tickHz) - 1 };
   const states: WorldState[] = [];
   const rows: Shown[] = [];
   let state = first;
@@ -141,15 +157,49 @@ function judged(from: Sources): { rows: Shown[]; views: string[]; keys: string[]
     const points = pointsAt(states[tick - 1]);
     return views.map((v) => points.filter((p) => showsFrom(v.camera, p)).length / points.length);
   };
-  return { rows, views: views.map((v) => v.id), keys: views.map((v) => v.key), ticks: views.map((v) => v.state.tick), hz: config.clock.tickHz, rightOfX, wholeAt };
+  return { rows, views: views.map((v) => v.id), keys: views.map((v) => v.key), ticks: views.map((v) => v.state.tick), hz: config.clock.tickHz, rightOfX, stop, look: views.findIndex((v) => v.key === config.look.target), wholeAt };
 }
 
 /** The ticks at which every dry point of the animal afloat shows from every camera, right of the deck. */
 const clear = (rows: Shown[]): Shown[] => rows.filter((r) => r.dry > 0 && r.deepM === 0 && r.seen.every((s) => s === r.dry) && r.right.every((s) => s === r.dry));
 
+/** What is wrong with a tick as the tick of the stills: outside the clear row, outside the walker's stop, or not the one of both at which most of the skin shows from the look's camera. */
+function tickFaults(run: Judged, tick: number): string[] {
+  const both = clear(run.rows).filter((r) => r.tick >= run.stop.first && r.tick <= run.stop.last);
+  const out: string[] = [];
+  if (!clear(run.rows).some((r) => r.tick === tick)) out.push('not in the row');
+  if (tick < run.stop.first || tick > run.stop.last) out.push('not in the stop');
+  if (out.length > 0) return out;
+  const share = run.wholeAt(tick)[run.look];
+  if (both.some((r) => r.tick !== tick && run.wholeAt(r.tick)[run.look] >= share)) out.push('not the most');
+  return out;
+}
+
+let played: Judged | undefined;
+const play = (): Judged => (played ??= judged(sources));
+
 describe('the alligator at the judged tick of the broken end', () => {
+  it('is judged at the tick of the row and of the walker\'s stop at which most of its skin shows from the camera of the look', () => {
+    const run = play();
+    const row = clear(run.rows);
+    const both = row.filter((r) => r.tick >= run.stop.first && r.tick <= run.stop.last);
+    // The stop is a stop, the look's own view is one of the two, and the row and the stop share ticks.
+    expect(run.stop.last).toBeGreaterThan(run.stop.first);
+    expect(run.look).toBeGreaterThanOrEqual(0);
+    expect(both.length).toBeGreaterThan(1);
+    const tick = run.ticks[0];
+    expect(tickFaults(run, tick)).toEqual([]);
+    const shares = run.wholeAt(tick);
+    console.log(`alligator, judged tick: ${tick} (${(tick / run.hz).toFixed(3)} s after the preset); the row is ticks ${row[0].tick} to ${row.at(-1)!.tick}, the walker's stop ticks ${run.stop.first} to ${run.stop.last}, both ticks ${both[0].tick} to ${both.at(-1)!.tick}; of the skin's points ${run.keys.map((key, i) => `${shares[i].toFixed(5)} show from ${key}`).join(' and ')}.`);
+    // Broken: a tick before the row, a tick of the row past the stop, and a tick of both at which less shows.
+    expect(tickFaults(run, row[0].tick - 1)).toContain('not in the row');
+    expect(row.at(-1)!.tick).toBeGreaterThan(run.stop.last);
+    expect(tickFaults(run, run.stop.last + 1)).toEqual(['not in the stop']);
+    expect(tickFaults(run, both.find((r) => r.tick !== tick)!.tick)).toEqual(['not the most']);
+  }, PLAY_MS);
+
   it('lies afloat right of the deck, its eye bumps, nostrils and scute tips in the frame and in view from both cameras, before it slides under', () => {
-    const run = judged(sources);
+    const run = play();
     // Two judged views stand in the area of the pass, one on each camera of the layout there, and their stills are of one state.
     expect(run.views.length).toBe(2);
     expect(new Set(run.keys).size).toBe(2);
@@ -169,7 +219,7 @@ describe('the alligator at the judged tick of the broken end', () => {
     const whole = run.wholeAt(row.at(-1)!.tick);
     // More of the whole body lies in view of each camera at the end of the row than at its start: the tail comes out from behind the deck.
     run.wholeAt(row[0].tick).forEach((share, i) => expect(whole[i]).toBeGreaterThan(share));
-    console.log(`alligator, judged: dry points ${row[0].dry}; all of them show right of the deck (x over ${run.rightOfX}) from the cameras of ${run.keys.join(' and ')} (views ${run.views.join(', ')}) from tick ${row[0].tick} (${(row[0].tick / run.hz).toFixed(2)} s) to tick ${row.at(-1)!.tick} (${(row.at(-1)!.tick / run.hz).toFixed(2)} s) after the preset; of the whole skin ${whole.map((s) => (100 * s).toFixed(1)).join(' and ')} percent show at the last of them; the views' own tick is ${run.ticks[0]}, in the row: ${row.some((r) => r.tick === run.ticks[0])}.`);
+    console.log(`alligator, judged: dry points ${row[0].dry}; all of them show right of the deck (x over ${run.rightOfX}) from the cameras of ${run.keys.join(' and ')} (views ${run.views.join(', ')}) from tick ${row[0].tick} (${(row[0].tick / run.hz).toFixed(2)} s) to tick ${row.at(-1)!.tick} (${(row.at(-1)!.tick / run.hz).toFixed(2)} s) after the preset; of the whole skin ${whole.map((s) => (100 * s).toFixed(1)).join(' and ')} percent show at the last of them.`);
 
     // Broken: an animal that slides under as it passes the broken end. Nothing of it lies dry right of the deck at any tick.
     const under = structuredClone(sources);
