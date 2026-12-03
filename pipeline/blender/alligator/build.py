@@ -109,7 +109,8 @@ def half_width(s):
 SKIN_TALL = TALL * (1 - B['scuteRoom01'])
 def top_share(s):
     """The top edge as a share of the highest: the sheet's as far as the tail, then the builder's own fall to the tip."""
-    if s <= TAIL_FROM: return sampled(SHEET['top01'], s)
+    # taller01: the builder's own share on the sheet's top edge (the head on the sheet is turned toward the eye and stands deeper than its measured edge).
+    if s <= TAIL_FROM: return sampled(SHEET['top01'], s) * (eased(B['taller01'], s) if 'taller01' in B else 1.0)
     k = clamp((s - TAIL_FROM) / (1 - TAIL_FROM)) ** B['tailEase']
     return lerp(sampled(SHEET['top01'], TAIL_FROM), B['tailTipTop01'], k)
 
