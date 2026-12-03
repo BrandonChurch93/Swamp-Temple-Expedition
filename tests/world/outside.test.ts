@@ -245,3 +245,16 @@ describe('the sun\'s light as the fog gives it back', () => {
     expect(source.match(/fu\.uSunColor\.value\.copy\(vec\(fogSunLight\(s, look\.fog\), on\(sun\)\)\);/g)).toHaveLength(1);
   });
 });
+
+describe('what the fog\'s pass reads of the frame', () => {
+  it('is the picture and its depth through the two uniforms tColor and tDepth and nothing else: the drawer hands a line of words to the same pass by those names (src/core/look-hook.ts)', () => {
+    const frag = fogFrag(look.fog.marchSteps);
+    const samplers = [...frag.matchAll(/uniform\s+(?:highp\s+)?sampler\w+\s+(\w+);/g)].map((m) => m[1]).sort();
+    expect(samplers).toEqual(['tColor', 'tDepth', 'tNoise', 'tShadow']);
+    // Each is read at the pixel itself, so a pass cut to a rectangle of the picture reads what a whole pass reads there.
+    expect(frag).toMatch(/texelFetch\(tColor, px, 0\)/);
+    expect(frag).toMatch(/texelFetch\(tDepth, px, 0\)/);
+    expect(frag.match(/\btColor\b/g)).toHaveLength(2);
+    expect(frag.match(/\btDepth\b/g)).toHaveLength(2);
+  });
+});
