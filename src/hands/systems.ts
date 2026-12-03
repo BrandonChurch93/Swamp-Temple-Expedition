@@ -7,21 +7,21 @@
 import type { Moving, System, TickContext, Vec3, World } from '../walk/contract.ts';
 import { floorAt } from '../walk/state.ts';
 import { yawOf } from '../walk/geometry.ts';
-import { allActs } from '../walk/table.ts';
+import { actsFrom } from '../walk/step.ts';
 import type { ToolRow } from '../walk/types.ts';
 import { HANDS, HAND_NAMES, buildOf, type HandName } from './numbers.ts';
 import { apart, gapToThing, lyingPose } from './places.ts';
 import { lanternShape, swingShape } from './shapes.ts';
 import { handsHolding, settle, type HandsSlot } from './slot.ts';
 
-/** The act of the table that takes a thing for the first time. */
-function takeOf(world: World, id: string): { verb: string; thing?: string } | null {
-  const row = allActs(world.table).find((a) => a.gives === id && a.by === 'walker');
+/** The act of the table that takes a thing from the state the walker is in; null where that state has no taking of it, and then the hands report none. */
+function takeOf(world: World, id: string, at: string): { verb: string; thing?: string } | null {
+  const row = actsFrom(world.table, at).find((a) => a.gives === id && a.by === 'walker');
   return row ? { verb: row.verb, ...(row.thing === undefined ? {} : { thing: row.thing }) } : null;
 }
 
 /** A closing hand takes the nearest thing within reach that the table lets it have. Returns the slot with the thing in the hand, or the slot as it was. */
-function close(slot: HandsSlot, hand: HandName, tick: TickContext): HandsSlot {
+function close(slot: HandsSlot, hand: HandName, tick: TickContext, asked: Set<string>): HandsSlot {
   const { world } = tick;
   const n = buildOf(world);
   const table = tick.table();
@@ -40,8 +40,11 @@ function close(slot: HandsSlot, hand: HandName, tick: TickContext): HandsSlot {
   near.sort((a, b) => a.gap - b.gap);
   for (const { tool } of near) {
     const place = table.tools[tool.id];
-    const input = place === 'found' ? takeOf(world, tool.id) : { verb: place === 'rides' ? 'hold' : 'pick up', thing: tool.id };
-    if (!input || !tick.act(input, { p: at }).ok) continue;
+    const input = place === 'found' ? takeOf(world, tool.id, table.at) : { verb: place === 'rides' ? 'hold' : 'pick up', thing: tool.id };
+    // An act is reported once: where both hands close on one thing in the same tick, the second asks nothing again.
+    if (!input || asked.has(tool.id)) continue;
+    asked.add(tool.id);
+    if (!tick.act(input, { p: at }).ok) continue;
     const hands = { ...slot.hands };
     for (const h of tool.hands > 1 ? HAND_NAMES : [hand]) hands[h] = { ...hands[h], holds: tool.id };
     return { ...slot, hands, things: { ...slot.things, [tool.id]: { ...slot.things[tool.id], place: 'hand', loose: false, lastHand: hand } } };
@@ -80,12 +83,13 @@ const hands: System<HandsSlot> = {
     tick.act({ verb: 'wait', seconds: tick.world.tickSeconds });
     // What the table did since the tick before (a scene's act on a thing, a thing that came back) comes first.
     let slot = settle(tick.world, before, tick.walker, tick.table(), false);
+    const asked = new Set<string>();
     for (const hand of HAND_NAMES) {
       const held = slot.hands[hand].holds;
       if (tick.gripped[hand]) {
         // A hand that closes on what it already holds has gripped it: from now it lets go as any hand does.
         if (held !== null) slot = { ...slot, things: { ...slot.things, [held]: { ...slot.things[held], loose: false } } };
-        else slot = close(slot, hand, tick);
+        else slot = close(slot, hand, tick, asked);
       }
       if (tick.letGo[hand] && held !== null && !slot.things[held].loose) slot = open(slot, hand, tick);
     }
