@@ -235,7 +235,14 @@ export function reportFaults<S>(sources: WalkSources, sys: System<S>, unit: stri
     const found = actsFrom(w.table, at.id).map((r) => r.gives);
     const tools = (place: (tool: string) => string) => Object.fromEntries(Object.keys(base.walker.table.tools).map((t) => [t, found.includes(t) ? 'found' : place(t)]));
     const placed = { ...base, walker: { ...base.walker, rig: { ...base.walker.rig, p: [...stand] }, feet: [...stand], table: { ...base.walker.table, at: at.id, tools: tools(() => 'rides') } } } as WorldState;
-    const rested = stepState(w, placed, stillInputs(w)).state;
+    // He rests standing. Where the state does not hold him so and he stands in water, it is a state under the water
+    // (the walk tells it by his eyes against the surface): he rests with his eyes halfway down the water at his feet.
+    let rest = stillInputs(w);
+    let rested = stepState(w, placed, rest).state;
+    if (rested.walker.table.at !== at.id && rested.walker.depthM > 0) {
+      rest = { ...rest, head: { ...rest.head, p: [rest.head.p[0], rested.walker.depthM / 2, rest.head.p[2]] } };
+      rested = stepState(w, placed, rest).state;
+    }
     if (rested.walker.table.at !== at.id) { faults.push(`${at.id}: the walker at rest left the state for ${rested.walker.table.at}`); continue; }
     const thingActs = (state: WorldState, inputs: TickInputs, ticks: number): string[] => {
       const acts: string[] = [];
@@ -260,7 +267,7 @@ export function reportFaults<S>(sources: WalkSources, sys: System<S>, unit: stri
         if (reach) faults.push(`${at.id}: a reach shape stands for "${row.verb} ${row.thing}", which is another folder's to report`);
         const named = area.solids.filter((s) => s.size !== undefined && row.thing!.toLowerCase().split(/[^a-z0-9]+/).every((word) => s.name.toLowerCase().split(/[^a-z0-9]+/).includes(word)));
         for (const solid of named) for (const hand of hands) {
-          const inputs = withHandAt(stillInputs(w), rested.walker.rig, hand, solid.centre);
+          const inputs = withHandAt(rest, rested.walker.rig, hand, solid.centre);
           const acts = thingActs(inHand, { ...inputs, grip: { ...inputs.grip, [hand]: true } }, 3);
           if (acts.length > 0) faults.push(`${at.id}: "${row.verb} ${row.thing}" is another folder's, and ${unit} reported ${acts.join(', ')}`);
         }
@@ -269,7 +276,7 @@ export function reportFaults<S>(sources: WalkSources, sys: System<S>, unit: stri
       if (!reach) { faults.push(`${at.id}: no reach shape stands for "${row.verb} ${row.thing}"`); continue; }
       const configHand = tool === undefined ? undefined : sources.config.hands.items[tool]?.hand;
       const hand = hands.find((h) => h === configHand) ?? hands[0];
-      const inputs = withHandAt(stillInputs(w), rested.walker.rig, hand, reach.shape.centre);
+      const inputs = withHandAt(rest, rested.walker.rig, hand, reach.shape.centre);
       const acts = thingActs(inHand, reach.by === 'grip' ? { ...inputs, grip: { ...inputs.grip, [hand]: true } } : inputs, 4);
       if (acts.length !== 1 || acts[0] !== row.id) faults.push(`${at.id}: "${row.verb} ${row.thing}" was to be reported once, and the table heard [${acts.join(', ')}]`);
       else heard += 1;

@@ -96,6 +96,14 @@ export interface ActRow {
    * the act off from where the walker's feet are (contract.ts, WalkerPart.stoodAt).
    */
   step?: 'back';
+  /**
+   * The act is told by the walker's head against the water he stands in, between two states of one water
+   * (kit/02-SUBJECT.md, Ring heads and the far door: "one is found by putting the head under the water").
+   * His feet stand where both states are, so the place cannot tell the act; his eyes do. under: they are
+   * below the surface of the water at his feet. up: they are at that surface or above it, or he stands in no
+   * water. The walk sets the act off from the walker's head and the waters of the world, standing and rising.
+   */
+  head?: 'under' | 'up';
   /** The way forward of messages.wayForward. */
   wayForward?: boolean;
   /** The cues of the sound list that this act sets off, by their ids there. */

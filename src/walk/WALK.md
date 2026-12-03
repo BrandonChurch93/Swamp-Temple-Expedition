@@ -383,11 +383,11 @@ States:
 What the walker does to move on:
 
 - In `flooded.foot`:
-  - `duck` (`flooded.foot:duck`): leads to `flooded.under`. Cues: F15 "Head goes under" and F18 "Bubbles".
+  - `duck` (`flooded.foot:duck`): leads to `flooded.under`. It is told by the walker's head, not by a place: he stands where both states are, and the walk sets it off when the walker's eyes are below the surface of the water at his feet. Cues: F15 "Head goes under" and F18 "Bubbles".
 - In `flooded.under`:
-  - `rise` (`flooded.under:rise`): leads to `flooded.foot`. Cue: F16 "Head comes up".
+  - `rise` (`flooded.under:rise`): leads to `flooded.foot`. It is told by the walker's head, not by a place: he stands where both states are, and the walk sets it off when the walker's eyes are at the surface of the water at his feet or above it, or when he stands in no water. Cue: F16 "Head comes up".
 - In `flooded.under1`:
-  - `rise` (`flooded.under1:rise`): leads to `flooded.catch1`. Cue: F16 "Head comes up".
+  - `rise` (`flooded.under1:rise`): leads to `flooded.catch1`. It is told by the walker's head, not by a place: he stands where both states are, and the walk sets it off when the walker's eyes are at the surface of the water at his feet or above it, or when he stands in no water. Cue: F16 "Head comes up".
 - In `flooded.under`:
   - `pull ring 1` (`flooded.under:pull:ring 1`): leads to `flooded.under1`. It is in its turn. Cues: M13 "Ring grabbed", M18 "Ring pulled under water" and M15 "Ring let go".
 - In `flooded.foot`:

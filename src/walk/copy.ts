@@ -80,6 +80,7 @@ function actLine(r: ActRow, table: WalkTable): string {
   if (parts.length) line += ` It asks for ${parts.join('; ')}.`;
   if (r.line) line += ` It is the passing of the line through a set-back point, across the way, going ${r.line === 'out' ? 'out' : 'back'}: the walk sets it off from where the walker's feet are.`;
   if (r.step) line += ` It is a step of the feet, not a place: the two states are one place, and the walk sets it off when the walker's feet have gone the ground of one step (walk.stepLengthM) ${r.step}, from where they stood as the table came to ${code(r.from)} or from the farthest forward they have stood there since.`;
+  if (r.head) line += ` It is told by the walker's head, not by a place: he stands where both states are, and the walk sets it off when the walker's eyes are ${r.head === 'under' ? 'below the surface of the water at his feet' : 'at the surface of the water at his feet or above it, or when he stands in no water'}.`;
   if (given) line += ` It puts the ${given.id} in the hand${given.hands > 1 ? 's' : ''}.`;
   if (r.uses) line += ` The ${r.uses} stays there and is not carried on.`;
   if (r.hits) line += ` It is a hit on the ${r.hits}; at the last hit it leads to ${code(r.toWhenDown ?? r.to)}.`;
