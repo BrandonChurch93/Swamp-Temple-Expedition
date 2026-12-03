@@ -135,6 +135,34 @@ describe('the plan of the preview of the blockout walk', () => {
     expect(plan.frames).toBe(areas.length * count);
     expect(plan.seconds).toBe(areas.length * settings.secondsPerArea);
   });
+  it('ends the last part where the take ends: shorter and named like any shorter part, nothing padded, no frame past the take', () => {
+    const ticks = (frame) => frame * settings.ticksPerFrame;
+    const three = areas.slice(0, 3);
+    const entries3 = three.map((a, i) => ({ unit: a.unit, tick: ticks(i * count) }));
+    const last = three[2].unit;
+    // The take ends one frame short of the last part's seconds: the part ends there and is named, with no next area.
+    const takeFrames = 3 * count - 1;
+    const plan = blockoutPlan({ settings, areas: three, entries: entries3, takeFrames, whole: true });
+    expect(plan.runs.map((r) => r.count)).toEqual([count, count, count - 1]);
+    expect(plan.short).toEqual([{ unit: last, next: null, takeEnds: true, frames: count - 1, seconds: (count - 1) / settings.fps, askedSeconds: count / settings.fps }]);
+    expect(plan.frames).toBe(takeFrames);
+    const lastRun = plan.runs.at(-1);
+    expect(lastRun.from + lastRun.count).toBe(takeFrames);
+    expect(plan.shared).toEqual([]);
+    // One frame of the take left for the last part: one frame, a run still.
+    const one = blockoutPlan({ settings, areas: three, entries: entries3, takeFrames: 2 * count + 1 });
+    expect(one.runs.at(-1)).toMatchObject({ unit: last, from: 2 * count, count: 1 });
+    expect(one.short).toEqual([{ unit: last, next: null, takeEnds: true, frames: 1, seconds: 1 / settings.fps, askedSeconds: count / settings.fps }]);
+    // A take that is long enough: the seconds asked, and nothing named.
+    const long = blockoutPlan({ settings, areas: three, entries: entries3, takeFrames: 3 * count });
+    expect(long.runs.map((r) => r.count)).toEqual([count, count, count]);
+    expect(long.short).toEqual([]);
+    // An area the walker is said to enter at or past the take's end is a fault of the file: no part of no frame is made up for it.
+    expect(() => blockoutPlan({ settings, areas: three, entries: entries3, takeFrames: 2 * count })).toThrow(new RegExp(`enters ${last} at tick ${ticks(2 * count)}, frame ${2 * count}; the take holds ${2 * count} frames`));
+    // The plan that is not the last part's: a part between two areas still ends at the next one, named with it.
+    const near = blockoutPlan({ settings, areas: three, entries: entries3.map((e, i) => (i === 2 ? { ...e, tick: ticks(2 * count - 1) } : e)), takeFrames });
+    expect(near.short.map((s) => [s.unit, s.next, s.takeEnds ?? false])).toEqual([[three[1].unit, last, false]]);
+  });
   it('without a walk lays the runs one after another from frame 0 and says it is a stand-in', () => {
     const plan = blockoutPlan({ settings, areas });
     expect(plan.standIn).toBe(true);
