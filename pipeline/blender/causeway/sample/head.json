@@ -469,57 +469,85 @@
    "v": [
     [
      52,
-     50,
-     0.078,
-     0.045,
-     0.1
-    ],
-    [
-     22,
-     -46,
-     0.058,
-     0.03,
-     0.12
-    ],
-    [
-     -6,
-     72,
-     0.045,
-     0.024,
-     0.15
-    ],
-    [
-     -40,
-     -66,
-     0.05,
-     0.026,
-     0.15
-    ],
-    [
-     -95,
-     -118,
-     0.045,
-     0.024,
-     0.15
-    ],
-    [
-     118,
-     128,
+     56,
      0.06,
-     0.032,
+     0.036,
      0.12
     ],
     [
-     178,
-     160,
-     0.055,
+     60,
+     38,
+     0.05,
+     0.03,
+     0.16
+    ],
+    [
+     42,
+     66,
+     0.042,
+     0.026,
+     0.18
+    ],
+    [
+     12,
+     -24,
+     0.05,
      0.028,
+     0.14
+    ],
+    [
+     -22,
+     -44,
+     0.036,
+     0.02,
+     0.2
+    ],
+    [
+     -48,
+     -30,
+     0.03,
+     0.018,
+     0.22
+    ],
+    [
+     -72,
+     -84,
+     0.05,
+     0.03,
      0.15
     ],
     [
-     -150,
-     -170,
-     0.048,
+     -112,
+     -128,
+     0.045,
+     0.026,
+     0.18
+    ],
+    [
+     92,
+     104,
+     0.04,
+     0.024,
+     0.18
+    ],
+    [
+     124,
+     132,
+     0.055,
+     0.032,
+     0.14
+    ],
+    [
+     176,
+     158,
+     0.05,
+     0.028,
+     0.16
+    ],
+    [
+     -152,
+     -168,
+     0.045,
      0.026,
      0.2
     ]
@@ -539,11 +567,11 @@
    "note": "Starting number."
   },
   "rootSitOut": {
-   "v": 0.4,
+   "v": 0.5,
    "note": "Starting number. How far out of the skin a root's middle sits, as a part of its radius."
   },
   "rootLump": {
-   "v": 0.14,
+   "v": 0.2,
    "note": "Starting number. How much a root's thickness swells and thins along it, as a part of its radius (eased along the root)."
   },
   "rootEndZ": {
@@ -912,7 +940,7 @@
    "note": "Starting number. Where the knot stands behind the block's axis."
   },
   "rootMaxM": {
-   "v": 8.0,
+   "v": 9.0,
    "note": "Starting number. The longest a root may run, in metres."
   },
   "rootCrownFlat": {
@@ -935,7 +963,7 @@
   },
   "rootSway": {
    "v": [
-    9,
+    14,
     1.3,
     0.04
    ],
@@ -1036,13 +1064,13 @@
   },
   "rootForks": {
    "v": [
-    3,
-    0.18,
+    2,
+    0.15,
     0.7,
-    0.58,
-    16,
+    0.55,
+    18,
     52,
-    0.008,
+    0.012,
     1
    ],
    "note": "Starting number. How the roots fork: the most forks of one root, between which shares of the way down the head, the child's share of the thickness, how far it parts round the head in degrees (least, most), the thinnest root in metres, and how deep forks of forks go."
@@ -1077,16 +1105,17 @@
   },
   "rootFoot": {
    "v": [
-    0.34,
+    0.3,
     0.6,
-    32
+    30,
+    0.35
    ],
-   "note": "Starting number. The roots' feet on the plinth: how far a root runs out over it in metres, its end's share of the thickness, and how far it swings aside in degrees."
+   "note": "Starting number. The feet of the roots: how far a root runs on over the platform in metres before it goes into it, the share of the thickness its end has, how far it swings aside at the foot in degrees, and how likely it forks on the plinth."
   },
   "rootFlare": {
    "v": [
-    0.22,
-    0.55
+    0.2,
+    0.22
    ],
    "note": "Starting number. Toward the foot a root swells: under this share of the head's height, and by this share of its thickness at the foot."
   },
@@ -1100,10 +1129,133 @@
   },
   "rootFlat": {
    "v": [
-    0.66,
-    1.22
+    0.8,
+    1.15
    ],
-   "note": "Starting number. Where a root lies on the stone it is flattened: its share of the thickness away from the stone, and along it."
+   "note": "Starting number. A root is flattened on what it lies on: its share of the thickness away from it, and along it."
+  },
+  "rootLayVoxelM": {
+   "v": 0.016,
+   "note": "Starting number. The cell of the grid the roots are laid on (the stone, the trunk, the plinth and the platform as one ground), in metres."
+  },
+  "rootGridPadM": {
+   "v": 0.1,
+   "note": "Starting number. Air kept round the roots in their grids, in metres."
+  },
+  "rootRunOutM": {
+   "v": 0.32,
+   "note": "Starting number. How far past the plinth a root may run on over the platform, in metres (the manager ruled on Dec 3 that the roots may pass the layout box of the head so long as the path of the walker stays clear; the test beside the code of the scene checks the path)."
+  },
+  "rootReachInM": {
+   "v": 0.08,
+   "note": "Starting number. How far inside the edge of the platform the roots stay, in metres."
+  },
+  "rootFarM": {
+   "v": 0.3,
+   "note": "Starting number. Beyond this distance from the skin of the stone the ground field of the roots is not followed, in metres."
+  },
+  "plinthEdgeRoundM": {
+   "v": 0.03,
+   "note": "Starting number. The worn edge of the plinth as the roots meet it, in metres (the plinth itself is the stand-in of the build)."
+  },
+  "trunk": {
+   "v": [
+    0.3,
+    0.23,
+    0.12,
+    1.0,
+    0.08
+   ],
+   "note": "Starting number, STATED from the sheet (a trunk about a third of the width of the head sits on the crown and rises out of the sheet): its radius at the crown, its radius at its top, how deep it sits in the crown, how high it stands over it, and its lean at the top, in metres. How high the true tree stands is UNKNOWN: the sheet does not show it; here it ends broken."
+  },
+  "trunkFlare": {
+   "v": [
+    0.1,
+    0.3
+   ],
+   "note": "Starting number. The trunk is wider where it meets the crown: by how much, and over what height that dies away, in metres."
+  },
+  "trunkFlutes": {
+   "v": [
+    7,
+    0.05,
+    0.4
+   ],
+   "note": "Starting number. The flutes of the trunk: a count round it, their depth as a share of the radius, their twist in turns a metre."
+  },
+  "trunkBreak": {
+   "v": [
+    0.12,
+    0.12,
+    0.03
+   ],
+   "note": "Starting number. The broken top of the trunk: how far the break slants over the radius, how tall its splinters, how wide one fibre, in metres."
+  },
+  "trunkJoinM": {
+   "v": 0.1,
+   "note": "Starting number. How softly the trunk joins the crown in the ground the roots are laid on, in metres."
+  },
+  "trunkFuseM": {
+   "v": 0.05,
+   "note": "Starting number. How softly the roots fuse with the trunk, in metres."
+  },
+  "rootFuseM": {
+   "v": 0.012,
+   "note": "Starting number. How softly two roots fuse where they meet, in metres."
+  },
+  "rootVoxelM": {
+   "v": 0.012,
+   "note": "Starting number. The cell of the field of the wood for a working look, in metres."
+  },
+  "rootVoxelFineM": {
+   "v": 0.008,
+   "note": "Starting number. The cell of the field of the wood for the kept model, in metres."
+  },
+  "rootTriangles": {
+   "v": 80000,
+   "note": "Starting number. A count: triangles of the kept mesh of the trunk and the roots."
+  },
+  "rootDive": {
+   "v": [
+    5,
+    2.2
+   ],
+   "note": "Starting number. The end of a root goes into the ground: over how many steps, and how deep in radii. No root ends in the air."
+  },
+  "rootStartUp": {
+   "v": [
+    0.3,
+    0.75
+   ],
+   "note": "Starting number. Where on the trunk a root begins: between these two shares of the height of the trunk."
+  },
+  "rootFlatFrom": {
+   "v": 0.5,
+   "note": "Starting number. From this up part of the normal of the ground a root begins to head outward instead of down (fully at rootCrownFlat)."
+  },
+  "rootGroundTaperM": {
+   "v": 1.6,
+   "note": "Starting number. Over this length on the plinth and the platform a root thins to the share its end has, in metres."
+  },
+  "lookStandInGrey": {
+   "v": 0.35,
+   "note": "Starting number. The grey of the stand-ins of plinth and platform in a working look."
+  },
+  "lookPlatformThickM": {
+   "v": 0.3,
+   "note": "Starting number. How thick the stand-in of the platform is drawn in a working look, in metres."
+  },
+  "lookShowBelowM": {
+   "v": 0.25,
+   "note": "Starting number. How far below the plinth a working look with the roots reaches, in metres."
+  },
+  "lookShowAboveM": {
+   "v": 0.45,
+   "note": "Starting number. How far over the crown a working look with the roots reaches, in metres."
+  },
+  "rootGroundWander": {
+   "v": 2.2,
+   "note": "Starting number. On the plinth and the platform a root wanders this many times more than on the head."
   }
  },
  "sheet": {
