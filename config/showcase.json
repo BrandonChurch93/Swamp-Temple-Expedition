@@ -670,7 +670,22 @@
       "keys": [
         "S06"
       ],
-      "pending": []
+      "pending": [],
+      "build": {
+        "note": "The readings the six far scenes share (src/scenes/logrun/blockout.ts, takes.ts, checks.ts and walk.test.ts, read by the folders of logrun, roots, flooded, sideroom, heart and escape). Each is the build's own reading and no number of the kit or of world/layout.json, made a key by the lead's ruling 4 of Dec 3, 2026, 9:00 AM MT; each stands until a picture or the manager says otherwise.",
+        "reachMarginBodyWidths": 0.5,
+        "reachMarginBodyWidthsNote": "How far beyond the shape of a thing a hand or a tool still reaches it, where a far scene judges a reach by its own shapes (a rope, a ring, a thing to take), in widths of the walker's body (walk.bodyWidthM): half a width, 0.2 m. No unit: a count of body widths. The build's own reading, made a key by the lead's ruling 4 of Dec 3, 2026, 9:00 AM MT; it stands until a picture or the manager says otherwise.",
+        "joinStepBodyWidths": 0.25,
+        "joinStepBodyWidthsNote": "Where world/layout.json lists no floor under a unit's way inside the unit's own box, the blockout lays a slab that joins the floors on both sides. This is the step at which the way is sampled for such a gap, and by which the slab reaches past each end of it, in widths of the walker's body (walk.bodyWidthM): a quarter of a width, 0.1 m. No unit: a count of body widths. The build's own reading, made a key by the lead's ruling 4 of Dec 3, 2026, 9:00 AM MT; it stands until a picture or the manager says otherwise.",
+        "joinWidthBodyWidths": 2,
+        "joinWidthBodyWidthsNote": "The width of such a slab where the unit's area in world/layout.json gives no door with a width (where it gives one, the slab is as wide as the narrowest door), in widths of the walker's body (walk.bodyWidthM): two widths, 0.8 m. No unit: a count of body widths. The build's own reading, made a key by the lead's ruling 4 of Dec 3, 2026, 9:00 AM MT; it stands until a picture or the manager says otherwise.",
+        "armStepLengths": 1,
+        "armStepLengthsNote": "How long an arm is for the walker of the far half's own walk (src/scenes/logrun/walk.test.ts), from the shoulder to the hand, in lengths of a step (walk.stepLengthM): one step, 0.7 m. A hand asked further from the shoulder is a fault of that walk. Read by that test alone; no drawn thing and no system reads it. No unit: a count of step lengths. The build's own reading, made a key by the lead's ruling 4 of Dec 3, 2026, 9:00 AM MT; it stands until a picture or the manager says otherwise.",
+        "restEyesDepthShare": 0.5,
+        "restEyesDepthShareNote": "Where a state of the table is one under the water, the check that stands the walker at rest in every state (src/scenes/logrun/checks.ts) rests him with his eyes this share of the way down the water at his feet: half the depth. Read by the checks alone. No unit: a share from 0 to 1. The build's own reading, made a key by the lead's ruling 4 of Dec 3, 2026, 9:00 AM MT; it stands until a picture or the manager says otherwise.",
+        "fallenLogReading": "A rule and no number, read by no code: the log that falls when a rope is cut is the log whose own rope the blade reached (src/scenes/logrun/system.ts); no other log falls with it. The build's own reading, made a key by the lead's ruling 4 of Dec 3, 2026, 9:00 AM MT; it stands until a picture or the manager says otherwise.",
+        "cuttableStopsBodyReading": "A rule and no number, read by no code: a thing the table has cut (the root curtains, the thin roots, the webs, the roots about the idol) stops the walker's body until the act that cuts it, and is gone for the body from that act on (src/scenes/logrun/takes.ts). `cut roots` in the hall of roots takes both thick curtains at once because the table has it as one act (roots.curtains:cut:roots; stated by the builder of the walk, Dec 3, 2026, 9:05 AM MT). The build's own reading, made a key by the lead's ruling 4 of Dec 3, 2026, 9:00 AM MT; it stands until a picture or the manager says otherwise."
+      }
     },
     "roots": {
       "name": "The hall of roots",
@@ -720,7 +735,12 @@
         "S12b",
         "T-D"
       ],
-      "pending": []
+      "pending": [],
+      "build": {
+        "note": "The heart's own readings (src/scenes/heart/). Each is the build's own reading and no number of the kit or of world/layout.json, made a key by the lead's ruling 4 of Dec 3, 2026, 9:00 AM MT; each stands until a picture or the manager says otherwise.",
+        "altarPlaceFromShare": 0.5,
+        "altarPlaceFromShareNote": "The heart has two places for the states of the table a going leads into: the last is at the altar. This is where the two are split, as a share of the way from the last point but one of the area's path in world/layout.json to its last point: half way. From there on the walker is at the altar for the table; before it he is in the room. No unit: a share from 0 to 1. The build's own reading, made a key by the lead's ruling 4 of Dec 3, 2026, 9:00 AM MT; it stands until a picture or the manager says otherwise."
+      }
     },
     "escape": {
       "name": "The escape",
@@ -737,7 +757,11 @@
         "boatSpeedMps": 1.3,
         "boatSpeedMpsNote": "The speed at which the wave carries the flat boat off along its line of world/layout.json, in metres a second, from the tick the walker boards it. The kit and the layout give the line and no speed; this is the walking speed of the config, so that the line of 34.8 m takes about 27 s. The build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/escape/ (Dec 3, 2026).",
         "blockFallSeconds": 1.2,
-        "blockFallSecondsNote": "The seconds the falling blocks of the hall of roots take for the whole of the travel world/layout.json gives them (6.5 m down), from the tick the walker comes into the hall on the way out. The kit and the layout give the travel and no time; a free fall over that drop takes about 1.15 s. The build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/escape/ (Dec 3, 2026)."
+        "blockFallSecondsNote": "The seconds the falling blocks of the hall of roots take for the whole of the travel world/layout.json gives them (6.5 m down), from the tick the walker comes into the hall on the way out. The kit and the layout give the travel and no time; a free fall over that drop takes about 1.15 s. The build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/escape/ (Dec 3, 2026).",
+    "sheetClimbMps": 0.4,
+    "sheetClimbMpsNote": "The mean speed, in metres a second, at which the one sheet of the escape's water climbs to the floor of a room the walker himself comes into, where it stood below that floor (the hall of roots: from about y -0.76 to y 0, in about 2 s); the climb is eased, slow at both ends, so its fastest tick is 1.5 times this, and the sheet never moves at once (src/scenes/escape/system.ts, comeInto). The room's rise is then set so that a walker who stands still from his coming in is caught at about twice the room's time, the climb included (kit/02-SUBJECT.md, How danger works). The kit and the layout give no such speed. The build's starting number (addendum 005, rule 23), named by the lead's ruling of Dec 3, 2026, 11:18 AM MT (about 0.4 m/s, eased), set by the builder of src/scenes/escape/.",
+        "lateStateReading": "A rule and no number, read by no code: a world made at a later state of the escape (a preset, a set-back) has every thing of an earlier act done whole: the blocks of the hall fallen, the wave at the furthest share of its stretch (1) from the boarding on (src/scenes/escape/system.ts); the flooded room's far door wholly down likewise (src/scenes/flooded/system.ts). The build's own reading, made a key by the lead's ruling 4 of Dec 3, 2026, 9:00 AM MT; it stands until a picture or the manager says otherwise.",
+        "waveFrontReading": "A rule and no number, read by no code: between its release and the boarding the wave's front goes by the walker's share of the stretch of the way out from where he came out of the temple to the point he boards from, by where he is and by no clock, and never runs back; its size and height are the solid's own in world/layout.json (src/scenes/escape/system.ts, waveFront). The build's own reading, made a key by the lead's ruling 4 of Dec 3, 2026, 9:00 AM MT; it stands until a picture or the manager says otherwise."
       }
     },
     "alligator": {
@@ -1298,6 +1322,8 @@
       "escapeWaterStandingNote": "In each room of the escape the water reaches a standing walker's eyes after this many times the time the room takes at the layout's speeds (kit/02-SUBJECT.md, How danger works: about twice; a planning number, the builder sets the rise in each room and logs it). No unit: a count of the room's time. The build's starting number, one for every room.",
       "escapeWaterHeldBelowEyesM": 0.25,
       "escapeWaterHeldNote": "While the walker comes nearer the way out, however slowly, the water of his room rises no higher than this far below his eyes, in metres, so that he is never caught while he keeps moving; it rises freely in every tick in which he stops or turns back (kit/02-SUBJECT.md, How danger works: the water gains on a walker who stops or turns back; this is not a race against a clock). The build's starting number: the water at his chin.",
+      "wadeFullDepthM": 0.2,
+      "wadeFullDepthNote": "The depth of water at the walker's feet, in metres, at which his speed is the full wading speed (walk.wadeSpeedMps). At dry feet it is the speed his inputs ask for on dry ground; between dry feet and this depth it changes in a straight line with the depth, the same way coming out, so that water that comes up over a floor does not change his speed in one tick (the lead's ruling of Dec 3, 2026, 10:04 AM MT). A step down a riser as deep as this still takes the whole change at once. The build's starting number, held by the lead (Dec 3, 2026, 10:12 AM MT): the first step under the surface of every flight of world/layout.json stands this deep, so every pool and every room of the escape is waded as before from that step on; only the puddle before the altar, 0.01 m deep, is crossed at nearly the dry speed.",
       "stepRiseM": 0.25,
       "stepRiseNote": "The highest rise or drop the walker takes in one step, in metres. A floor that stands higher above his feet than this stops him like a wall; a floor that lies lower than this below his feet is left only where its owner marks a fall. The build's starting number: the risers of world/layout.json are 0.2 m, and this stands a little over them."
     },

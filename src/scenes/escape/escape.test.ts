@@ -7,18 +7,22 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import type { DrawList } from '../../core/draw.ts';
-import type { Ground, System, TickEvent, TickInputs, World, WorldState } from '../../walk/contract.ts';
+import type { Ground, Shape, System, TickEvent, TickInputs, World, WorldState } from '../../walk/contract.ts';
 import { readWalkSources } from '../../walk/sources-node.ts';
 import { floorAt, makeState, makeWorld, slotOf, stepState, stillInputs } from '../../walk/state.ts';
 import { actsFrom } from '../../walk/step.ts';
-import { topOf } from '../../walk/geometry.ts';
+import { bottomOf, topOf } from '../../walk/geometry.ts';
 import { systems } from '../systems.ts';
-import { areaOf, boundsOf, slotAt, statesOf, walkedInto, type FarArea } from '../logrun/blockout.ts';
+import { areaOf, boundsOf, follow, slotAt, statesOf, walkedInto, type FarArea } from '../logrun/blockout.ts';
 import { drawnFaults, frameFaults, partsFaults, withOneMoved, withoutFloorAt, type Moved } from '../logrun/checks.ts';
 import { drawing, risingOf } from './draw.ts';
 import { sinkingOf, swamp } from './sinking.ts';
-import { alongOf, boarding, boatFloor, boatOf, fallActs, lengthOf, mechanism, pointAlong, reachOf, released, rising, roomAt, roomsOf, system, travelBy, travellers, underWater, UNIT, waterOf, waveFront, wayOut, type EscapeSlot } from './system.ts';
+import { alongOf, boarding, boatFloor, boatOf, comeInto, eased, EASE_PEAK, eyesAhead, fallActs, lengthOf, mechanism, pointAlong, reachOf, released, rising, risesAt, roomAt, roomsOf, system, travelBy, travellers, underWater, UNIT, waterOf, waveFront, wayOut, type EscapeSlot } from './system.ts';
 import { BY_WALKER } from '../logrun/words.ts';
+import { moveToward } from '../../walk/drive.ts';
+import { lowestBetween } from './way.ts';
+import { system as logs, UNIT as LOGRUN } from '../logrun/system.ts';
+import { shutRows } from '../gate/system.ts';
 
 const ROOT = resolve(__dirname, '../../..');
 const sources = readWalkSources(ROOT);
@@ -516,6 +520,434 @@ describe('the water of the rooms', () => {
   it('fails on a broken copy: a water that never rises, and one that is not put back', () => {
     expect(standingFaults({ ...system, step: (slot, tick) => ({ ...system.step(slot, tick), surfaceYM: slot.surfaceYM }) }, rooms.slice(0, 1))).not.toEqual([]);
     expect(standingFaults({ ...system, putBack: (slot) => slot }, rooms.slice(0, 1))).not.toEqual([]);
+  });
+});
+
+describe('the water at the tick the walker himself comes into a room (the lead\'s rulings of Dec 3, 2026, 10:04 and 11:18 AM MT)', () => {
+  const EPS = 1e-9;
+  const climbMps = (sources.config.units as unknown as Record<string, { build: { sheetClimbMps: number } }>)[UNIT].build.sheetClimbMps;
+  const times = sources.config.walk.build.escapeWaterStandingTimes;
+  /** The rows by which a walker himself comes out of one room's states, or out of none, into another room's. */
+  const comings = world.table.areas.flatMap((a) => a.acts).filter((r) => r.by === BY_WALKER && roomAt(world, r.to) >= 0 && roomAt(world, r.to) !== roomAt(world, r.from));
+  /**
+   * What is wrong with the water when a walker who stood in a row's own state comes into its room, the water
+   * having stood at several heights before: the one sheet does not move at the coming, up or down; where it stood
+   * below the lower of the room's floor and the room's own height it is set to climb there, at the mean speed of
+   * the config or a tick's rounding under it, and has no climb otherwise; and its rise from there is set so that
+   * the climb and the rise together take a standing walker the config's times the room's time. With no room
+   * before, it starts at the room's own height or at the floor, whichever is lower.
+   */
+  const comingFaults = (mech: typeof mechanism): string[] => {
+    const faults: string[] = [];
+    for (const row of comings) {
+      const room = rooms[roomAt(world, row.to)];
+      const before = rooms[roomAt(world, row.from)];
+      const start = Math.min(room.floorYM, room.fromYM);
+      const eyes = room.floorYM + sources.config.walk.eyeHeightM;
+      const stoodAt = before ? [before.fromYM, (before.fromYM + room.floorYM) / 2, room.floorYM, (room.floorYM + room.fromYM) / 2, room.fromYM, room.fromYM + sources.config.walk.eyeHeightM] : [undefined];
+      for (const stood of stoodAt) {
+        const slot = stood === undefined ? at(row.from) : { ...at(row.from), surfaceYM: stood };
+        const after = follow(mech, slot, world, row.to);
+        const name = `${row.id}, the water at ${stood ?? 'no height'} before`;
+        if (after.water !== roomAt(world, row.to)) { faults.push(`${name}: the water is not the room's`); continue; }
+        if (stood === undefined) { if (Math.abs(after.surfaceYM - start) > EPS) faults.push(`${name}: it starts at ${after.surfaceYM}, not at ${start}`); }
+        else {
+          if (after.surfaceYM < stood - EPS) faults.push(`${name}: it falls to ${after.surfaceYM}`);
+          if (after.surfaceYM > stood + EPS) faults.push(`${name}: it stands at ${after.surfaceYM} at once`);
+        }
+        const from = stood ?? start;
+        const to = Math.max(from, start);
+        if (to > from + EPS) {
+          const seconds = after.climbTicks / hz;
+          if (!(after.climbTicks > 0) || Math.abs(after.climbFromYM - from) > EPS || Math.abs(after.climbToYM - to) > EPS || after.climbedTicks !== 0) faults.push(`${name}: it does not climb from ${from} to ${to}`);
+          else if ((to - from) / seconds > climbMps + EPS || (to - from) / (seconds - 1 / hz) < climbMps - EPS) faults.push(`${name}: it climbs at ${(to - from) / seconds} m/s, not at ${climbMps}`);
+        } else if (after.climbTicks !== 0 || after.climbedTicks !== 0) faults.push(`${name}: it climbs, and stood at ${from}, not below ${start}`);
+        const whole = after.climbTicks / hz + (after.riseMps > 0 ? (eyes - to) / after.riseMps : Infinity);
+        if (eyes > to + EPS && Math.abs(whole - times * room.seconds) > 1e-6) faults.push(`${name}: a walker who stands is reached after ${whole} s, not after ${times * room.seconds} s`);
+        if (eyes <= to + EPS && after.riseMps !== 0) faults.push(`${name}: it rises, and stands over the eyes of the room's point`);
+      }
+    }
+    return faults;
+  };
+  it('goes on from where it stood, moves at once nowhere, never falls, climbs to the room\'s floor where it stood below it, and rises from there so that a standing walker has twice the room\'s time, the climb included', () => {
+    expect(comings.length).toBe(rooms.length);
+    // Some room's own height lies above the floor of its point: there the sheet would stand at once.
+    expect(rooms.some((room) => room.fromYM > room.floorYM)).toBe(true);
+    for (const room of rooms) expect(room.floorYM, room.id).toBe(room.point[1]);
+    expect(climbMps).toBeGreaterThan(0);
+    expect(comingFaults(mechanism)).toEqual([]);
+    const tick = world.tickSeconds;
+    const room = { fromYM: 1, floorYM: 0, seconds: 10 };
+    expect(comeInto(world, room).surfaceYM).toBe(0);
+    expect(comeInto(world, room).climbTicks).toBe(0);
+    expect(comeInto(world, room, -1)).toMatchObject({ surfaceYM: -1, climbFromYM: -1, climbToYM: 0, climbedTicks: 0, climbTicks: Math.ceil(1 / (climbMps * tick)) });
+    expect(comeInto(world, room, 2)).toMatchObject({ surfaceYM: 2, climbTicks: 0, riseMps: 0 });
+    expect(comeInto(world, { fromYM: -1, floorYM: 0, seconds: 10 }, -2)).toMatchObject({ surfaceYM: -2, climbToYM: -1 });
+    // The ease: from 0 to 1, never back, and no tick faster than its named peak.
+    expect(eased(0)).toBe(0);
+    expect(eased(1)).toBe(1);
+    for (let n = 1; n <= 100; n += 1) { const step = eased(n / 100) - eased((n - 1) / 100); expect(step).toBeGreaterThan(0); expect(step).toBeLessThanOrEqual(EASE_PEAK / 100 + 1e-12); }
+  });
+  it('fails on a broken copy: a water at the floor at once, as it stood before the ruling of 11:18; one at the room\'s own height at once; one that falls; one with no climb, which leaves the room dry; and one that rises at the room\'s rate of a preset', () => {
+    type On = Parameters<typeof mechanism.on>;
+    const broken = (change: (next: EscapeSlot, room: (typeof rooms)[number], slot: EscapeSlot) => EscapeSlot) => ({ ...mechanism, on: (slot: EscapeSlot, row: On[1], w: World) => { const next = mechanism.on(slot, row, w); return next.water >= 0 && next.water !== slot.water ? change(next, rooms[next.water], slot) : next; } });
+    const hall = (fault: string): boolean => comings.some((row) => rooms[roomAt(world, row.to)].fromYM > rooms[roomAt(world, row.to)].floorYM && fault.startsWith(row.id));
+    const atFloor = comingFaults(broken((next, room, slot) => ({ ...next, surfaceYM: Math.max(slot.water < 0 ? -Infinity : slot.surfaceYM, Math.min(room.floorYM, room.fromYM)) })));
+    expect(atFloor.some((fault) => fault.includes('at once') && hall(fault))).toBe(true);
+    const atOnce = comingFaults(broken((next, room) => ({ ...next, surfaceYM: room.fromYM })));
+    expect(atOnce.some((fault) => fault.includes('at once') && hall(fault))).toBe(true);
+    expect(comingFaults(broken((next, room) => ({ ...next, surfaceYM: Math.min(room.floorYM, room.fromYM) }))).some((fault) => fault.includes('it falls'))).toBe(true);
+    expect(comingFaults(broken((next) => ({ ...next, climbTicks: 0 }))).some((fault) => fault.includes('does not climb') && hall(fault))).toBe(true);
+    expect(comingFaults(broken((next) => ({ ...next, climbTicks: next.climbTicks * 2 }))).some((fault) => fault.includes('it climbs at'))).toBe(true);
+    expect(comingFaults(broken((next, room) => ({ ...next, riseMps: room.riseMps }))).some((fault) => fault.includes('a walker who stands is reached after'))).toBe(true);
+  });
+  it('still starts from the room\'s own height, with the room\'s own rise and no climb, where the room is made at once: at a preset and after a set-back (the tests of the standing walker hold the set-back)', () => {
+    for (const room of rooms) for (const state of [room.back, ...room.rising]) {
+      expect(at(state).surfaceYM, state).toBe(room.fromYM);
+      expect(at(state).riseMps, state).toBe(room.riseMps);
+      expect(at(state).climbTicks, state).toBe(0);
+    }
+  });
+});
+
+describe('the water as a walker walks from room to room on the site, and stands still from his coming in', () => {
+  const climbMps = (sources.config.units as unknown as Record<string, { build: { sheetClimbMps: number } }>)[UNIT].build.sheetClimbMps;
+  const times = sources.config.walk.build.escapeWaterStandingTimes;
+  /** The ticks the sheet's climb to a room's floor takes from a height it stood at: none where it stood at the floor or over it. */
+  const climbTicksFrom = (room: (typeof rooms)[number], stoodYM: number): number => Math.max(0, Math.ceil((Math.min(room.floorYM, room.fromYM) - stoodYM) / (climbMps / hz)));
+  /**
+   * A walker who goes the layout's way out from the point of the room before to a room's point and a body's
+   * length on, or who stands still from the tick he comes into the room until he is set back: tick by tick the
+   * state of the table, the water's height, the height of his feet and of his eyes; and the tick he came in at.
+   * Given a share of his speed, he goes on at that share from his coming in to a body's width before the end of
+   * the room's stretch of the way out; `reached` says that he came there.
+   */
+  function goesInto(sys: System<EscapeSlot>, room: (typeof rooms)[number], before: (typeof rooms)[number], stands = false, slowly?: number, by: readonly (readonly number[])[] = []): { at: string[]; surface: number[]; feet: number[]; eyes: number[]; setBacks: string[]; cameIn: number; reached: boolean } {
+    const w = sys === system ? world : makeWorld(sources, systems.map((s) => (s.name === UNIT ? (sys as System) : s)));
+    const still = stillInputs(w);
+    let state = stateAt(before.back, before.point, w);
+    const [from, to] = [alongOf(way, before.point), slowly === undefined ? alongOf(way, room.point) + sources.config.walk.bodyWidthM * 2 : room.endM - sources.config.walk.bodyWidthM];
+    const stops = [...way.filter((p) => alongOf(way, p) > from + 1e-9 && alongOf(way, p) < to - 1e-9), ...by, pointAlong(way, to)];
+    const shown = { at: [state.walker.table.at], surface: [slotOf<EscapeSlot>(state, UNIT).surfaceYM], feet: [state.walker.feet[1]], eyes: [state.walker.head.p[1]], setBacks: [] as string[], cameIn: -1, reached: false };
+    const bound = Math.round(2 * before.seconds * hz) + (slowly === undefined ? 0 : Math.ceil((2 * room.seconds * hz) / slowly));
+    const inRoom = (): boolean => roomAt(world, state.walker.table.at) === rooms.indexOf(room);
+    const step = (move: ReturnType<typeof moveToward>): void => {
+      const stepped = stepState(w, state, { ...still, move });
+      state = stepped.state;
+      shown.setBacks.push(...stepped.events.flatMap((e) => (e.kind === 'setBack' ? [e.id] : [])));
+      shown.at.push(state.walker.table.at);
+      shown.surface.push(slotOf<EscapeSlot>(state, UNIT).surfaceYM);
+      shown.feet.push(state.walker.feet[1]);
+      shown.eyes.push(state.walker.head.p[1]);
+      if (shown.cameIn < 0 && inRoom()) shown.cameIn = shown.at.length - 1;
+    };
+    for (const stop of stops) {
+      for (let n = 0; n < bound && !(stands && shown.cameIn >= 0) && shown.setBacks.length === 0 && Math.hypot(state.walker.feet[0] - stop[0], state.walker.feet[2] - stop[2]) > 1e-6; n += 1) step(moveToward(w, state, still, [stop[0], stop[2]], shown.cameIn >= 0 && slowly !== undefined ? slowly : 1));
+    }
+    const last = stops[stops.length - 1];
+    shown.reached = Math.hypot(state.walker.feet[0] - last[0], state.walker.feet[2] - last[2]) <= 1e-6;
+    if (stands) for (let n = 0; n < 2 * times * room.seconds * hz && shown.setBacks.length === 0; n += 1) step(still.move);
+    // Who walks on stands at the end for as long as the sheet's climb takes, so that the whole of it is shown.
+    else if (shown.cameIn >= 0 && slowly === undefined) for (let n = climbTicksFrom(room, shown.surface[shown.cameIn]) + 1 - (shown.surface.length - 1 - shown.cameIn); n > 0; n -= 1) step(still.move);
+    return shown;
+  }
+  /** The most the sheet may rise in one tick: the fastest tick of its eased climb, which is over every room's rise. */
+  const most = (EASE_PEAK * climbMps) / hz;
+  /**
+   * What is wrong with it: he is set back; he never comes into the room; the water falls; the sheet moves at
+   * once, by more than the fastest tick of its climb; or, where it stood below the room's start, it is not there
+   * when the climb's ticks are over.
+   */
+  function sheetFaults(sys: System<EscapeSlot>): string[] {
+    const faults: string[] = [];
+    for (const [i, room] of rooms.entries()) {
+      if (i === 0) continue;
+      const shown = goesInto(sys, room, rooms[i - 1]);
+      if (shown.setBacks.length > 0) faults.push(`${room.id}: he is set back on the way in`);
+      if (shown.cameIn < 0) { faults.push(`${room.id}: he never comes into the room`); continue; }
+      for (let n = 1; n < shown.surface.length; n += 1) {
+        if (shown.surface[n] < shown.surface[n - 1] - 1e-12) faults.push(`${room.id}, tick ${n}: the water falls from ${shown.surface[n - 1]} to ${shown.surface[n]}`);
+        if (shown.surface[n] > shown.surface[n - 1] + most + 1e-9) faults.push(`${room.id}, tick ${n} (${shown.at[n]}): the sheet moves at once, from ${shown.surface[n - 1].toFixed(3)} to ${shown.surface[n].toFixed(3)}`);
+      }
+      const start = Math.min(room.floorYM, room.fromYM);
+      const stood = shown.surface[shown.cameIn];
+      const after = shown.cameIn + climbTicksFrom(room, stood) + 1;
+      if (stood < start && !(shown.surface[after] >= start - 1e-9)) faults.push(`${room.id}: the sheet stood at ${stood.toFixed(3)} when he came in and is not at ${start} when its climb is over, but at ${shown.surface[after].toFixed(3)}`);
+    }
+    return faults;
+  }
+  /** What is wrong with a walker who stands still from his coming in: he is not set back at about the config's times the room's time, the climb included. */
+  function standsFaults(sys: System<EscapeSlot>, list: readonly (typeof rooms)[number][]): string[] {
+    const faults: string[] = [];
+    for (const room of list) {
+      const shown = goesInto(sys, room, rooms[rooms.indexOf(room) - 1], true);
+      const want = times * room.seconds * hz;
+      if (shown.cameIn < 0) { faults.push(`${room.id}: he never comes into the room`); continue; }
+      const got = shown.at.length - 1 - shown.cameIn;
+      if (shown.setBacks.length === 0) faults.push(`${room.id}: he stands ${got} ticks from his coming in and is not set back`);
+      else if (Math.abs(got - want) > want * ABOUT) faults.push(`${room.id}: he is set back ${got} ticks after his coming in, not at about ${Math.round(want)}`);
+    }
+    return faults;
+  }
+  /** How many times as long as a standing walker has a slow walker takes through a room, at the least: he goes at one over this and the config's times of his speed. */
+  const SLOW_TIMES = 2;
+  const slow = 1 / (SLOW_TIMES * times);
+  /**
+   * What is wrong with a walker who keeps moving toward the way out from his coming in, slowly (kit/02-SUBJECT.md,
+   * How danger works: "a walker who keeps moving toward the way out is not caught, however slowly he goes"): he is
+   * set back; he does not come to the end of the room's stretch; the water comes over his eyes; or he was through
+   * before a walker who stands would have been caught, so that the walk showed nothing.
+   */
+  function slowFaults(sys: System<EscapeSlot>, list: readonly (typeof rooms)[number][]): string[] {
+    const faults: string[] = [];
+    for (const room of list) {
+      const shown = goesInto(sys, room, rooms[rooms.indexOf(room) - 1], false, slow, room === laneRoom ? lane : []);
+      if (shown.cameIn < 0) { faults.push(`${room.id}: he never comes into the room`); continue; }
+      const took = shown.at.length - 1 - shown.cameIn;
+      if (shown.setBacks.length > 0) faults.push(`${room.id}: he is set back ${took} ticks after his coming in, and kept moving`);
+      else if (!shown.reached) faults.push(`${room.id}: he does not come to the end of the room's stretch in ${took} ticks`);
+      else if (took <= times * room.seconds * hz) faults.push(`${room.id}: he is through in ${took} ticks, before a standing walker is caught`);
+      const under = shown.surface.findIndex((y, n) => n >= shown.cameIn && y >= shown.eyes[n]);
+      if (under >= 0) faults.push(`${room.id}, tick ${under}: the water stands at ${shown.surface[under].toFixed(3)}, over his eyes at ${shown.eyes[under].toFixed(3)}`);
+    }
+    return faults;
+  }
+  /** "About" the planning number: within this share of it. */
+  const ABOUT = 0.02;
+  /** The rooms whose floor and own height both lie above the height the room before starts from: the sheet stands below the floor when he comes in, and climbs. */
+  const climbed = rooms.filter((room, i) => i > 0 && Math.min(room.floorYM, room.fromYM) > rooms[i - 1].fromYM);
+  it('moves at once nowhere and never falls, into every room after the first, and is at the room\'s floor when its climb is over', { timeout: 300000 }, () => {
+    expect(rooms.length).toBeGreaterThan(1);
+    expect(climbed.length).toBeGreaterThan(0);
+    expect(sheetFaults(system)).toEqual([]);
+  });
+  it('fails on a broken copy: a water that stands at the room\'s own height at once when he comes in, as the blockout had it; one at the floor at once; and one with no climb', { timeout: 300000 }, () => {
+    type Step = Parameters<typeof system.step>;
+    const atOnce = { ...system, step: (slot: EscapeSlot, tick: Step[1]) => { const next = system.step(slot, tick); return next.water >= 0 && next.water !== slot.water ? { ...next, surfaceYM: rooms[next.water].fromYM } : next; } };
+    expect(sheetFaults(atOnce).some((fault) => fault.includes('at once'))).toBe(true);
+    const atFloor = { ...system, step: (slot: EscapeSlot, tick: Step[1]) => { const next = system.step(slot, tick); return next.water >= 0 && next.water !== slot.water ? { ...next, surfaceYM: Math.max(next.surfaceYM, Math.min(rooms[next.water].floorYM, rooms[next.water].fromYM)) } : next; } };
+    expect(sheetFaults(atFloor).some((fault) => fault.includes('at once'))).toBe(true);
+    const noClimb = { ...system, step: (slot: EscapeSlot, tick: Step[1]) => { const next = system.step(slot, tick); return next.water >= 0 && next.water !== slot.water ? { ...next, climbTicks: 0 } : next; } };
+    expect(sheetFaults(noClimb).some((fault) => fault.includes('when its climb is over'))).toBe(true);
+  });
+  it('sets back a walker who stands still from his coming into a room at about twice the room\'s time, the climb included, in every room after the first (kit/02-SUBJECT.md, How danger works)', { timeout: 300000 }, () => {
+    expect(standsFaults(system, rooms.slice(1))).toEqual([]);
+  });
+  // The log run's dead logs hang and lie across the middle line of the way out, and a walker who goes straight at
+  // them is stopped by the first he meets (measured by code, Dec 3, 2026: he stands from z -7.41 on, before the
+  // log at z -6.4). Addendum 008, rule 12, has them passed in the lane on the side of the gap: beside the solids
+  // that stand at the left of the logs' stretch, as the far half's walk goes it (src/scenes/logrun/walk.test.ts).
+  type Box = Extract<Shape, { kind: 'box' }>;
+  const hung = (logs.moving?.(makeState(world, seed, UNIT).slots[LOGRUN] as never, 0, world)?.shapes ?? []).filter((m) => m.solid).map((m) => m.shape).filter((x): x is Box => x.kind === 'box');
+  const [zNear, zFar] = [Math.max(...hung.map((x) => x.centre[2] + x.size[2] / 2)), Math.min(...hung.map((x) => x.centre[2] - x.size[2] / 2))];
+  const clear = sources.config.walk.bodyWidthM / 2 + sources.config.walk.bodyWidthM / 20;
+  const leftFaces = world.ground.solids.map((x) => x.shape).filter((x): x is Box => x.kind === 'box' && x.centre[0] < 0 && x.centre[2] - x.size[2] / 2 < zNear && x.centre[2] + x.size[2] / 2 > zFar - (zNear - zFar) / 2 && topOf(x) > 0 && bottomOf(x) < sources.config.walk.eyeHeightM).map((x) => x.centre[0] + x.size[0] / 2);
+  const laneX = Math.max(...leftFaces) + clear;
+  const lane = [[laneX, 0, zFar - (zNear - zFar) / 4], [laneX, 0, zNear + clear]];
+  /** The room whose stretch of the way out holds the logs. */
+  const laneRoom = rooms.find((room) => alongOf(way, room.point) < alongOf(way, [0, 0, zFar]) && room.endM > alongOf(way, [0, 0, zNear]));
+  const slowRooms = rooms.slice(1);
+  it('never catches a walker who keeps moving toward the way out from his coming in, at a share of his speed at which he takes longer than a standing walker has, in every room after the first, the log run by the lane beside its dead logs', { timeout: 600000 }, () => {
+    expect(slowRooms.length).toBeGreaterThan(0);
+    expect(hung.length).toBeGreaterThan(0);
+    expect(laneRoom).toBe(rooms[rooms.length - 1]);
+    expect(climbed.every((room) => slowRooms.includes(room))).toBe(true);
+    expect(slowFaults(system, slowRooms)).toEqual([]);
+  });
+  it('fails on a broken copy: a water that rises at its rate whether he moves or not', { timeout: 600000 }, () => {
+    type Step = Parameters<typeof system.step>;
+    const deaf = { ...system, step: (slot: EscapeSlot, tick: Step[1]) => { const next = system.step(slot, tick); return next.water >= 0 && next.water === slot.water ? { ...next, surfaceYM: Math.max(next.surfaceYM, slot.surfaceYM + slot.riseMps * tick.world.tickSeconds) } : next; } };
+    expect(slowFaults(deaf, climbed.slice(0, 1))).not.toEqual([]);
+    // In the log run too, where he goes by the lane.
+    expect(slowFaults(deaf, rooms.slice(-1))).not.toEqual([]);
+  });
+  it('fails on a broken copy: a water that rises from the floor at the rate of the room made at once, as it stood before the ruling of 11:18', { timeout: 300000 }, () => {
+    type Step = Parameters<typeof system.step>;
+    const slow = { ...system, step: (slot: EscapeSlot, tick: Step[1]) => { const next = system.step(slot, tick); return next.water >= 0 && next.water !== slot.water ? { ...next, riseMps: rooms[next.water].riseMps } : next; } };
+    expect(standsFaults(slow, climbed.slice(0, 1))).not.toEqual([]);
+  });
+});
+
+describe('two rows of the table taken in one tick', () => {
+  const rows = world.table.areas.flatMap((a) => a.acts);
+  /** Each row by which a walker himself comes into another room, with a row of his own that leads to its state. */
+  const pairs = rows.filter((r) => r.by === BY_WALKER && roomAt(world, r.to) >= 0 && roomAt(world, r.to) !== roomAt(world, r.from)).flatMap((second) => rows.filter((first) => first.by === BY_WALKER && first.to === second.from && first.from !== second.to).map((first) => ({ first, second })));
+  /** The most the sheet moves in a tick: the fastest tick of its climb, twice over for the tick's own rise. */
+  const most = (2 * EASE_PEAK * (sources.config.units as unknown as Record<string, { build: { sheetClimbMps: number } }>)[UNIT].build.sheetClimbMps) / hz;
+  /**
+   * What is wrong when the system's step finds the table two rows on, the second a coming into a room: the sheet
+   * is not the room's; it stands at once above where it stood (or, with no water before, above the lower of the
+   * room's floor and its own height); it falls; or a block that starts to fall at one of the rows is down at once.
+   */
+  function twoFaults(sys: System<EscapeSlot>): { faults: string[]; looked: number } {
+    const w = sys === system ? world : makeWorld(sources, systems.map((s) => (s.name === UNIT ? (sys as System) : s)));
+    const faults: string[] = [];
+    let looked = 0;
+    for (const { first, second } of pairs) {
+      const room = rooms[roomAt(world, second.to)];
+      const behind = slotAt(mechanism, world, seed, first.from);
+      const placed = stateAt(second.to, room.point, w);
+      const after = slotOf<EscapeSlot>(stepState(w, { ...placed, slots: { ...placed.slots, [UNIT]: behind } } as WorldState, stillInputs(w)).state, UNIT);
+      const name = `${first.id} and ${second.id} in one tick`;
+      if (after.water !== rooms.indexOf(room)) { faults.push(`${name}: the water is not the room's`); continue; }
+      looked += 1;
+      const stood = behind.water < 0 ? Math.min(room.floorYM, room.fromYM) : behind.surfaceYM;
+      if (after.surfaceYM > stood + most) faults.push(`${name}: the sheet stands at ${after.surfaceYM.toFixed(3)} at once, from ${stood.toFixed(3)}`);
+      if (after.surfaceYM < stood - 1e-9) faults.push(`${name}: the sheet falls from ${stood.toFixed(3)} to ${after.surfaceYM.toFixed(3)}`);
+      after.fell.forEach((part, n) => { if (!behind.fell.includes(part) && after.fallen[n] >= 1) faults.push(`${name}: ${part} is down at once`); });
+    }
+    return { faults, looked };
+  }
+  it('takes each row as it happens: the sheet moves at once nowhere and never falls, and no block is down at once', () => {
+    expect(pairs.length).toBeGreaterThan(0);
+    const got = twoFaults(system);
+    expect(got.faults).toEqual([]);
+    expect(got.looked).toBe(pairs.length);
+  });
+  it('fails on a broken copy: a step that has the second row behind it, as it stood before', () => {
+    const behindIt = { ...system, step: (slot: EscapeSlot, tick: Parameters<typeof system.step>[1]) => system.step(follow(mechanism, slot, tick.world, tick.table().at), tick) };
+    expect(twoFaults(behindIt).faults.join('\n')).toMatch(/at once/);
+  });
+});
+
+describe('the sheet kept at the round door (the lead\'s ruling of Dec 3, 2026, 11:58 AM MT)', () => {
+  const through = shutRows(world).through;
+  const last = rooms.length - 1;
+  /** A row the walker takes himself from the state outside the gap, into a state with no water of a room. */
+  const further = actsFrom(world.table, through.to).find((row) => row.by === BY_WALKER && roomAt(world, row.to) < 0);
+  /**
+   * What is wrong with it: through the gap the sheet is not kept as it stood, or is drawn no more; a further row
+   * outside ends it; a slot made at once outside the door keeps one; or a set-back leaves it kept, where the
+   * room he is put back to starts from its own height.
+   */
+  function keptFaults(on: typeof mechanism.on, putBack: NonNullable<typeof system.putBack>): string[] {
+    const faults: string[] = [];
+    const made = slotAt(mechanism, world, seed, through.from);
+    const inside = { ...made, surfaceYM: (made.surfaceYM + rooms[last].floorYM + sources.config.walk.eyeHeightM) / 2 };
+    const out = on(inside, through, world);
+    if (!out.kept || out.water !== inside.water || out.surfaceYM !== inside.surfaceYM) faults.push('through the gap: the sheet is not kept as it stood');
+    if (waterOf(out, world).length !== waterOf(inside, world).length) faults.push('through the gap: the sheet is drawn no more');
+    if (further) {
+      const on2 = on({ ...out, at: further.from }, further, world);
+      if (!on2.kept || on2.water !== inside.water || on2.surfaceYM !== inside.surfaceYM) faults.push(`${further.id}: a further row outside the door ends the kept sheet`);
+    }
+    const atOnce = slotAt({ ...mechanism, on }, world, seed, through.to);
+    if (atOnce.kept || atOnce.water >= 0) faults.push('made at once outside the door: a sheet is kept');
+    const state = makeState(world, seed, UNIT);
+    const back = putBack({ ...out, kept: true, at: through.to }, { world, seed, tick: 0, before: state, walker: { ...state.walker, feet: [...rooms[last].point] }, row: { id: rooms[last].id, to: rooms[last].back, point: rooms[last].point } } as never) as EscapeSlot;
+    if (back.kept || back.water !== last || back.surfaceYM !== rooms[last].fromYM) faults.push(`behind a set-back: kept ${back.kept}, water ${back.water}, at ${back.surfaceYM}`);
+    return faults;
+  }
+  it('is kept as it stood when he takes the row through the gap himself, over a further row outside too; is not there in a slot made at once outside; and is dropped behind a set-back', () => {
+    expect(rooms[last].back).not.toBe(through.to);
+    expect(further).toBeDefined();
+    expect(waterOf(slotAt(mechanism, world, seed, through.from), world).length).toBeGreaterThan(0);
+    expect(keptFaults(mechanism.on, system.putBack!)).toEqual([]);
+  });
+  it('fails on a broken copy: a sheet gone at the gap; one that a further row ends; one kept in a slot made at once; one that a set-back leaves kept', () => {
+    const gone: typeof mechanism.on = (slot, row, w) => { const next = mechanism.on(slot, row, w); return next.kept ? { ...next, kept: false, water: -1, surfaceYM: 0 } : next; };
+    expect(keptFaults(gone, system.putBack!).join('\n')).toMatch(/not kept as it stood/);
+    const ended: typeof mechanism.on = (slot, row, w) => { const next = mechanism.on(slot, row, w); return row.id !== through.id && next.kept ? { ...next, kept: false, water: -1, surfaceYM: 0 } : next; };
+    expect(keptFaults(ended, system.putBack!).join('\n')).toMatch(/a further row outside the door ends the kept sheet/);
+    const always: typeof mechanism.on = (slot, row, w) => { const next = mechanism.on(slot, row, w); return row.id === through.id && slot.water >= 0 ? { ...next, kept: true, water: slot.water, surfaceYM: slot.surfaceYM } : next; };
+    expect(keptFaults(always, system.putBack!).join('\n')).toMatch(/made at once outside the door/);
+    expect(keptFaults(mechanism.on, (slot) => slot).join('\n')).toMatch(/behind a set-back/);
+  });
+});
+
+describe('the eyes ahead that the water\'s ceiling is held under (the lead\'s ruling of Dec 3, 2026, 10:04 AM MT)', () => {
+  const below = sources.config.walk.build.escapeWaterHeldBelowEyesM;
+  const eyes = sources.config.walk.eyeHeightM;
+  /** The rooms whose way goes down ahead of their point by more than the water is held under the eyes: there a ceiling under his eyes now would give way. */
+  const down = rooms.filter((room) => lowestBetween(way, alongOf(way, room.point), room.endM) < room.point[1] - below);
+
+  /**
+   * A walker who waits on a room's point until the water stands at the ceiling of the lowest floor ahead, and then
+   * keeps going along the layout's way to the end of the room's stretch: the ticks he waited, whether he came
+   * there, the set-backs, and the water's height tick by tick as he goes.
+   */
+  function waitsAndGoes(sys: System<EscapeSlot>, room: (typeof rooms)[number]): { waited: number; reached: boolean; setBacks: string[]; surface: number[]; over: number[] } {
+    const w = sys === system ? world : makeWorld(sources, systems.map((s) => (s.name === UNIT ? (sys as System) : s)));
+    const still = stillInputs(w);
+    const bound = Math.round(2 * sources.config.walk.build.escapeWaterStandingTimes * room.seconds * hz);
+    let state = stateAt(room.back, room.point, w);
+    const ceiling = eyesAhead(w, room, alongOf(way, room.point), state.walker.head.p[1] - state.walker.feet[1]) - below;
+    let waited = 0;
+    for (; waited < bound; waited += 1) {
+      const next = stepState(w, state, still).state;
+      if (!(slotOf<EscapeSlot>(next, UNIT).surfaceYM < ceiling)) break;
+      state = next;
+    }
+    const shown = { waited, reached: false, setBacks: [] as string[], surface: [slotOf<EscapeSlot>(state, UNIT).surfaceYM], over: [state.walker.head.p[1] - slotOf<EscapeSlot>(state, UNIT).surfaceYM] };
+    const from = alongOf(way, room.point);
+    const stops = [...way.filter((p) => alongOf(way, p) > from + 1e-9 && alongOf(way, p) < room.endM - 1e-9), pointAlong(way, room.endM)];
+    const away = (stop: readonly number[]): number => Math.hypot(state.walker.feet[0] - stop[0], state.walker.feet[2] - stop[2]);
+    for (const stop of stops) {
+      for (let n = 0; n < bound && away(stop) > 1e-6; n += 1) {
+        const stepped = stepState(w, state, { ...still, move: moveToward(w, state, still, [stop[0], stop[2]]) });
+        state = stepped.state;
+        shown.setBacks.push(...stepped.events.flatMap((e) => (e.kind === 'setBack' ? [e.id] : [])));
+        shown.surface.push(slotOf<EscapeSlot>(state, UNIT).surfaceYM);
+        shown.over.push(state.walker.head.p[1] - slotOf<EscapeSlot>(state, UNIT).surfaceYM);
+      }
+    }
+    shown.reached = away(stops[stops.length - 1]) <= 1e-6;
+    return shown;
+  }
+  const fell = (surface: readonly number[]): number => surface.filter((y, i) => i > 0 && y < surface[i - 1] - 1e-12).length;
+
+  it('is the lowest height of the layout\'s way from where he is to the end of the room\'s stretch, with his eyes as high over it as over his feet', () => {
+    for (const [i, room] of rooms.entries()) {
+      const from = alongOf(way, room.point);
+      // The stretch ends where the next room's water takes over: at that room's point; the last room's at a point of the way in it.
+      expect(room.endM, room.id).toBeGreaterThan(from);
+      if (rooms[i + 1]) expect(room.endM, room.id).toBeCloseTo(alongOf(way, rooms[i + 1].point), 9);
+      // The lowest of the way between, found here by going along it in small steps.
+      let low = Infinity;
+      for (let d = from; d <= room.endM; d += 0.01) low = Math.min(low, pointAlong(way, d)[1]);
+      low = Math.min(low, pointAlong(way, room.endM)[1]);
+      expect(eyesAhead(world, room, from, eyes), room.id).toBeLessThanOrEqual(low + eyes + 1e-9);
+      expect(eyesAhead(world, room, from, eyes), room.id).toBeGreaterThan(low + eyes - rise);
+      // From the end of the stretch on it is his eyes where he is.
+      expect(eyesAhead(world, room, room.endM, eyes), room.id).toBeCloseTo(pointAlong(way, room.endM)[1] + eyes, 9);
+      expect(eyesAhead(world, room, room.endM + 1, eyes), room.id).toBeCloseTo(pointAlong(way, room.endM + 1)[1] + eyes, 9);
+    }
+    // Some room's way goes down ahead of its point: there the eyes ahead are lower than the eyes on the point.
+    expect(down.length).toBeGreaterThan(0);
+    for (const room of down) expect(eyesAhead(world, room, alongOf(way, room.point), eyes)).toBeLessThan(room.point[1] + eyes - below);
+    // A line of its own: down, up and down again.
+    const line = [[0, 0, 0], [0, -2, 4], [0, 1, 8], [0, -1, 12]];
+    expect(lowestBetween(line, 0, 12)).toBe(-2);
+    expect(lowestBetween(line, 5, 12)).toBeCloseTo(-1.25, 9);
+    expect(lowestBetween(line, 8, 10)).toBeCloseTo(0, 9);
+    expect(lowestBetween(line, 2, 2)).toBeCloseTo(-1, 9);
+    expect(lowestBetween(line, 6, 2)).toBeCloseTo(-0.5, 9);
+  });
+  it('lets the water never fall on a walker who waited on a room\'s point and then goes down the way: he comes to the end of the stretch, is not set back, and keeps his eyes over it', { timeout: 300000 }, () => {
+    for (const room of down) {
+      const shown = waitsAndGoes(system, room);
+      expect(shown.waited, room.id).toBeGreaterThan(0);
+      expect(shown.reached, room.id).toBe(true);
+      expect(shown.setBacks, room.id).toEqual([]);
+      expect(shown.surface.length, room.id).toBeGreaterThan(hz);
+      expect(fell(shown.surface), `${room.id}: ticks in which the water fell`).toBe(0);
+      expect(Math.min(...shown.over), room.id).toBeGreaterThanOrEqual(below - 1e-9);
+    }
+  });
+  it('fails on a broken copy: a system that hands in no eyes ahead, as before the ruling, has the water fall before him', { timeout: 300000 }, () => {
+    const blind = { ...system, step: (slot: EscapeSlot, tick: Parameters<typeof system.step>[1]) => {
+      const next = system.step(slot, tick);
+      const room = rooms[next.water];
+      if (!room || next.water !== slot.water || !risesAt(room, tick.table().at)) return next;
+      // The rule of before the ruling, carried here whole and by no call of the walk: the ceiling is under his eyes
+      // now, and where the way takes his eyes down to the water it gives way.
+      const eyes = tick.walker.head.p[1];
+      const risen = slot.surfaceYM + room.riseMps * tick.world.tickSeconds;
+      const held = eyes - below;
+      const kept = Math.max(slot.surfaceYM, Math.min(risen, held));
+      return { ...next, surfaceYM: !(next.alongM - slot.alongM > 0) ? risen : kept < eyes ? kept : held };
+    } };
+    expect(fell(waitsAndGoes(blind, down[0]).surface)).toBeGreaterThan(0);
   });
 });
 
