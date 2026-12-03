@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { readConfig } from '../../tools/lib/config.mjs';
 import { roughCutNumbers } from '../../tools/lib/animatic-core.mjs';
 import { previewName } from '../../tools/lib/cut-core.mjs';
-import { blockoutPlan, encodeArgs, frameName, routeAreas, runOf, seqSettings, takeFaults } from '../../tools/lib/seq-core.mjs';
+import { blockoutPlan, encodeArgs, frameName, routeAreas, runOf, seqSettings, takeFaults, takeFormatOf, walkTakeOf, worldFaults } from '../../tools/lib/seq-core.mjs';
 
 const config = readConfig();
 const settings = seqSettings(config);
@@ -112,6 +112,93 @@ describe('the plan of the preview of the blockout walk', () => {
     expect(() => blockoutPlan({ settings, areas, entries, takeFrames: 10 })).toThrow(/holds 10 frames/);
     expect(() => blockoutPlan({ settings, areas, entries: entries.map((e) => ({ ...e, tick: 1.5 })) })).toThrow(/no whole tick/);
     expect(() => blockoutPlan({ settings, areas, secondsPerArea: 0 })).toThrow(/less than one frame/);
+  });
+});
+
+describe('the take the walk writes beside its report', () => {
+  // A made-up name: the reader holds none of its own, the caller hands in the walk's.
+  const format = 'made-up-take/7';
+  const input = (tick) => ({ tick, head: { p: [0, 1.65, 0], q: [0, 0, 0, 1] }, move: { forward: 1, right: 0, run: false }, turnDeg: 0 });
+  const file = (over = {}) => ({
+    record: { tool: 'walk' }, format, list: 'out/work/walk/lists/a-list.json',
+    take: { preset: 'start', seed: config.seed, inputs: [input(0), input(5), input(40)], frames: 900 },
+    areas: [{ unit: areas[0].unit, tick: 0 }, { unit: areas[1].unit, tick: 120 }],
+    ...over,
+  });
+
+  it('is read whole: the take as loadTake takes it, the first ticks, the name of its list', () => {
+    const made = file();
+    const read = walkTakeOf(made, { format, name: 'a.take.json' });
+    expect(read.take).toBe(made.take);
+    expect(read.entries).toEqual(made.areas);
+    expect(read.list).toBe(made.list);
+    expect(takeFaults(read.take)).toEqual([]);
+  });
+
+  it('is refused in words when it carries another format name, or none', () => {
+    const report = config.tools.gate.phase2.walkReportFormat;
+    expect(() => walkTakeOf(file({ format: report }), { format, name: 'a.report.json' })).toThrow(`a.report.json is not the file this tool reads: its format is "${report}", and the take the walk writes beside its report is "${format}"`);
+    expect(() => walkTakeOf(file({ format: undefined }), { format })).toThrow(/it names no format/);
+    expect(() => walkTakeOf(file({ format: `${format}0` }), { format })).toThrow(/is not the file this tool reads/);
+    expect(() => walkTakeOf([], { format })).toThrow(/holds no object/);
+    expect(() => walkTakeOf(file(), { format: '' })).toThrow(/was not handed in/);
+  });
+
+  it('is refused with its faults named when the take or the areas are not as the walk writes them', () => {
+    const faultsOf = (over) => { try { walkTakeOf(file(over), { format }); return ''; } catch (error) { return error.message; } };
+    expect(faultsOf({ take: { preset: 'start', seed: 1, inputs: [], frames: 10 } })).toMatch(/holds no inputs/);
+    expect(faultsOf({ take: { preset: 'start', seed: 1, inputs: [input(3)], frames: 10 } })).toMatch(/first input is at tick 3/);
+    expect(faultsOf({ take: { preset: 'start', seed: 1, inputs: [input(0)] } })).toMatch(/names no count of frames/);
+    expect(faultsOf({ take: { preset: 'start', seed: 1, inputs: [input(0), input(9), input(4)], frames: 10 } })).toMatch(/before the one ahead of it/);
+    expect(faultsOf({ take: undefined })).toMatch(/a take is an object/);
+    expect(faultsOf({ areas: [] })).toMatch(/areas is a list/);
+    expect(faultsOf({ areas: [{ tick: 0 }] })).toMatch(/area 0 names no unit/);
+    expect(faultsOf({ areas: [{ unit: areas[0].unit, tick: 1.5 }] })).toMatch(/no whole tick/);
+    expect(faultsOf({ areas: [{ unit: areas[0].unit, tick: 9 }, { unit: areas[1].unit, tick: 3 }] })).toMatch(/in order of entry/);
+    expect(faultsOf({ areas: [{ unit: areas[0].unit, tick: 0 }, { unit: areas[0].unit, tick: 3 }] })).toMatch(/stands twice/);
+    expect(faultsOf({})).toBe('');
+  });
+
+  it('takes its format name from the walk\'s own module, and says so when the walk names none', () => {
+    expect(takeFormatOf({ TAKE_FORMAT: format })).toBe(format);
+    expect(takeFormatOf({})).toBeNull();
+    expect(takeFormatOf({ TAKE_FORMAT: '' })).toBeNull();
+    expect(takeFormatOf(undefined)).toBeNull();
+  });
+
+  it('plans the areas a take enters when it walks a part of the route, and names the rest; the preview wants them all', () => {
+    const read = walkTakeOf(file(), { format });
+    const part = blockoutPlan({ settings, areas, entries: read.entries, takeFrames: read.take.frames, whole: false });
+    expect(part.runs.map((r) => r.unit)).toEqual([areas[0].unit, areas[1].unit]);
+    expect(part.runs[1].from).toBe(Math.ceil(120 / settings.ticksPerFrame));
+    expect(part.notEntered).toEqual(areas.slice(2).map((a) => a.unit));
+    expect(part.standIn).toBe(false);
+    expect(() => blockoutPlan({ settings, areas, entries: read.entries, takeFrames: read.take.frames })).toThrow(/names no first tick for/);
+    expect(() => blockoutPlan({ settings, areas, entries: [{ unit: 'no-such-area', tick: 0 }], whole: false })).toThrow(/no area of the route/);
+  });
+});
+
+describe('what the page answers to the take of a walk', () => {
+  const query = { scene: 'world' };
+  const world = { drawn: true, state: true, drawings: [], reachedBy: { world: 'scene=world', testscene: 'scene=testscene' } };
+  const take = { preset: 'start', seed: 1, inputs: [{ tick: 0 }, { tick: 4 }], frames: 30 };
+  const loaded = { inputs: 2, inputsHandled: 2, frames: 30, scene: 'world' };
+
+  it('passes where the page draws the world and handled every input', () => {
+    expect(worldFaults({ world, query })).toEqual([]);
+    expect(worldFaults({ world, query, loaded, take })).toEqual([]);
+  });
+
+  it('never passes by silence: a page that kept the test scene, has no state, or handled no input is named', () => {
+    expect(worldFaults({ world: undefined, query }).join(' ')).toMatch(/says nothing of which scene/);
+    expect(worldFaults({ world: { ...world, drawn: false }, query }).join(' ')).toMatch(/kept the heavy test scene/);
+    expect(worldFaults({ world: { ...world, state: false, drawn: false }, query }).join(' ')).toMatch(/no state of the world/);
+    expect(worldFaults({ world: { ...world, reachedBy: { world: 'place=world' } }, query }).join(' ')).toMatch(/reaches the world by "place=world"/);
+    expect(worldFaults({ world: { ...world, reachedBy: {} }, query }).join(' ')).toMatch(/names no address for the world/);
+    expect(worldFaults({ world, query: {} }).join(' ')).toMatch(/the address asked for ""/);
+    expect(worldFaults({ world, query, loaded: { ...loaded, inputsHandled: 0 }, take }).join(' ')).toMatch(/handled 0 of the take's 2 inputs/);
+    expect(worldFaults({ world, query, loaded: { ...loaded, inputs: 1, inputsHandled: 1 }, take })).toHaveLength(2);
+    expect(worldFaults({ world, query, loaded: { ...loaded, frames: null }, take }).join(' ')).toMatch(/the file names 30/);
   });
 });
 
