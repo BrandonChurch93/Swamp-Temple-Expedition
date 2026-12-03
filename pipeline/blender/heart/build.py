@@ -4,7 +4,7 @@
 # Lives only on the bake branch: it imports bpy. What it writes goes onto the unit's branch with this branch and commit named.
 # The frame of world/layout.json is +y up, -z into the site; Blender's is +z up: a point (x, y, z) stands at (x, -z, y).
 # The form follows scenes_near_builder's pipeline/blender/boardwalk/build.py on agent/scenes-near-bake; no line of it is read from here.
-import bpy, json, math, os, random, sys
+import bpy, hashlib, json, math, os, random, sys
 from mathutils import Vector, noise
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -194,9 +194,10 @@ def export(objects, out, facts):
         bpy.ops.export_scene.gltf(filepath=file, export_format='GLB', use_selection=True, export_yup=True, export_apply=True, export_tangents=True, export_normals=True,
                                   export_texcoords=True, export_materials='EXPORT', export_extras=False, export_animations=False, export_cameras=False, export_lights=False)
         table.append({'part': part, 'file': os.path.basename(file), 'materials': sorted({o.data.materials[0].name for o in mine}),
-                      'triangles': sum(len(p.vertices) - 2 for o in mine for p in o.data.polygons), 'bytes': os.path.getsize(file)})
+                      'triangles': sum(len(p.vertices) - 2 for o in mine for p in o.data.polygons), 'bytes': os.path.getsize(file),
+                      'sha256': hashlib.sha256(open(file, 'rb').read()).hexdigest()})
     json.dump({'unit': UNIT, 'seed': SEED, 'blender': bpy.app.version_string, 'frame': 'the frame of world/layout.json, metres, +y up; every file stands at its place with no pose',
-               'parts': table, 'crown': facts}, open(os.path.join(out, 'models.json'), 'w', encoding='utf8'), indent=1)
+               'parts': table, 'maps': {}, 'crown': facts}, open(os.path.join(out, 'models.json'), 'w', encoding='utf8'), indent=1)
     return table
 
 def rough_solids(trunk_only=False):
