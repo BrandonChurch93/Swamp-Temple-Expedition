@@ -95,6 +95,9 @@ export function quatAlong(way: Vec3): Quat {
   return [(m02 + m20) / s, (m12 + m21) / s, s / 4, (m10 - m01) / s];
 }
 
+/** The limits of a knee: the least and the greatest angle between the two bones of a leg, in degrees. */
+export interface KneeLimits { minDeg: number; maxDeg: number }
+
 /** A leg of two bones, solved from its hip to its foot: the knee, where the tip of the leg comes to, and by how much it misses the foot. */
 export interface LegSolved { knee: Vec3; tip: Vec3; missM: number }
 
@@ -102,12 +105,18 @@ export interface LegSolved { knee: Vec3; tip: Vec3; missM: number }
  * Solves a leg of two bones. The knee lies in the plane of the hip, the foot and `pole`, on the pole's side. A foot
  * that is farther than both bones reach, or nearer than their difference, is not reached: the tip stops short of it
  * and `missM` says by how much. Nothing is hidden: the tip is where the bones end, never the foot it was asked for.
+ * With `limits`, the angle between the two bones stays within those two limits as well: a foot that only a knee bent
+ * or stretched past them would reach is missed in the same way.
  */
-export function solveLeg(hip: Vec3, foot: Vec3, upperM: number, lowerM: number, pole: Vec3): LegSolved {
+export function solveLeg(hip: Vec3, foot: Vec3, upperM: number, lowerM: number, pole: Vec3, limits?: KneeLimits): LegSolved {
   const way = sub(foot, hip);
   const far = len(way);
   const dir = unit(way, [0, -1, 0]);
-  const d = clamp(far, Math.abs(upperM - lowerM), upperM + lowerM);
+  // From the hip to the tip at a knee's angle: the third side of the triangle of the two bones.
+  const across = (deg: number): number => Math.sqrt(Math.max(0, upperM * upperM + lowerM * lowerM - 2 * upperM * lowerM * Math.cos((deg * Math.PI) / 180)));
+  const least = limits ? Math.max(Math.abs(upperM - lowerM), across(limits.minDeg)) : Math.abs(upperM - lowerM);
+  const most = limits ? Math.min(upperM + lowerM, across(limits.maxDeg)) : upperM + lowerM;
+  const d = clamp(far, least, most);
   const along = d > 0 ? (upperM * upperM - lowerM * lowerM + d * d) / (2 * d) : 0;
   const out = Math.sqrt(Math.max(0, upperM * upperM - along * along));
   const side = unit(sub(pole, scale(dir, dot(pole, dir))), Math.abs(dir[1]) > 0.999 ? [1, 0, 0] : [0, 1, 0]);

@@ -4,8 +4,8 @@
 // How it moves is performer.moves in the config: eyes and head lead before the body turns, turns ease in and
 // out, a small rise and fall with each step, hands reach in curves and settle, a pause never frozen.
 import type { HandName, Pose, Shape, TickEvent, TickInputs, Vec3, World, WorldState } from '../walk/contract.ts';
-import { floorAt, makeState, movingOf, stepState } from '../walk/state.ts';
-import { bottomOf, facing, gapTo, headingOf, inside, topOf, turned } from '../walk/geometry.ts';
+import { floorAt, makeState, movingOf, standAt, stepState } from '../walk/state.ts';
+import { bottomOf, facing, gapOrDepth, gapTo, headingOf, inside, topOf, turned } from '../walk/geometry.ts';
 import { handAtRest, turnOf, type HandRestKeys } from '../capture/hand-rest.ts';
 import { MAIN_HAND_SIDE } from '../capture/hand-side.ts';
 import { Stream } from '../core/random.ts';
@@ -15,6 +15,8 @@ import { buildOf, type PerformBuild } from './numbers.ts';
 export const HAND_NAMES: readonly HandName[] = ['main', 'other'];
 const RAD = Math.PI / 180;
 const TURN = Math.PI * 2;
+/** The degrees of a quarter turn: what lies beyond it to either side lies behind him. */
+const QUARTER = 90;
 
 /** Where a hand is asked to be: a point of the world, a point that the state gives at each tick, or its rest (null). */
 export type HandAim = Vec3 | (() => Vec3) | null;
@@ -49,6 +51,7 @@ export class Performer {
   private readonly seed: number;
   private headYaw = 0; private headYawV = 0; private headPitch = 0; private headPitchV = 0;
   private aimYaw: number; private aimPitch = 0; private easedYaw: number; private easedPitch = 0;
+  private asideWas = 0;
   private turnRate = 0;
   private speed = 0; private travelYaw = 0; private stepPhase = 0; private duck = 0; private duckV = 0;
   /** What the eyes are on: a point of the world, or nothing (the way ahead). */
@@ -59,6 +62,10 @@ export class Performer {
   /** Where the leg he walks began: the place he set off from, or the point of the way he passed last. */
   private legFrom: [number, number] = [0, 0];
   private ask: WalkAsk = {};
+  /** The side he last went round a thing in his way (1 left, -1 right), and whether he stands stopped by what is ahead. */
+  private roundSide = 1; private stopped = false;
+  /** The surface of the water at his feet at the tick before, whether it stands over the floor or under it. */
+  private levelWas: number | null = null;
   private readonly hands: Record<HandName, Hand>;
   private readonly headDrift: ((s: number) => number)[];
   private readonly paceDrift: ((s: number) => number)[];
@@ -145,6 +152,70 @@ export class Performer {
     return [...this.world.ground.solids.map((s) => s.shape), ...movingOf(this.world, this.state).flatMap((m) => m.moving.shapes.filter((s) => s.solid).map((s) => s.shape))];
   }
 
+  /** The highest surface of the waters over a point of the plan, whether it stands over the floor there or under it. */
+  private levelAt(x: number, z: number): number | null {
+    const waters = [...this.world.ground.waters, ...movingOf(this.world, this.state).flatMap((m) => m.moving.waters)];
+    let top: number | null = null;
+    for (const w of waters) if (inside(w.shape, x, z) && (top === null || topOf(w.shape) > top)) top = topOf(w.shape);
+    return top;
+  }
+
+  /**
+   * What the body meets on its way, read as the walk's moving reads it (src/walk/state.ts): the floors he can
+   * stand on with a step's rise, and the solid things that stand in the way of a body half walk.bodyWidthM wide.
+   * `shut` says whether a point of the plan is one he cannot stand at. `free` says how far he can go from his
+   * feet along a heading, up to `most`, and at what height he stands there.
+   */
+  private feeler(within: number): { shut: (x: number, z: number) => boolean; free: (yaw: number, most: number, skinM?: number) => { free: number; y: number } } {
+    const cfg = this.world.sources.config.walk;
+    const w = this.state.walker;
+    const half = cfg.bodyWidthM / 2;
+    const body = { riseM: cfg.build.stepRiseM, headM: w.head.p[1] - w.feet[1] };
+    const moving = movingOf(this.world, this.state);
+    // Only what lies within his reach of this tick is read.
+    const close = (s: Shape): boolean => gapTo(s, w.feet[0], w.feet[2]) <= within + half;
+    const floors = [...this.world.ground.floors, ...moving.flatMap((m) => m.moving.floors)].filter((x) => close(x.shape));
+    const stops = [...this.world.ground.solids.map((x) => x.shape), ...moving.flatMap((m) => m.moving.shapes.filter((x) => x.solid).map((x) => x.shape))].filter(close);
+    const inWay = (s: Shape, y: number): boolean => topOf(s) > y + body.riseM && bottomOf(s) < y + body.headM;
+    const step = (fx: number, fz: number, fy: number, tx: number, tz: number, skinM: number): number | null => {
+      const y = standAt(floors, tx, tz, fy, body);
+      if (y === null) return null;
+      for (const s of stops) {
+        if (!inWay(s, y)) continue;
+        const gap = gapOrDepth(s, tx, tz);
+        if (gap < half + skinM && gap < gapOrDepth(s, fx, fz)) return null;
+      }
+      return y;
+    };
+    // A point he cannot stand at: no floor under it, or a solid thing nearer to it than half his width.
+    const shut = (x: number, z: number): boolean => {
+      let y: number | null = null;
+      for (const f of floors) if (inside(f.shape, x, z) && (y === null || topOf(f.shape) > y)) y = topOf(f.shape);
+      if (y === null) return true;
+      const at = y;
+      return stops.some((s) => inWay(s, at) && gapOrDepth(s, x, z) < half);
+    };
+    // `skinM` keeps that much more than the body's half width clear of the solid things: a heading is chosen with it, so that it does not graze.
+    const free = (yaw: number, most: number, skinM = 0): { free: number; y: number } => {
+      const [ax, az] = facing(yaw);
+      let x = w.feet[0]; let z = w.feet[2]; let y = w.feet[1]; let gone = 0;
+      // In steps of performer.build.arriveWithinM, about as short as the walk's own: a thing that the way only grazes stops him too.
+      while (gone < most) {
+        const d = Math.min(this.n.arriveWithinM, most - gone);
+        const to = step(x, z, y, x + ax * d, z + az * d, skinM);
+        if (to === null) {
+          // Stopped inside this step: how far into it he still comes, to the grain of the inputs (performer.build.roundTo).
+          let lo = 0; let hi = d;
+          while (hi - lo > 1 / this.n.roundTo) { const mid = (lo + hi) / 2; if (step(x, z, y, x + ax * mid, z + az * mid, skinM) === null) hi = mid; else lo = mid; }
+          return { free: gone + lo, y };
+        }
+        x += ax * d; z += az * d; y = to; gone += d;
+      }
+      return { free: most, y };
+    };
+    return { shut, free };
+  }
+
   // ---- what the script asks for -------------------------------------------------------------------------
 
   /** Sets the way to walk: the points of the plan in order. He stops at the last unless `stop` is false. */
@@ -212,6 +283,9 @@ export class Performer {
     // 1. Where to go next, which is also where the eyes go when nothing else has them.
     let goYaw: number | null = null;
     let left = 0;
+    let near = 0;
+    // A point of the way that he cannot come to (it lies within a thing, or the way to it is shut on every side) is given up where he stands stopped before it.
+    if (this.stopped) { this.way.shift(); this.stopped = false; if (this.way.length > 0) this.legFrom = [w.feet[0], w.feet[2]]; }
     while (this.way.length > 0) {
       const [x, z] = this.way[0];
       const far = Math.hypot(x - w.feet[0], z - w.feet[2]);
@@ -233,8 +307,33 @@ export class Performer {
       if (last && far < n.arriveWithinM) { this.way.shift(); continue; }
       goYaw = headingOf(x - w.feet[0], z - w.feet[2]);
       left = far;
+      near = far;
       for (let i = 1; i < this.way.length; i += 1) left += Math.hypot(this.way[i][0] - this.way[i - 1][0], this.way[i][1] - this.way[i - 1][1]);
       break;
+    }
+    // What stands in the way is gone round before it is met: where the straight way to the point is shut within his braking way,
+    // he takes the heading nearest to it that is free, to the side he went round last first. A point that itself lies where
+    // he cannot stand is walked at straight, and he stops before what holds it.
+    const feels = goYaw !== null && this.ask.onLine !== true && this.ask.back !== true;
+    const brakeAhead = (this.speed * this.speed) / (2 * n.brakeMps2) + cfg.bodyWidthM / 2;
+    const feel = feels ? this.feeler(brakeAhead + n.passWithinM) : null;
+    let round = false;
+    let shutPoint = false;
+    if (feel && goYaw !== null) {
+      const [px, pz] = this.way[0];
+      const reach = Math.min(brakeAhead + n.passWithinM, near);
+      shutPoint = near <= brakeAhead + n.passWithinM && feel.shut(px, pz);
+      if (!shutPoint && feel.free(goYaw, reach).free < reach) {
+        search: for (let by = n.bodyFollowsBeyondDeg; by <= n.feelVeerMostDeg; by += n.bodyFollowsBeyondDeg) {
+          for (const side of [this.roundSide, -this.roundSide]) {
+            if (feel.free(goYaw + side * by, reach).free < reach) continue;
+            goYaw += side * by;
+            this.roundSide = side;
+            round = true;
+            break search;
+          }
+        }
+      }
     }
 
     // 2. The eyes and the head: the aim eases, the head eases after it, in the body's frame.
@@ -250,7 +349,12 @@ export class Performer {
     const ease = 1 - Math.exp(-dt / n.aimEaseSeconds);
     this.easedYaw += (this.aimYaw - this.easedYaw) * ease;
     this.easedPitch += (this.aimPitch - this.easedPitch) * ease;
-    const wantYaw = clamp(wrap(this.easedYaw + n.idleHeadDeg * this.headDrift[0](t) - w.rig.yawDeg), -n.headMaxYawDeg, n.headMaxYawDeg);
+    // What he looks to may pass behind his back: the head then stays turned to the side it is on until the body has come round, and never flips across.
+    let aside = wrap(this.easedYaw + n.idleHeadDeg * this.headDrift[0](t) - w.rig.yawDeg);
+    const behind = (deg: number): boolean => Math.abs(deg) > QUARTER;
+    if (behind(aside) && behind(this.asideWas) && Math.sign(aside) !== Math.sign(this.asideWas)) aside = Math.sign(this.asideWas) * (2 * QUARTER);
+    this.asideWas = aside;
+    const wantYaw = clamp(aside, -n.headMaxYawDeg, n.headMaxYawDeg);
     const wantPitch = clamp(this.easedPitch + n.idleHeadDeg * 0.6 * this.headDrift[1](t), -n.headMaxPitchDeg, n.headMaxPitchDeg);
     [this.headYaw, this.headYawV] = eased(this.headYaw, this.headYawV, wantYaw, n.headSettleSeconds, dt);
     [this.headPitch, this.headPitchV] = eased(this.headPitch, this.headPitchV, wantPitch, n.headSettleSeconds, dt);
@@ -268,16 +372,29 @@ export class Performer {
     const wet = w.waterYM !== null;
     const run = this.ask.run === true;
     const here = wet ? cfg.wadeSpeedMps : run ? cfg.runSpeedMps : cfg.walkSpeedMps;
+    // In the water the walk gives him the water's speed and no more: his own count of his speed follows it.
+    if (this.speed > here) this.speed = here;
+    // Water that rises under him: it is met at the water's speed, so he slows for it while it still stands under the floor.
+    const level = this.levelAt(w.feet[0], w.feet[2]);
+    const rising = !wet && level !== null && this.levelWas !== null && level > this.levelWas
+      && (w.feet[1] - level) / (level - this.levelWas) <= Math.max(0, this.speed - cfg.wadeSpeedMps) / (n.brakeMps2 * dt) + 1;
+    this.levelWas = level;
     let top = 0;
     if (goYaw !== null) {
       if (this.speed < 1e-3) this.travelYaw = goYaw;
       const steer = Math.min(360, (n.steerMps2 / Math.max(this.speed, 0.2)) / RAD) * dt;
       // No line is walked straight: the way drifts a little to a side, less as he comes to where he goes.
-      const wander = this.ask.onLine === true ? 0 : n.wanderDeg * this.paceDrift[0](t) * clamp(left, 0, 1);
+      let wander = this.ask.onLine === true || round ? 0 : n.wanderDeg * this.paceDrift[0](t) * clamp(left, 0, 1);
+      const brakeWay = brakeAhead;
+      // The drift never takes him into a thing beside the way, and he does not steer into one that he passes.
+      if (feel && wander !== 0 && feel.free(goYaw + wander, Math.min(brakeWay, near)).free < Math.min(brakeWay, near)) wander = 0;
       this.travelYaw += clamp(wrap(goYaw + wander - this.travelYaw), -steer, steer);
       const [ax, az] = facing(this.travelYaw);
-      const brakeWay = (this.speed * this.speed) / (2 * n.brakeMps2) + cfg.bodyWidthM / 2;
-      const ahead = this.wetAt(w.feet[0] + ax * brakeWay, w.feet[2] + az * brakeWay) ? cfg.wadeSpeedMps : here;
+      // What lies ahead on the heading he goes: how far it is free, and the floor he comes to at the end of his braking way.
+      const way = feel ? feel.free(this.travelYaw, brakeWay) : null;
+      const levelAhead = this.levelAt(w.feet[0] + ax * (way?.free ?? brakeWay), w.feet[2] + az * (way?.free ?? brakeWay));
+      const wetAhead = way ? levelAhead !== null && levelAhead > way.y : this.wetAt(w.feet[0] + ax * brakeWay, w.feet[2] + az * brakeWay);
+      const ahead = wetAhead || rising ? cfg.wadeSpeedMps : here;
       const share = this.ask.share ?? (run ? 1 : n.strollShare01);
       // He does not set off across the way his body faces: he waits for the turn, as far as it is from the way.
       const off = Math.abs(wrap(this.travelYaw - rigYaw));
@@ -285,7 +402,13 @@ export class Performer {
       // No speed is held: the pace rises and falls with each step and drifts slowly.
       const pace = 1 - n.paceVary01 * (0.5 + 0.25 * Math.sin(TURN * this.stepPhase) + 0.25 * this.paceDrift[1](t));
       top = Math.min(here, ahead) * share * facingIt * pace;
-      if (this.ask.stop !== false) top = Math.min(top, Math.sqrt(2 * n.brakeMps2 * left * 0.9));
+      if (this.ask.stop !== false) top = Math.min(top, Math.sqrt(2 * n.brakeMps2 * left * n.brakeWayShare01));
+      // He brakes before what stops the body, as before a point he stops at, and does not walk into it.
+      if (way && way.free < brakeWay) {
+        const room = way.free;
+        top = Math.min(top, Math.sqrt(2 * n.brakeMps2 * room * n.brakeWayShare01));
+        if (room < n.arriveWithinM && this.speed < n.brakeMps2 * dt && (shutPoint || !round)) this.stopped = true;
+      }
     }
     this.speed = top > this.speed ? toward(this.speed, top, n.gainMps2 * dt) : toward(this.speed, top, n.brakeMps2 * dt);
     if (this.speed > 0) {
