@@ -8,6 +8,7 @@ import type {
 import { bottomOf, facing, gapOrDepth, gapTo, headingOf, inside, quatOfYaw, quatTimes, topOf, turned, yawOf } from './geometry.ts';
 import type { WalkSources } from './sources.ts';
 import { actsFrom, play, startWalk, step as stepTable } from './step.ts';
+import { speedInWaterMps } from './timing.ts';
 import { allActs, allBeats, allMechanisms, allSetBacks, allStates, buildWalkTable, outlineOf } from './table.ts';
 import type { ActRow, BeatRow, Input, MechanismRow, SetBackRow, StateRow, StepResult, Walker } from './types.ts';
 
@@ -464,7 +465,8 @@ export function stepState(world: World, before: WorldState, inputs: TickInputs):
   if (share > 0) {
     const wet = before.walker.waterYM !== null;
     gait = wet ? 'wade' : inputs.move.run ? 'run' : 'walk';
-    const speed = wet ? cfg.walk.wadeSpeedMps : inputs.move.run ? cfg.walk.runSpeedMps : cfg.walk.walkSpeedMps;
+    // The wading speed comes in with the depth at his feet (./timing.ts): no step into water changes his speed in one tick.
+    const speed = speedInWaterMps(world, inputs.move.run ? cfg.walk.runSpeedMps : cfg.walk.walkSpeedMps, before.walker.depthM);
     const yaw = yawDeg + yawOf(inputs.head.q);
     const [fx, fz] = facing(yaw);
     const [rx, rz] = turned(1, 0, yaw);
