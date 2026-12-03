@@ -439,23 +439,31 @@ export function withShared(table: WalkTable, sources: WalkSources, unit: string,
   return out;
 }
 
-/** The fewest rows of the table that lead from one state to another: one row where one joins them. */
-export function rowsBetween(table: WalkTable, from: string, to: string): ActRow[] {
+/** The states a row of the table can lead into: its own, and for a hit the one it leads into when the thing hit is down. */
+export const leadsTo = (row: ActRow): string[] => [row.to, ...(row.toWhenDown === undefined ? [] : [row.toWhenDown])];
+
+/**
+ * The fewest rows of the table that lead from one state to another: one row where one joins them. A hit joins its
+ * state to both of the states it can lead into, so the state behind a fight is reached by the hit that ends it.
+ */
+export function rowsBetween(table: WalkTable, from: string, to: string, leads: (row: ActRow) => string[] = leadsTo): ActRow[] {
   if (from === to) return [];
   const came = new Map<string, ActRow>();
   const queue = [from];
   const seen = new Set(queue);
   for (let n = 0; n < queue.length; n += 1) {
     for (const row of actsFrom(table, queue[n])) {
-      if (seen.has(row.to)) continue;
-      seen.add(row.to);
-      came.set(row.to, row);
-      if (row.to === to) {
-        const rows: ActRow[] = [];
-        for (let at = to; at !== from;) { const r = came.get(at)!; rows.unshift(r); at = r.from; }
-        return rows;
+      for (const into of leads(row)) {
+        if (seen.has(into)) continue;
+        seen.add(into);
+        came.set(into, row);
+        if (into === to) {
+          const rows: ActRow[] = [];
+          for (let at = to; at !== from;) { const r = came.get(at)!; rows.unshift(r); at = r.from; }
+          return rows;
+        }
+        queue.push(into);
       }
-      queue.push(row.to);
     }
   }
   return [];
