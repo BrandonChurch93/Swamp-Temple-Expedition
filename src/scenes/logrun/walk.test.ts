@@ -3,10 +3,10 @@
 // sill of the log run to the boat and away. The walker's feet go by the move asked of the walk, his hands by inputs
 // made by code and never further from his shoulder than a step is long; a tool comes into its hand where it rides.
 // Every act on a thing is written down with the system that reported it: each once, by its one reporter (the
-// ruling of 2:43 AM MT), with the hands' own shapes. Three things it does not walk, and says so: the fight with
+// ruling of 2:43 AM MT), with the hands' own shapes. Two things it does not walk, and says so: the fight with
 // the spider is the creatures' (the table is stepped over it by the outline of the route); the round door is the
-// gate's (he goes by the gate's own points, and the gate reports the gap); and beyond the outline he puts the
-// light back where it rides before the rings, since a hand must be free to close on one.
+// gate's (he goes by the gate's own points, and the gate reports the gap). He puts the light back where it rides
+// before the rings, since a hand must be free to close on one, as the outline has it.
 import { describe, expect, it } from 'vitest';
 import type { HandName, Shape, System, TickContext, TickInputs, World, WorldState } from '../../walk/contract.ts';
 import { bottomOf, facing, headingOf, topOf, turned } from '../../walk/geometry.ts';
@@ -499,13 +499,12 @@ describe('the far half, walked in one walk with the hands of src/hands/', () => 
     expect(got.faults).toEqual([]);
     expect(got.setBacks).toBe(0);
     expect(got.trail).toEqual(want.trail);
-    // He puts the light back where it rides, once, before the rings: a hand must be free to close on a ring. Where the
-    // outline carries that act (the lead's ruling of 9:00 AM MT) what is heard is the outline whole; where it does not
-    // yet, the act stands beyond it and the rest is the outline.
+    // What is heard is the outline whole. He puts the light back where it rides, once, before the rings (a hand must be
+    // free to close on a ring), and the outline carries that act (the lead's rulings of 9:00 and 9:26 AM MT).
     const heard = got.heard.map((h) => `${h.act} by ${h.by}`);
     const freed = `stow ${handsBuild.lightThing} by ${HANDS}`;
     expect(heard.filter((x) => x === freed)).toHaveLength(1);
-    expect(want.heard.includes(freed) ? heard : heard.filter((x) => x !== freed)).toEqual(want.heard);
+    expect(heard).toEqual(want.heard);
     // What is stepped in the table and not walked is the fight alone, the creatures' to walk: some hit, and no act on a thing of a folder.
     expect(got.jumped.some((id) => want.hits.includes(id))).toBe(true);
     expect(jumpedFaults(got.jumped)).toEqual([]);
