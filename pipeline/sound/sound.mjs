@@ -9,6 +9,10 @@
 //   npm run sound -- --account                 the two free reads: plan active, models listed
 //   npm run sound -- --check <file> --type shot|loop [--seconds n]
 //   npm run sound -- --buy price|model|bracket a paid run; started through the credentials wrapper
+//   npm run sound -- --fix <take> --do up|down|trim|join[,...]   the free fixes: no call, no credit
+//        [--from s] [--to s]      the cut of a trim, in seconds of the take
+//        [--crossfade s]          the fade of a join; [--with <take>] a second take joined into one bed
+//        [--try]                  a trial: nothing is written
 //
 // A paid run is refused while a refusal of the kit stands, and `--buy list` is refused outright:
 // the test list waits for one line from the manager.
@@ -138,6 +142,86 @@ function livePorts(config) {
   };
 }
 
+// The sound code on this machine is the code on the build's own branch (addendum 005, rule 26: a
+// fix to a kept file is made only from code that is on `main` and has a test).
+function codeOnMain(config) {
+  const ref = `origin/${config.repo.branch}`;
+  if (!git(rootPath(), ['fetch', 'origin']).ok) return { ok: false, why: 'the fetch of this repo failed' };
+  const same = spawnSync('git', ['diff', '--quiet', ref, '--', 'pipeline/sound'], { cwd: rootPath() }).status === 0;
+  return same ? { ok: true, why: '' } : { ok: false, why: `the code under pipeline/sound/ on this machine is not the code on ${ref}: a fix to a kept file is made only from code that is on it and has a test (addendum 005, rule 26)` };
+}
+
+// After a fix: the mended file to the private sound repo, then the take's record to this repo, each
+// committed and pushed. Nothing else is staged in either.
+function afterFix({ take, kept, shipPath, record, steps, config }) {
+  const privateDir = rootPath(config.elevenlabs.sourceRepo.path);
+  if (kept) {
+    git(privateDir, ['add', '--', shipPath.slice(privateDir.length + 1)]);
+    const c = commitAs(privateDir, `Sound: ${take} mended at no cost (${steps.join(', ')})`, config);
+    if (!c.ok) return { ok: false, why: `the commit in the private sound repo failed: ${c.err.split('\n').pop()}` };
+    git(privateDir, ['fetch', 'origin']);
+    if (!git(privateDir, ['merge', '--no-edit', '@{u}']).ok) return { ok: false, why: 'the merge in the private sound repo failed' };
+    const p = git(privateDir, ['push', 'origin', 'HEAD']);
+    if (!p.ok) return { ok: false, why: `the push to the private sound repo failed: ${p.err.split('\n').pop()}` };
+  }
+  const branch = git(rootPath(), ['rev-parse', '--abbrev-ref', 'HEAD']).out;
+  git(rootPath(), ['add', '--', record]);
+  const staged = git(rootPath(), ['diff', '--cached', '--name-only']).out.split('\n').filter(Boolean);
+  if (staged.some((f) => f !== record)) return { ok: false, why: `files are staged that are no part of this fix: ${staged.filter((f) => f !== record).join(', ')}` };
+  console.log(`staged for this fix: ${staged.join(', ') || 'nothing'}`);
+  if (staged.length) {
+    const c = commitAs(rootPath(), `Sound: the record of the free fix of ${take} (${steps.join(', ')})`, config);
+    if (!c.ok) return { ok: false, why: `the commit in this repo failed: ${c.err.split('\n').pop()}` };
+  }
+  const p = git(rootPath(), ['push', 'origin', `HEAD:refs/heads/${branch}`]);
+  return p.ok ? { ok: true, why: '' } : { ok: false, why: `the push of ${branch} failed (${p.err.split('\n').pop()}); the commit stands and is pushed with the next (addendum 001, Part B)` };
+}
+
+// The free fixes on one kept take (kit/12-SOUND.md, 4 and 6; addendum 005, rules 26, 30, 31 and 39).
+// No call is made and no credential is asked for.
+async function fixCommand(flags, config, cues, prompts) {
+  const { runFix, rowOfTake, sourceOf, FIXES } = await import('./lib/fix.mjs');
+  const stop = (why) => { console.log('no call was made; nothing was charged'); console.log(`STOPPED: ${why}`); process.exitCode = 2; };
+  const text = (v) => (typeof v === 'string' ? v : undefined);
+  const take = text(flags.fix);
+  const steps = String(text(flags.do) ?? '').split(',').map((s) => s.trim()).filter(Boolean);
+  if (!take || steps.length === 0) return stop(`a fix names a take and what is done: --fix <take> --do ${FIXES.join('|')}`);
+  const trial = flags.try === true;
+  const calls = callsOf('all', config, cues, prompts);
+  const row = rowOfTake(take, calls, cues);
+  if (!row) return stop(`no take is named ${take} in the plans or in the sound list`);
+  const withTake = text(flags.with) ?? null;
+  const withRow = withTake ? rowOfTake(withTake, calls, cues) : null;
+  if (withTake && !withRow) return stop(`no take is named ${withTake} in the plans or in the sound list`);
+  if (!trial) {
+    const code = codeOnMain(config);
+    if (!code.ok) return stop(code.why);
+    const pushed = privatePushed(config);
+    if (!pushed.ok) return stop(pushed.why);
+  }
+  const src = config.elevenlabs.sourceRepo;
+  const privateDir = rootPath(src.path);
+  const sourceDir = `${privateDir}/${src.folders.source}`;
+  const shipName = withTake ? `${take}+${withTake.split('/').pop()}` : take;
+  const res = runFix({
+    take, steps, row, config, write: !trial, time: mountainTime(new Date()),
+    options: { from: text(flags.from), to: text(flags.to), crossfade: text(flags.crossfade), withTake, withRow },
+    paths: {
+      source: sourceOf(sourceDir, take, config), withSource: withTake ? sourceOf(sourceDir, withTake, config) : null,
+      ship: `${privateDir}/${src.folders.ship}/${shipName}.wav`, record: rootPath(recordPath(row.id)), privateRoot: privateDir,
+    },
+  });
+  if (!res.ok) return stop(res.refusal);
+  console.log(res.section);
+  console.log(`no call was made; nothing was charged. ${trial ? 'A trial: nothing was written.' : res.kept ? `The mended file is kept; the file as bought is as it came. Record: ${recordPath(row.id)}` : `The mended sound failed its checks and is not kept. Record: ${recordPath(row.id)}`}`);
+  if (!trial) {
+    const after = afterFix({ take, kept: res.kept, shipPath: res.shipPath, record: recordPath(row.id), steps, config });
+    if (!after.ok) return stop(after.why);
+  }
+  if (!res.kept) process.exitCode = 1;
+  return undefined;
+}
+
 function printDryRun(kind, config, cues, prompts) {
   const ledger = fileLedger(rootPath(LEDGER_PATH)).read();
   const start = runningTotal(ledger);
@@ -236,6 +320,8 @@ async function main() {
     process.exitCode = res.passed ? 0 : 1;
     return undefined;
   }
+
+  if (flags.fix) return fixCommand(flags, config, cues, prompts);
 
   if (flags.buy) {
     const kind = String(flags.buy);
