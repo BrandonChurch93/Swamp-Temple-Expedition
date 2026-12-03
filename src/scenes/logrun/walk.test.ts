@@ -93,6 +93,8 @@ export function walkTheFarHalf(systems: readonly System[], say: (line: string) =
   /** The water of the way out as the escape's slot has it, and the most a room's water rises in a tick. */
   const wetOf = (state: WorldState): escape.EscapeSlot => state.slots[escape.UNIT] as escape.EscapeSlot;
   const mostRise = Math.max(...escape.roomsOf(w).map((room) => room.riseMps)) * w.tickSeconds;
+  /** The most the one sheet moves in a tick anywhere: the fastest tick of its eased climb to a room's floor (the lead's ruling of 11:18 AM MT). */
+  const mostClimb = escape.EASE_PEAK * (sources.config.units as unknown as Record<string, { build: { sheetClimbMps: number } }>)[escape.UNIT].build.sheetClimbMps * w.tickSeconds;
   const grip: Record<HandName, boolean> = { main: false, other: false };
   /** Where a hand is asked to be: a point of the world, a point of the rig's frame, or at rest. */
   const abs: Partial<Record<HandName, number[]>> = {};
@@ -130,12 +132,14 @@ export function walkTheFarHalf(systems: readonly System[], say: (line: string) =
     const [wasWet, wasFeet] = [wetOf(s), s.walker.feet[1]];
     const stepped = stepState(w, s, inputs);
     s = stepped.state;
-    // The water of the way out as he walks it (the lead's ruling of Dec 3, 2026, 10:04 AM MT): it never falls, and no
+    // The water of the way out as he walks it (the lead's rulings of Dec 3, 2026, 10:04 and 11:18 AM MT): it never
+    // falls; the one sheet moves at once nowhere, by no more in a tick than the fastest tick of its climb; and no
     // sheet stands over his feet at once: it is never deeper there in one tick than it was, by more than his feet
     // went down and a tick of the fastest room's rise. A set-back starts the room's water again and is counted apart.
     const nowWet = wetOf(s);
     if (wasWet.water >= 0 && nowWet.water >= 0 && !stepped.events.some((e) => e.kind === 'setBack')) {
       if (nowWet.surfaceYM < wasWet.surfaceYM - 1e-12) faults.push(`tick ${s.tick}, ${s.walker.table.at}: the water of the way out falls from ${wasWet.surfaceYM.toFixed(3)} to ${nowWet.surfaceYM.toFixed(3)}`);
+      if (nowWet.surfaceYM > wasWet.surfaceYM + mostClimb + 1e-9) faults.push(`tick ${s.tick}, ${s.walker.table.at}: the sheet of the way out moves at once, from ${wasWet.surfaceYM.toFixed(3)} to ${nowWet.surfaceYM.toFixed(3)}`);
       const [was, is] = [Math.max(0, wasWet.surfaceYM - wasFeet), nowWet.surfaceYM - s.walker.feet[1]];
       if (is > was + Math.max(0, wasFeet - s.walker.feet[1]) + mostRise + 1e-9) faults.push(`tick ${s.tick}, ${s.walker.table.at}: the water stands ${is.toFixed(3)} m over his feet at once, and stood ${was.toFixed(3)} m over them a tick before`);
     }
@@ -532,7 +536,7 @@ describe('the far half, walked in one walk with the hands of src/hands/', () => 
     expect(broken(HANDS, 0).faults.join('\n')).toMatch(/reported 0 times/);
   });
 
-  it('finds a fault on a broken copy of the water: an escape whose water stands at a room\'s own height at once when he comes into it, as the blockout had it', { timeout: 900000 }, () => {
+  it('finds a fault on a broken copy of the water: an escape whose water stands at a room\'s own height at once when he comes into it, as the blockout had it, and one whose sheet is at the room\'s floor at once, as it stood before the ruling of 11:18', { timeout: 900000 }, () => {
     const rooms = escape.roomsOf(makeWorld(sources, gatherSystems()));
     const atOnce = (x: System): System => ({ ...x, step: (slot: unknown, tick: TickContext) => {
       const [was, next] = [slot as escape.EscapeSlot, x.step(slot, tick) as escape.EscapeSlot];
@@ -540,6 +544,11 @@ describe('the far half, walked in one walk with the hands of src/hands/', () => 
     } });
     const got = walkTheFarHalf(gatherSystems().map((x) => (x.name === escape.UNIT ? atOnce(x) : x)));
     expect(got.faults.join('\n')).toMatch(/over his feet at once/);
+    const atFloor = (x: System): System => ({ ...x, step: (slot: unknown, tick: TickContext) => {
+      const [was, next] = [slot as escape.EscapeSlot, x.step(slot, tick) as escape.EscapeSlot];
+      return next.water >= 0 && next.water !== was.water ? { ...next, surfaceYM: Math.max(next.surfaceYM, Math.min(rooms[next.water].floorYM, rooms[next.water].fromYM)) } : next;
+    } });
+    expect(walkTheFarHalf(gatherSystems().map((x) => (x.name === escape.UNIT ? atFloor(x) : x))).faults.join('\n')).toMatch(/the sheet of the way out moves at once/);
   });
 
   it('takes an act that changes no state, reported by another system beside the hands\' act, for no fault; and finds one at once on a broken copy: an act that changes a state reported so', { timeout: 900000 }, () => {
