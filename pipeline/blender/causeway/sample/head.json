@@ -177,16 +177,16 @@
   },
   "discRingsAt": {
    "v": [
-    0.7
+    0.62
    ],
    "note": "Starting number. Rings cut in the disc, as parts of its radius."
   },
   "discRingDepthM": {
-   "v": 0.03,
+   "v": 0.04,
    "note": "Starting number."
   },
   "discRingWidthM": {
-   "v": 0.04,
+   "v": 0.05,
    "note": "Starting number."
   },
   "earLineInsetM": {
@@ -728,9 +728,9 @@
   },
   "noseChip": {
    "v": [
-    0.15,
-    0.25,
-    1.1
+    0.125,
+    0.3,
+    1.6
    ],
    "note": "Starting number, STATED from the sheet by eye, held beside it. The broken tip, a plane: its height at the tip's middle, its fall across, its fall downward."
   },
@@ -1022,7 +1022,7 @@
   "bandSecondStep": {
    "v": [
     0.55,
-    0.04
+    0.055
    ],
    "note": "Starting number. The headband in two steps: where in its height the upper course begins (share), and how far that course stands back, in metres."
   },
@@ -1030,7 +1030,7 @@
    "v": [
     0.72,
     0.03,
-    0.24
+    0.26
    ],
    "note": "Starting number. The headband's broken corner: where across the face it lies (share of the half width), how far over the band's lower edge (share of the height), and how large the break is, in metres."
   },
@@ -1077,11 +1077,33 @@
   },
   "rootFoot": {
    "v": [
-    0.3,
-    0.5,
-    30
+    0.34,
+    0.6,
+    32
    ],
    "note": "Starting number. The roots' feet on the plinth: how far a root runs out over it in metres, its end's share of the thickness, and how far it swings aside in degrees."
+  },
+  "rootFlare": {
+   "v": [
+    0.22,
+    0.55
+   ],
+   "note": "Starting number. Toward the foot a root swells: under this share of the head's height, and by this share of its thickness at the foot."
+  },
+  "rootTip": {
+   "v": [
+    0.7,
+    0.4,
+    0.08
+   ],
+   "note": "Starting number. A root ends in a point: the shares of its thickness at its last three rings."
+  },
+  "rootFlat": {
+   "v": [
+    0.66,
+    1.22
+   ],
+   "note": "Starting number. Where a root lies on the stone it is flattened: its share of the thickness away from the stone, and along it."
   }
  },
  "sheet": {
