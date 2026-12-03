@@ -15,6 +15,7 @@ import { add, distFlat, facing, turnBetween, turned } from '../../src/creatures/
 import { ALLIGATOR_PARTS, builtThings, modelFile } from '../../src/creatures/alligator/draw.ts';
 import { alligatorNumbers, builtNodesOf, builtPiecesOf, noseOf, onLine, piecesOf, type AlligatorNumbers, type Animal, type BuiltPose } from '../../src/creatures/alligator/rig.ts';
 import record from '../../src/creatures/alligator/model.json';
+import body from '../../src/creatures/alligator/body.json';
 import { ROOT, sources } from './hall.ts';
 import { modelFaults, pack, unpack, type ModelBar, type ModelRecord } from './model.ts';
 
@@ -23,7 +24,7 @@ const n = alligatorNumbers(world);
 const repo = (sources.config as unknown as { repo: { hostedFileMaxMb: number; branch: string } }).repo;
 const bar: ModelBar = { unit: n.unit, count: n.widths01.length, size: n.size, maxMb: repo.hostedFileMaxMb, mainBranch: repo.branch };
 // The file's path is the config's, under the folder its record names.
-const kept: ModelRecord = { ...record, file: modelFile(world) };
+const kept: ModelRecord = { ...record, nodes: body.nodes, file: modelFile(world) };
 const bytes = new Uint8Array(readFileSync(resolve(ROOT, kept.file)));
 
 /** A copy of the file with its text part changed, and the record of that copy's own bytes: only what was changed is wrong with it. */

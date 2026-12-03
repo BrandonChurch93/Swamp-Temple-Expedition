@@ -4,7 +4,7 @@
 // is the quality team's, in a later phase; nothing here stands for a look.
 import type { BuiltModel, DrawList, FolderDrawing, StandIn } from '../../core/draw.ts';
 import type { World } from '../../walk/contract.ts';
-import model from './model.json';
+import body from './body.json';
 import { ALLIGATOR, alligatorNumbers, builtNodesOf, eyesOf, piecesOf, shows, type AlligatorSlot } from './rig.ts';
 
 /** The ids of the alligator's parts: the rows of ./parts.json. The first animal of the state is the big one. */
@@ -27,14 +27,14 @@ export const drawing: FolderDrawing<AlligatorSlot> = {
   },
 };
 
-/** The file of the built body, as a path from the root of the repo: the folder ./model.json names and the config's path under it. */
+/** The file of the built body, as a path from the root of the repo: the folder ./body.json names and the config's path under it. */
 export function modelFile(world: World): string {
-  return `${model.under}/${alligatorNumbers(world).model}`;
+  return `${body.under}/${alligatorNumbers(world).model}`;
 }
 
 /**
  * The built body as things to draw: for each animal that shows, one thing for each node of the file that
- * ./model.json records (the pieces of the spine, the lower jaw, the parts of the legs), at the pose of the tick.
+ * ./body.json lists (the pieces of the spine, the lower jaw, the parts of the legs), at the pose of the tick.
  * As agreed with the engine's builder (Dec 3, 2026): the page draws the one node a thing names at its `pose` and
  * takes nothing of the node's own place in the file; two animals are two sets of things under their own parts.
  * The node's name is handed in as `piece`; the contract's field of its own for it is not on `main` yet.
@@ -44,6 +44,6 @@ export function builtThings(slot: AlligatorSlot, world: World): BuiltModel[] {
   const n = alligatorNumbers(world);
   const file = modelFile(world);
   return slot.animals.flatMap((animal, i) => (shows(animal, n)
-    ? builtNodesOf(animal, n, model.nodes).map((pose, k): BuiltModel => ({ is: 'model', part: ALLIGATOR_PARTS[i], unit: n.unit, standIn: false, piece: model.nodes[k].name, file, pose }))
+    ? builtNodesOf(animal, n, body.nodes).map((pose, k): BuiltModel => ({ is: 'model', part: ALLIGATOR_PARTS[i], unit: n.unit, standIn: false, piece: body.nodes[k].name, file, pose }))
     : []));
 }
