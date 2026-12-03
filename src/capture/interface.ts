@@ -213,6 +213,14 @@ export async function startShowcase(o: StartOptions): Promise<void> {
   // It asks a policy object only: no headset session is started or asked for.
   const host = () => readHost({ self: window.self, top: window.top, document: document as unknown as Parameters<typeof readHost>[0]['document'] }, config.host.xrCheck);
 
+  /** The frames the display loop of live and autopilot has drawn and handed to the display, and the size of the last one. */
+  const shown = { frames: 0, width: 0, height: 0 };
+  const countShown = (): void => {
+    shown.frames += 1;
+    shown.width = renderer!.width;
+    shown.height = renderer!.height;
+  };
+
   const showcase = {
     /** Resolves to info() when everything a frame needs is loaded. Set below. */
     ready: null as unknown as Promise<Record<string, unknown>>,
@@ -227,6 +235,9 @@ export async function startShowcase(o: StartOptions): Promise<void> {
         physicsSubsteps: config.clock.physicsSubsteps,
         format: { ...format },
         host: host(),
+        // What the display loop has shown: how many frames, and the size of the last. A helper that waits for a
+        // frame waits on this count, never on wall time. In capture and probe the loop does not run: zero.
+        shown: { ...shown },
         window: fillsWindow ? { fills: true, cssWidth: stage.clientWidth, cssHeight: stage.clientHeight, devicePixelRatio: window.devicePixelRatio, caps: { ...windowCaps } } : { fills: false },
         formats: { preview: { ...config.formats.preview }, sceneStill: { ...config.formats.sceneStill }, final },
         tier: { name: tier, samples: tierSamples() },
@@ -483,6 +494,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
   clock.resume();
   if (mode === 'autopilot') note(NOT_BUILT.performer);
   drawAt(0, { kind: 'live' });
+  countShown();
   window.addEventListener('resize', afterRest(() => void fillWindow(), RESIZE_REST_MS));
   // The real time from one shown frame to the next, for the stats line only: it never reaches the state or a pixel.
   const shownTimer = shownFrameTimer();
@@ -497,6 +509,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
         stop();
         o.fail(`Swamp Temple Expedition stopped drawing. ${(e as Error).message}`);
       }
+      countShown();
       const sinceShown = shownTimer.shown();
       // The time given is the display's own: from the frame shown before this one to this one. Timing the
       // call that hands a frame over would read a few milliseconds also where the drawing takes seconds.
