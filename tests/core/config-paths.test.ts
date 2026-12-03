@@ -34,9 +34,11 @@ describe('the keys of the config the folders read on the page', () => {
     expect(findConfigPathFiles(root).map((f) => f.slice(root.length + 1).split('\\').join('/'))).toEqual(['src/hands/config-paths.ts', 'src/scenes/dock/config-paths.ts', 'src/scenes/gate/config-paths.ts']);
     const lists = await gatherConfigPaths(root);
     expect(lists).toEqual({ hands: ['hands.items', 'messages.dropSeconds'], scenes: ['walk.eyeHeightM', 'units'] });
-    // The walk has no list in this root: its line of whole objects holds until it has one.
-    expect(pathsForFolders(lists)).toEqual([...new Set([...UNTIL_A_LIST.walk, 'hands.items', 'messages.dropSeconds', 'walk.eyeHeightM', 'units'])].sort());
-    expect(pathsForFolders({ ...lists, walk: ['walk.walkSpeedMps'] })).toEqual(['hands.items', 'messages.dropSeconds', 'units', 'walk.eyeHeightM', 'walk.walkSpeedMps']);
+    expect(pathsForFolders(lists)).toEqual(['hands.items', 'messages.dropSeconds', 'units', 'walk.eyeHeightM']);
+    // A folder with no list of its own is carried by its line of the bridge; once it has a list, the line no longer counts.
+    const bridge = { walk: ['walk', 'seed'] };
+    expect(pathsForFolders(lists, bridge)).toEqual(['hands.items', 'messages.dropSeconds', 'seed', 'units', 'walk', 'walk.eyeHeightM']);
+    expect(pathsForFolders({ ...lists, walk: ['walk.walkSpeedMps'] }, bridge)).toEqual(['hands.items', 'messages.dropSeconds', 'units', 'walk.eyeHeightM', 'walk.walkSpeedMps']);
   });
 
   it('is loud about a list that imports, a file with no list, and a path the config lacks', async () => {
@@ -55,8 +57,22 @@ describe('the keys of the config the folders read on the page', () => {
     expect(Object.keys(cut.elevenlabs.list)).toEqual(['file']);
   });
 
+  it('keeps the keys in the order the config has them, whatever the order of the paths', () => {
+    const tops = Object.keys(raw);
+    const units = Object.keys(raw.units as object);
+    const backwards = [...units].reverse().map((u) => `units.${u}.area`).filter((p) => (raw.units as Record<string, { area?: unknown }>)[p.split('.')[1]].area !== undefined);
+    const cut = cutToPaths(raw, [...backwards, ...[...tops].reverse().filter((t) => t !== 'units')]) as { units: object };
+    expect(Object.keys(cut)).toEqual(tops);
+    expect(Object.keys(cut.units)).toEqual(units.filter((u) => backwards.includes(`units.${u}.area`)));
+    expect(Object.keys(cut.units).length).toBeGreaterThan(1);
+  });
+
   it('the repo as it stands: the cut the page carries makes the walk the same state as the whole config does', async () => {
-    const paths = pathsForFolders(await gatherConfigPaths(ROOT));
+    const lists = await gatherConfigPaths(ROOT);
+    // The walk has its own list, and no line of the bridge stands for it.
+    expect(lists.walk?.length).toBeGreaterThan(0);
+    expect(UNTIL_A_LIST.walk).toBeUndefined();
+    const paths = pathsForFolders(lists);
     const whole = smallSources(readWalkSources(ROOT));
     const cut = { ...whole, config: cutToPaths(raw, paths) as unknown as WalkConfig };
     const end = (sources: typeof whole): string => {
