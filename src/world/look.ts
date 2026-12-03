@@ -1,0 +1,185 @@
+// The look's numbers, read (kit/05-ARCHITECTURE.md, The config; kit/04-LOOK.md, 3. The light). They live in
+// the one data file `look.file` of config/showcase.json, which the quality team owns, and nowhere else: no
+// number of the look is a literal in code. This file reads that data strictly: a key that is not there, or
+// that holds the wrong kind of thing, is a loud failure with the path of the key, never a silent default.
+//
+// The shape of the data: each key has its note beside it, in a key of the same name ending in `Note`.
+// A colour is three numbers (red, green, blue) in linear light.
+
+/** Three numbers: a colour in linear light, or a triple along x, y and z. */
+export type Triple = readonly [number, number, number];
+
+/** One light group: its strength and its colour. */
+export interface GroupNumbers {
+  strength: number;
+  colour: Triple;
+}
+
+export interface LookNumbers {
+  /** One entry for each name of `look.lightGroups`, and no other. */
+  lightGroups: Record<string, GroupNumbers>;
+  sky: GroupNumbers & { groundColour: Triple; awayFromSunColour: Triple };
+  lantern: GroupNumbers & { reachM: number; flickerShare01: number; flickerHz: number };
+  exposure: { byArea: Record<string, number>; easeSeconds: number };
+  toneCurve: { a: number; b: number; c: number; d: number; e: number };
+  grade: { shadowTint: Triple; highlightTint: Triple; saturation: number; contrast: number; vignette: number; grain01: number };
+  fog: {
+    densityPerM: number; lowFalloffM: number; highShare01: number; noiseScalePerM: Triple; driftPerSecond: Triple;
+    noiseFloor01: number; noiseGain: number; marchSteps: number; maxDistanceM: number; sunScatter: number; skyScatter: number;
+    forwardG: number; forwardShare01: number; wideG: number; wideShare01: number; noiseSide: number;
+    noiseOctaveShares: Triple; noiseContrast: readonly [number, number];
+  };
+  shadow: { mapSize: number; bias: number; normalBias: number; marginM: number; fogBias: number; sunDistanceM: number };
+  skySeen: { horizonColour: Triple; zenithColour: Triple; zenithAtUp01: number; strength: number; sunGlow: readonly number[]; domeRadiusM: number; domeSides: number };
+  water: {
+    deepColour: Triple; fresnelFloor01: number; fresnelPower: number; mirrorScale01: number; mirrorKeepUnderM: number;
+    mirrorFogPerM: number; rippleCount: number; rippleLengthM: readonly [number, number]; rippleSlope: number;
+    rippleSpeedMps: readonly [number, number]; rippleBend: number; weedColour: Triple; weedCover01: number; weedPatchM: number;
+    murkColour: Triple; murkSightM: number; rippleFade: readonly [number, number]; weedLight: number;
+    calmPatchM: number; calmDriftPerSecond: number; calmFloor01: number; calmGain: number; bendFadePerM: number; weedFineM: number; weedFineShare01: number; weedEdge01: number; weedSpeckM: number; weedSpeckShare01: number; weedMirror01: number; shadowBias: number; reachM: number;
+  };
+  lens: { apertureM: number; focusM: number; nearM: number; farM: number };
+  dust: { perCubicM: number; sizeM: number; brightness: number };
+  standIn: { albedo01: number; roughness01: number };
+}
+
+const isRecord = (v: unknown): v is Record<string, unknown> => v !== null && typeof v === 'object' && !Array.isArray(v);
+
+/** A strict reader of one object of the file: every read names its path, and a miss throws. */
+class Reader {
+  private readonly data: Record<string, unknown>;
+  private readonly path: string;
+
+  constructor(data: unknown, path: string) {
+    if (!isRecord(data)) throw new Error(`The look file has no object at \`${path}\`.`);
+    this.data = data;
+    this.path = path;
+  }
+
+  private at(key: string): unknown {
+    if (!Object.hasOwn(this.data, key)) throw new Error(`The look file has no key \`${this.path}.${key}\`.`);
+    const note = this.data[`${key}Note`];
+    if (typeof note !== 'string' || note.length === 0) throw new Error(`The look file has no note beside \`${this.path}.${key}\` (the key \`${key}Note\`): every number of the look says what it is.`);
+    return this.data[key];
+  }
+
+  number(key: string): number {
+    const v = this.at(key);
+    if (typeof v !== 'number' || !Number.isFinite(v)) throw new Error(`\`${this.path}.${key}\` of the look file is not a number.`);
+    return v;
+  }
+
+  list(key: string, count: number): number[] {
+    const v = this.at(key);
+    if (!Array.isArray(v) || v.length !== count || !v.every((n) => typeof n === 'number' && Number.isFinite(n))) throw new Error(`\`${this.path}.${key}\` of the look file is not a list of ${count} numbers.`);
+    return v as number[];
+  }
+
+  triple(key: string): Triple {
+    return this.list(key, 3) as unknown as Triple;
+  }
+
+  pair(key: string): readonly [number, number] {
+    return this.list(key, 2) as unknown as readonly [number, number];
+  }
+
+  child(key: string): Reader {
+    if (!Object.hasOwn(this.data, key)) throw new Error(`The look file has no key \`${this.path}.${key}\`.`);
+    return new Reader(this.data[key], `${this.path}.${key}`);
+  }
+
+  /** The names of the entries that are objects: the keys but for the notes. */
+  names(): string[] {
+    return Object.keys(this.data).filter((k) => isRecord(this.data[k]));
+  }
+
+  /** The names of the entries that are numbers. */
+  numbers(key: string): Record<string, number> {
+    const v = this.at(key);
+    if (!isRecord(v)) throw new Error(`\`${this.path}.${key}\` of the look file is not an object of numbers.`);
+    for (const [name, n] of Object.entries(v)) if (typeof n !== 'number' || !Number.isFinite(n)) throw new Error(`\`${this.path}.${key}.${name}\` of the look file is not a number.`);
+    return v as Record<string, number>;
+  }
+}
+
+const sameSet = (a: readonly string[], b: readonly string[]) => a.length === b.length && a.every((x) => b.includes(x));
+
+/**
+ * The look's numbers from the data of the look file. `lightGroups` are the names of `look.lightGroups` in
+ * config/showcase.json and `areaIds` the ids of the areas of world/layout.json: the file must name exactly
+ * those groups and give exactly those areas an exposure.
+ */
+export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: readonly string[]): LookNumbers {
+  const top = new Reader(raw, 'look');
+  const groups = top.child('lightGroups');
+  const named = groups.names();
+  if (!sameSet(named, lightGroups)) {
+    throw new Error(`The light groups of the look file are ${named.join(', ') || 'none'}; look.lightGroups of the config names ${lightGroups.join(', ')}. The names are fixed, and there is no fill group.`);
+  }
+  const group = (name: string): GroupNumbers => {
+    const g = groups.child(name);
+    return { strength: g.number('strength'), colour: g.triple('colour') };
+  };
+  // The two groups the outside draws first carry more than a strength and a colour; they are found by their place in the config's list.
+  const need = (name: string): string => {
+    if (!lightGroups.includes(name)) throw new Error(`look.lightGroups of the config does not name the group "${name}", which the look draws.`);
+    return name;
+  };
+  const sky = groups.child(need('sky'));
+  const lantern = groups.child(need('lantern'));
+  need('sun');
+  const exposure = top.child('exposure');
+  const byArea = exposure.numbers('byArea');
+  if (!sameSet(Object.keys(byArea), areaIds)) {
+    throw new Error(`The look file gives an exposure to the areas ${Object.keys(byArea).join(', ') || 'none'}; world/layout.json has the areas ${areaIds.join(', ')}. Each area has one, and no other id.`);
+  }
+  const tone = top.child('toneCurve');
+  const grade = top.child('grade');
+  const fog = top.child('fog');
+  const shadow = top.child('shadow');
+  const seen = top.child('sky');
+  const water = top.child('water');
+  const dust = top.child('dust');
+  const standIn = top.child('standIn');
+  const lens = top.child('lens');
+  const whole = (r: Reader, key: string, least: number): number => {
+    const n = r.number(key);
+    if (!Number.isInteger(n) || n < least) throw new Error(`\`${key}\` of the look file is not a whole number of ${least} or more.`);
+    return n;
+  };
+  return {
+    lightGroups: Object.fromEntries(lightGroups.map((name) => [name, group(name)])),
+    sky: { ...group('sky'), groundColour: sky.triple('groundColour'), awayFromSunColour: sky.triple('awayFromSunColour') },
+    lantern: { ...group('lantern'), reachM: lantern.number('reachM'), flickerShare01: lantern.number('flickerShare01'), flickerHz: lantern.number('flickerHz') },
+    exposure: { byArea, easeSeconds: exposure.number('easeSeconds') },
+    toneCurve: { a: tone.number('a'), b: tone.number('b'), c: tone.number('c'), d: tone.number('d'), e: tone.number('e') },
+    grade: {
+      shadowTint: grade.triple('shadowTint'), highlightTint: grade.triple('highlightTint'), saturation: grade.number('saturation'),
+      contrast: grade.number('contrast'), vignette: grade.number('vignette'), grain01: grade.number('grain01'),
+    },
+    fog: {
+      densityPerM: fog.number('densityPerM'), lowFalloffM: fog.number('lowFalloffM'), highShare01: fog.number('highShare01'),
+      noiseScalePerM: fog.triple('noiseScalePerM'), driftPerSecond: fog.triple('driftPerSecond'), noiseFloor01: fog.number('noiseFloor01'),
+      noiseGain: fog.number('noiseGain'), marchSteps: whole(fog, 'marchSteps', 1), maxDistanceM: fog.number('maxDistanceM'),
+      sunScatter: fog.number('sunScatter'), skyScatter: fog.number('skyScatter'), forwardG: fog.number('forwardG'),
+      forwardShare01: fog.number('forwardShare01'), wideG: fog.number('wideG'), wideShare01: fog.number('wideShare01'),
+      noiseSide: whole(fog, 'noiseSide', 8), noiseOctaveShares: fog.triple('noiseOctaveShares'), noiseContrast: fog.pair('noiseContrast'),
+    },
+    shadow: { mapSize: whole(shadow, 'mapSize', 16), bias: shadow.number('bias'), normalBias: shadow.number('normalBias'), marginM: shadow.number('marginM'), fogBias: shadow.number('fogBias'), sunDistanceM: shadow.number('sunDistanceM') },
+    skySeen: {
+      horizonColour: seen.triple('horizonColour'), zenithColour: seen.triple('zenithColour'), zenithAtUp01: seen.number('zenithAtUp01'),
+      strength: seen.number('strength'), sunGlow: seen.list('sunGlow', 6), domeRadiusM: seen.number('domeRadiusM'), domeSides: whole(seen, 'domeSides', 8),
+    },
+    water: {
+      deepColour: water.triple('deepColour'), fresnelFloor01: water.number('fresnelFloor01'), fresnelPower: water.number('fresnelPower'),
+      mirrorScale01: water.number('mirrorScale01'), mirrorKeepUnderM: water.number('mirrorKeepUnderM'), mirrorFogPerM: water.number('mirrorFogPerM'),
+      rippleCount: whole(water, 'rippleCount', 1), rippleLengthM: water.pair('rippleLengthM'), rippleSlope: water.number('rippleSlope'),
+      rippleSpeedMps: water.pair('rippleSpeedMps'), rippleBend: water.number('rippleBend'), weedColour: water.triple('weedColour'),
+      weedCover01: water.number('weedCover01'), weedPatchM: water.number('weedPatchM'), murkColour: water.triple('murkColour'), murkSightM: water.number('murkSightM'), rippleFade: water.pair('rippleFade'), weedLight: water.number('weedLight'),
+      calmPatchM: water.number('calmPatchM'), calmDriftPerSecond: water.number('calmDriftPerSecond'), calmFloor01: water.number('calmFloor01'), calmGain: water.number('calmGain'), bendFadePerM: water.number('bendFadePerM'), weedFineM: water.number('weedFineM'), weedFineShare01: water.number('weedFineShare01'), weedEdge01: water.number('weedEdge01'), weedSpeckM: water.number('weedSpeckM'), weedSpeckShare01: water.number('weedSpeckShare01'), weedMirror01: water.number('weedMirror01'), shadowBias: water.number('shadowBias'), reachM: water.number('reachM'),
+    },
+    lens: { apertureM: lens.number('apertureM'), focusM: lens.number('focusM'), nearM: lens.number('nearM'), farM: lens.number('farM') },
+    dust: { perCubicM: dust.number('perCubicM'), sizeM: dust.number('sizeM'), brightness: dust.number('brightness') },
+    standIn: { albedo01: standIn.number('albedo01'), roughness01: standIn.number('roughness01') },
+  };
+}
