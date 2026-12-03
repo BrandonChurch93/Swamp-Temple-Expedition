@@ -20,6 +20,7 @@ import { ROOT, rootPath } from '../../tools/lib/config.mjs';
 import { serveDist } from '../../tools/lib/serve.mjs';
 import { RIG_WORD, SMALL_RIG } from './small-world/small-world.ts';
 import { TURN_WORD, TURNS } from '../../src/capture/headset.ts';
+import { BOX } from './small-world/system.ts';
 
 // The timeouts of this file, in one place. They are constants of the tests, not settings of the world.
 // Sized from the measured time of a frame, not picked: MEASURED Dec 2, 2026 on the lead's machine
@@ -433,7 +434,9 @@ describe('the world on the page', () => {
     expect(got.end.walker.grip.main).toBe(true);
     expect(got.end.slots.small.taken).toBe(true);
     expect(got.events.placeholder).toBe(false);
-    expect(got.events.events.map((e) => [e.tick, e.event.kind, e.event.from])).toEqual([[3 * HZ + 6, 'cue', 'small']]);
+    // A cue is set off by the one who draws its source, at the source's place: here the small system, where its box
+    // lies, in the tick the hand closed on it. The walk itself sets off none, at the first tick or at any other.
+    expect(got.events.events.map((e) => [e.tick, e.event.kind, e.event.from, e.event.p])).toEqual([[3 * HZ + 6, 'cue', 'small', BOX]]);
     expect(got.past).toMatch(/cannot run in the past/);
     expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
   });
@@ -649,7 +652,8 @@ describe('the world on the page', () => {
     expect(shades).toBeGreaterThan(8);
     // What happened in the take, through its last frame, wherever the run stands.
     const events = await first.page.evaluate(() => window.showcase.events());
-    expect(events.events.map((e) => [e.tick, e.event.kind])).toEqual([[2 * HZ + 6, 'cue']]);
+    // The one cue of the take is the small system's, at its box: none comes from the walk at the first tick.
+    expect(events.events.map((e) => [e.tick, e.event.kind, e.event.from, e.event.p])).toEqual([[2 * HZ + 6, 'cue', 'small', BOX]]);
     expect(events.through).toBe(((WALK_TAKE.frames - 1) * HZ) / CONFIG.clock.captureFps);
 
     const second = await worldPage();
@@ -863,7 +867,8 @@ describe('the world on the page', () => {
     const took = await state();
     expect(took.walker.grip).toEqual({ main: true, other: false });
     expect(took.slots.small.taken).toBe(true);
-    expect((await page.evaluate(() => window.showcase.events())).events.map((e) => e.event.kind)).toEqual(['cue']);
+    // Its cue is the only event so far: set off by the system that draws the box, where the box lies, in this tick.
+    expect((await page.evaluate(() => window.showcase.events())).events.map((e) => [e.tick, e.event.kind, e.event.from, e.event.p])).toEqual([[took.tick, 'cue', 'small', BOX]]);
     await page.mouse.down();
     await page.mouse.up();
     await page.mouse.down({ button: 'right' });
