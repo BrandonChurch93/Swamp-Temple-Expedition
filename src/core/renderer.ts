@@ -1,0 +1,355 @@
+// The renderer (kit/05-ARCHITECTURE.md, Stack and Determinism). One render path in every mode and on
+// every machine: WebGL2 core through the SDK's three.js. A frame is drawn as the tier's samples
+// (pixel, lens, shutter), accumulated in linear light in a half-float buffer, with the grade once after.
+// Nothing here reads a clock: the time of a frame is handed in.
+import * as THREE from 'three';
+import type { Sample } from './sampler.ts';
+
+/** What one sample of a frame is drawn with. */
+export interface SampleContext {
+  frame: FrameRenderer;
+  sample: Sample;
+  /** The world's time of this sample, in seconds. */
+  time: number;
+  width: number;
+  height: number;
+  camera: THREE.PerspectiveCamera;
+  /** The sample's linear picture: the scene draws itself here (colour and depth). */
+  sceneTarget: THREE.WebGLRenderTarget;
+  /** The name of the diagnostic view being drawn, or null for the clean picture. */
+  diagnostic: string | null;
+  /**
+   * Adds this sample to the frame. With no material the scene target is added as it is;
+   * with one (the scene's own last pass, such as the fog) that pass is drawn into the sum.
+   * The material's `uWeight` uniform is set to the sample's share.
+   */
+  accumulate(material?: THREE.RawShaderMaterial): void;
+}
+
+/** A scene the frame renderer can draw: the world, or until it stands the heavy test scene. */
+export interface DrawableScene {
+  readonly name: string;
+  /** True for a scene that is a stand-in for the world. */
+  readonly standIn: boolean;
+  readonly camera: THREE.PerspectiveCamera;
+  /** The lens for the film look: aperture radius and focus distance in metres. Radius 0 is a pinhole. */
+  readonly lens: { apertureM: number; focusM: number };
+  readonly grade: GradeNumbers;
+  /** Puts everything that moves where it is at this time. A pure function of the time and the seed. */
+  setTime(seconds: number): void;
+  /** Once a frame, before its samples: shadow maps and the like, at the middle of the open shutter. */
+  beginFrame(frame: FrameRenderer, seconds: number, tierSamples: number): void;
+  /** Draws one sample and adds it to the frame through ctx.accumulate. */
+  drawSample(ctx: SampleContext): void;
+}
+
+/** The grade's numbers. They move to config/look.json when the quality team creates it (look). */
+export interface GradeNumbers {
+  exposure: number;
+  /** Lift of the darks, the middle's tint and the gain of the lights, in linear light. */
+  shadowTint: [number, number, number];
+  highlightTint: [number, number, number];
+  saturation: number;
+  contrast: number;
+  vignette: number;
+}
+
+const FULLSCREEN_VERT = /* glsl */ `
+precision highp float;
+in vec3 position;
+void main() { gl_Position = vec4(position.xy, 0.0, 1.0); }
+`;
+
+const ADD_FRAG = /* glsl */ `
+precision highp float;
+uniform sampler2D tColor;
+uniform float uWeight;
+out vec4 outColor;
+void main() {
+  vec3 c = texelFetch(tColor, ivec2(gl_FragCoord.xy), 0).rgb;
+  outColor = vec4(c * uWeight, uWeight);
+}
+`;
+
+const GRADE_FRAG = /* glsl */ `
+precision highp float;
+uniform sampler2D tAccum;
+uniform vec2 uResolution;
+uniform float uExposure;
+uniform vec3 uShadowTint;
+uniform vec3 uHighlightTint;
+uniform float uSaturation;
+uniform float uContrast;
+uniform float uVignette;
+uniform int uPlain;
+out vec4 outColor;
+
+// A filmic curve (the fitted ACES curve of K. Narkowicz), on linear light.
+vec3 filmic(vec3 x) {
+  return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0);
+}
+vec3 toSrgb(vec3 c) {
+  vec3 lo = c * 12.92;
+  vec3 hi = 1.055 * pow(max(c, vec3(0.0)), vec3(1.0 / 2.4)) - 0.055;
+  return mix(lo, hi, step(vec3(0.0031308), c));
+}
+// A fixed pattern of half a step, so that smooth ramps do not band at 8 bits.
+float pattern(vec2 p) {
+  return fract(52.9829189 * fract(dot(p, vec2(0.06711056, 0.00583715)))) - 0.5;
+}
+void main() {
+  vec4 a = texelFetch(tAccum, ivec2(gl_FragCoord.xy), 0);
+  vec3 c = a.rgb;
+  if (uPlain == 1) { outColor = vec4(clamp(c, 0.0, 1.0), 1.0); return; }
+  vec2 uv = gl_FragCoord.xy / uResolution;
+  vec2 q = uv - 0.5;
+  float vig = 1.0 - uVignette * smoothstep(0.25, 0.95, dot(q, q) * 2.2);
+  c *= uExposure * vig;
+  float luma = dot(c, vec3(0.2126, 0.7152, 0.0722));
+  c = mix(vec3(luma), c, uSaturation);
+  float t = clamp(luma * 2.0, 0.0, 1.0);
+  c *= mix(uShadowTint, uHighlightTint, t);
+  c = filmic(c);
+  c = clamp(mix(vec3(0.5), c, uContrast), 0.0, 1.0);
+  c = pow(c, vec3(mix(1.0, 1.0 / uContrast, 0.5)));
+  c = toSrgb(c);
+  c += pattern(gl_FragCoord.xy) / 255.0;
+  outColor = vec4(clamp(c, 0.0, 1.0), 1.0);
+}
+`;
+
+const COPY_FRAG = /* glsl */ `
+precision highp float;
+uniform sampler2D tColor;
+out vec4 outColor;
+void main() { outColor = vec4(texelFetch(tColor, ivec2(gl_FragCoord.xy), 0).rgb, 1.0); }
+`;
+
+function fullscreenTriangle(): THREE.BufferGeometry {
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(new Float32Array([-1, -1, 0, 3, -1, 0, -1, 3, 0]), 3));
+  return g;
+}
+
+/** A fullscreen pass in GLSL ES 3.0, with no blending unless asked. */
+export function passMaterial(fragmentShader: string, uniforms: Record<string, THREE.IUniform>, additive = false): THREE.RawShaderMaterial {
+  return new THREE.RawShaderMaterial({
+    glslVersion: THREE.GLSL3,
+    vertexShader: FULLSCREEN_VERT,
+    fragmentShader,
+    uniforms,
+    depthTest: false,
+    depthWrite: false,
+    blending: additive ? THREE.CustomBlending : THREE.NoBlending,
+    blendEquation: THREE.AddEquation,
+    blendSrc: THREE.OneFactor,
+    blendDst: THREE.OneFactor,
+    blendSrcAlpha: THREE.OneFactor,
+    blendDstAlpha: THREE.OneFactor,
+  });
+}
+
+export class FrameRenderer {
+  readonly renderer: THREE.WebGLRenderer;
+  readonly canvas: HTMLCanvasElement;
+  width = 0;
+  height = 0;
+  /** The WebGL extensions three.js asked the browser for and was given, in the order asked. */
+  readonly extensionsGiven: string[] = [];
+  /** Every extension name three.js asked for, given or not. */
+  readonly extensionsAsked: string[] = [];
+  sceneTarget!: THREE.WebGLRenderTarget;
+  private accum!: THREE.WebGLRenderTarget;
+  private final!: THREE.WebGLRenderTarget;
+  private readonly quad: THREE.Mesh;
+  private readonly quadScene = new THREE.Scene();
+  private readonly quadCamera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+  private readonly addMaterial: THREE.RawShaderMaterial;
+  private readonly gradeMaterial: THREE.RawShaderMaterial;
+  private readonly copyMaterial: THREE.RawShaderMaterial;
+  /** Counts of the last frame drawn: draw calls and triangles over all its passes and samples. */
+  lastFrame = { calls: 0, triangles: 0, samples: 0 };
+
+  constructor(canvas: HTMLCanvasElement) {
+    this.canvas = canvas;
+    const gl = canvas.getContext('webgl2', {
+      antialias: false, alpha: false, depth: false, stencil: false, premultipliedAlpha: false,
+      preserveDrawingBuffer: true, powerPreference: 'default', desynchronized: false,
+    });
+    if (!gl) throw new Error('This browser gives no WebGL2 context, and the world is drawn with WebGL2.');
+    // Keep the list of extensions the render path touches (Phase 0 records it and drops what is not portable).
+    const ask = gl.getExtension.bind(gl);
+    gl.getExtension = ((name: string) => {
+      const got = ask(name);
+      if (!this.extensionsAsked.includes(name)) this.extensionsAsked.push(name);
+      if (got && !this.extensionsGiven.includes(name)) this.extensionsGiven.push(name);
+      return got;
+    }) as typeof gl.getExtension;
+
+    this.renderer = new THREE.WebGLRenderer({ canvas, context: gl, antialias: false, alpha: false, preserveDrawingBuffer: true });
+    this.renderer.setPixelRatio(1);
+    this.renderer.autoClear = false;
+    this.renderer.toneMapping = THREE.NoToneMapping;
+    this.renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
+    this.renderer.info.autoReset = false;
+    this.renderer.shadowMap.enabled = true;
+    this.renderer.shadowMap.type = THREE.PCFShadowMap;
+    this.renderer.shadowMap.autoUpdate = false;
+    this.renderer.debug.checkShaderErrors = true;
+    if (!this.extensionsGiven.includes('EXT_color_buffer_float') && !this.extensionsGiven.includes('EXT_color_buffer_half_float')) {
+      throw new Error('This browser cannot draw into a half-float buffer (EXT_color_buffer_float), and the samples are accumulated in one.');
+    }
+
+    this.quad = new THREE.Mesh(fullscreenTriangle());
+    this.quad.frustumCulled = false;
+    this.quadScene.add(this.quad);
+    this.addMaterial = passMaterial(ADD_FRAG, { tColor: { value: null }, uWeight: { value: 1 } }, true);
+    this.gradeMaterial = passMaterial(GRADE_FRAG, {
+      tAccum: { value: null }, uResolution: { value: new THREE.Vector2(1, 1) }, uExposure: { value: 1 },
+      uShadowTint: { value: new THREE.Vector3(1, 1, 1) }, uHighlightTint: { value: new THREE.Vector3(1, 1, 1) },
+      uSaturation: { value: 1 }, uContrast: { value: 1 }, uVignette: { value: 0 }, uPlain: { value: 0 },
+    });
+    this.copyMaterial = passMaterial(COPY_FRAG, { tColor: { value: null } });
+    this.setSize(canvas.width || 1280, canvas.height || 720);
+  }
+
+  /** The drawing buffer and every buffer behind it, in real pixels: one device pixel to one picture pixel. */
+  setSize(width: number, height: number): void {
+    if (!Number.isInteger(width) || !Number.isInteger(height) || width < 16 || height < 16) throw new Error(`A picture size is two whole numbers of 16 or more; got ${width}x${height}.`);
+    const max = this.renderer.capabilities.maxTextureSize;
+    if (width > max || height > max) throw new Error(`${width}x${height} is over this machine's largest texture (${max}).`);
+    if (width === this.width && height === this.height) return;
+    this.width = width;
+    this.height = height;
+    this.renderer.setSize(width, height, false);
+    this.canvas.style.width = `${width}px`;
+    this.canvas.style.height = `${height}px`;
+    for (const t of [this.sceneTarget, this.accum, this.final]) t?.dispose();
+    this.sceneTarget?.depthTexture?.dispose();
+    const half = { type: THREE.HalfFloatType, format: THREE.RGBAFormat, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, generateMipmaps: false, colorSpace: THREE.NoColorSpace };
+    this.sceneTarget = new THREE.WebGLRenderTarget(width, height, { ...half, depthBuffer: true, stencilBuffer: false, samples: 0 });
+    const depth = new THREE.DepthTexture(width, height, THREE.UnsignedIntType);
+    depth.minFilter = THREE.NearestFilter;
+    depth.magFilter = THREE.NearestFilter;
+    this.sceneTarget.depthTexture = depth;
+    this.accum = new THREE.WebGLRenderTarget(width, height, { ...half, depthBuffer: false, stencilBuffer: false, samples: 0 });
+    this.final = new THREE.WebGLRenderTarget(width, height, {
+      type: THREE.UnsignedByteType, format: THREE.RGBAFormat, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter,
+      generateMipmaps: false, colorSpace: THREE.NoColorSpace, depthBuffer: false, stencilBuffer: false, samples: 0,
+    });
+  }
+
+  /** Draws a fullscreen pass with a material into a target (null is the canvas). */
+  pass(material: THREE.Material, target: THREE.WebGLRenderTarget | null): void {
+    this.quad.material = material;
+    this.renderer.setRenderTarget(target);
+    this.renderer.render(this.quadScene, this.quadCamera);
+  }
+
+  /**
+   * Draws one frame: every sample of the tier at its own pixel offset, lens point and shutter time,
+   * summed in linear light, then the grade once. `shutter` is how long the shutter is open, in seconds.
+   * A diagnostic view is one sample at the pixel's middle, with no grade.
+   */
+  draw(scene: DrawableScene, opts: { time: number; samples: readonly Sample[]; shutter: number; diagnostic?: string | null }): void {
+    const { renderer, width, height } = this;
+    const diagnostic = opts.diagnostic ?? null;
+    const samples = diagnostic ? [{ index: 0, count: 1, pixel: [0, 0] as [number, number], lens: [0, 0] as [number, number], shutter: 0, dither: 0.5, weight: 1 }] : opts.samples;
+    renderer.info.reset();
+    renderer.setRenderTarget(this.accum);
+    renderer.setClearColor(0x000000, 0);
+    renderer.clear(true, false, false);
+
+    scene.setTime(opts.time + 0.5 * opts.shutter * (samples.length > 1 ? 1 : 0));
+    scene.beginFrame(this, opts.time, samples.length);
+
+    const right = new THREE.Vector3();
+    const up = new THREE.Vector3();
+    const forward = new THREE.Vector3();
+    const focus = new THREE.Vector3();
+    for (const sample of samples) {
+      const time = opts.time + sample.shutter * opts.shutter;
+      scene.setTime(time);
+      const camera = scene.camera;
+      camera.aspect = width / height;
+      camera.updateMatrixWorld(true);
+      const r = scene.lens.apertureM;
+      if (r > 0 && (sample.lens[0] !== 0 || sample.lens[1] !== 0)) {
+        right.setFromMatrixColumn(camera.matrixWorld, 0);
+        up.setFromMatrixColumn(camera.matrixWorld, 1);
+        forward.setFromMatrixColumn(camera.matrixWorld, 2).negate();
+        focus.copy(camera.position).addScaledVector(forward, scene.lens.focusM);
+        camera.position.addScaledVector(right, sample.lens[0] * r).addScaledVector(up, sample.lens[1] * r);
+        camera.lookAt(focus);
+      }
+      if (sample.pixel[0] !== 0 || sample.pixel[1] !== 0) camera.setViewOffset(width, height, sample.pixel[0], sample.pixel[1], width, height);
+      else camera.clearViewOffset();
+      camera.updateProjectionMatrix();
+      camera.updateMatrixWorld(true);
+      const ctx: SampleContext = {
+        frame: this, sample, time, width, height, camera, sceneTarget: this.sceneTarget, diagnostic,
+        accumulate: (material?: THREE.RawShaderMaterial) => {
+          const m = material ?? this.addMaterial;
+          if (m === this.addMaterial) this.addMaterial.uniforms.tColor.value = this.sceneTarget.texture;
+          m.uniforms.uWeight.value = sample.weight;
+          this.pass(m, this.accum);
+        },
+      };
+      scene.drawSample(ctx);
+      camera.clearViewOffset();
+      camera.updateProjectionMatrix();
+    }
+
+    const g = scene.grade;
+    const u = this.gradeMaterial.uniforms;
+    u.tAccum.value = this.accum.texture;
+    u.uResolution.value.set(width, height);
+    u.uExposure.value = g.exposure;
+    u.uShadowTint.value.set(...g.shadowTint);
+    u.uHighlightTint.value.set(...g.highlightTint);
+    u.uSaturation.value = g.saturation;
+    u.uContrast.value = g.contrast;
+    u.uVignette.value = g.vignette;
+    u.uPlain.value = diagnostic ? 1 : 0;
+    this.pass(this.gradeMaterial, this.final);
+    this.copyMaterial.uniforms.tColor.value = this.final.texture;
+    this.pass(this.copyMaterial, null);
+    renderer.setRenderTarget(null);
+    this.lastFrame = { calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, samples: samples.length };
+  }
+
+  /** The finished frame as 8-bit RGB, rows from the top down. */
+  readRgb(): Uint8Array {
+    const { width, height } = this;
+    const rgba = new Uint8Array(width * height * 4);
+    this.renderer.readRenderTargetPixels(this.final, 0, 0, width, height, rgba);
+    const rgb = new Uint8Array(width * height * 3);
+    for (let y = 0; y < height; y += 1) {
+      let src = (height - 1 - y) * width * 4;
+      let dst = y * width * 3;
+      for (let x = 0; x < width; x += 1) {
+        rgb[dst] = rgba[src];
+        rgb[dst + 1] = rgba[src + 1];
+        rgb[dst + 2] = rgba[src + 2];
+        src += 4;
+        dst += 3;
+      }
+    }
+    return rgb;
+  }
+
+  /** What the graphics side is, for info() and the caps record. */
+  describe(): { renderer: string; vendor: string; version: string; maxTextureSize: number; maxSamples: number; extensionsUsed: string[]; extensionsAsked: string[] } {
+    const gl = this.renderer.getContext() as WebGL2RenderingContext;
+    const dbg = gl.getExtension('WEBGL_debug_renderer_info');
+    return {
+      renderer: String(dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER)),
+      vendor: String(dbg ? gl.getParameter(dbg.UNMASKED_VENDOR_WEBGL) : gl.getParameter(gl.VENDOR)),
+      version: String(gl.getParameter(gl.VERSION)),
+      maxTextureSize: this.renderer.capabilities.maxTextureSize,
+      maxSamples: gl.getParameter(gl.MAX_SAMPLES) as number,
+      extensionsUsed: this.extensionsGiven.filter((n) => n !== 'WEBGL_debug_renderer_info'),
+      extensionsAsked: this.extensionsAsked.filter((n) => n !== 'WEBGL_debug_renderer_info'),
+    };
+  }
+}
