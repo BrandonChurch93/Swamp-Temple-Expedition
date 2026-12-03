@@ -352,6 +352,12 @@ def unwrap(objs):
         bpy.context.view_layer.objects.active = wears[0]
         bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_mode(type='FACE')
         bpy.ops.uv.smart_project(angle_limit=rad(S['angleDeg']), island_margin=S['islandGap01']); bpy.ops.object.mode_set(mode='OBJECT')
+        m = S['marginPx'] / S['px'].get(kind, S['px']['default'])       # every place is drawn in from the sheet's rim by the margin: a sheet is read with its far rim beside its near one
+        for o in wears:
+            i = [k.material for k in o.material_slots].index(mat); uv = o.data.uv_layers.active.data
+            for f in o.data.polygons:
+                if f.material_index != i: continue
+                for li in f.loop_indices: uv[li].uv = (m + uv[li].uv[0] * (1 - 2 * m), m + uv[li].uv[1] * (1 - 2 * m))
 
 def sheets(objs, folder):
     """Bakes the layers of wear into one colour sheet for each material, by the faces' own places in it, and writes each beside
@@ -442,7 +448,7 @@ def main():
         record['machete']['bytes'] = write([mach], os.path.join(out, 'machete.glb')); record['sheath']['bytes'] = write([she], os.path.join(out, 'sheath.glb'))
         record['lantern']['bytes'] = write([lan, flame], os.path.join(out, 'lantern.glb'))
     if sheet: record['maps'] = sheets([mach, she, lan], sheet)
-    if out: json.dump(record, open(os.path.join(out, 'tools.nodes.json'), 'w'), indent=1)
+    if out: json.dump(record, open(os.path.join(out, T['sheets']['record']), 'w'), indent=1)
     print('TOOLS', json.dumps(record))
     shots = flag('render')
     if shots:

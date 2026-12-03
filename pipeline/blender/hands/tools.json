@@ -1255,6 +1255,13 @@
   "marginPxNote": "How far a face's colour is carried past its edge in the sheet, in pixels, so that no seam shows where the sheet is read small.",
   "angleDeg": 66.0,
   "islandGap01": 0.01,
-  "reads": "sRGB, 8 bits a channel; the surface's own colour with its wear, no light, shadow, moss or wet in it; row 0 of the file is v = 1; it lies on the faces' own places (TEXCOORD_0 inside one tile) and does not tile; made by rule from the layers of wear in pipeline/blender/hands/tools.json"
+  "reads": "sRGB, 8 bits a channel; the surface's own colour with its wear, no light, shadow, moss or wet in it; row 0 of the file is v = 1; it lies on the faces' own places (TEXCOORD_0 inside one tile) and does not tile; made by rule from the layers of wear in pipeline/blender/hands/tools.json",
+  "record": "tools.nodes.json",
+  "recordNote": "The record tools.py writes beside the model files; its rows under maps are in the form the look's table reads.",
+  "plainName": "^[A-Za-z0-9_-][A-Za-z0-9._-]*$",
+  "plainNameNote": "What the look takes for a sheet's name (src/world/maps.ts, PLAIN_NAME): a plain file name of the table's own folder.",
+  "bitsAChannel": 8,
+  "handInMostBytes": 10000000,
+  "handInMostBytesNote": "The lead's ruling of 9:07 AM MT, Dec 3, 2026: no file over 10 MB comes to agent/hands from the bake."
  }
 }
