@@ -193,12 +193,13 @@ export async function startShowcase(o: StartOptions): Promise<void> {
         rigGreyShare01: config.engine.standInRigGreyShare01,
         roundSides: config.engine.standInRoundSidesCount,
         ...(wordsOff ? {} : { words: wordsNumbers(config.engine) }),
+      // The drawer's last argument: it asks the page's tier by its name each time it lays the list, and draws a thing from the file it names for that tier.
       }, new ModelsDrawer(new URL('.', window.location.href).href, async (address) => {
         // A model's file is a file of the site itself, read once.
         const answer = await fetch(address);
         if (!answer.ok) throw new Error(`the site answered ${answer.status}`);
         return answer.arrayBuffer();
-      }, seam?.look?.dressModel ? (thing, object) => seam.look!.dressModel!(thing, object) : null), seam?.look ?? null)
+      }, seam?.look?.dressModel ? (thing, object) => seam.look!.dressModel!(thing, object) : null, () => tier), seam?.look ?? null)
     : null;
   /** The run of the world: the state at a tick. It keeps the state once a second of ticks, so that a tick out of order is near. */
   let run: WorldRun<unknown, unknown> | null = null;

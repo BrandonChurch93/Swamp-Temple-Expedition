@@ -99,6 +99,17 @@ describe('the drawing contract', () => {
     ]);
   });
 
+  it('takes a built model with a file for a tier beside its file, and names one whose files by tier are not a path under each name', () => {
+    const model = { is: 'model' as const, part: 'small.idol', unit, standIn: false as const, file: 'public/models/small/idol.glb', pose: { p: [0, 0, 0] as [number, number, number], q: NO_TURN } };
+    expect(faultsOf([{ ...model, files: { rough: 'public/models/small/idol-rough.glb', preview: 'public/models/small/idol-preview.glb' } }], units)).toEqual([]);
+    expect(faultsOf([{ ...model, files: {} }], units)).toEqual([]);
+    const fault = ['thing 0 (small.idol): its files by tier are not one path under each name'];
+    expect(faultsOf([{ ...model, files: { rough: '' } }], units)).toEqual(fault);
+    expect(faultsOf([{ ...model, files: { rough: 7 } } as never], units)).toEqual(fault);
+    expect(faultsOf([{ ...model, files: ['public/models/small/idol-rough.glb'] } as never], units)).toEqual(fault);
+    expect(faultsOf([{ ...model, files: null } as never], units)).toEqual(fault);
+  });
+
   it('carries no three.js type across the line between two folders, and reads no clock and no random number', () => {
     const text = readFileSync(resolve(__dirname, 'draw.ts'), 'utf8');
     expect(text).not.toMatch(/from\s+['"]three['"]|import\s*\(/);

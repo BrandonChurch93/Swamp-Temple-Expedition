@@ -1752,6 +1752,72 @@ describe('the world on the page', () => {
     expect(mean(graded.rgb, filled)[0]).toBeLessThan(mean(bare.rgb, filled)[0] - 20);
   });
 
+  test('a built model that names a file for a tier is drawn from the file of the page\'s tier, and from the new tier\'s once the tier is changed; at a tier it does not name it is drawn from its own file, and a tier\'s file that is not there is said by its own name', async () => {
+    const { sheetGlb } = await import('./small-world/glb.mjs');
+    const { PUBLIC_DIR, MODEL_ENDING } = await import('../../src/core/models.ts');
+    const { MODEL_WORD } = await import('./small-world/small-world.ts');
+    const folder = 'models-of-the-tests';
+    mkdirSync(join(dirs.light, folder), { recursive: true });
+    // Three files of one sheet, told apart by their colour: the thing's own file warm, one tier's blue, one tier's green.
+    const sheets = { own: [0.9, 0.5, 0.1], blue: [0.1, 0.3, 0.9], green: [0.1, 0.9, 0.2] };
+    for (const [name, colour] of Object.entries(sheets)) writeFileSync(join(dirs.light, folder, `tier-${name}${MODEL_ENDING}`), sheetGlb({ colour, normal: [0, 0, 1] }));
+    const file = (name) => `${PUBLIC_DIR}/${folder}/tier-${name}${MODEL_ENDING}`;
+    const [far, dome] = CONFIG.look.lightGroups;
+    const tiers = Object.keys(CONFIG.tiers).filter((name) => typeof CONFIG.tiers[name] === 'object');
+    expect(tiers.length).toBeGreaterThanOrEqual(3);
+    // The first two tiers of the config get a file of their own; the last is not named and is drawn from the thing's file.
+    const [first, second] = tiers;
+    const last = tiers[tiers.length - 1];
+    const lights = { [MODEL_WORD.far]: far, [MODEL_WORD.dome]: dome };
+    const view = Object.keys(CONFIG.views)[0];
+    const at = async (query, order) => {
+      const { page, said } = await worldPage(query);
+      const got = await page.evaluate(async ({ view, order }) => {
+        const out = [];
+        for (const tier of order) {
+          if (tier !== null) window.showcase.setTier(tier);
+          await window.showcase.still(view);
+          out.push({ tier, base64: window.showcase.pixels().base64, drawn: window.showcase.info().scene.modelsDrawn, models: window.showcase.info().scene.models });
+        }
+        return out;
+      }, { view, order });
+      return { frames: got.map((one) => ({ ...one, rgb: Buffer.from(one.base64, 'base64') })), said };
+    };
+    // The largest of the three channels over the pixels the model changes: which sheet stands there.
+    const sheetOf = (rgb, bare) => {
+      const sum = [0, 0, 0];
+      let count = 0;
+      for (let i = 0; i < rgb.length; i += 3) {
+        if (rgb[i] === bare[i] && rgb[i + 1] === bare[i + 1] && rgb[i + 2] === bare[i + 2]) continue;
+        count += 1;
+        for (let c = 0; c < 3; c += 1) sum[c] += rgb[i + c];
+      }
+      return { count, most: count === 0 ? null : ['red', 'green', 'blue'][sum.indexOf(Math.max(...sum))] };
+    };
+    const order = [first, last, second, first];
+    const bare = await at({}, order);
+    const byTier = await at({ [MODEL_WORD.key]: file('own'), [MODEL_WORD.files]: `${first}:${file('blue')},${second}:${file('green')}`, ...lights }, order);
+    const seen = byTier.frames.map((frame, i) => ({ tier: frame.tier, ...sheetOf(frame.rgb, bare.frames[i].rgb) }));
+    for (const one of seen) expect(one.count, one.tier).toBeGreaterThan(SIZE.width * SIZE.height * 0.005);
+    // The tier's own file, the thing's file where the tier names none, and the first tier's again when the page comes back to it.
+    expect(seen.map((one) => [one.tier, one.most])).toEqual([[first, 'blue'], [last, 'red'], [second, 'green'], [first, 'blue']]);
+    // One thing in the list at every tier, drawn each time, nothing failed.
+    for (const frame of byTier.frames) {
+      expect(frame.models, frame.tier).toBe(1);
+      expect(frame.drawn, frame.tier).toEqual({ named: 1, drawn: 1, loading: 0, failed: [], lightGroups: [far, dome], lookWithout: [] });
+    }
+    expect(byTier.said).toEqual([]);
+    // A thing that names no file by tier is drawn from its file at every tier.
+    const plain = await at({ [MODEL_WORD.key]: file('own'), ...lights }, order);
+    expect(plain.frames.map((frame, i) => sheetOf(frame.rgb, bare.frames[i].rgb).most)).toEqual(['red', 'red', 'red', 'red']);
+    // A tier's file that is not there: at that tier the thing is not drawn and the file is said by its own name; at another tier it is drawn.
+    const missing = await at({ [MODEL_WORD.key]: file('own'), [MODEL_WORD.files]: `${first}:${file('none')}`, ...lights }, [first, last]);
+    expect(missing.frames[0].drawn).toMatchObject({ named: 1, drawn: 0, loading: 0, failed: [{ file: file('none'), why: expect.stringMatching(/404/) }] });
+    expect(missing.frames[0].rgb.equals(bare.frames[0].rgb)).toBe(true);
+    expect(missing.frames[1].drawn).toMatchObject({ named: 1, drawn: 1, loading: 0, failed: [] });
+    expect(sheetOf(missing.frames[1].rgb, bare.frames[1].rgb).most).toBe('red');
+  });
+
   test('the look is told the tier by its name before every frame: the page\'s tier with its count of samples, and the same name with one sample where a diagnostic view is drawn, so that a number kept by tier is never found by the count', async () => {
     const { LOOK_WORD, LOOK_SEEN } = await import('./small-world/small-look.ts');
     const tiers = Object.keys(CONFIG.tiers).filter((name) => typeof CONFIG.tiers[name] === 'object');

@@ -10,7 +10,11 @@
 //
 // A first version. It draws a model with the material its file gives it (colour, normal and the other maps
 // of glTF) under the lights of the kinds `far` and `dome`. Not built here: KTX2 maps, meshopt, skeletons and
-// actions, the two sets by tier, a material of the look's own, and the flat view's curve in a session.
+// actions, a material of the look's own, and the flat view's curve in a session.
+//
+// A thing may name a file for a tier beside its `file` (./draw.ts, `files`): the drawer is told the page's tier
+// by its name each time it lays a list, and loads and draws that tier's file (the lead's ruling of 4:21 PM MT,
+// Dec 3, 2026). The list is the same at every tier; the scene that hands it in is not told the tier.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { clone as cloneWithSkeleton } from 'three/examples/jsm/utils/SkeletonUtils.js';
@@ -125,16 +129,26 @@ export class ModelsDrawer {
   private readonly loader = new GLTFLoader();
   private readonly read: ModelReader;
   private readonly base: string;
+  /** The name of the page's tier, asked each time a list is laid; null where the page has none to tell. */
+  private readonly tierOf: (() => string) | null;
 
   /**
    * `base` is the address the site's files are taken from (the page's own folder); `read` fetches a file's
-   * bytes from an address under it. Both are handed in: the drawer names no place of its own.
+   * bytes from an address under it. Both are handed in: the drawer names no place of its own. `tierOf` gives
+   * the name of the page's tier at the time it is asked: a thing that names a file for that tier is drawn from it.
    */
-  constructor(base: string, read: ModelReader, dressOf: ((thing: BuiltModel, object: THREE.Object3D) => void) | null = null) {
+  constructor(base: string, read: ModelReader, dressOf: ((thing: BuiltModel, object: THREE.Object3D) => void) | null = null, tierOf: (() => string) | null = null) {
     this.base = base;
     this.read = read;
     this.dressOf = dressOf;
+    this.tierOf = tierOf;
     this.group.add(this.lights);
+  }
+
+  /** The file a thing is drawn from now: the one it names for the page's tier, else its `file`. */
+  private fileOf(thing: BuiltModel): string {
+    const tier = this.tierOf === null ? null : this.tierOf();
+    return tier !== null && thing.files !== undefined && Object.hasOwn(thing.files, tier) ? thing.files[tier] : thing.file;
   }
 
   private load(file: string): Loaded {
@@ -205,9 +219,11 @@ export class ModelsDrawer {
     for (const thing of models) {
       const key = keyOf(thing);
       seen.add(key);
-      const file = this.load(thing.file);
+      // The file of the page's tier: where the tier has changed since the thing was placed, it is placed again from the new one.
+      const drawn = this.fileOf(thing);
+      const file = this.load(drawn);
       let placed = this.placed.get(key);
-      if (placed && (placed.file !== thing.file || placed.thing.node !== thing.node)) {
+      if (placed && (placed.file !== drawn || placed.thing.node !== thing.node)) {
         this.drop(key);
         placed = undefined;
       }
@@ -215,16 +231,17 @@ export class ModelsDrawer {
         // The shapes and the maps are the file's own, shared by every thing that names it; each thing has its own place.
         const root = shapesOf(file.scene!, thing.node);
         if (root === null) {
-          this.without.set(key, { file: thing.file, node: thing.node!, why: `it holds no node named "${thing.node}"` });
+          this.without.set(key, { file: drawn, node: thing.node!, why: `it holds no node named "${thing.node}"` });
           continue;
         }
         root.userData = { ...root.userData, part: thing.part, unit: thing.unit, piece: thing.piece ?? null, standIn: false };
         if (this.dressOf) {
           try {
-            this.dressOf(thing, root);
+            // The look finds a model's sheets by its file: it is handed the thing with the file that is drawn.
+            this.dressOf(drawn === thing.file ? thing : { ...thing, file: drawn }, root);
           } catch (e) {
             // The look has no material for a surface of this model: it is not drawn, and the look's words are kept.
-            this.without.set(key, { file: thing.file, ...(thing.node === undefined ? {} : { node: thing.node }), why: `the look does not dress it: ${String((e as Error)?.message ?? e).split('\n')[0]}` });
+            this.without.set(key, { file: drawn, ...(thing.node === undefined ? {} : { node: thing.node }), why: `the look does not dress it: ${String((e as Error)?.message ?? e).split('\n')[0]}` });
             continue;
           }
         }
@@ -236,7 +253,7 @@ export class ModelsDrawer {
           if ((o as THREE.SkinnedMesh).isSkinnedMesh) o.frustumCulled = false;
           if ((o as THREE.Bone).isBone) bones.set(nameInFile(o), { bone: o, p: o.position.clone(), q: o.quaternion.clone() });
         });
-        placed = { file: thing.file, thing, root, own, flat: new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }), bones };
+        placed = { file: drawn, thing, root, own, flat: new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }), bones };
         this.placed.set(key, placed);
         this.group.add(root);
       }
@@ -245,7 +262,7 @@ export class ModelsDrawer {
         ModelsDrawer.place(placed.root, thing.pose);
         const lacking = ModelsDrawer.bend(placed, thing);
         if (lacking !== null) {
-          this.without.set(key, { file: thing.file, why: lacking });
+          this.without.set(key, { file: drawn, why: lacking });
           this.drop(key);
         }
       }
@@ -292,12 +309,12 @@ export class ModelsDrawer {
 
   /** Resolves once every file the shown list names is loaded or has failed, and the list is laid again with them. */
   async settled(): Promise<void> {
-    await Promise.all(this.models.map((thing) => this.load(thing.file).done));
+    await Promise.all(this.models.map((thing) => this.load(this.fileOf(thing)).done));
   }
 
   /** True where a file of the shown list is still on its way. */
   get loading(): boolean {
-    return this.models.some((thing) => this.load(thing.file).state === 'loading');
+    return this.models.some((thing) => this.load(this.fileOf(thing)).state === 'loading');
   }
 
   /**
@@ -321,7 +338,7 @@ export class ModelsDrawer {
 
   /** The models of the shown list: how many it names, how many are drawn, and the files that failed, with the reason. */
   describe(): { named: number; drawn: number; loading: number; failed: { file: string; why: string; node?: string }[]; lightGroups: string[] } {
-    const files = [...new Set(this.models.map((thing) => thing.file))];
+    const files = [...new Set(this.models.map((thing) => this.fileOf(thing)))];
     return {
       named: this.models.length,
       drawn: this.models.filter((thing) => this.placed.has(keyOf(thing))).length,
