@@ -539,10 +539,18 @@ describe('the words at the way forward that is shut', () => {
   /** No line stands inside or behind a solid: from his eyes the way to every point of it is clear of every solid of the layout. */
   const onPlan = (w: Walk, at: Vec3): number => Math.hypot(at[0] - w.state.walker.head.p[0], at[2] - w.state.walker.head.p[2]);
   /** No line stands in or behind a solid, ever (the lead's ruling of Dec 3, 2026, 10:12 AM MT: a solid goes before the least distance). */
+  /** Half the height of a line's letters beyond one of its points, on his sight of that point: where an edge of letters turned to his eyes can lie. */
+  const edgeOf = (eyes: Vec3, p: Vec3, letterHighM: number): Vec3 => {
+    const far = Math.hypot(p[0] - eyes[0], p[2] - eyes[2]);
+    return far > 0 ? [p[0] + ((p[0] - eyes[0]) / far) * (letterHighM / 2), p[1], p[2] + ((p[2] - eyes[2]) / far) * (letterHighM / 2)] : p;
+  };
   const clearOfSolids = (w: Walk, m: Message): void => {
     const eyes = w.state.walker.head.p;
+    // The engine turns the letters to his eyes, so an edge of a line over or under his eyes lies farther from him than
+    // its middle: each point is held clear half the height of the line's letters beyond it, on his sight of it.
     for (const p of linePoints(w.world, m.at as Vec3, eyes, m.text, m.letterHeightM)) {
-      for (const s of solids) { const part = insideSolid(eyes, p, s); expect(part === null || part[0] <= 0, `${m.id} behind or in "${s.name}"`).toBe(true); }
+      const edge = edgeOf(eyes, p, m.letterHeightM);
+      for (const s of solids) { const part = insideSolid(eyes, edge, s); expect(part === null || part[0] <= 0, `${m.id} behind or in "${s.name}", or an edge of its letters`).toBe(true); }
     }
   };
   /** Two lines of the shut way in his view: one over the other with a line's step between, wherever they stand across his view. */
@@ -784,7 +792,7 @@ describe('the words at the way forward that is shut', () => {
           const k = n.wordsNearLeastM / onPlan(x, at);
           const out: Vec3 = [eyes[0] + (at[0] - eyes[0]) * k, at[1], eyes[2] + (at[2] - eyes[2]) * k];
           const high = letterM * Math.min(1, Math.hypot(out[0] - eyes[0], out[1] - eyes[1], out[2] - eyes[2]) / readM);
-          expect(linePoints(x.world, out, eyes, m.text, high).some((p) => hiddenAt(eyes, p)), `${m.id} stands ${onPlan(x, at)} m from his eyes, nearer than the least distance, with no solid at that distance`).toBe(true);
+          expect(linePoints(x.world, out, eyes, m.text, high).some((p) => hiddenAt(eyes, edgeOf(eyes, p, high))), `${m.id} stands ${onPlan(x, at)} m from his eyes, nearer than the least distance, with no solid at that distance for it or an edge of its letters`).toBe(true);
           // And it stands before the face by no more than the solid asks: within the height of a letter at reading distance.
           expect(nearestOn(curtainOf(x), at).awayM, `${m.id} before the face`).toBeGreaterThan(0);
         }

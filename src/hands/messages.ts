@@ -235,7 +235,13 @@ export function wordsOf(world: World, table: Walker, things: Record<string, Thin
    */
   const shareOf = (at: Vec3): number => Math.min(1, Math.hypot(at[0] - eyes[0], at[1] - eyes[1], at[2] - eyes[2]) / numbers.readDistanceM);
   const heightAt = (at: Vec3): number => letterM * shareOf(at);
-  const cut = (at: Vec3, text: string): boolean => linePoints(world, at, eyes, text, heightAt(at)).some(hidden);
+  /**
+   * The engine turns a line's letters fully to his eyes, so the lower edge of a line that stands over his eyes, and
+   * the upper edge of one under them, lie farther from him than its middle. A line is therefore held clear of a solid
+   * half the height of its letters beyond each of its points, on his sight of that point: no edge of it dips into a face.
+   */
+  const beyond = (p: Vec3, byM: number): Vec3 => { const [dx, dz] = [p[0] - eyes[0], p[2] - eyes[2]]; const far = Math.hypot(dx, dz); return far > 0 ? [p[0] + (dx / far) * byM, p[1], p[2] + (dz / far) * byM] : p; };
+  const cut = (at: Vec3, text: string): boolean => { const high = heightAt(at); return linePoints(world, at, eyes, text, high).some((p) => hidden(beyond(p, high / 2))); };
   /**
    * The same ruling: in open air such a line never stands nearer to his eyes than hands.build.wordsNearLeastM,
    * measured on the plan. A solid goes before the least distance (the lead's ruling of Dec 3, 2026, 10:12 AM MT):
