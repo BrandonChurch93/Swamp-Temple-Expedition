@@ -47,15 +47,15 @@
     "note": "The skin of the body: rings of points round the spine from the nose to the tip of the tail. From the hips (trunkTo01 of sheet.json, measured) on, the top edge is the builder's own fall to the tip (tailTipTop01 of the height, STATED): on the sheet the tail is turned away from the eye and its heights there do not stand on the ground line of the body. The body's height is the sheet's (peakOverLength01 of sheet.json, measured), not the solid's. under01 is the underside over the ground as shares of that height, at shares of the length: the chin and the throat off the ground, the belly sagging onto it at the middle of the trunk, the tail lying low (STATED: the sheet's lower edge is not measured). tailRound and tailFlatOver01 square the section behind the hips: the tail has flat sides.",
     "rings": 170,
     "around": 28,
-    "topRound": 2.0,
-    "bellyRound": 2.6,
-    "bellyShare01": 0.45,
+    "topRound": 1.9,
+    "bellyRound": 2.9,
+    "bellyShare01": 0.33,
     "tailTipWidth01": 0.05,
     "scuteRoom01": 0.09,
     "noseRound01": 0.04,
     "noseSmall01": 0.4,
     "tailTipTop01": 0.14,
-    "tailEase": 1.45,
+    "tailEase": 1.15,
     "thinnest01": 0.02,
     "under01": [
       [
@@ -243,8 +243,8 @@
     "frontLong01": 0.2,
     "hindLong01": 0.22,
     "thick01": 0.64,
-    "footLong01": 0.042,
-    "footWide01": 0.042,
+    "footLong01": 0.034,
+    "footWide01": 0.034,
     "around": 14,
     "radii01": [
       1.0,
@@ -256,8 +256,8 @@
     "rootUp01": 0.4,
     "footFlat01": 0.5,
     "capInside01": 0.2,
-    "frontAtTrunk01": 0.12,
-    "hindAtTrunk01": 0.88,
+    "frontAtTrunk01": 0.19,
+    "hindAtTrunk01": 0.92,
     "frontToes": 5,
     "hindToes": 4,
     "sideNames": [
@@ -270,7 +270,7 @@
       0.88
     ],
     "toesAcross01": 0.8,
-    "toeLong01": 0.045,
+    "toeLong01": 0.037,
     "toeInFoot01": 0.3,
     "toeSpread01": 1.1,
     "toeThick01": 0.85,
@@ -299,7 +299,7 @@
         0.34
       ],
       "footTurnDeg": 35,
-      "thick01": 0.74
+      "thick01": 0.9
     },
     "partNames": [
       "upper",
@@ -307,7 +307,7 @@
       "foot"
     ],
     "swell01": [
-      0.22,
+      0.3,
       0.14,
       0.0
     ],
@@ -505,7 +505,7 @@
         "from01": 0.33,
         "to01": 0.45,
         "count": 2.0,
-        "deep01": 0.16,
+        "deep01": 0.24,
         "ease": 0.6,
         "sharp": 1.2,
         "lowOnly": true,
