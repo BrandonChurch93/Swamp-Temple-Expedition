@@ -325,7 +325,7 @@ What the walker does to move on:
 - In `roots.cutWebs`:
   - `back` (`roots.cutWebs:back`): leads to `roots.rears`.
 - In `roots.rears`:
-  - `step back` (`roots.rears:step back`): leads to `roots.opening`.
+  - `step back` (`roots.rears:step back`): leads to `roots.opening`. It is a step of the feet, not a place: the two states are one place, and the walk sets it off when the walker's feet have gone the ground of one step (walk.stepLengthM) back, from where they stood as the table came to `roots.rears` or from the farthest forward they have stood there since.
   - `light spider` (`roots.rears:light:spider`): the walker stays in `roots.rears`. It asks for lantern in a hand.
 - In `roots.opening`:
   - `hit spider` (`roots.opening:hit:spider`): leads to `roots.rears`. It asks for machete in a hand. It is a hit on the spider; at the last hit it leads to `roots.fallen`. Cues: H04 "Machete through air", H15 "Blade into the spider" and C17 "Spider hurt".

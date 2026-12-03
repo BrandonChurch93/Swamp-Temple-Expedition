@@ -54,6 +54,8 @@ export type WalkConfig = ShowcaseConfig & {
   danger: { flashSeconds: number; returnCue: string; causes: DangerCause[] };
   walk: {
     eyeHeightM: number; bodyWidthM: number; walkSpeedMps: number; wadeSpeedMps: number; runSpeedMps: number;
+    /** The ground covered by one step (kit/12-SOUND.md: a footstep sounds every one of it). A step of the table is this long (types.ts, ActRow.step). */
+    stepLengthM: number;
     turn: { snapDegrees: number; smoothDegreesPerSecond: number };
     /** The walk's own numbers, each the build's starting number (config, walk.build). */
     build: WalkBuild;

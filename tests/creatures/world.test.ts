@@ -4,6 +4,8 @@
 // rig (./checks.ts) hold on the floors and among the walls the scenes hand in, and the alligator stays out of
 // the bed. The broken copy: a drawing handed in under a unit the config does not have; the checks' own broken
 // copies stand in ./spider.test.ts and in the tests below.
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { faultsOf } from '../../src/core/draw.ts';
 import { makeState, makeWorld, setBackPresets, slotOf, stepState, stillInputs } from '../../src/walk/state.ts';
@@ -16,10 +18,12 @@ import { drawing as spiderDrawing } from '../../src/creatures/spider/draw.ts';
 import { SPIDER, spiderNumbers, type SpiderSlot } from '../../src/creatures/spider/rig.ts';
 import { systems } from '../../src/creatures/systems.ts';
 import { bedFaults, bodyFaults, floorFaults, jointFaults, limitsOf, ontoWalkerFaults, reachFaults, slideFaults, spiderTicks, wallFaults, type SpiderTick } from './checks.ts';
-import { atCutWebs, fighter, run, sources } from './hall.ts';
+import { ROOT, atCutWebs, fighter, run, sources, takeOf } from './hall.ts';
 
 /** The longest fight of this test, in ticks: the test's own. */
 const FIGHT_TICKS = 2500;
+/** The name in the environment under which a file may be asked for, to hold the fight of this test as a take: the test's own. */
+const TAKE_FILE_ENV = 'CREATURES_FIGHT_TAKE';
 /** How many ticks past the spider's drop each preset is stepped: the test's own. */
 const PAST_DROP_TICKS = 60;
 
@@ -80,13 +84,37 @@ describe('the creatures in the world of every folder', () => {
     expect(hits.map((h) => h.hits)).toEqual(hits.map((_, i) => i + 1));
     expect(hits.at(-1)!.hits).toBe(hits.at(-1)!.of);
     expect(new Set(hits.map((h) => h.tick)).size).toBe(hits.length);
+    // The same fight as a take of the page, its inputs a list: played from the list alone it ends in the same state.
+    const take = takeOf(`setback.${n.states.webs}`, seed, ticks);
+    expect(take.inputs.length).toBeGreaterThan(1);
+    expect(take.inputs.length).toBeLessThan(ticks.length);
+    /** The state a list of written inputs ends in, each holding from its tick until the next. */
+    const played = (inputs: typeof take.inputs): string => {
+      let state = makeState(world, take.seed, take.preset);
+      let at = 0;
+      for (let i = 0; i < ticks.length; i += 1) {
+        while (at + 1 < inputs.length && inputs[at + 1].tick <= state.tick) at += 1;
+        const { tick: _tick, ...now } = inputs[at];
+        state = stepState(world, state, now).state;
+      }
+      return JSON.stringify(state);
+    };
+    expect(played(take.inputs)).toBe(JSON.stringify(last.state));
+    // Broken: the list without its last input ends elsewhere.
+    expect(played(take.inputs.slice(0, -1))).not.toBe(JSON.stringify(last.state));
+    // Asked for by the name of a file in the environment, the take is written there, for src/creatures/show.mjs to draw a tick of the fight from.
+    const file = process.env[TAKE_FILE_ENV];
+    if (file) {
+      mkdirSync(dirname(resolve(ROOT, file)), { recursive: true });
+      writeFileSync(resolve(ROOT, file), JSON.stringify({ ...take, hits: hits.map((h) => h.tick), fallen: last.state.tick }));
+    }
     // Broken: a world with one solid more, a pillar as wide as the body's box where the spider stands in the fight.
     const pillar = { id: 'a pillar of this test', shape: { kind: 'box' as const, centre: n.fight, size: n.body, turnYDeg: 0 } };
     const walled = { ...world, ground: { ...world.ground, solids: [...world.ground.solids, pillar] } };
     expect(wallFaults(walled, spiderTicks(ticks.slice(-1)), limitsOf()).join('\n')).toMatch(/mm inside the solid "a pillar of this test"/);
     // Broken: the walker of one tick stands where the spider's body is.
-    const at = ticks.findIndex((t) => t.spider.action === 'strike');
-    expect(ontoWalkerFaults(world, feet.map((t, i) => (i !== at ? t : { ...t, feet: t.spider.body.p }))).join('\n')).toMatch(/the spider's body is .* m from the walker/);
+    const struck = ticks.findIndex((t) => t.spider.action === 'strike');
+    expect(ontoWalkerFaults(world, feet.map((t, i) => (i !== struck ? t : { ...t, feet: t.spider.body.p }))).join('\n')).toMatch(/the spider's body is .* m from the walker/);
   });
 
   it('the alligator never goes into the bed the scenes hand in: where it slides under, it stops short of it', () => {
