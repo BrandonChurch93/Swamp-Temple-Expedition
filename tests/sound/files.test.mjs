@@ -6,7 +6,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { FACTS, formatShape } from '../../pipeline/sound/lib/plan.mjs';
 import { writeTake, wavBytes, readWav } from '../../pipeline/sound/lib/wav.mjs';
-import { checkFile, checkSound, turnUpMaxOf } from '../../pipeline/sound/lib/checks.mjs';
+import { checkFile, checkSound } from '../../pipeline/sound/lib/checks.mjs';
 import { config, tonePcm, workDir, firstFormat, rateOf } from './helpers.mjs';
 
 const el = config.elevenlabs;
@@ -98,31 +98,52 @@ describe('the length, through the one writer, in both shapes the service sends',
 });
 
 describe('the 20 dB rule: a take that needs more than 20 dB of turn-up fails', () => {
-  const peakFor = (turnUpDb) => 10 ** ((config.mix.truePeakMaxDb - turnUpDb) / 20);
+  // The turn-up a take needs is counted from its own peak up to elevenlabs.checks.turnUpToPeakDb.
+  const c = el.checks;
+  const peakFor = (turnUpDb) => 10 ** ((c.turnUpToPeakDb - turnUpDb) / 20);
 
-  it('fails at more than 20 dB under the ceiling of the mix and passes at less', () => {
-    expect(FACTS.turnUpMaxDb).toBe(20);
-    const quiet = written({ api: 'sound', channels: 2, seconds: asked, peak: peakFor(22) }).checks;
-    expect(resultOf(quiet, 'turn-up').pass).toBe(false);
-    expect(quiet.failed).toContain('turn-up');
-    expect(quiet.measured.turnUpDb).toBeGreaterThan(20);
-    // It is not silent by elevenlabs.checks.peakMinDb, so the 20 dB rule alone fails it.
-    expect(resultOf(quiet, 'not silent').pass).toBe(true);
-    const loud = written({ api: 'sound', channels: 2, seconds: asked, peak: peakFor(18) }).checks;
+  it('the three numbers stand in the config, each with a note, and the manager\'s starting number is 20', () => {
+    expect(c.maxTurnUpDb).toBe(20);
+    for (const key of ['maxTurnUpDb', 'turnUpToPeakDb', 'turnDownToPeakDb']) {
+      expect(typeof c[key]).toBe('number');
+      expect(c[`${key}Note`]).toMatch(/starting number/);
+    }
+    expect(el.soundTest.reviewPeakDb).toBe(-3);
+    expect(el.soundTest.reviewPeakDbNote).toMatch(/starting number/);
+    // A quiet take can be mended, so the aim lies less than the bound above the floor of "not silent".
+    expect(c.turnUpToPeakDb - c.maxTurnUpDb).toBeLessThan(c.peakMinDb);
+  });
+
+  it('fails a take that needs more than the bound and passes one that needs less', () => {
+    const empty = written({ api: 'sound', channels: 2, seconds: asked, peak: peakFor(c.maxTurnUpDb + 2) }).checks;
+    expect(resultOf(empty, 'turn-up').pass).toBe(false);
+    expect(empty.failed).toContain('turn-up');
+    expect(empty.measured.turnUpDb).toBeGreaterThan(c.maxTurnUpDb);
+    // A quiet take: under elevenlabs.checks.peakMinDb as it came, and inside the bound, so a free
+    // turn-up mends it (addendum 005, rule 30) and the 20 dB rule does not fail it.
+    const quiet = written({ api: 'sound', channels: 2, seconds: asked, peak: peakFor(c.maxTurnUpDb - 2) }).checks;
+    expect(resultOf(quiet, 'turn-up').pass).toBe(true);
+    expect(quiet.failed).toEqual(['not silent']);
+    const loud = written({ api: 'sound', channels: 2, seconds: asked, peak: 0.5 }).checks;
     expect(resultOf(loud, 'turn-up').pass).toBe(true);
+    expect(resultOf(loud, 'turn-up').measured).toMatch(/^none /);
     expect(loud.passed).toBe(true);
   });
 
-  it('takes the bound from elevenlabs.checks.maxTurnUpDb once the config holds it (addendum 005, rule 31)', () => {
-    expect(turnUpMaxOf(config).db).toBe(config.elevenlabs.checks.maxTurnUpDb ?? FACTS.turnUpMaxDb);
+  it('reads the bound and the aim from the config and from nowhere else (addendum 005, rules 23 and 31)', () => {
+    const frames = Math.round(rateOf(firstFormat) * asked);
+    const sound = { sampleRate: rateOf(firstFormat), frames, fullScale: 1, channels: [Float32Array.from({ length: frames }, (_, i) => peakFor(14) * Math.sin(i / 20))] };
+    const row = { seconds: asked, type: 'shot' };
+    expect(checkSound(sound, row, config).failed).not.toContain('turn-up');
     const tighter = JSON.parse(JSON.stringify(config));
     tighter.elevenlabs.checks.maxTurnUpDb = 12;
-    expect(turnUpMaxOf(tighter)).toEqual({ db: 12, from: 'elevenlabs.checks.maxTurnUpDb' });
-    const frames = Math.round(rateOf(firstFormat) * asked);
-    const sound = { sampleRate: rateOf(firstFormat), frames, channels: [Float32Array.from({ length: frames }, (_, i) => peakFor(14) * Math.sin(i / 20))] };
-    const row = { seconds: asked, type: 'shot' };
     expect(checkSound(sound, row, tighter).failed).toContain('turn-up');
-    expect(checkSound(sound, row, config).failed).not.toContain('turn-up');
+    const higher = JSON.parse(JSON.stringify(config));
+    higher.elevenlabs.checks.turnUpToPeakDb = c.turnUpToPeakDb + 10;
+    expect(checkSound(sound, row, higher).failed).toContain('turn-up');
+    const none = JSON.parse(JSON.stringify(config));
+    delete none.elevenlabs.checks.maxTurnUpDb;
+    expect(checkSound(sound, row, none).failed).toContain('turn-up');
   });
 });
 

@@ -9,8 +9,6 @@ import { readConfig, rootPath } from '../../../tools/lib/config.mjs';
 export const FACTS = Object.freeze({
   // The manager's call of Dec 2, 2026, 11:06 PM MT, point 1: the blind description is not run.
   blindDescription: 'not run: withdrawn by the manager, Dec 2, 2026',
-  // The manager's call of Dec 2, 2026, 10:26 PM MT, point 3, last sentence (it stands by 11:06 PM MT).
-  turnUpMaxDb: 20,
   // MEASURED at the Desert build (the manager's call of Dec 2, 2026, 11:06 PM MT, point 3):
   // sound effects come in two channels, the speech model in one.
   channels: Object.freeze({ sound: 2, speech: 1 }),

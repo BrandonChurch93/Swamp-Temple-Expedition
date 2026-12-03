@@ -3,19 +3,9 @@
 // never that a sound is good.
 import { existsSync } from 'node:fs';
 import { decodeFile } from './wav.mjs';
-import { FACTS } from './plan.mjs';
 
 const db = (x) => (x > 0 ? 20 * Math.log10(x) : -Infinity);
 const round = (x, places = 2) => (Number.isFinite(x) ? Math.round(x * 10 ** places) / 10 ** places : x);
-
-// The bound of a turn-up (addendum 005, rule 31): elevenlabs.checks.maxTurnUpDb where the config holds it,
-// and until then the manager's starting number, kept in FACTS with its source.
-export function turnUpMaxOf(config) {
-  const key = config.elevenlabs?.checks?.maxTurnUpDb;
-  return typeof key === 'number' && Number.isFinite(key)
-    ? { db: key, from: 'elevenlabs.checks.maxTurnUpDb' }
-    : { db: FACTS.turnUpMaxDb, from: "the manager's starting number; the config holds no elevenlabs.checks.maxTurnUpDb yet" };
-}
 
 function peakOf(channels, from = 0, to = channels[0].length) {
   let peak = 0;
@@ -59,14 +49,17 @@ export function checkSound(sound, row, config) {
   const clipped = longestRun >= c.clipRunSamples;
   add('no clipping', !clipped, `longest run at full scale: ${longestRun} samples (a run of ${c.clipRunSamples} fails)`);
 
-  // Not silent, and the turn-up it would need to reach the ceiling of the mix.
+  // Not silent; and the turn-up the take would need (addendum 005, rules 30 and 31): from its own peak
+  // up to elevenlabs.checks.turnUpToPeakDb. More than elevenlabs.checks.maxTurnUpDb fails: a turn-up mends
+  // a quiet take, not an empty one. All three numbers are the config's.
   const peak = peakOf(channels);
   const peakDb = db(peak);
   add('not silent', peakDb > c.peakMinDb, `sample peak ${round(peakDb)} dB (must be above ${c.peakMinDb} dB)`);
-  const turnUp = config.mix.truePeakMaxDb - peakDb;
-  const turnUpMax = turnUpMaxOf(config);
-  add('turn-up', turnUp <= turnUpMax.db,
-    `${round(turnUp)} dB from its peak up to mix.truePeakMaxDb (${config.mix.truePeakMaxDb} dB); more than ${turnUpMax.db} dB fails (${turnUpMax.from})`);
+  const numbers = [c.maxTurnUpDb, c.turnUpToPeakDb, c.turnDownToPeakDb].every((n) => typeof n === 'number' && Number.isFinite(n));
+  const turnUp = c.turnUpToPeakDb - peakDb;
+  add('turn-up', numbers && turnUp <= c.maxTurnUpDb, !numbers
+    ? 'the config holds no number for elevenlabs.checks.maxTurnUpDb, turnUpToPeakDb or turnDownToPeakDb'
+    : `${turnUp > 0 ? `${round(turnUp)} dB` : 'none'} from its peak up to elevenlabs.checks.turnUpToPeakDb (${c.turnUpToPeakDb} dB); more than ${c.maxTurnUpDb} dB fails (elevenlabs.checks.maxTurnUpDb)`);
   const turnDown = !clipped && peakDb > config.mix.truePeakMaxDb;
 
   // The loudness of the whole take, measured on its samples (RMS), not as a judgement.
