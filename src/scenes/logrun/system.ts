@@ -11,6 +11,8 @@ import type { ActRow, WalkTable } from '../../walk/types.ts';
 import { topOf } from '../../walk/geometry.ts';
 import { areaOf, boundsOf, boxBetween, follow, groundOf, grown, report, slotAt, span, stateRow, thingActs, thingsOf, type Mechanism, type Reach, type Seen, type Thing } from './blockout.ts';
 
+import { inSceneForm } from './takes.ts';
+import type { ReachOf } from '../reach.ts';
 export const UNIT = 'logrun';
 
 /** The slot of the log run: the state of the table it last saw, the logs that lie fallen (their places in the layout's order), and whether the rest hang dead. */
@@ -139,3 +141,6 @@ export const system: System<LogRunSlot> = {
   // A set-back leaves the logs as they are: those that swing swing on, and a cut log stays down.
   putBack: (slot, back) => follow(mechanism, slot, back.world, back.row.to),
 };
+
+/** What a hand or a tool can reach here as the slot stands, in the form of src/scenes/reach.ts. */
+export const reach: ReachOf<LogRunSlot> = (slot, world) => inSceneForm(UNIT, reachOf(slot, world));

@@ -722,7 +722,12 @@
         "S13",
         "S14"
       ],
-      "pending": []
+      "pending": [],
+      "build": {
+        "note": "The escape's own numbers (src/scenes/escape/). Each the build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of the far scenes.",
+        "boatSpeedMps": 1.3,
+        "boatSpeedMpsNote": "The speed at which the wave carries the flat boat off along its line of world/layout.json, in metres a second, from the tick the walker boards it. The kit and the layout give the line and no speed; this is the walking speed of the config, so that the line of 34.8 m takes about 27 s. The build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/escape/ (Dec 3, 2026)."
+      }
     },
     "alligator": {
       "name": "The alligator",

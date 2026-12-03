@@ -1,0 +1,473 @@
+{
+  "unit": "heart",
+  "parts": [
+    {
+      "id": "heart.step-up-to-the-heart-1",
+      "name": "Step up to the heart 1",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/heart/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "heart.step-up-to-the-heart-2",
+      "name": "Step up to the heart 2",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/heart/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "heart.step-up-to-the-heart-3",
+      "name": "Step up to the heart 3",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/heart/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "heart.step-up-to-the-heart-4",
+      "name": "Step up to the heart 4",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/heart/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "heart.step-up-to-the-heart-5",
+      "name": "Step up to the heart 5",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/heart/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "heart.step-up-to-the-heart-6",
+      "name": "Step up to the heart 6",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/heart/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "heart.passage-wall-left",
+      "name": "Passage wall, left",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/heart/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "heart.passage-wall-right",
+      "name": "Passage wall, right",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/heart/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "heart.passage-roof",
+      "name": "Passage roof",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/heart/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "heart.passage-landing",
+      "name": "Passage landing",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/heart/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "heart.water-at-the-foot-of-the-steps",
+      "name": "Water at the foot of the steps",
+      "method": "Water",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/heart/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "heart.chamber-paving",
+      "name": "Chamber paving",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/heart/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "heart.chamber-wall-run-1",
+      "name": "Chamber wall, run 1",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/heart/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "heart.chamber-wall-run-2",
+      "name": "Chamber wall, run 2",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/heart/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "heart.chamber-wall-run-3",
+      "name": "Chamber wall, run 3",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/heart/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "heart.chamber-wall-run-4",
+      "name": "Chamber wall, run 4",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/heart/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "heart.chamber-wall-run-5",
+      "name": "Chamber wall, run 5",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/heart/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "heart.chamber-wall-run-6",
+      "name": "Chamber wall, run 6",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/heart/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "heart.chamber-wall-run-7",
+      "name": "Chamber wall, run 7",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/heart/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "heart.chamber-wall-run-8",
+      "name": "Chamber wall, run 8",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/heart/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "heart.chamber-wall-run-9",
+      "name": "Chamber wall, run 9",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/heart/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "heart.chamber-wall-run-10",
+      "name": "Chamber wall, run 10",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/heart/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "heart.chamber-wall-run-11",
+      "name": "Chamber wall, run 11",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/heart/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "heart.chamber-wall-run-12",
+      "name": "Chamber wall, run 12",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/heart/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "heart.chamber-wall-run-13",
+      "name": "Chamber wall, run 13",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/heart/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "heart.chamber-wall-run-14",
+      "name": "Chamber wall, run 14",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/heart/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "heart.chamber-wall-run-15",
+      "name": "Chamber wall, run 15",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/heart/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "heart.fluted-pier-near-left",
+      "name": "Fluted pier, near left",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/heart/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "heart.pier-with-roots-near-right",
+      "name": "Pier with roots, near right",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/heart/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "heart.giant-tree-of-the-heart-root-flare",
+      "name": "Giant tree of the heart, root flare",
+      "method": "Scenery from the pictures",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/heart/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "heart.giant-tree-of-the-heart-trunk",
+      "name": "Giant tree of the heart, trunk",
+      "method": "Scenery from the pictures",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/heart/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "heart.altar-under-the-tree",
+      "name": "Altar under the tree",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/heart/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "heart.idol",
+      "name": "Idol",
+      "method": "Hero things",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/heart/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "heart.roots-round-the-idol",
+      "name": "Roots round the idol",
+      "method": "Scenery from the pictures",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/heart/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "heart.thick-root-across-the-altar-front",
+      "name": "Thick root across the altar front",
+      "method": "Scenery from the pictures",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/heart/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "heart.stepping-slabs-in-front-of-the-altar",
+      "name": "Stepping slabs in front of the altar",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/heart/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "heart.puddle-in-front-of-the-altar",
+      "name": "Puddle in front of the altar",
+      "method": "Water",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/heart/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "heart.fallen-slab-carved-with-ripple-rings-near-left",
+      "name": "Fallen slab carved with ripple rings, near left",
+      "method": "Scenery from the pictures",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/heart/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "heart.fallen-fragment-carved-with-ripple-rings-near-right",
+      "name": "Fallen fragment carved with ripple rings, near right",
+      "method": "Scenery from the pictures",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/heart/draw.ts"
+        ]
+      }
+    }
+  ]
+}
