@@ -419,6 +419,11 @@ def torn_planks(part, door, rng):
         yaw = rng.uniform(0, math.pi); ax = Vector((math.cos(yaw), 0, math.sin(yaw))); az = Vector((-ax.z, 0, ax.x))
         if in_the_way(d.x + x, d.z + z, 0.9): continue
         plank(sh, Vector((d.x + x, WATER_Y + 0.018, d.z + z)), ax, az, ln, rng.uniform(*D['plankWidthM']), D['plankThickM'], rng, ragged=0.03, tilt=(rng.uniform(-0.01, 0.01), rng.uniform(-0.03, 0.03)), ends=(-0.02, -0.02))
+    # Boards that sank: they lie on the bed beside the break, one end a little up (kit/02-SUBJECT.md names sunken planks among the things of the swamp).
+    r2 = rng_for('sunken planks')
+    for x, z, ln in Tp['sunken']:
+        yaw = r2.uniform(0, math.pi); ax = Vector((math.cos(yaw), 0, math.sin(yaw))); az = Vector((-ax.z, 0, ax.x))
+        plank(sh, Vector((d.x + x, BED_Y + r2.uniform(*Tp['sunkenOverBedM']), d.z + z)), ax, az, ln, r2.uniform(*D['plankWidthM']), D['plankThickM'], r2, ragged=0.03, tilt=(r2.uniform(-0.12, 0.12), r2.uniform(-0.05, 0.05)), ends=(-0.02, -0.02))
 
 def branch(s, part, rng):
     sh = shape(part, 'swamp-trunk-bark'); c, ax, az = frame_of(s); L = s['size'][0]; r = s['size'][1] / 2; n = 24; k = rng.random() * 30
