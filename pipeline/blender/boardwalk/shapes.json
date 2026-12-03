@@ -53,20 +53,20 @@
   "fluteUpOfRadius": 0.3,
   "fluteUpM": 7.0,
   "knees": [
-   4,
-   9
+   6,
+   12
   ],
   "kneeOutOfRadius": [
    1.2,
    2.3
   ],
   "kneeHeightM": [
-   0.1,
-   0.5
+   0.15,
+   0.6
   ],
   "kneeRadiusM": [
-   0.05,
-   0.1
+   0.035,
+   0.075
   ],
   "flareOverButtress": 1.5,
   "flareBow": 0.85,
@@ -80,7 +80,18 @@
   ],
   "rootToWalkWidth": 1.2,
   "rootToWalkFall": 0.9,
-  "buttressNote": "world/layout.json gives each trunk its width at the water line and says it narrows to about 0.4 of it above the buttress; it gives the buttress no height. The height here keeps the bole near its full width through the height the views of the unit see (LOOK shows boles that hardly narrow in frame)."
+  "buttressNote": "world/layout.json gives each trunk its width at the water line and says it narrows to about 0.4 of it above the buttress; it gives the buttress no height. The height here keeps the bole near its full width through the height the views of the unit see (LOOK shows boles that hardly narrow in frame).",
+  "fluteSharp": 1.35,
+  "fluteSharpNote": "The power of the fall of a flute across its width: 2 is a round swell, lower is a sharper crest with hollow flanks, as the buttress fins of LOOK.",
+  "hollowDeep": 0.6,
+  "hollowNote": "How deep the deepest hollow between two flutes reads in the vertex colour (blue = 1 less it), at the bed; it falls to none at the top of the buttress.",
+  "kneeLean": [
+   0.0,
+   0.25
+  ],
+  "kneeFoot": 1.3,
+  "kneeNote": "A knee stands out of the bed beside the foot: kneeRadiusM is its girth under the head, kneeFoot is how much wider it is at the water for a knee as tall as it stands (it widens on into the bed), kneeHeadOfRadius is how long its round head is, in its own radius, kneeLean is how far the head stands off the foot, as a part of the height.",
+  "kneeHeadOfRadius": 1.2
  },
  "moss": {
   "clumpEveryM": [
@@ -168,7 +179,11 @@
    0.13
   ],
   "breakM": 1.5,
-  "breakKeep": 0.55
+  "breakKeep": 0.55,
+  "dryFace": 0.8,
+  "dryFaceNote": "How much of the wet (green of the vertex colour) the top face of a board sheds between its seams and ends: LOOK's deck is wet in the seams and at the edges and dry on the plank faces (look_builder, Dec 3, 2026).",
+  "mossFace": 0.45,
+  "mossFaceNote": "The share of the moss (red of the vertex colour) the top face of a board keeps between its seams and ends: S02's planks are grey on their faces and green in the seams and at the edges."
  },
  "bed": {
   "cellM": 0.5,
@@ -220,6 +235,11 @@
     0.2,
     0.26,
     0.12
+   ],
+   "canopy-leaf": [
+    0.13,
+    0.2,
+    0.07
    ]
   }
  },
@@ -364,11 +384,6 @@
  },
  "curtain": {
   "note": "The vine curtain of world/layout.json (its place and size from there). Two pieces of one part: whole, and cut. Cut: the strands in the walker's way end overhead, the others lower; what fell lies in lengths on the planks towards the break and in the water beside them (the note of the view boardwalk.look in config/showcase.json).",
-  "strands": 13,
-  "strandRadiusM": [
-   0.02,
-   0.045
-  ],
   "carrierRadiusM": [
    0.04,
    0.06
@@ -376,10 +391,6 @@
   "carrierOnTrunkM": [
    5.0,
    7.0
-  ],
-  "overDeckM": [
-   0.05,
-   0.4
   ],
   "wayHalfM": 0.5,
   "cutHighM": [
@@ -390,17 +401,7 @@
    1.1,
    1.6
   ],
-  "pieceM": [
-   0.3,
-   1.1
-  ],
-  "onPlanks": 0.7,
   "fellUpToM": 3.4,
-  "thickShare": 0.35,
-  "thickRadiusM": [
-   0.055,
-   0.08
-  ],
   "aheadStems": 2,
   "aheadOnTrunkM": [
    2.4,
@@ -420,7 +421,116 @@
   "aheadFromWayM": [
    0.05,
    0.3
-  ]
+  ],
+  "classes": [
+   {
+    "name": "thick",
+    "count": 4,
+    "radiusM": [
+     0.045,
+     0.075
+    ],
+    "segs": 14,
+    "twin": 0.7,
+    "leaves": 0.0,
+    "leafyShare": 0.0,
+    "wanderM": 0.07,
+    "kinks": [
+     1,
+     2
+    ],
+    "overDeckM": [
+     0.02,
+     0.25
+    ],
+    "stepM": 0.09,
+    "tipOfRadius": 0.75,
+    "besideWay": true
+   },
+   {
+    "name": "middle",
+    "count": 9,
+    "radiusM": [
+     0.013,
+     0.03
+    ],
+    "segs": 8,
+    "twin": 0.45,
+    "leaves": 0.35,
+    "leafyShare": 0.5,
+    "wanderM": 0.1,
+    "kinks": [
+     2,
+     4
+    ],
+    "overDeckM": [
+     0.03,
+     0.7
+    ],
+    "stepM": 0.07,
+    "tipOfRadius": 0.5
+   },
+   {
+    "name": "thin",
+    "count": 24,
+    "radiusM": [
+     0.004,
+     0.011
+    ],
+    "segs": 5,
+    "twin": 0.15,
+    "leaves": 1.0,
+    "leafyShare": 0.8,
+    "wanderM": 0.13,
+    "kinks": [
+     2,
+     5
+    ],
+    "overDeckM": [
+     0.05,
+     1.5
+    ],
+    "stepM": 0.06,
+    "tipOfRadius": 0.35
+   }
+  ],
+  "classesNote": "The stems of the curtain by girth (kit/04-LOOK.md, 6: woody stems in many thicknesses, layered deep). count: how many; radiusM: at the top; segs: sides of the round; twin: the share that carries a second strand wound round it; leaves and leafyShare: how thick the leaves stand and on what share of the stems; wanderM: how far a stem strays from its line; kinks: how many knots it turns at; overDeckM: how far over the deck it ends; tipOfRadius: its girth at the tip, as a part of its top; besideWay: only beside the walker's way.",
+  "slantM": [
+   0.1,
+   0.3
+  ],
+  "tornOfRadius": 1.8,
+  "leafEveryM": [
+   0.07,
+   0.18
+  ],
+  "leafM": [
+   0.035,
+   0.075
+  ],
+  "leafWide": 0.62,
+  "leafMaterial": "canopy-leaf",
+  "cutEndMaterial": "leafy-door-vines",
+  "materialNote": "leafMaterial: the leaves are small shapes of their own, two faces each, with no card and no alpha; they wear the canopy's leaf until the look names a surface for a vine's leaf. cutEndMaterial: the torn face of a cut stem (kit/04-LOOK.md, 6: pale, fibrous and splintered); it wears the stem's surface until the look names one for bare wood.",
+  "fallen": {
+   "thickFromM": 0.04,
+   "thickOnPlanks": 2,
+   "thinOnPlanks": 9,
+   "thickM": [
+    0.45,
+    0.8
+   ],
+   "thinM": [
+    0.8,
+    1.8
+   ],
+   "curl": [
+    3.0,
+    9.0
+   ],
+   "taper": 0.45,
+   "note": "What fell at the cut: thickFromM is the girth from which a stem counts as thick; ...OnPlanks how many lengths of each lie on the planks (the others lie in the water beside them); ...M their lengths; curl how tightly a thin one turns in at its tip (1/m); taper its girth at the far end as a part of the near end."
+  }
  },
  "reeds": {
   "clumpsPerTrunk": [

@@ -64,7 +64,7 @@ def mask(p, normal, extra_moss=0.0):
     wet = 1.0 if t <= 0 else math.exp(-(t / 0.45) ** 2)
     return (moss, wet, 0.0)
 
-def tube(sh, pts, radii, segs=8, tile=1.0, broken_end=0.0, rng=None, moss=0.0, grain_along=False):
+def tube(sh, pts, radii, segs=8, tile=1.0, broken_end=0.0, rng=None, moss=0.0, grain_along=False, torn_start=0.0, end_sh=None):
     """A round sweep along points, closed at both ends; a broken end is torn, not cut square."""
     pts = [Vector(p) for p in pts]
     n = len(pts)
@@ -89,17 +89,21 @@ def tube(sh, pts, radii, segs=8, tile=1.0, broken_end=0.0, rng=None, moss=0.0, g
             if i == -1: p -= tang[ii] * (radii[ii] * 0.3)
             if broken_end and i >= n - 1:
                 p += tang[ii] * (broken_end * (0.5 + nz(p.x * 40, p.y * 40, p.z * 40)) * (1.0 if i == n - 1 else -0.6))
+            if torn_start and i <= 0:
+                p -= tang[ii] * (torn_start * (0.5 + nz(p.x * 40 + 7, p.y * 40, p.z * 40)) * (1.0 if i == 0 else -0.6))
             uv_ = (j / segs * max(1, round(2 * math.pi * radii[ii] / tile)) if tile else j / segs, run / (tile or 1.0))
             row.append(tuple(p)); uvr.append((uv_[1], uv_[0]) if grain_along else uv_)
             cr.append(mask(p, dirn, moss))
         P.append(row); UV.append(uvr); C.append(cr)
     for k in range(len(P) - 1):
-        sh.grid(P[k:k + 2], UV[k:k + 2], C[k:k + 2], tuple(pts[clamp(rings[k][0], 0, n - 1)].lerp(pts[clamp(rings[k + 1][0], 0, n - 1)], 0.5)))
+        # The torn face of an end is its own surface where one is named: the bare wood inside the bark.
+        torn = end_sh is not None and ((broken_end and rings[k + 1][0] == n) or (torn_start and rings[k][0] == -1))
+        (end_sh if torn else sh).grid(P[k:k + 2], UV[k:k + 2], C[k:k + 2], tuple(pts[clamp(rings[k][0], 0, n - 1)].lerp(pts[clamp(rings[k + 1][0], 0, n - 1)], 0.5)))
 
-def box(sh, f, nu=8, nv=2, nw=1, tile=1.0, size=(1, 1, 1), moss=0.0):
+def box(sh, f, nu=8, nv=2, nw=1, tile=1.0, size=(1, 1, 1), moss=0.0, dry_top=0.0, face_moss=1.0):
     """A bent box: f(u, v, w) gives the point for u, v, w in 0..1 (length, width, thickness). Six sides, hard edges between them."""
     inside = f(0.5, 0.5, 0.5)
-    def side(g, na, nb, sa, sb):
+    def side(g, na, nb, sa, sb, dry=0.0, fm=1.0):
         P = [[g(a / na, b / nb) for b in range(nb + 1)] for a in range(na + 1)]
         UV = [[(a / na * sa / tile, b / nb * sb / tile) for b in range(nb + 1)] for a in range(na + 1)]
         C = []
@@ -107,11 +111,13 @@ def box(sh, f, nu=8, nv=2, nw=1, tile=1.0, size=(1, 1, 1), moss=0.0):
             row = []
             for b in range(nb + 1):
                 normal = (Vector(P[a][b]) - Vector(inside)).normalized()
-                row.append(mask(P[a][b], normal, moss))
+                m = mask(P[a][b], normal, moss)
+                # The face of a board sheds the wet and holds less moss; both stay in the seams and at the ends (dry: how much of the wet the face sheds; fm: the share of the moss it keeps).
+                row.append((m[0] * fm, m[1] * (1 - dry), m[2]) if 0 < a < na and 0 < b < nb else m)
             C.append(row)
         sh.grid(P, UV, C, inside)
     L, W, T = size
-    side(lambda a, b: f(a, b, 1), nu, nv, L, W); side(lambda a, b: f(a, b, 0), nu, nv, L, W)
+    side(lambda a, b: f(a, b, 1), nu, nv, L, W, dry_top, face_moss); side(lambda a, b: f(a, b, 0), nu, nv, L, W)
     side(lambda a, b: f(a, 0, b), nu, nw, L, T); side(lambda a, b: f(a, 1, b), nu, nw, L, T)
     side(lambda a, b: f(0, a, b), nv, nw, W, T); side(lambda a, b: f(1, a, b), nv, nw, W, T)
 
@@ -132,7 +138,7 @@ def plank(sh, c, ax, az, length, width, thick, rng, ragged=0.012, sag=0.0, tilt=
         if w == 1: y += 0.003 * (2 * v - 1) ** 2 + 0.0025 * nz(k + x * 2.5, z * 70, 0) + 0.004 * nz(k + x * 0.8, z * 6, 3)
         else: y -= thick * (1 + 0.15 * nz(k + x, z * 5, 7))
         return tuple(c + ax * x + az * (z * (1 + 0.04 * nz(k, x * 1.5, 1)) + 0.006 * nz(k + 3, x * 2, 0)) + up * y)
-    box(sh, f, nu=10, nv=3, nw=1, tile=SH['trunk']['uvTileM'] / 2, size=(length, width, thick))
+    box(sh, f, nu=10, nv=3, nw=1, tile=SH['trunk']['uvTileM'] / 2, size=(length, width, thick), dry_top=SH['deck']['dryFace'], face_moss=SH['deck']['mossFace'])
 
 def deck(s, part, rng, break_at=None):
     D = SH['deck']; sh = shape(part, 'dock-and-boardwalk-wood')
@@ -215,7 +221,7 @@ def trunk(s, part, rng):
             dth = (th - a0 - tw * t + math.pi) % (2 * math.pi) - math.pi
             fall = clamp(1 - t / (Hb * T['flareOverButtress'] * reach)) ** T['flareBow'] if t >= 0 else 1 + (-t) * T['rootSpreadPerM'] * reach
             wide = wd * (1 + 0.35 * clamp(t / Hb))
-            g = math.exp(-(dth / wide) ** 2); L = max(L, amp * fall * g); Lup = max(Lup, g)
+            g = math.exp(-abs(dth / wide) ** T['fluteSharp']); L = max(L, amp * fall * g); Lup = max(Lup, g)
         body = clamp(1 - t / (Hb * T['flareOverButtress'])) ** T['flareBow'] if t >= 0 else 1.0
         r = Rt * (1 - 0.15 * clamp(t / (y_top - WATER_Y))) + (R - Rt) * (T['valley'] * body + (1 - T['valley']) * L)
         r += Rt * T['fluteUpOfRadius'] * (Lup - 0.5) * math.exp(-max(t, 0) / T['fluteUpM'])
@@ -224,6 +230,12 @@ def trunk(s, part, rng):
         ridge = abs(fbm(px * 2.4 + k, y * 0.22, pz * 2.4, 3)) - 0.25
         r += T['ridgeM'] * ridge * (1 + r) + 0.03 * fbm(px * 0.6, y * 0.4 + k, pz * 0.6, 3)
         return r
+    def hollow(y, th):
+        # How deep in a hollow the skin is: the valleys between the flutes, deepest at the foot, none above the buttress.
+        t = y - WATER_Y
+        if t >= Hb: return 0.0
+        g = max(math.exp(-abs(((th - a0 - tw * t + math.pi) % (2 * math.pi) - math.pi) / (wd * (1 + 0.35 * clamp(t / Hb)))) ** T['fluteSharp']) for a0, wd, amp, tw, reach in lobes)
+        return T['hollowDeep'] * (1 - g) * clamp(1 - max(t, 0) / Hb)
     def point(y, th):
         c = centre(y); r = radius(y, th)
         return Vector((c.x + r * math.cos(th), y, c.z + r * math.sin(th)))
@@ -239,7 +251,7 @@ def trunk(s, part, rng):
             n = (point(y, th + e) - p).cross(point(y + 0.05, th) - p)
             n = n.normalized() if n.length > 1e-9 else Vector((math.cos(th), 0, math.sin(th)))
             if n.dot(Vector((math.cos(th), 0, math.sin(th)))) < 0: n = -n
-            row.append(tuple(p)); uvr.append((j / segs * U, (y - y_bot) / T['uvTileM'])); cr.append(mask(p, n))
+            row.append(tuple(p)); uvr.append((j / segs * U, (y - y_bot) / T['uvTileM'])); cr.append(mask(p, n)[:2] + (hollow(y, th),))
         P.append(row); UV.append(uvr); C.append(cr)
     for i in range(len(P) - 1): sh.grid(P[i:i + 2], UV[i:i + 2], C[i:i + 2], tuple(centre((ys[i] + ys[i + 1]) / 2)))
     # Limbs, and what hangs from them.
@@ -296,8 +308,14 @@ def trunk(s, part, rng):
         a = rng.uniform(0, 2 * math.pi); dist = R * rng.uniform(*T['kneeOutOfRadius']); kx, kz = cx + dist * math.cos(a), cz + dist * math.sin(a)
         hgt = rng.uniform(*T['kneeHeightM']); r0 = rng.uniform(*T['kneeRadiusM'])
         if in_the_way(kx, kz): continue
-        n = 8; pts = [Vector((kx + 0.03 * nz(kx, i * 0.5, 0), BED_Y - 0.1 + (WATER_Y + hgt - BED_Y + 0.1) * i / n, kz + 0.03 * nz(0, i * 0.5, kz))) for i in range(n + 1)]
-        tube(sh, pts, [r0 * (1.5 - 1.1 * (i / n) ** 1.6) for i in range(n + 1)], segs=9, tile=0.5)
+        # A knee: a cone that widens down to the water and on into the bed, with a blunt round head; it leans a little and is never straight.
+        la = rng.uniform(0, 2 * math.pi); ln = hgt * rng.uniform(*T['kneeLean']); top = WATER_Y + hgt; low = BED_Y - 0.1; head = T['kneeHeadOfRadius'] * r0
+        ys_ = [low + (top - head - low) * i / 8 for i in range(9)] + [top - head * (1 - math.sin(math.pi / 2 * i / 6)) for i in range(1, 7)]
+        def knee_c(y): q = clamp((y - low) / (top - low)); return Vector((kx + math.cos(la) * ln * q * q + 0.03 * nz(kx, y * 3, 0), y, kz + math.sin(la) * ln * q * q + 0.03 * nz(0, y * 3, kz)))
+        def knee_r(y):
+            body = r0 * (1 + T['kneeFoot'] * clamp((top - head - y) / max(0.05, hgt)) + 0.1 * nz(kx * 3, y * 6, kz * 3))
+            return body if y <= top - head else body * math.sqrt(max(0.02, 1 - ((y - (top - head)) / head) ** 2))
+        tube(sh, [knee_c(y) for y in ys_], [knee_r(y) for y in ys_], segs=10, tile=0.5)
     # Bracket fungus on the foot, in tiers.
     F = SH['fungus']; fsh = shape(part.rsplit('.', 1)[0] + '.bracket-fungus', 'bracket-fungus')
     for fi in range(rng.randint(*F['perTrunk'])):
@@ -348,6 +366,28 @@ def curtain(s, part, rng, trees):
     def trunk_at(side):
         t = min(trees, key=lambda t: (Vector(t['centre']) - c).length + (0 if (t['centre'][0] - c.x) * side > 0 else 1e6))
         y = WATER_Y + rng.uniform(*Cu['carrierOnTrunkM']); return Vector((t['centre'][0], y, t['centre'][2]))
+    # The stems of the curtain, made once: a few thick ones beside the walker's way, more of middle girth, many thin ones with leaves.
+    # Each hangs from the carrier, wanders, turns at its knots and ends at its own height; none is like its neighbour.
+    stems = []
+    for cls in Cu['classes']:
+        for i in range(cls['count']):
+            key = f"{s['name']}:stem:{cls['name']}:{i}"; r = rng_for(key)
+            u = (i + r.uniform(0.1, 0.9)) / cls['count']; x = (u - 0.5) * w
+            if cls.get('besideWay'): side = -1 if i % 2 == 0 else 1; x = side * r.uniform(Cu['wayHalfM'] + 0.08, w / 2)
+            rr = r.uniform(*cls['radiusM']); zz = r.uniform(-1, 1) * s['size'][2] / 2
+            A = c + ax * (x + (math.copysign(r.uniform(*Cu['slantM']), x) if cls.get('besideWay') else 0.0)) + az * zz; A.y = top - 0.12 * 4 * clamp(u) * (1 - clamp(u))
+            end_y = bottom + r.uniform(*cls['overDeckM']); B = c + ax * (x + r.uniform(-0.08, 0.08)) + az * (zz + r.uniform(-0.08, 0.08)); B.y = end_y
+            ln = (B - A).length; n = max(10, int(ln / cls['stepM'])); kk = r.random() * 99
+            knots = [(0.0, 0.0, 0.0)] + sorted((r.uniform(0.08, 0.95), r.uniform(-1, 1), r.uniform(-1, 1)) for _ in range(r.randint(*cls['kinks']))) + [(1.0, r.uniform(-0.5, 0.5), r.uniform(-0.5, 0.5))]
+            pts, rad = [], []
+            for j in range(n + 1):
+                q = j / n; k1 = max(k_ for k_ in range(len(knots) - 1) if knots[k_][0] <= q); a_, b_ = knots[k1], knots[k1 + 1]; f = (q - a_[0]) / max(1e-6, b_[0] - a_[0])
+                ox = a_[1] + (b_[1] - a_[1]) * f + 0.35 * nz(kk, q * ln * 1.6, 0); oz = a_[2] + (b_[2] - a_[2]) * f + 0.35 * nz(0, q * ln * 1.6, kk)
+                pts.append(A.lerp(B, q) + (ax * ox + az * (oz * 0.5)) * (cls['wanderM'] * min(1.0, q * 4)))
+                rad.append(rr * (1 - (1 - cls['tipOfRadius']) * q ** 1.5) * (0.88 + 0.3 * abs(nz(kk, q * ln * 2.2, 3))))
+            cut_y = DECK_Y + (r.uniform(*Cu['cutHighM']) if abs(x) < Cu['wayHalfM'] else r.uniform(*Cu['cutLowM']))
+            stems.append({'key': key, 'pts': pts, 'rad': rad, 'r': rr, 'segs': cls['segs'], 'twin': (r.uniform(0.45, 0.8) if r.random() < cls['twin'] else 0.0), 'twinAt': r.uniform(0, 6.28), 'twinTurnsPerM': r.uniform(0.5, 1.4),
+                          'leafy': cls['leaves'] * (1.0 if r.random() < cls['leafyShare'] else 0.0), 'cutY': cut_y})
     for piece in ('whole', 'cut'):
         vsh = shape(f'{part}#{piece}', 'leafy-door-vines'); r2 = rng_for(s['name'] + ':carrier')
         r0 = r2.uniform(*Cu['carrierRadiusM'])
@@ -372,27 +412,79 @@ def curtain(s, part, rng, trees):
                     taper = 1 - tip * u
                     return tuple(o + ca * ((u - 0.5) * ln) + cb * ((v - 0.5) * wd * taper) + Vector((0, w * th * taper, 0)))
                 box(vsh, chip, nu=1, nv=1, nw=1, tile=0.5, size=(ln, wd, th))
-        r3 = rng_for(s['name'] + ':strands')
-        for i in range(Cu['strands']):
-            u = (i + r3.uniform(0.15, 0.85)) / Cu['strands']; x = (u - 0.5) * w; thick = r3.random() < Cu['thickShare'] and abs(x) >= Cu['wayHalfM']; rr = r3.uniform(*(Cu['thickRadiusM'] if thick else Cu['strandRadiusM'])); zz = r3.uniform(-1, 1) * s['size'][2] / 2
-            A = c + ax * x + az * zz; A.y = top - 0.12 * 4 * u * (1 - u)
-            end_whole = bottom + r3.uniform(*Cu['overDeckM']); cut_at = DECK_Y + (r3.uniform(*Cu['cutHighM']) if abs(x) < Cu['wayHalfM'] else r3.uniform(*Cu['cutLowM']))
-            twin = 1 if thick else r3.choice((1, 1, 2))
-            if piece == 'whole': vine_run(vsh, A, Vector((A.x + r3.uniform(-0.05, 0.05), end_whole, A.z)), 0.0, rr, r3, strands=twin, n=30)
-            else:
-                r3.uniform(-0.05, 0.05)
-                vine_run(vsh, A, Vector((A.x, cut_at, A.z)), 0.0, rr, r3, strands=twin, n=16, broken_end=rr * 0.8)
-                # What fell: lengths of it on the planks before the break, some in the water beside them.
-                fell = end_whole and (cut_at - end_whole); run = 0.0
-                while run < fell - 0.2:
-                    ln = min(r3.uniform(*Cu['pieceM']), fell - run); run += ln
-                    on_deck = r3.random() < Cu['onPlanks']
-                    px = r3.uniform(-0.55, 0.55) if on_deck else r3.choice((-1, 1)) * r3.uniform(0.95, 2.2); pz = c.z - r3.uniform(0.3, Cu['fellUpToM'])
-                    yaw = r3.uniform(0, math.pi); dv = Vector((math.cos(yaw), 0, math.sin(yaw))); nv = Vector((-dv.z, 0, dv.x)); bend = r3.uniform(-0.25, 0.25) * ln; n = 10
-                    y0 = (DECK_Y + rr) if on_deck else (WATER_Y + rr * 0.2)
-                    pts = [Vector((px, y0, pz)) + dv * ((q / n - 0.5) * ln) + nv * (bend * (1 - (2 * q / n - 1) ** 2)) for q in range(n + 1)]
-                    if on_deck and any(abs(p_.x - c.x) > w / 2 - 0.25 for p_ in pts): continue
-                    tube(vsh, pts, [rr * (0.9 + 0.2 * nz(px, q * 0.5, pz)) for q in range(n + 1)], segs=8, tile=0.5, broken_end=rr * 0.6)
+        ends = shape(f'{part}#{piece}', Cu['cutEndMaterial']); lsh = shape(f'{part}#{piece}', Cu['leafMaterial'])
+        for st in stems:
+            pts, rad = st['pts'], st['rad']
+            if piece == 'whole':
+                woody(vsh, pts, rad, st, ends); leaves(lsh, pts, rad, st, 0.0)
+                continue
+            # Cut: what hangs ends torn at the height of the swing; the rest of it fell.
+            keep = [i for i, p_ in enumerate(pts) if p_.y >= st['cutY']]
+            if len(keep) >= 3:
+                woody(vsh, [pts[i] for i in keep], [rad[i] for i in keep], st, ends, torn=rad[keep[-1]] * Cu['tornOfRadius']); leaves(lsh, [pts[i] for i in keep], [rad[i] for i in keep], st, 0.0)
+        if piece == 'cut':
+            # What fell: each cut length lies as one stem, never straight, torn at both ends; the thin ones curl at the tip. Some lie on the planks before the break, the others in the water beside them.
+            F = Cu['fallen']; r6 = rng_for(s['name'] + ':fallen'); on = {'thick': 0, 'thin': 0}
+            for st in sorted(stems, key=lambda st_: -st_['r']):
+                kind = 'thick' if st['r'] >= F['thickFromM'] else 'thin'
+                fell = st['cutY'] - st['pts'][-1].y
+                if fell < 0.3: continue
+                ln = min(fell, r6.uniform(*F[kind + 'M'])); on_deck = on[kind] < F[kind + 'OnPlanks']; n = max(8, int(ln / 0.05))
+                for attempt in range(12):
+                    px = c.x + (r6.uniform(-0.5, 0.5) if on_deck else r6.choice((-1, 1)) * r6.uniform(1.0, 2.4)); pz = c.z - r6.uniform(0.4, Cu['fellUpToM'])
+                    yaw = r6.uniform(0, 2 * math.pi); curv = r6.uniform(-1.2, 1.2) / max(ln, 0.5); curl = r6.uniform(*F['curl']) * r6.choice((-1, 1)) if kind == 'thin' else 0.0; kk = r6.random() * 60
+                    y0 = (DECK_Y + st['r']) if on_deck else (WATER_Y + st['r'] * 0.2)
+                    pts = [Vector((px, y0, pz))]; rad = []
+                    for i in range(n + 1):
+                        q = i / n; rad.append(st['r'] * (1 - (1 - F['taper']) * q) * (0.9 + 0.2 * abs(nz(kk, q * 6, 1))))
+                        if i == n: break
+                        yaw += (curv + curl * q ** 3 + 2.5 * nz(kk, q * 4, 0) / max(ln, 0.5)) * (ln / n)
+                        pts.append(pts[-1] + Vector((math.cos(yaw), 0, math.sin(yaw))) * (ln / n))
+                    for i, p_ in enumerate(pts): p_.y = (DECK_Y if on_deck else WATER_Y - rad[i] * 0.8) + rad[i]
+                    if not on_deck or all(abs(p_.x - c.x) < w / 2 - 0.25 - rad[0] for p_ in pts): break
+                else: continue
+                on[kind] += 1 if on_deck else 0
+                tube(vsh, pts, rad, segs=st['segs'], tile=0.5, broken_end=rad[-1] * Cu['tornOfRadius'] * 0.7, torn_start=rad[0] * Cu['tornOfRadius'], end_sh=ends)
+
+def woody(vsh, pts, rad, st, ends, torn=0.0):
+    """One stem of the curtain, and the strand that winds round it where it has one."""
+    tube(vsh, pts, rad, segs=st['segs'], tile=0.5, broken_end=torn, end_sh=ends)
+    if st['twin']:
+        n = len(pts); run = 0.0; second = []
+        for i, p_ in enumerate(pts):
+            if i: run += (pts[i] - pts[i - 1]).length
+            t = (pts[min(i + 1, n - 1)] - pts[max(i - 1, 0)]).normalized(); e1 = t.cross(Vector((0, 0, 1))); e1 = e1.normalized() if e1.length > 1e-3 else Vector((1, 0, 0)); e2 = t.cross(e1)
+            tw = st['twinAt'] + run * st['twinTurnsPerM'] * 2 * math.pi
+            second.append(p_ + (e1 * math.cos(tw) + e2 * math.sin(tw)) * (rad[i] * (1 + st['twin']) * 0.95))
+        tube(vsh, second, [r_ * st['twin'] for r_ in rad], segs=max(5, st['segs'] - 3), tile=0.5, broken_end=torn * st['twin'], end_sh=ends)
+
+def leaves(lsh, pts, rad, st, from_m):
+    """The leaves of a stem: small, in ones and twos and threes, each on its own short stalk, folded along its rib; both faces are made."""
+    Cu = SH['curtain']
+    if not st['leafy']: return
+    r = rng_for(st['key'] + ':leaves'); run = 0.0; nxt = from_m + r.uniform(*Cu['leafEveryM'])
+    for i in range(1, len(pts)):
+        run += (pts[i] - pts[i - 1]).length
+        while run >= nxt:
+            nxt += r.uniform(*Cu['leafEveryM']) / st['leafy']
+            for k in range(r.choice((1, 1, 2, 3))):
+                a = r.uniform(0, 2 * math.pi); out = Vector((math.cos(a), 0, math.sin(a))); L = r.uniform(*Cu['leafM']); W = L * Cu['leafWide'] * r.uniform(0.8, 1.2)
+                ld = (out + Vector((0, r.uniform(-1.1, 0.1), 0))).normalized(); ls = ld.cross(Vector((0, 1, 0))); ls = ls.normalized() if ls.length > 1e-3 else Vector((1, 0, 0)); nrm = ls.cross(ld)
+                ls = (ls + nrm * r.uniform(-0.5, 0.5)).normalized(); nrm = ls.cross(ld)
+                base = pts[i] + out * (rad[i] + L * 0.25)
+                # An ovate leaf: widest before its middle, a point at the tip, folded along the rib, drooping towards the tip.
+                def at(t, side):
+                    half = W / 2 * math.sin(math.pi * t ** 0.7) ** 0.8
+                    return tuple(base + ld * (L * t) + ls * (side * half) + nrm * ((0.16 * abs(side) - 0.08) * W - 0.22 * L * t * t))
+                V = [at(0, 0), at(1, 0)] + [at(t, 1) for t in LEAF_T] + [at(t, -1) for t in LEAF_T] + [at(t, 0) for t in LEAF_T]
+                UV = [(0.5, 0.0), (0.5, 1.0)] + [(0.5 - 0.5 * math.sin(math.pi * t ** 0.7) ** 0.8, t) for t in LEAF_T] + [(0.5 + 0.5 * math.sin(math.pi * t ** 0.7) ** 0.8, t) for t in LEAF_T] + [(0.5, t) for t in LEAF_T]
+                k_ = len(LEAF_T); Lf, Rt, Rb = 2, 2 + k_, 2 + 2 * k_
+                F = [[0, Lf, Rb], [0, Rb, Rt], [Rb + k_ - 1, Lf + k_ - 1, 1], [Rb + k_ - 1, 1, Rt + k_ - 1]]
+                for j in range(k_ - 1): F += [[Rb + j, Lf + j, Lf + j + 1], [Rb + j, Lf + j + 1, Rb + j + 1], [Rb + j, Rb + j + 1, Rt + j + 1], [Rb + j, Rt + j + 1, Rt + j]]
+                C = [(0.0, 0.0, 0.0)] * len(V)
+                lsh.tris(V, F, UV, C); lsh.tris(V, [f[::-1] for f in F], UV, C)
+
+LEAF_T = (0.22, 0.5, 0.78)
 
 def reeds(part, trees, door):
     Rd = SH['reeds']; sh = shape(part, 'fern'); rng = rng_for('reeds'); spots = []
@@ -665,7 +757,7 @@ def export(objects, out):
         table.append({'part': part.split('#')[0], **({'piece': part.split('#')[1]} if '#' in part else {}), 'file': os.path.basename(file), 'materials': sorted({o.data.materials[0].name for o in mine}),
                       'triangles': sum(len(p.vertices) - 2 for o in mine for p in o.data.polygons), 'bytes': os.path.getsize(file)})
     made_maps = maps(out) if flag('maps') else json.load(open(os.path.join(out, 'models.json'), encoding='utf8')).get('maps', {}) if os.path.exists(os.path.join(out, 'models.json')) else {}
-    json.dump({'unit': UNIT, 'seed': SEED, 'blender': bpy.app.version_string, 'frame': "the frame of world/layout.json, metres, +y up; every file stands at its place with no pose", 'vertexColour': 'red: where moss gathers; green: where wet gathers; blue: how open the skin is (1 open, 0 deep in a hollow): 1 at every vertex in this take, no hollow is marked yet', 'parts': table, 'maps': made_maps}, open(os.path.join(out, 'models.json'), 'w', encoding='utf8'), indent=1)
+    json.dump({'unit': UNIT, 'seed': SEED, 'blender': bpy.app.version_string, 'frame': "the frame of world/layout.json, metres, +y up; every file stands at its place with no pose", 'vertexColour': 'red: where moss gathers; green: where wet gathers; blue: how open the skin is (1 open, 0 deep in a hollow): below 1 only in the valleys between the flutes of the trunks, from the bed up to the top of the buttress, and there no lower than 1 less trunk.hollowDeep of shapes.json of the bake; 1 at every other vertex', 'parts': table, 'maps': made_maps}, open(os.path.join(out, 'models.json'), 'w', encoding='utf8'), indent=1)
     json.dump(GAPS, open(os.path.join(out, 'canopy-gaps.json'), 'w', encoding='utf8'), indent=1)
     return table
 
@@ -685,7 +777,7 @@ def render(mats, png, view):
     for o in bpy.data.objects:
         part = o.get('part') or ''
         # The state of the view (config/showcase.json, the note of boardwalk.look): the vine curtain is cut.
-        if part.endswith('#whole'): o.hide_render = True
+        if part.endswith('#cut' if flag('piece') == 'whole' else '#whole'): o.hide_render = True
         # The canopy stands beyond the fog's end from here and is the sun's caster only: it throws its shadow and is not seen, and the even ground light passes it.
         if part.endswith('.canopy'): o.visible_camera = False; o.visible_diffuse = False; o.visible_glossy = False; o.hide_render = bool(flag('eye'))
     w = [s for s in AREA['solids'] if s['kind'] == 'water'][0]
