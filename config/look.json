@@ -13,7 +13,7 @@
       "colourNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. The colour of the group sun, in linear light."
     },
     "sky": {
-      "strength": 1.6,
+      "strength": 1.9,
       "strengthNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. The strength of the group sky: the soft light of the fog and the open sky outside, from above.",
       "colour": [
         0.55,
@@ -132,11 +132,11 @@
   },
   "fog": {
     "note": "The fog outside: a volume, thicker low over the water and thinning upward, whose density drifts as a function of the tick from the seed (kit/03-METHOD.md, Fog and sun shafts). The shafts are the sun's light in it, read from the shadow map of the canopy and the trunks.",
-    "densityPerM": 0.027,
+    "densityPerM": 0.038,
     "densityPerMNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. How much of the light the fog takes in a metre at the water, where it is thickest.",
     "lowFalloffM": 6,
     "lowFalloffMNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. The height over the water at which the low fog has thinned to about a third, in metres.",
-    "highShare01": 0.2,
+    "highShare01": 0.5,
     "highShare01Note": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. The share of the density that does not thin with height.",
     "noiseScalePerM": [
       0.035,
@@ -158,17 +158,17 @@
     "marchStepsNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. How many steps the march along an eye ray takes for one sample; the samples of a tier shift them.",
     "maxDistanceM": 150,
     "maxDistanceMNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. How far along an eye ray the fog is marched, in metres.",
-    "sunScatter": 0.1,
+    "sunScatter": 0.21,
     "sunScatterNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. How much of the sun group the fog turns toward the eye: the brightness of a shaft against the fog.",
-    "skyScatter": 0.165,
+    "skyScatter": 0.088,
     "skyScatterNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. How much of the sky group the fog turns toward the eye: the glow of the fog itself.",
     "forwardG": 0.82,
     "forwardGNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. How narrowly the fog throws the sun forward (0 even, 1 a point).",
-    "forwardShare01": 0.45,
+    "forwardShare01": 0.1,
     "forwardShare01Note": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. The share of the narrow forward throw.",
     "wideG": 0.35,
     "wideGNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. The wide forward throw.",
-    "wideShare01": 0.4,
+    "wideShare01": 0.3,
     "wideShare01Note": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. The share of the wide forward throw; what is left of 1 is thrown evenly.",
     "noiseSide": 32,
     "noiseSideNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. The side of the cube of drifting noise that the fog and the duckweed read, in points; it is made from the seed and repeats without a seam.",
@@ -285,9 +285,9 @@
   "water": {
     "note": "The water: one set of numbers from above and from below (kit/03-METHOD.md, Water).",
     "deepColour": [
-      0.005,
-      0.0042,
-      0.003
+      0.011,
+      0.0095,
+      0.0065
     ],
     "deepColourNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. What comes back from under the black water, as a share of the light on it.",
     "fresnelFloor01": 0.02,

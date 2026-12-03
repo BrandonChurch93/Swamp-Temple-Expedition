@@ -5,9 +5,9 @@
  "tier": "preview",
  "width": 1280,
  "height": 720,
- "seconds": 19.5,
- "sha256": "b8c960d5af729dbe7be72fe9a6e9cced8310fcabbfd4c3fa2f81dfb724b08cf6",
- "pixelSha256": "a9b076bb703d06df26aa1a9577e7d1103468fd54af3aad9eaa7dc55a4e0ce080",
+ "seconds": 18.93,
+ "sha256": "9ce55612119d67731b62d144e93d27a905cc0da66b96017aca1094340390eb40",
+ "pixelSha256": "132e39caa817721416e26087299a3a60722dde8f8c0c355f372bc42556e2c02a",
  "record": {
   "kind": "still",
   "view": "boardwalk.look",
@@ -24,7 +24,7 @@
   "diagnostic": null,
   "preset": "start",
   "scene": "outside",
-  "drawCalls": 1005,
-  "triangles": 4858906
+  "drawCalls": 995,
+  "triangles": 4851526
  }
 }
