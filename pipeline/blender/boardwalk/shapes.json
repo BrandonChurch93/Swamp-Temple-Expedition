@@ -501,14 +501,14 @@
     "name": "middle",
     "count": 9,
     "radiusM": [
-     0.013,
-     0.03
+     0.02,
+     0.036
     ],
     "segs": 8,
     "twin": 0.45,
     "leaves": 0.6,
     "leafyShare": 0.7,
-    "wanderM": 0.1,
+    "wanderM": 0.2,
     "kinks": [
      2,
      4
@@ -518,7 +518,8 @@
      0.7
     ],
     "stepM": 0.07,
-    "tipOfRadius": 0.5
+    "tipOfRadius": 0.5,
+    "note": "Take 34: the girth is 0.02 to 0.036 m (before 0.013 to 0.03) and the wander 0.2 m (before 0.1), because the lengths of this girth that lie cut on the planks are thick and bent in LOOK and lay as thin straight sticks. Working numbers of the bake, set by eye beside LOOK."
    },
    {
     "name": "thin",
