@@ -9,8 +9,9 @@ import { actsFrom } from '../../walk/step.ts';
 import { buildWalkTable } from '../../walk/table.ts';
 import type { ActRow, WalkTable } from '../../walk/types.ts';
 import { areaOf, boundsOf, boxBetween, follow, groundOf, grown, report, slotAt, statesOf, thingActs, thingsOf, walkShape, walkedInto, type Mechanism, type Reach, type Seen, type Thing } from '../logrun/blockout.ts';
-import { reachMarginM } from '../logrun/takes.ts';
+import { inSceneForm, reachMarginM } from '../logrun/takes.ts';
 
+import type { ReachOf } from '../reach.ts';
 export const UNIT = 'flooded';
 
 /** The slot of the flooded room: the state of the table it last saw, and whether the far door is sunk. */
@@ -129,3 +130,6 @@ export const system: System<FloodedSlot> = {
   }),
   putBack: (slot, back) => follow(mechanism, slot, back.world, back.row.to),
 };
+
+/** What a hand or a tool can reach here as the slot stands, in the form of src/scenes/reach.ts. */
+export const reach: ReachOf<FloodedSlot> = (slot, world) => inSceneForm(UNIT, reachOf(slot, world));

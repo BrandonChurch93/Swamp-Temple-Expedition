@@ -1,0 +1,41 @@
+{
+  "unit": "escape",
+  "parts": [
+    {
+      "id": "escape.flat-boat-waiting",
+      "name": "Flat boat, waiting",
+      "method": "Hero things",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/escape/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "escape.the-wave",
+      "name": "The wave",
+      "method": "Water",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/escape/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "escape.falling-blocks-in-the-hall",
+      "name": "Falling blocks in the hall",
+      "method": "Rooms that break",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/escape/draw.ts"
+        ]
+      }
+    }
+  ]
+}

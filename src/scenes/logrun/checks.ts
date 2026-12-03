@@ -48,7 +48,7 @@ export function drawnFaults(sources: WalkSources, unit: string, list: DrawList, 
     const at = moved[thing.part];
     const p = at ? at.p : poseOf(thing.solid).p;
     if (!same(s.pose.p, p)) faults.push(`${thing.part}: it stands at ${s.pose.p.join(', ')}, not at ${p.join(', ')}`);
-    if (at) {
+    if (at && want.kind !== 'water') {
       if (s.shape.kind !== 'box' || !same(s.shape.size, at.size)) faults.push(`${thing.part}: its sizes are not ${at.size.join(', ')}`);
       continue;
     }

@@ -5,7 +5,7 @@ import type { Place } from '../../walk/contract.ts';
 import type { WalkSources } from '../../walk/sources.ts';
 import type { WalkTable } from '../../walk/types.ts';
 import { areaOf, boundsOf, boxBetween, walkedInto } from '../logrun/blockout.ts';
-import { goneMechanism, goneSystem, type GoneSlot } from '../logrun/takes.ts';
+import { goneMechanism, goneReach, goneSystem, type GoneSlot } from '../logrun/takes.ts';
 
 export const UNIT = 'sideroom';
 
@@ -18,3 +18,5 @@ export function placesOf(sources: WalkSources, table: WalkTable): Place[] {
 export type SideRoomSlot = GoneSlot;
 export const mechanism = goneMechanism(UNIT);
 export const system = goneSystem(UNIT, placesOf);
+/** What a hand or a tool can reach here as the slot stands, in the form of src/scenes/reach.ts. */
+export const reach = goneReach(UNIT);

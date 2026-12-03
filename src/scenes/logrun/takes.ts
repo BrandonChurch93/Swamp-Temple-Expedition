@@ -9,6 +9,7 @@ import type { Ground, MovingShape, Place, System, World } from '../../walk/contr
 import type { WalkSources } from '../../walk/sources.ts';
 import { buildWalkTable } from '../../walk/table.ts';
 import type { ActRow, WalkTable } from '../../walk/types.ts';
+import type { Reach as SceneReach, ReachOf } from '../reach.ts';
 import { areaOf, creatureWords, drawThings, follow, groundOf, grown, report, slotAt, thingActs, thingsNamed, thingsOf, walkShape, type Mechanism, type Reach, type Seen, type Thing } from './blockout.ts';
 
 /** The words of the acts of gripping, which src/hands/ reports: the ruling's own list, point 1. */
@@ -121,3 +122,21 @@ export function goneList(sources: WalkSources, unit: string, gone: readonly stri
 export function goneDrawing(unit: string): FolderDrawing<GoneSlot | undefined> {
   return { slot: unit, draw: (part, _tick, world) => goneList(world.sources, unit, part?.gone ?? []) };
 }
+
+/**
+ * A folder's reach shapes in the form of src/scenes/reach.ts (the lead's ruling of Dec 3, 2026, 2:43 AM MT, point 2):
+ * what a hand or a tool reaches, each with the table's verb and thing. What the feet reach is no row of that list.
+ */
+export function inSceneForm(unit: string, reaches: readonly Reach[]): SceneReach[] {
+  return reaches.filter((r) => r.by !== 'feet').map((r): SceneReach => ({ unit, part: r.id, verb: r.verb, thing: r.thing, by: 'scene', shape: r.shape }));
+}
+
+/** What the hands carry off from a unit, as long as it lies there: the hands' own act to report, its shape given for them to know. */
+export function carriedReaches(slot: GoneSlot, world: World, unit: string): SceneReach[] {
+  const margin = reachMarginM(world.sources);
+  return carriedOf(world.sources, world.table, unit).flatMap((take) =>
+    take.parts.filter((p) => !slot.gone.includes(p.part)).map((p): SceneReach => ({ unit, part: p.part, verb: take.verb, thing: take.thing, by: 'hands', shape: grown(walkShape(p.solid), margin) })));
+}
+
+/** The reach shapes of a unit of plain mechanisms, for the unit's `system.ts` to export as `reach`. */
+export const goneReach = (unit: string): ReachOf<GoneSlot> => (slot, world) => [...inSceneForm(unit, takeReaches(slot, world, unit)), ...carriedReaches(slot, world, unit)];
