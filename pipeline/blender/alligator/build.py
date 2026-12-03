@@ -31,7 +31,7 @@ WIDE, SOLID_TALL, LONG = SOLID['size']
 TALL = SHEET['peakOverLength01'] * LONG
 GROUND = -TALL / 2  # the ground the animal of the sheet lies on, in the body's frame: the spine's line runs at half the body's height
 MATERIAL = PR['material']['name']  # kit/02-SUBJECT.md, Materials: named in proportions.json, with where it comes from
-B, HD, SC, LG, UVS, JW, FL = PR['body'], PR['head'], PR['scutes'], PR['legs'], PR['uv'], PR['jaw'], PR['afloat']
+B, HD, SC, LG, UVS, JW, FL, FD = PR['body'], PR['head'], PR['scutes'], PR['legs'], PR['uv'], PR['jaw'], PR['afloat'], PR['folds']
 N = len(WIDTHS)
 TWO_PI = 2 * math.pi
 SIDES = (-1, 1)  # the left and the right of the animal
@@ -144,6 +144,21 @@ def mouth(s):
     share = lerp(JW['mouth01'], JW['mouthBack01'], clamp(s / HINGE) ** JW['mouthEase'])
     return lo_r + share * (hi_r - lo_r), lo_r, hi_r
 
+def fold(s, theta):
+    """How far the skin stands out in a fold, as a share of its distance from the body's line: rolls of skin round the neck behind the skull, and down the flank between the legs.
+    Under the plates of the back there is none: a fold fades out from the widest line of the body to its top."""
+    cs = -math.cos(theta)
+    low = 1.0 if cs <= 0 else clamp(1 - cs / FD['fadeUp01'])
+    out = 0.0
+    for row in FD['rows']:
+        a, b = row['from01'], row['to01']
+        if not a < s < b: continue
+        k = (s - a) / (b - a)
+        window = math.sin(math.pi * k) ** row['ease']
+        ridge = (0.5 - 0.5 * math.cos(TWO_PI * row['count'] * k)) ** row['sharp']
+        out += row['deep01'] * window * ridge * (low if row['lowOnly'] else low * abs(math.sin(theta)) ** row['flank'])
+    return out
+
 def skin(s, theta, shrink=1.0, part='upper'):
     """A point of the skin: at a share of the length, and round the spine from the belly's middle (0) over the right side to the top (pi) and on."""
     w, lo, mid, hi = section(s)
@@ -152,7 +167,8 @@ def skin(s, theta, shrink=1.0, part='upper'):
     top_round, belly_round = rounds(s)
     x = w * spow(sn, 2 / (top_round if cs > 0 else belly_round))
     y = mid + (hi - mid) * abs(cs) ** (2 / top_round) if cs > 0 else mid - (mid - lo) * abs(cs) ** (2 / belly_round)
-    p = Vector((x * r, mid + (y - mid) * r, z_of(s)))
+    f = 1 + fold(s, theta)
+    p = Vector((x * r * f, mid + (y - mid) * r * (f if cs <= 0 else 1), z_of(s)))
     # Before the hinge the head is cut along the line of the mouth: the skull above it, the lower jaw, a piece of its own, below.
     if s < HINGE:
         if part == 'upper': p.y = max(p.y, mouth(s)[0])
@@ -220,6 +236,53 @@ def bump(sh, s, across01, long_m, wide_m, tall_m, tag):
         for j in range(A): sh.face([ra[j], ra[(j + 1) % A], rb[(j + 1) % A], rb[j]], inside)
     for j in range(A): sh.face([rings[-1][j], rings[-1][(j + 1) % A], tip], inside)
 
+def ridge(sh, s, across01, long_m, wide_m, tall_m, tag):
+    """A low ridge that lies on the skin and follows it: the bony brow over an eye. Its rim stands on the skin all round, so it nowhere hangs over it."""
+    sh.tag = tag
+    sh.bind = spine_weights(s)  # held whole as the skin under its middle is: it does not shear
+    w = max(half_width(s), 1e-6)
+    R, A = HD['bumpRings'], HD['bumpAround']
+    def at(dx, dz, up):
+        s_at = clamp(s + dz / LONG)
+        across = across01 + dx / w
+        base = top_at(s_at, across)
+        return sh.point(base + Vector((0, tall_m * (HD['bumpRise01'] * math.sin(up) - HD['bumpSink01'] * math.cos(up)), 0)), body_uv(s_at, math.pi - across * math.pi / 2))
+    inside = top_at(s, across01) - Vector((0, tall_m * HD['bumpSink01'], 0))
+    rings = [[at(math.cos(TWO_PI * j / A) * wide_m / 2 * math.cos(i / R * math.pi / 2), math.sin(TWO_PI * j / A) * long_m / 2 * math.cos(i / R * math.pi / 2), i / R * math.pi / 2) for j in range(A)] for i in range(R)]
+    tip = at(0, 0, math.pi / 2)
+    for ra, rb in zip(rings, rings[1:]):
+        for j in range(A): sh.face([ra[j], ra[(j + 1) % A], rb[(j + 1) % A], rb[j]], inside)
+    for j in range(A): sh.face([rings[-1][j], rings[-1][(j + 1) % A], tip], inside)
+
+def orb(sh, middle, half, tag, bind, uv):
+    """A closed lump round a middle, with its own half sizes: the ball of an eye, a lid."""
+    sh.tag, sh.bind = tag, bind
+    R, A = HD['bumpRings'], HD['bumpAround']
+    top = sh.point(middle + Vector((0, half[1], 0)), uv)
+    rows = []
+    for i in range(1, R):
+        a = math.pi * i / R
+        rows.append([sh.point(middle + Vector((half[0] * math.sin(a) * math.cos(TWO_PI * j / A), half[1] * math.cos(a), half[2] * math.sin(a) * math.sin(TWO_PI * j / A))), uv) for j in range(A)])
+    bottom = sh.point(middle - Vector((0, half[1], 0)), uv)
+    for j in range(A):
+        sh.face([top, rows[0][j], rows[0][(j + 1) % A]], middle)
+        sh.face([bottom, rows[-1][j], rows[-1][(j + 1) % A]], middle)
+    for ra, rb in zip(rows, rows[1:]):
+        for j in range(A): sh.face([ra[j], ra[(j + 1) % A], rb[(j + 1) % A], rb[j]], middle)
+
+def eye(sh, s, side):
+    """An eye as the sheet has it: a bony brow that runs along the skull, and on its outer flank, under its top, the ball of the eye between an upper and a lower lid, looking out to the side."""
+    w = half_width(s)
+    brow_tall = HD['browTall01'] * TALL
+    ridge(sh, s + HD['browAhead01'], side * HD['eyeOut01'], HD['browLong01'] * LONG, HD['browWide01'] * w * 2, brow_tall, 'eye')
+    base = top_at(s, side * (HD['eyeOut01'] + HD['browWide01'] * HD['eyeSide01']))
+    bind, uv = spine_weights(s), body_uv(s, math.pi - side * HD['eyeOut01'] * math.pi / 2)
+    r = HD['eyeBall01'] * TALL
+    middle = base + Vector((0, brow_tall * HD['eyeUp01'], 0))
+    orb(sh, middle, (r, r, r * HD['eyeLong']), 'eye', bind, uv)
+    for up, tall in ((HD['lidUp01'], HD['lidTall01']), (-HD['lidUp01'], HD['lowerLidTall01'])):
+        orb(sh, middle + Vector((-side * r * HD['lidIn01'], r * up, 0)), (r * HD['lidWide'], r * tall, r * HD['eyeLong'] * HD['lidWide']), 'eye', bind, uv)
+
 def scute(sh, s, across01, long01, wide01, tall_m):
     """One keeled scute: its base on the skin, its ridge along the body."""
     sh.tag = 'scute'
@@ -266,6 +329,13 @@ def limb(sh, joints, radii, flats, wides, row, cuts, names):
     use = 1 - 2 * UVS['legsEdge01']
     h = SK['limbBlend01']
     last = len(joints) - 2
+    c = LG['bendRound01']
+    def way(i, u):
+        """Where the middle of the leg runs: straight along a part, and round a joint in a bow, so that no ring folds into the next at an elbow."""
+        def bow(a, b, d, t): return lerp(lerp(a, b, t), lerp(b, d, t), t)
+        if u > 1 - c and i < last: return bow(lerp(joints[i], joints[i + 1], 1 - c), joints[i + 1], lerp(joints[i + 1], joints[i + 2], c), (u - (1 - c)) / (2 * c))
+        if u < c and i > 0: return bow(lerp(joints[i - 1], joints[i], 1 - c), joints[i], lerp(joints[i], joints[i + 1], c), 1 / 2 + u / (2 * c))
+        return lerp(joints[i], joints[i + 1], u)
     rows = []
     for i in range(last + 1):
         for m in range(M + (1 if i == last else 0)):
@@ -273,11 +343,17 @@ def limb(sh, joints, radii, flats, wides, row, cuts, names):
             bind = {names[i]: 1.0}
             if u < h and i > 0: k = (1 + u / h) / 2; bind = {names[i]: k, names[i - 1]: 1 - k}
             elif u > 1 - h and i < last: k = (1 + (1 - u) / h) / 2; bind = {names[i]: k, names[i + 1]: 1 - k}
-            rows.append((lerp(joints[i], joints[i + 1], u), lerp(radii[i], radii[i + 1], u), lerp(flats[i], flats[i + 1], u), lerp(wides[i], wides[i + 1], u), lerp(([0] + cuts)[i], cuts[i], u), bind))
+            swell = 1 + LG['swell01'][i] * math.sin(math.pi * u)  # the muscle of a part: thickest in its middle, the joints lean
+            rows.append((way(i, u), lerp(radii[i], radii[i + 1], u) * swell, lerp(flats[i], flats[i + 1], u), lerp(wides[i], wides[i + 1], u) * swell, lerp(([0] + cuts)[i], cuts[i], u), bind))
     rings = []
+    before = None
     for i, (p, radius, flat, wide, v, bind) in enumerate(rows):
         along = (rows[min(i + 1, len(rows) - 1)][0] - rows[max(i - 1, 0)][0]).normalized()
-        sidev = along.cross(Vector((0, 1, 0))).normalized()
+        sidev = along.cross(Vector((0, 1, 0)))
+        # Where a part runs nearly straight up or down its side has no way of its own: it keeps the side of the ring before, and never turns over against it.
+        if before is not None and (sidev.length < LG['steepLeast'] or sidev.dot(before) < 0): sidev = before - along * before.dot(along)
+        sidev = sidev.normalized()
+        before = sidev
         upv = sidev.cross(along).normalized()
         sh.bind = bind
         rings.append([sh.point(p + sidev * math.cos(TWO_PI * j / A) * wide + upv * math.sin(TWO_PI * j / A) * radius * flat, (u0 + UVS['legsU01'] * use * j / A, (row + UVS['legsEdge01'] + use * v) / ROWS)) for j in range(A + 1)])
@@ -319,9 +395,15 @@ def leg(sh, bones, name, at01, side, long01, row, toes, stance):
     for i in range(toes):
         k = (i + 1 / 2) / toes * 2 - 1
         base = pad + across * k * LG['footWide01'] * LONG / 2 * LG['toesAcross01'] - heading * LG['toeLong01'] * LONG * LG['toeInFoot01']
-        tip = pad + (heading + across * k * LG['toeSpread01']).normalized() * LG['toeLong01'] * LONG + across * k * LG['footWide01'] * LONG / 2 * LG['toesAcross01']
-        tip.y = max(tip.y - LG['toeDown01'] * LG['toeLong01'] * LONG, GROUND)
-        tube(sh, [base, tip], [r[3] * LG['toeThick01'], r[3] * LG['clawThick01']], [1, 1], row, cuts[2], 1)
+        reach = (heading + across * k * LG['toeSpread01']).normalized() * LG['toeLong01'] * LONG
+        root = pad + across * k * LG['footWide01'] * LONG / 2 * LG['toesAcross01']
+        # A toe of three joints: it rises to its knuckle, comes down to the ground, and ends in a claw that hooks down and on.
+        knuckle = root + reach * LG['knuckleAt01'] + Vector((0, LG['knuckleUp01'] * LG['toeLong01'] * LONG, 0))
+        pad_end = root + reach
+        pad_end.y = GROUND + r[3] * LG['toeThick01'] * LG['toeEnd01']
+        claw = pad_end + reach.normalized() * LG['clawLong01'] * LONG
+        claw.y = GROUND
+        tube(sh, [base, knuckle, pad_end, claw], [r[3] * LG['toeThick01'], r[3] * LG['toeThick01'] * LG['knuckleThick01'], r[3] * LG['toeThick01'] * LG['toeEnd01'], r[3] * LG['clawThick01']], [1, 1, 1, 1], row, cuts[2], 1)
     # Every point of a leg is held to the ground the animal lies on.
     for v in sh.v[first:]: v.y = max(v.y, GROUND)
     rides = SPINE[bone_of(at01)]
@@ -377,12 +459,10 @@ def build():
     sh = Shell()
     body_skin(sh)
     # What shows over the water: the two eyes on their ridges, the nostrils, and the plates of the back and the tail.
-    eye = SHEET['eyeAt01']
+    eye_at = SHEET['eyeAt01']
     for side in SIDES:
-        w_eye = half_width(eye)
-        # The raised ridge over the eye, running forward along the skull, and the eye on it.
-        bump(sh, eye + HD['browAhead01'], side * HD['eyeOut01'], HD['browLong01'] * LONG, HD['browWide01'] * w_eye * 2, HD['browTall01'] * TALL, 'eye')
-        bump(sh, eye, side * HD['eyeOut01'], HD['eyeLong01'] * LONG, HD['eyeWide01'] * w_eye * 2, HD['eyeTall01'] * TALL, 'eye')
+        # The raised ridge over the eye, running along the skull, and the lidded eye under its top, on its outer flank.
+        eye(sh, eye_at, side)
         w_nose = half_width(HD['nostrilAt01']) * nose_round(HD['nostrilAt01'])
         bump(sh, HD['nostrilAt01'], side * HD['nostrilOut01'], HD['nostrilLong01'] * LONG, HD['nostrilWide01'] * w_nose * 2, HD['nostrilTall01'] * TALL, 'nostril')
     step = (SC['to01'] - SC['from01']) / SC['alongCount']
@@ -397,7 +477,8 @@ def build():
                 across = (-1 + (2 * r + 1) / SC['rowsAcross']) * SC['rowsReach01']
                 if chance(i, r, 0) < SC['gaps01']: continue
                 size = grow * lerp(SC['edgeTall01'], 1, 1 - abs(across) / SC['rowsReach01']) * (1 + SC['differ01'] * (2 * chance(i, r, 1) - 1))
-                scute(sh, s, across, step * SC['long01'] * lerp(SC['shortest01'], 1, grow), 2 * SC['rowsReach01'] / SC['rowsAcross'] * SC['wide01'], SC['tall01'] * TALL * size)
+                foot = lerp(SC['smallFoot01'], 1, clamp(size))  # a low plate is a small plate: the rows show skin between them toward the flank and the neck
+                scute(sh, s, across, step * SC['long01'] * lerp(SC['shortest01'], 1, grow) * foot, 2 * SC['rowsReach01'] / SC['rowsAcross'] * SC['wide01'] * foot, SC['tall01'] * TALL * size)
             continue
         elif s < SC['oneCrestFrom01']:
             k = (s - SC['crestFrom01']) / (SC['oneCrestFrom01'] - SC['crestFrom01'])
@@ -572,7 +653,7 @@ def afloat(sh, water_y):
             else: b = m
         return (a + b) / 2
     probe = lambda s, across01, tall_m: (top_at(s, across01) + Vector((0, tall_m, 0)), spine_weights(s))
-    eye = probe(SHEET['eyeAt01'], HD['eyeOut01'], HD['eyeTall01'] * TALL * (HD['bumpRise01'] - HD['bumpSink01']) * FL['awash01'])
+    eye = probe(SHEET['eyeAt01'] + HD['browAhead01'], HD['eyeOut01'], HD['browTall01'] * TALL * (HD['bumpRise01'] - HD['bumpSink01']) * FL['awash01'])
     nostril = probe(HD['nostrilAt01'], HD['nostrilOut01'], HD['nostrilTall01'] * TALL * (HD['bumpRise01'] - HD['bumpSink01']) * FL['awash01'])
     # The skin of the back and the tail: every point of the skin that the head's bone does not hold.
     back = [(v, bind) for v, bind, tag in zip(sh.v, sh.w, sh.t) if tag == 'skin' and SK['head'] not in bind]
