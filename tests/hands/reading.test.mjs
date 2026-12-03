@@ -405,7 +405,10 @@ describe('the pick-up messages read on the built page, in the desktop view', () 
     // takes the first thing only, carries it to the solid that shuts the way and lets it down before it), and
     // dropped with dropped (he takes every thing, carries all there and lets all down before it). Each line is
     // read, and in each frame the rows that hold warm pixels, over the whole frame, fall into as many runs as
-    // lines stand there.
+    // lines stand there. That count of runs is a second check: no broken copy fails it alone. In each of the four
+    // broken copies of a pair (both lines at the height of his eyes, for each of the three pairs; every line
+    // lifted by a sixth of its step) this test failed before it, at the reading of the line itself, whose letters
+    // are not found from end to end where the state has them when another line lies across them.
     const pairs = [];
     for (const carried of [config.messages.items.slice(0, 1), config.messages.items]) {
       const pair = carried.length < config.messages.items.length ? 'dropped-leftBehind' : 'dropped-dropped';
