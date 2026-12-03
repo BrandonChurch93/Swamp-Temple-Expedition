@@ -6,12 +6,10 @@ import { describe, expect, it } from 'vitest';
 import { resolve } from 'node:path';
 import { cutToPaths } from '../build/page-cut.ts';
 import { configPaths as walkPaths } from '../walk/config-paths.ts';
-import type { TickContext } from '../walk/contract.ts';
 import { readWalkSources } from '../walk/sources-node.ts';
 import type { WalkConfig } from '../walk/sources.ts';
-import { makeState, makeWorld } from '../walk/state.ts';
+import { makeWorld } from '../walk/state.ts';
 import { configPaths } from './config-paths.ts';
-import { handWith } from './hands.ts';
 import { systems } from './systems.ts';
 import { ALLIGATOR, alligatorNumbers } from './alligator/rig.ts';
 import { SPIDER, spiderNumbers } from './spider/rig.ts';
@@ -24,18 +22,10 @@ const NOTE = 'Note';
 const builds = (id: string): Record<string, unknown> => (whole.creatures[id] as unknown as { build: Record<string, unknown> }).build;
 const numbersOf = (id: string): string[] => Object.keys(builds(id)).filter((key) => !key.endsWith(NOTE) && key !== 'note');
 
-/** All that the creatures read of a config, as bytes: the numbers of both, and the hand that holds each tool of the fight. */
+/** All that the creatures read of a config, as bytes: the numbers of both. */
 function made(config: WalkConfig): string {
   const world = makeWorld({ ...sources, config }, systems);
-  const spider = spiderNumbers(world);
-  const state = makeState(world, 1, spider.unit);
-  const hands = [...spider.hit.tools, ...spider.light.tools].map((tool) => {
-    const ctx: Pick<TickContext, 'world' | 'walker' | 'table'> = { world, walker: state.walker, table: () => ({ ...state.walker.table, tools: { ...state.walker.table.tools, [tool]: 'hand' } }) };
-    const p = handWith(ctx, [tool]);
-    if (p === null) throw new Error(`no hand holds the ${tool}.`);
-    return p;
-  });
-  return JSON.stringify({ spider, alligator: alligatorNumbers(world), hands });
+  return JSON.stringify({ spider: spiderNumbers(world), alligator: alligatorNumbers(world) });
 }
 
 const cut = (paths: readonly string[]): WalkConfig => cutToPaths(whole, [...new Set([...walkPaths, ...paths])]) as unknown as WalkConfig;

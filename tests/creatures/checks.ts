@@ -3,8 +3,9 @@
 // copy of the run. The limits are the config's (`method.creatureChecks`), read by code.
 import type { DrawList } from '../../src/core/draw.ts';
 import type { TickEvent, Vec3, World } from '../../src/walk/contract.ts';
-import { dist, distFlat } from '../../src/creatures/math.ts';
-import { floorUnder, spiderNumbers, spiderPose, type SpiderSlot } from '../../src/creatures/spider/rig.ts';
+import { add, dist, distFlat, mix3, sub, turned } from '../../src/creatures/math.ts';
+import { SPIDER_PARTS, drawing as spiderDrawing } from '../../src/creatures/spider/draw.ts';
+import { CORNERS, floorUnder, spiderNumbers, spiderPose, type SpiderSlot } from '../../src/creatures/spider/rig.ts';
 import { sources, type Tick } from './hall.ts';
 
 export interface Limits { footSlideMaxMm: number; legReachMissMaxMm: number; throughFloorOrBodyMaxMm: number; sameFrameDraws: number }
@@ -54,7 +55,11 @@ export function reachFaults(world: World, ticks: readonly SpiderTick[], limits: 
   return out;
 }
 
-/** No leg goes into the floor: no tip of a leg and no knee lies under the floor below it. */
+/**
+ * Nothing goes into the floor: no tip of a leg and no knee lies under the floor below it, and no corner of a box of
+ * the body or of a fang as it is drawn at that tick. A leg is measured by the line of its bones: the thickness of its
+ * stand-in is not the leg's.
+ */
 export function floorFaults(world: World, ticks: readonly SpiderTick[], limits: Limits): string[] {
   const n = spiderNumbers(world);
   const out: string[] = [];
@@ -64,6 +69,45 @@ export function floorFaults(world: World, ticks: readonly SpiderTick[], limits: 
         const mm = (floorUnder(world, n, p[0], p[2]) - p[1]) * MM;
         if (mm > limits.throughFloorOrBodyMaxMm) out.push(`tick ${t.tick} (${t.spider.action}): the ${name} of leg ${k} is ${mm.toFixed(3)} mm under the floor`);
       }
+    });
+    for (const thing of spiderDrawing.draw(t.spider, t.tick, world)) {
+      if (thing.is !== 'standin' || thing.shape.kind !== 'box' || (thing.part !== SPIDER_PARTS.body && thing.part !== SPIDER_PARTS.fangs)) continue;
+      const size = thing.shape.size;
+      let worst = 0;
+      for (const c of CORNERS) {
+        const at = add(thing.pose.p, turned(thing.pose.q, [c[0] * size[0], c[1] * size[1], c[2] * size[2]]));
+        worst = Math.max(worst, (floorUnder(world, n, at[0], at[2]) - at[1]) * MM);
+      }
+      if (worst > limits.throughFloorOrBodyMaxMm) out.push(`tick ${t.tick} (${t.spider.action}): the ${thing.piece} is ${worst.toFixed(3)} mm under the floor`);
+    }
+  }
+  return out;
+}
+
+/** How many places along a lower leg are measured against the body, its two ends among them: the checks' own. */
+const LEG_PLACES = 5;
+
+/**
+ * No leg goes into the creature's own body: no place along a lower leg, from the knee to the tip, lies inside a box
+ * of the body as it is drawn at that tick. The upper leg starts at the hip, which sits on the body, and is not measured.
+ */
+export function bodyFaults(world: World, ticks: readonly SpiderTick[], limits: Limits): string[] {
+  const out: string[] = [];
+  for (const t of ticks) {
+    const boxes = spiderDrawing.draw(t.spider, t.tick, world).filter((thing) => thing.is === 'standin' && thing.part === SPIDER_PARTS.body && thing.shape.kind === 'box');
+    spiderPose(t.spider, t.tick, world).legs.forEach((leg, k) => {
+      let worst = 0;
+      for (let i = 0; i < LEG_PLACES; i += 1) {
+        const at = mix3(leg.knee, leg.tip, i / (LEG_PLACES - 1));
+        for (const box of boxes) {
+          if (box.is !== 'standin' || box.shape.kind !== 'box') continue;
+          const [x, y, z, w] = box.pose.q;
+          const own = turned([-x, -y, -z, w], sub(at, box.pose.p));
+          const deep = Math.min(...box.shape.size.map((size, axis) => size / 2 - Math.abs(own[axis])));
+          worst = Math.max(worst, deep * MM);
+        }
+      }
+      if (worst > limits.throughFloorOrBodyMaxMm) out.push(`tick ${t.tick} (${t.spider.action}): the lower leg ${k} is ${worst.toFixed(3)} mm inside the body`);
     });
   }
   return out;
