@@ -7,7 +7,8 @@ import { bottomOf, gapOrDepth, topOf } from '../../src/walk/geometry.ts';
 import { add, bodyTurn, dist, distFlat, dot, len, mix3, quatTimes, sub, turned } from '../../src/creatures/math.ts';
 import { alligatorNumbers, bedUnder, eyesOf, onLine, piecesOf, type Animal } from '../../src/creatures/alligator/rig.ts';
 import { SPIDER_PARTS, drawing as spiderDrawing } from '../../src/creatures/spider/draw.ts';
-import { CORNERS, PAIRS, SIDES, bodyPieces, carryAt, fangsOf, floorUnder, spiderNumbers, spiderPose, type SpiderPose, type SpiderSlot } from '../../src/creatures/spider/rig.ts';
+import { CORNERS, PAIRS, SIDES, bodyPieces, carryAt, fangsOf, floorUnder, holdTicks, homeOf, spiderNumbers, spiderPose, type SpiderPose, type SpiderSlot } from '../../src/creatures/spider/rig.ts';
+import { GAITS } from '../../src/creatures/spider/system.ts';
 import { sources, type Tick } from './hall.ts';
 
 export interface Limits { footSlideMaxMm: number; legReachMissMaxMm: number; jointPastLimitMaxDegrees: number; throughFloorOrBodyMaxMm: number; sameFrameDraws: number }
@@ -309,6 +310,46 @@ export function holdLifeFaults(world: World, ticks: readonly SpiderTick[]): stri
   }
   if (threes > 0 && !apart) out.push('the two fangs turn as one through the whole hold');
   return out;
+}
+
+/** How far from its place under the body a foot that plants again may be set down, in metres: the rounding of a sum, the checks' own. */
+const PLACE_M = 1e-9;
+
+/**
+ * Feet plant again in a hold (kit/03-METHOD.md, The creatures, point 2 of the list). In every held pose that lasts
+ * long enough for it (the pose come to, then one step), a foot leaves the floor and is set down again. A foot that
+ * lifts in a hold is one the pose has on the floor, and it is set down at its place under the body. In a hold that
+ * is no gait, one goes at a time. `plants` counts the feet that lifted in a hold.
+ */
+export function plantAgainFaults(world: World, ticks: readonly SpiderTick[]): { faults: string[]; plants: number } {
+  const n = spiderNumbers(world);
+  const faults: string[] = [];
+  let plants = 0;
+  let first = 0;
+  const sameHold = (a: SpiderTick, b: SpiderTick): boolean => a.spider.action === b.spider.action && a.spider.since === b.spider.since;
+  for (let i = 1; i <= ticks.length; i += 1) {
+    if (i < ticks.length && sameHold(ticks[i], ticks[first]) && ticks[i].tick === ticks[i - 1].tick + 1) continue;
+    const hold = ticks.slice(first, i);
+    first = i;
+    const action = hold[0].spider.action;
+    if (holdTicks(action, n) === null) continue;
+    const settled = hold.filter((t) => t.tick - t.spider.since >= n.rearRiseTicks);
+    for (const t of settled) {
+      t.spider.feet.forEach((f, leg) => {
+        if (f.began !== t.tick) return;
+        plants += 1;
+        if (carryAt(t.spider, t.tick, n).lift[leg] > 0) faults.push(`tick ${t.tick} (${action}): leg ${leg} steps on the floor, and the pose holds its foot in the air`);
+        const off = dist(f.to, homeOf(world, n, t.spider.body, leg));
+        if (off > PLACE_M) faults.push(`tick ${t.tick} (${action}): the foot of leg ${leg} is set down ${off.toFixed(3)} m from its place under the body`);
+        if (!GAITS.includes(action) && t.spider.feet.some((other, at) => at !== leg && other.began >= 0)) faults.push(`tick ${t.tick} (${action}): the foot of leg ${leg} lifts while another is in the air`);
+      });
+    }
+    const last = hold.at(-1)!;
+    if (last.tick - last.spider.since >= n.rearRiseTicks + n.stepTicks && !settled.some((t) => t.spider.feet.some((f) => f.began >= 0))) {
+      faults.push(`ticks ${hold[0].tick} to ${last.tick} (${action}): no foot leaves the floor and plants again in the hold`);
+    }
+  }
+  return { faults, plants };
 }
 
 /** Less than this is no start of a leg, only the last figure of the sum: the tests' own. */

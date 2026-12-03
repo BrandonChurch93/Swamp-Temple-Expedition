@@ -426,6 +426,33 @@ export function carryAt(slot: SpiderSlot, tick: number, n: SpiderNumbers): Carry
   }
 }
 
+/** How long a held pose lasts where nothing ends it sooner, in ticks; nothing for an action that is no hold. */
+export function holdTicks(action: SpiderAction, n: SpiderNumbers): number | null {
+  if (action === 'rear') return n.rearTicks;
+  if (action === 'standOff') return n.standOffTicks;
+  if (action === 'flinch') return n.flinchTicks;
+  return null;
+}
+
+/**
+ * The leg whose foot plants again at this tick of a hold, or -1 (kit/03-METHOD.md, The creatures, point 2: life in
+ * held poses, feet re-planting). A stand-in: once the pose has been come to (the rise of a rear), one foot that
+ * stands on the floor lifts in a step of the gait and is set down again at its place under the body; then all
+ * stand for as long as a step lasts, and the next one goes, in the order of the legs' lags, so that no two go
+ * together and the two sides are no mirror. None begins that would not be down again as the hold runs out, and
+ * none while another foot is in the air. It is told from the tick the action began, and from no clock of its own.
+ */
+export function plantsAgain(slot: SpiderSlot, feet: readonly Foot[], tick: number, n: SpiderNumbers): number {
+  const lasts = holdTicks(slot.action, n);
+  const t = tick - slot.since;
+  if (lasts === null || t < n.rearRiseTicks || t + n.stepTicks > lasts || feet.some((f) => f.began >= 0)) return -1;
+  const turn = (t - n.rearRiseTicks) / (n.stepTicks + n.stepTicks);
+  if (!Number.isInteger(turn)) return -1;
+  const lift = carryAt(slot, tick, n).lift;
+  const down = lift.map((_, leg) => leg).filter((leg) => lift[leg] <= 0).sort((a, b) => n.legLagTicks[a] - n.legLagTicks[b] || a - b);
+  return down.length > 0 ? down[turn % down.length] : -1;
+}
+
 /** The floor under a point: the walk's ground where a folder has handed one in there, the hall's own height otherwise. */
 export function floorUnder(world: World, n: SpiderNumbers, x: number, z: number): number {
   return floorAt(world.ground, x, z) ?? n.floorY;
