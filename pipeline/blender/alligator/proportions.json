@@ -183,11 +183,11 @@
       0.88
     ],
     "toesAcross01": 0.8,
-    "toeLong01": 0.046,
+    "toeLong01": 0.04,
     "toeInFoot01": 0.3,
     "toeSpread01": 0.95,
-    "toeThick01": 0.62,
-    "clawThick01": 0.08,
+    "toeThick01": 0.9,
+    "clawThick01": 0.1,
     "frontStance": {
       "upper": [
         0.45,
@@ -198,19 +198,21 @@
         0.1,
         -0.3
       ],
-      "footTurnDeg": 30
+      "footTurnDeg": 30,
+      "thick01": 1.0
     },
     "hindStance": {
       "upper": [
-        0.44,
-        0.02,
-        -0.2
+        0.4,
+        -0.06,
+        -0.22
       ],
       "lower": [
-        0.08,
-        0.22
+        0.1,
+        0.2
       ],
-      "footTurnDeg": 35
+      "footTurnDeg": 35,
+      "thick01": 0.74
     },
     "partNames": [
       "upper",
@@ -223,13 +225,14 @@
       0.0
     ],
     "knuckleAt01": 0.4,
-    "knuckleUp01": 0.3,
-    "knuckleThick01": 0.9,
-    "toeEnd01": 0.6,
-    "clawLong01": 0.014,
+    "knuckleUp01": 0.38,
+    "knuckleThick01": 1.0,
+    "toeEnd01": 0.75,
+    "clawLong01": 0.012,
     "shapeNote": "The lead's note of Dec 3, 2026, 10:04 AM MT: round thighs, a wrist, toes with claws. around is the points round a leg; swell01 is how much thicker each part (upper, lower, foot) is in its middle than its joints give, the round of the thigh and the forearm; radii01 are the radii at the root, the elbow or knee, the wrist or ankle (the leanest) and the pad of the foot. A toe has three joints: it rises to its knuckle (knuckleAt01 of its length along, knuckleUp01 of its length up), comes down to the ground at its end (toeEnd01 of its thickness) and ends in a claw clawLong01 of the animal's length long, down to a point on the ground. bendRound01: the share of a part, on each side of a joint, over which the leg's middle runs round the joint in a bow. steepLeast: under this length of the cross of a part's way with straight up, the part counts as running straight up or down and a ring keeps the side of the ring before it.",
     "bendRound01": 0.4,
-    "steepLeast": 0.2
+    "steepLeast": 0.2,
+    "stanceNote": "thick01 in a stance: the leg's thickness as a share of thick01 of the body's height where it stands (the builder's starting number, by eye beside the sheet: the hind leg is not as much thicker than the front one as the hips are taller than the shoulders)."
   },
   "uv": {
     "note": "One layout for the whole animal, so that a skin can be laid on: the body's skin runs v from the nose (0) to the tail's tip (1) and u round the body from the belly's middle, inside bodyU01; the legs lie in the strip beside it.",
@@ -336,7 +339,7 @@
   },
   "afloat": {
     "note": "The rest pose in the water, found by the script and set in the skeleton: the head's bone pitched, the nose up, until an eye and a nostril stand at one height, the nose lifted until the water stands at awash01 of their height; the bones of the trunk and the tail pitched from the neck on until the highest point of the skin of the back lies skinUnderM under the water; each bone of the tail in turn pitched tailPitchDeg more. mostPitchDeg bounds the search for a pitch, halvings is how often it is halved. The script names what is dry then, by kind of point and by the bone that holds it.",
-    "awash01": 0.5,
+    "awash01": 0.58,
     "mostPitchDeg": 45,
     "halvings": 40,
     "tailPitchDeg": 0,

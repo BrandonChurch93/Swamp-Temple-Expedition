@@ -369,7 +369,7 @@ def leg(sh, bones, name, at01, side, long01, row, toes, stance):
     """One leg under the one skin, on three bones, in the stance of the sheet: the upper part stands out from the flank to the elbow or the knee, the lower part comes down from there to the ground, and the foot lies flat on it, turned out, with its toes spread."""
     w, lo, mid, hi = section(at01)
     long_m = long01 * LONG
-    thick = LG['thick01'] * (hi - lo) / 2
+    thick = stance['thick01'] * LG['thick01'] * (hi - lo) / 2  # a share of the body's height where the leg stands: the hips are taller than the shoulders, the thigh is not thicker by as much
     r = [thick * share for share in LG['radii01']]
     root = Vector((side * w * LG['rootOut01'], lerp(lo, hi, LG['rootUp01']), z_of(at01)))
     out, up, back = stance['upper']
