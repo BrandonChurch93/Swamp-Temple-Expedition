@@ -7,13 +7,18 @@
 export interface Preset {
   name: string;
   what: string;
-  /** False while the state behind the name does not exist yet. */
+  /** False while the state behind the name does not exist yet, or no folder hands in what it shows. */
   built: boolean;
+  /** Why it is not built, in one line. Left out where it is. */
+  why?: string;
 }
+
+/** The name of the preset every list starts with, and the one an address that names none gets. */
+export const START_PRESET = 'start';
 
 /** The names: from the config's units, and the set-back points as the walk names them (the seam's `setBacks`), last. */
 export function presetList(units: readonly string[], lookSample: string | null, setBacks: readonly Pick<Preset, 'name' | 'what'>[] = []): Preset[] {
-  const list: Preset[] = [{ name: 'start', what: 'the start: the landing', built: false }];
+  const list: Preset[] = [{ name: START_PRESET, what: 'the start: the landing', built: false }];
   for (const unit of units) list.push({ name: unit, what: `the start of the unit ${unit}`, built: false });
   if (lookSample) {
     list.push({ name: `${lookSample}.before`, what: 'the look sample before the walker\'s work on it', built: false });

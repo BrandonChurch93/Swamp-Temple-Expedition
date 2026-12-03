@@ -15,7 +15,7 @@ import { finalSize, type PageConfig, type PageData } from '../core/page-config.t
 import { FrameRenderer, type DrawableScene } from '../core/renderer.ts';
 import { STANDIN_VIEWS, StandInWorld } from '../core/standins.ts';
 import { isTierName, samplesOf, shutterSeconds, type TierName } from '../core/sampler.ts';
-import { nearest, presetList, type Preset } from './presets.ts';
+import { nearest, presetList, START_PRESET, type Preset } from './presets.ts';
 import { afterRest, followDisplay, stopwatch } from './realtime.ts';
 import { shownFrameText, shownFrameTimer } from './frame-times.ts';
 import { hostLines, readHost } from './host.ts';
@@ -133,7 +133,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
   // The presets: the config's units, and the set-back points by the names the state's own code gives them.
   const lookSample = Object.entries(config.units).find(([, u]) => u.lookSample)?.[0] ?? null;
   const presets: Preset[] = presetList(Object.keys(config.units), lookSample, seam ? seam.setBacks : []);
-  const presetAsked = nearest(params.get('preset'), presets.map((p) => p.name), 'start');
+  const presetAsked = nearest(params.get('preset'), presets.map((p) => p.name), START_PRESET);
   if (presetAsked.repaired) note(`preset "${params.get('preset')}" is not a preset; using "${presetAsked.value}".`);
   let preset = presetAsked.value;
   const sceneAsked = params.get('scene');
@@ -332,7 +332,15 @@ export async function startShowcase(o: StartOptions): Promise<void> {
   /** The tick and the time the answers speak of: the state's own where the world is drawn, the clock's otherwise. */
   const tickNow = (): number => (run ? run.tick : clock.tick);
   const secondsNow = (): number => tickNow() / config.clock.tickHz;
-  const presetsNow = (): Preset[] => presets.map((p) => ({ ...p, built: seam ? seam.presetBuilt(p.name) : false }));
+  /** Why a preset is not built on this page, in one line; null where it is. */
+  const presetLacks = (name: string): string | null => {
+    if (!seam) return 'This page has no state of the world.';
+    return seam.presetLacks(name);
+  };
+  const presetsNow = (): Preset[] => presets.map((p) => {
+    const why = presetLacks(p.name);
+    return why === null ? { ...p, built: true } : { ...p, built: false, why };
+  });
   const notBuilt = (): Record<string, string> => {
     if (!drawsWorld) return { ...NOT_BUILT };
     // Of the lines of the heavy test scene, the world keeps those that still hold: it has a walker, and a desktop moves him.
@@ -440,7 +448,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
       if (!t || typeof t !== 'object') throw new Error('loadTake takes a take: { preset, seed, inputs }.');
       const wantSeed = t.seed ?? config.seed;
       if (!Number.isInteger(wantSeed) || wantSeed < 0 || wantSeed > 0xffffffff) throw new Error(`A take's seed is a whole number from 0 to 4294967295; got ${String(t.seed)}.`);
-      const wantPreset = t.preset ?? 'start';
+      const wantPreset = t.preset ?? START_PRESET;
       if (!presets.some((p) => p.name === wantPreset)) throw new Error(`The take names the preset "${wantPreset}", which is not a preset. The presets are: ${presets.map((p) => p.name).join(', ')}.`);
       const inputs = t.inputs ?? [];
       if (!Array.isArray(inputs)) throw new Error('A take\'s inputs are a list.');
@@ -467,12 +475,13 @@ export async function startShowcase(o: StartOptions): Promise<void> {
       take = { preset: wantPreset, seed: wantSeed, inputs, frames: t.frames, id };
       if (drawsWorld) {
         showWorld();
-        return { id, preset: wantPreset, presetBuilt: seam!.presetBuilt(wantPreset), seed: wantSeed, inputs: inputs.length, inputsHandled: inputs.length, frames: t.frames ?? null, standIn: scene.standIn, scene: scene.name };
+        return { id, preset: wantPreset, presetBuilt: presetLacks(wantPreset) === null, presetLacks: presetLacks(wantPreset), seed: wantSeed, inputs: inputs.length, inputsHandled: inputs.length, frames: t.frames ?? null, standIn: scene.standIn, scene: scene.name };
       }
       return {
         id,
         preset: wantPreset,
         presetBuilt: false,
+        presetLacks: 'The page draws the heavy test scene, which no preset changes.',
         seed: wantSeed,
         inputs: inputs.length,
         inputsHandled: 0,
@@ -549,7 +558,8 @@ export async function startShowcase(o: StartOptions): Promise<void> {
           followsRealTime: clock.followsRealTime,
           seed: run.seed,
           preset: run.preset,
-          presetBuilt: seam!.presetBuilt(run.preset),
+          presetBuilt: presetLacks(run.preset) === null,
+          presetLacks: presetLacks(run.preset),
           scene: scene.name,
           standIn: (showWorld(), scene.standIn),
           inputsRun: run.inputCount,

@@ -15,7 +15,12 @@ import type { World } from '../walk/contract.ts';
 export interface WorldSeam<S = unknown, I = unknown> {
   /** The slots of the folders that hand over a drawing. Empty while no folder does: nothing stands in the world yet. */
   readonly drawings: readonly string[];
-  /** True where the state behind a preset's name exists. */
+  /**
+   * Why a preset is not built, in one line; null where it is. A preset is built where the state has a name for it
+   * and a folder hands in what it shows: a floor stands at the place the preset puts the walker.
+   */
+  presetLacks(preset: string): string | null;
+  /** True where the preset is built: `presetLacks` has nothing to say. */
   presetBuilt(preset: string): boolean;
   /** The presets of the set-back points, by the names the state's own code gives them, in its order. */
   readonly setBacks: readonly { name: string; what: string }[];
