@@ -213,6 +213,14 @@ async function main() {
   if (flags.buy) {
     const kind = String(flags.buy);
     if (!KINDS.includes(kind)) throw new Error(`no kind of call is named "${kind}": the kinds are ${KINDS.join(', ')}`);
+    // The test list has no path that buys: it is refused here, before a port to the service is
+    // built, and again inside `buy` for any plan that holds one of its cues.
+    if (kind === 'list') {
+      console.log(`\ncalls that went out: 0; kept: 0; the ledger's running total: ${runningTotal(fileLedger(rootPath(LEDGER_PATH)).read())}`);
+      console.log(`STOPPED: ${FACTS.testListHold}`);
+      process.exitCode = 2;
+      return undefined;
+    }
     const calls = callsOf(kind, config, cues, prompts);
     const ports = livePorts(config);
     const res = await buy({ calls, config, cues, ports, row: 1 });
