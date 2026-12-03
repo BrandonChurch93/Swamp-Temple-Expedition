@@ -11,7 +11,7 @@ import { floorAt, makeState, makeWorld, slotOf, stepState, stillInputs } from '.
 import { actsFrom } from '../../walk/step.ts';
 import { allActs } from '../../walk/table.ts';
 import type { ActRow } from '../../walk/types.ts';
-import { carriedOf, heldOf, takesOf, type GoneSlot } from './takes.ts';
+import { carriedOf, heldOf, takesOf, wallParts, type GoneSlot } from './takes.ts';
 import { idleSystem } from '../../walk/testworld.ts';
 import { actsOn, areaOf, groundOf, joinsOf, partRows, poseOf, routeAreas, shapeOf, slotAt, statesOf, thingsOf, walkShape, wayOf, wayTo, type FarArea, type Mechanism, type OwnPart, type Reach } from './blockout.ts';
 
@@ -200,7 +200,7 @@ export function takeFaults(sources: WalkSources, world: World, unit: string, mec
     const slot = slotAt(mech, world, seed, state.id);
     const list = drawAt(slot);
     const hands = carried.flatMap((t) => t.parts.map((p) => p.part));
-    for (const fault of drawnFaults(sources, unit, list, {}, [...new Set([...gone, ...hands])])) faults.push(`${state.id}: ${fault}`);
+    for (const fault of drawnFaults(sources, unit, list, {}, [...new Set([...gone, ...hands])], wallParts(world, unit).map((wall) => wall.own.part))) faults.push(`${state.id}: ${fault}`);
     const drawn = new Set(standInsOf(list).map((s) => s.part));
     const solid = new Set(movingAt(slot).filter((m) => m.solid).map((m) => m.id));
     for (const take of takes.concat(carried)) for (const part of take.parts) {
@@ -217,13 +217,14 @@ export function takeFaults(sources: WalkSources, world: World, unit: string, mec
 
 /**
  * Where a test stands the walker for a state of the table: at the first point of the layout's path of the area that
- * lies in no place a going of this state leads to, so that the walk takes no step of its own. Where that point lies
+ * lies in no place a going of this state leads to by his feet, so that the walk takes no step of its own. Where that point lies
  * in no place of a state of the unit (`unit`: their ids; the stair down to the flooded room), he stands at the
  * first such point in a place of the state itself, or else of a state of the unit, where there is one, so that he
  * stands in the room the table speaks of.
  */
 export function standOf(world: World, area: { path: readonly { p: readonly number[] }[] }, at: string, unit: readonly string[]): readonly number[] | undefined {
-  const leads = actsFrom(world.table, at).filter((r) => r.by === 'walker' && r.thing === undefined).map((r) => r.to);
+  // A going that the walker's eyes tell against the water (types.ts, ActRow.head) leads to no other place: both states are one.
+  const leads = actsFrom(world.table, at).filter((r) => r.by === 'walker' && r.thing === undefined && r.head === undefined).map((r) => r.to);
   const within = (states: (state: string) => boolean, p: readonly number[]): boolean => world.ground.places.some((pl) => states(pl.state) && inside(pl.shape, p[0], p[2]));
   const free = area.path.map((x) => x.p).filter((p) => !within((state) => leads.includes(state), p));
   const ofUnit = (state: string): boolean => unit.includes(state);

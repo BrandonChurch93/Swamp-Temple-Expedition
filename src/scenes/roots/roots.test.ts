@@ -12,7 +12,7 @@ import type { MovingShape, Shape } from '../../walk/contract.ts';
 import { makeWorld } from '../../walk/state.ts';
 import { areaOf, creatureWords, follow, groundOf, slotAt, statesOf, walkedInto, walkShape } from '../logrun/blockout.ts';
 import { drawnFaults, floorWorld, frameFaults, partsFaults, reportFaults, takeFaults, walkFaults, withOneMoved, withoutFloorAt } from '../logrun/checks.ts';
-import { heldOf, takeReaches, takesOf, TO_THE_WALL } from '../logrun/takes.ts';
+import { heldOf, takeReaches, takesOf, TO_THE_WALL, wallParts } from '../logrun/takes.ts';
 import { drawing } from './draw.ts';
 import { mechanism, system, UNIT } from './system.ts';
 
@@ -23,15 +23,20 @@ const seed = sources.config.seed;
 const area = areaOf(sources, UNIT);
 const creatures = creatureWords(sources);
 const foreign = (row: { thing?: string }) => creatures.some((c) => row.thing?.toLowerCase().includes(c));
+/** The unit's own parts, no things of the layout: the stand-ins to the walls beside the held webs. */
+const walls = wallParts(world, UNIT);
+const ownIds = walls.map((wall) => wall.own.part);
 
 describe('the hall of roots, drawn', () => {
   it('draws every thing of the layout at its size and place', () => {
-    expect(drawnFaults(sources, UNIT, drawing.draw(undefined, 0, world))).toEqual([]);
+    expect(drawnFaults(sources, UNIT, drawing.draw(undefined, 0, world), {}, [], ownIds)).toEqual([]);
   });
   it('fails on a broken copy: one thing moved, one left out', () => {
     const list = drawing.draw(undefined, 0, world);
-    expect(drawnFaults(sources, UNIT, withOneMoved(list, list[0].is === 'standin' ? list[0].part : ''))).not.toEqual([]);
-    expect(drawnFaults(sources, UNIT, list.slice(1))).not.toEqual([]);
+    expect(drawnFaults(sources, UNIT, withOneMoved(list, list[0].is === 'standin' ? list[0].part : ''), {}, [], ownIds)).not.toEqual([]);
+    expect(drawnFaults(sources, UNIT, list.slice(1), {}, [], ownIds)).not.toEqual([]);
+    // A part of the unit's own that the test is not told of is a fault too.
+    expect(drawnFaults(sources, UNIT, list)).not.toEqual([]);
   });
   it('draws the same frame from the same tick, and a copy that counts its calls does not', () => {
     const states = statesOf(world.table, sources, UNIT);
@@ -44,8 +49,13 @@ describe('the hall of roots, drawn', () => {
   it('keeps a parts.json that is the list of what it draws, and a list with a row less is caught', () => {
     const file = JSON.parse(readFileSync(resolve(ROOT, 'src/scenes', UNIT, 'parts.json'), 'utf8'));
     const list = drawing.draw(undefined, 0, world);
-    expect(partsFaults(sources, UNIT, file, list)).toEqual([]);
-    expect(partsFaults(sources, UNIT, { ...file, parts: file.parts.slice(1) }, list)).not.toEqual([]);
+    const own = walls.map((wall) => wall.own);
+    expect(partsFaults(sources, UNIT, file, list, own)).toEqual([]);
+    expect(partsFaults(sources, UNIT, { ...file, parts: file.parts.slice(1) }, list, own)).not.toEqual([]);
+    // The stand-ins to the walls have their rows, each a stand-in: a list without them is caught.
+    expect(own.length).toBeGreaterThan(0);
+    expect(own.every((o) => file.parts.some((row: { id: string; state: string }) => row.id === o.part && row.state === 'stand-in'))).toBe(true);
+    expect(partsFaults(sources, UNIT, { ...file, parts: file.parts.filter((row: { id: string }) => !ownIds.includes(row.id)) }, list, own)).not.toEqual([]);
   });
 });
 
@@ -159,6 +169,49 @@ describe('the cut webs, held in the way until the spider has fallen (kit/addenda
   it('fails on a broken copy: the webs at the layout\'s width alone, which a body passes on either side', () => {
     const shapes = system.moving!(slotAt(mechanism, world, seed, cut.to), 0, world).shapes.filter((m) => !m.id.startsWith(TO_THE_WALL));
     expect(openAt(shapes).filter((m) => m >= body).length).toBe(2);
+  });
+  /**
+   * What is wrong with the stand-ins to the walls as drawn in a list, against what stops the body at the same slot:
+   * each solid of the stand-in is drawn once, as a box of its size at its place, and none is drawn that stops no body.
+   */
+  const wallFaults = (list: DrawList, shapes: readonly MovingShape[]): string[] => {
+    const faults: string[] = [];
+    const solid = shapes.filter((m) => m.solid && m.id.startsWith(TO_THE_WALL));
+    const drawn = list.flatMap((t) => (t.is === 'standin' && ownIds.includes(t.part) ? [t] : []));
+    for (const m of solid) {
+      const wall = walls.find((w) => w.own.name === m.id);
+      const its = drawn.filter((t) => t.part === wall?.own.part);
+      if (its.length !== 1) { faults.push(`"${m.id}" stops the body and is drawn ${its.length} times`); continue; }
+      const t = its[0];
+      const stops = m.shape;
+      const seen = t.shape;
+      if (stops.kind !== 'box' || seen.kind !== 'box' || t.unit !== UNIT || !t.standIn) { faults.push(`"${m.id}" is not drawn as a box of the unit's stand-ins`); continue; }
+      if ([0, 1, 2].some((i) => Math.abs(t.pose.p[i] - stops.centre[i]) > 1e-9 || Math.abs(seen.size[i] - stops.size[i]) > 1e-9)) faults.push(`"${m.id}" is not drawn where it stops the body`);
+    }
+    for (const t of drawn) if (!solid.some((m) => walls.find((w) => w.own.name === m.id)?.own.part === t.part)) faults.push(`${t.part} is drawn and stops no body`);
+    return faults;
+  };
+  const both = (state: string): [DrawList, MovingShape[]] => { const slot = slotAt(mechanism, world, seed, state); return [drawing.draw(slot, 0, world), system.moving!(slot, 0, world).shapes]; };
+  it('are drawn in grey beside the webs wherever the stand-in stops the body: no unseen wall stands in the hall, and none is drawn once the spider has fallen', () => {
+    expect(walls.length).toBe(2 * held.parts.length);
+    for (const state of [cut.from, ...fight]) {
+      const [list, shapes] = both(state);
+      expect(list.filter((t) => t.is === 'standin' && ownIds.includes(t.part)).length, state).toBe(walls.length);
+      expect(wallFaults(list, shapes), state).toEqual([]);
+    }
+    for (const state of [hit.toWhenDown!, world.table.last]) {
+      const [list, shapes] = both(state);
+      expect(list.some((t) => t.is === 'standin' && ownIds.includes(t.part)), state).toBe(false);
+      expect(wallFaults(list, shapes), state).toEqual([]);
+    }
+    // At rest, with no slot, the webs stand and so do their stand-ins.
+    expect(wallFaults(drawing.draw(undefined, 0, world), system.moving!(mechanism.rest(world), 0, world).shapes)).toEqual([]);
+  });
+  it('fails on a broken copy: a wall that stops the body and is not drawn, one drawn out of place, one drawn after the spider has fallen', () => {
+    const [list, shapes] = both(cut.to);
+    expect(wallFaults(list.filter((t) => !(t.is === 'standin' && ownIds.includes(t.part))), shapes)).not.toEqual([]);
+    expect(wallFaults(withOneMoved(list, ownIds[0]), shapes)).not.toEqual([]);
+    expect(wallFaults(list, both(hit.toWhenDown!)[1])).not.toEqual([]);
   });
   it('fail on a broken copy: webs that are gone with the cut, and webs that never open', () => {
     const goneWithTheCut = (state: string) => { const { shut: _shut, ...slot } = slotAt(mechanism, world, seed, state); return slot; };

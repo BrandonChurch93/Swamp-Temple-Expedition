@@ -7,7 +7,9 @@ import { describe, expect, it } from 'vitest';
 import type { DrawList } from '../../core/draw.ts';
 import { readWalkSources } from '../../walk/sources-node.ts';
 import type { Place, WorldState } from '../../walk/contract.ts';
+import { inside, topOf } from '../../walk/geometry.ts';
 import { floorAt, makeState, makeWorld, slotOf, stepState, stillInputs } from '../../walk/state.ts';
+import { placeOf } from '../../walk/step.ts';
 import { areaOf, boundsOf, groundOf, routeAreas, slotAt, statesOf, walkedInto, wayTo, type Mechanism } from '../logrun/blockout.ts';
 import { drawnFaults, floorWorld, frameFaults, partsFaults, reportFaults, walkFaults, withOneMoved, withoutFloorAt, type Moved } from '../logrun/checks.ts';
 import { drawing } from './draw.ts';
@@ -229,5 +231,72 @@ describe('the pull of a ring', () => {
     const swapped = (slot: FloodedSlot, w: typeof world) => reachOf(slot, w).map((r, i, all) => ({ ...r, shape: all[(i + 1) % all.length].shape }));
     expect(rings.length).toBeGreaterThan(1);
     expect(reportFaults(sources, { ...system, step: (slot, tick) => { void swapped; return system.step(slot, tick); } }, UNIT, swapped, () => false)).not.toEqual([]);
+  });
+});
+
+describe('the head under the water, in the whole room', () => {
+  const ground = system.ground!(sources);
+  const into = walkedInto(world.table, sources, UNIT);
+  const sharing = into.filter((s) => placeOf(world.table, s.id) !== s.id).map((s) => s.id);
+  const shapesOf = (places: readonly Place[], state: string): string => JSON.stringify(places.filter((p) => p.state === state).map((p) => p.shape));
+  /** What is wrong with the places of the states that the table gives the place of another state: each has that state's shapes, all of them and no other. */
+  const sharedFaults = (places: readonly Place[]): string[] => sharing.flatMap((id) => {
+    const of = placeOf(world.table, id);
+    return places.some((p) => p.state === id) && shapesOf(places, id) === shapesOf(places, of) ? [] : [`${id} has not the place of ${of}`];
+  });
+  it('gives the state with the head under the water the place the table gives it: that of the state at the foot of the stair, the whole room', () => {
+    expect(sharing.length).toBeGreaterThan(0);
+    expect(sharedFaults(ground.places)).toEqual([]);
+  });
+  it('fails on a broken copy: the place under the water narrowed to a body\'s width', () => {
+    const body = sources.config.walk.bodyWidthM;
+    const narrowed = ground.places.map((place): Place => (sharing.includes(place.state) && place.shape.kind === 'box' ? { ...place, shape: { ...place.shape, size: [body, place.shape.size[1], body] } } : place));
+    expect(sharedFaults(narrowed)).not.toEqual([]);
+    expect(sharedFaults(ground.places.filter((place) => !sharing.includes(place.state)))).not.toEqual([]);
+  });
+
+  /** True where a point of the plan lies inside an outline (its corners in the plan, about the sheet's own place). */
+  const within = (outline: readonly (readonly [number, number])[], x: number, z: number): boolean => {
+    let odd = false;
+    for (let i = 0, j = outline.length - 1; i < outline.length; j = i, i += 1) {
+      const [ax, az] = outline[i];
+      const [bx, bz] = outline[j];
+      if (az > z !== bz > z && x < ((bx - ax) * (z - az)) / (bz - az) + ax) odd = !odd;
+    }
+    return odd;
+  };
+  /**
+   * What is wrong with the water as it is drawn: wherever the walk is handed water in the room, so wherever a
+   * walker's eyes can be under its surface, a sheet of the drawing lies over that point at the surface's height.
+   * The points: across each water of the ground, a little inside its edge.
+   */
+  const sheetFaults = (list: DrawList): string[] => {
+    const faults: string[] = [];
+    const sheets = list.flatMap((t) => (t.is === 'standin' && t.shape.kind === 'water' ? [{ outline: t.shape.outline, p: t.pose.p }] : []));
+    const across = [0.001, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875, 0.999];
+    for (const water of ground.waters) {
+      if (water.shape.kind !== 'box') { faults.push(`${water.id}: its shape is no box`); continue; }
+      const { centre, size } = water.shape;
+      const top = topOf(water.shape);
+      for (const fx of across) for (const fz of across) {
+        const [x, z] = [centre[0] + (fx - 0.5) * size[0], centre[2] + (fz - 0.5) * size[2]];
+        if (!inside(water.shape, x, z)) continue;
+        if (!sheets.some((sheet) => Math.abs(sheet.p[1] - top) < 1e-9 && within(sheet.outline, x - sheet.p[0], z - sheet.p[2]))) faults.push(`${water.id}: no sheet of water is drawn at ${top} over (${x.toFixed(2)}, ${z.toFixed(2)})`);
+      }
+    }
+    return faults;
+  };
+  const slots = (): FloodedSlot[] => [mechanism.rest(world), sunkSlot, ...statesOf(world.table, sources, UNIT).map((state) => slotAt(mechanism, world, seed, state.id))];
+  it('draws the water over the eyes wherever they can be under its surface, in the whole room and up the stair, at every state of the room', () => {
+    expect(ground.waters.length).toBeGreaterThan(0);
+    // The water reaches past the place of the states: up the stair, where no state of the room stands.
+    expect(ground.waters.some((water) => water.shape.kind === 'box' && water.shape.centre[2] + water.shape.size[2] / 2 > wadedFrom(sources))).toBe(true);
+    for (const slot of slots()) expect(sheetFaults(drawing.draw(slot, 0, world)), slot.at).toEqual([]);
+  });
+  it('fails on a broken copy: no sheet drawn, a sheet half as wide, a sheet below the surface', () => {
+    const list = drawing.draw(undefined, 0, world);
+    expect(sheetFaults(list.filter((t) => !(t.is === 'standin' && t.shape.kind === 'water')))).not.toEqual([]);
+    expect(sheetFaults(list.map((t) => (t.is === 'standin' && t.shape.kind === 'water' ? { ...t, shape: { ...t.shape, outline: t.shape.outline.map(([x, z]) => [x / 2, z] as const) } } : t)))).not.toEqual([]);
+    expect(sheetFaults(list.map((t) => (t.is === 'standin' && t.shape.kind === 'water' ? { ...t, pose: { ...t.pose, p: [t.pose.p[0], t.pose.p[1] - 0.5, t.pose.p[2]] } } : t)))).not.toEqual([]);
   });
 });

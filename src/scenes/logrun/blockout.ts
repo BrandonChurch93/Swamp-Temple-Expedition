@@ -279,7 +279,7 @@ export function drawThings(sources: WalkSources, unit: string, over: (thing: Thi
 export interface PartRow { id: string; name: string; method: string; state: 'stand-in'; madeOf: { by: 'stand-in'; files: string[] } }
 
 /** The method that plans a thing, by the layout's kind for it. */
-function methodOf(s: FarSolid): string {
+export function methodOf(s: FarSolid): string {
   if (s.kind === WATER_KIND) return METHOD.water;
   if (FLOOR_KINDS.includes(s.kind) || ['wall', 'ceiling', 'pillar', 'plinth'].includes(s.kind)) return METHOD.place;
   if (s.moves && s.kind === 'rock') return METHOD.breaks;
