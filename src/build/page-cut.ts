@@ -10,23 +10,13 @@ import { transformWithOxc } from 'vite';
 export const CONFIG_PATHS_FILE = 'config-paths.ts';
 
 /**
- * The bridge until a folder has its list (the lead's ruling, Dec 3, 2026). For src/walk/ these are the keys that
- * its own type of the config names (`WalkConfig`, src/walk/sources.ts), each object under them whole: narrower
- * than the whole top objects, so that the quoted words and the long notes of `walk` and `danger` stay off the
- * page (rule 9). tests/core/config-paths.test.ts holds that the walk makes the same state from this cut as from
- * the whole config. A folder with a `config-paths.ts` of its own is cut by its list, and its line here no longer counts.
+ * The bridge until a folder has its list (the lead's ruling, Dec 3, 2026; addendum 006, rule 15): for a folder
+ * whose code reads the config on the page and that has no `config-paths.ts` yet, the paths the page carries for
+ * it, each an open item. No folder needs a line today: src/walk/ has its own list (src/walk/config-paths.ts), and
+ * tests/core/config-paths.test.ts holds that the walk makes the same state from the page's cut as from the whole
+ * config. A folder with a `config-paths.ts` of its own is cut by its list, and a line here for it no longer counts.
  */
-export const UNTIL_A_LIST: Record<string, readonly string[]> = {
-  walk: [
-    'seed', 'clock.tickHz', 'units',
-    'walk.eyeHeightM', 'walk.bodyWidthM', 'walk.walkSpeedMps', 'walk.wadeSpeedMps', 'walk.runSpeedMps',
-    'danger.flashSeconds', 'danger.returnCue', 'danger.causes',
-    'hands.items',
-    'messages.items', 'messages.neededLater', 'messages.neededLaterNote', 'messages.wayForward', 'messages.dropSeconds', 'messages.dropFarM', 'messages.returnSeconds', 'messages.readDistanceM',
-    'creatures',
-    'elevenlabs.list.file',
-  ],
-};
+export const UNTIL_A_LIST: Record<string, readonly string[]> = {};
 
 /** Every `config-paths.ts` at the top of a folder of `src/`, or of a folder one deeper (a unit, a creature), in the order of their paths. */
 export function findConfigPathFiles(root: string): string[] {
@@ -78,16 +68,23 @@ export async function gatherConfigPaths(root: string, load: (file: string, text:
 }
 
 /** The paths the page carries for the folders: each folder's own list, or its line of UNTIL_A_LIST while it has none. In order, each once. */
-export function pathsForFolders(lists: Record<string, readonly string[]>): string[] {
-  const all = [...Object.entries(UNTIL_A_LIST).flatMap(([folder, paths]) => (lists[folder] ? [] : paths)), ...Object.keys(lists).sort().flatMap((folder) => lists[folder])];
+export function pathsForFolders(lists: Record<string, readonly string[]>, untilAList: Record<string, readonly string[]> = UNTIL_A_LIST): string[] {
+  const all = [...Object.entries(untilAList).flatMap(([folder, paths]) => (lists[folder] ? [] : paths)), ...Object.keys(lists).sort().flatMap((folder) => lists[folder])];
   return [...new Set(all)].sort();
 }
 
 const isRecord = (v: unknown): v is Record<string, unknown> => v !== null && typeof v === 'object' && !Array.isArray(v);
 
-/** Cuts the whole config to these paths. A path the config lacks fails loudly, naming the path. */
+/** What of an object the cut keeps: all of it, or these keys of it. */
+type Kept = true | { [key: string]: Kept };
+
+/**
+ * Cuts the whole config to these paths. The keys of the cut stand in the order the config has them, whatever the
+ * order of the paths, so that code that goes through an object's keys meets them as it would in the whole config.
+ * A path the config lacks fails loudly, naming the path.
+ */
 export function cutToPaths(whole: unknown, paths: readonly string[]): Record<string, unknown> {
-  const cut: Record<string, unknown> = {};
+  const kept: { [key: string]: Kept } = {};
   const missing: string[] = [];
   for (const path of paths) {
     const parts = path.split('.');
@@ -97,16 +94,25 @@ export function cutToPaths(whole: unknown, paths: readonly string[]): Record<str
       missing.push(path);
       continue;
     }
-    let into = cut;
+    let into = kept;
     let whole_ = false;
     for (const part of parts.slice(0, -1)) {
       // A shorter path already carries this object whole: nothing to add.
-      if (Object.hasOwn(into, part) && !isRecord(into[part])) { whole_ = true; break; }
+      if (into[part] === true) { whole_ = true; break; }
       if (!Object.hasOwn(into, part)) into[part] = {};
-      into = into[part] as Record<string, unknown>;
+      into = into[part] as { [key: string]: Kept };
     }
-    if (!whole_) into[parts[parts.length - 1]] = from;
+    if (!whole_) into[parts[parts.length - 1]] = true;
   }
   if (missing.length) throw new Error(`config/showcase.json lacks ${missing.map((p) => `\`${p}\``).join(', ')}, which a folder's list of the keys it reads names.`);
-  return cut;
+  const copy = (from: Record<string, unknown>, keep: { [key: string]: Kept }): Record<string, unknown> => {
+    const out: Record<string, unknown> = {};
+    for (const key of Object.keys(from)) {
+      if (!Object.hasOwn(keep, key)) continue;
+      const k = keep[key];
+      out[key] = k === true ? from[key] : copy(from[key] as Record<string, unknown>, k);
+    }
+    return out;
+  };
+  return copy(whole as Record<string, unknown>, kept);
 }

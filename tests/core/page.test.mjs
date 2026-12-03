@@ -707,15 +707,18 @@ describe('the page in the headset emulator', () => {
     expect(entered.walker.grip.main).toBe(false);
     // The head is 1.6 m over the rig's point on the floor, wherever the world's start has the rig.
     expect(entered.walker.head.p[1] - entered.walker.rig.p[1]).toBeCloseTo(1.6, 5);
-    // The head goes 0.3 m to a side and 0.4 m down: half a metre in the world, whichever way the rig faces.
+    // The head goes 0.4 m down, and the head in the world with it. It goes to no side here: a step of the head to a
+    // side is a step of the body, which the walk lets onto a floor only (src/walk/state.ts), and the world as it ships
+    // has a floor only once a folder hands one in. The step to a side is played in the run on the small world, above.
     await page.evaluate(() => {
-      window.emulator.position.set(0.3, 1.2, 0);
+      window.emulator.position.set(0, 1.2, 0);
       window.emulator.controllers.right.updateButtonValue('squeeze', 1);
     });
     await seen();
     await step(1);
     const moved = await state();
-    expect(far(moved.walker.head.p, entered.walker.head.p)).toBeCloseTo(0.5, 5);
+    expect(far(moved.walker.head.p, entered.walker.head.p)).toBeCloseTo(0.4, 5);
+    expect(entered.walker.head.p[1] - moved.walker.head.p[1]).toBeCloseTo(0.4, 5);
     expect(moved.walker.rig.p).toEqual(entered.walker.rig.p);
     expect(moved.walker.grip.main).toBe(true);
     expect(moved.walker.grip.other).toBe(false);
