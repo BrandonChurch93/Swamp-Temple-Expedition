@@ -8,6 +8,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { faultsOf } from '../../src/core/draw.ts';
+import type { Vec3 } from '../../src/walk/contract.ts';
 import { makeState, makeWorld, setBackPresets, slotOf, stepState, stillInputs } from '../../src/walk/state.ts';
 import { gatherSystems } from '../../src/walk/systems.ts';
 import { spiderDropTicks } from '../../src/walk/timing.ts';
@@ -17,7 +18,7 @@ import { ALLIGATOR, BEATS, alligatorNumbers, bedUnder, onLine, type AlligatorSlo
 import { drawing as spiderDrawing } from '../../src/creatures/spider/draw.ts';
 import { SPIDER, spiderNumbers, type SpiderSlot } from '../../src/creatures/spider/rig.ts';
 import { systems } from '../../src/creatures/systems.ts';
-import { bedFaults, bodyFaults, floorFaults, jointFaults, limitsOf, ontoWalkerFaults, reachFaults, slideFaults, spiderTicks, wallFaults, type SpiderTick } from './checks.ts';
+import { bedFaults, bodyFaults, floorFaults, jointFaults, limitsOf, ontoWalkerFaults, reachFaults, slideFaults, solidFaults, spiderTicks, wallFaults, type SpiderTick } from './checks.ts';
 import { ROOT, atCutWebs, fighter, inputsOf, run, sources, takeOf } from './hall.ts';
 
 /** The longest fight of this test, in ticks: the test's own. */
@@ -144,5 +145,24 @@ describe('the creatures in the world of every folder', () => {
     expect(n.underDepthM).toBeGreaterThan(n.eyesDepthM);
     // Broken: the same animals a body's height further under than the bed lets them go.
     expect(bedFaults(world, animals.map((a) => ({ ...a, deepM: n.underDepthM + n.size[1] })), limitsOf()).join('\n')).toMatch(/the alligator is .* mm in the bed/);
+  });
+
+  it('the alligator goes into no solid the scenes hand in, at any place of its three lines (addendum 008, rules 3 and 6)', () => {
+    const n = alligatorNumbers(world);
+    // Every place its system can put it at: along each line by half a piece's length, on the water, eyes up, and as far under as it goes.
+    const half = n.size[2] / n.widths01.length / 2;
+    const animals: Animal[] = [];
+    n.lines.forEach((line, i) => {
+      for (let alongM = 0; alongM <= line.lengthM; alongM += half) for (const deepM of [0, n.eyesDepthM, n.underDepthM]) animals.push({ line: i, alongM, deepM });
+      for (const deepM of [0, n.eyesDepthM, n.underDepthM]) animals.push({ line: i, alongM: line.lengthM, deepM });
+    });
+    expect(world.ground.solids.length).toBeGreaterThan(0);
+    expect(solidFaults(world, animals, limitsOf())).toEqual([]);
+    // Broken: a world with one solid more, a pillar as wide as the animal where each line ends.
+    for (const [i, line] of n.lines.entries()) {
+      const pillar = { id: 'a pillar of this test', shape: { kind: 'box' as const, centre: onLine(line, line.lengthM).p, size: [n.size[0], n.size[2], n.size[0]] as Vec3, turnYDeg: 0 } };
+      const walled = { ...world, ground: { ...world.ground, solids: [...world.ground.solids, pillar] } };
+      expect(solidFaults(walled, animals.filter((a) => a.line === i), limitsOf()).join('\n')).toMatch(/the alligator is .* mm inside the solid "a pillar of this test"/);
+    }
   });
 });

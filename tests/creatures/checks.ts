@@ -186,6 +186,32 @@ export function bedFaults(world: World, animals: readonly Animal[], limits: Limi
   return out;
 }
 
+/** Into how many places each way a piece of the alligator is cut where it is measured against the solids: the checks' own. */
+const PIECE_PLACES = 3;
+
+/**
+ * The alligator goes into no solid of the world's ground (a trunk, a post, a deck): no place of a piece of its
+ * body or of an eye bump, cut into places across, up and along, lies inside one. Kit/addenda/008, rules 3 and 6,
+ * laid its lines clear of them.
+ */
+export function solidFaults(world: World, animals: readonly Animal[], limits: Limits): string[] {
+  const n = alligatorNumbers(world);
+  const out: string[] = [];
+  const deepIn = (shape: Shape, p: Vec3): number => Math.min(-gapOrDepth(shape, p[0], p[2]), topOf(shape) - p[1], p[1] - bottomOf(shape));
+  const steps = Array.from({ length: PIECE_PLACES }, (_, i) => i / (PIECE_PLACES - 1) - 1 / 2);
+  for (const animal of animals) {
+    const places: Vec3[] = [];
+    for (const piece of [...piecesOf(animal, n), ...eyesOf(animal, n)]) {
+      for (const x of steps) for (const y of steps) for (const z of steps) places.push(add(piece.p, turned(piece.q, [x * piece.size[0], y * piece.size[1], z * piece.size[2]])));
+    }
+    for (const solid of world.ground.solids) {
+      const worst = Math.max(0, ...places.map((p) => deepIn(solid.shape, p) * MM));
+      if (worst > limits.throughFloorOrBodyMaxMm) out.push(`line ${animal.line}, ${animal.alongM.toFixed(2)} m along, ${animal.deepM.toFixed(3)} m under: the alligator is ${worst.toFixed(3)} mm inside the solid "${solid.id}"`);
+    }
+  }
+  return out;
+}
+
 /** Whether the stretch from `a` to `b` passes through a box of a size about its middle, all in the box's own frame. */
 function crosses(a: Vec3, b: Vec3, middle: Vec3, size: Vec3): boolean {
   let from = 0;
