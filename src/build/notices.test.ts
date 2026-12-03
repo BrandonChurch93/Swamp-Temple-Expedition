@@ -59,7 +59,7 @@ describe('the packages whose code is in the built scripts', () => {
   });
 
   it('fail the build, naming the package, when a package in the bundle has no licence file', () => {
-    expect(() => shippedPackages([{ id: at('node_modules', 'bare', 'index.js'), renderedLength: 12 }], options)).toThrow(/the package "bare" \(bare 9\.0\.0\) has code in the built scripts and no licence file/);
+    expect(() => shippedPackages([{ id: at('node_modules', 'bare', 'index.js'), renderedLength: 12 }], options)).toThrow(/the package "bare" \(bare 9\.0\.0\) ships in the site \(the module ".*index\.js"\) and has no licence file/);
   });
 
   it('fail the build on code that cannot be placed: an unnamed virtual module, a file from outside', () => {
@@ -89,6 +89,41 @@ describe('the text of the notices', () => {
   });
 
   it('says so when no package ships', () => {
-    expect(noticesText([])).toContain('No package has code in the built scripts.');
+    expect(noticesText([])).toContain('No package has code in the built scripts, and none ships as a file.');
+  });
+});
+
+// Addendum 005, rule 12: a text for every shipped package, an entry for each decoder, and a check that fails
+// on a shipped package with no text. A decoder ships as a file of its own: no module of it is in a script.
+describe('a package that ships as a file of its own', () => {
+  const decoder = { name: 'assets/decoder-Ab12.wasm', bytes: 1000, from: [at('node_modules', 'reed', 'dist', 'decoder.wasm')] };
+
+  it('gets its entry and its text, though no line of it is in a script', () => {
+    const found = shippedPackages([], options, [decoder]);
+    expect(found.map((p) => [p.installedAs, p.modules, p.shipsAsFiles])).toEqual([['reed', 0, [{ name: decoder.name, bytes: 1000 }]]]);
+    const text = noticesText(found);
+    expect(text).toContain('Package: reed\n');
+    expect(text).toContain('In the built scripts: 0 modules, 0 bytes\nShips as a file: assets/decoder-Ab12.wasm, 1000 bytes\n');
+    expect(text).toContain(MIT);
+  });
+
+  it('is one entry with the package whose code is in the scripts too, its files in the order of their names', () => {
+    const second = { name: 'assets/a-first.js', bytes: 7, from: [at('node_modules', 'reed', 'dist', 'worker.js')] };
+    const found = shippedPackages([{ id: at('node_modules', 'reed', 'a.js'), renderedLength: 5 }], options, [decoder, second, decoder]);
+    expect(found.length).toBe(1);
+    expect(found[0].modules).toBe(1);
+    expect(found[0].shipsAsFiles.map((f) => f.name)).toEqual(['assets/a-first.js', 'assets/decoder-Ab12.wasm']);
+  });
+
+  it('fails the build, naming the package and the file, when the package has no licence file', () => {
+    const bare = { name: 'assets/basis-Zz99.wasm', bytes: 50, from: [at('node_modules', 'bare', 'basis.wasm')] };
+    expect(() => shippedPackages([], options, [bare])).toThrow(/the package "bare" \(bare 9\.0\.0\) ships in the site \(the file "assets\/basis-Zz99\.wasm"\) and has no licence file/);
+  });
+
+  it('fails the build on a file that cannot be placed, and takes a file of this repo and the page itself as our own', () => {
+    expect(() => shippedPackages([], options, [{ name: 'assets/mystery.bin', bytes: 3, from: [] }])).toThrow(/the site holds the file "assets\/mystery\.bin" \(3 bytes\), and the bundler names no file it was made from/);
+    expect(() => shippedPackages([], options, [{ name: 'assets/far.bin', bytes: 3, from: [resolve(ROOT, '..', 'elsewhere', 'far.bin')] }])).toThrow(/neither in this repo nor in a node_modules folder/);
+    const ours = [{ name: 'index.html', bytes: 900, from: [] }, { name: 'assets/letters-Qq11.woff2', bytes: 40000, from: [at('src', 'letters.woff2')] }];
+    expect(shippedPackages([], { ...options, ownFiles: [/^index\.html$/] }, ours)).toEqual([]);
   });
 });

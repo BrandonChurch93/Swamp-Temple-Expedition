@@ -41,6 +41,23 @@ beforeAll(() => {
   execFileSync(process.execPath, [rootPath('node_modules', 'vite', 'bin', 'vite.js'), 'build', '--outDir', dir, '--emptyOutDir', '--logLevel', 'error'], { cwd: ROOT, stdio: 'pipe' });
 });
 
+describe('a decoder that ships as a file (addendum 005, rule 12)', () => {
+  it('gets its entry and its package\'s text in the notices of the site it ships in, from the bundle\'s own list of files', () => {
+    const out = rootPath('out', 'work', 'test-site', 'decoder-dist');
+    execFileSync(process.execPath, [rootPath('node_modules', 'vite', 'bin', 'vite.js'), 'build', '--config', rootPath('tests', 'core', 'decoder-site', 'vite.config.ts'), '--outDir', out, '--emptyOutDir', '--logLevel', 'error'], { cwd: ROOT, stdio: 'pipe' });
+    const shipped = readdirSync(join(out, 'assets')).filter((name) => name.endsWith('.wasm'));
+    expect(shipped.length).toBe(1);
+    const bytes = statSync(join(out, 'assets', shipped[0])).size;
+    const notices = readFileSync(join(out, NOTICES), 'utf8');
+    expect(notices).toContain(`Ships as a file: assets/${shipped[0]}, ${bytes} bytes\n`);
+    // One entry for the package, with its text, though the decoder itself is in no script.
+    expect(notices.match(/^Package: three$/gm).length).toBe(1);
+    expect(notices).toContain('three.js authors');
+    // The real site ships no file of a package today, and says so by having no such line.
+    expect(readFileSync(join(dir, NOTICES), 'utf8')).not.toContain('Ships as a file:');
+  });
+});
+
 describe('the built site carries only what the page reads', () => {
   it('holds no address that starts with http, but for the ones three.js carries and cannot call', () => {
     const hits = [];
