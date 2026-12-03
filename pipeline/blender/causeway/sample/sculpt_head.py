@@ -167,15 +167,17 @@ def plain_look(N, ob, size, out, name, looks, keep_material=False, walker=None, 
     sc.collection.objects.link(cam)
     sc.camera = cam
     below, above = (foot["plinth"][4] + N("lookShowBelowM"), N("lookShowAboveM")) if foot else (0.0, 0.0)  # with the roots on: the plinth and some trunk are in the look
-    target = mathutils.Vector((0, 0, (H + above - below) * 0.5))
+    above0 = above
     fov_v = 2 * math.atan((cam.data.sensor_width * (sc.render.resolution_y / sc.render.resolution_x) / 2) / cam.data.lens) \
         if sc.render.resolution_y > sc.render.resolution_x else 2 * math.atan((cam.data.sensor_width / 2) / cam.data.lens) * sc.render.resolution_y / sc.render.resolution_x
     cam.data.sensor_fit = "AUTO"
-    yaws = {"front": 0.0, "threequarter": N("sheetYawDeg"), "side": 90.0, "walker": 0.0}
+    yaws = {"front": 0.0, "threequarter": N("sheetYawDeg"), "side": 90.0, "walker": 0.0, "whole": N("sheetYawDeg")}
     full, lens = tuple(N("lookSize")), cam.data.lens
     made = []
     for look in looks:
         yaw = math.radians(yaws[look])
+        above = N("trunk")[3] + above0 if (look == "whole" and foot) else above0  # the whole look holds the trunk to its top
+        target = mathutils.Vector((0, 0, (H + above - below) * 0.5))
         # far enough to hold the whole head with some air
         aspect = sc.render.resolution_x / sc.render.resolution_y
         half_h = (H + above + below) * 0.5 + H * 0.08

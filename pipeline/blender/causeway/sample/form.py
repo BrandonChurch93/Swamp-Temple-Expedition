@@ -408,7 +408,8 @@ def build(data, size, vox, upto=None, seed=0):
         h2 = (N("discThickM"), dr, dr)
         add((np.array(dc) - h2, np.array(dc) + h2, disc), N("discBlendM"))
         # cut into the ear's outer face: the hollow inside its rim, and the rings of the spool
-        s, X, Y, Z = g.box((min(lo[0], hi[0], side * W / 2) - m, lo[1] - m, lo[2] - m), (max(lo[0], hi[0], side * W / 2) + m, hi[1] + m, hi[2] + m))
+        mc = m + N("earChannel")[0]  # room for the channel round the ear
+        s, X, Y, Z = g.box((min(lo[0], hi[0], side * W / 2) - m, lo[1] - mc, lo[2] - mc), (max(lo[0], hi[0], side * W / 2) + m, hi[1] + mc, hi[2] + mc))
         rad = np.sqrt((Y - dc[1]) ** 2 + (Z - dc[2]) ** 2)
         cdepth = np.zeros(np.broadcast_shapes(X.shape, Y.shape, Z.shape), np.float32)
         for rr in N("discRingsAt"):
@@ -422,6 +423,9 @@ def build(data, size, vox, upto=None, seed=0):
         arc = sstep((np.cos(turn) - ra[1]) / (ra[2] - ra[1]))
         hollow = hollow - np.minimum(hollow, er[1] * arc * sstep(1.0 - np.abs(inset - er[0]) / (er[2] / 2)))
         cdepth = cdepth + hollow
+        ch = N("earChannel")  # a channel cut into the side of the head round the whole ear, so that the ear stands as a relief: its width and its depth in metres
+        outline = smin(oval(Y, Z, eu), oval(Y, Z, el), N("earJoinM"))  # how far outside the ear's outline a point lies, in metres
+        cdepth = cdepth + ch[1] * sstep(1.0 - np.abs(outline - ch[0] / 2) / (ch[0] / 2))
         outer = (side * X) > (side * xo)
         g.F[s] = g.F[s] + (cdepth * outer).astype(np.float32)
     if upto == "ears":
