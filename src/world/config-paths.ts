@@ -1,0 +1,8 @@
+// The keys of config/showcase.json that the code of src/world/ reads on the page (src/core/draw.ts, THE KEYS OF
+// THE CONFIG A FOLDER READS; src/build/page-cut.ts). Each entry is a path of keys from the top of the config,
+// joined by dots. This file imports nothing and exports one constant. ./index.ts reads these and no other.
+export const configPaths: readonly string[] = [
+  'seed',
+  'look.lightGroups',
+  'engine.standInRoundSidesCount',
+];

@@ -457,14 +457,15 @@ function waterFaults(mech: typeof mechanism): string[] {
 }
 
 /** A walker who stands in a room: the ticks until the water gets him, and what stands after. */
-function standingFaults(sys: System<EscapeSlot>, list: readonly (typeof rooms)[number][] = rooms): string[] {
+function standingFaults(sys: System<EscapeSlot>, list: readonly (typeof rooms)[number][] = rooms, waits = false): string[] {
   const faults: string[] = [];
   const w = sys === system ? world : makeWorld(sources, systems.map((s) => (s.name === UNIT ? (sys as System) : s)));
   const times = sources.config.walk.build.escapeWaterStandingTimes;
   for (const room of list) {
     // He stands a little way into the room from its point, along the way out.
     const stand = pointAlong(way, alongOfWay(room.point) + sources.config.walk.bodyWidthM);
-    let state = stateAt(room.rising[0], stand, w);
+    // `waits`: he waits on the very point he is put back to, in the state the row leads to.
+    let state = waits ? stateAt(room.back, room.point, w) : stateAt(room.rising[0], stand, w);
     const want = Math.round(times * room.seconds * hz);
     let caught = -1;
     for (let i = 1; i <= want * 2 && caught < 0; i += 1) {
@@ -499,6 +500,18 @@ describe('the water of the rooms', () => {
   });
   it('gets a walker who stands in a room at about twice the room\'s time, puts him back, and starts again from the room\'s height', () => {
     expect(standingFaults(system)).toEqual([]);
+  });
+  it('gets a walker too who waits on the point a room puts him back to, in the state the row leads to: at the altar and at the stair\'s top as in the other rooms', () => {
+    // Some room's point lies in a state of its own, outside every state of the obstacle: the wait there is what this holds.
+    expect(rooms.some((room) => !room.rising.includes(room.back))).toBe(true);
+    expect(standingFaults(system, rooms, true)).toEqual([]);
+  });
+  it('fails on a broken copy: a water that rises only in the states of the obstacle, as the blockout had it', () => {
+    const idle = { ...system, step: (slot: EscapeSlot, tick: Parameters<typeof system.step>[1]) => { const next = system.step(slot, tick); const room = rooms[next.water]; return room && !room.rising.includes(tick.table().at) ? { ...next, surfaceYM: slot.surfaceYM } : next; } };
+    const faults = standingFaults(idle, rooms, true);
+    expect(faults).not.toEqual([]);
+    // Every room it fails in is one whose point lies in a state outside the obstacle's.
+    expect(faults.every((fault) => rooms.some((room) => fault.startsWith(`${room.id}:`) && !room.rising.includes(room.back)))).toBe(true);
   });
   it('fails on a broken copy: a water that never rises, and one that is not put back', () => {
     expect(standingFaults({ ...system, step: (slot, tick) => ({ ...system.step(slot, tick), surfaceYM: slot.surfaceYM }) }, rooms.slice(0, 1))).not.toEqual([]);

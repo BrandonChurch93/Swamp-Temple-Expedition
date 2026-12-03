@@ -179,6 +179,28 @@ describe('the built models of the boardwalk', () => {
     expect(seen).toBeGreaterThan(0);
   });
 
+  it('lays the wood of every length that fell onto the planks over a floor of the layout: no point of it lies past the planks\' edge', () => {
+    // A cut length lies on the walk or in the water beside it, never half on air. Its leaves may reach past the edge; its wood may not.
+    const floors = area.solids.filter((solid) => Math.abs(solid.centre[1] + solid.size[1] / 2 - area.floor_y) < 1e-6);
+    const onFloor = (x: number, z: number): boolean => floors.some((solid) => {
+      const turn = ((solid.turn_y_deg ?? 0) * Math.PI) / 180; const dx = x - solid.centre[0]; const dz = z - solid.centre[2];
+      const along = dx * Math.cos(turn) - dz * Math.sin(turn); const across = dx * Math.sin(turn) + dz * Math.cos(turn);
+      return Math.abs(along) <= solid.size[0] / 2 && Math.abs(across) <= solid.size[2] / 2;
+    });
+    const wood = (material: string): boolean => table.maps[material]?.alpha !== true;
+    let lying = 0;
+    for (const row of table.parts.filter((part) => part.nodes !== undefined)) {
+      const glb = readGlb(resolve(ROOT, folder, row.file));
+      for (const node of (row.nodes ?? []).filter((n) => n.moves?.kind === 'fall')) {
+        if (Math.abs(boundsOf(glb, node.node).min[1] - area.floor_y) >= 0.08) continue;
+        lying += 1;
+        const off = pointsOf(glb, node.node, wood).filter((p) => !onFloor(p[0], p[2]));
+        expect(off.length, `${node.node}: points of its wood past the planks, the first at ${off[0]?.[0]}, ${off[0]?.[2]}`).toBe(0);
+      }
+    }
+    expect(lying).toBeGreaterThan(1);
+  });
+
   it('puts on every mesh a material name of kit/02-SUBJECT.md, Materials, in lower case with hyphens, or the one name the kit lacks, and gives each map it names', () => {
     const kit = readFileSync(resolve(ROOT, 'kit', '02-SUBJECT.md'), 'utf8');
     const section = kit.slice(kit.indexOf('\n## Materials'));
