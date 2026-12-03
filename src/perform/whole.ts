@@ -1053,5 +1053,7 @@ export function wholeRoute(p: Performer): Told {
   halt(p);
   if (stoppedAt === null) lookAround(p, 2);
   p.wait(1);
+  // A whole take ends on an even count of ticks: where it would be odd, he holds still one tick more.
+  if (p.inputs.length % 2 !== 0) p.wait(p.dt);
   return { acts: n, of: acts.length, endedIn: p.state.walker.table.at, stoppedAt, why, passedOver };
 }

@@ -93,6 +93,10 @@ describe('the first whole take', () => {
     console.info(`the whole take: ${run.performer.inputs.length} ticks, ${minutes.toFixed(2)} min; walk.minPlayMinutes is ${least}: ${minutes >= least ? 'not short' : 'SHORT'}.`);
   });
 
+  it('ends on an even count of ticks: where the play would end on an odd one, he holds still one tick more', () => {
+    expect(run.performer.inputs.length % 2).toBe(0);
+  });
+
   it('has each thing in view as he takes it: at the tick a hand takes a thing, its grip stands inside the frame drawn from his head', () => {
     // The things the outline takes from the world, each once at the least: the take picks up no fewer.
     const taken = new Set(world.table.areas.flatMap((a) => a.outline ?? []).map((a) => a.thing).filter((t): t is string => t !== undefined && world.table.tools.some((tool) => tool.id === t)));
