@@ -4,7 +4,7 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { rootPath } from '../../tools/lib/config.mjs';
-import { gateOf, runGate, gateText, section, statusLine, checkManifest, checkPictures, checkWorldFiles, toolMissing, PASS, FAIL, NOT_THERE, CHECKS } from '../../tools/lib/gate-core.mjs';
+import { gateOf, runGate, gateText, section, statusLine, checkManifest, checkPictures, checkWorldFiles, checkTests, redsOfTestReport, redsLine, toolMissing, PASS, FAIL, NOT_THERE, CHECKS } from '../../tools/lib/gate-core.mjs';
 
 const sha = (text) => createHash('sha256').update(text).digest('hex');
 const buildOrder = readFileSync(rootPath('kit', '08-BUILD-ORDER.md'), 'utf8');
@@ -196,6 +196,64 @@ describe('gate: pass, fail and not there', () => {
     const ctx = world();
     runGate(ctx, 0);
     expect(ctx.ran.filter((r) => r.startsWith('npx vitest')).length).toBe(1);
+  });
+
+  // A report as the runner prints it: a hook the runner's clock ended, a test it ended, and a test that held something else.
+  const HOOK_BY_TIME = [' FAIL  src/a/slow.test.ts [ src/a/slow.test.ts ]', 'Error: Hook timed out in 10000ms.', 'If this is a long-running hook, pass a timeout value as the last argument.', ' ❯ src/a/slow.test.ts:24:1', ''];
+  const TEST_BY_TIME = [' FAIL  tests/b/page.test.mjs > the page > is opened', 'Error: Test timed out in 240000ms.', ' ❯ tests/b/page.test.mjs:286:3', ''];
+  const TEST_HELD = [' FAIL  tests/c/rows.test.mjs > the rows > stand apart', 'AssertionError: each row of its own: expected 1 to be 2 // Object.is equality', '', '- Expected', '+ Received', ''];
+  const reportOf = (...parts) => [' ✓ src/ok.test.ts (3 tests) 5ms', '', ...parts.flat(), ' Test Files  1 failed | 2 passed (3)', '      Tests  1 failed | 19 passed (20)', ''].join('\n');
+  const testsOn = (report, code = 1) => {
+    const ctx = world();
+    const run = ctx.run;
+    ctx.run = (cmd, args) => (cmd === 'npx' ? { code, out: report } : run(cmd, args));
+    return checkTests(ctx);
+  };
+
+  it('reads each red of a test report with its file and its fault, and says which the runner\'s clock ended', () => {
+    const reds = redsOfTestReport(reportOf(HOOK_BY_TIME, TEST_BY_TIME, TEST_HELD));
+    expect(reds.map((r) => [r.file, r.byTime])).toEqual([['src/a/slow.test.ts', true], ['tests/b/page.test.mjs', true], ['tests/c/rows.test.mjs', false]]);
+    expect(reds[0].fault).toBe(HOOK_BY_TIME[1]);
+    expect(reds[2].fault).toBe(TEST_HELD[1]);
+    expect(reds[1].name).toBe('> the page > is opened');
+    // the runner's colours do not hide a heading, and a heading printed twice is one red
+    const coloured = reportOf(TEST_BY_TIME, TEST_BY_TIME).replace(' FAIL ', '\u001b[41m FAIL \u001b[49m');
+    expect(redsOfTestReport(coloured).length).toBe(1);
+    expect(redsOfTestReport(reportOf())).toEqual([]);
+    // a line of a test's own output that begins with the same word is no heading: it names no test file
+    const printed = ['FAIL       machine check: the tests end 0, the report kept: npm test ended 1', 'Error: Test timed out in 5ms.', ''];
+    expect(redsOfTestReport(reportOf(printed))).toEqual([]);
+    // words about time inside a fault that a test holds make no red by time
+    const talks = [' FAIL  tests/c/rows.test.mjs > the rows > say it', 'AssertionError: expected "Error: Test timed out in 5ms." to be ""', ''];
+    expect(redsOfTestReport(reportOf(talks))[0].byTime).toBe(false);
+  });
+
+  it('fails on a red by time as on any red, names its file, and runs nothing a second time', () => {
+    const ctx = world();
+    const run = ctx.run;
+    ctx.run = (cmd, args) => (cmd === 'npx' ? (ctx.ran.push('npx vitest run'), { code: 1, out: reportOf(HOOK_BY_TIME) }) : run(cmd, args));
+    const got = checkTests(ctx);
+    expect(got.status).toBe(FAIL);
+    expect(ctx.ran.filter((r) => r.startsWith('npx vitest')).length).toBe(1);
+    expect(got.evidence).toContain('red by time alone, not run a second time here');
+    expect(got.evidence).toContain('src/a/slow.test.ts ("Error: Hook timed out in 10000ms.")');
+    expect(got.evidence).not.toContain('red by what a test holds');
+  });
+
+  it('names a red that a test holds apart from a red by time, and a file with both under what a test holds', () => {
+    const both = testsOn(reportOf(HOOK_BY_TIME, TEST_HELD));
+    expect(both.status).toBe(FAIL);
+    expect(both.evidence).toMatch(/red by what a test holds: tests\/c\/rows\.test\.mjs \("AssertionError: each row of its own.*\); red by time alone.*: src\/a\/slow\.test\.ts/);
+    const sameFile = [' FAIL  tests/b/page.test.mjs > the page > holds its rows', 'AssertionError: expected 1 to be 2', ''];
+    const mixed = redsLine(redsOfTestReport(reportOf(TEST_BY_TIME, sameFile)));
+    expect(mixed).toContain('red by what a test holds: tests/b/page.test.mjs ("AssertionError: expected 1 to be 2")');
+    expect(mixed).not.toContain('red by time');
+    // a broken copy that calls every red a red by time would send the reader to run a held fault again
+    expect(redsLine(redsOfTestReport(reportOf(TEST_HELD)))).not.toContain('red by time');
+    // a run that ends 0 says nothing of reds, and a run that ends otherwise with no heading keeps its plain line
+    expect(testsOn(reportOf(), 0).status).toBe(PASS);
+    expect(testsOn(reportOf(), 0).evidence).not.toContain('red');
+    expect(testsOn(reportOf(), 1).evidence).toBe('npm test ended 1: files 1 failed | 2 passed (3); tests 1 failed | 19 passed (20)');
   });
 
   it('prints every line of a later phase as not there until its check is written', () => {

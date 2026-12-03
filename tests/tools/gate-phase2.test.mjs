@@ -4,7 +4,8 @@
 import { describe, it, expect } from 'vitest';
 import { closeSync, openSync, readFileSync, readSync } from 'node:fs';
 import { readConfig, rootPath } from '../../tools/lib/config.mjs';
-import { gateOf, runGate, lastStateOf, PASS, FAIL, NOT_THERE } from '../../tools/lib/gate-core.mjs';
+import { gateOf, runGate, lastStateOf, worldDeterminismLine, WORLD_DETERMINISM_LINE, PASS, FAIL, NOT_THERE } from '../../tools/lib/gate-core.mjs';
+import { WORLD_ADDRESS } from '../../tools/lib/preset-core.mjs';
 import { folderOfUnit, gatherParts, partsSettings, registerText, standInState, statesOf } from '../../tools/lib/parts-core.mjs';
 import { judgedList, judgedSettings, judgedText } from '../../tools/lib/judged-core.mjs';
 import { sizeOfKey } from '../../tools/judged.mjs';
@@ -31,6 +32,8 @@ const reportsFor = (list = causes.map((_, i) => i)) => ({
   [`${g.walkReports}/route.report.json`]: report(),
   ...Object.fromEntries(list.map((i) => [`${g.walkReports}/cause-${i}.report.json`, report({ ends: 'somewhere.else', setBacks: [i], minutes: 0.4 })])),
 });
+// The take `npm run walk` writes beside the report of the whole route: what the world's determinism run plays.
+const routeTake = `${g.walkReports}/route.take.json`;
 const walkNotes = { [g.walkNotes]: `# The walk\n\nThe walk starts in \`the.first.state\` and ends in \`${lastState}\`.\n` };
 
 const methodText = ['# Method', '## The parts register and fallback chain', '### The places'].join('\n');
@@ -66,7 +69,7 @@ const allRows = [rows.logs, rows.messages, rows.creatures, rows.take(least + 1.5
 const creatureFiles = Object.fromEntries(Object.keys(config.creatures).filter((id) => config.units[id]).map((id) => [`${parts.folders.creatures}/${id}/checks.test.ts`, '//']));
 
 function repo({ log = allRows, more = {}, without = [], live = address, judgedUnder = judgedBlock, testsEnd = 0, codes = {}, whole = true } = {}) {
-  const base = whole ? { ...toolFiles, ...walkNotes, ...reportsFor(), ...partsFiles(), ...creatureFiles, ...Object.fromEntries(stills.map((f) => [f, 'png'])) } : {};
+  const base = whole ? { ...toolFiles, ...walkNotes, ...reportsFor(), [routeTake]: '{}', ...partsFiles(), ...creatureFiles, ...Object.fromEntries(stills.map((f) => [f, 'png'])) } : {};
   const files = {
     'kit/08-BUILD-ORDER.md': real('kit/08-BUILD-ORDER.md'),
     'package.json': JSON.stringify({ scripts: whole ? scripts : { build: 'vite build' } }),
@@ -104,14 +107,14 @@ describe('the gate of Phase 2', () => {
     expect(gate.lines).toHaveLength(9);
     const results = runGate(repo(), 2).results;
     for (const line of gate.lines.slice(1)) expect(results.find((r) => r.line === line).evidence).not.toMatch(/no check is written for this line yet/);
-    expect(results.slice(0, 4).map((r) => r.line)).toEqual(['build green', 'tests green', '`determinism` green', '`hostcheck` green']);
+    expect(results.slice(0, 5).map((r) => r.line)).toEqual(['build green', 'tests green', '`determinism` green', '`hostcheck` green', WORLD_DETERMINISM_LINE]);
     expect(results.some((r) => /no check is written/.test(r.evidence))).toBe(false);
   });
 
   it('is met when every record is there and whole', () => {
     const got = gateRows(repo());
     expect(got.map((r) => `${r.status}: ${r.line.slice(0, 30)}`).filter((r) => !r.startsWith(PASS))).toEqual([]);
-    expect(got).toHaveLength(12);
+    expect(got).toHaveLength(13);
   });
 
   it('passes no line by silence: on a repo that holds none of the records no line of the gate reads as met but the tests', () => {
@@ -140,6 +143,64 @@ describe('build, tests, determinism and hostcheck', () => {
     const got = gateRows(repo({ without: ['tools/hostcheck.mjs'] }))[3];
     expect(got.status).toBe(NOT_THERE);
     expect(got.evidence).toMatch(/tools\/hostcheck\.mjs does not exist yet/);
+  });
+});
+
+describe('the world\'s determinism run, the fifth line beside the four', () => {
+  const world = (ctx) => gateRows(ctx).find((r) => r.line === WORLD_DETERMINISM_LINE);
+  const asked = `tools/determinism.mjs --scene ${WORLD_ADDRESS.scene} --take ${routeTake}`;
+  const plain = (ctx) => ctx.ran.filter((text) => text.includes('tools/determinism.mjs') && !text.includes('--scene'));
+
+  it('plays the take of the whole route in the world, once, beside the plain run and not in its place', () => {
+    const ctx = repo();
+    const got = world(ctx);
+    expect(got.status).toBe(PASS);
+    expect(ctx.ran.filter((text) => text.endsWith(asked))).toHaveLength(1);
+    expect(plain(ctx)).toHaveLength(1);
+    expect(got.evidence).toContain(`npm run determinism -- --scene ${WORLD_ADDRESS.scene} --take ${routeTake} ended 0`);
+    // It hands the tool no frames of its own: the frames are the tool's.
+    expect(ctx.ran.find((text) => text.endsWith(asked))).not.toContain('--frames');
+  });
+
+  it('fails alone when the world\'s run ends in a fault and the plain run does not: a plain run that passes is never read as the world\'s', () => {
+    const got = gateRows(repo({ codes: { '--scene': 1 } }));
+    expect(got.slice(0, 5).map((r) => r.status)).toEqual([PASS, PASS, PASS, PASS, FAIL]);
+    expect(got[4].evidence).toMatch(/ended 1/);
+    expect(runGate(repo({ codes: { '--scene': 1 } }), 2).pass).toBe(false);
+  });
+
+  it('quotes the take\'s hash and the tool\'s own verdict where the tool prints them', () => {
+    const ctx = repo();
+    const said = ['determinism: frames 0, 45, 90 at 1280x720, tier preview, in the world', 'determinism: PASS: 9 draws in 4 fresh browser processes', 'take hash abc123', 'written: out/work/determinism/world/determinism.json'].join('\n');
+    const here = { ...ctx, run: (cmd, args) => (args.includes('--scene') ? { code: 0, out: said } : ctx.run(cmd, args)) };
+    expect(worldDeterminismLine(here).evidence).toMatch(/ended 0: take hash abc123; determinism: PASS: 9 draws in 4 fresh browser processes$/);
+    const red = { ...ctx, run: (cmd, args) => (args.includes('--scene') ? { code: 1, out: said.replace('PASS', 'FAIL') } : ctx.run(cmd, args)) };
+    expect(worldDeterminismLine(red)).toMatchObject({ status: FAIL, evidence: expect.stringMatching(/ended 1: take hash abc123; determinism: FAIL/) });
+  });
+
+  it('waits, and runs nothing in the world, where the take of the whole route is not there', () => {
+    const route = `${g.walkReports}/route.report.json`;
+    const cases = [
+      [repo({ without: [routeTake] }), /waits for the take npm run walk writes beside .*route\.report\.json/],
+      [repo({ without: [route] }), /waits for the take of the whole route/],
+      [repo({ more: { [route]: report({ ends: 'half.way' }) } }), /waits for the take of the whole route/],
+      [repo({ more: { [route]: report({ setBacks: [0] }) } }), /waits for the take of the whole route/],
+      [repo({ more: { [route]: report({ standIn: 'the walk\'s own test world' }) } }), /waits for the take of the whole route/],
+      [repo({ without: [g.walkNotes] }), /waits for the take of the whole route/],
+      [repo({ without: ['tools/determinism.mjs'] }), /tools\/determinism\.mjs does not exist yet/],
+    ];
+    for (const [ctx, why] of cases) {
+      expect(world(ctx)).toMatchObject({ status: NOT_THERE, evidence: expect.stringMatching(why) });
+      expect(ctx.ran.some((text) => text.includes('--scene'))).toBe(false);
+      expect(runGate(ctx, 2).pass).toBe(false);
+    }
+  });
+
+  it('takes the report of the route and never a set-back list\'s take', () => {
+    const more = Object.fromEntries(causes.map((_, i) => [`${g.walkReports}/cause-${i}.take.json`, '{}']));
+    const ctx = repo({ more });
+    world(ctx);
+    expect(ctx.ran.filter((text) => text.includes('--scene'))).toEqual([`node ${asked}`]);
   });
 });
 

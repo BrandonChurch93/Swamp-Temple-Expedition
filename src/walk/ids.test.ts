@@ -1,11 +1,15 @@
 // Every id of the walk's table is the config's or the world files' own, and every row they ask for is there.
-import { beforeAll, describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { readWalkSources } from './sources-node.ts';
 import { allActs, allBeats, allMechanisms, allMessages, allSetBacks, allStates, buildWalkTable, handsOf } from './table.ts';
 import type { BigCreature, MessageItem, WalkSources } from './sources.ts';
 import type { MessageKind, WalkTable } from './types.ts';
+import { SLOW_TEST_MS } from './testworld.ts';
+
+// The hook of this file does not fail by the machine's time alone (./testworld.ts): it reads the sources and builds the table.
+vi.setConfig({ testTimeout: SLOW_TEST_MS, hookTimeout: SLOW_TEST_MS });
 
 const ROOT = resolve(__dirname, '..', '..');
 let src: WalkSources;
@@ -224,6 +228,22 @@ describe('the files of the walk', () => {
       for (const i of imports) expect(/^three($|\/)/.test(i) || /\/(scene|render|page|ui)\//.test(i), `${f}: ${i}`).toBe(false);
       expect(/\b(document|window|navigator)\./.test(text), f).toBe(false);
     }
+  });
+
+  /** The names of the hooks a test file may set, and the line that keeps them from failing by time alone. */
+  const HOOKS = /\b(beforeAll|beforeEach|afterAll|afterEach)\s*\(/;
+  const NO_LIMIT = /vi\.setConfig\(\{[^}]*\bhookTimeout:\s*SLOW_TEST_MS\b[^}]*\}\)/;
+  const hookNoLimit = (text: string) => HOOKS.test(text) && !NO_LIMIT.test(text);
+
+  it('no hook of a test of the walk stands under the runner\'s own limit of time', () => {
+    const tests = mine.filter((x) => x.endsWith('.test.ts'));
+    expect(tests.length).toBeGreaterThan(0);
+    for (const f of tests) expect(hookNoLimit(readFileSync(f, 'utf8')), f).toBe(false);
+    // A broken copy: a file with a hook and no limit of its own is found, and one with the limit is not.
+    const hook = ['before', 'All(() => {});'].join('');
+    expect(hookNoLimit(hook)).toBe(true);
+    expect(hookNoLimit(`vi.setConfig({ testTimeout: SLOW_TEST_MS, hookTimeout: SLOW_TEST_MS });\n${hook}`)).toBe(false);
+    expect(hookNoLimit(`vi.setConfig({ testTimeout: SLOW_TEST_MS });\n${hook}`)).toBe(true);
   });
 
   it('keep to the build\'s words for the one who walks and for the work', () => {
