@@ -25,6 +25,7 @@
     "audiomap": "node tools/audiomap.mjs",
     "cut": "node tools/cut.mjs",
     "animatic": "node tools/animatic.mjs",
+    "parts": "node tools/parts.mjs",
     "sound": "node pipeline/sound/sound.mjs"
   },
   "dependencies": {
