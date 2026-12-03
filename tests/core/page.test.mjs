@@ -121,6 +121,10 @@ describe('the page in capture mode', () => {
     expect(got.info.standIns.length).toBeGreaterThan(0);
     expect(got.info.hashes.config).toMatch(/^[0-9a-f]{64}$/);
     expect(got.info.versions.three).toBeTruthy();
+    // The SDK is installed and is not in the page: the page reports it so, and not beside what it is built from.
+    expect(got.info.versions.iwsdk).toBeUndefined();
+    expect(Object.keys(got.info.installedNotInPage)).toEqual(['@iwsdk/core']);
+    expect(got.info.installedNotInPage['@iwsdk/core']).toMatch(/^\d+\.\d+\.\d+/);
     // Only the extensions proved portable are given to the render path; what three.js asks for besides is refused.
     for (const name of got.info.graphics.extensionsUsed) expect(['EXT_color_buffer_float', 'EXT_color_buffer_half_float']).toContain(name);
     expect(got.info.graphics.extensionsUsed.length).toBeGreaterThan(0);
@@ -927,6 +931,10 @@ describe('the page in the headset emulator', () => {
     // The page says how far the headset is built, and no longer that no device moves a walker.
     const said0 = (await page.evaluate(() => window.showcase.info())).notBuilt;
     expect(said0.headset).toMatch(/imports nothing of @iwsdk\/core/);
+    expect(said0.headset).toMatch(/through WebXR itself/);
+    expect(said0.headset).toMatch(/Walking and turning take a controller's sticks; bare hands reach and grab/);
+    expect(said0.headset).toMatch(/installed and is not in the page/);
+    expect(said0.headset).toMatch(/iwer\) is a dev dependency of its own/);
     expect(said0.headset).toMatch(/no full-screen pass/);
     expect(said0.controls).toBeUndefined();
     // Before a session the walker stands.
