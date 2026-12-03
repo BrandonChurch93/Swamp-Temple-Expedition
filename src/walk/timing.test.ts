@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { resolve } from 'node:path';
 import { readWalkSources } from './sources-node.ts';
 import { makeWorld } from './state.ts';
-import { beatTicks, cueTimesInTicks, spiderDropTicks, standingRiseMps, waterNext } from './timing.ts';
+import { beatTicks, cueTimesInTicks, speedInWaterMps, spiderDropTicks, standingRiseMps, waterNext } from './timing.ts';
 import { timesOf } from './table.ts';
 import { wordsPlace } from './words.ts';
 
@@ -68,6 +68,118 @@ describe('the timings of walk.build', () => {
     expect(waterNext(world, on, ROOM.eyesYM, 0, rise)).toBeGreaterThan(on);
     expect(caughtAt(stood + 10 * ROOM.seconds * hz, (t) => (t <= stood ? 0 : 0.01))).toBeNull();
     expect(caughtAt(stood + ROOM.seconds * hz, (t) => (t <= stood || t > stood + hz ? 0 : 0.01))).not.toBeNull();
+  });
+});
+
+// The lead's ruling of Dec 3, 2026, 10:04 AM MT: the water of the way out never falls, it rises or holds; in a room
+// its ceiling is walk.build.escapeWaterHeldBelowEyesM under the eyes he will have on the lowest floor of the way out
+// still ahead of him. The owner of the room hands those eyes in; these tests hold the rule on a way of the test's
+// own: flat, then down a flight of DOWN_M, then flat again.
+describe('the water of the way out, with the eyes on the lowest floor ahead handed in', () => {
+  const below = build.escapeWaterHeldBelowEyesM;
+  /** How far the test's flight takes his eyes down: more than the water is held under them, so the two rules part. */
+  const DOWN_M = 2 * below;
+  const eyesAhead = ROOM.eyesYM - DOWN_M;
+  /** His eyes along the test's way: flat for the first third of the ticks, down the flight in the second, flat in the last. */
+  const eyesAt = (t: number, ticks: number): number => ROOM.eyesYM - DOWN_M * Math.max(0, Math.min(1, (3 * t) / ticks - 1));
+  /** The water tick by tick for a walker who stands `stood` ticks and then keeps moving; with the eyes ahead, or with the rule of before. */
+  function wadeDown(stood: number, ticks: number, ahead: boolean): { surface: number[]; eyes: number[] } {
+    const surface: number[] = [ROOM.fromYM];
+    const eyes: number[] = [ROOM.eyesYM];
+    for (let t = 1; t <= stood + ticks; t += 1) {
+      const e = t <= stood ? ROOM.eyesYM : eyesAt(t - stood, ticks);
+      surface.push(waterNext(world, surface[t - 1], e, t <= stood ? 0 : 0.01, rise, ahead ? eyesAhead : undefined));
+      eyes.push(e);
+    }
+    return { surface, eyes };
+  }
+  const falls = (surface: number[]): number => surface.filter((y, i) => i > 0 && y < surface[i - 1]).length;
+  const long = 6 * ROOM.seconds * hz;
+
+  it('a walker who keeps moving wades down the flight into deeper water: the water stops under the eyes he will have at its foot, and he keeps that much over it all the way', () => {
+    // The room's water starts under the ceiling of the flight's foot, so it has room to rise.
+    expect(eyesAhead - below).toBeGreaterThan(ROOM.fromYM);
+    const { surface, eyes } = wadeDown(0, long, true);
+    expect(falls(surface)).toBe(0);
+    expect(surface[long]).toBeCloseTo(eyesAhead - below, 9);
+    for (let t = 0; t <= long; t += 1) expect(eyes[t] - surface[t]).toBeGreaterThanOrEqual(below - 1e-9);
+    // It has risen meanwhile: it is not held at the height it started from.
+    expect(surface[long]).toBeGreaterThan(ROOM.fromYM);
+  });
+
+  it('a broken copy, the rule of before on the same way: the water rises under his eyes at the top, he walks down to it, and it falls before him', () => {
+    const { surface, eyes } = wadeDown(0, long, false);
+    expect(falls(surface)).toBeGreaterThan(0);
+    expect(Math.min(...eyes.map((e, t) => e - surface[t]))).toBeLessThan(below - 1e-9);
+  });
+
+  it('a walker who waited and then keeps moving: the water he let rise holds where it is and does not fall; if it stands over the eyes he will have at the foot, he walks down under it', () => {
+    // He waits until the water is at the ceiling of the flight's foot, one tick short: then he still keeps the whole of it.
+    const safe = Math.floor((eyesAhead - below - ROOM.fromYM) / (rise / hz));
+    const a = wadeDown(safe, long, true);
+    expect(falls(a.surface)).toBe(0);
+    for (let t = safe; t <= safe + long; t += 1) expect(a.eyes[t] - a.surface[t]).toBeGreaterThanOrEqual(below - 1e-9);
+    // He waits until it is over the eyes he will have at the foot: it holds, and on the flight it comes over his eyes.
+    const late = Math.ceil((eyesAhead - ROOM.fromYM) / (rise / hz)) + 1;
+    const b = wadeDown(late, long, true);
+    expect(falls(b.surface)).toBe(0);
+    expect(b.surface[late + long]).toBe(b.surface[late]);
+    expect(b.eyes.some((e, t) => b.surface[t] >= e)).toBe(true);
+  });
+
+  it('it gains on a walker who stands or turns back as before, whatever lies ahead', () => {
+    for (const gained of [0, -0.01]) {
+      let [with_, without] = [ROOM.fromYM, ROOM.fromYM];
+      for (let t = 0; t < long; t += 1) {
+        with_ = waterNext(world, with_, ROOM.eyesYM, gained, rise, eyesAhead);
+        without = waterNext(world, without, ROOM.eyesYM, gained, rise);
+      }
+      expect(with_).toBe(without);
+      expect(with_).toBeGreaterThan(ROOM.eyesYM);
+    }
+  });
+
+  it('where the floor ahead is no lower than where he stands, the ceiling is under his eyes now', () => {
+    let surface = ROOM.fromYM;
+    for (let t = 0; t < long; t += 1) surface = waterNext(world, surface, ROOM.eyesYM, 1e-6, rise, ROOM.eyesYM + DOWN_M);
+    expect(surface).toBeCloseTo(ROOM.eyesYM - below, 9);
+  });
+});
+
+// The lead's ruling of Dec 3, 2026, 10:04 AM MT: the wading speed comes in with the water's depth at his feet.
+describe('the speed of the feet in water', () => {
+  const full = build.wadeFullDepthM;
+  const walk = cfg.walk;
+
+  it('is the dry speed at dry feet and the full wading speed at walk.build.wadeFullDepthM and deeper, to the last bit', () => {
+    expect(full).toBeGreaterThan(0);
+    for (const dry of [walk.walkSpeedMps, walk.runSpeedMps]) {
+      expect(speedInWaterMps(world, dry, 0)).toBe(dry);
+      expect(speedInWaterMps(world, dry, full)).toBe(walk.wadeSpeedMps);
+      expect(speedInWaterMps(world, dry, 10 * full)).toBe(walk.wadeSpeedMps);
+    }
+  });
+
+  it('comes in with the depth in a straight line between, the same way in and out, and never in one jump', () => {
+    const parts = 64;
+    for (const dry of [walk.walkSpeedMps, walk.runSpeedMps]) {
+      expect(speedInWaterMps(world, dry, full / 2)).toBeCloseTo((dry + walk.wadeSpeedMps) / 2, 12);
+      const speeds = Array.from({ length: parts + 1 }, (_, i) => speedInWaterMps(world, dry, (full * i) / parts));
+      for (let i = 1; i <= parts; i += 1) {
+        // Each part of the depth takes the same part of the way from the dry speed to the wading speed.
+        expect(speeds[i - 1] - speeds[i]).toBeCloseTo((dry - walk.wadeSpeedMps) / parts, 12);
+      }
+      // A broken copy, the rule of before: the full wading speed at any depth is one jump at the first water.
+      const before = (depthM: number): number => (depthM > 0 ? walk.wadeSpeedMps : dry);
+      expect(before(0) - before(full / parts)).toBeCloseTo(dry - walk.wadeSpeedMps, 12);
+      expect(speeds[0] - speeds[1]).toBeLessThan((dry - walk.wadeSpeedMps) / 2);
+    }
+  });
+
+  it('asks for a depth above zero', () => {
+    const none = structuredClone(sources);
+    none.config.walk.build.wadeFullDepthM = 0;
+    expect(() => speedInWaterMps(makeWorld(none, []), walk.walkSpeedMps, 0.1)).toThrow();
   });
 });
 

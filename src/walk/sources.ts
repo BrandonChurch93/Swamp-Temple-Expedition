@@ -47,6 +47,8 @@ export interface WalkBuild {
   /** The water of the escape: how many times a room's time until it is at a standing walker's eyes, and how far below the eyes it is held while he moves on. */
   escapeWaterStandingTimes: number;
   escapeWaterHeldBelowEyesM: number;
+  /** The depth of water at the feet at which the wading speed is full; from dry feet to it the speed comes in with the depth. */
+  wadeFullDepthM: number;
 }
 
 /** The config as the table reads it. */
