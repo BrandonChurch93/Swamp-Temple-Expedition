@@ -1,0 +1,461 @@
+// The drawer of stand-ins (kit/03-METHOD.md, line 71; addendum 005, rule 55). It draws a list of the
+// drawing contract (src/core/draw.ts) plain and unlit: one pass a sample, no light of the world, no shadow,
+// no mirror, no fog and no surface. Each face has one fixed flat grey by the way it looks (up, down, to a
+// side), so that the shape of a room can be read; nothing is added for the look, and no shape stands here
+// that the data of a folder does not hold. The diagnostic views that a blockout can show are drawn from
+// the same list: `standins`, `ids`, `colliders`, `water`, `path` and `messages`.
+//
+// Nothing here reads a clock or a random number: the picture is a function of what it is handed.
+import * as THREE from 'three';
+import { standInsOf, type DrawList, type PlanPoint, type Pose, type StandIn, type StandInShape, type Vec3, type Words } from './draw.ts';
+import type { DrawableScene, FrameRenderer, GradeNumbers, SampleContext } from './renderer.ts';
+
+/** The views this drawer can show beside the clean picture. */
+export const STANDIN_VIEWS = ['standins', 'ids', 'colliders', 'water', 'path', 'messages'] as const;
+export type StandInView = (typeof STANDIN_VIEWS)[number];
+
+/** The engine's numbers for the grey of a stand-in, from `engine` in the config. */
+export interface StandInNumbers {
+  /** The width of the view in degrees (formats.captureFovDegrees; addendum 005, rule 19). */
+  fovWidthDegrees: number;
+  nearM: number;
+  farM: number;
+  /** The grey of a face that looks to no side, and what is added for a face that looks up, to +x and to +z. */
+  greyMiddle01: number;
+  greyUp01: number;
+  greyRight01: number;
+  greyBack01: number;
+  /** The one grey of a sheet of water. */
+  greyWater01: number;
+  /** How many flat sides a round stand-in is drawn with. */
+  roundSides: number;
+}
+
+/** A shape that stops the walker or a thing, as the `colliders` view is handed it. */
+export interface ColliderPicture {
+  shape: StandInShape;
+  pose: Pose;
+}
+
+/** What the drawer is handed for one tick: the list, the walker's eyes, and what the views show. */
+export interface WorldPicture {
+  things: DrawList;
+  /** The walker's eyes: the camera. */
+  eyes: Pose;
+  /** For `colliders`: the shapes that stop, and the walker's own round shape. */
+  colliders?: readonly ColliderPicture[];
+  walker?: { feet: Vec3; headY: number; widthM: number };
+  /** For `path`: the performer's path as runs of points, and the allowed floor as outlines at a height. */
+  path?: readonly (readonly Vec3[])[];
+  floor?: readonly { outline: readonly PlanPoint[]; y: number }[];
+  /** For `messages`: the distance a message is sized to be read at (messages.readDistanceM). */
+  readDistanceM?: number;
+}
+
+// The colours of the diagnostic views. They are marks, no setting of the world and no part of the look:
+// a view is read by which colour a thing has, never by how the colour looks.
+const MARK_STANDIN: Vec3 = [1.0, 0.12, 0.55];
+const MARK_WALKER: Vec3 = [1.0, 0.85, 0.1];
+const MARK_COLLIDER: Vec3 = [0.2, 0.75, 0.9];
+const MARK_PATH: Vec3 = [1.0, 0.55, 0.05];
+const MARK_FLOOR: Vec3 = [0.15, 0.6, 0.25];
+const MARK_WORDS: Vec3 = [1.0, 0.95, 0.8];
+const MARK_READ: Vec3 = [0.55, 0.35, 0.9];
+const MARK_SHALLOW: Vec3 = [0.35, 0.8, 0.95];
+const MARK_DEEP: Vec3 = [0.02, 0.1, 0.45];
+/** How far a thing that a view is not about is dimmed, so that the marks stand out. No setting: a view's own. */
+const DIM = 0.3;
+/** The width of the ribbon that marks the path and the height of the marks above what they lie on, in metres. A view's own, drawn in no clean picture. */
+const RIBBON_M = 0.12;
+const LIFT_M = 0.02;
+/** The depth at which the `water` view reaches its deepest mark, in metres. A view's own. */
+const DEEP_M = 3;
+
+/** The triangles of a shape in its own frame: nine numbers a triangle, wound so that the outside faces out. */
+export function trianglesOf(shape: StandInShape, roundSides: number): Float32Array {
+  const out: number[] = [];
+  const tri = (a: Vec3, b: Vec3, c: Vec3) => out.push(...a, ...b, ...c);
+  const quad = (a: Vec3, b: Vec3, c: Vec3, d: Vec3) => {
+    tri(a, b, c);
+    tri(a, c, d);
+  };
+  /** The outline, turned so that it runs anticlockwise seen from above (+y toward the eye, +x right, +z down the page). */
+  const anticlockwise = (outline: readonly PlanPoint[]) => {
+    let twice = 0;
+    outline.forEach(([x, z], i) => {
+      const [nx, nz] = outline[(i + 1) % outline.length];
+      twice += x * nz - nx * z;
+    });
+    // Seen from above with +z toward the viewer's feet, a positive sum runs clockwise.
+    return twice > 0 ? [...outline].reverse() : [...outline];
+  };
+  /** A flat face inside an outline at a height; `up` says which way it faces. */
+  const face = (outline: readonly PlanPoint[], y: number, up: boolean) => {
+    const ring = anticlockwise(outline);
+    const flat = ring.map(([x, z]) => new THREE.Vector2(x, -z));
+    for (const [a, b, c] of THREE.ShapeUtils.triangulateShape(flat, [])) {
+      const p = (i: number): Vec3 => [ring[i][0], y, ring[i][1]];
+      if (up) tri(p(a), p(b), p(c));
+      else tri(p(a), p(c), p(b));
+    }
+  };
+  switch (shape.kind) {
+    case 'box': {
+      const [x, y, z] = [shape.size[0] / 2, shape.size[1] / 2, shape.size[2] / 2];
+      quad([-x, y, z], [x, y, z], [x, y, -z], [-x, y, -z]);
+      quad([-x, -y, -z], [x, -y, -z], [x, -y, z], [-x, -y, z]);
+      quad([x, -y, z], [x, -y, -z], [x, y, -z], [x, y, z]);
+      quad([-x, -y, -z], [-x, -y, z], [-x, y, z], [-x, y, -z]);
+      quad([-x, -y, z], [x, -y, z], [x, y, z], [-x, y, z]);
+      quad([x, -y, -z], [-x, -y, -z], [-x, y, -z], [x, y, -z]);
+      break;
+    }
+    case 'cylinder': {
+      // Built about its own y, then its axes are changed places so that the round runs about `axis`.
+      const order = shape.axis === 'y' ? [0, 1, 2] : shape.axis === 'x' ? [1, 0, 2] : [0, 2, 1];
+      const half = [shape.size[order[0]] / 2, shape.size[order[1]] / 2, shape.size[order[2]] / 2];
+      const place = (u: number, v: number, w: number): Vec3 => {
+        const p = [0, 0, 0];
+        p[order[0]] = u * half[0];
+        p[order[1]] = v * half[1];
+        p[order[2]] = w * half[2];
+        return p as unknown as Vec3;
+      };
+      // Changing two axes for each other turns the winding over: it is turned back.
+      const flip = shape.axis !== 'y';
+      const t = (a: Vec3, b: Vec3, c: Vec3) => (flip ? tri(a, c, b) : tri(a, b, c));
+      for (let i = 0; i < roundSides; i += 1) {
+        const a0 = (2 * Math.PI * i) / roundSides;
+        const a1 = (2 * Math.PI * (i + 1)) / roundSides;
+        const [c0, s0, c1, s1] = [Math.cos(a0), Math.sin(a0), Math.cos(a1), Math.sin(a1)];
+        t(place(c0, -1, s0), place(c0, 1, s0), place(c1, 1, s1));
+        t(place(c0, -1, s0), place(c1, 1, s1), place(c1, -1, s1));
+        t(place(0, 1, 0), place(c1, 1, s1), place(c0, 1, s0));
+        t(place(0, -1, 0), place(c0, -1, s0), place(c1, -1, s1));
+      }
+      break;
+    }
+    case 'floor': {
+      const ring = anticlockwise(shape.outline);
+      face(ring, 0, true);
+      face(ring, -shape.thicknessM, false);
+      ring.forEach(([x, z], i) => {
+        const [nx, nz] = ring[(i + 1) % ring.length];
+        quad([x, -shape.thicknessM, z], [nx, -shape.thicknessM, nz], [nx, 0, nz], [x, 0, z]);
+      });
+      break;
+    }
+    case 'wall': {
+      const points = shape.outline;
+      const runs = shape.closed ? points.length : points.length - 1;
+      const h = shape.thicknessM / 2;
+      for (let i = 0; i < runs; i += 1) {
+        const [ax, az] = points[i];
+        const [bx, bz] = points[(i + 1) % points.length];
+        const length = Math.hypot(bx - ax, bz - az);
+        if (length === 0) continue;
+        // Along the run and across it. Each run reaches half a thickness past its ends, so that a corner is filled.
+        const [ux, uz] = [(bx - ax) / length, (bz - az) / length];
+        const [vx, vz] = [-uz, ux];
+        const corner = (along: number, across: number, y: number): Vec3 => [
+          (along < 0 ? ax - ux * h : bx + ux * h) + vx * across * h,
+          y,
+          (along < 0 ? az - uz * h : bz + uz * h) + vz * across * h,
+        ];
+        const H = shape.heightM;
+        const [p00, p10, p11, p01] = [corner(-1, -1, 0), corner(1, -1, 0), corner(1, 1, 0), corner(-1, 1, 0)];
+        const [q00, q10, q11, q01] = [corner(-1, -1, H), corner(1, -1, H), corner(1, 1, H), corner(-1, 1, H)];
+        quad(q00, q01, q11, q10);
+        quad(p00, p10, p11, p01);
+        quad(p00, q00, q10, p10);
+        quad(p10, q10, q11, p11);
+        quad(p11, q11, q01, p01);
+        quad(p01, q01, q00, p00);
+      }
+      break;
+    }
+    case 'water':
+      face(shape.outline, 0, true);
+      break;
+    default:
+      throw new Error(`The drawer of stand-ins knows no shape "${String((shape as { kind?: unknown }).kind)}".`);
+  }
+  return new Float32Array(out);
+}
+
+/** A colour from a name alone: the same name gives the same colour on every machine (FNV-1a over its letters). */
+export function colourOfName(name: string): Vec3 {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < name.length; i += 1) {
+    h ^= name.charCodeAt(i);
+    h = Math.imul(h, 0x01000193) >>> 0;
+  }
+  // Three bytes of the sum, kept away from black so that a part is never lost against nothing.
+  const byte = (shift: number) => 0.25 + (0.75 * ((h >>> shift) & 0xff)) / 255;
+  return [byte(0), byte(8), byte(16)];
+}
+
+const VERT = /* glsl */ `
+precision highp float;
+uniform mat4 modelMatrix;
+uniform mat4 viewMatrix;
+uniform mat4 projectionMatrix;
+in vec3 position;
+in vec3 normal;
+out vec3 vNormal;
+void main() {
+  // A stand-in's sizes are in its triangles: the model matrix turns and places and never scales.
+  vNormal = mat3(modelMatrix) * normal;
+  gl_Position = projectionMatrix * viewMatrix * modelMatrix * vec4(position, 1.0);
+}
+`;
+
+const FRAG = /* glsl */ `
+precision highp float;
+uniform vec4 uGrey;   // middle, up, right, back
+uniform vec3 uTint;   // the colour the grey is multiplied by
+uniform float uFlat;  // 1: the tint alone, with no grey by the face
+uniform float uMark;  // 1: a diagnostic view, where the grey is a share of its lightest so that a mark keeps its colour
+in vec3 vNormal;
+out vec4 outColor;
+void main() {
+  vec3 n = normalize(vNormal) * (gl_FrontFacing ? 1.0 : -1.0);
+  float grey = uGrey.x + uGrey.y * n.y + uGrey.z * n.x + uGrey.w * n.z;
+  if (uMark > 0.5) grey /= uGrey.x + abs(uGrey.y) + abs(uGrey.z) + abs(uGrey.w);
+  outColor = vec4(uFlat > 0.5 ? uTint : uTint * grey, 1.0);
+}
+`;
+
+interface Kept {
+  mesh: THREE.Mesh;
+  shapeKey: string;
+  thing: StandIn;
+}
+
+const plain = (v: Vec3): [number, number, number] => [v[0], v[1], v[2]];
+
+/** The grey world: what the frame renderer draws once the page draws the world. */
+export class StandInWorld implements DrawableScene {
+  readonly name = 'world';
+  readonly camera: THREE.PerspectiveCamera;
+  readonly lens = { apertureM: 0, focusM: 1 };
+  /** No grade of the world: the look is the quality team's. The frame's last pass still runs, with these plain numbers. */
+  readonly grade: GradeNumbers = { exposure: 1, shadowTint: [1, 1, 1], highlightTint: [1, 1, 1], saturation: 1, contrast: 1, vignette: 0 };
+  private readonly numbers: StandInNumbers;
+  private readonly scene = new THREE.Scene();
+  private readonly marks = new THREE.Group();
+  private readonly kept = new Map<string, Kept>();
+  private picture: WorldPicture = { things: [], eyes: { at: [0, 0, 0], turn: [0, 0, 0, 1] } };
+  private marksOf: string | null = null;
+  private marksStale = true;
+  /** How many shapes were built since the start: a thing that only moves builds none. */
+  private builtCount = 0;
+
+  constructor(numbers: StandInNumbers) {
+    this.numbers = numbers;
+    this.camera = new THREE.PerspectiveCamera(40, 16 / 9, numbers.nearM, numbers.farM);
+    this.scene.add(this.marks);
+  }
+
+  /** True while the list holds a stand-in: the flag is read from the list the picture is drawn from. */
+  get standIn(): boolean {
+    return standInsOf(this.picture.things).length > 0;
+  }
+
+  private material(tint: Vec3, flat = false): THREE.RawShaderMaterial {
+    const n = this.numbers;
+    return new THREE.RawShaderMaterial({
+      glslVersion: THREE.GLSL3,
+      vertexShader: VERT,
+      fragmentShader: FRAG,
+      side: THREE.DoubleSide,
+      uniforms: {
+        uGrey: { value: new THREE.Vector4(n.greyMiddle01, n.greyUp01, n.greyRight01, n.greyBack01) },
+        uTint: { value: new THREE.Vector3(...plain(tint)) },
+        uFlat: { value: flat ? 1 : 0 },
+        uMark: { value: 0 },
+      },
+    });
+  }
+
+  private meshOf(shape: StandInShape, tint: Vec3, flat = false): THREE.Mesh {
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute('position', new THREE.BufferAttribute(trianglesOf(shape, this.numbers.roundSides), 3));
+    geometry.computeVertexNormals();
+    const mesh = new THREE.Mesh(geometry, this.material(tint, flat));
+    this.builtCount += 1;
+    return mesh;
+  }
+
+  private static place(mesh: THREE.Object3D, pose: Pose): void {
+    mesh.position.set(pose.at[0], pose.at[1], pose.at[2]);
+    mesh.quaternion.set(pose.turn[0], pose.turn[1], pose.turn[2], pose.turn[3]);
+  }
+
+  /** Hands the drawer what stands at a tick. What it has built under a part and piece is kept and only moved. */
+  show(picture: WorldPicture): void {
+    this.picture = picture;
+    this.marksStale = true;
+    const seen = new Set<string>();
+    for (const thing of standInsOf(picture.things)) {
+      const key = `${thing.part}\u0000${thing.piece ?? ''}`;
+      const shapeKey = JSON.stringify(thing.shape);
+      seen.add(key);
+      let kept = this.kept.get(key);
+      if (kept && kept.shapeKey !== shapeKey) {
+        this.drop(kept);
+        kept = undefined;
+      }
+      if (!kept) {
+        kept = { mesh: this.meshOf(thing.shape, [1, 1, 1]), shapeKey, thing };
+        this.scene.add(kept.mesh);
+        this.kept.set(key, kept);
+      }
+      kept.thing = thing;
+      StandInWorld.place(kept.mesh, thing.pose);
+    }
+    for (const [key, kept] of this.kept) {
+      if (seen.has(key)) continue;
+      this.drop(kept);
+      this.kept.delete(key);
+    }
+    StandInWorld.place(this.camera, picture.eyes);
+  }
+
+  private drop(kept: Kept): void {
+    this.scene.remove(kept.mesh);
+    kept.mesh.geometry.dispose();
+    (kept.mesh.material as THREE.Material).dispose();
+  }
+
+  /** The world moves in the state, at a tick: no time moves a thing here. */
+  setTime(_seconds: number): void {}
+
+  beginFrame(frame: FrameRenderer, _seconds: number, _tierSamples: number): void {
+    // formats.captureFovDegrees is the width of the view (addendum 005, rule 19): the height follows the picture's shape.
+    const aspect = frame.width / frame.height;
+    this.camera.aspect = aspect;
+    this.camera.fov = THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(this.numbers.fovWidthDegrees) / 2) / aspect));
+    this.camera.updateProjectionMatrix();
+  }
+
+  /** The colour and the flatness of one stand-in in a view, and whether it is drawn there at all. */
+  tintOf(thing: StandIn, view: string | null): { tint: Vec3; flat: boolean; shown: boolean } {
+    const water = thing.shape.kind === 'water';
+    const grey: Vec3 = [1, 1, 1];
+    const dim: Vec3 = [DIM, DIM, DIM];
+    const waterGrey: Vec3 = [this.numbers.greyWater01, this.numbers.greyWater01, this.numbers.greyWater01];
+    switch (view) {
+      case null:
+        return water ? { tint: waterGrey, flat: true, shown: true } : { tint: grey, flat: false, shown: true };
+      case 'standins':
+        return { tint: thing.standIn ? MARK_STANDIN : grey, flat: false, shown: true };
+      case 'ids':
+        return { tint: colourOfName(thing.part), flat: false, shown: true };
+      case 'colliders':
+        return { tint: dim, flat: false, shown: false };
+      case 'water': {
+        if (!water) return { tint: dim, flat: false, shown: true };
+        const depth = (thing.shape as { depthM: number | null }).depthM;
+        const t = depth === null ? 0.5 : Math.min(1, depth / DEEP_M);
+        return { tint: [0, 1, 2].map((i) => MARK_SHALLOW[i] + (MARK_DEEP[i] - MARK_SHALLOW[i]) * t) as unknown as Vec3, flat: true, shown: true };
+      }
+      case 'path':
+      case 'messages':
+        return water ? { tint: [DIM * this.numbers.greyWater01, DIM * this.numbers.greyWater01, DIM * this.numbers.greyWater01], flat: true, shown: true } : { tint: dim, flat: false, shown: true };
+      default:
+        throw new Error(`The grey world cannot draw the view "${view}". It draws: ${STANDIN_VIEWS.join(', ')}.`);
+    }
+  }
+
+  /** The marks of a view: the shapes it adds to the list's own, each from the data it was handed. */
+  marksFor(view: string | null): { shape: StandInShape; pose: Pose; tint: Vec3; what: string }[] {
+    const p = this.picture;
+    const upright: Pose['turn'] = [0, 0, 0, 1];
+    const out: { shape: StandInShape; pose: Pose; tint: Vec3; what: string }[] = [];
+    if (view === 'colliders') {
+      for (const c of p.colliders ?? []) out.push({ shape: c.shape, pose: c.pose, tint: MARK_COLLIDER, what: 'collider' });
+      if (p.walker) {
+        const tall = p.walker.headY - p.walker.feet[1];
+        if (tall > 0) out.push({ shape: { kind: 'cylinder', size: [p.walker.widthM, tall, p.walker.widthM], axis: 'y' }, pose: { at: [p.walker.feet[0], p.walker.feet[1] + tall / 2, p.walker.feet[2]], turn: upright }, tint: MARK_WALKER, what: 'walker' });
+      }
+    }
+    if (view === 'path') {
+      for (const f of p.floor ?? []) out.push({ shape: { kind: 'water', outline: f.outline, depthM: null }, pose: { at: [0, f.y + LIFT_M, 0], turn: upright }, tint: MARK_FLOOR, what: 'floor' });
+      for (const run of p.path ?? []) {
+        for (let i = 0; i + 1 < run.length; i += 1) {
+          const [a, b] = [run[i], run[i + 1]];
+          const d: Vec3 = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
+          const length = Math.hypot(...d);
+          if (length === 0) continue;
+          const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), new THREE.Vector3(d[0] / length, d[1] / length, d[2] / length));
+          out.push({ shape: { kind: 'box', size: [RIBBON_M, LIFT_M, length] }, pose: { at: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + 2 * LIFT_M, (a[2] + b[2]) / 2], turn: [q.x, q.y, q.z, q.w] }, tint: MARK_PATH, what: 'path' });
+        }
+      }
+    }
+    if (view === 'messages') {
+      const words = p.things.filter((t): t is Words => t.is === 'words');
+      for (const w of words) {
+        // Where it floats and how large: a sheet as high as its letters and as long as its line at half a letter's height a letter, turned to the walker about the upright.
+        const turn = Math.atan2(p.eyes.at[0] - w.at[0], p.eyes.at[2] - w.at[2]);
+        const size: Vec3 = [Math.max(1, w.text.length) * 0.5 * w.letterHeightM, w.letterHeightM, LIFT_M];
+        out.push({ shape: { kind: 'box', size }, pose: { at: w.at, turn: [0, Math.sin(turn / 2), 0, Math.cos(turn / 2)] }, tint: MARK_WORDS, what: `words ${w.id}` });
+        if (p.readDistanceM && p.readDistanceM > 0) out.push({ shape: { kind: 'cylinder', size: [2 * p.readDistanceM, LIFT_M, 2 * p.readDistanceM], axis: 'y' }, pose: { at: [w.at[0], (p.walker ? p.walker.feet[1] : w.at[1]) + LIFT_M, w.at[2]], turn: upright }, tint: MARK_READ, what: `reading distance ${w.id}` });
+      }
+    }
+    return out;
+  }
+
+  private dress(view: string | null): void {
+    for (const kept of this.kept.values()) {
+      const { tint, flat, shown } = this.tintOf(kept.thing, view);
+      const u = (kept.mesh.material as THREE.RawShaderMaterial).uniforms;
+      u.uTint.value.set(tint[0], tint[1], tint[2]);
+      u.uFlat.value = flat ? 1 : 0;
+      u.uMark.value = view === null ? 0 : 1;
+      kept.mesh.visible = shown;
+    }
+    if (!this.marksStale && this.marksOf === view) return;
+    for (const child of [...this.marks.children]) {
+      this.marks.remove(child);
+      (child as THREE.Mesh).geometry.dispose();
+      ((child as THREE.Mesh).material as THREE.Material).dispose();
+    }
+    for (const mark of this.marksFor(view)) {
+      const mesh = this.meshOf(mark.shape, mark.tint);
+      (mesh.material as THREE.RawShaderMaterial).uniforms.uMark.value = 1;
+      StandInWorld.place(mesh, mark.pose);
+      this.marks.add(mesh);
+    }
+    this.marksOf = view;
+    this.marksStale = false;
+  }
+
+  drawSample(ctx: SampleContext): void {
+    this.dress(ctx.diagnostic);
+    const r = ctx.frame.renderer;
+    r.setRenderTarget(ctx.sceneTarget);
+    r.setClearColor(0x000000, 1);
+    r.clear();
+    r.render(this.scene, ctx.camera);
+    ctx.accumulate();
+  }
+
+  /** What stands in the picture, counted from the list it is drawn from. */
+  describe(): Record<string, unknown> {
+    const flagged = standInsOf(this.picture.things);
+    const parts = [...new Set(flagged.map((s) => s.part))];
+    return {
+      name: this.name,
+      standIn: this.standIn,
+      things: this.picture.things.length,
+      standIns: flagged.length,
+      standInParts: parts,
+      words: this.picture.things.filter((t) => t.is === 'words').length,
+      models: this.picture.things.filter((t) => t.is === 'model').length,
+      shapesBuilt: this.builtCount,
+      passesASample: ['scene'],
+      diagnostics: [...STANDIN_VIEWS],
+    };
+  }
+}

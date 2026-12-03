@@ -1,0 +1,225 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { readRawConfig } from '../../src/core/config-facts.ts';
+import { faultsOf, NO_TURN, standInsOf, type PlanPoint, type StandIn, type StandInShape } from '../../src/core/draw.ts';
+import { colourOfName, STANDIN_VIEWS, StandInWorld, trianglesOf, type StandInNumbers, type WorldPicture } from '../../src/core/standins.ts';
+import { SMALL_COLLIDERS, SMALL_FLOOR, SMALL_PATH, smallWorld } from './small-world/small-world.ts';
+
+const ROOT = resolve(__dirname, '..', '..');
+// The whole config, read by the test: the numbers of the drawer are the config's.
+const config = readRawConfig(ROOT) as {
+  units: Record<string, unknown>;
+  formats: { captureFovDegrees: number };
+  walk: { eyeHeightM: number; bodyWidthM: number };
+  messages: { readDistanceM: number };
+  engine: Record<string, number>;
+};
+const unit = Object.keys(config.units)[0];
+const e = config.engine;
+const numbers: StandInNumbers = {
+  fovWidthDegrees: config.formats.captureFovDegrees, nearM: e.cameraNearM, farM: e.cameraFarM,
+  greyMiddle01: e.standInGreyMiddle01, greyUp01: e.standInGreyUp01, greyRight01: e.standInGreyRight01, greyBack01: e.standInGreyBack01,
+  greyWater01: e.standInGreyWater01, roundSides: e.standInRoundSidesCount,
+};
+const SIDES = e.standInRoundSidesCount;
+
+/** The triangles of a shape with, for each, its middle, its normal and its area. */
+function faces(shape: StandInShape) {
+  const t = trianglesOf(shape, SIDES);
+  const out: { mid: number[]; n: number[]; area: number }[] = [];
+  for (let i = 0; i < t.length; i += 9) {
+    const [a, b, c] = [t.subarray(i, i + 3), t.subarray(i + 3, i + 6), t.subarray(i + 6, i + 9)];
+    const [u, v] = [[b[0] - a[0], b[1] - a[1], b[2] - a[2]], [c[0] - a[0], c[1] - a[1], c[2] - a[2]]];
+    const n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
+    const length = Math.hypot(n[0], n[1], n[2]);
+    out.push({ mid: [0, 1, 2].map((k) => (a[k] + b[k] + c[k]) / 3), n: n.map((x) => x / length), area: length / 2 });
+  }
+  return out;
+}
+function bounds(shape: StandInShape) {
+  const t = trianglesOf(shape, SIDES);
+  const min = [Infinity, Infinity, Infinity];
+  const max = [-Infinity, -Infinity, -Infinity];
+  for (let i = 0; i < t.length; i += 1) {
+    min[i % 3] = Math.min(min[i % 3], t[i]);
+    max[i % 3] = Math.max(max[i % 3], t[i]);
+  }
+  return { min, max };
+}
+const close = (got: number[], want: number[]) => got.forEach((g, i) => expect(g).toBeCloseTo(want[i], 5));
+const picture = (tick: number, taken = false): WorldPicture => ({
+  things: smallWorld(unit).draw({ swingTicks: 240, taken }, tick),
+  eyes: { at: [0, config.walk.eyeHeightM, 0], turn: NO_TURN },
+  colliders: SMALL_COLLIDERS,
+  walker: { feet: [0, 0, 0], headY: config.walk.eyeHeightM, widthM: config.walk.bodyWidthM },
+  path: [SMALL_PATH],
+  floor: [{ outline: SMALL_FLOOR, y: 0 }],
+  readDistanceM: config.messages.readDistanceM,
+});
+
+describe('the shapes of a stand-in, as triangles in metres', () => {
+  it('a box has its sizes, twelve triangles, and every face looks out', () => {
+    const shape: StandInShape = { kind: 'box', size: [2, 0.5, 3] };
+    const b = bounds(shape);
+    close(b.min, [-1, -0.25, -1.5]);
+    close(b.max, [1, 0.25, 1.5]);
+    const f = faces(shape);
+    expect(f.length).toBe(12);
+    for (const face of f) expect(face.n[0] * face.mid[0] + face.n[1] * face.mid[1] + face.n[2] * face.mid[2]).toBeGreaterThan(0);
+    expect(f.reduce((s, x) => s + x.area, 0)).toBeCloseTo(2 * (2 * 0.5 + 2 * 3 + 0.5 * 3), 5);
+  });
+
+  it('a cylinder has its sizes about each of the three axes, and every face looks out', () => {
+    for (const axis of ['x', 'y', 'z'] as const) {
+      const shape: StandInShape = { kind: 'cylinder', size: [3, 18.2, 2.5], axis };
+      const b = bounds(shape);
+      // The extent along the axis is exact; across it a round of flat sides reaches the full width where a corner lies on the axis.
+      const k = 'xyz'.indexOf(axis);
+      expect(b.max[k]).toBeCloseTo([3, 18.2, 2.5][k] / 2, 5);
+      expect(b.min[k]).toBeCloseTo(-[3, 18.2, 2.5][k] / 2, 5);
+      [0, 1, 2].filter((i) => i !== k).forEach((i) => {
+        expect(b.max[i]).toBeLessThanOrEqual([3, 18.2, 2.5][i] / 2 + 1e-6);
+        expect(b.max[i]).toBeGreaterThan(([3, 18.2, 2.5][i] / 2) * 0.99);
+      });
+      const f = faces(shape);
+      expect(f.length).toBe(4 * SIDES);
+      for (const face of f) expect(face.n[0] * face.mid[0] + face.n[1] * face.mid[1] + face.n[2] * face.mid[2]).toBeGreaterThan(0);
+    }
+  });
+
+  it('a floor from an outline has its top at its height, its body below, and the area of its outline, whichever way the outline runs', () => {
+    const ell: PlanPoint[] = [[0, 0], [4, 0], [4, 2], [2, 2], [2, 6], [0, 6]];
+    for (const outline of [ell, [...ell].reverse()]) {
+      const shape: StandInShape = { kind: 'floor', outline, thicknessM: 0.3 };
+      const b = bounds(shape);
+      close(b.min, [0, -0.3, 0]);
+      close(b.max, [4, 0, 6]);
+      const f = faces(shape);
+      const top = f.filter((x) => x.n[1] > 0.99);
+      const bottom = f.filter((x) => x.n[1] < -0.99);
+      expect(top.every((x) => Math.abs(x.mid[1]) < 1e-6)).toBe(true);
+      expect(bottom.every((x) => Math.abs(x.mid[1] + 0.3) < 1e-6)).toBe(true);
+      expect(top.reduce((s, x) => s + x.area, 0)).toBeCloseTo(16, 5);
+      expect(bottom.reduce((s, x) => s + x.area, 0)).toBeCloseTo(16, 5);
+      expect(f.length - top.length - bottom.length).toBe(2 * outline.length);
+    }
+  });
+
+  it('a wall from an outline stands from its height up, as thick as it says, and fills its corner', () => {
+    const shape: StandInShape = { kind: 'wall', outline: [[-4, 2], [-4, -10], [4, -10]], heightM: 3, thicknessM: 0.4, closed: false };
+    const b = bounds(shape);
+    close(b.min, [-4.2, 0, -10.2]);
+    close(b.max, [4.2, 3, 2.2]);
+    expect(faces(shape).length).toBe(2 * 12);
+    expect(faces({ ...shape, closed: true } as StandInShape).length).toBe(3 * 12);
+  });
+
+  it('a sheet of water is flat at its height and has the area of its outline', () => {
+    const shape: StandInShape = { kind: 'water', outline: [[2, -3], [6, -3], [6, 3], [2, 3]], depthM: 1 };
+    const f = faces(shape);
+    expect(f.every((x) => Math.abs(x.mid[1]) < 1e-9 && x.n[1] > 0.99)).toBe(true);
+    expect(f.reduce((s, x) => s + x.area, 0)).toBeCloseTo(24, 5);
+  });
+});
+
+describe('the drawer of stand-ins, on the small world', () => {
+  it('is handed a list the contract finds no fault in', () => {
+    expect(faultsOf(picture(0).things, Object.keys(config.units))).toEqual([]);
+  });
+
+  it('builds one shape a stand-in, and only moves it at the next tick', () => {
+    const world = new StandInWorld(numbers);
+    world.show(picture(0));
+    const first = world.describe();
+    expect(first.standIns).toBe(8);
+    expect(first.shapesBuilt).toBe(8);
+    expect(first.standIn).toBe(true);
+    expect(first.words).toBe(1);
+    world.show(picture(60));
+    expect(world.describe().shapesBuilt).toBe(8);
+    // A thing that leaves the list is gone, and one that comes back is built again.
+    world.show({ ...picture(61), things: picture(61).things.slice(1) });
+    expect(world.describe().standIns).toBe(7);
+    world.show(picture(62));
+    expect(world.describe().shapesBuilt).toBe(9);
+    world.show({ ...picture(63), things: [] });
+    expect(world.describe().standIn).toBe(false);
+  });
+
+  it('puts the camera at the walker\'s eyes', () => {
+    const world = new StandInWorld(numbers);
+    world.show({ ...picture(0), eyes: { at: [1, 1.5, -2], turn: [0, Math.SQRT1_2, 0, Math.SQRT1_2] } });
+    expect(world.camera.position.toArray()).toEqual([1, 1.5, -2]);
+    expect(world.camera.quaternion.toArray()).toEqual([0, Math.SQRT1_2, 0, Math.SQRT1_2]);
+    expect(world.camera.near).toBe(e.cameraNearM);
+    expect(world.camera.far).toBe(e.cameraFarM);
+  });
+
+  it('finds every stand-in for the `standins` view in the list the picture is drawn from, and colours a part by its id in `ids`', () => {
+    const world = new StandInWorld(numbers);
+    const p = picture(0);
+    world.show(p);
+    const flagged = standInsOf(p.things);
+    const marks = flagged.map((s) => world.tintOf(s, 'standins').tint);
+    expect(new Set(marks.map((m) => m.join())).size).toBe(1);
+    expect(marks[0]).not.toEqual([1, 1, 1]);
+    const built = { ...flagged[0], standIn: false } as unknown as StandIn;
+    expect(world.tintOf(built, 'standins').tint).toEqual([1, 1, 1]);
+    const trunk = flagged.find((s) => s.piece === 'trunk')!;
+    const spike = flagged.find((s) => s.piece === 'spike')!;
+    expect(world.tintOf(trunk, 'ids').tint).toEqual(world.tintOf(spike, 'ids').tint);
+    expect(world.tintOf(trunk, 'ids').tint).toEqual(colourOfName('small.log'));
+    expect(new Set(flagged.map((s) => world.tintOf(s, 'ids').tint.join())).size).toBe(new Set(flagged.map((s) => s.part)).size);
+  });
+
+  it('shows in `colliders` the shapes that stop and the walker\'s round shape, walk.bodyWidthM across, from the floor to the head', () => {
+    const world = new StandInWorld(numbers);
+    const p = picture(0);
+    world.show(p);
+    const marks = world.marksFor('colliders');
+    expect(marks.filter((m) => m.what === 'collider').length).toBe(SMALL_COLLIDERS.length);
+    const walker = marks.find((m) => m.what === 'walker')!;
+    expect(walker.shape).toEqual({ kind: 'cylinder', size: [config.walk.bodyWidthM, config.walk.eyeHeightM, config.walk.bodyWidthM], axis: 'y' });
+    expect(walker.pose.at).toEqual([0, config.walk.eyeHeightM / 2, 0]);
+    expect(standInsOf(p.things).every((s) => world.tintOf(s, 'colliders').shown === false)).toBe(true);
+    expect(world.marksFor(null)).toEqual([]);
+  });
+
+  it('shows the water alone in `water`, by its depth, the path and the allowed floor in `path`, and where each message floats in `messages`', () => {
+    const world = new StandInWorld(numbers);
+    const p = picture(0);
+    world.show(p);
+    const flagged = standInsOf(p.things);
+    const pool = flagged.find((s) => s.shape.kind === 'water')!;
+    const floor = flagged.find((s) => s.shape.kind === 'floor')!;
+    expect(world.tintOf(pool, 'water').flat).toBe(true);
+    expect(world.tintOf(pool, 'water').tint).not.toEqual(world.tintOf({ ...pool, shape: { ...pool.shape, depthM: 3 } } as StandIn, 'water').tint);
+    expect(world.tintOf(floor, 'water').tint[0]).toBeLessThan(1);
+    expect(world.tintOf(pool, null).tint).toEqual([e.standInGreyWater01, e.standInGreyWater01, e.standInGreyWater01]);
+    const path = world.marksFor('path');
+    expect(path.filter((m) => m.what === 'path').length).toBe(SMALL_PATH.length - 1);
+    expect(path.filter((m) => m.what === 'floor').length).toBe(1);
+    const ribbon = path.find((m) => m.what === 'path')!;
+    expect((ribbon.shape as unknown as { size: number[] }).size[2]).toBeCloseTo(6, 9);
+    const words = world.marksFor('messages');
+    expect(words.map((m) => m.what)).toEqual(['words small.take', 'reading distance small.take']);
+    expect((words[0].shape as unknown as { size: number[] }).size[1]).toBe(0.06);
+    expect((words[1].shape as unknown as { size: number[] }).size[0]).toBe(2 * config.messages.readDistanceM);
+    world.show(picture(0, true));
+    expect(world.marksFor('messages')).toEqual([]);
+  });
+
+  it('draws the six views a blockout can show and refuses a view it cannot', () => {
+    expect([...STANDIN_VIEWS]).toEqual(['standins', 'ids', 'colliders', 'water', 'path', 'messages']);
+    const world = new StandInWorld(numbers);
+    world.show(picture(0));
+    expect(() => world.tintOf(standInsOf(picture(0).things)[0], 'albedo')).toThrow(/cannot draw the view "albedo"/);
+  });
+
+  it('is plain and unlit: no light, shadow, mirror, fog or surface in its code, and no clock or random number', () => {
+    const text = readFileSync(resolve(ROOT, 'src/core/standins.ts'), 'utf8').replace(/\/\/.*$/gm, '').replace(/\/\*[\s\S]*?\*\//g, '');
+    expect(text).not.toMatch(/Light\b|Shadow|shadowMap|Fog\b|Texture|envMap|MeshStandardMaterial|MeshPhysicalMaterial|WebGLRenderTarget/);
+    expect(text).not.toMatch(/Math\.random|Date\.now|performance\.now/);
+  });
+});
