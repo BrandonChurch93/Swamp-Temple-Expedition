@@ -1,0 +1,2646 @@
+{
+ "what": "Phase 0, step 14, second half: one light group, sun, of the heavy test scene, baked in Blender; the measurements and the first estimate for the whole world. Data only.",
+ "written": "Dec 2, 2026, 7:44 PM MT",
+ "labels": "Every number here is MEASURED on the machine named, by the scripts named, unless it says STATED, ASSUMED or UNKNOWN.",
+ "scripts": {
+  "branch": "agent/pipeline",
+  "commit": "8744e0e9ec6704d4cd2297c9538bce1272c63317",
+  "files": [
+   "pipeline/blender/look/atlas.mjs",
+   "pipeline/blender/look/bake-lib.mjs",
+   "pipeline/blender/look/bake.mjs",
+   "pipeline/blender/look/bake_sun.py",
+   "pipeline/blender/look/scene-mesh.mjs"
+  ],
+  "sha256OfTheFiles": "9f3789a70a27719a5b3700365093c9a64f27351e868103884f6b2ccd420ca4c8",
+  "theBakesWereMadeByThisCode": true
+ },
+ "scene": {
+  "what": "the heavy test scene, a stand-in of plain test pieces; nothing in it ships",
+  "file": "out/work/testscene/pieces.json",
+  "sha256": "b0faf28dc90acc4f1d63fe22dc76426a6fd4f9c1f265bbea17096650ce64e5e9",
+  "madeBy": "`npm run build`, then `npm run still -- --pieces`",
+  "builtAtCommit": "e61a5ac (origin/main, where agent/pipeline was cut)",
+  "seed": 1936,
+  "pieces": 813,
+  "counts": {
+   "trunk": 30,
+   "root": 180,
+   "plank": 56,
+   "beam": 17,
+   "post": 18,
+   "vine": 58,
+   "drape": 18,
+   "moss": 200,
+   "leaves": 220,
+   "log": 5,
+   "branch": 1,
+   "fungus": 10
+  },
+  "mesh": {
+   "points": 666694,
+   "triangles": 628356,
+   "changedByValidate": false,
+   "charts": 111068,
+   "flippedToFaceOut": {
+    "vine": 7656,
+    "leaves": 120180,
+    "fungus": 160
+   },
+   "byKind": {
+    "trunk": {
+     "charts": 30,
+     "triangles": 168960,
+     "areaM2": 2751.72
+    },
+    "root": {
+     "charts": 180,
+     "triangles": 138240,
+     "areaM2": 286.9
+    },
+    "plank": {
+     "charts": 336,
+     "triangles": 672,
+     "areaM2": 66.68
+    },
+    "beam": {
+     "charts": 102,
+     "triangles": 204,
+     "areaM2": 15.6
+    },
+    "post": {
+     "charts": 108,
+     "triangles": 216,
+     "areaM2": 25.11
+    },
+    "vine": {
+     "charts": 58,
+     "triangles": 59392,
+     "areaM2": 163.73
+    },
+    "drape": {
+     "charts": 18,
+     "triangles": 18432,
+     "areaM2": 54.33
+    },
+    "moss": {
+     "charts": 200,
+     "triangles": 19200,
+     "areaM2": 56.85
+    },
+    "leaves": {
+     "charts": 110000,
+     "triangles": 220000,
+     "areaM2": 43193.2
+    },
+    "log": {
+     "charts": 5,
+     "triangles": 1920,
+     "areaM2": 15
+    },
+    "branch": {
+     "charts": 1,
+     "triangles": 480,
+     "areaM2": 0.72
+    },
+    "fungus": {
+     "charts": 30,
+     "triangles": 640,
+     "areaM2": 1.88
+    }
+   },
+   "surfacesAreaM2": 3438.54,
+   "leavesAreaM2": 43193.2,
+   "files": {
+    "co.f32": {
+     "bytes": 8000328,
+     "sha256": "cdf6ae10e37e608f2baa9c7ebf88b307b370f0c3cc68a44a3b14fde0aa849c6e"
+    },
+    "uv.f32": {
+     "bytes": 5333552,
+     "sha256": "eef587042bed7ae1d197ff5f04c3678d2effc0ef40971b65d76d11de35571083"
+    },
+    "albedo.f32": {
+     "bytes": 8000328,
+     "sha256": "0b33d00d65b7bbbe768ad32d6e3f330c6995676d3473a6b2a561b848b87e8ad4"
+    },
+    "tri.u32": {
+     "bytes": 7540272,
+     "sha256": "36d903d98f6e15c81dce0b5b815b038a336587e764cd053e8ea7e5dd030843e5"
+    },
+    "smooth.u8": {
+     "bytes": 628356,
+     "sha256": "e3fae699db7581fd739ccf1a7d09b0e51ffa6f0f94d5f9edb2895f4815b8fb59"
+    }
+   }
+  },
+  "directionToSun": [
+   0.33,
+   0.259,
+   -0.908
+  ]
+ },
+ "machine": {
+  "platform": "linux 6.1.155 x64",
+  "cpus": 4,
+  "cpuModel": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+  "memoryMb": 7957,
+  "node": "v20.20.2"
+ },
+ "versions": {
+  "blender": "4.5.17 LTS",
+  "blenderHash": "2f5ec98689b8",
+  "blenderPython": "3.11.15",
+  "numpy": "1.26.4",
+  "node": "v20.20.2",
+  "blenderBinary": ".tools/blender-4.5.17-linux-x64/blender"
+ },
+ "blender": {
+  "version": "Blender 4.5.17 LTS",
+  "from": "https://mirrors.ocf.berkeley.edu/blender/release/Blender4.5/blender-4.5.17-linux-x64.tar.xz",
+  "sha256": "b7d09d1aa7c346fed1e56390e815dbf1589d47324734fbad9e2007fe75ca0b8d",
+  "sha256EqualToTheReleaseList": true,
+  "where": ".tools/blender-4.5.17-linux-x64/ (git ignores .tools/)"
+ },
+ "settings": {
+  "engine": "CYCLES",
+  "device": "CPU",
+  "samples": 256,
+  "adaptive": false,
+  "seed": 1936,
+  "denoise": false,
+  "denoiser": null,
+  "threads": 4,
+  "maxBounces": 12,
+  "diffuseBounces": 4,
+  "margin": 0,
+  "pass": "DIFFUSE: direct and indirect, colour off",
+  "sunAngleDegrees": 0.526,
+  "sunStrength": 1,
+  "size": 1024,
+  "directionToSun": [
+   0.33,
+   0.259,
+   -0.908
+  ],
+  "water": "one black sheet at the water's height: no texel, no light back, a stop for the sun",
+  "twoSided": "a leaf carries the light of its upper face; a swaying piece is baked at rest"
+ },
+ "runs": [
+  {
+   "run": "1024-256s-4t",
+   "command": "node pipeline/blender/look/bake.mjs --size 1024 --samples 256 --threads 4",
+   "size": 1024,
+   "samples": 256,
+   "threads": 4,
+   "denoise": false,
+   "texelsCovered": 761804,
+   "leaves": 110000,
+   "texelsWritten": 761756,
+   "texelsLit": 622840,
+   "atlasShare": 0.7265,
+   "texelsPerMetre": 13.423,
+   "secondsBake": 113.036,
+   "secondsEverythingElse": 4.235,
+   "secondsParts": {
+    "prepare": 1.091,
+    "blenderWhole": 116.18,
+    "build": 0.848,
+    "bake": 113.036,
+    "read": 0.187,
+    "save": 1.539,
+    "everythingButTheBake": 4.235
+   },
+   "microsecondsPerCoveredTexelSample": 0.5796,
+   "largestValue": 0.3226163983345032,
+   "meanOfWritten": 0.035493314266204834,
+   "neighbourStepOverMean": 0.2863944172859192,
+   "pixelSha256": "d5e3085fc26488634350079cb0c2af190b18f9c1bcf39c352970482273fc2e33",
+   "files": [
+    {
+     "file": "out/work/bake/1024-256s-4t/sun-1024-half-zip.exr",
+     "bytes": 3473026,
+     "mb": 3.473,
+     "sha256": "387244bb3c515d40ad2eb008a0bf36b5a1f9acf25f332461c3abda729af50bd1",
+     "underHostedFileMaxMb": true
+    },
+    {
+     "file": "out/work/bake/1024-256s-4t/sun-1024-half-dwaa.exr",
+     "bytes": 980835,
+     "mb": 0.981,
+     "sha256": "3cfe1961a49dea4d31a6ac99cbddbcfb340e4e8148762ab6f2ccd30bd841c2c9",
+     "underHostedFileMaxMb": true
+    },
+    {
+     "file": "out/work/bake/1024-256s-4t/sun-1024-over-max-16bit.png",
+     "bytes": 2985537,
+     "mb": 2.986,
+     "sha256": "471c2b8ac9b1a499fd01bf66202140a45dfb8fddf513b7764501da0ec76f780c",
+     "underHostedFileMaxMb": true
+    },
+    {
+     "file": "out/work/bake/1024-256s-4t/sun-1024-over-max-8bit-lossless.webp",
+     "bytes": 378830,
+     "mb": 0.379,
+     "sha256": "4e0b61f10b07b7145da019cf8bffbdb29e7b2493a1800dbd73240ee9adba86d2",
+     "underHostedFileMaxMb": true
+    }
+   ],
+   "meshFiles": {
+    "co.f32": {
+     "bytes": 8000328,
+     "sha256": "cdf6ae10e37e608f2baa9c7ebf88b307b370f0c3cc68a44a3b14fde0aa849c6e"
+    },
+    "uv.f32": {
+     "bytes": 5333552,
+     "sha256": "eef587042bed7ae1d197ff5f04c3678d2effc0ef40971b65d76d11de35571083"
+    },
+    "albedo.f32": {
+     "bytes": 8000328,
+     "sha256": "0b33d00d65b7bbbe768ad32d6e3f330c6995676d3473a6b2a561b848b87e8ad4"
+    },
+    "tri.u32": {
+     "bytes": 7540272,
+     "sha256": "36d903d98f6e15c81dce0b5b815b038a336587e764cd053e8ea7e5dd030843e5"
+    },
+    "smooth.u8": {
+     "bytes": 628356,
+     "sha256": "e3fae699db7581fd739ccf1a7d09b0e51ffa6f0f94d5f9edb2895f4815b8fb59"
+    }
+   },
+   "madeAt": "Dec 2, 2026, 7:23 PM MT",
+   "commitWhenRun": "4b33a8e"
+  },
+  {
+   "run": "1024-64s-1t-again",
+   "command": "node pipeline/blender/look/bake.mjs --size 1024 --samples 64 --threads 1",
+   "size": 1024,
+   "samples": 64,
+   "threads": 1,
+   "denoise": false,
+   "texelsCovered": 761804,
+   "leaves": 110000,
+   "texelsWritten": 761756,
+   "texelsLit": 527393,
+   "atlasShare": 0.7265,
+   "texelsPerMetre": 13.423,
+   "secondsBake": 119.033,
+   "secondsEverythingElse": 4.399,
+   "secondsParts": {
+    "prepare": 1.006,
+    "blenderWhole": 122.427,
+    "build": 0.833,
+    "bake": 119.033,
+    "read": 0.249,
+    "save": 1.843,
+    "everythingButTheBake": 4.399
+   },
+   "microsecondsPerCoveredTexelSample": 2.4414,
+   "largestValue": 0.32411712408065796,
+   "meanOfWritten": 0.03549119085073471,
+   "neighbourStepOverMean": 0.28990522027015686,
+   "pixelSha256": "2208750428b53e9615486faa738a9bc036bdd0a82b863bd0cea5ee2a0ce9ab21",
+   "files": [
+    {
+     "file": "out/work/bake/1024-64s-1t-again/sun-1024-half-zip.exr",
+     "bytes": 3305785,
+     "mb": 3.306,
+     "sha256": "c756eba59647990938498a552500768544e96c01c30b73734f7a2e087afe1c68",
+     "underHostedFileMaxMb": true
+    },
+    {
+     "file": "out/work/bake/1024-64s-1t-again/sun-1024-half-dwaa.exr",
+     "bytes": 1204083,
+     "mb": 1.204,
+     "sha256": "96802bfad6e9e9435345e955917f30707245a75ad06df875cee4aae6b658642c",
+     "underHostedFileMaxMb": true
+    },
+    {
+     "file": "out/work/bake/1024-64s-1t-again/sun-1024-over-max-16bit.png",
+     "bytes": 2741577,
+     "mb": 2.742,
+     "sha256": "f1a850777b7ebd73654131a524c4c25cd36e104469269b9cac0905cb6db424fe",
+     "underHostedFileMaxMb": true
+    },
+    {
+     "file": "out/work/bake/1024-64s-1t-again/sun-1024-over-max-8bit-lossless.webp",
+     "bytes": 429090,
+     "mb": 0.429,
+     "sha256": "f6fb4160f5c7c7961bafb06c99c47c7087e6a7840da0e79a81c08fe34373c97f",
+     "underHostedFileMaxMb": true
+    }
+   ],
+   "meshFiles": {
+    "co.f32": {
+     "bytes": 8000328,
+     "sha256": "cdf6ae10e37e608f2baa9c7ebf88b307b370f0c3cc68a44a3b14fde0aa849c6e"
+    },
+    "uv.f32": {
+     "bytes": 5333552,
+     "sha256": "eef587042bed7ae1d197ff5f04c3678d2effc0ef40971b65d76d11de35571083"
+    },
+    "albedo.f32": {
+     "bytes": 8000328,
+     "sha256": "0b33d00d65b7bbbe768ad32d6e3f330c6995676d3473a6b2a561b848b87e8ad4"
+    },
+    "tri.u32": {
+     "bytes": 7540272,
+     "sha256": "36d903d98f6e15c81dce0b5b815b038a336587e764cd053e8ea7e5dd030843e5"
+    },
+    "smooth.u8": {
+     "bytes": 628356,
+     "sha256": "e3fae699db7581fd739ccf1a7d09b0e51ffa6f0f94d5f9edb2895f4815b8fb59"
+    }
+   },
+   "madeAt": "Dec 2, 2026, 7:41 PM MT",
+   "commitWhenRun": "54ac12d"
+  },
+  {
+   "run": "1024-64s-1t",
+   "command": "node pipeline/blender/look/bake.mjs --size 1024 --samples 64 --threads 1",
+   "size": 1024,
+   "samples": 64,
+   "threads": 1,
+   "denoise": false,
+   "texelsCovered": 761804,
+   "leaves": 110000,
+   "texelsWritten": 761756,
+   "texelsLit": 527393,
+   "atlasShare": 0.7265,
+   "texelsPerMetre": 13.423,
+   "secondsBake": 130.616,
+   "secondsEverythingElse": 4.561,
+   "secondsParts": {
+    "prepare": 1.267,
+    "blenderWhole": 133.909,
+    "build": 0.742,
+    "bake": 130.616,
+    "read": 0.191,
+    "save": 1.854,
+    "everythingButTheBake": 4.561
+   },
+   "microsecondsPerCoveredTexelSample": 2.679,
+   "largestValue": 0.32411712408065796,
+   "meanOfWritten": 0.03549119085073471,
+   "neighbourStepOverMean": 0.28990522027015686,
+   "pixelSha256": "2208750428b53e9615486faa738a9bc036bdd0a82b863bd0cea5ee2a0ce9ab21",
+   "files": [
+    {
+     "file": "out/work/bake/1024-64s-1t/sun-1024-half-zip.exr",
+     "bytes": 3305785,
+     "mb": 3.306,
+     "sha256": "c756eba59647990938498a552500768544e96c01c30b73734f7a2e087afe1c68",
+     "underHostedFileMaxMb": true
+    },
+    {
+     "file": "out/work/bake/1024-64s-1t/sun-1024-half-dwaa.exr",
+     "bytes": 1204083,
+     "mb": 1.204,
+     "sha256": "96802bfad6e9e9435345e955917f30707245a75ad06df875cee4aae6b658642c",
+     "underHostedFileMaxMb": true
+    },
+    {
+     "file": "out/work/bake/1024-64s-1t/sun-1024-over-max-16bit.png",
+     "bytes": 2741577,
+     "mb": 2.742,
+     "sha256": "f1a850777b7ebd73654131a524c4c25cd36e104469269b9cac0905cb6db424fe",
+     "underHostedFileMaxMb": true
+    },
+    {
+     "file": "out/work/bake/1024-64s-1t/sun-1024-over-max-8bit-lossless.webp",
+     "bytes": 429090,
+     "mb": 0.429,
+     "sha256": "f6fb4160f5c7c7961bafb06c99c47c7087e6a7840da0e79a81c08fe34373c97f",
+     "underHostedFileMaxMb": true
+    }
+   ],
+   "meshFiles": {
+    "co.f32": {
+     "bytes": 8000328,
+     "sha256": "cdf6ae10e37e608f2baa9c7ebf88b307b370f0c3cc68a44a3b14fde0aa849c6e"
+    },
+    "uv.f32": {
+     "bytes": 5333552,
+     "sha256": "eef587042bed7ae1d197ff5f04c3678d2effc0ef40971b65d76d11de35571083"
+    },
+    "albedo.f32": {
+     "bytes": 8000328,
+     "sha256": "0b33d00d65b7bbbe768ad32d6e3f330c6995676d3473a6b2a561b848b87e8ad4"
+    },
+    "tri.u32": {
+     "bytes": 7540272,
+     "sha256": "36d903d98f6e15c81dce0b5b815b038a336587e764cd053e8ea7e5dd030843e5"
+    },
+    "smooth.u8": {
+     "bytes": 628356,
+     "sha256": "e3fae699db7581fd739ccf1a7d09b0e51ffa6f0f94d5f9edb2895f4815b8fb59"
+    }
+   },
+   "madeAt": "Dec 2, 2026, 7:28 PM MT",
+   "commitWhenRun": "4b33a8e"
+  },
+  {
+   "run": "1024-64s-2t",
+   "command": "node pipeline/blender/look/bake.mjs --size 1024 --samples 64 --threads 2",
+   "size": 1024,
+   "samples": 64,
+   "threads": 2,
+   "denoise": false,
+   "texelsCovered": 761804,
+   "leaves": 110000,
+   "texelsWritten": 761756,
+   "texelsLit": 527393,
+   "atlasShare": 0.7265,
+   "texelsPerMetre": 13.423,
+   "secondsBake": 57.826,
+   "secondsEverythingElse": 4.43,
+   "secondsParts": {
+    "prepare": 1.066,
+    "blenderWhole": 61.19,
+    "build": 0.812,
+    "bake": 57.826,
+    "read": 0.184,
+    "save": 1.887,
+    "everythingButTheBake": 4.43
+   },
+   "microsecondsPerCoveredTexelSample": 1.186,
+   "largestValue": 0.32411712408065796,
+   "meanOfWritten": 0.03549119085073471,
+   "neighbourStepOverMean": 0.28990522027015686,
+   "pixelSha256": "2208750428b53e9615486faa738a9bc036bdd0a82b863bd0cea5ee2a0ce9ab21",
+   "files": [
+    {
+     "file": "out/work/bake/1024-64s-2t/sun-1024-half-zip.exr",
+     "bytes": 3305785,
+     "mb": 3.306,
+     "sha256": "c756eba59647990938498a552500768544e96c01c30b73734f7a2e087afe1c68",
+     "underHostedFileMaxMb": true
+    },
+    {
+     "file": "out/work/bake/1024-64s-2t/sun-1024-half-dwaa.exr",
+     "bytes": 1204083,
+     "mb": 1.204,
+     "sha256": "96802bfad6e9e9435345e955917f30707245a75ad06df875cee4aae6b658642c",
+     "underHostedFileMaxMb": true
+    },
+    {
+     "file": "out/work/bake/1024-64s-2t/sun-1024-over-max-16bit.png",
+     "bytes": 2741577,
+     "mb": 2.742,
+     "sha256": "f1a850777b7ebd73654131a524c4c25cd36e104469269b9cac0905cb6db424fe",
+     "underHostedFileMaxMb": true
+    },
+    {
+     "file": "out/work/bake/1024-64s-2t/sun-1024-over-max-8bit-lossless.webp",
+     "bytes": 429090,
+     "mb": 0.429,
+     "sha256": "f6fb4160f5c7c7961bafb06c99c47c7087e6a7840da0e79a81c08fe34373c97f",
+     "underHostedFileMaxMb": true
+    }
+   ],
+   "meshFiles": {
+    "co.f32": {
+     "bytes": 8000328,
+     "sha256": "cdf6ae10e37e608f2baa9c7ebf88b307b370f0c3cc68a44a3b14fde0aa849c6e"
+    },
+    "uv.f32": {
+     "bytes": 5333552,
+     "sha256": "eef587042bed7ae1d197ff5f04c3678d2effc0ef40971b65d76d11de35571083"
+    },
+    "albedo.f32": {
+     "bytes": 8000328,
+     "sha256": "0b33d00d65b7bbbe768ad32d6e3f330c6995676d3473a6b2a561b848b87e8ad4"
+    },
+    "tri.u32": {
+     "bytes": 7540272,
+     "sha256": "36d903d98f6e15c81dce0b5b815b038a336587e764cd053e8ea7e5dd030843e5"
+    },
+    "smooth.u8": {
+     "bytes": 628356,
+     "sha256": "e3fae699db7581fd739ccf1a7d09b0e51ffa6f0f94d5f9edb2895f4815b8fb59"
+    }
+   },
+   "madeAt": "Dec 2, 2026, 7:42 PM MT",
+   "commitWhenRun": "54ac12d"
+  },
+  {
+   "run": "1024-64s-4t-again",
+   "command": "node pipeline/blender/look/bake.mjs --size 1024 --samples 64 --threads 4",
+   "size": 1024,
+   "samples": 64,
+   "threads": 4,
+   "denoise": false,
+   "texelsCovered": 761804,
+   "leaves": 110000,
+   "texelsWritten": 761756,
+   "texelsLit": 527393,
+   "atlasShare": 0.7265,
+   "texelsPerMetre": 13.423,
+   "secondsBake": 28.6,
+   "secondsEverythingElse": 4.511,
+   "secondsParts": {
+    "prepare": 1.141,
+    "blenderWhole": 31.97,
+    "build": 0.777,
+    "bake": 28.6,
+    "read": 0.182,
+    "save": 1.901,
+    "everythingButTheBake": 4.511
+   },
+   "microsecondsPerCoveredTexelSample": 0.5866,
+   "largestValue": 0.32411712408065796,
+   "meanOfWritten": 0.03549119085073471,
+   "neighbourStepOverMean": 0.28990522027015686,
+   "pixelSha256": "2208750428b53e9615486faa738a9bc036bdd0a82b863bd0cea5ee2a0ce9ab21",
+   "files": [
+    {
+     "file": "out/work/bake/1024-64s-4t-again/sun-1024-half-zip.exr",
+     "bytes": 3305785,
+     "mb": 3.306,
+     "sha256": "c756eba59647990938498a552500768544e96c01c30b73734f7a2e087afe1c68",
+     "underHostedFileMaxMb": true
+    },
+    {
+     "file": "out/work/bake/1024-64s-4t-again/sun-1024-half-dwaa.exr",
+     "bytes": 1204083,
+     "mb": 1.204,
+     "sha256": "96802bfad6e9e9435345e955917f30707245a75ad06df875cee4aae6b658642c",
+     "underHostedFileMaxMb": true
+    },
+    {
+     "file": "out/work/bake/1024-64s-4t-again/sun-1024-over-max-16bit.png",
+     "bytes": 2741577,
+     "mb": 2.742,
+     "sha256": "f1a850777b7ebd73654131a524c4c25cd36e104469269b9cac0905cb6db424fe",
+     "underHostedFileMaxMb": true
+    },
+    {
+     "file": "out/work/bake/1024-64s-4t-again/sun-1024-over-max-8bit-lossless.webp",
+     "bytes": 429090,
+     "mb": 0.429,
+     "sha256": "f6fb4160f5c7c7961bafb06c99c47c7087e6a7840da0e79a81c08fe34373c97f",
+     "underHostedFileMaxMb": true
+    }
+   ],
+   "meshFiles": {
+    "co.f32": {
+     "bytes": 8000328,
+     "sha256": "cdf6ae10e37e608f2baa9c7ebf88b307b370f0c3cc68a44a3b14fde0aa849c6e"
+    },
+    "uv.f32": {
+     "bytes": 5333552,
+     "sha256": "eef587042bed7ae1d197ff5f04c3678d2effc0ef40971b65d76d11de35571083"
+    },
+    "albedo.f32": {
+     "bytes": 8000328,
+     "sha256": "0b33d00d65b7bbbe768ad32d6e3f330c6995676d3473a6b2a561b848b87e8ad4"
+    },
+    "tri.u32": {
+     "bytes": 7540272,
+     "sha256": "36d903d98f6e15c81dce0b5b815b038a336587e764cd053e8ea7e5dd030843e5"
+    },
+    "smooth.u8": {
+     "bytes": 628356,
+     "sha256": "e3fae699db7581fd739ccf1a7d09b0e51ffa6f0f94d5f9edb2895f4815b8fb59"
+    }
+   },
+   "madeAt": "Dec 2, 2026, 7:21 PM MT",
+   "commitWhenRun": "4b33a8e"
+  },
+  {
+   "run": "1024-64s-4t-dn",
+   "command": "node pipeline/blender/look/bake.mjs --size 1024 --samples 64 --threads 4 --denoise",
+   "size": 1024,
+   "samples": 64,
+   "threads": 4,
+   "denoise": true,
+   "texelsCovered": 761804,
+   "leaves": 110000,
+   "texelsWritten": 761756,
+   "texelsLit": 527393,
+   "atlasShare": 0.7265,
+   "texelsPerMetre": 13.423,
+   "secondsBake": 29.16,
+   "secondsEverythingElse": 4.626,
+   "secondsParts": {
+    "prepare": 1.308,
+    "blenderWhole": 32.478,
+    "build": 0.78,
+    "bake": 29.16,
+    "read": 0.182,
+    "save": 1.836,
+    "everythingButTheBake": 4.626
+   },
+   "microsecondsPerCoveredTexelSample": 0.5981,
+   "largestValue": 0.32411712408065796,
+   "meanOfWritten": 0.03549119085073471,
+   "neighbourStepOverMean": 0.28990522027015686,
+   "pixelSha256": "2208750428b53e9615486faa738a9bc036bdd0a82b863bd0cea5ee2a0ce9ab21",
+   "files": [
+    {
+     "file": "out/work/bake/1024-64s-4t-dn/sun-1024-half-zip.exr",
+     "bytes": 3305785,
+     "mb": 3.306,
+     "sha256": "c756eba59647990938498a552500768544e96c01c30b73734f7a2e087afe1c68",
+     "underHostedFileMaxMb": true
+    },
+    {
+     "file": "out/work/bake/1024-64s-4t-dn/sun-1024-half-dwaa.exr",
+     "bytes": 1204083,
+     "mb": 1.204,
+     "sha256": "96802bfad6e9e9435345e955917f30707245a75ad06df875cee4aae6b658642c",
+     "underHostedFileMaxMb": true
+    },
+    {
+     "file": "out/work/bake/1024-64s-4t-dn/sun-1024-over-max-16bit.png",
+     "bytes": 2741577,
+     "mb": 2.742,
+     "sha256": "f1a850777b7ebd73654131a524c4c25cd36e104469269b9cac0905cb6db424fe",
+     "underHostedFileMaxMb": true
+    },
+    {
+     "file": "out/work/bake/1024-64s-4t-dn/sun-1024-over-max-8bit-lossless.webp",
+     "bytes": 429090,
+     "mb": 0.429,
+     "sha256": "f6fb4160f5c7c7961bafb06c99c47c7087e6a7840da0e79a81c08fe34373c97f",
+     "underHostedFileMaxMb": true
+    }
+   ],
+   "meshFiles": {
+    "co.f32": {
+     "bytes": 8000328,
+     "sha256": "cdf6ae10e37e608f2baa9c7ebf88b307b370f0c3cc68a44a3b14fde0aa849c6e"
+    },
+    "uv.f32": {
+     "bytes": 5333552,
+     "sha256": "eef587042bed7ae1d197ff5f04c3678d2effc0ef40971b65d76d11de35571083"
+    },
+    "albedo.f32": {
+     "bytes": 8000328,
+     "sha256": "0b33d00d65b7bbbe768ad32d6e3f330c6995676d3473a6b2a561b848b87e8ad4"
+    },
+    "tri.u32": {
+     "bytes": 7540272,
+     "sha256": "36d903d98f6e15c81dce0b5b815b038a336587e764cd053e8ea7e5dd030843e5"
+    },
+    "smooth.u8": {
+     "bytes": 628356,
+     "sha256": "e3fae699db7581fd739ccf1a7d09b0e51ffa6f0f94d5f9edb2895f4815b8fb59"
+    }
+   },
+   "madeAt": "Dec 2, 2026, 7:28 PM MT",
+   "commitWhenRun": "54ac12d"
+  },
+  {
+   "run": "1024-64s-4t",
+   "command": "node pipeline/blender/look/bake.mjs --size 1024 --samples 64 --threads 4",
+   "size": 1024,
+   "samples": 64,
+   "threads": 4,
+   "denoise": false,
+   "texelsCovered": 761804,
+   "leaves": 110000,
+   "texelsWritten": 761756,
+   "texelsLit": 527393,
+   "atlasShare": 0.7265,
+   "texelsPerMetre": 13.423,
+   "secondsBake": 29.359,
+   "secondsEverythingElse": 4.651,
+   "secondsParts": {
+    "prepare": 1.287,
+    "blenderWhole": 32.723,
+    "build": 0.784,
+    "bake": 29.359,
+    "read": 0.188,
+    "save": 1.872,
+    "everythingButTheBake": 4.651
+   },
+   "microsecondsPerCoveredTexelSample": 0.6022,
+   "largestValue": 0.32411712408065796,
+   "meanOfWritten": 0.03549119085073471,
+   "neighbourStepOverMean": 0.28990522027015686,
+   "pixelSha256": "2208750428b53e9615486faa738a9bc036bdd0a82b863bd0cea5ee2a0ce9ab21",
+   "files": [
+    {
+     "file": "out/work/bake/1024-64s-4t/sun-1024-half-zip.exr",
+     "bytes": 3305785,
+     "mb": 3.306,
+     "sha256": "c756eba59647990938498a552500768544e96c01c30b73734f7a2e087afe1c68",
+     "underHostedFileMaxMb": true
+    },
+    {
+     "file": "out/work/bake/1024-64s-4t/sun-1024-half-dwaa.exr",
+     "bytes": 1204083,
+     "mb": 1.204,
+     "sha256": "96802bfad6e9e9435345e955917f30707245a75ad06df875cee4aae6b658642c",
+     "underHostedFileMaxMb": true
+    },
+    {
+     "file": "out/work/bake/1024-64s-4t/sun-1024-over-max-16bit.png",
+     "bytes": 2741577,
+     "mb": 2.742,
+     "sha256": "f1a850777b7ebd73654131a524c4c25cd36e104469269b9cac0905cb6db424fe",
+     "underHostedFileMaxMb": true
+    },
+    {
+     "file": "out/work/bake/1024-64s-4t/sun-1024-over-max-8bit-lossless.webp",
+     "bytes": 429090,
+     "mb": 0.429,
+     "sha256": "f6fb4160f5c7c7961bafb06c99c47c7087e6a7840da0e79a81c08fe34373c97f",
+     "underHostedFileMaxMb": true
+    }
+   ],
+   "meshFiles": {
+    "co.f32": {
+     "bytes": 8000328,
+     "sha256": "cdf6ae10e37e608f2baa9c7ebf88b307b370f0c3cc68a44a3b14fde0aa849c6e"
+    },
+    "uv.f32": {
+     "bytes": 5333552,
+     "sha256": "eef587042bed7ae1d197ff5f04c3678d2effc0ef40971b65d76d11de35571083"
+    },
+    "albedo.f32": {
+     "bytes": 8000328,
+     "sha256": "0b33d00d65b7bbbe768ad32d6e3f330c6995676d3473a6b2a561b848b87e8ad4"
+    },
+    "tri.u32": {
+     "bytes": 7540272,
+     "sha256": "36d903d98f6e15c81dce0b5b815b038a336587e764cd053e8ea7e5dd030843e5"
+    },
+    "smooth.u8": {
+     "bytes": 628356,
+     "sha256": "e3fae699db7581fd739ccf1a7d09b0e51ffa6f0f94d5f9edb2895f4815b8fb59"
+    }
+   },
+   "madeAt": "Dec 2, 2026, 7:21 PM MT",
+   "commitWhenRun": "4b33a8e"
+  },
+  {
+   "run": "2048-256s-4t",
+   "command": "node pipeline/blender/look/bake.mjs --size 2048 --samples 256 --threads 4",
+   "size": 2048,
+   "samples": 256,
+   "threads": 4,
+   "denoise": false,
+   "texelsCovered": 3314181,
+   "leaves": 110000,
+   "texelsWritten": 3313883,
+   "texelsLit": 2775368,
+   "atlasShare": 0.7902,
+   "texelsPerMetre": 30.165,
+   "secondsBake": 474.886,
+   "secondsEverythingElse": 9.267,
+   "secondsParts": {
+    "prepare": 1.217,
+    "blenderWhole": 482.936,
+    "build": 0.793,
+    "bake": 474.886,
+    "read": 0.794,
+    "save": 5.944,
+    "everythingButTheBake": 9.267
+   },
+   "microsecondsPerCoveredTexelSample": 0.5597,
+   "largestValue": 0.32388317584991455,
+   "meanOfWritten": 0.03933705389499664,
+   "neighbourStepOverMean": 0.12460300326347351,
+   "pixelSha256": "4d79e14903d7901fd6340706113f1f4c63f51e175549514749f566d847f6a886",
+   "files": [
+    {
+     "file": "out/work/bake/2048-256s-4t/sun-2048-half-zip.exr",
+     "bytes": 13748335,
+     "mb": 13.748,
+     "sha256": "2b55b96beb608fe569b5afcb795ddfb0f43900d415391ed8c974bcf71792adb0",
+     "underHostedFileMaxMb": false
+    },
+    {
+     "file": "out/work/bake/2048-256s-4t/sun-2048-half-dwaa.exr",
+     "bytes": 2976450,
+     "mb": 2.976,
+     "sha256": "9a17c60175c4b4975df855b03e0bab3a793a2fa6cf34f8a5fb63115c9d73df46",
+     "underHostedFileMaxMb": true
+    },
+    {
+     "file": "out/work/bake/2048-256s-4t/sun-2048-over-max-16bit.png",
+     "bytes": 12807751,
+     "mb": 12.808,
+     "sha256": "810ebd37619d0c5e1b7c2dd6794b18ecd6b756aafa9bd399fdae21deba58c820",
+     "underHostedFileMaxMb": false
+    },
+    {
+     "file": "out/work/bake/2048-256s-4t/sun-2048-over-max-8bit-lossless.webp",
+     "bytes": 1301312,
+     "mb": 1.301,
+     "sha256": "5cf766465f525be18e39b58158383351aa776b96a273d31e7122b1fe6000ee84",
+     "underHostedFileMaxMb": true
+    }
+   ],
+   "meshFiles": {
+    "co.f32": {
+     "bytes": 8000328,
+     "sha256": "cdf6ae10e37e608f2baa9c7ebf88b307b370f0c3cc68a44a3b14fde0aa849c6e"
+    },
+    "uv.f32": {
+     "bytes": 5333552,
+     "sha256": "1f148f786781f52a5c570134b219ca045146757ec704334a281c14f2bdb8cdfb"
+    },
+    "albedo.f32": {
+     "bytes": 8000328,
+     "sha256": "0b33d00d65b7bbbe768ad32d6e3f330c6995676d3473a6b2a561b848b87e8ad4"
+    },
+    "tri.u32": {
+     "bytes": 7540272,
+     "sha256": "36d903d98f6e15c81dce0b5b815b038a336587e764cd053e8ea7e5dd030843e5"
+    },
+    "smooth.u8": {
+     "bytes": 628356,
+     "sha256": "e3fae699db7581fd739ccf1a7d09b0e51ffa6f0f94d5f9edb2895f4815b8fb59"
+    }
+   },
+   "madeAt": "Dec 2, 2026, 7:36 PM MT",
+   "commitWhenRun": "54ac12d"
+  },
+  {
+   "run": "2048-64s-4t-again",
+   "command": "node pipeline/blender/look/bake.mjs --size 2048 --samples 64 --threads 4",
+   "size": 2048,
+   "samples": 64,
+   "threads": 4,
+   "denoise": false,
+   "texelsCovered": 3314181,
+   "leaves": 110000,
+   "texelsWritten": 3313883,
+   "texelsLit": 2388475,
+   "atlasShare": 0.7902,
+   "texelsPerMetre": 30.165,
+   "secondsBake": 120.495,
+   "secondsEverythingElse": 9.536,
+   "secondsParts": {
+    "prepare": 1.05,
+    "blenderWhole": 128.981,
+    "build": 0.766,
+    "bake": 120.495,
+    "read": 0.753,
+    "save": 6.46,
+    "everythingButTheBake": 9.536
+   },
+   "microsecondsPerCoveredTexelSample": 0.5681,
+   "largestValue": 0.3265635371208191,
+   "meanOfWritten": 0.03933785855770111,
+   "neighbourStepOverMean": 0.13383077085018158,
+   "pixelSha256": "73fd46ca60a02934f91c56e64242715fcaf3c05a5c70d2075c4cd6c71fbadbe6",
+   "files": [
+    {
+     "file": "out/work/bake/2048-64s-4t-again/sun-2048-half-zip.exr",
+     "bytes": 13418019,
+     "mb": 13.418,
+     "sha256": "0f94a4e81fa76feba65f358e34277bb9f7b9a1a85daa53574cbe627cf895b690",
+     "underHostedFileMaxMb": false
+    },
+    {
+     "file": "out/work/bake/2048-64s-4t-again/sun-2048-half-dwaa.exr",
+     "bytes": 4086883,
+     "mb": 4.087,
+     "sha256": "8fa50aee4f780981c1fa8d626b46b9f2a526931fea85e2707fd6f3fc19263920",
+     "underHostedFileMaxMb": true
+    },
+    {
+     "file": "out/work/bake/2048-64s-4t-again/sun-2048-over-max-16bit.png",
+     "bytes": 12139273,
+     "mb": 12.139,
+     "sha256": "ccc437aa630d5850a8b5f3ae621cbd66aea3be4be62b982879165bd4cab88315",
+     "underHostedFileMaxMb": false
+    },
+    {
+     "file": "out/work/bake/2048-64s-4t-again/sun-2048-over-max-8bit-lossless.webp",
+     "bytes": 1654246,
+     "mb": 1.654,
+     "sha256": "f2244af39825e115765eb64dab487ceb5fc20fe8d66a2506252e5a18b39790f0",
+     "underHostedFileMaxMb": true
+    }
+   ],
+   "meshFiles": {
+    "co.f32": {
+     "bytes": 8000328,
+     "sha256": "cdf6ae10e37e608f2baa9c7ebf88b307b370f0c3cc68a44a3b14fde0aa849c6e"
+    },
+    "uv.f32": {
+     "bytes": 5333552,
+     "sha256": "1f148f786781f52a5c570134b219ca045146757ec704334a281c14f2bdb8cdfb"
+    },
+    "albedo.f32": {
+     "bytes": 8000328,
+     "sha256": "0b33d00d65b7bbbe768ad32d6e3f330c6995676d3473a6b2a561b848b87e8ad4"
+    },
+    "tri.u32": {
+     "bytes": 7540272,
+     "sha256": "36d903d98f6e15c81dce0b5b815b038a336587e764cd053e8ea7e5dd030843e5"
+    },
+    "smooth.u8": {
+     "bytes": 628356,
+     "sha256": "e3fae699db7581fd739ccf1a7d09b0e51ffa6f0f94d5f9edb2895f4815b8fb59"
+    }
+   },
+   "madeAt": "Dec 2, 2026, 7:39 PM MT",
+   "commitWhenRun": "54ac12d"
+  },
+  {
+   "run": "2048-64s-4t",
+   "command": "node pipeline/blender/look/bake.mjs --size 2048 --samples 64 --threads 4",
+   "size": 2048,
+   "samples": 64,
+   "threads": 4,
+   "denoise": false,
+   "texelsCovered": 3314181,
+   "leaves": 110000,
+   "texelsWritten": 3313883,
+   "texelsLit": 2388475,
+   "atlasShare": 0.7902,
+   "texelsPerMetre": 30.165,
+   "secondsBake": 120.39,
+   "secondsEverythingElse": 9.539,
+   "secondsParts": {
+    "prepare": 1.108,
+    "blenderWhole": 128.822,
+    "build": 0.758,
+    "bake": 120.39,
+    "read": 0.759,
+    "save": 6.404,
+    "everythingButTheBake": 9.539
+   },
+   "microsecondsPerCoveredTexelSample": 0.5676,
+   "largestValue": 0.3265635371208191,
+   "meanOfWritten": 0.03933785855770111,
+   "neighbourStepOverMean": 0.13383077085018158,
+   "pixelSha256": "73fd46ca60a02934f91c56e64242715fcaf3c05a5c70d2075c4cd6c71fbadbe6",
+   "files": [
+    {
+     "file": "out/work/bake/2048-64s-4t/sun-2048-half-zip.exr",
+     "bytes": 13418019,
+     "mb": 13.418,
+     "sha256": "0f94a4e81fa76feba65f358e34277bb9f7b9a1a85daa53574cbe627cf895b690",
+     "underHostedFileMaxMb": false
+    },
+    {
+     "file": "out/work/bake/2048-64s-4t/sun-2048-half-dwaa.exr",
+     "bytes": 4086883,
+     "mb": 4.087,
+     "sha256": "8fa50aee4f780981c1fa8d626b46b9f2a526931fea85e2707fd6f3fc19263920",
+     "underHostedFileMaxMb": true
+    },
+    {
+     "file": "out/work/bake/2048-64s-4t/sun-2048-over-max-16bit.png",
+     "bytes": 12139273,
+     "mb": 12.139,
+     "sha256": "ccc437aa630d5850a8b5f3ae621cbd66aea3be4be62b982879165bd4cab88315",
+     "underHostedFileMaxMb": false
+    },
+    {
+     "file": "out/work/bake/2048-64s-4t/sun-2048-over-max-8bit-lossless.webp",
+     "bytes": 1654246,
+     "mb": 1.654,
+     "sha256": "f2244af39825e115765eb64dab487ceb5fc20fe8d66a2506252e5a18b39790f0",
+     "underHostedFileMaxMb": true
+    }
+   ],
+   "meshFiles": {
+    "co.f32": {
+     "bytes": 8000328,
+     "sha256": "cdf6ae10e37e608f2baa9c7ebf88b307b370f0c3cc68a44a3b14fde0aa849c6e"
+    },
+    "uv.f32": {
+     "bytes": 5333552,
+     "sha256": "1f148f786781f52a5c570134b219ca045146757ec704334a281c14f2bdb8cdfb"
+    },
+    "albedo.f32": {
+     "bytes": 8000328,
+     "sha256": "0b33d00d65b7bbbe768ad32d6e3f330c6995676d3473a6b2a561b848b87e8ad4"
+    },
+    "tri.u32": {
+     "bytes": 7540272,
+     "sha256": "36d903d98f6e15c81dce0b5b815b038a336587e764cd053e8ea7e5dd030843e5"
+    },
+    "smooth.u8": {
+     "bytes": 628356,
+     "sha256": "e3fae699db7581fd739ccf1a7d09b0e51ffa6f0f94d5f9edb2895f4815b8fb59"
+    }
+   },
+   "madeAt": "Dec 2, 2026, 7:25 PM MT",
+   "commitWhenRun": "4b33a8e"
+  },
+  {
+   "run": "512-256s-4t",
+   "command": "node pipeline/blender/look/bake.mjs --size 512 --samples 256 --threads 4",
+   "size": 512,
+   "samples": 256,
+   "threads": 4,
+   "denoise": false,
+   "texelsCovered": 183456,
+   "leaves": 110000,
+   "texelsWritten": 183454,
+   "texelsLit": 135368,
+   "atlasShare": 0.6998,
+   "texelsPerMetre": 4.181,
+   "secondsBake": 31.197,
+   "secondsEverythingElse": 3.024,
+   "secondsParts": {
+    "prepare": 1.068,
+    "blenderWhole": 33.153,
+    "build": 0.8,
+    "bake": 31.197,
+    "read": 0.049,
+    "save": 0.597,
+    "everythingButTheBake": 3.024
+   },
+   "microsecondsPerCoveredTexelSample": 0.6643,
+   "largestValue": 0.3213633596897125,
+   "meanOfWritten": 0.020717432722449303,
+   "neighbourStepOverMean": 0.9337729811668396,
+   "pixelSha256": "951b98dedcba43102f107d4c763a26a9a9d1cae04aec2afa978ef61c083dd98a",
+   "files": [
+    {
+     "file": "out/work/bake/512-256s-4t/sun-512-half-zip.exr",
+     "bytes": 947377,
+     "mb": 0.947,
+     "sha256": "4d439e1f42b4d09fe55ab4b1fff9638dcb3930271516eaac349848f6cf12df97",
+     "underHostedFileMaxMb": true
+    },
+    {
+     "file": "out/work/bake/512-256s-4t/sun-512-half-dwaa.exr",
+     "bytes": 384577,
+     "mb": 0.385,
+     "sha256": "8d0bcb67b813e056c4e00ed9f91652048af5256b71887c605c194cee426f2c3d",
+     "underHostedFileMaxMb": true
+    },
+    {
+     "file": "out/work/bake/512-256s-4t/sun-512-over-max-16bit.png",
+     "bytes": 657571,
+     "mb": 0.658,
+     "sha256": "e919399e9f49cb5e4a023e4c29b2aa78c535fcb48fde99740c2914341b294bf9",
+     "underHostedFileMaxMb": true
+    },
+    {
+     "file": "out/work/bake/512-256s-4t/sun-512-over-max-8bit-lossless.webp",
+     "bytes": 95650,
+     "mb": 0.096,
+     "sha256": "b6c791b5c841fbfee9b1e0ffcb675995962b5181da013a6b73ee31a35a4e5d16",
+     "underHostedFileMaxMb": true
+    }
+   ],
+   "meshFiles": {
+    "co.f32": {
+     "bytes": 8000328,
+     "sha256": "cdf6ae10e37e608f2baa9c7ebf88b307b370f0c3cc68a44a3b14fde0aa849c6e"
+    },
+    "uv.f32": {
+     "bytes": 5333552,
+     "sha256": "562078b79e3d0f3f71f822456985f2abe7e8c0dd21bf7fefb1f82bc6f10e99b1"
+    },
+    "albedo.f32": {
+     "bytes": 8000328,
+     "sha256": "0b33d00d65b7bbbe768ad32d6e3f330c6995676d3473a6b2a561b848b87e8ad4"
+    },
+    "tri.u32": {
+     "bytes": 7540272,
+     "sha256": "36d903d98f6e15c81dce0b5b815b038a336587e764cd053e8ea7e5dd030843e5"
+    },
+    "smooth.u8": {
+     "bytes": 628356,
+     "sha256": "e3fae699db7581fd739ccf1a7d09b0e51ffa6f0f94d5f9edb2895f4815b8fb59"
+    }
+   },
+   "madeAt": "Dec 2, 2026, 7:43 PM MT",
+   "commitWhenRun": "54ac12d"
+  },
+  {
+   "run": "512-64s-2t",
+   "command": "node pipeline/blender/look/bake.mjs --size 512 --samples 64 --threads 2",
+   "size": 512,
+   "samples": 64,
+   "threads": 2,
+   "denoise": false,
+   "texelsCovered": 183456,
+   "leaves": 110000,
+   "texelsWritten": 183454,
+   "texelsLit": 106002,
+   "atlasShare": 0.6998,
+   "texelsPerMetre": 4.181,
+   "secondsBake": 16.471,
+   "secondsEverythingElse": 2.909,
+   "secondsParts": {
+    "prepare": 1.017,
+    "blenderWhole": 18.363,
+    "build": 0.748,
+    "bake": 16.471,
+    "read": 0.049,
+    "save": 0.593,
+    "everythingButTheBake": 2.909
+   },
+   "microsecondsPerCoveredTexelSample": 1.4028,
+   "largestValue": 0.3230631351470947,
+   "meanOfWritten": 0.02071448229253292,
+   "neighbourStepOverMean": 0.903601348400116,
+   "pixelSha256": "9561ec9aa3861a05d24c6dce7f8d8833417d02f54cf1fe06ee99e062e5bc3612",
+   "files": [
+    {
+     "file": "out/work/bake/512-64s-2t/sun-512-half-zip.exr",
+     "bytes": 853406,
+     "mb": 0.853,
+     "sha256": "0a696c6ce2efff0df2d36d3da019501802453dac522a6cf7f3fa6acaf9536eee",
+     "underHostedFileMaxMb": true
+    },
+    {
+     "file": "out/work/bake/512-64s-2t/sun-512-half-dwaa.exr",
+     "bytes": 412904,
+     "mb": 0.413,
+     "sha256": "9e4b2c0103261e4aa2bd431ff46f5483f882d7d043990c2d1e2466063dfc1c1f",
+     "underHostedFileMaxMb": true
+    },
+    {
+     "file": "out/work/bake/512-64s-2t/sun-512-over-max-16bit.png",
+     "bytes": 553955,
+     "mb": 0.554,
+     "sha256": "aab9c5f27008b4a379349d4c2fb46cd8ae48d153ed8a3426ce3fa6ab415bcc8e",
+     "underHostedFileMaxMb": true
+    },
+    {
+     "file": "out/work/bake/512-64s-2t/sun-512-over-max-8bit-lossless.webp",
+     "bytes": 98420,
+     "mb": 0.098,
+     "sha256": "51d617bad883dc56705c9865ccf3f659441e8ee6bd8abb54afdd4480ef724aa6",
+     "underHostedFileMaxMb": true
+    }
+   ],
+   "meshFiles": {
+    "co.f32": {
+     "bytes": 8000328,
+     "sha256": "cdf6ae10e37e608f2baa9c7ebf88b307b370f0c3cc68a44a3b14fde0aa849c6e"
+    },
+    "uv.f32": {
+     "bytes": 5333552,
+     "sha256": "562078b79e3d0f3f71f822456985f2abe7e8c0dd21bf7fefb1f82bc6f10e99b1"
+    },
+    "albedo.f32": {
+     "bytes": 8000328,
+     "sha256": "0b33d00d65b7bbbe768ad32d6e3f330c6995676d3473a6b2a561b848b87e8ad4"
+    },
+    "tri.u32": {
+     "bytes": 7540272,
+     "sha256": "36d903d98f6e15c81dce0b5b815b038a336587e764cd053e8ea7e5dd030843e5"
+    },
+    "smooth.u8": {
+     "bytes": 628356,
+     "sha256": "e3fae699db7581fd739ccf1a7d09b0e51ffa6f0f94d5f9edb2895f4815b8fb59"
+    }
+   },
+   "madeAt": "Dec 2, 2026, 7:42 PM MT",
+   "commitWhenRun": "54ac12d"
+  },
+  {
+   "run": "512-64s-4t",
+   "command": "node pipeline/blender/look/bake.mjs --size 512 --samples 64 --threads 4",
+   "size": 512,
+   "samples": 64,
+   "threads": 4,
+   "denoise": false,
+   "texelsCovered": 183456,
+   "leaves": 110000,
+   "texelsWritten": 183454,
+   "texelsLit": 106002,
+   "atlasShare": 0.6998,
+   "texelsPerMetre": 4.181,
+   "secondsBake": 8.35,
+   "secondsEverythingElse": 2.914,
+   "secondsParts": {
+    "prepare": 1.065,
+    "blenderWhole": 10.199,
+    "build": 0.759,
+    "bake": 8.35,
+    "read": 0.042,
+    "save": 0.57,
+    "everythingButTheBake": 2.914
+   },
+   "microsecondsPerCoveredTexelSample": 0.7112,
+   "largestValue": 0.3230631351470947,
+   "meanOfWritten": 0.02071448229253292,
+   "neighbourStepOverMean": 0.903601348400116,
+   "pixelSha256": "9561ec9aa3861a05d24c6dce7f8d8833417d02f54cf1fe06ee99e062e5bc3612",
+   "files": [
+    {
+     "file": "out/work/bake/512-64s-4t/sun-512-half-zip.exr",
+     "bytes": 853406,
+     "mb": 0.853,
+     "sha256": "0a696c6ce2efff0df2d36d3da019501802453dac522a6cf7f3fa6acaf9536eee",
+     "underHostedFileMaxMb": true
+    },
+    {
+     "file": "out/work/bake/512-64s-4t/sun-512-half-dwaa.exr",
+     "bytes": 412904,
+     "mb": 0.413,
+     "sha256": "9e4b2c0103261e4aa2bd431ff46f5483f882d7d043990c2d1e2466063dfc1c1f",
+     "underHostedFileMaxMb": true
+    },
+    {
+     "file": "out/work/bake/512-64s-4t/sun-512-over-max-16bit.png",
+     "bytes": 553955,
+     "mb": 0.554,
+     "sha256": "aab9c5f27008b4a379349d4c2fb46cd8ae48d153ed8a3426ce3fa6ab415bcc8e",
+     "underHostedFileMaxMb": true
+    },
+    {
+     "file": "out/work/bake/512-64s-4t/sun-512-over-max-8bit-lossless.webp",
+     "bytes": 98420,
+     "mb": 0.098,
+     "sha256": "51d617bad883dc56705c9865ccf3f659441e8ee6bd8abb54afdd4480ef724aa6",
+     "underHostedFileMaxMb": true
+    }
+   ],
+   "meshFiles": {
+    "co.f32": {
+     "bytes": 8000328,
+     "sha256": "cdf6ae10e37e608f2baa9c7ebf88b307b370f0c3cc68a44a3b14fde0aa849c6e"
+    },
+    "uv.f32": {
+     "bytes": 5333552,
+     "sha256": "562078b79e3d0f3f71f822456985f2abe7e8c0dd21bf7fefb1f82bc6f10e99b1"
+    },
+    "albedo.f32": {
+     "bytes": 8000328,
+     "sha256": "0b33d00d65b7bbbe768ad32d6e3f330c6995676d3473a6b2a561b848b87e8ad4"
+    },
+    "tri.u32": {
+     "bytes": 7540272,
+     "sha256": "36d903d98f6e15c81dce0b5b815b038a336587e764cd053e8ea7e5dd030843e5"
+    },
+    "smooth.u8": {
+     "bytes": 628356,
+     "sha256": "e3fae699db7581fd739ccf1a7d09b0e51ffa6f0f94d5f9edb2895f4815b8fb59"
+    }
+   },
+   "madeAt": "Dec 2, 2026, 7:39 PM MT",
+   "commitWhenRun": "54ac12d"
+  }
+ ],
+ "law": {
+  "microsecondsPerCoveredTexelSample": 0.5619,
+  "furthestFromTheFit": 0.2655,
+  "runs": [
+   {
+    "run": "1024-256s-4t",
+    "size": 1024,
+    "texelsPerMetre": 13.423,
+    "samples": 256,
+    "covered": 761804,
+    "seconds": 113.036,
+    "microseconds": 0.5796
+   },
+   {
+    "run": "1024-64s-4t-again",
+    "size": 1024,
+    "texelsPerMetre": 13.423,
+    "samples": 64,
+    "covered": 761804,
+    "seconds": 28.6,
+    "microseconds": 0.5866
+   },
+   {
+    "run": "1024-64s-4t",
+    "size": 1024,
+    "texelsPerMetre": 13.423,
+    "samples": 64,
+    "covered": 761804,
+    "seconds": 29.359,
+    "microseconds": 0.6022
+   },
+   {
+    "run": "2048-256s-4t",
+    "size": 2048,
+    "texelsPerMetre": 30.165,
+    "samples": 256,
+    "covered": 3314181,
+    "seconds": 474.886,
+    "microseconds": 0.5597
+   },
+   {
+    "run": "2048-64s-4t-again",
+    "size": 2048,
+    "texelsPerMetre": 30.165,
+    "samples": 64,
+    "covered": 3314181,
+    "seconds": 120.495,
+    "microseconds": 0.5681
+   },
+   {
+    "run": "2048-64s-4t",
+    "size": 2048,
+    "texelsPerMetre": 30.165,
+    "samples": 64,
+    "covered": 3314181,
+    "seconds": 120.39,
+    "microseconds": 0.5676
+   },
+   {
+    "run": "512-256s-4t",
+    "size": 512,
+    "texelsPerMetre": 4.181,
+    "samples": 256,
+    "covered": 183456,
+    "seconds": 31.197,
+    "microseconds": 0.6643
+   },
+   {
+    "run": "512-64s-4t",
+    "size": 512,
+    "texelsPerMetre": 4.181,
+    "samples": 64,
+    "covered": 183456,
+    "seconds": 8.35,
+    "microseconds": 0.7112
+   }
+  ]
+ },
+ "sameBytes": [
+  {
+   "what": "1024 x 1024, 64 samples",
+   "runs": [
+    "1024-64s-1t-again",
+    "1024-64s-1t",
+    "1024-64s-2t",
+    "1024-64s-4t-again",
+    "1024-64s-4t-dn",
+    "1024-64s-4t"
+   ],
+   "pixelsTheSame": true,
+   "filesTheSame": {
+    "sun-1024-half-zip.exr": true,
+    "sun-1024-half-dwaa.exr": true,
+    "sun-1024-over-max-16bit.png": true,
+    "sun-1024-over-max-8bit-lossless.webp": true
+   },
+   "meshTheSame": true
+  },
+  {
+   "what": "2048 x 2048, 64 samples",
+   "runs": [
+    "2048-64s-4t-again",
+    "2048-64s-4t"
+   ],
+   "pixelsTheSame": true,
+   "filesTheSame": {
+    "sun-2048-half-zip.exr": true,
+    "sun-2048-half-dwaa.exr": true,
+    "sun-2048-over-max-16bit.png": true,
+    "sun-2048-over-max-8bit-lossless.webp": true
+   },
+   "meshTheSame": true
+  },
+  {
+   "what": "512 x 512, 64 samples",
+   "runs": [
+    "512-64s-2t",
+    "512-64s-4t"
+   ],
+   "pixelsTheSame": true,
+   "filesTheSame": {
+    "sun-512-half-zip.exr": true,
+    "sun-512-half-dwaa.exr": true,
+    "sun-512-over-max-16bit.png": true,
+    "sun-512-over-max-8bit-lossless.webp": true
+   },
+   "meshTheSame": true
+  }
+ ],
+ "compared": [
+  {
+   "name": "512: 64 samples against 256",
+   "compared": true,
+   "values": 786432,
+   "valuesThatDiffer": 410546,
+   "largestDifference": 0.057861328125,
+   "rmsOverMeanOfLit": 0.09693132692229753,
+   "meanOfLit": 0.02807777459278869,
+   "rmsOverMeanInTheDark": 1.0426190124375245,
+   "distinctValuesInTheDarkA": 8475,
+   "distinctValuesInTheDarkB": 9129
+  },
+  {
+   "name": "512 at 256 samples: OpenEXR DWAA against ZIP",
+   "compared": true,
+   "values": 786432,
+   "valuesThatDiffer": 629197,
+   "largestDifference": 0.0126953125,
+   "rmsOverMeanOfLit": 0.02473456609873943,
+   "meanOfLit": 0.02807777459278869,
+   "rmsOverMeanInTheDark": 0.13621028709627075,
+   "distinctValuesInTheDarkA": 8475,
+   "distinctValuesInTheDarkB": 4723
+  },
+  {
+   "name": "512 at 256 samples: PNG 16-bit against OpenEXR ZIP",
+   "compared": true,
+   "values": 786432,
+   "valuesThatDiffer": 405808,
+   "largestDifference": 0.00012419998671653332,
+   "rmsOverMeanOfLit": 0.000584141212815774,
+   "meanOfLit": 0.02807777459278869,
+   "rmsOverMeanInTheDark": 0.001668668380109765,
+   "distinctValuesInTheDarkA": 8475,
+   "distinctValuesInTheDarkB": 2033
+  },
+  {
+   "name": "512 at 256 samples: WebP 8-bit against OpenEXR ZIP",
+   "compared": true,
+   "values": 786432,
+   "valuesThatDiffer": 405808,
+   "largestDifference": 0.0007492653004170791,
+   "rmsOverMeanOfLit": 0.01127475832100155,
+   "meanOfLit": 0.02807777459278869,
+   "rmsOverMeanInTheDark": 0.34574593521711106,
+   "distinctValuesInTheDarkA": 8475,
+   "distinctValuesInTheDarkB": 9
+  },
+  {
+   "name": "1024: 64 samples against 256",
+   "compared": true,
+   "values": 3145728,
+   "valuesThatDiffer": 1830079,
+   "largestDifference": 0.04608154296875,
+   "rmsOverMeanOfLit": 0.04337263794386738,
+   "meanOfLit": 0.04341058562744161,
+   "rmsOverMeanInTheDark": 0.8430457255843729,
+   "distinctValuesInTheDarkA": 8479,
+   "distinctValuesInTheDarkB": 9282
+  },
+  {
+   "name": "1024 at 256 samples: OpenEXR DWAA against ZIP",
+   "compared": true,
+   "values": 3145728,
+   "valuesThatDiffer": 2396386,
+   "largestDifference": 0.0145263671875,
+   "rmsOverMeanOfLit": 0.01360460956580974,
+   "meanOfLit": 0.04341058562744161,
+   "rmsOverMeanInTheDark": 0.10565520022094216,
+   "distinctValuesInTheDarkA": 8479,
+   "distinctValuesInTheDarkB": 4759
+  },
+  {
+   "name": "1024 at 256 samples: PNG 16-bit against OpenEXR ZIP",
+   "compared": true,
+   "values": 3145728,
+   "valuesThatDiffer": 1868015,
+   "largestDifference": 0.00012446934137244625,
+   "rmsOverMeanOfLit": 0.0005145989202240534,
+   "meanOfLit": 0.04341058562744161,
+   "rmsOverMeanInTheDark": 0.0013458810387131182,
+   "distinctValuesInTheDarkA": 8479,
+   "distinctValuesInTheDarkB": 2032
+  },
+  {
+   "name": "1024 at 256 samples: WebP 8-bit against OpenEXR ZIP",
+   "compared": true,
+   "values": 3145728,
+   "valuesThatDiffer": 1868015,
+   "largestDifference": 0.0007493861659355616,
+   "rmsOverMeanOfLit": 0.007946991246429091,
+   "meanOfLit": 0.04341058562744161,
+   "rmsOverMeanInTheDark": 0.3101266313780544,
+   "distinctValuesInTheDarkA": 8479,
+   "distinctValuesInTheDarkB": 9
+  },
+  {
+   "name": "2048: 64 samples against 256",
+   "compared": true,
+   "values": 12582912,
+   "valuesThatDiffer": 8043351,
+   "largestDifference": 0.044677734375,
+   "rmsOverMeanOfLit": 0.031603232937243535,
+   "meanOfLit": 0.046970270559266884,
+   "rmsOverMeanInTheDark": 0.8120848965831463,
+   "distinctValuesInTheDarkA": 8479,
+   "distinctValuesInTheDarkB": 9478
+  },
+  {
+   "name": "2048 at 256 samples: OpenEXR DWAA against ZIP",
+   "compared": true,
+   "values": 12582912,
+   "valuesThatDiffer": 9422855,
+   "largestDifference": 0.01318359375,
+   "rmsOverMeanOfLit": 0.009301716779351068,
+   "meanOfLit": 0.046970270559266884,
+   "rmsOverMeanInTheDark": 0.09979444180390365,
+   "distinctValuesInTheDarkA": 8479,
+   "distinctValuesInTheDarkB": 4801
+  },
+  {
+   "name": "2048 at 256 samples: PNG 16-bit against OpenEXR ZIP",
+   "compared": true,
+   "values": 12582912,
+   "valuesThatDiffer": 8324685,
+   "largestDifference": 0.00012438493691036,
+   "rmsOverMeanOfLit": 0.0004986152610638345,
+   "meanOfLit": 0.046970270559266884,
+   "rmsOverMeanInTheDark": 0.0013071206076606823,
+   "distinctValuesInTheDarkA": 8479,
+   "distinctValuesInTheDarkB": 2024
+  },
+  {
+   "name": "2048 at 256 samples: WebP 8-bit against OpenEXR ZIP",
+   "compared": true,
+   "values": 12582912,
+   "valuesThatDiffer": 8324685,
+   "largestDifference": 0.0007563556951950545,
+   "rmsOverMeanOfLit": 0.0074967231968419605,
+   "meanOfLit": 0.046970270559266884,
+   "rmsOverMeanInTheDark": 0.3081458560506489,
+   "distinctValuesInTheDarkA": 8479,
+   "distinctValuesInTheDarkB": 9
+  }
+ ],
+ "ktx2": {
+  "made": false,
+  "why": "No tool for KTX2 is on this machine (toktx, ktx, basisu: none on the path), and none was installed.",
+  "kit": "kit/06-ASSETS.md, line 142, names the format, \"KTX2 (Basis) where the workspace can make and read it, with PNG or WebP as the fallback, logged\", and names no tool for it."
+ },
+ "hostedFileMaxMb": 10,
+ "estimate": {
+  "sentences": [
+   "Counted, by code from world/layout.json (MEASURED from STATED sizes, themselves ESTIMATED or CHOSEN in the layout): every solid that is not water, not a void and does not move; a box by its six faces, a cylinder by its side and two ends; of a floor, a ceiling and a wall only the largest face (the top, the underside, the inner face). Outside (areas 1, 2, 2a, 3, 4): 6,066 m2 (8,917 m2 with every face). Inside (areas 5, 6, 7, 7a, 8): 1,642 m2 (3,320 m2 with every face). Area 9, the escape, adds 0 m2 of its own; its light, dusk, falls on the outside areas again.",
+   "Left out, by rule: water (12 solids; drawn each frame), voids (7; holes), and what moves (28 solids, 389 m2; a thing that moves cannot keep a light baked where it stood).",
+   "The layout does not give: the canopy, leaves, vines, moss, small trunks and roots beyond the few it names; the relief of any surface (a carved head is a box); the banks and the far trees beyond the areas' bounds; which faces are hidden against each other; small props. All of that is UNKNOWN from the layout.",
+   "ASSUMED for the growth outside, as an upper figure: one heavy test scene's worth (3,439 m2 of surfaces and 110,000 leaves, MEASURED on its pieces) over each of the 5 outside areas, so 17,193 m2 and 550,000 leaves more in each outside group; its trunks are then counted beside the layout's own. The outside areas cover 2,107 m2 of plan and the test scene's pieces stand on 10,585 m2 (the box, in plan, round the places of its pieces). Each figure below is given twice: with that growth, and for the layout's surfaces alone.",
+   "The law of time (MEASURED, 4 CPUs, 8 bakes): 0.562 microseconds a covered texel a sample; the bakes lie within 27% of it (by atlas: 512 squared 0.66 to 0.71, 1024 squared 0.58 to 0.60, 2048 squared 0.56 to 0.57). ASSUMED: the other three groups and the world's own surfaces cost the same a texel a sample as the sun on the test scene. That is UNKNOWN until one of each is baked: a sky lights every texel and a room bounces more.",
+   "The density: the kit names none for baked light (UNKNOWN there). Two are taken, 16 and 32 texels a metre, both ASSUMED, for two reasons. They lie beside the densities MEASURED on the test scene (4.181 texels a metre at 512 squared, 13.423 texels a metre at 1024 squared, 30.165 texels a metre at 2048 squared), so the law of time is used where it was measured. And the edge of a shadow of a sun 0.53 degrees wide is as wide as 0.9% of the way from the thing that throws it: a texel of 3.1 cm holds the edge of a shadow thrown from 3.4 m off or more, a texel of 6.3 cm from 6.8 m or more; a nearer shadow comes out softer than the sun makes it. Which of the two the look needs is for the look sample of Phase 3 to show, beside its picture.",
+   "At 16 texels a metre (ASSUMED; a texel of 6.3 cm): sun 6.5 million texels, sky 6.5 million texels, openings 0.4 million texels, dusk 6.5 million texels; 19.9 million in all (5.1 million from the layout's own surfaces alone).",
+   "  Hours on one 4-CPU machine, all four groups: 0.2 at 64 samples (0.05 for the layout's surfaces alone); 0.8 at 256 samples (0.2 for the layout's surfaces alone).",
+   "  Files: 7 atlases of 2048 x 2048 (sun 2, sky 2, openings 1, dusk 2; 4 for the layout's surfaces alone), filled as the measured atlas was (79%). Megabytes in all, and each file, at the measured bytes a texel of 2048-256s-4t: half-zip.exr 96 MB (55 MB for the layout alone; 13.7 MB a file, OVER repo.hostedFileMaxMb: split into four of half the side); half-dwaa.exr 21 MB (12 MB for the layout alone; 3 MB a file); over-max-16bit.png 90 MB (51 MB for the layout alone; 12.8 MB a file, OVER repo.hostedFileMaxMb: split into four of half the side); over-max-8bit-lossless.webp 9 MB (5 MB for the layout alone; 1.3 MB a file). ASSUMED: the other groups pack as the sun does; a sky lights every texel and will pack worse. Which atlases the first load holds is UNKNOWN: the estimate does not split a group by area, so nothing is held against firstLoadMb.",
+   "  Held against the budgets (STATED in the config): budgets.site.totalMb 400, largestFileMb 10, firstLoadMb 25; budgets.rough.textureMb 256. In the card's memory, as 16-bit float RGBA with no smaller copies (ASSUMED, 8 bytes a texel): 235 MB for the four groups (134 MB for the layout alone); the smaller set of the rough tier, at half the side, a quarter of that.",
+   "At 32 texels a metre (ASSUMED; a texel of 3.1 cm): sun 24.4 million texels, sky 24.4 million texels, openings 1.7 million texels, dusk 24.4 million texels; 74.8 million in all (20.3 million from the layout's own surfaces alone).",
+   "  Hours on one 4-CPU machine, all four groups: 0.75 at 64 samples (0.2 for the layout's surfaces alone); 2.99 at 256 samples (0.81 for the layout's surfaces alone).",
+   "  Files: 25 atlases of 2048 x 2048 (sun 8, sky 8, openings 1, dusk 8; 7 for the layout's surfaces alone), filled as the measured atlas was (79%). Megabytes in all, and each file, at the measured bytes a texel of 2048-256s-4t: half-zip.exr 344 MB (96 MB for the layout alone; 13.7 MB a file, OVER repo.hostedFileMaxMb: split into four of half the side); half-dwaa.exr 74 MB (21 MB for the layout alone; 3 MB a file); over-max-16bit.png 320 MB (90 MB for the layout alone; 12.8 MB a file, OVER repo.hostedFileMaxMb: split into four of half the side); over-max-8bit-lossless.webp 33 MB (9 MB for the layout alone; 1.3 MB a file). ASSUMED: the other groups pack as the sun does; a sky lights every texel and will pack worse. Which atlases the first load holds is UNKNOWN: the estimate does not split a group by area, so nothing is held against firstLoadMb.",
+   "  Held against the budgets (STATED in the config): budgets.site.totalMb 400, largestFileMb 10, firstLoadMb 25; budgets.rough.textureMb 256. In the card's memory, as 16-bit float RGBA with no smaller copies (ASSUMED, 8 bytes a texel): 839 MB for the four groups (235 MB for the layout alone); the smaller set of the rough tier, at half the side, a quarter of that.",
+   "quality.measures.texelsPerPixelMin (1 texel a pixel) is a measure of surface texture. Read as a light map's density it would ask 1,177 texels a metre on the deck under the eye and 8.4 billion texels for the sun group alone: the kit names no density for baked light, and this estimate does not take that one."
+  ],
+  "densities": [
+   16,
+   32
+  ],
+  "samples": [
+   64,
+   256
+  ],
+  "atlasSize": 2048,
+  "groups": {
+   "sun": {
+    "areas": [
+     "1",
+     "2",
+     "2a",
+     "3",
+     "4"
+    ],
+    "layoutM2": 6065.706350790021,
+    "layoutAllM2": 8917.25635079002,
+    "outsidePlanM2": 2107,
+    "dressingM2": 17192.7,
+    "leaves": 550000,
+    "at": {
+     "16": {
+      "texelsLayoutOnly": 1552821,
+      "texels": 6504152,
+      "atlasTexels": 8231020,
+      "atlases": 2,
+      "atlasesLayoutOnly": 1,
+      "atlasSize": 2048,
+      "hours": {
+       "64": {
+        "layoutOnly": 0.015512981408989482,
+        "withDressing": 0.06497774101231764
+       },
+       "256": {
+        "layoutOnly": 0.062051925635957926,
+        "withDressing": 0.25991096404927055
+       }
+      },
+      "megabytes": {
+       "half-zip.exr": {
+        "all": 27.49667,
+        "layoutOnly": 13.748335,
+        "each": 13.748335
+       },
+       "half-dwaa.exr": {
+        "all": 5.9529,
+        "layoutOnly": 2.97645,
+        "each": 2.97645
+       },
+       "over-max-16bit.png": {
+        "all": 25.615502,
+        "layoutOnly": 12.807751,
+        "each": 12.807751
+       },
+       "over-max-8bit-lossless.webp": {
+        "all": 2.602624,
+        "layoutOnly": 1.301312,
+        "each": 1.301312
+       }
+      },
+      "memoryMb": 67.108864,
+      "memoryMbLayoutOnly": 33.554432
+     },
+     "32": {
+      "texelsLayoutOnly": 6211283,
+      "texels": 24366608,
+      "atlasTexels": 30836001,
+      "atlases": 8,
+      "atlasesLayoutOnly": 2,
+      "atlasSize": 2048,
+      "hours": {
+       "64": {
+        "layoutOnly": 0.062051925635957926,
+        "withDressing": 0.24342714383027741
+       },
+       "256": {
+        "layoutOnly": 0.2482077025438317,
+        "withDressing": 0.9737085753211097
+       }
+      },
+      "megabytes": {
+       "half-zip.exr": {
+        "all": 109.98668,
+        "layoutOnly": 27.49667,
+        "each": 13.748335
+       },
+       "half-dwaa.exr": {
+        "all": 23.8116,
+        "layoutOnly": 5.9529,
+        "each": 2.97645
+       },
+       "over-max-16bit.png": {
+        "all": 102.462008,
+        "layoutOnly": 25.615502,
+        "each": 12.807751
+       },
+       "over-max-8bit-lossless.webp": {
+        "all": 10.410496,
+        "layoutOnly": 2.602624,
+        "each": 1.301312
+       }
+      },
+      "memoryMb": 268.435456,
+      "memoryMbLayoutOnly": 67.108864
+     }
+    }
+   },
+   "sky": {
+    "areas": [
+     "1",
+     "2",
+     "2a",
+     "3",
+     "4"
+    ],
+    "layoutM2": 6065.706350790021,
+    "layoutAllM2": 8917.25635079002,
+    "outsidePlanM2": 2107,
+    "dressingM2": 17192.7,
+    "leaves": 550000,
+    "at": {
+     "16": {
+      "texelsLayoutOnly": 1552821,
+      "texels": 6504152,
+      "atlasTexels": 8231020,
+      "atlases": 2,
+      "atlasesLayoutOnly": 1,
+      "atlasSize": 2048,
+      "hours": {
+       "64": {
+        "layoutOnly": 0.015512981408989482,
+        "withDressing": 0.06497774101231764
+       },
+       "256": {
+        "layoutOnly": 0.062051925635957926,
+        "withDressing": 0.25991096404927055
+       }
+      },
+      "megabytes": {
+       "half-zip.exr": {
+        "all": 27.49667,
+        "layoutOnly": 13.748335,
+        "each": 13.748335
+       },
+       "half-dwaa.exr": {
+        "all": 5.9529,
+        "layoutOnly": 2.97645,
+        "each": 2.97645
+       },
+       "over-max-16bit.png": {
+        "all": 25.615502,
+        "layoutOnly": 12.807751,
+        "each": 12.807751
+       },
+       "over-max-8bit-lossless.webp": {
+        "all": 2.602624,
+        "layoutOnly": 1.301312,
+        "each": 1.301312
+       }
+      },
+      "memoryMb": 67.108864,
+      "memoryMbLayoutOnly": 33.554432
+     },
+     "32": {
+      "texelsLayoutOnly": 6211283,
+      "texels": 24366608,
+      "atlasTexels": 30836001,
+      "atlases": 8,
+      "atlasesLayoutOnly": 2,
+      "atlasSize": 2048,
+      "hours": {
+       "64": {
+        "layoutOnly": 0.062051925635957926,
+        "withDressing": 0.24342714383027741
+       },
+       "256": {
+        "layoutOnly": 0.2482077025438317,
+        "withDressing": 0.9737085753211097
+       }
+      },
+      "megabytes": {
+       "half-zip.exr": {
+        "all": 109.98668,
+        "layoutOnly": 27.49667,
+        "each": 13.748335
+       },
+       "half-dwaa.exr": {
+        "all": 23.8116,
+        "layoutOnly": 5.9529,
+        "each": 2.97645
+       },
+       "over-max-16bit.png": {
+        "all": 102.462008,
+        "layoutOnly": 25.615502,
+        "each": 12.807751
+       },
+       "over-max-8bit-lossless.webp": {
+        "all": 10.410496,
+        "layoutOnly": 2.602624,
+        "each": 1.301312
+       }
+      },
+      "memoryMb": 268.435456,
+      "memoryMbLayoutOnly": 67.108864
+     }
+    }
+   },
+   "openings": {
+    "areas": [
+     "5",
+     "6",
+     "7",
+     "7a",
+     "8"
+    ],
+    "layoutM2": 1642.2733874401215,
+    "layoutAllM2": 3320.139387440122,
+    "outsidePlanM2": 0,
+    "dressingM2": 0,
+    "leaves": 0,
+    "at": {
+     "16": {
+      "texelsLayoutOnly": 420422,
+      "texels": 420422,
+      "atlasTexels": 532045,
+      "atlases": 1,
+      "atlasesLayoutOnly": 1,
+      "atlasSize": 2048,
+      "hours": {
+       "64": {
+        "layoutOnly": 0.004200097244159968,
+        "withDressing": 0.004200097244159968
+       },
+       "256": {
+        "layoutOnly": 0.016800388976639873,
+        "withDressing": 0.016800388976639873
+       }
+      },
+      "megabytes": {
+       "half-zip.exr": {
+        "all": 13.748335,
+        "layoutOnly": 13.748335,
+        "each": 13.748335
+       },
+       "half-dwaa.exr": {
+        "all": 2.97645,
+        "layoutOnly": 2.97645,
+        "each": 2.97645
+       },
+       "over-max-16bit.png": {
+        "all": 12.807751,
+        "layoutOnly": 12.807751,
+        "each": 12.807751
+       },
+       "over-max-8bit-lossless.webp": {
+        "all": 1.301312,
+        "layoutOnly": 1.301312,
+        "each": 1.301312
+       }
+      },
+      "memoryMb": 33.554432,
+      "memoryMbLayoutOnly": 33.554432
+     },
+     "32": {
+      "texelsLayoutOnly": 1681688,
+      "texels": 1681688,
+      "atlasTexels": 2128180,
+      "atlases": 1,
+      "atlasesLayoutOnly": 1,
+      "atlasSize": 2048,
+      "hours": {
+       "64": {
+        "layoutOnly": 0.016800388976639873,
+        "withDressing": 0.016800388976639873
+       },
+       "256": {
+        "layoutOnly": 0.06720155590655949,
+        "withDressing": 0.06720155590655949
+       }
+      },
+      "megabytes": {
+       "half-zip.exr": {
+        "all": 13.748335,
+        "layoutOnly": 13.748335,
+        "each": 13.748335
+       },
+       "half-dwaa.exr": {
+        "all": 2.97645,
+        "layoutOnly": 2.97645,
+        "each": 2.97645
+       },
+       "over-max-16bit.png": {
+        "all": 12.807751,
+        "layoutOnly": 12.807751,
+        "each": 12.807751
+       },
+       "over-max-8bit-lossless.webp": {
+        "all": 1.301312,
+        "layoutOnly": 1.301312,
+        "each": 1.301312
+       }
+      },
+      "memoryMb": 33.554432,
+      "memoryMbLayoutOnly": 33.554432
+     }
+    }
+   },
+   "dusk": {
+    "areas": [
+     "1",
+     "2",
+     "2a",
+     "3",
+     "4",
+     "9"
+    ],
+    "layoutM2": 6065.706350790021,
+    "layoutAllM2": 8917.25635079002,
+    "outsidePlanM2": 2107,
+    "dressingM2": 17192.7,
+    "leaves": 550000,
+    "at": {
+     "16": {
+      "texelsLayoutOnly": 1552821,
+      "texels": 6504152,
+      "atlasTexels": 8231020,
+      "atlases": 2,
+      "atlasesLayoutOnly": 1,
+      "atlasSize": 2048,
+      "hours": {
+       "64": {
+        "layoutOnly": 0.015512981408989482,
+        "withDressing": 0.06497774101231764
+       },
+       "256": {
+        "layoutOnly": 0.062051925635957926,
+        "withDressing": 0.25991096404927055
+       }
+      },
+      "megabytes": {
+       "half-zip.exr": {
+        "all": 27.49667,
+        "layoutOnly": 13.748335,
+        "each": 13.748335
+       },
+       "half-dwaa.exr": {
+        "all": 5.9529,
+        "layoutOnly": 2.97645,
+        "each": 2.97645
+       },
+       "over-max-16bit.png": {
+        "all": 25.615502,
+        "layoutOnly": 12.807751,
+        "each": 12.807751
+       },
+       "over-max-8bit-lossless.webp": {
+        "all": 2.602624,
+        "layoutOnly": 1.301312,
+        "each": 1.301312
+       }
+      },
+      "memoryMb": 67.108864,
+      "memoryMbLayoutOnly": 33.554432
+     },
+     "32": {
+      "texelsLayoutOnly": 6211283,
+      "texels": 24366608,
+      "atlasTexels": 30836001,
+      "atlases": 8,
+      "atlasesLayoutOnly": 2,
+      "atlasSize": 2048,
+      "hours": {
+       "64": {
+        "layoutOnly": 0.062051925635957926,
+        "withDressing": 0.24342714383027741
+       },
+       "256": {
+        "layoutOnly": 0.2482077025438317,
+        "withDressing": 0.9737085753211097
+       }
+      },
+      "megabytes": {
+       "half-zip.exr": {
+        "all": 109.98668,
+        "layoutOnly": 27.49667,
+        "each": 13.748335
+       },
+       "half-dwaa.exr": {
+        "all": 23.8116,
+        "layoutOnly": 5.9529,
+        "each": 2.97645
+       },
+       "over-max-16bit.png": {
+        "all": 102.462008,
+        "layoutOnly": 25.615502,
+        "each": 12.807751
+       },
+       "over-max-8bit-lossless.webp": {
+        "all": 10.410496,
+        "layoutOnly": 2.602624,
+        "each": 1.301312
+       }
+      },
+      "memoryMb": 268.435456,
+      "memoryMbLayoutOnly": 67.108864
+     }
+    }
+   }
+  },
+  "whole": {
+   "16": {
+    "texelsLayoutOnly": 5078885,
+    "texels": 19932878,
+    "atlases": 7,
+    "atlasesLayoutOnly": 4,
+    "hours": {
+     "64": {
+      "layoutOnly": 0.05073904147112841,
+      "withDressing": 0.19913332028111286
+     },
+     "256": {
+      "layoutOnly": 0.20295616588451365,
+      "withDressing": 0.7965332811244514
+     }
+    },
+    "megabytes": {
+     "half-zip.exr": 96.23834500000001,
+     "half-dwaa.exr": 20.83515,
+     "over-max-16bit.png": 89.654257,
+     "over-max-8bit-lossless.webp": 9.109184
+    },
+    "megabytesLayoutOnly": {
+     "half-zip.exr": 54.99334,
+     "half-dwaa.exr": 11.9058,
+     "over-max-16bit.png": 51.231004,
+     "over-max-8bit-lossless.webp": 5.205248
+    },
+    "memoryMb": 234.88102399999997,
+    "memoryMbLayoutOnly": 134.217728
+   },
+   "32": {
+    "texelsLayoutOnly": 20315537,
+    "texels": 74781512,
+    "atlases": 25,
+    "atlasesLayoutOnly": 7,
+    "hours": {
+     "64": {
+      "layoutOnly": 0.20295616588451365,
+      "withDressing": 0.7470818204674721
+     },
+     "256": {
+      "layoutOnly": 0.8118246635380546,
+      "withDressing": 2.9883272818698883
+     }
+    },
+    "megabytes": {
+     "half-zip.exr": 343.70837500000005,
+     "half-dwaa.exr": 74.41125,
+     "over-max-16bit.png": 320.19377499999996,
+     "over-max-8bit-lossless.webp": 32.5328
+    },
+    "megabytesLayoutOnly": {
+     "half-zip.exr": 96.23834500000001,
+     "half-dwaa.exr": 20.83515,
+     "over-max-16bit.png": 89.654257,
+     "over-max-8bit-lossless.webp": 9.109184
+    },
+    "memoryMb": 838.8607999999999,
+    "memoryMbLayoutOnly": 234.88102399999997
+   }
+  },
+  "budgets": {
+   "hostedFileMaxMb": 10,
+   "site": {
+    "totalMb": 400,
+    "largestFileMb": 10,
+    "firstLoadMb": 25
+   },
+   "roughTextureMb": 256
+  },
+  "sizes": {
+   "run": "2048-256s-4t",
+   "share": 0.7902,
+   "bytesPerAtlasTexel": {
+    "half-zip.exr": 3.2778584957122803,
+    "half-dwaa.exr": 0.7096409797668457,
+    "over-max-16bit.png": 3.053605794906616,
+    "over-max-8bit-lossless.webp": 0.3102569580078125
+   }
+  },
+  "scene": {
+   "surfacesM2": 3438.54,
+   "leaves": 110000,
+   "planM2": 10584.647743550755,
+   "planIs": "the box, in plan, round the places of its pieces"
+  },
+  "texelsPerPixelReadAsLightDensity": {
+   "texelsAMetreAtTheEye": 1177.1401752541067,
+   "texelsForTheLayoutSun": 8405000549.000274
+  },
+  "surfaces": {
+   "1": {
+    "name": "The landing",
+    "unit": "landing",
+    "solids": 19,
+    "allM2": 3525.3202183117583,
+    "seenM2": 2321.3202183117573,
+    "byKind": {
+     "floor": {
+      "solids": 1,
+      "allM2": 2380,
+      "seenM2": 1176
+     },
+     "platform": {
+      "solids": 2,
+      "allM2": 38.18,
+      "seenM2": 38.18
+     },
+     "prop": {
+      "solids": 1,
+      "allM2": 0.925,
+      "seenM2": 0.925
+     },
+     "root": {
+      "solids": 1,
+      "allM2": 15,
+      "seenM2": 15
+     },
+     "pillar": {
+      "solids": 7,
+      "allM2": 14.56,
+      "seenM2": 14.56
+     },
+     "tree": {
+      "solids": 7,
+      "allM2": 1076.6552183117578,
+      "seenM2": 1076.6552183117578
+     }
+    },
+    "leftOut": {
+     "water": {
+      "solids": 1,
+      "m2": 2354.8
+     },
+     "void": {
+      "solids": 0,
+      "m2": 0
+     },
+     "moving": {
+      "solids": 2,
+      "m2": 26.53
+     }
+    },
+    "planM2": 1176
+   },
+   "2": {
+    "name": "The boardwalk",
+    "unit": "boardwalk",
+    "solids": 11,
+    "allM2": 1651.6343111461588,
+    "seenM2": 1166.0343111461586,
+    "byKind": {
+     "floor": {
+      "solids": 1,
+      "allM2": 953.6,
+      "seenM2": 468
+     },
+     "platform": {
+      "solids": 3,
+      "allM2": 44.477999999999994,
+      "seenM2": 44.477999999999994
+     },
+     "prop": {
+      "solids": 2,
+      "allM2": 2.3588,
+      "seenM2": 2.3588
+     },
+     "pillar": {
+      "solids": 1,
+      "allM2": 0.8250000000000001,
+      "seenM2": 0.8250000000000001
+     },
+     "tree": {
+      "solids": 4,
+      "allM2": 650.3725111461589,
+      "seenM2": 650.3725111461589
+     }
+    },
+    "leftOut": {
+     "water": {
+      "solids": 1,
+      "m2": 937.76
+     },
+     "void": {
+      "solids": 0,
+      "m2": 0
+     },
+     "moving": {
+      "solids": 1,
+      "m2": 15.78
+     }
+    },
+    "planM2": 468
+   },
+   "3": {
+    "name": "The causeway",
+    "unit": "causeway",
+    "solids": 28,
+    "allM2": 1245.72,
+    "seenM2": 773.9999999999999,
+    "byKind": {
+     "step": {
+      "solids": 10,
+      "allM2": 123.7,
+      "seenM2": 123.7
+     },
+     "floor": {
+      "solids": 2,
+      "allM2": 761.9200000000001,
+      "seenM2": 332.8
+     },
+     "wall": {
+      "solids": 4,
+      "allM2": 61.86,
+      "seenM2": 19.26
+     },
+     "platform": {
+      "solids": 2,
+      "allM2": 101.28,
+      "seenM2": 101.28
+     },
+     "plinth": {
+      "solids": 4,
+      "allM2": 59.2,
+      "seenM2": 59.2
+     },
+     "statue": {
+      "solids": 6,
+      "allM2": 137.76000000000002,
+      "seenM2": 137.76000000000002
+     }
+    },
+    "leftOut": {
+     "water": {
+      "solids": 2,
+      "m2": 541.628
+     },
+     "void": {
+      "solids": 0,
+      "m2": 0
+     },
+     "moving": {
+      "solids": 1,
+      "m2": 23.08
+     }
+    },
+    "planM2": 319.5
+   },
+   "4": {
+    "name": "The gate",
+    "unit": "gate",
+    "solids": 17,
+    "allM2": 722.3205894553876,
+    "seenM2": 448.0905894553876,
+    "byKind": {
+     "floor": {
+      "solids": 2,
+      "allM2": 168,
+      "seenM2": 44
+     },
+     "wall": {
+      "solids": 12,
+      "allM2": 200.85999999999999,
+      "seenM2": 50.63
+     },
+     "tree": {
+      "solids": 3,
+      "allM2": 353.46058945538766,
+      "seenM2": 353.46058945538766
+     }
+    },
+    "leftOut": {
+     "water": {
+      "solids": 2,
+      "m2": 101.65599999999999
+     },
+     "void": {
+      "solids": 1,
+      "m2": 19.659999999999997
+     },
+     "moving": {
+      "solids": 2,
+      "m2": 28.58902543893354
+     }
+    },
+    "planM2": 129.6
+   },
+   "5": {
+    "name": "The log run",
+    "unit": "logrun",
+    "solids": 8,
+    "allM2": 363.1000000000001,
+    "seenM2": 153.67000000000002,
+    "byKind": {
+     "floor": {
+      "solids": 1,
+      "allM2": 68.7,
+      "seenM2": 30
+     },
+     "wall": {
+      "solids": 2,
+      "allM2": 190.08000000000004,
+      "seenM2": 76.80000000000001
+     },
+     "ceiling": {
+      "solids": 3,
+      "allM2": 95.7,
+      "seenM2": 38.25
+     },
+     "pillar": {
+      "solids": 2,
+      "allM2": 8.620000000000001,
+      "seenM2": 8.620000000000001
+     }
+    },
+    "leftOut": {
+     "water": {
+      "solids": 0,
+      "m2": 0
+     },
+     "void": {
+      "solids": 1,
+      "m2": 14.5
+     },
+     "moving": {
+      "solids": 3,
+      "m2": 7.740098900281855
+     }
+    },
+    "planM2": 44.400000000000006
+   },
+   "6": {
+    "name": "The hall of roots",
+    "unit": "roots",
+    "solids": 27,
+    "allM2": 1281.7919999999997,
+    "seenM2": 518.1399999999998,
+    "byKind": {
+     "floor": {
+      "solids": 1,
+      "allM2": 162,
+      "seenM2": 75
+     },
+     "wall": {
+      "solids": 10,
+      "allM2": 629.12,
+      "seenM2": 242.23999999999998
+     },
+     "ceiling": {
+      "solids": 8,
+      "allM2": 420.632,
+      "seenM2": 130.86
+     },
+     "pillar": {
+      "solids": 6,
+      "allM2": 55.68000000000001,
+      "seenM2": 55.68000000000001
+     },
+     "prop": {
+      "solids": 1,
+      "allM2": 11.280000000000001,
+      "seenM2": 11.280000000000001
+     },
+     "root": {
+      "solids": 1,
+      "allM2": 3.0800000000000005,
+      "seenM2": 3.0800000000000005
+     }
+    },
+    "leftOut": {
+     "water": {
+      "solids": 0,
+      "m2": 0
+     },
+     "void": {
+      "solids": 3,
+      "m2": 20.4
+     },
+     "moving": {
+      "solids": 6,
+      "m2": 240.34
+     }
+    },
+    "planM2": 99
+   },
+   "7": {
+    "name": "The flooded room",
+    "unit": "flooded",
+    "solids": 47,
+    "allM2": 709.3159999999998,
+    "seenM2": 353.8759999999999,
+    "byKind": {
+     "step": {
+      "solids": 15,
+      "allM2": 121.72999999999999,
+      "seenM2": 121.72999999999999
+     },
+     "wall": {
+      "solids": 12,
+      "allM2": 311.42,
+      "seenM2": 115.57000000000002
+     },
+     "ceiling": {
+      "solids": 4,
+      "allM2": 124.71999999999998,
+      "seenM2": 49.16
+     },
+     "floor": {
+      "solids": 6,
+      "allM2": 113.13999999999999,
+      "seenM2": 29.109999999999996
+     },
+     "statue": {
+      "solids": 7,
+      "allM2": 28.75,
+      "seenM2": 28.75
+     },
+     "rock": {
+      "solids": 1,
+      "allM2": 2.92,
+      "seenM2": 2.92
+     },
+     "prop": {
+      "solids": 1,
+      "allM2": 1.1159999999999999,
+      "seenM2": 1.1159999999999999
+     },
+     "root": {
+      "solids": 1,
+      "allM2": 5.5200000000000005,
+      "seenM2": 5.5200000000000005
+     }
+    },
+    "leftOut": {
+     "water": {
+      "solids": 1,
+      "m2": 72.676
+     },
+     "void": {
+      "solids": 1,
+      "m2": 5.279999999999999
+     },
+     "moving": {
+      "solids": 6,
+      "m2": 15.21398223686155
+     }
+    },
+    "planM2": 57.76999999999999
+   },
+   "8": {
+    "name": "The heart",
+    "unit": "heart",
+    "solids": 35,
+    "allM2": 774.9373874401219,
+    "seenM2": 529.1733874401217,
+    "byKind": {
+     "step": {
+      "solids": 6,
+      "allM2": 25.439999999999998,
+      "seenM2": 25.439999999999998
+     },
+     "wall": {
+      "solids": 17,
+      "allM2": 350.1120000000002,
+      "seenM2": 119.964
+     },
+     "ceiling": {
+      "solids": 1,
+      "allM2": 12.880000000000003,
+      "seenM2": 4.680000000000001
+     },
+     "floor": {
+      "solids": 3,
+      "allM2": 220.23244254921352,
+      "seenM2": 212.81644254921352
+     },
+     "pillar": {
+      "solids": 2,
+      "allM2": 23.220000000000002,
+      "seenM2": 23.220000000000002
+     },
+     "tree": {
+      "solids": 2,
+      "allM2": 127.90994489090843,
+      "seenM2": 127.90994489090843
+     },
+     "plinth": {
+      "solids": 1,
+      "allM2": 4.943,
+      "seenM2": 4.943
+     },
+     "root": {
+      "solids": 1,
+      "allM2": 2.72,
+      "seenM2": 2.72
+     },
+     "rock": {
+      "solids": 2,
+      "allM2": 7.48,
+      "seenM2": 7.48
+     }
+    },
+    "leftOut": {
+     "water": {
+      "solids": 2,
+      "m2": 7.191999999999998
+     },
+     "void": {
+      "solids": 0,
+      "m2": 0
+     },
+     "moving": {
+      "solids": 2,
+      "m2": 1.92
+     }
+    },
+    "planM2": 142.24
+   },
+   "9": {
+    "name": "The escape",
+    "unit": "escape",
+    "solids": 0,
+    "allM2": 0,
+    "seenM2": 0,
+    "byKind": {},
+    "leftOut": {
+     "water": {
+      "solids": 1,
+      "m2": 113.75
+     },
+     "void": {
+      "solids": 0,
+      "m2": 0
+     },
+     "moving": {
+      "solids": 3,
+      "m2": 28.23
+     }
+    },
+    "planM2": 5216.400000000001
+   },
+   "2a": {
+    "name": "The crossing",
+    "unit": "crossing",
+    "solids": 15,
+    "allM2": 1772.261231876717,
+    "seenM2": 1356.261231876717,
+    "byKind": {
+     "floor": {
+      "solids": 1,
+      "allM2": 816,
+      "seenM2": 400
+     },
+     "pillar": {
+      "solids": 5,
+      "allM2": 9.680000000000001,
+      "seenM2": 9.680000000000001
+     },
+     "statue": {
+      "solids": 1,
+      "allM2": 15.120000000000001,
+      "seenM2": 15.120000000000001
+     },
+     "root": {
+      "solids": 1,
+      "allM2": 12.719999999999999,
+      "seenM2": 12.719999999999999
+     },
+     "prop": {
+      "solids": 1,
+      "allM2": 1.8359999999999999,
+      "seenM2": 1.8359999999999999
+     },
+     "tree": {
+      "solids": 6,
+      "allM2": 916.9052318767169,
+      "seenM2": 916.9052318767169
+     }
+    },
+    "leftOut": {
+     "water": {
+      "solids": 1,
+      "m2": 731.53
+     },
+     "void": {
+      "solids": 0,
+      "m2": 0
+     },
+     "moving": {
+      "solids": 1,
+      "m2": 1.4553427967754717
+     }
+    },
+    "planM2": 365
+   },
+   "7a": {
+    "name": "Side room (optional)",
+    "unit": "sideroom",
+    "solids": 24,
+    "allM2": 190.994,
+    "seenM2": 87.41399999999999,
+    "byKind": {
+     "step": {
+      "solids": 6,
+      "allM2": 19.200000000000003,
+      "seenM2": 19.200000000000003
+     },
+     "floor": {
+      "solids": 3,
+      "allM2": 25.95,
+      "seenM2": 9.52
+     },
+     "wall": {
+      "solids": 7,
+      "allM2": 101.78,
+      "seenM2": 35.33
+     },
+     "ceiling": {
+      "solids": 3,
+      "allM2": 32.16,
+      "seenM2": 11.459999999999999
+     },
+     "prop": {
+      "solids": 4,
+      "allM2": 8.274,
+      "seenM2": 8.274
+     },
+     "platform": {
+      "solids": 1,
+      "allM2": 3.6300000000000003,
+      "seenM2": 3.6300000000000003
+     }
+    },
+    "leftOut": {
+     "water": {
+      "solids": 1,
+      "m2": 4.2219999999999995
+     },
+     "void": {
+      "solids": 1,
+      "m2": 2.5600000000000005
+     },
+     "moving": {
+      "solids": 1,
+      "m2": 0.395
+     }
+    },
+    "planM2": 22.6
+   }
+  }
+ }
+}
