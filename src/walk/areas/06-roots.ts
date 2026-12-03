@@ -49,15 +49,20 @@ export function roots(b: AreaBuilder): void {
     reading: 'ruled, on the line named here: the burst comes at the first cut into the hanging roots at the near end or as the walker passes them, whichever comes first, and after it one bat now and then crosses high up, in the hall of roots or the log run. Open is only how many, their paths and the timing, which stay the builder\'s',
     where: ['- The bats live in the vault of the hall of roots'],
   };
-  b.small('bats', cutRoots, bats, 'They burst out once');
-  b.small('bats', pass, bats, 'They burst out once');
+  b.sound([b.small('bats', cutRoots, bats, 'They burst out once'), b.small('bats', pass, bats, 'They burst out once')], 'Bats burst out');
   // From the burst on, whenever the walker is there: the states of the hall after it, and the walk back into the log run.
-  for (const state of [murals, thin, webs, cutWebs, fallen, far, backInLogRun]) b.small('bats', state, bats, 'one bat now and then crosses high up');
+  for (const state of [murals, thin, webs, cutWebs, fallen, far, backInLogRun]) b.sound(b.small('bats', state, bats, 'one bat now and then crosses high up'), 'One bat passes');
   b.small('insects', light);
-  b.beat(spider, 'drops out of the webs', cutWebs);
-  b.beat(spider, 'comes up the hall after the walker', back);
-  b.beat(spider, 'rears before each strike', rears);
-  b.beat(spider, 'strikes', stepBack);
-  b.beat(spider, 'flinches from lantern light', flinch);
-  b.beat(spider, 'falls after the last hit', fallen);
+  b.sound(b.beat(spider, 'drops out of the webs', cutWebs), 'Webs strain overhead', 'Spider lands');
+  b.sound(b.beat(spider, 'comes up the hall after the walker', back), 'Spider footfalls', 'Spider hiss');
+  b.sound(b.beat(spider, 'rears before each strike', rears), 'Spider rears');
+  b.sound(b.beat(spider, 'strikes', stepBack), 'Spider strikes');
+  b.sound(b.beat(spider, 'flinches from lantern light', flinch), 'Spider flinches from the lantern');
+  b.sound(b.beat(spider, 'falls after the last hit', fallen), 'Spider falls', 'Last twitches');
+
+  b.sound([cutRoots, cutThin], 'Machete through air', 'Cuts a hanging root');
+  b.sound(pass, 'Pushing through hanging roots and moss');
+  b.sound(cutInto, 'Machete through air', 'Cuts web');
+  // Each hit that lands: the blade goes in, and the spider answers it.
+  b.sound(hit, 'Machete through air', 'Blade into the spider', 'Spider hurt');
 }

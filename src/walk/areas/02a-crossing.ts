@@ -27,10 +27,18 @@ export function crossing(b: AreaBuilder): void {
 
   b.message(disc, 'dropped', 'set down and down for messages.dropSeconds, above the thing; the count waits while the walker cuts within reach; once more, at reading distance, beyond messages.dropFarM', 'picked up; at once where it cannot be reached');
 
-  b.small('things under the water', wade, {
+  const brush = b.small('things under the water', wade, {
     point: '24', ruled: false,
     reading: 'ruled, on the line named here: two or three times as the walker wades; the table sets it off by the first wade. Open is only where and when, which stay the builder\'s',
     where: ['| Things that brush past under the water'],
   });
-  b.beat('alligator', 'its eyes shine once more in the crossing', across);
+  const eyes = b.beat('alligator', 'its eyes shine once more in the crossing', across);
+
+  b.sound(down, 'Climbing down into the water');
+  b.sound([wade, across], 'Wading, waist-deep');
+  // The first lifting of the disc, and only that: a disc picked up again sets this cue off nowhere.
+  b.sound(takeDisc, 'Stone disc lifted out of the shallows');
+  b.sound(brush, 'Something brushes past your legs');
+  b.sound(eyes, 'Alligator breathes out', 'Alligator bellow');
+  b.wet(water, shallows);
 }

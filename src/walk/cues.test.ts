@@ -1,0 +1,241 @@
+// The sound list read against the walk's table (the manager's call of Dec 2, 2026, 10:03 PM MT, and the lead's note of 10:20 PM MT):
+// every cue of the list is named by a row that sets it off or stands on the list of cues with no event, never both,
+// and every cue the table names is in the list. The ids are read here from the list's own file, never from a copy.
+// Each proof is shown failing on a copy of the table broken in the way it guards against.
+import { beforeAll, describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { readWalkSources } from './sources-node.ts';
+import { allActs, allBeats, allMechanisms, buildWalkTable, outlineOf } from './table.ts';
+import { cuesNamed, proveCuesHaveRows, proveFreeActsStay } from './proofs.ts';
+import { HAND_VERBS, play, startWalk, step } from './step.ts';
+import type { WalkSources } from './sources.ts';
+import type { ActRow, WalkTable } from './types.ts';
+
+const ROOT = resolve(__dirname, '..', '..');
+let src: WalkSources;
+let table: WalkTable;
+let seed: number;
+/** The ids and the names of the sound list, from its file as the config names it. */
+let ids: string[];
+let nameOf: Map<string, string>;
+
+beforeAll(() => {
+  src = readWalkSources(ROOT);
+  table = buildWalkTable(src);
+  seed = src.config.seed;
+  const file = JSON.parse(readFileSync(resolve(ROOT, src.config.elevenlabs.list.file), 'utf8')) as { cues: { id: string; name: string }[] };
+  ids = file.cues.map((c) => c.id);
+  nameOf = new Map(file.cues.map((c) => [c.name, c.id]));
+});
+
+function broken(change: (t: WalkTable) => void): WalkTable {
+  const t = structuredClone(table);
+  change(t);
+  return t;
+}
+/** The id that the file gives the cue of a name. The names are the list's own; the test fails where one is gone. */
+const cue = (name: string): string => { const id = nameOf.get(name); if (id === undefined) throw new Error(`the sound list has no cue named "${name}".`); return id; };
+/** Takes a cue off every row of a table. */
+function takeOff(t: WalkTable, id: string): void {
+  const not = (c: string) => c !== id;
+  t.start.cues = t.start.cues.filter(not);
+  for (const a of t.areas) {
+    for (const r of [...a.acts, ...a.mechanisms, ...a.messages, ...a.beats]) if (r.cues) r.cues = r.cues.filter(not);
+    for (const s of a.setBacks) s.cues = s.cues.filter(not);
+  }
+  for (const r of [...t.free, ...t.handRows]) { r.cues = r.cues.filter(not); if (r.meets) r.meets = r.meets.filter((m) => m.cue !== id); }
+  t.beds = t.beds.filter((b) => b.cue !== id);
+}
+/** An id that is not in the file, made from the file's own ids. */
+const noSuchId = () => `${ids[0]}${ids[ids.length - 1]}`;
+const mechanismsNaming = (id: string) => allMechanisms(table).filter((m) => (m.cues ?? []).includes(id));
+const actsNaming = (id: string) => allActs(table).filter((r) => (r.cues ?? []).includes(id));
+
+describe('the sound list against the state table', () => {
+  it('each cue of the list is named by a row or stands on the list of cues with no event, never both, and every cue the table names is in the file', () => {
+    expect(ids.length).toBeGreaterThan(0);
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(ids).not.toContain(noSuchId());
+    expect(proveCuesHaveRows(table, ids)).toEqual([]);
+    const named = cuesNamed(table);
+    expect(named.size + table.noEvent.length).toBe(ids.length);
+    for (const n of table.noEvent) expect(n.why.trim(), n.cue).not.toBe('');
+
+    // Broken: a cue taken off its row. Every cue that a row names is tried, each in its turn.
+    for (const id of named.keys()) {
+      expect(proveCuesHaveRows(broken((t) => takeOff(t, id)), ids), id).toEqual([`the cue \`${id}\` is named by no row and is not on the list of cues with no event`]);
+    }
+    // Broken: a cue that is in both, the one way and the other.
+    const both = [...named.keys()][0];
+    expect(proveCuesHaveRows(broken((t) => { t.noEvent.push({ cue: both, why: 'a bed' }); }), ids).join('\n')).toContain(`the cue \`${both}\` is on the list of cues with no event and is named by`);
+    const silent = table.noEvent[0].cue;
+    expect(proveCuesHaveRows(broken((t) => { allActs(t)[0].cues = [silent]; }), ids).join('\n')).toContain(`the cue \`${silent}\` is on the list of cues with no event and is named by`);
+    // Broken: an id that is not in the file, on a row and on the list.
+    expect(proveCuesHaveRows(broken((t) => { allActs(t)[0].cues = [noSuchId()]; }), ids).join('\n')).toContain(`the cue \`${noSuchId()}\`, named by the act \`${allActs(table)[0].id}\`, is not in the sound list`);
+    expect(proveCuesHaveRows(broken((t) => { t.noEvent.push({ cue: noSuchId(), why: 'a bed' }); }), ids).join('\n')).toContain('on the list of cues with no event is not in the sound list');
+    // Broken the other way round: the file gains a cue that no row names.
+    expect(proveCuesHaveRows(table, [...ids, noSuchId()])).toEqual([`the cue \`${noSuchId()}\` is named by no row and is not on the list of cues with no event`]);
+    // Broken: a cue that stands twice on the list, and one with no reason.
+    expect(proveCuesHaveRows(broken((t) => { t.noEvent.push({ ...t.noEvent[0] }); }), ids).join('\n')).toContain('stands 2 times');
+    expect(proveCuesHaveRows(broken((t) => { t.noEvent[0].why = ' '; }), ids).join('\n')).toContain('has no reason');
+  });
+
+  it('a bed that an event starts and ends names the row that starts it and the row that ends it, and is not on the list of cues with no event', () => {
+    const acts = new Map(allActs(table).map((r) => [r.id, r]));
+    expect(table.beds.length).toBeGreaterThan(0);
+    for (const b of table.beds) {
+      expect(acts.has(b.starts), b.cue).toBe(true);
+      for (const e of b.ends) expect(acts.has(e), b.cue).toBe(true);
+      expect(table.noEvent.some((n) => n.cue === b.cue), b.cue).toBe(false);
+    }
+    // Broken: a bed that names a row the table does not have.
+    expect(proveCuesHaveRows(broken((t) => { t.beds[0].ends = [`${t.beds[0].starts}:${t.beds[0].starts}`]; }), ids).join('\n')).toContain('which is no act of the table');
+    // The bed under the water starts at the duck and ends at the rise, with no catch held or with one.
+    const under = table.beds.find((b) => b.cue === cue('Under the water'))!;
+    expect(acts.get(under.starts)!.verb).toBe('duck');
+    expect(under.ends.length).toBeGreaterThan(0);
+    for (const e of under.ends) expect(acts.get(e)!.cues).toContain(cue('Head comes up'));
+    // One bed runs to the end of the walk: it starts at the act that leads to the last state.
+    const last = table.beds.filter((b) => b.ends.length === 0);
+    expect(last.map((b) => acts.get(b.starts)!.to)).toEqual([table.last]);
+  });
+
+  it('the start of the walk, and no act, sets off the cue of the boat coming in', () => {
+    expect(table.start.cues.length).toBeGreaterThan(0);
+    expect(table.start.what).not.toBe('');
+    for (const c of table.start.cues) expect(actsNaming(c), c).toEqual([]);
+  });
+});
+
+describe('the acts that change no state', () => {
+  it('such an act leaves the state as it was', () => {
+    expect(table.free.length).toBeGreaterThan(0);
+    expect(proveFreeActsStay(table, seed)).toEqual([]);
+    // By the step itself, at the start of the walk and at its end: the walker is handed back as he was, with the cues.
+    const end = play(table, startWalk(table, seed).walker, outlineOf(table, true)).walker;
+    expect(end.at).toBe(table.last);
+    for (const walker of [startWalk(table, seed).walker, end]) {
+      for (const f of table.free.filter((x) => x.holds === 'every state' && !x.needs)) {
+        const out = step(table, walker, { verb: f.verb, ...(f.thing === undefined ? {} : { thing: f.thing }) });
+        expect(out.ok, f.id).toBe(true);
+        expect(out.walker, f.id).toEqual(walker);
+        expect(out.events, f.id).toEqual([{ kind: 'free', id: f.id, cues: [...f.cues, ...(f.meets ?? []).map((m) => m.cue)] }]);
+        for (const c of [...f.cues, ...(f.meets ?? []).map((m) => m.cue)]) expect(ids, f.id).toContain(c);
+      }
+    }
+    // An act that asks for a thing in a hand is refused without it, and the walker stays as he was.
+    const asks = table.free.find((f) => (f.needs?.inHand ?? []).length > 0)!;
+    const start = startWalk(table, seed).walker;
+    const refused = step(table, start, { verb: asks.verb, thing: asks.thing });
+    expect(refused.ok).toBe(false);
+    expect(refused.walker).toEqual(start);
+    // An act that holds in some states only is no act elsewhere.
+    const some = table.free.find((f) => f.holds !== 'every state' && !f.holds.includes(table.first))!;
+    expect(step(table, start, { verb: some.verb, thing: some.thing }).ok).toBe(false);
+
+    // Broken: a table where one of them moves the walker on. A row of the state with the same words leads to the next state.
+    const on = allActs(table).find((r) => r.from === table.first && r.by === 'walker')!;
+    const hands = HAND_VERBS as readonly string[];
+    for (const free of [table.free.find((f) => f.holds === 'every state' && !f.needs && !hands.includes(f.verb))!, table.free.find((f) => f.holds === 'every state' && hands.includes(f.verb))!]) {
+      const moved: ActRow = { ...on, id: `${table.first}:${free.verb}${free.thing === undefined ? '' : `:${free.thing}`}`, verb: free.verb };
+      if (free.thing === undefined) delete moved.thing; else moved.thing = free.thing;
+      const faults = proveFreeActsStay(broken((t) => { t.areas[0].acts.push(moved); }), seed).join('\n');
+      expect(faults, free.id).toContain(`\`${free.id}\` changes no state, and \`${moved.id}\` has the same words in \`${table.first}\` and leads to \`${on.to}\``);
+      // Where the step comes to the row of the state first, the walker is moved on by it.
+      if (!hands.includes(free.verb)) expect(faults, free.id).toContain(`\`${free.id}\` done in \`${table.first}\` moves the walker on: it is the row \`${moved.id}\` there, and leads to \`${on.to}\``);
+    }
+    // Broken: an act of the kind that holds in a state the table does not have.
+    expect(proveFreeActsStay(broken((t) => { t.free[0].holds = [`${table.first}.${table.first}`]; }), seed).join('\n')).toContain('which is no state');
+  });
+
+  it('the hand inputs name their cues, a thing each, and every state that stands in water has the hand through water', () => {
+    const tools = new Set(table.tools.map((t) => t.id));
+    for (const h of table.handRows) {
+      expect(HAND_VERBS as readonly string[], `${h.verb} ${h.thing}`).toContain(h.verb);
+      expect(tools.has(h.thing), `${h.verb} ${h.thing}`).toBe(true);
+      expect(h.cues.length + (h.meets ?? []).length, `${h.verb} ${h.thing}`).toBeGreaterThan(0);
+    }
+    // Set down and let go: every thing the walker carries names what it sounds like.
+    for (const verb of ['set down', 'lose']) for (const t of tools) expect(table.handRows.some((h) => h.verb === verb && h.thing === t), `${verb} ${t}`).toBe(true);
+    const water = table.free.find((f) => f.cues.includes(cue('Hand through water')))!;
+    expect(water.holds).not.toBe('every state');
+    expect(water.holds.length).toBeGreaterThan(0);
+  });
+});
+
+describe('the rows the cue check asked for', () => {
+  it('the pull of the ring under the surface leaves the walker under the water, and the rise stands on the outline before the first ring of the wall', () => {
+    const right = allActs(table).filter((r) => r.turn === 'right');
+    const first = right.find((r) => !right.some((x) => x.to === r.from) && (r.cues ?? []).includes(cue('Ring pulled under water')))!;
+    expect(first).toBeDefined();
+    const rise = allActs(table).find((r) => r.from === first.to && (r.cues ?? []).includes(cue('Head comes up')))!;
+    expect(rise).toBeDefined();
+    const second = right.find((r) => r.from === rise.to)!;
+    expect(second).toBeDefined();
+    expect(second.cues).toContain(cue('Ring pulled'));
+    // On the outline: the pull, then the rise, then the first ring of the wall.
+    const outline = outlineOf(table, true);
+    const start = startWalk(table, seed).walker;
+    const rows: string[] = [];
+    let w = start;
+    for (const input of outline) { const out = step(table, w, input); expect(out.ok, JSON.stringify(input)).toBe(true); rows.push(out.act ?? ''); w = out.walker; }
+    const at = rows.indexOf(first.id);
+    expect(at).toBeGreaterThan(-1);
+    expect(rows.slice(at, at + 3)).toEqual([first.id, rise.id, second.id]);
+  });
+
+  it('each part of the collapse has a row where it happens, in the order of the kit, set off by the act that brings the walker there', () => {
+    const outline = outlineOf(table, true);
+    const rows: string[] = [];
+    let w = startWalk(table, seed).walker;
+    for (const input of outline) { const out = step(table, w, input); rows.push(out.act ?? ''); w = out.walker; }
+    const at = (name: string) => {
+      const ms = mechanismsNaming(cue(name));
+      expect(ms.length, name).toBe(1);
+      expect(ms[0].setOffBy.length, name).toBe(1);
+      return rows.indexOf(ms[0].setOffBy[0]);
+    };
+    const flood = rows.indexOf(actsNaming(cue('Idol lifted free'))[0].id);
+    expect(flood).toBeGreaterThan(-1);
+    const order = ['Roof breaks open', 'The temple sinks', 'Giant air bubbles break the surface', 'Wave reaches the boat', 'Last bubbles'].map(at);
+    expect(order[0]).toBeGreaterThan(flood);
+    for (let i = 1; i < order.length; i += 1) expect(order[i], String(i)).toBeGreaterThan(order[i - 1]);
+    expect(at('The wave')).toBe(order[2]);
+    // The wave reaches the boat beside the alligators that scatter from it, and the last bubbles rise at the act that ends the walk.
+    const scatter = allBeats(table).find((b) => (b.cues ?? []).includes(cue('Alligators thrash away')))!;
+    const boat = allActs(table).find((r) => r.id === rows[order[3]])!;
+    expect('state' in scatter.on ? scatter.on.state : '').toBe(boat.to);
+    expect(allActs(table).find((r) => r.id === rows[order[4]])!.to).toBe(table.last);
+  });
+
+  it('the far door sinks when the last catch holds, the disc is lifted out of the shallows only, and one bat has its beat', () => {
+    const right = allActs(table).filter((r) => r.turn === 'right');
+    // The last pull in its turn: no pull, right or wrong, starts where it leads.
+    const lastPull = right.find((r) => !allActs(table).some((x) => x.turn !== undefined && x.from === r.to))!;
+    const door = mechanismsNaming(cue('Far door opens'));
+    expect(door.map((m) => m.setOffBy)).toEqual([[lastPull.id]]);
+    expect(door[0].changes).toContain('sinks');
+    // The cue of the disc leaving the mud: only on an act that takes the disc, in a state that stands in water.
+    const disc = table.tools.find((t) => t.hands === table.numbers.hands)!;
+    const lifted = actsNaming(cue('Stone disc lifted out of the shallows'));
+    const wet = table.free.find((f) => f.cues.includes(cue('Hand through water')))!.holds;
+    expect(lifted.length).toBeGreaterThan(0);
+    for (const r of lifted) { expect(r.gives, r.id).toBe(disc.id); expect(wet, r.id).toContain(r.from); }
+    expect(lifted.some((r) => r.from === disc.foundIn)).toBe(true);
+    // One bat now and then: a beat names its cue, and the cue is not on the list of cues with no event.
+    expect(allBeats(table).some((b) => (b.cues ?? []).includes(cue('One bat passes')))).toBe(true);
+    // One cut, one log: the rope, the log and its spikes go with the same rows.
+    const drop = mechanismsNaming(cue('Rope snaps'));
+    expect(drop.length).toBe(1);
+    expect(drop[0].cues).toEqual(expect.arrayContaining([cue('Log crashes down'), cue('Spikes scrape stone')]));
+    // The fit is one row, and the turn names the grinding, the lock and the door, in the order of the list.
+    const fit = mechanismsNaming(cue('Disc set into the socket'));
+    const turn = mechanismsNaming(cue('Disc turning'));
+    expect(fit.length).toBe(1);
+    expect(turn.length).toBe(1);
+    expect(fit[0].setOffBy).not.toEqual(turn[0].setOffBy);
+    expect(turn[0].cues).toEqual([...turn[0].cues!].sort());
+    expect(turn[0].cues).toContain(cue('Disc locks'));
+  });
+});

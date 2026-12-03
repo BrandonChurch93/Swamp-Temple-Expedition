@@ -22,21 +22,31 @@ export function gate(b: AreaBuilder): void {
   b.act(socket, 'walk back', backCauseway);
   b.act(backCauseway, 'walk back', backFlight);
   b.act(backFlight, 'walk back', backShallows);
-  b.act(backShallows, 'take', backShallows, { thing: disc, gives: disc });
-  b.act(backShallows, 'climb', backFlight);
+  const lift = b.act(backShallows, 'take', backShallows, { thing: disc, gives: disc });
+  const outAgain = b.act(backShallows, 'climb', backFlight);
   b.act(backFlight, 'walk', backCauseway);
   b.act(backCauseway, 'walk', socket);
   const fit = b.act(socket, 'fit', fitted, { thing: disc, needs: { inHand: [disc] }, uses: disc });
-  const turn = b.act(fitted, 'turn', open, { thing: disc, needs: { riding: [machete, lantern] } });
+  const turn = b.act(fitted, 'turn', open, { thing: disc, needs: { riding: [machete, lantern] }, open: { point: '4', reading: 'the door rolls to the walker\'s right going in', ruled: true } });
   b.outline(
     on,
     { verb: 'set down', thing: disc }, { verb: 'hold', thing: machete }, cut, { verb: 'stow', thing: machete }, { verb: 'pick up', thing: disc },
     fit, turn,
   );
 
-  b.mechanism('Vines that are cut', [cut], 'the vines are hacked off the door; the socket is bare');
-  b.mechanism(
-    'Stone disc, socket and round door', [fit, turn], 'fit: the disc sits in the socket. turn, with both hands: the door rolls aside and stays open until the idol is taken',
-    { point: '4', reading: 'the door rolls to the walker\'s right going in', ruled: true },
+  const fall = b.mechanism('Vines that are cut', [cut], 'the vines are hacked off the door; the socket is bare');
+  const seats = b.mechanism('Stone disc, socket and round door', [fit], 'the disc is set into the socket and seats there');
+  const opens = b.mechanism(
+    'Stone disc, socket and round door', [turn],
+    'turn, with both hands: the door rolls aside and stays open until the idol is taken',
   );
+
+  b.sound(cut, 'Machete through air', 'Chops thick vine');
+  b.sound(fall, 'Cut vines drop');
+  // A walker who never lifted the disc lifts it here for the first time, out of the same shallows.
+  b.sound(lift, 'Stone disc lifted out of the shallows');
+  b.sound(outAgain, 'Climbing out');
+  b.sound(seats, 'Disc set into the socket');
+  b.sound(opens, 'Disc turning', 'Disc locks', 'Counterweights shift', 'Round door breaks its seal', 'Round door rolling', 'Round door stops');
+  b.wet(backShallows);
 }

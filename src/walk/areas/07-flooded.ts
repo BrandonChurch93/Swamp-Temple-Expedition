@@ -10,16 +10,20 @@ export function flooded(b: AreaBuilder): void {
 
   // The state of the room is the count of catches that hold, none to all. No ring has a state of its own:
   // it runs back into its head when the hand lets go, right or wrong.
+  // The first ring is under the surface: its pull leaves the walker under the water, and he rises with one catch held.
   const foot = b.state('foot', 'at the foot of the stair, waist-deep, at the kerb of the pool; no catch holds');
   const under = b.state('under', 'at the kerb, the head under the water; no catch holds', { at: foot });
+  const under1 = b.state('under1', `the head still under the water; 1 of the ${n} catches holds`, { at: foot });
   const holds = [under];
-  for (let k = 1; k < n; k += 1) holds.push(b.state(`catch${k}`, `${k} of the ${n} catches ${k === 1 ? 'holds' : 'hold'}`));
+  for (let k = 1; k < n; k += 1) holds.push(b.state(`catch${k}`, `the head up; ${k} of the ${n} catches ${k === 1 ? 'holds' : 'hold'}`));
+  const door = b.moving('Far door')[0];
   const open = b.state('open', `all ${n} catches hold, the far door sunk`);
   holds.push(open);
 
   const down = b.act(b.earlier('roots', 'far'), 'walk', foot);
   const duck = b.act(foot, 'duck', under);
-  b.act(under, 'rise', foot);
+  const up = b.act(under, 'rise', foot);
+  const rise = b.act(under1, 'rise', holds[1]);
   const order = { point: '3', reading: `${n} rings; the table takes their turn from the order of the stops of the path in world/layout.json, which stands for the order the murals show. Nothing in the table asks that the murals were uncovered first`, ruled: false };
   const outOfTurn = {
     point: 'the manager\'s call on a ring pulled out of its turn, Dec 2, 2026, 10:03 PM MT, as the lead passed it on, and inside it the lead\'s ruling of 10:05 PM MT on the ring let go', ruled: true,
@@ -29,21 +33,43 @@ export function flooded(b: AreaBuilder): void {
   const pulls = [];
   const wrong = [];
   for (let k = 0; k < n; k += 1) {
-    pulls.push(b.act(holds[k], 'pull', holds[k + 1], { thing: ring(k), turn: 'right', ...(k === 0 ? { open: order } : {}) }));
+    pulls.push(b.act(holds[k], 'pull', k === 0 ? under1 : holds[k + 1], { thing: ring(k), turn: 'right', ...(k === 0 ? { open: order } : {}) }));
     // Any other ring is out of its turn: every catch lets go, and the count is none again.
     // With no catch holding, the rings above the surface are pulled from the foot of the stair, to no end.
+    // With one catch holding, the ring under the surface is pulled again before the head comes up, and the rings of the wall after it.
     for (let j = 0; j < n; j += 1) {
-      if (j !== k) wrong.push(b.act(k === 0 ? foot : holds[k], 'pull', foot, { thing: ring(j), turn: 'wrong', open: outOfTurn }));
+      if (j === k) continue;
+      if (k === 1 && j === 0) wrong.push(b.act(under1, 'pull', under, { thing: ring(j), turn: 'wrong', open: outOfTurn }));
+      else wrong.push(b.act(k === 0 ? foot : holds[k], 'pull', foot, { thing: ring(j), turn: 'wrong', open: outOfTurn }));
     }
   }
-  b.outline(down, duck, ...pulls);
+  b.outline(down, duck, pulls[0], rise, ...pulls.slice(1));
 
   b.mechanism('Head under the water', [duck], 'the view goes to the world under the surface; the ring on the sunken head is found');
-  b.mechanism(
+  b.mechanism('Head under the water', [up, rise], 'the head comes up: water streams off, and the view and the air of the room come back');
+  const catches = b.mechanism(
     'Ring heads and the far door', pulls,
-    `a ring pulled in its turn drops its catch, and the catch holds: the count of catches that hold goes up by one; when the last holds, the far door sinks and stays down. The ring runs back into its head when the hand lets go. ${rings.map((r, i) => `${ring(i)}: "${r.name}"`).join('; ')}`, order,
+    `a ring pulled in its turn drops its catch, and the catch holds: the count of catches that hold goes up by one. The ring runs back into its head when the hand lets go. ${rings.map((r, i) => `${ring(i)}: "${r.name}"`).join('; ')}`, order,
   );
-  b.mechanism('Ring heads and the far door', wrong, 'a ring pulled out of its turn lets every catch go at once: the count is none again, and the next right ring is the first. The ring runs back into its head when the hand lets go. No flash, no set-back, no message', outOfTurn);
-  b.small('small fish', duck);
+  const letGo = b.mechanism('Ring heads and the far door', wrong, 'a ring pulled out of its turn lets every catch go at once: the count is none again, and the next right ring is the first. The ring runs back into its head when the hand lets go. No flash, no set-back, no message', outOfTurn);
+  const sinks = b.mechanism('Ring heads and the far door', [pulls[n - 1]], 'when the last catch holds, the far door sinks and stays down');
+
+  // The cues. A pull is the hand's: the ring is grabbed, pulled and let go; the wall answers with a catch or with all of them.
+  b.sound(down, 'Wading, waist-deep');
+  b.sound(duck, 'Head goes under', 'Bubbles');
+  b.sound([up, rise], 'Head comes up');
+  for (const r of [...pulls, ...wrong]) {
+    // The ring under the surface is pulled under the water. Pulled out of its turn with the head up, the pull stands for the duck and the rise as well.
+    if (r.thing === ring(0)) b.sound(r, ...(r.from === under || r.from === under1 ? [] : ['Head goes under']), 'Ring grabbed', 'Ring pulled under water', 'Ring let go', ...(r.from === under || r.from === under1 ? [] : ['Head comes up']));
+    else b.sound(r, 'Ring grabbed', 'Ring pulled', 'Ring let go');
+  }
+  b.sound(catches, 'Right ring');
+  b.sound(letGo, 'Wrong order');
+  b.sound(sinks, 'Far door opens');
+  // The bed under the water: from the duck to the rise that ends it, with no catch held or with one.
+  b.bed('Under the water', duck, [up, rise]);
+  b.wet(foot, under, under1, ...holds.slice(1));
+
+  b.sound(b.small('small fish', duck), 'Small fish scatter');
   b.mechanism('Small reactions', [duck], 'the school of fish turns and scatters from the hand');
 }
