@@ -3,16 +3,19 @@
 # the rig reads of each hand: the turns of its bones open and shut, the grip) and src/hands/model.json (the
 # record: the branch and the commit of the scripts, the commands, the bytes and the sha256 of each file).
 # Plain Python: it reads and writes files and never opens Blender.
-#   python3 pipeline/blender/hands/handin.py <folder of the hand's take> <folder of the tools' take> <root of the tree that takes them> <branch> <commit>
+#   python3 pipeline/blender/hands/handin.py <folder of the hand's take> <folder of the tools' take, or -> <root of the tree that takes them> <the folder of that tree the site is served from> <branch> <commit>
+# Only the files hands.build.models names are copied: a thing the config does not name yet stays on its bake branch.
 import hashlib, json, os, shutil, sys
 
-def main(hand, tools, root, branch, commit):
+def main(hand, tools, root, served, branch, commit):
+    tools = None if tools == '-' else tools
     config = json.load(open(os.path.join(root, 'config', 'showcase.json')))
-    models = config['hands']['build']['models']; under = os.path.join(root, models['under'])
+    models = config['hands']['build']['models']; under = os.path.join(root, served)
     made = {'handRight': os.path.join(hand, 'hand-right.glb'), 'handLeft': os.path.join(hand, 'hand-left.glb')}
     if tools: made.update({k: os.path.join(tools, k + '.glb') for k in ('machete', 'sheath', 'lantern')})
     files = {}
     for key, src in made.items():
+        if key not in models: continue
         dst = os.path.join(under, models[key]); os.makedirs(os.path.dirname(dst), exist_ok=True); shutil.copyfile(src, dst)
         files[key] = {'bytes': os.path.getsize(dst), 'sha256': hashlib.sha256(open(dst, 'rb').read()).hexdigest()}
     r6 = lambda v: [round(float(x), 6) for x in v]
@@ -32,11 +35,11 @@ def main(hand, tools, root, branch, commit):
               'branch': branch, 'commit': commit,
               'scripts': ['pipeline/blender/hands/build.py', 'pipeline/blender/hands/proportions.json', 'pipeline/blender/hands/mirror.py', 'pipeline/blender/hands/tools.py', 'pipeline/blender/hands/tools.json', 'pipeline/blender/hands/handin.py'],
               'commands': ['<blender 4.5.17> -b --python pipeline/blender/hands/build.py -- --out <take>/model', 'python3 pipeline/blender/hands/mirror.py <take>/model',
-                           'sh pipeline/blender/hands/render-tools.sh <blender 4.5.17> <tools take>', 'python3 pipeline/blender/hands/handin.py <take>/model <tools take> <root> <branch> <commit>'],
+                           'sh pipeline/blender/hands/render-tools.sh <blender 4.5.17> <tools take>', 'python3 pipeline/blender/hands/handin.py <take>/model <tools take, or -> <root> <served folder> <branch> <commit>'],
               'files': files,
               'hand': {k: right[k] for k in ('vertices', 'triangles', 'boxM', 'handBoxM', 'masks')}, 'bones': [b['name'] for b in right['bones']],
               'tools': {k: v for k, v in tool_rec.items() if k != 'unit'}}
     json.dump(record, open(os.path.join(root, 'src', 'hands', 'model.json'), 'w'), indent=1); open(os.path.join(root, 'src', 'hands', 'model.json'), 'a').write('\n')
     print('HANDIN', json.dumps(files))
 
-main(*sys.argv[1:6])
+main(*sys.argv[1:7])
