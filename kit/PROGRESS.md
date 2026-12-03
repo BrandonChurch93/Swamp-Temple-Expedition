@@ -72,11 +72,11 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 
 Last tick of `npm run clock`.
 
-- Clock tick, Dec 2, 2026, 9:08 PM MT. 1 minutes added to the build time of Phase 1.
+- Clock tick, Dec 2, 2026, 9:11 PM MT. 3 minutes added to the build time of Phase 1.
 - Quality clock: 0.0 of 36.0 hours used, 36.0 left (not started: it starts when the first scene has no stand-in left in it).
 - Kept for the finished film: 18.0 hours. Free before the build team has finished: 18.0 hours.
 - Project score: none yet. Lowest scene: none yet (0 of 14 units judged).
-- Build time so far, measured only (build work has no hour cap): 3.3 hours (Phase 0: 3.0; Phase 1: 0.4).
+- Build time so far, measured only (build work has no hour cap): 3.4 hours (Phase 0: 3.0; Phase 1: 0.4).
 
 The file is `kit/CLOCK.json`. The kit shipped it with the quality hours and Brandon's words for them; `npm run clock` keeps those keys as they are and adds two of its own, `build` (the phase in hand and the build hours measured for each phase) and `task` (the number of the task and the machine's start mark). A tick adds the time since the tick before; it adds none at the start of a task, after a restart of the machine, or after a gap of more than 60 minutes (twice `work.statusMaxGapMinutes`), and writes down each time it added none. The script decides nothing.
 
@@ -403,6 +403,7 @@ Every agent goes here when it starts (AGENTS.md, Working rules). Each works on a
 | `terms_reader`, Phase 1 | Dec 2, 2026, 8:58 PM MT | 10:58 PM MT | `agent/index-a`, never merged | A reading: the 58 places where files of the kit read against each other, each read in its own files and sorted into settled (by Which file wins, an addendum or a call of the manager's), not a contradiction, or left; the places that touch Phases 1 and 2 first. One file, `index/places.md` | working |
 | `sandbox_tester`, Phase 1 | Dec 2, 2026, 8:58 PM MT | 10:58 PM MT | `agent/index-b`, never merged | A reading: the whole readings due at the start of Phase 1 (addendum 003, rule 4; addendum 004, rule 5): indexes of `kit/PROGRESS.md`, of the addenda and of the six shared files, each under 9,000 bytes, with what bears on Phases 1 and 2 first | working |
 | `walk_builder` | Dec 2, 2026, 9:07 PM MT | 11:07 PM MT | `agent/walk` | Phase 1, steps 1 and 2, the one second way after the stop of 9:03 PM MT (Blocked turns): the same table, function, readable copy and tests as the row of `engine_builder`, Phase 1, has them, made by a fresh helper on a machine of its own that opens no picture, reads the kit a section at a time and never whole, works one area at a time in route order and pushes after each. It sends one message when the first area is pushed | working |
+| `engine_builder`, three mends | Dec 2, 2026, 9:10 PM MT | 10:10 PM MT | `agent/core`, taken up again from `origin/main` | Three mends to the engine of Phase 0, apart from the walk table, which stays stopped for it. One: the caps of the page in a window become keys of the config, `formats.window` (`maxPixelRatio` 2, `maxPixels` 3686400, a note), the one object the lead allows it to add to `config/showcase.json`; `src/capture/window.ts` reads them through the loader, and a capture stays the same bytes. Two: `info()` and the text of `probe` say whether the page is the top page and whether `xr-spatial-tracking` is allowed to it. Three: the line of `?stats=1` gives the time from one shown frame to the next and says so | working |
 
 The helpers of the picture rounds of planning are left idle and are not used by the build (Calls by the manager, Dec 2, 2026, 5:34 PM MT).
 
@@ -455,6 +456,7 @@ none
 - Dec 2, 2026, 8:46 PM MT: `ec068bb` to `main`, taken at the first try. Phase 0, step 10: the two publishes, `README.md` anew, the gate of Phase 0 met, Phase 1 begun.
 - Dec 2, 2026, 8:52 PM MT: `014a0f7` to `main`, taken at the first try. The Phase 0 status and its mail, the thirteenth compaction.
 - Dec 2, 2026, 9:05 PM MT: `beb1d37` to `main`, taken at the first try. Phase 1 begun, the four briefs, the fourteenth compaction, the manager's mail of 9:00 PM MT.
+- Dec 2, 2026, 9:08 PM MT: `4b73aad` to `main`, taken at the first try. The helper's stopped turn, the second way for the walk table, the status of 9:07 PM MT.
 
 ## Session log
 
@@ -578,6 +580,8 @@ none
 - Dec 2, 2026, 9:03 PM MT: a helper's turn was ended by the provider's filter: `engine_builder`, in the readings for the walk table (Blocked turns has the whole of it). This chat got no notice, so nothing here is paused. Read first: `AGENTS.md`, Blocked turns. The lead asked the helper what its disk and git show and told it to write no more of the table; it answered at 9:05 PM MT and waits.
 - Dec 2, 2026, 9:07 PM MT: `walk_builder` started, a fresh helper on a machine of its own, with the one second way for the walk table (Running agents). Its brief is kept as `out/work/briefs/phase1-walk-2.md` with the common block; it carries the rule on marked pictures word for word, the rule that a file is attached as a copy, and the line on saving the brief. The lead does not write the table itself: a notice in this chat would hold the whole build until Brandon's next message.
 - Dec 2, 2026, 9:07 PM MT: a status was delivered with the clock tick of that minute: `Decision needed: None`; Phase 1 in progress and shared out; the helper's stopped turn and the second way; nothing attached, no new picture since 8:47 PM MT; no score yet, 0 of 14 units judged, 0.0 of 36 quality hours used; 0 renders of the world and 0 of 3,000 credits spent; the commit `beb1d37`. Its two `FOR THE MANAGER:` lines were mailed as it was delivered (mail `b9eb2dd1`): the helper's stopped turn with what is MEASURED and UNKNOWN of it, and that the mail of 9:00 PM MT is logged. Neither is waited on. Read first (rule 4): `AGENTS.md`, Showing the work; `kit/shared/status.md`; addendum 004, rules 12 and 15.
+- Dec 2, 2026, 9:10 PM MT: `engine_builder`, idle since its stopped turn, was given three mends to the engine that three open items name (Running agents): the caps of the page in a window as keys of the config, which was owed before Phase 2; the two readings for the headset permission in `info()` and `probe`; the line of `?stats=1`. It is not given the walk table again. Its brief is kept as `out/work/briefs/phase1-mends.md` with the common block. The lead's call: the three are mends to what Phase 0 built and wait on nothing of Phase 1, so an idle helper takes them now.
+- Dec 2, 2026, 9:11 PM MT: for the rough cut, MEASURED on the lead's machine: `ffmpeg` 8.0.1 with `libx264` and the `drawtext` filter; serif fonts already installed are DejaVu Serif, FreeSerif, Liberation Serif and Linux Libertine O. None is downloaded. The first pick-up message is `messages.items[0].take`, beside its thing at the landing (`kit/02-SUBJECT.md`, The pick-up messages, read whole; the index of that file read again from `agent/index-b`).
 
 ## From planning (Dec 1, 2026)
 
