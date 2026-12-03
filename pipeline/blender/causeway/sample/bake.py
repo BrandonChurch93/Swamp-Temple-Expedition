@@ -1,0 +1,284 @@
+"""The kept model of the sample head: a lighter mesh with its UVs, the fine
+detail baked from the sculpt to a normal map and a height map, moss, wet and
+hollow as vertex colour, written as one .glb. Blender 4.5.17 LTS, headless."""
+import math
+import os
+import time
+
+import bmesh
+import bpy
+import numpy as np
+
+
+def lighter_copy(hi, target_tris, name):
+    tris = sum(len(p.vertices) - 2 for p in hi.data.polygons)
+    mod = hi.modifiers.new("lighter", "DECIMATE")
+    mod.ratio = min(1.0, target_tris / tris)
+    dg = bpy.context.evaluated_depsgraph_get()
+    me = bpy.data.meshes.new_from_object(hi.evaluated_get(dg))
+    hi.modifiers.remove(mod)
+    me.name = name
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    bmesh.ops.triangulate(bm, faces=bm.faces[:])
+    bm.to_mesh(me)
+    bm.free()
+    me.polygons.foreach_set("use_smooth", np.ones(len(me.polygons), bool))
+    lo = bpy.data.objects.new(name, me)
+    bpy.context.scene.collection.objects.link(lo)
+    return lo
+
+
+def only(ob, also=()):
+    bpy.ops.object.select_all(action="DESELECT")
+    for o in also:
+        o.select_set(True)
+    ob.select_set(True)
+    bpy.context.view_layer.objects.active = ob
+
+
+def unwrap(lo, N):
+    only(lo)
+    bpy.ops.object.mode_set(mode="EDIT")
+    bpy.ops.mesh.select_all(action="SELECT")
+    bpy.ops.uv.smart_project(angle_limit=math.radians(N("uvAngleDeg")), island_margin=N("uvMargin"))
+    bpy.ops.object.mode_set(mode="OBJECT")
+
+
+def detail_material(N, name="sculpt-detail"):
+    """The fine marks of the stone as a height in metres, by nodes: pits small and large, tool marks, a few cracks."""
+    mat = bpy.data.materials.new(name)
+    mat.use_nodes = True
+    nt = mat.node_tree
+    nodes, links = nt.nodes, nt.links
+    bsdf = nodes["Principled BSDF"]
+    tc = nodes.new("ShaderNodeTexCoord")
+
+    def math_(op, a, b=None, clamp=False):
+        n = nodes.new("ShaderNodeMath")
+        n.operation = op
+        n.use_clamp = clamp
+        for i, v in enumerate((a, b)):
+            if v is None:
+                continue
+            if isinstance(v, (int, float)):
+                n.inputs[i].default_value = v
+            else:
+                links.new(v, n.inputs[i])
+        return n.outputs[0]
+
+    def ramp(v, lo, hi):  # 1 at lo, 0 at hi, eased
+        n = nodes.new("ShaderNodeMapRange")
+        n.interpolation_type = "SMOOTHSTEP"
+        n.inputs["From Min"].default_value = lo
+        n.inputs["From Max"].default_value = hi
+        n.inputs["To Min"].default_value = 1.0
+        n.inputs["To Max"].default_value = 0.0
+        links.new(v, n.inputs["Value"])
+        return n.outputs["Result"]
+
+    def sep_r(col):
+        n = nodes.new("ShaderNodeSeparateColor")
+        links.new(col, n.inputs[0])
+        return n.outputs[0]
+
+    total = None
+    for scale, radius, keep, depth in N("pits"):
+        v = nodes.new("ShaderNodeTexVoronoi")
+        v.voronoi_dimensions = "3D"
+        v.feature = "F1"
+        v.inputs["Scale"].default_value = scale
+        links.new(tc.outputs["Object"], v.inputs["Vector"])
+        pit = math_("MULTIPLY", ramp(v.outputs["Distance"], 0.0, radius), math_("GREATER_THAN", sep_r(v.outputs["Color"]), 1.0 - keep))
+        h = math_("MULTIPLY", pit, -depth)
+        total = h if total is None else math_("ADD", total, h)
+    # tool marks: long shallow strokes, slanted
+    mp = nodes.new("ShaderNodeMapping")
+    mp.inputs["Rotation"].default_value = (0.0, math.radians(N("toolSlantDeg")), 0.0)
+    sx = N("toolStretch")
+    mp.inputs["Scale"].default_value = (1.0, 1.0, 1.0 / sx)
+    links.new(tc.outputs["Object"], mp.inputs["Vector"])
+    nz = nodes.new("ShaderNodeTexNoise")
+    nz.inputs["Scale"].default_value = N("toolScale")
+    nz.inputs["Detail"].default_value = 2.0
+    links.new(mp.outputs["Vector"], nz.inputs["Vector"])
+    total = math_("ADD", total, math_("MULTIPLY", math_("SUBTRACT", nz.outputs["Fac"], 0.5), N("toolDepthM")))
+    # cracks: the edges of large cells, kept only where a slow noise says so
+    cs, cw, ck, cd = N("cracks")
+    v = nodes.new("ShaderNodeTexVoronoi")
+    v.voronoi_dimensions = "3D"
+    v.feature = "DISTANCE_TO_EDGE"
+    v.inputs["Scale"].default_value = cs
+    wob = nodes.new("ShaderNodeTexNoise")
+    wob.inputs["Scale"].default_value = cs * 2.5
+    links.new(tc.outputs["Object"], wob.inputs["Vector"])
+    mix = nodes.new("ShaderNodeMixRGB")
+    mix.inputs[0].default_value = N("crackWobble")
+    links.new(tc.outputs["Object"], mix.inputs[1])
+    links.new(wob.outputs["Color"], mix.inputs[2])
+    links.new(mix.outputs[0], v.inputs["Vector"])
+    slow = nodes.new("ShaderNodeTexNoise")
+    slow.inputs["Scale"].default_value = cs * 0.6
+    links.new(tc.outputs["Object"], slow.inputs["Vector"])
+    crack = math_("MULTIPLY", ramp(v.outputs["Distance"], 0.0, cw), math_("GREATER_THAN", slow.outputs["Fac"], 1.0 - ck))
+    total = math_("ADD", total, math_("MULTIPLY", crack, -cd))
+    bump = nodes.new("ShaderNodeBump")
+    bump.inputs["Distance"].default_value = 1.0
+    bump.inputs["Strength"].default_value = 1.0
+    links.new(total, bump.inputs["Height"])
+    links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
+    # the same height as light, for the height map: 0.5 the mean, heightRangeM from black to white
+    em = math_("ADD", math_("DIVIDE", total, N("heightRangeM")), 0.5, clamp=True)
+    mat["height_socket"] = True
+    emn = nodes.new("ShaderNodeEmission")
+    links.new(em, emn.inputs["Color"])
+    return mat, emn
+
+
+def stone_material(N, name, normal_img):
+    mat = bpy.data.materials.new(name)
+    mat.use_nodes = True
+    nt = mat.node_tree
+    b = nt.nodes["Principled BSDF"]
+    c = N("fileStoneColour")
+    b.inputs["Base Color"].default_value = (c[0], c[1], c[2], 1)
+    b.inputs["Roughness"].default_value = N("fileStoneRoughness")
+    tex = nt.nodes.new("ShaderNodeTexImage")
+    tex.image = normal_img
+    nm = nt.nodes.new("ShaderNodeNormalMap")
+    nt.links.new(tex.outputs["Color"], nm.inputs["Color"])
+    nt.links.new(nm.outputs["Normal"], b.inputs["Normal"])
+    nt.nodes.active = tex
+    return mat, tex
+
+
+def bake(N, hi, lo, out_dir, stem):
+    sc = bpy.context.scene
+    sc.render.engine = "CYCLES"
+    sc.cycles.device = "CPU"
+    sc.cycles.samples = N("bakeSamples")
+    sc.cycles.use_denoising = False
+    size = N("mapSize")
+    dmat, emn = detail_material(N)
+    hi.data.materials.clear()
+    hi.data.materials.append(dmat)
+    nimg = bpy.data.images.new(stem + ".normal", size, size, alpha=False)
+    nimg.colorspace_settings.name = "Non-Color"
+    himg = bpy.data.images.new(stem + ".height", size, size, alpha=False)
+    himg.colorspace_settings.name = "Non-Color"
+    mat, tex = stone_material(N, N.j["materials"]["stone"], nimg)
+    lo.data.materials.clear()
+    lo.data.materials.append(mat)
+    only(lo, also=(hi,))
+    kw = dict(use_selected_to_active=True, cage_extrusion=N("bakeCageM"), max_ray_distance=N("bakeRayM"), margin=N("bakeMarginPx"))
+    t = time.time()
+    bpy.ops.object.bake(type="NORMAL", normal_space="TANGENT", **kw)
+    print("BAKE normal %.1fs" % (time.time() - t))
+    paths = {}
+    for img, kind in ((nimg, "normal"),):
+        p = os.path.join(out_dir, "%s.%s.png" % (stem, kind))
+        img.filepath_raw = p
+        img.file_format = "PNG"
+        img.save()
+        paths[kind] = p
+    # the height: the sculpt's detail height as light, into the second picture
+    out = dmat.node_tree.nodes["Material Output"]
+    dmat.node_tree.links.new(emn.outputs[0], out.inputs["Surface"])
+    tex.image = himg
+    t = time.time()
+    bpy.ops.object.bake(type="EMIT", **kw)
+    print("BAKE height %.1fs" % (time.time() - t))
+    p = os.path.join(out_dir, "%s.height.png" % stem)
+    himg.filepath_raw = p
+    himg.file_format = "PNG"
+    himg.save()
+    paths["height"] = p
+    tex.image = nimg
+    return mat, paths
+
+
+from roots import sample_field  # noqa: E402
+
+
+def skin_colour(N, g, lo, seed):
+    """Moss (red), wet (green), hollow measure (blue, 1 open) at every corner point, from the shape alone."""
+    me = lo.data
+    nv = len(me.vertices)
+    co = np.empty(nv * 3, np.float32)
+    me.vertices.foreach_get("co", co)
+    co = co.reshape(-1, 3).astype(np.float64)
+    no = np.empty(nv * 3, np.float32)
+    me.vertices.foreach_get("normal", no)
+    no = no.reshape(-1, 3).astype(np.float64)
+    # hollow: how much stone stands before the skin, at a few reaches
+    open_ = np.zeros(nv)
+    reaches = N("hollowReachM")
+    for r in reaches:
+        open_ += np.clip(sample_field(g, co + no * r) / r, 0.0, 1.0)
+    open_ /= len(reaches)
+    H = float(g.ax[2][-1])
+    rng = np.random.default_rng(seed + 1)
+    # moss: on what faces up, and in the hollows, more toward the crown; broken by a slow noise
+    from form import noise3  # the same noise as the wear
+    nz = noise3(g.F.shape, N("mossPatchM") / g.vox, rng)
+    q = np.clip(((co - g.lo[None, :]) / g.vox).round().astype(int), 0, np.array(g.n) - 1)
+    patch = nz[q[:, 0], q[:, 1], q[:, 2]]
+    up = np.clip((no[:, 2] - N("mossUpFrom")) / (1.0 - N("mossUpFrom")), 0, 1)
+    moss = np.clip(up + N("mossInHollow") * (1.0 - open_) + N("mossPatch") * patch - N("mossLess") * (1.0 - co[:, 2] / H), 0, 1)
+    # wet: streaks that run down the upright faces from the ledges, by the angle round the head
+    ang = np.arctan2(co[:, 0], -co[:, 1])
+    streak = np.zeros(nv)
+    for freq, amp in N("wetStreaks"):
+        ph = rng.uniform(0, 2 * np.pi)
+        streak += amp * np.sin(ang * freq + ph + 0.7 * np.sin(ang * freq * 0.37 + ph))
+    upright = 1.0 - np.abs(no[:, 2])
+    wet = np.clip((N("wetBase") + streak) * upright + N("wetInHollow") * (1.0 - open_), 0, 1)
+    col = np.stack([moss, wet, open_, np.ones(nv)], 1).astype(np.float32)
+    ca = me.color_attributes.new("Color", "FLOAT_COLOR", "POINT")
+    ca.data.foreach_set("color", col.ravel())
+    me.color_attributes.active_color = ca
+    me.color_attributes.render_color_index = me.color_attributes.find("Color")
+    return {"moss": float(moss.mean()), "wet": float(wet.mean()), "open": float(open_.mean())}
+
+
+def roots_object(N, g, size, seed):
+    import roots
+    lines = roots.lay(N, g, size, seed)
+    V, T, UV = roots.tubes(lines, N("rootSides"))
+    me = bpy.data.meshes.new("causeway-head-roots")
+    me.from_pydata(V.tolist(), [], T.tolist())
+    me.update()
+    li = np.empty(len(me.loops), np.int32)
+    me.loops.foreach_get("vertex_index", li)
+    uv = me.uv_layers.new(name="UVMap")
+    uvs = UV[li].copy()
+    uvs[:, 1] *= 1.0 / N("rootUvMetres")
+    uv.data.foreach_set("uv", uvs.ravel())
+    me.polygons.foreach_set("use_smooth", np.ones(len(me.polygons), bool))
+    col = np.tile(np.array([N("rootMoss"), 0.0, 1.0, 1.0], np.float32), (len(me.vertices), 1))
+    ca = me.color_attributes.new("Color", "FLOAT_COLOR", "POINT")
+    ca.data.foreach_set("color", col.ravel())
+    me.color_attributes.active_color = ca
+    mat = bpy.data.materials.new(N.j["materials"]["roots"])
+    mat.use_nodes = True
+    b = mat.node_tree.nodes["Principled BSDF"]
+    c = N("fileRootColour")
+    b.inputs["Base Color"].default_value = (c[0], c[1], c[2], 1)
+    b.inputs["Roughness"].default_value = N("fileRootRoughness")
+    me.materials.append(mat)
+    ob = bpy.data.objects.new("causeway-head-roots", me)
+    bpy.context.scene.collection.objects.link(ob)
+    return ob, len(lines)
+
+
+def export_glb(obs, path):
+    bpy.ops.object.select_all(action="DESELECT")
+    for o in obs:
+        o.select_set(True)
+    bpy.context.view_layer.objects.active = obs[0]
+    bpy.ops.export_scene.gltf(
+        filepath=path, export_format="GLB", use_selection=True, export_yup=True,
+        export_tangents=True, export_vertex_color="ACTIVE", export_all_vertex_colors=False,
+        export_image_format="WEBP", export_image_quality=95, export_apply=True,
+        export_draco_mesh_compression_enable=False, export_animations=False, export_cameras=False, export_lights=False,
+    )

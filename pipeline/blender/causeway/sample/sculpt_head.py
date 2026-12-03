@@ -26,6 +26,8 @@ def args():
     p.add_argument("--upto", default=None)
     p.add_argument("--fine", action="store_true")
     p.add_argument("--looks", default="front,threequarter")
+    p.add_argument("--export", action="store_true", help="make the kept model: lighter mesh, maps, vertex colour, .glb")
+    p.add_argument("--record", default=None, help="where the table of the made model is written")
     return p.parse_args(sys.argv[sys.argv.index("--") + 1:])
 
 
@@ -51,7 +53,7 @@ def mesh_from_field(g, name):
     me.vertices.add(len(pts))
     me.vertices.foreach_set("co", pts.ravel())
     me.loops.add(quads.size)
-    me.loops.foreach_set("vertex_index", quads[:, ::-1].ravel())
+    me.loops.foreach_set("vertex_index", quads.ravel())
     me.polygons.add(len(quads))
     me.polygons.foreach_set("loop_start", np.arange(0, quads.size, 4, dtype=np.int32))
     me.polygons.foreach_set("loop_total", np.full(len(quads), 4, np.int32))
@@ -63,7 +65,7 @@ def mesh_from_field(g, name):
     return ob
 
 
-def plain_look(N, ob, size, out, name, looks):
+def plain_look(N, ob, size, out, name, looks, keep_material=False):
     sc = bpy.context.scene
     sc.render.engine = "CYCLES"
     sc.cycles.device = "CPU"
@@ -85,7 +87,9 @@ def plain_look(N, ob, size, out, name, looks):
     b = mat.node_tree.nodes["Principled BSDF"]
     b.inputs["Base Color"].default_value = (g, g, g, 1)
     b.inputs["Roughness"].default_value = 0.9
-    ob.data.materials.append(mat)
+    if not keep_material:
+        ob.data.materials.clear()
+        ob.data.materials.append(mat)
     W, H, D = size
     sun = bpy.data.objects.new("sun", bpy.data.lights.new("sun", "SUN"))
     sun.data.energy = N("lookSunStrength")
@@ -143,7 +147,9 @@ def main():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     t = time.time()
     vox = N("voxelFineM") if a.fine else N("voxelM")
-    g = form.build(N, (W, H, D), vox, upto=a.upto)
+    with open(os.path.join(a.repo, "config", "showcase.json")) as f:
+        seed = json.load(f)["seed"]
+    g = form.build(N, (W, H, D), vox, upto=a.upto, seed=seed)
     print("FIELD cells %s in %.1fs" % (g.n, time.time() - t))
     t = time.time()
     ob = mesh_from_field(g, "head")
@@ -153,7 +159,42 @@ def main():
     print("MESH verts %d quads %d in %.1fs" % (len(ob.data.vertices), len(ob.data.polygons), time.time() - t))
     print("BOX min %s max %s, the layout's box wide %s tall %s deep %s" % (co.min(0).round(3).tolist(), co.max(0).round(3).tolist(), W, H, D))
     os.makedirs(a.out, exist_ok=True)
-    if a.looks:
+    if a.export:
+        import bake
+        t = time.time()
+        lo = bake.lighter_copy(ob, N("keptTriangles"), "causeway-head")
+        bake.unwrap(lo, N)
+        print("LIGHTER triangles %d verts %d, unwrapped, in %.1fs" % (len(lo.data.polygons), len(lo.data.vertices), time.time() - t))
+        mat, paths = bake.bake(N, ob, lo, a.out, a.name)
+        print("SKIN", bake.skin_colour(N, g, lo, seed))
+        ob.hide_render = True
+        gc = g if not a.fine else form.build(N, (W, H, D), N("voxelM"), seed=seed)  # the roots are laid over the coarser field
+        rt, nroots = bake.roots_object(N, gc, (W, H, D), seed)
+        print("ROOTS %d lines, triangles %d" % (nroots, len(rt.data.polygons)))
+        glb = os.path.join(a.out, a.name + ".glb")
+        bake.export_glb([lo, rt], glb)
+        print("GLB %s %d bytes" % (glb, os.path.getsize(glb)))
+        if a.record:
+            import hashlib
+            with open(glb, "rb") as f:
+                sha = hashlib.sha256(f.read()).hexdigest()
+            rec = {
+                "what": "The table of the made model of the sample causeway head, written by the bake (sculpt_head.py --export --record). Read by code by src/scenes/causeway/sample/ and its test.",
+                "file": N.j["modelFile"], "bytes": os.path.getsize(glb), "sha256": sha,
+                "layoutSolid": N.j["layoutSolid"], "sheetKey": N.j["sheetKey"],
+                "meshes": [{"material": lo.data.materials[0].name, "triangles": len(lo.data.polygons), "points": len(lo.data.vertices)},
+                           {"material": rt.data.materials[0].name, "triangles": len(rt.data.polygons), "points": len(rt.data.vertices)}],
+                "mapSize": N("mapSize"), "voxelM": vox, "seed": seed,
+                "boxMin": [round(float(v), 4) for v in co.min(0)], "boxMax": [round(float(v), 4) for v in co.max(0)],
+                "boxNote": "The sculpt's own box in Blender's axes (x right, y back, z up), metres, the head's foot at z 0.",
+                "blender": bpy.app.version_string,
+            }
+            with open(a.record, "w") as f:
+                json.dump(rec, f, indent=1)
+                f.write("\n")
+        if a.looks:
+            plain_look(N, lo, (W, H, D), a.out, a.name + ".kept", a.looks.split(","), keep_material=True)
+    elif a.looks:
         plain_look(N, ob, (W, H, D), a.out, a.name, a.looks.split(","))
 
 

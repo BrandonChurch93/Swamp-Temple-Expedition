@@ -11,8 +11,11 @@ class Data:
         with open(path) as f:
             self.j = json.load(f)
         self.n = self.j["numbers"]
+        self.m = self.j.get("measured", {})
 
     def __call__(self, name):
+        if name in self.m:  # a height measured on the sheet by code
+            return self.m[name]["v"]
         return self.n[name]["v"]
 
 
@@ -112,7 +115,31 @@ class Grid:
         return float(self.ax[1][j - 1]) + t * self.vox
 
 
-def build(data, size, vox, upto=None):
+def noise3(shape, cells, rng):
+    """Smooth noise over a block of cells: random numbers on a coarse lattice, eased between."""
+    out = None
+    idx = []
+    for ax, n in enumerate(shape):
+        t = np.arange(n) / cells
+        i0 = np.floor(t).astype(int)
+        f = t - i0
+        idx.append((i0, f * f * (3 - 2 * f)))
+    lat = rng.standard_normal([int(np.ceil(n / cells)) + 2 for n in shape]).astype(np.float32)
+    (i, fi), (j, fj), (k, fk) = idx
+    a = lat[i][:, j][:, :, k]
+    def L(di, dj, dk):
+        return lat[i + di][:, j + dj][:, :, k + dk]
+    fi = fi[:, None, None].astype(np.float32); fj = fj[None, :, None].astype(np.float32); fk = fk[None, None, :].astype(np.float32)
+    c00 = L(0, 0, 0) * (1 - fi) + L(1, 0, 0) * fi
+    c10 = L(0, 1, 0) * (1 - fi) + L(1, 1, 0) * fi
+    c01 = L(0, 0, 1) * (1 - fi) + L(1, 0, 1) * fi
+    c11 = L(0, 1, 1) * (1 - fi) + L(1, 1, 1) * fi
+    c0 = c00 * (1 - fj) + c10 * fj
+    c1 = c01 * (1 - fj) + c11 * fj
+    return c0 * (1 - fk) + c1 * fk
+
+
+def build(data, size, vox, upto=None, seed=0):
     """size: the layout's box of the head (wide, tall, deep), in metres.
     upto: stop after a named stage (a working look at one stage)."""
     N = data
@@ -140,7 +167,9 @@ def build(data, size, vox, upto=None):
     # the courses of the headband: steps outward of the block's skin
     off = np.zeros_like(zs)
     e = N("courseEdgeM")
-    for z0, z1, t in N("courses"):
+    rim = N("crownRim")
+    courses = [(N("bandBottomZ"), N("bandTopZ"), N("courseOut")[0]), (N("bandTopZ") + rim[0], rim[1], N("courseOut")[1])]
+    for z0, z1, t in courses:
         off += t * sstep((zs - z0 * H) / e + 0.5) * (1.0 - sstep((zs - z1 * H) / e + 0.5))
     y0 = D / 2 - N("backDepthAtWidest") * D  # the block's own axis, set so the back stands on the box's back
     nF, nB = N("cornerPowerFront"), N("cornerPowerBack")
@@ -213,7 +242,11 @@ def build(data, size, vox, upto=None):
         eu, ez = side * N("eyeU"), N("eyeZ")
         c = pt(eu, ez, -N("socketSinkM"))
         r = N("socketRadiiM")
-        add((np.array(c) - r, np.array(c) + r, lambda X, Y, Z, c=c, r=r: ell(X, Y, Z, c, r)), N("socketBlendM"), cut=True)
+        r = (r[0], r[1], (N("browEdgeZ") - ez) * H)  # its top is the measured edge of the brow
+        kt, kb = N("socketBlendM"), N("socketBlendBelowM")
+        s, X, Y, Z = g.box(np.array(c) - np.array(r) - 0.25, np.array(c) + np.array(r) + 0.25)
+        k = kb + (kt - kb) * sstep((Z - c[2]) / r[2] + 0.5)
+        g.F[s] = smax(g.F[s], -ell(X, Y, Z, c, r), k)
     for side in (-1.0, 1.0):
         eu, ez = side * N("eyeU"), N("eyeZ")
         c = pt(eu, ez, -N("lidSinkM"))
@@ -226,7 +259,7 @@ def build(data, size, vox, upto=None):
             return smax(ell(X, Y, Z, ca, ra), ell(X, Y, Z, cb, ra), N("lidEdgeM"))
 
         add((np.array(c) - ra, np.array(c) + ra, lid), N("lidBlendM"))
-        bp = [pt(side * u, zf, o) for u, zf, o in N("browLine")]
+        bp = [pt(side * u, N("browEdgeZ") + dz, o) for u, dz, o in N("browLine")]
         br = N("browRadiiM")
         lo, hi = bounds(bp, max(br))
         add((lo, hi, lambda X, Y, Z, bp=bp, br=br: tube(X, Y, Z, bp, br)), N("browBlendM"))
@@ -234,11 +267,12 @@ def build(data, size, vox, upto=None):
         return g
 
     # the nose: a ridge from between the brows to a blunt tip, two wings, a flat underside
-    npts = [pt(0.0, zf, o) for zf, o in N("noseLine")]
+    nz0, nz1 = N("browEdgeZ"), N("noseBaseZ") + N("noseTipAboveBase")
+    npts = [pt(0.0, nz0 + (nz1 - nz0) * t, o) for t, o in N("noseLine")]
     nr = N("noseRadiiM")
     wings = []
     for side in (-1.0, 1.0):
-        wings.append(pt(side * N("noseWingU"), N("noseWingZ"), N("noseWingOutM")))
+        wings.append(pt(side * N("noseWingU"), N("noseBaseZ") + N("noseWingAboveBase"), N("noseWingOutM")))
     wr = N("noseWingRadiiM")
     zb = N("noseBaseZ") * H
     tip = npts[-1]
@@ -261,15 +295,27 @@ def build(data, size, vox, upto=None):
 
     # the lips: two rolls on the mound, a cut between them
     for name in ("lipUpper", "lipLower"):
-        lp = [pt(u, zf, o) for u, zf, o in N(name + "Line")]
+        lp = [pt(u, N("mouthZ") + dz, o) for u, dz, o in N(name + "Line")]
         lr = N(name + "RadiiM")
         lo, hi = bounds(lp, max(lr))
         add((lo, hi, lambda X, Y, Z, lp=lp, lr=lr: tube(X, Y, Z, lp, lr, N("lipFlat"))), N("lipBlendM"))
-    relief(N("mouthLine"), N("mouthLineWidthM"), N("mouthLineDepthM"))
-    relief(N("philtrumLine"), N("philtrumWidthM"), N("philtrumDepthM"))
+    relief([(u, N("mouthZ") + dz) for u, dz in N("mouthLine")], N("mouthLineWidthM"), N("mouthLineDepthM"))
+    pg = N("philtrumGap")
+    relief([(0.0, N("noseBaseZ") - pg[0]), (0.0, N("mouthZ") + pg[1])], N("philtrumWidthM"), N("philtrumDepthM"))
     for side in (-1.0, 1.0):
         relief([(side * u, zf) for u, zf in N("foldLine")], N("foldWidthM"), N("foldDepthM"))
-        relief([(side * u, zf) for u, zf in N("lidLine")], N("lidLineWidthM"), N("lidLineDepthM"))
+        relief([(side * u, N("eyeZ") + dz) for u, dz in N("lidLine")], N("lidLineWidthM"), N("lidLineDepthM"))
+        # the line cut round the lid: the outline of the almond
+        lr, dzl = N("lidRadiiM"), N("lidAlmondShiftM")
+        ring = []
+        for sgn in (1.0, -1.0):
+            ts = np.linspace(-1, 1, 13) if sgn > 0 else np.linspace(1, -1, 13)
+            for tt in ts:
+                xx = tt * lr[0] * N("lidRimAt")
+                zz = sgn * ((lr[2] + dzl) * np.sqrt(max(1 - (xx / lr[0]) ** 2, 0.0)) - dzl) * N("lidRimAt")
+                ring.append(((side * N("eyeU") * W / 2 + xx) / (W / 2), N("eyeZ") + max(zz * sgn, 0) * sgn / H))
+        ring.append(ring[0])
+        relief(ring, N("lidRimWidthM"), N("lidRimDepthM"))
     if upto == "lips":
         return g
 
@@ -311,7 +357,29 @@ def build(data, size, vox, upto=None):
         return g
 
     # the joints of the headband's blocks
-    zb0, zb1 = N("bandJointsZ")
+    zb0, zb1 = N("bandBottomZ") + N("bandJointInset"), N("bandTopZ") - N("bandJointInset")
     for u in N("bandJointsFrontU"):
         relief([(u, zb0), (u, zb1)], N("bandJointWidthM"), N("bandJointDepthM"))
+    if upto == "joints":
+        return g
+
+    # wear: the stone's skin moves in and out a little, large and small, by the seed
+    rng = np.random.default_rng(seed)
+    for cellM, ampM in N("wear"):
+        g.F += (ampM * noise3(g.F.shape, max(cellM / vox, 1.0), rng)).astype(np.float32)
+    # chips knocked off the edges: blunt bites at seeded places on the skin
+    nchips = N("chipCount")
+    lo_r, hi_r = N("chipRadiusM")
+    for _ in range(nchips):
+        u = rng.uniform(-0.95, 0.95); zf = rng.uniform(*N("chipZ"))
+        x = u * W / 2; z = zf * H
+        y = g.front_y(x, z)
+        if y is None:
+            continue
+        r = rng.uniform(lo_r, hi_r)
+        c = (x + rng.uniform(-r, r) * 0.3, y - r * rng.uniform(*N("chipOut")), z)
+        rr = (r * rng.uniform(0.8, 1.6), r, r * rng.uniform(0.6, 1.2))
+        s, X, Y, Z = g.box(np.array(c) - 2 * np.array(rr), np.array(c) + 2 * np.array(rr))
+        g.F[s] = smax(g.F[s], -ell(X, Y, Z, c, rr), N("chipEdgeM"))
+    g.F = np.maximum(g.F, -(g.ax[2][None, None, :]))
     return g
