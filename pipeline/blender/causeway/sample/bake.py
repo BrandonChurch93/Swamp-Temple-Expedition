@@ -236,7 +236,7 @@ def skin_colour(N, g, lo, seed):
     for r in reaches:
         open_ += np.clip(sample_field(g, co + no * r) / r, 0.0, 1.0)
     open_ /= len(reaches)
-    H = float(g.ax[2][-1])
+    H = float(g.ax[2][-1]) - N("gridMarginM")  # the height of the layout's box: the field's top less its air (until v58 the air was counted in)
     rng = np.random.default_rng(seed + 1)
     # moss: on what faces up, and in the hollows, more toward the crown; broken by a slow noise
     from form import noise3  # the same noise as the wear
