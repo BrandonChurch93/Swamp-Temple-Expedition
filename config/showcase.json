@@ -670,7 +670,18 @@
         },
         "discNote": "The stone disc at the socket of the round door: tool is the thing of the table; from is the unit whose layout gives the disc its size (the socket is as wide as the disc); fitVerb and turnVerb are the table's rows; reachM is how far around the socket a hand counts as at it, in metres; turnHomeDeg is how far the disc is turned, by both hands, until it locks, in degrees (kit/02-SUBJECT.md, Mechanisms: how far the disc is turned is a number for the config in Phase 2). Each The build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
         "doorRollSeconds": 5,
-        "doorRollSecondsNote": "How long the round door rolls aside once the disc is turned home, in seconds (world/layout.json, area 4, path: the door rolls aside, 5 s). The build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/."
+        "doorRollSecondsNote": "How long the round door rolls aside once the disc is turned home, in seconds (world/layout.json, area 4, path: the door rolls aside, 5 s). The build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
+        "shut": {
+          "from": "escape",
+          "verb": "squeeze through",
+          "thing": "gap",
+          "jamb": "Door jamb, left",
+          "gapM": 0.5,
+          "fromInsideM": 12,
+          "atGapInsideM": 1,
+          "slamSeconds": 0.3
+        },
+        "shutNote": "The round door in the escape (src/scenes/gate/system.ts; the lead's ruling of Dec 3, 2026, 3:18 AM MT: the door is the gate's thing through the whole walk). from, verb and thing are the table's row at which the walker is through the gap, and the state that row starts in is the one in which the door follows the walker. jamb is the thing of world/layout.json the last gap is measured from, by its name there. gapM is the width of the last gap between that jamb and the door's edge, in metres: the layout's own words (area 4: about 0.5 m at x -1.5 to -1.0). fromInsideM is how far inside the door the walker's feet are when the door starts to roll shut, in metres, and atGapInsideM how far inside they are when it stands at its last gap: between the two the door's place goes by where the walker is and by no clock, and it never rolls back. slamSeconds is how long the door takes from its last gap to shut once the walker is through. fromInsideM, atGapInsideM and slamSeconds are each the build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/; gapM is the layout's figure, kept here as the build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/; the names are the table's and the layout's, no number."
       }
     },
     "logrun": {
@@ -2597,6 +2608,25 @@
       "namesFiles": "Attached",
       "free": "Links",
       "note": "What `npm run status -- --check <file>` holds a status text to before it is sent. These are not the build's starting numbers: they are the manager's words of Dec 3, 2026 (addendum 006, Part A, rule 5): four lines of 25 words under What landed and under Open items, 30 words a line of Phases remaining. The headings are those of the template; `free` is the one line where a hash, a path, a branch, a helper's name or a count of files may stand, and `namesFiles` the line that keeps the names of its files. The helpers' names are read from the first column of the table under `helpers.section` in `helpers.file`."
+    },
+    "animatic": {
+      "folder": "out/work/animatic",
+      "folderNote": "Where npm run animatic (tools/animatic.mjs) writes the rough cut, its record and the copy for the page (kit/05-ARCHITECTURE.md, The helper commands: the rough cut goes to out/work/animatic/). The build's starting name (Dec 2, 2026).",
+      "file": {
+        "encoder": "libx264",
+        "encoderNote": "The encoder ffmpeg is started with (-c:v), for the cut, for the copy for the page, for the frames kept without loss between them, and for the preview of npm run seq. The build's starting name (Dec 2, 2026).",
+        "codec": "h264",
+        "codecNote": "The name ffprobe must give for the codec of the file that was written: H.264, which a phone opens (kit/07-QUALITY-BAR.md, At every gate; kit/09-QA-GAUNTLET.md). A file that reads otherwise is a fault of the run.",
+        "pixelFormat": "yuv420p",
+        "pixelFormatNote": "The pixel format of the file (-pix_fmt), and the name ffprobe must give for it: the one a phone plays. The build's starting name (Dec 2, 2026).",
+        "colour": { "space": "bt709", "primaries": "bt709", "transfer": "bt709", "range": "tv" },
+        "colourNote": "The colour tags written into the file (-colorspace, -color_primaries, -color_trc, -color_range). They name what film.roughCut.encoder.filter has already made of every frame, and change no pixel themselves. The build's starting names (Dec 2, 2026).",
+        "plain": ["-map_metadata", "-1", "-fflags", "+bitexact", "-flags:v", "+bitexact"],
+        "plainNote": "The words that keep the date, the encoder's own name and every other tag of the run out of the file, so that the same frames give the same bytes on every run. Given to ffmpeg as they stand, in this order. The build's starting words (Dec 2, 2026).",
+        "start": "+faststart",
+        "startNote": "The value of -movflags for a file that is sent or put on a page: the index of the film (the moov box) stands before its frames, so that it starts to play before it is whole. The frames kept without loss are not given it. The build's starting word (Dec 2, 2026)."
+      },
+      "note": "What npm run animatic and its parts (tools/animatic.mjs, tools/lib/animatic-page.mjs) still held as words in code after the numbers of the rough cut went to film.roughCut: the folder, and the words of the file. They are read by code (tools/lib/animatic-core.mjs, roughCutNumbers), and tools/lib/seq-core.mjs reads the same words for the preview of npm run seq, so that the two write one kind of file. Each key has its own note beside it. Changing a word of `file` changes the bytes of every cut made after it."
     },
     "audiomap": {
       "outDir": "out/work/audiomap",

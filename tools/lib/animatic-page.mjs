@@ -6,6 +6,7 @@
 // the least loss. Where none comes under, no file of the copy's name is left and the caller gets an error.
 import { execFileSync, spawn } from 'node:child_process';
 import { existsSync, renameSync, rmSync, statSync } from 'node:fs';
+import { fileArgs } from './animatic-core.mjs';
 
 /** The megabyte of `repo.hostedFileMaxMb`, as `npm run working-review` counts it. No setting: it is what the word means. */
 export const MEGABYTE = 1024 * 1024;
@@ -86,19 +87,18 @@ export function makePageCopy({ file, limitBytes, qualities, encode, measure, wan
   return { ...kept, tried, measured };
 }
 
-const COLOUR = ['-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv'];
-const PLAIN = ['-map_metadata', '-1', '-fflags', '+bitexact', '-flags:v', '+bitexact'];
-
 /**
  * Starts the keeper of the frames: an ffmpeg that takes the same raw frames as the cut's encoder, through
- * the same filter, and writes them without loss (libx264 at -qp 0) to `file`. Returns the process.
+ * the same filter, and writes them without loss (the encoder at -qp 0) to `file`. Returns the process.
+ * `words` is the words of the file (`numbers.file` of roughCutNumbers).
  * Its `-qp 0` and `ultrafast` are no settings: without loss, every preset keeps the same frames, so they change no byte of a file the tool writes from them.
  */
-export function startFramesKeeper({ file, preview, filter, threads }) {
+export function startFramesKeeper({ file, preview, filter, threads, words }) {
+  const w = fileArgs(words);
   return spawn('ffmpeg', [
     '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', `${preview.width}x${preview.height}`, '-r', String(preview.fps), '-i', '-',
-    '-an', '-vf', filter, '-c:v', 'libx264', '-preset', 'ultrafast', '-qp', '0', '-threads', String(threads), '-pix_fmt', 'yuv420p',
-    ...COLOUR, ...PLAIN, file,
+    '-an', '-vf', filter, ...w.codec, '-preset', 'ultrafast', '-qp', '0', '-threads', String(threads), ...w.pixels,
+    ...w.colour, ...w.plain, file,
   ], { stdio: ['pipe', 'inherit', 'inherit'] });
 }
 
@@ -108,12 +108,13 @@ export async function writeToAll(sinks, buffer) {
   if (full.length) await Promise.all(full.map((sink) => new Promise((resolve) => sink.once('drain', resolve))));
 }
 
-/** One encode of the kept frames at `quality` (-crf), with the encoder settings of `encode` ({ preset, threads, x264 }), to `to`. */
-export function encodeFromFrames({ frames, quality, to, encode }) {
+/** One encode of the kept frames at `quality` (-crf), with the encoder settings of `encode` ({ preset, threads, x264 }) and the words of the file (`words`), to `to`. */
+export function encodeFromFrames({ frames, quality, to, encode, words }) {
+  const w = fileArgs(words);
   execFileSync('ffmpeg', [
-    '-v', 'error', '-y', '-i', frames, '-an', '-c:v', 'libx264', '-preset', encode.preset, '-crf', String(quality),
-    '-x264-params', encode.x264, '-threads', String(encode.threads), '-pix_fmt', 'yuv420p',
-    ...COLOUR, ...PLAIN, '-movflags', '+faststart', to,
+    '-v', 'error', '-y', '-i', frames, '-an', ...w.codec, '-preset', encode.preset, '-crf', String(quality),
+    '-x264-params', encode.x264, '-threads', String(encode.threads), ...w.pixels,
+    ...w.colour, ...w.plain, ...w.start, to,
   ], { stdio: ['ignore', 'inherit', 'inherit'] });
 }
 
