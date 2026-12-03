@@ -75,8 +75,8 @@
    "materials": [
     "hanging-moss"
    ],
-   "triangles": 39072,
-   "bytes": 2642048
+   "triangles": 3704,
+   "bytes": 283116
   },
   {
    "part": "boardwalk.lianas",
@@ -2446,6 +2446,81 @@
      "px": [
       440,
       579
+     ]
+    }
+   ],
+   "reads": "colour: sRGB with alpha, 8 bits a channel: the sprigs of a generated picture (pipeline/generated/boardwalk/RECIPE.md) at their own size and with their own alpha, laid out again in rows so that each has a box to itself, the colour of the nearest leaf written under the clear pixels. cards: the box of each sprig as u0, v0, u1, v1 (row 0 of the file is v = 1) and its size in pixels. It does not repeat."
+  },
+  "hanging-moss": {
+   "colour": "hanging-moss.colour.png",
+   "alpha": true,
+   "sizePx": [
+    1254,
+    1254
+   ],
+   "bytes": {
+    "colour": 1919814
+   },
+   "from": "hanging-moss.generated.png",
+   "cards": [
+    {
+     "uv": [
+      0.0,
+      0.0023923444976076125,
+      0.20733652312599682,
+      1.0
+     ],
+     "px": [
+      260,
+      1251
+     ]
+    },
+    {
+     "uv": [
+      0.20733652312599682,
+      0.011961722488038284,
+      0.3700159489633174,
+      1.0
+     ],
+     "px": [
+      204,
+      1239
+     ]
+    },
+    {
+     "uv": [
+      0.3700159489633174,
+      0.020733652312599715,
+      0.5271132376395534,
+      1.0
+     ],
+     "px": [
+      197,
+      1228
+     ]
+    },
+    {
+     "uv": [
+      0.5271132376395534,
+      0.062200956937799035,
+      0.664274322169059,
+      1.0
+     ],
+     "px": [
+      172,
+      1176
+     ]
+    },
+    {
+     "uv": [
+      0.664274322169059,
+      0.09409888357256779,
+      0.7982456140350878,
+      1.0
+     ],
+     "px": [
+      168,
+      1136
      ]
     }
    ],
