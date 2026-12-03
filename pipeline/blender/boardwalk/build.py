@@ -393,7 +393,7 @@ def curtain(s, part, rng, trees):
                 rad.append(rr * (1 - (1 - cls['tipOfRadius']) * q ** 1.5) * (0.88 + 0.3 * abs(nz(kk, q * ln * 2.2, 3))))
             cut_y = DECK_Y + (r.uniform(*Cu['cutHighM']) if abs(x) < Cu['wayHalfM'] else r.uniform(*Cu['cutLowM']))
             stems.append({'key': key, 'pts': pts, 'rad': rad, 'r': rr, 'segs': cls['segs'], 'twin': (r.uniform(0.45, 0.8) if r.random() < cls['twin'] else 0.0), 'twinAt': r.uniform(0, 6.28), 'twinTurnsPerM': r.uniform(0.5, 1.4),
-                          'leafy': cls['leaves'] * (1.0 if r.random() < cls['leafyShare'] else 0.0), 'cutY': cut_y, 'material': cls.get('material', 'leafy-door-vines')})
+                          'leafy': cls['leaves'] * (1.0 if r.random() < cls['leafyShare'] else 0.0), 'cutY': cut_y, 'material': cls.get('material', 'leafy-door-vines'), 'outward': bool(cls.get('fallsOutward'))})
     for piece in ('whole', 'cut'):
         # The whole curtain is one shape. The cut one is a file of nodes: what stays still, each stub that hangs and swings, each length that falls.
         own = f'{part}#{piece}' if piece == 'whole' else f'{part}#{piece}@still'
@@ -449,6 +449,7 @@ def cut_stems(s, part, stems, c, ax, w, door):
         lr = [r_ * max(1.0, 0.95 + 1.95 * st['twin']) for r_ in rad[at:]]  # as thick as it lies: with the strand wound round it
         x = (foot - c).dot(ax); side = 1.0 if x >= 0 else -1.0; half = w / 2
         on_deck = abs(x) < Cu['wayHalfM'] + Mv['wayMarginM'] or r.random() < Mv['outerOnPlanks']
+        if st['outward']: on_deck = False  # a heavy length does not stay on the planks: it topples outward, off the edge
         if on_deck:
             # It topples ahead, towards the break, and stays on the planks.
             # The blade flings it ahead as it cuts: no farther than the planks reach before the break.

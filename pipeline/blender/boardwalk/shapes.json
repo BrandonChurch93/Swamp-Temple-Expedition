@@ -446,8 +446,8 @@
   "chips": 46,
   "chipsUpToM": 3.2,
   "chipM": [
-   0.03,
-   0.09
+   0.05,
+   0.13
   ],
   "aheadFromWayM": [
    0.05,
@@ -477,6 +477,7 @@
     "stepM": 0.09,
     "tipOfRadius": 0.75,
     "besideWay": true,
+    "fallsOutward": true,
     "material": "swamp-trunk-bark"
    },
    {
@@ -526,7 +527,7 @@
     "tipOfRadius": 0.35
    }
   ],
-  "classesNote": "The stems of the curtain by girth (kit/04-LOOK.md, 6: woody stems in many thicknesses, layered deep). count: how many; radiusM: at the top; segs: sides of the round; twin: the share that carries a second strand wound round it; leaves and leafyShare: how thick the leaves stand and on what share of the stems; wanderM: how far a stem strays from its line; kinks: how many knots it turns at; overDeckM: how far over the deck it ends; tipOfRadius: its girth at the tip, as a part of its top; besideWay: only beside the walker's way. material: the surface a stem of the class wears where it is not the vine's own (the thick ones wear bark).",
+  "classesNote": "The stems of the curtain by girth (kit/04-LOOK.md, 6: woody stems in many thicknesses, layered deep). count: how many; radiusM: at the top; segs: sides of the round; twin: the share that carries a second strand wound round it; leaves and leafyShare: how thick the leaves stand and on what share of the stems; wanderM: how far a stem strays from its line; kinks: how many knots it turns at; overDeckM: how far over the deck it ends; tipOfRadius: its girth at the tip, as a part of its top; besideWay: only beside the walker's way. fallsOutward: a cut length of the class never stays on the planks, it topples outward into the water beside them (a working choice of the build: LOOK shows one short thick length on the deck, the long ones lay as a heavy knot before the camera). material: the surface a stem of the class wears where it is not the vine's own (the thick ones wear bark).",
   "slantM": [
    0.1,
    0.3
