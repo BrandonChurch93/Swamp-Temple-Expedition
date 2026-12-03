@@ -499,9 +499,12 @@ describe('the world on the page', () => {
     const step = (ticks) => page.evaluate((t) => window.showcase.step(t), ticks);
     const E = CONFIG.engine;
     const turnBetween = (a, b) => ((((b.walker.rig.yawDeg - a.walker.rig.yawDeg) % 360) + 540) % 360) - 180;
-    const device = (await page.evaluate(() => window.showcase.info())).world.device;
+    const info = await page.evaluate(() => window.showcase.info());
+    const device = info.world.device;
     expect(device.name).toBe('desktop');
     expect(device.used).toBe(false);
+    // The page no longer says that mouse and keys move no walker.
+    expect(info.notBuilt.controls).toBeUndefined();
     // The page lists the keys: the same lines as the device's own list.
     expect(await page.evaluate(() => document.getElementById('keys').textContent.split('\n'))).toEqual(device.keys);
     expect(device.keys.length).toBeGreaterThan(8);
@@ -597,6 +600,10 @@ describe('the page in the headset emulator', () => {
     const turnBetween = (a, b) => ((((b.walker.rig.yawDeg - a.walker.rig.yawDeg) % 360) + 540) % 360) - 180;
 
     expect(await device()).toMatchObject({ name: 'headset', used: false, inSession: false, drawnInto: false });
+    // The page says how far the headset is built, and no longer that no device moves a walker.
+    const said0 = (await page.evaluate(() => window.showcase.info())).notBuilt;
+    expect(said0.headset).toMatch(/Nothing is drawn into the session/);
+    expect(said0.controls).toBeUndefined();
     // Before a session the walker stands.
     await step(3);
     expect((await state()).walker.rig.p).toEqual([0, 0, 0]);

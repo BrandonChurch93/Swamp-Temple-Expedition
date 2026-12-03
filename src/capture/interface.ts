@@ -334,12 +334,14 @@ export async function startShowcase(o: StartOptions): Promise<void> {
   const presetsNow = (): Preset[] => presets.map((p) => ({ ...p, built: seam ? seam.presetBuilt(p.name) : false }));
   const notBuilt = (): Record<string, string> => {
     if (!drawsWorld) return { ...NOT_BUILT };
-    const { world: _world, walker: _walker, ...rest } = NOT_BUILT;
+    // Of the lines of the heavy test scene, the world keeps those that still hold: it has a walker, and a desktop moves him.
+    const { world: _world, walker: _walker, controls: _controls, ...rest } = NOT_BUILT;
     return {
       ...rest,
       look: 'The world is drawn grey: every thing in it is a stand-in, plain and unlit, flagged in the list it is drawn from. No material, light, water or fog of the world is built.',
       performer: 'The performer (src/perform/) is not built: autopilot plays the list of inputs it is given, and with none the walker stands.',
       headset: HEADSET_NOT_BUILT,
+      ...(desktop ? {} : headset ? {} : { controls: 'No device stands behind this page: open it in live, or with device=desktop or device=headset in the address, and until then a list of inputs moves the walker.' }),
       ...(seam!.drawings.length === 0 ? { things: 'No folder hands over a thing to draw yet (no draw.ts under src/scenes/, src/creatures/ or src/hands/): the world is empty.' } : {}),
     };
   };
