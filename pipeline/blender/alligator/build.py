@@ -1,14 +1,15 @@
-# Builds the body of the alligator as parts on pivots and writes it as binary glTF (kit/03-METHOD.md, The
-# creatures: "built by Blender script as a body in parts on pivots"; kit/06-ASSETS.md, Built assets: the script is
-# the recipe). The rig that moves the parts is code, under src/creatures/alligator/ on the branch agent/creatures.
+# Builds the body of the alligator as one skin over a skeleton and writes it as binary glTF (kit/06-ASSETS.md, Built
+# assets: "with skeletons and actions inside for the creatures"; the lead's ruling of Dec 3, 2026, 9:12 AM MT: the spine
+# and the tail as one chain, the jaw, four legs, so that no seam shows where it bends; the script is the recipe).
+# The rig that sets the bones is code, under src/creatures/alligator/ on the branch agent/creatures.
 #   python3 pipeline/blender/alligator/measure.py        (writes sheet.json from the sheet; no bpy)
 #   blender -b --python pipeline/blender/alligator/build.py -- --out <folder> [--render <png>] [--view <a name of render.views>]
 # Lives only on the bake branch: it imports bpy. What it writes goes onto agent/creatures with this branch and commit named.
 # Sizes: world/layout.json (the solid of the alligator). Pieces and their widths: creatures.alligator.build.widths01
 # of the config. The outline of the back: sheet.json, measured on the sheet. Everything else: proportions.json.
 # The frame of world/layout.json is +y up and the nose toward -z; Blender's is +z up: a point (x, y, z) stands at (x, -z, y).
-import bpy, json, math, os, sys
-from mathutils import Vector
+import bpy, json, math, os, struct, sys
+from mathutils import Matrix, Quaternion, Vector
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
@@ -24,9 +25,13 @@ SHEET = json.load(open(os.path.join(HERE, 'sheet.json'), encoding='utf8'))
 CREATURE = [c for c in CFG['creatures'].values() if isinstance(c, dict) and c.get('unit') == UNIT][0]
 WIDTHS = CREATURE['build']['widths01']
 SOLID = [s for a in LAY['areas'] for s in a.get('solids', []) if s.get('moves') and 'line' in s and UNIT in s['name'].lower()][0]
-WIDE, TALL, LONG = SOLID['size']
+WIDE, SOLID_TALL, LONG = SOLID['size']
+# The body's own height: the back's peak over the ground the animal lies on, measured on the sheet as a share of its
+# length. The solid's height is what the walk and the danger read; the body follows the sheet and is not held to it.
+TALL = SHEET['peakOverLength01'] * LONG
+GROUND = -TALL / 2  # the ground the animal of the sheet lies on, in the body's frame: the spine's line runs at half the body's height
 MATERIAL = PR['material']['name']  # kit/02-SUBJECT.md, Materials: named in proportions.json, with where it comes from
-B, HD, SC, LG, UVS, JW = PR['body'], PR['head'], PR['scutes'], PR['legs'], PR['uv'], PR['jaw']
+B, HD, SC, LG, UVS, JW, FL = PR['body'], PR['head'], PR['scutes'], PR['legs'], PR['uv'], PR['jaw'], PR['afloat']
 N = len(WIDTHS)
 TWO_PI = 2 * math.pi
 SIDES = (-1, 1)  # the left and the right of the animal
@@ -34,6 +39,15 @@ LEGS = len(SIDES) * 2  # a front pair and a hind pair
 ROWS = LEGS + 1  # the rows of the UV strip beside the body's skin: one for each leg and one for the lower jaw
 HINGE = SHEET['headTo01'] * JW['hingeOfHead01']  # where the lower jaw hangs, as a share of the length
 TAIL_FROM = SHEET['trunkTo01']  # where the tail begins: measured on the sheet
+
+SK = PR['skeleton']
+JAW = SK['jaw']
+# The joints of the spine and the tail, as shares of the length: the nose, the neck a little behind the skull (the skull does
+# not bend), the trunk in equal bones to where the sheet's tail begins, the tail in equal bones to its tip. One chain.
+JOINTS = [0.0, SHEET['headTo01'] + SK['neckBehind01']]
+JOINTS += [JOINTS[1] + (TAIL_FROM - JOINTS[1]) * i / SK['trunkBones'] for i in range(1, SK['trunkBones'] + 1)]
+JOINTS += [TAIL_FROM + (1 - TAIL_FROM) * i / SK['tailBones'] for i in range(1, SK['tailBones'] + 1)]
+SPINE = [SK['head']] + [f"{SK['trunk']}{i + 1}" for i in range(SK['trunkBones'])] + [f"{SK['tail']}{i + 1}" for i in range(SK['tailBones'])]
 
 def clamp(v, a=0.0, b=1.0): return max(a, min(b, v))
 def lerp(a, b, k): return a + (b - a) * k
@@ -45,7 +59,38 @@ def sampled(values, at01):
     i = min(int(f), len(values) - 2)
     return lerp(values[i], values[i + 1], f - i)
 
+def eased(pairs, at01):
+    """A row of [share of the length, value] read at a share, eased between its two neighbours."""
+    if at01 <= pairs[0][0]: return pairs[0][1]
+    for (a, va), (b, vb) in zip(pairs, pairs[1:]):
+        if at01 <= b:
+            k = (at01 - a) / (b - a)
+            return lerp(va, vb, k * k * (3 - 2 * k))
+    return pairs[-1][1]
+
+def chance(i, r, salt):
+    """A share from 0 to 1 that is the same at every run for the same three numbers: no dice are thrown."""
+    h = math.sin(i * SC['mix'][0] + r * SC['mix'][1] + salt * SC['mix'][2]) * SC['mix'][3]
+    return h - math.floor(h)
+
 def z_of(s): return -LONG / 2 + s * LONG
+
+def bone_of(s):
+    """The bone of the spine in whose span a share of the length lies."""
+    return max(k for k in range(len(SPINE)) if JOINTS[k] <= clamp(s) or k == 0)
+
+def spine_weights(s):
+    """How the bones of the spine hold a point at a share of the length: one bone alone in the middle of its span, two across
+    a joint, eased from the one to the other, so that the skin bends there and shows no seam. The skull is held by the head alone."""
+    s = clamp(s); k = bone_of(s)
+    def across(j):
+        h = SK['blend01'] * min(JOINTS[j] - JOINTS[j - 1], JOINTS[j + 1] - JOINTS[j])
+        if j == 1: h = min(h, SK['neckBehind01'])
+        t = clamp((s - (JOINTS[j] - h)) / (2 * h))
+        return t * t * (3 - 2 * t)
+    if k + 1 < len(SPINE) and across(k + 1) > 0: w = across(k + 1); return {SPINE[k]: 1 - w, SPINE[k + 1]: w}
+    if k > 0 and across(k) < 1: w = across(k); return {SPINE[k - 1]: 1 - w, SPINE[k]: w}
+    return {SPINE[k]: 1.0}
 
 def nose_round(s):
     """The body closes round at the nose: from a small ring at the tip to the whole section."""
@@ -68,14 +113,26 @@ def top_share(s):
     return lerp(sampled(SHEET['top01'], TAIL_FROM), B['tailTipTop01'], k)
 
 def under_y(s):
-    """The underside: flat under the body, rising under the tail to its tip."""
-    k = clamp((s - TAIL_FROM) / (1 - TAIL_FROM))
-    return -TALL / 2 + B['tailTipUnder01'] * TALL * k ** B['tailEase']
+    """The underside: the chin and the throat off the ground, the belly sagging onto it at the middle of the trunk, the tail lying low."""
+    return GROUND + eased(B['under01'], s) * TALL
+
+def rounds(s):
+    """How square the section is, above its widest line and below: the trunk round, the tail with flat sides."""
+    k = clamp((s - TAIL_FROM) / B['tailFlatOver01'])
+    # The head's top is flat across, the table of the skull, and eases into the round of the trunk over the neck.
+    h = clamp((s - SHEET['headTo01']) / HD['tableEase01'])
+    return lerp(lerp(HD['tableRound'], B['topRound'], h * h * (3 - 2 * h)), B['tailRound'], k), lerp(B['bellyRound'], B['tailRound'], k)
+
+def table_under(s):
+    """How far the skin of the skull lies under the sheet's top edge: on the sheet that edge is the eyes on their ridges, and the table of the skull between them lies lower. Eased in before the eyes and out over the neck."""
+    ease = lambda t: t * t * (3 - 2 * t)
+    a, b = HD['tableFrom01'], HD['tableTo01']
+    return HD['tableUnder01'] * TALL * ease(clamp((s - a[0]) / (a[1] - a[0]))) * (1 - ease(clamp((s - b[0]) / (b[1] - b[0]))))
 
 def section(s):
     """The section of the skin at a share of the length: half width, the underside, the widest line and the top."""
     lo = under_y(s)
-    hi = max(lo + B['thinnest01'] * TALL, -TALL / 2 + SKIN_TALL * top_share(s))
+    hi = max(lo + B['thinnest01'] * TALL, GROUND + SKIN_TALL * top_share(s) - table_under(s))
     return half_width(s), lo, lo + B['bellyShare01'] * (hi - lo), hi
 
 def mouth(s):
@@ -83,15 +140,18 @@ def mouth(s):
     w, lo, mid, hi = section(s)
     r = nose_round(s)
     lo_r, hi_r = mid - (mid - lo) * r, mid + (hi - mid) * r
-    return lo_r + JW['mouth01'] * (hi_r - lo_r), lo_r, hi_r
+    # The line of the mouth rises from the nose to the back of the skull.
+    share = lerp(JW['mouth01'], JW['mouthBack01'], clamp(s / HINGE) ** JW['mouthEase'])
+    return lo_r + share * (hi_r - lo_r), lo_r, hi_r
 
 def skin(s, theta, shrink=1.0, part='upper'):
     """A point of the skin: at a share of the length, and round the spine from the belly's middle (0) over the right side to the top (pi) and on."""
     w, lo, mid, hi = section(s)
     r = nose_round(s) * shrink
     sn, cs = math.sin(theta), -math.cos(theta)
-    x = w * spow(sn, 2 / (B['topRound'] if cs > 0 else B['bellyRound']))
-    y = mid + (hi - mid) * abs(cs) ** (2 / B['topRound']) if cs > 0 else mid - (mid - lo) * abs(cs) ** (2 / B['bellyRound'])
+    top_round, belly_round = rounds(s)
+    x = w * spow(sn, 2 / (top_round if cs > 0 else belly_round))
+    y = mid + (hi - mid) * abs(cs) ** (2 / top_round) if cs > 0 else mid - (mid - lo) * abs(cs) ** (2 / belly_round)
     p = Vector((x * r, mid + (y - mid) * r, z_of(s)))
     # Before the hinge the head is cut along the line of the mouth: the skull above it, the lower jaw, a piece of its own, below.
     if s < HINGE:
@@ -104,10 +164,11 @@ def top_at(s, across01):
     return skin(s, math.pi - across01 * math.pi / 2)
 
 class Shell:
-    """The triangles of one piece, gathered in the layout's frame, each face turned away from a point inside."""
-    def __init__(self): self.v, self.uv, self.f = [], [], []
+    """The faces of the one skin, gathered in the layout's frame, each face turned away from a point inside; each point with the bones that hold it."""
+    def __init__(self, tag='skin'): self.v, self.uv, self.f, self.t, self.w, self.tag, self.bind = [], [], [], [], [], tag, None
     def point(self, p, uv):
-        self.v.append(Vector(p)); self.uv.append(uv); return len(self.v) - 1
+        # Each point keeps the name of what it is a point of (the skin, an eye bump, a nostril, a scute, a tooth, the jaw, a leg): the proof of what shows over the water reads it.
+        self.v.append(Vector(p)); self.uv.append(uv); self.t.append(self.tag); self.w.append(self.bind); return len(self.v) - 1
     def face(self, idx, inside):
         a, b, c = (self.v[i] for i in idx[:3])
         n = (b - a).cross(c - a)
@@ -117,30 +178,30 @@ class Shell:
 
 def body_uv(s, theta): return ((theta % TWO_PI) / TWO_PI * UVS['bodyU01'], s)
 
-def body_piece(sh, k):
-    """The skin of piece k: its rings, a little of each neighbour's length tucked in under them, and a closed end at both."""
-    per = B['rings'] // N
+def body_skin(sh):
+    """The skin of the body: one run of rings from the nose to the tip of the tail, closed at both, each ring held by the bones of the spine at its place."""
     A = B['around']
-    stations = [(i / B['rings'], 1.0) for i in range(k * per, (k + 1) * per + 1)]
-    if k > 0: stations.insert(0, (stations[0][0] - B['jointOverlap01'], B['jointShrink01']))
-    if k < N - 1: stations.append((stations[-1][0] + B['jointOverlap01'], B['jointShrink01']))
+    sh.tag = 'skin'
+    stations = [i / B['rings'] for i in range(B['rings'] + 1)]
     rings = []
-    for s, shrink in stations:
-        s = clamp(s)
+    for s in stations:
+        sh.bind = spine_weights(s)
         # The seam of the skin lies on the belly's middle: its points stand twice, once at each end of u.
-        rings.append([sh.point(skin(s, TWO_PI * j / A, shrink), (j / A * UVS['bodyU01'], s)) for j in range(A + 1)])
+        rings.append([sh.point(skin(s, TWO_PI * j / A), (j / A * UVS['bodyU01'], s)) for j in range(A + 1)])
     for a, (ra, rb) in enumerate(zip(rings, rings[1:])):
-        s = clamp((stations[a][0] + stations[a + 1][0]) / 2)
+        s = (stations[a] + stations[a + 1]) / 2
         inside = Vector((0, section(s)[2], z_of(s)))
         for j in range(A): sh.face([ra[j], ra[j + 1], rb[j + 1], rb[j]], inside)
-    for ring, (s, _), away in ((rings[0], stations[0], 1), (rings[-1], stations[-1], -1)):
-        s = clamp(s)
+    for ring, s, away in ((rings[0], stations[0], 1), (rings[-1], stations[-1], -1)):
+        sh.bind = spine_weights(s)
         centre = Vector((0, section(s)[2], z_of(s)))
         c = sh.point(centre, (UVS['bodyU01'] / 2, s))
         for j in range(A): sh.face([ring[j], ring[j + 1], c], centre + Vector((0, 0, away * LONG / B['rings'])))
 
-def bump(sh, s, across01, long_m, wide_m, tall_m):
-    """A round bump that stands on the top of the skin: an eye or a nostril."""
+def bump(sh, s, across01, long_m, wide_m, tall_m, tag):
+    """A round bump that stands on the top of the skin: an eye, the ridge it sits on, or a nostril."""
+    sh.tag = tag
+    sh.bind = spine_weights(s)  # a bump is held whole as the skin under its middle is: it does not shear
     base = top_at(s, across01)
     sink = Vector((0, -tall_m * HD['bumpSink01'], 0))
     R, A = HD['bumpRings'], HD['bumpAround']
@@ -161,6 +222,8 @@ def bump(sh, s, across01, long_m, wide_m, tall_m):
 
 def scute(sh, s, across01, long01, wide01, tall_m):
     """One keeled scute: its base on the skin, its ridge along the body."""
+    sh.tag = 'scute'
+    sh.bind = spine_weights(s)  # a plate is held whole as the skin under its middle is
     s0, s1 = clamp(s - long01 / 2), clamp(s + long01 / 2)
     corners = [top_at(s0, across01 - wide01 / 2), top_at(s0, across01 + wide01 / 2), top_at(s1, across01 + wide01 / 2), top_at(s1, across01 - wide01 / 2)]
     middle = sum(corners, Vector()) / 4
@@ -195,40 +258,74 @@ def tube(sh, joints, radii, flats, row, v_from, v_to, wide_last=None):
         c = sh.point(p, (u0 + UVS['legsU01'] * use / 2, (row + UVS['legsEdge01'] + use * v) / ROWS))
         for j in range(A): sh.face([ring[j], ring[j + 1], c], lerp(p, inward, LG['capInside01']))
 
-def leg(nodes, name, at01, side, long01, row, toes):
-    """One leg in three parts on pivots: the upper leg on the shoulder or the hip, the lower leg on the elbow or the knee, the foot with its toes on the wrist or the ankle. It lies back along the body, as the animal swims."""
+def limb(sh, joints, radii, flats, wides, row, cuts, names):
+    """One run of rings through the joints of a leg, closed at both ends: no seam at the elbow or the wrist. A ring in the middle
+    of a part is held by that part's bone alone; toward a joint it is shared with the next bone, half and half at the joint itself."""
+    A, M = LG['around'], SK['limbRings']
+    u0 = UVS['bodyU01'] + UVS['legsU01'] * UVS['legsEdge01']
+    use = 1 - 2 * UVS['legsEdge01']
+    h = SK['limbBlend01']
+    last = len(joints) - 2
+    rows = []
+    for i in range(last + 1):
+        for m in range(M + (1 if i == last else 0)):
+            u = m / M
+            bind = {names[i]: 1.0}
+            if u < h and i > 0: k = (1 + u / h) / 2; bind = {names[i]: k, names[i - 1]: 1 - k}
+            elif u > 1 - h and i < last: k = (1 + (1 - u) / h) / 2; bind = {names[i]: k, names[i + 1]: 1 - k}
+            rows.append((lerp(joints[i], joints[i + 1], u), lerp(radii[i], radii[i + 1], u), lerp(flats[i], flats[i + 1], u), lerp(wides[i], wides[i + 1], u), lerp(([0] + cuts)[i], cuts[i], u), bind))
+    rings = []
+    for i, (p, radius, flat, wide, v, bind) in enumerate(rows):
+        along = (rows[min(i + 1, len(rows) - 1)][0] - rows[max(i - 1, 0)][0]).normalized()
+        sidev = along.cross(Vector((0, 1, 0))).normalized()
+        upv = sidev.cross(along).normalized()
+        sh.bind = bind
+        rings.append([sh.point(p + sidev * math.cos(TWO_PI * j / A) * wide + upv * math.sin(TWO_PI * j / A) * radius * flat, (u0 + UVS['legsU01'] * use * j / A, (row + UVS['legsEdge01'] + use * v) / ROWS)) for j in range(A + 1)])
+    for i, (ra, rb) in enumerate(zip(rings, rings[1:])):
+        inside = (rows[i][0] + rows[i + 1][0]) / 2
+        for j in range(A): sh.face([ra[j], ra[j + 1], rb[j + 1], rb[j]], inside)
+    for ring, at, inward in ((rings[0], rows[0], rows[1]), (rings[-1], rows[-1], rows[-2])):
+        sh.bind = at[5]
+        c = sh.point(at[0], (u0 + UVS['legsU01'] * use / 2, (row + UVS['legsEdge01'] + use * at[4]) / ROWS))
+        for j in range(A): sh.face([ring[j], ring[j + 1], c], lerp(at[0], inward[0], LG['capInside01']))
+
+def leg(sh, bones, name, at01, side, long01, row, toes, stance):
+    """One leg under the one skin, on three bones, in the stance of the sheet: the upper part stands out from the flank to the elbow or the knee, the lower part comes down from there to the ground, and the foot lies flat on it, turned out, with its toes spread."""
     w, lo, mid, hi = section(at01)
     long_m = long01 * LONG
     thick = LG['thick01'] * (hi - lo) / 2
-    root = Vector((side * w * LG['rootOut01'], lerp(lo, mid, LG['rootUp01']), z_of(at01)))
-    elbow = root + Vector((side * LG['out01'] * long_m, -LG['down01'] * long_m, LG['elbowBack01'] * long_m))
-    wrist = elbow + Vector((side * LG['wristOut01'] * long_m, LG['wristUp01'] * long_m, LG['wristBack01'] * long_m))
-    pad = wrist + Vector((side * LG['footOut01'] * LG['footLong01'] * LONG, 0, LG['footLong01'] * LONG))
-    joints = [root, elbow, wrist, pad]
     r = [thick * share for share in LG['radii01']]
-    # No part of a leg hangs under the belly's line: the animal lies in the height of its solid.
-    for p, radius in zip(joints, r): p.y = max(p.y, -TALL / 2 + radius)
-    rides = f'piece-{piece_of(at01)}'
+    root = Vector((side * w * LG['rootOut01'], lerp(lo, hi, LG['rootUp01']), z_of(at01)))
+    out, up, back = stance['upper']
+    elbow = root + Vector((side * out, up, back)) * long_m
+    out, back = stance['lower']
+    wrist = elbow + Vector((side * out, 0, back)) * long_m
+    wrist.y = GROUND + r[2]
+    turn = math.radians(stance['footTurnDeg'])
+    pad = wrist + Vector((side * math.sin(turn), 0, -math.cos(turn))) * LG['footLong01'] * LONG
+    pad.y = GROUND + r[3] * LG['footFlat01']
+    joints = [root, elbow, wrist, pad]
+    # No part of a leg hangs under the ground the animal lies on.
+    for p, radius in zip(joints, r): p.y = max(p.y, GROUND + radius)
+    names = [f'{name}-{part}' for part in LG['partNames']]
     cuts = LG['uvCuts01']
-    over = lambda a, b: a + (b - a) * (1 + LG['jointOver01'])  # a part runs a little past its joint, into the next
-    upper = Shell(); tube(upper, [root, over(root, elbow)], r[0:2], [1, 1], row, 0, cuts[0])
-    lower = Shell(); tube(lower, [elbow, over(elbow, wrist)], r[1:3], [1, 1], row, cuts[0], cuts[1])
-    foot = Shell(); tube(foot, [wrist, pad], [r[2], r[3]], [1, LG['footFlat01']], row, cuts[1], cuts[2], wide_last=LG['footWide01'] * LONG / 2)
-    # The toes fan from the end of the foot, each a short tube that runs out to a claw.
+    first = len(sh.v)
+    sh.tag = 'leg'
+    limb(sh, joints, r, [1, 1, 1, LG['footFlat01']], [r[0], r[1], r[2], LG['footWide01'] * LONG / 2], row, cuts[:3], names)
+    # The toes fan from the end of the foot, each a short tube that runs out to a claw; the foot's bone holds them.
+    sh.bind = {names[-1]: 1.0}
     heading = (pad - wrist).normalized()
     across = heading.cross(Vector((0, 1, 0))).normalized()
     for i in range(toes):
         k = (i + 1 / 2) / toes * 2 - 1
         base = pad + across * k * LG['footWide01'] * LONG / 2 * LG['toesAcross01'] - heading * LG['toeLong01'] * LONG * LG['toeInFoot01']
         tip = pad + (heading + across * k * LG['toeSpread01']).normalized() * LG['toeLong01'] * LONG + across * k * LG['footWide01'] * LONG / 2 * LG['toesAcross01']
-        tip.y = max(tip.y - LG['toeDown01'] * LG['toeLong01'] * LONG, -TALL / 2)
-        tube(foot, [base, tip], [r[3] * LG['toeThick01'], r[3] * LG['clawThick01']], [1, 1], row, cuts[2], 1)
-    # Where a part runs past its joint it would dip under the belly's line by a millimetre or two: every point of a leg is held to the underside of the solid.
-    for part in (upper, lower, foot):
-        for v in part.v: v.y = max(v.y, -TALL / 2)
-    nodes.append((f'{name}-upper', root, upper, rides))
-    nodes.append((f'{name}-lower', elbow, lower, rides))
-    nodes.append((f'{name}-foot', wrist, foot, rides))
+        tip.y = max(tip.y - LG['toeDown01'] * LG['toeLong01'] * LONG, GROUND)
+        tube(sh, [base, tip], [r[3] * LG['toeThick01'], r[3] * LG['clawThick01']], [1, 1], row, cuts[2], 1)
+    # Every point of a leg is held to the ground the animal lies on.
+    for v in sh.v[first:]: v.y = max(v.y, GROUND)
+    rides = SPINE[bone_of(at01)]
+    for bone, head, tail, parent in zip(names, joints, joints[1:], [rides] + names): bones.append((bone, head, tail, parent))
 
 def tooth(sh, base, tall_m, wide_m, uv):
     """One tooth: a small cone that stands on the line of the mouth; down from the skull, up from the lower jaw."""
@@ -237,9 +334,10 @@ def tooth(sh, base, tall_m, wide_m, uv):
     inside = base + Vector((0, tall_m * JW['toothInside01'], 0))
     for j in range(len(ring)): sh.face([ring[j], ring[(j + 1) % len(ring)], tip], inside)
 
-def jaw_piece():
-    """The lower jaw: the part of the head under the line of the mouth, a piece of its own that hangs on its hinge, with its teeth."""
-    sh = Shell()
+def jaw_piece(sh):
+    """The lower jaw: the part of the head under the line of the mouth, held whole by its own bone, which hangs on the hinge; with its teeth."""
+    sh.tag = 'jaw'
+    sh.bind = {JAW: 1.0}
     A = B['around']
     u0 = UVS['bodyU01'] + UVS['legsU01'] * UVS['legsEdge01']
     use = 1 - 2 * UVS['legsEdge01']
@@ -253,40 +351,51 @@ def jaw_piece():
     for ring, s, away in ((rings[0], stations[0], 1), (rings[-1], stations[-1], -1)):
         c = sh.point(middle(s), uv(s, A / 2))
         for j in range(A): sh.face([ring[j], ring[j + 1], c], middle(s) + Vector((0, 0, away * LONG / B['rings'])))
-    return sh
 
-def teeth(upper, lower):
+def teeth(sh):
     """The teeth along the line of the mouth: those of the skull point down and show beside the lower jaw; those of the lower jaw point up inside the skull's edge and show when the jaw opens."""
     n = JW['teeth']
+    sh.tag = 'tooth'
     for i in range(n):
         for side in SIDES:
             s = lerp(JW['teethFrom01'], JW['teethTo01'], (i + 1 / 2) / n) * HINGE
             x = half_width(s) * nose_round(s)
             tall = JW['toothTall01'] * TALL * lerp(1, JW['toothBackTall01'], i / n)
-            tooth(upper, Vector((side * x * JW['teethOut01'], mouth(s)[0], z_of(s))), -tall, JW['toothWide01'] * TALL, body_uv(s, math.pi + side * math.pi / 2))
+            sh.bind = spine_weights(s)
+            tooth(sh, Vector((side * x * JW['teethOut01'], mouth(s)[0], z_of(s))), -tall, JW['toothWide01'] * TALL, body_uv(s, math.pi + side * math.pi / 2))
             s2 = lerp(JW['teethFrom01'], JW['teethTo01'], (i + 1) / n) * HINGE
             x2 = half_width(s2) * nose_round(s2) * JW['narrow01']
-            tooth(lower, Vector((side * x2 * JW['teethOut01'], mouth(s2)[0] - JW['gap01'] * TALL, z_of(s2))), tall * JW['lowerToothTall01'], JW['toothWide01'] * TALL,
+            sh.bind = {JAW: 1.0}
+            tooth(sh, Vector((side * x2 * JW['teethOut01'], mouth(s2)[0] - JW['gap01'] * TALL, z_of(s2))), tall * JW['lowerToothTall01'], JW['toothWide01'] * TALL,
                   (UVS['bodyU01'] + UVS['legsU01'] / 2, (LEGS + 1 / 2) / ROWS))
 
-def piece_of(s): return min(N - 1, int(clamp(s) * N))
-
 def build():
-    """Every node of the file: (its name, its pivot in the animal's frame, its shell, the piece of the body it rides on or None)."""
-    shells = [Shell() for _ in range(N)]
-    for k in range(N): body_piece(shells[k], k)
+    """The one skin, and the skeleton under it: each bone as (its name, its head and its tail in the animal's frame, the bone it hangs on or None)."""
+    sh = Shell()
+    body_skin(sh)
+    # What shows over the water: the two eyes on their ridges, the nostrils, and the plates of the back and the tail.
     eye = SHEET['eyeAt01']
     for side in SIDES:
         w_eye = half_width(eye)
-        bump(shells[piece_of(eye)], eye, side * HD['eyeOut01'], HD['eyeLong01'] * LONG, HD['eyeWide01'] * w_eye * 2, HD['eyeTall01'] * TALL)
+        # The raised ridge over the eye, running forward along the skull, and the eye on it.
+        bump(sh, eye + HD['browAhead01'], side * HD['eyeOut01'], HD['browLong01'] * LONG, HD['browWide01'] * w_eye * 2, HD['browTall01'] * TALL, 'eye')
+        bump(sh, eye, side * HD['eyeOut01'], HD['eyeLong01'] * LONG, HD['eyeWide01'] * w_eye * 2, HD['eyeTall01'] * TALL, 'eye')
         w_nose = half_width(HD['nostrilAt01']) * nose_round(HD['nostrilAt01'])
-        bump(shells[piece_of(HD['nostrilAt01'])], HD['nostrilAt01'], side * HD['nostrilOut01'], HD['nostrilLong01'] * LONG, HD['nostrilWide01'] * w_nose * 2, HD['nostrilTall01'] * TALL)
+        bump(sh, HD['nostrilAt01'], side * HD['nostrilOut01'], HD['nostrilLong01'] * LONG, HD['nostrilWide01'] * w_nose * 2, HD['nostrilTall01'] * TALL, 'nostril')
     step = (SC['to01'] - SC['from01']) / SC['alongCount']
     for i in range(SC['alongCount']):
         s = SC['from01'] + (i + 0.5) * step
+        if SC['neckGap01'][0] <= s < SC['neckGap01'][1]: continue  # the bare ring of skin between the plates of the neck and the rows of the back
         if s < SC['crestFrom01']:
-            rows = [(-1 + (2 * r + 1) / SC['rowsAcross']) * SC['rowsReach01'] for r in range(SC['rowsAcross'])]
-            wide, tall = 2 * SC['rowsReach01'] / SC['rowsAcross'] * SC['wide01'], SC['tall01'] * TALL
+            # The rows of the back: the plates grow from the neck to the middle of the back and shrink to the hips, the middle rows stand higher
+            # than the outer ones, each differs a little from its neighbour, and here and there one is missing: the rows stand broken.
+            grow = lerp(SC['smallest01'], 1, math.sin(math.pi * clamp((s - SC['from01']) / (SC['crestFrom01'] - SC['from01']))) ** SC['growEase'])
+            for r in range(SC['rowsAcross']):
+                across = (-1 + (2 * r + 1) / SC['rowsAcross']) * SC['rowsReach01']
+                if chance(i, r, 0) < SC['gaps01']: continue
+                size = grow * lerp(SC['edgeTall01'], 1, 1 - abs(across) / SC['rowsReach01']) * (1 + SC['differ01'] * (2 * chance(i, r, 1) - 1))
+                scute(sh, s, across, step * SC['long01'] * lerp(SC['shortest01'], 1, grow), 2 * SC['rowsReach01'] / SC['rowsAcross'] * SC['wide01'], SC['tall01'] * TALL * size)
+            continue
         elif s < SC['oneCrestFrom01']:
             k = (s - SC['crestFrom01']) / (SC['oneCrestFrom01'] - SC['crestFrom01'])
             off = lerp(SC['rowsReach01'] / 2, SC['crestOff01'], k)
@@ -294,21 +403,27 @@ def build():
         else:
             k = (s - SC['oneCrestFrom01']) / (SC['to01'] - SC['oneCrestFrom01'])
             rows, wide, tall = [0.0], SC['oneCrestWide01'], lerp(SC['crestTall01'], SC['tipCrestTall01'], k) * TALL
-        for across in rows: scute(shells[piece_of(s)], s, across, step * SC['long01'], wide, tall)
-    jaw = jaw_piece()
-    teeth(shells[piece_of(HINGE / 2)], jaw)
-    nodes = [(f'piece-{k}', Vector((0, 0, z_of((k + 0.5) / N))), sh, None) for k, sh in enumerate(shells)]
-    nodes.append(('jaw', Vector((0, mouth(HINGE)[0], z_of(HINGE))), jaw, f'piece-{piece_of(HINGE / 2)}'))
+        for across in rows: scute(sh, s, across, step * SC['long01'], wide, tall)
+    jaw_piece(sh)
+    teeth(sh)
+    # The skeleton: the spine and the tail as one chain along the spine's line, from the nose to the tip of the tail; the lower jaw on the head; a leg of three bones on the bone of the spine at its shoulder or its hip.
+    spine_at = lambda j: Vector((0, 0, z_of(JOINTS[j])))
+    bones = [(name, spine_at(k), spine_at(k + 1), SPINE[k - 1] if k else None) for k, name in enumerate(SPINE)]
+    bones.append((JAW, Vector((0, mouth(HINGE)[0], z_of(HINGE))), Vector((0, mouth(JW['from01'] * HINGE)[0], z_of(JW['from01'] * HINGE))), SPINE[bone_of(HINGE)]))
     trunk = TAIL_FROM - SHEET['headTo01']
     row = 0
     for pair, at_trunk, long01, toes in (('front', LG['frontAtTrunk01'], LG['frontLong01'], LG['frontToes']), ('hind', LG['hindAtTrunk01'], LG['hindLong01'], LG['hindToes'])):
+        stance = LG[f'{pair}Stance']
         for side, side_name in zip(SIDES, LG['sideNames']):
-            leg(nodes, f'leg-{pair}-{side_name}', SHEET['headTo01'] + at_trunk * trunk, side, long01, row, toes); row += 1
-    return nodes
+            leg(sh, bones, f'leg-{pair}-{side_name}', SHEET['headTo01'] + at_trunk * trunk, side, long01, row, toes, stance); row += 1
+    return sh, bones
 
 def to_blender(p): return (p[0], -p[2], p[1])
 
-def make_objects(nodes):
+TO_BLENDER = Matrix(((1, 0, 0, 0), (0, 0, -1, 0), (0, 1, 0, 0), (0, 0, 0, 1)))  # the layout's frame (+y up, -z ahead) into Blender's (+z up, +y ahead)
+
+def make_objects(sh, bones):
+    """The one mesh and its skeleton in Blender: a group of points for each bone, with its weights, and the skeleton set on the mesh."""
     for ob in list(bpy.data.objects): bpy.data.objects.remove(ob, do_unlink=True)
     mat = bpy.data.materials.new(MATERIAL)
     mat.use_nodes = True
@@ -316,21 +431,37 @@ def make_objects(nodes):
     bsdf = mat.node_tree.nodes['Principled BSDF']
     bsdf.inputs['Base Color'].default_value = (clay[0], clay[1], clay[2], 1)
     bsdf.inputs['Roughness'].default_value = PR['render']['clayRough01']
-    objects = []
-    for name, pivot, sh, _ in nodes:
-        me = bpy.data.meshes.new(name)
-        me.from_pydata([to_blender(v - pivot) for v in sh.v], [], sh.f)
-        uv = me.uv_layers.new(name='UVMap')
-        for poly in me.polygons:
-            poly.use_smooth = True
-            for li in poly.loop_indices: uv.data[li].uv = sh.uv[me.loops[li].vertex_index]
-        me.materials.append(mat)
-        me.validate(); me.update()
-        ob = bpy.data.objects.new(name, me)
-        ob.location = to_blender(pivot)
-        bpy.context.scene.collection.objects.link(ob)
-        objects.append(ob)
-    return objects
+    me = bpy.data.meshes.new(UNIT)
+    me.from_pydata([to_blender(v) for v in sh.v], [], sh.f)
+    uv = me.uv_layers.new(name='UVMap')
+    for poly in me.polygons:
+        poly.use_smooth = True
+        for li in poly.loop_indices: uv.data[li].uv = sh.uv[me.loops[li].vertex_index]
+    me.materials.append(mat)
+    me.update()
+    if len(me.vertices) != len(sh.v): raise RuntimeError('the mesh does not hold the points as they were built')
+    skin_ob = bpy.data.objects.new(UNIT, me)
+    bpy.context.scene.collection.objects.link(skin_ob)
+    arm = bpy.data.armatures.new(SK['name'])
+    rig = bpy.data.objects.new(SK['name'], arm)
+    bpy.context.scene.collection.objects.link(rig)
+    bpy.context.view_layer.objects.active = rig
+    bpy.ops.object.mode_set(mode='EDIT')
+    made = {}
+    for name, head, tail, parent in bones:
+        b = arm.edit_bones.new(name)
+        b.head, b.tail, b.roll = to_blender(head), to_blender(tail), 0
+        if parent: b.parent = made[parent]; b.use_connect = False
+        made[name] = b
+    bpy.ops.object.mode_set(mode='OBJECT')
+    groups = {name: skin_ob.vertex_groups.new(name=name) for name, _, _, _ in bones}
+    for i, bind in enumerate(sh.w):
+        if abs(sum(bind.values()) - 1) > SK['weightSlack']: raise RuntimeError(f'point {i} is not held whole: {bind}')
+        for name, w in bind.items():
+            if w > 0: groups[name].add([i], w, 'REPLACE')
+    skin_ob.parent = rig
+    mod = skin_ob.modifiers.new(SK['name'], 'ARMATURE'); mod.object = rig
+    return skin_ob, rig
 
 def export(objects, folder):
     os.makedirs(folder, exist_ok=True)
@@ -338,9 +469,59 @@ def export(objects, folder):
     bpy.ops.object.select_all(action='DESELECT')
     for ob in objects: ob.select_set(True)
     bpy.context.view_layer.objects.active = objects[0]
-    bpy.ops.export_scene.gltf(filepath=file, export_format='GLB', use_selection=True, export_yup=True, export_apply=True, export_tangents=True,
+    bpy.ops.export_scene.gltf(filepath=file, export_format='GLB', use_selection=True, export_yup=True, export_tangents=True, export_skins=True,
                               export_extras=False, export_animations=False, export_cameras=False, export_lights=False)
     return file
+
+def file_bones(file):
+    """What the written file holds, read back from it: its skins, and each joint of the first as the file has it at rest: its name, the joint it hangs on, and its place and its turn in that joint's frame (glTF: x, y, z and x, y, z, w)."""
+    with open(file, 'rb') as f:
+        f.seek(struct.calcsize('<4sII'))
+        size, _ = struct.unpack('<I4s', f.read(struct.calcsize('<I4s')))
+        doc = json.loads(f.read(size).decode('utf8'))
+    skins = doc.get('skins', [])
+    joints = skins[0]['joints'] if skins else []
+    on = {child: i for i, node in enumerate(doc['nodes']) for child in node.get('children', [])}
+    rows = {}
+    for i in joints:
+        node = doc['nodes'][i]
+        rows[node['name']] = {'on': doc['nodes'][on[i]]['name'] if on.get(i) in joints else None, 'p': node.get('translation', [0, 0, 0]), 'q': node.get('rotation', [0, 0, 0, 1])}
+    outer = [doc['nodes'][on[i]] for i in joints if i in on and on[i] not in joints]
+    still = all(k not in node for node in outer for k in ('translation', 'rotation', 'scale', 'matrix'))
+    return {'skins': len(skins), 'meshes': len(doc.get('meshes', [])), 'bones': rows, 'outerStill': still, 'materials': [m['name'] for m in doc.get('materials', [])]}
+
+def bones_for_the_page(rows, pose):
+    """A pose as the page takes it (engine_builder, Dec 3, 2026, 9:24 AM MT): for each bone its turn q and its place p in the frame of the bone it hangs on, as glTF holds a node. The file's rest values carry each bone to where it stands at rest; the pose carries it on from there."""
+    def local(row): return Matrix.Translation(Vector(row['p'])) @ Quaternion((row['q'][3], row['q'][0], row['q'][1], row['q'][2])).to_matrix().to_4x4()
+    rest = {}
+    def rest_of(name):
+        if name not in rest: rest[name] = (rest_of(rows[name]['on']) if rows[name]['on'] else Matrix.Identity(4)) @ local(rows[name])
+        return rest[name]
+    out = {}
+    for name, row in rows.items():
+        mine = pose[name] @ rest_of(name)
+        m = ((pose[row['on']] @ rest_of(row['on'])).inverted() @ mine) if row['on'] else mine
+        q = m.to_quaternion()
+        out[name] = {'q': [round(c, 6) for c in (q.x, q.y, q.z, q.w)], 'p': [round(c, 5) for c in m.to_translation()]}
+    return out
+
+def pose_of(nose_up, pitches):
+    """The skeleton posed: the nose lifted by nose_up, each bone of the spine pitched in turn (its front end over its rear end), the chain unbroken and no bone stretched;
+    the jaw and the legs carried by the bones they hang on. Gives, for each bone, the turn and the move that carry a point of the animal at rest to where the bone takes it."""
+    pose, at = {}, Vector((0, nose_up, z_of(JOINTS[0])))
+    for k, name in enumerate(SPINE):
+        m = Matrix.Translation(at) @ Matrix.Rotation(pitches[k], 4, 'X') @ Matrix.Translation(-Vector((0, 0, z_of(JOINTS[k]))))
+        pose[name] = m
+        at = m @ Vector((0, 0, z_of(JOINTS[k + 1])))
+    for name, _, _, parent in BONES:
+        if name not in pose: pose[name] = pose[parent]
+    return pose
+
+def held(v, bind, pose):
+    """Where the skin's point stands under a pose: each bone that holds it carries it, and the point lies between, by their weights."""
+    p = Vector()
+    for name, w in bind.items(): p += (pose[name] @ v) * w
+    return p
 
 def flat_plane(name, y, colour, half, rough):
     me = bpy.data.meshes.new(name)
@@ -374,6 +555,66 @@ def meeting():
     eye = into((stop[0], stop[1] + CFG['walk']['eyeHeightM'], stop[2]))
     return {'eye': eye, 'look': Vector((0, 0, 0)), 'waterY': area['water_level_y'] - centre.y, 'bedY': area['bed_y'] - centre.y, 'farM': far, 'area': area['id'], 'fovDeg': CFG['formats']['captureFovDegrees']}
 
+def afloat(sh, water_y):
+    """The rest pose in the water, set in the skeleton (kit/02-SUBJECT.md: only the eye bumps, the nostrils and a broken row of scute tips show above it; the lead's rulings of Dec 3, 2026, 9:00 and 9:12 AM MT: no solid moved).
+    The head's bone is pitched, the nose up, until an eye and a nostril stand at one height, and the nose is lifted until the water stands at awash01 of their height; the bones of the trunk and the tail run on from the neck,
+    pitched until the highest point of the skin of the back lies skinUnderM under the water, so that only the tips of the highest plates stand out of it; tailPitchDeg more is given to each bone of the tail in turn.
+    Returns the pose, and what is dry under it: by kind of point, and by kind and the bone that holds it most, how many points, the highest of them over the water and from where to where along the length they lie."""
+    def solve(f, a, b):
+        """Where f crosses nought between a and b: halved FL['halvings'] times."""
+        fa = f(a)
+        for _ in range(FL['halvings']):
+            m = (a + b) / 2
+            if (f(m) > 0) == (fa > 0): a = m
+            else: b = m
+        return (a + b) / 2
+    probe = lambda s, across01, tall_m: (top_at(s, across01) + Vector((0, tall_m, 0)), spine_weights(s))
+    eye = probe(SHEET['eyeAt01'], HD['eyeOut01'], HD['eyeTall01'] * TALL * (HD['bumpRise01'] - HD['bumpSink01']) * FL['awash01'])
+    nostril = probe(HD['nostrilAt01'], HD['nostrilOut01'], HD['nostrilTall01'] * TALL * (HD['bumpRise01'] - HD['bumpSink01']) * FL['awash01'])
+    # The skin of the back and the tail: every point of the skin that the head's bone does not hold.
+    back = [(v, bind) for v, bind, tag in zip(sh.v, sh.w, sh.t) if tag == 'skin' and SK['head'] not in bind]
+    tail = math.radians(FL['tailPitchDeg'])
+    def pitches(head_pitch, trunk_pitch):
+        return [head_pitch] + [trunk_pitch] * SK['trunkBones'] + [trunk_pitch + tail * (i + 1) for i in range(SK['tailBones'])]
+    high = lambda pr, head_pitch, trunk_pitch, nose_up: held(pr[0], pr[1], pose_of(nose_up, pitches(head_pitch, trunk_pitch))).y
+    most = math.radians(FL['mostPitchDeg'])
+    head_pitch = solve(lambda a: high(eye, a, 0, 0) - high(nostril, a, 0, 0), 0, most)
+    nose_up = water_y - high(eye, head_pitch, 0, 0)
+    def back_over(a):
+        pose = pose_of(nose_up, pitches(head_pitch, a))
+        return max(held(v, bind, pose).y for v, bind in back) - (water_y - FL['skinUnderM'])
+    trunk_pitch = solve(back_over, -most, most)
+    turned = pitches(head_pitch, trunk_pitch)
+    pose = pose_of(nose_up, turned)
+    posed = [held(v, bind, pose) for v, bind in zip(sh.v, sh.w)]
+    by_kind, by_bone = {}, {}
+    for v, p, tag, bind in zip(sh.v, posed, sh.t, sh.w):
+        over = p.y - water_y
+        if over <= 0: continue
+        at01 = (v.z + LONG / 2) / LONG
+        for rows, key in ((by_kind, tag), (by_bone, f'{tag} on {max(bind, key=bind.get)}')):
+            row = rows.setdefault(key, {'points': 0, 'highestM': 0.0, 'from01': 1.0, 'to01': 0.0})
+            row['points'] += 1; row['highestM'] = round(max(row['highestM'], over), 4)
+            row['from01'], row['to01'] = round(min(row['from01'], at01), 3), round(max(row['to01'], at01), 3)
+    joints = [(pose[SPINE[min(j, len(SPINE) - 1)]] @ Vector((0, 0, z_of(JOINTS[j])))).y for j in range(len(JOINTS))]
+    return {'pose': pose, 'posed': posed, 'noseUp': nose_up, 'pitches': turned, 'joints': joints, 'byKind': by_kind, 'byBone': by_bone, 'low': min(p.y for p in posed)}
+
+def set_pose(rig, pose):
+    """Sets the bones of the skeleton in Blender as a pose has them (None: at rest), each by its name, the bone it hangs on before it."""
+    for name, _, _, _ in BONES:
+        pb = rig.pose.bones[name]
+        rest = rig.data.bones[name].matrix_local
+        pb.matrix = (TO_BLENDER @ pose[name] @ TO_BLENDER.inverted() @ rest) if pose else rest
+        bpy.context.view_layer.update()
+
+def skin_follows(skin_ob, rig, rest):
+    """The proof that the file's skin does what the code says: the skeleton is set in the rest pose in Blender, and each point of the skin as Blender bends it is held against where the code's own sum puts it. Gives the farthest apart, in metres."""
+    set_pose(rig, rest['pose'])
+    shown = skin_ob.evaluated_get(bpy.context.evaluated_depsgraph_get())
+    worst = max((shown.matrix_world @ shown.data.vertices[i].co - Vector(to_blender(p))).length for i, p in enumerate(rest['posed']))
+    set_pose(rig, None)
+    return worst
+
 def render(png):
     R = PR['render']
     name = flag('view', R['view'])
@@ -390,26 +631,24 @@ def render(png):
         wide_m = LONG * W / (SHEET['animalToPx'] - SHEET['animalFromPx'])
         cam.type = 'ORTHO'; cam.ortho_scale = wide_m
         z = -LONG / 2 + ((W / 2 - SHEET['animalFromPx']) / W) * wide_m
-        y = -TALL / 2 + ((sum(SHEET['groundPx']) / 2 - H / 2) / W) * wide_m
+        y = GROUND + ((sum(SHEET['groundPx']) / 2 - H / 2) / W) * wide_m
         look = Vector((0, y, z))
         tilt = math.radians(view['tiltDeg'])
         eye = look + Vector((-math.cos(tilt), math.sin(tilt), 0)) * view['backM']
-        flat_plane('floor', -TALL / 2, R['floor'], half, 1)
+        flat_plane('floor', GROUND, R['floor'], half, 1)
     elif view.get('from') == 'meeting':
-        m = meeting()
+        m = MEET
         eye, look = m['eye'], m['look']
         cam.sensor_fit = 'VERTICAL'; cam.angle_y = math.radians(m['fovDeg'])
         flat_plane('bed', m['bedY'], R['floor'], half, 1)
         flat_plane('water', m['waterY'], view['water'], half, view['waterRough01'])
-        tops = {name: max(v.y for v in sh.v) - m['waterY'] for name, _, sh, _ in nodes}
-        eye_top = top_at(SHEET['eyeAt01'], HD['eyeOut01']).y + HD['eyeTall01'] * TALL * (HD['bumpRise01'] - HD['bumpSink01']) - m['waterY']
-        nostril_top = top_at(HD['nostrilAt01'], HD['nostrilOut01']).y + HD['nostrilTall01'] * TALL * (HD['bumpRise01'] - HD['bumpSink01']) - m['waterY']
-        print(f"{UNIT}: over the water (+) or under it (-), in metres, at the heights of world/layout.json: the highest point of the back {max(tops.values()):+.3f}, the top of an eye bump {eye_top:+.3f}, the top of a nostril {nostril_top:+.3f}")
+        # The animal lies in its rest pose in the water: the bones are set, each by its name, as the rig will set them, and the skin follows.
+        set_pose(RIG, REST['pose'])
         print(f"{UNIT}: the meeting: the stop of area {m['area']}, {m['farM']:.2f} m from the line; the eye at {tuple(round(c, 2) for c in eye)} in the animal's frame; the water {m['waterY']:.2f} m over the animal's middle; fov {m['fovDeg']}")
     else:
         cam.lens = view['lensMm']
         eye, look = Vector(view['eyeAt']), Vector(view['lookAt'])
-        flat_plane('floor', -TALL / 2, R['floor'], half, 1)
+        flat_plane('floor', GROUND, R['floor'], half, 1)
     eye, look = Vector(to_blender(eye)), Vector(to_blender(look))
     ob.location = eye
     ob.rotation_euler = (look - eye).to_track_quat('-Z', 'Y').to_euler()
@@ -425,16 +664,38 @@ def render(png):
     sc.render.filepath = os.path.abspath(png)
     bpy.ops.render.render(write_still=True)
 
-nodes = build()
-objects = make_objects(nodes)
-shells = [sh for _, _, sh, _ in nodes]
+SKIN, BONES = build()
+SKIN_OB, RIG = make_objects(SKIN, BONES)
+MEET = meeting()
+REST = afloat(SKIN, MEET['waterY'])
 out = flag('out')
 if out:
-    file = export(objects, os.path.abspath(out))
-    # What the rig needs of the file and cannot read on the page: each node, the piece of the body it rides on and where its pivot stands in the animal's frame.
-    rest = [{'name': name, 'rides': rides, 'pivot': [round(c, 5) for c in pivot]} for name, pivot, _, rides in nodes]
-    json.dump({'nodes': rest}, open(os.path.join(os.path.abspath(out), f'{UNIT}.nodes.json'), 'w', encoding='utf8'), indent=2)
-    every = [v for sh in shells for v in sh.v]
-    spans = [max(v[i] for v in every) - min(v[i] for v in every) for i in range(3)]
-    print(f'{UNIT}: {file}, {os.path.getsize(file)} bytes, {N} pieces of the body in {len(nodes)} nodes, {sum(sh.tris() for sh in shells)} triangles; the solid of world/layout.json is {WIDE} x {TALL} x {LONG} m, the points built span {spans[0]:.3f} x {spans[1]:.3f} x {spans[2]:.3f} m')
+    file = export([SKIN_OB, RIG], os.path.abspath(out))
+    apart = skin_follows(SKIN_OB, RIG, REST)
+    HELD = file_bones(file)
+    if HELD['skins'] != 1 or HELD['meshes'] != 1 or not HELD['outerStill'] or sorted(HELD['bones']) != sorted(name for name, _, _, _ in BONES):
+        raise RuntimeError(f"the file is not one skin over the skeleton built: {HELD['skins']} skins, {HELD['meshes']} meshes, bones {sorted(HELD['bones'])}, what the skeleton hangs on stands still: {HELD['outerStill']}")
+    # The rest places the file holds are those the script built: each bone's head, through the bones it hangs on.
+    def stands(name): return (stands(HELD['bones'][name]['on']) if HELD['bones'][name]['on'] else Matrix.Identity(4)) @ Matrix.Translation(Vector(HELD['bones'][name]['p'])) @ Quaternion((HELD['bones'][name]['q'][3], *HELD['bones'][name]['q'][:3])).to_matrix().to_4x4()
+    off = max((stands(name).to_translation() - head).length for name, head, _, _ in BONES)
+    # What the rig needs of the file and cannot read on the page: each bone, the bone it hangs on, where its two ends stand in the animal's frame at rest; and the rest pose in the water.
+    rnd = lambda v: [round(c, 5) for c in v]
+    json.dump({'skin': UNIT, 'skeleton': SK['name'], 'material': HELD['materials'],
+               'bones': [{'name': name, 'on': parent, 'head': rnd(head), 'tail': rnd(tail), 'rest': {'p': HELD['bones'][name]['p'], 'q': HELD['bones'][name]['q']}} for name, head, tail, parent in BONES],
+               'afloat': {'noseUpM': round(REST['noseUp'], 4), 'pitchDeg': {name: round(math.degrees(a), 3) for name, a in zip(SPINE, REST['pitches'])}, 'jointsUpM': [round(u, 4) for u in REST['joints']], 'bones': bones_for_the_page(HELD['bones'], REST['pose']),
+                          'waterOverMiddleM': round(MEET['waterY'], 4), 'dry': REST['byBone'], 'skinFollowsWithinM': round(apart, 6)}},
+              open(os.path.join(os.path.abspath(out), f'{UNIT}.skeleton.json'), 'w', encoding='utf8'), indent=2)
+    low_high = [(min(v[i] for v in SKIN.v), max(v[i] for v in SKIN.v)) for i in range(3)]
+    spans = [b - a for a, b in low_high]
+    half = (WIDE / 2, SOLID_TALL / 2, LONG / 2)
+    past = [max(0.0, -half[i] - low_high[i][0], low_high[i][1] - half[i]) for i in range(3)]
+    two = sum(1 for bind in SKIN.w if len([w for w in bind.values() if w > 0]) > 1)
+    print(f'{UNIT}: {file}, {os.path.getsize(file)} bytes: one skin of {len(SKIN.v)} points and {SKIN.tris()} triangles over a skeleton of {len(BONES)} bones ({", ".join(name for name, _, _, _ in BONES)}); {two} points are held by two bones, the rest by one; the solid of world/layout.json is {WIDE} x {SOLID_TALL} x {LONG} m, the points built span {spans[0]:.3f} x {spans[1]:.3f} x {spans[2]:.3f} m and pass it by {past[0]:.3f} m to a side, {past[1]:.3f} m up or down and {past[2]:.3f} m along; the spine\'s line (the bones of the spine at rest) lies on the solid\'s middle line, from end to end of it')
+    print(f"{UNIT}: afloat, set in the skeleton: the nose lifted {REST['noseUp']:+.3f} m; the bones pitched, the front end over the rear, by {', '.join(f'{name} {math.degrees(a):.2f}' for name, a in zip(SPINE, REST['pitches']))} degrees; the joints stand, from the nose to the tip of the tail, {', '.join(f'{u:+.3f}' for u in REST['joints'])} m over the animal's middle at rest; the water stands {MEET['waterY']:+.3f} m over it and the bed {MEET['bedY']:+.3f} m; the lowest point lies {REST['low'] - MEET['bedY']:+.3f} m over the bed")
+    print(f"{UNIT}: read back from the file: {HELD['skins']} skin on {HELD['meshes']} mesh, material {', '.join(HELD['materials'])}, {len(HELD['bones'])} joints, each named as built and hung on the bone built for it: {all(HELD['bones'][name]['on'] == parent for name, _, _, parent in BONES)}; each bone's rest place in the file lies within {off * 1000:.3f} mm of the head the script built")
+    print(f"{UNIT}: afloat: the skin as Blender bends it under that pose lies within {apart * 1000:.3f} mm of where the code's sum puts each of its {len(SKIN.v)} points")
+    for tag in sorted(set(SKIN.t)):
+        row = REST['byKind'].get(tag)
+        print(f"{UNIT}: afloat: {tag}: " + (f"{row['points']} points dry, the highest {row['highestM'] * 1000:.0f} mm over the water, from {row['from01']} to {row['to01']} of the length" if row else 'wholly under the water'))
+    print(f"{UNIT}: afloat: dry, by kind and bone: " + ', '.join(f"{name} ({row['points']} points, to {row['highestM'] * 1000:.0f} mm, {row['from01']} to {row['to01']})" for name, row in REST['byBone'].items()) + '; nothing else is dry')
 if flag('render'): render(flag('render')); print(f'{UNIT}: render {flag("render")}')
