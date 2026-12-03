@@ -1222,7 +1222,10 @@ describe('the one flat boat (the manager\'s ruling of Dec 3, 2026, 2:20 PM MT, i
     // No shape of the ground bears its name either: the ground stands in every state.
     expect(JSON.stringify(system.ground?.(sources)).includes(JSON.stringify(boat.name))).toBe(false);
     // The switch goes by the table's state alone, so the landing's folder reads the same answer in the same tick whatever else the slot holds.
-    for (const state of everyState) expect(boatLeftLanding({ at: state.id }, world), state.id).toBe(boatLeftLanding({ ...at(state.id), boatM: length, kept: true }, world));
+    for (const state of everyState) {
+      const other: EscapeSlot = { ...at(state.id), boatM: length, kept: true };
+      expect(boatLeftLanding({ at: state.id }, world), state.id).toBe(boatLeftLanding(other, world));
+    }
   });
   it('fails on a broken copy: a boat that waits in every state, as it was built; one a state early; one a state late; a floor left under the way in; a reach left; a switch that never falls', () => {
     const ok = (slot: EscapeSlot): boolean => boatLeftLanding(slot, world);
