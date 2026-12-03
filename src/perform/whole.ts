@@ -52,17 +52,19 @@ export function routeActs(p: Performer): Input[] {
  * hang dead on the axis and the round door stands at its last gap: there the way goes along the wall on the gap's
  * side, the logged line of the way in turned round, and through the middle of the gap.
  */
-function wayPoints(p: Performer): { points: Vec3[]; gap: Vec3[]; stops: number[] } {
+function wayPoints(p: Performer): { points: Vec3[]; gap: Vec3[]; stops: number[]; sights: (Vec3 | null)[] } {
   const sources = p.world.sources;
   const out: Vec3[] = [];
   // Beside each point of the way, the seconds the layout has the walker stop at it (`stop_s`), 0 where it has none.
   const stops: number[] = [];
+  // And what the words of its stop have him look at there, null where they name nothing that stands in the layout.
+  const sights: (Vec3 | null)[] = [];
   const through: Vec3[] = [];
   const areas = p.world.table.areas;
   areas.forEach((area, k) => {
     const found = sources.layout.areas.find((a) => a.unit === area.unit);
     const path: Vec3[] = (found?.path ?? []).map((point) => [point.p[0], point.p[1], point.p[2]]);
-    if (k < areas.length - 1) { out.push(...path); stops.push(...(found?.path ?? []).map((point) => (point as { stop_s?: number }).stop_s ?? 0)); return; }
+    if (k < areas.length - 1) { out.push(...path); stops.push(...(found?.path ?? []).map((point) => (point as { stop_s?: number }).stop_s ?? 0)); sights.push(...(found?.path ?? []).map((point) => sightOf(found, point))); return; }
     const run = logRunOf(sources);
     const gap = gapPoint(sources, 0);
     const side = Math.sign(gap[0]) || 1;
@@ -82,15 +84,31 @@ function wayPoints(p: Performer): { points: Vec3[]; gap: Vec3[]; stops: number[]
   });
   // The way out is a flight from the rising water: its seconds are those of the run, the squeeze and the boat, and he stands none out.
   while (stops.length < out.length) stops.push(0);
-  return { points: out, gap: through, stops };
+  while (sights.length < out.length) sights.push(null);
+  return { points: out, gap: through, stops, sights };
+}
+
+/**
+ * What the words of a stop have him look at (the lead's ruling of Dec 3, 2026, 3:50 PM MT: at the stop whose words
+ * are "Look up at the tree" he looks at the tree by name). Where the words of the stop name the kind of the solid
+ * that stands highest in the stop's own area, it is the top of that solid as world/layout.json has it; null else.
+ */
+function sightOf(area: unknown, point: unknown): Vec3 | null {
+  const words = ((point as { stop_s?: number; note?: string }).stop_s ?? 0) > 0 ? ((point as { note?: string }).note ?? '').toLowerCase().split(/[^a-z]+/) : [];
+  const solids = ((area as { solids?: { kind?: string; centre: number[]; size: number[] }[] } | undefined)?.solids ?? []).filter((s) => Array.isArray(s.centre) && Array.isArray(s.size));
+  if (words.length === 0 || solids.length === 0) return null;
+  const top = (s: { centre: number[]; size: number[] }): number => s.centre[1] + s.size[1] / 2;
+  const highest = solids.reduce((a, b) => (top(b) > top(a) ? b : a));
+  return highest.kind !== undefined && words.includes(highest.kind.toLowerCase()) ? [highest.centre[0], top(highest), highest.centre[2]] : null;
 }
 
 /**
  * `gap`: the points of the way on the line through the gap of the round door, from inside to outside. `stops`: the
  * seconds of the layout's stop at each point. `held`: the ticks he has held of each stop so far. `hands`: an act
- * of the hands is being played. `feetWas`: where his feet stood the tick before.
+ * of the hands is being played. `feetWas`: where his feet stood the tick before. `sights`: what the words of a
+ * stop have him look at there, and `looked`: whether he has.
  */
-interface Route { points: Vec3[]; gap: Vec3[]; stops: number[]; held: number[]; hands: boolean; feetWas: [number, number] | null; next: number; goal: Vec3 | null }
+interface Route { points: Vec3[]; gap: Vec3[]; stops: number[]; sights: (Vec3 | null)[]; looked: boolean[]; held: number[]; hands: boolean; feetWas: [number, number] | null; next: number; goal: Vec3 | null }
 
 const byM = (p: Performer): number => stopNearM(p.world, p.n);
 
@@ -138,8 +156,8 @@ function showsItself(p: Performer): (() => Vec3) | null {
  * A stop of the way (world/layout.json, `stop_s` at a point of an area's path; the lead's ruling of Dec 3, 2026,
  * 3:11 PM MT: the performer holds the stops the layout gives the walker). Where he has come to such a point, or was
  * coming to it, and has not stood by it as long as the layout says, he comes to it, stops, and stands the rest out
- * before he goes on: his eyes on an alligator that shows itself on the water, and else about him and up, look by
- * look. The pause is never frozen: the head, the breath and the hands go on. A point he has left behind by more than
+ * before he goes on: his eyes on what the words of the stop name where it stands in the layout (`sightOf`), on an
+ * alligator that shows itself on the water, and else about him and up, look by look. The pause is never frozen: the head, the breath and the hands go on. A point he has left behind by more than
  * its own nearness is past, and nothing is stood out while a creature is after him.
  */
 function standOut(p: Performer, r: Route, i: number, run: boolean): void {
@@ -147,9 +165,19 @@ function standOut(p: Performer, r: Route, i: number, run: boolean): void {
   const at = r.points[i];
   // He is coming to it where it is the point he walks to; else a point further off than its nearness is behind him.
   const coming = p.walking && r.goal === at;
-  if ((!coming && p.flatTo(at) > byM(p)) || r.stops[i] - stoodBy(p, r, i) <= 0) return;
+  // What the words of the stop name is looked at for the stop's seconds, once, whatever he has stood by it already.
+  const sight = r.looked[i] ? null : r.sights[i];
+  if ((!coming && p.flatTo(at) > byM(p)) || (sight === null && r.stops[i] - stoodBy(p, r, i) <= 0)) return;
   if (p.flatTo(at) > p.n.passWithinM) { p.walk([at], { stop: true, run }); p.until(() => !p.walking, p.n.comeSeconds); }
   halt(p);
+  if (sight !== null) {
+    // The head comes to it first, as far up as a head tilts; from then the look lasts as long as the layout says.
+    r.looked[i] = true;
+    p.gaze = sight;
+    p.wait(p.n.aimEaseSeconds + p.n.headSettleSeconds);
+    p.wait(r.stops[i]);
+    p.gaze = null;
+  }
   const [least, most] = p.n.lookSeconds;
   for (let left = r.stops[i] - stoodBy(p, r, i); left > 0; left = r.stops[i] - stoodBy(p, r, i)) {
     const it = showsItself(p);
@@ -1187,7 +1215,7 @@ export function wholeRoute(p: Performer): Told {
   const same = (w: Walker): boolean => p.state.walker.table.at === w.at && Object.keys(w.tools).every((t) => p.state.walker.table.tools[t] === w.tools[t]);
   // The table's walker, stepped along the outline beside the real one: after each act the two must stand alike.
   const way = wayPoints(p);
-  const c: Ctx = { p, r: { ...way, held: way.stops.map(() => 0), hands: false, feetWas: null, next: 0, goal: null }, want: startWalk(table, p.state.seed).walker };
+  const c: Ctx = { p, r: { ...way, looked: way.stops.map(() => false), held: way.stops.map(() => 0), hands: false, feetWas: null, next: 0, goal: null }, want: startWalk(table, p.state.seed).walker };
   p.each = () => counts(p, c.r);
   let n = 0;
   // A take that begins later begins with what its hands hold held.

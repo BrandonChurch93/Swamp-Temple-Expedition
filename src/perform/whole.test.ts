@@ -15,7 +15,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { SPIDER } from '../creatures/spider/rig.ts';
 import { boarding } from '../scenes/escape/system.ts';
 import { gapPoint, shutRows } from '../scenes/gate/system.ts';
-import type { WorldState } from '../walk/contract.ts';
+import type { Pose, Vec3, WorldState } from '../walk/contract.ts';
 import { inside } from '../walk/geometry.ts';
 import { TAKE_FORMAT } from '../walk/play.ts';
 import { movingOf } from '../walk/state.ts';
@@ -24,7 +24,7 @@ import { buildOf } from './numbers.ts';
 import { clearOf } from './performer.ts';
 import { skinRowsOf, worldOf } from './perform-node.ts';
 import { perform, type Performed } from './take.ts';
-import { inFrame, viewWatch } from './view.ts';
+import { framed, inFrame, viewWatch } from './view.ts';
 import { stopNearM } from './whole.ts';
 
 const root = resolve(import.meta.dirname, '..', '..');
@@ -61,9 +61,29 @@ const onBoat = { ticks: 0, lastOffM: Infinity, stood: false, stepsAfter: 0 };
  */
 const wayOut = new Set(world.table.areas[world.table.areas.length - 1].states.map((row) => row.id));
 const stopsIn = world.table.areas.slice(0, -1).flatMap((area) => (world.sources.layout.areas.find((a) => a.unit === area.unit)?.path ?? [])
-  .map((point) => ({ area: area.area, at: point.p, seconds: (point as { stop_s?: number }).stop_s ?? 0, byTicks: 0 }))
+  .map((point) => ({ area: area.area, unit: area.unit, at: point.p, seconds: (point as { stop_s?: number }).stop_s ?? 0, words: (point as { note?: string }).note ?? '', byTicks: 0, lookTicks: 0 }))
   .filter((stop) => stop.seconds > 0));
 const stopNear = stopNearM(world, n);
+/**
+ * What the words of a stop have him look up at, read here from world/layout.json on its own: the solid that stands
+ * highest in the stop's own area, where the words of the stop name its kind ("Look up at the tree"); its top.
+ */
+const lookedUpAt = (stop: { unit: string; words: string }): Vec3 | null => {
+  const solids = ((world.sources.layout.areas.find((a) => a.unit === stop.unit) as unknown as { solids?: { kind?: string; centre: number[]; size: number[] }[] } | undefined)?.solids ?? []);
+  const top = (solid: { centre: number[]; size: number[] }): number => solid.centre[1] + solid.size[1] / 2;
+  const highest = solids.reduce<{ kind?: string; centre: number[]; size: number[] } | null>((a, b) => (a === null || top(b) > top(a) ? b : a), null);
+  return highest !== null && highest.kind !== undefined && stop.words.toLowerCase().split(/[^a-z]+/).includes(highest.kind) ? [highest.centre[0], top(highest), highest.centre[2]] : null;
+};
+/**
+ * Whether a head looks up at such a top: the point of the line that stands under the top, as far up it as a head
+ * tilts (performer.build.headMaxPitchDeg) and no further than the top, lies in the middle half of the frame drawn
+ * from the head.
+ */
+const looksUpAt = (head: Pose, top: Vec3): boolean => {
+  const flat = Math.hypot(top[0] - head.p[0], top[2] - head.p[2]);
+  const up = Math.min(top[1] - head.p[1], Math.tan((n.headMaxPitchDeg * Math.PI) / 180) * flat);
+  return inFrame(framed(world, head, [top[0], head.p[1] + up, top[2]]), 1 / 2);
+};
 /** Where each hand stood at each tick of the way in, as the states of the take have them: the tick, then the main hand's point and the other's. */
 const handsIn: number[] = [];
 
@@ -75,7 +95,11 @@ beforeAll(() => {
   run = perform(world, n.wholeTake, world.sources.config.seed, (was, inputs, state) => {
     watch.see(was, inputs, state); view.see(was, inputs, state); touch.see(was, inputs, state); skin.see(was, inputs, state);
     if (!wayOut.has(state.walker.table.at)) handsIn.push(state.tick, ...state.walker.hands.main.p, ...state.walker.hands.other.p);
-    if (!wayOut.has(state.walker.table.at)) for (const stop of stopsIn) if (Math.hypot(state.walker.feet[0] - stop.at[0], state.walker.feet[2] - stop.at[2]) <= stopNear) stop.byTicks += 1;
+    if (!wayOut.has(state.walker.table.at)) for (const stop of stopsIn) if (Math.hypot(state.walker.feet[0] - stop.at[0], state.walker.feet[2] - stop.at[2]) <= stopNear) {
+      stop.byTicks += 1;
+      const top = lookedUpAt(stop);
+      if (top !== null && looksUpAt(state.walker.head, top)) stop.lookTicks += 1;
+    }
     if (carried.includes(state.walker.table.at)) {
       const floor = movingOf(world, state).flatMap((m) => m.moving.floors).find((f) => inside(f.shape, state.walker.feet[0], state.walker.feet[2]));
       if (floor) {
@@ -155,6 +179,14 @@ describe('the first whole take', () => {
     const short = stopsIn.filter((stop) => stop.area !== fought && stop.byTicks * dt < stop.seconds);
     expect(stopsIn.some((stop) => stop.area !== fought)).toBe(true);
     expect(short.map((stop) => `[${stop.at.join(', ')}]: ${(stop.byTicks * dt).toFixed(1)} s of ${stop.seconds} s`)).toEqual([]);
+  });
+
+  it('looks up at what the words of a stop name: where they name the kind of the solid that stands highest in the stop\'s own area (the heart\'s tree), his head is turned up to its top, as far as a head tilts, for no less than the stop\'s seconds while his feet stand by its point', () => {
+    const named = stopsIn.flatMap((stop) => { const top = lookedUpAt(stop); return top === null ? [] : [{ stop, top }]; });
+    const dt = run.performer.dt;
+    for (const { stop, top } of named) console.log(`the stop of the way at [${stop.at.join(', ')}] (${stop.seconds} s): his head is up at [${top.map((v) => v.toFixed(2)).join(', ')}] for ${(stop.lookTicks * dt).toFixed(1)} s of the ${(stop.byTicks * dt).toFixed(1)} s he is by it.`);
+    expect(named.length).toBeGreaterThan(0);
+    expect(named.filter(({ stop }) => stop.lookTicks * dt < stop.seconds).map(({ stop }) => `[${stop.at.join(', ')}]: ${(stop.lookTicks * dt).toFixed(1)} s of ${stop.seconds} s`)).toEqual([]);
   });
 
   it('has each thing in view as he takes it: at the tick a hand takes a thing, its grip stands inside the frame drawn from his head', () => {
