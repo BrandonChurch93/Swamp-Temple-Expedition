@@ -63,11 +63,11 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 
 Last tick of `npm run clock`.
 
-- Clock tick, Dec 2, 2026, 6:15 PM MT. 4 minutes added to the build time of Phase 0.
+- Clock tick, Dec 2, 2026, 6:30 PM MT. 15 minutes added to the build time of Phase 0.
 - Quality clock: 0.0 of 36.0 hours used, 36.0 left (not started: it starts when the first scene has no stand-in left in it).
 - Kept for the finished film: 18.0 hours. Free before the build team has finished: 18.0 hours.
 - Project score: none yet. Lowest scene: none yet (0 of 14 units judged).
-- Build time so far, measured only (build work has no hour cap): 0.5 hours (Phase 0: 0.5).
+- Build time so far, measured only (build work has no hour cap): 0.7 hours (Phase 0: 0.7).
 
 The file is `kit/CLOCK.json`. The kit shipped it with the quality hours and Brandon's words for them; `npm run clock` keeps those keys as they are and adds two of its own, `build` (the phase in hand and the build hours measured for each phase) and `task` (the number of the task and the machine's start mark). A tick adds the time since the tick before; it adds none at the start of a task, after a restart of the machine, or after a gap of more than 60 minutes (twice `work.statusMaxGapMinutes`), and writes down each time it added none. The script decides nothing.
 
@@ -113,7 +113,7 @@ Score reads a number and its word, for example `6, clear` (`kit/07-QUALITY-BAR.m
 
 Parts not built yet, with state and why. The full register is `parts/PARTS.json`.
 
-none
+none. The register was started Dec 2, 2026, 6:29 PM MT with the 14 units and no parts (Phase 0, step 15); Phase 2, step 8, fills it.
 
 ## Sound
 
@@ -153,7 +153,12 @@ What the build's own tools are and what was measured of them. Each line is MEASU
 - The browser every drawing tool starts: `tools/lib/browser.mjs`. It starts the workspace's own Chromium 159.0.8154.6 (Playwright build 1255), the headless shell by default and the full browser on request, with one fixed list of flags. WebGL2 is there and is drawn in software: the renderer reads "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)". Largest texture 8192, 4 samples at most, 31 extensions, colour buffers of float and half float present. A drawing buffer of 3840x2160 was made, cleared and read back right (Dec 2, 2026, 6:05 PM MT). The full list is written by `npm run caps` once that tool is in.
 - The clock: `npm run clock` (`tools/clock.mjs`, `tools/lib/clock-core.mjs`), which keeps `kit/CLOCK.json`.
 - The config reader of the tools: `tools/lib/config.mjs`.
-- The commands of `kit/05-ARCHITECTURE.md` are named in `package.json`; those not yet written are being written on the branches `agent/core` and `agent/tools` (Running agents).
+- `npm run caps` (`tools/caps.mjs`, `tools/lib/caps-core.mjs`; merged at `f3facc2`), run Dec 2, 2026, 6:19 PM MT. It writes `out/work/caps/caps.json`. Chromium 159.0.8154.6, the headless shell, with the launcher's ten flags. WebGL 2.0, drawn in software (SwiftShader). Largest texture 8192, largest 3D texture 2048, largest cube map 16384, 4 samples at most, 6 colour attachments, 24 bits of depth, 31 extensions, anisotropy up to 16. Drawing buffers of 1280x720, 2720x1530 and 3840x2160 were each made and read back right. Render targets that work: RGBA8, SRGB8_ALPHA8, RGBA16F, RGBA32F, R11F_G11F_B10F, RG16F, R16F, R32F, each with 4 samples; float textures filter linearly and float targets blend. Which of the extensions draw the same on a graphics card is UNKNOWN: no machine of the build has one.
+- `npm run world` (`tools/world.mjs`, `tools/lib/world-core.mjs`; merged at `f3facc2`), run Dec 2, 2026, 6:20 PM MT: 44 of 44 checks pass and it ends 0 (Phase 0, step 12). Both world files equal the sha256 in `world`; every unit of `units` has its area in the layout. The plan it draws is `out/work/world/plan.svg`, 1602x616; it was checked by code (its size and its parts) and is never opened as a picture. Found in the layout itself, and no fault: `S07`, `S08` and `S13` stand at one camera, [0.075, 0.275, -15.086].
+- `npm run gate -- --phase N` (`tools/gate.mjs`, `tools/lib/gate-core.mjs`; merged at `2eee110`), run Dec 2, 2026, 6:24 PM MT. It reads the phase's "Done when" line from `kit/08-BUILD-ORDER.md` and prints one line a check, as pass, FAIL or not there, each with its evidence, and keeps them in `out/work/gates/`. It ends 0 only when every line passes. Phase 0 at that minute: 15 of 21 pass, 4 fail (Terms of the tools; the PSNR and the cross-machine take hash; the timing and the bake; the live address), 2 are not there (`npm run budget`; five of the eleven commands). For Phases 1 to 7 it has no check written yet and prints each line as not there.
+- `npm run build` and `npm test` (the skeleton from `agent/core`, merged at `28c9789`), run Dec 2, 2026, 6:24 PM MT: the build ends 0 in about 1 second and writes `dist/` (164 KB: the page and its script, no world in it yet); the tests end 0, 8 files and 88 tests. The config loader's startup failures and their tests are among them (`src/core/config.test.ts`, 40 tests). The vitest config reads tests only under `src/` and `tests/`, so the test files of the planning days under `planning/` are left out.
+- `npm run look -- --part <id>` (`tools/look.mjs`, `tools/lib/look-run.mjs`, `tools/lib/look-core.mjs`; merged at `6e7a1e5`), read and run Dec 2, 2026, 6:29 PM MT. As `kit/05-ARCHITECTURE.md`, The helper commands, has it: one look of one part at the `rough` tier and at most the preview size, at the view `<unit>.test`, kept under `out/work/looks/` with a row in `out/work/looks.csv`; past `work.tuningLooksPerPartPerRound` (12) looks of a part in a round it draws nothing, says so and ends 0. It draws through the engine's capture module (`tools/lib/capture.mjs`), which is not in yet: on the lead's machine it draws nothing, counts nothing and ends 1, and says why. Its own tests run it against a stand-in under `tests/`. With it: 9 test files, 101 tests, all green.
+- Named in `package.json` and not yet written: `still`, `budget`, `determinism` (on `agent/core`), `status` (on `agent/tools`).
 
 ## Pinned versions
 
@@ -304,8 +309,9 @@ Every agent goes here when it starts (AGENTS.md, Working rules). Each works on a
 
 | Agent | Started | Limit | Branch | Work | State |
 | --- | --- | --- | --- | --- | --- |
-| `engine_builder` | Dec 2, 2026, 6:08 PM MT | 8:08 PM MT | `agent/core` | Phase 0, step 8: the config loader, seeded random, the fixed clock, the sampler, the frame interface, the modes, the heavy test scene, and `build`, `test`, `still`, `budget`, `determinism` | working |
-| `tools_builder` | Dec 2, 2026, 6:08 PM MT | 8:08 PM MT | `agent/tools` | Phase 0, steps 6, 8 and 12: `caps`, `world`, `gate`, `status`, `look` | working |
+| `engine_builder` | Dec 2, 2026, 6:08 PM MT | 8:08 PM MT | `agent/core` | Phase 0, step 8: the config loader, seeded random, the fixed clock, the sampler, the frame interface, the modes, the heavy test scene, and `build`, `test`, `still`, `budget`, `determinism` | working. Push 1 (`ad684de`, 6:23 PM MT) checked by the lead and merged at `28c9789`: the skeleton, the config loader, seeded random, the fixed clock, the sampler. Next: the frame interface and the heavy test scene |
+| `tools_builder` | Dec 2, 2026, 6:08 PM MT | 8:08 PM MT | `agent/tools` | Phase 0, steps 6, 8 and 12: `caps`, `world`, `gate`, `status`, `look` | working. `caps` and `world` checked by the lead and merged at `f3facc2`, `gate` at `2eee110`, `look` at `6e7a1e5`. Next: `status` |
+| `terms_reader` | Dec 2, 2026, 6:22 PM MT | 8:25 PM MT (its brief names 6:25 PM MT as the start) | `agent/terms` | Phase 0, step 6: the terms of every tool the kit names, read at their own addresses, and `ASSETS.md` with its section "Terms of the tools". It writes no other file. The lead checks its quotes against the pages before the file is merged | working |
 | `sandbox_tester` | Dec 2, 2026, 5:52 PM MT | done 5:56 PM MT; two short tests more from 6:10 PM MT | `agent/sandbox-test` (an empty commit in each repo) | Phase 0, step 7: what a helper on its own machine can do | finished 6:12 PM MT, all three tests passed; idle |
 
 The helpers of the picture rounds of planning are left idle and are not used by the build (Calls by the manager, Dec 2, 2026, 5:34 PM MT).
@@ -339,6 +345,10 @@ none
 - Dec 2, 2026, 6:06 PM MT: `8dd0175` to `main`, taken at the first try. The browser launcher and the commands named.
 - Dec 2, 2026, 6:12 PM MT: `9f31ce5` to `main`, taken at the first try. A merge: the manager's addendum 002 (`ba4152e`) had come in while `8531306` (the private sound repo, the account read, the helpers) was being committed.
 - Dec 2, 2026, 6:15 PM MT: `b086ae7` to `main`, taken at the first try. Addendum 002 logged, step 7 done.
+- Dec 2, 2026, 6:19 PM MT: `4c970e2` to `main`, taken at the first try. The manager's two mails of 6:16 PM MT and the whole re-read logged.
+- Dec 2, 2026, 6:20 PM MT: `f3facc2` to `main`, taken at the first try. A merge: `agent/tools` with `caps` and `world`.
+- Dec 2, 2026, 6:24 PM MT: `2eee110` to `main`, refused: `main` at GitHub had gained one commit meanwhile, `3936e04`, the manager's own notes under `planning/` (one text file; no addendum, no kit file). Fetched and merged, as `AGENTS.md`, Git, has it.
+- Dec 2, 2026, 6:25 PM MT: `594ec28` to `main`, taken at the second try. It carries the merges of `agent/core` (`28c9789`) and `agent/tools` (`2eee110`) and the merge of the manager's notes.
 
 ## Session log
 
@@ -377,6 +387,16 @@ none
 - Dec 2, 2026, 6:16 PM MT: two mails from the manager, a correction and a fact, each logged in one line (Calls by the manager).
 - Dec 2, 2026, 6:19 PM MT: the whole re-read after the compaction of about 6:15 PM MT is done (addendum 002, Part A, rule 8): `kit/PROGRESS.md`, both addenda, `kit/addenda/README.md` and the six files of `kit/shared/`, each read whole from disk. The steps of Phase 0 were read again in `kit/08-BUILD-ORDER.md` before the work went on.
 - Dec 2, 2026, 6:18 PM MT: `tools_builder` pushed `agent/tools` again (`c5b13ee`): it reports `npm run world` working, 44 of 44 checks, 17 tests green. Not yet checked by the lead.
+- Dec 2, 2026, 6:20 PM MT: `agent/tools` checked on the lead's machine and merged (`f3facc2`): `npm run caps` and `npm run world` work here as reported (Tool record). Phase 0, step 12 is green. Found with it: plain `npm test` ended 1 on `main`, because it also picked up a test file of the planning days under `planning/` that holds no test; the 17 tests themselves passed. `engine_builder`, who owns the vitest config, was told at 6:20 PM MT.
+- Dec 2, 2026, 6:21 PM MT: a third compaction, at about this minute. The 6:16 PM MT status named one compaction; there had been two by then (about 6:00 and 6:15 PM MT), and this is the third. Its whole re-read (addendum 002, Part A, rule 8) was done between 6:23 and 6:24 PM MT: `kit/PROGRESS.md`, both addenda, `kit/addenda/README.md` and the six files of `kit/shared/`, each read whole from disk.
+- Dec 2, 2026, 6:22 PM MT: of the whole kit, read whole once in Phase 0, these are done: `AGENTS.md`, `kit/00-README.md`, `kit/05-ARCHITECTURE.md`, `kit/06-ASSETS.md`, `kit/07-QUALITY-BAR.md`, `kit/10-KICKOFF.md`. Still owed: `kit/01-BRIEF.md`, `kit/02-SUBJECT.md`, `kit/03-METHOD.md`, `kit/04-LOOK.md`, `kit/08-BUILD-ORDER.md` from Phase 1 on, `kit/09-QA-GAUNTLET.md`, `kit/12-SOUND.md`.
+- Dec 2, 2026, 6:22 PM MT: Phase 0, step 6, second part, begun. A new helper on a machine of its own, `terms_reader`, reads the terms of every tool the kit names and writes `ASSETS.md` on its own branch (Running agents). No picture the build generates is committed before the row of the workspace's picture generator is written; none has been generated.
+- Dec 2, 2026, 6:23 PM MT: Phase 0, step 9. `studio-workflow` was fetched again: it still stands at `7921650` and has no `anchors/` folder (MEASURED: no path of that commit holds the word). So the comparison pictures of quality-bar rule 28 do not exist, and the test of the scale (rule 37) cannot be run. As rule 37 and `kit/07-QUALITY-BAR.md`, The critics, say: until the sets exist the build uses rule 35 and Brandon's eye. No unit is given more than 6, a 6 is a stand-in and never a pass, and only Brandon's own words finish a unit. Said in the status after this line.
+- Dec 2, 2026, 6:24 PM MT: two pushes of helpers checked on the lead's machine and merged. `agent/core` (`ad684de`): `npm run build` ends 0 and `npm test` ends 0 here, as reported; merged at `28c9789`. `agent/tools` (tip `f7dde4f`, the work in `c0091ea`): `npm run gate -- --phase 0` runs here and reads 15 of 21 (Tool record); merged at `2eee110`. The staged list of each merge was read first: no file under `references/`, `world/`, `sound/`, `kit/` or `config/`, and none over 1 MB. With the vitest config of `agent/core` in, plain `npm test` ends 0 on `main` again.
+- Dec 2, 2026, 6:25 PM MT: the manager's notes came in by a merge (`3936e04`, one text file under `planning/`). It is a paper of the manager's own and no addendum: `kit/addenda/` still holds 001 and 002 and nothing newer.
+- Dec 2, 2026, 6:25 PM MT: a fourth compaction, at about this minute. Its whole re-read (addendum 002, Part A, rule 8) was done between 6:27 and 6:29 PM MT: `kit/PROGRESS.md`, both addenda, `kit/addenda/README.md` and the six files of `kit/shared/`, each read whole from disk. Phase 0 was read again in `kit/08-BUILD-ORDER.md` before the work went on.
+- Dec 2, 2026, 6:29 PM MT: `agent/tools` (tip `02447eb`, the work in `b5655e7`) checked on the lead's machine and merged (`6e7a1e5`): `npm run look` (Tool record), and the gate now finds the record of `npm run caps` by the file it names. The staged list was read first: nine files, all under `tools/` and `tests/`.
+- Dec 2, 2026, 6:30 PM MT: Phase 0, step 15. The builder's two files and the register are started: `kit/FAULTS.md` (one list a unit, each reading `none`; the kinds of quality-bar rule 40 and the three this project adds, by name), `kit/REQUESTS.md` (no request; the two teams start in Phase 2) and `parts/PARTS.json` (every one of the 14 units of `units`, no parts). Each cites the kit and restates no rule.
 
 ## From planning (Dec 1, 2026)
 
