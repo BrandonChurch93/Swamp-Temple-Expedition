@@ -11,7 +11,7 @@ import { makeState, makeWorld, slotOf, stepState, stillInputs } from '../../walk
 import { areaOf, groundOf, routeAreas, slotAt, statesOf, walkedInto, wayTo, type Mechanism } from '../logrun/blockout.ts';
 import { drawnFaults, floorWorld, frameFaults, partsFaults, reportFaults, walkFaults, withOneMoved, withoutFloorAt, type Moved } from '../logrun/checks.ts';
 import { drawing } from './draw.ts';
-import { down as wholly, mechanism, reachOf, ringsOf, sinkersOf, sunkBy, system, UNIT, type FloodedSlot } from './system.ts';
+import { down as wholly, heldAt, mechanism, reachOf, ringsOf, sinkersOf, sunkBy, system, UNIT, type FloodedSlot } from './system.ts';
 
 const ROOT = resolve(__dirname, '../../..');
 const sources = readWalkSources(ROOT);
@@ -21,6 +21,12 @@ const area = areaOf(sources, UNIT);
 const sinkers = sinkersOf(sources, world.table);
 /** Where the layout has the things that sink once they are down: each by its own travel. */
 const down: Record<string, Moved> = Object.fromEntries(sinkers.map((t) => [t.part, { size: t.solid.size!, p: t.solid.centre.map((v, i) => v + t.solid.travel![i]) }]));
+/** The rings whose pull in its turn lies on the table's way to a state, read here from the table's rows; and where the layout has them pulled. */
+function pulledAt(state: string): Record<string, Moved> {
+  const way = wayTo(world.table, seed, state);
+  const held = ringsOf(sources, world.table).filter((r) => way.some((row) => row.turn === 'right' && row.verb === r.verb && row.thing === r.thing));
+  return Object.fromEntries(held.map((r) => [r.part.part, { size: r.part.solid.size!, p: r.part.solid.centre.map((v, i) => v + r.part.solid.travel![i]), asLaid: true }]));
+}
 const sunkSlot: FloodedSlot = { ...mechanism.rest(world), sunk: true, share: 1 };
 
 describe('the flooded room, drawn', () => {
@@ -88,7 +94,7 @@ function doorFaults(mech: Mechanism<FloodedSlot>): string[] {
     const want = wayTo(world.table, seed, state.id).some((r) => r.id === lastPull.id);
     const slot = slotAt(mech, world, seed, state.id);
     if (slot.sunk !== want) faults.push(`${state.id}: the far door is ${slot.sunk ? 'sunk' : 'up'}, and the table has it ${want ? 'sunk' : 'up'}`);
-    for (const fault of drawnFaults(sources, UNIT, drawing.draw(slot, 0, world), want ? down : {})) faults.push(`${state.id}: ${fault}`);
+    for (const fault of drawnFaults(sources, UNIT, drawing.draw(slot, 0, world), { ...(want ? down : {}), ...pulledAt(state.id) })) faults.push(`${state.id}: ${fault}`);
     if ((system.moving!(slot, 0, world).shapes.length === 0) !== want) faults.push(`${state.id}: the far door ${want ? 'still stops the body' : 'does not stop the body'}`);
     if (want) sunk += 1; else up += 1;
   }
@@ -104,6 +110,36 @@ describe('the far door', () => {
   it('fails on a broken copy: a mechanism that takes no row of the table, and one that sinks the door at the first pull', () => {
     expect(doorFaults({ ...mechanism, on: (slot) => slot })).not.toEqual([]);
     expect(doorFaults({ ...mechanism, on: (slot, row) => (row.thing === undefined ? slot : { ...slot, sunk: true }) })).not.toEqual([]);
+  });
+});
+
+describe('the rings, drawn', () => {
+  const route = routeAreas(sources).map((a) => a.id);
+  const after = world.table.areas.filter((a) => route.indexOf(a.area) >= route.indexOf(area.id)).flatMap((a) => a.states);
+  const rings = ringsOf(sources, world.table);
+  /** What is wrong with the rings of a drawing at every state of the table from the room to the end; and how many are pulled at each. */
+  function ringFaults(draw: (slot: FloodedSlot) => DrawList): { faults: string[]; counts: number[] } {
+    const faults: string[] = [];
+    const counts: number[] = [];
+    for (const state of after) {
+      const pulled = pulledAt(state.id);
+      counts.push(Object.keys(pulled).length);
+      const others = [...sinkers.map((t) => t.part)];
+      for (const fault of drawnFaults(sources, UNIT, draw(slotAt(mechanism, world, seed, state.id)).filter((t) => !(t.is === 'standin' && others.includes(t.part))), pulled, others)) faults.push(`${state.id}: ${fault}`);
+    }
+    return { faults, counts };
+  }
+  it('are drawn pulled by the layout\'s travel where their catch holds and at rest where it does not, at every state of the table from the room to the end', () => {
+    expect(rings.length).toBe(4);
+    for (const r of rings) expect(Math.hypot(...r.part.solid.travel!), r.thing).toBeGreaterThan(0);
+    const { faults, counts } = ringFaults((slot) => drawing.draw(slot, 0, world));
+    expect(faults).toEqual([]);
+    expect([...new Set(counts)].sort()).toEqual(rings.map((_, i) => i).concat(rings.length));
+    for (const state of after) expect(heldAt(world, state.id).sort(), state.id).toEqual(Object.keys(pulledAt(state.id)).sort());
+  });
+  it('fail on a broken copy: rings that are never drawn pulled, as the blockout had them, and rings all drawn pulled from the first', () => {
+    expect(ringFaults((slot) => drawing.draw({ ...slot, at: world.table.first }, 0, world)).faults).not.toEqual([]);
+    expect(ringFaults((slot) => drawing.draw({ ...slot, at: world.table.last }, 0, world)).faults).not.toEqual([]);
   });
 });
 

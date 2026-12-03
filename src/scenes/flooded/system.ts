@@ -9,7 +9,7 @@ import type { WalkSources } from '../../walk/sources.ts';
 import { actsFrom } from '../../walk/step.ts';
 import { buildWalkTable } from '../../walk/table.ts';
 import type { ActRow, WalkTable } from '../../walk/types.ts';
-import { areaOf, boundsOf, boxBetween, follow, groundOf, grown, report, slotAt, statesOf, thingActs, thingsOf, walkShape, walkedInto, type Mechanism, type Reach, type Seen, type Thing } from '../logrun/blockout.ts';
+import { areaOf, boundsOf, boxBetween, follow, groundOf, grown, kept, report, slotAt, statesOf, thingActs, thingsOf, walkShape, walkedInto, wayTo, type Mechanism, type Reach, type Seen, type Thing } from '../logrun/blockout.ts';
 import { inSceneForm, reachMarginM } from '../logrun/takes.ts';
 
 import type { ReachOf } from '../reach.ts';
@@ -47,6 +47,20 @@ export function ringsOf(sources: WalkSources, table: WalkTable): Ring[] {
     return named[count - 1] === undefined ? [] : [{ verb: act.verb, thing: act.thing, part: named[count - 1] }];
   });
 }
+
+/**
+ * The rings whose catch holds at a state of the table: those whose pull in its turn lies on the table's way to
+ * the state. A pull out of its turn leads back to a state before every pull, where none holds.
+ */
+export function heldAt(world: World, at: string): string[] {
+  return kept(world.table, `${UNIT}/held/${at}`, () => {
+    const way = wayTo(world.table, world.sources.config.seed, at);
+    return ringsOf(world.sources, world.table).filter((r) => way.some((row) => row.by === 'walker' && row.turn === 'right' && row.verb === r.verb && row.thing === r.thing)).map((r) => r.part.part);
+  }, world.sources);
+}
+
+/** How far a ring stands from its place in the layout at a state of the table: pulled by the layout's travel where its catch holds. */
+export const pulledBy = (world: World, at: string, thing: Thing): number[] => (heldAt(world, at).includes(thing.part) ? thing.solid.travel! : [0, 0, 0]);
 
 /** What sinks when the last catch holds: the things the layout gives a travel that are no ring. */
 export function sinkersOf(sources: WalkSources, table: WalkTable): Thing[] {

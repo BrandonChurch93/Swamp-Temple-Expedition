@@ -27,7 +27,8 @@ export const FAR_UNITS = (sources: WalkSources): string[] => {
 };
 
 /** What a thing the state moves is drawn as, in the place of the layout's rest: its sizes and its place. */
-export interface Moved { size: readonly number[]; p: readonly number[] }
+/** Where a state has a thing, and its sizes there as a box; `asLaid` for a thing that keeps the layout's own shape and only stands elsewhere. */
+export interface Moved { size: readonly number[]; p: readonly number[]; asLaid?: boolean }
 
 /**
  * Every thing world/layout.json names for the unit is drawn once, at its size and place (or where `moved` says
@@ -49,7 +50,7 @@ export function drawnFaults(sources: WalkSources, unit: string, list: DrawList, 
     const at = moved[thing.part];
     const p = at ? at.p : poseOf(thing.solid).p;
     if (!same(s.pose.p, p)) faults.push(`${thing.part}: it stands at ${s.pose.p.join(', ')}, not at ${p.join(', ')}`);
-    if (at && want.kind !== 'water') {
+    if (at && !at.asLaid && want.kind !== 'water') {
       if (s.shape.kind !== 'box' || !same(s.shape.size, at.size)) faults.push(`${thing.part}: its sizes are not ${at.size.join(', ')}`);
       continue;
     }
