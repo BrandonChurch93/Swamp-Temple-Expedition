@@ -3,7 +3,7 @@
 import { existsSync, readFileSync, writeFileSync, appendFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { mountainTime } from './config.mjs';
-import { makeRecord, sha256Of, writeJson } from './record.mjs';
+import { makeRecord, sha256Of, writeJson, freeDiskGb } from './record.mjs';
 import { pngSize } from './png.mjs';
 import { LOOK_COLUMNS, csvLine, parseLooks, lookAllowed, unitOfPart, roundOfUnit, lookFile } from './look-core.mjs';
 
@@ -59,6 +59,11 @@ export async function runLook({ flags, config, root, capture, read }) {
 
   if (!capture || !capture.module) return stop(`nothing drawn and nothing counted: the engine's capture module is not there (${capture ? capture.why : 'none given'}).`);
 
+  // Every render checks the free disk (work.freeDiskGb). A look is one small PNG, so a disk under the
+  // limit is said and recorded and the look is still drawn; a long render is the one that must not start.
+  const free = freeDiskGb(root);
+  const tight = free !== null && free < config.work.freeDiskGb;
+
   let session = null; let still = null;
   try {
     session = await capture.module.openShowcase({ mode: 'capture', width, height, tier: LOOK_TIER, query: { part, look: '1' } });
@@ -81,7 +86,7 @@ export async function runLook({ flags, config, root, capture, read }) {
   writeFileSync(at(file), still.png);
   const record = makeRecord('look', {
     drawn: true, judged: false, part, unit, round, look: count.next, of: limit, view, tier: LOOK_TIER, samples: config.tiers[LOOK_TIER].samples,
-    format: { width, height }, diagnostic, seconds: still.seconds, sha256, file, drawnBy: capture.standIn ? `a stand-in (${capture.path})` : capture.path, engine,
+    format: { width, height }, diagnostic, seconds: still.seconds, sha256, file, freeDiskGb: free, drawnBy: capture.standIn ? `a stand-in (${capture.path})` : capture.path, engine,
   });
   writeJson(at(file.replace(/\.png$/, '.json')), record);
   if (!existsSync(at(LOOK_LOG))) { mkdirSync(dirname(at(LOOK_LOG)), { recursive: true }); writeFileSync(at(LOOK_LOG), `${csvLine(LOOK_COLUMNS)}\n`); }
@@ -90,6 +95,7 @@ export async function runLook({ flags, config, root, capture, read }) {
   const left = limit - count.next;
   return { code: 0, record, lines: [
     `look: ${part} (${unit}), round ${round}, look ${count.next} of ${limit}: ${view} at ${width}x${height}, the ${LOOK_TIER} tier${diagnostic ? `, the diagnostic view ${diagnostic} (flat colour: read it by code, do not open it)` : ''}, ${still.seconds} s. ${file}`,
+    ...(tight ? [`look: the disk has ${free} GB free, under work.freeDiskGb (${config.work.freeDiskGb}). This look is one small file and was drawn; no long render should start here.`] : []),
     `look: ${left === 0 ? `that was the last look of ${part} in round ${round}` : `${left} left for ${part} in round ${round}`}. A look is never a judged view.${capture.standIn ? ' Drawn by a stand-in, not by the engine.' : ''}`,
   ] };
 }
