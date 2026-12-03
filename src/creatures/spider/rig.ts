@@ -441,6 +441,37 @@ export function buckle01(slot: SpiderSlot, tick: number, leg: number, n: SpiderN
 /** How far each leg has buckled at a tick: the way a pose is asked for it (`buckle01`, or another from a test that shows a check failing). */
 export type BuckleOf = (slot: SpiderSlot, tick: number, leg: number, n: SpiderNumbers) => number;
 
+/**
+ * The foot that stumbles at this tick of a hit, and where it steps to; null where none does (kit/03-METHOD.md, The
+ * creatures, point 5: bend, buckle and stumble on a hit, not a rigid shove). A stand-in: as the body is thrown back
+ * its hindmost foot (of two as far back, the one whose leg lags less) steps back with it, as far as the hit throws
+ * the body from where the foot stands, and with the next step it comes home, so that it stands at its place again as
+ * the hurt ends. It steps only where both steps have room in the hurt, and only a foot that stands on the floor. It
+ * needs no number of its own, and it is told from the tick the hurt began, by no clock of its own. `feet` are the
+ * feet of this tick, a step that has run its length planted; the slot's own are those of the tick before.
+ */
+export function stumbles(slot: SpiderSlot, feet: readonly Foot[], tick: number, world: World, n: SpiderNumbers): { leg: number; to: Vec3 } | null {
+  if (slot.action !== 'hurt' || n.stepTicks + n.stepTicks > n.hurtTicks) return null;
+  const t = tick - slot.since;
+  if (t !== 0 && t !== n.stepTicks) return null;
+  const ahead = facing(slot.body.yawDeg);
+  const behind = (leg: number): number => {
+    const home = homeOf(world, n, slot.body, leg);
+    return (slot.body.p[0] - home[0]) * ahead[0] + (slot.body.p[2] - home[2]) * ahead[2];
+  };
+  const leg = feet.map((_, at) => at).sort((a, b) => behind(b) - behind(a) || n.legLagTicks[a] - n.legLagTicks[b] || a - b)[0];
+  /** Where a foot that stands at `from` stumbles to: as far back as the hit throws the body, on the floor there. */
+  const out = (from: Vec3): Vec3 => {
+    const [x, z] = [from[0] - ahead[0] * n.hurtBackM, from[2] - ahead[2] * n.hurtBackM];
+    return [x, floorUnder(world, n, x, z), z];
+  };
+  if (feet[leg].began >= 0) return null;
+  if (t === 0) return carryAt(slot, tick, n).lift[leg] <= 0 ? { leg, to: out(feet[leg].p) } : null;
+  const was = slot.feet[leg];
+  const stumbled = out(was.from);
+  return was.began === slot.since && was.to.every((v, i) => v === stumbled[i]) ? { leg, to: homeOf(world, n, slot.body, leg) } : null;
+}
+
 /** How long a held pose lasts where nothing ends it sooner, in ticks; nothing for an action that is no hold. */
 export function holdTicks(action: SpiderAction, n: SpiderNumbers): number | null {
   if (action === 'rear') return n.rearTicks;

@@ -5,7 +5,7 @@
 // here, from the numbers of `engine` in config/showcase.json. The letters come from src/core/letters.ts.
 import * as THREE from 'three';
 import type { Vec3, Words } from './draw.ts';
-import { DISPLAY_GLSL } from './renderer.ts';
+import { DISPLAY_GLSL, type SampleLayer } from './renderer.ts';
 import { facing, letterPicture, lineSize, type LetterFont, type LetterNumbers, type LetterPicture } from './letters.ts';
 
 /** The numbers of the words' look, each a key of `engine` in config/showcase.json. */
@@ -92,6 +92,31 @@ void main() {
 }
 `;
 
+/**
+ * A line alone, for the sample that lays it over the scene's last pass (./renderer.ts, SampleLayer): the letter
+ * over its shadow as one plain colour, not multiplied by its cover; the cover as alpha; and the sheet's own depth.
+ * What stands before the sheet in the scene's depth hides it, as the depth test did when it was drawn among the things.
+ */
+const FRAG_ALONE = /* glsl */ `
+precision highp float;
+uniform sampler2D uLetters;
+uniform highp sampler2D tSceneDepth;
+uniform vec3 uColour;
+uniform vec3 uShadowColour;
+uniform float uShadow;
+uniform float uSpread;
+in vec2 vUv;
+out vec4 outColor;
+void main() {
+  vec2 t = texture(uLetters, vUv).rg;
+  float shade = min(1.0, t.g * uSpread) * uShadow;
+  float cover = t.r + (1.0 - t.r) * shade;
+  if (cover <= 0.0) discard;
+  if (gl_FragCoord.z > texelFetch(tSceneDepth, ivec2(gl_FragCoord.xy), 0).r) discard;
+  outColor = vec4((uColour * t.r + uShadowColour * (1.0 - t.r) * shade) / cover, cover);
+}
+`;
+
 interface Line {
   mesh: THREE.Mesh;
   texture: THREE.DataTexture;
@@ -127,6 +152,10 @@ export class WordsDrawer {
   readonly display = { value: 0 };
   /** How many pictures of letters were filled since the start: a line that only moves fills none. */
   filled = 0;
+  /** One line alone: the one sheet with the line's letters and its place, in a scene of its own. */
+  private readonly aloneScene = new THREE.Scene();
+  private readonly aloneMesh: THREE.Mesh;
+  private readonly aloneMaterial: THREE.RawShaderMaterial;
 
   constructor(numbers: WordsNumbers, font: () => LetterFont) {
     this.numbers = numbers;
@@ -136,6 +165,77 @@ export class WordsDrawer {
     this.geometry.setAttribute('uv', new THREE.BufferAttribute(new Float32Array([0, 1, 1, 1, 1, 0, 0, 1, 1, 0, 0, 0]), 2));
     // The words lie over what stands behind them and are drawn after it.
     this.group.renderOrder = 1;
+    // A line alone writes its own depth over a cleared one and tests against the scene's by itself.
+    this.aloneMaterial = new THREE.RawShaderMaterial({
+      glslVersion: THREE.GLSL3,
+      vertexShader: VERT,
+      fragmentShader: FRAG_ALONE,
+      side: THREE.DoubleSide,
+      transparent: false,
+      blending: THREE.NoBlending,
+      depthTest: true,
+      depthFunc: THREE.AlwaysDepth,
+      depthWrite: true,
+      uniforms: {
+        uLetters: { value: null },
+        tSceneDepth: { value: null },
+        uColour: { value: new THREE.Vector3(numbers.colour[0], numbers.colour[1], numbers.colour[2]) },
+        uShadowColour: { value: new THREE.Vector3(SHADOW[0], SHADOW[1], SHADOW[2]) },
+        uShadow: { value: numbers.shadowStrength01 },
+        uSpread: { value: numbers.shadowSpreadTimes },
+      },
+    });
+    this.aloneMesh = new THREE.Mesh(this.geometry, this.aloneMaterial);
+    this.aloneMesh.frustumCulled = false;
+    this.aloneMesh.matrixAutoUpdate = false;
+    this.aloneScene.add(this.aloneMesh);
+  }
+
+  /**
+   * The lines as layers of a sample (./renderer.ts, SampleContext.accumulateUnder), each drawn alone: from the
+   * farthest from the camera to the nearest, by the distance of the line's place, and by its id where two are
+   * as far, so that the order is the data's and never the list's. A line whose sheet lies wholly outside the
+   * picture is left out; one that reaches behind the camera may touch the whole picture.
+   */
+  layers(camera: THREE.PerspectiveCamera, width: number, height: number): SampleLayer[] {
+    const eye = new THREE.Vector3().setFromMatrixPosition(camera.matrixWorld);
+    const toPicture = new THREE.Matrix4().multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
+    const corner = new THREE.Vector4();
+    const out: { layer: SampleLayer; away: number; id: string }[] = [];
+    for (const line of this.lines.values()) {
+      let [x0, y0, x1, y1] = [Infinity, Infinity, -Infinity, -Infinity];
+      let behind = false;
+      for (const [cx, cy] of [[-0.5, -0.5], [0.5, -0.5], [0.5, 0.5], [-0.5, 0.5]]) {
+        corner.set(cx, cy, 0, 1).applyMatrix4(line.mesh.matrix).applyMatrix4(toPicture);
+        if (corner.w <= 0) { behind = true; break; }
+        const px = (corner.x / corner.w * 0.5 + 0.5) * width;
+        const py = (corner.y / corner.w * 0.5 + 0.5) * height;
+        [x0, y0, x1, y1] = [Math.min(x0, px), Math.min(y0, py), Math.max(x1, px), Math.max(y1, py)];
+      }
+      // A pixel beyond each side: a pixel is touched where the sheet covers its middle.
+      const left = behind ? 0 : Math.max(0, Math.floor(x0) - 1);
+      const low = behind ? 0 : Math.max(0, Math.floor(y0) - 1);
+      const right = behind ? width : Math.min(width, Math.ceil(x1) + 1);
+      const high = behind ? height : Math.min(height, Math.ceil(y1) + 1);
+      if (right <= left || high <= low) continue;
+      const at = line.words.at;
+      out.push({
+        away: Math.hypot(at[0] - eye.x, at[1] - eye.y, at[2] - eye.z),
+        id: line.words.id,
+        layer: {
+          rect: [left, low, right - left, high - low],
+          draw: (renderer, cam, sceneDepth) => {
+            this.aloneMaterial.uniforms.uLetters.value = line.texture;
+            this.aloneMaterial.uniforms.tSceneDepth.value = sceneDepth;
+            this.aloneMesh.matrix.copy(line.mesh.matrix);
+            this.aloneMesh.matrixWorldNeedsUpdate = true;
+            renderer.render(this.aloneScene, cam);
+          },
+        },
+      });
+    }
+    out.sort((a, b) => b.away - a.away || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+    return out.map((o) => o.layer);
   }
 
   /** The size of a line in the world without drawing it: the letters alone and the sheet, in metres. */
