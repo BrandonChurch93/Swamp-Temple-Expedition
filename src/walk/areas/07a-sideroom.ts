@@ -30,6 +30,8 @@ export function sideroom(b: AreaBuilder): void {
     journals.push(journal);
     if (room === last) sideWays.push(aside, journal, back);
   }
+  // The way in climbs out of the pool of the room before: the lower steps, in the place of the cell, lie under its surface.
+  b.wet(...cells);
   b.optional(...sideWays);
 
   const pages = b.mechanism(
