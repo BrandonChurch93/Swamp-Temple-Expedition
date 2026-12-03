@@ -4,10 +4,10 @@
 import type { DrawList } from '../../src/core/draw.ts';
 import type { Quat, Shape, TickEvent, Vec3, World } from '../../src/walk/contract.ts';
 import { bottomOf, gapOrDepth, topOf } from '../../src/walk/geometry.ts';
-import { add, bodyTurn, dist, distFlat, dot, len, mix3, sub, turned } from '../../src/creatures/math.ts';
+import { add, bodyTurn, dist, distFlat, dot, len, mix3, quatTimes, sub, turned } from '../../src/creatures/math.ts';
 import { alligatorNumbers, bedUnder, eyesOf, onLine, piecesOf, type Animal } from '../../src/creatures/alligator/rig.ts';
 import { SPIDER_PARTS, drawing as spiderDrawing } from '../../src/creatures/spider/draw.ts';
-import { CORNERS, PAIRS, SIDES, bodyBoxes, fangsOf, floorUnder, spiderNumbers, spiderPose, type SpiderSlot } from '../../src/creatures/spider/rig.ts';
+import { CORNERS, PAIRS, SIDES, bodyPieces, carryAt, fangsOf, floorUnder, spiderNumbers, spiderPose, type SpiderSlot } from '../../src/creatures/spider/rig.ts';
 import { sources, type Tick } from './hall.ts';
 
 export interface Limits { footSlideMaxMm: number; legReachMissMaxMm: number; jointPastLimitMaxDegrees: number; throughFloorOrBodyMaxMm: number; sameFrameDraws: number }
@@ -230,18 +230,20 @@ export function kneesOutFaults(world: World, ticks: readonly SpiderTick[]): stri
  */
 export function fangsShownFaults(world: World, ticks: readonly (SpiderTick & { eye: Vec3 })[]): string[] {
   const n = spiderNumbers(world);
-  const boxes = bodyBoxes(n);
   const out: string[] = [];
   for (const t of ticks) {
     const pose = spiderPose(t.spider, t.tick, world);
-    const back: Quat = [-pose.q[0], -pose.q[1], -pose.q[2], pose.q[3]];
-    const eye = turned(back, sub(t.eye, pose.p));
+    const pieces = bodyPieces(pose.p, pose.q, pose.abdomenDeg, n);
     for (const fang of fangsOf(pose, n, world)) {
       const places = [fang.p, ...CORNERS.map((c) => add(fang.p, turned(fang.q, [c[0] * n.fang[0], c[1] * n.fang[1], c[2] * n.fang[2]])))];
       let hidden = 0;
       for (const place of places) {
-        const own = turned(back, sub(place, pose.p));
-        const byBody = boxes.some((box) => crosses(eye, mix3(eye, own, SIGHT_SHORT01), box.at, box.size));
+        // Each box of the body as it stands at the tick, the sight measured in the box's own frame.
+        const byBody = pieces.some((piece) => {
+          const back: Quat = [-piece.q[0], -piece.q[1], -piece.q[2], piece.q[3]];
+          const eye = turned(back, sub(t.eye, piece.p));
+          return crosses(eye, mix3(eye, turned(back, sub(place, piece.p)), SIGHT_SHORT01), [0, 0, 0], piece.size);
+        });
         const byLeg = pose.legs.some((leg) => [[leg.hip, leg.knee], [leg.knee, leg.tip]].some(([from, to]) => {
           for (let i = 0; i <= SIGHT_PIECES; i += 1) for (let k = 0; k <= SIGHT_PIECES; k += 1) if (dist(mix3(t.eye, place, i / SIGHT_PIECES), mix3(from, to, k / SIGHT_PIECES)) < n.legThickM / 2) return true;
           return false;
@@ -379,6 +381,74 @@ export function followFaults(world: World, ticks: readonly SpiderTick[]): { faul
     }
   });
   return { faults, rears };
+}
+
+/** How far the abdomen stands turned from the front piece as the two are drawn at a tick, in degrees, in the sense of the body's pitch. */
+export function abdomenTurnDeg(world: World, t: SpiderTick): number {
+  const boxes = spiderDrawing.draw(t.spider, t.tick, world).flatMap((thing) => (thing.is === 'standin' && thing.part === SPIDER_PARTS.body ? [thing] : []));
+  if (boxes.length !== 2) throw new Error(`The spider's body is drawn in ${boxes.length} boxes, not in a front piece and an abdomen.`);
+  const [front, abdomen] = boxes.map((box) => box.pose.q);
+  const turn = quatTimes([-front[0], -front[1], -front[2], front[3]], abdomen);
+  return (2 * Math.atan2(turn[0], turn[3]) * 180) / Math.PI;
+}
+
+/** How near to nothing two angles of the abdomen are that are to be one, in degrees: the checks' own. */
+const SAME_DEGREES = 1e-9;
+
+/**
+ * The abdomen follows through (kit/03-METHOD.md, The creatures, point 3 of the list): in a rear that runs its
+ * length it lies behind the body while the body rises, swings past the body's line after the rise and has come
+ * back to rest by the end; in a hurt that runs its length it is left behind by the knock; and it starts each
+ * action from where the last one left it, so that it never jumps (but where a set-back puts the spider back whole).
+ */
+export function abdomenFaults(world: World, ticks: readonly SpiderTick[]): { faults: string[]; rears: number; hurts: number } {
+  const n = spiderNumbers(world);
+  const faults: string[] = [];
+  let rears = 0;
+  let hurts = 0;
+  ticks.forEach((first, i) => {
+    if (first.tick !== first.spider.since) return;
+    const before = i > 0 ? ticks[i - 1] : null;
+    if (before && before.tick === first.tick - 1 && first.spider.action !== 'webs') {
+      const left = carryAt(before.spider, first.tick, n).abdomenDeg;
+      const starts = carryAt(first.spider, first.tick, n).abdomenDeg;
+      if (Math.abs(left - starts) > SAME_DEGREES) faults.push(`tick ${first.tick} (${first.spider.action}): the abdomen starts at ${starts.toFixed(3)} degrees, and the ${before.spider.action} left it at ${left.toFixed(3)}`);
+    }
+    const run = ticks.slice(i).filter((t) => t.spider.action === first.spider.action && t.spider.since === first.spider.since);
+    if (first.spider.action === 'rear' && run.length >= n.rearTicks) {
+      rears += 1;
+      // Behind is against the way the body pitches as it rears; past is with it.
+      const way = Math.sign(n.rearPitchDeg - first.spider.from.pitchDeg);
+      const turns = run.map((t) => abdomenTurnDeg(world, t) * way);
+      const behind = Math.min(...turns.slice(0, n.rearRiseTicks));
+      const past = Math.max(...turns.slice(n.rearRiseTicks));
+      if (!(behind < 0)) faults.push(`tick ${first.tick} (rear): the abdomen never lies behind the body as it rises`);
+      if (!(past > 0)) faults.push(`tick ${first.tick} (rear): the abdomen never swings past the body's line after the rise`);
+      else if (Math.abs(turns[turns.length - 1]) > past * REST_SHARE) faults.push(`tick ${first.tick} (rear): the abdomen has not come back to rest by the end of the rear`);
+    }
+    if (first.spider.action === 'hurt' && run.length >= n.hurtTicks) {
+      hurts += 1;
+      const turns = run.map((t) => abdomenTurnDeg(world, t) * Math.sign(n.hurtPitchDeg));
+      if (!(Math.min(...turns) < 0)) faults.push(`tick ${first.tick} (hurt): the abdomen is never left behind by the knock`);
+    }
+  });
+  return { faults, rears, hurts };
+}
+
+/** How deep the abdomen lies under the floor at its deepest over a run, in mm: as it stands at each tick, or turned as far as its carry asks with no floor to stop it. */
+export function abdomenUnderMm(world: World, ticks: readonly SpiderTick[], asked: boolean): number {
+  const n = spiderNumbers(world);
+  let worst = 0;
+  for (const t of ticks) {
+    if (t.spider.action === 'webs' || t.spider.action === 'drop') continue;
+    const pose = spiderPose(t.spider, t.tick, world);
+    const piece = bodyPieces(pose.p, pose.q, asked ? pose.carry.abdomenDeg : pose.abdomenDeg, n)[1];
+    for (const c of CORNERS) {
+      const at = add(piece.p, turned(piece.q, [c[0] * piece.size[0], c[1] * piece.size[1], c[2] * piece.size[2]]));
+      worst = Math.max(worst, (floorUnder(world, n, at[0], at[2]) - at[1]) * MM);
+    }
+  }
+  return worst;
 }
 
 /** The same tick draws the same frame: a part of the state drawn over and over at its tick gives one list, to the last figure. */

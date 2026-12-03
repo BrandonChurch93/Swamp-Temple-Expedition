@@ -14,7 +14,7 @@ import { bodyShapes } from '../../src/creatures/reach.ts';
 import { beatOf, beatsOf, creatureOf } from '../../src/creatures/table.ts';
 import { SPIDER_PARTS, drawing } from '../../src/creatures/spider/draw.ts';
 import { PAIRS, SPIDER, SPIDER_DOES, spiderNumbers, spiderPose, type SpiderAction, type SpiderSlot } from '../../src/creatures/spider/rig.ts';
-import { actFaults, bodyFaults, fangsShownFaults, floorFaults, followFaults, holdLifeFaults, jointFaults, kneesOutFaults, limitsOf, ontoWalkerFaults, reachFaults, sameFrameFaults, slideFaults, spiderTicks, touchFaults, unisonFaults } from './checks.ts';
+import { abdomenFaults, abdomenUnderMm, actFaults, bodyFaults, fangsShownFaults, floorFaults, followFaults, holdLifeFaults, jointFaults, kneesOutFaults, limitsOf, ontoWalkerFaults, reachFaults, sameFrameFaults, slideFaults, spiderTicks, touchFaults, unisonFaults } from './checks.ts';
 import { ROOT, atCutWebs, fighter, hallWorld, inputsOf, run, sources, type Drive, type Tick } from './hall.ts';
 
 /** The action each line of `does` starts, by the line's first words. */
@@ -238,6 +238,36 @@ describe('the spider: its place in the fight (world/layout.json)', () => {
     const none = followFaults(plain, spiderTicks(run(plain, atCutWebs(plain, seed), MAX_TICKS, fighter(plain, { hits: false, stepsBack: false }))));
     expect(none.rears).toBe(whole.rears);
     expect(none.faults.join('\n')).toMatch(/leg 0 never swings past its place/);
+  });
+
+  it('the abdomen follows through: it lies behind the body in the rise of a rear, swings past and comes to rest, is left behind by the knock of a hit, never jumps and never goes into the floor', () => {
+    const limits = limitsOf();
+    // A rear that runs its length (the walker never steps back), and the fight with its hits.
+    const caught = abdomenFaults(runs.caught.world, spiderTicks(runs.caught.ticks));
+    expect(caught.rears).toBeGreaterThan(0);
+    expect(caught.faults).toEqual([]);
+    const fight = abdomenFaults(runs.fight.world, spiderTicks(runs.fight.ticks));
+    expect(fight.hurts).toBeGreaterThan(0);
+    expect(fight.faults).toEqual([]);
+    // Broken: the same runs with an abdomen that neither lags nor swings past (no leg lags, and nothing swings past).
+    const config = structuredClone(sources.config);
+    const build = (config.creatures as unknown as Record<string, { build: Record<string, unknown> }>)[SPIDER].build;
+    build.followOver01 = 0;
+    build.legLagSeconds = (build.legLagSeconds as number[]).map(() => 0);
+    const stiff = hallWorld(true, { ...sources, config });
+    const stiffCaught = abdomenFaults(stiff, spiderTicks(run(stiff, atCutWebs(stiff, seed), MAX_TICKS, fighter(stiff, { hits: false, stepsBack: false }))));
+    expect(stiffCaught.rears).toBe(caught.rears);
+    expect(stiffCaught.faults.join('\n')).toMatch(/the abdomen never lies behind the body as it rises/);
+    expect(stiffCaught.faults.join('\n')).toMatch(/the abdomen never swings past the body's line after the rise/);
+    const stiffFight = abdomenFaults(stiff, spiderTicks(run(stiff, atCutWebs(stiff, seed), MAX_TICKS, fighter(stiff, { hits: true, stepsBack: true }))));
+    expect(stiffFight.hurts).toBe(fight.hurts);
+    expect(stiffFight.faults.join('\n')).toMatch(/the abdomen is never left behind by the knock/);
+    // Broken: the same fight with each action started from an abdomen at rest, whatever the last one left.
+    const forgets = spiderTicks(runs.fight.ticks).map((t) => ({ ...t, spider: { ...t.spider, from: { ...t.spider.from, abdomenDeg: 0 } } }));
+    expect(abdomenFaults(runs.fight.world, forgets).faults.join('\n')).toMatch(/\(rear\): the abdomen starts at 0\.000 degrees, and the hurt left it at/);
+    // The floor stops it: as it stands it is never under the floor. Broken: turned as far as its carry asks, it is.
+    expect(abdomenUnderMm(runs.fight.world, spiderTicks(runs.fight.ticks), false)).toBeLessThanOrEqual(limits.throughFloorOrBodyMaxMm);
+    expect(abdomenUnderMm(runs.fight.world, spiderTicks(runs.fight.ticks), true)).toBeGreaterThan(limits.throughFloorOrBodyMaxMm);
   });
 
   it('comes up the hall to its place, the layout\'s distance from the walker\'s place there, and stays', () => {
