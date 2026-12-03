@@ -6,12 +6,17 @@
 // A second test does the same with no take at all: by the keys and the mouse of a desktop, as a visitor has them
 // (src/capture/desktop.ts), stepped a tick at a time. It also fails where a desktop hand cannot reach a tool or
 // the place where it rides.
+// A third does it in the headset emulator (iwer, a dev dependency, put into the page by the browser's driver before
+// the page's own code runs, as tests/core/page.test.mjs does): the stick walks, each controller is held at its
+// tool, a squeeze closes the hand, and let go at the riding place it opens.
 import { execFileSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { launchBrowser, openPage } from '../../tools/lib/browser.mjs';
 import { readConfig, rootPath } from '../../tools/lib/config.mjs';
 import { serveDist } from '../../tools/lib/serve.mjs';
 import { handHeld } from '../../src/capture/hand-rest.ts';
+import { MAIN_HAND_SIDE, OTHER_HAND_SIDE } from '../../src/capture/hand-side.ts';
 import { HANDS, buildOf } from '../../src/hands/numbers.ts';
 import { apart, bodyOf, gripPoint, ridePoint } from '../../src/hands/places.ts';
 import { Walk, inRig } from '../../src/hands/testing.ts';
@@ -276,6 +281,113 @@ describe('the hands on the built page', () => {
       expect(s.slots[HANDS].hands[handOf(tool)].holds, tool.id).toBe(null);
     }
     expect((await page.evaluate(() => window.showcase.info())).world.device.used).toBe(true);
+    expect(said).toEqual([]);
+  }, TEST_MS);
+  it('are taken and put away in the headset emulator: the stick walks to the dock, each controller is held at its tool, a squeeze takes it, and let go where it rides it is put away', async () => {
+    const node = new Walk();
+    const n = buildOf(node.world);
+    const tools = node.world.table.tools.filter((t) => t.mustCarry && t.ridesAt !== null);
+    const handOf = (tool) => config.hands.items[tool.id].hand;
+    /** The emulator's controller of a hand: the main hand's is on the side src/capture/hand-side.ts names. */
+    const sideOfHand = (hand) => (hand === 'main' ? MAIN_HAND_SIDE : OTHER_HAND_SIDE);
+
+    const opened = await openPage(launched.browser, config.formats.preview);
+    contexts.push(opened.context);
+    opened.context.setDefaultTimeout(TEST_MS);
+    const { page } = opened;
+    const said = [];
+    page.on('pageerror', (e) => said.push(e.message));
+    await opened.context.addInitScript(`${readFileSync(rootPath('node_modules', 'iwer', 'build', 'iwer.min.js'), 'utf8')}
+;window.emulator = new IWER.XRDevice(IWER.metaQuest3); window.emulator.installRuntime({ forceInstall: true });`);
+    await page.goto(`${server.url}?${new URLSearchParams({ mode: 'capture', tier: 'rough', scene: 'world', device: 'headset' }).toString()}`, { waitUntil: 'load' });
+    await page.waitForFunction(() => Boolean(window.showcase && window.showcase.ready));
+    const state = () => page.evaluate(() => window.showcase.state());
+    const step = (ticks) => page.evaluate((t) => window.showcase.step(t), ticks);
+    const device = async () => (await page.evaluate(() => window.showcase.info())).world.device;
+    // The emulator's next frames, read by the page: asked of the page, never slept for.
+    const seen = async () => {
+      const from = (await device()).frames;
+      await page.waitForFunction((count) => window.showcase.info().world.device.frames >= count + 2, from);
+    };
+    const placeOf = (s, tool) => s.walker.table.tools[tool.id];
+    expect(await device()).toMatchObject({ name: 'headset', used: false, inSession: false });
+
+    // A walker of the config's eye height enters the session, the controllers before him.
+    const rest = Object.fromEntries(['main', 'other'].map((hand) => [sideOfHand(hand), handHeld(hand, [0, config.walk.eyeHeightM, 0], 0, config.engine, { yawDeg: 0, pitchDeg: 0, reachM: config.engine.desktopHandNearM }).p]));
+    await page.evaluate(({ eye, at }) => {
+      const e = window.emulator;
+      e.primaryInputMode = 'controller';
+      e.position.set(0, eye, 0);
+      for (const side of Object.keys(at)) e.controllers[side].position.set(at[side][0], at[side][1], at[side][2]);
+    }, { eye: config.walk.eyeHeightM, at: rest });
+    expect(await page.evaluate(() => window.showcase.enterHeadset())).toMatchObject({ inSession: true });
+    await seen();
+    await step(1);
+    let s = await state();
+    expect((await device()).used).toBe(true);
+    for (const tool of tools) expect(placeOf(s, tool)).toBe('found');
+
+    // The stick of the other hand, pushed away, walks ahead from the boat until the table has the walker where the tools are found.
+    const stick = (side, x, y) => page.evaluate(([c, ax, ay]) => window.emulator.controllers[c].updateAxes('thumbstick', ax, ay), [side, x, y]);
+    const foundIn = tools[0].foundIn;
+    expect(s.walker.table.at).not.toBe(foundIn);
+    const bound = config.clock.tickHz * config.messages.returnSeconds;
+    await stick(sideOfHand('other'), 0, -1);
+    await seen();
+    while (s.walker.table.at !== foundIn && s.tick < bound) { await step(1); s = await state(); }
+    await stick(sideOfHand('other'), 0, 0);
+    await seen();
+    await step(1);
+    s = await state();
+    expect(s.walker.table.at).toBe(foundIn);
+    const stood = s.walker.feet;
+
+    // Each controller is held at its tool, in the room's own frame (the rig's). The grip of a controller sits a
+    // little off the point the emulator places, so the hand is held to the hands' reach, as a taking is.
+    const hold = async (point) => {
+      const at = Object.fromEntries(tools.map((tool) => [sideOfHand(handOf(tool)), inRig(s, point(tool)).p]));
+      await page.evaluate((to) => { for (const side of Object.keys(to)) window.emulator.controllers[side].position.set(to[side][0], to[side][1], to[side][2]); }, at);
+      await seen();
+    };
+    const squeeze = async (value) => {
+      await page.evaluate(([list, v]) => { for (const side of list) window.emulator.controllers[side].updateButtonValue('squeeze', v); }, [tools.map((tool) => sideOfHand(handOf(tool))), value]);
+      await seen();
+    };
+    const gripOf = (tool) => gripPoint(node.world, tool, s.slots[HANDS].things[tool.id].pose);
+    await hold(gripOf);
+    await step(1);
+    s = await state();
+    for (const tool of tools) {
+      expect(apart(s.walker.hands[handOf(tool)].p, gripOf(tool)), tool.id).toBeLessThan(n.reachM);
+      expect(placeOf(s, tool), tool.id).toBe('found');
+    }
+    // A squeeze past engine.headsetGripClosed01 closes each hand on its tool.
+    await squeeze(1);
+    await step(1);
+    s = await state();
+    expect(s.walker.feet).toEqual(stood);
+    for (const tool of tools) {
+      expect(s.walker.grip[handOf(tool)], tool.id).toBe(true);
+      expect(placeOf(s, tool), tool.id).toBe('hand');
+      expect(s.slots[HANDS].hands[handOf(tool)].holds, tool.id).toBe(tool.id);
+    }
+
+    // Each hand carries its tool to where it rides; let go there, the tool rides.
+    await hold((tool) => ridePoint(node.world, tool, bodyOf(s.walker)));
+    await step(2);
+    s = await state();
+    for (const tool of tools) {
+      expect(apart(s.walker.hands[handOf(tool)].p, ridePoint(node.world, tool, bodyOf(s.walker))), tool.id).toBeLessThan(n.stowReachM);
+      expect(placeOf(s, tool), tool.id).toBe('hand');
+    }
+    await squeeze(0);
+    await step(2);
+    s = await state();
+    for (const tool of tools) {
+      expect(placeOf(s, tool), tool.id).toBe('rides');
+      expect(s.slots[HANDS].hands[handOf(tool)].holds, tool.id).toBe(null);
+    }
+    expect(await page.evaluate(() => window.showcase.leaveHeadset())).toEqual({ inSession: false });
     expect(said).toEqual([]);
   }, TEST_MS);
 });
