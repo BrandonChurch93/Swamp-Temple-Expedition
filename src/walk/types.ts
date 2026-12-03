@@ -47,7 +47,8 @@ export interface StateRow {
   /**
    * The stop of the layout's path of its unit at which a state made by a preset of the unit stands, counted from 0,
    * where that is not the path's first point: the stop at which the row's words hold (the lead's call of Dec 3,
-   * 2026, 5:44 AM MT, on the foot of the stair of the flooded room, waist-deep).
+   * 2026, 5:44 AM MT, on the foot of the stair of the flooded room, waist-deep; his ruling of Dec 3, 2026, 9:00 AM MT,
+   * on the cell of the side room, whose path starts in the pool of the room before).
    */
   stop?: number;
   open?: OpenMark;

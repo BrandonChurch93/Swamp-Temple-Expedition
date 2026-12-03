@@ -424,7 +424,7 @@ What the walker does to move on:
   - `turn aside` (`flooded.open:turn aside`): leads to `sideroom.cell`.
   - `walk` (`flooded.open:walk`): leads to `heart.chamber`.
 
-The outline here: `walk` (`roots.far:walk`); `duck` (`flooded.foot:duck`); `pull ring 1` (`flooded.under:pull:ring 1`); `rise` (`flooded.under1:rise`); `pull ring 2` (`flooded.catch1:pull:ring 2`); `pull ring 3` (`flooded.catch2:pull:ring 3`); `pull ring 4` (`flooded.catch3:pull:ring 4`).
+The outline here: `walk` (`roots.far:walk`); `stow lantern` (the hands); `duck` (`flooded.foot:duck`); `pull ring 1` (`flooded.under:pull:ring 1`); `rise` (`flooded.under1:rise`); `pull ring 2` (`flooded.catch1:pull:ring 2`); `pull ring 3` (`flooded.catch2:pull:ring 3`); `pull ring 4` (`flooded.catch3:pull:ring 4`).
 
 Mechanisms:
 
@@ -457,7 +457,7 @@ States:
 - `sideroom.readCatch2`: the journal read to its last page, come from `flooded.catch2`.
 - `sideroom.cellCatch3`: up the steps, out of the water, in the cell, come from `flooded.catch3`.
 - `sideroom.readCatch3`: the journal read to its last page, come from `flooded.catch3`.
-- `sideroom.cell`: up the steps, out of the water, in the cell.
+- `sideroom.cell`: up the steps, out of the water, in the cell (made by a preset, it stands at stop 1 of the area's path in `world/layout.json`, counted from 0).
 - `sideroom.read`: the journal read to its last page.
 
 What the walker does to move on:

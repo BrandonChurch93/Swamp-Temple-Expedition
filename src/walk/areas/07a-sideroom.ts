@@ -16,7 +16,10 @@ export function sideroom(b: AreaBuilder): void {
   for (const room of ledge) {
     // The states keep the short words `cell` and `read` where every catch holds, which is how the outline has it.
     const from = room === last ? '' : `, come from \`${room}\``;
-    const cell = b.state(room === last ? 'cell' : `cell${word(room)}`, `up the steps, out of the water, in the cell${from}`);
+    // The path's first point lies in the pool of the room before, at the side doorway. Made by a preset, the state stands where its words hold:
+    // at the path's first stop inside the room's own bounds, up the steps (the lead's ruling of Dec 3, 2026, 9:00 AM MT). The preset makes the
+    // cell of the outline, so that row names the stop.
+    const cell = b.state(room === last ? 'cell' : `cell${word(room)}`, `up the steps, out of the water, in the cell${from}`, room === last ? { stop: b.stopInside() } : {});
     const read = b.state(room === last ? 'read' : `read${word(room)}`, `the journal read to its last page${from}`);
     const aside = b.act(room, 'turn aside', cell);
     const journal = b.act(cell, 'read', read, { thing: 'journal' });
