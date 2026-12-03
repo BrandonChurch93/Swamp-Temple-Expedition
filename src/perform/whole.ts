@@ -71,7 +71,7 @@ function wayPoints(p: Performer): Vec3[] {
 interface Route { points: Vec3[]; next: number; goal: Vec3 | null }
 
 /** What the acts share: the performer, the way, and the table's walker as the route so far leaves him. */
-interface Ctx { p: Performer; r: Route; want: Walker; pace?: () => void }
+interface Ctx { p: Performer; r: Route; want: Walker; pace?: () => void; after?: Input }
 
 const [STOW, HOLD] = HAND_VERBS;
 
@@ -741,8 +741,22 @@ function headAct(c: Ctx, row: ActRow, done: () => boolean): void {
   // Deep enough where the water stands over the eyes of a head lowered by performer.build.duckM: lowered all the way, they are well under.
   const need = cfg.walk.eyeHeightM - p.n.duckM;
   const from = p.state.walker.table.at;
-  onward(p, c.r, () => p.state.walker.depthM >= need || p.state.walker.table.at !== from, false, 60);
-  if (p.state.walker.table.at !== from) throw new Missed('the way led out of the state before the water stood deep enough to put the head under');
+  const left = (): boolean => p.state.walker.table.at !== from;
+  // He goes under where the way has him stand for what the hands do next under the water (world/layout.json: the point at
+  // the kerb): the point of the way that lies nearest to what the scene hands in for that act, in the state this one leads to.
+  const then = c.after;
+  const shape = then?.thing === undefined ? undefined
+    : reachAt(p.world, { ...p.state, walker: { ...p.state.walker, table: { ...p.state.walker.table, at: row.to } } }).find((x) => x.verb === then.verb && x.thing === then.thing)?.shape;
+  let last = Math.min(c.r.next, c.r.points.length - 1);
+  if (shape !== undefined) for (let i = c.r.next; i < c.r.points.length; i += 1) if (gapTo(shape, c.r.points[i][0], c.r.points[i][2]) < gapTo(shape, c.r.points[last][0], c.r.points[last][2])) last = i;
+  if (c.r.next < c.r.points.length) {
+    c.r.goal = c.r.points[last];
+    p.walk(c.r.points.slice(c.r.next, last + 1), { stop: true });
+    c.r.next = last + 1;
+    p.until(() => left() || !p.walking, 60);
+  }
+  if (!left() && p.state.walker.depthM < need) onward(p, c.r, () => p.state.walker.depthM >= need || left(), false, 60);
+  if (left()) throw new Missed('the way led out of the state before the water stood deep enough to put the head under');
   halt(p);
   p.duckM = cfg.walk.eyeHeightM - cfg.engine.desktopLoweredHeadM;
   if (!p.until(done, 6)) throw new Missed('he put his head under the water and the table does not have it');
@@ -823,6 +837,7 @@ export function wholeRoute(p: Performer): Told {
       const linger = lingers.stays.find((x) => x.from === c.want.at && x.act === nameOf(act));
       const seen = linger !== undefined && act.thing !== undefined ? shapesFor(p, act)[0]?.shape : undefined;
       const row = rowOf(p, act);
+      c.after = after;
       play(c, act, done, act.verb === 'run', after !== undefined && after.thing === undefined);
       // A change that an act of the hands sets off and that takes its time (the far door's sinking) is watched to its end before he goes on.
       const lasts = row !== undefined && act.thing !== undefined ? changeTicks(p.world, row.id) : null;
