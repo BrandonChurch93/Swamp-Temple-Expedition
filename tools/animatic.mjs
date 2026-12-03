@@ -1,24 +1,34 @@
 // npm run animatic -- --number 02: makes the rough cut from the pictures on the cut list, with no 3D.
 // It is the body alone, the Without Prompt cut, silent, at `formats.preview`, on the grid. Each shot
 // shows its picture whole or with the one slow move the cut list gives. Nothing is drawn on a picture
-// but the first pick-up message, as floating words. Writes the MP4 and its record to out/work/animatic/.
-// kit/08-BUILD-ORDER.md, Phase 1, step 4; kit/05-ARCHITECTURE.md, The helper commands.
+// but the first pick-up message, as floating words. Under each picture, in a plain band and never across
+// the picture, stands a small label with the shot's id. Writes the MP4 and its record to out/work/animatic/.
+// kit/08-BUILD-ORDER.md, Phase 1, step 4; kit/05-ARCHITECTURE.md, The helper commands, and Rendering:
+// "The rough cut needs no 3D: the pictures on the cut list with a small shot label under each, never across it."
 import { execFileSync, spawn } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { closeSync, existsSync, mkdirSync, openSync, readFileSync, readSync, statSync, writeFileSync } from 'node:fs';
+import { closeSync, mkdirSync, openSync, readFileSync, readSync, statSync, writeFileSync } from 'node:fs';
 import { Worker } from 'node:worker_threads';
 import os from 'node:os';
 import { ROOT, readConfig, readFlags, rootPath } from './lib/config.mjs';
 import { makeRecord, sha256Of, sha256OfFile, writeJson } from './lib/record.mjs';
 import { previewName } from './lib/cut-core.mjs';
 import { LIST_PATH, readCut } from './lib/cut-run.mjs';
-import { boxOf, holdsStill, pngChunks, shifted, soften, topBoxes, wordsInside } from './lib/animatic-core.mjs';
+import { boxOf, holdsStill, labelFits, labelLayout, labelText, pngChunks, shifted, soften, topBoxes, wordsInside } from './lib/animatic-core.mjs';
+import { findSerif, lineMask } from './lib/animatic-run.mjs';
 
 // The look of the floating words. `messages.look` gives it in words; the numbers are this tool's and
 // stand in the record. Colours are red, green, blue; the parts are parts of the height of the letters.
 const LOOK = { letters: [255, 243, 222], shadow: [14, 10, 6], shadowStrength: 0.85, shadowGain: 2.2, softPart: 0.1, dropPart: 0.05 };
-// Serif fonts looked for on the machine, in this order; --font <file> names another. None is downloaded.
-const SERIFS = ['Linux Libertine O', 'Libertinus Serif', 'EB Garamond', 'Liberation Serif', 'DejaVu Serif', 'FreeSerif', 'Georgia', 'Times New Roman'];
+// The serif fonts looked for on the machine stand in tools/lib/animatic-run.mjs (SERIFS), in their order;
+// --font <file> names another. None is downloaded.
+// The label of a shot: small plain letters on the plain dark ground of a band under the picture, in the
+// same font. No box, no rule and no line. bandPart is the band's height as a part of the frame's height;
+// the picture stands above it at the frame's own shape, and what is left at its two sides is the same
+// ground. The other parts are parts of the band's height: letterPart the size of the letters,
+// baselinePart how far under the band's top the letters stand, clearPart the plain ground kept above
+// and below the letters, and marginPart how far the label starts right of the picture's left edge.
+const LABEL = { bandPart: 1 / 16, letterPart: 0.5, baselinePart: 0.66, clearPart: 0.15, marginPart: 0, ground: [16, 14, 12], letters: [205, 198, 186] };
 // The quality of the encode, one number: the constant rate factor of libx264. A larger number gives a
 // smaller file and a rougher picture. It is set so that the rough cut can go out as an attached file.
 const QUALITY = 29;
@@ -44,20 +54,7 @@ const outDir = rootPath('out', 'work', 'animatic');
 mkdirSync(outDir, { recursive: true });
 
 function findFont() {
-  if (typeof flags.font === 'string') {
-    if (!existsSync(flags.font)) fail(`--font ${flags.font}: no such file`);
-    return { family: null, style: null, file: flags.font, chosenBy: '--font' };
-  }
-  let rows;
-  try { rows = execFileSync('fc-list', ['--format', '%{family}\t%{style}\t%{file}\n'], { encoding: 'utf8' }).split('\n').filter(Boolean).map((l) => l.split('\t')); } catch { fail('fc-list did not run, so no font of the machine can be named. Give one with --font <file>.'); }
-  const plain = rows.filter(([, style]) => /(^|,)(Regular|Book|Roman)(,|$)/i.test(style ?? ''));
-  for (const want of SERIFS) {
-    const hit = plain.find(([family]) => family.split(',').includes(want));
-    if (hit) return { family: want, style: hit[1], file: hit[2], chosenBy: 'the first of the tool\'s list that fc-list has' };
-  }
-  const any = plain.find(([family]) => /serif/i.test(family) && !/sans/i.test(family));
-  if (any) return { family: any[0], style: any[1], file: any[2], chosenBy: 'the first serif family fc-list has' };
-  return fail('no serif font is on this machine (fc-list). None is downloaded. Give one with --font <file>.');
+  try { return findSerif(flags.font); } catch (error) { return fail(error.message); }
 }
 
 /** The floating words as two masks at the size of the shot's picture: the letters and their soft shadow. */
@@ -85,6 +82,26 @@ const font = findFont();
 font.sha256 = sha256OfFile(font.file);
 const messageShot = checked.shots.find((s) => s.message);
 const words = messageShot ? wordsOf(messageShot, font) : null;
+
+// The labels: one mask for each shot, at the size of the band. A label that does not fit small on one
+// line under the picture is the shot's id alone.
+let layout;
+try { layout = labelLayout(preview, LABEL.bandPart); } catch (error) { fail(`the band of the label: ${error.message}`); }
+const labelPx = {
+  band: layout.band.height, letterSize: Math.round(LABEL.letterPart * layout.band.height), baseline: Math.round(LABEL.baselinePart * layout.band.height),
+  clear: Math.round(LABEL.clearPart * layout.band.height), margin: Math.round(LABEL.marginPart * layout.band.height),
+};
+const labelFile = rootPath('out', 'work', 'animatic', 'label.txt');
+const labelOf = (shot) => {
+  for (const idAlone of [false, true]) {
+    const text = labelText(shot, idAlone);
+    const mask = lineMask({ text, fontFile: font.file, letterSize: labelPx.letterSize, width: layout.band.width, height: layout.band.height, x: layout.picture.x + labelPx.margin, baseline: labelPx.baseline, textFile: labelFile });
+    const box = boxOf(mask, layout.band.width, layout.band.height);
+    if (labelFits(box, layout, labelPx.clear)) return { text, mask, box };
+  }
+  return fail(`the label of shot ${shot.id} does not fit in the band under the picture (${layout.band.width}x${layout.band.height}, letters of ${labelPx.letterSize} pixels)`);
+};
+const labels = checked.shots.map(labelOf);
 
 // The jobs: a shot that holds still is one frame, shown for its whole length; a move goes in small runs.
 const jobs = [];
@@ -119,7 +136,7 @@ async function writeJob(job, frames) {
 }
 
 const threads = Math.max(1, Math.min(4, os.cpus().length) - 1);
-const workerData = { shots: checked.shots, preview, framesPerBeat, words, root: ROOT };
+const workerData = { shots: checked.shots, preview, framesPerBeat, words, root: ROOT, labels: labels.map((l) => l.mask), labelLook: { layout, ground: LABEL.ground, letters: LABEL.letters } };
 await new Promise((resolve, reject) => {
   const done = new Map();
   let next = 0; let writeAt = 0; let writing = false; let ended = false;
@@ -184,20 +201,26 @@ const record = makeRecord('animatic', {
   cutList: LIST_PATH, cutListSha256: sha256Of(cut.text), map: checked.map,
   measuredWithFfprobe: measured, faults,
   body: checked.body,
-  shots: checked.shots.map((s, i) => ({ id: s.id, moment: s.moment, picture: s.picture, first: s.first, last: s.last, frames: s.frames, move: s.move.kind, firstFrameSha256: firstHash.get(i) })),
+  shots: checked.shots.map((s, i) => ({ id: s.id, moment: s.moment, picture: s.picture, first: s.first, last: s.last, frames: s.frames, move: s.move.kind, label: labels[i].text, firstFrameSha256: firstHash.get(i) })),
   framesSha256: all.digest('hex'),
   framesSha256Of: `the ${written} frames as they go to the encoder, rgb24, ${preview.width}x${preview.height}, in order`,
   font: { family: font.family, style: font.style, file: font.file, sha256: font.sha256, chosenBy: font.chosenBy },
   message: messageShot ? { shot: messageShot.id, thing: messageShot.message.thing, words: messageShot.message.words, look: messageShot.message.look, lookNumbers: LOOK, letterSizeInThePicture: words.size, boxInThePicture: words.box } : null,
+  label: {
+    what: 'A small label under each picture, never across it: the shot\'s id as the cut list has it, then the name of its picture in keys and its bars.',
+    numbers: LABEL, inPixels: labelPx, pictureInTheFrame: layout.picture, bandInTheFrame: layout.band,
+    boxesInTheBand: labels.map((l, i) => ({ shot: checked.shots[i].id, ...l.box })),
+  },
   encoder: { quality: QUALITY, qualityIs: 'the constant rate factor of libx264 (-crf)', ...ENCODE, ffmpeg: execFileSync('ffmpeg', ['-version'], { encoding: 'utf8' }).split('\n')[0] },
   pictures,
-  recipe: `Each frame is a window of one approved picture, brought down to ${preview.width}x${preview.height} by code (the mean of the pixels each output pixel covers), never enlarged; the frames go as raw pixels to ffmpeg (libx264, yuv420p, moov first, no audio). The approved pictures are read and not changed. A content credentials block of a picture is not carried into the MP4 by this change of format.`,
+  recipe: `Each frame is a window of one approved picture, brought down to ${layout.picture.width}x${layout.picture.height} by code (the mean of the pixels each output pixel covers), never enlarged, and set at the top of a frame of ${preview.width}x${preview.height} above a plain band of ${layout.band.height} pixels that holds the shot's label; the frames go as raw pixels to ffmpeg (libx264, yuv420p, moov first, no audio). The approved pictures are read and not changed. A content credentials block of a picture is not carried into the MP4 by this change of format.`,
 });
 const recordFile = writeJson(`${outDir}/${name.replace(/\.mp4$/, '')}.record.json`, record);
 for (const f of faults) console.log(`FAIL  ${f}`);
 console.log(`animatic: ${checked.shots.length} shots, ${written} frames made on ${threads} thread(s).`);
 console.log(`animatic: MEASURED with ffprobe: ${measured.seconds} seconds, ${measured.frames} frames, ${measured.codec} ${measured.pixelFormat}, ${measured.width}x${measured.height} at ${measured.frameRate}, ${measured.audioStreams} audio streams, moov first: ${measured.moovFirst}.`);
-console.log(`animatic: the words in ${font.family ?? font.file} (${font.file}).`);
+console.log(`animatic: the words and the labels in ${font.family ?? font.file} (${font.file}).`);
+console.log(`animatic: each picture ${layout.picture.width}x${layout.picture.height}, its label in a band of ${layout.band.height} pixels under it, letters of ${labelPx.letterSize} pixels.`);
 console.log(`animatic: frames sha256 ${record.framesSha256}`);
 console.log(`animatic: MP4 sha256 ${record.mp4Sha256}, ${record.mp4Bytes} bytes`);
 console.log(`animatic: written ${file}`);
