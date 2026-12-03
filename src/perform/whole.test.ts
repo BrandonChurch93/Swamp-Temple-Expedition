@@ -6,9 +6,14 @@
 // The same seed gives the same whole take, byte for byte. He has each thing in view as he takes it, and the spider
 // as it begins to drop (the lead's rulings of Dec 3, 2026, 6:38 AM MT; ./view.ts). Of the checks that need no eyes, one is held here for the whole take: he presses against nothing. The others
 // are held at every tick for the landing take (perform.test.ts); for the whole take they are not all clean yet.
+// He goes through the gap of the round door on its line and slides along nothing (the lead's ruling of Dec 3, 2026, 9:00 AM MT).
 import { resolve } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
+import { boarding } from '../scenes/escape/system.ts';
+import { gapPoint, shutRows } from '../scenes/gate/system.ts';
+import { inside } from '../walk/geometry.ts';
 import { TAKE_FORMAT } from '../walk/play.ts';
+import { movingOf } from '../walk/state.ts';
 import { motionWatch, touchWatch } from './checks.ts';
 import { buildOf } from './numbers.ts';
 import { worldOf } from './perform-node.ts';
@@ -21,9 +26,36 @@ const watch = motionWatch(world);
 const view = viewWatch(world);
 const touch = touchWatch(world);
 let run: Performed;
+/** The gap of the round door at its last: its middle, a point half a body's width inside it on the way through, and how he stood to that line while in it. */
+const gapMiddle = gapPoint(world.sources, 0);
+const gapInside = gapPoint(world.sources, world.sources.config.walk.bodyWidthM / 2);
+const inGap = { ticks: 0, mostOffM: 0 };
+/** On the boat as it is carried off: the ticks he is on its floor, how far from its middle he stands at the last, and the ticks his inputs ask a step after he has come to stand there. */
+const onBoat = { ticks: 0, lastOffM: Infinity, stood: false, stepsAfter: 0 };
 
 beforeAll(() => {
-  run = perform(world, n.wholeTake, world.sources.config.seed, (was, inputs, state) => { watch.see(was, inputs, state); view.see(was, inputs, state); touch.see(was, inputs, state); });
+  const halfM = Math.hypot(gapInside[0] - gapMiddle[0], gapInside[2] - gapMiddle[2]);
+  const [ux, uz] = [(gapInside[0] - gapMiddle[0]) / halfM, (gapInside[2] - gapMiddle[2]) / halfM];
+  const atGap = shutRows(world).follows;
+  const carried = boarding(world.sources, world.table).carried;
+  run = perform(world, n.wholeTake, world.sources.config.seed, (was, inputs, state) => {
+    watch.see(was, inputs, state); view.see(was, inputs, state); touch.see(was, inputs, state);
+    if (carried.includes(state.walker.table.at)) {
+      const floor = movingOf(world, state).flatMap((m) => m.moving.floors).find((f) => inside(f.shape, state.walker.feet[0], state.walker.feet[2]));
+      if (floor) {
+        onBoat.ticks += 1;
+        onBoat.lastOffM = Math.hypot(state.walker.feet[0] - floor.shape.centre[0], state.walker.feet[2] - floor.shape.centre[2]);
+        const steps = inputs.move.forward !== 0 || inputs.move.right !== 0;
+        if (onBoat.stood && steps) onBoat.stepsAfter += 1;
+        if (onBoat.lastOffM <= n.arriveWithinM && !steps) onBoat.stood = true;
+      }
+    }
+    if (state.walker.table.at !== atGap) return;
+    const [dx, dz] = [state.walker.feet[0] - gapMiddle[0], state.walker.feet[2] - gapMiddle[2]];
+    if (Math.abs(dx * ux + dz * uz) > halfM) return;
+    inGap.ticks += 1;
+    inGap.mostOffM = Math.max(inGap.mostOffM, Math.abs(dx * uz - dz * ux));
+  });
   touch.end();
 }, 900000);
 
@@ -87,6 +119,20 @@ describe('the first whole take', () => {
     console.info(`the whole take: ${named.length} touchings an act names (${ticks(named)} ticks); ${bare.length} touchings no act names (${ticks(bare)} ticks).`);
     for (const t of named) console.info(`the whole take: \`${t.act}\`: the ${t.hand} hand at \`${t.solid}\` from tick ${t.from} for ${t.ticks} ticks${t.insideTicks > 0 ? `, ${t.insideTicks} of them inside it${t.thingWithin ? ' (the thing of the act lies within that solid)' : ''}` : ''}.`);
     expect(touch.faults).toEqual([]);
+  });
+
+  it('goes through the gap of the round door on its line: within half a body\'s width of the gap\'s middle his feet stand no further than performer.build.arriveWithinM beside the line', () => {
+    console.info(`the whole take: in the gap of the round door for ${inGap.ticks} ticks, ${inGap.mostOffM.toFixed(3)} m beside its line at the most.`);
+    expect(inGap.ticks).toBeGreaterThan(0);
+    expect(inGap.mostOffM).toBeLessThanOrEqual(n.arriveWithinM);
+  });
+
+  it('stands on the boat as it carries him off: he comes to a stand within performer.build.arriveWithinM of the middle of its floor, his inputs ask no step after that, and he is there at the last tick', () => {
+    console.info(`the whole take: on the boat's floor for ${onBoat.ticks} ticks as it is carried off, ${onBoat.lastOffM.toFixed(3)} m from its middle at the last, ${onBoat.stepsAfter} ticks with a step asked after he stood there.`);
+    expect(onBoat.ticks).toBeGreaterThan(0);
+    expect(onBoat.stood).toBe(true);
+    expect(onBoat.stepsAfter).toBe(0);
+    expect(onBoat.lastOffM).toBeLessThanOrEqual(n.arriveWithinM);
   });
 
   it('presses against nothing: the walk never holds his feet back, in one go, by more than performer.build.passWithinM of the way his inputs ask', () => {

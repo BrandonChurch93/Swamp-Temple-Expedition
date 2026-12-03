@@ -4,10 +4,10 @@
 //   node tests/world/look-still.mjs --view boardwalk.look --tier preview --format preview --out out/work/look/x.png
 //   --alone sun          the `light` view with that group alone
 //   --frame 45           a frame of the stand-in take in place of the still at second 0
-//   --under 0.4          the view's camera put that many metres under the water's surface, looking level
+//   --under 0.4          the view's camera put that many metres under the water's surface, looking a little upward
 //   --nobuild            use the build that stands in out/work/look-page/dist
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, relative, resolve } from 'node:path';
 import { launchBrowser, openPage } from '../../tools/lib/browser.mjs';
 import { encodePng, sha256, standInTake } from '../../tools/lib/capture.mjs';
@@ -19,6 +19,10 @@ export const LOOK_DIST = rootPath('out', 'work', 'look-page', 'dist');
 export function buildLookPage() {
   const vite = rootPath('node_modules', 'vite', 'bin', 'vite.js');
   execFileSync(process.execPath, [vite, 'build', '--config', rootPath('tests', 'world', 'look-page', 'vite.config.ts'), '--outDir', LOOK_DIST, '--emptyOutDir', '--logLevel', 'error', '--bypass-lock'], { cwd: rootPath(), stdio: ['ignore', 'inherit', 'inherit'] });
+  // The built models lie under public/, which the shipped build copies nothing from today (vite.config.ts,
+  // publicDir). For the look's own stills they are laid beside the page, where the drawer of models asks for them.
+  const models = rootPath('public', 'models');
+  if (existsSync(models)) cpSync(models, resolve(LOOK_DIST, 'models'), { recursive: true });
 }
 
 /** Opens the look sample's page. Resolves to { page, messages, close() }. */
@@ -39,6 +43,8 @@ export async function openLookPage({ tier, width, height }) {
     await page.waitForFunction(() => Boolean(window.showcase && window.showcase.ready), null, { timeout: 180000 });
     await page.evaluate(async ({ width, height, tier }) => {
       await window.showcase.ready;
+      const models = await window.lookSample.ready;
+      if (models) console.log(`look sample: built models ${JSON.stringify(models)}`);
       window.showcase.setFormat({ width, height });
       window.showcase.setTier(tier);
     }, { width, height, tier });
