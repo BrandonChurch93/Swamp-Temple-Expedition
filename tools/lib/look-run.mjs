@@ -81,20 +81,28 @@ export async function runLook({ flags, config, root, capture, read }) {
   const sha256 = sha256Of(still.png);
   if (still.sha256 && still.sha256 !== sha256) return stop('nothing kept and nothing counted: the sha256 the engine named is not that of its PNG');
 
+  // What the engine says it drew (beside the contract: `record`). While a view is not built the engine
+  // draws its test scene in the view's place and flags it; a look says so too, in its lines and its record.
+  const drew = still.record && typeof still.record === 'object' ? still.record : null;
+  const standsIn = Boolean(drew && drew.standIn);
+  const seconds = Math.round(Number(still.seconds) * 1000) / 1000;
+
   const file = lookFile(part, round, count.next, diagnostic);
   mkdirSync(dirname(at(file)), { recursive: true });
   writeFileSync(at(file), still.png);
   const record = makeRecord('look', {
     drawn: true, judged: false, part, unit, round, look: count.next, of: limit, view, tier: LOOK_TIER, samples: config.tiers[LOOK_TIER].samples,
-    format: { width, height }, diagnostic, seconds: still.seconds, sha256, file, freeDiskGb: free, drawnBy: capture.standIn ? `a stand-in (${capture.path})` : capture.path, engine,
+    format: { width, height }, diagnostic, seconds, sha256, file, freeDiskGb: free, drawnBy: capture.standIn ? `a stand-in (${capture.path})` : capture.path,
+    sceneStandIn: standsIn, drew, engine,
   });
   writeJson(at(file.replace(/\.png$/, '.json')), record);
   if (!existsSync(at(LOOK_LOG))) { mkdirSync(dirname(at(LOOK_LOG)), { recursive: true }); writeFileSync(at(LOOK_LOG), `${csvLine(LOOK_COLUMNS)}\n`); }
-  appendFileSync(at(LOOK_LOG), `${csvLine([mountainTime(), part, unit, round, count.next, limit, view, LOOK_TIER, width, height, diagnostic ?? '', still.seconds, sha256, file, record.code.short ?? '', record.drawnBy])}\n`);
+  appendFileSync(at(LOOK_LOG), `${csvLine([mountainTime(), part, unit, round, count.next, limit, view, LOOK_TIER, width, height, diagnostic ?? '', seconds, sha256, file, record.code.short ?? '', `${record.drawnBy}${standsIn ? ': a stand-in scene' : ''}`])}\n`);
 
   const left = limit - count.next;
   return { code: 0, record, lines: [
-    `look: ${part} (${unit}), round ${round}, look ${count.next} of ${limit}: ${view} at ${width}x${height}, the ${LOOK_TIER} tier${diagnostic ? `, the diagnostic view ${diagnostic} (flat colour: read it by code, do not open it)` : ''}, ${still.seconds} s. ${file}`,
+    `look: ${part} (${unit}), round ${round}, look ${count.next} of ${limit}: ${view} at ${width}x${height}, the ${LOOK_TIER} tier${diagnostic ? `, the diagnostic view ${diagnostic} (flat colour: read it by code, do not open it)` : ''}, ${seconds} s. ${file}`,
+    ...(standsIn ? [`look: STAND-IN. ${drew.note ? drew.note : `The engine drew a stand-in scene${drew.standsInFor ? ` in place of the view ${drew.standsInFor}, which is not built` : ''}.`} It shows nothing of the part ${part} yet, and it still counts as a look.`] : []),
     ...(tight ? [`look: the disk has ${free} GB free, under work.freeDiskGb (${config.work.freeDiskGb}). This look is one small file and was drawn; no long render should start here.`] : []),
     `look: ${left === 0 ? `that was the last look of ${part} in round ${round}` : `${left} left for ${part} in round ${round}`}. A look is never a judged view.${capture.standIn ? ' Drawn by a stand-in, not by the engine.' : ''}`,
   ] };
