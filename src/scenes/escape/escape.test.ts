@@ -11,11 +11,14 @@ import type { Ground, System, TickEvent, TickInputs, World, WorldState } from '.
 import { readWalkSources } from '../../walk/sources-node.ts';
 import { floorAt, makeState, makeWorld, slotOf, stepState, stillInputs } from '../../walk/state.ts';
 import { actsFrom } from '../../walk/step.ts';
+import { topOf } from '../../walk/geometry.ts';
 import { systems } from '../systems.ts';
-import { areaOf, boundsOf, slotAt, statesOf, walkedInto } from '../logrun/blockout.ts';
+import { areaOf, boundsOf, slotAt, statesOf, walkedInto, type FarArea } from '../logrun/blockout.ts';
 import { drawnFaults, frameFaults, partsFaults, withOneMoved, withoutFloorAt, type Moved } from '../logrun/checks.ts';
 import { drawing, risingOf } from './draw.ts';
-import { alongOf, boarding, boatFloor, boatOf, lengthOf, mechanism, pointAlong, reachOf, released, rising, roomAt, roomsOf, system, travelBy, travellers, UNIT, waterOf, waveFront, wayOut, type EscapeSlot } from './system.ts';
+import { sinkingOf, swamp } from './sinking.ts';
+import { alongOf, boarding, boatFloor, boatOf, fallActs, lengthOf, mechanism, pointAlong, reachOf, released, rising, roomAt, roomsOf, system, travelBy, travellers, underWater, UNIT, waterOf, waveFront, wayOut, type EscapeSlot } from './system.ts';
+import { BY_WALKER } from '../logrun/words.ts';
 
 const ROOT = resolve(__dirname, '../../..');
 const sources = readWalkSources(ROOT);
@@ -115,7 +118,7 @@ describe('the escape, drawn', () => {
     for (const state of states) {
       for (const boatM of [0, length / 3, length]) {
         const slot = { ...at(state.id), boatM };
-        expect(drawnFaults(sources, UNIT, drawing.draw(slot, 0, world), movedAt(slot), heldBack(slot), [rising.part]), `${state.id} with the boat ${boatM} m on`).toEqual([]);
+        expect(drawnFaults(sources, UNIT, drawing.draw(slot, 0, world), movedAt(slot), heldBack(slot), [rising.part, swamp.part]), `${state.id} with the boat ${boatM} m on`).toEqual([]);
       }
     }
   });
@@ -153,7 +156,7 @@ describe('the escape, drawn', () => {
     // The act that leads to the state he boards from is the table's run into the forecourt, and no other row leads there.
     const into = world.table.areas.flatMap((a) => a.acts).filter((r) => r.to === board.from);
     expect(into.map((r) => r.from)).toEqual([stateBefore.id]);
-    expect(into.every((r) => r.by === 'walker' && r.thing === undefined)).toBe(true);
+    expect(into.every((r) => r.by === BY_WALKER && r.thing === undefined)).toBe(true);
     const shown = (draw: (slot: EscapeSlot) => DrawList): string[] => [board.from, ...board.carried].flatMap((id) => [0, length / 3, length].flatMap((boatM) => (Number.isNaN(frontOf(draw({ ...at(id), boatM }))) ? [`${id}: no wave, or more than one`] : [])));
     expect(shown(drawnAt)).toEqual([]);
     expect(Number.isNaN(frontOf(drawnAt(at(stateBefore.id))))).toBe(true);
@@ -266,10 +269,11 @@ describe('the escape, drawn', () => {
     const file = JSON.parse(readFileSync(resolve(ROOT, 'src/scenes', UNIT, 'parts.json'), 'utf8')) as { unit: string; parts: unknown[] };
     // The list with everything of the escape in it: the first slot that has the wave released.
     const list = drawing.draw({ ...at(board.carried[0]), boatM: 0 }, 0, world);
-    expect(partsFaults(sources, UNIT, file, list, [rising])).toEqual([]);
-    expect(partsFaults(sources, UNIT, { ...file, parts: file.parts.slice(1) }, list, [rising])).not.toEqual([]);
-    // The rising water is a part of the escape's own, and a file without its row is caught.
-    expect(partsFaults(sources, UNIT, { ...file, parts: file.parts.slice(0, -1) }, list, [rising])).not.toEqual([]);
+    expect(partsFaults(sources, UNIT, file, list, [rising, swamp])).toEqual([]);
+    expect(partsFaults(sources, UNIT, { ...file, parts: file.parts.slice(1) }, list, [rising, swamp])).not.toEqual([]);
+    // The rising water and the swamp over the sunk temple are parts of the escape's own, and a file without the row of either is caught.
+    expect(partsFaults(sources, UNIT, { ...file, parts: file.parts.slice(0, -1) }, list, [rising, swamp])).not.toEqual([]);
+    expect(partsFaults(sources, UNIT, { ...file, parts: file.parts.filter((row) => (row as { id: string }).id !== rising.part) }, list, [rising, swamp])).not.toEqual([]);
   });
 });
 
@@ -319,6 +323,60 @@ describe('the rising water of the escape, drawn', () => {
     expect(risingFaults(drawing.draw(slot, 0, world), risen)).not.toEqual([]);
     expect(risingFaults(drawing.draw(risen, 0, world).filter((t) => !(t.is === 'standin' && t.part === rising.part)), risen)).not.toEqual([]);
     expect(risingFaults(drawing.draw(risen, 0, world), mechanism.rest(world))).not.toEqual([]);
+  });
+});
+
+describe('the side passage and the cell in the escape (world/layout.json, the escape\'s changes for the flooded room)', () => {
+  /** The areas of the temple beside the rooms of the way out: they go down whole, and no water of the escape starts in them. */
+  const beside = underWater(world).filter((a) => !rooms.some((r) => r.area.id === a.id));
+  /** The states in which the water of the room that an area beside opens from stands: the room whose bounds it touches. */
+  const touching = (a: FarArea): typeof states => states.filter((s) => {
+    const room = rooms[roomAt(world, s.id)];
+    if (!room) return false;
+    const [b, r] = [boundsOf(a), boundsOf(room.area)];
+    return b.max[0] >= r.min[0] && b.min[0] <= r.max[0] && b.max[2] >= r.min[2] && b.min[2] <= r.max[2];
+  });
+  /** What is wrong with the water over the areas beside the rooms: the walk is handed none over one, a floor of one stands dry, or the drawn sheet does not reach over it. */
+  const besideFaults = (handedAt: (slot: EscapeSlot) => ReturnType<typeof waterOf>): string[] => {
+    const faults: string[] = [];
+    for (const a of beside) {
+      const b = boundsOf(a);
+      for (const state of touching(a)) {
+        const slot = at(state.id);
+        const handed = handedAt(slot);
+        const over = handed.some((w) => w.shape.kind === 'box' && [0, 2].every((k) => w.shape.centre[k] - (w.shape as { size: number[] }).size[k] / 2 <= b.min[k] + 1e-9 && w.shape.centre[k] + (w.shape as { size: number[] }).size[k] / 2 >= b.max[k] - 1e-9));
+        if (!over) faults.push(`${state.id}: the walk is handed no water over the whole of "${a.name}"`);
+        const floors = world.ground.floors.filter((f) => f.shape.kind === 'box' && f.shape.centre[0] > b.min[0] && f.shape.centre[0] < b.max[0] && f.shape.centre[2] > b.min[2] && f.shape.centre[2] < b.max[2]);
+        if (floors.length === 0) faults.push(`"${a.name}" has no floor to stand under water`);
+        const surface = Math.max(...handed.map((w) => topOf(w.shape)));
+        for (const f of floors) if (!(topOf(f.shape) < surface)) faults.push(`${state.id}: the floor "${f.id}" of "${a.name}" stands dry, its top at ${topOf(f.shape)} with the water at ${surface}`);
+      }
+    }
+    return faults;
+  };
+  it('are under the water of the flooded room: the walk is handed it over the whole of them, and every floor of theirs stands under its surface', () => {
+    expect(beside.map((a) => a.unit)).toEqual(sinkingOf(world).whole.filter((unit) => !rooms.some((r) => r.area.unit === unit)));
+    expect(beside.length).toBeGreaterThan(0);
+    for (const a of beside) expect(touching(a).length, a.name).toBeGreaterThan(0);
+    expect(besideFaults((slot) => waterOf(slot, world))).toEqual([]);
+    // The drawn sheet is the water the walk is handed: it reaches over them too.
+    for (const a of beside) for (const state of touching(a)) {
+      const [sheet] = risingOf(at(state.id), world);
+      const xs = sheet.shape.kind === 'water' ? sheet.shape.outline.map((q) => sheet.pose.p[0] + q[0]) : [];
+      const zs = sheet.shape.kind === 'water' ? sheet.shape.outline.map((q) => sheet.pose.p[2] + q[1]) : [];
+      const b = boundsOf(a);
+      expect([Math.min(...xs) <= b.min[0] + 1e-9, Math.max(...xs) >= b.max[0] - 1e-9, Math.min(...zs) <= b.min[2] + 1e-9, Math.max(...zs) >= b.max[2] - 1e-9], `${state.id}, ${a.name}`).toEqual([true, true, true, true]);
+    }
+  });
+  it('fail on a broken copy: water over the rooms of the way out alone, and water left as high as it stood in the room on the way in', () => {
+    const alone = besideFaults((slot) => waterOf(slot, world, rooms.map((r) => r.area)));
+    expect(alone.length).toBeGreaterThan(0);
+    expect(alone.some((f) => f.includes('is handed no water over the whole of'))).toBe(true);
+    // The room's own water on the way in (world/layout.json, the room's `water_level_y`) leaves the cell's floor dry.
+    const wayIn = (slot: EscapeSlot): number => rooms[slot.water].area.water_level_y ?? slot.surfaceYM;
+    const low = besideFaults((slot) => waterOf({ ...slot, surfaceYM: wayIn(slot) }, world));
+    expect(low.length).toBeGreaterThan(0);
+    expect(low.every((f) => f.includes('stands dry'))).toBe(true);
   });
 });
 
@@ -450,19 +508,21 @@ describe('the water of the rooms', () => {
 
 describe('the blocks of the hall', () => {
   const blocks = travellers(world).filter((t) => t.inRoom >= 0);
+  /** The rows of the table at which blocks start to fall: the acts that set off the mechanism the table gives a length. */
+  const fallStarts = world.table.areas.flatMap((a) => a.acts).filter((r) => fallActs(world).includes(r.id));
   const fallFaults = (mech: typeof mechanism): string[] => {
     const faults: string[] = [];
     for (const state of states) {
       const slot = slotAt(mech, world, seed, state.id);
       for (const b of blocks) {
-        // They fall when the walker comes into their room, and lie fallen in every state of the way after it.
-        const way = states.slice(0, states.indexOf(state) + 1).some((s) => roomAt(world, s.id) === b.inRoom && wayPasses(state.id, s.id));
+        // They fall at the act by which the table sets their fall off, into their room, and lie fallen in every state of the way after it.
+        const way = fallStarts.some((row) => roomAt(world, row.to) === b.inRoom && states.findIndex((s) => s.id === row.to) <= states.indexOf(state) && wayPasses(state.id, row.to));
         if (slot.fell.includes(b.thing.part) !== way) faults.push(`${state.id}: "${b.thing.name}" ${way ? 'has not fallen' : 'has fallen'}`);
       }
     }
     return faults;
   };
-  it('hang until the walker comes into their room and lie fallen from then on, at every state of the table for the area', () => {
+  it('hang until the act by which the table sets their fall off, into their room, and lie fallen from then on, at every state of the table for the area', () => {
     expect(blocks.length).toBe(1);
     expect(fallFaults(mechanism)).toEqual([]);
     expect(states.some((s) => at(s.id).fell.length > 0) && states.some((s) => at(s.id).fell.length === 0)).toBe(true);
@@ -472,7 +532,7 @@ describe('the blocks of the hall', () => {
   });
   const seconds = (sources.config.units as unknown as Record<string, { build: { blockFallSeconds: number } }>)[UNIT].build.blockFallSeconds;
   const hall = states.find((s) => at(s.id).fell.length > 0)!;
-  const into = world.table.areas.flatMap((a) => a.acts).find((r) => r.to === hall.id && r.by === 'walker')!;
+  const into = world.table.areas.flatMap((a) => a.acts).find((r) => r.to === hall.id && r.by === BY_WALKER)!;
   /** The slot of a walker who stood in the state before the hall and has come into it. */
   const entered = (): EscapeSlot => ({ ...mechanism.on(at(into.from), into, world), at: into.to });
   /** The ticks a resting walker in the hall sees the blocks fall for, from a slot; and what was wrong on the way. */
@@ -505,6 +565,39 @@ describe('the blocks of the hall', () => {
   it('fail on a broken copy: blocks that lie fallen at once, as the blockout had them', () => {
     expect(fall({ ...entered(), fallen: [1] }).ticks).not.toBe(Math.round(seconds * hz));
   });
+  /** The table's own rows for the fall: the mechanisms of the area that it gives a length, and the acts that set them off. */
+  const fallRows = (world.table.areas.find((a) => a.area === area.id)?.mechanisms ?? []).filter((m) => m.lastsSeconds !== undefined);
+  const setOff = fallRows.flatMap((m) => m.setOffBy);
+  /** What is wrong with where the blocks start: they start at an act the table does not name for it, or not at one it names. */
+  const startFaults = (mech: typeof mechanism): string[] => {
+    const faults: string[] = [];
+    for (const row of world.table.areas.flatMap((a) => a.acts)) {
+      const before = slotAt(mech, world, seed, row.from);
+      const starts = mech.on(before, row, world).fell.length > before.fell.length;
+      if (starts !== setOff.includes(row.id)) faults.push(`${row.id}: the blocks ${starts ? 'start to fall, and the table names no fall for the act' : 'do not start to fall, and the table sets their fall off by the act'}`);
+    }
+    return faults;
+  };
+  it('start to fall at the acts by which the table sets off the mechanism it gives the seconds of their fall, and at no other act of the table', () => {
+    expect(fallRows.map((m) => m.lastsSeconds)).toEqual([seconds]);
+    expect(setOff.length).toBeGreaterThan(0);
+    expect(setOff).toContain(into.id);
+    expect(startFaults(mechanism)).toEqual([]);
+  });
+  it('fail on a broken copy: blocks that never start, and blocks that start as soon as he comes to the place their room sets him back to, as the blockout had them', () => {
+    const never: typeof mechanism = { ...mechanism, on: (slot, row, w) => ({ ...mechanism.on(slot, row, w), fell: [], fallen: [] }) };
+    expect(startFaults(never)).toEqual(setOff.map((id) => `${id}: the blocks do not start to fall, and the table sets their fall off by the act`));
+    const early: typeof mechanism = {
+      ...mechanism,
+      on: (slot, row, w) => {
+        const next = mechanism.on(slot, row, w);
+        const falls = blocks.filter((b) => b.inRoom === roomAt(w, row.to) && !next.fell.includes(b.thing.part)).map((b) => b.thing.part);
+        return falls.length === 0 ? next : { ...next, fell: [...next.fell, ...falls], fallen: [...next.fallen, ...falls.map(() => 0)] };
+      },
+    };
+    expect(startFaults(early).some((f) => f.includes('names no fall'))).toBe(true);
+    expect(fallFaults(early)).not.toEqual([]);
+  });
 });
 
 /** True where the way of the table to `to` goes through `through`. */
@@ -515,7 +608,7 @@ function wayPasses(to: string, through: string): boolean {
   // Without `through`, is `to` still reached?
   while (queue.length > 0) {
     const s = queue.shift()!;
-    for (const r of actsFrom(world.table, s)) if (r.by === 'walker' && r.to !== through && !seen.has(r.to)) { seen.add(r.to); queue.push(r.to); }
+    for (const r of actsFrom(world.table, s)) if (r.by === BY_WALKER && r.to !== through && !seen.has(r.to)) { seen.add(r.to); queue.push(r.to); }
   }
   return !seen.has(to);
 }
@@ -577,7 +670,7 @@ describe('the boat', () => {
   it('leaves the act at the round door to the gate: no reach shape of the escape stands for it, and the escape alone reports none', () => {
     const own = makeWorld(sources, [system]);
     for (const state of states) {
-      const others = actsFrom(world.table, state.id).filter((r) => r.by === 'walker' && r.thing !== undefined && !(r.verb === board.verb && r.thing === board.thing));
+      const others = actsFrom(world.table, state.id).filter((r) => r.by === BY_WALKER && r.thing !== undefined && !(r.verb === board.verb && r.thing === board.thing));
       for (const row of others) {
         expect(reachOf(at(state.id), world).some((r) => r.verb === row.verb && r.thing === row.thing), row.id).toBe(false);
         let s = stateAt(state.id, way[from - 4], own);
@@ -587,9 +680,9 @@ describe('the boat', () => {
       }
     }
     // The broken copy: a system that reports every act on a thing of the state it is in.
-    const greedy: System<EscapeSlot> = { ...system, step: (slot, tick) => { for (const r of actsFrom(tick.world.table, tick.table().at)) if (r.by === 'walker' && r.thing !== undefined) tick.act({ verb: r.verb, thing: r.thing }); return system.step(slot, tick); } };
+    const greedy: System<EscapeSlot> = { ...system, step: (slot, tick) => { for (const r of actsFrom(tick.world.table, tick.table().at)) if (r.by === BY_WALKER && r.thing !== undefined) tick.act({ verb: r.verb, thing: r.thing }); return system.step(slot, tick); } };
     const w = makeWorld(sources, [greedy as System]);
-    const gap = world.table.areas.flatMap((a) => a.acts).find((r) => r.area === area.id && r.by === 'walker' && r.thing !== undefined && !(r.verb === board.verb && r.thing === board.thing))!;
+    const gap = world.table.areas.flatMap((a) => a.acts).find((r) => r.area === area.id && r.by === BY_WALKER && r.thing !== undefined && !(r.verb === board.verb && r.thing === board.thing))!;
     expect(acts(stepState(w, stateAt(gap.from, way[from - 4], w), stillInputs(w)).events)).toContain(gap.id);
   });
 });

@@ -49,5 +49,6 @@ export function crossing(b: AreaBuilder): void {
   b.sound(takeDisc, 'Stone disc lifted out of the shallows');
   b.sound(brush, 'Something brushes past your legs');
   b.sound(eyes, 'Alligator breathes out', 'Alligator bellow');
-  b.wet(water, shallows);
+  // He stands in the water from the foot of the climb down: the first stop of the unit's path lies under its surface (wet.test.ts).
+  b.wet(climb, water, shallows);
 }

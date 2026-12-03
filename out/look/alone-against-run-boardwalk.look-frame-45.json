@@ -1,0 +1,11 @@
+{
+ "view": "boardwalk.look",
+ "tier": "preview",
+ "width": 640,
+ "height": 360,
+ "frame": 45,
+ "before": 3,
+ "pixelSha256Alone": "6ff60d43caeff7af8997a1e8c962610ef4129e2cccbea3e6a762101692afafce",
+ "pixelSha256InRun": "6ff60d43caeff7af8997a1e8c962610ef4129e2cccbea3e6a762101692afafce",
+ "same": true
+}
