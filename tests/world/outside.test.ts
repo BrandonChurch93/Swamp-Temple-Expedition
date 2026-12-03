@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest';
 import * as THREE from 'three';
 import { readRawConfig } from '../../src/core/config-facts.ts';
 import { readLook } from '../../src/world/look.ts';
-import { LUMA, airNearTheEye, farTrunks, fogBankColour, fogFrag, fogNear, fogSunLight, noiseCube, ripples, sunFrame, surroundColour, surroundPicture, weedCubePlace } from '../../src/world/outside.ts';
+import { LUMA, airNearTheEye, farTrunks, fogBankColour, fogFrag, fogNear, fogSunLight, noiseCube, ripples, sunFrame, surroundColour, surroundPicture, weedCubePlace, weedFleck } from '../../src/world/outside.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const config = readRawConfig(root) as { seed: number; look: { file: string; lightGroups: string[] }; world: { layout: { path: string } } };
@@ -318,8 +318,40 @@ describe('the duckweed on the water', () => {
     const source = readFileSync(resolve(root, 'src/world/outside.ts'), 'utf8');
     expect(source.match(/\+ dot\(vWorld\.xz, uWeedSlant\) \* uWeedShape\.x\)\)\.r;/g)).toHaveLength(1);
     expect(source.match(/\+ dot\(vWorld\.xz, uWeedSlant\) \* uWeedShape\.y\)\)\.r;/g)).toHaveLength(1);
-    expect(source.match(/\+ dot\(vWorld\.xz, uWeedSlant\) \* uWeedSpeck\.y\)\)\.r\)/g)).toHaveLength(1);
+    expect(source.match(/\+ dot\(vWorld\.xz, uWeedSlant\) \* uWeedSpeck\.y\)\)\.r;/g)).toHaveLength(1);
     expect(source.match(/texture\(tNoise, vec3\(vWorld\.xz \* uWeed/g)).toHaveLength(3);
     expect(source.match(/uWeedSlant: \{ value: new THREE\.Vector2\(\.\.\.w\.weedSlant\) \}/g)).toHaveLength(1);
+  });
+  it('lies as small separate flecks: none where there is no drift, a few in a thin drift, a mat with gaps in a thick one', () => {
+    const water = look.water;
+    const [open, thick, soft] = water.weedFleck;
+    expect(soft).toBeGreaterThan(0);
+    // Where there is no drift no value of the noise makes a fleck.
+    expect(open - soft).toBeGreaterThanOrEqual(1);
+    for (let i = 0; i <= 20; i++) expect(weedFleck(0, i / 20, water.weedFleck)).toBe(0);
+    // The share of the water the flecks cover, over the cube's own values: it grows with the drift, a thin drift
+    // is mostly open water, and the thickest keeps gaps.
+    const covered = (drift01: number) => cube.reduce((t, v) => t + weedFleck(drift01, v / 255, water.weedFleck), 0) / cube.length;
+    const thin = covered(0.3);
+    const half = covered(0.6);
+    const full = covered(1);
+    expect(thin).toBeGreaterThan(0);
+    expect(thin).toBeLessThan(0.2);
+    expect(half).toBeGreaterThan(thin);
+    expect(full).toBeGreaterThan(half);
+    expect(full).toBeGreaterThan(0.5);
+    expect(full).toBeLessThan(0.97);
+    expect(thick).toBeLessThan(open);
+    // A fleck is a fleck: between open water and a covered place the rim is narrow in the noise's measure.
+    expect(soft).toBeLessThan(0.1);
+    // The water's shader has the same lines, and reads the three numbers of the look file.
+    const source = readFileSync(resolve(root, 'src/world/outside.ts'), 'utf8');
+    expect(source.match(/float edge = uWeedFleck\.x \+ \(uWeedFleck\.y - uWeedFleck\.x\) \* drift;/g)).toHaveLength(1);
+    expect(source.match(/float fleck = smoothstep\(edge - uWeedFleck\.z, edge \+ uWeedFleck\.z, speck\);/g)).toHaveLength(1);
+    // Flecks finer than the picture go over into the drift's share: by how many flecks one pixel holds.
+    expect(water.weedFlecksPerLength).toBeGreaterThan(1);
+    expect(source.match(/float flecks = \(abs\(dx\.x\) \+ abs\(dx\.y\) \+ abs\(dy\.x\) \+ abs\(dy\.y\)\) \* uWeedSpeck\.y \* uWeedFleck\.w;/g)).toHaveLength(1);
+    expect(source.match(/float weed = mix\(fleck, drift \* uWeedSpeck\.z, smoothstep\(uFade\.x, uFade\.y, flecks\)\);/g)).toHaveLength(1);
+    expect(source.match(/uWeedFleck: \{ value: new THREE\.Vector4\(\.\.\.w\.weedFleck, w\.weedFlecksPerLength\) \}/g)).toHaveLength(1);
   });
 });

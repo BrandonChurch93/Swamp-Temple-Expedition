@@ -107,6 +107,7 @@ uniform vec2 uBend;
 uniform vec4 uWeedShape;
 uniform vec4 uWeedSpeck;
 uniform vec2 uWeedSlant;
+uniform vec4 uWeedFleck;
 uniform float uShadowBias;
 uniform vec4 uWaves[${waves}];
 uniform vec4 uRings[${rings}];
@@ -172,9 +173,15 @@ void main() {
   float a = texture(tNoise, vec3(vWorld.xz * uWeedShape.x, 0.77 + dot(vWorld.xz, uWeedSlant) * uWeedShape.x)).r;
   float b = texture(tNoise, vec3(vWorld.xz * uWeedShape.y, 0.13 + dot(vWorld.xz, uWeedSlant) * uWeedShape.y)).r;
   float at = a * (1.0 - uWeedShape.z) + b * uWeedShape.z;
-  float weed = smoothstep(uWeedShape.w - uWeedSpeck.x, uWeedShape.w + uWeedSpeck.x, at);
-  float speck = smoothstep(0.62, 0.7, texture(tNoise, vec3(vWorld.xz * uWeedSpeck.y, 0.5 + dot(vWorld.xz, uWeedSlant) * uWeedSpeck.y)).r) * smoothstep(uWeedShape.w - 4.0 * uWeedSpeck.x, uWeedShape.w, at);
-  weed = max(weed, speck * uWeedSpeck.z);
+  // The duckweed lies as small separate flecks: a few where a drift is thin, a mat with dark gaps where it is thick,
+  // none where there is no drift. The drift moves the edge a fleck must pass (the look file's two edges).
+  float drift = smoothstep(uWeedShape.w - uWeedSpeck.x, uWeedShape.w + uWeedSpeck.x, at);
+  float speck = texture(tNoise, vec3(vWorld.xz * uWeedSpeck.y, 0.5 + dot(vWorld.xz, uWeedSlant) * uWeedSpeck.y)).r;
+  float edge = uWeedFleck.x + (uWeedFleck.y - uWeedFleck.x) * drift;
+  float fleck = smoothstep(edge - uWeedFleck.z, edge + uWeedFleck.z, speck);
+  // Flecks finer than the picture can hold go over into the share a drift covers, so far duckweed lies calm.
+  float flecks = (abs(dx.x) + abs(dx.y) + abs(dy.x) + abs(dy.y)) * uWeedSpeck.y * uWeedFleck.w;
+  float weed = mix(fleck, drift * uWeedSpeck.z, smoothstep(uFade.x, uFade.y, flecks));
   vec3 weedCol = uWeed * (0.75 + 0.5 * b) * light;
   col = mix(col, weedCol + refl * uWeedSpeck.w, weed);
   // What stands in the water shows through where the surface mirrors least: the drawer blends by this share.
@@ -396,6 +403,18 @@ export function fogBankColour(look: LookNumbers, groups: { sun: string; sky: str
  */
 export function weedCubePlace(x: number, z: number, lengthM: number, slot: number, slant: readonly [number, number]): Triple {
   return [x / lengthM, z / lengthM, slot + (x * slant[0] + z * slant[1]) / lengthM];
+}
+
+/**
+ * How much of the water a fleck of duckweed covers at one place. `drift01` is how thick the drift is there and
+ * `speck01` the fine noise; `fleck` is the look file's: the edge the noise must pass where there is no drift, the
+ * edge in the thickest drift, and half the softness of a fleck's rim. A thin drift is a few separate flecks, a
+ * thick one a mat with dark gaps. The water's shader has the same two lines.
+ */
+export function weedFleck(drift01: number, speck01: number, fleck: Triple): number {
+  const edge = fleck[0] + (fleck[1] - fleck[0]) * drift01;
+  const t = Math.min(1, Math.max(0, (speck01 - (edge - fleck[2])) / (2 * fleck[2])));
+  return t * t * (3 - 2 * t);
 }
 
 /**
@@ -765,6 +784,7 @@ export class OutsideLook implements DrawableScene {
         uWeedShape: { value: new THREE.Vector4(1 / w.weedPatchM, 1 / w.weedFineM, w.weedFineShare01, 1 - w.weedCover01) },
         uWeedSpeck: { value: new THREE.Vector4(w.weedEdge01, 1 / w.weedSpeckM, w.weedSpeckShare01, w.weedMirror01) },
         uWeedSlant: { value: new THREE.Vector2(...w.weedSlant) },
+        uWeedFleck: { value: new THREE.Vector4(...w.weedFleck, w.weedFlecksPerLength) },
         uShadowBias: { value: w.shadowBias }, uWaves: { value: ripples(facts.seed, w).map((r) => new THREE.Vector4(...r)) },
         uRings: { value: Array.from({ length: w.ringMax }, () => new THREE.Vector4(0, 0, 0, 0)) },
         uRing: { value: new THREE.Vector4(w.ringSpeedMps, w.ringLengthM, w.ringWidthM, w.ringLifeSeconds) }, uRingSlope: { value: new THREE.Vector2(w.ringSlope, 0) },
