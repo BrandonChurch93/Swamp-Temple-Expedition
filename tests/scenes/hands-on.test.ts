@@ -7,6 +7,8 @@
 // page's own world (src/walk/systems.ts: the scenes, the hands, the creatures); the two short walks at the
 // curtain run with the scenes and the hands alone.
 import { describe, expect, it } from 'vitest';
+import { DesktopDevice, type DesktopNumbers } from '../../src/capture/desktop.ts';
+import { MAIN_HAND_SIDE } from '../../src/capture/hand-side.ts';
 import { HANDS, handsOf, handsWith } from '../../src/hands/shapes.ts';
 import { systems as handSystems } from '../../src/hands/systems.ts';
 import { buildOf, pointAt, thingOf, within } from '../../src/scenes/area.ts';
@@ -61,7 +63,36 @@ interface Options {
   leaves?: readonly string[];
   /** True: the page's own world, with the creatures; else the scenes and the hands alone. */
   page?: boolean;
+  /** True: every input comes from the desktop's own device (src/capture/desktop.ts): its mouse, keys, wheel and buttons. */
+  desk?: boolean;
 }
+
+/** The desktop's numbers, as the page gives them to its device (src/capture/interface.ts). */
+function deskNumbers(): DesktopNumbers {
+  const engine = (sources.config as unknown as { engine: Record<string, number> }).engine;
+  return {
+    eyeHeightM: sources.config.walk.eyeHeightM,
+    mouseDegreesPerPixel: engine.desktopMouseDegreesPerPixel,
+    pitchLimitDegrees: engine.desktopPitchLimitDegrees,
+    loweredHeadM: engine.desktopLoweredHeadM,
+    handSideM: engine.desktopHandSideM,
+    handDownM: engine.desktopHandDownM,
+    handNearM: engine.desktopHandNearM,
+    handFarM: engine.desktopHandFarM,
+    handWheelStepM: engine.desktopHandWheelStepM,
+  };
+}
+
+/** What the test lets a person do with the mouse in one tick: so many pixels, and so many notches of the wheel. */
+const MOUSE_PIXELS_A_TICK = 100;
+const WHEEL_NOTCHES_A_TICK = 2;
+/** How far from the place asked for a desktop's hand may come to rest, in metres: half a notch of the wheel and the limits of its aim. */
+const DESK_MISS_M = 0.1;
+const AIM_KEY: Record<HandName, string> = { main: 'KeyE', other: 'KeyQ' };
+const BUTTON: Record<HandName, number> = { main: 0, other: 2 };
+const DEG = Math.PI / 180;
+
+interface Aim { yawDeg: number; pitchDeg: number; notches: number }
 
 /** A walk of the near half: the state, stepped a tick at a time, the hands kept where the walker carries them. */
 class Walk {
@@ -69,8 +100,16 @@ class Walk {
   readonly events: TickEvent[] = [];
   readonly of: World;
   now: WorldState;
-  /** Each hand in the rig's frame, and whether it is closed. */
-  private carry: Record<HandName, { at: Vec3; closed: boolean }>;
+  /** Each hand in the rig's frame, whether it is closed, and whether it is where the walker carries it. */
+  private carry: Record<HandName, { at: Vec3; closed: boolean; resting: boolean }>;
+  /** The desktop's device, and what the test knows of it: each hand's aim, which hands are closed, the most a hand missed by. */
+  private readonly desk: DesktopDevice | null = null;
+  private readonly numbers = deskNumbers();
+  private readonly aims: Record<HandName, Aim> = { main: { yawDeg: 0, pitchDeg: 0, notches: 0 }, other: { yawDeg: 0, pitchDeg: 0, notches: 0 } };
+  private readonly shut: Record<HandName, boolean> = { main: false, other: false };
+  missM = 0;
+  /** The ticks made with the head lowered, by the state of the table. */
+  readonly lowered = new Map<string, number>();
   private readonly options: Options;
   /** The points being walked, and how many of them the walker has passed. */
   private way: readonly (readonly number[])[] = [];
@@ -80,8 +119,12 @@ class Walk {
     this.options = options;
     this.of = makeWorld(sources, spied(options.page ? gatherSystems() : [...sceneSystems, ...handSystems], this.log));
     this.now = makeState(this.of, SEED, NEAR[0]);
-    this.carry = { main: { at: this.rest('main'), closed: false }, other: { at: this.rest('other'), closed: false } };
+    this.carry = { main: { at: this.rest('main'), closed: false, resting: true }, other: { at: this.rest('other'), closed: false, resting: true } };
+    if (options.desk) this.desk = new DesktopDevice(this.numbers);
   }
+
+  /** How near the walker comes to a thing his hands are to work at: the desktop's hand reaches less far than a free one. */
+  get nearM(): number { return this.desk ? this.numbers.handFarM * 0.6 : 0.7; }
 
   get at(): string { return this.now.walker.table.at; }
   /** How many points of the way he walks lie behind him. */
@@ -95,6 +138,97 @@ class Walk {
     return [(hand === 'main' ? 1 : -1) * bodyWidthM / 2, eyeHeightM * 0.7, -bodyWidthM];
   }
 
+  /** The desktop's hand: the point it is held from with the head at a height, and the aim that brings it nearest a point of the rig's frame. */
+  private aimAt(hand: HandName, at: Vec3, headM: number): { aim: Aim; missM: number } {
+    const n = this.numbers;
+    const side = ((hand === 'main') === (MAIN_HAND_SIDE === 'right') ? 1 : -1) * n.handSideM;
+    const from: Vec3 = [side, headM - n.handDownM, 0];
+    const v = [at[0] - from[0], at[1] - from[1], at[2] - from[2]];
+    const far = Math.hypot(v[0], v[1], v[2]);
+    const limit = n.pitchLimitDegrees;
+    const bound = (deg: number) => Math.min(limit, Math.max(-limit, deg));
+    const aim: Aim = {
+      yawDeg: bound(Math.atan2(-v[0], -v[2]) / DEG),
+      pitchDeg: bound(Math.asin(Math.min(1, Math.max(-1, v[1] / Math.max(far, 1e-9)))) / DEG),
+      notches: Math.round((Math.min(n.handFarM, Math.max(n.handNearM, far)) - n.handNearM) / n.handWheelStepM),
+    };
+    const reach = n.handNearM + aim.notches * n.handWheelStepM;
+    const [yaw, pitch] = [aim.yawDeg * DEG, aim.pitchDeg * DEG];
+    const p = [from[0] - Math.sin(yaw) * Math.cos(pitch) * reach, from[1] + Math.sin(pitch) * reach, from[2] - Math.cos(yaw) * Math.cos(pitch) * reach];
+    return { aim, missM: Math.hypot(p[0] - at[0], p[1] - at[1], p[2] - at[2]) };
+  }
+
+  /**
+   * One beat on the desktop. The hands first, one at a time as a person aims them (its key held, the mouse, the
+   * wheel), no faster than the test lets a mouse go; the head is lowered where a hand is asked lower than it
+   * reaches standing. Then one tick with the turn, the step and the buttons.
+   */
+  private deskBeat(move: Partial<Pick<TickInputs, 'move' | 'turnDeg'>>): void {
+    const desk = this.desk as DesktopDevice;
+    const n = this.numbers;
+    const asked = BOTH.filter((h) => !this.carry[h].resting);
+    const solve = (headM: number) => asked.map((h) => ({ h, ...this.aimAt(h, this.carry[h].at, headM) }));
+    let found = solve(n.eyeHeightM);
+    let low = false;
+    if (found.some((f) => f.missM > DESK_MISS_M)) {
+      const stooped = solve(n.loweredHeadM);
+      if (stooped.some((f) => f.missM > DESK_MISS_M)) {
+        const worst = (list: typeof found) => list.map((f) => `${f.h} ${f.missM.toFixed(2)} m`).join(', ');
+        throw new Error(`the desktop's hands do not reach what is asked of them in ${this.at}: standing they miss by ${worst(found)}; with the head lowered by ${worst(stooped)}`);
+      }
+      found = stooped;
+      low = true;
+    }
+    for (const f of found) this.missM = Math.max(this.missM, f.missM);
+    const want: Record<HandName, Aim> = { main: { yawDeg: 0, pitchDeg: 0, notches: 0 }, other: { yawDeg: 0, pitchDeg: 0, notches: 0 } };
+    for (const f of found) want[f.h] = f.aim;
+    const there = (h: HandName) => Math.abs(this.aims[h].yawDeg - want[h].yawDeg) < 1e-9 && Math.abs(this.aims[h].pitchDeg - want[h].pitchDeg) < 1e-9 && this.aims[h].notches === want[h].notches;
+    const one = (inputs: TickInputs) => {
+      if (low) this.lowered.set(this.at, (this.lowered.get(this.at) ?? 0) + 1);
+      this.now = tick(this.now, inputs, this.events, this.of);
+    };
+    desk.key('KeyC', low);
+    desk.key('KeyW', false);
+    for (let i = 0; i < 600; i++) {
+      const h = BOTH.find((hand) => !there(hand));
+      if (!h) break;
+      const [aim, to] = [this.aims[h], want[h]];
+      const [dYaw, dPitch] = [to.yawDeg - aim.yawDeg, to.pitchDeg - aim.pitchDeg];
+      const pixels = Math.hypot(dYaw, dPitch) / n.mouseDegreesPerPixel;
+      const share = pixels > MOUSE_PIXELS_A_TICK ? MOUSE_PIXELS_A_TICK / pixels : 1;
+      const notches = Math.max(-WHEEL_NOTCHES_A_TICK, Math.min(WHEEL_NOTCHES_A_TICK, to.notches - aim.notches));
+      desk.key(AIM_KEY[h], true);
+      desk.mouseMove((-dYaw * share) / n.mouseDegreesPerPixel, (-dPitch * share) / n.mouseDegreesPerPixel);
+      for (let k = 0; k < Math.abs(notches); k++) desk.wheel(-Math.sign(notches));
+      desk.key(AIM_KEY[h], false);
+      aim.yawDeg = share < 1 ? aim.yawDeg + dYaw * share : to.yawDeg;
+      aim.pitchDeg = share < 1 ? aim.pitchDeg + dPitch * share : to.pitchDeg;
+      aim.notches += notches;
+      one(desk.take());
+    }
+    // The turn and the step: a turn wider than the mouse goes in a tick is made standing.
+    const turn = move.turnDeg ?? 0;
+    const most = MOUSE_PIXELS_A_TICK * n.mouseDegreesPerPixel;
+    const turned = Math.max(-most, Math.min(most, turn));
+    if (turned !== 0) desk.mouseMove(-turned / n.mouseDegreesPerPixel, 0);
+    desk.key('KeyW', (move.move?.forward ?? 0) > 0 && turned === turn);
+    for (const h of BOTH) {
+      if (this.carry[h].closed === this.shut[h]) continue;
+      desk.press(BUTTON[h]);
+      this.shut[h] = this.carry[h].closed;
+    }
+    const inputs = desk.take();
+    // What the device hands in is what was asked of it: a hand that is asked somewhere is there, to within the miss the test allows.
+    for (const h of asked) {
+      const [p, at] = [inputs.hands[h].p, this.carry[h].at];
+      const off = Math.hypot(p[0] - at[0], p[1] - at[1], p[2] - at[2]);
+      if (off > DESK_MISS_M + 1e-9) throw new Error(`the desktop's ${h} hand is ${off.toFixed(3)} m from where it was aimed, in ${this.at}`);
+    }
+    one(inputs);
+    desk.key('KeyW', false);
+  }
+
+
   private inRig(p: readonly number[]): Vec3 {
     const rig = this.now.walker.rig;
     const [x, z] = turned(p[0] - rig.p[0], p[2] - rig.p[2], -rig.yawDeg);
@@ -105,9 +239,10 @@ class Walk {
   beat(ask: Partial<Record<HandName, Ask>> = {}, move: Partial<Pick<TickInputs, 'move' | 'turnDeg'>> = {}): this {
     for (const h of BOTH) {
       const a = ask[h];
-      if (a?.at) this.carry[h].at = this.inRig(a.at);
+      if (a?.at) { this.carry[h].at = this.inRig(a.at); this.carry[h].resting = false; }
       if (a?.closed !== undefined) this.carry[h].closed = a.closed;
     }
+    if (this.desk) { this.deskBeat(move); return this; }
     const still = stillInputs(this.of);
     const inputs: TickInputs = {
       ...still,
@@ -121,7 +256,7 @@ class Walk {
 
   /** A hand back to where it is carried. */
   home(...hands: HandName[]): this {
-    for (const h of hands) this.carry[h].at = this.rest(h);
+    for (const h of hands) { this.carry[h].at = this.rest(h); this.carry[h].resting = true; }
     return this.beat();
   }
 
@@ -192,7 +327,9 @@ class Walk {
     if (tool.hands > 1) {
       const at = this.sides(id);
       this.beat({ main: { at: at.main, closed: false }, other: { at: at.other, closed: false } });
-      return this.beat({ main: { closed: true }, other: { closed: true } });
+      this.beat({ main: { closed: true }, other: { closed: true } });
+      // Lifted, it is carried where the hands are carried.
+      return this.home('main', 'other');
     }
     const h = hand ?? this.options.takeWith?.[id] ?? (sources.config.hands.items[id].hand as HandName);
     const p = this.hands.things[id].pose?.p as Vec3;
@@ -220,7 +357,7 @@ class Walk {
       const tool = this.of.table.tools.find((t) => t.id === take.gives);
       // A thing for both hands wants both empty: what they hold goes where it rides first.
       if (tool && tool.hands > 1) for (const t of this.of.table.tools) if (handsWith(this.hands, t.id).length > 0) this.stow(t.id);
-      this.go(this.hands.things[take.gives].pose?.p as Vec3, 0.7);
+      this.go(this.hands.things[take.gives].pose?.p as Vec3, this.nearM);
       this.grasp(take.gives);
       expect(this.tools[take.gives], `${take.gives} taken`).toBe('hand');
       return true;
@@ -228,7 +365,7 @@ class Walk {
     const unit = this.vines();
     if (unit !== undefined) {
       const row = cuts.get(unit) as ActRow;
-      this.go(thingOf(sources, unit, 'cut').centre, 0.7);
+      this.go(thingOf(sources, unit, 'cut').centre, this.nearM);
       const blades = row.needs?.inHand ?? [];
       // What both hands carry is set down before the walker, and the blade is drawn from where it rides.
       const down = this.of.table.tools.filter((t) => t.hands > 1 && this.tools[t.id] === 'hand').map((t) => t.id);
@@ -254,8 +391,8 @@ class Walk {
       // He has come without the disc. He tries the socket with empty hands first: what he carries goes where it
       // rides, both hands close at the socket and let go there, and nothing is fitted. Then he walks back for it.
       for (const t of this.of.table.tools) if (handsWith(this.hands, t.id).length > 0) this.stow(t.id);
-      this.go(socket, 0.7);
-      this.beat({ main: { at: beside(-1, 0), closed: false }, other: { at: beside(1, 0), closed: false } });
+      this.go(socket, this.nearM);
+      this.beat({ main: { at: beside(1, 0), closed: false }, other: { at: beside(-1, 0), closed: false } });
       this.beat({ main: { closed: true }, other: { closed: true } });
       this.beat({ main: { closed: false }, other: { closed: false } });
       this.home('main', 'other');
@@ -265,15 +402,15 @@ class Walk {
       return true;
     }
     if (this.at === fit.from) {
-      this.go(socket, 0.7);
+      this.go(socket, this.nearM);
       // The disc is carried to the socket and let go there.
-      this.beat({ main: { at: beside(-1, 0) }, other: { at: beside(1, 0) } });
+      this.beat({ main: { at: beside(1, 0) }, other: { at: beside(-1, 0) } });
       this.beat({ main: { closed: false }, other: { closed: false } });
       return true;
     }
     if (this.at === turn.from) {
       const home = buildOf<GateBuild>(sources, GATE).disc.turnHomeDeg;
-      for (let deg = 0; deg <= home + 10 && this.at === turn.from; deg += 5) this.beat({ main: { at: beside(-1, deg), closed: true }, other: { at: beside(1, deg), closed: true } });
+      for (let deg = 0; deg <= home + 10 && this.at === turn.from; deg += 5) this.beat({ main: { at: beside(1, deg), closed: true }, other: { at: beside(-1, deg), closed: true } });
       this.beat({ main: { closed: false }, other: { closed: false } });
       this.home('main', 'other');
       for (let i = 0; i <= rollTicks(this.of); i++) this.beat();
@@ -401,6 +538,27 @@ describe('the near half of the route, with the hands', () => {
     expect(said(turn.verb)).toEqual([GATE]);
     for (const l of walk.log) if (![cutting, fit.verb, turn.verb].includes(l.input.verb)) expect(l.by, `${l.tick}: ${l.input.verb} ${l.input.thing}`).toBe(HANDS);
     expect(new Set(walk.log.map((l) => `${l.tick} ${l.input.verb} ${l.input.thing}`)).size).toBe(walk.log.length);
+  });
+
+  it('can be done from a desktop: the mouse, the keys, the wheel and the buttons of the page take the walker from the boat through the round door', () => {
+    // Every input of every tick is what src/capture/desktop.ts makes of a mouse and a keyboard: no hand is put
+    // anywhere the wheel and the aim do not reach, and the mouse goes no faster than the test lets it.
+    const walk = new Walk({ page: true, desk: true });
+    const want = outline(walk.of);
+    expect(walk.along(route(), () => !isNear(walk.at))).toBeNull();
+    expect(walk.at).toBe(want.walker.at);
+    expect(walk.tools).toEqual(want.walker.tools);
+    expect((walk.now.slots[GATE] as GateSlot).disc).toBe('home');
+    expect(walk.log.filter((l) => !l.ok)).toEqual([]);
+    expect(refusedIn(walk.events)).toEqual([]);
+    const things = want.acts.filter((a) => a.input.thing !== undefined);
+    expect(walk.log.map((l) => `${l.input.verb} ${l.input.thing}`)).toEqual(things.map((a) => `${a.input.verb} ${a.input.thing}`));
+    expect(walk.missM).toBeLessThanOrEqual(DESK_MISS_M);
+    // The head goes down (the C key) where the disc lies low: in the shallows, where it is lifted. Standing, the wheel does not reach it.
+    const disc = discRows(walk.of).fit.thing as string;
+    const lifted = allActs(walk.of.table).find((row) => row.gives === disc && want.acts.some((a) => a.id === row.id));
+    expect([...walk.lowered.keys()]).toContain(lifted?.from);
+    expect([...walk.lowered.values()].reduce((sum, ticks) => sum + ticks, 0) * walk.of.tickSeconds).toBeLessThan(2);
   });
 
   it('hands over each thing the hands take in the near half where the hands have it lying', () => {
