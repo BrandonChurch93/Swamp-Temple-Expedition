@@ -410,7 +410,10 @@ def build(data, size, vox, upto=None, seed=0):
         for rr in N("discRingsAt"):
             cdepth = cdepth + N("discRingDepthM") * sstep(1.0 - np.abs(rad - rr * dr) / (N("discRingWidthM") / 2))
         eh = N("earHollow")  # how wide the rim, how deep the hollow, how soft its edge (metres), and how far over the spool it ends
-        hollow = eh[1] * sstep((-oval(Y, Z, eu) - eh[0]) / eh[2]) * sstep((rad - dr - eh[3]) / eh[2])
+        inset = -oval(Y, Z, eu)  # how far inside the upper ear's outline a point lies, in metres
+        hollow = eh[1] * sstep((inset - eh[0]) / eh[2]) * sstep((rad - dr - eh[3]) / eh[2])
+        er = N("earInnerRidge")  # a ridge left standing in the hollow, round the bowl of the ear: its inset from the outline, its height and its width in metres
+        hollow = hollow - np.minimum(hollow, er[1] * sstep(1.0 - np.abs(inset - er[0]) / (er[2] / 2)))
         cdepth = cdepth + hollow
         outer = (side * X) > (side * xo)
         g.F[s] = g.F[s] + (cdepth * outer).astype(np.float32)
