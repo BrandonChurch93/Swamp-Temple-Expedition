@@ -16,7 +16,7 @@ import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFil
 import { tmpdir } from 'node:os';
 import { gzipSync } from 'node:zlib';
 import { join } from 'node:path';
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { launchBrowser, openPage } from '../../tools/lib/browser.mjs';
 import { ROOT, rootPath } from '../../tools/lib/config.mjs';
 import { serveDist } from '../../tools/lib/serve.mjs';
@@ -101,8 +101,14 @@ beforeAll(async () => {
   launched = await launchBrowser();
 }, TEST_MS);
 
+// A page is closed when its test ends: each holds a process of its own and a drawing context, and a file of
+// many tests that kept them all to its end took the machine's memory (MEASURED Dec 3: 180 processes, 7.8 of 7.9 GB).
+afterEach(async () => {
+  for (const context of open.splice(0)) await context.close().catch(() => undefined);
+}, TEST_MS);
+
 afterAll(async () => {
-  for (const context of open) await context.close().catch(() => undefined);
+  for (const context of open.splice(0)) await context.close().catch(() => undefined);
   await launched?.browser.close().catch(() => undefined);
   await servers.shipped?.close();
   await servers.light?.close();
