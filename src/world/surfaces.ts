@@ -43,6 +43,7 @@ uniform vec4 uSfPatch;
 uniform vec4 uSfMossWhere;
 uniform vec4 uSfWet;
 uniform vec4 uSfTone;
+uniform vec2 uSfCluster;
 float sfHash(vec3 p) {
   p = fract(p * 0.3183099 + vec3(0.71, 0.113, 0.419));
   p *= 17.0;
@@ -140,7 +141,10 @@ if (uSfOn > 0.5 && uLookPlain < 0.5) {
   float sfRough = uSfMore.w;
   // Lichen: pale specks on what has stood long in the air. Where a pixel is wider than a speck the specks go to their mean:
   // the share of the surface they cover, so that a stone keeps its pale tone far off.
-  float sfLichen = mix(smoothstep(0.6, 0.7, sfFbm(sfP / uSfPatch.z + 17.0)), uSfLichen.w, smoothstep(0.1, 0.6, sfWide / uSfPatch.z)) * uSfMore.z;
+  // It gathers: a second, wider field moves the specks' own, so that they stand as blotches in a few stretches and
+  // leave most of the surface bare (the field takes away more than it gives), and the pale tone far off goes with the same field.
+  float sfGather = uSfCluster.y * (2.0 * sfFbm(sfP / uSfCluster.x + 43.0) - 1.35);
+  float sfLichen = mix(smoothstep(0.6, 0.7, sfFbm(sfP / uSfPatch.z + 17.0) + sfGather), uSfLichen.w * clamp(1.0 + 4.0 * sfGather, 0.0, 2.0), smoothstep(0.1, 0.6, sfWide / uSfPatch.z)) * uSfMore.z;
   sfAlbedo = mix(sfAlbedo, uSfLichen.rgb * (0.7 + 0.6 * sfFine), sfLichen);
   // Moss: where a face looks up, near the water, and where the model's own mask (red) says so.
   float sfLow = 1.0 - smoothstep(0.0, uSfMossWhere.z, sfOverWater);
@@ -253,6 +257,7 @@ export function surfaceMaterial(name: string | null, look: LookNumbers, facts: S
     uSfMossWhere: { value: new THREE.Vector4(s.mossUp, s.mossLow, s.mossLowM, s.mossEdge) },
     uSfWet: { value: new THREE.Vector4(s.wetBandM, s.wetDarken01, s.wetRoughness01, s.hollowDarken01) },
     uSfTone: { value: new THREE.Vector4(s.furrowWidth01, s.plankVary01, s.seamWidth01, s.seamFaceSin) },
+    uSfCluster: { value: new THREE.Vector2(s.lichenClusterM, s.lichenCluster01) },
   };
   // The grain of a shape that moves goes with the shape.
   const ownSpace = moves || (n !== null && n.carried01 > 0);

@@ -428,14 +428,14 @@
     ],
     "mossColourNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The colour of moss in full light.",
     "lichenColour": [
-      0.3,
-      0.33,
-      0.25
+      0.4,
+      0.42,
+      0.36
     ],
     "lichenColourNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The colour of a lichen speck.",
     "mossPatchM": 0.9,
     "mossPatchMNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The width of a patch of moss, in metres.",
-    "lichenM": 0.05,
+    "lichenM": 0.06,
     "lichenMNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The width of the field the lichen specks are cut from, in metres.",
     "fineM": 0.03,
     "fineMNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The width of the finest grain every surface carries, in metres.",
@@ -733,7 +733,7 @@
         "seamMNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The width of a plank between two seams, in metres; 0 where it has none.",
         "moss01": 0.35,
         "moss01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How readily moss takes it.",
-        "lichen01": 0.28,
+        "lichen01": 0.6,
         "lichen01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much lichen specks it.",
         "metal01": 0,
         "metal01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of a metal it is: 1 mirrors what stands around it in its own colour, 0 is no metal.",
@@ -1720,6 +1720,10 @@
     "mossMask01": 0.25,
     "mossMask01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much the red of a built model's own vertex colour (where moss gathers) adds to the moss of its surface: 1 puts moss wherever the mask is full.",
     "lichenFarShare01": 0.2,
-    "lichenFarShare01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of a surface the lichen covers where a pixel is wider than a speck: far off the specks go to this share of the lichen's colour, weighed by the surface's own lichen01, so that a stone keeps its pale tone in the distance."
+    "lichenFarShare01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of a surface the lichen covers where a pixel is wider than a speck: far off the specks go to this share of the lichen's colour, weighed by the surface's own lichen01, so that a stone keeps its pale tone in the distance.",
+    "lichenClusterM": 0.6,
+    "lichenClusterMNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How wide, in metres, the field is that gathers the lichen's specks into blotches and leaves other stretches bare.",
+    "lichenCluster01": 0.35,
+    "lichenCluster01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How strongly that field moves the specks: 0 leaves them even over the whole surface."
   }
 }

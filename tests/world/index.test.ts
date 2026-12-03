@@ -160,7 +160,17 @@ describe('the masks of a surface', () => {
   it('keep the pale tone of the lichen far off, by the share of the look file, where a pixel is wider than a speck', () => {
     expect((shader.uniforms.uSfLichen.value as THREE.Vector4).w).toBe(look.surfaces.lichenFarShare01);
     expect(look.surfaces.lichenFarShare01).toBeGreaterThan(0);
-    expect(shader.fragmentShader).toMatch(/sfLichen = mix\(smoothstep\([^;]*, uSfLichen\.w, smoothstep\([^;]*sfWide \/ uSfPatch\.z\)\) \* uSfMore\.z;/);
+    expect(shader.fragmentShader).toMatch(/sfLichen = mix\(smoothstep\([^;]*, uSfLichen\.w[^;]*, smoothstep\([^;]*sfWide \/ uSfPatch\.z\)\) \* uSfMore\.z;/);
+  });
+
+  it('gather the lichen into blotches by a second, wider field of the look file, near and far alike', () => {
+    const cluster = shader.uniforms.uSfCluster.value as unknown as THREE.Vector2;
+    expect([cluster.x, cluster.y]).toEqual([look.surfaces.lichenClusterM, look.surfaces.lichenCluster01]);
+    // Wider than a speck, or it would gather nothing.
+    expect(look.surfaces.lichenClusterM).toBeGreaterThan(look.surfaces.lichenM);
+    expect(shader.fragmentShader).toMatch(/float sfGather = uSfCluster\.y \* \(2\.0 \* sfFbm\(sfP \/ uSfCluster\.x \+ [0-9.]+\) - [0-9.]+\);/);
+    // The specks' own field is moved by it, and the pale tone far off goes with the same field.
+    expect(shader.fragmentShader).toMatch(/sfLichen = mix\(smoothstep\([0-9.]+, [0-9.]+, sfFbm\(sfP \/ uSfPatch\.z \+ [0-9.]+\) \+ sfGather\), uSfLichen\.w \* clamp\([^;]*sfGather[^;]*\), smoothstep/);
   });
 
   it('multiply a colour sheet of the maker by the tint the look file gives the surface, and by nothing else', () => {
