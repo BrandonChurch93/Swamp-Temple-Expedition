@@ -87,3 +87,46 @@ describe('the built site carries only what the page reads', () => {
     expect(hits).toEqual([]);
   });
 });
+
+describe('the notices of the packages that ship', () => {
+  const read = (...parts) => readFileSync(rootPath(...parts), 'utf8');
+
+  it('lie in the built site as THIRD-PARTY-NOTICES.txt, and no built page or script names the file', () => {
+    const files = built();
+    expect(files.map((f) => f.name)).toContain(NOTICES);
+    for (const f of files) if (f.name !== NOTICES) expect(f.text, f.name).not.toContain('THIRD-PARTY');
+  });
+
+  it('name three.js as installed, with its version, its copyright line and the MIT permission text word for word', () => {
+    const text = readFileSync(join(dir, NOTICES), 'utf8');
+    const installed = JSON.parse(read('node_modules', 'three', 'package.json'));
+    const licence = read('node_modules', 'three', 'LICENSE');
+    expect(text).toContain(`Package: three\n${installed.name === 'three' ? '' : `Published as: ${installed.name}\n`}Version: ${installed.version}\nLicence field: ${installed.license}\n`);
+    // The copyright line and the permission text, each as it stands in the installed licence file.
+    const copyright = licence.split('\n').find((l) => /^Copyright\b/.test(l));
+    expect(copyright).toMatch(/three\.js authors/);
+    expect(text).toContain(`Copyright line: ${copyright}\n`);
+    const from = licence.indexOf('Permission is hereby granted, free of charge');
+    const to = licence.indexOf('THE SOFTWARE.') + 'THE SOFTWARE.'.length;
+    expect(from).toBeGreaterThan(0);
+    expect(to).toBeGreaterThan(from);
+    const permission = licence.slice(from, to);
+    expect(permission).toContain('The above copyright notice and this permission notice shall be included in');
+    expect(permission).toContain('THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND');
+    expect(text).toContain(`${copyright}\n\n${permission}`);
+    // And the whole file as installed.
+    expect(text).toContain(licence.replace(/\n$/, ''));
+  });
+
+  it('name every package whose code the built scripts hold, and no package twice', () => {
+    const text = readFileSync(join(dir, NOTICES), 'utf8');
+    const named = [...text.matchAll(/^Package: (.+)$/gm)].map((m) => m[1]);
+    expect(named).toContain('three');
+    expect(new Set(named).size).toBe(named.length);
+    expect(text).toContain(`Packages: ${named.length}\n`);
+    for (const name of named) {
+      const installed = JSON.parse(read('node_modules', ...name.split('/'), 'package.json'));
+      expect(text).toContain(`Package: ${name}\n${installed.name === name ? '' : `Published as: ${installed.name}\n`}Version: ${installed.version}\n`);
+    }
+  });
+});

@@ -10,6 +10,7 @@ import { defineConfig, type Plugin } from 'vite';
 import { loadConfig } from './src/core/config.ts';
 import { readConfigFacts, readRawConfig } from './src/core/config-facts.ts';
 import { cutForPage, type PageData } from './src/core/page-config.ts';
+import { NOTICES_FILE, noticesText, shippedPackages, type BundledModule } from './src/build/notices.ts';
 
 const root = dirname(fileURLToPath(import.meta.url));
 
@@ -68,10 +69,40 @@ function showcaseFacts(): Plugin {
   };
 }
 
+/**
+ * Writes dist/THIRD-PARTY-NOTICES.txt from the modules the bundler put into the built scripts
+ * (src/build/notices.ts). A package with code in the site and no licence file fails the build.
+ * Nothing on the page links to the file: it lies at that path of the site.
+ */
+function thirdPartyNotices(): Plugin {
+  return {
+    name: 'third-party-notices',
+    apply: 'build',
+    generateBundle(_options, bundle) {
+      const modules: BundledModule[] = [];
+      for (const file of Object.values(bundle)) {
+        if (file.type !== 'chunk') continue;
+        for (const [id, m] of Object.entries(file.modules)) modules.push({ id, renderedLength: m.renderedLength });
+      }
+      const packages = shippedPackages(modules, {
+        root,
+        // Made by showcaseFacts() above: the config and the facts of this repo.
+        ownVirtual: ['virtual:showcase-facts'],
+        // The bundler's own helpers that it writes into a site: they are code of these packages.
+        virtualPackages: {
+          'vite/': resolve(root, 'node_modules', 'vite'),
+          'rolldown/': resolve(root, 'node_modules', 'rolldown'),
+        },
+      });
+      this.emitFile({ type: 'asset', fileName: NOTICES_FILE, source: noticesText(packages) });
+    },
+  };
+}
+
 export default defineConfig({
   root,
   base: './',
-  plugins: [showcaseFacts()],
+  plugins: [showcaseFacts(), thirdPartyNotices()],
   build: {
     outDir: 'dist',
     emptyOutDir: true,
