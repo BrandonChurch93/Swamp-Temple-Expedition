@@ -1207,6 +1207,50 @@ describe('the page in the headset emulator', () => {
     });
   });
 
+  test('an emulator run: the greys of the stand-ins in a session are the flat view\'s, within one step of 255: the drawer applies the flat view\'s curve and the display\'s transfer itself where no last pass runs', async () => {
+    const size = CONFIG.formats.preview;
+    // The two presets the greys were measured at on the site as it ships: the start, and the hall of roots.
+    const hall = Object.keys(CONFIG.units).find((unit) => unit === 'roots');
+    for (const preset of [START_PRESET, hall]) {
+      const { page, said } = await openAt({ mode: 'capture', tier: 'rough', scene: 'world', device: 'headset', preset }, EMULATOR, size);
+      await page.evaluate((eyeHeightM) => {
+        window.emulator.stereoEnabled = true;
+        window.emulator.primaryInputMode = 'controller';
+        window.emulator.position.set(0, eyeHeightM, 0);
+      }, CONFIG.walk.eyeHeightM);
+      // The flat view of the same state, through its last pass.
+      const flat = await page.evaluate(async (take) => {
+        await window.showcase.loadTake(take);
+        await window.showcase.frame(0);
+        return window.showcase.pixels();
+      }, { preset, seed: CONFIG.seed, inputs: [] });
+      const rgb = Buffer.from(flat.base64, 'base64');
+      expect(rgb.length).toBe(flat.width * flat.height * 3);
+      const counted = new Map();
+      for (let i = 0; i < rgb.length; i += 3) {
+        const colour = (rgb[i] << 16) | (rgb[i + 1] << 8) | rgb[i + 2];
+        counted.set(colour, (counted.get(colour) ?? 0) + 1);
+      }
+      // A colour of the flat view counts where it fills more than a speck of the picture.
+      const flatColours = [...counted.entries()].filter(([, n]) => n >= 16).map(([c]) => [c >> 16, (c >> 8) & 255, c & 255]);
+      await page.evaluate(() => window.showcase.enterHeadset());
+      const got = await page.evaluate(() => window.showcase.headsetEyes());
+      expect(got.passes).toEqual(['scene']);
+      expect(got.eyes.length).toBe(2);
+      for (const eye of got.eyes) {
+        // The four colours that fill most of the eye, the dark where nothing stands left out.
+        const main = eye.colours.filter(([r, g, b]) => r + g + b > 0).slice(0, 4);
+        expect(main.length, preset).toBe(4);
+        for (const [r, g, b, n] of main) {
+          const nearest = Math.min(...flatColours.map((f) => Math.max(Math.abs(f[0] - r), Math.abs(f[1] - g), Math.abs(f[2] - b))));
+          expect(nearest, `${preset}: ${r},${g},${b} fills ${n} pixels of an eye and is no colour of the flat view`).toBeLessThanOrEqual(1);
+        }
+      }
+      expect((await page.evaluate(() => window.showcase.info())).world.device.colour).toMatch(/filmic curve and the display's transfer/);
+      expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
+    }
+  });
+
   test('an emulator run: a session the device ends by itself is over for the page too; the flat view draws as before, the ticks go on, and the page enters again', async () => {
     // The session the page was given is kept by the test, so that it can be ended from outside the page's own code, as a device does.
     const kept = `${EMULATOR}
