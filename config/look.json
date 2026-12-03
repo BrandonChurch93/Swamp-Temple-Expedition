@@ -305,7 +305,7 @@
       3.2
     ],
     "rippleLengthMNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. The shortest and the longest wave, in metres.",
-    "rippleSlope": 0.028,
+    "rippleSlope": 0.018,
     "rippleSlopeNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. The steepness of the waves together.",
     "rippleSpeedMps": [
       0.05,
