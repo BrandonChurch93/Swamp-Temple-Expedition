@@ -2,30 +2,63 @@
 // window.showcase answers as the kit says, a frame is the same pixels alone, in a run and out of order,
 // the clock is stepped by the test, a stand-in says it is one, and a browser with no WebGL2 is told so.
 // The test builds the site into out/work/ itself, so it never reads a stale dist/. Rough tier, small pictures.
+//
+// It builds the site twice. `shipped` is the site as `npm run build` makes it, with the heavy test scene.
+// `light` is the same page, style, start and engine with the light scene of these tests in the heavy
+// scene's place (tests/core/light-page/). A test that needs a window and a picture, and not the heavy
+// scene, opens `light`; one test opens `shipped` in a window, so the heavy scene in a window stays proven.
+//
+// No test here waits on wall time: each waits on what the page itself reports (its ready state, its count
+// of shown frames, its notice). The one timeout below only decides when a page that never answers is given up.
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { launchBrowser, openPage } from '../../tools/lib/browser.mjs';
 import { ROOT, rootPath } from '../../tools/lib/config.mjs';
 import { serveDist } from '../../tools/lib/serve.mjs';
 
-const dir = rootPath('out', 'work', 'test-page', 'dist');
+// The timeouts of this file, in one place. They are constants of the tests, not settings of the world.
+// Sized from the measured time of a frame, not picked: MEASURED Dec 2, 2026 on the lead's machine
+// (2 processors, drawn by software), `probe` gave 3.03 seconds a frame of the heavy test scene.
+const SLOWEST_FRAME_SECONDS = 3.03;
+/** A loaded machine is given this many times the slowest measured frame. */
+const UNDER_LOAD = 10;
+/** The longest single wait of a test, in shown frames. MEASURED Dec 2, 2026: a resize took 5.2 frames, a picture of the page 4.3. */
+const FRAMES_A_WAIT = 6;
+/** How long one answer of the page is waited for before the page is given up: 182 seconds. */
+const PAGE_WAIT_MS = Math.ceil(SLOWEST_FRAME_SECONDS * UNDER_LOAD * FRAMES_A_WAIT) * 1000;
+/** How long one test, or the build before them, may take in all. */
+const TEST_MS = 2 * PAGE_WAIT_MS;
+/** How often the page is asked while a test waits on it. */
+const ASK_EVERY_MS = 50;
+
+/** A test with the file's timeout. */
+const test = (name, run) => it(name, run, TEST_MS);
+
+/** Waits until the page itself says so: `ask` runs in the page and answers true. */
+const waitOnPage = (page, ask, arg) => page.waitForFunction(ask, arg, { polling: ASK_EVERY_MS, timeout: PAGE_WAIT_MS });
+
+const dirs = { shipped: rootPath('out', 'work', 'test-page', 'dist'), light: rootPath('out', 'work', 'test-page', 'dist-light') };
 const SIZE = { width: 320, height: 180 };
-let server;
+const servers = {};
 let launched;
 const open = [];
 
-async function openAt(query, init, size = SIZE) {
+async function openAt(query, init, size = SIZE, site = 'shipped') {
   const { context, page } = await openPage(launched.browser, size);
   open.push(context);
+  // Every call that waits on this page (its load, its answers, a picture of it) takes the file's one timeout.
+  context.setDefaultTimeout(PAGE_WAIT_MS);
   const said = [];
   page.on('console', (m) => {
     if (m.type() === 'error' || m.type() === 'warning') said.push(`${m.type()}: ${m.text()}`);
   });
   page.on('pageerror', (e) => said.push(`pageerror: ${e.message}`));
   if (init) await context.addInitScript(init);
-  await page.goto(`${server.url}?${new URLSearchParams(query).toString()}`, { waitUntil: 'load' });
-  await page.waitForFunction(() => Boolean(window.showcase && window.showcase.ready));
+  await page.goto(`${servers[site].url}?${new URLSearchParams(query).toString()}`, { waitUntil: 'load' });
+  await waitOnPage(page, () => Boolean(window.showcase && window.showcase.ready));
   return { page, said };
 }
 
@@ -51,19 +84,23 @@ async function frameHash(page, index) {
 const TAKE = { preset: 'start', seed: 1936, inputs: [] };
 
 beforeAll(async () => {
-  execFileSync(process.execPath, [rootPath('node_modules', 'vite', 'bin', 'vite.js'), 'build', '--outDir', dir, '--emptyOutDir', '--logLevel', 'error'], { cwd: ROOT, stdio: 'pipe' });
-  server = await serveDist({ dir });
+  const vite = rootPath('node_modules', 'vite', 'bin', 'vite.js');
+  execFileSync(process.execPath, [vite, 'build', '--outDir', dirs.shipped, '--emptyOutDir', '--logLevel', 'error'], { cwd: ROOT, stdio: 'pipe' });
+  execFileSync(process.execPath, [vite, 'build', '--config', rootPath('tests', 'core', 'light-page', 'vite.config.ts'), '--outDir', dirs.light, '--emptyOutDir', '--logLevel', 'error'], { cwd: ROOT, stdio: 'pipe' });
+  servers.shipped = await serveDist({ dir: dirs.shipped });
+  servers.light = await serveDist({ dir: dirs.light });
   launched = await launchBrowser();
-});
+}, TEST_MS);
 
 afterAll(async () => {
   for (const context of open) await context.close().catch(() => undefined);
   await launched?.browser.close().catch(() => undefined);
-  await server?.close();
-});
+  await servers.shipped?.close();
+  await servers.light?.close();
+}, TEST_MS);
 
 describe('the page in capture mode', () => {
-  it('answers with every call of the frame interface, and says what stands in', async () => {
+  test('answers with every call of the frame interface, and says what stands in', async () => {
     const { page, said } = await capturePage();
     const got = await page.evaluate(() => ({ keys: Object.keys(window.showcase), info: window.showcase.info(), film: window.showcase.film(), filmState: window.showcase.filmState(0), events: window.showcase.events() }));
     for (const name of ['ready', 'info', 'setFormat', 'setTier', 'setDiagnostic', 'loadTake', 'frame', 'still', 'step', 'state', 'inputs', 'events', 'film', 'filmState']) expect(got.keys).toContain(name);
@@ -91,7 +128,7 @@ describe('the page in capture mode', () => {
     expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
   });
 
-  it('draws a frame as the same pixels alone, in a run and out of order, and a take made twice is the same take', async () => {
+  test('draws a frame as the same pixels alone, in a run and out of order, and a take made twice is the same take', async () => {
     const first = await capturePage();
     await expect(first.page.evaluate(() => window.showcase.frame(0))).rejects.toThrow(/No take is loaded/);
     const idA = (await first.page.evaluate((t) => window.showcase.loadTake(t), TAKE)).id;
@@ -107,7 +144,7 @@ describe('the page in capture mode', () => {
     expect(first.said.concat(second.said).filter((line) => !line.includes('silent-world'))).toEqual([]);
   });
 
-  it('is stepped by the test: the same tick one at a time or in groups, and a reload starts at the start', async () => {
+  test('is stepped by the test: the same tick one at a time or in groups, and a reload starts at the start', async () => {
     const { page } = await capturePage();
     const one = await page.evaluate(() => {
       for (let i = 0; i < 12; i += 1) window.showcase.step(1);
@@ -116,7 +153,7 @@ describe('the page in capture mode', () => {
     expect(one.tick).toBe(12);
     expect(one.followsRealTime).toBe(false);
     await page.reload({ waitUntil: 'load' });
-    await page.waitForFunction(() => Boolean(window.showcase && window.showcase.ready));
+    await waitOnPage(page, () => Boolean(window.showcase && window.showcase.ready));
     const fresh = await page.evaluate(async () => {
       await window.showcase.ready;
       return window.showcase.state();
@@ -132,7 +169,7 @@ describe('the page in capture mode', () => {
     await expect(page.evaluate(() => window.showcase.step(1.5))).rejects.toThrow();
   });
 
-  it('flags the still of a view that is not built, and refuses a view of the world that cannot be drawn yet', async () => {
+  test('flags the still of a view that is not built, and refuses a view of the world that cannot be drawn yet', async () => {
     const { page } = await capturePage();
     const views = await page.evaluate(() => window.showcase.info().diagnostics);
     for (const name of ['standins', 'ids', 'albedo', 'normals', 'depth', 'texels', 'light', 'fires', 'water', 'colliders', 'path', 'messages']) expect(views.names).toContain(name);
@@ -160,12 +197,25 @@ describe('the page in capture mode', () => {
   });
 });
 
-/** Where the canvas lies in the window, in CSS pixels, with its buffer and the window's own size. */
-async function canvasInWindow(page) {
-  return page.evaluate(() => {
+/**
+ * Where the canvas lies in the window, in CSS pixels, with its buffer and the window's own size, read once
+ * the page is ready. With `trySetFormat` it also asks for a format and gives what the page answered.
+ */
+async function canvasInWindow(page, { trySetFormat = false } = {}) {
+  return page.evaluate(async (tryFormat) => {
+    await window.showcase.ready;
     const canvas = document.getElementById('view');
     const r = canvas.getBoundingClientRect();
     const info = window.showcase.info();
+    let setFormatSaid = null;
+    if (tryFormat) {
+      try {
+        window.showcase.setFormat('preview');
+        setFormatSaid = 'setFormat answered';
+      } catch (e) {
+        setFormatSaid = e.message;
+      }
+    }
     return {
       box: [r.left, r.top, r.width, r.height],
       buffer: [canvas.width, canvas.height],
@@ -173,62 +223,108 @@ async function canvasInWindow(page) {
       ratio: window.devicePixelRatio,
       format: info.format,
       fills: info.window.fills,
+      mode: info.mode,
+      shown: info.shown,
+      scene: window.showcase.testscene.describe().name,
+      stats: document.getElementById('stats').textContent,
+      setFormatSaid,
     };
-  });
+  }, trySetFormat);
+}
+
+/** Waits, on the page's own count of shown frames, for a frame drawn in buffers of this size after the frames counted so far. */
+async function frameShownAt(page, size, after) {
+  await waitOnPage(page, ({ size: want, after: n }) => {
+    const shown = window.showcase.info().shown;
+    return shown.frames > n && shown.width === want.width && shown.height === want.height;
+  }, { size, after });
+}
+
+/**
+ * What a page that fills its window must do, whatever the scene: lie over the whole window, be drawn at the
+ * size it is shown, show a picture, follow a resize with new buffers and a frame in them, and take no format.
+ */
+async function fillsItsWindow(page, size) {
+  const first = await canvasInWindow(page);
+  expect(first.mode).toBe('live');
+  expect(first.window).toEqual([size.width, size.height]);
+  expect(first.box).toEqual([0, 0, size.width, size.height]);
+  // Drawn at the size it is shown: buffer pixels are CSS pixels times the device pixel ratio. Nothing is stretched.
+  expect(first.buffer).toEqual([size.width * first.ratio, size.height * first.ratio]);
+  expect(first.format).toEqual({ name: 'window', width: first.buffer[0], height: first.buffer[1] });
+  expect(first.fills).toBe(true);
+  // The page counts the frames it has shown, and the first is in buffers of the window's size.
+  expect(first.shown.frames).toBeGreaterThan(0);
+  expect([first.shown.width, first.shown.height]).toEqual(first.buffer);
+  // The picture is a picture: more than a few colours across the whole window, read from the page as shown.
+  const shot = await page.screenshot({ type: 'png' });
+  expect(shot.length).toBeGreaterThan(20000);
+
+  const next = { width: size.height, height: size.width - 200 };
+  await page.setViewportSize(next);
+  // A frame is drawn in the new buffers, with the camera's shape following the window.
+  await frameShownAt(page, next, first.shown.frames);
+  const second = await canvasInWindow(page, { trySetFormat: true });
+  expect(second.box).toEqual([0, 0, next.width, next.height]);
+  expect(second.buffer).toEqual([next.width, next.height]);
+  expect(second.format).toEqual({ name: 'window', width: next.width, height: next.height });
+  expect(second.shown.frames).toBeGreaterThan(first.shown.frames);
+  expect(second.setFormatSaid).toMatch(/follows the window/);
+  return { first, second, next };
 }
 
 describe('the page in a window', () => {
   for (const size of [{ width: 1356, height: 848 }, { width: 800, height: 600 }]) {
-    it(`fills a window of ${size.width}x${size.height} in live mode, at the size it is shown, and again after a resize`, async () => {
-      const { page, said } = await openAt({ mode: 'live', tier: 'rough', stats: '1' }, undefined, size);
-      await page.evaluate(() => window.showcase.ready);
-      const first = await canvasInWindow(page);
-      expect(first.window).toEqual([size.width, size.height]);
-      expect(first.box).toEqual([0, 0, size.width, size.height]);
-      // Drawn at the size it is shown: buffer pixels are CSS pixels times the device pixel ratio. Nothing is stretched.
-      expect(first.buffer).toEqual([size.width * first.ratio, size.height * first.ratio]);
-      expect(first.format).toEqual({ name: 'window', width: first.buffer[0], height: first.buffer[1] });
-      expect(first.fills).toBe(true);
-      // The picture is a picture: more than a few colours across the whole window, read from the page as shown.
-      const shot = await page.screenshot({ type: 'png' });
-      expect(shot.length).toBeGreaterThan(20000);
-
-      const next = { width: size.height, height: size.width - 200 };
-      await page.setViewportSize(next);
-      await page.waitForFunction((n) => document.getElementById('view').width === n.width && document.getElementById('view').height === n.height, next);
-      const second = await canvasInWindow(page);
-      expect(second.box).toEqual([0, 0, next.width, next.height]);
-      expect(second.buffer).toEqual([next.width, next.height]);
-      // A frame is drawn in the new buffers, with the camera's shape following the window.
-      await page.waitForFunction((n) => document.getElementById('stats').textContent.includes(` ${n.width}x${n.height} `), next);
-      await expect(page.evaluate(() => window.showcase.setFormat('preview'))).rejects.toThrow(/follows the window/);
+    test(`fills a window of ${size.width}x${size.height} in live mode, at the size it is shown, and again after a resize`, async () => {
+      const { page, said } = await openAt({ mode: 'live', tier: 'rough', stats: '1' }, undefined, size, 'light');
+      const { first, second, next } = await fillsItsWindow(page, size);
+      expect(first.scene).toBe('lightscene');
+      // The line of ?stats=1 names the size of the frame it speaks of.
+      expect(second.stats).toContain(` ${next.width}x${next.height} `);
+      expect(second.stats).toMatch(/from one shown frame to the next/);
       expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
       // A page that draws on its own is closed when its test ends: it would keep the graphics side busy for the tests after it.
       await page.context().close();
     });
   }
 
-  it('fills the window when the page is opened with no parameters', async () => {
-    const { page } = await openAt({}, undefined, { width: 640, height: 400 });
+  test('fills the window when the page is opened with no parameters', async () => {
+    const { page } = await openAt({}, undefined, { width: 640, height: 400 }, 'light');
     const got = await canvasInWindow(page);
     expect(got.box).toEqual([0, 0, 640, 400]);
     expect(got.buffer).toEqual([640, 400]);
-    expect(await page.evaluate(() => window.showcase.info().mode)).toBe('live');
+    expect(got.mode).toBe('live');
     await page.context().close();
   });
 
-  it('keeps a capture at its fixed size: centred and fitted inside the window, never larger than its own pixels', async () => {
+  test('the site as it ships, opened with no parameters, fills its window with the heavy test scene, and again after a resize', async () => {
+    const size = { width: 800, height: 600 };
+    const { page, said } = await openAt({}, undefined, size, 'shipped');
+    const { first } = await fillsItsWindow(page, size);
+    expect(first.scene).toBe('testscene');
+    expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
+    await page.context().close();
+  });
+
+  test('keeps a capture at its fixed size: centred and fitted inside the window, never larger than its own pixels', async () => {
     const { page } = await openAt({ mode: 'capture', tier: 'rough' }, undefined, { width: 800, height: 600 });
-    await page.evaluate(() => window.showcase.ready);
     const fitted = await canvasInWindow(page);
     // The preview format, 1280x720, in a window of 800x600: reduced to 800x450 and centred.
     expect(fitted.buffer).toEqual([1280, 720]);
     expect(fitted.fills).toBe(false);
+    // In capture the display loop does not run: the page has shown no frame of its own.
+    expect(fitted.shown.frames).toBe(0);
     expect(fitted.box).toEqual([0, 75, 800, 450]);
     await page.evaluate(() => window.showcase.setFormat({ width: 320, height: 180 }));
     const small = await canvasInWindow(page);
     expect(small.buffer).toEqual([320, 180]);
     expect(small.box).toEqual([240, 210, 320, 180]);
+  });
+
+  test('the light scene of these tests is in their own build only: the site as it ships does not hold it', () => {
+    const holds = (dir) => readdirSync(join(dir, 'assets')).some((name) => readFileSync(join(dir, 'assets', name), 'utf8').includes('lightscene'));
+    expect(holds(dirs.light)).toBe(true);
+    expect(holds(dirs.shipped)).toBe(false);
   });
 });
 
@@ -246,7 +342,7 @@ function refuseOneCall() {
 }
 
 describe('a call the graphics side refused', () => {
-  it('is thrown by the frame in capture, as before', async () => {
+  test('is thrown by the frame in capture, as before', async () => {
     const { page } = await openAt({ mode: 'capture', tier: 'rough' }, refuseOneCall);
     await page.evaluate(async (size) => {
       await window.showcase.ready;
@@ -262,12 +358,14 @@ describe('a call the graphics side refused', () => {
     })).rejects.toThrow(/refused a call.*WebGL error 0x502/);
   });
 
-  it('stops the drawing in a window and says so on the page, after a resize too', async () => {
-    const { page } = await openAt({ mode: 'live', tier: 'rough' }, refuseOneCall, { width: 480, height: 320 });
-    await page.evaluate(() => window.showcase.ready);
-    await page.evaluate(() => { window.refuseNext = true; });
+  test('stops the drawing in a window and says so on the page, after a resize too', async () => {
+    const { page } = await openAt({ mode: 'live', tier: 'rough' }, refuseOneCall, { width: 480, height: 320 }, 'light');
+    await page.evaluate(async () => {
+      await window.showcase.ready;
+      window.refuseNext = true;
+    });
     await page.setViewportSize({ width: 400, height: 300 });
-    await page.waitForFunction(() => {
+    await waitOnPage(page, () => {
       const el = document.getElementById('notice');
       return el && !el.hidden && /refused a call/.test(el.textContent);
     });
@@ -278,7 +376,7 @@ describe('a call the graphics side refused', () => {
 });
 
 describe('the page where it cannot draw', () => {
-  it('says so loudly in a browser with no WebGL2, and its ready fails instead of hanging', async () => {
+  test('says so loudly in a browser with no WebGL2, and its ready fails instead of hanging', async () => {
     const { page } = await openAt({ mode: 'capture' }, () => {
       const real = HTMLCanvasElement.prototype.getContext;
       HTMLCanvasElement.prototype.getContext = function getContext(kind, ...rest) {
