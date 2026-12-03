@@ -78,9 +78,28 @@ describe('a walker who waits on the way out', () => {
 describe('a walker who waited at the altar and then keeps going down the steps', () => {
   const below = cfg.walk.build.escapeWaterHeldBelowEyesM;
   const way = sources.layout.areas.filter((a) => a.unit === out.unit).flatMap((a) => a.path.map((s) => s.p));
-  const at = (p: number[]): number => way.findIndex((w) => w.every((v, k) => v === p[k]));
-  /** The room's stretch of the way: from its own point to the point of the next room, both stops of the layout's path. */
-  const stretch = points.length > 1 ? way.slice(at(points[0].row.point), at(points[1].row.point) + 1) : [];
+  /**
+   * Where a point lies on the way: the index of the stop it is, or of the stop at which the leg it lies on starts;
+   * -1 where it lies on none. A set-back's point is the layout's own and need not be a stop of the path (the
+   * layout's seventh pass moved a stop and left the point of the far door on its leg).
+   */
+  const at = (p: number[]): number => way.findIndex((w, i) => {
+    if (w.every((v, k) => v === p[k])) return true;
+    const next = way[i + 1];
+    if (!next) return false;
+    const leg = next.map((v, k) => v - w[k]);
+    const share = leg.reduce((sum, v, k) => sum + v * (p[k] - w[k]), 0) / leg.reduce((sum, v) => sum + v * v, 0);
+    return share > 0 && share < 1 && Math.hypot(...p.map((v, k) => v - (w[k] + share * leg[k]))) < 1e-9;
+  });
+  /** The room's stretch of the way: from its own point along the layout's path to the point of the next room. */
+  const stretch = ((): number[][] => {
+    if (points.length < 2) return [];
+    const [from, to] = [at(points[0].row.point), at(points[1].row.point)];
+    if (from < 0 || to < from) return [];
+    const end = points[1].row.point;
+    const stops = way.slice(from, to + 1);
+    return stops[stops.length - 1].every((v, k) => v === end[k]) ? stops : [...stops, [end[0], end[1], end[2]]];
+  })();
   /** The top of the water the systems move, as it stands in a state: the water of the way out. */
   const surfaceOf = (world: World, state: WorldState): number => Math.max(...movingOf(world, state).flatMap((m) => m.moving.waters.map((w) => topOf(w.shape))));
 
