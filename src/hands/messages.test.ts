@@ -81,9 +81,11 @@ describe('the words that tell the walker to take a thing', () => {
     for (const w of walks) for (const m of shown(w)) {
       const letterM = letterHeightOf(w.world) as number;
       expect(shown(w).length).toBe(items.length);
-      // The line as the engine draws it, from the letters of its font, or the hands' reckoning where that is longer.
-      const half = Math.max(lineLengthM(w.world, m.text), lineWidth(wordsFont(), m.text) * letterM) / 2;
-      expect(lineLengthM(w.world, m.text)).toBeGreaterThan(0);
+      // The hands' line is the line as the engine draws it, from the letters of its font.
+      const drawn = lineWidth(wordsFont(), m.text) * letterM;
+      expect(drawn).toBeGreaterThan(0);
+      expect(lineLengthM(w.world, m.text)).toBeCloseTo(drawn, 9);
+      const half = drawn / 2;
       const at = m.at as Vec3;
       for (const tool of carried(w)) {
         const pose = foundPose(w.world, tool);
