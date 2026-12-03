@@ -31,7 +31,7 @@ const WATER_KIND = 'water';
 const LEFT_OUT_KINDS: readonly string[] = ['void'];
 
 /** The headings of kit/03-METHOD.md that plan a kind of thing: the `method` of its row in parts.json. */
-const METHOD = { place: 'The places', scenery: 'Scenery from the pictures', hero: 'Hero things', water: 'Water', breaks: 'Rooms that break' } as const;
+export const METHOD = { place: 'The places', scenery: 'Scenery from the pictures', hero: 'Hero things', water: 'Water', breaks: 'Rooms that break' } as const;
 
 const v3 = (n: readonly number[]): Vec3 => [n[0], n[1], n[2]];
 
@@ -286,8 +286,11 @@ function methodOf(s: FarSolid): string {
   return METHOD.scenery;
 }
 
+/** A part that a unit draws of its own, beside the things of the layout: one that comes and goes with a mechanism. */
+export interface OwnPart { part: string; name: string; method: string }
+
 /** The rows of a unit's parts.json: one for each thing it draws, each a stand-in made in the unit's draw.ts. */
-export function partRows(sources: WalkSources, unit: string): { unit: string; parts: PartRow[] } {
+export function partRows(sources: WalkSources, unit: string, own: readonly OwnPart[] = []): { unit: string; parts: PartRow[] } {
   const files = [`src/scenes/${unit}/draw.ts`];
   const row = (id: string, name: string, method: string): PartRow => ({ id, name, method, state: 'stand-in', madeOf: { by: 'stand-in', files } });
   return {
@@ -295,6 +298,7 @@ export function partRows(sources: WalkSources, unit: string): { unit: string; pa
     parts: [
       ...thingsOf(sources, unit).map((t) => row(t.part, t.name, methodOf(t.solid))),
       ...joinsOf(sources, unit).map((j) => row(j.part, j.name, METHOD.place)),
+      ...own.map((o) => row(o.part, o.name, o.method)),
     ],
   };
 }

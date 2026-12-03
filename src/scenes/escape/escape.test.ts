@@ -11,10 +11,10 @@ import { readWalkSources } from '../../walk/sources-node.ts';
 import { floorAt, makeState, makeWorld, slotOf, stepState, stillInputs } from '../../walk/state.ts';
 import { actsFrom } from '../../walk/step.ts';
 import { systems } from '../systems.ts';
-import { areaOf, slotAt, statesOf, walkedInto } from '../logrun/blockout.ts';
+import { areaOf, boundsOf, slotAt, statesOf, walkedInto } from '../logrun/blockout.ts';
 import { drawnFaults, frameFaults, partsFaults, withOneMoved, withoutFloorAt, type Moved } from '../logrun/checks.ts';
-import { drawing } from './draw.ts';
-import { boarding, boatFloor, boatOf, lengthOf, mechanism, pointAlong, reachOf, roomAt, roomsOf, system, travellers, UNIT, wayOut, type EscapeSlot } from './system.ts';
+import { drawing, risingOf } from './draw.ts';
+import { boarding, boatFloor, boatOf, lengthOf, mechanism, pointAlong, reachOf, rising, roomAt, roomsOf, system, travellers, UNIT, waterOf, wayOut, type EscapeSlot } from './system.ts';
 
 const ROOT = resolve(__dirname, '../../..');
 const sources = readWalkSources(ROOT);
@@ -65,7 +65,7 @@ describe('the escape, drawn', () => {
     for (const state of states) {
       for (const boatM of [0, length / 3, length]) {
         const slot = { ...at(state.id), boatM };
-        expect(drawnFaults(sources, UNIT, drawing.draw(slot, 0, world), movedAt(slot)), `${state.id} with the boat ${boatM} m on`).toEqual([]);
+        expect(drawnFaults(sources, UNIT, drawing.draw(slot, 0, world), movedAt(slot), [], [rising.part]), `${state.id} with the boat ${boatM} m on`).toEqual([]);
       }
     }
   });
@@ -85,8 +85,59 @@ describe('the escape, drawn', () => {
   it('keeps a parts.json that is the list of what it draws, and a list with a row less is caught', () => {
     const file = JSON.parse(readFileSync(resolve(ROOT, 'src/scenes', UNIT, 'parts.json'), 'utf8')) as { unit: string; parts: unknown[] };
     const list = drawing.draw(undefined, 0, world);
-    expect(partsFaults(sources, UNIT, file, list)).toEqual([]);
-    expect(partsFaults(sources, UNIT, { ...file, parts: file.parts.slice(1) }, list)).not.toEqual([]);
+    expect(partsFaults(sources, UNIT, file, list, [rising])).toEqual([]);
+    expect(partsFaults(sources, UNIT, { ...file, parts: file.parts.slice(1) }, list, [rising])).not.toEqual([]);
+    // The rising water is a part of the escape's own, and a file without its row is caught.
+    expect(partsFaults(sources, UNIT, { ...file, parts: file.parts.slice(0, -1) }, list, [rising])).not.toEqual([]);
+  });
+});
+
+/**
+ * The rising water as it is drawn at a slot: where the walk is handed water, one sheet with its top at the slot's
+ * surface, over every room of the escape; where it is handed none, no sheet.
+ */
+function risingFaults(list: DrawList, slot: EscapeSlot): string[] {
+  const faults: string[] = [];
+  const sheets = list.flatMap((t) => (t.is === 'standin' && t.part === rising.part ? [t] : []));
+  const handed = waterOf(slot, world);
+  if (sheets.length !== handed.length) return [`${sheets.length} sheets of rising water are drawn, and the walk is handed ${handed.length}`];
+  for (const sheet of sheets) {
+    if (sheet.shape.kind !== 'water') { faults.push('the rising water is drawn as no sheet of water'); continue; }
+    if (Math.abs(sheet.pose.p[1] - slot.surfaceYM) > 1e-9) faults.push(`the sheet lies at ${sheet.pose.p[1]}, and the water stands at ${slot.surfaceYM}`);
+    const xs = sheet.shape.outline.map((q) => sheet.pose.p[0] + q[0]);
+    const zs = sheet.shape.outline.map((q) => sheet.pose.p[2] + q[1]);
+    for (const room of roomsOf(world)) {
+      const b = boundsOf(room.area);
+      if (Math.min(...xs) > b.min[0] + 1e-9 || Math.max(...xs) < b.max[0] - 1e-9 || Math.min(...zs) > b.min[2] + 1e-9 || Math.max(...zs) < b.max[2] - 1e-9) faults.push(`the sheet does not lie over ${room.id}`);
+    }
+  }
+  return faults;
+}
+
+describe('the rising water of the escape, drawn', () => {
+  const inRooms = states.filter((s) => roomAt(world, s.id) >= 0);
+  it('is one sheet at the height the walk is handed, in every state of a room and as it rises, and none outside the rooms', () => {
+    expect(inRooms.length).toBeGreaterThan(0);
+    expect(risingFaults(drawing.draw(undefined, 0, world), mechanism.rest(world))).toEqual([]);
+    expect(risingOf(mechanism.rest(world), world)).toEqual([]);
+    let drawn = 0;
+    for (const state of states) {
+      for (const up of [0, 0.4, 1.1]) {
+        const slot = { ...at(state.id), surfaceYM: at(state.id).surfaceYM + up };
+        const list = drawing.draw(slot, 0, world);
+        expect(risingFaults(list, slot), `${state.id}, the water ${up} m up`).toEqual([]);
+        drawn += risingOf(slot, world).length;
+      }
+    }
+    expect(drawn).toBeGreaterThan(0);
+  });
+  it('fails on a broken copy: a sheet left where the water started, a sheet left out, a sheet drawn where no water stands', () => {
+    const slot = { ...at(inRooms[inRooms.length - 1].id) };
+    const risen = { ...slot, surfaceYM: slot.surfaceYM + 1 };
+    expect(waterOf(risen, world).length).toBe(1);
+    expect(risingFaults(drawing.draw(slot, 0, world), risen)).not.toEqual([]);
+    expect(risingFaults(drawing.draw(risen, 0, world).filter((t) => !(t.is === 'standin' && t.part === rising.part)), risen)).not.toEqual([]);
+    expect(risingFaults(drawing.draw(risen, 0, world), mechanism.rest(world))).not.toEqual([]);
   });
 });
 

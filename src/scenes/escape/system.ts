@@ -11,7 +11,7 @@ import { buildWalkTable } from '../../walk/table.ts';
 import { inside, topOf } from '../../walk/geometry.ts';
 import { standingRiseMps, waterNext } from '../../walk/timing.ts';
 import type { ActRow, WalkTable } from '../../walk/types.ts';
-import { areaOf, boundsOf, boxBetween, follow, kept, groundOf, report, routeAreas, slotAt, thingActs, thingsNamed, thingsOf, walkShape, walkedInto, type FarArea, type Mechanism, type Reach, type Seen, type Thing } from '../logrun/blockout.ts';
+import { areaOf, boundsOf, boxBetween, follow, kept, groundOf, METHOD, partId, report, routeAreas, slotAt, thingActs, thingsNamed, thingsOf, walkShape, walkedInto, type FarArea, type Mechanism, type OwnPart, type Reach, type Seen, type Thing } from '../logrun/blockout.ts';
 import { GRIPPING } from '../logrun/takes.ts';
 import { placesOf as heartPlaces } from '../heart/system.ts';
 
@@ -228,6 +228,13 @@ export function stepOn(world: World): Floor | null {
   stepsByWorld.set(world, found);
   return found;
 }
+
+/**
+ * The rising water as a part of the escape's own: the layout names it (the obstacles of the area and the heights
+ * the water starts from inside) and gives it no solid, so it is drawn from what the walk is handed (`waterOf`).
+ */
+const RISING_NAME = 'The rising water';
+export const rising: OwnPart = { part: partId(UNIT, RISING_NAME), name: RISING_NAME, method: METHOD.water };
 
 /** The water that stands in the rooms at this slot: one sheet over every room, its top at the surface. None outside. */
 export function waterOf(slot: EscapeSlot, world: World): Water[] {

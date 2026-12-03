@@ -1,9 +1,22 @@
 // The escape (area 9) as grey stand-ins: every thing world/layout.json names for it, at its size and place: the
 // flat boat where it has been carried to along its line, the wave gone on with it, the blocks of the hall where
-// they fell. The round door is the gate's to draw; the creatures are the creatures'.
-import type { FolderDrawing } from '../../core/draw.ts';
+// they fell, and the rising water of the rooms as a sheet at the height the walk is handed. The round door is the
+// gate's to draw; the creatures are the creatures'.
+import type { FolderDrawing, PlanPoint, StandIn } from '../../core/draw.ts';
+import type { World } from '../../walk/contract.ts';
 import { drawThings, standIn } from '../logrun/blockout.ts';
-import { boatBy, boatOf, mechanism, travelBy, travellers, UNIT, type EscapeSlot } from './system.ts';
+import { boatBy, boatOf, mechanism, rising, travelBy, travellers, UNIT, waterOf, type EscapeSlot } from './system.ts';
+
+/** The rising water where it stands at a slot: one sheet at its surface, over what the walk is handed as water. None where none stands. */
+export function risingOf(slot: EscapeSlot, world: World): StandIn[] {
+  return waterOf(slot, world).flatMap((water): StandIn[] => {
+    const s = water.shape;
+    if (s.kind !== 'box') return [];
+    const [hx, hz] = [s.size[0] / 2, s.size[2] / 2];
+    const sheet: PlanPoint[] = [[-hx, -hz], [hx, -hz], [hx, hz], [-hx, hz]];
+    return [{ is: 'standin', part: rising.part, unit: UNIT, standIn: true, shape: { kind: 'water', outline: sheet, depthM: s.size[1] }, pose: { p: [s.centre[0], s.centre[1] + s.size[1] / 2, s.centre[2]], q: [0, 0, 0, 1] } }];
+  });
+}
 
 export const drawing: FolderDrawing<EscapeSlot | undefined> = {
   slot: UNIT,
@@ -11,10 +24,11 @@ export const drawing: FolderDrawing<EscapeSlot | undefined> = {
     const slot = part ?? mechanism.rest(world);
     const boat = boatOf(world.sources).part;
     const moved = travellers(world);
-    return drawThings(world.sources, UNIT, (thing) => {
+    const things = drawThings(world.sources, UNIT, (thing) => {
       if (thing.part === boat) return [standIn(thing, boatBy(slot, world.sources))];
       const of = moved.find((m) => m.thing.part === thing.part);
       return of ? [standIn(thing, travelBy(slot, world, of))] : undefined;
     });
+    return [...things, ...risingOf(slot, world)];
   },
 };
