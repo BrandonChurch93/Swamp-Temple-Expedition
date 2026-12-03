@@ -105,15 +105,22 @@ describe('the alligator\'s built body', () => {
 describe('the sheets the built body wears', () => {
   const read = (path: string): Uint8Array | null => { try { return new Uint8Array(readFileSync(resolve(ROOT, path))); } catch { return null; } };
   const text = (path: string): unknown => JSON.parse(readFileSync(resolve(ROOT, path), 'utf8'));
-  // The table's name is the look's (the file the config names as the look's, `surfaces.sheets.tableFile`); the folder is the model's own.
-  const look = text((sources.config as unknown as { look: { file: string } }).look.file) as { surfaces: { sheets: { tableFile: string } } };
+  // The table is the one the unit itself names, `units.<unit>.build.models` of the config (the lead's note of Dec 3, 2026, 4:21 PM MT),
+  // so that the look asks for it by the unit's name; the folder is the model's own.
+  const units = (sources.config as unknown as { units: Record<string, { build?: { models?: string } }> }).units;
   const folder = kept.file.slice(0, kept.file.lastIndexOf('/'));
-  const tablePath = `${folder}/${look.surfaces.sheets.tableFile}`;
+  const tablePath = units[n.unit].build?.models ?? '';
+  /** What is wrong with the path a unit names as the table of its built models: it is a file, and it lies in the folder of the model. */
+  const tableFaults = (path: string): string[] => [
+    ...(read(path) === null ? [`the unit names "${path}" as its table, and no such file is there`] : []),
+    ...(path.slice(0, path.lastIndexOf('/')) === folder ? [] : [`the table "${path}" does not lie beside the model, in "${folder}"`]),
+  ];
   const made = sheets.tiles as Record<string, SheetRow>;
   const faults = (table: unknown, record = made, reader = read) => sheetFaults(folder, table, record, body.material, repo.hostedFileMaxMb, reader);
 
   it('lie beside the file, in the table the look reads, a colour, a normal and a height sheet for each material of the mesh, each the bytes its script wrote', () => {
     expect(body.material.length).toBeGreaterThan(0);
+    expect(tableFaults(tablePath)).toEqual([]);
     expect(faults(text(tablePath))).toEqual([]);
   });
 
@@ -132,6 +139,9 @@ describe('the sheets the built body wears', () => {
     const touched = (path: string): Uint8Array | null => { const bytes = read(path); if (bytes && path === made[material].from) bytes[bytes.length - 1] ^= 1; return bytes; };
     expect(faults(table, made, touched).join(' ')).toMatch(/it was changed/);
     expect(faults(table, {}).join(' ')).toMatch(/does not name it/);
+    expect(tableFaults('').join(' ')).toMatch(/no such file is there/);
+    expect(tableFaults(`${folder}/other/${tablePath.slice(tablePath.lastIndexOf('/') + 1)}`).join(' ')).toMatch(/no such file is there.*does not lie beside the model/);
+    expect(tableFaults(kept.file.replace(n.unit, `${n.unit}-other`)).join(' ')).toMatch(/does not lie beside the model/);
   });
 });
 
