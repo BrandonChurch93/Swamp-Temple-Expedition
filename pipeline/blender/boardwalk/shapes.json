@@ -1,0 +1,19 @@
+{
+  "note": "The numbers of the boardwalk's shapes, read by build.py. Each is the build's starting number, set in Phase 3 by the owner of the look-sample unit, judged beside LOOK and S02; none is a size or place of world/layout.json, which the script reads from that file. Metres, degrees, counts.",
+  "trunk": {
+    "aboveButtressOfWidth": 0.4, "aboveButtressNote": "world/layout.json, the note of every tree: the trunk narrows to about 0.4 of its width at the water line above the buttress",
+    "buttressHeightM": [3.0, 4.4], "flutes": [7, 10], "valley": 0.22, "rootSpreadPerM": 0.55, "around": 144,
+    "ringStepM": [0.07, 0.5], "leanM": [0.0, 0.5], "ridgeM": 0.035, "uvTileM": 2.0, "belowBedM": 0.4,
+    "limbs": [2, 4], "limbHeightM": [4.2, 7.5], "limbLengthM": [3.0, 6.5], "limbRadiusM": [0.2, 0.04]
+  },
+  "moss": { "clumpEveryM": [0.35, 0.8], "strands": [8, 16], "lengthM": [0.7, 3.2], "widthM": [0.015, 0.05], "stepM": 0.16 },
+  "liana": { "perTrunk": [2, 4], "topM": [8.0, 12.0], "outM": [0.9, 3.2], "radiusM": [0.025, 0.06], "waveM": 0.25 },
+  "deck": {
+    "plankWidthM": [0.13, 0.22], "gapM": [0.004, 0.02], "plankThickM": 0.04, "overhangM": [0.0, 0.07], "yawDeg": 1.6, "rollDeg": 1.2,
+    "sagM": 0.012, "liftM": 0.006, "postEveryM": [1.7, 2.3], "postRadiusM": [0.065, 0.09], "postRiseChance": 0.3, "postRiseM": [0.35, 1.0],
+    "stringer": [0.09, 0.15], "crossBeam": [0.1, 0.13], "breakM": 1.5, "breakKeep": 0.55
+  },
+  "bed": { "cellM": 0.5, "bumpM": 0.14 },
+  "render": { "samples": 32, "scale": 1.0, "sun": 3.5, "ground": 0.55, "waterRoughness": 0.6,
+    "colours": { "swamp-trunk-bark": [0.16, 0.12, 0.09], "dock-and-boardwalk-wood": [0.3, 0.29, 0.26], "hanging-moss": [0.33, 0.36, 0.27], "leafy-door-vines": [0.2, 0.19, 0.12], "silt-floor": [0.08, 0.07, 0.05], "black-swamp-water": [0.015, 0.015, 0.012] } }
+}
