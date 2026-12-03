@@ -14,6 +14,8 @@ What this recipe is for: `public/models/hands/hand-right.glb` and `public/models
 
 Handed in from the branch `agent/hands-bake` at `264aac3` (tools take 17), Dec 3, 2026, 3:10 PM MT.
 
+The seven colour sheets were handed in again on Dec 3, 2026, 4:21 PM MT from the same take by `handin.py` at `349a5f8`, which turns each sheet top to bottom on the way in: the look reads row 0 of a sheet as v = 1 of `TEXCOORD_0`, the bake writes row 0 at v = 0 (its own render reads them so). The three `.glb` files did not change. `tests/hands/sheets.test.mjs` holds the way up.
+
 - Lofts, lathes and tubes by `tools.py`, numbers in `tools.json`, beside the pictures `T-A` and `T-B` (`keys` of the config).
 - The blade: the drawn shape follows `T-A`: narrower at its base, widening into a belly before the tip, then swept up to it (the steel's box is 0.0885 m high, MEASURED from the file). `hands.build.macheteBladeM` stays as it is, since it is what the cut is measured with, and no key changed; the file's tip lies where the walk's blade ends (`macheteGripM[2] / 2 + macheteBladeM[2]` from the origin, a test holds it).
 - The machete: the blade with its bevel (a hard line) and nicks along the edge, the grip of two wooden scales swelling to the butt, three brass pins, two wraps of copper wire, a knotted cord through the butt. Its origin is the middle of the grip; the blade runs toward -z, its edge down (-y).
