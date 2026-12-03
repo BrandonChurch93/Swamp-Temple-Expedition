@@ -79,11 +79,13 @@ describe('the words that tell the walker to take a thing', () => {
     expect(letterHeightOf(walks[0].world)).toBe(testLetterM);
     expect(letterHeightOf(walks[1].world)).toBe(engineLetterM);
     for (const w of walks) for (const m of shown(w)) {
-      const letterM = letterHeightOf(w.world) as number;
+      const letterM = letterHeightOf(w.world);
       expect(shown(w).length).toBe(items.length);
-      // The line as the engine draws it, from the letters of its font, or the hands' reckoning where that is longer.
-      const half = Math.max(lineLengthM(w.world, m.text), lineWidth(wordsFont(), m.text) * letterM) / 2;
-      expect(lineLengthM(w.world, m.text)).toBeGreaterThan(0);
+      // The hands' line is the line as the engine draws it, from the letters of its font.
+      const drawn = lineWidth(wordsFont(), m.text) * letterM;
+      expect(drawn).toBeGreaterThan(0);
+      expect(lineLengthM(w.world, m.text)).toBeCloseTo(drawn, 9);
+      const half = drawn / 2;
       const at = m.at as Vec3;
       for (const tool of carried(w)) {
         const pose = foundPose(w.world, tool);
@@ -227,7 +229,7 @@ describe('the words at the way forward that is shut', () => {
       const to = foundPose(none.world, toolOf(none, item.thing)).p;
       expect(Math.hypot(to[0] - eyes[0], to[2] - eyes[2]) - flat(lines[i], item.thing)).toBeCloseTo(numbers.readDistanceM, 6);
     }
-    const gap = (letterHeightOf(none.world) ?? 0) + buildOf(none.world).wordsLineGapM;
+    const gap = letterHeightOf(none.world) + buildOf(none.world).wordsLineGapM;
     expect(Math.abs((lines[1].at as Vec3)[1] - (lines[0].at as Vec3)[1])).toBeCloseTo(gap, 9);
     const were = lines.map((m) => m.at);
     none.wait(3);

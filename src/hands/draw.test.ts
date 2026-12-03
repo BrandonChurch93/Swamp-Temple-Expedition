@@ -127,12 +127,9 @@ describe('the drawing of the hands', () => {
     expect(check()).toBe(0);
     w.wait(ticksUntil(w.world, w.world.table.numbers.dropSeconds));
     expect(check()).toBe(1);
-    // Until the config holds the engine's letter height, no words are handed in, and the messages are in the state all the same.
-    const bare = new Walk();
-    if (sources.config.engine && (sources.config.engine as { wordsLetterHeightM?: number }).wordsLetterHeightM === undefined) {
-      expect(wordsIn(draw(bare))).toEqual([]);
-      expect(bare.hands.messages.filter((m) => m.showing).length).toBe(carried(bare).length);
-    }
+    // A config without the engine's letter height is refused by the key's name: the hands put no number of their own in its place.
+    const none = { ...sources, config: { ...sources.config, engine: { ...(sources.config as unknown as { engine: Record<string, unknown> }).engine, wordsLetterHeightM: undefined } } } as unknown as typeof sources;
+    expect(() => draw(new Walk({ sources: none }))).toThrow(/engine\.wordsLetterHeightM/);
   });
 });
 

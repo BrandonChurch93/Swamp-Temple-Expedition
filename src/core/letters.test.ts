@@ -92,6 +92,34 @@ describe('the letters of the words in the world', () => {
     expect(at(cx, cy, 1)).toBe(255);
   });
 
+  it('moves two letters together or apart where the font says so: the line is shorter, and the second letter stands nearer', () => {
+    // The same squares; after an "o" the next "o" is brought 30 units nearer (a square is 100 wide, its step 120).
+    const paired: LetterFont = { ...squares, kern: (before, after) => (before === 'o' && after === 'o' ? -30 : 0) };
+    expect(lineWidth(squares, 'oo')).toBeCloseTo(2.4, 12);
+    expect(lineWidth(paired, 'oo')).toBeCloseTo(2.1, 12);
+    // A pair the font does not move, and a letter alone, are as they were.
+    expect(lineWidth(paired, 'o o')).toBe(lineWidth(squares, 'o o'));
+    expect(lineWidth(paired, 'o')).toBe(lineWidth(squares, 'o'));
+    // In the picture: the gap between the two squares along the middle row is 20 units apart and none where they are moved
+    // 30 nearer (they then lie 10 units over each other), so the covered pixels of the row are fewer by those 10 units.
+    const covered = (font: LetterFont): number => {
+      const p = letterPicture(font, 'oo', { ...PLAIN, shadowReachLetterHeights: 0, shadowDropLetterHeights: 0 });
+      const row = Math.floor(p.heightPx / 2);
+      let [sum, gaps, inside] = [0, 0, false];
+      for (let x = 0; x < p.widthPx; x += 1) {
+        const v = p.data[2 * (row * p.widthPx + x)];
+        sum += Math.min(v, 255) / 255;
+        if (v > 0 && !inside) gaps += 1;
+        inside = v > 0;
+      }
+      return gaps * 1000 + sum;
+    };
+    const perUnit = PLAIN.pixelsPerLetterHeight / squares.capHeight;
+    // Apart: two runs of covered pixels, 200 units in all. Paired: one run, 190 units.
+    expect(covered(squares)).toBeCloseTo(2000 + 200 * perUnit, 1);
+    expect(covered(paired)).toBeCloseTo(1000 + 190 * perUnit, 1);
+  });
+
   it('fills a line that would be too wide smaller, and never wider than allowed', () => {
     const text = 'o'.repeat(40);
     const p = letterPicture(squares, text, { ...PLAIN, maxWidthPx: 512 });
@@ -154,8 +182,9 @@ describe('the font of the words', () => {
     const b = letterPicture(font, text, PLAIN);
     expect(Buffer.from(a.data).equals(Buffer.from(b.data))).toBe(true);
     const hash = createHash('sha256').update(`${a.widthPx}x${a.heightPx}:`).update(a.data).digest('hex');
-    // The record of the letters: it moves only with the font file or with the way a line is filled.
-    expect(hash).toBe('794e93781c83d404fb7cec72aa0bf119b60dd20dc527c1ce668e486eda5a1409');
+    // The record of the letters: it moves only with the font file or with the way a line is filled. It moved once
+    // since it was first written: when the font's own pairs came into the line (the letters stand as the font sets them).
+    expect(hash).toBe('efa20682be8bcfff43ce9d2b17b101e945dd1a317d1d6ed427db8e8de8c7b799');
   });
 });
 

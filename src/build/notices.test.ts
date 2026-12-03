@@ -7,6 +7,8 @@ import { noticesText, packageDirOf, shippedPackages } from './notices.ts';
 const ROOT = resolve(__dirname, '..', '..', 'out', 'work', 'test-notices', 'repo');
 const MIT = 'The MIT License\n\nCopyright (c) 2026 The Reed Authors\n\nPermission is hereby granted, free of charge, to any person.\n';
 
+const OFL = 'Copyright 2019 The Fen Project Authors (https://example.org/fen)\n\nThis Font Software is licensed under the SIL Open Font License, Version 1.1.\n\nSIL OPEN FONT LICENSE Version 1.1 - 26 February 2007\n\nPERMISSION & CONDITIONS\n';
+
 function pkg(folder: string, manifest: Record<string, unknown>, files: Record<string, string>): void {
   const dir = join(ROOT, 'node_modules', ...folder.split('/'));
   mkdirSync(dir, { recursive: true });
@@ -24,6 +26,8 @@ beforeAll(() => {
   pkg('@marsh/moss', { name: '@marsh/moss', version: '0.4.0', license: 'Apache-2.0' }, { 'LICENSE.md': 'Apache License\nVersion 2.0\n', NOTICE: 'Moss\nCopyright 2025 Marsh\n' });
   pkg('bare', { name: 'bare', version: '9.0.0', license: 'ISC' }, { 'README.md': 'no licence file here' });
   pkg('helper', { name: 'helper', version: '2.0.0' }, { 'LICENSE.txt': 'Helper licence\n(c) 2024 Helper\n' });
+  pkg('@type/fen', { name: '@type/fen', version: '5.0.1', license: 'OFL-1.1' }, { LICENSE: OFL, 'index.css': '' });
+  pkg('@type/mire', { name: '@type/mire', version: '1.0.0', license: 'OFL-1.1' }, { LICENSE: 'SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007\n\nPERMISSION & CONDITIONS\n' });
   pkg('reed/node_modules/inner', { name: 'inner', version: '0.0.1', license: 'BSD-3-Clause' }, { COPYING: 'Copyright 2020 Inner\nRedistribution and use.\n' });
 });
 
@@ -125,5 +129,39 @@ describe('a package that ships as a file of its own', () => {
     expect(() => shippedPackages([], options, [{ name: 'assets/far.bin', bytes: 3, from: [resolve(ROOT, '..', 'elsewhere', 'far.bin')] }])).toThrow(/neither in this repo nor in a node_modules folder/);
     const ours = [{ name: 'index.html', bytes: 900, from: [] }, { name: 'assets/letters-Qq11.woff2', bytes: 40000, from: [at('src', 'letters.woff2')] }];
     expect(shippedPackages([], { ...options, ownFiles: [/^index\.html$/] }, ours)).toEqual([]);
+  });
+});
+
+// Addendum 004, rule 17: a font under the SIL Open Font License takes its licence text and its copyright line
+// with it into the built site. The font of the words is in a script (the bundler writes its bytes there).
+describe('a font that ships', () => {
+  const inScript = { id: `${at('node_modules', '@type', 'fen', 'files', 'fen-latin-500-normal.woff')}?inline`, renderedLength: 35000 };
+
+  it('in a script: its package is named with its licence field, its copyright line and its licence word for word', () => {
+    const found = shippedPackages([inScript], options);
+    expect(found.map((p) => [p.installedAs, p.modules, p.bytes, p.font])).toEqual([['@type/fen', 1, 35000, true]]);
+    const text = noticesText(found);
+    expect(text).toContain('Package: @type/fen\nVersion: 5.0.1\nLicence field: OFL-1.1\nCopyright line: Copyright 2019 The Fen Project Authors (https://example.org/fen)\nIn the built scripts: 1 module, 35000 bytes\n');
+    expect(text).toContain(OFL);
+  });
+
+  it('as a file of its own: the same entry, with the file named', () => {
+    const asFile = { name: 'assets/fen-latin-500-normal-Kk42.woff2', bytes: 28000, from: [at('node_modules', '@type', 'fen', 'files', 'fen-latin-500-normal.woff2')] };
+    const found = shippedPackages([], options, [asFile]);
+    expect(found.map((p) => [p.installedAs, p.font])).toEqual([['@type/fen', true]]);
+    const text = noticesText(found);
+    expect(text).toContain('Copyright line: Copyright 2019 The Fen Project Authors (https://example.org/fen)\n');
+    expect(text).toContain('Ships as a file: assets/fen-latin-500-normal-Kk42.woff2, 28000 bytes\n');
+    expect(text).toContain(OFL);
+  });
+
+  it('fails the build, naming the package, when its licence file holds no copyright line', () => {
+    const noLine = /the package "@type\/mire" \(@type\/mire 1\.0\.0\) ships a font in the site, and no licence file in .* holds a copyright line/;
+    expect(() => shippedPackages([{ id: `${at('node_modules', '@type', 'mire', 'files', 'mire.woff')}?inline`, renderedLength: 9 }], options)).toThrow(noLine);
+    expect(() => shippedPackages([], options, [{ name: 'assets/mire-Aa00.ttf', bytes: 9, from: [at('node_modules', '@type', 'mire', 'files', 'mire.ttf')] }])).toThrow(noLine);
+    // A package that ships code and no font may stand without such a line, as before.
+    expect(shippedPackages([{ id: at('node_modules', '@marsh', 'moss', 'index.js'), renderedLength: 30 }], options)[0].font).toBe(false);
+    // And a font the bundler kept nothing of ships nothing.
+    expect(shippedPackages([{ id: `${at('node_modules', '@type', 'mire', 'files', 'mire.woff')}?inline`, renderedLength: 0 }], options)).toEqual([]);
   });
 });

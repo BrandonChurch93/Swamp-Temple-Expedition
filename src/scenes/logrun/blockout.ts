@@ -3,6 +3,7 @@
 // builder of the near half. Everything here is read from world/layout.json, the config and the walk's table:
 // a thing's size and place are the layout's, a part's id is made from the unit and the layout's name for it.
 // A stand-in is grey and plain (kit/03-METHOD.md): nothing here says how a thing looks.
+import { HANDS as HANDS_UNIT, handsOf, handsWith } from '../../hands/shapes.ts';
 import { NO_TURN, turnAboutY, type DrawList, type PlanPoint, type Pose, type StandIn, type StandInShape } from '../../core/draw.ts';
 import type { Floor, Ground, HandName, Place, Shape, Solid, TickContext, Vec3, Water, World } from '../../walk/contract.ts';
 import { bottomOf, inside, topOf } from '../../walk/geometry.ts';
@@ -31,9 +32,29 @@ const WATER_KIND = 'water';
 const LEFT_OUT_KINDS: readonly string[] = ['void'];
 
 /** The headings of kit/03-METHOD.md that plan a kind of thing: the `method` of its row in parts.json. */
-const METHOD = { place: 'The places', scenery: 'Scenery from the pictures', hero: 'Hero things', water: 'Water', breaks: 'Rooms that break' } as const;
+export const METHOD = { place: 'The places', scenery: 'Scenery from the pictures', hero: 'Hero things', water: 'Water', breaks: 'Rooms that break' } as const;
 
 const v3 = (n: readonly number[]): Vec3 => [n[0], n[1], n[2]];
+
+const keptBy = new WeakMap<object, Map<string, unknown>>();
+
+/**
+ * What a function of the sources or of the table gave, kept for the next call with the same ones: the systems ask
+ * for the things and the acts of a unit in every tick, and neither the sources nor the table change in a walk.
+ * What is kept is read and never changed by who gets it.
+ */
+export function kept<T>(of: object, name: string, make: () => T, also?: object): T {
+  let byName = keptBy.get(of);
+  if (!byName) { byName = new Map(); keptBy.set(of, byName); }
+  if (also === undefined) {
+    if (!byName.has(name)) byName.set(name, make());
+    return byName.get(name) as T;
+  }
+  let byOther = byName.get(name) as WeakMap<object, T> | undefined;
+  if (!byOther) { byOther = new WeakMap(); byName.set(name, byOther); }
+  if (!byOther.has(also)) byOther.set(also, make());
+  return byOther.get(also) as T;
+}
 
 /** The area of a unit: the one whose id the config gives the unit. */
 export function areaOf(sources: WalkSources, unit: string): FarArea {
@@ -61,6 +82,10 @@ export const partId = (unit: string, name: string): string => `${unit}.${slug(na
 
 /** Every thing of a unit's area that this folder draws: all the layout names but the empty spaces and the creatures. */
 export function thingsOf(sources: WalkSources, unit: string): Thing[] {
+  return kept(sources, `things/${unit}`, () => thingsAfresh(sources, unit));
+}
+
+function thingsAfresh(sources: WalkSources, unit: string): Thing[] {
   const creatures = creatureWords(sources);
   return areaOf(sources, unit).solids
     .filter((s) => !LEFT_OUT_KINDS.includes(s.kind) && s.size !== undefined && !creatures.some((c) => s.name.toLowerCase().includes(c)))
@@ -262,15 +287,20 @@ function methodOf(s: FarSolid): string {
   return METHOD.scenery;
 }
 
+/** A part that a unit draws of its own, beside the things of the layout: one that comes and goes with a mechanism. */
+export interface OwnPart { part: string; name: string; method: string }
+
 /** The rows of a unit's parts.json: one for each thing it draws, each a stand-in made in the unit's draw.ts. */
-export function partRows(sources: WalkSources, unit: string): { unit: string; parts: PartRow[] } {
+export function partRows(sources: WalkSources, unit: string, own: readonly OwnPart[] = [], others: readonly string[] = []): { unit: string; parts: PartRow[] } {
   const files = [`src/scenes/${unit}/draw.ts`];
   const row = (id: string, name: string, method: string): PartRow => ({ id, name, method, state: 'stand-in', madeOf: { by: 'stand-in', files } });
   return {
     unit,
     parts: [
-      ...thingsOf(sources, unit).map((t) => row(t.part, t.name, methodOf(t.solid))),
+      // A thing of the layout that another folder draws (`others`: the idol, which is the hands') has its row in that folder's list.
+      ...thingsOf(sources, unit).filter((t) => !others.includes(t.part)).map((t) => row(t.part, t.name, methodOf(t.solid))),
       ...joinsOf(sources, unit).map((j) => row(j.part, j.name, METHOD.place)),
+      ...own.map((o) => row(o.part, o.name, o.method)),
     ],
   };
 }
@@ -394,6 +424,10 @@ export const actsOn = (row: ActRow, verb: string, thing: string): boolean => row
 
 /** The acts on things of a unit's own area that a walker does: each verb and thing once. */
 export function thingActs(table: WalkTable, sources: WalkSources, unit: string): { verb: string; thing: string; tool?: string }[] {
+  return kept(table, `acts/${unit}`, () => thingActsAfresh(table, sources, unit), sources);
+}
+
+function thingActsAfresh(table: WalkTable, sources: WalkSources, unit: string): { verb: string; thing: string; tool?: string }[] {
   const area = areaOf(sources, unit);
   const out: { verb: string; thing: string; tool?: string }[] = [];
   for (const row of table.areas.find((a) => a.area === area.id)?.acts ?? []) {
@@ -420,11 +454,14 @@ export interface Reach {
 const HANDS: readonly HandName[] = ['main', 'other'];
 
 /**
- * The hands that hold a tool at this tick. The one place that reads where the hands are and what they grip, until
- * src/hands/ exports it: a tool in a hand is in the hand the config gives it, or in either where it gives both.
+ * The hands that hold a tool at this tick. The one place that reads what the hands grip. In a world without the
+ * hands' system (a unit's own tests) a tool in a hand is in the hand the config gives it, or in either where it gives both.
  */
 export function handsHolding(tick: TickContext, tool: string): HandName[] {
   if (tick.table().tools[tool] !== 'hand') return [];
+  // Where the hands' own system stands in the world, the hands say which of them holds the tool (src/hands/shapes.ts):
+  // the scenes step before the hands, so that is the hands as the walker last saw them.
+  if (HANDS_UNIT in tick.before.slots) return handsWith(handsOf(tick.before), tool);
   const hand = tick.world.sources.config.hands.items[tool]?.hand;
   return HANDS.includes(hand as HandName) ? [hand as HandName] : [...HANDS];
 }
@@ -434,7 +471,7 @@ export function handsHolding(tick: TickContext, tool: string): HandName[] {
  * hand comes into the shape, a hand closes inside it, or the feet step into it. `done` is told each act that held.
  */
 export function report(tick: TickContext, reaches: readonly Reach[], done: (reach: Reach, row: ActRow) => void = () => undefined): void {
-  const rowsById = new Map(allActs(tick.world.table).map((r) => [r.id, r]));
+  const rowsById = kept(tick.world.table, 'rows by id', () => new Map(allActs(tick.world.table).map((r) => [r.id, r])));
   for (const reach of reaches) {
     const row = actsFrom(tick.world.table, tick.table().at).find((r) => actsOn(r, reach.verb, reach.thing));
     if (!row) continue;
