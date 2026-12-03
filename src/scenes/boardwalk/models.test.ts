@@ -162,6 +162,37 @@ describe('the built models of the boardwalk', () => {
     expect(lying).toBeGreaterThan(1);
   });
 
+  it('lays the lengths that fell onto the planks apart: the wood of no two of them meets, and none meets a thing the layout lays across the planks', () => {
+    // LOOK has single bent lengths lying apart (the lead, Dec 3, 2026, 3:08 PM MT): none runs through another or through the fallen branch.
+    const apartM = 0.02;
+    const wood = (material: string): boolean => table.maps[material]?.alpha !== true;
+    const lying: { node: string; points: number[][] }[] = [];
+    for (const row of table.parts.filter((part) => part.nodes !== undefined)) {
+      const glb = readGlb(resolve(ROOT, folder, row.file));
+      for (const node of (row.nodes ?? []).filter((n) => n.moves?.kind === 'fall')) {
+        if (Math.abs(boundsOf(glb, node.node).min[1] - area.floor_y) >= 0.08) continue;
+        lying.push({ node: node.node, points: pointsOf(glb, node.node, wood) });
+      }
+    }
+    expect(lying.length).toBeGreaterThan(2);
+    const least = (a: number[][], b: number[][]): number => {
+      let d = Infinity;
+      for (const p of a) for (const q of b) d = Math.min(d, (p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2 + (p[2] - q[2]) ** 2);
+      return Math.sqrt(d);
+    };
+    for (let i = 0; i < lying.length; i += 1) for (let j = i + 1; j < lying.length; j += 1) {
+      expect(least(lying[i].points, lying[j].points), `${lying[i].node} and ${lying[j].node}`).toBeGreaterThan(apartM);
+    }
+    const laid = area.solids.filter((solid) => solid.kind === 'prop').map((solid) => table.parts.find((row) => row.part === `${UNIT}.${slug(solid.name)}` && row.nodes === undefined)).filter((row) => row !== undefined);
+    expect(laid.length).toBeGreaterThan(0);
+    for (const row of laid) {
+      const glb = readGlb(resolve(ROOT, folder, row.file));
+      const points = (glb.json.scenes?.[glb.json.scene ?? 0]?.nodes ?? []).flatMap((index: number) => pointsOf(glb, (glb.json.nodes ?? [])[index]?.name ?? ''));
+      expect(points.length, row.file).toBeGreaterThan(0);
+      for (const length of lying) expect(least(length.points, points), `${length.node} and ${row.file}`).toBeGreaterThan(apartM);
+    }
+  });
+
   it('puts on every mesh a material name of kit/02-SUBJECT.md, Materials, in lower case with hyphens, or the one name the kit lacks, and gives each map it names', () => {
     const kit = readFileSync(resolve(ROOT, 'kit', '02-SUBJECT.md'), 'utf8');
     const section = kit.slice(kit.indexOf('\n## Materials'));
