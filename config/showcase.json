@@ -1320,6 +1320,40 @@
         "1:1"
       ]
     },
+    "roughCut": {
+      "quality": 29,
+      "encoder": {
+        "threads": 4,
+        "aqMode": 3,
+        "note": "The build's starting numbers (Dec 2, 2026). threads is the count of threads libx264 is given, so that the same frames give the same bytes on every machine. aqMode is its adaptive quantisation mode (aq-mode); 3 spends more of the bits on dark, even areas (fog, black water)."
+      },
+      "words": {
+        "letters": [255, 243, 222],
+        "shadow": [14, 10, 6],
+        "shadowStrength": 0.85,
+        "shadowGain": 2.2,
+        "softPart": 0.1,
+        "dropPart": 0.05,
+        "note": "The build's starting numbers (Dec 2, 2026) for the look of the floating words of the first pick-up message in the rough cut; messages.look gives that look in words. letters and shadow are colours as red, green, blue, each 0 to 255. shadowStrength (0 to 1) is how dark the shadow lies, shadowGain how much the softened shadow is turned up. softPart and dropPart are parts of the height of the letters: how far the shadow is softened and how far it lies under the letters."
+      },
+      "label": {
+        "bandPart": 0.0625,
+        "letterPart": 0.5,
+        "baselinePart": 0.66,
+        "clearPart": 0.15,
+        "marginPart": 0,
+        "ground": [16, 14, 12],
+        "letters": [205, 198, 186],
+        "note": "The build's starting numbers (Dec 3, 2026) for the small shot label under each picture of the rough cut, never across it (kit/05-ARCHITECTURE.md, Rendering; addendum 005, rule 20). bandPart is the height of the plain band under the picture as a part of the frame's height (a sixteenth); the picture stands above it at the frame's own shape. The other parts are parts of the band's height: letterPart the size of the letters, baselinePart how far under the band's top the letters stand, clearPart the plain ground kept above and below the letters, marginPart how far the label starts right of the picture's left edge. ground and letters are colours as red, green, blue, each 0 to 255."
+      },
+      "pageCopy": {
+        "roughestQuality": 40,
+        "qualityStep": 1,
+        "smallQualityStep": 0.25,
+        "note": "The build's starting numbers (Dec 3, 2026) for the copy of the rough cut that fits the working review page (npm run animatic -- --page; the limit is repo.hostedFileMaxMb). The copy is tried from quality in steps of qualityStep until a file comes under the limit, then in steps of smallQualityStep between the last that was over and that one; past roughestQuality the tool gives up and writes no copy."
+      },
+      "note": "The numbers of npm run animatic (tools/animatic.mjs), which makes the rough cut of Phase 1 from the pictures on the cut list. They stand here by rule 23 of addendum 005 and are read by code. Every number in this object is the build's starting number, set by the build on Dec 2 and 3, 2026; none is Brandon's or the manager's, and the lead may tune each with a logged reason. quality is the constant rate factor of libx264 for the cut (a larger number gives a smaller file and a rougher picture); 29 was set on Dec 2, 2026, so that the cut could go out as an attached file."
+    },
     "note": "maxSeconds is his words (\"three minute or less\"): the longest the With Prompt cut may be, the prompt opening included. bodySeconds and fps are the planner's numbers (Dec 1, 2026): bodySeconds is the length of the film after the prompt opening, moments 1 to 9 and the ending, and so of the Without Prompt cut; fps equals clock.captureFps and formats.preview.fps. moments are the outline's nine moments for the film, word for word, in order; the film shows them cut, not beginning to end. timing holds the starting seconds of m1 to m9 and the ending, which add up to bodySeconds, and for each its hit: the event that lands on the music (kit/01-BRIEF.md, Timing). hookSeconds, timing, minShotSeconds, cutToleranceFrames, shutterDegrees and loop are the planner's call (Dec 1, 2026). shutterDegrees is the film shutter that sets the motion blur. loop is the portfolio looping video: its length range and the crops it must survive. finalResolution reads 4K only (finalResolutionWords): each cut is rendered once, at 3840x2160, and no separate 1080p film is made. The resolution is asked before the final render only if finalResolution reads \"Ask before final render\", so it is not asked again; the render host is asked before the final render, with the measured hours and the disk space each way (kit/08-BUILD-ORDER.md, Phase 7; the manager's call (Dec 2, 2026))."
   },
   "export": {
