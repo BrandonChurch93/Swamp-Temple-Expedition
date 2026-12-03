@@ -1,0 +1,239 @@
+{
+  "unit": "crossing",
+  "parts": [
+    {
+      "id": "crossing.swamp-water-crossing",
+      "name": "Swamp water, crossing",
+      "method": "Water",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/crossing/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "crossing.bed-under-the-crossing",
+      "name": "Bed under the crossing",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/crossing/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "crossing.old-post-left-1",
+      "name": "Old post, left 1",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/crossing/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "crossing.old-post-left-2",
+      "name": "Old post, left 2",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/crossing/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "crossing.old-post-left-3",
+      "name": "Old post, left 3",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/crossing/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "crossing.old-post-right-1",
+      "name": "Old post, right 1",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/crossing/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "crossing.old-post-right-2",
+      "name": "Old post, right 2",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/crossing/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "crossing.fallen-head-lying-in-the-water-left-of-the-steps",
+      "name": "Fallen head lying in the water, left of the steps",
+      "method": "Hero things",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/crossing/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "crossing.stone-disc-in-the-shallows-by-the-steps",
+      "name": "Stone disc in the shallows by the steps",
+      "method": "Hero things",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/crossing/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "crossing.pale-roots-under-the-surface-on-the-path",
+      "name": "Pale roots under the surface on the path",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/crossing/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "crossing.sunken-plank-on-the-path",
+      "name": "Sunken plank on the path",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/crossing/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "crossing.trunk-crossing-left",
+      "name": "Trunk, crossing left",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/crossing/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "crossing.trunk-crossing-right-1",
+      "name": "Trunk, crossing right 1",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/crossing/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "crossing.trunk-crossing-right-2",
+      "name": "Trunk, crossing right 2",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/crossing/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "crossing.trunk-crossing-left-far",
+      "name": "Trunk, crossing left far",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/crossing/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "crossing.trunk-crossing-right-far",
+      "name": "Trunk, crossing right far",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/crossing/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "crossing.trunk-behind-the-platform-left",
+      "name": "Trunk behind the platform, left",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/crossing/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "crossing.climb",
+      "name": "The way of steps down off the broken end into the water (not in the layout: the walk needs it)",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/crossing/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    }
+  ]
+}
