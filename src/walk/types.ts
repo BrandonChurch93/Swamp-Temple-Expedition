@@ -1,8 +1,11 @@
 // The walk as a state table (kit/08-BUILD-ORDER.md, Phase 1, step 1): the types of its rows.
 // Data only: nothing here draws, and nothing here knows three.js or a browser.
 
-/** Where a tool is. found: where the world has it, not yet taken. rides: on its holder. down: let go, within reach. lost: where it cannot be reached. */
-export type ToolPlace = 'found' | 'hand' | 'rides' | 'down' | 'lost';
+/**
+ * Where a tool is. found: where the world has it, not yet taken. rides: on its holder. down: let go, within reach.
+ * lost: where it cannot be reached. done: it has done its work and stays where the walker put it.
+ */
+export type ToolPlace = 'found' | 'hand' | 'rides' | 'down' | 'lost' | 'done';
 
 /** A row that rests on a point of kit/02-SUBJECT.md, Points the pictures do not settle. */
 export interface OpenMark {
@@ -46,6 +49,10 @@ export interface ActRow {
   needs?: Needs;
   /** The tool this act puts into the walker's hand for the first time. */
   gives?: string;
+  /** The tool this act uses up: it leaves the hand and stays where the act puts it. */
+  uses?: string;
+  /** The things whose dropped words wait while this act is done: their count starts when it ends. */
+  holdsWords?: string[];
   /** The act that counts a hit on a creature; the creature's id. */
   hits?: string;
   /** Where this act goes once the creature has taken its hits. */
@@ -190,7 +197,7 @@ export type WalkEvent =
   | { kind: 'mechanism'; id: string; area: string }
   | { kind: 'beat'; creature: string; does: number }
   | { kind: 'setBack'; id: string; to: string; point: number[]; flashSeconds: number; cue: string; returnCue: string }
-  | { kind: 'tool'; tool: string; place: ToolPlace; how: 'taken' | 'stowed' | 'held' | 'set down' | 'picked up' | 'lost' | 'came back' }
+  | { kind: 'tool'; tool: string; place: ToolPlace; how: 'taken' | 'stowed' | 'held' | 'set down' | 'picked up' | 'lost' | 'came back' | 'used' }
   | { kind: 'message'; id: string; change: 'shows' | 'clears' }
   | { kind: 'hit'; creature: string; hits: number; of: number }
   | { kind: 'shut'; missing: string[] };

@@ -151,7 +151,7 @@ function hand(table: WalkTable, ix: Index, walker: Walker, input: Input): StepRe
       events.push({ kind: 'tool', tool: t.id, place: 'hand', how: 'picked up' });
     } else {
       // lose: the thing comes to rest where the walker's hand cannot get to it.
-      if (place === 'found' || place === 'lost') return refuse(walker, 'it is not the walker\'s to lose');
+      if (place !== 'hand' && place !== 'rides' && place !== 'down') return refuse(walker, 'it is not the walker\'s to lose');
       w.tools[t.id] = 'lost';
       w.seconds[t.id] = 0;
       events.push({ kind: 'tool', tool: t.id, place: 'lost', how: 'lost' });
@@ -205,6 +205,13 @@ export function step(table: WalkTable, walker: Walker, input: Input): StepResult
     w.tools[t.id] = 'hand';
     events.push({ kind: 'tool', tool: t.id, place: 'hand', how: 'taken' });
   }
+
+  if (row.uses !== undefined) {
+    w.tools[row.uses] = 'done';
+    w.seconds[row.uses] = 0;
+    events.push({ kind: 'tool', tool: row.uses, place: 'done', how: 'used' });
+  }
+  for (const t of row.holdsWords ?? []) if (w.tools[t] === 'down') w.seconds[t] = 0;
 
   if (row.hits !== undefined) {
     const of = hitsToFall(table, w, row.hits);

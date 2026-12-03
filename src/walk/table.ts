@@ -28,6 +28,8 @@ export interface ActOptions {
   thing?: string;
   needs?: Needs;
   gives?: string;
+  uses?: string;
+  holdsWords?: string[];
   hits?: string;
   toWhenDown?: string;
   wayForward?: boolean;
@@ -95,6 +97,12 @@ export class AreaBuilder {
   }
 
   tool(id: string): string { return this.t.tool(id); }
+  /** A creature with a unit of its own, by its key in creatures. */
+  creature(id: string): string {
+    const c = this.t.src.config.creatures[id];
+    if (!c || Array.isArray(c) || typeof c === 'string') fail(`\`${id}\` is no creature of the config.`);
+    return id;
+  }
   /** Every thing of messages.items: what the way forward asks for. */
   mustCarry(): string[] { return this.t.src.config.messages.items.map((i) => i.thing); }
 
@@ -113,7 +121,7 @@ export class AreaBuilder {
    * The next obstacle of this area in world/layout.json, with its cause in danger.causes:
    * the states in which it can get the walker, and the state it puts the walker back to.
    */
-  setBack(obstacle: string[], to: string, open?: OpenMark): void {
+  setBack(obstacle: string[], to: string, open?: OpenMark): ActRow[] {
     const o = this.layoutArea.obstacles[this.nextObstacle] ?? fail(`area ${this.rows.area} has no obstacle ${this.nextObstacle} in world/layout.json.`);
     this.nextObstacle += 1;
     const cause = this.t.nextCause(this.rows);
@@ -122,8 +130,8 @@ export class AreaBuilder {
       id: o.name, area: this.rows.area, cause, what: what.what, cue: what.cue,
       obstacle, to, point: [...o.start_point], pointUnit: o.start_unit, ...(open ? { open } : {}),
     };
-    for (const s of obstacle) this.row('danger', s, 'caught', to, {});
     this.rows.setBacks.push(row);
+    return obstacle.map((s) => this.row('danger', s, 'caught', to, {}));
   }
 
   /** A pick-up message: the words of a thing in messages, by their key there. */

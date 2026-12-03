@@ -192,7 +192,7 @@ export function proveToolsComeBack(table: WalkTable, seed: number, things: strin
     let tried = 0;
     const bad = new Set<string>();
     for (const w of explored.walkers.values()) {
-      if (w.tools[t.id] === 'found' || w.tools[t.id] === 'lost') continue;
+      if (w.tools[t.id] !== 'hand' && w.tools[t.id] !== 'rides' && w.tools[t.id] !== 'down') continue;
       tried += 1;
       const lost = step(table, w, { verb: 'lose', thing: t.id });
       if (!lost.ok || lost.walker.tools[t.id] !== 'lost') { bad.add('it cannot be lost, so the proof has nothing to show'); continue; }
