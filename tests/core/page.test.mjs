@@ -300,11 +300,38 @@ describe('the page in a window', () => {
     await page.context().close();
   });
 
-  test('the site as it ships, opened with no parameters, fills its window with the heavy test scene, and again after a resize', async () => {
+  // Which scene a page stands on when its address names none is the page's own code to say (sceneByDefault,
+  // src/capture/world.ts): the heavy test scene while no folder hands in a drawing, the world once one does.
+  // Both sides are held on the tests' own build, by a seam given no drawing and a seam given one, so neither
+  // rests on which folders of units the repo holds today.
+  for (const side of [
+    { given: 'no drawing', query: { drawings: 'none' }, drawings: 0, scene: 'lightscene', byDefault: 'testscene' },
+    { given: 'one drawing', query: {}, drawings: 1, scene: 'world', byDefault: 'world' },
+  ]) {
+    test(`a page whose seam is given ${side.given}, opened with no word on the scene, fills its window with ${side.drawings ? 'the world' : 'the test scene'}, and again after a resize`, async () => {
+      const size = { width: 800, height: 600 };
+      const { page, said } = await openAt({ tier: 'rough', ...side.query }, undefined, size, 'light');
+      const { first } = await fillsItsWindow(page, size);
+      const world = await page.evaluate(() => window.showcase.info().world);
+      expect(world.drawings.length).toBe(side.drawings);
+      expect(first.scene).toBe(side.scene);
+      expect(world.drawn).toBe(side.drawings > 0);
+      expect(world.byDefault).toEqual({ live: side.byDefault, autopilot: side.byDefault, capture: 'testscene', probe: 'testscene' });
+      expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
+      await page.context().close();
+    });
+  }
+
+  test('the site as it ships, opened with no parameters, fills its window with the scene its own list of drawings names, and again after a resize', async () => {
     const size = { width: 800, height: 600 };
     const { page, said } = await openAt({}, undefined, size, 'shipped');
     const { first } = await fillsItsWindow(page, size);
-    expect(first.scene).toBe('testscene');
+    // The folders the repo holds are the repo's to say: the page names the drawings it gathered, and stands on the scene that follows from them.
+    const world = await page.evaluate(() => window.showcase.info().world);
+    const stands = world.drawings.length > 0 ? 'world' : 'testscene';
+    expect(first.scene).toBe(stands);
+    expect(world.drawn).toBe(stands === 'world');
+    expect(world.byDefault).toEqual({ live: stands, autopilot: stands, capture: 'testscene', probe: 'testscene' });
     expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
     await page.context().close();
   });
@@ -515,20 +542,42 @@ describe('the world on the page', () => {
     await auto.page.context().close();
   });
 
-  test('the site as it ships makes the one state from its own cut of the config and the world files, and has nothing to draw yet', async () => {
+  test('the site as it ships makes the one state from its own cut of the config and the world files, and names what its folders hand in to draw', async () => {
     const { page } = await worldPage({}, 'shipped');
     const got = await page.evaluate(() => ({ world: window.showcase.info().world, notBuilt: window.showcase.info().notBuilt, standIns: window.showcase.info().standIns, state: (window.showcase.step(30), window.showcase.state()) }));
-    expect(got.world).toMatchObject({ drawn: true, state: true, byDefault: { live: 'testscene', autopilot: 'testscene', capture: 'testscene', probe: 'testscene' } });
-    // Which folders hand over a drawing is the repo's own to say: the page names them, and the list is what was gathered.
+    // Which folders hand over a drawing is the repo's own to say: the page names them, and what a visitor's page stands on follows from the list.
     expect(Array.isArray(got.world.drawings)).toBe(true);
+    const stands = got.world.drawings.length > 0 ? 'world' : 'testscene';
+    expect(got.world).toMatchObject({ drawn: true, state: true, byDefault: { live: stands, autopilot: stands, capture: 'testscene', probe: 'testscene' } });
     if (got.world.drawings.length === 0) {
       expect(got.notBuilt.things).toMatch(/No folder hands over a thing to draw yet/);
       expect(got.standIns).toEqual([]);
       expect(got.state.standIn).toBe(false);
-    }
+    } else expect(got.notBuilt.things).toBeUndefined();
     expect(got.state.tick).toBe(30);
     expect(got.state.walker.head.p.length).toBe(3);
     expect(got.state.preset).toBe('start');
+  });
+
+  test('a world that no folder draws says so and is empty; a world that one folder draws names it, and a visitor is shown it', async () => {
+    const read = () => ({ world: window.showcase.info().world, notBuilt: window.showcase.info().notBuilt, standIns: window.showcase.info().standIns, state: (window.showcase.step(30), window.showcase.state()) });
+    // A seam given no drawing: the world can be asked for, and it is empty and says why. A visitor would get the test scene.
+    const empty = await worldPage({ drawings: 'none' });
+    const none = await empty.page.evaluate(read);
+    expect(none.world).toMatchObject({ drawn: true, state: true, drawings: [], byDefault: { live: 'testscene', autopilot: 'testscene', capture: 'testscene', probe: 'testscene' } });
+    expect(none.notBuilt.things).toMatch(/No folder hands over a thing to draw yet/);
+    expect(none.standIns).toEqual([]);
+    expect(none.state.standIn).toBe(false);
+    expect(none.state.tick).toBe(30);
+    // A seam given one: the same state, with something to draw, and a visitor gets the world.
+    const full = await worldPage();
+    const one = await full.page.evaluate(read);
+    expect(one.world).toMatchObject({ drawn: true, state: true, byDefault: { live: 'world', autopilot: 'world', capture: 'testscene', probe: 'testscene' } });
+    expect(one.world.drawings.length).toBe(1);
+    expect(one.notBuilt.things).toBeUndefined();
+    expect(one.standIns.length).toBeGreaterThan(0);
+    expect(one.state.tick).toBe(30);
+    expect(one.state.walker.head.p).toEqual(none.state.walker.head.p);
   });
 
   test('the small world of these tests is in their own build only: the site as it ships does not hold it', () => {

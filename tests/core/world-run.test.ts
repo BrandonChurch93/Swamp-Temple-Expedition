@@ -2,7 +2,8 @@ import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import type { FolderDrawing } from '../../src/core/draw.ts';
 import { walkSeam } from '../../src/capture/walked.ts';
-import { checkWritten, drawAll, gatherDrawings, WorldRun, type WrittenInput } from '../../src/capture/world.ts';
+import { MODES } from '../../src/capture/interface.ts';
+import { checkWritten, drawAll, gatherDrawings, sceneByDefault, WorldRun, type WrittenInput } from '../../src/capture/world.ts';
 import type { TickInputs, WorldState } from '../../src/walk/contract.ts';
 import { readWalkSources } from '../../src/walk/sources-node.ts';
 import { floorAt, makeWorld, SET_BACK_PRESET, setBackPresets, stillInputs } from '../../src/walk/state.ts';
@@ -113,6 +114,24 @@ describe('the run of the world', () => {
     expect(r.state.walker.feet[2]).toBeCloseTo(-config.walk.walkSpeedMps / HZ, 12);
     expect(() => r.goTo(3)).toThrow(/driven by a device from tick 6/);
     expect(r.goTo(9).tick).toBe(9);
+  });
+});
+
+describe('the scene a page draws when its address names none', () => {
+  // Two seams over the same state: one given no drawing, one given one. Which folders the repo holds plays no part.
+  const none = walkSeam(world, [], { roundSides: 12 });
+  const one = walkSeam(world, [smallWorld(units[0]) as FolderDrawing], { roundSides: 12 });
+
+  it('is the heavy test scene while no folder hands in a drawing, in every mode', () => {
+    expect(none.drawings).toEqual([]);
+    expect(MODES.map((mode) => sceneByDefault(mode, none))).toEqual(MODES.map(() => 'testscene'));
+    // And on a page with no state of the world at all.
+    expect(MODES.map((mode) => sceneByDefault(mode, null))).toEqual(MODES.map(() => 'testscene'));
+  });
+
+  it('is the world for a visitor once a folder hands one in; capture and probe keep the heavy test scene', () => {
+    expect(one.drawings.length).toBe(1);
+    expect(Object.fromEntries(MODES.map((mode) => [mode, sceneByDefault(mode, one)]))).toEqual({ live: 'world', autopilot: 'world', capture: 'testscene', probe: 'testscene' });
   });
 });
 

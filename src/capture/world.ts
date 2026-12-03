@@ -46,6 +46,20 @@ export interface WrittenInput {
 
 const found = import.meta.glob<{ drawing?: FolderDrawing }>(['../scenes/*/draw.ts', '../creatures/*/draw.ts', '../hands/draw.ts'], { eager: true });
 
+/** The two scenes a page can stand on: the world, and the heavy test scene. */
+export type SceneName = 'world' | 'testscene';
+
+/**
+ * Which scene a page draws when its address names none. A visitor's page (live and autopilot) draws the world
+ * once a folder hands in a drawing, and the heavy test scene while none does: an empty world is nothing to
+ * open a page on. Capture and probe keep the heavy test scene, which is what the checks measure, until the
+ * address asks for the world.
+ */
+export function sceneByDefault(mode: string, seam: { drawings: readonly unknown[] } | null): SceneName {
+  const visitor = mode === 'live' || mode === 'autopilot';
+  return visitor && seam !== null && seam.drawings.length > 0 ? 'world' : 'testscene';
+}
+
 /** Every folder's drawing, in the order of their paths, which is the same on every machine. */
 export function gatherDrawings(files: Record<string, { drawing?: FolderDrawing }> = found): FolderDrawing[] {
   const out: FolderDrawing[] = [];
