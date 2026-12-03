@@ -1,0 +1,24 @@
+{
+ "note": "Every shape number of pipeline/blender/roots/build.py. Each is the build's own starting number (addendum 005, rule 23), set by scenes_far_builder by eye beside S07, unmarked; none is a size of the world: the hall's sizes and places are read from world/layout.json by the script. Where these should lie in config/showcase.json is asked of the lead; no key was added.",
+ "stone": {
+  "note": "How a rough solid of the layout is laid up of blocks. Metres. A range is drawn from by the seed.",
+  "wall": { "material": "Wet wall block stone", "courseM": [0.5, 0.8], "blockM": [0.8, 1.7] },
+  "vault": { "material": "Wet wall block stone", "acrossM": [0.5, 0.7], "blockM": [0.6, 1.2], "stepsPerCourse": 2, "stepsNote": "S07's vault climbs in many small steps; each course of the layout is laid as this many, inside the course's own box." },
+  "capstone": { "material": "Wet wall block stone", "blockM": [0.5, 0.95] },
+  "pier": { "material": "Ripple-ring carved stone", "courseM": [0.7, 1.0] },
+  "floor": { "material": "Wet wall block stone", "acrossM": [0.7, 1.3], "blockM": [0.7, 1.5] },
+  "jointM": [0.012, 0.035], "jointNote": "The open joint between two blocks.",
+  "proudM": [-0.03, 0.03], "proudNote": "How far a block's face stands before or behind its neighbours'.",
+  "edgeM": [0.02, 0.06], "edgeNote": "The radius of a block's worn edge.",
+  "cellM": 0.22, "cellNote": "The spacing of a face's points, for the wear.",
+  "wearM": 0.018, "wearScaleM": 0.35, "wearNote": "How far a face is worn in and out, and over what length.",
+  "chipM": 0.05, "chipShare01": 0.35, "chipNote": "How deep a corner is knocked off, and the share of corners that are.",
+  "backM": 0.06, "backNote": "A plain core stands this far behind the blocks' faces, so that no joint shows the sky.",
+  "sliverM": 0.08, "sliverNote": "A piece thinner than this beside a hole of the layout is left out."
+ },
+ "render": {
+  "note": "The working look: the hall's stone alone under the layout's sun and a plain sky through the holes the layout leaves, with one small warm lamp at the eye (S07's key note: the orange light on the near wall is the walker's lantern) and one plain working lamp in the hall's middle, so that the vault's steps can be read; dark ground and dark mass stand where the layout has other rooms or nothing, and each way in or on is a dark threshold. No roots, no webs, no fog, no dust: those are other rows. Never the world's own frame.",
+  "samples": 64, "scale": 0.5, "sun": 6.0, "skyStrength": 1.2, "lampW": 40.0, "beyondM": 1.2, "fillW": 220.0, "fillHeight01": 0.45, "earthBelowFloorM": 0.09, "lampColour": [1.0, 0.62, 0.3],
+  "colours": { "wet-wall-block-stone": [0.13, 0.135, 0.12], "ripple-ring-carved-stone": [0.16, 0.155, 0.135], "core": [0.02, 0.02, 0.018] }
+ }
+}
