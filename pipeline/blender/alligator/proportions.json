@@ -240,7 +240,7 @@
   "uv": {
     "note": "The skin's UVs count in tiles of its sheets (the look's src/world/maps.ts: every sheet tiles, and the mesh's TEXCOORD_0 counts in tiles; the sheet is found by the material's name in the table of the model's folder). u runs along the animal, v round it. tileM: the size of one tile of the hide's sheet on the body, along and round, in metres, as sheets.py says it in sheets.json (pipeline/generated/alligator/ on agent/creatures). Round the body v counts by the metre along the skin, read off the rings the skin is built of, from the middle of the back down both sides alike, so that a scale is as wide as it is long on the head as on the trunk and the two sides meet on the belly with no seam (the lead's note of Dec 3, 2026, 10:50 AM MT: the scales were drawn out long on the top of the head and on the toes). stripAlongTiles and stripAroundTiles: the tiles along and round a leg, a whole count round it; stripStep moves each leg to a stretch of the sheet of its own. A toe counts by its own length and girth; toeApart moves each toe on along the sheet by that many of its lengths. drawnOutOver: from how many times as long as wide a tile counts as drawn out in the script's own count. The take 12b8d03 has the older layout, one unwrap of the whole animal inside the square.",
     "tileM": [
-      0.1688,
+      0.1611,
       0.1781
     ],
     "stripAlongTiles": 3.5,
