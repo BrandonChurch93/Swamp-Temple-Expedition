@@ -58,7 +58,11 @@ def step_of(grey, axis, least, most):
     fine = grey - ndimage.gaussian_filter(grey, most)
     spectrum = np.abs(np.fft.rfft(fine, axis=axis)) ** 2
     agree = np.fft.irfft(spectrum.mean(axis=1 - axis), n=grey.shape[axis])
-    return least + int(np.argmax(agree[least:most + 1]))
+    lags = agree[least:most + 1]
+    # Laid over itself by nothing a picture agrees wholly, and less and less as it is moved: the step is the best
+    # agreement after the first place where it stops falling.
+    fell = next((i for i in range(1, len(lags) - 1) if lags[i] <= lags[i - 1] and lags[i] < lags[i + 1]), 0)
+    return least + fell + int(np.argmax(lags[fell:]))
 
 def window(src, P):
     """The part of the picture the tile is cut from: the even field of scales about its middle, a whole count of
@@ -106,7 +110,7 @@ def tile(material, P):
         'height': save(np.round(high * WHITE16).astype(np.uint16), f'{material}.height.png'),
         'normal': save(np.round((normal / 2 + 1 / 2) * WHITE8).astype(np.uint8), f'{material}.normal.png'),
     }
-    return {'from': P['from'], 'fromSha256': sha(os.path.join(HERE, P['from'])), 'cutPx': list(box), 'scaleStepPx': list(steps), 'sizePx': n, 'reliefSizePx': m, 'tileM': [round(v, 4) for v in tile_m], 'reliefM': P['reliefM'], **made}
+    return {'from': os.path.relpath(os.path.join(HERE, P['from']), ROOT).replace(os.sep, '/'), 'fromSha256': sha(os.path.join(HERE, P['from'])), 'cutPx': list(box), 'scaleStepPx': list(steps), 'sizePx': n, 'reliefSizePx': m, 'tileM': [round(v, 4) for v in tile_m], 'reliefM': P['reliefM'], **made}
 
 said = {material: tile(material, P) for material, P in PAR['tiles'].items()}
 record = flag('record') or os.path.join(OUT, 'sheets.json')
