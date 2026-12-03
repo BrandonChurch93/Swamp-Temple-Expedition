@@ -1,7 +1,9 @@
-// The page's start (kit/05-ARCHITECTURE.md, The config; Modes). The config is checked first: a failure
-// is shown loudly on the page and nothing else starts.
-import { build, facts, rawConfig } from 'virtual:showcase-facts';
-import { ConfigError, loadConfig } from './core/config.ts';
+// The page's start (kit/05-ARCHITECTURE.md, The config; Modes). The whole config is checked when the site
+// is built, and a config that fails its startup check builds no site (vite.config.ts). The page carries
+// the cut of it that it reads (src/core/page-config.ts) and reads it strictly: a key that is not there
+// is a loud failure on the page, never a silent undefined.
+import { build, page } from 'virtual:showcase-facts';
+import { strict } from './core/page-config.ts';
 
 function fail(text: string): never {
   const notice = document.getElementById('notice');
@@ -13,24 +15,18 @@ function fail(text: string): never {
 }
 
 async function start(): Promise<void> {
-  let loaded;
-  try {
-    loaded = loadConfig(rawConfig, facts);
-  } catch (e) {
-    if (e instanceof ConfigError) fail(`Swamp Temple Expedition cannot start: config/showcase.json fails ${e.failures.length} check(s).\n` + e.failures.map((f) => `- ${f.code}: ${f.message}`).join('\n'));
-    throw e;
-  }
-  for (const w of loaded.warnings) console.warn(`config: ${w.code}: ${w.message}`);
+  const config = strict(page.config);
+  for (const w of page.warnings) console.warn(`config: ${w.code}: ${w.message}`);
   const { startShowcase } = await import('./capture/interface.ts');
   await startShowcase({
-    loaded,
-    facts,
+    config,
+    page,
     build,
     fail,
     // The heavy test scene of Phase 0 stands in for the world. This is the only place that imports it.
     loadStandIn: async (seed) => {
       const { createTestScene, TESTSCENE_DIAGNOSTICS } = await import('./testscene/index.ts');
-      const scene = createTestScene(seed, { fovDegrees: loaded.config.formats.captureFovDegrees, eyeHeightM: loaded.config.walk.eyeHeightM });
+      const scene = createTestScene(seed, { fovDegrees: config.formats.captureFovDegrees, eyeHeightM: config.walk.eyeHeightM });
       return { scene, diagnostics: TESTSCENE_DIAGNOSTICS };
     },
   });

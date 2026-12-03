@@ -1,0 +1,78 @@
+import { resolve } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { readRawConfig } from './config-facts.ts';
+import { cutForPage, finalSize, PAGE_PATHS, strict } from './page-config.ts';
+
+const ROOT = resolve(__dirname, '..', '..');
+const whole = readRawConfig(ROOT) as Record<string, any>;
+
+/** Every key and every string of a value, with its path. */
+function walk(v: unknown, path: string, keys: string[], strings: string[]): void {
+  if (typeof v === 'string') strings.push(`${path}=${v}`);
+  else if (v !== null && typeof v === 'object') {
+    for (const [k, child] of Object.entries(v)) {
+      keys.push(`${path}.${k}`);
+      walk(child, `${path}.${k}`, keys, strings);
+    }
+  }
+}
+
+describe('the cut of the config that the page carries', () => {
+  const cut = cutForPage(whole);
+
+  it('holds the keys the page reads, with the whole config\'s values', () => {
+    for (const path of Object.keys(PAGE_PATHS)) {
+      const read = (o: any) => path.split('.').reduce((v, k) => v[k], o);
+      expect(read(cut), path).toEqual(read(whole));
+    }
+    expect(Object.keys(cut.units)).toEqual(Object.keys(whole.units));
+    for (const [id, u] of Object.entries(cut.units)) expect(u).toEqual({ lookSample: whole.units[id].lookSample === true });
+    expect(cut.views).toEqual(Object.keys(whole.views));
+    expect(Object.keys(cut).sort()).toEqual(['clock', 'film', 'formats', 'name', 'seed', 'tiers', 'units', 'views', 'walk']);
+  });
+
+  it('holds no note, no quoted words, no address and no name of a service', () => {
+    const keys: string[] = [];
+    const strings: string[] = [];
+    walk(cut, 'config', keys, strings);
+    expect(keys.filter((k) => /note|words|url|address|chat|prompt/i.test(k.split('.').pop()!))).toEqual([]);
+    // The strings it holds: the name of the showcase, the final resolution, and the ids of the views.
+    expect(strings.filter((s) => !s.startsWith('config.views.'))).toEqual([`config.name=${whole.name}`, `config.film.finalResolution=${whole.film.finalResolution}`]);
+    const text = JSON.stringify(cut);
+    expect(text).not.toMatch(/https?:|www\.|perplexity|elevenlabs|github|brandon|["“”]\s*:\s*"[^"]{120,}/i);
+    expect(text.length).toBeLessThan(2500);
+  });
+
+  it('fails loudly when the config lacks a key of the cut', () => {
+    const broken = JSON.parse(JSON.stringify(whole));
+    delete broken.walk.eyeHeightM;
+    broken.clock.tickHz = '60';
+    delete broken.views;
+    expect(() => cutForPage(broken)).toThrow(/`walk\.eyeHeightM` is missing[\s\S]*`clock\.tickHz` is not a number[\s\S]*`views` is missing|`clock\.tickHz` is not a number[\s\S]*`walk\.eyeHeightM` is missing[\s\S]*`views` is missing/);
+  });
+});
+
+describe('reading the cut strictly', () => {
+  const config = strict(cutForPage(whole));
+
+  it('answers the keys that are there, at any depth', () => {
+    expect(config.clock.tickHz).toBe(whole.clock.tickHz);
+    expect(config.tiers.film.samples).toBe(whole.tiers.film.samples);
+    expect(Object.keys(config.units)).toEqual(Object.keys(whole.units));
+    expect(Object.entries(config.units).every(([, u]) => typeof u.lookSample === 'boolean')).toBe(true);
+    expect(config.views.length).toBe(Object.keys(whole.views).length);
+    expect({ ...config.formats.preview }).toEqual({ width: 1280, height: 720, fps: 30 });
+    expect(JSON.parse(JSON.stringify(config))).toEqual(cutForPage(whole));
+    expect(finalSize(config)).toEqual({ width: 3840, height: 2160 });
+  });
+
+  it('throws on a key the cut lacks, with its path: never a silent undefined', () => {
+    const open = config as unknown as Record<string, any>;
+    expect(() => open.elevenlabs).toThrow(/no key `config\.elevenlabs`/);
+    expect(() => open.walk.walkSpeedMps).toThrow(/no key `config\.walk\.walkSpeedMps`/);
+    expect(() => open.formats.note).toThrow(/no key `config\.formats\.note`/);
+    expect(() => open.tiers.film.what).toThrow(/no key `config\.tiers\.film\.what`/);
+    expect(() => open.units.nosuchunit).toThrow(/no key `config\.units\.nosuchunit`/);
+    expect(() => { open.seed = 1; }).toThrow(/read only/);
+  });
+});

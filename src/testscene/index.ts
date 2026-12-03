@@ -587,9 +587,14 @@ export class TestScene implements DrawableScene {
     // It is drawn through a small pass of the whole scene so that every moved piece is sent to the graphics side first.
     this.setLit();
     r.shadowMap.needsUpdate = true;
+    // The water and the sky cast nothing and read maps that this pass has not made yet: they stay out of it.
+    this.water.visible = false;
+    this.sky.visible = false;
     r.setRenderTarget(this.tiny);
     r.clear();
     r.render(this.scene, this.camera);
+    this.water.visible = true;
+    this.sky.visible = true;
     this.shadowMatrix.copy(this.sun.shadow.matrix);
   }
 
