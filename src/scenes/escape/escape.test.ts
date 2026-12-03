@@ -20,7 +20,6 @@ import { sinkingOf, swamp } from './sinking.ts';
 import { alongOf, boarding, boatFloor, boatOf, comeInto, eased, EASE_PEAK, eyesAhead, fallActs, lengthOf, mechanism, pointAlong, reachOf, released, rising, risesAt, roomAt, roomsOf, system, travelBy, travellers, underWater, UNIT, waterOf, waveFront, wayOut, type EscapeSlot } from './system.ts';
 import { BY_WALKER } from '../logrun/words.ts';
 import { moveToward } from '../../walk/drive.ts';
-import { waterNext } from '../../walk/timing.ts';
 import { lowestBetween } from './way.ts';
 import { system as logs, UNIT as LOGRUN } from '../logrun/system.ts';
 import { shutRows } from '../gate/system.ts';
@@ -939,7 +938,14 @@ describe('the eyes ahead that the water\'s ceiling is held under (the lead\'s ru
     const blind = { ...system, step: (slot: EscapeSlot, tick: Parameters<typeof system.step>[1]) => {
       const next = system.step(slot, tick);
       const room = rooms[next.water];
-      return room && next.water === slot.water && risesAt(room, tick.table().at) ? { ...next, surfaceYM: waterNext(tick.world, slot.surfaceYM, tick.walker.head.p[1], next.alongM - slot.alongM, room.riseMps) } : next;
+      if (!room || next.water !== slot.water || !risesAt(room, tick.table().at)) return next;
+      // The rule of before the ruling, carried here whole and by no call of the walk: the ceiling is under his eyes
+      // now, and where the way takes his eyes down to the water it gives way.
+      const eyes = tick.walker.head.p[1];
+      const risen = slot.surfaceYM + room.riseMps * tick.world.tickSeconds;
+      const held = eyes - below;
+      const kept = Math.max(slot.surfaceYM, Math.min(risen, held));
+      return { ...next, surfaceYM: !(next.alongM - slot.alongM > 0) ? risen : kept < eyes ? kept : held };
     } };
     expect(fell(waitsAndGoes(blind, down[0]).surface)).toBeGreaterThan(0);
   });
