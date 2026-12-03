@@ -47,7 +47,7 @@ export function floorUnder(layout, areaId, p) {
  * The camera of one view, found in the layout. Returns { ok, how, evidence }.
  * A view's `camera` in the config is words. Four kinds of words are known:
  *   "world/layout.json, the camera of S01"       a camera of the layout, by its picture
- *   "... of roots.test, raised to walk.eyeHeightM over the floor, level"   a walker's still, from its test view
+ *   "... of roots.test, raised to walk.eyeHeightM over the floor, ..."     a walker's still, from its test view
  *   "... (world/layout.json: the path point [x, y, z]) ..."                a point of the layout's path
  *   the hands' view and the film: no camera in the layout; the builder places the one, the take gives the other
  */
@@ -105,7 +105,7 @@ export function findViewCamera(viewId, config, layout) {
 
 /**
  * What the layout's path gives, to set beside walk.measured. A leg is waded when either of its ends
- * stands under the water level. In the escape the water is in every room, so every leg from the
+ * stands under the water's surface. In the escape the water is in every room, so every leg from the
  * first point under the water to the round door (the origin; inside is -z) is waded.
  */
 export function measureWalk(layout) {

@@ -92,6 +92,23 @@ describe('look: what stops it', () => {
     expect(existsSync(join(root, LOOK_LOG))).toBe(false);
   });
 
+  it('says so when the engine drew a stand-in scene in place of the view, and counts the look', async () => {
+    const flagged = { ...standIn, drawStill: async (session, what) => ({ ...(await standIn.drawStill(session, what)), seconds: 2.4818157, record: { standIn: true, standsInFor: what.view, note: null } }) };
+    const got = await run({ part: 'plank', unit: 'boardwalk' }, { capture: { module: flagged, path: 'tools/lib/capture.mjs', standIn: false } });
+    expect(got.code).toBe(0);
+    expect(got.lines.join('\n')).toContain('STAND-IN');
+    expect(got.lines.join('\n')).toContain('in place of the view boardwalk.test');
+    expect(got.lines[0]).toContain(', 2.482 s.');
+    expect(got.record.sceneStandIn).toBe(true);
+    expect(got.record.seconds).toBe(2.482);
+    const rows = parseLooks(readFileSync(join(root, LOOK_LOG), 'utf8'));
+    expect(rows).toHaveLength(1);
+    expect(rows[0].drawnBy).toContain('a stand-in scene');
+    const plain = await run({ part: 'plank', unit: 'boardwalk' });
+    expect(plain.lines.join('\n')).not.toContain('STAND-IN');
+    expect(plain.record.sceneStandIn).toBe(false);
+  });
+
   it('counts nothing when the engine gives the wrong size or no PNG', async () => {
     const wrong = { ...standIn, drawStill: async () => ({ png: encodePng(8, 8, () => [0, 0, 0, 255]), sha256: null, seconds: 0 }) };
     const none = { ...standIn, drawStill: async () => ({ png: Buffer.from('no picture'), sha256: null, seconds: 0 }) };
