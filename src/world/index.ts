@@ -1,0 +1,176 @@
+// The look, as the page finds it (src/core/look-hook.ts: `makeLook(facts)`, found by this file's place). The
+// page calls it once at its start with the folders' cut of the config, the two world files and the look file,
+// and is handed the hook: the light by group, the grade, the dressing of a built model, and the drawing of a
+// sample of the outside (the water's mirror, the world, the fog with the sun's shafts) in the drawer's place.
+//
+// The shapes below say what this file takes and hands over, by structure: they are the engine's `LookFacts`,
+// `LookScene` and `LookHook`, written out here so that this folder stands on a tree that has no hook yet.
+//
+// Where the walker's eyes stand in no area of the outside (an area of world/layout.json with a fog), the look
+// draws the drawer's own plain pass and hands in no grade: the inside is not built in this folder yet.
+import type * as THREE from 'three';
+import type { FrameRenderer, GradeNumbers, SampleContext } from '../core/renderer.ts';
+import type { WorldPicture } from '../core/standins.ts';
+import { configPaths } from './config-paths.ts';
+import { readLook, type Triple } from './look.ts';
+import { LIGHT_VIEW, OutsideLook } from './outside.ts';
+
+/** What the page hands the look at its start. */
+export interface LookFactsIn {
+  config: Record<string, unknown>;
+  layout: unknown;
+  inventory: unknown;
+  lookFile: unknown | null;
+}
+
+/** The light of one group, as the drawer of models takes it (src/core/draw.ts, GroupLight). */
+export type GroupLightOut =
+  | { kind: 'far'; to: Triple; colour: Triple; strength: number }
+  | { kind: 'dome'; above: Triple; below: Triple; strength: number };
+
+/** What the look is handed to draw a sample from. */
+export interface LookSceneIn {
+  group: THREE.Object3D;
+  camera: THREE.PerspectiveCamera;
+  picture: WorldPicture;
+}
+
+/** The hook the page is handed. */
+export interface LookOut {
+  readonly grade?: GradeNumbers;
+  readonly views: readonly string[];
+  lights(tick: number, world: unknown): Readonly<Record<string, GroupLightOut>>;
+  setPicture(picture: WorldPicture): void;
+  beginFrame(frame: FrameRenderer, seconds: number, tierSamples: number): void;
+  drawSample(ctx: SampleContext, scene: LookSceneIn): void;
+  dressModel(thing: unknown, object: THREE.Object3D): void;
+}
+
+type Box = { min: Triple; max: Triple };
+interface AreaIn { id: string; bounds: Box; outside: boolean; waterY: number | null }
+
+const isRecord = (v: unknown): v is Record<string, unknown> => v !== null && typeof v === 'object' && !Array.isArray(v);
+const isTriple = (v: unknown): v is Triple => Array.isArray(v) && v.length === 3 && v.every((n) => typeof n === 'number' && Number.isFinite(n));
+
+/** A key of the page's cut of the config, by its path: a miss is loud, with the path and the file that names it. */
+function configAt(config: Record<string, unknown>, path: string): unknown {
+  if (!configPaths.includes(path)) throw new Error(`src/world/index.ts reads \`${path}\`, which src/world/config-paths.ts does not name.`);
+  let at: unknown = config;
+  for (const key of path.split('.')) {
+    if (!isRecord(at) || !Object.hasOwn(at, key)) throw new Error(`The page's cut of config/showcase.json has no key \`${path}\` (src/world/config-paths.ts names it).`);
+    at = at[key];
+  }
+  return at;
+}
+
+/** The areas of world/layout.json, as the look needs them: the box, whether the area has a fog (the outside), and its water. */
+export function areasOf(layout: unknown): AreaIn[] {
+  if (!isRecord(layout) || !Array.isArray(layout.areas)) throw new Error('world/layout.json has no list `areas`.');
+  return layout.areas.map((a: unknown) => {
+    if (!isRecord(a) || !isRecord(a.bounds) || !isTriple(a.bounds.min) || !isTriple(a.bounds.max)) throw new Error('An area of world/layout.json has no box `bounds`.');
+    return { id: String(a.id), bounds: { min: a.bounds.min, max: a.bounds.max }, outside: typeof a.fog_end_m === 'number', waterY: typeof a.water_level_y === 'number' ? a.water_level_y : null };
+  });
+}
+
+/** The area a point stands in: of the areas whose box holds it, the smallest (the escape's box holds all the others). Null where none holds it. */
+export function areaAt(areas: readonly AreaIn[], p: readonly number[]): AreaIn | null {
+  const size = (b: Box) => (b.max[0] - b.min[0]) * (b.max[1] - b.min[1]) * (b.max[2] - b.min[2]);
+  let found: AreaIn | null = null;
+  for (const area of areas) {
+    const b = area.bounds;
+    if ([0, 1, 2].some((i) => p[i] < b.min[i] || p[i] > b.max[i])) continue;
+    if (found === null || size(b) < size(found.bounds)) found = area;
+  }
+  return found;
+}
+
+/** The direction to the sun on arrival: the first entry of `sun` in world/layout.json. */
+function sunOf(layout: unknown): Triple {
+  const sun = isRecord(layout) && isRecord(layout.sun) ? Object.values(layout.sun)[0] : null;
+  if (!isRecord(sun) || !isTriple(sun.direction_to_sun)) throw new Error('world/layout.json has no `sun` with a `direction_to_sun`.');
+  return sun.direction_to_sun;
+}
+
+export function makeLook(facts: LookFactsIn): LookOut {
+  if (facts.lookFile === null) throw new Error('The look file that `look.file` of config/showcase.json names is not there: the look has no numbers.');
+  const seed = configAt(facts.config, 'seed');
+  const groups = configAt(facts.config, 'look.lightGroups');
+  const roundSides = configAt(facts.config, 'engine.standInRoundSidesCount');
+  if (typeof seed !== 'number' || typeof roundSides !== 'number' || !Array.isArray(groups) || !groups.every((g) => typeof g === 'string')) throw new Error('`seed`, `look.lightGroups` or `engine.standInRoundSidesCount` of the config is not what the look reads.');
+  const areas = areasOf(facts.layout);
+  const look = readLook(facts.lookFile, groups, areas.map((a) => a.id));
+  const outsideAreas = areas.filter((a) => a.outside);
+  const wet = outsideAreas.find((a) => a.waterY !== null);
+  if (!wet || wet.waterY === null) throw new Error('No area of world/layout.json has a fog and a water line: the look of the outside has nowhere to stand.');
+  // The sun's shadow map covers every area of the outside.
+  const at = (i: number, pick: (...n: number[]) => number, side: 'min' | 'max') => pick(...outsideAreas.map((a) => a.bounds[side][i]));
+  const covers: Box = { min: [at(0, Math.min, 'min'), at(1, Math.min, 'min'), at(2, Math.min, 'min')], max: [at(0, Math.max, 'max'), at(1, Math.max, 'max'), at(2, Math.max, 'max')] };
+  const directionToSun = sunOf(facts.layout);
+  // The groups the outside draws are found by their place in the config's list, as ./look.ts finds them.
+  const [sun, sky, , lantern] = groups as string[];
+  const outside = new OutsideLook({ seed, look, groups: { sun, sky, lantern }, directionToSun, waterY: wet.waterY, covers, roundSides, exposure: look.exposure.byArea[wet.id] });
+  outside.shadowWithSample = true;
+
+  let area: AreaIn | null = null;
+  let thingsKey = '';
+  const lights: Readonly<Record<string, GroupLightOut>> = {
+    [sun]: { kind: 'far', to: directionToSun, colour: look.lightGroups[sun].colour, strength: look.lightGroups[sun].strength },
+    [sky]: { kind: 'dome', above: look.sky.colour, below: look.sky.groundColour, strength: look.sky.strength },
+  };
+
+  return {
+    views: [LIGHT_VIEW],
+    get grade(): GradeNumbers | undefined {
+      return area?.outside ? { ...outside.grade, exposure: look.exposure.byArea[area.id] } : undefined;
+    },
+    lights: () => lights,
+    setPicture(picture: WorldPicture): void {
+      area = areaAt(areas, picture.eyes.p);
+      if (!area?.outside) return;
+      // The look lays the stand-ins out itself, once for each list that differs: the things move at ticks, not at frames.
+      const key = JSON.stringify(picture.things.filter((thing) => thing.is === 'standin'));
+      if (key === thingsKey) return;
+      thingsKey = key;
+      outside.setPicture(picture);
+    },
+    beginFrame(frame: FrameRenderer, seconds: number, tierSamples: number): void {
+      if (!area?.outside) return;
+      outside.setTime(seconds);
+      outside.beginFrame(frame, seconds, tierSamples);
+    },
+    drawSample(ctx: SampleContext, scene: LookSceneIn): void {
+      const r = ctx.frame.renderer;
+      if (!area?.outside) {
+        // The inside: the drawer's own plain pass, as it draws it itself.
+        r.setRenderTarget(ctx.sceneTarget);
+        r.setClearColor(0x000000, 1);
+        r.clear();
+        r.render(scene.group, ctx.camera);
+        ctx.accumulate();
+        return;
+      }
+      // The drawer's things stand in the look's world for this sample: its stand-ins and its own lights are hidden
+      // (the look draws the stand-ins from the picture and lights everything itself), its built models are drawn.
+      const hidden: THREE.Object3D[] = [];
+      scene.group.traverse((o) => {
+        const own = (o.userData as { standIn?: unknown }).standIn === true || (o as THREE.Light).isLight === true;
+        if (own && o.visible) {
+          o.visible = false;
+          hidden.push(o);
+        }
+      });
+      const group = (ctx as { lightGroup?: string | null }).lightGroup ?? null;
+      outside.showAlone(ctx.diagnostic === LIGHT_VIEW ? group : null);
+      outside.setGuest(scene.group);
+      try {
+        outside.drawSample(ctx);
+      } finally {
+        outside.setGuest(null);
+        for (const o of hidden) o.visible = true;
+      }
+    },
+    dressModel(_thing: unknown, object: THREE.Object3D): void {
+      outside.dressModel(object);
+    },
+  };
+}

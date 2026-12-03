@@ -500,6 +500,9 @@ export class OutsideLook implements DrawableScene {
   private readonly tiny: THREE.WebGLRenderTarget;
   private mirror: THREE.WebGLRenderTarget | null = null;
   private view: ViewCamera | null = null;
+  /** True where the sun's shadow map is drawn with the first sample of a frame, not at the frame's start: the guest is handed in then. */
+  shadowWithSample = false;
+  private shadowStale = true;
   /** What the drawer of built models draws, where it was handed in. */
   private guest: THREE.Object3D | null = null;
   /** The one light group that is drawn alone, or null for all of them. */
@@ -684,11 +687,12 @@ export class OutsideLook implements DrawableScene {
   dressModel(object: THREE.Object3D): void {
     const made = new Map<string, THREE.MeshStandardMaterial>();
     // The grain runs along a mesh's tangents; a mesh that has none takes it upward.
-    const dressed = (own: THREE.Material, grain: 'tangent' | 'up'): THREE.MeshStandardMaterial => {
-      const key = `${own.uuid} ${grain}`;
+    const dressed = (own: THREE.Material, grain: 'tangent' | 'up', masks: boolean): THREE.MeshStandardMaterial => {
+      const key = `${own.uuid} ${grain} ${masks}`;
       let have = made.get(key);
       if (!have) {
         have = surfaceMaterial(own.name, this.facts.look, { seed: this.facts.seed, waterY: this.facts.waterY, pass: this.into }, grain, (own as THREE.MeshStandardMaterial).isMeshStandardMaterial ? (own as THREE.MeshStandardMaterial) : null);
+        have.vertexColors = masks;
         made.set(key, have);
       }
       return have;
@@ -697,7 +701,9 @@ export class OutsideLook implements DrawableScene {
       const mesh = o as THREE.Mesh;
       if (!mesh.isMesh) return;
       const grain = mesh.geometry.getAttribute('tangent') ? 'tangent' : 'up';
-      mesh.material = Array.isArray(mesh.material) ? mesh.material.map((own) => dressed(own, grain)) : dressed(mesh.material, grain);
+      // The masks are the mesh's own vertex colour (red moss, green wet, blue open), whatever its file's material does with it.
+      const masks = Boolean(mesh.geometry.getAttribute('color'));
+      mesh.material = Array.isArray(mesh.material) ? mesh.material.map((own) => dressed(own, grain, masks)) : dressed(mesh.material, grain, masks);
       mesh.castShadow = true;
       mesh.receiveShadow = true;
     });
@@ -800,8 +806,17 @@ export class OutsideLook implements DrawableScene {
         generateMipmaps: false, depthBuffer: true, stencilBuffer: false, colorSpace: THREE.NoColorSpace,
       });
     }
-    // The sun's shadow map, once a frame. It is drawn through a small pass of the whole scene, with the sun on
-    // whatever is shown alone, so that the map is the same in every view. The water and the sky cast nothing.
+    // Where the guest is handed in sample by sample (the page's hook), the map waits for the first sample.
+    this.shadowStale = true;
+    if (!this.shadowWithSample) this.castShadows(r);
+  }
+
+  /**
+   * The sun's shadow map, once a frame. It is drawn through a small pass of the whole scene, with the sun on
+   * whatever is shown alone, so that the map is the same in every view. The water and the sky cast nothing.
+   */
+  private castShadows(r: THREE.WebGLRenderer): void {
+    this.shadowStale = false;
     this.setGroups(null);
     this.scene.fog = null;
     r.shadowMap.needsUpdate = true;
@@ -818,6 +833,7 @@ export class OutsideLook implements DrawableScene {
   drawSample(ctx: SampleContext): void {
     const r = ctx.frame.renderer;
     const camera = ctx.camera;
+    if (this.shadowStale) this.castShadows(r);
     if (ctx.diagnostic !== null && ctx.diagnostic !== LIGHT_VIEW) throw new Error(`The look of the outside cannot draw the view "${ctx.diagnostic}".`);
     this.setGroups(ctx.diagnostic === LIGHT_VIEW ? (this.alone ?? this.facts.groups.sun) : this.alone);
     const shadowTexture = this.sun.shadow.map ? this.sun.shadow.map.depthTexture : null;
