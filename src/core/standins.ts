@@ -10,7 +10,7 @@ import * as THREE from 'three';
 import { standInsOf, type DrawList, type PlanPoint, type Pose, type StandIn, type StandInShape, type Vec3, type Words } from './draw.ts';
 import { WordsDrawer, type WordsNumbers } from './words.ts';
 import { wordsFont } from './words-font.ts';
-import { viewHeightDegrees, type DrawableScene, type FrameRenderer, type GradeNumbers, type SampleContext } from './renderer.ts';
+import { DISPLAY_GLSL, viewHeightDegrees, type DrawableScene, type FrameRenderer, type GradeNumbers, type SampleContext } from './renderer.ts';
 
 /** The views this drawer can show beside the clean picture. */
 export const STANDIN_VIEWS = ['standins', 'ids', 'colliders', 'water', 'path', 'messages'] as const;
@@ -236,13 +236,16 @@ uniform vec4 uGrey;   // middle, up, right, back
 uniform vec3 uTint;   // the colour the grey is multiplied by
 uniform float uFlat;  // 1: the tint alone, with no grey by the face
 uniform float uMark;  // 1: a diagnostic view, where the grey is a share of its lightest so that a mark keeps its colour
+uniform float uDisplay;  // 1: a session's draw, where no last pass runs: the flat view's curve and the display's transfer are applied here
 in vec3 vNormal;
 out vec4 outColor;
+${DISPLAY_GLSL}
 void main() {
   vec3 n = normalize(vNormal) * (gl_FrontFacing ? 1.0 : -1.0);
   float grey = uGrey.x + uGrey.y * n.y + uGrey.z * n.x + uGrey.w * n.z;
   if (uMark > 0.5) grey /= uGrey.x + abs(uGrey.y) + abs(uGrey.z) + abs(uGrey.w);
-  outColor = vec4(uFlat > 0.5 ? uTint : uTint * grey, 1.0);
+  vec3 c = uFlat > 0.5 ? uTint : uTint * grey;
+  outColor = vec4(uDisplay > 0.5 ? toSrgb(filmic(c)) : c, 1.0);
 }
 `;
 
@@ -257,6 +260,8 @@ const plain = (v: Vec3): [number, number, number] => [v[0], v[1], v[2]];
 /** The grey world: what the frame renderer draws once the page draws the world. */
 /** The passes a frame of a session is made of: the scene, once for each eye, and nothing after it. */
 export const SESSION_PASSES: readonly string[] = ['scene'];
+/** What a session's draw does to the colour it writes, said where the page says what ran. */
+export const SESSION_COLOUR = 'the flat view\'s filmic curve and the display\'s transfer, applied in the drawer\'s own shaders; no grade of a look, no vignette, no pattern against banding';
 
 export class StandInWorld implements DrawableScene {
   readonly name = 'world';
@@ -282,6 +287,8 @@ export class StandInWorld implements DrawableScene {
   private builtCount = 0;
   /** The drawer of the words that float, where the look of the words was handed in. */
   private readonly words: WordsDrawer | null;
+  /** One for every material of the drawer: 1 only while a session's draw runs, 0 for every draw of the flat view. */
+  private readonly display = { value: 0 };
 
   constructor(numbers: StandInNumbers) {
     this.numbers = numbers;
@@ -311,6 +318,7 @@ export class StandInWorld implements DrawableScene {
         uTint: { value: new THREE.Vector3(...plain(tint)) },
         uFlat: { value: flat ? 1 : 0 },
         uMark: { value: 0 },
+        uDisplay: this.display,
       },
     });
   }
@@ -493,7 +501,15 @@ export class StandInWorld implements DrawableScene {
     this.sessionRig.updateMatrixWorld(true);
     renderer.setClearColor(0x000000, 1);
     renderer.clear();
-    renderer.render(this.scene, this.sessionCamera);
+    // No last pass runs in a session, so the drawer's own shaders apply the flat view's curve and the display's transfer while this draw runs.
+    this.display.value = 1;
+    if (this.words) this.words.display.value = 1;
+    try {
+      renderer.render(this.scene, this.sessionCamera);
+    } finally {
+      this.display.value = 0;
+      if (this.words) this.words.display.value = 0;
+    }
     return SESSION_PASSES;
   }
 

@@ -67,6 +67,21 @@ describe('where a state made by a preset stands', () => {
     expect(made.walker.feet).toEqual([first.path[0].p[0], first.path[0].p[1], first.path[0].p[2]]);
   });
 
+  it('a stop holds only on the path of the preset\'s own unit: a preset of no unit, or of a unit with no path, stands at the route\'s first point', () => {
+    const first = sources.layout.areas.find((a) => a.path.length > 0)!;
+    const stop = foot.stop as number;
+    expect(first.path[stop], 'the route\'s first area has such a stop, so the test tells the two apart').toBeDefined();
+    expect(first.path[stop].p).not.toEqual(first.path[0].p);
+    expect(presetPlace(sources, 'start', stop)).toEqual(presetPlace(sources, 'start'));
+    expect(presetPlace(sources, 'start', stop).p).toEqual([first.path[0].p[0], first.path[0].p[1], first.path[0].p[2]]);
+    const bare = structuredClone(sources);
+    areaOf(foot.unit, bare).path = [];
+    expect(presetPlace(bare, foot.unit, stop)).toEqual(presetPlace(bare, 'start'));
+    // And on its own path the stop is taken.
+    const own = areaOf(foot.unit).path[stop].p;
+    expect(presetPlace(sources, foot.unit, stop).p).toEqual([own[0], own[1], own[2]]);
+  });
+
   it('where the layout has no water there, or no path, the row names no stop, and the state is made at the path\'s first point', () => {
     const dry = structuredClone(sources);
     const area = areaOf(foot.unit, dry);

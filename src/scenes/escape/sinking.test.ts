@@ -10,7 +10,7 @@ import * as gate from '../gate/system.ts';
 import { systems } from '../systems.ts';
 import { areaOf, type Seen, type Sink } from '../logrun/blockout.ts';
 import { downAt, goesDown, lowered, sinkAt, sinkingOf, sinkNext } from './sinking.ts';
-import { alongOf, UNIT, wayOut } from './way.ts';
+import { alongOf, pointAlong, UNIT, wayOut } from './way.ts';
 
 const rule = sinkingOf(world);
 const way = wayOut(sources);
@@ -18,6 +18,12 @@ const way = wayOut(sources);
 const MINE = [...rule.whole, UNIT];
 const body = sources.config.walk.bodyWidthM;
 const settled = areaOf(sources, UNIT).water?.temple_goes_down?.settled_m as number;
+/** The layout's picture of the escape outside, read here by itself: its metres down, and the point of the way out abreast of its camera. */
+const picture = (() => {
+  const [key, m] = Object.entries(areaOf(sources, UNIT).water?.temple_goes_down as unknown as Record<string, unknown>).find(([k]) => /^in_picture_\d+_m$/.test(k)) as [string, number];
+  const camera = (areaOf(sources, UNIT) as unknown as { cameras: { scene: string; p: number[] }[] }).cameras.find((c) => c.scene.startsWith(`${/\d+/.exec(key)![0]} `))!;
+  return { m, abreast: pointAlong(way, alongOf(way, camera.p)) };
+})();
 
 const sinkOf = (state: WorldState, unit: string): Sink | undefined => (state.slots[unit] as Seen).sink;
 const said = (sink: Sink | undefined): string => (sink ? `${sink.downM} m from ${sink.fromM}` : 'nothing');
@@ -109,10 +115,17 @@ function ruleFaults(at: typeof sinkAt): string[] {
   const lookBack = stops.reduce((last, stop, i) => (stop > 0 ? i : last), -1);
   for (const s of rule.outside) {
     if (at(world, s, gate.gapPoint(sources, 0))?.downM !== 0) faults.push(`${s}: in the gap the temple is ${at(world, s, gate.gapPoint(sources, 0))?.downM} m down`);
-    if (at(world, s, way[lookBack])?.downM !== settled) faults.push(`${s}: at the last look back the temple is ${at(world, s, way[lookBack])?.downM} m down, not ${settled} m`);
+    // Abreast of the picture's camera it is down by the picture's metres; where the stop of the last look back
+    // begins, between those and the settled ones; where the stop has ended, and at the end of the way, settled.
+    const abreast = at(world, s, picture.abreast)?.downM ?? -1;
+    if (Math.abs(abreast - picture.m) > 1e-9) faults.push(`${s}: abreast of the picture's camera the temple is ${abreast} m down, not ${picture.m} m`);
+    const looks = at(world, s, way[lookBack])?.downM ?? -1;
+    if (!(looks > picture.m && looks < settled)) faults.push(`${s}: where the stop of the last look back begins the temple is ${looks} m down`);
+    const ended = pointAlong(way, alongOf(way, way[lookBack]) + stops[lookBack] * (sources.config.units as unknown as Record<string, { build: { boatSpeedMps: number } }>)[UNIT].build.boatSpeedMps);
+    if (at(world, s, ended)?.downM !== settled) faults.push(`${s}: where the stop of the last look back ends the temple is ${at(world, s, ended)?.downM} m down, not ${settled} m`);
     if (at(world, s, way[end])?.downM !== settled) faults.push(`${s}: at the end of the way out the temple is ${at(world, s, way[end])?.downM} m down, not ${settled} m`);
     const half = at(world, s, way[lookBack - 1])?.downM ?? -1;
-    if (!(half > 0 && half < settled)) faults.push(`${s}: a point before the last look back has the temple ${half} m down`);
+    if (!(half > 0 && half < picture.m)) faults.push(`${s}: a point before the picture's camera has the temple ${half} m down`);
   }
   return faults;
 }
@@ -128,6 +141,10 @@ describe('the temple going down outside the round door', () => {
   it('fails on a broken copy: a rule that settles at half the layout\'s metres, and one that goes down inside the temple', () => {
     expect(ruleFaults((w, s, p) => { const sink = sinkAt(w, s, p); return sink ? { ...sink, downM: sink.downM / 2 } : sink; })).not.toEqual([]);
     expect(ruleFaults((w, _s, p) => sinkAt(w, world.table.last, p))).not.toEqual([]);
+    // The reading that was overruled: one straight share of the settled metres from the round door to the last look back.
+    const straight: typeof sinkAt = (w, s, p) => { const sink = sinkAt(w, s, p); return sink ? { ...sink, downM: settled * Math.max(0, Math.min(1, (alongOf(way, p) - rule.fromM) / (rule.toM - rule.fromM))) } : sink; };
+    expect(ruleFaults(straight)).not.toEqual([]);
+    expect(ruleFaults(straight).some((fault) => fault.includes('abreast of the picture'))).toBe(true);
   });
   it('stands while the walker is in the temple, goes down from the tick he is out by where he is on the way out with no jump, never comes back up, and is drawn by every folder of a room that goes down, lower by the same metres', () => {
     expect(walkFaults(world)).toEqual([]);

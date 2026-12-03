@@ -18,16 +18,15 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Review page: https://www.perplexity.ai/computer/a/swamp-temple-expedition-workin-oXfGJ1OxQE.5bokp68KKVA is the working review page, private, last published Dec 2, 2026, 11:36 PM MT, from commit `ebecfcc`, and again at every phase gate. The public review page: not made (Phase 7).
 - Live address: https://www.perplexity.ai/computer/a/swamp-temple-expedition-l0f3AxwFRreFmM1kWtLoGA is the working address, the private working copy of the world, last published Dec 2, 2026, 11:35 PM MT, from commit `ebecfcc`. On Vercel: none, and nothing goes up there before Brandon's go.
 - Repo: public. It stays public while the build runs (`repo.publicNote`).
-- Open step: batch 9 under one full test: the newest reported heads of seven branches, and `agent/scenes-far` at `84065c9` until its check at the water's edge is mended (Running agents).
-- Open step: the gate of Phase 2 passes 12 of 18 lines (`tools_builder`, on `ef4b0b8`). Missing: set-back lists' reports; log lines for the three logs, the pick-up messages, the creature checks, the blockout at the address; the judged list.
-- Open step: the three unread `reachM` values leave the config once `agent/scenes-near` `cc75d31` is on `main` (batch 9).
+- Open step: batch 10 under one full test: the seven heads that wait (Running agents), the set-back lists and the hand through the water among them.
+- Open step: the gate of Phase 2 passed 12 of 18 lines (`tools_builder`, on `6b820d8`). Written since: three logs, pick-up messages, creature checks, the judged list. Missing: the set-back reports, the blockout at the address.
+- Open step: the three unread `reachM` values leave the config in the next push of `scenes_near_builder`, with its slots that feed nothing.
 - Open step: the brief of `sound_builder` for what Review stop 2 shows, at no cost, with the lead's word on its two keys for trims and joins.
-- Open step: the judged list goes under its heading here from the tools builder's text, then `npm run judged -- --check`.
 - Open step: the log owed since `84a1c36` (Dec 3, 2026, 12:06 AM MT): the manager's mails of 12:20 to 1:42 AM MT under Calls by the manager, and Phase 2's statuses, briefs and reports in short lines.
 - Open step: three kit indexes not yet read by the lead (`kit/01-BRIEF.md`, `kit/09-QA-GAUNTLET.md`, `kit/04-LOOK.md`), each before the brief that rests on it.
 - Open step: rows in `ASSETS.md` for `@fontsource/literata` 5.3.0, `opentype.js` 2.0.0, `iwer` 2.9.2 (test time) and the audiomap packages (`tools.audiomap.skill.licences`), asked of the idle `terms_reader`; the literals in two tests of the tools, once the lead has read the rule.
 - Open step: the stills left of the 21 go to Brandon with the next statuses (the boardwalk, the log run, four more set-back places).
-- Open step: owed by the build: the spider's drop (addendum 008, rule 10), on three branches, in the next batch; the stone's place for Phase 3's clip (rule 15); the webs' stand-in solid, wall to wall.
+- Open step: owed by the build: the performer's look up at the spider's drop (addendum 008, rule 10), in batch 10; the stone's place for Phase 3's clip (rule 15).
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
 
@@ -93,16 +92,18 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 3, 2026, with the status that follows the push of the commit with this line (the clock tick of 5:00 AM MT; the last message of its turn): six pictures, each a stand-in, 1280x720 at the rough tier, each drawn by a helper on its own machine and sent as a copy. Three are stills of built set-back presets that `tools_builder` drew (its 21 stills of 3:54 AM MT): `setback.escape.stairTop`, `setback.logrun.cut1` and `setback.roots.cutWebs`. Two are `hands_builder`'s stills of the landing at `f9d297c` (not yet on `main`): tick 2, from the boat, with both start messages whole, and tick 20, a few steps in, where the machete's words run off the frame's right edge (a fault, named in the status). One is `engine_builder`'s frame of the spider at the walker's feet, tick 600, in greys of its own, drawn on a scratch merge that is never pushed (STATED by it; `agent/core` `ae236ba`, not yet on `main`). Sent as copies from `out/work/share/status-0515/`, under the names `Swamp Temple Expedition - Grey <Name> Stand-In - 1280x720.png`: Escape Hall from the Stair Top, Log Run at the First Cut, Roots at the Webs, Landing with Both Messages, Landing a Few Steps In, Spider in Greys of Its Own. The lead opened each before it went out: none has a mark drawn on it.
 - Dec 3, 2026, with the status that follows the push of the commit with this line (the clock tick of 5:26 AM MT; the last message of its turn): `Swamp Temple Expedition - Preview 03 - Human Motion Test - 1280x720.mp4`, the first motion clip, 597 frames, 19.9 s at 30 frames a second, 693,331 bytes, drawn by `tools_builder` on its own machine at `48d841a` (its work on `main` `7c1a4a8`) from the performer's take of the landing, 1,193 ticks (STATED by it); MEASURED by the lead: the copy's sha256 equals its record's, `712dc0ef6b9b7c1f28af1cc4d1dd4d199fccef18cb9647fc03740b66dcb0d8f5`. It is a clip of stand-ins: the grey landing, the look around, the machete taken at the mooring post, the lantern. Faults the lead saw in ten of its frames, named in the status: the lantern's words are hidden behind a box at the first frame; the machete's words run off the frame's edge while he turns; the last frame shows no hand and no held thing. With it twelve pictures, each a stand-in, 1280x720, each drawn by a helper on its own machine and sent as a copy. By `tools_builder`: `crossing` and `setback.boardwalk.end`, drawn again from `main`, and the gate's front from a take, about ten metres back (frame 209). By `creatures_builder` on `main` `7c1a4a8`: the spider landed at the webs (tick 220; only its leg tips show, at the lower edge), at the end of its first rear (tick 512) and low in the fight (tick 600), in the hall's grey, before its own greys. By `hands_builder`: the two start messages at reading distance at `761a51b`, a placement since replaced, and three of the landing at `5979ca1`, not yet on `main`: tick 2 and tick 20 with both messages whole, and tick 46, where the machete's words stand large across the path after the machete has left the view (a fault, ruled on under Decisions). By `scenes_far_builder` at `a264b95`, not yet on `main`: the escape's heart with the water risen, frame 420 of the take. Sent as copies from `out/work/share/status-0540/`, under the names `Swamp Temple Expedition - Grey <Name> Stand-In - 1280x720.png`: Crossing, Boardwalk End, Gate Front from Ten Metres Back, Spider Landed at the Webs, Spider at the End of Its First Rear, Spider in the Fight before Its Own Greys, Machete Message at Reading Distance, Lantern Message at Reading Distance, Landing with Both Messages, Landing a Few Steps In, Landing past the Machete, Escape with the Rising Water. The lead opened each before it went out: none has a mark drawn on it.
 - Dec 3, 2026, with the status that follows the push of the commit with this line (the clock tick of 5:58 AM MT; the last message of its turn): `Swamp Temple Expedition - Preview 04 - Blockout Walk - 1280x720.mp4`, the blockout preview, 1320 frames, 44 s at 30 frames a second, 1,053,260 bytes, sha256 `b3ee9d707746c541f4c7e74239e4d994c5565face35eb3d6441bab7a24622b9b`, drawn by `tools_builder` on its own machine at `68844f3` (its work on `main` `b6ddb87`, the layout before the sixth pass) from the performer's whole take of 37617 ticks, which passes over `cut rope`: eleven areas, 4 s each from each area's first tick, all stand-ins. MEASURED by the lead: the sha256 of the copy that arrived equals the record's; six frames opened, none has a mark. With it eight stand-in pictures, each opened by the lead first, copies under `out/work/share/status-0605/`: four of the fight from `main` `b6ddb87` (`creatures_builder`; ticks 498, 512, 570, 600: the spider rising to rear, reared, standing off, hurt), two of the words after a drop (`hands_builder`, `2b77e07`: "Pick up your machete.", "Pick up your lantern."), two walking ahead at the landing (`hands_builder`, `7b5ed49`: tick 46 with "Take the machete.", tick 80 past both things).
+- Dec 3, 2026, with the status that follows the push of the commit with this line (the clock tick of 6:48 AM MT; the last message of its turn): eight pictures, each a stand-in, 1280x720, each opened by the lead first, none has a mark; copies under `out/work/share/s0648/`. Six sent by `hands_builder` at 6:35 AM MT (its head then `3228c70`): the landing take at its frames 0, 100, 110 and 118 (at frame 0 both lines stand, "Take the machete." and "Take the lantern."; at frame 110 "Take the machete." alone); the words "Pick up your machete." from far off; the shut way seen looking back, where the two left-behind lines stand in the same rows and cannot be read (`hands_builder` states at 7:00 AM MT that a test's broken copy of its code drew this file, sent under a commit's name by its slip; not proven; a still by the real code is owed). Two sent by `creatures_builder` at 6:37 AM MT (its head then `1180fbc`): the hall at the cut webs at tick 200 in a level view, in which the spider does not show; the spider striking at tick 526 of the fight.
+- Dec 3, 2026, with the status that follows the push of the commit with this line (the clock tick of 7:21 AM MT; the last message of its turn): four pictures, each a stand-in, 1280x720, each opened by the lead first, none has a mark; copies under `out/work/share/s0715/`. One sent by `hands_builder` at 7:14 AM MT, from `agent/hands` `35b12d9`, its sha256 `acf6d7f1...` checked on arrival: the shut way's two left-behind lines at the curtain, one over the other. Three tracked under `tests/hands/stills/` on `main`: the machete's and the lantern's start message in the flat view, and both in a session on the emulator, drawn before the session's greys were mended and so dark.
 
 ## Clock
 
 Last tick of `npm run clock`.
 
-- Clock tick, Dec 3, 2026, 3:52 AM MT. 32 minutes added to the build time of Phase 2.
+- Clock tick, Dec 3, 2026, 7:21 AM MT. 33 minutes added to the build time of Phase 2.
 - Quality clock: 0.0 of 36.0 hours used, 36.0 left (not started: it starts when the first scene has no stand-in left in it).
 - Kept for the finished film: 18.0 hours. Free before the build team has finished: 18.0 hours.
 - Project score: none yet. Lowest scene: none yet (0 of 14 units judged).
-- Build time so far, measured only (build work has no hour cap): 10.1 hours (Phase 0: 3.0; Phase 1: 2.7; Phase 2: 4.4).
+- Build time so far, measured only (build work has no hour cap): 13.6 hours (Phase 0: 3.0; Phase 1: 2.7; Phase 2: 7.9).
 
 The file is `kit/CLOCK.json`. The kit shipped it with the quality hours and Brandon's words for them; `npm run clock` keeps those keys as they are and adds two of its own, `build` (the phase in hand and the build hours measured for each phase) and `task` (the number of the task and the machine's start mark). A tick adds the time since the tick before; it adds none at the start of a task, after a restart of the machine, or after a gap of more than 60 minutes (twice `work.statusMaxGapMinutes`), and writes down each time it added none. The script decides nothing.
 
@@ -259,7 +260,48 @@ First numbers (Phase 0, step 14), Dec 2, 2026. All on the heavy test scene, a st
 
 ## Judged list
 
-none
+Written from `views` of `config/showcase.json` by `npm run judged`; the rules are those of `kit/07-QUALITY-BAR.md`, Judged views. 18 stills, 14 clips and 1 view of the whole piece.
+
+Stills:
+- `landing.test` (unit `landing`): a still, beside `S01`; film tier, 2720x1530 (the file of S01), as wide as the camera of S01 in world/layout.json; judged by every critic.
+- `boardwalk.test` (unit `boardwalk`): a still, beside `S02`; film tier, 2720x1530 (the file of S02), as wide as the camera of S02 in world/layout.json; judged by every critic.
+- `boardwalk.look` (unit `boardwalk`): a still, beside `LOOK`; film tier, 2720x1530 (the file of LOOK), as wide as the camera of LOOK in world/layout.json; judged by every critic.
+- `crossing.test` (unit `crossing`): a still, beside `S03`; film tier, 2720x1530 (the file of S03), as wide as the camera of S03 in world/layout.json; judged by every critic.
+- `causeway.test` (unit `causeway`): a still, beside `S04`; film tier, 2720x1530 (the file of S04), as wide as the camera of S04 in world/layout.json; judged by every critic.
+- `gate.test` (unit `gate`): a still, beside `S05`; film tier, 2720x1530 (the file of S05), as wide as the camera of S05 in world/layout.json; judged by every critic.
+- `logrun.test` (unit `logrun`): a still, beside `S06`; film tier, 2480x1395 (the file of S06), as wide as the camera of S06 in world/layout.json; judged by every critic.
+- `roots.test` (unit `roots`): the test still of a low view, beside `S07`; film tier, 2720x1530 (the file of S07), as wide as the camera of S07 in world/layout.json; judged by R1 only.
+- `roots.walker` (unit `roots`): the walker's still of a low view, beside no picture; look targets `S07`, `S08`; film tier, 2720x1530 (`formats.sceneStill`), 70 degrees wide (`formats.captureFovDegrees`); judged by every critic but R1.
+- `flooded.test` (unit `flooded`): a still, beside `S09`; film tier, 2720x1530 (the file of S09), as wide as the camera of S09 in world/layout.json; judged by every critic.
+- `sideroom.test` (unit `sideroom`): a still, beside `S11`; film tier, 2720x1530 (the file of S11), as wide as the camera of S11 in world/layout.json; judged by every critic.
+- `heart.test` (unit `heart`): a still, beside `S12`; film tier, 2720x1530 (the file of S12), as wide as the camera of S12 in world/layout.json; judged by every critic.
+- `escape.test` (unit `escape`): the test still of a low view, beside `S13`; film tier, 2720x1530 (the file of S13), as wide as the camera of S13 in world/layout.json; judged by R1 only.
+- `escape.walker` (unit `escape`): the walker's still of a low view, beside no picture; look targets `S13`, `S14`; film tier, 2720x1530 (`formats.sceneStill`), 70 degrees wide (`formats.captureFovDegrees`); judged by every critic but R1.
+- `alligator.test` (unit `alligator`): a still, beside no picture; look targets `S02`, `T-F`; film tier, 2720x1530 (`formats.sceneStill`), 70 degrees wide (`formats.captureFovDegrees`); judged by every critic.
+- `spider.test` (unit `spider`): the test still of a low view, beside `S08`; film tier, 2720x1530 (the file of S08), as wide as the camera of S08 in world/layout.json; judged by R1 only.
+- `spider.walker` (unit `spider`): the walker's still of a low view, beside no picture; look targets `S08`, `T-E`; film tier, 2720x1530 (`formats.sceneStill`), 70 degrees wide (`formats.captureFovDegrees`); judged by every critic but R1.
+- `hands.test` (unit `hands`): a still, beside no picture; look targets `T-A`, `T-B`; film tier, 2720x1530 (`formats.sceneStill`), 70 degrees wide (`formats.captureFovDegrees`); judged by every critic.
+
+Clips, each `quality.clipSeconds` long along the performer's path, at `formats.preview`, at the preview tier in working rounds and at the film tier for the record round and at a review stop:
+- `landing`: 8 s, 1280x720 at 30.
+- `boardwalk`: 8 s, 1280x720 at 30.
+- `crossing`: 8 s, 1280x720 at 30.
+- `causeway`: 8 s, 1280x720 at 30; `T-G`, `T-H` read by R1 by compare stills.
+- `gate`: 8 s, 1280x720 at 30; `T-J`, `T-C` read by R1 by compare stills.
+- `logrun`: 8 s, 1280x720 at 30.
+- `roots`: 8 s, 1280x720 at 30; `S08` read by R1 by its compare still.
+- `flooded`: 8 s, 1280x720 at 30; `S10`, `T-I` read by R1 by compare stills.
+- `sideroom`: 8 s, 1280x720 at 30.
+- `heart`: 8 s, 1280x720 at 30; `S12b`, `T-D` read by R1 by compare stills.
+- `escape`: 8 s, 1280x720 at 30; `S14` read by R1 by its compare still.
+- `alligator`: 8 s, 1280x720 at 30; `S02`, `T-F` are look targets.
+- `spider`: 8 s, 1280x720 at 30; `T-E` read by R1 by its compare still.
+- `hands`: 8 s, 1280x720 at 30; `T-A`, `T-B` are look targets.
+
+The whole piece:
+- `whole.film` (the whole film): preview tier, 1280x720 at 30 (`formats.preview`).
+
+No unit is passed on a still alone.
 
 ## Look lock
 
@@ -332,6 +374,7 @@ none
 - Dec 3, 2026, 6:28 AM MT: a session in a headset. The display's transfer goes into the drawer's two shaders by one uniform, set while a session's draw runs, with the flat view's bytes unmoved (`engine_builder`'s measure of 6:24 AM MT: the session's greys are darker, since no last pass runs there). The filmic curve and the grade in a session stay an open line of `QUEST.md` until the look sample's materials stand.
 - Dec 3, 2026, 6:28 AM MT: the words of `creatures.spider.does[0]` are the kit's and stay; that they are short of addendum 008, rule 10, goes to the manager in one line. `walk.build.spiderDropNote` is the walk's own note and is taken as `walk_builder` changed it. The free act `hand through water` (cue F17) is reported by the scenes: `scenes_near_builder` builds it once for every water, with its two numbers as keys of its own build, each with a note. Its slots that feed nothing leave in a commit of their own once its head is on `main`. The roots' vault stays open at its crown, as the layout has it, until the unit is built beside pictures 07 and 13.
 - Dec 3, 2026, 6:38 AM MT: rulings. (1) The play's length: with the press mended everywhere the performer's whole take is 9.72 minutes, short by 16.6 s (MEASURED by `perform_builder`). The named fallback of `kit/03-METHOD.md`, line 292, is taken again by the build, and the take is measured again. Its test reports a short play and does not fail (`kit/05-ARCHITECTURE.md`, line 292: "A short play is reported, not failed"); the line of 6:28 AM MT on that test is read so. (2) A hand of the performer's comes within `clearWorldM` of a solid only where an act of the table has it touch, and never goes inside one; walls, jambs and trunks are kept clear, and the check names each touching by its act. (3) He has a thing in view when he takes it: the lantern at the landing was taken below the frame (MEASURED by `hands_builder`). (4) The lines at the shut way (`kit/02-SUBJECT.md`, line 326) are placed when the walker comes within `messages.readDistanceM` of the curtain's solid: a left-behind line before the curtain, where he looks as he comes, and dropped words toward their thing. The table's state is not moved for it. (5) In a session the stand-ins' drawer applies the flat view's filmic curve and the display's transfer itself, and the words' drawer applies them to the colour before its cover. The flat view's bytes do not move. What differs at the words' edges is measured and named in `QUEST.md`. `autopilot` comes first, since the gate needs the blockout played at the address. (6) No row leads back up the stair from `flooded.foot`: a state says how far the adventure has come; depth, speed and sound are read from where the walker stands. (7) The scratch folders of the sound tests are removed at each test's end, by `tools_builder` in `tests/sound/helpers.mjs`, since that folder's owner is stopped.
+- Dec 3, 2026, 7:20 AM MT: rulings on the reports at the limit. (1) `scenes_far_builder`'s mend of its walk test stands in all three places: the free acts are left out of `others`, of the check below a swing's speed, and of the trail. (2) `flooded.under` keeps the place the walk's table gives it; the water over the eyes is drawn wherever the eyes are under the surface, in the whole room. (3) The sinking's second share ends where `scenes_far_builder` reads it, until the manager's seventh pass says otherwise. (4) The webs' stand-in solids are drawn in the stand-ins' grey, so that no unseen wall stands in the blockout. (5) `units.crossing.build.handThrough` stays one object under one note. (6) The ball of the spider that is hit follows its abdomen as drawn; whether its body is a solid in the fight is ruled when its unit begins. (7) The performer's three new numbers become named constants taken from standing keys; no key is added. (8) Before every push a builder fetches and merges `main`; the lead's line only says that `main` moved. (9) The times of `cueTimesInTicks` are read by a check of the walk's on the cues of a tick. (10) A played take holds at its end and does not start over.
 
 ## Calls by the manager
 
@@ -462,8 +505,9 @@ none
 - The words in the world: a line's length comes from the font's own measure and the letters' pair adjustments from the font (STATED by `engine_builder`, on `main`). How they read to the eye: an open point of `hands`.
 - The entry into a headset is built through the page's own renderer and tried on the emulator only; the manager lets that ruling stand (addendum 008, rule 16). Whether a session opens on a real headset is UNKNOWN.
 - `@iwsdk/core` is installed and no code of it is in the built site: five packages on its notices file (MEASURED Dec 3, 6:05 AM MT). The repo's text says so on `main`; `AGENTS.md`, `kit/` and `walk.move.headset` are the manager's.
-- In a session on the emulator the stand-ins' greys are darker than the flat view's (MEASURED by `engine_builder`): no last pass runs there. The curve and the transfer go into the drawers' shaders; the grade stays open (`QUEST.md`).
+- In a session on the emulator the stand-ins' greys follow the flat view's curve (MEASURED by `engine_builder`, on `main`; not seen by the lead). The grade in a session stays open (`QUEST.md`).
 - Preview 03 is a clip of stand-ins from `main` at `7c1a4a8`: the lantern's words are hidden at its first frame, the machete's run off the frame as he turns, no hand shows at rest. `hands_builder` mends the words.
+- The shut way's two left-behind lines stand one over the other at the curtain (seen by the lead, on `agent/hands`). The overprinted still came from a test's broken copy (MEASURED by `hands_builder`: the same bytes).
 - Preview 04 is a clip of stand-ins drawn before the layout's sixth pass, from a take that passes over `cut rope`. Its parts of the gate and the escape show little but a pale surface close by.
 - How the letters read in the brightest and the darkest real place is UNKNOWN: no place has its light yet. The emulator's view of the words waits for the headset rulings.
 - Two places found with the cut check, inside `kit/01-BRIEF.md` and between it and `kit/02-SUBJECT.md` (Decisions made by the Builder, Dec 2, 2026, 9:32 PM MT), go to the manager, one line each. Nothing waits.
@@ -480,9 +524,9 @@ none
 - Grey stand-ins of all eleven areas, the hands and both creatures are on `main`; none is built.
 - The layout's sixth pass is on `main` (addendum 008). Whether the moved trunk's shadow hurts the landing beside picture 01 is UNKNOWN until the landing has its light; then one line to the manager.
 - The wave has one place in the layout, past the waiting boat. A seventh pass of the manager's sets it before the escape unit is built; until then the build's reading stands (addendum 008, rule 14).
-- The webs across the far end are 4.0 m wide between walls 5.0 m apart: a body passes beside them (MEASURED by `scenes_far_builder`, by code). The seventh pass widens them; until then a named stand-in solid shuts the way.
+- The webs across the far end are 4.0 m wide between walls 5.0 m apart (MEASURED by `scenes_far_builder`). The seventh pass widens them; until then a named stand-in solid shuts the way.
 - The boat's coming in gets its line in the manager's seventh pass, with the wave. Until then the boat stands at its rest from the first tick; nobody builds the coming in, or a wake, on a guess.
-- The performer's whole take, the press mended everywhere: 76 of 76 acts, 9.72 minutes, short by 16.6 s (MEASURED by `perform_builder`, on its branch). The named fallback is taken (Decisions); the take is measured again.
+- The performer's whole take: 38,941 ticks, 10.82 minutes, 76 of 76 acts, by more looks at seven standing stops (MEASURED by `perform_builder`, on its branch); not yet on `main`.
 - The audiomap tool's Python environment (never committed, never shipped) is allowed by the manager's call of 3:24 AM MT. Its 35 packages, each with version and licence, stand in the config (`tools.audiomap.skill.licences`); the `ASSETS.md` row is owed.
 
 ## Review items not done
@@ -507,15 +551,15 @@ Every agent goes here when it starts (AGENTS.md, Working rules). Each works on a
 
 | Agent | Started | Limit | Branch | Work | State |
 | --- | --- | --- | --- | --- | --- |
-| `engine_builder` | Dec 2, 2026, 6:08 PM MT | 7:25 AM MT, Dec 3 | `agent/core` | `autopilot` plays a kept take handed in; then the session's greys | working; merged at `61f6e5a`; `bc42668` waits to be merged |
-| `walk_builder` | Dec 2, 2026, 9:07 PM MT | 7:25 AM MT, Dec 3 | `agent/walk` | The set-back lists' reports and the three logs' numbers, for the gate | working; merged at `eefa4a7`; `972c720` (the spider's drop; the fight's count) waits |
-| `tools_builder` | Dec 2, 2026, 6:08 PM MT | 7:25 AM MT, Dec 3 | `agent/tools` | The gate's check on each batch; the sound tests' scratch removed at each test's end | working; merged at `68844f3`; `775da15` (the parts; `budget`'s door) waits |
+| `engine_builder` | Dec 2, 2026, 6:08 PM MT | 9:25 AM MT, Dec 3 | `agent/core` | The publish's needs; numbers left in code named | working; merged at `a8174f9`; `f25b7e5` (`autopilot` plays a take handed in) waits |
+| `walk_builder` | Dec 2, 2026, 9:07 PM MT | 9:25 AM MT, Dec 3 | `agent/walk` | The check on a tick's cues; the unread search by type | working; merged at `6dabd2d`; `7225d42` (the seven set-back lists; the logs' numbers) waits |
+| `tools_builder` | Dec 2, 2026, 6:08 PM MT | 9:25 AM MT, Dec 3 | `agent/tools` | The gate's check on each batch; the set-back reports; Preview 04 again | working; merged at `a4f1a2d`; `6266b26` (the take's line read from the last) waits |
 | `sound_builder` | Dec 2, 2026, 11:54 PM MT | none | `agent/sound` | The one buyer of sound; merged at `f4e0fc4` | stopped; waits for the brief on Review stop 2 |
-| `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | 7:25 AM MT | `agent/scenes-near` | The free act `hand through water` (cue F17), reported by the scenes; its slots that feed nothing | working; merged at `3003e8c`; `cc75d31` (the reach shapes gone) waits |
-| `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | 7:25 AM MT | `agent/scenes-far` | The webs' stand-in solid, wall to wall; the sinking through picture 14's depth; `flooded.under`'s place | working; merged at `b4f85e9`; `84065c9` waits; `d60f003` red with the walk's head |
-| `hands_builder` | Dec 3, 2026, 2:35 AM MT | 7:25 AM MT | `agent/hands` | The shut way's lines placed at the curtain; the gate's stills in both views and the letter size | working; merged at `1b3c9c6`; `3228c70` (the messages read by pixel) waits |
-| `creatures_builder` | Dec 3, 2026, 2:35 AM MT | 7:25 AM MT | `agent/creatures` | The creature checks' numbers, for the gate; whatever the lead names until its limit | final report in; merged at `bcbe746`; `1180fbc` (the spider's drop; the knee limits) waits |
-| `perform_builder` | Dec 3, 2026, 3:45 AM MT | 7:25 AM MT | `agent/perform` | The named fallback for the length; the hands clear of solids; the lantern in view when taken; the head's flip | working; merged at `12b94e9`; `15f0e6c` (the press mended) waits |
+| `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | 9:25 AM MT | `agent/scenes-near` | Its slots and keys that feed nothing leave, three `reachM` values among them | working; merged at `880ab42`; `985889a` (the hand through the water) waits |
+| `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | 9:25 AM MT | `agent/scenes-far` | The webs' stand-in solids drawn; the water over the eyes; its literals named; its list's unbuilt pieces | working; merged at `a25fc38`; `84f949b` (its walk test's mend) waits |
+| `hands_builder` | Dec 3, 2026, 2:35 AM MT | 9:25 AM MT | `agent/hands` | Pairs with dropped words by pixel; a line out from behind a solid; the emulator's still again | working; merged at `bf8ff90`; `35b12d9` (the shut way's lines) waits |
+| `creatures_builder` | Dec 3, 2026, 2:35 AM MT | 9:25 AM MT | `agent/creatures` | The ball that is hit follows the abdomen; a rear's length in the new take | working; merged at `d817b53` |
+| `perform_builder` | Dec 3, 2026, 3:45 AM MT | 9:25 AM MT | `agent/perform` | The take measured on `main`; the hands kept out of solids; its numbers named | working; merged at `474c1da`; `f63d89b` (the take 10.82 minutes; the hands' watch) waits |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts that import `bpy`; never merged into `main` (addendum 004, rule 13), read from the branch.
 - `agent/index-a` and `agent/index-b`: the indexes and checks of the kit that two readers wrote; never merged, read by the lead from the branch.
@@ -901,6 +945,21 @@ none
 - Dec 3, 2026, 6:36 AM MT: reports in: `agent/perform` `15f0e6c`: the press mended everywhere, the whole take 9.72 minutes, short by 16.6 s (MEASURED by `perform_builder`); `agent/hands` `3228c70`: the messages read by pixel, the landing take's frames.
 - Dec 3, 2026, 6:38 AM MT: removed from the lead's machine, no test running: 3,715 scratch folders of the sound tests under `/tmp`, 1,610 MB, which a test run makes again. Free before 3,813 MB, after 5,423 MB (MEASURED).
 - Dec 3, 2026, 6:41 AM MT: the named fallback for the play's length is taken again; rulings on the shut way's lines, the hands near solids, the session's greys and the stair back (Decisions).
+- Dec 3, 2026, 6:46 AM MT: one mail to the manager (`0d0ca312`): `main` at `6c525d2`; the fallback taken again; asked: whether the spider's rest should be lower, 64 degrees above a level gaze as it is.
+- Dec 3, 2026, 6:46 AM MT: notes to the eight builders: `main` holds batch 8, the rulings of 6:38 AM MT, and what each owes the gate of Phase 2.
+- Dec 3, 2026, 6:50 AM MT: compaction, the fifty-sixth. The check of the approved pictures passed, 26 of 26. Read after four stand-in pictures opened, two notes sent, the clock ticked: a fault; nothing paid, published or taken back.
+- Dec 3, 2026, 6:57 AM MT: reports in, not yet merged: `agent/walk` `6dabd2d`, `agent/core` `a8174f9`, `agent/scenes-far` `a25fc38` (its final report), `agent/scenes-near` `880ab42`, `agent/perform` `474c1da`, `agent/creatures` `d817b53`, `agent/hands` `bf8ff90`. The gate's patterns came from `tools_builder`.
+- Dec 3, 2026, 6:54 AM MT: `perform_builder` reported an action refused: adding a key no note of the lead's names. That step stays stopped. The lead named one change of a standing key; the manager hears it next mail.
+- Dec 3, 2026, 6:59 AM MT: seen by the lead in a still: at the shut way the two left-behind lines stand in the same rows; `hands_builder` has the note.
+- Dec 3, 2026, 7:02 AM MT: the status of this turn goes out after this commit, past its time (due 6:40 AM MT), with eight stand-in pictures.
+- Dec 3, 2026, 7:03 AM MT: `hands_builder` states the shut-way still was written with a test's broken copy of its code in place, sent under a commit's name by its slip. Not proven; the real code's still is owed.
+- Dec 3, 2026, 7:09 AM MT: compaction, the fifty-seventh. The check of the approved pictures passed, 26 of 26. The reading came first; the status of 7:03 AM MT had gone out before the compaction.
+- Dec 3, 2026, 6:47 AM MT: creature checks, MEASURED by `creatures_builder` on `1180fbc`: no foot slides (worst 0 mm, limit 1 mm); no leg fails to reach; the same tick draws the same frame (0 of 14,328 differ).
+- Dec 3, 2026, 6:55 AM MT: pick-up message stills in both views, from `hands_builder`, opened by the lead: `tests/hands/stills/message-machete-desktop.png`, `tests/hands/stills/messages-emulator.png`; letter size 21.33 px (MEASURED by it); the emulator's still made by hand, read again by no test.
+- Dec 3, 2026, 7:18 AM MT: the three logs, MEASURED by `walk_builder` on `7225d42`: the walker's line by the right wall passes; swing 3 s there and back; phase 0, 0.487, 0.974 turns; width 0.8 m a side.
+- Dec 3, 2026, 7:20 AM MT: the full test of batch 9 on `lead/batch9` `a4e8991`: 118 of 118 files, 1236 passed, 2 skipped; `tsc` 0, build 0. `main` takes it with this commit, in one push.
+- Dec 3, 2026, 7:20 AM MT: reports at the limit, not yet merged: `agent/scenes-far` `84f949b`, `agent/perform` `f63d89b` (the whole take 10.82 minutes), `agent/core` `f25b7e5`, `agent/hands` `35b12d9`, `agent/tools` `6266b26`, `agent/scenes-near` `985889a`, `agent/walk` `7225d42` (the seven set-back lists).
+- Dec 3, 2026, 7:21 AM MT: the judged list stands under its heading as `npm run judged` wrote it at `a4e8991`. Rulings on the reports at the limit (Decisions); the eight builders' new limit is 9:25 AM MT.
 
 ## From planning (Dec 1, 2026)
 
