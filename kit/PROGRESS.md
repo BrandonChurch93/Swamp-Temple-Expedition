@@ -18,7 +18,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Review page: https://www.perplexity.ai/computer/a/swamp-temple-expedition-workin-oXfGJ1OxQE.5bokp68KKVA is the working review page, private, last published Dec 2, 2026, 11:36 PM MT, from commit `ebecfcc`, and again at every phase gate. The public review page: not made (Phase 7).
 - Live address: https://www.perplexity.ai/computer/a/swamp-temple-expedition-l0f3AxwFRreFmM1kWtLoGA is the working address, the private working copy of the world, last published Dec 2, 2026, 11:35 PM MT, from commit `ebecfcc`. On Vercel: none, and nothing goes up there before Brandon's go.
 - Repo: public. It stays public while the build runs (`repo.publicNote`).
-- Open step: batch 13 stands at `1b9581c` on `lead/batch13`, with addendum 009's mends: five tests of `tests/core/page.test.mjs` are red in the tools' run; `engine_builder` reads them. Green, it goes onto `main`; then the manager's line and the gate.
+- Open step: batch 13 stands at `1b9581c` on `lead/batch13`. Red in the tools' run: five tests of `tests/core/page.test.mjs` (`engine_builder` reads them), two by time in `tests/hands/page.test.mjs`. Green, it goes onto `main`; then the manager's line and the gate.
 - Open step: the gate of Phase 2: 18 of 19 lines pass on `4f7bad7` (batch 12 with the tools' head), none fails. Left: the blockout played at the Live address, logged MEASURED.
 - Open step: the sound: buying is stopped since Dec 3, 2026, 2:46 PM MT (addendum 010); only Brandon's words lift it; no call is open. `sound_builder` gets other work.
 - Open step: the log owed since `84a1c36`: the manager's mails of Dec 3, 12:20 to 1:42 AM MT under Calls by the manager; Phase 2's statuses, briefs and reports in short lines.
@@ -607,10 +607,10 @@ Every agent goes here when it starts (AGENTS.md, Working rules). Each works on a
 | `walk_builder` | Dec 2, 2026, 9:07 PM MT | 5:05 PM MT, Dec 3 | `agent/walk` | Its open points; nothing built for the cue points the manager holds | working; `dddbb3d` (its 009 mend) in batch 13 |
 | `tools_builder` | Dec 2, 2026, 6:08 PM MT | 5:05 PM MT, Dec 3 | `agent/tools` | Batch 13's five lines, then the gate; Preview 04 once; the whole test's time | working; `1c7fc4c` in batch 13 |
 | `sound_builder` | Dec 2, 2026, 11:54 PM MT | none | `agent/sound` | The one buyer of sound: row 1's 60 takes are bought | stopped: no call of any kind, none open; `73b0ca1` on `main` |
-| `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | 5:05 PM MT | `agent/scenes-near` | Quality team: `boardwalk` beside `LOOK`: thinner stubs, lighter lianas, a dark uneven deck; then the landing's boat | working; `7cd363b` in batch 13; take 44 `58fd23c`; the boat's switch waits |
+| `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | 5:05 PM MT | `agent/scenes-near` | Quality team: `boardwalk` beside `LOOK`: stubs, lianas, the deck; the landing's boat | working; `7cd363b` in batch 13; take 45 and the boat pushed, the four not run |
 | `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | 5:05 PM MT | `agent/scenes-far` | The heart's tree with its crown, as `LOOK` has it; addendum 009 in its scenes | working; `ddb85f6` in batch 13; `b7a1e79` waits for batch 13 |
 | `hands_builder` | Dec 3, 2026, 2:35 AM MT | 4:45 PM MT | `agent/hands`; bake `agent/hands-bake` | Its page test cut by `step`; what differs between hand takes 11 and 12 | working; hand-in `813e590` in batch 13 |
-| `creatures_builder` | Dec 3, 2026, 2:35 AM MT | 5:05 PM MT | `agent/creatures` | The alligator beside `T-F`: plates, then hide; its body handed in as one skin | working; `2dbcaca` in batch 13; hand-in `2938b4c` in its four |
+| `creatures_builder` | Dec 3, 2026, 2:35 AM MT | 5:05 PM MT | `agent/creatures` | The alligator beside `T-F`: plates, then hide; its body handed in as one skin | working; `2dbcaca` in batch 13; hand-in `2938b4c`, green but for the performer's one red |
 | `perform_builder` | Dec 3, 2026, 3:45 AM MT | 5:05 PM MT | `agent/perform` | The escape's three stops against the wave's order; the head to the heart's tree | working; `9609f12` in batch 13; the take is made |
 | `look_builder` | Dec 3, 2026, 7:46 AM MT | 5:05 PM MT | `agent/look` | Quality team: light, fog, shafts, water, grade and surfaces at `boardwalk.look` beside `LOOK` | working; `d4cced9` in batch 13; `29847b5` pushed, its four not run |
 | `hero_builder` | Dec 3, 2026, 8:18 AM MT | 5:05 PM MT | `agent/hero` | Quality team: one causeway head with its roots by Blender script from `T-G` | working; v25 on `main`; v58 `84c151f` in batch 13; v63 `259f8d4`; v64 bakes |
@@ -1159,6 +1159,7 @@ none
 - Dec 3, 2026, 3:58 PM MT: ruled, in a note to ten builders at 3:50 PM MT: the fog's march steps by tier (12, 24, 48), the film's bytes held by a test. More: Decisions made by the Builder.
 - Dec 3, 2026, 3:58 PM MT: far's four on `b7a1e79`: three reds, each mended in batch 13 (STATED by it); it offers no head. The alligator's rows as `built` wait for the lead's ruling.
 - Dec 3, 2026, 3:58 PM MT: thirteen pictures go with the status, each opened first. How a row leaves the register is named to the manager.
+- Dec 3, 2026, 4:04 PM MT: compaction, the ninety-fourth. The check of the approved pictures passed, 26 of 26. A mail's logging, the status's writing and check and thirteen attached files stood before it: a fault.
 
 ## From planning (Dec 1, 2026)
 
