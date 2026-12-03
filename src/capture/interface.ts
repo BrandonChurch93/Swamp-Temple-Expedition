@@ -396,6 +396,8 @@ export async function startShowcase(o: StartOptions): Promise<void> {
         handNearM: config.engine.desktopHandNearM,
         handFarM: config.engine.desktopHandFarM,
         handWheelStepM: config.engine.desktopHandWheelStepM,
+        handRestDownM: config.engine.desktopHandRestDownM,
+        handRestNearM: config.engine.desktopHandRestNearM,
       })
     : null;
   if (desktop) {

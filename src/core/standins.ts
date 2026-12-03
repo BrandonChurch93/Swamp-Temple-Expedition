@@ -586,6 +586,9 @@ export class StandInWorld implements DrawableScene {
         drawSample: (ctx: SampleContext) => this.look!.drawSample!(ctx, { group: this.scene, camera: ctx.camera, picture: this.picture }),
       };
       eyes.forEach((eye, i) => {
+        // An eye the device gives no size has nothing to be drawn into: a device that shows one eye lays the first
+        // over the whole layer and gives the second no width. No buffer is made for it and no sample is drawn.
+        if (!(eye.viewport.z > 0 && eye.viewport.w > 0)) return;
         let camera = this.eyeCameras[i];
         if (!camera) {
           camera = new THREE.PerspectiveCamera();
@@ -684,7 +687,9 @@ export class StandInWorld implements DrawableScene {
       things: this.picture.things.length,
       standIns: flagged.length,
       standInParts: parts,
-      // The parts drawn in the set of greys of a rig that moves by itself, as the picture names them.
+      // The parts that stand in the picture as built models, as the list names them: a part is a stand-in's, a built model's, or both while a folder hands in the two.
+      modelParts: [...new Set(this.picture.things.filter((t) => t.is === 'model').map((t) => t.part))],
+      // The parts of the rigs that move by themselves, as the picture names them. A stand-in of such a part is drawn in the rig's own set of greys; a built model of one is drawn as the model it is.
       rigParts: [...this.rigs],
       // Whether a look draws the sample of the clean picture, in the flat view and in each eye of a session; where none does, the drawer's plain pass runs.
       lookDraws: Boolean(this.look?.drawSample),
