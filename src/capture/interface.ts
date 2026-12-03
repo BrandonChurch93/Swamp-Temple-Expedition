@@ -14,6 +14,7 @@ import { FixedClock } from '../core/clock.ts';
 import { finalSize, type PageConfig, type PageData } from '../core/page-config.ts';
 import { FrameRenderer, type DrawableScene } from '../core/renderer.ts';
 import { SESSION_COLOUR, STANDIN_VIEWS, StandInWorld } from '../core/standins.ts';
+import { ModelsDrawer } from '../core/models.ts';
 import { isTierName, samplesOf, shutterSeconds, type TierName } from '../core/sampler.ts';
 import { nearest, presetList, START_PRESET, type Preset } from './presets.ts';
 import { wordsNumbers } from '../core/words.ts';
@@ -24,6 +25,7 @@ import { fittedSize, windowBuffer } from './window.ts';
 import { attachDesktop, DesktopDevice, keyLines } from './desktop.ts';
 import { enterSession, HeadsetDevice, sessionOffered, TURN_WORD, TURNS, type SessionManagerLike } from './headset.ts';
 import type { TickInputs } from '../walk/contract.ts';
+import { endOfTake, handedText, hasEnded, isPacked, isSiteTake, TAKE_WORD, textOfTake, type Handed } from './handed.ts';
 import { checkWritten, sceneByDefault, WorldRun, type WorldSeam, type WrittenInput } from './world.ts';
 
 /** The devices the address can ask for (`device`). */
@@ -77,10 +79,11 @@ export interface Take {
   frames?: number;
 }
 
-/** The word of the address that names the take autopilot plays: a file of the site, by its path from the page. */
-export const TAKE_WORD = 'take';
-/** A take's path from the page: plain names with a slash between, no step up and no address of another place. */
-const TAKE_PATH = /^[A-Za-z0-9_-][A-Za-z0-9._-]*(\/[A-Za-z0-9_-][A-Za-z0-9._-]*)*\.json$/;
+/**
+ * The word of the address that names the part a look is of: `npm run look -- --part <id>` gives it, with the id of
+ * the part's row in parts/PARTS.json, which is the `part` of the things a folder hands the drawer (src/core/draw.ts).
+ */
+export const PART_WORD = 'part';
 
 const NOT_BUILT: Record<string, string> = {
   world: 'The world (src/world/, src/scenes/) is not built: Phase 0 builds the engine base only. The heavy test scene stands in for it, flagged.',
@@ -145,7 +148,10 @@ export async function startShowcase(o: StartOptions): Promise<void> {
   if (presetAsked.repaired) note(`preset "${params.get('preset')}" is not a preset; using "${presetAsked.value}".`);
   let preset = presetAsked.value;
   const sceneAsked = params.get('scene');
-  let drawsWorld = sceneByDefault(mode, seam) === 'world';
+  // The part a look is of. A part is a thing of the world, so a page that is given one draws the world for it,
+  // in capture too, where it has a world with things to draw; the address may still ask for the test scene.
+  const partAsked = params.get(PART_WORD) || null;
+  let drawsWorld = sceneByDefault(mode, seam) === 'world' || (partAsked !== null && sceneByDefault('live', seam) === 'world');
   if (sceneAsked === 'world') {
     drawsWorld = seam !== null;
     if (!seam) note('scene "world" was asked for, and this page has no state of the world to draw yet; showing the heavy test scene.');
@@ -165,7 +171,12 @@ export async function startShowcase(o: StartOptions): Promise<void> {
         rigGreyShare01: config.engine.standInRigGreyShare01,
         roundSides: config.engine.standInRoundSidesCount,
         words: wordsNumbers(config.engine),
-      })
+      }, new ModelsDrawer(new URL('.', window.location.href).href, async (address) => {
+        // A model's file is a file of the site itself, read once.
+        const answer = await fetch(address);
+        if (!answer.ok) throw new Error(`the site answered ${answer.status}`);
+        return answer.arrayBuffer();
+      }))
     : null;
   /** The run of the world: the state at a tick. It keeps the state once a second of ticks, so that a tick out of order is near. */
   let run: WorldRun<unknown, unknown> | null = null;
@@ -175,6 +186,15 @@ export async function startShowcase(o: StartOptions): Promise<void> {
   };
   /** Hands the drawer what stands in the world at the tick the run is at. */
   const showWorld = (): void => grey!.show(seam!.picture(run!.state));
+  /**
+   * Waits for the files of the built models that stand in the world at this tick: a frame or a still that is
+   * asked for is drawn with every one of them, so that it is the same frame on every load.
+   */
+  const modelsSettled = async (): Promise<void> => {
+    if (!drawsWorld) return;
+    showWorld();
+    await grey!.settled();
+  };
 
   let standIn = drawsWorld ? { scene: grey as StandInScene, diagnostics: STANDIN_VIEWS as readonly string[] } : await o.loadStandIn(seed);
   let scene: StandInScene = standIn.scene;
@@ -271,11 +291,32 @@ export async function startShowcase(o: StartOptions): Promise<void> {
       standIn: scene.standIn,
       drawCalls: renderer!.lastFrame.calls,
       triangles: renderer!.lastFrame.triangles,
+      // The part the look is of, where the address named one: what the picture's list holds of it, and its own pixels in this picture.
+      ...(partAsked === null ? {} : { part: partNow(true) }),
     };
     return lastRecord;
   };
 
   const viewNames = () => [...config.views, 'testscene'];
+
+  /**
+   * What the picture holds of the part the page was given: whether the list it is drawn from has a thing of that
+   * part at the tick it stands at, and then its unit and how many pieces it has there. Null where no part was given.
+   * With `counted`, for the record of a picture that was just drawn: how many of its pixels are the part's own
+   * (src/core/standins.ts, ownPixels), of how many; a part the list does not hold has none, and that is counted too.
+   */
+  const partNow = (counted = false): Record<string, unknown> | null => {
+    if (partAsked === null) return null;
+    if (!drawsWorld) return { id: partAsked, inList: false, why: 'The page draws the heavy test scene, which holds no part of the world.' };
+    showWorld();
+    const found = grey!.standInParts().find((p) => p.part === partAsked);
+    const pixels = counted
+      ? { ownPixels: grey!.ownPixels(renderer!.renderer, partAsked, renderer!.width, renderer!.height), ofPixels: renderer!.width * renderer!.height }
+      : {};
+    return found
+      ? { id: partAsked, inList: true, unit: found.unit, pieces: found.pieces, standIn: true, ...pixels }
+      : { id: partAsked, inList: false, why: 'The list the picture is drawn from holds no stand-in of this part at this tick.', ...pixels };
+  };
 
   // Where the page stands: read from the browser each time it is asked, never kept and never guessed.
   // It asks a policy object only: no headset session is started or asked for.
@@ -337,16 +378,26 @@ export async function startShowcase(o: StartOptions): Promise<void> {
   }
 
   /** The take autopilot was handed in the address: its file, whether it is loaded, and the tick it ends at. */
-  const handed = { file: null as string | null, loaded: false, endTick: 0, fault: null as string | null };
+  const handed: Handed = { file: null, loaded: false, endTick: 0, fault: null, packed: null, bytes: null };
   if (drawsWorld) {
     startRun(seed, preset);
+    // A look of a part is taken where its unit starts: with a part and no preset in the address, the walker
+    // stands at the preset of the part's unit, where the state has one. The camera of a view is not built.
+    if (partAsked !== null && params.get('preset') === null) {
+      showWorld();
+      const unitOfPart = grey!.standInParts().find((p) => p.part === partAsked)?.unit;
+      if (unitOfPart !== undefined && unitOfPart !== preset && presets.some((p) => p.name === unitOfPart) && seam!.presetLacks(unitOfPart) === null) {
+        preset = unitOfPart;
+        startRun(seed, preset);
+      }
+    }
     // The clock beats the ticks; the state is made by the run. A tick is made from the list of inputs, or
     // from a device once it is in the walker's hands (./desktop.ts): from its first key or move of the mouse.
     // The headset makes the ticks while a session runs, and where no desktop stands beside it.
     clock.onTick(() => {
       // A take handed to autopilot is played to its end and held there; no device moves the walker meanwhile.
       if (handed.loaded) {
-        if (run!.tick < handed.endTick) run!.goTo(run!.tick + 1);
+        if (!hasEnded(handed, run!.tick)) run!.goTo(run!.tick + 1);
         return;
       }
       if (headset && headset.touched && (session !== null || !desktop)) run!.drive(headset.take(seam!.still(run!.state) as TickInputs) as unknown);
@@ -491,8 +542,10 @@ export async function startShowcase(o: StartOptions): Promise<void> {
           // The headset beside the desktop, where the page offers both: what its session is and what was drawn into it.
           headset: headset ? headsetNow() : null,
           byDefault: { live: sceneByDefault('live', seam), autopilot: sceneByDefault('autopilot', seam), capture: sceneByDefault('capture', seam), probe: sceneByDefault('probe', seam) },
-          // The take autopilot was handed in the address, where one was: its file, the tick it ends at, and whether it has ended.
-          autopilot: { word: TAKE_WORD, take: handed.file, loaded: handed.loaded, endTick: handed.loaded ? handed.endTick : null, ended: handed.loaded && run!.tick >= handed.endTick, fault: handed.fault },
+          // The part the address named for a look, and what the picture's list holds of it; null where it named none.
+          part: partNow(),
+          // The take autopilot was handed in the address, where one was: its file, the tick it ends at, whether it has ended, and whether its file came packed with gzip, with its bytes as they came.
+          autopilot: { word: TAKE_WORD, take: handed.file, loaded: handed.loaded, endTick: handed.loaded ? handed.endTick : null, ended: hasEnded(handed, tickNow()), fault: handed.fault, packed: handed.packed ?? null, bytes: handed.bytes ?? null },
         },
         hashes: {
           commit: o.build.commit,
@@ -610,6 +663,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
       if (take.frames !== undefined && index >= take.frames) throw new Error(`The take holds ${take.frames} frames; frame ${index} is past its end.`);
       // The world's frame is drawn from the state at its tick, reached from the take's start by its inputs: in any order, the same state.
       if (run) run.goTo(tick);
+      await modelsSettled();
       return drawAt(index / config.clock.captureFps, { kind: 'frame', index, tick, take: take.id });
     },
 
@@ -619,6 +673,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
       const own = view === 'testscene';
       if (drawsWorld) {
         if (own) throw new Error('The view "testscene" is the heavy test scene\'s own: open the page with scene=testscene to draw it.');
+        await modelsSettled();
         return drawAt(secondsNow(), {
           kind: 'still',
           view,
@@ -832,17 +887,24 @@ export async function startShowcase(o: StartOptions): Promise<void> {
   const playHanded = async (file: string): Promise<void> => {
     handed.file = file;
     try {
-      if (!TAKE_PATH.test(file)) throw new Error('it is no path of a file of the site (plain names with a slash between, ending in .json)');
+      if (!isSiteTake(file)) throw new Error('it is no path of a file of the site (plain names with a slash between, ending in .json, or in .json.gz for a packed file)');
       const answer = await fetch(new URL(file, window.location.href));
       if (!answer.ok) throw new Error(`the site answered ${answer.status}`);
-      const read = (await answer.json()) as { take?: Take };
+      // A plain file or one packed with gzip, told by its bytes: the take inside is the same.
+      const bytes = new Uint8Array(await answer.arrayBuffer());
+      handed.packed = isPacked(bytes);
+      handed.bytes = bytes.length;
+      let read: { take?: Take };
+      try {
+        read = JSON.parse(await textOfTake(bytes)) as { take?: Take };
+      } catch (e) {
+        throw new Error((e as Error).message.startsWith('it is packed') ? (e as Error).message : `it is no JSON (${(e as Error).message})`);
+      }
       if (!read || typeof read !== 'object' || !read.take) throw new Error('it holds no take (a file as npm run perform and npm run walk write it has one under "take")');
-      // A take names no count of ticks. Its end is the later of two: the tick of its last frame, and the tick after its last input
-      // (the performer's take holds an input for every tick, so that is the walk's own end; a list's take holds one only where it changes).
-      const last = (read.take.inputs ?? []).reduce((most, input) => (Number.isInteger(input?.tick) && input.tick > most ? input.tick : most), -1);
-      if (!Number.isInteger(read.take.frames) && last < 0) throw new Error('its take names no count of frames and holds no input at a tick, so it has no end');
+      const end = endOfTake(read.take, (index) => clock.tickOfFrame(index));
+      if (end === null) throw new Error('its take names no count of frames and holds no input at a tick, so it has no end');
       await showcase.loadTake(read.take);
-      handed.endTick = Math.max(last + 1, Number.isInteger(read.take.frames) ? clock.tickOfFrame(read.take.frames! - 1) : 0);
+      handed.endTick = end;
       handed.loaded = true;
       // loadTake stops the clock at the take's start; autopilot follows real time from there.
       clock.resume();
@@ -875,8 +937,9 @@ export async function startShowcase(o: StartOptions): Promise<void> {
       const sinceShown = shownTimer.shown();
       // The time given is the display's own: from the frame shown before this one to this one. Timing the
       // call that hands a frame over would read a few milliseconds also where the drawing takes seconds.
-      if (stats) say(`${mode} · tick ${tickNow()} · ${tier} · ${renderer!.width}x${renderer!.height} · ${renderer!.lastFrame.calls} draws · ${renderer!.lastFrame.triangles} triangles · ${shownFrameText(sinceShown)} · ${drawsWorld ? `the world, grey: ${grey!.standInParts().length} stand-in parts` : 'stand-in scene'}`);
+      if (stats) say(`${mode} · tick ${tickNow()} · ${tier} · ${renderer!.width}x${renderer!.height} · ${renderer!.lastFrame.calls} draws · ${renderer!.lastFrame.triangles} triangles · ${shownFrameText(sinceShown)} · ${drawsWorld ? `the world, grey: ${grey!.standInParts().length} stand-in parts` : 'stand-in scene'}${handed.file === null ? '' : ` · ${handedText(handed, tickNow())}`}`);
     }
   });
-  showcase.ready = takeAsked === null ? Promise.resolve(showcase.info()) : playHanded(takeAsked).then(() => showcase.info());
+  // Ready once the built models that stand at the start are loaded, and the take that was handed in, where one was.
+  showcase.ready = modelsSettled().then(() => (takeAsked === null ? undefined : playHanded(takeAsked))).then(() => showcase.info());
 }

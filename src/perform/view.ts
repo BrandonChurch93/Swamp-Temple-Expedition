@@ -1,0 +1,85 @@
+// What the performer has in view (the lead's rulings of Dec 3, 2026, 6:38 AM MT): a thing is in the frame as he
+// takes it, and the spider is in the frame as it begins to drop. The frame is the one the capture draws from his
+// head: formats.captureFovDegrees wide (addendum 005, rule 19), as high as the preview's shape makes it. No
+// picture is drawn here: a place in the frame is a sum from the head's pose.
+import type { Pose, Vec3, World, WorldState } from '../walk/contract.ts';
+import { slotOf } from '../walk/state.ts';
+import { HANDS, HAND_NAMES } from '../hands/numbers.ts';
+import { gripPoint } from '../hands/places.ts';
+import type { HandsSlot } from '../hands/slot.ts';
+import { SPIDER, spiderPose, type SpiderSlot } from '../creatures/spider/rig.ts';
+import { less } from './motion.ts';
+
+/** A place in the frame: `x` to the right and `y` up from its middle, each 1 at the frame's edge; `ahead` is false for a point behind the head. */
+export interface Framed { x: number; y: number; ahead: boolean }
+
+/** The tangents of half the view's width and of half its height. */
+export function viewOf(world: Pick<World, 'sources'>): { halfWide: number; halfHigh: number } {
+  const formats = (world.sources.config as unknown as { formats?: { captureFovDegrees?: number; preview?: { width?: number; height?: number } } }).formats;
+  const wide = formats?.captureFovDegrees;
+  const width = formats?.preview?.width;
+  const height = formats?.preview?.height;
+  if (typeof wide !== 'number' || typeof width !== 'number' || typeof height !== 'number' || !(wide > 0) || !(width > 0) || !(height > 0)) throw new Error('The performer: formats.captureFovDegrees or formats.preview is missing from config/showcase.json.');
+  const halfWide = Math.tan((wide * Math.PI) / 360);
+  return { halfWide, halfHigh: (halfWide * height) / width };
+}
+
+/** Where a point of the world stands in the frame drawn from a head. */
+export function framed(world: Pick<World, 'sources'>, head: Pose, at: Vec3): Framed {
+  const [x, y, z, w] = head.q;
+  const d = less(at, head.p);
+  // The point in the head's own frame: turned back by the head's turn.
+  const cx = y * d[2] - z * d[1];
+  const cy = z * d[0] - x * d[2];
+  const cz = x * d[1] - y * d[0];
+  const own: Vec3 = [
+    d[0] - 2 * (w * cx - (y * cz - z * cy)),
+    d[1] - 2 * (w * cy - (z * cx - x * cz)),
+    d[2] - 2 * (w * cz - (x * cy - y * cx)),
+  ];
+  const view = viewOf(world);
+  const far = -own[2];
+  if (!(far > 0)) return { x: Infinity, y: Infinity, ahead: false };
+  return { x: own[0] / far / view.halfWide, y: own[1] / far / view.halfHigh, ahead: true };
+}
+
+/** True for a place inside the frame, `edge01` of the half frame kept free at each side. */
+export const inFrame = (f: Framed, edge01 = 0): boolean => f.ahead && Math.abs(f.x) <= 1 - edge01 && Math.abs(f.y) <= 1 - edge01;
+
+/** A thing seen: where it stood in the frame, and where each line of words that showed beside it stood. */
+export interface Seen { tick: number; what: string; at: Vec3; framed: Framed; lines: Framed[] }
+
+/**
+ * The watch of what he has in view. It is shown every tick and keeps: each pick-up (a thing that no hand held and
+ * that did not ride on him comes into a hand), with where its grip stood in the frame at the tick before; and
+ * each start of the spider's drop, with where its body stood in the frame at that tick; and of the ticks of its
+ * fall, at how many its body stood in the frame.
+ */
+export function viewWatch(world: World): { see: (was: WorldState, inputs: unknown, state: WorldState) => void; pickUps: Seen[]; drops: Seen[]; fall: { ticks: number; seen: number } } {
+  const pickUps: Seen[] = [];
+  const drops: Seen[] = [];
+  const fall = { ticks: 0, seen: 0 };
+  const see = (was: WorldState, _inputs: unknown, state: WorldState): void => {
+    const before = slotOf<HandsSlot>(was, HANDS);
+    const now = slotOf<HandsSlot>(state, HANDS);
+    for (const tool of world.table.tools) {
+      const held = (slot: HandsSlot): boolean => HAND_NAMES.some((h) => slot.hands[h].holds === tool.id);
+      const thing = before.things[tool.id];
+      if (!held(now) || held(before) || !thing?.pose || (thing.place !== 'found' && thing.place !== 'down')) continue;
+      const at = gripPoint(world, tool, thing.pose);
+      const lines = before.messages.filter((m) => m.thing === tool.id && m.showing && m.at !== null).map((m) => framed(world, was.walker.head, m.at as Vec3));
+      pickUps.push({ tick: state.tick, what: tool.id, at, framed: framed(world, was.walker.head, at), lines });
+    }
+    const spiderWas = was.slots[SPIDER] as SpiderSlot | undefined;
+    const spider = state.slots[SPIDER] as SpiderSlot | undefined;
+    if (spider && spider.action === 'drop') {
+      fall.ticks += 1;
+      if (inFrame(framed(world, state.walker.head, spiderPose(spider, state.tick, world).p))) fall.seen += 1;
+    }
+    if (spider && spiderWas && spider.action === 'drop' && spiderWas.action !== 'drop') {
+      const at = spiderPose(spider, state.tick, world).p;
+      drops.push({ tick: state.tick, what: SPIDER, at, framed: framed(world, state.walker.head, at), lines: [] });
+    }
+  };
+  return { see, pickUps, drops, fall };
+}
