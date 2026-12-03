@@ -1,0 +1,229 @@
+{
+ "unit": "boardwalk",
+ "seed": 1936,
+ "blender": "4.5.17 LTS",
+ "frame": "the frame of world/layout.json, metres, +y up; every file stands at its place with no pose",
+ "vertexColour": "red: where moss gathers; green: where wet gathers; blue: unused",
+ "parts": [
+  {
+   "part": "boardwalk.bed-under-the-boardwalk",
+   "file": "bed-under-the-boardwalk.glb",
+   "materials": [
+    "silt-floor"
+   ],
+   "triangles": 3744,
+   "bytes": 133824
+  },
+  {
+   "part": "boardwalk.boardwalk-bend-1",
+   "file": "boardwalk-bend-1.glb",
+   "materials": [
+    "dock-and-boardwalk-wood"
+   ],
+   "triangles": 7252,
+   "bytes": 420348
+  },
+  {
+   "part": "boardwalk.boardwalk-bend-2",
+   "file": "boardwalk-bend-2.glb",
+   "materials": [
+    "dock-and-boardwalk-wood"
+   ],
+   "triangles": 4892,
+   "bytes": 283884
+  },
+  {
+   "part": "boardwalk.boardwalk-last-run-to-the-break",
+   "file": "boardwalk-last-run-to-the-break.glb",
+   "materials": [
+    "dock-and-boardwalk-wood"
+   ],
+   "triangles": 7424,
+   "bytes": 429696
+  },
+  {
+   "part": "boardwalk.bracket-fungus",
+   "file": "bracket-fungus.glb",
+   "materials": [
+    "bracket-fungus"
+   ],
+   "triangles": 5920,
+   "bytes": 279212
+  },
+  {
+   "part": "boardwalk.canopy",
+   "file": "canopy.glb",
+   "materials": [
+    "canopy-leaf"
+   ],
+   "triangles": 39128,
+   "bytes": 2714028
+  },
+  {
+   "part": "boardwalk.fallen-branch-across-the-planks",
+   "file": "fallen-branch-across-the-planks.glb",
+   "materials": [
+    "swamp-trunk-bark"
+   ],
+   "triangles": 772,
+   "bytes": 54760
+  },
+  {
+   "part": "boardwalk.hanging-moss",
+   "file": "hanging-moss.glb",
+   "materials": [
+    "hanging-moss"
+   ],
+   "triangles": 39072,
+   "bytes": 2642048
+  },
+  {
+   "part": "boardwalk.lianas",
+   "file": "lianas.glb",
+   "materials": [
+    "leafy-door-vines"
+   ],
+   "triangles": 26912,
+   "bytes": 1858532
+  },
+  {
+   "part": "boardwalk.loose-plank-standing-on-end-at-the-break",
+   "file": "loose-plank-standing-on-end-at-the-break.glb",
+   "materials": [
+    "dock-and-boardwalk-wood"
+   ],
+   "triangles": 172,
+   "bytes": 10956
+  },
+  {
+   "part": "boardwalk.near-trunk-left-of-the-break",
+   "file": "near-trunk-left-of-the-break.glb",
+   "materials": [
+    "swamp-trunk-bark"
+   ],
+   "triangles": 33348,
+   "bytes": 2097888
+  },
+  {
+   "part": "boardwalk.near-trunk-right-of-the-break",
+   "file": "near-trunk-right-of-the-break.glb",
+   "materials": [
+    "swamp-trunk-bark"
+   ],
+   "triangles": 32232,
+   "bytes": 2025108
+  },
+  {
+   "part": "boardwalk.reeds",
+   "file": "reeds.glb",
+   "materials": [
+    "fern"
+   ],
+   "triangles": 6048,
+   "bytes": 424916
+  },
+  {
+   "part": "boardwalk.snapped-posts-at-the-break",
+   "file": "snapped-posts-at-the-break.glb",
+   "materials": [
+    "dock-and-boardwalk-wood"
+   ],
+   "triangles": 560,
+   "bytes": 39492
+  },
+  {
+   "part": "boardwalk.torn-planks-at-the-break",
+   "file": "torn-planks-at-the-break.glb",
+   "materials": [
+    "dock-and-boardwalk-wood"
+   ],
+   "triangles": 1032,
+   "bytes": 57556
+  },
+  {
+   "part": "boardwalk.trunk-boardwalk-left",
+   "file": "trunk-boardwalk-left.glb",
+   "materials": [
+    "swamp-trunk-bark"
+   ],
+   "triangles": 33208,
+   "bytes": 2088072
+  },
+  {
+   "part": "boardwalk.trunk-boardwalk-right",
+   "file": "trunk-boardwalk-right.glb",
+   "materials": [
+    "swamp-trunk-bark"
+   ],
+   "triangles": 35152,
+   "bytes": 2207256
+  },
+  {
+   "part": "boardwalk.vine-curtain-across-the-boardwalk",
+   "piece": "cut",
+   "file": "vine-curtain-across-the-boardwalk.cut.glb",
+   "materials": [
+    "leafy-door-vines"
+   ],
+   "triangles": 13280,
+   "bytes": 917980
+  },
+  {
+   "part": "boardwalk.vine-curtain-across-the-boardwalk",
+   "piece": "whole",
+   "file": "vine-curtain-across-the-boardwalk.whole.glb",
+   "materials": [
+    "leafy-door-vines"
+   ],
+   "triangles": 11968,
+   "bytes": 827452
+  }
+ ],
+ "maps": {
+  "swamp-trunk-bark": {
+   "normal": "swamp-trunk-bark.normal.png",
+   "height": "swamp-trunk-bark.height.png",
+   "sizePx": 2048,
+   "tileM": [
+    1.5,
+    2.0
+   ],
+   "reliefM": 0.03,
+   "bytes": {
+    "normal": 6883217,
+    "height": 1222663
+   },
+   "reads": "linear, 8 bits a channel; the normal map has +y up in the map (the green of OpenGL), in the tangent frame of the mesh; the height is 0 at the deepest and 1 at the highest, reliefM metres between; row 0 of the file is v = 1; each map tiles; made by rule and by the seed, not sculpted by a hand"
+  },
+  "dock-and-boardwalk-wood": {
+   "normal": "dock-and-boardwalk-wood.normal.png",
+   "height": "dock-and-boardwalk-wood.height.png",
+   "sizePx": 2048,
+   "tileM": [
+    1.0,
+    1.0
+   ],
+   "reliefM": 0.004,
+   "bytes": {
+    "normal": 3609398,
+    "height": 853732
+   },
+   "reads": "linear, 8 bits a channel; the normal map has +y up in the map (the green of OpenGL), in the tangent frame of the mesh; the height is 0 at the deepest and 1 at the highest, reliefM metres between; row 0 of the file is v = 1; each map tiles; made by rule and by the seed, not sculpted by a hand"
+  },
+  "leafy-door-vines": {
+   "normal": "leafy-door-vines.normal.png",
+   "height": "leafy-door-vines.height.png",
+   "sizePx": 1024,
+   "tileM": [
+    0.25,
+    0.5
+   ],
+   "reliefM": 0.006,
+   "bytes": {
+    "normal": 2729356,
+    "height": 711490
+   },
+   "reads": "linear, 8 bits a channel; the normal map has +y up in the map (the green of OpenGL), in the tangent frame of the mesh; the height is 0 at the deepest and 1 at the highest, reliefM metres between; row 0 of the file is v = 1; each map tiles; made by rule and by the seed, not sculpted by a hand"
+  }
+ }
+}

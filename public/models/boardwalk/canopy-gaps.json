@@ -1,0 +1,276 @@
+{
+ "unit": "boardwalk",
+ "part": "boardwalk.canopy",
+ "sun": [
+  0.33000001311302185,
+  0.2590000033378601,
+  -0.9079999923706055
+ ],
+ "bounds": {
+  "x": [
+   -23.0,
+   29.0
+  ],
+  "z": [
+   -8.2,
+   77.0
+  ],
+  "roofY": 15.0
+ },
+ "crowns": 664,
+ "shafts": [
+  {
+   "name": "deck-patch",
+   "lands": [
+    0.08,
+    41.16
+   ],
+   "radiusM": 0.75,
+   "shows": "LOOK: the lit boards before the break; higher up the same beam is the ray at the upper right of LOOK and S02",
+   "asked": [
+    0.3,
+    41.5
+   ],
+   "free": true,
+   "gap": [
+    18.02,
+    12.88,
+    -8.2
+   ],
+   "in": "far wall",
+   "axisStoppedAt": [
+    0.6,
+    -0.8,
+    39.6
+   ]
+  },
+  {
+   "name": "water-right-near",
+   "lands": [
+    0.81,
+    38.79
+   ],
+   "radiusM": 0.9,
+   "shows": "S02: the warm light on the water right of the break",
+   "asked": [
+    3.6,
+    38.6
+   ],
+   "free": true,
+   "gap": [
+    17.89,
+    12.2,
+    -8.2
+   ],
+   "in": "far wall",
+   "axisStoppedAt": null
+  },
+  {
+   "name": "right",
+   "lands": [
+    9.5,
+    34.83
+   ],
+   "radiusM": 1.2,
+   "shows": "LOOK: the broad soft shaft behind the near right trunk",
+   "asked": [
+    7.2,
+    35.5
+   ],
+   "free": true,
+   "gap": [
+    25.14,
+    11.07,
+    -8.2
+   ],
+   "in": "far wall",
+   "axisStoppedAt": null
+  },
+  {
+   "name": "far-right",
+   "lands": [
+    10.5,
+    29.5
+   ],
+   "radiusM": 1.4,
+   "shows": "S02: the rays in the upper right",
+   "asked": [
+    10.5,
+    29.5
+   ],
+   "free": true,
+   "gap": [
+    24.2,
+    9.55,
+    -8.2
+   ],
+   "in": "far wall",
+   "axisStoppedAt": null
+  },
+  {
+   "name": "crossing-right",
+   "lands": [
+    2.6,
+    29.5
+   ],
+   "radiusM": 1.0,
+   "shows": "LOOK: the rays that cross before the right heads",
+   "asked": [
+    2.6,
+    29.5
+   ],
+   "free": true,
+   "gap": [
+    16.3,
+    9.55,
+    -8.2
+   ],
+   "in": "far wall",
+   "axisStoppedAt": null
+  },
+  {
+   "name": "temple-front",
+   "lands": [
+    -3.54,
+    27.22
+   ],
+   "radiusM": 1.2,
+   "shows": "kit/02-SUBJECT.md, Light by area, area 2: gold-white shafts through the fog across the temple front",
+   "asked": [
+    -4.5,
+    26.5
+   ],
+   "free": true,
+   "gap": [
+    9.33,
+    8.9,
+    -8.2
+   ],
+   "in": "far wall",
+   "axisStoppedAt": [
+    0.3,
+    1.8,
+    16.6
+   ]
+  },
+  {
+   "name": "left",
+   "lands": [
+    -6.0,
+    33.5
+   ],
+   "radiusM": 1.0,
+   "shows": "LOOK: the faint rays at the upper left",
+   "asked": [
+    -6.0,
+    33.5
+   ],
+   "free": true,
+   "gap": [
+    9.16,
+    10.69,
+    -8.2
+   ],
+   "in": "far wall",
+   "axisStoppedAt": [
+    -4.4,
+    0.1,
+    29.1
+   ]
+  },
+  {
+   "name": "far-left",
+   "lands": [
+    -8.0,
+    24.5
+   ],
+   "radiusM": 1.1,
+   "shows": "LOOK: the pale light behind the left heads",
+   "asked": [
+    -8.0,
+    24.5
+   ],
+   "free": true,
+   "gap": [
+    3.88,
+    8.13,
+    -8.2
+   ],
+   "in": "far wall",
+   "axisStoppedAt": null
+  },
+  {
+   "name": "water-left",
+   "lands": [
+    -3.6,
+    44.2
+   ],
+   "radiusM": 0.9,
+   "shows": "LOOK: the lit duckweed at the lower left",
+   "asked": [
+    -3.6,
+    44.2
+   ],
+   "free": true,
+   "gap": [
+    15.44,
+    13.75,
+    -8.2
+   ],
+   "in": "far wall",
+   "axisStoppedAt": null
+  },
+  {
+   "name": "landing-1",
+   "lands": [
+    5.96,
+    60.72
+   ],
+   "radiusM": 1.4,
+   "shows": "kit/02-SUBJECT.md, Light by area, area 1: broad shafts through the fog (no picture opened for it)",
+   "asked": [
+    5.0,
+    60.0
+   ],
+   "free": true,
+   "gap": [
+    26.6,
+    15.0,
+    3.93
+   ],
+   "in": "roof",
+   "axisStoppedAt": null
+  },
+  {
+   "name": "landing-2",
+   "lands": [
+    3.46,
+    69.38
+   ],
+   "radiusM": 1.2,
+   "shows": "kit/02-SUBJECT.md, Light by area, area 1 (no picture opened for it)",
+   "asked": [
+    -1.0,
+    66.0
+   ],
+   "free": true,
+   "gap": [
+    24.1,
+    15.0,
+    12.59
+   ],
+   "in": "roof",
+   "axisStoppedAt": [
+    9.6,
+    3.6,
+    52.4
+   ]
+  }
+ ],
+ "check": {
+  "points": 4000,
+  "seeTheSun": 184,
+  "ofThoseOutsideEveryShaft": 9,
+  "note": "points by the seed between the water and 6 m over the outside areas; rays against the shapes of this script and the plain solids of the other outside things of world/layout.json; outside means more than a shaft radius and 1.5 m from every axis"
+ }
+}
