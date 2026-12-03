@@ -1,6 +1,7 @@
 // The picture side of the rough cut, by code alone: a window of a picture is brought down to the size
 // of the preview, and the first pick-up message is laid over it as floating words. No picture is shown
-// larger than its own pixels, and nothing else is ever drawn on one.
+// larger than its own pixels, and nothing else is ever drawn on one. The label of a shot stands in a
+// plain band under the picture, never across it (kit/05-ARCHITECTURE.md, Rendering).
 // kit/08-BUILD-ORDER.md, Phase 1, step 4. Only whole-number and plain float sums here, so the same
 // cut list gives the same frames each time.
 import { windowAt, moveEnds, windowPx } from './cut-core.mjs';
@@ -183,17 +184,77 @@ export function holdsStill(shot) {
  * One frame of a shot. `picture` is {data, width, height, channels: 3}; `words` is null or
  * {letters, shadow, look} with the masks at the picture's size.
  */
-export function shotFrame(shot, picture, preview, i, framesPerBeat, words = null) {
+export function shotFrame(shot, picture, preview, i, framesPerBeat, words = null, label = null) {
   const win = shotWindow(shot, preview, i);
-  const frame = resample(picture, win, preview);
+  // With a label the picture is set in its rectangle above the band; the window keeps the shape of the preview.
+  const size = label ? { width: label.layout.picture.width, height: label.layout.picture.height } : preview;
+  const frame = resample(picture, win, size);
   if (shot.message && words) {
     const strength = messageStrength(shot.message, i, framesPerBeat);
     if (strength > 0) {
-      const one = (data) => resample({ data, width: picture.width, height: picture.height, channels: 1 }, win, preview);
+      const one = (data) => resample({ data, width: picture.width, height: picture.height, channels: 1 }, win, size);
       layWords(frame, one(words.letters), one(words.shadow), words.look, strength);
     }
   }
+  return label ? setOverBand(frame, preview, label) : frame;
+}
+
+/** The label of a shot: its id as the cut list has it; then the name of its picture in `keys` and its bars. */
+export function labelText(shot, idAlone = false) {
+  if (typeof shot.id !== 'string' || !shot.id) throw new Error('a shot with no id has no label');
+  return idAlone ? shot.id : `${shot.id}   ${shot.picture}   ${shot.bars} ${shot.bars === 1 ? 'bar' : 'bars'}`;
+}
+
+/**
+ * Where the picture and the band of the label stand in a frame of the preview's size. The band lies under
+ * the picture, across the whole width, and is `bandPart` of the frame's height. The picture keeps the
+ * shape of the frame to the pixel, stands at the top and in the middle, and what is left at its two sides
+ * is the same plain ground as the band. Throws where the shape could not be kept.
+ */
+export function labelLayout(preview, bandPart) {
+  const band = preview.height * bandPart;
+  if (!(bandPart > 0 && bandPart < 1) || !Number.isInteger(band)) throw new Error(`a band of ${bandPart} of ${preview.height} pixels is not a whole number of pixels`);
+  const height = preview.height - band;
+  if ((preview.width * height) % preview.height !== 0) throw new Error(`a picture ${height} pixels high does not keep the shape of ${preview.width}x${preview.height} to the pixel`);
+  const width = (preview.width * height) / preview.height;
+  if ((preview.width - width) % 2 !== 0) throw new Error(`a picture ${width} pixels wide cannot stand in the middle of ${preview.width} pixels`);
+  return { picture: { x: (preview.width - width) / 2, y: 0, width, height }, band: { x: 0, y: height, width: preview.width, height: band } };
+}
+
+/**
+ * A frame of the preview's size: the plain ground, the picture (rgb bytes at the size of its rectangle)
+ * set in its rectangle unchanged, and the label's letters in the band under it. `label` is
+ * {layout, ground, letters, mask}; the mask is one channel at the band's size, so that no letter of the
+ * label can reach the picture.
+ */
+export function setOverBand(picture, preview, label) {
+  const { layout, ground, letters, mask } = label;
+  const { picture: at, band } = layout;
+  if (picture.length !== at.width * at.height * 3) throw new Error(`the picture is ${picture.length} bytes; its rectangle of ${at.width}x${at.height} takes ${at.width * at.height * 3}`);
+  if (mask.length !== band.width * band.height) throw new Error(`the mask of the label is ${mask.length} bytes; the band of ${band.width}x${band.height} takes ${band.width * band.height}`);
+  if (at.y + at.height > band.y) throw new Error('the band of the label does not lie under the picture');
+  const frame = new Uint8Array(preview.width * preview.height * 3);
+  for (let i = 0; i < frame.length; i += 3) { frame[i] = ground[0]; frame[i + 1] = ground[1]; frame[i + 2] = ground[2]; }
+  for (let y = 0; y < at.height; y += 1) frame.set(picture.subarray(y * at.width * 3, (y + 1) * at.width * 3), ((at.y + y) * preview.width + at.x) * 3);
+  for (let y = 0; y < band.height; y += 1) {
+    for (let x = 0; x < band.width; x += 1) {
+      const a = mask[y * band.width + x] / 255;
+      if (a === 0) continue;
+      const i = ((band.y + y) * preview.width + band.x + x) * 3;
+      for (let c = 0; c < 3; c += 1) frame[i + c] = Math.round(ground[c] * (1 - a) + letters[c] * a);
+    }
+  }
   return frame;
+}
+
+/**
+ * Whether the letters of a label (their box in the band's mask, from boxOf) fit: under the picture's width,
+ * and with `clear` pixels of plain ground above and below them inside the band.
+ */
+export function labelFits(box, layout, clear) {
+  if (!box) return false;
+  const { picture, band } = layout;
+  return box.x0 >= picture.x && box.x1 <= picture.x + picture.width - 1 && box.y0 >= clear && box.y1 <= band.height - 1 - clear;
 }
 
 /** Whether the box of the words lies inside the window of the shot on each frame the words are seen. */

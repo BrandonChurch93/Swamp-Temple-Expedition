@@ -4,7 +4,7 @@ import { parentPort, workerData } from 'node:worker_threads';
 import { execFileSync } from 'node:child_process';
 import { shotFrame } from './animatic-core.mjs';
 
-const { shots, preview, framesPerBeat, words, root } = workerData;
+const { shots, preview, framesPerBeat, words, root, labels, labelLook } = workerData;
 const pictures = new Map();
 
 function pictureOf(shot) {
@@ -22,7 +22,8 @@ parentPort.on('message', ({ job, shot: index, from, to }) => {
   const shot = shots[index];
   const picture = pictureOf(shot);
   const size = preview.width * preview.height * 3;
+  const label = labels ? { ...labelLook, mask: labels[index] } : null;
   const out = new Uint8Array(size * (to - from + 1));
-  for (let i = from; i <= to; i += 1) out.set(shotFrame(shot, picture, preview, i, framesPerBeat, shot.message ? words : null), (i - from) * size);
+  for (let i = from; i <= to; i += 1) out.set(shotFrame(shot, picture, preview, i, framesPerBeat, shot.message ? words : null, label), (i - from) * size);
   parentPort.postMessage({ job, frames: out }, [out.buffer]);
 });
