@@ -10,7 +10,7 @@ import { FrameRenderer, type DrawableScene } from '../core/renderer.ts';
 import { isTierName, samplesOf, shutterSeconds, type TierName } from '../core/sampler.ts';
 import { nearest, presetList, type Preset } from './presets.ts';
 import { afterRest, followDisplay, stopwatch } from './realtime.ts';
-import { fittedSize, WINDOW_CAPS, windowBuffer } from './window.ts';
+import { fittedSize, windowBuffer } from './window.ts';
 
 /** How long a window's size must rest before the buffers are made anew at it, in milliseconds. */
 const RESIZE_REST_MS = 150;
@@ -121,6 +121,8 @@ export async function startShowcase(o: StartOptions): Promise<void> {
   // How the canvas is shown. In the modes a visitor sees (live, autopilot) the drawing fills the window and
   // is drawn at the size it is shown. In capture and probe the picture keeps its fixed size and is fitted.
   const fillsWindow = mode === 'live' || mode === 'autopilot';
+  // The two caps of the buffer in a window, from the config (formats.window).
+  const windowCaps = { maxPixelRatio: config.formats.window.maxPixelRatio, maxPixels: config.formats.window.maxPixels };
   const stage = canvas!.parentElement ?? document.body;
   let buffersNew = true;
   /** capture and probe: centred by the page's style, fitted inside the window, never larger than its own pixels. */
@@ -137,7 +139,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     canvas!.style.height = '100%';
     // A window of no size (a hidden tab on some machines): the buffers stay as they are until it has one.
     if (!(cssWidth > 0) || !(cssHeight > 0)) return false;
-    const buffer = windowBuffer(cssWidth, cssHeight, window.devicePixelRatio, { ...WINDOW_CAPS, maxSide: renderer!.maxSide });
+    const buffer = windowBuffer(cssWidth, cssHeight, window.devicePixelRatio, { ...windowCaps, maxSide: renderer!.maxSide });
     if (buffer.width === renderer!.width && buffer.height === renderer!.height && format.name === 'window') return false;
     // setSize disposes the old targets before it makes the new ones; the scene's own follow at its next draw.
     renderer!.setSize(buffer.width, buffer.height);
@@ -218,7 +220,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
         tickHz: config.clock.tickHz,
         physicsSubsteps: config.clock.physicsSubsteps,
         format: { ...format },
-        window: fillsWindow ? { fills: true, cssWidth: stage.clientWidth, cssHeight: stage.clientHeight, devicePixelRatio: window.devicePixelRatio, caps: { ...WINDOW_CAPS } } : { fills: false },
+        window: fillsWindow ? { fills: true, cssWidth: stage.clientWidth, cssHeight: stage.clientHeight, devicePixelRatio: window.devicePixelRatio, caps: { ...windowCaps } } : { fills: false },
         formats: { preview: { ...config.formats.preview }, sceneStill: { ...config.formats.sceneStill }, final },
         tier: { name: tier, samples: tierSamples() },
         tiers: { rough: config.tiers.rough.samples, preview: config.tiers.preview.samples, film: config.tiers.film.samples },

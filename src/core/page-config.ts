@@ -11,7 +11,13 @@ export interface PageConfig {
   name: string;
   seed: number;
   clock: { tickHz: number; physicsSubsteps: number; captureFps: number; maxCatchUpTicks: number };
-  formats: { preview: { width: number; height: number; fps: number }; sceneStill: { width: number; height: number }; captureFovDegrees: number };
+  formats: {
+    preview: { width: number; height: number; fps: number };
+    sceneStill: { width: number; height: number };
+    /** The caps of the drawing buffer where the drawing fills the window (live and autopilot). */
+    window: { maxPixelRatio: number; maxPixels: number };
+    captureFovDegrees: number;
+  };
   tiers: { rough: { samples: number }; preview: { samples: number }; film: { samples: number } };
   film: { fps: number; shutterDegrees: number; finalResolution: string };
   walk: { eyeHeightM: number };
@@ -32,6 +38,9 @@ export interface PageData {
   hashes: { layout: string | null; inventory: string | null };
 }
 
+/** The smallest side a picture may have, in pixels (src/core/renderer.ts refuses a smaller one). */
+export const SMALLEST_SIDE = 16;
+
 /** The keys of the cut that hold one value, by their path, with the type each must have. */
 export const PAGE_PATHS: Record<string, 'number' | 'string'> = {
   name: 'string',
@@ -45,6 +54,8 @@ export const PAGE_PATHS: Record<string, 'number' | 'string'> = {
   'formats.preview.fps': 'number',
   'formats.sceneStill.width': 'number',
   'formats.sceneStill.height': 'number',
+  'formats.window.maxPixelRatio': 'number',
+  'formats.window.maxPixels': 'number',
   'formats.captureFovDegrees': 'number',
   'tiers.rough.samples': 'number',
   'tiers.preview.samples': 'number',

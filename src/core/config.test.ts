@@ -105,6 +105,15 @@ describe('startup fails loudly on', () => {
   it('a formats.preview.fps that is not clock.captureFps', () => {
     expect(codes((r) => { r.formats.preview.fps = 60; })).toContain('preview-fps');
   });
+  it('a cap of the window that is missing or is no cap', () => {
+    expect(codes((r) => { delete r.formats.window; })).toContain('missing-key');
+    expect(codes((r) => { delete r.formats.window.maxPixels; })).toContain('missing-key');
+    expect(codes((r) => { r.formats.window.maxPixelRatio = 0.5; })).toContain('window-caps');
+    expect(codes((r) => { r.formats.window.maxPixelRatio = '2'; })).toContain('window-caps');
+    expect(codes((r) => { r.formats.window.maxPixels = 100; })).toContain('window-caps');
+    expect(codes((r) => { r.formats.window.maxPixels = 1000.5; })).toContain('window-caps');
+    expect(codes((r) => { r.formats.window.maxPixelRatio = 1; r.formats.window.maxPixels = 256; })).toEqual([]);
+  });
   it('a film.bodySeconds over film.maxSeconds', () => {
     expect(codes((r) => { r.film.bodySeconds = r.film.maxSeconds + 1; })).toContain('film-body');
   });

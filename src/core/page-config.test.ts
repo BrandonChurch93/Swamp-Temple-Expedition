@@ -31,6 +31,14 @@ describe('the cut of the config that the page carries', () => {
     expect(Object.keys(cut).sort()).toEqual(['clock', 'film', 'formats', 'name', 'seed', 'tiers', 'units', 'views', 'walk']);
   });
 
+  it('carries the two caps of the window, which the page reads, and not their note', () => {
+    expect(Object.keys(PAGE_PATHS)).toContain('formats.window.maxPixelRatio');
+    expect(Object.keys(PAGE_PATHS)).toContain('formats.window.maxPixels');
+    expect(cut.formats.window).toEqual({ maxPixelRatio: whole.formats.window.maxPixelRatio, maxPixels: whole.formats.window.maxPixels });
+    expect(typeof whole.formats.window.note).toBe('string');
+    expect(Object.keys(cut.formats).sort()).toEqual(['captureFovDegrees', 'preview', 'sceneStill', 'window']);
+  });
+
   it('holds no note, no quoted words, no address and no name of a service', () => {
     const keys: string[] = [];
     const strings: string[] = [];
@@ -71,6 +79,7 @@ describe('reading the cut strictly', () => {
     expect(() => open.elevenlabs).toThrow(/no key `config\.elevenlabs`/);
     expect(() => open.walk.walkSpeedMps).toThrow(/no key `config\.walk\.walkSpeedMps`/);
     expect(() => open.formats.note).toThrow(/no key `config\.formats\.note`/);
+    expect(() => open.formats.window.note).toThrow(/no key `config\.formats\.window\.note`/);
     expect(() => open.tiers.film.what).toThrow(/no key `config\.tiers\.film\.what`/);
     expect(() => open.units.nosuchunit).toThrow(/no key `config\.units\.nosuchunit`/);
     expect(() => { open.seed = 1; }).toThrow(/read only/);
