@@ -2,9 +2,9 @@
 
 A walk-through adventure in virtual reality, and the film made from it. The walker lands in a drowned swamp at last light, cuts a way into a temple the jungle has swallowed, takes the jade idol at its heart, and gets out as the swamp takes the temple back.
 
-It is a web page built on three.js through Meta's Immersive Web SDK. A visitor walks it at a desktop with mouse and keys, or enters the same page from a headset through WebXR. This repo holds the showcase version: the world at the highest picture quality, and a film of at most 180 seconds recorded from that world. The version that runs smoothly on Quest headsets is a later stage with its own plan.
+It is a web page built on three.js, in the build of it that Meta's Immersive Web SDK is pinned to; a headset is entered through WebXR itself, and the SDK is installed and is not in the page. A visitor walks it at a desktop with mouse and keys, or enters the same page from a headset through WebXR. This repo holds the showcase version: the world at the highest picture quality, and a film of at most 180 seconds recorded from that world. The version that runs smoothly on Quest headsets is a later stage with its own plan.
 
-Stage: the build is running. It began on Dec 2, 2026. The world itself is not built yet: the page draws a heavy test scene, a stand-in made of plain test pieces, so that the tools, the timings and the hosting could be measured first. Nothing of the stand-in ships.
+Stage: the build is running. It began on Dec 2, 2026. The world itself is not built yet: to a visitor the page draws the whole way in grey stand-ins, plain shapes that hold the places of its eleven areas, the hands and the two creatures. The heavy test scene of the first days, made of plain test pieces, is kept for measuring the tools and the timings. Nothing of a stand-in ships.
 
 The build's log is `kit/PROGRESS.md`. The plan is the kit: `AGENTS.md`, `kit/`, `config/showcase.json`, `world/` and `sound/`.
 
