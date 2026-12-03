@@ -21,9 +21,10 @@ export function flooded(b: AreaBuilder): void {
   holds.push(open);
 
   const down = b.act(b.earlier('roots', 'far'), 'walk', foot);
-  const duck = b.act(foot, 'duck', under);
-  const up = b.act(under, 'rise', foot);
-  const rise = b.act(under1, 'rise', holds[1]);
+  // The head under the water and up again: one place, so the walker's eyes against the water's surface tell the two acts (types.ts, ActRow.head).
+  const duck = b.act(foot, 'duck', under, { head: 'under' });
+  const up = b.act(under, 'rise', foot, { head: 'up' });
+  const rise = b.act(under1, 'rise', holds[1], { head: 'up' });
   const order = { point: '3', reading: `${n} rings; the table takes their turn from the order of the stops of the path in world/layout.json, which stands for the order the murals show. Nothing in the table asks that the murals were uncovered first`, ruled: false };
   const outOfTurn = {
     point: 'the manager\'s call on a ring pulled out of its turn, Dec 2, 2026, 10:03 PM MT, as the lead passed it on, and inside it the lead\'s ruling of 10:05 PM MT on the ring let go', ruled: true,
@@ -57,7 +58,7 @@ export function flooded(b: AreaBuilder): void {
     point: 'the manager\'s call on the far door, Dec 2, 2026, 10:26 PM MT, as the lead passed it on', ruled: true,
     reading: `the cue's words follow the layout. world/layout.json has "${b.layoutWords(door, 'Travel')}", and the sound list has ${b.cueWords('Far door opens')}, the manager's words for the cue, which the list holds since addendum 007 (rule 14). The row stays, set off when the last catch holds`,
     where: ['| Ring heads and the far door |'],
-  });
+  }, b.unitSeconds('doorSinkSeconds'));
 
   // The cues. A pull is the hand's: the ring is grabbed, pulled and let go; the wall answers with a catch or with all of them.
   b.sound(down, 'Wading, waist-deep');

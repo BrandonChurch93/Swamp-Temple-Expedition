@@ -24,6 +24,8 @@ interface Index {
   beatsByAct: Map<string, BeatRow[]>;
   beatsByState: Map<string, BeatRow[]>;
   setBackFor: Map<string, SetBackRow>;
+  /** For the id of a set-back: the creature whose fight it is, where a hit on one is landed in a state of its obstacle. */
+  fightOf: Map<string, string>;
   messages: Map<string, MessageRow>;
   /** For a state: the places that the walker's own rows lead to from it, itself among them. */
   reach: Map<string, Set<string>>;
@@ -39,7 +41,7 @@ function push<K, V>(map: Map<K, V[]>, key: K, value: V): void {
 function indexOf(table: WalkTable): Index {
   let ix = indexes.get(table);
   if (ix) return ix;
-  ix = { states: new Map(), actsFrom: new Map(), tools: new Map(), mechanismsBy: new Map(), beatsByAct: new Map(), beatsByState: new Map(), setBackFor: new Map(), messages: new Map(), reach: new Map() };
+  ix = { states: new Map(), actsFrom: new Map(), tools: new Map(), mechanismsBy: new Map(), beatsByAct: new Map(), beatsByState: new Map(), setBackFor: new Map(), fightOf: new Map(), messages: new Map(), reach: new Map() };
   for (const a of table.areas) {
     for (const s of a.states) ix.states.set(s.id, s);
     for (const r of a.acts) push(ix.actsFrom, r.from, r);
@@ -49,6 +51,10 @@ function indexOf(table: WalkTable): Index {
     for (const m of a.messages) ix.messages.set(m.id, m);
   }
   for (const t of table.tools) ix.tools.set(t.id, t);
+  for (const a of table.areas) for (const r of a.acts) {
+    const sb = r.hits === undefined ? undefined : ix.setBackFor.get(r.from);
+    if (sb && r.hits !== undefined) ix.fightOf.set(sb.id, r.hits);
+  }
   indexes.set(table, ix);
   return ix;
 }
@@ -110,6 +116,11 @@ function outOfReach(table: WalkTable, ix: Index, w: Walker, events: WalkEvent[])
 
 function handsFull(table: WalkTable, w: Walker, without?: string): number {
   return table.tools.reduce((n, t) => n + (t.id !== without && w.tools[t.id] === 'hand' ? t.hands : 0), 0);
+}
+
+/** The creature whose fight a set-back starts again: the one a hit is landed on in a state of the set-back's obstacle. None for every other set-back. */
+export function fightOf(table: WalkTable, setBack: string): string | null {
+  return indexOf(table).fightOf.get(setBack) ?? null;
 }
 
 /** The hits the creature takes to fall in this fight: between the config's fewest and most, drawn from the seed. */
@@ -301,9 +312,10 @@ export function step(table: WalkTable, walker: Walker, input: Input): StepResult
     const sb = ix.setBackFor.get(row.from);
     if (!sb) return refuse(walker, 'no set-back belongs to this state');
     events.push({ kind: 'setBack', id: sb.id, to: sb.to, point: sb.point, flashSeconds: table.numbers.flashSeconds, cue: sb.cue, returnCue: table.numbers.returnCue });
-    // A fight starts again with the creature whole, and the tools come back with the walker.
-    w.hits = 0;
-    w.fight += 1;
+    // Only a creature's own set-back starts its fight again with the creature whole: the hits landed do not count,
+    // and the hits to its fall are drawn anew. Every other set-back leaves both as they stand, so the count a fight
+    // draws does not hang on what got the walker elsewhere (the lead's ruling of Dec 3, 2026, 5:08 AM MT).
+    if (ix.fightOf.has(sb.id)) { w.hits = 0; w.fight += 1; }
     // The tools and the idol come back with the walker. The disc is neither: in the hands it stays there, down it stays
     // where it was set down, out of reach it comes back by messages.returnSeconds (the lead's reading, on the row of the crossing's fall).
     for (const t of table.tools) {
