@@ -164,12 +164,13 @@
    "piece": "cut",
    "file": "vine-curtain-across-the-boardwalk.cut.glb",
    "materials": [
-    "canopy-leaf",
+    "cut-vine-wood",
     "leafy-door-vines",
-    "swamp-trunk-bark"
+    "swamp-trunk-bark",
+    "vine-leaf"
    ],
-   "triangles": 50772,
-   "bytes": 3477012,
+   "triangles": 38802,
+   "bytes": 3102100,
    "nodes": [
     {
      "node": "still",
@@ -2247,12 +2248,12 @@
    "piece": "whole",
    "file": "vine-curtain-across-the-boardwalk.whole.glb",
    "materials": [
-    "canopy-leaf",
     "leafy-door-vines",
-    "swamp-trunk-bark"
+    "swamp-trunk-bark",
+    "vine-leaf"
    ],
-   "triangles": 50732,
-   "bytes": 3335704
+   "triangles": 37916,
+   "bytes": 2852812
   }
  ],
  "maps": {
@@ -2312,6 +2313,112 @@
    },
    "from": "leafy-door-vines.generated.png",
    "reads": "colour: sRGB, 8 bits a channel, made out of a generated picture (pipeline/generated/boardwalk/RECIPE.md), laid over its own middle at the edges so that it repeats; the furrows of the picture are dark in it. normal and height: linear, made by script from the brightness of that colour sheet; the normal map has +y up in the map, in the tangent frame of the mesh; the height is 0 at the deepest and 1 at the highest, reliefM metres between. Row 0 of each file is v = 1; each sheet repeats."
+  },
+  "cut-vine-wood": {
+   "colour": "cut-vine-wood.colour.png",
+   "normal": "cut-vine-wood.normal.png",
+   "height": "cut-vine-wood.height.png",
+   "sizePx": 512,
+   "reliefSizePx": 512,
+   "tileM": [
+    0.1,
+    0.1
+   ],
+   "reliefM": 0.003,
+   "bytes": {
+    "colour": 437794,
+    "normal": 515621,
+    "height": 138832
+   },
+   "from": "cut-vine-wood.generated.png",
+   "reads": "colour: sRGB, 8 bits a channel, made out of a generated picture (pipeline/generated/boardwalk/RECIPE.md), laid over its own middle at the edges so that it repeats; the furrows of the picture are dark in it. normal and height: linear, made by script from the brightness of that colour sheet; the normal map has +y up in the map, in the tangent frame of the mesh; the height is 0 at the deepest and 1 at the highest, reliefM metres between. Row 0 of each file is v = 1; each sheet repeats."
+  },
+  "vine-leaf": {
+   "colour": "vine-leaf.colour.png",
+   "alpha": true,
+   "sizePx": [
+    1254,
+    1254
+   ],
+   "bytes": {
+    "colour": 1230912
+   },
+   "from": "vine-leaf.generated.png",
+   "cards": [
+    {
+     "uv": [
+      0.0,
+      0.5103668261562999,
+      0.33253588516746413,
+      1.0
+     ],
+     "px": [
+      417,
+      614
+     ]
+    },
+    {
+     "uv": [
+      0.33253588516746413,
+      0.5135566188197767,
+      0.5980861244019139,
+      1.0
+     ],
+     "px": [
+      333,
+      610
+     ]
+    },
+    {
+     "uv": [
+      0.5980861244019139,
+      0.5175438596491229,
+      0.8261562998405104,
+      1.0
+     ],
+     "px": [
+      286,
+      605
+     ]
+    },
+    {
+     "uv": [
+      0.0,
+      0.03349282296650713,
+      0.3078149920255183,
+      0.5103668261562999
+     ],
+     "px": [
+      386,
+      598
+     ]
+    },
+    {
+     "uv": [
+      0.3078149920255183,
+      0.044657097288676284,
+      0.5311004784688995,
+      0.5103668261562999
+     ],
+     "px": [
+      280,
+      584
+     ]
+    },
+    {
+     "uv": [
+      0.5311004784688995,
+      0.04864433811802238,
+      0.8819776714513556,
+      0.5103668261562999
+     ],
+     "px": [
+      440,
+      579
+     ]
+    }
+   ],
+   "reads": "colour: sRGB with alpha, 8 bits a channel: the sprigs of a generated picture (pipeline/generated/boardwalk/RECIPE.md) at their own size and with their own alpha, laid out again in rows so that each has a box to itself, the colour of the nearest leaf written under the clear pixels. cards: the box of each sprig as u0, v0, u1, v1 (row 0 of the file is v = 1) and its size in pixels. It does not repeat."
   }
  }
 }

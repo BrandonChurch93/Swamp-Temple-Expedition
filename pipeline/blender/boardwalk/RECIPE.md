@@ -6,7 +6,7 @@ Written Dec 3, 2026, 8:32 AM MT, by `scenes_near_builder`. `kit/06-ASSETS.md`, B
 
 The script imports `bpy`, so it is not on this branch (note of the lead, Dec 3, 2026, 7:46 AM MT, step 4). It lies on the branch `agent/scenes-near-bake`, which is never merged into `main`:
 
-- branch `agent/scenes-near-bake`, commit `b656c2e`
+- branch `agent/scenes-near-bake`, commit `56accfb`
 - `pipeline/blender/boardwalk/build.py`: the script
 - `pipeline/blender/boardwalk/shapes.json`: every shape number the script uses, each the build's starting number
 
