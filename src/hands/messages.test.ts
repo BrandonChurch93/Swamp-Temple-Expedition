@@ -13,9 +13,10 @@ import { wordsPlace } from '../walk/words.ts';
 import { drawing } from './draw.ts';
 import { HAND_NAMES, buildOf, letterHeightOf, type HandName } from './numbers.ts';
 import { apart, foundPose, gripPoint, sizeOf, solidOf, topOfThing } from './places.ts';
-import { lineLengthM, linePoints, shutWay, takeAt, wordsOf, type FarWords, type Message } from './messages.ts';
+import { lineLengthM, linePoints, shutWay, takeAt, takeWords, wordsOf, type FarWords, type Message } from './messages.ts';
 import { before, foundRound, readPlace } from './sight.ts';
 import { Walk, sources, ticksUntil, withLetterHeight } from './testing.ts';
+import { stepState, stillInputs } from '../walk/state.ts';
 
 const items = sources.config.messages.items as readonly { thing: string; take: string; dropped: string; leftBehind: string }[];
 const later = sources.config.messages.neededLater as readonly { thing: string; dropped: string }[];
@@ -184,7 +185,8 @@ describe('the words that tell the walker to take a thing', () => {
           };
           if (!inView(takenAt) || awayM(eyes) < roomM) continue;
           seen += 1;
-          for (const p of linePoints(w.world, takeAt(w.world, tool, m.text, tools, eyes), eyes, m.text)) expect(inView(p), `${m.id} from ${eyes.join(' ')}: the thing is in the view, its words are not`).toBe(true);
+          const stands = takeWords(w.world, tool, m.text, tools, eyes);
+          for (const p of linePoints(w.world, stands.at, eyes, m.text, stands.letterHeightM)) expect(inView(p), `${m.id} from ${eyes.join(' ')}: the thing is in the view, its words are not`).toBe(true);
         }
       }
       expect(seen, `${m.id}: steps with the thing in the view`).toBeGreaterThanOrEqual(wayIn.length - 1);
@@ -255,6 +257,92 @@ describe('the words that tell the walker to take a thing', () => {
         const near = Math.hypot(at[0] - pose.p[0], at[2] - pose.p[2]) < reach;
         expect(sameHeight && near, `${m.id} across the ${tool.name}`).toBe(false);
       }
+    }
+  });
+
+  it('grow no larger in the view past the reading place, stay beside their thing and follow no walker who passes it', () => {
+    // The lead's ruling of Dec 3, 2026, 5:30 AM MT, point 1. A walker walks straight on from the start, tick
+    // by tick, past both things and on until each lies reading distance behind him; he takes neither.
+    const w = new Walk();
+    const tools = carried(w);
+    const readM = w.world.table.numbers.readDistanceM;
+    const formats = (sources.config as unknown as { formats: { captureFovDegrees: number } }).formats;
+    const halfWide = Math.tan((formats.captureFovDegrees * Math.PI) / 360);
+    const grips = tools.map((tool) => gripPoint(w.world, tool, foundPose(w.world, tool)));
+    const planM = (a: readonly number[], b: readonly number[]): number => Math.hypot(a[0] - b[0], a[2] - b[2]);
+    const farM = (a: readonly number[], b: readonly number[]): number => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+    const sideOf = (eyes: Vec3, g: Vec3, p: readonly number[]): number => Math.sign((g[0] - eyes[0]) * (p[2] - eyes[2]) - (g[2] - eyes[2]) * (p[0] - eyes[0]));
+    // Where each line stands at its reading place: its side, and how far its middle is from the thing.
+    const atRead = tools.map((tool, i) => {
+      const eyes = readPlace(w.world, tool).eyes;
+      const stands = takeWords(w.world, tool, items[i].take, tools, eyes);
+      return { side: sideOf(eyes, grips[i], stands.at), outM: planM(stands.at, grips[i]), letterM: stands.letterHeightM, viewed: stands.letterHeightM / farM(eyes, stands.at) };
+    });
+    /** How far the far end of each line is from its thing at the reading place. */
+    const reachM = tools.map((tool, i) => atRead[i].outM + lineLengthM(w.world, items[i].take, atRead[i].letterM) / 2);
+    const count = tools.map(() => ({ ahead: 0, out: 0, behind: 0, smaller: 0 }));
+    const walked = { ...stillInputs(w.world), move: { forward: 1, right: 0, run: false } };
+    let passed = false;
+    for (let tick = 0; !passed; tick += 1) {
+      expect(tick, 'ticks of walking on').toBeLessThan(ticksUntil(w.world, 60));
+      const was = w.state.walker.feet;
+      w.state = stepState(w.world, w.state, walked).state;
+      const feet = w.state.walker.feet;
+      const stepM = planM(feet, was);
+      expect(stepM, `tick ${w.state.tick}: he walks on`).toBeGreaterThan(0);
+      const ahead = [(feet[0] - was[0]) / stepM, (feet[2] - was[2]) / stepM];
+      const eyes = w.state.walker.head.p;
+      const view = (p: readonly number[]): { aheadM: number; inView: boolean } => {
+        const aheadM = (p[0] - eyes[0]) * ahead[0] + (p[2] - eyes[2]) * ahead[1];
+        return { aheadM, inView: aheadM > 0 && Math.abs((p[0] - eyes[0]) * ahead[1] - (p[2] - eyes[2]) * ahead[0]) / aheadM < halfWide };
+      };
+      const drawn = drawing.draw(w.hands, w.state.tick, w.world).filter((t): t is Words => t.is === 'words');
+      passed = true;
+      for (const [i, item] of items.entries()) {
+        const m = message(w, `${item.thing}.take`);
+        const at = m.at as Vec3;
+        const from = `${m.id} at tick ${w.state.tick}`;
+        expect(m.showing, from).toBe(true);
+        // No larger in his view than at reading distance: nearer than that, a letter's height falls with the distance from his eyes.
+        const awayM = farM(eyes, at);
+        expect(m.letterHeightM, from).toBeCloseTo(engineLetterM * Math.min(1, awayM / readM), 12);
+        expect(m.letterHeightM / awayM, `${from}: larger in the view than at reading distance`).toBeLessThanOrEqual((engineLetterM / readM) * (1 + 1e-9));
+        expect(m.letterHeightM / awayM, `${from}: larger in the view than at its reading place`).toBeLessThanOrEqual(Math.max(atRead[i].viewed, engineLetterM / readM) * (1 + 1e-9));
+        if (m.letterHeightM < engineLetterM) count[i].smaller += 1;
+        // Beside its thing: at its height, across the way he looks at it, on the side it has at its reading
+        // place, its near end hands.build.wordsBesideM clear of the thing, and never farther out than there.
+        expect(at[1], from).toBe(grips[i][1]);
+        expect((at[0] - grips[i][0]) * (grips[i][0] - eyes[0]) + (at[2] - grips[i][2]) * (grips[i][2] - eyes[2]), from).toBeCloseTo(0, 9);
+        expect(sideOf(eyes, grips[i], at), `${from}: its side`).toBe(atRead[i].side);
+        expect(planM(at, grips[i]), from).toBeCloseTo(foundRound(w.world, tools[i]).radiusM + buildOf(w.world).wordsBesideM + lineLengthM(w.world, m.text, m.letterHeightM) / 2, 9);
+        expect(planM(at, grips[i]), `${from}: farther from its thing than at its reading place`).toBeLessThanOrEqual(atRead[i].outM * (1 + 1e-9));
+        // The engine is handed the line at that height.
+        expect(drawn.find((t) => t.id === m.id)?.letterHeightM, from).toBe(m.letterHeightM);
+        const thing = view(grips[i]);
+        const points = linePoints(w.world, at, eyes, m.text, m.letterHeightM);
+        if (planM(eyes, grips[i]) < readM) {
+          if (thing.inView) count[i].ahead += 1;
+          else count[i].out += 1;
+        }
+        // Never nearer to him than its thing: the words come no step after him.
+        expect(awayM, `${from}: nearer than its thing`).toBeGreaterThanOrEqual(farM(eyes, grips[i]));
+        if (thing.aheadM < -reachM[i]) {
+          // He has passed the thing by more than its line reaches from it at the reading place: the words
+          // stay behind with their thing, and no letter of them is before him.
+          count[i].behind += 1;
+          for (const p of points) expect(view(p).aheadM, `${from}: the words follow him`).toBeLessThan(0);
+        }
+        if (!(thing.aheadM < -reachM[i] && planM(eyes, grips[i]) > readM)) passed = false;
+      }
+    }
+    for (const [i, item] of items.entries()) {
+      expect(count[i].ahead, `${item.thing}: ticks past the reading place with the thing ahead`).toBeGreaterThan(0);
+      expect(count[i].out, `${item.thing}: ticks past the reading place with the thing out of the view`).toBeGreaterThan(0);
+      expect(count[i].behind, `${item.thing}: ticks with the thing well behind him`).toBeGreaterThan(0);
+      expect(count[i].smaller, `${item.thing}: ticks with smaller letters`).toBeGreaterThan(0);
+      // Far past the thing the line has the engine's letter height again, and both things still wait.
+      expect(message(w, `${item.thing}.take`).letterHeightM).toBe(engineLetterM);
+      expect(w.hands.things[item.thing].place).toBe(new Walk().hands.things[item.thing].place);
     }
   });
 
