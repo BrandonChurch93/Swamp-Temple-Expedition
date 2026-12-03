@@ -13,6 +13,7 @@ import { standInsOf, type Pose, type StandIn } from '../core/draw.ts';
 import { Random } from '../core/random.ts';
 import { passMaterial, type DrawableScene, type FrameRenderer, type GradeNumbers, type SampleContext } from '../core/renderer.ts';
 import { trianglesOf, type WorldPicture } from '../core/standins.ts';
+import { marchStepsOf } from './look.ts';
 import type { LookNumbers, Triple } from './look.ts';
 import { cutCards, cutOfSample } from './maps.ts';
 import { shoreMap, type ShoreFoot } from './shore.ts';
@@ -672,6 +673,8 @@ export class OutsideLook implements DrawableScene {
   private readonly water: THREE.Mesh;
   private readonly waterMaterial: THREE.ShaderMaterial;
   private readonly fogMaterial: THREE.RawShaderMaterial;
+  /** The steps of the march the fog's shader is compiled for now (`fog.marchStepsByTier`). */
+  private fogSteps: number;
   private readonly mirrorFog: THREE.FogExp2;
   private readonly clip: THREE.Plane;
   private readonly mirrorMatrix = new THREE.Matrix4();
@@ -817,7 +820,8 @@ export class OutsideLook implements DrawableScene {
 
     // The fog with the sun's shafts: the last pass, which also adds the sample to the frame.
     const fog = look.fog;
-    this.fogMaterial = passMaterial(fogFrag(fog.marchSteps), {
+    this.fogSteps = marchStepsOf(fog);
+    this.fogMaterial = passMaterial(fogFrag(this.fogSteps), {
       tColor: { value: null }, tDepth: { value: null }, tShadow: { value: null }, tNoise: { value: noise },
       uShadowMatrix: { value: new THREE.Matrix4() }, uInvViewProj: { value: new THREE.Matrix4() }, uCamPos: { value: new THREE.Vector3() },
       uResolution: { value: new THREE.Vector2(1, 1) }, uSunDir: { value: this.sunDir.clone() },
@@ -1012,7 +1016,14 @@ export class OutsideLook implements DrawableScene {
     this.mirrorFog.color.copy(colour(alone === null ? bank : [0, 0, 0]));
   }
 
-  beginFrame(frame: FrameRenderer, _seconds: number, _tierSamples: number): void {
+  beginFrame(frame: FrameRenderer, _seconds: number, _tierSamples: number, tier?: string): void {
+    // The one thing the name handed here changes in the look: how many steps the fog's march takes. Nothing else reads it.
+    const steps = marchStepsOf(this.facts.look.fog, tier);
+    if (steps !== this.fogSteps) {
+      this.fogSteps = steps;
+      this.fogMaterial.fragmentShader = fogFrag(steps);
+      this.fogMaterial.needsUpdate = true;
+    }
     const r = frame.renderer;
     this.camera.aspect = frame.width / frame.height;
     this.camera.updateProjectionMatrix();

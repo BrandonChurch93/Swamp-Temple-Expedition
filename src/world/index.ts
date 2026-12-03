@@ -43,7 +43,7 @@ export interface LookOut {
   readonly views: readonly string[];
   lights(tick: number, world: unknown): Readonly<Record<string, GroupLightOut>>;
   setPicture(picture: WorldPicture): void;
-  beginFrame(frame: FrameRenderer, seconds: number, tierSamples: number): void;
+  beginFrame(frame: FrameRenderer, seconds: number, tierSamples: number, tier?: string): void;
   drawSample(ctx: SampleContext, scene: LookSceneIn): void;
   dressModel(thing: unknown, object: THREE.Object3D): void;
   /** Resolves once no sheet of a dressed model is on its way (./maps.ts). It never rejects. */
@@ -176,10 +176,10 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
       thingsKey = key;
       outside.setPicture(picture);
     },
-    beginFrame(frame: FrameRenderer, seconds: number, tierSamples: number): void {
+    beginFrame(frame: FrameRenderer, seconds: number, tierSamples: number, tier?: string): void {
       if (!area?.outside) return;
       outside.setTime(seconds);
-      outside.beginFrame(frame, seconds, tierSamples);
+      outside.beginFrame(frame, seconds, tierSamples, tier);
     },
     drawSample(ctx: SampleContext, scene: LookSceneIn): void {
       const r = ctx.frame.renderer;

@@ -25,7 +25,7 @@ export interface LookNumbers {
   grade: { shadowTint: Triple; highlightTint: Triple; saturation: number; contrast: number; vignette: number; grain01: number };
   fog: {
     densityPerM: number; lowFalloffM: number; highShare01: number; noiseScalePerM: Triple; driftPerSecond: Triple;
-    noiseFloor01: number; noiseGain: number; marchSteps: number; maxDistanceM: number; sunScatter: number; skyScatter: number;
+    noiseFloor01: number; noiseGain: number; marchStepsByTier: Record<string, number>; maxDistanceM: number; sunScatter: number; skyScatter: number;
     forwardG: number; forwardShare01: number; wideG: number; wideShare01: number; noiseSide: number;
     noiseOctaveShares: Triple; noiseContrast: readonly [number, number];
     nearClearM: number; nearFullM: number; nearShare01: number;
@@ -197,6 +197,15 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
     if (!Number.isInteger(n) || n < least) throw new Error(`\`${key}\` of the look file is not a whole number of ${least} or more.`);
     return n;
   };
+  const wholeEach = (r: Reader, key: string, least: number): Record<string, number> => {
+    const each = r.numbers(key);
+    const names = Object.keys(each);
+    if (names.length === 0) throw new Error(`\`${key}\` of the look file names no tier.`);
+    for (const name of names) {
+      if (!Number.isInteger(each[name]) || each[name] < least) throw new Error(`\`${key}.${name}\` of the look file is not a whole number of ${least} or more.`);
+    }
+    return each;
+  };
   return {
     lightGroups: Object.fromEntries(lightGroups.map((name) => [name, group(name)])),
     sky: { ...group('sky'), groundColour: sky.triple('groundColour'), awayFromSunColour: sky.triple('awayFromSunColour') },
@@ -210,7 +219,7 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
     fog: {
       densityPerM: fog.number('densityPerM'), lowFalloffM: fog.number('lowFalloffM'), highShare01: fog.number('highShare01'),
       noiseScalePerM: fog.triple('noiseScalePerM'), driftPerSecond: fog.triple('driftPerSecond'), noiseFloor01: fog.number('noiseFloor01'),
-      noiseGain: fog.number('noiseGain'), marchSteps: whole(fog, 'marchSteps', 1), maxDistanceM: fog.number('maxDistanceM'),
+      noiseGain: fog.number('noiseGain'), marchStepsByTier: wholeEach(fog, 'marchStepsByTier', 1), maxDistanceM: fog.number('maxDistanceM'),
       sunScatter: fog.number('sunScatter'), skyScatter: fog.number('skyScatter'), forwardG: fog.number('forwardG'),
       forwardShare01: fog.number('forwardShare01'), wideG: fog.number('wideG'), wideShare01: fog.number('wideShare01'),
       noiseSide: whole(fog, 'noiseSide', 8), noiseOctaveShares: fog.triple('noiseOctaveShares'), noiseContrast: fog.pair('noiseContrast'),
@@ -254,4 +263,16 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
       byName: Object.fromEntries(byName.names().map((name) => [name, surface(name)])),
     },
   };
+}
+
+/**
+ * How many steps the march through the fog takes at a tier (`fog.marchStepsByTier` of the look file). The
+ * engine hands the tier's name at beginFrame. With no name the most steps of all are marched, so a caller
+ * that knows no tier draws as the best one does; a name the look file does not hold is a loud failure.
+ */
+export function marchStepsOf(fog: { marchStepsByTier: Readonly<Record<string, number>> }, tier?: string): number {
+  if (tier === undefined) return Math.max(...Object.values(fog.marchStepsByTier));
+  const steps = fog.marchStepsByTier[tier];
+  if (steps === undefined) throw new Error(`The look file gives no steps of the fog's march to the tier "${tier}": \`fog.marchStepsByTier\` names ${Object.keys(fog.marchStepsByTier).join(', ')}.`);
+  return steps;
 }
