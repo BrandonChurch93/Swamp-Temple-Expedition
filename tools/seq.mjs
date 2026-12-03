@@ -15,6 +15,9 @@
 //                   Without it the runs follow one another from frame 0 of the stand-in take, and the record says so.
 //   npm run seq -- --blockout --walk <file> --check       reads the file, opens that address, loads the take and draws
 //                   the first frame of each area it enters. It writes no frame and no preview: only its record.
+//   npm run seq -- --blockout --walk <file> --trial       tries the whole way on a take that walks a part of the route: the areas
+//                   it enters are drawn and encoded as the preview would be, into out/work/seq/blockout-trial/, under the name
+//                   tools.seq.blockout.trialFile. It is no preview: it takes no number, and its record says what it lacks.
 //   --seconds-per-area <s>   for a trial; the number of the build is tools.seq.blockout.secondsPerArea
 //
 // A frame is written as the drawing buffer gave it. Nothing is drawn on or across a frame: no label, no mark.
@@ -53,9 +56,12 @@ async function main() {
   // The take, and the runs of frames to draw.
   let take; let runs; let plan = null; let walkFile = null; let walkList = null;
   const check = Boolean(flags.check);
+  const trial = Boolean(flags.trial);
+  if (trial && (check || !(flags.blockout && typeof flags.walk === 'string'))) throw new Error('--trial goes with --blockout --walk <file> and without --check: it tries the way from a take file to the encoder on the areas the take enters');
+  if (trial && flags.number !== undefined) throw new Error('a trial takes no number: it is no preview (its file is named by tools.seq.blockout.trialFile)');
   if (check && !(flags.blockout && typeof flags.walk === 'string')) throw new Error('--check goes with --blockout --walk <file>: it proves that the file is read and that the page plays its take');
   if (flags.blockout) {
-    if (!check && typeof flags.number !== 'string') throw new Error('give the number of the preview, as in: npm run seq -- --blockout --number 03');
+    if (!check && !trial && typeof flags.number !== 'string') throw new Error('give the number of the preview, as in: npm run seq -- --blockout --number 03');
     const areas = routeAreas(config);
     const secondsPerArea = flags['seconds-per-area'] !== undefined ? Number(flags['seconds-per-area']) : settings.secondsPerArea;
     if (typeof flags.walk === 'string') {
@@ -66,8 +72,9 @@ async function main() {
       try { file = JSON.parse(readFileSync(walkFile, 'utf8')); } catch (error) { throw new Error(`${flags.walk} cannot be read as JSON: ${error.message}`); }
       const read = walkTakeOf(file, { format, name: flags.walk });
       take = read.take; walkList = read.list;
-      plan = blockoutPlan({ settings, areas, entries: read.entries, takeFrames: take.frames, secondsPerArea, whole: !check });
+      plan = blockoutPlan({ settings, areas, entries: read.entries, takeFrames: take.frames, secondsPerArea, whole: !check && !trial });
       console.log(`seq: read ${flags.walk} (${format}): preset ${take.preset}, seed ${take.seed}, ${take.inputs.length} inputs, ${take.frames} frames; first ticks: ${read.entries.map((e) => `${e.unit} ${e.tick}`).join(', ')}.`);
+      for (const s of plan.shared) console.log(`seq: NOTE: the walker enters ${s.next} sooner than ${secondsPerArea} s after ${s.unit}: ${s.frames} frames of the take stand in both runs and are seen twice.`);
       if (plan.notEntered.length) console.log(`seq: the take enters ${plan.runs.length} of the ${areas.length} areas of the route. Not entered: ${plan.notEntered.join(', ')}.`);
     } else {
       plan = blockoutPlan({ settings, areas, secondsPerArea });
@@ -85,7 +92,7 @@ async function main() {
   const faults = takeFaults(take);
   if (faults.length) throw new Error(`the take is not one the frame interface reads: ${faults.join('; ')}`);
 
-  const name = check ? 'blockout-check' : flags.blockout ? 'blockout' : typeof flags.name === 'string' ? flags.name.replace(/[^\w.-]+/g, '-') : `frames-${runs[0].from}-${runs[0].from + runs[0].count - 1}`;
+  const name = check ? 'blockout-check' : trial ? 'blockout-trial' : flags.blockout ? 'blockout' : typeof flags.name === 'string' ? flags.name.replace(/[^\w.-]+/g, '-') : `frames-${runs[0].from}-${runs[0].from + runs[0].count - 1}`;
   const outDir = rootPath(settings.folder, name);
   const framesDir = `${outDir}/frames`;
   rmSync(framesDir, { recursive: true, force: true });
@@ -124,7 +131,8 @@ async function main() {
         if (check) {
           // What the page says of its own state once the frame is drawn: the tick it stands at and the inputs its run holds.
           const state = await session.page.evaluate(() => window.showcase.state());
-          row.page = { tick: state.tick ?? null, inputsHeld: state.inputsRun ?? null, scene: state.scene ?? null };
+          // `tableAt` is the row of the walk's table the page's own walker stands in at that tick (state().walker.table.at), written down beside the area the file names; this tool does not judge it.
+          row.page = { tick: state.tick ?? null, inputsHeld: state.inputsRun ?? null, scene: state.scene ?? null, tableAt: state.walker?.table?.at ?? null };
           if (state.tick !== index * settings.ticksPerFrame) throw new Error(`frame ${index} of the take is tick ${index * settings.ticksPerFrame}; the page stands at tick ${state.tick}`);
         }
         frames.push(row);
@@ -142,7 +150,7 @@ async function main() {
     ...record, take: loaded, takeFile: typeof flags.take === 'string' ? flags.take : walkFile ? flags.walk : null,
     standInTake: !flags.take && !walkFile, walk: walkFile ? { list: walkList, address: query, world, notEntered: plan.notEntered } : null,
     check: check ? 'the first frame of each area the take enters was drawn and read back; no frame and no preview was written' : null,
-    runs, framesDrawn: frames.length, drawSeconds: +drawSeconds.toFixed(2),
+    runs, framesSeenTwice: plan && !check ? plan.shared : null, framesDrawn: frames.length, drawSeconds: +drawSeconds.toFixed(2),
     nothingDrawnAcross: 'each PNG is the drawing buffer of the page as it was read back; this tool draws nothing on a frame',
     frames,
   };
@@ -152,10 +160,10 @@ async function main() {
   let ok = true;
   if (check) {
     rmSync(framesDir, { recursive: true, force: true });
-    console.log(`seq: CHECK: the file is read and the page plays its take; the first frame of ${frames.length} areas was drawn (${frames.map((f) => `${f.unit} at frame ${f.frame}: the page at tick ${f.page.tick}`).join(', ')}). No frame and no preview is written.`);
+    console.log(`seq: CHECK: the file is read and the page plays its take; the first frame of ${frames.length} areas was drawn (${frames.map((f) => `${f.unit} at frame ${f.frame}: the page at tick ${f.page.tick}, its walker in the table's row ${f.page.tableAt ?? 'that the page does not name'}`).join(', ')}). No frame and no preview is written.`);
   } else if (flags.blockout) {
     const numbers = roughCutNumbers(config);
-    const file = `${outDir}/${previewName(settings.pattern, flags.number)}`;
+    const file = `${outDir}/${trial ? settings.trialFile : previewName(settings.pattern, flags.number)}`;
     execFileSync('ffmpeg', encodeArgs({ numbers, fps: settings.fps, frames: `${framesDir}/frame-%06d.png`, to: file }), { stdio: ['ignore', 'inherit', 'inherit'] });
     const measured = measureFilm(file);
     ok = measured.frames === frames.length && measured.width === settings.width && measured.height === settings.height;
@@ -164,7 +172,11 @@ async function main() {
       plan: { seconds: plan.seconds, secondsPerArea: plan.runs[0].count / settings.fps, areas: plan.runs.map((r) => r.unit), standIn: plan.standIn },
       encoder: { quality: numbers.quality, ...numbers.encoder, from: 'film.roughCut', file: numbers.file, fileFrom: 'tools.animatic.file' },
     };
-    console.log(`seq: the preview of the blockout walk: ${plan.runs.length} areas, ${plan.runs[0].count / settings.fps} s each${plan.standIn ? ', from the stand-in take: no walk and no area is in it yet' : ''}.`);
+    if (trial) {
+      out.trial = { is: 'a trial of the way from a take file to the encoder; it is no preview of the blockout walk and takes no number', areasDrawn: plan.runs.map((r) => r.unit), areasNotEntered: plan.notEntered };
+      console.log(`seq: TRIAL, no preview: the take enters ${plan.runs.length} areas of the route (${plan.runs.map((r) => r.unit).join(', ')})${plan.notEntered.length ? `; not entered: ${plan.notEntered.join(', ')}` : ''}.`);
+    }
+    console.log(`seq: ${trial ? 'the trial' : 'the preview of the blockout walk'}: ${plan.runs.length} areas, ${plan.runs[0].count / settings.fps} s each${plan.standIn ? ', from the stand-in take: no walk and no area is in it yet' : ''}.`);
     console.log(`seq: MEASURED with ffprobe: ${measured.frames} frames, ${measured.seconds} s, ${measured.width}x${measured.height} at ${measured.frameRate}; ${out.preview.bytes} bytes -> ${out.preview.file}`);
     if (!ok) console.log(`FAIL  the file does not hold the ${frames.length} frames drawn at ${settings.width}x${settings.height}`);
   }

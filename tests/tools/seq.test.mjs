@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { readConfig } from '../../tools/lib/config.mjs';
 import { roughCutNumbers } from '../../tools/lib/animatic-core.mjs';
 import { previewName } from '../../tools/lib/cut-core.mjs';
-import { blockoutPlan, encodeArgs, frameName, routeAreas, runOf, seqSettings, takeFaults, takeFormatOf, walkTakeOf, worldFaults } from '../../tools/lib/seq-core.mjs';
+import { blockoutPlan, encodeArgs, frameName, routeAreas, runOf, seqSettings, sharedFrames, takeFaults, takeFormatOf, walkTakeOf, worldFaults } from '../../tools/lib/seq-core.mjs';
 
 const config = readConfig();
 const settings = seqSettings(config);
@@ -16,7 +16,7 @@ describe('what seq reads of the config', () => {
     expect(settings).toEqual({
       folder: config.tools.seq.folder, tier: config.tools.seq.tier, format: config.tools.seq.format, width: format.width, height: format.height, fps: config.clock.captureFps,
       ticksPerFrame: config.clock.tickHz / config.clock.captureFps, secondsPerArea: config.tools.seq.blockout.secondsPerArea,
-      pattern: config.export.files[config.tools.seq.blockout.file],
+      pattern: config.export.files[config.tools.seq.blockout.file], trialFile: config.tools.seq.blockout.trialFile,
     });
     expect(config.tools.seq.note).toMatch(/starting/);
   });
@@ -32,6 +32,8 @@ describe('what seq reads of the config', () => {
     expect(() => seqSettings(changed)).toThrow(/tools\.seq\.blockout\.secondsPerArea/);
     changed = copy(); changed.tools.seq.tier = 'no such tier';
     expect(() => seqSettings(changed)).toThrow(/tools\.seq\.tier/);
+    changed = copy(); delete changed.tools.seq.blockout.trialFile;
+    expect(() => seqSettings(changed)).toThrow(/tools\.seq\.blockout\.trialFile/);
     changed = copy(); changed.tools.seq.blockout.file = 'no such file';
     expect(() => seqSettings(changed)).toThrow(/tools\.seq\.blockout\.file/);
     changed = copy(); changed.formats[config.tools.seq.format].fps += 1;
@@ -86,6 +88,18 @@ describe('a take', () => {
 
 describe('the plan of the preview of the blockout walk', () => {
   const count = Math.round(settings.secondsPerArea * settings.fps);
+  it('names the frames two runs share, where the walker enters the next area sooner than an area is given', () => {
+    // Three areas entered `count` frames apart share nothing; the second entered one frame sooner shares one frame with the first.
+    const ticks = (frame) => frame * settings.ticksPerFrame;
+    const three = areas.slice(0, 3);
+    const apart = blockoutPlan({ settings, areas: three, entries: three.map((a, i) => ({ unit: a.unit, tick: ticks(i * count) })) });
+    expect(apart.shared).toEqual([]);
+    const near = blockoutPlan({ settings, areas: three, entries: three.map((a, i) => ({ unit: a.unit, tick: ticks(i === 1 ? count - 1 : i * count) })) });
+    expect(near.shared).toEqual([{ unit: three[0].unit, next: three[1].unit, frames: 1 }]);
+    // Two areas entered at one tick share the whole run, and no more than it.
+    expect(sharedFrames([{ unit: 'a', from: 5, count }, { unit: 'b', from: 5, count }])).toEqual([{ unit: 'a', next: 'b', frames: count }]);
+    expect(sharedFrames([{ unit: 'a', from: 0, count }])).toEqual([]);
+  });
   const entries = areas.map((a, i) => ({ unit: a.unit, tick: i * 1000 + 1 }));
   it('gives every area of the route the seconds of the config from the tick the walker first enters it, in the order of the route', () => {
     const plan = blockoutPlan({ settings, areas, entries: [...entries].reverse() });
