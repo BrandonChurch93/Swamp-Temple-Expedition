@@ -220,6 +220,55 @@ describe('the built models of the boardwalk', () => {
     expect(low).toBeGreaterThan(0);
   });
 
+  it('keeps the wood of every stub clear of the walker through its whole swing: at no angle up to the one the table gives it does a point lower than his eyes come nearer to the middle line of the path than half his body', () => {
+    // A stub swings about its axis through the place it hangs from, never wider than `deg` of its row
+    // (`moves.test.ts` holds the code to that). Every angle from one end of the swing to the other is tried here.
+    const path = area.path.map((point) => [point.p[0], point.p[2]]);
+    const fromPath = (x: number, z: number): number => {
+      let least = Infinity;
+      for (let i = 0; i + 1 < path.length; i += 1) {
+        const dx = path[i + 1][0] - path[i][0]; const dz = path[i + 1][1] - path[i][1];
+        const s = Math.max(0, Math.min(1, ((x - path[i][0]) * dx + (z - path[i][1]) * dz) / (dx * dx + dz * dz)));
+        least = Math.min(least, Math.hypot(x - path[i][0] - s * dx, z - path[i][1] - s * dz));
+      }
+      return least;
+    };
+    const wood = (material: string): boolean => table.maps[material]?.alpha !== true;
+    const eyes = area.floor_y + config.walk.eyeHeightM;
+    const half = config.walk.bodyWidthM / 2;
+    const STEPS = 48; // angles tried from one end of a swing to the other
+    let stubs = 0; let low = 0; let nearest = Infinity;
+    for (const row of table.parts.filter((part) => part.nodes !== undefined)) {
+      const glb = readGlb(resolve(ROOT, folder, row.file));
+      for (const node of row.nodes ?? []) {
+        if (node.moves?.kind !== 'swing') continue;
+        stubs += 1;
+        const [ax, ay, az] = node.moves.axis; const o = node.at.p;
+        const points = pointsOf(glb, node.node, wood).map((p) => [p[0] - o[0], p[1] - o[1], p[2] - o[2]]);
+        let least = Infinity;
+        for (let step = 0; step <= STEPS; step += 1) {
+          const angle = ((node.moves.deg * Math.PI) / 180) * ((2 * step) / STEPS - 1);
+          const c = Math.cos(angle); const s = Math.sin(angle);
+          for (const [x, y, z] of points) {
+            // The turn of a point about an axis of length one (Rodrigues).
+            const d = (ax * x + ay * y + az * z) * (1 - c);
+            const py = o[1] + y * c + (az * x - ax * z) * s + ay * d;
+            if (py >= eyes) continue;
+            const px = o[0] + x * c + (ay * z - az * y) * s + ax * d;
+            const pz = o[2] + z * c + (ax * y - ay * x) * s + az * d;
+            least = Math.min(least, fromPath(px, pz));
+          }
+        }
+        if (least === Infinity) continue;
+        low += 1; nearest = Math.min(nearest, least);
+        expect(least, `${node.node}: its wood under his eyes at some angle of its swing of ${node.moves.deg} degrees, from the middle line of the path`).toBeGreaterThan(half);
+      }
+    }
+    expect(stubs).toBeGreaterThan(0);
+    expect(low).toBeGreaterThan(0);
+    expect(nearest).toBeGreaterThan(half);
+  });
+
   it('cuts every triangle that wears a sheet of cards out of one box of that sheet, so that a card shows one sprig or one tress and nothing of its neighbours', () => {
     let seen = 0;
     const worn = new Set<string>();
