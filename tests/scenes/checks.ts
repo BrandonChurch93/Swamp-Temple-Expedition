@@ -241,9 +241,10 @@ export function wayStates(): string[] {
 /**
  * The faults of a unit's vines against the table, at every state the route stands in: whole, solid, within reach
  * and drawn as the layout's one box in every state before the cut; cut, no solid, out of reach and drawn in
- * pieces in every state from the cut on. `slotOf` gives the vines' part of the unit's slot.
+ * pieces in every state from the cut on. `slotOf` gives the vines' part of the unit's slot. `drawnRight`, where a
+ * unit hands it in, judges the drawn things of the vines in place of the box and its pieces.
  */
-export function cutFaults(unit: string, slotOf: (slot: unknown) => CutSlot): string[] {
+export function cutFaults(unit: string, slotOf: (slot: unknown) => CutSlot, drawnRight?: (things: DrawList, cut: boolean) => boolean): string[] {
   const faults: string[] = [];
   const { row } = cutRow(world, unit);
   const way = wayStates();
@@ -261,6 +262,11 @@ export function cutFaults(unit: string, slotOf: (slot: unknown) => CutSlot): str
     if (solid.length === 1 && JSON.stringify(solid[0].shape) !== JSON.stringify(shapeOf(vines))) faults.push(`${stateId}: the solid is not the layout's box`);
     const reach = reachAt(world, state).filter((r) => r.unit === unit && r.part === part);
     if ((reach.length === 1) === wanted) faults.push(`${stateId}: ${reach.length} reach shapes of the vines`);
+    // A unit whose vines are a built model says itself how they are drawn before the cut and from it on.
+    if (drawnRight) {
+      if (!drawnRight(drawn(unit, state).filter((t) => (t as { part?: string }).part === part), wanted)) faults.push(`${stateId}: the vines are not drawn as the state says`);
+      return;
+    }
     const things = standInsOf(drawn(unit, state)).filter((t) => t.part === part);
     const whole = things.length === 1 && things[0].piece === undefined;
     const pieces = things.length === cutBuildOf(sources, unit).pieces && things.every((t) => t.piece !== undefined);

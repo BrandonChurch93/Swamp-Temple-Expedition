@@ -5,7 +5,7 @@ import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { ROOT } from '../../../tests/scenes/checks.ts';
 import { boundsOf, rayMeets, readGlb, trianglesOf } from '../../../tests/scenes/glb.ts';
-import { builtModels, modelsFolder, type ModelTable } from './models.ts';
+import { builtModels, modelsFolder, PIECES, standingModels, type ModelTable } from './models.ts';
 import { UNIT } from './system.ts';
 
 interface Solid { name: string; kind: string; centre: number[]; size: number[] }
@@ -27,6 +27,21 @@ const sun = layout.sun.on_arrival.direction_to_sun;
 const unitSun = sun.map((v) => v / Math.hypot(...sun));
 
 describe('the built models of the boardwalk', () => {
+  it('hands to the page the table the config names, and of a part in pieces the one piece its state says', () => {
+    const drawTs = resolve(ROOT, 'src', 'scenes', UNIT, 'draw.ts');
+    const tables = [...readFileSync(drawTs, 'utf8').matchAll(/from '([^']+\.json)'/g)].map((m) => resolve(drawTs, '..', m[1]));
+    expect(tables).toEqual([resolve(ROOT, tablePath)]);
+    const inPieces = table.parts.filter((row) => row.piece !== undefined);
+    expect(inPieces.length).toBeGreaterThan(0);
+    expect([...new Set(inPieces.map((row) => row.piece))].sort()).toEqual(Object.values(PIECES).sort());
+    const parts = new Set(things.map((thing) => thing.part));
+    for (const cut of [false, true]) {
+      const standing = standingModels(things, cut);
+      expect(standing.map((thing) => thing.part).sort()).toEqual([...parts].sort());
+      expect([...new Set(standing.filter((thing) => thing.piece !== undefined).map((thing) => thing.piece))]).toEqual([cut ? PIECES.cut : PIECES.whole]);
+    }
+  });
+
   it('names for every row of the bake a binary glTF 2 under public/ that the drawer reads as it stands, under the hosted size', () => {
     expect(table.unit).toBe(UNIT);
     expect(things.length).toBe(table.parts.length);

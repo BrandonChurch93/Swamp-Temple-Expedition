@@ -18,156 +18,343 @@
       "id": "boardwalk.bed-under-the-boardwalk",
       "name": "Bed under the boardwalk",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/boardwalk/draw.ts",
-          "src/scenes/standins.ts"
-        ]
+          "public/models/boardwalk/bed-under-the-boardwalk.glb",
+          "public/models/boardwalk/models.json",
+          "src/scenes/boardwalk/models.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-near-bake",
+          "commit": "fe0b732",
+          "path": "pipeline/blender/boardwalk/build.py"
+        }
       }
     },
     {
       "id": "boardwalk.boardwalk-bend-1",
       "name": "Boardwalk, bend 1",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/boardwalk/draw.ts",
-          "src/scenes/standins.ts"
-        ]
+          "public/models/boardwalk/boardwalk-bend-1.glb",
+          "public/models/boardwalk/models.json",
+          "src/scenes/boardwalk/models.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-near-bake",
+          "commit": "fe0b732",
+          "path": "pipeline/blender/boardwalk/build.py"
+        }
       }
     },
     {
       "id": "boardwalk.boardwalk-bend-2",
       "name": "Boardwalk, bend 2",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/boardwalk/draw.ts",
-          "src/scenes/standins.ts"
-        ]
+          "public/models/boardwalk/boardwalk-bend-2.glb",
+          "public/models/boardwalk/models.json",
+          "src/scenes/boardwalk/models.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-near-bake",
+          "commit": "fe0b732",
+          "path": "pipeline/blender/boardwalk/build.py"
+        }
       }
     },
     {
       "id": "boardwalk.boardwalk-last-run-to-the-break",
       "name": "Boardwalk, last run to the break",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/boardwalk/draw.ts",
-          "src/scenes/standins.ts"
-        ]
+          "public/models/boardwalk/boardwalk-last-run-to-the-break.glb",
+          "public/models/boardwalk/models.json",
+          "src/scenes/boardwalk/models.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-near-bake",
+          "commit": "fe0b732",
+          "path": "pipeline/blender/boardwalk/build.py"
+        }
       }
     },
     {
       "id": "boardwalk.vine-curtain-across-the-boardwalk",
       "name": "Vine curtain across the boardwalk",
       "method": "The hands and the tools",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/boardwalk/draw.ts",
-          "src/scenes/standins.ts"
-        ]
+          "public/models/boardwalk/vine-curtain-across-the-boardwalk.cut.glb",
+          "public/models/boardwalk/vine-curtain-across-the-boardwalk.whole.glb",
+          "public/models/boardwalk/models.json",
+          "src/scenes/boardwalk/models.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-near-bake",
+          "commit": "fe0b732",
+          "path": "pipeline/blender/boardwalk/build.py"
+        }
       }
     },
     {
       "id": "boardwalk.fallen-branch-across-the-planks",
       "name": "Fallen branch across the planks",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/boardwalk/draw.ts",
-          "src/scenes/standins.ts"
-        ]
+          "public/models/boardwalk/fallen-branch-across-the-planks.glb",
+          "public/models/boardwalk/models.json",
+          "src/scenes/boardwalk/models.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-near-bake",
+          "commit": "fe0b732",
+          "path": "pipeline/blender/boardwalk/build.py"
+        }
       }
     },
     {
       "id": "boardwalk.loose-plank-standing-on-end-at-the-break",
       "name": "Loose plank standing on end at the break",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/boardwalk/draw.ts",
-          "src/scenes/standins.ts"
-        ]
+          "public/models/boardwalk/loose-plank-standing-on-end-at-the-break.glb",
+          "public/models/boardwalk/models.json",
+          "src/scenes/boardwalk/models.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-near-bake",
+          "commit": "fe0b732",
+          "path": "pipeline/blender/boardwalk/build.py"
+        }
       }
     },
     {
       "id": "boardwalk.snapped-posts-at-the-break",
       "name": "Snapped posts at the break",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/boardwalk/draw.ts",
-          "src/scenes/standins.ts"
-        ]
+          "public/models/boardwalk/snapped-posts-at-the-break.glb",
+          "public/models/boardwalk/models.json",
+          "src/scenes/boardwalk/models.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-near-bake",
+          "commit": "fe0b732",
+          "path": "pipeline/blender/boardwalk/build.py"
+        }
       }
     },
     {
       "id": "boardwalk.near-trunk-left-of-the-break",
       "name": "Near trunk left of the break",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/boardwalk/draw.ts",
-          "src/scenes/standins.ts"
-        ]
+          "public/models/boardwalk/near-trunk-left-of-the-break.glb",
+          "public/models/boardwalk/models.json",
+          "src/scenes/boardwalk/models.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-near-bake",
+          "commit": "fe0b732",
+          "path": "pipeline/blender/boardwalk/build.py"
+        }
       }
     },
     {
       "id": "boardwalk.near-trunk-right-of-the-break",
       "name": "Near trunk right of the break",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/boardwalk/draw.ts",
-          "src/scenes/standins.ts"
-        ]
+          "public/models/boardwalk/near-trunk-right-of-the-break.glb",
+          "public/models/boardwalk/models.json",
+          "src/scenes/boardwalk/models.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-near-bake",
+          "commit": "fe0b732",
+          "path": "pipeline/blender/boardwalk/build.py"
+        }
       }
     },
     {
       "id": "boardwalk.trunk-boardwalk-left",
       "name": "Trunk, boardwalk left",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/boardwalk/draw.ts",
-          "src/scenes/standins.ts"
-        ]
+          "public/models/boardwalk/trunk-boardwalk-left.glb",
+          "public/models/boardwalk/models.json",
+          "src/scenes/boardwalk/models.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-near-bake",
+          "commit": "fe0b732",
+          "path": "pipeline/blender/boardwalk/build.py"
+        }
       }
     },
     {
       "id": "boardwalk.trunk-boardwalk-right",
       "name": "Trunk, boardwalk right",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/boardwalk/draw.ts",
-          "src/scenes/standins.ts"
-        ]
+          "public/models/boardwalk/trunk-boardwalk-right.glb",
+          "public/models/boardwalk/models.json",
+          "src/scenes/boardwalk/models.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-near-bake",
+          "commit": "fe0b732",
+          "path": "pipeline/blender/boardwalk/build.py"
+        }
+      }
+    },
+    {
+      "id": "boardwalk.canopy",
+      "name": "Canopy over the landing, the boardwalk, the crossing and the causeway, open where the shafts fall",
+      "method": "The places",
+      "state": "built",
+      "madeOf": {
+        "by": "script",
+        "files": [
+          "public/models/boardwalk/canopy.glb",
+          "public/models/boardwalk/models.json",
+          "src/scenes/boardwalk/models.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-near-bake",
+          "commit": "fe0b732",
+          "path": "pipeline/blender/boardwalk/build.py"
+        }
+      }
+    },
+    {
+      "id": "boardwalk.lianas",
+      "name": "Thick vines hanging beside the walk",
+      "method": "The places",
+      "state": "built",
+      "madeOf": {
+        "by": "script",
+        "files": [
+          "public/models/boardwalk/lianas.glb",
+          "public/models/boardwalk/models.json",
+          "src/scenes/boardwalk/models.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-near-bake",
+          "commit": "fe0b732",
+          "path": "pipeline/blender/boardwalk/build.py"
+        }
+      }
+    },
+    {
+      "id": "boardwalk.hanging-moss",
+      "name": "Hanging moss",
+      "method": "The places",
+      "state": "built",
+      "madeOf": {
+        "by": "script",
+        "files": [
+          "public/models/boardwalk/hanging-moss.glb",
+          "public/models/boardwalk/models.json",
+          "src/scenes/boardwalk/models.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-near-bake",
+          "commit": "fe0b732",
+          "path": "pipeline/blender/boardwalk/build.py"
+        }
+      }
+    },
+    {
+      "id": "boardwalk.reeds",
+      "name": "Reeds beside the walk",
+      "method": "The places",
+      "state": "built",
+      "madeOf": {
+        "by": "script",
+        "files": [
+          "public/models/boardwalk/reeds.glb",
+          "public/models/boardwalk/models.json",
+          "src/scenes/boardwalk/models.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-near-bake",
+          "commit": "fe0b732",
+          "path": "pipeline/blender/boardwalk/build.py"
+        }
+      }
+    },
+    {
+      "id": "boardwalk.bracket-fungus",
+      "name": "Bracket fungus on the trunks",
+      "method": "The places",
+      "state": "built",
+      "madeOf": {
+        "by": "script",
+        "files": [
+          "public/models/boardwalk/bracket-fungus.glb",
+          "public/models/boardwalk/models.json",
+          "src/scenes/boardwalk/models.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-near-bake",
+          "commit": "fe0b732",
+          "path": "pipeline/blender/boardwalk/build.py"
+        }
+      }
+    },
+    {
+      "id": "boardwalk.torn-planks-at-the-break",
+      "name": "Torn planks at the break",
+      "method": "The places",
+      "state": "built",
+      "madeOf": {
+        "by": "script",
+        "files": [
+          "public/models/boardwalk/torn-planks-at-the-break.glb",
+          "public/models/boardwalk/models.json",
+          "src/scenes/boardwalk/models.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-near-bake",
+          "commit": "fe0b732",
+          "path": "pipeline/blender/boardwalk/build.py"
+        }
       }
     }
   ]
