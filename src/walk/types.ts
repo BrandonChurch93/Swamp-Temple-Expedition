@@ -19,6 +19,16 @@ export interface OpenMark {
   where?: string[];
 }
 
+/**
+ * What a thing meets, where the world and not the table knows it (wood, stone, water, mud, reeds):
+ * the row names every cue it may set off, and the world gives the one of what was met, at the place of contact.
+ */
+export interface Meets {
+  what: string;
+  /** The id of the cue in the sound list. */
+  cue: string;
+}
+
 export interface StateRow {
   id: string;
   area: string;
@@ -67,6 +77,8 @@ export interface ActRow {
   turn?: 'right' | 'wrong';
   /** The way forward of messages.wayForward. */
   wayForward?: boolean;
+  /** The cues of the sound list that this act sets off, by their ids there. */
+  cues?: string[];
   open?: OpenMark;
 }
 
@@ -79,6 +91,8 @@ export interface MechanismRow {
   /** The inputs of the hands that set it off, in every state from this area on. */
   hands?: string[];
   changes: string;
+  /** The cues of the sound list that it sets off, by their ids there. */
+  cues?: string[];
   open?: OpenMark;
 }
 
@@ -91,6 +105,8 @@ export interface SetBackRow {
   /** What gets the walker: danger.causes[cause].what. */
   what: string;
   cue: string;
+  /** The cues it sets off: its own and the cue of the return (danger.returnCue). */
+  cues: string[];
   /** The states in which it can get the walker. */
   obstacle: string[];
   /** The state the walker is put back to. */
@@ -112,6 +128,8 @@ export interface MessageRow {
   area: string;
   shows: string;
   clears: string;
+  /** The cues it sets off; none while a message is floating words (messages.soundNote). */
+  cues?: string[];
   open?: OpenMark;
 }
 
@@ -127,7 +145,56 @@ export interface BeatRow {
   area: string;
   /** What sets it off: an act, or the walker coming to a state. */
   on: { act: string } | { state: string };
+  /** The cues of the sound list that the beat sets off, by their ids there. */
+  cues?: string[];
   open?: OpenMark;
+}
+
+/**
+ * An act that changes no state: the walker does it, the world answers, and the walk stays where it was.
+ * `holds`: in every state, or in the states named.
+ */
+export interface FreeRow {
+  /** `free:<verb>` or `free:<verb>:<thing>`. */
+  id: string;
+  verb: string;
+  thing?: string;
+  holds: 'every state' | string[];
+  needs?: Needs;
+  /** What it asks for that the table does not carry, in words. */
+  asks?: string;
+  /** The mechanism of world/inventory.json it belongs to, where that file has one for it. */
+  mechanism?: string;
+  /** What answers: the first words of its line in kit/02-SUBJECT.md, What the walker can do. The copy prints that line's own words. */
+  kit: string;
+  /** The table's own words for this act. */
+  what: string;
+  cues: string[];
+  meets?: Meets[];
+  open?: OpenMark;
+}
+
+/** An input of the hands and a thing: the cues it sets off. The inputs of the hands hold in every state. */
+export interface HandRow {
+  verb: string;
+  thing: string;
+  what: string;
+  cues: string[];
+  meets?: Meets[];
+}
+
+/** A bed of the sound list that an event starts and an event ends: the acts, by their ids. No act in `ends`: it runs to the end of the walk. */
+export interface BedRow {
+  cue: string;
+  starts: string;
+  ends: string[];
+  open?: OpenMark;
+}
+
+/** A cue that no act of the walker and no event of the walk sets off, with the reason in a few words. */
+export interface NoEventRow {
+  cue: string;
+  why: string;
 }
 
 export interface ToolRow {
@@ -191,6 +258,18 @@ export interface WalkTable {
     hitsToFall: Record<string, { min: number; max: number }>;
   };
   wayForward: string;
+  /** The start of the walk: what happens before the walker's first act, and its cues. */
+  start: { what: string; cues: string[] };
+  /** The acts that change no state. */
+  free: FreeRow[];
+  /** The inputs of the hands, a thing each, with their cues. */
+  handRows: HandRow[];
+  beds: BedRow[];
+  noEvent: NoEventRow[];
+  /** The name of every cue the table names, from the sound list, for the copy a person reads. */
+  cueNames: Record<string, string>;
+  /** The file of the sound list, as the config names it (elevenlabs.list.file). */
+  cueFile: string;
 }
 
 /** The state of the walk that the table steps. */
@@ -216,6 +295,7 @@ export type WalkEvent =
   | { kind: 'tool'; tool: string; place: ToolPlace; how: 'taken' | 'stowed' | 'held' | 'set down' | 'picked up' | 'lost' | 'came back' | 'used' }
   | { kind: 'message'; id: string; change: 'shows' | 'clears' }
   | { kind: 'hit'; creature: string; hits: number; of: number }
+  | { kind: 'free'; id: string; cues: string[] }
   | { kind: 'shut'; missing: string[] };
 
 export interface StepResult {

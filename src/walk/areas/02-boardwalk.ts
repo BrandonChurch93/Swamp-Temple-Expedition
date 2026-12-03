@@ -16,11 +16,15 @@ export function boardwalk(b: AreaBuilder): void {
   const toEnd = b.act(cut, 'walk', end);
   b.outline(on, cutVines, toEnd);
 
-  b.mechanism('Vines that are cut', [cutVines], 'the curtain is cut through; the pieces fall and float; the way forward is open');
+  const fall = b.mechanism('Vines that are cut', [cutVines], 'the curtain is cut through; the pieces fall and float; the way forward is open');
 
   for (const thing of [machete, lantern]) {
     b.message(thing, 'leftBehind', 'at the shut way forward, the thing never taken', 'the thing is taken');
   }
 
-  b.beat('alligator', 'is first seen far off', end);
+  const passes = b.beat('alligator', 'is first seen far off', end);
+
+  b.sound(cutVines, 'Machete through air', 'Cuts a hanging vine');
+  b.sound(fall, 'Cut vines drop');
+  b.sound(passes, 'Alligator glides past', 'Alligator slides under');
 }

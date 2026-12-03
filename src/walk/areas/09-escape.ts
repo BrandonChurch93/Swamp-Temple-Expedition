@@ -52,9 +52,17 @@ export function escape(b: AreaBuilder): void {
     ...b.setBack([logrun, behindHallDoor], hallDoor),
   ];
 
-  b.mechanism('Idol and the flood', [take], 'the idol is lifted out; the tree groans, roots tear at the walls, water bursts in and starts to rise');
-  b.mechanism('Collapse, sinking and the wave', [take], 'room by room as the walker runs: the flooded room climbs, the hall comes down, the temple sinks behind him to the crown of the tree, one wave rolls out. Nothing that falls lands on the walker');
-  b.mechanism(
+  const flood = b.mechanism('Idol and the flood', [take], 'the idol is lifted out; one deep shock goes through the stone; the tree groans, roots tear at the walls, water bursts in through the seams and starts to rise');
+  // The collapse, in the order the kit gives it: each row at the state where it happens, set off by the act that brings the walker there.
+  const where = ['| Collapse, sinking and the wave |'];
+  const nearest = (reading: string) => ({ point: 'a reading of the table\'s on where a part of the collapse falls', ruled: false, reading: `the line named here gives the order and names no state for this part; the table takes the nearest: ${reading}`, where });
+  const falls = b.mechanism(
+    'Collapse, sinking and the wave', run, 'room by room as the walker runs: blocks fall and break on the floor or drop into the water, small debris patters down, roots whip and snap overhead, the building shudders. Nothing that falls lands on the walker. The world gives the cue of what a block meets, at the place of contact',
+    nearest('what falls goes with every run inside the temple, from the altar to the round door'),
+  );
+  b.mechanism('Collapse, sinking and the wave', [run[2]], 'the flooded room climbs to chest-deep');
+  const roof = b.mechanism('Collapse, sinking and the wave', [run[4]], 'the hall of roots comes down: its roof breaks open');
+  const torrent = b.mechanism(
     'Collapse, sinking and the wave', [run[4]], 'a torrent through a wall of the hall may hit the walker; no state of the walk changes',
     {
       point: 'the manager\'s call on the torrent of the escape, Dec 2, 2026, 9:31 PM MT, as the lead passed it on', ruled: true,
@@ -62,12 +70,23 @@ export function escape(b: AreaBuilder): void {
       where: ['- Nothing that falls in the escape lands on the walker', '- The walker is moved only by their own walking and by the set-back'],
     },
   );
-  b.mechanism('Stone disc, socket and round door', [run[6], squeeze], 'the door follows the walker: it rolls as he comes down the log run, is at its last gap as he reaches it, and shuts behind him; it never opens again and never shuts him in');
+  const rolls = b.mechanism('Stone disc, socket and round door', [run[6]], 'the door follows the walker: it rolls as he comes down the log run, and is at its last gap as he reaches it; it never shuts him in');
+  const shuts = b.mechanism('Stone disc, socket and round door', [squeeze], 'the door slams shut behind the walker, and never opens again');
+  const sinks = b.mechanism('Collapse, sinking and the wave', [squeeze], 'outside, the temple sinks behind the walker until only the crown of the tree shows');
+  const wave = b.mechanism(
+    'Collapse, sinking and the wave', [out], 'giant air bubbles break the surface where the temple went down, and one wave rolls out, over the causeway and through the trees',
+    nearest('the bubbles and the wave follow the sinking as the walker runs down the causeway to the boat'),
+  );
+  const reaches = b.mechanism('Collapse, sinking and the wave', [board], 'the wave reaches the boat: the hull lifts and knocks, and the boat is carried off; the alligators scatter from the wave');
+  const settles = b.mechanism(
+    'Collapse, sinking and the wave', [look], 'the last bubbles rise as the water settles',
+    nearest('the water settles at the last look back'),
+  );
   b.mechanism('Flash and set-back', caught, 'the picture flashes; the walker stands at the point of the room furthest toward the way out that he has come into, the idol in the hand; that room\'s water starts again; what he did stays done');
 
   b.message(idol, 'dropped', 'let go outside the round door and down for messages.dropSeconds, above the thing; once more, at reading distance, beyond messages.dropFarM', 'picked up. Under the water of the escape it shows no words and is back in the hand after messages.returnSeconds');
 
-  b.beat('alligator', 'in the escape two alligators', boat, { point: '18', reading: 'two alligators scatter: the big one and one more; the dark shapes in the wave are logs and wreckage', ruled: true });
+  const scatter = b.beat('alligator', 'in the escape two alligators', boat, { point: '18', reading: 'two alligators scatter: the big one and one more; the dark shapes in the wave are logs and wreckage', ruled: true });
   b.small('fireflies', boat);
   // The bats, after the burst: one now and then in the hall of roots and in the log run as the walker runs through them.
   const bats = {
@@ -75,5 +94,25 @@ export function escape(b: AreaBuilder): void {
     reading: 'ruled, on the line named here: after the burst one bat now and then crosses high up, in the hall of roots or the log run. Open is only how many, their paths and the timing, which stay the builder\'s',
     where: ['- The bats live in the vault of the hall of roots'],
   };
-  for (const state of [roots, logrun]) b.small('bats', state, bats, 'one bat now and then crosses high up');
+  for (const state of [roots, logrun]) b.sound(b.small('bats', state, bats, 'one bat now and then crosses high up'), 'One bat passes');
+
+  // The cues, by their names in the sound list.
+  b.sound(take, 'Idol lifted free');
+  b.sound(flood, 'The chamber answers', 'The tree groans', 'Roots tear at the walls', 'Water bursts through a seam');
+  b.sound(falls, 'Block falls and breaks on the floor', 'Block falls into water', 'Small debris patters down', 'Roots whip and snap overhead', 'Shudder');
+  b.sound(roof, 'Roof breaks open');
+  b.sound(torrent, 'A wall gives way to water');
+  b.sound(rolls, 'Round door rolling');
+  b.sound(shuts, 'Round door slams shut');
+  b.sound(sinks, 'The temple sinks');
+  b.sound(wave, 'Giant air bubbles break the surface', 'The wave');
+  b.sound(board, 'Stepping into the boat', 'Boat deck');
+  b.sound(reaches, 'Wave reaches the boat');
+  b.sound(scatter, 'Alligators thrash away');
+  b.sound(settles, 'Last bubbles');
+  // The beds that the flood starts. Inside they end as the door shuts behind the walker; the rumble ends with the last look back, where the bed of the end starts.
+  for (const name of ['Flood roar', 'Rising water', 'Falling grit']) b.bed(name, take, [squeeze]);
+  b.bed('Collapse rumble', take, [look]);
+  b.bed('After', look, []);
+  b.wet(heart, farDoor, behindFarDoor, flooded, behindStairTop, roots, behindHallDoor);
 }

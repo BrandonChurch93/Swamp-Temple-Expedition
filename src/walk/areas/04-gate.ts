@@ -22,21 +22,37 @@ export function gate(b: AreaBuilder): void {
   b.act(socket, 'walk back', backCauseway);
   b.act(backCauseway, 'walk back', backFlight);
   b.act(backFlight, 'walk back', backShallows);
-  b.act(backShallows, 'take', backShallows, { thing: disc, gives: disc });
-  b.act(backShallows, 'climb', backFlight);
+  const lift = b.act(backShallows, 'take', backShallows, { thing: disc, gives: disc });
+  const outAgain = b.act(backShallows, 'climb', backFlight);
   b.act(backFlight, 'walk', backCauseway);
   b.act(backCauseway, 'walk', socket);
   const fit = b.act(socket, 'fit', fitted, { thing: disc, needs: { inHand: [disc] }, uses: disc });
-  const turn = b.act(fitted, 'turn', open, { thing: disc, needs: { riding: [machete, lantern] } });
+  const turn = b.act(fitted, 'turn', open, { thing: disc, needs: { riding: [machete, lantern] }, open: { point: '4', reading: 'the door rolls to the walker\'s right going in', ruled: true } });
   b.outline(
     on,
     { verb: 'set down', thing: disc }, { verb: 'hold', thing: machete }, cut, { verb: 'stow', thing: machete }, { verb: 'pick up', thing: disc },
     fit, turn,
   );
 
-  b.mechanism('Vines that are cut', [cut], 'the vines are hacked off the door; the socket is bare');
-  b.mechanism(
-    'Stone disc, socket and round door', [fit, turn], 'fit: the disc sits in the socket. turn, with both hands: the door rolls aside and stays open until the idol is taken',
-    { point: '4', reading: 'the door rolls to the walker\'s right going in', ruled: true },
+  const fall = b.mechanism('Vines that are cut', [cut], 'the vines are hacked off the door; the socket is bare');
+  const seats = b.mechanism('Stone disc, socket and round door', [fit], 'the disc is set into the socket and seats there');
+  // The turn has a length, in the order of the cues: it grinds while the hands turn, locks when turned home, and then the door opens by itself.
+  const opens = b.mechanism(
+    'Stone disc, socket and round door', [turn],
+    'with both hands: the disc grinds for as long as the hands turn it; turned home, it locks; then the door opens by itself: the counterweights shift, the door breaks its seal, rolls aside and stops, and it stays open until the idol is taken. If the hands let go before the disc locks, it stays where it was turned to, and the turning is taken up again',
+    {
+      point: 'the lead\'s reading of Dec 2, 2026, 10:20 PM MT on the turn of the disc, from the order of the cues in the sound list; a reading, and no ruling of the kit', ruled: false,
+      reading: 'the turn has a length: the disc is turned until it locks, and a disc let go before that stays where it was turned to. The table has one act for the whole turn; how far the disc is turned is a number for the config in Phase 2',
+      where: ['- A thing that is cut, opened, lit or taken stays so'],
+    },
   );
+
+  b.sound(cut, 'Machete through air', 'Chops thick vine');
+  b.sound(fall, 'Cut vines drop');
+  // A walker who never lifted the disc lifts it here for the first time, out of the same shallows.
+  b.sound(lift, 'Stone disc lifted out of the shallows');
+  b.sound(outAgain, 'Climbing out');
+  b.sound(seats, 'Disc set into the socket');
+  b.sound(opens, 'Disc turning', 'Disc locks', 'Counterweights shift', 'Round door breaks its seal', 'Round door rolling', 'Round door stops');
+  b.wet(backShallows);
 }

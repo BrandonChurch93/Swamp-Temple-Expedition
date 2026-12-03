@@ -19,8 +19,13 @@ export function causeway(b: AreaBuilder): void {
     { verb: 'set down', thing: disc }, { verb: 'hold', thing: machete }, cut, { verb: 'stow', thing: machete }, { verb: 'pick up', thing: disc },
   );
 
-  b.mechanism('Vines that are cut', [cut], 'the thick vines are cut through; the causeway is open');
+  const fall = b.mechanism('Vines that are cut', [cut], 'the thick vines are cut through; the causeway is open');
   // The walker coming near sets it off, not the cut.
-  b.small('snake', up);
+  const snake = b.small('snake', up);
   b.mechanism('Small reactions', [up], 'the snake moves off');
+
+  b.sound(out, 'Climbing out');
+  b.sound(cut, 'Machete through air', 'Chops thick vine');
+  b.sound(fall, 'Cut vines drop');
+  b.sound(snake, 'Snake slides over stone', 'Snake slips into the water');
 }

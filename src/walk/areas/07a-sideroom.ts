@@ -19,8 +19,15 @@ export function sideroom(b: AreaBuilder): void {
   const back = b.act(read, 'walk back', room);
   b.optional(aside, journal, back);
 
-  b.mechanism(
+  const pages = b.mechanism(
     'Loose things', [journal], 'the journal is picked up and read; its pages turn; it has no pick-up message',
     { point: '17', reading: 'what the handwriting says has no ruling; the table holds only that its last page warns against taking the idol', ruled: false },
   );
+
+  b.sound(pages, 'Journal picked up', 'Journal pages turn');
+  // The things of the cell (world/inventory.json, Loose things): acts that change no state.
+  b.free('close', { thing: 'journal', holds: [read], mechanism: 'Loose things', kit: '| Reads the journal', asks: 'the journal in a hand, open', what: 'the journal is shut', cues: ['Journal closed'] });
+  b.free('pick up', { thing: 'old tools', holds: [cell, read], mechanism: 'Loose things', kit: '- Things the walker does not need', asks: 'a free hand', what: 'one of the old iron tools of the camp is picked up', cues: ['Old iron tools'] });
+  b.free('drop', { thing: 'old tools', holds: [cell, read], mechanism: 'Loose things', kit: '- Things the walker does not need', asks: 'an old tool in a hand', what: 'an old iron tool is dropped or put down', cues: ['Old iron tools'] });
+  b.free('shift', { thing: 'bones', holds: [cell, read], mechanism: 'Loose things', kit: '- Things the walker does not need', asks: 'a hand, or a thing in it', what: 'the bones are touched and shift', cues: ['Bones shift'] });
 }

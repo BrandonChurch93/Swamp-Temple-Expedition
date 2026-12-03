@@ -20,10 +20,10 @@ export function logrun(b: AreaBuilder): void {
   const through = b.act(b.earlier('gate', 'open'), 'walk', sill);
   const cuts = [];
   const hits = [];
+  const passes = [];
   for (let down = 0; down < n; down += 1) {
     cuts.push(b.act(sills[down], 'cut', sills[down + 1], { thing: 'rope', needs: { inHand: [machete] } }));
-    b.act(sills[down], 'go', beside[down]);
-    b.act(beside[down], 'go', past);
+    passes.push(b.act(sills[down], 'go', beside[down]), b.act(beside[down], 'go', past));
     // A log that still swings can get the walker: the set-back of the logs holds while one in his way still swings.
     hits.push(...b.setBack([beside[down]], sills[down], undefined, down > 0));
   }
@@ -31,6 +31,11 @@ export function logrun(b: AreaBuilder): void {
   // The outline cuts one rope, as the film has it, and passes the others in one go along the wall.
   b.outline(through, { verb: 'hold', thing: machete }, { verb: 'hold', thing: b.tool('lantern') }, cuts[0], { verb: 'go' }, { verb: 'go' });
 
-  b.mechanism('Spiked logs on ropes', cuts, 'always swinging, each opposite to the one before. cut: one rope is cut and its log drops, stays down and is walked round; the others swing on');
+  const drops = b.mechanism('Spiked logs on ropes', cuts, 'always swinging, each opposite to the one before. cut: one rope is cut and snaps, and its log crashes down, its spikes scraping the stone; it stays down and is walked round; the others swing on');
+  const swings = b.mechanism('Spiked logs on ropes', passes, 'the logs that still swing pass close by the walker as he goes along the wall');
   b.mechanism('Flash and set-back', hits, 'the picture flashes; the walker stands on the sill again; the logs that swing swing on, and a cut log stays down');
+
+  b.sound(cuts, 'Machete through air', 'Cuts a taut rope');
+  b.sound(drops, 'Rope snaps', 'Log crashes down', 'Spikes scrape stone');
+  b.sound(swings, 'Log swings past');
 }
