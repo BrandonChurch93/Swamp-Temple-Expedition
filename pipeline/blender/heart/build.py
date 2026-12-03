@@ -94,6 +94,7 @@ def crown(part):
     def under(rho): return yl + (yt - yl) * Cn['underDomeRise01'] * (1 - min(rho, 1.0)) ** 1.5     # the underside: lowest at the skirt, higher at the trunk
     def over(rho): return yl + (yt - yl) * math.sqrt(max(0.0, 1 - min(rho, 1.0) ** 2.2))           # the top: a dome that ends at the skirt
     ends = []   # where leaves gather: (point, weight)
+    bones = []  # the points of the limbs and the leader: a spray's twig grows from the nearest
     def limb(start, azim, reach, rise_to, radius, name, depth=0):
         n = 14 if depth == 0 else 9; pts, radii = [], []; k = rng.random() * 50
         for i in range(n + 1):
@@ -102,6 +103,7 @@ def crown(part):
             p = Vector((start.x + math.cos(azim) * d + w * nz(k, t * 2.3, 0), lerp(start.y, rise_to, t ** 0.62) + w * 0.6 * nz(k, 0, t * 2.1), start.z + math.sin(azim) * d + w * nz(0, k, t * 2.3)))
             pts.append(p); radii.append(lerp(radius, Cn['limbEndRadiusM'], t ** 0.8))
         tube(bark, pts, radii, segs=10 if depth == 0 else 7, tile=Cn['uvTileM'])
+        bones.extend(pts[2:])
         for t, wgt in ((0.62, 0.8), (0.82, 1.0), (1.0, 0.9)) if depth == 0 else ((0.7, 0.75), (1.0, 0.85)): ends.append((pts[round(t * n)], wgt))
         if depth == 0:
             for q in range(rng.randint(*Cn['twigs'])):
@@ -119,6 +121,7 @@ def crown(part):
     # The leader: the trunk's own top runs on into the crown and ends under its top.
     lead = [Vector((ax + 0.5 * nz(7, t, 0), lerp(yl - 1.0, yt - 1.2, t), az + 0.5 * nz(0, t, 7))) for t in [i / 8 for i in range(9)]]
     tube(bark, lead, [lerp(r0 * 0.95, 0.12, t ** 1.3) for t in [i / 8 for i in range(9)]], segs=12, tile=Cn['uvTileM'])
+    bones.extend(lead[2:])
     for i in range(rng.randint(*Cn['topMasses'])):
         a = rng.uniform(0, 2 * math.pi); rho = rng.uniform(0.0, 0.5)
         ends.append((Vector((ax + math.cos(a) * rho * R, lerp(under(rho), over(rho), rng.uniform(0.6, 0.85)), az + math.sin(a) * rho * R)), 1.15))
@@ -129,28 +132,38 @@ def crown(part):
         for i in range(n):
             a = a0 + 2 * math.pi * (i + rng.uniform(-0.3, 0.3)) / n; q = min(1.0, max(0.0, rho + rng.uniform(-0.4, 0.4) / rings))
             ends.append((Vector((ax + math.cos(a) * q * R, lerp(under(q), over(q), rng.uniform(*Cn['shellHeight01'])), az + math.sin(a) * q * R)), rng.uniform(0.7, 1.0)))
-    V0, F0 = ico(int(Cn['massSteps'])); V1, F1 = ico(int(Cn['tuftSteps'])); masses = []
-    def lump(c, r, k, sq, V, F):
-        out = []
-        for v in V:
-            g = 1 + Cn['massRagged'] * fbm(v[0] * 1.7 + k, v[1] * 1.7, v[2] * 1.7, 4) + 0.1 * fbm(v[0] * 5 + k, v[1] * 5, v[2] * 5, 2)
-            out.append((c.x + v[0] * r * g, min(max(c.y + v[2] * r * g * sq, yl), yt), c.z - v[1] * r * g))
-        leaf.add(out, [f[::-1] for f in F], [(0.5 + math.atan2(v[1], v[0]) / (2 * math.pi), 0.5 + v[2] / 2) for v in V])
+    masses = []; pieces = 0; twigs = 0
+    def piece(at, out, up, length, width):
+        """One small flat leaf piece: a lozenge that lies along `out`, flat to `up`."""
+        side = out.cross(up).normalized(); tip = out.normalized() * length / 2
+        V = [at - tip, at + side * width / 2, at + tip, at - side * width / 2]
+        leaf.add([(min(max(v.x, ax - R), ax + R), min(max(v.y, yl), yt), v.z) for v in V], [(0, 1, 2), (0, 2, 3)], [(0.0, 0.5), (0.5, 0.0), (1.0, 0.5), (0.5, 1.0)])
     for c, wgt in ends:
-        r = rng.uniform(*Cn['massRadiusM']) * wgt; k = rng.random() * 100; sq = Cn['massSquash']
-        rho = math.hypot(c.x - ax, c.z - az) / R; tall = r * sq * (1 + Cn['massRagged'] * 0.6)
+        r = rng.uniform(*Cn['massRadiusM']) * wgt; sq = Cn['massSquash']
+        rho = math.hypot(c.x - ax, c.z - az) / R; tall = r * sq
         cy = min(max(c.y + r * sq * 0.35, under(rho) + r * sq * 0.5), yt - tall)
         if rho > 0.7: cy -= rng.uniform(*Cn['skirtDropM']) * (rho - 0.7) / 0.3      # the skirt hangs
         cy = max(cy, yl + tall)                                                       # and no leaf hangs under the lower edge read off LOOK
-        far = math.hypot(c.x - ax, c.z - az); most = R - r * (1 + Cn['massRagged'] * 0.6)     # no mass passes the width read off LOOK
+        far = math.hypot(c.x - ax, c.z - az); most = R - r                            # no spray passes the width read off LOOK
         if far > most > 0: c = Vector((ax + (c.x - ax) * most / far, c.y, az + (c.z - az) * most / far))
-        c = Vector((c.x, cy, c.z)); lump(c, r, k, sq, V0, F0); masses.append((c, r))
-        for q in range(rng.randint(*Cn['tufts'])):                                    # small tufts at a mass's skin break its edge against the fog
-            d = Vector((rng.gauss(0, 1), rng.gauss(0, 0.6), rng.gauss(0, 1))).normalized(); tr = r * rng.uniform(*Cn['tuftRadius01'])
-            at = c + Vector((d.x * r, d.y * r * sq, d.z * r)) * rng.uniform(0.85, 1.15)
-            far2 = math.hypot(at.x - ax, at.z - az)
-            if far2 + tr > R: continue
-            lump(Vector((at.x, min(max(at.y, yl + tr * sq), yt - tr * sq), at.z)), tr, rng.random() * 100, sq, V1, F1)
+        c = Vector((c.x, cy, c.z)); masses.append((c, r))
+        # The spray's own twigs: one from the nearest limb to its middle, then a few outward; the pieces sit along and about them.
+        near = min(bones, key=lambda b: (b - c).length_squared)
+        if (near - c).length > 0.3:
+            tube(bark, [near.lerp(c, t) + Vector((0, -0.12 * math.sin(math.pi * t), 0)) for t in (0, 0.33, 0.66, 1)], [Cn['twigRadiusM'][1], Cn['twigRadiusM'][1], Cn['twigRadiusM'][0], Cn['twigRadiusM'][0]], segs=4, tile=Cn['uvTileM']); twigs += 1
+        arms = []
+        for q in range(rng.randint(*Cn['sprayTwigs'])):
+            d = Vector((rng.gauss(0, 1), rng.gauss(0.15, 0.45), rng.gauss(0, 1))).normalized(); end = c + Vector((d.x * r, d.y * r * sq, d.z * r)) * rng.uniform(0.7, 1.0)
+            tube(bark, [c, c.lerp(end, 0.5) + Vector((0, 0.06 * r, 0)), end], [Cn['twigRadiusM'][0], Cn['twigRadiusM'][0] * 0.7, Cn['twigRadiusM'][0] * 0.35], segs=3, tile=Cn['uvTileM']); twigs += 1
+            arms.append((d, end))
+        for q in range(round(rng.uniform(*Cn['leafPiecesPerM2']) * r * r)):
+            d, end = rng.choice(arms); t = rng.uniform(0.25, 1.05) ** 0.7
+            at = c.lerp(end, t) + Vector((rng.gauss(0, 1), rng.gauss(0, 0.5), rng.gauss(0, 1))) * (Cn['leafScatterOfRadius'] * r * (0.4 + 0.6 * t))
+            tilt = math.radians(Cn['leafTiltDeg']); up = Vector((math.sin(tilt) * rng.gauss(0, 1), 1.0, math.sin(tilt) * rng.gauss(0, 1))).normalized()
+            out = Vector((d.x + rng.gauss(0, 0.5), 0.0, d.z + rng.gauss(0, 0.5)))
+            if out.length < 1e-3: out = Vector((1, 0, 0))
+            out = (out - up * out.dot(up)).normalized(); length = rng.uniform(*Cn['leafPieceM'])
+            piece(at, out, up, length, length * rng.uniform(*Cn['leafPieceWidthOfLength'])); pieces += 1
     # Moss hangs from the undersides of the masses, thick at the skirt (kit/03-METHOD.md, The places: thick where it would gather).
     strands = 0
     for c, r in masses:
@@ -161,7 +174,7 @@ def crown(part):
             pts = [top + Vector((0.12 * nz(k, t * 3, 0) * t, -length * t, 0.12 * nz(0, t * 3, k) * t)) for t in [i / 6 for i in range(7)]]
             tube(moss, pts, [rad * (0.55 + 0.9 * math.sin(math.pi * min(1.0, t * 1.15)) ** 0.7) * (1 - 0.75 * t ** 3) for t in [i / 6 for i in range(7)]], segs=5, tile=Cn['uvTileM']); strands += 1
     lo = min(v[1] for sh in (leaf, moss) for v in sh.v); hi = max(v[1] for v in leaf.v); xs = [v[0] for v in leaf.v]
-    return {**fr, 'limbs': count, 'masses': len(masses), 'mossStrands': strands, 'built': {'lowestM': lo, 'highestM': hi, 'leftM': min(xs), 'rightM': max(xs)}}
+    return {**fr, 'limbs': count, 'sprays': len(masses), 'leafPieces': pieces, 'twigs': twigs, 'mossStrands': strands, 'built': {'lowestM': lo, 'highestM': hi, 'leftM': min(xs), 'rightM': max(xs)}}
 
 def build():
     t = the_trunk()
