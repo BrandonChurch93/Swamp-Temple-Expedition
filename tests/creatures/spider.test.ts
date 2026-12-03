@@ -273,11 +273,14 @@ describe('the spider: its place in the fight (world/layout.json)', () => {
     const fight = abdomenFaults(runs.fight.world, spiderTicks(runs.fight.ticks));
     expect(fight.hurts).toBeGreaterThan(0);
     expect(fight.faults).toEqual([]);
-    // Broken: the same runs with an abdomen that neither lags nor swings past (no leg lags, and nothing swings past).
+    // Broken: the same runs with an abdomen that neither lags nor swings past: its own two numbers at nothing, the
+    // legs' as they are. (A rig whose abdomen went by the legs' lag and swing would follow through here all the same.)
     const config = structuredClone(sources.config);
     const build = (config.creatures as unknown as Record<string, { build: Record<string, unknown> }>)[SPIDER].build;
-    build.followOver01 = 0;
-    build.legLagSeconds = (build.legLagSeconds as number[]).map(() => 0);
+    expect(build.abdomenLagSeconds).toBeGreaterThan(0);
+    expect(build.abdomenOver01).toBeGreaterThan(0);
+    build.abdomenLagSeconds = 0;
+    build.abdomenOver01 = 0;
     const stiff = hallWorld(true, { ...sources, config });
     const stiffCaught = abdomenFaults(stiff, spiderTicks(run(stiff, atCutWebs(stiff, seed), MAX_TICKS, fighter(stiff, { hits: false, stepsBack: false }))));
     expect(stiffCaught.rears).toBe(caught.rears);
@@ -286,6 +289,18 @@ describe('the spider: its place in the fight (world/layout.json)', () => {
     const stiffFight = abdomenFaults(stiff, spiderTicks(run(stiff, atCutWebs(stiff, seed), MAX_TICKS, fighter(stiff, { hits: true, stepsBack: true }))));
     expect(stiffFight.hurts).toBe(fight.hurts);
     expect(stiffFight.faults.join('\n')).toMatch(/the abdomen is never left behind by the knock/);
+    // It goes by its own two numbers and by no leg's: with no leg lagging and none swinging past, it follows through as before.
+    const legsConfig = structuredClone(sources.config);
+    const legsBuild = (legsConfig.creatures as unknown as Record<string, { build: Record<string, unknown> }>)[SPIDER].build;
+    legsBuild.followOver01 = 0;
+    legsBuild.legLagSeconds = (legsBuild.legLagSeconds as number[]).map(() => 0);
+    const stiffLegs = hallWorld(true, { ...sources, config: legsConfig });
+    const stiffLegsCaught = abdomenFaults(stiffLegs, spiderTicks(run(stiffLegs, atCutWebs(stiffLegs, seed), MAX_TICKS, fighter(stiffLegs, { hits: false, stepsBack: false }))));
+    expect(stiffLegsCaught.rears).toBe(caught.rears);
+    expect(stiffLegsCaught.faults).toEqual([]);
+    const stiffLegsFight = abdomenFaults(stiffLegs, spiderTicks(run(stiffLegs, atCutWebs(stiffLegs, seed), MAX_TICKS, fighter(stiffLegs, { hits: true, stepsBack: true }))));
+    expect(stiffLegsFight.hurts).toBe(fight.hurts);
+    expect(stiffLegsFight.faults).toEqual([]);
     // Broken: the same fight with each action started from an abdomen at rest, whatever the last one left.
     const forgets = spiderTicks(runs.fight.ticks).map((t) => ({ ...t, spider: { ...t.spider, from: { ...t.spider.from, abdomenDeg: 0 } } }));
     expect(abdomenFaults(runs.fight.world, forgets).faults.join('\n')).toMatch(/\(rear\): the abdomen starts at 0\.000 degrees, and the hurt left it at/);

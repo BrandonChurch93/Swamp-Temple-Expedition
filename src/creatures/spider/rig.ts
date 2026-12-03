@@ -154,6 +154,10 @@ export interface SpiderNumbers {
   followOver01: number;
   /** For each leg: how many ticks after the body it starts into a change of pose. */
   legLagTicks: number[];
+  /** How many ticks after the body the abdomen starts into a change of pose. */
+  abdomenLagTicks: number;
+  /** How far the abdomen swings past its place when it has come to it, as a share of its way there. */
+  abdomenOver01: number;
   /** The table's own names for what starts each action. */
   states: { webs: string; rears: string; opening: string; fallen: string };
   /** The two acts of the table that are done to the spider, which its system reports: the row's id, its words, and the tools it asks for in a hand. */
@@ -283,6 +287,8 @@ export function spiderNumbers(world: World): SpiderNumbers {
     fangWorkApart01: n('fangWorkApart01'),
     followOver01: n('followOver01'),
     legLagTicks: numbersOf(b, SPIDER, 'legLagSeconds', SIDES * PAIRS).map((seconds) => Math.round(seconds * config.clock.tickHz)),
+    abdomenLagTicks: Math.round(n('abdomenLagSeconds') * config.clock.tickHz),
+    abdomenOver01: n('abdomenOver01'),
     states: { webs: stateOf(SPIDER_DOES.drops), rears: stateOf(SPIDER_DOES.rears), opening: stepBack.to, fallen: stateOf(SPIDER_DOES.falls) },
     hit: { act: hitAct.id, verb: hitAct.verb, thing: hitAct.thing ?? fail('the hit names no thing.'), tools: hitAct.needs?.inHand ?? [] },
     light: { act: lightAct.id, verb: lightAct.verb, thing: lightAct.thing ?? fail('the light names no thing.'), tools: lightAct.needs?.inHand ?? [] },
@@ -295,6 +301,8 @@ export function spiderNumbers(world: World): SpiderNumbers {
   if (!(numbers.followOver01 >= 0 && numbers.followOver01 < 1)) fail('creatures.spider.build.followOver01: a raised leg is to swing past its place by a share of its way, from nothing to less than the whole.');
   if (numbers.strikeOutTicks + numbers.strikeHoldTicks >= numbers.strikeTicks) fail('creatures.spider.build: the strike\'s way out and its hold are to be shorter than the strike.');
   if (!(Math.max(...numbers.legLagTicks) < numbers.rearRiseTicks)) fail('creatures.spider.build: the leg that lags most is to start into the rise of a rear before the rise is over.');
+  if (!(numbers.abdomenLagTicks >= 0 && numbers.abdomenLagTicks < numbers.rearRiseTicks)) fail('creatures.spider.build.abdomenLagSeconds: the abdomen is to start into the rise of a rear no sooner than the body and before the rise is over.');
+  if (!(numbers.abdomenOver01 >= 0 && numbers.abdomenOver01 < 1)) fail('creatures.spider.build.abdomenOver01: the abdomen is to swing past its place by a share of its way, from nothing to less than the whole.');
   if (numbers.rearRiseTicks > numbers.rearTicks) fail('creatures.spider.build: the rise is to be no longer than the rear.');
   made.set(world, numbers);
   return numbers;
@@ -320,12 +328,11 @@ export function followThrough(x: number, over01: number): number {
 }
 
 /**
- * How late the abdomen starts into a change of pose, as a share of the change: as late as the leg that lags most
- * starts into the rise of a rear. The config holds no number of its own for it (a key is added only where the lead
- * names it: the note of Dec 3, 2026, 5:30 AM MT), so it goes by the legs'.
+ * How late the abdomen starts into a change of pose, as a share of the rise of a rear: by a number of its own
+ * (`creatures.spider.build.abdomenLagSeconds`, named by the lead's note of Dec 3, 2026, 6:46 AM MT), and by no leg's.
  */
 export function abdomenLate01(n: SpiderNumbers): number {
-  return Math.max(...n.legLagTicks) / n.rearRiseTicks;
+  return n.abdomenLagTicks / n.rearRiseTicks;
 }
 
 /**
@@ -342,7 +349,7 @@ function blend(a: Carry, b: Carry, t: number, ticks: number, n: SpiderNumbers, f
   };
   return {
     aheadM: mix(a.aheadM, b.aheadM, k), upM: mix(a.upM, b.upM, k), pitchDeg: mix(a.pitchDeg, b.pitchDeg, k), rollDeg: mix(a.rollDeg, b.rollDeg, k),
-    abdomenDeg: mix(a.abdomenDeg, b.abdomenDeg, followThrough(t / ticks, n.followOver01)) + (b.pitchDeg - a.pitchDeg) * (followThrough(t / ticks - abdomenLate01(n), n.followOver01) - k),
+    abdomenDeg: mix(a.abdomenDeg, b.abdomenDeg, followThrough(t / ticks, n.abdomenOver01)) + (b.pitchDeg - a.pitchDeg) * (followThrough(t / ticks - abdomenLate01(n), n.abdomenOver01) - k),
     life01: mix(a.life01, b.life01, k), fangDeg: mix(a.fangDeg, b.fangDeg, k),
     lift: a.lift.map((x, leg) => mix(x, b.lift[leg], legK(leg))),
     held: a.held.map((x, leg) => mix3(x, b.held[leg], legK(leg))),
