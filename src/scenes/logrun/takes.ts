@@ -149,12 +149,14 @@ export function takeReaches(slot: GoneSlot, world: World, unit: string): Reach[]
 
 /**
  * STAND-IN, named as one: a thing that is held in the way reaches both walls (the manager's call of Dec 3, 2026,
- * 6:24 AM MT, in kit/PROGRESS.md: until the layout's seventh pass widens the entry, the build holds the way shut
- * with a named stand-in solid from wall to wall, at the thing's own place and height). On each side of the thing's
- * box a solid fills what is open as far as the nearest face of a solid of the ground that stands beside it. It
- * stops the body with the thing and goes with it, and no point of the layout moves. It is drawn in the grey of the
- * stand-ins and has its row in the unit's parts.json (the lead's ruling of Dec 3, 2026, 7:25 AM MT: no unseen wall
- * stands in the blockout): `wallParts`.
+ * 6:24 AM MT, in kit/PROGRESS.md: the build holds the way shut with a named stand-in solid from wall to wall, at
+ * the thing's own place and height). It stands only where world/layout.json leaves a gap between the thing and a
+ * wall (the lead's note of Dec 3, 2026, 10:04 AM MT): on each side of the thing's box a solid fills what is open
+ * as far as the nearest face of a solid of the ground that stands beside it, and where the thing itself reaches
+ * that face there is none. The gap is read from the layout by code, so the same code holds whichever width the
+ * layout gives the thing. It stops the body with the thing and goes with it, and no point of the layout moves. It
+ * is drawn in the grey of the stand-ins and has its row in the unit's parts.json (the lead's ruling of Dec 3,
+ * 2026, 7:25 AM MT: no unseen wall stands in the blockout): `wallParts`.
  */
 export const TO_THE_WALL = 'STAND-IN to the wall';
 

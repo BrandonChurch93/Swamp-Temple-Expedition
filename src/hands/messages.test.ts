@@ -537,23 +537,36 @@ describe('the words at the way forward that is shut', () => {
   };
   const within = (w: Walk): boolean => off(w) <= w.world.table.numbers.readDistanceM;
   /** No line stands inside or behind a solid: from his eyes the way to every point of it is clear of every solid of the layout. */
+  const onPlan = (w: Walk, at: Vec3): number => Math.hypot(at[0] - w.state.walker.head.p[0], at[2] - w.state.walker.head.p[2]);
+  /** No line stands in or behind a solid, ever (the lead's ruling of Dec 3, 2026, 10:12 AM MT: a solid goes before the least distance). */
+  /** Half the height of a line's letters beyond one of its points, on his sight of that point: where an edge of letters turned to his eyes can lie. */
+  const edgeOf = (eyes: Vec3, p: Vec3, letterHighM: number): Vec3 => {
+    const far = Math.hypot(p[0] - eyes[0], p[2] - eyes[2]);
+    return far > 0 ? [p[0] + ((p[0] - eyes[0]) / far) * (letterHighM / 2), p[1], p[2] + ((p[2] - eyes[2]) / far) * (letterHighM / 2)] : p;
+  };
   const clearOfSolids = (w: Walk, m: Message): void => {
     const eyes = w.state.walker.head.p;
+    // The engine turns the letters to his eyes, so an edge of a line over or under his eyes lies farther from him than
+    // its middle: each point is held clear half the height of the line's letters beyond it, on his sight of it.
     for (const p of linePoints(w.world, m.at as Vec3, eyes, m.text, m.letterHeightM)) {
-      for (const s of solids) { const part = insideSolid(eyes, p, s); expect(part === null || part[0] <= 0, `${m.id} behind or in "${s.name}"`).toBe(true); }
+      const edge = edgeOf(eyes, p, m.letterHeightM);
+      for (const s of solids) { const part = insideSolid(eyes, edge, s); expect(part === null || part[0] <= 0, `${m.id} behind or in "${s.name}", or an edge of its letters`).toBe(true); }
     }
   };
-  /** Two lines in his view: one over the other with a line's step between, or side by side; never nearer. */
-  const apartInView = (w: Walk, a: Message, b: Message): ReturnType<typeof linesApart> => {
-    const stepM = letterHeightOf(w.world) + buildOf(w.world).wordsLineGapM;
+  /** Two lines of the shut way in his view: one over the other with a line's step between, wherever they stand across his view. */
+  const apartInView = (w: Walk, a: Message, b: Message): ReturnType<typeof linesApart> & { stepsUp: number } => {
+    // A line's step is as large in his view as at reading distance: it shrinks with the nearer line's letters.
+    const stepM = (letterHeightOf(w.world) + buildOf(w.world).wordsLineGapM) * (Math.min(a.letterHeightM, b.letterHeightM) / letterHeightOf(w.world));
     const eyes = w.state.walker.head.p;
     const now = linesApart(w.world, a, b, eyes);
     // Up: the farther line brought along his sight to the nearer one's distance on the plan, worked out here on its own.
     const plan = (m: Message): number => Math.hypot((m.at as Vec3)[0] - eyes[0], (m.at as Vec3)[2] - eyes[2]);
     const [nearer, farther] = plan(a) <= plan(b) ? [a, b] : [b, a];
     const upM = (((farther.at as Vec3)[1] - eyes[1]) * plan(nearer)) / plan(farther) - ((nearer.at as Vec3)[1] - eyes[1]);
-    expect(now.acrossM < now.sideBySideM && Math.abs(upM) < stepM - 1e-9, `${a.id} and ${b.id}: ${now.acrossM} m across, ${upM} m up`).toBe(false);
-    return now;
+    // One over the other in every pair, also where they would stand side by side (the lead's ruling of Dec 3, 2026,
+    // 6:51 AM MT: with empty rows between): the two share no row of his view. The built page reads the same from its pixels (tests/hands/reading.test.mjs).
+    expect(Math.abs(upM) < stepM - 1e-9, `${a.id} and ${b.id}: ${now.acrossM} m across, ${upM} m up, a step is ${stepM} m`).toBe(false);
+    return { ...now, stepsUp: Math.abs(upM) / stepM };
   };
 
   it('are placed when he comes within messages.readDistanceM of the solid that shuts it, before that solid where he looks as he comes, and not when the table steps into the state before it', () => {
@@ -586,16 +599,18 @@ describe('the words at the way forward that is shut', () => {
     for (const [i, item] of items.entries()) {
       expect(lines[i].text).toBe(item.leftBehind);
       expect(lines[i].floats).toBe('shut way');
-      // Before the solid: on his way to its nearest point, at reading distance or a letter's height before its face, whichever is nearer.
+      // Before the solid: on his way to its nearest point, at reading distance or the height of its own letters before its face, whichever is nearer.
       const at = lines[i].at as Vec3;
       const far = Math.hypot(at[0] - eyes[0], at[2] - eyes[2]);
-      expect(far).toBeCloseTo(Math.min(numbers.readDistanceM, near.awayM - letterM), 9);
+      expect(far).toBeCloseTo(Math.min(numbers.readDistanceM, near.awayM / (1 + letterM / numbers.readDistanceM)), 9);
       expect(Math.hypot(near.p[0] - at[0], near.p[1] - at[2])).toBeCloseTo(near.awayM - far, 9);
       expect(nearestOn(solid, at).awayM).toBeGreaterThan(0);
       clearOfSolids(none, lines[i]);
     }
-    // One over the other with a line's step between, the lower one at the height of his eyes.
-    const step = letterM + buildOf(none.world).wordsLineGapM;
+    // One over the other with a line's step between, the lower one at the height of his eyes. The step keeps its size
+    // in his view as the letters do: it is the share of the full step that the lower line's distance is of the reading distance.
+    const lowest = lines.reduce((a, b) => ((a.at as Vec3)[1] <= (b.at as Vec3)[1] ? a : b)).at as Vec3;
+    const step = (letterM + buildOf(none.world).wordsLineGapM) * Math.min(1, Math.hypot(lowest[0] - eyes[0], lowest[1] - eyes[1], lowest[2] - eyes[2]) / numbers.readDistanceM);
     expect(Math.min(...lines.map((m) => (m.at as Vec3)[1]))).toBeCloseTo(eyes[1], 9);
     expect(Math.abs((lines[1].at as Vec3)[1] - (lines[0].at as Vec3)[1])).toBeCloseTo(step, 9);
     const pair = apartInView(none, lines[0], lines[1]);
@@ -682,7 +697,7 @@ describe('the words at the way forward that is shut', () => {
     expect(shown(both)).toEqual([]);
   });
 
-  it('stand one over the other with a line\'s step between in every pair: dropped with left behind, dropped with dropped, and clear of every solid', () => {
+  it('stand one over the other in every pair, a line\'s step between, also where they would stand side by side: dropped with left behind, dropped with dropped, and clear of every solid', () => {
     const way = shutWay(new Walk().world) as { from: string; wants: string[] };
     const [first, second] = items;
     /** A point of the floor's air before the solid, a part of its width off its middle, where a hand lets a thing go. */
@@ -709,7 +724,8 @@ describe('the words at the way forward that is shut', () => {
     expect(shutLines(one).map((m) => m.id).sort()).toEqual([`${first.thing}.dropped.shutWay`, `${second.thing}.leftBehind`].sort());
     expect(message(one, `${second.thing}.leftBehind`).at).toEqual(stood);
     const mixed = apartInView(one, message(one, `${first.thing}.dropped.shutWay`), message(one, `${second.thing}.leftBehind`));
-    expect(mixed.acrossM, 'the two lines stand in one view, one over the other').toBeLessThan(mixed.sideBySideM);
+    // Nearer than reading distance the lines are shorter in the world: the two stand one over the other, a step of that size between (apartInView).
+    expect(mixed.acrossM < mixed.sideBySideM ? Math.abs(mixed.upM) : mixed.acrossM).toBeGreaterThan(0);
     for (const m of shutLines(one)) clearOfSolids(one, m);
 
     // Dropped with dropped: he carries both to the solid and lets both down before it.
@@ -723,40 +739,128 @@ describe('the words at the way forward that is shut', () => {
     for (const item of items) expect(two.table.tools[item.thing]).toBe('down');
     expect(shutLines(two).map((m) => m.id).sort()).toEqual(items.map((i) => `${i.thing}.dropped.shutWay`).sort());
     const dropped = apartInView(two, message(two, `${first.thing}.dropped.shutWay`), message(two, `${second.thing}.dropped.shutWay`));
-    expect(dropped.acrossM, 'the two lines stand in one view, one over the other').toBeLessThan(dropped.sideBySideM);
+    expect(dropped.acrossM < dropped.sideBySideM ? Math.abs(dropped.upM) : dropped.acrossM).toBeGreaterThan(0);
     for (const m of shutLines(two)) clearOfSolids(two, m);
   });
-  it('are moved no more than the solid asks as he walks on to it: a line the solid cuts is first brought a letter\'s height toward his eyes, and the lower line stays in its row', () => {
+  it('nearer than messages.readDistanceM keep their size in his view, move with no jump, stand no nearer than hands.build.wordsNearLeastM in open air, and before the solid\'s face, drawn and whole in his view, where he comes nearer to it than that', () => {
     const way = shutWay(new Walk().world) as { from: string; wants: string[] };
     const w = new Walk().to(way.from);
     toCurtain(w, (x) => shutLines(x).length > 0);
+    const n = buildOf(w.world);
     const letterM = letterHeightOf(w.world);
+    const readM = w.world.table.numbers.readDistanceM;
+    const formats = (sources.config as unknown as { formats: { captureFovDegrees: number; preview: { width: number; height: number } } }).formats;
+    // Half the view, as a length across for each metre ahead: its width is the config's, its height follows the picture's shape.
+    const halfWide = Math.tan((formats.captureFovDegrees * Math.PI) / 360);
+    const halfHigh = (halfWide * formats.preview.height) / formats.preview.width;
+    const hiddenAt = (eyes: Vec3, p: Vec3): boolean => solids.some((s) => { const part = insideSolid(eyes, p, s); return part !== null && part[0] > 0; });
     const lower = shutLines(w).reduce((a, b) => ((a.at as Vec3)[1] <= (b.at as Vec3)[1] ? a : b));
     const row = (lower.at as Vec3)[1];
-    let stood = lower.at as Vec3;
-    const moves: { byM: number; towardEyesM: number }[] = [];
+    const first = lower.at as Vec3;
+    let before = new Map(shutLines(w).map((m) => [m.id, m.at as Vec3]));
+    let eyesBefore = w.state.walker.head.p;
+    let stoodStill = 0;
+    let moved = 0;
+    let nearerThanLeast = 0;
     // On along his path to its point nearest the solid.
     const nearest = route.reduce((best, p) => (nearestOn(curtainOf(w), p).awayM < nearestOn(curtainOf(w), best).awayM ? p : best), route[0]);
     w.walkTo(nearest, (x) => {
       const now = shutLines(x);
-      expect(now.length).toBe(items.length);
-      for (const m of now) clearOfSolids(x, m);
-      apartInView(x, now[0], now[1]);
-      const at = message(x, lower.id).at as Vec3;
-      expect(at[1], 'the lower line in its row').toBe(row);
-      if (at[0] !== stood[0] || at[2] !== stood[2]) {
-        const eyes = x.state.walker.head.p;
-        const was = Math.hypot(stood[0] - eyes[0], stood[2] - eyes[2]);
-        moves.push({ byM: Math.hypot(at[0] - stood[0], at[2] - stood[2]), towardEyesM: was - Math.hypot(at[0] - eyes[0], at[2] - eyes[2]) });
-        stood = at;
+      const eyes = x.state.walker.head.p;
+      // Every line is drawn at every tick, however near he comes to the solid.
+      expect(now.length, `at ${off(x)} m from the solid`).toBe(items.length);
+      const face = nearestOn(curtainOf(x), eyes);
+      const look = [(face.p[0] - eyes[0]) / face.awayM, (face.p[1] - eyes[2]) / face.awayM];
+      for (const m of now) {
+        const at = m.at as Vec3;
+        // In or behind no solid, ever.
+        clearOfSolids(x, m);
+        // The same angle as at reading distance: its letters are as high as its distance from his eyes is a share of that distance.
+        const away = Math.hypot(at[0] - eyes[0], at[1] - eyes[1], at[2] - eyes[2]);
+        expect(m.letterHeightM, `${m.id} at ${away} m`).toBeCloseTo(letterM * Math.min(1, away / readM), 12);
+        // Whole inside the frame while he looks at the face: every point of the line, and a letter's height over and under it.
+        for (const p of linePoints(x.world, at, eyes, m.text, m.letterHeightM)) {
+          const ahead = (p[0] - eyes[0]) * look[0] + (p[2] - eyes[2]) * look[1];
+          const across = (p[0] - eyes[0]) * -look[1] + (p[2] - eyes[2]) * look[0];
+          expect(ahead, `${m.id} at ${off(x)} m from the solid: before his eyes`).toBeGreaterThan(0);
+          expect(Math.abs(across), `${m.id} at ${off(x)} m from the solid: across the frame`).toBeLessThan(ahead * halfWide);
+          expect(Math.abs(p[1] - eyes[1]) + m.letterHeightM, `${m.id} at ${off(x)} m from the solid: up the frame`).toBeLessThan(ahead * halfHigh);
+        }
+        // In open air never nearer than the least distance: where it stands nearer, a solid stands on that sight at the least distance.
+        if (onPlan(x, at) < n.wordsNearLeastM - 1e-9) {
+          nearerThanLeast += 1;
+          const k = n.wordsNearLeastM / onPlan(x, at);
+          const out: Vec3 = [eyes[0] + (at[0] - eyes[0]) * k, at[1], eyes[2] + (at[2] - eyes[2]) * k];
+          const high = letterM * Math.min(1, Math.hypot(out[0] - eyes[0], out[1] - eyes[1], out[2] - eyes[2]) / readM);
+          expect(linePoints(x.world, out, eyes, m.text, high).some((p) => hiddenAt(eyes, edgeOf(eyes, p, high))), `${m.id} stands ${onPlan(x, at)} m from his eyes, nearer than the least distance, with no solid at that distance for it or an edge of its letters`).toBe(true);
+          // And it stands before the face by no more than the solid asks: within the height of a letter at reading distance.
+          expect(nearestOn(curtainOf(x), at).awayM, `${m.id} before the face`).toBeGreaterThan(0);
+        }
+        // No jump: in one tick it goes no farther than its bounded speed allows and what he himself walked.
+        const was = before.get(m.id) as Vec3;
+        const walked = Math.hypot(eyes[0] - eyesBefore[0], eyes[1] - eyesBefore[1], eyes[2] - eyesBefore[2]);
+        const went = Math.hypot(at[0] - was[0], at[1] - was[1], at[2] - was[2]);
+        expect(went, `${m.id} moved ${went} m in a tick in which he walked ${walked} m`).toBeLessThanOrEqual(n.wordsMoveMps * x.world.tickSeconds + walked + 1e-9);
+        if (m.id === lower.id) { if (went === 0) stoodStill += 1; else moved += 1; }
       }
+      // One step over the other, however little the two differ in their distance from him: the upper line never goes up
+      // a second step (on its way down to a row that sinks as he comes near it is a little over one step, never half a step more).
+      expect(apartInView(x, now[0], now[1]).stepsUp, `at ${off(x)} m from the solid: steps between the two lines`).toBeLessThan(1 + 1 / 2);
+      expect((message(x, lower.id).at as Vec3)[1], 'the lower line in its row').toBe(row);
+      // Farther from it than the least distance, a line that is clear stands where it stood: not a digit of its place moves.
+      if (onPlan(x, first) > n.wordsNearLeastM && off(x) > n.wordsNearLeastM + letterM) expect(message(x, lower.id).at).toEqual(first);
+      before = new Map(now.map((m) => [m.id, m.at as Vec3]));
+      eyesBefore = eyes;
       return false;
     });
     expect(within(w)).toBe(true);
-    // The solid cut it on this walk, and the first time it was brought a letter's height toward his eyes, no more.
-    expect(moves.length).toBeGreaterThan(0);
-    expect(moves[0].byM).toBeCloseTo(letterM, 9);
-    expect(moves[0].towardEyesM).toBeCloseTo(letterM, 9);
+    // He came nearer to the solid than the least distance on this walk: the line stood still at first, then gave way, and stands before the face, nearer to him than the least distance.
+    expect(off(w)).toBeLessThan(n.wordsNearLeastM);
+    expect(stoodStill).toBeGreaterThan(0);
+    expect(moved).toBeGreaterThan(0);
+    expect(nearerThanLeast).toBeGreaterThan(0);
+    const ends = message(w, lower.id);
+    expect(onPlan(w, ends.at as Vec3)).toBeLessThan(off(w));
+    expect(onPlan(w, ends.at as Vec3)).toBeGreaterThan(off(w) - 2 * letterM);
+  });
+  it('go to a place that moved at hands.build.wordsMoveMps and no faster: a line that stood behind the solid comes before it tick by tick, with no jump, and then stands', () => {
+    const way = shutWay(new Walk().world) as { from: string; wants: string[] };
+    const w = new Walk().to(way.from);
+    toCurtain(w, (x) => shutLines(x).length > 0);
+    const n = buildOf(w.world);
+    const moveM = n.wordsMoveMps * w.world.tickSeconds;
+    const eyes = w.state.walker.head.p;
+    const solid = curtainOf(w);
+    const lower = shutLines(w).reduce((a, b) => ((a.at as Vec3)[1] <= (b.at as Vec3)[1] ? a : b));
+    const stands = lower.at as Vec3;
+    // The same line a tick ago, as far behind the solid's face as he stands before it: on his sight, hidden by the solid.
+    const [dx, dz] = [stands[0] - eyes[0], stands[2] - eyes[2]];
+    const far = Math.hypot(dx, dz);
+    const behindM = far + 2 * off(w);
+    const behind: Vec3 = [eyes[0] + (dx / far) * behindM, stands[1], eyes[2] + (dz / far) * behindM];
+    expect(linePoints(w.world, behind, eyes, lower.text, lower.letterHeightM).some((p) => { const part = insideSolid(eyes, p, solid); return part !== null && part[0] > 0; }), 'the place a tick ago is hidden by the solid').toBe(true);
+    let before: Message[] = w.hands.messages.map((m) => (m.id === lower.id ? { ...m, at: behind } : m));
+    let farWords = w.hands.far;
+    let was = behind;
+    let ticks = 0;
+    let atBound = 0;
+    for (; ticks < Math.ceil(behindM / moveM) * 2; ticks += 1) {
+      const got = wordsOf(w.world, w.table, w.hands.things, eyes, before, farWords);
+      const now = (got.messages.find((m) => m.id === lower.id) as Message).at as Vec3;
+      const moved = Math.hypot(now[0] - was[0], now[1] - was[1], now[2] - was[2]);
+      // He stands: the line alone moves, and never farther in a tick than its bound.
+      expect(moved, `tick ${ticks}`).toBeLessThanOrEqual(moveM + 1e-9);
+      if (moved > moveM - 1e-9) atBound += 1;
+      before = got.messages;
+      farWords = got.far;
+      if (moved === 0) break;
+      was = now;
+    }
+    // It came the whole way at its bound, in as many ticks as the way is long, and stands before the solid, clear.
+    expect(atBound).toBeGreaterThan(1);
+    expect(atBound).toBeGreaterThanOrEqual(Math.floor((2 * off(w) - 2 * letterHeightOf(w.world)) / moveM));
+    const ends = before.find((m) => m.id === lower.id) as Message;
+    expect(linePoints(w.world, ends.at as Vec3, eyes, ends.text, ends.letterHeightM).some((p) => { const part = insideSolid(eyes, p, solid); return part !== null && part[0] > 0; }), 'where it ends it is clear of the solid').toBe(false);
   });
   it('are brought before a solid: a line whose end would stand in the solid that shuts the way is nearer to him than reading distance, on his way to the thing, and clear', () => {
     const way = shutWay(new Walk().world) as { from: string; wants: string[] };
@@ -799,8 +903,26 @@ describe('the words at the way forward that is shut', () => {
 
     // Nearer the solid than half the line is long, his sight to the thing runs along its face and no place on that
     // sight is clear: there the line stands before the solid, as a left-behind line does, and clear.
-    w.walkTo([w.state.walker.feet[0], feet[1], face[1]], (x) => off(x) <= lineLengthM(x.world, said.text) / 3);
+    // On that walk no line jumps: in a tick it goes no farther than hands.build.wordsMoveMps allows and he himself walked.
+    const moveM = buildOf(w.world).wordsMoveMps * w.world.tickSeconds;
+    let stoodAt = new Map(shutLines(w).map((m) => [m.id, m.at as Vec3]));
+    let eyesWere = w.state.walker.head.p;
+    const noJump = (x: Walk): void => {
+      const eyesNow = x.state.walker.head.p;
+      const walked = Math.hypot(eyesNow[0] - eyesWere[0], eyesNow[1] - eyesWere[1], eyesNow[2] - eyesWere[2]);
+      for (const m of shutLines(x)) {
+        const was = stoodAt.get(m.id);
+        if (was === undefined) continue;
+        const now = m.at as Vec3;
+        const moved = Math.hypot(now[0] - was[0], now[1] - was[1], now[2] - was[2]);
+        expect(moved, `${m.id} moved ${moved} m in a tick in which he walked ${walked} m`).toBeLessThanOrEqual(moveM + walked + 1e-9);
+      }
+      stoodAt = new Map(shutLines(x).map((m) => [m.id, m.at as Vec3]));
+      eyesWere = eyesNow;
+    };
+    w.walkTo([w.state.walker.feet[0], feet[1], face[1]], (x) => { noJump(x); return off(x) <= lineLengthM(x.world, said.text) / 3; });
     w.tick();
+    noJump(w);
     expect(off(w)).toBeLessThan(lineLengthM(w.world, said.text) / 2);
     expect(shutLines(w).map((m) => m.id).sort()).toEqual([`${first.thing}.dropped.shutWay`, `${second.thing}.leftBehind`].sort());
     for (const m of shutLines(w)) { clearOfSolids(w, m); expect(nearestOn(solid, m.at as Vec3).awayM).toBeGreaterThan(0); }

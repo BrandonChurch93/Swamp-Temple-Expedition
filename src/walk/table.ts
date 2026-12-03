@@ -220,6 +220,17 @@ export class AreaBuilder {
     }));
     return at < 0 ? undefined : at;
   }
+  /**
+   * The first stop of the layout's path that lies inside the area's own bounds, seen from above, where the path's
+   * first point lies outside them: in the room before, at the way in. Nothing where the area has no bounds or the
+   * path starts inside them: a state then stands at the path's first point.
+   */
+  stopInside(): number | undefined {
+    const bounds = this.layoutArea.bounds;
+    if (!bounds) return undefined;
+    const at = this.layoutArea.path.findIndex((s) => s.p[0] >= bounds.min[0] && s.p[0] <= bounds.max[0] && s.p[2] >= bounds.min[2] && s.p[2] <= bounds.max[2]);
+    return at > 0 ? at : undefined;
+  }
   /** A creature with a unit of its own, by its key in creatures. */
   creature(id: string): string {
     const c = this.t.src.config.creatures[id];

@@ -5,10 +5,12 @@
 // the rows, the place and the facing; the water is read from world/layout.json, every name from the table.
 import { describe, expect, it } from 'vitest';
 import { resolve } from 'node:path';
-import { headingOf } from './geometry.ts';
+import { headingOf, inside } from './geometry.ts';
 import { readWalkSources } from './sources-node.ts';
 import type { LayoutArea, WalkSources } from './sources.ts';
-import { makeState, makeWorld, presetPlace } from './state.ts';
+import { makeState, makeWorld, presetPlace, stepState, stillInputs } from './state.ts';
+import { placeOf } from './step.ts';
+import { gatherSystems } from './systems.ts';
 import { allActs, allStates, buildWalkTable } from './table.ts';
 
 const sources = readWalkSources(resolve(__dirname, '..', '..'));
@@ -92,5 +94,72 @@ describe('where a state made by a preset stands', () => {
     const bare = structuredClone(sources);
     areaOf(foot.unit, bare).path = [];
     expect(allStates(buildWalkTable(bare)).find((s) => s.id === foot.id)!.stop).toBeUndefined();
+  });
+});
+
+// The side room (the lead's ruling of Dec 3, 2026, 9:00 AM MT): the layout's first point of its path lies in the pool
+// of the room before, at the side doorway, and nothing of the layout is moved. The cell the preset makes names the
+// path's first stop inside the room's own bounds. On the site that stop lies in the place of the cell, and the table
+// stays there while the walker stands; made at the path's first point he is out of the state at the first tick.
+describe('where the cell of a room stands whose path starts in the room before', () => {
+  const within = (area: LayoutArea, p: number[]): boolean => area.bounds !== undefined && p[0] >= area.bounds.min[0] && p[0] <= area.bounds.max[0] && p[2] >= area.bounds.min[2] && p[2] <= area.bounds.max[2];
+  const startsOutside = sources.layout.areas.filter((a) => a.bounds !== undefined && a.path.length > 0 && !within(a, a.path[0].p));
+  const rows = withStop.filter((s) => s.id !== foot.id);
+
+  it('the row names a stop: the first of its path inside the room\'s own bounds, and the path\'s first point lies outside them', () => {
+    expect(rows.length).toBeGreaterThan(0);
+    // Not every path that starts outside its bounds asks for a stop: where the state of the preset holds at the path's
+    // first point on the site, the row names none (the test below holds that for every unit).
+    for (const row of rows) expect(startsOutside.map((a) => a.unit)).toContain(row.unit);
+    for (const row of rows) {
+      const area = areaOf(row.unit);
+      const stop = row.stop as number;
+      expect(stop).toBeGreaterThan(0);
+      expect(within(area, area.path[stop].p)).toBe(true);
+      for (let i = 0; i < stop; i += 1) expect(within(area, area.path[i].p), `stop ${i}`).toBe(false);
+      // The state the preset of the unit makes is the one that names it.
+      expect(makeState(world, seed, row.unit).walker.table.at).toBe(row.id);
+    }
+  });
+
+  it('on the site he is made in the place of the cell and the table stays there while he stands; a broken copy, with no stop on the row, is out of it at once', () => {
+    const site = makeWorld(sources, gatherSystems());
+    const second = Math.round(1 / site.tickSeconds);
+    const stood = (w: typeof site, unit: string) => {
+      let s = makeState(w, seed, unit);
+      const made = s;
+      for (let i = 0; i < second; i += 1) s = stepState(w, s, stillInputs(w)).state;
+      return { made, after: s };
+    };
+    for (const row of rows) {
+      const { made, after } = stood(site, row.unit);
+      expect(made.walker.table.at).toBe(row.id);
+      const places = site.ground.places.filter((p) => p.state === placeOf(site.table, row.id));
+      expect(places.some((p) => inside(p.shape, made.walker.feet[0], made.walker.feet[2])), row.id).toBe(true);
+      expect(after.walker.table.at, row.id).toBe(row.id);
+      expect(after.walker.feet).toEqual(made.walker.feet);
+      // Broken: the row names no stop, so he is made at the path's first point, in the pool of the room before.
+      const table = structuredClone(site.table);
+      delete allStates(table).find((s) => s.id === row.id)!.stop;
+      const broken = stood({ ...site, table }, row.unit);
+      expect(broken.made.walker.table.at).toBe(row.id);
+      expect(broken.made.walker.feet).not.toEqual(made.walker.feet);
+      expect(broken.after.walker.table.at).not.toBe(row.id);
+    }
+  });
+
+  it('on the site the state a preset of a unit makes holds while the walker stands there a second, for every unit with a path', () => {
+    const site = makeWorld(sources, gatherSystems());
+    const second = Math.round(1 / site.tickSeconds);
+    let seen = 0;
+    for (const area of sources.layout.areas) {
+      if (area.path.length === 0) continue;
+      let s = makeState(site, seed, area.unit);
+      const made = s.walker.table.at;
+      for (let i = 0; i < second; i += 1) s = stepState(site, s, stillInputs(site)).state;
+      expect(s.walker.table.at, area.unit).toBe(made);
+      seen += 1;
+    }
+    expect(seen).toBe(sources.layout.areas.filter((a) => a.path.length > 0).length);
   });
 });

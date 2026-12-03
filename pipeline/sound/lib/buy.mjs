@@ -7,7 +7,7 @@
 // 11:06 PM MT, point 3: the account's figure trails a charge).
 //
 // Everything that reaches outside is a port, so the tests run this file with no network.
-import { FACTS, limitFor, soundTestApproved, bracketTextFaults, cueOf, notBought, notBoughtWords } from './plan.mjs';
+import { FACTS, limitFor, soundTestApproved, bracketTextFaults, cueOf, notBought, notBoughtWords, testListFault } from './plan.mjs';
 
 // Where a row's charged figure came from (addendum 005, rule 29). No figure of the account is read, so none comes from there.
 export const CHARGED_FROM = Object.freeze({
@@ -42,9 +42,11 @@ export function refusalBeforeAnyCall({ calls, config, cues, row, openerHold }) {
   // A row the list marks as not bought is bought on no path and in no row of elevenlabs.order.
   const off = calls.map((c) => cues.cues.find((q) => q.id === c.id)).find((q) => q && notBought(q));
   if (off) return `${notBoughtWords(off)}: no call is made`;
-  if (calls.some((c) => c.kind === 'list')) return FACTS.testListHold;
   const held = calls.find((c) => FACTS.heldCues[c.id]);
   if (held) return FACTS.heldCues[held.id];
+  // The test list is released as row 1 has it and no wider (FACTS.testListRelease).
+  const listFault = testListFault(calls, config, cues, row);
+  if (listFault) return listFault;
   const lim = limitFor(config, row);
   if (lim.refusal) return lim.refusal;
   if (row >= 2 && row <= 5 && !soundTestApproved(config)) {

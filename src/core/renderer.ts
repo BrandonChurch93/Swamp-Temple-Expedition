@@ -30,12 +30,37 @@ export interface SampleContext {
   sceneTarget: THREE.WebGLRenderTarget;
   /** The name of the diagnostic view being drawn, or null for the clean picture. */
   diagnostic: string | null;
+  /** For the view of the light: the light group shown alone (a name of `look.lightGroups`), or null where none was asked for. */
+  lightGroup: string | null;
   /**
    * Adds this sample to the frame. With no material the scene target is added as it is;
    * with one (the scene's own last pass, such as the fog) that pass is drawn into the sum.
    * The material's `uWeight` uniform is set to the sample's share.
    */
   accumulate(material?: THREE.RawShaderMaterial): void;
+  /**
+   * Adds this sample to the frame with layers laid over it (the words that float). The last pass, or the scene
+   * target where none is handed in, goes into the sum as `accumulate` puts it there; then, for each layer in the
+   * order given and inside its rectangle alone, what the layer changes is added: its colour less what is under
+   * it, by its cover. A pixel no layer covers keeps the bytes it has without the layers. A layer is in the air of
+   * its own place: where the last pass reads the sample's picture and its depth through the uniforms `tColor`
+   * and `tDepth`, the same pass is run once more over the layer alone, with the layer's own depth in the depth's
+   * place, and that is the colour laid. A last pass without those two lays the layer as it is drawn. The
+   * material's uniforms stand as `accumulate` leaves them when this returns.
+   */
+  accumulateUnder(material: THREE.RawShaderMaterial | undefined, layers: readonly SampleLayer[]): void;
+}
+
+/** One thing laid over a sample after the scene's last pass and before the sum: a line of the words that float. */
+export interface SampleLayer {
+  /** The part of the picture it can touch, in pixels from the lower left: x, y, width, height. */
+  rect: readonly [number, number, number, number];
+  /**
+   * Draws it alone into the target that is bound and cleared: its plain colour (not multiplied by its cover), its
+   * cover as alpha, and its own depth, the way the scene target's depth is written. What stands before it in
+   * `sceneDepth` hides it.
+   */
+  draw(renderer: THREE.WebGLRenderer, camera: THREE.PerspectiveCamera, sceneDepth: THREE.DepthTexture): void;
 }
 
 /** A scene the frame renderer can draw: the world, or until it stands the heavy test scene. */
@@ -144,6 +169,47 @@ out vec4 outColor;
 void main() { outColor = vec4(texelFetch(tColor, ivec2(gl_FragCoord.xy), 0).rgb, 1.0); }
 `;
 
+/** Lays a layer over what is under it: the layer's colour as the last pass left it, by the layer's cover. */
+const LAY_FRAG = /* glsl */ `
+precision highp float;
+uniform sampler2D tColor;
+uniform sampler2D tCover;
+out vec4 outColor;
+void main() {
+  ivec2 px = ivec2(gl_FragCoord.xy);
+  float cover = texelFetch(tCover, px, 0).a;
+  outColor = vec4(texelFetch(tColor, px, 0).rgb * cover, cover);
+}
+`;
+
+/**
+ * What a layer changes in the sum: its colour less what is under it, by its cover, at the sample's weight. Where
+ * the layer does not cover, nothing is written at all.
+ */
+const CHANGE_FRAG = /* glsl */ `
+precision highp float;
+uniform sampler2D tColor;
+uniform sampler2D tCover;
+uniform sampler2D tBelow;
+uniform float uWeight;
+out vec4 outColor;
+void main() {
+  ivec2 px = ivec2(gl_FragCoord.xy);
+  float cover = texelFetch(tCover, px, 0).a;
+  if (cover <= 0.0) discard;
+  outColor = vec4((texelFetch(tColor, px, 0).rgb - texelFetch(tBelow, px, 0).rgb) * (cover * uWeight), 0.0);
+}
+`;
+
+/** The copy of a finished eye into its part of a session's layer: the part's lower left corner is `uCorner`, in the layer's pixels. */
+const COPY_AT_FRAG = /* glsl */ `
+precision highp float;
+uniform sampler2D tColor;
+uniform vec2 uCorner;
+out vec4 outColor;
+void main() { outColor = vec4(texelFetch(tColor, ivec2(gl_FragCoord.xy - uCorner), 0).rgb, 1.0); }
+`;
+
 function fullscreenTriangle(): THREE.BufferGeometry {
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.BufferAttribute(new Float32Array([-1, -1, 0, 3, -1, 0, -1, 3, 0]), 3));
@@ -197,6 +263,13 @@ export class FrameRenderer {
   private readonly addMaterial: THREE.RawShaderMaterial;
   private readonly gradeMaterial: THREE.RawShaderMaterial;
   private readonly copyMaterial: THREE.RawShaderMaterial;
+  private readonly copyAtMaterial: THREE.RawShaderMaterial;
+  private readonly layMaterial: THREE.RawShaderMaterial;
+  private readonly changeMaterial: THREE.RawShaderMaterial;
+  /** The buffers the layers of a sample go through, by the size of the picture: made when a layer is first laid at that size. */
+  private readonly under = new Map<string, { below: THREE.WebGLRenderTarget; layer: THREE.WebGLRenderTarget; aired: THREE.WebGLRenderTarget }>();
+  /** The buffers of one eye of a session, made when an eye of that size is first drawn (drawEye). */
+  private eye: { width: number; height: number; scene: THREE.WebGLRenderTarget; accum: THREE.WebGLRenderTarget; final: THREE.WebGLRenderTarget } | null = null;
   /** Counts of the last frame drawn: draw calls and triangles over all its passes and samples. */
   lastFrame = { calls: 0, triangles: 0, samples: 0 };
 
@@ -249,6 +322,17 @@ export class FrameRenderer {
       uSaturation: { value: 1 }, uContrast: { value: 1 }, uVignette: { value: 0 }, uPlain: { value: 0 },
     });
     this.copyMaterial = passMaterial(COPY_FRAG, { tColor: { value: null } });
+    this.copyAtMaterial = passMaterial(COPY_AT_FRAG, { tColor: { value: null }, uCorner: { value: new THREE.Vector2(0, 0) } });
+    // Over what is under it: the colour goes in multiplied by the cover, and what is under keeps the rest.
+    this.layMaterial = passMaterial(LAY_FRAG, { tColor: { value: null }, tCover: { value: null } });
+    this.layMaterial.blending = THREE.CustomBlending;
+    this.layMaterial.blendEquation = THREE.AddEquation;
+    this.layMaterial.blendSrc = THREE.OneFactor;
+    this.layMaterial.blendDst = THREE.OneMinusSrcAlphaFactor;
+    this.layMaterial.blendSrcAlpha = THREE.OneFactor;
+    this.layMaterial.blendDstAlpha = THREE.OneMinusSrcAlphaFactor;
+    // Into the sum, as every sample goes: added. What a layer takes away from under it goes in below nought.
+    this.changeMaterial = passMaterial(CHANGE_FRAG, { tColor: { value: null }, tCover: { value: null }, tBelow: { value: null }, uWeight: { value: 1 } }, true);
     this.setSize(canvas.width || 1280, canvas.height || 720);
   }
 
@@ -264,6 +348,7 @@ export class FrameRenderer {
     this.renderer.setSize(width, height, false);
     for (const t of [this.sceneTarget, this.accum, this.final]) t?.dispose();
     this.sceneTarget?.depthTexture?.dispose();
+    this.dropUnder();
     const half = { type: THREE.HalfFloatType, format: THREE.RGBAFormat, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, generateMipmaps: false, colorSpace: THREE.NoColorSpace };
     this.sceneTarget = new THREE.WebGLRenderTarget(width, height, { ...half, depthBuffer: true, stencilBuffer: false, samples: 0 });
     const depth = new THREE.DepthTexture(width, height, THREE.UnsignedIntType);
@@ -275,6 +360,110 @@ export class FrameRenderer {
       type: THREE.UnsignedByteType, format: THREE.RGBAFormat, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter,
       generateMipmaps: false, colorSpace: THREE.NoColorSpace, depthBuffer: false, stencilBuffer: false, samples: 0,
     });
+  }
+
+  private dropUnder(): void {
+    for (const t of this.under.values()) {
+      t.layer.depthTexture?.dispose();
+      for (const target of [t.below, t.layer, t.aired]) target.dispose();
+    }
+    this.under.clear();
+  }
+
+  /** The buffers of a sample with layers, of the picture's own size: the last pass reads a pixel at its own place in them. */
+  private underOf(width: number, height: number): { below: THREE.WebGLRenderTarget; layer: THREE.WebGLRenderTarget; aired: THREE.WebGLRenderTarget } {
+    const key = `${width}x${height}`;
+    let t = this.under.get(key);
+    if (!t) {
+      const half = { type: THREE.HalfFloatType, format: THREE.RGBAFormat, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, generateMipmaps: false, colorSpace: THREE.NoColorSpace };
+      const layer = new THREE.WebGLRenderTarget(width, height, { ...half, depthBuffer: true, stencilBuffer: false, samples: 0 });
+      // The layer's depth is of the scene target's own kind: the last pass reads either the same way.
+      const depth = new THREE.DepthTexture(width, height, THREE.UnsignedIntType);
+      depth.minFilter = THREE.NearestFilter;
+      depth.magFilter = THREE.NearestFilter;
+      layer.depthTexture = depth;
+      t = {
+        below: new THREE.WebGLRenderTarget(width, height, { ...half, depthBuffer: false, stencilBuffer: false, samples: 0 }),
+        layer,
+        aired: new THREE.WebGLRenderTarget(width, height, { ...half, depthBuffer: false, stencilBuffer: false, samples: 0 }),
+      };
+      this.under.set(key, t);
+    }
+    return t;
+  }
+
+  /** A sample with layers over it, into a sum (SampleContext.accumulateUnder). */
+  private sumUnder(material: THREE.RawShaderMaterial | undefined, layers: readonly SampleLayer[], o: { scene: THREE.WebGLRenderTarget; sum: THREE.WebGLRenderTarget; weight: number; width: number; height: number; camera: THREE.PerspectiveCamera }): void {
+    const { renderer } = this;
+    const last = material ?? this.addMaterial;
+    if (last === this.addMaterial) this.addMaterial.uniforms.tColor.value = o.scene.texture;
+    // The sample goes into the sum as it goes without layers: no byte of it hangs on a layer where none covers.
+    last.uniforms.uWeight.value = o.weight;
+    this.pass(last, o.sum);
+    if (layers.length === 0) return;
+    const t = this.underOf(o.width, o.height);
+    const targets = [t.below, t.layer, t.aired, o.sum];
+    const was = { scissor: o.sum.scissor.clone(), test: o.sum.scissorTest };
+    const cutTo = (rect: readonly [number, number, number, number]): void => {
+      for (const target of targets) {
+        target.scissor.set(rect[0], rect[1], rect[2], rect[3]);
+        target.scissorTest = true;
+      }
+    };
+    // The last pass reads the picture and its depth by these two names (src/core/look-hook.ts): a pass that has both lays its air over a layer.
+    const air = material && material.uniforms.tColor && material.uniforms.tDepth ? material : null;
+    last.uniforms.uWeight.value = 1;
+    try {
+      // What is under the layers, as the last pass leaves it at a weight of one, wherever a layer can touch.
+      for (const layer of layers) {
+        cutTo(layer.rect);
+        renderer.setRenderTarget(t.below);
+        renderer.setClearColor(0x000000, 0);
+        renderer.clear(true, false, false);
+        this.pass(last, t.below);
+      }
+      for (const layer of layers) {
+        cutTo(layer.rect);
+        // The layer alone: its colour, its cover, its own depth; a depth of one where it does not cover.
+        renderer.setRenderTarget(t.layer);
+        renderer.setClearColor(0x000000, 0);
+        renderer.clear(true, true, false);
+        layer.draw(renderer, o.camera, o.scene.depthTexture as THREE.DepthTexture);
+        let colour = t.layer.texture;
+        if (air) {
+          const borrowed = { colour: air.uniforms.tColor.value, depth: air.uniforms.tDepth.value };
+          air.uniforms.tColor.value = t.layer.texture;
+          air.uniforms.tDepth.value = t.layer.depthTexture;
+          try {
+            renderer.setRenderTarget(t.aired);
+            renderer.setClearColor(0x000000, 0);
+            renderer.clear(true, false, false);
+            this.pass(air, t.aired);
+          } finally {
+            air.uniforms.tColor.value = borrowed.colour;
+            air.uniforms.tDepth.value = borrowed.depth;
+          }
+          colour = t.aired.texture;
+        }
+        // Into the sum goes what the layer changes; and the layer is laid over what is under the next one.
+        this.changeMaterial.uniforms.tColor.value = colour;
+        this.changeMaterial.uniforms.tCover.value = t.layer.texture;
+        this.changeMaterial.uniforms.tBelow.value = t.below.texture;
+        this.changeMaterial.uniforms.uWeight.value = o.weight;
+        this.pass(this.changeMaterial, o.sum);
+        this.layMaterial.uniforms.tColor.value = colour;
+        this.layMaterial.uniforms.tCover.value = t.layer.texture;
+        this.pass(this.layMaterial, t.below);
+      }
+    } finally {
+      last.uniforms.uWeight.value = o.weight;
+      for (const target of [t.below, t.layer, t.aired]) {
+        target.scissor.set(0, 0, o.width, o.height);
+        target.scissorTest = false;
+      }
+      o.sum.scissor.copy(was.scissor);
+      o.sum.scissorTest = was.test;
+    }
   }
 
   /** Draws a fullscreen pass with a material into a target (null is the canvas). */
@@ -289,7 +478,7 @@ export class FrameRenderer {
    * summed in linear light, then the grade once. `shutter` is how long the shutter is open, in seconds.
    * A diagnostic view is one sample at the pixel's middle, with no grade.
    */
-  draw(scene: DrawableScene, opts: { time: number; samples: readonly Sample[]; shutter: number; diagnostic?: string | null }): void {
+  draw(scene: DrawableScene, opts: { time: number; samples: readonly Sample[]; shutter: number; diagnostic?: string | null; lightGroup?: string | null }): void {
     const { renderer, width, height } = this;
     const diagnostic = opts.diagnostic ?? null;
     const samples = diagnostic ? [{ index: 0, count: 1, pixel: [0, 0] as [number, number], lens: [0, 0] as [number, number], shutter: 0, dither: 0.5, weight: 1 }] : opts.samples;
@@ -325,35 +514,104 @@ export class FrameRenderer {
       camera.updateProjectionMatrix();
       camera.updateMatrixWorld(true);
       const ctx: SampleContext = {
-        frame: this, sample, time, width, height, camera, sceneTarget: this.sceneTarget, diagnostic,
+        frame: this, sample, time, width, height, camera, sceneTarget: this.sceneTarget, diagnostic, lightGroup: opts.lightGroup ?? null,
         accumulate: (material?: THREE.RawShaderMaterial) => {
           const m = material ?? this.addMaterial;
           if (m === this.addMaterial) this.addMaterial.uniforms.tColor.value = this.sceneTarget.texture;
           m.uniforms.uWeight.value = sample.weight;
           this.pass(m, this.accum);
         },
+        accumulateUnder: (material, layers) => this.sumUnder(material, layers, { scene: this.sceneTarget, sum: this.accum, weight: sample.weight, width, height, camera }),
       };
       scene.drawSample(ctx);
       camera.clearViewOffset();
       camera.updateProjectionMatrix();
     }
 
-    const g = scene.grade;
+    this.gradeInto(this.final, this.accum, width, height, scene.grade, scene.grade.vignette, diagnostic !== null);
+    this.copyMaterial.uniforms.tColor.value = this.final.texture;
+    this.pass(this.copyMaterial, null);
+    renderer.setRenderTarget(null);
+    this.lastFrame = { calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, samples: samples.length };
+  }
+
+  /** The last pass: the sum of the samples through the grade, the filmic curve and the display's transfer, into 8 bits. */
+  private gradeInto(into: THREE.WebGLRenderTarget, sum: THREE.WebGLRenderTarget, width: number, height: number, g: GradeNumbers, vignette: number, plain: boolean): void {
     const u = this.gradeMaterial.uniforms;
-    u.tAccum.value = this.accum.texture;
+    u.tAccum.value = sum.texture;
     u.uResolution.value.set(width, height);
     u.uExposure.value = g.exposure;
     u.uShadowTint.value.set(...g.shadowTint);
     u.uHighlightTint.value.set(...g.highlightTint);
     u.uSaturation.value = g.saturation;
     u.uContrast.value = g.contrast;
-    u.uVignette.value = g.vignette;
-    u.uPlain.value = diagnostic ? 1 : 0;
-    this.pass(this.gradeMaterial, this.final);
-    this.copyMaterial.uniforms.tColor.value = this.final.texture;
-    this.pass(this.copyMaterial, null);
-    renderer.setRenderTarget(null);
-    this.lastFrame = { calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, samples: samples.length };
+    u.uVignette.value = vignette;
+    u.uPlain.value = plain ? 1 : 0;
+    this.pass(this.gradeMaterial, into);
+  }
+
+  /**
+   * Draws one eye of a session through a scene's own sample and the frame's last pass, into the eye's part of
+   * the session's layer: the same passes as a frame of the flat view, with one sample through the middle of
+   * each pixel, in buffers of the eye's own size. The camera is handed in whole, as the device gives the eye:
+   * its place in the world and its projection, which no width of view and no shape of a picture make. The
+   * grade is the scene's, without the vignette: that belongs to the edge of a frame, and an eye has none.
+   * It is called only inside a frame of the session, while three's session manager lays no eye under a draw
+   * (`xr.enabled` off): every pass here has its one camera.
+   */
+  drawEye(scene: Pick<DrawableScene, 'drawSample' | 'grade'>, o: { time: number; camera: THREE.PerspectiveCamera; layer: THREE.WebGLRenderTarget; part: readonly [number, number, number, number] }): void {
+    const [x, y, width, height] = o.part;
+    if (!this.eye || this.eye.width !== width || this.eye.height !== height) {
+      if (this.eye) {
+        for (const t of [this.eye.scene, this.eye.accum, this.eye.final]) t.dispose();
+        this.eye.scene.depthTexture?.dispose();
+      }
+      const half = { type: THREE.HalfFloatType, format: THREE.RGBAFormat, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, generateMipmaps: false, colorSpace: THREE.NoColorSpace };
+      const sceneTarget = new THREE.WebGLRenderTarget(width, height, { ...half, depthBuffer: true, stencilBuffer: false, samples: 0 });
+      const depth = new THREE.DepthTexture(width, height, THREE.UnsignedIntType);
+      depth.minFilter = THREE.NearestFilter;
+      depth.magFilter = THREE.NearestFilter;
+      sceneTarget.depthTexture = depth;
+      this.eye = {
+        width, height, scene: sceneTarget,
+        accum: new THREE.WebGLRenderTarget(width, height, { ...half, depthBuffer: false, stencilBuffer: false, samples: 0 }),
+        final: new THREE.WebGLRenderTarget(width, height, {
+          type: THREE.UnsignedByteType, format: THREE.RGBAFormat, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter,
+          generateMipmaps: false, colorSpace: THREE.NoColorSpace, depthBuffer: false, stencilBuffer: false, samples: 0,
+        }),
+      };
+    }
+    const eye = this.eye;
+    const { renderer } = this;
+    renderer.setRenderTarget(eye.accum);
+    renderer.setClearColor(0x000000, 0);
+    renderer.clear(true, false, false);
+    const sample: Sample = { index: 0, count: 1, pixel: [0, 0], lens: [0, 0], shutter: 0, dither: 0.5, weight: 1 };
+    scene.drawSample({
+      frame: this, sample, time: o.time, width, height, camera: o.camera, sceneTarget: eye.scene, diagnostic: null, lightGroup: null,
+      accumulate: (material?: THREE.RawShaderMaterial) => {
+        const m = material ?? this.addMaterial;
+        if (m === this.addMaterial) this.addMaterial.uniforms.tColor.value = eye.scene.texture;
+        m.uniforms.uWeight.value = sample.weight;
+        this.pass(m, eye.accum);
+      },
+      accumulateUnder: (material, layers) => this.sumUnder(material, layers, { scene: eye.scene, sum: eye.accum, weight: sample.weight, width, height, camera: o.camera }),
+    });
+    this.gradeInto(eye.final, eye.accum, width, height, scene.grade, 0, false);
+    // Into the layer, the eye's part alone: the layer's own view is put back after.
+    const was = { viewport: o.layer.viewport.clone(), scissor: o.layer.scissor.clone(), scissorTest: o.layer.scissorTest };
+    o.layer.viewport.set(x, y, width, height);
+    o.layer.scissor.set(x, y, width, height);
+    o.layer.scissorTest = true;
+    try {
+      this.copyAtMaterial.uniforms.tColor.value = eye.final.texture;
+      this.copyAtMaterial.uniforms.uCorner.value.set(x, y);
+      this.pass(this.copyAtMaterial, o.layer);
+    } finally {
+      o.layer.viewport.copy(was.viewport);
+      o.layer.scissor.copy(was.scissor);
+      o.layer.scissorTest = was.scissorTest;
+    }
   }
 
   /** A frame is trusted only if the graphics side took every call of it: one refused draw is one thing missing. Throws if not. */
