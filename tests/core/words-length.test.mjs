@@ -1,15 +1,18 @@
 // The length of a line of words without the font reader (src/core/words-length.ts), held to the font:
 // the table of the widths is what the script makes from the font today, every one of its letters has the width
-// the font reader gives, the function gives the length the engine draws for every message of the config, and
-// neither the function's file nor the table's imports a font reader.
+// the font reader gives, every pair of its letters is moved as the font's own bytes say
+// (src/build/font-pairs.mjs), the function gives the length the engine draws for every message of the config,
+// and neither the function's file nor the table's imports a font reader.
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import opentype from 'opentype.js';
 import { describe, expect, it } from 'vitest';
 import { readRawConfig } from '../../src/core/config-facts.ts';
 import { lineWidth } from '../../src/core/letters.ts';
 import { wordsFont } from '../../src/core/words-font.ts';
-import { lineLengthM } from '../../src/core/words-length.ts';
+import { lineLengthM, pairStep } from '../../src/core/words-length.ts';
 import { WORDS_WIDTHS } from '../../src/core/words-widths.ts';
+import { fontTable, pairAdjustments } from '../../src/build/font-pairs.mjs';
 import { TABLE_FILE, fontOfTheWords, readTable, tableText } from '../../src/build/words-widths.mjs';
 
 const ROOT = resolve(__dirname, '..', '..');
@@ -46,6 +49,30 @@ describe('the length of a line of words, with no font reader', () => {
     for (const code of codes) expect(WORDS_WIDTHS.advances[code], `U+${code.toString(16)}`).toBe(font.glyph(String.fromCodePoint(code)).advance);
   });
 
+  it('moves every pair of the table\'s letters as the font\'s own bytes say, and no other', () => {
+    const bytes = readFileSync(fontOfTheWords().file);
+    const read = opentype.parse(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength));
+    const step = pairAdjustments(fontTable(new Uint8Array(bytes), 'GPOS'));
+    const letters = Object.keys(WORDS_WIDTHS.advances).map((code) => String.fromCodePoint(Number(code)));
+    const glyphs = letters.map((letter) => read.charToGlyphIndex(letter));
+    let [moved, wrong] = [0, []];
+    for (let a = 0; a < letters.length; a += 1) {
+      for (let b = 0; b < letters.length; b += 1) {
+        const [table, fonts] = [pairStep(letters[a], letters[b]), step(glyphs[a], glyphs[b])];
+        if (table !== fonts) wrong.push(`${letters[a]}${letters[b]}: the table ${table}, the font ${fonts}`);
+        if (fonts !== 0) moved += 1;
+      }
+    }
+    expect(wrong).toEqual([]);
+    // The font does move pairs, so the comparison above is of more than nothing with nothing.
+    expect(moved).toBeGreaterThan(1000);
+    expect(pairStep('T', 'a')).toBeLessThan(0);
+    expect(pairStep('H', 'H')).toBe(0);
+    // The engine's font takes its pairs from the same function, and a letter of no font moves nothing.
+    expect(font.kern('T', 'a')).toBe(pairStep('T', 'a'));
+    expect(pairStep('\u4e2d', 'a')).toBe(0);
+  });
+
   it('gives the length the engine draws, for every message of the config and for every letter alone', () => {
     const texts = messageTexts();
     expect(texts.length).toBeGreaterThan(0);
@@ -65,6 +92,10 @@ describe('the length of a line of words, with no font reader', () => {
     expect(lineLengthM('HH', HEIGHT_M)).toBe(2 * lineLengthM('H', HEIGHT_M));
     expect(lineLengthM('Hi', 2 * HEIGHT_M)).toBe(2 * lineLengthM('Hi', HEIGHT_M));
     expect(lineLengthM('W', HEIGHT_M)).toBeGreaterThan(lineLengthM('i', HEIGHT_M));
+    // Two letters the font brings together make a shorter line than the two alone, by that pair's step.
+    const apart = lineLengthM('T', HEIGHT_M) + lineLengthM('a', HEIGHT_M);
+    expect(lineLengthM('Ta', HEIGHT_M)).toBeLessThan(apart);
+    expect(lineLengthM('Ta', HEIGHT_M)).toBeCloseTo(apart + (pairStep('T', 'a') / WORDS_WIDTHS.capHeight) * HEIGHT_M, 12);
   });
 
   it('refuses, in words, a letter the font does not hold, as the font reader does', () => {
