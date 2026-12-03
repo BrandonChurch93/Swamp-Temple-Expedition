@@ -17,6 +17,7 @@
     "caps": "node tools/caps.mjs",
     "world": "node tools/world.mjs",
     "walk": "node src/walk/run-walk.mjs",
+    "perform": "node src/perform/run-perform.mjs",
     "gate": "node tools/gate.mjs",
     "status": "node tools/status.mjs",
     "look": "node tools/look.mjs",
