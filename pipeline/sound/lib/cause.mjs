@@ -42,3 +42,21 @@ export function recordWithCause(text, take, words, time) {
   lines[at] = line;
   return { ok: true, line, text: `${text.slice(0, part.start)}${lines.join('\n')}${text.slice(part.end)}` };
 }
+
+// The whole step, in its order. Nothing is written while the words have a fault, while the record
+// holds no open line for the take, or while files are staged that are no part of this cause: a
+// record changed on disk and then not committed would read as done to the next run. `ports` holds
+// what touches the disk and git: exists, read, write, staged (the staged file names) and
+// commitAndPush ({ ok, why }). Returns { ok, line, written, refusal }.
+export function writeCause({ record, take, words, time, tryOnly = false, ports }) {
+  const no = (refusal, more = {}) => ({ ok: false, written: false, refusal, ...more });
+  if (!ports.exists(record)) return no(`no record stands at ${record}`);
+  const res = recordWithCause(ports.read(record), take, words, time);
+  if (!res.ok) return no(res.refusal);
+  if (tryOnly) return { ok: true, line: res.line, written: false };
+  const others = ports.staged().filter((f) => f !== record);
+  if (others.length) return no(`files are staged that are no part of this cause: ${others.join(', ')}. Nothing was written`, { line: res.line });
+  ports.write(record, res.text);
+  const after = ports.commitAndPush({ take, record });
+  return after.ok ? { ok: true, line: res.line, written: true } : { ok: false, line: res.line, written: true, refusal: after.why };
+}

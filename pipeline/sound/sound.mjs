@@ -242,7 +242,7 @@ function afterCause({ take, record, config }) {
 // The cause of a failed machine check, written on the take's record (addendum 005, rule 39).
 // No call is made and no credential is asked for.
 async function causeCommand(flags, config, cues, prompts) {
-  const { recordWithCause } = await import('./lib/cause.mjs');
+  const { writeCause } = await import('./lib/cause.mjs');
   const { rowOfTake } = await import('./lib/fix.mjs');
   const stop = (why) => { console.log('no call was made; nothing was charged'); console.log(`STOPPED: ${why}`); process.exitCode = 2; };
   const take = typeof flags.cause === 'string' ? flags.cause : undefined;
@@ -251,16 +251,20 @@ async function causeCommand(flags, config, cues, prompts) {
   const row = rowOfTake(take, callsOf('all', config, cues, prompts), cues);
   if (!row) return stop(`no take is named ${take} in the plans or in the sound list`);
   const record = recordPath(row.id);
-  if (!existsSync(rootPath(record))) return stop(`no record stands at ${record}`);
-  const res = recordWithCause(readFileSync(rootPath(record), 'utf8'), take, words, mountainTime(new Date()));
+  const res = writeCause({
+    record, take, words, time: mountainTime(new Date()), tryOnly: flags.try === true,
+    ports: {
+      exists: (r) => existsSync(rootPath(r)),
+      read: (r) => readFileSync(rootPath(r), 'utf8'),
+      write: (r, text) => writeFileSync(rootPath(r), text),
+      staged: () => git(rootPath(), ['diff', '--cached', '--name-only']).out.split('\n').filter(Boolean),
+      commitAndPush: () => afterCause({ take, record, config }),
+    },
+  });
+  if (res.line) { console.log(`${record}, in the part of ${take}:`); console.log(res.line); }
+  if (res.written) console.log('The cause is written on the record.');
   if (!res.ok) return stop(res.refusal);
-  console.log(`${record}, in the part of ${take}:`);
-  console.log(res.line);
-  if (flags.try === true) { console.log('no call was made; nothing was charged. A trial: nothing was written.'); return undefined; }
-  writeFileSync(rootPath(record), res.text);
-  console.log('no call was made; nothing was charged. The cause is written.');
-  const after = afterCause({ take, record, config });
-  if (!after.ok) return stop(after.why);
+  console.log(`no call was made; nothing was charged. ${res.written ? 'The cause is written, committed and pushed.' : 'A trial: nothing was written.'}`);
   return undefined;
 }
 
