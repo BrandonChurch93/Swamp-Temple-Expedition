@@ -29,6 +29,9 @@ import { readConfig, readFlags, rootPath } from './lib/config.mjs';
 import { mayKeep, mayRecord, viewStill } from './lib/preset-core.mjs';
 import { readToolState } from './lib/record.mjs';
 
+/** Every flag the tool reads. One that is not here is refused, never passed over. */
+export const FLAGS = ['view', 'frame', 'take', 'tier', 'width', 'height', 'format', 'diagnostic', 'out', 'pieces', 'scene', 'preset', 'seed'];
+
 function sizeOf(config, flags, isFrame) {
   const named = {
     preview: config.formats.preview,
@@ -52,6 +55,13 @@ function sizeOf(config, flags, isFrame) {
  */
 export async function runStill({ flags, config = readConfig(), capture, say = console.log }) {
   const { drawFrame, drawStill, loadTake, openShowcase, recordOf, standInTake, writeOut } = capture;
+  // A flag the tool does not know is refused before anything is drawn: a still is never made of something
+  // other than what was asked for. --tick is the one most likely asked: a view's tick is the config's alone.
+  const unknown = Object.keys(flags).filter((name) => !FLAGS.includes(name));
+  if (unknown.length > 0) {
+    const tick = unknown.includes('tick') ? ' A view of the world is drawn at the tick its state names (views.<view>.state of the config), and a frame of a take at --frame: no still takes a tick.' : '';
+    throw new Error(`still does not know ${unknown.map((name) => `--${name}`).join(', ')}. Its flags are: ${FLAGS.map((name) => `--${name}`).join(', ')}.${tick} Nothing was drawn.`);
+  }
   const scene = typeof flags.scene === 'string' ? flags.scene : null;
   const preset = typeof flags.preset === 'string' ? flags.preset : null;
   if (flags.scene !== undefined && scene === null) throw new Error('--scene takes the name of a scene. Example: npm run still -- --scene world --preset landing');

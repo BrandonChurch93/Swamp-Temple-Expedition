@@ -7,7 +7,7 @@ import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { readConfig, rootPath } from '../../tools/lib/config.mjs';
 import { HandsAtHead, NO_LINE, PresetNotBuilt, ViewWithoutState, WORLD_ADDRESS, viewStill } from '../../tools/lib/preset-core.mjs';
 import { START_PRESET } from '../../src/capture/presets.ts';
-import { runStill } from '../../tools/still.mjs';
+import { FLAGS, runStill } from '../../tools/still.mjs';
 
 const config = readConfig();
 const scratch = rootPath('out', 'work', 'scratch', 'still-test');
@@ -174,6 +174,20 @@ describe('npm run still -- --scene world --preset <preset>', () => {
     await expect(still(page, { scene: WORLD_ADDRESS.scene, preset: true })).rejects.toThrow(/--preset takes the name of a preset/);
     expect([...did(page, 'drawFrame'), ...did(page, 'drawStill'), ...did(page, 'writeOut')]).toEqual([]);
     expect(page.sessions.every((s) => s.closed)).toBe(true);
+  });
+
+  it('refuses a flag it does not know before a page is opened, and says of --tick whose the tick is', async () => {
+    const page = pageOf();
+    const [judged] = Object.keys(config.views);
+    await expect(still(page, { scene: WORLD_ADDRESS.scene, view: judged, tick: '470' })).rejects.toThrow(/still does not know --tick\. Its flags are: --view, .*no still takes a tick\. Nothing was drawn\./);
+    await expect(still(page, { scene: WORLD_ADDRESS.scene, preset: unit, frmae: '3', seeed: '2' })).rejects.toThrow(/still does not know --frmae, --seeed\. Its flags are: [^.]*\. Nothing was drawn\./);
+    expect(did(page, 'openShowcase')).toEqual([]);
+    expect([...did(page, 'drawFrame'), ...did(page, 'drawStill'), ...did(page, 'writeOut')]).toEqual([]);
+    // Every flag the tool's own head comment names is one it knows.
+    const head = readFileSync(rootPath('tools', 'still.mjs'), 'utf8').split('\nimport ')[0];
+    const named = [...new Set([...head.matchAll(/--([a-z][a-z-]*)/g)].map((m) => m[1]))];
+    expect(named.filter((name) => !FLAGS.includes(name))).toEqual([]);
+    expect(FLAGS.filter((name) => !named.includes(name))).toEqual([]);
   });
 
   it('still records the heavy test scene where no place is asked for: a view, and a frame of its own take', async () => {
