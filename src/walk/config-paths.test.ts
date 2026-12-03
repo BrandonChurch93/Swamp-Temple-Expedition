@@ -70,7 +70,8 @@ function made(config: WalkConfig): string {
     setBacks: setBackPresets(world).map((x) => makeState(world, config.seed, x.name)),
     run,
     logs: (({ state, events }) => ({ state, events }))(playList(logs, logList(run, 0))),
-    timing: [spiderDropTicks(world), rise, waterNext(world, room.fromYM, room.eyesYM, 1, rise), waterNext(world, room.eyesYM, room.eyesYM, 1, rise)],
+    // The water one tick on at the room's rise, and at a rise that would take it to his eyes in that tick: the second is held under them.
+    timing: [spiderDropTicks(world), rise, waterNext(world, room.fromYM, room.eyesYM, 1, rise, room.eyesYM), waterNext(world, room.fromYM, room.eyesYM, 1, (room.eyesYM - room.fromYM) / world.tickSeconds, room.eyesYM)],
     words: wordsPlace(world.table.numbers, far, [0, config.walk.eyeHeightM, 0]),
   });
 }

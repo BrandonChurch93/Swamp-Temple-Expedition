@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest';
 import * as THREE from 'three';
 import { readRawConfig } from '../../src/core/config-facts.ts';
 import { readLook } from '../../src/world/look.ts';
-import { fogBankColour, noiseCube, ripples, sunFrame, surroundColour, surroundPicture } from '../../src/world/outside.ts';
+import { LUMA, airNearTheEye, farTrunks, fogBankColour, fogFrag, fogNear, fogSunLight, noiseCube, ripples, sunFrame, surroundColour, surroundPicture, weedCubePlace } from '../../src/world/outside.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const config = readRawConfig(root) as { seed: number; look: { file: string; lightGroups: string[] }; world: { layout: { path: string } } };
@@ -119,5 +119,207 @@ describe('the surroundings that a wet, metal or glass surface mirrors', () => {
     const near = (a: number[], b: readonly number[]) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
     expect(near(at(middle, 0), s.belowColour)).toBeLessThan(near(at(middle, 0), s.aboveColour));
     expect(near(at(middle, p.height - 1), s.aboveColour)).toBeLessThan(near(at(middle, p.height - 1), s.belowColour));
+  });
+});
+
+describe('the far trunks of the outside', () => {
+  const around = {
+    min: [0, 1, 2].map((i) => Math.min(...layout.areas.map((a) => a.bounds.min[i]))) as [number, number, number],
+    max: [0, 1, 2].map((i) => Math.max(...layout.areas.map((a) => a.bounds.max[i]))) as [number, number, number],
+  };
+  const t = look.farTrunks;
+  const waterY = 0.5;
+  const away = (x: number, z: number) => Math.hypot(Math.max(around.min[0] - x, 0, x - around.max[0]), Math.max(around.min[2] - z, 0, z - around.max[2]));
+
+  it('stand by the seed alone, as many as the look file says, each beyond the box the areas fill by its foot and nearM, none past farM', () => {
+    const far = farTrunks(config.seed, around, waterY, t);
+    expect(far.trunks).toHaveLength(t.count);
+    expect(farTrunks(config.seed, around, waterY, t)).toEqual(far);
+    expect(farTrunks(config.seed + 1, around, waterY, t).trunks).not.toEqual(far.trunks);
+    for (const trunk of far.trunks) {
+      expect(trunk.girthM).toBeGreaterThanOrEqual(t.girthM[0]);
+      expect(trunk.girthM).toBeLessThanOrEqual(t.girthM[1]);
+      // No part of a trunk's foot reaches into the box, or nearer to it than nearM: nobody walks into one.
+      expect(away(trunk.x, trunk.z) - trunk.girthM * t.flare).toBeGreaterThanOrEqual(t.nearM - 1e-9);
+      expect(away(trunk.x, trunk.z)).toBeLessThanOrEqual(t.farM);
+    }
+    // Thicker near than far: more of them stand in the nearer half of the way out than in the farther.
+    const half = (t.nearM + t.farM) / 2;
+    const near = far.trunks.filter((trunk) => away(trunk.x, trunk.z) < half).length;
+    expect(near).toBeGreaterThan(t.count - near);
+  });
+
+  it('are closed tubes of triangles from under the water to their height, the foot wider than the trunk, every corner outside the box', () => {
+    const far = farTrunks(config.seed, around, waterY, t);
+    const ringsOfATrunk = 4;
+    expect(far.positions.length).toBe(t.count * ringsOfATrunk * t.sides * 2 * 9);
+    let low = Infinity;
+    let high = -Infinity;
+    let widestAtWater = 0;
+    let widestAtTop = 0;
+    const first = far.trunks[0];
+    const own = ringsOfATrunk * t.sides * 2 * 9;
+    for (let i = 0; i < far.positions.length; i += 3) {
+      const [x, y, z] = [far.positions[i], far.positions[i + 1], far.positions[i + 2]];
+      low = Math.min(low, y);
+      high = Math.max(high, y);
+      expect(away(x, z)).toBeGreaterThan(0);
+      if (i < own) {
+        const wide = Math.hypot(x - first.x, z - first.z);
+        if (Math.abs(y - waterY) < 1e-6) widestAtWater = Math.max(widestAtWater, wide);
+        if (Math.abs(y - (waterY + t.heightM)) < 1e-4) widestAtTop = Math.max(widestAtTop, wide);
+      }
+    }
+    expect(low).toBeCloseTo(waterY - t.sinkM, 5);
+    expect(high).toBeCloseTo(waterY + t.heightM, 4);
+    expect(widestAtWater).toBeCloseTo(first.girthM * t.flare, 4);
+    expect(widestAtTop).toBeCloseTo(first.girthM * t.topShare01, 4);
+    // None where the count is 0.
+    expect(farTrunks(config.seed, around, waterY, { ...t, count: 0 }).positions).toHaveLength(0);
+  });
+});
+
+describe('the air round the eye', () => {
+  const fog = look.fog;
+
+  it('is clearer than the fog by the share of the look file, takes the whole fog from the far number on, and never thins with distance', () => {
+    expect(fogNear(fog)).toEqual([fog.nearClearM, fog.nearFullM, fog.nearShare01]);
+    expect(fog.nearFullM).toBeGreaterThan(fog.nearClearM);
+    expect(fog.nearShare01).toBeGreaterThanOrEqual(0);
+    expect(fog.nearShare01).toBeLessThan(1);
+    expect(airNearTheEye(0, fog)).toBe(fog.nearShare01);
+    expect(airNearTheEye(fog.nearClearM, fog)).toBe(fog.nearShare01);
+    expect(airNearTheEye(fog.nearFullM, fog)).toBe(1);
+    expect(airNearTheEye(fog.maxDistanceM, fog)).toBe(1);
+    const middle = airNearTheEye((fog.nearClearM + fog.nearFullM) / 2, fog);
+    expect(middle).toBeCloseTo((1 + fog.nearShare01) / 2, 12);
+    let last = airNearTheEye(0, fog);
+    for (let d = 0; d <= fog.nearFullM + 1; d += (fog.nearFullM + 1) / 64) {
+      const now = airNearTheEye(d, fog);
+      expect(now).toBeGreaterThanOrEqual(last);
+      last = now;
+    }
+  });
+
+  it('is the same line in the fog\'s pass: the density of every step of the march is taken by it, by the step\'s distance from the eye', () => {
+    const frag = fogFrag(fog.marchSteps);
+    expect(frag).toMatch(/uniform vec3 uNear;/);
+    expect(frag).toMatch(/float t = \(float\(i\) \+ jitter\) \* stepLen;/);
+    expect(frag).toMatch(/float nearAir = uNear\.z \+ \(1\.0 - uNear\.z\) \* smoothstep\(uNear\.x, uNear\.y, t\);/);
+    expect(frag).toMatch(/float dens = uDensity \* [^;]* \* nearAir;/);
+  });
+});
+
+describe('the sun\'s light as the fog gives it back', () => {
+  const groups = { sun: config.look.lightGroups[0], sky: config.look.lightGroups[1] };
+  const sun = look.lightGroups[groups.sun];
+  const sky = look.lightGroups[groups.sky];
+  const bright = (c: readonly number[]) => LUMA[0] * c[0] + LUMA[1] * c[1] + LUMA[2] * c[2];
+
+  it('is paler than the sun by the share of the look file and as bright as the sun\'s own colour would be', () => {
+    const fog = look.fog;
+    expect(fog.sunPale01).toBeGreaterThanOrEqual(0);
+    expect(fog.sunPale01).toBeLessThanOrEqual(1);
+    const own = fogSunLight(sun, { ...fog, sunPale01: 0 });
+    for (let i = 0; i < 3; i++) expect(own[i]).toBeCloseTo(sun.colour[i] * sun.strength * fog.sunScatter, 12);
+    const grey = fogSunLight(sun, { ...fog, sunPale01: 1 });
+    expect(grey[0]).toBeCloseTo(grey[1], 12);
+    expect(grey[1]).toBeCloseTo(grey[2], 12);
+    const now = fogSunLight(sun, fog);
+    expect(bright(now)).toBeCloseTo(bright(own), 12);
+    expect(bright(grey)).toBeCloseTo(bright(own), 12);
+    // What parts red from blue in the sun's colour is left in the fog by one less the share.
+    expect(now[0] - now[2]).toBeCloseTo((own[0] - own[2]) * (1 - fog.sunPale01), 12);
+  });
+
+  it('is what the fog bank is made of, with the sky\'s share, so the mirror and the surroundings are as pale as the fog', () => {
+    const lit = fogSunLight(sun, look.fog);
+    const bank = fogBankColour(look, groups);
+    for (let i = 0; i < 3; i++) {
+      expect(bank[i]).toBeCloseTo(sky.colour[i] * sky.strength * look.fog.skyScatter + lit[i] / (4 * Math.PI), 12);
+    }
+    // The fog's pass takes the sun's light from the same one place: nowhere else is the fog's share of the sun worked out.
+    const source = readFileSync(resolve(root, 'src/world/outside.ts'), 'utf8');
+    expect(source.match(/fog\.sunScatter/g)).toHaveLength(1);
+    expect(source.match(/uSunColor: \{ value: vec\(fogSunLight\(sun, fog\)\) \}/g)).toHaveLength(1);
+    expect(source.match(/fu\.uSunColor\.value\.copy\(vec\(fogSunLight\(s, look\.fog\), on\(sun\)\)\);/g)).toHaveLength(1);
+  });
+});
+
+describe('what the fog\'s pass reads of the frame', () => {
+  it('is the picture and its depth through the two uniforms tColor and tDepth and nothing else: the drawer hands a line of words to the same pass by those names (src/core/look-hook.ts)', () => {
+    const frag = fogFrag(look.fog.marchSteps);
+    const samplers = [...frag.matchAll(/uniform\s+(?:highp\s+)?sampler\w+\s+(\w+);/g)].map((m) => m[1]).sort();
+    expect(samplers).toEqual(['tColor', 'tDepth', 'tNoise', 'tShadow']);
+    // Each is read at the pixel itself, so a pass cut to a rectangle of the picture reads what a whole pass reads there.
+    expect(frag).toMatch(/texelFetch\(tColor, px, 0\)/);
+    expect(frag).toMatch(/texelFetch\(tDepth, px, 0\)/);
+    expect(frag.match(/\btColor\b/g)).toHaveLength(2);
+    expect(frag.match(/\btDepth\b/g)).toHaveLength(2);
+  });
+});
+
+describe('the sun\'s light on the deep of the water', () => {
+  it('is given back by the look file\'s share only, while the sky\'s light is given back whole', () => {
+    expect(look.water.deepSun01).toBeGreaterThanOrEqual(0);
+    expect(look.water.deepSun01).toBeLessThanOrEqual(1);
+    const source = readFileSync(resolve(root, 'src/world/outside.ts'), 'utf8');
+    // The deep colour takes the sky whole and the sun by the share: one line makes that light and one line uses it.
+    expect(source.match(/vec3 deepLit = uSkyColor \+ uSunColor \* \(lit \* max\(uSunDir\.y, 0\.0\) \* uDeepSun\);/g)).toHaveLength(1);
+    expect(source.match(/vec3 col = uDeep \* deepLit \* \(1\.0 - fres\) \+ refl \* fres;/g)).toHaveLength(1);
+    // The deep colour is lit by nothing else, and the share is the look file's number, not a literal.
+    expect(source.match(/uDeep \* /g)).toHaveLength(1);
+    expect(source.match(/uDeepSun: \{ value: w\.deepSun01 \}/g)).toHaveLength(1);
+    expect(source.match(/uDeepSun/g)).toHaveLength(3);
+  });
+});
+
+describe('the duckweed on the water', () => {
+  const side = look.fog.noiseSide;
+  const cube = noiseCube(config.seed, side, look.fog.noiseOctaveShares, look.fog.noiseContrast);
+  const wrap = (v: number) => ((Math.floor(v * side) % side) + side) % side;
+  const at = (p: readonly number[]) => cube[(wrap(p[2]) * side + wrap(p[1])) * side + wrap(p[0])];
+  /** How alike a field of the given length is to itself one length further along x: 1 where it has come back whole. */
+  const alike = (lengthM: number, slant: readonly [number, number]) => {
+    const a: number[] = [];
+    const b: number[] = [];
+    for (let i = 0; i < 48; i++) {
+      for (let j = 0; j < 48; j++) {
+        const x = (i + 0.5) * lengthM / 48;
+        const z = (j + 0.5) * lengthM / 48;
+        a.push(at(weedCubePlace(x, z, lengthM, 0.25, slant)));
+        b.push(at(weedCubePlace(x + lengthM, z, lengthM, 0.25, slant)));
+      }
+    }
+    const mean = (v: number[]) => v.reduce((t, n) => t + n, 0) / v.length;
+    const ma = mean(a);
+    const mb = mean(b);
+    const cov = mean(a.map((n, i) => (n - ma) * (b[i] - mb)));
+    return cov / Math.sqrt(mean(a.map((n) => (n - ma) ** 2)) * mean(b.map((n) => (n - mb) ** 2)));
+  };
+
+  it('does not come back after a field\'s own length: no regular net of drifts on the water', () => {
+    const water = look.water;
+    for (const lengthM of [water.weedPatchM, water.weedFineM, water.weedSpeckM]) {
+      // Read flat, the cube comes back whole after one length: that was the net.
+      expect(alike(lengthM, [0, 0])).toBeGreaterThan(0.99);
+      // On the look file's slant it does not.
+      expect(Math.abs(alike(lengthM, water.weedSlant))).toBeLessThan(0.5);
+      // Nor within six lengths along x, along z or along either diagonal: the place in the cube stays a cell and a half away.
+      for (const [dx, dz] of [[1, 0], [0, 1], [1, 1], [1, -1]]) {
+        for (let k = 1; k <= 6; k++) {
+          const climbed = weedCubePlace(k * dx * lengthM, k * dz * lengthM, lengthM, 0, water.weedSlant)[2];
+          const away = Math.abs(climbed - Math.round(climbed));
+          expect(away * side, `${dx},${dz} x ${k}`).toBeGreaterThan(1.5);
+        }
+      }
+    }
+    // The water's shader reads the cube at the same place, for each of the three fields.
+    const source = readFileSync(resolve(root, 'src/world/outside.ts'), 'utf8');
+    expect(source.match(/\+ dot\(vWorld\.xz, uWeedSlant\) \* uWeedShape\.x\)\)\.r;/g)).toHaveLength(1);
+    expect(source.match(/\+ dot\(vWorld\.xz, uWeedSlant\) \* uWeedShape\.y\)\)\.r;/g)).toHaveLength(1);
+    expect(source.match(/\+ dot\(vWorld\.xz, uWeedSlant\) \* uWeedSpeck\.y\)\)\.r\)/g)).toHaveLength(1);
+    expect(source.match(/texture\(tNoise, vec3\(vWorld\.xz \* uWeed/g)).toHaveLength(3);
+    expect(source.match(/uWeedSlant: \{ value: new THREE\.Vector2\(\.\.\.w\.weedSlant\) \}/g)).toHaveLength(1);
   });
 });

@@ -4,7 +4,7 @@
 // one more starts outside that run, is hit, and ends on the sill. Five and 0.1 s are the test's numbers.
 // The test is given the swing's time, phase and width and the walker's line (./logline.ts). It runs on the logs of
 // the unit's own folder once a system hands them in; until then on stand-in logs (./testlogs.ts).
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { resolve } from 'node:path';
 import type { World } from './contract.ts';
 import { logList, logRunOf, logShape, sillOf, swingAt, type LogRun } from './logline.ts';
@@ -13,6 +13,10 @@ import { readWalkSources } from './sources-node.ts';
 import { makeState, makeWorld, movingOf } from './state.ts';
 import { gatherSystems } from './systems.ts';
 import { standInLogs } from './testlogs.ts';
+import { SLOW_TEST_MS } from './testworld.ts';
+
+// No test of this file fails by the machine's time alone (./testworld.ts): it steps the site tick by tick.
+vi.setConfig({ testTimeout: SLOW_TEST_MS, hookTimeout: SLOW_TEST_MS });
 
 const ROOT = resolve(__dirname, '..', '..');
 const sources = readWalkSources(ROOT);

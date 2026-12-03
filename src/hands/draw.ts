@@ -1,10 +1,14 @@
-// The drawing of the hands (src/core/draw.ts): the walker's two hands, the things they carry, the sheath, the
-// belt hook and the hook on the mooring post, each a grey stand-in, and the pick-up messages that show, each as its words and its place.
-// Staging in code: nothing here is built, and every row of ./parts.json reads as a stand-in (addendum 005, rule 55).
+// The drawing of the hands (src/core/draw.ts): the walker's two hands, each a built file with its skin and its
+// bones set from the state (./rig.ts); the machete, its sheath and the lantern, each a built file laid on the
+// place the state gives (./built.ts); the stone disc, the jade idol, the belt hook and the hook on the mooring
+// post, each still a grey stand-in; and the pick-up messages that show, each as its words and its place.
+// The rows of ./parts.json say which is which: built by script, or staging in code (addendum 005, rule 55).
 import { type DrawThing, type FolderDrawing, type Pose, type StandIn, type Vec3 } from '../core/draw.ts';
-import { quatOfYaw, turnedBy } from '../walk/geometry.ts';
+import { quatOfYaw } from '../walk/geometry.ts';
+import { bladeModel, lightModel, sheathModel } from './built.ts';
 import { HANDS, HAND_NAMES, buildOf } from './numbers.ts';
 import { isRound, kindOf, postHook, sizeOf } from './places.ts';
+import { handModel } from './rig.ts';
 import type { HandsSlot } from './slot.ts';
 
 const box = (part: string, size: Vec3, pose: Pose, piece?: string): StandIn => ({
@@ -19,26 +23,24 @@ export const drawing: FolderDrawing<HandsSlot> = {
   draw(slot, _tick, world) {
     const n = buildOf(world);
     const list: DrawThing[] = [];
-    for (const hand of HAND_NAMES) list.push(box(partOf(hand), n.handSizeM, slot.hands[hand].pose));
+    // The two hands: each one skin over a skeleton, a built file, every bone set from the state at this tick (./rig.ts).
+    for (const hand of HAND_NAMES) list.push(handModel(world, slot, hand, partOf(hand)));
 
     for (const tool of world.table.tools) {
       const thing = slot.things[tool.id];
       const kind = kindOf(world, tool.id);
-      // Where a thing rides: the sheath hangs down from its mouth, the hook is at its place, both turned with the body.
+      // Where a thing rides: the sheath hangs down from its mouth, a built file; the hook is at its place; both turned with the body.
       const ride = slot.rides[tool.id];
-      if (ride && kind === 'blade') list.push(box(partOf('sheath'), n.sheathM, { p: [ride[0], ride[1] - n.sheathM[1] / 2, ride[2]], q: quatOfYaw(slot.body.yawDeg) }));
+      if (ride && kind === 'blade') list.push(sheathModel(world, partOf('sheath'), ride, slot.body.yawDeg));
       if (ride && kind === 'light') list.push(box(partOf('beltHook'), n.beltHookM, { p: ride, q: quatOfYaw(slot.body.yawDeg) }));
       // The hook a thing hangs on where it waits stays on its post, whether the thing hangs there or not.
       const hook = postHook(world, tool);
       if (hook) list.push(box(partOf('postHook'), hook.size, { p: hook.centre, q: quatOfYaw(hook.turnYDeg) }));
       if (!thing?.pose) continue;
       const part = partOf(tool.id);
-      if (kind === 'blade') {
-        const f = turnedBy([0, 0, -1], thing.pose.q);
-        const out = n.macheteGripM[2] / 2 + n.macheteBladeM[2] / 2;
-        list.push(box(part, n.macheteGripM, thing.pose, 'grip'));
-        list.push(box(part, n.macheteBladeM, { p: [thing.pose.p[0] + f[0] * out, thing.pose.p[1] + f[1] * out, thing.pose.p[2] + f[2] * out], q: thing.pose.q }, 'blade'));
-      } else if (isRound(world, tool)) {
+      if (kind === 'blade') list.push(bladeModel(world, part, thing.pose, thing.place));
+      else if (kind === 'light') list.push(lightModel(world, part, thing.pose));
+      else if (isRound(world, tool)) {
         list.push({ is: 'standin', part, unit: HANDS, standIn: true, shape: { kind: 'cylinder', size: sizeOf(world, tool), axis: 'y' }, pose: { p: [...thing.pose.p], q: [...thing.pose.q] } });
       } else list.push(box(part, sizeOf(world, tool), thing.pose));
     }
