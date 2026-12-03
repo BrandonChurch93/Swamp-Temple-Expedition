@@ -231,6 +231,29 @@
     "domeSides": 48,
     "domeSidesNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. The count of sides round the dome of the sky; half as many from top to bottom."
   },
+  "surround": {
+    "note": "What stands around a surface and comes back from it where it is wet, metal or glass: the sunlit fog bank at eye height, the dark canopy above, the black water below. It belongs to the light group of the sky and is made from the fog bank's own colour, so it is no light of its own.",
+    "strength": 3.0,
+    "strengthNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How strongly the surroundings come back, as a factor on the fog bank's light.",
+    "aboveColour": [
+      0.035,
+      0.045,
+      0.025
+    ],
+    "aboveColourNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. What comes from straight above: the canopy's underside, in linear light.",
+    "belowColour": [
+      0.012,
+      0.011,
+      0.008
+    ],
+    "belowColourNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. What comes from straight below: the black water and the mud, in linear light.",
+    "bankUp01": 0.4,
+    "bankUp01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How high the bright bank reaches, as the sine of the angle over eye height at which the canopy or the water has taken over.",
+    "awayShare01": 0.45,
+    "awayShare01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much darker the bank is on the side away from the sun, as a share.",
+    "sidePx": 64,
+    "sidePxNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The height in pixels of the small picture of the surroundings that the surfaces mirror; it is twice as wide."
+  },
   "water": {
     "note": "The water: one set of numbers from above and from below (kit/03-METHOD.md, Water).",
     "deepColour": [
@@ -460,7 +483,7 @@
           0.02
         ],
         "darkColourNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The colour in its grain, cracks and furrows.",
-        "roughness01": 0.8,
+        "roughness01": 0.55,
         "roughness01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How rough it is, dry.",
         "grainM": [
           0.9,

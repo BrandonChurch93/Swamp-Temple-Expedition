@@ -30,6 +30,8 @@ export interface LookNumbers {
     noiseOctaveShares: Triple; noiseContrast: readonly [number, number];
   };
   shadow: { mapSize: number; bias: number; normalBias: number; marginM: number; fogBias: number; sunDistanceM: number };
+  /** What stands around a surface and comes back from it where it is wet, metal or glass. */
+  surround: { strength: number; aboveColour: Triple; belowColour: Triple; bankUp01: number; awayShare01: number; sidePx: number };
   skySeen: { horizonColour: Triple; zenithColour: Triple; zenithAtUp01: number; strength: number; sunGlow: readonly number[]; domeRadiusM: number; domeSides: number };
   water: {
     deepColour: Triple; fresnelFloor01: number; fresnelPower: number; mirrorScale01: number; mirrorKeepUnderM: number;
@@ -151,6 +153,7 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
   const shadow = top.child('shadow');
   const seen = top.child('sky');
   const water = top.child('water');
+  const surround = top.child('surround');
   const dust = top.child('dust');
   const standIn = top.child('standIn');
   const lens = top.child('lens');
@@ -187,6 +190,10 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
       noiseSide: whole(fog, 'noiseSide', 8), noiseOctaveShares: fog.triple('noiseOctaveShares'), noiseContrast: fog.pair('noiseContrast'),
     },
     shadow: { mapSize: whole(shadow, 'mapSize', 16), bias: shadow.number('bias'), normalBias: shadow.number('normalBias'), marginM: shadow.number('marginM'), fogBias: shadow.number('fogBias'), sunDistanceM: shadow.number('sunDistanceM') },
+    surround: {
+      strength: surround.number('strength'), aboveColour: surround.triple('aboveColour'), belowColour: surround.triple('belowColour'),
+      bankUp01: surround.number('bankUp01'), awayShare01: surround.number('awayShare01'), sidePx: whole(surround, 'sidePx', 8),
+    },
     skySeen: {
       horizonColour: seen.triple('horizonColour'), zenithColour: seen.triple('zenithColour'), zenithAtUp01: seen.number('zenithAtUp01'),
       strength: seen.number('strength'), sunGlow: seen.list('sunGlow', 6), domeRadiusM: seen.number('domeRadiusM'), domeSides: whole(seen, 'domeSides', 8),

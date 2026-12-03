@@ -359,6 +359,41 @@ export function fogBankColour(look: LookNumbers, groups: { sun: string; sky: str
   return [0, 1, 2].map((i) => sky.colour[i] * sky.strength * look.fog.skyScatter + sun.colour[i] * sun.strength * look.fog.sunScatter * all) as unknown as Triple;
 }
 
+/**
+ * What comes back from one direction of the surroundings, in linear light: the fog bank at eye height, brighter
+ * on the sun's side, going over to the canopy above and to the black water below.
+ */
+export function surroundColour(direction: Triple, toSun: Triple, bank: Triple, s: LookNumbers['surround']): Triple {
+  const length = Math.hypot(direction[0], direction[1], direction[2]) || 1;
+  const up = direction[1] / length;
+  const flat = Math.hypot(direction[0], direction[2]);
+  const sunFlat = Math.hypot(toSun[0], toSun[2]);
+  const toward = flat > 0 && sunFlat > 0 ? (direction[0] * toSun[0] + direction[2] * toSun[2]) / (flat * sunFlat) : 0;
+  const side = 1 - s.awayShare01 * (1 - toward) / 2;
+  const t = Math.min(Math.abs(up) / s.bankUp01, 1);
+  const over = t * t * (3 - 2 * t);
+  const end = up >= 0 ? s.aboveColour : s.belowColour;
+  return [0, 1, 2].map((i) => bank[i] * side * (1 - over) + end[i] * over) as unknown as Triple;
+}
+
+/** The surroundings as one small picture of all directions (longitude across, latitude up), four half floats a pixel. */
+export function surroundPicture(toSun: Triple, bank: Triple, s: LookNumbers['surround']): { width: number; height: number; data: Uint16Array } {
+  const height = s.sidePx;
+  const width = 2 * height;
+  const data = new Uint16Array(width * height * 4);
+  for (let j = 0; j < height; j++) {
+    const lat = ((j + 0.5) / height - 0.5) * Math.PI;
+    for (let i = 0; i < width; i++) {
+      const lon = ((i + 0.5) / width - 0.5) * 2 * Math.PI;
+      const c = surroundColour([Math.cos(lat) * Math.cos(lon), Math.sin(lat), Math.cos(lat) * Math.sin(lon)], toSun, bank, s);
+      const at = (j * width + i) * 4;
+      for (let k = 0; k < 3; k++) data[at + k] = THREE.DataUtils.toHalfFloat(c[k]);
+      data[at + 3] = THREE.DataUtils.toHalfFloat(1);
+    }
+  }
+  return { width, height, data };
+}
+
 /** What the sun's shadow map must hold: the sides, the depth and the place of the sun's own camera over a box. */
 export function sunFrame(directionToSun: Triple, covers: { min: Triple; max: Triple }, marginM: number, distanceM: number): {
   position: Triple; target: Triple; left: number; right: number; top: number; bottom: number; near: number; far: number;
@@ -499,6 +534,8 @@ export class OutsideLook implements DrawableScene {
   private readonly sunDir: THREE.Vector3;
   private readonly tiny: THREE.WebGLRenderTarget;
   private mirror: THREE.WebGLRenderTarget | null = null;
+  /** The surroundings as the surfaces mirror them: made once, with the first frame. */
+  private surround: THREE.WebGLRenderTarget | null = null;
   private view: ViewCamera | null = null;
   /** True where the sun's shadow map is drawn with the first sample of a frame, not at the frame's start: the guest is handed in then. */
   shadowWithSample = false;
@@ -766,6 +803,7 @@ export class OutsideLook implements DrawableScene {
     const k = look.sky;
     this.sun.intensity = s.strength * on(sun);
     this.skyLight.intensity = k.strength * on(sky);
+    this.scene.environmentIntensity = look.surround.strength * on(sky);
     this.sky.visible = alone === null;
     const wu = this.waterMaterial.uniforms;
     wu.uSunColor.value.copy(vec(s.colour, s.strength * on(sun)));
@@ -805,6 +843,22 @@ export class OutsideLook implements DrawableScene {
         type: THREE.HalfFloatType, format: THREE.RGBAFormat, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter,
         generateMipmaps: false, depthBuffer: true, stencilBuffer: false, colorSpace: THREE.NoColorSpace,
       });
+    }
+    if (!this.surround) {
+      // What a wet, metal or glass surface mirrors: the fog bank, the canopy and the water, blurred by how rough the surface is.
+      const picture = surroundPicture(this.facts.directionToSun, fogBankColour(this.facts.look, this.facts.groups), this.facts.look.surround);
+      const all = new THREE.DataTexture(picture.data, picture.width, picture.height, THREE.RGBAFormat, THREE.HalfFloatType, THREE.EquirectangularReflectionMapping);
+      all.colorSpace = THREE.LinearSRGBColorSpace;
+      all.minFilter = THREE.LinearFilter;
+      all.magFilter = THREE.LinearFilter;
+      all.needsUpdate = true;
+      const target = r.getRenderTarget();
+      const blur = new THREE.PMREMGenerator(r);
+      this.surround = blur.fromEquirectangular(all);
+      blur.dispose();
+      all.dispose();
+      r.setRenderTarget(target);
+      this.scene.environment = this.surround.texture;
     }
     // Where the guest is handed in sample by sample (the page's hook), the map waits for the first sample.
     this.shadowStale = true;
