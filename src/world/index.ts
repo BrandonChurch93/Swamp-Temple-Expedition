@@ -96,6 +96,22 @@ function sunOf(layout: unknown): Triple {
   return sun.direction_to_sun;
 }
 
+/** A path of ./config-paths.ts that names the table of a unit's built models: `units.<unit>.build.models`. */
+const UNIT_TABLE = /^units\.[^.]+\.build\.models$/;
+
+/**
+ * The tables the units name for their built models: each path of ./config-paths.ts of the kind
+ * `units.<unit>.build.models`, read from the config. A unit whose path is not named there is read by the look
+ * file's own table name (./maps.ts).
+ */
+export function unitTablesOf(config: Record<string, unknown>, paths: readonly string[] = configPaths): string[] {
+  return paths.filter((path) => UNIT_TABLE.test(path)).map((path) => {
+    const table = path.split('.').reduce<unknown>((at, key) => (isRecord(at) ? at[key] : undefined), config);
+    if (typeof table !== 'string') throw new Error(`\`${path}\` of the config is no path of a table of models.`);
+    return table;
+  });
+}
+
 /**
  * The loader of the page the look stands on: tables and sheets from the folder of the page's own address. Null
  * where it stands on no page (a test, the build).
@@ -132,7 +148,7 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = n
   const [sun, sky, , lantern] = groups as string[];
   const outside = new OutsideLook({ seed, look, groups: { sun, sky, lantern }, directionToSun, waterY: wet.waterY, covers, around, roundSides, exposure: look.exposure.byArea[wet.id] });
   outside.shadowWithSample = true;
-  const sheets = sheetLoader ? new Sheets(sheetLoader, look.surfaces.sheets) : null;
+  const sheets = sheetLoader ? new Sheets(sheetLoader, look.surfaces.sheets, unitTablesOf(facts.config)) : null;
 
   let area: AreaIn | null = null;
   let thingsKey = '';

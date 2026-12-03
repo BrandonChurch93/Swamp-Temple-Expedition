@@ -2,7 +2,8 @@
 // height maps and normal maps are made by the builder whose shapes wear them; the look says which it reads).
 //
 // Where: beside the models, in the folder of the model's own file, listed in that folder's table (the file the
-// look file names, `surfaces.sheets.tableFile`) under `maps[<the name of the mesh's material>]`:
+// unit names, `units.<unit>.build.models` of the config; where a unit names none, the file the look file names,
+// `surfaces.sheets.tableFile`) under `maps[<the name of the mesh's material>]`:
 //   colour   a PNG, sRGB: the surface's own colour, with no light, shadow, moss or wet in it; where the entry
 //            says `"alpha": true` its alpha cuts the shape (a card of leaves), at `surfaces.sheets.alphaCut01`;
 //   normal   a PNG, linear: +y up in the map, in the tangent frame of the mesh;
@@ -121,10 +122,27 @@ export class Sheets {
   private readonly pictures = new Map<string, Promise<THREE.Texture | null>>();
   private readonly onTheWay = new Set<Promise<void>>();
 
-  constructor(private readonly loader: SheetLoader, private readonly numbers: SheetNumbers) {}
+  /**
+   * `unitTables` are the tables the units themselves name (`units.<unit>.build.models` of the config), each a path
+   * from the root of the repo: a model in the folder of one is read by that table. A model in any other folder is
+   * read by the table the look file names (`surfaces.sheets.tableFile`), which stays only until every unit with
+   * models names its own.
+   */
+  constructor(private readonly loader: SheetLoader, private readonly numbers: SheetNumbers, private readonly unitTables: readonly string[] = []) {
+    for (const table of unitTables) {
+      if (typeof table !== 'string' || !PLAIN_NAME.test(table.slice(table.lastIndexOf('/') + 1))) throw new Error(`A unit names ${JSON.stringify(table)} as the table of its models: its last part is no plain file name.`);
+    }
+  }
 
-  private table(folder: string): Promise<unknown> {
-    const address = folder + this.numbers.tableFile;
+  /** The name of the table that holds the sheets of the model `file`: the one a unit names in the file's own folder, else the look file's. */
+  tableNameOf(file: string): string {
+    const within = file.slice(0, file.lastIndexOf('/') + 1);
+    const own = this.unitTables.find((table) => table.slice(0, table.lastIndexOf('/') + 1) === within);
+    return own === undefined ? this.numbers.tableFile : own.slice(own.lastIndexOf('/') + 1);
+  }
+
+  private table(folder: string, name: string): Promise<unknown> {
+    const address = folder + name;
     let have = this.tables.get(address);
     if (!have) {
       have = this.loader.table(address).catch((e: unknown) => {
@@ -152,7 +170,8 @@ export class Sheets {
   dress(file: string, material: THREE.MeshStandardMaterial): void {
     const folder = folderOfModel(file);
     if (folder === null) return;
-    const work = this.table(folder)
+    const tableName = this.tableNameOf(file);
+    const work = this.table(folder, tableName)
       .then(async (table) => {
         const entry = sheetsOf(table, material.name);
         if (entry === null) return;
@@ -161,7 +180,7 @@ export class Sheets {
         laySheets(material, entry, { colour, normal, height }, this.numbers);
       })
       .catch((e: unknown) => {
-        this.without.push({ file: folder + this.numbers.tableFile, why: String((e as Error)?.message ?? e).split('\n')[0] });
+        this.without.push({ file: folder + tableName, why: String((e as Error)?.message ?? e).split('\n')[0] });
       })
       .finally(() => {
         this.onTheWay.delete(work);

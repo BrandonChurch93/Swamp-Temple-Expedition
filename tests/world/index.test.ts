@@ -10,7 +10,7 @@ import { describe, expect, it } from 'vitest';
 import { readRawConfig } from '../../src/core/config-facts.ts';
 import type { SampleContext } from '../../src/core/renderer.ts';
 import { configPaths } from '../../src/world/config-paths.ts';
-import { areaAt, areasOf, makeLook } from '../../src/world/index.ts';
+import { areaAt, areasOf, makeLook, unitTablesOf } from '../../src/world/index.ts';
 import { readLook } from '../../src/world/look.ts';
 import { surfaceMaterial, surfaceNames } from '../../src/world/surfaces.ts';
 
@@ -53,6 +53,17 @@ describe('the look\'s hook', () => {
     const cut = { seed: config.seed, look: { lightGroups: config.look.lightGroups }, engine: { standInRoundSidesCount: (config.engine as { standInRoundSidesCount: number }).standInRoundSidesCount } };
     expect(() => makeLook({ ...facts, config: cut })).not.toThrow();
     expect(() => makeLook({ ...facts, lookFile: null })).toThrow(/look file/);
+  });
+
+  it('reads the table of a unit\'s models from the unit\'s own key where its list names that key, and from no key it does not name', () => {
+    const units = { 'a-unit': { build: { models: 'public/models/a-unit/the-table.json' } }, 'another-unit': { build: { models: 'public/models/another-unit/its-table.json' } } };
+    // Only the paths of the kind `units.<unit>.build.models` that the list names are read.
+    expect(unitTablesOf({ units }, ['seed', 'units.a-unit.build.models', 'units.a-unit.area'])).toEqual(['public/models/a-unit/the-table.json']);
+    expect(unitTablesOf({ units }, ['seed'])).toEqual([]);
+    // A named key the config lacks is said, with its path.
+    expect(() => unitTablesOf({ units: {} }, ['units.a-unit.build.models'])).toThrow(/units\.a-unit\.build\.models/);
+    // With the build's own list: every such path it names is a text in the config.
+    for (const table of unitTablesOf(config)) expect(typeof table).toBe('string');
   });
 
   it('hands in the sun as a far light from where the layout has it and the sky as a dome, with the look file\'s numbers', () => {

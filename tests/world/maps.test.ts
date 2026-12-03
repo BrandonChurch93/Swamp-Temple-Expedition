@@ -138,6 +138,24 @@ describe('the sheets of a dressed model', () => {
     expect(none.without).toEqual([]);
   });
 
+  it('are found in the table a unit names for the folder of its models, and in the look file\'s table only where no unit names one', async () => {
+    const ofUnit = `public/${folder}the-table-of-the-unit.json`;
+    const table = { maps: { [bark]: { colour: 'bark.colour.png' } } };
+    const loader = memory(table);
+    const sheets = new Sheets(loader, numbers, [ofUnit, 'public/models/another-unit/models-of-another.json']);
+    expect(sheets.tableNameOf(file)).toBe('the-table-of-the-unit.json');
+    expect(sheets.tableNameOf('public/models/another-unit/a-stone.glb')).toBe('models-of-another.json');
+    expect(sheets.tableNameOf('public/models/a-third-unit/a-stone.glb')).toBe(numbers.tableFile);
+    expect(numbers.tableFile).not.toBe('the-table-of-the-unit.json');
+    const trunk = surface(bark);
+    sheets.dress(file, trunk);
+    await sheets.settled();
+    expect(loader.asked).toContain(`${folder}the-table-of-the-unit.json`);
+    expect(loader.asked).not.toContain(folder + numbers.tableFile);
+    // A unit's table that is no plain file name is said at once.
+    expect(() => new Sheets(loader, numbers, ['public/models/a-unit/'])).toThrow(/no plain file name/);
+  });
+
   it('give the surface their colour and their height in place of the made grain, and their normal in place of the made relief', () => {
     const shader = {
       uniforms: {},
