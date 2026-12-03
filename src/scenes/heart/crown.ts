@@ -2,13 +2,13 @@
 // (the lead's ruling of Dec 3, 2026, 3:27 PM MT). A crown is no solid of the layout: no point and no solid moves, it
 // stops nobody, and the trunk stands where the layout has it. Until the lead has judged the made shape it is drawn
 // in the page as one grey stand-in at the crown's place. Its top is the top of the layout's trunk, read here by
-// code. Its lower edge and its width are the bake's (`crown/models.json`, written by the script named in
-// `crown/RECIPE.md`): read off `LOOK` and carried by `LOOK`'s camera to the upright plane through the trunk's axis.
+// code. Its lower edge and its width are the bake's (the table at `units.heart.build.models` of the config, written by the
+// script that the recipe beside the bake names; `crown.test.ts` holds this file's import to the config's path): read off `LOOK` and carried by `LOOK`'s camera to the upright plane through the trunk's axis.
 import { NO_TURN, type StandIn } from '../../core/draw.ts';
 import type { WalkSources } from '../../walk/sources.ts';
 import { METHOD, partId, thingsOf, type OwnPart, type Thing } from '../logrun/blockout.ts';
 import { KIND } from '../logrun/words.ts';
-import table from './crown/models.json';
+import table from '../../../public/models/heart/models.json';
 
 /** The unit of this folder, as the bake's table names it (the heart's `system.ts` holds the same word from the config's side; the test holds the two together). */
 const UNIT = table.unit;
@@ -23,7 +23,7 @@ export const crown: OwnPart = { part: partId(UNIT, CROWN_NAME), name: CROWN_NAME
 export interface CrownFacts { topM: number; lowerEdgeM: number; widthM: number; leftM: number; rightM: number; built: { lowestM: number; highestM: number; leftM: number; rightM: number } }
 
 /** The bake's table: the made file of the crown and what the script measured of it. */
-export const bake: { unit: string; parts: { part: string; file: string; materials: string[]; triangles: number; bytes: number }[]; crown: CrownFacts } = table;
+export const bake: { unit: string; parts: { part: string; file: string; materials: string[]; triangles: number; bytes: number; sha256: string }[]; maps: Record<string, never>; crown: CrownFacts } = table;
 
 /** The trunk the crown stands on: the tallest tree of the heart's area in the layout. */
 export function trunkOf(sources: WalkSources): Thing {

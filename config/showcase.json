@@ -735,7 +735,9 @@
       "build": {
         "note": "The heart's own readings (src/scenes/heart/). Each is the build's own reading and no number of the kit or of world/layout.json, made a key by the lead's ruling 4 of Dec 3, 2026, 9:00 AM MT; each stands until a picture or the manager says otherwise.",
         "altarPlaceFromShare": 0.5,
-        "altarPlaceFromShareNote": "The heart has two places for the states of the table a going leads into: the last is at the altar. This is where the two are split, as a share of the way from the last point but one of the area's path in world/layout.json to its last point: half way. From there on the walker is at the altar for the table; before it he is in the room. No unit: a share from 0 to 1. The build's own reading, made a key by the lead's ruling 4 of Dec 3, 2026, 9:00 AM MT; it stands until a picture or the manager says otherwise."
+        "altarPlaceFromShareNote": "The heart has two places for the states of the table a going leads into: the last is at the altar. This is where the two are split, as a share of the way from the last point but one of the area's path in world/layout.json to its last point: half way. From there on the walker is at the altar for the table; before it he is in the room. No unit: a share from 0 to 1. The build's own reading, made a key by the lead's ruling 4 of Dec 3, 2026, 9:00 AM MT; it stands until a picture or the manager says otherwise.",
+        "models": "public/models/heart/models.json",
+        "modelsNote": "The table of the unit's built models, from the root of the repo (src/scenes/heart/crown.ts): the files it names lie in its own folder, written by the bake that pipeline/blender/heart/RECIPE.md names. A path, no number. The build's starting number (addendum 005, rule 23), set by the builder of src/scenes/heart/ on the lead's word of Dec 3, 2026, 4:21 PM MT (note n1630, point 9)."
       }
     },
     "escape": {

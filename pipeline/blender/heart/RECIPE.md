@@ -2,13 +2,13 @@
 
 Written Dec 3, 2026, 4:05 PM MT, by `scenes_far_builder`. `kit/06-ASSETS.md`, Built assets, Recipes: "The script is the recipe."
 
-A stand-in until the lead has judged it (the lead's ruling of Dec 3, 2026, 3:27 PM MT). The page draws the crown as one grey stand-in (`../crown.ts`); the made file here is not handed to the page yet. Where this folder's files should lie in the end (beside the other units' made files, with a row in `ASSETS.md`) is asked of the lead.
+A stand-in until the lead has judged it (the lead's ruling of Dec 3, 2026, 3:27 PM MT). The page draws the crown as one grey stand-in (`src/scenes/heart/crown.ts`); the made file is not handed to the page yet. The made files lie in `public/models/heart/` with their table `models.json` (the config's `units.heart.build.models`), with a row in `ASSETS.md`, on the lead's word of Dec 3, 2026, 4:21 PM MT; this recipe lies here, and the script only on the bake branch.
 
 ## Where the script lies
 
 The script imports `bpy`, so it is not on this branch. It lies on the branch `agent/scenes-far-bake`, which is never merged into `main`:
 
-- branch `agent/scenes-far-bake`, commit `9c4a423` (take 5; take 4 was `ef8d4a1`, with the same script and other shape numbers)
+- branch `agent/scenes-far-bake`, commit `a497a58` (take 5's shape numbers are of `9c4a423`; `a497a58` adds each file's sha256 and an empty list of maps to the table; take 4 was `ef8d4a1`)
 - `pipeline/blender/heart/build.py`: the script
 - `pipeline/blender/heart/shapes.json`: every shape number the script uses, each the build's starting number, and the three shares read off `LOOK`, named ESTIMATED
 
@@ -32,11 +32,11 @@ blender -b --python pipeline/blender/heart/build.py -- --out <folder>
 
 `--render <png> --view <a view of the config>` adds a plain render at that view's camera, and `--alone 1` one of the trunk and the crown alone, for a working look only.
 
-MEASURED (Dec 3, 2026, 4:03 PM MT), on take 4: two runs on one machine wrote the same bytes of the crown's file. The file here is take 5 (Dec 3, 2026, 4:12 PM MT), one run: sha256 `c7987318882576d3b982b50b7e2d4e176861f732e53bea285a1c3f29c489704a`. UNKNOWN for take 5: a second run was not made.
+MEASURED (Dec 3, 2026, 4:03 PM MT), on take 4: two runs on one machine wrote the same bytes of the crown's file. MEASURED (Dec 3, 2026, 4:25 PM MT), on take 5: of three runs on one machine two wrote the same bytes (sha256 `c7987318882576d3b982b50b7e2d4e176861f732e53bea285a1c3f29c489704a`, the file kept) and one wrote other bytes of the same length (3,369,884), with the same triangles and the same measures in the table. So a second bake is not always the same bytes; why is UNKNOWN. The table holds each file's sha256.
 
 ## What it writes
 
-- `models.json`: the table. The file of the part with its material names, its triangles and its bytes; and `crown`: the top, the lower edge, the width, left and right, in the frame of `world/layout.json`, with what was built.
+- `models.json`: the table. The file of the part with its material names, its triangles, its bytes and its sha256; `maps`, empty (the crown has no map); and `crown`: the top, the lower edge, the width, left and right, in the frame of `world/layout.json`, with what was built.
 - `giant-tree-of-the-heart-crown.glb`: binary glTF 2.0, in the frame of `world/layout.json`, metres, +y up, standing at its place with no pose: the limbs from the trunk's upper part, the leaf masses and short strands of moss. The trunk itself is the layout's and is not in the file.
 
 ## What this file is not

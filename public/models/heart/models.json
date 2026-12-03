@@ -13,9 +13,11 @@
     "hanging-moss"
    ],
    "triangles": 84006,
-   "bytes": 3369884
+   "bytes": 3369884,
+   "sha256": "c7987318882576d3b982b50b7e2d4e176861f732e53bea285a1c3f29c489704a"
   }
  ],
+ "maps": {},
  "crown": {
   "axis": [
    -0.10000000149011612,
