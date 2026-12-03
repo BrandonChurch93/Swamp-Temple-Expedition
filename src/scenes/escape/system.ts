@@ -17,7 +17,7 @@ import { GRIPPING } from '../logrun/takes.ts';
 import { placesOf as heartPlaces } from '../heart/system.ts';
 import { alongOf, lengthOf, lowestBetween, pointAlong, UNIT, wayOut } from './way.ts';
 import { sinkingOf, sunkAtMake, sunkAtTick } from './sinking.ts';
-import { BY_WALKER, START_UNIT_KEY } from '../logrun/words.ts';
+import { BY_WALKER, KIND, START_UNIT_KEY } from '../logrun/words.ts';
 import { doorState, shutRows, UNIT as GATE, type GateSlot } from '../gate/system.ts';
 
 export { alongOf, lengthOf, pointAlong, UNIT, wayOut };
@@ -197,6 +197,17 @@ export function boatBy(slot: EscapeSlot, sources: WalkSources): Vec3 {
  * state, at a preset or behind a set-back, has the boat here. No state is added and no number of the layout moves.
  */
 export function boatLeftLanding(slot: Pick<EscapeSlot, 'at'>, world: Pick<World, 'sources' | 'table'>): boolean {
+  return begun(slot, world);
+}
+
+/**
+ * Whether the escape has begun: the table stands in a state of the escape's own area, which the idol lifted off
+ * the altar leads into. What is the escape's alone is in the scene only from then: the boat at the foot of the
+ * flight (`boatLeftLanding`), and the blocks of a room, which stand in the hole of its roof until their fall is
+ * set off and are not drawn on the way in (the lead's ruling of Dec 3, 2026, 3:06 PM MT: "it stands in the
+ * roof's hole or is not drawn"). The walker is in the heart when it begins, so nothing is made before his eyes.
+ */
+export function begun(slot: Pick<EscapeSlot, 'at'>, world: Pick<World, 'sources' | 'table'>): boolean {
   return kept(world.table, 'the states the boat is here in', () => new Set(statesOf(world.table, world.sources, UNIT).map((s) => s.id)), world.sources).has(slot.at);
 }
 
@@ -255,8 +266,25 @@ export function waveFront(slot: Pick<EscapeSlot, 'alongM'> & Partial<Pick<Escape
 }
 
 /**
- * How far a traveller stands from its place in the layout with this slot. A block of a room stands by the share
- * of its fall it has made. Between its release and the boarding the wave stands behind the walker, as
+ * How high over its place in the layout a block of a room stands before its fall: with its middle at the height of the
+ * underside of the hole in the room's roof that it lies under, seen from above (the lead's ruling of Dec 3, 2026,
+ * 3:06 PM MT: the layout's entry is the block halfway down, as picture 13 has it in the air; its fall runs from
+ * the roof's hole to the floor; before its fall nothing of it hangs in the air). Nought where the room's roof has
+ * no hole over it. world/layout.json's own travel from there ends on the room's floor (./escape.test.ts holds both ends).
+ */
+export function fallFromM(world: World, of: { thing: Thing; inRoom: number }, rooms: Room[] = roomsOf(world)): number {
+  if (of.inRoom < 0) return 0;
+  const c = of.thing.solid.centre;
+  const under = rooms[of.inRoom].area.solids
+    .filter((s) => s.kind === KIND.void && s.size !== undefined && Math.abs(c[0] - s.centre[0]) <= s.size[0] / 2 && Math.abs(c[2] - s.centre[2]) <= s.size[2] / 2)
+    .map((s) => s.centre[1] - s.size![1] / 2)
+    .filter((y) => y >= c[1]);
+  return under.length === 0 ? 0 : Math.min(...under) - c[1];
+}
+
+/**
+ * How far a traveller stands from its place in the layout with this slot. A block of a room stands in the roof's
+ * hole over it (`fallFromM`) and from there by the share of its fall it has made. Between its release and the boarding the wave stands behind the walker, as
  * `waveFront` has it. From the boarding it goes on from where that rule left it, with no jump: by the boat's
  * share of its line it makes up the way to its place in the layout while that place goes by the layout's travel,
  * so that at the end of the boat's line it stands where the layout's travel ends (the lead's ruling of Dec 3,
@@ -266,7 +294,7 @@ export function travelBy(slot: EscapeSlot, world: World, of: { thing: Thing; inR
   const travel = of.thing.solid.travel!;
   if (of.inRoom >= 0) {
     const share = slot.fallen[slot.fell.indexOf(of.thing.part)] ?? 0;
-    return [travel[0] * share, travel[1] * share, travel[2] * share];
+    return [travel[0] * share, fallFromM(world, of) + travel[1] * share, travel[2] * share];
   }
   const board = boarding(world.sources, world.table);
   const far = Math.hypot(travel[0], travel[2]);
