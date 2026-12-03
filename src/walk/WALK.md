@@ -2,7 +2,7 @@
 
 This file is made from the data under `src/walk/` by `node src/walk/write-copy.mjs`. It is not written by hand: a test fails when it is stale.
 
-The table has 11 areas, 72 states, 116 acts, 39 mechanisms, 9 set-backs, 8 messages, 29 creature beats, 10 acts that change no state. The walk starts in `landing.boat` and ends in `escape.away`.
+The table has 11 areas, 72 states, 116 acts, 39 mechanisms, 9 set-backs, 8 messages, 30 creature beats, 10 acts that change no state. The walk starts in `landing.boat` and ends in `escape.away`.
 
 The start of the walk. Before the walker's first act: the boat comes in to the dock, and its bow nudges it. Cue: B01 "Bow nudges the dock".
 
@@ -359,7 +359,8 @@ Creature beats:
 - The spider, as the walker comes to `roots.cutWebs`: drops out of the webs when they are cut into. Cues: C10 "Webs strain overhead" and C11 "Spider lands".
 - The spider, at `back` (`roots.cutWebs:back`): comes up the hall after the walker, who backs to the near end by the murals: the fight is there, the walker at z -16.0 and the spider at z -18.5, 2.5 m off, as S08 has it. Cues: C12 "Spider footfalls" and C14 "Spider hiss".
 - The spider, as the walker comes to `roots.rears`: rears before each strike. Cue: C15 "Spider rears".
-- The spider, at `step back` (`roots.rears:step back`): strikes. Cues: C16 "Spider strikes" and C13 "Spider at rest".
+- The spider, at `step back` (`roots.rears:step back`): strikes. Cue: C16 "Spider strikes".
+- The spider, at `step back` (`roots.rears:step back`): stands off between a strike and its next rear: it holds low and still, facing the walker. It lasts 2.5 s. Cue: C13 "Spider at rest".
 - The spider, at `light spider` (`roots.rears:light:spider`): flinches from lantern light. Cue: C18 "Spider flinches from the lantern".
 - The spider, as the walker comes to `roots.fallen`: falls after the last hit. Cues: C19 "Spider falls" and C20 "Last twitches".
 
@@ -654,7 +655,7 @@ The hand inputs and their cues. What an input does to the walker's hands is told
 
 - `hold machete`: drawn out of the sheath. Cue: H02 "Machete out of the sheath".
 - `stow machete`: into the sheath. Cue: H03 "Machete into the sheath".
-- `hold lantern`: unclipped from the belt and held up. Wherever it is held up outside, in the hall of roots or in the heart, a small swarm of moths and gnats gathers at the glass within a few seconds and circles it, lit by it; the bed of the swarm comes up and dies away with it, on the lantern. While the swarm is at the glass, now and then and not more than once in half a minute, one moth flies into the glass and taps it. It is the same from the moment the lantern is taken up into a hand by any other act. Cue: H22 "Lantern unclipped". By what is met: held up outside, in the hall of roots or in the heart: the swarm at the glass, A08 "Insects at the lantern"; the swarm at the glass: one moth taps it, now and then, L09 "Moth taps the lantern glass".
+- `hold lantern`: unclipped from the belt and held up. Wherever it is held up outside, in the hall of roots or in the heart, a small swarm of moths and gnats gathers at the glass within 3 seconds and circles it, lit by it; the bed of the swarm comes up and dies away with it, on the lantern. While the swarm is at the glass, now and then and not more than once in 30 seconds, one moth flies into the glass and taps it. It is the same from the moment the lantern is taken up into a hand by any other act. Cue: H22 "Lantern unclipped". By what is met: held up outside, in the hall of roots or in the heart: the swarm at the glass, A08 "Insects at the lantern" (within 3 s); the swarm at the glass: one moth taps it, now and then, L09 "Moth taps the lantern glass" (at least 30 s between two).
 - `stow lantern`: clipped to the belt; the swarm at the glass thins away, and its bed dies away with it. Cue: H21 "Lantern clipped to the belt".
 - `set down machete`: the machete meets what it is put or let fall on. The world gives the cue of what was met, at the place of contact; no state of the table holds a ground kind. By what is met: wood, H16 "Machete dropped on wood"; stone, H17 "Machete dropped on stone"; water, H18 "Machete dropped into water"; soft mud under a skin of water, by the causeway steps, H27 "Tool set down or dropped in mud and shallows"; reeds at the waterside, or leaf litter in the hall of roots and the heart, P18 "Something lands in reeds or leaf litter".
 - `set down lantern`: the lantern meets what it is put or let fall on. The world gives the cue of what was met, at the place of contact; no state of the table holds a ground kind. By what is met: wood, H24 "Lantern set down or dropped on wood"; stone, H25 "Lantern set down or dropped on stone"; water, in the crossing and the flooded room, H26 "Lantern set down or dropped into water"; soft mud under a skin of water, by the causeway steps, H27 "Tool set down or dropped in mud and shallows"; reeds at the waterside, or leaf litter in the hall of roots and the heart, P18 "Something lands in reeds or leaf litter".

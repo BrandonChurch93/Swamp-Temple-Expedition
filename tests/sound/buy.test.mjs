@@ -6,10 +6,11 @@ import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { HANDLE_VARIABLE, NO_HANDLE, SERVICE_HOST, handleGiven } from '../../pipeline/sound/lib/service.mjs';
 import { rootPath } from '../../tools/lib/config.mjs';
-import { FACTS, bracketCalls, limitFor, modelTestCalls, testListCalls, cueOf } from '../../pipeline/sound/lib/plan.mjs';
-import { OUTCOME, STOP_MARK, ledgerFaults, runningTotal } from '../../pipeline/sound/lib/ledger.mjs';
+import { FACTS, bracketCalls, limitFor, modelTestCalls, testListCalls, cueOf, notBought, notBoughtCues } from '../../pipeline/sound/lib/plan.mjs';
+import { OUTCOME, STOP_MARK, fileLedger, ledgerFaults, runningTotal } from '../../pipeline/sound/lib/ledger.mjs';
+import { LEDGER_PATH, partLines } from '../../pipeline/sound/sound.mjs';
 import { buy, dryRun, refusalBeforeAnyCall, textFaults, CHARGED_FROM } from '../../pipeline/sound/lib/buy.mjs';
-import { config, cues, promptOf, copyOf, fakePorts, goodAnswer, firstFormat } from './helpers.mjs';
+import { config, cues, prompts, promptOf, copyOf, fakePorts, goodAnswer, firstFormat } from './helpers.mjs';
 
 const el = config.elevenlabs;
 const model = () => modelTestCalls(config, cues, promptOf);
@@ -267,6 +268,171 @@ describe('the handle of the saved credential (addendum 005, rule 13)', () => {
     const shape = new RegExp(`[a-z-]+:[0-9a-f]{8}-[0-9a-f-]{20,}@${SERVICE_HOST.replace(/\./g, '\\.')}`, 'i');
     const holding = files.filter((f) => shape.test(readFileSync(rootPath(f), 'utf8')));
     expect(holding).toEqual([]);
+  });
+});
+
+describe('the rows the list marks as not bought (kit/07-QUALITY-BAR.md, line 110; addendum 006, rule 10)', () => {
+  // The ids are read, never written here: from the list's own mark, and, to prove the mark, from the
+  // two texts that name such rows: messages.soundNote of the config and the list's own `changed` line.
+  const idsIn = (text) => String(text).match(/\b[A-Z]\d{2}\b/g) ?? [];
+  const named = [
+    ...String(config.messages.soundNote).split('. ').filter((t) => t.includes('not bought')).flatMap(idsIn),
+    ...String(cues.changed).split('. ').filter((t) => t.includes('not bought')).flatMap(idsIn),
+  ];
+  const marked = notBoughtCues(cues);
+  const aCall = (cue, n) => ({ ...price()[0], kind: 'model', id: cue.id, file: n, take: `${cue.id}.${n}`, seconds: cue.seconds, loop: cue.type === 'loop', type: cue.type, planned: cue.credits_each });
+
+  it('the mark finds every row that the config and the list name as not bought, and no other', () => {
+    expect(named.length).toBeGreaterThan(0);
+    expect(marked.map((c) => c.id).sort()).toEqual([...new Set(named)].sort());
+    for (const id of named) expect(notBought(cueOf(cues, id))).toBe(true);
+    expect(notBought(cueOf(cues, el.priceTest.sound))).toBe(false);
+    expect(notBought({ description: 'A door that is not bought by anyone.' })).toBe(false);
+    expect(notBought({ description: `${FACTS.notBoughtMark}, as another row.` })).toBe(true);
+    expect(notBought({})).toBe(false);
+  });
+
+  it('a buying run refuses each of them, every file, in every row of the order: no call, no row in the ledger', async () => {
+    for (const cue of marked) {
+      for (let n = 1; n <= cue.files; n += 1) {
+        for (const rowOfOrder of [1, 2, 3, 4, 5, 7]) {
+          const approved = copyOf();
+          approved.elevenlabs.soundTest.approvedWords = 'Words of approval, made up for this test.';
+          for (const calls of [[aCall(cue, n)], [...price(), aCall(cue, n)]]) {
+            const ports = fakePorts({ answers: good });
+            const res = await buy({ calls, config: approved, cues, ports, row: rowOfOrder });
+            expect(ports.calls).toHaveLength(0);
+            expect(res.made).toBe(0);
+            expect(res.kept).toEqual([]);
+            expect(ports.ledger.read()).toEqual([]);
+            expect(ports.records).toEqual([]);
+            expect(res.stopped).toContain(`${cue.id} is not bought`);
+            expect(res.stopped).toContain('no call is made');
+          }
+        }
+      }
+    }
+  });
+
+  it('the same call for a row that is not so marked goes out, so the refusal is the mark and nothing else', async () => {
+    const [cue] = marked;
+    const open = { ...cues, cues: cues.cues.map((c) => (c.id === cue.id ? { ...c, description: 'A rope creaks as it takes the weight.' } : c)) };
+    const ports = fakePorts({ answers: good });
+    const res = await buy({ calls: [aCall(cue, 1)], config, cues: open, ports, row: 1 });
+    expect(ports.calls).toHaveLength(1);
+    expect(res.stopped).toBe(null);
+  });
+
+  it('a dry run counts none of their credits and says why', () => {
+    for (const cue of marked) {
+      const [line] = dryRun({ calls: [aCall(cue, 1)], config, cues });
+      expect(line.plannedNow).toBe(0);
+      expect(line.totalAfter).toBe(0);
+      expect(line.notBought).toContain(`${cue.id} is not bought`);
+    }
+    expect(dryRun({ calls: price(), config, cues })[0].notBought).toBe(null);
+  });
+
+  it('none of them stands in a plan of row 1, and none has a prompt', () => {
+    const planned = [...model(), ...bracket(), ...list()].map((c) => c.id);
+    for (const cue of marked) {
+      expect(planned).not.toContain(cue.id);
+      expect(Object.keys(prompts.ways.kit.cues)).not.toContain(cue.id);
+    }
+  });
+});
+
+describe('what is bought in rows 2 to 5 and not before (addendum 006, rules 8 and 9)', () => {
+  it('a prompt is written only for file 1 of a cue of row 1, and for a cue that is held: nothing new joins a test list', () => {
+    const rowOne = new Set([...el.modelTest.sounds.map((s) => s.cue), ...el.bracketTest.sounds, ...el.soundTest.cues, ...Object.keys(FACTS.heldCues)]);
+    for (const [way, set] of Object.entries(prompts.ways)) {
+      for (const [id, entry] of Object.entries(set.cues)) {
+        expect(rowOne.has(id), `${way}: ${id}`).toBe(true);
+        expect(Object.keys(entry.files ?? { 1: '' }), `${way}: ${id}`).toEqual(['1']);
+      }
+    }
+    // The test list is the manager's own: the config and the list hold the same cues.
+    expect(el.soundTest.cues).toEqual(cues.sound_test.cues);
+  });
+
+  it('a row of 2 to 5 is refused while elevenlabs.soundTest.approvedWords holds no words of his', async () => {
+    const cue = cues.cues.find((c) => !notBought(c) && !Object.keys(prompts.ways.kit.cues).includes(c.id));
+    for (const rowOfOrder of [2, 3, 4, 5]) {
+      const ports = fakePorts({ answers: good });
+      const call = { ...price()[0], kind: 'model', id: cue.id, take: `${cue.id}.1`, seconds: cue.seconds, planned: cue.credits_each };
+      const res = await buy({ calls: [call], config, cues, ports, row: rowOfOrder });
+      expect(ports.calls).toHaveLength(0);
+      expect(res.stopped).toMatch(/approvedWords holds no words/);
+    }
+  });
+});
+
+describe('a dry run prints what a run started now would be charged', () => {
+  const keptRowOf = (call, charged = call.planned) => row({ cue_file: call.take, model: call.model, planned_credits: String(call.planned), charged_credits: String(charged), note: `format=${firstFormat}; checks: all passed` });
+
+  it('counts a take the ledger holds as kept at nothing, and ends where the run itself then ends', async () => {
+    const calls = model();
+    const [first] = calls;
+    const rows = [keptRowOf(first)];
+    const lines = dryRun({ calls, config, cues, rows });
+    expect(lines[0].keptAlready).toBe(true);
+    expect(lines[0].plannedNow).toBe(0);
+    expect(lines[0].totalAfter).toBe(first.planned);
+    expect(lines.slice(1).every((l) => !l.keptAlready && l.plannedNow === l.planned)).toBe(true);
+    const now = lines.reduce((t, l) => t + l.plannedNow, 0);
+    expect(now).toBe(el.modelTest.totalCredits - el.priceTest.plannedCredits);
+    expect(lines.at(-1).totalAfter).toBe(el.modelTest.totalCredits);
+    // The run itself, on the same ledger, with every call charged as planned.
+    const ports = fakePorts({ answers: good, rows });
+    const res = await run(calls, ports);
+    expect(res.stopped).toBe(null);
+    expect(res.made).toBe(calls.length - 1);
+    expect(runningTotal(ports.ledger.read())).toBe(lines.at(-1).totalAfter);
+  });
+
+  it('with every take kept it prints no credit at all, whatever was charged for them', () => {
+    const calls = [...model(), ...bracket()];
+    const rows = calls.map((c) => keptRowOf(c, c.planned - 1));
+    const start = runningTotal(rows);
+    const lines = dryRun({ calls, config, cues, rows });
+    expect(lines.every((l) => l.keptAlready && l.plannedNow === 0 && l.totalAfter === start)).toBe(true);
+  });
+
+  it('still counts a take whose row is no kept row: a refused call, a failed call', () => {
+    const calls = price();
+    for (const outcome of [OUTCOME.refused, OUTCOME.failed, OUTCOME.cutOff]) {
+      const rows = [row({ cue_file: calls[0].take, outcome, charged_credits: '0' })];
+      const [line] = dryRun({ calls, config, cues, rows });
+      expect(line.keptAlready).toBe(false);
+      expect(line.plannedNow).toBe(calls[0].planned);
+    }
+    // A kept row of another take changes nothing for this one.
+    const [line] = dryRun({ calls, config, cues, rows: [row({ cue_file: `${calls[0].take}.other` })] });
+    expect(line.keptAlready).toBe(false);
+  });
+
+  it('the command, on the ledger as it stands, prints the credits of the takes not yet kept and no more', () => {
+    const res = spawnSync('node', [rootPath('pipeline', 'sound', 'sound.mjs'), '--dry-run', 'model'], { encoding: 'utf8', cwd: rootPath() });
+    const said = /(\d+) would be asked for, at (\d+) planned credits; the running total would go from (\d+) to (\d+)/.exec(res.stdout);
+    expect(said).not.toBe(null);
+    const rows = fileLedger(rootPath(LEDGER_PATH)).read();
+    const open = model().filter((c) => !rows.some((r) => r.cue_file === c.take && r.outcome === OUTCOME.kept));
+    expect(Number(said[1])).toBe(open.length);
+    expect(Number(said[2])).toBe(open.reduce((t, c) => t + c.planned, 0));
+    expect(Number(said[3])).toBe(runningTotal(rows));
+    expect(Number(said[4])).toBe(runningTotal(rows) + open.reduce((t, c) => t + c.planned, 0));
+  });
+
+  it('the sound test by part: planned, charged for what is kept, and not yet made', () => {
+    const calls = [...model(), ...bracket(), ...list()];
+    const [b] = bracket();
+    const rows = [keptRowOf(price()[0]), keptRowOf(b, b.planned - 6)];
+    const text = partLines(calls, rows).join('\n');
+    const p = el.priceTest.plannedCredits;
+    expect(text).toContain(`${model().length} calls planned at ${el.modelTest.totalCredits} credits; 1 kept, charged ${p}; ${model().length - 1} not yet made, ${el.modelTest.totalCredits - p} planned credits`);
+    expect(text).toContain(`${bracket().length} calls planned at ${el.bracketTest.plannedCredits} credits; 1 kept, charged ${b.planned - 6}; ${bracket().length - 1} not yet made, ${el.bracketTest.plannedCredits - b.planned} planned credits`);
+    expect(text).toContain(`${list().length} calls planned at ${el.soundTest.credits.list} credits; 0 kept, charged 0; ${list().length} not yet made, ${el.soundTest.credits.list} planned credits`);
+    expect(text).toContain(`planned ${el.soundTest.credits.planned}; charged for what is kept ${p + b.planned - 6}; not yet made ${el.soundTest.credits.planned - p - b.planned} planned credits`);
   });
 });
 
