@@ -81,7 +81,7 @@ export class Performer {
   /** The side he last went round a thing in his way (1 left, -1 right), and whether he stands stopped by what is ahead. */
   private roundSide = 1; private stopped = false;
   /** The surface of the water at his feet at the tick before, whether it stands over the floor or under it. */
-  private levelWas: number | null = null;
+  private waterTopWas: number | null = null;
   /** The floor that moves and that he stands on, and where its middle stood at the tick before. */
   private carriedBy: { id: string; at: [number, number] } | null = null;
   private readonly hands: Record<HandName, Hand>;
@@ -197,7 +197,7 @@ export class Performer {
   }
 
   /** The highest surface of the waters over a point of the plan, whether it stands over the floor there or under it. */
-  private levelAt(x: number, z: number): number | null {
+  private waterTopAt(x: number, z: number): number | null {
     const waters = [...this.world.ground.waters, ...movingOf(this.world, this.state).flatMap((m) => m.moving.waters)];
     let top: number | null = null;
     for (const w of waters) if (inside(w.shape, x, z) && (top === null || topOf(w.shape) > top)) top = topOf(w.shape);
@@ -472,10 +472,10 @@ export class Performer {
     // In the water the walk gives him the water's speed and no more: his own count of his speed follows it.
     if (this.speed > here) this.speed = here;
     // Water that rises under him: it is met at the water's speed, so he slows for it while it still stands under the floor.
-    const level = this.levelAt(w.feet[0], w.feet[2]);
-    const rising = !wet && level !== null && this.levelWas !== null && level > this.levelWas
-      && (w.feet[1] - level) / (level - this.levelWas) <= Math.max(0, this.speed - cfg.wadeSpeedMps) / (n.brakeMps2 * dt) + 1;
-    this.levelWas = level;
+    const waterTop = this.waterTopAt(w.feet[0], w.feet[2]);
+    const rising = !wet && waterTop !== null && this.waterTopWas !== null && waterTop > this.waterTopWas
+      && (w.feet[1] - waterTop) / (waterTop - this.waterTopWas) <= Math.max(0, this.speed - cfg.wadeSpeedMps) / (n.brakeMps2 * dt) + 1;
+    this.waterTopWas = waterTop;
     let top = 0;
     if (goYaw !== null) {
       if (this.speed < 1e-3) this.travelYaw = goYaw;
@@ -489,8 +489,8 @@ export class Performer {
       const [ax, az] = facing(this.travelYaw);
       // What lies ahead on the heading he goes: how far it is free, and the floor he comes to at the end of his braking way.
       const way = feel ? feel.free(this.travelYaw, brakeWay) : null;
-      const levelAhead = this.levelAt(w.feet[0] + ax * (way?.free ?? brakeWay), w.feet[2] + az * (way?.free ?? brakeWay));
-      const wetAhead = way ? levelAhead !== null && levelAhead > way.y : this.wetAt(w.feet[0] + ax * brakeWay, w.feet[2] + az * brakeWay);
+      const waterTopAhead = this.waterTopAt(w.feet[0] + ax * (way?.free ?? brakeWay), w.feet[2] + az * (way?.free ?? brakeWay));
+      const wetAhead = way ? waterTopAhead !== null && waterTopAhead > way.y : this.wetAt(w.feet[0] + ax * brakeWay, w.feet[2] + az * brakeWay);
       const ahead = wetAhead || rising ? cfg.wadeSpeedMps : here;
       const share = this.ask.share ?? (run ? 1 : n.strollShare01);
       // He does not set off across the way his body faces: he waits for the turn, as far as it is from the way.
