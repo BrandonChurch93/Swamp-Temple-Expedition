@@ -1169,6 +1169,36 @@ describe('the page in the headset emulator', () => {
     expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
   });
 
+  test('an emulator run: the words that float are drawn into the session too, each eye: a line against the dark adds drawn pixels, and the pictures are not the ones without it', async () => {
+    const size = CONFIG.formats.preview;
+    const eyesOf = async (query) => {
+      const { page, said } = await openAt({ mode: 'capture', tier: 'rough', scene: 'world', device: 'headset', ...query }, EMULATOR, size, 'light');
+      await page.evaluate((eyeHeightM) => {
+        window.emulator.stereoEnabled = true;
+        window.emulator.primaryInputMode = 'controller';
+        window.emulator.position.set(0, eyeHeightM, 0);
+      }, CONFIG.walk.eyeHeightM);
+      await page.evaluate(() => window.showcase.enterHeadset());
+      const got = await page.evaluate(() => window.showcase.headsetEyes());
+      const scene = (await page.evaluate(() => window.showcase.info())).scene;
+      expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
+      return { ...got, words: scene.words, drawnWords: scene.wordsDrawn.length };
+    };
+    const plain = await eyesOf({});
+    const read = await eyesOf({ reading: 1 });
+    // The two lines of the reading test, over what the small world says by itself.
+    expect(read.words - plain.words).toBe(2);
+    expect(read.drawnWords - plain.drawnWords).toBe(2);
+    expect(read.passes).toEqual(['scene']);
+    expect(read.eyes.length).toBe(2);
+    read.eyes.forEach((eye, i) => {
+      expect(eye.part).toEqual(plain.eyes[i].part);
+      // The upper line floats against the dark above the walls, where nothing else is drawn.
+      expect(eye.drawn).toBeGreaterThan(plain.eyes[i].drawn);
+      expect(eye.mark).not.toBe(plain.eyes[i].mark);
+    });
+  });
+
   test('an emulator run: the same inputs give the same state with a session and without one', async () => {
     const address = { mode: 'capture', tier: 'rough', scene: 'world', device: 'headset' };
     const TICKS = HZ;

@@ -78,7 +78,7 @@ export interface Take {
 const NOT_BUILT: Record<string, string> = {
   world: 'The world (src/world/, src/scenes/) is not built: Phase 0 builds the engine base only. The heavy test scene stands in for it, flagged.',
   walker: 'The walker and the state of the walk (src/walk/) are not built: state() holds the clock, the seed and the preset only.',
-  performer: 'The performer (src/perform/) is not built: autopilot plays the stand-in scene\'s own move, and inputs() steps the clock and handles no input.',
+  performer: 'The performer\'s part on the page is not built: src/perform/ makes his takes (npm run perform) and the page plays none of them. Autopilot plays the stand-in scene\'s own move, and inputs() steps the clock and handles no input.',
   film: 'The film (src/film/) is not built: film() and filmState() are placeholders with no frame count, shot or camera.',
   sound: 'No sound event exists: events() is empty and says so.',
   headset: 'The headset session through @iwsdk/core is not wired: live mode draws to the page only.',
@@ -424,7 +424,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     return {
       ...rest,
       look: 'The world is drawn grey: every thing in it is a stand-in, plain and unlit, flagged in the list it is drawn from. No material, light, water or fog of the world is built.',
-      performer: 'The performer (src/perform/) is not built: autopilot plays the list of inputs it is given, and with none the walker stands.',
+      performer: 'The performer\'s part on the page is not built: src/perform/ makes his takes (npm run perform) and the page plays none of them. Autopilot plays the list of inputs it is given, and with none the walker stands.',
       headset: HEADSET_WAY,
       ...(desktop ? {} : headset ? {} : { controls: 'No device stands behind this page: open it in live, or with device=desktop or device=headset in the address, and until then a list of inputs moves the walker.' }),
       ...(seam!.drawings.length === 0 ? { things: 'No folder hands over a thing to draw yet (no draw.ts under src/scenes/, src/creatures/ or src/hands/): the world is empty.' } : {}),
