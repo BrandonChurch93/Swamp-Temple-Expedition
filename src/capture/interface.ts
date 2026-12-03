@@ -723,9 +723,23 @@ export async function startShowcase(o: StartOptions): Promise<void> {
       return drawAt(index / config.clock.captureFps, { kind: 'frame', index, tick, take: take.id });
     },
 
-    /** Draws the still of a view of `views`. Until the world stands, every view is the stand-in scene, flagged. */
-    async still(view: string): Promise<Record<string, unknown>> {
+    /**
+     * Draws the still of a view of `views`. Until the world stands, every view is the stand-in scene, flagged.
+     * `at.tick` takes another tick of the view's own state in capture mode: the world made anew from the state's
+     * preset, at the tick given in place of the state's. For choosing a tick; the record says which was asked for
+     * and whether it is the state's, and a still at another tick is a working one, never the view's judged one.
+     */
+    async still(view: string, at: { tick?: number } = {}): Promise<Record<string, unknown>> {
       if (!viewNames().includes(view)) throw new Error(`"${String(view)}" is not a view. The views are: ${viewNames().join(', ')}.`);
+      if (at === null || typeof at !== 'object' || Array.isArray(at)) throw new Error('still(view, at) takes `at` as { tick }, or nothing.');
+      const strange = Object.keys(at).filter((key) => key !== 'tick');
+      if (strange.length > 0) throw new Error(`still(view, at) knows \`tick\` alone, and was given: ${strange.join(', ')}.`);
+      const asked = at.tick === undefined ? null : at.tick;
+      if (asked !== null) {
+        if (!Number.isInteger(asked) || asked < 0) throw new Error(`still(view, { tick }) takes a whole number of 0 or more for the tick, and was given ${String(asked)}.`);
+        if (!drawsWorld) throw new Error('still(view, { tick }) takes a tick of the world: this page draws the heavy test scene, which has no state.');
+        if (mode !== 'capture') throw new Error('still(view, { tick }) answers in capture mode only: a page that follows a clock keeps its own run.');
+      }
       const own = view === 'testscene';
       if (drawsWorld) {
         if (own) throw new Error('The view "testscene" is the heavy test scene\'s own: open the page with scene=testscene to draw it.');
@@ -744,12 +758,13 @@ export async function startShowcase(o: StartOptions): Promise<void> {
           const why = presetLacks(state.preset);
           if (why !== null) throw new Error(`The view "${view}" names the preset "${state.preset}" for its state, which is not built: ${why}`);
         }
+        if (asked !== null && !state) throw new Error(`The view "${view}" names no state: a tick is taken from the preset of a view's state, and this view has none.`);
         const pageRun = run;
         viewCamera = camera;
         try {
           if (state) {
             startRun(config.seed, state.preset);
-            run!.goTo(state.tick);
+            run!.goTo(asked ?? state.tick);
           }
           await modelsSettled();
           // A look of a part (the address has the part and the mark of a look): the camera is turned to the part
@@ -765,8 +780,13 @@ export async function startShowcase(o: StartOptions): Promise<void> {
             standsInFor: null,
             camera,
             state,
+            // The tick asked for in place of the state's, and whether it is the state's own: null where none was asked.
+            tickAsked: asked,
+            ofState: state ? asked === null || asked === state.tick : null,
             note: state
-              ? `${where} The world in the state the view names: the preset "${state.preset}" with the config's seed and no inputs, at tick ${state.tick}.`
+              ? asked === null || asked === state.tick
+                ? `${where} The world in the state the view names: the preset "${state.preset}" with the config's seed and no inputs, at tick ${state.tick}.`
+                : `${where} NOT the state the view names: the preset "${state.preset}" with the config's seed and no inputs, at tick ${asked}, the tick asked for; the view's state is at tick ${state.tick}. A working still, never the view's judged one.`
               : `${where} The view "${view}" names no state: this is the world at the tick it stands at.`,
             ...(lookOf === undefined ? {} : { look: lookOf.says }),
           });

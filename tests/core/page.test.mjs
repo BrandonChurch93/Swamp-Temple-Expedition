@@ -1525,6 +1525,96 @@ describe('the world on the page', () => {
     expect(unread.refused).toMatch(/The state of the view .* cannot be read: the tick of its `state` is null, no whole number of 0 or more/);
   });
 
+  test('a still takes a tick in capture mode: the world of the view\'s state at the tick asked for in place of the state\'s, said in the record as a working still; the page\'s own run stands; a tick that is none, a word it does not know, and a view with no state are refused', async () => {
+    const { stripGlb, STRIP } = await import('./small-world/glb.mjs');
+    const { PUBLIC_DIR, MODEL_ENDING } = await import('../../src/core/models.ts');
+    const { MODEL_WORD, BONE_WITH_TICK, VIEW_STATE } = await import('./small-world/small-world.ts');
+    const folder = join(...PUBLIC_DIR.split('/'), 'test-state');
+    mkdirSync(join(dirs.light, folder), { recursive: true });
+    writeFileSync(join(dirs.light, folder, `skinned${MODEL_ENDING}`), stripGlb({ colour: [0.2, 0.9, 0.3] }));
+    const [far, dome] = CONFIG.look.lightGroups;
+    // A strip whose second bone bends with the tick: a picture of it tells the tick it was drawn at.
+    const strip = { [MODEL_WORD.key]: `${PUBLIC_DIR}/test-state/skinned${MODEL_ENDING}`, [MODEL_WORD.bones]: `${STRIP.bones[1]}:${BONE_WITH_TICK}`, [MODEL_WORD.far]: far, [MODEL_WORD.dome]: dome };
+    const view = Object.keys(CONFIG.views)[0];
+    const frameOfState = 3;
+    const frameAsked = 5;
+    const perFrame = CONFIG.clock.tickHz / CONFIG.clock.captureFps;
+    const tick = frameOfState * perFrame;
+    const other = frameAsked * perFrame;
+    expect(Number.isInteger(tick) && Number.isInteger(other) && other !== tick).toBe(true);
+    const drawn = async (query, asks) => {
+      const { page } = await worldPage({ ...strip, ...query });
+      return page.evaluate(async ({ view, preset, frames, asks }) => {
+        const bytes = () => window.showcase.pixels().base64;
+        await window.showcase.loadTake({ preset, frames: Math.max(...frames) + 1, inputs: [] });
+        const ofFrame = {};
+        for (const frame of frames) {
+          await window.showcase.frame(frame);
+          ofFrame[frame] = bytes();
+        }
+        await window.showcase.frame(0);
+        const answers = [];
+        for (const at of asks) {
+          try {
+            const record = await window.showcase.still(view, ...(at === undefined ? [] : [at]));
+            answers.push({ record: { tick: record.tick, state: record.state, tickAsked: record.tickAsked, ofState: record.ofState, note: record.note }, still: bytes(), tickAfter: window.showcase.state().tick });
+          } catch (error) {
+            answers.push({ refused: String(error.message), tickAfter: window.showcase.state().tick });
+          }
+        }
+        await window.showcase.frame(0);
+        return { ofFrame, answers, after: bytes() };
+      }, { view, preset: START_PRESET, frames: [0, frameOfState, frameAsked], asks });
+    };
+    const got = await drawn({ [VIEW_STATE]: `${view}:${START_PRESET}:${tick}` }, [undefined, { tick: other }, { tick: 0 }, { tick }, {}, { tick: -1 }, { tick: 1.5 }, { tick: 'soon' }, { tick: other, frame: 2 }, null, [other]]);
+    const [plain, asked, first, same, empty, under, between, word, strange, none, list] = got.answers;
+    const frames = got.ofFrame;
+    expect(new Set([frames[0], frames[frameOfState], frames[frameAsked]]).size).toBe(3);
+    // With no tick, and with nothing in the braces, the still is the view's state, as before.
+    for (const answer of [plain, empty]) {
+      expect(answer.refused).toBeUndefined();
+      expect(answer.record).toMatchObject({ tick, state: { preset: START_PRESET, tick }, tickAsked: null, ofState: true });
+      expect(answer.still).toBe(frames[frameOfState]);
+      expect(answer.record.note).not.toContain('working still');
+    }
+    // With a tick, it is the world from the state's preset at that tick: the very bytes of the take's frame there. The record keeps the view's state and says that this is not it.
+    expect(asked.refused).toBeUndefined();
+    expect(asked.record).toMatchObject({ tick: other, state: { preset: START_PRESET, tick }, tickAsked: other, ofState: false });
+    expect(asked.still).toBe(frames[frameAsked]);
+    expect(asked.record.note).toContain(`NOT the state the view names: the preset "${START_PRESET}" with the config's seed and no inputs, at tick ${other}, the tick asked for; the view's state is at tick ${tick}. A working still, never the view's judged one.`);
+    expect(first.record).toMatchObject({ tick: 0, tickAsked: 0, ofState: false });
+    expect(first.still).toBe(frames[0]);
+    // The state's own tick, asked for by its number, is the state: the same bytes, and the record says both.
+    expect(same.record).toMatchObject({ tick, tickAsked: tick, ofState: true });
+    expect(same.still).toBe(frames[frameOfState]);
+    expect(same.record.note).toContain('The world in the state the view names');
+    // What is no tick, and a word the still does not know, are refused, and nothing is drawn of them.
+    expect(under.refused).toMatch(/takes a whole number of 0 or more for the tick, and was given -1/);
+    expect(between.refused).toMatch(/takes a whole number of 0 or more for the tick, and was given 1\.5/);
+    expect(word.refused).toMatch(/takes a whole number of 0 or more for the tick, and was given soon/);
+    expect(strange.refused).toMatch(/knows `tick` alone, and was given: frame/);
+    expect(none.refused).toMatch(/takes `at` as \{ tick \}, or nothing/);
+    expect(list.refused).toMatch(/takes `at` as \{ tick \}, or nothing/);
+    // The page's own run stands where it was through all of it.
+    for (const answer of got.answers) expect(answer.tickAfter).toBe(0);
+    expect(got.after).toBe(frames[0]);
+    // A view that names no state has no preset to take a tick of.
+    const stateless = await drawn({}, [{ tick: other }]);
+    expect(stateless.answers[0].refused).toMatch(/names no state: a tick is taken from the preset of a view's state/);
+    // And a page that follows a clock keeps its own run.
+    const live = await openAt({ mode: 'live', tier: 'rough', scene: 'world', ...strip, [VIEW_STATE]: `${view}:${START_PRESET}:${tick}` }, undefined, SIZE, 'light');
+    const refused = await live.page.evaluate(async ({ view, other }) => {
+      await window.showcase.ready;
+      try {
+        await window.showcase.still(view, { tick: other });
+        return null;
+      } catch (error) {
+        return String(error.message);
+      }
+    }, { view, other });
+    expect(refused).toMatch(/answers in capture mode only/);
+  });
+
   test('on the site as it ships, every view of the config that names a state is drawn in it, from its camera, and is not blind: no one part fills most of its frame', async () => {
     // What "most of a frame" is here: a camera that stands behind one stand-in sees that part and little else.
     const MOST_OF_A_FRAME = 0.5;
