@@ -1725,7 +1725,7 @@
         "carried01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. 1 where the shape that wears this surface is carried or moves by itself (a hand, a tool, a creature): its grain is laid in the shape's own space and goes with it. 0 where the shape stands still in the world."
       }
     },
-    "mossMask01": 0.25,
+    "mossMask01": 0.5,
     "mossMask01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much the red of a built model's own vertex colour (where moss gathers) adds to the moss of its surface: 1 puts moss wherever the mask is full.",
     "lichenFarShare01": 0.2,
     "lichenFarShare01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of a surface the lichen covers where a pixel is wider than a speck: far off the specks go to this share of the lichen's colour, weighed by the surface's own lichen01, so that a stone keeps its pale tone in the distance.",
