@@ -217,8 +217,10 @@
         "stairsNote": "Ways of steps that world/layout.json does not give and the walk needs (a rise over walk.build.stepRiseM is no step): the bow of the boat as one step between the boat's floor and the platform, 0.4 m higher and 0.55 m away. A stretch as in places, with rises of one height. Each The build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
         "falls": [],
         "fallsNote": "Floors a fall ends on: none at the landing. The build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
+        "noStop": ["Dock post, leaning, left"],
+        "noStopNote": "Things of the layout that are drawn and do not stop the body. The layout's own path runs into this post: path point 3 of the landing (3, -0.7, 60.4) lies 0.10 m from its side, nearer than half the body's width (walk.bodyWidthM), so a walker on the path sticks at it. It stays drawn where the layout has it. The build's starting choice (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/, until the layout moves the post or the point.",
         "joinM": 0.05,
-        "joinMNote": "How near two floors of one height lie, in metres, to be joined over the seam between them, so that the walker does not stick in a seam of the layout's boxes. The build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
+        "joinMNote": "How near two floors of one height, or of heights no more than a step's rise apart (the treads of a flight), lie, in metres, to be joined over the seam between them, so that the walker does not stick in a seam of the layout's boxes. The build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
         "boatFloorPoint": 0,
         "boatFloorPointNote": "The path point of the area whose height is the floor of the boat the walker stands on (world/layout.json: in the boat, floor about 0.1 above the water). The boat stands at its rest at the landing in Phase 2: its drifting in is not built. The build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
         "tools": {
@@ -326,7 +328,7 @@
         ],
         "fallsNote": "Floors a fall ends on (src/walk/HANDING-IN.md, 4: a drop beyond a step only onto a floor marked as a fall): the bed in front of the broken end, 3 m across and 1.2 m out, where a walker who steps off beside the way down falls into the water. A stretch as in places. Each The build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
         "joinM": 0.05,
-        "joinMNote": "How near two floors of one height lie, in metres, to be joined over the seam between them: a round where two runs meet at a bend, a strip where an end meets a side. The build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
+        "joinMNote": "How near two floors of one height, or of heights no more than a step's rise apart (the treads of a flight), lie, in metres, to be joined over the seam between them: a round where two runs meet at a bend, a strip where an end meets a side. The build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
         "cut": {
           "verb": "cut",
           "thing": "curtain",
@@ -430,7 +432,7 @@
         "falls": [],
         "fallsNote": "Floors a fall ends on: none of the crossing's own (the bed in front of the broken end is the boardwalk's). The build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
         "joinM": 0.05,
-        "joinMNote": "How near two floors of one height lie, in metres, to be joined over the seam between them. The build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
+        "joinMNote": "How near two floors of one height, or of heights no more than a step's rise apart (the treads of a flight), lie, in metres, to be joined over the seam between them. The build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
         "disc": {
           "tool": "disc",
           "verb": "take",
@@ -504,7 +506,7 @@
         "falls": [],
         "fallsNote": "Floors a fall ends on: none on the causeway. The build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
         "joinM": 0.05,
-        "joinMNote": "How near two floors of one height lie, in metres, to be joined over the seam between them. The build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
+        "joinMNote": "How near two floors of one height, or of heights no more than a step's rise apart (the treads of a flight), lie, in metres, to be joined over the seam between them. The build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
         "cut": {
           "verb": "cut",
           "thing": "vines",
@@ -621,7 +623,7 @@
         "falls": [],
         "fallsNote": "Floors a fall ends on: none at the gate. The build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
         "joinM": 0.05,
-        "joinMNote": "How near two floors of one height lie, in metres, to be joined over the seam between them. The build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
+        "joinMNote": "How near two floors of one height, or of heights no more than a step's rise apart (the treads of a flight), lie, in metres, to be joined over the seam between them. The build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
         "cut": {
           "verb": "cut",
           "thing": "vines",

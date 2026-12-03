@@ -44,6 +44,18 @@ export function tableIn(stateId: string): Walker {
   throw new Error(`the outline never stands in ${stateId}`);
 }
 
+/** The table's walker just before the outline of the route does an act (by the id of its row): what he holds is as that act needs it. */
+export function tableBefore(actId: string): Walker {
+  let walker = startWalk(world.table, SEED).walker;
+  for (const input of outlineOf(world.table)) {
+    const r = step(world.table, walker, input);
+    if (!r.ok) throw new Error(`the outline stops at ${walker.at}: ${r.why}`);
+    if (r.act === actId) return walker;
+    walker = r.walker;
+  }
+  throw new Error(`the outline never does ${actId}`);
+}
+
 /** The states of a unit that the outline of the route stands in, in its order. */
 export function statesOnTheWay(unit: string): string[] {
   const ids = new Set(allStates(world.table).filter((s) => s.unit === unit).map((s) => s.id));
@@ -58,9 +70,9 @@ export function statesOnTheWay(unit: string): string[] {
 }
 
 /** The whole state at a preset's place, with the table in a state of its own and every slot made to fit it. */
-export function stateIn(preset: string, stateId: string, of: World = world): WorldState {
+export function stateIn(preset: string, stateId: string | Walker, of: World = world): WorldState {
   const base = makeState(of, SEED, preset);
-  const table = tableIn(stateId);
+  const table = typeof stateId === 'string' ? tableIn(stateId) : stateId;
   const walker = { ...base.walker, table };
   const slots: WorldState['slots'] = {};
   for (const s of of.systems) slots[s.name] = s.make({ world: of, seed: SEED, preset, table, walker, stream: (part?: string) => new Stream(SEED, `${s.name}/test/${part ?? ''}`) });
@@ -113,7 +125,8 @@ export function layoutFaults(unit: string, list: DrawList): string[] {
   for (const thing of list) if (thing.is !== 'standin' || thing.unit !== unit || thing.standIn !== true) faults.push(`a thing of the list is no stand-in of ${unit}`);
   for (const solid of areaOf(sources, unit).solids) {
     if (build.others.includes(solid.name)) continue;
-    const role = roleOf(sources, unit, solid.kind);
+    // A thing that moves and that the unit names as its own (its vines, its door) has no role among the still things.
+    const role = solid.moves && Object.values(build.things).includes(solid.name) ? 'solids' : roleOf(sources, unit, solid.kind);
     const found = things.filter((t) => t.part === partOf(unit, solid.name) && t.piece === undefined);
     if (role === 'notDrawn') { if (found.length) faults.push(`"${solid.name}" is drawn and its kind is not`); continue; }
     if (found.length !== 1) { faults.push(`"${solid.name}" is drawn ${found.length} times`); continue; }
@@ -235,3 +248,25 @@ export function bladeHand(unit: string): 'main' | 'other' {
 }
 
 export { fallTicks };
+
+/**
+ * The faults of the floors along path points: from a state, the walker is steered to each point in turn, and at
+ * each one the feet are at the point and no further from its height than a step's rise.
+ */
+export function pathFaults(state: WorldState, points: readonly (readonly number[])[], events: TickEvent[] = []): string[] {
+  const faults: string[] = [];
+  const rise = sources.config.walk.build.stepRiseM;
+  let now = state;
+  for (const p of points) {
+    now = walkTo(now, p, { events });
+    if (farFrom(now, p) > 0.06) faults.push(`the walker does not reach ${p.join(', ')}: he stands at ${now.walker.feet.map((v) => v.toFixed(2)).join(', ')}`);
+    else if (Math.abs(now.walker.feet[1] - p[1]) > rise + 1e-9) faults.push(`at ${p.join(', ')} the feet are at the height ${now.walker.feet[1].toFixed(3)}`);
+  }
+  return faults;
+}
+
+/** The path points of a unit's area. */
+export const pathOf = (unit: string): number[][] => areaOf(sources, unit).path.map((at) => at.p);
+
+/** The last state of a unit that the route stands in. */
+export const lastStateOf = (unit: string): string => statesOnTheWay(unit).slice(-1)[0];

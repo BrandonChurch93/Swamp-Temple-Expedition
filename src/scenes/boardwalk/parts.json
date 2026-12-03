@@ -1,0 +1,174 @@
+{
+  "unit": "boardwalk",
+  "parts": [
+    {
+      "id": "boardwalk.swamp-water-boardwalk",
+      "name": "Swamp water, boardwalk",
+      "method": "Water",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/boardwalk/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "boardwalk.bed-under-the-boardwalk",
+      "name": "Bed under the boardwalk",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/boardwalk/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "boardwalk.boardwalk-bend-1",
+      "name": "Boardwalk, bend 1",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/boardwalk/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "boardwalk.boardwalk-bend-2",
+      "name": "Boardwalk, bend 2",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/boardwalk/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "boardwalk.boardwalk-last-run-to-the-break",
+      "name": "Boardwalk, last run to the break",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/boardwalk/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "boardwalk.vine-curtain-across-the-boardwalk",
+      "name": "Vine curtain across the boardwalk",
+      "method": "The hands and the tools",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/boardwalk/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "boardwalk.fallen-branch-across-the-planks",
+      "name": "Fallen branch across the planks",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/boardwalk/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "boardwalk.loose-plank-standing-on-end-at-the-break",
+      "name": "Loose plank standing on end at the break",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/boardwalk/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "boardwalk.snapped-posts-at-the-break",
+      "name": "Snapped posts at the break",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/boardwalk/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "boardwalk.near-trunk-left-of-the-break",
+      "name": "Near trunk left of the break",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/boardwalk/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "boardwalk.near-trunk-right-of-the-break",
+      "name": "Near trunk right of the break",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/boardwalk/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "boardwalk.trunk-boardwalk-left",
+      "name": "Trunk, boardwalk left",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/boardwalk/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "boardwalk.trunk-boardwalk-right",
+      "name": "Trunk, boardwalk right",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/boardwalk/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    }
+  ]
+}

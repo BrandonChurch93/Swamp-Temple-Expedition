@@ -1,0 +1,278 @@
+{
+  "unit": "gate",
+  "parts": [
+    {
+      "id": "gate.forecourt-paving",
+      "name": "Forecourt paving",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/gate/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "gate.sill-slabs-under-the-door",
+      "name": "Sill slabs under the door",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/gate/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "gate.water-round-the-forecourt-left",
+      "name": "Water round the forecourt, left",
+      "method": "Water",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/gate/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "gate.water-round-the-forecourt-right",
+      "name": "Water round the forecourt, right",
+      "method": "Water",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/gate/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "gate.temple-front-base-tier-left",
+      "name": "Temple front, base tier, left",
+      "method": "Hero things",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/gate/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "gate.temple-front-base-tier-right",
+      "name": "Temple front, base tier, right",
+      "method": "Hero things",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/gate/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "gate.temple-front-second-tier-left",
+      "name": "Temple front, second tier, left",
+      "method": "Hero things",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/gate/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "gate.temple-front-second-tier-right",
+      "name": "Temple front, second tier, right",
+      "method": "Hero things",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/gate/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "gate.temple-front-third-tier-left",
+      "name": "Temple front, third tier, left",
+      "method": "Hero things",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/gate/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "gate.temple-front-third-tier-right",
+      "name": "Temple front, third tier, right",
+      "method": "Hero things",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/gate/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "gate.top-blocks-left",
+      "name": "Top blocks, left",
+      "method": "Hero things",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/gate/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "gate.top-blocks-right",
+      "name": "Top blocks, right",
+      "method": "Hero things",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/gate/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "gate.door-jamb-left",
+      "name": "Door jamb, left",
+      "method": "Hero things",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/gate/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "gate.door-jamb-right",
+      "name": "Door jamb, right",
+      "method": "Hero things",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/gate/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "gate.door-lintel",
+      "name": "Door lintel",
+      "method": "Hero things",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/gate/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "gate.wall-above-the-lintel",
+      "name": "Wall above the lintel",
+      "method": "Hero things",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/gate/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "gate.round-stone-door",
+      "name": "Round stone door",
+      "method": "Hero things",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/gate/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "gate.leafy-vines-and-hanging-roots-over-the-door",
+      "name": "Leafy vines and hanging roots over the door",
+      "method": "The hands and the tools",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/gate/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "gate.giant-tree-on-the-roof-front-trunk",
+      "name": "Giant tree on the roof (front trunk)",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/gate/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "gate.trunk-in-the-fog-left-of-the-front",
+      "name": "Trunk in the fog, left of the front",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/gate/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "gate.trunk-in-the-fog-right-of-the-front",
+      "name": "Trunk in the fog, right of the front",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/gate/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    }
+  ]
+}
