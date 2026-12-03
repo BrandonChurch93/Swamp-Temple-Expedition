@@ -139,6 +139,100 @@ def noise3(shape, cells, rng):
     return c0 * (1 - fk) + c1 * fk
 
 
+def mix(a, b, d, e):
+    """a where d is below zero, b above, eased over e: a cut edge, worn by e."""
+    t = sstep(d / e + 0.5)
+    return a + (b - a) * t
+
+
+def face_planes(N, H, x, z, upto=None):
+    """The face as stone is cut: flat planes that meet in edges. x (across) and z (up)
+    in metres; gives the height of the cut face over the block's skin, in metres."""
+    ax = np.abs(x)
+    k = N("edgeWornM")
+    ks = N("edgeSoftM")
+    e = N("edgeCutM")
+    zband = N("bandBottomZ") * H
+    znb = N("noseBaseZ") * H
+    zm = N("mouthZ") * H
+    zu = N("underLipZ") * H
+    # the cheeks: a flat middle, a plane falling back on each side of it
+    base = -N("cheekSlope") * smax(ax - N("faceFlatHalfM"), 0.0, ks * 2.0) + 0.0 * z
+    # the brow: a shelf that stands out toward its edge, the edge an arch
+    bl = np.array(N("browArch"), float)
+    zb = (N("browEdgeZ") + np.interp(ax, bl[:, 0], bl[:, 1])) * H
+    brow = N("browOutM") * np.clip((zband - z) / (zband - zb), 0.0, 1.0)
+    # the eye's hollow: a floor deepest under the brow, a wall toward the nose, one toward the temple
+    zl = N("socketLowZ") * H
+    floor = -N("socketDepthM") * np.clip((z - zl) / (zb - zl), 0.0, 1.0)
+    inner = -N("socketInnerSlope") * (ax - N("socketInnerM"))
+    outer = -N("socketOuterSlope") * (N("socketOuterM") - ax)
+    sock = np.minimum(smax(smax(floor, inner, k), outer, k), 0.0)
+    rel = mix(sock, brow, z - zb, e)
+    if upto != "planes":
+        # the eye: a band of lid round a blank ball, both almonds
+        ex, ez = N("eyeXM"), N("eyeZ") * H
+
+        def almond(a, b):
+            R = (a * a + b * b) / (2.0 * b)
+            d1 = np.sqrt((ax - ex) ** 2 + (z - (ez - (R - b))) ** 2) - R
+            d2 = np.sqrt((ax - ex) ** 2 + (z - (ez + (R - b))) ** 2) - R
+            return np.maximum(d1, d2)
+
+        lo_, li_ = N("lidOuterM"), N("lidInnerM")
+        a1, a2 = almond(*lo_), almond(*li_)
+        ball = N("lidBallM")[0] + N("lidBallM")[1] * np.sqrt(np.clip(-a2 / li_[1], 0.0, 1.0))
+        eye = mix(ball, N("lidBandM") + 0.0 * a2, a2, e)
+        rel = mix(eye, rel, a1, e)
+    # the cheek: a low broad swell under the eye
+    cs = N("cheekSwell")
+    q = np.sqrt(((ax - cs[0]) / cs[2]) ** 2 + ((z - cs[1] * H) / cs[3]) ** 2)
+    rel = rel + cs[4] * sstep(1.0 - q) * sstep((zb - z) / (2.0 * e))
+    if upto not in ("planes", "eyes"):
+        # the nose: a wedge. A flat ridge, a plane down each side, blocks for wings, a flat underside
+        zr = (N("browEdgeZ") + N("noseRootDz")) * H
+        zt = (N("noseBaseZ") + N("noseTipAboveBase")) * H
+        t = np.clip((zr - z) / (zr - zt), 0.0, 1.0)
+        ro, to = N("noseRootOutM"), N("noseTipOutM")
+        wb = N("noseBridgeHalfM")
+        nose = ro + (to - ro) * t - N("noseSideSlope") * smax(ax - (wb[0] + (wb[1] - wb[0]) * t), 0.0, N("edgeNoseM"))
+        wing = N("noseWingOutM") - N("noseWingSideSlope") * np.maximum(ax - N("noseWingHalfM"), 0.0) \
+            - N("noseWingTopSlope") * np.maximum(z - (znb + N("noseWingTallM")), 0.0)
+        nose = smax(nose, wing, ks)
+        ch = N("noseChip")  # the broken tip: a plane across one lower corner
+        nose = smin(nose, ch[0] + ch[1] * x + ch[2] * (z - zt), k)
+        nose = nose - N("noseTopSlope") * np.maximum(z - zr, 0.0) - N("noseUnderSlope") * np.maximum(znb - z, 0.0)
+        rel = smax(rel, nose, 2.0 * k)
+    if upto not in ("planes", "eyes", "nose"):
+        # the mouth's block and the chin: a line of heights up the middle, planes falling off beside it
+        def line(name, zz, ease=False):
+            pts = sorted(((N(n) if n else 0.0) + dz, out) for n, dz, out in N(name))
+            p = np.array(pts, float)
+            if ease:  # no crease at a point of the line
+                i = np.clip(np.searchsorted(p[:, 0], zz / H) - 1, 0, len(p) - 2)
+                t = sstep((zz / H - p[i, 0]) / (p[i + 1, 0] - p[i, 0]))
+                return p[i, 1] + (p[i + 1, 1] - p[i, 1]) * t
+            return np.interp(zz / H, p[:, 0], p[:, 1])
+
+        mz = line("muzzleLine", z, True) - N("muzzleSideSlope") * smax(ax - N("muzzleHalfM"), 0.0, ks)
+        rel = smax(rel, mz, ks)
+        # the lips: full, their height running out toward the corners
+        lh = N("lipHalfM")
+        taper = np.sqrt(np.clip(1.0 - (ax / lh) ** 2, 0.0, 1.0)) ** N("lipTaperPower")
+        zz = zm + (z - zm) / np.maximum(taper, 0.05)
+        lip = line("lipLine", zz) * taper
+        lip = np.where((zz > zu) & (zz < znb), lip, 0.0)
+        rel = rel + lip
+        # the cut between the lips, deeper at the corners
+        cut = N("mouthCutM")
+        mc = (cut[0] + (cut[1] - cut[0]) * np.clip(ax / lh, 0.0, 1.0) ** 2) * sstep(1.0 - np.abs(z - zm) / (N("mouthCutWidthM") / 2.0))
+        rel = rel - mc * sstep((lh * N("mouthCutReach") - ax) / e + 0.5)
+        # the furrow under the nose
+        ph = N("philtrum")
+        rel = rel - ph[1] * sstep(1.0 - ax / (ph[0] / 2.0)) * sstep((znb - z) / e) * sstep((z - (zm + ph[2] * H)) / e)
+    return base + rel
+
+
 def build(data, size, vox, upto=None, seed=0):
     """size: the layout's box of the head (wide, tall, deep), in metres.
     upto: stop after a named stage (a working look at one stage)."""
@@ -161,16 +255,18 @@ def build(data, size, vox, upto=None, seed=0):
     df = prof("faceDepth") * D
     db = prof("backDepth") * D
     # the crown: the block closes to a low dome
-    zd = N("domeFromZ") * H
-    dome = np.sqrt(np.clip(1.0 - (np.clip(zs - zd, 0, None) / (H - zd)) ** 2, 1e-4, 1.0)) ** N("domePower")
+    # the headband leans back toward its top; over it the crown closes to a dome
+    zb0, zb1 = N("bandBottomZ") * H, N("bandTopZ") * H
+    lean = 1.0 - N("bandLean") * np.clip((zs - zb0) / (zb1 - zb0), 0.0, 1.0)
+    dome = lean * np.sqrt(np.clip(1.0 - (np.clip(zs - zb1, 0, None) / (H - zb1)) ** 2, 1e-4, 1.0)) ** N("domePower")
     hw, df, db = hw * dome, df * dome, db * dome
     # the courses of the headband: steps outward of the block's skin
     off = np.zeros_like(zs)
     e = N("courseEdgeM")
-    rim = N("crownRim")
-    courses = [(N("bandBottomZ"), N("bandTopZ"), N("courseOut")[0]), (N("bandTopZ") + rim[0], rim[1], N("courseOut")[1])]
-    for z0, z1, t in courses:
-        off += t * sstep((zs - z0 * H) / e + 0.5) * (1.0 - sstep((zs - z1 * H) / e + 0.5))
+    # the headband and the crown over it stand out of the face as one course; a seam between them
+    off += N("bandOutM") * sstep((zs - N("bandBottomZ") * H) / e + 0.5)
+    seam = N("bandSeam")
+    off -= seam[1] * sstep(1.0 - np.abs(zs - N("bandTopZ") * H) / (seam[0] / 2.0))
     y0 = D / 2 - N("backDepthAtWidest") * D  # the block's own axis, set so the back stands on the box's back
     nF, nB = N("cornerPowerFront"), N("cornerPowerBack")
 
@@ -222,101 +318,15 @@ def build(data, size, vox, upto=None, seed=0):
         c = depth * sstep(1.0 - d2 / (width / 2))
         g.F[s] = g.F[s] + c.astype(np.float32)
 
-    for side in (-1.0, 1.0):
-        # the cheekbone, before anything is cut
-        c = pt(side * N("cheekU"), N("cheekZ"), -N("cheekSinkM"))
-        r = N("cheekRadiiM")
-        add((np.array(c) - r, np.array(c) + r, lambda X, Y, Z, c=c, r=r: ell(X, Y, Z, c, r)), N("cheekBlendM"))
-    # the mound of the mouth and the chin
-    c = pt(0.0, N("mouthZ"), -N("muzzleSinkM"))
-    r = N("muzzleRadiiM")
-    add((np.array(c) - r, np.array(c) + r, lambda X, Y, Z: ell(X, Y, Z, c, r)), N("muzzleBlendM"))
-    c2 = pt(0.0, N("chinZ"), -N("chinSinkM"))
-    r2 = N("chinRadiiM")
-    add((np.array(c2) - r2, np.array(c2) + r2, lambda X, Y, Z: ell(X, Y, Z, c2, r2)), N("chinBlendM"))
-    if upto == "mounds":
-        return g
-
-    # the eyes: a hollow under the brow, a lid in it, the brow over it
-    for side in (-1.0, 1.0):
-        eu, ez = side * N("eyeU"), N("eyeZ")
-        c = pt(eu, ez, -N("socketSinkM"))
-        r = N("socketRadiiM")
-        r = (r[0], r[1], (N("browEdgeZ") - ez) * H)  # its top is the measured edge of the brow
-        kt, kb = N("socketBlendM"), N("socketBlendBelowM")
-        s, X, Y, Z = g.box(np.array(c) - np.array(r) - 0.25, np.array(c) + np.array(r) + 0.25)
-        k = kb + (kt - kb) * sstep((Z - c[2]) / r[2] + 0.5)
-        g.F[s] = smax(g.F[s], -ell(X, Y, Z, c, r), k)
-    for side in (-1.0, 1.0):
-        eu, ez = side * N("eyeU"), N("eyeZ")
-        c = pt(eu, ez, -N("lidSinkM"))
-        r = N("lidRadiiM")
-        dz = N("lidAlmondShiftM")
-        ca, cb = (c[0], c[1], c[2] + dz), (c[0], c[1], c[2] - dz)
-        ra = (r[0], r[1], r[2] + dz)
-
-        def lid(X, Y, Z, ca=ca, cb=cb, ra=ra):
-            return smax(ell(X, Y, Z, ca, ra), ell(X, Y, Z, cb, ra), N("lidEdgeM"))
-
-        add((np.array(c) - ra, np.array(c) + ra, lid), N("lidBlendM"))
-        bp = [pt(side * u, N("browEdgeZ") + dz, o) for u, dz, o in N("browLine")]
-        br = N("browRadiiM")
-        lo, hi = bounds(bp, max(br))
-        add((lo, hi, lambda X, Y, Z, bp=bp, br=br: tube(X, Y, Z, bp, br)), N("browBlendM"))
-    if upto == "eyes":
-        return g
-
-    # the nose: a ridge from between the brows to a blunt tip, two wings, a flat underside
-    nz0, nz1 = N("browEdgeZ"), N("noseBaseZ") + N("noseTipAboveBase")
-    npts = [pt(0.0, nz0 + (nz1 - nz0) * t, o) for t, o in N("noseLine")]
-    nr = N("noseRadiiM")
-    wings = []
-    for side in (-1.0, 1.0):
-        wings.append(pt(side * N("noseWingU"), N("noseBaseZ") + N("noseWingAboveBase"), N("noseWingOutM")))
-    wr = N("noseWingRadiiM")
-    zb = N("noseBaseZ") * H
-    tip = npts[-1]
-
-    def nose(X, Y, Z):
-        d = tube(X, Y, Z, npts, nr)
-        for wc in wings:
-            d = smin(d, ell(X, Y, Z, wc, wr), N("noseWingBlendM"))
-        under = (zb - Z) + N("noseUnderTilt") * (Y - tip[1])
-        return smax(d, under, N("noseUnderEdgeM"))
-
-    lo, hi = bounds(npts + wings, max(nr) + max(wr))
-    add((lo, hi, nose), N("noseBlendM"))
-    for side in (-1.0, 1.0):
-        c = (side * N("nostrilU") * W / 2, tip[1] + N("nostrilBackM"), zb)
-        r = N("nostrilRadiiM")
-        add((np.array(c) - r, np.array(c) + r, lambda X, Y, Z, c=c, r=r: ell(X, Y, Z, c, r)), N("nostrilBlendM"), cut=True)
-    if upto == "nose":
-        return g
-
-    # the lips: two rolls on the mound, a cut between them
-    for name in ("lipUpper", "lipLower"):
-        lp = [pt(u, N("mouthZ") + dz, o) for u, dz, o in N(name + "Line")]
-        lr = N(name + "RadiiM")
-        lo, hi = bounds(lp, max(lr))
-        add((lo, hi, lambda X, Y, Z, lp=lp, lr=lr: tube(X, Y, Z, lp, lr, N("lipFlat"))), N("lipBlendM"))
-    relief([(u, N("mouthZ") + dz) for u, dz in N("mouthLine")], N("mouthLineWidthM"), N("mouthLineDepthM"))
-    pg = N("philtrumGap")
-    relief([(0.0, N("noseBaseZ") - pg[0]), (0.0, N("mouthZ") + pg[1])], N("philtrumWidthM"), N("philtrumDepthM"))
-    for side in (-1.0, 1.0):
-        relief([(side * u, zf) for u, zf in N("foldLine")], N("foldWidthM"), N("foldDepthM"))
-        relief([(side * u, N("eyeZ") + dz) for u, dz in N("lidLine")], N("lidLineWidthM"), N("lidLineDepthM"))
-        # the line cut round the lid: the outline of the almond
-        lr, dzl = N("lidRadiiM"), N("lidAlmondShiftM")
-        ring = []
-        for sgn in (1.0, -1.0):
-            ts = np.linspace(-1, 1, 13) if sgn > 0 else np.linspace(1, -1, 13)
-            for tt in ts:
-                xx = tt * lr[0] * N("lidRimAt")
-                zz = sgn * ((lr[2] + dzl) * np.sqrt(max(1 - (xx / lr[0]) ** 2, 0.0)) - dzl) * N("lidRimAt")
-                ring.append(((side * N("eyeU") * W / 2 + xx) / (W / 2), N("eyeZ") + max(zz * sgn, 0) * sgn / H))
-        ring.append(ring[0])
-        relief(ring, N("lidRimWidthM"), N("lidRimDepthM"))
-    if upto == "lips":
+    # the face: cut in planes out of the block's front, a height over the block's own skin
+    s, X, Y, Z = g.box(g.lo, g.lo + vox * np.array(g.n))
+    h = face_planes(N, H, X[:, 0, :].astype(np.float64), Z[:, 0, :].astype(np.float64), upto)
+    fade = N("faceFadeDepth")
+    dmax = float(df.max())
+    front = sstep(((y0 - Y) / dmax - fade[0]) / (fade[1] - fade[0]))
+    g.F = (g.F - h[:, None, :].astype(np.float32) * front.astype(np.float32)).astype(np.float32)
+    g.F = np.maximum(g.F, -Z)
+    if upto in ("planes", "eyes", "nose", "lips"):
         return g
 
     # the ears: a long slab on each side, a disc in its lobe
@@ -377,6 +387,9 @@ def build(data, size, vox, upto=None, seed=0):
         if y is None:
             continue
         r = rng.uniform(lo_r, hi_r)
+        ya, yb = g.front_y(x - r, z), g.front_y(x + r, z)
+        if ya is None or yb is None or max(abs(ya - y), abs(yb - y)) > N("chipFlatness") * r:
+            continue  # a spall comes off a flat of the skin, not out of a hollow
         c = (x + rng.uniform(-r, r) * 0.3, y - r * rng.uniform(*N("chipOut")), z)
         rr = (r * rng.uniform(0.8, 1.6), r, r * rng.uniform(0.6, 1.2))
         s, X, Y, Z = g.box(np.array(c) - 2 * np.array(rr), np.array(c) + 2 * np.array(rr))
