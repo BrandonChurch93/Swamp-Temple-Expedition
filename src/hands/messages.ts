@@ -2,7 +2,7 @@
 // every message of the table, where its words float, what they say and whether they show, from the table's
 // state and the config. Nothing is drawn here; the letters are the engine's. A message floats in the world
 // and is never fixed to the screen: words that show at reading distance are placed once, where they first
-// show, and stay there.
+// show, and stay there; the words beside a thing that waits turn about the thing as the walker walks.
 import type { Vec3, World } from '../walk/contract.ts';
 import { messagesShowing } from '../walk/step.ts';
 import { allActs, allMessages } from '../walk/table.ts';
@@ -11,7 +11,7 @@ import { wordsPlace } from '../walk/words.ts';
 import { lineLengthM as engineLineLengthM } from '../core/words-length.ts';
 import { buildOf, letterHeightOf } from './numbers.ts';
 import { foundPose, gripPoint, topOfThing } from './places.ts';
-import { before, foundRound, readFrom } from './sight.ts';
+import { before, foundRound, readPlace } from './sight.ts';
 import type { ThingPart } from './slot.ts';
 
 /** Where a message floats: beside its thing while it waits, above it where it was dropped, or at reading distance toward it. */
@@ -77,51 +77,68 @@ export function linePoints(world: World, at: Vec3, eyes: Vec3, text: string): Ve
 /**
  * Where the words of a thing that waits to be taken float: beside it (kit/02-SUBJECT.md, The pick-up messages,
  * first point; the lead's ruling of Dec 3, 2026, 4:31 AM MT), never above it. Beside is as the walker sees it
- * from where he reads the words (./sight.ts, readFrom: messages.readDistanceM before the thing on the way in):
- * the line lies across his line of sight, at the height where a hand takes the thing, its near end
- * hands.build.wordsBesideM clear of the thing. The side is settled by this rule, in this order: the side on
- * which fewer points of the line have a solid of the area or a thing that waits standing before them; then the
- * side farther from the other things to take; then the walker's right.
+ * from where he is: the line lies across his line of sight to the thing, at the height where a hand takes the
+ * thing, its near end hands.build.wordsBesideM clear of the thing. As he walks, the line turns about the thing
+ * with him: it is never nearer to him than the thing is, so that he never walks through it, and it stays on
+ * the one side of the thing as he sees it.
+ *
+ * The side is settled once, from the layout, at the place where he reads the words (./sight.ts, readPlace:
+ * messages.readDistanceM before the thing on the way in), by this rule, in this order: the side on which fewer
+ * points of the line have a solid of the area or a thing that waits standing before them; then the side
+ * nearer the way he walks in (the lead's note of 5:08 AM MT: a line beside a thing off the path lies between
+ * the thing and the way ahead, so that it leaves a view that looks along the path no sooner than its thing);
+ * then the side farther from the other things to take; then the walker's right.
  */
-function takePlace(world: World, tool: ToolRow, text: string, waiting: readonly ToolRow[]): { at: Vec3; floats: WordsWhere } {
-  // The place hangs on the layout, the config and the words alone: it is worked out once for a world's sources and kept.
-  const kept = takePlaces.get(world.sources) ?? new Map<string, { at: Vec3; floats: WordsWhere }>();
-  takePlaces.set(world.sources, kept);
-  const key = JSON.stringify([tool.id, text, waiting.map((t) => t.id)]);
-  const had = kept.get(key);
-  if (had) return { at: [had.at[0], had.at[1], had.at[2]], floats: had.floats };
-  const made = takePlaceOf(world, tool, text, waiting);
-  kept.set(key, made);
-  return { at: [made.at[0], made.at[1], made.at[2]], floats: made.floats };
+export function takeAt(world: World, tool: ToolRow, text: string, waiting: readonly ToolRow[], eyes: Vec3): Vec3 {
+  const b = besideOf(world, tool, text, waiting);
+  return besideAt(b.grip, b.outM * b.side, eyes);
 }
 
-const takePlaces = new WeakMap<object, Map<string, { at: Vec3; floats: WordsWhere }>>();
-
-function takePlaceOf(world: World, tool: ToolRow, text: string, waiting: readonly ToolRow[]): { at: Vec3; floats: WordsWhere } {
-  const n = buildOf(world);
-  const grip = gripPoint(world, tool, foundPose(world, tool));
-  const eyes = readFrom(world, tool);
+/** The middle of a line that lies `outM` to the right (to the left where it is less than nothing) of a thing as seen from the eyes. */
+function besideAt(grip: Vec3, outM: number, eyes: Vec3): Vec3 {
   const [dx, dz] = [grip[0] - eyes[0], grip[2] - eyes[2]];
   const far = Math.hypot(dx, dz);
   const across = far > 0 ? [-dz / far, dx / far] : [1, 0];
-  const out = foundRound(world, tool).radiusM + n.wordsBesideM + lineLengthM(world, text) / 2;
+  return [grip[0] + outM * across[0], grip[1], grip[2] + outM * across[1]];
+}
+
+/** What of a line beside a thing hangs on the layout, the config and the words alone: worked out once for a world's sources and kept. */
+interface Beside { grip: Vec3; outM: number; side: 1 | -1 }
+
+const besides = new WeakMap<object, Map<string, Beside>>();
+
+function besideOf(world: World, tool: ToolRow, text: string, waiting: readonly ToolRow[]): Beside {
+  const kept = besides.get(world.sources) ?? new Map<string, Beside>();
+  besides.set(world.sources, kept);
+  const key = JSON.stringify([tool.id, text, waiting.map((t) => t.id)]);
+  const had = kept.get(key);
+  if (had) return had;
+  const n = buildOf(world);
+  const grip = gripPoint(world, tool, foundPose(world, tool));
+  const { eyes, ahead } = readPlace(world, tool);
+  const outM = foundRound(world, tool).radiusM + n.wordsBesideM + lineLengthM(world, text) / 2;
   const others = waiting.filter((t) => t.id !== tool.id).map((t) => foundPose(world, t).p);
-  const sides = [1, -1].map((side) => {
-    const at: Vec3 = [grip[0] + side * out * across[0], grip[1], grip[2] + side * out * across[1]];
+  const sides = ([1, -1] as const).map((side) => {
+    const at = besideAt(grip, outM * side, eyes);
+    const [x, z] = [at[0] - eyes[0], at[2] - eyes[2]];
     return {
-      at,
+      side,
       hidden: linePoints(world, at, eyes, text).filter((p) => before(world, tool, waiting, eyes, p).length > 0).length,
+      // How far the line's middle lies along the way he walks, for each metre of the way to it: 1 is straight ahead.
+      ahead: Math.hypot(x, z) > 0 ? (x * ahead[0] + z * ahead[1]) / Math.hypot(x, z) : 1,
       clear: Math.min(Infinity, ...others.map((o) => Math.hypot(o[0] - at[0], o[1] - at[1], o[2] - at[2]))),
     };
   });
   const [right, left] = sides;
-  const takesLeft = left.hidden !== right.hidden ? left.hidden < right.hidden : left.clear > right.clear;
-  return { at: takesLeft ? left.at : right.at, floats: 'beside' };
+  const takesLeft = left.hidden !== right.hidden ? left.hidden < right.hidden : left.ahead !== right.ahead ? left.ahead > right.ahead : left.clear > right.clear;
+  const made: Beside = { grip, outM, side: takesLeft ? left.side : right.side };
+  kept.set(key, made);
+  return made;
 }
 
 /**
  * Every message of the table with its place, its words and whether it shows.
- * - take: beside its thing while the thing waits to be taken.
+ * - take: beside its thing as the walker sees it from where he is, while the thing waits to be taken.
  * - dropped: above the thing once the table shows its dropped words (down for messages.dropSeconds); for a walker
  *   more than messages.dropFarM away the same words once more at reading distance, toward the thing, for
  *   hands.build.wordsFarSeconds; at the shut way forward at once, toward the thing.
@@ -158,8 +175,7 @@ export function wordsOf(world: World, table: Walker, things: Record<string, Thin
 
     if (row.kind === 'take') {
       const shows = place === 'found';
-      const spot = takePlace(world, tool, text, waiting);
-      messages.push({ ...base, id: row.id, floats: spot.floats, at: spot.at, showing: shows, why: shows ? `the ${tool.name} waits to be taken` : `the ${tool.name} is taken` });
+      messages.push({ ...base, id: row.id, floats: 'beside', at: takeAt(world, tool, text, waiting, eyes), showing: shows, why: shows ? `the ${tool.name} waits to be taken` : `the ${tool.name} is taken` });
     } else if (row.kind === 'dropped') {
       const lies = place === 'down' && thing?.pose ? thing.pose : null;
       const count = lies !== null && showing.includes(row.id);
