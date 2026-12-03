@@ -1069,5 +1069,21 @@
    ],
    "fovDeg": 21
   }
+ },
+ "sheets": {
+  "note": "The wear as sheets (tools.py --sheets <folder>): one colour sheet for each material, baked from the layers of wear under swatches, by rule and with no picture generator. The faces of a material are laid out in one square of their own over every thing that wears it, so a sheet is found by its material's name alone, as the look reads sheets (src/world/maps.ts). A sheet lies on its faces' own places and does not tile: no face's place leaves the square.",
+  "px": {
+   "default": 1024,
+   "brass": 256,
+   "copper": 256,
+   "rust": 512,
+   "leather": 512
+  },
+  "pxNote": "The side of each sheet in pixels, by the swatch that wears it.",
+  "marginPx": 8,
+  "marginPxNote": "How far a face's colour is carried past its edge in the sheet, in pixels, so that no seam shows where the sheet is read small.",
+  "angleDeg": 66.0,
+  "islandGap01": 0.01,
+  "reads": "sRGB, 8 bits a channel; the surface's own colour with its wear, no light, shadow, moss or wet in it; row 0 of the file is v = 1; it lies on the faces' own places (TEXCOORD_0 inside one tile) and does not tile; made by rule from the layers of wear in pipeline/blender/hands/tools.json"
  }
 }

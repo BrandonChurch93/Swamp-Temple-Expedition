@@ -323,6 +323,67 @@ def lantern():
 
 # ---- files and working renders ---------------------------------------------------------------------------------
 
+def unwrap(objs):
+    """Lays the faces of each material out anew, over every thing that wears it, in one square of its own: a sheet is found by
+    the name of its material alone (the look's rule), so what wears one name shares one sheet and no two faces share a place."""
+    S = T['sheets']
+    for kind, mat in MATS.items():
+        s = T['swatches'][kind]
+        if s.get('glass') or s.get('glow'): continue
+        bpy.ops.object.select_all(action='DESELECT'); wears = []
+        for o in objs:
+            mats = [k.material for k in o.material_slots]
+            if mat not in mats: continue
+            i = mats.index(mat); me = o.data; wears.append(o); o.select_set(True)
+            on = set()
+            for f in me.polygons:
+                f.select = f.material_index == i
+                if f.select: on.update(f.vertices)
+            for v in me.vertices: v.select = v.index in on
+            for e in me.edges: e.select = e.vertices[0] in on and e.vertices[1] in on
+        if not wears: continue
+        bpy.context.view_layer.objects.active = wears[0]
+        bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_mode(type='FACE')
+        bpy.ops.uv.smart_project(angle_limit=rad(S['angleDeg']), island_margin=S['islandGap01']); bpy.ops.object.mode_set(mode='OBJECT')
+
+def sheets(objs, folder):
+    """Bakes the layers of wear into one colour sheet for each material, by the faces' own places in it, and writes each beside
+    the model files as a PNG under its material's name. Returns the table's rows (maps, by material name). The colour alone: the
+    look gives each surface its roughness and its metal by its name."""
+    S = T['sheets']; sc = bpy.context.scene; made = {}; images = {}
+    sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = 1; sc.cycles.use_denoising = False
+    sc.render.bake.margin = S['marginPx']; sc.render.bake.use_clear = False
+    undo = []
+    for kind, mat in MATS.items():
+        s = T['swatches'][kind]; flat = bool(s.get('glass') or s.get('glow')); nt = mat.node_tree; b = nt.nodes['Principled BSDF']; outn = nt.nodes['Material Output']
+        if not flat: wear(kind)
+        px = 8 if flat else S['px'].get(kind, S['px']['default'])
+        img = bpy.data.images.new(T['materials'][kind] + '.colour', px, px, alpha=False); img.colorspace_settings.name = 'sRGB'
+        e = nt.nodes.new('ShaderNodeEmission'); i = b.inputs['Base Color']
+        if i.is_linked: nt.links.new(i.links[0].from_socket, e.inputs['Color'])
+        else: e.inputs['Color'].default_value = tuple(i.default_value)
+        was = outn.inputs['Surface'].links[0].from_socket; nt.links.new(e.outputs[0], outn.inputs['Surface'])
+        t = nt.nodes.new('ShaderNodeTexImage'); t.image = img; nt.nodes.active = t
+        undo.append((nt, e, t, was, outn, b, flat)); images[kind] = (img, flat)
+    bpy.ops.object.select_all(action='DESELECT')
+    for o in objs: o.select_set(True)
+    bpy.context.view_layer.objects.active = objs[0]
+    bpy.ops.object.bake(type='EMIT')
+    os.makedirs(folder, exist_ok=True)
+    for nt, e, t, was, outn, b, flat in undo:
+        nt.links.new(was, outn.inputs['Surface']); nt.nodes.remove(e)
+        if flat: nt.nodes.remove(t); continue
+        nt.links.new(t.outputs['Color'], b.inputs['Base Color'])       # the working render reads the sheet from here on: what it shows is what the sheet carries
+        for name in ('Roughness', 'Metallic'):
+            for l in list(b.inputs[name].links): nt.links.remove(l)
+    for kind, (img, flat) in images.items():
+        if flat: continue
+        name = T['materials'][kind]; file = name + '.colour.png'
+        img.filepath_raw = os.path.join(os.path.abspath(folder), file); img.file_format = 'PNG'; img.save()
+        made[name] = {'colour': file, 'sizePx': img.size[0], 'bytes': {'colour': os.path.getsize(img.filepath_raw)}, 'wornBy': [o.name for o in objs if MATS[kind] in [k.material for k in o.material_slots]],
+                      'reads': S['reads']}
+    return made
+
 def write(objs, file):
     bpy.ops.object.select_all(action='DESELECT')
     for o in objs: o.select_set(True)
@@ -367,16 +428,19 @@ def main():
     for o in list(bpy.data.objects): bpy.data.objects.remove(o)
     mach = machete(); she = sheath(); lan, flame = lantern()
     record = {'unit': 'hands', 'machete': count(mach), 'sheath': count(she), 'lantern': count(lan), 'lantern-flame': count(flame)}
-    out = flag('out')
+    out = flag('out'); sheet = flag('sheets')       # --sheets <folder>: the wear as one colour sheet for each material, beside the model files
+    if sheet: unwrap([mach, she, lan])
     if out:
         os.makedirs(out, exist_ok=True)
         record['machete']['bytes'] = write([mach], os.path.join(out, 'machete.glb')); record['sheath']['bytes'] = write([she], os.path.join(out, 'sheath.glb'))
         record['lantern']['bytes'] = write([lan, flame], os.path.join(out, 'lantern.glb'))
-        json.dump(record, open(os.path.join(out, 'tools.nodes.json'), 'w'), indent=1)
+    if sheet: record['maps'] = sheets([mach, she, lan], sheet)
+    if out: json.dump(record, open(os.path.join(out, 'tools.nodes.json'), 'w'), indent=1)
     print('TOOLS', json.dumps(record))
     shots = flag('render')
     if shots:
-        for kind in list(MATS): wear(kind)
+        for kind in list(MATS):
+            if not sheet or T['swatches'][kind].get('glass') or T['swatches'][kind].get('glow'): wear(kind)
         os.makedirs(shots, exist_ok=True); cam, ground = stage(); R = T['render']; gr = at(T['config']['grip']); box = at(T['config']['lantern'])
         # the machete and its sheath lying on their flats, as the picture has them
         lan.hide_render = flame.hide_render = True; v = R['machete']; lay = Matrix.Rotation(math.pi / 2, 4, 'Y')
