@@ -9,6 +9,7 @@ import { picturesSettings } from '../../tools/lib/picture-run.mjs';
 import { compareFileName, compareNames, comparePlan, keepPlan, packFolder, packNames, probeAddress, probeLabel } from '../../tools/lib/judge-core.mjs';
 import { rectsOf, runCrops } from '../../tools/crops.mjs';
 import { runCompare } from '../../tools/compare.mjs';
+import { sha256OfFile } from '../../tools/lib/record.mjs';
 import { runSheet } from '../../tools/sheet.mjs';
 import { measuresTable, runPatches } from '../../tools/measure.mjs';
 import { runPack } from '../../tools/pack.mjs';
@@ -274,6 +275,22 @@ describe('the commands, run on made-up pictures', () => {
     const flagged = JSON.parse(readFileSync(rootPath(`${runCompare(made, { view: withPicture, still: at('still.png') }).file}.json`), 'utf8'));
     expect(flagged.standIn).toBe(true);
     expect(flagged.pictures[0].name).toMatch(/, a stand-in$/);
+    // That record says nothing of a view or a state, and the record of the comparison says so.
+    expect(flagged.still).toEqual({ view: null, state: null, tick: null });
+    // The still's own record names its view and the state of the world it was drawn in (npm run still, a view of
+    // the world): the record of the comparison carries both, for the gate of Phase 3 to hold against views.<view>.state.
+    const state = { preset: 'a.preset.of.the.test', tick: 12 };
+    const own = { sha256: sha256OfFile(rootPath(at('still.png'))), drawn: { standIn: false, view: withPicture, tick: state.tick, state }, view: { id: withPicture, state, camera: null, note: null } };
+    writeFileSync(rootPath(at('still.json')), JSON.stringify(own));
+    const judged = JSON.parse(readFileSync(rootPath(`${runCompare(made, { view: withPicture, still: at('still.png') }).file}.json`), 'utf8'));
+    expect(judged.standIn).toBe(false);
+    expect(judged.still).toEqual({ view: withPicture, state, tick: state.tick });
+    // A record that names another file's sha256 is not this still's record: nothing is taken from it.
+    writeFileSync(rootPath(at('still.json')), JSON.stringify({ ...own, sha256: 'f'.repeat(64) }));
+    const stale = JSON.parse(readFileSync(rootPath(`${runCompare(made, { view: withPicture, still: at('still.png') }).file}.json`), 'utf8'));
+    expect(stale.standIn).toBeNull();
+    expect(stale.still).toBeNull();
+    expect(stale.standInSays).toMatch(/^UNKNOWN/);
     rmSync(rootPath(at('still.json')));
     expect(() => runCompare(made, { view: walkersStill, still: at('still.png') })).toThrow(/walker's still/);
     expect(() => runCompare(made, { view: withPicture, still: at('no-such.png') })).toThrow(/no such file/);

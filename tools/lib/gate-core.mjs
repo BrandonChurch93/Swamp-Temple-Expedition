@@ -666,6 +666,9 @@ function committedKept(ctx) {
   return got.code === 0 ? new Set(String(got.out).split('\0').map((f) => f.trim()).filter(Boolean)) : null;
 }
 
+/** The state a view names, as { preset, tick }; null where it names none or it cannot be read. */
+const stateOf = (view) => (view?.state && typeof view.state.preset === 'string' && view.state.preset && Number.isInteger(view.state.tick) && view.state.tick >= 0 ? { preset: view.state.preset, tick: view.state.tick } : null);
+
 export function comparisonLine(ctx) {
   const { config } = ctx;
   const wanted = sampleViews(config);
@@ -686,14 +689,24 @@ export function comparisonLine(ctx) {
       if (made.standIn !== false) return `${record.kept} does not say whether its still is a stand-in: no record lay beside the still`;
       const beside = (made.pictures ?? []).find((p) => p.what === view.beside);
       if (!beside || beside.sha256 !== config.keys?.[view.beside]?.sha256) return `${record.kept} does not stand beside ${view.beside} as keys has it`;
+      // The still is of this view, drawn in the state the view names: its preset and its tick (views.<view>.state).
+      const want = stateOf(view);
+      if (!want) return `views.${id}.state is not in the config as { preset, tick }: the state the still of ${record.kept} is judged in cannot be held`;
+      const got = made.still?.state ?? null;
+      if (made.still?.view !== id || !got) return `${record.kept}: the record of its still does not say that it is of ${id} and in which state it was drawn (npm run still -- --scene <scene> --view ${id} writes both)`;
+      if (got.preset !== want.preset || got.tick !== want.tick) return `${record.kept}: its still was drawn in the preset ${got.preset} at tick ${got.tick}, and views.${id}.state names the preset ${want.preset} at tick ${want.tick}`;
       return null;
     });
     const good = why.indexOf(null);
     if (good >= 0) fine.push(`${id} beside ${view.beside} (${of[good].record.kept})`); else faults.push(why[why.length - 1]);
   }
+  // "The two stills of the look sample ... are taken at one tick, and that tick fixes the state of the world for both" (kit/08-BUILD-ORDER.md, Phase 3).
+  const states = wanted.map(([id, view]) => [id, stateOf(view)]).filter(([, state]) => state);
+  const apart = states.find(([, state]) => state.preset !== states[0][1].preset || state.tick !== states[0][1].tick);
+  if (apart) faults.unshift(`views.${states[0][0]}.state (the preset ${states[0][1].preset} at tick ${states[0][1].tick}) and views.${apart[0]}.state (the preset ${apart[1].preset} at tick ${apart[1].tick}) name two states, and the stills of the look sample are taken at one tick`);
   if (faults.length) return fail(short(faults.join('; '), 260));
   if (waits.length) return notThere(`waits for the comparison image of ${waits.join(' and of ')}, kept and committed (${fine.length} of ${wanted.length} are there): npm run compare -- --view <view> --still <its still> --number NN, then npm run keep into one of ${config.tools.keep.folders.join(', ')}, then a commit`);
-  return pass(`${fine.length} comparison images committed, none of a stand-in: ${fine.join('; ')}`);
+  return pass(`${fine.length} comparison images committed, none of a stand-in, each still drawn in the state its view names (the preset ${states[0][1].preset} at tick ${states[0][1].tick}): ${fine.join('; ')}`);
 }
 
 export function lookLockLine(ctx, line) {

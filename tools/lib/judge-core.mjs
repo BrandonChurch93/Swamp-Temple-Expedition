@@ -5,6 +5,23 @@
 export const besideNone = (view) => !view.beside || String(view.beside).toLowerCase() === 'none';
 
 /**
+ * What a still's own record says of the still, for the record of `npm run compare`: the view it is of and the state
+ * of the world it was drawn in (`views.<view>.state`; tools/still.mjs writes both as `view`). `record` is the JSON
+ * that lies beside the still, or null; `sha256` is the still's own. A record that names another file's sha256 is
+ * not this still's record and says nothing of it. Returns { standIn, still }: standIn true, false, or null where
+ * nothing is known; still { view, state: { preset, tick } | null, tick } or null.
+ */
+export function stillSays(record, sha256) {
+  if (!record || typeof record !== 'object' || (typeof record.sha256 === 'string' && record.sha256 !== sha256)) return { standIn: null, still: null };
+  const state = record.view?.state;
+  const whole = state && typeof state.preset === 'string' && Number.isInteger(state.tick);
+  return {
+    standIn: record.drawn?.standIn === true,
+    still: { view: record.view?.id ?? record.drawn?.view ?? null, state: whole ? { preset: state.preset, tick: state.tick } : null, tick: Number.isInteger(record.drawn?.tick) ? record.drawn.tick : null },
+  };
+}
+
+/**
  * What `npm run compare` puts beside the still of a view (kit/07-QUALITY-BAR.md, Judged views; kit/05, the row of
  * compare): its picture, or its look targets where it stands beside none. A walker's still is put beside nothing.
  * Returns { view, unit, unitName, beside: [{ key, file }], lookTargets: bool, pattern }.

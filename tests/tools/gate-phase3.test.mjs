@@ -7,7 +7,9 @@ import { readConfig, rootPath } from '../../tools/lib/config.mjs';
 import { gateOf, runGate, lookSampleUnit, sampleViews, placedViews, recipesOf, methodTestsOf, phaseText, ADDENDA, PASS, FAIL, NOT_THERE } from '../../tools/lib/gate-core.mjs';
 import { partsSettings, standInState } from '../../tools/lib/parts-core.mjs';
 
+// The config, with a state for each view of the look sample where it names none yet: the test's own preset and tick.
 const config = readConfig();
+for (const view of Object.values(config.views)) if (view.unit === lookSampleUnit(config) && view.beside && view.beside !== 'none' && !view.state) view.state = { preset: 'a.preset.of.the.test', tick: 12 };
 const real = (p) => readFileSync(rootPath(p), 'utf8');
 const ORDER = 'kit/08-BUILD-ORDER.md';
 const text3 = phaseText(real(ORDER), 3);
@@ -42,9 +44,10 @@ const placed = placedViews(config);
 // ---- the made-up records ----------------------------------------------------------------------
 const keepFolder = `${config.tools.keep.folders[0]}/keep/phase-3`;
 const keptFile = (id) => `${keepFolder}/compare-${id}.png`;
-const keptRecord = (id, { standInStill = false, beside = config.keys[config.views[id].beside].sha256, sha = `sha-of:png of ${id}` } = {}) => JSON.stringify({
+const stateOf = (id) => ({ preset: config.views[id].state.preset, tick: config.views[id].state.tick });
+const keptRecord = (id, { standInStill = false, beside = config.keys[config.views[id].beside].sha256, sha = `sha-of:png of ${id}`, still = { view: id, state: stateOf(id), tick: stateOf(id).tick } } = {}) => JSON.stringify({
   tool: 'keep', kept: keptFile(id), sha256: sha,
-  madeWith: { file: `out/work/compare/compare-${id}.png.json`, record: { tool: 'compare', view: id, unit, standIn: standInStill, sha256: sha, pictures: [{ what: 'still', sha256: 'a' }, { what: config.views[id].beside, sha256: beside }] } },
+  madeWith: { file: `out/work/compare/compare-${id}.png.json`, record: { tool: 'compare', view: id, unit, standIn: standInStill, still, sha256: sha, pictures: [{ what: 'still', sha256: 'a' }, { what: config.views[id].beside, sha256: beside }] } },
 });
 const keptFiles = (more = {}) => Object.fromEntries(views.flatMap(([id]) => [[keptFile(id), `png of ${id}`], [`${keptFile(id)}.record.json`, keptRecord(id, more[id])]]));
 
@@ -161,6 +164,24 @@ describe('comparison images committed', () => {
   it('fails on a still that is a stand-in, and on one that does not say', () => {
     expect(lineOf(repo({ more: keptFiles({ [first]: { standInStill: true } }) }), line)).toMatchObject({ status: FAIL, evidence: expect.stringContaining('is of a stand-in') });
     expect(lineOf(repo({ more: keptFiles({ [first]: { standInStill: null } }) }), line)).toMatchObject({ status: FAIL, evidence: expect.stringContaining('does not say') });
+  });
+  it('fails on a still drawn in another state than its view names, on one that does not say its state, and on one of another view', () => {
+    const want = stateOf(first);
+    expect(lineOf(repo({ more: keptFiles({ [first]: { still: { view: first, state: { ...want, tick: want.tick + 1 } } } }) }), line)).toMatchObject({ status: FAIL, evidence: expect.stringContaining(`at tick ${want.tick + 1}, and views.${first}.state names the preset ${want.preset} at tick ${want.tick}`) });
+    expect(statusOf(repo({ more: keptFiles({ [first]: { still: { view: first, state: { ...want, preset: 'another.preset' } } } }) }), line)).toBe(FAIL);
+    expect(lineOf(repo({ more: keptFiles({ [first]: { still: { view: first, state: null } } }) }), line)).toMatchObject({ status: FAIL, evidence: expect.stringContaining('does not say') });
+    expect(statusOf(repo({ more: keptFiles({ [first]: { still: null } }) }), line)).toBe(FAIL);
+    expect(statusOf(repo({ more: keptFiles({ [first]: { still: { view: 'another.view', state: want } } }) }), line)).toBe(FAIL);
+    expect(lineOf(repo(), line)).toMatchObject({ status: PASS, evidence: expect.stringContaining(`the preset ${want.preset} at tick ${want.tick}`) });
+  });
+  it('fails where a view of the look sample names no state, and where the two name two states: the stills are taken at one tick', () => {
+    const none = structuredClone(config); delete none.views[first].state;
+    expect(lineOf(repo({ config: none }), line)).toMatchObject({ status: FAIL, evidence: expect.stringContaining(`views.${first}.state is not in the config`) });
+    const two = structuredClone(config); two.views[first].state = { ...stateOf(first), tick: stateOf(first).tick + 2 };
+    expect(lineOf(repo({ config: two }), line)).toMatchObject({ status: FAIL, evidence: expect.stringContaining('name two states') });
+    // With no image kept yet, two states in the config are a fault all the same, and a state that is missing is not yet one: the line waits.
+    expect(statusOf(repo({ whole: false, config: two }), line)).toBe(FAIL);
+    expect(statusOf(repo({ whole: false, config: none }), line)).toBe(NOT_THERE);
   });
   it('fails on a file that is not the one its record names, and on one beside another picture', () => {
     expect(lineOf(repo({ more: { [keptFile(first)]: 'other bytes' } }), line)).toMatchObject({ status: FAIL, evidence: expect.stringContaining('another sha256') });
