@@ -4,6 +4,7 @@
 //
 //   npm run build && node src/hands/show.mjs --preset boardwalk --tick 1
 //   --preset <a preset of the page>   --tick <a tick of the walk's clock, 1 or more>   --tier rough|preview|film
+//   --ahead   the walker walks straight ahead from the first tick on (the picture is then named `-ahead`)
 //
 // The size is formats.preview of the config and the seed is the config's. At every tick of the take the two
 // hands are held out as far as a desktop reaches them (engine.desktopHandSideM, engine.desktopHandDownM,
@@ -24,13 +25,14 @@ const side = /MAIN_HAND_SIDE: Side = '(left|right)'/.exec(readFileSync(rootPath(
 if (!side) throw new Error('src/capture/hand-side.ts names no side for the main hand.');
 const out = side[1] === 'right' ? config.engine.desktopHandSideM : -config.engine.desktopHandSideM;
 const rest = (x) => ({ p: [x, config.walk.eyeHeightM - config.engine.desktopHandDownM, -config.engine.desktopHandFarM] });
-const inputs = Array.from({ length: tick + 1 }, (_, at) => ({ tick: at, hands: { main: rest(out), other: rest(-out) } }));
+const ahead = flags.ahead === true || flags.ahead === 'true';
+const inputs = Array.from({ length: tick + 1 }, (_, at) => ({ tick: at, hands: { main: rest(out), other: rest(-out) }, ...(ahead ? { move: { forward: 1 } } : {}) }));
 const session = await openShowcase({ mode: 'capture', width, height, tier, query: { scene: 'world' } });
 try {
   const loaded = await loadTake(session, { preset: flags.preset, seed: config.seed, inputs });
   const frame = Math.round((tick / config.clock.tickHz) * config.clock.captureFps);
   const drawn = await drawFrame(session, frame);
-  const file = rootPath('out', 'work', 'hands', `${flags.preset}-tick-${drawn.record.tick}.png`);
+  const file = rootPath('out', 'work', 'hands', `${flags.preset}-tick-${drawn.record.tick}${ahead ? '-ahead' : ''}.png`);
   writeOut(file, drawn.png);
   console.log(`show: ${file}`);
   console.log(`  preset ${loaded.preset}, scene "${loaded.scene}", tick ${drawn.record.tick}, ${drawn.width}x${drawn.height}, tier ${tier}, ${drawn.record.triangles} triangles, sha256 ${drawn.sha256}`);
