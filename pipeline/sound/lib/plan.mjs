@@ -100,6 +100,10 @@ export function bracketTextFaults(text, cue, config) {
   return faults;
 }
 
+// The row a call's file is checked against: the kind of its row, the seconds asked, and whether it
+// is a clip that is no file of its row (the bracket test).
+export const rowOfCall = (call) => ({ type: call.type, seconds: call.seconds, ...(call.clip ? { clip: true } : {}) });
+
 // The takes are named <id>.<n>; a test clip carries its test and its model, so no two files share a name.
 function takeName(kind, id, n, model) {
   if (kind === 'list') return `${id}.${n}`;
@@ -143,7 +147,7 @@ export function bracketCalls(config, cues) {
     const cue = cueOf(cues, id);
     return {
       kind: 'bracket', api: 'speech', id, file: 1, take: takeName('bracket', id, 1, bt.model), model: bt.model,
-      text: bracketText(cue, config), seconds: null, loop: false, type: cue.type, planned, label: cue.name, rowLength: false,
+      text: bracketText(cue, config), seconds: null, loop: false, type: cue.type, clip: true, planned, label: cue.name, rowLength: false,
     };
   });
   const sum = calls.reduce((t, c) => t + c.planned, 0);

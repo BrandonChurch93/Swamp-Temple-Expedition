@@ -82,6 +82,7 @@ export function takeSection({ call, file, checks, format, charged, total, time, 
     ...checks.results.map((r) => `  - ${r.check}: ${r.pass === null ? 'NOT CHECKED' : r.pass ? 'pass' : 'FAIL'}. MEASURED: ${r.measured}.`),
     `- Result of the machine checks: ${checks.passed ? 'all passed' : `FAILED (${checks.failed.join(', ')}). The cause is looked into before anything else is said of this take: see "Cause" below`}.`,
   ];
+  if (call.kind === 'bracket') lines.push('- A clip of the bracket test is kept as it comes and is never made again (addendum 005, rule 33): no check on it leads to a remake, and the loop checks are not run on it, for it is no loop file.');
   if (!checks.passed) lines.push(CAUSE_OPEN);
   const c = config.elevenlabs.checks;
   if (checks.turnDown) lines.push(`- Free fix that is due: its peak is over \`mix.truePeakMaxDb\` and it is not clipped, so it is turned down at no cost to \`elevenlabs.checks.turnDownToPeakDb\` (${c.turnDownToPeakDb} dB) before it is kept for the world. That is no failed take.`);

@@ -7,6 +7,11 @@ import { decodeFile } from './wav.mjs';
 const db = (x) => (x > 0 ? 20 * Math.log10(x) : -Infinity);
 const round = (x, places = 2) => (Number.isFinite(x) ? Math.round(x * 10 ** places) / 10 ** places : x);
 
+// A clip of the bracket test is no loop file: it is kept as it comes and is never made again
+// (addendum 005, rule 33; the lead's ruling of Dec 3, 2026, 1:51 AM MT). The loop checks are not run
+// on it, and its record says so in these words. The checks that hold for any clip run on it.
+export const CLIP_NO_LOOP = 'not run: a clip of the bracket test is no loop file; it is kept as it comes and is never made again (addendum 005, rule 33)';
+
 function peakOf(channels, from = 0, to = channels[0].length) {
   let peak = 0;
   for (const ch of channels) for (let i = from; i < to; i += 1) { const a = Math.abs(ch[i]); if (a > peak) peak = a; }
@@ -20,7 +25,9 @@ function rmsOf(channels, from = 0, to = channels[0].length) {
   return n ? Math.sqrt(sum / n) : 0;
 }
 
-// Checks decoded sound. `row` is { type: 'loop' | 'shot', seconds: number | null }.
+// Checks decoded sound. `row` is { type: 'loop' | 'shot', seconds: number | null, clip?: true }.
+// `clip` marks a clip that is no file of its row (the bracket test): where the row is a loop, the
+// loop checks are not run on it.
 // Returns { results: [{ check, pass, measured }], measured, passed, failed }.
 export function checkSound(sound, row, config) {
   const c = config.elevenlabs.checks;
@@ -65,7 +72,10 @@ export function checkSound(sound, row, config) {
   // The loudness of the whole take, measured on its samples (RMS), not as a judgement.
   const loudnessDb = db(rmsOf(channels));
 
-  if (row.type === 'loop') {
+  if (row.type === 'loop' && row.clip) {
+    add('loop join', null, CLIP_NO_LOOP);
+    add('loop ends loudness', null, CLIP_NO_LOOP);
+  } else if (row.type === 'loop') {
     // The step across the join against the largest step near it on each side.
     const w = Math.max(2, Math.min(frames, Math.round(c.loopJoinWindowSeconds * sampleRate)));
     let join = 0;

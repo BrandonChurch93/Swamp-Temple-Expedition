@@ -12,7 +12,7 @@ import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync 
 import { dirname } from 'node:path';
 import { checkFile, checkSound } from './checks.mjs';
 import { decodeFile, wavBytes } from './wav.mjs';
-import { formatShape } from './plan.mjs';
+import { formatShape, rowOfCall } from './plan.mjs';
 import { CAUSE_OPEN } from './records.mjs';
 
 export const FIXES = ['up', 'down', 'trim', 'join'];
@@ -114,7 +114,7 @@ function trim(sound, row, config, options) {
   // A cut end of a one-shot is faded over one slice of elevenlabs.checks.levelWindowSeconds, so the cut
   // makes no click. A loop is not faded: its ends are proven by the loop checks and mended by the join.
   let fade = 'no fade, for a loop\'s ends are checked as a join';
-  if (row.type !== 'loop') {
+  if (row.type !== 'loop' || row.clip) {
     const w = Math.max(1, Math.min(Math.floor((to - from) / 2), Math.round(c.levelWindowSeconds * rate)));
     for (const ch of channels) {
       for (let i = 0; i < w; i += 1) {
@@ -144,6 +144,7 @@ function crossfade(a, b, x) {
 // the last sample runs on into the first. With a second take the two are first joined into one bed.
 function join(sound, row, config, options) {
   const c = config.elevenlabs.checks;
+  if (row.clip) return { refusal: 'a join is the fix of a loop file, and a clip of the bracket test is none: it is kept as it comes (addendum 005, rule 33)' };
   if (row.type !== 'loop') return { refusal: 'a join is the fix of a loop, and this row is a one-shot' };
   const seconds = options.crossfade === undefined ? c.loopJoinWindowSeconds : Number(options.crossfade);
   if (!isNumber(seconds) || seconds <= 0) return { refusal: '--crossfade takes seconds as a number over 0' };
@@ -212,7 +213,7 @@ export function pcmOf(sound) {
 // the test list, and for any other file of the sound list from its own row.
 export function rowOfTake(take, calls, cues) {
   const call = calls.find((c) => c.take === take);
-  if (call) return { id: call.id, type: call.type, seconds: call.seconds };
+  if (call) return { id: call.id, ...rowOfCall(call) };
   const m = /^([^./]+)\.(\d+)$/.exec(String(take));
   const cue = m && cues.cues.find((c) => c.id === m[1]);
   if (cue && Number(m[2]) >= 1 && Number(m[2]) <= cue.files) return { id: cue.id, type: cue.type, seconds: cue.seconds };

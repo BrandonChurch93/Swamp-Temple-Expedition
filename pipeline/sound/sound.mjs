@@ -7,7 +7,7 @@
 //   npm run sound -- --prompts                 writes the records of the prompts, at no cost
 //   npm run sound -- --format                  the format the world loads, by measurement, at no cost
 //   npm run sound -- --account                 the two free reads: plan active, models listed
-//   npm run sound -- --check <file> --type shot|loop [--seconds n]
+//   npm run sound -- --check <file> --type shot|loop [--seconds n] [--clip]   --clip: a clip of the bracket test
 //   npm run sound -- --buy price|model|bracket a paid run; started through the credentials wrapper
 //   npm run sound -- --fix <take> --do up|down|trim|join[,...]   the free fixes: no call, no credit
 //        [--from s] [--to s]      the cut of a trim, in seconds of the take
@@ -22,7 +22,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { readConfig, readFlags, rootPath, mountainTime } from '../../tools/lib/config.mjs';
-import { FACTS, bracketCalls, cueOf, limitFor, listTotals, modelTestCalls, notBoughtCues, readCues, testListCalls } from './lib/plan.mjs';
+import { FACTS, bracketCalls, cueOf, limitFor, listTotals, modelTestCalls, notBoughtCues, readCues, rowOfCall, testListCalls } from './lib/plan.mjs';
 import { OUTCOME, fileLedger, ledgerFaults, runningTotal } from './lib/ledger.mjs';
 import { readPrompts, promptText } from './lib/prompts.mjs';
 import { buy, dryRun } from './lib/buy.mjs';
@@ -104,7 +104,7 @@ export function livePorts(config) {
     account: () => service.account(),
     call: (call, format) => service.call(call, format),
     write: (call, bytes, format) => writeTake({ bytes, api: call.api, format, basePath: `${privateDir}/${src.folders.source}/${call.take}` }),
-    check: (path, call) => checkFile(path, { type: call.type, seconds: call.seconds }, config),
+    check: (path, call) => checkFile(path, rowOfCall(call), config),
     record: ({ call, file, checks, format, charged, total, time, status }) => {
       const privatePath = file.path.slice(privateDir.length + 1);
       addTake(rootPath(recordPath(call.id)), takeSection({ call, file, checks, format, charged, total, time, config, privatePath, status }));
@@ -383,7 +383,7 @@ async function main() {
   }
 
   if (flags.check) {
-    const res = checkFile(String(flags.check), { type: flags.type === 'loop' ? 'loop' : 'shot', seconds: flags.seconds === undefined ? null : Number(flags.seconds) }, config);
+    const res = checkFile(String(flags.check), { type: flags.type === 'loop' ? 'loop' : 'shot', ...(flags.clip === true ? { clip: true } : {}), seconds: flags.seconds === undefined ? null : Number(flags.seconds) }, config);
     for (const r of res.results) console.log(`${r.pass === null ? 'NOT CHECKED' : r.pass ? 'pass' : 'FAIL'}  ${r.check}: ${r.measured}`);
     process.exitCode = res.passed ? 0 : 1;
     return undefined;
