@@ -9,12 +9,13 @@ import { builtModels, modelsFolder, type ModelTable } from './models.ts';
 import { UNIT } from './system.ts';
 
 interface Solid { name: string; kind: string; centre: number[]; size: number[]; turn_y_deg?: number }
-interface Area { unit?: string; floor_y: number; water_level_y: number; solids: Solid[]; path: { p: number[] }[] }
+interface Camera { picture: string; picture_size: number[]; p: number[]; look_at: number[]; vfov_deg: number }
+interface Area { unit?: string; floor_y: number; water_level_y: number; solids: Solid[]; path: { p: number[] }[]; cameras: Camera[] }
 interface Shaft { name: string; lands: number[]; radiusM: number; gap: number[]; in: string }
 interface Gaps { part: string; sun: number[]; bounds: { x: number[]; z: number[]; roofY: number }; shafts: Shaft[] }
 
 const json = <T>(...path: string[]): T => JSON.parse(readFileSync(resolve(ROOT, ...path), 'utf8')) as T;
-const config = json<{ repo: { hostedFileMaxMb: number }; walk: { bodyWidthM: number; eyeHeightM: number }; world: { layout: { path: string } }; units: Record<string, { build: { models: string } }> }>('config', 'showcase.json');
+const config = json<{ repo: { hostedFileMaxMb: number }; walk: { bodyWidthM: number; eyeHeightM: number }; world: { layout: { path: string } }; units: Record<string, { build: { models: string } }>; views: Record<string, { unit: string; beside: string }>; keys: Record<string, { now: string }> }>('config', 'showcase.json');
 const layout = json<{ areas: Area[]; sun: { on_arrival: { direction_to_sun: number[] } } }>(config.world.layout.path);
 const area = layout.areas.filter((a) => a.unit === UNIT)[0];
 const tablePath = config.units[UNIT].build.models;
@@ -320,6 +321,36 @@ describe('the built models of the boardwalk', () => {
     expect(stubs).toBeGreaterThan(0);
     expect(low).toBeGreaterThan(0);
     expect(nearest).toBeGreaterThan(half);
+  });
+
+  it('shows the two thick cut stubs in a view of the unit, one at each side of the way: the bark of both hangs whole inside the frame of the layout\'s camera of one picture the unit is judged beside', () => {
+    // LOOK has two short cut log ends hanging from the lianas at the top of its frame (the lead, Dec 3, 2026, 3:08 and 4:21 PM MT).
+    // The cameras are the layout's, of the pictures the views of this unit are judged beside. The bark is the surface the trunks wear.
+    const cameras = Object.values(config.views).filter((v) => v.unit === UNIT).map((view) => area.cameras.filter((c) => c.picture === config.keys[view.beside].now)[0]);
+    expect(cameras.length).toBeGreaterThan(0);
+    const tree = area.solids.filter((solid) => solid.kind === 'tree')[0];
+    const bark = table.parts.filter((part) => part.part === `${UNIT}.${slug(tree.name)}`)[0].materials[0];
+    const sub = (a: number[], b: number[]): number[] => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+    const dot = (a: number[], b: number[]): number => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+    const unit = (a: number[]): number[] => a.map((v) => v / Math.hypot(...a));
+    const cross = (a: number[], b: number[]): number[] => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+    const outside = (camera: Camera, points: number[][]): number => {
+      const ahead = unit(sub(camera.look_at, camera.p)); const right = unit(cross(ahead, [0, 1, 0])); const up = cross(right, ahead);
+      const half = Math.tan((camera.vfov_deg / 2) * Math.PI / 180); const wide = half * camera.picture_size[0] / camera.picture_size[1];
+      return points.filter((p) => { const d = sub(p, camera.p); const z = dot(d, ahead); return !(z > 0 && Math.abs(dot(d, up)) <= z * half && Math.abs(dot(d, right)) <= z * wide); }).length;
+    };
+    for (const row of table.parts.filter((part) => part.nodes !== undefined)) {
+      const glb = readGlb(resolve(ROOT, folder, row.file));
+      const curtain = area.solids.filter((solid) => `${UNIT}.${slug(solid.name)}` === row.part)[0];
+      const stubs = (row.nodes ?? []).filter((n) => n.moves?.kind === 'swing')
+        .map((n) => ({ node: n.node, points: pointsOf(glb, n.node, (material) => material === bark) })).filter((s) => s.points.length > 0)
+        .map((s) => ({ ...s, x: s.points.reduce((sum, p) => sum + p[0], 0) / s.points.length - curtain.centre[0] }));
+      // The one nearest the walker's way at each side: the stub LOOK shows there.
+      const two = [-1, 1].map((side) => stubs.filter((s) => Math.sign(s.x) === side).sort((a, b) => Math.abs(a.x) - Math.abs(b.x))[0]);
+      for (const stub of two) expect(stub, `${row.file}: a stub that wears bark at each side`).not.toBeUndefined();
+      const left = cameras.map((camera) => two.map((stub) => `${stub.node}: ${outside(camera, stub.points)} of ${stub.points.length} points outside`).join('; '));
+      expect(cameras.some((camera) => two.every((stub) => outside(camera, stub.points) === 0)), `${row.file}: no camera holds both stubs whole (${left.join(' | ')})`).toBe(true);
+    }
   });
 
   it('cuts every triangle that wears a sheet of cards out of one box of that sheet, so that a card shows one sprig or one tress and nothing of its neighbours', () => {
