@@ -15,6 +15,8 @@ import { buildOf, type PerformBuild } from './numbers.ts';
 export const HAND_NAMES: readonly HandName[] = ['main', 'other'];
 const RAD = Math.PI / 180;
 const TURN = Math.PI * 2;
+/** The degrees of a quarter turn: what lies beyond it to either side lies behind him. */
+const QUARTER = 90;
 
 /** Where a hand is asked to be: a point of the world, a point that the state gives at each tick, or its rest (null). */
 export type HandAim = Vec3 | (() => Vec3) | null;
@@ -49,6 +51,7 @@ export class Performer {
   private readonly seed: number;
   private headYaw = 0; private headYawV = 0; private headPitch = 0; private headPitchV = 0;
   private aimYaw: number; private aimPitch = 0; private easedYaw: number; private easedPitch = 0;
+  private asideWas = 0;
   private turnRate = 0;
   private speed = 0; private travelYaw = 0; private stepPhase = 0; private duck = 0; private duckV = 0;
   /** What the eyes are on: a point of the world, or nothing (the way ahead). */
@@ -346,7 +349,12 @@ export class Performer {
     const ease = 1 - Math.exp(-dt / n.aimEaseSeconds);
     this.easedYaw += (this.aimYaw - this.easedYaw) * ease;
     this.easedPitch += (this.aimPitch - this.easedPitch) * ease;
-    const wantYaw = clamp(wrap(this.easedYaw + n.idleHeadDeg * this.headDrift[0](t) - w.rig.yawDeg), -n.headMaxYawDeg, n.headMaxYawDeg);
+    // What he looks to may pass behind his back: the head then stays turned to the side it is on until the body has come round, and never flips across.
+    let aside = wrap(this.easedYaw + n.idleHeadDeg * this.headDrift[0](t) - w.rig.yawDeg);
+    const behind = (deg: number): boolean => Math.abs(deg) > QUARTER;
+    if (behind(aside) && behind(this.asideWas) && Math.sign(aside) !== Math.sign(this.asideWas)) aside = Math.sign(this.asideWas) * (2 * QUARTER);
+    this.asideWas = aside;
+    const wantYaw = clamp(aside, -n.headMaxYawDeg, n.headMaxYawDeg);
     const wantPitch = clamp(this.easedPitch + n.idleHeadDeg * 0.6 * this.headDrift[1](t), -n.headMaxPitchDeg, n.headMaxPitchDeg);
     [this.headYaw, this.headYawV] = eased(this.headYaw, this.headYawV, wantYaw, n.headSettleSeconds, dt);
     [this.headPitch, this.headPitchV] = eased(this.headPitch, this.headPitchV, wantPitch, n.headSettleSeconds, dt);
