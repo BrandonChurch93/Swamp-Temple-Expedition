@@ -1,5 +1,6 @@
 // The heart's folder: every thing of the layout drawn at its size and place, floors that hold the walker along the
-// path, the roots round the idol and the idol as the state has them at every state of the table that names them,
+// path, the roots round the idol as the state has them at every state of the table that names them, no idol drawn
+// at any state (it is the hands' to draw; the lead's ruling of Dec 3, 2026, 4:20 AM MT),
 // the cut reported once and the taking of the idol left to the hands, and the same frame from the same tick. Each
 // test also shows a broken copy of what it guards failing.
 import { readFileSync } from 'node:fs';
@@ -10,7 +11,8 @@ import { readWalkSources } from '../../walk/sources-node.ts';
 import { makeWorld } from '../../walk/state.ts';
 import { areaOf, groundOf, slotAt, statesOf, walkedInto } from '../logrun/blockout.ts';
 import { drawnFaults, floorWorld, frameFaults, partsFaults, reportFaults, takeFaults, walkFaults, withOneMoved, withoutFloorAt } from '../logrun/checks.ts';
-import { GRIPPING, carriedOf, takeReaches, takesOf } from '../logrun/takes.ts';
+import { GRIPPING, carriedOf, goneList, handsParts, takeReaches, takesOf } from '../logrun/takes.ts';
+import { reach } from './system.ts';
 import { drawing } from './draw.ts';
 import { mechanism, system, UNIT } from './system.ts';
 
@@ -21,14 +23,38 @@ const seed = sources.config.seed;
 const area = areaOf(sources, UNIT);
 const foreign = (row: { verb: string }) => GRIPPING.includes(row.verb);
 
+/** The idol: the one thing of the heart that the hands carry off, and so the hands' to draw in every state. */
+const idol = handsParts(world, UNIT);
+
+/** What of the idol a drawing of the heart draws, at every state of the table. */
+function idolDrawn(draw: (slot: ReturnType<typeof mechanism.rest>) => DrawList): string[] {
+  const found: string[] = [];
+  for (const state of world.table.areas.flatMap((a) => a.states)) {
+    for (const thing of draw(slotAt(mechanism, world, seed, state.id))) if (thing.is === 'standin' && idol.includes(thing.part)) found.push(`${state.id}: ${thing.part}`);
+  }
+  return found;
+}
+
 describe('the heart, drawn', () => {
-  it('draws every thing of the layout at its size and place', () => {
-    expect(drawnFaults(sources, UNIT, drawing.draw(undefined, 0, world))).toEqual([]);
+  it('draws every thing of the layout at its size and place, but the idol, which is the hands\' to draw', () => {
+    expect(drawnFaults(sources, UNIT, drawing.draw(undefined, 0, world), {}, idol)).toEqual([]);
   });
   it('fails on a broken copy: one thing moved, one left out', () => {
     const list = drawing.draw(undefined, 0, world);
-    expect(drawnFaults(sources, UNIT, withOneMoved(list, list[0].is === 'standin' ? list[0].part : ''))).not.toEqual([]);
-    expect(drawnFaults(sources, UNIT, list.slice(1))).not.toEqual([]);
+    expect(drawnFaults(sources, UNIT, withOneMoved(list, list[0].is === 'standin' ? list[0].part : ''), {}, idol)).not.toEqual([]);
+    expect(drawnFaults(sources, UNIT, list.slice(1), {}, idol)).not.toEqual([]);
+  });
+  it('draws no idol at any state of the table, lists none in its parts, and still hands in the shape a hand reaches it by while it lies there', () => {
+    expect(idol.length).toBe(1);
+    expect(idolDrawn((slot) => drawing.draw(slot, 0, world))).toEqual([]);
+    expect(drawing.draw(undefined, 0, world).some((t) => t.is === 'standin' && idol.includes(t.part))).toBe(false);
+    const file = JSON.parse(readFileSync(resolve(ROOT, 'src/scenes', UNIT, 'parts.json'), 'utf8')) as { parts: { id: string }[] };
+    expect(file.parts.filter((row) => idol.includes(row.id))).toEqual([]);
+    const lying = slotAt(mechanism, world, seed, statesOf(world.table, sources, UNIT)[0].id);
+    expect(reach(lying, world).filter((r) => idol.includes(r.part)).map((r) => r.by)).toEqual(['hands']);
+  });
+  it('fails on a broken copy: a drawing that leaves out only what was taken away, and so draws the idol while it lies', () => {
+    expect(idolDrawn((slot) => goneList(sources, UNIT, slot.gone))).not.toEqual([]);
   });
   it('draws the same frame from the same tick, and a copy that counts its calls does not', () => {
     const states = statesOf(world.table, sources, UNIT);
@@ -41,8 +67,10 @@ describe('the heart, drawn', () => {
   it('keeps a parts.json that is the list of what it draws, and a list with a row less is caught', () => {
     const file = JSON.parse(readFileSync(resolve(ROOT, 'src/scenes', UNIT, 'parts.json'), 'utf8'));
     const list = drawing.draw(undefined, 0, world);
-    expect(partsFaults(sources, UNIT, file, list)).toEqual([]);
-    expect(partsFaults(sources, UNIT, { ...file, parts: file.parts.slice(1) }, list)).not.toEqual([]);
+    expect(partsFaults(sources, UNIT, file, list, [], idol)).toEqual([]);
+    expect(partsFaults(sources, UNIT, { ...file, parts: file.parts.slice(1) }, list, [], idol)).not.toEqual([]);
+    // The broken copy of the idol's row: a list that still holds it, as the layout alone gives it.
+    expect(partsFaults(sources, UNIT, file, list)).not.toEqual([]);
   });
 });
 

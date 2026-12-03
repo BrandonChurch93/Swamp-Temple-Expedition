@@ -1,5 +1,5 @@
 // The landing (src/scenes/landing/): what it draws against world/layout.json, its floors from the boat to the
-// first run, the machete and the lantern at the mooring post at every state of the table, and the same frame
+// first run, where a hand reaches the machete and the lantern at every state of the table (the hands draw them), and the same frame
 // from the same tick.
 import { describe, expect, it } from 'vitest';
 import { standInsOf } from '../../core/draw.ts';
@@ -33,12 +33,13 @@ describe('the landing', () => {
     expect(pathFaults(stateIn(UNIT, lastStateOf(UNIT)), pathOf(UNIT))).toEqual([]);
   });
 
-  it('has each tool at the post while the table has it found, and gone once it is taken, at every state the route stands in', () => {
+  it('hands over where a hand reaches each tool at the post while the table has it found, and draws neither tool in any state the route stands in', () => {
     for (const stateId of wayStates()) {
       const state = stateIn(UNIT, stateId);
       const found = tools.filter((tool) => tableIn(stateId).tools[tool] === 'found').sort();
       expect(Object.keys(state.slots[UNIT] as LandingSlot).filter((tool) => (state.slots[UNIT] as LandingSlot)[tool]).sort(), stateId).toEqual(found);
-      expect(toolsDrawn(state), stateId).toEqual(found);
+      // The tools are the hands' to draw in every state (the lead's ruling 5): the scene draws neither.
+      expect(toolsDrawn(state), stateId).toEqual([]);
       const reach = reachAt(world, state).filter((r) => r.unit === UNIT);
       expect(reach.map((r) => r.thing).sort(), stateId).toEqual(found);
       // The taking is the hands' act to report, and a hand at the tool is within its reach shape.
@@ -54,8 +55,8 @@ describe('the landing', () => {
       expect(taken.ok).toBe(true);
       const before = stateIn(UNIT, dock.at);
       const after = tick({ ...before, walker: { ...before.walker, table: taken.walker } }, stillInputs(world));
-      expect(toolsDrawn(before)).toEqual([...tools].sort());
-      expect(toolsDrawn(after)).toEqual(tools.filter((t) => t !== tool).sort());
+      expect(toolsDrawn(before)).toEqual([]);
+      expect(toolsDrawn(after)).toEqual([]);
     }
   });
 

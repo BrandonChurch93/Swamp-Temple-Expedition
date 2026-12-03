@@ -100,10 +100,10 @@ describe('the keys of the config that the hands read', () => {
     // The numbers of the hands' own are in no other list: without them the hands say in words what is missing.
     const own = configPaths.filter((p) => !walkPaths.some((q) => q === p || q.startsWith(`${p}.`) || p.startsWith(`${q}.`)));
     expect(own.length).toBeGreaterThan(0);
-    // The one path the hands bear the lack of is the engine's height of a letter, which comes to the config with the
-    // letters (the lead's ruling of 2:49 AM MT): without it the hands hand in no words, which is another walk (above).
-    const borne = (p: string): boolean => p.startsWith('engine.');
-    for (const out of own.filter((p) => !borne(p))) expect(madeOrFails(cutTo(whole, without(out))), out).toMatch(/^fails: /);
-    for (const out of own.filter(borne)) expect(madeOrFails(cutTo(whole, without(out))), out).not.toMatch(/^fails: /);
+    // That holds for the engine's height of a letter too: the hands bear the lack of no path, and name the one that lacks.
+    for (const out of own) expect(madeOrFails(cutTo(whole, without(out))), out).toMatch(/^fails: /);
+    const engines = own.filter((p) => p.startsWith('engine.'));
+    expect(engines.length).toBeGreaterThan(0);
+    for (const out of engines) expect(madeOrFails(cutTo(whole, without(out))), out).toContain(out);
   });
 });

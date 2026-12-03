@@ -28,14 +28,13 @@ export interface HandsBuild {
   bladeInPostM: number;
   swingMinSpeedMps: number;
   lanternUpBelowEyesM: number;
-  wordsLetterWidthPerHeight: number;
   wordsAboveM: number;
   wordsBesideM: number;
   wordsLineGapM: number;
   wordsFarSeconds: number;
 }
 
-const NUMBERS = ['reachM', 'stowReachM', 'postHookBelowTopM', 'postHookOutM', 'bladeInPostM', 'swingMinSpeedMps', 'lanternUpBelowEyesM', 'wordsLetterWidthPerHeight', 'wordsAboveM', 'wordsBesideM', 'wordsLineGapM', 'wordsFarSeconds'] as const;
+const NUMBERS = ['reachM', 'stowReachM', 'postHookBelowTopM', 'postHookOutM', 'bladeInPostM', 'swingMinSpeedMps', 'lanternUpBelowEyesM', 'wordsAboveM', 'wordsBesideM', 'wordsLineGapM', 'wordsFarSeconds'] as const;
 const SIZES = ['handSizeM', 'macheteBladeM', 'macheteGripM', 'lanternBodyM', 'sheathM', 'beltHookM'] as const;
 const PLACES = ['sheathAtM', 'beltHookAtM'] as const;
 const THINGS = ['bladeThing', 'lightThing'] as const;
@@ -69,11 +68,11 @@ export function buildOf(world: Pick<World, 'sources'>): HandsBuild {
 /**
  * The height of a capital letter of a message: the engine's key `engine.wordsLetterHeightM`, which the reading
  * test of Phase 2 sets (the lead's ruling, Dec 3, 2026, 2:49 AM MT, point 2). The hands put no number of their
- * own in its place: null where the config does not hold the key yet, and then ./draw.ts hands in no words,
- * while every message keeps its place, its text and whether it shows in the hands' slot.
+ * own in its place: a config that does not hold the key as a length above 0 is refused by name.
  */
-export function letterHeightOf(world: Pick<World, 'sources'>): number | null {
+export function letterHeightOf(world: Pick<World, 'sources'>): number {
   const engine = (world.sources.config as unknown as { engine?: { wordsLetterHeightM?: unknown } }).engine;
   const height = engine?.wordsLetterHeightM;
-  return typeof height === 'number' && Number.isFinite(height) && height > 0 ? height : null;
+  if (typeof height !== 'number' || !Number.isFinite(height) || height <= 0) throw new Error('The hands: `engine.wordsLetterHeightM` of config/showcase.json is not a length above 0, and the hands put no letter height of their own in its place.');
+  return height;
 }

@@ -18,6 +18,8 @@ export interface LetterFont {
   capHeight: number;
   /** One letter: how far the pen moves on, and its outline. Throws on a letter the font does not hold. */
   glyph(letter: string): { advance: number; path: readonly PathStep[] };
+  /** How far the pen is moved between two letters that stand side by side (below nothing: together). A font without it moves no pair. */
+  kern?(before: string, after: string): number;
 }
 
 /** The numbers of the letters' picture. Each is a key of `engine` in config/showcase.json. */
@@ -47,11 +49,22 @@ export interface LetterPicture {
   heightLetterHeights: number;
 }
 
-/** The width of a line of letters, in heights of a capital: the letters' own widths, one after another. */
+/** Where the pen stands before each letter of a line and where it stands after the last, in the font's units: the letters' own widths, one after another, and what the font moves each pair. */
+function penOf(font: LetterFont, text: string): { before: number[]; end: number } {
+  const before: number[] = [];
+  let [pen, last] = [0, null as string | null];
+  for (const letter of text) {
+    if (last !== null && font.kern) pen += font.kern(last, letter);
+    before.push(pen);
+    pen += font.glyph(letter).advance;
+    last = letter;
+  }
+  return { before, end: pen };
+}
+
+/** The width of a line of letters, in heights of a capital: the letters' own widths, one after another, and what the font moves each pair. */
 export function lineWidth(font: LetterFont, text: string): number {
-  let units = 0;
-  for (const letter of text) units += font.glyph(letter).advance;
-  return units / font.capHeight;
+  return penOf(font, text).end / font.capHeight;
 }
 
 /** How many straight pieces a curve is cut into: more for a curve that bends further, so that none is seen. */
@@ -237,12 +250,12 @@ export function letterPicture(font: LetterFont, text: string, n: LetterNumbers):
   const f = frameOf(font, text, n);
   const scale = f.perHeight / font.capHeight;
   const letters = fill(f.widthPx, f.heightPx, (edges) => {
-    let pen = 0;
+    const pen = penOf(font, text).before;
+    let i = 0;
     for (const letter of text) {
-      const glyph = font.glyph(letter);
-      const left = f.leftPx + pen * scale;
-      edges(glyph.path, (x) => left + x * scale, (y) => f.baselinePx - y * scale);
-      pen += glyph.advance;
+      const left = f.leftPx + pen[i] * scale;
+      edges(font.glyph(letter).path, (x) => left + x * scale, (y) => f.baselinePx - y * scale);
+      i += 1;
     }
   });
   // The shadow: the letters, a little lower, softened along the rows and along the columns.
