@@ -60,6 +60,34 @@ export function boundsOf(glb: Glb, only?: string): { min: number[]; max: number[
   return { min, max };
 }
 
+/**
+ * Every point of one node and of what hangs under it, as it stands in the file, placed and turned as each node
+ * above it says. `wears` leaves out the shapes whose surface it does not name.
+ */
+export function pointsOf(glb: Glb, only: string, wears: (material: string) => boolean = () => true): number[][] {
+  const out: number[][] = [];
+  const nodes = glb.json.nodes ?? [];
+  const walk = (index: number, place: (v: number[]) => number[], counted: boolean): void => {
+    const node = nodes[index];
+    const here = (v: number[]): number[] => {
+      const t = node.translation ?? [0, 0, 0];
+      return place(turned(node.rotation ?? [0, 0, 0, 1], v).map((c, i) => c + t[i]));
+    };
+    const counts = counted || node.name === only;
+    if (counts && node.mesh !== undefined) for (const prim of glb.json.meshes[node.mesh].primitives) {
+      if (!wears((glb.json.materials ?? [])[prim.material ?? -1]?.name ?? '')) continue;
+      const acc = glb.json.accessors[prim.attributes.POSITION]; const view = glb.json.bufferViews[acc.bufferView];
+      const stride = view.byteStride ?? 12; const p0 = (view.byteOffset ?? 0) + (acc.byteOffset ?? 0);
+      for (let n = 0; n < acc.count; n += 1) out.push(here([0, 4, 8].map((o) => glb.bin.readFloatLE(p0 + n * stride + o))));
+    }
+    for (const child of node.children ?? []) walk(child, here, counts);
+  };
+  const children = new Set(nodes.flatMap((node) => node.children ?? []));
+  const roots = glb.json.scenes?.[glb.json.scene ?? 0]?.nodes ?? nodes.map((_, i) => i).filter((i) => !children.has(i));
+  for (const root of roots) walk(root, (v) => v, false);
+  return out;
+}
+
 /** Every triangle of the file as nine numbers. */
 export function trianglesOf(glb: Glb): Float32Array {
   const out: number[] = [];
