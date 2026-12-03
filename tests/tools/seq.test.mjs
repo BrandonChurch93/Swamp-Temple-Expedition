@@ -214,6 +214,15 @@ describe('the encoder of the preview', () => {
     expect(after('-x264-params')).toBe(`aq-mode=${config.film.roughCut.encoder.aqMode}`);
     expect(after('-framerate')).toBe(String(config.clock.captureFps));
     expect(args[args.length - 1]).toBe('out.mp4');
+    // The whole line, word for word as it stood before the words of the file were keys of tools.animatic.file.
+    const r = config.film.roughCut;
+    expect(args).toEqual([
+      '-v', 'error', '-y', '-framerate', String(settings.fps), '-start_number', '0', '-i', 'in/frame-%06d.png',
+      '-an', '-vf', r.encoder.filter, '-c:v', 'libx264', '-preset', r.encoder.preset, '-crf', String(r.quality),
+      '-x264-params', `aq-mode=${r.encoder.aqMode}`, '-threads', String(r.encoder.threads), '-pix_fmt', 'yuv420p',
+      '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv',
+      '-map_metadata', '-1', '-fflags', '+bitexact', '-flags:v', '+bitexact', '-movflags', '+faststart', 'out.mp4',
+    ]);
     // Nothing is drawn across a frame: the one filter is the rough cut's own, which draws nothing.
     expect(args.filter((a) => a === '-vf' || a === '-filter_complex' || a === '-filter:v').length).toBe(1);
     expect(args.join(' ')).not.toMatch(/drawtext|drawbox|drawgrid|overlay/);

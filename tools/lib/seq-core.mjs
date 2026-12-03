@@ -2,6 +2,7 @@
 // the preview of the blockout walk (kit/08-BUILD-ORDER.md, Phase 2, step 7): a few seconds in each area of
 // the route, from the tick the walker first enters it. Plain functions on data: nothing here draws,
 // reads a disk or starts a program.
+import { fileArgs } from './animatic-core.mjs';
 
 /** What the command reads of the config. Throws and names what is missing. */
 export function seqSettings(config) {
@@ -172,13 +173,13 @@ export function frameName(place) {
   return `frame-${String(place).padStart(6, '0')}.png`;
 }
 
-/** What the encoder is started with: the rough cut's own filter, preset, quality, threads and x264 setting (`film.roughCut`, read by roughCutNumbers). */
+/** What the encoder is started with: the rough cut's own filter, preset, quality, threads and x264 setting (`film.roughCut`) and the words of its file (`tools.animatic.file`), both read by roughCutNumbers. */
 export function encodeArgs({ numbers, fps, frames, to }) {
+  const w = fileArgs(numbers.file);
   return [
     '-v', 'error', '-y', '-framerate', String(fps), '-start_number', '0', '-i', frames,
-    '-an', '-vf', numbers.encoder.filter, '-c:v', 'libx264', '-preset', numbers.encoder.preset, '-crf', String(numbers.quality),
-    '-x264-params', `aq-mode=${numbers.encoder.aqMode}`, '-threads', String(numbers.encoder.threads), '-pix_fmt', 'yuv420p',
-    '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv',
-    '-map_metadata', '-1', '-fflags', '+bitexact', '-flags:v', '+bitexact', '-movflags', '+faststart', to,
+    '-an', '-vf', numbers.encoder.filter, ...w.codec, '-preset', numbers.encoder.preset, '-crf', String(numbers.quality),
+    '-x264-params', `aq-mode=${numbers.encoder.aqMode}`, '-threads', String(numbers.encoder.threads), ...w.pixels,
+    ...w.colour, ...w.plain, ...w.start, to,
   ];
 }

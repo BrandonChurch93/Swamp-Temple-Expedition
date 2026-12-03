@@ -1,15 +1,18 @@
 // The gate (src/scenes/gate/): what it draws against world/layout.json, its floors to the door and through it,
 // the vines over the door, the stone disc, the socket and the round door at every state of the table, the acts
-// the scene reports (cut, fit, turn) and none of another folder, and the same frame from the same tick.
+// the scene reports (cut, fit, turn) and none of another folder, and the same frame from the same tick. And the
+// round door in the escape (the lead's ruling of Dec 3, 2026, 3:18 AM MT): it follows the walker to its last
+// gap, the gate reports the walker through it once, and it slams shut behind him for good.
 import { describe, expect, it } from 'vitest';
 import { standInsOf } from '../../core/draw.ts';
-import { partOf, pointAt, shapeOf, thingOf } from '../area.ts';
+import { areaOf, buildOf, partOf, pointAt, shapeOf, solidOf, thingOf } from '../area.ts';
 import { cutBuildOf, cutRow } from '../cut.ts';
 import { reachAt } from '../reach.ts';
-import { makeState, movingOf, stillInputs } from '../../walk/state.ts';
-import { actsIn, bladeHand, cutFaults, drawn, fallTicks, farFrom, handAt, lastStateOf, layoutFaults, partsFaults, pathFaults, pathOf, SEED, sources, stateIn, swing, tableBefore, tick, walkTo, wayStates, world } from '../../../tests/scenes/checks.ts';
-import type { TickEvent, TickInputs, Vec3, WorldState } from '../../walk/contract.ts';
-import { UNIT, discRows, rollTicks, socketShape, type GateSlot } from './system.ts';
+import { makeState, makeWorld, movingOf, stillInputs } from '../../walk/state.ts';
+import { systems } from '../systems.ts';
+import { actsIn, bladeHand, cutFaults, drawn, fallTicks, farFrom, handAt, lastStateOf, layoutFaults, partsFaults, pathFaults, pathOf, refusedIn, SEED, sources, stateIn, swing, tableBefore, tableIn, tick, walkTo, wayStates, world } from '../../../tests/scenes/checks.ts';
+import type { TickEvent, TickInputs, Vec3, World, WorldState } from '../../walk/contract.ts';
+import { UNIT, closedShareAt, discRows, doorState, gapPoint, insideM, isThrough, rollTicks, shutRows, slamTicks, socketShape, system, type GateBuild, type GateSlot } from './system.ts';
 
 const slotOf = (state: WorldState) => state.slots[UNIT] as GateSlot;
 const door = thingOf(sources, UNIT, 'door');
@@ -18,6 +21,17 @@ const travel = door.travel as number[];
 const { fit, turn } = discRows(world);
 const socket = socketShape(sources).centre;
 const front = socket[2] + (door.size as number[])[2];
+const { through, follows, shut } = shutRows(world);
+const shutBuild = buildOf<GateBuild>(sources, UNIT).shut;
+const jamb = solidOf(areaOf(sources, UNIT), shutBuild.jamb);
+/** How far from its rest the door stands at its last gap: the gap's width from the face of the jamb to the door's edge. */
+const gapOff = jamb.centre[0] + (jamb.size as number[])[0] / 2 + shutBuild.gapM - (door.centre[0] - (door.size as number[])[0] / 2);
+const body = sources.config.walk.bodyWidthM;
+/** Just inside the door and just outside it, on the line through the gap: the body clear of the door by a hand's breadth. */
+const clear = (door.size as number[])[2] / 2 + body / 2 + body / 4;
+const doorOf = (state: WorldState, of: World = world) => doorState(state.slots[UNIT] as GateSlot, of);
+/** A state with the table handed over as it stands in another of its states: the walker stays where he is. */
+const handed = (state: WorldState, stateId: string): WorldState => ({ ...state, walker: { ...state.walker, table: tableIn(stateId) } });
 
 /** Both hands at the socket, a hand's breadth either side of its centre, the line between them turned by `deg`. */
 function atSocket(state: WorldState, deg: number, grip: boolean, hands: ('main' | 'other')[] = ['main', 'other']): TickInputs {
@@ -67,8 +81,11 @@ describe('the gate', () => {
       seen.add(wanted);
       const state = stateIn(UNIT, stateId);
       expect(slotOf(state).disc, stateId).toBe(wanted);
-      const by = wanted === 'home' ? travel : [0, 0, 0];
+      // In the escape the door is the gate's too: at its last gap for a walker who stands outside, and shut once he is through.
+      const by = shut.has(stateId) ? [0, 0, 0] : stateId === follows ? [gapOff, 0, 0] : wanted === 'home' ? travel : [0, 0, 0];
       const centre = door.centre.map((v, k) => v + by[k]);
+      expect(doorOf(state).stands, stateId).toBe(shut.has(stateId) ? 'shut for good' : stateId === follows ? 'at the last gap' : wanted === 'home' ? 'aside' : 'shut');
+      expect(doorOf(state).offset, stateId).toEqual(by);
       // The door: drawn once at its place, and solid there for the walk.
       const things = standInsOf(drawn(UNIT, state)).filter((t) => t.part === part);
       const whole = things.filter((t) => t.piece === undefined);
@@ -151,6 +168,92 @@ describe('the gate', () => {
     const path = pathOf(UNIT);
     expect(farFrom(walkTo(home, path[path.length - 1], { events }), path[path.length - 1])).toBeLessThan(0.06);
     expect(actsIn(events).filter((id) => id !== turn.id && !id.startsWith(turn.to))).toEqual([]);
+  });
+
+  it('rolls the door shut after the walker in the escape: by where he is, to its last gap and never back', () => {
+    // By the place alone: aside while he is far inside, at the last gap from where the config says, and between them in between.
+    expect(closedShareAt(sources, gapPoint(sources, shutBuild.fromInsideM + 1))).toBe(0);
+    expect(closedShareAt(sources, gapPoint(sources, shutBuild.fromInsideM))).toBe(0);
+    expect(closedShareAt(sources, gapPoint(sources, (shutBuild.fromInsideM + shutBuild.atGapInsideM) / 2))).toBeCloseTo(0.5, 9);
+    expect(closedShareAt(sources, gapPoint(sources, shutBuild.atGapInsideM))).toBe(1);
+    expect(closedShareAt(sources, gapPoint(sources, -1))).toBe(1);
+    expect(insideM(sources, gapPoint(sources, 3))).toBeCloseTo(3, 9);
+    // Made at the state for a walker who stands at a place: the door stands where that place puts it.
+    const base = stateIn(UNIT, follows);
+    const madeAt = (byM: number) => doorState(system.make({ world, seed: SEED, preset: UNIT, table: base.walker.table, walker: { ...base.walker, feet: gapPoint(sources, byM) }, stream: () => { throw new Error('no stream is asked for'); } }), world);
+    expect(madeAt(shutBuild.fromInsideM)).toMatchObject({ stands: 'rolling shut', offset: travel });
+    expect(madeAt(shutBuild.fromInsideM).clearM).toBeCloseTo(shutBuild.gapM + travel[0] - gapOff, 9);
+    const half = madeAt((shutBuild.fromInsideM + shutBuild.atGapInsideM) / 2);
+    expect(half.stands).toBe('rolling shut');
+    expect(half.offset[0]).toBeCloseTo((travel[0] + gapOff) / 2, 9);
+    expect(madeAt(shutBuild.atGapInsideM)).toMatchObject({ stands: 'at the last gap', offset: [gapOff, 0, 0] });
+    expect(madeAt(shutBuild.atGapInsideM).clearM).toBeCloseTo(shutBuild.gapM, 9);
+    expect(shutBuild.gapM).toBeGreaterThan(body);
+    // Tick by tick, with the stretch it rolls over brought onto the gate's own sill: it follows him in, and stays when he goes back.
+    const near = { fromInsideM: clear + body / 2, atGapInsideM: clear };
+    const config = JSON.parse(JSON.stringify(sources.config)) as typeof sources.config;
+    Object.assign((config.units as unknown as Record<string, { build: GateBuild }>)[UNIT].build.shut, near);
+    const of = makeWorld({ ...sources, config }, systems);
+    const events: TickEvent[] = [];
+    let now = walkTo(stateIn(UNIT, lastStateOf(UNIT), of), gapPoint(sources, near.fromInsideM), { of });
+    expect(farFrom(now, gapPoint(sources, near.fromInsideM))).toBeLessThan(0.06);
+    expect(doorOf(now, of).stands).toBe('aside');
+    now = tick(handed(now, follows), stillInputs(of), events, of);
+    expect(doorOf(now, of).stands).toBe('rolling shut');
+    const offsets = [doorOf(now, of).offset[0]];
+    expect(offsets[0]).toBeGreaterThan((travel[0] + gapOff) / 2);
+    for (let i = 0; i < 400 && farFrom(now, gapPoint(sources, near.atGapInsideM)) > 0.05; i++) offsets.push(doorOf((now = walkTo(now, gapPoint(sources, near.atGapInsideM), { of, events, maxTicks: 1 })), of).offset[0]);
+    expect(offsets.length).toBeGreaterThan(3);
+    offsets.forEach((x, i) => { if (i > 0) expect(x).toBeLessThanOrEqual(offsets[i - 1]); });
+    expect(new Set(offsets).size).toBeGreaterThan(3);
+    now = walkTo(now, gapPoint(sources, near.atGapInsideM - 0.06), { of, events });
+    expect(doorOf(now, of)).toMatchObject({ stands: 'at the last gap', offset: [gapOff, 0, 0] });
+    now = walkTo(now, gapPoint(sources, near.fromInsideM), { of, events });
+    expect(farFrom(now, gapPoint(sources, near.fromInsideM))).toBeLessThan(0.06);
+    expect(doorOf(now, of)).toMatchObject({ stands: 'at the last gap', offset: [gapOff, 0, 0] });
+    expect(actsIn(events)).toEqual([]);
+  });
+
+  it('lets the walker through the last gap, reports him through once, and slams the door shut behind him for good', () => {
+    const inside = gapPoint(sources, clear);
+    const outside = gapPoint(sources, -clear);
+    expect(isThrough(sources, inside)).toBe(false);
+    expect(isThrough(sources, gapPoint(sources, 0))).toBe(false);
+    expect(isThrough(sources, outside)).toBe(true);
+    // In through the open door on the way in: the gate reports nothing of the escape, and the door stays aside.
+    const before: TickEvent[] = [];
+    let now = walkTo(stateIn(UNIT, lastStateOf(UNIT)), inside, { events: before });
+    expect(farFrom(now, inside)).toBeLessThan(0.06);
+    now = walkTo(walkTo(now, outside, { events: before }), inside, { events: before });
+    expect(actsIn(before).filter((id) => id === through.id)).toEqual([]);
+    expect(doorOf(now).stands).toBe('aside');
+    // The table stands where the door follows him: it is at its last gap, and nothing is reported while he is inside.
+    const events: TickEvent[] = [];
+    now = tick(handed(now, follows), stillInputs(world), events);
+    expect(doorOf(now)).toMatchObject({ stands: 'at the last gap', offset: [gapOff, 0, 0] });
+    for (let i = 0; i < 5; i++) now = tick(now, stillInputs(world), events);
+    expect(actsIn(events)).toEqual([]);
+    // Out through the gap: the door never narrows it while he is in it, and he is reported through once, by the gate.
+    let least = doorOf(now).clearM;
+    for (let i = 0; i < 400 && farFrom(now, outside) > 0.05; i++) {
+      now = walkTo(now, outside, { events, maxTicks: 1 });
+      if (now.walker.table.at === follows) least = Math.min(least, doorOf(now).clearM);
+    }
+    expect(farFrom(now, outside)).toBeLessThan(0.06);
+    expect(least).toBeCloseTo(shutBuild.gapM, 9);
+    expect(actsIn(events)).toEqual([through.id]);
+    expect(refusedIn(events)).toEqual([]);
+    expect(now.walker.table.at).toBe(through.to);
+    // It slams by the ticks of the slot, and stays shut: he does not get back in.
+    const total = slamTicks(world);
+    expect(['slamming', 'shut for good']).toContain(doorOf(now).stands);
+    for (let i = 0; i < total; i++) now = tick(now, stillInputs(world), events);
+    expect(doorOf(now)).toMatchObject({ stands: 'shut for good', offset: [0, 0, 0] });
+    expect(doorOf(now).shape).toEqual(shapeOf(door));
+    const back = walkTo(now, inside, { events, maxTicks: 600 });
+    expect(insideM(sources, back.walker.feet)).toBeLessThan(0);
+    expect(doorOf(back)).toMatchObject({ stands: 'shut for good', offset: [0, 0, 0] });
+    expect(actsIn(events)).toEqual([through.id]);
   });
 
   it('draws the same frame from the same tick', () => {

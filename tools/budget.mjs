@@ -65,7 +65,7 @@ async function main() {
         } else if (kept) say('budget: the code, the browser or the machine changed since the last run: measuring everything again.');
       }
       // The budget is measured on the heavy test scene. Were the page to draw the world, its preset would have to be built.
-      mayRecord(session, await loadTake(session, standInTake(config)), { given: false });
+      await mayRecord(session, await loadTake(session, standInTake(config)), { given: false });
       // The first frame after a load pays for compiling the programs and sending the scene to the graphics side.
       const first = await drawFrame(session, 0);
       if (!result.load || width === SIZES[0][0]) {

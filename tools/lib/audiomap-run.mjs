@@ -77,6 +77,23 @@ export function setupSkillEnv(config, say = () => {}) {
   return envPackagesOf(config);
 }
 
+/**
+ * The packages of the skill's environment as the config records them: each with its pinned version and its
+ * licence (`tools.audiomap.skill.packages` and `.licences`). `faults` names a package with no licence beside
+ * it and a licence of a package that is not pinned. Reads the config only.
+ */
+export function packageList(config) {
+  const s = config.tools.audiomap.skill;
+  const licences = s.licences && typeof s.licences === 'object' ? s.licences : {};
+  const said = (name) => (typeof licences[name] === 'string' && licences[name].trim() !== '' ? licences[name] : null);
+  const list = Object.entries(s.packages).map(([name, version]) => ({ name, version, licence: said(name) }));
+  const faults = [
+    ...list.filter((p) => p.licence === null).map((p) => `tools.audiomap.skill.licences names no licence for ${p.name}`),
+    ...Object.keys(licences).filter((name) => !Object.hasOwn(s.packages, name)).map((name) => `tools.audiomap.skill.licences names ${name}, which tools.audiomap.skill.packages does not pin`),
+  ];
+  return { list, faults };
+}
+
 /** The packages of the skill's environment with their versions, and those that are not as pinned. */
 export function envPackagesOf(config) {
   const s = config.tools.audiomap.skill;
