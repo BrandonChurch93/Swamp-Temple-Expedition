@@ -6,9 +6,9 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { readWalkSources } from './sources-node.ts';
-import { allActs, allBeats, allMechanisms, buildWalkTable, outlineOf } from './table.ts';
+import { allActs, allBeats, allMechanisms, buildWalkTable, outlineOf, timesOf, type ConfigTimes } from './table.ts';
 import { SUBJECT_FILE, openPoints } from './copy.ts';
-import { cuesNamed, proveCuesHaveRows, proveFreeActsStay } from './proofs.ts';
+import { cuesNamed, proveCuesHaveRows, proveFreeActsStay, proveTimesOnRows } from './proofs.ts';
 import { HAND_VERBS, play, startWalk, step } from './step.ts';
 import type { WalkSources } from './sources.ts';
 import type { ActRow, WalkTable } from './types.ts';
@@ -296,12 +296,67 @@ describe('the table in line with the list as kit/addenda/006 has it (rules 10 to
       expect(handsNaming(cue(name)), name).toEqual([`hold ${lantern}`]);
       expect(onList(name), name).toBe(false);
     }
-    // The spider stands off after its strike: the beat of the strike names both, the strike first.
+    // The spider stands off after its strike: a beat of its own, on the config's own line of `does` for it, set off by
+    // the act that sets off the strike, right after that line.
     const beats = allBeats(table).filter((b) => (b.cues ?? []).includes(cue('Spider at rest')));
     expect(beats.length).toBe(1);
-    expect(beats[0].cues).toEqual([cue('Spider strikes'), cue('Spider at rest')]);
+    expect(beats[0].cues).toEqual([cue('Spider at rest')]);
     expect(Object.keys(table.numbers.hitsToFall)).toContain(beats[0].creature);
+    const strike = allBeats(table).filter((b) => (b.cues ?? []).includes(cue('Spider strikes')));
+    expect(strike.length).toBe(1);
+    expect(strike[0].cues).toEqual([cue('Spider strikes')]);
+    expect(beats[0].on).toEqual(strike[0].on);
+    expect(beats[0].does).toBe(strike[0].does + 1);
+    const does = (src.config.creatures[beats[0].creature] as { does: string[] }).does;
+    expect(beats[0].words).toBe(does[beats[0].does]);
     expect(onList('Spider at rest')).toBe(false);
+  });
+
+  it('the three times of the config stand each on its one row, with the config\'s number: the swarm, the tap and the stand-off', () => {
+    const times = timesOf(src.config);
+    const lantern = thingOf('Lantern unclipped');
+    // The config gives the three, and the rows carry them: read here from the config's own keys, by the thing and the creature.
+    expect(times.within).toEqual([{ thing: lantern, seconds: src.config.hands.items[lantern].swarmGatherSeconds }]);
+    expect(times.leastGap).toEqual([{ thing: lantern, seconds: src.config.hands.items[lantern].mothTapLeastGapSeconds }]);
+    const standsOff = allBeats(table).find((b) => (b.cues ?? []).includes(cue('Spider at rest')))!;
+    expect(times.lasts).toEqual([{ creature: standsOff.creature, seconds: (src.config.creatures[standsOff.creature] as { standOffSeconds: number }).standOffSeconds }]);
+    for (const t of [...times.within, ...times.leastGap, ...times.lasts]) expect(t.seconds).toBeGreaterThan(0);
+    const meets = table.handRows.find((h) => h.verb === 'hold' && h.thing === lantern)!.meets!;
+    expect(meets.find((m) => m.cue === cue('Insects at the lantern'))).toMatchObject({ withinSeconds: times.within[0].seconds });
+    expect(meets.find((m) => m.cue === cue('Moth taps the lantern glass'))).toMatchObject({ leastGapSeconds: times.leastGap[0].seconds });
+    expect(standsOff.lastsSeconds).toBe(times.lasts[0].seconds);
+    // The words of the row say the config's numbers, and no round words stand in their place.
+    const words = table.handRows.find((h) => h.verb === 'hold' && h.thing === lantern)!.what;
+    expect(words).toContain(`within ${times.within[0].seconds} seconds`);
+    expect(words).toContain(`once in ${times.leastGap[0].seconds} seconds`);
+    expect(/a few seconds|half a minute/.test(words)).toBe(false);
+    expect(proveTimesOnRows(table, times)).toEqual([]);
+
+    // Broken tables: a time gone from its row, another number, a time on a second row, a time the config does not give, a beat with no cue.
+    const holdOf = (t: WalkTable) => t.handRows.find((h) => h.verb === 'hold' && h.thing === lantern)!;
+    const beatOf = (t: WalkTable) => allBeats(t).find((b) => b.lastsSeconds !== undefined)!;
+    const fails = (change: (t: WalkTable) => void, with_: ConfigTimes = times): string => proveTimesOnRows(broken(change), with_).join('\n');
+    expect(fails((t) => { delete holdOf(t).meets![0].withinSeconds; })).toContain('stand on 0 rows');
+    expect(fails((t) => { delete holdOf(t).meets![1].leastGapSeconds; })).toContain('stand on 0 rows');
+    expect(fails((t) => { holdOf(t).meets![0].withinSeconds! += 1; })).toContain(`and the config has ${times.within[0].seconds}`);
+    expect(fails((t) => { holdOf(t).meets![1].leastGapSeconds = times.leastGap[0].seconds / 2; })).toContain(`and the config has ${times.leastGap[0].seconds}`);
+    expect(fails((t) => { const other = t.handRows.find((h) => h.verb !== 'hold' && h.thing === lantern)!; other.meets = [{ ...holdOf(t).meets![0] }]; })).toContain('stand on 2 rows');
+    expect(fails((t) => { const other = t.handRows.find((h) => h.thing !== lantern)!; other.meets = [...(other.meets ?? []), { ...holdOf(t).meets![1] }]; })).toContain('and the config gives');
+    expect(fails((t) => { t.free.find((f) => f.meets?.length)!.meets![0].withinSeconds = 1; })).toContain('which only an input of the hands carries');
+    expect(fails((t) => { delete beatOf(t).lastsSeconds; })).toContain('stand on 0 of its beats');
+    expect(fails((t) => { beatOf(t).lastsSeconds! *= 2; })).toContain(`and the config has ${times.lasts[0].seconds}`);
+    expect(fails((t) => { const b = beatOf(t); allBeats(t).find((x) => x.creature === b.creature && x !== b)!.lastsSeconds = b.lastsSeconds; })).toContain('stand on 2 of its beats');
+    expect(fails((t) => { beatOf(t).cues = []; })).toContain('sets off no cue');
+    expect(fails((t) => { allBeats(t).find((b) => b.creature !== beatOf(t).creature)!.lastsSeconds = 1; })).toContain('carries a length, and the config gives it none');
+    // A config whose number is none above zero: the proof says so, and no table is made from it.
+    expect(fails(() => {}, { ...times, within: [{ ...times.within[0], seconds: 0 }] })).toContain('no number above zero');
+    expect(fails(() => {}, { ...times, lasts: [{ ...times.lasts[0], seconds: Number.NaN }] })).toContain('no number above zero');
+    const without = (change: (c: WalkSources['config']) => void): (() => WalkTable) => () => { const c = structuredClone(src.config); change(c); return buildWalkTable({ ...src, config: c }); };
+    expect(without((c) => { delete c.hands.items[lantern].swarmGatherSeconds; })).toThrow('swarmGatherSeconds');
+    expect(without((c) => { delete c.hands.items[lantern].mothTapLeastGapSeconds; })).toThrow('mothTapLeastGapSeconds');
+    expect(without((c) => { delete (c.creatures[standsOff.creature] as { standOffSeconds?: number }).standOffSeconds; })).toThrow('standOffSeconds');
+    expect(without((c) => { c.hands.items[lantern].mothTapLeastGapSeconds = -1; })).toThrow('no number of seconds above zero');
+    expect(without((c) => { const s = c.creatures[standsOff.creature] as { does: string[] }; s.does = s.does.filter((_, i) => i !== standsOff.does); })).toThrow('lines in its `does`');
   });
 
   it('the cues the list has as not bought stand on the list of cues with no event, each with that reason, and no other does', () => {

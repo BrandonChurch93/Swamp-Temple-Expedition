@@ -2,7 +2,7 @@
 // (pipeline/sound/lib/cause.mjs; addendum 005, rule 39). No network, no call, no clock.
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { CAUSE_HEAD, HEARD_WORDS, causeFaults, recordWithCause } from '../../pipeline/sound/lib/cause.mjs';
+import { CAUSE_HEAD, HEARD_WORDS, causeFaults, recordWithCause, writeCause } from '../../pipeline/sound/lib/cause.mjs';
 import { CAUSE_OPEN, takeSection } from '../../pipeline/sound/lib/records.mjs';
 import { CAUSE_OPEN as CAUSE_OPEN_OF_FIX, recordWithFix } from '../../pipeline/sound/lib/fix.mjs';
 import { modelTestCalls } from '../../pipeline/sound/lib/plan.mjs';
@@ -88,7 +88,67 @@ describe('the cause of a failed check, on the take\'s record (addendum 005, rule
   it('the command is wired: --cause with --words, a trial that writes nothing, a commit of the record alone', () => {
     const source = readFileSync(rootPath('pipeline', 'sound', 'sound.mjs'), 'utf8');
     expect(source).toMatch(/if \(flags\.cause\) return causeCommand\(flags, config, cues, prompts\);/);
-    expect(source).toMatch(/if \(flags\.try === true\) \{[^}]*A trial: nothing was written[^}]*return undefined; \}\s+writeFileSync\(rootPath\(record\), res\.text\);/);
+    expect(source).toMatch(/const res = writeCause\(\{\s+record, take, words, time: mountainTime\(new Date\(\)\), tryOnly: flags\.try === true,/);
+    expect(source).toMatch(/commitAndPush: \(\) => afterCause\(\{ take, record, config \}\),/);
     expect(source).toMatch(/if \(staged\.length !== 1 \|\| staged\[0\] !== record\) return \{ ok: false/);
+    // The command itself writes no record: the one write is the step's, through its port.
+    const body = source.slice(source.indexOf('async function causeCommand'), source.indexOf('// The sound test by part'));
+    expect(body.match(/writeFileSync\(/g)).toHaveLength(1);
+    expect(body).toContain('write: (r, text) => writeFileSync(rootPath(r), text),');
+  });
+});
+
+describe('the whole step of a cause, in its order (found on the scratch proof, Dec 3, 2026)', () => {
+  const NAME = 'audio/records/x.md';
+  // Ports that note what was done, in its order, on a record kept in memory.
+  const portsOf = ({ staged = [], push = { ok: true, why: '' }, text = record() } = {}) => {
+    const did = [];
+    const disk = { [NAME]: text };
+    return {
+      did, disk,
+      exists: (r) => r in disk,
+      read: (r) => disk[r],
+      write: (r, t) => { did.push('write'); disk[r] = t; },
+      staged: () => { did.push('staged'); return staged; },
+      commitAndPush: ({ take, record: r }) => { did.push(`commit ${take} ${r}`); return push; },
+    };
+  };
+  const run = (ports, more = {}) => writeCause({ record: NAME, take: first.take, words: WORDS, time: TIME, ports, ...more });
+
+  it('reads what is staged, then writes, then commits and pushes the record', () => {
+    const ports = portsOf({ staged: [] });
+    const res = run(ports);
+    expect(res).toEqual({ ok: true, written: true, line: `${CAUSE_HEAD}${WORDS} (Written on this record ${TIME}, at no cost; addendum 005, rule 39.)` });
+    expect(ports.did).toEqual(['staged', 'write', `commit ${first.take} ${NAME}`]);
+    expect(ports.disk[NAME]).toContain(res.line);
+    // The record itself staged from before is no hindrance.
+    expect(run(portsOf({ staged: [NAME] })).ok).toBe(true);
+  });
+
+  it('writes nothing while another file is staged, so the record is not left changed and not committed', () => {
+    const ports = portsOf({ staged: ['stray.txt', NAME] });
+    const before = ports.disk[NAME];
+    const res = run(ports);
+    expect(res.ok).toBe(false);
+    expect(res.written).toBe(false);
+    expect(res.refusal).toContain('files are staged that are no part of this cause: stray.txt. Nothing was written');
+    expect(ports.did).toEqual(['staged']);
+    expect(ports.disk[NAME]).toBe(before);
+    // So the next run, with nothing else staged, still finds the open line and writes.
+    expect(run({ ...portsOf(), disk: ports.disk, read: () => ports.disk[NAME] }).ok).toBe(true);
+  });
+
+  it('a trial, a fault in the words, a cause that stands and a record that is not there touch neither the disk nor git', () => {
+    for (const [ports, more] of [[portsOf(), { tryOnly: true }], [portsOf(), { words: ' ' }], [portsOf({ text: record().replace(CAUSE_OPEN, `${CAUSE_HEAD}named already`) }), {}], [portsOf(), { record: 'audio/records/none.md' }]]) {
+      const res = run(ports, more);
+      expect(res.written).toBe(false);
+      expect(ports.did).toEqual([]);
+      expect(res.ok).toBe(more.tryOnly === true);
+    }
+  });
+
+  it('a push that fails is told in its own words, with the record written', () => {
+    const res = run(portsOf({ push: { ok: false, why: 'the push of a branch failed' } }));
+    expect(res).toMatchObject({ ok: false, written: true, refusal: 'the push of a branch failed' });
   });
 });

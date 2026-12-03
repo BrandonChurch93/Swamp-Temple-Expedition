@@ -34,8 +34,7 @@ const UNREAD: Record<string, string> = {
   'WalkTable.noEvent': 'sound',
   'WalkTable.cueNames': 'sound',
   'WalkTable.cueFile': 'sound',
-  // The hands: the cues of an input of the hands, the tools, and the words of the messages.
-  'WalkTable.handRows': 'hands',
+  // The hands: the tools, and the words of the messages. (The rows of the hands' inputs are read by timing.ts since the times of addendum 006, rule 11.)
   'ToolRow.mustCarry': 'hands',
   'ToolRow.returnsTo': 'hands',
   'ToolRow.foundIn': 'hands',

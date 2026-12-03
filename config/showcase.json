@@ -939,6 +939,10 @@
         "foundAt": "the landing, lit, on its hook",
         "ridesAt": "the hook on the belt, where it keeps lighting",
         "mustCarry": true,
+        "swarmGatherSeconds": 3,
+        "swarmGatherNote": "The seconds within which the small swarm of moths and gnats has gathered at the glass, once the lantern is held up outside, in the hall of roots or in the heart (kit/addenda/006, rule 11: within a few seconds; cue A08 comes up with it). The build's own number, a starting number, free to tune (the manager's word, Dec 3, 2026). The walk's table carries it on the row of the lantern held up.",
+        "mothTapLeastGapSeconds": 30,
+        "mothTapLeastGapNote": "The least seconds between two taps of a moth on the glass while the swarm is at it (kit/addenda/006, rule 11: not more than once in half a minute; cue L09). The manager's number (Dec 3, 2026). The walk's table carries it on the row of the lantern held up.",
         "use": "lights dark places, draws insects, makes the spider flinch and the alligator's eyes shine"
       },
       "disc": {
@@ -1037,11 +1041,14 @@
         "comes up the hall after the walker, who backs to the near end by the murals: the fight is there, the walker at z -16.0 and the spider at z -18.5, 2.5 m off, as S08 has it",
         "rears before each strike",
         "strikes",
+        "stands off between a strike and its next rear: it holds low and still, facing the walker",
         "flinches from lantern light",
         "falls after the last hit"
       ],
       "foughtWith": "the machete",
       "hitsToFall": "three or four",
+      "standOffSeconds": 2.5,
+      "standOffNote": "The seconds the spider stands off between a strike and its next rear (kit/addenda/006, rule 11; cue C13). The build's own number, a starting number, free to tune (the manager's word, Dec 3, 2026). Its reason: it holds the whole of the cue of the stand-off as the sound list has it, and leaves the walker, who has stepped back, the time to step in at walk.walkSpeedMps and land one swing. The walk's table carries it on the beat of that line of `does`.",
       "ifItGetsTheWalker": "the picture flashes and the walker is set back to the cut webs, where the fight starts ([0, 0, -25.6] in world/layout.json). The spider is whole again, back up in the webs, and drops again a beat after the walker's return: not under 1 s, set and logged by the builder. Hits landed before do not count. What was cut stays cut. The fight itself is 9.6 m back up the hall, the walker at z -16.0 and the spider at z -18.5",
       "never": [
         "shows a health bar or a number",
@@ -1903,6 +1910,20 @@
     "keep": {
       "folders": ["out", "cut", "deliver"],
       "note": "The tracked folders npm run keep copies into, as the row of keep in kit/05-ARCHITECTURE.md, The helper commands, names them. A file over repo.maxFileMb is not kept."
+    },
+    "status": {
+      "template": "kit/shared/status.md",
+      "helpers": { "file": "kit/PROGRESS.md", "section": "Running agents" },
+      "blocks": {
+        "What landed": { "maxLines": 4, "maxWords": 25 },
+        "Open items": { "maxLines": 4, "maxWords": 25 }
+      },
+      "lists": {
+        "Phases remaining": { "maxWords": 30 }
+      },
+      "namesFiles": "Attached",
+      "free": "Links",
+      "note": "What `npm run status -- --check <file>` holds a status text to before it is sent. These are not the build's starting numbers: they are the manager's words of Dec 3, 2026 (addendum 006, Part A, rule 5): four lines of 25 words under What landed and under Open items, 30 words a line of Phases remaining. The headings are those of the template; `free` is the one line where a hash, a path, a branch, a helper's name or a count of files may stand, and `namesFiles` the line that keeps the names of its files. The helpers' names are read from the first column of the table under `helpers.section` in `helpers.file`."
     },
     "note": "The names and numbers of the helper commands in tools/ that the config held nowhere else (addendum 005, rule 23). Each is the build's starting name or number, set by the build on Dec 3, 2026, read by code; the lead may tune each with a logged reason."
   }

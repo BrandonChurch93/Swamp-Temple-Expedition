@@ -159,7 +159,9 @@ describe('status: the lines', () => {
     expect(lines).toContain('Open items: The fog test is slow: 9 s a frame.');
     expect(lines.find((l) => l.startsWith('Links:'))).toContain('https://example.invalid/swamp-temple-expedition (the private working copy)');
     expect(lines.find((l) => l.startsWith('Links:'))).toContain('commit abc1234');
-    expect(lines[lines.length - 1]).toBe('FOR THE MANAGER: The prompt text typed at the start of the With Prompt cut?');
+    // Addendum 006, rules 4 and 6: the line after the question says the build keeps running, and no line is for the manager.
+    expect(lines[1]).toMatch(/keeps running/);
+    expect(lines.some((l) => l.startsWith(config.manager.toManager))).toBe(false);
     const order = ['Decision needed:', 'Status (', 'What landed:', 'Attached:', 'Phases remaining:', 'Open items:', 'Renders / ElevenLabs credits used:', 'Links:'].map((s) => lines.findIndex((l) => l.startsWith(s)));
     expect(order).toEqual([...order].sort((a, b) => a - b));
     expect(order.every((i) => i >= 0)).toBe(true);
@@ -170,7 +172,7 @@ describe('status: the lines', () => {
     expect(lines).toContain('What landed: The test scene draws.');
     expect(lines[0].startsWith('Decision needed: ')).toBe(true);
     expect(readPhases(realProgress, buildOrder).map((p) => p.phase)).toEqual([0, 1, 2, 3, 4, 5, 6, 7]);
-    expect(lines.some((l) => l.startsWith('FOR THE MANAGER:'))).toBe(lines[0] !== 'Decision needed: None');
+    expect(lines.some((l) => l.startsWith(config.manager.toManager))).toBe(false);
   });
 
   it('says so when no phase is complete and no address is set', () => {
@@ -179,7 +181,8 @@ describe('status: the lines', () => {
     expect(lines[0]).toBe('Decision needed: None');
     expect(lines.find((l) => l.startsWith('Status ('))).toContain('no phase is complete yet. Phase 0 (Ground truth) is in progress');
     expect(lines.find((l) => l.startsWith('Links:'))).toContain('the live address: none yet');
-    expect(lines.some((l) => l.startsWith('FOR THE MANAGER:'))).toBe(false);
+    expect(lines.some((l) => l.startsWith(config.manager.toManager))).toBe(false);
+    expect(lines[1]).toBe('');
   });
 });
 

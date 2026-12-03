@@ -27,6 +27,10 @@ export interface Meets {
   what: string;
   /** The id of the cue in the sound list. */
   cue: string;
+  /** Where the config gives it a time (addendum 006, rule 11): the seconds within which it has come up, once what the row tells holds. */
+  withinSeconds?: number;
+  /** Where the config gives it a time: the least seconds between two of it. */
+  leastGapSeconds?: number;
 }
 
 export interface StateRow {
@@ -154,6 +158,8 @@ export interface BeatRow {
   on: { act: string } | { state: string };
   /** The cues of the sound list that the beat sets off, by their ids there. */
   cues?: string[];
+  /** How long the beat lasts, in seconds, where the config gives it a length (addendum 006, rule 11). */
+  lastsSeconds?: number;
   open?: OpenMark;
 }
 

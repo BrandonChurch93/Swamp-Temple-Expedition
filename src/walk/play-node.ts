@@ -3,7 +3,7 @@
 // it is the walk's own test world (./testworld.ts), a stand-in that the report names as one.
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { linesOf, playList, readList, reportOf } from './play.ts';
+import { linesOf, playList, readList, reportOf, takeOf } from './play.ts';
 import { readWalkSources } from './sources-node.ts';
 import { makeWorld } from './state.ts';
 import { gatherSystems } from './systems.ts';
@@ -16,6 +16,9 @@ export interface WalkRun {
   /** The report, as plain data, and the name of its file in the folder of reports. */
   report: ReturnType<typeof reportOf> & { standIn: string | null };
   name: string;
+  /** The take and the tick of first entry into each area, and the name of its file, beside the report. */
+  take: ReturnType<typeof takeOf>;
+  takeName: string;
   lines: string[];
 }
 
@@ -34,7 +37,11 @@ export function runWalk(root: string, file: string, onTestWorld: boolean): WalkR
   const gathered = gatherSystems();
   const standIn = onTestWorld || gathered.length === 0;
   const world = makeWorld(sources, standIn ? [testWorld(sources).system] : gathered);
-  const report = { ...reportOf(world, list, playList(world, list), file), standIn: standIn ? 'the walk\'s own test world (src/walk/testworld.ts): no room of the site' : null };
-  const name = `${file.split(/[\\/]/).pop()!.replace(/\.json$/, '')}.report.json`;
-  return { report, name, lines: [...linesOf(report), ...(report.standIn ? [`walk: STAND-IN: played on ${report.standIn}.`] : [])] };
+  const played = playList(world, list);
+  const take = takeOf(world, list, played, file);
+  const report = { ...reportOf(world, list, played, file), standIn: standIn ? 'the walk\'s own test world (src/walk/testworld.ts): no room of the site' : null };
+  const stem = file.split(/[\\/]/).pop()!.replace(/\.json$/, '');
+  const name = `${stem}.report.json`;
+  const entered = `walk: take of ${take.take.inputs.length} inputs and ${take.take.frames} frames; first entered: ${take.areas.map((a) => `\`${a.unit}\` at tick ${a.tick}`).join(', ')}.`;
+  return { report, name, take, takeName: `${stem}.take.json`, lines: [...linesOf(report), entered, ...(report.standIn ? [`walk: STAND-IN: played on ${report.standIn}.`] : [])] };
 }

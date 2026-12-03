@@ -7,7 +7,7 @@
 // 11:06 PM MT, point 3: the account's figure trails a charge).
 //
 // Everything that reaches outside is a port, so the tests run this file with no network.
-import { FACTS, limitFor, soundTestApproved, bracketTextFaults, cueOf } from './plan.mjs';
+import { FACTS, limitFor, soundTestApproved, bracketTextFaults, cueOf, notBought, notBoughtWords } from './plan.mjs';
 
 // Where a row's charged figure came from (addendum 005, rule 29). No figure of the account is read, so none comes from there.
 export const CHARGED_FROM = Object.freeze({
@@ -39,6 +39,9 @@ export function refusalKind(words) {
 
 // The refusals that need no call and no read. Returns the reason, or null when buying may start.
 export function refusalBeforeAnyCall({ calls, config, cues, row, openerHold }) {
+  // A row the list marks as not bought is bought on no path and in no row of elevenlabs.order.
+  const off = calls.map((c) => cues.cues.find((q) => q.id === c.id)).find((q) => q && notBought(q));
+  if (off) return `${notBoughtWords(off)}: no call is made`;
   if (calls.some((c) => c.kind === 'list')) return FACTS.testListHold;
   const held = calls.find((c) => FACTS.heldCues[c.id]);
   if (held) return FACTS.heldCues[held.id];
@@ -249,15 +252,22 @@ export async function buy({ calls, config, cues, ports, row = 1 }) {
   return out;
 }
 
-// A dry run: no call, no read, no row. One line of facts for every call a plan would make.
-export function dryRun({ calls, config, cues, startTotal = 0, row = 1 }) {
+// A dry run: no call, no read of the service, no row. One line of facts for every call of a plan.
+// `rows` are the rows of the ledger as they stand: a take the ledger holds as kept is not bought
+// twice, so a run would be charged nothing for it, and the dry run counts it so. What it prints is
+// what a run started now would add to the ledger at the planned credits.
+export function dryRun({ calls, config, cues, rows = [], startTotal = runningTotal(rows), row = 1 }) {
   const lim = limitFor(config, row);
   let total = startTotal;
   return calls.map((c, i) => {
-    total += c.planned;
+    const keptAlready = rows.some((r) => r.cue_file === c.take && r.outcome === OUTCOME.kept);
+    const off = cues.cues.find((q) => q.id === c.id);
+    const refusedRow = off && notBought(off) ? notBoughtWords(off) : null;
+    const plannedNow = keptAlready || refusedRow ? 0 : c.planned;
+    total += plannedNow;
     return {
       n: i + 1, kind: c.kind, take: c.take, model: c.model, text: c.text, characters: c.text.length,
-      seconds: c.seconds, loop: c.loop, planned: c.planned, totalAfter: total,
+      seconds: c.seconds, loop: c.loop, planned: c.planned, plannedNow, keptAlready, notBought: refusedRow, totalAfter: total,
       underLimit: lim.refusal ? false : total <= lim.limit, limit: lim.limit ?? null,
       faults: textFaults(c, config, cues),
       promptInfluence: c.promptInfluence ?? null,

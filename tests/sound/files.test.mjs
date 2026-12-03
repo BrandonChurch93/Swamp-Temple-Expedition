@@ -4,10 +4,14 @@
 import { describe, it, expect } from 'vitest';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { FACTS, formatShape } from '../../pipeline/sound/lib/plan.mjs';
+import { FACTS, bracketCalls, formatShape, modelTestCalls, rowOfCall, testListCalls } from '../../pipeline/sound/lib/plan.mjs';
 import { writeTake, wavBytes, readWav } from '../../pipeline/sound/lib/wav.mjs';
-import { checkFile, checkSound } from '../../pipeline/sound/lib/checks.mjs';
-import { config, tonePcm, workDir, firstFormat, rateOf } from './helpers.mjs';
+import { CLIP_NO_LOOP, checkFile, checkSound } from '../../pipeline/sound/lib/checks.mjs';
+import { buy } from '../../pipeline/sound/lib/buy.mjs';
+import { takeSection } from '../../pipeline/sound/lib/records.mjs';
+import { mendSound } from '../../pipeline/sound/lib/fix.mjs';
+import { decodeFile } from '../../pipeline/sound/lib/wav.mjs';
+import { config, cues, promptOf, fakePorts, tonePcm, workDir, firstFormat, rateOf } from './helpers.mjs';
 
 const el = config.elevenlabs;
 const tol = el.checks.lengthToleranceFraction;
@@ -187,5 +191,86 @@ describe('the other checks of section 6', () => {
     expect(checkSound(sound([cut]), { type: 'loop', seconds: 2 }, config).failed).toContain('loop join');
     const fading = tone(3, 0.5, 220).map((v, i, all) => v * (1 - 0.5 * i / all.length));
     expect(checkSound(sound([fading]), { type: 'loop', seconds: 3 }, config).failed).toContain('loop ends loudness');
+  });
+});
+
+describe('a clip of the bracket test is no loop file (addendum 005, rule 33; the lead, Dec 3, 2026)', () => {
+  // One channel, as the speech model sends it: quiet at its start and loud at its end, with a gap in
+  // its middle, so that every check of a loop and the check of a one-shot would fail on it.
+  const uneven = () => {
+    const seconds = 2 * el.checks.oneSilenceMaxSeconds + 3;
+    const frames = Math.round(seconds * rate);
+    const gapFrom = Math.round(1.2 * rate);
+    const gapTo = gapFrom + Math.round(2 * el.checks.oneSilenceMaxSeconds * rate);
+    const out = Buffer.alloc(frames * 2);
+    for (let i = 0; i < frames; i += 1) {
+      const amp = i < gapFrom ? 0.05 : i < gapTo ? 0 : 0.5;
+      out.writeInt16LE(Math.round(Math.cos(2 * Math.PI * 220 * i / rate) * amp * 32767), i * 2);
+    }
+    return out;
+  };
+  const fileOf = () => writeTake({ bytes: uneven(), api: 'speech', format: firstFormat, basePath: join(workDir(), 'clip') });
+  const loopCue = cues.cues.find((c) => c.type === 'loop' && el.bracketTest.sounds.includes(c.id));
+  const loopCall = () => bracketCalls(config, cues).find((c) => c.id === loopCue.id);
+  const anyClip = ['the file exists and decodes', 'length', 'no clipping', 'not silent', 'turn-up'];
+
+  it('the bracket test has a clip of a loop row, every call of it is marked a clip, and no other call is', () => {
+    expect(loopCue).toBeDefined();
+    const others = [...modelTestCalls(config, cues, promptOf), ...testListCalls(config, cues, promptOf)];
+    expect(bracketCalls(config, cues).every((c) => c.clip === true && rowOfCall(c).clip === true)).toBe(true);
+    expect(others.some((c) => c.clip || rowOfCall(c).clip)).toBe(false);
+    expect(rowOfCall(loopCall())).toEqual({ type: 'loop', seconds: null, clip: true });
+  });
+
+  it('the loop checks are not run on it and the result says so in words; the checks that hold for any clip run', () => {
+    const file = fileOf();
+    const asLoop = checkFile(file.path, { type: 'loop', seconds: null }, config);
+    expect(asLoop.failed).toContain('loop ends loudness');
+    const asClip = checkFile(file.path, rowOfCall(loopCall()), config);
+    expect(asClip.failed).toEqual([]);
+    expect(asClip.passed).toBe(true);
+    for (const name of ['loop join', 'loop ends loudness']) {
+      expect(resultOf(asClip, name).pass).toBe(null);
+      expect(resultOf(asClip, name).measured).toBe(CLIP_NO_LOOP);
+      expect(resultOf(asClip, name).measured).toMatch(/^not run: a clip of the bracket test is no loop file/);
+    }
+    expect(asClip.results.map((r) => r.check)).toEqual([...anyClip, 'loop join', 'loop ends loudness']);
+    for (const name of anyClip.filter((n) => n !== 'length')) expect(resultOf(asClip, name).pass).toBe(true);
+    expect(resultOf(asClip, 'length').pass).toBe(null);
+    // A check that holds for any clip still fails on a clip: an empty one is found out.
+    const quiet = writeTake({ bytes: tonePcm({ seconds: 2, sampleRate: rate, channels: 1, peak: 0.0005 }), api: 'speech', format: firstFormat, basePath: join(workDir(), 'quiet') });
+    expect(checkFile(quiet.path, rowOfCall(loopCall()), config).failed).toEqual(['not silent', 'turn-up']);
+  });
+
+  it('a clip of a one-shot row keeps the check of a one-shot, and a loop file keeps the loop checks', () => {
+    const file = fileOf();
+    const shotCall = bracketCalls(config, cues).find((c) => c.type === 'shot');
+    expect(checkFile(file.path, rowOfCall(shotCall), config).failed).toEqual(['no long silence']);
+    const bed = modelTestCalls(config, cues, promptOf).find((c) => c.type === 'loop');
+    expect(checkFile(file.path, { ...rowOfCall(bed), seconds: null }, config).failed).toContain('loop ends loudness');
+  });
+
+  it('through the path that buys: the clip is kept with no failed loop check, and its record says why none was run', async () => {
+    const call = loopCall();
+    const ports = fakePorts({ answers: () => ({ status: 200, cost: call.planned, bytes: uneven(), words: '' }) });
+    const res = await buy({ calls: [call], config, cues, ports, row: 1 });
+    expect(res.stopped).toBe(null);
+    expect(res.kept[0].failed).toEqual([]);
+    expect(ports.ledger.read()[0].note).toContain('checks: all passed');
+    const r = ports.records[0];
+    const text = takeSection({ ...r, config, privatePath: 'sfx/source/x.wav' });
+    expect(text).toContain(`  - loop join: NOT CHECKED. MEASURED: ${CLIP_NO_LOOP}.`);
+    expect(text).toContain(`  - loop ends loudness: NOT CHECKED. MEASURED: ${CLIP_NO_LOOP}.`);
+    expect(text).toContain('is kept as it comes and is never made again (addendum 005, rule 33): no check on it leads to a remake');
+    expect(text).not.toContain('Cause:');
+    // The part of a take of the model test holds no such line.
+    const [m] = modelTestCalls(config, cues, promptOf);
+    expect(takeSection({ ...r, call: m, config, privatePath: 'sfx/source/x.wav' })).not.toContain('no check on it leads to a remake');
+  });
+
+  it('it is not joined as a loop on this side', () => {
+    const sound = decodeFile(fileOf().path);
+    const res = mendSound({ sound, row: rowOfCall(loopCall()), steps: ['join'], config });
+    expect(res.refusal).toMatch(/a clip of the bracket test is none/);
   });
 });
