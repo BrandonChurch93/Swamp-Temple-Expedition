@@ -1,6 +1,6 @@
 # The light bake of Phase 0, step 14: measurements
 
-Written Dec 2, 2026, 7:44 PM MT by `node pipeline/blender/look/record.mjs`. Data only: the same numbers as `step14-sun-bake.json` beside this file. The scripts: branch `agent/pipeline`, commit `8744e0e`. Every number is MEASURED on the machine named unless it says otherwise.
+Written Dec 2, 2026, 7:47 PM MT by `node pipeline/blender/look/record.mjs`. Data only: the same numbers as `step14-sun-bake.json` beside this file. The scripts: branch `agent/pipeline`, commit `8744e0e`. Every number is MEASURED on the machine named unless it says otherwise.
 
 - Machine: 4 CPUs (Intel(R) Xeon(R) Processor @ 2.90GHz), 7957 MB, linux 6.1.155 x64, Node v20.20.2. No graphics card: Cycles on the CPU.
 - Blender 4.5.17 LTS (2f5ec98689b8), run with no window; its archive's sha256 equal to the release's own list.
@@ -21,11 +21,12 @@ Written Dec 2, 2026, 7:44 PM MT by `node pipeline/blender/look/record.mjs`. Data
 | `2048-256s-4t` | 2048 x 2048 | 256 | 4 | 3,314,181 | 30.165 | 474.886 | 9.267 | 0.5597 | `4d79e14903d7` |
 | `2048-64s-4t-again` | 2048 x 2048 | 64 | 4 | 3,314,181 | 30.165 | 120.495 | 9.536 | 0.5681 | `73fd46ca60a0` |
 | `2048-64s-4t` | 2048 x 2048 | 64 | 4 | 3,314,181 | 30.165 | 120.39 | 9.539 | 0.5676 | `73fd46ca60a0` |
+| `512-1024s-4t` | 512 x 512 | 1024 | 4 | 183,456 | 4.181 | 123.669 | 2.999 | 0.6583 | `a36cfd96eb6d` |
 | `512-256s-4t` | 512 x 512 | 256 | 4 | 183,456 | 4.181 | 31.197 | 3.024 | 0.6643 | `951b98dedcba` |
 | `512-64s-2t` | 512 x 512 | 64 | 2 | 183,456 | 4.181 | 16.471 | 2.909 | 1.4028 | `9561ec9aa386` |
 | `512-64s-4t` | 512 x 512 | 64 | 4 | 183,456 | 4.181 | 8.35 | 2.914 | 0.7112 | `9561ec9aa386` |
 
-The law: 0.562 microseconds a covered texel a sample on 4 CPUs; the 8 bakes with every CPU lie within 27% of it.
+The law: 0.566 microseconds a covered texel a sample on 4 CPUs; the 9 bakes with every CPU lie within 26% of it.
 
 ## The files
 
@@ -73,6 +74,10 @@ Each file is made by its run's command and stays under `out/work/bake/`. None is
 | `2048-64s-4t` | `sun-2048-half-dwaa.exr` | 4,086,883 | 4.087 | yes | `8fa50aee4f780981c1fa8d626b46b9f2a526931fea85e2707fd6f3fc19263920` |
 | `2048-64s-4t` | `sun-2048-over-max-16bit.png` | 12,139,273 | 12.139 | NO | `ccc437aa630d5850a8b5f3ae621cbd66aea3be4be62b982879165bd4cab88315` |
 | `2048-64s-4t` | `sun-2048-over-max-8bit-lossless.webp` | 1,654,246 | 1.654 | yes | `f2244af39825e115765eb64dab487ceb5fc20fe8d66a2506252e5a18b39790f0` |
+| `512-1024s-4t` | `sun-512-half-zip.exr` | 972,867 | 0.973 | yes | `32a70838afb1949caef8c1194c902619160318c3aa0c7f6370367f9fa8f7daa8` |
+| `512-1024s-4t` | `sun-512-half-dwaa.exr` | 369,617 | 0.37 | yes | `6d00f67d56ebf1e6ecad03428c0b804a7f953913c1ad91632f208a140065e5dd` |
+| `512-1024s-4t` | `sun-512-over-max-16bit.png` | 686,023 | 0.686 | yes | `674d012b886e222e2f36b5676c8ea6bd39cdbe9c1e258ee5862bab2893eb7f3e` |
+| `512-1024s-4t` | `sun-512-over-max-8bit-lossless.webp` | 91,844 | 0.092 | yes | `9ccd53be5df40ff6af3ebd7126750f0e367d1e0737f80bba304e3207318018b7` |
 | `512-256s-4t` | `sun-512-half-zip.exr` | 947,377 | 0.947 | yes | `4d439e1f42b4d09fe55ab4b1fff9638dcb3930271516eaac349848f6cf12df97` |
 | `512-256s-4t` | `sun-512-half-dwaa.exr` | 384,577 | 0.385 | yes | `8d0bcb67b813e056c4e00ed9f91652048af5256b71887c605c194cee426f2c3d` |
 | `512-256s-4t` | `sun-512-over-max-16bit.png` | 657,571 | 0.658 | yes | `e919399e9f49cb5e4a023e4c29b2aa78c535fcb48fde99740c2914341b294bf9` |
@@ -102,6 +107,7 @@ First `npm run build`, then `npm run still -- --pieces`. Blender 4.5.17 stands u
 | `2048-256s-4t` | `node pipeline/blender/look/bake.mjs --size 2048 --samples 256 --threads 4` |
 | `2048-64s-4t-again` | `node pipeline/blender/look/bake.mjs --size 2048 --samples 64 --threads 4 --mark again` |
 | `2048-64s-4t` | `node pipeline/blender/look/bake.mjs --size 2048 --samples 64 --threads 4` |
+| `512-1024s-4t` | `node pipeline/blender/look/bake.mjs --size 512 --samples 1024 --threads 4` |
 | `512-256s-4t` | `node pipeline/blender/look/bake.mjs --size 512 --samples 256 --threads 4` |
 | `512-64s-2t` | `node pipeline/blender/look/bake.mjs --size 512 --samples 64 --threads 2` |
 | `512-64s-4t` | `node pipeline/blender/look/bake.mjs --size 512 --samples 64 --threads 4` |
@@ -120,10 +126,11 @@ The second file against the first: the largest difference, the root mean square 
 
 | Pair | Largest difference | RMS over the mean of the lit | RMS over the mean, in the dark | Distinct values in the dark, first | second |
 | --- | --- | --- | --- | --- | --- |
-| 512: 64 samples against 256 | 0.0579 | 9.69% | 104.26% | 8,475 | 9,129 |
-| 512 at 256 samples: OpenEXR DWAA against ZIP | 0.0127 | 2.47% | 13.62% | 8,475 | 4,723 |
-| 512 at 256 samples: PNG 16-bit against OpenEXR ZIP | 0.000124 | 0.06% | 0.17% | 8,475 | 2,033 |
-| 512 at 256 samples: WebP 8-bit against OpenEXR ZIP | 0.000749 | 1.13% | 34.57% | 8,475 | 9 |
+| 512: 64 samples against 1024 | 0.0456 | 9.56% | 105.90% | 8,478 | 9,087 |
+| 512: 256 samples against 1024 | 0.0259 | 5.06% | 53.30% | 8,478 | 8,770 |
+| 512 at 1024 samples: OpenEXR DWAA against ZIP | 0.0144 | 2.65% | 14.40% | 8,478 | 4,775 |
+| 512 at 1024 samples: PNG 16-bit against OpenEXR ZIP | 0.000124 | 0.06% | 0.19% | 8,478 | 2,038 |
+| 512 at 1024 samples: WebP 8-bit against OpenEXR ZIP | 0.000743 | 1.21% | 37.84% | 8,478 | 9 |
 | 1024: 64 samples against 256 | 0.0461 | 4.34% | 84.30% | 8,479 | 9,282 |
 | 1024 at 256 samples: OpenEXR DWAA against ZIP | 0.0145 | 1.36% | 10.57% | 8,479 | 4,759 |
 | 1024 at 256 samples: PNG 16-bit against OpenEXR ZIP | 0.000124 | 0.05% | 0.13% | 8,479 | 2,032 |
@@ -140,17 +147,18 @@ No tool for KTX2 is on this machine (toktx, ktx, basisu: none on the path), and 
 ## The first estimate for the whole world
 
 - Counted, by code from world/layout.json (MEASURED from STATED sizes, themselves ESTIMATED or CHOSEN in the layout): every solid that is not water, not a void and does not move; a box by its six faces, a cylinder by its side and two ends; of a floor, a ceiling and a wall only the largest face (the top, the underside, the inner face). Outside (areas 1, 2, 2a, 3, 4): 6,066 m2 (8,917 m2 with every face). Inside (areas 5, 6, 7, 7a, 8): 1,642 m2 (3,320 m2 with every face). Area 9, the escape, adds 0 m2 of its own; its light, dusk, falls on the outside areas again.
+- Of the outside figure, 2,391 m2 lies wholly under the water's level (the bed): it is counted, and whether the bed takes baked light at all is the builder's to say. 2,997 m2 is the trunks, each counted as a cylinder of the width the layout gives at the water line; the layout's own notes say a trunk narrows above its buttress, so the trunks are counted high.
 - Left out, by rule: water (12 solids; drawn each frame), voids (7; holes), and what moves (28 solids, 389 m2; a thing that moves cannot keep a light baked where it stood).
 - The layout does not give: the canopy, leaves, vines, moss, small trunks and roots beyond the few it names; the relief of any surface (a carved head is a box); the banks and the far trees beyond the areas' bounds; which faces are hidden against each other; small props. All of that is UNKNOWN from the layout.
 - ASSUMED for the growth outside, as an upper figure: one heavy test scene's worth (3,439 m2 of surfaces and 110,000 leaves, MEASURED on its pieces) over each of the 5 outside areas, so 17,193 m2 and 550,000 leaves more in each outside group; its trunks are then counted beside the layout's own. The outside areas cover 2,107 m2 of plan and the test scene's pieces stand on 10,585 m2 (the box, in plan, round the places of its pieces). Each figure below is given twice: with that growth, and for the layout's surfaces alone.
-- The law of time (MEASURED, 4 CPUs, 8 bakes): 0.562 microseconds a covered texel a sample; the bakes lie within 27% of it (by atlas: 512 squared 0.66 to 0.71, 1024 squared 0.58 to 0.60, 2048 squared 0.56 to 0.57). ASSUMED: the other three groups and the world's own surfaces cost the same a texel a sample as the sun on the test scene. That is UNKNOWN until one of each is baked: a sky lights every texel and a room bounces more.
+- The law of time (MEASURED, 4 CPUs, 9 bakes): 0.566 microseconds a covered texel a sample; the bakes lie within 26% of it (by atlas: 512 squared 0.66 to 0.71, 1024 squared 0.58 to 0.60, 2048 squared 0.56 to 0.57). ASSUMED: the other three groups and the world's own surfaces cost the same a texel a sample as the sun on the test scene. That is UNKNOWN until one of each is baked: a sky lights every texel and a room bounces more.
 - The density: the kit names none for baked light (UNKNOWN there). Two are taken, 16 and 32 texels a metre, both ASSUMED, for two reasons. They lie beside the densities MEASURED on the test scene (4.181 texels a metre at 512 squared, 13.423 texels a metre at 1024 squared, 30.165 texels a metre at 2048 squared), so the law of time is used where it was measured. And the edge of a shadow of a sun 0.53 degrees wide is as wide as 0.9% of the way from the thing that throws it: a texel of 3.1 cm holds the edge of a shadow thrown from 3.4 m off or more, a texel of 6.3 cm from 6.8 m or more; a nearer shadow comes out softer than the sun makes it. Which of the two the look needs is for the look sample of Phase 3 to show, beside its picture.
 - At 16 texels a metre (ASSUMED; a texel of 6.3 cm): sun 6.5 million texels, sky 6.5 million texels, openings 0.4 million texels, dusk 6.5 million texels; 19.9 million in all (5.1 million from the layout's own surfaces alone).
   - Hours on one 4-CPU machine, all four groups: 0.2 at 64 samples (0.05 for the layout's surfaces alone); 0.8 at 256 samples (0.2 for the layout's surfaces alone).
   - Files: 7 atlases of 2048 x 2048 (sun 2, sky 2, openings 1, dusk 2; 4 for the layout's surfaces alone), filled as the measured atlas was (79%). Megabytes in all, and each file, at the measured bytes a texel of 2048-256s-4t: half-zip.exr 96 MB (55 MB for the layout alone; 13.7 MB a file, OVER repo.hostedFileMaxMb: split into four of half the side); half-dwaa.exr 21 MB (12 MB for the layout alone; 3 MB a file); over-max-16bit.png 90 MB (51 MB for the layout alone; 12.8 MB a file, OVER repo.hostedFileMaxMb: split into four of half the side); over-max-8bit-lossless.webp 9 MB (5 MB for the layout alone; 1.3 MB a file). ASSUMED: the other groups pack as the sun does; a sky lights every texel and will pack worse. Which atlases the first load holds is UNKNOWN: the estimate does not split a group by area, so nothing is held against firstLoadMb.
   - Held against the budgets (STATED in the config): budgets.site.totalMb 400, largestFileMb 10, firstLoadMb 25; budgets.rough.textureMb 256. In the card's memory, as 16-bit float RGBA with no smaller copies (ASSUMED, 8 bytes a texel): 235 MB for the four groups (134 MB for the layout alone); the smaller set of the rough tier, at half the side, a quarter of that.
 - At 32 texels a metre (ASSUMED; a texel of 3.1 cm): sun 24.4 million texels, sky 24.4 million texels, openings 1.7 million texels, dusk 24.4 million texels; 74.8 million in all (20.3 million from the layout's own surfaces alone).
-  - Hours on one 4-CPU machine, all four groups: 0.75 at 64 samples (0.2 for the layout's surfaces alone); 2.99 at 256 samples (0.81 for the layout's surfaces alone).
+  - Hours on one 4-CPU machine, all four groups: 0.75 at 64 samples (0.2 for the layout's surfaces alone); 3.01 at 256 samples (0.82 for the layout's surfaces alone).
   - Files: 25 atlases of 2048 x 2048 (sun 8, sky 8, openings 1, dusk 8; 7 for the layout's surfaces alone), filled as the measured atlas was (79%). Megabytes in all, and each file, at the measured bytes a texel of 2048-256s-4t: half-zip.exr 344 MB (96 MB for the layout alone; 13.7 MB a file, OVER repo.hostedFileMaxMb: split into four of half the side); half-dwaa.exr 74 MB (21 MB for the layout alone; 3 MB a file); over-max-16bit.png 320 MB (90 MB for the layout alone; 12.8 MB a file, OVER repo.hostedFileMaxMb: split into four of half the side); over-max-8bit-lossless.webp 33 MB (9 MB for the layout alone; 1.3 MB a file). ASSUMED: the other groups pack as the sun does; a sky lights every texel and will pack worse. Which atlases the first load holds is UNKNOWN: the estimate does not split a group by area, so nothing is held against firstLoadMb.
   - Held against the budgets (STATED in the config): budgets.site.totalMb 400, largestFileMb 10, firstLoadMb 25; budgets.rough.textureMb 256. In the card's memory, as 16-bit float RGBA with no smaller copies (ASSUMED, 8 bytes a texel): 839 MB for the four groups (235 MB for the layout alone); the smaller set of the rough tier, at half the side, a quarter of that.
 - quality.measures.texelsPerPixelMin (1 texel a pixel) is a measure of surface texture. Read as a light map's density it would ask 1,177 texels a metre on the deck under the eye and 8.4 billion texels for the sun group alone: the kit names no density for baked light, and this estimate does not take that one.

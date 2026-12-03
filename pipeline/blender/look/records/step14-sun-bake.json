@@ -1,6 +1,6 @@
 {
  "what": "Phase 0, step 14, second half: one light group, sun, of the heavy test scene, baked in Blender; the measurements and the first estimate for the whole world. Data only.",
- "written": "Dec 2, 2026, 7:44 PM MT",
+ "written": "Dec 2, 2026, 7:47 PM MT",
  "labels": "Every number here is MEASURED on the machine named, by the scripts named, unless it says STATED, ASSUMED or UNKNOWN.",
  "scripts": {
   "branch": "agent/pipeline",
@@ -1028,6 +1028,90 @@
    "commitWhenRun": "4b33a8e"
   },
   {
+   "run": "512-1024s-4t",
+   "command": "node pipeline/blender/look/bake.mjs --size 512 --samples 1024 --threads 4",
+   "size": 512,
+   "samples": 1024,
+   "threads": 4,
+   "denoise": false,
+   "texelsCovered": 183456,
+   "leaves": 110000,
+   "texelsWritten": 183454,
+   "texelsLit": 154668,
+   "atlasShare": 0.6998,
+   "texelsPerMetre": 4.181,
+   "secondsBake": 123.669,
+   "secondsEverythingElse": 2.999,
+   "secondsParts": {
+    "prepare": 1.137,
+    "blenderWhole": 125.531,
+    "build": 0.73,
+    "bake": 123.669,
+    "read": 0.049,
+    "save": 0.615,
+    "everythingButTheBake": 2.999
+   },
+   "microsecondsPerCoveredTexelSample": 0.6583,
+   "largestValue": 0.32075342535972595,
+   "meanOfWritten": 0.020716700702905655,
+   "neighbourStepOverMean": 0.9383993744850159,
+   "pixelSha256": "a36cfd96eb6d0a0c3f4327d651c39e118be57e36321a48e0f618225b4495a38c",
+   "files": [
+    {
+     "file": "out/work/bake/512-1024s-4t/sun-512-half-zip.exr",
+     "bytes": 972867,
+     "mb": 0.973,
+     "sha256": "32a70838afb1949caef8c1194c902619160318c3aa0c7f6370367f9fa8f7daa8",
+     "underHostedFileMaxMb": true
+    },
+    {
+     "file": "out/work/bake/512-1024s-4t/sun-512-half-dwaa.exr",
+     "bytes": 369617,
+     "mb": 0.37,
+     "sha256": "6d00f67d56ebf1e6ecad03428c0b804a7f953913c1ad91632f208a140065e5dd",
+     "underHostedFileMaxMb": true
+    },
+    {
+     "file": "out/work/bake/512-1024s-4t/sun-512-over-max-16bit.png",
+     "bytes": 686023,
+     "mb": 0.686,
+     "sha256": "674d012b886e222e2f36b5676c8ea6bd39cdbe9c1e258ee5862bab2893eb7f3e",
+     "underHostedFileMaxMb": true
+    },
+    {
+     "file": "out/work/bake/512-1024s-4t/sun-512-over-max-8bit-lossless.webp",
+     "bytes": 91844,
+     "mb": 0.092,
+     "sha256": "9ccd53be5df40ff6af3ebd7126750f0e367d1e0737f80bba304e3207318018b7",
+     "underHostedFileMaxMb": true
+    }
+   ],
+   "meshFiles": {
+    "co.f32": {
+     "bytes": 8000328,
+     "sha256": "cdf6ae10e37e608f2baa9c7ebf88b307b370f0c3cc68a44a3b14fde0aa849c6e"
+    },
+    "uv.f32": {
+     "bytes": 5333552,
+     "sha256": "562078b79e3d0f3f71f822456985f2abe7e8c0dd21bf7fefb1f82bc6f10e99b1"
+    },
+    "albedo.f32": {
+     "bytes": 8000328,
+     "sha256": "0b33d00d65b7bbbe768ad32d6e3f330c6995676d3473a6b2a561b848b87e8ad4"
+    },
+    "tri.u32": {
+     "bytes": 7540272,
+     "sha256": "36d903d98f6e15c81dce0b5b815b038a336587e764cd053e8ea7e5dd030843e5"
+    },
+    "smooth.u8": {
+     "bytes": 628356,
+     "sha256": "e3fae699db7581fd739ccf1a7d09b0e51ffa6f0f94d5f9edb2895f4815b8fb59"
+    }
+   },
+   "madeAt": "Dec 2, 2026, 7:47 PM MT",
+   "commitWhenRun": "e971f96"
+  },
+  {
    "run": "512-256s-4t",
    "command": "node pipeline/blender/look/bake.mjs --size 512 --samples 256 --threads 4",
    "size": 512,
@@ -1281,8 +1365,8 @@
   }
  ],
  "law": {
-  "microsecondsPerCoveredTexelSample": 0.5619,
-  "furthestFromTheFit": 0.2655,
+  "microsecondsPerCoveredTexelSample": 0.5658,
+  "furthestFromTheFit": 0.257,
   "runs": [
    {
     "run": "1024-256s-4t",
@@ -1337,6 +1421,15 @@
     "covered": 3314181,
     "seconds": 120.39,
     "microseconds": 0.5676
+   },
+   {
+    "run": "512-1024s-4t",
+    "size": 512,
+    "texelsPerMetre": 4.181,
+    "samples": 1024,
+    "covered": 183456,
+    "seconds": 123.669,
+    "microseconds": 0.6583
    },
    {
     "run": "512-256s-4t",
@@ -1411,51 +1504,63 @@
  ],
  "compared": [
   {
-   "name": "512: 64 samples against 256",
+   "name": "512: 64 samples against 1024",
    "compared": true,
    "values": 786432,
-   "valuesThatDiffer": 410546,
-   "largestDifference": 0.057861328125,
-   "rmsOverMeanOfLit": 0.09693132692229753,
-   "meanOfLit": 0.02807777459278869,
-   "rmsOverMeanInTheDark": 1.0426190124375245,
-   "distinctValuesInTheDarkA": 8475,
-   "distinctValuesInTheDarkB": 9129
+   "valuesThatDiffer": 458835,
+   "largestDifference": 0.04559326171875,
+   "rmsOverMeanOfLit": 0.09562468453611062,
+   "meanOfLit": 0.02457363973522429,
+   "rmsOverMeanInTheDark": 1.0590323420128738,
+   "distinctValuesInTheDarkA": 8478,
+   "distinctValuesInTheDarkB": 9087
   },
   {
-   "name": "512 at 256 samples: OpenEXR DWAA against ZIP",
+   "name": "512: 256 samples against 1024",
    "compared": true,
    "values": 786432,
-   "valuesThatDiffer": 629197,
-   "largestDifference": 0.0126953125,
-   "rmsOverMeanOfLit": 0.02473456609873943,
-   "meanOfLit": 0.02807777459278869,
-   "rmsOverMeanInTheDark": 0.13621028709627075,
-   "distinctValuesInTheDarkA": 8475,
-   "distinctValuesInTheDarkB": 4723
+   "valuesThatDiffer": 460018,
+   "largestDifference": 0.02593994140625,
+   "rmsOverMeanOfLit": 0.05055675595504195,
+   "meanOfLit": 0.02457363973522429,
+   "rmsOverMeanInTheDark": 0.5330405670007088,
+   "distinctValuesInTheDarkA": 8478,
+   "distinctValuesInTheDarkB": 8770
   },
   {
-   "name": "512 at 256 samples: PNG 16-bit against OpenEXR ZIP",
+   "name": "512 at 1024 samples: OpenEXR DWAA against ZIP",
    "compared": true,
    "values": 786432,
-   "valuesThatDiffer": 405808,
-   "largestDifference": 0.00012419998671653332,
-   "rmsOverMeanOfLit": 0.000584141212815774,
-   "meanOfLit": 0.02807777459278869,
-   "rmsOverMeanInTheDark": 0.001668668380109765,
-   "distinctValuesInTheDarkA": 8475,
-   "distinctValuesInTheDarkB": 2033
+   "valuesThatDiffer": 635903,
+   "largestDifference": 0.014404296875,
+   "rmsOverMeanOfLit": 0.02653202314700451,
+   "meanOfLit": 0.02457363973522429,
+   "rmsOverMeanInTheDark": 0.14395263572974662,
+   "distinctValuesInTheDarkA": 8478,
+   "distinctValuesInTheDarkB": 4775
   },
   {
-   "name": "512 at 256 samples: WebP 8-bit against OpenEXR ZIP",
+   "name": "512 at 1024 samples: PNG 16-bit against OpenEXR ZIP",
    "compared": true,
    "values": 786432,
-   "valuesThatDiffer": 405808,
-   "largestDifference": 0.0007492653004170791,
-   "rmsOverMeanOfLit": 0.01127475832100155,
-   "meanOfLit": 0.02807777459278869,
-   "rmsOverMeanInTheDark": 0.34574593521711106,
-   "distinctValuesInTheDarkA": 8475,
+   "valuesThatDiffer": 463221,
+   "largestDifference": 0.00012422791247068687,
+   "rmsOverMeanOfLit": 0.0006257150000074412,
+   "meanOfLit": 0.02457363973522429,
+   "rmsOverMeanInTheDark": 0.0019474308294688263,
+   "distinctValuesInTheDarkA": 8478,
+   "distinctValuesInTheDarkB": 2038
+  },
+  {
+   "name": "512 at 1024 samples: WebP 8-bit against OpenEXR ZIP",
+   "compared": true,
+   "values": 786432,
+   "valuesThatDiffer": 463221,
+   "largestDifference": 0.0007433882298535366,
+   "rmsOverMeanOfLit": 0.012127236237347171,
+   "meanOfLit": 0.02457363973522429,
+   "rmsOverMeanInTheDark": 0.3784282107083071,
+   "distinctValuesInTheDarkA": 8478,
    "distinctValuesInTheDarkB": 9
   },
   {
@@ -1564,17 +1669,18 @@
  "estimate": {
   "sentences": [
    "Counted, by code from world/layout.json (MEASURED from STATED sizes, themselves ESTIMATED or CHOSEN in the layout): every solid that is not water, not a void and does not move; a box by its six faces, a cylinder by its side and two ends; of a floor, a ceiling and a wall only the largest face (the top, the underside, the inner face). Outside (areas 1, 2, 2a, 3, 4): 6,066 m2 (8,917 m2 with every face). Inside (areas 5, 6, 7, 7a, 8): 1,642 m2 (3,320 m2 with every face). Area 9, the escape, adds 0 m2 of its own; its light, dusk, falls on the outside areas again.",
+   "Of the outside figure, 2,391 m2 lies wholly under the water's level (the bed): it is counted, and whether the bed takes baked light at all is the builder's to say. 2,997 m2 is the trunks, each counted as a cylinder of the width the layout gives at the water line; the layout's own notes say a trunk narrows above its buttress, so the trunks are counted high.",
    "Left out, by rule: water (12 solids; drawn each frame), voids (7; holes), and what moves (28 solids, 389 m2; a thing that moves cannot keep a light baked where it stood).",
    "The layout does not give: the canopy, leaves, vines, moss, small trunks and roots beyond the few it names; the relief of any surface (a carved head is a box); the banks and the far trees beyond the areas' bounds; which faces are hidden against each other; small props. All of that is UNKNOWN from the layout.",
    "ASSUMED for the growth outside, as an upper figure: one heavy test scene's worth (3,439 m2 of surfaces and 110,000 leaves, MEASURED on its pieces) over each of the 5 outside areas, so 17,193 m2 and 550,000 leaves more in each outside group; its trunks are then counted beside the layout's own. The outside areas cover 2,107 m2 of plan and the test scene's pieces stand on 10,585 m2 (the box, in plan, round the places of its pieces). Each figure below is given twice: with that growth, and for the layout's surfaces alone.",
-   "The law of time (MEASURED, 4 CPUs, 8 bakes): 0.562 microseconds a covered texel a sample; the bakes lie within 27% of it (by atlas: 512 squared 0.66 to 0.71, 1024 squared 0.58 to 0.60, 2048 squared 0.56 to 0.57). ASSUMED: the other three groups and the world's own surfaces cost the same a texel a sample as the sun on the test scene. That is UNKNOWN until one of each is baked: a sky lights every texel and a room bounces more.",
+   "The law of time (MEASURED, 4 CPUs, 9 bakes): 0.566 microseconds a covered texel a sample; the bakes lie within 26% of it (by atlas: 512 squared 0.66 to 0.71, 1024 squared 0.58 to 0.60, 2048 squared 0.56 to 0.57). ASSUMED: the other three groups and the world's own surfaces cost the same a texel a sample as the sun on the test scene. That is UNKNOWN until one of each is baked: a sky lights every texel and a room bounces more.",
    "The density: the kit names none for baked light (UNKNOWN there). Two are taken, 16 and 32 texels a metre, both ASSUMED, for two reasons. They lie beside the densities MEASURED on the test scene (4.181 texels a metre at 512 squared, 13.423 texels a metre at 1024 squared, 30.165 texels a metre at 2048 squared), so the law of time is used where it was measured. And the edge of a shadow of a sun 0.53 degrees wide is as wide as 0.9% of the way from the thing that throws it: a texel of 3.1 cm holds the edge of a shadow thrown from 3.4 m off or more, a texel of 6.3 cm from 6.8 m or more; a nearer shadow comes out softer than the sun makes it. Which of the two the look needs is for the look sample of Phase 3 to show, beside its picture.",
    "At 16 texels a metre (ASSUMED; a texel of 6.3 cm): sun 6.5 million texels, sky 6.5 million texels, openings 0.4 million texels, dusk 6.5 million texels; 19.9 million in all (5.1 million from the layout's own surfaces alone).",
    "  Hours on one 4-CPU machine, all four groups: 0.2 at 64 samples (0.05 for the layout's surfaces alone); 0.8 at 256 samples (0.2 for the layout's surfaces alone).",
    "  Files: 7 atlases of 2048 x 2048 (sun 2, sky 2, openings 1, dusk 2; 4 for the layout's surfaces alone), filled as the measured atlas was (79%). Megabytes in all, and each file, at the measured bytes a texel of 2048-256s-4t: half-zip.exr 96 MB (55 MB for the layout alone; 13.7 MB a file, OVER repo.hostedFileMaxMb: split into four of half the side); half-dwaa.exr 21 MB (12 MB for the layout alone; 3 MB a file); over-max-16bit.png 90 MB (51 MB for the layout alone; 12.8 MB a file, OVER repo.hostedFileMaxMb: split into four of half the side); over-max-8bit-lossless.webp 9 MB (5 MB for the layout alone; 1.3 MB a file). ASSUMED: the other groups pack as the sun does; a sky lights every texel and will pack worse. Which atlases the first load holds is UNKNOWN: the estimate does not split a group by area, so nothing is held against firstLoadMb.",
    "  Held against the budgets (STATED in the config): budgets.site.totalMb 400, largestFileMb 10, firstLoadMb 25; budgets.rough.textureMb 256. In the card's memory, as 16-bit float RGBA with no smaller copies (ASSUMED, 8 bytes a texel): 235 MB for the four groups (134 MB for the layout alone); the smaller set of the rough tier, at half the side, a quarter of that.",
    "At 32 texels a metre (ASSUMED; a texel of 3.1 cm): sun 24.4 million texels, sky 24.4 million texels, openings 1.7 million texels, dusk 24.4 million texels; 74.8 million in all (20.3 million from the layout's own surfaces alone).",
-   "  Hours on one 4-CPU machine, all four groups: 0.75 at 64 samples (0.2 for the layout's surfaces alone); 2.99 at 256 samples (0.81 for the layout's surfaces alone).",
+   "  Hours on one 4-CPU machine, all four groups: 0.75 at 64 samples (0.2 for the layout's surfaces alone); 3.01 at 256 samples (0.82 for the layout's surfaces alone).",
    "  Files: 25 atlases of 2048 x 2048 (sun 8, sky 8, openings 1, dusk 8; 7 for the layout's surfaces alone), filled as the measured atlas was (79%). Megabytes in all, and each file, at the measured bytes a texel of 2048-256s-4t: half-zip.exr 344 MB (96 MB for the layout alone; 13.7 MB a file, OVER repo.hostedFileMaxMb: split into four of half the side); half-dwaa.exr 74 MB (21 MB for the layout alone; 3 MB a file); over-max-16bit.png 320 MB (90 MB for the layout alone; 12.8 MB a file, OVER repo.hostedFileMaxMb: split into four of half the side); over-max-8bit-lossless.webp 33 MB (9 MB for the layout alone; 1.3 MB a file). ASSUMED: the other groups pack as the sun does; a sky lights every texel and will pack worse. Which atlases the first load holds is UNKNOWN: the estimate does not split a group by area, so nothing is held against firstLoadMb.",
    "  Held against the budgets (STATED in the config): budgets.site.totalMb 400, largestFileMb 10, firstLoadMb 25; budgets.rough.textureMb 256. In the card's memory, as 16-bit float RGBA with no smaller copies (ASSUMED, 8 bytes a texel): 839 MB for the four groups (235 MB for the layout alone); the smaller set of the rough tier, at half the side, a quarter of that.",
    "quality.measures.texelsPerPixelMin (1 texel a pixel) is a measure of surface texture. Read as a light map's density it would ask 1,177 texels a metre on the deck under the eye and 8.4 billion texels for the sun group alone: the kit names no density for baked light, and this estimate does not take that one."
@@ -1612,12 +1718,12 @@
       "atlasSize": 2048,
       "hours": {
        "64": {
-        "layoutOnly": 0.015512981408989482,
-        "withDressing": 0.06497774101231764
+        "layoutOnly": 0.01561843259656114,
+        "withDressing": 0.06541943431258176
        },
        "256": {
-        "layoutOnly": 0.062051925635957926,
-        "withDressing": 0.25991096404927055
+        "layoutOnly": 0.06247373038624456,
+        "withDressing": 0.26167773725032706
        }
       },
       "megabytes": {
@@ -1654,12 +1760,12 @@
       "atlasSize": 2048,
       "hours": {
        "64": {
-        "layoutOnly": 0.062051925635957926,
-        "withDressing": 0.24342714383027741
+        "layoutOnly": 0.06247373038624456,
+        "withDressing": 0.24508186646078384
        },
        "256": {
-        "layoutOnly": 0.2482077025438317,
-        "withDressing": 0.9737085753211097
+        "layoutOnly": 0.24989492154497825,
+        "withDressing": 0.9803274658431353
        }
       },
       "megabytes": {
@@ -1712,12 +1818,12 @@
       "atlasSize": 2048,
       "hours": {
        "64": {
-        "layoutOnly": 0.015512981408989482,
-        "withDressing": 0.06497774101231764
+        "layoutOnly": 0.01561843259656114,
+        "withDressing": 0.06541943431258176
        },
        "256": {
-        "layoutOnly": 0.062051925635957926,
-        "withDressing": 0.25991096404927055
+        "layoutOnly": 0.06247373038624456,
+        "withDressing": 0.26167773725032706
        }
       },
       "megabytes": {
@@ -1754,12 +1860,12 @@
       "atlasSize": 2048,
       "hours": {
        "64": {
-        "layoutOnly": 0.062051925635957926,
-        "withDressing": 0.24342714383027741
+        "layoutOnly": 0.06247373038624456,
+        "withDressing": 0.24508186646078384
        },
        "256": {
-        "layoutOnly": 0.2482077025438317,
-        "withDressing": 0.9737085753211097
+        "layoutOnly": 0.24989492154497825,
+        "withDressing": 0.9803274658431353
        }
       },
       "megabytes": {
@@ -1812,12 +1918,12 @@
       "atlasSize": 2048,
       "hours": {
        "64": {
-        "layoutOnly": 0.004200097244159968,
-        "withDressing": 0.004200097244159968
+        "layoutOnly": 0.004228647864484729,
+        "withDressing": 0.004228647864484729
        },
        "256": {
-        "layoutOnly": 0.016800388976639873,
-        "withDressing": 0.016800388976639873
+        "layoutOnly": 0.016914591457938916,
+        "withDressing": 0.016914591457938916
        }
       },
       "megabytes": {
@@ -1854,12 +1960,12 @@
       "atlasSize": 2048,
       "hours": {
        "64": {
-        "layoutOnly": 0.016800388976639873,
-        "withDressing": 0.016800388976639873
+        "layoutOnly": 0.016914591457938916,
+        "withDressing": 0.016914591457938916
        },
        "256": {
-        "layoutOnly": 0.06720155590655949,
-        "withDressing": 0.06720155590655949
+        "layoutOnly": 0.06765836583175566,
+        "withDressing": 0.06765836583175566
        }
       },
       "megabytes": {
@@ -1913,12 +2019,12 @@
       "atlasSize": 2048,
       "hours": {
        "64": {
-        "layoutOnly": 0.015512981408989482,
-        "withDressing": 0.06497774101231764
+        "layoutOnly": 0.01561843259656114,
+        "withDressing": 0.06541943431258176
        },
        "256": {
-        "layoutOnly": 0.062051925635957926,
-        "withDressing": 0.25991096404927055
+        "layoutOnly": 0.06247373038624456,
+        "withDressing": 0.26167773725032706
        }
       },
       "megabytes": {
@@ -1955,12 +2061,12 @@
       "atlasSize": 2048,
       "hours": {
        "64": {
-        "layoutOnly": 0.062051925635957926,
-        "withDressing": 0.24342714383027741
+        "layoutOnly": 0.06247373038624456,
+        "withDressing": 0.24508186646078384
        },
        "256": {
-        "layoutOnly": 0.2482077025438317,
-        "withDressing": 0.9737085753211097
+        "layoutOnly": 0.24989492154497825,
+        "withDressing": 0.9803274658431353
        }
       },
       "megabytes": {
@@ -1999,12 +2105,12 @@
     "atlasesLayoutOnly": 4,
     "hours": {
      "64": {
-      "layoutOnly": 0.05073904147112841,
-      "withDressing": 0.19913332028111286
+      "layoutOnly": 0.05108394565416815,
+      "withDressing": 0.20048695080223003
      },
      "256": {
-      "layoutOnly": 0.20295616588451365,
-      "withDressing": 0.7965332811244514
+      "layoutOnly": 0.2043357826166726,
+      "withDressing": 0.8019478032089201
      }
     },
     "megabytes": {
@@ -2029,12 +2135,12 @@
     "atlasesLayoutOnly": 7,
     "hours": {
      "64": {
-      "layoutOnly": 0.20295616588451365,
-      "withDressing": 0.7470818204674721
+      "layoutOnly": 0.2043357826166726,
+      "withDressing": 0.7521601908402904
      },
      "256": {
-      "layoutOnly": 0.8118246635380546,
-      "withDressing": 2.9883272818698883
+      "layoutOnly": 0.8173431304666904,
+      "withDressing": 3.0086407633611616
      }
     },
     "megabytes": {
@@ -2089,6 +2195,7 @@
     "solids": 19,
     "allM2": 3525.3202183117583,
     "seenM2": 2321.3202183117573,
+    "underWaterM2": 1191.925,
     "byKind": {
      "floor": {
       "solids": 1,
@@ -2143,6 +2250,7 @@
     "solids": 11,
     "allM2": 1651.6343111461588,
     "seenM2": 1166.0343111461586,
+    "underWaterM2": 468,
     "byKind": {
      "floor": {
       "solids": 1,
@@ -2192,6 +2300,7 @@
     "solids": 28,
     "allM2": 1245.72,
     "seenM2": 773.9999999999999,
+    "underWaterM2": 316.6,
     "byKind": {
      "step": {
       "solids": 10,
@@ -2246,6 +2355,7 @@
     "solids": 17,
     "allM2": 722.3205894553876,
     "seenM2": 448.0905894553876,
+    "underWaterM2": 0,
     "byKind": {
      "floor": {
       "solids": 2,
@@ -2285,6 +2395,7 @@
     "solids": 8,
     "allM2": 363.1000000000001,
     "seenM2": 153.67000000000002,
+    "underWaterM2": 0,
     "byKind": {
      "floor": {
       "solids": 1,
@@ -2329,6 +2440,7 @@
     "solids": 27,
     "allM2": 1281.7919999999997,
     "seenM2": 518.1399999999998,
+    "underWaterM2": 0,
     "byKind": {
      "floor": {
       "solids": 1,
@@ -2383,6 +2495,7 @@
     "solids": 47,
     "allM2": 709.3159999999998,
     "seenM2": 353.8759999999999,
+    "underWaterM2": 119.39599999999999,
     "byKind": {
      "step": {
       "solids": 15,
@@ -2447,6 +2560,7 @@
     "solids": 35,
     "allM2": 774.9373874401219,
     "seenM2": 529.1733874401217,
+    "underWaterM2": 19.5,
     "byKind": {
      "step": {
       "solids": 6,
@@ -2516,6 +2630,7 @@
     "solids": 0,
     "allM2": 0,
     "seenM2": 0,
+    "underWaterM2": 0,
     "byKind": {},
     "leftOut": {
      "water": {
@@ -2539,6 +2654,7 @@
     "solids": 15,
     "allM2": 1772.261231876717,
     "seenM2": 1356.261231876717,
+    "underWaterM2": 414.55600000000004,
     "byKind": {
      "floor": {
       "solids": 1,
@@ -2593,6 +2709,7 @@
     "solids": 24,
     "allM2": 190.994,
     "seenM2": 87.41399999999999,
+    "underWaterM2": 15.72,
     "byKind": {
      "step": {
       "solids": 6,

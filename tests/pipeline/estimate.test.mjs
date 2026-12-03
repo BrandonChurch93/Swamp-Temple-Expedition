@@ -41,6 +41,13 @@ describe('the surfaces the layout gives', () => {
     expect(s['1'].planM2).toBe(100);
   });
 
+  it('names what lies wholly under the water\'s level, and still counts it', () => {
+    const wet = { ...area('1', [box('floor', [10, 0.2, 10], { centre: [0, -2.3, 0] }), box('platform', [2, 0.1, 4], { centre: [0, -0.75, 0] })]), water_level_y: -1.2 };
+    const s = layoutSurfaces({ areas: [wet] });
+    expect(s['1'].underWaterM2).toBe(100);
+    expect(s['1'].seenM2).toBe(100 + 2 * (0.2 + 0.4 + 8));
+  });
+
   it('counts the plan of areas that overlap once', () => {
     const two = { areas: [area('1', [], [0, 0, 0], [10, 5, 10]), area('2', [], [5, 0, 0], [15, 5, 10])] };
     expect(planUnion(two, ['1', '2'])).toBe(150);
