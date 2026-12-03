@@ -163,6 +163,31 @@ describe('the words that tell the walker to take a thing', () => {
         const firstLook = [takenAt[0] - wayIn[0].eyes[0], takenAt[2] - wayIn[0].eyes[2]];
         expect(Math.sign(sides[0])).toBe(Math.sign(firstLook[0] * (first[2] - wayIn[0].eyes[2]) - firstLook[1] * (first[0] - wayIn[0].eyes[0])));
       }
+      // On the way in beyond the reading place, to the point of the path nearest the thing: the line leaves the
+      // view of a walker who looks along the path no sooner than its thing does, as long as he is far enough
+      // from the thing for the view to hold the thing and its line side by side.
+      const roomM = (round.radiusM + buildOf(w.world).wordsBesideM + lineLengthM(w.world, m.text)) / halfWide;
+      expect(roomM, `${m.id}: the view holds the thing and its line at reading distance`).toBeLessThan(readM);
+      let nearest = 0;
+      for (const [k, point] of path.entries()) if (awayM(point) < awayM(path[nearest])) nearest = k;
+      let seen = 0;
+      for (let k = 0; k < nearest; k += 1) {
+        const [a, b] = [path[k], path[k + 1]];
+        const run = Math.hypot(b[0] - a[0], b[2] - a[2]);
+        const ahead = [(b[0] - a[0]) / run, (b[2] - a[2]) / run];
+        for (let step = 0; step < STEPS; step += 1) {
+          const t = step / STEPS;
+          const eyes: Vec3 = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t + eyeM, a[2] + (b[2] - a[2]) * t];
+          const inView = (p: readonly number[]): boolean => {
+            const aheadM = (p[0] - eyes[0]) * ahead[0] + (p[2] - eyes[2]) * ahead[1];
+            return aheadM > 0 && Math.abs((p[0] - eyes[0]) * ahead[1] - (p[2] - eyes[2]) * ahead[0]) / aheadM < halfWide;
+          };
+          if (!inView(takenAt) || awayM(eyes) < roomM) continue;
+          seen += 1;
+          for (const p of linePoints(w.world, takeAt(w.world, tool, m.text, tools, eyes), eyes, m.text)) expect(inView(p), `${m.id} from ${eyes.join(' ')}: the thing is in the view, its words are not`).toBe(true);
+        }
+      }
+      expect(seen, `${m.id}: steps with the thing in the view`).toBeGreaterThanOrEqual(wayIn.length - 1);
       // The state holds the line where the rule puts it for the walker's own eyes: at the start, and once he stands at the dock.
       expect(m.at).toEqual(takeAt(w.world, tool, m.text, tools, w.state.walker.head.p));
     }

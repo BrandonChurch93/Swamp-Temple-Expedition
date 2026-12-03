@@ -86,7 +86,8 @@ export function linePoints(world: World, at: Vec3, eyes: Vec3, text: string): Ve
  * messages.readDistanceM before the thing on the way in), by this rule, in this order: the side on which fewer
  * points of the line have a solid of the area or a thing that waits standing before them; then the side
  * nearer the way he walks in (the lead's note of 5:08 AM MT: a line beside a thing off the path lies between
- * the thing and the way ahead, so that it leaves a view that looks along the path no sooner than its thing);
+ * the thing and the way ahead, so that it leaves a view that looks along the path no sooner than its thing,
+ * as long as he is far enough from the thing for the view to hold both side by side);
  * then the side farther from the other things to take; then the walker's right.
  */
 export function takeAt(world: World, tool: ToolRow, text: string, waiting: readonly ToolRow[], eyes: Vec3): Vec3 {
