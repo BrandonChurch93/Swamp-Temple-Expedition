@@ -21,7 +21,7 @@ const LOOK = { letters: [255, 243, 222], shadow: [14, 10, 6], shadowStrength: 0.
 const SERIFS = ['Linux Libertine O', 'Libertinus Serif', 'EB Garamond', 'Liberation Serif', 'DejaVu Serif', 'FreeSerif', 'Georgia', 'Times New Roman'];
 // The quality of the encode, one number: the constant rate factor of libx264. A larger number gives a
 // smaller file and a rougher picture. It is set so that the rough cut can go out as an attached file.
-const QUALITY = 30;
+const QUALITY = 29;
 // The rest of the encoder: H.264 as a phone plays it. The thread count is fixed so that it does not
 // follow the machine. `aq-mode=3` spends more of the bits on dark, even areas (fog, black water).
 const ENCODE = { preset: 'slow', threads: 4, x264: 'aq-mode=3' };
