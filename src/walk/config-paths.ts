@@ -22,6 +22,8 @@ export const configPaths: readonly string[] = [
   'units.sideroom.area',
   'units.heart.area',
   'units.escape.area',
+  'units.flooded.build.doorSinkSeconds',
+  'units.escape.build.blockFallSeconds',
   'walk.build.logSwingSeconds',
   'walk.build.logSwingPhaseTurns',
   'walk.build.logSpikeReachM',

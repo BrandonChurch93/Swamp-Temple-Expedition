@@ -28,11 +28,9 @@ const NAMES_THE_TABLE = /\.table\b|walk\/(types|table)\.ts/;
 const UNREAD: Record<string, string> = {
   // The end and the start of the walk, and the acts of the outline: the performer's walk is laid along them.
   'WalkTable.last': 'perform',
-  'AreaRows.outline': 'perform',
   'AreaRows.optional': 'perform',
   'BeatRow.words': 'creatures',
-  // The cues that no act carries: the start's, the beds, and those no event sets off.
-  'WalkTable.start': 'sound',
+  // The cues that no act carries: the beds, and those no event sets off.
   'WalkTable.beds': 'sound',
   'BedRow.starts': 'sound',
   'BedRow.ends': 'sound',

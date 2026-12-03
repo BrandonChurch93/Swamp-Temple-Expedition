@@ -96,6 +96,14 @@ export interface ActRow {
    * the act off from where the walker's feet are (contract.ts, WalkerPart.stoodAt).
    */
   step?: 'back';
+  /**
+   * The act is told by the walker's head against the water he stands in, between two states of one water
+   * (kit/02-SUBJECT.md, Ring heads and the far door: "one is found by putting the head under the water").
+   * His feet stand where both states are, so the place cannot tell the act; his eyes do. under: they are
+   * below the surface of the water at his feet. up: they are at that surface or above it, or he stands in no
+   * water. The walk sets the act off from the walker's head and the waters of the world, standing and rising.
+   */
+  head?: 'under' | 'up';
   /** The way forward of messages.wayForward. */
   wayForward?: boolean;
   /** The cues of the sound list that this act sets off, by their ids there. */
@@ -112,6 +120,8 @@ export interface MechanismRow {
   /** The inputs of the hands that set it off, in every state from this area on. */
   hands?: string[];
   changes: string;
+  /** How long its change takes, in seconds, where the unit's own numbers in the config give it a length (units.<unit>.build). */
+  lastsSeconds?: number;
   /** The cues of the sound list that it sets off, by their ids there. */
   cues?: string[];
   open?: OpenMark;
@@ -304,7 +314,7 @@ export interface Walker {
   seconds: Record<string, number>;
   /** For a thing that is down: the state it was set down in. */
   lies: Record<string, string>;
-  /** Hits landed in this fight, and the number of the fight. */
+  /** Hits landed in this fight, and the number of the fight. Only the creature's own set-back puts the first to nought and moves the second. */
   hits: number;
   fight: number;
   seed: number;

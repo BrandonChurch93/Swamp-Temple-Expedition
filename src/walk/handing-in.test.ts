@@ -95,7 +95,7 @@ describe('HANDING-IN.md', () => {
     }
   });
 
-  it('lists the states that need a place: every state the table walks into with no thing and no line, and no other', () => {
+  it('lists the states that need a place: every state the table walks into with no thing, no line, no step and no head, and no other', () => {
     const from = text.indexOf('**The places.**');
     const to = text.indexOf('**What moves.**');
     expect(from).toBeGreaterThan(0);
@@ -103,7 +103,7 @@ describe('HANDING-IN.md', () => {
     const listed = [...text.slice(from, to).matchAll(/`([a-z]+\.[A-Za-z0-9]+)`/g)].map((m) => m[1]).filter((id) => !id.endsWith('.ts'));
     const states = new Set(table.areas.flatMap((a) => a.states.map((s) => s.id)));
     for (const id of listed) expect(states.has(id), `\`${id}\` is no state of the table`).toBe(true);
-    const needed = new Set(table.areas.flatMap((a) => a.acts).filter((a) => a.by === 'walker' && a.thing === undefined && a.line === undefined).map((a) => a.to));
+    const needed = new Set(table.areas.flatMap((a) => a.acts).filter((a) => a.by === 'walker' && a.thing === undefined && a.line === undefined && a.step === undefined && a.head === undefined).map((a) => a.to));
     expect([...new Set(listed)].sort()).toEqual([...needed].sort());
     expect(new Set(listed).size).toBe(listed.length);
   });
