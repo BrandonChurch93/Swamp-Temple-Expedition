@@ -4,7 +4,7 @@
 // once, from its one reporter: the scene for an act on its mechanism, the hands for an act of gripping.
 import { describe, expect, it } from 'vitest';
 import type { System, TickContext, TickInputs, World, WorldState } from '../../walk/contract.ts';
-import { bottomOf, inside, topOf } from '../../walk/geometry.ts';
+import { bottomOf, topOf } from '../../walk/geometry.ts';
 import { makeState, makeWorld, stepState, stillInputs } from '../../walk/state.ts';
 import { actsFrom } from '../../walk/step.ts';
 import { gatherSystems } from '../../walk/systems.ts';
@@ -17,7 +17,7 @@ import * as heart from '../heart/system.ts';
 import * as roots from '../roots/system.ts';
 import * as sideroom from '../sideroom/system.ts';
 import { areaOf, statesOf } from './blockout.ts';
-import { withHandAt } from './checks.ts';
+import { standOf, withHandAt } from './checks.ts';
 import * as logrun from './system.ts';
 
 interface Folder { UNIT: string; reach: ReachOf<never> }
@@ -54,9 +54,8 @@ function handsOnFaults(systems: readonly System[], lazy = false): { faults: stri
     const area = areaOf(sources, folder.UNIT);
     for (const at of statesOf(w.table, sources, folder.UNIT)) {
       const rows = actsFrom(w.table, at.id).filter((r) => r.by === 'walker' && r.thing !== undefined);
-      // He stands at a point of the path that lies in no place a going of this state leads to, so that the walk takes no step of its own.
-      const leads = actsFrom(w.table, at.id).filter((r) => r.by === 'walker' && r.thing === undefined).map((r) => r.to);
-      const stand = area.path.map((x) => x.p).find((p) => !w.ground.places.some((pl) => leads.includes(pl.state) && inside(pl.shape, p[0], p[2])));
+      // He stands where the checks stand him for a state: in its own place, in no place a going of it leads to.
+      const stand = standOf(w, area, at.id, statesOf(w.table, sources, folder.UNIT).map((state) => state.id));
       if (!stand) continue;
       // The table stands in the state, with a thing an act of this state gives lying where it is found and every other tool where it rides.
       const made = makeState(w, sources.config.seed, folder.UNIT).walker.table;

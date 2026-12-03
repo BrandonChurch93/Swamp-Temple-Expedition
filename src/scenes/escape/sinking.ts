@@ -2,9 +2,14 @@
 // sinking and the wave": outside, the temple sinks behind the walker until only the crown of the tree shows).
 // Outside the round door the swamp's water holds its height and the causeway holds; the areas the layout names go down, by
 // `settled_m` in all. How far they are down comes from where the walker is on the way out and from no clock, as
-// the round door follows the walker: nothing while he is in a room of the temple; from where he comes out of it
-// to the layout's last look back the share of that stretch he has made, of `settled_m`; and it never comes back
-// up when he walks back. Every folder of an area that goes down holds the same metres in its own slot (a folder's
+// the round door follows the walker: nothing while he is in a room of the temple, and two shares that meet where
+// he is abreast of the camera of the layout's picture of the escape outside (the lead's ruling of Dec 3, 2026,
+// 6:28 AM MT, in his note of 6:45 AM MT). The first, by the way: from where he comes out of the temple to that
+// place the share of the stretch he has made, of `in_picture_<n>_m`. The second, by the boat's way and the stop's
+// seconds: from that place to where the stop of the last look back ends, the rest up to `settled_m`. The boat of
+// the blockout does not stand still at the look back, so the stop's seconds are the way the boat makes in them
+// at its own speed (`units.escape.build.boatSpeedMps`), past the point of the look back. It never comes back up
+// when he walks back. Every folder of an area that goes down holds the same metres in its own slot (a folder's
 // drawing is given its own slot and no other), reckoned from the same two things: the table's state at the end
 // of the tick before, and where the walker's feet are in this tick. It is drawn only: the walk's floors and
 // solids stay where the layout has them, and the round door is shut for good behind him.
@@ -21,7 +26,13 @@ import { alongOf, UNIT, wayOut } from './way.ts';
  * words after the area's id: the gate's front and the round door); the metres down at the settled point; the
  * stretch of the way out it goes down over, in metres along the way; and the states of the table outside.
  */
-export interface Sinking { whole: string[]; inPart: string[]; settledM: number; fromM: number; toM: number; outside: string[] }
+export interface Sinking {
+  whole: string[]; inPart: string[]; settledM: number; fromM: number; toM: number; outside: string[];
+  /** The metres down where the walker is abreast of the picture's camera, and how far along the way out that is. */
+  pictureM: number; midM: number;
+  /** How far along the way out the stop of the last look back ends: the boat's way in the stop's seconds past `toM`. */
+  endM: number;
+}
 
 type Seeing = Pick<World, 'sources' | 'table'>;
 
@@ -47,14 +58,30 @@ export function sinkingOf(world: Seeing): Sinking {
     if (out < 1 || out >= way.length || back < 0 || whole.length === 0 || outside.length === 0) throw new Error('The escape: the way out, the table or the layout does not say where the temple starts to go down, or where it has settled.');
     const [fromM, toM] = [alongOf(way, way[out]), alongOf(way, way[back])];
     if (toM <= fromM) throw new Error('The escape: the last look back does not lie after the round door on the way out.');
-    return { whole, inPart, settledM: down.settled_m, fromM, toM, outside };
+    // Abreast of the picture's camera: the key of the layout names the picture by its number, and the area's camera
+    // of the scene with that number is where it stands; the point of the way out nearest to it, seen from above.
+    const named = Object.entries(down as unknown as Record<string, unknown>).flatMap(([key, m]) => { const n = /^in_picture_(\d+)_m$/.exec(key); return n && typeof m === 'number' ? [{ n: n[1], m }] : []; })[0];
+    const camera = named && ((area as unknown as { cameras?: { scene: string; p: number[] }[] }).cameras ?? []).find((c) => c.scene.split(/\s/)[0] === named.n);
+    if (!named || !camera) throw new Error('The escape: world/layout.json does not say how far the temple is down in its picture of the escape outside, or where that picture\'s camera stands.');
+    const midM = alongOf(way, camera.p);
+    if (!(midM > fromM && midM < toM) || !(named.m > 0 && named.m < down.settled_m)) throw new Error('The escape: the camera of the picture does not stand between the round door and the last look back, or its metres do not lie under the settled ones.');
+    // Where the stop of the last look back ends: the boat goes on at its own speed through the stop's seconds.
+    const speed = (sources.config.units as unknown as Record<string, { build: { boatSpeedMps: number } }>)[UNIT].build.boatSpeedMps;
+    const length = alongOf(way, way[way.length - 1]);
+    const endM = Math.min(length, toM + ((area.path as { stop_s?: number }[])[back].stop_s ?? 0) * speed);
+    return { whole, inPart, settledM: down.settled_m, fromM, toM, outside, pictureM: named.m, midM, endM };
   }, sources);
 }
 
-/** The metres down for a walker so far along the way out, on a stretch that started at `fromM`. */
+/**
+ * The metres down for a walker so far along the way out, on a stretch that started at `fromM`: two shares that
+ * meet where he is abreast of the picture's camera. A stretch that started past that place has one share to the end.
+ */
 export function downAt(rule: Sinking, fromM: number, alongM: number): number {
-  const share = rule.toM > fromM ? Math.max(0, Math.min(1, (alongM - fromM) / (rule.toM - fromM))) : 1;
-  return rule.settledM * share;
+  const share = (a: number, b: number): number => (b > a ? Math.max(0, Math.min(1, (alongM - a) / (b - a))) : 1);
+  if (fromM >= rule.midM) return rule.settledM * share(fromM, rule.endM);
+  if (alongM <= rule.midM) return rule.pictureM * share(fromM, rule.midM);
+  return rule.pictureM + (rule.settledM - rule.pictureM) * share(rule.midM, rule.endM);
 }
 
 /** How far the temple is down for a walker made in a state of the table, his feet at `feet`: nothing in the temple. */
@@ -73,7 +100,7 @@ export function sinkNext(was: Sink | undefined, world: Seeing, at: string, feet:
   const rule = sinkingOf(world);
   if (!rule.outside.includes(at)) return was;
   const alongM = alongOf(wayOut(world.sources), feet);
-  const fromM = was ? was.fromM : Math.min(rule.toM, Math.max(rule.fromM, alongM));
+  const fromM = was ? was.fromM : Math.min(rule.endM, Math.max(rule.fromM, alongM));
   const downM = Math.max(was?.downM ?? 0, downAt(rule, fromM, alongM));
   return was && was.downM === downM ? was : { fromM, downM };
 }

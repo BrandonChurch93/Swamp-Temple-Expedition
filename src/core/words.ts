@@ -5,6 +5,7 @@
 // here, from the numbers of `engine` in config/showcase.json. The letters come from src/core/letters.ts.
 import * as THREE from 'three';
 import type { Vec3, Words } from './draw.ts';
+import { DISPLAY_GLSL } from './renderer.ts';
 import { facing, letterPicture, lineSize, type LetterFont, type LetterNumbers, type LetterPicture } from './letters.ts';
 
 /** The numbers of the words' look, each a key of `engine` in config/showcase.json. */
@@ -74,15 +75,20 @@ uniform vec3 uColour;
 uniform vec3 uShadowColour;
 uniform float uShadow;
 uniform float uSpread;
+uniform float uDisplay;  // 1: a session's draw, where no last pass runs: the flat view's curve and the display's transfer are applied here
 in vec2 vUv;
 out vec4 outColor;
+${DISPLAY_GLSL}
 void main() {
   vec2 t = texture(uLetters, vUv).rg;
   float shade = min(1.0, t.g * uSpread) * uShadow;
   // The letter lies over its shadow; the colour goes out already multiplied by how much of the pixel it covers.
   float cover = t.r + (1.0 - t.r) * shade;
   if (cover <= 0.0) discard;
-  outColor = vec4(uColour * t.r + uShadowColour * (1.0 - t.r) * shade, cover);
+  vec3 c = uColour * t.r + uShadowColour * (1.0 - t.r) * shade;
+  // In a session the curve and the transfer go on the colour before its cover; the edges are then blended as the display shows them.
+  if (uDisplay > 0.5) c = toSrgb(filmic(c / cover)) * cover;
+  outColor = vec4(c, cover);
 }
 `;
 
@@ -117,6 +123,8 @@ export class WordsDrawer {
   private readonly geometry = new THREE.BufferGeometry();
   private readonly font: () => LetterFont;
   private readonly numbers: WordsNumbers;
+  /** One for every line: 1 only while a session's draw runs (set by the drawer of stand-ins), 0 for every draw of the flat view. */
+  readonly display = { value: 0 };
   /** How many pictures of letters were filled since the start: a line that only moves fills none. */
   filled = 0;
 
@@ -166,6 +174,7 @@ export class WordsDrawer {
         uShadowColour: { value: new THREE.Vector3(SHADOW[0], SHADOW[1], SHADOW[2]) },
         uShadow: { value: n.shadowStrength01 },
         uSpread: { value: n.shadowSpreadTimes },
+        uDisplay: this.display,
       },
     });
     const mesh = new THREE.Mesh(this.geometry, material);

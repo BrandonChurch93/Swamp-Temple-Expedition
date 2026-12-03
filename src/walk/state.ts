@@ -368,13 +368,16 @@ export function tableAt(world: World, seed: number, preset: string): Walker {
 
 /**
  * Where a preset places the walker: the first point of the path of the preset's unit, or of the route, facing
- * along it. Where the state the preset makes names a stop of its own (types.ts, StateRow.stop), that stop.
+ * along it. Where the state the preset makes names a stop of its own (types.ts, StateRow.stop), that stop: it is
+ * a stop of the path of the preset's own unit, and holds nowhere else. A preset that names no unit, or a unit
+ * whose area has no path, stands at the route's first point whatever the stop.
  */
 export function presetPlace(sources: WalkSources, preset: string, stop = 0): { p: Vec3; yawDeg: number } {
   const areas = sources.layout.areas;
   const unit = preset.split('.')[0];
-  const area = areas.find((a) => a.unit === unit && a.path.length > 0) ?? areas.find((a) => a.path.length > 0);
-  const at = area?.path[stop] ? stop : 0;
+  const own = areas.find((a) => a.unit === unit && a.path.length > 0);
+  const area = own ?? areas.find((a) => a.path.length > 0);
+  const at = own?.path[stop] ? stop : 0;
   const p = area?.path[at].p ?? [0, 0, 0];
   const next = area?.path[at + 1]?.p;
   return { p: [p[0], p[1], p[2]], yawDeg: next ? headingOf(next[0] - p[0], next[2] - p[2]) : 0 };
@@ -382,9 +385,8 @@ export function presetPlace(sources: WalkSources, preset: string, stop = 0): { p
 
 function rigAt(world: World, preset: string, at: string): WalkerPart['rig'] {
   const back = setBackPresets(world).find((x) => x.name === preset);
-  const row = indexOf(world).states.get(at);
-  // The state's own stop holds only where the preset is of the state's unit: a preset that names no unit makes the walk's first state.
-  const stop = row && row.unit === preset.split('.')[0] ? row.stop : undefined;
+  // The stop of the state the preset makes; presetPlace holds it to the preset's own unit.
+  const stop = indexOf(world).states.get(at)?.stop;
   const { p, yawDeg } = back ? { p: back.row.point, yawDeg: facesOf(world, back.row, 0) } : presetPlace(world.sources, preset, stop);
   return { p: [p[0], floorAt(world.ground, p[0], p[2]) ?? p[1], p[2]], yawDeg };
 }
