@@ -8,7 +8,7 @@ import { INPUT_LIST_FORMAT } from '../../walk/inputs.ts';
 import { playList } from '../../walk/play.ts';
 import type { WalkSources } from '../../walk/sources.ts';
 import { floorAt, makeState, makeWorld, slotOf, stepState, stillInputs } from '../../walk/state.ts';
-import { actsFrom, placeOf } from '../../walk/step.ts';
+import { actsFrom } from '../../walk/step.ts';
 import { allActs } from '../../walk/table.ts';
 import type { ActRow } from '../../walk/types.ts';
 import { takesOf, type GoneSlot } from './takes.ts';
@@ -222,7 +222,7 @@ export function reportFaults<S>(sources: WalkSources, sys: System<S>, unit: stri
     const rows = actsFrom(w.table, at.id).filter((r) => r.by === 'walker' && r.thing !== undefined);
     if (rows.length === 0) continue;
     // He stands at a point of the path that lies in no place a going of this state leads to, so that the walk takes no step of its own.
-    const leads = actsFrom(w.table, at.id).filter((r) => r.by === 'walker' && r.thing === undefined).map((r) => placeOf(w.table, r.to));
+    const leads = actsFrom(w.table, at.id).filter((r) => r.by === 'walker' && r.thing === undefined).map((r) => r.to);
     const stand = area.path.map((x) => x.p).find((p) => !w.ground.places.some((pl) => leads.includes(pl.state) && inside(pl.shape, p[0], p[2])));
     if (!stand) { faults.push(`${at.id}: no point of the path lies outside the places its goings lead to`); continue; }
     const base = makeState(w, seed, unit);
