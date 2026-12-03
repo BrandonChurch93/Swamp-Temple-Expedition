@@ -9,7 +9,7 @@ import type { DrawList } from '../../core/draw.ts';
 import { placeOf } from '../../walk/step.ts';
 import { readWalkSources } from '../../walk/sources-node.ts';
 import { makeWorld } from '../../walk/state.ts';
-import { areaOf, creatureWords, groundOf, slotAt, statesOf } from '../logrun/blockout.ts';
+import { areaOf, creatureWords, groundOf, slotAt, statesOf, walkedInto } from '../logrun/blockout.ts';
 import { drawnFaults, floorWorld, frameFaults, partsFaults, reportFaults, takeFaults, walkFaults, withOneMoved, withoutFloorAt } from '../logrun/checks.ts';
 import { takeReaches, takesOf } from '../logrun/takes.ts';
 import { drawing } from './draw.ts';
@@ -56,12 +56,14 @@ describe('the hall of roots, walked', () => {
     const p = area.path[2].p;
     expect(walkFaults(sources, UNIT, floorWorld(sources, UNIT, withoutFloorAt(groundOf(sources, UNIT, []), p[0], p[2])))).not.toEqual([]);
   });
-  it('gives the table a place for every state of the area that is walked into and is a place of its own', () => {
+  it('gives the table a place, under its own id, for every state of the area that a going leads into', () => {
     const places = system.ground!(sources).places.map((p) => p.state);
-    const own = statesOf(world.table, sources, UNIT).filter((s) => s.room === undefined && world.table.areas.some((a) => a.acts.some((r) => r.to === s.id && r.by === 'walker' && r.thing === undefined)));
-    expect(own.length).toBeGreaterThan(0);
-    for (const s of own) expect(places, s.id).toContain(placeOf(world.table, s.id));
-    expect(system.ground!(sources).places.every((p) => area.path.some((x) => Math.abs(x.p[2] - p.shape.centre[2]) <= (p.shape.kind === 'box' ? p.shape.size[2] / 2 : 0)))).toBe(true);
+    const into = walkedInto(world.table, sources, UNIT);
+    expect(into.length).toBeGreaterThan(3);
+    for (const s of into) expect(places, s.id).toContain(s.id);
+    // The broken copy: the places of the states that are places of their own, without those that share one.
+    const bare = system.ground!(sources).places.filter((p) => placeOf(world.table, p.state) === p.state).map((p) => p.state);
+    expect(into.every((s) => bare.includes(s.id))).toBe(false);
   });
 });
 

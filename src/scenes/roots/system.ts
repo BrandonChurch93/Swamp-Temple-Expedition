@@ -6,7 +6,8 @@ import type { Place } from '../../walk/contract.ts';
 import type { WalkSources } from '../../walk/sources.ts';
 import { actsFrom } from '../../walk/step.ts';
 import type { WalkTable } from '../../walk/types.ts';
-import { areaOf, boundsOf, span, statesOf, type Thing } from '../logrun/blockout.ts';
+import { areaOf, boundsOf, span, statesOf, withShared, type Thing } from '../logrun/blockout.ts';
+import { placesOf as logRunPlaces } from '../logrun/system.ts';
 import { goneMechanism, goneSystem, takesOf, type GoneSlot } from '../logrun/takes.ts';
 
 export const UNIT = 'roots';
@@ -19,11 +20,11 @@ const farFace = (parts: readonly Thing[]): number => Math.min(...parts.map((p) =
  * the way in to the far face of the roots cut there; a state before a thing to cut reaches from there to that
  * thing's near face; the state at the way on lies behind the last thing cut.
  */
-export function placesOf(sources: WalkSources, table: WalkTable): Place[] {
+function ownPlaces(sources: WalkSources, table: WalkTable): Place[] {
   const area = areaOf(sources, UNIT);
   const b = boundsOf(area);
   const takes = takesOf(sources, table, UNIT).filter((t) => t.gone);
-  const states = statesOf(table, sources, UNIT).filter((s) => s.place === undefined && s.room === undefined);
+  const states = statesOf(table, sources, UNIT).filter((s) => s.place === undefined);
   const cutFrom = (state: string) => takes.find((t) => actsFrom(table, state).some((r) => r.by === 'walker' && r.verb === t.verb && r.thing === t.thing));
   const first = states[0];
   const nearEnd = cutFrom(first.id);
@@ -38,6 +39,9 @@ export function placesOf(sources: WalkSources, table: WalkTable): Place[] {
   }
   return places;
 }
+
+/** The places of every state of the hall that is walked into: its own, those that share one, and the one back in the log run. */
+export const placesOf = (sources: WalkSources, table: WalkTable): Place[] => withShared(table, sources, UNIT, ownPlaces(sources, table), logRunPlaces(sources, table));
 
 export type RootsSlot = GoneSlot;
 export const mechanism = goneMechanism(UNIT);

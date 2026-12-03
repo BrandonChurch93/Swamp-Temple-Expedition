@@ -7,7 +7,7 @@ import { NO_TURN, turnAboutY, type DrawList, type PlanPoint, type Pose, type Sta
 import type { Floor, Ground, HandName, Place, Shape, Solid, TickContext, Vec3, Water, World } from '../../walk/contract.ts';
 import { bottomOf, inside, topOf } from '../../walk/geometry.ts';
 import type { LayoutArea, LayoutSolid, WalkSources } from '../../walk/sources.ts';
-import { actsFrom, startWalk, step as stepTable } from '../../walk/step.ts';
+import { actsFrom, placeOf, startWalk, step as stepTable } from '../../walk/step.ts';
 import { allActs, allStates, outlineOf } from '../../walk/table.ts';
 import type { ActRow, StateRow, WalkTable } from '../../walk/types.ts';
 
@@ -290,6 +290,26 @@ export function stateOf(table: WalkTable, unit: string, key: string): string {
 export function statesOf(table: WalkTable, sources: WalkSources, unit: string): StateRow[] {
   const area = areaOf(sources, unit);
   return table.areas.find((a) => a.area === area.id)?.states ?? [];
+}
+
+/** The states of a unit's area that a going of the table leads into: each needs a place under its own id (the walk's state.ts, goingOf). */
+export function walkedInto(table: WalkTable, sources: WalkSources, unit: string): StateRow[] {
+  const goings = allActs(table).filter((r) => r.by === 'walker' && r.thing === undefined && r.line === undefined);
+  return statesOf(table, sources, unit).filter((s) => goings.some((r) => r.to === s.id));
+}
+
+/**
+ * The places, with one more for every state walked into that the table gives the place of another state: the
+ * same shape under its own id. `elsewhere` are the places of another unit, for a state that stands in its room.
+ */
+export function withShared(table: WalkTable, sources: WalkSources, unit: string, places: readonly Place[], elsewhere: readonly Place[] = []): Place[] {
+  const out = [...places];
+  for (const state of walkedInto(table, sources, unit)) {
+    if (out.some((p) => p.state === state.id)) continue;
+    const of = placeOf(table, state.id);
+    for (const p of [...places, ...elsewhere]) if (p.state === of) out.push({ state: state.id, shape: p.shape });
+  }
+  return out;
 }
 
 /** The fewest rows of the table that lead from one state to another: one row where one joins them. */

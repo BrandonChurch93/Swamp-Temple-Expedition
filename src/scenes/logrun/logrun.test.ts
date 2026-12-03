@@ -10,7 +10,7 @@ import { topOf } from '../../walk/geometry.ts';
 import { swingAt } from '../../walk/logline.ts';
 import { readWalkSources } from '../../walk/sources-node.ts';
 import { makeState, makeWorld, slotOf, stepState, stillInputs } from '../../walk/state.ts';
-import { areaOf, groundOf, rowsBetween, slotAt, stateRow, statesOf, thingActs, type Mechanism } from './blockout.ts';
+import { areaOf, groundOf, rowsBetween, slotAt, stateRow, statesOf, thingActs, walkedInto, type Mechanism } from './blockout.ts';
 import { drawnFaults, floorWorld, frameFaults, partsFaults, walkFaults, withHandAt, withOneMoved, withoutFloorAt, type Moved } from './checks.ts';
 import { drawing } from './draw.ts';
 import { logsOf, mechanism, reachOf, swingOf, system, UNIT, type LogRunSlot } from './system.ts';
@@ -62,11 +62,14 @@ describe('the log run, walked', () => {
     const p = area.path[2].p;
     expect(walkFaults(sources, UNIT, floorWorld(sources, UNIT, withoutFloorAt(groundOf(sources, UNIT, []), p[0], p[2])))).not.toEqual([]);
   });
-  it('gives the table a place for every state of the area a walker walks into', () => {
+  it('gives the table a place, under its own id, for every state of the area that a going leads into', () => {
     const places = system.ground!(sources).places.map((p) => p.state);
-    const walkedInto = statesOf(world.table, sources, UNIT).filter((s) => world.table.areas.some((a) => a.acts.some((r) => r.to === s.id && r.thing === undefined)));
-    expect(walkedInto.length).toBeGreaterThan(0);
-    for (const s of walkedInto) expect(places, s.id).toContain(s.id);
+    const into = walkedInto(world.table, sources, UNIT);
+    expect(into.length).toBeGreaterThan(0);
+    for (const s of into) expect(places, s.id).toContain(s.id);
+    // The broken copy: the same places without those of one state.
+    const fewer = places.filter((id) => id !== into[0].id);
+    expect(into.every((s) => fewer.includes(s.id))).toBe(false);
   });
 });
 

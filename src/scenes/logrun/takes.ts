@@ -79,19 +79,19 @@ export function takeShapes(slot: GoneSlot, world: World, unit: string): MovingSh
 
 /** The system of a unit of plain mechanisms: its ground with the places given, its takes, and their report. */
 export function goneSystem(unit: string, placesOf: (sources: WalkSources, table: WalkTable) => Place[]): System<GoneSlot> {
-  const mechanism = goneMechanism(unit);
+  const mech = goneMechanism(unit);
   return {
     name: unit,
     ground: (sources): Ground => groundOf(sources, unit, placesOf(sources, buildWalkTable(sources))),
-    make: (at) => slotAt(mechanism, at.world, at.seed, at.table.at),
+    make: (at) => slotAt(mech, at.world, at.seed, at.table.at),
     step(before, tick) {
-      let slot = follow(mechanism, before, tick.world, tick.table().at);
-      report(tick, takeReaches(slot, tick.world, unit), (_reach, row) => { slot = { ...mechanism.on(slot, row, tick.world), at: row.to }; });
-      return follow(mechanism, slot, tick.world, tick.table().at);
+      let slot = follow(mech, before, tick.world, tick.table().at);
+      report(tick, takeReaches(slot, tick.world, unit), (_reach, row) => { slot = { ...mech.on(slot, row, tick.world), at: row.to }; });
+      return follow(mech, slot, tick.world, tick.table().at);
     },
     moving: (slot, _tick, world) => ({ shapes: takeShapes(slot, world, unit), waters: [], floors: [] }),
     // A set-back leaves what was cut as it is: what was cut stays cut.
-    putBack: (slot, back) => follow(mechanism, slot, back.world, back.row.to),
+    putBack: (slot, back) => follow(mech, slot, back.world, back.row.to),
   };
 }
 

@@ -59,7 +59,7 @@ export function drawnFaults(sources: WalkSources, unit: string, list: DrawList, 
       if (s.shape.kind === 'cylinder' && want.kind === 'cylinder' && s.shape.axis !== want.axis) faults.push(`${thing.part}: its axis is ${s.shape.axis}, not ${want.axis}`);
     }
     if (s.shape.kind === 'water' && want.kind === 'water') {
-      if (s.shape.depthM !== want.depthM || s.shape.outline.length !== want.outline.length || !s.shape.outline.every((q, i) => same(q, want.outline[i]))) faults.push(`${thing.part}: its sheet of water is not the layout's`);
+      if (s.shape.depthM !== want.depthM || s.shape['outline'].length !== want['outline'].length || !s.shape['outline'].every((q, i) => same(q, want['outline'][i]))) faults.push(`${thing.part}: its sheet of water is not the layout's`);
     }
   }
   for (const join of joinsOf(sources, unit)) {
@@ -183,9 +183,9 @@ export function takeFaults(sources: WalkSources, world: World, unit: string, mec
   const takes = takesOf(sources, world.table, unit).filter((t) => t.gone);
   if (takes.length === 0) faults.push(`no act of the table takes a thing of ${unit} away`);
   const own = statesOf(world.table, sources, unit);
-  const last = world.table.areas[world.table.areas.length - 1].states;
+  const atTheEnd = world.table.areas[world.table.areas.length - 1].states;
   let most = 0;
-  for (const state of [...own, ...last]) {
+  for (const state of own.concat(atTheEnd)) {
     const way = wayTo(world.table, seed, state.id);
     const gone = takes.filter((t) => way.some((r) => actsOn(r, t.verb, t.thing))).flatMap((t) => t.parts);
     most = Math.max(most, gone.length);
