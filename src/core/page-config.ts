@@ -34,6 +34,16 @@ export interface PageConfig {
     standInRoundSidesCount: number;
     cameraNearM: number;
     cameraFarM: number;
+    desktopMouseDegreesPerPixel: number;
+    desktopPitchLimitDegrees: number;
+    desktopLoweredHeadM: number;
+    desktopHandSideM: number;
+    desktopHandDownM: number;
+    desktopHandNearM: number;
+    desktopHandFarM: number;
+    desktopHandWheelStepM: number;
+    windowResizeRestMs: number;
+    probeFramesCount: number;
   };
   /** The units by id, with the one fact of each that the page reads. */
   units: Record<string, { lookSample: boolean }>;
@@ -52,7 +62,10 @@ export interface PageData {
   hashes: { layout: string | null; inventory: string | null };
 }
 
-/** The smallest side a picture may have, in pixels (src/core/renderer.ts refuses a smaller one). */
+/**
+ * The smallest side a picture may have, in pixels (src/core/renderer.ts refuses a smaller one).
+ * No setting: it is the bound below which a size is a slip of the hand and no picture, and nothing of the experience turns on it.
+ */
 export const SMALLEST_SIDE = 16;
 
 /** The keys of the cut that hold one value, by their path, with the type each must have. */
@@ -89,6 +102,16 @@ export const PAGE_PATHS: Record<string, 'number' | 'string'> = {
   'engine.standInRoundSidesCount': 'number',
   'engine.cameraNearM': 'number',
   'engine.cameraFarM': 'number',
+  'engine.desktopMouseDegreesPerPixel': 'number',
+  'engine.desktopPitchLimitDegrees': 'number',
+  'engine.desktopLoweredHeadM': 'number',
+  'engine.desktopHandSideM': 'number',
+  'engine.desktopHandDownM': 'number',
+  'engine.desktopHandNearM': 'number',
+  'engine.desktopHandFarM': 'number',
+  'engine.desktopHandWheelStepM': 'number',
+  'engine.windowResizeRestMs': 'number',
+  'engine.probeFramesCount': 'number',
 };
 
 function isRecord(v: unknown): v is Record<string, unknown> {

@@ -20,10 +20,8 @@ import { afterRest, followDisplay, stopwatch } from './realtime.ts';
 import { shownFrameText, shownFrameTimer } from './frame-times.ts';
 import { hostLines, readHost } from './host.ts';
 import { fittedSize, windowBuffer } from './window.ts';
+import { attachDesktop, DesktopDevice, keyLines } from './desktop.ts';
 import { checkWritten, WorldRun, type WorldSeam, type WrittenInput } from './world.ts';
-
-/** How long a window's size must rest before the buffers are made anew at it, in milliseconds. */
-const RESIZE_REST_MS = 150;
 
 export type Mode = 'live' | 'autopilot' | 'capture' | 'probe';
 export const MODES: readonly Mode[] = ['live', 'autopilot', 'capture', 'probe'];
@@ -274,12 +272,39 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     shown.height = renderer!.height;
   };
 
+  // The desktop's mouse and keys, where the walker walks the world himself: in live, or where the address asks
+  // for them (`device=desktop`, which also takes the mouse as it moves, without the page holding it: the tests).
+  const deviceAsked = params.get('device');
+  if (deviceAsked !== null && deviceAsked !== 'desktop') note(`device "${deviceAsked}" is not a device (desktop); ${mode === 'live' ? 'using "desktop".' : 'using none.'}`);
+  const desktop = drawsWorld && (mode === 'live' || deviceAsked === 'desktop')
+    ? new DesktopDevice({
+        eyeHeightM: config.walk.eyeHeightM,
+        mouseDegreesPerPixel: config.engine.desktopMouseDegreesPerPixel,
+        pitchLimitDegrees: config.engine.desktopPitchLimitDegrees,
+        loweredHeadM: config.engine.desktopLoweredHeadM,
+        handSideM: config.engine.desktopHandSideM,
+        handDownM: config.engine.desktopHandDownM,
+        handNearM: config.engine.desktopHandNearM,
+        handFarM: config.engine.desktopHandFarM,
+        handWheelStepM: config.engine.desktopHandWheelStepM,
+      })
+    : null;
+  if (desktop) {
+    const list = document.getElementById('keys');
+    if (list) {
+      list.textContent = keyLines().join('\n');
+      list.hidden = mode !== 'live';
+    }
+    attachDesktop(desktop, canvas!, { free: deviceAsked === 'desktop', onList: () => { if (list) list.hidden = !list.hidden; } });
+  }
+
   if (drawsWorld) {
     startRun(seed, preset);
     // The clock beats the ticks; the state is made by the run. A tick is made from the list of inputs, or
-    // from a device where one is in the walker's hands (./inputs of the page; none is wired here yet).
+    // from a device once it is in the walker's hands (./desktop.ts): from its first key or move of the mouse.
     clock.onTick(() => {
-      run!.goTo(run!.tick + 1);
+      if (desktop && desktop.touched) run!.drive(desktop.take() as unknown);
+      else run!.goTo(run!.tick + 1);
     });
   }
   /** The tick and the time the answers speak of: the state's own where the world is drawn, the clock's otherwise. */
@@ -330,6 +355,8 @@ export async function startShowcase(o: StartOptions): Promise<void> {
           state: seam !== null,
           drawings: seam ? [...seam.drawings] : [],
           reachedBy: { world: 'scene=world', testscene: 'scene=testscene' },
+          // The device whose mouse and keys make the ticks once it is used, and the lines of its keys.
+          device: desktop ? { name: 'desktop', used: desktop.touched, keys: keyLines() } : null,
           byDefault: { live: seam !== null && seam.drawings.length > 0 ? 'world' : 'testscene', autopilot: seam !== null && seam.drawings.length > 0 ? 'world' : 'testscene', capture: 'testscene', probe: 'testscene' },
         },
         hashes: {
@@ -595,7 +622,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     const run = async () => {
       clock.step(0);
       const times: number[] = [];
-      const frames = 12;
+      const frames = config.engine.probeFramesCount;
       for (let i = 0; i < frames + 2; i += 1) {
         const watch = stopwatch();
         drawAt(i / config.clock.captureFps, { kind: 'probe', index: i });
@@ -635,7 +662,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
   if (drawsWorld && seam!.drawings.length === 0) note(notBuilt().things);
   drawAt(0, { kind: 'live' });
   countShown();
-  window.addEventListener('resize', afterRest(() => void fillWindow(), RESIZE_REST_MS));
+  window.addEventListener('resize', afterRest(() => void fillWindow(), config.engine.windowResizeRestMs));
   // The real time from one shown frame to the next, for the stats line only: it never reaches the state or a pixel.
   const shownTimer = shownFrameTimer();
   const stop = followDisplay((elapsed) => {

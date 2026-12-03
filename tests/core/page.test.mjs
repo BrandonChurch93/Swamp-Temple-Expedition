@@ -490,6 +490,84 @@ describe('the world on the page', () => {
     expect(holds(dirs.light)).toBe(true);
     expect(holds(dirs.shipped)).toBe(false);
   });
+  test('a desktop walks the world: the keys and the mouse become the inputs of a tick, and state() shows what they did', async () => {
+    const { page, said } = await worldPage({ device: 'desktop' });
+    const state = () => page.evaluate(() => window.showcase.state());
+    const step = (ticks) => page.evaluate((t) => window.showcase.step(t), ticks);
+    const E = CONFIG.engine;
+    const turnBetween = (a, b) => ((((b.walker.rig.yawDeg - a.walker.rig.yawDeg) % 360) + 540) % 360) - 180;
+    const device = (await page.evaluate(() => window.showcase.info())).world.device;
+    expect(device.name).toBe('desktop');
+    expect(device.used).toBe(false);
+    // The page lists the keys: the same lines as the device's own list.
+    expect(await page.evaluate(() => document.getElementById('keys').textContent.split('\n'))).toEqual(device.keys);
+    expect(device.keys.length).toBeGreaterThan(8);
+
+    // Until a key or the mouse is used, the walker stands.
+    await step(5);
+    expect((await state()).walker.feet).toEqual([0, 0, 0]);
+
+    // W held for two seconds of ticks: straight in at walk.walkSpeedMps, to beside the box.
+    await page.keyboard.down('KeyW');
+    await step(2 * HZ);
+    await page.keyboard.up('KeyW');
+    const walked = await state();
+    expect(walked.walker.feet[2]).toBeCloseTo(-2 * CONFIG.walk.walkSpeedMps, 9);
+    expect(walked.walker.feet[0]).toBeCloseTo(0, 9);
+    await step(HZ / 2);
+    expect((await state()).walker.feet[2]).toBeCloseTo(-2 * CONFIG.walk.walkSpeedMps, 9);
+    expect((await page.evaluate(() => window.showcase.info())).world.device.used).toBe(true);
+
+    // The mouse turns the walker: 100 pixels to the right is a turn to the right in one tick, and then it is over.
+    await page.mouse.move(100, 90);
+    await step(1);
+    const before = await state();
+    await page.mouse.move(200, 70);
+    await step(1);
+    const turned = await state();
+    expect(turnBetween(before, turned)).toBeCloseTo(-100 * E.desktopMouseDegreesPerPixel, 9);
+    // And 20 pixels up tilts the head up: it looks higher than level.
+    expect(turned.walker.head.q).not.toEqual(before.walker.head.q);
+    await step(1);
+    expect(turnBetween(turned, await state())).toBeCloseTo(0, 9);
+
+    // A press closes the main hand, which takes the box it stands by; the next press opens it.
+    expect(turned.slots.small.taken).toBe(false);
+    await page.mouse.down();
+    await page.mouse.up();
+    await step(1);
+    const took = await state();
+    expect(took.walker.grip).toEqual({ main: true, other: false });
+    expect(took.slots.small.taken).toBe(true);
+    expect((await page.evaluate(() => window.showcase.events())).events.map((e) => e.event.kind)).toEqual(['cue']);
+    await page.mouse.down();
+    await page.mouse.up();
+    await page.mouse.down({ button: 'right' });
+    await page.mouse.up({ button: 'right' });
+    await step(1);
+    expect((await state()).walker.grip).toEqual({ main: false, other: true });
+
+    // C held lowers the head; let go, it is back at the eye height.
+    await page.keyboard.down('KeyC');
+    await step(1);
+    expect((await state()).walker.head.p[1]).toBeCloseTo(E.desktopLoweredHeadM, 9);
+    await page.keyboard.up('KeyC');
+    await step(1);
+    const stood = await state();
+    expect(stood.walker.head.p[1]).toBeCloseTo(CONFIG.walk.eyeHeightM, 9);
+
+    // E held: the mouse aims the main hand and the view stays.
+    await page.keyboard.down('KeyE');
+    await page.mouse.move(150, 70);
+    await step(1);
+    await page.keyboard.up('KeyE');
+    const aimed = await state();
+    expect(turnBetween(stood, aimed)).toBeCloseTo(0, 9);
+    expect(aimed.walker.head.q).toEqual(stood.walker.head.q);
+    expect(aimed.walker.hands.main.p).not.toEqual(stood.walker.hands.main.p);
+    expect(aimed.walker.hands.other.p).toEqual(stood.walker.hands.other.p);
+    expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
+  });
 });
 
 /** Makes the graphics side report one refused call, once, after the page has started. */
