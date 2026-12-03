@@ -1942,15 +1942,15 @@
       "wholeTakeNote": "The name of the first whole take: the route from the first area to the end. The build's starting number, set in Phase 2 (addendum 005, rule 23), free to tune.",
       "stays": [
         { "from": "boardwalk.curtain", "act": "cut curtain", "looks": 3 },
-        { "from": "causeway.vines", "act": "cut vines", "looks": 6 },
-        { "from": "gate.vines", "act": "cut vines", "looks": 3 },
-        { "from": "roots.curtains", "act": "cut roots", "looks": 3 },
-        { "from": "roots.murals", "act": "light murals", "looks": 8 },
-        { "from": "flooded.foot", "act": "duck", "looks": 5 },
-        { "from": "sideroom.cell", "act": "read journal", "looks": 8 },
-        { "from": "heart.altar", "act": "cut roots", "looks": 6 }
+        { "from": "causeway.vines", "act": "cut vines", "looks": 9 },
+        { "from": "gate.vines", "act": "cut vines", "looks": 4 },
+        { "from": "roots.curtains", "act": "cut roots", "looks": 4 },
+        { "from": "roots.murals", "act": "light murals", "looks": 12 },
+        { "from": "flooded.foot", "act": "duck", "looks": 7 },
+        { "from": "sideroom.cell", "act": "read journal", "looks": 12 },
+        { "from": "heart.altar", "act": "cut roots", "looks": 9 }
       ],
-      "staysNote": "The named fallback of the length of the play (kit/03-METHOD.md, The performer): more time at what already stands. Each row is one stop of the outline (the state of the table the act leaves from, and the act) and how many looks the performer takes there after it: the curtain and the vines and roots cut, the causeway heads, the murals, the pool with the head under, the side room with its journal, the tree of the heart. None lies in the fight or in the escape. The build's starting number, set in Phase 2 (addendum 005, rule 23), free to tune.",
+      "staysNote": "The named fallback of the length of the play (kit/03-METHOD.md, The performer): more time at what already stands. Each row is one stop of the outline (the state of the table the act leaves from, and the act) and how many looks the performer takes there after it: the curtain and the vines and roots cut, the causeway heads, the murals, the pool with the head under, the side room with its journal, the tree of the heart. None lies in the fight or in the escape. The named fallback of kit/03-METHOD.md, line 292, was taken a second time on Dec 3, 2026 (the lead's word of 6:54 AM MT), by 18 looks more at stops that had a row: the murals 4 (8 to 12), the journal of the side room 4 (8 to 12), the causeway heads 3 (6 to 9), the tree of the heart 3 (6 to 9), the pool with the head under 2 (5 to 7), the vines of the gate 1 (3 to 4), the roots of the hall 1 (3 to 4). No row, stop or key was added. The build's starting number, set in Phase 2 (addendum 005, rule 23), free to tune.",
       "logPaceShare01": 0.95,
       "logPaceShare01Note": "The share of the walking speed the performer plans the pass of the three logs along the wall at, so that he can lengthen or shorten his steps to hold the start he chose. The build's starting number, set in Phase 2 (addendum 005, rule 23), free to tune.",
       "logPaceGainPerM": 1.5,
