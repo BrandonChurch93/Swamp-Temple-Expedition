@@ -34,7 +34,8 @@ uniform vec3 uSfDark;
 uniform vec4 uSfGrain;
 uniform vec4 uSfMore;
 uniform vec3 uSfMoss;
-uniform vec3 uSfLichen;
+uniform vec4 uSfLichen;
+uniform vec3 uSfSheet;
 uniform vec4 uSfPatch;
 uniform vec4 uSfMossWhere;
 uniform vec4 uSfWet;
@@ -125,13 +126,14 @@ if (uSfOn > 0.5 && uLookPlain < 0.5) {
   #endif
   #ifdef USE_MAP
     // A colour sheet of the maker's: the surface's own colour is the sheet's, and so are its seams.
-    sfAlbedo = texture2D(map, vMapUv).rgb;
+    sfAlbedo = texture2D(map, vMapUv).rgb * uSfSheet;
     sfSeam = 0.0;
   #endif
   float sfRough = uSfMore.w;
-  // Lichen: pale specks on what has stood long in the air.
-  float sfLichen = smoothstep(0.6, 0.7, sfFbm(sfP / uSfPatch.z + 17.0)) * uSfMore.z * (1.0 - smoothstep(0.1, 0.6, sfWide / uSfPatch.z));
-  sfAlbedo = mix(sfAlbedo, uSfLichen * (0.7 + 0.6 * sfFine), sfLichen);
+  // Lichen: pale specks on what has stood long in the air. Where a pixel is wider than a speck the specks go to their mean:
+  // the share of the surface they cover, so that a stone keeps its pale tone far off.
+  float sfLichen = mix(smoothstep(0.6, 0.7, sfFbm(sfP / uSfPatch.z + 17.0)), uSfLichen.w, smoothstep(0.1, 0.6, sfWide / uSfPatch.z)) * uSfMore.z;
+  sfAlbedo = mix(sfAlbedo, uSfLichen.rgb * (0.7 + 0.6 * sfFine), sfLichen);
   // Moss: where a face looks up, near the water, and where the model's own mask (red) says so.
   float sfLow = 1.0 - smoothstep(0.0, uSfMossWhere.z, sfOverWater);
   float sfField = sfFbm(sfP / uSfPatch.x + 31.0) + uSfMossWhere.x * sfN.y + uSfMossWhere.y * sfLow + uSfPatch.y * sfMask.r + uSfMore.y - 1.0;
@@ -214,7 +216,8 @@ export function surfaceMaterial(name: string | null, look: LookNumbers, facts: S
     uSfGrain: { value: n ? new THREE.Vector4(n.grainM[0], n.grainM[1], n.furrow01, n.reliefM) : new THREE.Vector4(1, 1, 0, 0) },
     uSfMore: { value: n ? new THREE.Vector4(n.seamM, n.moss01, n.lichen01, n.roughness01) : new THREE.Vector4(0, 0, 0, look.standIn.roughness01) },
     uSfMoss: { value: new THREE.Vector3(...s.mossColour) },
-    uSfLichen: { value: new THREE.Vector3(...s.lichenColour) },
+    uSfLichen: { value: new THREE.Vector4(...s.lichenColour, s.lichenFarShare01) },
+    uSfSheet: { value: new THREE.Vector3(...(n ? n.sheetTint : [1, 1, 1])) },
     uSfPatch: { value: new THREE.Vector4(s.mossPatchM, s.mossMask01, s.lichenM, s.fineM) },
     uSfMossWhere: { value: new THREE.Vector4(s.mossUp, s.mossLow, s.mossLowM, s.mossEdge) },
     uSfWet: { value: new THREE.Vector4(s.wetBandM, s.wetDarken01, s.wetRoughness01, s.hollowDarken01) },

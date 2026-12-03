@@ -47,7 +47,7 @@ export interface LookNumbers {
   dust: { perCubicM: number; sizeM: number; brightness: number };
   standIn: { albedo01: number; roughness01: number };
   surfaces: {
-    mossColour: Triple; lichenColour: Triple; mossPatchM: number; lichenM: number; fineM: number; mossUp: number; mossLow: number; mossLowM: number; mossEdge: number; mossMask01: number;
+    mossColour: Triple; lichenColour: Triple; mossPatchM: number; lichenM: number; fineM: number; mossUp: number; mossLow: number; mossLowM: number; mossEdge: number; mossMask01: number; lichenFarShare01: number;
     wetBandM: number; wetDarken01: number; wetRoughness01: number; hollowDarken01: number; furrowWidth01: number; plankVary01: number; seamWidth01: number; seamFaceSin: number;
     /** The sheets a maker lays beside a unit's models (./maps.ts). */
     sheets: { tableFile: string; alphaCut01: number; anisotropy: number };
@@ -61,6 +61,8 @@ export interface SurfaceNumbers {
   colour: Triple; darkColour: Triple; roughness01: number; grainM: readonly [number, number]; furrow01: number; reliefM: number; seamM: number; moss01: number; lichen01: number;
   /** How much of a metal it is, and the light it gives by itself (0 for everything but a flame and a firefly). */
   metal01: number; glow: number;
+  /** What a maker's colour sheet is multiplied by on this surface. */
+  sheetTint: Triple;
 }
 
 const isRecord = (v: unknown): v is Record<string, unknown> => v !== null && typeof v === 'object' && !Array.isArray(v);
@@ -177,7 +179,7 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
     const s = byName.child(name);
     return {
       colour: s.triple('colour'), darkColour: s.triple('darkColour'), roughness01: s.number('roughness01'), grainM: s.pair('grainM'), furrow01: s.number('furrow01'),
-      reliefM: s.number('reliefM'), seamM: s.number('seamM'), moss01: s.number('moss01'), lichen01: s.number('lichen01'), metal01: s.number('metal01'), glow: s.number('glow'),
+      reliefM: s.number('reliefM'), seamM: s.number('seamM'), moss01: s.number('moss01'), lichen01: s.number('lichen01'), metal01: s.number('metal01'), glow: s.number('glow'), sheetTint: s.triple('sheetTint'),
     };
   };
   const whole = (r: Reader, key: string, least: number): number => {
@@ -231,7 +233,7 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
     standIn: { albedo01: standIn.number('albedo01'), roughness01: standIn.number('roughness01') },
     surfaces: {
       mossColour: surfaces.triple('mossColour'), lichenColour: surfaces.triple('lichenColour'), mossPatchM: surfaces.number('mossPatchM'), lichenM: surfaces.number('lichenM'),
-      fineM: surfaces.number('fineM'), mossUp: surfaces.number('mossUp'), mossLow: surfaces.number('mossLow'), mossLowM: surfaces.number('mossLowM'), mossEdge: surfaces.number('mossEdge'), mossMask01: surfaces.number('mossMask01'),
+      fineM: surfaces.number('fineM'), mossUp: surfaces.number('mossUp'), mossLow: surfaces.number('mossLow'), mossLowM: surfaces.number('mossLowM'), mossEdge: surfaces.number('mossEdge'), mossMask01: surfaces.number('mossMask01'), lichenFarShare01: surfaces.number('lichenFarShare01'),
       wetBandM: surfaces.number('wetBandM'), wetDarken01: surfaces.number('wetDarken01'), wetRoughness01: surfaces.number('wetRoughness01'), hollowDarken01: surfaces.number('hollowDarken01'),
       furrowWidth01: surfaces.number('furrowWidth01'), plankVary01: surfaces.number('plankVary01'), seamWidth01: surfaces.number('seamWidth01'), seamFaceSin: surfaces.number('seamFaceSin'),
       sheets: { tableFile: sheets.text('tableFile'), alphaCut01: sheets.number('alphaCut01'), anisotropy: sheets.number('anisotropy') },

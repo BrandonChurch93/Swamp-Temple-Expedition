@@ -145,4 +145,19 @@ describe('the masks of a surface', () => {
     expect(shader.fragmentShader).toMatch(/sfGp = [^;]*sfG \* \(sfAlong \/ uSfGrain\.x \+ sfSlide\);/);
     expect(shader.fragmentShader).not.toMatch(/sfGp = [^;]*sfPlank/);
   });
+
+  it('keep the pale tone of the lichen far off, by the share of the look file, where a pixel is wider than a speck', () => {
+    expect((shader.uniforms.uSfLichen.value as THREE.Vector4).w).toBe(look.surfaces.lichenFarShare01);
+    expect(look.surfaces.lichenFarShare01).toBeGreaterThan(0);
+    expect(shader.fragmentShader).toMatch(/sfLichen = mix\(smoothstep\([^;]*, uSfLichen\.w, smoothstep\([^;]*sfWide \/ uSfPatch\.z\)\) \* uSfMore\.z;/);
+  });
+
+  it('multiply a colour sheet of the maker by the tint the look file gives the surface, and by nothing else', () => {
+    const name = surfaceNames(look).find((n) => look.surfaces.byName[n].sheetTint.some((t) => t !== 1))!;
+    const tinted = surfaceMaterial(name, look, { seed: config.seed, waterY: 0, pass }, 'up');
+    const got = { uniforms: {} as Record<string, { value: THREE.Vector3 }>, vertexShader: THREE.ShaderLib.standard.vertexShader, fragmentShader: THREE.ShaderLib.standard.fragmentShader };
+    tinted.onBeforeCompile(got as never, null as never);
+    expect(got.uniforms.uSfSheet.value.toArray()).toEqual([...look.surfaces.byName[name].sheetTint]);
+    expect(got.fragmentShader).toMatch(/sfAlbedo = texture2D\(map, vMapUv\)\.rgb \* uSfSheet;/);
+  });
 });
