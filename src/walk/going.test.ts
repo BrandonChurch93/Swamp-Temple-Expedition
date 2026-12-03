@@ -8,7 +8,7 @@ import { awayFrom, moveToward } from './drive.ts';
 import { readWalkSources } from './sources-node.ts';
 import { makeState, makeWorld, presetPlace, setBackPresets, stepState, stillInputs } from './state.ts';
 import { actsFrom } from './step.ts';
-import { allSetBacks, allStates, buildWalkTable } from './table.ts';
+import { allActs, allSetBacks, allStates, buildWalkTable } from './table.ts';
 import { spot, testGround, wayFloor } from './testworld.ts';
 import type { SetBackRow } from './types.ts';
 
@@ -116,6 +116,32 @@ describe('the table goes with the walker', () => {
     }
     // Each system was asked to put back the room of the point, every time.
     expect((s.slots.test as { backs: string[] }).backs).toEqual(rooms.slice(1).flatMap((r) => [r.to, r.to, r.to]));
+  });
+
+  it('the side room is entered from the ledge at any count of rings pulled, and left to the state he came from (kit/02-SUBJECT.md, The route, area 7)', () => {
+    // The side way of the outline names the verbs; the states of the room it leaves are found from the table.
+    const aside = allActs(table).filter((a) => a.by === 'walker' && a.thing === undefined && a.area !== states.find((s) => s.id === a.to)!.area && table.areas.find((x) => x.area === states.find((s) => s.id === a.to)!.area)!.optional.some((o) => o.verb === a.verb));
+    const room = table.areas.find((x) => x.area === aside[0].area)!;
+    const ledge = room.states.filter((s) => s.place === undefined);
+    expect(ledge.length).toBeGreaterThan(2);
+    expect(aside.map((a) => a.from)).toEqual(ledge.map((s) => s.id));
+    expect(new Set(aside.map((a) => a.to)).size).toBe(ledge.length);
+    for (const a of aside) {
+      // In the cell, and with the journal read: each way back leads to the state he left, its catches as they were.
+      const backs = actsFrom(table, a.to).filter((x) => x.thing === undefined);
+      expect(backs.map((x) => x.to)).toEqual([a.from]);
+      const read = actsFrom(table, a.to).find((x) => x.thing !== undefined)!;
+      expect(actsFrom(table, read.to).filter((x) => x.thing === undefined).map((x) => x.to)).toEqual([a.from]);
+    }
+    // A place of the cell sets none of them off from a state that has no such act: here, the table's first state.
+    const base = presetPlace(sources, 'start');
+    const [x, z] = spot(base, 2, 0);
+    const ground = testGround(base, rise);
+    for (const a of aside) ground.places.push({ state: a.to, shape: { kind: 'box', centre: [x, base.p[1], z], size: [1, 4, 1], turnYDeg: base.yawDeg } });
+    const w = makeWorld(sources, [{ name: 'test', ground: () => ground, make: () => null, step: (slot) => slot }]);
+    let s = makeState(w, cfg.seed, 'start');
+    for (let n = 0; n < 3 * hz; n += 1) s = stepState(w, s, { ...stillInputs(w), move: { forward: 1, right: 0, run: false } }).state;
+    expect(s.walker.table.at).toBe(table.first);
   });
 
   it('a going happens when the feet come into its place, with its cues, and at no other tick', () => {

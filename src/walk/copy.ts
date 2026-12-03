@@ -77,6 +77,7 @@ function actLine(r: ActRow, table: WalkTable): string {
   if (given && given.hands > 1) parts.push('both hands free: what they hold is stowed or set down first');
   let line = r.from === r.to ? `${actName(r)}: the walker stays in ${code(r.from)}.` : `${actName(r)}: leads to ${code(r.to)}.`;
   if (parts.length) line += ` It asks for ${parts.join('; ')}.`;
+  if (r.line) line += ` It is the passing of the line through a set-back point, across the way, going ${r.line === 'out' ? 'out' : 'back'}: the walk sets it off from where the walker's feet are.`;
   if (given) line += ` It puts the ${given.id} in the hand${given.hands > 1 ? 's' : ''}.`;
   if (r.uses) line += ` The ${r.uses} stays there and is not carried on.`;
   if (r.hits) line += ` It is a hit on the ${r.hits}; at the last hit it leads to ${code(r.toWhenDown ?? r.to)}.`;
@@ -247,21 +248,42 @@ function noEventLines(table: WalkTable): string[] {
 
 const tellOf = (table: WalkTable): Told => ({ rows: outlineRows(table), acts: new Map(allActs(table).map((r) => [r.id, r])), words: new Map() });
 
-/** The lines of the kit that the table leaves to Phase 2, each looked up by the words it starts with. */
-const LATER: { what: string; from: string; to?: string }[] = [
-  { what: 'The timing of the logs: what counts as passable, and the check that is run on it', from: 'A log can be dodged or cut down.', to: '- The check is run in Phase 2 on stand-in logs' },
-  { what: 'The timing of the spider\'s strike', from: 'The spider shows each strike before it comes' },
-  { what: 'The timing of the water, of the round door and of what falls in the escape', from: '- The water gets the walker when it closes over his eyes', to: '- Nothing that falls in the escape lands on the walker' },
-  { what: 'Whether a walker who waits in the escape is caught: the table has no row for it', from: '- The water gains on a walker who stops or turns back' },
-  { what: 'The metres of the pick-up messages: the table has their words and what shows and clears them, and no distance', from: '- The way forward stays shut until the walker has them all', to: '- Dropped: after `messages.dropSeconds`' },
-  { what: 'How far the stone disc is turned before it locks: a number for the config. The table has the turning as one act with a length, and no measure of it', from: '| Finds, carries, fits and turns the stone disc' },
-  { what: 'The rows of the side room from the ledge at every count of rings pulled', from: '- Area 7: The stair comes down into waist-deep water' },
+/** The lines of the kit that the table of Phase 1 left to Phase 2, each looked up by the words it starts with, and where each stands now. */
+const LATER: { what: string; from: string; to?: string; now: string }[] = [
+  {
+    what: 'The timing of the logs: what counts as passable, and the check that is run on it', from: 'A log can be dodged or cut down.', to: '- The check is run in Phase 2 on stand-in logs',
+    now: 'the check is `src/walk/logs.test.ts`, on stand-in logs until the unit\'s own swing is handed in. It is given the swing\'s time and phase, the reach of the spikes and the walker\'s line from `walk.build` (`logSwingSeconds`, `logSwingPhaseTurns`, `logSpikeReachM`, `logLineSide`, `logLineGapFromWallM`, `logLineStepInAlongM`), and the swing\'s width from `world/layout.json`',
+  },
+  {
+    what: 'The timing of the spider\'s strike', from: 'The spider shows each strike before it comes',
+    now: 'the drop after a set-back is `walk.build.spiderDropAfterReturnSeconds`, read by `spiderDropTicks` in `src/walk/timing.ts`. How long the spider rears before a strike is the creature\'s own, in `src/creatures/`, and is not in the walk',
+  },
+  {
+    what: 'The timing of the water, of the round door and of what falls in the escape', from: '- The water gets the walker when it closes over his eyes', to: '- Nothing that falls in the escape lands on the walker',
+    now: 'the rule of the water\'s rise is `standingRiseMps` and `waterNext` in `src/walk/timing.ts`, with `walk.build.escapeWaterStandingTimes` and `walk.build.escapeWaterHeldBelowEyesM`; the escape\'s unit calls it for each room with the room\'s own time. The round door and what falls are mechanisms of the unit\'s own folder, and their timing is not in the walk',
+  },
+  {
+    what: 'Whether a walker who waits in the escape is caught', from: '- The water gains on a walker who stops or turns back',
+    now: 'he is. The table has no row for it, because no set-back leads to a state of its own obstacle; the walk does it: a walker who stands on a set-back point with its room\'s water over his eyes is put back on that point, and the room is put back (`src/walk/state.ts`, `src/walk/going.test.ts`)',
+  },
+  {
+    what: 'The metres of the pick-up messages', from: '- The way forward stays shut until the walker has them all', to: '- Dropped: after `messages.dropSeconds`',
+    now: '`wordsPlace` in `src/walk/words.ts` reads `messages.dropFarM` and `messages.readDistanceM` from the table\'s numbers and says where the dropped words show',
+  },
+  {
+    what: 'How far the stone disc is turned before it locks: a number for the config. The table has the turning as one act with a length, and no measure of it', from: '| Finds, carries, fits and turns the stone disc',
+    now: 'still open: the measure belongs to the mechanism of the gate, in its unit\'s folder, which reports the act `turn` to the table when the disc locks',
+  },
+  {
+    what: 'The rows of the side room from the ledge at every count of rings pulled', from: '- Area 7: The stair comes down into waist-deep water',
+    now: 'the table has them: the side room is entered from every state of the flooded room in which the walker stands on the ledge, and he comes back to the state he left',
+  },
 ];
 
 function laterLines(subject: string): string[] {
   const lines = subject.split('\n');
   const at = (words: string) => { const i = lines.findIndex((l) => l.startsWith(words)); return i < 0 ? fail(`no line of ${SUBJECT_FILE} starts with "${words}".`) : i + 1; };
-  return LATER.map((l) => `- ${l.what} (${SUBJECT_FILE}, ${l.to === undefined ? `line ${at(l.from)}` : `lines ${at(l.from)} to ${at(l.to)}`}).`);
+  return LATER.map((l) => `- ${l.what} (${SUBJECT_FILE}, ${l.to === undefined ? `line ${at(l.from)}` : `lines ${at(l.from)} to ${at(l.to)}`}). Now: ${l.now}.`);
 }
 
 /** Every marked row of the table, as the lines of the copy name them. */
@@ -321,7 +343,7 @@ export function renderCopy(table: WalkTable, subject: string): string {
   out.push(...everywhereSection(table, subject, told));
   out.push('## Every open point, in route order', '');
   out.push(...openPoints(table, subject), '');
-  out.push('## Left for Phase 2', '', 'For the owner of the moving. These lines of the kit are not in the table, or only in part:', '');
+  out.push('## Left for Phase 2, and where each stands', '', 'These lines of the kit were not in the table of Phase 1, or only in part. Each is followed by where it stands now, in the moving walk:', '');
   out.push(...laterLines(subject), '');
   out.push(...noEventLines(table));
   return out.join('\n');

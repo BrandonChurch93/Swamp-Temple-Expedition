@@ -99,6 +99,14 @@ export class AreaBuilder {
     return id;
   }
 
+  /** The states of an area written before this one that are places of their own (none that shares another's place), in the order written. */
+  placesOf(unit: string): string[] {
+    const id = this.t.unit(unit);
+    const list = [...this.t.states.values()].filter((s) => s.unit === id && s.place === undefined).map((s) => s.id);
+    if (list.length === 0) fail(`no state of \`${unit}\` is written before area ${this.rows.area}.`);
+    return list;
+  }
+
   private row(by: 'walker' | 'danger', from: string, verb: string, to: string, o: ActOptions): ActRow {
     const fromRow = this.t.states.get(from) ?? fail(`an act leaves \`${from}\`, which is no state.`);
     if (!this.t.states.has(to)) fail(`an act goes to \`${to}\`, which is no state.`);

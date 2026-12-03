@@ -2,7 +2,7 @@
 
 This file is made from the data under `src/walk/` by `node src/walk/write-copy.mjs`. It is not written by hand: a test fails when it is stale.
 
-The table has 11 areas, 64 states, 100 acts, 39 mechanisms, 9 set-backs, 8 messages, 29 creature beats, 9 acts that change no state. The walk starts in `landing.boat` and ends in `escape.away`.
+The table has 11 areas, 72 states, 116 acts, 39 mechanisms, 9 set-backs, 8 messages, 29 creature beats, 9 acts that change no state. The walk starts in `landing.boat` and ends in `escape.away`.
 
 The start of the walk. Before the walker's first act: the boat comes in to the dock, and its bow nudges it. Cue: B01 "Bow nudges the dock".
 
@@ -410,6 +410,14 @@ What the walker does to move on:
   - `pull ring 1` (`flooded.catch3:pull:ring 1`): leads to `flooded.foot`. It is out of its turn. Cues: F15 "Head goes under", M13 "Ring grabbed", M18 "Ring pulled under water", M15 "Ring let go" and F16 "Head comes up".
   - `pull ring 2` (`flooded.catch3:pull:ring 2`): leads to `flooded.foot`. It is out of its turn. Cues: M13 "Ring grabbed", M14 "Ring pulled" and M15 "Ring let go".
   - `pull ring 3` (`flooded.catch3:pull:ring 3`): leads to `flooded.foot`. It is out of its turn. Cues: M13 "Ring grabbed", M14 "Ring pulled" and M15 "Ring let go".
+- In `flooded.foot`:
+  - `turn aside` (`flooded.foot:turn aside`): leads to `sideroom.cellFoot`.
+- In `flooded.catch1`:
+  - `turn aside` (`flooded.catch1:turn aside`): leads to `sideroom.cellCatch1`.
+- In `flooded.catch2`:
+  - `turn aside` (`flooded.catch2:turn aside`): leads to `sideroom.cellCatch2`.
+- In `flooded.catch3`:
+  - `turn aside` (`flooded.catch3:turn aside`): leads to `sideroom.cellCatch3`.
 - In `flooded.open`:
   - `turn aside` (`flooded.open:turn aside`): leads to `sideroom.cell`.
   - `walk` (`flooded.open:walk`): leads to `heart.chamber`.
@@ -433,18 +441,45 @@ Open points:
 
 - The act `pull ring 1` (`flooded.under:pull:ring 1`) and the mechanism "Ring heads and the far door": point 3 (kit/02-SUBJECT.md, lines 445 and 469). The reading taken: 4 rings; the table takes their turn from the order of the stops of the path in world/layout.json, which stands for the order the murals show. Nothing in the table asks that the murals were uncovered first. The kit leaves it open; this reading is the table's.
 - An act out of its turn (`pull`) and the mechanism "Ring heads and the far door": "the manager's call on a ring pulled out of its turn, Dec 2, 2026, 10:03 PM MT, as the lead passed it on, and inside it the lead's ruling of 10:05 PM MT on the ring let go" (kit/02-SUBJECT.md, lines 102 and 106). The reading taken: the manager's call: a ring pulled in its turn drops its catch, and the catch holds. A ring pulled out of its turn lets every catch go at once, and the order starts again from the first ring. Nothing else happens: no flash, no set-back, no message. A right ring answers with its catch, so a walker who never read the murals still gets through by trying, and nobody is stuck. The lead's ruling inside it: a ring runs back into its head when the hand lets go, right or wrong; what a right pull leaves behind is its catch, so the state of the room is the count of catches that hold. It stands as named, beside the lines of the kit it reads.
-- The act `turn aside` (`flooded.open:turn aside`): "the side room's doorway is on the ledge: a mark of the table's for Phase 2" (kit/02-SUBJECT.md, line 83). The reading taken: the side room is entered from the ledge at any count of rings pulled; the table has its rows from the last ring state only, and the rows from the others come in Phase 2. The mark is the table's own, beside the line of the kit it reads.
 - The mechanism "Ring heads and the far door": "the manager's call on the far door, Dec 2, 2026, 10:26 PM MT, as the lead passed it on" (kit/02-SUBJECT.md, line 102). The reading taken: the cue's words follow the layout. world/layout.json has "Travel: sinks 2.6 m into the floor when the rings are pulled in order", and the cue M19 now reads: "The slab sinks into the floor, and water sluices over its top once it is under the surface." Those are the manager's words for the cue, ahead of the addendum that mends the sound list, which still holds the old ones. The row stays, set off when the last catch holds. It stands as named, beside the lines of the kit it reads.
 
 ## Area 7a · Side room (optional) (`sideroom`)
 
 States:
 
+- `sideroom.cellFoot`: up the steps, out of the water, in the cell, come from `flooded.foot`.
+- `sideroom.readFoot`: the journal read to its last page, come from `flooded.foot`.
+- `sideroom.cellCatch1`: up the steps, out of the water, in the cell, come from `flooded.catch1`.
+- `sideroom.readCatch1`: the journal read to its last page, come from `flooded.catch1`.
+- `sideroom.cellCatch2`: up the steps, out of the water, in the cell, come from `flooded.catch2`.
+- `sideroom.readCatch2`: the journal read to its last page, come from `flooded.catch2`.
+- `sideroom.cellCatch3`: up the steps, out of the water, in the cell, come from `flooded.catch3`.
+- `sideroom.readCatch3`: the journal read to its last page, come from `flooded.catch3`.
 - `sideroom.cell`: up the steps, out of the water, in the cell.
 - `sideroom.read`: the journal read to its last page.
 
 What the walker does to move on:
 
+- In `sideroom.cellFoot`:
+  - `read journal` (`sideroom.cellFoot:read:journal`): leads to `sideroom.readFoot`.
+  - `walk back` (`sideroom.cellFoot:walk back`): leads to `flooded.foot`.
+- In `sideroom.readFoot`:
+  - `walk back` (`sideroom.readFoot:walk back`): leads to `flooded.foot`.
+- In `sideroom.cellCatch1`:
+  - `read journal` (`sideroom.cellCatch1:read:journal`): leads to `sideroom.readCatch1`.
+  - `walk back` (`sideroom.cellCatch1:walk back`): leads to `flooded.catch1`.
+- In `sideroom.readCatch1`:
+  - `walk back` (`sideroom.readCatch1:walk back`): leads to `flooded.catch1`.
+- In `sideroom.cellCatch2`:
+  - `read journal` (`sideroom.cellCatch2:read:journal`): leads to `sideroom.readCatch2`.
+  - `walk back` (`sideroom.cellCatch2:walk back`): leads to `flooded.catch2`.
+- In `sideroom.readCatch2`:
+  - `walk back` (`sideroom.readCatch2:walk back`): leads to `flooded.catch2`.
+- In `sideroom.cellCatch3`:
+  - `read journal` (`sideroom.cellCatch3:read:journal`): leads to `sideroom.readCatch3`.
+  - `walk back` (`sideroom.cellCatch3:walk back`): leads to `flooded.catch3`.
+- In `sideroom.readCatch3`:
+  - `walk back` (`sideroom.readCatch3:walk back`): leads to `flooded.catch3`.
 - In `sideroom.cell`:
   - `read journal` (`sideroom.cell:read:journal`): leads to `sideroom.read`.
   - `walk back` (`sideroom.cell:walk back`): leads to `flooded.open`.
@@ -455,7 +490,7 @@ The outline here: `turn aside` (`flooded.open:turn aside`); `read journal` (`sid
 
 Mechanisms:
 
-- Loose things. Set off by `read journal` (`sideroom.cell:read:journal`). It changes: the journal is picked up and read; its pages turn; it has no pick-up message. Cues: P06 "Journal picked up" and P07 "Journal pages turn".
+- Loose things. Set off by `read journal` (`sideroom.cellFoot:read:journal`), `read journal` (`sideroom.cellCatch1:read:journal`), `read journal` (`sideroom.cellCatch2:read:journal`), `read journal` (`sideroom.cellCatch3:read:journal`) and `read journal` (`sideroom.cell:read:journal`). It changes: the journal is picked up and read; its pages turn; it has no pick-up message. Cues: P06 "Journal picked up" and P07 "Journal pages turn".
 
 Open points:
 
@@ -517,15 +552,15 @@ What the walker does to move on:
 - In `escape.altar`:
   - `run` (`escape.altar:run`): leads to `escape.heart`.
 - In `escape.heart`:
-  - `run` (`escape.heart:run`): leads to `escape.farDoor`.
+  - `run` (`escape.heart:run`): leads to `escape.farDoor`. It is the passing of the line through a set-back point, across the way, going out: the walk sets it off from where the walker's feet are.
 - In `escape.farDoor`:
   - `run` (`escape.farDoor:run`): leads to `escape.flooded`.
 - In `escape.flooded`:
-  - `run` (`escape.flooded:run`): leads to `escape.stairTop`.
+  - `run` (`escape.flooded:run`): leads to `escape.stairTop`. It is the passing of the line through a set-back point, across the way, going out: the walk sets it off from where the walker's feet are.
 - In `escape.stairTop`:
   - `run` (`escape.stairTop:run`): leads to `escape.roots`.
 - In `escape.roots`:
-  - `run` (`escape.roots:run`): leads to `escape.hallDoor`.
+  - `run` (`escape.roots:run`): leads to `escape.hallDoor`. It is the passing of the line through a set-back point, across the way, going out: the walk sets it off from where the walker's feet are.
 - In `escape.hallDoor`:
   - `run` (`escape.hallDoor:run`): leads to `escape.logrun`.
 - In `escape.logrun`:
@@ -537,23 +572,23 @@ What the walker does to move on:
 - In `escape.boat`:
   - `look back` (`escape.boat:look back`): leads to `escape.away`. It asks for idol in a hand.
 - In `escape.farDoor`:
-  - `turn back` (`escape.farDoor:turn back`): leads to `escape.behindFarDoor`.
+  - `turn back` (`escape.farDoor:turn back`): leads to `escape.behindFarDoor`. It is the passing of the line through a set-back point, across the way, going back: the walk sets it off from where the walker's feet are.
 - In `escape.flooded`:
-  - `turn back` (`escape.flooded:turn back`): leads to `escape.behindFarDoor`.
+  - `turn back` (`escape.flooded:turn back`): leads to `escape.behindFarDoor`. It is the passing of the line through a set-back point, across the way, going back: the walk sets it off from where the walker's feet are.
 - In `escape.behindFarDoor`:
-  - `run` (`escape.behindFarDoor:run`): leads to `escape.farDoor`.
+  - `run` (`escape.behindFarDoor:run`): leads to `escape.farDoor`. It is the passing of the line through a set-back point, across the way, going out: the walk sets it off from where the walker's feet are.
 - In `escape.stairTop`:
-  - `turn back` (`escape.stairTop:turn back`): leads to `escape.behindStairTop`.
+  - `turn back` (`escape.stairTop:turn back`): leads to `escape.behindStairTop`. It is the passing of the line through a set-back point, across the way, going back: the walk sets it off from where the walker's feet are.
 - In `escape.roots`:
-  - `turn back` (`escape.roots:turn back`): leads to `escape.behindStairTop`.
+  - `turn back` (`escape.roots:turn back`): leads to `escape.behindStairTop`. It is the passing of the line through a set-back point, across the way, going back: the walk sets it off from where the walker's feet are.
 - In `escape.behindStairTop`:
-  - `run` (`escape.behindStairTop:run`): leads to `escape.stairTop`.
+  - `run` (`escape.behindStairTop:run`): leads to `escape.stairTop`. It is the passing of the line through a set-back point, across the way, going out: the walk sets it off from where the walker's feet are.
 - In `escape.hallDoor`:
-  - `turn back` (`escape.hallDoor:turn back`): leads to `escape.behindHallDoor`.
+  - `turn back` (`escape.hallDoor:turn back`): leads to `escape.behindHallDoor`. It is the passing of the line through a set-back point, across the way, going back: the walk sets it off from where the walker's feet are.
 - In `escape.logrun`:
-  - `turn back` (`escape.logrun:turn back`): leads to `escape.behindHallDoor`.
+  - `turn back` (`escape.logrun:turn back`): leads to `escape.behindHallDoor`. It is the passing of the line through a set-back point, across the way, going back: the walk sets it off from where the walker's feet are.
 - In `escape.behindHallDoor`:
-  - `run` (`escape.behindHallDoor:run`): leads to `escape.hallDoor`.
+  - `run` (`escape.behindHallDoor:run`): leads to `escape.hallDoor`. It is the passing of the line through a set-back point, across the way, going out: the walk sets it off from where the walker's feet are.
 
 The outline here: `stow machete` (the hands); `take idol` (`heart.freed:take:idol`); `run` (`escape.altar:run`); `run` (`escape.heart:run`); `run` (`escape.farDoor:run`); `run` (`escape.flooded:run`); `run` (`escape.stairTop:run`); `run` (`escape.roots:run`); `run` (`escape.hallDoor:run`); `squeeze through gap` (`escape.logrun:squeeze through:gap`); `run` (`escape.forecourt:run`); `board boat` (`escape.flight:board:boat`); `look back` (`escape.boat:look back`).
 
@@ -604,10 +639,10 @@ Open points:
 
 These rows are a kind of their own. Each is an act of the walker's that the world answers and that leaves the state as it was: the step of the table gives the walker back unchanged, with the cues. Where the cue depends on what a thing meets, the row names every cue, and the world gives the one of what was met, at the place of contact. No state of the table holds a ground kind.
 
-- `close journal` (`free:close:journal`): the journal is shut. It holds in `sideroom.read`; `world/inventory.json` has it as "Loose things". It asks for the journal in a hand, open. What answers, in the kit's words (kit/02-SUBJECT.md, line 237: "Pages turn. Its last page warns against taking the idol"). Cue: P08 "Journal closed". The state stays as it was.
-- `pick up old tools` (`free:pick up:old tools`): one of the old iron tools of the camp is picked up. It holds in `sideroom.cell` and `sideroom.read`; `world/inventory.json` has it as "Loose things". It asks for a free hand. What answers, in the kit's words (kit/02-SUBJECT.md, line 246: "Things the walker does not need can be picked up, carried, dropped and thrown. They fall, roll, float or break like the real thing at its real weight, on the fixed clock (`kit/05-ARCHITECTURE.md`, Determinism)."). Cue: P09 "Old iron tools". The state stays as it was.
-- `drop old tools` (`free:drop:old tools`): an old iron tool is dropped or put down. It holds in `sideroom.cell` and `sideroom.read`; `world/inventory.json` has it as "Loose things". It asks for an old tool in a hand. What answers, in the kit's words (kit/02-SUBJECT.md, line 246: "Things the walker does not need can be picked up, carried, dropped and thrown. They fall, roll, float or break like the real thing at its real weight, on the fixed clock (`kit/05-ARCHITECTURE.md`, Determinism)."). Cue: P09 "Old iron tools". The state stays as it was.
-- `shift bones` (`free:shift:bones`): the bones are touched and shift. It holds in `sideroom.cell` and `sideroom.read`; `world/inventory.json` has it as "Loose things". It asks for a hand, or a thing in it. What answers, in the kit's words (kit/02-SUBJECT.md, line 246: "Things the walker does not need can be picked up, carried, dropped and thrown. They fall, roll, float or break like the real thing at its real weight, on the fixed clock (`kit/05-ARCHITECTURE.md`, Determinism)."). Cue: P10 "Bones shift". The state stays as it was.
+- `close journal` (`free:close:journal`): the journal is shut. It holds in `sideroom.readFoot`, `sideroom.readCatch1`, `sideroom.readCatch2`, `sideroom.readCatch3` and `sideroom.read`; `world/inventory.json` has it as "Loose things". It asks for the journal in a hand, open. What answers, in the kit's words (kit/02-SUBJECT.md, line 237: "Pages turn. Its last page warns against taking the idol"). Cue: P08 "Journal closed". The state stays as it was.
+- `pick up old tools` (`free:pick up:old tools`): one of the old iron tools of the camp is picked up. It holds in `sideroom.cellFoot`, `sideroom.cellCatch1`, `sideroom.cellCatch2`, `sideroom.cellCatch3`, `sideroom.cell`, `sideroom.readFoot`, `sideroom.readCatch1`, `sideroom.readCatch2`, `sideroom.readCatch3` and `sideroom.read`; `world/inventory.json` has it as "Loose things". It asks for a free hand. What answers, in the kit's words (kit/02-SUBJECT.md, line 246: "Things the walker does not need can be picked up, carried, dropped and thrown. They fall, roll, float or break like the real thing at its real weight, on the fixed clock (`kit/05-ARCHITECTURE.md`, Determinism)."). Cue: P09 "Old iron tools". The state stays as it was.
+- `drop old tools` (`free:drop:old tools`): an old iron tool is dropped or put down. It holds in `sideroom.cellFoot`, `sideroom.cellCatch1`, `sideroom.cellCatch2`, `sideroom.cellCatch3`, `sideroom.cell`, `sideroom.readFoot`, `sideroom.readCatch1`, `sideroom.readCatch2`, `sideroom.readCatch3` and `sideroom.read`; `world/inventory.json` has it as "Loose things". It asks for an old tool in a hand. What answers, in the kit's words (kit/02-SUBJECT.md, line 246: "Things the walker does not need can be picked up, carried, dropped and thrown. They fall, roll, float or break like the real thing at its real weight, on the fixed clock (`kit/05-ARCHITECTURE.md`, Determinism)."). Cue: P09 "Old iron tools". The state stays as it was.
+- `shift bones` (`free:shift:bones`): the bones are touched and shift. It holds in `sideroom.cellFoot`, `sideroom.cellCatch1`, `sideroom.cellCatch2`, `sideroom.cellCatch3`, `sideroom.cell`, `sideroom.readFoot`, `sideroom.readCatch1`, `sideroom.readCatch2`, `sideroom.readCatch3` and `sideroom.read`; `world/inventory.json` has it as "Loose things". It asks for a hand, or a thing in it. What answers, in the kit's words (kit/02-SUBJECT.md, line 246: "Things the walker does not need can be picked up, carried, dropped and thrown. They fall, roll, float or break like the real thing at its real weight, on the fixed clock (`kit/05-ARCHITECTURE.md`, Determinism)."). Cue: P10 "Bones shift". The state stays as it was.
 - `pick up stone` (`free:pick up:stone`): a loose stone is picked up and carried. It holds in every state; `world/inventory.json` has it as "Loose things". It asks for a free hand, and a loose stone within reach. What answers, in the kit's words (kit/02-SUBJECT.md, line 239: "A stone can be thrown in the water, and ripples spread where it lands"). Cue: P01 "Loose stone picked up". The state stays as it was.
 - `throw stone` (`free:throw:stone`): a stone in the hand is thrown or dropped, and lands. The world gives the cue of what was met, at the place of contact; no state of the table holds a ground kind. It holds in every state; `world/inventory.json` has it as "Loose things". It asks for a loose stone in a hand. What answers, in the kit's words (kit/02-SUBJECT.md, line 246: "Things the walker does not need can be picked up, carried, dropped and thrown. They fall, roll, float or break like the real thing at its real weight, on the fixed clock (`kit/05-ARCHITECTURE.md`, Determinism)."). By what is met: water, P02 "Stone lands in water"; stone, P03 "Stone hits stone and skitters"; wood, P04 "Stone hits wood"; mud, P05 "Stone lands in mud". The state stays as it was.
 - `swing machete` (`free:swing:machete`): the machete is swung at the air, at a wall, at wood, at water or at the reeds by the waterside; a held tool stops at stone, wood and water as the real one would. Nothing that bars the way is cut by it. The world gives the cue of what was met, at the place of contact; no state of the table holds a ground kind. It holds in every state. It asks for the machete in a hand. What answers, in the kit's words (kit/02-SUBJECT.md, line 229: "Cut pieces fall, and float where there is water. A cut rope drops its log"). Cue: H04 "Machete through air". By what is met: reeds, H11 "Cuts reeds"; stone, H12 "Blade on stone"; wood, H13 "Blade bites wood"; water, H14 "Blade through water". The state stays as it was.
@@ -658,7 +693,6 @@ Open points:
 - Area 6. The beats of the bats: point 23 (kit/02-SUBJECT.md, lines 483 and 136). The reading taken: ruled, on the line named here: the burst comes at the first cut into the hanging roots at the near end or as the walker passes them, whichever comes first, and after it one bat now and then crosses high up, in the hall of roots or the log run. Open is only how many, their paths and the timing, which stay the builder's. The last line named rules what sets it off; the point leaves the rest open.
 - Area 7. The act `pull ring 1` (`flooded.under:pull:ring 1`) and the mechanism "Ring heads and the far door": point 3 (kit/02-SUBJECT.md, lines 445 and 469). The reading taken: 4 rings; the table takes their turn from the order of the stops of the path in world/layout.json, which stands for the order the murals show. Nothing in the table asks that the murals were uncovered first. The kit leaves it open; this reading is the table's.
 - Area 7. An act out of its turn (`pull`) and the mechanism "Ring heads and the far door": "the manager's call on a ring pulled out of its turn, Dec 2, 2026, 10:03 PM MT, as the lead passed it on, and inside it the lead's ruling of 10:05 PM MT on the ring let go" (kit/02-SUBJECT.md, lines 102 and 106). The reading taken: the manager's call: a ring pulled in its turn drops its catch, and the catch holds. A ring pulled out of its turn lets every catch go at once, and the order starts again from the first ring. Nothing else happens: no flash, no set-back, no message. A right ring answers with its catch, so a walker who never read the murals still gets through by trying, and nobody is stuck. The lead's ruling inside it: a ring runs back into its head when the hand lets go, right or wrong; what a right pull leaves behind is its catch, so the state of the room is the count of catches that hold. It stands as named, beside the lines of the kit it reads.
-- Area 7. The act `turn aside` (`flooded.open:turn aside`): "the side room's doorway is on the ledge: a mark of the table's for Phase 2" (kit/02-SUBJECT.md, line 83). The reading taken: the side room is entered from the ledge at any count of rings pulled; the table has its rows from the last ring state only, and the rows from the others come in Phase 2. The mark is the table's own, beside the line of the kit it reads.
 - Area 7. The mechanism "Ring heads and the far door": "the manager's call on the far door, Dec 2, 2026, 10:26 PM MT, as the lead passed it on" (kit/02-SUBJECT.md, line 102). The reading taken: the cue's words follow the layout. world/layout.json has "Travel: sinks 2.6 m into the floor when the rings are pulled in order", and the cue M19 now reads: "The slab sinks into the floor, and water sluices over its top once it is under the surface." Those are the manager's words for the cue, ahead of the addendum that mends the sound list, which still holds the old ones. The row stays, set off when the last catch holds. It stands as named, beside the lines of the kit it reads.
 - Area 7a. The mechanism "Loose things": point 17 (kit/02-SUBJECT.md, lines 459 and 482). The reading taken: what the handwriting says has no ruling; the table holds only that its last page warns against taking the idol. The kit leaves it open; this reading is the table's.
 - Area 9. The state `escape.logrun`: point 6 (kit/02-SUBJECT.md, lines 448 and 472). The reading taken: the escape passes through the log run; the logs are not a trap. The kit rules it so.
@@ -673,17 +707,17 @@ Open points:
 - The beds. The bed A17 "Collapse rumble": "a reading of the table's on where a bed of the escape starts and ends, which the lead ruled on Dec 2, 2026, 10:48 PM MT to be marked" (kit/02-SUBJECT.md, line 105). The reading taken: the sound list names no event that ends this bed. The temple still sinks once the walker is outside, so the table lets the rumble run on, and ends it at the last look back, where the bed of the end starts. The mark is the table's own, beside the line of the kit it reads.
 - The beds. The bed A19 "After": "a reading of the table's on where a bed of the escape starts and ends, which the lead ruled on Dec 2, 2026, 10:48 PM MT to be marked" (kit/02-SUBJECT.md, line 105). The reading taken: the sound list has A19 "After": "Night swamp settling, disturbed water going calm. The last look back.". The table starts it at the act of the last look back, and it runs to the end of the walk. The mark is the table's own, beside the line of the kit it reads.
 
-## Left for Phase 2
+## Left for Phase 2, and where each stands
 
-For the owner of the moving. These lines of the kit are not in the table, or only in part:
+These lines of the kit were not in the table of Phase 1, or only in part. Each is followed by where it stands now, in the moving walk:
 
-- The timing of the logs: what counts as passable, and the check that is run on it (kit/02-SUBJECT.md, lines 276 to 288).
-- The timing of the spider's strike (kit/02-SUBJECT.md, line 292).
-- The timing of the water, of the round door and of what falls in the escape (kit/02-SUBJECT.md, lines 307 to 311).
-- Whether a walker who waits in the escape is caught: the table has no row for it (kit/02-SUBJECT.md, line 308).
-- The metres of the pick-up messages: the table has their words and what shows and clears them, and no distance (kit/02-SUBJECT.md, lines 326 to 327).
-- How far the stone disc is turned before it locks: a number for the config. The table has the turning as one act with a length, and no measure of it (kit/02-SUBJECT.md, line 234).
-- The rows of the side room from the ledge at every count of rings pulled (kit/02-SUBJECT.md, line 83).
+- The timing of the logs: what counts as passable, and the check that is run on it (kit/02-SUBJECT.md, lines 276 to 288). Now: the check is `src/walk/logs.test.ts`, on stand-in logs until the unit's own swing is handed in. It is given the swing's time and phase, the reach of the spikes and the walker's line from `walk.build` (`logSwingSeconds`, `logSwingPhaseTurns`, `logSpikeReachM`, `logLineSide`, `logLineGapFromWallM`, `logLineStepInAlongM`), and the swing's width from `world/layout.json`.
+- The timing of the spider's strike (kit/02-SUBJECT.md, line 292). Now: the drop after a set-back is `walk.build.spiderDropAfterReturnSeconds`, read by `spiderDropTicks` in `src/walk/timing.ts`. How long the spider rears before a strike is the creature's own, in `src/creatures/`, and is not in the walk.
+- The timing of the water, of the round door and of what falls in the escape (kit/02-SUBJECT.md, lines 307 to 311). Now: the rule of the water's rise is `standingRiseMps` and `waterNext` in `src/walk/timing.ts`, with `walk.build.escapeWaterStandingTimes` and `walk.build.escapeWaterHeldBelowEyesM`; the escape's unit calls it for each room with the room's own time. The round door and what falls are mechanisms of the unit's own folder, and their timing is not in the walk.
+- Whether a walker who waits in the escape is caught (kit/02-SUBJECT.md, line 308). Now: he is. The table has no row for it, because no set-back leads to a state of its own obstacle; the walk does it: a walker who stands on a set-back point with its room's water over his eyes is put back on that point, and the room is put back (`src/walk/state.ts`, `src/walk/going.test.ts`).
+- The metres of the pick-up messages (kit/02-SUBJECT.md, lines 326 to 327). Now: `wordsPlace` in `src/walk/words.ts` reads `messages.dropFarM` and `messages.readDistanceM` from the table's numbers and says where the dropped words show.
+- How far the stone disc is turned before it locks: a number for the config. The table has the turning as one act with a length, and no measure of it (kit/02-SUBJECT.md, line 234). Now: still open: the measure belongs to the mechanism of the gate, in its unit's folder, which reports the act `turn` to the table when the disc locks.
+- The rows of the side room from the ledge at every count of rings pulled (kit/02-SUBJECT.md, line 83). Now: the table has them: the side room is entered from every state of the flooded room in which the walker stands on the ledge, and he comes back to the state he left.
 
 ## Cues with no event
 

@@ -33,6 +33,11 @@ export interface WalkBuild {
   logLineSide: 'right' | 'left';
   logLineGapFromWallM: number;
   logLineStepInAlongM: number;
+  /** How long after the walker's return the spider drops again. */
+  spiderDropAfterReturnSeconds: number;
+  /** The water of the escape: how many times a room's time until it is at a standing walker's eyes, and how far below the eyes it is held while he moves on. */
+  escapeWaterStandingTimes: number;
+  escapeWaterHeldBelowEyesM: number;
 }
 
 /** The config as the table reads it. */

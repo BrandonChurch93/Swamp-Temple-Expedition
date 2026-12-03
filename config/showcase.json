@@ -767,6 +767,12 @@
       "logLineGapNote": "The gap the scripted walker's body keeps from the wall, and from the pier as he passes it, in metres. The build's starting number: a hair, so that the line touches neither.",
       "logLineStepInAlongM": 0.6,
       "logLineStepInNote": "The length along the corridor over which the scripted walker steps in from the wall to clear the piers, in metres. The step in ends where his body reaches the near face of the piers (z -7.0 with walk.bodyWidthM 0.4, the kit's 'by z -7.0'), so it is made beside the third log. The build's starting number.",
+      "spiderDropAfterReturnSeconds": 1.5,
+      "spiderDropNote": "After a set-back in the spider's fight the spider is whole again, back up in the webs, and drops again this long after the walker's return, in seconds. The kit leaves it to the builder and says not under 1 s (kit/02-SUBJECT.md, How danger works). The build's starting number: a beat over the kit's floor, so that the flash (danger.flashSeconds) is over and the walker has looked up before it drops.",
+      "escapeWaterStandingTimes": 2,
+      "escapeWaterStandingNote": "In each room of the escape the water reaches a standing walker's eyes after this many times the time the room takes at the layout's speeds (kit/02-SUBJECT.md, How danger works: about twice; a planning number, the builder sets the rise in each room and logs it). No unit: a count of the room's time. The build's starting number, one for every room.",
+      "escapeWaterHeldBelowEyesM": 0.25,
+      "escapeWaterHeldNote": "While the walker comes nearer the way out, however slowly, the water of his room rises no higher than this far below his eyes, in metres, so that he is never caught while he keeps moving; it rises freely in every tick in which he stops or turns back (kit/02-SUBJECT.md, How danger works: the water gains on a walker who stops or turns back; this is not a race against a clock). The build's starting number: the water at his chin.",
       "stepRiseM": 0.25,
       "stepRiseNote": "The highest rise or drop the walker takes in one step, in metres. A floor that stands higher above his feet than this stops him like a wall; a floor that lies lower than this below his feet is left only where its owner marks a fall. The build's starting number: the risers of world/layout.json are 0.2 m, and this stands a little over them."
     },
