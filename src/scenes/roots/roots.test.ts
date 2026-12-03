@@ -11,7 +11,7 @@ import { readWalkSources } from '../../walk/sources-node.ts';
 import type { MovingShape, Shape } from '../../walk/contract.ts';
 import { makeWorld } from '../../walk/state.ts';
 import { areaOf, creatureWords, follow, groundOf, slotAt, statesOf, walkedInto, walkShape } from '../logrun/blockout.ts';
-import { drawnFaults, floorWorld, frameFaults, partsFaults, reportFaults, takeFaults, walkFaults, withOneMoved, withoutFloorAt } from '../logrun/checks.ts';
+import { drawnFaults, floorWorld, frameFaults, partsFaults, reportFaults, standsOf, takeFaults, walkFaults, withOneMoved, withoutFloorAt } from '../logrun/checks.ts';
 import { heldOf, takeReaches, takesOf, TO_THE_WALL, wallParts } from '../logrun/takes.ts';
 import { drawing } from './draw.ts';
 import { mechanism, system, UNIT } from './system.ts';
@@ -230,5 +230,26 @@ describe('the acts of the hall of roots', () => {
     expect(reportFaults(sources, { ...system, step: (slot) => slot }, UNIT, (slot, w) => takeReaches(slot, w, UNIT), foreign)).not.toEqual([]);
     const greedy = { ...system, step: (slot: ReturnType<typeof mechanism.rest>, tick: Parameters<typeof system.step>[1]) => { for (const row of world.table.areas.flatMap((a) => a.acts)) if (row.from === tick.table().at && row.thing !== undefined && foreign(row)) tick.act({ verb: row.verb, thing: row.thing }, { p: tick.walker.feet }); return system.step(slot, tick); } };
     expect(reportFaults(sources, greedy, UNIT, (slot, w) => takeReaches(slot, w, UNIT), foreign)).not.toEqual([]);
+  });
+  // The stops of the path that lie in a state's own place, beside the point the check has always stood him at:
+  // the stop before the thin roots is one, a body's width from them, where the hand at rest is in their shape already.
+  const unitStates = statesOf(world.table, sources, UNIT).map((state) => state.id);
+  const stops = unitStates.flatMap((at) => standsOf(world, area, at, unitStates).slice(1).map((p) => ({ at, p })));
+  const named = (p: readonly number[]) => `standing at (${p.join(', ')})`;
+  it('are heard from every stop of the path in a state\'s own place too, the hand drawn back first where it rests in the shape', () => {
+    expect(stops.length).toBeGreaterThan(0);
+    expect(stops.some((stop) => world.table.areas.flatMap((a) => a.acts).some((r) => r.from === stop.at && r.by === BY_WALKER && r.thing !== undefined && !foreign(r)))).toBe(true);
+    expect(reportFaults(sources, system, UNIT, (slot, w) => takeReaches(slot, w, UNIT), foreign)).toEqual([]);
+  });
+  it('fail on a broken copy: a system deaf at those stops, and a check that leaves the hand at rest inside the shape', () => {
+    const atStop = (feet: readonly number[]) => stops.some((stop) => stop.p[0] === feet[0] && stop.p[2] === feet[2]);
+    const deaf = { ...system, step: (slot: ReturnType<typeof mechanism.rest>, tick: Parameters<typeof system.step>[1]) => (atStop(tick.walker.feet) ? slot : system.step(slot, tick)) };
+    const faults = reportFaults(sources, deaf, UNIT, (slot, w) => takeReaches(slot, w, UNIT), foreign);
+    expect(faults.length).toBeGreaterThan(0);
+    expect(faults.every((fault) => stops.some((stop) => fault.includes(named(stop.p))))).toBe(true);
+    // The check as it stood: the act counts as the hand comes into the shape, and a hand that rests in it never comes in.
+    const stays = reportFaults(sources, system, UNIT, (slot, w) => takeReaches(slot, w, UNIT), foreign, true);
+    expect(stays.length).toBeGreaterThan(0);
+    expect(stays.every((fault) => stops.some((stop) => fault.includes(named(stop.p))))).toBe(true);
   });
 });
