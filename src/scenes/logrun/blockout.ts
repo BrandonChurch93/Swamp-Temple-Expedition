@@ -46,7 +46,7 @@ export function areaOf(sources: WalkSources, unit: string): FarArea {
 export const routeAreas = (sources: WalkSources): FarArea[] => sources.layout.areas as FarArea[];
 
 /** The keys of the big creatures of the config: a thing of the layout named for one is the creature's folder's to draw. */
-function creatureWords(sources: WalkSources): string[] {
+export function creatureWords(sources: WalkSources): string[] {
   return Object.entries(sources.config.creatures).filter(([, v]) => typeof v === 'object' && v !== null && !Array.isArray(v)).map(([k]) => k.toLowerCase());
 }
 
