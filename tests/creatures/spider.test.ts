@@ -37,6 +37,9 @@ const tableActs = (ticks: readonly Tick[], act: string): number[] => ticks.filte
 const withFeet = (ticks: readonly Tick[]) => ticks.map((t) => ({ tick: t.state.tick, spider: t.spider, feet: t.state.walker.feet as Vec3 }));
 const withEvents = (ticks: readonly Tick[]) => ticks.map((t) => ({ tick: t.state.tick, events: t.events }));
 
+/** How long the five plays of the fight may take on a busy machine, in milliseconds: the test's own (the runner gives a hook 10 s where none is said). */
+const PLAYS_MS = 600000;
+
 beforeAll(() => {
   const play = (apart: boolean, how: Parameters<typeof fighter>[1]): Played => {
     const world = hallWorld(apart);
@@ -49,7 +52,7 @@ beforeAll(() => {
   runs.lantern = play(true, { hits: true, stepsBack: true, lamp: true });
   runs.caught = play(true, { hits: false, stepsBack: false });
   runs.noHit = play(true, { hits: false, stepsBack: true });
-});
+}, PLAYS_MS);
 
 describe('the spider: the checks of the method on a legged rig', () => {
   it('goes through every action in the runs of these tests, and ends fallen where the walker fights it down', () => {

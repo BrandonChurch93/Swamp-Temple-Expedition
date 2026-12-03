@@ -61,16 +61,40 @@ export function standingRiseMps(world: World, room: { fromYM: number; eyesYM: nu
 /**
  * The height of a room's water one tick on (its surface, y in metres). `gainedM` is how much nearer the way out
  * the walker came in this tick, along the way; none or less than none is a walker who stops or turns back.
- * The water gains on him then, at the standing rise. While he comes nearer, however slowly, it rises no higher
- * than walk.build.escapeWaterHeldBelowEyesM below his eyes, and where the way takes his eyes down to it, it gives
- * way: a walker who keeps moving toward the way out is never caught. It never falls otherwise.
+ * The water gains on him then, at the standing rise.
+ *
+ * `eyesAheadYM` is the height his eyes will have on the lowest floor of the way out still ahead of him in the
+ * room: its owner reads the floors from the layout and hands it in (the lead's ruling of Dec 3, 2026, 10:04 AM
+ * MT). The water never falls: it rises or holds. While he comes nearer, however slowly, it rises no higher than
+ * walk.build.escapeWaterHeldBelowEyesM below the lower of his eyes now and his eyes there, so he wades down a
+ * flight into deeper water and a walker who keeps moving keeps that much over it. Water that stands higher than
+ * that already, because he stopped, holds where it is while he moves.
  */
-export function waterNext(world: World, surfaceYM: number, eyesYM: number, gainedM: number, riseMps: number): number {
+export function waterNext(world: World, surfaceYM: number, eyesYM: number, gainedM: number, riseMps: number, eyesAheadYM: number): number {
   const risen = surfaceYM + riseMps * world.tickSeconds;
   if (!(gainedM > 0)) return risen;
-  const held = eyesYM - world.sources.config.walk.build.escapeWaterHeldBelowEyesM;
-  const kept = Math.max(surfaceYM, Math.min(risen, held));
-  return kept < eyesYM ? kept : held;
+  const below = world.sources.config.walk.build.escapeWaterHeldBelowEyesM;
+  return Math.max(surfaceYM, Math.min(risen, Math.min(eyesYM, eyesAheadYM) - below));
+}
+
+/**
+ * The speed of the feet in water, in metres a second: the wading speed comes in with the water's depth at his
+ * feet (the lead's ruling of Dec 3, 2026, 10:04 AM MT). At dry feet it is the speed his inputs ask for on dry
+ * ground, at walk.build.wadeFullDepthM or deeper the full wading speed, between them a straight line; the same
+ * way coming out. So water that comes up over a floor changes his speed, in a tick, by no more than its rise in
+ * that tick takes of the way from the one speed to the other. A step down into water changes it by the depth the
+ * step takes him to: where a riser is as deep as the key, as on the flights of world/layout.json with the key of
+ * today, the whole change still comes at that one step (named to the lead, who let it stand, Dec 3, 2026, 10:50
+ * AM MT).
+ */
+export function speedInWaterMps(world: World, dryMps: number, depthM: number): number {
+  const full = world.sources.config.walk.build.wadeFullDepthM;
+  if (!(full > 0)) throw new Error('The wading speed: walk.build.wadeFullDepthM is to be above zero.');
+  const wadeMps = world.sources.config.walk.wadeSpeedMps;
+  // The two ends are the config's own numbers, to the last bit: dry ground and deep water are as they were.
+  if (!(depthM > 0)) return dryMps;
+  if (depthM >= full) return wadeMps;
+  return dryMps + (wadeMps - dryMps) * (depthM / full);
 }
 
 /**

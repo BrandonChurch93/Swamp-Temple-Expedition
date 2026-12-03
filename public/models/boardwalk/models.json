@@ -63,10 +63,11 @@
    "part": "boardwalk.fallen-branch-across-the-planks",
    "file": "fallen-branch-across-the-planks.glb",
    "materials": [
+    "dock-and-boardwalk-wood",
     "swamp-trunk-bark"
    ],
-   "triangles": 772,
-   "bytes": 54760
+   "triangles": 972,
+   "bytes": 69228
   },
   {
    "part": "boardwalk.hanging-moss",
@@ -74,8 +75,8 @@
    "materials": [
     "hanging-moss"
    ],
-   "triangles": 39072,
-   "bytes": 2642048
+   "triangles": 3704,
+   "bytes": 283116
   },
   {
    "part": "boardwalk.lianas",
@@ -163,11 +164,13 @@
    "piece": "cut",
    "file": "vine-curtain-across-the-boardwalk.cut.glb",
    "materials": [
-    "canopy-leaf",
-    "leafy-door-vines"
+    "cut-vine-wood",
+    "leafy-door-vines",
+    "swamp-trunk-bark",
+    "vine-leaf"
    ],
-   "triangles": 50772,
-   "bytes": 3467116,
+   "triangles": 46878,
+   "bytes": 3947392,
    "nodes": [
     {
      "node": "still",
@@ -216,15 +219,15 @@
      "node": "fall-00",
      "at": {
       "p": [
-       -0.78,
-       -0.6041,
-       43.8625
+       -1.1229,
+       -1.1536,
+       44.4055
       ],
       "q": [
-       -0.646026,
-       -0.708078,
-       0.269914,
-       0.091773
+       -0.620965,
+       0.544128,
+       -0.355029,
+       0.438499
       ]
      },
      "moves": {
@@ -260,34 +263,65 @@
      },
      "moves": {
       "kind": "swing",
-      "startShare": 0.113,
+      "startShare": 0.176,
       "axis": [
-       0.9864,
+       0.9884,
        0.0,
-       -0.1645
+       0.1517
       ],
-      "deg": -6.21,
-      "turns": 1.78
+      "deg": 8.45,
+      "turns": 1.4
+     }
+    },
+    {
+     "node": "fall-01-short",
+     "at": {
+      "p": [
+       0.5374,
+       -0.6156,
+       42.2787
+      ],
+      "q": [
+       -0.369572,
+       0.66194,
+       -0.593777,
+       0.269595
+      ]
+     },
+     "moves": {
+      "kind": "fall",
+      "startShare": 0.176,
+      "dropShare": 0.402,
+      "from": [
+       0.7587,
+       0.5246,
+       44.5071
+      ],
+      "drop": [
+       0.7587,
+       -0.6179,
+       44.5071
+      ]
      }
     },
     {
      "node": "fall-01",
      "at": {
       "p": [
-       1.1315,
-       -1.2132,
+       1.4068,
+       -1.218,
        44.5443
       ],
       "q": [
-       0.13666,
-       0.491522,
-       -0.689271,
-       0.514427
+       -0.703651,
+       -0.40303,
+       -0.079177,
+       0.579804
       ]
      },
      "moves": {
       "kind": "fall",
-      "startShare": 0.113,
+      "startShare": 0.176,
       "dropShare": 0.04,
       "from": [
        0.6829,
@@ -296,7 +330,7 @@
       ],
       "drop": [
        0.6829,
-       -0.6477,
+       -0.6466,
        44.5443
       ]
      }
@@ -318,34 +352,34 @@
      },
      "moves": {
       "kind": "swing",
-      "startShare": 0.008,
+      "startShare": 0.073,
       "axis": [
-       0.9332,
+       0.8373,
        0.0,
-       0.3595
+       0.5468
       ],
-      "deg": 10.35,
-      "turns": 1.5
+      "deg": 5.39,
+      "turns": 1.37
      }
     },
     {
      "node": "fall-02",
      "at": {
       "p": [
-       -0.78,
-       -0.5594,
-       43.5583
+       -1.3569,
+       -1.111,
+       44.5213
       ],
       "q": [
-       -0.719113,
-       -0.050839,
-       0.004046,
-       0.69302
+       -0.273842,
+       0.592519,
+       0.662577,
+       0.36732
       ]
      },
      "moves": {
       "kind": "fall",
-      "startShare": 0.008,
+      "startShare": 0.073,
       "dropShare": 0.04,
       "from": [
        -0.8022,
@@ -376,35 +410,35 @@
      },
      "moves": {
       "kind": "swing",
-      "startShare": 0.228,
+      "startShare": 0.113,
       "axis": [
-       0.8281,
+       0.9928,
        0.0,
-       0.5606
+       -0.1199
       ],
-      "deg": -5.91,
-      "turns": 1.87
+      "deg": 4.29,
+      "turns": 1.03
      }
     },
     {
      "node": "fall-03",
      "at": {
       "p": [
-       1.2637,
-       -1.155,
+       1.4967,
+       -1.1366,
        44.5984
       ],
       "q": [
-       0.712279,
-       0.209924,
-       -0.072615,
-       0.665821
+       0.560243,
+       0.533889,
+       -0.445535,
+       0.450098
       ]
      },
      "moves": {
       "kind": "fall",
-      "startShare": 0.228,
-      "dropShare": 0.102,
+      "startShare": 0.113,
+      "dropShare": 0.068,
       "from": [
        0.6173,
        -0.5257,
@@ -412,7 +446,7 @@
       ],
       "drop": [
        0.6173,
-       -0.5988,
+       -0.5579,
        44.5984
       ]
      }
@@ -434,44 +468,44 @@
      },
      "moves": {
       "kind": "swing",
-      "startShare": 0.02,
+      "startShare": 0.282,
       "axis": [
-       0.8278,
+       0.8634,
        0.0,
-       -0.561
+       0.5045
       ],
-      "deg": -6.01,
-      "turns": 1.34
+      "deg": 10.91,
+      "turns": 1.42
      }
     },
     {
      "node": "fall-04",
      "at": {
       "p": [
-       -1.3084,
-       -1.2068,
-       44.5025
+       -0.58,
+       -0.6638,
+       43.2538
       ],
       "q": [
-       0.651954,
-       -0.606483,
-       -0.357061,
-       0.282209
+       -0.46772,
+       0.436792,
+       -0.606597,
+       0.471689
       ]
      },
      "moves": {
       "kind": "fall",
-      "startShare": 0.02,
-      "dropShare": 0.21,
+      "startShare": 0.282,
+      "dropShare": 0.209,
       "from": [
-       -0.7392,
+       -0.6856,
        -0.3811,
-       44.5025
+       44.5068
       ],
       "drop": [
-       -0.7392,
-       -0.6914,
-       44.5025
+       -0.6856,
+       -0.6883,
+       44.5068
       ]
      }
     },
@@ -506,30 +540,30 @@
      "node": "fall-05",
      "at": {
       "p": [
-       -0.5035,
-       -0.6843,
-       44.0188
+       -0.2427,
+       -0.6802,
+       44.0342
       ],
       "q": [
-       -0.713841,
-       -0.0824,
-       -0.035429,
-       0.694541
+       0.214749,
+       -0.689833,
+       0.665567,
+       0.187174
       ]
      },
      "moves": {
       "kind": "fall",
       "startShare": 0.269,
-      "dropShare": 0.303,
+      "dropShare": 0.302,
       "from": [
-       -0.5035,
+       -0.4598,
        -0.0422,
-       44.5805
+       44.5959
       ],
       "drop": [
-       -0.5035,
-       -0.6891,
-       44.5805
+       -0.4598,
+       -0.6862,
+       44.5959
       ]
      }
     },
@@ -564,30 +598,30 @@
      "node": "fall-06",
      "at": {
       "p": [
-       -0.3819,
-       -0.6629,
-       43.7037
+       -0.2599,
+       -0.6625,
+       43.6858
       ],
       "q": [
-       -0.693745,
-       0.338902,
-       -0.174321,
-       0.611126
+       -0.305625,
+       -0.701528,
+       0.618187,
+       0.17971
       ]
      },
      "moves": {
       "kind": "fall",
       "startShare": 0.091,
-      "dropShare": 0.222,
+      "dropShare": 0.221,
       "from": [
-       -0.3819,
+       -0.3675,
        -0.3435,
-       44.391
+       44.3731
       ],
       "drop": [
-       -0.3819,
-       -0.6931,
-       44.391
+       -0.3675,
+       -0.69,
+       44.3731
       ]
      }
     },
@@ -622,30 +656,30 @@
      "node": "fall-07",
      "at": {
       "p": [
-       -0.2894,
-       -0.6702,
-       43.5403
+       -0.3615,
+       -0.6541,
+       43.556
       ],
       "q": [
-       -0.529841,
-       -0.630252,
-       0.498771,
-       0.270699
+       -0.597018,
+       -0.668894,
+       0.432728,
+       0.094325
       ]
      },
      "moves": {
       "kind": "fall",
       "startShare": 0.241,
-      "dropShare": 0.3,
+      "dropShare": 0.299,
       "from": [
-       -0.2894,
+       -0.3166,
        -0.0589,
-       44.5077
+       44.5233
       ],
       "drop": [
-       -0.2894,
-       -0.6932,
-       44.5077
+       -0.3166,
+       -0.69,
+       44.5233
       ]
      }
     },
@@ -680,30 +714,30 @@
      "node": "fall-08",
      "at": {
       "p": [
-       0.0501,
-       -0.6671,
-       43.113
+       -0.2324,
+       -0.6607,
+       43.1281
       ],
       "q": [
-       0.348422,
-       -0.689173,
-       0.63533,
-       -0.0
+       -0.094101,
+       0.652851,
+       -0.728031,
+       0.186817
       ]
      },
      "moves": {
       "kind": "fall",
       "startShare": 0.191,
-      "dropShare": 0.299,
+      "dropShare": 0.298,
       "from": [
-       0.0501,
+       0.1131,
        -0.0584,
-       44.6814
+       44.6965
       ],
       "drop": [
-       0.0501,
-       -0.6897,
-       44.6814
+       0.1131,
+       -0.6867,
+       44.6965
       ]
      }
     },
@@ -738,30 +772,30 @@
      "node": "fall-09",
      "at": {
       "p": [
-       0.1918,
-       -0.6563,
-       43.3049
+       0.374,
+       -0.637,
+       43.3132
       ],
       "q": [
-       -0.678962,
-       0.281617,
-       0.195539,
-       0.649205
+       0.051541,
+       -0.686774,
+       0.702169,
+       0.180673
       ]
      },
      "moves": {
       "kind": "fall",
       "startShare": 0.226,
-      "dropShare": 0.255,
+      "dropShare": 0.253,
       "from": [
-       0.1918,
+       0.1647,
        -0.2198,
-       44.4506
+       44.4589
       ],
       "drop": [
-       0.1918,
-       -0.6785,
-       44.4506
+       0.1647,
+       -0.6712,
+       44.4589
       ]
      }
     },
@@ -796,30 +830,30 @@
      "node": "fall-10",
      "at": {
       "p": [
-       0.5199,
-       -0.6663,
-       44.0015
+       0.4368,
+       -0.6706,
+       43.9845
       ],
       "q": [
-       -0.048471,
-       -0.561118,
-       0.704855,
-       0.43125
+       -0.702799,
+       0.353491,
+       -0.095884,
+       0.609856
       ]
      },
      "moves": {
       "kind": "fall",
       "startShare": 0.21,
-      "dropShare": 0.11,
+      "dropShare": 0.108,
       "from": [
-       0.5199,
+       0.5384,
        -0.6088,
-       44.6292
+       44.6122
       ],
       "drop": [
-       0.5199,
-       -0.694,
-       44.6292
+       0.5384,
+       -0.6907,
+       44.6122
       ]
      }
     },
@@ -855,29 +889,29 @@
      "at": {
       "p": [
        1.2149,
-       -1.1913,
-       44.4835
+       -1.2015,
+       44.4925
       ],
       "q": [
-       -0.61324,
-       -0.31616,
-       -0.313419,
-       0.652493
+       0.266698,
+       0.618678,
+       -0.68885,
+       0.267573
       ]
      },
      "moves": {
       "kind": "fall",
       "startShare": 0.064,
-      "dropShare": 0.168,
+      "dropShare": 0.167,
       "from": [
-       0.6417,
+       0.6749,
        -0.4919,
-       44.4835
+       44.4925
       ],
       "drop": [
-       0.6417,
-       -0.6915,
-       44.4835
+       0.6749,
+       -0.6885,
+       44.4925
       ]
      }
     },
@@ -913,29 +947,29 @@
      "at": {
       "p": [
        1.3987,
-       -1.208,
-       44.3254
+       -1.2099,
+       44.3026
       ],
       "q": [
-       0.673233,
-       0.315765,
-       -0.161409,
-       0.648843
+       -0.097977,
+       -0.622268,
+       -0.729172,
+       0.267378
       ]
      },
      "moves": {
       "kind": "fall",
       "startShare": 0.216,
-      "dropShare": 0.344,
+      "dropShare": 0.343,
       "from": [
-       0.9324,
+       0.956,
        -0.3537,
-       44.3254
+       44.3026
       ],
       "drop": [
-       0.9324,
-       -1.188,
-       44.3254
+       0.956,
+       -1.1852,
+       44.3026
       ]
      }
     },
@@ -1028,15 +1062,15 @@
      "node": "fall-14",
      "at": {
       "p": [
-       -0.78,
-       -0.6863,
+       -0.5443,
+       -0.687,
        43.9848
       ],
       "q": [
-       0.117165,
-       0.671347,
-       -0.725575,
-       0.095429
+       0.524391,
+       0.529082,
+       -0.530957,
+       0.403944
       ]
      },
      "moves": {
@@ -1198,15 +1232,15 @@
      "node": "fall-18",
      "at": {
       "p": [
-       -0.5058,
-       -0.6475,
+       -0.2245,
+       -0.6618,
        44.1944
       ],
       "q": [
-       0.121366,
-       -0.722721,
-       0.680401,
-       -0.0
+       -0.687599,
+       -0.214871,
+       -0.209058,
+       0.661311
       ]
      },
      "moves": {
@@ -1256,15 +1290,15 @@
      "node": "fall-19",
      "at": {
       "p": [
-       -0.269,
-       -0.6817,
+       -0.1156,
+       -0.6929,
        43.7339
       ],
       "q": [
-       -0.656224,
-       0.236802,
-       -0.296953,
-       0.652007
+       -0.392438,
+       -0.698171,
+       0.570754,
+       0.18108
       ]
      },
      "moves": {
@@ -1314,15 +1348,15 @@
      "node": "fall-20",
      "at": {
       "p": [
-       -0.3678,
-       -0.6758,
+       -0.4663,
+       -0.6774,
        43.8128
       ],
       "q": [
-       -0.716922,
-       -0.004568,
-       -0.103006,
-       0.689486
+       0.145543,
+       0.718543,
+       -0.674104,
+       0.089984
       ]
      },
      "moves": {
@@ -1372,15 +1406,15 @@
      "node": "fall-21",
      "at": {
       "p": [
-       -0.2732,
-       -0.6521,
+       -0.061,
+       -0.6545,
        43.2425
       ],
       "q": [
-       -0.670103,
-       -0.129606,
-       -0.098957,
-       0.724135
+       -0.676389,
+       -0.023984,
+       0.025528,
+       0.735712
       ]
      },
      "moves": {
@@ -1430,15 +1464,15 @@
      "node": "fall-22",
      "at": {
       "p": [
-       -0.1567,
-       -0.6784,
+       0.0537,
+       -0.6865,
        43.4079
       ],
       "q": [
-       -0.549426,
-       0.453815,
-       -0.421592,
-       0.560753
+       -0.485873,
+       -0.594948,
+       0.532914,
+       0.354917
       ]
      },
      "moves": {
@@ -1488,15 +1522,15 @@
      "node": "fall-23",
      "at": {
       "p": [
-       -0.2001,
-       -0.6743,
+       -0.2968,
+       -0.6754,
        44.0256
       ],
       "q": [
-       -0.340507,
-       0.23371,
-       -0.600094,
-       0.68507
+       -0.466958,
+       0.401517,
+       -0.507063,
+       0.603011
       ]
      },
      "moves": {
@@ -1546,15 +1580,15 @@
      "node": "fall-24",
      "at": {
       "p": [
-       -0.0761,
-       -0.6842,
+       0.3059,
+       -0.6895,
        42.8059
       ],
       "q": [
-       -0.640081,
-       0.019313,
-       0.280928,
-       0.714845
+       -0.517151,
+       0.293718,
+       0.469287,
+       0.652728
       ]
      },
      "moves": {
@@ -1604,15 +1638,15 @@
      "node": "fall-25",
      "at": {
       "p": [
-       -0.0265,
-       -0.6757,
+       -0.0463,
+       -0.6754,
        42.9765
       ],
       "q": [
-       0.321789,
-       0.715657,
-       -0.613331,
-       0.090067
+       -0.598781,
+       -0.194008,
+       -0.401125,
+       0.665523
       ]
      },
      "moves": {
@@ -1662,15 +1696,15 @@
      "node": "fall-26",
      "at": {
       "p": [
-       0.2725,
-       -0.6888,
+       0.58,
+       -0.688,
        43.8227
       ],
       "q": [
-       -0.646418,
-       -0.185489,
-       -0.184056,
-       0.71684
+       -0.575897,
+       0.351993,
+       0.341351,
+       0.654159
       ]
      },
      "moves": {
@@ -1720,15 +1754,15 @@
      "node": "fall-27",
      "at": {
       "p": [
-       0.2224,
-       -0.6867,
+       0.0223,
+       -0.6845,
        43.8155
       ],
       "q": [
-       -0.607493,
-       0.559736,
-       -0.381675,
-       0.414696
+       -0.313698,
+       -0.403206,
+       0.620371,
+       0.595112
       ]
      },
      "moves": {
@@ -1778,15 +1812,15 @@
      "node": "fall-28",
      "at": {
       "p": [
-       0.3583,
-       -0.6926,
+       0.4321,
+       -0.6925,
        42.9098
       ],
       "q": [
-       -0.702036,
-       0.349179,
-       0.106198,
-       0.611508
+       -0.692811,
+       0.353976,
+       0.140016,
+       0.612461
       ]
      },
      "moves": {
@@ -1836,15 +1870,15 @@
      "node": "fall-29",
      "at": {
       "p": [
-       0.3367,
-       -0.6776,
+       0.1595,
+       -0.6795,
        42.9965
       ],
       "q": [
-       -0.12785,
-       -0.637205,
-       0.708697,
-       0.27454
+       -0.643647,
+       0.188097,
+       -0.25945,
+       0.694999
       ]
      },
      "moves": {
@@ -1894,15 +1928,15 @@
      "node": "fall-30",
      "at": {
       "p": [
-       0.4965,
-       -0.6846,
+       0.5408,
+       -0.6847,
        43.6446
       ],
       "q": [
-       -0.408766,
-       -0.680892,
-       0.580007,
-       0.181352
+       -0.288985,
+       -0.611913,
+       0.64911,
+       0.347428
       ]
      },
      "moves": {
@@ -2037,15 +2071,15 @@
      "node": "fall-33",
      "at": {
       "p": [
-       0.7404,
+       0.58,
        -0.6796,
        44.1391
       ],
       "q": [
-       0.493329,
-       -0.679687,
-       0.534589,
-       0.094168
+       0.531882,
+       -0.659588,
+       0.497624,
+       0.185516
       ]
      },
      "moves": {
@@ -2095,15 +2129,15 @@
      "node": "fall-34",
      "at": {
       "p": [
-       0.6961,
-       -0.6942,
+       0.58,
+       -0.694,
        43.4151
       ],
       "q": [
-       -0.746705,
-       0.128816,
-       -0.01542,
-       0.652381
+       -0.62048,
+       0.429913,
+       0.427521,
+       0.497399
       ]
      },
      "moves": {
@@ -2211,15 +2245,15 @@
      "node": "fall-36",
      "at": {
       "p": [
-       0.7402,
-       -0.6813,
+       0.4151,
+       -0.6831,
        43.5196
       ],
       "q": [
-       -0.668712,
-       0.138552,
-       0.242642,
-       0.689022
+       -0.508093,
+       0.362433,
+       0.506563,
+       0.594876
       ]
      },
      "moves": {
@@ -2237,6 +2271,122 @@
        44.3921
       ]
      }
+    },
+    {
+     "node": "hang-37",
+     "at": {
+      "p": [
+       -0.6606,
+       2.7332,
+       44.3972
+      ],
+      "q": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     "moves": {
+      "kind": "swing",
+      "startShare": 0.2,
+      "axis": [
+       0.9941,
+       0.0,
+       0.1089
+      ],
+      "deg": 4.33,
+      "turns": 1.52
+     }
+    },
+    {
+     "node": "fall-37",
+     "at": {
+      "p": [
+       -1.0547,
+       -1.2049,
+       44.3205
+      ],
+      "q": [
+       0.323692,
+       -0.188904,
+       0.611567,
+       0.696796
+      ]
+     },
+     "moves": {
+      "kind": "fall",
+      "startShare": 0.2,
+      "dropShare": 0.118,
+      "from": [
+       -0.509,
+       -0.5646,
+       44.3205
+      ],
+      "drop": [
+       -0.509,
+       -0.6626,
+       44.3205
+      ]
+     }
+    },
+    {
+     "node": "hang-38",
+     "at": {
+      "p": [
+       0.5912,
+       2.7225,
+       44.4273
+      ],
+      "q": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     "moves": {
+      "kind": "swing",
+      "startShare": 0.034,
+      "axis": [
+       0.8865,
+       0.0,
+       0.4628
+      ],
+      "deg": -9.43,
+      "turns": 1.97
+     }
+    },
+    {
+     "node": "fall-38",
+     "at": {
+      "p": [
+       1.4507,
+       -1.2044,
+       44.4865
+      ],
+      "q": [
+       0.650589,
+       0.473889,
+       -0.305588,
+       0.508703
+      ]
+     },
+     "moves": {
+      "kind": "fall",
+      "startShare": 0.034,
+      "dropShare": 0.047,
+      "from": [
+       0.4456,
+       -0.6427,
+       44.4865
+      ],
+      "drop": [
+       0.4456,
+       -0.6581,
+       44.4865
+      ]
+     }
     }
    ]
   },
@@ -2245,58 +2395,252 @@
    "piece": "whole",
    "file": "vine-curtain-across-the-boardwalk.whole.glb",
    "materials": [
-    "canopy-leaf",
-    "leafy-door-vines"
+    "leafy-door-vines",
+    "swamp-trunk-bark",
+    "vine-leaf"
    ],
-   "triangles": 50732,
-   "bytes": 3334280
+   "triangles": 40094,
+   "bytes": 2997704
   }
  ],
  "maps": {
   "swamp-trunk-bark": {
+   "colour": "swamp-trunk-bark.colour.png",
    "normal": "swamp-trunk-bark.normal.png",
    "height": "swamp-trunk-bark.height.png",
    "sizePx": 2048,
+   "reliefSizePx": 1024,
    "tileM": [
     1.5,
     2.0
    ],
    "reliefM": 0.03,
    "bytes": {
-    "normal": 6883217,
-    "height": 1222663
+    "colour": 9158698,
+    "normal": 2737538,
+    "height": 757949
    },
-   "reads": "linear, 8 bits a channel; the normal map has +y up in the map (the green of OpenGL), in the tangent frame of the mesh; the height is 0 at the deepest and 1 at the highest, reliefM metres between; row 0 of the file is v = 1; each map tiles; made by rule and by the seed, not sculpted by a hand"
+   "from": "swamp-trunk-bark.generated.png",
+   "reads": "colour: sRGB, 8 bits a channel, made out of a generated picture (pipeline/generated/boardwalk/RECIPE.md), laid over its own middle at the edges so that it repeats; the furrows of the picture are dark in it. normal and height: linear, made by script from the brightness of that colour sheet; the normal map has +y up in the map, in the tangent frame of the mesh; the height is 0 at the deepest and 1 at the highest, reliefM metres between. Row 0 of each file is v = 1; each sheet repeats."
   },
   "dock-and-boardwalk-wood": {
+   "colour": "dock-and-boardwalk-wood.colour.png",
    "normal": "dock-and-boardwalk-wood.normal.png",
    "height": "dock-and-boardwalk-wood.height.png",
    "sizePx": 2048,
+   "reliefSizePx": 1024,
    "tileM": [
     1.0,
     1.0
    ],
    "reliefM": 0.004,
    "bytes": {
-    "normal": 3609398,
-    "height": 853732
+    "colour": 8874314,
+    "normal": 2122729,
+    "height": 706485
    },
-   "reads": "linear, 8 bits a channel; the normal map has +y up in the map (the green of OpenGL), in the tangent frame of the mesh; the height is 0 at the deepest and 1 at the highest, reliefM metres between; row 0 of the file is v = 1; each map tiles; made by rule and by the seed, not sculpted by a hand"
+   "from": "dock-and-boardwalk-wood.generated.png",
+   "reads": "colour: sRGB, 8 bits a channel, made out of a generated picture (pipeline/generated/boardwalk/RECIPE.md), laid over its own middle at the edges so that it repeats; the furrows of the picture are dark in it. normal and height: linear, made by script from the brightness of that colour sheet; the normal map has +y up in the map, in the tangent frame of the mesh; the height is 0 at the deepest and 1 at the highest, reliefM metres between. Row 0 of each file is v = 1; each sheet repeats."
   },
   "leafy-door-vines": {
+   "colour": "leafy-door-vines.colour.png",
    "normal": "leafy-door-vines.normal.png",
    "height": "leafy-door-vines.height.png",
    "sizePx": 1024,
+   "reliefSizePx": 1024,
    "tileM": [
     0.25,
     0.5
    ],
    "reliefM": 0.006,
    "bytes": {
-    "normal": 2729356,
-    "height": 711490
+    "colour": 2371726,
+    "normal": 2579128,
+    "height": 663876
    },
-   "reads": "linear, 8 bits a channel; the normal map has +y up in the map (the green of OpenGL), in the tangent frame of the mesh; the height is 0 at the deepest and 1 at the highest, reliefM metres between; row 0 of the file is v = 1; each map tiles; made by rule and by the seed, not sculpted by a hand"
+   "from": "leafy-door-vines.generated.png",
+   "reads": "colour: sRGB, 8 bits a channel, made out of a generated picture (pipeline/generated/boardwalk/RECIPE.md), laid over its own middle at the edges so that it repeats; the furrows of the picture are dark in it. normal and height: linear, made by script from the brightness of that colour sheet; the normal map has +y up in the map, in the tangent frame of the mesh; the height is 0 at the deepest and 1 at the highest, reliefM metres between. Row 0 of each file is v = 1; each sheet repeats."
+  },
+  "cut-vine-wood": {
+   "colour": "cut-vine-wood.colour.png",
+   "normal": "cut-vine-wood.normal.png",
+   "height": "cut-vine-wood.height.png",
+   "sizePx": 512,
+   "reliefSizePx": 512,
+   "tileM": [
+    0.1,
+    0.1
+   ],
+   "reliefM": 0.003,
+   "bytes": {
+    "colour": 504403,
+    "normal": 570555,
+    "height": 150128
+   },
+   "from": "cut-vine-wood.generated.png",
+   "reads": "colour: sRGB, 8 bits a channel, made out of a generated picture (pipeline/generated/boardwalk/RECIPE.md), laid over its own middle at the edges so that it repeats; the furrows of the picture are dark in it. normal and height: linear, made by script from the brightness of that colour sheet; the normal map has +y up in the map, in the tangent frame of the mesh; the height is 0 at the deepest and 1 at the highest, reliefM metres between. Row 0 of each file is v = 1; each sheet repeats."
+  },
+  "vine-leaf": {
+   "colour": "vine-leaf.colour.png",
+   "alpha": true,
+   "sizePx": [
+    1254,
+    1254
+   ],
+   "bytes": {
+    "colour": 1230912
+   },
+   "from": "vine-leaf.generated.png",
+   "cards": [
+    {
+     "uv": [
+      0.0,
+      0.5103668261562999,
+      0.33253588516746413,
+      1.0
+     ],
+     "px": [
+      417,
+      614
+     ]
+    },
+    {
+     "uv": [
+      0.33253588516746413,
+      0.5135566188197767,
+      0.5980861244019139,
+      1.0
+     ],
+     "px": [
+      333,
+      610
+     ]
+    },
+    {
+     "uv": [
+      0.5980861244019139,
+      0.5175438596491229,
+      0.8261562998405104,
+      1.0
+     ],
+     "px": [
+      286,
+      605
+     ]
+    },
+    {
+     "uv": [
+      0.0,
+      0.03349282296650713,
+      0.3078149920255183,
+      0.5103668261562999
+     ],
+     "px": [
+      386,
+      598
+     ]
+    },
+    {
+     "uv": [
+      0.3078149920255183,
+      0.044657097288676284,
+      0.5311004784688995,
+      0.5103668261562999
+     ],
+     "px": [
+      280,
+      584
+     ]
+    },
+    {
+     "uv": [
+      0.5311004784688995,
+      0.04864433811802238,
+      0.8819776714513556,
+      0.5103668261562999
+     ],
+     "px": [
+      440,
+      579
+     ]
+    }
+   ],
+   "reads": "colour: sRGB with alpha, 8 bits a channel: the sprigs of a generated picture (pipeline/generated/boardwalk/RECIPE.md) at their own size and with their own alpha, laid out again in rows so that each has a box to itself, the colour of the nearest leaf written under the clear pixels. cards: the box of each sprig as u0, v0, u1, v1 (row 0 of the file is v = 1) and its size in pixels. It does not repeat."
+  },
+  "hanging-moss": {
+   "colour": "hanging-moss.colour.png",
+   "alpha": true,
+   "sizePx": [
+    1254,
+    1254
+   ],
+   "bytes": {
+    "colour": 1474067
+   },
+   "from": "hanging-moss.generated.png",
+   "cards": [
+    {
+     "uv": [
+      0.0,
+      0.037480063795853225,
+      0.18740031897926634,
+      1.0
+     ],
+     "px": [
+      235,
+      1207
+     ]
+    },
+    {
+     "uv": [
+      0.18740031897926634,
+      0.11722488038277512,
+      0.2902711323763955,
+      1.0
+     ],
+     "px": [
+      129,
+      1107
+     ]
+    },
+    {
+     "uv": [
+      0.2902711323763955,
+      0.17065390749601272,
+      0.4266347687400319,
+      1.0
+     ],
+     "px": [
+      171,
+      1040
+     ]
+    },
+    {
+     "uv": [
+      0.4266347687400319,
+      0.1762360446570973,
+      0.6299840510366826,
+      1.0
+     ],
+     "px": [
+      255,
+      1033
+     ]
+    },
+    {
+     "uv": [
+      0.6299840510366826,
+      0.46411483253588515,
+      0.8397129186602871,
+      1.0
+     ],
+     "px": [
+      263,
+      672
+     ]
+    }
+   ],
+   "reads": "colour: sRGB with alpha, 8 bits a channel: the sprigs of a generated picture (pipeline/generated/boardwalk/RECIPE.md) at their own size and with their own alpha, laid out again in rows so that each has a box to itself, the colour of the nearest leaf written under the clear pixels. cards: the box of each sprig as u0, v0, u1, v1 (row 0 of the file is v = 1) and its size in pixels. It does not repeat."
   }
  }
 }

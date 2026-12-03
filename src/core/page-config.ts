@@ -43,6 +43,8 @@ export interface PageConfig {
     desktopHandNearM: number;
     desktopHandFarM: number;
     desktopHandWheelStepM: number;
+    desktopHandRestDownM: number;
+    desktopHandRestNearM: number;
     windowResizeRestMs: number;
     probeFramesCount: number;
     wordsLetterHeightM: number;
@@ -131,6 +133,8 @@ export const PAGE_PATHS: Record<string, 'number' | 'string'> = {
   'engine.desktopHandNearM': 'number',
   'engine.desktopHandFarM': 'number',
   'engine.desktopHandWheelStepM': 'number',
+  'engine.desktopHandRestDownM': 'number',
+  'engine.desktopHandRestNearM': 'number',
   'engine.windowResizeRestMs': 'number',
   'engine.probeFramesCount': 'number',
   'engine.wordsLetterHeightM': 'number',
