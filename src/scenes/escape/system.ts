@@ -14,7 +14,7 @@ import type { ActRow, WalkTable } from '../../walk/types.ts';
 import { areaOf, boundsOf, boxBetween, follow, kept, groundOf, METHOD, partId, report, routeAreas, slotAt, thingActs, thingsNamed, thingsOf, walkShape, walkedInto, type FarArea, type Mechanism, type OwnPart, type Reach, type Seen, type Thing } from '../logrun/blockout.ts';
 import { GRIPPING } from '../logrun/takes.ts';
 import { placesOf as heartPlaces } from '../heart/system.ts';
-import { alongOf, lengthOf, pointAlong, UNIT, wayOut } from './way.ts';
+import { alongOf, lengthOf, lowestBetween, pointAlong, UNIT, wayOut } from './way.ts';
 import { sinkingOf, sunkAtMake, sunkAtTick } from './sinking.ts';
 import { BY_WALKER, START_UNIT_KEY } from '../logrun/words.ts';
 
@@ -52,6 +52,8 @@ export interface Room {
   floorYM: number;
   /** The seconds the room takes at the wading speed of the config, from its point to the next room's. */
   seconds: number;
+  /** Where the room's stretch of the way out ends, in metres along the way: where the next room's water takes over, or the last point of the way in the room. */
+  endM: number;
 }
 
 const roomsByWorld = new WeakMap<object, Room[]>();
@@ -77,7 +79,7 @@ export function roomsOf(world: World): Room[] {
     const end = found[i + 1]?.row.point ?? inRoom[inRoom.length - 1] ?? f.row.point;
     const seconds = Math.abs(alongOf(way, end) - alongOf(way, f.row.point)) / sources.config.walk.wadeSpeedMps;
     const eyesYM = f.row.point[1] + sources.config.walk.eyeHeightM;
-    return { id: f.row.id, area: f.area, rising: f.row.obstacle, back: f.row.to, point: f.row.point, fromYM: f.fromYM, floorYM: f.row.point[1], seconds, riseMps: standingRiseMps(world, { fromYM: f.fromYM, eyesYM, seconds }) };
+    return { id: f.row.id, area: f.area, rising: f.row.obstacle, back: f.row.to, point: f.row.point, fromYM: f.fromYM, floorYM: f.row.point[1], seconds, endM: alongOf(way, end), riseMps: standingRiseMps(world, { fromYM: f.fromYM, eyesYM, seconds }) };
   });
   roomsByWorld.set(world, rooms);
   return rooms;
@@ -93,6 +95,16 @@ export function roomsOf(world: World): Room[] {
 export function comeInto(room: Pick<Room, 'fromYM' | 'floorYM'>, stoodYM?: number): number {
   const start = Math.min(room.floorYM, room.fromYM);
   return stoodYM === undefined ? start : Math.max(stoodYM, start);
+}
+
+/**
+ * The height the walker's eyes will have on the lowest floor of the way out still ahead of him in the room: the
+ * lowest height of the layout's way from where he is to the end of the room's stretch, and his eyes as high over
+ * it as they are over his feet now. It is what `waterNext` of src/walk/timing.ts holds the water's ceiling under
+ * (the lead's ruling of Dec 3, 2026, 10:04 AM MT), so that the water never falls where the way goes down.
+ */
+export function eyesAhead(world: World, room: Pick<Room, 'endM'>, alongM: number, eyesOverFeetM: number): number {
+  return lowestBetween(wayOut(world.sources), alongM, room.endM) + eyesOverFeetM;
 }
 
 /** True where the water of a room rises at a state of the table: in the states of its obstacle, and in the state the walker is put back to. */
@@ -400,7 +412,7 @@ export const system: System<EscapeSlot> = {
     const alongM = alongOf(wayOut(world.sources), tick.walker.feet);
     const room = roomsOf(world)[slot.water];
     // The water rises wherever it can get him: in the states of the row's obstacle, and in the state he is put back to, where he may wait (the lead's ruling of Dec 3, 2026, 9:00 AM MT).
-    const surfaceYM = room && risesAt(room, at) ? waterNext(world, slot.surfaceYM, tick.walker.head.p[1], alongM - slot.alongM, room.riseMps) : slot.surfaceYM;
+    const surfaceYM = room && risesAt(room, at) ? waterNext(world, slot.surfaceYM, tick.walker.head.p[1], alongM - slot.alongM, room.riseMps, eyesAhead(world, room, alongM, tick.walker.head.p[1] - tick.walker.feet[1])) : slot.surfaceYM;
     const length = lengthOf(boatOf(world.sources).line);
     const boatM = boarding(world.sources, world.table).carried.includes(at) ? Math.min(length, slot.boatM + buildOf(world.sources).boatSpeedMps * world.tickSeconds) : slot.boatM;
     // A block falls by the tick, in the seconds the config gives the fall; the wave's front keeps the furthest share it has reached.
