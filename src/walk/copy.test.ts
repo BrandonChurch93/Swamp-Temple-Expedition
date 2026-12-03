@@ -13,7 +13,32 @@ const subject = readFileSync(resolve(ROOT, SUBJECT_FILE), 'utf8');
 
 describe('the copy of the state table that a person can read', () => {
   it('is the one the data gives now: run `node src/walk/write-copy.mjs` when this fails', () => {
-    expect(readFileSync(resolve(ROOT, COPY_FILE), 'utf8')).toBe(makeCopy(ROOT));
+    // One writer: the script (write-copy.mjs) and this test take the text from the one function, `makeCopy`.
+    const made = makeCopy(ROOT);
+    expect(readFileSync(resolve(ROOT, COPY_FILE), 'utf8')).toBe(made);
+    // Byte for byte, and not only as text.
+    expect(readFileSync(resolve(ROOT, COPY_FILE)).equals(Buffer.from(made, 'utf8'))).toBe(true);
+  });
+
+  it('goes stale when a cue is moved to another row, whichever row and whichever cue', () => {
+    const now = renderCopy(table, subject);
+    const rowsOf = (t: typeof table) => t.areas.flatMap((a) => [...a.acts, ...a.mechanisms, ...a.setBacks, ...a.messages, ...a.beats]);
+    const rows = rowsOf(table);
+    let moved = 0;
+    for (const [i, r] of rows.entries()) {
+      for (const id of r.cues ?? []) {
+        // The next row that does not name the cue takes it.
+        const j = rows.findIndex((x, k) => k > i && !(x.cues ?? []).includes(id));
+        const to = j < 0 ? rows.findIndex((x) => !(x.cues ?? []).includes(id)) : j;
+        const changed = structuredClone(table);
+        const there = rowsOf(changed);
+        there[i].cues = there[i].cues!.filter((c) => c !== id);
+        there[to].cues = [...(there[to].cues ?? []), id];
+        expect(renderCopy(changed, subject), `${id} moved from ${i} to ${to}`).not.toBe(now);
+        moved += 1;
+      }
+    }
+    expect(moved).toBeGreaterThan(0);
   });
 
   it('goes stale when a row of the table changes', () => {

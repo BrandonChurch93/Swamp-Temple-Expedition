@@ -7,6 +7,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { readWalkSources } from './sources-node.ts';
 import { allActs, allBeats, allMechanisms, buildWalkTable, outlineOf } from './table.ts';
+import { SUBJECT_FILE, openPoints } from './copy.ts';
 import { cuesNamed, proveCuesHaveRows, proveFreeActsStay } from './proofs.ts';
 import { HAND_VERBS, play, startWalk, step } from './step.ts';
 import type { WalkSources } from './sources.ts';
@@ -99,6 +100,23 @@ describe('the sound list against the state table', () => {
     // One bed runs to the end of the walk: it starts at the act that leads to the last state.
     const last = table.beds.filter((b) => b.ends.length === 0);
     expect(last.map((b) => acts.get(b.starts)!.to)).toEqual([table.last]);
+    // Where a bed of the escape starts and ends is a reading: each is marked as one in the data, and the copy names the mark among the open points.
+    const lastArea = table.areas[table.areas.length - 1];
+    const escape = table.beds.filter((b) => [b.starts, ...b.ends].some((id) => lastArea.acts.some((r) => r.id === id)));
+    expect(escape.length).toBeGreaterThan(0);
+    const points = openPoints(table, readFileSync(resolve(ROOT, SUBJECT_FILE), 'utf8')).join('\n');
+    for (const b of escape) {
+      expect(b.open?.ruled, b.cue).toBe(false);
+      expect(points, b.cue).toContain(b.open!.reading);
+    }
+  });
+
+  it('the one beat that names both cues of the alligator at the crossing is marked as a reading', () => {
+    const two = [cue('Alligator breathes out'), cue('Alligator bellow')];
+    const both = allBeats(table).filter((b) => two.every((id) => (b.cues ?? []).includes(id)));
+    expect(both.length).toBe(1);
+    expect(both[0].open?.ruled).toBe(false);
+    for (const id of two) expect(both[0].open!.reading).toContain(id);
   });
 
   it('the start of the walk, and no act, sets off the cue of the boat coming in', () => {

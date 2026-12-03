@@ -36,7 +36,12 @@ export function crossing(b: AreaBuilder): void {
     reading: 'ruled, on the line named here: two or three times as the walker wades; the table sets it off by the first wade. Open is only where and when, which stay the builder\'s',
     where: ['| Things that brush past under the water'],
   });
-  const eyes = b.beat('alligator', 'its eyes shine once more in the crossing', across);
+  // The sound list has two cues of the alligator for the crossing, and the table one beat of it there: both stand on that beat, as a reading.
+  const eyes = b.beat('alligator', 'its eyes shine once more in the crossing', across, {
+    point: 'a reading of the table\'s on the alligator\'s two cues of the crossing, which the lead ruled on Dec 2, 2026, 10:48 PM MT to stand and to be marked', ruled: false,
+    reading: `the sound list has two cues of the alligator for the crossing, ${b.cueWords('Alligator breathes out')} and ${b.cueWords('Alligator bellow')}, and the table has one beat of the alligator there, its eyes shining once more as the walker wades. Both cues stand on that one beat; which comes when in the wade stays the builder's`,
+    where: ['| Big alligator |'],
+  });
 
   b.sound(down, 'Climbing down into the water');
   b.sound([wade, across], 'Wading, waist-deep');
