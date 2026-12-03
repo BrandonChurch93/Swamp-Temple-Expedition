@@ -10,7 +10,7 @@ import { sources } from 'virtual:showcase-world';
 import { LOOK_SAMPLE_AFTER } from '../../../src/capture/presets.ts';
 import { seamFrom } from '../../../src/capture/walked.ts';
 import { gatherDrawings, gatherRigSlots } from '../../../src/capture/world.ts';
-import { NO_TURN, type StandIn } from '../../../src/core/draw.ts';
+import { NO_TURN, turnAboutY, type StandIn } from '../../../src/core/draw.ts';
 import { strict } from '../../../src/core/page-config.ts';
 import { hash01 } from '../../../src/core/random.ts';
 import { cutBuildOf, fallTicks, type CutSlot } from '../../../src/scenes/cut.ts';
@@ -24,7 +24,7 @@ import { LIGHT_VIEW, OutsideLook, type Worn } from '../../../src/world/outside.t
 export const TESTSCENE_DIAGNOSTICS: readonly string[] = [LIGHT_VIEW];
 
 /** The stand-in canopy of the tests: its own numbers, in metres. */
-export const CANOPY = { cellM: 2, thickM: 0.25, underTopM: 2, openShare01: 0.14, towardSunM: 80, besideM: 40 };
+export const CANOPY = { cellM: 2, thickM: 0.25, underTopM: 2, openShare01: 0.14, towardSunM: 80, besideM: 40, shiftShare01: 0.9, sizeShare: [0.75, 1.6], turnDegrees: 90 };
 
 /** Where the tests put the carried light and the rings, in metres from the camera of the view: to its left, above it, ahead of it. */
 export const LANTERN_AT = { leftM: 0.9, upM: 0.6, aheadM: 0.2 };
@@ -85,10 +85,17 @@ export function canopyStandIns(seed: number, unit: string, box: Box): StandIn[] 
   for (let iz = 0; iz < nz; iz += 1) {
     for (let ix = 0; ix < nx; ix += 1) {
       if (hash01(seed, ix, iz, 7) < CANOPY.openShare01) continue;
+      const size = (k: number) => CANOPY.sizeShare[0] + (CANOPY.sizeShare[1] - CANOPY.sizeShare[0]) * hash01(seed, ix, iz, k);
+      const shift = (k: number) => (hash01(seed, ix, iz, k) - 0.5) * CANOPY.shiftShare01;
       out.push({
         is: 'standin', part: `${unit}.canopy-stand-in-of-the-tests`, unit, standIn: true, piece: `${ix}.${iz}`,
-        shape: { kind: 'box', size: [CANOPY.cellM, CANOPY.thickM, CANOPY.cellM] },
-        pose: { p: [box.min[0] + (ix + 0.5) * CANOPY.cellM, y, box.min[2] + (iz + 0.5) * CANOPY.cellM], q: NO_TURN },
+        // No slab lies in line with its neighbours: a straight row of slabs casts one flat sheet of shadow into the fog,
+        // which no canopy of leaves does. Each is shifted, sized and turned by the seed.
+        shape: { kind: 'box', size: [CANOPY.cellM * size(1), CANOPY.thickM, CANOPY.cellM * size(2)] },
+        pose: {
+          p: [box.min[0] + (ix + 0.5 + shift(3)) * CANOPY.cellM, y + CANOPY.thickM * 2 * shift(4), box.min[2] + (iz + 0.5 + shift(5)) * CANOPY.cellM],
+          q: turnAboutY(CANOPY.turnDegrees * hash01(seed, ix, iz, 6)),
+        },
       });
     }
   }

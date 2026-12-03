@@ -5,9 +5,9 @@
  "tier": "preview",
  "width": 1280,
  "height": 720,
- "seconds": 5.81,
- "sha256": "189a1268b2c05f6e4a1f2119954580c9aef583d1cec260e60b4dc26ffadd3832",
- "pixelSha256": "bb8e470d354c0393b735a51e046d03f9e4645ce540147b0386f65347ba7dd8d3",
+ "seconds": 16.05,
+ "sha256": "c53ff79493a8cb91533a69a82ec1c2e27306cdcf55be4fee4b9c8e29e60cd273",
+ "pixelSha256": "fa899d53812fb340325c42d82e45372599f65f9da0bd0604313fcef79a07356a",
  "record": {
   "kind": "still",
   "view": "boardwalk.look",
