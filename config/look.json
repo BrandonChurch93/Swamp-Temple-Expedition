@@ -297,14 +297,14 @@
   "water": {
     "note": "The water: one set of numbers from above and from below (kit/03-METHOD.md, Water).",
     "deepColour": [
-      0.012,
-      0.009,
-      0.005
+      0.02,
+      0.016,
+      0.009
     ],
     "deepColourNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. What comes back from under the black water, as a share of the light on it.",
     "fresnelFloor01": 0.04,
     "fresnelFloor01Note": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. How much the water mirrors seen straight down.",
-    "fresnelPower": 10,
+    "fresnelPower": 7.5,
     "fresnelPowerNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. How fast the mirror grows as the eye looks along the water.",
     "mirrorScale01": 0.5,
     "mirrorScale01Note": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. The size of the mirrored pass, as a share of the picture's side.",
@@ -327,9 +327,9 @@
     "rippleBend": 0.1,
     "rippleBendNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. How far a ripple bends the mirror, as a share of the picture.",
     "weedColour": [
-      0.1,
-      0.1,
-      0.045
+      0.13,
+      0.13,
+      0.07
     ],
     "weedColourNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. The duckweed, green-gold.",
     "weedCover01": 0.36,
@@ -344,7 +344,7 @@
     "murkColourNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. The green murk under the surface. Not drawn yet.",
     "murkSightM": 5,
     "murkSightMNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. How far sight reaches under the surface, in metres.",
-    "mirrorFogPerM": 0.012,
+    "mirrorFogPerM": 0.022,
     "mirrorFogPerMNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. How much of the light the plain fog of the mirrored pass takes in a metre: the mirror is drawn with fog by distance alone, in the colour of the fog bank.",
     "rippleFade": [
       0.5,
@@ -369,7 +369,7 @@
     "weedFineShare01Note": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. The share of the finer break-up in where the duckweed lies.",
     "weedEdge01": 0.12,
     "weedEdge01Note": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. Half the softness of a drift's edge, in the noise's own measure.",
-    "weedSpeckM": 0.3,
+    "weedSpeckM": 0.22,
     "weedSpeckMNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. The length of the fine noise the flecks of duckweed are cut from, in metres: a fleck is a few hundredths of it.",
     "weedSpeckShare01": 0.6,
     "weedSpeckShare01Note": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. The share of the water that the flecks of a thick drift cover: far duckweed, finer than the picture can hold, goes over into this share of its drift.",
@@ -416,7 +416,7 @@
       0.04
     ],
     "weedFleckNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How the duckweed lies as flecks, in the fine noise's own measure (0 to 1): the edge the noise must pass to make a fleck where there is no drift (above 1: none), the edge in the thickest drift (lower: a closer mat), and half the softness of a fleck's rim. Beside LOOK: small separate flecks gathered in drifts, not a wash.",
-    "weedFlecksPerLength": 6,
+    "weedFlecksPerLength": 3,
     "weedFlecksPerLengthNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. About how many flecks of duckweed lie along one length of the fine noise (weedSpeckM): with it the water knows when the flecks are finer than the picture can hold and lets them go over into their drift's share.",
     "weedShoreReachM": 1.6,
     "weedShoreReachMNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How far from the foot of a thing that stands in the water (a trunk, a post, the deck, the causeway's stone) the duckweed is drawn to it, in metres: in LOOK the flecks gather in drifts at the trunks' feet and along the deck.",
@@ -482,7 +482,7 @@
     "mossLowNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much the nearness of the water draws moss.",
     "mossLowM": 1.0,
     "mossLowMNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The height over the water up to which its nearness draws moss, in metres.",
-    "mossEdge": 0.27,
+    "mossEdge": 0.35,
     "mossEdgeNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. Where in the moss field moss begins; it is full 0.2 above.",
     "wetBandM": 0.35,
     "wetBandMNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The height of the dark wet band over the water line, in metres.",
