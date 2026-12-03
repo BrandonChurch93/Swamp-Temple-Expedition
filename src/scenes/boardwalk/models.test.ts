@@ -5,7 +5,8 @@ import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { ROOT } from '../../../tests/scenes/checks.ts';
 import { boundsOf, rayMeets, readGlb, trianglesOf } from '../../../tests/scenes/glb.ts';
-import { builtModels, modelsFolder, PIECES, standingModels, type ModelTable } from './models.ts';
+import { builtModels, fallingModels, modelsFolder, PIECES, standingModels, type ModelTable } from './models.ts';
+import { poseOfNode } from './moves.ts';
 import { UNIT } from './system.ts';
 
 interface Solid { name: string; kind: string; centre: number[]; size: number[] }
@@ -74,6 +75,29 @@ describe('the built models of the boardwalk', () => {
         expect(Math.abs((node.rotation ?? [0, 0, 0, 1])[3]), `${thing.file}: ${node.name} is turned`).toBeGreaterThan(1 - 1e-9);
       }
     });
+  });
+
+  it('hands in each node of the cut file as a model of its own while the pieces fall, each where the share of the fall has it', () => {
+    const row = table.parts.filter((r) => r.nodes !== undefined)[0];
+    const nodes = row.nodes ?? [];
+    expect(nodes.length).toBeGreaterThan(1);
+    const others = standingModels(things, true).filter((thing) => thing.part !== row.part);
+    let moved = 0;
+    for (const share of [0, 0.37, 0.99]) {
+      const falling = fallingModels(things, table, share);
+      expect(falling.filter((thing) => thing.part !== row.part)).toEqual(others);
+      const pieces = falling.filter((thing) => thing.part === row.part);
+      expect(pieces.map((thing) => thing.node)).toEqual(nodes.map((node) => node.node));
+      expect(new Set(pieces.map((thing) => thing.piece)).size).toBe(pieces.length);
+      pieces.forEach((thing, i) => {
+        expect(thing.file, nodes[i].node).toBe(`${folder}/${row.file}`);
+        expect(thing.piece?.startsWith(`${PIECES.cut}:`), thing.piece).toBe(true);
+        expect(thing.pose, nodes[i].node).toEqual(poseOfNode(nodes[i], share));
+        if (JSON.stringify(thing.pose) !== JSON.stringify(poseOfNode(nodes[i], 1))) moved += 1;
+      });
+    }
+    // Some piece stands elsewhere than at its rest while the fall goes on.
+    expect(moved).toBeGreaterThan(0);
   });
 
   it('holds each node of a file in pieces once, at the rest the table gives, and each length that fell lies on the planks or in the water', () => {

@@ -108,22 +108,40 @@ describe('the boardwalk', () => {
     expect(actsIn(events)).toEqual([row.id]);
   });
 
-  it('draws the same frame from the same tick: the whole curtain before the cut, the cut one from it on', () => {
+  it('draws the same frame from the same tick: the whole curtain before the cut, its pieces one by one while they fall, the cut one at rest', () => {
     const { row } = cutRow(world, UNIT);
+    const total = fallTicks(world, UNIT);
     const before = JSON.stringify(drawn(UNIT, stateIn(UNIT, tableBefore(row.id))));
+    const vines = (frame: string) => (JSON.parse(frame) as DrawList).filter((thing) => thing.is === 'model' && thing.piece !== undefined);
     const run = () => {
       let state = swing(stateIn(UNIT, tableBefore(row.id)), UNIT, bladeHand(UNIT), cutBuildOf(sources, UNIT).swings);
-      const frames = [JSON.stringify(drawn(UNIT, state))];
-      for (let i = 0; i < fallTicks(world, UNIT) + 2; i++) {
+      const frames = [{ fallen: curtainOf(state.slots[UNIT]).fallenTicks, frame: JSON.stringify(drawn(UNIT, state)) }];
+      for (let i = 0; i < total + 2; i++) {
         state = swing(state, UNIT, bladeHand(UNIT), 1);
-        frames.push(JSON.stringify(drawn(UNIT, state)));
+        frames.push({ fallen: curtainOf(state.slots[UNIT]).fallenTicks, frame: JSON.stringify(drawn(UNIT, state)) });
       }
       return frames;
     };
     const a = run();
     expect(run()).toEqual(a);
-    expect(a[0]).not.toEqual(before);
-    // The cut curtain is one model that hangs as it was cut: nothing of it moves after the cut.
-    expect(new Set(a).size).toBe(1);
+    expect(a[0].frame).not.toEqual(before);
+    const moving = a.filter((f) => f.fallen < total);
+    const atRest = a.filter((f) => f.fallen >= total);
+    expect(moving.length).toBeGreaterThan(0);
+    expect(atRest.length).toBeGreaterThan(1);
+    // While the pieces fall each is a model of its own, a node of the cut file, and no two ticks draw alike.
+    for (const f of moving) {
+      const pieces = vines(f.frame);
+      expect(pieces.length, `tick ${f.fallen} of the fall`).toBeGreaterThan(1);
+      expect(pieces.every((thing) => thing.is === 'model' && thing.node !== undefined && thing.piece?.startsWith(`${PIECES.cut}:`))).toBe(true);
+      expect(new Set(pieces.map((thing) => (thing.is === 'model' ? thing.node : undefined))).size).toBe(pieces.length);
+    }
+    expect(new Set(moving.map((f) => f.frame)).size).toBe(moving.length);
+    // At rest the cut file stands whole, as the state made after the cut has it, and nothing of it moves again.
+    expect(new Set(atRest.map((f) => f.frame)).size).toBe(1);
+    const rest = vines(atRest[0].frame);
+    expect(rest.length).toBe(1);
+    expect(rest[0].is === 'model' && rest[0].piece === PIECES.cut && rest[0].node === undefined).toBe(true);
+    expect(atRest[0].frame).toEqual(JSON.stringify(drawn(UNIT, stateIn(UNIT, row.to))));
   });
 });

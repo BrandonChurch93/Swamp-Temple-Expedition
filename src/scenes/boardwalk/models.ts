@@ -2,6 +2,7 @@
 // A model stands in the frame of `world/layout.json`, at its place, so each is drawn with no turn at the layout's origin.
 // `draw.ts` hands them in; a part that has a model hands in no stand-in.
 import { NO_TURN, type BuiltModel } from '../../core/draw.ts';
+import { poseOfNode } from './moves.ts';
 
 /** A row of the bake's table: one file of one part, and the piece of the part it is where a part has more than one. */
 export interface ModelRow { part: string; piece?: string; file: string; materials: string[]; triangles: number; bytes: number; nodes?: NodeRow[] }
@@ -55,6 +56,19 @@ export function builtModels(table: ModelTable, tablePath: string): BuiltModel[] 
 export function standingModels(models: readonly BuiltModel[], cut: boolean): BuiltModel[] {
   const standing = cut ? PIECES.cut : PIECES.whole;
   return models.filter((model) => model.piece === undefined || model.piece === standing);
+}
+
+/**
+ * The models that stand while the cut pieces move (`share` of the fall's time, 0 at the tick of the cut, below 1):
+ * every model that is the whole of its part, and of the cut file each node the table names as a model of its own,
+ * placed where that share has it (`./moves.ts`). A cut file whose row names no node stands whole, as at rest.
+ */
+export function fallingModels(models: readonly BuiltModel[], table: ModelTable, share: number): BuiltModel[] {
+  return standingModels(models, true).flatMap((model) => {
+    const nodes = model.piece === undefined ? undefined : table.parts.find((row) => row.part === model.part && row.piece === model.piece)?.nodes;
+    if (nodes === undefined || nodes.length === 0) return [model];
+    return nodes.map((node) => ({ ...model, piece: `${model.piece}:${node.node}`, node: node.node, pose: poseOfNode(node, share) }));
+  });
 }
 
 function modelsOf(table: ModelTable, tablePath: string): BuiltModel[] {
