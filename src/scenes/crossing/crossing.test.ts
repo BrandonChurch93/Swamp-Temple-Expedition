@@ -36,14 +36,15 @@ describe('the crossing', () => {
     expect(pathFaults(stateIn(UNIT, lastStateOf(UNIT)), pathOf(UNIT))).toEqual([]);
   });
 
-  it('has the disc in the shallows while the table has it found, and gone once it is lifted, at every state the route stands in', () => {
+  it('hands over where a hand reaches the disc in the shallows while the table has it found, and draws it in no state the route stands in', () => {
     const seen = new Set<boolean>();
     for (const stateId of wayStates()) {
       const state = stateIn(UNIT, stateId);
       const found = tableIn(stateId).tools[build.disc.tool] === 'found';
       seen.add(found);
       expect((state.slots[UNIT] as CrossingSlot).disc, stateId).toBe(found);
-      expect(standInsOf(drawn(UNIT, state)).filter((t) => t.part === part).length, stateId).toBe(found ? 1 : 0);
+      // The disc is the hands' to draw in every state (the lead's ruling 5): the scene draws it in none.
+      expect(standInsOf(drawn(UNIT, state)).filter((t) => t.part === part).length, stateId).toBe(0);
       const reach = reachAt(world, state).filter((r) => r.unit === UNIT);
       expect(reach.length, stateId).toBe(found ? 1 : 0);
       // The lifting is the hands' act to report; a hand at the disc is within its reach shape.
