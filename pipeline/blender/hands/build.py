@@ -356,7 +356,8 @@ def weigh(hand, CH, bones):
     taken = np.zeros(n)
     for i, c in enumerate(fingers):
         s, dn = sd[i]; rb = m(c.spec['rootBlend'])
-        share = aff[:, i] * sstep(-rb, rb, s) * (1 - sstep(1.5, 2.1, dn))
+        lean = np.clip(((co - np.array(c.base)) @ np.array(c.up)) / float(c.half_thick(0.0)), -1, 1) * rb * c.spec.get('rootLean', 0.0)       # on the back the skin over the knuckle stays with the palm, so the bone's head stands out of a shut hand; under it the fold comes sooner
+        share = aff[:, i] * sstep(-rb, rb, s - lean) * (1 - sstep(1.5, 2.1, dn))
         W += chain_weights(c, s, share); taken += share
     W += body * (1 - taken)[:, None]
     c = CH['thumb']; s, dn = along(c); rb = m(c.spec['rootBlend'])
