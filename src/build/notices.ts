@@ -4,6 +4,10 @@
 // placed with the package it came from. Nothing is typed by hand, so a package that ships later is added
 // without anyone remembering it; and a module that cannot be placed, or a package with no licence file,
 // fails the build with a plain message.
+// A package can also ship as a file of its own and no line of script: a decoder that the page fetches, a font
+// (addendum 005, rule 12). The bundler writes such a file into the site as an emitted file, and names the
+// file it was made from. Those are placed with their packages the same way, so a decoder gets its entry and
+// its text, and a file that cannot be placed, or whose package has no licence file, stops the build too.
 // This file runs at build time only (vite.config.ts); the page never loads it.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { isAbsolute, join, relative, resolve, sep } from 'node:path';
@@ -16,6 +20,15 @@ export interface BundledModule {
   renderedLength: number;
 }
 
+/** One file the bundler wrote into the site that is no script of modules: a decoder, a font, a picture. */
+export interface EmittedFile {
+  /** Its path in the site. */
+  name: string;
+  bytes: number;
+  /** The files it was made from, as the bundler names them; none when a plugin made it out of nothing. */
+  from: string[];
+}
+
 export interface NoticeOptions {
   /** The repo's root: a file under it, and not under a node_modules folder, is our own code. */
   root: string;
@@ -23,6 +36,8 @@ export interface NoticeOptions {
   ownVirtual?: string[];
   /** Virtual modules that are a package's code, by the start of their id: the folder of that package. */
   virtualPackages?: Record<string, string>;
+  /** Emitted files that are our own though the bundler names no file they were made from (the page itself), by their path in the site. */
+  ownFiles?: RegExp[];
 }
 
 export interface ShippedPackage {
@@ -37,6 +52,8 @@ export interface ShippedPackage {
   /** How many modules of it are in the built scripts, and their bytes as written out. */
   modules: number;
   bytes: number;
+  /** The files of it that ship as files of their own (a decoder, a font): path in the site and bytes. */
+  shipsAsFiles: { name: string; bytes: number }[];
   /** Its licence files as installed: name and whole text. */
   files: { name: string; text: string }[];
   /** The first copyright line of its licence file, or null when the file has none. */
@@ -73,7 +90,7 @@ function readPackage(dir: string, why: string): ShippedPackage {
     .sort();
   if (!names.some((n) => LICENCE_NAME.test(n))) {
     throw new Error(
-      `notices: the package "${installedAs}" (${pkg.name ?? 'no name'} ${pkg.version ?? 'no version'}) has code in the built scripts and no licence file in ${dir}. ` +
+      `notices: the package "${installedAs}" (${pkg.name ?? 'no name'} ${pkg.version ?? 'no version'}) ships in the site (${why}) and has no licence file in ${dir}. ` +
         'Its notice cannot be written, so the build stops. Either the package must not ship, or its licence must be found and the lead told.',
     );
   }
@@ -86,14 +103,15 @@ function readPackage(dir: string, why: string): ShippedPackage {
       break;
     }
   }
-  return { installedAs, name: pkg.name ?? installedAs, version: pkg.version ?? 'unknown', licence, dir, modules: 0, bytes: 0, files, copyright };
+  return { installedAs, name: pkg.name ?? installedAs, version: pkg.version ?? 'unknown', licence, dir, modules: 0, bytes: 0, shipsAsFiles: [], files, copyright };
 }
 
 /**
- * The packages whose code is in the built scripts, by the name they are installed under.
- * Throws when a module with code in the bundle cannot be placed, or a package has no licence file.
+ * The packages that ship in the site, by the name they are installed under: those whose code is in the built
+ * scripts, and those of which a file ships as a file of its own (`files`: the bundle's emitted files).
+ * Throws when a module or a file cannot be placed, or a package has no licence file.
  */
-export function shippedPackages(modules: BundledModule[], options: NoticeOptions): ShippedPackage[] {
+export function shippedPackages(modules: BundledModule[], options: NoticeOptions, files: EmittedFile[] = []): ShippedPackage[] {
   const root = resolve(options.root);
   const own = new Set(options.ownVirtual ?? []);
   const virtual = Object.entries(options.virtualPackages ?? {});
@@ -132,6 +150,33 @@ export function shippedPackages(modules: BundledModule[], options: NoticeOptions
     entry.modules += 1;
     entry.bytes += m.renderedLength;
   }
+  for (const f of files) {
+    if (f.from.length === 0) {
+      if ((options.ownFiles ?? []).some((own) => own.test(f.name))) continue;
+      throw new Error(
+        `notices: the site holds the file "${f.name}" (${f.bytes} bytes), and the bundler names no file it was made from, so it cannot be placed with a package or with this repo. ` +
+          'Name it in vite.config.ts as our own, or ship it through an import that names its file. The build stops.',
+      );
+    }
+    for (const origin of f.from) {
+      const file = resolve(origin.replace(/[?#].*$/, ''));
+      const dir = packageDirOf(file);
+      if (dir === null) {
+        const rel = relative(root, resolve(file));
+        if (rel.startsWith('..') || isAbsolute(rel)) {
+          throw new Error(`notices: the site holds the file "${f.name}", made from "${origin}", which is neither in this repo nor in a node_modules folder. The build stops.`);
+        }
+        continue; // our own file
+      }
+      let entry = found.get(dir);
+      if (!entry) {
+        entry = readPackage(dir, `the file "${f.name}"`);
+        found.set(dir, entry);
+      }
+      if (!entry.shipsAsFiles.some((x) => x.name === f.name)) entry.shipsAsFiles.push({ name: f.name, bytes: f.bytes });
+    }
+  }
+  for (const entry of found.values()) entry.shipsAsFiles.sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
   return [...found.values()].sort((a, b) => (a.installedAs < b.installedAs ? -1 : a.installedAs > b.installedAs ? 1 : a.dir < b.dir ? -1 : 1));
 }
 
@@ -144,9 +189,10 @@ export function noticesText(packages: ShippedPackage[]): string {
   out.push('');
   out.push('The scripts of this site hold code of the packages below. This file is written when the site is');
   out.push('built, from the list of modules in the built scripts: each package\'s name, version and licence');
-  out.push('field as installed, and the whole text of its licence file as installed.');
+  out.push('field as installed, and the whole text of its licence file as installed. A package of which a');
+  out.push('file ships as a file of its own (a decoder, a font) is listed the same way, with that file.');
   out.push('');
-  if (packages.length === 0) out.push('No package has code in the built scripts.');
+  if (packages.length === 0) out.push('No package has code in the built scripts, and none ships as a file.');
   else {
     out.push(`Packages: ${packages.length}`);
     for (const p of packages) out.push(`  ${p.installedAs} ${p.version} (${p.licence ?? 'no licence field'})`);
@@ -160,6 +206,7 @@ export function noticesText(packages: ShippedPackage[]): string {
     out.push(`Licence field: ${p.licence ?? 'none in its package.json'}`);
     out.push(`Copyright line: ${p.copyright ?? 'none in its licence file'}`);
     out.push(`In the built scripts: ${p.modules} ${p.modules === 1 ? 'module' : 'modules'}, ${p.bytes} bytes`);
+    for (const f of p.shipsAsFiles) out.push(`Ships as a file: ${f.name}, ${f.bytes} bytes`);
     for (const f of p.files) {
       out.push(RULE);
       out.push(`${p.installedAs} ${p.version}: ${f.name}, as installed`);

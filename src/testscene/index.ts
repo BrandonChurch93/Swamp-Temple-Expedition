@@ -4,7 +4,7 @@
 // this folder (only src/main.ts does, to hand it to the frame interface).
 import * as THREE from 'three';
 import { Random } from '../core/random.ts';
-import { passMaterial, type DrawableScene, type FrameRenderer, type GradeNumbers, type SampleContext } from '../core/renderer.ts';
+import { passMaterial, viewHeightDegrees, type DrawableScene, type FrameRenderer, type GradeNumbers, type SampleContext } from '../core/renderer.ts';
 import { PLACE, piecesDocument, placePieces, type Piece, type PieceKind } from './pieces.ts';
 import { shapeOf } from './shapes.ts';
 
@@ -572,7 +572,7 @@ export class TestScene implements DrawableScene {
     // The field of view is given as the view's width in degrees: the height follows the picture's shape.
     const aspect = frame.width / frame.height;
     this.camera.aspect = aspect;
-    this.camera.fov = THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(this.numbers.fovDegrees) / 2) / aspect));
+    this.camera.fov = viewHeightDegrees(this.numbers.fovDegrees, aspect);
     this.camera.updateProjectionMatrix();
     const mw = Math.max(8, Math.round(frame.width / 2));
     const mh = Math.max(8, Math.round(frame.height / 2));

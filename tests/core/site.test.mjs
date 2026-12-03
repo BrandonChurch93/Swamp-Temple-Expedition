@@ -6,8 +6,12 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { ROOT, rootPath } from '../../tools/lib/config.mjs';
+import { cutToPaths, gatherConfigPaths, pathsForFolders } from '../../src/build/page-cut.ts';
 
 const dir = rootPath('out', 'work', 'test-site', 'dist');
+// Two test files build the site at the same time, each into a folder of its own; the bundler would refuse
+// the second build of one project while the first runs, so each build is told that it may run alongside.
+const ALONGSIDE = ['--bypass-lock'];
 
 function filesUnder(at) {
   const out = [];
@@ -37,7 +41,24 @@ const CARRIED = [
 const NOTICES = 'THIRD-PARTY-NOTICES.txt';
 
 beforeAll(() => {
-  execFileSync(process.execPath, [rootPath('node_modules', 'vite', 'bin', 'vite.js'), 'build', '--outDir', dir, '--emptyOutDir', '--logLevel', 'error'], { cwd: ROOT, stdio: 'pipe' });
+  execFileSync(process.execPath, [rootPath('node_modules', 'vite', 'bin', 'vite.js'), 'build', '--outDir', dir, '--emptyOutDir', '--logLevel', 'error', ...ALONGSIDE], { cwd: ROOT, stdio: 'pipe' });
+});
+
+describe('a decoder that ships as a file (addendum 005, rule 12)', () => {
+  it('gets its entry and its package\'s text in the notices of the site it ships in, from the bundle\'s own list of files', () => {
+    const out = rootPath('out', 'work', 'test-site', 'decoder-dist');
+    execFileSync(process.execPath, [rootPath('node_modules', 'vite', 'bin', 'vite.js'), 'build', '--config', rootPath('tests', 'core', 'decoder-site', 'vite.config.ts'), '--outDir', out, '--emptyOutDir', '--logLevel', 'error', ...ALONGSIDE], { cwd: ROOT, stdio: 'pipe' });
+    const shipped = readdirSync(join(out, 'assets')).filter((name) => name.endsWith('.wasm'));
+    expect(shipped.length).toBe(1);
+    const bytes = statSync(join(out, 'assets', shipped[0])).size;
+    const notices = readFileSync(join(out, NOTICES), 'utf8');
+    expect(notices).toContain(`Ships as a file: assets/${shipped[0]}, ${bytes} bytes\n`);
+    // One entry for the package, with its text, though the decoder itself is in no script.
+    expect(notices.match(/^Package: three$/gm).length).toBe(1);
+    expect(notices).toContain('three.js authors');
+    // The real site ships no file of a package today, and says so by having no such line.
+    expect(readFileSync(join(dir, NOTICES), 'utf8')).not.toContain('Ships as a file:');
+  });
 });
 
 describe('the built site carries only what the page reads', () => {
@@ -58,7 +79,7 @@ describe('the built site carries only what the page reads', () => {
     expect(hits).toEqual([]);
   });
 
-  it('holds none of the config\'s notes, quoted words or addresses of a service', () => {
+  it('holds none of the config\'s notes, quoted words or addresses of a service, but for the keys a folder\'s code reads', async () => {
     const config = JSON.parse(readFileSync(rootPath('config', 'showcase.json'), 'utf8'));
     // Every long string of the config (a note, quoted words, a prompt): none of them is in a built file.
     const long = [];
@@ -68,14 +89,26 @@ describe('the built site carries only what the page reads', () => {
     };
     walk(config);
     expect(long.length).toBeGreaterThan(50);
+    // But for what the folders' code reads on the page (addendum 005, rule 9; src/build/page-cut.ts): the
+    // walk's table is made from words of the config, so those keys are carried, and they are data there.
+    const read = [];
+    const carried = (v) => { if (typeof v === 'string') read.push(v); else if (v && typeof v === 'object') Object.values(v).forEach(carried); };
+    carried(cutToPaths(config, pathsForFolders(await gatherConfigPaths(ROOT))));
+    const starts = new Set(read.map((text) => text.slice(0, 60)));
+    // And the two world files go to the page whole (the lead's ruling, Dec 3, 2026): a path of a picture that they name too is theirs.
+    const worldFiles = [config.world.layout.path, config.world.inventory.path].map((path) => readFileSync(rootPath(...path.split('/')), 'utf8'));
+    const kept = long.filter((text) => !starts.has(text.slice(0, 60)) && !worldFiles.some((file) => file.includes(text.slice(0, 60))));
+    expect(kept.length).toBeGreaterThan(50);
     const files = built().filter((f) => f.name !== NOTICES);
     const found = [];
-    for (const text of long) {
+    for (const text of kept) {
       const asWritten = JSON.stringify(text).slice(1, -1);
       for (const f of files) if (f.text.includes(text.slice(0, 60)) || f.text.includes(asWritten.slice(0, 60))) found.push(`${f.name}: ${text.slice(0, 60)}`);
     }
     expect(found).toEqual([]);
-    for (const f of files) expect(f.text, f.name).not.toMatch(/github\.com|sparkjs|Brandon/i);
+    for (const f of files) expect(f.text, f.name).not.toMatch(/github\.com|sparkjs/i);
+    // The notes of the two world files name him, and the walk's table reads their words: only the world's data may.
+    for (const f of files) if (!/^assets\/_virtual_showcase-world-[\w-]+\.js$/.test(f.name)) expect(f.text, f.name).not.toMatch(/Brandon/i);
   });
 
   it('keeps nothing in the browser\'s storage: no built script names localStorage, sessionStorage or indexedDB', () => {
@@ -85,6 +118,27 @@ describe('the built site carries only what the page reads', () => {
       for (const m of f.text.matchAll(/localStorage|sessionStorage|indexedDB/gi)) hits.push(`${f.name}: ${m[0]}`);
     }
     expect(hits).toEqual([]);
+  });
+});
+
+describe('the headset emulator of the tests (iwer, a dev dependency)', () => {
+  it('is in no file of the site: none holds words of the emulator\'s own build, and the notices name neither it nor what it depends on', () => {
+    const emulator = JSON.parse(readFileSync(rootPath('node_modules', 'iwer', 'package.json'), 'utf8'));
+    const itsBuild = readFileSync(rootPath('node_modules', 'iwer', 'build', 'iwer.min.js'), 'utf8');
+    // Words that only the emulator's code holds: the call that installs it, and the names of the device it plays.
+    const words = ['installRuntime', 'Meta Quest 3', 'meta-quest-touch-plus'];
+    for (const word of words) expect(itsBuild, `the emulator's build no longer holds "${word}": choose another word`).toContain(word);
+    const files = built();
+    expect(files.length).toBeGreaterThan(2);
+    const hits = [];
+    for (const f of files) for (const word of words) if (f.text.includes(word)) hits.push(`${f.name}: ${word}`);
+    expect(hits).toEqual([]);
+    const named = [...readFileSync(join(dir, NOTICES), 'utf8').matchAll(/^Package: (.+)$/gm)].map((m) => m[1]);
+    for (const name of [emulator.name, ...Object.keys(emulator.dependencies ?? {})]) expect(named, name).not.toContain(name);
+    // And it is a dependency of the tests only.
+    const own = JSON.parse(readFileSync(rootPath('package.json'), 'utf8'));
+    expect(Object.keys(own.dependencies ?? {})).not.toContain(emulator.name);
+    expect(own.devDependencies[emulator.name]).toBe(emulator.version);
   });
 });
 

@@ -1,5 +1,5 @@
 // The one function that steps the walk's table: a state and an act in, the next state and what happened out.
-// Pure and fixed: no clock, no Math.random. The one drawn number, the hits a creature takes in a fight,
+// Pure and fixed: no clock, no draw of the language's own. The one drawn number, the hits a creature takes in a fight,
 // comes from the seed (creatures.note). Time passes only by the input `wait`, in the seconds it names.
 import { hash01, hashText } from '../core/random.ts';
 import type { ActRow, BeatRow, Input, MechanismRow, MessageRow, SetBackRow, StateRow, StepResult, ToolPlace, ToolRow, WalkEvent, WalkTable, Walker } from './types.ts';
@@ -169,13 +169,14 @@ function refuse(walker: Walker, why: string, events: WalkEvent[] = []): StepResu
 
 function hand(table: WalkTable, ix: Index, walker: Walker, input: Input): StepResult {
   const n = table.numbers;
-  const w = copyOf(walker);
   const events: WalkEvent[] = [];
-  const before = messagesShowing(table, walker);
+  // The walker handed in is never changed: it is copied once the input is known to be one he can do, and not before.
+  let w: Walker;
 
   if (input.verb === 'wait') {
     const dt = input.seconds ?? 0;
     if (!(Number.isFinite(dt) && dt >= 0)) return refuse(walker, 'a wait is a number of seconds, none below zero');
+    w = copyOf(walker);
     for (const t of table.tools) {
       if (w.tools[t.id] === 'down') w.seconds[t.id] = Math.min(n.dropSeconds, w.seconds[t.id] + dt);
       if (w.tools[t.id] === 'lost') {
@@ -192,27 +193,31 @@ function hand(table: WalkTable, ix: Index, walker: Walker, input: Input): StepRe
   } else {
     const t = input.thing === undefined ? undefined : ix.tools.get(input.thing);
     if (!t) return freeAct(table, walker, input) ?? refuse(walker, 'no such thing of the hands');
-    const place = w.tools[t.id];
+    const place = walker.tools[t.id];
     if (input.verb === 'stow') {
       if (place !== 'hand') return refuse(walker, 'it is not in a hand');
       if (t.ridesAt === null) return refuse(walker, 'it has no place to ride');
+      w = copyOf(walker);
       w.tools[t.id] = 'rides';
       events.push({ kind: 'tool', tool: t.id, place: 'rides', how: 'stowed' });
     } else if (input.verb === 'hold') {
       if (place !== 'rides') return refuse(walker, 'it does not ride');
-      if (handsFull(table, w) + t.hands > table.numbers.hands) return refuse(walker, 'the hands are full');
+      if (handsFull(table, walker) + t.hands > table.numbers.hands) return refuse(walker, 'the hands are full');
+      w = copyOf(walker);
       w.tools[t.id] = 'hand';
       events.push({ kind: 'tool', tool: t.id, place: 'hand', how: 'held' });
     } else if (input.verb === 'set down') {
       if (place !== 'hand') return refuse(walker, 'it is not in a hand');
+      w = copyOf(walker);
       const lost = ix.states.get(w.at)?.noReach === true;
       if (lost) { w.tools[t.id] = 'lost'; w.seconds[t.id] = 0; } else putDown(w, t.id);
       events.push({ kind: 'tool', tool: t.id, place: w.tools[t.id], how: lost ? 'lost' : 'set down' });
     } else if (input.verb === 'pick up') {
       if (place !== 'down') return refuse(walker, 'it does not lie within reach');
       // A thing lies where it was set down, and is picked up only there.
-      if (!withinReach(table, w, t.id)) return refuse(walker, `it lies in \`${w.lies[t.id]}\`, not here`);
-      if (handsFull(table, w) + t.hands > table.numbers.hands) return refuse(walker, 'the hands are full');
+      if (!withinReach(table, walker, t.id)) return refuse(walker, `it lies in \`${walker.lies[t.id]}\`, not here`);
+      if (handsFull(table, walker) + t.hands > table.numbers.hands) return refuse(walker, 'the hands are full');
+      w = copyOf(walker);
       w.tools[t.id] = 'hand';
       w.seconds[t.id] = 0;
       delete w.lies[t.id];
@@ -220,13 +225,14 @@ function hand(table: WalkTable, ix: Index, walker: Walker, input: Input): StepRe
     } else {
       // lose: the thing comes to rest where the walker's hand cannot get to it.
       if (place !== 'hand' && place !== 'rides' && place !== 'down') return refuse(walker, 'it is not the walker\'s to lose');
+      w = copyOf(walker);
       w.tools[t.id] = 'lost';
       w.seconds[t.id] = 0;
       delete w.lies[t.id];
       events.push({ kind: 'tool', tool: t.id, place: 'lost', how: 'lost' });
     }
   }
-  messageChanges(table, before, w, events);
+  messageChanges(table, messagesShowing(table, walker), w, events);
   return { ok: true, walker: w, events };
 }
 

@@ -29,18 +29,20 @@ export function escape(b: AreaBuilder): void {
 
   const take = b.act(b.earlier('heart', 'freed'), 'take', altar, { thing: idol, gives: idol });
   const run = [
-    b.act(altar, 'run', heart), b.act(heart, 'run', farDoor),
-    b.act(farDoor, 'run', flooded), b.act(flooded, 'run', stairTop),
-    b.act(stairTop, 'run', roots), b.act(roots, 'run', hallDoor),
+    b.act(altar, 'run', heart), b.act(heart, 'run', farDoor, { line: 'out' }),
+    b.act(farDoor, 'run', flooded), b.act(flooded, 'run', stairTop, { line: 'out' }),
+    b.act(stairTop, 'run', roots), b.act(roots, 'run', hallDoor, { line: 'out' }),
     b.act(hallDoor, 'run', logrun),
   ];
   const squeeze = b.act(logrun, 'squeeze through', forecourt, { thing: 'gap' });
   const out = b.act(forecourt, 'run', flight);
   const board = b.act(flight, 'board', boat, { thing: 'boat' });
   const look = b.act(boat, 'look back', away, { needs: { inHand: [idol] } });
-  for (const [point, behind] of [[farDoor, behindFarDoor], [stairTop, behindStairTop], [hallDoor, behindHallDoor]]) {
-    b.act(point, 'turn back', behind);
-    b.act(behind, 'run', point);
+  // Turning back is the passing of the room's point the other way, from the point itself or from further on in the room.
+  for (const [point, behind, room] of [[farDoor, behindFarDoor, flooded], [stairTop, behindStairTop, roots], [hallDoor, behindHallDoor, logrun]]) {
+    b.act(point, 'turn back', behind, { line: 'back' });
+    b.act(room, 'turn back', behind, { line: 'back' });
+    b.act(behind, 'run', point, { line: 'out' });
   }
   b.outline({ verb: 'stow', thing: b.tool('machete') }, take, ...run, squeeze, out, board, look);
 

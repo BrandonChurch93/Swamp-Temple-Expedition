@@ -1,6 +1,9 @@
 // The state table tests of step 2 (kit/08-BUILD-ORDER.md, Phase 1): the walk's table proven by program, with no drawing.
 // Each test is named after the sentence of step 2 that it proves, and each shows that its proof fails
 // on a copy of the table that breaks that sentence.
+// Every proof itself runs on the whole table. The broken copies of the three proofs that walk every state the
+// inputs can bring about are made from a narrowed copy (below), which one test proves whole first, so that
+// the side way's states are proved once and not walked again for each broken case.
 import { beforeAll, describe, expect, it } from 'vitest';
 import { resolve } from 'node:path';
 import { readWalkSources } from './sources-node.ts';
@@ -15,6 +18,8 @@ let src: WalkSources;
 let table: WalkTable;
 let seed: number;
 let explored: Explored;
+let narrow: WalkTable;
+let exploredNarrow: Explored;
 let items: string[];
 let things: string[];
 
@@ -23,15 +28,45 @@ beforeAll(() => {
   table = buildWalkTable(src);
   seed = src.config.seed;
   explored = explore(table, seed);
+  narrow = narrowed();
+  exploredNarrow = explore(narrow, seed);
   items = src.config.messages.items.map((i) => i.thing);
   things = [...src.config.messages.items, ...src.config.messages.neededLater].map((i) => i.thing);
 });
 
 /** A copy of the real table, changed. */
-function broken(change: (t: WalkTable) => void): WalkTable {
-  const t = structuredClone(table);
+function broken(change: (t: WalkTable) => void, of: WalkTable = table): WalkTable {
+  const t = structuredClone(of);
   change(t);
   return t;
+}
+
+/** A copy of the narrowed table, changed. */
+const brokenNarrow = (change: (t: WalkTable) => void) => broken(change, narrow);
+
+/**
+ * The real table with nothing added and two things left out: of the areas that only the optional side way
+ * enters, the states the outline does not walk, with their rows; and every count of hits but the fewest.
+ * So it holds every tool, every area, the way forward, the set-backs and one way into the side room.
+ */
+function narrowed(): WalkTable {
+  const walkedBy = (withOptional: boolean) => {
+    const seen = new Set<string>([table.first]);
+    let w = startWalk(table, seed).walker;
+    for (const input of outlineOf(table, withOptional)) { w = step(table, w, input).walker; seen.add(w.at); }
+    return seen;
+  };
+  const main = walkedBy(false);
+  const all = walkedBy(true);
+  const left = new Set<string>();
+  for (const a of table.areas) if (!a.states.some((s) => main.has(s.id))) for (const s of a.states) if (!all.has(s.id)) left.add(s.id);
+  return broken((t) => {
+    for (const a of t.areas) {
+      a.states = a.states.filter((s) => !left.has(s.id));
+      a.acts = a.acts.filter((r) => !left.has(r.from) && !left.has(r.to) && !(r.toWhenDown !== undefined && left.has(r.toWhenDown)));
+    }
+    for (const range of Object.values(t.numbers.hitsToFall)) range.max = range.min;
+  });
 }
 
 const dropActs = (t: WalkTable, drop: (id: string) => boolean) => { for (const a of t.areas) a.acts = a.acts.filter((r) => !drop(r.id)); };
@@ -52,15 +87,41 @@ describe('the state table, step 2', () => {
     expect(proveOutlineReachesLast(broken((t) => { t.areas[0].outline.splice(0, 1); }), seed)).not.toEqual([]);
   });
 
+  it('the narrowed copy, from which the broken copies of the next proofs are made, passes every proof itself', () => {
+    // It only leaves out: every state, row and tool of it is one of the real table, and something is left out.
+    const ids = <T extends { id: string }>(rows: T[]) => rows.map((r) => JSON.stringify(r));
+    expect(ids(allStates(table))).toEqual(expect.arrayContaining(ids(allStates(narrow))));
+    expect(ids(allActs(table))).toEqual(expect.arrayContaining(ids(allActs(narrow))));
+    expect(allStates(narrow).length).toBeLessThan(allStates(table).length);
+    expect(allStates(narrow).length).toBeGreaterThan(0);
+    expect(narrow.tools).toEqual(table.tools);
+    expect(allSetBacks(narrow)).toEqual(allSetBacks(table));
+    expect(narrow.areas.map((a) => a.area)).toEqual(table.areas.map((a) => a.area));
+    for (const a of narrow.areas) expect(a.states.length, a.area).toBeGreaterThan(0);
+    expect(narrow.first).toBe(table.first);
+    expect(narrow.last).toBe(table.last);
+    for (const [creature, range] of Object.entries(narrow.numbers.hitsToFall)) expect(range).toEqual({ ...table.numbers.hitsToFall[creature], max: table.numbers.hitsToFall[creature].min });
+    // Every state it can bring about is one the real table can bring about.
+    expect(exploredNarrow.walkers.size).toBeLessThan(explored.walkers.size);
+    for (const k of exploredNarrow.walkers.keys()) if (!explored.walkers.has(k)) throw new Error(`the narrowed copy brings about a state the real table does not: ${k}`);
+    // And it passes what the real table passes.
+    expect(proveOutlineReachesLast(narrow, seed)).toEqual([]);
+    expect(proveNoDeadEnd(narrow, seed, exploredNarrow)).toEqual([]);
+    expect(proveSetBacksBefore(narrow, seed)).toEqual([]);
+    expect(proveWayForwardShut(narrow, seed, items, exploredNarrow)).toEqual([]);
+    expect(proveToolsComeBack(narrow, seed, things, exploredNarrow)).toEqual([]);
+    expect(proveOutOfTurnStartsAgain(narrow, seed)).toEqual([]);
+  });
+
   it('no state is a dead end', () => {
     expect(proveNoDeadEnd(table, seed, explored)).toEqual([]);
 
     // Broken: a state in the middle of the route loses every act that leads on.
-    const states = allStates(table);
+    const states = allStates(narrow);
     const middle = states[Math.floor(states.length / 2)].id;
-    expect(proveNoDeadEnd(broken((t) => dropActs(t, (id) => allActs(table).some((r) => r.id === id && r.from === middle && r.by === 'walker'))), seed).join('\n')).toContain(`\`${middle}\``);
+    expect(proveNoDeadEnd(brokenNarrow((t) => dropActs(t, (id) => allActs(narrow).some((r) => r.id === id && r.from === middle && r.by === 'walker'))), seed).join('\n')).toContain(`\`${middle}\``);
     // Broken: nothing leads back to where a tool was left, so a walker without it is stuck where it is asked for.
-    const stuck = proveNoDeadEnd(broken((t) => dropActs(t, (id) => allActs(table).some((r) => r.id === id && r.verb === 'walk back'))), seed);
+    const stuck = proveNoDeadEnd(brokenNarrow((t) => dropActs(t, (id) => allActs(narrow).some((r) => r.id === id && r.verb === 'walk back'))), seed);
     expect(stuck).not.toEqual([]);
   });
 
@@ -113,13 +174,13 @@ describe('the state table, step 2', () => {
 
     // Broken, once for every tool: the way forward no longer asks for it.
     for (const tool of items) {
-      const faults = proveWayForwardShut(broken((t) => { for (const r of allActs(t)) if (r.wayForward) r.needs = { ...r.needs, withWalker: (r.needs?.withWalker ?? []).filter((x) => x !== tool) }; }), seed, items);
+      const faults = proveWayForwardShut(brokenNarrow((t) => { for (const r of allActs(t)) if (r.wayForward) r.needs = { ...r.needs, withWalker: (r.needs?.withWalker ?? []).filter((x) => x !== tool) }; }), seed, items);
       expect(faults.join('\n')).toContain(tool);
     }
     // Broken: the way forward is not marked, so a way round it stands open.
-    expect(proveWayForwardShut(broken((t) => { for (const r of allActs(t)) delete r.wayForward; }), seed, items)).not.toEqual([]);
+    expect(proveWayForwardShut(brokenNarrow((t) => { for (const r of allActs(t)) delete r.wayForward; }), seed, items)).not.toEqual([]);
     // Broken: a tool that only lies near counts as with the walker.
-    expect(proveWayForwardShut(broken((t) => { for (const r of allActs(t)) if (r.wayForward) r.needs = {}; }), seed, items)).not.toEqual([]);
+    expect(proveWayForwardShut(brokenNarrow((t) => { for (const r of allActs(t)) if (r.wayForward) r.needs = {}; }), seed, items)).not.toEqual([]);
 
     // The search for a way round follows a fight's last hit too, so it sees the whole table but what lies behind the marked acts.
     const gate = allActs(table).find((r) => r.wayForward)!;
@@ -130,11 +191,11 @@ describe('the state table, step 2', () => {
     const open = statesRoundTheWayForward(broken((t) => { for (const r of allActs(t)) delete r.wayForward; }));
     expect(open.size).toBe(allStates(table).length);
     // Broken (the check's table): an unmarked act beside the marked one, from the same state to the same state, that asks for nothing.
-    const slip = broken((t) => { t.areas.find((a) => a.area === gate.area)!.acts.push({ id: `${gate.from}:slip`, area: gate.area, from: gate.from, verb: 'slip', to: gate.to, by: 'walker' }); });
+    const slip = brokenNarrow((t) => { t.areas.find((a) => a.area === gate.area)!.acts.push({ id: `${gate.from}:slip`, area: gate.area, from: gate.from, verb: 'slip', to: gate.to, by: 'walker' }); });
     expect(proveWayForwardShut(slip, seed, items).join('\n')).toContain('a way round');
     // Broken (the check's table): a second marked act from the same state that asks for one tool only, written before the real one, and after it.
     for (const before of [true, false]) {
-      const second = broken((t) => {
+      const second = brokenNarrow((t) => {
         const acts = t.areas.find((a) => a.area === gate.area)!.acts;
         const row = { id: `${gate.from}:push`, area: gate.area, from: gate.from, verb: 'push', to: gate.to, by: 'walker' as const, wayForward: true, needs: { withWalker: [items[0]] } };
         acts.splice(acts.findIndex((r) => r.id === gate.id) + (before ? 0 : 1), 0, row);
@@ -148,32 +209,34 @@ describe('the state table, step 2', () => {
     expect(proveToolsComeBack(table, seed, things, explored)).toEqual([]);
 
     // Broken: the time never comes.
-    expect(proveToolsComeBack(broken((t) => { t.numbers.returnSeconds = Infinity; }), seed, things)).not.toEqual([]);
+    expect(proveToolsComeBack(brokenNarrow((t) => { t.numbers.returnSeconds = Infinity; }), seed, things)).not.toEqual([]);
     // Broken, once for every tool: it comes back somewhere else than its returnsTo says, or not at all.
     for (const tool of table.tools) {
-      const faults = proveToolsComeBack(broken((t) => { t.tools.find((x) => x.id === tool.id)!.returnPlace = 'lost'; }), seed, things);
+      const faults = proveToolsComeBack(brokenNarrow((t) => { t.tools.find((x) => x.id === tool.id)!.returnPlace = 'lost'; }), seed, things);
       expect(faults.join('\n')).toContain(`\`${tool.id}\``);
     }
     // Broken (the check's tables): every thing comes back as used up; every thing comes back on the ground.
     // The proof reads the place from the words of returnsTo and ridesAt itself, so the table's own word for it cannot hide the fault.
     for (const place of ['done', 'down'] as const) {
-      const faults = proveToolsComeBack(broken((t) => { for (const x of t.tools) x.returnPlace = place; }), seed, things).join('\n');
+      const faults = proveToolsComeBack(brokenNarrow((t) => { for (const x of t.tools) x.returnPlace = place; }), seed, things).join('\n');
       for (const tool of table.tools) {
         if (placeInWords(tool.returnsTo, tool.ridesAt) !== place) expect(faults, `${tool.id} at ${place}`).toContain(`\`${tool.id}\`: it is back at \`${place}\``);
       }
     }
     for (const tool of table.tools) expect(placeInWords(tool.returnsTo, tool.ridesAt), tool.id).toBe(tool.returnPlace);
     // Broken: the words of a returnsTo name no place.
-    expect(proveToolsComeBack(broken((t) => { t.tools[0].returnsTo = 'somewhere'; t.tools[0].ridesAt = null; }), seed, things)).not.toEqual([]);
+    expect(proveToolsComeBack(brokenNarrow((t) => { t.tools[0].returnsTo = 'somewhere'; t.tools[0].ridesAt = null; }), seed, things)).not.toEqual([]);
 
     // No proof costs more when a number of the config grows: the return is one event, and time is never walked.
+    // This is the whole table, with its states counted once and handed to both proofs.
     const long = broken((t) => { t.numbers.returnSeconds *= 1e6; t.numbers.dropSeconds *= 1e3; });
-    expect(explore(long, seed).walkers.size).toBe(explored.walkers.size);
-    expect(proveToolsComeBack(long, seed, things)).toEqual([]);
-    expect(proveNoDeadEnd(long, seed)).toEqual([]);
+    const exploredLong = explore(long, seed);
+    expect(exploredLong.walkers.size).toBe(explored.walkers.size);
+    expect(proveToolsComeBack(long, seed, things, exploredLong)).toEqual([]);
+    expect(proveNoDeadEnd(long, seed, exploredLong)).toEqual([]);
 
     // Broken: a thing of messages is missing from the table.
-    expect(proveToolsComeBack(broken((t) => { t.tools.pop(); }), seed, things)).not.toEqual([]);
+    expect(proveToolsComeBack(brokenNarrow((t) => { t.tools.pop(); }), seed, things)).not.toEqual([]);
   });
 });
 

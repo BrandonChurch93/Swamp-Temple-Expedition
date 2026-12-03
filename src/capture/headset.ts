@@ -1,0 +1,186 @@
+// The inputs of a headset (kit/05-ARCHITECTURE.md, Modes; kit/08-BUILD-ORDER.md, Phase 2, step 2): what a
+// WebXR session tracks becomes the inputs of a tick as the contract of src/walk/ has them, and nothing else of
+// the session reaches the state. The tracked head and hands are poses in the session's floor space, which is
+// the rig's frame of the contract; the stick of the other hand is the move asked for, the stick of the main
+// hand is the turn asked for, after `walk.turn`; a controller's squeeze or a tracked hand's pinch closes the
+// hand. The tick of src/walk/ moves the walker: no movement, grabbing or physics of any toolkit does.
+//
+// What is here and what is not (Dec 3, 2026): the device and the reader of a frame are here, and a session can
+// be entered by a call. Nothing is drawn into the session yet, and the session is opened through WebXR itself,
+// not through @iwsdk/core: that part of the headset is not built. A run in the emulator is an emulator run.
+import type { HandName, Pose, TickInputs } from '../walk/contract.ts';
+import { MAIN_HAND_SIDE, OTHER_HAND_SIDE, type Side } from './hand-side.ts';
+
+/** The numbers of the headset, from `walk.turn`, `clock` and `engine` in config/showcase.json. */
+export interface HeadsetNumbers {
+  /** walk.turn.headset: `snap`, or `smooth` where the walker switched it on. */
+  turn: string;
+  snapDegrees: number;
+  smoothDegreesPerSecond: number;
+  tickHz: number;
+  /** engine.headsetStickDeadZone01 */
+  stickDeadZone01: number;
+  /** engine.headsetSnapStick01 */
+  snapStick01: number;
+  /** engine.headsetGripClosed01 */
+  gripClosed01: number;
+}
+
+/** One tracked hand: a controller in it, or the bare hand. */
+export interface TrackedHand {
+  pose: Pose;
+  kind: 'controller' | 'hand';
+  /** How far it is closed, 0 to 1: a controller's squeeze, a bare hand's pinch. */
+  closed01: number;
+  /** A controller's stick: to the right, and towards the walker (as WebXR gives it); null for a bare hand. */
+  stick: [x: number, y: number] | null;
+}
+
+/** What a session tracks at one frame, in its floor space: +y up, -z ahead, metres. */
+export interface Tracked {
+  head: Pose;
+  hands: Partial<Record<Side, TrackedHand>>;
+}
+
+const SIDE_OF: Record<HandName, Side> = { main: MAIN_HAND_SIDE, other: OTHER_HAND_SIDE };
+
+/** The headset as a device: `read` takes what a frame of the session tracked, `take` gives the inputs of the tick made now. It reads no clock. */
+export class HeadsetDevice {
+  private readonly n: HeadsetNumbers;
+  private tracked: Tracked | null = null;
+  /** A snap turn is one turn a flick: the stick must come back to rest before the next. */
+  private snapArmed = true;
+  /** True once a frame of a session was read: from then on the device makes the ticks. */
+  touched = false;
+  /** How many frames of a session were read so far. */
+  frames = 0;
+
+  constructor(numbers: HeadsetNumbers) {
+    if (numbers.turn !== 'snap' && numbers.turn !== 'smooth') throw new Error(`walk.turn.headset is "${numbers.turn}": the headset turns by "snap" or "smooth".`);
+    this.n = numbers;
+  }
+
+  read(tracked: Tracked): void {
+    this.tracked = tracked;
+    this.touched = true;
+    this.frames += 1;
+  }
+
+  /** A stick's push along one way, with nothing inside the dead zone. */
+  private pushed(value: number): number {
+    return Math.abs(value) < this.n.stickDeadZone01 ? 0 : Math.max(-1, Math.min(1, value));
+  }
+
+  /**
+   * The inputs of the tick that is made now. `still` is what the walk gives a walker who does nothing: a hand
+   * the session does not track stays where `still` has it, and before the first frame everything does.
+   */
+  take(still: TickInputs): TickInputs {
+    const t = this.tracked;
+    if (!t) return still;
+    const hand = (name: HandName): TrackedHand | undefined => t.hands[SIDE_OF[name]];
+    const [main, other] = [hand('main'), hand('other')];
+    // The other hand's stick walks: pushed away from the walker is forward.
+    const move = other?.stick ? { forward: 0 - this.pushed(other.stick[1]), right: this.pushed(other.stick[0]), run: false } : { forward: 0, right: 0, run: false };
+    // The main hand's stick turns: to the right is a turn to the right, less than nothing to the left.
+    let turnDeg = 0;
+    const x = main?.stick ? main.stick[0] : 0;
+    if (this.n.turn === 'snap') {
+      if (Math.abs(x) < this.n.stickDeadZone01) this.snapArmed = true;
+      else if (this.snapArmed && Math.abs(x) >= this.n.snapStick01) {
+        turnDeg = 0 - Math.sign(x) * this.n.snapDegrees;
+        this.snapArmed = false;
+      }
+    } else {
+      turnDeg = 0 - (this.pushed(x) * this.n.smoothDegreesPerSecond) / this.n.tickHz;
+    }
+    return {
+      head: t.head,
+      hands: { main: main?.pose ?? still.hands.main, other: other?.pose ?? still.hands.other },
+      grip: { main: (main?.closed01 ?? 0) >= this.n.gripClosed01, other: (other?.closed01 ?? 0) >= this.n.gripClosed01 },
+      move,
+      turnDeg,
+    };
+  }
+}
+
+// The parts of WebXR this file reads, by their shape, so that it leans on no typing of a package.
+interface RigidTransformLike { position: { x: number; y: number; z: number }; orientation: { x: number; y: number; z: number; w: number } }
+/** WebXR's own name for the buttons and sticks of an input source: the one place this folder writes it. */
+export const PAD_OF_SOURCE = 'gamepad';
+interface InputSourceLike {
+  handedness: string;
+  gripSpace?: unknown;
+  hand?: unknown;
+  [PAD_OF_SOURCE]?: { buttons: readonly { value: number }[]; axes: readonly number[] } | null;
+}
+export interface FrameLike {
+  session: { inputSources: Iterable<InputSourceLike> };
+  getViewerPose(space: unknown): { transform: RigidTransformLike } | null | undefined;
+  getPose(space: unknown, base: unknown): { transform: RigidTransformLike } | null | undefined;
+}
+
+const poseOf = (t: RigidTransformLike): Pose => ({ p: [t.position.x, t.position.y, t.position.z], q: [t.orientation.x, t.orientation.y, t.orientation.z, t.orientation.w] });
+
+/**
+ * What a frame of a session tracks, in `space` (the floor space). In the layout WebXR calls xr-standard a
+ * controller's squeeze is button 1 and its stick is axes 2 and 3; a tracked hand's pinch is button 0.
+ * Null while the session does not know where the head is.
+ */
+export function readTracked(frame: FrameLike, space: unknown): Tracked | null {
+  const viewer = frame.getViewerPose(space);
+  if (!viewer) return null;
+  const hands: Partial<Record<Side, TrackedHand>> = {};
+  for (const source of frame.session.inputSources) {
+    if (source.handedness !== 'left' && source.handedness !== 'right') continue;
+    const at = source.gripSpace ? frame.getPose(source.gripSpace, space) : null;
+    if (!at) continue;
+    const bare = Boolean(source.hand);
+    const pad = source[PAD_OF_SOURCE] ?? null;
+    hands[source.handedness] = {
+      pose: poseOf(at.transform),
+      kind: bare ? 'hand' : 'controller',
+      closed01: pad ? (pad.buttons[bare ? 0 : 1]?.value ?? 0) : 0,
+      stick: pad && !bare && pad.axes.length >= 4 ? [pad.axes[2], pad.axes[3]] : null,
+    };
+  }
+  return { head: poseOf(viewer.transform), hands };
+}
+
+/** The floor space of WebXR: its origin on the floor under the walker, which is the rig of the contract. */
+const FLOOR_SPACE = 'local-floor';
+
+interface SessionLike {
+  updateRenderState(state: { baseLayer: unknown }): unknown;
+  requestReferenceSpace(kind: string): Promise<unknown>;
+  requestAnimationFrame(callback: (time: number, frame: FrameLike) => void): number;
+  end(): Promise<void>;
+  addEventListener(kind: 'end', listener: () => void): void;
+}
+interface XrLike { requestSession(mode: string, init: { requiredFeatures: string[]; optionalFeatures: string[] }): Promise<SessionLike> }
+
+/**
+ * Enters an immersive session and reads every frame of it into the device. `gl` is the page's own WebGL2
+ * context: the session needs a layer on it to hand out frames, and nothing is drawn into that layer yet.
+ * Answers the way to leave. Fails loudly where the browser has no WebXR or gives no session.
+ */
+export async function enterSession(device: HeadsetDevice, gl: WebGL2RenderingContext): Promise<{ leave(): Promise<void> }> {
+  const xr = (navigator as unknown as { xr?: XrLike }).xr;
+  if (!xr) throw new Error('This browser has no WebXR (navigator.xr): no session can be entered.');
+  const session = await xr.requestSession('immersive-vr', { requiredFeatures: [FLOOR_SPACE], optionalFeatures: ['hand-tracking'] });
+  const compatible = (gl as unknown as { makeXRCompatible?: () => Promise<void> }).makeXRCompatible;
+  if (compatible) await compatible.call(gl);
+  const Layer = (globalThis as unknown as { XRWebGLLayer: new (session: unknown, gl: unknown) => unknown }).XRWebGLLayer;
+  session.updateRenderState({ baseLayer: new Layer(session, gl) });
+  const space = await session.requestReferenceSpace(FLOOR_SPACE);
+  let on = true;
+  session.addEventListener('end', () => { on = false; });
+  const each = (_time: number, frame: FrameLike): void => {
+    if (!on) return;
+    const tracked = readTracked(frame, space);
+    if (tracked) device.read(tracked);
+    session.requestAnimationFrame(each);
+  };
+  session.requestAnimationFrame(each);
+  return { leave: () => (on ? session.end() : Promise.resolve()) };
+}

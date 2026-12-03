@@ -1,0 +1,203 @@
+// The world as the frame interface holds it (kit/05-ARCHITECTURE.md, The state; Determinism).
+// Three things live here, and none of them knows a device or draws a pixel:
+//   1. The seam: what the page's start hands the frame interface so that it can make the one state, step
+//      it and ask what stands in the world. ./walked.ts fills it from src/walk/ (the function that makes
+//      the state and the one that steps it); a test fills it the same way, with a small system of its own.
+//   2. The gathering of the folders' drawings (src/core/draw.ts): every `draw.ts` of a unit, a creature
+//      and the hands, found by its place when the site is built. A new unit needs no edit here.
+//   3. The run: the state at a tick, from a preset, a seed and a list of inputs, and from nothing else.
+//      A tick asked for twice, alone or after any other, is the same state.
+import { faultsOf, type DrawList, type FolderDrawing } from '../core/draw.ts';
+import type { WorldPicture } from '../core/standins.ts';
+import type { World } from '../walk/contract.ts';
+
+/** What the page's start hands over. `S` is the one state and `I` the inputs of one tick, as src/walk/ has them. */
+export interface WorldSeam<S = unknown, I = unknown> {
+  /** The slots of the folders that hand over a drawing. Empty while no folder does: nothing stands in the world yet. */
+  readonly drawings: readonly string[];
+  /** True where the state behind a preset's name exists. */
+  presetBuilt(preset: string): boolean;
+  /** The whole state, from a seed and a preset. */
+  make(seed: number, preset: string): S;
+  /** One tick: the state after it and what happened in it. It never changes the state it was given. */
+  step(state: S, inputs: I): { state: S; events: readonly unknown[] };
+  /** The inputs of a tick in which nothing is asked for: the walker stands and keeps his head and hands where they are. */
+  still(state: S): I;
+  /** An input of a list, as it was written down, read as the inputs of a tick. Throws, in words, on one that is none. */
+  read(written: Record<string, unknown>, state: S): I;
+  /** What stands in the world with this state: the things of every folder, the walker's eyes, and what the views show. */
+  picture(state: S): WorldPicture;
+  /** The state as plain data, for state(). */
+  plain(state: S): Record<string, unknown>;
+}
+
+/** An input as a list holds it: the tick from which it holds, and the inputs of a tick beside it. */
+export interface WrittenInput {
+  tick: number;
+  [key: string]: unknown;
+}
+
+const found = import.meta.glob<{ drawing?: FolderDrawing }>(['../scenes/*/draw.ts', '../creatures/*/draw.ts', '../hands/draw.ts'], { eager: true });
+
+/** Every folder's drawing, in the order of their paths, which is the same on every machine. */
+export function gatherDrawings(files: Record<string, { drawing?: FolderDrawing }> = found): FolderDrawing[] {
+  const out: FolderDrawing[] = [];
+  for (const path of Object.keys(files).sort()) {
+    const drawing = files[path].drawing;
+    const where = path.replace(/^\.\.\//, 'src/');
+    if (!drawing || typeof drawing.draw !== 'function' || typeof drawing.slot !== 'string' || drawing.slot === '') {
+      throw new Error(`${where} exports no constant named \`drawing\` with a \`slot\` and a \`draw\` (src/core/draw.ts, the head comment).`);
+    }
+    if (out.some((d) => d.slot === drawing.slot)) throw new Error(`${where} names the slot "${drawing.slot}", which another folder's drawing has already.`);
+    out.push(drawing);
+  }
+  return out;
+}
+
+/**
+ * The things of every folder at a tick, in one list. `slots` holds each folder's part of the state by its slot;
+ * `world` is the walk's world, made once, which every folder's `draw` is handed.
+ * With `units` the list is checked against the contract, and a fault is loud: it names the folder.
+ */
+export function drawAll(drawings: readonly FolderDrawing[], slots: Record<string, unknown>, tick: number, world: World, units?: readonly string[]): DrawList {
+  const out = [];
+  for (const d of drawings) {
+    const list = d.draw(slots[d.slot], tick, world);
+    if (units) {
+      const faults = faultsOf(list, units);
+      if (faults.length) throw new Error(`The drawing of the slot "${d.slot}" hands over a list the drawing contract finds fault in at tick ${tick}:\n${faults.map((f) => `- ${f}`).join('\n')}`);
+    }
+    out.push(...list);
+  }
+  return out;
+}
+
+/** Checks a list of written inputs: each with a tick, in tick order, none before `from`. Throws in words. */
+export function checkWritten(list: unknown, from: number, what: string): WrittenInput[] {
+  if (!Array.isArray(list)) throw new Error(`${what} are a list of inputs, each with its tick number.`);
+  let last = from;
+  list.forEach((input: WrittenInput, i) => {
+    if (!input || typeof input !== 'object' || !Number.isInteger(input.tick) || input.tick < 0) throw new Error(`Input ${i} has no tick number (a whole number, 0 or more).`);
+    if (input.tick < last) throw new Error(i === 0 || from === last ? `Input ${i} is at tick ${input.tick}, and the state is already at tick ${last}: an input cannot run in the past.` : `Input ${i} is at tick ${input.tick}, before the input ahead of it (${last}): the list is in tick order.`);
+    last = input.tick;
+  });
+  return list as WrittenInput[];
+}
+
+/**
+ * The run of the world: the state at any tick, from a seed, a preset and a list of inputs.
+ * An input holds from its own tick until the next input of the list: the step that leaves tick T is made
+ * with the last input whose tick is T or earlier, and with standing still before the first.
+ * The state is kept at the start and after every `keepEvery` ticks, so that a tick asked for out of order
+ * is reached from the nearest kept one. What happened in each tick is kept the first time it is made.
+ */
+export class WorldRun<S, I> {
+  readonly seam: WorldSeam<S, I>;
+  readonly seed: number;
+  readonly preset: string;
+  private readonly keepEvery: number;
+  private inputs: WrittenInput[] = [];
+  private kept = new Map<number, S>();
+  private happened = new Map<number, readonly unknown[]>();
+  /** The state the run stands at, and its tick. */
+  private now: S;
+  private nowTick = 0;
+  /** The first tick that was made by a device's inputs and by no list: before it the run can be made again, from it on it cannot. */
+  private drivenFrom: number | null = null;
+  private furthest = 0;
+
+  constructor(seam: WorldSeam<S, I>, seed: number, preset: string, keepEvery: number) {
+    if (!Number.isInteger(keepEvery) || keepEvery < 1) throw new Error(`A run keeps its state every whole number of ticks, 1 or more; got ${String(keepEvery)}.`);
+    this.seam = seam;
+    this.seed = seed;
+    this.preset = preset;
+    this.keepEvery = keepEvery;
+    this.now = seam.make(seed, preset);
+    this.kept.set(0, this.now);
+  }
+
+  get tick(): number {
+    return this.nowTick;
+  }
+
+  get state(): S {
+    return this.now;
+  }
+
+  /** How many inputs the list holds. */
+  get inputCount(): number {
+    return this.inputs.length;
+  }
+
+  /** The furthest tick that has been made. */
+  get madeThrough(): number {
+    return Math.max(this.nowTick, this.furthest);
+  }
+
+  /** Adds inputs to the end of the list. None may hold from a tick that is already made with another input. */
+  add(list: readonly WrittenInput[]): void {
+    const from = Math.max(this.madeThrough, this.inputs.length ? this.inputs[this.inputs.length - 1].tick : 0);
+    checkWritten(list, from, 'The inputs');
+    this.inputs.push(...list);
+  }
+
+  /** The input that holds for the step that leaves a tick, or null where none holds yet. */
+  private written(tick: number): WrittenInput | null {
+    // The last input whose tick is this one or earlier: the list is in tick order, so it is found by halving.
+    let low = 0;
+    let high = this.inputs.length;
+    while (low < high) {
+      const middle = (low + high) >> 1;
+      if (this.inputs[middle].tick <= tick) low = middle + 1;
+      else high = middle;
+    }
+    return low > 0 ? this.inputs[low - 1] : null;
+  }
+
+  /**
+   * One tick from where the run stands, with the inputs of a device as they are now (live). Such a tick is in
+   * no list: the run goes on from it and cannot be made again from its start, and it says so when asked to.
+   */
+  drive(inputs: I | null): S {
+    const stepped = this.seam.step(this.now, inputs ?? this.seam.still(this.now));
+    if (this.drivenFrom === null) this.drivenFrom = this.nowTick + 1;
+    this.nowTick += 1;
+    this.now = stepped.state;
+    if (stepped.events.length) this.happened.set(this.nowTick, stepped.events);
+    return this.now;
+  }
+
+  private stepFrom(state: S, tick: number): S {
+    const written = this.written(tick);
+    const inputs = written ? this.seam.read(written, state) : this.seam.still(state);
+    const stepped = this.seam.step(state, inputs);
+    if (!this.happened.has(tick + 1) && stepped.events.length) this.happened.set(tick + 1, stepped.events);
+    if ((tick + 1) % this.keepEvery === 0 && !this.kept.has(tick + 1)) this.kept.set(tick + 1, stepped.state);
+    return stepped.state;
+  }
+
+  /** Puts the run at a tick, before or after where it stands, and gives the state there. */
+  goTo(tick: number): S {
+    if (!Number.isInteger(tick) || tick < 0) throw new Error(`A tick is a whole number, 0 or more; got ${String(tick)}.`);
+    let from = this.nowTick;
+    let state = this.now;
+    if (this.drivenFrom !== null && tick < this.nowTick) throw new Error(`This run was driven by a device from tick ${this.drivenFrom}: those ticks are in no list, so tick ${tick} cannot be made again. Load a take to go back.`);
+    if (tick < from) {
+      from = Math.floor(tick / this.keepEvery) * this.keepEvery;
+      while (!this.kept.has(from)) from -= this.keepEvery;
+      state = this.kept.get(from) as S;
+    }
+    for (let t = from; t < tick; t += 1) state = this.stepFrom(state, t);
+    this.now = state;
+    this.nowTick = tick;
+    this.furthest = Math.max(this.furthest, tick);
+    return state;
+  }
+
+  /** What happened in the ticks made so far, each with its tick, in tick order. */
+  events(): { tick: number; event: unknown }[] {
+    const out: { tick: number; event: unknown }[] = [];
+    for (const tick of [...this.happened.keys()].sort((a, b) => a - b)) for (const event of this.happened.get(tick) ?? []) out.push({ tick, event });
+    return out;
+  }
+}
