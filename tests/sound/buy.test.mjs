@@ -1,12 +1,12 @@
 // Tests of the one path that buys (pipeline/sound/lib/buy.mjs): the ledger rule, the refusals of
-// the kit, the test list that is not bought, the row of a refused call, and the stops. No test
+// the kit, the test list as its release has it and no wider, the row of a refused call, and the stops. No test
 // reaches the network: the service is a list of answers, and the ledger is kept in memory.
 import { describe, it, expect } from 'vitest';
 import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { HANDLE_VARIABLE, NO_HANDLE, SERVICE_HOST, handleGiven } from '../../pipeline/sound/lib/service.mjs';
 import { rootPath } from '../../tools/lib/config.mjs';
-import { FACTS, bracketCalls, limitFor, modelTestCalls, testListCalls, cueOf, notBought, notBoughtCues } from '../../pipeline/sound/lib/plan.mjs';
+import { FACTS, TEST_LIST, bracketCalls, limitFor, modelTestCalls, testListCalls, testListFault, cueOf, notBought, notBoughtCues } from '../../pipeline/sound/lib/plan.mjs';
 import { OUTCOME, STOP_MARK, fileLedger, ledgerFaults, runningTotal } from '../../pipeline/sound/lib/ledger.mjs';
 import { LEDGER_PATH, partLines } from '../../pipeline/sound/sound.mjs';
 import { buy, dryRun, refusalBeforeAnyCall, textFaults, CHARGED_FROM } from '../../pipeline/sound/lib/buy.mjs';
@@ -436,19 +436,187 @@ describe('a dry run prints what a run started now would be charged', () => {
   });
 });
 
-describe('the test list is not bought', () => {
-  it('makes no call for the list, for one of its cues, or for M19', async () => {
-    for (const calls of [list(), list().slice(0, 1), [...price(), ...list().slice(5, 6)]]) {
-      const ports = fakePorts({ answers: good });
-      const res = await run(calls, ports);
-      expect(ports.calls).toHaveLength(0);
-      expect(res.stopped).toBe(FACTS.testListHold);
-      expect(res.stopped).toMatch(/manager's line has not come/);
-    }
-    const m19 = { ...price()[0], id: 'M19', take: 'M19.1', kind: 'model' };
-    const ports = fakePorts({ answers: good });
-    expect((await run([m19], ports)).stopped).toBe(FACTS.heldCues.M19);
+describe('the test list is bought as row 1 has it, and nothing wider (the manager\'s mail of Dec 3, 2026, 1:19 PM MT)', () => {
+  const limit = limitFor(config, TEST_LIST.row).limit;
+  // No call, no row, no record: what every refusal of this part leaves behind.
+  const nothingBought = async (calls, over = {}, portsOver = {}) => {
+    const ports = fakePorts({ answers: good, ...portsOver });
+    const res = await buy({ calls, config, cues, ports, row: TEST_LIST.row, ...over });
     expect(ports.calls).toHaveLength(0);
+    expect(res.made).toBe(0);
+    expect(ports.ledger.read()).toEqual(portsOver.rows ? ports.ledger.read() : []);
+    expect(ports.records).toEqual([]);
+    expect(typeof res.stopped).toBe('string');
+    return res.stopped;
+  };
+
+  it('the release is named by the manager\'s mail, and the old hold is gone', () => {
+    expect(FACTS.testListRelease).toContain('the manager\'s mail of Dec 3, 2026, 1:19 PM MT');
+    expect(FACTS.testListHold).toBeUndefined();
+  });
+
+  it('the plan of the list: one call a cue of elevenlabs.soundTest.cues, file 1, on elevenlabs.soundModel, at the planned credits of the config', () => {
+    const calls = list();
+    expect(calls).toHaveLength(el.soundTest.cues.length);
+    expect(calls.map((c) => c.id)).toEqual(el.soundTest.cues);
+    expect(new Set(calls.map((c) => c.take)).size).toBe(calls.length);
+    for (const c of calls) {
+      const cue = cueOf(cues, c.id);
+      expect(c.kind).toBe('list');
+      expect(c.api).toBe('sound');
+      expect(c.file).toBe(TEST_LIST.file);
+      expect(c.take).toBe(`${c.id}.${TEST_LIST.file}`);
+      expect(c.model).toBe(el.soundModel);
+      expect(c.text).toBe(promptOf(c.id, TEST_LIST.file));
+      expect(c.seconds).toBe(cue.seconds);
+      expect(c.loop).toBe(cue.type === 'loop');
+      expect(c.promptInfluence).toBe(el.promptInfluence);
+      expect(c.planned).toBe(cue.credits_each);
+      expect(textFaults(c, config, cues)).toEqual([]);
+    }
+    // The planned credits: the rows of the sound list add up to the number of the config.
+    expect(calls.reduce((t, c) => t + c.planned, 0)).toBe(el.soundTest.credits.list);
+    expect(el.soundTest.cues.reduce((t, id) => t + cueOf(cues, id).credits_each, 0)).toBe(el.soundTest.credits.list);
+    expect(testListFault(calls, config, cues, TEST_LIST.row)).toBeNull();
+    expect(refusalBeforeAnyCall({ calls, config, cues, row: TEST_LIST.row, openerHold: 'none' })).toBeNull();
+    // With what the model test and the bracket test were planned at, the whole stays under the limit of row 1.
+    const lines = dryRun({ calls, config, cues });
+    expect(lines).toHaveLength(el.soundTest.cues.length);
+    expect(lines.at(-1).totalAfter).toBe(el.soundTest.credits.list);
+    expect(el.soundTest.credits.modelTest + el.soundTest.credits.bracketTest + el.soundTest.credits.list).toBeLessThanOrEqual(limit);
+    lines.forEach((l) => { expect(l.faults).toEqual([]); expect(l.text.trim()).not.toBe(''); expect(l.model).toBe(el.soundModel); });
+  });
+
+  it('a run buys each cue of the list once, in its order, each cue committed and pushed before the next call, and the ledger ends at the planned credits', async () => {
+    const calls = list();
+    const ports = fakePorts({ answers: good });
+    const res = await run(calls, ports);
+    expect(res.stopped).toBeNull();
+    expect(res.made).toBe(calls.length);
+    expect(ports.calls.map((c) => c.take)).toEqual(calls.map((c) => c.take));
+    ports.calls.forEach((c, i) => { expect(c.model).toBe(el.soundModel); expect(c.text).toBe(calls[i].text); });
+    const steps = ports.log.filter((l) => l.startsWith('call:') || l.startsWith('after:'));
+    expect(steps).toEqual(calls.flatMap((c) => [`call:${c.take}`, `after:${c.take}`]));
+    const rows = ports.ledger.read();
+    expect(rows).toHaveLength(calls.length);
+    expect(rows.every((r) => r.outcome === OUTCOME.kept && r.model === el.soundModel && r.note.includes(CHARGED_FROM.header))).toBe(true);
+    expect(runningTotal(rows)).toBe(el.soundTest.credits.list);
+    expect(ledgerFaults(rows)).toEqual([]);
+  });
+
+  it('the buy stops before a call that would carry the running total past the limit: no call, no row for it', async () => {
+    const calls = list();
+    // The ledger stands so that the first two takes end exactly at the limit, which is allowed, and the third would pass it.
+    const start = limit - calls[0].planned - calls[1].planned;
+    const ports = fakePorts({ answers: good, rows: [row({ cue_file: 'what was bought before', charged_credits: String(start) })] });
+    const res = await run(calls, ports);
+    expect(ports.calls.map((c) => c.take)).toEqual([calls[0].take, calls[1].take]);
+    expect(res.made).toBe(2);
+    expect(res.stopped).toMatch(new RegExp(`^${calls[2].take.replace('.', '\\.')} is not bought: the running total ${limit} plus its ${calls[2].planned} planned credits would pass the limit of ${limit}$`));
+    const rows = ports.ledger.read();
+    expect(rows.some((r) => r.cue_file === calls[2].take)).toBe(false);
+    expect(runningTotal(rows)).toBe(limit);
+    // One credit less of room, and the second take is not asked for either.
+    const tight = fakePorts({ answers: good, rows: [row({ cue_file: 'what was bought before', charged_credits: String(start + 1) })] });
+    const less = await run(calls, tight);
+    expect(tight.calls.map((c) => c.take)).toEqual([calls[0].take]);
+    expect(less.stopped).toMatch(/would pass the limit/);
+    expect(runningTotal(tight.ledger.read())).toBeLessThanOrEqual(limit);
+    // A charge over the plan is counted as charged: the next call is weighed against what the header said.
+    const over = fakePorts({ answers: (call, format) => goodAnswer(call, format, { cost: call.planned + 1 }), rows: [row({ cue_file: 'what was bought before', model: el.soundModel, charged_credits: String(start) })] });
+    const more = await run(calls, over);
+    expect(over.calls.map((c) => c.take)).toEqual([calls[0].take]);
+    expect(more.stopped).toMatch(/would pass the limit/);
+  });
+
+  it('a kept take is not bought twice: not in a second run, not after a run that was cut short', async () => {
+    const calls = list();
+    const ports = fakePorts({ answers: good });
+    await run(calls, ports);
+    const made = ports.calls.length;
+    const total = runningTotal(ports.ledger.read());
+    const again = await run(calls, ports);
+    expect(again.made).toBe(0);
+    expect(again.kept).toEqual([]);
+    expect(ports.calls).toHaveLength(made);
+    expect(ports.ledger.read()).toHaveLength(calls.length);
+    expect(runningTotal(ports.ledger.read())).toBe(total);
+    // Three takes kept by an earlier run: the next run asks for the others and for none of the three.
+    const keptRows = calls.slice(0, 3).map((c) => row({ cue_file: c.take, model: c.model, planned_credits: String(c.planned), charged_credits: String(c.planned) }));
+    const later = fakePorts({ answers: good, rows: keptRows });
+    const res = await run(calls, later);
+    expect(res.made).toBe(calls.length - 3);
+    expect(later.calls.map((c) => c.take)).toEqual(calls.slice(3).map((c) => c.take));
+    expect(runningTotal(later.ledger.read())).toBe(el.soundTest.credits.list);
+    // And the dry run counts them at nothing.
+    const lines = dryRun({ calls, config, cues, rows: keptRows });
+    expect(lines.filter((l) => l.keptAlready).map((l) => l.take)).toEqual(calls.slice(0, 3).map((c) => c.take));
+    expect(lines.at(-1).totalAfter).toBe(el.soundTest.credits.list);
+  });
+
+  it('no path for a remake: a second take, a second file, another model, a cue outside the list, a cue twice, a changed length, are each refused before any call', async () => {
+    const first = list()[0];
+    const other = el.modelTest.models.find((m) => m !== el.soundModel);
+    expect(other).toBeTruthy();
+    const outside = cues.cues.find((c) => !el.soundTest.cues.includes(c.id) && !notBought(c) && !FACTS.heldCues[c.id]);
+    const wider = [
+      [{ ...first, take: `${first.id}.${TEST_LIST.file + 1}` }, /not the one take of file/],
+      [{ ...first, take: `${first.id}.${TEST_LIST.file}.remake` }, /not the one take of file/],
+      [{ ...first, file: TEST_LIST.file + 1 }, /not the one take of file/],
+      [{ ...first, model: other }, /its model is not elevenlabs\.soundModel/],
+      [{ ...first, api: 'speech' }, /its model is not elevenlabs\.soundModel/],
+      [{ ...first, id: outside.id, take: `${outside.id}.${TEST_LIST.file}`, seconds: outside.seconds, type: outside.type, loop: outside.type === 'loop', planned: outside.credits_each }, /is no cue of elevenlabs\.soundTest\.cues/],
+      [{ ...first, seconds: first.seconds + 1 }, /not those of its row/],
+      [{ ...first, loop: !first.loop }, /not those of its row/],
+      [{ ...first, planned: first.planned - 1 }, /not those of its row/],
+    ];
+    for (const [call, words] of wider) {
+      for (const calls of [[call], [...list().slice(1, 3), call]]) {
+        const stopped = await nothingBought(calls);
+        expect(stopped).toMatch(words);
+        expect(stopped).toContain(FACTS.testListRelease);
+      }
+    }
+    expect(await nothingBought([first, { ...first }])).toMatch(/stands twice in the plan/);
+    // A take that is kept and asked for under the name of a second take: refused, and the kept row stands alone.
+    const keptRow = row({ cue_file: first.take, model: first.model, planned_credits: String(first.planned), charged_credits: String(first.planned) });
+    const ports = fakePorts({ answers: good, rows: [keptRow] });
+    const res = await run([{ ...first, take: `${first.id}.${TEST_LIST.file + 1}` }], ports);
+    expect(ports.calls).toHaveLength(0);
+    expect(res.stopped).toMatch(/not the one take of file/);
+    expect(ports.ledger.read()).toHaveLength(1);
+  });
+
+  it('the list is bought in row 1 and in no other row of the order, with Brandon\'s approval or without', async () => {
+    const approved = copyOf();
+    approved.elevenlabs.soundTest.approvedWords = 'Words of approval, made up for this test.';
+    for (const cfg of [config, approved]) {
+      for (const rowOfOrder of el.order.map((_, i) => i + 1).filter((n) => n !== TEST_LIST.row)) {
+        for (const calls of [list(), list().slice(0, 1)]) {
+          const stopped = await nothingBought(calls, { row: rowOfOrder, config: cfg });
+          expect(stopped).toMatch(new RegExp(`in no other, and this is row ${rowOfOrder}`));
+        }
+      }
+    }
+  });
+
+  it('the refusals that stood before the release stand for the list too: the opener hold, the cap, the newest push, the code, the account', async () => {
+    const calls = list();
+    expect(await nothingBought(calls, {}, { openerHold: 'not checked' })).toMatch(/Opener hold/);
+    for (const key of ['cap', 'heldForNotes']) {
+      const c = copyOf(); c.elevenlabs[key] = null;
+      expect(await nothingBought(calls, { config: c })).toMatch(new RegExp(key));
+    }
+    expect(await nothingBought(calls, {}, { pushed: { ok: false, why: 'made up for this test' } })).toMatch(/newest push to the private sound repo has not gone through/);
+    expect(await nothingBought(calls, {}, { code: { ok: false, why: 'the sound code differs, made up for this test' } })).toMatch(/no paid call is made/);
+    expect(await nothingBought(calls, {}, { account: { active: false, why: 'made up for this test', freeModels: [] } })).toMatch(/active plan/);
+    // The push is asked before each call: where it fails after the first cue, the second is not started.
+    let asked = 0;
+    const ports = fakePorts({ answers: good });
+    ports.privatePushed = () => { asked += 1; return asked <= 2 ? { ok: true, why: '' } : { ok: false, why: 'made up for this test' }; };
+    const res = await run(calls, ports);
+    expect(ports.calls.map((c) => c.take)).toEqual([calls[0].take]);
+    expect(res.stopped).toMatch(/newest push to the private sound repo has not gone through/);
   });
 
   it('a held cue is refused in every row of the order, with Brandon\'s approval or without: no call, no row in the ledger (addendum 007, rule 14)', async () => {
@@ -458,27 +626,28 @@ describe('the test list is not bought', () => {
     approved.elevenlabs.soundTest.approvedWords = 'Words of approval, made up for this test.';
     for (const id of held) {
       const cue = cueOf(cues, id);
-      // The cue as a call of its own, with its own prompt, as rows 2 to 5 would ask for it.
-      // As a call of the test list it is stopped by the hold of the test list; as any other call, by its own.
+      // The cue as a call of its own, with its own prompt, as rows 2 to 5 would ask for it, and as a
+      // call that names itself one of the test list: its own hold stops both, with its own words.
       for (const kind of ['model', 'list']) {
-      const call = { ...price()[0], id, take: `${id}.1`, kind, type: cue.type, seconds: cue.seconds, text: promptOf(id, 1) };
-      for (const cfg of [config, approved]) {
-        for (const rowOfOrder of el.order.map((_, i) => i + 1)) {
-          for (const calls of [[call], [...price(), call]]) {
-            const ports = fakePorts({ answers: good });
-            const res = await buy({ calls, config: cfg, cues, ports, row: rowOfOrder });
-            expect(ports.calls).toHaveLength(0);
-            expect(res.made).toBe(0);
-            expect(ports.ledger.read()).toEqual([]);
-            expect(ports.records).toEqual([]);
-            expect(res.stopped).toBe(kind === 'list' ? FACTS.testListHold : FACTS.heldCues[id]);
+        const call = { ...price()[0], id, take: `${id}.${TEST_LIST.file}`, file: TEST_LIST.file, kind, type: cue.type, loop: cue.type === 'loop', seconds: cue.seconds, planned: cue.credits_each, text: promptOf(id, TEST_LIST.file) };
+        for (const cfg of [config, approved]) {
+          for (const rowOfOrder of el.order.map((_, i) => i + 1)) {
+            for (const calls of [[call], [...price(), call], [...list(), call]]) {
+              const ports = fakePorts({ answers: good });
+              const res = await buy({ calls, config: cfg, cues, ports, row: rowOfOrder });
+              expect(ports.calls).toHaveLength(0);
+              expect(res.made).toBe(0);
+              expect(ports.ledger.read()).toEqual([]);
+              expect(ports.records).toEqual([]);
+              expect(res.stopped).toBe(FACTS.heldCues[id]);
+            }
           }
         }
-      }
       }
       // The hold is no part of a test list, and its words say what it waits for: the addendum that
       // brings Brandon's answer to the sound test. Addendum 007 mended the row and lifts no hold.
       expect(el.soundTest.cues).not.toContain(id);
+      expect(list().map((c) => c.id)).not.toContain(id);
       expect(el.modelTest.sounds.map((x) => x.cue)).not.toContain(id);
       expect(FACTS.heldCues[id]).toContain(`${id} is not bought before the addendum that brings Brandon's answer to the sound test`);
       expect(FACTS.heldCues[id]).toContain('addendum 007 lifts no hold');
@@ -486,21 +655,41 @@ describe('the test list is not bought', () => {
     }
   });
 
-  it('the command itself, asked to buy the list, makes no call and says why', () => {
-    // A dead address stands where the way out would be, so a broken refusal cannot reach the service.
-    const res = spawnSync('node', [rootPath('pipeline', 'sound', 'sound.mjs'), '--buy', 'list'], {
-      encoding: 'utf8', cwd: rootPath(), env: { ...process.env, [HANDLE_VARIABLE]: 'a handle that names nothing', HTTPS_PROXY: 'http://127.0.0.1:9', https_proxy: 'http://127.0.0.1:9' },
-    });
-    expect(res.stdout).toMatch(/calls that went out: 0/);
-    expect(res.stdout).toMatch(/STOPPED: the test list is not bought: the manager's line has not come/);
-    expect(res.status).toBe(2);
+  it('a row the list marks as not bought is refused as a call of the test list too', async () => {
+    for (const cue of notBoughtCues(cues)) {
+      const call = { ...list()[0], id: cue.id, take: `${cue.id}.${TEST_LIST.file}`, seconds: cue.seconds, type: cue.type, loop: cue.type === 'loop', planned: cue.credits_each };
+      expect(await nothingBought([...list().slice(0, 2), call])).toMatch(/no call is made/);
+      expect(el.soundTest.cues).not.toContain(cue.id);
+    }
   });
 
-  it('the dry run still shows every call of the list with its text and its credits', () => {
-    const lines = dryRun({ calls: list(), config, cues });
-    expect(lines).toHaveLength(el.soundTest.cues.length);
-    expect(lines.at(-1).totalAfter).toBe(el.soundTest.credits.list);
-    lines.forEach((l) => { expect(l.faults).toEqual([]); expect(l.text.trim()).not.toBe(''); });
+  it('a text of the list that is empty, or holds undefined or null, is refused before any call, wherever in the list it stands', async () => {
+    const texts = [['', /the text is empty/], ['   ', /the text is empty/], [undefined, /the text is empty/], [null, /the text is empty/],
+      [`${list()[0].text.slice(0, 20)} undefined ${list()[0].text.slice(20)}`, /holds "undefined" or "null"/],
+      [`${list()[0].text.slice(0, 20)} null ${list()[0].text.slice(20)}`, /holds "undefined" or "null"/],
+      ['undefined', /holds "undefined" or "null"/], ['null', /holds "undefined" or "null"/]];
+    for (const [text, words] of texts) {
+      for (const at of [0, 1, el.soundTest.cues.length - 1]) {
+        const calls = list();
+        calls[at] = { ...calls[at], text };
+        const stopped = await nothingBought(calls);
+        expect(stopped).toMatch(words);
+        expect(stopped).toContain(`${calls[at].take}: `);
+        expect(stopped).toMatch(/no call is made with this text/);
+      }
+    }
+  });
+
+  it('the command\'s dry run of the list prints every text, the model and the release, and makes no call', () => {
+    const res = spawnSync('node', [rootPath('pipeline', 'sound', 'sound.mjs'), '--dry-run', 'list'], { encoding: 'utf8', cwd: rootPath(), env: { ...process.env, [HANDLE_VARIABLE]: '' } });
+    expect(res.status).toBe(0);
+    expect(res.stdout).toMatch(/^DRY RUN of "list": no call is made, nothing is charged, no row is written\./);
+    expect(res.stdout).toContain(`The test list is bought by ${FACTS.testListRelease}.`);
+    expect(res.stdout).not.toMatch(/NOT BOUGHT|WOULD BE REFUSED|FAULT/);
+    for (const c of list()) expect(res.stdout).toContain(`: ${c.text}\n`);
+    expect(res.stdout.split('\n').filter((l) => l === `   model: ${el.soundModel}`)).toHaveLength(el.soundTest.cues.length);
+    expect(res.stdout).toMatch(new RegExp(`\\n${el.soundTest.cues.length} calls in this plan; `));
+    expect(res.stdout).toContain('No text has a fault.');
   });
 });
 

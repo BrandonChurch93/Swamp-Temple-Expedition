@@ -16,13 +16,15 @@
 //   npm run sound -- --cause <take> --words "<one line>" [--try]
 //                                 writes the cause of a failed check on the take's record: no call, no credit
 //
-// A paid run is refused while a refusal of the kit stands, and `--buy list` is refused outright:
-// the test list waits for one line from the manager. A paid run and a fix are both refused while
+// A paid run is refused while a refusal of the kit stands. The test list is bought by the manager's
+// mail of Dec 3, 2026, 1:19 PM MT, as row 1 has it and no wider (FACTS.testListRelease in
+// lib/plan.mjs): one take of file 1 of each cue of elevenlabs.soundTest.cues, on
+// elevenlabs.soundModel. No path buys a remake or a second take. A paid run and a fix are both refused while
 // the code under pipeline/sound/ is not the code on the build's own branch (addendum 005, rule 26).
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { readConfig, readFlags, rootPath, mountainTime } from '../../tools/lib/config.mjs';
-import { FACTS, bracketCalls, cueOf, limitFor, listTotals, modelTestCalls, notBoughtCues, readCues, rowOfCall, testListCalls } from './lib/plan.mjs';
+import { FACTS, bracketCalls, cueOf, limitFor, listTotals, modelTestCalls, notBoughtCues, readCues, rowOfCall, testListCalls, testListFault } from './lib/plan.mjs';
 import { OUTCOME, fileLedger, ledgerFaults, runningTotal } from './lib/ledger.mjs';
 import { readPrompts, promptText } from './lib/prompts.mjs';
 import { buy, dryRun } from './lib/buy.mjs';
@@ -297,6 +299,10 @@ function printDryRun(kind, config, cues, prompts) {
   const out = [];
   out.push(`DRY RUN of "${kind}": no call is made, nothing is charged, no row is written. ${mountainTime(new Date())}.`);
   out.push(`The ledger's running total now: ${start}. The limit of row 1 (elevenlabs.cap less elevenlabs.heldForNotes): ${lim.refusal ?? lim.limit}.`);
+  if (calls.some((c) => c.kind === 'list')) {
+    const fault = testListFault(calls, config, cues, 1);
+    out.push(fault ? `The test list WOULD BE REFUSED: ${fault}` : `The test list is bought by ${FACTS.testListRelease}. Every call of it in this plan is that and nothing else.`);
+  }
   for (const l of lines) {
     out.push('');
     out.push(`${l.n}. ${l.take}  [${l.kind === 'price' ? 'the price test' : l.kind === 'model' ? 'the model test' : l.kind === 'bracket' ? 'the bracket test' : 'the test list'}]`);
@@ -310,7 +316,6 @@ function printDryRun(kind, config, cues, prompts) {
     if (l.notBought) out.push(`   NOT BOUGHT: ${l.notBought}`);
     out.push(`   running total after it: ${l.totalAfter}${l.underLimit ? '' : '  (WOULD PASS THE LIMIT: not made)'}`);
     if (l.faults.length) out.push(`   FAULT, no call would be made with this text: ${l.faults.join('; ')}`);
-    if (l.kind === 'list') out.push(`   NOT BOUGHT: ${FACTS.testListHold}`);
   }
   const plannedNow = lines.reduce((t, l) => t + l.plannedNow, 0);
   const keptLines = lines.filter((l) => l.keptAlready);
@@ -400,14 +405,6 @@ async function main() {
   if (flags.buy) {
     const kind = String(flags.buy);
     if (!KINDS.includes(kind)) throw new Error(`no kind of call is named "${kind}": the kinds are ${KINDS.join(', ')}`);
-    // The test list has no path that buys: it is refused here, before a port to the service is
-    // built, and again inside `buy` for any plan that holds one of its cues.
-    if (kind === 'list') {
-      console.log(`\ncalls that went out: 0; kept: 0; the ledger's running total: ${runningTotal(fileLedger(rootPath(LEDGER_PATH)).read())}`);
-      console.log(`STOPPED: ${FACTS.testListHold}`);
-      process.exitCode = 2;
-      return undefined;
-    }
     // Before any paid call the planned credits of every row must equal the list's own totals (kit/12-SOUND.md, 5).
     if (!listTotals(cues).equal) {
       console.log('\ncalls that went out: 0; kept: 0');
