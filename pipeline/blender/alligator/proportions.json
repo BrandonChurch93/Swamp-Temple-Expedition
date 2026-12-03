@@ -1,0 +1,128 @@
+{
+  "note": "The alligator's body (kit/03-METHOD.md, The creatures): the numbers the bake reads, each named. What the sheet gives is measured from it by measure.py and written to sheet.json; what the sheet cannot give (it shows one side, the tail turned away) stands here as the builder's starting number, STATED. The three sizes of the animal are world/layout.json's, and the count of its pieces and their widths are creatures.alligator.build.widths01 of the config: neither is copied here.",
+  "sheetKey": "T-F",
+  "measure": {
+    "note": "How the top edge of the animal is found on the sheet, column by column, against the fog behind it. No mark is drawn on any picture.",
+    "fogBandFrom01": 0.2,
+    "fogBandTo01": 0.45,
+    "searchFrom01": 0.45,
+    "darkerThanFogBy": 30,
+    "runPx": 4,
+    "edgeColumns": 24,
+    "minHeight01": 0.04,
+    "stations": 64,
+    "windowPx": 9,
+    "skullFrom01": 0.14,
+    "skullTo01": 0.24,
+    "eyeReach01": 0.97
+  },
+  "body": {
+    "note": "The skin of the body: rings of points round the spine from the nose to the tip of the tail. From tailFrom01 on the top edge is the builder's own fall to the tip (tailTipTop01 of the height, STATED): on the sheet the tail is turned away from the eye and its heights there do not stand on the ground line of the body.",
+    "rings": 120,
+    "around": 28,
+    "topRound": 2.4,
+    "bellyRound": 4.0,
+    "bellyShare01": 0.42,
+    "tailTipWidth01": 0.05,
+    "jointOverlap01": 0.012,
+    "scuteRoom01": 0.14,
+    "noseRound01": 0.035,
+    "noseSmall01": 0.18,
+    "tailFrom01": 0.58,
+    "tailTipTop01": 0.16,
+    "tailTipUnder01": 0.3,
+    "tailEase": 1.25,
+    "jointShrink01": 0.9
+  },
+  "head": {
+    "note": "The bumps of the head that show over the water: the two eyes and the nostrils. Places as shares of the half width there; sizes as shares of the body's height.",
+    "eyeOut01": 0.55,
+    "eyeLong01": 0.03,
+    "eyeWide01": 0.3,
+    "eyeTall01": 0.2,
+    "nostrilAt01": 0.022,
+    "nostrilOut01": 0.28,
+    "nostrilLong01": 0.016,
+    "nostrilWide01": 0.22,
+    "nostrilTall01": 0.1,
+    "bumpRings": 5,
+    "bumpAround": 10
+  },
+  "scutes": {
+    "note": "The raised scutes of the back, in rows from the neck to the tail, and the crest of the tail: two rows that run into one. Each is a keeled bump on the skin.",
+    "from01": 0.27,
+    "crestFrom01": 0.6,
+    "oneCrestFrom01": 0.8,
+    "to01": 0.985,
+    "alongCount": 44,
+    "rowsAcross": 6,
+    "rowsReach01": 0.62,
+    "long01": 0.85,
+    "wide01": 0.7,
+    "tall01": 0.11,
+    "crestTall01": 0.2,
+    "tipCrestTall01": 0.1
+  },
+  "legs": {
+    "note": "The four legs, held back along the body as it swims: each a thigh, a shin and a flat foot, joined to the piece its shoulder or hip lies in.",
+    "frontAt01": 0.31,
+    "hindAt01": 0.55,
+    "frontLong01": 0.13,
+    "hindLong01": 0.17,
+    "thick01": 0.42,
+    "footLong01": 0.07,
+    "footWide01": 0.16,
+    "down01": 0.3,
+    "out01": 0.25,
+    "around": 8,
+    "radii01": [
+      1.0,
+      0.8,
+      0.55,
+      0.3
+    ],
+    "elbowBack01": 0.45,
+    "wristBack01": 0.45,
+    "wristUp01": 0.1,
+    "footOut01": 0.3
+  },
+  "uv": {
+    "note": "One layout for the whole animal, so that a skin can be laid on: the body's skin runs v from the nose (0) to the tail's tip (1) and u round the body from the belly's middle, inside bodyU01; the legs lie in the strip beside it.",
+    "bodyU01": 0.8,
+    "legsU01": 0.2
+  },
+  "render": {
+    "note": "The working render of the shape: plain clay on a plain floor, one sun, unmarked.",
+    "width": 1280,
+    "height": 720,
+    "samples": 48,
+    "clay": [
+      0.2,
+      0.21,
+      0.19
+    ],
+    "floor": [
+      0.75,
+      0.75,
+      0.74
+    ],
+    "eyeAt": [
+      -4.4,
+      1.9,
+      -4.4
+    ],
+    "lookAt": [
+      0.0,
+      -0.05,
+      0.0
+    ],
+    "lensMm": 50,
+    "sunDeg": [
+      50,
+      0,
+      140
+    ],
+    "sunStrength": 4.0,
+    "sky": 0.45
+  }
+}
