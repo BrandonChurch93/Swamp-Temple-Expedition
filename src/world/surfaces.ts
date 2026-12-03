@@ -41,6 +41,7 @@ uniform vec4 uSfLichen;
 uniform vec4 uSfSheet;
 uniform vec4 uSfPatch;
 uniform vec4 uSfMossWhere;
+uniform vec3 uSfMossEdge;
 uniform vec4 uSfWet;
 uniform vec4 uSfTone;
 uniform vec2 uSfCluster;
@@ -149,8 +150,9 @@ if (uSfOn > 0.5 && uLookPlain < 0.5) {
   sfAlbedo = mix(sfAlbedo, uSfLichen.rgb * (0.7 + 0.6 * sfFine), sfLichen);
   // Moss: where a face looks up, near the water, and where the model's own mask (red) says so.
   float sfLow = 1.0 - smoothstep(0.0, uSfMossWhere.z, sfOverWater);
-  float sfField = sfFbm(sfP / uSfPatch.x + 31.0) + uSfMossWhere.x * sfN.y + uSfMossWhere.y * sfLow + uSfPatch.y * sfMask.r + uSfMore.y - 1.0;
-  float sfMoss = smoothstep(uSfMossWhere.w, uSfMossWhere.w + 0.2, sfField) * step(0.001, uSfMore.y + sfMask.r);
+  // Its edge is soft and broken by the fine grain, and the fine grain thins it, so the skin under it shows through (T-G).
+  float sfField = sfFbm(sfP / uSfPatch.x + 31.0) + uSfMossWhere.x * sfN.y + uSfMossWhere.y * sfLow + uSfPatch.y * sfMask.r + uSfMore.y - 1.0 + uSfMossEdge.y * (sfFine - 0.5);
+  float sfMoss = smoothstep(uSfMossWhere.w, uSfMossWhere.w + uSfMossEdge.x, sfField) * (1.0 - uSfMossEdge.z * (1.0 - sfFine)) * step(0.001, uSfMore.y + sfMask.r);
   sfAlbedo = mix(sfAlbedo, uSfMoss * (0.45 + 1.1 * sfFine * sfN1), sfMoss);
   sfRough = mix(sfRough, 1.0, sfMoss);
   sfH = mix(sfH, 0.6 + 0.4 * sfFine, sfMoss);
@@ -231,6 +233,17 @@ if (uLookOn > 0.5 && vLookWorld.y < uLookWaterY && cameraPosition.y > uLookWater
 
 const colourOf = (t: Triple) => new THREE.Color().setRGB(t[0], t[1], t[2], THREE.LinearSRGBColorSpace);
 
+/**
+ * How much of a point is moss: the same two lines as the shader's. `field` is the moss's field there before the
+ * fine grain (the wide patches, how far the face looks up, how near the water, the model's mask), `fine` the fine
+ * grain (0 to 1; one half far off, where it is filtered away). The edge begins at `edge` and is `soft` wide; the
+ * fine grain moves the field by `breakBy` and takes up to `thin` of the moss away, so the skin shows through.
+ */
+export function mossShare(field: number, fine: number, edge: number, soft: number, breakBy: number, thin: number): number {
+  const t = Math.min(1, Math.max(0, (field + breakBy * (fine - 0.5) - edge) / soft));
+  return t * t * (3 - 2 * t) * (1 - thin * (1 - fine));
+}
+
 /** The offset of the grain in the world, from the seed alone: the same seed, the same grain. */
 export function grainOffset(seed: number): Triple {
   const part = (by: number) => ((Math.imul(seed ^ by, 2654435761) >>> 0) % 4096) / 16;
@@ -283,6 +296,7 @@ export function surfaceMaterial(name: string | null, look: LookNumbers, facts: S
     // The model's moss mask weighs by the look's one number, times the surface's own: a stone asks for more of it than a plank.
     uSfPatch: { value: new THREE.Vector4(s.mossPatchM, s.mossMask01 * (n ? n.mossMaskTimes : 1), s.lichenM, s.fineM) },
     uSfMossWhere: { value: new THREE.Vector4(s.mossUp, s.mossLow, s.mossLowM, s.mossEdge) },
+    uSfMossEdge: { value: new THREE.Vector3(s.mossSoft, s.mossBreak, s.mossThin01) },
     uSfWet: { value: new THREE.Vector4(s.wetBandM, s.wetDarken01, s.wetRoughness01, s.hollowDarken01) },
     uSfTone: { value: new THREE.Vector4(s.furrowWidth01, s.plankVary01, s.seamWidth01, s.seamFaceSin) },
     uSfCluster: { value: new THREE.Vector2(s.lichenClusterM, s.lichenCluster01) },

@@ -49,7 +49,7 @@ export interface LookNumbers {
   dust: { perCubicM: number; sizeM: number; brightness: number };
   standIn: { albedo01: number; roughness01: number };
   surfaces: {
-    rimGain: number; rimPower: number; mossColour: Triple; lichenColour: Triple; mossPatchM: number; lichenM: number; fineM: number; mossUp: number; mossLow: number; mossLowM: number; mossEdge: number; mossMask01: number; lichenFarShare01: number; lichenClusterM: number; lichenCluster01: number;
+    rimGain: number; rimPower: number; mossColour: Triple; lichenColour: Triple; mossPatchM: number; lichenM: number; fineM: number; mossUp: number; mossLow: number; mossLowM: number; mossEdge: number; mossSoft: number; mossBreak: number; mossThin01: number; mossMask01: number; lichenFarShare01: number; lichenClusterM: number; lichenCluster01: number;
     wetBandM: number; wetDarken01: number; wetRoughness01: number; hollowDarken01: number; furrowWidth01: number; plankVary01: number; seamWidth01: number; seamFaceSin: number;
     /** The sheets a maker lays beside a unit's models (./maps.ts). */
     sheets: { tableFile: string; alphaCut01: number; anisotropy: number };
@@ -256,7 +256,7 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
     surfaces: {
       mossColour: surfaces.triple('mossColour'), lichenColour: surfaces.triple('lichenColour'), mossPatchM: surfaces.number('mossPatchM'), lichenM: surfaces.number('lichenM'),
       rimGain: surfaces.number('rimGain'), rimPower: surfaces.number('rimPower'),
-      fineM: surfaces.number('fineM'), mossUp: surfaces.number('mossUp'), mossLow: surfaces.number('mossLow'), mossLowM: surfaces.number('mossLowM'), mossEdge: surfaces.number('mossEdge'), mossMask01: surfaces.number('mossMask01'), lichenFarShare01: surfaces.number('lichenFarShare01'), lichenClusterM: surfaces.number('lichenClusterM'), lichenCluster01: surfaces.number('lichenCluster01'),
+      fineM: surfaces.number('fineM'), mossUp: surfaces.number('mossUp'), mossLow: surfaces.number('mossLow'), mossLowM: surfaces.number('mossLowM'), mossEdge: surfaces.number('mossEdge'), mossSoft: surfaces.number('mossSoft'), mossBreak: surfaces.number('mossBreak'), mossThin01: surfaces.number('mossThin01'), mossMask01: surfaces.number('mossMask01'), lichenFarShare01: surfaces.number('lichenFarShare01'), lichenClusterM: surfaces.number('lichenClusterM'), lichenCluster01: surfaces.number('lichenCluster01'),
       wetBandM: surfaces.number('wetBandM'), wetDarken01: surfaces.number('wetDarken01'), wetRoughness01: surfaces.number('wetRoughness01'), hollowDarken01: surfaces.number('hollowDarken01'),
       furrowWidth01: surfaces.number('furrowWidth01'), plankVary01: surfaces.number('plankVary01'), seamWidth01: surfaces.number('seamWidth01'), seamFaceSin: surfaces.number('seamFaceSin'),
       sheets: { tableFile: sheets.text('tableFile'), alphaCut01: sheets.number('alphaCut01'), anisotropy: sheets.number('anisotropy') },

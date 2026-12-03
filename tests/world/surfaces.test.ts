@@ -9,7 +9,7 @@ import { readRawConfig } from '../../src/core/config-facts.ts';
 import { NO_TURN, turnAboutY, type StandIn } from '../../src/core/draw.ts';
 import { readLook } from '../../src/world/look.ts';
 import { standInSurfaces, type Worn } from '../../src/world/outside.ts';
-import { grainOffset, rimShare, surfaceMaterial, surfaceNames } from '../../src/world/surfaces.ts';
+import { grainOffset, mossShare, rimShare, surfaceMaterial, surfaceNames } from '../../src/world/surfaces.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const config = readRawConfig(root) as { seed: number; look: { file: string; lightGroups: string[] }; world: { layout: { path: string } }; engine: { standInRoundSidesCount: number } };
@@ -21,6 +21,38 @@ const pass = { uLookWaterY: { value: 0 }, uLookSee: { value: 1 }, uLookOn: { val
 const facts = { seed: config.seed, waterY: 0, pass };
 
 const thing = (part: string, shape: StandIn['shape'], turnDeg = 0): StandIn => ({ is: 'standin', part, unit: 'a unit of the test', standIn: true, shape, pose: { p: [0, 0, 0], q: turnDeg === 0 ? NO_TURN : turnAboutY(turnDeg) } });
+
+describe('the moss\'s edge', () => {
+  const { mossEdge: edge, mossSoft: soft, mossBreak: breakBy, mossThin01: thin } = look.surfaces;
+
+  it('is soft and broken by the fine grain, and the moss is thin: the skin under it shows through, more where the grain is dark', () => {
+    // None below the edge, the full share above it, and in between it grows.
+    expect(mossShare(edge - breakBy, 0.5, edge, soft, breakBy, thin)).toBe(0);
+    expect(mossShare(edge + soft, 1, edge, soft, breakBy, thin)).toBe(1);
+    expect(mossShare(edge + soft / 2, 0.5, edge, soft, breakBy, thin)).toBeCloseTo(0.5 * (1 - thin / 2), 12);
+    // The fine grain breaks the edge: at one place of the field a bright grain has moss and a dark one has none.
+    expect(mossShare(edge, 1, edge, soft, breakBy, thin)).toBeGreaterThan(0);
+    expect(mossShare(edge, 0, edge, soft, breakBy, thin)).toBe(0);
+    // Deep in the moss a dark grain still shows the skin: never a closed mat, never bare either.
+    const deep = mossShare(edge + soft + breakBy, 0, edge, soft, breakBy, thin);
+    expect(deep).toBeCloseTo(1 - thin, 12);
+    expect(deep).toBeGreaterThan(0.2);
+    expect(deep).toBeLessThan(0.8);
+    // Far off, where the fine grain is filtered to one half, the moss is thinned evenly and its edge is the field's own.
+    expect(mossShare(edge + soft + breakBy, 0.5, edge, soft, breakBy, thin)).toBeCloseTo(1 - thin / 2, 12);
+    // The edge is a fringe, not a line: wider than the hard edge the look began with.
+    expect(soft).toBeGreaterThan(0.2);
+    expect(breakBy).toBeGreaterThan(0);
+  });
+
+  it('stands in the shader as the same two lines, once, and reads the look file\'s three numbers', () => {
+    const source = readFileSync(resolve(root, 'src/world/surfaces.ts'), 'utf8');
+    expect(source.split('- 1.0 + uSfMossEdge.y * (sfFine - 0.5);')).toHaveLength(2);
+    expect(source.split('float sfMoss = smoothstep(uSfMossWhere.w, uSfMossWhere.w + uSfMossEdge.x, sfField) * (1.0 - uSfMossEdge.z * (1.0 - sfFine)) * step(0.001, uSfMore.y + sfMask.r);')).toHaveLength(2);
+    expect(source.split('uSfMossEdge: { value: new THREE.Vector3(s.mossSoft, s.mossBreak, s.mossThin01) },')).toHaveLength(2);
+    expect(source.match(/float sfMoss\b/g)).toHaveLength(1);
+  });
+});
 
 describe('the rim of sunlight', () => {
   it('lies at the edge of a surface seen against the sun, on the side the sun falls on, and nowhere else', () => {

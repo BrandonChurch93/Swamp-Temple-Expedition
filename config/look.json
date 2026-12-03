@@ -304,7 +304,7 @@
     "deepColourNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. What comes back from under the black water, as a share of the light on it.",
     "fresnelFloor01": 0.04,
     "fresnelFloor01Note": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. How much the water mirrors seen straight down.",
-    "fresnelPower": 7.5,
+    "fresnelPower": 10,
     "fresnelPowerNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. How fast the mirror grows as the eye looks along the water.",
     "mirrorScale01": 0.5,
     "mirrorScale01Note": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. The size of the mirrored pass, as a share of the picture's side.",
@@ -327,9 +327,9 @@
     "rippleBend": 0.1,
     "rippleBendNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. How far a ripple bends the mirror, as a share of the picture.",
     "weedColour": [
-      0.12,
       0.1,
-      0.025
+      0.1,
+      0.045
     ],
     "weedColourNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. The duckweed, green-gold.",
     "weedCover01": 0.36,
@@ -344,7 +344,7 @@
     "murkColourNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. The green murk under the surface. Not drawn yet.",
     "murkSightM": 5,
     "murkSightMNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. How far sight reaches under the surface, in metres.",
-    "mirrorFogPerM": 0.022,
+    "mirrorFogPerM": 0.012,
     "mirrorFogPerMNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. How much of the light the plain fog of the mirrored pass takes in a metre: the mirror is drawn with fog by distance alone, in the colour of the fog bank.",
     "rippleFade": [
       0.5,
@@ -459,8 +459,8 @@
   "surfaces": {
     "note": "The surfaces of the world by the name of their material (kit/02-SUBJECT.md, Materials, in lower case with hyphens; `canopy-leaf` is the build's own name for the leaves of the canopy, which the kit's list lacks). Each is a recipe worked out by code in the world's metres (src/world/surfaces.ts). Colours are linear.",
     "mossColour": [
-      0.03,
-      0.07,
+      0.035,
+      0.055,
       0.015
     ],
     "mossColourNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The colour of moss in full light.",
@@ -482,7 +482,7 @@
     "mossLowNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much the nearness of the water draws moss.",
     "mossLowM": 1.0,
     "mossLowMNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The height over the water up to which its nearness draws moss, in metres.",
-    "mossEdge": 0.42,
+    "mossEdge": 0.27,
     "mossEdgeNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. Where in the moss field moss begins; it is full 0.2 above.",
     "wetBandM": 0.35,
     "wetBandMNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The height of the dark wet band over the water line, in metres.",
@@ -1973,6 +1973,12 @@
     "rimGain": 4,
     "rimGainNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How strong the rim of sunlight is on a surface with a fuzz (bark, moss, a vine) where it is seen against the sun, as a multiple of the sun's plain light on it: in LOOK the low sun draws orange rims on the bark's lit side. It is the sun's own light under the sun's own shadow; with 0 there is no rim.",
     "rimPower": 3,
-    "rimPowerNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How narrow the rim of sunlight is: the power of (1 less the cosine between the surface's normal and the way to the eye). Higher keeps the rim at the very edge."
+    "rimPowerNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How narrow the rim of sunlight is: the power of (1 less the cosine between the surface's normal and the way to the eye). Higher keeps the rim at the very edge.",
+    "mossSoft": 0.5,
+    "mossSoftNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. how wide the moss's edge is, in units of its field: over this much of the field the moss grows from none to its full share; a small number is a hard edge, a larger one a thin fringe",
+    "mossBreak": 0.5,
+    "mossBreakNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. how far the fine grain moves the moss's field, so that its edge is broken into small tongues and specks instead of one smooth line; 0 leaves the edge smooth",
+    "mossThin01": 0.45,
+    "mossThin01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. the share of the moss the fine grain takes away at its darkest, so that the skin under the moss shows through it; half of it is taken evenly far off, where the fine grain is filtered away; 0 is a closed mat"
   }
 }
