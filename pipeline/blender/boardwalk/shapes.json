@@ -604,8 +604,8 @@
     "name": "beside",
     "count": 2,
     "radiusM": [
-     0.06,
-     0.07
+     0.028,
+     0.032
     ],
     "segs": 14,
     "twin": 0.0,
@@ -633,8 +633,24 @@
      1.27
     ],
     "material": "swamp-trunk-bark",
-    "note": "Two thick stems that hang one at each side of the walker's way, nearer to it than the others of their girth, as LOOK has two thick cut stubs hanging at the top of its frame. wayXM: how far from the middle of the way each hangs (half the walker's body is walk.bodyWidthM / 2; their girth and their wander stay clear of it). cutM: the height over the planks at which the blade parts them, lower than the strands in the way (cutHighM), so that their stubs show from the camera of the view boardwalk.look. Both are working numbers of the bake, set by the eye beside LOOK. The class stands last so that the stems before it are those of the take before. Take 42: each hangs from the heavy liana that sweeps across on its side (curtain.sweep), not from the curtain's top; girth 0.06 to 0.07 m (before 0.045 to 0.06), a point every 0.05 m (0.09), cut 1.2 to 1.27 m over the planks (1.28 to 1.38), so that a short thick stub hangs under the liana inside the view.",
-    "hangsFromSweep": true
+    "note": "Two thick stems that hang one at each side of the walker's way, nearer to it than the others of their girth, as LOOK has two thick cut stubs hanging at the top of its frame. wayXM: how far from the middle of the way each hangs (half the walker's body is walk.bodyWidthM / 2; their girth and their wander stay clear of it). cutM: the height over the planks at which the blade parts them, lower than the strands in the way (cutHighM), so that their stubs show from the camera of the view boardwalk.look. Both are working numbers of the bake, set by the eye beside LOOK. The class stands last so that the stems before it are those of the take before. Take 42: each hangs from the heavy liana that sweeps across on its side (curtain.sweep), not from the curtain's top; girth 0.06 to 0.07 m (before 0.045 to 0.06), a point every 0.05 m (0.09), cut 1.2 to 1.27 m over the planks (1.28 to 1.38), so that a short thick stub hangs under the liana inside the view. Take 45 (the lead, Dec 3, 2026, 3:50 PM MT: the stubs were as thick as barrels and straight, LOOK's cut ends are a third of that, tapered, on thin vines): girth 0.028 to 0.032 m where it hangs (a third of take 43's at the cut end); stubTaper: how much of that girth it loses down to its cut end; fibres: the numbers of its torn end, over the curtain's of the same names, so that an end this thin still frays.",
+    "hangsFromSweep": true,
+    "stubTaper": 0.3,
+    "fibres": {
+     "splinterFromRadiusM": 0.0,
+     "splinters": [
+      30,
+      42
+     ],
+     "splinterOfRadius": [
+      0.8,
+      3.0
+     ],
+     "splinterWideOfRadius": [
+      0.08,
+      0.2
+     ]
+    }
    }
   ],
   "classesNote": "The stems of the curtain by girth (kit/04-LOOK.md, 6: woody stems in many thicknesses, layered deep). count: how many; radiusM: at the top; segs: sides of the round; twin: the share that carries a second strand wound round it; leaves and leafyShare: how thick the leaves stand and on what share of the stems; wanderM: how far a stem strays from its line; kinks: how many knots it turns at; overDeckM: how far over the deck it ends; tipOfRadius: its girth at the tip, as a part of its top; besideWay: only beside the walker's way. fallsOutward: a cut length of the class never stays on the planks, it topples outward into the water beside them (a working choice of the build: LOOK shows one short thick length on the deck, the long ones lay as a heavy knot before the camera). shortOnPlanks and shortM: how many stems of the class take two strokes of the blade, and how long the length between the strokes is; that short length falls onto the planks beside the walker's way (LOOK shows one short thick length on the deck; the lead, Dec 3, 2026, 11:35 AM MT). material: the surface a stem of the class wears where it is not the vine's own (the thick ones wear bark).",
@@ -829,8 +845,8 @@
    "apartM": 0.11,
    "strands": 2,
    "strandRadiusM": [
-    0.02,
-    0.026
+    0.007,
+    0.009
    ],
    "windOfRadius": 1.0,
    "turnsPerM": [
@@ -855,7 +871,7 @@
      0.8
     ]
    },
-   "note": "The two heavy twisted lianas that sweep across the top of the view (LOOK; the lead, Dec 3, 2026, 3:08 PM MT, 3(b)): each comes from the trunk nearest on its side, low beside the planks (lowXM from the middle of the way, lowOverDeckM over the planks), rises through the place its thick stem hangs from (hangXM from the middle of the way, hangOverDeckM over the planks: lower than the top edge of the view boardwalk.look, so that liana and stub show in it), crosses over the walker's way (overWayXM past the middle, overWayM over the planks, higher than a walker's head) and ends at the far top corner of the curtain. onTrunkM: how high over the water it leaves its trunk; intoTrunk: how deep it starts inside the trunk, as a share of its width; apartM: how far before and behind the curtain's plane the two run, so that they cross without meeting. strands, strandRadiusM, windOfRadius, turnsPerM: how many strands wind round each other, how thick each is, how far from the middle line and how many turns a metre; swell and lump: how its girth changes along it and round it; steps and stepM: how finely its line is cut; hangsUnder: how far under its middle line a stem that hangs from it starts, in strand radii; stubLean: how far that stem leans in towards the walker's way for each metre it hangs (LOOK's two stubs hang aslant); skin: its masks (as stemSkin). Working numbers of the bake, set by eye beside LOOK.",
+   "note": "The two heavy twisted lianas that sweep across the top of the view (LOOK; the lead, Dec 3, 2026, 3:08 PM MT, 3(b)): each comes from the trunk nearest on its side, low beside the planks (lowXM from the middle of the way, lowOverDeckM over the planks), rises through the place its thick stem hangs from (hangXM from the middle of the way, hangOverDeckM over the planks: lower than the top edge of the view boardwalk.look, so that liana and stub show in it), crosses over the walker's way (overWayXM past the middle, overWayM over the planks, higher than a walker's head) and ends at the far top corner of the curtain. onTrunkM: how high over the water it leaves its trunk; intoTrunk: how deep it starts inside the trunk, as a share of its width; apartM: how far before and behind the curtain's plane the two run, so that they cross without meeting. strands, strandRadiusM, windOfRadius, turnsPerM: how many strands wind round each other, how thick each is, how far from the middle line and how many turns a metre; swell and lump: how its girth changes along it and round it; steps and stepM: how finely its line is cut; hangsUnder: how far under its middle line a stem that hangs from it starts, in strand radii; stubLean: how far that stem leans in towards the walker's way for each metre it hangs (LOOK's two stubs hang aslant); skin: its masks (as stemSkin). Working numbers of the bake, set by eye beside LOOK. Take 45: strands 0.007 to 0.009 m thick (take 43: 0.02 to 0.026), lighter, as the lead's eye has LOOK's.",
    "stubLean": 0.25
   }
  },

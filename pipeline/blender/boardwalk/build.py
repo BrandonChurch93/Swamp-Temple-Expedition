@@ -466,6 +466,9 @@ def curtain(s, part, rng, trees):
                 pts.append(A.lerp(B, q) + (ax * ox + az * (oz * 0.5)) * (cls['wanderM'] * min(1.0, q * 4)))
                 rad.append(rr * (1 - (1 - cls['tipOfRadius']) * q ** 1.5) * (0.88 + 0.3 * abs(nz(kk, q * ln * 2.2, 3))))
             cut_y = DECK_Y + (r.uniform(*cls['cutM']) if cls.get('cutM') else r.uniform(*Cu['cutHighM']) if abs(x) < Cu['wayHalfM'] else r.uniform(*Cu['cutLowM']))
+            if cls.get('stubTaper'):
+                # A stub that tapers to its cut end (LOOK): from its full girth where it hangs to a part of it where the blade parts it; below the cut it keeps that girth.
+                for j in range(len(pts)): rad[j] *= 1 - cls['stubTaper'] * clamp((pts[0].y - pts[j].y) / max(1e-6, pts[0].y - cut_y))
             lie = 0
             if i < cls.get('liesOnPlanks', 0):
                 # A stem whose cut length lies single on the planks: that length hangs in a bow, as LOOK's lengths lie bent. From a stream of its own.
@@ -478,7 +481,7 @@ def curtain(s, part, rng, trees):
                         for j in range(a_, b_ + 1): pts[j] = pts[j] + bow * (amp * ln_ * math.sin(math.pi * ((j - a_) / (b_ - a_)) ** skew) ** 2)
                         lie = b_ - a_
             stems.append({'lie': lie, 'bark': 'material' in cls, 'key': key, 'pts': pts, 'rad': rad, 'r': rr, 'segs': cls['segs'], 'twin': (r.uniform(0.45, 0.8) if r.random() < cls['twin'] else 0.0), 'twinAt': r.uniform(0, 6.28), 'twinTurnsPerM': r.uniform(0.5, 1.4),
-                          'leafy': cls['leaves'] * (1.0 if r.random() < cls['leafyShare'] else 0.0), 'cutY': cut_y, 'material': cls.get('material', 'leafy-door-vines'), 'outward': bool(cls.get('fallsOutward')), 'cls': cls['name'], 'x': x, 'step': cls['stepM'], 'short': cls.get('shortM')})
+                          'leafy': cls['leaves'] * (1.0 if r.random() < cls['leafyShare'] else 0.0), 'cutY': cut_y, 'material': cls.get('material', 'leafy-door-vines'), 'outward': bool(cls.get('fallsOutward')), 'cls': cls['name'], 'x': x, 'step': cls['stepM'], 'short': cls.get('shortM'), 'fibres': cls.get('fibres')})
     for piece in ('whole', 'cut'):
         # The whole curtain is one shape. The cut one is a file of nodes: what stays still, each stub that hangs and swings, each length that falls.
         own = f'{part}#{piece}' if piece == 'whole' else f'{part}#{piece}@still'
@@ -544,7 +547,7 @@ def cut_stems(s, part, stems, c, ax, w, door):
         if len(keep) < 3: continue
         at = keep[-1]; start = r.uniform(0, Mv['startShare'])
         own = f'{part}#cut@hang-{k:02d}'; vsh, ends, lsh = shapes(own, st)
-        woody(vsh, pts, rad, st, ends, torn=rad[at] * torn_of(rad[at]), only=(0, at)); leaves(lsh, pts, rad, st, only=(0, at))
+        woody(vsh, pts, rad, st, ends, torn=rad[at] * torn_of(rad[at], st.get('fibres')), only=(0, at)); leaves(lsh, pts, rad, st, only=(0, at))
         axis = Quaternion(up, math.radians(r.uniform(-Mv['swingYawDeg'], Mv['swingYawDeg']))) @ ax
         NODES[own] = {'node': f'hang-{k:02d}', 'pivot': pts[0].copy(), 'p': pts[0].copy(), 'q': Quaternion(),
                       'moves': {'kind': 'swing', 'startShare': round(start, 3), 'axis': [round(v, 4) for v in axis], 'deg': round(r.uniform(*Mv['swingDeg']) * r.choice((-1, 1)), 2), 'turns': round(r.uniform(*Mv['swingTurns']), 2)}}
@@ -559,7 +562,7 @@ def cut_stems(s, part, stems, c, ax, w, door):
         elif st['lie']: lengths = [(at, n - 1, f'fall-{k:02d}', r, 'single')]
         for a, b, node, r, lies_short in lengths:
             own = f'{part}#cut@{node}'; vsh, ends, lsh = shapes(own, st)
-            woody(vsh, pts, rad, st, ends, torn=(rad[b] * torn_of(rad[b]) if b < n - 1 else 0.0), torn_start=rad[a] * torn_of(rad[a]), only=(a, b))
+            woody(vsh, pts, rad, st, ends, torn=(rad[b] * torn_of(rad[b], st.get('fibres')) if b < n - 1 else 0.0), torn_start=rad[a] * torn_of(rad[a], st.get('fibres')), only=(a, b))
             foot = pts[b]; local = [pts[i] - foot for i in range(a, b + 1)]; chord = local[0]; ln = chord.length
             lr = [r_ * max(1.0, 0.95 + 1.95 * st['twin']) for r_ in rad[a:b + 1]]  # as thick as it lies: with the strand wound round it
             x = (foot - c).dot(ax); side = 1.0 if x >= 0 else -1.0; half = w / 2
@@ -643,9 +646,10 @@ def cut_stems(s, part, stems, c, ax, w, door):
             NODES[own] = {'node': node, 'pivot': foot.copy(), 'p': rest, 'q': q,
                           'moves': {'kind': 'fall', 'startShare': round(start, 3), 'dropShare': round(share, 3), 'from': [round(v, 4) for v in foot], 'drop': [round(v, 4) for v in drop]}}
 
-def torn_of(radius):
-    """How deep an end is torn, as a part of its girth: a thick stem breaks nearly square and frays, a thin one tears long."""
-    Cu = SH['curtain']
+def torn_of(radius, of=None):
+    """How deep an end is torn, as a part of its girth: a thick stem breaks nearly square and frays, a thin one tears long.
+    of: the numbers of a class's own fibres, over the curtain's (as in splinters)."""
+    Cu = dict(SH['curtain'], **of) if of else SH['curtain']
     return Cu['tornOfRadiusThick'] if radius >= Cu['splinterFromRadiusM'] else Cu['tornOfRadius']
 
 def splinters(ends, centre, along, radius, key, of=None):
@@ -675,8 +679,8 @@ def woody(vsh, pts, rad, st, ends, torn=0.0, torn_start=0.0, only=None):
         top = [math.exp(-d / skin['topM']) for d in run]
         more = {'skin': skin, 'moss': [skin['topMoss'] * t for t in top[a:b + 1]], 'hollow': [skin['hollowAtTop'] * t for t in top[a:b + 1]]}
     tube(vsh, pts[a:b + 1], rad[a:b + 1], segs=st['segs'], tile=0.5, broken_end=torn, torn_start=torn_start, end_sh=ends, core=SH['curtain']['endCore'], shut=SH['curtain']['endShut'], **more)
-    if torn: splinters(ends, pts[b], (pts[b] - pts[b - 1]).normalized(), rad[b], f"{st['key']}:splinters:end:{a}:{b}")
-    if torn_start: splinters(ends, pts[a], (pts[a] - pts[a + 1]).normalized(), rad[a], f"{st['key']}:splinters:start:{a}:{b}")
+    if torn: splinters(ends, pts[b], (pts[b] - pts[b - 1]).normalized(), rad[b], f"{st['key']}:splinters:end:{a}:{b}", of=st.get('fibres'))
+    if torn_start: splinters(ends, pts[a], (pts[a] - pts[a + 1]).normalized(), rad[a], f"{st['key']}:splinters:start:{a}:{b}", of=st.get('fibres'))
     if st['twin']:
         n = len(pts); run = 0.0; second = []
         for i, p_ in enumerate(pts):
