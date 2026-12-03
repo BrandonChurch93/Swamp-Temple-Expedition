@@ -69,11 +69,11 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 
 Last tick of `npm run clock`.
 
-- Clock tick, Dec 2, 2026, 8:12 PM MT. 35 minutes added to the build time of Phase 0.
+- Clock tick, Dec 2, 2026, 8:18 PM MT. 6 minutes added to the build time of Phase 0.
 - Quality clock: 0.0 of 36.0 hours used, 36.0 left (not started: it starts when the first scene has no stand-in left in it).
 - Kept for the finished film: 18.0 hours. Free before the build team has finished: 18.0 hours.
 - Project score: none yet. Lowest scene: none yet (0 of 14 units judged).
-- Build time so far, measured only (build work has no hour cap): 2.4 hours (Phase 0: 2.4).
+- Build time so far, measured only (build work has no hour cap): 2.5 hours (Phase 0: 2.5).
 
 The file is `kit/CLOCK.json`. The kit shipped it with the quality hours and Brandon's words for them; `npm run clock` keeps those keys as they are and adds two of its own, `build` (the phase in hand and the build hours measured for each phase) and `task` (the number of the task and the machine's start mark). A tick adds the time since the tick before; it adds none at the start of a task, after a restart of the machine, or after a gap of more than 60 minutes (twice `work.statusMaxGapMinutes`), and writes down each time it added none. The script decides nothing.
 
@@ -427,6 +427,7 @@ none
 - Dec 2, 2026, 7:41 PM MT: `b23f6da` to `main`, taken at the first try. The merge of `agent/review-page` (`e44590a`).
 - Dec 2, 2026, 7:42 PM MT: `7691b92` to `main`, taken at the first try. The clock file of the 7:38 PM MT tick, left out of `1fe307d` by mistake.
 - Dec 2, 2026, 8:04 PM MT: `d67b531` to `main`, taken at the first try. The merge of `agent/core` (`6431567`), on top of addendum 004 (`76458f5`, the manager's own push).
+- Dec 2, 2026, 8:13 PM MT: `b4cca87` to `main`, refused once: the manager had pushed `df5cb62` at 8:04 PM MT (its notes of 8:03 PM MT and the papers of addenda 003 and 004). Fetched, merged (`ed37fce`), pushed once more and taken at 8:13:49 PM MT. `75b157a`, the record of the bake, went up with it.
 
 ## Session log
 
@@ -529,6 +530,8 @@ none
 - Dec 2, 2026, 8:06 PM MT: `npm run pictures` and `npm run review` added (Tool record; Decisions made by the Builder).
 - Dec 2, 2026, 8:10 PM MT: the record of the bake came onto `main` as data (`75b157a`): two files of 78,431 and 22,104 bytes, each the same bytes as on `agent/pipeline` at `eef57a3`; neither imports `bpy`. Render budget has the numbers, the word bake and the first estimate for the whole world, so the second half of step 14 is logged.
 - Dec 2, 2026, 8:11 PM MT: removed to make room (addendum 004, rule 10): the tree `../pipeline-wt`, the lead's checkout of `agent/pipeline` at `54ac12d` for its own run of the bake, with the 37 MB that run wrote, which one logged command makes again in about a minute. MEASURED: 821 MB freed, 5,623 MB free after. The record of the run stays under `out/work/bake-lead/`; the branch is on the remote.
+- Dec 2, 2026, 8:13 PM MT: `b4cca87` (this file with addendum 004 applied, `npm run pictures`, `npm run review`, the clock file of the 8:12 PM MT tick) was refused at its first push and taken at the second, after the merge of the manager's `df5cb62` (`ed37fce`; Push log). MEASURED: the merge brought nine files, all text and all under `planning/` (the manager's notes, `planning/kit-contract/` with the papers of addenda 003 and 004 and two checks), the largest 393,262 bytes; none under `kit/addenda/`, none under `references/`, no picture. Before the commit: the tests of the tools, 7 files and 72 tests, and the staged list (four files, the largest this one).
+- Dec 2, 2026, 8:18 PM MT: a twelfth compaction, between 8:13 and 8:15 PM MT, about a quarter of an hour after the eleventh. This time the reading came first, counted from the summary: with the summary before it the lead's first step was Part A of addendum 004 from disk, then at once the reading of rule 2 (MEASURED: the reading tool wrote its file at 8:15:25 PM MT; 44,358 bytes: twelve sections of this file, the Session log from the entry of the eleventh compaction, `kit/addenda/README.md`, the paragraph under Never, the lead's notes), then the check of the approved pictures, MEASURED at 8:15:44 PM MT: 52 files of the 26 pictures in `keys` each equal their sha256, `keysPending` holds 0, 26 of 26 hashes of `references/approved/MANIFEST.sha256` are equal, and no file under `references/` shows as changed. No unit is in hand, so no sheet. Said plainly as well: nine commands stand behind that summary in the lead's memory, and they hold a commit, a merge and two pushes (the clock tick of 8:12 PM MT, the tests of the tools, `b4cca87`, its refused push, the merge `ed37fce`, its push, a list of this chat's own tools, and `AGENTS.md`, Waits). The summary names their files as not yet committed, so it was written from the state before them. MEASURED from the files' own times: the edit script that the summary names as the last step was written at 8:12:39 PM MT, and the first of the nine started its tests at 8:12:45 PM MT, which leaves no room for a summary between the two. The lead's reading: the nine were run with the whole memory before it, while the summary was being made, and the memory was cut after them. The minute of the cut is UNKNOWN: the record of this chat that the lead can search ends at 7:49 PM MT. The manager's sentence (addendum 004, rule 8) stood in the summary word for word, at its head (MEASURED, read there beside the copy in the lead's notes). Read again after it, each once (rule 4): `AGENTS.md`, Showing the work, Git and Waits; `kit/shared/status.md`; addendum 001, Part B; addendum 002, Part D; addendum 004, rules 5 to 18.
 
 ## From planning (Dec 1, 2026)
 
