@@ -12,6 +12,7 @@
 //   ctx.size(path)            its size in bytes, or null
 //   ctx.run(cmd, args)        runs a command in the repo; { code, out }
 //   ctx.list(dir)             every file under a folder, as paths from the repo's root
+import { thingsOf } from './things.mjs';
 
 export const PASS = 'pass';
 export const FAIL = 'fail';
@@ -74,14 +75,14 @@ function logged(progress, words) {
 export function checkPictures(ctx) {
   const { config } = ctx;
   const wrong = []; let count = 0;
-  for (const [id, key] of Object.entries(config.keys || {})) {
+  for (const [id, key] of thingsOf(config.keys)) {
     const files = [...new Set([key.file, key.now].filter(Boolean))];
     const there = files.filter((f) => ctx.exists(f));
     if (there.length === 0) { wrong.push(`${id}: no file`); continue; }
     for (const f of there) { count += 1; if (ctx.sha256(f) !== key.sha256) wrong.push(`${id}: ${f} is changed`); }
   }
   const warn = [];
-  for (const [id, key] of Object.entries(config.keysPending || {})) {
+  for (const [id, key] of thingsOf(config.keysPending)) {
     const files = [...new Set([key.file, key.now].filter(Boolean))].filter((f) => ctx.exists(f));
     if (files.length === 0 || files.some((f) => ctx.sha256(f) !== key.sha256)) warn.push(id);
   }
@@ -90,7 +91,7 @@ export function checkPictures(ctx) {
     const told = logged(ctx.read('kit/PROGRESS.md') || '', ['keysPending', 'FOR THE MANAGER']);
     return told ? pass(`${count} files of keys equal their sha256; keysPending ${warn.join(', ')} missing or changed, the warning logged: "${short(told, 90)}"`) : fail(`keysPending ${warn.join(', ')} missing or changed and no line of kit/PROGRESS.md holds the warning with FOR THE MANAGER`);
   }
-  return pass(`${count} files of ${Object.keys(config.keys || {}).length} pictures in keys each equal their sha256; keysPending holds ${Object.keys(config.keysPending || {}).length}`);
+  return pass(`${count} files of ${thingsOf(config.keys).length} pictures in keys each equal their sha256; keysPending holds ${thingsOf(config.keysPending).length}`);
 }
 
 export function checkManifest(ctx) {
@@ -267,7 +268,7 @@ const phase0 = [
     const text = section(ctx.read('kit/PROGRESS.md') || '', 'Render budget');
     if (isNone(text)) return fail('the Render budget section of kit/PROGRESS.md reads none');
     const missing = [];
-    for (const tier of Object.keys(ctx.config.tiers)) if (!new RegExp(`\\b${tier}\\b`, 'i').test(text)) missing.push(`the ${tier} tier`);
+    for (const [tier] of thingsOf(ctx.config.tiers)) if (!new RegExp(`\\b${tier}\\b`, 'i').test(text)) missing.push(`the ${tier} tier`);
     if (!/load/i.test(text)) missing.push('the load time');
     if (!/\bbake/i.test(text)) missing.push('the bake of one light group');
     if (!/estimate/i.test(text)) missing.push('the first estimates');

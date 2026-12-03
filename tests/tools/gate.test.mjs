@@ -123,6 +123,22 @@ describe('gate: pass, fail and not there', () => {
     for (const row of gateText(result).slice(0, -1)) expect(row).toMatch(/^(pass {5}|FAIL {5}|not there) {2}\S/);
   });
 
+  it('takes a tier to be a key whose value is an object, never the note beside the tiers', () => {
+    const ctx = world();
+    ctx.config.tiers = { rough: { samples: 1 }, preview: { samples: 4 }, film: { samples: 16 }, note: 'Words about the tiers, not a tier.' };
+    ctx.config.keys.note = 'Words about the pictures, not a picture.';
+    const result = runGate(ctx, 0);
+    const line = lineOf(result, 'the timing and the bake');
+    expect(line.status).toBe(PASS);
+    expect(line.evidence).not.toContain('note');
+    expect(lineOf(result, 'the picture hashes match').status).toBe(PASS);
+    ctx.files['kit/PROGRESS.md'] = ctx.files['kit/PROGRESS.md'].replace('preview 3.4 s, ', '');
+    const short = lineOf(runGate(ctx, 0), 'the timing and the bake');
+    expect(short.status).toBe(FAIL);
+    expect(short.evidence).toContain('the preview tier');
+    expect(short.evidence).not.toContain('the note tier');
+  });
+
   it('fails, and ends 1, when the record of a line is missing', () => {
     const ctx = world();
     ctx.files['kit/PROGRESS.md'] = ctx.files['kit/PROGRESS.md'].replace(/- Live address: .*/, '- Live address: none').replace(/## Render budget\n\n[\s\S]*?\n\n## Push log/, '## Render budget\n\nnone\n\n## Push log');
