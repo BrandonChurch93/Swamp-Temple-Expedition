@@ -1,122 +1,14 @@
 {
   "unit": "hands",
   "parts": [
-    {
-      "id": "hands.main",
-      "name": "the walker's main hand",
-      "method": "The hands and the tools",
-      "state": "stand-in",
-      "madeOf": {
-        "by": "staging in code",
-        "files": [
-          "src/hands/places.ts"
-        ]
-      }
-    },
-    {
-      "id": "hands.other",
-      "name": "the walker's other hand",
-      "method": "The hands and the tools",
-      "state": "stand-in",
-      "madeOf": {
-        "by": "staging in code",
-        "files": [
-          "src/hands/places.ts"
-        ]
-      }
-    },
-    {
-      "id": "hands.machete",
-      "name": "the machete: a grip and a blade",
-      "method": "The hands and the tools",
-      "state": "stand-in",
-      "madeOf": {
-        "by": "staging in code",
-        "files": [
-          "src/hands/places.ts"
-        ]
-      }
-    },
-    {
-      "id": "hands.sheath",
-      "name": "the sheath on the hip, where the machete rides",
-      "method": "The hands and the tools",
-      "state": "stand-in",
-      "madeOf": {
-        "by": "staging in code",
-        "files": [
-          "src/hands/places.ts"
-        ]
-      }
-    },
-    {
-      "id": "hands.lantern",
-      "name": "the lantern",
-      "method": "The hands and the tools",
-      "state": "stand-in",
-      "light": "lantern",
-      "madeOf": {
-        "by": "staging in code",
-        "files": [
-          "src/hands/places.ts"
-        ]
-      }
-    },
-    {
-      "id": "hands.beltHook",
-      "name": "the hook on the belt, where the lantern rides",
-      "method": "The hands and the tools",
-      "state": "stand-in",
-      "madeOf": {
-        "by": "staging in code",
-        "files": [
-          "src/hands/places.ts"
-        ]
-      }
-    },
-    {
-      "id": "hands.disc",
-      "name": "the stone disc, where it waits, in the hands and where it is set down",
-      "method": "The hands and the tools",
-      "state": "stand-in",
-      "usedBy": [
-        "crossing",
-        "gate"
-      ],
-      "madeOf": {
-        "by": "staging in code",
-        "files": [
-          "src/hands/places.ts"
-        ]
-      }
-    },
-    {
-      "id": "hands.idol",
-      "name": "the jade idol, where it waits and in the hand",
-      "method": "The hands and the tools",
-      "state": "stand-in",
-      "usedBy": [
-        "heart",
-        "escape"
-      ],
-      "madeOf": {
-        "by": "staging in code",
-        "files": [
-          "src/hands/places.ts"
-        ]
-      }
-    },
-    {
-      "id": "hands.messages",
-      "name": "the pick-up messages: the place and the words of each, handed to the engine, which draws the letters",
-      "method": "Words in the world",
-      "state": "stand-in",
-      "madeOf": {
-        "by": "staging in code",
-        "files": [
-          "src/hands/places.ts"
-        ]
-      }
-    }
+    { "id": "hands.main", "name": "the walker's main hand", "method": "The hands and the tools", "state": "stand-in", "madeOf": { "by": "staging in code", "files": ["src/hands/draw.ts"] } },
+    { "id": "hands.other", "name": "the walker's other hand", "method": "The hands and the tools", "state": "stand-in", "madeOf": { "by": "staging in code", "files": ["src/hands/draw.ts"] } },
+    { "id": "hands.machete", "name": "the machete: a grip and a blade", "method": "The hands and the tools", "state": "stand-in", "madeOf": { "by": "staging in code", "files": ["src/hands/draw.ts", "src/hands/places.ts"] } },
+    { "id": "hands.sheath", "name": "the sheath on the hip, where the machete rides", "method": "The hands and the tools", "state": "stand-in", "madeOf": { "by": "staging in code", "files": ["src/hands/draw.ts", "src/hands/places.ts"] } },
+    { "id": "hands.lantern", "name": "the lantern", "method": "The hands and the tools", "state": "stand-in", "light": "lantern", "madeOf": { "by": "staging in code", "files": ["src/hands/draw.ts", "src/hands/places.ts"] } },
+    { "id": "hands.beltHook", "name": "the hook on the belt, where the lantern rides", "method": "The hands and the tools", "state": "stand-in", "madeOf": { "by": "staging in code", "files": ["src/hands/draw.ts", "src/hands/places.ts"] } },
+    { "id": "hands.disc", "name": "the stone disc, where it waits, in the hands and where it is set down", "method": "The hands and the tools", "state": "stand-in", "usedBy": ["crossing", "gate"], "madeOf": { "by": "staging in code", "files": ["src/hands/draw.ts", "src/hands/places.ts"] } },
+    { "id": "hands.idol", "name": "the jade idol, where it waits and in the hand", "method": "The hands and the tools", "state": "stand-in", "usedBy": ["heart", "escape"], "madeOf": { "by": "staging in code", "files": ["src/hands/draw.ts", "src/hands/places.ts"] } },
+    { "id": "hands.messages", "name": "the pick-up messages: the place and the words of each, handed to the engine, which draws the letters", "method": "Words in the world", "state": "stand-in", "madeOf": { "by": "staging in code", "files": ["src/hands/draw.ts", "src/hands/messages.ts"] } }
   ]
 }
