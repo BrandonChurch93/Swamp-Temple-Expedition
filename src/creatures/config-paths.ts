@@ -68,6 +68,8 @@ export const configPaths: readonly string[] = [
   'creatures.spider.build.fangWorkApart01',
   'creatures.spider.build.legLagSeconds',
   'creatures.spider.build.followOver01',
+  'creatures.spider.build.abdomenLagSeconds',
+  'creatures.spider.build.abdomenOver01',
   'creatures.alligator.unit',
   'units.alligator.area',
   'creatures.alligator.does',

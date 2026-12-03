@@ -10,7 +10,7 @@
 import { describe, expect, it } from 'vitest';
 import { HANDS, handsOf, handsWith } from '../../src/hands/shapes.ts';
 import { systems as handSystems } from '../../src/hands/systems.ts';
-import { thingOf, within } from '../../src/scenes/area.ts';
+import { thingOf } from '../../src/scenes/area.ts';
 import { cutBuildOf } from '../../src/scenes/cut.ts';
 import { discRows, UNIT as GATE, type GateSlot } from '../../src/scenes/gate/system.ts';
 import { reachAt } from '../../src/scenes/reach.ts';
@@ -58,9 +58,10 @@ describe('the near half of the route, with the hands', () => {
     expect(actsIn(walk.events)).toEqual(want.acts.map((a) => a.id).filter((id) => id));
   });
 
-  it('hands over each thing the hands take in the near half where the hands have it lying', () => {
-    // One drawer and one place for each thing (the ruling of 4:00 AM MT): the hands say where it lies found, and
-    // the shape its scene hands over for the taking holds that place, in the state the taking starts from.
+  it('hands over no shape for a thing the hands take in the near half: the hands have it lying, and their own measure takes it', () => {
+    // One drawer, one place and one measure for each thing (the rulings of 4:00 and 6:01 AM MT): the hands say
+    // where it lies found, and no scene hands over a shape for the taking, in the state the taking starts from.
+    // Every shape the thing's own scene does hand over is for an act of its own.
     const of = makeWorld(sources, [...sceneSystems, ...handSystems]);
     const takes = outline(of).acts.flatMap((a) => allActs(of.table).filter((row) => row.id === a.id && row.gives !== undefined));
     expect(takes.length).toBeGreaterThan(2);
@@ -69,9 +70,11 @@ describe('the near half of the route, with the hands', () => {
       const state = stateIn(unitOf.get(row.from) as string, tableBefore(row.id), of);
       const lies = handsOf(state).things[thing].pose?.p;
       if (!lies) throw new Error(`the hands have no place for ${thing} in ${row.from}`);
-      const shapes = reachAt(of, state).filter((r) => r.by === 'hands' && r.thing === thing && r.verb === row.verb);
-      expect(shapes.map((r) => r.unit), row.id).toEqual([unitOf.get(row.from)]);
-      expect(within(shapes[0].shape, lies), `${row.id}: ${lies.join(', ')}`).toBe(true);
+      expect(reachAt(of, state).filter((r) => r.thing === thing && r.verb === row.verb), row.id).toEqual([]);
+      for (const r of reachAt(of, state).filter((x) => x.unit === unitOf.get(row.from))) {
+        expect(r.by, `${row.id}: ${r.verb} ${r.thing}`).toBe('scene');
+        expect(allActs(of.table).some((act) => act.verb === r.verb && act.thing === r.thing && unitOf.get(act.from) === r.unit && act.gives === undefined), `${row.id}: ${r.verb} ${r.thing}`).toBe(true);
+      }
     }
   });
 

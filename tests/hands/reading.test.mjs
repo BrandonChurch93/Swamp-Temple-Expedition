@@ -7,10 +7,14 @@
 // at the dock, lets one down on the floor ahead of him, stands until its words show above it and looks down at
 // them. The ground is measured too, and the brightest and the darkest of the places are written, with every
 // number, to out/work/hands/reading/ beside the unmarked frames.
-// Not read here: the words at the shut way forward, the dropped words that show once for a walker gone far,
-// and the emulator's view (the page draws nothing into a headset session yet).
+// Read the same way, further: a start message at a tick past its reading place, where its letters may stand
+// no higher in the frame than at the reading place; the dropped words that show once, at reading distance, for
+// a walker gone more than messages.dropFarM from the thing; and the lines at the shut way forward, for a walker
+// who took nothing, which stand one over the other with empty rows between them.
+// Not read here: the emulator's view (the page draws nothing into a headset session yet).
 // It fails on a broken copy of what it guards: words handed in at another place or another height of a letter,
-// and the words above a dropped thing not handed in.
+// the words above a dropped thing not handed in, the far words handed in at another distance or not at all,
+// and the lines at the shut way not stacked.
 import { execFileSync } from 'node:child_process';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { launchBrowser, openPage } from '../../tools/lib/browser.mjs';
@@ -21,14 +25,14 @@ import { handHeld, lookOf, turnOf } from '../../src/capture/hand-rest.ts';
 import { headingOf, turnedBy } from '../../src/walk/geometry.ts';
 import { HANDS, HAND_NAMES, buildOf } from '../../src/hands/numbers.ts';
 import { gripPoint } from '../../src/hands/places.ts';
-import { lineLengthM } from '../../src/hands/messages.ts';
-import { Walk, inRig } from '../../src/hands/testing.ts';
+import { lineLengthM, shutWay } from '../../src/hands/messages.ts';
+import { Walk, inRig, sources } from '../../src/hands/testing.ts';
 
 const config = readConfig();
 const dir = rootPath('out', 'work', 'test-hands-reading', 'dist');
 const out = (name) => rootPath('out', 'work', 'hands', 'reading', name);
 /** How long the build, or the one test, may take in all: the file's own bound, no number of the world. */
-const TEST_MS = 240000;
+const TEST_MS = 480000;
 const DEG = 180 / Math.PI;
 let server;
 let launched;
@@ -86,8 +90,15 @@ describe('the pick-up messages read on the built page, in the desktop view', () 
     const perM = size.width / 2 / Math.tan((config.formats.captureFovDegrees * Math.PI) / 360);
 
     const records = [];
-    /** He stands and looks at the middle of a line of words, the rig turned and the head tilted to it, and the frame is read back. `base` is the inputs up to `stopTick`, `was` the state there. */
-    const lookAndRead = async (id, text, base, stopTick, was, held = { hands }) => {
+    /** The frame read last, for what is read across more than one line of it. */
+    let lastRead = null;
+    /**
+     * He stands and looks at the middle of a line of words, the rig turned and the head tilted to it, and the frame
+     * is read back. `base` is the inputs up to `stopTick`, `was` the state there. `rowsUp` is how many capitals'
+     * heights above and below the line's middle the letters are looked for: less where another line stands near.
+     * `name` is what the record and the kept frame are called, where one message is read more than once.
+     */
+    const lookAndRead = async (id, text, base, stopTick, was, held = { hands }, rowsUp = 3, name = id) => {
       // There he stops and looks at the middle of the line: the rig turns, the head tilts.
       const wordsOf = (s) => s.slots[HANDS].messages.find((m) => m.id === id);
       const at = wordsOf(was).at;
@@ -125,17 +136,30 @@ describe('the pick-up messages read on the built page, in the desktop view', () 
       // The pixels. The grey stand-ins and the sky are without colour: a pixel of a letter is warm, redder than blue.
       const rgb = Buffer.from(got.pixels.base64, 'base64');
       // The frame is kept, unmarked, whether the reading holds or not.
-      writeOut(out(`${id}.png`), encodePng(rgb, size.width, size.height));
+      writeOut(out(`${name}.png`), encodePng(rgb, size.width, size.height));
       expect([got.pixels.width, got.pixels.height]).toEqual([size.width, size.height]);
       const px = (x, y) => { const i = (y * size.width + x) * 3; return [rgb[i], rgb[i + 1], rgb[i + 2]]; };
-      const box = { x0: Math.max(0, Math.floor(cx - halfPx - 2 * capitalPx)), x1: Math.min(size.width - 1, Math.ceil(cx + halfPx + 2 * capitalPx)), y0: Math.max(0, Math.floor(cy - 3 * capitalPx)), y1: Math.min(size.height - 1, Math.ceil(cy + 3 * capitalPx)) };
+      // Where the state has the other lines that show in this view: their letters are not this line's, and their
+      // pixels are left out of what is read for it.
+      const eyesNow = state.walker.head.p;
+      const aheadOfHim = (p) => (p[0] - eyesNow[0]) * (at[0] - eyesNow[0]) + (p[1] - eyesNow[1]) * (at[1] - eyesNow[1]) + (p[2] - eyesNow[2]) * (at[2] - eyesNow[2]) > 0;
+      const others = state.slots[HANDS].messages.filter((m) => m.showing && m.id !== id && m.at && aheadOfHim(m.at)).map((m) => {
+        const away = apartOf(state.walker.head.p, m.at);
+        const [x, y] = inFrame(m.at);
+        const capital = (perM * m.letterHeightM) / away;
+        return { x, y, half: (perM * lineLengthM(node.world, m.text, m.letterHeightM)) / 2 / away + capital, up: capital };
+      });
+      const anothers = (x, y) => others.some((o) => Math.abs(x - o.x) <= o.half && Math.abs(y - o.y) <= o.up);
+      const box = { x0: Math.max(0, Math.floor(cx - halfPx - 2 * capitalPx)), x1: Math.min(size.width - 1, Math.ceil(cx + halfPx + 2 * capitalPx)), y0: Math.max(0, Math.floor(cy - rowsUp * capitalPx)), y1: Math.min(size.height - 1, Math.ceil(cy + rowsUp * capitalPx)) };
       let warmest = 0;
-      for (let y = box.y0; y <= box.y1; y += 1) for (let x = box.x0; x <= box.x1; x += 1) { const [r, , b] = px(x, y); warmest = Math.max(warmest, r - b); }
+      for (let y = box.y0; y <= box.y1; y += 1) for (let x = box.x0; x <= box.x1; x += 1) { if (anothers(x, y)) continue; const [r, , b] = px(x, y); warmest = Math.max(warmest, r - b); }
       expect(warmest, `${id}: no warm pixel where the state has the line`).toBeGreaterThan(0);
+      lastRead = { px, cx, cy, capitalPx, halfPx, warmest };
       const letters = [];
       const ground = [];
       let [left, right, top, low] = [Infinity, -Infinity, Infinity, -Infinity];
       for (let y = box.y0; y <= box.y1; y += 1) for (let x = box.x0; x <= box.x1; x += 1) {
+        if (anothers(x, y)) continue;
         const [r, g, b] = px(x, y);
         if (r - b > warmest / 2) {
           letters.push(bright(r, g, b));
@@ -155,9 +179,9 @@ describe('the pick-up messages read on the built page, in the desktop view', () 
       const [lettersAre, groundIs] = [middle(letters), middle(ground)];
       expect(lettersAre, `${id}: letters ${lettersAre} on ground ${groundIs}`).toBeGreaterThan(groundIs);
       const record = {
-        message: id, text, tick: state.tick, eyes: state.walker.head.p, at, distanceM: far, letterHeightM: letterM,
+        message: name, text, tick: state.tick, eyes: state.walker.head.p, at, distanceM: far, letterHeightM: letterM,
         capitalPx, lettersHighPx: highPx, lineFromPx: left, lineToPx: right, lettersBrightness: lettersAre, groundBrightness: groundIs,
-        groundDarkest: Math.min(...ground), groundBrightest: Math.max(...ground), contrast: (lettersAre + 0.05) / (groundIs + 0.05), still: `${id}.png`,
+        groundDarkest: Math.min(...ground), groundBrightest: Math.max(...ground), contrast: (lettersAre + 0.05) / (groundIs + 0.05), still: `${name}.png`,
       };
       return record;
     };
@@ -190,7 +214,31 @@ describe('the pick-up messages read on the built page, in the desktop view', () 
       expect(record.capitalPx / info.words.capitalPxAtReadDistance).toBeCloseTo(1, 9);
       expect(record.letterHeightM).toBeCloseTo((config.engine.wordsLetterHeightM * record.distanceM) / read, 12);
       records.push(record);
+
+      // Past the reading place (the lead's ruling, Dec 3, 2026, 5:30 AM MT): he walks on until the words are half
+      // as far from his eyes, stops and looks at them. They are whole in the frame, beside their thing, and their
+      // letters stand no higher in it than at the reading place.
+      await load([walk]);
+      state = await stateAt(frame);
+      while (apartOf(state.walker.head.p, wordsOf(state).at) > read / 2 && frame < bound) { frame += 1; state = await stateAt(frame); }
+      expect(frame, `${id} past the reading place`).toBeLessThan(bound);
+      expect(wordsOf(state).showing, `${id} past the reading place`).toBe(true);
+      const past = await lookAndRead(id, item.take, [walk], tickOf(frame), state, { hands }, 3, `${id}.past`);
+      expect(past.distanceM, `${id} past the reading place`).toBeLessThan(record.distanceM - step);
+      expect(past.letterHeightM).toBeLessThan(record.letterHeightM);
+      expect(past.capitalPx, `${id}: a capital past the reading place`).toBeLessThanOrEqual(record.capitalPx * (1 + 1e-9));
+      // By pixel: no higher than at the reading place, within the one pixel at each edge that a frame's raster gives.
+      expect(past.lettersHighPx, `${id}: ${past.lettersHighPx} px past the reading place, ${record.lettersHighPx} px at it`).toBeLessThanOrEqual(record.lettersHighPx + 2);
+      records.push(past);
     }
+    /** Every point of the walker's path, area after area, as the layout has it. */
+    const route = sources.layout.areas.flatMap((area) => area.path.map((point) => point.p));
+    /** The inputs that turn him at `state` toward a point of the path and walk him on. */
+    const toward = (state, p, held) => {
+      const turnDeg = headingOf(p[0] - state.walker.feet[0], p[2] - state.walker.feet[2]) - lookOf(state.walker.head.q).yawDeg;
+      return [{ tick: state.tick, ...held, move: { forward: 1 }, turnDeg }, { tick: state.tick + 1, ...held, move: { forward: 1 } }];
+    };
+    const onPlan = (a, b) => Math.hypot(a[0] - b[0], a[2] - b[2]);
 
     // The dropped words, above the thing where it lies: he walks to the dock and takes every thing in its hand,
     // so that no words to take one float there; he lets one down on the floor ahead of him, keeps the others
@@ -241,11 +289,102 @@ describe('the pick-up messages read on the built page, in the desktop view', () 
       expect(wordsOf(state).at[1]).toBeGreaterThan(lies[1]);
       expect([wordsOf(state).at[0], wordsOf(state).at[2]]).toEqual([lies[0], lies[2]]);
       records.push(await lookAndRead(id, item.dropped, base, state.tick + 1, state, held));
+
+      // The same words once more for a walker gone far: he walks on along his path, to its first point more than
+      // messages.dropFarM from the thing, until the words show at reading distance, toward the thing; there he
+      // stops, turns to them and looks.
+      const farId = `${id}.far`;
+      const farOf = (s) => s.slots[HANDS].messages.find((m) => m.id === farId);
+      expect(farOf(state).showing, `${farId} near the thing`).toBe(false);
+      const on = route.find((p) => onPlan(p, lies) > config.messages.dropFarM && onPlan(p, route[0]) > onPlan(lies, route[0]));
+      expect(on, farId).toBeDefined();
+      const going = [...base, ...toward(state, on, held)];
+      await load(going);
+      const farBound = state.tick + bound;
+      let walked = 0;
+      while (!farOf(state).showing && state.tick < farBound) {
+        const before = state.walker.head.p;
+        state = await stateAtTick(state.tick + 1);
+        walked = Math.max(walked, apartOf(before, state.walker.head.p));
+      }
+      expect(farOf(state).showing, farId).toBe(true);
+      expect(farOf(state).text).toBe(item.dropped);
+      expect(farOf(state).floats).toBe('far');
+      expect(onPlan(state.walker.head.p, lies), `${farId}: the walker from the thing`).toBeGreaterThan(config.messages.dropFarM);
+      // Toward the thing: the line's middle lies on the plan between his eyes and the thing.
+      const [toWords, toThing] = [farOf(state).at, lies].map((p) => headingOf(p[0] - state.walker.head.p[0], p[2] - state.walker.head.p[2]));
+      expect(Math.abs(((toWords - toThing + 540) % 360) - 180), `${farId}: toward the thing`).toBeLessThan((Math.atan2(walked, read) * DEG) + 1e-6);
+      const far = await lookAndRead(farId, item.dropped, going, state.tick, state, held);
+      // At reading distance from his eyes, within what he walks between two frames, with the engine's own capital.
+      expect(Math.abs(far.distanceM - read), `${farId} is ${far.distanceM} m from the eyes`).toBeLessThanOrEqual(walked);
+      expect(far.letterHeightM).toBe(config.engine.wordsLetterHeightM);
+      records.push(far);
+    }
+
+    // The lines at the shut way forward (kit/02-SUBJECT.md, The pick-up messages): he takes nothing and walks his
+    // path, point after point, until the table has him at the way that is shut for want of his things. A line for
+    // each thing he left shows there; he stops, turns to each and looks. The lines stand one over the other.
+    const way = shutWay(node.world);
+    expect(way).not.toBeNull();
+    {
+      let state = await (async () => { await load([walk]); return stateAt(0); })();
+      const steps = [];
+      // No longer than the whole of his path takes twice over at a walk.
+      const bound = (2 * config.clock.tickHz * route.slice(1).reduce((sum, p, i) => sum + onPlan(p, route[i]), 0)) / config.walk.walkSpeedMps;
+      const perFrameM = config.walk.walkSpeedMps / config.clock.captureFps;
+      for (const p of route.slice(1)) {
+        if (state.walker.table.at === way.from) break;
+        steps.push(...toward(state, p, { hands }));
+        await load(steps);
+        let apart = Infinity;
+        // On toward the point until he is as near to it as he gets.
+        while (state.walker.table.at !== way.from && onPlan(state.walker.feet, p) < apart && state.tick < bound) {
+          apart = onPlan(state.walker.feet, p);
+          state = await stateAtTick(state.tick + 2);
+        }
+      }
+      expect(state.walker.table.at, 'the walker at the shut way').toBe(way.from);
+      const lines = config.messages.items.map((item) => ({ item, id: `${item.thing}.leftBehind` }));
+      const lineOf = (id) => state.slots[HANDS].messages.find((m) => m.id === id);
+      for (const { item, id } of lines) {
+        expect(way.wants).toContain(item.thing);
+        expect(lineOf(id).showing, id).toBe(true);
+        expect(lineOf(id).text).toBe(item.leftBehind);
+        expect(lineOf(id).floats).toBe('shut way');
+      }
+      const lineM = config.engine.wordsLetterHeightM + n.wordsLineGapM;
+      const perLinePx = (perM * lineM) / read;
+      // Each line is read with the rows of its neighbours left out: a line stands a letter and a gap from the next.
+      const rowsUp = lineM / config.engine.wordsLetterHeightM / 2 + 0.25;
+      const stacked = [...lines].sort((a, b) => lineOf(a.id).at[1] - lineOf(b.id).at[1]);
+      for (const [i, { item, id }] of stacked.entries()) {
+        if (i > 0) expect(lineOf(id).at[1] - lineOf(stacked[i - 1].id).at[1], `${id} over ${stacked[i - 1].id}`).toBeCloseTo(lineM, 9);
+        const record = await lookAndRead(id, item.leftBehind, steps, state.tick, state, { hands }, rowsUp);
+        // At reading distance from his eyes, within what he walks in a frame and the lift of a stacked line.
+        expect(record.distanceM, `${id} is ${record.distanceM} m from the eyes`).toBeGreaterThan(read - perFrameM);
+        expect(record.distanceM).toBeLessThan(Math.hypot(read + perFrameM, lineM * i) + 1e-9);
+        expect(record.letterHeightM).toBe(config.engine.wordsLetterHeightM);
+        records.push(record);
+        if (i > 0) continue;
+        // In the frame that looks at the lowest line: the rows that hold letters, from its middle up to the middle
+        // of the highest, fall into as many runs as there are lines, with rows that hold none between them. No
+        // line lies across another.
+        const { px, cx, cy, capitalPx, halfPx, warmest } = lastRead;
+        const rows = [];
+        for (let y = Math.round(cy); y >= Math.max(0, Math.round(cy - perLinePx * (stacked.length - 1))); y -= 1) {
+          let warm = false;
+          for (let x = Math.max(0, Math.floor(cx - halfPx - 2 * capitalPx)); x <= Math.min(size.width - 1, Math.ceil(cx + halfPx + 2 * capitalPx)) && !warm; x += 1) { const [r, , b] = px(x, y); warm = r - b > warmest / 2; }
+          rows.push(warm);
+        }
+        const runs = rows.filter((warm, at) => warm && (at === 0 || !rows[at - 1])).length;
+        expect(runs, `the lines at the shut way stand in ${runs} runs of rows`).toBe(stacked.length);
+      }
     }
     // The brightest and the darkest place a start message floats in, of those read here.
     const byGround = [...records].sort((a, b) => a.groundBrightness - b.groundBrightness);
     writeOut(out('reading.json'), `${JSON.stringify({ view: 'desktop', format: size, widthOfViewDegrees: config.formats.captureFovDegrees, readDistanceM: read, letterHeightM: config.engine.wordsLetterHeightM, darkestPlace: byGround[0].message, brightestPlace: byGround.at(-1).message, emulator: 'not read: the page draws nothing into a headset session yet', messages: records }, null, 2)}\n`);
-    expect(records.length).toBe(2 * config.messages.items.length);
+    // Each thing's start message at and past its reading place, its dropped words above it and far, its line at the shut way.
+    expect(records.length).toBe(5 * config.messages.items.length);
     expect(said).toEqual([]);
   }, TEST_MS);
 });

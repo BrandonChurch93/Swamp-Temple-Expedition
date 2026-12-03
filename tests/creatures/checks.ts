@@ -86,12 +86,15 @@ export function floorFaults(world: World, ticks: readonly SpiderTick[], limits: 
   return out;
 }
 
-/** No joint goes past its limit: the knee of every leg, the angle between its two bones as they are drawn, stays within the rig's two limits. */
-export function jointFaults(world: World, ticks: readonly SpiderTick[], limits: Limits): string[] {
+/**
+ * No joint goes past its limit: the knee of every leg, the angle between its two bones as they are drawn, stays
+ * within the rig's two limits. `poseOf` is the rig's own pose; a test hands in another to show the check failing.
+ */
+export function jointFaults(world: World, ticks: readonly SpiderTick[], limits: Limits, poseOf: (slot: SpiderSlot, tick: number, world: World) => SpiderPose = spiderPose): string[] {
   const n = spiderNumbers(world);
   const out: string[] = [];
   for (const t of ticks) {
-    spiderPose(t.spider, t.tick, world).legs.forEach((leg, k) => {
+    poseOf(t.spider, t.tick, world).legs.forEach((leg, k) => {
       const upper = sub(leg.hip, leg.knee);
       const lower = sub(leg.tip, leg.knee);
       const degrees = (Math.acos(Math.max(-1, Math.min(1, dot(upper, lower) / (len(upper) * len(lower))))) * 180) / Math.PI;
@@ -182,6 +185,32 @@ export function bedFaults(world: World, animals: readonly Animal[], limits: Limi
       }
     }
     if (worst > limits.throughFloorOrBodyMaxMm) out.push(`line ${animal.line}, ${animal.alongM.toFixed(2)} m along, ${animal.deepM.toFixed(3)} m under: the alligator is ${worst.toFixed(3)} mm in the bed`);
+  }
+  return out;
+}
+
+/** Into how many places each way a piece of the alligator is cut where it is measured against the solids: the checks' own. */
+const PIECE_PLACES = 3;
+
+/**
+ * The alligator goes into no solid of the world's ground (a trunk, a post, a deck): no place of a piece of its
+ * body or of an eye bump, cut into places across, up and along, lies inside one. Kit/addenda/008, rules 3 and 6,
+ * laid its lines clear of them.
+ */
+export function solidFaults(world: World, animals: readonly Animal[], limits: Limits): string[] {
+  const n = alligatorNumbers(world);
+  const out: string[] = [];
+  const deepIn = (shape: Shape, p: Vec3): number => Math.min(-gapOrDepth(shape, p[0], p[2]), topOf(shape) - p[1], p[1] - bottomOf(shape));
+  const steps = Array.from({ length: PIECE_PLACES }, (_, i) => i / (PIECE_PLACES - 1) - 1 / 2);
+  for (const animal of animals) {
+    const places: Vec3[] = [];
+    for (const piece of [...piecesOf(animal, n), ...eyesOf(animal, n)]) {
+      for (const x of steps) for (const y of steps) for (const z of steps) places.push(add(piece.p, turned(piece.q, [x * piece.size[0], y * piece.size[1], z * piece.size[2]])));
+    }
+    for (const solid of world.ground.solids) {
+      const worst = Math.max(0, ...places.map((p) => deepIn(solid.shape, p) * MM));
+      if (worst > limits.throughFloorOrBodyMaxMm) out.push(`line ${animal.line}, ${animal.alongM.toFixed(2)} m along, ${animal.deepM.toFixed(3)} m under: the alligator is ${worst.toFixed(3)} mm inside the solid "${solid.id}"`);
+    }
   }
   return out;
 }
@@ -449,6 +478,18 @@ export function abdomenUnderMm(world: World, ticks: readonly SpiderTick[], asked
     }
   }
   return worst;
+}
+
+/** The spider starts its drop only with the walker the fight's distance or more from the place it lands on, seen from above (kit/addenda/008, rule 10). */
+export function dropFaults(world: World, ticks: readonly (SpiderTick & { feet: Vec3 })[]): string[] {
+  const n = spiderNumbers(world);
+  const out: string[] = [];
+  for (const t of ticks) {
+    if (t.spider.action !== 'drop' || t.spider.since !== t.tick) continue;
+    const off = distFlat(t.feet, n.landed);
+    if (off < n.fightGapM) out.push(`tick ${t.tick}: the spider starts its drop with the walker ${off.toFixed(2)} m from where it lands, nearer than the fight's ${n.fightGapM.toFixed(2)} m`);
+  }
+  return out;
 }
 
 /**

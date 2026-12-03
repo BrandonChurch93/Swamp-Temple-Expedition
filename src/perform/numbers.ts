@@ -15,17 +15,22 @@ export interface PerformBuild {
   smoothFeetMps2: number; smoothTurnDegPerSecond2: number; smoothHeadDegPerSecond2: number; smoothHandMps2: number;
   roundTo: number; paceVary01: number; wanderDeg: number; heldSeconds: number;
   lookSeconds: [number, number];
+  feelVeerMostDeg: number; brakeWayShare01: number; stepBackMostSteps: number; cutRopeShortOfReachM: number; cutRopeDropM: number;
+  comeSeconds: number; wayOnSeconds: number; headActSeconds: number; bendBelowM: number;
+  stepBackStepTimes: [number, number]; logSlacksM: number[];
   takesFolder: string; landingTake: string; wholeTake: string;
 }
 
 const TEXTS = ['takesFolder', 'landingTake', 'wholeTake'] as const;
-const PAIRS = ['lookSeconds'] as const;
+const PAIRS = ['lookSeconds', 'stepBackStepTimes'] as const;
+const LISTS = ['logSlacksM'] as const;
 const NUMBERS = [
   'headSettleSeconds', 'headMaxYawDeg', 'headMaxPitchDeg', 'aimEaseSeconds', 'bodyFollowsBeyondDeg', 'bodyTurnPerSecond', 'bodyTurnMaxDegPerSecond',
   'bodyTurnChangeDegPerSecond2', 'gainMps2', 'brakeMps2', 'steerMps2', 'strollShare01', 'passWithinM', 'arriveWithinM', 'stepRiseM', 'breathM', 'breathSeconds',
   'idleHeadDeg', 'idleHandM', 'armSwingM', 'handSettleSeconds', 'swingSettleSeconds', 'reachSecondsPerM', 'reachLeastSeconds', 'reachBulge01', 'reachVary01',
   'armReachM', 'standOffM', 'gripWithin01', 'liftM', 'duckM', 'swingSpeedTimes', 'swingLengthM', 'walkLookDownDeg', 'clearHeadHandM', 'clearHandsM', 'clearWorldM',
   'smoothFeetMps2', 'smoothTurnDegPerSecond2', 'smoothHeadDegPerSecond2', 'smoothHandMps2', 'roundTo', 'paceVary01', 'wanderDeg', 'heldSeconds',
+  'feelVeerMostDeg', 'brakeWayShare01', 'stepBackMostSteps', 'cutRopeShortOfReachM', 'cutRopeDropM', 'comeSeconds', 'wayOnSeconds', 'headActSeconds', 'bendBelowM',
 ] as const;
 
 const cache = new WeakMap<object, PerformBuild>();
@@ -42,6 +47,10 @@ export function buildOf(world: Pick<World, 'sources'>): PerformBuild {
   for (const key of PAIRS) {
     const pair = build[key];
     if (!Array.isArray(pair) || pair.length !== 2 || !pair.every((x) => typeof x === 'number' && Number.isFinite(x))) throw new Error(`The performer: performer.build.${key} is no pair of numbers.`);
+  }
+  for (const key of LISTS) {
+    const list = build[key];
+    if (!Array.isArray(list) || list.length === 0 || !list.every((x) => typeof x === 'number' && Number.isFinite(x))) throw new Error(`The performer: performer.build.${key} is no list of numbers.`);
   }
   const out = build as unknown as PerformBuild;
   cache.set(config, out);

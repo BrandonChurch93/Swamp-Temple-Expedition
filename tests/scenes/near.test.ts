@@ -3,14 +3,23 @@
 // scene reports its own once and none that is the hands' to report (the lead's ruling of Dec 3, 2026, 2:43 AM MT).
 import { describe, expect, it } from 'vitest';
 import { configPaths } from '../../src/scenes/config-paths.ts';
+import { buildOf, shapeOf, thingOf } from '../../src/scenes/area.ts';
+import { UNIT as CROSSING } from '../../src/scenes/crossing/system.ts';
 import { cutRow } from '../../src/scenes/cut.ts';
+import { UNIT as LANDING, toolShape, type LandingBuild } from '../../src/scenes/landing/system.ts';
 import { reachAt } from '../../src/scenes/reach.ts';
 import { systems } from '../../src/scenes/systems.ts';
 import { configPaths as walkPaths } from '../../src/walk/config-paths.ts';
-import type { TickEvent, TickInputs, World } from '../../src/walk/contract.ts';
+import type { TickEvent, TickInputs, Vec3, World } from '../../src/walk/contract.ts';
 import type { WalkConfig } from '../../src/walk/sources.ts';
 import { makeState, makeWorld, stillInputs } from '../../src/walk/state.ts';
 import { actsIn, drawn, handAt, lastStateOf, pathFaults, pathOf, refusedIn, SEED, sources, stateIn, statesOnTheWay, swing, tick, walkTo, world } from './checks.ts';
+
+/** Where the layout and the build have the things that are found in the near half, by the unit they lie in. */
+const foundAt: Record<string, Vec3[]> = {
+  [LANDING]: Object.keys(buildOf<LandingBuild>(sources, LANDING).tools).map((tool) => toolShape(sources, tool).centre),
+  [CROSSING]: [shapeOf(thingOf(sources, CROSSING, 'disc')).centre],
+};
 
 const NEAR = configPaths.filter((p) => /^units\.[^.]+\.build$/.test(p)).map((p) => p.split('.')[1]);
 
@@ -84,12 +93,14 @@ describe('the near half of the route', () => {
       for (const stateId of statesOnTheWay(unit)) {
         const state = stateIn(unit, stateId);
         const events: TickEvent[] = [];
-        // A hand closes and opens at every shape the hands are to act at.
-        for (const r of reachAt(world, state).filter((x) => x.by === 'hands')) {
+        // No scene hands over a shape for an act of the hands (the lead's ruling of 6:01 AM MT), and a hand that
+        // closes and opens where a thing is found has the scene report nothing.
+        expect(reachAt(world, state).filter((r) => r.unit === unit && r.by !== 'scene'), stateId).toEqual([]);
+        for (const p of foundAt[unit] ?? []) {
           reaches += 1;
           for (const hand of ['main', 'other'] as const) {
-            let now = tick(state, { ...handAt(state, hand, r.shape.centre), grip: { main: hand === 'main', other: hand === 'other' } }, events);
-            now = tick(now, handAt(now, hand, r.shape.centre), events);
+            let now = tick(state, { ...handAt(state, hand, p), grip: { main: hand === 'main', other: hand === 'other' } }, events);
+            now = tick(now, handAt(now, hand, p), events);
           }
         }
         expect(actsIn(events), stateId).toEqual([]);
