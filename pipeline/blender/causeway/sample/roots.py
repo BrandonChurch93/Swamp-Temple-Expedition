@@ -175,8 +175,8 @@ def lay(N, L, size, foot, seed):
                 dive += 1
                 if dive >= dv[0]:
                     break
-            level = n[2] > flat1
-            if not on_ground and level and p[2] < 2 * r + e:  # it has reached the plinth
+            flat_here = n[2] > flat1
+            if not on_ground and flat_here and p[2] < 2 * r + e:  # it has reached the plinth
                 on_ground = True
                 a_ground = az(p) + np.radians(rng.uniform(-ft[2], ft[2]))
                 if rng.random() < ft[3] and r * fk[3] >= fk[6] and depth <= fk[7]:
@@ -185,7 +185,7 @@ def lay(N, L, size, foot, seed):
                     todo.append((p.copy(), az(p), az(p) + part, rc, rc, wander * 1.4, 1.0, depth + 1))
             if on_ground:
                 gdist += step
-            if dive < 0 and level and p[2] < -ph + 2 * r + e:  # on the platform
+            if dive < 0 and flat_here and p[2] < -ph + 2 * r + e:  # on the platform
                 grun += step
                 if grun >= my_run:
                     dive = 0
@@ -193,7 +193,7 @@ def lay(N, L, size, foot, seed):
             o = np.array([p[0], p[1] - y0, 0.0])
             o /= max(np.linalg.norm(o), 1e-9)
             o = o - np.dot(o, n) * n
-            f = float(np.clip((n[2] - flat0) / (flat1 - flat0), 0.0, 1.0))  # where the ground is level a root heads outward
+            f = float(np.clip((n[2] - flat0) / (flat1 - flat0), 0.0, 1.0))  # where the ground lies flat a root heads outward
             tdir = dn + f * o
             tdir /= max(np.linalg.norm(tdir), 1e-9)
             side = np.cross(n, tdir)
