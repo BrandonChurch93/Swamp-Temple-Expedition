@@ -56,7 +56,7 @@ PARTS = {}  # part id -> material name -> Shape
 def shape(part, material): return PARTS.setdefault(part, {}).setdefault(material, Shape())
 
 def mask(p, normal, extra_moss=0.0):
-    """Vertex colour (look_builder's ask): red where moss gathers (up-facing, north side, low), green where wet gathers (the water line)."""
+    """Vertex colour (look_builder's masks): red where moss gathers (up-facing, north side, low), green where wet gathers (the water line); the third number is how deep in a hollow (0: open), written to the file as blue = 1 - it."""
     t = p[1] - WATER_Y
     up = clamp(normal[1]); north = clamp(0.5 + 0.5 * Vector(normal).dot(NORTH))
     patch = clamp(0.5 + 0.9 * fbm(p[0] * 0.7, p[1] * 0.5, p[2] * 0.7))
@@ -195,6 +195,10 @@ def trunk(s, part, rng):
     # Some flutes are roots: they run out past the trunk's width at the water line and die fast above it.
     for i in rng.sample(range(nfl), rng.randint(*T['roots'])):
         lobes[i] = (lobes[i][0], lobes[i][1] * 0.7, rng.uniform(*T['rootReach']), lobes[i][3], rng.uniform(0.45, 0.75))
+    # One root runs towards the walk: the foot of a trunk spreads widest on the side the walker sees (LOOK).
+    near = min((pt['p'] for pt in AREA.get('path') or [{'p': [cx + 1, 0, cz]}]), key=lambda p_: math.hypot(p_[0] - cx, p_[2] - cz)); to_walk = math.atan2(near[2] - cz, near[0] - cx)
+    i = min(range(nfl), key=lambda i_: abs((lobes[i_][0] - to_walk + math.pi) % (2 * math.pi) - math.pi))
+    lobes[i] = (to_walk, lobes[i][1] * T['rootToWalkWidth'], T['rootReach'][1], lobes[i][3] * 0.3, T['rootToWalkFall'])
     lean_a = rng.uniform(0, 2 * math.pi); lean = rng.uniform(*T['leanM']); k = rng.random() * 50
     ys = [y_bot]
     while ys[-1] < y_top:
@@ -637,7 +641,7 @@ def to_blender():
             me.from_pydata([(p[0], -p[2], p[1]) for p in sh.v], [], sh.f)
             uv = me.uv_layers.new(name='UVMap'); col = me.color_attributes.new('Color', 'FLOAT_COLOR', 'POINT')
             for li, loop in enumerate(me.loops): uv.data[li].uv = sh.uv[loop.vertex_index]
-            for vi, cc in enumerate(sh.col): col.data[vi].color = (cc[0], cc[1], cc[2], 1.0)
+            for vi, cc in enumerate(sh.col): col.data[vi].color = (cc[0], cc[1], 1.0 - cc[2], 1.0)  # the third number of a shape is how deep in a hollow; the file's blue is how open
             for poly in me.polygons: poly.use_smooth = True
             if mat not in mats:
                 mats[mat] = bpy.data.materials.new(mat); mats[mat].use_backface_culling = mat != 'hanging-moss'
@@ -661,7 +665,7 @@ def export(objects, out):
         table.append({'part': part.split('#')[0], **({'piece': part.split('#')[1]} if '#' in part else {}), 'file': os.path.basename(file), 'materials': sorted({o.data.materials[0].name for o in mine}),
                       'triangles': sum(len(p.vertices) - 2 for o in mine for p in o.data.polygons), 'bytes': os.path.getsize(file)})
     made_maps = maps(out) if flag('maps') else json.load(open(os.path.join(out, 'models.json'), encoding='utf8')).get('maps', {}) if os.path.exists(os.path.join(out, 'models.json')) else {}
-    json.dump({'unit': UNIT, 'seed': SEED, 'blender': bpy.app.version_string, 'frame': "the frame of world/layout.json, metres, +y up; every file stands at its place with no pose", 'vertexColour': 'red: where moss gathers; green: where wet gathers; blue: unused', 'parts': table, 'maps': made_maps}, open(os.path.join(out, 'models.json'), 'w', encoding='utf8'), indent=1)
+    json.dump({'unit': UNIT, 'seed': SEED, 'blender': bpy.app.version_string, 'frame': "the frame of world/layout.json, metres, +y up; every file stands at its place with no pose", 'vertexColour': 'red: where moss gathers; green: where wet gathers; blue: how open the skin is (1 open, 0 deep in a hollow): 1 at every vertex in this take, no hollow is marked yet', 'parts': table, 'maps': made_maps}, open(os.path.join(out, 'models.json'), 'w', encoding='utf8'), indent=1)
     json.dump(GAPS, open(os.path.join(out, 'canopy-gaps.json'), 'w', encoding='utf8'), indent=1)
     return table
 
