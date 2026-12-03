@@ -18,6 +18,7 @@ import { pngSize } from './png.mjs';
 import { checkCut, cuesText, gridMap, keptListText } from './cut-core.mjs';
 import { gatherParts, partsSettings, registerText, standInState } from './parts-core.mjs';
 import { judgedCheck, judgedList } from './judged-core.mjs';
+import { besideNone } from './judge-core.mjs';
 
 export const PASS = 'pass';
 export const FAIL = 'fail';
@@ -581,7 +582,309 @@ const phase2 = [
   { match: /^judged list written$/, run: judgedLine },
 ];
 
-export const CHECKS = { 0: { gate: phase0, machine: machine0 }, 1: { gate: phase1, machine: machineAlways }, 2: { gate: phase2, machine: machineAlways } };
+// ---- Phase 3 ----------------------------------------------------------------------------------
+// kit/08-BUILD-ORDER.md, Phase 3 · The look sample (quality team). What a check looks for is read from the kit's
+// own sentences of that phase and from the config: the file, the heading or the list a sentence names is taken
+// from the sentence, so a changed kit changes the check. A record that is not there yet reads "not there" and
+// says what it waits for; one that is there and wrong reads FAIL.
+
+const PROGRESS = 'kit/PROGRESS.md';
+/** Where the addenda lie (kit/00-README.md, Which file wins). A path of the kit, like the build order's own: no key of the config holds it. */
+export const ADDENDA = 'kit/addenda';
+/** The two words of the kit's sentence on the Look lock that every such section holds: "settings, what worked and its cost". */
+const LOOK_LOCK_WORDS = ['settings', 'cost'];
+/** A number with its word, as kit/PROGRESS.md, Units, writes one: "6, clear". */
+const NUMBER_AND_WORD = /(?:^|[^\d.,])(\d+(?:\.\d+)?), ([a-z]+)/i;
+/** A place: three numbers in brackets. */
+const PLACE = /[[(]\s*-?\d+(?:\.\d+)?\s*,\s*-?\d+(?:\.\d+)?\s*,\s*-?\d+(?:\.\d+)?\s*[\])]/;
+
+/** The text of one phase of the build order, from its heading to the next; '' when it is not there. */
+export function phaseText(buildOrderText, phase) {
+  const rows = buildOrderText.split('\n');
+  const head = rows.findIndex((r) => new RegExp(`^## Phase ${phase} · `).test(r));
+  if (head < 0) return '';
+  let end = rows.findIndex((r, i) => i > head && /^## /.test(r));
+  if (end < 0) end = rows.length;
+  return rows.slice(head, end).join('\n');
+}
+const phase3Text = (ctx) => phaseText(ctx.read('kit/08-BUILD-ORDER.md') || '', 3);
+
+/** The look-sample unit: the one unit of `units` that reads lookSample true. */
+export function lookSampleUnit(config) {
+  const ids = Object.keys(config.units ?? {}).filter((id) => config.units[id]?.lookSample === true);
+  if (ids.length !== 1) throw new Error(`units holds ${ids.length} unit(s) with lookSample true; the look sample is one unit`);
+  return ids[0];
+}
+
+/** The views of the look sample that stand beside a picture: the stills of Review stop 1. [[id, view]]. */
+export function sampleViews(config) {
+  const unit = lookSampleUnit(config);
+  return Object.entries(config.views ?? {}).filter(([, view]) => view.unit === unit && !besideNone(view));
+}
+
+/** The test views that stand at no picture's camera and that the builder places: a view beside none whose unit has no view beside a picture. */
+export function placedViews(config) {
+  const views = Object.entries(config.views ?? {});
+  return views.filter(([, view]) => config.units?.[view.unit] && besideNone(view) && !views.some(([, other]) => other !== view && other.unit === view.unit && !besideNone(other))).map(([id]) => id);
+}
+
+/** The recipes the Look lock holds, by the kit's sentence: ["black water", ...]; [] where the sentence is not found. */
+export function recipesOf(text) {
+  const list = (text.match(/recipes for ([^.]+?), for the units of Phase/) || [])[1];
+  if (!list) return [];
+  const items = list.split(/,\s*/);
+  const last = items.pop();
+  const at = last.lastIndexOf(' and ');
+  return [...items, ...(at < 0 ? [last] : [last.slice(0, at), last.slice(at + 5)])].map((s) => s.trim().replace(/^the /, '')).filter(Boolean);
+}
+
+/** The method tests of the phase, by the kit's own list: [{ name, method, notRun }]. `notRun` says why a test is not run, where the kit's line says so of a key and the key reads so. */
+export function methodTestsOf(text, config) {
+  const rows = text.split('\n');
+  const head = rows.findIndex((r) => /^The method tests of this phase\./.test(r));
+  const out = [];
+  for (let i = head + 1; head >= 0 && i < rows.length; i += 1) {
+    if (!rows[i].trim()) { if (out.length) break; continue; }
+    const row = rows[i].match(/^- ([^(:]+?) \(([^)]+)\): (.*)$/);
+    if (!row) break;
+    const off = row[3].match(/While `([\w.]+)` reads "([^"]+)", this test is not run/);
+    const value = off ? off[1].split('.').reduce((at, key) => at?.[key], config) : undefined;
+    out.push({ name: row[1].trim(), method: row[2].trim(), notRun: off && value === off[2] ? `${off[1]} reads "${off[2]}"` : null });
+  }
+  return out;
+}
+
+/** The heading of the Look lock, as the gate's own line quotes it. */
+function lookLockHeading(ctx) {
+  const gate = gateOf(ctx.read('kit/08-BUILD-ORDER.md') || '', 3);
+  return ((gate?.lines ?? []).map((line) => line.match(/^"([^"]+)" written$/)).find(Boolean) || [])[1] ?? null;
+}
+
+/** What is committed under the folders `npm run keep` copies into: a set of paths, or null when git does not answer. */
+function committedKept(ctx) {
+  const got = ctx.run('git', ['ls-tree', '-r', '--name-only', '-z', 'HEAD', '--', ...ctx.config.tools.keep.folders]);
+  return got.code === 0 ? new Set(String(got.out).split('\0').map((f) => f.trim()).filter(Boolean)) : null;
+}
+
+export function comparisonLine(ctx) {
+  const { config } = ctx;
+  const wanted = sampleViews(config);
+  if (wanted.length === 0) return fail(`no view of \`${lookSampleUnit(config)}\` stands beside a picture in views: there is nothing to compare`);
+  const committed = committedKept(ctx);
+  if (!committed) return fail('git ls-tree did not run: what is committed cannot be read');
+  const kept = [...committed].filter((f) => f.endsWith('.record.json')).sort().map((file) => { try { return { file, record: JSON.parse(ctx.read(file)) }; } catch { return { file, record: null }; } })
+    .filter((r) => r.record?.tool === 'keep' && r.record.madeWith?.record?.tool === 'compare');
+  const waits = []; const faults = []; const fine = [];
+  for (const [id, view] of wanted) {
+    const of = kept.filter((r) => r.record.madeWith.record.view === id);
+    if (of.length === 0) { waits.push(id); continue; }
+    const why = of.map(({ file, record }) => {
+      const made = record.madeWith.record;
+      if (typeof record.kept !== 'string' || !committed.has(record.kept)) return `${file} names ${record.kept ?? 'no file'}, which is not committed`;
+      if (ctx.sha256(record.kept) !== record.sha256 || made.sha256 !== record.sha256) return `${record.kept} is not the file its records name (another sha256)`;
+      if (made.standIn === true) return `${record.kept} is of a stand-in, by the still's own record`;
+      if (made.standIn !== false) return `${record.kept} does not say whether its still is a stand-in: no record lay beside the still`;
+      const beside = (made.pictures ?? []).find((p) => p.what === view.beside);
+      if (!beside || beside.sha256 !== config.keys?.[view.beside]?.sha256) return `${record.kept} does not stand beside ${view.beside} as keys has it`;
+      return null;
+    });
+    const good = why.indexOf(null);
+    if (good >= 0) fine.push(`${id} beside ${view.beside} (${of[good].record.kept})`); else faults.push(why[why.length - 1]);
+  }
+  if (faults.length) return fail(short(faults.join('; '), 260));
+  if (waits.length) return notThere(`waits for the comparison image of ${waits.join(' and of ')}, kept and committed (${fine.length} of ${wanted.length} are there): npm run compare -- --view <view> --still <its still> --number NN, then npm run keep into one of ${config.tools.keep.folders.join(', ')}, then a commit`);
+  return pass(`${fine.length} comparison images committed, none of a stand-in: ${fine.join('; ')}`);
+}
+
+export function lookLockLine(ctx, line) {
+  const heading = (String(line).match(/"([^"]+)"/) || [])[1];
+  if (!heading) return fail('the line of the kit quotes no heading');
+  const text = section(ctx.read(PROGRESS) || '', heading);
+  if (isNone(text)) return notThere(`waits for the section "${heading}" of ${PROGRESS}: ${text ? `it reads "${short(text, 20)}"` : 'nothing stands under that heading'}`);
+  const recipes = recipesOf(phase3Text(ctx));
+  if (recipes.length === 0) return fail('the kit\'s sentence on the Look lock names no recipes ("recipes for ..., for the units of Phase 4"), so the check cannot read what the section must hold');
+  const low = text.toLowerCase();
+  const missing = [...LOOK_LOCK_WORDS, ...recipes].filter((word) => !low.includes(word.toLowerCase()));
+  if (missing.length) return fail(`"${heading}" does not hold the word(s): ${missing.join(', ')} (the kit asks for settings, what worked and its cost, and a recipe for each of ${recipes.join(', ')})`);
+  return pass(`"${heading}" of ${PROGRESS} holds its settings, the cost, and a recipe for each of the ${recipes.length} the kit names (${short(recipes.join(', '), 110)})`);
+}
+
+/** How kit/FAULTS.md says a fault is written: the cells of a row, the words for how bad and for the state. */
+function faultForm(text) {
+  const head = text.split('\n').find((r) => /^\|\s*No\.\s*\|/.test(r));
+  const cells = head ? head.split('|').slice(1, -1).map((c) => c.trim()) : [];
+  const stateRow = text.split('\n').find((r) => /^- State:/.test(r)) || '';
+  const states = [...stateRow.split('.')[0].matchAll(/`([^`]+)`/g)].map((m) => m[1]);
+  const bad = (text.split('\n').find((r) => /^- How bad\b/.test(r)) || '').match(/: (\w+), (\w+) or (\w+)/);
+  return { cells, states, howBad: bad ? bad.slice(1) : [] };
+}
+
+export function faultsLine(ctx, line) {
+  const file = (String(line).match(/`([^`]+)`/) || [])[1];
+  if (!file) return fail('the line of the kit names no file');
+  const unit = lookSampleUnit(ctx.config);
+  const text = ctx.read(file);
+  if (text === null) return fail(`${file} is missing`);
+  const rows = text.split('\n');
+  const at = rows.findIndex((r) => new RegExp(`^### \`${escapeRe(unit)}\``).test(r));
+  if (at < 0) return fail(`${file} holds no list of \`${unit}\` (a heading that begins "### \`${unit}\`")`);
+  let end = rows.findIndex((r, i) => i > at && /^#{2,3} /.test(r));
+  if (end < 0) end = rows.length;
+  const body = rows.slice(at + 1, end).map((r) => r.trim()).filter(Boolean);
+  const numberRow = body.find((r) => /\bnumber\b/i.test(r) && NUMBER_AND_WORD.test(r));
+  const faults = body.filter((r) => new RegExp(`^\\|\\s*\`?${escapeRe(unit)}-\\d+\`?\\s*\\|`).test(r));
+  const form = 'a line under its heading with the word "number" and the number with its word, as in "6, clear"';
+  if (!numberRow && faults.length === 0) return notThere(`waits for the sample's first judged round: the list of \`${unit}\` in ${file} ${body.length === 1 && isNone(body[0]) ? 'reads "none"' : 'holds no fault'} and no line with the sample's number (${form})`);
+  if (!numberRow) return fail(`the list of \`${unit}\` in ${file} holds ${faults.length} fault(s) and no line with the sample's number (${form})`);
+  const [, number, word] = numberRow.match(NUMBER_AND_WORD);
+  if (!(Number(number) >= 1 && Number(number) <= 10)) return fail(`the sample's number reads ${number}; a number is 1 to 10: "${short(numberRow, 90)}"`);
+  const { cells, states, howBad } = faultForm(text);
+  if (cells.length === 0 || states.length === 0 || howBad.length === 0) return fail(`${file} no longer says how a fault is written (the head of its table, "- How bad" and "- State:"), so its rows cannot be held to it`);
+  if (faults.length === 0 && !body.some((r) => /\bno faults?\b/i.test(r))) return fail(`the list of \`${unit}\` in ${file} gives the number ${number} and neither a fault nor the words "no fault"`);
+  const wrong = faults.map((r) => r.split('|').slice(1, -1).map((c) => c.trim().replace(/`/g, ''))).filter((c) => c.length !== cells.length || !states.includes(c[cells.indexOf('State')]) || !howBad.includes(String(c[cells.indexOf('How bad')]).toLowerCase())).map((c) => c[0]);
+  if (wrong.length) return fail(`not written as ${file} says a fault is (${cells.length} cells; how bad one of ${howBad.join(', ')}; state one of ${states.join(', ')}): ${short(wrong.join(', '), 120)}`);
+  const open = faults.filter((r) => r.split('|').slice(1, -1)[cells.indexOf('State')].replace(/`/g, '').trim() === states[0]).length;
+  return pass(`the sample's number in ${file}: ${number}, ${word}; ${faults.length} fault(s) of \`${unit}\` listed, ${open} of them ${states[0]}`);
+}
+
+export function methodTestsLine(ctx) {
+  const tests = methodTestsOf(phase3Text(ctx), ctx.config);
+  if (tests.length === 0) return fail('the kit\'s list "The method tests of this phase" is not found, so the check cannot read which tests there are');
+  const heading = lookLockHeading(ctx);
+  const progress = ctx.read(PROGRESS) || '';
+  const lock = heading ? section(progress, heading).split('\n') : [];
+  return tests.map(({ name, method, notRun }) => {
+    const line = `method test, ${name} (${method}): its result recorded, or its fallback logged`;
+    if (notRun) return { line, ...pass(`not run, as the kit has it while ${notRun}`) };
+    const begins = new RegExp(`^\\s*[-*]?\\s*${escapeRe(name)}\\b(.*)$`, 'i');
+    const row = lock.find((r) => begins.test(r));
+    if (row) return { line, ...(/\d/.test(row.match(begins)[1]) ? pass(`its line in "${heading}": "${short(row.replace(/^\s*[-*]\s*/, ''), 110)}"`) : fail(`its line in "${heading}" gives no number: "${short(row, 110)}"`)) };
+    const fallback = loggedLast(progress, ['method test', new RegExp(`\\b${escapeRe(name)}\\b`, 'i'), 'fallback', 'manager']);
+    if (fallback) return { line, ...pass(`its fallback is logged: "${short(fallback.replace(/^- /, ''), 110)}"`) };
+    return { line, ...notThere(`waits for its line in "${heading}" of ${PROGRESS} (a line that begins with "${name}" and gives its number), or for the line that logs its fallback (the words "method test", "${name}", "fallback" and "manager")`) };
+  });
+}
+
+export function placedViewsLine(ctx) {
+  const where = phase3Text(ctx).match(/records the place and the tick of each in `([^`]+)` under "([^"]+)"/);
+  if (!where) return fail('the kit\'s sentence on the two test views (it "records the place and the tick of each in `<file>` under \\"<heading>\\"") is not found');
+  const [, file, heading] = where;
+  const views = placedViews(ctx.config);
+  if (views.length === 0) return fail('views holds no test view that stands at no picture\'s camera (beside "none", in a unit with no view beside a picture)');
+  const rows = section(ctx.read(file) || '', heading).split('\n');
+  const waits = []; const faults = []; const fine = [];
+  for (const id of views) {
+    const row = rows.filter((r) => r.includes(`\`${id}\``)).pop();
+    const tick = row ? row.match(/\btick\s+(\d+)\b/) : null;
+    if (!row) waits.push(id);
+    else if (!tick) faults.push(`the line on \`${id}\` gives no tick as "tick <whole number>": "${short(row, 80)}"`);
+    else if (!PLACE.test(row)) faults.push(`the line on \`${id}\` gives no place as three numbers in brackets: "${short(row, 80)}"`);
+    else fine.push(`${id} at tick ${tick[1]}`);
+  }
+  if (faults.length) return fail(faults.join('; '));
+  if (waits.length) return notThere(`waits for the line under "${heading}" of ${file} on ${waits.map((id) => `\`${id}\``).join(' and on ')}: one line a view, with the view's id in backticks, its place as three numbers in brackets and "tick <whole number>" (${fine.length} of ${views.length} are there)`);
+  return pass(`recorded under "${heading}" of ${file}, each with its place: ${fine.join('; ')}`);
+}
+
+export function sheetLine(ctx) {
+  const unit = lookSampleUnit(ctx.config);
+  const text = phase3Text(ctx);
+  const file = (text.match(/writes its sheet, `([^`]+)`/) || [])[1];
+  const sections = ((text.match(/The sheet holds the unit's rows of `[^`]+` \(([^)]+)\)/) || [])[1] || '').split(/,\s*/).map((s) => s.trim()).filter(Boolean);
+  if (!file || sections.length === 0) return fail('the kit\'s sentences on the sheet (its file, and the rows it holds) are not found, so the check cannot read what the sheet must hold');
+  if (!file.endsWith(`/${unit}.md`)) return fail(`the kit names the sheet ${file}, and the look-sample unit of units is \`${unit}\`: two lines that read against each other`);
+  const sheet = ctx.read(file);
+  if (sheet === null) return notThere(`waits for ${file}, which its owner writes before work on the unit starts`);
+  const headings = new Set(sheet.split('\n').filter((r) => /^## /.test(r)).map((r) => r.slice(3).trim()));
+  const missing = sections.filter((s) => !headings.has(s));
+  if (missing.length) return fail(`${file} has no section: ${missing.join(', ')} (the kit names ${sections.length})`);
+  // "It is made again after any addendum that names the unit": the sheet's last commit is not older than such an addendum's.
+  const when = (path) => { const got = ctx.run('git', ['log', '-1', '--format=%ct', '--', path]); const n = Number(String(got.out).trim()); return got.code === 0 && Number.isFinite(n) && n > 0 ? n : null; };
+  const made = when(file);
+  if (made === null) return fail(`${file} is not committed`);
+  const naming = ctx.list(ADDENDA).filter((f) => /\/\d+[^/]*\.md$/.test(f) && (ctx.read(f) || '').includes(`\`${unit}\``)).sort();
+  const newer = naming.filter((f) => (when(f) ?? Infinity) > made);
+  if (newer.length) return fail(`${file} is older than ${newer.join(', ')}, which name${newer.length === 1 ? 's' : ''} the unit: the sheet is made again after any addendum that names the unit`);
+  return pass(`${file} holds the ${sections.length} sections the kit names; committed after the ${naming.length} addend${naming.length === 1 ? 'um' : 'a'} that name${naming.length === 1 ? 's' : ''} \`${unit}\``);
+}
+
+/** The words of a key, as the config writes keys: "toneCurve" gives "tone curve". */
+const wordsOfKey = (key) => key.replace(/([a-z])([A-Z])/g, '$1 $2').toLowerCase();
+
+export function lookFileLine(ctx, line) {
+  const { look } = ctx.config;
+  const named = (String(line).match(/`([^`]+)`/) || [])[1];
+  if (named !== look.file) return fail(`the kit's line names ${named} and look.file is ${look.file}: two lines that read against each other`);
+  const text = ctx.read(look.file);
+  if (text === null) return notThere(`waits for ${look.file}, which the quality team creates in this phase`);
+  let data;
+  try { data = JSON.parse(text); } catch { return fail(`${look.file} cannot be read as JSON`); }
+  const isNote = (key) => key === 'note' || key.endsWith('Note');
+  const groups = Object.keys(data.lightGroups ?? {}).filter((key) => !isNote(key));
+  const want = look.lightGroups;
+  const off = [...want.filter((g) => !groups.includes(g)).map((g) => `no group ${g}`), ...groups.filter((g) => !want.includes(g)).map((g) => `a group ${g} that look.lightGroups does not name`)];
+  if (off.length) return fail(`${look.file}, lightGroups: ${off.join('; ')}`);
+  const colour = (c) => Array.isArray(c) && c.length === 3 && c.every((n) => typeof n === 'number');
+  const bare = want.filter((g) => typeof data.lightGroups[g]?.strength !== 'number' || !colour(data.lightGroups[g]?.colour));
+  if (bare.length) return fail(`${look.file}: a light group without a strength or without a colour of three numbers: ${bare.join(', ')}`);
+  // The other keys, as look.note lists them in its bracket after the light groups.
+  const listed = ((String(look.note).match(/\(strength and colour of each light group, ([^)]+)\)/) || [])[1] || '').split(/,\s*|\s+and\s+/).map((s) => s.trim().toLowerCase()).filter(Boolean);
+  if (listed.length === 0) return fail('look.note no longer lists the keys of the file in a bracket that begins "(strength and colour of each light group, ...", so the check cannot read which keys the file must hold');
+  const keys = Object.keys(data).filter((key) => !isNote(key));
+  const missing = listed.filter((item) => !keys.some((key) => item === wordsOfKey(key) || item.startsWith(`${wordsOfKey(key)} `)));
+  if (missing.length) return fail(`${look.file} has no key for: ${missing.join(', ')} (look.note lists ${listed.join(', ')})`);
+  return pass(`${look.file} holds the ${want.length} light groups of look.lightGroups, each with its strength and colour, and a key for each of: ${listed.join(', ')} (look.note)`);
+}
+
+/** Whether a stand-in is left in the look-sample unit or in a part built for the frames of the stop, by the register and the log. */
+function stopStandIns(ctx, stop) {
+  const settings = partsSettings(ctx.config);
+  const unit = lookSampleUnit(ctx.config);
+  let register;
+  try { register = JSON.parse(ctx.read(settings.register)); } catch { return fail(`${settings.register} is missing or cannot be read as JSON`); }
+  const rows = Object.entries(register?.units ?? {}).flatMap(([of, body]) => (body.parts ?? []).map((row) => ({ ...row, unit: of })));
+  const standIn = standInState(settings);
+  const own = rows.filter((row) => row.unit === unit);
+  if (own.length === 0) return fail(`${settings.register} lists no part of \`${unit}\``);
+  const left = own.filter((row) => row.state === standIn);
+  if (left.length) return fail(`${left.length} of the ${own.length} parts of \`${unit}\` read \`${standIn}\` in ${settings.register}: ${short(left.map((row) => row.id).join(', '), 150)}`);
+  const mark = Object.keys(register.marks ?? {}).find((key) => new RegExp(`\\bReview stop ${stop}\\b`).test(String(register.marks[key])));
+  if (!mark) return fail(`${settings.register} names no mark for the parts built for the frames of Review stop ${stop}`);
+  const others = rows.filter((row) => row.unit !== unit && row.mark === mark);
+  const shown = others.filter((row) => row.state === standIn);
+  if (shown.length) return fail(`${shown.length} part(s) of other units that carry the mark \`${mark}\` read \`${standIn}\`: ${short(shown.map((row) => row.id).join(', '), 150)}`);
+  if (others.length === 0) return notThere(`waits for the parts of other units that a frame of the stop has in sight: no row of another unit carries the mark \`${mark}\` in ${settings.register} (kit/05-ARCHITECTURE.md, Folders)`);
+  const ran = loggedLast(ctx.read(PROGRESS) || '', ['`standins`', `stop ${stop}`, 'every frame', 'MEASURED']);
+  if (!ran) return notThere(`waits for the line of ${PROGRESS} that logs the \`standins\` view run on the stop's two stills and two clips: one line with the words "\`standins\`", "stop ${stop}", "every frame" and "MEASURED"`);
+  return pass(`none of the ${own.length} parts of \`${unit}\` and none of the ${others.length} parts of other units marked \`${mark}\` reads \`${standIn}\`; logged: "${short(ran.replace(/^- /, ''), 100)}"`);
+}
+
+export function reviewLine(ctx, line) {
+  const stop = Number((String(line).match(/\bstop (\d+)\b/) || [])[1]);
+  const known = (ctx.config.review?.stops ?? []).find((s) => s.id === stop);
+  const lines = ['no stand-in is left in the look-sample unit or shows in anything the stop shows', `the \`REVIEW\` block of stop ${stop} delivered`];
+  if (!known || known.phase !== 3) return lines.map((one) => ({ line: one, ...fail(`review.stops holds no stop ${stop} of Phase 3, which the kit's line names: two lines that read against each other`) }));
+  const standIns = stopStandIns(ctx, stop);
+  const row = loggedLast(section(ctx.read(PROGRESS) || '', 'Session log'), ['REVIEW', `stop ${stop}`, 'delivered']);
+  let delivered;
+  if (!row) delivered = notThere(`waits for the line of the Session log of ${PROGRESS} that logs it: one line with the words "REVIEW", "stop ${stop}" and "delivered"`);
+  else if (standIns.status !== PASS) delivered = fail(`logged as delivered, and a review stop never shows a stand-in: the line above is not met; ${quoted(row)}`);
+  else delivered = pass(quoted(row));
+  return [{ line: lines[0], ...standIns }, { line: lines[1], ...delivered }];
+}
+
+const phase3 = [
+  { match: /^comparison images committed$/, run: comparisonLine },
+  { match: /^"[^"]+" written$/, run: lookLockLine },
+  { match: /the sample's number and faults in `[^`]+`/, run: faultsLine },
+  { match: /every method test above has its result recorded, or its fallback logged/, run: methodTestsLine },
+  { match: /the test views the builder places recorded with their place and tick/, run: placedViewsLine },
+  { match: /the sheet of the look-sample unit written/, run: sheetLine },
+  { match: /^`[^`]+` created$/, run: lookFileLine },
+  { match: /the `REVIEW` block of stop \d+ delivered/, run: reviewLine },
+];
+
+export const CHECKS = { 0: { gate: phase0, machine: machine0 }, 1: { gate: phase1, machine: machineAlways }, 2: { gate: phase2, machine: machineAlways }, 3: { gate: phase3, machine: machineAlways } };
 
 /** Runs the gate of one phase. Returns { phase, name, results: [{ line, status, evidence }], pass, exitCode }. */
 export function runGate(ctx, phase) {
@@ -593,7 +896,7 @@ export function runGate(ctx, phase) {
   const results = [];
   const guarded = (line, run) => {
     let got;
-    try { got = run(context); } catch (error) { got = fail(`the check itself broke: ${short(error.message, 120)}`); }
+    try { got = run(context, line); } catch (error) { got = fail(`the check itself broke: ${short(error.message, 120)}`); }
     // A line of the kit that holds more than one clause gives one result a clause.
     for (const one of Array.isArray(got) ? got : [{ line, ...got }]) results.push({ line: one.line, status: one.status, evidence: one.evidence });
   };

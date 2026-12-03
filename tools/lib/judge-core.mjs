@@ -2,7 +2,7 @@
 // a pack is named, and where a kept file may go. Every name and number is read from the config.
 
 /** Whether a view stands beside no picture. */
-const besideNone = (view) => !view.beside || String(view.beside).toLowerCase() === 'none';
+export const besideNone = (view) => !view.beside || String(view.beside).toLowerCase() === 'none';
 
 /**
  * What `npm run compare` puts beside the still of a view (kit/07-QUALITY-BAR.md, Judged views; kit/05, the row of
