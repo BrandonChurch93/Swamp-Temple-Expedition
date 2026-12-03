@@ -52,13 +52,14 @@ export interface Seen { tick: number; what: string; at: Vec3; framed: Framed; li
 /**
  * The watch of what he has in view. It is shown every tick and keeps: each pick-up (a thing that no hand held and
  * that did not ride on him comes into a hand), with where its grip stood in the frame at the tick before; and
- * each start of the spider's drop, with where its body stood in the frame at that tick; and of the ticks of its
- * fall, at how many its body stood in the frame.
+ * each start of the spider's drop, with where its body stood in the frame at that tick; of the ticks of its
+ * fall, at how many its body stood in the frame; and the same of the ticks it waits up in the webs that have strained.
  */
-export function viewWatch(world: World): { see: (was: WorldState, inputs: unknown, state: WorldState) => void; pickUps: Seen[]; drops: Seen[]; fall: { ticks: number; seen: number } } {
+export function viewWatch(world: World): { see: (was: WorldState, inputs: unknown, state: WorldState) => void; pickUps: Seen[]; drops: Seen[]; fall: { ticks: number; seen: number }; waits: { ticks: number; seen: number } } {
   const pickUps: Seen[] = [];
   const drops: Seen[] = [];
   const fall = { ticks: 0, seen: 0 };
+  const waits = { ticks: 0, seen: 0 };
   const see = (was: WorldState, _inputs: unknown, state: WorldState): void => {
     const before = slotOf<HandsSlot>(was, HANDS);
     const now = slotOf<HandsSlot>(state, HANDS);
@@ -72,6 +73,11 @@ export function viewWatch(world: World): { see: (was: WorldState, inputs: unknow
     }
     const spiderWas = was.slots[SPIDER] as SpiderSlot | undefined;
     const spider = state.slots[SPIDER] as SpiderSlot | undefined;
+    // Up in the webs that have strained it waits for him to stand off (addendum 008, rule 10): in plain sight.
+    if (spider && spider.waits) {
+      waits.ticks += 1;
+      if (inFrame(framed(world, state.walker.head, spiderPose(spider, state.tick, world).p))) waits.seen += 1;
+    }
     if (spider && spider.action === 'drop') {
       fall.ticks += 1;
       if (inFrame(framed(world, state.walker.head, spiderPose(spider, state.tick, world).p))) fall.seen += 1;
@@ -81,5 +87,5 @@ export function viewWatch(world: World): { see: (was: WorldState, inputs: unknow
       drops.push({ tick: state.tick, what: SPIDER, at, framed: framed(world, state.walker.head, at), lines: [] });
     }
   };
-  return { see, pickUps, drops, fall };
+  return { see, pickUps, drops, fall, waits };
 }

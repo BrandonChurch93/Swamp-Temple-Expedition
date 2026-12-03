@@ -7,6 +7,7 @@
 // as it begins to drop (the lead's rulings of Dec 3, 2026, 6:38 AM MT; ./view.ts). Of the checks that need no eyes, one is held here for the whole take: he presses against nothing. The others
 // are held at every tick for the landing take (perform.test.ts); for the whole take they are not all clean yet.
 // He goes through the gap of the round door on its line and slides along nothing (the lead's ruling of Dec 3, 2026, 9:00 AM MT).
+// While the spider waits up in the strained webs he has it in view (kit/addenda/008, rule 10: in plain sight), and he stands on the boat as it carries him off.
 import { resolve } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { boarding } from '../scenes/escape/system.ts';
@@ -105,6 +106,12 @@ describe('the first whole take', () => {
     expect(view.drops.length).toBeGreaterThan(0);
     for (const s of view.drops) console.info(`the whole take: the spider's drop starts at tick ${s.tick}: its body in the frame at x ${s.framed.x.toFixed(2)}, y ${s.framed.y.toFixed(2)} (1 is the edge); in the frame at ${view.fall.seen} of the ${view.fall.ticks} ticks of its fall.`);
     expect(view.drops.filter((s) => !inFrame(s.framed)).map((s) => `tick ${s.tick}: x ${s.framed.x.toFixed(2)}, y ${s.framed.y.toFixed(2)}`)).toEqual([]);
+  });
+
+  it('has the spider in view while it waits over him: at every tick it waits up in the webs that have strained, its body stands inside the frame drawn from his head', () => {
+    console.info(`the whole take: the spider waits up in the strained webs for ${view.waits.ticks} ticks: its body in the frame at ${view.waits.seen} of them.`);
+    expect(view.waits.ticks).toBeGreaterThan(0);
+    expect(view.waits.seen).toBe(view.waits.ticks);
   });
 
   it('keeps the hands clear of the world: a hand touches a solid only where an act of the table has it touch that thing, and it is inside none', () => {

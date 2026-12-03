@@ -355,7 +355,12 @@ function backsOff(p: Performer, r: Route, over: () => Vec3): void {
   let last = r.next;
   while (last + 1 < r.points.length && apart(r.points[last + 1], was) > apart(r.points[last], was)) last += 1;
   const given = last + 1 - r.next;
-  p.walk(r.points.slice(r.next, last + 1), { look: false, back: true, stop: false });
+  // He comes to the way from where he stands and never nearer to what waits over him than that: a point of the way
+  // whose straight line from his feet leads in under it is left behind him, and he backs to the next.
+  let first = r.next;
+  const under = (to: Vec3): boolean => (to[0] - p.feet[0]) * (p.feet[0] - was[0]) + (to[2] - p.feet[2]) * (p.feet[2] - was[2]) < 0;
+  while (first < last && under(r.points[first])) first += 1;
+  p.walk(r.points.slice(first, last + 1), { look: false, back: true, stop: false });
   p.until(() => lies || !p.walking, p.n.wayOnSeconds);
   r.next += given - p.wayLeft;
   // He comes to a stand with his look on it, and only then turns to the way.
