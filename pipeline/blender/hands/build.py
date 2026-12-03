@@ -513,6 +513,10 @@ def main():
               'handBoxM': [float(front[:, 0].max() - front[:, 0].min()), float(front[:, 2].max() - front[:, 2].min()), float(front[:, 1].max())],
               'bones': [{'name': n, 'parent': p, 'head': [h.x, h.z, -h.y], 'tail': [t.x, t.z, -t.y]} for n, p, h, t, u in bones],
               'poses': {k: pose_angles(CH, k) for k in P['poses']}}
+    # The grip the closed hand is shut round, in the file's own frame: the code that draws the hand lays a held thing's grip on it.
+    gc, ga, gr = rod(CH)
+    record['grip'] = {'centre': [gc.x, gc.z, -gc.y], 'axis': [ga.x, ga.z, -ga.y], 'radiusM': gr,
+                      'note': 'In the frame of the file (the wrist at its origin, the fingers toward -z, the back of the hand up): the middle of the rod the closed pose is shut round, the way it runs toward the little finger\'s side, and its radius.'}
     record['masks'] = {'attribute': 'COLOR_0', 'red': 'moss, 0', 'green': 'wet, 0', 'blue': 'open', 'blueLeast': low, 'blueMean': mean_blue}
     print('HAND', json.dumps({k: record[k] for k in ('vertices', 'triangles', 'boxM', 'handBoxM', 'masks')}))
     print('POSES', json.dumps(record['poses']))

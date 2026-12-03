@@ -63,6 +63,7 @@ def main(folder):
     rec['turns'] = {pose: {k: turn(q) for k, q in t.items()} for pose, t in rec['turns'].items()}
     for b in rec['bones']: b['head'] = place(b['head']); b['tail'] = place(b['tail'])
     lo, hi = rec['boxM']['across']; rec['boxM']['across'] = [-hi, -lo]
+    if 'grip' in rec: rec['grip']['centre'] = place(rec['grip']['centre']); rec['grip']['axis'] = place(rec['grip']['axis'])
     json.dump(rec, open(os.path.join(folder, 'hand-%s.nodes.json' % OTHER), 'w'), indent=1)
     print('MIRROR', json.dumps({'file': rec['file'], 'bytes': rec['bytes']}))
 
