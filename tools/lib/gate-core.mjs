@@ -249,7 +249,7 @@ const phase0 = [
     const need = (name, text, words) => { const row = logged(text, words); if (row) have.push(name); else missing.push(`${name} (a line with ${words.map((w) => (w instanceof RegExp ? w.source : `"${w}"`)).join(' and ')})`); };
     if (isNone(section(p, 'Workspace record'))) missing.push('the Workspace record'); else have.push('workspace');
     if (isNone(section(p, 'Tool record'))) missing.push('the Tool record'); else have.push('tools');
-    need('npm run caps', p, ['npm run caps', /largest texture|MAX_TEXTURE_SIZE|texture size/i]);
+    need('npm run caps', p, ['npm run caps', 'out/work/caps/caps.json']);
     need('the delivery test', section(p, 'Workspace record'), [/delivered/i, /attached/i]);
     need('the cross-machine PSNR of the test scene', p, ['PSNR', /test scene/i, /\d(\.\d+)? dB|byte for byte|the same bytes/i]);
     need('the cross-machine take hash', p, [/\btake\b/i, /hash|sha256/i, /helper/i]);
@@ -293,8 +293,8 @@ const machine0 = [
   { line: 'machine check: the tests end 0, the report kept', run: (ctx) => ctx.tests() },
   { line: 'machine check: `npm run caps`, its record in `kit/PROGRESS.md`', run(ctx) {
     const missing = toolMissing(ctx, 'caps'); if (missing) return notThere(missing);
-    const row = logged(ctx.read('kit/PROGRESS.md') || '', ['npm run caps', /largest texture|MAX_TEXTURE_SIZE|texture size/i]);
-    return row ? pass(`logged: "${short(row.replace(/^- /, ''), 110)}"`) : fail('the tool is there; kit/PROGRESS.md holds no line with "npm run caps" and the largest texture it read');
+    const row = logged(ctx.read('kit/PROGRESS.md') || '', ['npm run caps', 'out/work/caps/caps.json']);
+    return row ? pass(`logged: "${short(row.replace(/^- /, ''), 110)}"`) : fail('the tool is there; kit/PROGRESS.md holds no line that names `npm run caps` and its record out/work/caps/caps.json');
   } },
   { line: 'machine check: `npm run budget`, its record in `kit/PROGRESS.md`', run(ctx) {
     const missing = toolMissing(ctx, 'budget'); if (missing) return notThere(missing);

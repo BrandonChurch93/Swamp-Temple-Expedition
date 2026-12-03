@@ -1,0 +1,150 @@
+// Tests of `npm run look`. The engine is a stand-in kept beside these tests (capture-standin.mjs):
+// it starts no browser and draws a ramp of colour by code. Every look goes into a folder of the
+// test's own under out/work/, never into the real look log.
+import { describe, it, expect, beforeEach } from 'vitest';
+import { mkdirSync, mkdtempSync, readFileSync, existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { readConfig, rootPath } from '../../tools/lib/config.mjs';
+import { runLook, LOOK_LOG } from '../../tools/lib/look-run.mjs';
+import { parseLooks, looksDrawn, lookAllowed, unitOfPart, roundOfUnit, lookFile, csvLine, LOOK_COLUMNS } from '../../tools/lib/look-core.mjs';
+import { pngSize, decodePng, encodePng } from '../../tools/lib/png.mjs';
+import * as standIn from './capture-standin.mjs';
+
+const config = readConfig();
+const limit = config.work.tuningLooksPerPartPerRound;
+const progress = '| Unit | State | Rounds run |\n| --- | --- | --- |\n| `boardwalk` (the look sample) | in progress | 2 | | | | |\n| `gate` | not started | 0 | | | | |\n';
+let root;
+const capture = { module: standIn, path: 'tests/tools/capture-standin.mjs', standIn: true };
+const run = (flags, extra = {}) => runLook({ flags, config, root, capture, read: (p) => (p === 'kit/PROGRESS.md' ? progress : null), ...extra });
+
+beforeEach(() => {
+  mkdirSync(rootPath('out', 'work', 'tests'), { recursive: true });
+  root = mkdtempSync(rootPath('out', 'work', 'tests', 'look-'));
+  standIn.calls.length = 0;
+});
+
+describe('look: one look', () => {
+  it('draws the part at the rough tier and the preview size, keeps the still and its row', async () => {
+    const got = await run({ part: 'plank', unit: 'boardwalk' });
+    expect(got.code).toBe(0);
+    expect(got.record.drawn).toBe(true);
+    expect(got.record.judged).toBe(false);
+    expect(got.record.round).toBe(3);
+    expect(got.record.view).toBe('boardwalk.test');
+    const png = readFileSync(join(root, got.record.file));
+    expect(pngSize(png)).toMatchObject({ width: config.formats.preview.width, height: config.formats.preview.height });
+    const rows = parseLooks(readFileSync(join(root, LOOK_LOG), 'utf8'));
+    expect(rows.length).toBe(1);
+    expect(rows[0]).toMatchObject({ part: 'plank', unit: 'boardwalk', round: '3', look: '1', of: String(limit), tier: 'rough', sha256: got.record.sha256 });
+    expect(Object.keys(rows[0])).toEqual(LOOK_COLUMNS);
+    const draw = standIn.calls.find((c) => c.call === 'drawStill');
+    expect(draw).toMatchObject({ view: 'boardwalk.test', tier: 'rough', width: 1280, height: 720, diagnostic: null });
+    expect(standIn.calls.find((c) => c.call === 'openShowcase')).toMatchObject({ mode: 'capture', tier: 'rough', query: { part: 'plank' } });
+    expect(existsSync(join(root, got.record.file.replace(/\.png$/, '.json')))).toBe(true);
+  });
+
+  it('gives the same bytes for the same look', async () => {
+    const a = await run({ part: 'plank', unit: 'boardwalk', round: '1' });
+    const b = await run({ part: 'plank', unit: 'boardwalk', round: '1' });
+    expect(a.record.sha256).toBe(b.record.sha256);
+    expect(b.record.look).toBe(2);
+  });
+
+  it('names a diagnostic view and keeps it apart', async () => {
+    const got = await run({ part: 'plank', unit: 'boardwalk', round: '1', diagnostic: 'standins', size: '320x180' });
+    expect(got.record.file).toMatch(/look-01-standins\.png$/);
+    expect(got.lines.join(' ')).toContain('do not open it');
+    expect(pngSize(readFileSync(join(root, got.record.file)))).toMatchObject({ width: 320, height: 180 });
+  });
+});
+
+describe('look: the limit', () => {
+  it(`draws ${limit} looks of a part in a round and then nothing, and says so`, async () => {
+    for (let n = 1; n <= limit; n += 1) {
+      const got = await run({ part: 'post', unit: 'gate', size: '32x18' });
+      expect(got.record.look).toBe(n);
+    }
+    const draws = standIn.calls.filter((c) => c.call === 'drawStill').length;
+    const past = await run({ part: 'post', unit: 'gate', size: '32x18' });
+    expect(past.code).toBe(0);
+    expect(past.record.drawn).toBe(false);
+    expect(past.lines[0]).toContain('nothing drawn');
+    expect(past.lines[0]).toContain('review as it stands');
+    expect(standIn.calls.filter((c) => c.call === 'drawStill').length).toBe(draws);
+    expect(parseLooks(readFileSync(join(root, LOOK_LOG), 'utf8')).length).toBe(limit);
+    expect(existsSync(join(root, lookFile('post', 1, limit + 1, null)))).toBe(false);
+  });
+
+  it('counts each part and each round by itself', async () => {
+    for (let n = 0; n < limit; n += 1) await run({ part: 'post', unit: 'gate', size: '32x18' });
+    expect((await run({ part: 'door', unit: 'gate', size: '32x18' })).record.drawn).toBe(true);
+    expect((await run({ part: 'post', unit: 'gate', round: '2', size: '32x18' })).record.look).toBe(1);
+    expect((await run({ part: 'post', unit: 'gate', size: '32x18' })).record.drawn).toBe(false);
+  });
+});
+
+describe('look: what stops it', () => {
+  it('draws nothing and counts nothing when the engine is not there', async () => {
+    const got = await run({ part: 'plank', unit: 'boardwalk' }, { capture: { module: null, path: 'tools/lib/capture.mjs', why: 'tools/lib/capture.mjs does not exist yet' } });
+    expect(got.code).toBe(1);
+    expect(got.lines[0]).toContain('is not there');
+    expect(existsSync(join(root, LOOK_LOG))).toBe(false);
+  });
+
+  it('counts nothing when the engine gives the wrong size or no PNG', async () => {
+    const wrong = { ...standIn, drawStill: async () => ({ png: encodePng(8, 8, () => [0, 0, 0, 255]), sha256: null, seconds: 0 }) };
+    const none = { ...standIn, drawStill: async () => ({ png: Buffer.from('no picture'), sha256: null, seconds: 0 }) };
+    const broke = { ...standIn, drawStill: async () => { throw new Error('the page did not answer'); } };
+    for (const module of [wrong, none, broke]) {
+      const got = await run({ part: 'plank', unit: 'boardwalk' }, { capture: { module, path: 'x', standIn: true } });
+      expect(got.code).toBe(1);
+      expect(got.lines[0]).toContain('nothing counted');
+    }
+    expect(existsSync(join(root, LOOK_LOG))).toBe(false);
+  });
+
+  it('asks for the part, a known unit, a known view and a round', async () => {
+    expect((await run({})).code).toBe(1);
+    expect((await run({ part: 'plank' })).lines[0]).toContain('--unit');
+    expect((await run({ part: 'plank', unit: 'nowhere' })).code).toBe(1);
+    expect((await run({ part: 'plank', unit: 'gate', view: 'gate.nothing' })).code).toBe(1);
+    expect((await run({ part: 'plank', unit: 'gate', round: '0' })).code).toBe(1);
+    expect((await run({ part: 'plank', unit: 'gate', size: '4000x2000' })).lines[0]).toContain('low-tier');
+    expect((await run({ part: 'plank', unit: 'heart' })).lines[0]).toContain('--round');
+  });
+});
+
+describe('look: the small parts', () => {
+  it('reads and writes the look log, commas and quotes included', () => {
+    const text = `${csvLine(LOOK_COLUMNS)}\n${csvLine(['Dec 2, 2026, 6:25 PM MT', 'a "b", c', 'gate', 1, 1, 12, 'gate.test', 'rough', 1280, 720, '', 0.5, 'ff', 'out/x.png', 'abc', 'e'])}\n`;
+    const rows = parseLooks(text);
+    expect(rows.length).toBe(1);
+    expect(rows[0].part).toBe('a "b", c');
+    expect(rows[0].when).toBe('Dec 2, 2026, 6:25 PM MT');
+    expect(looksDrawn(rows, 'a "b", c', 1)).toBe(1);
+    expect(lookAllowed(rows, 'other', 1, 12)).toMatchObject({ drawn: 0, allowed: true, next: 1 });
+    expect(parseLooks('')).toEqual([]);
+  });
+
+  it('finds the unit of a part whatever the shape of the parts list', () => {
+    expect(unitOfPart({ units: { gate: { parts: [{ id: 'door' }] }, heart: { parts: [] } } }, 'door')).toBe('gate');
+    expect(unitOfPart({ parts: [{ id: 'idol', unit: 'heart' }] }, 'idol')).toBe('heart');
+    expect(unitOfPart({ gate: { parts: { door: {} } } }, 'door')).toBe('gate');
+    expect(unitOfPart({ units: { gate: { parts: [] } } }, 'door')).toBe(null);
+  });
+
+  it('reads the round of a unit from the Units table', () => {
+    expect(roundOfUnit(progress, 'boardwalk')).toBe(3);
+    expect(roundOfUnit(progress, 'gate')).toBe(1);
+    expect(roundOfUnit(progress, 'heart')).toBe(null);
+    expect(roundOfUnit(readFileSync(rootPath('kit', 'PROGRESS.md'), 'utf8'), 'spider')).not.toBe(null);
+  });
+
+  it('writes a PNG that reads back pixel for pixel', () => {
+    const png = encodePng(5, 3, (x, y) => [x * 40, y * 80, 7, 255]);
+    const back = decodePng(png);
+    expect([back.width, back.height, back.channels]).toEqual([5, 3, 4]);
+    expect([...back.data.subarray(4 * (2 * 5 + 3), 4 * (2 * 5 + 3) + 4)]).toEqual([120, 160, 7, 255]);
+    expect(pngSize(Buffer.from('nothing'))).toBe(null);
+  });
+});
