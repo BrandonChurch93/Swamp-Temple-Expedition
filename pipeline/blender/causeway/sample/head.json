@@ -137,7 +137,7 @@
    "note": "Starting number."
   },
   "earRoundM": {
-   "v": 0.03,
+   "v": 0.05,
    "note": "Starting number."
   },
   "earBlendM": {
@@ -166,16 +166,16 @@
   },
   "discRingsAt": {
    "v": [
-    0.62
+    0.78
    ],
    "note": "Starting number. Rings cut in the disc, as parts of its radius."
   },
   "discRingDepthM": {
-   "v": 0.04,
+   "v": 0.018,
    "note": "Starting number."
   },
   "discRingWidthM": {
-   "v": 0.05,
+   "v": 0.028,
    "note": "Starting number."
   },
   "bandJointsFrontU": {
@@ -480,13 +480,6 @@
      0.2
     ],
     [
-     -48,
-     -30,
-     0.03,
-     0.022,
-     0.22
-    ],
-    [
      -72,
      -84,
      0.05,
@@ -527,20 +520,6 @@
      0.045,
      0.032,
      0.2
-    ],
-    [
-     -8,
-     -30,
-     0.022,
-     0.014,
-     0.3
-    ],
-    [
-     -34,
-     -14,
-     0.02,
-     0.012,
-     0.3
     ],
     [
      30,
@@ -1257,9 +1236,9 @@
   },
   "earHollow": {
    "v": [
-    0.045,
-    0.03,
-    0.03,
+    0.04,
+    0.06,
+    0.022,
     0.03
    ],
    "note": "Starting number, STATED from the sheet. The hollow inside the rim of the ear: how wide the rim, how deep the hollow, how soft its edge, and how far over the spool it ends, in metres."
@@ -1349,6 +1328,14 @@
   "rootHollowReachM": {
    "v": 0.035,
    "note": "Starting number. The hollow measure of the roots (blue of their point colour, 1 open): a point of a root this far from the skin of the stone, in metres, or further, is open; at the skin it is 0. Asked by look_builder so that a root reads as lying on the face."
+  },
+  "earInnerRidge": {
+   "v": [
+    0.1,
+    0.04,
+    0.05
+   ],
+   "note": "Starting number, STATED from the sheet (the hollow of the ear is not one dish: a bowl lies inside a channel). A ridge left standing in the hollow of the ear: its inset from the outline of the upper ear, its height and its width, in metres."
   }
  },
  "sheet": {
