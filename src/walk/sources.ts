@@ -2,7 +2,7 @@
 // The loader of src/core checks the config; this file only names the parts the table reads.
 import type { ShowcaseConfig } from '../core/config.ts';
 
-export interface LayoutObstacle { name: string; start_point: number[]; start_unit: string }
+export interface LayoutObstacle { name: string; start_point: number[]; start_unit: string; faces?: number[] }
 export interface LayoutSolid { name: string; kind: string; moves: boolean; centre: number[]; note?: string }
 export interface LayoutArea { id: string; name: string; unit: string; obstacles: LayoutObstacle[]; solids: LayoutSolid[]; path: { p: number[] }[] }
 export interface WorldLayout { areas: LayoutArea[] }
@@ -21,6 +21,9 @@ export interface SmallCreature { name: string; area: string; does: string }
 /** The config as the table reads it. */
 export type WalkConfig = ShowcaseConfig & {
   danger: { flashSeconds: number; returnCue: string; causes: DangerCause[] };
+  walk: { eyeHeightM: number; bodyWidthM: number; walkSpeedMps: number; wadeSpeedMps: number; runSpeedMps: number };
+  clock: { tickHz: number };
+  seed: number;
   hands: { items: Record<string, HandsItem> };
   messages: {
     items: MessageItem[]; neededLater: MessageItem[]; neededLaterNote: string; wayForward: string;
