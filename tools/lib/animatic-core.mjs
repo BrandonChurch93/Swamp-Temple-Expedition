@@ -202,7 +202,9 @@ export function shotFrame(shot, picture, preview, i, framesPerBeat, words = null
 /**
  * The numbers of the rough cut, read from `film.roughCut` of the config: the quality and the encoder's
  * numbers, the look of the floating words, the label under the picture, the steps of the copy for the
- * page. Throws with the name of every key that is missing or is no number (or no colour of three bytes).
+ * page. With them, from `tools.animatic`: `folder`, where the tool writes, and `file`, the words of the
+ * file it writes. Throws with the name of every key that is missing or is no number (or no colour of
+ * three bytes, or no name).
  */
 export function roughCutNumbers(config) {
   const from = config?.film?.roughCut;
@@ -230,8 +232,34 @@ export function roughCutNumbers(config) {
       preset: name('pageCopy.preset'), mark: name('pageCopy.mark'),
     },
   };
+  // The folder and the words of the file stand in `tools.animatic`, each with its note.
+  const tool = config?.tools?.animatic;
+  const toolAt = (path) => path.split('.').reduce((o, k) => (o === null || typeof o !== 'object' ? undefined : o[k]), tool);
+  const word = (path) => { const v = toolAt(path); if (typeof v !== 'string' || !v.trim()) wrong.push(`tools.animatic.${path}`); return v; };
+  const plain = toolAt('file.plain');
+  if (!Array.isArray(plain) || plain.length === 0 || plain.some((w) => typeof w !== 'string' || !w.trim())) wrong.push('tools.animatic.file.plain');
+  numbers.folder = word('folder');
+  numbers.file = {
+    encoder: word('file.encoder'), codec: word('file.codec'), pixelFormat: word('file.pixelFormat'),
+    colour: { space: word('file.colour.space'), primaries: word('file.colour.primaries'), transfer: word('file.colour.transfer'), range: word('file.colour.range') },
+    plain, start: word('file.start'),
+  };
   if (wrong.length) throw new Error(`config/showcase.json holds no number (or no colour of three bytes, or no name) in ${wrong.join(', ')}`);
   return numbers;
+}
+
+/**
+ * The words of the file as ffmpeg takes them, from `numbers.file` of roughCutNumbers (`tools.animatic.file`):
+ * { codec, pixels, colour, plain, start }, each a list of arguments in the order they are given.
+ */
+export function fileArgs(file) {
+  return {
+    codec: ['-c:v', file.encoder],
+    pixels: ['-pix_fmt', file.pixelFormat],
+    colour: ['-colorspace', file.colour.space, '-color_primaries', file.colour.primaries, '-color_trc', file.colour.transfer, '-color_range', file.colour.range],
+    plain: [...file.plain],
+    start: ['-movflags', file.start],
+  };
 }
 
 /** The label of a shot: its id as the cut list has it; then the name of its picture in `keys` and its bars. */

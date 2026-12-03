@@ -162,7 +162,7 @@ async function main() {
     out.preview = {
       file: relative(rootPath(), file), bytes: statSync(file).size, sha256: sha256OfFile(file), measured,
       plan: { seconds: plan.seconds, secondsPerArea: plan.runs[0].count / settings.fps, areas: plan.runs.map((r) => r.unit), standIn: plan.standIn },
-      encoder: { quality: numbers.quality, ...numbers.encoder, from: 'film.roughCut' },
+      encoder: { quality: numbers.quality, ...numbers.encoder, from: 'film.roughCut', file: numbers.file, fileFrom: 'tools.animatic.file' },
     };
     console.log(`seq: the preview of the blockout walk: ${plan.runs.length} areas, ${plan.runs[0].count / settings.fps} s each${plan.standIn ? ', from the stand-in take: no walk and no area is in it yet' : ''}.`);
     console.log(`seq: MEASURED with ffprobe: ${measured.frames} frames, ${measured.seconds} s, ${measured.width}x${measured.height} at ${measured.frameRate}; ${out.preview.bytes} bytes -> ${out.preview.file}`);

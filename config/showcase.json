@@ -1925,6 +1925,25 @@
       "free": "Links",
       "note": "What `npm run status -- --check <file>` holds a status text to before it is sent. These are not the build's starting numbers: they are the manager's words of Dec 3, 2026 (addendum 006, Part A, rule 5): four lines of 25 words under What landed and under Open items, 30 words a line of Phases remaining. The headings are those of the template; `free` is the one line where a hash, a path, a branch, a helper's name or a count of files may stand, and `namesFiles` the line that keeps the names of its files. The helpers' names are read from the first column of the table under `helpers.section` in `helpers.file`."
     },
+    "animatic": {
+      "folder": "out/work/animatic",
+      "folderNote": "Where npm run animatic (tools/animatic.mjs) writes the rough cut, its record and the copy for the page (kit/05-ARCHITECTURE.md, The helper commands: the rough cut goes to out/work/animatic/). The build's starting name (Dec 2, 2026).",
+      "file": {
+        "encoder": "libx264",
+        "encoderNote": "The encoder ffmpeg is started with (-c:v), for the cut, for the copy for the page, for the frames kept without loss between them, and for the preview of npm run seq. The build's starting name (Dec 2, 2026).",
+        "codec": "h264",
+        "codecNote": "The name ffprobe must give for the codec of the file that was written: H.264, which a phone opens (kit/07-QUALITY-BAR.md, At every gate; kit/09-QA-GAUNTLET.md). A file that reads otherwise is a fault of the run.",
+        "pixelFormat": "yuv420p",
+        "pixelFormatNote": "The pixel format of the file (-pix_fmt), and the name ffprobe must give for it: the one a phone plays. The build's starting name (Dec 2, 2026).",
+        "colour": { "space": "bt709", "primaries": "bt709", "transfer": "bt709", "range": "tv" },
+        "colourNote": "The colour tags written into the file (-colorspace, -color_primaries, -color_trc, -color_range). They name what film.roughCut.encoder.filter has already made of every frame, and change no pixel themselves. The build's starting names (Dec 2, 2026).",
+        "plain": ["-map_metadata", "-1", "-fflags", "+bitexact", "-flags:v", "+bitexact"],
+        "plainNote": "The words that keep the date, the encoder's own name and every other tag of the run out of the file, so that the same frames give the same bytes on every run. Given to ffmpeg as they stand, in this order. The build's starting words (Dec 2, 2026).",
+        "start": "+faststart",
+        "startNote": "The value of -movflags for a file that is sent or put on a page: the index of the film (the moov box) stands before its frames, so that it starts to play before it is whole. The frames kept without loss are not given it. The build's starting word (Dec 2, 2026)."
+      },
+      "note": "What npm run animatic and its parts (tools/animatic.mjs, tools/lib/animatic-page.mjs) still held as words in code after the numbers of the rough cut went to film.roughCut: the folder, and the words of the file. They are read by code (tools/lib/animatic-core.mjs, roughCutNumbers), and tools/lib/seq-core.mjs reads the same words for the preview of npm run seq, so that the two write one kind of file. Each key has its own note beside it. Changing a word of `file` changes the bytes of every cut made after it."
+    },
     "audiomap": {
       "outDir": "out/work/audiomap",
       "mapFile": "map.json",
