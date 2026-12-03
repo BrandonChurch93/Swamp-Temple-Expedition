@@ -55,18 +55,25 @@ export function escape(b: AreaBuilder): void {
   b.mechanism('Idol and the flood', [take], 'the idol is lifted out; the tree groans, roots tear at the walls, water bursts in and starts to rise');
   b.mechanism('Collapse, sinking and the wave', [take], 'room by room as the walker runs: the flooded room climbs, the hall comes down, the temple sinks behind him to the crown of the tree, one wave rolls out. Nothing that falls lands on the walker');
   b.mechanism(
-    'Collapse, sinking and the wave', [run[4]], 'a torrent through a wall of the hall may hit the walker: seen and heard, never a move made by the world',
+    'Collapse, sinking and the wave', [run[4]], 'a torrent through a wall of the hall may hit the walker; no state of the walk changes',
     {
-      point: 'the manager\'s call on the torrent of the escape, Dec 2, 2026, 9:31 PM MT as the lead passed it on (it was place 44)', ruled: true,
-      reading: 'the torrent may hit the walker; it is no set-back; the world moves neither the walker\'s body nor the view for it; the push is seen and heard and may slow the walker\'s own step; the table has no state for it and moves the walker nowhere',
+      point: 'the manager\'s call on the torrent of the escape, Dec 2, 2026, 9:31 PM MT, as the lead passed it on', ruled: true,
+      reading: 'The torrent may hit the walker. It is no set-back, and the world moves neither the walker\'s body nor the view for it.',
       where: ['- Nothing that falls in the escape lands on the walker', '- The walker is moved only by their own walking and by the set-back'],
     },
   );
   b.mechanism('Stone disc, socket and round door', [run[6], squeeze], 'the door follows the walker: it rolls as he comes down the log run, is at its last gap as he reaches it, and shuts behind him; it never opens again and never shuts him in');
   b.mechanism('Flash and set-back', caught, 'the picture flashes; the walker stands at the point of the room furthest toward the way out that he has come into, the idol in the hand; that room\'s water starts again; what he did stays done');
 
-  b.message(idol, 'dropped', 'let go outside the round door and down for messages.dropSeconds', 'picked up. Under the water of the escape it shows no words and is back in the hand after messages.returnSeconds');
+  b.message(idol, 'dropped', 'let go outside the round door and down for messages.dropSeconds, above the thing; once more, at reading distance, beyond messages.dropFarM', 'picked up. Under the water of the escape it shows no words and is back in the hand after messages.returnSeconds');
 
-  b.beat('alligator', 3, boat, { point: '18', reading: 'two alligators scatter: the big one and one more; the dark shapes in the wave are logs and wreckage', ruled: true });
+  b.beat('alligator', 'in the escape two alligators', boat, { point: '18', reading: 'two alligators scatter: the big one and one more; the dark shapes in the wave are logs and wreckage', ruled: true });
   b.small('fireflies', boat);
+  // The bats, after the burst: one now and then in the hall of roots and in the log run as the walker runs through them.
+  const bats = {
+    point: '23', ruled: false,
+    reading: 'ruled, on the line named here: after the burst one bat now and then crosses high up, in the hall of roots or the log run. Open is only how many, their paths and the timing, which stay the builder\'s',
+    where: ['- The bats live in the vault of the hall of roots'],
+  };
+  for (const state of [roots, logrun]) b.small('bats', state, bats, 'one bat now and then crosses high up');
 }

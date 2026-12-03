@@ -7,7 +7,13 @@ export function sideroom(b: AreaBuilder): void {
   const read = b.state('read', 'the journal read to its last page');
 
   const room = b.earlier('flooded', 'open');
-  const aside = b.act(room, 'turn aside', cell);
+  const aside = b.act(room, 'turn aside', cell, {
+    open: {
+      point: 'the side room\'s doorway is on the ledge: a mark of the table\'s for Phase 2', ruled: false,
+      reading: 'the side room is entered from the ledge at any count of rings pulled; the table has its rows from the last ring state only, and the rows from the others come in Phase 2',
+      where: ['- Area 7: The stair comes down into waist-deep water'],
+    },
+  });
   const journal = b.act(cell, 'read', read, { thing: 'journal' });
   b.act(cell, 'walk back', room);
   const back = b.act(read, 'walk back', room);

@@ -3,7 +3,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { readWalkSources } from './sources-node.ts';
-import { allActs, allBeats, allMechanisms, allMessages, allSetBacks, allStates, buildWalkTable } from './table.ts';
+import { allActs, allBeats, allMechanisms, allMessages, allSetBacks, allStates, buildWalkTable, handsOf } from './table.ts';
 import type { BigCreature, MessageItem, WalkSources } from './sources.ts';
 import type { MessageKind, WalkTable } from './types.ts';
 
@@ -80,9 +80,11 @@ describe('the ids of the state table', () => {
     const rows = allSetBacks(table);
     const states = new Map(allStates(table).map((s) => [s.id, s]));
     for (const area of src.layout.areas) {
-      expect(rows.filter((r) => r.area === area.id).map((r) => r.id)).toEqual(area.obstacles.map((o) => o.name));
+      // An obstacle may have more rows than one, for states that differ only in what is already done: each is that obstacle.
+      expect([...new Set(rows.filter((r) => r.area === area.id).map((r) => r.id))]).toEqual(area.obstacles.map((o) => o.name));
     }
-    expect(rows.map((r) => r.cause).sort((a, b) => a - b)).toEqual(src.config.danger.causes.map((_, i) => i));
+    expect([...new Set(rows.map((r) => r.cause))].sort((a, b) => a - b)).toEqual(src.config.danger.causes.map((_, i) => i));
+    for (const row of rows) expect(new Set(rows.filter((r) => r.id === row.id).map((r) => r.cause)).size, row.id).toBe(1);
     for (const row of rows) {
       const area = src.layout.areas.find((a) => a.id === row.area)!;
       const o = area.obstacles.find((x) => x.name === row.id)!;
@@ -130,20 +132,28 @@ describe('the ids of the state table', () => {
 
   it('every creature beat is a line of creatures, word for word, in an area the creature lives in, and every line there has its beat', () => {
     const rows = allBeats(table);
-    const states = new Set(allStates(table).map((s) => s.id));
+    const stateRows = new Map(allStates(table).map((s) => [s.id, s]));
+    const states = new Set(stateRows.keys());
     const acts = new Set(allActs(table).map((r) => r.id));
+    // A beat is in the area of its row, or in that of the room its state stands in.
+    const areaOf = (row: (typeof rows)[number]) => {
+      const room = 'state' in row.on ? stateRows.get(row.on.state)?.room : undefined;
+      return room === undefined ? row.area : src.config.units[room].area;
+    };
     for (const row of rows) {
+      const lives = (list: string) => names(list, row.area) || names(list, areaOf(row));
+      if (row.part !== undefined) expect(row.words).toContain(row.part);
       expect('act' in row.on ? acts.has(row.on.act) : states.has(row.on.state), `${row.creature} in area ${row.area}`).toBe(true);
       const c = big(row.creature);
       if (c) {
         expect(row.words).toBe(c.does[row.does]);
-        expect(names(c.area, row.area), `${row.creature} in area ${row.area}`).toBe(true);
+        expect(lives(c.area), `${row.creature} in area ${row.area}`).toBe(true);
       } else {
         const small = src.config.creatures.small.find((s) => s.name === row.creature);
         expect(small, row.creature).toBeDefined();
         expect(row.does).toBe(-1);
         expect(row.words).toBe(small!.does);
-        expect(names(small!.area, row.area), `${row.creature} in area ${row.area}`).toBe(true);
+        expect(lives(small!.area), `${row.creature} in area ${row.area}`).toBe(true);
       }
     }
     for (const [id, c] of Object.entries(src.config.creatures)) {
@@ -152,7 +162,43 @@ describe('the ids of the state table', () => {
       expect(c).toBe(b);
       expect(rows.filter((r) => r.creature === id).map((r) => r.does).sort()).toEqual(b.does.map((_, i) => i));
     }
-    for (const s of src.config.creatures.small) expect(rows.some((r) => r.creature === s.name), s.name).toBe(true);
+    for (const s of src.config.creatures.small) {
+      expect(rows.some((r) => r.creature === s.name), s.name).toBe(true);
+      // Every area the creature's own list names has a beat of it, where the list names areas one by one.
+      for (const area of src.layout.areas) {
+        if (s.area !== 'all' && names(s.area, area.id)) expect(rows.some((r) => r.creature === s.name && (r.area === area.id || areaOf(r) === area.id)), `${s.name} in area ${area.id}`).toBe(true);
+      }
+    }
+  });
+
+  it('the walker\'s hands are counted from hands.items, and a thing for both hands asks for two', () => {
+    const single = new Set(Object.values(src.config.hands.items).map((i) => i.hand).filter((h) => h !== 'both' && h !== 'either'));
+    expect(table.numbers.hands).toBe(single.size);
+    expect(handsOf(src)).toBe(single.size);
+    for (const t of table.tools) expect(t.hands, t.id).toBe(src.config.hands.items[t.id].hand === 'both' ? single.size : 1);
+    // Broken: the config names one single hand and still gives a thing to both.
+    const one = structuredClone(src);
+    const kept = [...single][0];
+    for (const item of Object.values(one.config.hands.items)) if (item.hand !== 'both' && item.hand !== 'either') item.hand = kept;
+    expect(() => handsOf(one)).toThrow();
+    expect(() => buildWalkTable(one)).toThrow();
+  });
+
+  it('the logs and the rings are the layout\'s own lists, one row a log and one a ring', () => {
+    const moving = (area: string, word: string) => src.layout.areas.find((a) => a.unit === area)!.solids.filter((s) => s.moves && s.name.startsWith(word));
+    const acts = allActs(table);
+    const logs = moving('logrun', 'Spiked log');
+    expect(acts.filter((r) => r.area === table.areas.find((a) => a.unit === 'logrun')!.area && r.verb === 'cut').length).toBe(logs.length);
+    const rings = moving('flooded', 'Ring');
+    const pulls = acts.filter((r) => r.turn === 'right');
+    expect(pulls.length).toBe(rings.length);
+    const mechanism = allMechanisms(table).find((m) => m.setOffBy.includes(pulls[0].id))!;
+    for (const ring of rings) expect(mechanism.changes).toContain(`"${ring.name}"`);
+    // One log more in the layout: one cut more in the table.
+    const more = structuredClone(src);
+    const area = more.layout.areas.find((a) => a.unit === 'logrun')!;
+    area.solids.push({ ...logs[0], name: `${logs[0].name}, once more` });
+    expect(allActs(buildWalkTable(more)).filter((r) => r.area === area.id && r.verb === 'cut').length).toBe(logs.length + 1);
   });
 
   it('the numbers of the table are the config\'s', () => {

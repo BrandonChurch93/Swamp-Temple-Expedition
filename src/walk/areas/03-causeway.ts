@@ -8,7 +8,7 @@ export function causeway(b: AreaBuilder): void {
 
   const flight = b.state('flight', 'out of the water, on the flight');
   const vines = b.state('vines', 'before the thick vines that close the way');
-  const open = b.state('open', 'past the cut vines, between the heads');
+  const open = b.state('open', 'past the cut vines, between the heads', { at: vines });
 
   const out = b.act(b.earlier('crossing', 'shallows'), 'climb', flight);
   const up = b.act(flight, 'walk', vines);
@@ -20,6 +20,7 @@ export function causeway(b: AreaBuilder): void {
   );
 
   b.mechanism('Vines that are cut', [cut], 'the thick vines are cut through; the causeway is open');
-  b.small('snake', cut);
-  b.mechanism('Small reactions', [cut], 'the snake moves off');
+  // The walker coming near sets it off, not the cut.
+  b.small('snake', up);
+  b.mechanism('Small reactions', [up], 'the snake moves off');
 }

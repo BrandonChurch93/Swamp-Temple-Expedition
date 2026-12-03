@@ -8,14 +8,24 @@ export function gate(b: AreaBuilder): void {
   const disc = b.tool('disc');
 
   const vines = b.state('vines', 'on the forecourt, the door under its vines');
-  const socket = b.state('socket', 'at the door, its vines off, the socket bare');
-  const fitted = b.state('fitted', 'the disc in the socket, not yet turned');
-  const open = b.state('open', 'the round door rolled aside', { open: { point: '5', reading: 'the round door is at the gate, and the temple inside is one straight line', ruled: true } });
+  const socket = b.state('socket', 'at the door, its vines off, the socket bare', { at: vines });
+  const fitted = b.state('fitted', 'the disc in the socket, not yet turned', { at: vines });
+  // The way back for the disc: the same places as on the way in, with what was cut still cut.
+  const backCauseway = b.state('backCauseway', 'walked back for the disc: on the causeway, at the cut vines', { room: 'causeway', at: b.earlier('causeway', 'vines') });
+  const backFlight = b.state('backFlight', 'walked back for the disc: on the flight', { room: 'causeway', at: b.earlier('causeway', 'flight') });
+  const backShallows = b.state('backShallows', 'walked back for the disc: in the shallows by the causeway steps', { room: 'crossing', at: b.earlier('crossing', 'shallows') });
+  const open = b.state('open', 'the round door rolled aside', { at: vines, open: { point: '5', reading: 'the round door is at the gate, and the temple inside is one straight line', ruled: true } });
 
   const on = b.act(b.earlier('causeway', 'open'), 'walk', vines);
   const cut = b.act(vines, 'cut', socket, { thing: 'vines', needs: { inHand: [machete] }, holdsWords: [disc] });
-  // A walker who came without the disc goes back to the shallows for it; nothing he did is undone.
-  b.act(socket, 'fetch', socket, { thing: disc, gives: disc });
+  // A walker without the disc walks back to where it lies; nothing he did is undone.
+  b.act(socket, 'walk back', backCauseway);
+  b.act(backCauseway, 'walk back', backFlight);
+  b.act(backFlight, 'walk back', backShallows);
+  b.act(backShallows, 'take', backShallows, { thing: disc, gives: disc });
+  b.act(backShallows, 'climb', backFlight);
+  b.act(backFlight, 'walk', backCauseway);
+  b.act(backCauseway, 'walk', socket);
   const fit = b.act(socket, 'fit', fitted, { thing: disc, needs: { inHand: [disc] }, uses: disc });
   const turn = b.act(fitted, 'turn', open, { thing: disc, needs: { riding: [machete, lantern] } });
   b.outline(
