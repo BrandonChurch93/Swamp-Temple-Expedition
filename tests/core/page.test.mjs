@@ -14,6 +14,7 @@ import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
+import { gzipSync } from 'node:zlib';
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { launchBrowser, openPage } from '../../tools/lib/browser.mjs';
@@ -836,11 +837,12 @@ describe('the world on the page', () => {
     // Handed in as the lead hands one in: a copy of the take's file in a folder of the site.
     mkdirSync(join(dirs.shipped, 'takes'), { recursive: true });
     writeFileSync(join(dirs.shipped, 'takes', 'core-test.take.json'), JSON.stringify(walked.take));
-    const { page, said } = await openAt({ mode: 'autopilot', tier: 'rough', take: 'takes/core-test.take.json' });
+    const { page, said } = await openAt({ mode: 'autopilot', tier: 'rough', take: 'takes/core-test.take.json', stats: '1' });
     await page.evaluate(() => window.showcase.ready);
-    // Played in real time to its end, in whole ticks.
+    // Played in real time to its end, in whole ticks. The line of `?stats=1` says the take and its end, on the page itself.
     await waitOnPage(page, () => window.showcase.info().world.autopilot.ended);
     expect((await page.evaluate(() => window.showcase.state())).tick).toBe(ticks);
+    await waitOnPage(page, (words) => document.getElementById('stats').textContent.includes(words), `take takes/core-test.take.json: ended at tick ${ticks}`);
     // In a test its clock is stepped like any other: past the take's end the state holds.
     const state = await page.evaluate((t) => {
       window.showcase.step(0);
@@ -857,7 +859,8 @@ describe('the world on the page', () => {
     expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
     // A file that is not there, and a word that is no file of the site: said, and the walker stands at the start.
     for (const word of ['takes/none.take.json', 'https://elsewhere.invalid/a.json', '../a.json']) {
-      const other = await openAt({ mode: 'autopilot', tier: 'rough', take: word });
+      const other = await openAt({ mode: 'autopilot', tier: 'rough', take: word, stats: '1' });
+      await waitOnPage(other.page, (words) => document.getElementById('stats').textContent.includes(words), `take ${word}: not played`);
       const got = await other.page.evaluate(async () => {
         await window.showcase.ready;
         window.showcase.step(0);
@@ -870,12 +873,166 @@ describe('the world on the page', () => {
       expect(got.state.tick).toBe(got.stood + 30);
       expect(got.state.walker.rig.yawDeg).not.toBe(ended.headingDeg);
     }
+    // The same take packed with gzip (the lead's ruling of 7:46 AM MT, Dec 3, 2026: a whole take is over the size a
+    // hosted file may have): told by its bytes, unpacked by the browser, and the same take inside, by its id and its end.
+    const plainText = JSON.stringify(walked.take);
+    const packedBytes = gzipSync(Buffer.from(plainText));
+    writeFileSync(join(dirs.shipped, 'takes', 'core-test.take.json.gz'), packedBytes);
+    // A packed file under a plain name is told all the same; a packed file cut short is a fault and is not played.
+    writeFileSync(join(dirs.shipped, 'takes', 'core-test-packed.take.json'), packedBytes);
+    writeFileSync(join(dirs.shipped, 'takes', 'core-test-cut.take.json.gz'), packedBytes.subarray(0, Math.floor(packedBytes.length / 2)));
+    const idAndEnd = async (file) => {
+      const opened = await openAt({ mode: 'autopilot', tier: 'rough', take: file });
+      return opened.page.evaluate(async (t) => {
+        const ready = await window.showcase.ready;
+        if (!ready.world.autopilot.loaded) return { autopilot: ready.world.autopilot, id: ready.take ? ready.take.id : null };
+        window.showcase.step(0);
+        window.showcase.step(t);
+        const info = window.showcase.info();
+        const state = window.showcase.state();
+        return { autopilot: info.world.autopilot, id: info.take.id, tick: state.tick, feet: state.walker.feet, yawDeg: state.walker.rig.yawDeg };
+      }, ticks + tickHz);
+    };
+    const plain = await idAndEnd('takes/core-test.take.json');
+    expect(plain.autopilot).toMatchObject({ loaded: true, ended: true, endTick: ticks, packed: false, bytes: Buffer.byteLength(plainText) });
+    expect(plain.id).toBe(info.take.id);
+    for (const file of ['takes/core-test.take.json.gz', 'takes/core-test-packed.take.json']) {
+      const packed = await idAndEnd(file);
+      expect(packed.autopilot, file).toMatchObject({ loaded: true, ended: true, endTick: ticks, packed: true, bytes: packedBytes.length, fault: null });
+      expect({ ...packed, autopilot: null }, file).toEqual({ ...plain, autopilot: null });
+    }
+    expect(packedBytes.length).toBeLessThan(Buffer.byteLength(plainText));
+    const cut = await idAndEnd('takes/core-test-cut.take.json.gz');
+    expect(cut.autopilot).toMatchObject({ loaded: false, ended: false, packed: true });
+    expect(cut.autopilot.fault).toMatch(/is not played: it is packed with gzip and cannot be unpacked/);
+    expect(cut.id).toBeNull();
     // A file of the site that holds no take is said too.
     writeFileSync(join(dirs.shipped, 'takes', 'core-test-none.json'), JSON.stringify({ format: walked.take.format, take: { preset: START_PRESET, inputs: [] } }));
     const empty = await openAt({ mode: 'autopilot', tier: 'rough', take: 'takes/core-test-none.json' });
     const none = await empty.page.evaluate(async () => (await window.showcase.ready).world.autopilot);
     expect(none.loaded).toBe(false);
     expect(none.fault).toMatch(/is not played: its take names no count of frames and holds no input/);
+  });
+
+  test('a look is given its part in the address, as `npm run look -- --part` gives it: the page draws the world for it and the still says what the picture holds of the part', async () => {
+    // A part by its row in the register, and the view the look draws it at: both read, none written here.
+    const register = JSON.parse(readFileSync(rootPath('parts', 'PARTS.json'), 'utf8'));
+    const [unit, rows] = Object.entries(register.units).map(([name, u]) => [name, u.parts]).find(([name, parts]) => parts.length > 0 && Object.keys(CONFIG.views).includes(`${name}.test`));
+    const part = rows[0].id;
+    const view = `${unit}.test`;
+    const look = async (query) => {
+      const { page } = await openAt({ mode: 'capture', tier: 'rough', ...query });
+      return page.evaluate(async (v) => {
+        await window.showcase.ready;
+        const record = await window.showcase.still(v);
+        const info = window.showcase.info();
+        return { record, scene: info.scene.name, part: info.world.part };
+      }, view);
+    };
+    // As the helper opens it: capture, the part, and the mark of a look.
+    const given = await look({ part, look: '1' });
+    const { ownPixels, ofPixels, ...listed } = given.record.part;
+    expect(listed).toEqual({ id: part, inList: true, unit, pieces: expect.any(Number), standIn: true });
+    expect(listed.pieces).toBeGreaterThan(0);
+    // What info() says of the part is what the list holds; the pixels belong to a picture, so to the still's record.
+    expect(given.part).toEqual(listed);
+    // The part's own pixels in this picture, counted by code: some of it shows from where its unit starts, and not the whole picture is it.
+    expect(ofPixels).toBe(given.record.width * given.record.height);
+    expect(ownPixels).toBeGreaterThan(0);
+    expect(ownPixels).toBeLessThan(ofPixels);
+    expect(given.record.preset).toBe(unit);
+    expect(given.record.view).toBe(view);
+    expect(given.record.drawCalls).toBeGreaterThan(0);
+    // With no part the page in capture draws the heavy test scene, as before, and its still names no part.
+    const none = await look({});
+    expect(none.record.part).toBeUndefined();
+    expect(none.scene).not.toBe(given.scene);
+    expect(none.record.scene).toBe(none.scene);
+    expect(given.record.scene).toBe(given.scene);
+    // A word that is no part of the world: the look is drawn all the same, and says that the list does not hold it.
+    const unknown = await look({ part: `${part}-no-such-part`, look: '1' });
+    expect(unknown.record.scene).toBe(given.scene);
+    expect(unknown.record.part).toMatchObject({ id: `${part}-no-such-part`, inList: false });
+    expect(unknown.record.part.why).toMatch(/holds no stand-in of this part/);
+    // Counted all the same, from the same list: no pixel is a thing's that the list does not hold.
+    expect(unknown.record.part).toMatchObject({ ownPixels: 0, ofPixels });
+    // The address may still ask for the test scene, which holds no part of the world.
+    const other = await look({ part, look: '1', scene: 'testscene' });
+    expect(other.record.scene).toBe(none.scene);
+    expect(other.record.part).toMatchObject({ id: part, inList: false });
+    expect(other.record.part.why).toMatch(/heavy test scene/);
+    expect(other.record.part.ownPixels).toBeUndefined();
+  });
+
+  test('a built model is drawn: its .glb is loaded with its colour and normal maps and stands under the light groups, the same picture on every load', async () => {
+    const { sheetGlb } = await import('./small-world/glb.mjs');
+    const { PUBLIC_DIR, MODEL_ENDING } = await import('../../src/core/models.ts');
+    const { SMALL_MODEL, MODEL_WORD } = await import('./small-world/small-world.ts');
+    // Two files of one sheet in one colour, warm: one whose surface faces straight out, one whose normal map leans it to its right, towards the far light.
+    const colour = [0.9, 0.5, 0.1];
+    const folder = 'models-of-the-tests';
+    mkdirSync(join(dirs.light, folder), { recursive: true });
+    writeFileSync(join(dirs.light, folder, `straight${MODEL_ENDING}`), sheetGlb({ colour, normal: [0, 0, 1] }));
+    writeFileSync(join(dirs.light, folder, `leaning${MODEL_ENDING}`), sheetGlb({ colour, normal: [0.6, 0, 0.8] }));
+    const file = (name) => `${PUBLIC_DIR}/${folder}/${name}${MODEL_ENDING}`;
+    // The groups by the names of the config: the kit's first two are the sun and the sky.
+    const [far, dome] = CONFIG.look.lightGroups;
+    const drawn = async (query) => {
+      const { page, said } = await worldPage(query);
+      const got = await page.evaluate(async (view) => {
+        const record = await window.showcase.still(view);
+        const pixels = window.showcase.pixels();
+        return { record, pixels, scene: window.showcase.info().scene };
+      }, Object.keys(CONFIG.views)[0]);
+      return { ...got, rgb: Buffer.from(got.pixels.base64, 'base64'), said };
+    };
+    const bare = await drawn({});
+    const lit = await drawn({ [MODEL_WORD.key]: file('straight'), [MODEL_WORD.far]: far, [MODEL_WORD.dome]: dome });
+    // The list names one model, and it is drawn, under the two groups.
+    expect(bare.scene.models).toBe(0);
+    expect(lit.scene.models).toBe(1);
+    expect(lit.scene.modelsDrawn).toEqual({ named: 1, drawn: 1, loading: 0, failed: [], lightGroups: [far, dome] });
+    expect(lit.record.drawCalls).toBe(bare.record.drawCalls + 1);
+    expect(lit.record.triangles).toBe(bare.record.triangles + 2);
+    expect(lit.said.filter((line) => !line.includes('silent-world'))).toEqual([]);
+    // Where the picture changed is where the sheet stands: a good share of the picture, and not the whole of it.
+    const changed = [];
+    for (let i = 0; i < lit.rgb.length; i += 3) if (lit.rgb[i] !== bare.rgb[i] || lit.rgb[i + 1] !== bare.rgb[i + 1] || lit.rgb[i + 2] !== bare.rgb[i + 2]) changed.push(i);
+    const all = lit.rgb.length / 3;
+    expect(changed.length).toBeGreaterThan(all / 200);
+    expect(changed.length).toBeLessThan(all / 2);
+    const mean = (rgb) => [0, 1, 2].map((c) => changed.reduce((sum, i) => sum + rgb[i + c], 0) / changed.length);
+    // The colour of its map: warm, where the stand-ins behind it are grey.
+    const [r, g, b] = mean(lit.rgb);
+    const [r0, g0, b0] = mean(bare.rgb);
+    expect(Math.abs(r0 - b0)).toBeLessThan(3);
+    expect(r).toBeGreaterThan(g + 20);
+    expect(g).toBeGreaterThan(b + 20);
+    // The light is the groups': with none it is dark, the far light alone lights it, and the soft light adds to that.
+    const dark = await drawn({ [MODEL_WORD.key]: file('straight') });
+    const farOnly = await drawn({ [MODEL_WORD.key]: file('straight'), [MODEL_WORD.far]: far });
+    expect(dark.scene.modelsDrawn.lightGroups).toEqual([]);
+    expect(farOnly.scene.modelsDrawn.lightGroups).toEqual([far]);
+    expect(Math.max(...mean(dark.rgb))).toBeLessThan(4);
+    expect(mean(farOnly.rgb)[0]).toBeGreaterThan(40);
+    expect(mean(lit.rgb)[0]).toBeGreaterThan(mean(farOnly.rgb)[0] + 5);
+    // The normal map: the sheet whose surface leans towards the far light is brighter under it than the one that faces straight out.
+    const leaning = await drawn({ [MODEL_WORD.key]: file('leaning'), [MODEL_WORD.far]: far });
+    expect(mean(leaning.rgb)[0]).toBeGreaterThan(mean(farOnly.rgb)[0] + 10);
+    // The same picture on a fresh load, byte for byte: a still waits for the model's file.
+    const again = await drawn({ [MODEL_WORD.key]: file('straight'), [MODEL_WORD.far]: far, [MODEL_WORD.dome]: dome });
+    expect(again.rgb.equals(lit.rgb)).toBe(true);
+    // A look of the model's part counts its own pixels: about as many as the picture changed by (one sample against the tier's).
+    const looked = await drawn({ [MODEL_WORD.key]: file('straight'), [MODEL_WORD.far]: far, part: SMALL_MODEL.part });
+    expect(looked.record.part).toMatchObject({ id: SMALL_MODEL.part, inList: false });
+    expect(Math.abs(looked.record.part.ownPixels - changed.length)).toBeLessThan(changed.length / 10);
+    // A file that is not there, and a path that is no model's: said, with the reason, and the world is drawn without it.
+    const missing = await drawn({ [MODEL_WORD.key]: file('none'), [MODEL_WORD.far]: far });
+    expect(missing.scene.modelsDrawn).toMatchObject({ named: 1, drawn: 0, loading: 0, failed: [{ file: file('none'), why: expect.stringMatching(/404/) }] });
+    expect(missing.rgb.equals(bare.rgb)).toBe(true);
+    const outside = await drawn({ [MODEL_WORD.key]: `${folder}/straight${MODEL_ENDING}`, [MODEL_WORD.far]: far });
+    expect(outside.scene.modelsDrawn.failed).toEqual([{ file: `${folder}/straight${MODEL_ENDING}`, why: expect.stringMatching(new RegExp(`under ${PUBLIC_DIR}/`)) }]);
+    expect(outside.rgb.equals(bare.rgb)).toBe(true);
   });
 
   test('the small world of these tests is in their own build only: the site as it ships does not hold it', () => {

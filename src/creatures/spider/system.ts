@@ -27,10 +27,10 @@ import { add, bodyTurn, clamp, dist, distFlat, dot, facing, sub, turnBetween, tu
 import { handsRead } from '../hands.ts';
 import { spiderShapes } from '../reach.ts';
 import { beatOf, routeIndex } from '../table.ts';
-import { PAIRS, SIDES, SPIDER, SPIDER_DOES, carryAt, floorUnder, headingTo, homeOf, spiderNumbers, spiderPose, standing, type Foot, type SpiderAction, type SpiderNumbers, type SpiderSlot } from './rig.ts';
+import { PAIRS, SIDES, SPIDER, SPIDER_DOES, carryAt, floorUnder, headingTo, homeOf, plantsAgain, spiderNumbers, spiderPose, standing, type Foot, type SpiderAction, type SpiderNumbers, type SpiderSlot } from './rig.ts';
 
 /** The actions in which the feet step to keep under the body. */
-const GAITS: readonly SpiderAction[] = ['come', 'standOff'];
+export const GAITS: readonly SpiderAction[] = ['come', 'standOff'];
 
 function cue(ctx: TickContext, starts: string, p: Vec3): void {
   for (const id of beatOf(ctx.world, SPIDER, starts).cues ?? []) ctx.cue(id, p);
@@ -57,10 +57,18 @@ function inWebs(world: World, tick: number, dropAt: number): SpiderSlot {
   return { ...standing(world, 'webs', tick, { p: n.landed, yawDeg: n.upHallDeg }, 0), dropAt };
 }
 
-/** The feet one tick on: a step that has run its length is planted; in a gait, a foot that lies too far from its place steps. */
+/** The feet one tick on: a step that has run its length is planted; in a gait, a foot that lies too far from its place steps; in a hold, one plants again. */
 function stepFeet(slot: SpiderSlot, body: SpiderSlot['body'], before: SpiderSlot['body'], tick: number, world: World, n: SpiderNumbers, gait: boolean): Foot[] {
   const feet: Foot[] = slot.feet.map((f) => (f.began >= 0 && tick - f.began >= n.stepTicks ? { p: f.to, from: f.to, to: f.to, began: -1 } : f));
-  if (!gait) return feet;
+  if (gait) gaitSteps(feet, body, before, tick, world, n);
+  // In a hold a foot plants again (./rig.ts, plantsAgain): lifted in a step and set down at its place under the body.
+  const again = plantsAgain(slot, feet, tick, n);
+  if (again >= 0) feet[again] = { p: feet[again].p, from: feet[again].p, to: homeOf(world, n, body, again), began: tick };
+  return feet;
+}
+
+/** The steps of a gait at a tick: a foot that lies too far from its place steps, in the order of the gait. */
+function gaitSteps(feet: Foot[], body: SpiderSlot['body'], before: SpiderSlot['body'], tick: number, world: World, n: SpiderNumbers): void {
   // The two sets of four that step in turn: a leg and its neighbours never leave the floor together.
   const set = (leg: number): number => ((leg % PAIRS) + (leg < PAIRS ? 0 : 1)) % SIDES;
   const moved: Vec3 = sub(body.p, before.p);
@@ -78,7 +86,6 @@ function stepFeet(slot: SpiderSlot, body: SpiderSlot['body'], before: SpiderSlot
     const z = home[2] + moved[2] * (n.stepTicks + lead);
     feet[leg] = { p: feet[leg].p, from: feet[leg].p, to: [x, floorUnder(world, n, x, z), z], began: tick };
   }
-  return feet;
 }
 
 /**

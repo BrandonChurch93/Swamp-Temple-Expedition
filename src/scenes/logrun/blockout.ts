@@ -11,6 +11,7 @@ import type { LayoutArea, LayoutSolid, WalkSources } from '../../walk/sources.ts
 import { actsFrom, placeOf, startWalk, step as stepTable } from '../../walk/step.ts';
 import { allActs, allStates, outlineOf } from '../../walk/table.ts';
 import type { ActRow, StateRow, WalkTable } from '../../walk/types.ts';
+import { BY_WALKER, KIND, LAYOUT_CYLINDER, TOOL_IN_HAND, UPRIGHT_AXIS } from './words.ts';
 
 /** A solid of world/layout.json with the keys the far areas use beside the walk's own. */
 export interface FarSolid extends LayoutSolid { line?: number[][] }
@@ -26,10 +27,12 @@ export interface FarArea extends Omit<LayoutArea, 'solids'> {
 }
 
 /** The kinds of world/layout.json, as the blockout reads them. */
-const FLOOR_KINDS: readonly string[] = ['floor', 'step', 'platform'];
-const SOLID_KINDS: readonly string[] = ['wall', 'pillar', 'statue', 'plinth', 'rock', 'tree', 'prop'];
-const WATER_KIND = 'water';
-const LEFT_OUT_KINDS: readonly string[] = ['void'];
+export const FLOOR_KINDS: readonly string[] = [KIND.floor, KIND.step, KIND.platform];
+const SOLID_KINDS: readonly string[] = [KIND.wall, KIND.pillar, KIND.statue, KIND.plinth, KIND.rock, KIND.tree, KIND.prop];
+const WATER_KIND = KIND.water;
+const LEFT_OUT_KINDS: readonly string[] = [KIND.void];
+/** The kinds that are the place itself, beside its floors: their method is the places'. */
+const PLACE_KINDS: readonly string[] = [KIND.wall, KIND.ceiling, KIND.pillar, KIND.plinth];
 
 /** The headings of kit/03-METHOD.md that plan a kind of thing: the `method` of its row in parts.json. */
 export const METHOD = { place: 'The places', scenery: 'Scenery from the pictures', hero: 'Hero things', water: 'Water', breaks: 'Rooms that break' } as const;
@@ -102,7 +105,7 @@ export function thingsNamed(things: readonly Thing[], words: string): Thing[] {
 }
 
 const sizeOf = (s: LayoutSolid): Vec3 => [s.size?.[0] ?? 0, s.size?.[1] ?? 0, s.size?.[2] ?? 0];
-const axisOf = (s: LayoutSolid): 'x' | 'y' | 'z' => (s.axis === 'x' || s.axis === 'z' ? s.axis : 'y');
+const axisOf = (s: LayoutSolid): 'x' | 'y' | 'z' => (s.axis === 'x' || s.axis === 'z' ? s.axis : UPRIGHT_AXIS);
 
 /** The stand-in's shape of a solid of the layout, at the layout's size. */
 export function shapeOf(s: LayoutSolid): StandInShape {
@@ -112,7 +115,7 @@ export function shapeOf(s: LayoutSolid): StandInShape {
     const outline: PlanPoint[] = [[-hx, -hz], [hx, -hz], [hx, hz], [-hx, hz]];
     return { kind: 'water', outline, depthM: size[1] };
   }
-  return s.shape === 'cylinder' ? { kind: 'cylinder', size, axis: axisOf(s) } : { kind: 'box', size };
+  return s.shape === LAYOUT_CYLINDER ? { kind: 'cylinder', size, axis: axisOf(s) } : { kind: 'box', size };
 }
 
 /** The pose of a solid of the layout, moved by `by`: its centre, or for water the middle of its surface. */
@@ -130,7 +133,7 @@ export function standIn(thing: Thing, by: readonly number[] = [0, 0, 0], shape: 
 export function walkShape(s: LayoutSolid, by: readonly number[] = [0, 0, 0]): Shape {
   const size = sizeOf(s);
   const centre: Vec3 = [s.centre[0] + by[0], s.centre[1] + by[1], s.centre[2] + by[2]];
-  if (s.shape === 'cylinder' && axisOf(s) === 'y') return { kind: 'round', centre, radiusM: size[0] / 2, heightM: size[1] };
+  if (s.shape === LAYOUT_CYLINDER && axisOf(s) === UPRIGHT_AXIS) return { kind: 'round', centre, radiusM: size[0] / 2, heightM: size[1] };
   return { kind: 'box', centre, size, turnYDeg: s.turn_y_deg ?? 0 };
 }
 
@@ -279,11 +282,11 @@ export function drawThings(sources: WalkSources, unit: string, over: (thing: Thi
 export interface PartRow { id: string; name: string; method: string; state: 'stand-in'; madeOf: { by: 'stand-in'; files: string[] } }
 
 /** The method that plans a thing, by the layout's kind for it. */
-function methodOf(s: FarSolid): string {
+export function methodOf(s: FarSolid): string {
   if (s.kind === WATER_KIND) return METHOD.water;
-  if (FLOOR_KINDS.includes(s.kind) || ['wall', 'ceiling', 'pillar', 'plinth'].includes(s.kind)) return METHOD.place;
-  if (s.moves && s.kind === 'rock') return METHOD.breaks;
-  if (s.moves && (s.kind === 'prop' || s.kind === 'statue')) return METHOD.hero;
+  if (FLOOR_KINDS.includes(s.kind) || PLACE_KINDS.includes(s.kind)) return METHOD.place;
+  if (s.moves && s.kind === KIND.rock) return METHOD.breaks;
+  if (s.moves && (s.kind === KIND.prop || s.kind === KIND.statue)) return METHOD.hero;
   return METHOD.scenery;
 }
 
@@ -325,7 +328,7 @@ export function statesOf(table: WalkTable, sources: WalkSources, unit: string): 
 
 /** The states of a unit's area that a going of the table leads into: each needs a place under its own id (the walk's state.ts, goingOf). */
 export function walkedInto(table: WalkTable, sources: WalkSources, unit: string): StateRow[] {
-  const goings = allActs(table).filter((r) => r.by === 'walker' && r.thing === undefined && r.line === undefined);
+  const goings = allActs(table).filter((r) => r.by === BY_WALKER && r.thing === undefined && r.line === undefined);
   return statesOf(table, sources, unit).filter((s) => goings.some((r) => r.to === s.id));
 }
 
@@ -443,7 +446,7 @@ export function follow<S extends Seen>(mech: Mechanism<S>, slot: S, world: World
 }
 
 /** True for a row that a walker's hand or tool does to a thing with these words. */
-export const actsOn = (row: ActRow, verb: string, thing: string): boolean => row.by === 'walker' && row.verb === verb && row.thing === thing;
+export const actsOn = (row: ActRow, verb: string, thing: string): boolean => row.by === BY_WALKER && row.verb === verb && row.thing === thing;
 
 /** The acts on things of a unit's own area that a walker does: each verb and thing once. */
 export function thingActs(table: WalkTable, sources: WalkSources, unit: string): { verb: string; thing: string; tool?: string }[] {
@@ -454,7 +457,7 @@ function thingActsAfresh(table: WalkTable, sources: WalkSources, unit: string): 
   const area = areaOf(sources, unit);
   const out: { verb: string; thing: string; tool?: string }[] = [];
   for (const row of table.areas.find((a) => a.area === area.id)?.acts ?? []) {
-    if (row.by !== 'walker' || row.thing === undefined || out.some((x) => x.verb === row.verb && x.thing === row.thing)) continue;
+    if (row.by !== BY_WALKER || row.thing === undefined || out.some((x) => x.verb === row.verb && x.thing === row.thing)) continue;
     out.push({ verb: row.verb, thing: row.thing, ...(row.needs?.inHand?.[0] === undefined ? {} : { tool: row.needs.inHand[0] }) });
   }
   return out;
@@ -481,7 +484,7 @@ const HANDS: readonly HandName[] = ['main', 'other'];
  * hands' system (a unit's own tests) a tool in a hand is in the hand the config gives it, or in either where it gives both.
  */
 export function handsHolding(tick: TickContext, tool: string): HandName[] {
-  if (tick.table().tools[tool] !== 'hand') return [];
+  if (tick.table().tools[tool] !== TOOL_IN_HAND) return [];
   // Where the hands' own system stands in the world, the hands say which of them holds the tool (src/hands/shapes.ts):
   // the scenes step before the hands, so that is the hands as the walker last saw them.
   if (HANDS_UNIT in tick.before.slots) return handsWith(handsOf(tick.before), tool);
@@ -552,7 +555,7 @@ export function report(tick: TickContext, reaches: readonly Reach[], done: (reac
       const slot = handsOf(tick.before);
       const tool = row.needs?.inHand?.[0];
       if (reach.by === 'tool' && tool !== undefined) {
-        const shape = tick.table().tools[tool] === 'hand' ? toolShape(slot, tick.world, tool) : null;
+        const shape = tick.table().tools[tool] === TOOL_IN_HAND ? toolShape(slot, tick.world, tool) : null;
         if (shape && meets(shape, reach.shape)) {
           met.push(reach.id);
           if (!was.includes(reach.id)) where = [shape.centre[0], shape.centre[1], shape.centre[2]];
