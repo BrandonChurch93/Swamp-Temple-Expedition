@@ -676,6 +676,32 @@
    0.05,
    0.11
   ],
+  "splinters": [
+   30,
+   42
+  ],
+  "splinterFromRadiusM": 0.04,
+  "splinterAtRadius": [
+   0.7,
+   0.97
+  ],
+  "splinterOfRadius": [
+   0.35,
+   1.3
+  ],
+  "splinterWideOfRadius": [
+   0.03,
+   0.09
+  ],
+  "splinterThickShare": [
+   0.5,
+   1.0
+  ],
+  "splinterLean": 0.12,
+  "tornOfRadiusThick": 0.6,
+  "splinterSunk": 0.25,
+  "splinterTip": 0.9,
+  "splinterNote": "The fibres of a torn end (kit/04-LOOK.md, 6: a cut end is pale, fibrous and splintered), on stems at least splinterFromRadiusM thick. splinters: how many slivers an end has, least and most; splinterAtRadius: where across the end one stands, as a share of the stem's radius; splinterOfRadius: its length, splinterWideOfRadius its width, both as shares of the radius; splinterThickShare: its thickness as a share of its width; splinterLean: how far one may lean outward (never wider out than the far end of splinterAtRadius); splinterSunk: the share of its length that sits inside the end; splinterTip: how much it narrows to its tip. tornOfRadiusThick: how deep the end of such a stem is torn, as a part of its girth (tornOfRadius holds for the thinner ones): LOOK's thick stubs end nearly square, hollow, with a fringe of fine fibres round the rim. Working numbers of the bake, set by eye beside LOOK (take 36; take 35, fewer and wider slivers all over the end, was not kept).",
   "chipNote": "chipThickShare: how thick a chip is, as a share of its length (a thin sliver, as LOOK has them lying on the planks; take 32, before it 0.12 to 0.25 and a tile of 0.1 m, which read as striped blocks). Working numbers of the bake, set by eye beside LOOK."
  },
  "reeds": {

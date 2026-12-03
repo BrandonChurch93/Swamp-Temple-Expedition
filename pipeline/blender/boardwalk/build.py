@@ -460,7 +460,7 @@ def cut_stems(s, part, stems, c, ax, w, door):
         if len(keep) < 3: continue
         at = keep[-1]; start = r.uniform(0, Mv['startShare'])
         own = f'{part}#cut@hang-{k:02d}'; vsh, ends, lsh = shapes(own, st)
-        woody(vsh, pts, rad, st, ends, torn=rad[at] * Cu['tornOfRadius'], only=(0, at)); leaves(lsh, pts, rad, st, only=(0, at))
+        woody(vsh, pts, rad, st, ends, torn=rad[at] * torn_of(rad[at]), only=(0, at)); leaves(lsh, pts, rad, st, only=(0, at))
         axis = Quaternion(up, math.radians(r.uniform(-Mv['swingYawDeg'], Mv['swingYawDeg']))) @ ax
         NODES[own] = {'node': f'hang-{k:02d}', 'pivot': pts[0].copy(), 'p': pts[0].copy(), 'q': Quaternion(),
                       'moves': {'kind': 'swing', 'startShare': round(start, 3), 'axis': [round(v, 4) for v in axis], 'deg': round(r.uniform(*Mv['swingDeg']) * r.choice((-1, 1)), 2), 'turns': round(r.uniform(*Mv['swingTurns']), 2)}}
@@ -473,7 +473,7 @@ def cut_stems(s, part, stems, c, ax, w, door):
             if at + m < n - 3: lengths = [(at, at + m, f'fall-{k:02d}-short', r_short[k], True), (at + m, n - 1, f'fall-{k:02d}', r, None)]
         for a, b, node, r, lies_short in lengths:
             own = f'{part}#cut@{node}'; vsh, ends, lsh = shapes(own, st)
-            woody(vsh, pts, rad, st, ends, torn=(rad[b] * Cu['tornOfRadius'] if b < n - 1 else 0.0), torn_start=rad[a] * Cu['tornOfRadius'], only=(a, b))
+            woody(vsh, pts, rad, st, ends, torn=(rad[b] * torn_of(rad[b]) if b < n - 1 else 0.0), torn_start=rad[a] * torn_of(rad[a]), only=(a, b))
             foot = pts[b]; local = [pts[i] - foot for i in range(a, b + 1)]; chord = local[0]; ln = chord.length
             lr = [r_ * max(1.0, 0.95 + 1.95 * st['twin']) for r_ in rad[a:b + 1]]  # as thick as it lies: with the strand wound round it
             x = (foot - c).dot(ax); side = 1.0 if x >= 0 else -1.0; half = w / 2
@@ -518,10 +518,34 @@ def cut_stems(s, part, stems, c, ax, w, door):
             NODES[own] = {'node': node, 'pivot': foot.copy(), 'p': rest, 'q': q,
                           'moves': {'kind': 'fall', 'startShare': round(start, 3), 'dropShare': round(share, 3), 'from': [round(v, 4) for v in foot], 'drop': [round(v, 4) for v in drop]}}
 
+def torn_of(radius):
+    """How deep an end is torn, as a part of its girth: a thick stem breaks nearly square and frays, a thin one tears long."""
+    Cu = SH['curtain']
+    return Cu['tornOfRadiusThick'] if radius >= Cu['splinterFromRadiusM'] else Cu['tornOfRadius']
+
+def splinters(ends, centre, along, radius, key):
+    """The fibres of a torn end of a thick stem: thin slivers of bare wood that stand out of the end along the stem, each its own length,
+    none wider out than the stem's own skin. They draw from a stream of their own."""
+    Cu = SH['curtain']
+    if ends is None or radius < Cu['splinterFromRadiusM']: return
+    r = rng_for(key)
+    e1 = along.cross(Vector((0, 1, 0))); e1 = e1.normalized() if e1.length > 1e-3 else Vector((1, 0, 0)); e2 = along.cross(e1)
+    for k in range(r.randint(*Cu['splinters'])):
+        ang = r.uniform(0, 2 * math.pi); rho = r.uniform(*Cu['splinterAtRadius']); radial = e1 * math.cos(ang) + e2 * math.sin(ang)
+        ln = radius * r.uniform(*Cu['splinterOfRadius']); wd = radius * r.uniform(*Cu['splinterWideOfRadius']); th = wd * r.uniform(*Cu['splinterThickShare'])
+        lean = min(r.uniform(0, Cu['splinterLean']), max(0.0, (Cu['splinterAtRadius'][1] - rho) * radius / ln))
+        d = (along + radial * lean).normalized(); across = d.cross(radial).normalized(); base = centre + radial * (rho * radius) - d * (Cu['splinterSunk'] * ln)
+        def sliver(u, v, w, base=base, d=d, across=across, radial=radial, ln=ln, wd=wd, th=th):
+            taper = 1 - Cu['splinterTip'] * u
+            return tuple(base + d * (u * ln) + across * ((v - 0.5) * wd * taper) + radial * ((w - 0.5) * th * taper))
+        box(ends, sliver, nu=1, nv=1, nw=1, tile=Cu['chipTileM'], size=(ln, wd, th))
+
 def woody(vsh, pts, rad, st, ends, torn=0.0, torn_start=0.0, only=None):
     """One stem of the curtain, and the strand that winds round it where it has one. `only` names the first and last point of the length that is made."""
     a, b = only or (0, len(pts) - 1)
     tube(vsh, pts[a:b + 1], rad[a:b + 1], segs=st['segs'], tile=0.5, broken_end=torn, torn_start=torn_start, end_sh=ends)
+    if torn: splinters(ends, pts[b], (pts[b] - pts[b - 1]).normalized(), rad[b], f"{st['key']}:splinters:end:{a}:{b}")
+    if torn_start: splinters(ends, pts[a], (pts[a] - pts[a + 1]).normalized(), rad[a], f"{st['key']}:splinters:start:{a}:{b}")
     if st['twin']:
         n = len(pts); run = 0.0; second = []
         for i, p_ in enumerate(pts):
