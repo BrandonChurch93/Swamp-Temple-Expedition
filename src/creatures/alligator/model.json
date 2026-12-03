@@ -1,0 +1,16 @@
+{
+  "note": "The record of the alligator's built body (kit/03-METHOD.md, The creatures: a body in parts on pivots, built by Blender script; kit/06-ASSETS.md, Built assets: the script is the recipe). The file is written by the script named here, which lives only on its bake branch and is never merged into main; this record names that branch and its commit, and the bytes the script wrote. To make the file again: check out the commit of script on its branch, run each line of command from the root, and copy the file written into the place of file. The page does not draw the file yet: the grey boxes of draw.ts stand until the page draws a model and lights it. Its skin is the quality team's, put on by the name of material.",
+  "file": "public/models/alligator/alligator.glb",
+  "sha256": "fe217c4ef89b9e9017ab0a3bd5d7e029875a26dbf77346ea761613fa3640693e",
+  "bytes": 321192,
+  "piece": "piece-",
+  "pieceNote": "The name of a node of the file is this and the number of the piece, counted from the nose (0). Each node holds one mesh; its own place in the file is its pivot: the middle of the piece on the spine, at half the height of the solid of world/layout.json, the nose toward -z.",
+  "material": "alligator-hide",
+  "materialNote": "kit/02-SUBJECT.md, Materials, Creature and body: Alligator hide, written lower case with hyphens.",
+  "script": { "branch": "agent/creatures-bake", "commit": "75ca79ee778c0a519c88f4f7e59f2eeec7218ef1", "path": "pipeline/blender/alligator/build.py" },
+  "tool": "Blender 4.5.17 LTS for Linux, from https://mirrors.ocf.berkeley.edu/blender/release/Blender4.5/, its sha256 checked against the list of the same folder, unpacked under .tools/",
+  "command": [
+    "python3 pipeline/blender/alligator/measure.py",
+    ".tools/blender-4.5.17-linux-x64/blender -b --python pipeline/blender/alligator/build.py -- --out out/work/creatures/bake"
+  ]
+}
