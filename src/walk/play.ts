@@ -2,6 +2,7 @@
 // test of a route steps. A step a person can read is turned here into the inputs of each tick, from where the
 // walker is at that tick; nothing but the inputs of a tick reaches the state, and no tick waits on wall time.
 import type { HandName, Pose, Quat, TickEvent, TickInputs, Vec3, World, WorldState } from './contract.ts';
+import { checkCueTimes, cueTimesStart, timedCuesOf, type CueTimeFault } from './cuetimes.ts';
 import { awayFrom, moveToward, REACHED_M } from './drive.ts';
 import { headingOf, quatOfYaw, quatTimes, turned, yawOf } from './geometry.ts';
 import { INPUT_LIST_FORMAT, type InputList, type ListStep } from './inputs.ts';
@@ -44,6 +45,8 @@ export interface Played {
   inputs: TickInputs[];
   /** The states of the table in the order he stood in them: the one of the first tick, then each change with its tick. */
   stood: Stood[];
+  /** The cues that came against a time the table gives them (./cuetimes.ts): none in a take that holds. `playList` always gives it. */
+  cueFaults?: CueTimeFault[];
 }
 
 const HANDS: readonly HandName[] = ['main', 'other'];
@@ -87,7 +90,7 @@ function inRig(state: WorldState, p: Vec3): Vec3 {
 }
 
 /** Plays a list from its preset to its last step. */
-export function playList(world: World, list: InputList): Played {
+export function playList(world: World, list: InputList, endAtSetBack = false): Played {
   const hz = world.sources.config.clock.tickHz;
   const still = stillInputs(world);
   // What the walker holds from step to step: where the head looks, where the hands are, which hand is closed.
@@ -98,7 +101,13 @@ export function playList(world: World, list: InputList): Played {
   const steps: StepNote[] = [];
   const given: TickInputs[] = [];
   const stood: Stood[] = [{ tick: first, at: state.walker.table.at }];
+  // The times of the cues are held to on every tick (./cuetimes.ts).
+  const timed = timedCuesOf(world);
+  let seen = cueTimesStart(world, timed, state);
+  const cueFaults: CueTimeFault[] = [];
   const stands = (at: string): void => { if (at !== stood[stood.length - 1].at) stood.push({ tick: state.tick, at }); };
+  /** True once a set-back took the walker: with `endAtSetBack` the list ends at that tick (./setbacklists.ts looks for it). */
+  let taken = false;
   /** One tick. True when a set-back took the walker in it. */
   const tick = (inputs: TickInputs): boolean => {
     const r = stepState(world, state, inputs);
@@ -106,10 +115,17 @@ export function playList(world: World, list: InputList): Played {
     given.push({ ...inputs });
     state = r.state;
     for (const e of r.events) events.push({ ...e, tick: state.tick });
+    if (timed.length > 0) {
+      const checked = checkCueTimes(world, timed, seen, state, r.events);
+      seen = checked.seen;
+      cueFaults.push(...checked.faults);
+    }
     // A state he passed through inside the tick counts as stood in, at the tick the step ends in.
     for (const e of r.events) if (e.kind === 'table' && e.event.kind === 'moved') stands(e.event.to);
     stands(state.walker.table.at);
-    return r.events.some((e) => e.kind === 'setBack');
+    const back = r.events.some((e) => e.kind === 'setBack');
+    taken = taken || back;
+    return back;
   };
   const ticksOf = (seconds: number): number => Math.round(seconds * hz);
 
@@ -158,14 +174,15 @@ export function playList(world: World, list: InputList): Played {
       held.grip = { ...held.grip, [step.hand]: step.do === 'grip' };
       if (tick(held)) end = 'set back';
     } else if (step.do === 'wait') {
-      for (let n = ticksOf(step.seconds); n > 0; n -= 1) if (tick(held)) end = 'set back';
+      for (let n = ticksOf(step.seconds); n > 0 && !(endAtSetBack && taken); n -= 1) if (tick(held)) end = 'set back';
     } else {
       for (const inputs of step.inputs) if (tick(inputs)) end = 'set back';
     }
     steps.push({ do: step.do, ticks: state.tick - from, end });
+    if (endAtSetBack && taken) break;
   }
   const ticks = state.tick - first;
-  return { state, ticks, seconds: ticks * world.tickSeconds, events, steps, inputs: given, stood };
+  return { state, ticks, seconds: ticks * world.tickSeconds, events, steps, inputs: given, stood, cueFaults };
 }
 
 /**
@@ -223,6 +240,8 @@ export function reportOf(world: World, list: InputList, played: Played, file: st
     endedIn: { tableState: w.table.at, feet: w.feet, headingDeg: w.rig.yawDeg, gait: w.gait, waterYM: w.waterYM, setBackPoint: w.setBack, flashTicks: w.flashTicks },
     counts: { cues: count('cue'), tableSteps: count('table'), setBacks: count('setBack'), touches: count('touch'), refused: count('refused') },
     setBacks: played.events.filter((e) => e.kind === 'setBack'),
+    /** The cues of the table that carry a time, and those of the take that came against it (./cuetimes.ts). */
+    cueTimes: { cues: timedCuesOf(world), faults: played.cueFaults ?? [] },
     steps: played.steps,
     state: played.state,
   };
@@ -237,5 +256,6 @@ export function linesOf(report: ReturnType<typeof reportOf>): string[] {
     `walk: ended in \`${report.endedIn.tableState}\` at [${report.endedIn.feet.map((v) => v.toFixed(3)).join(', ')}] after ${t.ticks} ticks: ${t.seconds.toFixed(2)} s (${t.minutes.toFixed(2)} min) at ${t.tickHz} ticks a second.`,
     `walk: ${report.counts.setBacks} set-backs, ${report.counts.cues} cues, ${report.counts.tableSteps} steps of the table, ${report.counts.refused} refused.`,
     ...stopped.map((x) => `walk: step ${x.i + 1} (${x.s.do}) ended ${x.s.end} after ${x.s.ticks} ticks.`),
+    ...report.cueTimes.faults.map((f) => `walk: A CUE AGAINST ITS TIME: ${f.why}.`),
   ];
 }
