@@ -172,6 +172,42 @@ describe('the masks of a surface', () => {
     expect(got.fragmentShader).toMatch(/sfAlbedo = texture2D\(map, vMapUv\)\.rgb \* uSfSheet\.rgb;/);
   });
 
+  it('lay the grain of a carried or bent shape in the shape\'s own space at rest, and of a standing shape in the world', () => {
+    const compiled = (m: THREE.MeshStandardMaterial) => {
+      const got = { uniforms: {}, vertexShader: THREE.ShaderLib.standard.vertexShader, fragmentShader: THREE.ShaderLib.standard.fragmentShader };
+      m.onBeforeCompile(got as never, null as never);
+      return got;
+    };
+    const facts = { seed: config.seed, waterY: 0, pass };
+    const carried = surfaceNames(look).filter((n) => look.surfaces.byName[n].carried01 > 0);
+    const standing = surfaceNames(look).filter((n) => look.surfaces.byName[n].carried01 === 0);
+    expect(carried.length).toBeGreaterThan(0);
+    expect(standing.length).toBeGreaterThan(0);
+    for (const n of carried) {
+      const m = surfaceMaterial(n, look, facts, 'tangent');
+      const got = compiled(m);
+      expect(got.vertexShader, n).toMatch(/vLookOwn = position \* vec3\(length\(modelMatrix\[0\]\.xyz\), length\(modelMatrix\[1\]\.xyz\), length\(modelMatrix\[2\]\.xyz\)\);/);
+      expect(got.vertexShader, n).toMatch(/vLookGrain = normalize\(tangent\.xyz\);/);
+      expect(got.fragmentShader, n).toMatch(/#define LOOK_OWN_SPACE/);
+      expect(m.customProgramCacheKey()).toBe('look-surface-tangent-own');
+    }
+    // A standing shape: by the world. The same surface on a mesh that a skeleton bends: by the shape.
+    const still = surfaceMaterial(standing[0], look, facts, 'tangent');
+    const stillGot = compiled(still);
+    expect(stillGot.vertexShader).not.toMatch(/vLookOwn/);
+    expect(stillGot.vertexShader).toMatch(/vLookGrain = normalize\(mat3\(modelMatrix\) \* tangent\.xyz\);/);
+    expect(stillGot.fragmentShader).not.toMatch(/#define LOOK_OWN_SPACE/);
+    expect(still.customProgramCacheKey()).toBe('look-surface-tangent');
+    const bent = surfaceMaterial(standing[0], look, facts, 'tangent', null, true);
+    expect(compiled(bent).fragmentShader).toMatch(/#define LOOK_OWN_SPACE/);
+    expect(bent.customProgramCacheKey()).toBe('look-surface-tangent-own');
+    // The grain alone goes with the shape: the water line is still found by the place in the world, before the swap.
+    const body = stillGot.fragmentShader;
+    expect(body).toMatch(/#ifdef LOOK_OWN_SPACE\s*(\/\/[^\n]*\n\s*)*sfP = vLookOwn;\s*#endif/);
+    expect(body.indexOf('float sfOverWater = sfP.y - uLookWaterY;')).toBeGreaterThan(0);
+    expect(body.indexOf('float sfOverWater = sfP.y - uLookWaterY;')).toBeLessThan(body.indexOf('sfP = vLookOwn;'));
+  });
+
   it('let the light of the far face through a thin surface by the share of the look file, the sun only where no shadow lies, and through nothing thick', () => {
     const thin = surfaceNames(look).filter((n) => look.surfaces.byName[n].through01 > 0);
     expect(thin.length).toBeGreaterThan(0);

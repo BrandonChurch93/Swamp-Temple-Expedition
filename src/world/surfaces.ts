@@ -22,6 +22,9 @@ export type GrainFrom = 'attribute' | 'tangent' | 'up';
 
 const SURFACE_PARS = /* glsl */ `
 varying vec3 vLookWorld;
+#ifdef LOOK_OWN_SPACE
+  varying vec3 vLookOwn;
+#endif
 varying vec3 vLookGrain;
 uniform float uLookWaterY;
 uniform float uLookSee;
@@ -83,6 +86,11 @@ if (uSfOn > 0.5 && uLookPlain < 0.5) {
   vec3 sfN = inverseTransformDirection(normal, viewMatrix);
   if (uLookOn < 0.5) { sfP.y = 2.0 * uLookWaterY - sfP.y; sfN.y = -sfN.y; }
   float sfOverWater = sfP.y - uLookWaterY;
+  #ifdef LOOK_OWN_SPACE
+    // A shape that moves (a hand, a tool, a creature) carries its grain with it: the grain is laid by the place in the
+    // shape's own space at rest, never by where the shape happens to be in the world.
+    sfP = vLookOwn;
+  #endif
   #ifdef USE_COLOR
     vec3 sfMask = vColor.rgb;
   #else
@@ -198,12 +206,17 @@ export function grainOffset(seed: number): Triple {
   return [part(0x9e37), part(0x85eb), part(0xc2b2)];
 }
 
+// The place of a corner in its shape's own space at rest, in metres: `position` is the corner before any skeleton
+// bends it, and the lengths of the model matrix's columns are the sizes the shape is drawn at.
+const OWN_PLACE = 'vLookOwn = position * vec3(length(modelMatrix[0].xyz), length(modelMatrix[1].xyz), length(modelMatrix[2].xyz));';
+
 /**
  * The material of one surface. `name` is a key of `surfaces.byName` in the look file, or null for a grey
  * stand-in that has no surface yet (the look's `standIn`). `own` is the material a built model came with:
- * its maps (colour, normal) are kept under the recipe.
+ * its maps (colour, normal) are kept under the recipe. `moves` says the mesh is bent by a skeleton: its grain is
+ * then laid in the shape's own space at rest, as it is for every surface the look file calls carried.
  */
-export function surfaceMaterial(name: string | null, look: LookNumbers, facts: SurfaceFacts, grain: GrainFrom, own: THREE.MeshStandardMaterial | null = null): THREE.MeshStandardMaterial {
+export function surfaceMaterial(name: string | null, look: LookNumbers, facts: SurfaceFacts, grain: GrainFrom, own: THREE.MeshStandardMaterial | null = null, moves = false): THREE.MeshStandardMaterial {
   const s = look.surfaces;
   const grey = look.standIn.albedo01;
   const material = new THREE.MeshStandardMaterial({ color: colourOf([grey, grey, grey]), roughness: look.standIn.roughness01, metalness: 0 });
@@ -241,20 +254,22 @@ export function surfaceMaterial(name: string | null, look: LookNumbers, facts: S
     uSfWet: { value: new THREE.Vector4(s.wetBandM, s.wetDarken01, s.wetRoughness01, s.hollowDarken01) },
     uSfTone: { value: new THREE.Vector4(s.furrowWidth01, s.plankVary01, s.seamWidth01, s.seamFaceSin) },
   };
+  // The grain of a shape that moves goes with the shape.
+  const ownSpace = moves || (n !== null && n.carried01 > 0);
   material.onBeforeCompile = (shader) => {
     Object.assign(shader.uniforms, uniforms);
-    const grainLine = grain === 'attribute' ? 'vLookGrain = aLookGrain;' : grain === 'tangent' ? 'vLookGrain = normalize(mat3(modelMatrix) * tangent.xyz);' : 'vLookGrain = vec3(0.0, 1.0, 0.0);';
+    const grainLine = grain === 'attribute' ? 'vLookGrain = aLookGrain;' : grain === 'tangent' ? (ownSpace ? 'vLookGrain = normalize(tangent.xyz);' : 'vLookGrain = normalize(mat3(modelMatrix) * tangent.xyz);') : 'vLookGrain = vec3(0.0, 1.0, 0.0);';
     shader.vertexShader = shader.vertexShader
-      .replace('#include <common>', `#include <common>\nvarying vec3 vLookWorld;\nvarying vec3 vLookGrain;${grain === 'attribute' ? '\nattribute vec3 aLookGrain;' : grain === 'tangent' ? '\n#ifndef USE_TANGENT\nattribute vec4 tangent;\n#endif' : ''}`)
-      .replace('#include <project_vertex>', `#include <project_vertex>\nvLookWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;\n${grainLine}`);
+      .replace('#include <common>', `#include <common>\nvarying vec3 vLookWorld;\nvarying vec3 vLookGrain;${ownSpace ? '\nvarying vec3 vLookOwn;' : ''}${grain === 'attribute' ? '\nattribute vec3 aLookGrain;' : grain === 'tangent' ? '\n#ifndef USE_TANGENT\nattribute vec4 tangent;\n#endif' : ''}`)
+      .replace('#include <project_vertex>', `#include <project_vertex>\nvLookWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;\n${ownSpace ? `${OWN_PLACE}\n` : ''}${grainLine}`);
     shader.fragmentShader = shader.fragmentShader
-      .replace('#include <common>', `#include <common>\n${SURFACE_PARS}`)
+      .replace('#include <common>', `#include <common>\n${ownSpace ? '#define LOOK_OWN_SPACE\n' : ''}${SURFACE_PARS}`)
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>\n${SURFACE_BODY}`)
       .replace('#include <lights_fragment_end>', `#include <lights_fragment_end>\n${THROUGH}`)
       .replace('#include <opaque_fragment>', `#include <opaque_fragment>\n${SEE_INTO}`);
   };
   // One program for each way the grain is found, shared by every surface: the surfaces differ by their numbers alone.
-  material.customProgramCacheKey = () => `look-surface-${grain}`;
+  material.customProgramCacheKey = () => `look-surface-${grain}${ownSpace ? '-own' : ''}`;
   material.name = name ?? '';
   return material;
 }

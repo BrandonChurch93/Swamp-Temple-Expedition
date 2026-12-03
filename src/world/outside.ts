@@ -811,11 +811,11 @@ export class OutsideLook implements DrawableScene {
   dressModel(object: THREE.Object3D, sheets: { dress(material: THREE.MeshStandardMaterial): void } | null = null): void {
     const made = new Map<string, THREE.MeshStandardMaterial>();
     // The grain runs along a mesh's tangents; a mesh that has none takes it upward.
-    const dressed = (own: THREE.Material, grain: 'tangent' | 'up', masks: boolean): THREE.MeshStandardMaterial => {
-      const key = `${own.uuid} ${grain} ${masks}`;
+    const dressed = (own: THREE.Material, grain: 'tangent' | 'up', masks: boolean, moves: boolean): THREE.MeshStandardMaterial => {
+      const key = `${own.uuid} ${grain} ${masks} ${moves}`;
       let have = made.get(key);
       if (!have) {
-        have = surfaceMaterial(own.name, this.facts.look, { seed: this.facts.seed, waterY: this.facts.waterY, pass: this.into }, grain, (own as THREE.MeshStandardMaterial).isMeshStandardMaterial ? (own as THREE.MeshStandardMaterial) : null);
+        have = surfaceMaterial(own.name, this.facts.look, { seed: this.facts.seed, waterY: this.facts.waterY, pass: this.into }, grain, (own as THREE.MeshStandardMaterial).isMeshStandardMaterial ? (own as THREE.MeshStandardMaterial) : null, moves);
         have.vertexColors = masks;
         // The maker's sheets for this name, where the folder of the model's file lists them: laid once they are read.
         sheets?.dress(have);
@@ -829,7 +829,9 @@ export class OutsideLook implements DrawableScene {
       const grain = mesh.geometry.getAttribute('tangent') ? 'tangent' : 'up';
       // The masks are the mesh's own vertex colour (red moss, green wet, blue open), whatever its file's material does with it.
       const masks = Boolean(mesh.geometry.getAttribute('color'));
-      mesh.material = Array.isArray(mesh.material) ? mesh.material.map((own) => dressed(own, grain, masks)) : dressed(mesh.material, grain, masks);
+      // A mesh a skeleton bends (a hand, a creature) carries its grain with it.
+      const moves = (mesh as THREE.Mesh & { isSkinnedMesh?: boolean }).isSkinnedMesh === true;
+      mesh.material = Array.isArray(mesh.material) ? mesh.material.map((own) => dressed(own, grain, masks, moves)) : dressed(mesh.material, grain, masks, moves);
       mesh.castShadow = true;
       mesh.receiveShadow = true;
     });
