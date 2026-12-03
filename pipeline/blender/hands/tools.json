@@ -106,9 +106,9 @@
  "machete": {
   "blade": {
    "stations": 160,
-   "spineOfThick01": 0.36,
+   "spineOfThick01": 0.44,
    "edge01": 0.02,
-   "bevelOfHeight01": 0.3,
+   "bevelOfHeight01": 0.24,
    "heightAtBase01": 0.7,
    "fullAt01": 0.7,
    "sweepFrom01": 0.62,
@@ -117,38 +117,46 @@
    "spineDropFrom01": 0.7,
    "tipThick01": 0.35,
    "tangIntoGrip01": 0.12,
-   "nicks": 9,
-   "nickDeep01": 0.035,
+   "nicks": 14,
+   "nickDeep01": 0.03,
    "nickLong01": 0.006,
    "seed": 7,
    "bellyOfHeight01": 1.45,
-   "note": "The blade's height at its base is the config box's; at its belly it is bellyOfHeight01 of that, as the picture has a broad blade. A drop of the spine below zero lifts the tip."
+   "note": "The blade's height at its base is the config box's (hands.build.macheteBladeM, which is what the cut is measured with and stays as it is); the drawn belly is bellyOfHeight01 of that, as the picture T-A has a broad blade (the lead's word of Dec 3, 10:12 AM MT). A drop of the spine below zero lifts the tip. The line where the bevel meets the flat is a hard edge."
   },
   "grip": {
    "rings": 40,
    "around": 20,
-   "halfThickOfBox01": 0.37,
-   "square": 3.2,
+   "halfThickOfBox01": 0.43,
+   "square": 2.5,
    "height01": [
     [
      0.0,
-     0.92
+     1.0
     ],
     [
-     0.12,
+     0.08,
      0.9
     ],
     [
-     0.5,
-     0.84
+     0.3,
+     0.86
+    ],
+    [
+     0.55,
+     0.97
     ],
     [
      0.8,
-     0.95
+     0.9
+    ],
+    [
+     0.93,
+     1.05
     ],
     [
      1.0,
-     1.12
+     1.3
     ]
    ],
    "drop01": [
@@ -157,16 +165,16 @@
      0.0
     ],
     [
-     0.6,
-     0.02
+     0.5,
+     0.03
     ],
     [
-     0.85,
-     0.1
+     0.8,
+     0.14
     ],
     [
      1.0,
-     0.3
+     0.46
     ]
    ],
    "capRings": 5
@@ -192,7 +200,7 @@
    "sides": 6
   },
   "cord": {
-   "radiusOfHeight01": 0.045,
+   "radiusOfHeight01": 0.06,
    "sides": 7,
    "holeAt01": 0.93,
    "path": [
@@ -254,7 +262,7 @@
    ],
    "pathNote": "across, along and up; across and up as shares of the grip's height, along as a share of the grip's length (0 at the blade's base, -1 at the butt)",
    "knotAt": 5,
-   "knot01": 0.12
+   "knot01": 0.17
   }
  },
  "sheath": {
@@ -278,23 +286,43 @@
    "grow01": 1.1
   },
   "strap": {
-   "from01": 0.27,
-   "to01": 0.33,
+   "from01": 0.33,
+   "to01": 0.39,
    "grow01": 1.06
   },
   "loop": {
-   "wide01": 0.7,
-   "thick01": 0.12,
+   "wide01": 0.62,
+   "thick01": 0.1,
    "long01": 0.13,
-   "rise01": 0.32,
+   "rise01": 0.5,
    "points": 14,
-   "side": -1
+   "side": -1,
+   "bow01": 0.22
   },
   "welt": {
    "radius01": 0.045,
    "sides": 6
   },
-  "bellyOfWide01": 1.3
+  "bellyOfWide01": 1.3,
+  "stitch": {
+   "note": "The seam along the edge's side: a row of stitches on each face.",
+   "from01": 0.03,
+   "gap01": 0.013,
+   "long01": 0.6,
+   "radius01": 0.012,
+   "inOfHeight01": 0.1,
+   "sides": 5
+  },
+  "lacing": {
+   "note": "The cord wound round the sheath beside its brass band.",
+   "from01": 0.275,
+   "to01": 0.325,
+   "turns": 5,
+   "around": 18,
+   "radius01": 0.022,
+   "grow01": 1.09,
+   "sides": 6
+  }
  },
  "lantern": {
   "around": 40,
@@ -304,109 +332,117 @@
     0.0
    ],
    [
-    0.83,
+    0.9,
     0.0
    ],
    [
-    0.86,
-    0.012
+    0.95,
+    0.01
    ],
    [
-    0.86,
-    0.035
+    0.95,
+    0.03
    ],
    [
-    0.82,
-    0.045
+    0.9,
+    0.04
    ],
    [
-    0.82,
+    0.9,
+    0.105
+   ],
+   [
+    0.84,
+    0.125
+   ],
+   [
+    0.56,
     0.15
    ],
    [
-    0.78,
-    0.168
+    0.33,
+    0.162
    ],
    [
-    0.5,
-    0.2
-   ],
-   [
-    0.3,
-    0.215
-   ],
-   [
-    0.27,
-    0.225
+    0.28,
+    0.17
    ]
   ],
   "burner": [
    [
-    0.27,
-    0.225
+    0.28,
+    0.17
+   ],
+   [
+    0.31,
+    0.2
    ],
    [
     0.27,
-    0.27
+    0.215
+   ],
+   [
+    0.27,
+    0.252
    ],
    [
     0.2,
-    0.285
+    0.268
    ],
    [
     0.0,
-    0.285
+    0.268
    ]
   ],
   "plate": [
    [
     0.3,
-    0.27
+    0.25
    ],
    [
-    0.52,
-    0.275
+    0.58,
+    0.255
    ],
    [
-    0.55,
-    0.29
+    0.62,
+    0.268
    ],
    [
-    0.52,
-    0.3
+    0.58,
+    0.278
    ],
    [
-    0.45,
-    0.3
+    0.46,
+    0.278
    ]
   ],
   "globe": [
    [
-    0.43,
+    0.46,
+    0.278
+   ],
+   [
+    0.57,
     0.3
    ],
    [
-    0.5,
-    0.33
+    0.68,
+    0.36
    ],
    [
-    0.58,
-    0.39
+    0.72,
+    0.43
    ],
    [
-    0.61,
-    0.45
+    0.69,
+    0.5
    ],
    [
-    0.59,
-    0.51
-   ],
-   [
-    0.54,
+    0.6,
     0.565
    ],
    [
-    0.5,
+    0.52,
     0.6
    ]
   ],
@@ -443,52 +479,32 @@
     0.735
    ],
    [
-    0.57,
+    0.62,
     0.745
    ],
    [
-    0.57,
-    0.765
+    0.62,
+    0.76
    ],
    [
-    0.47,
-    0.775
+    0.49,
+    0.777
    ],
    [
-    0.46,
+    0.48,
     0.85
    ],
    [
-    0.4,
-    0.875
+    0.43,
+    0.868
    ],
    [
     0.3,
-    0.885
-   ],
-   [
-    0.3,
-    0.915
-   ],
-   [
-    0.5,
-    0.92
-   ],
-   [
-    0.51,
-    0.935
-   ],
-   [
-    0.4,
-    0.95
-   ],
-   [
-    0.12,
-    0.957
+    0.872
    ],
    [
     0.0,
-    0.957
+    0.872
    ]
   ],
   "holes": {
@@ -508,37 +524,37 @@
    "around": 24
   },
   "tubes": {
-   "wide01": 0.14,
-   "deep01": 0.1,
+   "wide01": 0.18,
+   "deep01": 0.15,
    "sides": 14,
    "path": [
     [
-     0.6,
-     0.185
+     0.62,
+     0.135
     ],
     [
-     0.8,
-     0.2
+     0.9,
+     0.15
     ],
     [
-     0.88,
-     0.26
+     1.03,
+     0.22
     ],
     [
-     0.88,
-     0.5
+     1.06,
+     0.45
     ],
     [
-     0.88,
-     0.78
+     1.02,
+     0.72
     ],
     [
-     0.82,
-     0.84
+     0.94,
+     0.82
     ],
     [
-     0.66,
-     0.85
+     0.74,
+     0.845
     ],
     [
      0.5,
@@ -552,29 +568,36 @@
    "sides": 6,
    "rings": [
     [
-     0.62,
-     0.325
+     0.66,
+     0.31
     ],
     [
-     0.64,
-     0.5
+     0.77,
+     0.47
     ]
    ],
    "ringR01": [
     0.6,
-    0.66
+    0.76
    ],
    "cross": 4,
-   "crossFrom01": 0.325,
-   "crossTo01": 0.5,
+   "crossFrom01": 0.31,
+   "crossTo01": 0.47,
    "crossSweepDeg": 140,
-   "steps": 18
+   "steps": 18,
+   "twist": {
+    "note": "Each crossed wire ends in a twist wound round itself below the upper ring.",
+    "share01": 0.14,
+    "turns": 5,
+    "radiusOfWire01": 2.1,
+    "points": 40
+   }
   },
   "cap": {
    "at": [
     0.0,
-    -0.6,
-    0.172
+    -0.62,
+    0.135
    ],
    "radius01": 0.17,
    "high01": 0.03,
@@ -586,15 +609,15 @@
    "path": [
     [
      0.28,
-     0.25
-    ],
-    [
-     0.62,
-     0.25
+     0.235
     ],
     [
      0.7,
-     0.25
+     0.235
+    ],
+    [
+     0.8,
+     0.235
     ]
    ],
    "ring01": 0.07,
@@ -605,35 +628,35 @@
    "thick01": 0.022,
    "path": [
     [
-     0.98,
+     1.13,
      0.73
     ],
     [
-     1.1,
+     1.25,
      0.735
     ],
     [
-     1.14,
+     1.2899999999999998,
      0.7
     ],
     [
-     1.14,
+     1.2899999999999998,
      0.45
     ],
     [
-     1.11,
+     1.26,
      0.395
     ],
     [
-     1.05,
+     1.2,
      0.39
     ],
     [
-     1.02,
+     1.17,
      0.43
     ],
     [
-     1.02,
+     1.17,
      0.62
     ]
    ],
@@ -643,51 +666,100 @@
   "flame": [
    [
     0.0,
-    0.335
+    0.318
    ],
    [
     0.03,
-    0.342
+    0.325
    ],
    [
     0.045,
-    0.355
+    0.338
    ],
    [
     0.035,
-    0.375
+    0.358
    ],
    [
     0.015,
-    0.392
+    0.375
    ],
    [
     0.0,
-    0.402
+    0.385
    ]
   ],
   "wick": [
    [
     0.0,
-    0.285
+    0.268
    ],
    [
     0.07,
-    0.285
+    0.268
    ],
    [
     0.07,
-    0.325
+    0.308
    ],
    [
     0.03,
-    0.335
+    0.318
    ],
    [
     0.0,
-    0.335
+    0.318
    ]
-  ]
+  ],
+  "neck": [
+   [
+    0.3,
+    0.868
+   ],
+   [
+    0.3,
+    0.918
+   ]
+  ],
+  "top": [
+   [
+    0.0,
+    0.914
+   ],
+   [
+    0.5,
+    0.914
+   ],
+   [
+    0.53,
+    0.924
+   ],
+   [
+    0.52,
+    0.937
+   ],
+   [
+    0.4,
+    0.95
+   ],
+   [
+    0.12,
+    0.957
+   ],
+   [
+    0.0,
+    0.957
+   ]
+  ],
+  "posts": {
+   "note": "The cap stands on posts over the chimney: the openings between them let the heat out.",
+   "count": 6,
+   "at01": 0.43,
+   "radius01": 0.035,
+   "from01": 0.866,
+   "to01": 0.918,
+   "sides": 6
+  }
  },
  "render": {
   "samples": 48,

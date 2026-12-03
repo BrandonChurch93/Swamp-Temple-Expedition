@@ -33,7 +33,7 @@ X, Y, Z = Vector((1, 0, 0)), Vector((0, 1, 0)), Vector((0, 0, 1))
 
 class Shape:
     """Faces gathered under the material each wears; joined into one mesh at the end."""
-    def __init__(self): self.bm = bmesh.new(); self.slots = []
+    def __init__(self): self.bm = bmesh.new(); self.slots = []; self.hard = []       # hard: pairs of points whose edge stays a hard line
     def slot(self, kind):
         if kind not in self.slots: self.slots.append(kind)
         return self.slots.index(kind)
@@ -67,6 +67,10 @@ class Shape:
     def mesh(self, name):
         bmesh.ops.remove_doubles(self.bm, verts=self.bm.verts, dist=1e-6)
         bmesh.ops.recalc_face_normals(self.bm, faces=self.bm.faces)
+        key = lambda p: (round(p[0], 6), round(p[1], 6), round(p[2], 6)); where = {key(v.co): v for v in self.bm.verts}
+        for a, b in self.hard:
+            va, vb = where.get(key(a)), where.get(key(b)); e = self.bm.edges.get((va, vb)) if va and vb and va != vb else None
+            if e: e.smooth = False
         bmesh.ops.triangulate(self.bm, faces=[f for f in self.bm.faces if len(f.verts) > 4])       # a tangent is worked out on three or four corners only
         me = bpy.data.meshes.new(name); self.bm.to_mesh(me); self.bm.free()
         for kind in self.slots: me.materials.append(material(kind))
@@ -123,6 +127,7 @@ def machete():
         bev = low + (top - low) * B['bevelOfHeight01']
         rings.append([Vector((-t, y, top)), Vector((t, y, top)), Vector((t, y, bev)), Vector((e, y, low)), Vector((-e, y, low)), Vector((-t, y, bev))])
     sh.loft(rings, 'steel')
+    for r0, r1 in zip(rings, rings[1:]): sh.hard += [(r0[2], r1[2]), (r0[5], r1[5])]       # the line where the bevel meets the flat
     # the grip: two scales of wood round the tang, swelling to the butt, the butt's underside drawn down
     G = M['grip']; rings = []; half = gr[1] * G['halfThickOfBox01']
     def grip_ring(v, grow=1.0, scale=1.0):
@@ -189,11 +194,27 @@ def sheath():
     L = S['loop']; hw = wide * L['wide01'] / 2; th = thick * L['thick01'] / 2; x0 = thick * S['halfThick01'] / 2
     turn = [Vector((x0 + th + thick * L['rise01'] * (0.5 - 0.5 * math.cos(a)), -length * L['long01'] - thick * L['rise01'] * 0.5 * math.sin(a), 0)) for a in [k / 8 * math.pi for k in range(1, 8)]]
     flat = [Vector((x0 + th, length * S['band']['from01'] - (length * (S['band']['from01'] + L['long01'])) * (i / L['points']), 0)) for i in range(L['points'] + 1)]
-    back = [Vector((x0 + th + thick * L['rise01'], p.y, 0)) for p in reversed(flat)]
+    bow = lambda i: thick * L['rise01'] * L.get('bow01', 0.0) * math.sin(i / L['points'] * math.pi)       # the strap is no slab: it bows off the sheath between its ends
+    back = [Vector((x0 + th + thick * L['rise01'] + bow(i), p.y, 0)) for i, p in enumerate(reversed(flat))]
     sh.tube([Vector((p.x * L['side'], p.y, p.z)) for p in flat + turn + back], 'leather', hw, th, 10, up=X, square=6.0)
     # the welt along the edge's side, where the two leathers are sewn
     We = S['welt']; r = wide * We['radius01']
     sh.tube([min(section(u), key=lambda p: p.z) + Vector((0, 0, -r * 0.2)) for u in us if 0.02 <= u <= S['chape']['from01']], 'leather', r, r, We['sides'], up=X)
+    # the seam: a row of stitches on each face, just inside the welt
+    St = S['stitch']; sr = wide * St['radius01']; u = St['from01']; quarter = S['around'] * 3 // 4
+    def on_face(u, side):
+        """A point on one face of the sheath (side 1 or -1), a little inside its sewn edge, lifted off the leather by a share of the thread."""
+        p = section(u)[(quarter + side * max(1, S['around'] // 10)) % S['around']]
+        return p + Vector((math.copysign(sr * 0.6, p.x), 0, 0))
+    while u + St['gap01'] * St['long01'] <= S['chape']['from01']:
+        for side in (1, -1): sh.tube([on_face(u, side), on_face(u + St['gap01'] * St['long01'], side)], 'leather', sr, sr, St['sides'], up=X)
+        u += St['gap01']
+    # the cord wound round the sheath beside its band
+    La = S['lacing']; lr = wide * La['radius01']; path = []
+    for i in range(La['turns'] * La['around'] + 1):
+        u = La['from01'] + (La['to01'] - La['from01']) * i / (La['turns'] * La['around']); ring = section(u, La['grow01'])
+        path.append(ring[i % La['around'] * S['around'] // La['around']].copy())
+    sh.tube(smooth_path(path, 1), 'leather', lr, lr, La['sides'], up=Y)
     return sh.mesh('sheath')
 
 # ---- the lantern ---------------------------------------------------------------------------------------------
@@ -206,6 +227,11 @@ def lantern():
     g = prof('globe'); w = N['globeWall01'] * R
     sh.lathe(g + [(r - w, z) for r, z in reversed(g)] + [g[0]], 'glass', n, base)
     sh.lathe(prof('gallery'), 'tin', n, base); sh.lathe(prof('hood'), 'tin', n, base); sh.lathe(prof('wick'), 'brass', 12, base)
+    sh.lathe(prof('neck'), 'rust', n, base); sh.lathe(prof('top'), 'tin', n, base)       # the cap stands clear of the chimney: dark between, posts round it
+    Po = N['posts']
+    for k in range(Po['count']):
+        a = (k + 0.5) / Po['count'] * 2 * math.pi; d = Vector((math.cos(a), math.sin(a), 0)) * (Po['at01'] * R)
+        sh.tube([base + d + Z * (Po['from01'] * H), base + d + Z * (Po['to01'] * H)], 'tin', Po['radius01'] * R, Po['radius01'] * R, Po['sides'], up=X)
     Ho = N['holes']
     for z in Ho['rows']:                                                  # the holes of the chimney, as dark plugs of rusted tin
         for k in range(Ho['count']):
@@ -229,6 +255,14 @@ def lantern():
                 r = lerp([(0.0, Gd['rings'][0][0]), (0.5, Gd['ringR01'][1]), (1.0, Gd['rings'][1][0])], t)
                 path.append(base + Vector((math.cos(a) * r * R, math.sin(a) * r * R, z * H)))
             sh.tube(path, 'tin', wr, wr, Gd['sides'], up=Z)
+            Tw = Gd.get('twist')
+            if Tw:                                                        # the wire's end wound round itself in a twist
+                m0 = int(len(path) * (1 - Tw['share01'])); coil = []; rr = wr * Tw['radiusOfWire01']
+                for i in range(Tw['points'] + 1):
+                    t = i / Tw['points']; f = m0 + (len(path) - 1 - m0) * t; i0 = min(int(f), len(path) - 2); p = path[i0].lerp(path[i0 + 1], f - i0)
+                    along = (path[i0 + 1] - path[i0]).normalized(); out = Vector((p.x, p.y, 0)).normalized(); side = along.cross(out).normalized(); ph = t * Tw['turns'] * 2 * math.pi
+                    coil.append(p + (out * math.cos(ph) + side * math.sin(ph)) * rr)
+                sh.tube(coil, 'tin', wr * 0.8, wr * 0.8, 5, up=Z)
     Cp = N['cap']; rot = Matrix.Rotation(-rad(Cp['tiltDeg']), 3, 'X'); cr = Cp['radius01'] * R; chh = Cp['high01'] * H
     ring = lambda r, z: [base + Vector((Cp['at'][0] * R, Cp['at'][1] * R, Cp['at'][2] * H)) + rot @ Vector((r * (1 + (Cp['knurl01'] if k % 2 else 0)) * math.cos(k / (Cp['around'] * 2) * 2 * math.pi), r * (1 + (Cp['knurl01'] if k % 2 else 0)) * math.sin(k / (Cp['around'] * 2) * 2 * math.pi), z)) for k in range(Cp['around'] * 2)]
     sh.loft([ring(cr * 0.75, -chh * 0.6), ring(cr * 0.75, 0), ring(cr, 0), ring(cr, chh), ring(cr * 0.8, chh * 1.15)], 'brass')

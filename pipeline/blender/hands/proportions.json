@@ -12,11 +12,11 @@
  "material": "walker-skin",
  "skin": {
   "voxel": 0.0075,
-  "smoothTimes": 14,
+  "smoothTimes": 18,
   "smooth01": 0.5,
   "around": 28,
   "step": 0.016,
-  "keep01": 0.34,
+  "keep01": 0.42,
   "keepNote": "The share of the skin's triangles the model file keeps: the skin is drawn fine, the relief is pressed in, and then the triangles that carry the least shape are folded away, so that two hands at every tick cost the drawer less."
  },
  "palm": {
@@ -224,28 +224,28 @@
   {
    "name": "thenar",
    "at": [
-    -0.17,
+    -0.165,
     0.19,
-    -0.075
+    -0.05
    ],
    "radii": [
-    0.125,
-    0.215,
-    0.105
+    0.15,
+    0.23,
+    0.092
    ],
    "yawDeg": 34.0
   },
   {
    "name": "hypothenar",
    "at": [
-    0.135,
+    0.125,
     0.2,
-    -0.045
+    -0.03
    ],
    "radii": [
-    0.095,
-    0.23,
-    0.08
+    0.11,
+    0.25,
+    0.075
    ],
    "yawDeg": -4.0
   }
@@ -477,8 +477,8 @@
    "endBeforeKnuckle": 0.05
   },
   "palmCrease": {
-   "depth": 0.0035,
-   "wide": 0.009,
+   "depth": 0.003,
+   "wide": 0.012,
    "lines": [
     [
      [
@@ -547,7 +547,7 @@
      -0.01,
      0.3
     ],
-    "depth": 0.014,
+    "depth": 0.016,
     "wide": 0.1
    },
    "rootPad": {
@@ -602,12 +602,12 @@
    0.5
   ],
   "palmUp": [
-   -0.02,
-   0.0
+   -0.03,
+   -0.018
   ],
   "halfThick": [
-   0.075,
-   0.026
+   0.062,
+   0.022
   ],
   "pad": 0.02,
   "rings": 8,
