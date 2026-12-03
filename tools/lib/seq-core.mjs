@@ -211,12 +211,14 @@ export function blockoutPlan({ settings, areas, entries = null, takeFrames = nul
  * The figure the disk rule (work.freeDiskGb) is held to. Without the flag it is the machine's own, read where the run
  * starts. `--free-disk-gb <GB>` hands the check a figure in its place, so that a test never rests on the disk of the
  * machine it runs on; the rule and its number stay as they are, and a figure under the number is refused in the same
- * words. A preview never takes a figure that was handed in.
+ * words. A preview never takes a figure that was handed in, and neither does a run of frames at a tier above the one
+ * a test draws at (tools.seq.tier): the frames the film is made of are drawn only where the machine's own disk is read.
  */
-export function diskFigure({ flag, need, preview = false }) {
+export function diskFigure({ flag, need, preview = false, tier = null, testTier = null }) {
   if (typeof need !== 'number' || !(need > 0)) throw new Error('config/showcase.json is missing: work.freeDiskGb');
   if (flag === undefined) return { handed: false, need, free: null };
   if (preview) throw new Error('--free-disk-gb is not taken for a preview: a preview is drawn only where the free disk of the machine itself is read (work.freeDiskGb)');
+  if (tier !== testTier) throw new Error(`--free-disk-gb is taken at the ${testTier} tier only (tools.seq.tier), where a test draws: frames of the ${tier} tier are drawn only where the free disk of the machine itself is read (work.freeDiskGb)`);
   const free = typeof flag === 'string' && flag.trim() !== '' ? Number(flag) : NaN;
   if (!Number.isFinite(free) || free < 0) throw new Error('--free-disk-gb takes a number of GB that is not negative: the figure the disk rule is given in the place of the machine\'s own, for a test');
   if (free < need) throw new Error(`Free disk is ${free.toFixed(1)} GB and a render needs ${need} GB (work.freeDiskGb). Nothing was drawn. The figure was handed in by --free-disk-gb.`);

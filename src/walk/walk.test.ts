@@ -9,7 +9,7 @@ import { resolve } from 'node:path';
 import { readWalkSources } from './sources-node.ts';
 import { allActs, allSetBacks, allStates, buildWalkTable, outlineOf } from './table.ts';
 import { explore, placeInWords, proveNoDeadEnd, proveOutlineReachesLast, proveSetBacksBefore, proveToolsComeBack, proveOutOfTurnStartsAgain, proveWayForwardShut, statesRoundTheWayForward, type Explored } from './proofs.ts';
-import { play, startWalk, step } from './step.ts';
+import { fightOf, play, startWalk, step } from './step.ts';
 import type { WalkSources } from './sources.ts';
 import type { WalkTable } from './types.ts';
 
@@ -121,6 +121,28 @@ describe('the state table, step 2', () => {
     expect(proveWayForwardShut(narrow, seed, items, exploredNarrow())).toEqual([]);
     expect(proveToolsComeBack(narrow, seed, things, exploredNarrow())).toEqual([]);
     expect(proveOutOfTurnStartsAgain(narrow, seed)).toEqual([]);
+  });
+
+  it('the walk of every state follows the fight as the table moves it: its number changes at a creature\'s own set-back and at no other step', () => {
+    // The lead's ruling of Dec 3, 2026, 5:08 AM MT: only a creature's own set-back moves its count of hits.
+    const own = new Set(allSetBacks(table).filter((sb) => fightOf(table, sb.id) !== null).flatMap((sb) => sb.obstacle));
+    const others = new Set(allSetBacks(table).filter((sb) => fightOf(table, sb.id) === null).flatMap((sb) => sb.obstacle));
+    expect(own.size).toBeGreaterThan(0);
+    const { walkers, next } = explored();
+    let anew = 0;
+    let elsewhere = 0;
+    for (const [k, outs] of next) {
+      const w = walkers.get(k)!;
+      if (others.has(w.at) && !own.has(w.at)) elsewhere += 1;
+      for (const o of outs) {
+        if (walkers.get(o.key)!.fight === w.fight) continue;
+        expect(own.has(w.at), `the number of the fight changes on a step out of \`${w.at}\``).toBe(true);
+        anew += 1;
+      }
+    }
+    // Both are met: the count is drawn anew somewhere, and states of other set-backs are walked.
+    expect(anew).toBeGreaterThan(0);
+    expect(elsewhere).toBeGreaterThan(0);
   });
 
   it('no state is a dead end', () => {

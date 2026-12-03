@@ -1,7 +1,7 @@
 // The proofs of the walk's table (kit/08-BUILD-ORDER.md, Phase 1, step 2), by program, with no drawing.
 // Each proof takes a table and gives back what is wrong with it, in words; an empty list is a pass.
 // The tests run them on the real table and on broken copies of it.
-import { HAND_VERBS, hitsToFall, messagesShowing, play, startWalk, step } from './step.ts';
+import { HAND_VERBS, fightOf, hitsToFall, messagesShowing, play, startWalk, step } from './step.ts';
 import { allActs, allBeats, allSetBacks, allStates, outlineOf, type ConfigTimes } from './table.ts';
 import type { ActRow, Input, WalkTable, Walker } from './types.ts';
 
@@ -32,7 +32,9 @@ export interface Explored {
 /**
  * Every state of the walk that any list of inputs can bring about from the first state: every row,
  * every input of the hands on every tool, and waits of both of the messages' times.
- * After a set-back every count of hits the seed can draw is followed, so no fight is left out.
+ * A walk starts with every count of hits the seed can draw, and after a creature's own set-back, which draws
+ * the count anew, every count is followed again, so no fight is left out. Every other set-back leaves the fight
+ * as it stands (the lead's ruling of Dec 3, 2026, 5:08 AM MT), and so does the walk of the states.
  */
 export function explore(table: WalkTable, seed: number): Explored {
   const times = [table.numbers.dropSeconds, table.numbers.returnSeconds];
@@ -68,8 +70,8 @@ export function explore(table: WalkTable, seed: number): Explored {
     for (const input of [...(inputsAt.get(w.at) ?? []), ...handInputs]) {
       const r = step(table, w, input);
       if (!r.ok) continue;
-      const setBack = r.events.some((e) => e.kind === 'setBack');
-      for (const fight of setBack ? fights : [r.walker.fight]) out.push({ key: add({ ...r.walker, fight }), act: r.act });
+      const anew = r.events.some((e) => e.kind === 'setBack' && fightOf(table, e.id) !== null);
+      for (const fight of anew ? fights : [r.walker.fight]) out.push({ key: add({ ...r.walker, fight }), act: r.act });
     }
     next.set(keyOf(w), out);
   }

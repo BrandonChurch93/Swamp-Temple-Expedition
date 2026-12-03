@@ -35,7 +35,8 @@
 //   --name <folder>   with --trial: another folder under out/work/seq/ for the trial
 //   --free-disk-gb <GB>      for a test: the figure the disk rule (work.freeDiskGb) is given in the place of the machine's own,
 //                   so that no test rests on the disk of the machine it runs on. The rule and its number stay; a preview
-//                   never takes it, and the record says where the figure came from.
+//                   never takes it, nor a run of frames at a tier other than tools.seq.tier, and the record says where
+//                   the figure came from.
 //
 // A frame is written as the drawing buffer gave it. Nothing is drawn on or across a frame: no label, no mark.
 import { execFileSync } from 'node:child_process';
@@ -130,7 +131,7 @@ async function main() {
 
   // The disk rule (work.freeDiskGb), asked once the flags and the take are read and nothing of them is refused, and
   // before a folder is cleared, a page opened or a frame drawn. The figure is the machine's own unless a test hands one in.
-  const disk = diskFigure({ flag: flags['free-disk-gb'], need: config.work.freeDiskGb, preview: Boolean(flags.blockout || motion) && !check && !trial });
+  const disk = diskFigure({ flag: flags['free-disk-gb'], need: config.work.freeDiskGb, preview: Boolean(flags.blockout || motion) && !check && !trial, tier, testTier: settings.tier });
   if (disk.handed) console.log(`seq: NOTE: the disk rule was given ${disk.free} GB by --free-disk-gb, in the place of the machine's own figure; it needs ${disk.need} GB (work.freeDiskGb).`);
   else { checkFreeDisk(config); disk.free = +freeDiskGb().toFixed(1); }
 
