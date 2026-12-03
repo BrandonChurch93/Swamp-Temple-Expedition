@@ -1,0 +1,19 @@
+{
+  "unit": "alligator",
+  "parts": [
+    {
+      "id": "alligator.big",
+      "name": "the big alligator: its grey body from the nose to the tip of the tail, and its two eye bumps",
+      "method": "The creatures",
+      "state": "stand-in",
+      "madeOf": { "by": "stand-in", "files": ["src/creatures/alligator/draw.ts", "src/creatures/alligator/rig.ts"] }
+    },
+    {
+      "id": "alligator.second",
+      "name": "the second alligator of the escape: the same grey body on its own line",
+      "method": "The creatures",
+      "state": "stand-in",
+      "madeOf": { "by": "stand-in", "files": ["src/creatures/alligator/draw.ts", "src/creatures/alligator/rig.ts"] }
+    }
+  ]
+}
