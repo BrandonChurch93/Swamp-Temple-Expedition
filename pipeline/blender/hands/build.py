@@ -151,6 +151,89 @@ def build_skin(CH):
     mesh.materials.append(mat)
     return hand
 
+# ---- relief: nails, creases, wrinkles and tendons, pressed into the skin; and the masks the look reads ------------
+
+def bump(x, wide): return np.exp(-(x / wide) ** 2)
+
+def seg_dist(p, a, b):
+    """How far each point of p (n by 2) lies from the stretch a to b."""
+    ab = b - a; t = np.clip(((p - a) @ ab) / (ab @ ab), 0, 1)
+    return np.linalg.norm(p - (a + np.outer(t, ab)), axis=1), t
+
+def detail(hand, CH):
+    """Presses the relief in and returns, for each point, how deep it lies in a crease (0 to 1)."""
+    D = P['detail']; me = hand.data; n = len(me.vertices)
+    co = np.empty(n * 3); me.vertices.foreach_get('co', co); co = co.reshape(n, 3)
+    no = np.empty(n * 3); me.vertices.foreach_get('normal', no); no = no.reshape(n, 3)
+    move = np.zeros(n); crease = np.zeros(n)
+    for name, c in CH.items():
+        rel = co - np.array(c.base); s = rel @ np.array(c.dir); a = rel @ np.array(c.side); u = rel @ np.array(c.up)
+        sc = np.clip(s, 0, c.long); hw = c.half_width(sc); ht = c.half_thick(sc)
+        inside = (s > -hw * 0.2) & (s < c.long + c.cap * 0.2) & (np.abs(a) < hw * 1.35) & (np.abs(u) < ht * 1.5)
+        back = sstep(0.0, 0.5, u / ht); front = sstep(0.0, 0.5, -u / ht)
+        # the folds on the palm's side of each joint
+        F = D['flexCrease']
+        for j in c.joints[1:]:
+            g = bump(s - j, m(F['wide'])) + F['secondDepth01'] * bump(s - j + m(F['second']), m(F['wide']) * 0.7)
+            k = inside * front * g; move -= m(F['depth']) * k; crease = np.maximum(crease, np.clip(k, 0, 1))
+        k = inside * front * bump(s - (0.0 if name != 'thumb' else c.joints[1] * 0.2), m(F['wide']) * 1.3) * (name != 'thumb')
+        move -= m(F['depth']) * k; crease = np.maximum(crease, np.clip(k, 0, 1))
+        # the wrinkles over each knuckle
+        K = D['knuckleWrinkle']
+        for j in c.joints[1:]:
+            g = sum(bump(s - j - (i - (K['count'] - 1) / 2) * m(K['gap']), m(K['wide'])) for i in range(K['count']))
+            k = inside * back * g * (1 - sstep(0.55, 0.95, np.abs(a) / hw)); move -= m(K['depth']) * k; crease = np.maximum(crease, np.clip(k * 0.6, 0, 1))
+        # the nail: a plate on the back of the last bone, a groove round it, its free end lifted
+        N = D['nail']; s0 = c.joints[2] + c.bones[2] * N['fromOfLast01']; s1 = c.long - c.cap * (1 - N['toOfCap01'])
+        half = hw * (N['thumbHalfOfWidth01'] if name == 'thumb' else N['halfOfWidth01']); e = m(N['edge'])
+        plate = sstep(s0 - e, s0 + e, s) * (1 - sstep(s1 - e * 0.5, s1 + e * 0.5, s)) * (1 - sstep(half - e, half + e, np.abs(a))) * sstep(-0.1, 0.25, u / ht) * inside
+        rim = 4 * plate * (1 - plate)
+        move += -m(N['groove']) * rim + m(N['lift']) * plate * sstep(s0, s1, s)
+        crease = np.maximum(crease, rim * 0.7)
+    # the tendons on the back of the hand, from the wrist toward each knuckle
+    T = D['tendon']; p2 = co[:, :2]; top = sstep(0.0, m(0.03), co[:, 2])
+    for name, c in CH.items():
+        if name == 'thumb': continue
+        b = np.array(c.base)[:2]; a0 = np.array([m(T['from'][0]), m(T['from'][1])]); b = b - (b - a0) / np.linalg.norm(b - a0) * m(T['endBeforeKnuckle'])
+        d, t = seg_dist(p2, a0, b)
+        move += m(T['height']) * bump(d, m(T['wide'])) * top * sstep(0.0, 0.25, t) * (1 - sstep(0.8, 1.0, t))
+    # the lines of the palm
+    C = D['palmCrease']; under = sstep(0.0, m(0.02), -co[:, 2]) * (co[:, 1] > 0) * (co[:, 1] < m(P['palm']['end']) * 1.02)
+    for line in C['lines']:
+        pts = [np.array([m(x), m(y)]) for x, y in line]; best = np.full(n, 9.0)
+        for a0, b0 in zip(pts, pts[1:]): best = np.minimum(best, seg_dist(p2, a0, b0)[0])
+        k = bump(best, m(C['wide'])) * under; move -= m(C['depth']) * k; crease = np.maximum(crease, np.clip(k, 0, 1))
+    co += no * move[:, None]; me.vertices.foreach_set('co', co.ravel()); me.update()
+    return np.clip(crease, 0, 1)
+
+def masks(hand, crease):
+    """COLOR_0 as the look reads it: red moss, green wet, blue open. A hand: no moss, not wet, open; less open in a crease and in a hollow."""
+    M = P['detail']['mask']; me = hand.data; n = len(me.vertices)
+    co = np.empty(n * 3); me.vertices.foreach_get('co', co); co = co.reshape(n, 3)
+    no = np.empty(n * 3); me.vertices.foreach_get('normal', no); no = no.reshape(n, 3)
+    ne = len(me.edges); ed = np.empty(ne * 2, dtype=np.int32); me.edges.foreach_get('vertices', ed); ed = ed.reshape(ne, 2)
+    def mean(v):
+        acc = np.zeros_like(v); cnt = np.zeros(n)
+        np.add.at(acc, ed[:, 0], v[ed[:, 1]]); np.add.at(acc, ed[:, 1], v[ed[:, 0]]); np.add.at(cnt, ed[:, 0], 1); np.add.at(cnt, ed[:, 1], 1)
+        return acc / np.maximum(cnt, 1)[(...,) + (None,) * (v.ndim - 1)]
+    wide = co.copy()
+    for _ in range(12): wide = mean(wide)                      # where the skin lies under the mean of its neighbourhood, it is a hollow
+    hollow = np.clip(((wide - co) * no).sum(axis=1) / m(M['hollowAt']), 0, 1)
+    for _ in range(M['smoothTimes']): hollow = mean(hollow)
+    blue = M['open'] - (M['open'] - M['inCrease']) * crease - M['hollow'] * hollow
+    blue = np.clip(blue, 0, 1)
+    att = me.color_attributes.new('Color', 'FLOAT_COLOR', 'POINT')
+    rgba = np.zeros((n, 4)); rgba[:, 2] = blue; rgba[:, 3] = 1; att.data.foreach_set('color', rgba.ravel())
+    me.color_attributes.active_color = att; me.color_attributes.render_color_index = 0
+    return float(blue.min()), float(blue.mean())
+
+def unwrap(hand):
+    """One TEXCOORD_0: the skin laid out by angle, each island whole."""
+    bpy.ops.object.select_all(action='DESELECT'); hand.select_set(True); bpy.context.view_layer.objects.active = hand
+    bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT')
+    bpy.ops.uv.smart_project(angle_limit=rad(P['skin'].get('unwrapAngleDeg', 66)), island_margin=0.003)
+    bpy.ops.object.mode_set(mode='OBJECT')
+
 # ---- the skeleton --------------------------------------------------------------------------------------------
 
 def bone_list(CH):
@@ -333,7 +416,7 @@ def nodes_of(file):
 def write_glb(hand, skeleton, file, at_rest):
     bpy.ops.object.select_all(action='DESELECT'); hand.select_set(True); skeleton.select_set(True)
     bpy.context.view_layer.objects.active = skeleton
-    bpy.ops.export_scene.gltf(filepath=file, export_format='GLB', use_selection=True, export_yup=True, export_apply=False, export_tangents=True,
+    bpy.ops.export_scene.gltf(filepath=file, export_format='GLB', use_selection=True, export_yup=True, export_apply=False, export_tangents=True, export_vertex_color='ACTIVE', export_all_vertex_colors=True, export_active_vertex_color_when_no_material=True,
                               export_skins=True, export_extras=False, export_animations=False, export_cameras=False, export_lights=False,
                               export_rest_position_armature=at_rest)
 
@@ -354,6 +437,7 @@ def export(hand, skeleton, folder, record):
 def main():
     for o in list(bpy.data.objects): bpy.data.objects.remove(o)
     CH = chains(); hand = build_skin(CH); bones = bone_list(CH)
+    crease = detail(hand, CH); low, mean_blue = masks(hand, crease); unwrap(hand)
     skeleton = build_skeleton(bones); co = weigh(hand, CH, bones)
     mod = hand.modifiers.new('skeleton', 'ARMATURE'); mod.object = skeleton; hand.parent = skeleton
     hand.data.calc_loop_triangles()
@@ -363,7 +447,8 @@ def main():
               'handBoxM': [float(front[:, 0].max() - front[:, 0].min()), float(front[:, 2].max() - front[:, 2].min()), float(front[:, 1].max())],
               'bones': [{'name': n, 'parent': p, 'head': [h.x, h.z, -h.y], 'tail': [t.x, t.z, -t.y]} for n, p, h, t, u in bones],
               'poses': {k: pose_angles(CH, k) for k in P['poses']}}
-    print('HAND', json.dumps({k: record[k] for k in ('vertices', 'triangles', 'boxM', 'handBoxM')}))
+    record['masks'] = {'attribute': 'COLOR_0', 'red': 'moss, 0', 'green': 'wet, 0', 'blue': 'open', 'blueLeast': low, 'blueMean': mean_blue}
+    print('HAND', json.dumps({k: record[k] for k in ('vertices', 'triangles', 'boxM', 'handBoxM', 'masks')}))
     print('POSES', json.dumps(record['poses']))
     shots = flag('render')
     if shots:
