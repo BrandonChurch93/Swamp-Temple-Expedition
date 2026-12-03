@@ -119,6 +119,9 @@ export function checkSound(sound, row, config) {
     measured: {
       seconds: round(seconds, 3), sampleRate, channels: channels.length, peakDb: round(peakDb), loudnessRmsDb: round(loudnessDb), turnUpDb: round(turnUp),
     },
+    // The same numbers as they were compared, not rounded. `measured` is for words alone: a number is
+    // rounded once, where it is written, and nothing is decided on a rounded one.
+    exact: { peakDb, turnUpDb: turnUp },
   };
 }
 

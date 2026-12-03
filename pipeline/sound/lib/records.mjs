@@ -86,7 +86,7 @@ export function takeSection({ call, file, checks, format, charged, total, time, 
   if (!checks.passed) lines.push(CAUSE_OPEN);
   const c = config.elevenlabs.checks;
   if (checks.turnDown) lines.push(`- Free fix that is due: its peak is over \`mix.truePeakMaxDb\` and it is not clipped, so it is turned down at no cost to \`elevenlabs.checks.turnDownToPeakDb\` (${c.turnDownToPeakDb} dB) before it is kept for the world. That is no failed take.`);
-  if (checks.failed.length === 1 && checks.failed[0] === 'not silent') lines.push(`- Free fix that is due: it fails only because its peak is under \`elevenlabs.checks.peakMinDb\`, so it is turned up at no cost by ${checks.measured.turnUpDb} dB to \`elevenlabs.checks.turnUpToPeakDb\` (${c.turnUpToPeakDb} dB), checked again, and kept if it then passes (addendum 005, rule 30). No remake is bought for it.`);
+  if (checks.failed.length === 1 && checks.failed[0] === 'not silent') lines.push(`- Free fix that is due: it fails only because its peak is under \`elevenlabs.checks.peakMinDb\`, so it is turned up at no cost to \`elevenlabs.checks.turnUpToPeakDb\` (${c.turnUpToPeakDb} dB), which the check names as ${checks.measured.turnUpDb} dB above its peak, checked again, and kept if it then passes (addendum 005, rule 30). No remake is bought for it.`);
   lines.push(
     '- Free fix: none.',
     `- Blind description: ${FACTS.blindDescription}.`,

@@ -7,7 +7,7 @@ import { dirname, join } from 'node:path';
 import { config, copyOf, cues, firstFormat, prompts, rateOf, workDir } from './helpers.mjs';
 import { FIXES, CAUSE_OPEN, listeningGain, mendSound, rowOfTake, runFix, sourceOf } from '../../pipeline/sound/lib/fix.mjs';
 import { decodeFile, writeTake } from '../../pipeline/sound/lib/wav.mjs';
-import { checkFile } from '../../pipeline/sound/lib/checks.mjs';
+import { checkFile, checkSound } from '../../pipeline/sound/lib/checks.mjs';
 import { addTake, takeSection } from '../../pipeline/sound/lib/records.mjs';
 import { callsOf } from '../../pipeline/sound/sound.mjs';
 
@@ -192,6 +192,63 @@ describe('turn up (addendum 005, rules 30 and 31)', () => {
     const none = copyOf();
     delete none.elevenlabs.checks.turnUpToPeakDb;
     expect(mendSound({ sound: sound(c.peakMinDb - 5), row, steps: ['up'], config: none }).refusal).toContain('holds no number');
+  });
+
+  it('a check compares the number as it is, not as it is written: a take a hair past a limit fails though both round to the same', () => {
+    // A sound in numbers, with its peak set to the thousandth of a dB (no file between, so no step of one).
+    const at = (peakDb) => {
+      const s = sound(c.peakMinDb - 5);
+      const k = linear(peakDb) / Math.max(...s.channels[0].map(Math.abs));
+      return { ...s, channels: s.channels.map((ch) => Float64Array.from(ch, (v) => v * k)) };
+    };
+    const hair = 0.004;
+    const written = (res, name) => res.results.find((r) => r.check === name).measured;
+    // The turn-up: past elevenlabs.checks.maxTurnUpDb by a hair fails, under it by a hair passes.
+    const edge = c.turnUpToPeakDb - c.maxTurnUpDb;
+    const over = checkSound(at(edge - hair), row, config);
+    const under = checkSound(at(edge + hair), row, config);
+    expect(over.measured.turnUpDb).toBe(c.maxTurnUpDb);
+    expect(under.measured.turnUpDb).toBe(c.maxTurnUpDb);
+    expect(written(over, 'turn-up')).toBe(written(under, 'turn-up'));
+    expect(over.failed).toContain('turn-up');
+    expect(under.failed).not.toContain('turn-up');
+    expect(Math.abs(over.exact.turnUpDb - (c.maxTurnUpDb + hair))).toBeLessThan(1e-4);
+    expect(Math.abs(under.exact.turnUpDb - (c.maxTurnUpDb - hair))).toBeLessThan(1e-4);
+    // The fix decides with the check, on the same number: it refuses the one and mends the other.
+    expect(mendSound({ sound: at(edge - hair), row, steps: ['up'], config }).refusal).toContain('rule 31');
+    expect(mendSound({ sound: at(edge + hair), row, steps: ['up'], config }).refusal).toBeUndefined();
+    // The peak: under elevenlabs.checks.peakMinDb by a hair fails, over it by a hair passes.
+    const low = checkSound(at(c.peakMinDb - hair), row, config);
+    const high = checkSound(at(c.peakMinDb + hair), row, config);
+    expect(low.measured.peakDb).toBe(c.peakMinDb);
+    expect(high.measured.peakDb).toBe(c.peakMinDb);
+    expect(low.failed).toEqual(['not silent']);
+    expect(high.failed).toEqual([]);
+    expect(mendSound({ sound: at(c.peakMinDb - hair), row, steps: ['up'], config }).refusal).toBeUndefined();
+    expect(mendSound({ sound: at(c.peakMinDb + hair), row, steps: ['up'], config }).refusal).toContain('nothing to turn up');
+  });
+
+  it('the record of a turn-up holds both numbers, each rounded once: what the check names and the gain that was applied', () => {
+    const quiet = sound(c.peakMinDb - 2.08);
+    const before = checkSound(quiet, row, config);
+    const res = mendSound({ sound: quiet, row, steps: ['up'], config });
+    const two = (x) => Math.round(x * 100) / 100;
+    const need = before.exact.turnUpDb;
+    expect(need).toBe(c.turnUpToPeakDb - before.exact.peakDb);
+    const peakAfter = Math.max(...res.sound.channels[0].map(Math.abs));
+    const applied = dbOf(peakAfter / Math.max(...quiet.channels[0].map(Math.abs)));
+    // The gain applied never passes the aim, and is short of the check's number by less than one step of the file.
+    expect(applied).toBeLessThanOrEqual(need);
+    expect(need - applied).toBeLessThan(dbOf((linear(c.turnUpToPeakDb) * 32768 + 1) / (linear(c.turnUpToPeakDb) * 32768)));
+    expect(res.done[0]).toContain(`turned up by ${two(applied)} dB, one gain for the whole take`);
+    expect(res.done[0]).toContain(`The check names ${two(need)} dB, from the peak up to the aim itself`);
+    // The words of the check hold the same number as the fix's line does.
+    expect(before.results.find((r) => r.check === 'turn-up').measured.startsWith(`${two(need)} dB from its peak up to`)).toBe(true);
+    expect(res.done[0]).toContain(`so it is the smaller by ${Math.round((need - applied) * 1e4) / 1e4} dB`);
+    // The take's own part names the fix that is due with the check's number, as the check's number.
+    const part = takeSection({ call: shotCall, prompt: 'a text from the test', time: TIME, status: 200, charged: 0, total: 0, file: { path: 'x', channels: 2, sampleRate: rate, bytes: 0 }, checks: before, config, privatePath: 'sfx/source/x.wav' });
+    expect(part).toContain(`which the check names as ${two(need)} dB above its peak, checked again`);
+    expect(part).not.toMatch(/turned up at no cost by/);
   });
 
   it('refuses a take whose peak is not under elevenlabs.checks.peakMinDb, and one that fails more than its peak', () => {

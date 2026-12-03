@@ -57,7 +57,10 @@ function turnUp(sound, row, config) {
   if (!now.failed.includes('not silent')) return { refusal: `its peak (${now.measured.peakDb} dB) is not under elevenlabs.checks.peakMinDb (${c.peakMinDb} dB): there is nothing to turn up` };
   if (now.failed.length > 1) return { refusal: `it fails more than its peak (${now.failed.join(', ')}): a take is turned up when it fails only because its peak is under elevenlabs.checks.peakMinDb (addendum 005, rule 30)` };
   const g = gainTo(sound, c.turnUpToPeakDb);
-  return { sound: g.sound, row, did: `turned up by ${round(g.gainDb)} dB, one gain for the whole take: sample peak ${round(g.fromDb)} dB before, ${round(g.toDb)} dB after (the aim is \`elevenlabs.checks.turnUpToPeakDb\`, ${c.turnUpToPeakDb} dB; addendum 005, rule 30)`, gainDb: g.gainDb };
+  // Two numbers, and each is rounded once, here where it is written: what the check names (from the
+  // peak up to the aim itself) and the gain that was applied (up to the largest step a 16-bit file
+  // holds at or under the aim), which is the smaller of the two by less than one such step.
+  return { sound: g.sound, row, did: `turned up by ${round(g.gainDb)} dB, one gain for the whole take: sample peak ${round(g.fromDb)} dB before, ${round(g.toDb)} dB after (the aim is \`elevenlabs.checks.turnUpToPeakDb\`, ${c.turnUpToPeakDb} dB; addendum 005, rule 30). The check names ${round(now.exact.turnUpDb)} dB, from the peak up to the aim itself; the gain applied puts the peak on the largest step a 16-bit file holds at or under the aim, so it is the smaller by ${round(now.exact.turnUpDb - g.gainDb, 4)} dB`, gainDb: g.gainDb, needDb: now.exact.turnUpDb };
 }
 
 // kit/12-SOUND.md, 6: a take that is not clipped and peaks over mix.truePeakMaxDb is turned down.
