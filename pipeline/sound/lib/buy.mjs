@@ -179,7 +179,7 @@ export async function buy({ calls, config, cues, ports, row = 1 }) {
         const closed = close({ charged_credits: String(charged), outcome: OUTCOME.kept, note });
         const file = ports.write(call, answer.bytes, format);
         const checks = ports.check(file.path, call);
-        ports.record({ call, file, checks, format, charged, total: runningTotal(closed), time: open.time_mt });
+        ports.record({ call, file, checks, format, charged, total: runningTotal(closed), time: open.time_mt, status: answer.status });
         out.kept.push({ take: call.take, charged, failed: checks.failed, path: file.path });
         // The row says what the machine checks found, so that a later run can read it there.
         const rowsNow = close({ note: `${note}; ${checksWords(checks.failed)}` });
@@ -195,7 +195,7 @@ export async function buy({ calls, config, cues, ports, row = 1 }) {
             if (only.length) out.lines.push(`FOR THE MANAGER: the clip of ${call.id} on the model in use fails a check that the other model's clip passes (${only.join(', ')}); buying goes on. Its cause is looked into and written on its record before anything else is said of it.`);
           }
         }
-        ports.say(`${call.take}: kept, ${charged} credits charged, running total ${runningTotal(closed)} of ${limit}; checks ${checks.passed ? 'all passed' : `FAILED: ${checks.failed.join(', ')}`}`);
+        ports.say(`${call.take}: kept (HTTP ${answer.status}), ${charged} credits charged, running total ${runningTotal(closed)} of ${limit}; checks ${checks.passed ? 'all passed' : `FAILED: ${checks.failed.join(', ')}`}`);
         const after = ports.afterCue({ call, file });
         if (!after.ok) return stop(`${call.take} is kept, but its commit or push did not go through (${after.why}): no further call is made`);
         if (stopWhy) return stop(stopWhy);

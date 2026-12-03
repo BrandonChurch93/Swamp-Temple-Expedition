@@ -105,9 +105,9 @@ export function livePorts(config) {
     call: (call, format) => service.call(call, format),
     write: (call, bytes, format) => writeTake({ bytes, api: call.api, format, basePath: `${privateDir}/${src.folders.source}/${call.take}` }),
     check: (path, call) => checkFile(path, { type: call.type, seconds: call.seconds }, config),
-    record: ({ call, file, checks, format, charged, total, time }) => {
+    record: ({ call, file, checks, format, charged, total, time, status }) => {
       const privatePath = file.path.slice(privateDir.length + 1);
-      addTake(rootPath(recordPath(call.id)), takeSection({ call, file, checks, format, charged, total, time, config, privatePath }));
+      addTake(rootPath(recordPath(call.id)), takeSection({ call, file, checks, format, charged, total, time, config, privatePath, status }));
       const assets = rootPath('ASSETS.md');
       const row = `- Kept sound (${call.kind === 'bracket' ? 'the bracket test' : call.kind === 'list' ? 'the test list' : 'the model test'}): \`${call.take}\`, made with \`${call.model}\`, ${time}. Its record: \`${recordPath(call.id)}\`. The file is in the private sound repo and not in this one.`;
       writeFileSync(assets, addAssetsRow(readFileSync(assets, 'utf8'), row));

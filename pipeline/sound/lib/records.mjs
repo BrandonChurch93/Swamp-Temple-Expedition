@@ -62,7 +62,7 @@ export function writePromptRecord(path, text) {
 }
 
 // The part of a record one kept take adds.
-export function takeSection({ call, file, checks, format, charged, total, time, config, privatePath }) {
+export function takeSection({ call, file, checks, format, charged, total, time, config, privatePath, status }) {
   const el = config.elevenlabs;
   const settings = call.api === 'speech'
     ? `voice: ${el.bracketTest.voice}; no length is asked of a speech model; output format \`${format}\``
@@ -74,6 +74,7 @@ export function takeSection({ call, file, checks, format, charged, total, time, 
     `- Tool and model: ElevenLabs ${call.api === 'speech' ? 'text to speech' : 'sound effects'}, \`${call.model}\`.`,
     `- The text as sent: "${call.text}"`,
     `- Settings: ${settings}.`,
+    ...(Number.isInteger(status) ? [`- The answer of the call: HTTP ${status}, as the service's own first line has it.`] : []),
     `- Credits charged, as the ledger has them: ${charged}. Running total after it: ${total}.`,
     `- The file: \`${privatePath}\` in the private sound repo; ${file.container}; ${file.bytes} bytes. It is not in this repo.`,
     `- MEASURED: length ${checks.measured.seconds ?? 'none'} s, ${checks.measured.channels ?? '?'} channel(s) at ${checks.measured.sampleRate ?? '?'} Hz; sample peak ${checks.measured.peakDb ?? 'none'} dB; loudness (measured on its samples, RMS) ${checks.measured.loudnessRmsDb ?? 'none'} dB.`,

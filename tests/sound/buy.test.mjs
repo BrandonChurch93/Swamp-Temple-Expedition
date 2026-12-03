@@ -163,6 +163,26 @@ describe('the refusals, each before any call', () => {
     expect(none.ledger.read()).toHaveLength(0);
   });
 
+  it('the HTTP status of a kept call is printed and goes on the take\'s record', async () => {
+    for (const status of [200, 201]) {
+      const ports = fakePorts({ answers: (call, format) => ({ ...good(call, format), status }) });
+      const res = await buy({ calls: price(), config, cues, ports, row: 1 });
+      expect(res.kept).toHaveLength(1);
+      expect(ports.records[0].status).toBe(status);
+      expect(ports.log.filter((l) => l.startsWith('say:') && l.includes(`kept (HTTP ${status})`))).toHaveLength(1);
+      const { takeSection } = await import('../../pipeline/sound/lib/records.mjs');
+      const text = takeSection({ ...ports.records[0], config, privatePath: 'sfx/source/x.wav' });
+      expect(text.split('\n')).toContain(`- The answer of the call: HTTP ${status}, as the service's own first line has it.`);
+      // A record made with no status says nothing of one, and never the word of a script's fault.
+      const { status: gone, ...rest } = ports.records[0];
+      const bare = takeSection({ ...rest, config, privatePath: 'sfx/source/x.wav' });
+      expect(bare).not.toMatch(/The answer of the call/);
+      expect(bare).not.toMatch(/undefined/);
+    }
+    const source = readFileSync(rootPath('pipeline', 'sound', 'sound.mjs'), 'utf8');
+    expect(source).toMatch(/takeSection\(\{ call, file, checks, format, charged, total, time, config, privatePath, status \}\)/);
+  });
+
   it('the code is asked once in a run, before the first call, and a yes lets the run buy', async () => {
     const ports = fakePorts({ answers: good });
     const res = await buy({ calls: model(), config, cues, ports, row: 1 });
