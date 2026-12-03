@@ -3,7 +3,8 @@
 // 3840x2160, and the load time, estimates render times from them, and writes out/work/budget/budget.json.
 //
 // It works in chunks and can be stopped and run again: each measurement is written as soon as it is taken,
-// and a measurement already in the file for the same code, browser and machine is kept, not taken again.
+// and a measurement already in the file for the same code, browser and machine is kept, not taken again
+// (the same code: tools/lib/budget-core.mjs).
 //   --fresh        measure everything again
 //   --sizes 1280x720,2720x1530   --tiers rough,preview   a part of the table
 //   --frame 45     the frame measured (default 45)
@@ -14,7 +15,8 @@ import { relative, resolve } from 'node:path';
 import { readConfig, readFlags, rootPath } from './lib/config.mjs';
 import { drawFrame, loadTake, openShowcase, recordOf, standInTake, writeOut } from './lib/capture.mjs';
 import { mayKeep, mayRecord } from './lib/preset-core.mjs';
-import { readToolState } from './lib/record.mjs';
+import { readCodeHashes, readToolState } from './lib/record.mjs';
+import { budgetKey } from './lib/budget-core.mjs';
 
 const SIZES = [[1280, 720], [2720, 1530], [3840, 2160]];
 const TIERS = ['rough', 'preview', 'film'];
@@ -41,6 +43,7 @@ async function main() {
   for (const s of sizes) if (s.length !== 2 || !s.every((n) => Number.isInteger(n) && n > 0)) throw new Error('--sizes is a list such as 1280x720,3840x2160.');
   const frame = Number(flags.frame ?? 45);
 
+  const code = readCodeHashes();
   let kept = null;
   if (!flags.fresh && existsSync(file)) {
     try {
@@ -55,7 +58,8 @@ async function main() {
     const session = await openShowcase({ mode: 'capture', width, height, tier: 'rough' });
     try {
       const info = session.info;
-      const key = `${info.hashes.commit}${info.hashes.commitDirty ? '+changes' : ''}|${session.browser.version}|${hostname()}|frame ${frame}`;
+      // A kept measurement stands only for the same code: the page's build, and tools/ and src/ as they lie in the working copy.
+      const key = budgetKey({ hashes: info.hashes, code, browser: session.browser.version, host: hostname(), frame });
       if (result.key === null) {
         result.key = key;
         result.record = recordOf(session, { drawnBy: readToolState() });
