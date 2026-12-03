@@ -411,8 +411,20 @@ export class Performer {
     this.asideWas = aside;
     const wantYaw = clamp(aside, -n.headMaxYawDeg, n.headMaxYawDeg);
     const wantPitch = clamp(this.easedPitch + n.idleHeadDeg * 0.6 * this.headDrift[1](t), -n.headMaxPitchDeg, n.headMaxPitchDeg);
-    [this.headYaw, this.headYawV] = eased(this.headYaw, this.headYawV, wantYaw, n.headSettleSeconds, dt);
-    [this.headPitch, this.headPitchV] = eased(this.headPitch, this.headPitchV, wantPitch, n.headSettleSeconds, dt);
+    const [yawTo, yawV] = eased(this.headYaw, this.headYawV, wantYaw, n.headSettleSeconds, dt);
+    const [pitchTo, pitchV] = eased(this.headPitch, this.headPitchV, wantPitch, n.headSettleSeconds, dt);
+    // A head sets off no more sharply than a person's: where what he looks to has moved far at once, the rate of
+    // his look changes by performer.build.smoothHeadDegPerSecond2 at the most, and the spring has the rest of the way.
+    const gain = Math.hypot(yawV - this.headYawV, pitchV - this.headPitchV);
+    const most = n.smoothHeadDegPerSecond2 * dt;
+    if (gain <= most) {
+      [this.headYaw, this.headYawV, this.headPitch, this.headPitchV] = [yawTo, yawV, pitchTo, pitchV];
+    } else {
+      this.headYawV += (yawV - this.headYawV) * (most / gain);
+      this.headPitchV += (pitchV - this.headPitchV) * (most / gain);
+      this.headYaw += this.headYawV * dt;
+      this.headPitch += this.headPitchV * dt;
+    }
 
     // 3. The body follows the head, late and eased: it turns only while the head is turned from it, toward the head, and never past it.
     const beyond = Math.abs(this.headYaw) - n.bodyFollowsBeyondDeg;

@@ -6,7 +6,7 @@ import type { PageConfig } from '../../../src/core/page-config.ts';
 import type { FolderDrawing } from '../../../src/core/draw.ts';
 import { seamFrom } from '../../../src/capture/walked.ts';
 import type { WorldSeam } from '../../../src/capture/world.ts';
-import { RIG_WORD, SMALL_RIG, smallRig, smallWorld } from './small-world.ts';
+import { MODEL_WORD, RIG_WORD, SMALL_RIG, smallLook, smallModel, smallRig, smallWorld } from './small-world.ts';
 import { smallSources, smallSystem } from './system.ts';
 
 /** A mark by which a test tells that the built site holds this file. */
@@ -29,5 +29,9 @@ export async function loadWorld(config: PageConfig): Promise<WorldSeam | null> {
   // as the site does for a creature's folder; any other word draws it as a thing like any other.
   const rig = address.get(RIG_WORD.key);
   if (rig !== null && !none) drawings.push(smallRig(Object.keys(config.units)[0]) as FolderDrawing);
-  return seamFrom(smallSources(sources), [smallSystem(sources.cues[0].id)], drawings, config, rig === RIG_WORD.told ? [SMALL_RIG.slot] : []);
+  // `model` in the address adds a built model by its file, and `far` and `dome` name the light groups it stands under.
+  const model = address.get(MODEL_WORD.key);
+  if (model !== null && !none) drawings.push(smallModel(Object.keys(config.units)[0], model) as FolderDrawing);
+  const look = model !== null ? smallLook(address.get(MODEL_WORD.far), address.get(MODEL_WORD.dome)) : null;
+  return seamFrom(smallSources(sources), [smallSystem(sources.cues[0].id)], drawings, config, rig === RIG_WORD.told ? [SMALL_RIG.slot] : [], look);
 }

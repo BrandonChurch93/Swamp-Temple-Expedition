@@ -1,0 +1,56 @@
+// A model's file for the tests of the engine, written by code: one square sheet of a metre, standing in the
+// plane of x and y with its face to +z and its middle at its origin, with a colour map and a normal map inside
+// the file. Binary glTF 2.0, in metres, +y up: what the drawer of built models reads (src/core/models.ts).
+// It is no model of the world and never ships: a test writes it into the folder of its own site.
+import { encodePng } from '../../../tools/lib/png.mjs';
+
+const pad = (buffer, fill) => (buffer.length % 4 === 0 ? buffer : Buffer.concat([buffer, Buffer.alloc(4 - (buffer.length % 4), fill)]));
+const byte = (share) => Math.max(0, Math.min(255, Math.round(share * 255)));
+
+/**
+ * `colour` is the sheet's colour as the bytes of its map hold it (sRGB, 0 to 1 a channel); `normal` is the
+ * way its surface faces in the sheet's own frame (x right, y up, z out of the face), as its normal map holds it.
+ */
+export function sheetGlb({ colour, normal }) {
+  const length = Math.hypot(...normal);
+  const colourMap = encodePng(4, 4, () => [byte(colour[0]), byte(colour[1]), byte(colour[2]), 255]);
+  const normalMap = encodePng(4, 4, () => [byte(normal[0] / length / 2 + 0.5), byte(normal[1] / length / 2 + 0.5), byte(normal[2] / length / 2 + 0.5), 255]);
+  const positions = Buffer.from(new Float32Array([-0.5, -0.5, 0, 0.5, -0.5, 0, 0.5, 0.5, 0, -0.5, 0.5, 0]).buffer);
+  const normals = Buffer.from(new Float32Array([0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1]).buffer);
+  const uvs = Buffer.from(new Float32Array([0, 1, 1, 1, 1, 0, 0, 0]).buffer);
+  const indices = Buffer.from(new Uint16Array([0, 1, 2, 0, 2, 3]).buffer);
+  const parts = [positions, normals, uvs, indices, colourMap, normalMap].map((b) => pad(b, 0));
+  const views = [];
+  let at = 0;
+  for (const [i, part] of parts.entries()) {
+    views.push({ buffer: 0, byteOffset: at, byteLength: [positions, normals, uvs, indices, colourMap, normalMap][i].length });
+    at += part.length;
+  }
+  const json = {
+    asset: { version: '2.0', generator: 'tests/core/small-world/glb.mjs' },
+    scene: 0,
+    scenes: [{ nodes: [0] }],
+    nodes: [{ mesh: 0, name: 'sheet' }],
+    meshes: [{ primitives: [{ attributes: { POSITION: 0, NORMAL: 1, TEXCOORD_0: 2 }, indices: 3, material: 0 }] }],
+    materials: [{ name: 'sheet', pbrMetallicRoughness: { baseColorTexture: { index: 0 }, metallicFactor: 0, roughnessFactor: 1 }, normalTexture: { index: 1 } }],
+    textures: [{ source: 0, sampler: 0 }, { source: 1, sampler: 0 }],
+    samplers: [{ magFilter: 9728, minFilter: 9728 }],
+    images: [{ bufferView: 4, mimeType: 'image/png' }, { bufferView: 5, mimeType: 'image/png' }],
+    accessors: [
+      { bufferView: 0, componentType: 5126, count: 4, type: 'VEC3', min: [-0.5, -0.5, 0], max: [0.5, 0.5, 0] },
+      { bufferView: 1, componentType: 5126, count: 4, type: 'VEC3' },
+      { bufferView: 2, componentType: 5126, count: 4, type: 'VEC2' },
+      { bufferView: 3, componentType: 5123, count: 6, type: 'SCALAR' },
+    ],
+    bufferViews: views,
+    buffers: [{ byteLength: at }],
+  };
+  const text = pad(Buffer.from(JSON.stringify(json), 'utf8'), 0x20);
+  const bin = Buffer.concat(parts);
+  const head = Buffer.alloc(12);
+  head.writeUInt32LE(0x46546c67, 0);
+  head.writeUInt32LE(2, 4);
+  head.writeUInt32LE(12 + 8 + text.length + 8 + bin.length, 8);
+  const chunk = (type, data) => { const h = Buffer.alloc(8); h.writeUInt32LE(data.length, 0); h.writeUInt32LE(type, 4); return Buffer.concat([h, data]); };
+  return Buffer.concat([head, chunk(0x4e4f534a, text), chunk(0x004e4942, bin)]);
+}

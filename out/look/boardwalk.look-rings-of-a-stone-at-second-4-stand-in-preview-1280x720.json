@@ -1,0 +1,29 @@
+{
+ "view": "boardwalk.look",
+ "alone": null,
+ "frame": 120,
+ "tier": "preview",
+ "width": 1280,
+ "height": 720,
+ "seconds": 4.16,
+ "sha256": "670f5ed3c9a85079149951f0c6405e632dac670be914cc013c82399bc9826299",
+ "pixelSha256": "7831637ed0101459275309b198d235c986aa33d3c1a836717ff174886acef9e7",
+ "record": {
+  "kind": "frame",
+  "index": 120,
+  "tick": 240,
+  "take": "b379be34a0a3bfecf3c270fda10b7963893fdbbc002fc8f07ec0f8b067b57c8e",
+  "seconds": 4,
+  "width": 1280,
+  "height": 720,
+  "format": "1280x720",
+  "tier": "preview",
+  "samples": 4,
+  "diagnostic": null,
+  "preset": "start",
+  "scene": "outside",
+  "standIn": true,
+  "drawCalls": 28,
+  "triangles": 406990
+ }
+}
