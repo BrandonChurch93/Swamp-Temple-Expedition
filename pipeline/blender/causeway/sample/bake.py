@@ -350,6 +350,34 @@ def roots_object(N, g, size, seed, foot, mesher, fine=False, kept=False, out_dir
     ob.name = "causeway-head-roots"
     me.polygons.foreach_set("use_smooth", np.ones(len(me.polygons), bool))
     col = np.tile(np.array([N("rootMoss"), 0.0, 1.0, 1.0], np.float32), (len(me.vertices), 1))
+    # moss lies on what faces up, in patches: red, as on the stone
+    more, patch_m = N("rootMossUp")
+    co = np.zeros(len(me.vertices) * 3, np.float32)
+    no = np.zeros(len(me.vertices) * 3, np.float32)
+    me.vertices.foreach_get("co", co)
+    me.vertices.foreach_get("normal", no)
+    co, no = co.reshape(-1, 3), no.reshape(-1, 3)
+    up = np.clip((no[:, 2] - N("mossUpFrom")) / (1.0 - N("mossUpFrom")), 0.0, 1.0)
+    rng = np.random.default_rng(seed + 11)
+    waves = rng.normal(size=(6, 3))
+    waves /= np.linalg.norm(waves, axis=1)[:, None]
+    patch = np.sin(co @ waves.T * (2.0 * np.pi / patch_m) + rng.uniform(0, 2 * np.pi, 6)).mean(1)
+    patch = np.clip(patch / 0.35 + 0.5, 0.0, 1.0)
+    col[:, 0] = np.clip(col[:, 0] + more * up * patch, 0.0, 1.0)
+    # the hollow where a root lies against the stone: blue, 1 open, less the nearer the stone's skin is
+    reach = N("rootHollowReachM")
+    q = (co.astype(np.float64) - g.lo) / g.vox
+    i0 = np.floor(q).astype(np.int64)
+    inside = np.all((i0 >= 0) & (i0 < np.array(g.n) - 1), axis=1)
+    i0 = np.clip(i0, 0, np.array(g.n) - 2)
+    t = np.clip(q - i0, 0.0, 1.0)
+    near = np.zeros(len(co))
+    for dx in (0, 1):
+        for dy in (0, 1):
+            for dz in (0, 1):
+                w = (t[:, 0] if dx else 1 - t[:, 0]) * (t[:, 1] if dy else 1 - t[:, 1]) * (t[:, 2] if dz else 1 - t[:, 2])
+                near += w * g.F[i0[:, 0] + dx, i0[:, 1] + dy, i0[:, 2] + dz]
+    col[:, 2] = np.where(inside, np.clip(near / reach, 0.0, 1.0), 1.0)
     ca = me.color_attributes.new("Color", "FLOAT_COLOR", "POINT")
     ca.data.foreach_set("color", col.ravel())
     me.color_attributes.active_color = ca
