@@ -29,23 +29,24 @@ function built() {
 }
 
 // The addresses a package carries in its own code that the site can never call. Each is one exact
-// string, in the one script it may stand in. Nothing of ours is listed here, and nothing is patched.
+// string, in whichever script the bundler puts the package's code: how the scripts are cut moves with what
+// the page imports, so no script is named here. Nothing of ours is listed here, and nothing is patched.
 const CARRIED = [
   // three.js: the XML namespace it hands to document.createElementNS for a canvas. A name, not a call.
-  { address: 'http://www.w3.org/1999/xhtml', script: /^assets\/renderer-[\w-]+\.js$/, from: 'three' },
+  { address: 'http://www.w3.org/1999/xhtml', from: 'three' },
   // three.js: a line of comment inside the text of a shader, naming the paper a formula is from. Shader text is never fetched.
-  { address: 'https://jcgt.org/published/0007/04/01/', script: /^assets\/renderer-[\w-]+\.js$/, from: 'three' },
+  { address: 'https://jcgt.org/published/0007/04/01/', from: 'three' },
   // opentype.js, which reads the font of the words: the XML namespace it would hand to document.createElementNS for a drawing. A name, not a call.
-  { address: 'http://www.w3.org/2000/svg', script: /^assets\/interface-[\w-]+\.js$/, from: 'opentype.js' },
+  { address: 'http://www.w3.org/2000/svg', from: 'opentype.js' },
   // opentype.js: two addresses inside the words of an error it would print, each naming where its own project wrote of the matter. Words, never fetched.
-  { address: 'https://github.com/opentypejs/opentype.js/issues/183#issuecomment-1147228025', script: /^assets\/interface-[\w-]+\.js$/, from: 'opentype.js' },
-  { address: 'https://github.com/opentypejs/opentype.js/issues/675', script: /^assets\/interface-[\w-]+\.js$/, from: 'opentype.js' },
+  { address: 'https://github.com/opentypejs/opentype.js/issues/183#issuecomment-1147228025', from: 'opentype.js' },
+  { address: 'https://github.com/opentypejs/opentype.js/issues/675', from: 'opentype.js' },
 ];
 
 /** The text of a built file without the addresses a package carries in it, each taken out as the one exact string it is. */
 function withoutCarried(f) {
   let text = f.text;
-  for (const c of CARRIED) if (c.script.test(f.name)) text = text.split(c.address).join('');
+  for (const c of CARRIED) text = text.split(c.address).join('');
   return text;
 }
 
@@ -98,7 +99,7 @@ describe('the built site carries only what the page reads', () => {
     for (const f of built()) {
       if (f.name === NOTICES) continue;
       for (const m of f.text.matchAll(/https?:\/\/[^\s"'`<>\\)]*/gi)) {
-        const carried = CARRIED.some((c) => c.address === m[0] && c.script.test(f.name));
+        const carried = CARRIED.some((c) => c.address === m[0]);
         if (!carried) hits.push(`${f.name}: ${m[0]}`);
       }
     }
