@@ -82,7 +82,7 @@ export function atCutWebs(world: World, seed: number): WorldState {
  * A walker who fights as the outline has it: he backs up the hall to his place, steps back as the spider rears,
  * steps in and hits it as it stands off, until it has fallen. `hits` false leaves the hits out.
  */
-export function fighter(world: World, how: { hits: boolean; stepsBack: boolean; lamp?: boolean }): (state: WorldState, spider: SpiderSlot) => Drive | null {
+export function fighter(world: World, how: { hits: boolean; stepsBack: boolean; lamp?: boolean; stopsShort?: boolean }): (state: WorldState, spider: SpiderSlot) => Drive | null {
   const n = spiderNumbers(world);
   const reach = { aheadM: HALL.bladeAheadM, highM: HALL.bladeHighM };
   let flinched = false;
@@ -92,6 +92,8 @@ export function fighter(world: World, how: { hits: boolean; stepsBack: boolean; 
     const behind = z - n.walkerFight[2];
     if (spider.action === 'fallen') return null;
     if (at === n.states.webs) return { forward: behind < 0 ? -1 : 0 };
+    // He backs all the way to his place while the spider is still on its way; `stopsShort` has him stand as soon as the table is in the fight.
+    if (!how.stopsShort && spider.action === 'come' && behind < 0) return { forward: -1 };
     if (at === n.states.rears) {
       // The lantern goes up to the first rear; once the spider has flinched from it, the fight goes on by the step back.
       if (spider.action === 'flinch') flinched = true;
