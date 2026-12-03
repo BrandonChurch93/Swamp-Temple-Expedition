@@ -396,6 +396,11 @@ async function worldPage(query = {}, site = 'light') {
  */
 const LETTERS_SHARE = 0.02;
 
+/** The exposure of the small look's own grade in the test of the eyes of a session: a constant of the tests. */
+const EYE_GRADE = '0.5';
+/** How far the blue of the small look's sky stands over its red in a finished picture, of 255, at the least: no grey has it. */
+const SKY_BLUE_OVER_RED = 40;
+
 /** Walk in for two seconds, stop by the box, close the main hand, open it and turn, then lower the head. */
 const WALK_TAKE = {
   preset: START_PRESET,
@@ -1884,6 +1889,76 @@ describe('the page in the headset emulator', () => {
       expect((await page.evaluate(() => window.showcase.info())).world.device.colour).toMatch(/filmic curve and the display's transfer/);
       expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
     }
+  });
+
+  test('an emulator run: where a look draws the sample of the flat view it draws each eye of a session too, through its own passes and the last pass with its grade: an eye shows the look\'s sky and the stand-ins in the flat view\'s colours', async () => {
+    const { LOOK_WORD, LOOK_SEEN } = await import('./small-world/small-look.ts');
+    const { SESSION_PASSES_LOOK } = await import('../../src/core/standins.ts');
+    const size = CONFIG.formats.preview;
+    const skies = [];
+    // The small look, plain and with a grade of its own: the eye follows the flat view in both.
+    for (const grade of [null, EYE_GRADE]) {
+      const { page, said } = await openAt({ mode: 'capture', tier: 'rough', scene: 'world', device: 'headset', [LOOK_WORD.draws]: '1', ...(grade === null ? {} : { [LOOK_WORD.grade]: grade }) }, EMULATOR, size, 'light');
+      await page.evaluate((eyeHeightM) => {
+        window.emulator.stereoEnabled = true;
+        window.emulator.primaryInputMode = 'controller';
+        window.emulator.position.set(0, eyeHeightM, 0);
+      }, CONFIG.walk.eyeHeightM);
+      const flat = await page.evaluate(async (take) => {
+        await window.showcase.loadTake(take);
+        await window.showcase.frame(0);
+        return window.showcase.pixels();
+      }, { preset: START_PRESET, seed: CONFIG.seed, inputs: [] });
+      const rgb = Buffer.from(flat.base64, 'base64');
+      const counted = new Map();
+      for (let i = 0; i < rgb.length; i += 3) {
+        const colour = (rgb[i] << 16) | (rgb[i + 1] << 8) | rgb[i + 2];
+        counted.set(colour, (counted.get(colour) ?? 0) + 1);
+      }
+      const byCount = [...counted.entries()].sort((p, q) => q[1] - p[1]);
+      const flatColours = byCount.filter(([, n]) => n >= 16).map(([c]) => [c >> 16, (c >> 8) & 255, c & 255]);
+      // The look's sky fills most of the flat view, and it is no grey.
+      const sky = flatColours[0];
+      expect(sky[2] - sky[0], `the flat view's first colour ${sky}`).toBeGreaterThan(SKY_BLUE_OVER_RED);
+      skies.push(sky);
+      const before = await page.evaluate((seen) => ({ ...window[seen] }), LOOK_SEEN);
+      await page.evaluate(() => window.showcase.enterHeadset());
+      const got = await page.evaluate(() => window.showcase.headsetEyes());
+      const after = await page.evaluate((seen) => ({ ...window[seen] }), LOOK_SEEN);
+      expect(got.passes).toEqual([...SESSION_PASSES_LOOK]);
+      expect(got.eyes.length).toBe(2);
+      // The look began each frame of the session once and drew a sample for each of its two eyes; the session
+      // goes on by itself while the test asks, so the count is at least the frames the answer names.
+      expect(after.frames - before.frames).toBeGreaterThanOrEqual(got.framesDrawn);
+      expect(after.samples - before.samples).toBe(2 * (after.frames - before.frames));
+      for (const eye of got.eyes) {
+        // Every pixel of the eye is drawn: the sky stands where nothing else does.
+        expect(eye.drawn).toBe(eye.pixels);
+        const main = eye.colours.slice(0, 4);
+        const near = ([r, g, b], f) => Math.max(Math.abs(f[0] - r), Math.abs(f[1] - g), Math.abs(f[2] - b));
+        // The sky of the flat view, grade and all, is one of the colours that fill most of the eye.
+        expect(Math.min(...main.map((m) => near(m, sky))), `grade ${grade}: the eye's first colours ${main.join(' | ')} against the flat view's sky ${sky}`).toBeLessThanOrEqual(1);
+        for (const [r, g, b, n] of main) {
+          const nearest = Math.min(...flatColours.map((f) => near([r, g, b], f)));
+          expect(nearest, `grade ${grade}: ${r},${g},${b} fills ${n} pixels of an eye and is no colour of the flat view`).toBeLessThanOrEqual(1);
+        }
+      }
+      // The two eyes stand apart, each where the device has it on the rig.
+      expect(got.eyes[0].at).not.toEqual(got.eyes[1].at);
+      expect(got.eyes[0].mark).not.toBe(got.eyes[1].mark);
+      const colour = (await page.evaluate(() => window.showcase.info())).world.device.colour;
+      expect(colour).toMatch(/the look's own sample for each eye/);
+      expect(colour).toMatch(/filmic curve and the display's transfer/);
+      // The flat view draws as before once the frame of the session is over.
+      const again = await page.evaluate(async () => {
+        await window.showcase.frame(0);
+        return window.showcase.pixels().base64;
+      });
+      expect(again).toBe(flat.base64);
+      expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
+    }
+    // The grade reaches the eye: the two skies differ, as the two flat views do.
+    expect(skies[0]).not.toEqual(skies[1]);
   });
 
   test('an emulator run: a session the device ends by itself is over for the page too; the flat view draws as before, the ticks go on, and the page enters again', async () => {

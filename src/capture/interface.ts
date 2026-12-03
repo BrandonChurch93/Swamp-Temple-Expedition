@@ -13,7 +13,7 @@
 import { FixedClock } from '../core/clock.ts';
 import { finalSize, type PageConfig, type PageData } from '../core/page-config.ts';
 import { FrameRenderer, type DrawableScene } from '../core/renderer.ts';
-import { SESSION_COLOUR, STANDIN_VIEWS, StandInWorld } from '../core/standins.ts';
+import { STANDIN_VIEWS, StandInWorld } from '../core/standins.ts';
 import { ModelsDrawer } from '../core/models.ts';
 import { eyesLookingAt, type ViewCamera } from '../core/view-camera.ts';
 import { isTierName, samplesOf, shutterSeconds, type TierName } from '../core/sampler.ts';
@@ -439,7 +439,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
   const headsetNow = (): Record<string, unknown> => ({
     name: 'headset', used: headset!.touched, inSession: session !== null, frames: headset!.frames,
     drawnInto: sessionShown.frames > 0, framesDrawn: sessionShown.frames, passes: [...sessionShown.passes],
-    colour: SESSION_COLOUR,
+    colour: grey!.sessionColour,
     way: HEADSET_WAY, turn: headset!.turn, turnWord: `${TURN_WORD}=${TURNS.join('|')}`,
   });
   /** How many of an eye's most frequent colours headsetEyes() names. No setting: what a test reads. */
@@ -454,7 +454,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     // three lays the eyes of the session under a draw only while this is on: the flat view never sees them.
     three.xr.enabled = true;
     try {
-      sessionShown.passes = grey!.drawInSession(three);
+      sessionShown.passes = grey!.drawInSession(renderer!, clock.seconds);
       sessionShown.frames += 1;
       if (eyesAsked.length) {
         const gl = three.getContext();
