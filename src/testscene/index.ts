@@ -212,7 +212,11 @@ void main() {
   float dist = length(ray);
   vec3 dir = ray / dist;
   dist = min(dist, uMaxDist);
-  float pattern = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));
+  // One fixed value a pixel from whole-number arithmetic, with no order in it across the picture,
+  // so what is left of the march's steps reads as fine grain and never as stripes.
+  uint hx = uint(px.x) * 1664525u + uint(px.y) * 1013904223u + 374761393u;
+  hx ^= hx >> 15; hx *= 2246822519u; hx ^= hx >> 13; hx *= 3266489917u; hx ^= hx >> 16;
+  float pattern = float(hx >> 8) / 16777216.0;
   float jitter = fract(pattern + uDither);
   float stepLen = dist / float(STEPS);
   float cosS = dot(dir, uSunDir);
