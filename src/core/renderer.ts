@@ -238,9 +238,8 @@ export class FrameRenderer {
     if (width === this.width && height === this.height) return;
     this.width = width;
     this.height = height;
+    // The buffer only. How large the canvas is shown is the page's business (src/capture/interface.ts).
     this.renderer.setSize(width, height, false);
-    this.canvas.style.width = `${width}px`;
-    this.canvas.style.height = `${height}px`;
     for (const t of [this.sceneTarget, this.accum, this.final]) t?.dispose();
     this.sceneTarget?.depthTexture?.dispose();
     const half = { type: THREE.HalfFloatType, format: THREE.RGBAFormat, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, generateMipmaps: false, colorSpace: THREE.NoColorSpace };
@@ -335,17 +334,26 @@ export class FrameRenderer {
     this.lastFrame = { calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, samples: samples.length };
   }
 
-  /** The finished frame as 8-bit RGB, rows from the top down. */
-  readRgb(): Uint8Array {
-    const { width, height } = this;
-    const rgba = new Uint8Array(width * height * 4);
-    this.renderer.readRenderTargetPixels(this.final, 0, 0, width, height, rgba);
-    // A frame is trusted only if the graphics side took every call of it: one refused draw is one thing missing.
+  /** A frame is trusted only if the graphics side took every call of it: one refused draw is one thing missing. Throws if not. */
+  checkGraphics(): void {
     const gl = this.renderer.getContext();
     if (gl.isContextLost()) throw new Error('The graphics context was lost while this frame was drawn: the frame is not trusted. Reload the page and draw it again.');
     const refused: string[] = [];
     for (let e = gl.getError(); e !== gl.NO_ERROR && refused.length < 8; e = gl.getError()) refused.push(`0x${e.toString(16)}`);
     if (refused.length) throw new Error(`The graphics side refused a call while this frame was drawn (WebGL error ${refused.join(', ')}): the frame is not trusted.`);
+  }
+
+  /** The largest side a buffer may have on this machine. */
+  get maxSide(): number {
+    return this.renderer.capabilities.maxTextureSize;
+  }
+
+  /** The finished frame as 8-bit RGB, rows from the top down. */
+  readRgb(): Uint8Array {
+    const { width, height } = this;
+    const rgba = new Uint8Array(width * height * 4);
+    this.renderer.readRenderTargetPixels(this.final, 0, 0, width, height, rgba);
+    this.checkGraphics();
     const rgb = new Uint8Array(width * height * 3);
     for (let y = 0; y < height; y += 1) {
       let src = (height - 1 - y) * width * 4;

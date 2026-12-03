@@ -5,11 +5,15 @@
 // the film are not built: every call that needs one of them says so in what it returns (`placeholder`,
 // `standIn`, `notBuilt`), and returns no number, camera, shot or event that was not computed.
 import { FixedClock } from '../core/clock.ts';
-import { finalSize, type ConfigFacts, type LoadedConfig } from '../core/config.ts';
+import { finalSize, type PageConfig, type PageData } from '../core/page-config.ts';
 import { FrameRenderer, type DrawableScene } from '../core/renderer.ts';
 import { isTierName, samplesOf, shutterSeconds, type TierName } from '../core/sampler.ts';
 import { nearest, presetList, type Preset } from './presets.ts';
-import { followDisplay, stopwatch } from './realtime.ts';
+import { afterRest, followDisplay, stopwatch } from './realtime.ts';
+import { fittedSize, WINDOW_CAPS, windowBuffer } from './window.ts';
+
+/** How long a window's size must rest before the buffers are made anew at it, in milliseconds. */
+const RESIZE_REST_MS = 150;
 
 export type Mode = 'live' | 'autopilot' | 'capture' | 'probe';
 export const MODES: readonly Mode[] = ['live', 'autopilot', 'capture', 'probe'];
@@ -32,8 +36,10 @@ export interface BuildFacts {
 }
 
 export interface StartOptions {
-  loaded: LoadedConfig;
-  facts: ConfigFacts;
+  /** The page's cut of the config, read strictly (src/core/page-config.ts). */
+  config: PageConfig;
+  /** What the whole config's check found at build time. */
+  page: PageData;
   build: BuildFacts;
   fail(text: string): never;
   /** The stand-in scene and the diagnostic views it can draw. The interface never imports it itself. */
@@ -73,7 +79,7 @@ async function sha256Hex(text: string): Promise<string | null> {
 }
 
 export async function startShowcase(o: StartOptions): Promise<void> {
-  const config = o.loaded.config;
+  const config = o.config;
   const params = new URLSearchParams(location.search);
   const note = (text: string) => console.warn(`showcase: ${text}`);
 
@@ -111,6 +117,36 @@ export async function startShowcase(o: StartOptions): Promise<void> {
   const clock = new FixedClock({ tickHz: config.clock.tickHz, physicsSubsteps: config.clock.physicsSubsteps, captureFps: config.clock.captureFps, maxCatchUpTicks: config.clock.maxCatchUpTicks });
   let format = { name: 'preview', width: config.formats.preview.width, height: config.formats.preview.height };
   renderer!.setSize(format.width, format.height);
+
+  // How the canvas is shown. In the modes a visitor sees (live, autopilot) the drawing fills the window and
+  // is drawn at the size it is shown. In capture and probe the picture keeps its fixed size and is fitted.
+  const fillsWindow = mode === 'live' || mode === 'autopilot';
+  const stage = canvas!.parentElement ?? document.body;
+  let buffersNew = true;
+  /** capture and probe: centred by the page's style, fitted inside the window, never larger than its own pixels. */
+  const fitToWindow = (): void => {
+    const shown = fittedSize(renderer!.width, renderer!.height, stage.clientWidth, stage.clientHeight, window.devicePixelRatio);
+    canvas!.style.width = `${shown.width}px`;
+    canvas!.style.height = `${shown.height}px`;
+  };
+  /** live and autopilot: the buffer follows the window. True where the buffers were made anew. */
+  const fillWindow = (): boolean => {
+    const cssWidth = stage.clientWidth;
+    const cssHeight = stage.clientHeight;
+    canvas!.style.width = '100%';
+    canvas!.style.height = '100%';
+    // A window of no size (a hidden tab on some machines): the buffers stay as they are until it has one.
+    if (!(cssWidth > 0) || !(cssHeight > 0)) return false;
+    const buffer = windowBuffer(cssWidth, cssHeight, window.devicePixelRatio, { ...WINDOW_CAPS, maxSide: renderer!.maxSide });
+    if (buffer.width === renderer!.width && buffer.height === renderer!.height && format.name === 'window') return false;
+    // setSize disposes the old targets before it makes the new ones; the scene's own follow at its next draw.
+    renderer!.setSize(buffer.width, buffer.height);
+    format = { name: 'window', width: buffer.width, height: buffer.height };
+    buffersNew = true;
+    return true;
+  };
+  if (fillsWindow) fillWindow();
+  else fitToWindow();
   let diagnostic: string | null = null;
   let take: (Take & { id: string | null }) | null = null;
   let lastRgb: Uint8Array | null = null;
@@ -145,6 +181,9 @@ export async function startShowcase(o: StartOptions): Promise<void> {
   const drawAt = (seconds: number, what: Record<string, unknown>): Record<string, unknown> => {
     renderer!.draw(scene, { time: seconds, samples: samplesOf(tierSamples()), shutter: shutter(), diagnostic });
     lastRgb = mode === 'capture' ? renderer!.readRgb() : null;
+    // Where no pixels are read back, the first frame in new buffers is checked all the same: a refused call is loud.
+    if (mode !== 'capture' && buffersNew) renderer!.checkGraphics();
+    buffersNew = false;
     lastRecord = {
       ...what,
       seconds,
@@ -164,7 +203,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     return lastRecord;
   };
 
-  const viewNames = () => [...Object.keys(config.views), 'testscene'];
+  const viewNames = () => [...config.views, 'testscene'];
 
   const showcase = {
     /** Resolves to info() when everything a frame needs is loaded. Set below. */
@@ -179,7 +218,8 @@ export async function startShowcase(o: StartOptions): Promise<void> {
         tickHz: config.clock.tickHz,
         physicsSubsteps: config.clock.physicsSubsteps,
         format: { ...format },
-        formats: { preview: config.formats.preview, sceneStill: config.formats.sceneStill, final },
+        window: fillsWindow ? { fills: true, cssWidth: stage.clientWidth, cssHeight: stage.clientHeight, devicePixelRatio: window.devicePixelRatio, caps: { ...WINDOW_CAPS } } : { fills: false },
+        formats: { preview: { ...config.formats.preview }, sceneStill: { ...config.formats.sceneStill }, final },
         tier: { name: tier, samples: tierSamples() },
         tiers: { rough: config.tiers.rough.samples, preview: config.tiers.preview.samples, film: config.tiers.film.samples },
         shutterSeconds: shutter(),
@@ -192,22 +232,23 @@ export async function startShowcase(o: StartOptions): Promise<void> {
           commit: o.build.commit,
           commitDirty: o.build.dirty,
           config: o.build.configSha256 ?? null,
-          layout: o.facts.files[config.world.layout.path] ?? null,
-          inventory: o.facts.files[config.world.inventory.path] ?? null,
+          layout: o.page.hashes.layout,
+          inventory: o.page.hashes.inventory,
         },
         versions: { ...o.build.versions },
         standIns: [{ part: scene.name, standsInFor: 'the whole world', flaggedIn: 'the standins view and every record of a drawn frame (standIn: true)' }],
         scene: scene.describe(),
         graphics: renderer!.describe(),
         take: take ? { id: take.id, preset: take.preset ?? preset, seed: take.seed ?? scene.seed, inputs: take.inputs?.length ?? 0, frames: take.frames ?? null } : null,
-        silentWorld: o.loaded.silentWorld,
-        warnings: o.loaded.warnings.map((w) => ({ ...w })),
+        silentWorld: o.page.silentWorld,
+        warnings: o.page.warnings.map((w) => ({ ...w })),
         notBuilt: { ...NOT_BUILT },
       };
     },
 
     /** A format by its name in the config (preview, sceneStill, final) or a size in real pixels. */
     setFormat(f: string | { width: number; height: number; name?: string }): Record<string, unknown> {
+      if (fillsWindow) throw new Error(`In ${mode} the drawing follows the window, so it takes no format. setFormat answers in capture and probe.`);
       let next: { name: string; width: number; height: number };
       if (typeof f === 'string') {
         if (f === 'preview') next = { name: f, width: config.formats.preview.width, height: config.formats.preview.height };
@@ -222,6 +263,8 @@ export async function startShowcase(o: StartOptions): Promise<void> {
       } else throw new Error('setFormat takes a format\'s name or a size { width, height } in whole pixels.');
       renderer!.setSize(next.width, next.height);
       format = next;
+      buffersNew = true;
+      fitToWindow();
       return { ...format };
     },
 
@@ -379,6 +422,8 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     }
   };
 
+  if (!fillsWindow) window.addEventListener('resize', fitToWindow);
+
   if (mode === 'capture') {
     clock.step(0);
     // Everything a frame needs is loaded before one is drawn: the first draw compiles every program.
@@ -424,15 +469,22 @@ export async function startShowcase(o: StartOptions): Promise<void> {
   }
 
   // live and autopilot: the ticks follow real time in whole ticks; a slow machine runs slow and never skips.
-  // The canvas keeps the picture's shape and is fitted to the window by the page (never enlarged past its pixels).
+  // The drawing fills the window. When the window's size has rested, the buffers are made anew at that size.
   clock.resume();
   if (mode === 'autopilot') note(NOT_BUILT.performer);
   drawAt(0, { kind: 'live' });
-  followDisplay((elapsed) => {
+  window.addEventListener('resize', afterRest(() => void fillWindow(), RESIZE_REST_MS));
+  const stop = followDisplay((elapsed) => {
     const ran = clock.follow(elapsed);
     if (ran > 0 || clock.followsRealTime) {
       const watch = stats ? stopwatch() : null;
-      drawAt(clock.seconds, { kind: mode });
+      try {
+        drawAt(clock.seconds, { kind: mode });
+      } catch (e) {
+        // A frame the graphics side refused is never shown as if it were whole: the drawing stops and says why.
+        stop();
+        o.fail(`Swamp Temple Expedition stopped drawing. ${(e as Error).message}`);
+      }
       if (watch) say(`${mode} · tick ${clock.tick} · ${tier} · ${renderer!.width}x${renderer!.height} · ${renderer!.lastFrame.calls} draws · ${renderer!.lastFrame.triangles} triangles · ${(watch() * 1000).toFixed(0)} ms a frame · stand-in scene`);
     }
   });

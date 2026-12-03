@@ -1,6 +1,5 @@
 declare module 'virtual:showcase-facts' {
-  export const rawConfig: unknown;
-  export const facts: import('./core/config.ts').ConfigFacts;
+  export const page: import('./core/page-config.ts').PageData;
   export const build: {
     commit: string | null;
     dirty: boolean | null;

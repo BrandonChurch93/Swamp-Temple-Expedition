@@ -298,11 +298,4 @@ export function loadConfig(raw: unknown, facts: ConfigFacts): LoadedConfig {
   };
 }
 
-/** The pixel size the final is made at, from film.finalResolution. Null where it reads "Ask before final render". */
-export function finalSize(config: ShowcaseConfig): { width: number; height: number } | null {
-  const text = config.film.finalResolution;
-  if (/4K/i.test(text)) return { width: 3840, height: 2160 };
-  if (/1440/.test(text)) return { width: 2560, height: 1440 };
-  if (/1080/.test(text)) return { width: 1920, height: 1080 };
-  return null;
-}
+export { finalSize } from './page-config.ts';
