@@ -124,6 +124,7 @@ The rows, one for each tool. Each cell is a short form of its block below, where
 - Kept sound (the model test): `model-test/C14.1.eleven_text_to_sound_v2`, made with `eleven_text_to_sound_v2`, Dec 3, 2026, 1:25 AM MT. Its record: `audio/records/C14.md`. The file is in the private sound repo and not in this one.
 - Kept sound (the model test): `model-test/M07.1.eleven_text_to_sound_v3`, made with `eleven_text_to_sound_v3`, Dec 3, 2026, 1:25 AM MT. Its record: `audio/records/M07.md`. The file is in the private sound repo and not in this one.
 - Kept sound (the model test): `model-test/M07.1.eleven_text_to_sound_v2`, made with `eleven_text_to_sound_v2`, Dec 3, 2026, 1:25 AM MT. Its record: `audio/records/M07.md`. The file is in the private sound repo and not in this one.
+- Kept sound (the model test): `model-test/A01.1.eleven_text_to_sound_v3`, made with `eleven_text_to_sound_v3`, Dec 3, 2026, 1:25 AM MT. Its record: `audio/records/A01.md`. The file is in the private sound repo and not in this one.
 
 ### Blender
 
