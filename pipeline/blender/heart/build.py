@@ -196,7 +196,7 @@ def export(objects, out, facts):
         table.append({'part': part, 'file': os.path.basename(file), 'materials': sorted({o.data.materials[0].name for o in mine}),
                       'triangles': sum(len(p.vertices) - 2 for o in mine for p in o.data.polygons), 'bytes': os.path.getsize(file)})
     json.dump({'unit': UNIT, 'seed': SEED, 'blender': bpy.app.version_string, 'frame': 'the frame of world/layout.json, metres, +y up; every file stands at its place with no pose',
-               'models': table, 'crown': facts}, open(os.path.join(out, 'models.json'), 'w', encoding='utf8'), indent=1)
+               'parts': table, 'crown': facts}, open(os.path.join(out, 'models.json'), 'w', encoding='utf8'), indent=1)
     return table
 
 def rough_solids(trunk_only=False):
