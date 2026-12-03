@@ -4,7 +4,7 @@ import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { readRawConfig } from '../../src/core/config-facts.ts';
 import { MAIN_HAND_SIDE, OTHER_HAND_SIDE } from '../../src/capture/hand-side.ts';
-import { HeadsetDevice, PAD_OF_SOURCE, readTracked, type FrameLike, type HeadsetNumbers, type Tracked, type TrackedHand } from '../../src/capture/headset.ts';
+import { HeadsetDevice, PAD_OF_SOURCE, readTracked, TURNS, type FrameLike, type HeadsetNumbers, type Tracked, type TrackedHand } from '../../src/capture/headset.ts';
 import type { Pose, TickInputs } from '../../src/walk/contract.ts';
 
 const ROOT = resolve(__dirname, '..', '..');
@@ -89,6 +89,10 @@ describe('the headset as a device, on written poses', () => {
     for (let i = 0; i < config.clock.tickHz; i += 1) turned += d.take(STILL).turnDeg;
     expect(turned).toBeCloseTo(-config.walk.turn.smoothDegreesPerSecond, 9);
     expect(() => new HeadsetDevice(numbers('glide'))).toThrow(/turns by "snap" or "smooth"/);
+    // The two ways have their names in one place, and the config's own way is one of them.
+    expect([...TURNS]).toContain(config.walk.turn.headset);
+    expect(TURNS.length).toBe(2);
+    for (const way of TURNS) expect(() => new HeadsetDevice(numbers(way))).not.toThrow();
   });
 
   it('reads a frame of a session by the layout WebXR gives a controller and a bare hand', () => {

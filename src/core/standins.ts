@@ -29,6 +29,11 @@ export interface StandInNumbers {
   greyBack01: number;
   /** The one grey of a sheet of water. */
   greyWater01: number;
+  /**
+   * The share of those greys that a rig which moves by itself is drawn with (engine.standInRigGreyShare01):
+   * a set of greys of its own, still one fixed flat grey for each face by its direction.
+   */
+  rigGreyShare01: number;
   /** How many flat sides a round stand-in is drawn with. */
   roundSides: number;
   /** The look of the words that float in the world. Left out, the words of a list are counted and not drawn. */
@@ -46,6 +51,12 @@ export interface WorldPicture {
   things: DrawList;
   /** The walker's eyes: the camera. */
   eyes: Pose;
+  /**
+   * The ids of the parts of the rigs that move by themselves at this tick (the creatures): the engine knows
+   * them by the folder their drawing lies in, and no folder writes anything for it. Their stand-ins are drawn
+   * in the rig's own set of greys, so that the walker tells them from the floor and the walls.
+   */
+  rigParts?: readonly string[];
   /** For `colliders`: the shapes that stop, and the walker's own round shape. */
   colliders?: readonly ColliderPicture[];
   walker?: { feet: Vec3; headY: number; widthM: number };
@@ -252,6 +263,8 @@ export class StandInWorld implements DrawableScene {
   private readonly marks = new THREE.Group();
   private readonly kept = new Map<string, Kept>();
   private picture: WorldPicture = { things: [], eyes: { p: [0, 0, 0], q: [0, 0, 0, 1] } };
+  /** The parts of the picture that are rigs which move by themselves. */
+  private rigs: ReadonlySet<string> = new Set();
   private marksOf: string | null = null;
   private marksStale = true;
   /** How many shapes were built since the start: a thing that only moves builds none. */
@@ -305,6 +318,7 @@ export class StandInWorld implements DrawableScene {
   /** Hands the drawer what stands at a tick. What it has built under a part and piece is kept and only moved. */
   show(picture: WorldPicture): void {
     this.picture = picture;
+    this.rigs = new Set(picture.rigParts ?? []);
     this.marksStale = true;
     const seen = new Set<string>();
     for (const thing of standInsOf(picture.things)) {
@@ -358,8 +372,12 @@ export class StandInWorld implements DrawableScene {
     const dim: Vec3 = [DIM, DIM, DIM];
     const waterGrey: Vec3 = [this.numbers.greyWater01, this.numbers.greyWater01, this.numbers.greyWater01];
     switch (view) {
-      case null:
-        return water ? { tint: waterGrey, flat: true, shown: true } : { tint: grey, flat: false, shown: true };
+      case null: {
+        if (water) return { tint: waterGrey, flat: true, shown: true };
+        // A rig that moves by itself has a set of greys of its own: the grey of each face's direction, times one share.
+        const share = this.numbers.rigGreyShare01;
+        return { tint: this.rigs.has(thing.part) ? [share, share, share] : grey, flat: false, shown: true };
+      }
       case 'standins':
         return { tint: thing.standIn ? MARK_STANDIN : grey, flat: false, shown: true };
       case 'ids':
@@ -467,6 +485,8 @@ export class StandInWorld implements DrawableScene {
       things: this.picture.things.length,
       standIns: flagged.length,
       standInParts: parts,
+      // The parts drawn in the set of greys of a rig that moves by itself, as the picture names them.
+      rigParts: [...this.rigs],
       words: this.picture.things.filter((t) => t.is === 'words').length,
       wordsDrawn: this.words ? this.words.drawn() : [],
       wordsFilled: this.words ? this.words.filled : 0,
