@@ -848,12 +848,15 @@ describe('the world on the page', () => {
       expect(got.state.standIn).toBe(false);
     } else expect(got.notBuilt.things).toBeUndefined();
     // The rigs that move by themselves: where a creature's folder holds a drawing, the site names the parts of it to
-    // the drawer, each one a part that stands in the picture, and the rooms' and the hands' parts are not among them.
+    // the drawer, each one a part that stands in the picture as a stand-in or as a built model, and the rooms' and the
+    // hands' parts are not among them.
     const creatures = rootPath('src', 'creatures');
     const rigFolders = readdirSync(creatures, { withFileTypes: true }).filter((entry) => entry.isDirectory() && existsSync(join(creatures, entry.name, 'draw.ts')));
     expect(got.scene.rigParts.length > 0).toBe(rigFolders.length > 0);
-    expect(got.scene.rigParts.filter((part) => !got.scene.standInParts.includes(part))).toEqual([]);
-    if (got.world.drawings.length > rigFolders.length) expect(got.scene.rigParts.length).toBeLessThan(got.scene.standInParts.length);
+    // A rig's part is a stand-in's or a built model's (the lead's ruling of 11:18 AM MT, Dec 3, 2026: a rig's part may be a built model).
+    const partsDrawn = [...new Set([...got.scene.standInParts, ...got.scene.modelParts])];
+    expect(got.scene.rigParts.filter((part) => !partsDrawn.includes(part))).toEqual([]);
+    if (got.world.drawings.length > rigFolders.length) expect(got.scene.rigParts.length).toBeLessThan(partsDrawn.length);
     expect(got.state.tick).toBe(30);
     expect(got.state.walker.head.p.length).toBe(3);
     expect(got.state.preset).toBe(START_PRESET);
@@ -1058,6 +1061,18 @@ describe('the world on the page', () => {
     expect(lit.record.drawCalls).toBe(bare.record.drawCalls + 1);
     expect(lit.record.triangles).toBe(bare.record.triangles + 2);
     expect(lit.said.filter((line) => !line.includes('silent-world'))).toEqual([]);
+    // The page names the parts that stand in the picture as built models, apart from the stand-ins' parts.
+    expect(lit.scene.modelParts).toEqual([SMALL_MODEL.part]);
+    expect(bare.scene.modelParts).toEqual([]);
+    expect(lit.scene.standInParts).not.toContain(SMALL_MODEL.part);
+    // A rig that moves by itself may hand in a built model for its part (the lead's ruling of 11:18 AM MT, Dec 3, 2026):
+    // the page names the part as a rig's and as a built model's, and the model is drawn as the model it is, pixel for pixel.
+    const rigged = await drawn({ [MODEL_WORD.key]: file('straight'), [MODEL_WORD.far]: far, [MODEL_WORD.dome]: dome, [RIG_WORD.key]: RIG_WORD.model });
+    expect(rigged.scene.rigParts).toEqual([SMALL_MODEL.part]);
+    expect(rigged.scene.modelParts).toEqual([SMALL_MODEL.part]);
+    expect(rigged.scene.modelsDrawn).toEqual(lit.scene.modelsDrawn);
+    expect(rigged.rgb.equals(lit.rgb)).toBe(true);
+    expect(lit.scene.rigParts).toEqual([]);
     // Where the picture changed is where the sheet stands: a good share of the picture, and not the whole of it.
     const changed = [];
     for (let i = 0; i < lit.rgb.length; i += 3) if (lit.rgb[i] !== bare.rgb[i] || lit.rgb[i + 1] !== bare.rgb[i + 1] || lit.rgb[i + 2] !== bare.rgb[i + 2]) changed.push(i);
