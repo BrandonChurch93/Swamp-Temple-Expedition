@@ -1,0 +1,87 @@
+// The sampler (kit/05-ARCHITECTURE.md, Determinism, Tiers). rough is one sample; preview and film
+// average more samples a frame over pixel, lens and shutter. The samples are accumulated in linear
+// light by the renderer, and the grade is applied once after.
+// The offsets are fixed sequences: the same tier gives the same samples on every machine, every day.
+
+export interface TierNumbers {
+  samples: number;
+}
+
+export interface Sample {
+  index: number;
+  count: number;
+  /** Offset inside the pixel, each in [-0.5, 0.5). */
+  pixel: [number, number];
+  /** A point on the lens disc, radius at most 1. */
+  lens: [number, number];
+  /** Where in the open shutter this sample is taken, in [0, 1). */
+  shutter: number;
+  /** A number in [0, 1) for the sample's own noise (the march through the fog starts here). */
+  dither: number;
+  /** Each sample's share of the frame. */
+  weight: number;
+}
+
+/** The radical inverse of i in a base: the Halton sequence. */
+export function halton(i: number, base: number): number {
+  let f = 1;
+  let r = 0;
+  let n = i;
+  while (n > 0) {
+    f /= base;
+    r += f * (n % base);
+    n = Math.floor(n / base);
+  }
+  return r;
+}
+
+/** The samples of one frame at a tier with that many samples. One sample sits at the pixel's middle with the shutter's start. */
+export function samplesOf(count: number): Sample[] {
+  if (!Number.isInteger(count) || count < 1) throw new Error(`A tier needs a whole number of samples, 1 or more; got ${String(count)}.`);
+  const out: Sample[] = [];
+  for (let i = 0; i < count; i += 1) {
+    if (count === 1) {
+      out.push({ index: 0, count, pixel: [0, 0], lens: [0, 0], shutter: 0, dither: 0.5, weight: 1 });
+      continue;
+    }
+    const px = halton(i + 1, 2) - 0.5;
+    const py = halton(i + 1, 3) - 0.5;
+    // The lens: a disc filled evenly, from two further bases.
+    const r = Math.sqrt(halton(i + 1, 5));
+    const a = 2 * Math.PI * halton(i + 1, 7);
+    // The shutter: one sample in each equal slice of the open time, the slices taken in a mixed order.
+    const slice = (i * 7 + 3) % count;
+    const shutter = (slice + halton(i + 1, 11)) / count;
+    out.push({
+      index: i,
+      count,
+      pixel: [px, py],
+      lens: [r * Math.cos(a), r * Math.sin(a)],
+      shutter,
+      dither: halton(i + 1, 13),
+      weight: 1 / count,
+    });
+  }
+  return out;
+}
+
+export type TierName = 'rough' | 'preview' | 'film';
+export const TIER_NAMES: readonly TierName[] = ['rough', 'preview', 'film'];
+
+export function isTierName(name: unknown): name is TierName {
+  return typeof name === 'string' && (TIER_NAMES as readonly string[]).includes(name);
+}
+
+/** How long the shutter is open, in seconds, for a frame rate and a shutter angle. */
+export function shutterSeconds(fps: number, shutterDegrees: number): number {
+  return (shutterDegrees / 360) / fps;
+}
+
+/** Accumulates samples in linear light on plain numbers: what the renderer does on the graphics side. Used by tests. */
+export function accumulateLinear(samples: readonly number[][], weights: readonly number[]): number[] {
+  const out = new Array(samples[0].length).fill(0);
+  for (let s = 0; s < samples.length; s += 1) {
+    for (let i = 0; i < out.length; i += 1) out[i] += samples[s][i] * weights[s];
+  }
+  return out;
+}
