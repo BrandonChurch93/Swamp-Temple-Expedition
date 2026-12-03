@@ -14,6 +14,7 @@ import { Random } from '../core/random.ts';
 import { passMaterial, type DrawableScene, type FrameRenderer, type GradeNumbers, type SampleContext } from '../core/renderer.ts';
 import { trianglesOf, type WorldPicture } from '../core/standins.ts';
 import type { LookNumbers, Triple } from './look.ts';
+import { cutCards, cutOfSample } from './maps.ts';
 import { surfaceMaterial } from './surfaces.ts';
 
 /** What the look of the outside is made from, beside the look's numbers. */
@@ -1012,6 +1013,20 @@ export class OutsideLook implements DrawableScene {
     const r = ctx.frame.renderer;
     const camera = ctx.camera;
     if (this.shadowStale) this.castShadows(r);
+    // The cards of the world (a maker's sheets with alpha) are cut where this sample of the frame cuts, after the
+    // shadow's map is drawn with the one cut, and stand at the one cut again when the sample is drawn.
+    const uncut = cutCards(this.world, cutOfSample(ctx.sample.index, ctx.sample.count, this.facts.look.surfaces.sheets.alphaCut01));
+    try {
+      this.drawCut(ctx);
+    } finally {
+      uncut();
+    }
+  }
+
+  /** One sample of the outside, its cards cut already: the mirror, the world, the fog. */
+  private drawCut(ctx: SampleContext): void {
+    const r = ctx.frame.renderer;
+    const camera = ctx.camera;
     if (ctx.diagnostic !== null && ctx.diagnostic !== LIGHT_VIEW) throw new Error(`The look of the outside cannot draw the view "${ctx.diagnostic}".`);
     this.setGroups(ctx.diagnostic === LIGHT_VIEW ? (this.alone ?? this.facts.groups.sun) : this.alone);
     const shadowTexture = this.sun.shadow.map ? this.sun.shadow.map.depthTexture : null;

@@ -83,6 +83,34 @@ export interface ReadSheets {
   height: THREE.Texture | null;
 }
 
+/** The mark on the material of a card: its sheet's alpha is how much of the card is there, a share and not one edge. */
+const CARD = 'lookCard';
+
+/**
+ * Where one sample of a frame cuts a card's alpha. The samples of a frame cut at even steps between 0 and 1, so the
+ * share of them that a place of the sheet passes is that place's alpha: a strand thinner than a pixel stays a thin
+ * strand, where one cut for all would make it a lump or nothing. A frame of one sample cuts at the look's one cut.
+ */
+export function cutOfSample(index: number, count: number, one: number): number {
+  return count <= 1 ? one : (index + 0.5) / count;
+}
+
+/** Sets the cut of every card under a root, and hands back the way to put each as it was. */
+export function cutCards(root: THREE.Object3D, cut: number): () => void {
+  const were: [THREE.Material, number][] = [];
+  root.traverse((o) => {
+    const own = (o as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined;
+    for (const material of Array.isArray(own) ? own : own ? [own] : []) {
+      if (material.userData[CARD] !== true || were.some(([m]) => m === material)) continue;
+      were.push([material, material.alphaTest]);
+      material.alphaTest = cut;
+    }
+  });
+  return () => {
+    for (const [material, was] of were) material.alphaTest = was;
+  };
+}
+
 /** Puts the read sheets on a surface of the look: the colour under its moss and wet, the normal and the height in place of its made grain. */
 export function laySheets(material: THREE.MeshStandardMaterial, entry: SheetEntry, read: ReadSheets, numbers: SheetNumbers): void {
   const { colour, normal, height } = read;
@@ -100,6 +128,7 @@ export function laySheets(material: THREE.MeshStandardMaterial, entry: SheetEntr
       // A card: cut by the sheet's alpha, seen from both sides, and its shadow cut the same way.
       material.alphaTest = numbers.alphaCut01;
       material.side = THREE.DoubleSide;
+      material.userData[CARD] = true;
     }
   }
   if (normal) {
