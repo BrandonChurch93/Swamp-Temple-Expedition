@@ -6,7 +6,7 @@ import { spawnSync } from 'node:child_process';
 import { rootPath } from '../../tools/lib/config.mjs';
 import { FACTS, bracketCalls, limitFor, modelTestCalls, testListCalls, cueOf } from '../../pipeline/sound/lib/plan.mjs';
 import { OUTCOME, STOP_MARK, ledgerFaults, runningTotal } from '../../pipeline/sound/lib/ledger.mjs';
-import { buy, dryRun, refusalBeforeAnyCall, textFaults } from '../../pipeline/sound/lib/buy.mjs';
+import { buy, dryRun, refusalBeforeAnyCall, textFaults, CHARGED_FROM } from '../../pipeline/sound/lib/buy.mjs';
 import { config, cues, promptOf, copyOf, fakePorts, goodAnswer, firstFormat } from './helpers.mjs';
 
 const el = config.elevenlabs;
@@ -68,7 +68,24 @@ describe('the one rule for every paid call', () => {
     await run(calls, ports);
     const last = ports.ledger.read().at(-1);
     expect(last.charged_credits).toBe(String(calls[0].planned));
-    expect(last.note).toMatch(/reported no cost: the planned credits are booked/);
+    expect(last.note).toContain(CHARGED_FROM.plan);
+    expect(last.note).toMatch(/reported no cost, so the planned credits are booked/);
+  });
+
+  it('says on every closed row where its charged figure came from, and gives one line for a row taken from the plan', async () => {
+    // Addendum 005, rule 29: header, account or plan; the account is never read for a figure.
+    const told = fakePorts({ answers: (c, f) => goodAnswer(c, f, { cost: 16 }) });
+    const a = await run(price(), told);
+    expect(told.ledger.read().at(-1).note).toContain(CHARGED_FROM.header);
+    expect(a.lines.filter((l) => /taken from the plan/.test(l))).toEqual([]);
+    const calls = model().slice(2, 3);
+    const untold = fakePorts({ answers: (c, f) => goodAnswer(c, f, { cost: null }), rows: [row({ cue_file: 'a', model: calls[0].model })] });
+    const b = await run(calls, untold);
+    const lines = b.lines.filter((l) => /taken from the plan/.test(l));
+    expect(lines).toHaveLength(1);
+    expect(lines[0]).toMatch(/^FOR THE MANAGER: /);
+    expect(lines[0]).toContain(calls[0].take);
+    for (const r of [...told.ledger.read(), ...untold.ledger.read().slice(1)]) expect(r.note).toMatch(/charged figure from: (header|plan)/);
   });
 
   it('commits and pushes each cue before the next is started, and does not buy a kept clip twice', async () => {
@@ -145,6 +162,16 @@ describe('the refusals, each before any call', () => {
     const two = bracket(); two[0].text = '[spider hiss][a dry rasping threat]';
     expect(await refused({}, {}, two)).toMatch(/one bracket tag, one space and three full stops/);
   });
+  it('a text that holds the word undefined or null (addendum 005, rule 26)', async () => {
+    for (const word of ['undefined', 'null', 'Undefined', 'NULL']) {
+      const a = price(); a[0].text = `${a[0].text} ${word}`;
+      expect(await refused({}, {}, a)).toMatch(/holds "undefined" or "null"/);
+      const b = bracket(); b[0].text = `[${word}] ...`;
+      expect(await refused({}, {}, b)).toMatch(/holds "undefined" or "null"/);
+    }
+    // A word that only holds those letters is no fault.
+    expect(textFaults({ ...price()[0], text: price()[0].text.replace(/\.\s/, ' with a nullified echo. ') }, config, cues).join()).not.toMatch(/undefined/);
+  });
 });
 
 describe('the test list is not bought', () => {
@@ -194,6 +221,11 @@ describe('a call the service refuses with nothing charged', () => {
     expect(rows.map((r) => r.outcome)).toEqual([OUTCOME.refused, OUTCOME.failed, OUTCOME.kept]);
     expect(rows[0].charged_credits).toBe('0');
     expect(rows[0].note).toMatch(/HTTP 400, nothing charged, no retry used up/);
+    // Nothing that describes an account goes into the repo (addendum 004, rule 18): the service's own
+    // words are said to the lead and are in no row of the ledger.
+    for (const r of rows) { expect(r.note).not.toContain('output_format_not_allowed'); expect(r.note).not.toContain('server error'); }
+    expect(ports.log.join('\n')).toContain('output_format_not_allowed');
+    expect(ports.log.join('\n')).toContain('server error');
     expect(ports.calls.map((c) => c.format)).toEqual([el.soundFormats[0], el.soundFormats[1], el.soundFormats[1]]);
     expect(ledgerFaults(rows)).toEqual([]);
   });

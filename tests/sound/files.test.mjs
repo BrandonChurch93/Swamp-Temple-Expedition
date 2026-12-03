@@ -6,7 +6,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { FACTS, formatShape } from '../../pipeline/sound/lib/plan.mjs';
 import { writeTake, wavBytes, readWav } from '../../pipeline/sound/lib/wav.mjs';
-import { checkFile, checkSound } from '../../pipeline/sound/lib/checks.mjs';
+import { checkFile, checkSound, turnUpMaxOf } from '../../pipeline/sound/lib/checks.mjs';
 import { config, tonePcm, workDir, firstFormat, rateOf } from './helpers.mjs';
 
 const el = config.elevenlabs;
@@ -111,6 +111,18 @@ describe('the 20 dB rule: a take that needs more than 20 dB of turn-up fails', (
     const loud = written({ api: 'sound', channels: 2, seconds: asked, peak: peakFor(18) }).checks;
     expect(resultOf(loud, 'turn-up').pass).toBe(true);
     expect(loud.passed).toBe(true);
+  });
+
+  it('takes the bound from elevenlabs.checks.maxTurnUpDb once the config holds it (addendum 005, rule 31)', () => {
+    expect(turnUpMaxOf(config).db).toBe(config.elevenlabs.checks.maxTurnUpDb ?? FACTS.turnUpMaxDb);
+    const tighter = JSON.parse(JSON.stringify(config));
+    tighter.elevenlabs.checks.maxTurnUpDb = 12;
+    expect(turnUpMaxOf(tighter)).toEqual({ db: 12, from: 'elevenlabs.checks.maxTurnUpDb' });
+    const frames = Math.round(rateOf(firstFormat) * asked);
+    const sound = { sampleRate: rateOf(firstFormat), frames, channels: [Float32Array.from({ length: frames }, (_, i) => peakFor(14) * Math.sin(i / 20))] };
+    const row = { seconds: asked, type: 'shot' };
+    expect(checkSound(sound, row, tighter).failed).toContain('turn-up');
+    expect(checkSound(sound, row, config).failed).not.toContain('turn-up');
   });
 });
 

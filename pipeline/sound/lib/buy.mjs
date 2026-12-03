@@ -8,6 +8,13 @@
 //
 // Everything that reaches outside is a port, so the tests run this file with no network.
 import { FACTS, limitFor, soundTestApproved, bracketTextFaults, cueOf } from './plan.mjs';
+
+// Where a row's charged figure came from (addendum 005, rule 29). No figure of the account is read, so none comes from there.
+export const CHARGED_FROM = Object.freeze({
+  header: 'charged figure from: header',
+  plan: 'charged figure from: plan',
+  refusal: 'charged figure from: the refusal itself, which reported no cost',
+});
 import { OUTCOME, STOP_MARK, isOpen, runningTotal } from './ledger.mjs';
 import { promptFaults } from './prompts.mjs';
 
@@ -16,6 +23,8 @@ const blank = (t) => typeof t !== 'string' || t.trim() === '';
 // What is wrong with the text of a call, by its kind. None when it may be sent.
 export function textFaults(call, config, cues) {
   if (blank(call.text)) return ['the text is empty'];
+  // Addendum 005, rule 26: a text that holds the word undefined or null is a fault of the build's own script.
+  if (/\b(undefined|null)\b/i.test(call.text)) return ['the text holds "undefined" or "null"'];
   if (call.api === 'speech') return bracketTextFaults(call.text, cueOf(cues, call.id), config);
   return promptFaults(call.text, config);
 }
@@ -69,7 +78,7 @@ export async function buy({ calls, config, cues, ports, row = 1 }) {
   let rows = ports.ledger.read();
   if (rows.some(isOpen)) {
     rows = rows.map((r) => (isOpen(r)
-      ? { ...r, charged_credits: r.planned_credits, outcome: OUTCOME.cutOff, note: `${r.note}; the call was cut off and its charge cannot be told: the planned credits are booked (closed ${ports.now()})` }
+      ? { ...r, charged_credits: r.planned_credits, outcome: OUTCOME.cutOff, note: `${r.note}; ${CHARGED_FROM.plan}: the call was cut off and its charge cannot be told, so the planned credits are booked (closed ${ports.now()})` }
       : r));
     ports.ledger.write(rows);
   }
@@ -132,7 +141,8 @@ export async function buy({ calls, config, cues, ports, row = 1 }) {
       if (good) {
         const told = typeof answer.cost === 'number' && Number.isFinite(answer.cost);
         const charged = told ? answer.cost : call.planned;
-        let note = `${open.note}; ${told ? 'charged as the answer of the call itself reports' : 'the answer reported no cost: the planned credits are booked'}`;
+        let note = `${open.note}; ${told ? `${CHARGED_FROM.header}: charged as the answer of the call itself reports` : `${CHARGED_FROM.plan}: the answer reported no cost, so the planned credits are booked`}`;
+        if (!told) out.lines.push(`FOR THE MANAGER: the ledger row of ${call.take} is taken from the plan (${call.planned} credits): the answer of the call reported no cost.`);
         let stopWhy = null;
         if (call.api === 'sound' && !rows.some((r) => r.model === call.model && r.outcome === OUTCOME.kept)) {
           // The price test: the first kept call on each sound model against the stated price.
@@ -172,9 +182,9 @@ export async function buy({ calls, config, cues, ports, row = 1 }) {
         const isSoundModel = call.api === 'sound' && about === 'model' && call.model === el.soundModel;
         close({
           charged_credits: '0', outcome: OUTCOME.refused,
-          note: `${open.note}; HTTP ${answer.status}, nothing charged, no retry used up; the service's words: ${words}${isSoundModel ? `; ${STOP_MARK} the account refuses elevenlabs.soundModel: no further sound call is made` : ''}`,
+          note: `${open.note}; HTTP ${answer.status}, nothing charged, no retry used up; ${typeof answer.cost === 'number' ? CHARGED_FROM.header : CHARGED_FROM.refusal}; the refusal is about: ${about || 'something else'}; the service's own words are kept out of this repo and go to the lead${isSoundModel ? `; ${STOP_MARK} the account refuses elevenlabs.soundModel: no further sound call is made` : ''}`,
         });
-        ports.say(`${call.take}: HTTP ${answer.status}, nothing charged; a ledger row of its own with 0 charged`);
+        ports.say(`${call.take}: HTTP ${answer.status}, nothing charged; a ledger row of its own with 0 charged. The service's own words: ${words}`);
         ports.afterCue({ call, file: null });
         if (about === 'format' && formatAt + 1 < formats.length) { formatAt += 1; continue; }
         if (call.api === 'speech') {
@@ -198,8 +208,10 @@ export async function buy({ calls, config, cues, ports, row = 1 }) {
       const told = typeof answer.cost === 'number' && Number.isFinite(answer.cost);
       close({
         charged_credits: String(told ? answer.cost : call.planned), outcome: OUTCOME.failed,
-        note: `${open.note}; a failed call (HTTP ${answer.status || 'none'}): ${String(answer.words || '').replace(/\s+/g, ' ').slice(0, 300)}; ${told ? 'charged as the answer reports' : 'its charge cannot be told: the planned credits are booked'}`,
+        note: `${open.note}; a failed call (HTTP ${answer.status || 'none'}); ${told ? `${CHARGED_FROM.header}: charged as the answer reports` : `${CHARGED_FROM.plan}: its charge cannot be told, so the planned credits are booked`}`,
       });
+      ports.say(`${call.take}: a failed call (HTTP ${answer.status || 'none'}). The service's own words: ${String(answer.words || '').replace(/\s+/g, ' ').slice(0, 300)}`);
+      if (!told) out.lines.push(`FOR THE MANAGER: the ledger row of ${call.take} is taken from the plan (${call.planned} credits): the call failed and its answer reported no cost.`);
       ports.afterCue({ call, file: null });
       if (retries > 0) { retries -= 1; ports.say(`${call.take}: the call failed; one retry (elevenlabs.callRetries)`); continue; }
       return stop(`${call.take}: the call failed and its retry is used up: ${answer.words}`);
