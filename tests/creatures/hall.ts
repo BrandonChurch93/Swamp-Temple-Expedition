@@ -7,6 +7,7 @@ import { readWalkSources } from '../../src/walk/sources-node.ts';
 import { makeState, makeWorld, slotOf, stepState, stillInputs } from '../../src/walk/state.ts';
 import { flatFloor, idleSystem } from '../../src/walk/testworld.ts';
 import { systems } from '../../src/creatures/systems.ts';
+import { systems as handsSystems } from '../../src/hands/systems.ts';
 import { SPIDER, spiderNumbers, type SpiderSlot } from '../../src/creatures/spider/rig.ts';
 
 export const ROOT = fileURLToPath(new URL('../..', import.meta.url));
@@ -28,7 +29,8 @@ export function hallWorld(apart: boolean): World {
   });
   const floor = flatFloor({ x: n.fight[0], y: n.floorY, z: n.fight[2] }, HALL.floorM);
   const ground: Ground = { ...floor, places: [place(n.states.rears, 0), place(n.states.opening, apart ? HALL.placeAlongM : 0)] };
-  return makeWorld(sources, [idleSystem('test hall', ground), ...systems]);
+  // The hands' own system stands in the hall with the creatures': the spider reads the swing and the light from what the hands hand over.
+  return makeWorld(sources, [idleSystem('test hall', ground), ...handsSystems, ...systems]);
 }
 
 /** How the walker is driven in one tick of a test. */

@@ -62,6 +62,8 @@ export interface SpiderSlot {
   /** True while the hand with the machete swings within the hit's reach, and while the lantern is held up to it as it stands reared: an act is reported as that begins. */
   near: boolean;
   lit: boolean;
+  /** Where the middle of the machete's blade was at the tick before, to tell a swing from a blade that rests; null while no hand held it. */
+  blade: Vec3 | null;
 }
 
 /** The spider's numbers: the config's and world/layout.json's, read once for a world. */
@@ -412,7 +414,7 @@ export function standing(world: World, action: SpiderAction, tick: number, body:
     const home = homeOf(world, n, body, leg);
     feet.push({ p: home, from: home, to: home, began: -1 });
   }
-  return { action, since: tick, from: noCarry(n), dropAt: -1, own: false, catches: false, body: { p: [body.p[0], body.p[1], body.p[2]], yawDeg: body.yawDeg }, cameM, feet, near: false, lit: false };
+  return { action, since: tick, from: noCarry(n), dropAt: -1, own: false, catches: false, body: { p: [body.p[0], body.p[1], body.p[2]], yawDeg: body.yawDeg }, cameM, feet, near: false, lit: false, blade: null };
 }
 
 /** The way from one point to another on the floor, as a heading; the fallback where they are the same. */
