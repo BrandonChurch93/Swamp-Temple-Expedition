@@ -5,13 +5,16 @@ import { describe, expect, it } from 'vitest';
 import type { Words } from '../core/draw.ts';
 import { lineWidth } from '../core/letters.ts';
 import { wordsFont } from '../core/words-font.ts';
+import { handAtRest, type HandRestKeys } from '../capture/hand-rest.ts';
 import type { Pose, Vec3 } from '../walk/contract.ts';
+import { headingOf, quatOfYaw } from '../walk/geometry.ts';
 import type { ToolRow } from '../walk/types.ts';
 import { wordsPlace } from '../walk/words.ts';
 import { drawing } from './draw.ts';
 import { HAND_NAMES, buildOf, letterHeightOf, type HandName } from './numbers.ts';
-import { apart, foundPose, gripPoint, sizeOf, topOfThing } from './places.ts';
-import { lineLengthM, shutWay, wordsOf, type FarWords, type Message } from './messages.ts';
+import { apart, foundPose, gripPoint, sizeOf, solidOf, topOfThing } from './places.ts';
+import { lineLengthM, linePoints, shutWay, wordsOf, type FarWords, type Message } from './messages.ts';
+import { before, foundRound, readFrom } from './sight.ts';
 import { Walk, sources, ticksUntil, withLetterHeight } from './testing.ts';
 
 const items = sources.config.messages.items as readonly { thing: string; take: string; dropped: string; leftBehind: string }[];
@@ -47,16 +50,14 @@ describe('the words that tell the walker to take a thing', () => {
       const pose = foundPose(w.world, tool);
       expect(m.text).toBe(item.take);
       expect(m.showing).toBe(true);
-      // Near its thing: above a thing that stands, beside one that hangs.
+      // Beside its thing and never above it (the lead's ruling of 4:31 AM MT): at the height where a hand takes
+      // it, its near end hands.build.wordsBesideM clear of the thing.
       const at = m.at as Vec3;
-      if (m.floats === 'above') {
-        expect([at[0], at[2]]).toEqual([pose.p[0], pose.p[2]]);
-        expect(at[1]).toBeCloseTo(topOfThing(w.world, tool, pose) + buildOf(w.world).wordsAboveM, 9);
-      } else {
-        expect(m.floats).toBe('beside');
-        expect(at[1]).toBe(pose.p[1]);
-        expect(Math.hypot(at[0] - pose.p[0], at[2] - pose.p[2])).toBeCloseTo(sizeOf(w.world, tool)[0] / 2 + buildOf(w.world).wordsBesideM + lineLengthM(w.world, m.text) / 2, 9);
-      }
+      const takenAt = gripPoint(w.world, tool, pose);
+      expect(m.floats).toBe('beside');
+      expect(at[1]).toBe(takenAt[1]);
+      expect(at[1]).toBeLessThanOrEqual(topOfThing(w.world, tool, pose));
+      expect(Math.hypot(at[0] - takenAt[0], at[2] - takenAt[2])).toBeCloseTo(foundRound(w.world, tool).radiusM + buildOf(w.world).wordsBesideM + lineLengthM(w.world, m.text) / 2, 9);
     }
     // The things found later on the way get no words to take them.
     for (const item of later) expect(w.hands.messages.some((m) => m.id === `${item.thing}.take`)).toBe(false);
@@ -71,6 +72,62 @@ describe('the words that tell the walker to take a thing', () => {
     // Put away and held again, they stay gone.
     w.wait(3);
     expect(shown(w)).toEqual([]);
+  });
+
+  it('stand beside their thing as the walker sees them from where he reads them: neither hides its thing, and no solid, thing or hand at rest hides either', () => {
+    const w = new Walk();
+    const tools = items.map((i) => toolOf(w, i.thing));
+    const engine = (sources.config as unknown as { engine: HandRestKeys }).engine;
+    const handM = Math.hypot(...buildOf(w.world).handSizeM) / 2;
+    /** How near the way from the eyes to a point passes a place. */
+    const passes = (eyes: Vec3, point: Vec3, place: Vec3): number => {
+      const d = [point[0] - eyes[0], point[1] - eyes[1], point[2] - eyes[2]];
+      const e = [place[0] - eyes[0], place[1] - eyes[1], place[2] - eyes[2]];
+      const t = Math.min(1, Math.max(0, (d[0] * e[0] + d[1] * e[1] + d[2] * e[2]) / (d[0] * d[0] + d[1] * d[1] + d[2] * d[2])));
+      return Math.hypot(e[0] - d[0] * t, e[1] - d[1] * t, e[2] - d[2] * t);
+    };
+    for (const [i, item] of items.entries()) {
+      const tool = tools[i];
+      const m = message(w, `${item.thing}.take`);
+      const at = m.at as Vec3;
+      const round = foundRound(w.world, tool);
+      const takenAt = gripPoint(w.world, tool, foundPose(w.world, tool));
+      // Where the words are read from: on the way in, at reading distance from the thing or at the path's start.
+      const read = readFrom(w.world, tool);
+      const start = solidOf(w.world, tool)?.area.path[0].p as number[];
+      const far = Math.hypot(read[0] - takenAt[0], read[2] - takenAt[2]);
+      if (read[0] !== start[0] || read[2] !== start[2]) expect(far).toBeCloseTo(w.world.table.numbers.readDistanceM, 9);
+      else expect(far).toBeLessThanOrEqual(w.world.table.numbers.readDistanceM);
+      // From there, and from where the walk starts (the eyes of the first still).
+      const heads: Pose[] = [{ p: read, q: quatOfYaw(headingOf(takenAt[0] - read[0], takenAt[2] - read[2])) }, w.state.walker.head];
+      for (const head of heads) {
+        const eyes = head.p;
+        const points = linePoints(w.world, at, eyes, m.text);
+        expect(points.length).toBeGreaterThan(2);
+        for (const p of points) {
+          // No solid of the area (the post among them) and no thing that waits stands before the words.
+          expect(before(w.world, tool, tools, eyes, p), `${m.id} from ${eyes.join(' ')}`).toEqual([]);
+          // No hand at rest stands before them.
+          for (const hand of HAND_NAMES) expect(passes(eyes, p, handAtRest(hand, head, engine).p), `${m.id} behind the ${hand} hand`).toBeGreaterThan(handM);
+          // The words stand before no thing that waits: the way to each thing's top, grip and foot passes clear of the line.
+          for (const other of tools) {
+            const r = foundRound(w.world, other);
+            const g = gripPoint(w.world, other, foundPose(w.world, other));
+            for (const y of [r.top, g[1], r.low]) expect(passes(eyes, [r.x, y, r.z], p), `${m.id} before the ${other.name}`).toBeGreaterThan(letterHeightOf(w.world) / 2);
+          }
+        }
+        // Beside, as he sees it: the whole line lies to one side of the way he looks at the thing, clear of it.
+        const look = [takenAt[0] - eyes[0], takenAt[2] - eyes[2]];
+        const sides = points.map((p) => (look[0] * (p[2] - eyes[2]) - look[1] * (p[0] - eyes[0])) / Math.hypot(look[0], look[1]));
+        expect(Math.min(...sides.map(Math.abs))).toBeGreaterThan(round.radiusM);
+        expect(new Set(sides.map(Math.sign)).size).toBe(1);
+      }
+    }
+    // The words of one thing stay where they are when a hand takes another.
+    const were = items.map((i) => message(w, `${i.thing}.take`).at);
+    dock(w);
+    grip(w, HAND_NAMES[0], items[0].thing);
+    expect(items.map((i) => message(w, `${i.thing}.take`).at)).toEqual(were);
   });
 
   it('lie across no thing the walker must take: not their own, not another', () => {
