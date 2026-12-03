@@ -409,11 +409,54 @@ describe('the world on the page', () => {
     expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
   });
 
+  test('the set-back points are presets by the names the walk gives them: listed, taken from the address and named by a take, and not built where no floor lies', async () => {
+    // The names, from the walk's own code and the repo's sources: none is written here. The walk's code is loaded
+    // here and not at the head of the file, so that this file starts as light as it did.
+    const { readWalkSources } = await import('../../src/walk/sources-node.ts');
+    const { floorAt, makeWorld, setBackPresets } = await import('../../src/walk/state.ts');
+    const { smallSources, smallSystem } = await import('./small-world/system.ts');
+    const names = setBackPresets(makeWorld(readWalkSources(ROOT), [])).map((b) => b.name);
+    expect(names.length).toBeGreaterThan(0);
+    // Which set-back points the floors of the small world reach, asked of the walk's own code: both kinds are there.
+    // The cue the small system would set off plays no part in where its floors lie.
+    const small = makeWorld(smallSources(readWalkSources(ROOT)), [smallSystem('')]);
+    const onFloor = new Set(setBackPresets(small).filter((b) => floorAt(small.ground, b.row.point[0], b.row.point[2]) !== null).map((b) => b.name));
+    const first = names.find((n) => !onFloor.has(n));
+    const last = names.findLast((n) => onFloor.has(n));
+    expect(first).toBeDefined();
+    expect(last).toBeDefined();
+    const { page, said } = await worldPage({ preset: last });
+    const got = await page.evaluate(async (name) => {
+      const s = window.showcase;
+      const presets = s.info().presets;
+      const at = s.state();
+      const loaded = await s.loadTake({ preset: name, inputs: [] });
+      return { presets, at, loaded, then: s.state() };
+    }, first);
+    const listed = got.presets.filter((p) => names.includes(p.name));
+    expect(listed.map((p) => p.name)).toEqual(names);
+    // A set-back point is built only where a floor of the small world lies under it; one that is not says why.
+    for (const p of listed) {
+      expect(p.built).toBe(onFloor.has(p.name));
+      if (p.built) expect(p.why).toBeUndefined();
+      else expect(p.why).toMatch(/No folder hands in a floor/);
+    }
+    expect(got.presets.find((p) => p.name === 'start')).toMatchObject({ built: true });
+    expect(got.presets.find((p) => p.name === 'start').why).toBeUndefined();
+    expect(got.at.preset).toBe(last);
+    expect(got.at.presetBuilt).toBe(true);
+    expect(got.at.presetLacks).toBe(null);
+    expect(got.loaded).toMatchObject({ preset: first, presetBuilt: false, scene: 'world' });
+    expect(got.loaded.presetLacks).toMatch(/No folder hands in a floor/);
+    expect(got.then.preset).toBe(first);
+    expect(said.filter((line) => line.includes('is not a preset'))).toEqual([]);
+  });
+
   test('a frame of a run of a list of inputs is drawn from the state at its tick: in any order, and frame B after frame A equals B on a fresh load', async () => {
     const [A, B] = [20, 100];
     const first = await worldPage();
     const loaded = await first.page.evaluate((t) => window.showcase.loadTake(t), WALK_TAKE);
-    expect(loaded).toMatchObject({ preset: 'start', presetBuilt: true, inputs: 5, inputsHandled: 5, standIn: true, scene: 'world' });
+    expect(loaded).toMatchObject({ preset: 'start', presetBuilt: true, presetLacks: null, inputs: 5, inputsHandled: 5, standIn: true, scene: 'world' });
     const a = await frameHash(first.page, A);
     const bAfterA = await frameHash(first.page, B);
     const atB = await first.page.evaluate(() => window.showcase.state());
@@ -722,7 +765,12 @@ describe('the page in the headset emulator', () => {
     expect(moved.walker.rig.p).toEqual(entered.walker.rig.p);
     expect(moved.walker.grip.main).toBe(true);
     expect(moved.walker.grip.other).toBe(false);
-    expect((await page.evaluate(() => window.showcase.info())).world.device).toMatchObject({ name: 'headset', used: true, inSession: true, drawnInto: false });
+    const info = await page.evaluate(() => window.showcase.info());
+    expect(info.world.device).toMatchObject({ name: 'headset', used: true, inSession: true, drawnInto: false });
+    // On the site as it ships a preset is built only where a folder hands in its floor; one that is not says why.
+    expect(info.presets.length).toBeGreaterThan(0);
+    for (const p of info.presets) expect(p.built ? p.why === undefined : typeof p.why === 'string' && p.why.length > 0).toBe(true);
+    expect(moved.presetBuilt).toBe(info.presets.find((p) => p.name === moved.preset).built);
     await page.evaluate(() => window.showcase.leaveHeadset());
     expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
   });

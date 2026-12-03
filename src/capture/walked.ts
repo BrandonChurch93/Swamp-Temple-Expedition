@@ -6,8 +6,9 @@ import type { ColliderPicture } from '../core/standins.ts';
 import type { PageConfig } from '../core/page-config.ts';
 import type { Pose, Shape, System, TickInputs, World, WorldState } from '../walk/contract.ts';
 import type { WalkSources } from '../walk/sources.ts';
-import { makeState, makeWorld, movingOf, stepState, stillInputs } from '../walk/state.ts';
+import { floorAt, makeState, makeWorld, movingOf, setBackPresets, stepState, stillInputs } from '../walk/state.ts';
 import { gatherSystems } from '../walk/systems.ts';
+import { START_PRESET } from './presets.ts';
 import { drawAll, gatherDrawings, type WorldSeam } from './world.ts';
 
 /** The keys an input of a list may hold beside its tick: the inputs of a tick, as the contract of src/walk/ has them. */
@@ -62,26 +63,48 @@ export function walkSeam(world: World, drawings: readonly FolderDrawing[], optio
   const config = world.sources.config;
   const units = Object.keys(config.units);
   const still = stillInputs(world);
-  const built = new Map<string, boolean>();
+  const lacks = new Map<string, string | null>();
+  const backs = setBackPresets(world);
+  /** Where a preset puts the walker, and in which words; or why the state has no place of its own for the name. */
+  const placeOf = (preset: string): { p: Vec3; where: string } | { no: string } => {
+    const areas = world.sources.layout.areas;
+    const back = backs.find((b) => b.name === preset);
+    if (back) return { p: [back.row.point[0], back.row.point[1], back.row.point[2]], where: `the set-back point of ${back.row.id}` };
+    const area = preset === START_PRESET ? areas.find((a) => a.path.length > 0) : areas.find((a) => a.unit === preset && a.path.length > 0);
+    if (area) return { p: [area.path[0].p[0], area.path[0].p[1], area.path[0].p[2]], where: `the first point of the path of the area "${area.name}"` };
+    if (preset === START_PRESET) return { no: 'world/layout.json has no area with a path, so the start has no place.' };
+    if (Object.hasOwn(config.units, preset)) return { no: `The unit "${preset}" has no area with a path in world/layout.json, so the preset has no place of its own: the walk would start it where the start is.` };
+    return { no: `The walk makes no state of its own for the name "${preset}": it would start it as it starts another.` };
+  };
   // What stands at every tick, made once: the solids and the floors of the ground, and the performer's path.
   const solids = world.ground.solids.map((s) => asCollider(s.shape));
   const floors = world.ground.floors.map((f) => asFloor(f.shape, options.roundSides));
   const path = world.sources.layout.areas.filter((a) => a.path.length > 1).map((a) => a.path.map((point) => [point.p[0], point.p[1], point.p[2]] as Vec3));
   return {
     drawings: drawings.map((d) => d.slot),
-    presetBuilt(preset) {
-      // The state behind a preset's name exists where the walk makes one for it.
-      if (!built.has(preset)) {
-        let made = true;
-        try {
-          makeState(world, config.seed, preset);
-        } catch {
-          made = false;
+    presetLacks(preset) {
+      if (!lacks.has(preset)) {
+        const place = placeOf(preset);
+        let why: string | null = null;
+        if ('no' in place) why = place.no;
+        else if (floorAt(world.ground, place.p[0], place.p[2]) === null) {
+          why = `No folder hands in a floor at ${place.where} yet (x ${place.p[0]}, z ${place.p[2]}): the walker would stand on nothing, and the view would be empty there.`;
+        } else {
+          try {
+            makeState(world, config.seed, preset);
+          } catch (e) {
+            why = `The walk makes no state for it: ${(e as Error).message}`;
+          }
         }
-        built.set(preset, made);
+        lacks.set(preset, why);
       }
-      return built.get(preset) as boolean;
+      return lacks.get(preset) as string | null;
     },
+    presetBuilt(preset) {
+      return this.presetLacks(preset) === null;
+    },
+    // The names are the walk's (setBackPresets, src/walk/state.ts): none is written here.
+    setBacks: backs.map(({ name, row }) => ({ name, what: `the set-back point of ${row.id}: the walker as he is put back to ${row.to}` })),
     make: (seed, preset) => makeState(world, seed, preset),
     step: (state, inputs) => stepState(world, state, inputs),
     still: () => stillInputs(world),
