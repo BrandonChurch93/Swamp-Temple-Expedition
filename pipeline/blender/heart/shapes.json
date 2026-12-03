@@ -1,0 +1,38 @@
+{
+ "note": "The numbers of the heart's shapes made by script, read by build.py. Each is the build's starting number, set by scenes_far_builder on Dec 3, 2026, judged beside LOOK; none is a size or place of world/layout.json, which the script reads from that file. Metres, degrees, counts, shares.",
+ "crown": {
+  "note": "The crown of the giant tree of the heart. Its top is the top of the layout's trunk (the top of the area's bounds). Its width and its lower edge are read off LOOK: where the crown over the temple front stands in that picture, as shares of the picture's width and height (ESTIMATED by eye from the upper middle of the picture, unmarked: the outermost leaves left and right, and the lowest leaves of the skirt), carried by the camera of LOOK in world/layout.json to the upright plane through the trunk's axis that faces that camera.",
+  "inLook": { "left01": 0.417, "right01": 0.582, "lowerEdgeFromTop01": 0.10 },
+  "limbs": [8, 10],
+  "limbForkBelowLowerEdgeM": [0.5, 3.0],
+  "limbReach01": [0.72, 0.96],
+  "limbRadiusOfTrunk": [0.42, 0.6],
+  "limbEndRadiusM": 0.07,
+  "limbWanderM": 0.55,
+  "twigs": [2, 4],
+  "twigLength01": [0.3, 0.5],
+  "twigTurnDeg": [28, 65],
+  "massRadiusM": [1.0, 1.8],
+  "massSquash": 0.62,
+  "massRagged": 0.5,
+  "massSteps": 3,
+  "topMasses": [7, 9],
+  "shellRings": 4,
+  "shellSpacingM": 2.6,
+  "shellHeight01": [0.45, 0.9],
+  "tufts": [6, 10],
+  "tuftRadius01": [0.18, 0.4],
+  "tuftSteps": 1,
+  "underDomeRise01": 0.25,
+  "skirtDropM": [0.2, 1.0],
+  "mossPerMass": [0, 2],
+  "mossLengthM": [0.3, 1.0],
+  "mossRadiusM": [0.05, 0.11],
+  "uvTileM": 2.0
+ },
+ "render": {
+  "note": "The working look: the crown with the layout's own rough solids of the outside areas as plain grey shapes (they are no rows of anyone), under the sun of world/layout.json, behind the fog of config/look.json by distance and height (its density at the water, its low falloff and its high share; the drifting noise taken at its middle), the fog's and the sky's colours from config/look.json. Never the world's own frame.",
+  "samples": 48, "scale": 0.5, "sun": 3.0, "skyStrength": 1.0,
+  "colours": { "bark-of-the-heart-tree": [0.1, 0.08, 0.065], "canopy-leaf": [0.055, 0.095, 0.06], "hanging-moss": [0.33, 0.36, 0.27], "rough-solid": [0.35, 0.34, 0.31], "black-swamp-water": [0.015, 0.015, 0.012] }
+ }
+}
