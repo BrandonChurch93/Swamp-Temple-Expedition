@@ -1158,8 +1158,8 @@
    "note": "Starting number. The cell of the field of the wood for the kept model, in metres."
   },
   "rootTriangles": {
-   "v": 64000,
-   "note": "Starting number. A count: triangles of the kept mesh of the trunk and the roots."
+   "v": 56000,
+   "note": "Starting number. A count: triangles of the kept mesh of the trunk and the roots (64000 until v56; fewer since the deeper bark of v58 made the file's maps larger and the file must stay under repo.hostedFileMaxMb)."
   },
   "rootDive": {
    "v": [
@@ -1267,9 +1267,9 @@
   },
   "bark": {
    "v": [
-    38,
-    9,
-    0.006,
+    30,
+    14,
+    0.008,
     150,
     0.0015
    ],
@@ -1349,11 +1349,11 @@
   },
   "mossHigh": {
    "v": [
-    2.5,
-    0.6,
-    -0.1
+    5.0,
+    0.7,
+    0.65
    ],
-   "note": "Starting number, STATED from the sheet (moss lies in patches on the sides of the crown and of the band, not only on what faces up). Patches of moss on every face high on the head, as red of the point colour of the stone: how much, from which share of the height of the head upward (rising to the crown), and over which value of the slow noise of mossPatchM a patch begins."
+   "note": "Starting number, STATED from the sheet (moss lies in patches on the sides of the crown and of the band, hanging down from the upper edge, not only on what faces up). Patches of moss on every face high on the head, as red of the point colour of the stone: how much, from which share of the height of the head upward (rising to the crown), and the share of the upright points of the band that lie inside a patch (the patch begins at the value of the slow noise of mossHighPatchM that leaves this share over it)."
   },
   "earRidgeArc": {
    "v": [
@@ -1399,7 +1399,7 @@
   "rootRidges": {
    "v": [
     0.04,
-    0.1,
+    0.2,
     3,
     0.25
    ],
@@ -1414,7 +1414,15 @@
     0.06,
     0.25
    ],
-   "note": "Starting number, asked by look_builder on Dec 3 (the edge of a patch of moss broken by the file itself, its red running from 0.4 to 0.7 there). The edge of a patch of moss is broken by a finer noise: its size in metres, and how far it moves the slow noise of mossPatchM."
+   "note": "Starting number, asked by look_builder on Dec 3 (the edge of a patch of moss broken by the file itself, its red running from 0.4 to 0.7 there). The edge of a patch of moss is broken by a finer noise: its size in metres, and how far it moves the slow noise of mossHighPatchM."
+  },
+  "mossHighPatchM": {
+   "v": 0.28,
+   "note": "Starting number, STATED (in v56 the side of the band that the walker sees stood nearly bare: red over 0.65 on 13% of its points against 77% on the back; look_builder asked for a few broad patches). The size in metres of the slow noise that lays the patches of moss high on the head, a noise of its own, smaller than mossPatchM so that each side of the band holds more than one patch."
+  },
+  "mossBandUpright": {
+   "v": 0.5,
+   "note": "Starting number. A point of the stone counts as upright for the share of mossHigh where its normal's upward part, as a magnitude, is under this."
   }
  },
  "sheet": {
