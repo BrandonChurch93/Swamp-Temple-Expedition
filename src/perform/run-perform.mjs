@@ -31,7 +31,10 @@ try {
   if (run.told) console.log(`perform: ${run.told.acts} of the ${run.told.of} acts of the route come past${run.told.stoppedAt === null ? ': the whole route' : `; ENDS BEFORE \`${run.told.stoppedAt}\`: ${run.told.why}`}.`);
   const minutes = run.report.take.minutes;
   if (name === known.wholeTake) console.log(`perform: the whole take runs ${minutes.toFixed(2)} min; walk.minPlayMinutes is ${known.minPlayMinutes}: ${minutes >= known.minPlayMinutes ? 'not short' : 'SHORT'}.`);
+  for (const line of run.skin.lines) console.log(`perform: ${line}`);
   console.log(`perform: list in ${relative(root, list)}; take in ${relative(root, take)}.`);
+  // A take in which a dressed creature's skin meets him is written, so that it can be read, and fails.
+  if (run.skin.faults.length > 0) throw new Error(`the take \`${name}\` fails: ${run.skin.faults.join('; ')}.`);
 } catch (fault) {
   console.error(`perform: ${fault instanceof Error ? fault.message : fault}`);
   process.exit(1);

@@ -17,6 +17,11 @@ const world = worldOf(resolve(import.meta.dirname, '..', '..'));
 const n = buildOf(world);
 let run: Performed;
 let faults: string[];
+/**
+ * No limit by the clock on the wall for a play of the take (the lead's note of Dec 3, 2026, 11:18 AM MT: a red by time
+ * alone is no finding): a play is one call that returns, and what ends one that goes wrong is its own count of ticks.
+ */
+const NO_CLOCK = 0;
 let asPlayed: Played;
 
 beforeAll(() => {
@@ -24,7 +29,7 @@ beforeAll(() => {
   run = perform(world, n.landingTake, world.sources.config.seed, watch.see);
   faults = watch.faults;
   asPlayed = { preset: run.list.preset, seed: run.list.seed as number, inputs: run.performer.inputs };
-}, 240000);
+}, NO_CLOCK);
 
 /** A copy of the take's inputs with some ticks changed. */
 function broken(change: (inputs: TickInputs, i: number) => TickInputs, ticks = asPlayed.inputs.length): Played {
@@ -51,13 +56,13 @@ describe('the landing take', () => {
     expect(JSON.stringify(again.list)).toBe(JSON.stringify(run.list));
     const other = perform(world, n.landingTake, world.sources.config.seed + 1);
     expect(JSON.stringify(other.take)).not.toBe(JSON.stringify(run.take));
-  }, 240000);
+  }, NO_CLOCK);
 
   it('is what the walk\'s own playing makes of its list', () => {
     const played = playList(world, JSON.parse(JSON.stringify(run.list)));
     expect(JSON.stringify(played.state)).toBe(JSON.stringify(run.performer.state));
     expect(JSON.stringify(takeOf(world, run.list, played, run.listFile))).toBe(JSON.stringify(run.take));
-  }, 240000);
+  }, NO_CLOCK);
 
   it('holds every check of its motion at every tick', () => {
     expect(faults).toEqual([]);
