@@ -8,6 +8,9 @@ import { messagesShowing } from '../walk/step.ts';
 import { allActs, allMessages } from '../walk/table.ts';
 import type { ToolPlace, ToolRow, Walker } from '../walk/types.ts';
 import { wordsPlace } from '../walk/words.ts';
+import { turned } from '../walk/geometry.ts';
+import type { LayoutSolid } from '../walk/sources.ts';
+import { insideSolid } from './sight.ts';
 import { lineLengthM as engineLineLengthM } from '../core/words-length.ts';
 import { buildOf, letterHeightOf } from './numbers.ts';
 import { foundPose, gripPoint, topOfThing } from './places.ts';
@@ -63,6 +66,31 @@ export function textOf(world: World, thing: string, kind: string): string | null
 export function shutWay(world: World): { from: string; wants: string[] } | null {
   const act = allActs(world.table).find((a) => a.wayForward === true);
   return act ? { from: act.from, wants: act.needs?.withWalker ?? [] } : null;
+}
+
+/**
+ * The solid of world/layout.json that shuts the way forward: in the area of the act that opens the way, the solid
+ * whose name holds the thing the act is done on (the first vine curtain). Null where the layout has none.
+ */
+export function shutSolid(world: World): LayoutSolid | null {
+  const act = allActs(world.table).find((a) => a.wayForward === true);
+  if (!act || act.thing === undefined) return null;
+  const thing = act.thing.toLowerCase();
+  const area = world.sources.layout.areas.find((a) => a.id === act.area);
+  return area?.solids.find((s) => s.size?.length === 3 && s.name.toLowerCase().includes(thing)) ?? null;
+}
+
+/** The point of a solid's outline on the plan that is nearest to a point, and how far off it is on the plan (0 inside it). */
+export function nearestOn(solid: LayoutSolid, from: Vec3): { p: [number, number]; awayM: number } {
+  const size = solid.size as number[];
+  const turn = solid.turn_y_deg ?? 0;
+  const [x, z] = turned(from[0] - solid.centre[0], from[2] - solid.centre[2], -turn);
+  const half = solid.shape === 'cylinder' ? null : [size[0] / 2, size[2] / 2];
+  let near: [number, number];
+  if (half) near = [Math.max(-half[0], Math.min(half[0], x)), Math.max(-half[1], Math.min(half[1], z))];
+  else { const r = Math.max(size[0], size[2]) / 2; const far = Math.hypot(x, z); near = far > r ? [(x / far) * r, (z / far) * r] : [x, z]; }
+  const [bx, bz] = turned(near[0], near[1], turn);
+  return { p: [solid.centre[0] + bx, solid.centre[2] + bz], awayM: Math.hypot(x - near[0], z - near[1]) };
 }
 
 /** The points of a line of words that are held in sight: its two ends, its middle, and as many between as the line has letter heights. */
@@ -175,7 +203,10 @@ function besideOf(world: World, tool: ToolRow, text: string, waiting: readonly T
  * - dropped: above the thing once the table shows its dropped words (down for messages.dropSeconds); for a walker
  *   more than messages.dropFarM away the same words once more at reading distance, toward the thing, for
  *   hands.build.wordsFarSeconds; at the shut way forward at once, toward the thing.
- * - leftBehind: at the shut way forward, for a thing never taken.
+ * - leftBehind: at the shut way forward, for a thing never taken, before the solid that shuts the way.
+ * The lines of the shut way are placed once he is within messages.readDistanceM of that solid, each clear of
+ * every solid and one over the other with empty rows between; a line that shows stays until the table leaves
+ * the state before the shut way or the thing is with him.
  * A thing out of reach has no words. `sameTick` is true where `before` and `farBefore` were made earlier in this
  * same tick: the time of the words that show once is then counted no further.
  */
@@ -186,6 +217,33 @@ export function wordsOf(world: World, table: Walker, things: Record<string, Thin
   const showing = messagesShowing(world.table, table);
   const shut = shutWay(world);
   const atShut = shut !== null && table.at === shut.from;
+  // The lines of the shut way are placed when he comes within messages.readDistanceM of the solid that shuts it
+  // (the lead's ruling of Dec 3, 2026, 6:46 AM MT, point 1), not when the table steps into the state before it.
+  // Where the layout has no such solid, the table's state alone tells.
+  const curtain = shutSolid(world);
+  const toCurtain = curtain ? nearestOn(curtain, eyes) : null;
+  const within = atShut && (toCurtain === null || toCurtain.awayM <= numbers.readDistanceM);
+  const solids = world.sources.layout.areas.flatMap((a) => a.solids);
+  const letterM = letterHeightOf(world);
+  const lineStepM = letterM + n.wordsLineGapM;
+  /** No line stands inside or behind a solid: the line is brought toward his eyes, a letter's height at a time, until the way to every point of it is clear. A solid he stands in is no solid here. */
+  const clear = (at: Vec3, text: string): Vec3 => {
+    const [dx, dz] = [at[0] - eyes[0], at[2] - eyes[2]];
+    const far = Math.hypot(dx, dz);
+    const hidden = (p: Vec3): boolean => solids.some((s) => { const part = insideSolid(eyes, p, s); return part !== null && part[0] > 0; });
+    for (let reach = far; reach > letterM; reach -= letterM) {
+      const spot: Vec3 = [eyes[0] + (dx / far) * reach, at[1], eyes[2] + (dz / far) * reach];
+      if (!linePoints(world, spot, eyes, text).some(hidden)) return spot;
+    }
+    return at;
+  };
+  /** Before the solid that shuts the way, where he looks as he comes: toward its nearest point, at the height of his eyes, at reading distance or a letter's height before its face, whichever is nearer. */
+  const beforeCurtain = (thing: Vec3): Vec3 => {
+    if (toCurtain === null || toCurtain.awayM <= 0) return wordsPlace(numbers, thing, eyes, true).p;
+    const [dx, dz] = [toCurtain.p[0] - eyes[0], toCurtain.p[1] - eyes[2]];
+    const reach = Math.max(letterM, Math.min(numbers.readDistanceM, toCurtain.awayM - letterM));
+    return [eyes[0] + (dx / toCurtain.awayM) * reach, eyes[1], eyes[2] + (dz / toCurtain.awayM) * reach];
+  };
   const farTicks = Math.max(1, Math.round(n.wordsFarSeconds / world.tickSeconds));
   const messages: Message[] = [];
   const far: Record<string, FarWords> = {};
@@ -194,7 +252,26 @@ export function wordsOf(world: World, table: Walker, things: Record<string, Thin
   const waiting = world.table.tools.filter((t) => rows.some((r) => r.id === `${t.id}.take`));
   // The lines that stand at reading distance are stacked, so that two never lie across each other.
   let lines = 0;
-  const lineUp = (p: Vec3): Vec3 => { const at: Vec3 = [p[0], p[1] + lines * (letterHeightOf(world) + n.wordsLineGapM), p[2]]; lines += 1; return at; };
+  const lineUp = (p: Vec3): Vec3 => { const at: Vec3 = [p[0], p[1] + lines * lineStepM, p[2]]; lines += 1; return at; };
+  /**
+   * A line of the shut way where it is placed: clear of every solid, and one over the other with every line of
+   * the shut way that stands already (the lead's ruling of Dec 3, 2026, 6:51 AM MT: left behind with left
+   * behind, dropped with left behind, dropped with dropped). Where two of them stand at different distances
+   * from his eyes, the step of a line is measured at the nearer of the two as it stands on the plan
+   * (upOnPlan), and the new line is lifted a step at a time until it is that far above.
+   */
+  const shutLine = (id: string, thing: string, text: string, spot: Vec3): Vec3 => {
+    let at = clear(lineUp(spot), text);
+    // The lines that stand already: those placed in this tick, and those that stood a tick ago and are not yet come to in this one.
+    const stand = [...messages, ...before.filter((m) => m.id !== id && !messages.some((now) => now.id === m.id))].filter((m) => m.floats === 'shut way' && m.showing && m.at !== null);
+    const probe = (p: Vec3): Message => ({ id, row: id, thing, text, floats: 'shut way', at: p, letterHeightM: letterM, showing: true, why: '' });
+    for (let pass = 0; pass < numbers.readDistanceM / letterM; pass += 1) {
+      const near = stand.some((m) => linesApart(world, m, probe(at), eyes).acrossM < linesApart(world, m, probe(at), eyes).sideBySideM && Math.abs(upOnPlan(m.at as Vec3, at, eyes)) < lineStepM - 1e-9);
+      if (!near) break;
+      at = [at[0], at[1] + lineStepM, at[2]];
+    }
+    return at;
+  };
 
   for (const row of rows) {
     const tool = world.table.tools.find((t) => t.id === row.thing);
@@ -217,8 +294,8 @@ export function wordsOf(world: World, table: Walker, things: Record<string, Thin
       messages.push({ ...base, id: row.id, floats: 'above', at: lies ? [lies.p[0], topOfThing(world, tool, lies) + n.wordsAboveM, lies.p[2]] : null, showing: count, why: count ? `the ${tool.name} has lain for ${numbers.dropSeconds} s` : lies ? `the ${tool.name} has not lain for ${numbers.dropSeconds} s yet` : `the ${tool.name} does not lie on the ground` });
       // At the shut way forward: at once, toward the thing, placed where it first shows.
       const shutId = `${row.id}.shutWay`;
-      const shutShows = missing && lies !== null;
-      const shutAt = shutShows ? was(shutId)?.showing ? (was(shutId) as Message).at : lineUp(wordsPlace(numbers, lies.p, eyes, true).p) : null;
+      const shutShows = missing && lies !== null && (within || was(shutId)?.showing === true);
+      const shutAt = shutShows ? was(shutId)?.showing ? (was(shutId) as Message).at : shutLine(shutId, tool.id, text, wordsPlace(numbers, lies.p, eyes, true).p) : null;
       if (shutShows && was(shutId)?.showing) lines += 1;
       messages.push({ ...base, id: shutId, floats: 'shut way', at: shutAt, showing: shutShows, why: shutShows ? `the way forward is shut: the ${tool.name} was let go on the way` : 'the walker is not at the shut way forward without it' });
       // Once at reading distance for a walker who went far, unless the shut way already shows them.
@@ -233,9 +310,9 @@ export function wordsOf(world: World, table: Walker, things: Record<string, Thin
       const farShows = state?.state === 'showing';
       messages.push({ ...base, id: farId, floats: 'far', at: farShows ? (state as FarWords).at : null, showing: farShows, why: farShows ? `the walker is more than ${numbers.dropFarM} m from the ${tool.name}: its words show once` : state ? 'its words have shown once at reading distance' : `the walker has not gone more than ${numbers.dropFarM} m from it while it lay` });
     } else {
-      // leftBehind: at the shut way forward, for a thing never taken, toward the thing, placed where it first shows.
-      const shows = missing && place === 'found';
-      const at = shows ? was(row.id)?.showing ? (was(row.id) as Message).at : lineUp(wordsPlace(numbers, foundPose(world, tool).p, eyes, true).p) : null;
+      // leftBehind: at the shut way forward, for a thing never taken, before the solid that shuts the way, placed where it first shows.
+      const shows = missing && place === 'found' && (within || was(row.id)?.showing === true);
+      const at = shows ? was(row.id)?.showing ? (was(row.id) as Message).at : shutLine(row.id, tool.id, text, beforeCurtain(foundPose(world, tool).p)) : null;
       if (shows && was(row.id)?.showing) lines += 1;
       messages.push({ ...base, id: row.id, floats: 'shut way', at, showing: shows, why: shows ? `the way forward is shut: the ${tool.name} was never taken` : 'the walker is not at the shut way forward without it' });
     }
@@ -263,6 +340,18 @@ export function linesApart(world: World, a: Message, b: Message, eyes: Vec3): Li
     nearer, farther, acrossM: Math.hypot(seen[0] - n[0], seen[2] - n[2]), upM: seen[1] - n[1],
     sideBySideM: lineLengthM(world, nearer.text, nearer.letterHeightM) / 2 + (lineLengthM(world, farther.text, farther.letterHeightM) / 2) * scale,
   };
+}
+
+/**
+ * How far one line stands above another in a walker's view, measured at the nearer of the two as it stands on
+ * the plan: the farther one is brought along his sight of it to the nearer one's distance on the plan. Two
+ * lines at one distance on the plan are as far apart as their heights are.
+ */
+export function upOnPlan(a: Vec3, b: Vec3, eyes: Vec3): number {
+  const plan = (p: Vec3): number => Math.hypot(p[0] - eyes[0], p[2] - eyes[2]);
+  const [nearer, farther] = plan(a) <= plan(b) ? [a, b] : [b, a];
+  const scale = plan(farther) > 0 ? plan(nearer) / plan(farther) : 1;
+  return (farther[1] - eyes[1]) * scale - (nearer[1] - eyes[1]);
 }
 
 /** Whether a line stands at its thing: beside it while it waits, or above it where it lies. The lines at reading distance are stacked where they are placed. */

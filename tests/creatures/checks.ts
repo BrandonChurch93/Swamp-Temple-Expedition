@@ -517,6 +517,33 @@ export function abdomenHeldFaults(world: World, ticks: readonly SpiderTick[], li
   return out;
 }
 
+/** By how much the ball's middle may lie off the middle of the drawn body, in millimetres: the rounding of two sums, the checks' own. */
+const BALL_OFF_MAX_MM = 1e-6;
+
+/**
+ * What is drawn is what is hit (the lead's ruling of Dec 3, 2026, 7:25 AM MT): at every tick the ball that can be
+ * hit or lit lies round the middle of the body as the drawing hands it in, half way between the front end of its
+ * front box and the far end of its abdomen. `ballOf` gives the ball's middle; a test hands in another to show the
+ * check failing. `turned` counts the ticks at which the abdomen is drawn turned.
+ */
+export function ballFaults(world: World, ticks: readonly SpiderTick[], ballOf: (slot: SpiderSlot, tick: number) => Vec3): { faults: string[]; turned: number; mostMm: number } {
+  const faults: string[] = [];
+  let turnedTicks = 0;
+  let mostMm = 0;
+  for (const t of ticks) {
+    const boxes = spiderDrawing.draw(t.spider, t.tick, world).flatMap((thing) => (thing.is === 'standin' && thing.part === SPIDER_PARTS.body && thing.shape.kind === 'box' ? [{ size: thing.shape.size, p: thing.pose.p, q: thing.pose.q }] : []));
+    if (boxes.length !== SIDES) { faults.push(`tick ${t.tick} (${t.spider.action}): the body is drawn in ${boxes.length} boxes`); continue; }
+    const [front, abdomen] = boxes;
+    const drawn = mix3(add(front.p, turned(front.q, [0, 0, -front.size[2] / 2])), add(abdomen.p, turned(abdomen.q, [0, 0, abdomen.size[2] / 2])), 1 / 2);
+    const pose = spiderPose(t.spider, t.tick, world);
+    if (pose.abdomenDeg !== 0) turnedTicks += 1;
+    mostMm = Math.max(mostMm, dist(drawn, pose.p) * MM);
+    const mm = dist(ballOf(t.spider, t.tick), drawn) * MM;
+    if (mm > BALL_OFF_MAX_MM) faults.push(`tick ${t.tick} (${t.spider.action}): the ball's middle lies ${mm.toFixed(3)} mm from the middle of the body as it is drawn`);
+  }
+  return { faults, turned: turnedTicks, mostMm };
+}
+
 /** The same tick draws the same frame: a part of the state drawn over and over at its tick gives one list, to the last figure. */
 export function sameFrameFaults<S>(draw: (slot: S, tick: number) => DrawList, ticks: readonly { tick: number; slot: S }[], draws: number): string[] {
   const out: string[] = [];
