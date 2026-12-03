@@ -6,7 +6,7 @@
     "name": "alligator-hide"
   },
   "measure": {
-    "note": "How the top edge of the animal is found on the sheet, column by column, against the fog behind it. No mark is drawn on any picture.",
+    "note": "How the top edge of the animal is found on the sheet, column by column, against the fog behind it. No mark is drawn on any picture. headTo01 is where the top edge first stands over the skull's top by headOverSkull01 behind the eyes: the end of the head. trunkTo01 is the lowest place of the top edge behind the back's peak and before trunkSearchTo01: the hips, where the tail begins.",
     "fogBandFrom01": 0.2,
     "fogBandTo01": 0.45,
     "searchFrom01": 0.45,
@@ -18,10 +18,12 @@
     "windowPx": 9,
     "skullFrom01": 0.14,
     "skullTo01": 0.24,
-    "eyeReach01": 0.97
+    "eyeReach01": 0.97,
+    "headOverSkull01": 1.05,
+    "trunkSearchTo01": 0.8
   },
   "body": {
-    "note": "The skin of the body: rings of points round the spine from the nose to the tip of the tail. From tailFrom01 on the top edge is the builder's own fall to the tip (tailTipTop01 of the height, STATED): on the sheet the tail is turned away from the eye and its heights there do not stand on the ground line of the body.",
+    "note": "The skin of the body: rings of points round the spine from the nose to the tip of the tail. From the hips (trunkTo01 of sheet.json, measured) on, the top edge is the builder's own fall to the tip (tailTipTop01 of the height, STATED): on the sheet the tail is turned away from the eye and its heights there do not stand on the ground line of the body.",
     "rings": 120,
     "around": 28,
     "topRound": 2.4,
@@ -32,7 +34,6 @@
     "scuteRoom01": 0.14,
     "noseRound01": 0.035,
     "noseSmall01": 0.18,
-    "tailFrom01": 0.58,
     "tailTipTop01": 0.3,
     "tailTipUnder01": 0.12,
     "tailEase": 2.0,
@@ -56,38 +57,36 @@
     "bumpRise01": 1.3
   },
   "scutes": {
-    "note": "The raised scutes of the back, in rows from the neck to the tail, and the crest of the tail: two rows that run into one. Each is a keeled bump on the skin.",
+    "note": "The scutes of the back, in rows from the neck to the tail, and the crest of the tail: two rows that run into one. Each is a low keeled plate on the skin: a long ridge, nearly as high at its front as at its rear.",
     "from01": 0.27,
     "crestFrom01": 0.6,
     "oneCrestFrom01": 0.8,
     "to01": 0.985,
-    "alongCount": 36,
-    "rowsAcross": 6,
+    "alongCount": 40,
+    "rowsAcross": 8,
     "rowsReach01": 0.62,
-    "long01": 0.95,
-    "wide01": 0.9,
-    "tall01": 0.06,
-    "crestTall01": 0.22,
-    "tipCrestTall01": 0.08,
+    "long01": 0.94,
+    "wide01": 0.92,
+    "tall01": 0.04,
+    "crestTall01": 0.17,
+    "tipCrestTall01": 0.07,
     "sink01": 0.25,
-    "ridgeFrontAt01": 0.2,
-    "ridgeFrontTall01": 0.5,
-    "ridgeBackAt01": 0.75,
+    "ridgeFrontAt01": 0.15,
+    "ridgeFrontTall01": 0.85,
+    "ridgeBackAt01": 0.85,
     "crestOff01": 0.12,
     "crestWide01": 0.26,
     "oneCrestWide01": 0.34
   },
   "legs": {
-    "note": "The four legs, held back along the body as it swims: each a thigh, a shin and a flat foot, joined to the piece its shoulder or hip lies in.",
-    "frontAt01": 0.31,
-    "hindAt01": 0.55,
-    "frontLong01": 0.16,
-    "hindLong01": 0.2,
-    "thick01": 0.7,
-    "footLong01": 0.075,
-    "footWide01": 0.044,
-    "down01": 0.12,
-    "out01": 0.08,
+    "note": "The four legs, each in three parts on pivots: the upper leg, the lower leg, and the foot with its toes (five before, four behind, as an alligator has). They lie back along the body, as the animal swims, inside the solid. Where a leg stands is a share of the trunk (from headTo01 to trunkTo01 of sheet.json, measured); the lengths, the thickness and the pose are the builder's starting numbers, STATED: the stance of the legs is not measured on the sheet (its lower edge does not stand clear of the mud).",
+    "frontLong01": 0.11,
+    "hindLong01": 0.14,
+    "thick01": 0.4,
+    "footLong01": 0.035,
+    "footWide01": 0.036,
+    "down01": 0.1,
+    "out01": 0.04,
     "around": 8,
     "radii01": [
       1.0,
@@ -99,11 +98,32 @@
     "wristBack01": 0.5,
     "wristUp01": 0.0,
     "footOut01": 0.0,
-    "rootOut01": 0.7,
-    "rootUp01": 0.5,
+    "rootOut01": 1.0,
+    "rootUp01": 0.45,
     "wristOut01": 0.0,
     "footFlat01": 0.5,
-    "capInside01": 0.2
+    "capInside01": 0.2,
+    "frontAtTrunk01": 0.2,
+    "hindAtTrunk01": 0.9,
+    "frontToes": 5,
+    "hindToes": 4,
+    "sideNames": [
+      "left",
+      "right"
+    ],
+    "uvCuts01": [
+      0.4,
+      0.7,
+      0.88
+    ],
+    "jointOver01": 0.12,
+    "toesAcross01": 0.7,
+    "toeLong01": 0.016,
+    "toeInFoot01": 0.3,
+    "toeSpread01": 0.3,
+    "toeDown01": 0.2,
+    "toeThick01": 0.55,
+    "clawThick01": 0.12
   },
   "uv": {
     "note": "One layout for the whole animal, so that a skin can be laid on: the body's skin runs v from the nose (0) to the tail's tip (1) and u round the body from the belly's middle, inside bodyU01; the legs lie in the strip beside it.",
@@ -112,7 +132,7 @@
     "legsEdge01": 0.05
   },
   "render": {
-    "note": "The working render of the shape: plain clay on a plain floor, one sun, unmarked. views: the places it is seen from, in the layout's frame with the animal's middle at 0 (the nose toward -z); 'side' is the sheet's own side, the head to the left.",
+    "note": "The working render of the shape: plain clay on a plain floor, one sun, unmarked. views: the places it is seen from, in the layout's frame with the animal's middle at 0 (the nose toward -z); 'side' is the sheet's own side, the head to the left. A view 'from' the sheet is the sheet's own side and frame, measured (sheet.json), for a look beside the sheet at one size. A view 'from' the meeting is where the walker meets the animal: views.alligator.test of the config and world/layout.json, with the water at its height as a plain dark plane.",
     "width": 1280,
     "height": 720,
     "samples": 48,
@@ -160,6 +180,21 @@
           0.0
         ],
         "lensMm": 50
+      },
+      "sheet": {
+        "from": "sheet",
+        "sheetShrink": 2,
+        "tiltDeg": 4,
+        "backM": 12
+      },
+      "meeting": {
+        "from": "meeting",
+        "water": [
+          0.12,
+          0.14,
+          0.13
+        ],
+        "waterRough01": 0.25
       }
     },
     "clayRough01": 0.7,
@@ -170,5 +205,23 @@
       0.8,
       0.8
     ]
+  },
+  "jaw": {
+    "note": "The lower jaw, a piece of its own on its hinge, and the teeth. The head is cut along the line of the mouth from the nose to the hinge; the hinge lies at hingeOfHead01 of the head's length (headTo01 of sheet.json, measured). The upper jaw is the wider, as an alligator's is: its teeth show beside the lower jaw; the lower teeth stand inside its edge and show when the jaw opens. The builder's starting numbers, STATED.",
+    "hingeOfHead01": 0.8,
+    "mouth01": 0.3,
+    "gap01": 0.01,
+    "narrow01": 0.9,
+    "from01": 0.02,
+    "rings": 18,
+    "teeth": 16,
+    "teethFrom01": 0.05,
+    "teethTo01": 0.8,
+    "teethOut01": 0.97,
+    "toothTall01": 0.07,
+    "toothBackTall01": 0.6,
+    "toothWide01": 0.035,
+    "toothInside01": 0.2,
+    "lowerToothTall01": 0.7
   }
 }

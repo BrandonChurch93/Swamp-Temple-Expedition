@@ -56,11 +56,18 @@ for i in range(M['stations']):
 at = lambda s: top01[min(len(top01) - 1, int(round(s * (len(top01) - 1))))]
 skull = float(np.median([at(s / 100) for s in range(int(M['skullFrom01'] * 100), int(M['skullTo01'] * 100) + 1)]))
 eye = next(i for i, h in enumerate(top01) if h >= M['eyeReach01'] * skull) / (len(top01) - 1)
+# The end of the head: behind the eyes, where the top edge first stands over the skull's top. The hips, where the tail begins: the lowest place of the top edge behind the back's peak.
+eye_i = int(round(eye * (len(top01) - 1)))
+head_to = next(i for i in range(eye_i, len(top01)) if top01[i] > M['headOverSkull01'] * skull) / (len(top01) - 1)
+peak_i = int(np.argmax(top01))
+last_i = int(M['trunkSearchTo01'] * (len(top01) - 1))
+trunk_to = (peak_i + int(np.argmin(top01[peak_i:last_i + 1]))) / (len(top01) - 1)
 out = {
     'note': 'MEASURED by measure.py on the sheet, by code: nothing here is typed by hand. top01 is the height of the top edge over the ground at even steps from the tip of the snout (first) to the tip of the tail (last), as a share of the highest. The sheet shows the animal from one side with its tail turned away from the eye, so the tail is shorter here than on the animal: STATED.',
     'key': PR['sheetKey'],
     'sha256': KEY['sha256'],
     'picturePx': [W, H],
+    'groundPx': [round(left, 1), round(right, 1)],
     'animalFromPx': int(x0),
     'animalToPx': int(x1),
     'peakPx': round(peak, 1),
@@ -68,7 +75,10 @@ out = {
     'peakAt01': round(float(np.argmax(height) - x0) / span, 4),
     'skullTop01': round(skull, 4),
     'eyeAt01': round(eye, 4),
+    'headTo01': round(head_to, 4),
+    'trunkTo01': round(trunk_to, 4),
     'top01': top01,
 }
 json.dump(out, open(os.path.join(HERE, 'sheet.json'), 'w', encoding='utf8'), indent=2)
 print(f'sheet.json: the animal spans {int(x0)} to {int(x1)} px of {W}; its back stands {peak:.0f} px over the ground at {out["peakAt01"]} of its length, {out["peakOverLength01"]} of its length; the eyes at {out["eyeAt01"]}; the skull {out["skullTop01"]} of the peak')
+print(f'sheet.json: the head ends at {out["headTo01"]} of the length, the trunk at {out["trunkTo01"]}: head {out["headTo01"]:.3f}, trunk {out["trunkTo01"] - out["headTo01"]:.3f}, tail {1 - out["trunkTo01"]:.3f} of the length as the sheet shows it (the tail is turned away: shorter there than on the animal)')
