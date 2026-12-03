@@ -124,7 +124,7 @@ describe('the built models of the boardwalk', () => {
         if (node.moves?.kind === 'swing') {
           swings += 1;
           expect(Math.hypot(...node.moves.axis), `${node.node} axis`).toBeCloseTo(1, 3);
-          expect(node.moves.axis[1], `${node.node}: it swings about a level axis`).toBeCloseTo(0, 6);
+          expect(node.moves.axis[1], `${node.node}: it swings about an axis that lies flat`).toBeCloseTo(0, 6);
         }
         if (node.moves?.kind === 'fall') {
           falls += 1;
@@ -227,6 +227,38 @@ describe('the built models of the boardwalk', () => {
         for (const card of row.cards ?? []) for (const edge of card.uv) { expect(edge, name).toBeGreaterThanOrEqual(0); expect(edge, name).toBeLessThanOrEqual(1); }
       }
     }
+  });
+
+  it('cuts every triangle that wears a sheet of cards out of one box of that sheet, so that a card shows one sprig or one tress and nothing of its neighbours', () => {
+    let seen = 0;
+    const worn = new Set<string>();
+    things.forEach((thing) => {
+      const glb = readGlb(resolve(ROOT, thing.file));
+      for (const mesh of glb.json.meshes) for (const prim of mesh.primitives) {
+        const name = (glb.json.materials ?? [])[prim.material ?? -1]?.name ?? '';
+        const boxes = table.maps[name]?.alpha === true ? table.maps[name].cards ?? [] : [];
+        if (boxes.length === 0) continue;
+        worn.add(name);
+        const ua = glb.json.accessors[prim.attributes.TEXCOORD_0]; const uv = glb.json.bufferViews[ua.bufferView];
+        const stride = uv.byteStride ?? 8; const u0 = (uv.byteOffset ?? 0) + (ua.byteOffset ?? 0);
+        // A glTF file counts v from the top of the picture; the table's boxes count it from the bottom.
+        const at = (i: number): number[] => [glb.bin.readFloatLE(u0 + i * stride), 1 - glb.bin.readFloatLE(u0 + i * stride + 4)];
+        const ia = glb.json.accessors[prim.indices as number]; const iv = glb.json.bufferViews[ia.bufferView]; const i0 = (iv.byteOffset ?? 0) + (ia.byteOffset ?? 0);
+        const index = (i: number): number => (ia.componentType === 5125 ? glb.bin.readUInt32LE(i0 + i * 4) : ia.componentType === 5123 ? glb.bin.readUInt16LE(i0 + i * 2) : glb.bin.readUInt8(i0 + i));
+        const slack = 1 / Math.max(...[table.maps[name].sizePx].flat());
+        let outside = 0;
+        for (let t = 0; t < ia.count; t += 3) {
+          const corners = [0, 1, 2].map((c) => at(index(t + c)));
+          const inOne = boxes.some(({ uv: [a, b, c, d] }) => corners.every(([u, v]) => u >= a - slack && u <= c + slack && v >= b - slack && v <= d + slack));
+          if (!inOne) outside += 1;
+          seen += 1;
+        }
+        expect(outside, `${thing.file}: ${name}`).toBe(0);
+      }
+    });
+    // Every sheet of cards beside the models is worn by a mesh that this test read.
+    expect([...worn].sort()).toEqual(Object.entries(table.maps).filter(([, row]) => row.alpha === true).map(([name]) => name).sort());
+    expect(seen).toBeGreaterThan(0);
   });
 
   it('stands each model where world/layout.json has its thing', () => {

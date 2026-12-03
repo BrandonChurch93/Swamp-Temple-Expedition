@@ -7,7 +7,8 @@
   "cut-vine-wood": {"from": "cut-vine-wood.generated.png", "sizePx": 512, "reliefSizePx": 512, "tileM": [0.1, 0.1], "reliefM": 0.003, "seamBand": 0.14, "flatten": 0.6, "grainPx": 30}
  },
  "cards": {
-  "vine-leaf": {"from": "vine-leaf.generated.png", "solidOver": 0.78, "joinPx": 3, "smallestShare": 0.004, "padPx": 4}
+  "vine-leaf": {"from": "vine-leaf.generated.png", "solidOver": 0.78, "joinPx": 3, "smallestShare": 0.004, "padPx": 4},
+  "hanging-moss": {"from": "hanging-moss.generated.png", "solidOver": 0.6, "joinPx": 6, "smallestShare": 0.01, "padPx": 2}
  },
  "cardsNote": "A card sheet keeps the picture's own size and its own alpha. solidOver: a pixel at least this opaque gives its colour to the clear pixels round it, so that no dark rim shows where the look cuts the alpha. joinPx: how far apart two bits may lie and still be one sprig. smallestShare: a bit smaller than this share of the sheet is no sprig. padPx: the rim kept round a sprig's box."
 }
