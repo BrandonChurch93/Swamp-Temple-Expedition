@@ -35,7 +35,7 @@ uniform vec4 uSfGrain;
 uniform vec4 uSfMore;
 uniform vec3 uSfMoss;
 uniform vec4 uSfLichen;
-uniform vec3 uSfSheet;
+uniform vec4 uSfSheet;
 uniform vec4 uSfPatch;
 uniform vec4 uSfMossWhere;
 uniform vec4 uSfWet;
@@ -126,7 +126,7 @@ if (uSfOn > 0.5 && uLookPlain < 0.5) {
   #endif
   #ifdef USE_MAP
     // A colour sheet of the maker's: the surface's own colour is the sheet's, and so are its seams.
-    sfAlbedo = texture2D(map, vMapUv).rgb * uSfSheet;
+    sfAlbedo = texture2D(map, vMapUv).rgb * uSfSheet.rgb;
     sfSeam = 0.0;
   #endif
   float sfRough = uSfMore.w;
@@ -162,6 +162,24 @@ else {
   diffuseColor.rgb = diffuse;
 }
 #endif
+`;
+
+// A thin surface (a leaf) lets through a share of the light that falls on its far face: the sun where no shadow lies on
+// it, and the soft light of what stands around. Nothing is added that no light gives.
+const THROUGH = /* glsl */ `
+if (uSfOn > 0.5 && uLookPlain < 0.5 && uSfSheet.w > 0.0) {
+  vec3 sfBack = -geometryNormal;
+  #if NUM_DIR_LIGHTS > 0
+    float sfLit = max(dot(sfBack, directionalLights[0].direction), 0.0);
+    #if defined(USE_SHADOWMAP) && NUM_DIR_LIGHT_SHADOWS > 0
+      if (receiveShadow) sfLit *= getShadow(directionalShadowMap[0], directionalLightShadows[0].shadowMapSize, directionalLightShadows[0].shadowIntensity, directionalLightShadows[0].shadowBias, directionalLightShadows[0].shadowRadius, vDirectionalShadowCoord[0]);
+    #endif
+    reflectedLight.directDiffuse += uSfSheet.w * sfLit * directionalLights[0].color * BRDF_Lambert(material.diffuseColor);
+  #endif
+  #if defined(USE_ENVMAP) && defined(STANDARD)
+    reflectedLight.indirectDiffuse += uSfSheet.w * getIBLIrradiance(sfBack) * RECIPROCAL_PI * material.diffuseColor;
+  #endif
+}
 `;
 
 // What stands in the water is seen a hand's depth into it and no deeper: its light is lost with the length of the way under the surface.
@@ -217,7 +235,7 @@ export function surfaceMaterial(name: string | null, look: LookNumbers, facts: S
     uSfMore: { value: n ? new THREE.Vector4(n.seamM, n.moss01, n.lichen01, n.roughness01) : new THREE.Vector4(0, 0, 0, look.standIn.roughness01) },
     uSfMoss: { value: new THREE.Vector3(...s.mossColour) },
     uSfLichen: { value: new THREE.Vector4(...s.lichenColour, s.lichenFarShare01) },
-    uSfSheet: { value: new THREE.Vector3(...(n ? n.sheetTint : [1, 1, 1])) },
+    uSfSheet: { value: new THREE.Vector4(...(n ? n.sheetTint : [1, 1, 1]), n ? n.through01 : 0) },
     uSfPatch: { value: new THREE.Vector4(s.mossPatchM, s.mossMask01, s.lichenM, s.fineM) },
     uSfMossWhere: { value: new THREE.Vector4(s.mossUp, s.mossLow, s.mossLowM, s.mossEdge) },
     uSfWet: { value: new THREE.Vector4(s.wetBandM, s.wetDarken01, s.wetRoughness01, s.hollowDarken01) },
@@ -232,6 +250,7 @@ export function surfaceMaterial(name: string | null, look: LookNumbers, facts: S
     shader.fragmentShader = shader.fragmentShader
       .replace('#include <common>', `#include <common>\n${SURFACE_PARS}`)
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>\n${SURFACE_BODY}`)
+      .replace('#include <lights_fragment_end>', `#include <lights_fragment_end>\n${THROUGH}`)
       .replace('#include <opaque_fragment>', `#include <opaque_fragment>\n${SEE_INTO}`);
   };
   // One program for each way the grain is found, shared by every surface: the surfaces differ by their numbers alone.

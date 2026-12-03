@@ -63,6 +63,8 @@ export interface SurfaceNumbers {
   metal01: number; glow: number;
   /** What a maker's colour sheet is multiplied by on this surface. */
   sheetTint: Triple;
+  /** How much of the light on the far face of a thin surface comes through to the near one. */
+  through01: number;
 }
 
 const isRecord = (v: unknown): v is Record<string, unknown> => v !== null && typeof v === 'object' && !Array.isArray(v);
@@ -179,7 +181,7 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
     const s = byName.child(name);
     return {
       colour: s.triple('colour'), darkColour: s.triple('darkColour'), roughness01: s.number('roughness01'), grainM: s.pair('grainM'), furrow01: s.number('furrow01'),
-      reliefM: s.number('reliefM'), seamM: s.number('seamM'), moss01: s.number('moss01'), lichen01: s.number('lichen01'), metal01: s.number('metal01'), glow: s.number('glow'), sheetTint: s.triple('sheetTint'),
+      reliefM: s.number('reliefM'), seamM: s.number('seamM'), moss01: s.number('moss01'), lichen01: s.number('lichen01'), metal01: s.number('metal01'), glow: s.number('glow'), sheetTint: s.triple('sheetTint'), through01: s.number('through01'),
     };
   };
   const whole = (r: Reader, key: string, least: number): number => {

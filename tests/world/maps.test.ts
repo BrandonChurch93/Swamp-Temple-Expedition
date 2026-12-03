@@ -146,14 +146,14 @@ describe('the sheets of a dressed model', () => {
     };
     surface(bark).onBeforeCompile(shader as never, null as never);
     const body = shader.fragmentShader;
-    expect(body).toMatch(/#ifdef USE_MAP[^#]*sfAlbedo = texture2D\(map, vMapUv\)\.rgb \* uSfSheet;\s*sfSeam = 0\.0;\s*#endif/);
+    expect(body).toMatch(/#ifdef USE_MAP[^#]*sfAlbedo = texture2D\(map, vMapUv\)\.rgb \* uSfSheet\.rgb;\s*sfSeam = 0\.0;\s*#endif/);
     expect(body).toMatch(/#ifdef USE_BUMPMAP[^#]*sfH = texture2D\(bumpMap, vBumpMapUv\)\.r;[^#]*sfAlbedo = mix\(uSfDark, uSfColour, sfH \* sfH\)[^#]*sfSeam = 0\.0;\s*#endif/);
     expect(body).toMatch(/#if defined\(USE_NORMALMAP\) \|\| defined\(USE_BUMPMAP\)[^#]*sfHm \*= sfMoss;\s*#endif/);
     // The colour sheet is read after the height, so it wins where both lie.
     expect(body.indexOf('#ifdef USE_BUMPMAP')).toBeLessThan(body.indexOf('#ifdef USE_MAP'));
     // The sheet's colour is taken before the lichen, the moss and the wet are laid over it, and the relief is let go before it bends the normal.
-    expect(body.indexOf('sfAlbedo = texture2D(map, vMapUv).rgb * uSfSheet;')).toBeGreaterThan(0);
-    expect(body.indexOf('sfAlbedo = texture2D(map, vMapUv).rgb * uSfSheet;')).toBeLessThan(body.indexOf('float sfLichen'));
+    expect(body.indexOf('sfAlbedo = texture2D(map, vMapUv).rgb * uSfSheet.rgb;')).toBeGreaterThan(0);
+    expect(body.indexOf('sfAlbedo = texture2D(map, vMapUv).rgb * uSfSheet.rgb;')).toBeLessThan(body.indexOf('float sfLichen'));
     expect(body.indexOf('sfHm *= sfMoss;')).toBeLessThan(body.indexOf('normal = sfBump('));
     expect(body.indexOf('diffuseColor.rgb = sfAlbedo;')).toBeGreaterThan(body.indexOf('float sfWet'));
   });

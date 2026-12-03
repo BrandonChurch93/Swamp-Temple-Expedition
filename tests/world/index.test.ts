@@ -157,7 +157,27 @@ describe('the masks of a surface', () => {
     const tinted = surfaceMaterial(name, look, { seed: config.seed, waterY: 0, pass }, 'up');
     const got = { uniforms: {} as Record<string, { value: THREE.Vector3 }>, vertexShader: THREE.ShaderLib.standard.vertexShader, fragmentShader: THREE.ShaderLib.standard.fragmentShader };
     tinted.onBeforeCompile(got as never, null as never);
-    expect(got.uniforms.uSfSheet.value.toArray()).toEqual([...look.surfaces.byName[name].sheetTint]);
-    expect(got.fragmentShader).toMatch(/sfAlbedo = texture2D\(map, vMapUv\)\.rgb \* uSfSheet;/);
+    expect(got.uniforms.uSfSheet.value.toArray().slice(0, 3)).toEqual([...look.surfaces.byName[name].sheetTint]);
+    expect(got.fragmentShader).toMatch(/sfAlbedo = texture2D\(map, vMapUv\)\.rgb \* uSfSheet\.rgb;/);
+  });
+
+  it('let the light of the far face through a thin surface by the share of the look file, the sun only where no shadow lies, and through nothing thick', () => {
+    const thin = surfaceNames(look).filter((n) => look.surfaces.byName[n].through01 > 0);
+    expect(thin.length).toBeGreaterThan(0);
+    for (const n of surfaceNames(look)) {
+      const t = look.surfaces.byName[n].through01;
+      expect(t).toBeGreaterThanOrEqual(0);
+      expect(t).toBeLessThan(1);
+      const m = surfaceMaterial(n, look, { seed: config.seed, waterY: 0, pass }, 'up');
+      const got = { uniforms: {} as Record<string, { value: THREE.Vector4 }>, vertexShader: THREE.ShaderLib.standard.vertexShader, fragmentShader: THREE.ShaderLib.standard.fragmentShader };
+      m.onBeforeCompile(got as never, null as never);
+      expect(got.uniforms.uSfSheet.value.w).toBe(t);
+    }
+    // After the lights of the face itself; nothing where the share is 0; the sun's part under the sun's own shadow.
+    expect(shader.fragmentShader).toMatch(/#include <lights_fragment_end>\s*if \(uSfOn > 0\.5 && uLookPlain < 0\.5 && uSfSheet\.w > 0\.0\) \{/);
+    expect(shader.fragmentShader).toMatch(/vec3 sfBack = -geometryNormal;/);
+    expect(shader.fragmentShader).toMatch(/if \(receiveShadow\) sfLit \*= getShadow\(directionalShadowMap\[0\]/);
+    expect(shader.fragmentShader).toMatch(/reflectedLight\.directDiffuse \+= uSfSheet\.w \* sfLit \* directionalLights\[0\]\.color \* BRDF_Lambert\(material\.diffuseColor\);/);
+    expect(shader.fragmentShader).toMatch(/reflectedLight\.indirectDiffuse \+= uSfSheet\.w \* getIBLIrradiance\(sfBack\)/);
   });
 });
