@@ -32,7 +32,7 @@ const config = readConfig();
 const dir = rootPath('out', 'work', 'test-hands-reading', 'dist');
 const out = (name) => rootPath('out', 'work', 'hands', 'reading', name);
 /** How long the build, or the one test, may take in all: the file's own bound, no number of the world. */
-const TEST_MS = 480000;
+const TEST_MS = 720000;
 const DEG = 180 / Math.PI;
 let server;
 let launched;
@@ -400,9 +400,102 @@ describe('the pick-up messages read on the built page, in the desktop view', () 
         expect(runs, `the lines at the shut way stand in ${runs} runs of rows`).toBe(stacked.length);
       }
     }
+    // Every pair of lines at the shut way stands one over the other with empty rows between (the lead's ruling of
+    // Dec 3, 2026, 6:51 AM MT). Left behind with left behind is read above. Here: dropped with left behind (he
+    // takes the first thing only, carries it to the solid that shuts the way and lets it down before it), and
+    // dropped with dropped (he takes every thing, carries all there and lets all down before it). Each line is
+    // read, and in each frame the rows that hold warm pixels, over the whole frame, fall into as many runs as
+    // lines stand there.
+    const pairs = [];
+    for (const carried of [config.messages.items.slice(0, 1), config.messages.items]) {
+      const pair = carried.length < config.messages.items.length ? 'dropped-leftBehind' : 'dropped-dropped';
+      const handOf = (item) => config.hands.items[item.thing].hand;
+      const toolOfItem = (item) => node.world.table.tools.find((t) => t.id === item.thing);
+      expect((await load([walk])).presetBuilt).toBe(true);
+      let state = await stateAt(0);
+      const dockBound = config.clock.tickHz * config.messages.returnSeconds;
+      while (state.walker.table.at !== toolOfItem(carried[0]).foundIn && state.tick < dockBound) state = await stateAtTick(state.tick + 1);
+      expect(state.walker.table.at, pair).toBe(toolOfItem(carried[0]).foundIn);
+      const stand = { tick: state.tick + 1, hands };
+      await load([walk, stand]);
+      state = await stateAtTick(stand.tick + 1);
+      const closed = Object.fromEntries(HAND_NAMES.map((name) => [name, carried.some((item) => handOf(item) === name)]));
+      const open = Object.fromEntries(HAND_NAMES.map((name) => [name, false]));
+      const take = { tick: state.tick + 1, hands: { ...hands, ...Object.fromEntries(carried.map((item) => [handOf(item), inRig(state, gripPoint(node.world, toolOfItem(item), state.slots[HANDS].things[item.thing].pose))])) }, grip: closed };
+      await load([walk, stand, take]);
+      state = await stateAtTick(take.tick + 1);
+      for (const item of config.messages.items) expect(state.walker.table.tools[item.thing], `${pair}: the ${item.thing}`).toBe(carried.includes(item) ? 'hand' : 'found');
+
+      // On along his path, what he took in his hands, until his eyes are within reading distance of the solid.
+      const carry = { hands, grip: closed };
+      const steps = [walk, stand, take];
+      const curtain = shutSolid(node.world);
+      const offCurtain = (s) => nearestOn(curtain, s.walker.head.p).awayM;
+      const bound = state.tick + (2 * config.clock.tickHz * route.slice(1).reduce((sum, p, i) => sum + onPlan(p, route[i]), 0)) / config.walk.walkSpeedMps;
+      const stridePerFrameM = config.walk.walkSpeedMps / config.clock.captureFps;
+      // From the point of his path he stands nearest, on.
+      const nearest = route.reduce((best, p, i) => (onPlan(p, state.walker.feet) < onPlan(route[best], state.walker.feet) ? i : best), 0);
+      for (const p of route.slice(nearest + 1)) {
+        if (offCurtain(state) <= read) break;
+        steps.push(...toward(state, p, carry));
+        await load(steps);
+        let apart = Infinity;
+        while (offCurtain(state) > read && onPlan(state.walker.feet, p) < apart && state.tick < bound) {
+          apart = onPlan(state.walker.feet, p);
+          // As many frames at once as he can walk without coming within reading distance of the solid or passing the point.
+          const frames = Math.max(1, Math.floor(Math.min(offCurtain(state) - read, apart) / stridePerFrameM) - 1);
+          state = await stateAtTick(tickOf(frameOf(state.tick) + frames));
+        }
+      }
+      expect(offCurtain(state), `${pair}: at the solid`).toBeLessThanOrEqual(read);
+      expect(state.walker.table.at, pair).toBe(way.from);
+
+      // He stops there and lets down what he carries: before the solid, half the reading distance ahead, each thing on its hand's side.
+      const stop = { tick: state.tick + 1, ...carry };
+      await load([...steps, stop]);
+      state = await stateAtTick(stop.tick + 1);
+      const feet = state.walker.feet;
+      const wayRad = (lookOf(state.walker.head.q).yawDeg * Math.PI) / 180;
+      const downOf = (i) => {
+        const side = (i - (carried.length - 1) / 2) * config.walk.bodyWidthM;
+        return [feet[0] - Math.sin(wayRad) * (read / 2) + Math.cos(wayRad) * side, feet[1] + n.reachM * 2, feet[2] - Math.cos(wayRad) * (read / 2) - Math.sin(wayRad) * side];
+      };
+      const reached = { ...hands, ...Object.fromEntries(carried.map((item, i) => [handOf(item), inRig(state, downOf(i))])) };
+      const reach = { tick: state.tick + 1, hands: reached, grip: closed };
+      const lets = { tick: reach.tick + 2, hands: reached, grip: open };
+      const rest = { tick: lets.tick + 2, hands, grip: open };
+      const base = [...steps, stop, reach, lets, rest];
+      await load(base);
+      state = await stateAtTick(rest.tick + 1);
+      for (const item of carried) {
+        expect(state.walker.table.tools[item.thing], `${pair}: the ${item.thing}`).toBe('down');
+        // Before the solid, not in it or past it.
+        expect(nearestOn(curtain, state.slots[HANDS].things[item.thing].pose.p).awayM, `${pair}: the ${item.thing} lies before the solid`).toBeGreaterThan(0);
+        // At once: its words above it are not yet due.
+        expect(state.slots[HANDS].messages.find((m) => m.id === `${item.thing}.dropped`).showing).toBe(false);
+      }
+      const standing = state.slots[HANDS].messages.filter((m) => m.floats === 'shut way' && m.showing);
+      expect(standing.map((m) => m.id).sort(), pair).toEqual(config.messages.items.map((item) => (carried.includes(item) ? `${item.thing}.dropped.shutWay` : `${item.thing}.leftBehind`)).sort());
+      expect(standing.length).toBe(config.messages.items.length);
+      const rowsUp = (config.engine.wordsLetterHeightM + n.wordsLineGapM) / config.engine.wordsLetterHeightM / 2 + 0.25;
+      for (const m of standing) {
+        const record = await lookAndRead(m.id, m.text, base, state.tick + 1, state, { hands, grip: open }, rowsUp, `pair.${pair}.${m.id}`);
+        const { px, warmest } = lastRead;
+        const rows = [];
+        for (let y = 0; y < size.height; y += 1) {
+          let warm = false;
+          for (let x = 0; x < size.width && !warm; x += 1) { const [r, , b] = px(x, y); warm = r - b > warmest / 2; }
+          rows.push(warm);
+        }
+        const runs = rows.filter((warm, at) => warm && (at === 0 || !rows[at - 1])).length;
+        expect(runs, `${pair}, looking at ${m.id}: the lines stand in ${runs} runs of rows`).toBe(standing.length);
+        pairs.push({ pair, ...record, runsOfRows: runs, firstWarmRow: rows.indexOf(true), lastWarmRow: rows.lastIndexOf(true), emptyRowsBetween: rows.slice(rows.indexOf(true), rows.lastIndexOf(true) + 1).filter((warm) => !warm).length });
+      }
+    }
+
     // The brightest and the darkest place a start message floats in, of those read here.
     const byGround = [...records].sort((a, b) => a.groundBrightness - b.groundBrightness);
-    writeOut(out('reading.json'), `${JSON.stringify({ view: 'desktop', format: size, widthOfViewDegrees: config.formats.captureFovDegrees, readDistanceM: read, letterHeightM: config.engine.wordsLetterHeightM, darkestPlace: byGround[0].message, brightestPlace: byGround.at(-1).message, emulator: 'not read by this test', shutWay: shutWayRecord, messages: records }, null, 2)}\n`);
+    writeOut(out('reading.json'), `${JSON.stringify({ view: 'desktop', format: size, widthOfViewDegrees: config.formats.captureFovDegrees, readDistanceM: read, letterHeightM: config.engine.wordsLetterHeightM, darkestPlace: byGround[0].message, brightestPlace: byGround.at(-1).message, emulator: 'not read by this test', shutWay: shutWayRecord, pairsAtTheShutWay: pairs, messages: records }, null, 2)}\n`);
     // Each thing's start message at and past its reading place, its dropped words above it and far, its line at the shut way.
     expect(records.length).toBe(5 * config.messages.items.length);
     expect(said).toEqual([]);

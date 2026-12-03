@@ -19,6 +19,7 @@ import * as sideroom from '../sideroom/system.ts';
 import { areaOf, statesOf } from './blockout.ts';
 import { standOf, withHandAt } from './checks.ts';
 import * as logrun from './system.ts';
+import { BY_WALKER } from './words.ts';
 
 interface Folder { UNIT: string; reach: ReachOf<never> }
 const folders = [logrun, roots, flooded, sideroom, heart] as unknown as Folder[];
@@ -53,7 +54,7 @@ function handsOnFaults(systems: readonly System[], lazy = false): { faults: stri
   for (const folder of folders) {
     const area = areaOf(sources, folder.UNIT);
     for (const at of statesOf(w.table, sources, folder.UNIT)) {
-      const rows = actsFrom(w.table, at.id).filter((r) => r.by === 'walker' && r.thing !== undefined);
+      const rows = actsFrom(w.table, at.id).filter((r) => r.by === BY_WALKER && r.thing !== undefined);
       // He stands where the checks stand him for a state: in its own place, in no place a going of it leads to.
       const stand = standOf(w, area, at.id, statesOf(w.table, sources, folder.UNIT).map((state) => state.id));
       if (!stand) continue;

@@ -20,4 +20,6 @@ export function heart(b: AreaBuilder): void {
   b.sound(cut, 'Machete through air', 'Cuts a hanging root');
   // The cutting of the roots; the lifting is the act that takes the idol (the escape's first row).
   b.sound(letGo, 'Roots let go of the idol');
+  // The way in comes through the water at the foot of the steps: the first stop of the unit's path lies under its surface (wet.test.ts).
+  b.wet(chamber);
 }

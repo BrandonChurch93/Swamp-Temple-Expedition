@@ -4,14 +4,15 @@
 // the state takes its things away; one that needs a tool and changes no state leaves them; one that needs no tool
 // is done by a hand that closes on the thing. The acts of gripping a thing to carry it are the hands' and the acts
 // on a creature are the creatures' (the lead's ruling of Dec 3, 2026, 2:43 AM MT): none of them is taken up here.
-import type { DrawList, FolderDrawing } from '../../core/draw.ts';
+import { NO_TURN, type DrawList, type FolderDrawing, type StandIn } from '../../core/draw.ts';
 import type { Ground, MovingShape, Place, Shape, Solid, System, World } from '../../walk/contract.ts';
 import type { WalkSources } from '../../walk/sources.ts';
 import { buildWalkTable } from '../../walk/table.ts';
 import type { ActRow, WalkTable } from '../../walk/types.ts';
 import type { Reach as SceneReach, ReachOf } from '../reach.ts';
 import { lowered, sunkAtMake, sunkAtTick } from '../escape/sinking.ts';
-import { areaOf, boxBetween, creatureWords, kept, drawThings, follow, groundOf, grown, report, slotAt, thingActs, thingsNamed, thingsOf, walkShape, withMet, type Mechanism, type Reach, type Seen, type Thing } from './blockout.ts';
+import { areaOf, boxBetween, creatureWords, kept, drawThings, follow, groundOf, grown, methodOf, partId, report, slotAt, thingActs, thingsNamed, thingsOf, walkShape, withMet, type Mechanism, type OwnPart, type Reach, type Seen, type Thing } from './blockout.ts';
+import { BY_DANGER, BY_WALKER } from './words.ts';
 
 /** The words of the acts of gripping, which src/hands/ reports: the ruling's own list, point 1. */
 export const GRIPPING: readonly string[] = ['take', 'stow', 'hold', 'set down', 'pick up', 'let go'];
@@ -48,7 +49,7 @@ function takesOfAfresh(sources: WalkSources, table: WalkTable, unit: string): Ta
     const named = thingsNamed(things, act.thing);
     // Where another act names a part of these things with more words ("thin roots" beside "roots"), those are that act's.
     const finer = acts.filter((o) => o !== act && o.thing !== act.thing).map((o) => thingsNamed(things, o.thing)).filter((set) => set.length < named.length && set.every((t) => named.includes(t))).flat();
-    const mine = rows.filter((r) => r.by === 'walker' && r.verb === act.verb && r.thing === act.thing);
+    const mine = rows.filter((r) => r.by === BY_WALKER && r.verb === act.verb && r.thing === act.thing);
     const gone = act.tool !== undefined && mine.every((r) => r.to !== r.from);
     const by = act.tool === undefined ? 'grip' : 'tool';
     // What is taken away is a thing the layout has as moving; what is lit or read is one that stands.
@@ -73,7 +74,7 @@ function carriedOfAfresh(sources: WalkSources, table: WalkTable, unit: string): 
   const taken = takesOf(sources, table, unit).flatMap((t) => t.parts.map((p) => p.part));
   const rows = table.areas.find((a) => a.area === area.id)?.acts ?? [];
   return thingActs(table, sources, unit).filter((a) => GRIPPING.includes(a.verb)).flatMap((act): Take[] => {
-    const mine = rows.filter((r) => r.by === 'walker' && r.verb === act.verb && r.thing === act.thing);
+    const mine = rows.filter((r) => r.by === BY_WALKER && r.verb === act.verb && r.thing === act.thing);
     const parts = thingsNamed(things, act.thing).filter((t) => t.solid.moves && !taken.includes(t.part));
     return parts.length === 0 || !mine.every((r) => r.to !== r.from) ? [] : [{ verb: act.verb, thing: act.thing, by: 'grip', gone: true, parts }];
   });
@@ -93,8 +94,8 @@ export function heldOf(sources: WalkSources, table: WalkTable, unit: string): He
   return kept(table, `heldOf/${unit}`, () => {
     const rows = table.areas.find((a) => a.area === areaOf(sources, unit).id)?.acts ?? [];
     const until = [...new Set(rows.flatMap((r) => (r.hits !== undefined && r.toWhenDown !== undefined ? [r.toWhenDown] : [])))];
-    const backTo = rows.filter((r) => r.by === 'danger').map((r) => r.to);
-    const leadsThere = (t: Take): boolean => rows.some((r) => r.by === 'walker' && r.verb === t.verb && r.thing === t.thing && backTo.includes(r.to));
+    const backTo = rows.filter((r) => r.by === BY_DANGER).map((r) => r.to);
+    const leadsThere = (t: Take): boolean => rows.some((r) => r.by === BY_WALKER && r.verb === t.verb && r.thing === t.thing && backTo.includes(r.to));
     const parts = until.length === 0 ? [] : takesOf(sources, table, unit).filter((t) => t.gone && leadsThere(t)).flatMap((t) => t.parts.map((p) => p.part));
     return { parts, until };
   }, sources);
@@ -126,7 +127,7 @@ export function goneMechanism(unit: string): Mechanism<GoneSlot> {
       const open = slot.shut !== undefined && held.until.includes(row.from);
       const { shut: _was, ...rest } = slot;
       const before: GoneSlot = open ? rest : slot;
-      if (row.by !== 'walker' || row.thing === undefined || row.area !== areaOf(world.sources, unit).id) return before;
+      if (row.by !== BY_WALKER || row.thing === undefined || row.area !== areaOf(world.sources, unit).id) return before;
       const take = [...takesOf(world.sources, world.table, unit), ...carriedOf(world.sources, world.table, unit)].find((t) => t.gone && t.verb === row.verb && t.thing === row.thing);
       const more = take?.parts.map((p) => p.part).filter((id) => !before.gone.includes(id)) ?? [];
       if (more.length === 0) return before;
@@ -151,7 +152,9 @@ export function takeReaches(slot: GoneSlot, world: World, unit: string): Reach[]
  * 6:24 AM MT, in kit/PROGRESS.md: until the layout's seventh pass widens the entry, the build holds the way shut
  * with a named stand-in solid from wall to wall, at the thing's own place and height). On each side of the thing's
  * box a solid fills what is open as far as the nearest face of a solid of the ground that stands beside it. It
- * stops the body with the thing and goes with it; nothing of it is drawn, and no point of the layout moves.
+ * stops the body with the thing and goes with it, and no point of the layout moves. It is drawn in the grey of the
+ * stand-ins and has its row in the unit's parts.json (the lead's ruling of Dec 3, 2026, 7:25 AM MT: no unseen wall
+ * stands in the blockout): `wallParts`.
  */
 export const TO_THE_WALL = 'STAND-IN to the wall';
 
@@ -171,18 +174,35 @@ export function toTheWalls(id: string, shape: Shape, solids: readonly Solid[]): 
   return [...(low ? fill(low.max[0], own.min[0], low.id) : []), ...(high ? fill(own.max[0], high.min[0], high.id) : [])];
 }
 
+/** A stand-in to the wall of a unit: the part it widens, its own row for parts.json, and where it stands. */
+export interface WallPart { of: string; own: OwnPart; shape: Shape }
+
+const wallsByWorld = new WeakMap<object, Map<string, WallPart[]>>();
+
+/** The stand-ins to the walls of a unit: for each thing that is held in the way, what `toTheWalls` gives beside it. */
+export function wallParts(world: World, unit: string): WallPart[] {
+  const known = wallsByWorld.get(world) ?? new Map<string, WallPart[]>();
+  wallsByWorld.set(world, known);
+  let walls = known.get(unit);
+  if (!walls) {
+    const held = heldOf(world.sources, world.table, unit).parts;
+    walls = takesOf(world.sources, world.table, unit).filter((t) => t.gone).flatMap((take) => take.parts).filter((p) => held.includes(p.part)).flatMap((p) =>
+      toTheWalls(p.name, walkShape(p.solid), world.ground.solids).map((m): WallPart => ({ of: p.part, own: { part: partId(unit, m.id), name: m.id, method: methodOf(p.solid) }, shape: m.shape })));
+    known.set(unit, walls);
+  }
+  return walls;
+}
+
 /**
  * What stops the body of the takes: a thing that can be taken away stands in the way until it is, and one that is
- * held, until the fight is over. A thing that is held reaches both walls while it stands (`toTheWalls`).
+ * held, until the fight is over. A thing that is held reaches both walls while it stands (`wallParts`).
  */
 export function takeShapes(slot: GoneSlot, world: World, unit: string): MovingShape[] {
   const away = awayAt(slot, world, unit);
-  const held = heldOf(world.sources, world.table, unit).parts;
+  const walls = wallParts(world, unit);
   return takesOf(world.sources, world.table, unit).filter((t) => t.gone).flatMap((take) =>
-    take.parts.filter((p) => !away.includes(p.part)).flatMap((p): MovingShape[] => {
-      const shape = walkShape(p.solid);
-      return [{ id: p.name, shape, solid: true, touch: false }, ...(held.includes(p.part) ? toTheWalls(p.name, shape, world.ground.solids) : [])];
-    }));
+    take.parts.filter((p) => !away.includes(p.part)).flatMap((p): MovingShape[] =>
+      [{ id: p.name, shape: walkShape(p.solid), solid: true, touch: false }, ...walls.filter((w) => w.of === p.part).map((w): MovingShape => ({ id: w.own.name, shape: w.shape, solid: true, touch: false }))]));
 }
 
 /** The system of a unit of plain mechanisms: its ground with the places given, its takes, and their report. */
@@ -211,9 +231,24 @@ export function goneList(sources: WalkSources, unit: string, gone: readonly stri
 /** The parts of a unit that are the hands' to draw in every state: what the hands carry off from it. */
 export const handsParts = (world: Pick<World, 'sources' | 'table'>, unit: string): string[] => carriedOf(world.sources, world.table, unit).flatMap((t) => t.parts.map((p) => p.part));
 
-/** The drawing of a unit of plain mechanisms: its things without those a take took away, and never one that is the hands' to draw. */
+/** The stand-ins to the walls as they are drawn: each a grey box where it stops the body, while the thing it widens stands. */
+export function wallStandIns(world: World, unit: string, away: readonly string[]): StandIn[] {
+  return wallParts(world, unit).filter((w) => !away.includes(w.of)).flatMap((w): StandIn[] =>
+    (w.shape.kind === 'box' ? [{ is: 'standin', part: w.own.part, unit, standIn: true, shape: { kind: 'box', size: w.shape.size }, pose: { p: w.shape.centre, q: [...NO_TURN] } }] : []));
+}
+
+/**
+ * The drawing of a unit of plain mechanisms: its things without those a take took away, and never one that is the
+ * hands' to draw; and beside a thing that is held in the way its stand-ins to the walls, as long as it stands.
+ */
 export function goneDrawing(unit: string): FolderDrawing<GoneSlot | undefined> {
-  return { slot: unit, draw: (part, _tick, world) => lowered(goneList(world.sources, unit, [...(part ? awayAt(part, world, unit) : []), ...handsParts(world, unit)]), part?.sink) };
+  return {
+    slot: unit,
+    draw: (part, _tick, world) => {
+      const away = part ? awayAt(part, world, unit) : [];
+      return lowered([...goneList(world.sources, unit, [...away, ...handsParts(world, unit)]), ...wallStandIns(world, unit, away)], part?.sink);
+    },
+  };
 }
 
 /**

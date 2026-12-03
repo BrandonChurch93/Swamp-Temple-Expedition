@@ -16,9 +16,9 @@
 // The area the layout names in part (the gate: its front and the round door, not the forecourt's paving) is its
 // own folder's to draw: `sinkingOf(world).inPart` names it, and `sunkAtMake`, `sunkAtTick` and `lowered` are what a
 // folder calls to hold the same metres and to draw by them.
-import type { DrawList } from '../../core/draw.ts';
+import { NO_TURN, type DrawList, type PlanPoint, type StandIn } from '../../core/draw.ts';
 import type { MakeContext, TickContext, World } from '../../walk/contract.ts';
-import { areaOf, boundsOf, kept, routeAreas, withSink, type Sink } from '../logrun/blockout.ts';
+import { areaOf, boundsOf, kept, METHOD, partId, routeAreas, withSink, type OwnPart, type Sink } from '../logrun/blockout.ts';
 import { alongOf, UNIT, wayOut } from './way.ts';
 
 /**
@@ -122,4 +122,37 @@ export function lowered(list: DrawList, sink: Sink | undefined, where: (p: reado
 export function goesDown(world: Seeing): (p: readonly number[]) => boolean {
   const rooms = sinkingOf(world).whole.map((unit) => boundsOf(areaOf(world.sources, unit)));
   return (p) => rooms.some((b) => p[0] >= b.min[0] && p[0] <= b.max[0] && p[2] >= b.min[2] && p[2] <= b.max[2]);
+}
+
+/**
+ * The swamp over the temple as a part of the escape's own: the layout rules that outside the height of the swamp
+ * holds while the temple goes down, and gives the water over the sunk rooms no solid. It is drawn only.
+ */
+const SWAMP_NAME = 'The swamp over the temple';
+export const swamp: OwnPart = { part: partId(UNIT, SWAMP_NAME), name: SWAMP_NAME, method: METHOD.water };
+
+/** The height the swamp holds outside: the one height of the water that every area outside the temple has in the layout. */
+export function swampHeight(world: Seeing): number {
+  return kept(world.table, 'the height of the swamp', () => {
+    const rule = sinkingOf(world);
+    const heights = [...new Set(routeAreas(world.sources).filter((a) => a.unit !== UNIT && !rule.whole.includes(a.unit) && typeof a.water_level_y === 'number').map((a) => a.water_level_y as number))];
+    if (heights.length !== 1) throw new Error('The escape: world/layout.json does not give the areas outside the temple one height of the swamp.');
+    return heights[0];
+  }, world.sources);
+}
+
+/**
+ * The swamp where the temple has gone down: over each room that goes down whole, one sheet at the height the swamp
+ * holds, as deep as the room is down. None while the temple stands: inside, the water is the rooms' own.
+ */
+export function swampOver(world: Seeing, sink: Sink | undefined): StandIn[] {
+  const m = sink?.downM ?? 0;
+  if (m <= 0) return [];
+  const y = swampHeight(world);
+  return sinkingOf(world).whole.map((unit): StandIn => {
+    const b = boundsOf(areaOf(world.sources, unit));
+    const [hx, hz] = [(b.max[0] - b.min[0]) / 2, (b.max[2] - b.min[2]) / 2];
+    const outline: PlanPoint[] = [[-hx, -hz], [hx, -hz], [hx, hz], [-hx, hz]];
+    return { is: 'standin', part: swamp.part, unit: UNIT, standIn: true, shape: { kind: 'water', outline, depthM: m }, pose: { p: [(b.min[0] + b.max[0]) / 2, y, (b.min[2] + b.max[2]) / 2], q: [...NO_TURN] } };
+  });
 }
