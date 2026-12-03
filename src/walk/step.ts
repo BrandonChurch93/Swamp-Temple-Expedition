@@ -1,5 +1,5 @@
 // The one function that steps the walk's table: a state and an act in, the next state and what happened out.
-// Pure and fixed: no clock, no Math.random. The one drawn number, the hits a creature takes in a fight,
+// Pure and fixed: no clock, no draw of the language's own. The one drawn number, the hits a creature takes in a fight,
 // comes from the seed (creatures.note). Time passes only by the input `wait`, in the seconds it names.
 import { hash01, hashText } from '../core/random.ts';
 import type { ActRow, BeatRow, Input, MechanismRow, MessageRow, SetBackRow, StateRow, StepResult, ToolPlace, ToolRow, WalkEvent, WalkTable, Walker } from './types.ts';

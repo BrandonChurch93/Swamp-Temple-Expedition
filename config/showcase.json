@@ -755,6 +755,18 @@
   "walk": {
     "build": {
       "note": "The walk's own numbers (src/walk/), each the build's starting number, set in Phase 2 where the kit leaves the number to the builder (addendum 005, rule 23). Each key carries its unit in its name and a note beside it.",
+      "logSwingSeconds": 3,
+      "logSwingSecondsNote": "The time of one swing of a spiked log, there and back, in seconds: one time for the three logs. The kit's own figure for a 2.2 m rope (kit/02-SUBJECT.md, How danger works: about 3 s there and back). The build's starting number; phase, width and line are tuned before it.",
+      "logSwingPhaseTurns": [0, 0.487, 0.974],
+      "logSwingPhaseNote": "Where each log is in its swing at tick 0, as a share of one whole swing, in the order of the logs of world/layout.json: 0 is the log on the axis and going toward the walker's right, 0.5 the same going toward his left. Each log swings opposite to the one before it, as the kit has it, less 0.013 of a swing a log: the 0.04 s by which the 2.0 m from one log to the next, at walk.walkSpeedMps, is longer than half a swing. Tuned on the stand-in logs of the walk's test (Dec 3, 2026): with 0, 0.5, 0 the starts that get through make a window of 0.50 s in each swing, with these 0.58 s. The build's starting numbers. A log never waits for the walker: its place is a function of the tick alone.",
+      "logSpikeReachM": 0.15,
+      "logSpikeReachNote": "How far the spikes that point to the sides reach beyond the log, in metres, so that a log 0.45 m thick is 0.75 m across seen from above (kit/02-SUBJECT.md, How danger works: the manager's starting shape, Dec 2, 2026). The stand-in logs of the walk's test take their shape from it.",
+      "logLineSide": "right",
+      "logLineSideNote": "The wall the scripted walker passes the logs along, as he faces into the corridor from the sill: right or left. The build's choice; the logs are passed in one go along a wall, not on the axis.",
+      "logLineGapFromWallM": 0.02,
+      "logLineGapNote": "The gap the scripted walker's body keeps from the wall, and from the pier as he passes it, in metres. The build's starting number: a hair, so that the line touches neither.",
+      "logLineStepInAlongM": 0.6,
+      "logLineStepInNote": "The length along the corridor over which the scripted walker steps in from the wall to clear the piers, in metres. The step in ends where his body reaches the near face of the piers (z -7.0 with walk.bodyWidthM 0.4, the kit's 'by z -7.0'), so it is made beside the third log. The build's starting number.",
       "stepRiseM": 0.25,
       "stepRiseNote": "The highest rise or drop the walker takes in one step, in metres. A floor that stands higher above his feet than this stops him like a wall; a floor that lies lower than this below his feet is left only where its owner marks a fall. The build's starting number: the risers of world/layout.json are 0.2 m, and this stands a little over them."
     },
