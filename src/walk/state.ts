@@ -8,6 +8,7 @@ import type {
 import { bottomOf, facing, gapOrDepth, gapTo, headingOf, inside, quatOfYaw, quatTimes, topOf, turned, yawOf } from './geometry.ts';
 import type { WalkSources } from './sources.ts';
 import { actsFrom, play, startWalk, step as stepTable } from './step.ts';
+import { speedInWaterMps } from './timing.ts';
 import { allActs, allBeats, allMechanisms, allSetBacks, allStates, buildWalkTable, outlineOf } from './table.ts';
 import type { ActRow, BeatRow, Input, MechanismRow, SetBackRow, StateRow, StepResult, Walker } from './types.ts';
 
@@ -18,7 +19,8 @@ const EPS_M = 1e-9;
 interface Index {
   states: Map<string, StateRow>;
   acts: Map<string, ActRow>;
-  mechanisms: Map<string, MechanismRow>;
+  /** The rows of the mechanisms that an act sets off, in the table's order: the order in which a step names them (./step.ts). */
+  mechanismsBy: Map<string, MechanismRow[]>;
   beatsByAct: Map<string, BeatRow[]>;
   setBackFor: Map<string, SetBackRow>;
   /** The set-back that returns to a state: its row. */
@@ -31,10 +33,10 @@ function indexOf(world: World): Index {
   let ix = indexes.get(world);
   if (ix) return ix;
   const t = world.table;
-  ix = { states: new Map(), acts: new Map(), mechanisms: new Map(), beatsByAct: new Map(), setBackFor: new Map(), setBackTo: new Map(), cues: new Set(world.sources.cues.map((c) => c.id)) };
+  ix = { states: new Map(), acts: new Map(), mechanismsBy: new Map(), beatsByAct: new Map(), setBackFor: new Map(), setBackTo: new Map(), cues: new Set(world.sources.cues.map((c) => c.id)) };
   for (const s of allStates(t)) ix.states.set(s.id, s);
   for (const r of allActs(t)) ix.acts.set(r.id, r);
-  for (const m of allMechanisms(t)) ix.mechanisms.set(`${m.area}/${m.id}`, m);
+  for (const m of allMechanisms(t)) for (const act of m.setOffBy) ix.mechanismsBy.set(act, [...(ix.mechanismsBy.get(act) ?? []), m]);
   for (const b of allBeats(t)) if ('act' in b.on) ix.beatsByAct.set(b.on.act, [...(ix.beatsByAct.get(b.on.act) ?? []), b]);
   for (const sb of allSetBacks(t)) for (const s of sb.obstacle) ix.setBackFor.set(s, sb);
   for (const sb of allSetBacks(t)) if (!ix.setBackTo.has(sb.to)) ix.setBackTo.set(sb.to, sb);
@@ -405,17 +407,27 @@ export function makeState(world: World, seed: number, preset: string): WorldStat
   return { tick: 0, seed, preset, walker, slots };
 }
 
-/** The cues that a step of the table sets off, each with the row that names it. */
+/** The cues that a step of the table sets off, each with the row that names it (./rowcues.test.ts reads it). */
+export const cuesOfStep = (world: World, r: StepResult, met?: string): { cue: string; from: string }[] => cuesOf(world, r, met);
+
 function cuesOf(world: World, r: StepResult, met?: string): { cue: string; from: string }[] {
   const ix = indexOf(world);
   const out: { cue: string; from: string }[] = [];
   const row = r.act === undefined ? undefined : ix.acts.get(r.act);
+  // The rows of the mechanisms that this act set off. An area may hold several rows of one mechanism, each set off
+  // by its own acts and with its own cues (the cut of a rope and the going past a log that swings; each part of
+  // the collapse), and an event names the mechanism and its area alone: each event takes the next row of its name
+  // among those the act set off, and never a row of that name that another act sets off.
+  const setOff = row ? [...(ix.mechanismsBy.get(row.id) ?? [])] : [];
   if (r.ok && row) {
     for (const cue of row.cues ?? []) out.push({ cue, from: row.id });
     for (const b of ix.beatsByAct.get(row.id) ?? []) for (const cue of b.cues ?? []) out.push({ cue, from: `${b.creature}/${b.does}` });
   }
   for (const e of r.events) {
-    if (e.kind === 'mechanism') for (const cue of ix.mechanisms.get(`${e.area}/${e.id}`)?.cues ?? []) out.push({ cue, from: e.id });
+    if (e.kind === 'mechanism') {
+      const at = setOff.findIndex((m) => m.id === e.id && m.area === e.area);
+      if (at >= 0) for (const cue of setOff.splice(at, 1)[0].cues ?? []) out.push({ cue, from: e.id });
+    }
     if (e.kind === 'setBack') { out.push({ cue: e.cue, from: e.id }); out.push({ cue: e.returnCue, from: e.id }); }
     if (e.kind === 'free') {
       const free = world.table.free.find((f) => f.id === e.id);
@@ -464,7 +476,8 @@ export function stepState(world: World, before: WorldState, inputs: TickInputs):
   if (share > 0) {
     const wet = before.walker.waterYM !== null;
     gait = wet ? 'wade' : inputs.move.run ? 'run' : 'walk';
-    const speed = wet ? cfg.walk.wadeSpeedMps : inputs.move.run ? cfg.walk.runSpeedMps : cfg.walk.walkSpeedMps;
+    // The wading speed comes in with the depth at his feet (./timing.ts): water that comes up over a floor slows him little by little.
+    const speed = speedInWaterMps(world, inputs.move.run ? cfg.walk.runSpeedMps : cfg.walk.walkSpeedMps, before.walker.depthM);
     const yaw = yawDeg + yawOf(inputs.head.q);
     const [fx, fz] = facing(yaw);
     const [rx, rz] = turned(1, 0, yaw);

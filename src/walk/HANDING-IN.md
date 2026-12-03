@@ -16,7 +16,7 @@ For the builders of `src/scenes/`, `src/hands/` and `src/creatures/`. Written by
    - `floors`: `contract.ts` 87 to 92 (`Floor`). The top of a shape is a floor. The walker cannot go where no floor
      is. He takes a rise or a drop up to `walk.build.stepRiseM`; a drop beyond it only onto a floor marked `fall`.
    - `solids`: `contract.ts` 93 to 94 (`Solid`). They stop his body, round and `walk.bodyWidthM` across.
-   - `waters`: `contract.ts` 95 to 96 (`Water`). Water that stands. With his feet in it he wades at `walk.wadeSpeedMps`.
+   - `waters`: `contract.ts` 95 to 96 (`Water`). Water that stands. With his feet in it his gait is `wade`; his speed is `speedInWaterMps` (`timing.ts`).
 5. **The places.** `contract.ts` 97 to 98 (`Place`): where a state of the table is, seen from above. A going with no
    thing happens at the tick his feet stand in a place of the state it leads to; a state with no place is never walked
    into. Not so the step back of the fight and the head under water: his feet and his eyes tell them. States that need one:
@@ -73,7 +73,7 @@ The walk itself reports only the goings that name no thing (point 5) and the dan
 ## What a system may call
 
 - `timing.ts`: `spiderDropTicks(world)`, the least wait from a return to the spider's next drop; `standingRiseMps(world, room)` and `waterNext(world,
-  surfaceYM, eyesYM, gainedM, riseMps)`, a room's water one tick on; `cueTimesInTicks`, `beatTicks`, `changeTicks(world, act)`:
+  surfaceYM, eyesYM, gainedM, riseMps, eyesAheadYM)`, a room's water one tick on (it never falls; the caller hands in his eyes on the lowest floor ahead); `speedInWaterMps(world, dryMps, depthM)`: his speed at a depth, from the dry speed to `walk.wadeSpeedMps` at `walk.build.wadeFullDepthM`; `cueTimesInTicks`, `beatTicks`, `changeTicks(world, act)`:
   the swarm's, the tap's, the stand-off's and a mechanism's times; `beginsWalk(world, before)`: the one tick for the cues of the start.
 - `words.ts`: `wordsPlace(numbers, thing, eyes, atShutWay)`, where the words of a dropped thing stand.
 - `logline.ts`: `logRunOf(sources)`, `swingAt(swing, log, seconds)`, `logShape(log, spikeReachM, acrossM)`: the swing and

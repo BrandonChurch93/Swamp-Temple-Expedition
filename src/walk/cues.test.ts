@@ -2,7 +2,7 @@
 // every cue of the list is named by a row that sets it off or stands on the list of cues with no event, never both,
 // and every cue the table names is in the list. The ids are read here from the list's own file, never from a copy.
 // Each proof is shown failing on a copy of the table broken in the way it guards against.
-import { beforeAll, describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { readWalkSources } from './sources-node.ts';
@@ -12,6 +12,10 @@ import { cuesNamed, proveCuesHaveRows, proveFreeActsStay, proveTimesOnRows } fro
 import { HAND_VERBS, play, startWalk, step } from './step.ts';
 import type { WalkSources } from './sources.ts';
 import type { ActRow, WalkTable } from './types.ts';
+import { SLOW_TEST_MS } from './testworld.ts';
+
+// The hook of this file does not fail by the machine's time alone (./testworld.ts): it reads the sources and builds the table.
+vi.setConfig({ testTimeout: SLOW_TEST_MS, hookTimeout: SLOW_TEST_MS });
 
 const ROOT = resolve(__dirname, '..', '..');
 let src: WalkSources;

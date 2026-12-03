@@ -2,6 +2,7 @@
 // Nothing here touches the state: it reads where the walker is and gives the inputs of the next tick.
 import type { TickInputs, World, WorldState } from './contract.ts';
 import { facing, turned, yawOf } from './geometry.ts';
+import { speedInWaterMps } from './timing.ts';
 
 /** How near a place counts as reached, in metres: a hair, for the sums of the floats. */
 export const REACHED_M = 1e-6;
@@ -17,8 +18,8 @@ export function moveToward(world: World, state: WorldState, pose: Pick<TickInput
   const away = awayFrom(state, p);
   if (away <= REACHED_M) return { forward: 0, right: 0, run: false };
   const w = world.sources.config.walk;
-  const wet = state.walker.waterYM !== null;
-  const reach = (wet ? w.wadeSpeedMps : run ? w.runSpeedMps : w.walkSpeedMps) * world.tickSeconds;
+  // The way one tick takes him at the whole of his inputs: the walk's own rule for the depth he stands in (./timing.ts).
+  const reach = speedInWaterMps(world, run ? w.runSpeedMps : w.walkSpeedMps, state.walker.depthM) * world.tickSeconds;
   const part = Math.min(Math.min(1, share), away / reach);
   const yaw = state.walker.rig.yawDeg + yawOf(pose.head.q);
   const [fx, fz] = facing(yaw);

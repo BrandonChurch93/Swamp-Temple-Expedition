@@ -670,7 +670,22 @@
       "keys": [
         "S06"
       ],
-      "pending": []
+      "pending": [],
+      "build": {
+        "note": "The readings the six far scenes share (src/scenes/logrun/blockout.ts, takes.ts, checks.ts and walk.test.ts, read by the folders of logrun, roots, flooded, sideroom, heart and escape). Each is the build's own reading and no number of the kit or of world/layout.json, made a key by the lead's ruling 4 of Dec 3, 2026, 9:00 AM MT; each stands until a picture or the manager says otherwise.",
+        "reachMarginBodyWidths": 0.5,
+        "reachMarginBodyWidthsNote": "How far beyond the shape of a thing a hand or a tool still reaches it, where a far scene judges a reach by its own shapes (a rope, a ring, a thing to take), in widths of the walker's body (walk.bodyWidthM): half a width, 0.2 m. No unit: a count of body widths. The build's own reading, made a key by the lead's ruling 4 of Dec 3, 2026, 9:00 AM MT; it stands until a picture or the manager says otherwise.",
+        "joinStepBodyWidths": 0.25,
+        "joinStepBodyWidthsNote": "Where world/layout.json lists no floor under a unit's way inside the unit's own box, the blockout lays a slab that joins the floors on both sides. This is the step at which the way is sampled for such a gap, and by which the slab reaches past each end of it, in widths of the walker's body (walk.bodyWidthM): a quarter of a width, 0.1 m. No unit: a count of body widths. The build's own reading, made a key by the lead's ruling 4 of Dec 3, 2026, 9:00 AM MT; it stands until a picture or the manager says otherwise.",
+        "joinWidthBodyWidths": 2,
+        "joinWidthBodyWidthsNote": "The width of such a slab where the unit's area in world/layout.json gives no door with a width (where it gives one, the slab is as wide as the narrowest door), in widths of the walker's body (walk.bodyWidthM): two widths, 0.8 m. No unit: a count of body widths. The build's own reading, made a key by the lead's ruling 4 of Dec 3, 2026, 9:00 AM MT; it stands until a picture or the manager says otherwise.",
+        "armStepLengths": 1,
+        "armStepLengthsNote": "How long an arm is for the walker of the far half's own walk (src/scenes/logrun/walk.test.ts), from the shoulder to the hand, in lengths of a step (walk.stepLengthM): one step, 0.7 m. A hand asked further from the shoulder is a fault of that walk. Read by that test alone; no drawn thing and no system reads it. No unit: a count of step lengths. The build's own reading, made a key by the lead's ruling 4 of Dec 3, 2026, 9:00 AM MT; it stands until a picture or the manager says otherwise.",
+        "restEyesDepthShare": 0.5,
+        "restEyesDepthShareNote": "Where a state of the table is one under the water, the check that stands the walker at rest in every state (src/scenes/logrun/checks.ts) rests him with his eyes this share of the way down the water at his feet: half the depth. Read by the checks alone. No unit: a share from 0 to 1. The build's own reading, made a key by the lead's ruling 4 of Dec 3, 2026, 9:00 AM MT; it stands until a picture or the manager says otherwise.",
+        "fallenLogReading": "A rule and no number, read by no code: the log that falls when a rope is cut is the log whose own rope the blade reached (src/scenes/logrun/system.ts); no other log falls with it. The build's own reading, made a key by the lead's ruling 4 of Dec 3, 2026, 9:00 AM MT; it stands until a picture or the manager says otherwise.",
+        "cuttableStopsBodyReading": "A rule and no number, read by no code: a thing the table has cut (the root curtains, the thin roots, the webs, the roots about the idol) stops the walker's body until the act that cuts it, and is gone for the body from that act on (src/scenes/logrun/takes.ts). `cut roots` in the hall of roots takes both thick curtains at once because the table has it as one act (roots.curtains:cut:roots; stated by the builder of the walk, Dec 3, 2026, 9:05 AM MT). The build's own reading, made a key by the lead's ruling 4 of Dec 3, 2026, 9:00 AM MT; it stands until a picture or the manager says otherwise."
+      }
     },
     "roots": {
       "name": "The hall of roots",
@@ -720,7 +735,12 @@
         "S12b",
         "T-D"
       ],
-      "pending": []
+      "pending": [],
+      "build": {
+        "note": "The heart's own readings (src/scenes/heart/). Each is the build's own reading and no number of the kit or of world/layout.json, made a key by the lead's ruling 4 of Dec 3, 2026, 9:00 AM MT; each stands until a picture or the manager says otherwise.",
+        "altarPlaceFromShare": 0.5,
+        "altarPlaceFromShareNote": "The heart has two places for the states of the table a going leads into: the last is at the altar. This is where the two are split, as a share of the way from the last point but one of the area's path in world/layout.json to its last point: half way. From there on the walker is at the altar for the table; before it he is in the room. No unit: a share from 0 to 1. The build's own reading, made a key by the lead's ruling 4 of Dec 3, 2026, 9:00 AM MT; it stands until a picture or the manager says otherwise."
+      }
     },
     "escape": {
       "name": "The escape",
@@ -737,7 +757,11 @@
         "boatSpeedMps": 1.3,
         "boatSpeedMpsNote": "The speed at which the wave carries the flat boat off along its line of world/layout.json, in metres a second, from the tick the walker boards it. The kit and the layout give the line and no speed; this is the walking speed of the config, so that the line of 34.8 m takes about 27 s. The build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/escape/ (Dec 3, 2026).",
         "blockFallSeconds": 1.2,
-        "blockFallSecondsNote": "The seconds the falling blocks of the hall of roots take for the whole of the travel world/layout.json gives them (6.5 m down), from the tick the walker comes into the hall on the way out. The kit and the layout give the travel and no time; a free fall over that drop takes about 1.15 s. The build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/escape/ (Dec 3, 2026)."
+        "blockFallSecondsNote": "The seconds the falling blocks of the hall of roots take for the whole of the travel world/layout.json gives them (6.5 m down), from the tick the walker comes into the hall on the way out. The kit and the layout give the travel and no time; a free fall over that drop takes about 1.15 s. The build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/escape/ (Dec 3, 2026).",
+    "sheetClimbMps": 0.4,
+    "sheetClimbMpsNote": "The mean speed, in metres a second, at which the one sheet of the escape's water climbs to the floor of a room the walker himself comes into, where it stood below that floor (the hall of roots: from about y -0.76 to y 0, in about 2 s); the climb is eased, slow at both ends, so its fastest tick is 1.5 times this, and the sheet never moves at once (src/scenes/escape/system.ts, comeInto). The room's rise is then set so that a walker who stands still from his coming in is caught at about twice the room's time, the climb included (kit/02-SUBJECT.md, How danger works). The kit and the layout give no such speed. The build's starting number (addendum 005, rule 23), named by the lead's ruling of Dec 3, 2026, 11:18 AM MT (about 0.4 m/s, eased), set by the builder of src/scenes/escape/.",
+        "lateStateReading": "A rule and no number, read by no code: a world made at a later state of the escape (a preset, a set-back) has every thing of an earlier act done whole: the blocks of the hall fallen, the wave at the furthest share of its stretch (1) from the boarding on (src/scenes/escape/system.ts); the flooded room's far door wholly down likewise (src/scenes/flooded/system.ts). The build's own reading, made a key by the lead's ruling 4 of Dec 3, 2026, 9:00 AM MT; it stands until a picture or the manager says otherwise.",
+        "waveFrontReading": "A rule and no number, read by no code: between its release and the boarding the wave's front goes by the walker's share of the stretch of the way out from where he came out of the temple to the point he boards from, by where he is and by no clock, and never runs back; its size and height are the solid's own in world/layout.json (src/scenes/escape/system.ts, waveFront). The build's own reading, made a key by the lead's ruling 4 of Dec 3, 2026, 9:00 AM MT; it stands until a picture or the manager says otherwise."
       }
     },
     "alligator": {
@@ -786,8 +810,8 @@
       "beside": "S02",
       "state": {
         "preset": "setback.boardwalk.end",
-        "tick": 348,
-        "note": "The same state as views.boardwalk.look.state, whose note says how the preset and the tick 348 were found (the lead's ruling of 10:04 AM MT and word of 10:12 AM MT, Dec 3, 2026): one tick fixes the state of the world for both stills. From the camera of S02, at that tick, 20,569 pixels of a 1280x720 still are the stand-in alligator's own (measured 10:19 AM MT, Dec 3, 2026)."
+        "tick": 479,
+        "note": "The same state as views.boardwalk.look.state, whose note says how the preset and the tick were found (the lead's rulings of 10:04 AM MT and of 3:06 PM MT, Dec 3, 2026): one tick fixes the state of the world for both stills. tests/creatures/alligator-judged.test.ts holds the tick and prints the share of the built alligator's skin that shows from the camera of S02 at it. Until 3:06 PM MT, Dec 3, 2026 the tick was 348, at which 20,569 pixels of a 1280x720 still from the camera of S02 were the stand-in alligator's own (measured 10:19 AM MT, Dec 3, 2026)."
       }
     },
     "boardwalk.look": {
@@ -796,8 +820,8 @@
       "beside": "LOOK",
       "state": {
         "preset": "setback.boardwalk.end",
-        "tick": 348,
-        "note": "The state the still of this view is drawn in, the state LOOK shows (the lead's ruling of 10:04 AM MT and word of 10:12 AM MT, Dec 3, 2026): the world made anew from the preset, with the config's seed and no inputs, at this tick after it. The preset is the set-back point at the boardwalk's broken end: the vine curtain is cut and its pieces have come to rest (curtain.cut true, fallenTicks past the fall), the walker stands at the broken end, and the alligator glides on its line (scenes_near_builder read the same off LOOK at 10:08 AM MT, Dec 3). The tick is 348, found by code at 10:19 AM MT, Dec 3, 2026 on the page of agent/core: of the even ticks 0 to 960 (the walker's 8 s stop) it is the one at which most pixels of a 1280x720 still from the camera of LOOK are the alligator's own (15,730, the stand-in alligator; none before tick 290 and none from tick 400, where it has gone under). It is to be found again when the built alligator stands in its place. boardwalk.test carries the same state: one tick fixes the state of the world for both stills."
+        "tick": 479,
+        "note": "The state the still of this view is drawn in, the state LOOK shows (the lead's ruling of 10:04 AM MT and word of 10:12 AM MT, Dec 3, 2026): the world made anew from the preset, with the config's seed and no inputs, at this tick after it. The preset is the set-back point at the boardwalk's broken end: the vine curtain is cut and its pieces have come to rest (curtain.cut true, fallenTicks past the fall), the walker stands at the broken end, and the alligator glides on its line (scenes_near_builder read the same off LOOK at 10:08 AM MT, Dec 3). The tick is 479 (the lead's ruling of 3:06 PM MT, Dec 3, 2026, on kit/07-QUALITY-BAR.md, Judged views; changed from 348 by creatures_builder on that word): the last tick of the walker's 8 s stop at the broken end, which is world/layout.json's (the stop_s of the path point the preset puts him on, by clock.tickHz: ticks 0 to 479 after the preset; walk_builder, 3:09 PM MT, Dec 3, 2026). The built alligator lies afloat with every dry point of it right of the deck from both cameras from tick 467 to tick 493 after the preset (with creatures.alligator.build.underAfterPassM), and of the ticks that lie in that row and in the stop this is the one at which the largest share of its skin's points shows from the camera of LOOK: the share rises with every tick as its tail comes out from behind the deck. tests/creatures/alligator-judged.test.ts holds all three and prints the shares; it is to be run again when the body handed in or the layout changes. Before it the tick was 348, found by code at 10:19 AM MT, Dec 3, 2026 on the page of agent/core with the stand-in alligator: of the even ticks 0 to 960 the one at which most pixels of a 1280x720 still from the camera of LOOK were the stand-in's own (15,730); the built alligator of the 1:43 PM MT ruling has not yet passed the deck's end at that tick. boardwalk.test carries the same state: one tick fixes the state of the world for both stills."
       },
       "note": "The look-sample view: the look-sample unit seen from the camera of the key LOOK, judged beside LOOK. It is taken at the same tick as boardwalk.test: one tick fixes the state of the world for both stills. The walker's hands and tools are not drawn in them. The carried light is placed for each still at that still's own camera: where it rides on a walker standing at the camera's place in plan. The builder records the tick and the place of the light in kit/PROGRESS.md. A still's take need not be the film's take. The state of the world at that tick: the vine curtain is cut and its pieces lie on the planks, and the tick lies within the walker's 8 s stop at the broken end, where the alligator, on its line, has passed the deck's end and glides off to the right of the deck; the builder picks the tick, through both cameras, at which most of the alligator shows from the camera of LOOK. Full text: kit/07-QUALITY-BAR.md, Judged views. The manager's call (Dec 2, 2026)."
     },
@@ -1298,6 +1322,8 @@
       "escapeWaterStandingNote": "In each room of the escape the water reaches a standing walker's eyes after this many times the time the room takes at the layout's speeds (kit/02-SUBJECT.md, How danger works: about twice; a planning number, the builder sets the rise in each room and logs it). No unit: a count of the room's time. The build's starting number, one for every room.",
       "escapeWaterHeldBelowEyesM": 0.25,
       "escapeWaterHeldNote": "While the walker comes nearer the way out, however slowly, the water of his room rises no higher than this far below his eyes, in metres, so that he is never caught while he keeps moving; it rises freely in every tick in which he stops or turns back (kit/02-SUBJECT.md, How danger works: the water gains on a walker who stops or turns back; this is not a race against a clock). The build's starting number: the water at his chin.",
+      "wadeFullDepthM": 0.2,
+      "wadeFullDepthNote": "The depth of water at the walker's feet, in metres, at which his speed is the full wading speed (walk.wadeSpeedMps). At dry feet it is the speed his inputs ask for on dry ground; between dry feet and this depth it changes in a straight line with the depth, the same way coming out, so that water that comes up over a floor does not change his speed in one tick (the lead's ruling of Dec 3, 2026, 10:04 AM MT). A step down a riser as deep as this still takes the whole change at once. The build's starting number, held by the lead (Dec 3, 2026, 10:12 AM MT): the first step under the surface of every flight of world/layout.json stands this deep, so every pool and every room of the escape is waded as before from that step on; only the puddle before the altar, 0.01 m deep, is crossed at nearly the dry speed.",
       "stepRiseM": 0.25,
       "stepRiseNote": "The highest rise or drop the walker takes in one step, in metres. A floor that stands higher above his feet than this stops him like a wall; a floor that lies lower than this below his feet is left only where its owner marks a fall. The build's starting number: the risers of world/layout.json are 0.2 m, and this stands a little over them."
     },
@@ -1536,7 +1562,24 @@
       "wordsNearLeastM": 0.4,
       "wordsNearLeastMNote": "The least distance a line of words at the shut way stands from the walker's eyes: nearer than messages.readDistanceM its letters shrink with its distance, so that it is as large in his view as at that distance, and it never stands nearer than this (the lead's ruling of Dec 3, 2026, 9:26 AM MT). The build's starting number, set in Phase 2 (addendum 005, rule 23), free to tune.",
       "wordsMoveMps": 3.0,
-      "wordsMoveMpsNote": "The bound on the speed of a line of words at the shut way: a line that is moved goes no faster than this, with no jump from one tick to the next (the lead's ruling of Dec 3, 2026, 9:26 AM MT). Above walk.runSpeedMps, so that a line stays before a walker who runs at the solid. The build's starting number, set in Phase 2 (addendum 005, rule 23), free to tune."
+      "wordsMoveMpsNote": "The bound on the speed of a line of words at the shut way: a line that is moved goes no faster than this, with no jump from one tick to the next (the lead's ruling of Dec 3, 2026, 9:26 AM MT). Above walk.runSpeedMps, so that a line stays before a walker who runs at the solid. The build's starting number, set in Phase 2 (addendum 005, rule 23), free to tune.",
+      "models": {
+        "handRight": "models/hands/hand-right.glb",
+        "handLeft": "models/hands/hand-left.glb"
+      },
+      "modelsNote": "The files of the walker's built hands, each as a path under the folder the build copies into the site: one skin over a skeleton for each hand, the left one the right one mirrored, written by a Blender script on its bake branch (src/hands/model.json names the branch and its commit; the lead's rulings of Dec 3, 2026, 9:07 and 9:12 AM MT). Added by the hands' builder with the hand-in of the files; the build's starting names (addendum 005, rule 23).",
+      "toolModels": {
+        "blade": "models/hands/machete.glb",
+        "sheath": "models/hands/sheath.glb",
+        "light": "models/hands/lantern.glb"
+      },
+      "toolModelsNote": "The files of the built things the hands hold, each as a path under the folder the build copies into the site: the blade on its grip (hands.build.bladeThing), the sheath it rides in, and the light (hands.build.lightThing) with its flame as a node of its own. Written by a Blender script on its bake branch (src/hands/model.json names the branch and its commit; the lead's word of Dec 3, 2026, 2:50 PM MT), with their colour sheets and the folder's table beside them. Each file stands in its own frame as src/hands/things.json says it; the boxes hands.build.macheteBladeM, macheteGripM, lanternBodyM and sheathM stay what the walk measures with. The build's starting names, set in Phase 2 (addendum 005, rule 23).",
+      "gripCurl01": {
+        "blade": 1,
+        "light": 1,
+        "plain": 0.35
+      },
+      "gripCurl01Note": "How far a hand is shut on a thing of each kind it holds, from 0 (open) to 1 (shut round a grip of hands.build.macheteGripM, as the hand's file has it): the grip of the blade, the ring of the light, and a plain thing that is wider than a hand and lies in it. The code of src/hands/ sets every bone of the hand between its open and its shut turn by this share at every tick (the lead's ruling of Dec 3, 2026, 9:12 AM MT). The build's starting number (addendum 005, rule 23), free to tune."
     },
     "bothHandsFree": "For the moments both hands are wanted, such as turning the stone disc, the machete goes in its sheath and the lantern on its belt hook. The stone disc is carried in two hands, and the machete is needed twice on the way to the gate: at the thick vines on the causeway and at the vines on the door. The walker sets the disc down within reach, on the stone, while the machete works, and picks it up again. The performer does it this way in the film (the manager's call (Dec 2, 2026)).",
     "look": "What the walker's own hands and arms look like is not settled by any picture. The planner's call (Dec 1, 2026): plain bare hands in the look of the pictures' period, no gloves unless a picture shows them, until Brandon says otherwise: the hands are among the things he checks at Review stop 1, with no question of their own.",
@@ -1627,13 +1670,13 @@
         "note": "The spider's own numbers (src/creatures/spider/), each the build's starting number, set in Phase 2 where the kit leaves the number to the builder (addendum 005, rule 23): its grey rig, its gait and the lengths and reaches of its actions. Each key carries its unit in its name and a note beside it.",
         "legSpanM": 2.6,
         "legSpanMNote": "The span of the spider across its planted feet, in metres. world/layout.json gives it only in the words of the note of its solid (about 2.6, read from picture 08), so it stands here as a number. The build's starting number (addendum 005, rule 23), free to tune.",
-        "legAnglesDegrees": [38, 72, 108, 142],
+        "legAnglesDegrees": [38, 72, 108, 128],
         "legAnglesDegreesNote": "Where the four legs of a side stand around the body, in degrees from straight ahead. The build's starting number (addendum 005, rule 23), free to tune.",
         "hipRadiusM": 0.35,
         "hipRadiusMNote": "How far from the middle of the body a hip sits, in metres. The build's starting number (addendum 005, rule 23), free to tune.",
-        "upperLegM": 0.8,
+        "upperLegM": 0.65,
         "upperLegMNote": "The length of the upper bone of a leg, in metres. The build's starting number (addendum 005, rule 23), free to tune.",
-        "lowerLegM": 1.1,
+        "lowerLegM": 0.9,
         "lowerLegMNote": "The length of the lower bone of a leg, in metres. The build's starting number (addendum 005, rule 23), free to tune.",
         "legThickM": 0.08,
         "legThickMNote": "How thick the grey box of a leg bone is, in metres. The build's starting number (addendum 005, rule 23), free to tune.",
@@ -1685,7 +1728,7 @@
         "strikeOutSecondsNote": "The seconds of the strike's way out: the snap. The build's starting number (addendum 005, rule 23), free to tune.",
         "strikeHoldSeconds": 0.08,
         "strikeHoldSecondsNote": "The seconds the strike holds at its far end: the hard stop. The build's starting number (addendum 005, rule 23), free to tune.",
-        "strikeLungeM": 0.7,
+        "strikeLungeM": 0.4,
         "strikeLungeMNote": "How far the body lunges at the walker in a strike, in metres; its planted feet stay where they are. The build's starting number (addendum 005, rule 23), free to tune.",
         "strikePitchDegrees": -8,
         "strikePitchDegreesNote": "The tip of the body at the far end of a strike, in degrees: the front down. The build's starting number (addendum 005, rule 23), free to tune.",
@@ -1701,7 +1744,7 @@
         "hitSwingMpsNote": "How fast the hand that holds the machete has to move for a hit, in metres a second: a swing, and not a hand that only comes near. The build's starting number (addendum 005, rule 23), free to tune.",
         "hurtSeconds": 0.4,
         "hurtSecondsNote": "The seconds the spider buckles at a hit. The build's starting number (addendum 005, rule 23), free to tune.",
-        "hurtBackM": 0.25,
+        "hurtBackM": 0.22,
         "hurtBackMNote": "How far the body is knocked back at a hit, in metres. The build's starting number (addendum 005, rule 23), free to tune.",
         "hurtPitchDegrees": 12,
         "hurtPitchDegreesNote": "How far the body buckles at a hit, in degrees. The build's starting number (addendum 005, rule 23), free to tune.",
@@ -1788,8 +1831,8 @@
         "eyeMNote": "The size of the grey box of one eye bump on the head, in metres. The build's starting number (addendum 005, rule 23), free to tune.",
         "model": "models/alligator/alligator.glb",
         "modelNote": "The file of the alligator's built body, as a path under the folder the build copies into the site: a body in parts on pivots, written by a Blender script on its bake branch (src/creatures/alligator/model.json is its record). A text, not a number; it stands here, as a key of its own with its note, the way the build's starting number (addendum 005, rule 23) does, so that no code names the file.",
-        "underAfterPassM": 1.5,
-        "underAfterPassMNote": "How far past the broken end of the boardwalk it glides before it starts to slide under, in metres. The build's starting number (addendum 005, rule 23), free to tune.",
+        "underAfterPassM": 5.5,
+        "underAfterPassMNote": "How far past the broken end of the boardwalk it glides before it starts to slide under, in metres. The build's starting number (addendum 005, rule 23), free to tune. Tuned on the lead's word of Dec 3, 2026, 1:43 PM MT, between 5.5 and 6.3: far enough that it lies afloat to the right of the deck, clear of the planks from the cameras of LOOK and of S02, before it slides under, and short of the end of its line, so that it is still gliding as it goes down (tests/creatures/alligator-judged.test.ts).",
         "underDepthM": 0.8,
         "underDepthMNote": "How far below its gliding height it lies when it has slid under, in metres. The build's starting number (addendum 005, rule 23), free to tune.",
         "eyesDepthM": 0.1,

@@ -2,22 +2,22 @@
 // same frame, the parts drawn are the rows of ./parts.json, a message is handed in as words only while it shows,
 // and the swing of the machete and the lantern held up are shapes of the state. Each test here fails on a
 // broken copy of what it guards.
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { faultsOf, standInsOf, type DrawThing, type Words } from '../core/draw.ts';
+import { faultsOf, standInsOf, type BuiltModel, type DrawThing, type Words } from '../core/draw.ts';
 import type { Pose, Vec3 } from '../walk/contract.ts';
 import type { ToolRow } from '../walk/types.ts';
 import type { WalkSources } from '../walk/sources.ts';
 import { drawing, partOf } from './draw.ts';
-import { HANDS, buildOf, type HandName } from './numbers.ts';
-import { bodyOf, gripPoint, ridePoint } from './places.ts';
+import { HANDS, HAND_NAMES, buildOf, type HandName } from './numbers.ts';
+import { bodyOf, gripPoint, kindOf, ridePoint } from './places.ts';
 import { bladeShape, handShapes, handsOf, holding, lanternInHandShape, lanternShape, lightAt, swingShape, swingSpeedMps } from './shapes.ts';
 import { systems } from './systems.ts';
 import { ROOT, Walk, sources, ticksUntil, withLetterHeight } from './testing.ts';
 
 const units = Object.keys(sources.config.units);
-const partsOf = (sources.config as unknown as { tools: { parts: { file: string; handsUnit: string; folders: Record<string, string>; madeBy: Record<string, string[]> } } }).tools.parts;
+const partsOf = (sources.config as unknown as { tools: { parts: { file: string; handsUnit: string; scriptMade: string; folders: Record<string, string>; madeBy: Record<string, string[]> } } }).tools.parts;
 const toolOf = (w: Walk, id: string): ToolRow => w.world.table.tools.find((t) => t.id === id) as ToolRow;
 const carried = (w: Walk): ToolRow[] => w.world.table.tools.filter((t) => t.mustCarry);
 const gripOf = (w: Walk, id: string): Vec3 => gripPoint(w.world, toolOf(w, id), w.hands.things[id].pose as Pose);
@@ -74,24 +74,46 @@ describe('the drawing of the hands', () => {
     for (const list of a.drawn) expect(faultsOf(list, units)).toEqual([]);
   });
 
-  it('draws the parts that ./parts.json lists and no other, each a stand-in of the unit of the hands', () => {
-    const file = JSON.parse(readFileSync(resolve(ROOT, partsOf.folders.hands, partsOf.file), 'utf8')) as { unit: string; parts: { id: string; state: string; method: string; madeOf: { by: string; files: string[] } }[] };
+  it('draws the parts that ./parts.json lists and no other: the two hands, the machete, its sheath and the lantern as built files made by script, every other part a stand-in of the unit of the hands', () => {
+    const file = JSON.parse(readFileSync(resolve(ROOT, partsOf.folders.hands, partsOf.file), 'utf8')) as { unit: string; parts: { id: string; state: string; method: string; madeOf: { by: string; files: string[]; script?: { branch: string; commit: string; path: string } } }[] };
     expect(file.unit).toBe(partsOf.handsUnit);
     expect(file.unit).toBe(HANDS);
     const w = walked();
-    const drawnParts = new Set(w.drawn.flatMap((list) => standInsOf(list).map((s) => s.part)));
-    // The row of the messages is drawn as words, by the engine; every other row is a stand-in of this drawing.
+    const standIns = new Set(w.drawn.flatMap((list) => standInsOf(list).map((s) => s.part)));
+    const models = new Set(w.drawn.flat().filter((t): t is BuiltModel => t.is === 'model').map((t) => t.part));
+    const drawnParts = new Set([...standIns, ...models]);
+    // The row of the messages is drawn as words, by the engine; every other row is drawn by this drawing.
     const words = file.parts.filter((p) => p.id === partOf('messages'));
     expect(words.length).toBe(1);
     expect([...drawnParts].sort()).toEqual(file.parts.filter((p) => p.id !== partOf('messages')).map((p) => p.id).sort());
+    // A part is drawn as a built file or as a stand-in, never as both; the hands are built, and so are the blade, its sheath and the light.
+    const tools = w.world.table.tools.filter((t) => kindOf(w.world, t.id) !== 'plain').map((t) => partOf(t.id));
+    expect(tools.length).toBe(2);
+    const things = [...tools, partOf('sheath')];
+    expect([...models].sort()).toEqual([...HAND_NAMES.map((hand) => partOf(hand)), ...things].sort());
+    for (const part of models) expect(standIns.has(part), part).toBe(false);
+    const whole = JSON.parse(readFileSync(resolve(ROOT, partsOf.folders.hands, 'model.json'), 'utf8')) as { branch: string; commit: string; scripts: string[]; tools: { branch: string; commit: string } };
+    // The hands and the things are takes of their own on the one bake branch: each row names the commit of its own.
     for (const row of file.parts) {
-      expect(row.state).toBe('stand-in');
-      expect(partsOf.madeBy['stand-in']).toContain(row.madeOf.by);
       expect(row.madeOf.files).toContain(`${partsOf.folders.hands}/draw.ts`);
+      for (const path of row.madeOf.files) expect(existsSync(resolve(ROOT, path)), path).toBe(true);
+      if (models.has(row.id)) {
+        // A built row names the script that made it, as the record beside the file has it (addendum 005, rule 56).
+        expect(row.state).toBe('built');
+        expect(row.madeOf.by).toBe(partsOf.scriptMade);
+        const record = things.includes(row.id) ? whole.tools : whole;
+        expect(row.madeOf.script?.branch).toBe(record.branch);
+        expect(row.madeOf.script?.commit).toBe(record.commit);
+        expect(whole.scripts).toContain(row.madeOf.script?.path);
+      } else {
+        expect(row.state).toBe('stand-in');
+        expect(partsOf.madeBy['stand-in']).toContain(row.madeOf.by);
+      }
     }
     for (const thing of w.drawn.flat()) {
       expect(thing.unit).toBe(HANDS);
       if (thing.is === 'standin') expect(thing.standIn).toBe(true);
+      if (thing.is === 'model') expect(thing.standIn).toBe(false);
     }
     // The two hands and every thing of the hands' config are among them.
     for (const name of ['main', 'other', ...Object.keys(sources.config.hands.items)]) expect(drawnParts.has(partOf(name)), name).toBe(true);
