@@ -17,7 +17,7 @@ import { ROOT, readConfig, readFlags, rootPath } from './lib/config.mjs';
 import { makeRecord, sha256Of, sha256OfFile, writeJson } from './lib/record.mjs';
 import { previewName } from './lib/cut-core.mjs';
 import { LIST_PATH, readCut } from './lib/cut-run.mjs';
-import { boxOf, holdsStill, labelFits, labelLayout, labelText, pngChunks, roughCutNumbers, shifted, soften, topBoxes, wordsInside } from './lib/animatic-core.mjs';
+import { boxOf, fileArgs, holdsStill, labelFits, labelLayout, labelText, pngChunks, roughCutNumbers, shifted, soften, topBoxes, wordsInside } from './lib/animatic-core.mjs';
 import { findSerif, lineMask } from './lib/animatic-run.mjs';
 import { encodeFromFrames, makePageCopy, measureFilm, pageCopyName, pageLimitBytes, qualitiesBetween, qualitySteps, startFramesKeeper, writeToAll } from './lib/animatic-page.mjs';
 
@@ -37,6 +37,9 @@ import { encodeFromFrames, makePageCopy, measureFilm, pageCopyName, pageLimitByt
 // ENCODE (film.roughCut.encoder): H.264 as a phone plays it: the preset, the count of threads (fixed so
 // that it does not follow the machine) and the adaptive quantisation mode.
 // FILTER (film.roughCut.encoder.filter): what every frame goes through before the encoder.
+// FILE (tools.animatic.file): the words of the file that are no numbers of the cut: the encoder, the pixel
+// format, the colour tags, the words that keep the run's own tags out, and the word that puts the index first.
+// The folder the tool writes to is tools.animatic.folder.
 // PAGE (film.roughCut.pageCopy): the copy for the working review page (--page). mark stands in its name,
 // after the cut's own name. Its quality is found by trying: from the cut's own QUALITY in steps of `step`
 // towards `roughest` until a file comes under the limit, then in steps of `smallStep` between the last
@@ -56,6 +59,7 @@ const LABEL = numbers.label;
 const QUALITY = numbers.quality;
 const ENCODE = { preset: numbers.encoder.preset, threads: numbers.encoder.threads, x264: `aq-mode=${numbers.encoder.aqMode}` };
 const FILTER = numbers.encoder.filter;
+const FILE = fileArgs(numbers.file);
 const PAGE = { mark: numbers.pageCopy.mark, preset: numbers.pageCopy.preset, roughest: numbers.pageCopy.roughestQuality, step: numbers.pageCopy.qualityStep, smallStep: numbers.pageCopy.smallQualityStep };
 if (typeof flags.number !== 'string') fail('give the number of the preview, as in: npm run animatic -- --number 02');
 const name = previewName(config.export.files.previewRoughCut, flags.number);
@@ -67,7 +71,7 @@ if (!cut.checked || cut.problems.length) fail(`${LIST_PATH} does not stand (${cu
 if (cut.stale.length) fail(`not as the shots now stand: ${cut.stale.join(', ')}. Run: npm run cut -- --keep`);
 const checked = cut.checked;
 const framesPerBeat = checked.map.framesPerBar / checked.map.beatsPerBar;
-const outDir = rootPath('out', 'work', 'animatic');
+const outDir = rootPath(numbers.folder);
 mkdirSync(outDir, { recursive: true });
 
 function findFont() {
@@ -79,7 +83,7 @@ function wordsOf(shot, font) {
   const { width, height } = shot.pictureSize;
   const m = shot.message;
   const size = Math.round(m.height * height);
-  const textFile = rootPath('out', 'work', 'animatic', 'message.txt');
+  const textFile = `${outDir}/message.txt`;
   writeFileSync(textFile, m.words);
   const esc = (p) => p.replace(/\\/g, '\\\\').replace(/:/g, '\\:').replace(/'/g, "\\'");
   const draw = `drawtext=fontfile='${esc(font.file)}':textfile='${esc(textFile)}':fontcolor=white:fontsize=${size}:x=${Math.round(m.x * width)}-text_w/2:y=${Math.round(m.y * height)}-text_h/2`;
@@ -108,7 +112,7 @@ const labelPx = {
   band: layout.band.height, letterSize: Math.round(LABEL.letterPart * layout.band.height), baseline: Math.round(LABEL.baselinePart * layout.band.height),
   clear: Math.round(LABEL.clearPart * layout.band.height), margin: Math.round(LABEL.marginPart * layout.band.height),
 };
-const labelFile = rootPath('out', 'work', 'animatic', 'label.txt');
+const labelFile = `${outDir}/label.txt`;
 const labelOf = (shot) => {
   for (const idAlone of [false, true]) {
     const text = labelText(shot, idAlone);
@@ -142,16 +146,15 @@ if (olderCopy) rmSync(pageFile);
 const file = `${outDir}/${name}`;
 const encoder = spawn('ffmpeg', [
   '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', `${preview.width}x${preview.height}`, '-r', String(preview.fps), '-i', '-',
-  '-an', '-vf', FILTER, '-c:v', 'libx264', '-preset', ENCODE.preset, '-crf', String(QUALITY),
-  '-x264-params', ENCODE.x264, '-threads', String(ENCODE.threads), '-pix_fmt', 'yuv420p',
-  '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv',
-  '-map_metadata', '-1', '-fflags', '+bitexact', '-flags:v', '+bitexact', '-movflags', '+faststart', file,
+  '-an', '-vf', FILTER, ...FILE.codec, '-preset', ENCODE.preset, '-crf', String(QUALITY),
+  '-x264-params', ENCODE.x264, '-threads', String(ENCODE.threads), ...FILE.pixels,
+  ...FILE.colour, ...FILE.plain, ...FILE.start, file,
 ], { stdio: ['pipe', 'inherit', 'inherit'] });
 const encoded = new Promise((resolve) => encoder.on('close', resolve));
 encoder.stdin.on('error', () => {});
 
 // With --page the same frames are kept once without loss beside the cut, for the copy; the file goes when the copy is made.
-const keeper = wantsPage ? startFramesKeeper({ file: keptFrames, preview, filter: FILTER, threads: ENCODE.threads }) : null;
+const keeper = wantsPage ? startFramesKeeper({ file: keptFrames, preview, filter: FILTER, threads: ENCODE.threads, words: numbers.file }) : null;
 const keeperClosed = keeper ? new Promise((resolve) => keeper.on('close', resolve)) : Promise.resolve(0);
 if (keeper) keeper.stdin.on('error', () => {});
 const sinks = keeper ? [encoder.stdin, keeper.stdin] : [encoder.stdin];
@@ -221,7 +224,7 @@ const measured = {
 };
 const faults = [];
 if (measured.frames !== checked.body.frames) faults.push(`${measured.frames} frames in the file; the cut list has ${checked.body.frames}`);
-if (measured.codec !== 'h264' || measured.pixelFormat !== 'yuv420p') faults.push(`the file is ${measured.codec}, ${measured.pixelFormat}; H.264, yuv420p is asked for`);
+if (measured.codec !== numbers.file.codec || measured.pixelFormat !== numbers.file.pixelFormat) faults.push(`the file is ${measured.codec}, ${measured.pixelFormat}; ${numbers.file.codec}, ${numbers.file.pixelFormat} is asked for (tools.animatic.file)`);
 if (measured.width !== preview.width || measured.height !== preview.height || measured.frameRate !== `${preview.fps}/1`) faults.push(`the file is ${measured.width}x${measured.height} at ${measured.frameRate}; formats.preview is ${preview.width}x${preview.height} at ${preview.fps}`);
 if (measured.audioStreams !== 0) faults.push(`the file has ${measured.audioStreams} audio stream(s); the rough cut is silent and has none`);
 if (!measured.moovFirst) faults.push('the moov box does not stand before the mdat box');
@@ -237,15 +240,15 @@ if (wantsPage) {
     const got = cutBytes < pageLimit ? null : makePageCopy({
       file: pageFile, limitBytes: pageLimit, want, measure: measureFilm, finerThanAll: QUALITY,
       qualities: qualitySteps(QUALITY, PAGE.roughest, PAGE.step), between: (finer, rougher) => qualitiesBetween(finer, rougher, PAGE.smallStep),
-      encode: (quality, to) => { encodeFromFrames({ frames: keptFrames, quality, to, encode: { ...ENCODE, preset: PAGE.preset } }); console.log(`animatic: the copy for the page at quality ${quality}: ${statSync(to).size} bytes (the limit is ${pageLimit}).`); },
+      encode: (quality, to) => { encodeFromFrames({ frames: keptFrames, quality, to, encode: { ...ENCODE, preset: PAGE.preset }, words: numbers.file }); console.log(`animatic: the copy for the page at quality ${quality}: ${statSync(to).size} bytes (the limit is ${pageLimit}).`); },
     });
     // A cut that is under the limit itself is its own copy, byte for byte: nothing is lost.
     if (!got) copyFileSync(file, pageFile);
     const kept = got ?? { bytes: cutBytes, quality: QUALITY, measured: measureFilm(pageFile), tried: [{ quality: QUALITY, bytes: cutBytes, underTheLimit: true }] };
     pageCopy = {
-      written: true, file: `out/work/animatic/${pageName}`, bytes: kept.bytes, sha256: sha256OfFile(pageFile), quality: kept.quality, measuredWithFfprobe: kept.measured,
+      written: true, file: `${numbers.folder}/${pageName}`, bytes: kept.bytes, sha256: sha256OfFile(pageFile), quality: kept.quality, measuredWithFfprobe: kept.measured,
       isTheCutItself: !got, limitBytes: pageLimit, limitIs: 'repo.hostedFileMaxMb megabytes of 1024 * 1024 bytes; the copy is under it', cutBytes, tried: kept.tried, numbers: PAGE,
-      framesAre: 'the frames of the cut, kept without loss (libx264 at -qp 0) while the cut was made, after the same filter',
+      framesAre: `the frames of the cut, kept without loss (${numbers.file.encoder} at -qp 0) while the cut was made, after the same filter`,
     };
   } catch (error) {
     pageCopy = { written: false, error: error.message, limitBytes: pageLimit, cutBytes, numbers: PAGE };
@@ -262,7 +265,7 @@ const pictures = used.map((id) => {
 });
 const record = makeRecord('animatic', {
   what: 'The rough cut: the body alone (the Without Prompt cut), silent, made from the pictures on the cut list.',
-  file: `out/work/animatic/${name}`, number: flags.number, mp4Sha256: sha256Of(mp4), mp4Bytes: statSync(file).size,
+  file: `${numbers.folder}/${name}`, number: flags.number, mp4Sha256: sha256Of(mp4), mp4Bytes: statSync(file).size,
   cutList: LIST_PATH, cutListSha256: sha256Of(cut.text), map: checked.map,
   measuredWithFfprobe: measured, faults,
   body: checked.body,
@@ -277,9 +280,9 @@ const record = makeRecord('animatic', {
     boxesInTheBand: labels.map((l, i) => ({ shot: checked.shots[i].id, ...l.box })),
   },
   pageCopy,
-  encoder: { quality: QUALITY, qualityIs: 'the constant rate factor of libx264 (-crf)', ...ENCODE, ffmpeg: execFileSync('ffmpeg', ['-version'], { encoding: 'utf8' }).split('\n')[0] },
+  encoder: { quality: QUALITY, qualityIs: `the constant rate factor of ${numbers.file.encoder} (-crf)`, ...ENCODE, file: numbers.file, fileFrom: 'tools.animatic.file', ffmpeg: execFileSync('ffmpeg', ['-version'], { encoding: 'utf8' }).split('\n')[0] },
   pictures,
-  recipe: `Each frame is a window of one approved picture, brought down to ${layout.picture.width}x${layout.picture.height} by code (the mean of the pixels each output pixel covers), never enlarged, and set at the top of a frame of ${preview.width}x${preview.height} above a plain band of ${layout.band.height} pixels that holds the shot's label; the frames go as raw pixels to ffmpeg (libx264, yuv420p, moov first, no audio). The approved pictures are read and not changed. A content credentials block of a picture is not carried into the MP4 by this change of format.`,
+  recipe: `Each frame is a window of one approved picture, brought down to ${layout.picture.width}x${layout.picture.height} by code (the mean of the pixels each output pixel covers), never enlarged, and set at the top of a frame of ${preview.width}x${preview.height} above a plain band of ${layout.band.height} pixels that holds the shot's label; the frames go as raw pixels to ffmpeg (${numbers.file.encoder}, ${numbers.file.pixelFormat}, moov first, no audio). The approved pictures are read and not changed. A content credentials block of a picture is not carried into the MP4 by this change of format.`,
 });
 const recordFile = writeJson(`${outDir}/${name.replace(/\.mp4$/, '')}.record.json`, record);
 for (const f of faults) console.log(`FAIL  ${f}`);

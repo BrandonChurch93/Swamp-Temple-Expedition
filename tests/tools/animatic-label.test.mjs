@@ -6,7 +6,7 @@ import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { readConfig, rootPath } from '../../tools/lib/config.mjs';
 import { decodePng, encodePng } from '../../tools/lib/png.mjs';
-import { boxOf, labelFits, labelLayout, labelText, roughCutNumbers, setOverBand, shotFrame } from '../../tools/lib/animatic-core.mjs';
+import { boxOf, fileArgs, labelFits, labelLayout, labelText, roughCutNumbers, setOverBand, shotFrame } from '../../tools/lib/animatic-core.mjs';
 import { findSerif, lineMask } from '../../tools/lib/animatic-run.mjs';
 
 // A small frame of the preview's shape, and a flat picture larger than it.
@@ -172,6 +172,48 @@ describe('the shot label of the rough cut', () => {
     delete noNames.film.roughCut.encoder.preset; noNames.film.roughCut.encoder.filter = ''; delete noNames.film.roughCut.pageCopy.mark; noNames.film.roughCut.fonts = [];
     expect(() => roughCutNumbers(noNames)).toThrow(/film\.roughCut\.fonts, film\.roughCut\.encoder\.preset, film\.roughCut\.encoder\.filter, film\.roughCut\.pageCopy\.mark/);
     expect(() => roughCutNumbers({ film: {} })).toThrow(/film\.roughCut\.quality/);
+  });
+
+  it('the folder and the words of the file are read from tools.animatic of the config, each with its note, and the tool holds none of them', () => {
+    const config = readConfig();
+    const from = config.tools.animatic;
+    const numbers = roughCutNumbers(config);
+    expect(numbers.folder).toBe(from.folder);
+    const { encoder, codec, pixelFormat, colour, plain, start } = from.file;
+    expect(numbers.file).toEqual({ encoder, codec, pixelFormat, colour, plain, start });
+    // Each key has a note of its own beside it, and the object has one.
+    expect(from.folderNote).toMatch(/starting name/);
+    for (const key of ['encoder', 'codec', 'pixelFormat', 'colour', 'plain', 'start']) expect(typeof from.file[`${key}Note`]).toBe('string');
+    expect(Object.keys(from.file).filter((key) => !key.endsWith('Note')).sort()).toEqual(['codec', 'colour', 'encoder', 'pixelFormat', 'plain', 'start']);
+    expect(typeof from.note).toBe('string');
+    // The words as ffmpeg takes them are, word for word, what the tool held in code before they were keys:
+    // the bytes of the cut on record rest on them and on their order.
+    expect(fileArgs(numbers.file)).toEqual({
+      codec: ['-c:v', 'libx264'],
+      pixels: ['-pix_fmt', 'yuv420p'],
+      colour: ['-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv'],
+      plain: ['-map_metadata', '-1', '-fflags', '+bitexact', '-flags:v', '+bitexact'],
+      start: ['-movflags', '+faststart'],
+    });
+    // They come from the config and from nowhere else: another word in the config is another word for ffmpeg.
+    const other = structuredClone(config);
+    other.tools.animatic.file.pixelFormat = 'yuv444p'; other.tools.animatic.file.colour.range = 'pc'; other.tools.animatic.folder = 'out/work/elsewhere';
+    const changed = roughCutNumbers(other);
+    expect(fileArgs(changed.file).pixels).toEqual(['-pix_fmt', 'yuv444p']);
+    expect(fileArgs(changed.file).colour.slice(-2)).toEqual(['-color_range', 'pc']);
+    expect(changed.folder).toBe('out/work/elsewhere');
+    // The code of the tool and of its parts names none of them (their comments may).
+    const code = (file) => readFileSync(rootPath(...file), 'utf8').split('\n').filter((line) => !/^\s*(\/\/|\*|\/\*)/.test(line)).join('\n');
+    for (const file of [['tools', 'animatic.mjs'], ['tools', 'lib', 'animatic-page.mjs'], ['tools', 'lib', 'seq-core.mjs'], ['tools', 'seq.mjs']]) {
+      expect(code(file)).not.toMatch(/libx264|yuv420p|bt709|faststart|bitexact|map_metadata|'h264'|'out', 'work', 'animatic'|out\/work\/animatic/);
+    }
+    // A config without one of them is refused by name.
+    const broken = structuredClone(config);
+    delete broken.tools.animatic.folder; broken.tools.animatic.file.encoder = ''; broken.tools.animatic.file.plain = []; delete broken.tools.animatic.file.colour.range;
+    expect(() => roughCutNumbers(broken)).toThrow(/tools\.animatic\.file\.plain, tools\.animatic\.folder, tools\.animatic\.file\.encoder, tools\.animatic\.file\.colour\.range/);
+    const none = structuredClone(config);
+    delete none.tools.animatic;
+    expect(() => roughCutNumbers(none)).toThrow(/tools\.animatic\.folder/);
   });
 
   it('the floating words stay over the picture, and the label under it, in a shot that carries the message', () => {
