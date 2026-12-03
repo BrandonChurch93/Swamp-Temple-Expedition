@@ -10,21 +10,28 @@
 //
 //        import type { FolderDrawing } from '../../core/draw.ts';
 //        export const drawing: FolderDrawing<MyPartOfTheState> = {
-//          slot: 'gate',                       // the name of your slot in the one state (the contract of src/walk/)
-//          draw(part, tick) { return [...]; }, // your part of the state and the tick in, the things to draw out
+//          slot: 'gate',                              // the name of your slot in the one state (the contract of src/walk/)
+//          draw(part, tick, world) { return [...]; }, // your part of the state, the tick and the world in, the things to draw out
 //        };
+//
+//    `world` is the `World` of src/walk/contract.ts: made once, the same for the whole walk. Its `sources`
+//    are the loaded and checked config, world/layout.json, world/inventory.json and the sound list, the
+//    same ones the walk steps on: take the sizes of a room from there, and load no file by yourself.
 //
 // 2. The engine gathers every such file by its place, at build time (one pattern over the three folders
 //    above, kept in the engine). A new unit's folder with a `draw.ts` is drawn with no edit of the engine,
 //    and you never edit src/core/ or src/capture/ to be seen. The engine imports nothing else of yours.
-// 3. `draw` is a pure function of its two arguments. It reads no clock, no random number, no device and
-//    no variable of a module that changes: the same part of the state and the same tick give the same
-//    list, on any machine, alone or after any other tick. What moves, moves in the state, at a tick.
+// 3. `draw` is a pure function of its three arguments. It reads no clock, no random number, no device and
+//    no variable of a module that changes: the same part of the state, the same tick and the same world
+//    give the same list, on any machine, alone or after any other tick. What moves, moves in the state.
 // 4. Every thing names its `part` (the id of its row in parts/PARTS.json) and its `unit` (a key of `units`
 //    in config/showcase.json). A stand-in carries `standIn: true` in the data: the `standins` view,
 //    info() and the checks read the flag from this same list, and there is no second list.
 // 5. A stand-in is plain and unlit (kit/03-METHOD.md, line 71): you give its shape, size and pose and
 //    nothing for the look. The engine picks the grey. No colour, surface or light crosses this line.
+//    A pose is the walk's own `Pose { p, q }` (src/walk/contract.ts), and so are `Vec3` and `Quat`: a pose
+//    of the state is handed to a thing to draw as it stands. The shapes here are a stand-in's own: a
+//    `BoxShape` of this file is centred on its pose, and is not the `BoxShape` of the walk's ground.
 // 6. A creature's grey rig and a hand are sets of stand-ins, one a piece, each with its own pose at the
 //    tick: give them the same `part` and a `piece` name each ("thigh.L2", "blade").
 // 7. Keep `part` and `piece` the same from tick to tick for the same thing: the engine keeps what it has
@@ -34,25 +41,34 @@
 // 9. Later, built by nobody now: a `BuiltModel` names the file of a built model. It will join the same
 //    list in the place of the stand-ins of its part, and the part's flag goes with them.
 //
+// THE KEYS OF THE CONFIG A FOLDER READS. The page carries a cut of config/showcase.json and never the
+// whole file (addendum 005, rule 9). A folder whose code runs on the page names what it reads, in one file
+// named `config-paths.ts` at the top of the folder (`src/walk/config-paths.ts`, `src/hands/config-paths.ts`,
+// `src/scenes/config-paths.ts` or `src/scenes/<unit>/config-paths.ts`, `src/creatures/config-paths.ts`,
+// `src/perform/config-paths.ts`), which exports one constant and imports nothing:
+//
+//        export const configPaths: readonly string[] = ['walk.walkSpeedMps', 'danger.flashSeconds', 'hands.items'];
+//
+// Each entry is a path of keys from the top of the config, joined by dots. A path to a number or a text
+// carries that key; a path to an object or a list carries it whole. Name the smallest thing you read. The
+// build gathers every such file by its place, as it gathers a `draw.ts`, and the page's cut is the union
+// of the lists and the engine's own: a key in no list is not on the page, and code that reads it there
+// fails loudly at the start. Until a folder has its list, the page carries whole the top objects that
+// folder's code reads. world/layout.json, world/inventory.json and the sound list go to the page whole.
+//
 // A change to this file is a message to the lead first: three folders build against it.
 
-/** A place or a size, in metres: x, y, z in the frame of world/layout.json. */
-export type Vec3 = readonly [number, number, number];
+import type { Pose, Quat, Vec3, World } from '../walk/contract.ts';
 
-/** A turn as a unit quaternion: x, y, z, w. No turn is [0, 0, 0, 1]. */
-export type Quat = readonly [number, number, number, number];
+// One vocabulary with the one state: a place or a size is the walk's `Vec3` ([x, y, z] in metres), a turn
+// its `Quat` (a unit quaternion [x, y, z, w]; no turn is [0, 0, 0, 1]), a pose its `Pose { p, q }`.
+export type { Pose, Quat, Vec3 };
 
 /** A point of an outline, seen from above: x and z in the thing's own frame, in metres. */
 export type PlanPoint = readonly [number, number];
 
-/** Where a thing is and how it is turned, at the tick it was asked for. */
-export interface Pose {
-  at: Vec3;
-  turn: Quat;
-}
-
-/** No turn. */
-export const NO_TURN: Quat = [0, 0, 0, 1];
+/** No turn. Frozen: it is one constant for every list, and nothing may write to it. */
+export const NO_TURN: Quat = Object.freeze([0, 0, 0, 1]) as unknown as Quat;
 
 /** A turn about the upright axis, in degrees, as world/layout.json gives it (`turn_y_deg`). */
 export function turnAboutY(degrees: number): Quat {
@@ -159,12 +175,15 @@ export type DrawThing = StandIn | Words | BuiltModel;
 /** What stands in the world at a tick, as far as one folder knows. */
 export type DrawList = readonly DrawThing[];
 
-/** What a folder hands the engine: the name of its slot in the state, and one pure function. */
+/** What a folder hands the engine: the name of its slot in the state, and one pure function of three arguments. */
 export interface FolderDrawing<Part = unknown> {
   /** The name of the folder's slot in the one state (the contract of src/walk/). */
   slot: string;
-  /** From the folder's own part of the state and the tick to the things to draw. Pure. */
-  draw(part: Part, tick: number): DrawList;
+  /**
+   * From the folder's own part of the state, the tick, and the world that is made once and is the same for
+   * the whole walk (its `sources`: the config, the layout, the inventory, the sound list) to the things to draw. Pure.
+   */
+  draw(part: Part, tick: number, world: World): DrawList;
 }
 
 /** Every stand-in of a list: the one place the `standins` view, info() and the checks take them from. */
@@ -177,9 +196,9 @@ const positive = (v: unknown) => typeof v === 'number' && Number.isFinite(v) && 
 const named = (v: unknown) => typeof v === 'string' && v.length > 0;
 
 function poseFaults(pose: Pose | undefined): string[] {
-  if (!pose || !Array.isArray(pose.at) || pose.at.length !== 3 || !finite(pose.at)) return ['its place is not three numbers'];
-  if (!Array.isArray(pose.turn) || pose.turn.length !== 4 || !finite(pose.turn)) return ['its turn is not four numbers'];
-  const length = Math.hypot(...pose.turn);
+  if (!pose || !Array.isArray(pose.p) || pose.p.length !== 3 || !finite(pose.p)) return ['its place is not three numbers'];
+  if (!Array.isArray(pose.q) || pose.q.length !== 4 || !finite(pose.q)) return ['its turn is not four numbers'];
+  const length = Math.hypot(...pose.q);
   return Math.abs(length - 1) > 1e-6 ? [`its turn is not a unit quaternion (length ${length})`] : [];
 }
 

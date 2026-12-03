@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { readRawConfig } from '../../src/core/config-facts.ts';
 import { faultsOf, NO_TURN, standInsOf, type PlanPoint, type StandIn, type StandInShape } from '../../src/core/draw.ts';
 import { colourOfName, STANDIN_VIEWS, StandInWorld, trianglesOf, type StandInNumbers, type WorldPicture } from '../../src/core/standins.ts';
-import { SMALL_COLLIDERS, SMALL_FLOOR, SMALL_PATH, smallWorld } from './small-world/small-world.ts';
+import { SMALL_COLLIDERS, SMALL_FLOOR, SMALL_PATH, smallWorld, UNREAD_WORLD } from './small-world/small-world.ts';
 
 const ROOT = resolve(__dirname, '..', '..');
 // The whole config, read by the test: the numbers of the drawer are the config's.
@@ -49,8 +49,8 @@ function bounds(shape: StandInShape) {
 }
 const close = (got: number[], want: number[]) => got.forEach((g, i) => expect(g).toBeCloseTo(want[i], 5));
 const picture = (tick: number, taken = false): WorldPicture => ({
-  things: smallWorld(unit).draw({ swingTicks: 240, taken }, tick),
-  eyes: { at: [0, config.walk.eyeHeightM, 0], turn: NO_TURN },
+  things: smallWorld(unit).draw({ swingTicks: 240, taken }, tick, UNREAD_WORLD),
+  eyes: { p: [0, config.walk.eyeHeightM, 0], q: NO_TURN },
   colliders: SMALL_COLLIDERS,
   walker: { feet: [0, 0, 0], headY: config.walk.eyeHeightM, widthM: config.walk.bodyWidthM },
   path: [SMALL_PATH],
@@ -149,7 +149,7 @@ describe('the drawer of stand-ins, on the small world', () => {
 
   it('puts the camera at the walker\'s eyes', () => {
     const world = new StandInWorld(numbers);
-    world.show({ ...picture(0), eyes: { at: [1, 1.5, -2], turn: [0, Math.SQRT1_2, 0, Math.SQRT1_2] } });
+    world.show({ ...picture(0), eyes: { p: [1, 1.5, -2], q: [0, Math.SQRT1_2, 0, Math.SQRT1_2] } });
     expect(world.camera.position.toArray()).toEqual([1, 1.5, -2]);
     expect(world.camera.quaternion.toArray()).toEqual([0, Math.SQRT1_2, 0, Math.SQRT1_2]);
     expect(world.camera.near).toBe(e.cameraNearM);
@@ -181,7 +181,7 @@ describe('the drawer of stand-ins, on the small world', () => {
     expect(marks.filter((m) => m.what === 'collider').length).toBe(SMALL_COLLIDERS.length);
     const walker = marks.find((m) => m.what === 'walker')!;
     expect(walker.shape).toEqual({ kind: 'cylinder', size: [config.walk.bodyWidthM, config.walk.eyeHeightM, config.walk.bodyWidthM], axis: 'y' });
-    expect(walker.pose.at).toEqual([0, config.walk.eyeHeightM / 2, 0]);
+    expect(walker.pose.p).toEqual([0, config.walk.eyeHeightM / 2, 0]);
     expect(standInsOf(p.things).every((s) => world.tintOf(s, 'colliders').shown === false)).toBe(true);
     expect(world.marksFor(null)).toEqual([]);
   });

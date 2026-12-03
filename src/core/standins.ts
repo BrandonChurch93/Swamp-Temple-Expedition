@@ -245,7 +245,7 @@ export class StandInWorld implements DrawableScene {
   private readonly scene = new THREE.Scene();
   private readonly marks = new THREE.Group();
   private readonly kept = new Map<string, Kept>();
-  private picture: WorldPicture = { things: [], eyes: { at: [0, 0, 0], turn: [0, 0, 0, 1] } };
+  private picture: WorldPicture = { things: [], eyes: { p: [0, 0, 0], q: [0, 0, 0, 1] } };
   private marksOf: string | null = null;
   private marksStale = true;
   /** How many shapes were built since the start: a thing that only moves builds none. */
@@ -288,8 +288,8 @@ export class StandInWorld implements DrawableScene {
   }
 
   private static place(mesh: THREE.Object3D, pose: Pose): void {
-    mesh.position.set(pose.at[0], pose.at[1], pose.at[2]);
-    mesh.quaternion.set(pose.turn[0], pose.turn[1], pose.turn[2], pose.turn[3]);
+    mesh.position.set(pose.p[0], pose.p[1], pose.p[2]);
+    mesh.quaternion.set(pose.q[0], pose.q[1], pose.q[2], pose.q[3]);
   }
 
   /** Hands the drawer what stands at a tick. What it has built under a part and piece is kept and only moved. */
@@ -371,17 +371,17 @@ export class StandInWorld implements DrawableScene {
   /** The marks of a view: the shapes it adds to the list's own, each from the data it was handed. */
   marksFor(view: string | null): { shape: StandInShape; pose: Pose; tint: Vec3; what: string }[] {
     const p = this.picture;
-    const upright: Pose['turn'] = [0, 0, 0, 1];
+    const upright: Pose['q'] = [0, 0, 0, 1];
     const out: { shape: StandInShape; pose: Pose; tint: Vec3; what: string }[] = [];
     if (view === 'colliders') {
       for (const c of p.colliders ?? []) out.push({ shape: c.shape, pose: c.pose, tint: MARK_COLLIDER, what: 'collider' });
       if (p.walker) {
         const tall = p.walker.headY - p.walker.feet[1];
-        if (tall > 0) out.push({ shape: { kind: 'cylinder', size: [p.walker.widthM, tall, p.walker.widthM], axis: 'y' }, pose: { at: [p.walker.feet[0], p.walker.feet[1] + tall / 2, p.walker.feet[2]], turn: upright }, tint: MARK_WALKER, what: 'walker' });
+        if (tall > 0) out.push({ shape: { kind: 'cylinder', size: [p.walker.widthM, tall, p.walker.widthM], axis: 'y' }, pose: { p: [p.walker.feet[0], p.walker.feet[1] + tall / 2, p.walker.feet[2]], q: upright }, tint: MARK_WALKER, what: 'walker' });
       }
     }
     if (view === 'path') {
-      for (const f of p.floor ?? []) out.push({ shape: { kind: 'water', outline: f.outline, depthM: null }, pose: { at: [0, f.y + LIFT_M, 0], turn: upright }, tint: MARK_FLOOR, what: 'floor' });
+      for (const f of p.floor ?? []) out.push({ shape: { kind: 'water', outline: f.outline, depthM: null }, pose: { p: [0, f.y + LIFT_M, 0], q: upright }, tint: MARK_FLOOR, what: 'floor' });
       for (const run of p.path ?? []) {
         for (let i = 0; i + 1 < run.length; i += 1) {
           const [a, b] = [run[i], run[i + 1]];
@@ -389,7 +389,7 @@ export class StandInWorld implements DrawableScene {
           const length = Math.hypot(...d);
           if (length === 0) continue;
           const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), new THREE.Vector3(d[0] / length, d[1] / length, d[2] / length));
-          out.push({ shape: { kind: 'box', size: [RIBBON_M, LIFT_M, length] }, pose: { at: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + 2 * LIFT_M, (a[2] + b[2]) / 2], turn: [q.x, q.y, q.z, q.w] }, tint: MARK_PATH, what: 'path' });
+          out.push({ shape: { kind: 'box', size: [RIBBON_M, LIFT_M, length] }, pose: { p: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + 2 * LIFT_M, (a[2] + b[2]) / 2], q: [q.x, q.y, q.z, q.w] }, tint: MARK_PATH, what: 'path' });
         }
       }
     }
@@ -397,10 +397,10 @@ export class StandInWorld implements DrawableScene {
       const words = p.things.filter((t): t is Words => t.is === 'words');
       for (const w of words) {
         // Where it floats and how large: a sheet as high as its letters and as long as its line at half a letter's height a letter, turned to the walker about the upright.
-        const turn = Math.atan2(p.eyes.at[0] - w.at[0], p.eyes.at[2] - w.at[2]);
+        const turn = Math.atan2(p.eyes.p[0] - w.at[0], p.eyes.p[2] - w.at[2]);
         const size: Vec3 = [Math.max(1, w.text.length) * 0.5 * w.letterHeightM, w.letterHeightM, LIFT_M];
-        out.push({ shape: { kind: 'box', size }, pose: { at: w.at, turn: [0, Math.sin(turn / 2), 0, Math.cos(turn / 2)] }, tint: MARK_WORDS, what: `words ${w.id}` });
-        if (p.readDistanceM && p.readDistanceM > 0) out.push({ shape: { kind: 'cylinder', size: [2 * p.readDistanceM, LIFT_M, 2 * p.readDistanceM], axis: 'y' }, pose: { at: [w.at[0], (p.walker ? p.walker.feet[1] : w.at[1]) + LIFT_M, w.at[2]], turn: upright }, tint: MARK_READ, what: `reading distance ${w.id}` });
+        out.push({ shape: { kind: 'box', size }, pose: { p: w.at, q: [0, Math.sin(turn / 2), 0, Math.cos(turn / 2)] }, tint: MARK_WORDS, what: `words ${w.id}` });
+        if (p.readDistanceM && p.readDistanceM > 0) out.push({ shape: { kind: 'cylinder', size: [2 * p.readDistanceM, LIFT_M, 2 * p.readDistanceM], axis: 'y' }, pose: { p: [w.at[0], (p.walker ? p.walker.feet[1] : w.at[1]) + LIFT_M, w.at[2]], q: upright }, tint: MARK_READ, what: `reading distance ${w.id}` });
       }
     }
     return out;
