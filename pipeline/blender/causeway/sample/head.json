@@ -109,7 +109,7 @@
    "note": "Starting number. How soft the edge of a course is."
   },
   "cornerPowerFront": {
-   "v": 3.2,
+   "v": 2.9,
    "note": "Starting number. How square the block is seen from above, before the axis (2 round, more squarer)."
   },
   "cornerPowerBack": {
@@ -190,7 +190,7 @@
    "note": "Starting number."
   },
   "earLineDepthM": {
-   "v": 0.03,
+   "v": 0.045,
    "note": "Starting number."
   },
   "earLineWidthM": {
@@ -639,7 +639,7 @@
    "note": "Starting number, STATED from the sheet by eye, held beside it. Where the cut face runs out into the block's sides, as parts of the face's depth before the axis."
   },
   "cheekSlope": {
-   "v": 0.16,
+   "v": 0.2,
    "note": "Starting number, STATED from the sheet by eye, held beside it. How far the cheek's plane falls back for each metre sideways."
   },
   "faceFlatHalfM": {
@@ -676,7 +676,7 @@
    "note": "Starting number, STATED from the sheet by eye, held beside it. The brow's edge as [metres from the middle, height over the measured edge of the brow as a part of the head's height]."
   },
   "browOutM": {
-   "v": 0.04,
+   "v": 0.06,
    "note": "Starting number, STATED from the sheet by eye, held beside it. How far the brow's shelf stands out at its edge."
   },
   "socketLowZ": {
@@ -684,7 +684,7 @@
    "note": "Starting number, STATED from the sheet by eye, held beside it. The height at which the eye's hollow has run out into the cheek."
   },
   "socketDepthM": {
-   "v": 0.085,
+   "v": 0.11,
    "note": "Starting number, STATED from the sheet by eye, held beside it. The depth of the eye's hollow under the brow's edge."
   },
   "socketInnerSlope": {
@@ -741,7 +741,7 @@
    "note": "Starting number, STATED from the sheet by eye, held beside it."
   },
   "noseTipOutM": {
-   "v": 0.21,
+   "v": 0.245,
    "note": "Starting number, STATED from the sheet by eye, held beside it. How far the tip stands before the face."
   },
   "noseBridgeHalfM": {
@@ -802,7 +802,7 @@
     [
      "underLipZ",
      0,
-     0.02
+     0.0
     ],
     [
      "mouthZ",
@@ -853,32 +853,32 @@
     [
      "mouthZ",
      -0.036,
-     0.0845
+     0.1014
     ],
     [
      "mouthZ",
      -0.012,
-     0.0975
+     0.117
     ],
     [
      "mouthZ",
      0,
-     0.065
+     0.078
     ],
     [
      "mouthZ",
      0.014,
-     0.0884
+     0.1061
     ],
     [
      "mouthZ",
      0.045,
-     0.052
+     0.0624
     ],
     [
      "mouthZ",
      0.056,
-     0.0195
+     0.0234
     ],
     [
      "mouthZ",
@@ -970,10 +970,10 @@
   },
   "noseBall": {
    "v": [
-    0.235,
+    0.24,
     0.2,
     0.1,
-    0.265,
+    0.295,
     0.5
    ],
    "note": "Starting number, STATED from the sheet by eye, held beside it. The swollen tip of the nose: [half across, half tall, its middle over the measured underside, how far it stands out, how blunt (less is blunter)], metres."
@@ -996,7 +996,7 @@
   },
   "lidRidgeM": {
    "v": [
-    0.032,
+    0.036,
     0.014
    ],
    "note": "Starting number. How far the fold of the lid stands out, in metres: over the eye, under the eye."
@@ -1052,6 +1052,17 @@
   "wearRoundM": {
    "v": 0.015,
    "note": "Starting number. The pass that wears every edge round: the width of the bell-shaped mean over the form, in metres."
+  },
+  "bandChips": {
+   "v": [
+    6,
+    0.9,
+    -0.004,
+    0.03,
+    0.09,
+    0.17
+   ],
+   "note": "Starting number. The bites out of the headband's lower edge: how many, how far across the face they may lie (share of the half width), how far under and over the edge (shares of the height), and their radius in metres, least and most."
   }
  },
  "sheet": {
