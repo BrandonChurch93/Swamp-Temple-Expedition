@@ -22,7 +22,7 @@ import { buy, dryRun } from './lib/buy.mjs';
 import { writeTake } from './lib/wav.mjs';
 import { checkFile } from './lib/checks.mjs';
 import { addAssetsRow, addTake, promptRecord, recordPath, takeSection, writePromptRecord } from './lib/records.mjs';
-import { liveService } from './lib/service.mjs';
+import { liveService, handleGiven, NO_HANDLE } from './lib/service.mjs';
 
 export const LEDGER_PATH = 'audio/LEDGER.csv';
 export const FORMAT_RECORD = 'audio/records/FORMAT.md';
@@ -210,6 +210,15 @@ async function main() {
     writeFileSync(rootPath(FORMAT_RECORD), formatRecord({ measured, cues, config, time: mountainTime(new Date()) }));
     const pick = pickFormat(measured, cues, config);
     console.log(`${measured.results.length} formats measured in Chromium build ${measured.browser.build}; the format the world loads: ${pick ? pick.name : 'NONE PASSED'}. Record: ${FORMAT_RECORD}`);
+    return undefined;
+  }
+
+  // The handle of the saved credential is given to the tool when it is started; without it the tool
+  // stops here, before anything else is done (addendum 005, rule 13).
+  if ((flags.account || flags.buy) && !handleGiven()) {
+    console.log('\ncalls that went out: 0; kept: 0');
+    console.log(`STOPPED: ${NO_HANDLE}`);
+    process.exitCode = 2;
     return undefined;
   }
 

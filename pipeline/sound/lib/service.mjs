@@ -1,7 +1,11 @@
-// The calls to ElevenLabs. The key is never read here: the command is started through the
+// The calls to ElevenLabs. The key is never read here: each request is started through the
 // credentials wrapper, which puts the key on the request on its way out, so no key is in this
 // file, in a flag, in the environment's text or in a log. `curl` makes the request because it
 // goes out by the wrapper's way; the text of a call travels on standard input, not in a flag.
+//
+// The handle of the saved credential is no key, but it describes an account, so no tracked file
+// holds it (addendum 005, rule 13). It is given to the tool when it is started, in the variable
+// of the environment that HANDLE_VARIABLE names, and the tool stops with a plain line without it.
 //
 // Nothing of the account is printed or kept but two facts: whether the plan is active, and
 // which models the config names stand on the list the account gives at no cost.
@@ -9,7 +13,11 @@ import { mkdirSync, readFileSync, rmSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { rootPath } from '../../../tools/lib/config.mjs';
 
-const HOST = 'https://api.elevenlabs.io';
+export const SERVICE_HOST = 'api.elevenlabs.io';
+const HOST = `https://${SERVICE_HOST}`;
+export const HANDLE_VARIABLE = 'SOUND_CREDENTIAL';
+export const handleGiven = (env = process.env) => typeof env[HANDLE_VARIABLE] === 'string' && env[HANDLE_VARIABLE].trim() !== '';
+export const NO_HANDLE = `no handle of the saved credential was given to the tool (the variable ${HANDLE_VARIABLE} of the environment): no call is made`;
 const WORK = () => rootPath('out', 'work', 'sound', 'calls');
 const TIMEOUT_SECONDS = 240;
 
@@ -19,13 +27,19 @@ function request({ method, path, body }) {
   const out = `${WORK()}/body.bin`;
   rmSync(head, { force: true });
   rmSync(out, { force: true });
-  const args = ['-sS', '-X', method, `${HOST}${path}`, '-D', head, '-o', out, '-w', '%{http_code}', '--max-time', String(TIMEOUT_SECONDS)];
+  if (!handleGiven()) throw new Error(NO_HANDLE);
+  const handle = process.env[HANDLE_VARIABLE].trim();
+  const args = ['credentials', 'run', handle, '--', 'curl', '-sS', '-X', method, `${HOST}${path}`, '-D', head, '-o', out, '--max-time', String(TIMEOUT_SECONDS)];
   if (body !== undefined) args.push('-H', 'content-type: application/json', '--data-binary', '@-');
-  const run = spawnSync('curl', args, { input: body === undefined ? undefined : JSON.stringify(body), encoding: 'utf8' });
-  if (run.status !== 0) throw new Error(`curl ended with ${run.status}: ${String(run.stderr).trim().slice(0, 200)}`);
-  const status = Number(run.stdout.trim());
+  const run = spawnSync('pplx', args, { input: body === undefined ? '' : JSON.stringify(body), encoding: 'utf8' });
+  // The handle is never printed, not even in the words of an error.
+  if (run.status !== 0) throw new Error(`the request ended with ${run.status}: ${String(run.stderr || run.error?.message || '').split(handle).join('(the handle)').trim().slice(0, 200)}`);
+  // The status is read from the answer's own first line; where the answer came in more than one part, from the last.
+  let status = 0;
   const headers = {};
   for (const line of readFileSync(head, 'utf8').split(/\r?\n/)) {
+    const first = /^HTTP\/\S+\s+(\d{3})/.exec(line);
+    if (first) { status = Number(first[1]); for (const k of Object.keys(headers)) delete headers[k]; continue; }
     const at = line.indexOf(':');
     if (at > 0) headers[line.slice(0, at).trim().toLowerCase()] = line.slice(at + 1).trim();
   }

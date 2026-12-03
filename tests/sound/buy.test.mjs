@@ -3,6 +3,8 @@
 // reaches the network: the service is a list of answers, and the ledger is kept in memory.
 import { describe, it, expect } from 'vitest';
 import { spawnSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
+import { HANDLE_VARIABLE, NO_HANDLE, SERVICE_HOST, handleGiven } from '../../pipeline/sound/lib/service.mjs';
 import { rootPath } from '../../tools/lib/config.mjs';
 import { FACTS, bracketCalls, limitFor, modelTestCalls, testListCalls, cueOf } from '../../pipeline/sound/lib/plan.mjs';
 import { OUTCOME, STOP_MARK, ledgerFaults, runningTotal } from '../../pipeline/sound/lib/ledger.mjs';
@@ -174,6 +176,34 @@ describe('the refusals, each before any call', () => {
   });
 });
 
+describe('the handle of the saved credential (addendum 005, rule 13)', () => {
+  const without = () => { const env = { ...process.env, HTTPS_PROXY: 'http://127.0.0.1:9', https_proxy: 'http://127.0.0.1:9' }; delete env[HANDLE_VARIABLE]; return env; };
+
+  it('is given to the tool in a variable of the environment, and a blank one is none', () => {
+    expect(handleGiven({})).toBe(false);
+    expect(handleGiven({ [HANDLE_VARIABLE]: '   ' })).toBe(false);
+    expect(handleGiven({ [HANDLE_VARIABLE]: 'a handle' })).toBe(true);
+  });
+
+  it('the command stops with a plain line when it has none, before anything is bought or read', () => {
+    for (const flags of [['--buy', 'price'], ['--buy', 'model'], ['--buy', 'bracket'], ['--account']]) {
+      const res = spawnSync('node', [rootPath('pipeline', 'sound', 'sound.mjs'), ...flags], { encoding: 'utf8', cwd: rootPath(), env: without() });
+      expect(res.stdout).toMatch(/calls that went out: 0/);
+      expect(res.stdout).toContain(`STOPPED: ${NO_HANDLE}`);
+      expect(res.status).toBe(2);
+    }
+  });
+
+  it('stands in no file of the sound tool, its tests, its records or the ledger', () => {
+    const files = spawnSync('git', ['ls-files', 'pipeline/sound', 'tests/sound', 'audio', 'package.json'], { encoding: 'utf8', cwd: rootPath() }).stdout.split('\n').filter(Boolean);
+    expect(files.length).toBeGreaterThan(60);
+    // The shape of a handle: the word of its kind, an id, and the host it is saved for.
+    const shape = new RegExp(`[a-z-]+:[0-9a-f]{8}-[0-9a-f-]{20,}@${SERVICE_HOST.replace(/\./g, '\\.')}`, 'i');
+    const holding = files.filter((f) => shape.test(readFileSync(rootPath(f), 'utf8')));
+    expect(holding).toEqual([]);
+  });
+});
+
 describe('the test list is not bought', () => {
   it('makes no call for the list, for one of its cues, or for M19', async () => {
     for (const calls of [list(), list().slice(0, 1), [...price(), ...list().slice(5, 6)]]) {
@@ -192,7 +222,7 @@ describe('the test list is not bought', () => {
   it('the command itself, asked to buy the list, makes no call and says why', () => {
     // A dead address stands where the way out would be, so a broken refusal cannot reach the service.
     const res = spawnSync('node', [rootPath('pipeline', 'sound', 'sound.mjs'), '--buy', 'list'], {
-      encoding: 'utf8', cwd: rootPath(), env: { ...process.env, HTTPS_PROXY: 'http://127.0.0.1:9', https_proxy: 'http://127.0.0.1:9' },
+      encoding: 'utf8', cwd: rootPath(), env: { ...process.env, [HANDLE_VARIABLE]: 'a handle that names nothing', HTTPS_PROXY: 'http://127.0.0.1:9', https_proxy: 'http://127.0.0.1:9' },
     });
     expect(res.stdout).toMatch(/calls that went out: 0/);
     expect(res.stdout).toMatch(/STOPPED: the test list is not bought: the manager's line has not come/);
@@ -313,6 +343,27 @@ describe('the price test and the bracket test', () => {
     const res = await run(bracket(), ports);
     expect(ports.calls).toHaveLength(0);
     expect(res.lines[0]).toMatch(/^FOR THE MANAGER: the bracket test is skipped before any call/);
+  });
+
+  it('gives one line where the clip on the model in use fails a check that the other model\'s clip passes, and goes on', async () => {
+    // The clips of one sound on both models; the one on the model in use comes back too short.
+    const sound = el.modelTest.sounds.find((s) => s.seconds !== el.priceTest.seconds).cue;
+    const tooShort = (c, f) => goodAnswer(c, f, c.id === sound && c.model === el.soundModel ? { seconds: c.seconds / 2 } : {});
+    const ports = fakePorts({ answers: tooShort });
+    const res = await run(model(), ports);
+    expect(res.stopped).toBe(null);
+    expect(res.kept).toHaveLength(model().length);
+    const lines = res.lines.filter((l) => /fails a check that the other model's clip passes/.test(l));
+    expect(lines).toHaveLength(1);
+    expect(lines[0]).toMatch(/^FOR THE MANAGER: /);
+    expect(lines[0]).toContain(sound);
+    expect(lines[0]).toContain('length');
+    // Every kept row says what the checks found.
+    for (const r of ports.ledger.read()) expect(r.note).toMatch(/checks: all passed|checks failed: /);
+    // The other way round is no line: the model in use passes and the other fails.
+    const other = fakePorts({ answers: (c, f) => goodAnswer(c, f, c.id === sound && c.model !== el.soundModel ? { seconds: c.seconds / 2 } : {}) });
+    const back = await run(model(), other);
+    expect(back.lines.filter((l) => /fails a check that the other model's clip passes/.test(l))).toEqual([]);
   });
 
   it('plans the price test first: the shortest sound of the model test on the model in use', () => {

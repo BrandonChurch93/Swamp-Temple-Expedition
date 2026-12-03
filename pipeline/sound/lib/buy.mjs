@@ -55,6 +55,15 @@ export function refusalBeforeAnyCall({ calls, config, cues, row, openerHold }) {
   return null;
 }
 
+// What a kept row says of the machine checks, and how it is read back.
+export const checksWords = (failed) => (failed.length ? `checks failed: ${failed.join(', ')}` : 'checks: all passed');
+export function failedOf(note) {
+  const text = String(note);
+  if (text.includes('checks: all passed')) return [];
+  const m = /checks failed: ([^;]*)/.exec(text);
+  return m ? m[1].split(', ').filter(Boolean) : null;
+}
+
 // Buys the calls of one plan, in order. Returns { made, kept, stopped, lines }:
 // `made` counts the calls that went out, `stopped` is the reason buying ended early (or null),
 // `lines` are the one-line reports for the lead to pass on.
@@ -131,7 +140,8 @@ export async function buy({ calls, config, cues, ports, row = 1 }) {
       out.made += 1;
       const close = (fields) => {
         const now = ports.ledger.read();
-        const at = now.findLastIndex((r) => r.cue_file === call.take && isOpen(r));
+        // The row of this call is the newest row of its take: it is closed once, and its note may be added to.
+        const at = now.findLastIndex((r) => r.cue_file === call.take);
         now[at] = { ...now[at], ...fields };
         ports.ledger.write(now);
         return now;
@@ -166,6 +176,20 @@ export async function buy({ calls, config, cues, ports, row = 1 }) {
         const checks = ports.check(file.path, call);
         ports.record({ call, file, checks, format, charged, total: runningTotal(closed), time: open.time_mt });
         out.kept.push({ take: call.take, charged, failed: checks.failed, path: file.path });
+        // The row says what the machine checks found, so that a later run can read it there.
+        const rowsNow = close({ note: `${note}; ${checksWords(checks.failed)}` });
+        // The model test (kit/12-SOUND.md, 6): where the clip on the model in use fails a check that the
+        // other model's clip passes, the manager gets one line and buying goes on.
+        if (call.kind === 'price' || call.kind === 'model') {
+          const pair = calls.find((c) => c.id === call.id && c.api === 'sound' && c.seconds === call.seconds && c.model !== call.model && (c.kind === 'price' || c.kind === 'model'));
+          const pairRow = pair && rowsNow.find((r) => r.cue_file === pair.take && r.outcome === OUTCOME.kept && failedOf(r.note));
+          if (pairRow) {
+            const inUse = call.model === el.soundModel ? checks.failed : failedOf(pairRow.note);
+            const other = call.model === el.soundModel ? failedOf(pairRow.note) : checks.failed;
+            const only = inUse.filter((f) => !other.includes(f));
+            if (only.length) out.lines.push(`FOR THE MANAGER: the clip of ${call.id} on the model in use fails a check that the other model's clip passes (${only.join(', ')}); buying goes on. Its cause is looked into and written on its record before anything else is said of it.`);
+          }
+        }
         ports.say(`${call.take}: kept, ${charged} credits charged, running total ${runningTotal(closed)} of ${limit}; checks ${checks.passed ? 'all passed' : `FAILED: ${checks.failed.join(', ')}`}`);
         const after = ports.afterCue({ call, file });
         if (!after.ok) return stop(`${call.take} is kept, but its commit or push did not go through (${after.why}): no further call is made`);
