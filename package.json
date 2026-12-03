@@ -1,0 +1,15 @@
+{
+  "name": "swamp-temple-expedition",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Swamp Temple Expedition: the world and the film made from it.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "clock": "node tools/clock.mjs",
+    "look": "node tools/look.mjs",
+    "caps": "node tools/caps.mjs"
+  }
+}

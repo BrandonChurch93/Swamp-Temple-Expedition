@@ -1,3 +1,17 @@
 # Generated sound is never in this repo (kit/12-SOUND.md, 10. Where the sound files live).
 audio/private/
 public/audio/
+
+# The build's own lines (kit/05-ARCHITECTURE.md, Folders).
+node_modules/
+dist/
+out/work/
+# Tools the workspace lacked, installed by Phase 0 (Blender and the like).
+.tools/
+# Large films for Brandon.
+deliver/*.mp4
+deliver/*.mov
+# Local leftovers.
+.DS_Store
+*.log
+.vercel/

@@ -55,13 +55,21 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 
 ## Latest pictures
 
-none
+- Dec 2, 2026, 5:51 PM MT, the opening status (Phase 0, step 5). Two files, delivered attached in the chat:
+  - `references/approved/Swamp Temple Expedition - R2 A2 - 2720x1530.png`: Brandon's own look pick, the picture `LOOK` of `keys`, as it lies in the repo (sha256 `cf5e2a6bbf6d6eed758d03e5a0a7de0807174f9883d74aaec4c2d1fc52a2b0a6`, MEASURED before it was sent).
+  - `Swamp Temple Expedition - Preview 01 - Look Pick Test - 1280x720.mp4`: a test video made from that picture with `ffmpeg`, a slow move in, with nothing drawn on it. MEASURED: 6.0 seconds, 180 frames at 30 a second, H.264, 1280x720, 6.2 MB. The picture is reduced for it and nowhere enlarged (the smallest window it reads is 2305 pixels wide, shown at 1280). It is not committed: it lies in `out/work/opening/`, which git ignores. It is not a frame of the world; nothing of the world is drawn yet.
 
 ## Clock
 
 Last tick of `npm run clock`.
 
-none
+- Clock tick, Dec 2, 2026, 5:51 PM MT. 4 minutes added to the build time of Phase 0.
+- Quality clock: 0.0 of 36.0 hours used, 36.0 left (not started: it starts when the first scene has no stand-in left in it).
+- Kept for the finished film: 18.0 hours. Free before the build team has finished: 18.0 hours.
+- Project score: none yet. Lowest scene: none yet (0 of 14 units judged).
+- Build time so far, measured only (build work has no hour cap): 0.1 hours (Phase 0: 0.1).
+
+The file is `kit/CLOCK.json`. The kit shipped it with the quality hours and Brandon's words for them; `npm run clock` keeps those keys as they are and adds two of its own, `build` (the phase in hand and the build hours measured for each phase) and `task` (the number of the task and the machine's start mark). A tick adds the time since the tick before; it adds none at the start of a task, after a restart of the machine, or after a gap of more than 60 minutes (twice `work.statusMaxGapMinutes`), and writes down each time it added none. The script decides nothing.
 
 ## Phases
 
@@ -270,7 +278,7 @@ none
 
 ## Push log
 
-none
+- Dec 2, 2026, 5:43 PM MT: `fa59f4d` to `main`, taken at the first try. The first push of the build. It carries `vercel.json` with both locks shut; its message holds no mark, and the skip step run by hand on it ends 0.
 
 ## Session log
 
@@ -288,6 +296,9 @@ none
 - Dec 2, 2026, 5:39 PM MT: Phase 0, step 2. The shared rules were read at `7921650`; five files copied, none of them changed by it (Status, Shared rules).
 - Dec 2, 2026, 5:42 PM MT: Phase 0, step 3. `vercel.json` written with both locks shut and the skip step run by hand (Decisions made by the Builder). "Build:" reads `in progress`. First push of the build: see Push log.
 - MEASURED on the lead's machine, Dec 2, 2026, 5:37 PM MT: 7.3 GB of disk free of 20 GB, under `work.freeDiskGb` (10). About 3.7 GB of it is planning-era folders, which stay (the manager's call). Renders check free disk before they start; the long renders are planned for helper machines. One `FOR THE MANAGER:` line goes with the opening status.
+- Dec 2, 2026, 5:44 PM MT: Phase 0, step 4, begun. MEASURED: `ffmpeg` and `ffprobe` 8.0.1 are on the path (`/usr/bin`). Blender is not on the path. Blender 4.5.17 LTS for Linux was fetched from a mirror the Blender site lists (https://mirrors.ocf.berkeley.edu/blender/release/Blender4.5/), with the release's sha256 list from the same folder, because download.blender.org answered this machine with a challenge page (MEASURED, HTTP 403). It goes into `.tools/`, which git ignores, once its sha256 has been checked. Why 4.5 LTS and not the newer 5.x the mirror also lists: it is the long-term release, and its scripting interface is the one the pipeline scripts are surest of.
+- Dec 2, 2026, 5:47 PM MT: `npm run clock` built and run (Clock). Its arithmetic was tried on made-up times before the first real tick, MEASURED: a first tick adds 0; ten minutes later adds 600 seconds; a tick with the quality clock running adds to both; a restart of the machine, the start of a task, a three-hour gap and a clock that ran backwards each add 0; hours added with no number add 12.
+- Dec 2, 2026, 5:51 PM MT: Phase 0, step 5. The opening status is delivered with Brandon's look pick and one test video made from it (Latest pictures). `npm run look` and `npm run caps`, the check of Blender with no window, and the measuring of the largest file each hand-off way carries follow it.
 
 ## From planning (Dec 1, 2026)
 

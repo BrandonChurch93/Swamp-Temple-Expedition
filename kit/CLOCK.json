@@ -10,7 +10,23 @@
     "buildTeamDone": false,
     "check": "not reached"
   },
-  "lastTickAt": null,
-  "lastStatusAt": null,
-  "log": []
+  "lastTickAt": "2026-12-03T00:51:20.762Z",
+  "lastStatusAt": "2026-12-03T00:51:20.762Z",
+  "log": [
+    {
+      "at": "2026-12-03T00:47:28.852Z",
+      "what": "no time added: the start of a task"
+    }
+  ],
+  "build": {
+    "phase": "0",
+    "hoursByPhase": {
+      "0": 0.06441944444444445
+    }
+  },
+  "task": {
+    "number": 1,
+    "startedAt": "2026-12-03T00:47:28.852Z",
+    "bootId": "b47d8f81-432d-4038-b75b-cc342f60ac59"
+  }
 }
