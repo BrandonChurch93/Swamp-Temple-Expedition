@@ -1,0 +1,142 @@
+// The hands' own part of the one state (src/walk/contract.ts): plain data, made new at every tick and never
+// changed in place. It holds all that the drawing and the other folders read of the hands: where each hand is
+// and what it holds, where each thing is, the swing of the blade, the light held up, and every pick-up message
+// with its place, its words and whether it shows.
+import type { Pose, Vec3, World, WalkerPart } from '../walk/contract.ts';
+import { floorAt } from '../walk/state.ts';
+import { facing } from '../walk/geometry.ts';
+import type { ToolPlace, ToolRow, Walker } from '../walk/types.ts';
+import { HAND_NAMES, buildOf, type HandName } from './numbers.ts';
+import { bladeEnds, bodyOf, foundPose, heldPose, kindOf, lyingPose, ridePoint, ridePose, type Body } from './places.ts';
+import { wordsOf, type FarWords, type Message } from './messages.ts';
+
+export interface HandPart {
+  pose: Pose;
+  closed: boolean;
+  /** The id of the thing in this hand, or null. A thing carried in both hands stands in both. */
+  holds: string | null;
+}
+
+export interface ThingPart {
+  /** Where the table has it. */
+  place: ToolPlace;
+  /** Where it is in the world; null while it is out of reach (lost) or used up (done). */
+  pose: Pose | null;
+  /** True for a thing that came into a hand with no grip asked: it stays until that hand next closes and opens. */
+  loose: boolean;
+  /** The hand that held it last. */
+  lastHand: HandName | null;
+}
+
+export interface HandsSlot {
+  hands: Record<HandName, HandPart>;
+  things: Record<string, ThingPart>;
+  body: Body;
+  /** The mouth of the sheath and the hook on the belt, by the id of the thing that rides there. */
+  rides: Record<string, Vec3>;
+  /** The blade in a hand: its two ends, the speed of its tip, and whether that is a swing. Null while no hand holds it. */
+  blade: { from: Vec3; tip: Vec3; speedMps: number; swings: boolean; hand: HandName } | null;
+  /** The light in a hand: its middle, and whether it is held up. Null while no hand holds it. */
+  light: { at: Vec3; up: boolean; hand: HandName } | null;
+  /** Every message there is, in the table's order, each with whether it shows. */
+  messages: Message[];
+  /** The dropped words that show once at reading distance, by thing. */
+  far: Record<string, FarWords>;
+}
+
+const copyPose = (pose: Pose): Pose => ({ p: [pose.p[0], pose.p[1], pose.p[2]], q: [pose.q[0], pose.q[1], pose.q[2], pose.q[3]] });
+
+/** The hands of a slot that hold a thing, the main hand first. */
+export function handsHolding(slot: Pick<HandsSlot, 'hands'>, id: string): HandName[] {
+  return HAND_NAMES.filter((h) => slot.hands[h].holds === id);
+}
+
+/** A slot with the hands where the walker has them and nothing settled yet. */
+function emptySlot(world: World, walker: WalkerPart): HandsSlot {
+  const hand = (h: HandName): HandPart => ({ pose: copyPose(walker.hands[h]), closed: walker.grip[h], holds: null });
+  const things: HandsSlot['things'] = {};
+  for (const t of world.table.tools) things[t.id] = { place: 'found', pose: null, loose: false, lastHand: null };
+  return { hands: { main: hand('main'), other: hand('other') }, things, body: bodyOf(walker), rides: {}, blade: null, light: null, messages: [], far: {} };
+}
+
+/** The hand a thing comes into when the table puts it in a hand: the one that held it, else the one the config gives it, else a free one. */
+function handFor(world: World, slot: HandsSlot, tool: ToolRow): HandName[] {
+  if (tool.hands > 1) return [...HAND_NAMES];
+  const free = (h: HandName | null): h is HandName => h !== null && slot.hands[h].holds === null;
+  const given = (world.sources.config.hands.items[tool.id] as { hand?: string }).hand;
+  const own = HAND_NAMES.find((h) => h === given) ?? null;
+  const last = slot.things[tool.id].lastHand;
+  return [free(last) ? last : free(own) ? own : HAND_NAMES.find((h) => free(h)) ?? own ?? HAND_NAMES[0]];
+}
+
+/**
+ * The slot brought to what the table and the walker say: the hands where the walker has them, each thing where
+ * the table has it, the blade and the light measured, the messages placed. `before` is the slot of the tick
+ * before, or null where the slot is made; `fresh` is true where nothing moved from the tick before (the slot
+ * made, or put back at a set-back), so that no swing is read from a jump of the walker.
+ */
+export function settle(world: World, before: HandsSlot | null, walker: WalkerPart, table: Walker, fresh: boolean): HandsSlot {
+  const n = buildOf(world);
+  const slot = emptySlot(world, walker);
+  if (before) {
+    for (const h of HAND_NAMES) slot.hands[h].holds = before.hands[h].holds;
+    for (const t of world.table.tools) if (before.things[t.id]) slot.things[t.id] = { ...before.things[t.id], pose: before.things[t.id].pose && copyPose(before.things[t.id].pose as Pose) };
+    slot.far = before.far;
+  }
+  const body = slot.body;
+
+  // 1. Things the table no longer has in a hand leave it; then things the table has in a hand take one.
+  for (const t of world.table.tools) {
+    if (table.tools[t.id] === 'hand') continue;
+    for (const h of handsHolding(slot, t.id)) { slot.hands[h].holds = null; slot.things[t.id].lastHand = h; }
+  }
+  for (const t of world.table.tools) {
+    if (table.tools[t.id] !== 'hand' || handsHolding(slot, t.id).length > 0) continue;
+    for (const h of handFor(world, slot, t)) slot.hands[h].holds = t.id;
+    slot.things[t.id].loose = true;
+  }
+
+  // 2. Each thing where the table has it.
+  for (const t of world.table.tools) {
+    const was = slot.things[t.id];
+    const place = table.tools[t.id];
+    const ride = ridePoint(world, t, body);
+    if (ride) slot.rides[t.id] = ride;
+    let pose: Pose | null = null;
+    if (place === 'found') pose = foundPose(world, t);
+    else if (place === 'rides') pose = ridePose(world, t, body);
+    else if (place === 'hand') pose = heldPose(world, t, handsHolding(slot, t.id).map((h) => slot.hands[h].pose));
+    else if (place === 'down') {
+      if (was.place === 'down' && was.pose) pose = was.pose;
+      else {
+        // Set down by the table itself (a thing that came back to the ground, or one a full hand let fall): under
+        // the hand that held it, or else before the walker, within reach.
+        const [fx, fz] = facing(body.yawDeg);
+        const from = was.place === 'hand' && was.pose ? was.pose.p : [body.feet[0] + fx * n.reachM, body.feet[1], body.feet[2] + fz * n.reachM];
+        pose = lyingPose(world, t, from[0], floorAt(world.ground, from[0], from[2]) ?? body.feet[1], from[2], body.yawDeg);
+      }
+    }
+    slot.things[t.id] = { place, pose, loose: place === 'hand' ? was.loose : false, lastHand: was.lastHand };
+  }
+
+  // 3. The blade and the light in a hand.
+  const bladeHand = handsHolding(slot, n.bladeThing)[0];
+  const bladePose = slot.things[n.bladeThing]?.pose;
+  if (bladeHand !== undefined && bladePose && kindOf(world, n.bladeThing) === 'blade') {
+    const edge = bladeEnds(world, bladePose);
+    const last = fresh ? null : before?.blade ?? null;
+    const speedMps = last ? Math.hypot(edge.tip[0] - last.tip[0], edge.tip[1] - last.tip[1], edge.tip[2] - last.tip[2]) / world.tickSeconds : 0;
+    slot.blade = { from: edge.from, tip: edge.tip, speedMps, swings: speedMps >= n.swingMinSpeedMps, hand: bladeHand };
+  }
+  const lightHand = handsHolding(slot, n.lightThing)[0];
+  const lightPose = slot.things[n.lightThing]?.pose;
+  if (lightHand !== undefined && lightPose) {
+    slot.light = { at: [lightPose.p[0], lightPose.p[1], lightPose.p[2]], up: slot.hands[lightHand].pose.p[1] >= walker.head.p[1] - n.lanternUpBelowEyesM, hand: lightHand };
+  }
+
+  // 4. The messages.
+  const words = wordsOf(world, table, slot.things, walker.head.p, before?.messages ?? [], slot.far);
+  slot.messages = words.messages;
+  slot.far = words.far;
+  return slot;
+}

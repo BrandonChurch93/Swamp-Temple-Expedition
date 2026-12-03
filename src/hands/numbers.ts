@@ -1,0 +1,76 @@
+// The numbers of the hands, read from config/showcase.json (hands.build) by code: no number of the hands is
+// written here. Each of them is the build's starting number (addendum 005, rule 23).
+import type { Vec3, World } from '../walk/contract.ts';
+
+/** The unit of this folder, a key of `units` in the config, and the name of its slot in the one state. */
+export const HANDS = 'hands';
+
+export type HandName = 'main' | 'other';
+export const HAND_NAMES: readonly HandName[] = ['main', 'other'];
+
+/** hands.build of the config, as the hands read it. */
+export interface HandsBuild {
+  reachM: number;
+  stowReachM: number;
+  handSizeM: Vec3;
+  macheteBladeM: Vec3;
+  macheteGripM: Vec3;
+  lanternBodyM: Vec3;
+  sheathM: Vec3;
+  beltHookM: Vec3;
+  sheathAtM: Vec3;
+  beltHookAtM: Vec3;
+  bladeThing: string;
+  lightThing: string;
+  foundAt: Record<string, string>;
+  postHookBelowTopM: number;
+  postHookOutM: number;
+  bladeInPostM: number;
+  swingMinSpeedMps: number;
+  lanternUpBelowEyesM: number;
+  wordsLetterWidthPerHeight: number;
+  wordsAboveM: number;
+  wordsBesideM: number;
+  wordsLineGapM: number;
+  wordsFarSeconds: number;
+}
+
+const NUMBERS = ['reachM', 'stowReachM', 'postHookBelowTopM', 'postHookOutM', 'bladeInPostM', 'swingMinSpeedMps', 'lanternUpBelowEyesM', 'wordsLetterWidthPerHeight', 'wordsAboveM', 'wordsBesideM', 'wordsLineGapM', 'wordsFarSeconds'] as const;
+const SIZES = ['handSizeM', 'macheteBladeM', 'macheteGripM', 'lanternBodyM', 'sheathM', 'beltHookM'] as const;
+const PLACES = ['sheathAtM', 'beltHookAtM'] as const;
+const THINGS = ['bladeThing', 'lightThing'] as const;
+
+const cache = new WeakMap<object, HandsBuild>();
+
+/** hands.build, checked once a config: a key that is missing or is no number of its kind stops the build here, by name. */
+export function buildOf(world: Pick<World, 'sources'>): HandsBuild {
+  const config = world.sources.config as unknown as { hands: { build?: Record<string, unknown>; items: Record<string, unknown> } };
+  const known = cache.get(config);
+  if (known) return known;
+  const from = config.hands.build;
+  if (from === null || typeof from !== 'object') throw new Error('The hands: config/showcase.json holds no `hands.build`.');
+  const wrong: string[] = [];
+  const number = (v: unknown) => typeof v === 'number' && Number.isFinite(v);
+  for (const key of NUMBERS) if (!(number(from[key]) && (from[key] as number) > 0)) wrong.push(key);
+  for (const key of SIZES) if (!(Array.isArray(from[key]) && (from[key] as unknown[]).length === 3 && (from[key] as unknown[]).every((v) => number(v) && (v as number) > 0))) wrong.push(key);
+  for (const key of PLACES) if (!(Array.isArray(from[key]) && (from[key] as unknown[]).length === 3 && (from[key] as unknown[]).every(number))) wrong.push(key);
+  for (const key of THINGS) if (!(typeof from[key] === 'string' && Object.hasOwn(config.hands.items, from[key] as string))) wrong.push(key);
+  const foundAt = from.foundAt;
+  if (foundAt === null || typeof foundAt !== 'object' || !Object.entries(foundAt as object).every(([id, how]) => Object.hasOwn(config.hands.items, id) && (how === 'top' || how === 'hook'))) wrong.push('foundAt');
+  if (wrong.length) throw new Error(`The hands: \`hands.build\` of config/showcase.json does not hold ${wrong.map((k) => `\`${k}\``).join(', ')} as the hands read ${wrong.length === 1 ? 'it' : 'them'}.`);
+  const build = from as unknown as HandsBuild;
+  cache.set(config, build);
+  return build;
+}
+
+/**
+ * The height of a capital letter of a message: the engine's key `engine.wordsLetterHeightM`, which the reading
+ * test of Phase 2 sets (the lead's ruling, Dec 3, 2026, 2:49 AM MT, point 2). The hands put no number of their
+ * own in its place: null where the config does not hold the key yet, and then ./draw.ts hands in no words,
+ * while every message keeps its place, its text and whether it shows in the hands' slot.
+ */
+export function letterHeightOf(world: Pick<World, 'sources'>): number | null {
+  const engine = (world.sources.config as unknown as { engine?: { wordsLetterHeightM?: unknown } }).engine;
+  const height = engine?.wordsLetterHeightM;
+  return typeof height === 'number' && Number.isFinite(height) && height > 0 ? height : null;
+}
