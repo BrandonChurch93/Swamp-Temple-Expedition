@@ -12,9 +12,9 @@
     "canopy-leaf",
     "hanging-moss"
    ],
-   "triangles": 84006,
-   "bytes": 3369884,
-   "sha256": "c7987318882576d3b982b50b7e2d4e176861f732e53bea285a1c3f29c489704a"
+   "triangles": 49791,
+   "bytes": 3474864,
+   "sha256": "ba23f9e5205ccf3a4a64b653fb8064cfdeddd22c2796a6af2cf6fd85476fa4ce"
   }
  ],
  "maps": {},
@@ -33,13 +33,15 @@
   "fromLookCameraM": 93.70002175626901,
   "topOfLooksFrameAtTheTrunkM": 16.61077117919922,
   "limbs": 8,
-  "masses": 124,
-  "mossStrands": 102,
+  "sprays": 124,
+  "leafPieces": 11537,
+  "twigs": 874,
+  "mossStrands": 110,
   "built": {
-   "lowestM": 11.047622680664062,
-   "highestM": 21.878375347746285,
-   "leftM": -7.513665947752712,
-   "rightM": 7.2290942511620635
+   "lowestM": 10.983431816101074,
+   "highestM": 22.0,
+   "leftM": -7.5685319900512695,
+   "rightM": 7.451418399810791
   }
  }
 }

@@ -8,7 +8,7 @@ A stand-in until the lead has judged it (the lead's ruling of Dec 3, 2026, 3:27 
 
 The script imports `bpy`, so it is not on this branch. It lies on the branch `agent/scenes-far-bake`, which is never merged into `main`:
 
-- branch `agent/scenes-far-bake`, commit `a497a58` (take 5's shape numbers are of `9c4a423`; `a497a58` adds each file's sha256 and an empty list of maps to the table; take 4 was `ef8d4a1`)
+- branch `agent/scenes-far-bake`, commit `c58d7b0` (take 6: the leaves as many small flat pieces on twigs; take 5 was `a497a58` with the shape numbers of `9c4a423`, take 4 `ef8d4a1`)
 - `pipeline/blender/heart/build.py`: the script
 - `pipeline/blender/heart/shapes.json`: every shape number the script uses, each the build's starting number, and the three shares read off `LOOK`, named ESTIMATED
 
@@ -32,12 +32,12 @@ blender -b --python pipeline/blender/heart/build.py -- --out <folder>
 
 `--render <png> --view <a view of the config>` adds a plain render at that view's camera, and `--alone 1` one of the trunk and the crown alone, for a working look only.
 
-MEASURED (Dec 3, 2026, 4:03 PM MT), on take 4: two runs on one machine wrote the same bytes of the crown's file. MEASURED (Dec 3, 2026, 4:25 PM MT), on take 5: of three runs on one machine two wrote the same bytes (sha256 `c7987318882576d3b982b50b7e2d4e176861f732e53bea285a1c3f29c489704a`, the file kept) and one wrote other bytes of the same length (3,369,884), with the same triangles and the same measures in the table. So a second bake is not always the same bytes; why is UNKNOWN. The table holds each file's sha256.
+MEASURED (Dec 3, 2026, 4:03 PM MT), on take 4: two runs on one machine wrote the same bytes of the crown's file. MEASURED (Dec 3, 2026, 4:25 PM MT), on take 5: of three runs on one machine two wrote the same bytes (sha256 `c7987318882576d3b982b50b7e2d4e176861f732e53bea285a1c3f29c489704a`) and one wrote other bytes of the same length (3,369,884), with the same triangles and the same measures in the table. So a second bake is not always the same bytes; why is UNKNOWN. MEASURED (Dec 3, 2026, 4:44 PM MT), on take 6, the file kept now: two runs wrote the same bytes (sha256 `ba23f9e5205ccf3a4a64b653fb8064cfdeddd22c2796a6af2cf6fd85476fa4ce`). The table holds each file's sha256.
 
 ## What it writes
 
 - `models.json`: the table. The file of the part with its material names, its triangles, its bytes and its sha256; `maps`, empty (the crown has no map); and `crown`: the top, the lower edge, the width, left and right, in the frame of `world/layout.json`, with what was built.
-- `giant-tree-of-the-heart-crown.glb`: binary glTF 2.0, in the frame of `world/layout.json`, metres, +y up, standing at its place with no pose: the limbs from the trunk's upper part, the leaf masses and short strands of moss. The trunk itself is the layout's and is not in the file.
+- `giant-tree-of-the-heart-crown.glb`: binary glTF 2.0, in the frame of `world/layout.json`, metres, +y up, standing at its place with no pose: the limbs from the trunk's upper part, sprays of small flat leaf pieces on twigs, and short strands of moss. The leaf pieces are flat and are seen from both sides. The trunk itself is the layout's and is not in the file.
 
 ## What this file is not
 
