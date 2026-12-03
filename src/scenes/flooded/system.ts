@@ -14,6 +14,7 @@ import { areaOf, boundsOf, boxBetween, follow, groundOf, grown, kept, report, sl
 import { inSceneForm, reachMarginM } from '../logrun/takes.ts';
 
 import type { ReachOf } from '../reach.ts';
+import { BY_WALKER, TURN_RIGHT } from '../logrun/words.ts';
 export const UNIT = 'flooded';
 
 /** The flooded room's own numbers in the config: `units.flooded.build`. */
@@ -56,7 +57,7 @@ export function ringsOf(sources: WalkSources, table: WalkTable): Ring[] {
 export function heldAt(world: World, at: string): string[] {
   return kept(world.table, `${UNIT}/held/${at}`, () => {
     const way = wayTo(world.table, world.sources.config.seed, at);
-    return ringsOf(world.sources, world.table).filter((r) => way.some((row) => row.by === 'walker' && row.turn === 'right' && row.verb === r.verb && row.thing === r.thing)).map((r) => r.part.part);
+    return ringsOf(world.sources, world.table).filter((r) => way.some((row) => row.by === BY_WALKER && row.turn === TURN_RIGHT && row.verb === r.verb && row.thing === r.thing)).map((r) => r.part.part);
   }, world.sources);
 }
 
@@ -85,19 +86,22 @@ export const down = (slot: FloodedSlot): boolean => slot.sunk && slot.share >= 1
 export const mechanism: Mechanism<FloodedSlot> = {
   rest: (world) => ({ at: world.table.first, sunk: false, share: 0 }),
   on(slot, row: ActRow, world) {
-    if (slot.sunk || row.by !== 'walker' || row.thing === undefined || row.area !== areaOf(world.sources, UNIT).id) return slot;
+    if (slot.sunk || row.by !== BY_WALKER || row.thing === undefined || row.area !== areaOf(world.sources, UNIT).id) return slot;
     // The last catch: the pull that leads to a state from which no ring is pulled any more.
     const ring = ringsOf(world.sources, world.table).some((r) => r.verb === row.verb && r.thing === row.thing);
-    const more = actsFrom(world.table, row.to).some((r) => r.by === 'walker' && r.thing !== undefined && r.verb === row.verb);
+    const more = actsFrom(world.table, row.to).some((r) => r.by === BY_WALKER && r.thing !== undefined && r.verb === row.verb);
     // A slot that stood in the row's own state sees the door start down; a slot made at a later state has it down.
     return ring && !more && row.to !== row.from ? { ...slot, sunk: true, share: slot.at === row.from ? 0 : 1 } : slot;
   },
 };
 
-/** What a hand reaches of the rings: each ring, a little grown. A hand that closes there pulls it. */
-export function reachOf(_slot: FloodedSlot, world: World): Reach[] {
+/**
+ * What a hand reaches of the rings: each ring where it is drawn (pulled by the layout's travel where its catch
+ * holds, `pulledBy`), a little grown. A hand that closes there pulls it.
+ */
+export function reachOf(slot: Pick<FloodedSlot, 'at'>, world: World): Reach[] {
   const margin = reachMarginM(world.sources);
-  return ringsOf(world.sources, world.table).map((r): Reach => ({ id: r.part.part, verb: r.verb, thing: r.thing, shape: grown(walkShape(r.part.solid), margin), by: 'grip' }));
+  return ringsOf(world.sources, world.table).map((r): Reach => ({ id: r.part.part, verb: r.verb, thing: r.thing, shape: grown(walkShape(r.part.solid, pulledBy(world, slot.at, r.part)), margin), by: 'grip' }));
 }
 
 /**

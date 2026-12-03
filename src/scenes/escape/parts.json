@@ -48,6 +48,18 @@
           "src/scenes/escape/draw.ts"
         ]
       }
+    },
+    {
+      "id": "escape.the-swamp-over-the-temple",
+      "name": "The swamp over the temple",
+      "method": "Water",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/escape/draw.ts"
+        ]
+      }
     }
   ]
 }

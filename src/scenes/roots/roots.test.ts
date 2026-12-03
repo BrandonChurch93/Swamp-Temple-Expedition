@@ -15,6 +15,7 @@ import { drawnFaults, floorWorld, frameFaults, partsFaults, reportFaults, takeFa
 import { heldOf, takeReaches, takesOf, TO_THE_WALL, wallParts } from '../logrun/takes.ts';
 import { drawing } from './draw.ts';
 import { mechanism, system, UNIT } from './system.ts';
+import { BY_DANGER, BY_WALKER } from '../logrun/words.ts';
 
 const ROOT = resolve(__dirname, '../../..');
 const sources = readWalkSources(ROOT);
@@ -92,8 +93,8 @@ describe('the roots and the webs', () => {
 describe('the cut webs, held in the way until the spider has fallen (kit/addenda/008, rule 10)', () => {
   const rows = world.table.areas.find((a) => a.area === area.id)!.acts;
   const hit = rows.find((r) => r.hits !== undefined && r.toWhenDown !== undefined)!;
-  const backTo = [...new Set(rows.filter((r) => r.by === 'danger').map((r) => r.to))];
-  const cut = rows.find((r) => r.by === 'walker' && r.thing !== undefined && backTo.includes(r.to))!;
+  const backTo = [...new Set(rows.filter((r) => r.by === BY_DANGER).map((r) => r.to))];
+  const cut = rows.find((r) => r.by === BY_WALKER && r.thing !== undefined && backTo.includes(r.to))!;
   const held = heldOf(sources, world.table, UNIT);
   const names = takesOf(sources, world.table, UNIT).flatMap((t) => t.parts).filter((p) => held.parts.includes(p.part)).map((p) => p.name);
   const solidAt = (slot: ReturnType<typeof mechanism.rest>): string[] => system.moving!(slot, 0, world).shapes.filter((m) => m.solid).map((m) => m.id);
@@ -134,7 +135,7 @@ describe('the cut webs, held in the way until the spider has fallen (kit/addenda
   });
   it('open at the tick the table comes to the state the last hit leads to, and stay shut through a set-back', () => {
     const atCut = slotAt(mechanism, world, seed, cut.to);
-    for (const row of rows.filter((r) => r.by === 'danger')) {
+    for (const row of rows.filter((r) => r.by === BY_DANGER)) {
       const back = system.putBack!(follow(mechanism, atCut, world, row.from), { world, row } as never);
       expect(names.every((name) => solidAt(back).includes(name)), row.id).toBe(true);
     }

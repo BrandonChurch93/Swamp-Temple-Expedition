@@ -12,6 +12,7 @@ import type { ActRow, WalkTable } from '../../walk/types.ts';
 import type { Reach as SceneReach, ReachOf } from '../reach.ts';
 import { lowered, sunkAtMake, sunkAtTick } from '../escape/sinking.ts';
 import { areaOf, boxBetween, creatureWords, kept, drawThings, follow, groundOf, grown, methodOf, partId, report, slotAt, thingActs, thingsNamed, thingsOf, walkShape, withMet, type Mechanism, type OwnPart, type Reach, type Seen, type Thing } from './blockout.ts';
+import { BY_DANGER, BY_WALKER } from './words.ts';
 
 /** The words of the acts of gripping, which src/hands/ reports: the ruling's own list, point 1. */
 export const GRIPPING: readonly string[] = ['take', 'stow', 'hold', 'set down', 'pick up', 'let go'];
@@ -48,7 +49,7 @@ function takesOfAfresh(sources: WalkSources, table: WalkTable, unit: string): Ta
     const named = thingsNamed(things, act.thing);
     // Where another act names a part of these things with more words ("thin roots" beside "roots"), those are that act's.
     const finer = acts.filter((o) => o !== act && o.thing !== act.thing).map((o) => thingsNamed(things, o.thing)).filter((set) => set.length < named.length && set.every((t) => named.includes(t))).flat();
-    const mine = rows.filter((r) => r.by === 'walker' && r.verb === act.verb && r.thing === act.thing);
+    const mine = rows.filter((r) => r.by === BY_WALKER && r.verb === act.verb && r.thing === act.thing);
     const gone = act.tool !== undefined && mine.every((r) => r.to !== r.from);
     const by = act.tool === undefined ? 'grip' : 'tool';
     // What is taken away is a thing the layout has as moving; what is lit or read is one that stands.
@@ -73,7 +74,7 @@ function carriedOfAfresh(sources: WalkSources, table: WalkTable, unit: string): 
   const taken = takesOf(sources, table, unit).flatMap((t) => t.parts.map((p) => p.part));
   const rows = table.areas.find((a) => a.area === area.id)?.acts ?? [];
   return thingActs(table, sources, unit).filter((a) => GRIPPING.includes(a.verb)).flatMap((act): Take[] => {
-    const mine = rows.filter((r) => r.by === 'walker' && r.verb === act.verb && r.thing === act.thing);
+    const mine = rows.filter((r) => r.by === BY_WALKER && r.verb === act.verb && r.thing === act.thing);
     const parts = thingsNamed(things, act.thing).filter((t) => t.solid.moves && !taken.includes(t.part));
     return parts.length === 0 || !mine.every((r) => r.to !== r.from) ? [] : [{ verb: act.verb, thing: act.thing, by: 'grip', gone: true, parts }];
   });
@@ -93,8 +94,8 @@ export function heldOf(sources: WalkSources, table: WalkTable, unit: string): He
   return kept(table, `heldOf/${unit}`, () => {
     const rows = table.areas.find((a) => a.area === areaOf(sources, unit).id)?.acts ?? [];
     const until = [...new Set(rows.flatMap((r) => (r.hits !== undefined && r.toWhenDown !== undefined ? [r.toWhenDown] : [])))];
-    const backTo = rows.filter((r) => r.by === 'danger').map((r) => r.to);
-    const leadsThere = (t: Take): boolean => rows.some((r) => r.by === 'walker' && r.verb === t.verb && r.thing === t.thing && backTo.includes(r.to));
+    const backTo = rows.filter((r) => r.by === BY_DANGER).map((r) => r.to);
+    const leadsThere = (t: Take): boolean => rows.some((r) => r.by === BY_WALKER && r.verb === t.verb && r.thing === t.thing && backTo.includes(r.to));
     const parts = until.length === 0 ? [] : takesOf(sources, table, unit).filter((t) => t.gone && leadsThere(t)).flatMap((t) => t.parts.map((p) => p.part));
     return { parts, until };
   }, sources);
@@ -126,7 +127,7 @@ export function goneMechanism(unit: string): Mechanism<GoneSlot> {
       const open = slot.shut !== undefined && held.until.includes(row.from);
       const { shut: _was, ...rest } = slot;
       const before: GoneSlot = open ? rest : slot;
-      if (row.by !== 'walker' || row.thing === undefined || row.area !== areaOf(world.sources, unit).id) return before;
+      if (row.by !== BY_WALKER || row.thing === undefined || row.area !== areaOf(world.sources, unit).id) return before;
       const take = [...takesOf(world.sources, world.table, unit), ...carriedOf(world.sources, world.table, unit)].find((t) => t.gone && t.verb === row.verb && t.thing === row.thing);
       const more = take?.parts.map((p) => p.part).filter((id) => !before.gone.includes(id)) ?? [];
       if (more.length === 0) return before;

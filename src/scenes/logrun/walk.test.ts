@@ -28,6 +28,15 @@ import * as sideroom from '../sideroom/system.ts';
 import { areaOf, boundsOf, statesOf } from './blockout.ts';
 import { withHandAt } from './checks.ts';
 import * as logrun from './system.ts';
+import { BY_WALKER } from './words.ts';
+
+/**
+ * The acts of the walk by the table's own words, each named once: the walk below tells them in the route's order,
+ * and an act the table does not have where he stands is a fault of the walk (`act`), so a word that is not the
+ * table's cannot pass.
+ */
+const VERB = { cut: 'cut', light: 'light', read: 'read', take: 'take', hold: 'hold', stow: 'stow' } as const;
+const THING = { rope: 'rope', roots: 'roots', murals: 'murals', thinRoots: 'thin roots', webs: 'webs', journal: 'journal', idol: 'idol' } as const;
 
 interface Folder { UNIT: string; reach: ReachOf<never> }
 const folders = [logrun, roots, flooded, sideroom, heart] as unknown as Folder[];
@@ -171,8 +180,8 @@ export function walkTheFarHalf(systems: readonly System[], say: (line: string) =
     if ((holding(handsOf(s))[hand] === tool) !== close) faults.push(`${verb} ${tool}: the ${hand} hand ${close ? 'does not hold' : 'still holds'} it`);
     check();
   };
-  const hold = (tool: string): void => atRide(tool, 'hold', true);
-  const stow = (tool: string): void => atRide(tool, 'stow', false);
+  const hold = (tool: string): void => atRide(tool, VERB.hold, true);
+  const stow = (tool: string): void => atRide(tool, VERB.stow, false);
 
   /** An act on a thing of the folder the walker stands in, done by the hands with their own shapes. */
   const act = (verb: string, thing: string, o: { stay?: boolean } = {}): void => {
@@ -267,7 +276,7 @@ export function walkTheFarHalf(systems: readonly System[], say: (line: string) =
   // THE LOG RUN. The tools come into the hands at the sill; the first rope is cut from there.
   hold(handsBuild.bladeThing);
   hold(handsBuild.lightThing);
-  act('cut', 'rope');
+  act(VERB.cut, THING.rope);
   say(`after the rope: ${s.walker.table.at} ${JSON.stringify(s.walker.feet)} trail ${trail.join(' | ')}`);
   // The log whose rope was cut lies dead on the axis; the two others swing and wait for nobody. He goes by the
   // lane beside them, and looks ahead: a go that a log would end is not taken, and he waits a tick instead.
@@ -310,14 +319,14 @@ export function walkTheFarHalf(systems: readonly System[], say: (line: string) =
   goOr(rootsPath[0], { until: () => folderOf(s.walker.table.at)?.UNIT === roots.UNIT });
   say(`in the roots: ${where()} trail ${trail.join(' | ')}`);
   // THE HALL OF ROOTS.
-  act('cut', 'roots');
-  act('light', 'murals');
+  act(VERB.cut, THING.roots);
+  act(VERB.light, THING.murals);
   say(`after the murals: ${where()} trail ${trail.slice(-3).join(' | ')}`);
-  goOr(rootsPath[2], { until: () => actsFrom(w.table, s.walker.table.at).some((r) => r.verb === 'cut' && r.thing === 'thin roots') });
-  act('cut', 'thin roots');
+  goOr(rootsPath[2], { until: () => actsFrom(w.table, s.walker.table.at).some((r) => r.verb === VERB.cut && r.thing === THING.thinRoots) });
+  act(VERB.cut, THING.thinRoots);
   say(`after the thin roots: ${where()} trail ${trail.slice(-3).join(' | ')}`);
-  goOr(rootsPath[3], { until: () => actsFrom(w.table, s.walker.table.at).some((r) => r.verb === 'cut' && r.thing === 'webs') });
-  act('cut', 'webs');
+  goOr(rootsPath[3], { until: () => actsFrom(w.table, s.walker.table.at).some((r) => r.verb === VERB.cut && r.thing === THING.webs) });
+  act(VERB.cut, THING.webs);
   say(`after the webs: ${where()} trail ${trail.slice(-3).join(' | ')}`);
   // THE FIGHT IS THE CREATURES' (the ruling of 2:43 AM MT: `hit spider` and `light spider` are theirs, and their own
   // test walks it). Here the table is stepped by the outline of the route until the creature is down, the tools as
@@ -366,21 +375,21 @@ export function walkTheFarHalf(systems: readonly System[], say: (line: string) =
   });
   // THE SIDE ROOM, and back.
   const sidePath = pathOf(sideroom.UNIT);
-  const journal = (): boolean => actsFrom(w.table, s.walker.table.at).some((r) => r.verb === 'read');
+  const journal = (): boolean => actsFrom(w.table, s.walker.table.at).some((r) => r.verb === VERB.read);
   const sideWalked: number[][] = [[...s.walker.feet]];
   for (const p of sidePath) { if (unitNow() === sideroom.UNIT && sideWalked.length > 2) break; goOr(p); sideWalked.push([...p]); }
   say(`in the side room: ${where()} trail ${trail.slice(-3).join(' | ')}`);
-  if (journal()) act('read', 'journal'); else faults.push(`${s.walker.table.at}: the journal cannot be read here`);
+  if (journal()) act(VERB.read, THING.journal); else faults.push(`${s.walker.table.at}: the journal cannot be read here`);
   along([...sideWalked].reverse(), () => unitNow() === flooded.UNIT);
   say(`back in the flooded room: ${where()} trail ${trail.slice(-3).join(' | ')}`);
   // THE HEART.
   const heartPath = pathOf(heart.UNIT);
   along(floodedPath.slice(stopAt));
-  along(heartPath, () => actsFrom(w.table, s.walker.table.at).some((r) => r.verb === 'cut'));
+  along(heartPath, () => actsFrom(w.table, s.walker.table.at).some((r) => r.verb === VERB.cut));
   say(`in the heart: ${where()} trail ${trail.slice(-3).join(' | ')}`);
-  act('cut', 'roots');
+  act(VERB.cut, THING.roots);
   stow(handsBuild.bladeThing);
-  act('take', 'idol');
+  act(VERB.take, THING.idol);
   say(`with the idol: ${where()} trail ${trail.slice(-3).join(' | ')} tools ${JSON.stringify(s.walker.table.tools)}`);
   // THE ESCAPE. He runs the layout's way out, the idol in his hand and both tools where they ride.
   const way = escape.wayOut(sources);
@@ -494,7 +503,7 @@ describe('the far half, walked in one walk with the hands of src/hands/', () => 
     expect(got.setBacks).toBe(0);
     expect(got.trail).toEqual(outlined().trail);
     // The last act of the far half on a thing that leads from one state to another, reported at every tick by a folder that is not its reporter.
-    const moving = table.areas.flatMap((a) => a.acts).filter((r) => r.by === 'walker' && r.thing !== undefined && r.to !== r.from && r.from.startsWith(`${escape.UNIT}.`));
+    const moving = table.areas.flatMap((a) => a.acts).filter((r) => r.by === BY_WALKER && r.thing !== undefined && r.to !== r.from && r.from.startsWith(`${escape.UNIT}.`));
     const last = moving[moving.length - 1];
     expect(last).toBeDefined();
     expect(beside(flooded.UNIT, { verb: last.verb, thing: last.thing }, true).faults.join('\n')).toMatch(new RegExp(`${flooded.UNIT} also reported ${last.verb} ${last.thing}`));

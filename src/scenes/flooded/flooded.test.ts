@@ -14,6 +14,7 @@ import { areaOf, boundsOf, groundOf, routeAreas, slotAt, statesOf, walkedInto, w
 import { drawnFaults, floorWorld, frameFaults, partsFaults, reportFaults, walkFaults, withOneMoved, withoutFloorAt, type Moved } from '../logrun/checks.ts';
 import { drawing } from './draw.ts';
 import { down as wholly, heldAt, mechanism, reachOf, ringsOf, sinkersOf, sunkBy, system, UNIT, wadedFrom, type FloodedSlot } from './system.ts';
+import { KIND, TURN_RIGHT } from '../logrun/words.ts';
 
 const ROOT = resolve(__dirname, '../../..');
 const sources = readWalkSources(ROOT);
@@ -26,7 +27,7 @@ const down: Record<string, Moved> = Object.fromEntries(sinkers.map((t) => [t.par
 /** The rings whose pull in its turn lies on the table's way to a state, read here from the table's rows; and where the layout has them pulled. */
 function pulledAt(state: string): Record<string, Moved> {
   const way = wayTo(world.table, seed, state);
-  const held = ringsOf(sources, world.table).filter((r) => way.some((row) => row.turn === 'right' && row.verb === r.verb && row.thing === r.thing));
+  const held = ringsOf(sources, world.table).filter((r) => way.some((row) => row.turn === TURN_RIGHT && row.verb === r.verb && row.thing === r.thing));
   return Object.fromEntries(held.map((r) => [r.part.part, { size: r.part.solid.size!, p: r.part.solid.centre.map((v, i) => v + r.part.solid.travel![i]), asLaid: true }]));
 }
 const sunkSlot: FloodedSlot = { ...mechanism.rest(world), sunk: true, share: 1 };
@@ -75,7 +76,7 @@ describe('the flooded room, walked', () => {
   });
   it('stops the body at the far door until it is sunk, and never at the head the door carries', () => {
     const standing = system.moving!(mechanism.rest(world), 0, world).shapes;
-    expect(standing.map((s) => s.id)).toEqual(sinkers.filter((t) => t.solid.kind !== 'statue').map((t) => t.name));
+    expect(standing.map((s) => s.id)).toEqual(sinkers.filter((t) => t.solid.kind !== KIND.statue).map((t) => t.name));
     expect(standing.every((s) => s.solid && !s.touch)).toBe(true);
     expect(system.moving!(sunkSlot, 0, world).shapes).toEqual([]);
   });
@@ -86,7 +87,7 @@ function doorFaults(mech: Mechanism<FloodedSlot>): string[] {
   const faults: string[] = [];
   const rows = world.table.areas.find((a) => a.area === area.id)!.acts;
   const rings = ringsOf(sources, world.table);
-  const rights = rows.filter((r) => r.turn === 'right' && rings.some((x) => x.verb === r.verb && x.thing === r.thing));
+  const rights = rows.filter((r) => r.turn === TURN_RIGHT && rings.some((x) => x.verb === r.verb && x.thing === r.thing));
   const lastPull = rights[rights.length - 1];
   if (rights.length !== rings.length || rings.length === 0) faults.push(`the table has ${rights.length} right pulls for ${rings.length} rings`);
   const route = routeAreas(sources).map((a) => a.id);
@@ -167,16 +168,46 @@ describe('the rings, drawn', () => {
     expect(ringFaults((slot) => drawing.draw({ ...slot, at: world.table.first }, 0, world)).faults).not.toEqual([]);
     expect(ringFaults((slot) => drawing.draw({ ...slot, at: world.table.last }, 0, world)).faults).not.toEqual([]);
   });
+  /** What is wrong with where a hand reaches the rings: a ring's shape does not stand round the place it is drawn at, at a state of the table from the room to the end. */
+  function reachedFaults(reaches: (slot: FloodedSlot) => ReturnType<typeof reachOf>): string[] {
+    const faults: string[] = [];
+    for (const state of after) {
+      const slot = slotAt(mechanism, world, seed, state.id);
+      const drawn = drawing.draw(slot, 0, world);
+      for (const r of rings) {
+        const thing = drawn.flatMap((t) => (t.is === 'standin' && t.part === r.part.part ? [t] : []))[0];
+        const shape = reaches(slot).find((x) => x.id === r.part.part)?.shape;
+        if (!thing || !shape) { faults.push(`${state.id}: "${r.thing}" is not drawn, or a hand reaches no shape of it`); continue; }
+        const off = Math.hypot(...shape.centre.map((v, i) => v - thing.pose.p[i]));
+        if (off > 1e-9) faults.push(`${state.id}: a hand reaches "${r.thing}" ${off} m from where it is drawn`);
+      }
+    }
+    return faults;
+  }
+  it('are reached by a hand where they are drawn, pulled or at rest, at every state of the table from the room to the end', () => {
+    expect(reachedFaults((slot) => reachOf(slot, world))).toEqual([]);
+    // At rest the shape is the layout's place; with every catch holding it has gone by the layout's travel.
+    const [rest, last] = [reachOf(mechanism.rest(world), world), reachOf({ at: world.table.last }, world)];
+    for (const [i, r] of rings.entries()) {
+      const [a, b] = [rest[i].shape, last[i].shape];
+      expect(b.centre.map((v, k) => v - a.centre[k]), r.thing).toEqual(r.part.solid.travel!.map((v) => expect.closeTo(v, 9)));
+    }
+  });
+  it('fail on a broken copy: shapes left at the layout\'s place when the ring is drawn pulled, as the blockout had them', () => {
+    const left = reachedFaults(() => reachOf(mechanism.rest(world), world));
+    expect(left.length).toBeGreaterThan(0);
+    expect(left.every((f) => f.includes('from where it is drawn'))).toBe(true);
+  });
 });
 
 describe('the far door on its way down', () => {
   const rows = world.table.areas.find((a) => a.area === area.id)!.acts;
   const rings = ringsOf(sources, world.table);
-  const rights = rows.filter((r) => r.turn === 'right' && rings.some((x) => x.verb === r.verb && x.thing === r.thing));
+  const rights = rows.filter((r) => r.turn === TURN_RIGHT && rings.some((x) => x.verb === r.verb && x.thing === r.thing));
   const lastPull = rights[rights.length - 1];
   const seconds = (sources.config.units as unknown as Record<string, { build: { doorSinkSeconds: number } }>)[UNIT].build.doorSinkSeconds;
   const hz = sources.config.clock.tickHz;
-  const door = sinkers.find((t) => t.solid.kind !== 'statue')!;
+  const door = sinkers.find((t) => t.solid.kind !== KIND.statue)!;
   /** The slot of a walker who stood in the state the last right pull is made from, after that pull. */
   const pulled = (): FloodedSlot => ({ ...mechanism.on(slotAt(mechanism, world, seed, lastPull.from), lastPull, world), at: lastPull.to });
   /** The ticks a resting walker waits until the door is wholly down, from a slot; and what was wrong on the way. */

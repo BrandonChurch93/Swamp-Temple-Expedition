@@ -13,7 +13,8 @@ import { allActs } from '../../walk/table.ts';
 import type { ActRow } from '../../walk/types.ts';
 import { carriedOf, heldOf, takesOf, wallParts, type GoneSlot } from './takes.ts';
 import { idleSystem } from '../../walk/testworld.ts';
-import { actsOn, areaOf, groundOf, joinsOf, partRows, poseOf, routeAreas, shapeOf, slotAt, statesOf, thingsOf, walkShape, wayOf, wayTo, type FarArea, type Mechanism, type OwnPart, type Reach } from './blockout.ts';
+import { actsOn, areaOf, FLOOR_KINDS, groundOf, joinsOf, partRows, poseOf, routeAreas, shapeOf, slotAt, statesOf, thingsOf, walkShape, wayOf, wayTo, type FarArea, type Mechanism, type OwnPart, type Reach } from './blockout.ts';
+import { BY_WALKER, TOOL_IN_HAND, TOOL_RIDES } from './words.ts';
 
 const EPS = 1e-9;
 const same = (a: readonly number[], b: readonly number[]): boolean => a.length === b.length && a.every((v, i) => Math.abs(v - b[i]) <= EPS);
@@ -76,7 +77,7 @@ export function drawnFaults(sources: WalkSources, unit: string, list: DrawList, 
 
 /** The floors of an area as the layout lists them: what stands in for a neighbour's ground in a test. */
 function layoutFloors(area: FarArea): Ground {
-  const floors = area.solids.filter((s) => ['floor', 'step', 'platform'].includes(s.kind) && !s.moves && s.size !== undefined).map((s) => ({ id: `${area.id}/${s.name}`, shape: walkShape(s) }));
+  const floors = area.solids.filter((s) => FLOOR_KINDS.includes(s.kind) && !s.moves && s.size !== undefined).map((s) => ({ id: `${area.id}/${s.name}`, shape: walkShape(s) }));
   return { floors, solids: [], waters: [], places: [] };
 }
 
@@ -224,7 +225,7 @@ export function takeFaults(sources: WalkSources, world: World, unit: string, mec
  */
 export function standOf(world: World, area: { path: readonly { p: readonly number[] }[] }, at: string, unit: readonly string[]): readonly number[] | undefined {
   // A going that the walker's eyes tell against the water (types.ts, ActRow.head) leads to no other place: both states are one.
-  const leads = actsFrom(world.table, at).filter((r) => r.by === 'walker' && r.thing === undefined && r.head === undefined).map((r) => r.to);
+  const leads = actsFrom(world.table, at).filter((r) => r.by === BY_WALKER && r.thing === undefined && r.head === undefined).map((r) => r.to);
   const within = (states: (state: string) => boolean, p: readonly number[]): boolean => world.ground.places.some((pl) => states(pl.state) && inside(pl.shape, p[0], p[2]));
   const free = area.path.map((x) => x.p).filter((p) => !within((state) => leads.includes(state), p));
   const ofUnit = (state: string): boolean => unit.includes(state);
@@ -246,7 +247,7 @@ export function reportFaults<S>(sources: WalkSources, sys: System<S>, unit: stri
   const hands = Object.keys(stillInputs(w).hands) as HandName[];
   let heard = 0;
   for (const at of statesOf(w.table, sources, unit)) {
-    const rows = actsFrom(w.table, at.id).filter((r) => r.by === 'walker' && r.thing !== undefined);
+    const rows = actsFrom(w.table, at.id).filter((r) => r.by === BY_WALKER && r.thing !== undefined);
     if (rows.length === 0) continue;
     const stand = standOf(w, area, at.id, statesOf(w.table, sources, unit).map((state) => state.id));
     if (!stand) { faults.push(`${at.id}: no point of the path lies outside the places its goings lead to`); continue; }
@@ -281,7 +282,7 @@ export function reportFaults<S>(sources: WalkSources, sys: System<S>, unit: stri
     const reaches = reachesOf(slotOf<S>(rested, unit), w);
     for (const row of rows) {
       const tool = row.needs?.inHand?.[0];
-      const inHand = { ...rested, walker: { ...rested.walker, table: { ...rested.walker.table, tools: tools((t) => (tool === undefined || t === tool ? 'hand' : 'rides')) } } } as WorldState;
+      const inHand = { ...rested, walker: { ...rested.walker, table: { ...rested.walker.table, tools: tools((t) => (tool === undefined || t === tool ? TOOL_IN_HAND : TOOL_RIDES)) } } } as WorldState;
       const reach = reaches.find((r) => r.verb === row.verb && r.thing === row.thing);
       if (foreign(row)) {
         if (reach) faults.push(`${at.id}: a reach shape stands for "${row.verb} ${row.thing}", which is another folder's to report`);
