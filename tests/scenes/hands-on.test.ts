@@ -46,6 +46,11 @@ describe('the near half of the route, with the hands', () => {
     expect(walk.log.map((l) => l.by)).toEqual(things.map((a) => owners.get(a.id ?? '') ?? HANDS));
     expect(new Set(walk.log.map((l) => l.by)).size).toBeGreaterThan(2);
 
+    // With free hands, as in a headset, no hand was put farther from the head along the floor than an arm is long (the
+    // config's length of an arm, the desktop's farthest hand), and none under the floor: where a thing lies low, he bends.
+    expect(walk.armM).toBeGreaterThan(0);
+    expect(walk.armM).toBeLessThanOrEqual((sources.config as unknown as { engine: { desktopHandFarM: number } }).engine.desktopHandFarM);
+    expect(walk.lowM).toBeGreaterThanOrEqual(0);
     // The cue of the start of the walk, the bow against the dock, was set off once in the whole walk, by the scene that draws the boat.
     expect(walk.events.flatMap((e) => (e.kind === 'cue' && walk.of.table.start.cues.includes(e.cue) ? [e.from] : []))).toEqual(walk.of.table.start.cues.map(() => NEAR[0]));
 
@@ -77,7 +82,7 @@ describe('the near half of the route, with the hands', () => {
     // He walks past the tools and up to the curtain; the hands reach for nothing on the way.
     for (const p of route()) if (!walk.go(p, 0.05, () => walk.at === row.from)) break;
     expect(walk.at).toBe(row.from);
-    walk.go(vines.centre, 0.7);
+    walk.go(vines.centre, walk.nearM);
     walk.swing(unit, 'main', cutBuildOf(sources, unit).swings * 3);
     walk.swing(unit, 'other', cutBuildOf(sources, unit).swings * 3);
     expect(walk.log).toEqual([]);
@@ -99,7 +104,7 @@ describe('the near half of the route, with the hands', () => {
     expect(walk.along(route(), () => walk.at === row.from)).toBeNull();
     expect(walk.at).toBe(row.from);
     expect(handsWith(walk.hands, blade)).toEqual([other]);
-    walk.go(thingOf(sources, unit, 'cut').centre, 0.7);
+    walk.go(thingOf(sources, unit, 'cut').centre, walk.nearM);
     // The hand the config gives the machete is not the one that holds it: its swings cut nothing.
     walk.swing(unit, given, cutBuildOf(sources, unit).swings * 3);
     expect(walk.at).toBe(row.from);
