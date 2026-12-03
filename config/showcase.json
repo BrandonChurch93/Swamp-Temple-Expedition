@@ -1447,6 +1447,8 @@
     "promptEnding": "close and dry, recorded in a quiet room, real materials, no music, no melody, no voice",
     "promptNote": "How prompts are written is the planner's call (Dec 1, 2026), from the Sound List's \"How every sound is made\": one sound a call, in English, no longer than promptMaxCharacters, ending with promptEnding. Every call sets its length from its row and uses promptInfluence. Full text: kit/12-SOUND.md, 4. Making a sound.",
     "soundTest": {
+      "reviewPeakDb": -3,
+      "reviewPeakDbNote": "The build's starting number, the manager's (addendum 005, rule 49): in the videos and in the audio file of the sound test each take plays with one gain, the same for the whole take, that puts its highest peak at this many dB under full scale. No file under sfx/ changes.",
       "cues": [
         "A04",
         "A07",
@@ -1659,6 +1661,12 @@
       "loopJoinWindowSeconds": 0.05,
       "loopJoinStepMaxRatio": 1.0,
       "clipRunSamples": 3,
+      "maxTurnUpDb": 20,
+      "maxTurnUpDbNote": "The build's starting number, the manager's (addendum 005, rule 31; his calls of Dec 2, 2026, 10:26 PM MT and 11:06 PM MT): a take that needs more than this many dB of turn-up fails. A turn-up mends a quiet take, not an empty one. The lead may tune it with a logged reason.",
+      "turnUpToPeakDb": -20,
+      "turnUpToPeakDbNote": "The build's starting number (the sound buyer, Dec 3, 2026; addendum 005, rules 23, 30 and 31): the peak, in dB under full scale, that the free fix of turning a quiet take up aims at. The turn-up a take needs is counted from its own peak up to this. With maxTurnUpDb at 20 a take that peaks down to -40 dB can be mended and a quieter one fails. It sets no loudness in the world: the mix does that. The lead may tune it with a logged reason.",
+      "turnDownToPeakDb": -1.0,
+      "turnDownToPeakDbNote": "The build's starting number (the sound buyer, Dec 3, 2026; addendum 005, rules 23 and 31): the peak, in dB under full scale, that the free fix of turning a loud take down aims at. It starts equal to mix.truePeakMaxDb, over which kit/12-SOUND.md, 6, has a take turned down. The lead may tune it with a logged reason.",
       "note": "The planner's starting numbers (Dec 1, 2026), the same as the VR Poker kit's, for the machine checks of kit/12-SOUND.md, 6. Checks that need no ears. There are two kinds of row, loop and shot. Nobody in the build can hear. The builder may tune them, each change logged with the reason."
     },
     "musicGenerated": false,
