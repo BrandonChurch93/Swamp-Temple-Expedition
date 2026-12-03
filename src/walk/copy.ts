@@ -199,6 +199,19 @@ function kitAnswer(f: FreeRow, subject: string): string {
   return `${SUBJECT_FILE}, line ${i + 1}: "${words}"`;
 }
 
+/** The marks of the beds: one line a mark, with every bed it stands on named. */
+function bedMarks(table: WalkTable, subject: string): string[] {
+  const marks = new Map<string, { beds: string[]; m: OpenMark }>();
+  for (const b of table.beds) {
+    if (!b.open) continue;
+    const key = openLine('', b.open, subject);
+    const g = marks.get(key) ?? { beds: [], m: b.open };
+    g.beds.push(cueName(b.cue, table));
+    marks.set(key, g);
+  }
+  return [...marks.values()].map((g) => openLine(`The bed${g.beds.length > 1 ? 's' : ''} ${list(g.beds)}`, g.m, subject));
+}
+
 /** The rows that belong to no one area: the acts that change no state, the cues of the hands' inputs, and the beds that an event starts and ends. */
 function everywhereSection(table: WalkTable, subject: string, told: Told): string[] {
   const out: string[] = ['## Acts that change no state', ''];
@@ -217,9 +230,8 @@ function everywhereSection(table: WalkTable, subject: string, told: Told): strin
   for (const b of table.beds) {
     const name = (id: string) => { const r = told.acts.get(id); return r ? actName(r) : code(id); };
     out.push(`- ${cueName(b.cue, table)}: starts at ${name(b.starts)}; ${b.ends.length ? `ends at ${b.ends.map(name).join(' or at ')}` : 'runs to the end of the walk'}.`);
-    if (b.open) out.push(`  ${openLine(`The bed ${b.cue}`, b.open, subject)}`);
   }
-  out.push('');
+  out.push('', 'Open points:', '', ...(bedMarks(table, subject).length ? bedMarks(table, subject) : ['- None.']), '');
   return out;
 }
 
@@ -260,6 +272,7 @@ export function openPoints(table: WalkTable, subject: string): string[] {
     const from = lines.lastIndexOf('Open points:');
     for (const l of lines.slice(from + 2)) if (l.startsWith('- ') && l !== '- None.') out.push(`- Area ${a.area}. ${l.slice(2)}`);
   }
+  for (const l of bedMarks(table, subject)) out.push(`- The beds. ${l.slice(2)}`);
   return out;
 }
 
