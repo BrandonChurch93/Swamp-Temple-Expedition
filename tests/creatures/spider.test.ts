@@ -13,8 +13,8 @@ import { distFlat, dot, len, solveLeg, sub } from '../../src/creatures/math.ts';
 import { bodyShapes, spiderShapes } from '../../src/creatures/reach.ts';
 import { beatOf, beatsOf, creatureOf } from '../../src/creatures/table.ts';
 import { SPIDER_PARTS, drawing } from '../../src/creatures/spider/draw.ts';
-import { PAIRS, SIDES, SPIDER, SPIDER_DOES, spiderNumbers, spiderPose, type SpiderAction, type SpiderPose, type SpiderSlot } from '../../src/creatures/spider/rig.ts';
-import { abdomenFaults, abdomenHeldFaults, abdomenUnderMm, actFaults, ballFaults, bodyFaults, dropFaults, fangsShownFaults, floorFaults, followFaults, holdLifeFaults, jointFaults, kneesOutFaults, limitsOf, ontoWalkerFaults, plantAgainFaults, reachFaults, sameFrameFaults, slideFaults, spiderTicks, touchFaults, unisonFaults } from './checks.ts';
+import { PAIRS, SIDES, SPIDER, SPIDER_DOES, buckle01, spiderNumbers, spiderPose, type SpiderAction, type SpiderPose, type SpiderSlot } from '../../src/creatures/spider/rig.ts';
+import { abdomenFaults, abdomenHeldFaults, abdomenUnderMm, actFaults, ballFaults, bodyFaults, buckleFaults, dropFaults, fangsShownFaults, floorFaults, followFaults, holdLifeFaults, jointFaults, kneesOutFaults, limitsOf, ontoWalkerFaults, plantAgainFaults, reachFaults, sameFrameFaults, slideFaults, spiderTicks, touchFaults, unisonFaults } from './checks.ts';
 import { ROOT, atCutWebs, fighter, hallWorld, inputsOf, run, sources, type Drive, type Tick } from './hall.ts';
 
 /** The action each line of `does` starts, by the line's first words. */
@@ -253,6 +253,25 @@ describe('the spider: its place in the fight (world/layout.json)', () => {
       return lifts < 0 ? t : { ...t, spider: { ...t.spider, feet: t.spider.feet.map((f, leg) => (leg === other ? { ...f, began: t.tick } : f)) } };
     });
     expect(plantAgainFaults(world, together).faults.join('\n')).toMatch(/the foot of leg \d lifts while another is in the air/);
+  });
+
+  it('buckles on a hit: every knee gives against a rigid shove, each leg in its own time, and all have caught themselves as the hurt ends', () => {
+    for (const name of ['fight', 'onePlace', 'lantern']) {
+      const r = runs[name];
+      const got = buckleFaults(r.world, spiderTicks(r.ticks));
+      expect(got.hurts, name).toBeGreaterThan(0);
+      expect(got.faults, name).toEqual([]);
+    }
+    // The checks of the method hold through it: no slide, no miss, no knee past its limit, nothing through the floor or the body (the tests above run over the same ticks).
+    const { world, ticks } = runs.fight;
+    // Broken: the rigid shove, no leg buckled.
+    const rigid = buckleFaults(world, spiderTicks(ticks), (slot, tick, w) => spiderPose(slot, tick, w, () => 0)).faults.join('\n');
+    expect(rigid).toMatch(/the knee of leg 0 does not sink against its hip, the leg does not buckle/);
+    // Broken: every leg gives with the first; and legs that are still down as the hurt ends.
+    const asOne = buckleFaults(world, spiderTicks(ticks), (slot, tick, w) => spiderPose(slot, tick, w, (s, at, _leg, numbers) => buckle01(s, at, 0, numbers))).faults.join('\n');
+    expect(asOne).toMatch(/legs 0 and \d start to give at one tick/);
+    const late = buckleFaults(world, spiderTicks(ticks), (slot, tick, w) => spiderPose(slot, tick, w, (s, at, leg, numbers) => buckle01(s, at - numbers.hurtTicks / SIDES, leg, numbers))).faults.join('\n');
+    expect(late).toMatch(/a leg is still buckled at the tick the hurt ends/);
   });
 
   it('breaks the mirror and the unison: in every change of pose no leg starts, and in the landing no foot touches, with the leg across from it or the one beside it', () => {

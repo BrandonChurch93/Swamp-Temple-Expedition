@@ -312,6 +312,51 @@ export function holdLifeFaults(world: World, ticks: readonly SpiderTick[]): stri
   return out;
 }
 
+/** By how little a knee must stand lower than in a rigid shove to count as given way, in metres: the rounding of a sum, the checks' own. */
+const GIVEN_M = 1e-9;
+
+/**
+ * The legs buckle on a hit (kit/03-METHOD.md, The creatures, point 5 of the list: bend, buckle and stumble on a
+ * hit, not a rigid shove). Each hurt that runs its length is held against the rigid shove, the same pose with no
+ * leg buckled: the knee of every leg sinks against its hip; no leg starts to give at the tick the leg across from
+ * it or the leg beside it does; and as the hurt ends every leg has caught itself again. The body does not sink:
+ * where it stands off it lies on the floor already. `poseOf` gives the pose; a test hands in another to show the
+ * check failing. `kneeMm` is the most a knee sinks under the rigid shove's.
+ */
+export function buckleFaults(world: World, ticks: readonly SpiderTick[], poseOf: (slot: SpiderSlot, tick: number, world: World) => SpiderPose = spiderPose): { faults: string[]; hurts: number; kneeMm: number } {
+  const n = spiderNumbers(world);
+  const faults: string[] = [];
+  let hurts = 0;
+  let kneeMm = 0;
+  const legs = Array.from({ length: SIDES * PAIRS }, (_, leg) => leg);
+  let first = 0;
+  for (let i = 1; i <= ticks.length; i += 1) {
+    if (i < ticks.length && ticks[i].spider.action === ticks[first].spider.action && ticks[i].spider.since === ticks[first].spider.since && ticks[i].tick === ticks[i - 1].tick + 1) continue;
+    const hurt = ticks.slice(first, i);
+    first = i;
+    if (hurt[0].spider.action !== 'hurt' || hurt.length < n.hurtTicks) continue;
+    hurts += 1;
+    const name = `the hurt of ticks ${hurt[0].tick} to ${hurt.at(-1)!.tick}`;
+    const kneeUp = (pose: SpiderPose, leg: number): number => pose.legs[leg].knee[1] - pose.legs[leg].hip[1];
+    const poses = hurt.map((t) => ({ t, is: poseOf(t.spider, t.tick, world), rigid: spiderPose(t.spider, t.tick, world, () => 0) }));
+    const starts = legs.map((leg) => poses.findIndex((x) => kneeUp(x.rigid, leg) - kneeUp(x.is, leg) > GIVEN_M));
+    for (const leg of legs) {
+      const given = Math.max(...poses.map((x) => kneeUp(x.rigid, leg) - kneeUp(x.is, leg)));
+      kneeMm = Math.max(kneeMm, given * MM);
+      if (starts[leg] < 0) { faults.push(`${name}: the knee of leg ${leg} does not sink against its hip, the leg does not buckle`); continue; }
+      const across = (leg + PAIRS) % (SIDES * PAIRS);
+      const beside = leg % PAIRS < PAIRS - 1 ? leg + 1 : -1;
+      for (const other of [across, beside]) if (other > leg && starts[other] === starts[leg]) faults.push(`${name}: legs ${leg} and ${other} start to give at one tick (${poses[starts[leg]].t.tick})`);
+    }
+    // As the hurt ends the legs have caught themselves: the pose the next action leads on from is the whole one.
+    const after = hurt.at(-1)!.tick + 1;
+    const ended = { ...hurt.at(-1)!.spider };
+    const [is, rigid] = [poseOf(ended, after, world), spiderPose(ended, after, world, () => 0)];
+    if (legs.some((leg) => Math.abs(kneeUp(is, leg) - kneeUp(rigid, leg)) > GIVEN_M)) faults.push(`${name}: a leg is still buckled at the tick the hurt ends (${after})`);
+  }
+  return { faults, hurts, kneeMm };
+}
+
 /** How far from its place under the body a foot that plants again may be set down, in metres: the rounding of a sum, the checks' own. */
 const PLACE_M = 1e-9;
 

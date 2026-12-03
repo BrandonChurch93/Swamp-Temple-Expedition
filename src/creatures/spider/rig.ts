@@ -426,6 +426,21 @@ export function carryAt(slot: SpiderSlot, tick: number, n: SpiderNumbers): Carry
   }
 }
 
+/**
+ * How far a leg has buckled at a tick of a hit: 0 not at all, 1 wholly (kit/03-METHOD.md, The creatures, point 5:
+ * bend, buckle and stumble on a hit, not a rigid shove). A stand-in: each leg gives way its own lag behind the
+ * body, its knee sinking from up and out toward straight out to its side, and has caught itself again as the hurt
+ * ends, so that no two give together and the pose the next action leads on from is whole. Outside a hurt no leg
+ * is buckled. It needs no number of its own: a share of the knee's way, and the lags the legs have.
+ */
+export function buckle01(slot: SpiderSlot, tick: number, leg: number, n: SpiderNumbers): number {
+  if (slot.action !== 'hurt') return 0;
+  return Math.sin(Math.PI * clamp((tick - slot.since - n.legLagTicks[leg]) / (n.hurtTicks - Math.max(...n.legLagTicks)), 0, 1));
+}
+
+/** How far each leg has buckled at a tick: the way a pose is asked for it (`buckle01`, or another from a test that shows a check failing). */
+export type BuckleOf = (slot: SpiderSlot, tick: number, leg: number, n: SpiderNumbers) => number;
+
 /** How long a held pose lasts where nothing ends it sooner, in ticks; nothing for an action that is no hold. */
 export function holdTicks(action: SpiderAction, n: SpiderNumbers): number | null {
   if (action === 'rear') return n.rearTicks;
@@ -553,9 +568,11 @@ const FAR_END: readonly number[] = [1];
 const BOTH_ENDS: readonly number[] = [-1, 1];
 
 /** The pose at a tick: a function of the slot, the tick and the world, and of nothing else. */
-export function spiderPose(slot: SpiderSlot, tick: number, world: World): SpiderPose {
+export function spiderPose(slot: SpiderSlot, tick: number, world: World, buckleOf: BuckleOf = buckle01): SpiderPose {
   const n = spiderNumbers(world);
   const carry = carryAt(slot, tick, n);
+  // On a hit the legs buckle, each its own share. The body has nowhere to sink to: where it stands off it lies on the floor already.
+  const buckled = Array.from({ length: SIDES * PAIRS }, (_, leg) => buckleOf(slot, tick, leg, n));
   // The life of a hold: the body shakes by two swings that do not fall in step, each way of the shake out of step with the others.
   const swing = (ticks: number, shift01: number): number => Math.sin(2 * Math.PI * (tick / ticks + shift01));
   const shake = (way: number): number => (carry.life01 * n.tremorTicks.reduce((sum, ticks, i) => sum + swing(ticks, (way * (i + 1)) / SHAKE_WAYS), 0)) / n.tremorTicks.length;
@@ -609,8 +626,9 @@ export function spiderPose(slot: SpiderSlot, tick: number, world: World): Spider
     const side = leg < PAIRS ? -1 : 1;
     const hip = add(p, turned(q, n.hips[leg]));
     // The knee is held up and out to the side, also when the body rears; as the body rolls down in its fall the knees fold up over it.
+    // A leg that buckles lets its knee sink from up and out toward straight out to its side.
     const folded = n.fallRollDeg === 0 ? 0 : Math.min(1, Math.abs(carry.rollDeg / n.fallRollDeg));
-    const out = turned(bodyTurn(slot.body.yawDeg, 0, 0), [side * (1 - folded), 1, 0]);
+    const out = turned(bodyTurn(slot.body.yawDeg, 0, 0), [side * (1 - folded), 1 - buckled[leg] * (1 - folded), 0]);
     const g = inAir ? null : gaitFoot(slot.feet[leg], tick, n);
     const lift = carry.lift[leg];
     if (g && lift <= 0) {
