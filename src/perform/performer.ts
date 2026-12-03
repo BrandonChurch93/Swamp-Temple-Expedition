@@ -61,6 +61,8 @@ export class Performer {
   readonly events: TimedEvent[] = [];
   /** The states of the table in the order he stood in them, each with the tick it began at. */
   readonly stood: { tick: number; at: string }[] = [];
+  /** Called after every tick as it is played, by what plays the route (./whole.ts counts the stops of the way with it). */
+  each: (() => void) | null = null;
   /** Shown every tick as it is played: the state before it, its inputs, the state after it (./checks.ts). */
   watch: ((was: WorldState, inputs: TickInputs, state: WorldState) => void) | null = null;
   private readonly streams: Record<string, Stream> = {};
@@ -552,6 +554,7 @@ export class Performer {
     for (const e of stepped.events) if (e.kind === 'table' && e.event.kind === 'moved') this.stands(e.event.to);
     this.stands(this.state.walker.table.at);
     if (stepped.events.some((e) => e.kind === 'setBack')) this.setBacks += 1;
+    this.each?.();
   }
 
   // ---- running ticks ------------------------------------------------------------------------------------
