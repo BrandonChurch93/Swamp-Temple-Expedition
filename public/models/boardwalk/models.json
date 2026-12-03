@@ -20,8 +20,8 @@
    "materials": [
     "dock-and-boardwalk-wood"
    ],
-   "triangles": 7252,
-   "bytes": 420348
+   "triangles": 10024,
+   "bytes": 558392
   },
   {
    "part": "boardwalk.boardwalk-bend-2",
@@ -29,8 +29,8 @@
    "materials": [
     "dock-and-boardwalk-wood"
    ],
-   "triangles": 4892,
-   "bytes": 283884
+   "triangles": 6660,
+   "bytes": 355644
   },
   {
    "part": "boardwalk.boardwalk-last-run-to-the-break",
@@ -38,8 +38,8 @@
    "materials": [
     "dock-and-boardwalk-wood"
    ],
-   "triangles": 7424,
-   "bytes": 429696
+   "triangles": 10588,
+   "bytes": 560456
   },
   {
    "part": "boardwalk.bracket-fungus",
@@ -93,8 +93,8 @@
    "materials": [
     "dock-and-boardwalk-wood"
    ],
-   "triangles": 172,
-   "bytes": 10956
+   "triangles": 260,
+   "bytes": 14400
   },
   {
    "part": "boardwalk.near-trunk-left-of-the-break",
@@ -129,8 +129,8 @@
    "materials": [
     "dock-and-boardwalk-wood"
    ],
-   "triangles": 560,
-   "bytes": 39492
+   "triangles": 1268,
+   "bytes": 123048
   },
   {
    "part": "boardwalk.torn-planks-at-the-break",
@@ -170,7 +170,7 @@
     "vine-leaf"
    ],
    "triangles": 57054,
-   "bytes": 4933980,
+   "bytes": 4934028,
    "nodes": [
     {
      "node": "still",
@@ -541,7 +541,7 @@
      "at": {
       "p": [
        -0.1037,
-       -0.6767,
+       -0.6691,
        41.703
       ],
       "q": [
@@ -688,7 +688,7 @@
      "at": {
       "p": [
        -0.4128,
-       -0.6696,
+       -0.6624,
        41.9589
       ],
       "q": [
@@ -777,7 +777,7 @@
      "at": {
       "p": [
        -0.1644,
-       -0.6655,
+       -0.6669,
        42.5153
       ],
       "q": [
@@ -955,7 +955,7 @@
      "at": {
       "p": [
        -0.4468,
-       -0.6528,
+       -0.6393,
        41.223
       ],
       "q": [
@@ -1044,7 +1044,7 @@
      "at": {
       "p": [
        -0.3088,
-       -0.662,
+       -0.6575,
        40.6574
       ],
       "q": [
