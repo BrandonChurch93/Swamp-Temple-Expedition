@@ -94,7 +94,8 @@ def lay(N, g, size, seed):
         todo.append((p, a0, a0 + np.radians(a_foot - a_top), r_top, r_foot, wander, 0.0, 0, radial))
     while todo:
         p, a0, a1, r_top, r_foot, wander, t0, depth, radial = todo.pop(0)
-        pts, rad = [], []
+        pts, rad, lie = [], [], []
+        fl = N("rootFlare")  # toward the foot a root swells: under this share of the height, by this share of its thickness
         sw = N("rootSway")  # a slow swing round the head: how far in degrees, how many turns down the head
         sway = (np.radians(sw[0]) * rng.uniform(0.4, 1.0) * (1.0 if r_top < sw[2] else 0.4), rng.uniform(0, 2 * np.pi), 2 * np.pi * sw[1] * rng.uniform(0.6, 1.4))
         nf = 0 if (depth >= fk[7] or r_top * fk[3] < fk[6]) else int(rng.integers(1, int(fk[0]) + 1))
@@ -106,7 +107,7 @@ def lay(N, g, size, seed):
         for i in range(int(N("rootMaxM") / step)):
             t = float(np.clip(1.0 - p[2] / H, 0.0, 1.0))
             u = float(np.clip((t - t0) / max(1.0 - t0, 1e-6), 0.0, 1.0))
-            r = (r_top + (r_foot - r_top) * u) * thin
+            r = (r_top + (r_foot - r_top) * u) * thin * (1.0 + fl[1] * float(np.clip(1.0 - p[2] / (fl[0] * H), 0.0, 1.0)) ** 2)
             leave = lv[1] * float(np.clip(1.0 - p[2] / (lv[0] * H), 0.0, 1.0)) ** 2
             n = grad(p)
             for _ in range(2):  # sit on the closed skin, part sunk; near the foot it stands off the stone
@@ -114,6 +115,7 @@ def lay(N, g, size, seed):
                 n = grad(p)
             pts.append(p.copy())
             rad.append(r * (1.0 + N("rootLump") * rng.uniform(-1, 1)))
+            lie.append(n.copy())
             if abs(p[0]) > far[0] - r or abs(p[1]) > far[1] - r:  # never past the air the layout gives the roots
                 break
             if p[2] <= max(N("rootEndZ") * H, 0.7 * r):  # at the foot: out over the plinth, flat on it, thinning
@@ -132,6 +134,7 @@ def lay(N, g, size, seed):
                     p = q
                     pts.append(p.copy())
                     rad.append(rj)
+                    lie.append(np.array([0.0, 0.0, 1.0]))
                 break
             tdir = down - np.dot(down, n) * n
             flat = n[2] > N("rootCrownFlat") and depth == 0
@@ -169,7 +172,8 @@ def lay(N, g, size, seed):
                 pts[1:-1] = 0.25 * pts[:-2] + 0.5 * pts[1:-1] + 0.25 * pts[2:]
             for _ in range(6):  # and its thickness: slow swells, no beads
                 rad[1:-1] = 0.25 * rad[:-2] + 0.5 * rad[1:-1] + 0.25 * rad[2:]
-            out.append((pts, rad))
+            rad[-3:] *= np.array(N("rootTip"))  # a root ends in a point, not in a cut
+            out.append((pts, rad, np.array(lie), N("rootFlat")))
     # the trunk that sits on the crown: a short broken stub the roots run from
     tr = N("rootTrunk")  # its radius, how deep it sits in the crown, how high it stands over it, its lean (all metres)
     zs = np.linspace(H - tr[1], H + tr[2], 7)
@@ -183,7 +187,9 @@ def tubes(lines, segs):
     """Rings round each line: points, triangles, uv (round, along in metres)."""
     V, T, UV = [], [], []
     base = 0
-    for pts, rad in lines:
+    for line in lines:
+        pts, rad = line[0], line[1]
+        lie, flat = (line[2], line[3]) if len(line) > 2 else (None, None)  # where it lies on the stone a root is flattened: lower, and wider
         tan = np.gradient(pts, axis=0)
         tan /= np.linalg.norm(tan, axis=1)[:, None]
         nrm = np.cross(tan[0], [0.0, 0.0, 1.0])
@@ -197,7 +203,13 @@ def tubes(lines, segs):
             b = np.cross(tan[i], nrm)
             for k in range(segs + 1):
                 ph = 2 * np.pi * k / segs
-                V.append(pts[i] + rad[i] * (np.cos(ph) * nrm + np.sin(ph) * b))
+                o = rad[i] * (np.cos(ph) * nrm + np.sin(ph) * b)
+                if lie is not None:
+                    up = lie[i] - np.dot(lie[i], tan[i]) * tan[i]
+                    up /= max(np.linalg.norm(up), 1e-9)
+                    h = np.dot(o, up)
+                    o = (o - h * up) * flat[1] + h * up * flat[0]
+                V.append(pts[i] + o)
                 UV.append((k / segs, along[i]))
         for i in range(len(pts) - 1):
             for k in range(segs):
