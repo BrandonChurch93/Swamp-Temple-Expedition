@@ -420,7 +420,7 @@ Mechanisms:
 
 - Idol and the flood. Set off by `heart.freed:take:idol`. It changes: the idol is lifted out; the tree groans, roots tear at the walls, water bursts in and starts to rise.
 - Collapse, sinking and the wave. Set off by `heart.freed:take:idol`. It changes: room by room as the walker runs: the flooded room climbs, the hall comes down, the temple sinks behind him to the crown of the tree, one wave rolls out. Nothing that falls lands on the walker.
-- Collapse, sinking and the wave. Set off by `escape.stairTop:run`. It changes: a torrent through a wall of the hall may hit the walker and push.
+- Collapse, sinking and the wave. Set off by `escape.stairTop:run`. It changes: a torrent through a wall of the hall may hit the walker: seen and heard, never a move made by the world.
 - Stone disc, socket and round door. Set off by `escape.hallDoor:run` and `escape.logrun:squeeze through:gap`. It changes: the door follows the walker: it rolls as he comes down the log run, is at its last gap as he reaches it, and shuts behind him; it never opens again and never shuts him in.
 - Flash and set-back. Set off by `escape.heart:caught`, `escape.flooded:caught`, `escape.behindFarDoor:caught`, `escape.roots:caught`, `escape.behindStairTop:caught`, `escape.logrun:caught` and `escape.behindHallDoor:caught`. It changes: the picture flashes; the walker stands at the point of the room furthest toward the way out that he has come into, the idol in the hand; that room's water starts again; what he did stays done.
 
@@ -444,7 +444,7 @@ Open points:
 
 - The state `escape.logrun`: point 6 (kit/02-SUBJECT.md, lines 448 and 472). The reading taken: the escape passes through the log run; the logs are not a trap. The kit rules it so.
 - The state `escape.flight`: point 12 (kit/02-SUBJECT.md, lines 454 and 475). The reading taken: the boat waits at the foot of the causeway flight. The kit rules it so.
-- The mechanism "Collapse, sinking and the wave": "place 44, with the manager" (kit/02-SUBJECT.md, lines 311 and 368). The reading taken: the lead's: the torrent is this one row; it is no set-back, it changes no state of the walk, and the table has no state for being pushed and moves the walker nowhere for it. The place is open, with the manager.
+- The mechanism "Collapse, sinking and the wave": "the manager's call on the torrent of the escape, Dec 2, 2026, 9:31 PM MT as the lead passed it on (it was place 44)" (kit/02-SUBJECT.md, lines 311 and 368). The reading taken: the torrent may hit the walker; it is no set-back; the world moves neither the walker's body nor the view for it; the push is seen and heard and may slow the walker's own step; the table has no state for it and moves the walker nowhere. The call rules it so; the lines named are the kit's two that it reads together.
 - The beat of the alligator as the walker comes to `escape.boat`: point 18 (kit/02-SUBJECT.md, lines 460 and 481). The reading taken: two alligators scatter: the big one and one more; the dark shapes in the wave are logs and wreckage. The kit rules it so.
 
 ## Every open point, in route order
@@ -460,5 +460,5 @@ Open points:
 - Area 7a. The mechanism "Loose things": point 17 (kit/02-SUBJECT.md, lines 459 and 482). The reading taken: what the handwriting says has no ruling; the table holds only that its last page warns against taking the idol. The kit leaves it open; this reading is the table's.
 - Area 9. The state `escape.logrun`: point 6 (kit/02-SUBJECT.md, lines 448 and 472). The reading taken: the escape passes through the log run; the logs are not a trap. The kit rules it so.
 - Area 9. The state `escape.flight`: point 12 (kit/02-SUBJECT.md, lines 454 and 475). The reading taken: the boat waits at the foot of the causeway flight. The kit rules it so.
-- Area 9. The mechanism "Collapse, sinking and the wave": "place 44, with the manager" (kit/02-SUBJECT.md, lines 311 and 368). The reading taken: the lead's: the torrent is this one row; it is no set-back, it changes no state of the walk, and the table has no state for being pushed and moves the walker nowhere for it. The place is open, with the manager.
+- Area 9. The mechanism "Collapse, sinking and the wave": "the manager's call on the torrent of the escape, Dec 2, 2026, 9:31 PM MT as the lead passed it on (it was place 44)" (kit/02-SUBJECT.md, lines 311 and 368). The reading taken: the torrent may hit the walker; it is no set-back; the world moves neither the walker's body nor the view for it; the push is seen and heard and may slow the walker's own step; the table has no state for it and moves the walker nowhere. The call rules it so; the lines named are the kit's two that it reads together.
 - Area 9. The beat of the alligator as the walker comes to `escape.boat`: point 18 (kit/02-SUBJECT.md, lines 460 and 481). The reading taken: two alligators scatter: the big one and one more; the dark shapes in the wave are logs and wreckage. The kit rules it so.

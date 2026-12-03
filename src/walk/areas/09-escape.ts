@@ -55,10 +55,10 @@ export function escape(b: AreaBuilder): void {
   b.mechanism('Idol and the flood', [take], 'the idol is lifted out; the tree groans, roots tear at the walls, water bursts in and starts to rise');
   b.mechanism('Collapse, sinking and the wave', [take], 'room by room as the walker runs: the flooded room climbs, the hall comes down, the temple sinks behind him to the crown of the tree, one wave rolls out. Nothing that falls lands on the walker');
   b.mechanism(
-    'Collapse, sinking and the wave', [run[4]], 'a torrent through a wall of the hall may hit the walker and push',
+    'Collapse, sinking and the wave', [run[4]], 'a torrent through a wall of the hall may hit the walker: seen and heard, never a move made by the world',
     {
-      point: 'place 44, with the manager', ruled: false,
-      reading: 'the lead\'s: the torrent is this one row; it is no set-back, it changes no state of the walk, and the table has no state for being pushed and moves the walker nowhere for it',
+      point: 'the manager\'s call on the torrent of the escape, Dec 2, 2026, 9:31 PM MT as the lead passed it on (it was place 44)', ruled: true,
+      reading: 'the torrent may hit the walker; it is no set-back; the world moves neither the walker\'s body nor the view for it; the push is seen and heard and may slow the walker\'s own step; the table has no state for it and moves the walker nowhere',
       where: ['- Nothing that falls in the escape lands on the walker', '- The walker is moved only by their own walking and by the set-back'],
     },
   );

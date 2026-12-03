@@ -48,7 +48,7 @@ function openLine(what: string, mark: OpenMark, subject: string): string {
   const at = linesOf(mark, subject);
   const name = /^\d+$/.test(mark.point) ? `point ${mark.point}` : `"${mark.point}"`;
   const where = `${SUBJECT_FILE}, line${at.length > 1 ? 's' : ''} ${list(at.map(String))}`;
-  return `- ${what}: ${name} (${where}). The reading taken: ${end(mark.reading)} ${mark.ruled ? 'The kit rules it so.' : mark.where ? 'The place is open, with the manager.' : 'The kit leaves it open; this reading is the table\'s.'}`;
+  return `- ${what}: ${name} (${where}). The reading taken: ${end(mark.reading)} ${mark.ruled ? (mark.where ? 'The call rules it so; the lines named are the kit\'s two that it reads together.' : 'The kit rules it so.') : 'The kit leaves it open; this reading is the table\'s.'}`;
 }
 
 function actLine(r: ActRow): string {

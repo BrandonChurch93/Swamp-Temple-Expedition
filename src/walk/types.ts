@@ -15,7 +15,7 @@ export interface OpenMark {
   reading: string;
   /** True where the section rules the point; false where it leaves the reading to the builder. */
   ruled: boolean;
-  /** For a point that is not of that section: the first words of each line of kit/02-SUBJECT.md it rests on. */
+  /** For a point that is not of that section (a call of the manager's on lines elsewhere): the first words of each line of kit/02-SUBJECT.md it rests on. */
   where?: string[];
 }
 
