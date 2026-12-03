@@ -432,9 +432,9 @@
   "surfaces": {
     "note": "The surfaces of the world by the name of their material (kit/02-SUBJECT.md, Materials, in lower case with hyphens; `canopy-leaf` is the build's own name for the leaves of the canopy, which the kit's list lacks). Each is a recipe worked out by code in the world's metres (src/world/surfaces.ts). Colours are linear.",
     "mossColour": [
-      0.08,
-      0.11,
-      0.033
+      0.06,
+      0.085,
+      0.026
     ],
     "mossColourNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The colour of moss in full light.",
     "lichenColour": [
@@ -925,9 +925,9 @@
         ],
         "colourNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The colour of the surface where it is lightest.",
         "darkColour": [
-          0.03,
-          0.027,
-          0.024
+          0.055,
+          0.05,
+          0.043
         ],
         "darkColourNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The colour in its grain, cracks and furrows.",
         "roughness01": 0.85,
@@ -937,7 +937,7 @@
           0.022
         ],
         "grainMNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The length of its grain along and across, in metres.",
-        "furrow01": 0.9,
+        "furrow01": 0.8,
         "furrow01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of its relief is furrows (bark) and how much plain grain (0).",
         "reliefM": 0.006,
         "reliefMNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The depth of its relief, in metres.",
