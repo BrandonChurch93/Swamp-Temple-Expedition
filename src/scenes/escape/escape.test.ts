@@ -612,20 +612,23 @@ describe('the water at the tick the walker himself comes into a room (the lead\'
 describe('the water as a walker walks from room to room on the site, and stands still from his coming in', () => {
   const climbMps = (sources.config.units as unknown as Record<string, { build: { sheetClimbMps: number } }>)[UNIT].build.sheetClimbMps;
   const times = sources.config.walk.build.escapeWaterStandingTimes;
+  /** The ticks the sheet's climb to a room's floor takes from a height it stood at: none where it stood at the floor or over it. */
+  const climbTicksFrom = (room: (typeof rooms)[number], stoodYM: number): number => Math.max(0, Math.ceil((Math.min(room.floorYM, room.fromYM) - stoodYM) / (climbMps / hz)));
   /**
    * A walker who goes the layout's way out from the point of the room before to a room's point and a body's
    * length on, or who stands still from the tick he comes into the room until he is set back: tick by tick the
-   * state of the table, the water's height and the height of his feet; and the tick he came in at.
+   * state of the table, the water's height, the height of his feet and of his eyes; and the tick he came in at.
+   * Given a share of his speed, he goes on at that share from his coming in to a body's width before the end of
+   * the room's stretch of the way out; `reached` says that he came there.
    */
-  const climbTicksFrom = (room: (typeof rooms)[number], stoodYM: number): number => Math.max(0, Math.ceil((Math.min(room.floorYM, room.fromYM) - stoodYM) / (climbMps / hz)));
-  function goesInto(sys: System<EscapeSlot>, room: (typeof rooms)[number], before: (typeof rooms)[number], stands = false): { at: string[]; surface: number[]; feet: number[]; setBacks: string[]; cameIn: number } {
+  function goesInto(sys: System<EscapeSlot>, room: (typeof rooms)[number], before: (typeof rooms)[number], stands = false, slowly?: number): { at: string[]; surface: number[]; feet: number[]; eyes: number[]; setBacks: string[]; cameIn: number; reached: boolean } {
     const w = sys === system ? world : makeWorld(sources, systems.map((s) => (s.name === UNIT ? (sys as System) : s)));
     const still = stillInputs(w);
     let state = stateAt(before.back, before.point, w);
-    const [from, to] = [alongOf(way, before.point), alongOf(way, room.point) + sources.config.walk.bodyWidthM * 2];
+    const [from, to] = [alongOf(way, before.point), slowly === undefined ? alongOf(way, room.point) + sources.config.walk.bodyWidthM * 2 : room.endM - sources.config.walk.bodyWidthM];
     const stops = [...way.filter((p) => alongOf(way, p) > from + 1e-9 && alongOf(way, p) < to - 1e-9), pointAlong(way, to)];
-    const shown = { at: [state.walker.table.at], surface: [slotOf<EscapeSlot>(state, UNIT).surfaceYM], feet: [state.walker.feet[1]], setBacks: [] as string[], cameIn: -1 };
-    const bound = Math.round(2 * before.seconds * hz);
+    const shown = { at: [state.walker.table.at], surface: [slotOf<EscapeSlot>(state, UNIT).surfaceYM], feet: [state.walker.feet[1]], eyes: [state.walker.head.p[1]], setBacks: [] as string[], cameIn: -1, reached: false };
+    const bound = Math.round(2 * before.seconds * hz) + (slowly === undefined ? 0 : Math.ceil((2 * room.seconds * hz) / slowly));
     const inRoom = (): boolean => roomAt(world, state.walker.table.at) === rooms.indexOf(room);
     const step = (move: ReturnType<typeof moveToward>): void => {
       const stepped = stepState(w, state, { ...still, move });
@@ -634,14 +637,17 @@ describe('the water as a walker walks from room to room on the site, and stands 
       shown.at.push(state.walker.table.at);
       shown.surface.push(slotOf<EscapeSlot>(state, UNIT).surfaceYM);
       shown.feet.push(state.walker.feet[1]);
+      shown.eyes.push(state.walker.head.p[1]);
       if (shown.cameIn < 0 && inRoom()) shown.cameIn = shown.at.length - 1;
     };
     for (const stop of stops) {
-      for (let n = 0; n < bound && !(stands && shown.cameIn >= 0) && Math.hypot(state.walker.feet[0] - stop[0], state.walker.feet[2] - stop[2]) > 1e-6; n += 1) step(moveToward(w, state, still, [stop[0], stop[2]]));
+      for (let n = 0; n < bound && !(stands && shown.cameIn >= 0) && shown.setBacks.length === 0 && Math.hypot(state.walker.feet[0] - stop[0], state.walker.feet[2] - stop[2]) > 1e-6; n += 1) step(moveToward(w, state, still, [stop[0], stop[2]], shown.cameIn >= 0 && slowly !== undefined ? slowly : 1));
     }
+    const last = stops[stops.length - 1];
+    shown.reached = Math.hypot(state.walker.feet[0] - last[0], state.walker.feet[2] - last[2]) <= 1e-6;
     if (stands) for (let n = 0; n < 2 * times * room.seconds * hz && shown.setBacks.length === 0; n += 1) step(still.move);
     // Who walks on stands at the end for as long as the sheet's climb takes, so that the whole of it is shown.
-    else if (shown.cameIn >= 0) for (let n = climbTicksFrom(room, shown.surface[shown.cameIn]) + 1 - (shown.surface.length - 1 - shown.cameIn); n > 0; n -= 1) step(still.move);
+    else if (shown.cameIn >= 0 && slowly === undefined) for (let n = climbTicksFrom(room, shown.surface[shown.cameIn]) + 1 - (shown.surface.length - 1 - shown.cameIn); n > 0; n -= 1) step(still.move);
     return shown;
   }
   /** The most the sheet may rise in one tick: the fastest tick of its eased climb, which is over every room's rise. */
@@ -682,6 +688,29 @@ describe('the water as a walker walks from room to room on the site, and stands 
     }
     return faults;
   }
+  /** How many times as long as a standing walker has a slow walker takes through a room, at the least: he goes at one over this and the config's times of his speed. */
+  const SLOW_TIMES = 2;
+  const slow = 1 / (SLOW_TIMES * times);
+  /**
+   * What is wrong with a walker who keeps moving toward the way out from his coming in, slowly (kit/02-SUBJECT.md,
+   * How danger works: "a walker who keeps moving toward the way out is not caught, however slowly he goes"): he is
+   * set back; he does not come to the end of the room's stretch; the water comes over his eyes; or he was through
+   * before a walker who stands would have been caught, so that the walk showed nothing.
+   */
+  function slowFaults(sys: System<EscapeSlot>, list: readonly (typeof rooms)[number][]): string[] {
+    const faults: string[] = [];
+    for (const room of list) {
+      const shown = goesInto(sys, room, rooms[rooms.indexOf(room) - 1], false, slow);
+      if (shown.cameIn < 0) { faults.push(`${room.id}: he never comes into the room`); continue; }
+      const took = shown.at.length - 1 - shown.cameIn;
+      if (shown.setBacks.length > 0) faults.push(`${room.id}: he is set back ${took} ticks after his coming in, and kept moving`);
+      else if (!shown.reached) faults.push(`${room.id}: he does not come to the end of the room's stretch in ${took} ticks`);
+      else if (took <= times * room.seconds * hz) faults.push(`${room.id}: he is through in ${took} ticks, before a standing walker is caught`);
+      const under = shown.surface.findIndex((y, n) => n >= shown.cameIn && y >= shown.eyes[n]);
+      if (under >= 0) faults.push(`${room.id}, tick ${under}: the water stands at ${shown.surface[under].toFixed(3)}, over his eyes at ${shown.eyes[under].toFixed(3)}`);
+    }
+    return faults;
+  }
   /** "About" the planning number: within this share of it. */
   const ABOUT = 0.02;
   /** The rooms whose floor and own height both lie above the height the room before starts from: the sheet stands below the floor when he comes in, and climbs. */
@@ -702,6 +731,21 @@ describe('the water as a walker walks from room to room on the site, and stands 
   });
   it('sets back a walker who stands still from his coming into a room at about twice the room\'s time, the climb included, in every room after the first (kit/02-SUBJECT.md, How danger works)', { timeout: 300000 }, () => {
     expect(standsFaults(system, rooms.slice(1))).toEqual([]);
+  });
+  // The last room is left out: this plain walker goes the layout's path points in a straight line, and in the log
+  // run he does not get on from the room's point along that line (measured here: he stays on the point and is
+  // set back as one who stands; addendum 008, rule 12, has the dead logs passed in the lane beside them). The far
+  // half's walk goes the log run by its lane (src/scenes/logrun/walk.test.ts).
+  const slowRooms = rooms.slice(1, -1);
+  it('never catches a walker who keeps moving toward the way out from his coming in, at a share of his speed at which he takes longer than a standing walker has, in every room after the first and before the last', { timeout: 600000 }, () => {
+    expect(slowRooms.length).toBeGreaterThan(0);
+    expect(climbed.every((room) => slowRooms.includes(room))).toBe(true);
+    expect(slowFaults(system, slowRooms)).toEqual([]);
+  });
+  it('fails on a broken copy: a water that rises at its rate whether he moves or not', { timeout: 600000 }, () => {
+    type Step = Parameters<typeof system.step>;
+    const deaf = { ...system, step: (slot: EscapeSlot, tick: Step[1]) => { const next = system.step(slot, tick); return next.water >= 0 && next.water === slot.water ? { ...next, surfaceYM: Math.max(next.surfaceYM, slot.surfaceYM + slot.riseMps * tick.world.tickSeconds) } : next; } };
+    expect(slowFaults(deaf, climbed.slice(0, 1))).not.toEqual([]);
   });
   it('fails on a broken copy: a water that rises from the floor at the rate of the room made at once, as it stood before the ruling of 11:18', { timeout: 300000 }, () => {
     type Step = Parameters<typeof system.step>;
