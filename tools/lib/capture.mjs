@@ -1,0 +1,219 @@
+// Drawing through the frame interface (kit/05-ARCHITECTURE.md, The frame interface; Recording and rendering).
+// Every helper command that draws goes through these three calls. The contract is fixed:
+//
+//   openShowcase({ mode = 'capture', width, height, tier, query = {} })  ->  { page, info, close() }
+//   drawStill(session, { view, tier, width, height, diagnostic = null })  ->  { png, sha256, seconds }
+//   drawFrame(session, index)                                             ->  { png, sha256, seconds }
+//
+// `png` is a Buffer. A frame is read from the page as raw 8-bit pixels and written as a PNG here, with
+// fixed settings, so the same pixels give the same file. Beside the contract each result also carries
+// `pixelSha256` (the hash of the raw pixels), `width`, `height` and `record` (what the page says it drew:
+// tier, samples, seed, stand-in or not).
+import { createHash } from 'node:crypto';
+import { cpus, freemem, hostname, platform, release, totalmem } from 'node:os';
+import { statfsSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { dirname } from 'node:path';
+import { deflateSync } from 'node:zlib';
+import { launchBrowser, openPage } from './browser.mjs';
+import { readConfig, rootPath } from './config.mjs';
+import { serveDist } from './serve.mjs';
+
+const CRC_TABLE = (() => {
+  const table = new Uint32Array(256);
+  for (let n = 0; n < 256; n += 1) {
+    let c = n;
+    for (let k = 0; k < 8; k += 1) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+    table[n] = c >>> 0;
+  }
+  return table;
+})();
+
+function crc32(buffers) {
+  let c = 0xffffffff;
+  for (const buf of buffers) for (let i = 0; i < buf.length; i += 1) c = CRC_TABLE[(c ^ buf[i]) & 0xff] ^ (c >>> 8);
+  return (c ^ 0xffffffff) >>> 0;
+}
+
+function chunk(type, data) {
+  const head = Buffer.alloc(8);
+  head.writeUInt32BE(data.length, 0);
+  head.write(type, 4, 'latin1');
+  const tail = Buffer.alloc(4);
+  tail.writeUInt32BE(crc32([head.subarray(4), data]), 0);
+  return Buffer.concat([head, data, tail]);
+}
+
+/** 8-bit RGB pixels, rows from the top, as a PNG. Fixed settings: filter "up" on every row, zlib level 6. */
+export function encodePng(rgb, width, height) {
+  if (rgb.length !== width * height * 3) throw new Error(`The pixels are ${rgb.length} bytes; ${width}x${height} RGB is ${width * height * 3}.`);
+  const stride = width * 3;
+  const raw = Buffer.alloc((stride + 1) * height);
+  for (let y = 0; y < height; y += 1) {
+    const out = y * (stride + 1);
+    const row = y * stride;
+    if (y === 0) {
+      raw[out] = 0;
+      rgb.copy(raw, out + 1, row, row + stride);
+    } else {
+      raw[out] = 2;
+      for (let x = 0; x < stride; x += 1) raw[out + 1 + x] = (rgb[row + x] - rgb[row - stride + x]) & 0xff;
+    }
+  }
+  const ihdr = Buffer.alloc(13);
+  ihdr.writeUInt32BE(width, 0);
+  ihdr.writeUInt32BE(height, 4);
+  ihdr[8] = 8; // bits a channel
+  ihdr[9] = 2; // colour type: RGB
+  ihdr[10] = 0;
+  ihdr[11] = 0;
+  ihdr[12] = 0;
+  return Buffer.concat([
+    Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
+    chunk('IHDR', ihdr),
+    chunk('sRGB', Buffer.from([0])),
+    chunk('IDAT', deflateSync(raw, { level: 6 })),
+    chunk('IEND', Buffer.alloc(0)),
+  ]);
+}
+
+export function sha256(buffer) {
+  return createHash('sha256').update(buffer).digest('hex');
+}
+
+/** Free disk at the repo, in GB. */
+export function freeDiskGb(path = rootPath()) {
+  const s = statfsSync(path);
+  return (Number(s.bavail) * Number(s.bsize)) / 1e9;
+}
+
+/** A render of a take checks free disk against work.freeDiskGb before it starts. still, budget and determinism write little and do not call this. */
+export function checkFreeDisk(config = readConfig()) {
+  const need = config.work.freeDiskGb;
+  const free = freeDiskGb();
+  if (free < need) throw new Error(`Free disk is ${free.toFixed(1)} GB and a render needs ${need} GB (work.freeDiskGb). Nothing was drawn.`);
+  return free;
+}
+
+/** The record every output carries: code hashes, format, tier, machine. */
+export function recordOf(session, extra = {}) {
+  const info = session.info;
+  return {
+    made: new Date().toISOString(),
+    code: info.hashes,
+    versions: info.versions,
+    browser: session.browser,
+    graphics: { renderer: info.graphics.renderer, vendor: info.graphics.vendor, version: info.graphics.version, extensionsUsed: info.graphics.extensionsUsed },
+    machine: { host: hostname(), platform: `${platform()} ${release()}`, cpus: cpus().length, cpu: cpus()[0]?.model ?? null, memoryGb: +(totalmem() / 1e9).toFixed(1), freeMemoryGb: +(freemem() / 1e9).toFixed(1), node: process.version },
+    seed: info.seed,
+    scene: info.scene?.name ?? null,
+    standIns: info.standIns,
+    ...extra,
+  };
+}
+
+export function writeOut(file, data) {
+  mkdirSync(dirname(file), { recursive: true });
+  writeFileSync(file, data);
+  return file;
+}
+
+/**
+ * Serves dist/, starts the browser through tools/lib/browser.mjs, opens the page and waits for window.showcase.ready.
+ * Resolves to a session { page, info, close() } (and, beside the contract, loadSeconds, url, browser, messages).
+ */
+export async function openShowcase({ mode = 'capture', width, height, tier, query = {} } = {}) {
+  const config = readConfig();
+  const w = width ?? config.formats.preview.width;
+  const h = height ?? config.formats.preview.height;
+  if (!existsSync(rootPath('dist', 'index.html'))) throw new Error('dist/ is not built: run `npm run build` first.');
+  const started = process.hrtime.bigint();
+  const server = await serveDist();
+  let launched = null;
+  try {
+    launched = await launchBrowser();
+    // The page's own size is small and fixed: a frame is read from the drawing buffer, never from the window.
+    const { context, page } = await openPage(launched.browser, { width: Math.min(w, 1280), height: Math.min(h, 720) });
+    const messages = [];
+    page.on('console', (m) => {
+      if (m.type() === 'error' || m.type() === 'warning') messages.push(`${m.type()}: ${m.text()}`);
+    });
+    page.on('pageerror', (e) => messages.push(`pageerror: ${e.message}`));
+    const params = new URLSearchParams({ mode, ...(tier ? { tier } : {}), ...Object.fromEntries(Object.entries(query).map(([k, v]) => [k, String(v)])) });
+    const url = `${server.url}?${params.toString()}`;
+    await page.goto(url, { waitUntil: 'load', timeout: 180000 });
+    await page.waitForFunction(() => Boolean(window.showcase && window.showcase.ready), null, { timeout: 180000 });
+    let info;
+    try {
+      info = await page.evaluate(async () => {
+        await window.showcase.ready;
+        return window.showcase.info();
+      });
+    } catch (e) {
+      throw new Error(`The page did not become ready. ${e.message}${messages.length ? `\nThe page said:\n${messages.join('\n')}` : ''}`);
+    }
+    if (mode === 'capture') {
+      await page.evaluate(({ w, h }) => window.showcase.setFormat({ width: w, height: h }), { w, h });
+      info = await page.evaluate(() => window.showcase.info());
+    }
+    const loadSeconds = Number(process.hrtime.bigint() - started) / 1e9;
+    const session = {
+      page,
+      info,
+      loadSeconds,
+      url,
+      messages,
+      browser: { build: launched.build, kind: launched.kind, version: launched.browser.version() },
+      async close() {
+        await context.close().catch(() => undefined);
+        await launched.browser.close().catch(() => undefined);
+        await server.close();
+      },
+    };
+    return session;
+  } catch (e) {
+    if (launched) await launched.browser.close().catch(() => undefined);
+    await server.close();
+    throw e;
+  }
+}
+
+async function readDrawn(session, draw, arg) {
+  const started = process.hrtime.bigint();
+  const got = await session.page.evaluate(async ({ draw, arg }) => {
+    const s = window.showcase;
+    if (draw === 'frame') await s.frame(arg);
+    else await s.still(arg);
+    return s.pixels();
+  }, { draw, arg });
+  const seconds = Number(process.hrtime.bigint() - started) / 1e9;
+  const rgb = Buffer.from(got.base64, 'base64');
+  const png = encodePng(rgb, got.width, got.height);
+  return { png, sha256: sha256(png), seconds, pixelSha256: sha256(rgb), width: got.width, height: got.height, record: got.record };
+}
+
+/** Draws the still of a view. Resolves to { png, sha256, seconds }; `seconds` is the drawing and the read-back, not the PNG. */
+export async function drawStill(session, { view, tier, width, height, diagnostic = null } = {}) {
+  if (!view) throw new Error('drawStill needs a view.');
+  await session.page.evaluate(({ tier, width, height, diagnostic }) => {
+    const s = window.showcase;
+    if (width && height) s.setFormat({ width, height });
+    if (tier) s.setTier(tier);
+    s.setDiagnostic(diagnostic);
+  }, { tier: tier ?? null, width: width ?? null, height: height ?? null, diagnostic });
+  return readDrawn(session, 'still', view);
+}
+
+/** Draws one frame of the loaded take (window.showcase.loadTake). Resolves to { png, sha256, seconds }. */
+export async function drawFrame(session, index) {
+  return readDrawn(session, 'frame', index);
+}
+
+/** Loads a take into the page: a preset, a seed and a list of inputs. */
+export async function loadTake(session, take) {
+  return session.page.evaluate((t) => window.showcase.loadTake(t), take);
+}
+
+/** The take of the stand-in scene: the start, the config's seed, no inputs. Used until `npm run perform` makes real takes. */
+export function standInTake(config = readConfig(), frames) {
+  return { preset: 'start', seed: config.seed, inputs: [], ...(frames ? { frames } : {}) };
+}

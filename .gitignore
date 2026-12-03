@@ -6,6 +6,8 @@ public/audio/
 node_modules/
 dist/
 out/work/
+# What each status shows, gathered anew by every run of `npm run status` (kit/PROGRESS.md, Decisions made by the Builder).
+out/status/
 # Tools the workspace lacked, installed by Phase 0 (Blender and the like).
 .tools/
 # Large films for Brandon.
