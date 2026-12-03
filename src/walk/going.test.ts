@@ -1,0 +1,143 @@
+// The moving state and the table are one state: an act of the table that is a going happens when the walker's feet
+// come to its place, or pass the line of a set-back point, and never from outside. In the escape the set-back
+// point is that of the room furthest toward the way out that the walker has come into (kit/05-ARCHITECTURE.md, The state).
+import { describe, expect, it } from 'vitest';
+import { resolve } from 'node:path';
+import type { Ground, Shape, System, TickEvent, TickInputs, Vec3, WorldState } from './contract.ts';
+import { awayFrom, moveToward } from './drive.ts';
+import { readWalkSources } from './sources-node.ts';
+import { makeState, makeWorld, presetPlace, setBackPresets, stepState, stillInputs } from './state.ts';
+import { actsFrom } from './step.ts';
+import { allSetBacks, allStates, buildWalkTable } from './table.ts';
+import { spot, testGround, wayFloor } from './testworld.ts';
+import type { SetBackRow } from './types.ts';
+
+const ROOT = resolve(__dirname, '..', '..');
+const sources = readWalkSources(ROOT);
+const cfg = sources.config;
+const table = buildWalkTable(sources);
+const hz = cfg.clock.tickHz;
+const rise = cfg.walk.build.stepRiseM;
+const states = allStates(table);
+
+/** The rooms of the escape, in the order of the way out: the set-back rows of the area the table ends in. */
+const lastArea = table.areas.find((a) => a.states.some((s) => s.id === table.last))!;
+const rooms: SetBackRow[] = allSetBacks(table).filter((r) => r.area === lastArea.area);
+const points: Vec3[] = rooms.map((r) => [r.point[0], r.point[1], r.point[2]]);
+/** The test's own width of the way, in metres, and how far past the last point its floor goes on. */
+const WAY_M = 3;
+const ON_M = 6;
+
+/** A place for each state of a room that is not its point: the stretch of the way from its point to the next. */
+function escapeGround(): Ground {
+  const last = points.at(-1)!;
+  const before = points.at(-2)!;
+  const d = Math.hypot(last[0] - before[0], last[2] - before[2]);
+  const end: Vec3 = [last[0] + ((last[0] - before[0]) / d) * ON_M, last[1], last[2] + ((last[2] - before[2]) / d) * ON_M];
+  const way = [...points, end];
+  const floors = wayFloor(way, WAY_M, rise);
+  const places: Ground['places'] = [];
+  rooms.forEach((row, i) => {
+    const [a, b] = [way[i], way[i + 1]];
+    const shape: Shape = { kind: 'box', centre: [(a[0] + b[0]) / 2, 0, (a[2] + b[2]) / 2], size: [WAY_M, 100, Math.hypot(b[0] - a[0], b[2] - a[2])], turnYDeg: Math.atan2(-(b[0] - a[0]), -(b[2] - a[2])) * (180 / Math.PI) };
+    // The states of the room's obstacle that lie in the room itself, not behind its point.
+    const room = states.find((s) => s.id === row.to)!.room;
+    for (const id of row.obstacle) if (states.find((s) => s.id === id)!.room === room) places.push({ state: id, shape });
+  });
+  return { floors, solids: [], waters: [], places };
+}
+
+/** The test's system: it asks for the set-back when the other hand closes, and counts what it is asked to put back. */
+const asker: System<{ backs: string[] }> = {
+  name: 'test',
+  ground: escapeGround,
+  make: () => ({ backs: [] }),
+  step(slot, tick) { if (tick.gripped.other) tick.setBack('the test'); return slot; },
+  putBack: (slot, back) => ({ backs: [...slot.backs, back.row.to] }),
+};
+const world = makeWorld(sources, [asker]);
+const still = stillInputs(world);
+const run = (state: WorldState, inputs: Partial<TickInputs> = {}): { state: WorldState; events: TickEvent[] } => stepState(world, state, { ...still, ...inputs });
+function walkTo(from: WorldState, p: Vec3, share = 1): { state: WorldState; events: TickEvent[] } {
+  let state = from;
+  const events: TickEvent[] = [];
+  for (let n = 0; n < 120 * hz && awayFrom(state, [p[0], p[2]]) > 1e-6; n += 1) {
+    const r = run(state, { move: moveToward(world, state, still, [p[0], p[2]], share) });
+    state = r.state;
+    events.push(...r.events);
+  }
+  return { state, events };
+}
+const caught = (state: WorldState): { state: WorldState; events: TickEvent[] } => run(state, { grip: { main: false, other: true } });
+const between = (a: Vec3, b: Vec3, f: number): Vec3 => [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f];
+const escapeStart = setBackPresets(world).find((x) => x.row.to === rooms[0].to)!.name;
+
+describe('the table goes with the walker', () => {
+  it('the escape has its rooms in the table, one set-back each, with the points of world/layout.json', () => {
+    expect(rooms.length).toBe(cfg.danger.causes.filter((c) => c.unit === lastArea.unit).length);
+    expect(rooms.length).toBeGreaterThan(1);
+  });
+
+  it('a room is come into when the walker passes its point going out: the set-back point moves on with him, at that tick', () => {
+    let s = makeState(world, cfg.seed, escapeStart);
+    expect(s.walker.setBack).toEqual({ id: rooms[0].id, point: rooms[0].point });
+    for (let i = 1; i < rooms.length; i += 1) {
+      // A step short of the point it is still the room before; a step past it, this room.
+      const short = walkTo(s, between(points[i - 1], points[i], 0.98)).state;
+      expect(short.walker.setBack?.id).toBe(rooms[i - 1].id);
+      expect(rooms[i - 1].obstacle).toContain(short.walker.table.at);
+      const past = walkTo(short, between(points[i], points[i + 1] ?? between(points[i - 1], points[i], 2), 0.02)).state;
+      expect(past.walker.setBack).toEqual({ id: rooms[i].id, point: rooms[i].point });
+      s = past;
+    }
+  });
+
+  it('caught, he stands at the point of that room, wherever he is caught; it never moves back', () => {
+    let s = makeState(world, cfg.seed, escapeStart);
+    for (let i = 1; i < rooms.length; i += 1) {
+      s = walkTo(s, between(points[i], points[i + 1] ?? between(points[i - 1], points[i], 2), 0.3)).state;
+      // Caught on the way on: back to this room's point.
+      const on = caught(s);
+      expect(on.events.find((e) => e.kind === 'setBack')).toMatchObject({ id: rooms[i].id, point: rooms[i].point });
+      expect(on.state.walker.feet).toEqual(rooms[i].point);
+      expect(on.state.walker.table.at).toBe(rooms[i].to);
+      // Waiting there, he is caught as well, and stands on the point again.
+      const waited = caught(run(on.state).state);
+      expect(waited.events.find((e) => e.kind === 'setBack')).toMatchObject({ id: rooms[i].id });
+      expect(waited.state.walker.table.at).toBe(rooms[i].to);
+      // Turned back past the point and caught behind it: set back to the point of the room he turned back from.
+      const behind = walkTo(run(waited.state).state, between(points[i], points[i - 1], 0.3));
+      expect(rooms[i].obstacle).toContain(behind.state.walker.table.at);
+      expect(states.find((x) => x.id === behind.state.walker.table.at)!.room).not.toBe(states.find((x) => x.id === rooms[i].to)!.room);
+      const back = caught(behind.state);
+      expect(back.events.find((e) => e.kind === 'setBack')).toMatchObject({ id: rooms[i].id, point: rooms[i].point });
+      expect(back.state.walker.feet).toEqual(rooms[i].point);
+      s = run(back.state).state;
+    }
+    // Each system was asked to put back the room of the point, every time.
+    expect((s.slots.test as { backs: string[] }).backs).toEqual(rooms.slice(1).flatMap((r) => [r.to, r.to, r.to]));
+  });
+
+  it('a going happens when the feet come into its place, with its cues, and at no other tick', () => {
+    // The first going of the table from its first state, at a place of the test's own, 3 m on.
+    const first = actsFrom(table, table.first).find((a) => a.by === 'walker' && a.thing === undefined)!;
+    const base = presetPlace(sources, 'start');
+    const [x, z] = spot(base, 3, 0);
+    const ground = testGround(base, rise);
+    ground.places.push({ state: first.to, shape: { kind: 'box', centre: [x, base.p[1], z], size: [1, 4, 1], turnYDeg: base.yawDeg } });
+    const w = makeWorld(sources, [{ name: 'test', ground: () => ground, make: () => null, step: (slot) => slot }]);
+    let s = makeState(w, cfg.seed, 'start');
+    const went: number[] = [];
+    for (let n = 0; n < 4 * hz; n += 1) {
+      const r = stepState(w, s, { ...stillInputs(w), move: { forward: 1, right: 0, run: false } });
+      if (r.events.some((e) => e.kind === 'table')) went.push(r.state.tick);
+      if (went.length === 1 && went[0] === r.state.tick) {
+        expect(r.state.walker.table.at).toBe(first.to);
+        expect(r.events.filter((e) => e.kind === 'cue').map((e) => (e.kind === 'cue' ? e.cue : ''))).toEqual(first.cues ?? []);
+      }
+      s = r.state;
+    }
+    // Once, at the tick his feet crossed the near side of the place: 2.5 m on.
+    expect(went).toEqual([Math.ceil((2.5 / cfg.walk.walkSpeedMps) * hz - 1e-9)]);
+  });
+});

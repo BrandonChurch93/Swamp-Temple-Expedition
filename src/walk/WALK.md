@@ -2,7 +2,7 @@
 
 This file is made from the data under `src/walk/` by `node src/walk/write-copy.mjs`. It is not written by hand: a test fails when it is stale.
 
-The table has 11 areas, 64 states, 97 acts, 39 mechanisms, 9 set-backs, 8 messages, 29 creature beats, 9 acts that change no state. The walk starts in `landing.boat` and ends in `escape.away`.
+The table has 11 areas, 64 states, 100 acts, 39 mechanisms, 9 set-backs, 8 messages, 29 creature beats, 9 acts that change no state. The walk starts in `landing.boat` and ends in `escape.away`.
 
 The start of the walk. Before the walker's first act: the boat comes in to the dock, and its bow nudges it. Cue: B01 "Bow nudges the dock".
 
@@ -538,14 +538,20 @@ What the walker does to move on:
   - `look back` (`escape.boat:look back`): leads to `escape.away`. It asks for idol in a hand.
 - In `escape.farDoor`:
   - `turn back` (`escape.farDoor:turn back`): leads to `escape.behindFarDoor`.
+- In `escape.flooded`:
+  - `turn back` (`escape.flooded:turn back`): leads to `escape.behindFarDoor`.
 - In `escape.behindFarDoor`:
   - `run` (`escape.behindFarDoor:run`): leads to `escape.farDoor`.
 - In `escape.stairTop`:
   - `turn back` (`escape.stairTop:turn back`): leads to `escape.behindStairTop`.
+- In `escape.roots`:
+  - `turn back` (`escape.roots:turn back`): leads to `escape.behindStairTop`.
 - In `escape.behindStairTop`:
   - `run` (`escape.behindStairTop:run`): leads to `escape.stairTop`.
 - In `escape.hallDoor`:
   - `turn back` (`escape.hallDoor:turn back`): leads to `escape.behindHallDoor`.
+- In `escape.logrun`:
+  - `turn back` (`escape.logrun:turn back`): leads to `escape.behindHallDoor`.
 - In `escape.behindHallDoor`:
   - `run` (`escape.behindHallDoor:run`): leads to `escape.hallDoor`.
 

@@ -53,6 +53,32 @@ export function testGround(base: TestBase, riseM: number): Ground {
   };
 }
 
+/**
+ * A floor along a row of points, for a test that walks a way of the site with none of its rooms: flat between two
+ * points of one height, and in steps of no more than `riseM` between two that differ. `widthM` across, on every side.
+ */
+export function wayFloor(points: readonly Vec3[], widthM: number, riseM: number): Ground['floors'] {
+  const floors: Ground['floors'] = [];
+  const slab = (id: string, a: [number, number], b: [number, number], topY: number): void => {
+    const lengthM = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    const yawDeg = lengthM === 0 ? 0 : Math.atan2(-(b[0] - a[0]), -(b[1] - a[1])) * (180 / Math.PI);
+    floors.push({ id, shape: { kind: 'box', centre: [(a[0] + b[0]) / 2, topY - 0.5, (a[1] + b[1]) / 2], size: [widthM, 1, lengthM], turnYDeg: yawDeg } });
+  };
+  for (let i = 0; i + 1 < points.length; i += 1) {
+    const [a, b] = [points[i], points[i + 1]];
+    const steps = Math.max(1, Math.ceil(Math.abs(b[1] - a[1]) / riseM - 1e-9));
+    for (let k = 0; k <= steps; k += 1) {
+      const at = (f: number): [number, number] => [a[0] + (b[0] - a[0]) * f, a[2] + (b[2] - a[2]) * f];
+      // The first slab of a stretch is at the height of its first point, the last at the height of its second.
+      // The very first slab starts half the way's width behind the first point, so that a body can stand on that point.
+      const from = k === 0 ? (i === 0 ? -widthM / 2 / Math.hypot(b[0] - a[0], b[2] - a[2]) : 0) : (k - 0.5) / steps;
+      const to = k === steps ? 1 : (k + 0.5) / steps;
+      slab(`test way ${i}.${k}`, at(from), at(to), a[1] + ((b[1] - a[1]) * k) / steps);
+    }
+  }
+  return floors;
+}
+
 /** A system that does nothing: it stands on a ground, keeps a count of nothing, and steps to itself. */
 export function idleSystem(name: string, ground?: Ground): System<{ idle: true }> {
   return {

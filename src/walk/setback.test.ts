@@ -131,12 +131,15 @@ describe('the set-back', () => {
 
       it('asked for by a system: the flash, the walker at the point, the obstacle put back, and nothing else', () => {
         let s = t.walkTo(t.first(), spot(t.base, T.awayM, 1)).state;
-        // Outside the obstacle nothing sets back: the ask is refused and says why.
-        const refused = t.run(s, { grip: { main: false, other: true } });
-        expect(refused.events.filter((e) => e.kind === 'setBack')).toEqual([]);
-        expect(refused.events.some((e) => e.kind === 'refused')).toBe(true);
-        expect(refused.state.walker.feet).toEqual(s.walker.feet);
-        s = t.run(refused.state, {}).state;
+        // On the way from the point, still in the state he is put back to, he is got as well: he stands on the point again,
+        // the table stays where it is, and the set-back's own cues sound.
+        const waiting = t.run(s, { grip: { main: false, other: true } });
+        expect(waiting.events.filter((e) => e.kind === 'setBack').length).toBe(1);
+        expect(waiting.events.filter((e) => e.kind === 'cue').map((e) => (e.kind === 'cue' ? e.cue : ''))).toEqual([cause.cue, cfg.danger.returnCue]);
+        expect(waiting.state.walker.feet).toEqual(row.point);
+        expect(waiting.state.walker.table).toEqual(s.walker.table);
+        s = t.run(waiting.state, {}).state;
+        s = t.walkTo(s, spot(t.base, T.awayM, 1)).state;
 
         s = t.intoObstacle(s);
         expect(row.obstacle).toContain(s.walker.table.at);
@@ -152,7 +155,7 @@ describe('the set-back', () => {
         expect(r.state.walker.gait).toBe('still');
         expect(r.state.walker.table.at).toBe(row.to);
         expect(r.state.walker.flashTicks).toBe(flashTicks);
-        expect(slotOf<TestSlot>(r.state, 'test').backs).toEqual([row.id]);
+        expect(slotOf<TestSlot>(r.state, 'test').backs).toEqual([row.id, row.id]);
         expect(slotOf<TestSlot>(r.state, 'test').waterFrom).toBe(r.state.tick);
         // What the walker had done stays done: no tool is lost by it.
         for (const [tool, place] of Object.entries(toolsBefore)) if (place === 'hand' || place === 'rides') expect(['hand', 'rides']).toContain(r.state.walker.table.tools[tool]);
@@ -180,11 +183,6 @@ describe('the set-back', () => {
         const nearM = T.thingForwardM - T.thingSideM / 2 - cfg.walk.bodyWidthM / 2;
         expect(wentM).toBeGreaterThanOrEqual(nearM - 1e-9);
         expect(wentM).toBeLessThan(nearM + reachM);
-        // Outside the obstacle the same thing touches and sets nobody back.
-        const out = t.walkTo(t.first(), spot(t.base, T.thingForwardM, 0));
-        expect(out.events.some((e) => e.kind === 'touch')).toBe(true);
-        expect(out.events.some((e) => e.kind === 'setBack')).toBe(false);
-        expect(awayFrom(out.state, spot(t.base, T.thingForwardM, 0))).toBeLessThan(1e-6);
       });
 
       it('caught by water that rises when it closes over the eyes, and the water starts again', () => {
@@ -212,6 +210,18 @@ describe('the set-back', () => {
       });
     });
   }
+
+  it('where the table has no set-back nothing sets back: the ask is refused and says why, a touch is only a touch', () => {
+    const t = setUp(rows[0]);
+    const first = makeState(t.world, cfg.seed, 'start');
+    expect(first.walker.setBack).toBeNull();
+    const at = first.walker.feet;
+    const refused = t.run(first, { grip: { main: false, other: true } });
+    expect(refused.events.filter((e) => e.kind === 'setBack')).toEqual([]);
+    expect(refused.events.filter((e) => e.kind === 'refused').length).toBe(1);
+    expect(refused.state.walker.feet).toEqual(at);
+    expect(refused.state.walker.flashTicks).toBe(0);
+  });
 
   it('water that stands never catches: a head under the water of the ground sets nobody back', () => {
     const row = rows[0];

@@ -20,6 +20,8 @@ interface Index {
   mechanisms: Map<string, MechanismRow>;
   beatsByAct: Map<string, BeatRow[]>;
   setBackFor: Map<string, SetBackRow>;
+  /** The set-back that returns to a state: its row. */
+  setBackTo: Map<string, SetBackRow>;
   cues: Set<string>;
 }
 const indexes = new WeakMap<World, Index>();
@@ -28,14 +30,50 @@ function indexOf(world: World): Index {
   let ix = indexes.get(world);
   if (ix) return ix;
   const t = world.table;
-  ix = { states: new Map(), acts: new Map(), mechanisms: new Map(), beatsByAct: new Map(), setBackFor: new Map(), cues: new Set(world.sources.cues.map((c) => c.id)) };
+  ix = { states: new Map(), acts: new Map(), mechanisms: new Map(), beatsByAct: new Map(), setBackFor: new Map(), setBackTo: new Map(), cues: new Set(world.sources.cues.map((c) => c.id)) };
   for (const s of allStates(t)) ix.states.set(s.id, s);
   for (const r of allActs(t)) ix.acts.set(r.id, r);
   for (const m of allMechanisms(t)) ix.mechanisms.set(`${m.area}/${m.id}`, m);
   for (const b of allBeats(t)) if ('act' in b.on) ix.beatsByAct.set(b.on.act, [...(ix.beatsByAct.get(b.on.act) ?? []), b]);
   for (const sb of allSetBacks(t)) for (const s of sb.obstacle) ix.setBackFor.set(s, sb);
+  for (const sb of allSetBacks(t)) if (!ix.setBackTo.has(sb.to)) ix.setBackTo.set(sb.to, sb);
   indexes.set(world, ix);
   return ix;
+}
+
+/**
+ * The set-back of the state the walker is in: the one whose obstacle the state is of, or the one that returns
+ * to it. So what gets a walker in an obstacle also gets one who waits on its point (kit/02-SUBJECT.md, How
+ * danger works: "The water gains on a walker who stops or turns back"), and puts him on the point again.
+ */
+function rowAt(ix: Index, at: string): SetBackRow | undefined {
+  return ix.setBackFor.get(at) ?? ix.setBackTo.get(at);
+}
+
+/** Which side of the line through a set-back point the feet are on, across the way: 0 and over is past it, going as it faces. */
+function pastPoint(world: World, row: SetBackRow, feet: Vec3): number {
+  const [fx, fz] = facing(facesOf(world, row, 0));
+  return (feet[0] - row.point[0]) * fx + (feet[2] - row.point[2]) * fz;
+}
+
+/**
+ * The act of the table that the walker's going sets off, where there is one: a going with no thing, into a
+ * state whose place his feet stand in, or across the line of a set-back point (types.ts, ActRow.line).
+ */
+function goingOf(world: World, table: Walker, feet: Vec3): ActRow | null {
+  const ix = indexOf(world);
+  for (const act of actsFrom(world.table, table.at)) {
+    if (act.by !== 'walker' || act.thing !== undefined) continue;
+    if (act.line !== undefined) {
+      const row = act.line === 'out' ? ix.setBackTo.get(act.to) : ix.setBackTo.get(act.from) ?? ix.setBackFor.get(act.from);
+      if (!row) continue;
+      const past = pastPoint(world, row, feet) >= 0;
+      if (act.line === 'out' ? past : !past) return act;
+      continue;
+    }
+    if (world.ground.places.some((p) => p.state === act.to && inside(p.shape, feet[0], feet[2]))) return act;
+  }
+  return null;
 }
 
 /** The fixed part of the walk: the table, the systems and their ground, from the loaded sources. */
@@ -188,7 +226,7 @@ function placed(world: World, rig: WalkerPart['rig'], inputs: Pick<TickInputs, '
   const feet: Vec3 = [head.p[0], rig.p[1], head.p[2]];
   const waterYM = waterAt(waters, feet[0], feet[2]);
   const wet = waterYM !== null && waterYM > feet[1];
-  const sb = indexOf(world).setBackFor.get(rest.table.at);
+  const sb = rowAt(indexOf(world), rest.table.at);
   return {
     rig: { p: [...rig.p], yawDeg: rig.yawDeg },
     head,
@@ -368,6 +406,19 @@ export function stepState(world: World, before: WorldState, inputs: TickInputs):
   const y = went?.y ?? standAt(floors, from[0], from[1], y0, body) ?? y0;
   const rig: WalkerPart['rig'] = { p: [to[0] - hx, y, to[1] - hz], yawDeg };
   let table = before.walker.table;
+  // Where he has come to: a going of the table happens when the moving says so, one a tick, and never from outside.
+  const going = goingOf(world, table, [to[0], y, to[1]]);
+  if (going) {
+    const r = stepTable(world.table, table, { verb: going.verb });
+    if (r.ok) {
+      table = r.walker;
+      for (const event of r.events) events.push({ kind: 'table', act: going.id, event });
+      for (const c of cuesOf(world, r)) events.push({ kind: 'cue', ...c, p: [to[0], y, to[1]] });
+    } else if (!goingOf(world, table, before.walker.feet)) {
+      // Said once, as he comes there: the table holds the way shut (a thing he must carry is not with him).
+      events.push({ kind: 'refused', system: 'walk', what: going.id, why: r.why ?? '' });
+    }
+  }
   let walker = placed(world, rig, inputs, { gait, flashTicks: Math.max(0, before.walker.flashTicks - 1), table }, waters);
 
   // 2. Every system steps.
@@ -389,7 +440,7 @@ export function stepState(world: World, before: WorldState, inputs: TickInputs):
         return r;
       },
       setBack(by: string): boolean {
-        if (!ix.setBackFor.has(table.at)) {
+        if (!rowAt(ix, table.at)) {
           events.push({ kind: 'refused', system: s.name, what: `set-back (${by})`, why: `the table has no set-back in \`${table.at}\`` });
           return false;
         }
@@ -421,7 +472,7 @@ export function stepState(world: World, before: WorldState, inputs: TickInputs):
       if (!meetsBody(m.shape, walker, half)) continue;
       events.push({ kind: 'touch', system, shape: m.id });
       if (!m.touch) continue;
-      if (ix.setBackFor.has(table.at)) asked ??= { system, by: m.id };
+      if (rowAt(ix, table.at)) asked ??= { system, by: m.id };
       else events.push({ kind: 'refused', system, what: `set-back (${m.id})`, why: `the table has no set-back in \`${table.at}\`` });
     }
   }
@@ -430,7 +481,7 @@ export function stepState(world: World, before: WorldState, inputs: TickInputs):
   for (const { system, moving } of now) {
     for (const w of moving.waters) {
       if (!inside(w.shape, walker.feet[0], walker.feet[2]) || topOf(w.shape) < walker.head.p[1] || bottomOf(w.shape) > walker.head.p[1]) continue;
-      if (ix.setBackFor.has(table.at)) asked ??= { system, by: w.id };
+      if (rowAt(ix, table.at)) asked ??= { system, by: w.id };
       else events.push({ kind: 'refused', system, what: `set-back (${w.id})`, why: `the table has no set-back in \`${table.at}\`` });
     }
   }
@@ -439,14 +490,20 @@ export function stepState(world: World, before: WorldState, inputs: TickInputs):
   if (asked !== null) {
     const by: { system: string; by: string } = asked;
     const danger = actsFrom(world.table, table.at).find((r) => r.by === 'danger');
-    const row = ix.setBackFor.get(table.at);
-    if (danger && row) {
-      const r = stepTable(world.table, table, { verb: danger.verb, ...(danger.thing === undefined ? {} : { thing: danger.thing }) });
-      if (r.ok) {
-        table = r.walker;
-        const point: Vec3 = [row.point[0], row.point[1], row.point[2]];
-        for (const event of r.events) if (event.kind !== 'setBack') events.push({ kind: 'table', act: danger.id, event });
-        for (const c of cuesOf(world, r)) events.push({ kind: 'cue', ...c, p: point });
+    const row = rowAt(ix, table.at);
+    if (row) {
+      const point: Vec3 = [row.point[0], row.point[1], row.point[2]];
+      // In the obstacle the table steps by its row of the danger. On the point itself it has none: the walker
+      // is in the state he is put back to already, and the set-back's own cues sound.
+      const r = danger ? stepTable(world.table, table, { verb: danger.verb, ...(danger.thing === undefined ? {} : { thing: danger.thing }) }) : null;
+      if (r === null || r.ok) {
+        if (r && danger) {
+          table = r.walker;
+          for (const event of r.events) if (event.kind !== 'setBack') events.push({ kind: 'table', act: danger.id, event });
+          for (const c of cuesOf(world, r)) events.push({ kind: 'cue', ...c, p: point });
+        } else {
+          for (const cue of row.cues) events.push({ kind: 'cue', cue, from: row.id, p: point });
+        }
         const flashTicks = Math.round(cfg.danger.flashSeconds / world.tickSeconds);
         events.push({ kind: 'setBack', id: row.id, cause: row.cause, point, by: by.by, flashSeconds: cfg.danger.flashSeconds, flashTicks });
         // The body stands on the point: the rig is put so that the head is over it.
