@@ -143,10 +143,15 @@ void main() {
   vec3 V = toEye / dist;
   // Ripples: a sum of slow waves, each a direction, a wavelength and a speed from the seed.
   vec2 g = vec2(0.0);
+  vec2 dx = dFdx(vWorld.xz);
+  vec2 dy = dFdy(vWorld.xz);
   for (int i = 0; i < 6; i++) {
     vec4 w = uWaves[i];
     float ph = dot(vWorld.xz, w.xy) + uTime * w.z;
-    g += w.xy * (w.w * cos(ph));
+    // A wave finer than the picture can hold goes out smoothly with distance, so far water lies calm
+    // and two fine waves never beat against the pixels.
+    float turn = abs(dot(dx, w.xy)) + abs(dot(dy, w.xy));
+    g += w.xy * (w.w * cos(ph) * (1.0 - smoothstep(0.5, 1.9, turn)));
   }
   float calm = texture(tNoise, vec3(vWorld.xz * 0.021, 0.31) + vec3(uTime * 0.004, 0.0, 0.0)).r;
   g *= 0.35 + 1.1 * calm;
