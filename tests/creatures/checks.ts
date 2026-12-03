@@ -3,12 +3,12 @@
 // copy of the run. The limits are the config's (`method.creatureChecks`), read by code.
 import type { DrawList } from '../../src/core/draw.ts';
 import type { TickEvent, Vec3, World } from '../../src/walk/contract.ts';
-import { add, dist, distFlat, mix3, sub, turned } from '../../src/creatures/math.ts';
+import { add, dist, distFlat, dot, len, mix3, sub, turned } from '../../src/creatures/math.ts';
 import { SPIDER_PARTS, drawing as spiderDrawing } from '../../src/creatures/spider/draw.ts';
 import { CORNERS, floorUnder, spiderNumbers, spiderPose, type SpiderSlot } from '../../src/creatures/spider/rig.ts';
 import { sources, type Tick } from './hall.ts';
 
-export interface Limits { footSlideMaxMm: number; legReachMissMaxMm: number; throughFloorOrBodyMaxMm: number; sameFrameDraws: number }
+export interface Limits { footSlideMaxMm: number; legReachMissMaxMm: number; jointPastLimitMaxDegrees: number; throughFloorOrBodyMaxMm: number; sameFrameDraws: number }
 
 /** The limits of the config's checks on the creatures. A key that is no number fails by its name. */
 export function limitsOf(): Limits {
@@ -18,7 +18,7 @@ export function limitsOf(): Limits {
     if (typeof v !== 'number') throw new Error(`method.creatureChecks.${key} is not a number in the config.`);
     return v;
   };
-  return { footSlideMaxMm: n('footSlideMaxMm'), legReachMissMaxMm: n('legReachMissMaxMm'), throughFloorOrBodyMaxMm: n('throughFloorOrBodyMaxMm'), sameFrameDraws: n('sameFrameDraws') };
+  return { footSlideMaxMm: n('footSlideMaxMm'), legReachMissMaxMm: n('legReachMissMaxMm'), jointPastLimitMaxDegrees: n('jointPastLimitMaxDegrees'), throughFloorOrBodyMaxMm: n('throughFloorOrBodyMaxMm'), sameFrameDraws: n('sameFrameDraws') };
 }
 
 const MM = 1000;
@@ -80,6 +80,22 @@ export function floorFaults(world: World, ticks: readonly SpiderTick[], limits: 
       }
       if (worst > limits.throughFloorOrBodyMaxMm) out.push(`tick ${t.tick} (${t.spider.action}): the ${thing.piece} is ${worst.toFixed(3)} mm under the floor`);
     }
+  }
+  return out;
+}
+
+/** No joint goes past its limit: the knee of every leg, the angle between its two bones as they are drawn, stays within the rig's two limits. */
+export function jointFaults(world: World, ticks: readonly SpiderTick[], limits: Limits): string[] {
+  const n = spiderNumbers(world);
+  const out: string[] = [];
+  for (const t of ticks) {
+    spiderPose(t.spider, t.tick, world).legs.forEach((leg, k) => {
+      const upper = sub(leg.hip, leg.knee);
+      const lower = sub(leg.tip, leg.knee);
+      const degrees = (Math.acos(Math.max(-1, Math.min(1, dot(upper, lower) / (len(upper) * len(lower))))) * 180) / Math.PI;
+      const past = Math.max(n.kneeMinDeg - degrees, degrees - n.kneeMaxDeg);
+      if (past > limits.jointPastLimitMaxDegrees) out.push(`tick ${t.tick} (${t.spider.action}): the knee of leg ${k} stands at ${degrees.toFixed(3)} degrees, ${past.toFixed(3)} past its limit`);
+    });
   }
   return out;
 }

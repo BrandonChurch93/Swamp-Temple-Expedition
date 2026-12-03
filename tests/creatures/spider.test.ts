@@ -14,7 +14,7 @@ import { bodyShapes } from '../../src/creatures/reach.ts';
 import { beatOf, beatsOf, creatureOf } from '../../src/creatures/table.ts';
 import { SPIDER_PARTS, drawing } from '../../src/creatures/spider/draw.ts';
 import { SPIDER, SPIDER_DOES, spiderNumbers, spiderPose, type SpiderAction, type SpiderSlot } from '../../src/creatures/spider/rig.ts';
-import { actFaults, bodyFaults, floorFaults, limitsOf, ontoWalkerFaults, reachFaults, sameFrameFaults, slideFaults, spiderTicks } from './checks.ts';
+import { actFaults, bodyFaults, floorFaults, jointFaults, limitsOf, ontoWalkerFaults, reachFaults, sameFrameFaults, slideFaults, spiderTicks } from './checks.ts';
 import { ROOT, atCutWebs, fighter, hallWorld, inputsOf, run, sources, type Drive, type Tick } from './hall.ts';
 
 /** The action each line of `does` starts, by the line's first words. */
@@ -78,6 +78,16 @@ describe('the spider: the checks of the method on a legged rig', () => {
     expect(reachFaults(world, lifted, limits).join('\n')).toMatch(/misses its foot by/);
     const sunk = spiderTicks(ticks).map((t, i) => (i !== at ? t : { ...t, spider: { ...t.spider, feet: t.spider.feet.map((f) => ({ ...f, p: [f.p[0], f.p[1] - (2 * limits.throughFloorOrBodyMaxMm) / 1000, f.p[2]] as Vec3 })) } }));
     expect(floorFaults(world, sunk, limits).join('\n')).toMatch(/the tip of leg 0 is .* mm under the floor/);
+  });
+
+  it('no knee goes past its limit, at every tick of every action', () => {
+    for (const [name, r] of Object.entries(runs)) expect(jointFaults(r.world, spiderTicks(r.ticks), limits), name).toEqual([]);
+    // Broken: the body of one tick stands a leg's whole length higher over its planted feet, so that its legs are drawn straight.
+    const { world, ticks } = runs.fight;
+    const n = spiderNumbers(world);
+    const at = ticks.findIndex((t) => t.spider.action === 'standOff');
+    const lifted = spiderTicks(ticks).map((t, i) => (i !== at ? t : { ...t, spider: { ...t.spider, body: { ...t.spider.body, p: [t.spider.body.p[0], t.spider.body.p[1] + n.upperM + n.lowerM, t.spider.body.p[2]] as Vec3 } } }));
+    expect(jointFaults(world, lifted, limits).join('\n')).toMatch(/the knee of leg 0 stands at .* past its limit/);
   });
 
   it('no leg goes into the spider\'s own body, at every tick of every action', () => {
