@@ -227,6 +227,9 @@ def detail(hand, CH):
         rel = co - np.array(c.base); s = rel @ np.array(c.dir); a = rel @ np.array(c.side); u = rel @ np.array(c.up)
         near = (np.abs(a) < c.half_width(np.clip(s, 0, c.long)) * 1.3) * sstep(0.0, 0.5, u / c.half_thick(np.clip(s, 0, c.long)))
         move += m(K['secondHeight']) * bump(s - c.joints[1], m(K['secondWide'])) * near
+    c = CH['thumb']; rel = co - np.array(c.base); s = rel @ np.array(c.dir); a = rel @ np.array(c.side); u = rel @ np.array(c.up)       # the thumb's own knuckle: the bone's head on the back of its first joint
+    near = (np.abs(a) < c.half_width(np.clip(s, 0, c.long)) * 1.3) * sstep(0.0, 0.5, u / c.half_thick(np.clip(s, 0, c.long)))
+    move += m(K['thumbHeight']) * bump(s - c.joints[1], m(K['thumbWide'])) * bump(a, m(K['thumbWide'])) * near
     for c0, c1 in zip(fingers, fingers[1:]):
         mid = (np.array(c0.base)[:2] + np.array(c1.base)[:2]) / 2; d = p2 - mid
         move -= m(K['valley']) * np.exp(-(d[:, 0] / m(K['valleyWide'])) ** 2 - ((d[:, 1] + m(K['valleyLong']) * 0.5) / m(K['valleyLong'])) ** 2) * top
@@ -359,6 +362,14 @@ def weigh(hand, CH, bones):
     c = CH['thumb']; s, dn = along(c); rb = m(c.spec['rootBlend'])
     reach = 1.9 + (P['web']['reach'] - 1.9) * (1 - sstep(c.joints[1] * 0.7, c.joints[1] * 1.1, s))       # the web goes with the thumb's first bone and fades toward the palm
     share = sstep(-rb * 0.3, rb, s) * (1 - sstep(1.25, reach, dn))
+    E = c.spec.get('shareEven')       # on the back of the hand the thumb's share is evened over the skin's edges, so the web swells and does not stand as a point when the thumb shuts
+    if E and E['times']:
+        ed = np.empty(len(hand.data.edges) * 2, dtype=np.int32); hand.data.edges.foreach_get('vertices', ed); ed = ed.reshape(-1, 2)
+        deg = np.maximum(np.bincount(ed.ravel(), minlength=n), 1); even = share.copy()
+        for _ in range(E['times']):
+            acc = np.zeros(n); np.add.at(acc, ed[:, 0], even[ed[:, 1]]); np.add.at(acc, ed[:, 1], even[ed[:, 0]])
+            even = (even + acc / deg) / 2
+        k = sstep(m(E['up'][0]), m(E['up'][1]), co[:, 2]); share = share * (1 - k) + even * k
     W = W * (1 - share)[:, None] + chain_weights(c, s, share)
     order = np.argsort(-W, axis=1)[:, :4]
     top = np.take_along_axis(W, order, axis=1); top[top < 0.004] = 0; top /= top.sum(axis=1, keepdims=True)
