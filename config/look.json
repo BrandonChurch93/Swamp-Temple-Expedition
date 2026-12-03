@@ -116,12 +116,12 @@
     ],
     "shadowTintNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. What the darks are multiplied by, in linear light: a little green-blue, so that the one warm source stays the sun.",
     "highlightTint": [
-      1.05,
+      1.02,
       1,
-      0.93
+      0.99
     ],
     "highlightTintNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. What the lights are multiplied by: warm.",
-    "saturation": 1.06,
+    "saturation": 0.9,
     "saturationNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. 1 leaves the colours; under 1 mutes them (muted greens and one warm source).",
     "contrast": 1.04,
     "contrastNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. 1 leaves the curve; over 1 deepens it.",
@@ -158,9 +158,9 @@
     "marchStepsNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. How many steps the march along an eye ray takes for one sample; the samples of a tier shift them.",
     "maxDistanceM": 150,
     "maxDistanceMNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. How far along an eye ray the fog is marched, in metres.",
-    "sunScatter": 0.21,
+    "sunScatter": 0.3,
     "sunScatterNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. How much of the sun group the fog turns toward the eye: the brightness of a shaft against the fog.",
-    "skyScatter": 0.088,
+    "skyScatter": 0.06,
     "skyScatterNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. How much of the sky group the fog turns toward the eye: the glow of the fog itself.",
     "forwardG": 0.82,
     "forwardGNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. How narrowly the fog throws the sun forward (0 even, 1 a point).",
@@ -188,7 +188,9 @@
     "nearFullM": 24,
     "nearFullMNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. From this distance from the eye on, in metres, the air holds the whole fog; between the two it eases.",
     "nearShare01": 0.3,
-    "nearShare01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The share of the fog's density that stands in the air round the eye: 1 is fog alike near and far."
+    "nearShare01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The share of the fog's density that stands in the air round the eye: 1 is fog alike near and far.",
+    "sunPale01": 0.5,
+    "sunPale01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The share by which the fog gives the sun's light back paler than the sun's own colour, toward a grey of the same brightness: 0 is the sun's colour, 1 a grey."
   },
   "shadow": {
     "note": "The shadow map of the canopy and the trunks, drawn from the sun's direction (the key sun of world/layout.json): it cuts the sun on surfaces and in the fog.",
@@ -455,7 +457,7 @@
     "mossEdgeNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. Where in the moss field moss begins; it is full 0.2 above.",
     "wetBandM": 0.35,
     "wetBandMNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The height of the dark wet band over the water line, in metres.",
-    "wetDarken01": 0.8,
+    "wetDarken01": 0.7,
     "wetDarken01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The share of its light a wet surface loses.",
     "wetRoughness01": 0.7,
     "wetRoughness01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The roughness of a wet surface: it shines.",
@@ -897,15 +899,15 @@
       "pale-root-bark-of-the-temple-tree": {
         "note": "Pale root bark of the temple tree.",
         "colour": [
-          0.28,
-          0.255,
-          0.195
+          0.235,
+          0.22,
+          0.19
         ],
         "colourNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The colour of the surface where it is lightest.",
         "darkColour": [
-          0.06,
-          0.05,
-          0.04
+          0.045,
+          0.04,
+          0.035
         ],
         "darkColourNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The colour in its grain, cracks and furrows.",
         "roughness01": 0.85,
@@ -915,13 +917,13 @@
           0.05
         ],
         "grainMNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The length of its grain along and across, in metres.",
-        "furrow01": 0.6,
+        "furrow01": 0.7,
         "furrow01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of its relief is furrows (bark) and how much plain grain (0).",
         "reliefM": 0.006,
         "reliefMNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The depth of its relief, in metres.",
         "seamM": 0,
         "seamMNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The width of a plank between two seams, in metres; 0 where it has none.",
-        "moss01": 0.5,
+        "moss01": 0.3,
         "moss01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How readily moss takes it.",
         "lichen01": 0.35,
         "lichen01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much lichen specks it.",

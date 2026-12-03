@@ -377,8 +377,22 @@ export function fogBankColour(look: LookNumbers, groups: { sun: string; sky: str
   const sun = look.lightGroups[groups.sun];
   const sky = look.lightGroups[groups.sky];
   const all = 1 / (4 * Math.PI);
-  return [0, 1, 2].map((i) => sky.colour[i] * sky.strength * look.fog.skyScatter + sun.colour[i] * sun.strength * look.fog.sunScatter * all) as unknown as Triple;
+  const lit = fogSunLight(sun, look.fog);
+  return [0, 1, 2].map((i) => sky.colour[i] * sky.strength * look.fog.skyScatter + lit[i] * all) as unknown as Triple;
 }
+
+/**
+ * The sun's light as the fog gives it back: droplets turn every colour alike and the light goes from one to
+ * the next many times, so the fog is paler than the low sun that lights it. The share of the look file takes the
+ * sun's colour toward a grey of the same brightness; 0 is the sun's own colour. The fog's pass and the bank read this.
+ */
+export function fogSunLight(sun: { colour: Triple; strength: number }, fog: LookNumbers['fog']): Triple {
+  const grey = LUMA[0] * sun.colour[0] + LUMA[1] * sun.colour[1] + LUMA[2] * sun.colour[2];
+  return sun.colour.map((c) => (c + (grey - c) * fog.sunPale01) * sun.strength * fog.sunScatter) as unknown as Triple;
+}
+
+/** How bright each of red, green and blue reads to the eye, in linear light (Rec. 709): the colour space's own numbers, no number of the look. */
+export const LUMA: Triple = [0.2126, 0.7152, 0.0722];
 
 /**
  * What comes back from one direction of the surroundings, in linear light: the fog bank at eye height, brighter
@@ -749,7 +763,7 @@ export class OutsideLook implements DrawableScene {
       tColor: { value: null }, tDepth: { value: null }, tShadow: { value: null }, tNoise: { value: noise },
       uShadowMatrix: { value: new THREE.Matrix4() }, uInvViewProj: { value: new THREE.Matrix4() }, uCamPos: { value: new THREE.Vector3() },
       uResolution: { value: new THREE.Vector2(1, 1) }, uSunDir: { value: this.sunDir.clone() },
-      uSunColor: { value: vec(sun.colour, sun.strength * fog.sunScatter) }, uAmbient: { value: vec(sky.colour, sky.strength * fog.skyScatter) },
+      uSunColor: { value: vec(fogSunLight(sun, fog)) }, uAmbient: { value: vec(sky.colour, sky.strength * fog.skyScatter) },
       uDensity: { value: fog.densityPerM }, uFalloff: { value: fog.lowFalloffM }, uHigh: { value: fog.highShare01 }, uWaterY: { value: facts.waterY },
       uTime: { value: 0 }, uDither: { value: 0 }, uMaxDist: { value: fog.maxDistanceM }, uShadowBias: { value: look.shadow.fogBias },
       uNoiseScale: { value: vec(fog.noiseScalePerM) }, uDrift: { value: vec(fog.driftPerSecond) }, uNoise: { value: new THREE.Vector2(fog.noiseFloor01, fog.noiseGain) },
@@ -919,7 +933,7 @@ export class OutsideLook implements DrawableScene {
     wu.uSunColor.value.copy(vec(s.colour, s.strength * on(sun)));
     wu.uSkyColor.value.copy(vec(k.colour, k.strength * on(sky)));
     const fu = this.fogMaterial.uniforms;
-    fu.uSunColor.value.copy(vec(s.colour, s.strength * look.fog.sunScatter * on(sun)));
+    fu.uSunColor.value.copy(vec(fogSunLight(s, look.fog), on(sun)));
     fu.uAmbient.value.copy(vec(k.colour, k.strength * look.fog.skyScatter * on(sky)));
     // The carried light: its flame gives and takes a little, as a function of the time alone.
     const l = look.lantern;

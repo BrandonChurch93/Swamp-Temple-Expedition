@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest';
 import * as THREE from 'three';
 import { readRawConfig } from '../../src/core/config-facts.ts';
 import { readLook } from '../../src/world/look.ts';
-import { airNearTheEye, farTrunks, fogBankColour, fogFrag, fogNear, noiseCube, ripples, sunFrame, surroundColour, surroundPicture } from '../../src/world/outside.ts';
+import { LUMA, airNearTheEye, farTrunks, fogBankColour, fogFrag, fogNear, fogSunLight, noiseCube, ripples, sunFrame, surroundColour, surroundPicture } from '../../src/world/outside.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const config = readRawConfig(root) as { seed: number; look: { file: string; lightGroups: string[] }; world: { layout: { path: string } } };
@@ -207,5 +207,41 @@ describe('the air round the eye', () => {
     expect(frag).toMatch(/float t = \(float\(i\) \+ jitter\) \* stepLen;/);
     expect(frag).toMatch(/float nearAir = uNear\.z \+ \(1\.0 - uNear\.z\) \* smoothstep\(uNear\.x, uNear\.y, t\);/);
     expect(frag).toMatch(/float dens = uDensity \* [^;]* \* nearAir;/);
+  });
+});
+
+describe('the sun\'s light as the fog gives it back', () => {
+  const groups = { sun: config.look.lightGroups[0], sky: config.look.lightGroups[1] };
+  const sun = look.lightGroups[groups.sun];
+  const sky = look.lightGroups[groups.sky];
+  const bright = (c: readonly number[]) => LUMA[0] * c[0] + LUMA[1] * c[1] + LUMA[2] * c[2];
+
+  it('is paler than the sun by the share of the look file and as bright as the sun\'s own colour would be', () => {
+    const fog = look.fog;
+    expect(fog.sunPale01).toBeGreaterThanOrEqual(0);
+    expect(fog.sunPale01).toBeLessThanOrEqual(1);
+    const own = fogSunLight(sun, { ...fog, sunPale01: 0 });
+    for (let i = 0; i < 3; i++) expect(own[i]).toBeCloseTo(sun.colour[i] * sun.strength * fog.sunScatter, 12);
+    const grey = fogSunLight(sun, { ...fog, sunPale01: 1 });
+    expect(grey[0]).toBeCloseTo(grey[1], 12);
+    expect(grey[1]).toBeCloseTo(grey[2], 12);
+    const now = fogSunLight(sun, fog);
+    expect(bright(now)).toBeCloseTo(bright(own), 12);
+    expect(bright(grey)).toBeCloseTo(bright(own), 12);
+    // What parts red from blue in the sun's colour is left in the fog by one less the share.
+    expect(now[0] - now[2]).toBeCloseTo((own[0] - own[2]) * (1 - fog.sunPale01), 12);
+  });
+
+  it('is what the fog bank is made of, with the sky\'s share, so the mirror and the surroundings are as pale as the fog', () => {
+    const lit = fogSunLight(sun, look.fog);
+    const bank = fogBankColour(look, groups);
+    for (let i = 0; i < 3; i++) {
+      expect(bank[i]).toBeCloseTo(sky.colour[i] * sky.strength * look.fog.skyScatter + lit[i] / (4 * Math.PI), 12);
+    }
+    // The fog's pass takes the sun's light from the same one place: nowhere else is the fog's share of the sun worked out.
+    const source = readFileSync(resolve(root, 'src/world/outside.ts'), 'utf8');
+    expect(source.match(/fog\.sunScatter/g)).toHaveLength(1);
+    expect(source.match(/uSunColor: \{ value: vec\(fogSunLight\(sun, fog\)\) \}/g)).toHaveLength(1);
+    expect(source.match(/fu\.uSunColor\.value\.copy\(vec\(fogSunLight\(s, look\.fog\), on\(sun\)\)\);/g)).toHaveLength(1);
   });
 });

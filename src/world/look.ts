@@ -29,6 +29,7 @@ export interface LookNumbers {
     forwardG: number; forwardShare01: number; wideG: number; wideShare01: number; noiseSide: number;
     noiseOctaveShares: Triple; noiseContrast: readonly [number, number];
     nearClearM: number; nearFullM: number; nearShare01: number;
+    sunPale01: number;
   };
   shadow: { mapSize: number; bias: number; normalBias: number; marginM: number; fogBias: number; sunDistanceM: number };
   /** What stands around a surface and comes back from it where it is wet, metal or glass. */
@@ -210,6 +211,7 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
       forwardShare01: fog.number('forwardShare01'), wideG: fog.number('wideG'), wideShare01: fog.number('wideShare01'),
       noiseSide: whole(fog, 'noiseSide', 8), noiseOctaveShares: fog.triple('noiseOctaveShares'), noiseContrast: fog.pair('noiseContrast'),
       nearClearM: fog.number('nearClearM'), nearFullM: fog.number('nearFullM'), nearShare01: fog.number('nearShare01'),
+      sunPale01: fog.number('sunPale01'),
     },
     shadow: { mapSize: whole(shadow, 'mapSize', 16), bias: shadow.number('bias'), normalBias: shadow.number('normalBias'), marginM: shadow.number('marginM'), fogBias: shadow.number('fogBias'), sunDistanceM: shadow.number('sunDistanceM') },
     surround: {
