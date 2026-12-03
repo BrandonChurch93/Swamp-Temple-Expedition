@@ -5,7 +5,7 @@ import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node
 import { dirname, join } from 'node:path';
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { readConfig, rootPath } from '../../tools/lib/config.mjs';
-import { NO_LINE, PresetNotBuilt } from '../../tools/lib/preset-core.mjs';
+import { HandsAtHead, NO_LINE, PresetNotBuilt } from '../../tools/lib/preset-core.mjs';
 import { runStill } from '../../tools/still.mjs';
 
 const config = readConfig();
@@ -18,8 +18,13 @@ const HEAVY = 'The page draws the heavy test scene, which no preset changes.';
 const units = Object.keys(config.units);
 const unit = units[0];
 
-/** A stand-in for tools/lib/capture.mjs. `lacks` is what the page says each preset lacks: { preset: line }; a preset not in it is built. */
-function pageOf({ lacks = {}, answer = null } = {}) {
+// What the page's state() says of the walker once a take is loaded; the points are this test's own.
+const HEAD = [1.5, 0.95, 49];
+const RESTING = { tick: 0, walker: { head: { p: HEAD }, hands: { main: { p: [1.7, 0.7, 48.6] }, other: { p: [1.3, 0.7, 48.6] } } } };
+const AT_HEAD = { tick: 0, walker: { head: { p: HEAD }, hands: { main: { p: [...HEAD] }, other: { p: [...HEAD] } } } };
+
+/** A stand-in for tools/lib/capture.mjs. `state` is what the page's state() gives. `lacks` is what the page says each preset lacks: { preset: line }; a preset not in it is built. */
+function pageOf({ lacks = {}, answer = null, state = RESTING } = {}) {
   const calls = [];
   const sessions = [];
   const drawnOf = (session) => ({ png: Buffer.from(`pixels of ${session.scene}`), sha256: 'a'.repeat(64), pixelSha256: 'b'.repeat(64), seconds: 0, width: session.width, height: session.height, record: { samples: 1, standIn: true } });
@@ -31,7 +36,7 @@ function pageOf({ lacks = {}, answer = null } = {}) {
       const drawn = query.scene === 'world';
       const session = {
         scene: drawn ? 'world' : 'testscene', width, height, closed: false, loadSeconds: 0,
-        page: { evaluate: async () => undefined },
+        page: { evaluate: async (fn) => { calls.push({ call: 'evaluate', asks: /showcase\.state\(\)/.test(String(fn)) ? 'state' : 'other' }); return state; } },
         info: {
           presets: ['start', ...units].map((name) => ({ name })),
           world: { drawn, state: true, drawings: [], reachedBy: { world: 'scene=world', testscene: 'scene=testscene' } },
@@ -101,6 +106,37 @@ describe('npm run still -- --scene world --preset <preset>', () => {
     // The same page draws another preset, one it says is built: the refusal rests on the page's answer for the preset asked.
     await still(page, { scene: 'world', preset: units[1], tier: 'rough' });
     expect(did(page, 'drawFrame').length).toBe(1);
+  });
+
+  it('makes no still where the preset is built and a hand stands exactly at the head: it throws with one line and writes nothing', async () => {
+    const page = pageOf({ state: AT_HEAD });
+    let thrown = null;
+    try { await still(page, { scene: 'world', preset: unit, tier: 'rough' }); } catch (error) { thrown = error; }
+    expect(thrown).toBeInstanceOf(HandsAtHead);
+    expect(thrown.message).toBe(`the hands stand at the head and hide the place, so nothing is drawn or recorded of the preset "${unit}". After the take is loaded the page gives the hands "main" and "other" exactly the head's point (${HEAD.join(', ')}).`);
+    // The state is asked once, after the take is loaded and before any frame.
+    expect(page.calls.map((c) => c.call === 'evaluate' ? c.asks : c.call)).toEqual(['openShowcase', 'loadTake', 'state']);
+    expect(existsSync(out)).toBe(false);
+    expect(existsSync(out.replace(/\.png$/, '.json'))).toBe(false);
+    expect(page.sessions[0].closed).toBe(true);
+    // A take that was given is held to the same, and a page that does not say where the hands are is not taken for a yes.
+    mkdirSync(scratch, { recursive: true });
+    const take = join(scratch, 'take.json');
+    writeFileSync(take, JSON.stringify({ preset: unit, seed: config.seed, inputs: [], frames: 2 }));
+    const given = pageOf({ state: AT_HEAD });
+    await expect(still(given, { scene: 'world', take, frame: '1' })).rejects.toThrow(HandsAtHead);
+    const silent = pageOf({ state: null });
+    await expect(still(silent, { scene: 'world', preset: unit })).rejects.toThrow(/does not say where the head and the hands are/);
+    expect([...did(given, 'drawFrame'), ...did(silent, 'drawFrame'), ...did(given, 'writeOut'), ...did(silent, 'writeOut')]).toEqual([]);
+    // With the hands at rest the same page draws: the refusal rests on where the hands are.
+    const rest = pageOf();
+    await still(rest, { scene: 'world', preset: unit, tier: 'rough' });
+    expect(did(rest, 'drawFrame')).toEqual([{ call: 'drawFrame', index: 0 }]);
+    // The tool's own take on the heavy test scene asks for no place, and the state is not read for it.
+    const heavy = pageOf({ state: AT_HEAD });
+    await still(heavy, { frame: '0' });
+    expect(did(heavy, 'drawFrame')).toEqual([{ call: 'drawFrame', index: 0 }]);
+    expect(heavy.calls.filter((c) => c.asks === 'state')).toEqual([]);
   });
 
   it('takes no yes from a page of before presetLacks, and none that comes with a line of what is lacking', async () => {

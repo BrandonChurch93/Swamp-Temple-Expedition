@@ -100,8 +100,8 @@ export async function runStill({ flags, config = readConfig(), capture, say = co
       const take = preset !== null
         ? { preset, ...(seed !== null ? { seed } : {}), inputs: [], frames: index + 1 }
         : typeof flags.take === 'string' ? JSON.parse(readFileSync(resolve(flags.take), 'utf8')) : standInTake(config);
-      // A place that is asked for is drawn only where the page says its preset is built; the tool's own take on the heavy test scene asks for none.
-      const loaded = mayRecord(session, await loadTake(session, take), { given: preset !== null || typeof flags.take === 'string' });
+      // A place that is asked for is drawn only where the page says its preset is built and no hand stands at the head; the tool's own take on the heavy test scene asks for none.
+      const loaded = await mayRecord(session, await loadTake(session, take), { given: preset !== null || typeof flags.take === 'string' });
       if (diagnostic) await session.page.evaluate((d) => window.showcase.setDiagnostic(d), diagnostic);
       drawn = await drawFrame(session, index);
       drawn.take = loaded;

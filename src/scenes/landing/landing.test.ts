@@ -7,7 +7,7 @@ import { buildOf, partOf, thingOf, within } from '../area.ts';
 import { reachAt } from '../reach.ts';
 import { makeState, stillInputs } from '../../walk/state.ts';
 import { step } from '../../walk/step.ts';
-import { actsIn, drawn, lastStateOf, layoutFaults, partsFaults, pathFaults, pathOf, SEED, sources, stateIn, tableIn, tick, wayStates, world } from '../../../tests/scenes/checks.ts';
+import { actsIn, drawn, handAt, lastStateOf, layoutFaults, partsFaults, pathFaults, pathOf, SEED, sources, stateIn, tableIn, tick, wayStates, world } from '../../../tests/scenes/checks.ts';
 import type { TickEvent, WorldState } from '../../walk/contract.ts';
 import { UNIT, boatFloor, toolShape, type LandingBuild, type LandingSlot } from './system.ts';
 
@@ -61,8 +61,11 @@ describe('the landing', () => {
 
   it('reports no act of its own: the tools are the hands to take', () => {
     const events: TickEvent[] = [];
-    let state = makeState(world, SEED, UNIT);
-    for (let i = 0; i < 30; i++) state = tick(state, { ...stillInputs(world), grip: { main: i % 2 === 0, other: i % 2 === 1 } }, events);
+    // In the state in which the tools can be taken, with the hands closing and opening at them.
+    const dock = wayStates().find((s) => tools.every((tool) => step(world.table, tableIn(s), { verb: build.tools[tool].verb, thing: tool }).ok)) as string;
+    let state = stateIn(UNIT, dock);
+    for (let i = 0; i < 30; i++) state = tick(state, { ...handAt(state, i % 4 < 2 ? 'main' : 'other', toolShape(sources, tools[i % tools.length]).centre), grip: { main: i % 2 === 0, other: i % 2 === 1 } }, events);
+    expect(state.walker.table.at).toBe(dock);
     expect(actsIn(events)).toEqual([]);
   });
 

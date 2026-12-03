@@ -41,7 +41,7 @@ async function main() {
     const session = await openShowcase({ mode: 'capture', width, height, tier });
     try {
       record = recordOf(session, {});
-      takeIds.push(mayRecord(session, await loadTake(session, take), { given }).id);
+      takeIds.push((await mayRecord(session, await loadTake(session, take), { given })).id);
       for (const index of frames) {
         const d = await drawFrame(session, index);
         draws.push({ how: 'in a run', process: 1, index, sha256: d.sha256, pixelSha256: d.pixelSha256, seconds: +d.seconds.toFixed(3), png: d.png });
@@ -62,7 +62,7 @@ async function main() {
     processNumber += 1;
     const session = await openShowcase({ mode: 'capture', width, height, tier });
     try {
-      takeIds.push(mayRecord(session, await loadTake(session, take), { given }).id);
+      takeIds.push((await mayRecord(session, await loadTake(session, take), { given })).id);
       const d = await drawFrame(session, index);
       draws.push({ how: 'alone', process: processNumber, index, sha256: d.sha256, pixelSha256: d.pixelSha256, seconds: +d.seconds.toFixed(3), png: d.png });
       say(`  process ${processNumber}, alone:         frame ${index}  ${d.sha256}  ${d.seconds.toFixed(2)} s`);

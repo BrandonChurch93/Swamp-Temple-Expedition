@@ -3,12 +3,10 @@
 // keys from the top of the config, joined by dots. This file imports nothing and exports one constant.
 //
 // The smallest thing read is named: of a creature its unit, the area of that unit, the lines of its `does` and each number of
-// its `build`; of the hands, which hand a tool of the fight is held in. A key that a `build` gains goes in here as
-// it comes: ./config-paths.test.ts holds the list to the config and to what the code reads.
+// its `build`. What the hands hand over (../hands/shapes.ts) reads the hands' own keys, which the hands' list names.
+// A key that a `build` gains goes in here as it comes: ./config-paths.test.ts holds the list to the config and to what the code reads.
 export const configPaths: readonly string[] = [
   'clock.tickHz',
-  'hands.items.machete.hand',
-  'hands.items.lantern.hand',
   'creatures.spider.unit',
   'units.spider.area',
   'creatures.spider.does',

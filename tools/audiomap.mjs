@@ -5,6 +5,7 @@
 //   npm run audiomap -- <file>            that file
 //   npm run audiomap -- --from <map.json> a map the beat-sync skill's script made on another run
 //   npm run audiomap -- --setup           makes the skill's environment (the one step that installs)
+//   npm run audiomap -- --packages        prints the packages of that environment, each with its version and licence
 //   --own (the build's own mapper), --bpm <n>, --beats-per-bar <n>, --start-bar <n> (the bar the body starts on)
 // Where the beat-sync skill and its environment are on the machine the skill's script makes the map; where
 // they are not, the build's own mapper does, and the map says so (the lead's note 6, Dec 3, 2026).
@@ -16,7 +17,7 @@ import { readConfig, readFlags, rootPath } from './lib/config.mjs';
 import { makeRecord, sha256OfFile, writeJson, writeText } from './lib/record.mjs';
 import { gridMap } from './lib/cut-core.mjs';
 import { LIST_PATH, MAP_PATH, cutContext } from './lib/cut-run.mjs';
-import { makeMap, musicFileOf, setupSkillEnv, skillBlockOf } from './lib/audiomap-run.mjs';
+import { makeMap, musicFileOf, packageList, setupSkillEnv, skillBlockOf } from './lib/audiomap-run.mjs';
 import { retimeList } from './lib/retime-core.mjs';
 
 /** What one run writes and says. `opts`: file, from, own, bpm, beatsPerBar, startBar, outDir, sourceDir, skill. Returns { code, lines, map }. */
@@ -62,6 +63,8 @@ export function runAudiomap(config, opts = {}) {
     bpm: map.bpm, beatsPerBar: map.beatsPerBar, fps: map.fps, barSeconds: map.barSeconds, framesPerBar: map.framesPerBar, barLines: map.bars.length,
     everyBarLineOnAWholeFrame: whole, gates: map.gates || null, mapSha256: sha256OfFile(mapFile),
     retimed: retimed ? { file: retimed.text ? a.retimedFile : null, parts: retimed.parts, problems: retimed.problems, notes: retimed.notes } : null,
+    // A map of the skill's script was made with the skill's environment: its packages stand in the record, each with its version and licence.
+    environment: map.madeBy && map.madeBy.maker === a.makers.skill ? { dir: a.skill.envDir, from: 'tools.audiomap.skill.packages and tools.audiomap.skill.licences', packages: packageList(config).list } : null,
   }));
   say(`audiomap: written: ${shown}/${a.mapFile} and record.json.`);
   if (map.file) {
@@ -71,6 +74,15 @@ export function runAudiomap(config, opts = {}) {
   return { code: failed ? 1 : 0, lines, map, retimed };
 }
 
+/** The lines that show the packages of the skill's environment: one for each, with its version and licence. */
+export function packageLines({ list, faults }) {
+  return [
+    `audiomap: the ${list.length} packages of the skill's environment (build time only; out of git and out of the site), each with its version and licence:`,
+    ...list.map((p) => `audiomap:   ${p.name} ${p.version}  ${p.licence ?? 'NO LICENCE NAMED'}`),
+    ...faults.map((f) => `FAIL  ${f}`),
+  ];
+}
+
 if (import.meta.url === `file://${process.argv[1]}`) {
   const { flags, rest } = readFlags();
   const config = readConfig();
@@ -78,11 +90,18 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     if (flags.setup) {
       const s = config.tools.audiomap.skill;
       const got = setupSkillEnv(config, (text) => console.log(`audiomap: ${text}`));
-      for (const [name, version] of Object.entries(got.held)) console.log(`audiomap:   ${name} ${version}`);
+      const listed = packageList(config);
+      for (const line of packageLines(listed)) console.log(line);
       for (const line of got.notAsPinned) console.log(`FAIL  not as pinned in tools.audiomap.skill.packages: ${line}`);
       const block = skillBlockOf(config);
       console.log(block ? `audiomap: the skill's script cannot run here yet: ${block.why}.` : `audiomap: ${s.envDir} is whole: the ${s.name} skill's script maps the next file.`);
-      process.exit(got.notAsPinned.length || block ? 1 : 0);
+      process.exit(got.notAsPinned.length || listed.faults.length || block ? 1 : 0);
+    }
+    if (flags.packages) {
+      // The list as the config records it; installs and reads nothing else.
+      const listed = packageList(config);
+      for (const line of packageLines(listed)) console.log(line);
+      process.exit(listed.faults.length ? 1 : 0);
     }
     const number = (name) => (flags[name] === undefined ? undefined : Number(flags[name]));
     for (const name of ['bpm', 'beats-per-bar', 'start-bar']) if (flags[name] !== undefined && !(number(name) > 0)) throw new Error(`--${name} takes a number over 0`);
