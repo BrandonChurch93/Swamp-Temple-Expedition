@@ -22,8 +22,9 @@
 //                   it enters are drawn and encoded as the preview would be, into out/work/seq/blockout-trial/, under the name
 //                   tools.seq.blockout.trialFile. It is no preview: it takes no number, and its record says what it lacks.
 //   --seconds-per-area <s>   for a trial; the number of the build is tools.seq.blockout.secondsPerArea
-//                   A part ends where the next area's part begins in the take: no frame is drawn twice, nothing is padded,
-//                   and a part that comes out shorter than the seconds asked is written so in the record.
+//                   A part ends where the next area's part begins in the take, and the last part where the take ends: no
+//                   frame is drawn twice, nothing is padded, and a part that comes out shorter than the seconds asked is
+//                   written so in the record. A part with no frame is no run.
 //
 //   npm run seq -- --motion --walk <file> --number 03     a motion clip: every frame of a take of the performer
 //                   (`npm run perform` writes it), from its first to its last, drawn where the page draws the world at
@@ -43,16 +44,15 @@ import { relative, resolve } from 'node:path';
 import { runnerImport } from 'vite';
 import { readConfig, readFlags, rootPath } from './lib/config.mjs';
 import { checkFreeDisk, drawFrame, freeDiskGb, loadTake, openShowcase, recordOf, standInTake, writeOut } from './lib/capture.mjs';
-import { HandsAtHead, mayKeep, mayRecord } from './lib/preset-core.mjs';
+import { HandsAtHead, WORLD_ADDRESS, mayKeep, mayRecord } from './lib/preset-core.mjs';
 import { roughCutNumbers } from './lib/animatic-core.mjs';
 import { measureFilm } from './lib/animatic-page.mjs';
 import { previewName } from './lib/cut-core.mjs';
 import { readToolState, sha256OfFile } from './lib/record.mjs';
 import { blockoutPlan, diskFigure, encodeArgs, frameName, motionPlan, motionSettings, routeAreas, runOf, seqSettings, takeFaults, takeFormatOf, walkTakeOf, worldFaults } from './lib/seq-core.mjs';
 
-// The address that asks the page for the world: the frame interface's own words (src/capture/interface.ts),
-// as `mode` is. The page names them itself in info().world.reachedBy, and the run is refused where they differ.
-const WORLD = { scene: 'world' };
+// The address that asks the page for the world stands once, in tools/lib/preset-core.mjs.
+const WORLD = WORLD_ADDRESS;
 
 /** The name of the format of the walk's take file, from the walk's own module (TypeScript, so through Vite's runner). */
 async function walkTakeFormat() {
@@ -99,7 +99,7 @@ async function main() {
       const read = await readWalk();
       plan = blockoutPlan({ settings, areas, entries: read.entries, takeFrames: take.frames, secondsPerArea, whole: !check && !trial });
       if (plan.shared.length) throw new Error(`the plan holds frames of the take twice (${plan.shared.map((s) => `${s.frames} of ${s.unit} and ${s.next}`).join('; ')}): a frame of the preview is drawn once`);
-      for (const s of plan.short) console.log(`seq: NOTE: ${s.unit} is given ${s.seconds} s, not ${s.askedSeconds}: the walker enters ${s.next} then, and no frame of the take is drawn twice${s.frames === 0 ? '; no frame of it is left to draw' : ''}.`);
+      for (const s of plan.short) console.log(`seq: NOTE: ${s.unit} is given ${s.seconds} s, not ${s.askedSeconds}: ${s.takeEnds ? 'the take ends then, and nothing is padded' : `the walker enters ${s.next} then, and no frame of the take is drawn twice`}${s.frames === 0 ? '; no frame of it is left to draw' : ''}.`);
       if (plan.notEntered.length) console.log(`seq: the take enters ${plan.runs.length} of the ${areas.length} areas of the route. Not entered: ${plan.notEntered.join(', ')}.`);
     } else {
       plan = blockoutPlan({ settings, areas, secondsPerArea });

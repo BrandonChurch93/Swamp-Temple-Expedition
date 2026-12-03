@@ -9,7 +9,7 @@ import { allSetBacks, buildWalkTable } from '../../walk/table.ts';
 import { actsFrom } from '../../walk/step.ts';
 import type { ActRow, WalkTable } from '../../walk/types.ts';
 import { topOf } from '../../walk/geometry.ts';
-import { areaOf, boundsOf, boxBetween, follow, groundOf, grown, report, slotAt, span, stateRow, thingActs, thingsOf, type Mechanism, type Reach, type Seen, type Thing } from './blockout.ts';
+import { areaOf, boundsOf, boxBetween, follow, groundOf, grown, report, slotAt, span, stateRow, thingActs, thingsOf, withMet, type Mechanism, type Reach, type Seen, type Thing } from './blockout.ts';
 
 import { inSceneForm } from './takes.ts';
 import type { ReachOf } from '../reach.ts';
@@ -123,10 +123,10 @@ export const system: System<LogRunSlot> = {
   step(before, tick) {
     let slot = follow(mechanism, before, tick.world, tick.table().at);
     const logs = logsOf(tick.world.sources);
-    report(tick, reachOf(slot, tick.world), (reach, row) => {
+    const met = report(tick, reachOf(slot, tick.world), (reach, row) => {
       slot = { ...withLogDown(slot, logs.length, logs.findIndex((l) => l.part === reach.id)), at: row.to };
-    });
-    return follow(mechanism, slot, tick.world, tick.table().at);
+    }, before.met);
+    return withMet(follow(mechanism, slot, tick.world, tick.table().at), met);
   },
   moving(slot, tick, world): Moving {
     return {

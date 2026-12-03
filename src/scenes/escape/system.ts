@@ -18,15 +18,17 @@ import { placesOf as heartPlaces } from '../heart/system.ts';
 export const UNIT = 'escape';
 
 /** The escape's own numbers in the config: `units.escape.build`. */
-interface EscapeBuild { boatSpeedMps: number }
+interface EscapeBuild { boatSpeedMps: number; blockFallSeconds: number }
 const buildOf = (sources: WalkSources): EscapeBuild => (sources.config.units as unknown as Record<string, { build: EscapeBuild }>)[UNIT].build;
 
 /**
  * The slot of the escape: the state of the table it last saw; the room whose water stands (its place in the
  * rooms, or -1 outside) and that water's surface; how far along the way out the walker was a tick ago; how far
- * the boat has gone along its line; and the parts that have fallen.
+ * the boat has gone along its line; the parts that have fallen, and for each the share of its fall it has made
+ * (`units.escape.build.blockFallSeconds` for the whole of it); and the furthest share of the stretch between the
+ * release and the boarding that the wave's front has reached (it never runs back).
  */
-export interface EscapeSlot extends Seen { water: number; surfaceYM: number; alongM: number; boatM: number; fell: string[] }
+export interface EscapeSlot extends Seen { water: number; surfaceYM: number; alongM: number; boatM: number; fell: string[]; fallen: number[]; waveShare: number }
 
 const flat = (a: readonly number[], b: readonly number[]): number => Math.hypot(a[0] - b[0], a[2] - b[2]);
 
@@ -183,8 +185,10 @@ const halfAlong = (travel: readonly number[], size: readonly number[]): number =
  * is released in); when he is at the point he boards the boat from (the last point of the way out before the
  * boat's part of it) the front has come to the boat's near face. Between, it goes by his share of that stretch.
  * So it is behind him in every tick until the boarding, and at the boat at the boarding.
+ * The front keeps the furthest place it has reached: a walker who walks back does not draw it back (`waveShare`;
+ * the lead's ruling of Dec 3, 2026, 5:08 AM MT).
  */
-export function waveFront(slot: Pick<EscapeSlot, 'alongM'>, world: World, wave: Thing): { frontM: number; restM: number; fromM: number; toM: number; share: number } {
+export function waveFront(slot: Pick<EscapeSlot, 'alongM'> & Partial<Pick<EscapeSlot, 'waveShare'>>, world: World, wave: Thing): { frontM: number; restM: number; fromM: number; toM: number; share: number } {
   const sources = world.sources;
   const way = wayOut(sources);
   const travel = wave.solid.travel!;
@@ -195,7 +199,7 @@ export function waveFront(slot: Pick<EscapeSlot, 'alongM'>, world: World, wave: 
   const boatFrom = areaOf(sources, UNIT).boat_from_index!;
   if (first < 1 || boatFrom < 1) throw new Error('The escape: the way out has no point before the place the wave is released in, or none before the boat.');
   const [a, b] = [alongOf(way, way[first]), alongOf(way, way[boatFrom - 1])];
-  const share = b > a ? Math.max(0, Math.min(1, (slot.alongM - a) / (b - a))) : 1;
+  const share = Math.max(slot.waveShare ?? 0, b > a ? Math.max(0, Math.min(1, (slot.alongM - a) / (b - a))) : 1);
   const fromM = alongTravel(travel, way[first - 1]);
   const toM = alongTravel(travel, boat.solid.centre) - halfAlong(travel, boat.solid.size!);
   const restM = alongTravel(travel, wave.solid.centre) + halfAlong(travel, wave.solid.size!);
@@ -203,32 +207,47 @@ export function waveFront(slot: Pick<EscapeSlot, 'alongM'>, world: World, wave: 
 }
 
 /**
- * How far a traveller stands from its place in the layout with this slot. A block of a room has fallen or has
- * not. The wave runs on with the boat once the walker is aboard (by the boat's share of its line); between its
- * release and the boarding it stands behind the walker, as `waveFront` has it.
+ * How far a traveller stands from its place in the layout with this slot. A block of a room stands by the share
+ * of its fall it has made. Between its release and the boarding the wave stands behind the walker, as
+ * `waveFront` has it. From the boarding it goes on from where that rule left it, with no jump: by the boat's
+ * share of its line it makes up the way to its place in the layout while that place goes by the layout's travel,
+ * so that at the end of the boat's line it stands where the layout's travel ends (the lead's ruling of Dec 3,
+ * 2026, 5:08 AM MT).
  */
 export function travelBy(slot: EscapeSlot, world: World, of: { thing: Thing; inRoom: number }): Vec3 {
   const travel = of.thing.solid.travel!;
-  if (of.inRoom < 0 && slot.at === boarding(world.sources, world.table).from) {
-    const far = Math.hypot(travel[0], travel[2]);
-    const front = waveFront(slot, world, of.thing);
-    const by = far === 0 ? 0 : (front.frontM - front.restM) / far;
-    return [travel[0] * by, 0, travel[2] * by];
+  if (of.inRoom >= 0) {
+    const share = slot.fallen[slot.fell.indexOf(of.thing.part)] ?? 0;
+    return [travel[0] * share, travel[1] * share, travel[2] * share];
   }
-  const share = of.inRoom >= 0 ? (slot.fell.includes(of.thing.part) ? 1 : 0) : slot.boatM / lengthOf(boatOf(world.sources).line);
-  return [travel[0] * share, travel[1] * share, travel[2] * share];
+  const board = boarding(world.sources, world.table);
+  const far = Math.hypot(travel[0], travel[2]);
+  const aboard = slot.at !== board.from;
+  const front = waveFront(aboard ? { alongM: slot.alongM, waveShare: slot.waveShare } : slot, world, of.thing);
+  // Where the rule left it, in shares of its travel from its place in the layout (behind that place: below nought).
+  const left = far === 0 ? 0 : (front.fromM + (front.toM - front.fromM) * (aboard ? slot.waveShare : front.share) - front.restM) / far;
+  if (!aboard) return [travel[0] * left, 0, travel[2] * left];
+  const share = slot.boatM / lengthOf(boatOf(world.sources).line);
+  const by = left * (1 - share) + share;
+  return [travel[0] * by, travel[1] * share, travel[2] * by];
 }
 
 export const mechanism: Mechanism<EscapeSlot> = {
-  rest: (world) => ({ at: world.table.first, water: -1, surfaceYM: 0, alongM: 0, boatM: 0, fell: [] }),
+  rest: (world) => ({ at: world.table.first, water: -1, surfaceYM: 0, alongM: 0, boatM: 0, fell: [], fallen: [], waveShare: 0 }),
   on(slot, row: ActRow, world) {
     const rooms = roomsOf(world);
     const water = roomAt(world, row.to);
     let next = slot;
     // A room's water starts from its own height when the walker comes into the room, and again after a set-back.
     if (water !== slot.water || row.by !== 'walker') next = { ...next, water, surfaceYM: water < 0 ? 0 : rooms[water].fromYM };
+    const board = boarding(world.sources, world.table);
+    // A slot that stood in the row's own state takes the row as it happens; a slot made at a later state has it behind it.
+    const live = slot.at === row.from;
+    // The wave is released with nothing of its way made; a slot made aboard has the whole of it behind it.
+    if (row.to === board.from) next = { ...next, waveShare: 0 };
+    else if (board.carried.includes(row.to) && !live) next = { ...next, waveShare: 1 };
     const falls = travellers(world).filter((t) => t.inRoom >= 0 && t.inRoom === water && !next.fell.includes(t.thing.part)).map((t) => t.thing.part);
-    return falls.length === 0 ? next : { ...next, fell: [...next.fell, ...falls] };
+    return falls.length === 0 ? next : { ...next, fell: [...next.fell, ...falls], fallen: [...next.fallen, ...falls.map(() => (live ? 0 : 1))] };
   },
 };
 
@@ -369,7 +388,12 @@ export const system: System<EscapeSlot> = {
     const surfaceYM = room && room.rising.includes(at) ? waterNext(world, slot.surfaceYM, tick.walker.head.p[1], alongM - slot.alongM, room.riseMps) : slot.surfaceYM;
     const length = lengthOf(boatOf(world.sources).line);
     const boatM = boarding(world.sources, world.table).carried.includes(at) ? Math.min(length, slot.boatM + buildOf(world.sources).boatSpeedMps * world.tickSeconds) : slot.boatM;
-    return { ...slot, surfaceYM, alongM, boatM };
+    // A block falls by the tick, in the seconds the config gives the fall; the wave's front keeps the furthest share it has reached.
+    const perTick = world.tickSeconds / buildOf(world.sources).blockFallSeconds;
+    const fallen = slot.fallen.some((f) => f < 1) ? slot.fallen.map((f) => (f + perTick >= 1 - 1e-9 ? 1 : f + perTick)) : slot.fallen;
+    const wave = travellers(world).find((t) => t.inRoom < 0);
+    const waveShare = wave && at === boarding(world.sources, world.table).from ? waveFront({ alongM, waveShare: slot.waveShare }, world, wave.thing).share : slot.waveShare;
+    return { ...slot, surfaceYM, alongM, boatM, fallen, waveShare };
   },
   moving(slot, _tick, world) {
     const step = slot.boatM === 0 ? stepOn(world) : null;
@@ -379,6 +403,6 @@ export const system: System<EscapeSlot> = {
   putBack(slot, back) {
     const next = follow(mechanism, slot, back.world, back.row.to);
     const room = roomsOf(back.world)[next.water];
-    return { ...next, surfaceYM: room ? room.fromYM : next.surfaceYM, alongM: alongOf(wayOut(back.world.sources), back.walker.feet) };
+    return { ...next, surfaceYM: room ? room.fromYM : next.surfaceYM, alongM: alongOf(wayOut(back.world.sources), back.walker.feet), fallen: next.fallen.map(() => 1), waveShare: released(next, back.world) ? next.waveShare : 0 };
   },
 };

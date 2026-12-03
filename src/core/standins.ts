@@ -52,6 +52,11 @@ export interface WorldPicture {
   /** The walker's eyes: the camera. */
   eyes: Pose;
   /**
+   * The walker's rig, from the state: its point on the floor and its heading. In a session the eyes are laid
+   * on it from the device's own head pose, every display frame; the flat view does not read it.
+   */
+  rig?: Pose;
+  /**
    * The ids of the parts of the rigs that move by themselves at this tick (the creatures): the engine knows
    * them by the folder their drawing lies in, and no folder writes anything for it. Their stand-ins are drawn
    * in the rig's own set of greys, so that the walker tells them from the floor and the walls.
@@ -250,6 +255,9 @@ interface Kept {
 const plain = (v: Vec3): [number, number, number] => [v[0], v[1], v[2]];
 
 /** The grey world: what the frame renderer draws once the page draws the world. */
+/** The passes a frame of a session is made of: the scene, once for each eye, and nothing after it. */
+export const SESSION_PASSES: readonly string[] = ['scene'];
+
 export class StandInWorld implements DrawableScene {
   readonly name = 'world';
   /** The seed of the state the picture is drawn from: the frame interface sets it with the state. */
@@ -261,6 +269,9 @@ export class StandInWorld implements DrawableScene {
   private readonly numbers: StandInNumbers;
   private readonly scene = new THREE.Scene();
   private readonly marks = new THREE.Group();
+  /** The rig of a session, where the state has the walker's rig, and the camera three lays each eye on. */
+  private readonly sessionRig = new THREE.Group();
+  private readonly sessionCamera: THREE.PerspectiveCamera;
   private readonly kept = new Map<string, Kept>();
   private picture: WorldPicture = { things: [], eyes: { p: [0, 0, 0], q: [0, 0, 0, 1] } };
   /** The parts of the picture that are rigs which move by themselves. */
@@ -276,6 +287,9 @@ export class StandInWorld implements DrawableScene {
     this.numbers = numbers;
     this.camera = new THREE.PerspectiveCamera(40, 16 / 9, numbers.nearM, numbers.farM);
     this.scene.add(this.marks);
+    this.sessionCamera = new THREE.PerspectiveCamera(40, 1, numbers.nearM, numbers.farM);
+    this.sessionRig.add(this.sessionCamera);
+    this.scene.add(this.sessionRig);
     this.words = numbers.words ? new WordsDrawer(numbers.words, wordsFont) : null;
     if (this.words) this.scene.add(this.words.group);
   }
@@ -344,6 +358,7 @@ export class StandInWorld implements DrawableScene {
       this.kept.delete(key);
     }
     StandInWorld.place(this.camera, picture.eyes);
+    if (picture.rig) StandInWorld.place(this.sessionRig, picture.rig);
     // The words of the list, each turned to the walker's eyes about its own place.
     this.words?.show(picture.things.filter((t): t is Words => t.is === 'words'), picture.eyes.p);
   }
@@ -463,6 +478,23 @@ export class StandInWorld implements DrawableScene {
     }
     this.marksOf = view;
     this.marksStale = false;
+  }
+
+  /**
+   * Draws the one scene straight into the layer of a session (kit/08-BUILD-ORDER.md, Phase 2, step 2): the same
+   * list as the flat view, plain and unlit, with no full-screen pass and no pass of the look. The rig stands
+   * where the picture has it (the state's, tick by tick), and three's own session manager lays each eye on it
+   * from the device's head pose of this display frame. It is called only inside a frame of the session, with
+   * the session's layer bound. Answers the passes that ran.
+   */
+  drawInSession(renderer: THREE.WebGLRenderer): readonly string[] {
+    if (!this.picture.rig) throw new Error('The picture names no rig of the walker, so a session has nothing to stand its eyes on.');
+    this.dress(null);
+    this.sessionRig.updateMatrixWorld(true);
+    renderer.setClearColor(0x000000, 1);
+    renderer.clear();
+    renderer.render(this.scene, this.sessionCamera);
+    return SESSION_PASSES;
   }
 
   drawSample(ctx: SampleContext): void {

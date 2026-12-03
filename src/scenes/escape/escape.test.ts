@@ -41,12 +41,12 @@ function movedAt(slot: EscapeSlot): Record<string, Moved> {
   const to = pointAlong(boat.line, slot.boatM);
   out[boat.part] = { size: boat.solid.size!, p: added(boat.solid.centre, to.map((v, i) => v - boat.line[0][i])) };
   for (const t of travellers(world)) {
-    const share = t.inRoom >= 0 ? (slot.fell.includes(t.thing.part) ? 1 : 0) : slot.boatM / length;
+    const share = t.inRoom >= 0 ? (slot.fallen[slot.fell.indexOf(t.thing.part)] ?? 0) : slot.boatM / length;
     const size = t.thing.solid.size!;
     // Water is placed by the middle of its surface (the blockout's poseOf).
     const up = t.thing.solid.kind === 'water' ? size[1] / 2 : 0;
-    // Between its release and the boarding the wave stands where its front is behind the walker (the tests of the wave hold where).
-    const by = t.inRoom < 0 && slot.at === board.from ? travelBy(slot, world, t) : t.thing.solid.travel!.map((v) => v * share);
+    // The wave stands where its front is: behind the walker until the boarding, and on from there with the boat (the tests of the wave hold where).
+    const by = t.inRoom < 0 ? travelBy(slot, world, t) : t.thing.solid.travel!.map((v) => v * share);
     out[t.thing.part] = { size, p: added(added(t.thing.solid.centre, [0, up, 0]), by) };
   }
   return out;
@@ -189,20 +189,71 @@ describe('the escape, drawn', () => {
     expect(notBehind((slot) => drawnAt({ ...at(board.carried[0]), boatM: 0, alongM: slot.alongM }))).not.toEqual([]);
     expect(notBehind((slot) => drawnAt({ ...slot, alongM: slot.alongM + (alongBoard - alongRelease) / 4 }))).not.toEqual([]);
   });
-  it('has the wave at the boat at the boarding: its front at the boat\'s near face when the walker is where he boards from; from there it runs on with the boat', () => {
+  it('has the wave at the boat at the boarding: its front at the boat\'s near face when the walker is where he boards from', () => {
     const near = alongWave(boat.solid.centre) - halfWave(boat.solid.size!);
     const atBoat = (draw: (slot: EscapeSlot) => DrawList): number => Math.abs(frontOf(draw({ ...at(board.from), alongM: alongBoard })) - near);
     expect(atBoat(drawnAt)).toBeLessThan(1e-9);
     expect(waveFront({ alongM: alongBoard }, world, wave[0].thing).share).toBe(1);
-    // From the boarding the blockout stands as it was: the wave by as much of its travel as the boat has of its line.
-    for (const id of board.carried) {
-      for (const boatM of [0, length / 3, length]) {
-        const by = travelBy({ ...at(id), boatM }, world, wave[0]);
-        travel.forEach((v, i) => expect(by[i]).toBeCloseTo((v * boatM) / length, 9));
-      }
-    }
     // The broken copy: a wave that stays where it was released, and never comes to the boat.
     expect(atBoat((slot) => drawnAt({ ...slot, alongM: alongRelease }))).toBeGreaterThan(body);
+  });
+  /** The wave's front at the boarding and after it, for a way of placing it: what jumps, runs back or ends elsewhere than the layout's travel does. */
+  function aboardFaults(by: (slot: EscapeSlot) => number[]): string[] {
+    const faults: string[] = [];
+    const near = alongWave(boat.solid.centre) - halfWave(boat.solid.size!);
+    const rest = alongWave(wave[0].thing.solid.centre) + halfWave(wave[0].thing.solid.size!);
+    const frontBy = (slot: EscapeSlot): number => rest + alongWave(by(slot));
+    const stride = sources.config.walk.runSpeedMps / hz;
+    for (const id of board.carried) {
+      // The tick before the boarding he is where he boards from, and the rule has the front at the boat.
+      let last = frontBy({ ...at(board.from), alongM: alongBoard, waveShare: 1 });
+      if (Math.abs(last - near) > 1e-9) faults.push(`${id}: before the boarding the front is at ${last}, the boat's near face at ${near}`);
+      const perTick = (sources.config.units as unknown as Record<string, { build: { boatSpeedMps: number } }>)[UNIT].build.boatSpeedMps / hz;
+      for (let boatM = 0; boatM <= length; boatM = Math.min(length, boatM + perTick)) {
+        const front = frontBy({ ...at(id), boatM });
+        if (front < last - 1e-9) faults.push(`${id}, the boat ${boatM.toFixed(2)} m on: the front runs back from ${last.toFixed(3)} to ${front.toFixed(3)}`);
+        if (front - last > 2 * stride) faults.push(`${id}, the boat ${boatM.toFixed(2)} m on: the front jumps ${(front - last).toFixed(3)} m in a tick`);
+        last = front;
+        if (boatM === length) break;
+      }
+      const end = by({ ...at(id), boatM: length });
+      travel.forEach((v, i) => { if (Math.abs(end[i] - v) > 1e-9) faults.push(`${id}: at the end of the boat's line the wave stands ${end[i]} from its place on axis ${i}, and the layout's travel is ${v}`); });
+    }
+    return faults;
+  }
+  it('goes on from the boat with no jump once he is aboard: by the boat\'s share of its line to where the layout\'s travel ends, never back and never more than two running strides in a tick', () => {
+    expect(aboardFaults((slot) => travelBy(slot, world, wave[0]))).toEqual([]);
+    expect(at(board.carried[0]).waveShare).toBe(1);
+  });
+  it('fails on a broken copy: a wave that jumps to its place in the layout at the boarding, as the blockout had it, and one that stays at the boat', () => {
+    expect(aboardFaults((slot) => (slot.at === board.from ? travelBy(slot, world, wave[0]) : travel.map((v) => (v * slot.boatM) / length)))).not.toEqual([]);
+    expect(aboardFaults((slot) => travelBy({ ...slot, boatM: 0 }, world, wave[0]))).not.toEqual([]);
+  });
+  /** A walker in the forecourt who goes on toward the boat for a second and then back for a second: the wave's front at every tick, and how far along the way he was. */
+  function thereAndBack(draw: (slot: EscapeSlot) => DrawList): { fronts: number[]; alongs: number[] } {
+    let s = stateAt(board.from, pointAlong(way, (alongRelease + alongBoard) / 2));
+    const [fronts, alongsSeen]: [number[], number[]] = [[], []];
+    for (const to of [pointAlong(way, alongBoard), pointAlong(way, alongRelease)]) {
+      for (let i = 0; i < hz; i += 1) {
+        const yaw = (Math.atan2(-(to[0] - s.walker.feet[0]), -(to[2] - s.walker.feet[2])) * 180) / Math.PI;
+        s = stepState(world, s, { ...stillInputs(world), turnDeg: yaw - s.walker.rig.yawDeg, move: { forward: 1, right: 0, run: false } }).state;
+        fronts.push(frontOf(draw(slotOf<EscapeSlot>(s, UNIT))));
+        alongsSeen.push(alongOf(way, s.walker.feet));
+      }
+    }
+    return { fronts, alongs: alongsSeen };
+  }
+  it('never runs back: the front keeps the furthest place it has reached when he walks back', () => {
+    const { fronts, alongs: seen } = thereAndBack(drawnAt);
+    expect(seen[hz - 1]).toBeGreaterThan(seen[0]);
+    expect(seen[seen.length - 1]).toBeLessThan(seen[hz - 1] - body);
+    for (let i = 1; i < fronts.length; i += 1) expect(fronts[i], `tick ${i}`).toBeGreaterThanOrEqual(fronts[i - 1]);
+    expect(fronts[hz - 1]).toBeGreaterThan(fronts[0]);
+    expect(fronts[fronts.length - 1]).toBe(Math.max(...fronts));
+  });
+  it('fails on a broken copy: a wave that forgets how far it has come, as the rule of 4:36 had it', () => {
+    const { fronts } = thereAndBack((slot) => drawnAt({ ...slot, waveShare: 0 }));
+    expect(fronts[fronts.length - 1]).toBeLessThan(Math.max(...fronts));
   });
   it('draws the same frame from the same tick, and a copy that counts its calls does not', () => {
     const slot = { ...at(states[states.length - 1].id), boatM: length / 2 };
@@ -418,6 +469,41 @@ describe('the blocks of the hall', () => {
   });
   it('fail on a broken copy: a mechanism that takes no row of the table', () => {
     expect(fallFaults({ ...mechanism, on: (slot) => slot })).not.toEqual([]);
+  });
+  const seconds = (sources.config.units as unknown as Record<string, { build: { blockFallSeconds: number } }>)[UNIT].build.blockFallSeconds;
+  const hall = states.find((s) => at(s.id).fell.length > 0)!;
+  const into = world.table.areas.flatMap((a) => a.acts).find((r) => r.to === hall.id && r.by === 'walker')!;
+  /** The slot of a walker who stood in the state before the hall and has come into it. */
+  const entered = (): EscapeSlot => ({ ...mechanism.on(at(into.from), into, world), at: into.to });
+  /** The ticks a resting walker in the hall sees the blocks fall for, from a slot; and what was wrong on the way. */
+  function fall(from: EscapeSlot): { ticks: number; faults: string[] } {
+    const room = rooms[roomAt(world, hall.id)];
+    let s = stateAt(hall.id, room.point);
+    s = { ...s, slots: { ...s.slots, [UNIT]: { ...from, alongM: alongOf(way, room.point) } } } as unknown as WorldState;
+    const faults: string[] = [];
+    const b = blocks[0];
+    let ticks = 0;
+    let last = travelBy(slotOf<EscapeSlot>(s, UNIT), world, b)[1];
+    while (slotOf<EscapeSlot>(s, UNIT).fallen.some((f) => f < 1) && ticks < 100 * hz) {
+      s = stepState(world, s, stillInputs(world)).state;
+      ticks += 1;
+      const by = travelBy(slotOf<EscapeSlot>(s, UNIT), world, b)[1];
+      if (!(by < last)) faults.push(`tick ${ticks}: the blocks did not fall on (${last} to ${by})`);
+      last = by;
+    }
+    if (Math.abs(last - b.thing.solid.travel![1]) > 1e-9) faults.push(`the blocks end ${last} m from their place, and the layout's travel is ${b.thing.solid.travel![1]}`);
+    return { ticks, faults };
+  }
+  it('fall by the tick in the seconds the config gives the whole of the layout\'s travel, from the tick he comes into the hall; a slot made at a later state has them fallen', () => {
+    expect(seconds).toBeGreaterThan(0);
+    expect(entered().fallen).toEqual([0]);
+    const fell = fall(entered());
+    expect(fell.faults).toEqual([]);
+    expect(fell.ticks).toBe(Math.round(seconds * hz));
+    expect(at(hall.id).fallen).toEqual([1]);
+  });
+  it('fail on a broken copy: blocks that lie fallen at once, as the blockout had them', () => {
+    expect(fall({ ...entered(), fallen: [1] }).ticks).not.toBe(Math.round(seconds * hz));
   });
 });
 
