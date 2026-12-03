@@ -1,0 +1,44 @@
+// npm run gate -- --phase N: runs the checks the kit sets for a phase, prints one line a check with
+// pass, FAIL or not there, and keeps the lines in out/work/gates/. kit/05-ARCHITECTURE.md, The helper
+// commands; kit/08-BUILD-ORDER.md ("Done when" is the phase's gate); kit/07-QUALITY-BAR.md, Machine checks.
+// It ends 0 only when every line passes: 1 when a line fails, 2 when none fails but a check or the
+// tool it needs is not there yet. A line that is not there is never counted as passed.
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { join } from 'node:path';
+import { ROOT, readConfig, readFlags, rootPath } from './lib/config.mjs';
+import { makeRecord, sha256OfFile, writeJson, writeText } from './lib/record.mjs';
+import { runGate, gateText } from './lib/gate-core.mjs';
+
+const { flags } = readFlags();
+const phase = flags.phase;
+if (phase === undefined || phase === true || !/^\d+$/.test(String(phase))) {
+  console.error('gate: name the phase, as in: npm run gate -- --phase 0');
+  process.exit(1);
+}
+const outDir = rootPath('out', 'work', 'gates');
+const walk = (dir) => {
+  const full = rootPath(dir);
+  if (!existsSync(full)) return [];
+  return readdirSync(full, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(dir, e.name)) : [join(dir, e.name)]));
+};
+const ctx = {
+  config: readConfig(),
+  read: (path) => { try { return readFileSync(rootPath(path), 'utf8'); } catch { return null; } },
+  exists: (path) => existsSync(rootPath(path)),
+  sha256: (path) => { try { return sha256OfFile(rootPath(path)); } catch { return null; } },
+  size: (path) => { try { return statSync(rootPath(path)).size; } catch { return null; } },
+  run: (cmd, args) => {
+    const got = spawnSync(cmd, args, { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, env: { ...process.env, NO_COLOR: '1', FORCE_COLOR: '0' } });
+    return { code: got.status === null ? 1 : got.status, out: `${got.stdout || ''}${got.stderr || ''}` };
+  },
+  list: walk,
+  keep: (name, text) => writeText(join(outDir, `phase-${phase}-${name}`), text),
+};
+
+const result = runGate(ctx, phase);
+const rows = gateText(result);
+for (const row of rows) console.log(row);
+writeText(join(outDir, `phase-${phase}.txt`), rows.join('\n'));
+writeJson(join(outDir, `phase-${phase}.json`), makeRecord('gate', result));
+process.exit(result.exitCode);
