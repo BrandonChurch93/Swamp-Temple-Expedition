@@ -33,7 +33,8 @@ export function flatFloor(at: { x: number; y: number; z: number }, sizeM: number
  * The time a test of the walk that steps the site tick by tick is given, in milliseconds of the machine: half an
  * hour. No test waits on wall time, and none is to fail by it: on an idle machine the longest of them takes about
  * a minute, in a full test beside the other folders about two, and on a busy machine more. This is no measure of
- * the walk: it only ends a test that hangs. The files that take it set it once, for their tests and their hooks.
+ * the walk: it only ends a test that hangs. The files that take it set it once, for their tests and their hooks:
+ * the files whose tests step the site, and every test file of the walk that has a hook (`ids.test.ts` holds that).
  */
 export const SLOW_TEST_MS = 30 * 60 * 1000;
 
