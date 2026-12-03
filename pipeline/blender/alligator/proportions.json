@@ -127,18 +127,14 @@
       ],
       [
         0.05,
-        1.18
+        1.15
       ],
       [
-        0.12,
-        1.28
-      ],
-      [
-        0.19,
+        0.1,
         1.12
       ],
       [
-        0.27,
+        0.15,
         1.0
       ],
       [
@@ -146,7 +142,7 @@
         1.0
       ]
     ],
-    "tallerNote": "After the render of 63a04d5 beside the sheet: the head stood too thin and low before the eyes. taller01: the top edge as a multiple of the sheet's measured edge, at shares of the length, eased; over 1 on the head only. The builder's starting numbers, by eye beside the sheet, STATED.",
+    "tallerNote": "taller01 after the render of 67e2ec1, measured on the two pictures by code-free reading of their edges beside each other: the brow stood at about 0.87 of the back's peak against the sheet's 0.67. The skull keeps the sheet's own top edge from the eyes back (1.0); only the snout before the eyes stands deeper than its measured edge.",
     "neckEven01": [
       0.185,
       0.33
@@ -199,7 +195,7 @@
     "to01": 0.985,
     "alongCount": 30,
     "rowsAcross": 6,
-    "rowsReach01": 0.74,
+    "rowsReach01": 0.84,
     "long01": 0.97,
     "wide01": 0.96,
     "tall01": 0.05,
@@ -218,7 +214,7 @@
     ],
     "smallest01": 0.25,
     "growEase": 1.0,
-    "edgeTall01": 0.35,
+    "edgeTall01": 0.5,
     "differ01": 0.6,
     "gaps01": 0.09,
     "shortest01": 0.8,
@@ -401,10 +397,10 @@
         "tiltDeg": 10,
         "backM": 12,
         "tailYawDeg": [
-          -7,
-          -11,
-          -13,
-          -13
+          -5,
+          -8,
+          -9,
+          -8
         ],
         "tailYawNote": "The tail's curve in the sheet's view (the lead's note of Dec 3, 2026, 1:10 PM MT): each bone of the tail turned by so many degrees on the one before it, toward the eye of the view. A pose for the picture only: the file's tail lies straight on the solid's middle line, and the rig bends it in the world."
       },
@@ -456,7 +452,9 @@
     "mouthBack01": 0.66,
     "mouthEase": 2.2,
     "tuck01": 0.014,
-    "tuckShrink01": 0.9
+    "tuckShrink01": 0.9,
+    "narrowEase": 3.0,
+    "narrowEaseNote": "The jaw's narrowing (narrow01) holds at the nose and eases out to none at the hinge, by this power of the share of the way: no step where the jaw ends against the neck. The builder's starting number."
   },
   "afloat": {
     "note": "The rest pose in the water, found by the script and set in the skeleton: the head's bone pitched, the nose up, until an eye and a nostril stand at one height, the nose lifted until the water stands at awash01 of their height; the bones of the trunk and the tail pitched from the neck on until the highest point of the skin of the back lies skinUnderM under the water; each bone of the tail in turn pitched tailPitchDeg more. mostPitchDeg bounds the search for a pitch, halvings is how often it is halved. The script names what is dry then, by kind of point and by the bone that holds it.",

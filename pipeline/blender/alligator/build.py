@@ -183,7 +183,8 @@ def skin(s, theta, shrink=1.0, part='upper'):
     # Before the hinge the head is cut along the line of the mouth: the skull above it, the lower jaw, a piece of its own, below.
     if s < HINGE:
         if part == 'upper': p.y = max(p.y, mouth(s)[0])
-        if part == 'jaw': p.x *= JW['narrow01']; p.y = min(p.y, mouth(s)[0] - JW['gap01'] * TALL)
+        # The jaw is narrower than the skull over it at the nose and as broad as the neck at its hinge (narrowEase): no step stands where the jaw ends.
+        if part == 'jaw': p.x *= lerp(JW['narrow01'], 1.0, clamp(s / HINGE) ** JW['narrowEase']) if 'narrowEase' in JW else JW['narrow01']; p.y = min(p.y, mouth(s)[0] - JW['gap01'] * TALL)
     return p
 
 def top_at(s, across01):
