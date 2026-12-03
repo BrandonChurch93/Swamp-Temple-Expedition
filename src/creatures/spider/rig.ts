@@ -89,6 +89,9 @@ export interface SpiderNumbers {
   upperM: number;
   lowerM: number;
   legThickM: number;
+  /** The limits of the knee: the least and the greatest angle between the two bones of a leg, in degrees. */
+  kneeMinDeg: number;
+  kneeMaxDeg: number;
   thoraxLength01: number;
   fang: Vec3;
   stepTicks: number;
@@ -207,6 +210,8 @@ export function spiderNumbers(world: World): SpiderNumbers {
     upperM: n('upperLegM'),
     lowerM: n('lowerLegM'),
     legThickM: n('legThickM'),
+    kneeMinDeg: n('kneeMinDegrees'),
+    kneeMaxDeg: n('kneeMaxDegrees'),
     thoraxLength01: n('thoraxLength01'),
     fang: v3(numbersOf(b, SPIDER, 'fangM', 3), 'fangM'),
     stepTicks: ticks('stepSeconds'),
