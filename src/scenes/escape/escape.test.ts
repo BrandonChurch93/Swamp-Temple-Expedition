@@ -769,6 +769,48 @@ describe('the water as a walker walks from room to room on the site, and stands 
   });
 });
 
+describe('two rows of the table taken in one tick', () => {
+  const rows = world.table.areas.flatMap((a) => a.acts);
+  /** Each row by which a walker himself comes into another room, with a row of his own that leads to its state. */
+  const pairs = rows.filter((r) => r.by === BY_WALKER && roomAt(world, r.to) >= 0 && roomAt(world, r.to) !== roomAt(world, r.from)).flatMap((second) => rows.filter((first) => first.by === BY_WALKER && first.to === second.from && first.from !== second.to).map((first) => ({ first, second })));
+  /** The most the sheet moves in a tick: the fastest tick of its climb, twice over for the tick's own rise. */
+  const most = (2 * EASE_PEAK * (sources.config.units as unknown as Record<string, { build: { sheetClimbMps: number } }>)[UNIT].build.sheetClimbMps) / hz;
+  /**
+   * What is wrong when the system's step finds the table two rows on, the second a coming into a room: the sheet
+   * is not the room's; it stands at once above where it stood (or, with no water before, above the lower of the
+   * room's floor and its own height); it falls; or a block that starts to fall at one of the rows is down at once.
+   */
+  function twoFaults(sys: System<EscapeSlot>): { faults: string[]; looked: number } {
+    const w = sys === system ? world : makeWorld(sources, systems.map((s) => (s.name === UNIT ? (sys as System) : s)));
+    const faults: string[] = [];
+    let looked = 0;
+    for (const { first, second } of pairs) {
+      const room = rooms[roomAt(world, second.to)];
+      const behind = slotAt(mechanism, world, seed, first.from);
+      const placed = stateAt(second.to, room.point, w);
+      const after = slotOf<EscapeSlot>(stepState(w, { ...placed, slots: { ...placed.slots, [UNIT]: behind } } as WorldState, stillInputs(w)).state, UNIT);
+      const name = `${first.id} and ${second.id} in one tick`;
+      if (after.water !== rooms.indexOf(room)) { faults.push(`${name}: the water is not the room's`); continue; }
+      looked += 1;
+      const stood = behind.water < 0 ? Math.min(room.floorYM, room.fromYM) : behind.surfaceYM;
+      if (after.surfaceYM > stood + most) faults.push(`${name}: the sheet stands at ${after.surfaceYM.toFixed(3)} at once, from ${stood.toFixed(3)}`);
+      if (after.surfaceYM < stood - 1e-9) faults.push(`${name}: the sheet falls from ${stood.toFixed(3)} to ${after.surfaceYM.toFixed(3)}`);
+      after.fell.forEach((part, n) => { if (!behind.fell.includes(part) && after.fallen[n] >= 1) faults.push(`${name}: ${part} is down at once`); });
+    }
+    return { faults, looked };
+  }
+  it('takes each row as it happens: the sheet moves at once nowhere and never falls, and no block is down at once', () => {
+    expect(pairs.length).toBeGreaterThan(0);
+    const got = twoFaults(system);
+    expect(got.faults).toEqual([]);
+    expect(got.looked).toBe(pairs.length);
+  });
+  it('fails on a broken copy: a step that has the second row behind it, as it stood before', () => {
+    const behindIt = { ...system, step: (slot: EscapeSlot, tick: Parameters<typeof system.step>[1]) => system.step(follow(mechanism, slot, tick.world, tick.table().at), tick) };
+    expect(twoFaults(behindIt).faults.join('\n')).toMatch(/at once/);
+  });
+});
+
 describe('the sheet kept at the round door (the lead\'s ruling of Dec 3, 2026, 11:58 AM MT)', () => {
   const through = shutRows(world).through;
   const last = rooms.length - 1;
