@@ -6,6 +6,8 @@ import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import { readConfig, rootPath } from '../../tools/lib/config.mjs';
 import { readToolState } from '../../tools/lib/record.mjs';
+import { WORLD_ADDRESS } from '../../tools/lib/preset-core.mjs';
+import { START_PRESET } from '../../src/capture/presets.ts';
 
 const config = readConfig();
 const hasDist = existsSync(rootPath('dist', 'index.html'));
@@ -27,10 +29,10 @@ describe('npm run determinism -- --scene world, on the built page', () => {
   it.skipIf(!hasDist)(`draws the frames of a take in the world in a run, out of order and alone in fresh processes, and finds them the same bytes; the record of the plain run stays as it was${notRun}`, () => {
     const before = existsSync(plain) ? readFileSync(plain) : null;
     // The walker stands at the start and turns his head a little at the second frame, so that the frames are not one picture.
-    const take = { preset: 'start', seed: config.seed, inputs: [{ tick: 0, ...at(apart) }, { tick: 2, ...at(apart), turnDeg: 20 }], frames: 4 };
+    const take = { preset: START_PRESET, seed: config.seed, inputs: [{ tick: 0, ...at(apart) }, { tick: 2, ...at(apart), turnDeg: 20 }], frames: 4 };
     // The file as the walk writes it holds the take under `take`; the tool reads that one.
     const file = write('stands.take.json', { format: 'made by tests/tools/determinism.test.mjs', take, areas: [] });
-    const done = run(['--scene', 'world', '--take', file, '--frames', '0,1,3', '--name', names[0]]);
+    const done = run(['--scene', WORLD_ADDRESS.scene, '--take', file, '--frames', '0,1,3', '--name', names[0]]);
     const record = join(folderOf(names[0]), 'determinism.json');
     if (done.status === 0) {
       const got = JSON.parse(readFileSync(record, 'utf8'));
@@ -41,13 +43,13 @@ describe('npm run determinism -- --scene world, on the built page', () => {
       expect(got.processes).toBe(4);
       expect(got.takeMade).toBe(4);
       expect(got.take).toMatchObject({ preset: take.preset, seed: take.seed, frames: take.frames, inputs: take.inputs.length });
-      expect(got.worldAsked.address).toEqual({ scene: 'world' });
+      expect(got.worldAsked.address).toEqual({ scene: WORLD_ADDRESS.scene });
       expect(got.worldAsked.world.drawn).toBe(true);
       expect(got.record.drawnBy).toEqual(readToolState());
       expect(done.stdout).toMatch(/determinism: PASS: 9 draws in 4 fresh browser processes/);
     } else {
       // No floor under the start on this tree: one line of why, and no record of a proof that was not made.
-      expect(done.stderr).toMatch(/the preset "start" is not built/);
+      expect(done.stderr).toMatch(new RegExp(`the preset "${START_PRESET}" is not built`));
       expect(existsSync(record)).toBe(false);
     }
     expect(existsSync(plain) ? readFileSync(plain) : null).toEqual(before);
@@ -55,19 +57,19 @@ describe('npm run determinism -- --scene world, on the built page', () => {
 
   it.skipIf(!hasDist)(`makes no proof of a take that brings a hand to the head at a frame it draws: one line that names the frame, and no record${notRun}`, () => {
     const later = 3;
-    const file = write('hand.take.json', { preset: 'start', seed: config.seed, inputs: [{ tick: 0, ...at(apart) }, { tick: 2, ...at([0, 1.65, 0]) }], frames: later + 1 });
-    const done = run(['--scene', 'world', '--take', file, '--frames', `0,${later}`, '--name', names[1]]);
+    const file = write('hand.take.json', { preset: START_PRESET, seed: config.seed, inputs: [{ tick: 0, ...at(apart) }, { tick: 2, ...at([0, 1.65, 0]) }], frames: later + 1 });
+    const done = run(['--scene', WORLD_ADDRESS.scene, '--take', file, '--frames', `0,${later}`, '--name', names[1]]);
     expect(done.status).not.toBe(0);
     expect(done.stderr.trim().split('\n')).toHaveLength(1);
     expect(existsSync(join(folderOf(names[1]), 'determinism.json'))).toBe(false);
-    expect(done.stderr).toMatch(new RegExp(`the hands stand at the head and hide the place, so nothing is drawn or recorded of the preset "start"\\. At frame ${later} of the take the page gives the hand "main" exactly the head's point|the preset "start" is not built`));
+    expect(done.stderr).toMatch(new RegExp(`the hands stand at the head and hide the place, so nothing is drawn or recorded of the preset "${START_PRESET}"\\. At frame ${later} of the take the page gives the hand "main" exactly the head's point|the preset "${START_PRESET}" is not built`));
   }, 240000);
 
   it('refuses in words, before a page is opened: another scene, the world without a take, a name without the world', () => {
     const other = run(['--scene', 'elsewhere']);
     expect(other.status).not.toBe(0);
     expect(other.stderr).toMatch(/--scene takes world: the scene a take is played in/);
-    const bare = run(['--scene', 'world']);
+    const bare = run(['--scene', WORLD_ADDRESS.scene]);
     expect(bare.status).not.toBe(0);
     expect(bare.stderr).toMatch(/--scene world goes with --take <file>/);
     const named = run(['--name', names[2]]);

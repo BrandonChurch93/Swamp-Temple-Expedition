@@ -7,6 +7,8 @@ import { readConfig, rootPath } from '../../tools/lib/config.mjs';
 import { readToolState } from '../../tools/lib/record.mjs';
 import { roughCutNumbers } from '../../tools/lib/animatic-core.mjs';
 import { previewName } from '../../tools/lib/cut-core.mjs';
+import { WORLD_ADDRESS } from '../../tools/lib/preset-core.mjs';
+import { START_PRESET } from '../../src/capture/presets.ts';
 import { blockoutPlan, diskFigure, encodeArgs, motionPlan, motionSettings, frameName, routeAreas, runOf, seqSettings, sharedFrames, takeFaults, takeFormatOf, walkTakeOf, worldFaults } from '../../tools/lib/seq-core.mjs';
 
 const config = readConfig();
@@ -79,7 +81,7 @@ describe('a run of frames', () => {
 
 describe('a take', () => {
   it('is read as the frame interface reads one', () => {
-    expect(takeFaults({ preset: 'start', seed: config.seed, inputs: [{ tick: 0 }, { tick: 0 }, { tick: 7 }], frames: 30 })).toEqual([]);
+    expect(takeFaults({ preset: START_PRESET, seed: config.seed, inputs: [{ tick: 0 }, { tick: 0 }, { tick: 7 }], frames: 30 })).toEqual([]);
     expect(takeFaults({})).toEqual([]);
   });
   it('is refused with its faults named', () => {
@@ -204,7 +206,7 @@ describe('the take the walk writes beside its report', () => {
   const input = (tick) => ({ tick, head: { p: [0, 1.65, 0], q: [0, 0, 0, 1] }, move: { forward: 1, right: 0, run: false }, turnDeg: 0 });
   const file = (over = {}) => ({
     record: { tool: 'walk' }, format, list: 'out/work/walk/lists/a-list.json',
-    take: { preset: 'start', seed: config.seed, inputs: [input(0), input(5), input(40)], frames: 900 },
+    take: { preset: START_PRESET, seed: config.seed, inputs: [input(0), input(5), input(40)], frames: 900 },
     areas: [{ unit: areas[0].unit, tick: 0 }, { unit: areas[1].unit, tick: 120 }],
     ...over,
   });
@@ -229,10 +231,10 @@ describe('the take the walk writes beside its report', () => {
 
   it('is refused with its faults named when the take or the areas are not as the walk writes them', () => {
     const faultsOf = (over) => { try { walkTakeOf(file(over), { format }); return ''; } catch (error) { return error.message; } };
-    expect(faultsOf({ take: { preset: 'start', seed: 1, inputs: [], frames: 10 } })).toMatch(/holds no inputs/);
-    expect(faultsOf({ take: { preset: 'start', seed: 1, inputs: [input(3)], frames: 10 } })).toMatch(/first input is at tick 3/);
-    expect(faultsOf({ take: { preset: 'start', seed: 1, inputs: [input(0)] } })).toMatch(/names no count of frames/);
-    expect(faultsOf({ take: { preset: 'start', seed: 1, inputs: [input(0), input(9), input(4)], frames: 10 } })).toMatch(/before the one ahead of it/);
+    expect(faultsOf({ take: { preset: START_PRESET, seed: 1, inputs: [], frames: 10 } })).toMatch(/holds no inputs/);
+    expect(faultsOf({ take: { preset: START_PRESET, seed: 1, inputs: [input(3)], frames: 10 } })).toMatch(/first input is at tick 3/);
+    expect(faultsOf({ take: { preset: START_PRESET, seed: 1, inputs: [input(0)] } })).toMatch(/names no count of frames/);
+    expect(faultsOf({ take: { preset: START_PRESET, seed: 1, inputs: [input(0), input(9), input(4)], frames: 10 } })).toMatch(/before the one ahead of it/);
     expect(faultsOf({ take: undefined })).toMatch(/a take is an object/);
     expect(faultsOf({ areas: [] })).toMatch(/areas is a list/);
     expect(faultsOf({ areas: [{ tick: 0 }] })).toMatch(/area 0 names no unit/);
@@ -262,10 +264,10 @@ describe('the take the walk writes beside its report', () => {
 });
 
 describe('what the page answers to the take of a walk', () => {
-  const query = { scene: 'world' };
+  const query = { scene: WORLD_ADDRESS.scene };
   const world = { drawn: true, state: true, drawings: [], reachedBy: { world: 'scene=world', testscene: 'scene=testscene' } };
-  const take = { preset: 'start', seed: 1, inputs: [{ tick: 0 }, { tick: 4 }], frames: 30 };
-  const loaded = { inputs: 2, inputsHandled: 2, frames: 30, scene: 'world' };
+  const take = { preset: START_PRESET, seed: 1, inputs: [{ tick: 0 }, { tick: 4 }], frames: 30 };
+  const loaded = { inputs: 2, inputsHandled: 2, frames: 30, scene: WORLD_ADDRESS.scene };
 
   it('passes where the page draws the world and handled every input', () => {
     expect(worldFaults({ world, query })).toEqual([]);
@@ -347,7 +349,7 @@ describe('npm run seq -- --blockout --walk <file> --check, on the built page', (
   // one area is given in the preview (a check plans the area's whole run and draws its first frame).
   const frames = settings.fps * config.tools.seq.blockout.secondsPerArea;
   const still = { tick: 0, head: { p: [0, 1.65, 0], q: [0, 0, 0, 1] }, hands: { main: { p: [0.22, 1.35, -0.3], q: [0, 0, 0, 1] }, other: { p: [-0.22, 1.35, -0.3], q: [0, 0, 0, 1] } }, grip: { main: false, other: false }, move: { forward: 0, right: 0, run: false }, turnDeg: 0 };
-  const fileOf = (format) => ({ record: { tool: 'walk' }, format, list: 'made by tests/tools/seq.test.mjs', take: { preset: 'start', seed: config.seed, inputs: [still], frames }, areas: [{ unit: areas[0].unit, tick: 0 }] });
+  const fileOf = (format) => ({ record: { tool: 'walk' }, format, list: 'made by tests/tools/seq.test.mjs', take: { preset: START_PRESET, seed: config.seed, inputs: [still], frames }, areas: [{ unit: areas[0].unit, tick: 0 }] });
 
   it.skipIf(!hasDist)(`reads a take file of the walk's format, has the page play it in the world, and says in which row of the table the page's walker stands; it writes no frame${notRun}`, async () => {
     const { TAKE_FORMAT } = await import('../../src/walk/play.ts');
@@ -360,7 +362,7 @@ describe('npm run seq -- --blockout --walk <file> --check, on the built page', (
     expect(existsSync(join(folder, 'frames'))).toBe(false);
     if (done.status === 0) {
       // A floor lies under the start: the page took the take whole and drew the first frame of the one area.
-      expect(done.stdout).toMatch(new RegExp(`took the take: 1 of 1 inputs handled, ${frames} frames, scene "world", preset start, built`));
+      expect(done.stdout).toMatch(new RegExp(`took the take: 1 of 1 inputs handled, ${frames} frames, scene "${WORLD_ADDRESS.scene}", preset ${START_PRESET}, built`));
       expect(done.stdout).toMatch(new RegExp(`CHECK: the file is read and the page plays its take; the first frame of 1 areas was drawn \\(${areas[0].unit} at frame 0: the page at tick 0, its walker in the table's row \\S+\\)\\. No frame and no preview is written\\.`));
       const record = JSON.parse(readFileSync(join(folder, 'record.json'), 'utf8'));
       expect(record.check).toMatch(/no frame and no preview was written/);
@@ -370,7 +372,7 @@ describe('npm run seq -- --blockout --walk <file> --check, on the built page', (
       expect(record.walk.notEntered).toEqual(areas.slice(1).map((a) => a.unit));
     } else {
       // No floor under the start on this tree: one line of why, and no record of a check that was not made.
-      expect(done.stderr).toMatch(/the preset "start" is not built/);
+      expect(done.stderr).toMatch(new RegExp(`the preset "${START_PRESET}" is not built`));
       expect(existsSync(join(folder, 'record.json'))).toBe(false);
     }
   }, 120000);
@@ -421,7 +423,7 @@ describe('npm run seq, a trial on the built page: from a take file to an encoded
     const { TAKE_FORMAT } = await import('../../src/walk/play.ts');
     mkdirSync(scratch, { recursive: true });
     const file = join(scratch, 'six.take.json');
-    writeFileSync(file, `${JSON.stringify({ record: { tool: 'walk' }, format: TAKE_FORMAT, list: 'made by tests/tools/seq.test.mjs', take: { preset: 'start', seed: config.seed, inputs: [still], frames }, areas: [{ unit: areas[0].unit, tick: 0 }, { unit: areas[1].unit, tick: second * settings.ticksPerFrame }] })}\n`);
+    writeFileSync(file, `${JSON.stringify({ record: { tool: 'walk' }, format: TAKE_FORMAT, list: 'made by tests/tools/seq.test.mjs', take: { preset: START_PRESET, seed: config.seed, inputs: [still], frames }, areas: [{ unit: areas[0].unit, tick: 0 }, { unit: areas[1].unit, tick: second * settings.ticksPerFrame }] })}\n`);
     return file;
   };
 
@@ -441,7 +443,7 @@ describe('npm run seq, a trial on the built page: from a take file to an encoded
       expect(record.trial.areasDrawn).toEqual([areas[0].unit, areas[1].unit]);
       expect(done.stdout).toMatch(new RegExp(`NOTE: ${areas[0].unit} is given ${second / settings.fps} s, not ${asked / settings.fps}: the walker enters ${areas[1].unit} then, and no frame of the take is drawn twice\\.`));
     } else {
-      expect(done.stderr).toMatch(/the preset "start" is not built/);
+      expect(done.stderr).toMatch(new RegExp(`the preset "${START_PRESET}" is not built`));
       expect(existsSync(join(folder, 'record.json'))).toBe(false);
     }
   }, 240000);
@@ -459,7 +461,7 @@ describe('npm run seq, a trial on the built page: from a take file to an encoded
       expect(record.trial.is).toMatch(/no preview/);
       expect(record.tier).toBe(settings.tier);
     } else {
-      expect(done.stderr).toMatch(/the preset "start" is not built/);
+      expect(done.stderr).toMatch(new RegExp(`the preset "${START_PRESET}" is not built`));
     }
     const bare = seq(['--motion', '--walk', file]);
     expect(bare.status).not.toBe(0);
