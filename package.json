@@ -25,7 +25,8 @@
     "review": "node tools/working-review.mjs",
     "audiomap": "node tools/audiomap.mjs",
     "cut": "node tools/cut.mjs",
-    "animatic": "node tools/animatic.mjs"
+    "animatic": "node tools/animatic.mjs",
+    "sound": "node pipeline/sound/sound.mjs"
   },
   "dependencies": {
     "@iwsdk/core": "1.1.0",
