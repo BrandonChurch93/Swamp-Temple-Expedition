@@ -465,7 +465,7 @@ export function stepState(world: World, before: WorldState, inputs: TickInputs):
   if (share > 0) {
     const wet = before.walker.waterYM !== null;
     gait = wet ? 'wade' : inputs.move.run ? 'run' : 'walk';
-    // The wading speed comes in with the depth at his feet (./timing.ts): no step into water changes his speed in one tick.
+    // The wading speed comes in with the depth at his feet (./timing.ts): water that comes up over a floor slows him little by little.
     const speed = speedInWaterMps(world, inputs.move.run ? cfg.walk.runSpeedMps : cfg.walk.walkSpeedMps, before.walker.depthM);
     const yaw = yawDeg + yawOf(inputs.head.q);
     const [fx, fz] = facing(yaw);
