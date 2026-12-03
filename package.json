@@ -11,5 +11,15 @@
     "clock": "node tools/clock.mjs",
     "look": "node tools/look.mjs",
     "caps": "node tools/caps.mjs"
+  },
+  "dependencies": {
+    "@iwsdk/core": "1.1.0",
+    "three": "npm:super-three@0.185.0"
+  },
+  "devDependencies": {
+    "playwright-core": "1.65.1",
+    "typescript": "7.0.2",
+    "vite": "8.4.1",
+    "vitest": "4.1.12"
   }
 }

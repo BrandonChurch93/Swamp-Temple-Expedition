@@ -130,7 +130,19 @@ none
 
 ## Workspace record
 
-none
+Measured by the Builder in Phase 0. Each line is MEASURED unless it says otherwise. More lines join as the steps of Phase 0 measure them.
+
+- The lead's machine, Dec 2, 2026: 2 CPUs, 7 GB of memory, a 20 GB disk with 5.8 GB free at 6:00 PM MT (under `work.freeDiskGb`: Session log), no graphics card. node v20.20.2, npm 10.8.2, `ffmpeg` and `ffprobe` 8.0.1-3ubuntu2 on the path, Chromium of Playwright build 1255 (and its headless shell) in `~/.cache/ms-playwright`.
+- Blender: not on the path. Blender 4.5.17 LTS is installed in `.tools/blender-4.5.17-linux-x64/` (1.2 GB, ignored by git); the sha256 of the download matched the release's own list. It runs with no window: a script made a cube and drew it with Cycles on the CPU, 128x72 at 4 samples, in 0.4 seconds (`out/work/blender-check/`). Its Python is 3.11.15.
+- A helper's machine (a fresh machine of its own, Dec 2, 2026, 5:53 PM MT): 4 CPUs, 7,957 MB of memory, a 25 GB disk with 18 GB free, no graphics card. The same node, npm, `ffmpeg` and Chromium build as the lead's machine. A clone of the repo took 15.8 seconds and is 1.4 GB on disk.
+- Whether helpers on their own machines work: yes. One was made, cloned the repo, made a video with `ffmpeg`, sent it back, and pushed a branch (`agent/sandbox-test`, commit `20903c9`, an empty commit; `main` was untouched).
+- How files travel:
+  - To Brandon, attached to a delivered message: a picture of 8.0 MB and a video of 6.2 MB were delivered with the opening status. The largest file this way carries is not measured yet.
+  - From a helper to the lead, attached to a message: one file of at most 50 MiB. A video of 6.2 MB arrived whole (same sha256). Files of 60 MB and 250 MB were refused, the error reading "Attachment is larger than 50 MiB".
+  - From the lead to a helper, attached to its brief: five pictures arrived.
+  - By git: a helper can push its own branch. The repo's own limit is `repo.maxFileMb` MB a file.
+- The same `ffmpeg` command on the two machines gives two different files (6,198,953 bytes here, 6,203,259 bytes there; PSNR between them 44.5 dB): the H.264 encoder is not the same from machine to machine. So a take or a frame is never compared across machines as an encoded video, only as drawn frames.
+- The largest picture a reviewer sees unscaled: 1568 pixels wide is seen as it is, and 2048 pixels wide is not. How it was measured: five plain dark pictures, each with seven lines of random letters in falling sizes and nothing else, were opened by a helper with its own viewer, with no crop and no code. At 1024 and at 1568 pixels wide the helper read the same lines (down to letters about 5 pixels tall, with one letter in fifteen missed); at 2048 that line was gone; at 2720 and 3840 it lost a further line or more. The viewer gave no notice that a picture had been made smaller. So a reviewer's crop is cut at 1568 pixels or less on its long side, never reduced to fit, and a whole frame shown reduced is named as reduced. Where between 1568 and 2048 the limit lies is UNKNOWN.
 
 ## Tool record
 
@@ -138,7 +150,22 @@ none
 
 ## Pinned versions
 
-none
+Pinned Dec 2, 2026, 6:00 PM MT, with a lockfile (`package-lock.json`, 148 packages; `npm ci` with the workspace's npm 10.8.2 installs from it: MEASURED). A version moves only for a fix this build needs, logged here.
+
+| What | Version | Note |
+| --- | --- | --- |
+| `@iwsdk/core` | 1.1.0 | As `kit/05-ARCHITECTURE.md`, Stack, names it |
+| `three` | `npm:super-three@0.185.0` | The build the SDK is pinned to; it reports revision 185 (MEASURED) |
+| `typescript` | 7.0.2 | |
+| `vite` | 8.4.1 | Needs node 20.19 or newer; the workspace has 20.20.2 |
+| `vitest` | 4.1.12 | Not 5.1.2, the newest: 5 needs node 22 and the workspace's node is 20.20.2. A first test ran green on it (MEASURED) |
+| `playwright-core` | 1.65.1 | The driver. It downloads no browser |
+| Chromium | Playwright build 1255 | The workspace's own, in `~/.cache/ms-playwright/`; its version string is read by `npm run caps` |
+| Blender | 4.5.17 LTS | In `.tools/`, the one step 4 confirmed to run with no window |
+| `ffmpeg`, `ffprobe` | 8.0.1-3ubuntu2 | On the path |
+| node, npm | v20.20.2, 10.8.2 | The workspace's own |
+
+- Installing: `npm ci` at the repo root. MEASURED: npm 10.8.2 fails while it works out a new tree with `vitest` in it ("Cannot read properties of null (reading 'edgesOut')"); the lockfile was first written with npm 11 through `npx` and then written again by npm 10.8.2 for `vitest` 4.1.12, and `npm ci` reads it without that fault. A package is added with care for this: if npm 10 fails the same way, `npx -y npm@11 install` writes the lockfile.
 
 ## Render budget
 
@@ -299,6 +326,10 @@ none
 - Dec 2, 2026, 5:44 PM MT: Phase 0, step 4, begun. MEASURED: `ffmpeg` and `ffprobe` 8.0.1 are on the path (`/usr/bin`). Blender is not on the path. Blender 4.5.17 LTS for Linux was fetched from a mirror the Blender site lists (https://mirrors.ocf.berkeley.edu/blender/release/Blender4.5/), with the release's sha256 list from the same folder, because download.blender.org answered this machine with a challenge page (MEASURED, HTTP 403). It goes into `.tools/`, which git ignores, once its sha256 has been checked. Why 4.5 LTS and not the newer 5.x the mirror also lists: it is the long-term release, and its scripting interface is the one the pipeline scripts are surest of.
 - Dec 2, 2026, 5:47 PM MT: `npm run clock` built and run (Clock). Its arithmetic was tried on made-up times before the first real tick, MEASURED: a first tick adds 0; ten minutes later adds 600 seconds; a tick with the quality clock running adds to both; a restart of the machine, the start of a task, a three-hour gap and a clock that ran backwards each add 0; hours added with no number add 12.
 - Dec 2, 2026, 5:51 PM MT: Phase 0, step 5. The opening status is delivered with Brandon's look pick and one test video made from it (Latest pictures). `npm run look` and `npm run caps`, the check of Blender with no window, and the measuring of the largest file each hand-off way carries follow it.
+- Dec 2, 2026, 5:54 PM MT: the opening status was delivered (Latest pictures), and its `FOR THE MANAGER:` lines went to the manager's chat by mail at the same minute.
+- Dec 2, 2026, 5:52 to 5:56 PM MT: Phase 0, step 7, first part. A helper on a machine of its own ran the test of what such a helper can do (Workspace record): clone, video, a file back, a push to its own branch, and the picture-size test. All passed. The limit for a file attached to a helper's message is 50 MiB.
+- Dec 2, 2026, 5:55 PM MT: Phase 0, step 4. Blender 4.5.17 LTS runs with no window (Workspace record).
+- Dec 2, 2026, 6:00 PM MT: Phase 0, step 6, first part. The packages are pinned with a lockfile (Pinned versions).
 
 ## From planning (Dec 1, 2026)
 
