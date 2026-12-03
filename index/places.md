@@ -1,6 +1,6 @@
 # Places: where files of the kit read against each other
 
-Written Dec 2, 2026, 9:13 PM MT, by the helper on `agent/index-a`, for the lead. It is a reading and a note: it changes no file of the kit and is never the plan. The kit was read at `origin/main`, commit `014a0f7`.
+Written Dec 2, 2026, 9:14 PM MT, by the helper on `agent/index-a`, for the lead. It is a reading and a note: it changes no file of the kit and is never the plan. The kit was read at `origin/main`, commit `f4036b4`.
 
 What it holds: the 58 places that the seven indexes name under "Reads as a contradiction", each read again in both files, and 1 place the indexes missed, at the end.
 
@@ -26,7 +26,7 @@ Place 2. Index item: 03-METHOD 2.
 Place 3. Index item: 03-METHOD 3.
 - `kit/03-METHOD.md` L60: "Nothing ships that a script cannot rebuild from the repo. The one exception is a splat file, and only if that addition is switched on (Scenery from the pictures, below)."
 - `kit/03-METHOD.md` L329: "The kept sound files themselves are in the private sound repo and not in this one (`kit/12-SOUND.md`, 10. Where the sound files live)."
-- Settled by Which file wins, the table (`kit/00-README.md` L43: how sounds are made, paid for, checked and placed is `kit/12-SOUND.md`) and the manager's call of Dec 2, 2026, 1:59 PM MT (`kit/PROGRESS.md` L296). Holds: L329, and L327 for his music; L60 holds for everything that is not sound.
+- Settled by Which file wins, the table (`kit/00-README.md` L43: how sounds are made, paid for, checked and placed is `kit/12-SOUND.md`) and the manager's call of Dec 2, 2026, 1:59 PM MT (`kit/PROGRESS.md` L297). Holds: L329, and L327 for his music; L60 holds for everything that is not sound.
 
 Place 5. Index item: 03-METHOD 5.
 - `kit/03-METHOD.md` L117: "The way of working that passes there is the way every other unit is made."
@@ -131,7 +131,7 @@ Place 29. Index item: 09-QA-GAUNTLET 6. Touches Phase 1 (the cut list and the ro
 Place 30. Index item: 09-QA-GAUNTLET 7. Touches Phase 1 and Phase 2 (the length of the walk, `npm run walk`).
 - `kit/09-QA-GAUNTLET.md` L9: "Report remaining failures and what was tried; a failed required check stays open and blocks a finished claim."
 - `kit/09-QA-GAUNTLET.md` L51: "A short play holds no gate: the other checks decide whether the phase is done, and the build goes on."
-- Settled by the manager's call of Dec 2, 2026, 12:33 AM MT, changed at 6:40 AM MT (`kit/PROGRESS.md` L275 and L286). Holds: 09 L51. Row 22 is the one row of that list that blocks nothing.
+- Settled by the manager's call of Dec 2, 2026, 12:33 AM MT, changed at 6:40 AM MT (`kit/PROGRESS.md` L276 and L287). Holds: 09 L51. Row 22 is the one row of that list that blocks nothing.
 
 Place 31. Index item: 08-BUILD-ORDER 1.
 - `kit/08-BUILD-ORDER.md` L175: "No unit is marked finished while quality hours remain [quality-bar.md, rule 54]."
@@ -175,8 +175,8 @@ Place 42. Index item: 02-SUBJECT 1. Touches Phase 2 (the sizes of the blockout).
 
 Place 49. Index item: 02-SUBJECT 8. Touches Phase 1 (the pick-up messages, the log run) and Phase 2 (the sizes of the blockout).
 - `kit/02-SUBJECT.md` L42: "Every size in this file is an ESTIMATED one from the World Inventory, read off a picture. `world/layout.json` wins over it (SP4)."; `kit/02-SUBJECT.md` L155: "The machete and the lantern rows say "to be settled" for the start message and the shut way forward. That is now told in The pick-up messages, below."
-- `kit/02-SUBJECT.md` L283: "That sentence is the layout's. It holds for a walker along the side, not for one on the axis."; `kit/PROGRESS.md` L282: "The layout's path point there, [-1.2, 0, 0], marks the gap and is not a rail."
-- Settled, as the file says itself: the sizes of the table cells by Which file wins, the table (`kit/00-README.md` L37, SP4), the layout holds; the rows of L144 and L145 by L155; the three sentences of the layout by the manager's calls named in L294 and L309 and the manager's figures of L284, the rule of 02 holds; the gap's middle of L310 against the path point by the manager's call in `kit/PROGRESS.md` L282.
+- `kit/02-SUBJECT.md` L283: "That sentence is the layout's. It holds for a walker along the side, not for one on the axis."; `kit/PROGRESS.md` L283: "The layout's path point there, [-1.2, 0, 0], marks the gap and is not a rail."
+- Settled, as the file says itself: the sizes of the table cells by Which file wins, the table (`kit/00-README.md` L37, SP4), the layout holds; the rows of L144 and L145 by L155; the three sentences of the layout by the manager's calls named in L294 and L309 and the manager's figures of L284, the rule of 02 holds; the gap's middle of L310 against the path point by the manager's call in `kit/PROGRESS.md` L283.
 
 Place 50. Index item: 02-SUBJECT 9. Touches Phase 2 (the live address).
 - `kit/02-SUBJECT.md` L347: "See `kit/shared/HOUSE-RULES.md`, Seeing the work (rule 5a: a status carries the live address with screenshots for the world, and preview videos for the film)."; `kit/02-SUBJECT.md` L373: "The live page runs at `rough`, the tier that runs live, unless the address asks for another."
@@ -186,7 +186,7 @@ Place 50. Index item: 02-SUBJECT 9. Touches Phase 2 (the live address).
 Place 56. Index item: 04-LOOK 6.
 - `kit/04-LOOK.md` L62: "The carried light is placed for each still at that still's own camera: where it rides on a walker standing at the camera's place in plan."
 - `kit/04-LOOK.md` L48: "One warm orange flame behind glass, carried in the hand or riding on the belt hook, and it lights from where it is."
-- Settled by the manager's call of Dec 2, 2026, 6:40 AM MT (`kit/PROGRESS.md` L290; L62 names it). Holds: 04 L62 for the two stills of the look sample, where one tick has the light at two places; 04 L48 for the walk and the film.
+- Settled by the manager's call of Dec 2, 2026, 6:40 AM MT (`kit/PROGRESS.md` L291; L62 names it). Holds: 04 L62 for the two stills of the look sample, where one tick has the light at two places; 04 L48 for the walk and the film.
 
 ## (b) Not a contradiction on a second reading
 
@@ -263,7 +263,7 @@ Place 51. Index item: 04-LOOK 1.
 Place 52. Index item: 04-LOOK 2.
 - `kit/04-LOOK.md` L60: "In `capture` the view is `formats.captureFovDegrees` wide."
 - `kit/04-LOOK.md` L61: "A unit's test view, `<unit>.test`, is the camera of its first scene picture as `world/layout.json` gives it: where it stands, where it looks and how wide it sees (`views`)."
-- Why not: L60 is the walker's own view; a test view is its picture's camera, width and all, and L61 says so in so many words. L63 gives the walker's still the config's width by name, which marks the two apart. MEASURED from the layout: its 16 cameras see from 23.98 to 58.84 degrees.
+- Why not: L60 is the walker's own view; a test view is its picture's camera, width and all, as L61 says in so many words, and L63 gives the walker's still the config's width by name. The manager's mail of Dec 2, 2026, 9:00 PM MT (`kit/PROGRESS.md` L332) has the config's number as the width of the view, 43.0 high at 16:9; the layout's 16 cameras are 23.98 to 58.84 high (`vfov_deg`, MEASURED).
 
 Place 53. Index item: 04-LOOK 3.
 - `kit/04-LOOK.md` L60: "The camera is the walker's eyes, at `walk.eyeHeightM` above the floor the walker stands on."
