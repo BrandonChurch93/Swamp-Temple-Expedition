@@ -8,7 +8,7 @@
 // each leg is solved from its hip to its foot.
 import type { Quat, Vec3, World } from '../../walk/contract.ts';
 import { floorAt } from '../../walk/state.ts';
-import { add, bodyTurn, distFlat, ease, facing, headingOf, mix, mix3, quatAbout, quatTimes, solveLeg, sub, turned, type LegSolved } from '../math.ts';
+import { add, bodyTurn, clamp, distFlat, ease, facing, headingOf, mix, mix3, quatAbout, quatTimes, solveLeg, sub, turned, type LegSolved } from '../math.ts';
 import { actOf, areaOf, beatOf, buildOf, creatureOf, numberOf, numbersOf, pointsOf } from '../table.ts';
 
 /** The spider's key in `creatures` of the config: the name of its system and of its slot. */
@@ -31,6 +31,8 @@ export interface Carry {
   upM: number;
   pitchDeg: number;
   rollDeg: number;
+  /** How far the abdomen stands turned on its joint from the body's own line, in degrees, in the sense of `pitchDeg`: behind the body while it lags it, past it as it swings through. */
+  abdomenDeg: number;
   /** How much of a hold's own life shows: the shake of the body and the working of the fangs (0 none of it, 1 all). */
   life01: number;
   /** How far each fang is spread out to its own side, in degrees. */
@@ -290,6 +292,7 @@ export function spiderNumbers(world: World): SpiderNumbers {
   if (numbers.legLagTicks.some((lag) => lag < 0 || lag > numbers.strikeHoldTicks || lag >= numbers.dropTicks || lag >= numbers.landTicks)) fail('creatures.spider.build: no leg is to lag by less than nothing, by more than the strike holds, or by as long as the drop.');
   if (!(numbers.followOver01 >= 0 && numbers.followOver01 < 1)) fail('creatures.spider.build.followOver01: a raised leg is to swing past its place by a share of its way, from nothing to less than the whole.');
   if (numbers.strikeOutTicks + numbers.strikeHoldTicks >= numbers.strikeTicks) fail('creatures.spider.build: the strike\'s way out and its hold are to be shorter than the strike.');
+  if (!(Math.max(...numbers.legLagTicks) < numbers.rearRiseTicks)) fail('creatures.spider.build: the leg that lags most is to start into the rise of a rear before the rise is over.');
   if (numbers.rearRiseTicks > numbers.rearTicks) fail('creatures.spider.build: the rise is to be no longer than the rear.');
   made.set(world, numbers);
   return numbers;
@@ -297,7 +300,7 @@ export function spiderNumbers(world: World): SpiderNumbers {
 
 /** No carry: the body stands at its place, every foot planted. */
 export function noCarry(n: SpiderNumbers): Carry {
-  return { aheadM: 0, upM: 0, pitchDeg: 0, rollDeg: 0, life01: 0, fangDeg: 0, lift: new Array<number>(SIDES * PAIRS).fill(0), held: n.homes.map((h): Vec3 => [Math.abs(h[0]), h[1], h[2]]) };
+  return { aheadM: 0, upM: 0, pitchDeg: 0, rollDeg: 0, abdomenDeg: 0, life01: 0, fangDeg: 0, lift: new Array<number>(SIDES * PAIRS).fill(0), held: n.homes.map((h): Vec3 => [Math.abs(h[0]), h[1], h[2]]) };
 }
 
 /**
@@ -315,9 +318,19 @@ export function followThrough(x: number, over01: number): number {
 }
 
 /**
+ * How late the abdomen starts into a change of pose, as a share of the change: as late as the leg that lags most
+ * starts into the rise of a rear. The config holds no number of its own for it (a key is added only where the lead
+ * names it: the note of Dec 3, 2026, 5:30 AM MT), so it goes by the legs'.
+ */
+export function abdomenLate01(n: SpiderNumbers): number {
+  return Math.max(...n.legLagTicks) / n.rearRiseTicks;
+}
+
+/**
  * The carry on its way from `a` to `b`, `t` ticks into a change of pose that takes `ticks`: the body leads, and
  * each leg starts its own lag behind it, so that the two sides are no mirror and no two legs move in unison.
- * Where the change `follows`, a leg that is raised by it follows through.
+ * Where the change `follows`, a leg that is raised by it follows through. The abdomen follows through in every
+ * change: it lags the body's pitch, swings past it and comes to rest, and what it was turned by before settles the same way.
  */
 function blend(a: Carry, b: Carry, t: number, ticks: number, n: SpiderNumbers, follows = false): Carry {
   const k = ease(t / ticks);
@@ -327,6 +340,7 @@ function blend(a: Carry, b: Carry, t: number, ticks: number, n: SpiderNumbers, f
   };
   return {
     aheadM: mix(a.aheadM, b.aheadM, k), upM: mix(a.upM, b.upM, k), pitchDeg: mix(a.pitchDeg, b.pitchDeg, k), rollDeg: mix(a.rollDeg, b.rollDeg, k),
+    abdomenDeg: mix(a.abdomenDeg, b.abdomenDeg, followThrough(t / ticks, n.followOver01)) + (b.pitchDeg - a.pitchDeg) * (followThrough(t / ticks - abdomenLate01(n), n.followOver01) - k),
     life01: mix(a.life01, b.life01, k), fangDeg: mix(a.fangDeg, b.fangDeg, k),
     lift: a.lift.map((x, leg) => mix(x, b.lift[leg], legK(leg))),
     held: a.held.map((x, leg) => mix3(x, b.held[leg], legK(leg))),
@@ -370,13 +384,14 @@ export function carryAt(slot: SpiderSlot, tick: number, n: SpiderNumbers): Carry
     case 'come':
       return blend(slot.from, noCarry(n), t, n.rearRiseTicks, n);
     case 'rear':
-      return blend(slot.from, frontHeld(n, n.rearFeet, { aheadM: 0, upM: n.rearLiftM, pitchDeg: n.rearPitchDeg, rollDeg: 0, life01: 1, fangDeg: n.fangBareDeg }), t, n.rearRiseTicks, n, true);
+      return blend(slot.from, frontHeld(n, n.rearFeet, { aheadM: 0, upM: n.rearLiftM, pitchDeg: n.rearPitchDeg, rollDeg: 0, abdomenDeg: 0, life01: 1, fangDeg: n.fangBareDeg }), t, n.rearRiseTicks, n, true);
     case 'strike': {
-      const far = frontHeld(n, n.strikeFeet, { aheadM: n.strikeLungeM, upM: -n.standOffLowerM, pitchDeg: n.strikePitchDeg, rollDeg: 0, life01: 0, fangDeg: n.fangBareDeg });
+      const far = frontHeld(n, n.strikeFeet, { aheadM: n.strikeLungeM, upM: -n.standOffLowerM, pitchDeg: n.strikePitchDeg, rollDeg: 0, abdomenDeg: 0, life01: 0, fangDeg: n.fangBareDeg });
       const held = n.strikeOutTicks + n.strikeHoldTicks;
       if (t <= held) return blend(slot.from, far, t, n.strikeOutTicks, n);
       // The way back down ends with the strike for the leg that lags most, so that the stand-off begins from a pose that has come to rest.
-      return blend(far, { ...low, held: far.held }, t - held, Math.max(1, n.strikeTicks - held - Math.max(...n.legLagTicks)), n);
+      // It turns back from the pose it has come to by then: the legs are at the far end, the abdomen is where its own way out has left it.
+      return blend(blend(slot.from, far, held, n.strikeOutTicks, n), { ...low, held: far.held }, t - held, Math.max(1, n.strikeTicks - held - Math.max(...n.legLagTicks)), n);
     }
     case 'standOff':
       return blend(slot.from, low, t, n.rearRiseTicks, n);
@@ -384,16 +399,18 @@ export function carryAt(slot: SpiderSlot, tick: number, n: SpiderNumbers): Carry
       const k = Math.min(1, t / n.hurtTicks);
       const c = blend(slot.from, { ...low, life01: 0, held: slot.from.held }, t, n.hurtTicks / 2, n);
       const knock = Math.sin(Math.PI * k);
-      return { ...c, aheadM: c.aheadM - n.hurtBackM * knock, pitchDeg: c.pitchDeg + n.hurtPitchDeg * knock };
+      // The abdomen takes the knock its own share of it after the body: left behind as the body is thrown, still thrown as the body comes back.
+      const after = Math.sin(Math.PI * clamp(t / n.hurtTicks - abdomenLate01(n), 0, 1));
+      return { ...c, aheadM: c.aheadM - n.hurtBackM * knock, pitchDeg: c.pitchDeg + n.hurtPitchDeg * knock, abdomenDeg: c.abdomenDeg + n.hurtPitchDeg * (after - knock) };
     }
     case 'flinch': {
-      const cower = frontHeld(n, n.flinchFeet, { aheadM: -n.flinchBackM, upM: -n.standOffLowerM, pitchDeg: 0, rollDeg: 0, life01: 1, fangDeg: 0 });
+      const cower = frontHeld(n, n.flinchFeet, { aheadM: -n.flinchBackM, upM: -n.standOffLowerM, pitchDeg: 0, rollDeg: 0, abdomenDeg: 0, life01: 1, fangDeg: 0 });
       // A sharp began: it is in the cower as fast as a strike snaps out, and holds it.
       return blend(slot.from, cower, t, n.strikeOutTicks, n, true);
     }
     case 'fall':
     case 'fallen': {
-      const down: Carry = { aheadM: 0, upM: n.body[1] / 2 - n.standM, pitchDeg: 0, rollDeg: n.fallRollDeg, life01: 0, fangDeg: 0, lift: new Array<number>(SIDES * PAIRS).fill(1), held: n.fallFeet };
+      const down: Carry = { aheadM: 0, upM: n.body[1] / 2 - n.standM, pitchDeg: 0, rollDeg: n.fallRollDeg, abdomenDeg: 0, life01: 0, fangDeg: 0, lift: new Array<number>(SIDES * PAIRS).fill(1), held: n.fallFeet };
       // An uneven give: the legs that lag the body curl in after it, also once it lies fallen, and then lie still.
       return blend(slot.from, down, t, n.fallTicks, n);
     }
@@ -440,6 +457,8 @@ export interface SpiderPose {
   legs: LegPose[];
   /** How far each fang stands spread out to its own side at this tick, in degrees: bared, and working. */
   fangDeg: number[];
+  /** How far the abdomen stands turned on its joint at this tick, in degrees: what the carry asks, as far as the floor lets it. */
+  abdomenDeg: number;
 }
 
 /** A box of the body in the body's own frame: its piece, its size and its middle. */
@@ -455,10 +474,31 @@ export function bodyBoxes(n: SpiderNumbers): OwnBox[] {
   ];
 }
 
-/** How deep a point of the body's own frame lies inside the body's boxes, each grown by `grownM`: nothing or less where it is outside them all. */
-export function insideBodyM(boxes: readonly OwnBox[], own: Vec3, grownM: number): number {
+/** A box of the body as it stands in the world: its piece, its size, its middle and its turn. */
+export interface BodyPiece { piece: string; size: Vec3; p: Vec3; q: Quat }
+
+/**
+ * The body's boxes as they stand in the world, for a body whose middle is at `p`, turned by `q`: the front piece
+ * goes with the body, and the abdomen is turned on its joint (where the two boxes meet, at the body's own line) by
+ * `abdomenDeg` more.
+ */
+export function bodyPieces(p: Vec3, q: Quat, abdomenDeg: number, n: SpiderNumbers): BodyPiece[] {
+  const [thorax, abdomen] = bodyBoxes(n);
+  const joint: Vec3 = [0, 0, abdomen.at[2] - abdomen.size[2] / 2];
+  const turn = quatTimes(q, quatAbout('x', abdomenDeg));
+  return [
+    { piece: thorax.piece, size: thorax.size, p: add(p, turned(q, thorax.at)), q },
+    { piece: abdomen.piece, size: abdomen.size, p: add(add(p, turned(q, joint)), turned(turn, sub(abdomen.at, joint))), q: turn },
+  ];
+}
+
+/** How deep a point of the world lies inside the body's boxes as they stand, each grown by `grownM`: nothing or less where it is outside them all. */
+export function insideBodyM(pieces: readonly BodyPiece[], at: Vec3, grownM: number): number {
   let deep = -Infinity;
-  for (const box of boxes) deep = Math.max(deep, Math.min(...box.size.map((size, axis) => size / 2 + grownM - Math.abs(own[axis] - box.at[axis]))));
+  for (const piece of pieces) {
+    const own = turned([-piece.q[0], -piece.q[1], -piece.q[2], piece.q[3]], sub(at, piece.p));
+    deep = Math.max(deep, Math.min(...piece.size.map((size, axis) => size / 2 + grownM - Math.abs(own[axis]))));
+  }
   return deep;
 }
 
@@ -470,6 +510,11 @@ const LEG_PIECES = 8;
 const SWINGS = 2;
 const SHAKE_WAYS = 3;
 const CLEAR_TRIES = 8;
+/** How often the share of its turn that the floor leaves the abdomen is halved to find it: the rig's own. */
+const FLOOR_HALVINGS = 24;
+/** The ends of the abdomen along the body, as the signs of its corners: the far end (away from the joint), and both. The rig's own. */
+const FAR_END: readonly number[] = [1];
+const BOTH_ENDS: readonly number[] = [-1, 1];
 
 /** The pose at a tick: a function of the slot, the tick and the world, and of nothing else. */
 export function spiderPose(slot: SpiderSlot, tick: number, world: World): SpiderPose {
@@ -479,19 +524,46 @@ export function spiderPose(slot: SpiderSlot, tick: number, world: World): Spider
   const swing = (ticks: number, shift01: number): number => Math.sin(2 * Math.PI * (tick / ticks + shift01));
   const shake = (way: number): number => (carry.life01 * n.tremorTicks.reduce((sum, ticks, i) => sum + swing(ticks, (way * (i + 1)) / SHAKE_WAYS), 0)) / n.tremorTicks.length;
   const q = bodyTurn(slot.body.yawDeg, carry.pitchDeg + n.tremorDeg * shake(1), carry.rollDeg + n.tremorDeg * shake(2));
-  const back: Quat = [-q[0], -q[1], -q[2], q[3]];
-  const boxes = bodyBoxes(n);
   let p = add(add(slot.body.p, [0, carry.upM + n.tremorM * shake(0), 0]), [facing(slot.body.yawDeg)[0] * carry.aheadM, 0, facing(slot.body.yawDeg)[2] * carry.aheadM]);
   const inAir = slot.action === 'webs' || slot.action === 'drop';
   // On the floor the body lies on it, never in it: as it pitches or rolls, its lowest corner carries it.
   if (!inAir) {
     let under = 0;
-    for (const box of boxes) for (const c of CORNERS) {
+    for (const box of bodyBoxes(n)) for (const c of CORNERS) {
       const at = add(p, turned(q, [box.at[0] + c[0] * box.size[0], box.at[1] + c[1] * box.size[1], box.at[2] + c[2] * box.size[2]]));
       under = Math.max(under, floorUnder(world, n, at[0], at[2]) - at[1]);
     }
     if (under > 0) p = add(p, [0, under, 0]);
   }
+  // The abdomen turns on its joint as far as the floor lets its far end go: the body is carried as above, and the
+  // abdomen's end never goes into the floor to follow it. Where the turn then puts the abdomen's near edge under
+  // the floor (a body that lies nose down on that edge), the whole body is carried by that much more.
+  let abdomenDeg = carry.abdomenDeg;
+  if (!inAir && abdomenDeg !== 0) {
+    const underAt = (deg: number, ends: readonly number[]): number => {
+      const piece = bodyPieces(p, q, deg, n)[1];
+      let most = -Infinity;
+      for (const c of CORNERS) {
+        if (!ends.includes(Math.sign(c[2]))) continue;
+        const at = add(piece.p, turned(piece.q, [c[0] * piece.size[0], c[1] * piece.size[1], c[2] * piece.size[2]]));
+        most = Math.max(most, floorUnder(world, n, at[0], at[2]) - at[1]);
+      }
+      return most;
+    };
+    if (underAt(abdomenDeg, FAR_END) > 0) {
+      let free = 0;
+      let held = 1;
+      for (let i = 0; i < FLOOR_HALVINGS; i += 1) {
+        const share = (free + held) / 2;
+        if (underAt(abdomenDeg * share, FAR_END) > 0) held = share;
+        else free = share;
+      }
+      abdomenDeg *= free;
+    }
+    const under = underAt(abdomenDeg, BOTH_ENDS);
+    if (under > 0) p = add(p, [0, under, 0]);
+  }
+  const pieces = bodyPieces(p, q, abdomenDeg, n);
   // In the webs and in the drop the feet hang under the body: drawn up and in, and let down to the floor as it lands.
   const letOf = (leg: number): number => (slot.action === 'drop' ? letDown(n, tick - slot.since, leg) : 0);
   const legs: LegPose[] = [];
@@ -526,7 +598,7 @@ export function spiderPose(slot: SpiderSlot, tick: number, world: World): Spider
     let solved = solveLeg(hip, foot, n.upperM, n.lowerM, out);
     for (let i = 0; i < CLEAR_TRIES; i += 1) {
       let deep = -Infinity;
-      for (let k = 0; k <= LEG_PIECES; k += 1) deep = Math.max(deep, insideBodyM(boxes, turned(back, sub(mix3(solved.knee, solved.tip, k / LEG_PIECES), p)), n.legThickM / 2));
+      for (let k = 0; k <= LEG_PIECES; k += 1) deep = Math.max(deep, insideBodyM(pieces, mix3(solved.knee, solved.tip, k / LEG_PIECES), n.legThickM / 2));
       if (deep <= 0) break;
       outM += deep + n.legThickM / 2;
       foot = footAt(outM);
@@ -535,7 +607,7 @@ export function spiderPose(slot: SpiderSlot, tick: number, world: World): Spider
     legs.push({ hip, foot, planted: false, ...solved });
   }
   const fangDeg = Array.from({ length: SIDES }, (_, side) => carry.fangDeg + n.fangWorkDeg * carry.life01 * swing(n.fangWorkTicks, side * n.fangWorkApart01));
-  return { p, q, yawDeg: slot.body.yawDeg, carry, legs, fangDeg };
+  return { p, q, yawDeg: slot.body.yawDeg, carry, legs, fangDeg, abdomenDeg };
 }
 
 /** A fang at a pose: its side, its middle and its turn. */

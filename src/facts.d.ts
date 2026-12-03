@@ -4,6 +4,7 @@ declare module 'virtual:showcase-facts' {
     commit: string | null;
     dirty: boolean | null;
     configSha256: string;
-    versions: { app: string; three: string; iwsdk: string; vite: string; typescript: string };
+    versions: { app: string; three: string; vite: string; typescript: string };
+    installedNotInPage: Record<string, string>;
   };
 }

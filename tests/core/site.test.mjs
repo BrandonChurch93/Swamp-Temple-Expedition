@@ -86,6 +86,35 @@ describe('the built site carries only what the page reads', () => {
     expect(hits).toEqual([]);
   });
 
+  it('holds no code of a package the page reports as installed and not in the page: the notices, made from the bundle\'s own modules, name none of them', () => {
+    const said = /installedNotInPage:\s*\{([^}]*)\}/.exec(readFileSync(rootPath('vite.config.ts'), 'utf8'));
+    expect(said).not.toBeNull();
+    const names = [...said[1].matchAll(/'([^']+)':/g)].map((m) => m[1]);
+    expect(names.length).toBeGreaterThan(0);
+    const installed = JSON.parse(readFileSync(rootPath('package.json'), 'utf8'));
+    const notices = readFileSync(join(dir, NOTICES), 'utf8');
+    const shipped = [...notices.matchAll(/^Package: (.+)$/gm)].map((m) => m[1]);
+    expect(shipped.length).toBeGreaterThan(0);
+    for (const name of names) {
+      // Installed, as the page says; and neither it nor a package of its family has a module in the bundle.
+      expect(Object.keys({ ...installed.dependencies, ...installed.devDependencies })).toContain(name);
+      const family = name.startsWith('@') ? `${name.split('/')[0]}/` : name;
+      expect(shipped.filter((p) => p === name || p.startsWith(family))).toEqual([]);
+    }
+    // And no file of the page's own code imports one.
+    const code = [];
+    const walk = (folder) => {
+      for (const entry of readdirSync(folder, { withFileTypes: true })) {
+        const at = join(folder, entry.name);
+        if (entry.isDirectory()) walk(at);
+        else if (/\.(ts|mjs|js)$/.test(entry.name) && !/\.test\./.test(entry.name)) code.push(at);
+      }
+    };
+    walk(rootPath('src'));
+    const imports = code.filter((file) => names.some((name) => new RegExp(`from\\s+['"]${name}|import\\(\\s*['"]${name}|import\\s+['"]${name}`).test(readFileSync(file, 'utf8'))));
+    expect(imports).toEqual([]);
+  });
+
   it('holds the word "perplexity" in no file, in any case of letters', () => {
     const hits = built().filter((f) => /perplexity/i.test(f.text)).map((f) => f.name);
     expect(hits).toEqual([]);

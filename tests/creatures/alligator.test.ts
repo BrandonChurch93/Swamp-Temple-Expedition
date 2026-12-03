@@ -14,7 +14,7 @@ import { distFlat } from '../../src/creatures/math.ts';
 import { systems } from '../../src/creatures/systems.ts';
 import { actOf, beatOf, creatureOf } from '../../src/creatures/table.ts';
 import { ALLIGATOR_PARTS, drawing } from '../../src/creatures/alligator/draw.ts';
-import { ALLIGATOR, ALLIGATOR_DOES, BEATS, alligatorNumbers, noseOf, piecesOf, shows, type AlligatorBeat, type AlligatorSlot } from '../../src/creatures/alligator/rig.ts';
+import { ALLIGATOR, ALLIGATOR_DOES, BEATS, alligatorNumbers, noseOf, onLine, piecesOf, shows, type AlligatorBeat, type AlligatorSlot } from '../../src/creatures/alligator/rig.ts';
 import { alligatorSystem } from '../../src/creatures/alligator/system.ts';
 import { limitsOf, sameFrameFaults } from './checks.ts';
 import { ROOT, sources } from './hall.ts';
@@ -323,7 +323,17 @@ describe('the alligator: every line of its `does` is played, each started by the
     // The two lines are the layout's own two of the escape.
     const escape = layoutLines().slice(1);
     expect(escape.length).toBe(2);
-    last.slot.animals.forEach((a, i) => expect(distFlat(noseOf({ ...a, deepM: 0 }, n), escape[i].at(-1)!)).toBeCloseTo(0, 9));
+    last.slot.animals.forEach((a, i) => expect(distFlat(noseOf({ ...a, deepM: 0 }, n), escape[a.line - 1].at(-1)!)).toBeCloseTo(0, 9));
+    // The big one is the second line's (kit/addenda/008, rule 6): it starts where the way in left it lying, turned end
+    // for end, its nose where its tail lay; the other starts further from there. Broken: the two lines the other way round.
+    const tail = onLine(n.lines[0], n.lines[0].lengthM - n.size[2]).p;
+    const starts = begun.slot.animals.map((a) => distFlat(noseOf({ ...a, alongM: 0, deepM: 0 }, n), tail));
+    expect(begun.slot.animals[0].line).toBe(escape.length);
+    expect(starts[0]).toBeLessThan(starts[1]);
+    expect(starts[0]).toBeLessThan(n.size[0]);
+    const swapped = [...begun.slot.animals].reverse().map((a) => distFlat(noseOf({ ...a, alongM: 0, deepM: 0 }, n), tail));
+    expect(swapped[0]).toBeGreaterThan(n.size[0]);
+    if (process.env.CREATURES_PRINT) console.log(`the big one's nose at the start of its line of the escape lies ${(starts[0] * 1000).toFixed(1)} mm from where its tail lay at the end of the way in; the other's ${(starts[1] * 1000).toFixed(1)} mm`);
     expect(clockFaults({ world, ticks: run.ticks.slice(FIRST_ACT - 1) }, begun.slot)).toEqual([]);
     expect(lineFaults(run)).toEqual([]);
   });

@@ -11,7 +11,9 @@ import { allActs, allStates } from '../walk/table.ts';
 import type { Input, ToolPlace, ToolRow, Walker } from '../walk/types.ts';
 import { drawing, partOf } from './draw.ts';
 import { HAND_NAMES, buildOf, type HandName } from './numbers.ts';
-import { apart, bodyOf, foundPose, gripPoint, kindOf, ridePoint, ridePose, sizeOf } from './places.ts';
+import { apart, bodyOf, foundPose, gripPoint, kindOf, postHook, ridePoint, ridePose, sizeOf, solidOf, type PostHook } from './places.ts';
+import { linePoints, takeWords, type Message } from './messages.ts';
+import { before, hookName, readFrom } from './sight.ts';
 import { handsWith, holding } from './shapes.ts';
 import { settle, type HandsSlot } from './slot.ts';
 import { systems } from './systems.ts';
@@ -146,6 +148,60 @@ describe('where each thing of the hands is', () => {
     const sides = carried(w).map((t) => ridePoint(w.world, t, bodyOf(w.state.walker)) as Vec3);
     expect(apart(sides[0], sides[1])).toBeGreaterThan(sources.config.walk.bodyWidthM / 2);
     expect(drawn(w).map((s) => s.part)).toEqual(expect.arrayContaining([partOf('sheath'), partOf('beltHook')]));
+  });
+
+  it('hangs by its top on a hook that stays on the post, is drawn as a stand-in of hands.build.postHookM and hides what lies behind it', () => {
+    // The lead's ruling of Dec 3, 2026, 5:30 AM MT, point 2.
+    const w = new Walk();
+    const n = buildOf(w.world);
+    const hung = carried(w).filter((t) => n.foundAt[t.id] === 'hook');
+    expect(hung.length).toBeGreaterThan(0);
+    expect(carried(w).filter((t) => n.foundAt[t.id] !== 'hook').map((t) => postHook(w.world, t))).toEqual(carried(w).filter((t) => n.foundAt[t.id] !== 'hook').map(() => null));
+    for (const tool of hung) {
+      const post = solidOf(w.world, tool)?.solid as { centre: number[]; size: number[] };
+      const hook = postHook(w.world, tool) as PostHook;
+      const pose = foundPose(w.world, tool);
+      const ring = gripPoint(w.world, tool, pose);
+      expect(hook.size).toEqual(n.postHookM);
+      // The ring hangs on it: the thing's top is at the hook's underside, under its length, and the hook
+      // reaches from the side of the post out to over the middle of the thing or past it.
+      expect(hook.centre[1] - hook.size[1] / 2).toBeCloseTo(ring[1], 9);
+      const side = Math.max(post.size[0], post.size[2]) / 2;
+      const outOf = (p: readonly number[]): number => Math.hypot(p[0] - post.centre[0], p[2] - post.centre[2]);
+      expect(outOf(hook.centre) - hook.size[2] / 2).toBeCloseTo(side, 9);
+      expect(outOf(hook.centre) + hook.size[2] / 2).toBeGreaterThanOrEqual(outOf(ring) - 1e-9);
+      // It points from the post to the thing: the post's middle, the hook's and the ring lie on one line of the plan.
+      expect((hook.centre[0] - post.centre[0]) * (ring[2] - post.centre[2]) - (hook.centre[2] - post.centre[2]) * (ring[0] - post.centre[0])).toBeCloseTo(0, 9);
+      expect((hook.centre[0] - post.centre[0]) * (ring[0] - post.centre[0]) + (hook.centre[2] - post.centre[2]) * (ring[2] - post.centre[2])).toBeGreaterThan(0);
+      // Drawn once, a grey stand-in of the hands, where the place has it, turned with the thing that hangs on it.
+      const hookOf = (walk: Walk) => drawn(walk).filter((x) => x.part === partOf('postHook'));
+      const before0 = hookOf(w);
+      expect(before0.length).toBe(hung.length);
+      expect(before0[hung.indexOf(tool)].shape).toEqual({ kind: 'box', size: n.postHookM });
+      expect(before0[hung.indexOf(tool)].pose.p).toEqual(hook.centre);
+      expect(before0[hung.indexOf(tool)].pose.q).toEqual(pose.q);
+      // It hides: the way from the walker's eyes at the reading place to a point just behind the hook passes
+      // through it, and the way to a point over the hook does not.
+      const eyes = readFrom(w.world, tool);
+      const behind: Vec3 = [hook.centre[0] + (hook.centre[0] - eyes[0]) / 100, hook.centre[1] + (hook.centre[1] - eyes[1]) / 100, hook.centre[2] + (hook.centre[2] - eyes[2]) / 100];
+      expect(before(w.world, tool, [], eyes, behind)).toContain(hookName(tool));
+      expect(before(w.world, tool, [], eyes, [behind[0], behind[1] + hook.size[1] * 4, behind[2]])).not.toContain(hookName(tool));
+      // The words of every thing that waits there stand clear of it from where they are read.
+      for (const other of carried(w)) {
+        const m = w.hands.messages.find((x) => x.thing === other.id && x.showing) as Message;
+        const from = readFrom(w.world, other);
+        const stands = takeWords(w.world, other, m.text, carried(w), from);
+        for (const p of linePoints(w.world, stands.at, from, m.text, stands.letterHeightM)) expect(before(w.world, other, carried(w), from, p), `${m.id} behind`).toEqual([]);
+      }
+    }
+    // The hook stays on the post when its thing is taken.
+    dock(w);
+    const [tool] = hung;
+    const was = drawn(w).filter((x) => x.part === partOf('postHook'));
+    grip(w, sources.config.hands.items[tool.id as keyof typeof sources.config.hands.items].hand as HandName, tool.id);
+    expect(w.table.tools[tool.id]).toBe('hand');
+    expect(drawn(w).filter((x) => x.part === partOf('postHook'))).toEqual(was);
+    expect(faultsOf(drawing.draw(w.hands, w.state.tick, w.world), units)).toEqual([]);
   });
 
   it('lies on the floor under the hand that let it go, stays there, and is picked up by a hand that closes on it', () => {
