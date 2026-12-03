@@ -10,7 +10,7 @@ import { configPaths as walkPaths } from '../../src/walk/config-paths.ts';
 import type { TickEvent, TickInputs, World } from '../../src/walk/contract.ts';
 import type { WalkConfig } from '../../src/walk/sources.ts';
 import { makeState, makeWorld, stillInputs } from '../../src/walk/state.ts';
-import { actsIn, drawn, handAt, lastStateOf, pathFaults, pathOf, SEED, sources, stateIn, statesOnTheWay, swing, tick, walkTo, world } from './checks.ts';
+import { actsIn, drawn, handAt, lastStateOf, pathFaults, pathOf, refusedIn, SEED, sources, stateIn, statesOnTheWay, swing, tick, walkTo, world } from './checks.ts';
 
 const NEAR = configPaths.filter((p) => /^units\.[^.]+\.build$/.test(p)).map((p) => p.split('.')[1]);
 
@@ -93,6 +93,7 @@ describe('the near half of the route', () => {
           }
         }
         expect(actsIn(events), stateId).toEqual([]);
+        expect(refusedIn(events), stateId).toEqual([]);
       }
     }
     expect(reaches).toBeGreaterThan(0);
