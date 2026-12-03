@@ -15,8 +15,8 @@ let server;
 let launched;
 const open = [];
 
-async function openAt(query, init) {
-  const { context, page } = await openPage(launched.browser, SIZE);
+async function openAt(query, init, size = SIZE) {
+  const { context, page } = await openPage(launched.browser, size);
   open.push(context);
   const said = [];
   page.on('console', (m) => {
@@ -157,6 +157,123 @@ describe('the page in capture mode', () => {
     await expect(page.evaluate(() => window.showcase.setDiagnostic('light'))).rejects.toThrow(/not built/);
     await expect(page.evaluate(() => window.showcase.setDiagnostic('no-such-view'))).rejects.toThrow();
     await expect(page.evaluate(() => window.showcase.still('no-such-view'))).rejects.toThrow(/not a view/);
+  });
+});
+
+/** Where the canvas lies in the window, in CSS pixels, with its buffer and the window's own size. */
+async function canvasInWindow(page) {
+  return page.evaluate(() => {
+    const canvas = document.getElementById('view');
+    const r = canvas.getBoundingClientRect();
+    const info = window.showcase.info();
+    return {
+      box: [r.left, r.top, r.width, r.height],
+      buffer: [canvas.width, canvas.height],
+      window: [window.innerWidth, window.innerHeight],
+      ratio: window.devicePixelRatio,
+      format: info.format,
+      fills: info.window.fills,
+    };
+  });
+}
+
+describe('the page in a window', () => {
+  for (const size of [{ width: 1356, height: 848 }, { width: 800, height: 600 }]) {
+    it(`fills a window of ${size.width}x${size.height} in live mode, at the size it is shown, and again after a resize`, async () => {
+      const { page, said } = await openAt({ mode: 'live', tier: 'rough', stats: '1' }, undefined, size);
+      await page.evaluate(() => window.showcase.ready);
+      const first = await canvasInWindow(page);
+      expect(first.window).toEqual([size.width, size.height]);
+      expect(first.box).toEqual([0, 0, size.width, size.height]);
+      // Drawn at the size it is shown: buffer pixels are CSS pixels times the device pixel ratio. Nothing is stretched.
+      expect(first.buffer).toEqual([size.width * first.ratio, size.height * first.ratio]);
+      expect(first.format).toEqual({ name: 'window', width: first.buffer[0], height: first.buffer[1] });
+      expect(first.fills).toBe(true);
+      // The picture is a picture: more than a few colours across the whole window, read from the page as shown.
+      const shot = await page.screenshot({ type: 'png' });
+      expect(shot.length).toBeGreaterThan(20000);
+
+      const next = { width: size.height, height: size.width - 200 };
+      await page.setViewportSize(next);
+      await page.waitForFunction((n) => document.getElementById('view').width === n.width && document.getElementById('view').height === n.height, next);
+      const second = await canvasInWindow(page);
+      expect(second.box).toEqual([0, 0, next.width, next.height]);
+      expect(second.buffer).toEqual([next.width, next.height]);
+      // A frame is drawn in the new buffers, with the camera's shape following the window.
+      await page.waitForFunction((n) => document.getElementById('stats').textContent.includes(` ${n.width}x${n.height} `), next);
+      await expect(page.evaluate(() => window.showcase.setFormat('preview'))).rejects.toThrow(/follows the window/);
+      expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
+      // A page that draws on its own is closed when its test ends: it would keep the graphics side busy for the tests after it.
+      await page.context().close();
+    });
+  }
+
+  it('fills the window when the page is opened with no parameters', async () => {
+    const { page } = await openAt({}, undefined, { width: 640, height: 400 });
+    const got = await canvasInWindow(page);
+    expect(got.box).toEqual([0, 0, 640, 400]);
+    expect(got.buffer).toEqual([640, 400]);
+    expect(await page.evaluate(() => window.showcase.info().mode)).toBe('live');
+    await page.context().close();
+  });
+
+  it('keeps a capture at its fixed size: centred and fitted inside the window, never larger than its own pixels', async () => {
+    const { page } = await openAt({ mode: 'capture', tier: 'rough' }, undefined, { width: 800, height: 600 });
+    await page.evaluate(() => window.showcase.ready);
+    const fitted = await canvasInWindow(page);
+    // The preview format, 1280x720, in a window of 800x600: reduced to 800x450 and centred.
+    expect(fitted.buffer).toEqual([1280, 720]);
+    expect(fitted.fills).toBe(false);
+    expect(fitted.box).toEqual([0, 75, 800, 450]);
+    await page.evaluate(() => window.showcase.setFormat({ width: 320, height: 180 }));
+    const small = await canvasInWindow(page);
+    expect(small.buffer).toEqual([320, 180]);
+    expect(small.box).toEqual([240, 210, 320, 180]);
+  });
+});
+
+/** Makes the graphics side report one refused call, once, after the page has started. */
+function refuseOneCall() {
+  const real = WebGL2RenderingContext.prototype.getError;
+  window.refuseNext = false;
+  WebGL2RenderingContext.prototype.getError = function getError() {
+    if (window.refuseNext) {
+      window.refuseNext = false;
+      return this.INVALID_OPERATION;
+    }
+    return real.call(this);
+  };
+}
+
+describe('a call the graphics side refused', () => {
+  it('is thrown by the frame in capture, as before', async () => {
+    const { page } = await openAt({ mode: 'capture', tier: 'rough' }, refuseOneCall);
+    await page.evaluate(async (size) => {
+      await window.showcase.ready;
+      window.showcase.setFormat(size);
+    }, SIZE);
+    await page.evaluate(async (t) => {
+      await window.showcase.loadTake(t);
+      await window.showcase.frame(0);
+    }, TAKE);
+    await expect(page.evaluate(() => {
+      window.refuseNext = true;
+      return window.showcase.frame(1);
+    })).rejects.toThrow(/refused a call.*WebGL error 0x502/);
+  });
+
+  it('stops the drawing in a window and says so on the page, after a resize too', async () => {
+    const { page } = await openAt({ mode: 'live', tier: 'rough' }, refuseOneCall, { width: 480, height: 320 });
+    await page.evaluate(() => window.showcase.ready);
+    await page.evaluate(() => { window.refuseNext = true; });
+    await page.setViewportSize({ width: 400, height: 300 });
+    await page.waitForFunction(() => {
+      const el = document.getElementById('notice');
+      return el && !el.hidden && /refused a call/.test(el.textContent);
+    });
+    const notice = await page.evaluate(() => document.getElementById('notice').textContent);
+    expect(notice).toMatch(/stopped drawing.*WebGL error 0x502/);
+    await page.context().close();
   });
 });
 
