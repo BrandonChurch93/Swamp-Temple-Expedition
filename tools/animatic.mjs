@@ -44,7 +44,9 @@ const CHUNK = 12;
 // Its quality is found by trying: from the cut's own QUALITY in steps of `step` towards `roughest` until a
 // file comes under the limit, then in steps of `smallStep` between the last that was over and that one.
 // The finest quality tried that comes under the limit is kept; past `roughest` the tool gives up.
-const PAGE = { mark: 'Page Copy', roughest: 40, step: 1, smallStep: 0.25 };
+// preset is the encoder's preset for the copy alone: slower than the cut's own, because it was MEASURED
+// on the frames of the rough cut of Dec 2, 2026, to lose less and to give a smaller file at the same quality.
+const PAGE = { mark: 'Page Copy', preset: 'veryslow', roughest: 40, step: 1, smallStep: 0.25 };
 // What every encode of the frames goes through first: to the colours and the pixel format of the file.
 const FILTER = 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p';
 
@@ -220,7 +222,7 @@ if (measured.audioStreams !== 0) faults.push(`the file has ${measured.audioStrea
 if (!measured.moovFirst) faults.push('the moov box does not stand before the mdat box');
 if (Math.abs(measured.seconds - checked.body.seconds) > 1 / preview.fps) faults.push(`the file is ${measured.seconds} s long; the cut list is ${checked.body.seconds} s`);
 
-// The copy for the page: made from the kept frames, with the cut's own encoder settings but for the quality.
+// The copy for the page: made from the kept frames, with the cut's own encoder settings but for the quality and the preset.
 let pageCopy = null;
 if (wantsPage) {
   const cutBytes = statSync(file).size;
@@ -230,7 +232,7 @@ if (wantsPage) {
     const got = cutBytes < pageLimit ? null : makePageCopy({
       file: pageFile, limitBytes: pageLimit, want, measure: measureFilm, finerThanAll: QUALITY,
       qualities: qualitySteps(QUALITY, PAGE.roughest, PAGE.step), between: (finer, rougher) => qualitiesBetween(finer, rougher, PAGE.smallStep),
-      encode: (quality, to) => { encodeFromFrames({ frames: keptFrames, quality, to, encode: ENCODE }); console.log(`animatic: the copy for the page at quality ${quality}: ${statSync(to).size} bytes (the limit is ${pageLimit}).`); },
+      encode: (quality, to) => { encodeFromFrames({ frames: keptFrames, quality, to, encode: { ...ENCODE, preset: PAGE.preset } }); console.log(`animatic: the copy for the page at quality ${quality}: ${statSync(to).size} bytes (the limit is ${pageLimit}).`); },
     });
     // A cut that is under the limit itself is its own copy, byte for byte: nothing is lost.
     if (!got) copyFileSync(file, pageFile);

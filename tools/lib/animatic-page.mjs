@@ -107,7 +107,7 @@ export async function writeToAll(sinks, buffer) {
   if (full.length) await Promise.all(full.map((sink) => new Promise((resolve) => sink.once('drain', resolve))));
 }
 
-/** One encode of the kept frames at `quality` (-crf), with the cut's own encoder settings, to `to`. */
+/** One encode of the kept frames at `quality` (-crf), with the encoder settings of `encode` ({ preset, threads, x264 }), to `to`. */
 export function encodeFromFrames({ frames, quality, to, encode }) {
   execFileSync('ffmpeg', [
     '-v', 'error', '-y', '-i', frames, '-an', '-c:v', 'libx264', '-preset', encode.preset, '-crf', String(quality),
