@@ -619,13 +619,15 @@ def make_objects(sh, bones):
         for li in poly.loop_indices: uv.data[li].uv = sh.uv[me.loops[li].vertex_index]
     me.materials.append(mat)
     # The kinds with a material of their own (the lead, Dec 3, 2026, 11:18 AM MT: teeth and eyes), each a plain colour in the working render.
-    own = list(PR['material']['own'])
+    # --materials one: the file as it is handed in while the lead's ruling on a second material is owed (his notes of Dec 3, 2026, 11:35 AM and 12:44 PM MT):
+    # every face wears the body's one material, and the working names stay in proportions.json.
+    own = [] if flag('materials') == 'one' else list(PR['material']['own'])
     for kind in own:
         m = bpy.data.materials.new(PR['material']['own'][kind]['name']); m.use_nodes = True
         m.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (*PR['material']['own'][kind]['clay'], 1)
         m.node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value = PR['material']['own'][kind]['rough01']
         me.materials.append(m)
-    for poly, kind in zip(me.polygons, sh.m): poly.material_index = 0 if kind is None else 1 + own.index(kind)
+    for poly, kind in zip(me.polygons, sh.m): poly.material_index = 0 if kind not in own else 1 + own.index(kind)
     me.update()
     if len(me.vertices) != len(sh.v): raise RuntimeError('the mesh does not hold the points as they were built')
     skin_ob = bpy.data.objects.new(UNIT, me)
