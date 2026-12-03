@@ -19,13 +19,13 @@ For the builders of `src/scenes/`, `src/hands/` and `src/creatures/`. Written by
    - `waters`: `contract.ts` 95 to 96 (`Water`). Water that stands. With his feet in it he wades at `walk.wadeSpeedMps`.
 5. **The places.** `contract.ts` 97 to 98 (`Place`): where a state of the table is, seen from above. A going with no
    thing happens at the tick his feet stand in a place of the state it leads to; a state with no place is never walked
-   into. Not so the step back of the fight (`WALK.md`, area 6): his feet tell it. The states that need a place:
+   into. Not so the step back of the fight and the head under water: his feet and his eyes tell them. States that need one:
    - landing: `landing.dock`, `landing.run`. Boardwalk: `boardwalk.curtain`, `boardwalk.end`. Crossing:
      `crossing.water`, `crossing.shallows`, `crossing.climb`. Causeway: `causeway.flight`, `causeway.vines`.
    - gate: `gate.vines`, `gate.socket`, `gate.backCauseway`, `gate.backFlight`, `gate.backShallows`.
    - log run: `logrun.sill`, `logrun.logs`, `logrun.logs1`, `logrun.logs2`, `logrun.past`.
-   - roots: `roots.opening`, `roots.thin`, `roots.curtains`, `roots.murals`, `roots.rears`, `roots.far`, `roots.backInLogRun`.
-   - flooded room: `flooded.under`, and the ledge once for each count: `flooded.foot`, `flooded.catch1`,
+   - roots: `roots.thin`, `roots.curtains`, `roots.murals`, `roots.rears`, `roots.far`, `roots.backInLogRun`.
+   - flooded room, the ledge once for each count of catches that hold: `flooded.foot`, `flooded.catch1`,
      `flooded.catch2`, `flooded.catch3`, `flooded.open` (one shape, five places).
    - side room: `sideroom.cellFoot`, `sideroom.cellCatch1`, `sideroom.cellCatch2`, `sideroom.cellCatch3`,
      `sideroom.cell` (one shape, five places). Heart: `heart.chamber`, `heart.altar`.
@@ -73,8 +73,8 @@ The walk itself reports only the goings that name no thing (point 5) and the dan
 ## What a system may call
 
 - `timing.ts`: `spiderDropTicks(world)`, to the spider's next drop; `standingRiseMps(world, room)` and `waterNext(world,
-  surfaceYM, eyesYM, gainedM, riseMps)`, a room's water one tick on; `cueTimesInTicks`, `beatTicks`: the swarm's, the tap's,
-  the stand-off's times; `beginsWalk(world, before)`: the one tick for the cues of the start, set off by who draws their source.
+  surfaceYM, eyesYM, gainedM, riseMps)`, a room's water one tick on; `cueTimesInTicks`, `beatTicks`, `changeTicks(world, act)`:
+  the swarm's, the tap's, the stand-off's and a mechanism's times; `beginsWalk(world, before)`: the one tick for the cues of the start.
 - `words.ts`: `wordsPlace(numbers, thing, eyes, atShutWay)`, where the words of a dropped thing stand.
 - `logline.ts`: `logRunOf(sources)`, `swingAt(swing, log, seconds)`, `logShape(log, spikeReachM, acrossM)`: the swing and
   the shape that `logs.test.ts` passes. It takes the unit's own logs once a system hands in a `touch` shape in the log run.

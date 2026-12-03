@@ -110,8 +110,12 @@ describe('the pick-up messages read on the built page, in the desktop view', () 
         return [size.width / 2 + (perM * v[0]) / -v[2], size.height / 2 - (perM * v[1]) / -v[2]];
       };
       const [cx, cy] = inFrame(at);
-      const capitalPx = (perM * config.engine.wordsLetterHeightM) / far;
-      const halfPx = (perM * lineLengthM(node.world, text)) / 2 / far;
+      // The height of a capital as the state has it for this line: the engine's, or less nearer than reading distance.
+      const letterM = wordsOf(state).letterHeightM;
+      expect(letterM).toBeGreaterThan(0);
+      expect(letterM).toBeLessThanOrEqual(config.engine.wordsLetterHeightM);
+      const capitalPx = (perM * letterM) / far;
+      const halfPx = (perM * lineLengthM(node.world, text, letterM)) / 2 / far;
       // The whole line is inside the frame, with a capital's height to spare all round.
       expect(cx - halfPx - capitalPx, `${id} left`).toBeGreaterThan(0);
       expect(cx + halfPx + capitalPx, `${id} right`).toBeLessThan(size.width);
@@ -151,7 +155,7 @@ describe('the pick-up messages read on the built page, in the desktop view', () 
       const [lettersAre, groundIs] = [middle(letters), middle(ground)];
       expect(lettersAre, `${id}: letters ${lettersAre} on ground ${groundIs}`).toBeGreaterThan(groundIs);
       const record = {
-        message: id, text, tick: state.tick, eyes: state.walker.head.p, at, distanceM: far,
+        message: id, text, tick: state.tick, eyes: state.walker.head.p, at, distanceM: far, letterHeightM: letterM,
         capitalPx, lettersHighPx: highPx, lineFromPx: left, lineToPx: right, lettersBrightness: lettersAre, groundBrightness: groundIs,
         groundDarkest: Math.min(...ground), groundBrightest: Math.max(...ground), contrast: (lettersAre + 0.05) / (groundIs + 0.05), still: `${id}.png`,
       };
@@ -181,8 +185,10 @@ describe('the pick-up messages read on the built page, in the desktop view', () 
       const record = await lookAndRead(id, item.take, [walk], tickOf(frame), state);
       // At reading distance, within what he walks between two frames.
       expect(Math.abs(record.distanceM - read), `${id} is ${record.distanceM} m from the eyes`).toBeLessThanOrEqual(step);
-      // The engine's own sum of a capital at reading distance is the same size, as near as the distance is.
-      expect(Math.abs(record.capitalPx / info.words.capitalPxAtReadDistance - 1)).toBeLessThanOrEqual(step / read);
+      // The engine's own sum of a capital at reading distance is the same size, and no larger: nearer than
+      // reading distance the state makes the letters smaller by as much as the words are nearer.
+      expect(record.capitalPx / info.words.capitalPxAtReadDistance).toBeCloseTo(1, 9);
+      expect(record.letterHeightM).toBeCloseTo((config.engine.wordsLetterHeightM * record.distanceM) / read, 12);
       records.push(record);
     }
 

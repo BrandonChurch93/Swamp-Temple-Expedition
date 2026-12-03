@@ -140,6 +140,10 @@ function bedRoomM(world: World, lines: readonly WaterLine[], size: Vec3, liftM: 
 
 const made = new WeakMap<World, AlligatorNumbers>();
 
+/** Where the two lines of the escape stand among the lines: after the line of the way in, the entry's `line` and then its `line_2` (world/layout.json). */
+const FIRST_LINE = 1;
+const SECOND_LINE = 2;
+
 /** Every number of the alligator, read once for a world. */
 export function alligatorNumbers(world: World): AlligatorNumbers {
   const kept = made.get(world);
@@ -182,7 +186,8 @@ export function alligatorNumbers(world: World): AlligatorNumbers {
     size,
     liftM,
     lines,
-    scatterLines: [1, 2],
+    // The big one moves off along the second line of the escape, which starts where the way in left it lying, turned end for end (kit/addenda/008, rule 6); the other along the first.
+    scatterLines: [SECOND_LINE, FIRST_LINE],
     passAtM,
     brokenEnd,
     beats,

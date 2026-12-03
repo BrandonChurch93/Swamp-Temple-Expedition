@@ -51,6 +51,8 @@ export interface WalkBuild {
 
 /** The config as the table reads it. */
 export type WalkConfig = ShowcaseConfig & {
+  /** A unit's own numbers, each the build's starting number (config, units.<unit>.build): the table reads the times of UNIT_SECONDS (table.ts). */
+  units: Record<string, { build?: Record<string, unknown> }>;
   danger: { flashSeconds: number; returnCue: string; causes: DangerCause[] };
   walk: {
     eyeHeightM: number; bodyWidthM: number; walkSpeedMps: number; wadeSpeedMps: number; runSpeedMps: number;

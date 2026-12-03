@@ -14,8 +14,10 @@ import type { ActRow, WalkTable } from '../../walk/types.ts';
 import { areaOf, boundsOf, boxBetween, follow, kept, groundOf, METHOD, partId, report, routeAreas, slotAt, thingActs, thingsNamed, thingsOf, walkShape, walkedInto, type FarArea, type Mechanism, type OwnPart, type Reach, type Seen, type Thing } from '../logrun/blockout.ts';
 import { GRIPPING } from '../logrun/takes.ts';
 import { placesOf as heartPlaces } from '../heart/system.ts';
+import { alongOf, lengthOf, pointAlong, UNIT, wayOut } from './way.ts';
+import { sunkAtMake, sunkAtTick } from './sinking.ts';
 
-export const UNIT = 'escape';
+export { alongOf, lengthOf, pointAlong, UNIT, wayOut };
 
 /** The escape's own numbers in the config: `units.escape.build`. */
 interface EscapeBuild { boatSpeedMps: number; blockFallSeconds: number }
@@ -29,40 +31,6 @@ const buildOf = (sources: WalkSources): EscapeBuild => (sources.config.units as 
  * release and the boarding that the wave's front has reached (it never runs back).
  */
 export interface EscapeSlot extends Seen { water: number; surfaceYM: number; alongM: number; boatM: number; fell: string[]; fallen: number[]; waveShare: number }
-
-const flat = (a: readonly number[], b: readonly number[]): number => Math.hypot(a[0] - b[0], a[2] - b[2]);
-
-/** How far along a line of points, seen from above, the point of the line nearest to `p` lies. */
-export function alongOf(line: readonly (readonly number[])[], p: readonly number[]): number {
-  let [best, at, before] = [Infinity, 0, 0];
-  for (let i = 0; i + 1 < line.length; i += 1) {
-    const [a, b] = [line[i], line[i + 1]];
-    const length = flat(a, b);
-    const share = length === 0 ? 0 : Math.max(0, Math.min(1, ((p[0] - a[0]) * (b[0] - a[0]) + (p[2] - a[2]) * (b[2] - a[2])) / (length * length)));
-    const far = Math.hypot(p[0] - (a[0] + (b[0] - a[0]) * share), p[2] - (a[2] + (b[2] - a[2]) * share));
-    if (far < best) [best, at] = [far, before + share * length];
-    before += length;
-  }
-  return at;
-}
-
-/** The point of a line of points that lies `m` metres along it, seen from above; the line's own heights between. */
-export function pointAlong(line: readonly (readonly number[])[], m: number): Vec3 {
-  let left = Math.max(0, m);
-  for (let i = 0; i + 1 < line.length; i += 1) {
-    const [a, b] = [line[i], line[i + 1]];
-    const length = flat(a, b);
-    if (left <= length && length > 0) { const s = left / length; return [a[0] + (b[0] - a[0]) * s, a[1] + (b[1] - a[1]) * s, a[2] + (b[2] - a[2]) * s]; }
-    left -= length;
-  }
-  const end = line[line.length - 1];
-  return [end[0], end[1], end[2]];
-}
-
-export const lengthOf = (line: readonly (readonly number[])[]): number => line.slice(1).reduce((sum, p, i) => sum + flat(line[i], p), 0);
-
-/** The way out, as the layout's path of the escape has it. */
-export const wayOut = (sources: WalkSources): number[][] => kept(sources, 'the way out', () => areaOf(sources, UNIT).path.map((x) => x.p));
 
 /**
  * A room of the escape: an obstacle of world/layout.json for the area, with the table's set-back row of the same
@@ -376,7 +344,7 @@ export function placesOf(sources: WalkSources, table: WalkTable): Place[] {
 export const system: System<EscapeSlot> = {
   name: UNIT,
   ground: (sources): Ground => groundOf(sources, UNIT, placesOf(sources, buildWalkTable(sources))),
-  make: (at) => ({ ...slotAt(mechanism, at.world, at.seed, at.table.at), alongM: alongOf(wayOut(at.world.sources), at.walker.feet) }),
+  make: (at) => sunkAtMake({ ...slotAt(mechanism, at.world, at.seed, at.table.at), alongM: alongOf(wayOut(at.world.sources), at.walker.feet) }, at),
   step(before, tick) {
     const world = tick.world;
     let slot = follow(mechanism, before, world, tick.table().at);
@@ -393,7 +361,7 @@ export const system: System<EscapeSlot> = {
     const fallen = slot.fallen.some((f) => f < 1) ? slot.fallen.map((f) => (f + perTick >= 1 - 1e-9 ? 1 : f + perTick)) : slot.fallen;
     const wave = travellers(world).find((t) => t.inRoom < 0);
     const waveShare = wave && at === boarding(world.sources, world.table).from ? waveFront({ alongM, waveShare: slot.waveShare }, world, wave.thing).share : slot.waveShare;
-    return { ...slot, surfaceYM, alongM, boatM, fallen, waveShare };
+    return sunkAtTick({ ...slot, surfaceYM, alongM, boatM, fallen, waveShare }, before, tick);
   },
   moving(slot, _tick, world) {
     const step = slot.boatM === 0 ? stepOn(world) : null;

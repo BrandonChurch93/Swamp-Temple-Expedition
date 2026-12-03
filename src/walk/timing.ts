@@ -29,6 +29,19 @@ export function beatTicks(world: World, creature: string, does: number): number 
   return null;
 }
 
+/**
+ * The ticks the change takes that an act of the table sets off, where a mechanism's row carries its length (the far
+ * door's sinking from the last catch, the fall of the hall's blocks from the walker's coming in); null where none
+ * does. `act` is the id of the act's row. The longest, where the act sets off more than one that has a length.
+ */
+export function changeTicks(world: World, act: string): number | null {
+  let seconds: number | null = null;
+  for (const area of world.table.areas) {
+    for (const m of area.mechanisms) if (m.lastsSeconds !== undefined && m.setOffBy.includes(act)) seconds = Math.max(seconds ?? 0, m.lastsSeconds);
+  }
+  return seconds === null ? null : Math.round(seconds * world.sources.config.clock.tickHz);
+}
+
 /** The ticks after the walker's return at which the spider drops again. */
 export function spiderDropTicks(world: World): number {
   return Math.round(world.sources.config.walk.build.spiderDropAfterReturnSeconds * world.sources.config.clock.tickHz);
