@@ -274,7 +274,8 @@ function placed(world: World, rig: WalkerPart['rig'], inputs: Pick<TickInputs, '
   const head = inWorld(inputs.head, rig);
   const feet: Vec3 = [head.p[0], rig.p[1], head.p[2]];
   const waterYM = waterAt(waters, feet[0], feet[2]);
-  const wet = waterYM !== null && waterYM > feet[1];
+  // In water only where it stands over the floor: a sheet whose surface lies at the floor he stands on wets nobody.
+  const wet = waterYM !== null && waterYM > feet[1] + EPS_M;
   const sb = rowAt(indexOf(world), rest.table.at);
   return {
     rig: { p: [...rig.p], yawDeg: rig.yawDeg },
