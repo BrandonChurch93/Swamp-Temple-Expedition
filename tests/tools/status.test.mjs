@@ -82,6 +82,25 @@ describe('status: the screenshots', () => {
     expect(record.notes.join(' ')).toContain('is not a PNG');
   });
 
+  it('names a stand-in scene as one, and passes over the same picture twice', () => {
+    still('view-boardwalk.test.png', ramp(640, 360, 10), 10);
+    writeFileSync(join(root, STILLS_DIR, 'view-boardwalk.test.json'), JSON.stringify({ diagnostic: null, drawn: { standIn: true, standsInFor: 'boardwalk.test', scene: 'testscene' } }));
+    still('view-testscene.png', ramp(640, 360, 20), 20);
+    writeFileSync(join(root, STILLS_DIR, 'view-testscene.json'), JSON.stringify({ diagnostic: null, drawn: { standIn: true, standsInFor: null, scene: 'testscene' } }));
+    still('twin.png', ramp(640, 360, 20), 30);
+    still('real.png', ramp(640, 360, 40), 40);
+    const { record, lines, printed } = run();
+    const shots = record.files.filter((f) => f.kind === 'screenshot');
+    expect(shots.map((f) => f.from.split('/').pop())).toEqual(['view-boardwalk.test.png', 'view-testscene.png', 'real.png']);
+    expect(shots.map((f) => Boolean(f.standIn))).toEqual([true, true, false]);
+    const attached = lines.find((l) => l.startsWith('Attached:'));
+    expect(attached).toContain('STAND-IN: the engine\'s test scene, in place of the view boardwalk.test, which is not built');
+    expect(attached).toContain('STAND-IN: the engine\'s test scene, not a place of the world');
+    expect(attached.match(/STAND-IN/g)).toHaveLength(2);
+    expect(printed.join('\n')).toContain('twin.png is byte for byte');
+    expect(printed.join('\n')).toContain('2 of the 3 screenshots show the engine\'s test scene standing in');
+  });
+
   it('draws nothing and still gives the lines when there is no still', () => {
     const { record, lines } = run();
     expect(record.files).toEqual([]);

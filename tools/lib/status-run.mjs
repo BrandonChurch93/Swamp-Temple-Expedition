@@ -46,9 +46,21 @@ export function runStatus({ flags, config, root, read, code, time }) {
   }).map((path) => ({ path, mtimeMs: statSync(at(path)).mtimeMs }));
   const files = [];
   let n = 0;
-  for (const still of newest(stills, count)) {
+  for (const still of newest(stills, stills.length)) {
+    if (n >= count) break;
     const size = pngSize(readFileSync(at(still.path)));
     if (!size) { notes.push(`${still.path} is not a PNG and is left out`); continue; }
+    // The same picture twice tells nothing: a still whose bytes equal one already taken is passed over.
+    const fromSha256 = sha256OfFile(at(still.path));
+    const twin = files.find((f) => f.fromSha256 === fromSha256);
+    if (twin) { notes.push(`${still.path} is byte for byte ${twin.from} and is left out`); continue; }
+    // What the engine says it drew, from the still's record: a stand-in scene is named as one in the lines.
+    let standIn = null;
+    try {
+      const record = JSON.parse(own(still.path.replace(/\.png$/i, '.json')) || own(`${still.path}.json`) || 'null');
+      const drew = record && typeof record.drawn === 'object' && record.drawn ? record.drawn : record;
+      if (drew && drew.standIn) standIn = { scene: drew.scene ?? null, standsInFor: drew.standsInFor ?? null };
+    } catch { standIn = null; }
     n += 1;
     const to = reducedSize(size.width, size.height, longestEdgePx);
     const file = `${OUT}/${screenshotName(config, n, basename(still.path), to.width, to.height)}`;
@@ -63,7 +75,7 @@ export function runStatus({ flags, config, root, read, code, time }) {
       notes.push(`${still.path}: the reduced picture is not ${to.width}x${to.height} and is left out`);
       continue;
     }
-    files.push({ kind: 'screenshot', file, from: still.path, fromSize: `${size.width}x${size.height}`, size: `${made.width}x${made.height}`, reduced: to.reduced, sha256: sha256OfFile(at(file)), fromSha256: sha256OfFile(at(still.path)) });
+    files.push({ kind: 'screenshot', file, from: still.path, fromSize: `${size.width}x${size.height}`, size: `${made.width}x${made.height}`, reduced: to.reduced, sha256: sha256OfFile(at(file)), fromSha256, standIn });
   }
 
   // 2. The newest finished preview video. A file ffprobe cannot read to its end is still being written: it is passed over, not waited for.
@@ -89,11 +101,13 @@ export function runStatus({ flags, config, root, read, code, time }) {
   const status = statusLines({
     progress, buildOrder: read('kit/08-BUILD-ORDER.md') || '', config, time,
     landed: typeof flags.landed === 'string' ? flags.landed : null,
-    attached: files.map((f) => basename(f.file)), counts: { stills: stills.length, previews }, ledger: read('audio/LEDGER.csv'), code,
+    attached: files.map((f) => `${basename(f.file)}${f.standIn ? ` (STAND-IN: the engine's test scene${f.standIn.standsInFor ? `, in place of the view ${f.standIn.standsInFor}, which is not built` : ', not a place of the world'})` : ''}`), counts: { stills: stills.length, previews }, ledger: read('audio/LEDGER.csv'), code,
   });
   writeText(at(`${OUT}/status.txt`), status.lines.join('\n'));
   const shots = files.filter((f) => f.kind === 'screenshot').length;
   if (shots < count) notes.push(`${shots} of ${count} screenshots: ${stills.length === 0 ? `no still is in ${folders.join(', ')} yet` : `only ${shots} stills are in ${folders.join(', ')}`} (npm run still draws them; status draws none)`);
+  const standIns = files.filter((f) => f.standIn).length;
+  if (standIns) notes.push(`${standIns} of the ${shots} screenshots show the engine's test scene standing in; none of them shows a place of the world`);
   if (!preview) notes.push(`no finished preview video named "${config.export.files.preview}" is under out/work/ or deliver/ yet`);
   if (!status.live.address) notes.push('the "Live address:" line of kit/PROGRESS.md names no address yet');
   const record = makeRecord('status', { screenshots: { wanted: count, longestEdgePx, found: stills.length, gathered: shots, from: folders }, preview: preview ? preview.path : null, liveAddress: status.live, decision: status.decision, files, notes, lines: status.lines });
