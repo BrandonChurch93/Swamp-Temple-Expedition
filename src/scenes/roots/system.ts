@@ -8,7 +8,7 @@ import { actsFrom } from '../../walk/step.ts';
 import type { WalkTable } from '../../walk/types.ts';
 import { areaOf, boundsOf, span, statesOf, withShared, type Thing } from '../logrun/blockout.ts';
 import { placesOf as logRunPlaces } from '../logrun/system.ts';
-import { goneMechanism, goneSystem, takesOf, type GoneSlot } from '../logrun/takes.ts';
+import { goneMechanism, goneReach, goneSystem, takesOf, type GoneSlot } from '../logrun/takes.ts';
 
 export const UNIT = 'roots';
 
@@ -46,3 +46,5 @@ export const placesOf = (sources: WalkSources, table: WalkTable): Place[] => wit
 export type RootsSlot = GoneSlot;
 export const mechanism = goneMechanism(UNIT);
 export const system = goneSystem(UNIT, placesOf);
+/** What a hand or a tool can reach here as the slot stands, in the form of src/scenes/reach.ts. */
+export const reach = goneReach(UNIT);

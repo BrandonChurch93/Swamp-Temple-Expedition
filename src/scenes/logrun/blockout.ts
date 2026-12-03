@@ -17,6 +17,7 @@ export interface FarDoor { name: string; p: number[] | null; width: number | nul
 export interface FarArea extends Omit<LayoutArea, 'solids'> {
   solids: FarSolid[];
   doors?: FarDoor[];
+  floor_y?: number;
   water_level_y?: number;
   walk_keep_out?: { name: string; min: number[]; max: number[] }[];
   boat_from_index?: number;
