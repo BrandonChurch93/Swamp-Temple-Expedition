@@ -132,7 +132,15 @@ describe('the masks of a surface', () => {
   material.onBeforeCompile(shader as never, null as never);
 
   it('weigh the moss by the look file\'s number and darken a closed skin by its share', () => {
-    expect(shader.uniforms.uSfPatch.value.y).toBe(look.surfaces.mossMask01);
+    const first = look.surfaces.byName[surfaceNames(look)[0]];
+    expect(shader.uniforms.uSfPatch.value.y).toBe(look.surfaces.mossMask01 * first.mossMaskTimes);
+    // A surface that asks for more of the mask gets that many times the look's one weight, and no other surface does.
+    const more = surfaceNames(look).find((name) => look.surfaces.byName[name].mossMaskTimes !== first.mossMaskTimes);
+    expect(more).toBeDefined();
+    const other = { uniforms: {} as Record<string, { value: THREE.Vector4 }>, vertexShader: THREE.ShaderLib.standard.vertexShader, fragmentShader: THREE.ShaderLib.standard.fragmentShader };
+    surfaceMaterial(more as string, look, { seed: config.seed, waterY: 0, pass }, 'up').onBeforeCompile(other as never, null as never);
+    expect(other.uniforms.uSfPatch.value.y).toBe(look.surfaces.mossMask01 * look.surfaces.byName[more as string].mossMaskTimes);
+    expect(other.uniforms.uSfPatch.value.y).not.toBe(shader.uniforms.uSfPatch.value.y);
     expect(shader.uniforms.uSfWet.value.w).toBe(look.surfaces.hollowDarken01);
     // Red adds to the field the moss grows from, by that number.
     expect(shader.fragmentShader).toMatch(/sfField = [^;]*uSfPatch\.y \* sfMask\.r/);

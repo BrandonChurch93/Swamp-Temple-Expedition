@@ -61,6 +61,8 @@ export interface LookNumbers {
 /** One surface, by the name of its material: its two colours, its grain, its relief, its seams, and what grows on it. */
 export interface SurfaceNumbers {
   colour: Triple; darkColour: Triple; roughness01: number; grainM: readonly [number, number]; furrow01: number; reliefM: number; seamM: number; moss01: number; lichen01: number;
+  /** How many times the look's one weight of a model's moss mask counts on this surface (1: as everywhere). */
+  mossMaskTimes: number;
   /** How much of a metal it is, and the light it gives by itself (0 for everything but a flame and a firefly). */
   metal01: number; glow: number;
   /** What a maker's colour sheet is multiplied by on this surface. */
@@ -185,7 +187,7 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
     const s = byName.child(name);
     return {
       colour: s.triple('colour'), darkColour: s.triple('darkColour'), roughness01: s.number('roughness01'), grainM: s.pair('grainM'), furrow01: s.number('furrow01'),
-      reliefM: s.number('reliefM'), seamM: s.number('seamM'), moss01: s.number('moss01'), lichen01: s.number('lichen01'), metal01: s.number('metal01'), glow: s.number('glow'), sheetTint: s.triple('sheetTint'), through01: s.number('through01'), carried01: s.number('carried01'),
+      reliefM: s.number('reliefM'), seamM: s.number('seamM'), moss01: s.number('moss01'), mossMaskTimes: s.number('mossMaskTimes'), lichen01: s.number('lichen01'), metal01: s.number('metal01'), glow: s.number('glow'), sheetTint: s.triple('sheetTint'), through01: s.number('through01'), carried01: s.number('carried01'),
     };
   };
   const whole = (r: Reader, key: string, least: number): number => {

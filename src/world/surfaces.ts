@@ -253,7 +253,8 @@ export function surfaceMaterial(name: string | null, look: LookNumbers, facts: S
     uSfMoss: { value: new THREE.Vector3(...s.mossColour) },
     uSfLichen: { value: new THREE.Vector4(...s.lichenColour, s.lichenFarShare01) },
     uSfSheet: { value: new THREE.Vector4(...(n ? n.sheetTint : [1, 1, 1]), n ? n.through01 : 0) },
-    uSfPatch: { value: new THREE.Vector4(s.mossPatchM, s.mossMask01, s.lichenM, s.fineM) },
+    // The model's moss mask weighs by the look's one number, times the surface's own: a stone asks for more of it than a plank.
+    uSfPatch: { value: new THREE.Vector4(s.mossPatchM, s.mossMask01 * (n ? n.mossMaskTimes : 1), s.lichenM, s.fineM) },
     uSfMossWhere: { value: new THREE.Vector4(s.mossUp, s.mossLow, s.mossLowM, s.mossEdge) },
     uSfWet: { value: new THREE.Vector4(s.wetBandM, s.wetDarken01, s.wetRoughness01, s.hollowDarken01) },
     uSfTone: { value: new THREE.Vector4(s.furrowWidth01, s.plankVary01, s.seamWidth01, s.seamFaceSin) },
