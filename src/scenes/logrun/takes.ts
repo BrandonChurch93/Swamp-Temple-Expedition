@@ -11,7 +11,7 @@ import { buildWalkTable } from '../../walk/table.ts';
 import type { ActRow, WalkTable } from '../../walk/types.ts';
 import type { Reach as SceneReach, ReachOf } from '../reach.ts';
 import { lowered, sunkAtMake, sunkAtTick } from '../escape/sinking.ts';
-import { areaOf, boxBetween, creatureWords, kept, drawThings, follow, groundOf, grown, methodOf, partId, report, slotAt, thingActs, thingsNamed, thingsOf, walkShape, withMet, type Mechanism, type OwnPart, type Reach, type Seen, type Thing } from './blockout.ts';
+import { areaOf, boxBetween, creatureWords, kept, drawThings, follow, groundOf, grown, methodOf, partId, reachMarginM, report, slotAt, thingActs, thingsNamed, thingsOf, walkShape, withMet, type Mechanism, type OwnPart, type Reach, type Seen, type Thing } from './blockout.ts';
 import { BY_DANGER, BY_WALKER } from './words.ts';
 
 /** The words of the acts of gripping, which src/hands/ reports: the ruling's own list, point 1. */
@@ -137,8 +137,8 @@ export function goneMechanism(unit: string): Mechanism<GoneSlot> {
   };
 }
 
-/** How far beyond a thing a hand or a tool still reaches it: half the walker's width, until src/hands/ exports its shapes. */
-export const reachMarginM = (sources: WalkSources): number => sources.config.walk.bodyWidthM / 2;
+/** How far beyond a thing a hand or a tool still reaches it (./blockout.ts, from the config). */
+export { reachMarginM };
 
 /** What a hand or a tool reaches of the takes: every part that still stands, a little grown. */
 export function takeReaches(slot: GoneSlot, world: World, unit: string): Reach[] {

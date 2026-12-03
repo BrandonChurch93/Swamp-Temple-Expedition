@@ -10,7 +10,7 @@ import { actsFrom } from '../../walk/step.ts';
 import type { ActRow, WalkTable } from '../../walk/types.ts';
 import { topOf } from '../../walk/geometry.ts';
 import { sunkAtMake, sunkAtTick } from '../escape/sinking.ts';
-import { areaOf, boundsOf, boxBetween, follow, groundOf, grown, report, slotAt, span, stateRow, thingActs, thingsOf, withMet, type Mechanism, type Reach, type Seen, type Thing } from './blockout.ts';
+import { areaOf, boundsOf, boxBetween, follow, groundOf, grown, reachMarginM, report, slotAt, span, stateRow, thingActs, thingsOf, withMet, type Mechanism, type Reach, type Seen, type Thing } from './blockout.ts';
 
 import { inSceneForm } from './takes.ts';
 import type { ReachOf } from '../reach.ts';
@@ -85,7 +85,7 @@ export function reachOf(slot: LogRunSlot, world: World): Reach[] {
   const rope = ropeAct(world.table, sources);
   const swing = swingOf(sources);
   const roof = boundsOf(areaOf(sources, UNIT)).max[1];
-  const margin = sources.config.walk.bodyWidthM / 2;
+  const margin = reachMarginM(sources);
   return logsOf(sources).flatMap((log, i): Reach[] => {
     if (slot.down.includes(i)) return [];
     const hung = logShape(log.solid, swing.spikeReachM, 0);

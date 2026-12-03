@@ -25,7 +25,7 @@ import * as flooded from '../flooded/system.ts';
 import * as heart from '../heart/system.ts';
 import * as roots from '../roots/system.ts';
 import * as sideroom from '../sideroom/system.ts';
-import { areaOf, boundsOf, statesOf } from './blockout.ts';
+import { areaOf, boundsOf, farBuild, statesOf } from './blockout.ts';
 import { withHandAt } from './checks.ts';
 import * as logrun from './system.ts';
 import { BY_WALKER } from './words.ts';
@@ -55,7 +55,7 @@ function spied(systems: readonly System[], log: Said[]): System[] {
 const cfg = sources.config;
 const handsBuild = (cfg.hands as unknown as { build: { swingMinSpeedMps: number; lanternUpBelowEyesM: number; reachM: number; bladeThing: string; lightThing: string; sheathAtM: number[] } }).build;
 /** An arm: a hand is never further from the shoulder (a point below the eyes) than a step is long. */
-const ARM = cfg.walk.stepLengthM as number;
+const ARM = farBuild(sources).armStepLengths * (cfg.walk.stepLengthM as number);
 const turnTo = (from: number, to: number): number => ((((to - from) % 360) + 540) % 360) - 180;
 
 /** The point of a shape nearest to a point, kept a little inside its faces. */
