@@ -33,6 +33,22 @@ const TEST_MS = 240000;
  */
 const SMALLER = 8;
 const small = { width: Math.round(config.formats.preview.width / SMALLER), height: Math.round(config.formats.preview.height / SMALLER) };
+
+/**
+ * The walk of a device to a place of the table: the page's clock is stepped a tick at a time, by the device's
+ * input as it stands, until the table has the walker there or the bound of ticks is reached, and the state at
+ * that tick is given back. It is one question to the page, so no frame is drawn between two ticks: the state is
+ * all that is read on the way (the lead's word of Dec 3, 2026, 3:50 PM MT). The ticks are the same ticks as a
+ * walk asked one tick at a time.
+ */
+const stepUntilAt = (page, place, bound) => page.evaluate(([to, most]) => {
+  let s = window.showcase.state();
+  while (s.walker.table.at !== to && s.tick < most) {
+    window.showcase.step(1);
+    s = window.showcase.state();
+  }
+  return s;
+}, [place, bound]);
 let server;
 let launched;
 /** Every page's context, closed at the end. */
@@ -198,7 +214,7 @@ describe('the hands on the built page', () => {
     expect(s.walker.table.at).not.toBe(foundIn);
     const bound = config.clock.tickHz * config.messages.returnSeconds;
     await page.keyboard.down('KeyW');
-    while (s.walker.table.at !== foundIn && s.tick < bound) { await step(1); s = await state(); }
+    s = await stepUntilAt(page, foundIn, bound);
     await page.keyboard.up('KeyW');
     await step(1);
     s = await state();
@@ -363,7 +379,7 @@ describe('the hands on the built page', () => {
     const bound = config.clock.tickHz * config.messages.returnSeconds;
     await stick(sideOfHand('other'), 0, -1);
     await seen();
-    while (s.walker.table.at !== foundIn && s.tick < bound) { await step(1); s = await state(); }
+    s = await stepUntilAt(page, foundIn, bound);
     await stick(sideOfHand('other'), 0, 0);
     await seen();
     await step(1);
