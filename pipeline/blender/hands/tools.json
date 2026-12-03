@@ -540,10 +540,10 @@
    "spineOfThick01": 0.44,
    "edge01": 0.02,
    "bevelOfHeight01": 0.24,
-   "heightAtBase01": 0.62,
-   "fullAt01": 0.72,
-   "sweepFrom01": 0.72,
-   "sweepPower": 1.9,
+   "heightAtBase01": 0.5,
+   "fullAt01": 0.8,
+   "sweepFrom01": 0.84,
+   "sweepPower": 2.4,
    "spineDropAtTip01": -0.08,
    "spineDropFrom01": 0.7,
    "tipThick01": 0.35,
@@ -552,7 +552,7 @@
    "nickDeep01": 0.03,
    "nickLong01": 0.006,
    "seed": 7,
-   "bellyOfHeight01": 1.45,
+   "bellyOfHeight01": 1.7,
    "note": "The blade's height at its base is the config box's (hands.build.macheteBladeM, which is what the cut is measured with and stays as it is); the drawn belly is bellyOfHeight01 of that, as the picture T-A has a broad blade (the lead's word of Dec 3, 10:12 AM MT). A drop of the spine below zero lifts the tip. The line where the bevel meets the flat is a hard edge.",
    "worn": [
     0.0,
@@ -706,12 +706,14 @@
   }
  },
  "sheath": {
+  "lengthOfBlade01": 1.05,
+  "lengthOfBlade01Note": "The pocket's length from its mouth to its tip, as a share of the blade's (hands.build.macheteBladeM): a little longer, so that the blade that rides stands whole inside it. The stand-in's box hands.build.sheathM is shorter than the blade and gives the pocket its width and its thickness only.",
   "stations": 60,
   "around": 20,
   "square": 2.6,
   "mouthHeight01": 0.86,
   "fullAt01": 0.68,
-  "sweepFrom01": 0.7,
+  "sweepFrom01": 0.78,
   "sweepPower": 2.0,
   "tipHeight01": 0.22,
   "halfThick01": 0.5,
@@ -743,7 +745,7 @@
    "radius01": 0.045,
    "sides": 6
   },
-  "bellyOfWide01": 1.3,
+  "bellyOfWide01": 1.42,
   "stitch": {
    "note": "The seam along the edge's side: a row of stitches on each face.",
    "from01": 0.03,

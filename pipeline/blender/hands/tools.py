@@ -219,7 +219,7 @@ def machete():
 
 def sheath():
     S = T['sheath']; box = at(T['config']['sheath']); bl = at(T['config']['blade'])
-    wide, length, thick = box[0], box[1], box[2]; sh = Shape()
+    wide, length, thick = box[0], bl[2] * S['lengthOfBlade01'], box[2]; sh = Shape()       # as long as the blade it holds, and a little more
     def section(u, grow=1.0, inner=False):
         """The sheath at a share u of its length from its mouth (at the origin) to its tip: a flat pocket that follows the blade."""
         full = wide * (S['mouthHeight01'] + (S['bellyOfWide01'] - S['mouthHeight01']) * min(1.0, u / S['fullAt01']))
