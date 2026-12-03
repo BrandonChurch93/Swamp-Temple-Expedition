@@ -19,6 +19,7 @@ import { checkCut, cuesText, gridMap, keptListText } from './cut-core.mjs';
 import { gatherParts, partsSettings, registerText, standInState } from './parts-core.mjs';
 import { judgedCheck, judgedList } from './judged-core.mjs';
 import { besideNone } from './judge-core.mjs';
+import { WORLD_ADDRESS } from './preset-core.mjs';
 
 export const PASS = 'pass';
 export const FAIL = 'fail';
@@ -137,15 +138,20 @@ export function toolMissing(ctx, name) {
   return null;
 }
 
-function runTool(ctx, name, args = []) {
+// A command of package.json, run once. What it was asked with is named in the line; `said` picks the words of its
+// output that the line quotes (the last line where it picks none).
+function runTool(ctx, name, args = [], said = null) {
   const missing = toolMissing(ctx, name);
   if (missing) return notThere(`npm run ${name}: ${missing}`);
   const pkg = JSON.parse(ctx.read('package.json'));
   const script = pkg.scripts[name];
   const file = script.match(/^node (\S+)/);
   const got = file ? ctx.run('node', [file[1], ...args]) : ctx.run('npm', ['run', '--silent', name, ...(args.length ? ['--', ...args] : [])]);
-  const last = short(String(got.out).trim().split('\n').filter(Boolean).slice(-1)[0] || 'no output', 130);
-  return got.code === 0 ? pass(`npm run ${name} ended 0: ${last}`) : fail(`npm run ${name} ended ${got.code}: ${last}`);
+  const rows = String(got.out).trim().split('\n').filter(Boolean);
+  const picked = said ? said(rows) : '';
+  const last = picked ? short(picked, 230) : short(rows.slice(-1)[0] || 'no output', 130);
+  const asked = `npm run ${name}${args.length ? ` -- ${args.join(' ')}` : ''}`;
+  return got.code === 0 ? pass(`${asked} ended 0: ${last}`) : fail(`${asked} ended ${got.code}: ${last}`);
 }
 
 // The reds of a test report, one for each heading the runner prints over a failed test or a failed file: its file, the
@@ -491,6 +497,9 @@ const quoted = (row) => `logged: "${short(row.replace(/^- /, ''), 120)}"`;
 /** A check that needs the tests green: the tests' own result where they do not pass, else null. */
 const testsHold = (ctx, what) => { const got = ctx.tests(); return got.status === PASS ? null : { status: got.status, evidence: `${what}: ${got.evidence}` }; };
 
+/** The reports of the whole route among those played on the rooms of the site: no set-back, ended in the walk's last state. */
+const routeOf = (site, last) => site.filter((r) => r.report.setBacks.length === 0 && r.report.endedIn.tableState === last);
+
 export function walkLine(ctx) {
   const missing = toolMissing(ctx, 'walk');
   if (missing) return notThere(`waits for npm run walk on this branch: ${missing}`);
@@ -503,7 +512,7 @@ export function walkLine(ctx) {
   if (site.length === 0) return notThere(`waits for the rooms of the site: all ${all.length} report(s) in ${g.walkReports}/ were played on a stand-in world (${short(String(all[0].report.standIn), 70)})`);
   const last = lastStateOf(ctx);
   if (!last) return notThere(`waits for ${g.walkNotes} to name the state the walk ends in (a sentence with "ends in \`<state>\`")`);
-  const route = site.filter((r) => r.report.setBacks.length === 0 && r.report.endedIn.tableState === last);
+  const route = routeOf(site, last);
   if (route.length === 0) return fail(`no list with no set-back ends in \`${last}\`; the lists ended in: ${short(site.map((r) => `${r.file.split('/').pop()} in \`${r.report.endedIn.tableState}\` with ${r.report.setBacks.length} set-back(s)`).join(', '), 200)}`);
   const causes = ctx.config.danger.causes;
   const seen = new Set(site.flatMap((r) => r.report.setBacks.map((e) => e.cause)));
@@ -514,6 +523,29 @@ export function walkLine(ctx) {
   const tests = testsHold(ctx, 'where each set-back list ends is held by the walk\'s own tests');
   if (tests) return tests;
   return pass(`${route[0].file.split('/').pop()} ends in \`${last}\` with no set-back after ${route[0].report.take.minutes.toFixed(2)} min; every one of the ${causes.length} causes of danger.causes has a list that takes its set-back (${site.length} reports, none on a stand-in world); where each ends is held by the walk's own tests, which are green`);
+}
+
+/** The line beside the four that the world's run of `npm run determinism` gets. */
+export const WORLD_DETERMINISM_LINE = 'the world\'s `determinism` run green';
+
+/**
+ * `npm run determinism` again, where the page draws the world: the take of the whole route, as `npm run walk` wrote it
+ * beside its report, played in fresh browser processes, the tool's own frames alone, in a run and out of order. The
+ * four stay as the kit names them and this run is a fifth line of the phase's gate (the manager's word of Dec 3, 2026,
+ * 1:34 PM MT, in the lead's note of 1:43 PM MT). The plain run draws the heavy test scene from a stand-in take: no
+ * room, no hand and no floating word is in its frames, so it never stands in for this line.
+ */
+export function worldDeterminismLine(ctx) {
+  const missing = toolMissing(ctx, 'determinism');
+  if (missing) return notThere(`npm run determinism: ${missing}`);
+  const g = phase2Settings(ctx);
+  const last = lastStateOf(ctx);
+  const route = last ? routeOf(walkReports(ctx).filter((r) => !r.broken && !r.report.standIn), last) : [];
+  if (route.length === 0) return notThere(`waits for the take of the whole route: no report of npm run walk in ${g.walkReports}/ was played on the rooms of the site and ends in the walk's last state with no set-back`);
+  const take = route[0].file.replace(/\.report\.json$/, '.take.json');
+  if (!ctx.exists(take)) return notThere(`waits for the take npm run walk writes beside ${route[0].file}: ${take} is not there`);
+  const said = (rows) => [rows.find((r) => /^take hash /.test(r)), rows.find((r) => /^determinism: (PASS|FAIL)/.test(r))].filter(Boolean).join('; ');
+  return runTool(ctx, 'determinism', ['--scene', WORLD_ADDRESS.scene, '--take', take], said);
 }
 
 export function partsLine(ctx) {
@@ -567,6 +599,7 @@ const phase2 = [
       { line: 'tests green', ...ctx.tests() },
       { line: '`determinism` green', ...runTool(ctx, 'determinism') },
       { line: '`hostcheck` green', ...runTool(ctx, 'hostcheck') },
+      { line: WORLD_DETERMINISM_LINE, ...worldDeterminismLine(ctx) },
     ];
   } },
   { match: /`npm run walk` ends in the last state from inputs/, run: walkLine },
