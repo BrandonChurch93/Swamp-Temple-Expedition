@@ -9,7 +9,7 @@ import { builtModels, modelsFolder, PIECES, standingModels, type ModelTable } fr
 import { UNIT } from './system.ts';
 
 interface Solid { name: string; kind: string; centre: number[]; size: number[] }
-interface Area { unit?: string; water_level_y: number; solids: Solid[] }
+interface Area { unit?: string; floor_y: number; water_level_y: number; solids: Solid[] }
 interface Shaft { name: string; lands: number[]; radiusM: number; gap: number[]; in: string }
 interface Gaps { part: string; sun: number[]; bounds: { x: number[]; z: number[]; roofY: number }; shafts: Shaft[] }
 
@@ -64,13 +64,62 @@ describe('the built models of the boardwalk', () => {
       expect(glb.version, thing.file).toBe(2);
       expect(glb.json.extensionsRequired ?? [], thing.file).toEqual([]);
       expect((glb.json.extensionsUsed ?? []).filter((name) => /meshopt|draco|basisu/i.test(name)), thing.file).toEqual([]);
-      // Nothing in the file moves or sizes what it holds: the pose alone places it.
+      // Nothing in the file sizes what it holds, and nothing in it is moved or turned but a node the table names.
+      const named = new Set((row.nodes ?? []).map((node) => node.node));
       for (const node of glb.json.nodes ?? []) {
-        expect(node.translation ?? [0, 0, 0], thing.file).toEqual([0, 0, 0]);
         expect(node.scale ?? [1, 1, 1], thing.file).toEqual([1, 1, 1]);
-        expect(node.rotation ?? [0, 0, 0, 1], thing.file).toEqual([0, 0, 0, 1]);
+        if (named.has(node.name ?? '')) continue;
+        // (To the hundredth of a millimetre: the writer of the file leaves that much on a shape under a turned node.)
+        (node.translation ?? [0, 0, 0]).forEach((v) => expect(Math.abs(v), `${thing.file}: ${node.name} is moved`).toBeLessThan(1e-5));
+        expect(Math.abs((node.rotation ?? [0, 0, 0, 1])[3]), `${thing.file}: ${node.name} is turned`).toBeGreaterThan(1 - 1e-9);
       }
     });
+  });
+
+  it('holds each node of a file in pieces once, at the rest the table gives, and each length that fell lies on the planks or in the water', () => {
+    const inPieces = table.parts.filter((row) => row.nodes !== undefined);
+    expect(inPieces.length).toBeGreaterThan(0);
+    for (const row of inPieces) {
+      const glb = readGlb(resolve(ROOT, folder, row.file));
+      const inFile = glb.json.nodes ?? [];
+      const rows = row.nodes ?? [];
+      expect(new Set(rows.map((node) => node.node)).size, row.file).toBe(rows.length);
+      // Every shape of the file hangs under a node the table names.
+      const under = new Set<number>();
+      const reach = (index: number): void => { under.add(index); for (const child of inFile[index].children ?? []) reach(child); };
+      inFile.forEach((node, index) => { if (rows.some((r) => r.node === node.name)) reach(index); });
+      inFile.forEach((node, index) => { if (node.mesh !== undefined) expect(under.has(index), `${row.file}: ${node.name} under no named node`).toBe(true); });
+      let swings = 0; let falls = 0;
+      for (const node of rows) {
+        const found = inFile.filter((n) => n.name === node.node);
+        expect(found.length, `${row.file}: ${node.node}`).toBe(1);
+        const p = found[0].translation ?? [0, 0, 0]; const q = found[0].rotation ?? [0, 0, 0, 1];
+        for (let i = 0; i < 3; i += 1) expect(Math.abs(p[i] - node.at.p[i]), `${node.node} place ${i}`).toBeLessThan(1e-3);
+        // A turn and its negative are one turn.
+        expect(Math.abs(q[0] * node.at.q[0] + q[1] * node.at.q[1] + q[2] * node.at.q[2] + q[3] * node.at.q[3]), `${node.node} turn`).toBeGreaterThan(1 - 1e-6);
+        if (node.moves?.kind === 'swing') {
+          swings += 1;
+          expect(Math.hypot(...node.moves.axis), `${node.node} axis`).toBeCloseTo(1, 3);
+          expect(node.moves.axis[1], `${node.node}: it swings about a level axis`).toBeCloseTo(0, 6);
+        }
+        if (node.moves?.kind === 'fall') {
+          falls += 1;
+          // It dropped straight down on its foot, and lies with its lowest point on the planks or in the water, never in the air and never under the bed.
+          expect([node.moves.drop[0], node.moves.drop[2]], node.node).toEqual([node.moves.from[0], node.moves.from[2]]);
+          expect(node.moves.drop[1], node.node).toBeLessThanOrEqual(node.moves.from[1]);
+          const { min } = boundsOf(glb, node.node);
+          const onPlanks = Math.abs(min[1] - area.floor_y) < 0.08;
+          const inWater = min[1] < area.water_level_y && min[1] > area.water_level_y - 0.3;
+          expect(onPlanks || inWater, `${node.node}: its lowest point at ${min[1]}`).toBe(true);
+        }
+        for (const share of node.moves ? [node.moves.startShare, ...(node.moves.kind === 'fall' ? [node.moves.dropShare] : [])] : []) {
+          expect(share, node.node).toBeGreaterThanOrEqual(0);
+          expect(share, node.node).toBeLessThan(1);
+        }
+      }
+      expect(swings, row.file).toBeGreaterThan(0);
+      expect(falls, row.file).toBeGreaterThan(0);
+    }
   });
 
   it('puts on every mesh a material name of kit/02-SUBJECT.md, Materials, in lower case with hyphens, or the one name the kit lacks, and gives each map it names', () => {

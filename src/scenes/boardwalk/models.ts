@@ -4,7 +4,17 @@
 import { NO_TURN, type BuiltModel } from '../../core/draw.ts';
 
 /** A row of the bake's table: one file of one part, and the piece of the part it is where a part has more than one. */
-export interface ModelRow { part: string; piece?: string; file: string; materials: string[]; triangles: number; bytes: number }
+export interface ModelRow { part: string; piece?: string; file: string; materials: string[]; triangles: number; bytes: number; nodes?: NodeRow[] }
+
+/**
+ * A node of a file that is in pieces: its name in the file, and where it rests there (`at`: its place and its turn
+ * as x, y, z, w, in the frame of the layout). A piece that moves says how: a stub that hangs swings about an axis
+ * through its place and comes to rest; a length that fell stood at `from`, drops on its foot to `drop` and topples
+ * to its rest. The shares are parts of the time the config gives the fall.
+ */
+export interface NodeRow { node: string; at: { p: number[]; q: number[] }; moves?: SwingRow | FallRow }
+export interface SwingRow { kind: 'swing'; startShare: number; axis: number[]; deg: number; turns: number }
+export interface FallRow { kind: 'fall'; startShare: number; dropShare: number; from: number[]; drop: number[] }
 
 /** The maps of one surface kind, by the material's name. */
 export interface MapRow { normal: string; height: string; sizePx: number; tileM: number[]; reliefM: number; bytes: { normal: number; height: number }; reads: string }
