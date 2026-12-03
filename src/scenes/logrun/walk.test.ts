@@ -9,7 +9,7 @@
 // light back where it rides before the rings, since a hand must be free to close on one.
 import { describe, expect, it } from 'vitest';
 import type { HandName, Shape, System, TickContext, TickInputs, World, WorldState } from '../../walk/contract.ts';
-import { bottomOf, headingOf, topOf, turned } from '../../walk/geometry.ts';
+import { bottomOf, facing, headingOf, topOf, turned } from '../../walk/geometry.ts';
 import { Stream } from '../../core/random.ts';
 import { makeWorld, stepState, stillInputs } from '../../walk/state.ts';
 import { actsFrom, startWalk, step as tableStep } from '../../walk/step.ts';
@@ -137,7 +137,7 @@ export function walkTheFarHalf(systems: readonly System[], say: (line: string) =
   const still = (ticks: number): void => { for (let i = 0; i < ticks; i += 1) step(); };
 
   /** The feet go toward a point of the plan until they are near it; false if they do not come there. */
-  const go = (p: readonly number[], o: { run?: boolean; nearM?: number; maxTicks?: number; until?: () => boolean } = {}): boolean => {
+  const go = (p: readonly number[], o: { run?: boolean; nearM?: number; maxTicks?: number; until?: () => boolean; turning?: boolean } = {}): boolean => {
     const nearM = o.nearM ?? 0.05;
     for (let i = 0; i < (o.maxTicks ?? 3000); i += 1) {
       if (o.until?.()) return true;
@@ -148,7 +148,14 @@ export function walkTheFarHalf(systems: readonly System[], say: (line: string) =
       // He turns at the speed of the smooth turn, and walks once he faces the way.
       const turn = turnTo(s.walker.rig.yawDeg, headingOf(dx, dz));
       const most = cfg.walk.turn.smoothDegreesPerSecond * w.tickSeconds;
-      if (Math.abs(turn) > most) step(undefined, Math.sign(turn) * most);
+      // `turning`: he does not stand to turn. He goes straight for the point by the move asked of the walk, forward and
+      // to the side as he then faces, while the rig comes round at the same speed of the smooth turn.
+      if (Math.abs(turn) > most && o.turning) {
+        const yaw = s.walker.rig.yawDeg + Math.sign(turn) * most;
+        const [[fx, fz], [rx, rz]] = [facing(yaw), turned(1, 0, yaw)];
+        const share = Math.min(1, far / speed);
+        step({ forward: ((dx * fx + dz * fz) / far) * share, right: ((dx * rx + dz * rz) / far) * share, run: o.run === true }, Math.sign(turn) * most);
+      } else if (Math.abs(turn) > most) step(undefined, Math.sign(turn) * most);
       else step({ forward: Math.min(1, far / speed), right: 0, run: o.run === true }, turn);
     }
     return false;
@@ -394,7 +401,8 @@ export function walkTheFarHalf(systems: readonly System[], say: (line: string) =
   say(`with the idol: ${where()} trail ${trail.slice(-3).join(' | ')} tools ${JSON.stringify(s.walker.table.tools)}`);
   // THE ESCAPE. He runs the layout's way out, the idol in his hand and both tools where they ride.
   const way = escape.wayOut(sources);
-  const run = { run: true, nearM: body / 2 };
+  // He does not stand to turn on the way out: the water of a room rises while he waits, at the altar too (the lead's ruling of 9:00 AM MT).
+  const run = { run: true, nearM: body / 2, turning: true };
   const room = boundsOf(areaOf(sources, logrun.UNIT));
   const inRoom = (p: readonly number[]): boolean => p[0] >= room.min[0] && p[0] <= room.max[0] && p[2] >= room.min[2] && p[2] <= room.max[2];
   const firstIn = way.findIndex(inRoom);
@@ -491,11 +499,13 @@ describe('the far half, walked in one walk with the hands of src/hands/', () => 
     expect(got.faults).toEqual([]);
     expect(got.setBacks).toBe(0);
     expect(got.trail).toEqual(want.trail);
-    // Beyond the outline he puts the light back where it rides, once, before the rings: a hand must be free to close on a ring.
+    // He puts the light back where it rides, once, before the rings: a hand must be free to close on a ring. Where the
+    // outline carries that act (the lead's ruling of 9:00 AM MT) what is heard is the outline whole; where it does not
+    // yet, the act stands beyond it and the rest is the outline.
     const heard = got.heard.map((h) => `${h.act} by ${h.by}`);
     const freed = `stow ${handsBuild.lightThing} by ${HANDS}`;
     expect(heard.filter((x) => x === freed)).toHaveLength(1);
-    expect(heard.filter((x) => x !== freed)).toEqual(want.heard);
+    expect(want.heard.includes(freed) ? heard : heard.filter((x) => x !== freed)).toEqual(want.heard);
     // What is stepped in the table and not walked is the fight alone, the creatures' to walk: some hit, and no act on a thing of a folder.
     expect(got.jumped.some((id) => want.hits.includes(id))).toBe(true);
     expect(jumpedFaults(got.jumped)).toEqual([]);
