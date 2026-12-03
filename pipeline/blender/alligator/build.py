@@ -341,9 +341,12 @@ def jaw_piece(sh):
     A = B['around']
     u0 = UVS['bodyU01'] + UVS['legsU01'] * UVS['legsEdge01']
     use = 1 - 2 * UVS['legsEdge01']
-    uv = lambda s, j: (u0 + UVS['legsU01'] * use * j / A, (LEGS + UVS['legsEdge01'] + use * s / HINGE) / ROWS)
+    uv = lambda s, j: (u0 + UVS['legsU01'] * use * j / A, (LEGS + UVS['legsEdge01'] + use * clamp(s / HINGE)) / ROWS)
     stations = [lerp(JW['from01'], 1, i / JW['rings']) * HINGE for i in range(JW['rings'] + 1)]
-    rings = [[sh.point(skin(s, TWO_PI * j / A, 1.0, 'jaw'), uv(s, j)) for j in range(A + 1)] for s in stations]
+    shrinks = [1.0] * len(stations)
+    # Behind the hinge the jaw runs on a little way inside the throat, so that no gap opens between its end and the skin of the neck.
+    stations.append(HINGE + JW['tuck01']); shrinks.append(JW['tuckShrink01'])
+    rings = [[sh.point(skin(s, TWO_PI * j / A, shrink, 'jaw'), uv(s, j)) for j in range(A + 1)] for s, shrink in zip(stations, shrinks)]
     middle = lambda s: Vector((0, (mouth(s)[1] + mouth(s)[0] - JW['gap01'] * TALL) / 2, z_of(s)))
     for a, (ra, rb) in enumerate(zip(rings, rings[1:])):
         inside = middle((stations[a] + stations[a + 1]) / 2)

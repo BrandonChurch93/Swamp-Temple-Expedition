@@ -39,19 +39,19 @@
     "under01": [
       [
         0,
-        0.1
+        0.05
       ],
       [
         0.08,
-        0.05
+        0.015
       ],
       [
         0.2,
-        0.07
+        0.02
       ],
       [
         0.3,
-        0.05
+        0.03
       ],
       [
         0.45,
@@ -76,9 +76,9 @@
   "head": {
     "note": "The bumps of the head that show over the water: the two eyes and the nostrils. Places as shares of the half width there; sizes as shares of the body's height. brow*: the raised ridge each eye sits on, running forward along the skull. The table of the skull: on the sheet the top edge of the head is the eyes on their ridges, so the skin between them lies tableUnder01 of the body's height under that edge, eased in over tableFrom01 and out over tableTo01 (shares of the length), and the head's top is flat across (tableRound, eased into the trunk's round over tableEase01 behind the skull). STATED: read off the sheet by eye; the sheet shows one side only.",
     "eyeOut01": 0.55,
-    "eyeLong01": 0.026,
+    "eyeLong01": 0.034,
     "eyeWide01": 0.26,
-    "eyeTall01": 0.13,
+    "eyeTall01": 0.09,
     "nostrilAt01": 0.022,
     "nostrilOut01": 0.28,
     "nostrilLong01": 0.016,
@@ -91,10 +91,10 @@
     "browAhead01": -0.012,
     "browLong01": 0.06,
     "browWide01": 0.24,
-    "browTall01": 0.07,
+    "browTall01": 0.06,
     "tableRound": 7.0,
     "tableEase01": 0.08,
-    "tableUnder01": 0.1,
+    "tableUnder01": 0.07,
     "tableFrom01": [
       0.085,
       0.125
@@ -115,12 +115,12 @@
     "rowsReach01": 0.62,
     "long01": 0.94,
     "wide01": 0.92,
-    "tall01": 0.07,
-    "crestTall01": 0.13,
+    "tall01": 0.05,
+    "crestTall01": 0.11,
     "tipCrestTall01": 0.05,
     "sink01": 0.25,
     "ridgeFrontAt01": 0.15,
-    "ridgeFrontTall01": 0.85,
+    "ridgeFrontTall01": 0.35,
     "ridgeBackAt01": 0.85,
     "crestOff01": 0.12,
     "crestWide01": 0.26,
@@ -146,9 +146,9 @@
     "note": "The four legs, each in three parts on pivots: the upper leg, the lower leg, and the foot with its toes (five before, four behind, as an alligator has). They stand as on the sheet: the upper part out from the flank (frontStance.upper and hindStance.upper: out, up and back, as shares of the leg's length), the lower part down from the elbow or the knee to the ground (lower: out and back), the foot flat on the ground and turned out by footTurnDeg, the toes spread. Where a leg stands is a share of the trunk (from headTo01 to trunkTo01 of sheet.json, measured); the lengths, the thickness and the stance are the builder's starting numbers, read off the sheet by eye, STATED: the stance of the legs is not measured on the sheet (its lower edge does not stand clear of the mud).",
     "frontLong01": 0.11,
     "hindLong01": 0.14,
-    "thick01": 0.5,
-    "footLong01": 0.035,
-    "footWide01": 0.04,
+    "thick01": 0.7,
+    "footLong01": 0.05,
+    "footWide01": 0.055,
     "around": 8,
     "radii01": [
       1.0,
@@ -174,7 +174,7 @@
       0.88
     ],
     "toesAcross01": 0.7,
-    "toeLong01": 0.022,
+    "toeLong01": 0.03,
     "toeInFoot01": 0.3,
     "toeSpread01": 0.6,
     "toeDown01": 0.2,
@@ -292,7 +292,7 @@
     ]
   },
   "jaw": {
-    "note": "The lower jaw, a piece of its own on its hinge, and the teeth. The head is cut along the line of the mouth from the nose to the hinge; the hinge lies at hingeOfHead01 of the head's length (headTo01 of sheet.json, measured). The upper jaw is the wider, as an alligator's is: its teeth show beside the lower jaw; the lower teeth stand inside its edge and show when the jaw opens. The builder's starting numbers, STATED. The line of the mouth rises from mouth01 of the head's height at the nose to mouthBack01 at the hinge.",
+    "note": "The lower jaw, a piece of its own on its hinge, and the teeth. The head is cut along the line of the mouth from the nose to the hinge; the hinge lies at hingeOfHead01 of the head's length (headTo01 of sheet.json, measured). The upper jaw is the wider, as an alligator's is: its teeth show beside the lower jaw; the lower teeth stand inside its edge and show when the jaw opens. The builder's starting numbers, STATED. The line of the mouth rises from mouth01 of the head's height at the nose to mouthBack01 at the hinge. Behind the hinge the jaw runs on tuck01 of the length inside the throat, shrunk to tuckShrink01, so that no gap opens at its end.",
     "hingeOfHead01": 0.8,
     "mouth01": 0.35,
     "gap01": 0.007,
@@ -309,15 +309,17 @@
     "toothInside01": 0.2,
     "lowerToothTall01": 0.7,
     "mouthBack01": 0.62,
-    "mouthEase": 2.2
+    "mouthEase": 2.2,
+    "tuck01": 0.014,
+    "tuckShrink01": 0.9
   },
   "afloat": {
     "note": "The rest pose in the water, found by the script and set in the skeleton: the head's bone pitched, the nose up, until an eye and a nostril stand at one height, the nose lifted until the water stands at awash01 of their height; the bones of the trunk and the tail pitched from the neck on until the highest point of the skin of the back lies skinUnderM under the water; each bone of the tail in turn pitched tailPitchDeg more. mostPitchDeg bounds the search for a pitch, halvings is how often it is halved. The script names what is dry then, by kind of point and by the bone that holds it.",
-    "awash01": 0.45,
+    "awash01": 0.5,
     "mostPitchDeg": 45,
     "halvings": 40,
     "tailPitchDeg": 0,
-    "skinUnderM": 0.012
+    "skinUnderM": 0.008
   },
   "skeleton": {
     "note": "The skeleton under the one skin (kit/06-ASSETS.md, Built assets; the lead's ruling of Dec 3, 2026, 9:12 AM MT). The spine and the tail are one chain from the nose to the tip of the tail: the head's bone runs to neckBehind01 of the length behind the skull (headTo01 of sheet.json), so that the skull does not bend; the trunk has trunkBones equal bones to where the sheet's tail begins (trunkTo01), the tail tailBones equal bones to its tip. The lower jaw hangs on the head at its hinge; each leg has three bones (legs.partNames) and hangs on the bone of the spine at its shoulder or hip. Across a joint of the spine the skin is shared between the two bones over blend01 of the shorter of them to each side, eased; a ring of a leg nearer than limbBlend01 of its part to a joint is shared with the next bone, half and half at the joint. limbRings is the rings of skin along each part of a leg. weightSlack is how far the weights of a point may miss one whole. All are the builder's starting numbers.",
