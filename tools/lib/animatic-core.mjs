@@ -134,14 +134,19 @@ export function boxOf(mask, width, height) {
   return x1 < 0 ? null : { x0, y0, x1, y1 };
 }
 
-/** How strongly the message is seen on frame `i` of its shot: 0 to 1, coming and going over fadeBeats. */
+/**
+ * How strongly the message is seen on frame `i` of its shot: 0 to 1, coming and going over fadeBeats.
+ * Words that are there from the first frame of the shot do not come: they stand, as they do in the world
+ * before the walker reaches them. They are gone on the frame of toBeat, the frame their thing is picked up.
+ */
 export function messageStrength(message, i, framesPerBeat) {
   const from = message.fromBeat * framesPerBeat;
   const to = message.toBeat * framesPerBeat;
   const fade = message.fadeBeats * framesPerBeat;
-  if (i < from || i > to) return 0;
+  if (i < from || i >= to) return 0;
   if (fade <= 0) return 1;
-  return Math.max(0, Math.min(1, (i - from) / fade, (to - i) / fade));
+  const coming = from <= 0 ? 1 : (i - from) / fade;
+  return Math.max(0, Math.min(1, coming, (to - i) / fade));
 }
 
 /**

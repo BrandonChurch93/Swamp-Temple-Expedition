@@ -300,6 +300,7 @@ export function checkCut(list, ctx) {
     if (![m.x, m.y, m.height].every((v) => typeof v === 'number' && v > 0 && v < 1)) say(`shot ${s.id}: the message needs x, y and height as parts of the picture`);
     const beats = s.bars * map.beatsPerBar;
     if (!(Number.isFinite(m.fromBeat) && Number.isFinite(m.toBeat) && m.fromBeat >= 0 && m.toBeat <= beats && m.fromBeat < m.toBeat)) say(`shot ${s.id}: the message is shown from beat ${m.fromBeat} to beat ${m.toBeat}, outside the shot's ${beats} beats`);
+    if (m.until !== undefined && !(typeof m.until === 'string' && m.until.trim())) say(`shot ${s.id}: the message's until is the act on which it goes, in words`);
     if (!(Number.isFinite(m.fadeBeats) && m.fadeBeats >= 0 && m.fadeBeats * 2 <= m.toBeat - m.fromBeat + EPS)) say(`shot ${s.id}: the message's fadeBeats does not fit its beats`);
     if (s.size && s.move && MOVES.includes(s.move.kind)) {
       const ends = moveEnds(s.move, s.size, preview);
@@ -460,7 +461,7 @@ export function cuesText(checked, config) {
       if (s.sp1 === 'action') marks.push('The action.');
       if (s.sp1 === 'state') marks.push("The picture's state, after the action.");
       const shown = [moveWords(s)];
-      if (s.message) shown.push(`The first pick-up message, "${s.message.words}", floats ${s.message.where}, from beat ${num(s.message.fromBeat)} to beat ${num(s.message.toBeat)} of the shot (${s.message.look}).`);
+      if (s.message) shown.push(`The first pick-up message, "${s.message.words}", floats ${s.message.where}, ${s.message.fromBeat === 0 ? 'from the first frame of the shot' : `from beat ${num(s.message.fromBeat)} of the shot`} ${s.message.until ? `until ${s.message.until}, on beat ${num(s.message.toBeat)} of the shot` : `to beat ${num(s.message.toBeat)}`} (${s.message.look}).`);
       const units = [unitName(s.unit), ...s.with.map(unitName)].join('; ');
       say(`| ${s.id} | ${clock(s.startSeconds)} | ${plural(s.bars, 'bar', 'bars')}, ${num(s.seconds)} s | ${s.first} to ${s.last} | ${units} | \`${s.picture}\` | ${[...marks, s.does].join(' ')} | ${shown.join(' ')} |`);
     }

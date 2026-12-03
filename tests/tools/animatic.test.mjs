@@ -84,6 +84,16 @@ describe('a shot', () => {
 describe('the floating words', () => {
   const message = { fromBeat: 1, toBeat: 5, fadeBeats: 1 };
 
+  it('stand from the first frame of a shot they are in from its start, and are gone on the frame their thing is picked up', () => {
+    const there = { fromBeat: 0, toBeat: 4, fadeBeats: 0.4 };
+    const beat = 15;
+    expect(messageStrength(there, 0, beat)).toBe(1);
+    expect(messageStrength(there, 53, beat)).toBe(1);
+    expect(messageStrength(there, 57, beat)).toBeCloseTo(0.5, 9);
+    expect(messageStrength(there, 59, beat)).toBeGreaterThan(0);
+    expect(messageStrength(there, 60, beat)).toBe(0);
+  });
+
   it('come and go over fadeBeats, and are not there outside their beats', () => {
     const beat = 10;
     expect(messageStrength(message, 0, beat)).toBe(0);
