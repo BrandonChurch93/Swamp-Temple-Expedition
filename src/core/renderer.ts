@@ -149,6 +149,16 @@ export function passMaterial(fragmentShader: string, uniforms: Record<string, TH
   });
 }
 
+/**
+ * The WebGL extensions the render path may rest on. Phase 0, step 13, measured it: frame 45 at the preview
+ * tier is the same pixels with either one alone, and the page cannot draw with neither. Both let a
+ * half-float buffer be drawn into, which is where the samples are accumulated. Everything else is WebGL2 core.
+ * An extension is added here only when a test proves it portable, and that is logged.
+ */
+export const RENDER_EXTENSIONS: readonly string[] = ['EXT_color_buffer_float', 'EXT_color_buffer_half_float'];
+/** Given for reading what the graphics side is called; it changes no pixel. */
+const READ_ONLY_EXTENSIONS: readonly string[] = ['WEBGL_debug_renderer_info'];
+
 export class FrameRenderer {
   readonly renderer: THREE.WebGLRenderer;
   readonly canvas: HTMLCanvasElement;
@@ -158,6 +168,7 @@ export class FrameRenderer {
   readonly extensionsGiven: string[] = [];
   /** Every extension name three.js asked for, given or not. */
   readonly extensionsAsked: string[] = [];
+  readonly extensionsRefused: string[] = [];
   sceneTarget!: THREE.WebGLRenderTarget;
   private accum!: THREE.WebGLRenderTarget;
   private final!: THREE.WebGLRenderTarget;
@@ -177,11 +188,17 @@ export class FrameRenderer {
       preserveDrawingBuffer: true, powerPreference: 'default', desynchronized: false,
     });
     if (!gl) throw new Error('This browser gives no WebGL2 context, and the world is drawn with WebGL2.');
-    // Keep the list of extensions the render path touches (Phase 0 records it and drops what is not portable).
+    // One render path with only the extensions Phase 0 proved portable (kit/05-ARCHITECTURE.md, Stack):
+    // three.js asks for more at its start, and every one that is not on the list is refused here, so nothing
+    // the world draws can come to rest on it. What was asked, given and refused is kept for info().
     const ask = gl.getExtension.bind(gl);
     gl.getExtension = ((name: string) => {
-      const got = ask(name);
       if (!this.extensionsAsked.includes(name)) this.extensionsAsked.push(name);
+      if (!RENDER_EXTENSIONS.includes(name) && !READ_ONLY_EXTENSIONS.includes(name)) {
+        if (!this.extensionsRefused.includes(name)) this.extensionsRefused.push(name);
+        return null;
+      }
+      const got = ask(name);
       if (got && !this.extensionsGiven.includes(name)) this.extensionsGiven.push(name);
       return got;
     }) as typeof gl.getExtension;
@@ -197,7 +214,7 @@ export class FrameRenderer {
     this.renderer.shadowMap.autoUpdate = false;
     this.renderer.debug.checkShaderErrors = true;
     if (!this.extensionsGiven.includes('EXT_color_buffer_float') && !this.extensionsGiven.includes('EXT_color_buffer_half_float')) {
-      throw new Error('This browser cannot draw into a half-float buffer (EXT_color_buffer_float), and the samples are accumulated in one.');
+      throw new Error('This browser cannot draw into a half-float buffer (EXT_color_buffer_float or EXT_color_buffer_half_float), and the samples are accumulated in one.');
     }
 
     this.quad = new THREE.Mesh(fullscreenTriangle());
@@ -345,7 +362,7 @@ export class FrameRenderer {
   }
 
   /** What the graphics side is, for info() and the caps record. */
-  describe(): { renderer: string; vendor: string; version: string; maxTextureSize: number; maxSamples: number; extensionsUsed: string[]; extensionsAsked: string[] } {
+  describe(): { renderer: string; vendor: string; version: string; maxTextureSize: number; maxSamples: number; extensionsUsed: string[]; extensionsAsked: string[]; extensionsRefused: string[] } {
     const gl = this.renderer.getContext() as WebGL2RenderingContext;
     const dbg = gl.getExtension('WEBGL_debug_renderer_info');
     return {
@@ -356,6 +373,7 @@ export class FrameRenderer {
       maxSamples: gl.getParameter(gl.MAX_SAMPLES) as number,
       extensionsUsed: this.extensionsGiven.filter((n) => n !== 'WEBGL_debug_renderer_info'),
       extensionsAsked: this.extensionsAsked.filter((n) => n !== 'WEBGL_debug_renderer_info'),
+      extensionsRefused: [...this.extensionsRefused],
     };
   }
 }

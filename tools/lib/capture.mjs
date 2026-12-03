@@ -102,7 +102,7 @@ export function recordOf(session, extra = {}) {
     code: info.hashes,
     versions: info.versions,
     browser: session.browser,
-    graphics: { renderer: info.graphics.renderer, vendor: info.graphics.vendor, version: info.graphics.version, extensionsUsed: info.graphics.extensionsUsed },
+    graphics: { renderer: info.graphics.renderer, vendor: info.graphics.vendor, version: info.graphics.version, extensionsUsed: info.graphics.extensionsUsed, extensionsRefused: info.graphics.extensionsRefused ?? [] },
     machine: { host: hostname(), platform: `${platform()} ${release()}`, cpus: cpus().length, cpu: cpus()[0]?.model ?? null, memoryGb: +(totalmem() / 1e9).toFixed(1), freeMemoryGb: +(freemem() / 1e9).toFixed(1), node: process.version },
     seed: info.seed,
     scene: info.scene?.name ?? null,
