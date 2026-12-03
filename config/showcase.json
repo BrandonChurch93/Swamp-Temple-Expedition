@@ -33,9 +33,9 @@
     "desktopHandSideM": 0.22,
     "desktopHandSideMNote": "On a desktop, how far to its own side of the head a hand is held, in metres: about half the width of the shoulders.",
     "desktopHandDownM": 0.3,
-    "desktopHandDownMNote": "On a desktop, how far below the eyes a hand is held, in metres: in the lower part of the view, where a held thing is seen and hides little.",
+    "desktopHandDownMNote": "On a desktop, how far below the eyes a hand is held, in metres: in the lower part of the view, where a held thing is seen and hides little. It is where every reach of a desktop hand starts, not the rest alone: set to 0.15 by the lead's ruling of 10:04 AM MT, Dec 3, 2026, it made four tests of the walk, the hands, the performer and the near half red (MEASURED, 10:31 AM MT), and it is back at 0.3 by the lead's ruling of 10:52 AM MT, Dec 3, 2026. Where a hand rests gets keys of its own.",
     "desktopHandNearM": 0.3,
-    "desktopHandNearMNote": "On a desktop, how far ahead of the walker a hand rests, in metres, and the nearest the wheel draws it.",
+    "desktopHandNearMNote": "On a desktop, how far ahead of the walker a hand rests, in metres, and the nearest the wheel draws it. It is the near end of every reach of a desktop hand, not the rest alone: set to 0.45 by the lead's ruling of 10:04 AM MT, Dec 3, 2026, it made four tests of the walk, the hands, the performer and the near half red (MEASURED, 10:31 AM MT), and it is back at 0.3 by the lead's ruling of 10:52 AM MT, Dec 3, 2026. Where a hand rests gets keys of its own.",
     "desktopHandFarM": 0.75,
     "desktopHandFarMNote": "On a desktop, the farthest the wheel reaches a hand out ahead of the walker, in metres: about the length of an arm.",
     "desktopHandWheelStepM": 0.05,
@@ -777,12 +777,22 @@
     "boardwalk.test": {
       "unit": "boardwalk",
       "camera": "world/layout.json, the camera of S02",
-      "beside": "S02"
+      "beside": "S02",
+      "state": {
+        "preset": "setback.boardwalk.end",
+        "tick": 348,
+        "note": "The same state as views.boardwalk.look.state, whose note says how the preset and the tick 348 were found (the lead's ruling of 10:04 AM MT and word of 10:12 AM MT, Dec 3, 2026): one tick fixes the state of the world for both stills. From the camera of S02, at that tick, 20,569 pixels of a 1280x720 still are the stand-in alligator's own (measured 10:19 AM MT, Dec 3, 2026)."
+      }
     },
     "boardwalk.look": {
       "unit": "boardwalk",
       "camera": "world/layout.json, the camera of LOOK",
       "beside": "LOOK",
+      "state": {
+        "preset": "setback.boardwalk.end",
+        "tick": 348,
+        "note": "The state the still of this view is drawn in, the state LOOK shows (the lead's ruling of 10:04 AM MT and word of 10:12 AM MT, Dec 3, 2026): the world made anew from the preset, with the config's seed and no inputs, at this tick after it. The preset is the set-back point at the boardwalk's broken end: the vine curtain is cut and its pieces have come to rest (curtain.cut true, fallenTicks past the fall), the walker stands at the broken end, and the alligator glides on its line (scenes_near_builder read the same off LOOK at 10:08 AM MT, Dec 3). The tick is 348, found by code at 10:19 AM MT, Dec 3, 2026 on the page of agent/core: of the even ticks 0 to 960 (the walker's 8 s stop) it is the one at which most pixels of a 1280x720 still from the camera of LOOK are the alligator's own (15,730, the stand-in alligator; none before tick 290 and none from tick 400, where it has gone under). It is to be found again when the built alligator stands in its place. boardwalk.test carries the same state: one tick fixes the state of the world for both stills."
+      },
       "note": "The look-sample view: the look-sample unit seen from the camera of the key LOOK, judged beside LOOK. It is taken at the same tick as boardwalk.test: one tick fixes the state of the world for both stills. The walker's hands and tools are not drawn in them. The carried light is placed for each still at that still's own camera: where it rides on a walker standing at the camera's place in plan. The builder records the tick and the place of the light in kit/PROGRESS.md. A still's take need not be the film's take. The state of the world at that tick: the vine curtain is cut and its pieces lie on the planks, and the tick lies within the walker's 8 s stop at the broken end, where the alligator, on its line, has passed the deck's end and glides off to the right of the deck; the builder picks the tick, through both cameras, at which most of the alligator shows from the camera of LOOK. Full text: kit/07-QUALITY-BAR.md, Judged views. The manager's call (Dec 2, 2026)."
     },
     "crossing.test": {
