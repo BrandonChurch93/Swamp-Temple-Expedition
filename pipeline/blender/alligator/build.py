@@ -182,7 +182,7 @@ def top_at(s, across01):
 
 class Shell:
     """The faces of the one skin, gathered in the layout's frame, each face turned away from a point inside; each point with the bones that hold it."""
-    def __init__(self, tag='skin'): self.v, self.uv, self.f, self.t, self.w, self.tag, self.bind = [], [], [], [], [], tag, None
+    def __init__(self, tag='skin'): self.v, self.uv, self.f, self.t, self.w, self.tag, self.bind, self.m, self.mat = [], [], [], [], [], tag, None, [], None
     def point(self, p, uv):
         # Each point keeps the name of what it is a point of (the skin, an eye bump, a nostril, a scute, a tooth, the jaw, a leg): the proof of what shows over the water reads it.
         self.v.append(Vector(p)); self.uv.append(uv); self.t.append(self.tag); self.w.append(self.bind); return len(self.v) - 1
@@ -191,6 +191,7 @@ class Shell:
         n = (b - a).cross(c - a)
         middle = sum((self.v[i] for i in idx), Vector()) / len(idx)
         self.f.append(list(idx) if n.dot(middle - Vector(inside)) >= 0 else list(idx)[::-1])
+        self.m.append(self.mat)  # the material of the face: None is the hide, else a kind that has a material of its own
     def tris(self): return sum(len(f) - 2 for f in self.f)
 
 ARCS = []
@@ -340,7 +341,9 @@ def eye(sh, s, side):
     bind, uv = spine_weights(s), body_uv(s, math.pi - side * HD['eyeOut01'] * math.pi / 2)
     r = HD['eyeBall01'] * TALL
     middle = base + Vector((0, brow_tall * HD['eyeUp01'], 0))
+    sh.mat = 'eye'  # the ball alone: the brow and the lids are hide
     orb(sh, middle, (r, r, r * HD['eyeLong']), 'eye', bind, uv)
+    sh.mat = None
     for up, tall in ((HD['lidUp01'], HD['lidTall01']), (-HD['lidUp01'], HD['lowerLidTall01'])):
         orb(sh, middle + Vector((-side * r * HD['lidIn01'], r * up, 0)), (r * HD['lidWide'], r * tall, r * HD['eyeLong'] * HD['lidWide']), 'eye', bind, uv)
 
@@ -508,7 +511,7 @@ def jaw_piece(sh):
 def teeth(sh):
     """The teeth along the line of the mouth: those of the skull point down and show beside the lower jaw; those of the lower jaw point up inside the skull's edge and show when the jaw opens."""
     n = JW['teeth']
-    sh.tag = 'tooth'
+    sh.tag = sh.mat = 'tooth'
     for i in range(n):
         for side in SIDES:
             s = lerp(JW['teethFrom01'], JW['teethTo01'], (i + 1 / 2) / n) * HINGE
@@ -521,6 +524,7 @@ def teeth(sh):
             sh.bind = {JAW: 1.0}
             tooth(sh, Vector((side * x2 * JW['teethOut01'], mouth(s2)[0] - JW['gap01'] * TALL, z_of(s2))), tall * JW['lowerToothTall01'], JW['toothWide01'] * TALL,
                   body_uv(HINGE / 2, 0))
+    sh.mat = None
 
 def build():
     """The one skin, and the skeleton under it: each bone as (its name, its head and its tail in the animal's frame, the bone it hangs on or None)."""
@@ -590,6 +594,14 @@ def make_objects(sh, bones):
         poly.use_smooth = True
         for li in poly.loop_indices: uv.data[li].uv = sh.uv[me.loops[li].vertex_index]
     me.materials.append(mat)
+    # The kinds with a material of their own (the lead, Dec 3, 2026, 11:18 AM MT: teeth and eyes), each a plain colour in the working render.
+    own = list(PR['material']['own'])
+    for kind in own:
+        m = bpy.data.materials.new(PR['material']['own'][kind]['name']); m.use_nodes = True
+        m.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (*PR['material']['own'][kind]['clay'], 1)
+        m.node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value = PR['material']['own'][kind]['rough01']
+        me.materials.append(m)
+    for poly, kind in zip(me.polygons, sh.m): poly.material_index = 0 if kind is None else 1 + own.index(kind)
     me.update()
     if len(me.vertices) != len(sh.v): raise RuntimeError('the mesh does not hold the points as they were built')
     skin_ob = bpy.data.objects.new(UNIT, me)

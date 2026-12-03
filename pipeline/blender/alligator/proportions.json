@@ -3,7 +3,28 @@
   "sheetKey": "T-F",
   "material": {
     "note": "The one material of the body. Its name is kit/02-SUBJECT.md, Materials, Creature and body: \"Alligator hide\", written lower case with hyphens, as the form of a model has it. The quality team puts the skin on by this name.",
-    "name": "alligator-hide"
+    "name": "alligator-hide",
+    "own": {
+      "tooth": {
+        "name": "alligator-teeth",
+        "clay": [
+          0.62,
+          0.58,
+          0.46
+        ],
+        "rough01": 0.35
+      },
+      "eye": {
+        "name": "alligator-eye",
+        "clay": [
+          0.07,
+          0.055,
+          0.03
+        ],
+        "rough01": 0.12
+      }
+    },
+    "ownNote": "The lead's note of Dec 3, 2026, 11:18 AM MT: teeth and eyes get materials of their own. own: for a kind of face its material's name, and its plain colour and roughness in the working render. The eye's is the ball alone; the brow and the lids are hide. kit/02-SUBJECT.md, Materials, Creature and body, names no material for either (it has \"Bone\" and \"Alligator hide\"): both are working names of the builder, to stand until they are checked, as alligator-hide does."
   },
   "measure": {
     "note": "How the top edge of the animal is found on the sheet, column by column, against the fog behind it. No mark is drawn on any picture. headTo01 is where the top edge first stands over the skull's top by headOverSkull01 behind the eyes: the end of the head. trunkTo01 is the lowest place of the top edge behind the back's peak and before trunkSearchTo01: the hips, where the tail begins.",
@@ -149,8 +170,8 @@
     "rowsReach01": 0.62,
     "long01": 0.94,
     "wide01": 0.92,
-    "tall01": 0.06,
-    "crestTall01": 0.14,
+    "tall01": 0.045,
+    "crestTall01": 0.11,
     "tipCrestTall01": 0.05,
     "sink01": 0.25,
     "ridgeFrontAt01": 0.15,
@@ -414,7 +435,7 @@
         "from01": 0.226,
         "to01": 0.3,
         "count": 3,
-        "deep01": 0.16,
+        "deep01": 0.13,
         "ease": 0.5,
         "sharp": 1.0,
         "lowOnly": true,
@@ -425,9 +446,9 @@
         "from01": 0.31,
         "to01": 0.57,
         "count": 8,
-        "deep01": 0.12,
+        "deep01": 0.085,
         "ease": 0.4,
-        "sharp": 1.3,
+        "sharp": 1.0,
         "lowOnly": false,
         "flank": 1.5
       }
