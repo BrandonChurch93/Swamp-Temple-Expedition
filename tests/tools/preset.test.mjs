@@ -290,7 +290,7 @@ describe('npm run still, on the built page', () => {
     const name = 'preset-test-hand-later';
     const folder = rootPath(config.tools.seq.folder, name);
     try {
-      const run = spawnSync(process.execPath, [rootPath('tools', 'seq.mjs'), '--scene', 'world', '--take', take, '--from', '0', '--count', String(later + 1), '--tier', 'rough', '--width', '160', '--height', '90', '--name', name], { cwd: rootPath(), encoding: 'utf8' });
+      const run = spawnSync(process.execPath, [rootPath('tools', 'seq.mjs'), '--scene', 'world', '--take', take, '--free-disk-gb', String(config.work.freeDiskGb), '--from', '0', '--count', String(later + 1), '--tier', 'rough', '--width', '160', '--height', '90', '--name', name], { cwd: rootPath(), encoding: 'utf8' });
       expect(run.status).not.toBe(0);
       expect(run.stderr.trim().split('\n')).toHaveLength(1);
       expect(existsSync(join(folder, 'frames'))).toBe(false);

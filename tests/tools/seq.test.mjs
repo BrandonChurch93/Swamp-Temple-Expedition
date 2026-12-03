@@ -7,7 +7,7 @@ import { readConfig, rootPath } from '../../tools/lib/config.mjs';
 import { readToolState } from '../../tools/lib/record.mjs';
 import { roughCutNumbers } from '../../tools/lib/animatic-core.mjs';
 import { previewName } from '../../tools/lib/cut-core.mjs';
-import { blockoutPlan, encodeArgs, frameName, routeAreas, runOf, seqSettings, sharedFrames, takeFaults, takeFormatOf, walkTakeOf, worldFaults } from '../../tools/lib/seq-core.mjs';
+import { blockoutPlan, diskFigure, encodeArgs, frameName, routeAreas, runOf, seqSettings, sharedFrames, takeFaults, takeFormatOf, walkTakeOf, worldFaults } from '../../tools/lib/seq-core.mjs';
 
 const config = readConfig();
 const settings = seqSettings(config);
@@ -249,10 +249,35 @@ describe('the encoder of the preview', () => {
 
 const hasDist = existsSync(rootPath('dist', 'index.html'));
 const notRun = hasDist ? '' : ' (NOT RUN here: dist/ is not built; make it with: npm run build)';
+describe('the disk rule of a run of frames', () => {
+  const need = config.work.freeDiskGb;
+  it('takes the machine\'s own figure, or one handed in for a test; a figure under the number is refused in the rule\'s words, and a preview takes none', () => {
+    expect(diskFigure({ flag: undefined, need })).toEqual({ handed: false, need, free: null });
+    expect(diskFigure({ flag: String(need), need })).toEqual({ handed: true, need, free: need });
+    expect(() => diskFigure({ flag: String(need - 0.5), need })).toThrow(new RegExp(`Free disk is ${(need - 0.5).toFixed(1)} GB and a render needs ${need} GB \\(work\\.freeDiskGb\\)\\. Nothing was drawn\\.`));
+    expect(() => diskFigure({ flag: String(need), need, preview: true })).toThrow(/not taken for a preview/);
+    expect(diskFigure({ flag: undefined, need, preview: true })).toEqual({ handed: false, need, free: null });
+    for (const flag of [true, '', 'much', '-1']) expect(() => diskFigure({ flag, need })).toThrow(/takes a number of GB that is not negative/);
+    expect(() => diskFigure({ flag: '1', need: undefined })).toThrow(/work\.freeDiskGb/);
+  });
+  it('stands in the command: where no figure is handed in, the machine\'s own disk is read by the capture\'s check, after the refusals in words and before a folder is cleared', () => {
+    const tool = readFileSync(rootPath('tools', 'seq.mjs'), 'utf8');
+    const rule = tool.indexOf('else { checkFreeDisk(config);');
+    expect(rule).toBeGreaterThan(-1);
+    expect(tool.match(/checkFreeDisk\(/g)).toHaveLength(1);
+    expect(rule).toBeGreaterThan(tool.indexOf('const faults = takeFaults(take);'));
+    expect(rule).toBeLessThan(tool.indexOf('rmSync(framesDir'));
+    expect(rule).toBeLessThan(tool.indexOf('await openShowcase('));
+  });
+});
+
 describe('npm run seq -- --blockout --walk <file> --check, on the built page', () => {
   const scratch = rootPath('out', 'work', 'scratch', 'seq-test');
   afterAll(() => rmSync(scratch, { recursive: true, force: true }));
   const seq = (flags) => spawnSync(process.execPath, [rootPath('tools', 'seq.mjs'), ...flags], { cwd: rootPath(), encoding: 'utf8' });
+  // A run that reaches the page is handed the figure of the disk rule, so that it does not rest on the disk of the
+  // machine the test runs on. A run that is refused in words before it is given none: it never comes to the rule.
+  const enoughDisk = ['--free-disk-gb', String(config.work.freeDiskGb)];
   // A take file made by code, as the walk writes one: the walker stands at the start, the hands apart, for as long as
   // one area is given in the preview (a check plans the area's whole run and draws its first frame).
   const frames = settings.fps * config.tools.seq.blockout.secondsPerArea;
@@ -266,7 +291,7 @@ describe('npm run seq -- --blockout --walk <file> --check, on the built page', (
     writeFileSync(file, `${JSON.stringify(fileOf(TAKE_FORMAT))}\n`);
     const folder = rootPath(settings.folder, 'blockout-check');
     rmSync(folder, { recursive: true, force: true });
-    const done = seq(['--blockout', '--walk', file, '--check']);
+    const done = seq(['--blockout', '--walk', file, '--check', ...enoughDisk]);
     expect(existsSync(join(folder, 'frames'))).toBe(false);
     if (done.status === 0) {
       // A floor lies under the start: the page took the take whole and drew the first frame of the one area.
@@ -295,9 +320,22 @@ describe('npm run seq -- --blockout --walk <file> --check, on the built page', (
     expect(whole.stderr).toMatch(new RegExp(`names no first tick for: ${areas.slice(1).map((a) => a.unit).join(', ')}`));
     const other = join(scratch, 'other.take.json');
     writeFileSync(other, `${JSON.stringify(fileOf(`${TAKE_FORMAT}-of-another-day`))}\n`);
+    // Neither run is handed a figure of the disk: each is refused before the rule is asked.
     const refused = seq(['--blockout', '--walk', other, '--check']);
     expect(refused.status).not.toBe(0);
     expect(refused.stderr).toContain(`${TAKE_FORMAT}-of-another-day`);
     expect(refused.stderr).toContain(TAKE_FORMAT);
+    // The disk rule holds on any machine: a figure under its number refuses the run in the rule's words, one line,
+    // before a page is opened; and a preview takes no figure that was handed in.
+    const folder = rootPath(settings.folder, 'blockout-check');
+    rmSync(folder, { recursive: true, force: true });
+    const short = seq(['--blockout', '--walk', part, '--check', '--free-disk-gb', String(config.work.freeDiskGb / 2)]);
+    expect(short.status).not.toBe(0);
+    expect(short.stderr.trim().split('\n')).toHaveLength(1);
+    expect(short.stderr).toContain(`Free disk is ${(config.work.freeDiskGb / 2).toFixed(1)} GB and a render needs ${config.work.freeDiskGb} GB (work.freeDiskGb). Nothing was drawn.`);
+    expect(existsSync(folder)).toBe(false);
+    const preview = seq(['--blockout', '--number', '00', ...enoughDisk]);
+    expect(preview.status).not.toBe(0);
+    expect(preview.stderr).toMatch(/--free-disk-gb is not taken for a preview/);
   }, 120000);
 });

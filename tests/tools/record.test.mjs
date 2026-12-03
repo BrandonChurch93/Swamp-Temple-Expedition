@@ -2,6 +2,7 @@
 import { describe, it, expect, afterEach } from 'vitest';
 import { mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFileSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
+import { tmpdir } from 'node:os';
 import { rootPath } from '../../tools/lib/config.mjs';
 import { makeRecord, readCodeHashes, readCommit, readToolState, freeDiskGb, sha256Of } from '../../tools/lib/record.mjs';
 
@@ -73,7 +74,11 @@ describe('record', () => {
   });
 
   it('reads the free disk as a number of GB, and hashes bytes', () => {
-    expect(freeDiskGb()).toBeGreaterThan(0);
+    // What the machine has free is its own: the test holds the kind of the answer, not its size.
+    const free = freeDiskGb();
+    expect(typeof free).toBe('number');
+    expect(free).toBeGreaterThanOrEqual(0);
+    expect(freeDiskGb(join(tmpdir(), 'a-folder-that-is-not-there-for-record-test'))).toBe(null);
     expect(sha256Of('abc')).toBe('ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad');
   });
 });
