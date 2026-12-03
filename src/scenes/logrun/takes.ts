@@ -10,6 +10,7 @@ import type { WalkSources } from '../../walk/sources.ts';
 import { buildWalkTable } from '../../walk/table.ts';
 import type { ActRow, WalkTable } from '../../walk/types.ts';
 import type { Reach as SceneReach, ReachOf } from '../reach.ts';
+import { lowered, sunkAtMake, sunkAtTick } from '../escape/sinking.ts';
 import { areaOf, creatureWords, kept, drawThings, follow, groundOf, grown, report, slotAt, thingActs, thingsNamed, thingsOf, walkShape, withMet, type Mechanism, type Reach, type Seen, type Thing } from './blockout.ts';
 
 /** The words of the acts of gripping, which src/hands/ reports: the ruling's own list, point 1. */
@@ -110,11 +111,11 @@ export function goneSystem(unit: string, placesOf: (sources: WalkSources, table:
   return {
     name: unit,
     ground: (sources): Ground => groundOf(sources, unit, placesOf(sources, buildWalkTable(sources))),
-    make: (at) => slotAt(mech, at.world, at.seed, at.table.at),
+    make: (at) => sunkAtMake(slotAt(mech, at.world, at.seed, at.table.at), at),
     step(before, tick) {
       let slot = follow(mech, before, tick.world, tick.table().at);
       const met = report(tick, takeReaches(slot, tick.world, unit), (_reach, row) => { slot = { ...mech.on(slot, row, tick.world), at: row.to }; }, before.met);
-      return withMet(follow(mech, slot, tick.world, tick.table().at), met);
+      return sunkAtTick(withMet(follow(mech, slot, tick.world, tick.table().at), met), before, tick);
     },
     moving: (slot, _tick, world) => ({ shapes: takeShapes(slot, world, unit), waters: [], floors: [] }),
     // A set-back leaves what was cut as it is: what was cut stays cut.
@@ -132,7 +133,7 @@ export const handsParts = (world: Pick<World, 'sources' | 'table'>, unit: string
 
 /** The drawing of a unit of plain mechanisms: its things without those a take took away, and never one that is the hands' to draw. */
 export function goneDrawing(unit: string): FolderDrawing<GoneSlot | undefined> {
-  return { slot: unit, draw: (part, _tick, world) => goneList(world.sources, unit, [...(part?.gone ?? []), ...handsParts(world, unit)]) };
+  return { slot: unit, draw: (part, _tick, world) => lowered(goneList(world.sources, unit, [...(part?.gone ?? []), ...handsParts(world, unit)]), part?.sink) };
 }
 
 /**

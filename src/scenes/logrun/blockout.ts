@@ -22,7 +22,7 @@ export interface FarArea extends Omit<LayoutArea, 'solids'> {
   water_level_y?: number;
   walk_keep_out?: { name: string; min: number[]; max: number[] }[];
   boat_from_index?: number;
-  water?: { inside_levels: { area: string; level_y: number }[] };
+  water?: { inside_levels: { area: string; level_y: number }[]; temple_goes_down?: { areas: string[]; settled_m: number } };
 }
 
 /** The kinds of world/layout.json, as the blockout reads them. */
@@ -398,6 +398,18 @@ export interface Seen {
   at: string;
   /** The reach shapes that a tool in a hand met at the last tick, by id: an act is reported at the tick the tool comes to meet its shape. Absent while none is met. */
   met?: string[];
+  /** How far the temple is down, once the walker is out of it (src/scenes/escape/sinking.ts). Absent until then. */
+  sink?: Sink;
+}
+
+/** The temple going down: where on the way out it started for this walker, and the metres it is down. It never comes back up. */
+export interface Sink { fromM: number; downM: number }
+
+/** The slot with how far the temple is down written in, and without the key while it stands. */
+export function withSink<S extends Seen>(slot: S, sink: Sink | undefined): S {
+  if (slot.sink === sink || (slot.sink !== undefined && sink !== undefined && slot.sink.fromM === sink.fromM && slot.sink.downM === sink.downM)) return slot;
+  const { sink: _was, ...rest } = slot;
+  return (sink ? { ...rest, sink: { fromM: sink.fromM, downM: sink.downM } } : rest) as S;
 }
 
 /** The slot with the reach shapes met at this tick written in, and without the key while none is met. */
