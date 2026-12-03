@@ -1,10 +1,11 @@
 // The near half of the route walked end to end with the hands of src/hands/ (the lead's note of Dec 3, 2026,
-// 3:50 AM MT): one world of the scenes' systems and the hands' system, stepped a tick at a time from the boat.
-// The walker steps off, takes the machete and the lantern, cuts the curtain, climbs down, wades, puts the tools
-// where they ride, takes the disc with both hands, carries it, sets it down where the vines want the machete,
-// fits it, turns it home and walks through the door. Every act that names a thing is written down with the
-// system that reported it: each is reported once, by its owner (the ruling of 2:43 AM MT), and none is refused.
-// The creatures' systems are left out: this is the scenes and the hands.
+// 3:50 AM MT), stepped a tick at a time from the boat. The walker steps off, takes the machete and the lantern,
+// cuts the curtain, climbs down, wades, puts the tools where they ride, takes the disc with both hands, carries
+// it, sets it down where the vines want the machete, fits it, turns it home and walks through the door. Every
+// act that names a thing is written down with the system that reported it: each is reported once, by its owner
+// (the ruling of 2:43 AM MT), and none is refused. The whole walk and the way back for the disc run in the
+// page's own world (src/walk/systems.ts: the scenes, the hands, the creatures); the two short walks at the
+// curtain run with the scenes and the hands alone.
 import { describe, expect, it } from 'vitest';
 import { HANDS, handsOf, handsWith } from '../../src/hands/shapes.ts';
 import { systems as handSystems } from '../../src/hands/systems.ts';
@@ -16,8 +17,9 @@ import { systems as sceneSystems } from '../../src/scenes/systems.ts';
 import type { HandName, System, TickContext, TickEvent, TickInputs, Vec3, World, WorldState } from '../../src/walk/contract.ts';
 import { headingOf, turned } from '../../src/walk/geometry.ts';
 import { makeState, makeWorld, stillInputs } from '../../src/walk/state.ts';
+import { gatherSystems } from '../../src/walk/systems.ts';
 import { actsFrom, startWalk, step } from '../../src/walk/step.ts';
-import { allStates, outlineOf } from '../../src/walk/table.ts';
+import { allActs, allStates, outlineOf } from '../../src/walk/table.ts';
 import type { ActRow, Input } from '../../src/walk/types.ts';
 import { actsIn, pathOf, refusedIn, SEED, sources, tick } from './checks.ts';
 
@@ -48,20 +50,34 @@ const cuts = new Map<string, ActRow>();
 for (const unit of NEAR) { try { cuts.set(unit, cutRow(makeWorld(sources, sceneSystems), unit).row); } catch { /* a unit without vines */ } }
 
 interface Ask { at?: readonly number[]; closed?: boolean }
-interface Options { takes?: boolean; takeWith?: Record<string, HandName> }
+interface Options {
+  /** False: the hands take nothing on the way. */
+  takes?: boolean;
+  /** The hand that takes a thing, where it is not the one the config gives it. */
+  takeWith?: Record<string, HandName>;
+  /** The rows of the table the hands pass by: a thing left where it lies. */
+  leaves?: readonly string[];
+  /** True: the page's own world, with the creatures; else the scenes and the hands alone. */
+  page?: boolean;
+}
 
 /** A walk of the near half: the state, stepped a tick at a time, the hands kept where the walker carries them. */
 class Walk {
   readonly log: Told[] = [];
   readonly events: TickEvent[] = [];
-  readonly of: World = makeWorld(sources, [...spied(sceneSystems, this.log), ...spied(handSystems, this.log)]);
-  now: WorldState = makeState(this.of, SEED, NEAR[0]);
+  readonly of: World;
+  now: WorldState;
   /** Each hand in the rig's frame, and whether it is closed. */
   private carry: Record<HandName, { at: Vec3; closed: boolean }>;
   private readonly options: Options;
+  /** The points being walked, and how many of them the walker has passed. */
+  private way: readonly (readonly number[])[] = [];
+  private passed = 0;
 
   constructor(options: Options = {}) {
     this.options = options;
+    this.of = makeWorld(sources, spied(options.page ? gatherSystems() : [...sceneSystems, ...handSystems], this.log));
+    this.now = makeState(this.of, SEED, NEAR[0]);
     this.carry = { main: { at: this.rest('main'), closed: false }, other: { at: this.rest('other'), closed: false } };
   }
 
@@ -128,7 +144,7 @@ class Walk {
   /** The row that takes a thing the table still has as found, from the state the walker is in. */
   private taking(): ActRow | undefined {
     if (this.options.takes === false) return undefined;
-    return actsFrom(this.of.table, this.at).find((a) => a.by === 'walker' && a.gives !== undefined && this.tools[a.gives] === 'found');
+    return actsFrom(this.of.table, this.at).find((a) => a.by === 'walker' && a.gives !== undefined && this.tools[a.gives] === 'found' && !(this.options.leaves ?? []).includes(a.id));
   }
 
   /** The unit whose vines stand before the walker, uncut, in the state their cut starts from. */
@@ -230,6 +246,10 @@ class Walk {
     const front = socket[2] + (door.size as number[])[2];
     const r = ((door.size as number[])[0] / 2) * 0.1;
     const beside = (sign: number, deg: number): Vec3 => [socket[0] + sign * r * Math.cos((deg * Math.PI) / 180), socket[1] + sign * r * Math.sin((deg * Math.PI) / 180), front];
+    if (this.at === fit.from && this.tools[fit.thing as string] !== 'hand') {
+      this.fetch();
+      return true;
+    }
     if (this.at === fit.from) {
       this.go(socket, 0.7);
       // The disc is carried to the socket and let go there.
@@ -248,9 +268,24 @@ class Walk {
     return false;
   }
 
+  /**
+   * The way back for a thing left behind: back along the points already passed until the hands can take it, the
+   * taking, and the same points forward again to where he turned round.
+   */
+  private fetch(): void {
+    const back = this.way.slice(0, this.passed).reverse();
+    let went = 0;
+    while (went < back.length && this.taking() === undefined && this.go(back[went], 0.05, () => this.taking() !== undefined)) went += 1;
+    if (this.taking() === undefined) throw new Error(`the way back finds nothing to take: he stands at ${this.now.walker.feet.map((v) => v.toFixed(2)).join(', ')} in ${this.at}`);
+    this.business();
+    for (const p of back.slice(0, went).reverse()) this.go(p);
+  }
+
   /** Walks the route's points, doing what the hands have to do on the way, until `until` holds. Returns where he was stopped, if he was. */
   along(points: readonly (readonly number[])[], until: () => boolean = () => false): string | null {
-    for (const p of points) {
+    this.way = points;
+    for (const [n, p] of points.entries()) {
+      this.passed = n;
       for (let i = 0; i < 40; i++) {
         if (until()) return null;
         if (this.go(p, 0.05, () => until() || this.due())) break;
@@ -286,7 +321,7 @@ function route(): number[][] {
 
 describe('the near half of the route, with the hands', () => {
   it('is walked from the boat through the round door: every act that names a thing is reported once, by its owner, and none is refused', () => {
-    const walk = new Walk();
+    const walk = new Walk({ page: true });
     const want = outline(walk.of);
     expect(isNear(walk.at)).toBe(true);
     const stopped = walk.along(route(), () => !isNear(walk.at));
@@ -311,6 +346,47 @@ describe('the near half of the route, with the hands', () => {
 
     // The rows of the table that were done, the goings among them, are the outline's, each once and in its order.
     expect(actsIn(walk.events)).toEqual(want.acts.map((a) => a.id).filter((id) => id));
+  });
+
+  it('lets a walker who left the disc in the shallows walk back for it from the socket, take it there and fit it', () => {
+    const table = makeWorld(sources, sceneSystems).table;
+    const { fit, turn } = discRows(makeWorld(sources, sceneSystems));
+    const disc = fit.thing as string;
+    // The taking of the disc on the way in, which he passes by, and the taking of it on the way back.
+    const takes = allActs(table).filter((a) => a.by === 'walker' && a.gives === disc);
+    const first = outline(makeWorld(sources, sceneSystems)).acts.map((a) => a.id).find((id) => takes.some((t) => t.id === id)) as string;
+    const later = takes.filter((t) => t.id !== first).map((t) => t.id);
+    expect(later.length).toBeGreaterThan(0);
+    const walk = new Walk({ page: true, leaves: [first] });
+    const want = outline(walk.of);
+    expect(walk.along(route(), () => !isNear(walk.at))).toBeNull();
+
+    // He stands behind the door with every thing where the outline has it, and the door is open.
+    expect(walk.at).toBe(want.walker.at);
+    expect(walk.tools).toEqual(want.walker.tools);
+    expect((walk.now.slots[GATE] as GateSlot).disc).toBe('home');
+    expect(walk.log.filter((l) => !l.ok)).toEqual([]);
+    expect(refusedIn(walk.events)).toEqual([]);
+
+    // The disc was taken once, on the way back, after he had stood at the socket without it; then fitted and turned, each once.
+    const done = actsIn(walk.events);
+    expect(done).not.toContain(first);
+    expect(done.filter((id) => later.includes(id)).length).toBe(1);
+    const taken = done.findIndex((id) => later.includes(id));
+    const back = allActs(table).filter((a) => a.from === fit.from && a.to !== fit.to && a.thing === undefined).map((a) => a.id);
+    expect(done.slice(0, taken).filter((id) => back.includes(id)).length).toBe(1);
+    expect(done.filter((id) => id === fit.id || id === turn.id)).toEqual([fit.id, turn.id]);
+    expect(done.indexOf(fit.id)).toBeGreaterThan(taken);
+    for (const row of cuts.values()) expect(done.filter((id) => id === row.id).length, row.id).toBe(1);
+
+    // Each act that names a thing by its owner, and none twice in a tick.
+    const said = (verb: string): string[] => walk.log.filter((l) => l.input.verb === verb).map((l) => l.by);
+    const cutting = [...cuts.values()][0].verb;
+    expect(said(cutting).sort()).toEqual([...cuts.keys()].sort());
+    expect(said(fit.verb)).toEqual([GATE]);
+    expect(said(turn.verb)).toEqual([GATE]);
+    for (const l of walk.log) if (![cutting, fit.verb, turn.verb].includes(l.input.verb)) expect(l.by, `${l.tick}: ${l.input.verb} ${l.input.thing}`).toBe(HANDS);
+    expect(new Set(walk.log.map((l) => `${l.tick} ${l.input.verb} ${l.input.thing}`)).size).toBe(walk.log.length);
   });
 
   it('does not cut the curtain for a walker who took no tool: his swings cut nothing and the vines stop him', () => {
