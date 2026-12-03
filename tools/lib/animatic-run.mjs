@@ -3,11 +3,11 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, writeFileSync } from 'node:fs';
 
-/** Serif fonts looked for on the machine, in this order. None is downloaded. */
-export const SERIFS = ['Linux Libertine O', 'Libertinus Serif', 'EB Garamond', 'Liberation Serif', 'DejaVu Serif', 'FreeSerif', 'Georgia', 'Times New Roman'];
-
-/** The serif font the tool uses: the file `--font` names, or the first of SERIFS that fc-list has. Throws with the reason when there is none. */
-export function findSerif(fontFlag = undefined) {
+/**
+ * The serif font the tool uses: the file `--font` names, or the first family of `serifs` (film.roughCut.fonts
+ * of the config, in its order) that fc-list has. None is downloaded. Throws with the reason when there is none.
+ */
+export function findSerif(fontFlag, serifs) {
   if (typeof fontFlag === 'string') {
     if (!existsSync(fontFlag)) throw new Error(`--font ${fontFlag}: no such file`);
     return { family: null, style: null, file: fontFlag, chosenBy: '--font' };
@@ -15,9 +15,9 @@ export function findSerif(fontFlag = undefined) {
   let rows;
   try { rows = execFileSync('fc-list', ['--format', '%{family}\t%{style}\t%{file}\n'], { encoding: 'utf8' }).split('\n').filter(Boolean).map((l) => l.split('\t')); } catch { throw new Error('fc-list did not run, so no font of the machine can be named. Give one with --font <file>.'); }
   const plain = rows.filter(([, style]) => /(^|,)(Regular|Book|Roman)(,|$)/i.test(style ?? ''));
-  for (const want of SERIFS) {
+  for (const want of serifs) {
     const hit = plain.find(([family]) => family.split(',').includes(want));
-    if (hit) return { family: want, style: hit[1], file: hit[2], chosenBy: 'the first of the tool\'s list that fc-list has' };
+    if (hit) return { family: want, style: hit[1], file: hit[2], chosenBy: 'the first of film.roughCut.fonts that fc-list has' };
   }
   const any = plain.find(([family]) => /serif/i.test(family) && !/sans/i.test(family));
   if (any) return { family: any[0], style: any[1], file: any[2], chosenBy: 'the first serif family fc-list has' };
