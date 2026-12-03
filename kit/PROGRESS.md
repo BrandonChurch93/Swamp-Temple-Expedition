@@ -838,6 +838,7 @@ none
 - Dec 3, 2026, 4:59 AM MT: reports in, not yet merged: `agent/tools` `1649abf`, `agent/core` `ae236ba`, `agent/creatures` `1456edf`, `agent/hands` `f9d297c`, `agent/scenes-near` `8c67c01`; `walk_builder` holds the head under the water (`b17c9f1`, local) for the far scenes' check.
 - Dec 3, 2026, 5:00 AM MT: rulings for the tools, the walk, the far scenes and the engine (Decisions), sent with the line that `main` holds batch 5; one mail to the manager.
 - Dec 3, 2026, 5:00 AM MT: the status that follows this commit goes out in its time (due 5:15 AM MT), with six stand-in pictures (Latest pictures).
+- Dec 3, 2026, 5:03 AM MT: compaction, the forty-ninth. The check of the approved pictures passed, 26 of 26.
 
 ## From planning (Dec 1, 2026)
 
