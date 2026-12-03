@@ -171,6 +171,11 @@ export interface BuiltModel {
   part: string;
   unit: string;
   standIn: false;
+  /**
+   * Where it is given, the name of one node of the file: that node alone is drawn at the pose, and its rest
+   * place in the file is not read (a body in parts on pivots, each part placed by a rig). A name the file does
+   * not hold is not drawn, and is said. Where it is left out the whole file is drawn.
+   */
   piece?: string;
   /** The model's file, as a path from the root of the repo: a `.glb` under `public/`, in plain names. */
   file: string;
@@ -182,17 +187,19 @@ export interface BuiltModel {
  * where a light is brighter than white paper; `strength` multiplies them.
  *   far   light from far off, like the sun: `to` points from the world at the light.
  *   dome  soft light from all round: the colour from above and the colour from below.
+ *   point light from one place, like a flame: `at` in the world, in metres; it reaches `reachM` and no further.
  */
 export type GroupLight =
   | { kind: 'far'; to: Vec3; colour: Vec3; strength: number }
-  | { kind: 'dome'; above: Vec3; below: Vec3; strength: number };
+  | { kind: 'dome'; above: Vec3; below: Vec3; strength: number }
+  | { kind: 'point'; at: Vec3; colour: Vec3; strength: number; reachM: number };
 
 /** The light at a tick, by the name of its group (`look.lightGroups` of the config). A group left out is off. */
 export type Lights = Readonly<Record<string, GroupLight>>;
 
 /**
- * The one hook through which the look (src/world/, the quality team's) reaches the drawer: pure, by tick,
- * from the same world every folder's drawing reads. The page finds it as `look` in src/world/look.ts.
+ * The look (src/world/, the quality team's), as plain data: the light by group, pure, by tick, from the same
+ * world every folder's drawing reads. What of the look draws is in ./look-hook.ts, where the page finds it too.
  */
 export interface WorldLook {
   /** The light groups at a tick. */

@@ -10,8 +10,9 @@ const byte = (share) => Math.max(0, Math.min(255, Math.round(share * 255)));
 /**
  * `colour` is the sheet's colour as the bytes of its map hold it (sRGB, 0 to 1 a channel); `normal` is the
  * way its surface faces in the sheet's own frame (x right, y up, z out of the face), as its normal map holds it.
+ * `nodes` are the nodes of the file, each the same sheet under its own name: one, at the origin, where none is given.
  */
-export function sheetGlb({ colour, normal }) {
+export function sheetGlb({ colour, normal, nodes = [{ name: 'sheet' }] }) {
   const length = Math.hypot(...normal);
   const colourMap = encodePng(4, 4, () => [byte(colour[0]), byte(colour[1]), byte(colour[2]), 255]);
   const normalMap = encodePng(4, 4, () => [byte(normal[0] / length / 2 + 0.5), byte(normal[1] / length / 2 + 0.5), byte(normal[2] / length / 2 + 0.5), 255]);
@@ -29,8 +30,9 @@ export function sheetGlb({ colour, normal }) {
   const json = {
     asset: { version: '2.0', generator: 'tests/core/small-world/glb.mjs' },
     scene: 0,
-    scenes: [{ nodes: [0] }],
-    nodes: [{ mesh: 0, name: 'sheet' }],
+    scenes: [{ nodes: nodes.map((_, i) => i) }],
+    // Each node is the one sheet, where the file rests it: at its `at`, turned by its `turn` (a quaternion), where it has them.
+    nodes: nodes.map((node) => ({ mesh: 0, name: node.name, ...(node.at ? { translation: node.at } : {}), ...(node.turn ? { rotation: node.turn } : {}) })),
     meshes: [{ primitives: [{ attributes: { POSITION: 0, NORMAL: 1, TEXCOORD_0: 2 }, indices: 3, material: 0 }] }],
     materials: [{ name: 'sheet', pbrMetallicRoughness: { baseColorTexture: { index: 0 }, metallicFactor: 0, roughnessFactor: 1 }, normalTexture: { index: 1 } }],
     textures: [{ source: 0, sampler: 0 }, { source: 1, sampler: 0 }],

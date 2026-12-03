@@ -176,7 +176,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
         const answer = await fetch(address);
         if (!answer.ok) throw new Error(`the site answered ${answer.status}`);
         return answer.arrayBuffer();
-      }))
+      }, seam?.look?.dressModel ? (thing, object) => seam.look!.dressModel!(thing, object) : null), seam?.look ?? null)
     : null;
   /** The run of the world: the state at a tick. It keeps the state once a second of ticks, so that a tick out of order is near. */
   let run: WorldRun<unknown, unknown> | null = null;
@@ -196,7 +196,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     await grey!.settled();
   };
 
-  let standIn = drawsWorld ? { scene: grey as StandInScene, diagnostics: STANDIN_VIEWS as readonly string[] } : await o.loadStandIn(seed);
+  let standIn = drawsWorld ? { scene: grey as StandInScene, diagnostics: [...STANDIN_VIEWS, ...grey!.viewsOfLook()] as readonly string[] } : await o.loadStandIn(seed);
   let scene: StandInScene = standIn.scene;
   const clock = new FixedClock({ tickHz: config.clock.tickHz, physicsSubsteps: config.clock.physicsSubsteps, captureFps: config.clock.captureFps, maxCatchUpTicks: config.clock.maxCatchUpTicks });
   let format = { name: 'preview', width: config.formats.preview.width, height: config.formats.preview.height };
@@ -234,15 +234,18 @@ export async function startShowcase(o: StartOptions): Promise<void> {
   if (fillsWindow) fillWindow();
   else fitToWindow();
   let diagnostic: string | null = null;
+  /** The light group the view of the light shows alone (kit/04-LOOK.md, 9: one light group at a time), where one was asked for. */
+  let lightGroup: string | null = null;
   let take: (Take & { id: string | null }) | null = null;
   let lastRgb: Uint8Array | null = null;
   let lastRecord: Record<string, unknown> | null = null;
   let inputsRun = 0;
 
   const builtDiagnostics = () => DIAGNOSTICS.filter((d) => standIn.diagnostics.includes(d));
-  const setDiagnostic = (name: string | null): { diagnostic: string | null; standIn: boolean } => {
+  const setDiagnostic = (name: string | null, group: string | null = null): { diagnostic: string | null; standIn: boolean; lightGroup?: string | null } => {
     if (name === null || name === '' || name === 'none') {
       diagnostic = null;
+      lightGroup = null;
       return { diagnostic, standIn: false };
     }
     if (!(DIAGNOSTICS as readonly string[]).includes(name)) throw new Error(`"${name}" is not a diagnostic view. The views are: ${DIAGNOSTICS.join(', ')}.`);
@@ -254,7 +257,9 @@ export async function startShowcase(o: StartOptions): Promise<void> {
       );
     }
     diagnostic = name;
-    return { diagnostic, standIn: scene.standIn };
+    // A group is the look's to know: it is handed on as it was given, and the look says where it is none of its own.
+    lightGroup = group === null || group === '' ? null : String(group);
+    return { diagnostic, standIn: scene.standIn, ...(lightGroup === null ? {} : { lightGroup }) };
   };
   if (params.has('view')) {
     try {
@@ -271,7 +276,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
   const drawAt = (seconds: number, what: Record<string, unknown>): Record<string, unknown> => {
     // The world is drawn from the state at the tick the run stands at, and from nothing else.
     if (drawsWorld) showWorld();
-    renderer!.draw(scene, { time: seconds, samples: samplesOf(tierSamples()), shutter: shutter(), diagnostic });
+    renderer!.draw(scene, { time: seconds, samples: samplesOf(tierSamples()), shutter: shutter(), diagnostic, lightGroup });
     lastRgb = mode === 'capture' ? renderer!.readRgb() : null;
     // Where no pixels are read back, the first frame in new buffers is checked all the same: a refused call is loud.
     if (mode !== 'capture' && buffersNew) renderer!.checkGraphics();

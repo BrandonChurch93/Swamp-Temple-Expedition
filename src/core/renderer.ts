@@ -30,6 +30,8 @@ export interface SampleContext {
   sceneTarget: THREE.WebGLRenderTarget;
   /** The name of the diagnostic view being drawn, or null for the clean picture. */
   diagnostic: string | null;
+  /** For the view of the light: the light group shown alone (a name of `look.lightGroups`), or null where none was asked for. */
+  lightGroup: string | null;
   /**
    * Adds this sample to the frame. With no material the scene target is added as it is;
    * with one (the scene's own last pass, such as the fog) that pass is drawn into the sum.
@@ -289,7 +291,7 @@ export class FrameRenderer {
    * summed in linear light, then the grade once. `shutter` is how long the shutter is open, in seconds.
    * A diagnostic view is one sample at the pixel's middle, with no grade.
    */
-  draw(scene: DrawableScene, opts: { time: number; samples: readonly Sample[]; shutter: number; diagnostic?: string | null }): void {
+  draw(scene: DrawableScene, opts: { time: number; samples: readonly Sample[]; shutter: number; diagnostic?: string | null; lightGroup?: string | null }): void {
     const { renderer, width, height } = this;
     const diagnostic = opts.diagnostic ?? null;
     const samples = diagnostic ? [{ index: 0, count: 1, pixel: [0, 0] as [number, number], lens: [0, 0] as [number, number], shutter: 0, dither: 0.5, weight: 1 }] : opts.samples;
@@ -325,7 +327,7 @@ export class FrameRenderer {
       camera.updateProjectionMatrix();
       camera.updateMatrixWorld(true);
       const ctx: SampleContext = {
-        frame: this, sample, time, width, height, camera, sceneTarget: this.sceneTarget, diagnostic,
+        frame: this, sample, time, width, height, camera, sceneTarget: this.sceneTarget, diagnostic, lightGroup: opts.lightGroup ?? null,
         accumulate: (material?: THREE.RawShaderMaterial) => {
           const m = material ?? this.addMaterial;
           if (m === this.addMaterial) this.addMaterial.uniforms.tColor.value = this.sceneTarget.texture;

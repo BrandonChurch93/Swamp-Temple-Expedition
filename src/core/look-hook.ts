@@ -1,0 +1,64 @@
+// The hook through which the look of the world (src/world/, the quality team's) reaches the drawer, agreed by
+// mail with its builder on Dec 3, 2026 (8:03 to 8:13 AM MT) under the lead's notes of 7:46 and 7:54 AM MT.
+//
+// One owner of the scene's objects, and it is the drawer: it keeps every thing of the list as an object of
+// three (each stand-in's mesh and each built model's root, with `userData.part`, `.unit`, `.piece` and
+// `.standIn`), because its own views, the count of a part's pixels and the draw in a session need them in one
+// scene. The look is handed that group. It renders it in passes of its own, with its own cameras and
+// materials, and never takes an object out of it; what it changes on the group for the length of a pass it
+// puts back before it returns.
+//
+// Every member beside `lights` is the look's to leave out: the drawer does that step itself where it is.
+import type * as THREE from 'three';
+import type { BuiltModel, WorldLook } from './draw.ts';
+import type { FrameRenderer, GradeNumbers, SampleContext } from './renderer.ts';
+import type { WorldPicture } from './standins.ts';
+
+/** What the look is handed to draw a sample from. */
+export interface LookScene {
+  /** Every thing of the list at this tick, as the drawer keeps it: stand-ins, built models, the words that float. */
+  group: THREE.Object3D;
+  /** The camera of the sample, as the frame set it: the eyes of the picture, with the sample's own offsets. */
+  camera: THREE.PerspectiveCamera;
+  picture: WorldPicture;
+}
+
+/** What the look is made from, at the page's start: read by the build, by code, and handed over whole. */
+export interface LookFacts {
+  /** The folders' cut of the config (src/build/page-cut.ts): the keys every folder names in its `config-paths.ts`, src/world/'s among them. */
+  config: Record<string, unknown>;
+  /** world/layout.json and world/inventory.json, as the one state reads them. */
+  layout: unknown;
+  inventory: unknown;
+  /** The object of the file `look.file` of the config names, or null while that file is not there. */
+  lookFile: unknown | null;
+}
+
+export interface LookHook extends WorldLook {
+  /** The grade of the frame's last pass. Left out, the frame is graded plain. */
+  readonly grade?: GradeNumbers;
+  /** The picture of the tick, before each frame: the same one the drawer lays out. */
+  setPicture?(picture: WorldPicture): void;
+  /** Once a frame, before its samples (shadow maps and the like). */
+  beginFrame?(frame: FrameRenderer, seconds: number, tierSamples: number): void;
+  /**
+   * The diagnostic views the look draws (kit/04-LOOK.md, 9), by their fixed names: those that show a surface
+   * or a light, which the drawer has none of. A view of the drawer's own stays the drawer's.
+   */
+  readonly views?: readonly string[];
+  /**
+   * Draws one sample of the clean picture, or of one of its `views` (`ctx.diagnostic`; for the view of the
+   * light, `ctx.lightGroup` is the group shown alone), in place of the drawer's plain pass, and adds it to the
+   * frame through `ctx.accumulate`.
+   */
+  drawSample?(ctx: SampleContext, scene: LookScene): void;
+  /**
+   * Called once for each built model as it is placed, after its file is loaded: the look puts its own material
+   * on each mesh, by the name the file gives the mesh's material. What it throws is caught: the model is not
+   * drawn and is listed, with the look's words.
+   */
+  dressModel?(thing: BuiltModel, object: THREE.Object3D): void;
+}
+
+/** The name of what src/world/index.ts exports for the page to find the look by (src/capture/walked.ts): `makeLook(facts)`. */
+export const MAKE_LOOK = 'makeLook';

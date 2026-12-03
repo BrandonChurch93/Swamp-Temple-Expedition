@@ -1030,9 +1030,116 @@ describe('the world on the page', () => {
     const missing = await drawn({ [MODEL_WORD.key]: file('none'), [MODEL_WORD.far]: far });
     expect(missing.scene.modelsDrawn).toMatchObject({ named: 1, drawn: 0, loading: 0, failed: [{ file: file('none'), why: expect.stringMatching(/404/) }] });
     expect(missing.rgb.equals(bare.rgb)).toBe(true);
+    // A body in parts: a file of two nodes, each resting away from the file's origin and one of them turned. A thing that
+    // names a node as its piece draws that node alone at its pose, the rest place in the file unread: the very
+    // picture of the one sheet. A thing that names none draws the whole file; a name the file lacks is said.
+    writeFileSync(join(dirs.light, folder, `parts${MODEL_ENDING}`), sheetGlb({ colour, normal: [0, 0, 1], nodes: [{ name: 'piece-0', at: [0.6, 0.4, 0], turn: [0, Math.SQRT1_2, 0, Math.SQRT1_2] }, { name: 'piece.1 of two', at: [-0.3, -0.5, 0.2] }] }));
+    const lights = { [MODEL_WORD.far]: far, [MODEL_WORD.dome]: dome };
+    for (const piece of ['piece-0', 'piece.1 of two']) {
+      const one = await drawn({ [MODEL_WORD.key]: file('parts'), [MODEL_WORD.piece]: piece, ...lights });
+      expect(one.scene.modelsDrawn, piece).toMatchObject({ named: 1, drawn: 1, failed: [] });
+      expect(one.record.drawCalls, piece).toBe(bare.record.drawCalls + 1);
+      expect(one.rgb.equals(lit.rgb), piece).toBe(true);
+    }
+    const whole = await drawn({ [MODEL_WORD.key]: file('parts'), ...lights });
+    expect(whole.record.drawCalls).toBe(bare.record.drawCalls + 2);
+    expect(whole.rgb.equals(lit.rgb)).toBe(false);
+    const lacking = await drawn({ [MODEL_WORD.key]: file('parts'), [MODEL_WORD.piece]: 'piece-9', ...lights });
+    expect(lacking.scene.modelsDrawn).toMatchObject({ named: 1, drawn: 0, failed: [{ file: file('parts'), piece: 'piece-9', why: 'it holds no node named "piece-9"' }] });
+    expect(lacking.rgb.equals(bare.rgb)).toBe(true);
     const outside = await drawn({ [MODEL_WORD.key]: `${folder}/straight${MODEL_ENDING}`, [MODEL_WORD.far]: far });
     expect(outside.scene.modelsDrawn.failed).toEqual([{ file: `${folder}/straight${MODEL_ENDING}`, why: expect.stringMatching(new RegExp(`under ${PUBLIC_DIR}/`)) }]);
     expect(outside.rgb.equals(bare.rgb)).toBe(true);
+  });
+
+  test('the look reaches the drawer through one hook: it is handed the picture, the frame and the drawer\'s group, draws the sample and its own views, dresses a model and grades the frame', async () => {
+    const { sheetGlb } = await import('./small-world/glb.mjs');
+    const { PUBLIC_DIR, MODEL_ENDING } = await import('../../src/core/models.ts');
+    const { SMALL_MODEL, MODEL_WORD } = await import('./small-world/small-world.ts');
+    const { LOOK_WORD, LOOK_SEEN, LOOK_VIEW, DRESS } = await import('./small-world/small-look.ts');
+    const folder = 'models-of-the-tests';
+    mkdirSync(join(dirs.light, folder), { recursive: true });
+    writeFileSync(join(dirs.light, folder, `hooked${MODEL_ENDING}`), sheetGlb({ colour: [0.9, 0.5, 0.1], normal: [0, 0, 1] }));
+    const file = `${PUBLIC_DIR}/${folder}/hooked${MODEL_ENDING}`;
+    const group = CONFIG.look.lightGroups[3];
+    const drawn = async (query, view = null, lightGroup = null) => {
+      const { page, said } = await worldPage(query);
+      const got = await page.evaluate(async ({ still, view, lightGroup, seen }) => {
+        let refused = null;
+        try {
+          if (view !== null) window.showcase.setDiagnostic(view, lightGroup);
+        } catch (e) {
+          refused = e.message;
+        }
+        const record = await window.showcase.still(still);
+        const info = window.showcase.info();
+        return { record, refused, pixels: window.showcase.pixels().base64, scene: info.scene, built: info.diagnostics.built, seen: window[seen] ?? null };
+      }, { still: Object.keys(CONFIG.views)[0], view, lightGroup, seen: LOOK_SEEN });
+      return { ...got, rgb: Buffer.from(got.pixels, 'base64'), said };
+    };
+    const share = (rgb, of, is) => {
+      let all = 0;
+      let hit = 0;
+      for (let i = 0; i < rgb.length; i += 3) if (of(i)) { all += 1; if (is(i)) hit += 1; }
+      return hit / all;
+    };
+    const mean = (rgb, of = () => true) => {
+      const sum = [0, 0, 0];
+      let all = 0;
+      for (let i = 0; i < rgb.length; i += 3) if (of(i)) { all += 1; for (let c = 0; c < 3; c += 1) sum[c] += rgb[i + c]; }
+      return sum.map((v) => v / all);
+    };
+    // No look: the drawer draws the sample itself, and the view of the light is not built.
+    const bare = await drawn({});
+    expect(bare.seen).toBeNull();
+    expect(bare.built).not.toContain(LOOK_VIEW);
+    expect((await drawn({}, LOOK_VIEW)).refused).toMatch(/is not built yet/);
+    const empty = (i) => bare.rgb[i] === 0 && bare.rgb[i + 1] === 0 && bare.rgb[i + 2] === 0;
+    const filled = (i) => bare.rgb[i] > 100;
+    // A look that draws: the sample is its own. Its sky stands where the drawer left black, and the drawer's things stand in it as they were.
+    const looked = await drawn({ [LOOK_WORD.draws]: '1' });
+    expect(share(looked.rgb, empty, (i) => looked.rgb[i + 2] > looked.rgb[i] + 40 && looked.rgb[i + 2] > looked.rgb[i + 1] + 40)).toBeGreaterThan(0.99);
+    expect(share(looked.rgb, filled, (i) => looked.rgb[i] === bare.rgb[i] && looked.rgb[i + 1] === bare.rgb[i + 1] && looked.rgb[i + 2] === bare.rgb[i + 2])).toBeGreaterThan(0.9);
+    // It was handed the picture of the tick, the frame before its samples, and the group with every stand-in of the list, each told by its part.
+    expect(looked.seen.pictures).toBeGreaterThan(0);
+    expect(looked.seen.lastTick).toBe(looked.record.tick);
+    expect(looked.seen.frames).toBeGreaterThan(0);
+    expect(looked.seen.samples).toBeGreaterThanOrEqual(looked.seen.frames);
+    expect([...new Set(looked.seen.views)]).toEqual([null]);
+    expect(looked.seen.things.length).toBe(looked.scene.standIns);
+    expect(looked.seen.things.every((thing) => thing.standIn === true && typeof thing.part === 'string')).toBe(true);
+    expect(looked.said.filter((line) => !line.includes('silent-world'))).toEqual([]);
+    // Its own view is built with it, and the group asked for reaches it; a view of the drawer's own stays the drawer's.
+    expect(looked.built).toContain(LOOK_VIEW);
+    const light = await drawn({ [LOOK_WORD.draws]: '1' }, LOOK_VIEW, group);
+    expect(light.refused).toBeNull();
+    expect(light.seen.views.at(-1)).toBe(LOOK_VIEW);
+    expect(light.seen.groups.at(-1)).toBe(group);
+    expect(share(light.rgb, () => true, (i) => light.rgb[i] === light.rgb[0] && light.rgb[i + 1] === light.rgb[1] && light.rgb[i + 2] === light.rgb[2])).toBe(1);
+    const ids = await drawn({}, 'ids');
+    const idsLooked = await drawn({ [LOOK_WORD.draws]: '1' }, 'ids');
+    expect(idsLooked.rgb.equals(ids.rgb)).toBe(true);
+    expect(idsLooked.seen.views).not.toContain('ids');
+    // A model is dressed by the look as it is placed: its meshes come with the material name of the file, and wear the look's material after.
+    const plain = await drawn({ [MODEL_WORD.key]: file });
+    const sheet = (i) => plain.rgb[i] !== bare.rgb[i] || plain.rgb[i + 1] !== bare.rgb[i + 1] || plain.rgb[i + 2] !== bare.rgb[i + 2];
+    expect(Math.max(...mean(plain.rgb, sheet))).toBeLessThan(4);
+    const painted = await drawn({ [MODEL_WORD.key]: file, [LOOK_WORD.dress]: DRESS.paint });
+    expect(painted.seen.dressed).toEqual([{ part: SMALL_MODEL.part, materials: ['sheet'], userData: expect.objectContaining({ part: SMALL_MODEL.part, standIn: false }) }]);
+    const [pr, pg, pb] = mean(painted.rgb, sheet);
+    expect(pg).toBeGreaterThan(pr + 100);
+    expect(pg).toBeGreaterThan(pb + 60);
+    // A surface the look has no material for: the model is not drawn, and the look's own words say why.
+    const undressed = await drawn({ [MODEL_WORD.key]: file, [LOOK_WORD.dress]: DRESS.none });
+    expect(undressed.scene.modelsDrawn).toMatchObject({ named: 1, drawn: 0, failed: [{ file, why: 'the look does not dress it: no recipe for the material "sheet"' }] });
+    expect(undressed.rgb.equals(bare.rgb)).toBe(true);
+    // A light from one place, by its group: the flame in front of the sheet lights it.
+    const flame = await drawn({ [MODEL_WORD.key]: file, [LOOK_WORD.point]: group });
+    expect(flame.scene.modelsDrawn.lightGroups).toEqual([group]);
+    expect(mean(flame.rgb, sheet)[0]).toBeGreaterThan(40);
+    // The grade is the look's: half the exposure, a darker frame.
+    const graded = await drawn({ [LOOK_WORD.grade]: '0.5' });
+    expect(mean(graded.rgb, filled)[0]).toBeLessThan(mean(bare.rgb, filled)[0] - 20);
   });
 
   test('the small world of these tests is in their own build only: the site as it ships does not hold it', () => {

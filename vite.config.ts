@@ -3,7 +3,7 @@
 // The same facts travel into the page as a virtual module, so the page checks the config again when it starts.
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineConfig, type Plugin } from 'vite';
@@ -98,7 +98,10 @@ function showcaseWorld(): Plugin {
         inventory: (({ repo: _address, ...rest }) => rest)(read(config.world.inventory.path)),
         cues: read((raw as { elevenlabs: { list: { file: string } } }).elevenlabs.list.file).cues,
       };
-      return `export const sources = ${JSON.stringify(sources)};\nexport const configPaths = ${JSON.stringify(paths)};\n`;
+      // The look's numbers, where the quality team has made their file: the page hands them to the look whole (src/core/look-hook.ts).
+      const lookPath = resolve(root, (raw as { look: { file: string } }).look.file);
+      const lookFile = existsSync(lookPath) ? JSON.parse(readFileSync(lookPath, 'utf8')) : null;
+      return `export const sources = ${JSON.stringify(sources)};\nexport const lookFile = ${JSON.stringify(lookFile)};\nexport const configPaths = ${JSON.stringify(paths)};\n`;
     },
   };
 }

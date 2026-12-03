@@ -2,7 +2,7 @@
 // drawing contract, until the folders of the units deliver theirs. A room with a floor from an outline, two
 // walls, a pool of water, a pillar, a log that swings with the tick, a box to take, and one line of words.
 // Every size here is the test's own and stands in no world: nothing of it ships.
-import { NO_TURN, turnAboutY, type DrawList, type FolderDrawing, type GroupLight, type PlanPoint, type Vec3, type WorldLook } from '../../../src/core/draw.ts';
+import { NO_TURN, turnAboutY, type DrawList, type FolderDrawing, type PlanPoint, type Vec3 } from '../../../src/core/draw.ts';
 import type { ColliderPicture } from '../../../src/core/standins.ts';
 import type { World } from '../../../src/walk/contract.ts';
 
@@ -84,26 +84,14 @@ export function smallRig(unit: string): FolderDrawing<undefined> {
  * A built model in the small world: the address names its file (`model=<path from the root of the repo>`), and
  * it stands before the walker at the start, a little to the left, with its face to him.
  */
-export const MODEL_WORD = { key: 'model', far: 'far', dome: 'dome' } as const;
+export const MODEL_WORD = { key: 'model', piece: 'piece', far: 'far', dome: 'dome' } as const;
 export const SMALL_MODEL: { slot: string; part: string; at: Vec3 } = { slot: 'smallmodel', part: 'small.model', at: [-0.7, 1.3, -3] };
 
-export function smallModel(unit: string, file: string): FolderDrawing<undefined> {
+export function smallModel(unit: string, file: string, piece: string | null = null): FolderDrawing<undefined> {
   return {
     slot: SMALL_MODEL.slot,
-    draw: () => [{ is: 'model', part: SMALL_MODEL.part, unit, standIn: false, file, pose: { p: SMALL_MODEL.at, q: NO_TURN } }],
+    draw: () => [{ is: 'model', part: SMALL_MODEL.part, unit, standIn: false, file, ...(piece === null ? {} : { piece }), pose: { p: SMALL_MODEL.at, q: NO_TURN } }],
   };
-}
-
-/**
- * The look of the small world: a light from far off, from the walker's right and a little above and behind
- * him, and a soft light from all round, each under the name of the group the address gives it; a group the
- * address does not name is off. The numbers are the test's own and no look of the world.
- */
-export function smallLook(far: string | null, dome: string | null): WorldLook {
-  const lights: Record<string, GroupLight> = {};
-  if (far) lights[far] = { kind: 'far', to: [1, 0.5, 1], colour: [1, 1, 1], strength: 3 };
-  if (dome) lights[dome] = { kind: 'dome', above: [1, 1, 1], below: [0.2, 0.2, 0.2], strength: 1 };
-  return { lights: () => lights };
 }
 
 export const SMALL_COLLIDERS: ColliderPicture[] = [

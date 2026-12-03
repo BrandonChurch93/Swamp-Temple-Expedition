@@ -10,6 +10,7 @@ import * as THREE from 'three';
 import { standInsOf, type BuiltModel, type DrawList, type Lights, type PlanPoint, type Pose, type StandIn, type StandInShape, type Vec3, type Words } from './draw.ts';
 import type { ModelsDrawer } from './models.ts';
 import { countWhite } from './count-white.ts';
+import type { LookHook } from './look-hook.ts';
 import { WordsDrawer, type WordsNumbers } from './words.ts';
 import { wordsFont } from './words-font.ts';
 import { DISPLAY_GLSL, viewHeightDegrees, type DrawableScene, type FrameRenderer, type GradeNumbers, type SampleContext } from './renderer.ts';
@@ -72,6 +73,8 @@ export interface WorldPicture {
   floor?: readonly { outline: readonly PlanPoint[]; y: number }[];
   /** For `messages`: the distance a message is sized to be read at (messages.readDistanceM). */
   readDistanceM?: number;
+  /** The tick of the state this picture is of, where the seam says it. */
+  tick?: number;
   /** The light at this tick, by group, where the look hands it in (./draw.ts, WorldLook): the built models stand under it. */
   lights?: Lights;
 }
@@ -273,8 +276,11 @@ export class StandInWorld implements DrawableScene {
   seed = 0;
   readonly camera: THREE.PerspectiveCamera;
   readonly lens = { apertureM: 0, focusM: 1 };
-  /** No grade of the world: the look is the quality team's. The frame's last pass still runs, with these plain numbers. */
-  readonly grade: GradeNumbers = { exposure: 1, shadowTint: [1, 1, 1], highlightTint: [1, 1, 1], saturation: 1, contrast: 1, vignette: 0 };
+  /** No grade of the drawer's own: the look is the quality team's. Without one the frame's last pass still runs, with these plain numbers. */
+  private readonly plain: GradeNumbers = { exposure: 1, shadowTint: [1, 1, 1], highlightTint: [1, 1, 1], saturation: 1, contrast: 1, vignette: 0 };
+  get grade(): GradeNumbers {
+    return this.look?.grade ?? this.plain;
+  }
   private readonly numbers: StandInNumbers;
   private readonly scene = new THREE.Scene();
   private readonly marks = new THREE.Group();
@@ -296,9 +302,13 @@ export class StandInWorld implements DrawableScene {
   /** The drawer of the built models, where the page handed one in (./models.ts). */
   private readonly models: ModelsDrawer | null;
 
-  constructor(numbers: StandInNumbers, models: ModelsDrawer | null = null) {
+  /** The look's hook, where the page handed one in (./look-hook.ts): it may draw the sample in the drawer's place. */
+  private readonly look: LookHook | null;
+
+  constructor(numbers: StandInNumbers, models: ModelsDrawer | null = null, look: LookHook | null = null) {
     this.numbers = numbers;
     this.models = models;
+    this.look = look;
     if (models) this.scene.add(models.group);
     this.camera = new THREE.PerspectiveCamera(40, 16 / 9, numbers.nearM, numbers.farM);
     this.scene.add(this.marks);
@@ -362,6 +372,8 @@ export class StandInWorld implements DrawableScene {
       }
       if (!kept) {
         kept = { mesh: this.meshOf(thing.shape, [1, 1, 1]), shapeKey, thing };
+        // What a pass of the look tells a mesh by (./look-hook.ts).
+        kept.mesh.userData = { part: thing.part, unit: thing.unit, piece: thing.piece ?? null, standIn: true };
         this.scene.add(kept.mesh);
         this.kept.set(key, kept);
       }
@@ -378,6 +390,7 @@ export class StandInWorld implements DrawableScene {
     if (picture.rig) StandInWorld.place(this.sessionRig, picture.rig);
     // The words of the list, each turned to the walker's eyes about its own place.
     this.words?.show(picture.things.filter((t): t is Words => t.is === 'words'), picture.eyes.p);
+    this.look?.setPicture?.(picture);
   }
 
   private drop(kept: Kept): void {
@@ -395,6 +408,7 @@ export class StandInWorld implements DrawableScene {
     this.camera.aspect = aspect;
     this.camera.fov = viewHeightDegrees(this.numbers.fovWidthDegrees, aspect);
     this.camera.updateProjectionMatrix();
+    this.look?.beginFrame?.(frame, _seconds, _tierSamples);
   }
 
   /** The colour and the flatness of one stand-in in a view, and whether it is drawn there at all. */
@@ -526,6 +540,13 @@ export class StandInWorld implements DrawableScene {
   }
 
   drawSample(ctx: SampleContext): void {
+    // The clean picture, and a view that is not the drawer's own, are the look's where it draws: the list is
+    // dressed as for the clean picture and handed over, in the drawer's one scene.
+    if (this.look?.drawSample && (ctx.diagnostic === null || this.viewsOfLook().includes(ctx.diagnostic))) {
+      this.dress(null);
+      this.look.drawSample(ctx, { group: this.scene, camera: ctx.camera, picture: this.picture });
+      return;
+    }
     this.dress(ctx.diagnostic);
     const r = ctx.frame.renderer;
     r.setRenderTarget(ctx.sceneTarget);
@@ -598,8 +619,14 @@ export class StandInWorld implements DrawableScene {
       modelsDrawn: this.models ? this.models.describe() : null,
       shapesBuilt: this.builtCount,
       passesASample: ['scene'],
-      diagnostics: [...STANDIN_VIEWS],
+      diagnostics: [...STANDIN_VIEWS, ...this.viewsOfLook()],
     };
+  }
+
+  /** The views the look draws in the drawer's place: its own list, less the drawer's own views. None where the look draws no sample. */
+  viewsOfLook(): string[] {
+    if (!this.look?.drawSample) return [];
+    return (this.look.views ?? []).filter((view) => !(STANDIN_VIEWS as readonly string[]).includes(view));
   }
 
   /** The list the picture is drawn from, as it stands: every thing with its part, unit, flag, shape and pose. */
