@@ -44,6 +44,8 @@ The fine form is cut at 0.007 m a cell; the stone ships as 90000 triangles, the 
 
 Each run of the script is a take; this is run `head.v47`. It is kept because it is the newest: each earlier run was looked at beside the sheet, unmarked, and its differences were mended in the script or in the numbers. The looks under `looks/` are working looks at shapes from Blender, never the world's own frame.
 
+Two takes were looked at beside the sheet and not kept, and neither was shipped: run `head.v43` (the roots tapering harder to the foot: the thick root down the temple became two thin ones and a net of thin roots lay over the face again) and run `head.v48` (one fork a root at most, `rootForks` first number 1 in place of 2: the seed then lays the roots anew, and more thin roots crossed the face than in `head.v47`). The numbers stand as they made `head.v47`.
+
 ## Whether a second run gives the same bytes
 
 UNKNOWN: the same script, numbers and seed give the same form, but a second run has not been compared byte for byte with the first. The test beside the scene's code holds the shipped file to the sha256 above.
