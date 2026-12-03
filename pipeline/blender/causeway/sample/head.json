@@ -1335,9 +1335,9 @@
   },
   "wetDrips": {
    "v": [
-    100,
-    1.1,
-    0.95,
+    42,
+    2.6,
+    1.0,
     [
      0.3,
      0.93
@@ -1361,6 +1361,32 @@
     0.25
    ],
    "note": "Starting number, STATED from the sheet (moss lies in patches on the sides of the crown and of the band, not only on what faces up). Patches of moss on every face high on the head, as red of the point colour of the stone: how much, from which share of the height of the head upward (rising to the crown), and over which value of the slow noise of mossPatchM a patch begins."
+  },
+  "earRidgeArc": {
+   "v": [
+    50,
+    -0.45,
+    0.25
+   ],
+   "note": "Starting number, STATED (the ridge in the hollow of the ear is no closed ring: it stands at the back and the top of the hollow and dies away toward the front and the lobe, so that the bowl opens into the channel). The direction of the middle of the ridge seen from the side, in degrees (0 toward the back of the head, 90 up); the cosine round that direction under which there is no ridge; the cosine over which it stands full."
+  },
+  "wetDripVary": {
+   "v": [
+    [
+     0.7,
+     1.5
+    ],
+    [
+     0.9,
+     1.0
+    ],
+    0.5,
+    [
+     4.0,
+     9.0
+    ]
+   ],
+   "note": "Starting number, STATED (asked by the builder of the look on Dec 3: runs 5 to 10 cm wide, full over their upper half, since narrower and fainter ones did not show in the page). How the runs of the stains differ from one another: between which shares of the half width one is wide, between which shares of the strength one is strong, over which upper share of its length it stands full before it fades downward, and between which numbers of waves per metre of height it wavers."
   }
  },
  "sheet": {
