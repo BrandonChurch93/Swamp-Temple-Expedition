@@ -170,7 +170,7 @@
     "vine-leaf"
    ],
    "triangles": 38802,
-   "bytes": 3102100,
+   "bytes": 3101928,
    "nodes": [
     {
      "node": "still",
@@ -220,7 +220,7 @@
      "at": {
       "p": [
        -0.78,
-       -0.6041,
+       -0.5706,
        43.8625
       ],
       "q": [
@@ -278,7 +278,7 @@
      "at": {
       "p": [
        1.1315,
-       -1.2132,
+       -1.2186,
        44.5443
       ],
       "q": [
@@ -299,7 +299,7 @@
       ],
       "drop": [
        0.6829,
-       -0.6477,
+       -0.6466,
        44.5443
       ]
      }
@@ -336,7 +336,7 @@
      "at": {
       "p": [
        -0.78,
-       -0.5594,
+       -0.5072,
        43.5583
       ],
       "q": [
@@ -394,7 +394,7 @@
      "at": {
       "p": [
        1.2637,
-       -1.155,
+       -1.1365,
        44.5984
       ],
       "q": [
@@ -407,7 +407,7 @@
      "moves": {
       "kind": "fall",
       "startShare": 0.228,
-      "dropShare": 0.102,
+      "dropShare": 0.068,
       "from": [
        0.6173,
        -0.5257,
@@ -415,7 +415,7 @@
       ],
       "drop": [
        0.6173,
-       -0.5988,
+       -0.5579,
        44.5984
       ]
      }
@@ -2326,9 +2326,9 @@
    ],
    "reliefM": 0.003,
    "bytes": {
-    "colour": 437794,
-    "normal": 515621,
-    "height": 138832
+    "colour": 504403,
+    "normal": 570555,
+    "height": 150128
    },
    "from": "cut-vine-wood.generated.png",
    "reads": "colour: sRGB, 8 bits a channel, made out of a generated picture (pipeline/generated/boardwalk/RECIPE.md), laid over its own middle at the edges so that it repeats; the furrows of the picture are dark in it. normal and height: linear, made by script from the brightness of that colour sheet; the normal map has +y up in the map, in the tangent frame of the mesh; the height is 0 at the deepest and 1 at the highest, reliefM metres between. Row 0 of each file is v = 1; each sheet repeats."

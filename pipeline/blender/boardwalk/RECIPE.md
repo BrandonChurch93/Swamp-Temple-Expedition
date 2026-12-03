@@ -6,7 +6,7 @@ Written Dec 3, 2026, 8:32 AM MT, by `scenes_near_builder`. `kit/06-ASSETS.md`, B
 
 The script imports `bpy`, so it is not on this branch (note of the lead, Dec 3, 2026, 7:46 AM MT, step 4). It lies on the branch `agent/scenes-near-bake`, which is never merged into `main`:
 
-- branch `agent/scenes-near-bake`, commit `56accfb`
+- branch `agent/scenes-near-bake`, commit `495da8d`
 - `pipeline/blender/boardwalk/build.py`: the script
 - `pipeline/blender/boardwalk/shapes.json`: every shape number the script uses, each the build's starting number
 
@@ -27,7 +27,7 @@ The first line runs on this branch and needs no Blender; `<sheets>` is a folder 
 
 `--render <png> --view <a view of the config>` adds a plain render of the shapes at that view's camera, for a working look only. One take was made of each file at this commit; the files here are that take.
 
-MEASURED (Dec 3, 2026, 8:31 AM MT): two runs at `2155f9b`, an earlier commit of the script, on one machine wrote the same bytes for all 27 files (sha256 of each compared). MEASURED (Dec 3, 2026, 9:41 AM MT): two runs at `81368da`, an earlier commit, on one machine wrote the same bytes for 26 of the 27 files; `canopy.glb` differed in 2 bytes of 2,715,460 between the runs (the cause is UNKNOWN). Not measured again at `b656c2e`: one take was made at it. UNKNOWN: the same on another machine.
+MEASURED (Dec 3, 2026, 8:31 AM MT): two runs at `2155f9b`, an earlier commit of the script, on one machine wrote the same bytes for all 27 files (sha256 of each compared). MEASURED (Dec 3, 2026, 9:41 AM MT): two runs at `81368da`, an earlier commit, on one machine wrote the same bytes for 26 of the 27 files; `canopy.glb` differed in 2 bytes of 2,715,460 between the runs. MEASURED (Dec 3, 2026, before 10:28 AM MT), what the two bytes are: one number, the x of the tangent of one corner of the canopy (vertex 42559, at 27.33, 10.19, 58.18), -0.4431 in one file and -0.4432 in the other. The writer of the file rounds a tangent to four places; that corner's tangent lies on the edge between two rounded values, so a change in its last bits shows. Places, normals, UVs, masks and the JSON of the two files are the same bytes. What changes those last bits from run to run is UNKNOWN: MEASURED (10:39 to 10:49 AM MT), 20 more runs of the script as it stood at `81368da` all wrote the first of the two files (6 on one thread, `-t 1`; 6 on all threads; 12 more with the processor loaded, half of them on one thread; 2 with a render), so the second outcome did not come again. MEASURED at `b656c2e`, `56accfb` and `495da8d`: `canopy.glb` is the same bytes in the seven takes kept from 19 to 26 and in four more runs on one thread at `56accfb`, and every `.glb` of such a run was the same bytes as the take of that commit. UNKNOWN: the same on another machine.
 
 ## What it writes (all in `public/models/boardwalk/`)
 
