@@ -9,8 +9,9 @@
 import { describe, expect, it } from 'vitest';
 import { HANDS, handsOf, handsWith } from '../../src/hands/shapes.ts';
 import { systems as handSystems } from '../../src/hands/systems.ts';
-import { buildOf, thingOf } from '../../src/scenes/area.ts';
+import { buildOf, pointAt, thingOf } from '../../src/scenes/area.ts';
 import { configPaths } from '../../src/scenes/config-paths.ts';
+import { statesOfTheFall, UNIT as CROSSING } from '../../src/scenes/crossing/system.ts';
 import { cutBuildOf, cutRow, type CutSlot } from '../../src/scenes/cut.ts';
 import { discRows, rollTicks, socketShape, UNIT as GATE, type GateBuild, type GateSlot } from '../../src/scenes/gate/system.ts';
 import { systems as sceneSystems } from '../../src/scenes/systems.ts';
@@ -19,7 +20,7 @@ import { headingOf, turned } from '../../src/walk/geometry.ts';
 import { makeState, makeWorld, stillInputs } from '../../src/walk/state.ts';
 import { gatherSystems } from '../../src/walk/systems.ts';
 import { actsFrom, startWalk, step } from '../../src/walk/step.ts';
-import { allActs, allStates, outlineOf } from '../../src/walk/table.ts';
+import { allActs, allSetBacks, allStates, outlineOf } from '../../src/walk/table.ts';
 import type { ActRow, Input } from '../../src/walk/types.ts';
 import { actsIn, pathOf, refusedIn, SEED, sources, tick } from './checks.ts';
 
@@ -82,6 +83,8 @@ class Walk {
   }
 
   get at(): string { return this.now.walker.table.at; }
+  /** How many points of the way he walks lie behind him. */
+  get behind(): number { return this.passed; }
   get tools() { return this.now.walker.table.tools; }
   get hands() { return handsOf(this.now); }
 
@@ -397,6 +400,41 @@ describe('the near half of the route, with the hands', () => {
     expect(said(turn.verb)).toEqual([GATE]);
     for (const l of walk.log) if (![cutting, fit.verb, turn.verb].includes(l.input.verb)) expect(l.by, `${l.tick}: ${l.input.verb} ${l.input.thing}`).toBe(HANDS);
     expect(new Set(walk.log.map((l) => `${l.tick} ${l.input.verb} ${l.input.thing}`)).size).toBe(walk.log.length);
+  });
+
+  it('sets back a walker who falls off the broken end with the tools in his hands, once, and lets him walk on through the door', () => {
+    const walk = new Walk({ page: true });
+    const want = outline(walk.of);
+    const row = allSetBacks(walk.of.table).find((r) => r.obstacle.some((id) => unitOf.get(id) === CROSSING));
+    if (!row) throw new Error('the table has no set-back at the crossing');
+    // To the broken end, with what he took on the way in his hands.
+    expect(walk.along(route(), () => statesOfTheFall(walk.of).has(walk.at))).toBeNull();
+    const behind = walk.behind;
+    const carried = { ...walk.tools };
+    const held = Object.keys(carried).filter((id) => carried[id] === 'hand');
+    expect(held.length).toBeGreaterThan(0);
+    for (const id of held) expect(handsWith(walk.hands, id).length, id).toBeGreaterThan(0);
+    // He walks off the end beside the way down, on the side where no loose plank stands in the way.
+    const drop = pathOf(CROSSING)[0];
+    walk.go(pointAt(sources, CROSSING, -1));
+    walk.go([drop[0] - 1, drop[1], drop[2] - 0.2], 0.05, () => walk.events.some((e) => e.kind === 'setBack'));
+    for (let i = 0; i < 30; i++) walk.beat();
+    expect(walk.events.filter((e) => e.kind === 'setBack').length).toBe(1);
+    expect(walk.at).toBe(row.to);
+    expect(Math.hypot(...walk.now.walker.feet.map((v, k) => v - row.point[k]))).toBeLessThan(1e-9);
+    // The fall takes nothing out of his hands: the table has each thing where it was, and the hands hold what it has in the hand.
+    expect(walk.tools).toEqual(carried);
+    for (const id of held) expect(handsWith(walk.hands, id).length, `${id} after the fall`).toBeGreaterThan(0);
+
+    // From there he goes on: down the steps this time, and through the door, every act of the outline once.
+    expect(walk.along(route().slice(behind), () => !isNear(walk.at))).toBeNull();
+    expect(walk.at).toBe(want.walker.at);
+    expect(walk.tools).toEqual(want.walker.tools);
+    expect(walk.events.filter((e) => e.kind === 'setBack').length).toBe(1);
+    expect(walk.log.filter((l) => !l.ok)).toEqual([]);
+    expect(refusedIn(walk.events)).toEqual([]);
+    const things = want.acts.filter((a) => a.input.thing !== undefined);
+    expect(walk.log.map((l) => `${l.input.verb} ${l.input.thing}`)).toEqual(things.map((a) => `${a.input.verb} ${a.input.thing}`));
   });
 
   it('does not cut the curtain for a walker who took no tool: his swings cut nothing and the vines stop him', () => {
