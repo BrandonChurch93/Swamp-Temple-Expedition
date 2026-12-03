@@ -58,7 +58,9 @@ export function samplesOf(count: number): Sample[] {
       pixel: [px, py],
       lens: [r * Math.cos(a), r * Math.sin(a)],
       shutter,
-      dither: halton(i + 1, 13),
+      // The sample's own noise: one value in each equal slice of [0, 1), the slices in a mixed order,
+      // so that the samples of a frame together cover a march's step evenly.
+      dither: (((i * 5 + 2) % count) + 0.5) / count,
       weight: 1 / count,
     });
   }
