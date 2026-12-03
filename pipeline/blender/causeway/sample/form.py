@@ -378,9 +378,11 @@ def build(data, size, vox, upto=None, seed=0):
 
     # the ears: a long form that stands off each side: a rim round a hollow, a long lobe, a spool in the lobe
     eu, el = N("earUpper"), N("earLobe")  # each: its middle up the head (share), its half depth and half height in metres
+    # the ear stands off the block's own side at its height (until v58 it reached the side of the layout's box)
+    ES = float(np.interp(eu[0] * H, zs, hw)) + N("earProudM")
     for side in (-1.0, 1.0):
         t = N("earThickM")
-        xo = side * (W / 2 - N("discProudM") - t)
+        xo = side * (ES - N("discProudM") - t)
         yc = y0 + N("earBackM")
 
         def oval(Y, Z, o):
@@ -398,7 +400,7 @@ def build(data, size, vox, upto=None, seed=0):
         lo = (xo - t, yc - max(eu[1], el[1]), el[0] * H - el[2])
         hi = (xo + t, yc + max(eu[1], el[1]), eu[0] * H + eu[2])
         add((np.array(lo), np.array(hi), ear), N("earBlendM"))
-        dc = (side * (W / 2 - N("discThickM")), yc, N("discZ") * H)
+        dc = (side * (ES - N("discThickM")), yc, N("discZ") * H)
         dr = N("discRadiusM")
 
         def disc(X, Y, Z, dc=dc, dr=dr):
@@ -409,7 +411,7 @@ def build(data, size, vox, upto=None, seed=0):
         add((np.array(dc) - h2, np.array(dc) + h2, disc), N("discBlendM"))
         # cut into the ear's outer face: the hollow inside its rim, and the rings of the spool
         mc = m + N("earChannel")[0]  # room for the channel round the ear
-        s, X, Y, Z = g.box((min(lo[0], hi[0], side * W / 2) - m, lo[1] - mc, lo[2] - mc), (max(lo[0], hi[0], side * W / 2) + m, hi[1] + mc, hi[2] + mc))
+        s, X, Y, Z = g.box((min(lo[0], hi[0], side * ES) - m, lo[1] - mc, lo[2] - mc), (max(lo[0], hi[0], side * ES) + m, hi[1] + mc, hi[2] + mc))
         rad = np.sqrt((Y - dc[1]) ** 2 + (Z - dc[2]) ** 2)
         cdepth = np.zeros(np.broadcast_shapes(X.shape, Y.shape, Z.shape), np.float32)
         for rr in N("discRingsAt"):
