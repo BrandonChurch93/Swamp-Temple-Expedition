@@ -190,7 +190,7 @@
    "note": "Starting number."
   },
   "bandJointDepthM": {
-   "v": 0.028,
+   "v": 0.035,
    "note": "Starting number."
   },
   "sheetYawDeg": {
@@ -339,7 +339,7 @@
      7,
      0.2,
      0.3,
-     0.012
+     0.016
     ]
    ],
    "note": "Starting number, STATED from the sheet (pitted stone): each [cells a metre, radius of a pit as a part of a cell, part of the cells that hold a pit, depth in metres]."
@@ -363,9 +363,9 @@
   "cracks": {
    "v": [
     2.6,
-    0.012,
-    0.45,
-    0.006
+    0.014,
+    0.55,
+    0.009
    ],
    "note": "Starting number: [cells a metre, half width as a part of a cell, part of the head that cracks, depth in metres]."
   },
@@ -527,9 +527,44 @@
      0.045,
      0.032,
      0.2
+    ],
+    [
+     -8,
+     -30,
+     0.022,
+     0.014,
+     0.3
+    ],
+    [
+     -34,
+     -14,
+     0.02,
+     0.012,
+     0.3
+    ],
+    [
+     30,
+     72,
+     0.024,
+     0.014,
+     0.25
+    ],
+    [
+     -60,
+     -100,
+     0.022,
+     0.012,
+     0.3
+    ],
+    [
+     150,
+     142,
+     0.024,
+     0.014,
+     0.25
     ]
    ],
-   "note": "Starting number, STATED from the sheet (a thick root down the temple between the eye and the ear, one slanting over the brow to the side of the nose, thin ones over the cheek, thick ones behind the ear): a count of fifteen roots, each [where round the head it leaves the crown in degrees from the front toward the head's left, where it reaches the foot, radius at the crown in metres, radius at the foot, how much it wanders]."
+   "note": "Starting number, STATED from the sheet (a thick root down the temple between the eye and the ear, one slanting over the brow to the side of the nose, thin ones slanting over the cheek and the side, thick ones behind the ear). Each root: [where round the head it leaves the trunk in degrees from the front toward the head's left, where round the head it reaches the foot, its radius at the trunk in metres, its radius at the foot, how much it wanders]. The count is the length of the list."
   },
   "rootAngleJitterDeg": {
    "v": 5,
@@ -860,7 +895,7 @@
    "note": "Starting number, STATED from the sheet by eye, held beside it. The furrow under the nose: its width, its depth, and where it ends over the cut between the lips as a part of the height."
   },
   "bandOutM": {
-   "v": 0.045,
+   "v": 0.065,
    "note": "Starting number, STATED from the sheet by eye, held beside it. How far the headband, and the crown over it, stand out of the face under them."
   },
   "bandSeam": {
@@ -924,9 +959,9 @@
   },
   "rootSway": {
    "v": [
-    14,
-    1.3,
-    0.04
+    24,
+    1.5,
+    0.05
    ],
    "note": "Starting number. A root's slow swing round the head: how far in degrees, how many swings down the head, and the radius from which a root counts as thick and swings less."
   },
@@ -1006,19 +1041,19 @@
   },
   "bandSecondStep": {
    "v": [
-    0.55,
-    0.055
+    0.5,
+    0.07
    ],
    "note": "Starting number. The headband in two steps: where in its height the upper course begins (share), and how far that course stands back, in metres."
   },
   "bandBreak": {
    "v": [
     0.66,
-    -0.022,
-    0.15,
-    0.6,
-    1.6,
-    0.8
+    -0.03,
+    0.13,
+    0.85,
+    1.7,
+    1.0
    ],
    "note": "Starting number, STATED from the sheet (the lower edge of the band is broken off at one place). Where across the face (share of half the width), how far over the lower edge of the band (share of the height), how large in metres, how far out of the skin its middle lies (share of its size), and how wide and how tall it is (shares of its size)."
   },
@@ -1148,7 +1183,7 @@
    "note": "Starting number. The cell of the field of the wood for the kept model, in metres."
   },
   "rootTriangles": {
-   "v": 80000,
+   "v": 64000,
    "note": "Starting number. A count: triangles of the kept mesh of the trunk and the roots."
   },
   "rootDive": {
@@ -1254,6 +1289,39 @@
     1.25
    ],
    "note": "Starting number. How far the trunk and the roots may reach past the layout box of the head: sideways (the plinth and rootRunOutM past it), below its foot (the plinth and the dive into the platform) and over its top (the trunk), in metres. The manager ruled on Dec 3 that they may pass the box so long as the path of the walker stays clear; the test beside the code of the scene checks both."
+  },
+  "bark": {
+   "v": [
+    38,
+    9,
+    0.006,
+    150,
+    0.0015
+   ],
+   "note": "Starting number, STATED from the sheet (bark, not hose). The bark of the roots, baked into their normal map: fibres a metre across a root, how many times longer than wide they run with an upright root, the depth of the furrows between them in metres, the grain a metre, and its depth in metres."
+  },
+  "rootMapSize": {
+   "v": 2048,
+   "note": "Starting number. Side of the roots normal map in pixels (the piece kind larger size)."
+  },
+  "rootBakeCageM": {
+   "v": 0.012,
+   "note": "Starting number. How far off the kept roots the bake of the bark starts, in metres."
+  },
+  "rootBakeRayM": {
+   "v": 0.03,
+   "note": "Starting number. How far the bake of the bark looks for the full roots, in metres."
+  },
+  "pitWobble": {
+   "v": [
+    0.0,
+    40
+   ],
+   "note": "Starting number. The pits are not round: how far the place a pit is looked up at is pushed about (a part; 0 leaves the pits round), and the size of that push as swells a metre."
+  },
+  "skinGrain": {
+   "v": [],
+   "note": "Starting number. The weathered grain of the stone skin in its normal map, swells too small for the form itself: each [swells a metre, depth in metres]. An empty list adds none."
   }
  },
  "sheet": {

@@ -6,9 +6,9 @@ One causeway head (`Near left head (wrapped in roots)` of `world/layout.json`, u
 
 | File | What it is | Bytes | sha256 |
 |---|---|---|---|
-| `public/models/causeway/head-wrapped-in-roots.glb` | the model the site ships: the stone and the roots as two meshes, the stone's tangent normal map inside (PNG, 2048 px, OpenGL, green up), one UV set, tangents, vertex colour (red moss, green wet, blue how open a point lies) | 8681156 | `ed807668fbcef605070345e53353aa4d97768e245d15ec50a98c9366a715a66a` |
-| `pipeline/blender/causeway/sample/maps/head-wrapped-in-roots.height.png` | the stone's height map, 2048 px, 16 bit grey: beside the scripts, not shipped, read by nothing today | 2212175 | `83fa4277a656ba294cae4d4ec000e0f821f6d3bee99887c057e565d7f8303655` |
-| `src/scenes/causeway/sample/model.json` | the table of the made model, written by the bake, read by the scene's code and its test | 924 | `875e373209b8b2a722211da184e6e8a0a15528438fb7e040f923f0d68aca44d7` |
+| `public/models/causeway/head-wrapped-in-roots.glb` | the model the site ships: the stone and the roots (with the trunk) as two meshes, each with its own tangent normal map inside (WebP, 2048 px for the stone's marks and 2048 px for the roots' bark, OpenGL, green up), one UV set, tangents, vertex colour (red moss, green wet, blue how open a point lies) | 9139868 | `10b80225365041af62fc1a586602c9f24d13e1a9dbcf2abb1f227c466c285556` |
+| `pipeline/blender/causeway/sample/maps/head-wrapped-in-roots.height.png` | the stone's height map, 2048 px, 16 bit grey: beside the scripts, not shipped, read by nothing today | 2361908 | `ce903e43e623ab47a95bfe46e494163500c105902a5b523193616dc6f85ccd36` |
+| `src/scenes/causeway/sample/model.json` | the table of the made model, written by the bake, read by the scene's code and its test | 924 | `c964e3ce06df901f87df938b9ff484c7013b8e5ff7e3667dec19abcb9bf845c9` |
 
 ## The tool
 
@@ -16,7 +16,7 @@ Blender 4.5.17 LTS for Linux, headless, unpacked under `.tools/` (git ignores it
 
 ## The scripts
 
-The scripts import Blender's module, so they are not on this branch. They live on the branch `agent/hero-bake`, which is never merged into `main`, at the commit `1160cff`, under `pipeline/blender/causeway/sample/`: `sculpt_head.py` (the run), `form.py` (the stone as a field of distances: the block, the band, the face cut in planes, the ears, the joints, the wear), `roots.py` (the trunk on the crown and the roots as one field of distances: each root begins on the trunk and is laid by the seed down over the stone, out over the plinth, down its side and on over the platform, where it goes in; they taper, fork, fuse where they meet and lie flattened on what they grip; kept off one eye, the nose and the mouth), `bake.py` (the lighter copy, its UV, the normal and height maps baked from the fine form, the vertex colour, the `.glb`).
+The scripts import Blender's module, so they are not on this branch. They live on the branch `agent/hero-bake`, which is never merged into `main`, at the commit `895c69c`, under `pipeline/blender/causeway/sample/`: `sculpt_head.py` (the run), `form.py` (the stone as a field of distances: the block, the band, the face cut in planes, the ears, the joints, the wear), `roots.py` (the trunk on the crown and the roots as one field of distances: each root begins on the trunk and is laid by the seed down over the stone, out over the plinth, down its side and on over the platform, where it goes in; they taper, fork, fuse where they meet and lie flattened on what they grip; kept off one eye, the nose and the mouth), `bake.py` (the lighter copies, their UV, the stone's normal and height maps baked from the fine form, the bark's normal map baked from the full roots, the vertex colour, the `.glb`).
 
 ## The inputs
 
@@ -31,17 +31,17 @@ From the root of this branch's tree, with the bake branch checked out beside it 
 
 ```
 python3 pipeline/blender/causeway/sample/measure_sheet.py
-.tools/blender-4.5.17-linux-x64/blender -b --python ../ste-bake/pipeline/blender/causeway/sample/sculpt_head.py -- --repo "$PWD" --out out/work/hero/looks --name head.v31 --fine --roots --export --record out/work/hero/looks/head.v31.model.json
-cp out/work/hero/looks/head.v31.glb public/models/causeway/head-wrapped-in-roots.glb
-cp out/work/hero/looks/head.v31.height.png pipeline/blender/causeway/sample/maps/head-wrapped-in-roots.height.png
-cp out/work/hero/looks/head.v31.model.json src/scenes/causeway/sample/model.json
+.tools/blender-4.5.17-linux-x64/blender -b --python ../ste-bake/pipeline/blender/causeway/sample/sculpt_head.py -- --repo "$PWD" --out out/work/hero/looks --name head.v32 --fine --roots --export --record out/work/hero/looks/head.v32.model.json
+cp out/work/hero/looks/head.v32.glb public/models/causeway/head-wrapped-in-roots.glb
+cp out/work/hero/looks/head.v32.height.png pipeline/blender/causeway/sample/maps/head-wrapped-in-roots.height.png
+cp out/work/hero/looks/head.v32.model.json src/scenes/causeway/sample/model.json
 ```
 
-The fine form is cut at 0.007 m a cell; the stone ships as 90000 triangles, the roots as 80000.
+The fine form is cut at 0.007 m a cell; the stone ships as 90000 triangles, the roots as 63998.
 
 ## Takes, and why this one is kept
 
-Each run of the script is a take; this is run `head.v31`. It is kept because it is the newest: each earlier run was looked at beside the sheet, unmarked, and its differences were mended in the script or in the numbers. The looks under `looks/` are working looks at shapes from Blender, never the world's own frame.
+Each run of the script is a take; this is run `head.v32`. It is kept because it is the newest: each earlier run was looked at beside the sheet, unmarked, and its differences were mended in the script or in the numbers. The looks under `looks/` are working looks at shapes from Blender, never the world's own frame.
 
 ## Whether a second run gives the same bytes
 
@@ -49,4 +49,4 @@ UNKNOWN: the same script, numbers and seed give the same form, but a second run 
 
 ## The date
 
-Dec 3, 2026, 10:31 AM MT, by the clock of the machine that baked it.
+Dec 3, 2026, 10:49 AM MT, by the clock of the machine that baked it.

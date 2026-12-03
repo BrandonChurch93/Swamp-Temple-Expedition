@@ -91,7 +91,11 @@ describe('the sample causeway head: its model', () => {
     for (const key of ['NORMAL', 'TEXCOORD_0', 'COLOR_0', 'TANGENT']) {
       expect(has(faultsOf(broken((g) => { delete primOf(g, stone).attributes[key]; })), new RegExp(`has no .*${key}`))).toBe(true);
     }
-    expect(has(faultsOf(broken((g) => { delete g.json.materials!.find((m) => m.name === stone)!.normalTexture; })), /no normal map/)).toBe(true);
+    expect(has(faultsOf(broken((g) => { delete primOf(g, roots).attributes.TANGENT; })), /has no TANGENT/)).toBe(true);
+    for (const name of [stone, roots]) {
+      const told = faultsOf(broken((g) => { delete g.json.materials!.find((m) => m.name === name)!.normalTexture; }));
+      expect(told.filter((f) => /no normal map/.test(f) && f.includes(name)).length).toBe(1);
+    }
     expect(has(faultsOf(bytes, { ...record, meshes: record.meshes.map((m) => ({ ...m, triangles: m.triangles + 1 })) }), /triangles, its record/)).toBe(true);
   });
 

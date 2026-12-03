@@ -183,10 +183,11 @@ export function modelFaults(bytes: Uint8Array, sha256: string, record: ModelReco
       const stone = name === limits.materials.stone;
       const row = record.meshes.find((m) => m.material === name);
       if (!row) { faults.push(`the record has no mesh of the material "${name}".`); continue; }
-      const need = stone ? ['POSITION', 'NORMAL', 'TEXCOORD_0', 'COLOR_0', 'TANGENT'] : ['POSITION', 'NORMAL', 'TEXCOORD_0', 'COLOR_0'];
+      // each of the two carries a normal map baked to its own unwrap (the stone's marks, the roots' bark), so each needs tangents
+      const need = ['POSITION', 'NORMAL', 'TEXCOORD_0', 'COLOR_0', 'TANGENT'];
       const missing = need.filter((k) => prim.attributes[k] === undefined);
       if (missing.length > 0) { faults.push(`the mesh of "${name}" has no ${missing.join(', ')}.`); continue; }
-      if (stone && material?.normalTexture === undefined) faults.push('the stone has no normal map bound in the file.');
+      if (material?.normalTexture === undefined) faults.push(`the mesh of "${name}" has no normal map bound in the file.`);
       const triangles = (json.accessors?.[prim.indices ?? -1]?.count ?? 0) / 3;
       if (triangles !== row.triangles) faults.push(`the mesh of "${name}" has ${triangles} triangles, its record ${row.triangles}.`);
       const pos = rowsOf(glb, prim.attributes.POSITION);
