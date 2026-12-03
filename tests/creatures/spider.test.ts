@@ -9,12 +9,12 @@ import { faultsOf } from '../../src/core/draw.ts';
 import type { Vec3, World } from '../../src/walk/contract.ts';
 import { makeState, slotOf, stepState, stillInputs } from '../../src/walk/state.ts';
 import { beatTicks, spiderDropTicks } from '../../src/walk/timing.ts';
-import { distFlat } from '../../src/creatures/math.ts';
+import { distFlat, dot, len, solveLeg, sub } from '../../src/creatures/math.ts';
 import { bodyShapes } from '../../src/creatures/reach.ts';
 import { beatOf, beatsOf, creatureOf } from '../../src/creatures/table.ts';
 import { SPIDER_PARTS, drawing } from '../../src/creatures/spider/draw.ts';
-import { PAIRS, SPIDER, SPIDER_DOES, spiderNumbers, spiderPose, type SpiderAction, type SpiderSlot } from '../../src/creatures/spider/rig.ts';
-import { abdomenFaults, abdomenHeldFaults, abdomenUnderMm, actFaults, bodyFaults, fangsShownFaults, floorFaults, followFaults, holdLifeFaults, jointFaults, kneesOutFaults, limitsOf, ontoWalkerFaults, reachFaults, sameFrameFaults, slideFaults, spiderTicks, touchFaults, unisonFaults } from './checks.ts';
+import { PAIRS, SPIDER, SPIDER_DOES, spiderNumbers, spiderPose, type SpiderAction, type SpiderPose, type SpiderSlot } from '../../src/creatures/spider/rig.ts';
+import { abdomenFaults, abdomenHeldFaults, abdomenUnderMm, actFaults, bodyFaults, dropFaults, fangsShownFaults, floorFaults, followFaults, holdLifeFaults, jointFaults, kneesOutFaults, limitsOf, ontoWalkerFaults, reachFaults, sameFrameFaults, slideFaults, spiderTicks, touchFaults, unisonFaults } from './checks.ts';
 import { ROOT, atCutWebs, fighter, hallWorld, inputsOf, run, sources, type Drive, type Tick } from './hall.ts';
 
 /** The action each line of `does` starts, by the line's first words. */
@@ -82,14 +82,38 @@ describe('the spider: the checks of the method on a legged rig', () => {
     expect(floorFaults(world, sunk, limits).join('\n')).toMatch(new RegExp(`the tip of leg ${BACK_LEG} is .* mm under the floor`));
   });
 
-  it('no knee goes past its limit, at every tick of every action', () => {
+  it('no knee goes past its limit, at every tick of every action, and the rig keeps the two limits itself', () => {
     for (const [name, r] of Object.entries(runs)) expect(jointFaults(r.world, spiderTicks(r.ticks), limits), name).toEqual([]);
-    // Broken: the body of one tick stands a leg's whole length higher over its planted feet, so that its legs are drawn straight.
+    // The rig keeps them itself: with the body of one tick a leg's whole length higher over its planted feet, no
+    // knee is stretched past its limit to reach them, and the legs miss their feet, in the open.
     const { world, ticks } = runs.fight;
     const n = spiderNumbers(world);
     const at = ticks.findIndex((t) => t.spider.action === 'standOff');
     const lifted = spiderTicks(ticks).map((t, i) => (i !== at ? t : { ...t, spider: { ...t.spider, body: { ...t.spider.body, p: [t.spider.body.p[0], t.spider.body.p[1] + n.upperM + n.lowerM, t.spider.body.p[2]] as Vec3 } } }));
-    expect(jointFaults(world, lifted, limits).join('\n')).toMatch(/the knee of leg 0 stands at .* past its limit/);
+    expect(jointFaults(world, lifted, limits)).toEqual([]);
+    expect(reachFaults(world, lifted, limits).join('\n')).toMatch(/misses its foot by/);
+    // Broken: a rig that keeps no limit and draws each leg as far to its foot as its two bones go.
+    const loose = (slot: SpiderSlot, tick: number, w: World): SpiderPose => {
+      const pose = spiderPose(slot, tick, w);
+      return { ...pose, legs: pose.legs.map((leg) => ({ ...leg, ...solveLeg(leg.hip, leg.foot, n.upperM, n.lowerM, sub(leg.knee, leg.hip)) })) };
+    };
+    expect(jointFaults(world, lifted, limits, loose).join('\n')).toMatch(/the knee of leg 0 stands at .* past its limit/);
+    // The other limit: a foot asked for close under its hip is missed, the knee no further bent than its least angle.
+    const knee = { minDeg: n.kneeMinDeg, maxDeg: n.kneeMaxDeg };
+    const angleOf = (hip: Vec3, solved: { knee: Vec3; tip: Vec3 }): number => {
+      const upper = sub(hip, solved.knee);
+      const lower = sub(solved.tip, solved.knee);
+      return (Math.acos(dot(upper, lower) / (len(upper) * len(lower))) * 180) / Math.PI;
+    };
+    const hip: Vec3 = [0, n.upperM + n.lowerM, 0];
+    const near: Vec3 = [0, hip[1] - Math.abs(n.upperM - n.lowerM), 0];
+    const kept = solveLeg(hip, near, n.upperM, n.lowerM, [1, 0, 0], knee);
+    expect(angleOf(hip, kept)).toBeCloseTo(n.kneeMinDeg, 6);
+    expect(kept.missM).toBeGreaterThan(0);
+    // Broken: the same foot with no limits is reached, by a knee folded shut.
+    const shut = solveLeg(hip, near, n.upperM, n.lowerM, [1, 0, 0]);
+    expect(angleOf(hip, shut)).toBeLessThan(n.kneeMinDeg);
+    expect(shut.missM).toBeCloseTo(0, 9);
   });
 
   it('no leg goes into the spider\'s own body, at every tick of every action', () => {
@@ -249,11 +273,14 @@ describe('the spider: its place in the fight (world/layout.json)', () => {
     const fight = abdomenFaults(runs.fight.world, spiderTicks(runs.fight.ticks));
     expect(fight.hurts).toBeGreaterThan(0);
     expect(fight.faults).toEqual([]);
-    // Broken: the same runs with an abdomen that neither lags nor swings past (no leg lags, and nothing swings past).
+    // Broken: the same runs with an abdomen that neither lags nor swings past: its own two numbers at nothing, the
+    // legs' as they are. (A rig whose abdomen went by the legs' lag and swing would follow through here all the same.)
     const config = structuredClone(sources.config);
     const build = (config.creatures as unknown as Record<string, { build: Record<string, unknown> }>)[SPIDER].build;
-    build.followOver01 = 0;
-    build.legLagSeconds = (build.legLagSeconds as number[]).map(() => 0);
+    expect(build.abdomenLagSeconds).toBeGreaterThan(0);
+    expect(build.abdomenOver01).toBeGreaterThan(0);
+    build.abdomenLagSeconds = 0;
+    build.abdomenOver01 = 0;
     const stiff = hallWorld(true, { ...sources, config });
     const stiffCaught = abdomenFaults(stiff, spiderTicks(run(stiff, atCutWebs(stiff, seed), MAX_TICKS, fighter(stiff, { hits: false, stepsBack: false }))));
     expect(stiffCaught.rears).toBe(caught.rears);
@@ -262,6 +289,18 @@ describe('the spider: its place in the fight (world/layout.json)', () => {
     const stiffFight = abdomenFaults(stiff, spiderTicks(run(stiff, atCutWebs(stiff, seed), MAX_TICKS, fighter(stiff, { hits: true, stepsBack: true }))));
     expect(stiffFight.hurts).toBe(fight.hurts);
     expect(stiffFight.faults.join('\n')).toMatch(/the abdomen is never left behind by the knock/);
+    // It goes by its own two numbers and by no leg's: with no leg lagging and none swinging past, it follows through as before.
+    const legsConfig = structuredClone(sources.config);
+    const legsBuild = (legsConfig.creatures as unknown as Record<string, { build: Record<string, unknown> }>)[SPIDER].build;
+    legsBuild.followOver01 = 0;
+    legsBuild.legLagSeconds = (legsBuild.legLagSeconds as number[]).map(() => 0);
+    const stiffLegs = hallWorld(true, { ...sources, config: legsConfig });
+    const stiffLegsCaught = abdomenFaults(stiffLegs, spiderTicks(run(stiffLegs, atCutWebs(stiffLegs, seed), MAX_TICKS, fighter(stiffLegs, { hits: false, stepsBack: false }))));
+    expect(stiffLegsCaught.rears).toBe(caught.rears);
+    expect(stiffLegsCaught.faults).toEqual([]);
+    const stiffLegsFight = abdomenFaults(stiffLegs, spiderTicks(run(stiffLegs, atCutWebs(stiffLegs, seed), MAX_TICKS, fighter(stiffLegs, { hits: true, stepsBack: true }))));
+    expect(stiffLegsFight.hurts).toBe(fight.hurts);
+    expect(stiffLegsFight.faults).toEqual([]);
     // Broken: the same fight with each action started from an abdomen at rest, whatever the last one left.
     const forgets = spiderTicks(runs.fight.ticks).map((t) => ({ ...t, spider: { ...t.spider, from: { ...t.spider.from, abdomenDeg: 0 } } }));
     expect(abdomenFaults(runs.fight.world, forgets).faults.join('\n')).toMatch(/\(rear\): the abdomen starts at 0\.000 degrees, and the hurt left it at/);
@@ -342,10 +381,42 @@ describe('the spider: every line of its `does` is played, each started by the ta
     expect(state.walker.table.at).not.toBe(n.states.webs);
     for (let i = 0; i < MAX_TICKS; i += 1) state = stepState(world, state, stillInputs(world)).state;
     expect(slotOf<SpiderSlot>(state, SPIDER).action).toBe('webs');
-    // And with the webs cut it drops: the same walker, standing as still, at the preset of the cut webs.
-    let cut = atCutWebs(world, seed);
-    for (let i = 0; i < MAX_TICKS; i += 1) cut = stepState(world, cut, stillInputs(world)).state;
-    expect(slotOf<SpiderSlot>(cut, SPIDER).action).not.toBe('webs');
+  });
+
+  it('drops only when the webs are cut into and the walker stands the fight\'s distance or more from where it lands; until then it waits in the webs, with no time-out (addendum 008, rule 10)', () => {
+    const world = runs.fight.world;
+    const n = spiderNumbers(world);
+    const drop = beatOf(world, SPIDER, SPIDER_DOES.drops);
+    const [strain, lands] = [(drop.cues ?? []).slice(0, -1), (drop.cues ?? []).slice(-1)];
+    expect(strain.length).toBeGreaterThan(0);
+    expect(lands.length).toBe(1);
+    const cuesOf = (ticks: readonly Tick[], ids: readonly string[]) => ticks.flatMap((t) => t.events.flatMap((e) => (e.kind === 'cue' && ids.includes(e.cue) ? [{ tick: t.state.tick, cue: e.cue }] : [])));
+    // The fight's distance is the layout's: between the spider's place in the fight and the walker's there (both held to world/layout.json in the test of its place).
+    expect(n.fightGapM).toBeCloseTo(distFlat(n.fight, n.walkerFight), 9);
+    // A walker who stands still at the cut webs stands nearer than that to where it lands: it waits for as long as he stays.
+    const stays = run(world, atCutWebs(world, seed), MAX_TICKS, () => ({}));
+    expect(distFlat(stays[0].state.walker.feet as Vec3, n.landed)).toBeLessThan(n.fightGapM);
+    expect(stays.every((t) => t.spider.action === 'webs')).toBe(true);
+    const due = spiderDropTicks(world);
+    expect(stays.map((t) => t.spider.waits === true)).toEqual(stays.map((t) => t.state.tick >= due));
+    // The webs strain once, as the drop falls due, and nothing lands.
+    expect(cuesOf(stays, strain)).toEqual(strain.map((cue) => ({ tick: due, cue })));
+    expect(cuesOf(stays, lands)).toEqual([]);
+    // When he backs away it drops: at the first tick he stands that far off, and the landing's cue goes off as it lands.
+    const backs = run(world, stays.at(-1)!.state, MAX_TICKS, (_state, spider) => (spider.action === 'come' ? null : { forward: -1 }));
+    const dropped = backs.find((t) => t.spider.action === 'drop')!;
+    const off = (t: Tick) => distFlat(t.state.walker.feet as Vec3, n.landed);
+    expect(off(dropped)).toBeGreaterThanOrEqual(n.fightGapM);
+    expect(off(backs[backs.indexOf(dropped) - 1])).toBeLessThan(n.fightGapM);
+    expect(dropped.spider.waits).toBeUndefined();
+    expect(cuesOf(backs, strain)).toEqual([]);
+    const landed = backs.find((t) => t.spider.action === 'land')!;
+    expect(cuesOf(backs, lands)).toEqual(lands.map((cue) => ({ tick: landed.state.tick, cue })));
+    expect(landed.state.tick - dropped.state.tick).toBe(n.dropTicks);
+    // In every run of these tests it starts its drop with the walker that far off. Broken: the same ticks read with the walker a step nearer.
+    for (const played of [runs.fight, runs.caught, { world, ticks: backs }]) expect(dropFaults(played.world, withFeet(played.ticks))).toEqual([]);
+    const nearer = withFeet(backs).map((t) => ({ ...t, feet: [t.feet[0], t.feet[1], t.feet[2] + (n.landed[2] - t.feet[2]) / 2] as Vec3 }));
+    expect(dropFaults(world, nearer).join('\n')).toMatch(/the spider starts its drop with the walker \d+\.\d+ m from where it lands, nearer than the fight's \d+\.\d+ m/);
   });
 
   it('drops a beat after the walker stands at the cut webs, and again that long after a set-back (spiderDropTicks)', () => {
