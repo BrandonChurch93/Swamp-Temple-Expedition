@@ -82,6 +82,7 @@ export function stateIn(preset: string, stateId: string | Walker, of: World = wo
 /** One tick with given inputs; the events are added to `events`. */
 export function tick(state: WorldState, inputs: TickInputs, events: TickEvent[] = [], of: World = world): WorldState {
   const stepped = stepState(of, state, inputs);
+  ticksOf.set(events, [...(ticksOf.get(events) ?? []), events.length]);
   events.push(...stepped.events);
   return stepped.state;
 }
@@ -175,8 +176,25 @@ export function partsFaults(unit: string, lists: readonly DrawList[]): string[] 
   return faults;
 }
 
-/** The acts of the table that a list of events reports, by the id of their rows: one for each time the table moved (an act hands on several events, one of them the move). */
-export const actsIn = (events: readonly TickEvent[]): string[] => events.filter((e): e is Extract<TickEvent, { kind: 'table' }> => e.kind === 'table' && e.act !== undefined && e.event.kind === 'moved').map((e) => e.act as string);
+const ticksOf = new WeakMap<TickEvent[], number[]>();
+
+/**
+ * The acts of the table that a list of events reports, by the id of their rows: one for each act in each tick
+ * (an act hands on several events under its id; the ticks are kept as `tick` below adds them). An act that is
+ * refused is not among them: `refusedIn` has those.
+ */
+export function actsIn(events: TickEvent[]): string[] {
+  const starts = ticksOf.get(events) ?? [0];
+  const out: string[] = [];
+  starts.forEach((from, i) => {
+    const seen = new Set<string>();
+    for (const e of events.slice(from, starts[i + 1] ?? events.length)) if (e.kind === 'table' && e.act !== undefined && !seen.has(e.act)) { seen.add(e.act); out.push(e.act); }
+  });
+  return out;
+}
+
+/** The acts that were asked of the table and refused. */
+export const refusedIn = (events: readonly TickEvent[]): TickEvent[] => events.filter((e) => e.kind === 'refused');
 
 // ---- The vines that are cut (src/scenes/cut.ts) ----
 import { cutBuildOf, cutRow, fallTicks, type CutSlot } from '../../src/scenes/cut.ts';
