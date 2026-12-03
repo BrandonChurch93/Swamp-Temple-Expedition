@@ -49,7 +49,7 @@ describe('the words that tell the walker to take a thing', () => {
       } else {
         expect(m.floats).toBe('beside');
         expect(at[1]).toBe(pose.p[1]);
-        expect(Math.hypot(at[0] - pose.p[0], at[2] - pose.p[2])).toBeCloseTo(sizeOf(w.world, tool)[0] / 2 + buildOf(w.world).wordsBesideM, 9);
+        expect(Math.hypot(at[0] - pose.p[0], at[2] - pose.p[2])).toBeCloseTo(sizeOf(w.world, tool)[0] / 2 + buildOf(w.world).wordsBesideM + lineLengthM(w.world, m.text) / 2, 9);
       }
     }
     // The things found later on the way get no words to take them.
