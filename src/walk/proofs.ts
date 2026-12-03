@@ -399,6 +399,16 @@ export function proveTimesOnRows(table: WalkTable, times: ConfigTimes): string[]
     }
   }
   for (const b of lasting) if (!times.lasts.some((w) => w.creature === b.creature)) faults.push(`a beat of \`${b.creature}\` carries a length, and the config gives it none`);
+  // The times of a unit's own numbers: each on one mechanism of its unit that an act sets off, with the config's number.
+  const taking = table.areas.flatMap((a) => a.mechanisms.filter((m) => m.lastsSeconds !== undefined).map((m) => ({ unit: a.unit, m })));
+  for (const want of times.takes) {
+    const path = `units.${want.unit}.build.${want.key}`;
+    if (!good(want.seconds)) faults.push(`\`${path}\` is ${String(want.seconds)} in the config, no number above zero`);
+    const rows = taking.filter((x) => x.unit === want.unit && x.m.lastsSeconds === want.seconds);
+    if (rows.length !== 1) faults.push(`\`${path}\` stands on ${rows.length} mechanisms of its unit, not on one`);
+    for (const x of rows) if (x.m.setOffBy.length === 0) faults.push(`the mechanism "${x.m.id}" that takes \`${path}\` is set off by no act`);
+  }
+  for (const x of taking) if (!times.takes.some((w) => w.unit === x.unit && w.seconds === x.m.lastsSeconds)) faults.push(`a mechanism "${x.m.id}" of \`${x.unit}\` takes ${x.m.lastsSeconds} s, and the config gives its unit no such time`);
   return faults;
 }
 

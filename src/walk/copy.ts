@@ -128,7 +128,7 @@ function areaSection(a: AreaRows, subject: string, table: WalkTable, told: Told)
 
   out.push('States:', '');
   for (const s of a.states) {
-    const notes = [s.room ? `in the room of ${code(s.room)}` : '', s.place ? `the same place as ${code(s.place)}` : '', s.noReach ? 'a thing let go here cannot be reached' : ''].filter(Boolean);
+    const notes = [s.room ? `in the room of ${code(s.room)}` : '', s.place ? `the same place as ${code(s.place)}` : '', s.stop !== undefined ? `made by a preset, it stands at stop ${s.stop} of the area's path in ${code('world/layout.json')}, counted from 0` : '', s.noReach ? 'a thing let go here cannot be reached' : ''].filter(Boolean);
     out.push(`- ${code(s.id)}: ${s.what}${notes.length ? ` (${notes.join('; ')})` : ''}.`);
     mark(`The state ${code(s.id)}`, s.open);
   }
@@ -151,7 +151,7 @@ function areaSection(a: AreaRows, subject: string, table: WalkTable, told: Told)
     out.push('', 'Mechanisms:', '');
     for (const m of a.mechanisms) {
       const by = [...m.setOffBy.map((id) => { const r = told.acts.get(id); return r ? actName(r) : code(id); }), ...(m.hands ?? []).map((v) => `the hand input ${code(v)}`)];
-      out.push(`- ${m.id}. Set off by ${list(by)}. It changes: ${end(m.changes)}${cuesOf(m.cues, table)}`);
+      out.push(`- ${m.id}. Set off by ${list(by)}. It changes: ${end(m.changes)}${m.lastsSeconds === undefined ? '' : ` It takes ${m.lastsSeconds} s.`}${cuesOf(m.cues, table)}`);
       mark(`The mechanism "${m.id}"`, m.open);
     }
   }

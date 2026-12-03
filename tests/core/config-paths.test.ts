@@ -3,6 +3,7 @@ import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { readRawConfig } from '../../src/core/config-facts.ts';
+import { START_PRESET } from '../../src/capture/presets.ts';
 import { cutToPaths, findConfigPathFiles, gatherConfigPaths, pathsForFolders, UNTIL_A_LIST } from '../../src/build/page-cut.ts';
 import type { WalkConfig } from '../../src/walk/sources.ts';
 import { readWalkSources } from '../../src/walk/sources-node.ts';
@@ -77,7 +78,7 @@ describe('the keys of the config the folders read on the page', () => {
     const cut = { ...whole, config: cutToPaths(raw, paths) as unknown as WalkConfig };
     const end = (sources: typeof whole): string => {
       const world = makeWorld(sources, [smallSystem(sources.cues[0].id)]);
-      let state = makeState(world, sources.config.seed, 'start');
+      let state = makeState(world, sources.config.seed, START_PRESET);
       const events: unknown[] = [];
       for (let t = 0; t < 3 * sources.config.clock.tickHz; t += 1) {
         const stepped = stepState(world, state, { ...stillInputs(world), move: { forward: 1, right: t % 7 === 0 ? 1 : 0, run: t > 90 }, grip: { main: t > 100, other: false }, turnDeg: t === 30 ? 45 : 0 });

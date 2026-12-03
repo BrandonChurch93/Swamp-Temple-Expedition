@@ -11,7 +11,9 @@ export function flooded(b: AreaBuilder): void {
   // The state of the room is the count of catches that hold, none to all. No ring has a state of its own:
   // it runs back into its head when the hand lets go, right or wrong.
   // The first ring is under the surface: its pull leaves the walker under the water, and he rises with one catch held.
-  const foot = b.state('foot', 'at the foot of the stair, waist-deep, at the kerb of the pool; no catch holds');
+  // The path's first point is on the stair, where the water starts. Made by a preset, the state stands where its words hold:
+  // at the path's first stop in the water, on the wading ledge at the foot of the stair (the lead's call of Dec 3, 2026, 5:44 AM MT).
+  const foot = b.state('foot', 'at the foot of the stair, waist-deep, at the kerb of the pool; no catch holds', { stop: b.stopInWater() });
   const under = b.state('under', 'at the kerb, the head under the water; no catch holds', { at: foot });
   const under1 = b.state('under1', `the head still under the water; 1 of the ${n} catches holds`, { at: foot });
   const holds = [under];
@@ -58,7 +60,7 @@ export function flooded(b: AreaBuilder): void {
     point: 'the manager\'s call on the far door, Dec 2, 2026, 10:26 PM MT, as the lead passed it on', ruled: true,
     reading: `the cue's words follow the layout. world/layout.json has "${b.layoutWords(door, 'Travel')}", and the sound list has ${b.cueWords('Far door opens')}, the manager's words for the cue, which the list holds since addendum 007 (rule 14). The row stays, set off when the last catch holds`,
     where: ['| Ring heads and the far door |'],
-  });
+  }, b.unitSeconds('doorSinkSeconds'));
 
   // The cues. A pull is the hand's: the ring is grabbed, pulled and let go; the wall answers with a catch or with all of them.
   b.sound(down, 'Wading, waist-deep');

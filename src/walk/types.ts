@@ -44,6 +44,12 @@ export interface StateRow {
   room?: string;
   /** The state whose place in the world this one shares: the same spot, later in the walk. A thing set down in one is within reach in the other. */
   place?: string;
+  /**
+   * The stop of the layout's path of its unit at which a state made by a preset of the unit stands, counted from 0,
+   * where that is not the path's first point: the stop at which the row's words hold (the lead's call of Dec 3,
+   * 2026, 5:44 AM MT, on the foot of the stair of the flooded room, waist-deep).
+   */
+  stop?: number;
   open?: OpenMark;
 }
 
@@ -120,6 +126,8 @@ export interface MechanismRow {
   /** The inputs of the hands that set it off, in every state from this area on. */
   hands?: string[];
   changes: string;
+  /** How long its change takes, in seconds, where the unit's own numbers in the config give it a length (units.<unit>.build). */
+  lastsSeconds?: number;
   /** The cues of the sound list that it sets off, by their ids there. */
   cues?: string[];
   open?: OpenMark;
@@ -312,7 +320,7 @@ export interface Walker {
   seconds: Record<string, number>;
   /** For a thing that is down: the state it was set down in. */
   lies: Record<string, string>;
-  /** Hits landed in this fight, and the number of the fight. */
+  /** Hits landed in this fight, and the number of the fight. Only the creature's own set-back puts the first to nought and moves the second. */
   hits: number;
   fight: number;
   seed: number;
