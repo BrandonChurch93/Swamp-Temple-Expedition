@@ -63,7 +63,8 @@ export function escape(b: AreaBuilder): void {
     nearest('what falls goes with every run inside the temple, from the altar to the round door'),
   );
   b.mechanism('Collapse, sinking and the wave', [run[2]], 'the flooded room climbs to chest-deep');
-  const roof = b.mechanism('Collapse, sinking and the wave', [run[4]], 'the hall of roots comes down: its roof breaks open');
+  // The blocks of the hall: world/layout.json has how far they fall, the unit's own number how long the fall takes.
+  const roof = b.mechanism('Collapse, sinking and the wave', [run[4]], 'the hall of roots comes down: its roof breaks open, and its blocks fall', undefined, b.unitSeconds('blockFallSeconds'));
   const torrent = b.mechanism(
     'Collapse, sinking and the wave', [run[4]], 'a torrent through a wall of the hall may hit the walker; no state of the walk changes',
     {

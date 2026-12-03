@@ -399,6 +399,16 @@ export function proveTimesOnRows(table: WalkTable, times: ConfigTimes): string[]
     }
   }
   for (const b of lasting) if (!times.lasts.some((w) => w.creature === b.creature)) faults.push(`a beat of \`${b.creature}\` carries a length, and the config gives it none`);
+  // The times of a unit's own numbers: each on one mechanism of its unit that an act sets off, with the config's number.
+  const taking = table.areas.flatMap((a) => a.mechanisms.filter((m) => m.lastsSeconds !== undefined).map((m) => ({ unit: a.unit, m })));
+  for (const want of times.takes) {
+    const path = `units.${want.unit}.build.${want.key}`;
+    if (!good(want.seconds)) faults.push(`\`${path}\` is ${String(want.seconds)} in the config, no number above zero`);
+    const rows = taking.filter((x) => x.unit === want.unit && x.m.lastsSeconds === want.seconds);
+    if (rows.length !== 1) faults.push(`\`${path}\` stands on ${rows.length} mechanisms of its unit, not on one`);
+    for (const x of rows) if (x.m.setOffBy.length === 0) faults.push(`the mechanism "${x.m.id}" that takes \`${path}\` is set off by no act`);
+  }
+  for (const x of taking) if (!times.takes.some((w) => w.unit === x.unit && w.seconds === x.m.lastsSeconds)) faults.push(`a mechanism "${x.m.id}" of \`${x.unit}\` takes ${x.m.lastsSeconds} s, and the config gives its unit no such time`);
   return faults;
 }
 
@@ -451,10 +461,40 @@ export function proveStepActs(table: WalkTable): string[] {
     if (!inObstacle.has(r.from)) faults.push(`${r.id} is a step out of ${r.from}, which is of no set-back's obstacle: nothing says which way is back.`);
   }
   for (const [from, n] of left) if (n > 1) faults.push(`${from} is left by ${n} steps of the feet: the walk tells one.`);
-  // A going with no thing between two states of one place, told by neither a step nor a line, happens at once: his feet stand there already.
+  // A going with no thing between two states of one place, told by no step, no head and no line, happens at once: his feet stand there already.
   for (const r of allActs(table)) {
-    if (r.by !== 'walker' || r.thing !== undefined || r.step !== undefined || r.line !== undefined || r.from === r.to) continue;
-    if (placeOf(r.from) === placeOf(r.to) && inObstacle.has(r.from)) faults.push(`${r.id} goes between two states of one place in an obstacle and is no step: it happens in the tick after its state is come to.`);
+    if (r.by !== 'walker' || r.thing !== undefined || r.step !== undefined || r.head !== undefined || r.line !== undefined || r.from === r.to) continue;
+    if (placeOf(r.from) === placeOf(r.to)) faults.push(`${r.id} goes between two states of one place and is told by no step and by no head: it happens in the tick after its state is come to.`);
+  }
+  return faults;
+}
+
+/**
+ * The acts that the walker's head tells against the water he stands in (types.ts, ActRow.head). Each is the
+ * walker's, names no thing, passes no line and is no step. A state is left by one such act at most; a state
+ * that a head going under leads to is left by a head coming up, so that nobody stays under; and a head coming up
+ * leads to no state that a head coming up leaves. The places of its two states are not held to be one: the
+ * ledge of the flooded room is one shape under a place for each count of its catches.
+ */
+export function proveHeadActs(table: WalkTable): string[] {
+  const faults: string[] = [];
+  const left = new Map<string, string[]>();
+  for (const r of allActs(table)) {
+    if (r.head === undefined) continue;
+    left.set(r.from, [...(left.get(r.from) ?? []), r.head]);
+    if (r.by !== 'walker') faults.push(`${r.id} is told by the head and is not the walker's.`);
+    if (r.thing !== undefined) faults.push(`${r.id} is told by the head and names a thing: a system tells an act on a thing.`);
+    if (r.line !== undefined || r.step !== undefined) faults.push(`${r.id} is told by the head and by the feet: it is one or the other.`);
+    if (r.from === r.to) faults.push(`${r.id} is told by the head and leads nowhere.`);
+  }
+  for (const [from, kinds] of left) if (kinds.length > 1) faults.push(`${from} is left by ${kinds.length} acts of the head: the walk tells one.`);
+  for (const r of allActs(table)) {
+    if (r.head !== 'under') continue;
+    if (!(left.get(r.to) ?? []).includes('up')) faults.push(`${r.id} leads under the water to ${r.to}, which no head coming up leaves.`);
+  }
+  for (const r of allActs(table)) {
+    if (r.head !== 'up') continue;
+    if ((left.get(r.to) ?? []).includes('up')) faults.push(`${r.id} brings the head up to ${r.to}, which a head coming up leaves: the two would follow each other in one breath.`);
   }
   return faults;
 }

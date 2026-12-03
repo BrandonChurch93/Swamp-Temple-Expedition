@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import type { FolderDrawing } from '../../src/core/draw.ts';
 import { walkSeam } from '../../src/capture/walked.ts';
 import { MODES } from '../../src/capture/interface.ts';
+import { START_PRESET } from '../../src/capture/presets.ts';
 import { checkWritten, drawAll, drawEach, gatherDrawings, gatherRigSlots, partsOfSlots, sceneByDefault, WorldRun, type WrittenInput } from '../../src/capture/world.ts';
 import type { TickInputs, WorldState } from '../../src/walk/contract.ts';
 import { readWalkSources } from '../../src/walk/sources-node.ts';
@@ -20,7 +21,7 @@ const HZ = config.clock.tickHz;
 const CUE = sources.cues[0].id;
 const world = makeWorld(sources, [smallSystem(CUE)]);
 const seam = walkSeam(world, [smallWorld(units[0]) as FolderDrawing], { roundSides: 12 });
-const run = () => new WorldRun<WorldState, TickInputs>(seam, config.seed, 'start', HZ);
+const run = () => new WorldRun<WorldState, TickInputs>(seam, config.seed, START_PRESET, HZ);
 const small = (state: WorldState) => state.slots.small as SmallPart;
 
 /** Walk in, turn a little, stop by the box, close the hand, walk on, lower the head. */
@@ -185,7 +186,7 @@ describe('the rigs that move by themselves', () => {
     // Through the seam: the picture of a state names the rig's part where the seam was told its slot, and none where it was not.
     const told = walkSeam(world, [folder, rig], { roundSides: 12, rigSlots: [SMALL_RIG.slot] });
     const untold = walkSeam(world, [folder, rig], { roundSides: 12 });
-    const state = told.make(config.seed, 'start');
+    const state = told.make(config.seed, START_PRESET);
     expect(told.picture(state).rigParts).toEqual([SMALL_RIG.part]);
     expect(untold.picture(state).rigParts).toEqual([]);
     expect(told.picture(state).things).toEqual(untold.picture(state).things);
@@ -195,15 +196,15 @@ describe('the rigs that move by themselves', () => {
 describe('the seam over the walk', () => {
   it('reads a written input as the inputs of a tick of the walk, and names what is none', () => {
     const still = stillInputs(world);
-    expect(seam.read({ tick: 3 }, seam.make(config.seed, 'start'))).toEqual(still);
-    const read = seam.read({ tick: 3, head: { p: [0, 1, 0] }, hands: { main: { p: [0.2, 1, -0.4] } }, grip: { other: true }, move: { right: -1, run: true }, turnDeg: 30 }, seam.make(config.seed, 'start'));
+    expect(seam.read({ tick: 3 }, seam.make(config.seed, START_PRESET))).toEqual(still);
+    const read = seam.read({ tick: 3, head: { p: [0, 1, 0] }, hands: { main: { p: [0.2, 1, -0.4] } }, grip: { other: true }, move: { right: -1, run: true }, turnDeg: 30 }, seam.make(config.seed, START_PRESET));
     expect(read.head).toEqual({ p: [0, 1, 0], q: still.head.q });
     expect(read.hands.main.p).toEqual([0.2, 1, -0.4]);
     expect(read.hands.other).toEqual(still.hands.other);
     expect(read.grip).toEqual({ main: false, other: true });
     expect(read.move).toEqual({ forward: 0, right: -1, run: true });
     expect(read.turnDeg).toBe(30);
-    const state = seam.make(config.seed, 'start');
+    const state = seam.make(config.seed, START_PRESET);
     expect(() => seam.read({ tick: 1, head: { at: [0, 1, 0] } }, state)).toThrow(/`head` holds `at`/);
     expect(() => seam.read({ tick: 1, grip: { main: 1 } }, state)).toThrow(/`grip.main` is not true or false/);
     expect(() => seam.read({ tick: 1, move: { forward: 'yes' } }, state)).toThrow(/`move.forward` is not a number/);
@@ -229,8 +230,8 @@ describe('the seam over the walk', () => {
 
   it('says a preset is built only where a folder hands in the floor it stands on, and says why where it is not', () => {
     // The small world lies where the start is: its floor is handed in, so the start is built.
-    expect(seam.presetLacks('start')).toBe(null);
-    expect(seam.presetBuilt('start')).toBe(true);
+    expect(seam.presetLacks(START_PRESET)).toBe(null);
+    expect(seam.presetBuilt(START_PRESET)).toBe(true);
     // No floor of the small world lies at a set-back point: not built, and the reason names the point.
     const back = setBackPresets(world).find((b) => floorAt(world.ground, b.row.point[0], b.row.point[2]) === null);
     if (!back) throw new Error('every set-back point lies on a floor of the small world');
@@ -245,7 +246,7 @@ describe('the seam over the walk', () => {
     expect(laidSeam.presetBuilt(laid.preset)).toBe(true);
     // With no system at all nothing is built, the start among them.
     const bare = walkSeam(makeWorld(real, []), [], { roundSides: 12 });
-    expect(bare.presetBuilt('start')).toBe(false);
+    expect(bare.presetBuilt(START_PRESET)).toBe(false);
     expect(bare.presetLacks(laid.preset)).toMatch(/No folder hands in a floor/);
     // A name the walk has no state of its own for, and a unit that is no area of the layout.
     expect(seam.presetLacks(`${units[0]}.before`)).toMatch(/makes no state of its own/);
