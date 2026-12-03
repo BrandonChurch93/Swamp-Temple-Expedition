@@ -1103,7 +1103,7 @@ describe('the blocks of the hall', () => {
         const drawn = draw(slot).filter((t) => t.is === 'standin' && t.part === b.thing.part);
         if (i < firstOwn) { if (drawn.length > 0) faults.push(`${state.id}: "${b.thing.name}" is drawn on the way in`); continue; }
         if (drawn.length !== 1) { faults.push(`${state.id}: "${b.thing.name}" is drawn ${drawn.length} times`); continue; }
-        const y = drawn[0].pose.p[1];
+        const y = drawn[0].is === 'standin' ? drawn[0].pose.p[1] : NaN;
         const want = slot.fell.includes(b.thing.part) ? rooms[b.inRoom].area.floor_y! : holeOver(b);
         if (Math.abs(y - want) > 1e-9) faults.push(`${state.id}: "${b.thing.name}" stands with its middle at y ${y}, not at ${want}`);
       }
