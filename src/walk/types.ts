@@ -312,7 +312,7 @@ export interface Walker {
   seconds: Record<string, number>;
   /** For a thing that is down: the state it was set down in. */
   lies: Record<string, string>;
-  /** Hits landed in this fight, and the number of the fight. */
+  /** Hits landed in this fight, and the number of the fight. Only the creature's own set-back puts the first to nought and moves the second. */
   hits: number;
   fight: number;
   seed: number;
