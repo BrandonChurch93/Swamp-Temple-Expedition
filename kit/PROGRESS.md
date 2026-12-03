@@ -20,7 +20,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Repo: public. It stays public while the build runs (`repo.publicNote`).
 - Open step: batch 12 on `origin/lead/batch12` `eab140d`: waits for `engine_builder`'s one commit (fog must not wash out the floating words); then `tools_builder` makes the deciding run of the four; green: onto `main`.
 - Open step: the gate of Phase 2: 17 of 18 lines pass on `cfb3317` by `tools_builder`'s run. Left: the blockout at the Live address, a take packed for it.
-- Open step: Review stop 2 goes to Brandon as the manager's explained video (mail of 11:48 AM MT): the build makes no compilation; the takes are bought once, on the manager's release; `sound_builder`'s brief follows that.
+- Open step: the sound test's row 1, released by the manager's mail of 1:19 PM MT: the whole sound readings, then `sound_builder`'s brief. The manager makes Review stop 2's video; the build makes no compilation.
 - Open step: the log owed since `84a1c36` (Dec 3, 2026, 12:06 AM MT): the manager's mails of 12:20 to 1:42 AM MT under Calls by the manager, and Phase 2's statuses, briefs and reports in short lines.
 - Open step: two kit indexes not yet read by the lead (`kit/01-BRIEF.md`, `kit/09-QA-GAUNTLET.md`), each before the brief that rests on it.
 - Open step: `ASSETS.md` rows for `@fontsource/literata` 5.3.0, `opentype.js` 2.0.0, `iwer` 2.9.2 and the audiomap packages, asked of the idle `terms_reader`; the literals in two tests of the tools.
@@ -542,7 +542,7 @@ none
 - The live loop draws every display frame at full window size (STATED by `engine_builder`). In software it plays a take at about 0.58 of real time (MEASURED by it). On a graphics card: UNKNOWN; the build has none.
 - `npm run audiomap` is on `main`; on real music it is UNKNOWN (no file exists). The pictures `S11`, `T-B`, `T-G`, `T-H` and `T-I` are on no shot, and shot `m4.1` is drawn from `T-J` against its words.
 - The rough cut is not on the working review page: 14,087,033 bytes against `repo.hostedFileMaxMb` 10. A smaller copy from the same frames goes up at the gate of Phase 2.
-- The sound test: 478 of 3,000 credits charged (MEASURED, the ledger). Its list of 60 cues stays held, no paid call, until the manager's release with Brandon's choice of model and wording; how a take sounds is UNKNOWN.
+- The sound test: 478 of 3,000 credits charged (MEASURED, the ledger). Row 1 of its list (60 cues, planned 1,459 credits) is released and not yet bought; nothing beyond it. How a take sounds is UNKNOWN.
 - M19 is held until the addendum that brings Brandon's answer to the sound test (addendum 007, Part C). The build's own words are in line on `main`.
 - The cue list of addendum 006 is in line on `main`. Left: the places where its rules read two ways, as `walk_builder` named them, beyond H23, F14 and P06, which the manager ruled.
 - Grey stand-ins of all eleven areas, the hands and both creatures are on `main`; none is built. The boardwalk's script-built models under the look stand on helpers' trial merges only; light difference to `LOOK` 0.041 (the look's measure).
@@ -1074,6 +1074,10 @@ none
 - Dec 3, 2026, 1:18 PM MT: ruled for creatures: the take decides the alligator's breadth: under 0.10 m at the pass it goes back, its depth stays (bake `f4b1e8c` keeps 2.6 mm, MEASURED by its builder).
 - Dec 3, 2026, 1:18 PM MT: the manager's mail of 1:13 PM MT: with addendum 009's layout two tests turn red (the alligator's lines; a hand 0.009 m from a kerb). Ruled: batch 13 mends both. 009 lands first.
 - Dec 3, 2026, 1:18 PM MT: green by their builders' runs (STATED): the engine's `3dab895`, the look's `22f8a6c`, walk's `5f2396f` (with far and perform), the head's v47 `af1aa3c`, near's take 32 `3d14472`. Eighteen pictures opened. The status follows.
+- Dec 3, 2026, 1:29 PM MT: compaction, the eighty-second. The check of the approved pictures passed, 26 of 26. A trim of the notes and eighteen files shared with Brandon stood before the reading: a fault.
+- Dec 3, 2026, 1:29 PM MT: the manager's mail of 1:19 PM MT lifts the hold on the sound test's list: row 1 alone, 60 cues, planned 1,459 credits. Brandon's words of 1:17 PM MT go under Notes next.
+- Dec 3, 2026, 1:29 PM MT: the clock was not ticked with the statuses since 11:42 AM MT: a fault. The tick of 1:27 PM MT adds no time for that gap of 106 minutes (the tool's note).
+- Dec 3, 2026, 1:29 PM MT: MEASURED by `tools_builder` on its machine at walk's `5f2396f`, twice: the seven set-back lists equal `walk_builder`'s, sha256 and tick, and each ends where it should. The status follows.
 
 ## From planning (Dec 1, 2026)
 
