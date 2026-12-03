@@ -1,0 +1,78 @@
+// Tests of npm run determinism where the page draws the world: the tool itself, on the page as it is built here.
+// It needs dist/ and a browser; where dist/ is not built the page runs are not made, and their names say so.
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { join } from 'node:path';
+import { afterAll, describe, expect, it } from 'vitest';
+import { readConfig, rootPath } from '../../tools/lib/config.mjs';
+import { readToolState } from '../../tools/lib/record.mjs';
+
+const config = readConfig();
+const hasDist = existsSync(rootPath('dist', 'index.html'));
+const notRun = hasDist ? '' : ' (NOT RUN here: dist/ is not built; make it with: npm run build)';
+const scratch = rootPath('out', 'work', 'scratch', 'determinism-test');
+const names = ['determinism-test-stands', 'determinism-test-hand', 'determinism-test-named'];
+const folderOf = (name) => rootPath('out', 'work', 'determinism', name);
+const plain = rootPath('out', 'work', 'determinism', 'determinism.json');
+const clear = () => { rmSync(scratch, { recursive: true, force: true }); for (const name of names) rmSync(folderOf(name), { recursive: true, force: true }); };
+afterAll(clear);
+
+const run = (flags) => spawnSync(process.execPath, [rootPath('tools', 'determinism.mjs'), '--tier', 'rough', '--width', '160', '--height', '90', ...flags], { cwd: rootPath(), encoding: 'utf8' });
+// Inputs made by code, in the frame the walk's inputs are given in (src/walk/inputs.ts); the points are this test's own.
+const at = (hand) => ({ head: { p: [0, 1.65, 0], q: [0, 0, 0, 1] }, hands: { main: { p: hand, q: [0, 0, 0, 1] }, other: { p: [-0.22, 1.35, -0.3], q: [0, 0, 0, 1] } }, grip: { main: false, other: false }, move: { forward: 0, right: 0, run: false }, turnDeg: 0 });
+const apart = [0.22, 1.35, -0.3];
+const write = (name, take) => { mkdirSync(scratch, { recursive: true }); const file = join(scratch, name); writeFileSync(file, `${JSON.stringify(take)}\n`); return file; };
+
+describe('npm run determinism -- --scene world, on the built page', () => {
+  it.skipIf(!hasDist)(`draws the frames of a take in the world in a run, out of order and alone in fresh processes, and finds them the same bytes; the record of the plain run stays as it was${notRun}`, () => {
+    const before = existsSync(plain) ? readFileSync(plain) : null;
+    // The walker stands at the start and turns his head a little at the second frame, so that the frames are not one picture.
+    const take = { preset: 'start', seed: config.seed, inputs: [{ tick: 0, ...at(apart) }, { tick: 2, ...at(apart), turnDeg: 20 }], frames: 4 };
+    // The file as the walk writes it holds the take under `take`; the tool reads that one.
+    const file = write('stands.take.json', { format: 'made by tests/tools/determinism.test.mjs', take, areas: [] });
+    const done = run(['--scene', 'world', '--take', file, '--frames', '0,1,3', '--name', names[0]]);
+    const record = join(folderOf(names[0]), 'determinism.json');
+    if (done.status === 0) {
+      const got = JSON.parse(readFileSync(record, 'utf8'));
+      expect(got.pass).toBe(true);
+      expect(got.frames.map((f) => f.index)).toEqual([0, 1, 3]);
+      // Each frame: in a run, out of order, and alone in a process of its own.
+      for (const frame of got.frames) { expect(frame.same).toBe(true); expect(frame.draws.map((d) => d.how).sort()).toEqual(['alone', 'in a run', 'out of order']); }
+      expect(got.processes).toBe(4);
+      expect(got.takeMade).toBe(4);
+      expect(got.take).toMatchObject({ preset: take.preset, seed: take.seed, frames: take.frames, inputs: take.inputs.length });
+      expect(got.worldAsked.address).toEqual({ scene: 'world' });
+      expect(got.worldAsked.world.drawn).toBe(true);
+      expect(got.record.drawnBy).toEqual(readToolState());
+      expect(done.stdout).toMatch(/determinism: PASS: 9 draws in 4 fresh browser processes/);
+    } else {
+      // No floor under the start on this tree: one line of why, and no record of a proof that was not made.
+      expect(done.stderr).toMatch(/the preset "start" is not built/);
+      expect(existsSync(record)).toBe(false);
+    }
+    expect(existsSync(plain) ? readFileSync(plain) : null).toEqual(before);
+  }, 240000);
+
+  it.skipIf(!hasDist)(`makes no proof of a take that brings a hand to the head at a frame it draws: one line that names the frame, and no record${notRun}`, () => {
+    const later = 3;
+    const file = write('hand.take.json', { preset: 'start', seed: config.seed, inputs: [{ tick: 0, ...at(apart) }, { tick: 2, ...at([0, 1.65, 0]) }], frames: later + 1 });
+    const done = run(['--scene', 'world', '--take', file, '--frames', `0,${later}`, '--name', names[1]]);
+    expect(done.status).not.toBe(0);
+    expect(done.stderr.trim().split('\n')).toHaveLength(1);
+    expect(existsSync(join(folderOf(names[1]), 'determinism.json'))).toBe(false);
+    expect(done.stderr).toMatch(new RegExp(`the hands stand at the head and hide the place, so nothing is drawn or recorded of the preset "start"\\. At frame ${later} of the take the page gives the hand "main" exactly the head's point|the preset "start" is not built`));
+  }, 240000);
+
+  it('refuses in words, before a page is opened: another scene, the world without a take, a name without the world', () => {
+    const other = run(['--scene', 'elsewhere']);
+    expect(other.status).not.toBe(0);
+    expect(other.stderr).toMatch(/--scene takes world: the scene a take is played in/);
+    const bare = run(['--scene', 'world']);
+    expect(bare.status).not.toBe(0);
+    expect(bare.stderr).toMatch(/--scene world goes with --take <file>/);
+    const named = run(['--name', names[2]]);
+    expect(named.status).not.toBe(0);
+    expect(named.stderr).toMatch(/--name names the folder of a run in the world/);
+    expect(existsSync(folderOf(names[2]))).toBe(false);
+  }, 60000);
+});
