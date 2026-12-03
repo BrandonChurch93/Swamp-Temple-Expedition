@@ -63,6 +63,12 @@ export function smallWorld(unit: string, reading?: Reading): FolderDrawing<Small
 /** The one part of the small rig, and where its box stands: its near face 2.5 m ahead of the start, its top below the eyes. */
 export const SMALL_RIG: { slot: string; part: string; size: Vec3; at: Vec3 } = { slot: 'smallrig', part: 'small.rig', size: [1.2, 0.9, 1.0], at: [-0.9, 0.45, -3.0] };
 
+/**
+ * The word of the address by which a test hands the seam the cameras of the judged views, as the build found them
+ * in world/layout.json. The small world lies at a place of its own, so its other tests look from the walker's eyes.
+ */
+export const VIEW_CAMERAS = 'cameras';
+
 /** The word of the address that adds the small rig to the page, and its value that tells the seam it is a rig that moves by itself. */
 export const RIG_WORD = { key: 'rig', told: 'told', untold: 'untold' } as const;
 

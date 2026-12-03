@@ -55,6 +55,11 @@ export interface WorldPicture {
   /** The walker's eyes: the camera. */
   eyes: Pose;
   /**
+   * The height of the view in degrees, where the picture is drawn from a camera with a view of its own (the
+   * camera of a judged view, ./view-camera.ts). Left out, the view is formats.captureFovDegrees wide.
+   */
+  viewHeightDegrees?: number;
+  /**
    * The walker's rig, from the state: its point on the floor and its heading. In a session the eyes are laid
    * on it from the device's own head pose, every display frame; the flat view does not read it.
    */
@@ -406,7 +411,7 @@ export class StandInWorld implements DrawableScene {
     // formats.captureFovDegrees is the width of the view (addendum 005, rule 19): the height follows the picture's shape.
     const aspect = frame.width / frame.height;
     this.camera.aspect = aspect;
-    this.camera.fov = viewHeightDegrees(this.numbers.fovWidthDegrees, aspect);
+    this.camera.fov = this.picture?.viewHeightDegrees ?? viewHeightDegrees(this.numbers.fovWidthDegrees, aspect);
     this.camera.updateProjectionMatrix();
     this.look?.beginFrame?.(frame, _seconds, _tierSamples);
   }
@@ -579,7 +584,7 @@ export class StandInWorld implements DrawableScene {
       if (this.words) this.words.group.visible = false;
       const aspect = width / height;
       this.camera.aspect = aspect;
-      this.camera.fov = viewHeightDegrees(this.numbers.fovWidthDegrees, aspect);
+      this.camera.fov = this.picture?.viewHeightDegrees ?? viewHeightDegrees(this.numbers.fovWidthDegrees, aspect);
       this.camera.clearViewOffset();
       this.camera.updateProjectionMatrix();
       return countWhite(renderer, width, height, () => renderer.render(this.scene, this.camera));
@@ -621,6 +626,11 @@ export class StandInWorld implements DrawableScene {
       passesASample: ['scene'],
       diagnostics: [...STANDIN_VIEWS, ...this.viewsOfLook()],
     };
+  }
+
+  /** Where the drawer's camera stands with the picture it holds, how it is turned, and the height of its view as the last frame had it. */
+  cameraNow(): { p: number[]; q: number[]; viewHeightDegrees: number } {
+    return { p: this.camera.position.toArray(), q: this.camera.quaternion.toArray(), viewHeightDegrees: this.camera.fov };
   }
 
   /** The views the look draws in the drawer's place: its own list, less the drawer's own views. None where the look draws no sample. */

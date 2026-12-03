@@ -5,4 +5,6 @@ declare module 'virtual:showcase-world' {
   export const lookFile: unknown | null;
   /** The paths of the config the cut was made from. */
   export const configPaths: string[];
+  /** The cameras of the judged views, as world/layout.json carries them (src/build/view-cameras.ts). */
+  export const viewCameras: import('../core/view-camera.ts').ViewCameras;
 }

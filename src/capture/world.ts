@@ -8,6 +8,7 @@
 //   3. The run: the state at a tick, from a preset, a seed and a list of inputs, and from nothing else.
 //      A tick asked for twice, alone or after any other, is the same state.
 import type { LookHook } from '../core/look-hook.ts';
+import type { ViewCameras } from '../core/view-camera.ts';
 import { faultsOf, type DrawList, type FolderDrawing } from '../core/draw.ts';
 import type { WorldPicture } from '../core/standins.ts';
 import type { World } from '../walk/contract.ts';
@@ -16,6 +17,8 @@ import type { World } from '../walk/contract.ts';
 export interface WorldSeam<S = unknown, I = unknown> {
   /** The look's hook, where src/world/ hands one in (src/core/look-hook.ts); null or left out while it does not. */
   readonly look?: LookHook | null;
+  /** The cameras of the judged views, as the layout carries them (src/core/view-camera.ts): `still(view)` is drawn from the view's own. Left out where the build hands none. */
+  readonly viewCameras?: ViewCameras | null;
   /** The slots of the folders that hand over a drawing. Empty while no folder does: nothing stands in the world yet. */
   readonly drawings: readonly string[];
   /**

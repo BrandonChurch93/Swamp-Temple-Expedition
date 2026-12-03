@@ -12,6 +12,7 @@ import { readConfigFacts, readRawConfig } from './src/core/config-facts.ts';
 import { cutForPage, type PageData } from './src/core/page-config.ts';
 import { PUBLIC_DIR } from './src/core/public-dir.ts';
 import { cutToPaths, gatherConfigPaths, pathsForFolders } from './src/build/page-cut.ts';
+import { viewCameras } from './src/build/view-cameras.ts';
 import { NOTICES_FILE, noticesText, shippedPackages, type BundledModule, type EmittedFile } from './src/build/notices.ts';
 
 const root = dirname(fileURLToPath(import.meta.url));
@@ -102,7 +103,9 @@ function showcaseWorld(): Plugin {
       // The look's numbers, where the quality team has made their file: the page hands them to the look whole (src/core/look-hook.ts).
       const lookPath = resolve(root, (raw as { look: { file: string } }).look.file);
       const lookFile = existsSync(lookPath) ? JSON.parse(readFileSync(lookPath, 'utf8')) : null;
-      return `export const sources = ${JSON.stringify(sources)};\nexport const lookFile = ${JSON.stringify(lookFile)};\nexport const configPaths = ${JSON.stringify(paths)};\n`;
+      // The cameras of the judged views, found in the layout by the words of the whole config (src/build/view-cameras.ts).
+      const cameras = viewCameras(raw, sources.layout);
+      return `export const sources = ${JSON.stringify(sources)};\nexport const lookFile = ${JSON.stringify(lookFile)};\nexport const configPaths = ${JSON.stringify(paths)};\nexport const viewCameras = ${JSON.stringify(cameras)};\n`;
     },
   };
 }

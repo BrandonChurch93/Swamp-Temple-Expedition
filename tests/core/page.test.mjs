@@ -1061,6 +1061,61 @@ describe('the world on the page', () => {
     expect(outside.rgb.equals(bare.rgb)).toBe(true);
   });
 
+  test('a still of a judged view is drawn from the view\'s own camera, as the layout carries it; a view with none stays at the walker\'s eyes', async () => {
+    const { viewCameras } = await import('../../src/build/view-cameras.ts');
+    const { VIEW_CAMERAS } = await import('./small-world/small-world.ts');
+    const layout = JSON.parse(readFileSync(rootPath(...CONFIG.world.layout.path.split('/')), 'utf8'));
+    const { cameras } = viewCameras(CONFIG, layout);
+    const [judged, other] = Object.keys(cameras);
+    const plain = Object.keys(CONFIG.views).find((view) => !cameras[view]);
+    expect(judged && other && plain).toBeTruthy();
+    // The stills of some views in their order, and after them the first frame of a take that starts at the start.
+    const stills = async (query, views) => {
+      const { page } = await worldPage(query);
+      return page.evaluate(async ({ views, preset }) => {
+        const out = [];
+        for (const view of views) {
+          const record = await window.showcase.still(view);
+          out.push({ record, camera: record.drawnFrom, base64: window.showcase.pixels().base64 });
+        }
+        await window.showcase.loadTake({ preset, frames: 2, inputs: [] });
+        await window.showcase.frame(0);
+        out.push({ base64: window.showcase.pixels().base64 });
+        return out;
+      }, { views, preset: START_PRESET });
+    };
+    const [before, first, second, after] = await stills({ [VIEW_CAMERAS]: '1' }, [plain, judged, other, plain]);
+    const [, , frameAfterJudged] = await stills({ [VIEW_CAMERAS]: '1' }, [plain, judged]);
+    // The way the drawer's camera looks: its own -z, turned by the quaternion it has.
+    const ahead = ([x, y, z, w]) => [-2 * (x * z + w * y), -2 * (y * z - w * x), -(1 - 2 * (x * x + y * y))];
+    for (const [view, got] of [[judged, first], [other, second]]) {
+      const camera = cameras[view];
+      // The record names the camera of the layout, and the drawer stood there, looked at its point and had its height of view.
+      expect(got.record.camera).toEqual(camera);
+      expect(got.record.note).toContain(`the camera of ${camera.key}`);
+      camera.p.forEach((n, i) => expect(got.camera.p[i]).toBeCloseTo(n, 5));
+      const way = camera.lookAt.map((n, i) => n - camera.p[i]);
+      const length = Math.hypot(...way);
+      ahead(got.camera.q).forEach((n, i) => expect(n).toBeCloseTo(way[i] / length, 5));
+      expect(got.camera.viewHeightDegrees).toBeCloseTo(camera.vfovDeg, 5);
+    }
+    expect(first.base64).not.toBe(before.base64);
+    // A view with no camera in the layout is seen from the walker's eyes, at the width of view of the config, before and after.
+    expect(before.record.camera).toBeNull();
+    expect(before.record.note).toContain('from the walker\'s eyes');
+    expect(after.base64).toBe(before.base64);
+    expect(after.camera).toEqual(before.camera);
+    expect(Math.abs(before.camera.viewHeightDegrees - cameras[judged].vfovDeg)).toBeGreaterThan(0.01);
+    // Where the build hands the seam no cameras, the judged view is seen from the walker's eyes too.
+    const [bare, frameOfBare] = await stills({}, [judged]);
+    // And a frame of a take that follows a judged still is seen from the walker's eyes: the camera is the still's alone.
+    expect(frameAfterJudged.base64).toBe(frameOfBare.base64);
+    expect(frameAfterJudged.base64).not.toBe(first.base64);
+    expect(bare.record.camera).toBeNull();
+    expect(bare.base64).toBe(before.base64);
+    expect(bare.camera).toEqual(before.camera);
+  });
+
   test('the look reaches the drawer through one hook: it is handed the picture, the frame and the drawer\'s group, draws the sample and its own views, dresses a model and grades the frame', async () => {
     const { sheetGlb } = await import('./small-world/glb.mjs');
     const { PUBLIC_DIR, MODEL_ENDING } = await import('../../src/core/models.ts');

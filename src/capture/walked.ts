@@ -3,6 +3,7 @@
 // the folders' draw.ts files (src/core/draw.ts). Nothing here knows a device or draws a pixel.
 import { turnAboutY, type FolderDrawing, type PlanPoint, type StandInShape, type Vec3 } from '../core/draw.ts';
 import { MAKE_LOOK, type LookFacts, type LookHook } from '../core/look-hook.ts';
+import type { ViewCameras } from '../core/view-camera.ts';
 import type { ColliderPicture } from '../core/standins.ts';
 import type { PageConfig } from '../core/page-config.ts';
 import type { Pose, Shape, System, TickInputs, World, WorldState } from '../walk/contract.ts';
@@ -61,6 +62,8 @@ export interface WalkSeamOptions {
   rigSlots?: readonly string[];
   /** The look's hook, where src/world/ hands one in: the light by group at a tick, under which the built models stand, and what of the frame it draws. */
   look?: LookHook | null;
+  /** The cameras of the judged views, as the build found them in the layout (vite.config.ts, showcaseWorld). */
+  viewCameras?: ViewCameras | null;
 }
 
 /** The seam over a world of src/walk/ and the drawings of the folders. */
@@ -145,6 +148,7 @@ export function walkSeam(world: World, drawings: readonly FolderDrawing[], optio
       };
     },
     look: options.look ?? null,
+    viewCameras: options.viewCameras ?? null,
     picture(state) {
       const moving = movingOf(world, state).flatMap((m) => m.moving.shapes.filter((shape) => shape.solid || shape.touch).map((shape) => asCollider(shape.shape)));
       const each = drawEach(drawings, state.slots, state.tick, world, units);
@@ -169,8 +173,8 @@ export function walkSeam(world: World, drawings: readonly FolderDrawing[], optio
 }
 
 /** Makes the world of the walk from its sources and the systems, and lays the seam over it. */
-export function seamFrom(sources: WalkSources, systems: readonly System[], drawings: readonly FolderDrawing[], config: PageConfig, rigSlots: readonly string[] = [], look: LookHook | null = null): WorldSeam {
-  return walkSeam(makeWorld(sources, systems), drawings, { roundSides: config.engine.standInRoundSidesCount, rigSlots, look }) as WorldSeam;
+export function seamFrom(sources: WalkSources, systems: readonly System[], drawings: readonly FolderDrawing[], config: PageConfig, rigSlots: readonly string[] = [], look: LookHook | null = null, viewCameras: ViewCameras | null = null): WorldSeam {
+  return walkSeam(makeWorld(sources, systems), drawings, { roundSides: config.engine.standInRoundSidesCount, rigSlots, look, viewCameras }) as WorldSeam;
 }
 
 type LookFile = { makeLook?: (facts: LookFacts) => LookHook };
@@ -200,7 +204,7 @@ export function gatherLook(facts: LookFacts, files: Record<string, LookFile> = l
  * the systems and the drawings of the folders as they are gathered by their place.
  */
 export async function loadWorld(config: PageConfig): Promise<WorldSeam | null> {
-  const { sources, lookFile } = await import('virtual:showcase-world');
+  const { sources, lookFile, viewCameras } = await import('virtual:showcase-world');
   const look = gatherLook({ config: sources.config as unknown as Record<string, unknown>, layout: sources.layout, inventory: sources.inventory, lookFile });
-  return seamFrom(sources, gatherSystems(), gatherDrawings(), config, gatherRigSlots(), look);
+  return seamFrom(sources, gatherSystems(), gatherDrawings(), config, gatherRigSlots(), look, viewCameras);
 }

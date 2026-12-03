@@ -15,6 +15,7 @@ import { finalSize, type PageConfig, type PageData } from '../core/page-config.t
 import { FrameRenderer, type DrawableScene } from '../core/renderer.ts';
 import { SESSION_COLOUR, STANDIN_VIEWS, StandInWorld } from '../core/standins.ts';
 import { ModelsDrawer } from '../core/models.ts';
+import { eyesLookingAt, type ViewCamera } from '../core/view-camera.ts';
 import { isTierName, samplesOf, shutterSeconds, type TierName } from '../core/sampler.ts';
 import { nearest, presetList, START_PRESET, type Preset } from './presets.ts';
 import { wordsNumbers } from '../core/words.ts';
@@ -184,8 +185,16 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     run = new WorldRun(seam!, withSeed, withPreset, config.clock.tickHz);
     grey!.seed = withSeed;
   };
-  /** Hands the drawer what stands in the world at the tick the run is at. */
-  const showWorld = (): void => grey!.show(seam!.picture(run!.state));
+  /**
+   * The camera of the judged view a still is being drawn of, while it is drawn; null at every other time: a
+   * frame, a still of a view with no camera of its own and the walk in a window are seen from the walker's eyes.
+   */
+  let viewCamera: ViewCamera | null = null;
+  /** Hands the drawer what stands in the world at the tick the run is at: from the walker's eyes, or from the camera of the judged view. */
+  const showWorld = (): void => {
+    const picture = seam!.picture(run!.state);
+    grey!.show(viewCamera ? { ...picture, eyes: eyesLookingAt(viewCamera.p, viewCamera.lookAt), viewHeightDegrees: viewCamera.vfovDeg } : picture);
+  };
   /**
    * Waits for the files of the built models that stand in the world at this tick: a frame or a still that is
    * asked for is drawn with every one of them, so that it is the same frame on every load.
@@ -678,15 +687,28 @@ export async function startShowcase(o: StartOptions): Promise<void> {
       const own = view === 'testscene';
       if (drawsWorld) {
         if (own) throw new Error('The view "testscene" is the heavy test scene\'s own: open the page with scene=testscene to draw it.');
-        await modelsSettled();
-        return drawAt(secondsNow(), {
-          kind: 'still',
-          view,
-          tick: tickNow(),
-          standIn: scene.standIn,
-          standsInFor: null,
-          note: `The camera of the view "${view}" is not built: this is the world at the tick it stands at, from the walker's eyes.`,
-        });
+        // A judged view is drawn from its own camera, as world/layout.json carries it for the picture it is set beside.
+        const camera = seam!.viewCameras?.cameras[view] ?? null;
+        const lacks = seam!.viewCameras?.without[view] ?? null;
+        viewCamera = camera;
+        try {
+          await modelsSettled();
+          const record = drawAt(secondsNow(), {
+            kind: 'still',
+            view,
+            tick: tickNow(),
+            standIn: scene.standIn,
+            standsInFor: null,
+            camera,
+            note: camera
+              ? `From the camera of ${camera.key} in area ${camera.area} of the layout. The state and the tick of the view "${view}" are not built: this is the world at the tick it stands at.`
+              : `The camera of the view "${view}" is not built${lacks ? ` (${lacks})` : ''}: this is the world at the tick it stands at, from the walker's eyes.`,
+          });
+          // What the drawer itself drew from: its camera's place and turn and the height of its view, read back from it.
+          return Object.assign(record, { drawnFrom: grey!.cameraNow() });
+        } finally {
+          viewCamera = null;
+        }
       }
       return drawAt(clock.seconds, {
         kind: 'still',
