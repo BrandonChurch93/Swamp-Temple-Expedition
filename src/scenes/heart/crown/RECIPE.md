@@ -8,7 +8,7 @@ A stand-in until the lead has judged it (the lead's ruling of Dec 3, 2026, 3:27 
 
 The script imports `bpy`, so it is not on this branch. It lies on the branch `agent/scenes-far-bake`, which is never merged into `main`:
 
-- branch `agent/scenes-far-bake`, commit `ef8d4a1`
+- branch `agent/scenes-far-bake`, commit `9c4a423` (take 5; take 4 was `ef8d4a1`, with the same script and other shape numbers)
 - `pipeline/blender/heart/build.py`: the script
 - `pipeline/blender/heart/shapes.json`: every shape number the script uses, each the build's starting number, and the three shares read off `LOOK`, named ESTIMATED
 
@@ -32,7 +32,7 @@ blender -b --python pipeline/blender/heart/build.py -- --out <folder>
 
 `--render <png> --view <a view of the config>` adds a plain render at that view's camera, and `--alone 1` one of the trunk and the crown alone, for a working look only.
 
-MEASURED (Dec 3, 2026, 4:03 PM MT): two runs on one machine wrote the same bytes of the crown's file (sha256 `431e939f92a65288cde808e719301a34391484cf0d4aef8a00d0c15d08c7d650`).
+MEASURED (Dec 3, 2026, 4:03 PM MT), on take 4: two runs on one machine wrote the same bytes of the crown's file. The file here is take 5 (Dec 3, 2026, 4:12 PM MT), one run: sha256 `c7987318882576d3b982b50b7e2d4e176861f732e53bea285a1c3f29c489704a`. UNKNOWN for take 5: a second run was not made.
 
 ## What it writes
 
