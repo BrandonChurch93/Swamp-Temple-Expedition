@@ -8,14 +8,17 @@ import { faultsOf } from '../../src/core/draw.ts';
 import { makeState, makeWorld, setBackPresets, slotOf, stepState, stillInputs } from '../../src/walk/state.ts';
 import { gatherSystems } from '../../src/walk/systems.ts';
 import { spiderDropTicks } from '../../src/walk/timing.ts';
+import { distFlat } from '../../src/creatures/math.ts';
 import { drawing as alligatorDrawing } from '../../src/creatures/alligator/draw.ts';
 import { ALLIGATOR, BEATS, type AlligatorSlot } from '../../src/creatures/alligator/rig.ts';
 import { drawing as spiderDrawing } from '../../src/creatures/spider/draw.ts';
 import { SPIDER, spiderNumbers, type SpiderSlot } from '../../src/creatures/spider/rig.ts';
 import { systems } from '../../src/creatures/systems.ts';
-import { bodyFaults, floorFaults, jointFaults, limitsOf, reachFaults, slideFaults, type SpiderTick } from './checks.ts';
-import { sources } from './hall.ts';
+import { bodyFaults, floorFaults, jointFaults, limitsOf, ontoWalkerFaults, reachFaults, slideFaults, spiderTicks, type SpiderTick } from './checks.ts';
+import { atCutWebs, fighter, run, sources } from './hall.ts';
 
+/** The longest fight of this test, in ticks: the test's own. */
+const FIGHT_TICKS = 2500;
 /** How many ticks past the spider's drop each preset is stepped: the test's own. */
 const PAST_DROP_TICKS = 60;
 
@@ -60,5 +63,24 @@ describe('the creatures in the world of every folder', () => {
     // Broken: a thing handed in under a unit the config does not have.
     const list = spiderDrawing.draw(slotOf<SpiderSlot>(makeState(world, seed, presets[0]), SPIDER), 0, world);
     expect(faultsOf(list.map((thing) => ({ ...thing, unit: `${n.unit} of nowhere` })), units).join('\n')).toMatch(/is not a unit of the config/);
+  });
+  it('fight on the floors the scenes hand in: the walker backs to his place, the spider comes to its own and is fought down there', () => {
+    const n = spiderNumbers(world);
+    const ticks = run(world, atCutWebs(world, seed), FIGHT_TICKS, fighter(world, { hits: true, stepsBack: true }));
+    const last = ticks.at(-1)!;
+    expect(last.spider.action).toBe('fallen');
+    expect(last.state.walker.table.at).toBe(n.states.fallen);
+    expect(distFlat(last.spider.body.p, n.fight)).toBeLessThan(1e-6);
+    const feet = ticks.map((t) => ({ tick: t.state.tick, spider: t.spider, feet: t.state.walker.feet }));
+    expect(ontoWalkerFaults(world, feet)).toEqual([]);
+    for (const check of [slideFaults, reachFaults, jointFaults, floorFaults, bodyFaults]) expect(check(world, spiderTicks(ticks), limitsOf()), check.name).toEqual([]);
+    // Each hit is reported once, with the hands' own system beside the spider's: the count runs up by one to the table's count, and no tick holds two.
+    const hits = ticks.flatMap((t) => t.events.flatMap((e) => (e.kind === 'table' && e.event.kind === 'hit' ? [{ tick: t.state.tick, hits: e.event.hits, of: e.event.of }] : [])));
+    expect(hits.map((h) => h.hits)).toEqual(hits.map((_, i) => i + 1));
+    expect(hits.at(-1)!.hits).toBe(hits.at(-1)!.of);
+    expect(new Set(hits.map((h) => h.tick)).size).toBe(hits.length);
+    // Broken: the walker of one tick stands where the spider's body is.
+    const at = ticks.findIndex((t) => t.spider.action === 'strike');
+    expect(ontoWalkerFaults(world, feet.map((t, i) => (i !== at ? t : { ...t, feet: t.spider.body.p }))).join('\n')).toMatch(/the spider's body is .* m from the walker/);
   });
 });

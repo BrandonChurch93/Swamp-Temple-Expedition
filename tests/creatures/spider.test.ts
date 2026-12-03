@@ -175,6 +175,25 @@ describe('the spider: its place in the fight (world/layout.json)', () => {
     const broken = withFeet(ticks).map((t, i) => (i !== at ? t : { ...t, feet: spiderPose(t.spider, t.tick, world).p }));
     expect(ontoWalkerFaults(world, broken).join('\n')).toMatch(/the spider's body is 0\.000 m from the walker/);
   });
+
+  it('stops short of its place, the fight\'s distance from a walker who stands short of his own, and rears at him from there', () => {
+    const world = hallWorld(true);
+    const n = spiderNumbers(world);
+    const ticks = run(world, atCutWebs(world, seed), MAX_TICKS, fighter(world, { hits: false, stepsBack: false, stopsShort: true }));
+    const rears = ticks.filter((t, i) => t.spider.action === 'rear' && ticks[i - 1].spider.action !== 'rear');
+    expect(rears.length).toBeGreaterThan(0);
+    /** The rears that begin nearer to the walker than the fight's distance. */
+    const tooNear = (list: readonly Tick[]): Tick[] => list.filter((t) => distFlat(t.spider.body.p, t.state.walker.feet) < n.fightGapM - 1e-9);
+    expect(tooNear(rears)).toEqual([]);
+    // He stands short of his place, so it stands short of its own, and no nearer to him than at its place it would be to his.
+    expect(distFlat(rears[0].state.walker.feet, n.walkerFight)).toBeGreaterThan(0);
+    expect(rears[0].spider.cameM).toBeLessThan(n.travelM);
+    expect(distFlat(rears[0].spider.body.p, rears[0].state.walker.feet)).toBeCloseTo(n.fightGapM, 9);
+    expect(ontoWalkerFaults(world, withFeet(ticks))).toEqual([]);
+    expect(slideFaults(world, spiderTicks(ticks), limits)).toEqual([]);
+    // Broken: a spider that goes to its place whoever stands before it.
+    expect(tooNear(rears.map((t) => ({ ...t, spider: { ...t.spider, body: { ...t.spider.body, p: n.fight } } }))).length).toBe(rears.length);
+  });
 });
 
 describe('the spider: every line of its `does` is played, each started by the table', () => {
