@@ -13,7 +13,7 @@
 // folder calls to hold the same metres and to draw by them.
 import type { DrawList } from '../../core/draw.ts';
 import type { MakeContext, TickContext, World } from '../../walk/contract.ts';
-import { areaOf, boundsOf, kept, routeAreas, withSink, type Seen, type Sink } from '../logrun/blockout.ts';
+import { areaOf, boundsOf, kept, routeAreas, withSink, type Sink } from '../logrun/blockout.ts';
 import { alongOf, UNIT, wayOut } from './way.ts';
 
 /**
@@ -79,10 +79,10 @@ export function sinkNext(was: Sink | undefined, world: Seeing, at: string, feet:
 }
 
 /** A slot made at a preset, with how far the temple is down for the walker the preset places. */
-export const sunkAtMake = <S extends Seen>(slot: S, at: MakeContext): S => withSink(slot, sinkAt(at.world, at.table.at, at.walker.feet));
+export const sunkAtMake = <S extends { sink?: Sink }>(slot: S, at: MakeContext): S => withSink(slot, sinkAt(at.world, at.table.at, at.walker.feet));
 
 /** A slot stepped at a tick, with how far the temple is down after it: from the slot of the tick before. */
-export const sunkAtTick = <S extends Seen>(slot: S, before: S, tick: TickContext): S => withSink(slot, sinkNext(before.sink, tick.world, tick.before.walker.table.at, tick.walker.feet));
+export const sunkAtTick = <S extends { sink?: Sink }>(slot: S, before: S, tick: TickContext): S => withSink(slot, sinkNext(before.sink, tick.world, tick.before.walker.table.at, tick.walker.feet));
 
 /** A list of things to draw, each stand-in (or each that `where` takes) lower by the metres the temple is down. */
 export function lowered(list: DrawList, sink: Sink | undefined, where: (p: readonly number[]) => boolean = () => true): DrawList {

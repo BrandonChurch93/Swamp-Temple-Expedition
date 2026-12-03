@@ -406,7 +406,7 @@ export interface Seen {
 export interface Sink { fromM: number; downM: number }
 
 /** The slot with how far the temple is down written in, and without the key while it stands. */
-export function withSink<S extends Seen>(slot: S, sink: Sink | undefined): S {
+export function withSink<S extends { sink?: Sink }>(slot: S, sink: Sink | undefined): S {
   if (slot.sink === sink || (slot.sink !== undefined && sink !== undefined && slot.sink.fromM === sink.fromM && slot.sink.downM === sink.downM)) return slot;
   const { sink: _was, ...rest } = slot;
   return (sink ? { ...rest, sink: { fromM: sink.fromM, downM: sink.downM } } : rest) as S;
