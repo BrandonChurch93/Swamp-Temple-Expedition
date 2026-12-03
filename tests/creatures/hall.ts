@@ -97,6 +97,8 @@ export function fighter(world: World, how: { hits: boolean; stepsBack: boolean; 
     // He backs all the way to his place while the spider is still on its way; `stopsShort` has him stand as soon as the table is in the fight.
     if (!how.stopsShort && spider.action === 'come' && behind < 0) return { forward: -1 };
     if (at === n.states.rears) {
+      // He goes on back to his place while he is before it, whatever the spider does, and only then stands: a step back is told from where he has stood.
+      if (!how.stopsShort && behind < 0) return { forward: -1 };
       // The lantern goes up to the first rear; once the spider has flinched from it, the fight goes on by the step back.
       if (spider.action === 'flinch') flinched = true;
       if (how.lamp && !flinched) return { lampHighM: spider.action === 'rear' ? HALL.lampHighM : undefined };
