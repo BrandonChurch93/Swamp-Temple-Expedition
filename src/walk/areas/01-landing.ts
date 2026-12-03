@@ -28,7 +28,7 @@ export function landing(b: AreaBuilder): void {
   b.message(machete, 'dropped', 'let go and down for messages.dropSeconds, above the thing; once more, at reading distance, beyond messages.dropFarM; and at the shut way forward, toward the thing', 'picked up; at once where it cannot be reached');
   b.message(lantern, 'dropped', 'let go and down for messages.dropSeconds, above the thing; once more, at reading distance, beyond messages.dropFarM; and at the shut way forward, toward the thing', 'picked up; at once where it cannot be reached');
 
-  b.beat('alligator', 0, boat, { point: 'The landing wake', reading: 'the wake crosses behind the boat; the walker turns to see it', ruled: true });
+  b.beat('alligator', 'its wake crosses the water at the landing', boat, { point: 'The landing wake', reading: 'the wake crosses behind the boat; the walker turns to see it', ruled: true });
   b.small('frogs', dock);
   b.small('fireflies', run);
   b.mechanism('Small reactions', [off], 'frogs jump');

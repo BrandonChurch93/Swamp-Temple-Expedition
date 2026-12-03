@@ -5,15 +5,24 @@
 import type {
   ActRow, AreaRows, BeatRow, Input, MechanismRow, MessageKind, MessageRow, Needs, OpenMark, SetBackRow, StateRow, ToolPlace, ToolRow, WalkTable,
 } from './types.ts';
-import type { BigCreature, LayoutArea, MessageItem, WalkSources } from './sources.ts';
+import type { BigCreature, LayoutArea, LayoutSolid, MessageItem, WalkSources } from './sources.ts';
 import { AREAS } from './areas/index.ts';
 
 function fail(message: string): never {
   throw new Error(`The walk's table: ${message}`);
 }
 
-/** The walker has two hands. */
-export const HANDS = 2;
+/**
+ * The walker's hands, counted from the config: the single hands that hands.items names.
+ * A thing given to both needs two of them, so anything but two fails where "both" stands.
+ */
+export function handsOf(src: WalkSources): number {
+  const named = Object.values(src.config.hands.items).map((i) => i.hand);
+  const single = new Set(named.filter((h) => h !== 'both' && h !== 'either'));
+  if (single.size === 0) fail('hands.items names no hand.');
+  if (named.includes('both') && single.size !== 2) fail(`hands.items gives a thing to both hands and names ${single.size} single hands.`);
+  return single.size;
+}
 
 const NUMBER_WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
 
@@ -33,6 +42,7 @@ export interface ActOptions {
   hits?: string;
   toWhenDown?: string;
   wayForward?: boolean;
+  turn?: 'right' | 'wrong';
   open?: OpenMark;
 }
 
@@ -49,11 +59,13 @@ export class AreaBuilder {
   }
 
   /** A state of this area. Its id is the unit's id and a short word of the table's own. */
-  state(key: string, what: string, extra: { noReach?: boolean; room?: string; open?: OpenMark } = {}): string {
+  state(key: string, what: string, extra: { noReach?: boolean; room?: string; at?: string; open?: OpenMark } = {}): string {
     const id = `${this.rows.unit}.${key}`;
     if (extra.room !== undefined) this.t.unit(extra.room);
     if (this.t.states.has(id)) fail(`the state \`${id}\` is written twice.`);
-    const row: StateRow = { id, area: this.rows.area, unit: this.rows.unit, what, ...extra };
+    const { at, ...rest } = extra;
+    const same = at === undefined ? undefined : this.t.states.get(at) ?? fail(`the state \`${id}\` shares the place of \`${at}\`, which is no state.`);
+    const row: StateRow = { id, area: this.rows.area, unit: this.rows.unit, what, ...rest, ...(same ? { place: same.place ?? same.id } : {}) };
     this.rows.states.push(row);
     this.t.states.set(id, row);
     return id;
@@ -111,11 +123,28 @@ export class AreaBuilder {
   solid(name: string): string {
     return (this.layoutArea.solids.find((x) => x.name === name) ?? fail(`\`${name}\` is no solid of area ${this.rows.area} in world/layout.json.`)).name;
   }
+  /** The solids of this area in world/layout.json that move and whose name starts with a word, in the list's order. */
+  moving(word: string): LayoutSolid[] {
+    const list = this.layoutArea.solids.filter((x) => x.moves && x.name.startsWith(word));
+    if (list.length === 0) fail(`area ${this.rows.area} has no moving solid named "${word} ..." in world/layout.json.`);
+    return list;
+  }
+  /** The place of a solid in the order of the path's stops: the stop of the layout's path that lies nearest to it. */
+  stopOf(solid: LayoutSolid): number {
+    const far = this.layoutArea.path.map((s) => Math.hypot(s.p[0] - solid.centre[0], s.p[2] - solid.centre[2]));
+    return far.indexOf(Math.min(...far));
+  }
   /** A creature with a unit of its own, by its key in creatures. */
   creature(id: string): string {
     const c = this.t.src.config.creatures[id];
     if (!c || Array.isArray(c) || typeof c === 'string') fail(`\`${id}\` is no creature of the config.`);
     return id;
+  }
+  /** The sentence of messages.neededLaterNote that says where a thing comes back, word for word. */
+  comesBack(tool: string): string {
+    const name = this.t.src.config.hands.items[this.t.tool(tool)].name;
+    return this.t.src.config.messages.neededLaterNote.split(/(?<=\.)\s+/).find((s) => s.includes(name) && s.includes('comes back'))
+      ?? fail(`messages.neededLaterNote has no sentence on where the ${name} comes back.`);
   }
   /** Every thing of messages.items: what the way forward asks for. */
   mustCarry(): string[] { return this.t.src.config.messages.items.map((i) => i.thing); }
@@ -135,10 +164,14 @@ export class AreaBuilder {
    * The next obstacle of this area in world/layout.json, with its cause in danger.causes:
    * the states in which it can get the walker, and the state it puts the walker back to.
    */
-  setBack(obstacle: string[], to: string, open?: OpenMark): ActRow[] {
+  setBack(obstacle: string[], to: string, open?: OpenMark, again = false): ActRow[] {
+    // `again`: one more row of the obstacle before, for a state of the walk that differs only in what is already done.
+    if (again) this.nextObstacle -= 1;
     const o = this.layoutArea.obstacles[this.nextObstacle] ?? fail(`area ${this.rows.area} has no obstacle ${this.nextObstacle} in world/layout.json.`);
     this.nextObstacle += 1;
-    const cause = this.t.nextCause(this.rows);
+    const before = this.rows.setBacks[this.rows.setBacks.length - 1];
+    if (again && !before) fail(`area ${this.rows.area} has no set-back to write again.`);
+    const cause = again ? before.cause : this.t.nextCause(this.rows);
     const what = this.t.src.config.danger.causes[cause];
     const row: SetBackRow = {
       id: o.name, area: this.rows.area, cause, what: what.what, cue: what.cue,
@@ -156,18 +189,26 @@ export class AreaBuilder {
     this.rows.messages.push(row);
   }
 
-  /** A beat of a creature with a unit of its own: the line of its `does`, by its place in the list. */
-  beat(creature: string, does: number, on: ActRow | string, open?: OpenMark): void {
+  /** A beat of a creature with a unit of its own: the line of its `does`, looked up by the words it starts with. */
+  beat(creature: string, starts: string, on: ActRow | string, open?: OpenMark): void {
     const c = this.t.src.config.creatures[creature] as BigCreature | undefined;
     if (!c || Array.isArray(c) || typeof c === 'string') fail(`\`${creature}\` is no creature of the config.`);
-    const words = c.does[does] ?? fail(`\`${creature}\` has no line ${does} in its \`does\`.`);
+    const lines = c.does.filter((line) => line.startsWith(starts));
+    if (lines.length !== 1) fail(`\`${creature}\` has ${lines.length} lines in its \`does\` that start with "${starts}".`);
+    const does = c.does.indexOf(lines[0]);
+    const words = lines[0];
     this.pushBeat({ creature, does, words, area: this.rows.area, on: typeof on === 'string' ? { state: on } : { act: on.id }, ...(open ? { open } : {}) });
   }
 
   /** A beat of the small life: one of creatures.small, by its name there. */
-  small(name: string, on: ActRow | string, open?: OpenMark): void {
+  small(name: string, on: ActRow | string, open?: OpenMark, part?: string): void {
     const c = this.t.src.config.creatures.small.find((x) => x.name === name) ?? fail(`\`${name}\` is not in creatures.small.`);
-    this.pushBeat({ creature: c.name, does: -1, words: c.does, area: this.rows.area, on: typeof on === 'string' ? { state: on } : { act: on.id }, ...(open ? { open } : {}) });
+    // A part of the line is looked up by its words: the sentence of `does` that holds them.
+    const sentence = part === undefined ? undefined : c.does.split(/(?<=\.)\s+/).find((s) => s.includes(part)) ?? fail(`the \`does\` of \`${name}\` has no words "${part}".`);
+    this.pushBeat({
+      creature: c.name, does: -1, words: c.does, ...(sentence === undefined ? {} : { part: sentence }),
+      area: this.rows.area, on: typeof on === 'string' ? { state: on } : { act: on.id }, ...(open ? { open } : {}),
+    });
   }
 
   private pushBeat(row: BeatRow): void {
@@ -253,6 +294,7 @@ export function buildWalkTable(src: WalkSources, upTo?: number): WalkTable {
   }
 
   const m = src.config.messages;
+  const hands = handsOf(src);
   const tools: ToolRow[] = [];
   for (const [list, mustCarry] of [[m.items, true], [m.neededLater, false]] as const) {
     for (const item of list) {
@@ -261,7 +303,7 @@ export function buildWalkTable(src: WalkSources, upTo?: number): WalkTable {
       const hand = src.config.hands.items[item.thing] ?? fail(`\`${item.thing}\` of messages is no thing of hands.items.`);
       const ridesAt = hand.ridesAt.startsWith('none') ? null : hand.ridesAt;
       tools.push({
-        id: item.thing, name: hand.name, mustCarry, ridesAt, returnsTo: item.returnsTo, hands: hand.hand === 'both' ? HANDS : 1,
+        id: item.thing, name: hand.name, mustCarry, ridesAt, returnsTo: item.returnsTo, hands: hand.hand === 'both' ? hands : 1,
         returnPlace: returnPlace(item.returnsTo, ridesAt), foundIn: found.state, foundArea: found.area,
       });
     }
@@ -281,7 +323,7 @@ export function buildWalkTable(src: WalkSources, upTo?: number): WalkTable {
     areas: t.areas,
     tools,
     numbers: {
-      dropSeconds: m.dropSeconds, dropFarM: m.dropFarM, returnSeconds: m.returnSeconds, readDistanceM: m.readDistanceM,
+      dropSeconds: m.dropSeconds, dropFarM: m.dropFarM, returnSeconds: m.returnSeconds, readDistanceM: m.readDistanceM, hands,
       flashSeconds: src.config.danger.flashSeconds, returnCue: src.config.danger.returnCue, hitsToFall,
     },
     wayForward: m.wayForward,

@@ -6,7 +6,7 @@ export function heart(b: AreaBuilder): void {
 
   const chamber = b.state('chamber', 'up the steps, in the chamber under the tree');
   const altar = b.state('altar', 'at the altar, the idol held in the roots');
-  const freed = b.state('freed', 'the roots cut away, the idol free to take');
+  const freed = b.state('freed', 'the roots cut away, the idol free to take', { at: altar });
 
   const into = b.act(b.earlier('flooded', 'open'), 'walk', chamber);
   const across = b.act(chamber, 'walk', altar);

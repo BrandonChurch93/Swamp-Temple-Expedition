@@ -7,7 +7,7 @@ export function boardwalk(b: AreaBuilder): void {
   const lantern = b.tool('lantern');
 
   const curtain = b.state('curtain', 'before the first vine curtain, uncut');
-  const cut = b.state('cut', 'past the cut curtain');
+  const cut = b.state('cut', 'past the cut curtain', { at: curtain });
   const end = b.state('end', 'at the broken end, facing the temple');
 
   const on = b.act(b.earlier('landing', 'run'), 'walk', curtain);
@@ -22,5 +22,5 @@ export function boardwalk(b: AreaBuilder): void {
     b.message(thing, 'leftBehind', 'at the shut way forward, the thing never taken', 'the thing is taken');
   }
 
-  b.beat('alligator', 1, end);
+  b.beat('alligator', 'is first seen far off', end);
 }

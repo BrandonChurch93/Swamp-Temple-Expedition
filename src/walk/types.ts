@@ -28,6 +28,8 @@ export interface StateRow {
   noReach?: boolean;
   /** The unit of the room it stands in, where that is not the area's own unit (the escape runs through the rooms of the way in). */
   room?: string;
+  /** The state whose place in the world this one shares: the same spot, later in the walk. A thing set down in one is within reach in the other. */
+  place?: string;
   open?: OpenMark;
 }
 
@@ -61,6 +63,8 @@ export interface ActRow {
   hits?: string;
   /** Where this act goes once the creature has taken its hits. */
   toWhenDown?: string;
+  /** For things that are worked in an order: this act works the right one of its state, or one out of its turn. */
+  turn?: 'right' | 'wrong';
   /** The way forward of messages.wayForward. */
   wayForward?: boolean;
   open?: OpenMark;
@@ -118,6 +122,8 @@ export interface BeatRow {
   does: number;
   /** The config's own words for it. */
   words: string;
+  /** For a line of creatures.small that tells more than one thing: the words of the part this row is. */
+  part?: string;
   area: string;
   /** What sets it off: an act, or the walker coming to a state. */
   on: { act: string } | { state: string };
@@ -177,6 +183,8 @@ export interface WalkTable {
     dropFarM: number;
     returnSeconds: number;
     readDistanceM: number;
+    /** The walker's hands: the single hands that hands.items names. */
+    hands: number;
     flashSeconds: number;
     returnCue: string;
     /** The fewest and the most hits a creature takes to fall, by creature id. */
@@ -192,6 +200,8 @@ export interface Walker {
   tools: Record<string, ToolPlace>;
   /** Whole and part seconds since a tool was let go or lost; 0 while it is with the walker. */
   seconds: Record<string, number>;
+  /** For a thing that is down: the state it was set down in. */
+  lies: Record<string, string>;
   /** Hits landed in this fight, and the number of the fight. */
   hits: number;
   fight: number;
@@ -201,7 +211,7 @@ export interface Walker {
 export type WalkEvent =
   | { kind: 'moved'; from: string; to: string }
   | { kind: 'mechanism'; id: string; area: string }
-  | { kind: 'beat'; creature: string; does: number }
+  | { kind: 'beat'; creature: string; does: number; part?: string }
   | { kind: 'setBack'; id: string; to: string; point: number[]; flashSeconds: number; cue: string; returnCue: string }
   | { kind: 'tool'; tool: string; place: ToolPlace; how: 'taken' | 'stowed' | 'held' | 'set down' | 'picked up' | 'lost' | 'came back' | 'used' }
   | { kind: 'message'; id: string; change: 'shows' | 'clears' }
