@@ -4,7 +4,7 @@ import { existsSync, readFileSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { ROOT } from '../../../tests/scenes/checks.ts';
-import { boundsOf, rayMeets, readGlb, trianglesOf } from '../../../tests/scenes/glb.ts';
+import { boundsOf, pointsOf, rayMeets, readGlb, trianglesOf } from '../../../tests/scenes/glb.ts';
 import { builtModels, modelsFolder, type ModelTable } from './models.ts';
 import { UNIT } from './system.ts';
 
@@ -14,7 +14,7 @@ interface Shaft { name: string; lands: number[]; radiusM: number; gap: number[];
 interface Gaps { part: string; sun: number[]; bounds: { x: number[]; z: number[]; roofY: number }; shafts: Shaft[] }
 
 const json = <T>(...path: string[]): T => JSON.parse(readFileSync(resolve(ROOT, ...path), 'utf8')) as T;
-const config = json<{ repo: { hostedFileMaxMb: number }; walk: { bodyWidthM: number }; world: { layout: { path: string } }; units: Record<string, { build: { models: string } }> }>('config', 'showcase.json');
+const config = json<{ repo: { hostedFileMaxMb: number }; walk: { bodyWidthM: number; eyeHeightM: number }; world: { layout: { path: string } }; units: Record<string, { build: { models: string } }> }>('config', 'showcase.json');
 const layout = json<{ areas: Area[]; sun: { on_arrival: { direction_to_sun: number[] } } }>(config.world.layout.path);
 const area = layout.areas.filter((a) => a.unit === UNIT)[0];
 const tablePath = config.units[UNIT].build.models;
@@ -188,6 +188,36 @@ describe('the built models of the boardwalk', () => {
         for (const card of row.cards ?? []) for (const edge of card.uv) { expect(edge, name).toBeGreaterThanOrEqual(0); expect(edge, name).toBeLessThanOrEqual(1); }
       }
     }
+  });
+
+  it('hangs the wood of every stub of the cut curtain clear of the walker: no point of it lower than his eyes comes nearer to the middle line of the path than half his body', () => {
+    // LOOK shows two thick cut stubs hanging at the top of its frame, one at each side of the way. Leaves may brush him; wood may not.
+    const path = area.path.map((point) => [point.p[0], point.p[2]]);
+    const fromPath = (x: number, z: number): number => {
+      let least = Infinity;
+      for (let i = 0; i + 1 < path.length; i += 1) {
+        const dx = path[i + 1][0] - path[i][0]; const dz = path[i + 1][1] - path[i][1];
+        const t = Math.max(0, Math.min(1, ((x - path[i][0]) * dx + (z - path[i][1]) * dz) / (dx * dx + dz * dz)));
+        least = Math.min(least, Math.hypot(x - path[i][0] - t * dx, z - path[i][1] - t * dz));
+      }
+      return least;
+    };
+    const wood = (material: string): boolean => table.maps[material]?.alpha !== true;
+    const eyes = area.floor_y + config.walk.eyeHeightM;
+    let stubs = 0; let low = 0;
+    for (const row of table.parts.filter((part) => part.nodes !== undefined)) {
+      const glb = readGlb(resolve(ROOT, folder, row.file));
+      for (const node of (row.nodes ?? []).filter((n) => n.moves?.kind === 'swing')) {
+        stubs += 1;
+        const under = pointsOf(glb, node.node, wood).filter((p) => p[1] < eyes);
+        if (under.length === 0) continue;
+        low += 1;
+        expect(Math.min(...under.map((p) => fromPath(p[0], p[2]))), `${node.node}: its wood under his eyes, from the middle line of the path`).toBeGreaterThan(config.walk.bodyWidthM / 2);
+      }
+    }
+    // Some stubs end lower than his eyes, beside his way: those are the ones this test holds.
+    expect(stubs).toBeGreaterThan(0);
+    expect(low).toBeGreaterThan(0);
   });
 
   it('cuts every triangle that wears a sheet of cards out of one box of that sheet, so that a card shows one sprig or one tress and nothing of its neighbours', () => {
