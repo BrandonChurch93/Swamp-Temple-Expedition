@@ -77,6 +77,11 @@ describe('the page in capture mode', () => {
     expect(got.info.standIns.length).toBeGreaterThan(0);
     expect(got.info.hashes.config).toMatch(/^[0-9a-f]{64}$/);
     expect(got.info.versions.three).toBeTruthy();
+    // Only the extensions proved portable are given to the render path; what three.js asks for besides is refused.
+    for (const name of got.info.graphics.extensionsUsed) expect(['EXT_color_buffer_float', 'EXT_color_buffer_half_float']).toContain(name);
+    expect(got.info.graphics.extensionsUsed.length).toBeGreaterThan(0);
+    for (const name of got.info.graphics.extensionsRefused) expect(got.info.graphics.extensionsUsed).not.toContain(name);
+    expect(got.info.graphics.extensionsRefused).toContain('WEBGL_clip_cull_distance');
     // What is not built says so, and gives no made-up number.
     expect(got.film.placeholder).toBe(true);
     expect(got.film.frameCount).toBeNull();
