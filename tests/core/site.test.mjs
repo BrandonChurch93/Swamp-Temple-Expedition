@@ -2,7 +2,7 @@
 // it carries only what the page reads, and it makes no outside call. This test builds the site into
 // out/work/ itself, so it never reads a stale dist/.
 import { execFileSync } from 'node:child_process';
-import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { ROOT, rootPath } from '../../tools/lib/config.mjs';
@@ -29,23 +29,24 @@ function built() {
 }
 
 // The addresses a package carries in its own code that the site can never call. Each is one exact
-// string, in the one script it may stand in. Nothing of ours is listed here, and nothing is patched.
+// string, in whichever script the bundler puts the package's code: how the scripts are cut moves with what
+// the page imports, so no script is named here. Nothing of ours is listed here, and nothing is patched.
 const CARRIED = [
   // three.js: the XML namespace it hands to document.createElementNS for a canvas. A name, not a call.
-  { address: 'http://www.w3.org/1999/xhtml', script: /^assets\/renderer-[\w-]+\.js$/, from: 'three' },
+  { address: 'http://www.w3.org/1999/xhtml', from: 'three' },
   // three.js: a line of comment inside the text of a shader, naming the paper a formula is from. Shader text is never fetched.
-  { address: 'https://jcgt.org/published/0007/04/01/', script: /^assets\/renderer-[\w-]+\.js$/, from: 'three' },
+  { address: 'https://jcgt.org/published/0007/04/01/', from: 'three' },
   // opentype.js, which reads the font of the words: the XML namespace it would hand to document.createElementNS for a drawing. A name, not a call.
-  { address: 'http://www.w3.org/2000/svg', script: /^assets\/interface-[\w-]+\.js$/, from: 'opentype.js' },
+  { address: 'http://www.w3.org/2000/svg', from: 'opentype.js' },
   // opentype.js: two addresses inside the words of an error it would print, each naming where its own project wrote of the matter. Words, never fetched.
-  { address: 'https://github.com/opentypejs/opentype.js/issues/183#issuecomment-1147228025', script: /^assets\/interface-[\w-]+\.js$/, from: 'opentype.js' },
-  { address: 'https://github.com/opentypejs/opentype.js/issues/675', script: /^assets\/interface-[\w-]+\.js$/, from: 'opentype.js' },
+  { address: 'https://github.com/opentypejs/opentype.js/issues/183#issuecomment-1147228025', from: 'opentype.js' },
+  { address: 'https://github.com/opentypejs/opentype.js/issues/675', from: 'opentype.js' },
 ];
 
 /** The text of a built file without the addresses a package carries in it, each taken out as the one exact string it is. */
 function withoutCarried(f) {
   let text = f.text;
-  for (const c of CARRIED) if (c.script.test(f.name)) text = text.split(c.address).join('');
+  for (const c of CARRIED) text = text.split(c.address).join('');
   return text;
 }
 
@@ -73,13 +74,32 @@ describe('a decoder that ships as a file (addendum 005, rule 12)', () => {
   });
 });
 
+describe('what the world loads ships from the public folder (kit/05-ARCHITECTURE.md, Folders)', () => {
+  it('is copied into the site by the build: the config names that folder by the one word the drawer of models cuts a path by, and every file under it lies in the site with the same bytes', async () => {
+    const { resolveConfig } = await import('vite');
+    const { PUBLIC_DIR } = await import('../../src/core/public-dir.ts');
+    const { addressOfModel, MODEL_ENDING } = await import('../../src/core/models.ts');
+    const config = await resolveConfig({ root: ROOT, configFile: rootPath('vite.config.ts'), logLevel: 'error' }, 'build');
+    const from = rootPath(PUBLIC_DIR);
+    expect(config.publicDir.split('\\').join('/')).toBe(from.split('\\').join('/'));
+    expect(config.build.copyPublicDir).toBe(true);
+    // A model the scene names by its path in the repo is asked for by the page at that path under the folder: the place the build copies it to.
+    expect(addressOfModel(`${PUBLIC_DIR}/models/a${MODEL_ENDING}`)).toBe(`models/a${MODEL_ENDING}`);
+    for (const file of existsSync(from) ? filesUnder(from) : []) {
+      const name = relative(from, file);
+      expect(existsSync(join(dir, name)), name).toBe(true);
+      expect(readFileSync(join(dir, name)).equals(readFileSync(file)), name).toBe(true);
+    }
+  });
+});
+
 describe('the built site carries only what the page reads', () => {
   it('holds no address that starts with http, but for the ones three.js carries and cannot call', () => {
     const hits = [];
     for (const f of built()) {
       if (f.name === NOTICES) continue;
       for (const m of f.text.matchAll(/https?:\/\/[^\s"'`<>\\)]*/gi)) {
-        const carried = CARRIED.some((c) => c.address === m[0] && c.script.test(f.name));
+        const carried = CARRIED.some((c) => c.address === m[0]);
         if (!carried) hits.push(`${f.name}: ${m[0]}`);
       }
     }

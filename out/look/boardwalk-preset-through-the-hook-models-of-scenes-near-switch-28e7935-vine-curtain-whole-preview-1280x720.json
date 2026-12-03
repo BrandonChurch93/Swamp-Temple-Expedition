@@ -1,0 +1,13 @@
+{
+ "what": "The walker at the preset boardwalk, drawn by `npm run still -- --scene world --preset boardwalk --tier preview --format preview` through the look's hook (src/world/index.ts, makeLook): the built models of the boardwalk dressed by the look, the vine curtain whole, the far end stand-ins.",
+ "drawnOn": "a scratch merge that was never pushed: agent/look with makeLook and these numbers of config/look.json, agent/core 3640f34 (the hook), agent/scenes-near-switch 28e7935 (the drawing that lists the models)",
+ "preset": "boardwalk",
+ "tier": "preview",
+ "samples": 4,
+ "width": 1280,
+ "height": 720,
+ "secondsToDraw": 18.37,
+ "sha256": "fe89c2aa99d78efe0a7e74375d7fea18084b2e17459af8d23a01c7732575893e",
+ "standIn": true,
+ "note": "MEASURED: drawn once. The four have not run on the scratch merge."
+}

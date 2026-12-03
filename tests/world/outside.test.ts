@@ -4,9 +4,10 @@ import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
+import * as THREE from 'three';
 import { readRawConfig } from '../../src/core/config-facts.ts';
 import { readLook } from '../../src/world/look.ts';
-import { noiseCube, ripples, sunFrame } from '../../src/world/outside.ts';
+import { fogBankColour, noiseCube, ripples, sunFrame, surroundColour, surroundPicture } from '../../src/world/outside.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const config = readRawConfig(root) as { seed: number; look: { file: string; lightGroups: string[] }; world: { layout: { path: string } } };
@@ -72,5 +73,51 @@ describe('the fog\'s noise', () => {
     // Thick and thin fog both: without both no fog is seen to move through a shaft.
     expect(low).toBeLessThan(64);
     expect(high).toBeGreaterThan(191);
+  });
+});
+
+describe('the surroundings that a wet, metal or glass surface mirrors', () => {
+  const groups = { sun: config.look.lightGroups[0], sky: config.look.lightGroups[1] };
+  const bank = fogBankColour(look, groups);
+  const flat = Math.hypot(toSun[0], toSun[2]);
+  const toward: [number, number, number] = [toSun[0] / flat, 0, toSun[2] / flat];
+  const away: [number, number, number] = [-toward[0], 0, -toward[2]];
+
+  it('are the fog bank at eye height, darker away from the sun by the share of the look file, the canopy above and the water below', () => {
+    const s = look.surround;
+    const sunSide = surroundColour(toward, toSun, bank, s);
+    const farSide = surroundColour(away, toSun, bank, s);
+    for (let i = 0; i < 3; i++) {
+      expect(sunSide[i]).toBeCloseTo(bank[i], 9);
+      expect(farSide[i]).toBeCloseTo(bank[i] * (1 - s.awayShare01), 9);
+    }
+    expect(s.awayShare01).toBeGreaterThan(0);
+    expect(surroundColour([0, 1, 0], toSun, bank, s)).toEqual([...s.aboveColour]);
+    expect(surroundColour([0, -1, 0], toSun, bank, s)).toEqual([...s.belowColour]);
+    // Nothing in it is brighter than the bank it is made from: it is no light of its own.
+    const most = Math.max(...bank, ...s.aboveColour, ...s.belowColour);
+    for (const d of [[1, 0.3, 0], [0, 0.6, 1], [-1, -0.2, 0.4], [0.2, -0.9, -0.3]] as [number, number, number][]) {
+      for (const c of surroundColour(d, toSun, bank, s)) expect(c).toBeLessThanOrEqual(most + 1e-12);
+    }
+  });
+
+  it('are one picture of all directions, twice as wide as high, with the water in its lowest row and the canopy in its highest', () => {
+    const s = look.surround;
+    const p = surroundPicture(toSun, bank, s);
+    expect([p.width, p.height]).toEqual([2 * s.sidePx, s.sidePx]);
+    expect(p.data.length).toBe(p.width * p.height * 4);
+    const at = (i: number, j: number) => [0, 1, 2].map((k) => THREE.DataUtils.fromHalfFloat(p.data[(j * p.width + i) * 4 + k]));
+    const lat = (j: number) => ((j + 0.5) / p.height - 0.5) * Math.PI;
+    const low = surroundColour([Math.cos(lat(0)), Math.sin(lat(0)), 0], toSun, bank, s);
+    const high = surroundColour([Math.cos(lat(p.height - 1)), Math.sin(lat(p.height - 1)), 0], toSun, bank, s);
+    const middle = p.width / 2;
+    for (let k = 0; k < 3; k++) {
+      expect(at(middle, 0)[k]).toBeCloseTo(low[k], 3);
+      expect(at(middle, p.height - 1)[k]).toBeCloseTo(high[k], 3);
+    }
+    // The lowest row is the water, the highest the canopy: each nearer its own end than the other.
+    const near = (a: number[], b: readonly number[]) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+    expect(near(at(middle, 0), s.belowColour)).toBeLessThan(near(at(middle, 0), s.aboveColour));
+    expect(near(at(middle, p.height - 1), s.aboveColour)).toBeLessThan(near(at(middle, p.height - 1), s.belowColour));
   });
 });
