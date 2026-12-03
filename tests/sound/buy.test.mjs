@@ -1,0 +1,306 @@
+// Tests of the one path that buys (pipeline/sound/lib/buy.mjs): the ledger rule, the refusals of
+// the kit, the test list that is not bought, the row of a refused call, and the stops. No test
+// reaches the network: the service is a list of answers, and the ledger is kept in memory.
+import { describe, it, expect } from 'vitest';
+import { spawnSync } from 'node:child_process';
+import { rootPath } from '../../tools/lib/config.mjs';
+import { FACTS, bracketCalls, limitFor, modelTestCalls, testListCalls, cueOf } from '../../pipeline/sound/lib/plan.mjs';
+import { OUTCOME, STOP_MARK, ledgerFaults, runningTotal } from '../../pipeline/sound/lib/ledger.mjs';
+import { buy, dryRun, refusalBeforeAnyCall, textFaults } from '../../pipeline/sound/lib/buy.mjs';
+import { config, cues, promptOf, copyOf, fakePorts, goodAnswer, firstFormat } from './helpers.mjs';
+
+const el = config.elevenlabs;
+const model = () => modelTestCalls(config, cues, promptOf);
+const price = () => model().filter((c) => c.kind === 'price');
+const bracket = () => bracketCalls(config, cues);
+const list = () => testListCalls(config, cues, promptOf);
+const good = (call, format) => goodAnswer(call, format);
+const run = (calls, ports, over = {}) => buy({ calls, config, cues, ports, row: 1, ...over });
+const row = (fields) => ({ time_mt: 't', cue_file: 'x', model: 'm', seconds: '1', loop: 'off', planned_credits: '0', charged_credits: '0', running_total: '', outcome: OUTCOME.kept, note: '', ...fields });
+
+describe('the one rule for every paid call', () => {
+  it('writes the planned credits before the call and what was charged after it', async () => {
+    const ports = fakePorts({ answers: (c, f) => goodAnswer(c, f, { cost: 16 }) });
+    const res = await run(price(), ports);
+    expect(res.stopped).toBe(null);
+    const [call] = ports.calls;
+    const atCall = call.ledgerAtCall.at(-1);
+    expect(atCall.planned_credits).toBe(String(el.priceTest.plannedCredits));
+    expect(atCall.charged_credits).toBe('');
+    const rows = ports.ledger.read();
+    expect(rows).toHaveLength(1);
+    expect(rows[0].charged_credits).toBe('16');
+    expect(rows[0].running_total).toBe('16');
+    expect(ledgerFaults(rows)).toEqual([]);
+  });
+
+  it('makes no call that would pass the limit, and writes no row for it', async () => {
+    const { limit } = limitFor(config, 1);
+    expect(limit).toBe(el.cap - el.heldForNotes);
+    const full = [row({ cue_file: 'earlier', planned_credits: String(limit - 16), charged_credits: String(limit - 16) })];
+    const ports = fakePorts({ answers: good, rows: full });
+    const res = await run(price(), ports);
+    expect(ports.calls).toHaveLength(0);
+    expect(res.made).toBe(0);
+    expect(res.stopped).toMatch(/would pass the limit/);
+    expect(ports.ledger.read()).toHaveLength(1);
+    // One credit lower and the same call fits exactly at the limit: it is made.
+    const fits = fakePorts({ answers: good, rows: [row({ cue_file: 'earlier', planned_credits: String(limit - 17), charged_credits: String(limit - 17) })] });
+    await run(price(), fits);
+    expect(fits.calls).toHaveLength(1);
+    expect(runningTotal(fits.ledger.read())).toBe(limit);
+  });
+
+  it('closes a row with planned credits and no charge before anything else is bought', async () => {
+    const cut = row({ cue_file: 'cut-off', planned_credits: '28', charged_credits: '', outcome: OUTCOME.open, note: 'a clip' });
+    const ports = fakePorts({ answers: good, rows: [cut] });
+    await run(price(), ports);
+    const atCall = ports.calls[0].ledgerAtCall;
+    expect(atCall[0].charged_credits).toBe('28');
+    expect(atCall[0].outcome).toBe(OUTCOME.cutOff);
+    expect(atCall[0].note).toMatch(/planned credits are booked/);
+    expect(runningTotal(ports.ledger.read())).toBe(28 + el.priceTest.plannedCredits);
+  });
+
+  it('counts the charge on the answer of the call itself, and books the planned credits where it reports none', async () => {
+    const calls = model().slice(2, 3);
+    const ports = fakePorts({ answers: (c, f) => goodAnswer(c, f, { cost: null }), rows: [row({ cue_file: 'a', model: calls[0].model })] });
+    await run(calls, ports);
+    const last = ports.ledger.read().at(-1);
+    expect(last.charged_credits).toBe(String(calls[0].planned));
+    expect(last.note).toMatch(/reported no cost: the planned credits are booked/);
+  });
+
+  it('commits and pushes each cue before the next is started, and does not buy a kept clip twice', async () => {
+    const ports = fakePorts({ answers: good });
+    const res = await run(model(), ports);
+    expect(res.stopped).toBe(null);
+    expect(ports.calls).toHaveLength(el.modelTest.sounds.length * el.modelTest.models.length);
+    const order = ports.log.filter((l) => l.startsWith('call:') || l.startsWith('after:'));
+    order.forEach((l, i) => expect(l.startsWith(i % 2 === 0 ? 'call:' : 'after:')).toBe(true));
+    expect(runningTotal(ports.ledger.read())).toBe(el.modelTest.totalCredits);
+    const again = fakePorts({ answers: good, rows: ports.ledger.read() });
+    await run(model(), again);
+    expect(again.calls).toHaveLength(0);
+  });
+
+  it('stops when the push of a kept file did not go through', async () => {
+    const ports = fakePorts({ answers: good, afterCue: () => ({ ok: false, why: 'the push to the private sound repo failed' }) });
+    const res = await run(model(), ports);
+    expect(ports.calls).toHaveLength(1);
+    expect(res.stopped).toMatch(/push/);
+  });
+});
+
+describe('the refusals, each before any call', () => {
+  const refused = async (over, portsOver = {}, calls = price()) => {
+    const ports = fakePorts({ answers: good, ...portsOver });
+    const res = await buy({ calls, config, cues, ports, row: 1, ...over });
+    expect(ports.calls).toHaveLength(0);
+    expect(res.made).toBe(0);
+    expect(ports.ledger.read()).toHaveLength(0);
+    return res.stopped;
+  };
+
+  it('the cap or the credits kept for his notes holds no number', async () => {
+    for (const key of ['cap', 'heldForNotes']) {
+      for (const bad of [null, '3000', undefined, NaN]) {
+        const c = copyOf(); c.elevenlabs[key] = bad;
+        expect(await refused({ config: c })).toMatch(new RegExp(`elevenlabs.${key} holds no number`));
+      }
+    }
+  });
+
+  it('the Opener hold line does not read none', async () => {
+    expect(await refused({}, { openerHold: 'the ElevenLabs line names no number' })).toMatch(/Opener hold/);
+    expect(await refused({}, { openerHold: 'not checked' })).toMatch(/Opener hold/);
+  });
+
+  it('the newest push to the private sound repo has not gone through', async () => {
+    expect(await refused({}, { pushed: { ok: false, why: 'commits that are not pushed' } })).toMatch(/addendum 001, Part B/);
+  });
+
+  it('a row of 2 to 5 while elevenlabs.soundTest.approvedWords holds no words', async () => {
+    for (const r of [2, 3, 4, 5]) expect(await refused({ row: r })).toMatch(/approvedWords/);
+    const c = copyOf(); c.elevenlabs.soundTest.approvedWords = '';
+    expect(await refused({ row: 2, config: c })).toMatch(/approvedWords/);
+  });
+
+  it('the account does not answer as an active plan', async () => {
+    expect(await refused({}, { account: { active: false, why: 'the plan is not active', freeModels: [] } })).toMatch(/active plan/);
+  });
+
+  it('an empty or a blank text, for a sound model and for the speech model alike', async () => {
+    for (const text of ['', '   ', '\n\t', undefined, null]) {
+      const a = price(); a[0].text = text;
+      expect(await refused({}, {}, a)).toMatch(/the text is empty/);
+      const b = bracket(); b[1].text = text;
+      expect(await refused({}, {}, b)).toMatch(/the text is empty/);
+    }
+  });
+
+  it('a text of bracket tags alone', async () => {
+    const b = bracket(); b[0].text = '[a dry rasping threat]';
+    expect(await refused({}, {}, b)).toMatch(/one bracket tag, one space and three full stops/);
+    const two = bracket(); two[0].text = '[spider hiss][a dry rasping threat]';
+    expect(await refused({}, {}, two)).toMatch(/one bracket tag, one space and three full stops/);
+  });
+});
+
+describe('the test list is not bought', () => {
+  it('makes no call for the list, for one of its cues, or for M19', async () => {
+    for (const calls of [list(), list().slice(0, 1), [...price(), ...list().slice(5, 6)]]) {
+      const ports = fakePorts({ answers: good });
+      const res = await run(calls, ports);
+      expect(ports.calls).toHaveLength(0);
+      expect(res.stopped).toBe(FACTS.testListHold);
+      expect(res.stopped).toMatch(/manager's line has not come/);
+    }
+    const m19 = { ...price()[0], id: 'M19', take: 'M19.1', kind: 'model' };
+    const ports = fakePorts({ answers: good });
+    expect((await run([m19], ports)).stopped).toBe(FACTS.heldCues.M19);
+    expect(ports.calls).toHaveLength(0);
+  });
+
+  it('the command itself, asked to buy the list, makes no call and says why', () => {
+    // A dead address stands where the way out would be, so a broken refusal cannot reach the service.
+    const res = spawnSync('node', [rootPath('pipeline', 'sound', 'sound.mjs'), '--buy', 'list'], {
+      encoding: 'utf8', cwd: rootPath(), env: { ...process.env, HTTPS_PROXY: 'http://127.0.0.1:9', https_proxy: 'http://127.0.0.1:9' },
+    });
+    expect(res.stdout).toMatch(/calls that went out: 0/);
+    expect(res.stdout).toMatch(/STOPPED: the test list is not bought: the manager's line has not come/);
+    expect(res.status).toBe(2);
+  });
+
+  it('the dry run still shows every call of the list with its text and its credits', () => {
+    const lines = dryRun({ calls: list(), config, cues });
+    expect(lines).toHaveLength(el.soundTest.cues.length);
+    expect(lines.at(-1).totalAfter).toBe(el.soundTest.credits.list);
+    lines.forEach((l) => { expect(l.faults).toEqual([]); expect(l.text.trim()).not.toBe(''); });
+  });
+});
+
+describe('a call the service refuses with nothing charged', () => {
+  const refuse = (status, words) => ({ status, cost: null, bytes: null, words });
+
+  it('gets a ledger row of its own with 0 charged and uses up no retry', async () => {
+    // Refused for the format, then a failed call, then the sound: the retry was still there after the 400.
+    const answers = (c, f, n) => [refuse(400, 'output_format_not_allowed'), { status: 500, cost: null, bytes: null, words: 'server error' }, goodAnswer(c, f)][n];
+    const ports = fakePorts({ answers });
+    const res = await run(price(), ports);
+    expect(res.stopped).toBe(null);
+    expect(el.callRetries).toBe(1);
+    const rows = ports.ledger.read();
+    expect(rows.map((r) => r.outcome)).toEqual([OUTCOME.refused, OUTCOME.failed, OUTCOME.kept]);
+    expect(rows[0].charged_credits).toBe('0');
+    expect(rows[0].note).toMatch(/HTTP 400, nothing charged, no retry used up/);
+    expect(ports.calls.map((c) => c.format)).toEqual([el.soundFormats[0], el.soundFormats[1], el.soundFormats[1]]);
+    expect(ledgerFaults(rows)).toEqual([]);
+  });
+
+  it('a second failed call ends the cue: the one retry is the only one', async () => {
+    const ports = fakePorts({ answers: () => ({ status: 500, cost: null, bytes: null, words: 'server error' }) });
+    const res = await run(price(), ports);
+    expect(ports.calls).toHaveLength(1 + el.callRetries);
+    expect(res.stopped).toMatch(/retry is used up/);
+  });
+
+  it('a refused sound model on the first call stops every later call, in this run and in the next', async () => {
+    const ports = fakePorts({ answers: (c, f, n) => (n === 0 ? refuse(422, `model ${c.model} is not available on this plan`) : goodAnswer(c, f)) });
+    const res = await run(model(), ports);
+    expect(ports.calls).toHaveLength(1);
+    expect(res.stopped).toMatch(/no further sound call of any kind is made/);
+    expect(res.lines.join(' ')).toMatch(/FOR THE MANAGER: the account refuses/);
+    const rows = ports.ledger.read();
+    expect(rows).toHaveLength(1);
+    expect(rows[0].charged_credits).toBe('0');
+    expect(rows[0].note).toContain(STOP_MARK);
+    for (const calls of [model(), bracket()]) {
+      const next = fakePorts({ answers: good, rows });
+      const again = await run(calls, next);
+      expect(next.calls).toHaveLength(0);
+      expect(again.stopped).toMatch(/the ledger holds a stop/);
+    }
+  });
+
+  it('a refused bracket test is skipped with one line and is not asked for again', async () => {
+    const ports = fakePorts({ answers: () => refuse(403, 'this model is not allowed') });
+    const res = await run(bracket(), ports);
+    expect(ports.calls).toHaveLength(1);
+    expect(res.lines).toHaveLength(1);
+    expect(res.lines[0]).toMatch(/^FOR THE MANAGER: the bracket test is skipped/);
+    const next = fakePorts({ answers: good, rows: ports.ledger.read() });
+    await run(bracket(), next);
+    expect(next.calls).toHaveLength(0);
+  });
+});
+
+describe('the price test and the bracket test', () => {
+  it('goes on where the charge is less than one credit from the counted price', async () => {
+    for (const cost of [16, 17]) {
+      const ports = fakePorts({ answers: (c, f) => goodAnswer(c, f, { cost: c.kind === 'price' ? cost : c.planned }) });
+      const res = await run(model(), ports);
+      expect(res.stopped).toBe(null);
+      expect(ports.ledger.read()[0].note).toMatch(/the price is the one counted on/);
+    }
+  });
+
+  it('stops all buying where the first call on either sound model differs by one credit or more', async () => {
+    const counted = el.statedPrices.soundCreditsPerSecond * el.priceTest.seconds;
+    for (const cost of [counted + 1, counted - 1, 60]) {
+      const ports = fakePorts({ answers: (c, f) => goodAnswer(c, f, { cost }) });
+      const res = await run(model(), ports);
+      expect(ports.calls).toHaveLength(1);
+      expect(res.stopped).toMatch(/the price differs/);
+      const next = fakePorts({ answers: good, rows: ports.ledger.read() });
+      await run(model(), next);
+      expect(next.calls).toHaveLength(0);
+    }
+    const other = fakePorts({ answers: (c, f) => goodAnswer(c, f, { cost: c.model === el.soundModel ? c.planned : 40 }) });
+    const res = await run(model(), other);
+    expect(other.calls).toHaveLength(2);
+    expect(res.stopped).toMatch(/the price differs/);
+  });
+
+  it('makes three calls on the speech model, and only one where the first is charged over the stop', async () => {
+    const all = fakePorts({ answers: good });
+    await run(bracket(), all);
+    expect(all.calls.map((c) => c.model)).toEqual(el.bracketTest.sounds.map(() => el.bracketTest.model));
+    expect(runningTotal(all.ledger.read())).toBe(el.bracketTest.plannedCredits);
+    const over = fakePorts({ answers: (c, f) => goodAnswer(c, f, { cost: el.bracketTest.stopIfFirstCallOverCredits + 1 }) });
+    const res = await run(bracket(), over);
+    expect(over.calls).toHaveLength(1);
+    expect(res.lines[0]).toMatch(/^FOR THE MANAGER: the first call of the bracket test was charged/);
+    const at = fakePorts({ answers: (c, f) => goodAnswer(c, f, { cost: el.bracketTest.stopIfFirstCallOverCredits }) });
+    await run(bracket(), at);
+    expect(at.calls).toHaveLength(el.bracketTest.sounds.length);
+  });
+
+  it('skips the bracket test before any call where its model is not on the free list', async () => {
+    const ports = fakePorts({ answers: good, account: { active: true, why: '', freeModels: [] } });
+    const res = await run(bracket(), ports);
+    expect(ports.calls).toHaveLength(0);
+    expect(res.lines[0]).toMatch(/^FOR THE MANAGER: the bracket test is skipped before any call/);
+  });
+
+  it('plans the price test first: the shortest sound of the model test on the model in use', () => {
+    const calls = model();
+    const shortest = Math.min(...el.modelTest.sounds.map((s) => s.seconds));
+    expect(calls[0]).toMatchObject({ kind: 'price', id: el.priceTest.sound, model: el.soundModel, seconds: shortest, planned: el.priceTest.plannedCredits });
+    expect(calls.filter((c) => c.kind === 'price')).toHaveLength(1);
+    expect(calls.reduce((t, c) => t + c.planned, 0)).toBe(el.modelTest.totalCredits);
+    for (const s of el.modelTest.sounds) {
+      const pair = calls.filter((c) => c.id === s.cue);
+      expect(pair.map((c) => c.model).sort()).toEqual([...el.modelTest.models].sort());
+      expect(new Set(pair.map((c) => c.text)).size).toBe(1);
+      expect(new Set(pair.map((c) => c.seconds)).size).toBe(1);
+      expect(pair[0].loop).toBe(cueOf(cues, s.cue).type === 'loop');
+    }
+  });
+
+  it('refuses before any call by the same function the dry run reads its faults from', () => {
+    expect(refusalBeforeAnyCall({ calls: model(), config, cues, row: 1, openerHold: 'none' })).toBe(null);
+    expect(textFaults({ ...price()[0], text: ' ' }, config, cues)).toEqual(['the text is empty']);
+    expect(firstFormat).toBe(el.soundFormats[0]);
+  });
+});
