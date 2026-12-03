@@ -292,7 +292,7 @@
     "deepColourNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. What comes back from under the black water, as a share of the light on it.",
     "fresnelFloor01": 0.02,
     "fresnelFloor01Note": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. How much the water mirrors seen straight down.",
-    "fresnelPower": 6.5,
+    "fresnelPower": 7.5,
     "fresnelPowerNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. How fast the mirror grows as the eye looks along the water.",
     "mirrorScale01": 0.5,
     "mirrorScale01Note": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. The size of the mirrored pass, as a share of the picture's side.",
@@ -315,12 +315,12 @@
     "rippleBend": 0.1,
     "rippleBendNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. How far a ripple bends the mirror, as a share of the picture.",
     "weedColour": [
-      0.075,
-      0.1,
-      0.03
+      0.08,
+      0.082,
+      0.024
     ],
     "weedColourNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. The duckweed, green-gold.",
-    "weedCover01": 0.24,
+    "weedCover01": 0.3,
     "weedCover01Note": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. About how much of the surface the duckweed and the scum cover.",
     "weedPatchM": 23,
     "weedPatchMNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. The size of a drift of duckweed, in metres.",
@@ -708,14 +708,14 @@
         "note": "Causeway head stone, pitted with lichen.",
         "colour": [
           0.2,
-          0.2,
-          0.18
+          0.21,
+          0.155
         ],
         "colourNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The colour of the surface where it is lightest.",
         "darkColour": [
           0.065,
           0.068,
-          0.06
+          0.052
         ],
         "darkColourNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The colour in its grain, cracks and furrows.",
         "roughness01": 0.88,
@@ -891,9 +891,9 @@
       "pale-root-bark-of-the-temple-tree": {
         "note": "Pale root bark of the temple tree.",
         "colour": [
-          0.27,
-          0.235,
-          0.2
+          0.28,
+          0.255,
+          0.195
         ],
         "colourNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The colour of the surface where it is lightest.",
         "darkColour": [
@@ -915,7 +915,7 @@
         "reliefMNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The depth of its relief, in metres.",
         "seamM": 0,
         "seamMNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The width of a plank between two seams, in metres; 0 where it has none.",
-        "moss01": 0.15,
+        "moss01": 0.5,
         "moss01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How readily moss takes it.",
         "lichen01": 0.35,
         "lichen01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much lichen specks it.",
