@@ -420,7 +420,7 @@ def curtain(s, part, rng, trees):
                 def chip(u, v, w, o=o, ca=ca, cb=cb, ln=ln, wd=wd, th=th, tip=tip):
                     taper = 1 - tip * u
                     return tuple(o + ca * ((u - 0.5) * ln) + cb * ((v - 0.5) * wd * taper) + Vector((0, w * th * taper, 0)))
-                box(vsh, chip, nu=1, nv=1, nw=1, tile=0.5, size=(ln, wd, th))
+                box(shape(own, Cu['cutEndMaterial']), chip, nu=1, nv=1, nw=1, tile=Cu['chipTileM'], size=(ln, wd, th))  # a chip is bare wood all round
         if piece == 'whole':
             ends = shape(own, Cu['cutEndMaterial']); lsh = shape(own, Cu['leafMaterial'])
             for st in stems: woody(shape(own, st['material']), st['pts'], st['rad'], st, ends); leaves(lsh, st['pts'], st['rad'], st)

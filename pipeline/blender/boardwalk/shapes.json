@@ -488,8 +488,8 @@
     ],
     "segs": 8,
     "twin": 0.45,
-    "leaves": 0.35,
-    "leafyShare": 0.5,
+    "leaves": 0.6,
+    "leafyShare": 0.7,
     "wanderM": 0.1,
     "kinks": [
      2,
@@ -512,7 +512,7 @@
     "segs": 5,
     "twin": 0.15,
     "leaves": 1.0,
-    "leafyShare": 0.8,
+    "leafyShare": 1.0,
     "wanderM": 0.13,
     "kinks": [
      2,
@@ -541,9 +541,9 @@
    0.075
   ],
   "leafWide": 0.62,
-  "leafMaterial": "canopy-leaf",
-  "cutEndMaterial": "leafy-door-vines",
-  "materialNote": "leafMaterial: the leaves are small shapes of their own, two faces each, with no card and no alpha; they wear the canopy's leaf until the look names a surface for a vine's leaf. cutEndMaterial: the torn face of a cut stem (kit/04-LOOK.md, 6: pale, fibrous and splintered); it wears the stem's surface until the look names one for bare wood.",
+  "leafMaterial": "vine-leaf",
+  "cutEndMaterial": "cut-vine-wood",
+  "materialNote": "leafMaterial: the surface of the leaf cards (the look's name for a vine's leaf; the sheet of sprigs lies beside the models under it). cutEndMaterial: the torn face of a cut stem and the chips (kit/04-LOOK.md, 6: pale, fibrous and splintered), the look's name for bare wood. chipTileM: the side of wood one tile of that sheet covers on a chip. Both names are the look's working names (the lead's note of Dec 3, 10:04 AM MT); before the look knew them the leaves wore canopy-leaf as small shapes and the cut ends wore the stem's surface (the bake at b656c2e).",
   "moves": {
    "startShare": 0.3,
    "swingYawDeg": 35.0,
@@ -581,19 +581,20 @@
     1.8
    ]
   },
-  "leafCards": false,
+  "leafCards": true,
   "sprigEveryM": [
-   0.08,
-   0.2
+   0.04,
+   0.1
   ],
   "sprigsAtOnce": [
    1,
-   1,
-   2
+   2,
+   2,
+   3
   ],
   "sprigM": [
-   0.13,
-   0.24
+   0.07,
+   0.14
   ],
   "sprigOut": [
    0.25,
@@ -607,7 +608,8 @@
   "sprigNote": "leafCards: the leaves are cards that wear the sprigs of the leaf sheet (pipeline/generated/boardwalk on agent/scenes-near), where the look cuts a card by its alpha; false: small shapes of their own. sprigEveryM: the run of stem between two places with sprigs, for a stem in full leaf. sprigsAtOnce: how many at one place. sprigM: the long side of a card. sprigOut: how far a sprig leans out from straight down. sprigTwistRad: how far it turns about its own length. sprigHangs: where on its length it meets the stem.",
   "mossAtTrunk": 0.8,
   "mossAtTrunkM": 0.9,
-  "mossAtTrunkNote": "Moss on a vine where it meets its trunk: the red of the mask at the trunk, falling to nothing over mossAtTrunkM of vine."
+  "mossAtTrunkNote": "Moss on a vine where it meets its trunk: the red of the mask at the trunk, falling to nothing over mossAtTrunkM of vine.",
+  "chipTileM": 0.1
  },
  "reeds": {
   "clumpsPerTrunk": [
