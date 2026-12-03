@@ -2,10 +2,12 @@ import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import type { FolderDrawing } from '../../src/core/draw.ts';
 import { walkSeam } from '../../src/capture/walked.ts';
-import { checkWritten, drawAll, gatherDrawings, WorldRun, type WrittenInput } from '../../src/capture/world.ts';
+import { MODES } from '../../src/capture/interface.ts';
+import { checkWritten, drawAll, gatherDrawings, sceneByDefault, WorldRun, type WrittenInput } from '../../src/capture/world.ts';
 import type { TickInputs, WorldState } from '../../src/walk/contract.ts';
 import { readWalkSources } from '../../src/walk/sources-node.ts';
-import { makeWorld, stillInputs } from '../../src/walk/state.ts';
+import { floorAt, makeWorld, SET_BACK_PRESET, setBackPresets, stillInputs } from '../../src/walk/state.ts';
+import { testWorld } from '../../src/walk/testworld.ts';
 import { smallWorld, UNREAD_WORLD, type SmallPart } from './small-world/small-world.ts';
 import { BOX, smallSources, smallSystem } from './small-world/system.ts';
 
@@ -115,6 +117,24 @@ describe('the run of the world', () => {
   });
 });
 
+describe('the scene a page draws when its address names none', () => {
+  // Two seams over the same state: one given no drawing, one given one. Which folders the repo holds plays no part.
+  const none = walkSeam(world, [], { roundSides: 12 });
+  const one = walkSeam(world, [smallWorld(units[0]) as FolderDrawing], { roundSides: 12 });
+
+  it('is the heavy test scene while no folder hands in a drawing, in every mode', () => {
+    expect(none.drawings).toEqual([]);
+    expect(MODES.map((mode) => sceneByDefault(mode, none))).toEqual(MODES.map(() => 'testscene'));
+    // And on a page with no state of the world at all.
+    expect(MODES.map((mode) => sceneByDefault(mode, null))).toEqual(MODES.map(() => 'testscene'));
+  });
+
+  it('is the world for a visitor once a folder hands one in; capture and probe keep the heavy test scene', () => {
+    expect(one.drawings.length).toBe(1);
+    expect(Object.fromEntries(MODES.map((mode) => [mode, sceneByDefault(mode, one)]))).toEqual({ live: 'world', autopilot: 'world', capture: 'testscene', probe: 'testscene' });
+  });
+});
+
 describe('the gathering of the folders\' drawings', () => {
   const folder = smallWorld(units[0]) as FolderDrawing;
   it('takes every draw.ts by its place, in the order of the paths, and needs no edit for a new one', () => {
@@ -173,9 +193,45 @@ describe('the seam over the walk', () => {
     expect(JSON.stringify(seam.picture(r.goTo(END)))).toBe(JSON.stringify(after));
   });
 
-  it('says a preset is built where the walk makes a state for its name', () => {
+  it('says a preset is built only where a folder hands in the floor it stands on, and says why where it is not', () => {
+    // The small world lies where the start is: its floor is handed in, so the start is built.
+    expect(seam.presetLacks('start')).toBe(null);
     expect(seam.presetBuilt('start')).toBe(true);
+    // No floor of the small world lies at a set-back point: not built, and the reason names the point.
+    const back = setBackPresets(world).find((b) => floorAt(world.ground, b.row.point[0], b.row.point[2]) === null);
+    if (!back) throw new Error('every set-back point lies on a floor of the small world');
+    expect(seam.presetBuilt(back.name)).toBe(false);
+    expect(seam.presetLacks(back.name)).toMatch(/No folder hands in a floor/);
+    expect(seam.presetLacks(back.name)).toContain(back.row.id);
+    // The same name is built in a world whose system lays a floor at that point: the walk's own test world.
+    const real = readWalkSources(ROOT);
+    const laid = testWorld(real);
+    const laidSeam = walkSeam(makeWorld(real, [laid.system]), [], { roundSides: 12 });
+    expect(laidSeam.presetLacks(laid.preset)).toBe(null);
+    expect(laidSeam.presetBuilt(laid.preset)).toBe(true);
+    // With no system at all nothing is built, the start among them.
+    const bare = walkSeam(makeWorld(real, []), [], { roundSides: 12 });
+    expect(bare.presetBuilt('start')).toBe(false);
+    expect(bare.presetLacks(laid.preset)).toMatch(/No folder hands in a floor/);
+    // A name the walk has no state of its own for, and a unit that is no area of the layout.
+    expect(seam.presetLacks(`${units[0]}.before`)).toMatch(/makes no state of its own/);
+    const noArea = Object.keys(real.config.units).find((u) => !real.layout.areas.some((a) => a.unit === u));
+    expect(noArea).toBeDefined();
+    expect(bare.presetLacks(noArea as string)).toMatch(/has no area with a path/);
     expect(small(seam.make(config.seed, units[0])).taken).toBe(true);
     expect(seam.drawings).toEqual(['small']);
+  });
+
+  it('hands over the set-back points as presets, by the names the walk gives them, and each makes the state at its point', () => {
+    const backs = setBackPresets(world);
+    expect(backs.length).toBeGreaterThan(0);
+    expect(seam.setBacks.map((b) => b.name)).toEqual(backs.map((b) => b.name));
+    for (const { name, row } of backs) {
+      expect(name.startsWith(`${SET_BACK_PRESET}.`)).toBe(true);
+      expect(seam.setBacks.find((b) => b.name === name)?.what).toContain(row.id);
+      const state = seam.make(config.seed, name);
+      expect(state.preset).toBe(name);
+      expect([state.walker.rig.p[0], state.walker.rig.p[2]]).toEqual([row.point[0], row.point[2]]);
+    }
   });
 });

@@ -17,9 +17,7 @@ const ROOT = resolve(__dirname, '..', '..');
 let src: WalkSources;
 let table: WalkTable;
 let seed: number;
-let explored: Explored;
 let narrow: WalkTable;
-let exploredNarrow: Explored;
 let items: string[];
 let things: string[];
 
@@ -27,12 +25,24 @@ beforeAll(() => {
   src = readWalkSources(ROOT);
   table = buildWalkTable(src);
   seed = src.config.seed;
-  explored = explore(table, seed);
   narrow = narrowed();
-  exploredNarrow = explore(narrow, seed);
   items = src.config.messages.items.map((i) => i.thing);
   things = [...src.config.messages.items, ...src.config.messages.neededLater].map((i) => i.thing);
 });
+
+/**
+ * A thing made the first time it is asked for and kept for the file. The hook above makes the tables and walks
+ * no states: a walk of every state is made inside the first test that asks for it, under the limit the runner
+ * gives a test, and never under the shorter limit it gives a hook.
+ */
+function once<T>(make: () => T): () => T {
+  let made: { it: T } | undefined;
+  return () => (made ??= { it: make() }).it;
+}
+/** Every state the inputs can bring about on the real table: one walk, shared by the file. */
+const explored = once((): Explored => explore(table, seed));
+/** The same on the narrowed copy: one walk, shared by the file. */
+const exploredNarrow = once((): Explored => explore(narrow, seed));
 
 /** A copy of the real table, changed. */
 function broken(change: (t: WalkTable) => void, of: WalkTable = table): WalkTable {
@@ -102,19 +112,19 @@ describe('the state table, step 2', () => {
     expect(narrow.last).toBe(table.last);
     for (const [creature, range] of Object.entries(narrow.numbers.hitsToFall)) expect(range).toEqual({ ...table.numbers.hitsToFall[creature], max: table.numbers.hitsToFall[creature].min });
     // Every state it can bring about is one the real table can bring about.
-    expect(exploredNarrow.walkers.size).toBeLessThan(explored.walkers.size);
-    for (const k of exploredNarrow.walkers.keys()) if (!explored.walkers.has(k)) throw new Error(`the narrowed copy brings about a state the real table does not: ${k}`);
+    expect(exploredNarrow().walkers.size).toBeLessThan(explored().walkers.size);
+    for (const k of exploredNarrow().walkers.keys()) if (!explored().walkers.has(k)) throw new Error(`the narrowed copy brings about a state the real table does not: ${k}`);
     // And it passes what the real table passes.
     expect(proveOutlineReachesLast(narrow, seed)).toEqual([]);
-    expect(proveNoDeadEnd(narrow, seed, exploredNarrow)).toEqual([]);
+    expect(proveNoDeadEnd(narrow, seed, exploredNarrow())).toEqual([]);
     expect(proveSetBacksBefore(narrow, seed)).toEqual([]);
-    expect(proveWayForwardShut(narrow, seed, items, exploredNarrow)).toEqual([]);
-    expect(proveToolsComeBack(narrow, seed, things, exploredNarrow)).toEqual([]);
+    expect(proveWayForwardShut(narrow, seed, items, exploredNarrow())).toEqual([]);
+    expect(proveToolsComeBack(narrow, seed, things, exploredNarrow())).toEqual([]);
     expect(proveOutOfTurnStartsAgain(narrow, seed)).toEqual([]);
   });
 
   it('no state is a dead end', () => {
-    expect(proveNoDeadEnd(table, seed, explored)).toEqual([]);
+    expect(proveNoDeadEnd(table, seed, explored())).toEqual([]);
 
     // Broken: a state in the middle of the route loses every act that leads on.
     const states = allStates(narrow);
@@ -170,7 +180,7 @@ describe('the state table, step 2', () => {
   it('the way forward is shut until every tool in messages.items is with the walker, in a hand or in the place where it rides', () => {
     expect(allActs(table).some((r) => r.wayForward)).toBe(true);
     expect(items.length).toBeGreaterThan(0);
-    expect(proveWayForwardShut(table, seed, items, explored)).toEqual([]);
+    expect(proveWayForwardShut(table, seed, items, explored())).toEqual([]);
 
     // Broken, once for every tool: the way forward no longer asks for it.
     for (const tool of items) {
@@ -206,7 +216,7 @@ describe('the state table, step 2', () => {
 
   it('a tool that cannot be reached comes back (messages.returnSeconds)', () => {
     expect(table.numbers.returnSeconds).toBe(src.config.messages.returnSeconds);
-    expect(proveToolsComeBack(table, seed, things, explored)).toEqual([]);
+    expect(proveToolsComeBack(table, seed, things, explored())).toEqual([]);
 
     // Broken: the time never comes.
     expect(proveToolsComeBack(brokenNarrow((t) => { t.numbers.returnSeconds = Infinity; }), seed, things)).not.toEqual([]);
@@ -231,7 +241,7 @@ describe('the state table, step 2', () => {
     // This is the whole table, with its states counted once and handed to both proofs.
     const long = broken((t) => { t.numbers.returnSeconds *= 1e6; t.numbers.dropSeconds *= 1e3; });
     const exploredLong = explore(long, seed);
-    expect(exploredLong.walkers.size).toBe(explored.walkers.size);
+    expect(exploredLong.walkers.size).toBe(explored().walkers.size);
     expect(proveToolsComeBack(long, seed, things, exploredLong)).toEqual([]);
     expect(proveNoDeadEnd(long, seed, exploredLong)).toEqual([]);
 
@@ -298,10 +308,10 @@ describe('the step of the table', () => {
     const disc = table.tools.find((t) => t.hands === table.numbers.hands)!;
     // Every act that asks for the disc in the hands: a walker who never took it gets it by rows of his own and comes back.
     const fit = allActs(table).find((r) => r.uses === disc.id)!;
-    const without = [...explored.walkers.values()].filter((w) => w.at === fit.from && w.tools[disc.id] === 'found');
+    const without = [...explored().walkers.values()].filter((w) => w.at === fit.from && w.tools[disc.id] === 'found');
     expect(without.length).toBeGreaterThan(0);
     expect(allActs(table).some((r) => r.verb === 'fetch')).toBe(false);
-    expect(proveNoDeadEnd(table, seed, explored)).toEqual([]);
+    expect(proveNoDeadEnd(table, seed, explored())).toEqual([]);
     // A ring out of its turn: the catches let go, and nothing else happens.
     const wrong = allActs(table).filter((r) => r.turn === 'wrong');
     expect(wrong.length).toBeGreaterThan(0);
