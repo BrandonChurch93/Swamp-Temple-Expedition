@@ -8,8 +8,7 @@
 // Nothing here reads a clock or a random number: the picture is a function of what it is handed.
 import * as THREE from 'three';
 import { standInsOf, type DrawList, type PlanPoint, type Pose, type StandIn, type StandInShape, type Vec3, type Words } from './draw.ts';
-import { viewHeightDegrees } from './view-angle.ts';
-import type { DrawableScene, FrameRenderer, GradeNumbers, SampleContext } from './renderer.ts';
+import { viewHeightDegrees, type DrawableScene, type FrameRenderer, type GradeNumbers, type SampleContext } from './renderer.ts';
 
 /** The views this drawer can show beside the clean picture. */
 export const STANDIN_VIEWS = ['standins', 'ids', 'colliders', 'water', 'path', 'messages'] as const;

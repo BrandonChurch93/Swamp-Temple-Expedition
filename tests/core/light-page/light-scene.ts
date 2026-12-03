@@ -5,8 +5,7 @@
 // site built by `npm run build` never holds it, and tests/core/page.test.mjs checks that.
 import * as THREE from 'three';
 import { hash01 } from '../../../src/core/random.ts';
-import { viewHeightDegrees } from '../../../src/core/view-angle.ts';
-import type { DrawableScene, FrameRenderer, GradeNumbers, SampleContext } from '../../../src/core/renderer.ts';
+import { viewHeightDegrees, type DrawableScene, type FrameRenderer, type GradeNumbers, type SampleContext } from '../../../src/core/renderer.ts';
 
 export interface LightSceneNumbers {
   /** Horizontal field of view, degrees (formats.captureFovDegrees). */

@@ -4,7 +4,7 @@ import { resolve } from 'node:path';
 import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
 import { readRawConfig } from './config-facts.ts';
-import { viewHeightDegrees } from './view-angle.ts';
+import { viewHeightDegrees } from './renderer.ts';
 
 const ROOT = resolve(__dirname, '..', '..');
 const config = readRawConfig(ROOT) as { formats: { captureFovDegrees: number; preview: { width: number; height: number } } };

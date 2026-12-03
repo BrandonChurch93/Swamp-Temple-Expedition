@@ -4,8 +4,7 @@
 // this folder (only src/main.ts does, to hand it to the frame interface).
 import * as THREE from 'three';
 import { Random } from '../core/random.ts';
-import { passMaterial, type DrawableScene, type FrameRenderer, type GradeNumbers, type SampleContext } from '../core/renderer.ts';
-import { viewHeightDegrees } from '../core/view-angle.ts';
+import { passMaterial, viewHeightDegrees, type DrawableScene, type FrameRenderer, type GradeNumbers, type SampleContext } from '../core/renderer.ts';
 import { PLACE, piecesDocument, placePieces, type Piece, type PieceKind } from './pieces.ts';
 import { shapeOf } from './shapes.ts';
 
