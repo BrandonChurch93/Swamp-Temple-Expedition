@@ -3,12 +3,12 @@ import { describe, expect, it } from 'vitest';
 import type { FolderDrawing } from '../../src/core/draw.ts';
 import { walkSeam } from '../../src/capture/walked.ts';
 import { MODES } from '../../src/capture/interface.ts';
-import { checkWritten, drawAll, gatherDrawings, sceneByDefault, WorldRun, type WrittenInput } from '../../src/capture/world.ts';
+import { checkWritten, drawAll, drawEach, gatherDrawings, gatherRigSlots, partsOfSlots, sceneByDefault, WorldRun, type WrittenInput } from '../../src/capture/world.ts';
 import type { TickInputs, WorldState } from '../../src/walk/contract.ts';
 import { readWalkSources } from '../../src/walk/sources-node.ts';
 import { floorAt, makeWorld, SET_BACK_PRESET, setBackPresets, stillInputs } from '../../src/walk/state.ts';
 import { testWorld } from '../../src/walk/testworld.ts';
-import { smallWorld, UNREAD_WORLD, type SmallPart } from './small-world/small-world.ts';
+import { SMALL_RIG, smallRig, smallWorld, UNREAD_WORLD, type SmallPart } from './small-world/small-world.ts';
 import { BOX, smallSources, smallSystem } from './small-world/system.ts';
 
 const ROOT = resolve(__dirname, '..', '..');
@@ -155,6 +155,38 @@ describe('the gathering of the folders\' drawings', () => {
     expect(list.length).toBe(9);
     const bad: FolderDrawing = { slot: 'bad', draw: () => [{ is: 'standin', part: 'x', unit: 'nowhere', standIn: true, shape: { kind: 'box', size: [1, 1, 1] }, pose: { p: [0, 0, 0], q: [0, 0, 0, 1] } }] };
     expect(() => drawAll([folder, bad], { small: { swingTicks: 240, taken: false } }, 12, UNREAD_WORLD, units)).toThrow(/slot "bad"[\s\S]*not a unit of the config/);
+  });
+});
+
+describe('the rigs that move by themselves', () => {
+  const folder = smallWorld(units[0]) as FolderDrawing;
+  const rig = smallRig(units[0]) as FolderDrawing;
+
+  it('are told by where their drawing lies: a draw.ts in a creature\'s folder, and no other', () => {
+    const files = { '../scenes/zeta/draw.ts': { drawing: folder }, '../creatures/beta/draw.ts': { drawing: rig }, '../hands/draw.ts': { drawing: { slot: 'hands', draw: () => [] } as FolderDrawing } };
+    expect(gatherRigSlots(files)).toEqual([SMALL_RIG.slot]);
+    expect(gatherRigSlots({ '../scenes/creatures/draw.ts': { drawing: folder } })).toEqual([]);
+    // What stands in the repo today: every creature's drawing is among the gathered, and none of them is of another folder.
+    const all = gatherDrawings().map((d) => d.slot);
+    const rigs = gatherRigSlots();
+    expect(rigs.length).toBeGreaterThan(0);
+    expect(rigs.every((slot) => all.includes(slot))).toBe(true);
+    expect(rigs.length).toBeLessThan(all.length);
+  });
+
+  it('hand the picture the ids of their parts, at every tick, and the other folders\' parts are not among them', () => {
+    const each = drawEach([folder, rig], { small: { swingTicks: 240, taken: false } }, 12, UNREAD_WORLD, units);
+    expect(each.map((e) => e.slot)).toEqual(['small', SMALL_RIG.slot]);
+    expect(each.flatMap((e) => e.list)).toEqual(drawAll([folder, rig], { small: { swingTicks: 240, taken: false } }, 12, UNREAD_WORLD, units));
+    expect(partsOfSlots(each, [SMALL_RIG.slot])).toEqual([SMALL_RIG.part]);
+    expect(partsOfSlots(each, [])).toEqual([]);
+    // Through the seam: the picture of a state names the rig's part where the seam was told its slot, and none where it was not.
+    const told = walkSeam(world, [folder, rig], { roundSides: 12, rigSlots: [SMALL_RIG.slot] });
+    const untold = walkSeam(world, [folder, rig], { roundSides: 12 });
+    const state = told.make(config.seed, 'start');
+    expect(told.picture(state).rigParts).toEqual([SMALL_RIG.part]);
+    expect(untold.picture(state).rigParts).toEqual([]);
+    expect(told.picture(state).things).toEqual(untold.picture(state).things);
   });
 });
 
