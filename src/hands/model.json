@@ -1,0 +1,80 @@
+{
+ "note": "The record of the built hands and of the things they hold (kit/06-ASSETS.md, Built assets: the script is the recipe). The files are written by the scripts named here, which live only on their bake branch and are never merged into main; this record names that branch and its commit, the commands, and the bytes the scripts wrote. To make the files again: check out the commit on its branch, run each command from the root, then the hand-in. The words of the recipe stand in RECIPE.md beside the files.",
+ "branch": "agent/hands-bake",
+ "commit": "05b89d0",
+ "scripts": [
+  "pipeline/blender/hands/build.py",
+  "pipeline/blender/hands/proportions.json",
+  "pipeline/blender/hands/mirror.py",
+  "pipeline/blender/hands/tools.py",
+  "pipeline/blender/hands/tools.json",
+  "pipeline/blender/hands/handin.py"
+ ],
+ "commands": [
+  "<blender 4.5.17> -b --python pipeline/blender/hands/build.py -- --out <take>/model",
+  "python3 pipeline/blender/hands/mirror.py <take>/model",
+  "sh pipeline/blender/hands/render-tools.sh <blender 4.5.17> <tools take>",
+  "python3 pipeline/blender/hands/handin.py <take>/model <tools take, or -> <root> <served folder> <branch> <commit>"
+ ],
+ "files": {
+  "handRight": {
+   "bytes": 2618940,
+   "sha256": "f1d882cee5e42d424dacb54251d2f5a6312802b0cd46e04cd59aa60624c75293"
+  },
+  "handLeft": {
+   "bytes": 2618936,
+   "sha256": "6d056b290a960e068e1854976b1ecbdb67e35d62fb9aec89e36dc5c9301f2364"
+  }
+ },
+ "hand": {
+  "vertices": 26288,
+  "triangles": 52572,
+  "boxM": {
+   "across": [
+    -0.09338131546974182,
+    0.049216821789741516
+   ],
+   "along": [
+    -0.21600010991096497,
+    0.1793869286775589
+   ],
+   "up": [
+    -0.04463044926524162,
+    0.035457249730825424
+   ]
+  },
+  "handBoxM": [
+   0.14259813725948334,
+   0.06444547325372696,
+   0.1793869286775589
+  ],
+  "masks": {
+   "attribute": "COLOR_0",
+   "red": "moss, 0",
+   "green": "wet, 0",
+   "blue": "open",
+   "blueLeast": 0.23082028243211872,
+   "blueMean": 0.976257372319723
+  }
+ },
+ "bones": [
+  "palm",
+  "wrist",
+  "index_1",
+  "index_2",
+  "index_3",
+  "middle_1",
+  "middle_2",
+  "middle_3",
+  "ring_1",
+  "ring_2",
+  "ring_3",
+  "little_1",
+  "little_2",
+  "little_3",
+  "thumb_1",
+  "thumb_2",
+  "thumb_3"
+ ],
+ "tools": {}
+}
