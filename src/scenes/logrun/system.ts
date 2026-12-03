@@ -10,7 +10,7 @@ import { actsFrom } from '../../walk/step.ts';
 import type { ActRow, WalkTable } from '../../walk/types.ts';
 import { topOf } from '../../walk/geometry.ts';
 import { sunkAtMake, sunkAtTick } from '../escape/sinking.ts';
-import { areaOf, boundsOf, boxBetween, follow, groundOf, grown, reachMarginM, report, slotAt, span, stateRow, thingActs, thingsOf, withMet, type Mechanism, type Reach, type Seen, type Thing } from './blockout.ts';
+import { areaOf, boundsOf, boxBetween, follow, groundOf, grown, reachMarginM, report, slotAt, span, stateRow, swings, thingActs, thingsOf, withMet, type Mechanism, type Reach, type Seen, type Thing } from './blockout.ts';
 
 import { inSceneForm } from './takes.ts';
 import type { ReachOf } from '../reach.ts';
@@ -21,7 +21,7 @@ export const UNIT = 'logrun';
 export interface LogRunSlot extends Seen { down: number[]; dead: boolean }
 
 /** The logs: the things of the area that swing, in the layout's order. */
-export const logsOf = (sources: WalkSources): Thing[] => thingsOf(sources, UNIT).filter((t) => t.solid.moves && t.solid.travel !== undefined && t.solid.length !== undefined);
+export const logsOf = (sources: WalkSources): Thing[] => thingsOf(sources, UNIT).filter((t) => swings(t.solid));
 
 /** The swing, from walk.build and the layout: one time, a phase for each log, the width each log travels. */
 export function swingOf(sources: WalkSources): Swing {

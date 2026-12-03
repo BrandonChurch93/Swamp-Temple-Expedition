@@ -9,7 +9,7 @@ import type { Floor, Ground, HandName, Place, Shape, Solid, TickContext, Vec3, W
 import { bottomOf, gapTo, inside, topOf, turned } from '../../walk/geometry.ts';
 import type { LayoutArea, LayoutSolid, WalkSources } from '../../walk/sources.ts';
 import { actsFrom, placeOf, startWalk, step as stepTable } from '../../walk/step.ts';
-import { allActs, allStates, outlineOf } from '../../walk/table.ts';
+import { allActs, allStates, buildWalkTable, outlineOf } from '../../walk/table.ts';
 import type { ActRow, StateRow, WalkTable } from '../../walk/types.ts';
 import { BY_WALKER, KIND, LAYOUT_CYLINDER, TOOL_IN_HAND, UPRIGHT_AXIS } from './words.ts';
 
@@ -34,8 +34,15 @@ const LEFT_OUT_KINDS: readonly string[] = [KIND.void];
 /** The kinds that are the place itself, beside its floors: their method is the places'. */
 const PLACE_KINDS: readonly string[] = [KIND.wall, KIND.ceiling, KIND.pillar, KIND.plinth];
 
-/** The headings of kit/03-METHOD.md that plan a kind of thing: the `method` of its row in parts.json. */
-export const METHOD = { place: 'The places', scenery: 'Scenery from the pictures', hero: 'Hero things', water: 'Water', breaks: 'Rooms that break' } as const;
+/**
+ * The headings of kit/03-METHOD.md under which a thing is made to act: the `method` of its row in parts.json
+ * (kit/03-METHOD.md, The parts register and fallback chain: the table of parts and their method sections; a row
+ * names one heading, ruled by the lead, Dec 3, 2026, 1:09 PM MT).
+ */
+export const METHOD = {
+  place: 'The places', scenery: 'Scenery from the pictures', hero: 'Hero things', water: 'Water', breaks: 'Rooms that break',
+  hands: 'The hands and the tools', run: 'Determinism and simulation caching',
+} as const;
 
 const v3 = (n: readonly number[]): Vec3 => [n[0], n[1], n[2]];
 
@@ -303,13 +310,76 @@ export function drawThings(sources: WalkSources, unit: string, over: (thing: Thi
 /** A row of a folder's parts.json. */
 export interface PartRow { id: string; name: string; method: string; state: 'stand-in'; madeOf: { by: 'stand-in'; files: string[] } }
 
-/** The method that plans a thing, by the layout's kind for it. */
+/** A thing that swings: the layout has it moving, with a length along an axis and a travel to each side. */
+export const swings = (s: LayoutSolid): boolean => s.moves && s.travel !== undefined && s.length !== undefined;
+
+/**
+ * The heading under which a thing is made to act, by what the layout alone says of it: water that moves is the
+ * wave of a room that breaks, and so is rock that moves; a thing that swings is run by the tick (the spiked logs
+ * with their ropes); any other thing that moves is a hero thing; what stands is the place or its scenery.
+ */
 export function methodOf(s: FarSolid): string {
-  if (s.kind === WATER_KIND) return METHOD.water;
+  if (s.kind === WATER_KIND) return s.moves ? METHOD.breaks : METHOD.water;
   if (FLOOR_KINDS.includes(s.kind) || PLACE_KINDS.includes(s.kind)) return METHOD.place;
   if (s.moves && s.kind === KIND.rock) return METHOD.breaks;
+  if (swings(s)) return METHOD.run;
   if (s.moves && (s.kind === KIND.prop || s.kind === KIND.statue)) return METHOD.hero;
   return METHOD.scenery;
+}
+
+/** The letter that makes a word many. */
+const MANY = 's';
+/** Two words that are one word, in the one and in the many ("web", "webs"). */
+const oneWord = (a: string, b: string): boolean => a === b || a === `${b}${MANY}` || b === `${a}${MANY}`;
+
+/**
+ * Whether an act's words for its thing name a thing of the layout: every word stands in the thing's name, in the
+ * one or in the many. Where the table counts things of one word ("ring 1"), the layout names each of them with
+ * that word first (as the flooded room's `ringsOf` reads them), and the count is left aside.
+ */
+function namedByAct(thing: Thing, words: string): boolean {
+  const has = wordsOf(thing.name);
+  const asked = wordsOf(words);
+  const counted = asked.length > 1 && Number.isInteger(Number(asked[asked.length - 1]));
+  if (counted) return asked.slice(0, -1).every((w, i) => has[i] !== undefined && oneWord(has[i], w));
+  return asked.every((w) => has.some((h) => oneWord(h, w)));
+}
+
+/**
+ * The things of a unit that a walker's hand or tool works where they hang: the layout has each as moving, an act
+ * of the table that a walker does in the unit's own area names it (`namedByAct`), and either the act is done with a tool in the hand (the hanging roots and the webs, cut), or the layout
+ * gives the thing a travel of its own that the bare hand moves it along (the rings, pulled). What a hand carries
+ * off or steps into has no such travel and is none of these.
+ */
+export function workedOf(sources: WalkSources, table: WalkTable, unit: string): Thing[] {
+  return kept(table, `worked/${unit}`, () => {
+    const acts = thingActs(table, sources, unit);
+    return thingsOf(sources, unit).filter((t) => t.solid.moves && acts.some((act) => namedByAct(t, act.thing) && (act.tool !== undefined || t.solid.travel !== undefined)));
+  }, sources);
+}
+
+/** The carved things that carry what the bare hand pulls (the heads the rings hang on): for each such thing the statue of the unit nearest to it. */
+export function carriersOf(sources: WalkSources, table: WalkTable, unit: string): Thing[] {
+  return kept(table, `carriers/${unit}`, () => {
+    const statues = thingsOf(sources, unit).filter((t) => t.solid.kind === KIND.statue);
+    const far = (a: Thing, b: Thing): number => Math.hypot(...a.solid.centre.map((v, i) => v - b.solid.centre[i]));
+    const pulled = workedOf(sources, table, unit).filter((t) => t.solid.travel !== undefined);
+    const carriers = statues.length === 0 ? [] : pulled.map((ring) => statues.reduce((best, s) => (far(s, ring) < far(best, ring) ? s : best)));
+    return statues.filter((s) => carriers.includes(s));
+  }, sources);
+}
+
+/**
+ * The heading under which a thing of a unit is made to act: "The hands and the tools" for what a hand or a tool
+ * works where it hangs, "Hero things" for the carved thing that carries one of those, and for every other thing
+ * what the layout alone says of it.
+ */
+export function methodIn(sources: WalkSources, table: WalkTable, unit: string, part: string): string {
+  if (workedOf(sources, table, unit).some((t) => t.part === part)) return METHOD.hands;
+  if (carriersOf(sources, table, unit).some((t) => t.part === part)) return METHOD.hero;
+  const thing = thingsOf(sources, unit).find((t) => t.part === part);
+  if (!thing) throw new Error(`The blockout of ${unit}: the layout has no thing \`${part}\` to name a method for.`);
+  return methodOf(thing.solid);
 }
 
 /** A part that a unit draws of its own, beside the things of the layout: one that comes and goes with a mechanism. */
@@ -319,11 +389,12 @@ export interface OwnPart { part: string; name: string; method: string }
 export function partRows(sources: WalkSources, unit: string, own: readonly OwnPart[] = [], others: readonly string[] = []): { unit: string; parts: PartRow[] } {
   const files = [`src/scenes/${unit}/draw.ts`];
   const row = (id: string, name: string, method: string): PartRow => ({ id, name, method, state: 'stand-in', madeOf: { by: 'stand-in', files } });
+  const table = kept(sources, 'the table, for the methods of the rows', () => buildWalkTable(sources));
   return {
     unit,
     parts: [
       // A thing of the layout that another folder draws (`others`: the idol, which is the hands') has its row in that folder's list.
-      ...thingsOf(sources, unit).filter((t) => !others.includes(t.part)).map((t) => row(t.part, t.name, methodOf(t.solid))),
+      ...thingsOf(sources, unit).filter((t) => !others.includes(t.part)).map((t) => row(t.part, t.name, methodIn(sources, table, unit, t.part))),
       ...joinsOf(sources, unit).map((j) => row(j.part, j.name, METHOD.place)),
       ...own.map((o) => row(o.part, o.name, o.method)),
     ],

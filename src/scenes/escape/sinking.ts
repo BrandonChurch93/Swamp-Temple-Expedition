@@ -129,7 +129,7 @@ export function goesDown(world: Seeing): (p: readonly number[]) => boolean {
  * holds while the temple goes down, and gives the water over the sunk rooms no solid. It is drawn only.
  */
 const SWAMP_NAME = 'The swamp over the temple';
-export const swamp: OwnPart = { part: partId(UNIT, SWAMP_NAME), name: SWAMP_NAME, method: METHOD.water };
+export const swamp: OwnPart = { part: partId(UNIT, SWAMP_NAME), name: SWAMP_NAME, method: METHOD.breaks };
 
 /** The height the swamp holds outside: the one height of the water that every area outside the temple has in the layout. */
 export function swampHeight(world: Seeing): number {

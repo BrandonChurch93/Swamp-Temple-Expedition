@@ -156,6 +156,21 @@ export function partsFaults(sources: WalkSources, unit: string, file: unknown, l
   return faults;
 }
 
+/**
+ * A folder's parts.json names for each thing of the layout the heading under which it is made to act
+ * (kit/03-METHOD.md, The parts register and fallback chain; ruled by the lead, Dec 3, 2026, 1:09 PM MT): `rule`
+ * gives the heading of a part, and a row that names another is a fault.
+ */
+export function methodFaults(sources: WalkSources, unit: string, file: unknown, rule: (part: string) => string): string[] {
+  const rows = (file as { parts?: { id: string; method: string }[] }).parts ?? [];
+  const faults: string[] = [];
+  for (const thing of thingsOf(sources, unit)) {
+    const row = rows.find((r) => r.id === thing.part);
+    if (row && row.method !== rule(thing.part)) faults.push(`${row.id}: its row names "${row.method}", and it is made to act under "${rule(thing.part)}"`);
+  }
+  return faults;
+}
+
 /** A list with one thing moved by a metre: the broken copy for the test of sizes and places. */
 export function withOneMoved(list: DrawList, part: string): DrawList {
   return list.map((t) => (t.is === 'standin' && t.part === part ? { ...t, pose: { ...t.pose, p: [t.pose.p[0] + 1, t.pose.p[1], t.pose.p[2]] as Vec3 } } : t));

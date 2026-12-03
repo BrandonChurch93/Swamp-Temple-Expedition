@@ -357,7 +357,7 @@ export function stepOn(world: World): Floor | null {
  * the water starts from inside) and gives it no solid, so it is drawn from what the walk is handed (`waterOf`).
  */
 const RISING_NAME = 'The rising water';
-export const rising: OwnPart = { part: partId(UNIT, RISING_NAME), name: RISING_NAME, method: METHOD.water };
+export const rising: OwnPart = { part: partId(UNIT, RISING_NAME), name: RISING_NAME, method: METHOD.breaks };
 
 /**
  * The areas the rising water stands over: the rooms of the way out, and with them every other area of the temple
