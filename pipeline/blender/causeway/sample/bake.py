@@ -248,7 +248,16 @@ def skin_colour(N, g, lo, seed):
         ph = rng.uniform(0, 2 * np.pi)
         streak += amp * np.sin(ang * freq + ph + 0.7 * np.sin(ang * freq * 0.37 + ph))
     upright = 1.0 - np.abs(no[:, 2])
-    wet = np.clip((N("wetBase") + streak) * upright + N("wetInHollow") * (1.0 - open_), 0, 1)
+    # stains: narrow runs down the upright faces, each from a height of its own, strongest at its top
+    dc, dw, ds, dtop, dlen, dwob = N("wetDrips")
+    drips = np.zeros(nv)
+    for _ in range(int(dc)):
+        a_k, w_k = rng.uniform(-np.pi, np.pi), np.radians(dw) * rng.uniform(0.6, 1.6)
+        top, run = H * rng.uniform(dtop[0], dtop[1]), H * rng.uniform(dlen[0], dlen[1])
+        da = (ang - a_k - np.radians(dwob) * np.sin(co[:, 2] * rng.uniform(4.0, 9.0) + rng.uniform(0, 6.28)) + np.pi) % (2 * np.pi) - np.pi
+        along = np.clip((co[:, 2] - (top - run)) / run, 0.0, 1.0) * (co[:, 2] < top)
+        drips = np.maximum(drips, ds * rng.uniform(0.5, 1.0) * np.exp(-(da / w_k) ** 2) * along)
+    wet = np.clip((N("wetBase") + streak + drips) * upright + N("wetInHollow") * (1.0 - open_), 0, 1)
     col = np.stack([moss, wet, open_, np.ones(nv)], 1).astype(np.float32)
     ca = me.color_attributes.new("Color", "FLOAT_COLOR", "POINT")
     ca.data.foreach_set("color", col.ravel())
