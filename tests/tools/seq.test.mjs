@@ -1,6 +1,9 @@
 // What `npm run seq` works out before a frame is drawn. Nothing is drawn here and no program is started.
-import { describe, expect, it } from 'vitest';
-import { readConfig } from '../../tools/lib/config.mjs';
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { join } from 'node:path';
+import { afterAll, describe, expect, it } from 'vitest';
+import { readConfig, rootPath } from '../../tools/lib/config.mjs';
 import { roughCutNumbers } from '../../tools/lib/animatic-core.mjs';
 import { previewName } from '../../tools/lib/cut-core.mjs';
 import { blockoutPlan, encodeArgs, frameName, routeAreas, runOf, seqSettings, sharedFrames, takeFaults, takeFormatOf, walkTakeOf, worldFaults } from '../../tools/lib/seq-core.mjs';
@@ -241,4 +244,57 @@ describe('the encoder of the preview', () => {
     expect(args.filter((a) => a === '-vf' || a === '-filter_complex' || a === '-filter:v').length).toBe(1);
     expect(args.join(' ')).not.toMatch(/drawtext|drawbox|drawgrid|overlay/);
   });
+});
+
+const hasDist = existsSync(rootPath('dist', 'index.html'));
+const notRun = hasDist ? '' : ' (NOT RUN here: dist/ is not built; make it with: npm run build)';
+describe('npm run seq -- --blockout --walk <file> --check, on the built page', () => {
+  const scratch = rootPath('out', 'work', 'scratch', 'seq-test');
+  afterAll(() => rmSync(scratch, { recursive: true, force: true }));
+  const seq = (flags) => spawnSync(process.execPath, [rootPath('tools', 'seq.mjs'), ...flags], { cwd: rootPath(), encoding: 'utf8' });
+  // A take file made by code, as the walk writes one: the walker stands at the start, the hands apart, for as long as
+  // one area is given in the preview (a check plans the area's whole run and draws its first frame).
+  const frames = settings.fps * config.tools.seq.blockout.secondsPerArea;
+  const still = { tick: 0, head: { p: [0, 1.65, 0], q: [0, 0, 0, 1] }, hands: { main: { p: [0.22, 1.35, -0.3], q: [0, 0, 0, 1] }, other: { p: [-0.22, 1.35, -0.3], q: [0, 0, 0, 1] } }, grip: { main: false, other: false }, move: { forward: 0, right: 0, run: false }, turnDeg: 0 };
+  const fileOf = (format) => ({ record: { tool: 'walk' }, format, list: 'made by tests/tools/seq.test.mjs', take: { preset: 'start', seed: config.seed, inputs: [still], frames }, areas: [{ unit: areas[0].unit, tick: 0 }] });
+
+  it.skipIf(!hasDist)(`reads a take file of the walk's format, has the page play it in the world, and says in which row of the table the page's walker stands; it writes no frame${notRun}`, async () => {
+    const { TAKE_FORMAT } = await import('../../src/walk/play.ts');
+    mkdirSync(scratch, { recursive: true });
+    const file = join(scratch, 'stands.take.json');
+    writeFileSync(file, `${JSON.stringify(fileOf(TAKE_FORMAT))}\n`);
+    const folder = rootPath(settings.folder, 'blockout-check');
+    rmSync(folder, { recursive: true, force: true });
+    const done = seq(['--blockout', '--walk', file, '--check']);
+    expect(existsSync(join(folder, 'frames'))).toBe(false);
+    if (done.status === 0) {
+      // A floor lies under the start: the page took the take whole and drew the first frame of the one area.
+      expect(done.stdout).toMatch(new RegExp(`took the take: 1 of 1 inputs handled, ${frames} frames, scene "world", preset start, built`));
+      expect(done.stdout).toMatch(new RegExp(`CHECK: the file is read and the page plays its take; the first frame of 1 areas was drawn \\(${areas[0].unit} at frame 0: the page at tick 0, its walker in the table's row \\S+\\)\\. No frame and no preview is written\\.`));
+      const record = JSON.parse(readFileSync(join(folder, 'record.json'), 'utf8'));
+      expect(record.check).toMatch(/no frame and no preview was written/);
+      expect(record.framesDrawn).toBe(1);
+      expect(record.walk.notEntered).toEqual(areas.slice(1).map((a) => a.unit));
+    } else {
+      // No floor under the start on this tree: one line of why, and no record of a check that was not made.
+      expect(done.stderr).toMatch(/the preset "start" is not built/);
+      expect(existsSync(join(folder, 'record.json'))).toBe(false);
+    }
+  }, 120000);
+
+  it.skipIf(!hasDist)(`refuses the whole preview of a take that enters one area only, and a file of another format name, each in words and with a code that is not 0${notRun}`, async () => {
+    const { TAKE_FORMAT } = await import('../../src/walk/play.ts');
+    mkdirSync(scratch, { recursive: true });
+    const part = join(scratch, 'part.take.json');
+    writeFileSync(part, `${JSON.stringify(fileOf(TAKE_FORMAT))}\n`);
+    const whole = seq(['--blockout', '--walk', part, '--number', '00']);
+    expect(whole.status).not.toBe(0);
+    expect(whole.stderr).toMatch(new RegExp(`names no first tick for: ${areas.slice(1).map((a) => a.unit).join(', ')}`));
+    const other = join(scratch, 'other.take.json');
+    writeFileSync(other, `${JSON.stringify(fileOf(`${TAKE_FORMAT}-of-another-day`))}\n`);
+    const refused = seq(['--blockout', '--walk', other, '--check']);
+    expect(refused.status).not.toBe(0);
+    expect(refused.stderr).toContain(`${TAKE_FORMAT}-of-another-day`);
+    expect(refused.stderr).toContain(TAKE_FORMAT);
+  }, 120000);
 });
