@@ -5,7 +5,8 @@ export interface Glb {
   magic: string; version: number;
   json: {
     extensionsUsed?: string[]; extensionsRequired?: string[];
-    materials?: { name: string }[]; nodes?: { translation?: number[]; rotation?: number[]; scale?: number[] }[];
+    materials?: { name: string }[]; nodes?: { name?: string; mesh?: number; children?: number[]; translation?: number[]; rotation?: number[]; scale?: number[] }[];
+    scene?: number; scenes?: { nodes: number[] }[];
     meshes: { primitives: { attributes: Record<string, number>; indices?: number; material?: number }[] }[];
     accessors: { bufferView: number; byteOffset?: number; componentType: number; count: number; type: string; min?: number[]; max?: number[] }[];
     bufferViews: { byteOffset?: number; byteLength: number; byteStride?: number }[];
@@ -22,13 +23,40 @@ export function readGlb(path: string): Glb {
   return { magic, version, json, bin: data.subarray(binStart + 8, binStart + 8 + binLength) };
 }
 
-/** The lowest and highest corner of everything in the file, from what each set of points says of itself. */
-export function boundsOf(glb: Glb): { min: number[]; max: number[] } {
+/** A point turned by a turn (x, y, z, w). */
+function turned(q: number[], v: number[]): number[] {
+  const [x, y, z, w] = q;
+  const t = [2 * (y * v[2] - z * v[1]), 2 * (z * v[0] - x * v[2]), 2 * (x * v[1] - y * v[0])];
+  return [v[0] + w * t[0] + y * t[2] - z * t[1], v[1] + w * t[1] + z * t[0] - x * t[2], v[2] + w * t[2] + x * t[1] - y * t[0]];
+}
+
+/**
+ * The lowest and highest corner of everything in the file as it stands there: every point of every shape, placed
+ * and turned as each node above it says. `only` names one node: then that node and what hangs under it alone.
+ */
+export function boundsOf(glb: Glb, only?: string): { min: number[]; max: number[] } {
   const min = [Infinity, Infinity, Infinity]; const max = [-Infinity, -Infinity, -Infinity];
-  for (const mesh of glb.json.meshes) for (const prim of mesh.primitives) {
-    const acc = glb.json.accessors[prim.attributes.POSITION];
-    for (let i = 0; i < 3; i += 1) { min[i] = Math.min(min[i], (acc.min ?? [])[i]); max[i] = Math.max(max[i], (acc.max ?? [])[i]); }
-  }
+  const nodes = glb.json.nodes ?? [];
+  const walk = (index: number, place: (v: number[]) => number[], counted: boolean): void => {
+    const node = nodes[index];
+    const here = (v: number[]): number[] => {
+      const t = node.translation ?? [0, 0, 0];
+      return place(turned(node.rotation ?? [0, 0, 0, 1], v).map((c, i) => c + t[i]));
+    };
+    const counts = counted || node.name === only;
+    if (counts && node.mesh !== undefined) for (const prim of glb.json.meshes[node.mesh].primitives) {
+      const acc = glb.json.accessors[prim.attributes.POSITION]; const view = glb.json.bufferViews[acc.bufferView];
+      const stride = view.byteStride ?? 12; const p0 = (view.byteOffset ?? 0) + (acc.byteOffset ?? 0);
+      for (let n = 0; n < acc.count; n += 1) {
+        const p = here([0, 4, 8].map((o) => glb.bin.readFloatLE(p0 + n * stride + o)));
+        for (let i = 0; i < 3; i += 1) { min[i] = Math.min(min[i], p[i]); max[i] = Math.max(max[i], p[i]); }
+      }
+    }
+    for (const child of node.children ?? []) walk(child, here, counts);
+  };
+  const children = new Set(nodes.flatMap((node) => node.children ?? []));
+  const roots = glb.json.scenes?.[glb.json.scene ?? 0]?.nodes ?? nodes.map((_, i) => i).filter((i) => !children.has(i));
+  for (const root of roots) walk(root, (v) => v, only === undefined);
   return { min, max };
 }
 

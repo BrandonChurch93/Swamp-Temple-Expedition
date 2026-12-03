@@ -89,18 +89,18 @@
   {
    "name": "far-right",
    "lands": [
-    10.5,
+    9.0,
     29.5
    ],
    "radiusM": 1.4,
    "shows": "S02: the rays in the upper right",
    "asked": [
-    10.5,
+    9.0,
     29.5
    ],
    "free": true,
    "gap": [
-    24.2,
+    22.7,
     9.55,
     -8.2
    ],
@@ -261,11 +261,74 @@
    ],
    "in": "roof",
    "axisStoppedAt": null
+  },
+  {
+   "name": "look-strong",
+   "lands": [
+    6.55,
+    26.35
+   ],
+   "radiusM": 0.9,
+   "shows": "LOOK: its strongest ray, 6.5 degrees from straight down in the picture (measured by look_builder, Dec 3, 2026, 9:20 AM MT)",
+   "asked": [
+    6.55,
+    26.35
+   ],
+   "free": true,
+   "gap": [
+    19.11,
+    8.66,
+    -8.2
+   ],
+   "in": "far wall",
+   "axisStoppedAt": null
+  },
+  {
+   "name": "look-upright",
+   "lands": [
+    7.85,
+    26.35
+   ],
+   "radiusM": 0.8,
+   "shows": "LOOK: the ray at 3 degrees to the other side of straight down (the same measure)",
+   "asked": [
+    7.85,
+    26.35
+   ],
+   "free": true,
+   "gap": [
+    20.41,
+    8.66,
+    -8.2
+   ],
+   "in": "far wall",
+   "axisStoppedAt": null
+  },
+  {
+   "name": "look-high-left",
+   "lands": [
+    0.71,
+    31.94
+   ],
+   "radiusM": 0.8,
+   "shows": "LOOK: the ray at 37.5 degrees (the same measure)",
+   "asked": [
+    0.71,
+    31.94
+   ],
+   "free": true,
+   "gap": [
+    15.3,
+    10.25,
+    -8.2
+   ],
+   "in": "far wall",
+   "axisStoppedAt": null
   }
  ],
  "check": {
   "points": 4000,
-  "seeTheSun": 180,
+  "seeTheSun": 200,
   "ofThoseOutsideEveryShaft": 9,
   "note": "points by the seed between the water and 6 m over the outside areas; rays against the shapes of this script and the plain solids of the other outside things of world/layout.json; outside means more than a shaft radius and 1.5 m from every axis"
  }
