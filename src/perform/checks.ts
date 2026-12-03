@@ -10,6 +10,8 @@ import type { HandsSlot } from '../hands/slot.ts';
 import { apart, less, lengthOf, wrap } from './motion.ts';
 import { buildOf } from './numbers.ts';
 import { clearOf, type Reach } from './performer.ts';
+import { reachAt } from '../scenes/reach.ts';
+import { actsFrom } from '../walk/step.ts';
 
 export interface Played { preset: string; seed: number; inputs: readonly TickInputs[] }
 
@@ -156,6 +158,54 @@ export function motionWatch(world: World, most = 20): { see: (was: WorldState, i
     before = inputs;
   };
   return { see, faults, measures: m };
+}
+
+/** One touching: a hand within performer.build.clearWorldM of a solid, from its first tick to its last. */
+export interface Touching { hand: HandName; solid: string; from: number; ticks: number; leastM: number; insideTicks: number; act: string | null }
+
+/**
+ * The watch of what the hands touch (the lead's ruling of Dec 3, 2026, 6:38 AM MT): a hand comes within
+ * performer.build.clearWorldM of a solid only where an act of the table has it touch that thing, and it never goes
+ * inside one. A touching is named by its act: the act the table could take at a tick of the touching while the
+ * hand was at what the scene hands in to reach for it. `faults` names each touching no act names, and each hand
+ * inside a solid. Call `end` after the last tick.
+ */
+export function touchWatch(world: World): { see: (was: WorldState, inputs: TickInputs, state: WorldState) => void; end: () => void; touchings: Touching[]; faults: string[] } {
+  const n = buildOf(world);
+  const touchings: Touching[] = [];
+  const faults: string[] = [];
+  const open = new Map<string, Touching>();
+  const close = (t: Touching): void => {
+    touchings.push(t);
+    if (t.act === null) faults.push(`tick ${t.from}: the ${t.hand} hand is within ${n.clearWorldM} m of \`${t.solid}\` for ${t.ticks} ticks (${t.leastM.toFixed(3)} m at the least), and no act of the table has it touch that`);
+    else if (t.insideTicks > 0) faults.push(`tick ${t.from}: the ${t.hand} hand is inside \`${t.solid}\` for ${t.insideTicks} ticks (\`${t.act}\`)`);
+  };
+  const see = (was: WorldState, _inputs: TickInputs, state: WorldState): void => {
+    const w = state.walker;
+    const solids = [...world.ground.solids, ...movingOf(world, state).flatMap((x) => x.moving.shapes.filter((s) => s.solid))];
+    const acts = [...actsFrom(world.table, was.walker.table.at), ...actsFrom(world.table, w.table.at)];
+    const reaches = reachAt(world, state).filter((r) => acts.some((a) => a.verb === r.verb && a.thing === r.thing));
+    for (const hand of HAND_NAMES) {
+      const p = w.hands[hand].p;
+      const at = reaches.find((r) => clearOf(r.shape, p) < n.clearWorldM);
+      const seen = new Set<string>();
+      for (const solid of solids) {
+        const gap = clearOf(solid.shape, p);
+        if (gap >= n.clearWorldM) continue;
+        const key = `${hand} ${solid.id}`;
+        seen.add(key);
+        const t = open.get(key) ?? { hand, solid: solid.id, from: state.tick, ticks: 0, leastM: Infinity, insideTicks: 0, act: null };
+        t.ticks += 1;
+        t.leastM = Math.min(t.leastM, gap);
+        if (gap <= 0) t.insideTicks += 1;
+        if (t.act === null && at) t.act = `${at.verb} ${at.thing}`;
+        open.set(key, t);
+      }
+      for (const [key, t] of [...open]) if (t.hand === hand && !seen.has(key)) { open.delete(key); close(t); }
+    }
+  };
+  const end = (): void => { for (const t of open.values()) close(t); open.clear(); };
+  return { see, end, touchings, faults };
 }
 
 /** Plays the inputs of a take through the walk and checks every tick. */

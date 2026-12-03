@@ -9,7 +9,7 @@
 import { resolve } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { TAKE_FORMAT } from '../walk/play.ts';
-import { motionWatch } from './checks.ts';
+import { motionWatch, touchWatch } from './checks.ts';
 import { buildOf } from './numbers.ts';
 import { worldOf } from './perform-node.ts';
 import { perform, type Performed } from './take.ts';
@@ -19,10 +19,12 @@ const world = worldOf(resolve(import.meta.dirname, '..', '..'));
 const n = buildOf(world);
 const watch = motionWatch(world);
 const view = viewWatch(world);
+const touch = touchWatch(world);
 let run: Performed;
 
 beforeAll(() => {
-  run = perform(world, n.wholeTake, world.sources.config.seed, (was, inputs, state) => { watch.see(was, inputs, state); view.see(was, inputs, state); });
+  run = perform(world, n.wholeTake, world.sources.config.seed, (was, inputs, state) => { watch.see(was, inputs, state); view.see(was, inputs, state); touch.see(was, inputs, state); });
+  touch.end();
 }, 900000);
 
 describe('the first whole take', () => {
@@ -71,6 +73,17 @@ describe('the first whole take', () => {
     expect(view.drops.length).toBeGreaterThan(0);
     for (const s of view.drops) console.info(`the whole take: the spider's drop starts at tick ${s.tick}: its body in the frame at x ${s.framed.x.toFixed(2)}, y ${s.framed.y.toFixed(2)} (1 is the edge); in the frame at ${view.fall.seen} of the ${view.fall.ticks} ticks of its fall.`);
     expect(view.drops.filter((s) => !inFrame(s.framed)).map((s) => `tick ${s.tick}: x ${s.framed.x.toFixed(2)}, y ${s.framed.y.toFixed(2)}`)).toEqual([]);
+  });
+
+  it('names each touching of a hand and a solid by its act, and says how many no act names', () => {
+    // The lead's ruling 5 of Dec 3, 2026, 6:38 AM MT. The take is not mended there yet: the touchings no act names are
+    // counted and said, NOT YET CLEAN, and the test does not fail on them until the take is mended.
+    const named = touch.touchings.filter((t) => t.act !== null);
+    const acts = new Set(world.table.areas.flatMap((a) => a.acts).map((a) => `${a.verb} ${a.thing}`));
+    for (const t of named) expect(acts.has(t.act as string)).toBe(true);
+    const bare = touch.touchings.filter((t) => t.act === null);
+    const ticks = (list: typeof bare): number => list.reduce((sum, t) => sum + t.ticks, 0);
+    console.info(`the whole take: ${named.length} touchings an act names (${ticks(named)} ticks, ${named.reduce((sum, t) => sum + t.insideTicks, 0)} of them inside the solid); ${bare.length} touchings no act names (${ticks(bare)} ticks): ${bare.length === 0 ? 'clean' : 'NOT YET CLEAN'}.`);
   });
 
   it('presses against nothing: the walk never holds his feet back, in one go, by more than performer.build.passWithinM of the way his inputs ask', () => {
