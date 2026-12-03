@@ -344,7 +344,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     // from a device once it is in the walker's hands (./desktop.ts): from its first key or move of the mouse.
     // The headset makes the ticks while a session runs, and where no desktop stands beside it.
     clock.onTick(() => {
-      // A take handed to autopilot is played to its last frame's tick and held there; no device moves the walker meanwhile.
+      // A take handed to autopilot is played to its end and held there; no device moves the walker meanwhile.
       if (handed.loaded) {
         if (run!.tick < handed.endTick) run!.goTo(run!.tick + 1);
         return;
@@ -837,9 +837,12 @@ export async function startShowcase(o: StartOptions): Promise<void> {
       if (!answer.ok) throw new Error(`the site answered ${answer.status}`);
       const read = (await answer.json()) as { take?: Take };
       if (!read || typeof read !== 'object' || !read.take) throw new Error('it holds no take (a file as npm run perform and npm run walk write it has one under "take")');
-      if (!Number.isInteger(read.take.frames)) throw new Error('its take names no count of frames, so it has no end');
+      // A take names no count of ticks. Its end is the later of two: the tick of its last frame, and the tick after its last input
+      // (the performer's take holds an input for every tick, so that is the walk's own end; a list's take holds one only where it changes).
+      const last = (read.take.inputs ?? []).reduce((most, input) => (Number.isInteger(input?.tick) && input.tick > most ? input.tick : most), -1);
+      if (!Number.isInteger(read.take.frames) && last < 0) throw new Error('its take names no count of frames and holds no input at a tick, so it has no end');
       await showcase.loadTake(read.take);
-      handed.endTick = clock.tickOfFrame(read.take.frames! - 1);
+      handed.endTick = Math.max(last + 1, Number.isInteger(read.take.frames) ? clock.tickOfFrame(read.take.frames! - 1) : 0);
       handed.loaded = true;
       // loadTake stops the clock at the take's start; autopilot follows real time from there.
       clock.resume();

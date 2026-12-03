@@ -821,7 +821,7 @@ describe('the world on the page', () => {
     const { INPUT_LIST_FORMAT } = await import('../../src/walk/inputs.ts');
     const { tickHz, captureFps } = CONFIG.clock;
     const scratch = mkdtempSync(join(tmpdir(), 'core-autopilot-'));
-    // A short list on the world as it ships: stand, turn, stand. A tick more where it would not end on a frame's tick, the last a take names.
+    // A short list on the world as it ships: stand, turn, stand. A tick more where it would not end on a frame's tick: a list's take names its frames and not its ticks.
     const played = (more) => {
       const file = join(scratch, `turn-${more}.json`);
       writeFileSync(file, JSON.stringify({ format: INPUT_LIST_FORMAT, what: 'A test of the engine: stand, turn, stand.', preset: START_PRESET, steps: [{ do: 'wait', seconds: 0.25 }, { do: 'turn to', yawDeg: 25 }, { do: 'wait', seconds: 0.25 + more / tickHz }] }));
@@ -870,6 +870,12 @@ describe('the world on the page', () => {
       expect(got.state.tick).toBe(got.stood + 30);
       expect(got.state.walker.rig.yawDeg).not.toBe(ended.headingDeg);
     }
+    // A file of the site that holds no take is said too.
+    writeFileSync(join(dirs.shipped, 'takes', 'core-test-none.json'), JSON.stringify({ format: walked.take.format, take: { preset: START_PRESET, inputs: [] } }));
+    const empty = await openAt({ mode: 'autopilot', tier: 'rough', take: 'takes/core-test-none.json' });
+    const none = await empty.page.evaluate(async () => (await window.showcase.ready).world.autopilot);
+    expect(none.loaded).toBe(false);
+    expect(none.fault).toMatch(/is not played: its take names no count of frames and holds no input/);
   });
 
   test('the small world of these tests is in their own build only: the site as it ships does not hold it', () => {
