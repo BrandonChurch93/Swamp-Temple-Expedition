@@ -7,7 +7,7 @@
       "strengthNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. The strength of the group sun: the direct low sun outside, as the light a face turned to it takes, before the exposure.",
       "colour": [
         1,
-        0.78,
+        0.76,
         0.5
       ],
       "colourNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. The colour of the group sun, in linear light."
@@ -16,9 +16,9 @@
       "strength": 4,
       "strengthNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. The strength of the group sky: the soft light of the fog and the open sky outside, from above.",
       "colour": [
-        0.6,
         0.55,
-        0.5
+        0.56,
+        0.6
       ],
       "colourNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. The colour of the group sky, in linear light.",
       "groundColour": [
@@ -123,7 +123,7 @@
     "highlightTintNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. What the lights are multiplied by: warm.",
     "saturation": 0.92,
     "saturationNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. 1 leaves the colours; under 1 mutes them (muted greens and one warm source).",
-    "contrast": 1.1,
+    "contrast": 1.08,
     "contrastNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. 1 leaves the curve; over 1 deepens it.",
     "vignette": 0.18,
     "vignetteNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. How far the corners fall, 0 to 1.",
@@ -158,9 +158,9 @@
     "marchStepsNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. How many steps the march along an eye ray takes for one sample; the samples of a tier shift them.",
     "maxDistanceM": 150,
     "maxDistanceMNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. How far along an eye ray the fog is marched, in metres.",
-    "sunScatter": 0.17,
+    "sunScatter": 0.125,
     "sunScatterNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. How much of the sun group the fog turns toward the eye: the brightness of a shaft against the fog.",
-    "skyScatter": 0.045,
+    "skyScatter": 0.055,
     "skyScatterNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. How much of the sky group the fog turns toward the eye: the glow of the fog itself.",
     "forwardG": 0.82,
     "forwardGNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. How narrowly the fog throws the sun forward (0 even, 1 a point).",
@@ -352,7 +352,7 @@
   },
   "standIn": {
     "note": "How the look lights a grey stand-in until its surface is built: it has no surface of its own, so the light on it is read on one plain grey.",
-    "albedo01": 0.42,
+    "albedo01": 0.25,
     "albedo01Note": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. The share of the light a stand-in gives back, the same for every stand-in.",
     "roughness01": 0.95,
     "roughness01Note": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. How rough a stand-in is: no shine."
@@ -400,7 +400,7 @@
     "wetBandMNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The height of the dark wet band over the water line, in metres.",
     "wetDarken01": 0.55,
     "wetDarken01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The share of its light a wet surface loses.",
-    "wetRoughness01": 0.25,
+    "wetRoughness01": 0.4,
     "wetRoughness01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The roughness of a wet surface: it shines.",
     "hollowDarken01": 0.45,
     "hollowDarken01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The share of its light a surface keeps deep in a hollow: the blue of a built model's own vertex colour says how open the skin is (1 open, 0 deep in a hollow; the lead's ruling of 9:00 AM MT, Dec 3, 2026). A surface with no vertex colour is open.",
@@ -417,15 +417,15 @@
       "swamp-trunk-bark": {
         "note": "Swamp trunk bark: red-brown plates between deep furrows that run up the trunk.",
         "colour": [
-          0.17,
-          0.15,
-          0.125
+          0.2,
+          0.125,
+          0.08
         ],
         "colourNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The colour of the surface where it is lightest.",
         "darkColour": [
           0.03,
-          0.03,
-          0.028
+          0.025,
+          0.02
         ],
         "darkColourNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The colour in its grain, cracks and furrows.",
         "roughness01": 0.9,
@@ -449,9 +449,9 @@
       "dock-and-boardwalk-wood": {
         "note": "Dock and boardwalk wood: grey-brown rotten planks, the grain along each plank.",
         "colour": [
-          0.17,
+          0.2,
           0.14,
-          0.105
+          0.1
         ],
         "colourNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The colour of the surface where it is lightest.",
         "darkColour": [
@@ -473,7 +473,7 @@
         "reliefMNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The depth of its relief, in metres.",
         "seamM": 0.21,
         "seamMNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The width of a plank between two seams, in metres; 0 where it has none.",
-        "moss01": 0.3,
+        "moss01": 0.1,
         "moss01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How readily moss takes it.",
         "lichen01": 0.1,
         "lichen01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much lichen specks it."
