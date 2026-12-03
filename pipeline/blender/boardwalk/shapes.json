@@ -114,7 +114,19 @@
    0.006,
    0.02
   ],
-  "stepM": 0.16
+  "stepM": 0.16,
+  "cards": true,
+  "tresses": [
+   3,
+   6
+  ],
+  "tressWide": [
+   1.0,
+   1.5
+  ],
+  "tressRows": 4,
+  "tressBowM": 0.12,
+  "cardsNote": "cards: the moss is cards that wear the tresses of the moss sheet (pipeline/generated/boardwalk on agent/scenes-near, the surface hanging-moss), where the look cuts a card by its alpha; false: thin strands of their own, strands a clump, widthM wide, in steps of stepM. tresses: how many cards hang at one place of a limb. lengthM: the length of a tress, the long side of its card. tressWide: how much wider than its picture a card may be. tressRows: the rows of a card down its length. tressBowM: how far a card leaves the flat at its lower end."
  },
  "liana": {
   "wraps": [

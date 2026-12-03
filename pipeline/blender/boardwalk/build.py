@@ -260,6 +260,8 @@ def trunk(s, part, rng):
     for i in range(len(P) - 1): sh.grid(P[i:i + 2], UV[i:i + 2], C[i:i + 2], tuple(centre((ys[i] + ys[i + 1]) / 2)))
     # Limbs, and what hangs from them.
     M = SH['moss']; msh = shape(part.rsplit('.', 1)[0] + '.hanging-moss', 'hanging-moss')
+    mcards = SHEETS['cards'].get('hanging-moss', {}).get('cards') if M['cards'] else None
+    if M['cards'] and not mcards: raise SystemExit('moss.cards is set and no sheet of cards is given for hanging-moss (--sheets)')
     for li in range(rng.randint(*T['limbs'])):
         y0 = WATER_Y + rng.uniform(*T['limbHeightM']); a = rng.uniform(0, 2 * math.pi); Ln = rng.uniform(*T['limbLengthM'])
         if li == 0 and DOOR:
@@ -280,6 +282,7 @@ def trunk(s, part, rng):
             q = run / Ln; i = min(n - 1, int(q * n)); base = pts[i].lerp(pts[i + 1], q * n - i)
             hang = (0.35 + 0.65 * math.sin(math.pi * clamp(q))) * rng.uniform(0.6, 1.0)
             for si in range(rng.randint(*M['strands'])):
+                if mcards: [rng.random() for _ in range(6)]; continue  # the draws of a strand, so that the limbs and the lianas after it are those of a take without cards
                 ln = M['lengthM'][0] + (M['lengthM'][1] - M['lengthM'][0]) * hang * rng.random() ** 0.6
                 wd = rng.uniform(*M['widthM']); ya = rng.uniform(0, math.pi); steps = max(3, int(ln / M['stepM'])); kk = rng.random() * 99
                 o = base + Vector((rng.uniform(-0.12, 0.12), -rad[i] * 0.6, rng.uniform(-0.12, 0.12)))
@@ -291,6 +294,21 @@ def trunk(s, part, rng):
                     dv = Vector((math.cos(tw), 0, math.sin(tw))) * half
                     Pm.append([tuple(cen - dv), tuple(cen + dv)]); UVm.append([(0, g * ln), (1, g * ln)]); Cm.append([(1, 0, 0), (1, 0, 0)])
                 msh.grid(Pm, UVm, Cm, tuple(o + Vector((math.sin(ya), 0, -math.cos(ya)))))
+            if mcards:
+                # Tresses: each a card that wears one tress of the moss sheet, hung by its top from the underside of the limb, turned its own way, a little out of flat down its length. One face; the look shows a card from both sides.
+                r = rng_for(f"{part}:tresses:{li}:{round(run, 4)}")
+                for ti in range(r.randint(*M['tresses'])):
+                    card = mcards[r.randrange(len(mcards))]; u0, v0, u1, v1 = card['uv']
+                    Hc = M['lengthM'][0] + (M['lengthM'][1] - M['lengthM'][0]) * hang * r.random() ** 0.6
+                    Wc = Hc * card['px'][0] / card['px'][1] * r.uniform(*M['tressWide'])
+                    if r.random() < 0.5: u0, u1 = u1, u0
+                    ya = r.uniform(0, math.pi); side = Vector((math.cos(ya), 0, math.sin(ya))); across = Vector((-side.z, 0, side.x)); kk = r.random() * 99
+                    o = base + Vector((r.uniform(-0.1, 0.1), -rad[i] * 0.6, r.uniform(-0.1, 0.1)))
+                    Pm, UVm, Cm = [], [], []
+                    for st in range(M['tressRows'] + 1):
+                        g = st / M['tressRows']; cen = o + Vector((0, -Hc * g, 0)) + across * (M['tressBowM'] * g * nz(kk, g * 2, 0)) + side * (M['tressBowM'] * g * nz(0, g * 2, kk))
+                        Pm.append([tuple(cen - side * (Wc / 2)), tuple(cen + side * (Wc / 2))]); UVm.append([(u0, v1 + (v0 - v1) * g), (u1, v1 + (v0 - v1) * g)]); Cm.append([(1, 0, 0), (1, 0, 0)])
+                    msh.grid(Pm, UVm, Cm, tuple(o + across))
             run += rng.uniform(*M['clumpEveryM'])
     # Lianas: one or two wind up the trunk, others hang from the limbs to the water.
     Lz = SH['liana']; vsh = shape(part.rsplit('.', 1)[0] + '.lianas', 'leafy-door-vines')
