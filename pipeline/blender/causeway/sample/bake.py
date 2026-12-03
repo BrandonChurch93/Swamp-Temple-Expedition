@@ -10,7 +10,7 @@ import bpy
 import numpy as np
 
 
-def lighter_copy(hi, target_tris, name):
+def lighter_copy(hi, target_tris, name, tiny):
     tris = sum(len(p.vertices) - 2 for p in hi.data.polygons)
     mod = hi.modifiers.new("lighter", "DECIMATE")
     mod.ratio = min(1.0, target_tris / tris)
@@ -21,8 +21,12 @@ def lighter_copy(hi, target_tris, name):
     bm = bmesh.new()
     bm.from_mesh(me)
     bmesh.ops.triangulate(bm, faces=bm.faces[:])
+    # the thinning can leave triangles of no area (seen in run head.v53: 180 in the roots): they are dissolved
+    bmesh.ops.dissolve_degenerate(bm, dist=tiny, edges=bm.edges[:])
+    bmesh.ops.triangulate(bm, faces=bm.faces[:])
     bm.to_mesh(me)
     bm.free()
+    me.validate()
     me.polygons.foreach_set("use_smooth", np.ones(len(me.polygons), bool))
     lo = bpy.data.objects.new(name, me)
     bpy.context.scene.collection.objects.link(lo)
@@ -355,7 +359,7 @@ def roots_object(N, g, size, seed, foot, mesher, fine=False, kept=False, out_dir
     hi = None
     if kept:
         hi = ob
-        ob = lighter_copy(hi, N("rootTriangles"), "causeway-head-roots")
+        ob = lighter_copy(hi, N("rootTriangles"), "causeway-head-roots", N("meshNoAreaM"))
         unwrap(ob, N)
     me = ob.data
     me.name = "causeway-head-roots"

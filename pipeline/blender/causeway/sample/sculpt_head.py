@@ -248,7 +248,7 @@ def main():
     if a.export:
         import bake
         t = time.time()
-        lo = bake.lighter_copy(ob, N("keptTriangles"), "causeway-head")
+        lo = bake.lighter_copy(ob, N("keptTriangles"), "causeway-head", N("meshNoAreaM"))
         bake.unwrap(lo, N)
         print("LIGHTER triangles %d verts %d, unwrapped, in %.1fs" % (len(lo.data.polygons), len(lo.data.vertices), time.time() - t))
         mat, paths = bake.bake(N, ob, lo, a.out, a.name)
