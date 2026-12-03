@@ -24,6 +24,7 @@ import { relative, resolve } from 'node:path';
 import { runnerImport } from 'vite';
 import { readConfig, readFlags, rootPath } from './lib/config.mjs';
 import { checkFreeDisk, drawFrame, loadTake, openShowcase, recordOf, standInTake, writeOut } from './lib/capture.mjs';
+import { mayRecord } from './lib/preset-core.mjs';
 import { roughCutNumbers } from './lib/animatic-core.mjs';
 import { measureFilm } from './lib/animatic-page.mjs';
 import { previewName } from './lib/cut-core.mjs';
@@ -106,10 +107,12 @@ async function main() {
       const said = String(error.message).split('\n')[0].replace(/^page\.evaluate:\s*(Error:\s*)?/, '');
       throw new Error(`the page at ${new URL(session.url).search} refused the walk's take: ${said}`);
     }
+    // A take that was given asks for a place, and so does a page that draws the world: no frame is drawn of a preset that is not built.
+    mayRecord(session, loaded, { given: Boolean(walkFile) || typeof flags.take === 'string' });
     if (walkFile) {
       const after = worldFaults({ world, query, loaded, take });
       if (after.length) throw new Error(`the page did not play the walk's take: ${after.join('; ')}`);
-      console.log(`seq: the page at ${new URL(session.url).search} took the take: ${loaded.inputsHandled} of ${loaded.inputs} inputs handled, ${loaded.frames} frames, scene "${loaded.scene}", preset ${loaded.preset}${loaded.presetBuilt ? '' : ' (not built as a place yet)'}; the world hands in ${world.drawings?.length ?? 0} drawings.`);
+      console.log(`seq: the page at ${new URL(session.url).search} took the take: ${loaded.inputsHandled} of ${loaded.inputs} inputs handled, ${loaded.frames} frames, scene "${loaded.scene}", preset ${loaded.preset}, built; the world hands in ${world.drawings?.length ?? 0} drawings.`);
     }
     let place = 0;
     for (const run of runs) {
@@ -129,6 +132,10 @@ async function main() {
       }
     }
     record = recordOf(session, { tool: 'seq', tier, width: settings.width, height: settings.height, fps: settings.fps });
+  } catch (error) {
+    // A take that was refused, by the page or at the door, leaves no folder of frames behind it, not even an empty one.
+    if (frames.length === 0) rmSync(framesDir, { recursive: true, force: true });
+    throw error;
   } finally { await session.close(); }
 
   const out = {

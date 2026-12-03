@@ -14,6 +14,7 @@ import { readFileSync } from 'node:fs';
 import { relative, resolve } from 'node:path';
 import { readConfig, readFlags, rootPath } from './lib/config.mjs';
 import { drawFrame, drawStill, loadTake, openShowcase, recordOf, standInTake, writeOut } from './lib/capture.mjs';
+import { mayRecord } from './lib/preset-core.mjs';
 
 function sizeOf(config, flags, isFrame) {
   const named = {
@@ -57,7 +58,8 @@ async function main() {
       const index = Number(flags.frame);
       if (!Number.isInteger(index) || index < 0) throw new Error('--frame is a whole number, 0 or more.');
       const take = typeof flags.take === 'string' ? JSON.parse(readFileSync(resolve(flags.take), 'utf8')) : standInTake(config);
-      const loaded = await loadTake(session, take);
+      // A take that was given asks for a place: the frame is drawn only where the page says its preset is built.
+      const loaded = mayRecord(session, await loadTake(session, take), { given: typeof flags.take === 'string' });
       if (diagnostic) await session.page.evaluate((d) => window.showcase.setDiagnostic(d), diagnostic);
       drawn = await drawFrame(session, index);
       drawn.take = loaded;
