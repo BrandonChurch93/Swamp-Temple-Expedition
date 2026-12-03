@@ -40,6 +40,9 @@ const test = (name, run) => it(name, run, TEST_MS);
 /** Waits until the page itself says so: `ask` runs in the page and answers true. */
 const waitOnPage = (page, ask, arg) => page.waitForFunction(ask, arg, { polling: ASK_EVERY_MS, timeout: PAGE_WAIT_MS });
 
+// Two test files build the site at the same time, each into a folder of its own; the bundler would refuse
+// the second build of one project while the first runs, so each build is told that it may run alongside.
+const ALONGSIDE = ['--bypass-lock'];
 const dirs = { shipped: rootPath('out', 'work', 'test-page', 'dist'), light: rootPath('out', 'work', 'test-page', 'dist-light') };
 const SIZE = { width: 320, height: 180 };
 const servers = {};
@@ -85,8 +88,8 @@ const TAKE = { preset: 'start', seed: 1936, inputs: [] };
 
 beforeAll(async () => {
   const vite = rootPath('node_modules', 'vite', 'bin', 'vite.js');
-  execFileSync(process.execPath, [vite, 'build', '--outDir', dirs.shipped, '--emptyOutDir', '--logLevel', 'error'], { cwd: ROOT, stdio: 'pipe' });
-  execFileSync(process.execPath, [vite, 'build', '--config', rootPath('tests', 'core', 'light-page', 'vite.config.ts'), '--outDir', dirs.light, '--emptyOutDir', '--logLevel', 'error'], { cwd: ROOT, stdio: 'pipe' });
+  execFileSync(process.execPath, [vite, 'build', '--outDir', dirs.shipped, '--emptyOutDir', '--logLevel', 'error', ...ALONGSIDE], { cwd: ROOT, stdio: 'pipe' });
+  execFileSync(process.execPath, [vite, 'build', '--config', rootPath('tests', 'core', 'light-page', 'vite.config.ts'), '--outDir', dirs.light, '--emptyOutDir', '--logLevel', 'error', ...ALONGSIDE], { cwd: ROOT, stdio: 'pipe' });
   servers.shipped = await serveDist({ dir: dirs.shipped });
   servers.light = await serveDist({ dir: dirs.light });
   launched = await launchBrowser();
@@ -526,7 +529,7 @@ describe('the world on the page', () => {
     await step(1);
     const turned = await state();
     expect(turnBetween(before, turned)).toBeCloseTo(-100 * E.desktopMouseDegreesPerPixel, 9);
-    // And 20 pixels up tilts the head up: it looks higher than level.
+    // And 20 pixels up tilts the head up: it looks higher than straight ahead.
     expect(turned.walker.head.q).not.toEqual(before.walker.head.q);
     await step(1);
     expect(turnBetween(turned, await state())).toBeCloseTo(0, 9);
@@ -571,6 +574,119 @@ describe('the world on the page', () => {
 });
 
 /** Makes the graphics side report one refused call, once, after the page has started. */
+// The headset emulator (iwer, a dev dependency) is put into the page by the browser's driver before the page's
+// own code runs, so the page these tests enter is the page as it is built: no file of a site holds the emulator
+// (tests/core/site.test.mjs measures that on the site as it ships). Every run below is an emulator run.
+// The browser of the tests has a WebXR of its own with no device behind it; the emulator is installed over it.
+const EMULATOR = `${readFileSync(rootPath('node_modules', 'iwer', 'build', 'iwer.min.js'), 'utf8')}
+;window.emulator = new IWER.XRDevice(IWER.metaQuest3); window.emulator.installRuntime({ forceInstall: true });`;
+
+describe('the page in the headset emulator', () => {
+  test('an emulator run: a session is entered, and the head, a hand, a squeeze and the sticks become the inputs of a tick', async () => {
+    const { page, said } = await openAt({ mode: 'capture', tier: 'rough', scene: 'world', device: 'headset' }, EMULATOR, SIZE, 'light');
+    const state = () => page.evaluate(() => window.showcase.state());
+    const step = (ticks) => page.evaluate((t) => window.showcase.step(t), ticks);
+    const device = async () => (await page.evaluate(() => window.showcase.info())).world.device;
+    // The emulator's next frames, read by the page: asked of the page, never slept for.
+    const seen = async () => {
+      const from = (await device()).frames;
+      await waitOnPage(page, (n) => window.showcase.info().world.device.frames >= n + 2, from);
+    };
+    const E = CONFIG.engine;
+    const T = CONFIG.walk.turn;
+    const turnBetween = (a, b) => ((((b.walker.rig.yawDeg - a.walker.rig.yawDeg) % 360) + 540) % 360) - 180;
+
+    expect(await device()).toMatchObject({ name: 'headset', used: false, inSession: false, drawnInto: false });
+    // Before a session the walker stands.
+    await step(3);
+    expect((await state()).walker.rig.p).toEqual([0, 0, 0]);
+
+    // The emulator's head and right controller are set, and the session is entered.
+    await page.evaluate(() => {
+      const e = window.emulator;
+      e.primaryInputMode = 'controller';
+      e.position.set(0.1, 1.5, 0.05);
+      e.controllers.right.position.set(0.25, 1.1, -0.4);
+      e.controllers.left.position.set(-0.25, 1.0, -0.3);
+    });
+    expect(await page.evaluate(() => window.showcase.enterHeadset())).toMatchObject({ inSession: true, drawnInto: false });
+    await seen();
+    expect(await device()).toMatchObject({ used: true, inSession: true });
+    await step(1);
+    const entered = await state();
+    const near = (got, want, digits = 5) => got.forEach((v, i) => expect(v).toBeCloseTo(want[i], digits));
+    // The head of the state is where the emulator has it, and each hand is at its controller: the grip of a
+    // controller sits a little off the point the emulator places, so the hands are held to 5 cm here and to
+    // the exact move below.
+    near(entered.walker.head.p, [0.1, 1.5, 0.05]);
+    near(entered.walker.hands.main.p, [0.25, 1.1, -0.4], 1);
+    near(entered.walker.hands.other.p, [-0.25, 1.0, -0.3], 1);
+    expect(entered.walker.grip.main).toBe(false);
+    expect(entered.walker.rig.p).toEqual([0, 0, 0]);
+
+    // The head and the hand are moved: the state follows them at the next tick, and the rig stays.
+    await page.evaluate(() => {
+      window.emulator.position.set(-0.2, 1.2, 0);
+      window.emulator.controllers.right.position.set(0.3, 0.9, -0.55);
+    });
+    await seen();
+    await step(1);
+    const moved = await state();
+    near(moved.walker.head.p, [-0.2, 1.2, 0]);
+    const by = [0.3 - 0.25, 0.9 - 1.1, -0.55 - -0.4];
+    near(moved.walker.hands.main.p, entered.walker.hands.main.p.map((v, i) => v + by[i]));
+    near(moved.walker.hands.other.p, entered.walker.hands.other.p);
+    expect(moved.walker.rig.p).toEqual([0, 0, 0]);
+
+    // A squeeze past engine.headsetGripClosed01 closes the main hand; let go, it opens.
+    await page.evaluate(() => window.emulator.controllers.right.updateButtonValue('squeeze', 1));
+    await seen();
+    await step(1);
+    expect((await state()).walker.grip.main).toBe(true);
+    expect((await state()).walker.grip.other).toBe(false);
+    await page.evaluate(() => window.emulator.controllers.right.updateButtonValue('squeeze', 0));
+    await seen();
+    await step(1);
+    expect((await state()).walker.grip.main).toBe(false);
+
+    // The other hand's stick, pushed away, walks: the tick of src/walk/ moves the walker, one second of ticks.
+    const from = await state();
+    await page.evaluate(() => window.emulator.controllers.left.updateAxes('thumbstick', 0, -1));
+    await seen();
+    await step(HZ);
+    await page.evaluate(() => window.emulator.controllers.left.updateAxes('thumbstick', 0, 0));
+    await seen();
+    const walked = await state();
+    expect(walked.walker.rig.p[2] - from.walker.rig.p[2]).toBeCloseTo(0 - CONFIG.walk.walkSpeedMps, 6);
+    expect(walked.walker.rig.p[0]).toBeCloseTo(from.walker.rig.p[0], 6);
+    await step(5);
+    expect((await state()).walker.rig.p).toEqual(walked.walker.rig.p);
+
+    // The main hand's stick, flicked right, turns as walk.turn has it: one snap a flick, however long it is held.
+    expect(T.headset).toBe('snap');
+    expect(Math.abs(1)).toBeGreaterThanOrEqual(E.headsetSnapStick01);
+    const before = await state();
+    await page.evaluate(() => window.emulator.controllers.right.updateAxes('thumbstick', 1, 0));
+    await seen();
+    await step(10);
+    const turned = await state();
+    expect(turnBetween(before, turned)).toBeCloseTo(0 - T.snapDegrees, 9);
+    await page.evaluate(() => window.emulator.controllers.right.updateAxes('thumbstick', 0, 0));
+    await seen();
+    await step(2);
+    expect(turnBetween(turned, await state())).toBeCloseTo(0, 9);
+
+    expect(await page.evaluate(() => window.showcase.leaveHeadset())).toEqual({ inSession: false });
+    expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
+  });
+
+  test('in a browser with no WebXR the page has no session to enter, and says so', async () => {
+    const { page } = await openAt({ mode: 'capture', tier: 'rough', scene: 'world', device: 'headset' }, 'delete Navigator.prototype.xr;', SIZE, 'light');
+    const error = await page.evaluate(() => window.showcase.enterHeadset().then(() => null, (e) => String(e.message)));
+    expect(error).toMatch(/no WebXR/);
+  });
+});
+
 function refuseOneCall() {
   const real = WebGL2RenderingContext.prototype.getError;
   window.refuseNext = false;

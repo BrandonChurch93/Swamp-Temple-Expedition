@@ -21,7 +21,13 @@ import { shownFrameText, shownFrameTimer } from './frame-times.ts';
 import { hostLines, readHost } from './host.ts';
 import { fittedSize, windowBuffer } from './window.ts';
 import { attachDesktop, DesktopDevice, keyLines } from './desktop.ts';
+import { enterSession, HeadsetDevice } from './headset.ts';
+import type { TickInputs } from '../walk/contract.ts';
 import { checkWritten, WorldRun, type WorldSeam, type WrittenInput } from './world.ts';
+
+/** The devices the address can ask for (`device`). */
+const DEVICES: readonly string[] = ['desktop', 'headset'];
+const HEADSET_NOT_BUILT = 'The headset is built as far as its inputs: a session is entered by enterHeadset() through WebXR itself, and what it tracks makes the ticks. Nothing is drawn into the session, no button offers it, and @iwsdk/core is not in its way yet.';
 
 export type Mode = 'live' | 'autopilot' | 'capture' | 'probe';
 export const MODES: readonly Mode[] = ['live', 'autopilot', 'capture', 'probe'];
@@ -275,8 +281,22 @@ export async function startShowcase(o: StartOptions): Promise<void> {
   // The desktop's mouse and keys, where the walker walks the world himself: in live, or where the address asks
   // for them (`device=desktop`, which also takes the mouse as it moves, without the page holding it: the tests).
   const deviceAsked = params.get('device');
-  if (deviceAsked !== null && deviceAsked !== 'desktop') note(`device "${deviceAsked}" is not a device (desktop); ${mode === 'live' ? 'using "desktop".' : 'using none.'}`);
-  const desktop = drawsWorld && (mode === 'live' || deviceAsked === 'desktop')
+  if (deviceAsked !== null && !DEVICES.includes(deviceAsked)) note(`device "${deviceAsked}" is not a device (${DEVICES.join(', ')}); ${mode === 'live' ? 'using "desktop".' : 'using none.'}`);
+  // The headset, where the address asks for it (`device=headset`): its session is entered by enterHeadset(), and
+  // what the session tracks makes the ticks. Nothing is drawn into the session yet (./headset.ts, the head comment).
+  const headset = drawsWorld && deviceAsked === 'headset'
+    ? new HeadsetDevice({
+        turn: config.walk.turn.headset,
+        snapDegrees: config.walk.turn.snapDegrees,
+        smoothDegreesPerSecond: config.walk.turn.smoothDegreesPerSecond,
+        tickHz: config.clock.tickHz,
+        stickDeadZone01: config.engine.headsetStickDeadZone01,
+        snapStick01: config.engine.headsetSnapStick01,
+        gripClosed01: config.engine.headsetGripClosed01,
+      })
+    : null;
+  let session: { leave(): Promise<void> } | null = null;
+  const desktop = drawsWorld && !headset && (mode === 'live' || deviceAsked === 'desktop')
     ? new DesktopDevice({
         eyeHeightM: config.walk.eyeHeightM,
         mouseDegreesPerPixel: config.engine.desktopMouseDegreesPerPixel,
@@ -304,6 +324,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     // from a device once it is in the walker's hands (./desktop.ts): from its first key or move of the mouse.
     clock.onTick(() => {
       if (desktop && desktop.touched) run!.drive(desktop.take() as unknown);
+      else if (headset && headset.touched) run!.drive(headset.take(seam!.still(run!.state) as TickInputs) as unknown);
       else run!.goTo(run!.tick + 1);
     });
   }
@@ -318,6 +339,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
       ...rest,
       look: 'The world is drawn grey: every thing in it is a stand-in, plain and unlit, flagged in the list it is drawn from. No material, light, water or fog of the world is built.',
       performer: 'The performer (src/perform/) is not built: autopilot plays the list of inputs it is given, and with none the walker stands.',
+      headset: HEADSET_NOT_BUILT,
       ...(seam!.drawings.length === 0 ? { things: 'No folder hands over a thing to draw yet (no draw.ts under src/scenes/, src/creatures/ or src/hands/): the world is empty.' } : {}),
     };
   };
@@ -356,7 +378,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
           drawings: seam ? [...seam.drawings] : [],
           reachedBy: { world: 'scene=world', testscene: 'scene=testscene' },
           // The device whose mouse and keys make the ticks once it is used, and the lines of its keys.
-          device: desktop ? { name: 'desktop', used: desktop.touched, keys: keyLines() } : null,
+          device: desktop ? { name: 'desktop', used: desktop.touched, keys: keyLines() } : headset ? { name: 'headset', used: headset.touched, inSession: session !== null, frames: headset.frames, drawnInto: false } : null,
           byDefault: { live: seam !== null && seam.drawings.length > 0 ? 'world' : 'testscene', autopilot: seam !== null && seam.drawings.length > 0 ? 'world' : 'testscene', capture: 'testscene', probe: 'testscene' },
         },
         hashes: {
@@ -493,7 +515,23 @@ export async function startShowcase(o: StartOptions): Promise<void> {
       });
     },
 
-    /** For tests: the clock stops following real time and is stepped that many ticks. */
+    /**
+     * Enters an immersive session through WebXR; from its first frame what it tracks makes the ticks. Nothing is
+     * drawn into the session yet, and no button of the page offers it: the headset is not built past its inputs.
+     */
+    async enterHeadset(): Promise<Record<string, unknown>> {
+      if (!headset) throw new Error('No headset stands behind this page: open it with scene=world and device=headset.');
+      if (!session) session = await enterSession(headset, renderer!.renderer.getContext() as WebGL2RenderingContext);
+      return { inSession: true, drawnInto: false, note: HEADSET_NOT_BUILT };
+    },
+
+    /** Leaves the session entered by enterHeadset(). */
+    async leaveHeadset(): Promise<Record<string, unknown>> {
+      if (session) await session.leave();
+      session = null;
+      return { inSession: false };
+    },
+
     step(ticks: number): Record<string, unknown> {
       clock.step(ticks);
       return { tick: tickNow(), seconds: secondsNow() };

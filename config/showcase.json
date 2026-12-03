@@ -25,7 +25,7 @@
     "desktopMouseDegreesPerPixel": 0.12,
     "desktopMouseDegreesPerPixelNote": "On a desktop, how far the view turns or tilts for one pixel the mouse moves, in degrees: a hand's width of mouse travel (about 750 pixels) turns the walker a quarter of the way round.",
     "desktopPitchLimitDegrees": 85,
-    "desktopPitchLimitDegreesNote": "On a desktop, how far up or down from level the mouse can tilt the head, and how far a hand can be aimed away from the view, in degrees: short of straight up, where left and right lose their meaning.",
+    "desktopPitchLimitDegreesNote": "On a desktop, how far up or down from straight ahead the mouse can tilt the head, and how far a hand can be aimed away from the view, in degrees: short of straight up, where left and right lose their meaning.",
     "desktopLoweredHeadM": 0.6,
     "desktopLoweredHeadMNote": "On a desktop, the height of the head above the floor while the key that lowers it is held, in metres: a crouch, under the surface where the water is waist-deep.",
     "desktopHandSideM": 0.22,
@@ -41,7 +41,13 @@
     "windowResizeRestMs": 150,
     "windowResizeRestMsNote": "How long the size of the window must rest before the picture's buffers are made anew at it, in milliseconds: longer than the gap between two steps of a drag, shorter than a wait that is felt.",
     "probeFramesCount": 12,
-    "probeFramesCountNote": "How many frames the probe times after its two warm-up frames, before it writes the median: enough for a median that one slow frame does not move, few enough that a machine drawing in software is done in under a minute."
+    "probeFramesCountNote": "How many frames the probe times after its two warm-up frames, before it writes the median: enough for a median that one slow frame does not move, few enough that a machine drawing in software is done in under a minute.",
+    "headsetStickDeadZone01": 0.15,
+    "headsetStickDeadZone01Note": "In a headset, the share of a controller stick's travel from its rest inside which it counts as at rest: a worn stick does not walk or turn the walker by itself, and a snap turn is armed again once the stick is back inside it.",
+    "headsetSnapStick01": 0.6,
+    "headsetSnapStick01Note": "In a headset, how far the stick of the main hand must be pushed to a side, as a share of its travel, for one snap turn of walk.turn.snapDegrees: a flick and not a lean.",
+    "headsetGripClosed01": 0.5,
+    "headsetGripClosed01Note": "In a headset, how far a controller's squeeze or a tracked hand's pinch must be closed, from 0 to 1, for the hand to count as closed: half way."
   },
   "hold": {
     "liftedWords": "Brandon, Dec 2, 2026, 10:50 AM MT: \"Awesome, yeah everything you just said sounds great to me. Let's get the models to work on this as soon as you're done with the plan.\" It answers the manager's reply of about 10:47 AM MT to his message of 10:42 AM MT, which reads, whole, in its three paragraphs: \"For the sound on 11 labs, don't forget on model v4 were able to put brackets and explain the sounds like [this]\" \"I think I'm OK with a 15,000 budget each. But I think we need to have a sound test upfront probably wants the first like a couple thousand tokens are spent. They can put together videos of the sound effects and I can listen to them before proving more budget spend so I think we need like a beginning cap of like two or 3000 and then once that sounds good and as approved then they get access to the full 15,000 to finish the project.\" \"I noticed that the chats aren't actually working? Is that because you're still riding the plan?\" The manager's reply began, in the manager's own words: \"Yes, that is the reason. The two project chats finished their part last night (pictures and maps) and have nothing to build from until the plan is final. The plans are written as drafts here and were checked through the night. They stay drafts under your hold from yesterday, and each build starts on your word.\" His answer names the plan and asks for the builds to begin once it is done: that is his word lifting the hold. The manager's read-back to him, 10:50 to 10:53 AM MT, the manager's own words: \"Your hold on the final plans is lifted.\" He has not answered the read-back, and silence is not his yes. So the opener he pastes says it too (kit/10-KICKOFF.md, Start the build: The hold on the final plan is lifted.), and his paste is his word for it.",

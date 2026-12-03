@@ -50,8 +50,8 @@ describe('the cut of the config that the page carries', () => {
     const strings: string[] = [];
     walk(cut, 'config', keys, strings);
     expect(keys.filter((k) => /note|words|url|address|chat|prompt/i.test(k.split('.').pop()!))).toEqual([]);
-    // The strings it holds: the name of the showcase, the browser feature a headset needs, the final resolution, and the ids of the views.
-    expect(strings.filter((s) => !s.startsWith('config.views.'))).toEqual([`config.name=${whole.name}`, `config.host.xrCheck=${whole.host.xrCheck}`, `config.film.finalResolution=${whole.film.finalResolution}`]);
+    // The strings it holds: the name of the showcase, the browser feature a headset needs, the final resolution, the way a headset turns, and the ids of the views.
+    expect(strings.filter((s) => !s.startsWith('config.views.')).sort()).toEqual([`config.name=${whole.name}`, `config.host.xrCheck=${whole.host.xrCheck}`, `config.film.finalResolution=${whole.film.finalResolution}`, `config.walk.turn.headset=${whole.walk.turn.headset}`].sort());
     const text = JSON.stringify(cut);
     expect(text).not.toMatch(/https?:|www\.|perplexity|elevenlabs|github|brandon|["“”]\s*:\s*"[^"]{120,}/i);
     expect(text.length).toBeLessThan(2500);

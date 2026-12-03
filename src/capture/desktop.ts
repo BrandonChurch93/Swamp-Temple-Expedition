@@ -8,6 +8,7 @@
 // they lie the same on every layout. DESKTOP_KEYS below is the one list of them: the page shows it, and the
 // lines for README.md are the same lines.
 import type { HandName, Pose, Quat, TickInputs, Vec3 } from '../walk/contract.ts';
+import { MAIN_HAND_SIDE } from './hand-side.ts';
 
 /** The numbers of the desktop, from `walk` and `engine` in config/showcase.json. */
 export interface DesktopNumbers {
@@ -156,8 +157,9 @@ export class DesktopDevice {
   private hand(name: HandName, head: Vec3): Pose {
     const a = this.aim[name];
     const [yaw, pitch] = [a.yawDeg * RAD, clamp(this.pitchDeg + a.pitchDeg, -this.n.pitchLimitDegrees, this.n.pitchLimitDegrees) * RAD];
-    // In the rig's frame -z is ahead, +x the walker's right, +y up. The main hand is the right one.
-    const side = name === 'main' ? this.n.handSideM : -this.n.handSideM;
+    // In the rig's frame -z is ahead, +x the walker's right, +y up. Which side the main hand is on: ./hand-side.ts.
+    const right = (name === 'main') === (MAIN_HAND_SIDE === 'right');
+    const side = right ? this.n.handSideM : -this.n.handSideM;
     const p: Vec3 = [
       head[0] + side - Math.sin(yaw) * Math.cos(pitch) * a.reachM,
       head[1] - this.n.handDownM + Math.sin(pitch) * a.reachM,

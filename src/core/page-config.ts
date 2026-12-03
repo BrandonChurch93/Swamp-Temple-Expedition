@@ -22,7 +22,7 @@ export interface PageConfig {
   };
   tiers: { rough: { samples: number }; preview: { samples: number }; film: { samples: number } };
   film: { fps: number; shutterDegrees: number; finalResolution: string };
-  walk: { eyeHeightM: number; bodyWidthM: number };
+  walk: { eyeHeightM: number; bodyWidthM: number; turn: { headset: string; snapDegrees: number; smoothDegreesPerSecond: number } };
   messages: { readDistanceM: number };
   /** The engine's own numbers (addendum 005, rule 23). */
   engine: {
@@ -44,6 +44,9 @@ export interface PageConfig {
     desktopHandWheelStepM: number;
     windowResizeRestMs: number;
     probeFramesCount: number;
+    headsetStickDeadZone01: number;
+    headsetSnapStick01: number;
+    headsetGripClosed01: number;
   };
   /** The units by id, with the one fact of each that the page reads. */
   units: Record<string, { lookSample: boolean }>;
@@ -93,6 +96,9 @@ export const PAGE_PATHS: Record<string, 'number' | 'string'> = {
   'film.finalResolution': 'string',
   'walk.eyeHeightM': 'number',
   'walk.bodyWidthM': 'number',
+  'walk.turn.headset': 'string',
+  'walk.turn.snapDegrees': 'number',
+  'walk.turn.smoothDegreesPerSecond': 'number',
   'messages.readDistanceM': 'number',
   'engine.standInGreyMiddle01': 'number',
   'engine.standInGreyUp01': 'number',
@@ -112,6 +118,9 @@ export const PAGE_PATHS: Record<string, 'number' | 'string'> = {
   'engine.desktopHandWheelStepM': 'number',
   'engine.windowResizeRestMs': 'number',
   'engine.probeFramesCount': 'number',
+  'engine.headsetStickDeadZone01': 'number',
+  'engine.headsetSnapStick01': 'number',
+  'engine.headsetGripClosed01': 'number',
 };
 
 function isRecord(v: unknown): v is Record<string, unknown> {

@@ -9,6 +9,9 @@ import { ROOT, rootPath } from '../../tools/lib/config.mjs';
 import { cutToPaths, gatherConfigPaths, pathsForFolders } from '../../src/build/page-cut.ts';
 
 const dir = rootPath('out', 'work', 'test-site', 'dist');
+// Two test files build the site at the same time, each into a folder of its own; the bundler would refuse
+// the second build of one project while the first runs, so each build is told that it may run alongside.
+const ALONGSIDE = ['--bypass-lock'];
 
 function filesUnder(at) {
   const out = [];
@@ -38,13 +41,13 @@ const CARRIED = [
 const NOTICES = 'THIRD-PARTY-NOTICES.txt';
 
 beforeAll(() => {
-  execFileSync(process.execPath, [rootPath('node_modules', 'vite', 'bin', 'vite.js'), 'build', '--outDir', dir, '--emptyOutDir', '--logLevel', 'error'], { cwd: ROOT, stdio: 'pipe' });
+  execFileSync(process.execPath, [rootPath('node_modules', 'vite', 'bin', 'vite.js'), 'build', '--outDir', dir, '--emptyOutDir', '--logLevel', 'error', ...ALONGSIDE], { cwd: ROOT, stdio: 'pipe' });
 });
 
 describe('a decoder that ships as a file (addendum 005, rule 12)', () => {
   it('gets its entry and its package\'s text in the notices of the site it ships in, from the bundle\'s own list of files', () => {
     const out = rootPath('out', 'work', 'test-site', 'decoder-dist');
-    execFileSync(process.execPath, [rootPath('node_modules', 'vite', 'bin', 'vite.js'), 'build', '--config', rootPath('tests', 'core', 'decoder-site', 'vite.config.ts'), '--outDir', out, '--emptyOutDir', '--logLevel', 'error'], { cwd: ROOT, stdio: 'pipe' });
+    execFileSync(process.execPath, [rootPath('node_modules', 'vite', 'bin', 'vite.js'), 'build', '--config', rootPath('tests', 'core', 'decoder-site', 'vite.config.ts'), '--outDir', out, '--emptyOutDir', '--logLevel', 'error', ...ALONGSIDE], { cwd: ROOT, stdio: 'pipe' });
     const shipped = readdirSync(join(out, 'assets')).filter((name) => name.endsWith('.wasm'));
     expect(shipped.length).toBe(1);
     const bytes = statSync(join(out, 'assets', shipped[0])).size;
@@ -115,6 +118,27 @@ describe('the built site carries only what the page reads', () => {
       for (const m of f.text.matchAll(/localStorage|sessionStorage|indexedDB/gi)) hits.push(`${f.name}: ${m[0]}`);
     }
     expect(hits).toEqual([]);
+  });
+});
+
+describe('the headset emulator of the tests (iwer, a dev dependency)', () => {
+  it('is in no file of the site: none holds words of the emulator\'s own build, and the notices name neither it nor what it depends on', () => {
+    const emulator = JSON.parse(readFileSync(rootPath('node_modules', 'iwer', 'package.json'), 'utf8'));
+    const itsBuild = readFileSync(rootPath('node_modules', 'iwer', 'build', 'iwer.min.js'), 'utf8');
+    // Words that only the emulator's code holds: the call that installs it, and the names of the device it plays.
+    const words = ['installRuntime', 'Meta Quest 3', 'meta-quest-touch-plus'];
+    for (const word of words) expect(itsBuild, `the emulator's build no longer holds "${word}": choose another word`).toContain(word);
+    const files = built();
+    expect(files.length).toBeGreaterThan(2);
+    const hits = [];
+    for (const f of files) for (const word of words) if (f.text.includes(word)) hits.push(`${f.name}: ${word}`);
+    expect(hits).toEqual([]);
+    const named = [...readFileSync(join(dir, NOTICES), 'utf8').matchAll(/^Package: (.+)$/gm)].map((m) => m[1]);
+    for (const name of [emulator.name, ...Object.keys(emulator.dependencies ?? {})]) expect(named, name).not.toContain(name);
+    // And it is a dependency of the tests only.
+    const own = JSON.parse(readFileSync(rootPath('package.json'), 'utf8'));
+    expect(Object.keys(own.dependencies ?? {})).not.toContain(emulator.name);
+    expect(own.devDependencies[emulator.name]).toBe(emulator.version);
   });
 });
 
