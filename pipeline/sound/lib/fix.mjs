@@ -185,6 +185,18 @@ export function mendSound({ sound, row, steps, options = {}, config }) {
   return { sound: now.sound, row: now.row, done };
 }
 
+// Addendum 005, rule 49: in the videos and in the audio file of the sound test each take plays with
+// one gain, the same for the whole take, that puts its highest peak at elevenlabs.soundTest.reviewPeakDb.
+// That gain is a number for the tool that makes them, for listening alone. It is no fix: nothing is
+// written for it, and no file under the private sound repo's sfx folders changes.
+export function listeningGain(sound, config) {
+  const aim = config.elevenlabs.soundTest.reviewPeakDb;
+  if (!isNumber(aim)) return { refusal: 'the config holds no number for elevenlabs.soundTest.reviewPeakDb' };
+  const peak = peakOf(sound);
+  if (!(peak > 0)) return { refusal: 'the take is silent: no gain puts its peak anywhere' };
+  return { gainDb: aim - db(peak), peakDb: db(peak), aimDb: aim };
+}
+
 // The 16-bit samples of a mended sound, the channels side by side.
 export function pcmOf(sound) {
   const count = sound.channels.length;

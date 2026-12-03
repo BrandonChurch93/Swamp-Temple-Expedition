@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { config, copyOf, cues, firstFormat, prompts, rateOf, workDir } from './helpers.mjs';
-import { FIXES, CAUSE_OPEN, mendSound, rowOfTake, runFix, sourceOf } from '../../pipeline/sound/lib/fix.mjs';
+import { FIXES, CAUSE_OPEN, listeningGain, mendSound, rowOfTake, runFix, sourceOf } from '../../pipeline/sound/lib/fix.mjs';
 import { decodeFile, writeTake } from '../../pipeline/sound/lib/wav.mjs';
 import { checkFile } from '../../pipeline/sound/lib/checks.mjs';
 import { addTake, takeSection } from '../../pipeline/sound/lib/records.mjs';
@@ -182,6 +182,13 @@ describe('turn up (addendum 005, rules 30 and 31)', () => {
     const wider = copyOf();
     wider.elevenlabs.checks.maxTurnUpDb = c.maxTurnUpDb + 6;
     expect(mendSound({ sound: empty, row, steps: ['up'], config: wider }).refusal).toBeUndefined();
+    // The aim is the config's too: another number there, another peak here.
+    const higher = copyOf();
+    higher.elevenlabs.checks.turnUpToPeakDb = c.turnUpToPeakDb + 5;
+    const up = mendSound({ sound: sound(c.peakMinDb - 1), row, steps: ['up'], config: higher });
+    const peak = Math.max(...up.sound.channels[0].map(Math.abs));
+    expect(dbOf(peak)).toBeLessThanOrEqual(c.turnUpToPeakDb + 5);
+    expect(dbOf(peak)).toBeGreaterThan(c.turnUpToPeakDb + 5 - 0.05);
     const none = copyOf();
     delete none.elevenlabs.checks.turnUpToPeakDb;
     expect(mendSound({ sound: sound(c.peakMinDb - 5), row, steps: ['up'], config: none }).refusal).toContain('holds no number');
@@ -331,5 +338,27 @@ describe('join', () => {
   it('refuses a one-shot', () => {
     const sound = decodeFile(keptTake({ bytes: pcm(tone(0.5), { seconds: shotCall.seconds }), call: shotCall }).paths.source);
     expect(mendSound({ sound, row: { type: 'shot', seconds: shotCall.seconds }, steps: ['join'], config }).refusal).toContain('one-shot');
+  });
+});
+
+describe('the one gain for listening (addendum 005, rule 49)', () => {
+  it('is a number that puts the peak at elevenlabs.soundTest.reviewPeakDb, read from the config, and changes no sample and no file', () => {
+    const take = keptTake({ bytes: pcm(tone(0.25), { seconds: shotCall.seconds }), call: shotCall });
+    const bought = readFileSync(take.paths.source);
+    const sound = decodeFile(take.paths.source);
+    const samples = Float32Array.from(sound.channels[0]);
+    const aim = config.elevenlabs.soundTest.reviewPeakDb;
+    const g = listeningGain(sound, config);
+    expect(Math.abs(g.peakDb + g.gainDb - aim)).toBeLessThanOrEqual(1e-9);
+    expect(Math.abs(g.peakDb - dbOf(0.25))).toBeLessThanOrEqual(0.01);
+    const other = copyOf();
+    other.elevenlabs.soundTest.reviewPeakDb = aim - 4;
+    expect(Math.abs(listeningGain(sound, other).gainDb - (g.gainDb - 4))).toBeLessThanOrEqual(1e-9);
+    delete other.elevenlabs.soundTest.reviewPeakDb;
+    expect(listeningGain(sound, other).refusal).toContain('holds no number');
+    expect(listeningGain({ ...sound, channels: [new Float32Array(8)] }, config).refusal).toContain('silent');
+    expect(sound.channels[0]).toEqual(samples);
+    expect(readFileSync(take.paths.source).equals(bought)).toBe(true);
+    expect(existsSync(take.paths.ship)).toBe(false);
   });
 });
