@@ -7,6 +7,7 @@
 // imports no drawing.
 import type { Floor, Shape, System, Vec3, World } from '../../walk/contract.ts';
 import { topOf, turned } from '../../walk/geometry.ts';
+import { beginsWalk } from '../../walk/timing.ts';
 import type { WalkSources } from '../../walk/sources.ts';
 import { buildOf, grown, groundOf, partOf, pointAt, shapeOf, thingOf, type UnitBuild } from '../area.ts';
 import type { ReachOf } from '../reach.ts';
@@ -16,11 +17,8 @@ export const UNIT = 'landing';
 export interface ToolBuild { verb: string; sizeM: number[]; fromTopM: number[]; reachM: number }
 export interface LandingBuild extends UnitBuild { boatFloorPoint: number; tools: Record<string, ToolBuild> }
 
-/**
- * `found`: for each tool of `units.landing.build.tools`, whether it is still where it is found, at the post.
- * `nudged`: whether the bow has met the dock in this walk, and the cue of the start has been set off.
- */
-export interface LandingSlot { found: Record<string, boolean>; nudged: boolean }
+/** For each tool of `units.landing.build.tools`: whether it is still where it is found, at the post. */
+export type LandingSlot = Record<string, boolean>;
 
 const build = (sources: WalkSources) => buildOf<LandingBuild>(sources, UNIT);
 
@@ -56,7 +54,7 @@ export function bowPoint(sources: WalkSources): Vec3 {
   return far(ends[0]) <= far(ends[1]) ? ends[0] : ends[1];
 }
 
-const found = (world: World, tools: Record<string, string>): Record<string, boolean> =>
+const found = (world: World, tools: Record<string, string>): LandingSlot =>
   Object.fromEntries(Object.keys(build(world.sources).tools).map((tool) => [tool, tools[tool] === 'found']));
 
 export const system: System<LandingSlot> = {
@@ -65,19 +63,19 @@ export const system: System<LandingSlot> = {
     const ground = groundOf(sources, UNIT);
     return { ...ground, floors: [...ground.floors, boatFloor(sources)] };
   },
-  // The boat stands at its rest from the first tick (its drifting in is not built): a walk that starts in the
-  // table's first state, before the walker's first act, has the bow meet the dock at its first tick, once.
-  make: (at) => ({ found: found(at.world, at.table.tools), nudged: at.table.at !== at.world.table.first }),
+  make: (at) => found(at.world, at.table.tools),
   step: (slot, tick) => {
-    if (!slot.nudged) for (const cue of tick.world.table.start.cues) tick.cue(cue, bowPoint(tick.world.sources));
+    // The boat stands at its rest from the first tick (its drifting in is not built): the bow meets the dock at
+    // the one tick that begins the walk (src/walk/timing.ts), and at no other.
+    if (beginsWalk(tick.world, tick.before)) for (const cue of tick.world.table.start.cues) tick.cue(cue, bowPoint(tick.world.sources));
     const now = found(tick.world, tick.table().tools);
-    return slot.nudged && Object.keys(now).every((tool) => now[tool] === slot.found[tool]) ? slot : { found: now, nudged: true };
+    return Object.keys(now).every((tool) => now[tool] === slot[tool]) ? slot : now;
   },
 };
 
 export const reach: ReachOf<LandingSlot> = (slot, world) => {
   const post = thingOf(world.sources, UNIT, 'post');
   return Object.entries(build(world.sources).tools)
-    .filter(([tool]) => slot.found[tool])
+    .filter(([tool]) => slot[tool])
     .map(([tool, t]) => ({ unit: UNIT, part: partOf(UNIT, post.name), verb: t.verb, thing: tool, by: 'hands' as const, shape: grown(toolShape(world.sources, tool), t.reachM) }));
 };

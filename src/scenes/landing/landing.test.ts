@@ -38,7 +38,7 @@ describe('the landing', () => {
     for (const stateId of wayStates()) {
       const state = stateIn(UNIT, stateId);
       const found = tools.filter((tool) => tableIn(stateId).tools[tool] === 'found').sort();
-      expect(Object.keys((state.slots[UNIT] as LandingSlot).found).filter((tool) => (state.slots[UNIT] as LandingSlot).found[tool]).sort(), stateId).toEqual(found);
+      expect(Object.keys(state.slots[UNIT] as LandingSlot).filter((tool) => (state.slots[UNIT] as LandingSlot)[tool]).sort(), stateId).toEqual(found);
       // The tools are the hands' to draw in every state (the lead's ruling 5): the scene draws neither.
       expect(toolsDrawn(state), stateId).toEqual([]);
       const reach = reachAt(world, state).filter((r) => r.unit === UNIT);
