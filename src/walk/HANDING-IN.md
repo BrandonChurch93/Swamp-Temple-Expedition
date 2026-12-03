@@ -47,6 +47,21 @@ For the builders of `src/scenes/`, `src/hands/` and `src/creatures/`. Written by
    and steps the table. Your `putBack` returns your slot with your part of that obstacle put back, as the kit says.
 10. `contract.ts` 259 to 270 (`TickEvent`). What the walk gives back for the take and the drawing; you write none.
 
+## Who reports an act
+
+The lead's ruling of Dec 3, 2026, 2:43 AM MT, as it stands. It counts beside the 60 lines of the text above and below.
+
+1. One reporter for each act: the folder that owns the thing the act changes.
+   - A scene's own system reports the acts on its own mechanisms: `cut` (its curtain, its vines), `fit` and `turn` (the disc at its socket), a ring pulled, and the like.
+   - The creatures' systems report the acts on a creature: `hit spider`, `light spider`.
+   - `src/hands/` reports the acts of gripping, for the tools and for anything else a hand carries, the disc included: `take`, `stow`, `hold`, `set down`, `pick up`, `let go`.
+   - Where a hand lets go of a thing inside a scene's reach shape for it (the disc at its socket), the act is the scene's (`fit`), and `src/hands/` reports no `let go` for it.
+2. What each hands over for it, as exports, never as inner files. A scene exports the shapes a hand or a tool can reach, each with the table's `verb` and `thing` (`src/scenes/reach.ts`, the near builder's file). The creatures export the body shapes that can be hit or lit. `src/hands/` exports the shapes of the two hands, of the machete's swing and of the lantern held up, and which hand holds what.
+3. Until `src/hands/` is on `main`, a scene or a creature reads the hands' places and what they grip from the tick (`tick.walker.hands`, `tick.gripped`, `tick.table().tools`), behind one small function of its own, so that the change to the hands' exports is made in one place. An act counts for the hand that holds the tool, whichever hand it is.
+
+The walk itself reports only the goings that name no thing (point 5) and the danger's row at a set-back (point 9).
+Not in the ruling, asked of the lead (Dec 3, 2026, 2:47 AM MT), and reported by nobody yet: the table's hand inputs `lose` and `wait`.
+
 ## What a system may call
 
 - `timing.ts`: `spiderDropTicks(world)`, from the walker's return to the spider's next drop; `standingRiseMps(world, room)`

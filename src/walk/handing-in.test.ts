@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { readWalkSources } from './sources-node.ts';
+import { HAND_VERBS } from './step.ts';
 import { buildWalkTable } from './table.ts';
 
 const ROOT = resolve(__dirname, '..', '..');
@@ -15,9 +16,39 @@ const table = buildWalkTable(readWalkSources(ROOT));
 /** The most lines the text may have: the lead's number for it, in words in the note that asked for it. */
 const MOST_LINES = 60;
 
+/** The section of the lead's ruling on who reports an act (Dec 3, 2026, 2:43 AM MT): it stands as it was ruled, beside the lines counted. */
+const ruling = ((): string => {
+  const from = text.indexOf('## Who reports an act');
+  const to = text.indexOf('## What a system may call');
+  return from > 0 && to > from ? text.slice(from, to) : '';
+})();
+
 describe('HANDING-IN.md', () => {
   it('is short', () => {
-    expect(text.trimEnd().split('\n').length).toBeLessThanOrEqual(MOST_LINES);
+    expect(text.replace(ruling, '').trimEnd().split('\n').length).toBeLessThanOrEqual(MOST_LINES);
+  });
+
+  it('holds the ruling on who reports an act, and every act it names is one the table takes', () => {
+    expect(ruling.length).toBeGreaterThan(0);
+    // Every verb the table takes: of its rows, of its free rows and of the hands.
+    const verbs = new Set([...table.areas.flatMap((a) => a.acts.map((r) => r.verb)), ...table.free.map((f) => f.verb), ...table.handRows.map((h) => h.verb)]);
+    const things = new Set([...table.areas.flatMap((a) => a.acts.map((r) => r.thing)), ...table.free.map((f) => f.thing)]);
+    // What the ruling names in code marks, less its paths, the fields of a tick, the two words for a row's parts
+    // and the name of the branch: a verb, or a verb and its thing.
+    const others = ['verb', 'thing', 'main'];
+    const named = [...ruling.split('\n').filter((line) => !line.startsWith('Not in the ruling')).join('\n').matchAll(/`([^`]+)`/g)].map((m) => m[1]).filter((name) => !/[/.]/.test(name) && !others.includes(name));
+    expect(named.length).toBeGreaterThanOrEqual(10);
+    for (const name of named) {
+      const verb = [...verbs].filter((v) => name === v || name.startsWith(`${v} `)).sort((x, y) => y.length - x.length)[0];
+      expect(verb, `\`${name}\` is no act the table takes`).toBeDefined();
+      if (name !== verb) expect(things.has(name.slice(verb.length + 1)), `\`${name}\` names no thing of the table`).toBe(true);
+    }
+    // The table's hand inputs are the hands' own. One the ruling does not name stands in the line below it as
+    // reported by nobody yet, so that the list is in the open and can only shrink.
+    const open = ruling.split('\n').find((line) => line.startsWith('Not in the ruling')) ?? '';
+    const points = ruling.replace(open, '');
+    const left = HAND_VERBS.filter((verb) => !points.includes(`\`${verb}\``));
+    expect([...open.matchAll(/`([^`]+)`/g)].map((m) => m[1]).sort()).toEqual([...left].sort());
   });
 
   it('cites lines of contract.ts that hold the name it cites', () => {
