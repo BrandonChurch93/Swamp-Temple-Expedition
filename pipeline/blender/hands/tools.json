@@ -117,15 +117,43 @@
      "note": "the cutting edge worn bare and bright",
      "by": "worn",
      "colour": [
-      0.62,
-      0.62,
-      0.61
+      0.74,
+      0.74,
+      0.73
      ],
      "rough": 0.3,
      "metal": 1.0,
      "perMetre": 1.0,
-     "from": 0.15,
-     "to": 0.9
+     "from": 0.1,
+     "to": 0.8
+    },
+    {
+     "note": "dark flecks left in the bare edge, as T-A shows it: the bright band is speckled, not clean",
+     "colour": [
+      0.07,
+      0.072,
+      0.08
+     ],
+     "rough": 0.6,
+     "metal": 0.8,
+     "perMetre": 170.0,
+     "detail": 9.0,
+     "from": 0.6,
+     "to": 0.7
+    },
+    {
+     "note": "specks of rust over the bare edge too",
+     "colour": [
+      0.2,
+      0.09,
+      0.045
+     ],
+     "rough": 0.9,
+     "metal": 0.15,
+     "perMetre": 75.0,
+     "detail": 9.0,
+     "from": 0.66,
+     "to": 0.74
     }
    ]
   },
