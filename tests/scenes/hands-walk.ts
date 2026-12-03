@@ -14,6 +14,7 @@ import { configPaths } from '../../src/scenes/config-paths.ts';
 import { cutBuildOf, cutRow, type CutSlot } from '../../src/scenes/cut.ts';
 import { discRows, rollTicks, socketShape, UNIT as GATE, type GateBuild, type GateSlot } from '../../src/scenes/gate/system.ts';
 import { systems as sceneSystems } from '../../src/scenes/systems.ts';
+import { handThroughRow } from '../../src/scenes/water.ts';
 import type { HandName, System, TickContext, TickEvent, TickInputs, Vec3, World, WorldState } from '../../src/walk/contract.ts';
 import { headingOf, turned } from '../../src/walk/geometry.ts';
 import { makeState, makeWorld, stillInputs } from '../../src/walk/state.ts';
@@ -30,15 +31,21 @@ export const BOTH: readonly HandName[] = ['main', 'other'];
 /** An act that names a thing, as a system reported it. */
 export interface Told { by: string; tick: number; input: Input; ok: boolean }
 
-/** Systems with every act that names a thing written down: who reported it, at which tick, and whether the table held it. */
-function spied(systems: readonly System[], log: Told[]): System[] {
+/**
+ * Systems with every act that names a thing written down: who reported it, at which tick, and whether the table held it.
+ * The hand drawn through the water (src/scenes/water.ts) changes no state and may go with any act under a surface: it is
+ * written down in a list of its own.
+ */
+function spied(systems: readonly System[], log: Told[], through: Told[]): System[] {
   return systems.map((system) => ({
     ...system,
     step: (slot: unknown, t: TickContext) => system.step(slot, {
       ...t,
       act: (input, where) => {
         const said = t.act(input, where);
-        if (input.thing !== undefined) log.push({ by: system.name, tick: t.tick, input, ok: said.ok });
+        const row = handThroughRow(t.world);
+        if (row !== undefined && input.verb === row.verb && input.thing === row.thing) through.push({ by: system.name, tick: t.tick, input, ok: said.ok });
+        else if (input.thing !== undefined) log.push({ by: system.name, tick: t.tick, input, ok: said.ok });
         return said;
       },
     }),
@@ -98,6 +105,8 @@ interface Aim { yawDeg: number; pitchDeg: number; notches: number }
 /** A walk of the near half: the state, stepped a tick at a time, the hands kept where the walker carries them. */
 export class Walk {
   readonly log: Told[] = [];
+  /** Each time a hand was drawn through the water. */
+  readonly through: Told[] = [];
   readonly events: TickEvent[] = [];
   readonly of: World;
   now: WorldState;
@@ -125,7 +134,7 @@ export class Walk {
 
   constructor(options: Options = {}) {
     this.options = options;
-    this.of = makeWorld(sources, spied(options.page ? gatherSystems() : [...sceneSystems, ...handSystems], this.log));
+    this.of = makeWorld(sources, spied(options.page ? gatherSystems() : [...sceneSystems, ...handSystems], this.log, this.through));
     this.now = makeState(this.of, SEED, NEAR[0]);
     this.carry = { main: { at: this.rest('main'), closed: false, resting: true }, other: { at: this.rest('other'), closed: false, resting: true } };
     if (options.desk) this.desk = new DesktopDevice(this.numbers);
