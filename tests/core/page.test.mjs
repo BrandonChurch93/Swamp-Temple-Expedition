@@ -1197,6 +1197,106 @@ describe('the world on the page', () => {
     expect(bare.camera).toEqual(before.camera);
   });
 
+  test('a still of a view that names a state is drawn of the world in that state: made anew from the state\'s preset, at its tick; the page\'s own run stands as it was after it; a state that cannot be reached stops the still', async () => {
+    const { stripGlb, STRIP } = await import('./small-world/glb.mjs');
+    const { PUBLIC_DIR, MODEL_ENDING } = await import('../../src/core/models.ts');
+    const { MODEL_WORD, BONE_WITH_TICK, VIEW_STATE } = await import('./small-world/small-world.ts');
+    const folder = join(...PUBLIC_DIR.split('/'), 'test-state');
+    mkdirSync(join(dirs.light, folder), { recursive: true });
+    writeFileSync(join(dirs.light, folder, `skinned${MODEL_ENDING}`), stripGlb({ colour: [0.2, 0.9, 0.3] }));
+    const [far, dome] = CONFIG.look.lightGroups;
+    // A strip whose second bone bends with the tick: a picture of it tells the tick it was drawn at.
+    const strip = { [MODEL_WORD.key]: `${PUBLIC_DIR}/test-state/skinned${MODEL_ENDING}`, [MODEL_WORD.bones]: `${STRIP.bones[1]}:${BONE_WITH_TICK}`, [MODEL_WORD.far]: far, [MODEL_WORD.dome]: dome };
+    const view = Object.keys(CONFIG.views)[0];
+    const frameOfState = 3;
+    const tick = frameOfState * CONFIG.clock.tickHz / CONFIG.clock.captureFps;
+    expect(Number.isInteger(tick) && tick > 0).toBe(true);
+    // On one fresh page: the first frame of a take, the still of the view, the same frame again, and the frame of the state's tick.
+    const drawn = async (query) => {
+      const { page } = await worldPage({ ...strip, ...query });
+      return page.evaluate(async ({ view, preset, frameOfState }) => {
+        const bytes = () => window.showcase.pixels().base64;
+        await window.showcase.loadTake({ preset, frames: frameOfState + 1, inputs: [] });
+        await window.showcase.frame(0);
+        const before = bytes();
+        const tickBefore = window.showcase.state().tick;
+        let record = null;
+        let refused = null;
+        let still = null;
+        try {
+          record = await window.showcase.still(view);
+          still = bytes();
+        } catch (error) {
+          refused = String(error.message);
+        }
+        const tickAfter = window.showcase.state().tick;
+        await window.showcase.frame(0);
+        const after = bytes();
+        await window.showcase.frame(frameOfState);
+        return { before, record, refused, still, after, later: bytes(), tickBefore, tickAfter };
+      }, { view, preset: START_PRESET, frameOfState });
+    };
+    const stated = await drawn({ [VIEW_STATE]: `${view}:${START_PRESET}:${tick}` });
+    // The still is the world at the state's tick, not at the page's: the very bytes of the take's frame at that tick.
+    expect(stated.refused).toBeNull();
+    expect(stated.record.state).toEqual({ preset: START_PRESET, tick });
+    expect(stated.record.tick).toBe(tick);
+    expect(stated.record.note).toContain(`the preset "${START_PRESET}" with the config's seed and no inputs, at tick ${tick}`);
+    expect(stated.later).not.toBe(stated.before);
+    expect(stated.still).toBe(stated.later);
+    // And the page's own run is where it was: its tick, and its frame, the same bytes as before the still.
+    expect(stated.tickBefore).toBe(0);
+    expect(stated.tickAfter).toBe(0);
+    expect(stated.after).toBe(stated.before);
+    // A view that names no state is drawn of the world as it stands, and its record says so.
+    const unstated = await drawn({});
+    expect(unstated.record.state).toBeNull();
+    expect(unstated.record.note).toContain('names no state');
+    expect(unstated.still).toBe(unstated.before);
+    expect(unstated.before).toBe(stated.before);
+    // No still is drawn of another state in the place of one that cannot be reached.
+    const nowhere = await drawn({ [VIEW_STATE]: `${view}:nowhere:${tick}` });
+    expect(nowhere.record).toBeNull();
+    expect(nowhere.refused).toMatch(/names the preset "nowhere" for its state, which is not a preset/);
+    expect(nowhere.after).toBe(stated.before);
+    const unread = await drawn({ [VIEW_STATE]: `${view}:${START_PRESET}:soon` });
+    expect(unread.refused).toMatch(/The state of the view .* cannot be read: the tick of its `state` is null, no whole number of 0 or more/);
+  });
+
+  test('on the site as it ships, every view of the config that names a state is drawn in it, from its camera, and is not blind: no one part fills most of its frame', async () => {
+    // What "most of a frame" is here: a camera that stands behind one stand-in sees that part and little else.
+    const MOST_OF_A_FRAME = 0.5;
+    const stated = Object.entries(CONFIG.views).filter(([, described]) => described.state);
+    // The views the look sample is judged by name one: its camera stands behind the vine curtain until the walker has cut it.
+    const [sample] = Object.entries(CONFIG.units).find(([, unit]) => unit.lookSample === true);
+    const judged = Object.entries(CONFIG.views).filter(([, described]) => described.unit === sample && CONFIG.keys[described.beside]).map(([name]) => name);
+    for (const view of judged) expect(stated.map(([name]) => name), view).toContain(view);
+    // In the view of the parts, where every part has one colour of its own and nothing is black but the empty frame.
+    const { page, said } = await worldPage({ view: 'ids' }, 'shipped');
+    for (const [view, described] of stated) {
+      const got = await page.evaluate(async (view) => {
+        const record = await window.showcase.still(view);
+        return { record, base64: window.showcase.pixels().base64, tick: window.showcase.state().tick, preset: window.showcase.state().preset };
+      }, view);
+      expect(got.record.state, view).toEqual({ preset: described.state.preset, tick: described.state.tick });
+      expect(got.record.tick, view).toBe(described.state.tick);
+      expect(got.record.camera, view).not.toBeNull();
+      // The page's own run is not moved by it.
+      expect(got.tick, view).toBe(0);
+      expect(got.preset, view).toBe(START_PRESET);
+      const rgb = Buffer.from(got.base64, 'base64');
+      const counted = new Map();
+      for (let i = 0; i < rgb.length; i += 3) {
+        const colour = (rgb[i] << 16) | (rgb[i + 1] << 8) | rgb[i + 2];
+        if (colour !== 0) counted.set(colour, (counted.get(colour) ?? 0) + 1);
+      }
+      const most = Math.max(...counted.values()) / (rgb.length / 3);
+      expect(counted.size, view).toBeGreaterThan(2);
+      expect(most, `${view}: one part fills ${most} of the frame`).toBeLessThan(MOST_OF_A_FRAME);
+    }
+    expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
+  });
+
   test('the look reaches the drawer through one hook: it is handed the picture, the frame and the drawer\'s group, draws the sample and its own views, dresses a model and grades the frame', async () => {
     const { sheetGlb } = await import('./small-world/glb.mjs');
     const { PUBLIC_DIR, MODEL_ENDING } = await import('../../src/core/models.ts');

@@ -16,10 +16,27 @@ export interface ViewCamera {
   vfovDeg: number;
 }
 
-/** The cameras of the views that have one in the layout, by the view's name; and, for a view that names a key and has none, why. */
+/**
+ * The state a judged view is drawn in, the state its picture shows (`views.<view>.state` of the config; the
+ * lead's ruling of 10:04 AM MT, Dec 3, 2026): the world made anew from a preset, with the config's seed and no
+ * inputs, at a tick after it. A view that names none is drawn of the world as it stands.
+ */
+export interface ViewState {
+  /** A name of the page's list of presets (src/capture/presets.ts). */
+  preset: string;
+  /** How many ticks after the preset is entered: a whole number, 0 or more. */
+  tick: number;
+}
+
+/**
+ * The cameras of the views that have one in the layout, by the view's name; and, for a view that names a key and
+ * has none, why. With them, the states of the views that name one; and, for a view whose `state` cannot be read, why.
+ */
 export interface ViewCameras {
   cameras: Record<string, ViewCamera>;
   without: Record<string, string>;
+  states: Record<string, ViewState>;
+  statesWithout: Record<string, string>;
 }
 
 const minus = (a: Vec3, b: Vec3): Vec3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];

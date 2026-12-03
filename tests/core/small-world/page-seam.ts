@@ -6,7 +6,8 @@ import type { PageConfig } from '../../../src/core/page-config.ts';
 import type { FolderDrawing } from '../../../src/core/draw.ts';
 import { seamFrom } from '../../../src/capture/walked.ts';
 import type { WorldSeam } from '../../../src/capture/world.ts';
-import { MODEL_WORD, RIG_WORD, SMALL_RIG, VIEW_CAMERAS, smallModel, smallRig, smallWorld } from './small-world.ts';
+import { viewCameras as readViews } from '../../../src/build/view-cameras.ts';
+import { MODEL_WORD, RIG_WORD, SMALL_RIG, VIEW_CAMERAS, VIEW_STATE, smallModel, smallRig, smallWorld } from './small-world.ts';
 import { LOOK_WORD, smallLookOf } from './small-look.ts';
 import { smallSources, smallSystem } from './system.ts';
 
@@ -35,5 +36,11 @@ export async function loadWorld(config: PageConfig): Promise<WorldSeam | null> {
   if (model !== null && !none) drawings.push(smallModel(Object.keys(config.units)[0], model, address.get(MODEL_WORD.piece), address.get(MODEL_WORD.node), address.get(MODEL_WORD.bones)) as FolderDrawing);
   // The small look stands where a model does or a word of its own asks for it; the seam has none otherwise, as the repo has none before src/world/ hands one in.
   const look = model !== null || Object.values(LOOK_WORD).some((word) => address.has(word)) ? smallLookOf(address) : null;
-  return seamFrom(smallSources(sources), [smallSystem(sources.cues[0].id)], drawings, config, rig === RIG_WORD.told ? [SMALL_RIG.slot] : [], look, address.has(VIEW_CAMERAS) ? viewCameras : null);
+  // `cameras` hands the seam the cameras of the judged views, and `state` the state of one view, read as the build reads the config's.
+  const stated = address.get(VIEW_STATE);
+  const [view, preset, tick] = stated === null ? [] : stated.split(':');
+  const { states, statesWithout } = readViews(stated === null ? {} : { views: { [view]: { state: { preset, tick: Number(tick) } } } }, null);
+  const { cameras, without } = address.has(VIEW_CAMERAS) ? viewCameras : { cameras: {}, without: {} };
+  const views = address.has(VIEW_CAMERAS) || stated !== null ? { cameras, without, states, statesWithout } : null;
+  return seamFrom(smallSources(sources), [smallSystem(sources.cues[0].id)], drawings, config, rig === RIG_WORD.told ? [SMALL_RIG.slot] : [], look, views);
 }

@@ -690,9 +690,27 @@ export async function startShowcase(o: StartOptions): Promise<void> {
         // A judged view is drawn from its own camera, as world/layout.json carries it for the picture it is set beside.
         const camera = seam!.viewCameras?.cameras[view] ?? null;
         const lacks = seam!.viewCameras?.without[view] ?? null;
+        // And of the world in the state its picture shows, where the view names one (`views.<view>.state`): made
+        // anew from the state's preset with the config's seed and no inputs, at the state's tick. No still is
+        // drawn of another state in its place: a state that cannot be reached stops the still, in words.
+        const unread = seam!.viewCameras?.statesWithout[view] ?? null;
+        if (unread) throw new Error(`The state of the view "${view}" cannot be read: ${unread} (views.${view}.state of the config: { preset, tick }).`);
+        // Only where the page draws on request: a page that follows a clock keeps its own run under its loop.
+        const state = mode === 'capture' ? seam!.viewCameras?.states[view] ?? null : null;
+        if (state) {
+          if (!presets.some((p) => p.name === state.preset)) throw new Error(`The view "${view}" names the preset "${state.preset}" for its state, which is not a preset. The presets are: ${presets.map((p) => p.name).join(', ')}.`);
+          const why = presetLacks(state.preset);
+          if (why !== null) throw new Error(`The view "${view}" names the preset "${state.preset}" for its state, which is not built: ${why}`);
+        }
+        const pageRun = run;
         viewCamera = camera;
         try {
+          if (state) {
+            startRun(config.seed, state.preset);
+            run!.goTo(state.tick);
+          }
           await modelsSettled();
+          const where = camera ? `From the camera of ${camera.key} in area ${camera.area} of the layout.` : `The camera of the view "${view}" is not built${lacks ? ` (${lacks})` : ''}: from the walker's eyes.`;
           const record = drawAt(secondsNow(), {
             kind: 'still',
             view,
@@ -700,14 +718,20 @@ export async function startShowcase(o: StartOptions): Promise<void> {
             standIn: scene.standIn,
             standsInFor: null,
             camera,
-            note: camera
-              ? `From the camera of ${camera.key} in area ${camera.area} of the layout. The state and the tick of the view "${view}" are not built: this is the world at the tick it stands at.`
-              : `The camera of the view "${view}" is not built${lacks ? ` (${lacks})` : ''}: this is the world at the tick it stands at, from the walker's eyes.`,
+            state,
+            note: state
+              ? `${where} The world in the state the view names: the preset "${state.preset}" with the config's seed and no inputs, at tick ${state.tick}.`
+              : `${where} The view "${view}" names no state: this is the world at the tick it stands at.`,
           });
           // What the drawer itself drew from: its camera's place and turn and the height of its view, read back from it.
           return Object.assign(record, { drawnFrom: grey!.cameraNow() });
         } finally {
           viewCamera = null;
+          // The page's own run stands again, at its own tick: the still of a view moves nothing of it.
+          if (state) {
+            run = pageRun;
+            grey!.seed = pageRun ? pageRun.seed : seed;
+          }
         }
       }
       return drawAt(clock.seconds, {
