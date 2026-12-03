@@ -5,9 +5,10 @@
 // hand is the turn asked for, after `walk.turn`; a controller's squeeze or a tracked hand's pinch closes the
 // hand. The tick of src/walk/ moves the walker: no movement, grabbing or physics of any toolkit does.
 //
-// What is here and what is not (Dec 3, 2026): the device and the reader of a frame are here, and a session can
-// be entered by a call. Nothing is drawn into the session yet, and the session is opened through WebXR itself,
-// not through @iwsdk/core: that part of the headset is not built. A run in the emulator is an emulator run.
+// The entry (the lead's ruling of Dec 3, 2026, way C): the session is asked of WebXR itself, and the page's own
+// renderer enters it through three's `renderer.xr`, on the page's one context: one drawer, the same list of
+// things as the flat view. The page imports nothing of @iwsdk/core; that package stays installed for the
+// three.js build it ships with and for the emulator of the tests. A run in the emulator is an emulator run.
 import type { HandName, Pose, TickInputs } from '../walk/contract.ts';
 import { MAIN_HAND_SIDE, OTHER_HAND_SIDE, type Side } from './hand-side.ts';
 
@@ -53,7 +54,7 @@ const SIDE_OF: Record<HandName, Side> = { main: MAIN_HAND_SIDE, other: OTHER_HAN
 
 /** The headset as a device: `read` takes what a frame of the session tracked, `take` gives the inputs of the tick made now. It reads no clock. */
 export class HeadsetDevice {
-  private readonly n: HeadsetNumbers;
+  private n: HeadsetNumbers;
   private tracked: Tracked | null = null;
   /** A snap turn is one turn a flick: the stick must come back to rest before the next. */
   private snapArmed = true;
@@ -65,6 +66,18 @@ export class HeadsetDevice {
   constructor(numbers: HeadsetNumbers) {
     if (!(TURNS as readonly string[]).includes(numbers.turn)) throw new Error(`walk.turn.headset is "${numbers.turn}": the headset turns by "snap" or "smooth".`);
     this.n = numbers;
+  }
+
+  /** The way the stick turns the walker now: one of TURNS. */
+  get turn(): string {
+    return this.n.turn;
+  }
+
+  /** The walker switches the way the stick turns him (walk.turn.smoothNote). */
+  setTurn(turn: string): void {
+    if (!(TURNS as readonly string[]).includes(turn)) throw new Error(`"${turn}" is not a way to turn (${TURNS.join(', ')}).`);
+    this.n = { ...this.n, turn };
+    this.snapArmed = true;
   }
 
   read(tracked: Tracked): void {
@@ -156,38 +169,68 @@ export function readTracked(frame: FrameLike, space: unknown): Tracked | null {
 
 /** The floor space of WebXR: its origin on the floor under the walker, which is the rig of the contract. */
 const FLOOR_SPACE = 'local-floor';
+/** The kind of session the walker enters. */
+export const SESSION_MODE = 'immersive-vr';
 
 interface SessionLike {
-  updateRenderState(state: { baseLayer: unknown }): unknown;
-  requestReferenceSpace(kind: string): Promise<unknown>;
-  requestAnimationFrame(callback: (time: number, frame: FrameLike) => void): number;
   end(): Promise<void>;
   addEventListener(kind: 'end', listener: () => void): void;
 }
-interface XrLike { requestSession(mode: string, init: { requiredFeatures: string[]; optionalFeatures: string[] }): Promise<SessionLike> }
+interface XrLike {
+  requestSession(mode: string, init: { requiredFeatures: string[]; optionalFeatures: string[] }): Promise<SessionLike>;
+  isSessionSupported?(mode: string): Promise<boolean>;
+}
+const xrOfBrowser = (): XrLike | undefined => (navigator as unknown as { xr?: XrLike }).xr;
 
 /**
- * Enters an immersive session and reads every frame of it into the device. `gl` is the page's own WebGL2
- * context: the session needs a layer on it to hand out frames, and nothing is drawn into that layer yet.
+ * The part of three's session manager (`renderer.xr`) the page uses, by its shape: the page's own renderer
+ * enters the session through it, on the page's one context.
+ */
+export interface SessionManagerLike {
+  enabled: boolean;
+  setReferenceSpaceType(kind: string): void;
+  setSession(session: unknown): Promise<void>;
+  getReferenceSpace(): unknown;
+  setAnimationLoop(each: ((timeMs: number, frame: FrameLike) => void) | null): void;
+}
+
+/** True where the browser says it can give the kind of session the walker enters. It asks, and starts nothing. */
+export async function sessionOffered(): Promise<boolean> {
+  const xr = xrOfBrowser();
+  if (!xr || !xr.isSessionSupported) return false;
+  try {
+    return (await xr.isSessionSupported(SESSION_MODE)) === true;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Enters an immersive session with the page's own renderer, through three's session manager, and reads every
+ * frame of it into the device. `each` is called inside every frame of the session, after the device was read,
+ * with the frame's own time and the time since the frame before it: there the page steps and draws.
  * Answers the way to leave. Fails loudly where the browser has no WebXR or gives no session.
  */
-export async function enterSession(device: HeadsetDevice, gl: WebGL2RenderingContext): Promise<{ leave(): Promise<void> }> {
-  const xr = (navigator as unknown as { xr?: XrLike }).xr;
+export async function enterSession(device: HeadsetDevice, manager: SessionManagerLike, each: (elapsedSeconds: number) => void, ended: () => void): Promise<{ leave(): Promise<void> }> {
+  const xr = xrOfBrowser();
   if (!xr) throw new Error('This browser has no WebXR (navigator.xr): no session can be entered.');
-  const session = await xr.requestSession('immersive-vr', { requiredFeatures: [FLOOR_SPACE], optionalFeatures: ['hand-tracking'] });
-  const compatible = (gl as unknown as { makeXRCompatible?: () => Promise<void> }).makeXRCompatible;
-  if (compatible) await compatible.call(gl);
-  const Layer = (globalThis as unknown as { XRWebGLLayer: new (session: unknown, gl: unknown) => unknown }).XRWebGLLayer;
-  session.updateRenderState({ baseLayer: new Layer(session, gl) });
-  const space = await session.requestReferenceSpace(FLOOR_SPACE);
+  const session = await xr.requestSession(SESSION_MODE, { requiredFeatures: [FLOOR_SPACE], optionalFeatures: ['hand-tracking'] });
+  manager.setReferenceSpaceType(FLOOR_SPACE);
+  await manager.setSession(session);
   let on = true;
-  session.addEventListener('end', () => { on = false; });
-  const each = (_time: number, frame: FrameLike): void => {
+  let last: number | null = null;
+  session.addEventListener('end', () => {
+    on = false;
+    manager.setAnimationLoop(null);
+    ended();
+  });
+  manager.setAnimationLoop((timeMs: number, frame: FrameLike): void => {
     if (!on) return;
-    const tracked = readTracked(frame, space);
+    const tracked = readTracked(frame, manager.getReferenceSpace());
     if (tracked) device.read(tracked);
-    session.requestAnimationFrame(each);
-  };
-  session.requestAnimationFrame(each);
+    const elapsed = last === null ? 0 : (timeMs - last) / 1000;
+    last = timeMs;
+    each(elapsed);
+  });
   return { leave: () => (on ? session.end() : Promise.resolve()) };
 }
