@@ -34,6 +34,16 @@ export function firstActs(p: Performer): Input[] {
   return p.world.table.areas[0]?.outline ?? [];
 }
 
+/**
+ * How far he bends so that his look can rest on a point: as far as brings it up to the lowest his head looks
+ * (performer.build.headMaxPitchDeg), and no further than performer.build.duckM.
+ */
+export function bendToSee(p: Performer, at: Vec3): number {
+  const eyes = p.feet[1] + p.world.sources.config.walk.eyeHeightM;
+  const lowest = eyes - p.flatTo(at) * Math.tan((p.n.headMaxPitchDeg * Math.PI) / 180);
+  return Math.min(p.n.duckM, Math.max(0, lowest - at[1]));
+}
+
 /** A look: the eyes go to a point and stay a time the seed draws. */
 export function lookAt(p: Performer, at: Vec3 | (() => Vec3), share = 1): void {
   const [least, most] = p.n.lookSeconds;
@@ -75,6 +85,17 @@ export function standBy(p: Performer, at: Vec3, from?: readonly number[]): void 
 export function takeThing(p: Performer, thing: string, ask: { rest?: boolean } = {}): HandName {
   const hand = handFor(p, thing);
   const at = gripOf(p, thing);
+  // He has it in view as he takes it (the lead's ruling of Dec 3, 2026, 6:38 AM MT): where it hangs or lies lower
+  // than his head can look down to, he bends to it until his look can rest on it.
+  // Too near a thing, it and the words beside it stand out of his view: he steps back to where he reaches it from.
+  const flat = p.flatTo(at);
+  if (flat < p.n.standOffM && flat > 0) {
+    p.gaze = at;
+    p.walk([[at[0] + ((p.feet[0] - at[0]) / flat) * p.n.standOffM, at[2] + ((p.feet[2] - at[2]) / flat) * p.n.standOffM]], { look: false, back: true });
+    p.arrive(p.n.comeSeconds);
+  }
+  const stood = p.duckM;
+  p.duckM = Math.max(stood, bendToSee(p, at));
   lookAt(p, at, 0.5);
   p.reach(hand, at);
   const near = handsBuild(p.world).reachM * p.n.gripWithin01;
@@ -86,6 +107,7 @@ export function takeThing(p: Performer, thing: string, ask: { rest?: boolean } =
   p.reach(hand, plus(at, [0, p.n.liftM, 0]), { slow: 1.6 });
   p.settled(hand);
   p.wait(0.2 + 0.3 * p.stream('take').next());
+  p.duckM = stood;
   if (ask.rest !== false) p.reach(hand, null, { slow: 1.2 });
   return hand;
 }

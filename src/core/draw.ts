@@ -157,16 +157,46 @@ export interface Words {
   why?: string;
 }
 
-/** A built model, named by its file. Room for what comes after the blockout: nobody builds it now. */
+/**
+ * A built model, named by its file. The engine loads the file with the maps it names and draws it where its
+ * pose puts it (./models.ts; the lead's ruling of 7:54 AM MT, Dec 3, 2026).
+ *
+ * What the file must be: binary glTF (`.glb`) under `public/`, in metres, +y up, in the frame of
+ * world/layout.json when its pose is no turn at [0, 0, 0] (so -z is into the site; glTF's own +z is the
+ * model's front). Its origin is the point the pose places; the pose turns and places and never scales, so the
+ * file holds the model at its true size. Its maps lie inside the file or beside it, named from its own folder.
+ */
 export interface BuiltModel {
   is: 'model';
   part: string;
   unit: string;
   standIn: false;
   piece?: string;
-  /** The model's file, as a path from the root of the repo. */
+  /** The model's file, as a path from the root of the repo: a `.glb` under `public/`, in plain names. */
   file: string;
   pose: Pose;
+}
+
+/**
+ * The light of one group, as the drawer of models takes it. Colours are linear, 0 to 1 a channel and more
+ * where a light is brighter than white paper; `strength` multiplies them.
+ *   far   light from far off, like the sun: `to` points from the world at the light.
+ *   dome  soft light from all round: the colour from above and the colour from below.
+ */
+export type GroupLight =
+  | { kind: 'far'; to: Vec3; colour: Vec3; strength: number }
+  | { kind: 'dome'; above: Vec3; below: Vec3; strength: number };
+
+/** The light at a tick, by the name of its group (`look.lightGroups` of the config). A group left out is off. */
+export type Lights = Readonly<Record<string, GroupLight>>;
+
+/**
+ * The one hook through which the look (src/world/, the quality team's) reaches the drawer: pure, by tick,
+ * from the same world every folder's drawing reads. The page finds it as `look` in src/world/look.ts.
+ */
+export interface WorldLook {
+  /** The light groups at a tick. */
+  lights(tick: number, world: World): Lights;
 }
 
 /** One thing to draw. */
