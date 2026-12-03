@@ -58,7 +58,7 @@ export function escape(b: AreaBuilder): void {
     'Collapse, sinking and the wave', [run[4]], 'a torrent through a wall of the hall may hit the walker and push',
     {
       point: 'place 44, with the manager', ruled: false,
-      reading: 'the torrent is this one row; it is no set-back, it changes no state of the walk, and the table has no state for being pushed and moves the walker nowhere for it',
+      reading: 'the lead\'s: the torrent is this one row; it is no set-back, it changes no state of the walk, and the table has no state for being pushed and moves the walker nowhere for it',
       where: ['- Nothing that falls in the escape lands on the walker', '- The walker is moved only by their own walking and by the set-back'],
     },
   );

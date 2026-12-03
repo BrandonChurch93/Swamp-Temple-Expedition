@@ -61,11 +61,11 @@ describe('the state table, step 2', () => {
     expect(proveNoDeadEnd(broken((t) => dropActs(t, (id) => allActs(table).some((r) => r.id === id && r.from === middle && r.by === 'walker'))), seed).join('\n')).toContain(`\`${middle}\``);
     // Broken: nothing leads back to where a tool was left, so a walker without it is stuck where it is asked for.
     const stuck = proveNoDeadEnd(broken((t) => dropActs(t, (id) => allActs(table).some((r) => r.id === id && r.verb === 'walk back'))), seed);
-    if (allActs(table).some((r) => r.wayForward)) expect(stuck).not.toEqual([]);
+    expect(stuck).not.toEqual([]);
   });
 
-  it('every set-back returns to a state before its obstacle', (ctx) => {
-    if (allSetBacks(table).length === 0) return ctx.skip();
+  it('every set-back returns to a state before its obstacle', () => {
+    expect(allSetBacks(table).length).toBe(src.config.danger.causes.length);
     expect(proveSetBacksBefore(table, seed)).toEqual([]);
 
     // Broken, once for every set-back: it returns to the last state of its own obstacle.
@@ -81,8 +81,8 @@ describe('the state table, step 2', () => {
     expect(proveSetBacksBefore(broken((t) => { allSetBacks(t)[0].obstacle = []; }), seed)).not.toEqual([]);
   });
 
-  it('the way forward is shut until every tool in messages.items is with the walker, in a hand or in the place where it rides', (ctx) => {
-    if (!allActs(table).some((r) => r.wayForward)) return ctx.skip();
+  it('the way forward is shut until every tool in messages.items is with the walker, in a hand or in the place where it rides', () => {
+    expect(allActs(table).some((r) => r.wayForward)).toBe(true);
     expect(items.length).toBeGreaterThan(0);
     expect(proveWayForwardShut(table, seed, items, explored)).toEqual([]);
 
@@ -99,7 +99,7 @@ describe('the state table, step 2', () => {
 
   it('a tool that cannot be reached comes back (messages.returnSeconds)', () => {
     expect(table.numbers.returnSeconds).toBe(src.config.messages.returnSeconds);
-    expect(proveToolsComeBack(table, seed, things.filter((t) => table.tools.some((x) => x.id === t)), explored)).toEqual([]);
+    expect(proveToolsComeBack(table, seed, things, explored)).toEqual([]);
 
     // Broken: the time never comes.
     expect(proveToolsComeBack(broken((t) => { t.numbers.returnSeconds = Infinity; }), seed, things)).not.toEqual([]);

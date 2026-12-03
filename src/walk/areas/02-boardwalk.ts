@@ -20,7 +20,6 @@ export function boardwalk(b: AreaBuilder): void {
 
   for (const thing of [machete, lantern]) {
     b.message(thing, 'leftBehind', 'at the shut way forward, the thing never taken', 'the thing is taken');
-    b.message(thing, 'dropped', 'at the shut way forward, the thing taken and let go: at reading distance, toward the thing', 'picked up');
   }
 
   b.beat('alligator', 1, end);

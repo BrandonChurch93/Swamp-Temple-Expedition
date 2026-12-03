@@ -1,0 +1,49 @@
+// The copy a person can read is made from the data, and is never stale.
+import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { COPY_FILE, makeCopy } from './copy-node.ts';
+import { counts, linesOf, openPoints, renderCopy, SUBJECT_FILE } from './copy.ts';
+import { readWalkSources } from './sources-node.ts';
+import { buildWalkTable } from './table.ts';
+
+const ROOT = resolve(__dirname, '..', '..');
+const table = buildWalkTable(readWalkSources(ROOT));
+const subject = readFileSync(resolve(ROOT, SUBJECT_FILE), 'utf8');
+
+describe('the copy of the state table that a person can read', () => {
+  it('is the one the data gives now: run `node src/walk/write-copy.mjs` when this fails', () => {
+    expect(readFileSync(resolve(ROOT, COPY_FILE), 'utf8')).toBe(makeCopy(ROOT));
+  });
+
+  it('goes stale when a row of the table changes', () => {
+    const changed = structuredClone(table);
+    changed.areas[0].states[0].what += ', changed';
+    expect(renderCopy(changed, subject)).not.toBe(renderCopy(table, subject));
+  });
+
+  it('has one section an area, in route order', () => {
+    const heads = renderCopy(table, subject).split('\n').filter((l) => l.startsWith('## Area '));
+    expect(heads.map((h) => h.split(' ')[2])).toEqual(table.areas.map((a) => a.area));
+    for (const [i, a] of table.areas.entries()) expect(heads[i]).toContain(a.name);
+  });
+
+  it('names every marked row as an open point, with its line in the kit\'s subject file', () => {
+    const marks = table.areas.flatMap((a) => [...a.states, ...a.acts, ...a.mechanisms, ...a.setBacks, ...a.messages, ...a.beats].flatMap((r) => (r.open ? [r.open] : [])));
+    expect(marks.length).toBeGreaterThan(0);
+    const points = openPoints(table, subject).join('\n');
+    const lines = subject.split('\n');
+    for (const m of marks) {
+      expect(points).toContain(m.reading);
+      for (const at of linesOf(m, subject)) expect(lines[at - 1].length).toBeGreaterThan(0);
+    }
+    // A mark that names no line of the section is refused.
+    expect(() => linesOf({ point: 'no such point', reading: '', ruled: false }, subject)).toThrow();
+  });
+
+  it('counts the rows it tells of', () => {
+    const c = counts(table);
+    for (const [k, v] of Object.entries(c)) expect(v, k).toBeGreaterThan(0);
+    expect(renderCopy(table, subject)).toContain(`${c.states} states`);
+  });
+});
