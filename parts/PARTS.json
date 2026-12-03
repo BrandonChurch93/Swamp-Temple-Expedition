@@ -7134,11 +7134,11 @@
           "files": [
             {
               "path": "src/creatures/alligator/draw.ts",
-              "sha256": "c24a836611942be9a08661a980c7b922edd95ce109288b10ca6c2b65909c6185"
+              "sha256": "3838805fd308c7271b7aee60e47f3884eab8c99cd8e5e80a613d483db2015bf8"
             },
             {
               "path": "src/creatures/alligator/rig.ts",
-              "sha256": "c11235c07754eed3c36db5151883e5045fa2e6b00cff00b7aa3de7cf2eddf3ec"
+              "sha256": "526fa090e3ab89f5ec5b8fe7ddbfa842a0c547e334c8ecbce9099222c009e8d1"
             }
           ],
           "standInSha256": null,
@@ -7162,11 +7162,11 @@
           "files": [
             {
               "path": "src/creatures/alligator/draw.ts",
-              "sha256": "c24a836611942be9a08661a980c7b922edd95ce109288b10ca6c2b65909c6185"
+              "sha256": "3838805fd308c7271b7aee60e47f3884eab8c99cd8e5e80a613d483db2015bf8"
             },
             {
               "path": "src/creatures/alligator/rig.ts",
-              "sha256": "c11235c07754eed3c36db5151883e5045fa2e6b00cff00b7aa3de7cf2eddf3ec"
+              "sha256": "526fa090e3ab89f5ec5b8fe7ddbfa842a0c547e334c8ecbce9099222c009e8d1"
             }
           ],
           "standInSha256": null,
@@ -7200,7 +7200,7 @@
             },
             {
               "path": "src/creatures/spider/rig.ts",
-              "sha256": "7c934e0282edd3b786ebd716706b23038121947a695fd1187d6dff77fafd927a"
+              "sha256": "4cc43443f7de568376399240eceb7d066266da72ea314d97f8d33b8e49b81aad"
             }
           ],
           "standInSha256": null,
@@ -7228,7 +7228,7 @@
             },
             {
               "path": "src/creatures/spider/rig.ts",
-              "sha256": "7c934e0282edd3b786ebd716706b23038121947a695fd1187d6dff77fafd927a"
+              "sha256": "4cc43443f7de568376399240eceb7d066266da72ea314d97f8d33b8e49b81aad"
             }
           ],
           "standInSha256": null,
@@ -7256,7 +7256,7 @@
             },
             {
               "path": "src/creatures/spider/rig.ts",
-              "sha256": "7c934e0282edd3b786ebd716706b23038121947a695fd1187d6dff77fafd927a"
+              "sha256": "4cc43443f7de568376399240eceb7d066266da72ea314d97f8d33b8e49b81aad"
             }
           ],
           "standInSha256": null,
