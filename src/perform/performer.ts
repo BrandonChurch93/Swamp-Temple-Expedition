@@ -61,6 +61,8 @@ export class Performer {
   readonly events: TimedEvent[] = [];
   /** The states of the table in the order he stood in them, each with the tick it began at. */
   readonly stood: { tick: number; at: string }[] = [];
+  /** Called after every tick as it is played, by what plays the route (./whole.ts counts the stops of the way with it). */
+  each: (() => void) | null = null;
   /** Shown every tick as it is played: the state before it, its inputs, the state after it (./checks.ts). */
   watch: ((was: WorldState, inputs: TickInputs, state: WorldState) => void) | null = null;
   private readonly streams: Record<string, Stream> = {};
@@ -315,7 +317,7 @@ export class Performer {
     const swing = this.n.armSwingM * amount * Math.sin(Math.PI * this.stepPhase + (side > 0 ? 0 : Math.PI) + h.drift[3](t));
     const [fx, fz] = turned(0, -1, this.headYaw / 2);
     const at: Vec3 = [rest[0] + this.n.idleHandM * h.drift[0](t) + fx * swing, rest[1] + this.n.idleHandM * h.drift[1](t) + Math.abs(swing) * 0.3, rest[2] + this.n.idleHandM * h.drift[2](t) + fz * swing];
-    const near = this.carriedIn(at, turnDeg);
+    const near = this.carriedIn(at, turnDeg, h.p[1]);
     return [at[0] * near, at[1], at[2] * near];
   }
 
@@ -326,8 +328,12 @@ export class Performer {
    * kept half its width from what stops it, so a hand carried in by this share stands performer.build.clearHandsM clear of a
    * wall its own place would touch; the share falls smoothly with the gap, never at once. The gap is the least
    * of the place's own and that of the place as his steps and his turn carry it within the time a hand settles in.
+   * And it is taken at the height the hand stands at as well as at the height of its place, and half way between
+   * (addendum 009, rule 7: the hand's way up at the deep pool's kerb): a hand that comes up behind its place, as he
+   * rises out of the water, stays in before the kerb until it is itself over its top, and is not carried out across
+   * the edge on its way up.
    */
-  private carriedIn(at: Vec3, turnDeg: number): number {
+  private carriedIn(at: Vec3, turnDeg: number, handY: number = at[1]): number {
     const keeps = this.n.clearHandsM;
     const half = this.world.sources.config.walk.bodyWidthM / 2;
     const feet = this.state.walker.feet;
@@ -336,8 +342,10 @@ export class Performer {
     // Where the place is now, and where his steps and his turn carry it half way and all the way through that time.
     let gap = Infinity;
     for (const share of [0, 1 / 2, 1]) {
-      const place = this.outOfRig(at, turnDeg * (1 + lead * share));
-      gap = Math.min(gap, this.gapAt([place[0] + went[0] * lead * share, place[1], place[2] + went[1] * lead * share]));
+      for (const high of [0, 1 / 2, 1]) {
+        const place = this.outOfRig([at[0], at[1] + (handY - at[1]) * high, at[2]], turnDeg * (1 + lead * share));
+        gap = Math.min(gap, this.gapAt([place[0] + went[0] * lead * share, place[1], place[2] + went[1] * lead * share]));
+      }
     }
     // The two hands carried in keep clear of each other: never nearer the middle than their own clearance asks.
     const least = this.n.clearHandsM / this.engine().desktopHandSideM;
@@ -552,6 +560,7 @@ export class Performer {
     for (const e of stepped.events) if (e.kind === 'table' && e.event.kind === 'moved') this.stands(e.event.to);
     this.stands(this.state.walker.table.at);
     if (stepped.events.some((e) => e.kind === 'setBack')) this.setBacks += 1;
+    this.each?.();
   }
 
   // ---- running ticks ------------------------------------------------------------------------------------
