@@ -5,6 +5,7 @@
 //   npm run sound                              the dry run of all of row 1, and the list's sums
 //   npm run sound -- --dry-run price|model|bracket|list|all
 //   npm run sound -- --prompts                 writes the records of the prompts, at no cost
+//   npm run sound -- --format                  the format the world loads, by measurement, at no cost
 //   npm run sound -- --account                 the two free reads: plan active, models listed
 //   npm run sound -- --check <file> --type shot|loop [--seconds n]
 //   npm run sound -- --buy price|model|bracket a paid run; started through the credentials wrapper
@@ -24,6 +25,7 @@ import { addAssetsRow, addTake, promptRecord, recordPath, takeSection, writeProm
 import { liveService } from './lib/service.mjs';
 
 export const LEDGER_PATH = 'audio/LEDGER.csv';
+export const FORMAT_RECORD = 'audio/records/FORMAT.md';
 const KINDS = ['price', 'model', 'bracket', 'list'];
 
 // The calls of one kind, in the order they are bought.
@@ -194,6 +196,17 @@ async function main() {
   const prompts = readPrompts();
 
   if (flags.prompts) return writePromptRecords(config, cues, prompts);
+
+  if (flags.format) {
+    // The format the world loads, by measurement, at no cost (kit/12-SOUND.md, 4).
+    const { measureFormats, formatRecord, pickFormat } = await import('./lib/format.mjs');
+    const { launchBrowser } = await import('../../tools/lib/browser.mjs');
+    const measured = await measureFormats({ config, cues, workDir: rootPath('out', 'work', 'sound', 'format'), launch: () => launchBrowser() });
+    writeFileSync(rootPath(FORMAT_RECORD), formatRecord({ measured, cues, config, time: mountainTime(new Date()) }));
+    const pick = pickFormat(measured, cues, config);
+    console.log(`${measured.results.length} formats measured in Chromium build ${measured.browser.build}; the format the world loads: ${pick ? pick.name : 'NONE PASSED'}. Record: ${FORMAT_RECORD}`);
+    return undefined;
+  }
 
   if (flags.account) {
     const a = await liveService(config).account();
