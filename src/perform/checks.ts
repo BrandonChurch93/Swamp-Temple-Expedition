@@ -243,3 +243,39 @@ export function reachFaults(reaches: readonly Reach[]): string[] {
   }
   return faults;
 }
+
+/** A dressed creature's skin against the walker's body at one tick: what the creatures' own measure gives
+ *  (src/creatures/skin-node.ts, `skinWatch`; node only): `clearM` is the least distance in metres between the skin
+ *  as its rig poses it and his body, 0 or less where they meet. */
+export interface SkinRow { creature: string; clearM: number }
+export type SkinRows = (state: WorldState) => SkinRow[];
+
+/** The least of one creature over a play: how near its skin came and when, the ticks it was drawn, and the ticks it met him. */
+export interface SkinLeast { creature: string; clearM: number; tick: number; ticks: number; meetTicks: number; firstMeet: number | null }
+
+/** Keeps, for every dressed creature, the least distance between its skin and the walker's body with its tick. `rows`
+ *  is the creatures' measure for this world, or null where the tree has none: then nothing is measured, and the
+ *  watch says so; it never says clear. A creature whose skin meets him is a fault. */
+export function skinWatch(rows: SkinRows | null): { measured: boolean; see: (was: WorldState, inputs: unknown, state: WorldState) => void; least: SkinLeast[]; faults: () => string[]; lines: () => string[] } {
+  const least: SkinLeast[] = [];
+  const see = (_was: WorldState, _inputs: unknown, state: WorldState): void => {
+    if (!rows) return;
+    for (const row of rows(state)) {
+      let l = least.find((x) => x.creature === row.creature);
+      if (!l) { l = { creature: row.creature, clearM: Infinity, tick: state.tick, ticks: 0, meetTicks: 0, firstMeet: null }; least.push(l); }
+      l.ticks += 1;
+      if (!(row.clearM > 0)) { l.meetTicks += 1; l.firstMeet ??= state.tick; }
+      if (!(row.clearM >= l.clearM)) { l.clearM = row.clearM; l.tick = state.tick; }
+    }
+  };
+  const met = (l: SkinLeast): boolean => l.meetTicks > 0;
+  const faults = (): string[] => least.filter(met).map((l) => `the skin of \`${l.creature}\` meets the walker's body at ${l.meetTicks} ticks, from tick ${l.firstMeet} on: ${(-l.clearM).toFixed(3)} m deep at the most, at tick ${l.tick}`);
+  const lines = (): string[] => {
+    if (!rows) return ['the skins of the dressed creatures against the walker\'s body: NOT MEASURED on this tree (the creatures\' measure of a skin is not on it).'];
+    if (least.length === 0) return ['the skins of the dressed creatures against the walker\'s body: no dressed creature is drawn at any tick.'];
+    return least.map((l) => met(l)
+      ? `the skin of \`${l.creature}\` MEETS the walker's body at ${l.meetTicks} of the ${l.ticks} ticks it is drawn, from tick ${l.firstMeet} on: ${(-l.clearM).toFixed(3)} m deep at the most, at tick ${l.tick}.`
+      : `the skin of \`${l.creature}\` comes within ${l.clearM.toFixed(3)} m of the walker's body at the least, at tick ${l.tick} (drawn at ${l.ticks} ticks).`);
+  };
+  return { measured: rows !== null, see, least, faults, lines };
+}

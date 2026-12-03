@@ -14,20 +14,24 @@ import { resolve } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { boarding } from '../scenes/escape/system.ts';
 import { gapPoint, shutRows } from '../scenes/gate/system.ts';
+import type { WorldState } from '../walk/contract.ts';
 import { inside } from '../walk/geometry.ts';
 import { TAKE_FORMAT } from '../walk/play.ts';
 import { movingOf } from '../walk/state.ts';
-import { motionWatch, touchWatch } from './checks.ts';
+import { motionWatch, skinWatch, touchWatch, type SkinRow } from './checks.ts';
 import { buildOf } from './numbers.ts';
-import { worldOf } from './perform-node.ts';
+import { skinRowsOf, worldOf } from './perform-node.ts';
 import { perform, type Performed } from './take.ts';
 import { inFrame, viewWatch } from './view.ts';
 
-const world = worldOf(resolve(import.meta.dirname, '..', '..'));
+const root = resolve(import.meta.dirname, '..', '..');
+const world = worldOf(root);
 const n = buildOf(world);
 const watch = motionWatch(world);
 const view = viewWatch(world);
 const touch = touchWatch(world);
+/** The skins of the dressed creatures against his body, by the creatures' own measure, where this tree has it. */
+const skin = skinWatch(skinRowsOf(world, root));
 let run: Performed;
 /**
  * No limit by the clock on the wall for a play of the take (the lead's note of Dec 3, 2026, 11:18 AM MT: a red by time
@@ -53,7 +57,7 @@ beforeAll(() => {
   const atGap = shutRows(world).follows;
   const carried = boarding(world.sources, world.table).carried;
   run = perform(world, n.wholeTake, world.sources.config.seed, (was, inputs, state) => {
-    watch.see(was, inputs, state); view.see(was, inputs, state); touch.see(was, inputs, state);
+    watch.see(was, inputs, state); view.see(was, inputs, state); touch.see(was, inputs, state); skin.see(was, inputs, state);
     if (carried.includes(state.walker.table.at)) {
       const floor = movingOf(world, state).flatMap((m) => m.moving.floors).find((f) => inside(f.shape, state.walker.feet[0], state.walker.feet[2]));
       if (floor) {
@@ -160,6 +164,20 @@ describe('the first whole take', () => {
     expect(touch.faults).toEqual([]);
   });
 
+  // The lead's word of Dec 3, 2026, 11:58 AM MT: the take's count of touchings reads the layout's rough solids; a
+  // dressed creature's skin is measured by the creatures' own function, and a take in which one touches him fails.
+  // Where this tree has no such measure the test is passed over, and shows as passed over: it never says clear.
+  it.skipIf(!skin.measured)('is touched by no dressed creature: at every tick the skin of each, as its rig poses it, stands clear of his body', () => {
+    for (const line of skin.lines()) console.info(`the whole take: ${line}`);
+    expect(skin.faults()).toEqual([]);
+  });
+
+  it('says of the skins what was measured: where the tree has no measure of a skin it says so, and where it has one a creature was drawn', () => {
+    if (!skin.measured) console.info(`the whole take: ${skin.lines().join(' ')}`);
+    expect(skin.lines().length).toBeGreaterThan(0);
+    expect(skin.measured ? skin.least.length > 0 : /NOT MEASURED/.test(skin.lines()[0] as string)).toBe(true);
+  });
+
   it('goes through the gap of the round door on its line: within half a body\'s width of the gap\'s middle his feet stand no further than performer.build.arriveWithinM beside the line', () => {
     console.info(`the whole take: in the gap of the round door for ${inGap.ticks} ticks, ${inGap.mostOffM.toFixed(3)} m beside its line at the most.`);
     expect(inGap.ticks).toBeGreaterThan(0);
@@ -184,5 +202,42 @@ describe('the first whole take', () => {
   it('presses against nothing: the walk never holds his feet back, in one go, by more than performer.build.passWithinM of the way his inputs ask', () => {
     console.info(`the whole take: held back by ${watch.measures.mostHeldBackM.toFixed(3)} m at the most, in one go.`);
     expect(watch.measures.mostHeldBackM).toBeLessThanOrEqual(n.passWithinM);
+  });
+});
+
+describe('the watch of the skins', () => {
+  const at = (tick: number): WorldState => ({ tick }) as unknown as WorldState;
+  const played = (rows: (tick: number) => SkinRow[]): ReturnType<typeof skinWatch> => {
+    const w = skinWatch((state) => rows(state.tick));
+    for (let tick = 1; tick <= 6; tick += 1) w.see(at(tick - 1), null, at(tick));
+    return w;
+  };
+
+  it('keeps the least for each creature with its tick, and has no fault where every skin stands clear', () => {
+    const w = played((tick) => (tick === 1 ? [] : [{ creature: 'one', clearM: Math.abs(tick - 4) + 0.5 }, ...(tick > 4 ? [{ creature: 'other', clearM: 9 - tick }] : [])]));
+    expect(w.least).toEqual([
+      { creature: 'one', clearM: 0.5, tick: 4, ticks: 5, meetTicks: 0, firstMeet: null },
+      { creature: 'other', clearM: 3, tick: 6, ticks: 2, meetTicks: 0, firstMeet: null },
+    ]);
+    expect(w.faults()).toEqual([]);
+    expect(w.lines()).toHaveLength(2);
+  });
+
+  it('fails a play in which a skin meets him: at a distance of 0, and inside him, with the first tick and the deepest', () => {
+    const w = played((tick) => [{ creature: 'one', clearM: tick === 3 ? 0 : tick === 5 ? -0.2 : 1 }, { creature: 'other', clearM: 2 }]);
+    expect(w.faults()).toHaveLength(1);
+    expect(w.faults()[0]).toMatch(/`one` meets the walker's body at 2 ticks, from tick 3 on: 0\.200 m deep at the most, at tick 5/);
+    expect(w.lines()[0]).toMatch(/MEETS/);
+    expect(w.lines()[1]).toMatch(/within 2\.000 m/);
+  });
+
+  it('says that nothing is measured where there is no measure, and that nothing was drawn where no creature gave a row', () => {
+    const none = skinWatch(null);
+    none.see(at(0), null, at(1));
+    expect(none.measured).toBe(false);
+    expect(none.lines()).toHaveLength(1);
+    expect(none.lines()[0]).toMatch(/NOT MEASURED/);
+    expect(none.faults()).toEqual([]);
+    expect(played(() => []).lines()[0]).toMatch(/no dressed creature is drawn/);
   });
 });
