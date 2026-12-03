@@ -31,7 +31,7 @@ if (flags['set-backs']) {
       writeJson(resolve(folder, run.takeName), { record: makeRecord('walk', { inputs: list }), ...run.take });
       for (const line of run.lines) console.log(line);
       console.log(`walk: list in ${list}; report in ${relative(root, out)}.`);
-      if (run.setBackList.verdict !== 'PASS') failed += 1;
+      if (run.setBackList.verdict !== 'PASS' || run.report.cueTimes.faults.length > 0) failed += 1;
     }
     console.log(failed === 0 ? 'walk: every set-back list ended where it should.' : `walk: ${failed} set-back lists did not end where they should.`);
     process.exit(failed === 0 ? 0 : 1);
@@ -56,6 +56,8 @@ try {
   for (const line of run.lines) console.log(line);
   const take = writeJson(resolve(folder, run.takeName), { record: makeRecord('walk', { inputs: file }), ...run.take });
   console.log(`walk: report in ${relative(root, out)}; take and areas in ${relative(root, take)}.`);
+  // A cue that came against a time the table gives it (./cuetimes.ts) is a take that does not hold.
+  if (run.report.cueTimes.faults.length > 0) process.exit(1);
 } catch (fault) {
   console.error(`walk: ${fault instanceof Error ? fault.message : fault}`);
   process.exit(1);
