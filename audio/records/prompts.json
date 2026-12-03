@@ -1,0 +1,209 @@
+{
+  "note": "The prompts of the sound, written by the build at no cost and kept apart from the buying (kit/12-SOUND.md, 4; kit/05-ARCHITECTURE.md, Folders). Each way of writing is a part of its own under ways, so a second way can stand beside the first without a change to the code that buys. body is the text of file 1 with no ending; files, where a cue has it, holds a body for each file by its number. A record of each cue, with the text as it would be sent, is written from this file by `npm run sound -- --prompts` to audio/records/<id>.md. sound/cues.json is never edited: a row's name and description are the spec, and these words are written from them.",
+  "ways": {
+    "kit": {
+      "note": "The kit's way (kit/12-SOUND.md, 4, the paragraph that begins \"The prompt.\"): one sound a call, recorded close and dry with no room echo; the real material and the real size, the action and how it is performed; in English; no longer than elevenlabs.promptMaxCharacters; ending with elevenlabs.promptEnding, which the code puts on after a comma; a heavy or airy sound also rules out body sounds. Sent with elevenlabs.promptInfluence. No prompt names a film, a studio or a person (the manager's call of Dec 2, 2026, 10:26 PM MT, point 5): each was read for that by its writer, and a test looks for the names of the kit's own lines and for any capital letter past the first character.",
+      "written": "Dec 3, 2026, 12:07 AM MT",
+      "cues": {
+        "A01": {
+          "body": "A steady chorus of many small frogs and night insects over a still swamp at dusk, heard from the middle of it, even and wide, no single call standing out, no wind, no water splashes, no birds, a seamless loop with no start and no end",
+          "why": "the row's own words; the model test asks for this bed at the model test's shorter length with the loop switch on, and its join is measured"
+        },
+        "C14": {
+          "body": "A very large spider, the size of a big dog, gives one short dry rasping hiss as a threat: air forced through hard mouthparts with a rattle of chitin, harsh and papery, about one second, an animal body sound only, no roar, no scream, no snake, no human breath",
+          "why": "the direction lets a creature make only the sounds a real animal's body makes: legs, shell, air. An airy sound, so a human breath is ruled out"
+        },
+        "M07": {
+          "body": "A massive round stone door, two metres across, rolls its last hand-width and stops dead against a stone stop: one deep heavy boom of stone on stone, then a second of grit and small stones settling, no air rush, no human or animal sounds",
+          "why": "a heavy sound, so body sounds are ruled out (kit/12-SOUND.md, 4)"
+        },
+        "A04": {
+          "body": "Slow, deep swamp water lapping gently against old wet wooden posts and planks, small soft slaps and gurgles with long calm gaps, heard from half a metre away, no waves, no splashes, no frogs, no insects, no wind, a seamless loop with no start and no end"
+        },
+        "A07": {
+          "body": "The soft steady hiss of a small oil lantern flame burning behind glass, heard from a hand's width away, a faint even hiss of burning oil with a tiny flutter now and then, no crackle, no pops, no wind, no handling noise, a seamless loop with no start and no end"
+        },
+        "L01": {
+          "body": "One large bullfrog gives a single deep, slow croak from the edge of still water, low and resonant in its throat, then silence, a real animal recorded close, no chorus, no other frogs, no insects, no splash"
+        },
+        "L02": {
+          "body": "One small tree frog gives two short, high, clear calls, quick and bright, a real animal recorded close, then silence, no chorus, no insects, no birds, no water"
+        },
+        "L05": {
+          "body": "One large owl gives a slow call of three low, soft hoots, round and hollow, a real bird recorded close, then silence, no other birds, no insects, no wind, no wing noise"
+        },
+        "L10": {
+          "body": "A single drop of water falls from a height into a small still pool: one clean, round plink with a tiny ripple, nothing before it and nothing after, no second drop, no stream, no splash",
+          "note": "The row names two versions, into a pool and onto stone. File 1 is the drop into a pool; the other files' prompts are written before row 2."
+        },
+        "L11": {
+          "body": "A colony of dozens of small bats bursts out and rushes past very close: a sudden dense flutter of many leathery wings with thin high squeaks, loudest at the start and thinning over three seconds, real animals, no birds, no gust of wind"
+        },
+        "C01": {
+          "body": "A large alligator, four metres long, glides slowly past at the surface of deep still water: a low smooth push of water along a heavy body and a soft wake lapping after it, unhurried, no splash, no thrashing, no growl, no hiss"
+        },
+        "C05": {
+          "body": "Two large alligators thrash away through shallow water in alarm: heavy tail slaps on the surface and big bursts of splashing as the heavy bodies turn and surge off, fast and violent for two seconds, no growl, no roar, no hiss"
+        },
+        "C11": {
+          "body": "A very large spider, as heavy as a big dog, drops from above and lands on a stone floor: one dull heavy thump of its body with the hard clatter of eight stiff leg tips striking stone almost at once, then stillness, no hiss, no squeal, no roar"
+        },
+        "C12": {
+          "body": "The hard pointed leg tips of a very large spider tapping on a stone floor in one quick run of eight to ten light dry ticks, like claws of chitin on rock, fast and uneven, no hiss, no thump of a body"
+        },
+        "C16": {
+          "body": "A very large spider lunges forward and strikes: a fast scrape of hard leg tips, then several stiff legs slamming down on a stone floor together in one hard heavy clack with weight behind it, over within a second, no hiss, no squeal, no roar"
+        },
+        "C17": {
+          "body": "A very large spider is hit and recoils sharply: hard leg tips scrabbling fast on a stone floor and one harsh dry rasp of air through its mouthparts, cut short, all within a second, an animal body sound only, no scream, no squeal, no roar"
+        },
+        "C19": {
+          "body": "A very large spider collapses: its stiff legs fold and scrape inward on a stone floor, the heavy body slumps down with a dull thud, and one last weak dry rasp of air trails off, slow and final over three seconds, no scream, no squeal, no roar"
+        },
+        "F02": {
+          "body": "One footstep of a heavy leather boot on an old wet wooden plank of a dock: a short solid, slightly hollow thud with a touch of damp, a single step and nothing else, no creak, no second step, no water splash"
+        },
+        "F03": {
+          "body": "An old wet wooden board creaks once as a person's full weight comes onto it: one slow, low groan of swollen timber against rusted nails, about a second long, no footstep thud, no crack, no snap, no door"
+        },
+        "F04": {
+          "body": "One footstep of a boot into soft mud under ankle-deep water: a short wet squelch and a small slosh as the foot sinks and pulls free, a single step and nothing else, no big splash, no second step"
+        },
+        "F05": {
+          "body": "A person climbs down from a wooden dock into waist-deep still water: a boot scrapes wet wood, then the legs and body slide in with a slow heavy slosh and water closing round them, careful, not a jump, no big splash"
+        },
+        "F06": {
+          "body": "One slow stride of a person wading waist-deep through still, heavy water: a deep push and swirl of water round the legs and hips, then a soft slosh settling behind, a single stride and nothing else, no splash, no drips, no second stride"
+        },
+        "F08": {
+          "body": "A person climbs out of deep water onto a stone ledge: a surge as the body rises, then water pouring and streaming off soaked clothes onto wet stone, heavy at first and thinning to drips over two seconds, with one wet boot step on stone"
+        },
+        "F09": {
+          "body": "One footstep of a heavy leather boot on a wet flat stone floor: a short firm slap of the sole with a slight wet grit under it, a single step and nothing else, no squeak, no splash, no second step"
+        },
+        "F10": {
+          "body": "One footstep of a heavy boot on a stone floor covered by a finger's depth of water: a short flat slap of the sole on stone with a thin bright splash spreading from it, a single step and nothing else, no second step, no wading"
+        },
+        "F15": {
+          "body": "Heard from inside it: a person's head sinks under still water, the surface closes over both ears with a soft gulp and a rush of small bubbles, and the sound of the air above is swallowed into a dull, low underwater hush, no splash, no gasp"
+        },
+        "F16": {
+          "body": "Heard from inside it: a person's head rises out of still water, the dull underwater hush breaks at the surface, water streams off the hair and face in quick runs and drips, and the open air comes back clear, no gasp, no cough, no splash"
+        },
+        "H02": {
+          "body": "A long steel machete is drawn out of a stiff leather sheath in one smooth pull: a short dry slide of steel against leather ending in a light, low ring of the blade coming free, real and plain, no bright sword ring, no sparkle"
+        },
+        "H04": {
+          "body": "One fast swing of a long, heavy steel machete through empty air: a short, low, real cut of air from a broad blade passing close, soft and quick, nothing hit, no ring, no impact, no whistle"
+        },
+        "H05": {
+          "body": "A steel machete cuts through one hanging green vine as thick as a thumb in a single stroke: a quick wet fibrous snick as the blade passes clean through the stem, with a faint rustle of its leaves, no thud, no wood chop, no metal ring"
+        },
+        "H06": {
+          "body": "A steel machete chops into a thick woody vine as wide as a wrist: one hard, dull chop with a wet fibrous crunch as the blade bites deep and stops in the stem, heavy and close, no falling tree, no metal ring, no second chop"
+        },
+        "H07": {
+          "body": "A bundle of cut vines falls: leafy stems slither and rustle down through other leaves and land in a loose heap, with two or three of them dropping into still water with small soft plops, over a second and a half, no chopping, no wind"
+        },
+        "H09": {
+          "body": "A steel blade drags through a thick sheet of heavy spider silk as dense as cloth: a dry, sticky, stretching tear of many tough strands parting, like strong gauze ripped slowly, no metal ring, no paper, no creature sound"
+        },
+        "H12": {
+          "body": "The edge of a heavy steel machete strikes a stone wall by mistake: one short, hard clank with a brief dull ring of the blade and a tick of stone chips, flat and real, no long ring, no sword clash, no sparkle"
+        },
+        "H15": {
+          "body": "A heavy steel machete chops into the hard shell of a very large spider: a sharp crack of thick chitin breaking, like a big crab shell split by a cleaver, with a short wet crunch beneath it, one blow, no squeal, no splatter, no metal ring"
+        },
+        "H17": {
+          "body": "A heavy steel machete with a wooden handle is dropped flat onto a stone floor: one hard clang of the blade, a quick clatter as it bounces once and the handle knocks down, then it lies still, real and plain, no long ring"
+        },
+        "H18": {
+          "body": "A heavy steel machete is dropped into deep still water: one compact, heavy plunge as the blade knifes in, a short gulp of water closing over it and a few small bubbles, no big splash, no metal ring, no second object"
+        },
+        "H20": {
+          "body": "A small metal oil lantern is lifted off an iron hook by its wire handle: the thin wire handle squeaks once on the hook and the loose glass chimney rattles lightly in its metal frame as the lantern swings free, quiet and close, no bell, no chime"
+        },
+        "H21": {
+          "body": "A small metal oil lantern is clipped onto a leather belt: one firm metal snap of a spring clip closing on a steel ring, with a light rattle of the lantern's glass and a short creak of leather, quiet and close, no bell, no chime, no switch"
+        },
+        "P02": {
+          "body": "A fist-sized stone is thrown into deep still water: one round, heavy plunk as it goes in, a short column of splash falling back and a few bubbles, a single stone, no skipping, no second splash, no stream"
+        },
+        "P03": {
+          "body": "A fist-sized stone is thrown onto a stone floor: one hard, dry crack as it lands, then it skitters and rattles away in three or four quick knocks and stops, a single stone, no glass, no metal"
+        },
+        "P07": {
+          "body": "Two thick pages of an old leather-bound journal are turned by hand, one after the other: the dry, slightly stiff rustle and flick of heavy old paper, with a faint creak of the spine, quiet and close, no book slam, no tearing"
+        },
+        "P11": {
+          "body": "A heavy carved stone disc, as wide as a dinner plate and as thick as a fist, is pulled up out of mud under shallow water: a slow wet suck as the mud lets go, then water running off the stone in streams and thinning to drips, no splash"
+        },
+        "P13": {
+          "body": "Tough old tree roots as thick as fingers are pulled away from a small stone figure they have grown around: fibres creak under strain, then part one after another in dry woody cracks and tearing snaps over two seconds, no big branch break, no leaves"
+        },
+        "P14": {
+          "body": "A small, heavy stone figure the size of a loaf of bread is lifted off the rough stone ledge it has sat on for centuries: a short gritty scrape of stone on stone, a few grains of grit and dry root fibre falling away, then quiet, no chime, no shimmer"
+        },
+        "M01": {
+          "body": "A heavy carved stone disc is set into a round socket cut in a stone wall: a short gritty slide of stone into stone, then one deep, solid clunk as it seats fully home, weighty and dry, no metal, no lock, no air rush, no human or animal sounds"
+        },
+        "M02": {
+          "body": "A heavy stone disc turning slowly by hand in a stone socket: a steady, low, gritty grind of stone on stone with fine sand crushing in the joint, even and continuous at one slow speed, no start, no stop, no squeak, no metal, a seamless loop, no human or animal sounds"
+        },
+        "M05": {
+          "body": "A massive round stone door, sealed shut for centuries, breaks free of its frame: one deep, heavy crack and a short low grind as the stone shifts a hand's width, then grit and small stones trickling down for a second, no air rush, no human or animal sounds"
+        },
+        "M06": {
+          "body": "A massive stone wheel two metres across rolling slowly along a stone track: a deep, steady, grinding rumble of enormous weight with grit crushing beneath it, even and continuous at one slow speed, no start, no stop, no squeak, no metal, a seamless loop, no human or animal sounds"
+        },
+        "M09": {
+          "body": "A heavy tree trunk hung on thick ropes swings past very close like a slow pendulum: the low rush of a big mass of timber pushing through air, and the thick dry rope groaning and creaking under the load as it passes, no impact, no human or animal sounds"
+        },
+        "M10": {
+          "body": "A thick old hemp rope under a very heavy load snaps: a quick tearing of fibres and then one sharp, dry crack as it parts and the ends fly free, over within a second, no metal, no impact after it"
+        },
+        "M11": {
+          "body": "A heavy tree trunk falls onto a stone floor: one huge, deep slam of timber on stone, a second lower thud as it bounces, then the trunk rolls a little way with a heavy wooden rumble and comes to rest, three seconds, no splintering, no human or animal sounds"
+        },
+        "M14": {
+          "body": "A heavy iron ring set in a stone wall is pulled out an arm's length by hand: a thick old iron chain drags link by link through a hole in the stone with a slow, heavy, gritty rattle, then stops taut with a dull clank, no squeak, no bell, no gears"
+        },
+        "E01": {
+          "body": "An enormous living tree, its trunk as wide as a house, strains under a great load: a long, very deep groan of green wood bending, with slow heavy creaks and a few muffled cracks deep inside the trunk, rising and easing over six seconds, no fall, no leaves, no wind, no human or animal sounds"
+        },
+        "E06": {
+          "body": "A stone block the size of a large chest falls from a ceiling onto a stone floor and breaks: one huge, deep impact, the sharp crack of the block splitting, then heavy chunks tumbling and gravel scattering to rest, no explosion, no air rush, no human or animal sounds"
+        },
+        "E08": {
+          "body": "The stone roof of a large old hall breaks open: a deep tearing crack running through thick stone, big slabs giving way and crashing onto a stone floor one after another, thick roots snapping, then gravel and dust raining down, five seconds, no explosion, no human or animal sounds"
+        },
+        "E11": {
+          "body": "A huge stone building takes one deep jolt from below: a sudden very low thud felt through the floor, a short heavy rumble of stone shifting in the walls, and a little grit trickling down after it, three seconds, no explosion, no thunder, no air rush, no human or animal sounds"
+        },
+        "E12": {
+          "body": "A huge stone building sinks into deep water: a long, very deep grinding rumble of an enormous mass going down, with water rushing and pouring in over its walls in heavy surges and big bursts of air boiling up at the surface, eight seconds, no explosion, no human or animal sounds"
+        },
+        "B01": {
+          "body": "The bow of a small flat wooden boat drifts in and nudges a wooden dock post: one soft, hollow knock of wet wood on wood, then a slow creak as the hull presses and eases off, with a little water lapping under it, gentle, no engine, no rope, no footsteps"
+        },
+        "B02": {
+          "body": "The side of a small flat wooden boat knocks against a wooden dock on a slow swell: two soft, hollow bumps of wet wood on wood a moment apart, with a small slap of water between hull and post, gentle, no engine, no creak of rope, no footsteps"
+        },
+        "U03": {
+          "body": "Heard from inside the head: one dull, heavy blow to the body, like a padded sack hit by a swinging timber, and at once every sound of the room sinks away into a thick, low, muffled hush that fades to nothing, no ringing, no grunt"
+        },
+        "U04": {
+          "body": "Heard from inside it: a person falls into deep water and goes under, a heavy plunge, the surface closing over the ears with a rush of bubbles, then the dull low hush of being underwater sinking away to nothing over two seconds, no gasp, no scream"
+        },
+        "U05": {
+          "body": "Heard from inside the head: a thick, muffled hush like being underwater opens up over a second into clear open air, as if blocked ears had cleared, soft and natural, ending on quiet air, no gasp, no chime, no rising effect"
+        },
+        "M19": {
+          "body": "A massive stone slab the size of a door sinks slowly straight down into a stone floor: a deep, heavy grind of stone sliding against stone for three seconds, and once its top is under the surface, water sluices over it in a smooth strong sheet, no explosion, no air rush, no human or animal sounds",
+          "note": "The row in sound/cues.json still reads \"The slab lifts and water sluices through the gap.\" The manager's call of Dec 2, 2026, 10:26 PM MT gives the cue new words, which this prompt follows: \"The slab sinks into the floor, and water sluices over its top once it is under the surface.\" The cue list is mended by the manager's next addendum. M19 is in neither test and is not bought before that addendum.",
+          "why": "the manager's words for M19, not the row's"
+        }
+      }
+    }
+  }
+}

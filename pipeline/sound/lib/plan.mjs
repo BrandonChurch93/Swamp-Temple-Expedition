@@ -1,0 +1,167 @@
+// What `npm run sound` may buy, read from config/showcase.json and sound/cues.json by code.
+// Nothing here makes a call. A call is one entry of a plan: the model, the text as it is sent,
+// the seconds, the loop switch and the planned credits (kit/12-SOUND.md, 4 and 5).
+import { readFileSync } from 'node:fs';
+import { readConfig, rootPath } from '../../../tools/lib/config.mjs';
+
+// Facts that no key of the config holds yet. Each has its source, and each is named to the lead
+// as a key the config lacks. They are kept in this one place and nowhere else.
+export const FACTS = Object.freeze({
+  // The manager's call of Dec 2, 2026, 11:06 PM MT, point 1: the blind description is not run.
+  blindDescription: 'not run: withdrawn by the manager, Dec 2, 2026',
+  // The manager's call of Dec 2, 2026, 10:26 PM MT, point 3, last sentence (it stands by 11:06 PM MT).
+  turnUpMaxDb: 20,
+  // MEASURED at the Desert build (the manager's call of Dec 2, 2026, 11:06 PM MT, point 3):
+  // sound effects come in two channels, the speech model in one.
+  channels: Object.freeze({ sound: 2, speech: 1 }),
+  // The manager's call of Dec 2, 2026, 11:31 PM MT, point 1: one tag, one space, three full stops.
+  bracketTail: ' ...',
+  // The test list waits for one line from the manager (calls of 10:26 and 11:06 PM MT, point 2).
+  testListHold: "the test list is not bought: the manager's line has not come (calls of Dec 2, 2026, 10:26 PM MT and 11:06 PM MT)",
+  // M19 waits for the manager's next addendum (call of 10:26 PM MT, on M19).
+  heldCues: Object.freeze({ M19: "M19 is not bought before the manager's next addendum (call of Dec 2, 2026, 10:26 PM MT)" }),
+});
+
+export function readCues() {
+  const config = readConfig();
+  return JSON.parse(readFileSync(rootPath(config.elevenlabs.list.file), 'utf8'));
+}
+
+export function cueOf(cues, id) {
+  const cue = cues.cues.find((c) => c.id === id);
+  if (!cue) throw new Error(`no cue ${id} in the sound list`);
+  return cue;
+}
+
+const isNumber = (v) => typeof v === 'number' && Number.isFinite(v);
+
+// The limit of a row of elevenlabs.order: the cap less the credits kept for his notes for rows 1 to 5,
+// the cap for row 7. Returns { limit } or { refusal }.
+export function limitFor(config, row) {
+  const { cap, heldForNotes } = config.elevenlabs;
+  if (!isNumber(cap)) return { refusal: 'elevenlabs.cap holds no number: no call of any kind is made' };
+  if (!isNumber(heldForNotes)) return { refusal: 'elevenlabs.heldForNotes holds no number: no call of any kind is made' };
+  if (row === 7) return { limit: cap };
+  if (row >= 1 && row <= 5) return { limit: cap - heldForNotes };
+  return { refusal: `row ${row} of elevenlabs.order buys nothing` };
+}
+
+// Whether Brandon's approval of the sound test is in the config (elevenlabs.soundTest.note).
+export function soundTestApproved(config) {
+  const words = config.elevenlabs.soundTest.approvedWords;
+  return typeof words === 'string' && words.trim() !== '' && !words.startsWith('Not approved yet');
+}
+
+// The sample rate a format's name gives (pcm_48000, mp3_44100_192).
+export function formatShape(format) {
+  const [codec, rate] = String(format).split('_');
+  return { codec, sampleRate: Number(rate) };
+}
+
+// The text of a bracket-test call: one tag made of the cue's own words, one space, three full stops.
+// The tag is the cue's name and the first sentence of its description, in lower case, cut back
+// clause by clause until all of the text fits elevenlabs.bracketTest.textMaxCharacters.
+export function bracketText(cue, config) {
+  const max = config.elevenlabs.bracketTest.textMaxCharacters;
+  const sentence = String(cue.description || '').split('. ')[0].replace(/\.$/, '').trim();
+  const clauses = [cue.name, ...sentence.split(', ').filter(Boolean)];
+  for (let n = clauses.length; n >= 1; n -= 1) {
+    const text = `[${clauses.slice(0, n).join(', ').toLowerCase()}]${FACTS.bracketTail}`;
+    if (text.length <= max) return text;
+  }
+  throw new Error(`no bracket tag of ${cue.id} fits ${max} characters`);
+}
+
+// The shape every bracket-test text must have. Returns the faults, none when it is right.
+export function bracketTextFaults(text, cue, config) {
+  const faults = [];
+  const max = config.elevenlabs.bracketTest.textMaxCharacters;
+  if (typeof text !== 'string' || text.trim() === '') return ['the text is empty'];
+  const m = /^\[([^\[\]]+)\] \.\.\.$/.exec(text);
+  if (!m) faults.push('the text is not one bracket tag, one space and three full stops');
+  if (text.length > max) faults.push(`the text is ${text.length} characters, over ${max}`);
+  if (m && cue) {
+    const source = `${cue.name} ${cue.description}`.toLowerCase();
+    const has = (w) => new RegExp(`(^|[^a-z])${w}([^a-z]|$)`).test(source);
+    const strangers = m[1].toLowerCase().split(/[^a-z]+/).filter(Boolean).filter((w) => !has(w));
+    if (strangers.length) faults.push(`the tag has words the cue's name and description do not: ${strangers.join(', ')}`);
+  }
+  return faults;
+}
+
+// The takes are named <id>.<n>; a test clip carries its test and its model, so no two files share a name.
+function takeName(kind, id, n, model) {
+  if (kind === 'list') return `${id}.${n}`;
+  return `${kind === 'bracket' ? 'bracket-test' : 'model-test'}/${id}.${n}.${model}`;
+}
+
+// The model test: the price test first (elevenlabs.priceTest), then the same sounds on both models,
+// shortest first and the two models side by side, so the least is at risk at every step.
+export function modelTestCalls(config, cues, promptOf) {
+  const el = config.elevenlabs;
+  const sounds = [...el.modelTest.sounds].sort((a, b) => a.seconds - b.seconds);
+  const models = [el.soundModel, ...el.modelTest.models.filter((m) => m !== el.soundModel)];
+  const calls = [];
+  for (const s of sounds) {
+    const cue = cueOf(cues, s.cue);
+    for (const model of models) {
+      calls.push({
+        kind: 'model', api: 'sound', id: s.cue, file: 1, take: takeName('model', s.cue, 1, model), model,
+        text: promptOf(s.cue, 1), seconds: s.seconds, loop: cue.type === 'loop', type: cue.type,
+        promptInfluence: el.promptInfluence, planned: s.creditsPerModel, label: s.label,
+        rowLength: s.seconds === cue.seconds,
+      });
+    }
+  }
+  const first = calls[0];
+  const pt = el.priceTest;
+  if (first.id !== pt.sound || first.model !== pt.model || first.seconds !== pt.seconds || first.planned !== pt.plannedCredits) {
+    throw new Error('the first call of the model test is not the price test of elevenlabs.priceTest');
+  }
+  first.kind = 'price';
+  const sum = calls.reduce((t, c) => t + c.planned, 0);
+  if (sum !== el.modelTest.totalCredits) throw new Error(`the model test adds up to ${sum}, not elevenlabs.modelTest.totalCredits`);
+  return calls;
+}
+
+// The bracket test: three calls on the speech model, each planned at the most characters a text may have.
+export function bracketCalls(config, cues) {
+  const bt = config.elevenlabs.bracketTest;
+  const planned = Math.ceil(bt.textMaxCharacters * bt.creditsPerCharacter);
+  const calls = bt.sounds.map((id) => {
+    const cue = cueOf(cues, id);
+    return {
+      kind: 'bracket', api: 'speech', id, file: 1, take: takeName('bracket', id, 1, bt.model), model: bt.model,
+      text: bracketText(cue, config), seconds: null, loop: false, type: cue.type, planned, label: cue.name, rowLength: false,
+    };
+  });
+  const sum = calls.reduce((t, c) => t + c.planned, 0);
+  if (sum !== bt.plannedCredits) throw new Error(`the bracket test adds up to ${sum}, not elevenlabs.bracketTest.plannedCredits`);
+  return calls;
+}
+
+// The test list: one take of file 1 of every cue of elevenlabs.soundTest.cues, on the model in use.
+// A plan only: this build of the command has no path that buys it (FACTS.testListHold).
+export function testListCalls(config, cues, promptOf) {
+  const el = config.elevenlabs;
+  // The planned credits of a take are the row's own count (credits_each), made at the stated price.
+  const calls = el.soundTest.cues.map((id) => {
+    const cue = cueOf(cues, id);
+    return {
+      kind: 'list', api: 'sound', id, file: 1, take: takeName('list', id, 1, el.soundModel), model: el.soundModel,
+      text: promptOf(id, 1), seconds: cue.seconds, loop: cue.type === 'loop', type: cue.type,
+      promptInfluence: el.promptInfluence, planned: cue.credits_each, label: cue.name, rowLength: true,
+    };
+  });
+  const sum = calls.reduce((t, c) => t + c.planned, 0);
+  if (sum !== el.soundTest.credits.list) throw new Error(`the test list adds up to ${sum}, not elevenlabs.soundTest.credits.list`);
+  return calls;
+}
+
+// Every row of the sound list at the stated price must equal the list's own totals
+// (kit/12-SOUND.md, 5: the dry run before the first paid call, U01 and U02 among them).
+export function listTotals(cues) {
+  const files = cues.cues.reduce((t, c) => t + c.files, 0);
+  const credits = cues.cues.reduce((t, c) => t + c.credits_total, 0);
+  return { cues: cues.cues.length, files, credits, equal: cues.cues.length === cues.totals.cues && files === cues.totals.files && credits === cues.totals.first_pass_credits };
+}

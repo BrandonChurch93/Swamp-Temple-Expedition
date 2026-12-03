@@ -1,0 +1,232 @@
+// `npm run sound`: the one command that buys sound (kit/05-ARCHITECTURE.md, The helper commands;
+// kit/12-SOUND.md, 4 to 6). With no flag it is a dry run: it makes no call and prints every call
+// it would make. It buys only where `--buy` names a kind of call, and only that kind.
+//
+//   npm run sound                              the dry run of all of row 1, and the list's sums
+//   npm run sound -- --dry-run price|model|bracket|list|all
+//   npm run sound -- --prompts                 writes the records of the prompts, at no cost
+//   npm run sound -- --account                 the two free reads: plan active, models listed
+//   npm run sound -- --check <file> --type shot|loop [--seconds n]
+//   npm run sound -- --buy price|model|bracket a paid run; started through the credentials wrapper
+//
+// A paid run is refused while a refusal of the kit stands, and `--buy list` is refused outright:
+// the test list waits for one line from the manager.
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { readConfig, readFlags, rootPath, mountainTime } from '../../tools/lib/config.mjs';
+import { FACTS, bracketCalls, cueOf, limitFor, listTotals, modelTestCalls, readCues, testListCalls } from './lib/plan.mjs';
+import { fileLedger, ledgerFaults, runningTotal } from './lib/ledger.mjs';
+import { readPrompts, promptText } from './lib/prompts.mjs';
+import { buy, dryRun } from './lib/buy.mjs';
+import { writeTake } from './lib/wav.mjs';
+import { checkFile } from './lib/checks.mjs';
+import { addAssetsRow, addTake, promptRecord, recordPath, takeSection, writePromptRecord } from './lib/records.mjs';
+import { liveService } from './lib/service.mjs';
+
+export const LEDGER_PATH = 'audio/LEDGER.csv';
+const KINDS = ['price', 'model', 'bracket', 'list'];
+
+// The calls of one kind, in the order they are bought.
+export function callsOf(kind, config, cues, prompts) {
+  const promptOf = (id, n) => promptText(prompts, config, id, n);
+  if (kind === 'price') return modelTestCalls(config, cues, promptOf).filter((c) => c.kind === 'price');
+  if (kind === 'model') return modelTestCalls(config, cues, promptOf);
+  if (kind === 'bracket') return bracketCalls(config, cues);
+  if (kind === 'list') return testListCalls(config, cues, promptOf);
+  if (kind === 'all') return [...modelTestCalls(config, cues, promptOf), ...bracketCalls(config, cues), ...testListCalls(config, cues, promptOf)];
+  throw new Error(`no kind of call is named "${kind}": the kinds are ${KINDS.join(', ')}`);
+}
+
+// The value of the "Opener hold" line under Status in kit/PROGRESS.md.
+export function openerHoldOf(progressText) {
+  const status = progressText.slice(progressText.indexOf('\n## Status'));
+  const part = status.slice(0, status.indexOf('\n## ', 1) > 0 ? status.indexOf('\n## ', 1) : undefined);
+  const m = /^- Opener hold:\s*(.*)$/m.exec(part);
+  return m ? m[1].trim() : 'no such line';
+}
+
+function git(cwd, args) {
+  const run = spawnSync('git', args, { cwd, encoding: 'utf8' });
+  return { ok: run.status === 0, out: String(run.stdout).trim(), err: String(run.stderr).trim() };
+}
+
+// The newest push to the private sound repo has gone through: nothing unsaved, nothing unpushed.
+function privatePushed(config) {
+  const dir = rootPath(config.elevenlabs.sourceRepo.path);
+  if (!existsSync(`${dir}/.git`)) return { ok: false, why: 'the private sound repo is not cloned at its path' };
+  if (!git(dir, ['fetch', 'origin']).ok) return { ok: false, why: 'the fetch of the private sound repo failed' };
+  const dirty = git(dir, ['status', '--porcelain']).out;
+  if (dirty) return { ok: false, why: 'the private sound repo holds files that are not committed' };
+  const head = git(dir, ['rev-parse', 'HEAD']).out;
+  const up = git(dir, ['rev-parse', '@{u}']);
+  if (!up.ok) return { ok: false, why: 'the private sound repo has no branch it pushes to' };
+  if (git(dir, ['merge-base', '--is-ancestor', head, up.out]).ok) return { ok: true, why: '' };
+  return { ok: false, why: 'the private sound repo holds commits that are not pushed' };
+}
+
+// Commits as the build's own commits are made: the author and the last line of the newest commit.
+function commitAs(cwd, message) {
+  const name = git(rootPath(), ['log', '-1', '--format=%an']).out;
+  const mail = git(rootPath(), ['log', '-1', '--format=%ae']).out;
+  const trailer = git(rootPath(), ['log', '-1', '--format=%B']).out.split('\n').filter((l) => l.startsWith('Co-authored-by:')).pop();
+  if (!trailer) return { ok: false, err: 'the newest commit carries no Co-authored-by line to copy' };
+  return git(cwd, ['-c', `user.name=${name}`, '-c', `user.email=${mail}`, 'commit', '-m', `${message}\n\n${trailer}`]);
+}
+
+function livePorts(config) {
+  const service = liveService(config);
+  const ledger = fileLedger(rootPath(LEDGER_PATH));
+  const src = config.elevenlabs.sourceRepo;
+  const privateDir = rootPath(src.path);
+  let publicFails = 0;
+  return {
+    ledger,
+    now: () => mountainTime(new Date()),
+    say: (line) => console.log(line),
+    openerHold: () => openerHoldOf(readFileSync(rootPath('kit', 'PROGRESS.md'), 'utf8')),
+    privatePushed: () => privatePushed(config),
+    account: () => service.account(),
+    call: (call, format) => service.call(call, format),
+    write: (call, bytes, format) => writeTake({ bytes, api: call.api, format, basePath: `${privateDir}/${src.folders.source}/${call.take}` }),
+    check: (path, call) => checkFile(path, { type: call.type, seconds: call.seconds }, config),
+    record: ({ call, file, checks, format, charged, total, time }) => {
+      const privatePath = file.path.slice(privateDir.length + 1);
+      addTake(rootPath(recordPath(call.id)), takeSection({ call, file, checks, format, charged, total, time, config, privatePath }));
+      const assets = rootPath('ASSETS.md');
+      const row = `- Kept sound (${call.kind === 'bracket' ? 'the bracket test' : call.kind === 'list' ? 'the test list' : 'the model test'}): \`${call.take}\`, made with \`${call.model}\`, ${time}. Its record: \`${recordPath(call.id)}\`. The file is in the private sound repo and not in this one.`;
+      writeFileSync(assets, addAssetsRow(readFileSync(assets, 'utf8'), row));
+    },
+    // After each cue: the kept file to the private sound repo, then the ledger row, the record and
+    // the row of ASSETS.md to this repo, each committed and pushed before the next cue is started.
+    afterCue: ({ call, file }) => {
+      const what = file ? `kept ${call.take}` : `a call for ${call.take} that kept no file`;
+      if (file) {
+        git(privateDir, ['add', '-A']);
+        const c = commitAs(privateDir, `Sound: ${call.take} as bought`);
+        if (!c.ok) return { ok: false, why: `the commit in the private sound repo failed: ${c.err.split('\n').pop()}` };
+        git(privateDir, ['fetch', 'origin']);
+        const m = git(privateDir, ['merge', '--no-edit', '@{u}']);
+        if (!m.ok) return { ok: false, why: 'the merge in the private sound repo failed' };
+        const p = git(privateDir, ['push', 'origin', 'HEAD']);
+        if (!p.ok) return { ok: false, why: `the push to the private sound repo failed: ${p.err.split('\n').pop()}` };
+      }
+      const branch = git(rootPath(), ['rev-parse', '--abbrev-ref', 'HEAD']).out;
+      git(rootPath(), ['add', '--', LEDGER_PATH, recordPath(call.id), 'ASSETS.md']);
+      const staged = git(rootPath(), ['diff', '--cached', '--name-only']).out.split('\n').filter(Boolean);
+      const allowed = new Set([LEDGER_PATH, recordPath(call.id), 'ASSETS.md']);
+      if (staged.some((f) => !allowed.has(f))) return { ok: false, why: `files are staged that are no part of this cue: ${staged.filter((f) => !allowed.has(f)).join(', ')}` };
+      console.log(`staged for this cue: ${staged.join(', ') || 'nothing'}`);
+      if (staged.length) {
+        const c = commitAs(rootPath(), `Sound: the ledger row and the record of ${what}`);
+        if (!c.ok) return { ok: false, why: `the commit in this repo failed: ${c.err.split('\n').pop()}` };
+      }
+      const p = git(rootPath(), ['push', 'origin', `HEAD:refs/heads/${branch}`]);
+      if (!p.ok) {
+        publicFails += 1;
+        console.log(`the push of ${branch} failed (${p.err.split('\n').pop()}); it is tried again at the next commit (addendum 001, Part B, rule 5)`);
+        if (publicFails >= 2) return { ok: false, why: 'pushing this repo failed twice in a row (addendum 001, Part B, rule 3)' };
+      } else publicFails = 0;
+      return { ok: true, why: '' };
+    },
+  };
+}
+
+function printDryRun(kind, config, cues, prompts) {
+  const ledger = fileLedger(rootPath(LEDGER_PATH)).read();
+  const start = runningTotal(ledger);
+  const calls = callsOf(kind, config, cues, prompts);
+  const lines = dryRun({ calls, config, cues, startTotal: start });
+  const lim = limitFor(config, 1);
+  const out = [];
+  out.push(`DRY RUN of "${kind}": no call is made, nothing is charged, no row is written. ${mountainTime(new Date())}.`);
+  out.push(`The ledger's running total now: ${start}. The limit of row 1 (elevenlabs.cap less elevenlabs.heldForNotes): ${lim.refusal ?? lim.limit}.`);
+  for (const l of lines) {
+    out.push('');
+    out.push(`${l.n}. ${l.take}  [${l.kind === 'price' ? 'the price test' : l.kind === 'model' ? 'the model test' : l.kind === 'bracket' ? 'the bracket test' : 'the test list'}]`);
+    out.push(`   model: ${l.model}`);
+    out.push(`   text as it would be sent (${l.characters} characters): ${l.text}`);
+    out.push(`   seconds: ${l.seconds === null ? 'none asked (a speech model takes no length)' : l.seconds}`);
+    out.push(`   loop switch: ${l.seconds === null ? 'none (a speech model has no loop switch)' : l.loop ? 'on' : 'off'}`);
+    if (l.promptInfluence !== null) out.push(`   prompt_influence: ${l.promptInfluence}`);
+    out.push(`   planned credits: ${l.planned}`);
+    out.push(`   running total after it: ${l.totalAfter}${l.underLimit ? '' : '  (WOULD PASS THE LIMIT: not made)'}`);
+    if (l.faults.length) out.push(`   FAULT, no call would be made with this text: ${l.faults.join('; ')}`);
+    if (l.kind === 'list') out.push(`   NOT BOUGHT: ${FACTS.testListHold}`);
+  }
+  const planned = lines.reduce((t, l) => t + l.planned, 0);
+  out.push('');
+  out.push(`${lines.length} calls, ${planned} planned credits; the running total would end at ${start + planned}${lim.refusal ? '' : ` of ${lim.limit}`}.`);
+  const faulty = lines.filter((l) => l.faults.length).length;
+  out.push(faulty ? `${faulty} text(s) have a fault and would be refused.` : 'No text has a fault.');
+  if (kind === 'all') {
+    const t = listTotals(cues);
+    const st = config.elevenlabs.soundTest.credits;
+    out.push(`The sound test as planned: model test ${st.modelTest}, bracket test ${st.bracketTest}, test list ${st.list}: ${st.modelTest + st.bracketTest + st.list} (elevenlabs.soundTest.credits.planned is ${st.planned}).`);
+    out.push(`The whole sound list at the stated price: ${t.cues} cues, ${t.files} files, ${t.credits} credits; equal to the list's own totals: ${t.equal ? 'yes' : 'NO'}.`);
+  }
+  const text = out.join('\n');
+  console.log(text);
+  const dir = rootPath('out', 'work', 'sound');
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(`${dir}/dry-run-${kind}.txt`, `${text}\n`);
+  console.log(`\nkept as text: out/work/sound/dry-run-${kind}.txt`);
+}
+
+function writePromptRecords(config, cues, prompts) {
+  const el = config.elevenlabs;
+  const ids = Object.keys(prompts.ways.kit.cues);
+  for (const id of ids) {
+    const cue = cueOf(cues, id);
+    const uses = [];
+    if (el.modelTest.sounds.some((s) => s.cue === id)) uses.push(`the model test (${el.modelTest.sounds.find((s) => s.cue === id).seconds} s on each of the two sound models)`);
+    if (el.bracketTest.sounds.includes(id)) uses.push('the bracket test');
+    if (el.soundTest.cues.includes(id)) uses.push('the test list of the sound test (file 1)');
+    if (FACTS.heldCues[id]) uses.push(`nothing yet: ${FACTS.heldCues[id]}`);
+    writePromptRecord(rootPath(recordPath(id)), promptRecord({ cue, config, prompts, uses }));
+  }
+  console.log(`${ids.length} records written under audio/records/, at no cost.`);
+}
+
+async function main() {
+  const { flags } = readFlags();
+  const config = readConfig();
+  const cues = readCues();
+  const prompts = readPrompts();
+
+  if (flags.prompts) return writePromptRecords(config, cues, prompts);
+
+  if (flags.account) {
+    const a = await liveService(config).account();
+    console.log(`plan active: ${a.active ? 'yes' : `no (${a.why})`}`);
+    console.log(`on the list of models the account gives at no cost: ${a.freeModels.join(', ') || 'none of the models the config names'}`);
+    console.log('no free list of sound models exists, so whether the account lists elevenlabs.soundModel is UNKNOWN until the first paid call (the lead\'s ruling of Dec 2, 2026).');
+    return undefined;
+  }
+
+  if (flags.check) {
+    const res = checkFile(String(flags.check), { type: flags.type === 'loop' ? 'loop' : 'shot', seconds: flags.seconds === undefined ? null : Number(flags.seconds) }, config);
+    for (const r of res.results) console.log(`${r.pass === null ? 'NOT CHECKED' : r.pass ? 'pass' : 'FAIL'}  ${r.check}: ${r.measured}`);
+    process.exitCode = res.passed ? 0 : 1;
+    return undefined;
+  }
+
+  if (flags.buy) {
+    const kind = String(flags.buy);
+    if (!KINDS.includes(kind)) throw new Error(`no kind of call is named "${kind}": the kinds are ${KINDS.join(', ')}`);
+    const calls = callsOf(kind, config, cues, prompts);
+    const ports = livePorts(config);
+    const res = await buy({ calls, config, cues, ports, row: 1 });
+    const rows = ports.ledger.read();
+    console.log(`\ncalls that went out: ${res.made}; kept: ${res.kept.length}; the ledger's running total: ${runningTotal(rows)}; the ledger adds up: ${ledgerFaults(rows).length ? `NO (${ledgerFaults(rows).join('; ')})` : 'yes'}`);
+    for (const line of res.lines) console.log(line);
+    if (res.stopped) { console.log(`STOPPED: ${res.stopped}`); process.exitCode = 2; }
+    return undefined;
+  }
+
+  const kind = flags['dry-run'] === undefined || flags['dry-run'] === true ? 'all' : String(flags['dry-run']);
+  return printDryRun(kind, config, cues, prompts);
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  main().catch((e) => { console.error(`npm run sound: ${e.message}`); process.exitCode = 1; });
+}
