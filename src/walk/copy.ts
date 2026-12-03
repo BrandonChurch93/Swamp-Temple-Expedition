@@ -286,6 +286,42 @@ function laterLines(subject: string): string[] {
   return LATER.map((l) => `- ${l.what} (${SUBJECT_FILE}, ${l.to === undefined ? `line ${at(l.from)}` : `lines ${at(l.from)} to ${at(l.to)}`}). Now: ${l.now}.`);
 }
 
+/**
+ * The readings of the kit that the builder of the walk took where the kit leaves the rule to the builder, and that stand
+ * for Phase 2 by the lead's ruling. Each is looked up in the kit by the words its lines start with.
+ */
+export const READINGS: { what: string; lines: string[]; reading: string; where: string }[] = [
+  {
+    what: '`waterNext`, the rise of the water in a room of the escape', lines: ['- The water gets the walker when it closes over his eyes', '- The water gains on a walker who stops or turns back'],
+    reading: 'the water gains, at the standing rise, in every tick in which the walker came no nearer the way out. While he comes nearer, however slowly, it rises no higher than `walk.build.escapeWaterHeldBelowEyesM` below his eyes, and where the way takes his eyes down to it, it gives way. It never falls otherwise',
+    where: '`src/walk/timing.ts`, proved by `src/walk/timing.test.ts`',
+  },
+  {
+    what: '`wordsPlace`, where the dropped words of a thing stand', lines: ['- The way forward stays shut until the walker has them all', '- Dropped: after `messages.dropSeconds`'],
+    reading: 'the words stand above the thing while the walker is no more than `messages.dropFarM` from it, measured on the plan. Beyond that, and at the shut way forward however near the thing lies, they stand before him at `messages.readDistanceM` from his eyes, at their height, in the direction of the thing, and never beyond the thing itself',
+    where: '`src/walk/words.ts`, proved by `src/walk/timing.test.ts`',
+  },
+  {
+    what: 'The catch of the escape, done by the walk and not as a row of the table', lines: ['- The water gains on a walker who stops or turns back'],
+    reading: 'a walker who waits in the escape is caught. No row of the table says so, because no set-back leads to a state of its own obstacle: the walk does it. With the water of his room over his eyes he is put back on that room\'s set-back point, even where he stands on it, and the room is put back',
+    where: '`src/walk/state.ts`, proved by `src/walk/going.test.ts`',
+  },
+  {
+    what: 'The torrent of the escape, which moves nothing', lines: ['- Nothing that falls in the escape lands on the walker', '- The walker is moved only by their own walking'],
+    reading: 'the torrent may hit the walker. It is no set-back, the walk moves neither his body nor his view for it, and no state of the walk changes (the manager\'s call of Dec 2, 2026, 9:31 PM MT, as the lead passed it on, which the row of the mechanism carries)',
+    where: 'the mechanism of the wave in `src/walk/areas/09-escape.ts`; the moving walk has nothing that pushes',
+  },
+];
+
+function readingLines(subject: string): string[] {
+  const lines = subject.split('\n');
+  const at = (words: string) => { const i = lines.findIndex((l) => l.startsWith(words)); return i < 0 ? fail(`no line of ${SUBJECT_FILE} starts with "${words}".`) : i + 1; };
+  const out = ['## The builder\'s readings that stand for Phase 2', '', `Where the kit leaves a rule to the builder, the builder of the walk read it as follows. By the lead's ruling of Dec 3, 2026, 1:28 AM MT, each of these ${READINGS.length} stands for Phase 2 as the builder's reading, until the builder of a unit or the lead reads the kit otherwise:`, ''];
+  for (const r of READINGS) out.push(`- ${r.what} (${SUBJECT_FILE}, ${r.lines.length === 1 ? 'line' : 'lines'} ${list(r.lines.map((l) => String(at(l))))}). The builder's reading: ${r.reading}. It is in ${r.where}.`);
+  out.push('');
+  return out;
+}
+
 /** Every marked row of the table, as the lines of the copy name them. */
 export function openPoints(table: WalkTable, subject: string): string[] {
   const out: string[] = [];
@@ -346,5 +382,6 @@ export function renderCopy(table: WalkTable, subject: string): string {
   out.push('## Left for Phase 2, and where each stands', '', 'These lines of the kit were not in the table of Phase 1, or only in part. Each is followed by where it stands now, in the moving walk:', '');
   out.push(...laterLines(subject), '');
   out.push(...noEventLines(table));
+  out.push(...readingLines(subject));
   return out.join('\n');
 }

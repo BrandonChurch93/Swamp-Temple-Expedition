@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { COPY_FILE, makeCopy } from './copy-node.ts';
-import { counts, linesOf, openPoints, renderCopy, SUBJECT_FILE } from './copy.ts';
+import { counts, linesOf, openPoints, READINGS, renderCopy, SUBJECT_FILE } from './copy.ts';
 import { readWalkSources } from './sources-node.ts';
 import { buildWalkTable } from './table.ts';
 
@@ -70,5 +70,33 @@ describe('the copy of the state table that a person can read', () => {
     const c = counts(table);
     for (const [k, v] of Object.entries(c)) expect(v, k).toBeGreaterThan(0);
     expect(renderCopy(table, subject)).toContain(`${c.states} states`);
+  });
+
+  it('names at its foot each reading of the builder\'s that stands for Phase 2, with its lines in the kit and the file it is in', () => {
+    const sections = renderCopy(table, subject).split('\n## ');
+    const foot = sections.at(-1)!.split('\n');
+    expect(foot[0]).toContain('builder\'s readings');
+    const told = foot.filter((l) => l.startsWith('- '));
+    expect(told.length).toBe(READINGS.length);
+    expect(READINGS.length).toBeGreaterThan(0);
+    const kit = subject.split('\n');
+    for (const [i, r] of READINGS.entries()) {
+      expect(told[i], r.what).toContain(r.what);
+      expect(told[i], r.what).toContain(`The builder's reading: ${r.reading}.`);
+      // Its lines are lines of the kit's subject file, found by their own first words and named by number.
+      for (const words of r.lines) {
+        const at = kit.findIndex((l) => l.startsWith(words)) + 1;
+        expect(at, words).toBeGreaterThan(0);
+        expect(told[i], words).toMatch(new RegExp(`\\(${SUBJECT_FILE.replaceAll('.', '\\.')}, lines? [0-9, and]*\\b${at}\\b`));
+      }
+      // Every file it names is there, and a function it names by name is in one of them.
+      const files = [...r.where.matchAll(/`(src\/[^`]+)`/g)].map((m) => m[1]);
+      expect(files.length, r.what).toBeGreaterThan(0);
+      const texts = files.map((f) => readFileSync(resolve(ROOT, f), 'utf8'));
+      for (const m of r.what.matchAll(/`(\w+)`/g)) expect(texts.some((t) => t.includes(`export function ${m[1]}(`)), m[1]).toBe(true);
+    }
+    // A reading whose line the kit no longer has is refused, and not written with a wrong number.
+    const last = READINGS.at(-1)!.lines.at(-1)!;
+    expect(() => renderCopy(table, subject.replace(last, 'The words are gone'))).toThrow(last);
   });
 });
