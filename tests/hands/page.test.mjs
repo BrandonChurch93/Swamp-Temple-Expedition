@@ -3,13 +3,17 @@
 // the tools are in the hands; put to their places and let go, they ride. The page is driven by a take, the way
 // a film is: inputs by tick, never wall time. The test builds the site into out/work/ itself, so it never reads
 // a stale dist/. It fails on a broken copy of what it guards: a taking that the hands do not report.
+// A second test does the same with no take at all: by the keys and the mouse of a desktop, as a visitor has them
+// (src/capture/desktop.ts), stepped a tick at a time. It also fails where a desktop hand cannot reach a tool or
+// the place where it rides.
 import { execFileSync } from 'node:child_process';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { launchBrowser, openPage } from '../../tools/lib/browser.mjs';
 import { readConfig, rootPath } from '../../tools/lib/config.mjs';
 import { serveDist } from '../../tools/lib/serve.mjs';
-import { HANDS } from '../../src/hands/numbers.ts';
-import { bodyOf, gripPoint, ridePoint } from '../../src/hands/places.ts';
+import { handHeld } from '../../src/capture/hand-rest.ts';
+import { HANDS, buildOf } from '../../src/hands/numbers.ts';
+import { apart, bodyOf, gripPoint, ridePoint } from '../../src/hands/places.ts';
 import { Walk, inRig } from '../../src/hands/testing.ts';
 
 const config = readConfig();
@@ -18,7 +22,8 @@ const dir = rootPath('out', 'work', 'test-hands', 'dist');
 const TEST_MS = 240000;
 let server;
 let launched;
-let context;
+/** Every page's context, closed at the end. */
+const contexts = [];
 
 beforeAll(async () => {
   // Another test file may build the site at the same time, into a folder of its own.
@@ -28,7 +33,7 @@ beforeAll(async () => {
 }, TEST_MS);
 
 afterAll(async () => {
-  await context?.close().catch(() => undefined);
+  for (const context of contexts) await context.close().catch(() => undefined);
   await launched?.browser.close().catch(() => undefined);
   await server?.close();
 }, TEST_MS);
@@ -42,8 +47,8 @@ describe('the hands on the built page', () => {
     expect(new Set(tools.map(handOf)).size).toBe(tools.length);
 
     const opened = await openPage(launched.browser, config.formats.preview);
-    context = opened.context;
-    context.setDefaultTimeout(TEST_MS);
+    contexts.push(opened.context);
+    opened.context.setDefaultTimeout(TEST_MS);
     const { page } = opened;
     const said = [];
     page.on('pageerror', (e) => said.push(e.message));
@@ -100,6 +105,177 @@ describe('the hands on the built page', () => {
     // The same take, loaded again, comes to the same state.
     await load([walk, stand, take, carry, open]);
     expect(await at(open.tick + 1)).toEqual(state);
+    expect(said).toEqual([]);
+  }, TEST_MS);
+  it('are taken and put away by the mouse and the keys of a desktop alone: W walks to the dock, the mouse turns to the post, E and Q aim a hand, the wheel reaches, a press closes and opens', async () => {
+    const node = new Walk();
+    const n = buildOf(node.world);
+    const E = config.engine;
+    const tools = node.world.table.tools.filter((t) => t.mustCarry && t.ridesAt !== null);
+    const handOf = (tool) => config.hands.items[tool.id].hand;
+    const size = config.formats.preview;
+
+    const opened = await openPage(launched.browser, size);
+    contexts.push(opened.context);
+    opened.context.setDefaultTimeout(TEST_MS);
+    const { page } = opened;
+    const said = [];
+    page.on('pageerror', (e) => said.push(e.message));
+    await page.goto(`${server.url}?${new URLSearchParams({ mode: 'capture', tier: 'rough', scene: 'world', device: 'desktop' }).toString()}`, { waitUntil: 'load' });
+    await page.waitForFunction(() => Boolean(window.showcase && window.showcase.ready));
+    await page.evaluate((format) => window.showcase.setFormat(format), size);
+    const info = await page.evaluate(() => window.showcase.info());
+    expect(info.world.device.name).toBe('desktop');
+    const state = () => page.evaluate(() => window.showcase.state());
+    const step = (ticks) => page.evaluate((t) => window.showcase.step(t), ticks);
+    const placeOf = (s, tool) => s.walker.table.tools[tool.id];
+
+    // The device as the test follows it: where the mouse is on the page, and each hand's aim and reach, by the
+    // device's own arithmetic (src/capture/desktop.ts). The mouse never leaves the picture.
+    const [k, limit] = [E.desktopMouseDegreesPerPixel, E.desktopPitchLimitDegrees];
+    const KEYS = { main: 'KeyE', other: 'KeyQ' };
+    const BUTTONS = { main: 'left', other: 'right' };
+    const mouse = { x: 0, y: 0 };
+    /** How far the head is tilted up, in pixels of the mouse: the view's tilt, which each hand's own aim is added to. */
+    let lookPx = 0;
+    const moveTo = async (x, y) => {
+      expect(x >= 0 && x < size.width && y >= 0 && y < size.height, `the mouse stays on the picture (${x}, ${y})`).toBe(true);
+      await page.mouse.move(x, y);
+      [mouse.x, mouse.y] = [x, y];
+    };
+    /** Moves the mouse with a hand's key held: the hand's aim follows, and the view stays. */
+    const aimBy = async (hand, x, y) => {
+      await page.keyboard.down(KEYS[hand]);
+      await moveTo(x, y);
+      await page.keyboard.up(KEYS[hand]);
+    };
+    /** Brings the mouse to a point of the picture with a hand's key held, so that no view turns, and then both hands back to rest with R. */
+    const fresh = async (x, y) => {
+      await aimBy('main', x, y);
+      await page.keyboard.press('KeyR');
+    };
+    const middle = [Math.round(size.width / 2), Math.round(size.height / 2)];
+
+    await fresh(middle[0], middle[1]);
+
+    // W walks ahead from the boat until the table has the walker where the tools are found.
+    const foundIn = tools[0].foundIn;
+    let s = await state();
+    expect(s.walker.table.at).not.toBe(foundIn);
+    const bound = config.clock.tickHz * config.messages.returnSeconds;
+    await page.keyboard.down('KeyW');
+    while (s.walker.table.at !== foundIn && s.tick < bound) { await step(1); s = await state(); }
+    await page.keyboard.up('KeyW');
+    await step(1);
+    s = await state();
+    expect(s.walker.table.at).toBe(foundIn);
+    for (const tool of tools) expect(placeOf(s, tool)).toBe('found');
+    const stood = s.walker.feet;
+
+    // The mouse turns the walker to face the middle of the tools. A turn wider than the picture is made in
+    // sweeps: the mouse goes back with a hand's key held, which turns no view.
+    const gripOf = (tool) => gripPoint(node.world, tool, s.slots[HANDS].things[tool.id].pose);
+    const mid = tools.map(gripOf).reduce((a, b) => [a[0] + b[0] / tools.length, a[1] + b[1] / tools.length, a[2] + b[2] / tools.length], [0, 0, 0]);
+    const toMid = inRig(s, mid).p;
+    let leftPx = Math.round((-Math.atan2(-toMid[0], -toMid[2]) * 180) / Math.PI / k);
+    while (leftPx !== 0) {
+      const room = leftPx > 0 ? size.width - 1 - mouse.x : -mouse.x;
+      const go = leftPx > 0 ? Math.min(leftPx, room) : Math.max(leftPx, room);
+      if (go === 0) { await aimBy('main', leftPx > 0 ? 0 : size.width - 1, mouse.y); continue; }
+      await moveTo(mouse.x + go, mouse.y);
+      leftPx -= go;
+    }
+    await fresh(middle[0], middle[1]);
+    await step(1);
+    s = await state();
+    expect(s.walker.feet).toEqual(stood);
+    const facing = inRig(s, mid).p;
+    expect(Math.abs(Math.atan2(-facing[0], -facing[2]) * 180 / Math.PI)).toBeLessThan(1);
+
+    // The hold of a desktop hand that comes nearest a point of the world: searched over what the mouse and the
+    // wheel can give (whole pixels, whole steps of the wheel), with the engine's own sum of a hand's place.
+    const restKeys = { desktopHandSideM: E.desktopHandSideM, desktopHandDownM: E.desktopHandDownM, desktopHandNearM: E.desktopHandNearM };
+    const wheelSteps = Math.round((E.desktopHandFarM - E.desktopHandNearM) / E.desktopHandWheelStepM);
+    const nearestHold = (hand, point) => {
+      const head = inRig(s, s.walker.head.p).p;
+      const target = inRig(s, point).p;
+      let best = null;
+      const pxLimit = Math.floor(limit / k);
+      const coarse = 8;
+      const tryAt = (yawPx, pitchPx, clicks) => {
+        const hold = { yawDeg: yawPx * k, pitchDeg: pitchPx * k, reachM: E.desktopHandNearM + clicks * E.desktopHandWheelStepM };
+        const gap = apart(handHeld(hand, head, 0, restKeys, hold).p, target);
+        if (best === null || gap < best.gap) best = { yawPx, pitchPx, clicks, gap };
+      };
+      for (let yawPx = -pxLimit; yawPx <= pxLimit; yawPx += coarse) for (let pitchPx = -pxLimit; pitchPx <= pxLimit; pitchPx += coarse) for (let clicks = 0; clicks <= wheelSteps; clicks += 1) tryAt(yawPx, pitchPx, clicks);
+      return best;
+    };
+    /**
+     * Holds each hand as asked, by the mouse and the wheel alone. The head is tilted to the first hold's tilt
+     * with no key held (the view's tilt carries both hands); then, from rest, each hand is aimed with its key
+     * held and reached by the wheel. Before each part the mouse is brought to where the part has room.
+     */
+    const holdAll = async (holds) => {
+      const look = holds[0].hold.pitchPx;
+      // A tilt taller than the picture is made in sweeps, as the turn is.
+      for (let tilt = lookPx - look; tilt !== 0;) {
+        const go = Math.sign(tilt) * Math.min(Math.abs(tilt), size.height - 1);
+        await fresh(mouse.x, go > 0 ? 0 : size.height - 1);
+        await moveTo(mouse.x, mouse.y + go);
+        tilt -= go;
+      }
+      lookPx = look;
+      // A move of the mouse to the right aims a hand to the right, and down aims it down: against the hold's own signs.
+      const moves = holds.map(({ hold }) => [-hold.yawPx, -(hold.pitchPx - look)]);
+      const startOf = (axis, room) => {
+        let [at, low, high] = [0, 0, 0];
+        for (const move of moves) { at += move[axis]; low = Math.min(low, at); high = Math.max(high, at); }
+        expect(high - low, 'the aims of both hands fit on the picture').toBeLessThan(room);
+        return -low + Math.floor((room - 1 - (high - low)) / 2);
+      };
+      await fresh(startOf(0, size.width), startOf(1, size.height));
+      for (const [i, { hand, hold }] of holds.entries()) {
+        await aimBy(hand, mouse.x + moves[i][0], mouse.y + moves[i][1]);
+        // The wheel reaches the hand that was aimed last: this one. Away from the walker is farther out.
+        for (let c = 0; c < hold.clicks; c += 1) await page.mouse.wheel(0, -1);
+      }
+    };
+    const press = async (hand) => { await page.mouse.down({ button: BUTTONS[hand] }); await page.mouse.up({ button: BUTTONS[hand] }); };
+
+    // Each hand is aimed at its tool and reached out to it; a press closes it, and the tool is in the hand.
+    const taking = tools.map((tool) => ({ hand: handOf(tool), hold: nearestHold(handOf(tool), gripOf(tool)), tool }));
+    for (const { hold, tool } of taking) expect(hold.gap, `a desktop hand reaches the ${tool.name}`).toBeLessThan(n.reachM);
+    await holdAll(taking);
+    await step(1);
+    s = await state();
+    for (const tool of tools) {
+      expect(apart(s.walker.hands[handOf(tool)].p, gripOf(tool)), tool.id).toBeLessThan(n.reachM);
+      expect(placeOf(s, tool), tool.id).toBe('found');
+    }
+    for (const tool of tools) await press(handOf(tool));
+    await step(1);
+    s = await state();
+    expect(s.walker.feet).toEqual(stood);
+    for (const tool of tools) {
+      expect(placeOf(s, tool), tool.id).toBe('hand');
+      expect(s.slots[HANDS].hands[handOf(tool)].holds, tool.id).toBe(tool.id);
+    }
+
+    // Each hand is aimed down to where its tool rides; the next press opens it, and the tool rides.
+    const stowing = tools.map((tool) => ({ hand: handOf(tool), hold: nearestHold(handOf(tool), ridePoint(node.world, tool, bodyOf(s.walker))), tool }));
+    for (const { hold, tool } of stowing) expect(hold.gap, `a desktop hand reaches where the ${tool.name} rides`).toBeLessThan(n.stowReachM);
+    await holdAll(stowing);
+    await step(2);
+    s = await state();
+    for (const tool of tools) expect(placeOf(s, tool), tool.id).toBe('hand');
+    for (const tool of tools) await press(handOf(tool));
+    await step(2);
+    s = await state();
+    for (const tool of tools) {
+      expect(placeOf(s, tool), tool.id).toBe('rides');
+      expect(s.slots[HANDS].hands[handOf(tool)].holds, tool.id).toBe(null);
+    }
+    expect((await page.evaluate(() => window.showcase.info())).world.device.used).toBe(true);
     expect(said).toEqual([]);
   }, TEST_MS);
 });
