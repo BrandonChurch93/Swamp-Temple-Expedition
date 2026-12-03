@@ -586,6 +586,9 @@ export class StandInWorld implements DrawableScene {
         drawSample: (ctx: SampleContext) => this.look!.drawSample!(ctx, { group: this.scene, camera: ctx.camera, picture: this.picture }),
       };
       eyes.forEach((eye, i) => {
+        // An eye the device gives no size has nothing to be drawn into: a device that shows one eye lays the first
+        // over the whole layer and gives the second no width. No buffer is made for it and no sample is drawn.
+        if (!(eye.viewport.z > 0 && eye.viewport.w > 0)) return;
         let camera = this.eyeCameras[i];
         if (!camera) {
           camera = new THREE.PerspectiveCamera();
