@@ -9,6 +9,7 @@ import { allActs, allMessages } from '../walk/table.ts';
 import { turned, yawOf } from '../walk/geometry.ts';
 import type { ToolPlace, ToolRow, Walker } from '../walk/types.ts';
 import { wordsPlace } from '../walk/words.ts';
+import { lineLengthM as engineLineLengthM } from '../core/words-length.ts';
 import { buildOf, letterHeightOf } from './numbers.ts';
 import { foundPose, sizeOf, topOfThing } from './places.ts';
 import type { ThingPart } from './slot.ts';
@@ -36,9 +37,13 @@ export interface FarWords { state: 'showing' | 'shown'; ticksLeft: number; at: V
 
 const withWalker = (place: ToolPlace): boolean => place === 'hand' || place === 'rides';
 
-/** The length of a line of words, as the hands reckon it from the engine's letter height; 0 while the config does not hold that key yet. */
+/**
+ * The length of a line of words at the engine's letter height, as the engine draws it: the engine's own function
+ * (src/core/words-length.ts, which reads a table of the font's widths and no font reader, so the world's part of
+ * the page stays free of one).
+ */
 export function lineLengthM(world: World, text: string): number {
-  return text.length * buildOf(world).wordsLetterWidthPerHeight * (letterHeightOf(world) ?? 0);
+  return engineLineLengthM(text, letterHeightOf(world));
 }
 
 /**
@@ -81,9 +86,10 @@ function takePlace(world: World, tool: ToolRow, text: string, others: readonly V
  *   more than messages.dropFarM away the same words once more at reading distance, toward the thing, for
  *   hands.build.wordsFarSeconds; at the shut way forward at once, toward the thing.
  * - leftBehind: at the shut way forward, for a thing never taken.
- * A thing out of reach has no words.
+ * A thing out of reach has no words. `sameTick` is true where `before` and `farBefore` were made earlier in this
+ * same tick: the time of the words that show once is then counted no further.
  */
-export function wordsOf(world: World, table: Walker, things: Record<string, ThingPart>, eyes: Vec3, before: readonly Message[], farBefore: Record<string, FarWords>): { messages: Message[]; far: Record<string, FarWords> } {
+export function wordsOf(world: World, table: Walker, things: Record<string, ThingPart>, eyes: Vec3, before: readonly Message[], farBefore: Record<string, FarWords>, sameTick = false): { messages: Message[]; far: Record<string, FarWords> } {
   const n = buildOf(world);
   const numbers = world.table.numbers;
   const rows = allMessages(world.table);
@@ -97,7 +103,7 @@ export function wordsOf(world: World, table: Walker, things: Record<string, Thin
   const waiting = world.table.tools.filter((t) => table.tools[t.id] === 'found' && rows.some((r) => r.id === `${t.id}.take`));
   // The lines that stand at reading distance are stacked, so that two never lie across each other.
   let lines = 0;
-  const lineUp = (p: Vec3): Vec3 => { const at: Vec3 = [p[0], p[1] + lines * ((letterHeightOf(world) ?? 0) + n.wordsLineGapM), p[2]]; lines += 1; return at; };
+  const lineUp = (p: Vec3): Vec3 => { const at: Vec3 = [p[0], p[1] + lines * (letterHeightOf(world) + n.wordsLineGapM), p[2]]; lines += 1; return at; };
 
   for (const row of rows) {
     const tool = world.table.tools.find((t) => t.id === row.thing);
@@ -131,7 +137,7 @@ export function wordsOf(world: World, table: Walker, things: Record<string, Thin
       if (count && !shutShows) {
         const spot = wordsPlace(numbers, lies.p, eyes, false);
         if (state === undefined && spot.awayM > numbers.dropFarM) state = { state: 'showing', ticksLeft: farTicks, at: lineUp(spot.p) };
-        else if (state?.state === 'showing') { state = state.ticksLeft > 1 ? { ...state, ticksLeft: state.ticksLeft - 1 } : { ...state, state: 'shown', ticksLeft: 0 }; if (state.state === 'showing') lines += 1; }
+        else if (state?.state === 'showing') { if (!sameTick) state = state.ticksLeft > 1 ? { ...state, ticksLeft: state.ticksLeft - 1 } : { ...state, state: 'shown', ticksLeft: 0 }; if (state.state === 'showing') lines += 1; }
       } else if (state?.state === 'showing') state = { ...state, state: 'shown', ticksLeft: 0 };
       if (state) far[tool.id] = state;
       const farShows = state?.state === 'showing';

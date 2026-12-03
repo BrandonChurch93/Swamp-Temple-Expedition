@@ -76,6 +76,7 @@ export interface ActOptions {
   wayForward?: boolean;
   turn?: 'right' | 'wrong';
   line?: 'out' | 'back';
+  step?: 'back';
   open?: OpenMark;
 }
 

@@ -13,18 +13,28 @@ export interface Preset {
   why?: string;
 }
 
+// The names below are this file's to give: kit/05-ARCHITECTURE.md, The state, has `src/capture/presets.ts` name
+// the presets (the start, the start of every unit, every set-back point, the look sample before and after the
+// walker's work on it, and the start of the escape). The config holds none of them. Each stands here once, and
+// whoever needs one imports it.
+
 /** The name of the preset every list starts with, and the one an address that names none gets. */
 export const START_PRESET = 'start';
+/** What follows the look sample's unit, and a dot, in the names of its two presets: before the walker's work on it, and after. */
+export const LOOK_SAMPLE_BEFORE = 'before';
+export const LOOK_SAMPLE_AFTER = 'after';
+/** The name of the preset at the start of the escape. */
+export const ESCAPE_START_PRESET = 'escape.start';
 
 /** The names: from the config's units, and the set-back points as the walk names them (the seam's `setBacks`), last. */
 export function presetList(units: readonly string[], lookSample: string | null, setBacks: readonly Pick<Preset, 'name' | 'what'>[] = []): Preset[] {
   const list: Preset[] = [{ name: START_PRESET, what: 'the start: the landing', built: false }];
   for (const unit of units) list.push({ name: unit, what: `the start of the unit ${unit}`, built: false });
   if (lookSample) {
-    list.push({ name: `${lookSample}.before`, what: 'the look sample before the walker\'s work on it', built: false });
-    list.push({ name: `${lookSample}.after`, what: 'the look sample after the walker\'s work on it', built: false });
+    list.push({ name: `${lookSample}.${LOOK_SAMPLE_BEFORE}`, what: 'the look sample before the walker\'s work on it', built: false });
+    list.push({ name: `${lookSample}.${LOOK_SAMPLE_AFTER}`, what: 'the look sample after the walker\'s work on it', built: false });
   }
-  list.push({ name: 'escape.start', what: 'the start of the escape', built: false });
+  list.push({ name: ESCAPE_START_PRESET, what: 'the start of the escape', built: false });
   for (const back of setBacks) if (!list.some((p) => p.name === back.name)) list.push({ name: back.name, what: back.what, built: false });
   return list;
 }
