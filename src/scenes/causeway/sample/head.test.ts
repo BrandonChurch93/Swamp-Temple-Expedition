@@ -6,8 +6,9 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { ROOT, sources } from '../../../../tests/scenes/checks.ts';
+import { areaOf } from '../../area.ts';
 import { UNIT } from '../system.ts';
-import { blenderFaults, dataFaults, modelFaults, placeFaults, readGlb, rowsOf, writeGlb, type Glb, type HeadData, type ModelLimits, type ModelRecord } from './checks.ts';
+import { blenderFaults, dataFaults, modelFaults, placeFaults, readGlb, rowsOf, walkedGround, writeGlb, type Glb, type HeadData, type ModelLimits, type ModelRecord } from './checks.ts';
 import { headRecord, sampleHead, sampleHeadSolid } from './head.ts';
 
 const HERE = resolve(__dirname);
@@ -17,6 +18,8 @@ const numberOf = (name: string): number => data.numbers[name].v as number;
 const heightOf = (name: string): number => (data.measured[name] as { v: number }).v;
 const HEIGHTS = ['bandTopZ', 'bandBottomZ', 'browEdgeZ', 'noseBaseZ', 'mouthZ', 'underLipZ'] as const;
 
+const BODY = (sources.config.walk as { bodyWidthM: number }).bodyWidthM;
+
 const record: ModelRecord = headRecord;
 const solid = sampleHeadSolid(sources);
 const bytes = new Uint8Array(readFileSync(join(ROOT, record.file)));
@@ -25,7 +28,8 @@ const limits: ModelLimits = {
   hostedFileMaxMb: (sources.config.repo as { hostedFileMaxMb: number }).hostedFileMaxMb,
   fitToleranceM: numberOf('fitToleranceM'),
   fillToleranceM: numberOf('fillToleranceM'),
-  rootsOutM: numberOf('rootsOutM'),
+  rootsReachM: data.numbers.rootsReachM.v as number[],
+  walked: walkedGround(areaOf(sources, UNIT), BODY),
   materials: { stone: data.materials.stone, roots: data.materials.roots },
   noseBetween: [heightOf('noseBaseZ'), heightOf('browEdgeZ')],
 };
@@ -95,7 +99,7 @@ describe('the sample causeway head: its model', () => {
     const moved = (material: string, change: (row: number[]) => number[]) => faultsOf(broken((g) => changeRows(g, primOf(g, material).attributes.POSITION, change)));
     expect(has(moved(stone, (p) => p.map((v) => v * 1.2)), /stands out of the layout's box/)).toBe(true);
     expect(has(moved(stone, (p) => p.map((v) => v * 0.8)), /does not fill the layout's box/)).toBe(true);
-    expect(has(moved(roots, (p) => p.map((v) => v * 1.5)), /stands out of the layout's box/)).toBe(true);
+    expect(has(moved(roots, (p) => p.map((v) => v * 1.5)), /stands out of the reach of the roots/)).toBe(true);
     expect(has(moved(stone, (p) => [-p[0], p[1], -p[2]]), /\+z is not the face/)).toBe(true);
     expect(has(faultsOf(broken((g) => changeRows(g, primOf(g, stone).attributes.NORMAL, (n) => n.map((v) => -v)))), /normals of the stone point outward/)).toBe(true);
     const colour = readGlb(bytes).json.accessors![primOf(readGlb(bytes), stone).attributes.COLOR_0];
@@ -103,6 +107,32 @@ describe('the sample causeway head: its model', () => {
       expect(has(faultsOf(broken((g) => changeRows(g, primOf(g, stone).attributes.COLOR_0, (c) => [0.5, c[1], c[2], c[3] ?? 1].slice(0, c.length)))), /red \(moss\) of the stone is one flat number/)).toBe(true);
       expect(has(faultsOf(broken((g) => changeRows(g, primOf(g, stone).attributes.COLOR_0, (c) => [c[0], 2, c[2], c[3] ?? 1].slice(0, c.length)))), /green \(wet\).*leaves 0 to 1/)).toBe(true);
     }
+  });
+});
+
+describe("the sample causeway head: the walker's path", () => {
+  it('finds the ground the walker walks in the area from the layout: the way and its steps, not the platform the head stands on', () => {
+    const area = areaOf(sources, UNIT);
+    expect(limits.walked.length).toBeGreaterThan(0);
+    const foot = [solid.centre[0], solid.centre[2]];
+    expect(limits.walked.some((b) => foot[0] > b.x[0] && foot[0] < b.x[1] && foot[1] > b.z[0] && foot[1] < b.z[1])).toBe(false);
+    // where the walker passes nearest the head he stands on walked ground
+    const far = (q: { p: number[] }): number => Math.hypot(q.p[0] - foot[0], q.p[2] - foot[1]);
+    const { p } = area.path.reduce((a, b) => (far(b) < far(a) ? b : a));
+    expect(limits.walked.some((b) => p[0] >= b.x[0] && p[0] <= b.x[1] && p[2] >= b.z[0] && p[2] <= b.z[1])).toBe(true);
+    // a broken copy: a layout whose path runs high over everything walks on nothing
+    const tall = area.solids.reduce((m, q) => Math.max(m, q.centre[1] + (q.size?.[1] ?? 0)), 0);
+    expect(walkedGround({ ...area, path: area.path.map((q) => ({ p: [q.p[0], q.p[1] + 2 * tall + 1, q.p[2]] })) }, BODY)).toEqual([]);
+  });
+
+  it('keeps the trunk and the roots off it, and is told from a copy whose roots lie over the way', () => {
+    const { roots } = limits.materials;
+    expect(has(faultsOf(bytes), /walker's path/)).toBe(false);
+    const way = limits.walked[0];
+    const dx = (way.x[0] + way.x[1]) / 2 - solid.centre[0];
+    const dz = (way.z[0] + way.z[1]) / 2 - solid.centre[2];
+    const moved = faultsOf(broken((g) => changeRows(g, primOf(g, roots).attributes.POSITION, (p) => [p[0] + dx, p[1], p[2] + dz])));
+    expect(has(moved, /stand over the walker's path/)).toBe(true);
   });
 });
 

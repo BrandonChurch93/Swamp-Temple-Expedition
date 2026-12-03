@@ -1,7 +1,7 @@
 // What the sample head's tests look for (head.test.ts): each function reads one thing and gives the list
 // of what is wrong with it, empty when nothing is. Pure: it reads bytes and tables handed to it, no file.
 import type { BuiltModel } from '../../../core/draw.ts';
-import type { LayoutSolid } from '../../../walk/sources.ts';
+import type { LayoutArea, LayoutSolid } from '../../../walk/sources.ts';
 
 export interface Glb { json: GltfJson; bin: Uint8Array }
 interface Accessor { bufferView: number; byteOffset?: number; componentType: number; count: number; type: string; normalized?: boolean; min?: number[]; max?: number[] }
@@ -103,12 +103,53 @@ export interface ModelLimits {
   fitToleranceM: number;
   /** How far the stone may end short of a face of the layout's box, in metres (head.json, `fillToleranceM`). */
   fillToleranceM: number;
-  /** How far the roots may (head.json, `rootsOutM`). */
-  rootsOutM: number;
+  /** How far the trunk and the roots may reach past the layout's box: sideways, below its foot and over its top, in metres (head.json, `rootsReachM`). */
+  rootsReachM: number[];
+  /** The ground the walker walks in the head's area, as plans in the world (`walkedGround`): no root may stand over it. */
+  walked: PlanBox[];
   /** The material names of the data file: the stone first, then the roots. */
   materials: { stone: string; roots: string };
   /** The heights of the nose on the stone, as parts of its height: its underside and the brow's edge. */
   noseBetween: [number, number];
+}
+
+/** A plan in the world: from and to along x and along z, in metres. */
+export interface PlanBox { name: string; x: [number, number]; z: [number, number] }
+
+/**
+ * The ground the walker walks in an area, from the layout alone: every solid a stretch of the area's path
+ * runs over at the height of its top, as a plan widened by half the walker's body (walk.bodyWidthM).
+ */
+export function walkedGround(area: LayoutArea, bodyWidthM: number): PlanBox[] {
+  const boxes: PlanBox[] = [];
+  const near = 1e-6;
+  for (const solid of area.solids) {
+    const size = solid.size;
+    if (!size || solid.moves) continue;
+    const x: [number, number] = [solid.centre[0] - size[0] / 2, solid.centre[0] + size[0] / 2];
+    const z: [number, number] = [solid.centre[2] - size[2] / 2, solid.centre[2] + size[2] / 2];
+    const top = solid.centre[1] + size[1] / 2;
+    let walked = false;
+    for (let i = 0; i + 1 < area.path.length && !walked; i += 1) {
+      const a = area.path[i].p;
+      const b = area.path[i + 1].p;
+      if (top < Math.min(a[1], b[1]) - near || top > Math.max(a[1], b[1]) + near) continue;
+      // the stretch from a to b against the plan: the part of it that lies inside, if any
+      let t0 = 0;
+      let t1 = 1;
+      for (const [from, to, lo, hi] of [[a[0], b[0], x[0], x[1]], [a[2], b[2], z[0], z[1]]]) {
+        const d = to - from;
+        if (Math.abs(d) < near) { if (from < lo || from > hi) t1 = -1; continue; }
+        const u0 = (lo - from) / d;
+        const u1 = (hi - from) / d;
+        t0 = Math.max(t0, Math.min(u0, u1));
+        t1 = Math.min(t1, Math.max(u0, u1));
+      }
+      walked = t0 <= t1;
+    }
+    if (walked) boxes.push({ name: solid.name, x: [x[0] - bodyWidthM / 2, x[1] + bodyWidthM / 2], z: [z[0] - bodyWidthM / 2, z[1] + bodyWidthM / 2] });
+  }
+  return boxes;
 }
 
 const NOT_READ = ['KHR_draco_mesh_compression', 'EXT_meshopt_compression', 'KHR_texture_basisu'];
@@ -152,14 +193,29 @@ export function modelFaults(bytes: Uint8Array, sha256: string, record: ModelReco
       const nor = rowsOf(glb, prim.attributes.NORMAL);
       const col = rowsOf(glb, prim.attributes.COLOR_0);
       // the box: glTF's y is up, the foot at 0, the middle of the foot at the origin
-      const out = stone ? limits.fitToleranceM : limits.rootsOutM;
-      const lo = [-size[0] / 2, 0, -size[2] / 2];
-      const hi = [size[0] / 2, size[1], size[2] / 2];
+      // the stone keeps to the box. The trunk and the roots may pass it (ruled Dec 3): they keep to their reach
+      // and stay off the ground the walker walks
+      const [side, below, over] = limits.rootsReachM;
+      const out = limits.fitToleranceM;
+      const lo = stone ? [-size[0] / 2 - out, -out, -size[2] / 2 - out] : [-size[0] / 2 - side, -below, -size[2] / 2 - side];
+      const hi = stone ? [size[0] / 2 + out, size[1] + out, size[2] / 2 + out] : [size[0] / 2 + side, size[1] + over, size[2] / 2 + side];
       const min = [0, 1, 2].map((k) => pos.reduce((m, p) => Math.min(m, p[k]), Infinity));
       const max = [0, 1, 2].map((k) => pos.reduce((m, p) => Math.max(m, p[k]), -Infinity));
+      if (!stone) {
+        const turn = ((solid.turn_y_deg ?? 0) * Math.PI) / 180;
+        const [c, s] = [Math.cos(turn), Math.sin(turn)];
+        for (const box of limits.walked) {
+          const on = pos.filter((p) => {
+            const wx = solid.centre[0] + c * p[0] + s * p[2];
+            const wz = solid.centre[2] - s * p[0] + c * p[2];
+            return wx > box.x[0] && wx < box.x[1] && wz > box.z[0] && wz < box.z[1];
+          }).length;
+          if (on > 0) faults.push(`${on} points of the mesh of "${name}" stand over the walker's path ("${box.name}").`);
+        }
+      }
       for (const k of [0, 1, 2]) {
-        if (min[k] < lo[k] - out || max[k] > hi[k] + out) faults.push(`the mesh of "${name}" stands out of the layout's box along ${'xyz'[k]}: ${min[k].toFixed(3)} to ${max[k].toFixed(3)} m.`);
-        if (stone && (min[k] > lo[k] + limits.fillToleranceM || max[k] < hi[k] - limits.fillToleranceM)) faults.push(`the stone does not fill the layout's box along ${'xyz'[k]}: ${min[k].toFixed(3)} to ${max[k].toFixed(3)} m.`);
+        if (min[k] < lo[k] || max[k] > hi[k]) faults.push(`the mesh of "${name}" stands out of ${stone ? "the layout's box" : 'the reach of the roots'} along ${'xyz'[k]}: ${min[k].toFixed(3)} to ${max[k].toFixed(3)} m.`);
+        if (stone && (min[k] > lo[k] + out + limits.fillToleranceM || max[k] < hi[k] - out - limits.fillToleranceM)) faults.push(`the stone does not fill the layout's box along ${'xyz'[k]}: ${min[k].toFixed(3)} to ${max[k].toFixed(3)} m.`);
       }
       if (stone) {
         // its skin faces outward: a normal points away from the upright line through the middle

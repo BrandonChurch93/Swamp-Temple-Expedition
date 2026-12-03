@@ -29,26 +29,26 @@
     ],
     [
      0.1,
-     0.77
+     0.76
     ],
     [
      0.3,
-     0.87
+     0.84
     ],
     [
      0.5,
-     0.905
+     0.87
     ],
     [
      0.7,
-     0.88
+     0.86
     ],
     [
      0.85,
-     0.82
+     0.81
     ],
     [
-     1.0,
+     1,
      0.75
     ]
    ],
@@ -113,11 +113,11 @@
    "note": "Starting number. How soft the edge of a course is."
   },
   "cornerPowerFront": {
-   "v": 2.25,
+   "v": 2.1,
    "note": "Starting number. How square the block is seen from above, before the axis (2 round, more squarer)."
   },
   "cornerPowerBack": {
-   "v": 2.5,
+   "v": 2.2,
    "note": "Starting number. The same behind the axis."
   },
   "eyeZ": {
@@ -128,39 +128,28 @@
    "v": 0.17,
    "note": "Starting number, STATED from the sheet by eye, held beside it."
   },
-  "earZ": {
-   "v": [
-    0.165,
-    0.616
-   ],
-   "note": "Starting number, STATED from the sheet (rows 510 to 990 read by eye): the ear slab from height to height."
-  },
   "earThickM": {
-   "v": 0.06,
+   "v": 0.07,
    "note": "Starting number. Half the ear slab's thickness."
   },
   "earBackM": {
    "v": 0.0,
    "note": "Starting number."
   },
-  "earHalfDeepM": {
-   "v": 0.17,
-   "note": "Starting number, STATED from the sheet by eye, held beside it."
-  },
   "earRoundM": {
-   "v": 0.07,
+   "v": 0.03,
    "note": "Starting number."
   },
   "earBlendM": {
-   "v": 0.015,
+   "v": 0.012,
    "note": "Starting number."
   },
   "discProudM": {
-   "v": 0.06,
+   "v": 0.035,
    "note": "Starting number."
   },
   "discThickM": {
-   "v": 0.09,
+   "v": 0.06,
    "note": "Starting number."
   },
   "discZ": {
@@ -187,18 +176,6 @@
   },
   "discRingWidthM": {
    "v": 0.05,
-   "note": "Starting number."
-  },
-  "earLineInsetM": {
-   "v": 0.055,
-   "note": "Starting number."
-  },
-  "earLineDepthM": {
-   "v": 0.05,
-   "note": "Starting number."
-  },
-  "earLineWidthM": {
-   "v": 0.045,
    "note": "Starting number."
   },
   "bandJointsFrontU": {
@@ -471,84 +448,84 @@
      52,
      56,
      0.06,
-     0.036,
+     0.045,
      0.12
     ],
     [
      60,
-     38,
+     64,
      0.05,
-     0.03,
+     0.036,
      0.16
     ],
     [
      42,
      66,
      0.042,
-     0.026,
+     0.03,
      0.18
     ],
     [
      12,
      -24,
      0.05,
-     0.028,
+     0.036,
      0.14
     ],
     [
      -22,
      -44,
      0.036,
-     0.02,
+     0.026,
      0.2
     ],
     [
      -48,
      -30,
      0.03,
-     0.018,
+     0.022,
      0.22
     ],
     [
      -72,
      -84,
      0.05,
-     0.03,
+     0.036,
      0.15
     ],
     [
      -112,
      -128,
      0.045,
-     0.026,
+     0.032,
      0.18
     ],
     [
      92,
      104,
      0.04,
-     0.024,
+     0.03,
      0.18
     ],
     [
      124,
      132,
      0.055,
-     0.032,
+     0.04,
      0.14
     ],
     [
      176,
      158,
      0.05,
-     0.028,
+     0.036,
      0.16
     ],
     [
      -152,
      -168,
      0.045,
-     0.026,
+     0.032,
      0.2
     ]
    ],
@@ -573,18 +550,6 @@
   "rootLump": {
    "v": 0.2,
    "note": "Starting number. How much a root's thickness swells and thins along it, as a part of its radius (eased along the root)."
-  },
-  "rootEndZ": {
-   "v": 0.005,
-   "note": "Starting number."
-  },
-  "rootSides": {
-   "v": 9,
-   "note": "Starting number. A count: sides of a root's tube."
-  },
-  "rootUvMetres": {
-   "v": 0.5,
-   "note": "Starting number."
   },
   "rootMoss": {
    "v": 0.15,
@@ -611,7 +576,7 @@
    "note": "Starting number, STATED from the sheet by eye, held beside it. How worn an edge between two planes is, in metres."
   },
   "edgeCutM": {
-   "v": 0.028,
+   "v": 0.02,
    "note": "Starting number, STATED from the sheet by eye, held beside it. How wide the step of a cut edge is, in metres."
   },
   "faceFadeDepth": {
@@ -659,7 +624,7 @@
    "note": "Starting number, STATED from the sheet by eye, held beside it. The brow's edge as [metres from the middle, height over the measured edge of the brow as a part of the head's height]."
   },
   "browOutM": {
-   "v": 0.06,
+   "v": 0.085,
    "note": "Starting number, STATED from the sheet by eye, held beside it. How far the brow's shelf stands out at its edge."
   },
   "socketLowZ": {
@@ -667,7 +632,7 @@
    "note": "Starting number, STATED from the sheet by eye, held beside it. The height at which the eye's hollow has run out into the cheek."
   },
   "socketDepthM": {
-   "v": 0.13,
+   "v": 0.17,
    "note": "Starting number, STATED from the sheet by eye, held beside it. The depth of the eye's hollow under the brow's edge."
   },
   "socketInnerSlope": {
@@ -724,7 +689,7 @@
    "note": "Starting number, STATED from the sheet by eye, held beside it."
   },
   "noseTipOutM": {
-   "v": 0.245,
+   "v": 0.275,
    "note": "Starting number, STATED from the sheet by eye, held beside it. How far the tip stands before the face."
   },
   "noseBridgeHalfM": {
@@ -879,7 +844,7 @@
    "note": "Starting number, STATED from the sheet by eye, held beside it. The cut between the lips: its depth in the middle and at the corners."
   },
   "mouthCutWidthM": {
-   "v": 0.05,
+   "v": 0.036,
    "note": "Starting number, STATED from the sheet by eye, held beside it."
   },
   "mouthCutReach": {
@@ -918,8 +883,8 @@
     0.47,
     0.42,
     0.42,
-    0.46,
-    0.07
+    0.3,
+    0.095
    ],
    "note": "Starting number, STATED from the sheet by eye, held beside it. The cheek's swell: [metres from the middle, height, half across in metres, half tall in metres, how far it stands out]."
   },
@@ -930,10 +895,6 @@
   "chipFlatness": {
    "v": 0.5,
    "note": "Starting number. A spall is knocked only off skin that is this flat across it (a part of its radius)."
-  },
-  "rootKnotM": {
-   "v": 0.07,
-   "note": "Starting number. How far from the crown's middle a root begins: they leave one knot."
   },
   "rootKnotBackM": {
    "v": 0.0,
@@ -956,7 +917,7 @@
     0.24,
     0.2,
     0.1,
-    0.295,
+    0.325,
     0.5
    ],
    "note": "Starting number, STATED from the sheet by eye, held beside it. The swollen tip of the nose: [half across, half tall, its middle over the measured underside, how far it stands out, how blunt (less is blunter)], metres."
@@ -969,18 +930,14 @@
    ],
    "note": "Starting number. A root's slow swing round the head: how far in degrees, how many swings down the head, and the radius from which a root counts as thick and swings less."
   },
-  "rootsOutM": {
-   "v": 0.2,
-   "note": "Starting number. How far a root may stand outside the layout's box of the head, in metres (the test beside the scene's code)."
-  },
   "fillToleranceM": {
    "v": 0.06,
    "note": "Starting number. How far the stone may end short of a face of the layout's box of the head, in metres (the test beside the scene's code)."
   },
   "lidRidgeM": {
    "v": [
-    0.036,
-    0.014
+    0.046,
+    0.022
    ],
    "note": "Starting number. How far the fold of the lid stands out, in metres: over the eye, under the eye."
   },
@@ -1033,7 +990,7 @@
    "note": "Starting number. The chin's boss: half width and half height in metres, its height on the head (share), how far it stands out in metres."
   },
   "wearRoundM": {
-   "v": 0.015,
+   "v": 0.009,
    "note": "Starting number. The pass that wears every edge round: the width of the bell-shaped mean over the form, in metres."
   },
   "bandChips": {
@@ -1056,11 +1013,14 @@
   },
   "bandBreak": {
    "v": [
-    0.72,
-    0.03,
-    0.26
+    0.66,
+    -0.022,
+    0.15,
+    0.6,
+    1.6,
+    0.8
    ],
-   "note": "Starting number. The headband's broken corner: where across the face it lies (share of the half width), how far over the band's lower edge (share of the height), and how large the break is, in metres."
+   "note": "Starting number, STATED from the sheet (the lower edge of the band is broken off at one place). Where across the face (share of half the width), how far over the lower edge of the band (share of the height), how large in metres, how far out of the skin its middle lies (share of its size), and how wide and how tall it is (shares of its size)."
   },
   "rootForks": {
    "v": [
@@ -1078,35 +1038,19 @@
   "rootsOpen": {
    "v": [
     [
-     -11,
-     38,
+     -12,
+     46,
      0.1,
      0.66,
-     3
+     4
     ]
    ],
    "note": "Starting number. What the roots leave open (one eye, the nose and the mouth): from and to round the head in degrees (0 the face's middle), from and to up the head (shares), and the air kept beside it in degrees."
   },
-  "rootLeave": {
-   "v": [
-    0.15,
-    0.07
-   ],
-   "note": "Starting number. Where a root leaves the stone toward the plinth: under this share of the height, and by how many metres at the foot."
-  },
-  "rootTrunk": {
-   "v": [
-    0.24,
-    0.1,
-    0.17,
-    0.04
-   ],
-   "note": "Starting number. The trunk that sits on the crown: its radius, how deep it sits in the crown, how high it stands over it, and its lean, in metres."
-  },
   "rootFoot": {
    "v": [
     0.3,
-    0.6,
+    0.7,
     30,
     0.35
    ],
@@ -1114,18 +1058,10 @@
   },
   "rootFlare": {
    "v": [
-    0.2,
-    0.22
+    0.25,
+    0.3
    ],
    "note": "Starting number. Toward the foot a root swells: under this share of the head's height, and by this share of its thickness at the foot."
-  },
-  "rootTip": {
-   "v": [
-    0.7,
-    0.4,
-    0.08
-   ],
-   "note": "Starting number. A root ends in a point: the shares of its thickness at its last three rings."
   },
   "rootFlat": {
    "v": [
@@ -1254,8 +1190,70 @@
    "note": "Starting number. How far over the crown a working look with the roots reaches, in metres."
   },
   "rootGroundWander": {
-   "v": 2.2,
+   "v": 3.0,
    "note": "Starting number. On the plinth and the platform a root wanders this many times more than on the head."
+  },
+  "earUpper": {
+   "v": [
+    0.47,
+    0.17,
+    0.39
+   ],
+   "note": "Starting number, STATED from the sheet. The upper ear: its middle up the head (share of the height), its half depth and its half height in metres."
+  },
+  "earLobe": {
+   "v": [
+    0.275,
+    0.14,
+    0.29
+   ],
+   "note": "Starting number, STATED from the sheet. The long lobe: its middle up the head (share of the height), its half depth and its half height in metres."
+  },
+  "earJoinM": {
+   "v": 0.06,
+   "note": "Starting number. How softly the upper ear runs into the lobe, in metres."
+  },
+  "earHollow": {
+   "v": [
+    0.045,
+    0.03,
+    0.03,
+    0.03
+   ],
+   "note": "Starting number, STATED from the sheet. The hollow inside the rim of the ear: how wide the rim, how deep the hollow, how soft its edge, and how far over the spool it ends, in metres."
+  },
+  "noseBreak": {
+   "v": [
+    -0.03,
+    0.12,
+    0.05,
+    -0.45,
+    -0.8,
+    -0.35,
+    0.004,
+    0.03,
+    0.2
+   ],
+   "note": "Starting number, STATED from the sheet (the tip of the nose is broken off: a flat rough face). Where across the face (share of half the width), how far over the base of the nose (share of the height), how deep behind the tip in metres, which way the break faces (across, front to back, up), how rough it is, the size of its grain, and how far the cut reaches, in metres."
+  },
+  "noseBreakEdgeM": {
+   "v": 0.004,
+   "note": "Starting number. How sharp the edge of the broken face of the nose is, in metres."
+  },
+  "lookSunWalkerDeg": {
+   "v": [
+    50,
+    55
+   ],
+   "note": "Starting number. The one sun of the working look from the eye height of the walker: height and turn from the front, in degrees (it stands on the side he sees)."
+  },
+  "rootsReachM": {
+   "v": [
+    0.55,
+    0.85,
+    1.25
+   ],
+   "note": "Starting number. How far the trunk and the roots may reach past the layout box of the head: sideways (the plinth and rootRunOutM past it), below its foot (the plinth and the dive into the platform) and over its top (the trunk), in metres. The manager ruled on Dec 3 that they may pass the box so long as the path of the walker stays clear; the test beside the code of the scene checks both."
   }
  },
  "sheet": {
