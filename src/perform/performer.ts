@@ -305,7 +305,7 @@ export class Performer {
    * How much of its way out from the middle of his body a hand at rest keeps (the lead's ruling of Dec 3, 2026,
    * 6:38 AM MT: a hand is kept clear of what no act has it touch): all of it in the open, less as its place comes
    * near a solid thing, as a person carries a hand in where he passes a wall or stands before one. The body is
-   * kept half its width from what stops it, so a hand carried in by this share stands HAND_KEEPS_M clear of a
+   * kept half its width from what stops it, so a hand carried in by this share stands performer.build.clearHandsM clear of a
    * wall its own place would touch; the share falls smoothly with the gap, never at once. The gap is the least
    * of the place's own and that of the place as his steps and his turn carry it within the time a hand settles in.
    */
