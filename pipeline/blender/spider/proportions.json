@@ -1,0 +1,51 @@
+{
+  "note": "The builder's own shares for the body of the spider (pipeline/blender/spider/build.py), each a starting number set by eye beside the sheet T-E and the picture S08 (STATED, not measured on the sheet). Lengths of the legs, the hips, the stance, the fang and the solid come from config/showcase.json and world/layout.json, read by the script; nothing here repeats them. A share ending in Long01 is of the solid's length, in Wide01 of its width, in Tall01 of its height.",
+  "sheetKey": "T-E",
+  "material": { "note": "The one material of the body. Its name is kit/02-SUBJECT.md, Materials, Creature and body: \"Spider hair and fangs\", written lower case with hyphens, as the form of a model has it.", "name": "spider-hair-and-fangs" },
+  "body": {
+    "note": "One skin from the front of the carapace to the end of the abdomen, narrow at the waist where the abdomen turns. from/waist/to: where it begins, where the waist stands and where it ends, as shares of the solid's length from its middle (ahead is less than nothing). The carapace is low and wide and covers the hips; the abdomen is round and stands higher. round: how square each lump is along its length (2 is an ellipse). The body passes the solid behind by what to01 says over a half.",
+    "fromLong01": -0.365, "waistLong01": 0.225, "toLong01": 0.56,
+    "carapace": { "halfWide01": 0.36, "topTall01": 0.2, "bottomTall01": 0.18, "midTall01": -0.02, "round": 2.6 },
+    "abdomen": { "halfWide01": 0.34, "topTall01": 0.4, "bottomTall01": 0.3, "midTall01": 0.1, "round": 2.2 },
+    "waistWide01": 0.09, "waistTall01": 0.1, "waistReachLong01": 0.07, "blendLong01": 0.04,
+    "rings": 18, "around": 28, "sectionRound": 2.0
+  },
+  "jaws": {
+    "note": "The two heavy jaws under the front of the carapace (chelicerae), each a lump held by the body, and under each its fang, a curved horn on a bone of its own. at: the middle of a jaw as shares of the solid (across, up, along); half: its half sizes. The fang hangs from the jaw's lower end and is fangLong01 of the length creatures.spider.build.fangM gives (that length is the stand-in's box); curlLong01 is how far its tip curls back, thick01 its thickness at the root as a share of the config's.",
+    "atWide01": 0.09, "atTall01": -0.13, "atLong01": -0.385, "halfWide01": 0.075, "halfTall01": 0.21, "halfLong01": 0.075,
+    "fangLong01": 0.6, "fangCurlLong01": 0.06, "fangThick01": 0.5, "fangRings": 8, "tip01": 0.08
+  },
+  "eyes": { "note": "The knot of eyes on the front of the carapace: small bumps in two rows.", "atLong01": -0.27, "rows": [[-0.035, 0.0], [0.035, 0.0], [-0.07, 0.03], [0.07, 0.03], [-0.02, 0.045], [0.02, 0.045], [-0.055, -0.03], [0.055, -0.03]], "radiusWide01": 0.016, "rings": 4, "around": 8 },
+  "palps": {
+    "note": "The two feelers beside the jaws: short legs of two parts, held by the body (the rig does not move them yet). Each row: across, up, along as shares of the solid, for its root, its elbow and its tip.",
+    "joints01": [[0.2, -0.02, -0.3], [0.25, 0.14, -0.46], [0.19, -0.5, -0.5]], "thick01": 0.75
+  },
+  "legs": {
+    "note": "A leg is one run of skin over two bones, the upper and the lower, as the rig has them (creatures.spider.build.upperLegM, lowerLegM). At rest it stands as the rig stands it: the hip on the circle of hipRadiusM, the foot at its home on the circle of legSpanM, the knee up and out. radiusThick: the leg's radius at its thickest as a multiple of the config's legThickM (the stand-in's thickness). upper01 and lower01: the radius along each part as [share of the part, share of the thickest], eased: the thick thigh, the swell of the knee, the shin with its joints, the thin foot. shinBow01: how far the middle of the lower part bows away from the body, as a share of its length; its bone runs straight.",
+    "radiusThick": 1.6, "shinBow01": 0.05,
+    "upper01": [[0, 0.72], [0.14, 1.0], [0.55, 0.95], [0.84, 0.78], [1, 0.88]],
+    "lower01": [[0, 0.9], [0.1, 0.8], [0.42, 0.74], [0.47, 0.66], [0.53, 0.7], [0.78, 0.6], [0.82, 0.54], [0.86, 0.58], [1, 0.4]],
+    "rings": 9, "around": 12, "blend01": 0.25, "capInside01": 0.3,
+    "sideNames": ["left", "right"]
+  },
+  "skeleton": {
+    "note": "The skeleton under the one skin (kit/06-ASSETS.md, Built assets; the lead's ruling of Dec 3, 2026, 9:12 AM MT: the spider the same way as the alligator). The body's bone is the root and stands at the middle of the solid, where the rig has the body; the abdomen hangs on it at the waist; each fang hangs on it at the lower end of its jaw; each leg has an upper and a lower bone, the upper on the body at the hip. Names hold letters, digits and hyphens only (engine_builder, Dec 3, 2026, 9:24 AM MT).",
+    "name": "spider-skeleton", "body": "body", "abdomen": "abdomen", "fang": "fang-", "leg": "leg-", "upper": "-upper", "lower": "-lower", "bodyLong01": 0.3, "weightSlack": 0.0001
+  },
+  "bend": {
+    "note": "A pose to prove the skin by, not an action of the rig: the abdomen turned at the waist, each fang spread, each leg's upper bone raised at the hip and its lower bone bent at the knee, in degrees. The script holds where Blender puts each point of the skin against its own sum, and the bent render shows that no seam opens.",
+    "abdomenDeg": 22, "fangDeg": 20, "hipDeg": 18, "kneeDeg": -24
+  },
+  "uv": { "note": "One layout for the whole animal: the body's skin runs v from the front (0) to the end of the abdomen (1) and u round it inside bodyU01; every leg, feeler, jaw, fang and eye lies in a row of its own in the strip beside it.", "bodyU01": 0.6, "edge01": 0.05 },
+  "render": {
+    "note": "The working render of the shape: plain clay on a plain floor at the height the rig stands the feet on, one sun, unmarked. views: where it is seen from, in the body's frame (the middle of the solid at 0, ahead toward -z). sheet-side is near the side of the sheet T-E, at the sheet's shape of picture.",
+    "width": 1360, "height": 765, "samples": 48, "clay": [0.16, 0.12, 0.1], "clayRough01": 0.8, "floor": [0.6, 0.6, 0.58], "floorSpans": 8,
+    "sunDeg": [48, 0, 150], "sunStrength": 4.0, "sunWideDeg": 3, "sky": 0.5, "skyColour": [0.8, 0.8, 0.8],
+    "view": "sheet-side",
+    "views": {
+      "sheet-side": { "eyeAt": [-3.3, 0.55, -3.6], "lookAt": [0.05, -0.12, 0.05], "lensMm": 50 },
+      "front": { "eyeAt": [0.0, 0.1, -5.2], "lookAt": [0.0, 0.0, 0.0], "lensMm": 50 },
+      "top": { "eyeAt": [0.0, 6.5, 0.01], "lookAt": [0.0, 0.0, 0.0], "lensMm": 50 }
+    }
+  }
+}
