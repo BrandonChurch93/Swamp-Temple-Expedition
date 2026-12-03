@@ -1,0 +1,260 @@
+// The one function that steps the walk's table: a state and an act in, the next state and what happened out.
+// Pure and fixed: no clock, no Math.random. The one drawn number, the hits a creature takes in a fight,
+// comes from the seed (creatures.note). Time passes only by the input `wait`, in the seconds it names.
+import { hash01, hashText } from '../core/random.ts';
+import { HANDS } from './table.ts';
+import type { ActRow, BeatRow, Input, MechanismRow, MessageRow, SetBackRow, StateRow, StepResult, ToolPlace, ToolRow, WalkEvent, WalkTable, Walker } from './types.ts';
+
+/** The inputs of the hands, good in every state. Every other verb is a row of the table. */
+export const HAND_VERBS = ['stow', 'hold', 'set down', 'pick up', 'lose', 'wait'] as const;
+
+interface Index {
+  states: Map<string, StateRow>;
+  actsFrom: Map<string, ActRow[]>;
+  tools: Map<string, ToolRow>;
+  mechanismsBy: Map<string, MechanismRow[]>;
+  beatsByAct: Map<string, BeatRow[]>;
+  beatsByState: Map<string, BeatRow[]>;
+  setBackFor: Map<string, SetBackRow>;
+  messages: Map<string, MessageRow>;
+}
+
+const indexes = new WeakMap<WalkTable, Index>();
+
+function push<K, V>(map: Map<K, V[]>, key: K, value: V): void {
+  const list = map.get(key);
+  if (list) list.push(value); else map.set(key, [value]);
+}
+
+function indexOf(table: WalkTable): Index {
+  let ix = indexes.get(table);
+  if (ix) return ix;
+  ix = { states: new Map(), actsFrom: new Map(), tools: new Map(), mechanismsBy: new Map(), beatsByAct: new Map(), beatsByState: new Map(), setBackFor: new Map(), messages: new Map() };
+  for (const a of table.areas) {
+    for (const s of a.states) ix.states.set(s.id, s);
+    for (const r of a.acts) push(ix.actsFrom, r.from, r);
+    for (const m of a.mechanisms) for (const act of m.setOffBy) push(ix.mechanismsBy, act, m);
+    for (const b of a.beats) if ('act' in b.on) push(ix.beatsByAct, b.on.act, b); else push(ix.beatsByState, b.on.state, b);
+    for (const sb of a.setBacks) for (const s of sb.obstacle) ix.setBackFor.set(s, sb);
+    for (const m of a.messages) ix.messages.set(m.id, m);
+  }
+  for (const t of table.tools) ix.tools.set(t.id, t);
+  indexes.set(table, ix);
+  return ix;
+}
+
+const withWalker = (p: ToolPlace) => p === 'hand' || p === 'rides';
+
+function handsFull(table: WalkTable, w: Walker, without?: string): number {
+  return table.tools.reduce((n, t) => n + (t.id !== without && w.tools[t.id] === 'hand' ? t.hands : 0), 0);
+}
+
+/** The hits the creature takes to fall in this fight: between the config's fewest and most, drawn from the seed. */
+export function hitsToFall(table: WalkTable, walker: Walker, creature: string): number {
+  const range = table.numbers.hitsToFall[creature];
+  if (!range) throw new Error(`The walk's table: \`${creature}\` takes no hits.`);
+  return range.min + Math.floor(hash01(walker.seed, hashText(`walk.hits.${creature}`), walker.fight) * (range.max - range.min + 1));
+}
+
+/** The ids of the pick-up messages that show in this state. */
+export function messagesShowing(table: WalkTable, walker: Walker): string[] {
+  const ix = indexOf(table);
+  const out: string[] = [];
+  for (const t of table.tools) {
+    if (walker.tools[t.id] === 'found' && ix.messages.has(`${t.id}.take`)) out.push(`${t.id}.take`);
+    if (walker.tools[t.id] === 'down' && walker.seconds[t.id] >= table.numbers.dropSeconds && ix.messages.has(`${t.id}.dropped`)) out.push(`${t.id}.dropped`);
+  }
+  return out;
+}
+
+/** The first state: every tool where the world has it. */
+export function startWalk(table: WalkTable, seed: number): { walker: Walker; events: WalkEvent[] } {
+  const ix = indexOf(table);
+  const walker: Walker = { at: table.first, tools: {}, seconds: {}, hits: 0, fight: 0, seed };
+  for (const t of table.tools) { walker.tools[t.id] = 'found'; walker.seconds[t.id] = 0; }
+  const events: WalkEvent[] = messagesShowing(table, walker).map((id) => ({ kind: 'message', id, change: 'shows' }));
+  for (const b of ix.beatsByState.get(table.first) ?? []) events.push({ kind: 'beat', creature: b.creature, does: b.does });
+  return { walker, events };
+}
+
+/** The walker's acts that the table has from a state, and what can get the walker there. */
+export function actsFrom(table: WalkTable, state: string): ActRow[] {
+  return indexOf(table).actsFrom.get(state) ?? [];
+}
+
+function copyOf(w: Walker): Walker {
+  return { ...w, tools: { ...w.tools }, seconds: { ...w.seconds } };
+}
+
+/** Puts a thing into a hand that may be full: what the hands hold goes to its own place until it fits. */
+function intoHand(table: WalkTable, w: Walker, tool: ToolRow, events: WalkEvent[]): void {
+  for (const other of table.tools) {
+    if (handsFull(table, w, tool.id) + tool.hands <= HANDS) break;
+    if (other.id === tool.id || w.tools[other.id] !== 'hand') continue;
+    w.tools[other.id] = other.returnPlace === 'hand' ? 'down' : other.returnPlace;
+    w.seconds[other.id] = 0;
+    events.push({ kind: 'tool', tool: other.id, place: w.tools[other.id], how: w.tools[other.id] === 'rides' ? 'stowed' : 'set down' });
+  }
+  w.tools[tool.id] = 'hand';
+  w.seconds[tool.id] = 0;
+}
+
+function refuse(walker: Walker, why: string, events: WalkEvent[] = []): StepResult {
+  return { ok: false, walker, why, events };
+}
+
+function hand(table: WalkTable, ix: Index, walker: Walker, input: Input): StepResult {
+  const n = table.numbers;
+  const w = copyOf(walker);
+  const events: WalkEvent[] = [];
+  const before = messagesShowing(table, walker);
+
+  if (input.verb === 'wait') {
+    const dt = input.seconds ?? 0;
+    if (!(Number.isFinite(dt) && dt >= 0)) return refuse(walker, 'a wait is a number of seconds, none below zero');
+    for (const t of table.tools) {
+      if (w.tools[t.id] === 'down') w.seconds[t.id] = Math.min(n.dropSeconds, w.seconds[t.id] + dt);
+      if (w.tools[t.id] === 'lost') {
+        w.seconds[t.id] += dt;
+        if (w.seconds[t.id] >= n.returnSeconds) {
+          // It comes back at its returnsTo, with no message.
+          if (t.returnPlace === 'hand') intoHand(table, w, t, events); else { w.tools[t.id] = t.returnPlace; w.seconds[t.id] = 0; }
+          events.push({ kind: 'tool', tool: t.id, place: w.tools[t.id], how: 'came back' });
+        }
+      }
+    }
+  } else {
+    const t = input.thing === undefined ? undefined : ix.tools.get(input.thing);
+    if (!t) return refuse(walker, 'no such thing of the hands');
+    const place = w.tools[t.id];
+    if (input.verb === 'stow') {
+      if (place !== 'hand') return refuse(walker, 'it is not in a hand');
+      if (t.ridesAt === null) return refuse(walker, 'it has no place to ride');
+      w.tools[t.id] = 'rides';
+      events.push({ kind: 'tool', tool: t.id, place: 'rides', how: 'stowed' });
+    } else if (input.verb === 'hold') {
+      if (place !== 'rides') return refuse(walker, 'it does not ride');
+      if (handsFull(table, w) + t.hands > HANDS) return refuse(walker, 'the hands are full');
+      w.tools[t.id] = 'hand';
+      events.push({ kind: 'tool', tool: t.id, place: 'hand', how: 'held' });
+    } else if (input.verb === 'set down') {
+      if (place !== 'hand') return refuse(walker, 'it is not in a hand');
+      const lost = ix.states.get(w.at)?.noReach === true;
+      w.tools[t.id] = lost ? 'lost' : 'down';
+      w.seconds[t.id] = 0;
+      events.push({ kind: 'tool', tool: t.id, place: w.tools[t.id], how: lost ? 'lost' : 'set down' });
+    } else if (input.verb === 'pick up') {
+      if (place !== 'down') return refuse(walker, 'it does not lie within reach');
+      if (handsFull(table, w) + t.hands > HANDS) return refuse(walker, 'the hands are full');
+      w.tools[t.id] = 'hand';
+      w.seconds[t.id] = 0;
+      events.push({ kind: 'tool', tool: t.id, place: 'hand', how: 'picked up' });
+    } else {
+      // lose: the thing comes to rest where the walker's hand cannot get to it.
+      if (place === 'found' || place === 'lost') return refuse(walker, 'it is not the walker\'s to lose');
+      w.tools[t.id] = 'lost';
+      w.seconds[t.id] = 0;
+      events.push({ kind: 'tool', tool: t.id, place: 'lost', how: 'lost' });
+    }
+  }
+  messageChanges(table, before, w, events);
+  return { ok: true, walker: w, events };
+}
+
+function messageChanges(table: WalkTable, before: string[], w: Walker, events: WalkEvent[]): void {
+  const after = messagesShowing(table, w);
+  for (const id of before) if (!after.includes(id)) events.push({ kind: 'message', id, change: 'clears' });
+  for (const id of after) if (!before.includes(id)) events.push({ kind: 'message', id, change: 'shows' });
+}
+
+/** Steps the table: the walker's state and one input in; the next state and what happened out. */
+export function step(table: WalkTable, walker: Walker, input: Input): StepResult {
+  const ix = indexOf(table);
+  if ((HAND_VERBS as readonly string[]).includes(input.verb)) return hand(table, ix, walker, input);
+
+  const row = (ix.actsFrom.get(walker.at) ?? []).find((r) => r.verb === input.verb && r.thing === input.thing);
+  if (!row) return refuse(walker, 'no such act here');
+
+  const need = row.needs ?? {};
+  const missing = (need.withWalker ?? []).filter((t) => !withWalker(walker.tools[t]));
+  if (missing.length > 0) {
+    const events: WalkEvent[] = [{ kind: 'shut', missing }];
+    if (row.wayForward) {
+      // The words at the shut way: left behind for a thing never taken, its dropped words for one let go.
+      for (const t of missing) {
+        const id = `${t}.${walker.tools[t] === 'found' ? 'leftBehind' : 'dropped'}`;
+        if (ix.messages.has(id)) events.push({ kind: 'message', id, change: 'shows' });
+      }
+    }
+    return { ...refuse(walker, 'shut', events), act: row.id };
+  }
+  const notInHand = (need.inHand ?? []).filter((t) => walker.tools[t] !== 'hand');
+  if (notInHand.length > 0) return { ...refuse(walker, `not in a hand: ${notInHand.join(', ')}`), act: row.id };
+  const notRiding = (need.riding ?? []).filter((t) => walker.tools[t] !== 'rides');
+  if (notRiding.length > 0) return { ...refuse(walker, `in the way of both hands: ${notRiding.join(', ')}`), act: row.id };
+
+  const w = copyOf(walker);
+  const events: WalkEvent[] = [];
+  const before = messagesShowing(table, walker);
+  let to = row.to;
+
+  if (row.gives !== undefined) {
+    const t = ix.tools.get(row.gives);
+    if (!t || w.tools[t.id] !== 'found') return { ...refuse(walker, 'it is not there to take'), act: row.id };
+    if (handsFull(table, w) + t.hands > HANDS) return { ...refuse(walker, 'the hands are full'), act: row.id };
+    w.tools[t.id] = 'hand';
+    events.push({ kind: 'tool', tool: t.id, place: 'hand', how: 'taken' });
+  }
+
+  if (row.hits !== undefined) {
+    const of = hitsToFall(table, w, row.hits);
+    w.hits += 1;
+    events.push({ kind: 'hit', creature: row.hits, hits: w.hits, of });
+    if (w.hits >= of) { to = row.toWhenDown ?? row.to; w.hits = 0; }
+  }
+
+  if (row.by === 'danger') {
+    const sb = ix.setBackFor.get(row.from);
+    if (!sb) return refuse(walker, 'no set-back belongs to this state');
+    events.push({ kind: 'setBack', id: sb.id, to: sb.to, point: sb.point, flashSeconds: table.numbers.flashSeconds, cue: sb.cue, returnCue: table.numbers.returnCue });
+    // A fight starts again with the creature whole, and the tools come back with the walker.
+    w.hits = 0;
+    w.fight += 1;
+    for (const t of table.tools) {
+      if (w.tools[t.id] !== 'down' && w.tools[t.id] !== 'lost') continue;
+      if (t.ridesAt !== null) { w.tools[t.id] = 'rides'; w.seconds[t.id] = 0; } else if (t.returnPlace === 'hand') intoHand(table, w, t, events); else continue;
+      events.push({ kind: 'tool', tool: t.id, place: w.tools[t.id], how: 'came back' });
+    }
+  }
+
+  for (const m of ix.mechanismsBy.get(row.id) ?? []) events.push({ kind: 'mechanism', id: m.id, area: m.area });
+  for (const b of ix.beatsByAct.get(row.id) ?? []) events.push({ kind: 'beat', creature: b.creature, does: b.does });
+  if (to !== w.at) {
+    events.push({ kind: 'moved', from: w.at, to });
+    w.at = to;
+    for (const b of ix.beatsByState.get(to) ?? []) events.push({ kind: 'beat', creature: b.creature, does: b.does });
+  }
+  if (ix.states.get(w.at)?.noReach) {
+    for (const t of table.tools) {
+      if (w.tools[t.id] !== 'down') continue;
+      w.tools[t.id] = 'lost';
+      w.seconds[t.id] = 0;
+      events.push({ kind: 'tool', tool: t.id, place: 'lost', how: 'lost' });
+    }
+  }
+  messageChanges(table, before, w, events);
+  return { ok: true, walker: w, act: row.id, events };
+}
+
+/** Plays a list of inputs from a state. Stops at the first input that cannot be done. */
+export function play(table: WalkTable, walker: Walker, inputs: Input[]): { walker: Walker; events: WalkEvent[]; stoppedAt: number; why?: string } {
+  let w = walker;
+  const events: WalkEvent[] = [];
+  for (let i = 0; i < inputs.length; i += 1) {
+    const r = step(table, w, inputs[i]);
+    events.push(...r.events);
+    if (!r.ok) return { walker: w, events, stoppedAt: i, why: `${inputs[i].verb}${inputs[i].thing ? ` ${inputs[i].thing}` : ''}: ${r.why}` };
+    w = r.walker;
+  }
+  return { walker: w, events, stoppedAt: -1 };
+}
