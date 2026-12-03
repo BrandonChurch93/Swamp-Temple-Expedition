@@ -14,7 +14,7 @@ import { bodyShapes } from '../../src/creatures/reach.ts';
 import { beatOf, beatsOf, creatureOf } from '../../src/creatures/table.ts';
 import { SPIDER_PARTS, drawing } from '../../src/creatures/spider/draw.ts';
 import { PAIRS, SPIDER, SPIDER_DOES, spiderNumbers, spiderPose, type SpiderAction, type SpiderSlot } from '../../src/creatures/spider/rig.ts';
-import { actFaults, bodyFaults, fangsShownFaults, floorFaults, holdLifeFaults, jointFaults, kneesOutFaults, limitsOf, ontoWalkerFaults, reachFaults, sameFrameFaults, slideFaults, spiderTicks, unisonFaults } from './checks.ts';
+import { actFaults, bodyFaults, fangsShownFaults, floorFaults, holdLifeFaults, jointFaults, kneesOutFaults, limitsOf, ontoWalkerFaults, reachFaults, sameFrameFaults, slideFaults, spiderTicks, touchFaults, unisonFaults } from './checks.ts';
 import { ROOT, atCutWebs, fighter, hallWorld, inputsOf, run, sources, type Drive, type Tick } from './hall.ts';
 
 /** The action each line of `does` starts, by the line's first words. */
@@ -201,8 +201,11 @@ describe('the spider: its place in the fight (world/layout.json)', () => {
     expect(faults).toMatch(/the two fangs turn as one/);
   });
 
-  it('breaks the mirror and the unison: in every change of pose no leg starts with the leg across from it or with the one beside it', () => {
-    for (const [name, r] of Object.entries(runs)) expect(unisonFaults(r.world, spiderTicks(r.ticks)), name).toEqual([]);
+  it('breaks the mirror and the unison: in every change of pose no leg starts, and in the landing no foot touches, with the leg across from it or the one beside it', () => {
+    for (const [name, r] of Object.entries(runs)) {
+      expect(unisonFaults(r.world, spiderTicks(r.ticks)), name).toEqual([]);
+      expect(touchFaults(r.world, spiderTicks(r.ticks)), name).toEqual([]);
+    }
     // The config's own lags: no leg of the left side starts with the leg across from it.
     const n = spiderNumbers(runs.fight.world);
     expect(new Set(n.legLagTicks.slice(0, PAIRS).map((lag, k) => lag - n.legLagTicks[k + PAIRS])).has(0)).toBe(false);
@@ -212,7 +215,9 @@ describe('the spider: its place in the fight (world/layout.json)', () => {
     expect(Array.isArray(build.legLagSeconds)).toBe(true);
     build.legLagSeconds = (build.legLagSeconds as number[]).map(() => 0);
     const world = hallWorld(true, { ...sources, config });
-    const faults = unisonFaults(world, spiderTicks(run(world, atCutWebs(world, seed), MAX_TICKS, fighter(world, { hits: true, stepsBack: true })))).join('\n');
+    const together = spiderTicks(run(world, atCutWebs(world, seed), MAX_TICKS, fighter(world, { hits: true, stepsBack: true })));
+    const faults = unisonFaults(world, together).join('\n');
+    expect(touchFaults(world, together).join('\n')).toMatch(new RegExp(`the feet of legs 0 and ${PAIRS} touch the floor together`));
     for (const action of ['drop', 'rear', 'strike', 'fall']) {
       expect(faults).toMatch(new RegExp(`\\(${action}\\): legs 0 and ${PAIRS} start together, as a mirror`));
       expect(faults).toMatch(new RegExp(`\\(${action}\\): legs 0 and 1 start together, in unison`));

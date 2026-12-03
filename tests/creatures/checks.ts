@@ -299,6 +299,8 @@ export function unisonFaults(world: World, ticks: readonly SpiderTick[]): string
   };
   ticks.forEach((first, i) => {
     if (i > 0 && ticks[i - 1].spider.action === first.spider.action && ticks[i - 1].spider.since === first.spider.since) return;
+    // The landing starts no leg: the letting down of the drop goes on into it, and `touchFaults` looks at how it ends.
+    if (first.spider.action === 'land') return;
     let lasts = 1;
     while (i + lasts < ticks.length && ticks[i + lasts].spider.action === first.spider.action && ticks[i + lasts].spider.since === first.spider.since) lasts += 1;
     // The tick at which each leg starts into this change, for as long as the action runs; -1 for a leg it does not move.
@@ -318,6 +320,29 @@ export function unisonFaults(world: World, ticks: readonly SpiderTick[]): string
       if (next % PAIRS !== 0 && starts[leg] >= 0 && starts[leg] === starts[next]) out.push(`tick ${first.spider.since} (${first.spider.action}): legs ${leg} and ${next} start together, in unison`);
     }
   });
+  return out;
+}
+
+/**
+ * The landing is no mirror and no unison either (the same point of the list): a foot and the foot across from it
+ * touch the floor at different ticks, and so do two feet next to each other on a side.
+ */
+export function touchFaults(world: World, ticks: readonly SpiderTick[]): string[] {
+  const out: string[] = [];
+  const touches = new Array<number>(SIDES * PAIRS).fill(-1);
+  for (const t of ticks) {
+    if (t.spider.action === 'webs') continue;
+    spiderPose(t.spider, t.tick, world).legs.forEach((leg, k) => {
+      if (touches[k] < 0 && leg.planted) touches[k] = t.tick;
+    });
+    if (touches.every((tick) => tick >= 0)) break;
+  }
+  for (let leg = 0; leg < SIDES * PAIRS; leg += 1) {
+    if (touches[leg] < 0) out.push(`the foot of leg ${leg} never touches the floor`);
+    for (const other of [leg + PAIRS, (leg + 1) % PAIRS === 0 ? -1 : leg + 1]) {
+      if (other >= 0 && other < SIDES * PAIRS && touches[leg] >= 0 && touches[leg] === touches[other]) out.push(`tick ${touches[leg]}: the feet of legs ${leg} and ${other} touch the floor together`);
+    }
+  }
   return out;
 }
 

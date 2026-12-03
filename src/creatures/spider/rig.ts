@@ -284,7 +284,7 @@ export function spiderNumbers(world: World): SpiderNumbers {
   };
   if (numbers.tremorTicks.some((ticks) => !(ticks > 0)) || !(numbers.fangWorkTicks > 0)) fail('creatures.spider.build: a swing of the shake and of the fangs is to be longer than nothing.');
   // A leg that lags the body has come to the far end of the strike before the strike turns back, and hangs let down before it lands.
-  if (numbers.legLagTicks.some((lag) => lag < 0 || lag > numbers.strikeHoldTicks || lag >= numbers.dropTicks)) fail('creatures.spider.build: no leg is to lag by less than nothing, by more than the strike holds, or by as long as the drop.');
+  if (numbers.legLagTicks.some((lag) => lag < 0 || lag > numbers.strikeHoldTicks || lag >= numbers.dropTicks || lag >= numbers.landTicks)) fail('creatures.spider.build: no leg is to lag by less than nothing, by more than the strike holds, or by as long as the drop.');
   if (numbers.strikeOutTicks + numbers.strikeHoldTicks >= numbers.strikeTicks) fail('creatures.spider.build: the strike\'s way out and its hold are to be shorter than the strike.');
   if (numbers.rearRiseTicks > numbers.rearTicks) fail('creatures.spider.build: the rise is to be no longer than the rear.');
   made.set(world, numbers);
@@ -311,6 +311,11 @@ function blend(a: Carry, b: Carry, t: number, ticks: number, n: SpiderNumbers): 
   };
 }
 
+/** How far a leg has let its foot down from where it hangs drawn up, `t` ticks into the drop: 0 drawn up, 1 down at the floor. */
+function letDown(n: SpiderNumbers, t: number, leg: number): number {
+  return ease((t - n.legLagTicks[leg]) / n.dropTicks);
+}
+
 /** A carry with the front pairs held at the given places and the rest planted. */
 function frontHeld(n: SpiderNumbers, feet: Vec3[], rest: Omit<Carry, 'lift' | 'held'>): Carry {
   const base = noCarry(n);
@@ -332,7 +337,13 @@ export function carryAt(slot: SpiderSlot, tick: number, n: SpiderNumbers): Carry
     }
     case 'land': {
       const k = Math.min(1, t / n.landTicks);
-      return { ...noCarry(n), upM: -n.landDipM * Math.sin(Math.PI * k) };
+      const base = noCarry(n);
+      // The body lands on the feet that are down; each foot that lags touches the floor its own few ticks after it.
+      return {
+        ...base, upM: -n.landDipM * Math.sin(Math.PI * k),
+        lift: base.lift.map((_, leg) => 1 - letDown(n, n.dropTicks + t, leg)),
+        held: n.homes.map((h): Vec3 => [Math.abs(h[0]) * n.hangIn01, h[1] + n.hangLiftM, h[2] * n.hangIn01]),
+      };
     }
     case 'come':
       return blend(slot.from, noCarry(n), t, n.rearRiseTicks, n);
@@ -460,7 +471,7 @@ export function spiderPose(slot: SpiderSlot, tick: number, world: World): Spider
     if (under > 0) p = add(p, [0, under, 0]);
   }
   // In the webs and in the drop the feet hang under the body: drawn up and in, and let down to the floor as it lands.
-  const letOf = (leg: number): number => (slot.action === 'drop' ? ease((tick - slot.since - n.legLagTicks[leg]) / (n.dropTicks - n.legLagTicks[leg])) : 0);
+  const letOf = (leg: number): number => (slot.action === 'drop' ? letDown(n, tick - slot.since, leg) : 0);
   const legs: LegPose[] = [];
   for (let leg = 0; leg < SIDES * PAIRS; leg += 1) {
     const side = leg < PAIRS ? -1 : 1;
