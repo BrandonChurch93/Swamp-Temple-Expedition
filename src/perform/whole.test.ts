@@ -24,6 +24,8 @@ describe('the first whole take', () => {
     expect(run.told?.why ?? null).toBeNull();
     expect(run.told?.acts).toBe(run.told?.of);
     expect(run.told?.of).toBeGreaterThan(0);
+    // One act of the outline is not played: the rope of a log is not cut, the logs are passed in one go.
+    expect(run.told?.passedOver.length).toBeLessThanOrEqual(1);
     expect(run.told?.endedIn).toBe(world.table.last);
     expect(run.performer.state.walker.table.at).toBe(world.table.last);
   });

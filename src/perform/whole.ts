@@ -21,7 +21,8 @@ import { apart, HAND_NAMES, plus, type Performer } from './performer.ts';
 import { gripOf, handFor, landingClip, lookAround, lookAt, Missed, takeThing } from './route.ts';
 
 /** What became of the whole take: how many acts of the route were played, and, where it ended early, at which act and why. */
-export interface Told { acts: number; of: number; endedIn: string; stoppedAt: string | null; why: string | null }
+/** How far the whole take came. `acts` counts the acts of the outline it came past; `passedOver` names those of them it did not play. */
+export interface Told { acts: number; of: number; endedIn: string; stoppedAt: string | null; why: string | null; passedOver: string[] }
 
 const handsOf = (p: Performer): HandsSlot => slotOf<HandsSlot>(p.state, HANDS);
 const nameOf = (a: Input): string => `${a.verb}${a.thing === undefined ? '' : ` ${a.thing}`}`;
@@ -681,7 +682,7 @@ export function wholeRoute(p: Performer): Told {
   if (same(c.want)) landingClip(p);
   // What is already played: the landing clip, or what a take that begins later starts with.
   while (n < acts.length && !same(c.want)) { const next = step(table, c.want, acts[n]); if (next.ok) c.want = next.walker; n += 1; }
-  if (!same(c.want)) return { acts: 0, of: acts.length, endedIn: p.state.walker.table.at, stoppedAt: nameOf(acts[0]), why: 'the walk does not stand on the outline' };
+  if (!same(c.want)) return { acts: 0, of: acts.length, endedIn: p.state.walker.table.at, stoppedAt: nameOf(acts[0]), why: 'the walk does not stand on the outline', passedOver: [] };
   const r = c.r;
   let nearest = 0;
   r.points.forEach((at, i) => { if (apart(at, p.feet) < apart(r.points[nearest], p.feet)) nearest = i; });
@@ -689,16 +690,17 @@ export function wholeRoute(p: Performer): Told {
   let stoppedAt: string | null = null;
   let why: string | null = null;
   const lingers = staysOf(p);
+  const passedOver: string[] = [];
   for (; n < acts.length; n += 1) {
     const act = acts[n];
     try {
-      if (atLogs(p, act)) continue;
+      if (atLogs(p, act)) { passedOver.push(`${nameOf(act)} (the logs are passed in one go, their ropes uncut)`); continue; }
       // A tool the act asks for in a hand, put away for a grip before, is taken up again first.
       const asked = actsFrom(table, c.want.at).find((a) => a.by === 'walker' && a.verb === act.verb && a.thing === act.thing)?.needs?.inHand ?? [];
       for (const tool of asked) if (c.want.tools[tool] !== undefined && holders(p, tool).length === 0 && handsOf(p).rides[tool] !== undefined && bodyShapes(p.state, p.world).every((b) => b.thing !== act.thing)) { settle(p, c.r); extra(c, { verb: HOLD, thing: tool }); }
       const next = step(table, c.want, act);
       // An act of the fight that the outline has for a creature that may be down by then is passed over.
-      if (!next.ok && act.ifHere) continue;
+      if (!next.ok && act.ifHere) { passedOver.push(`${nameOf(act)} (the table has no such act there by then)`); continue; }
       if (!next.ok) throw new Missed(`the table refuses it on the outline: ${next.why ?? ''}`);
       const done = (): boolean => { const now = step(table, c.want, act); return now.ok && same(now.walker); };
       const after = acts[n + 1];
@@ -719,5 +721,5 @@ export function wholeRoute(p: Performer): Told {
   halt(p);
   if (stoppedAt === null) lookAround(p, 2);
   p.wait(1);
-  return { acts: n, of: acts.length, endedIn: p.state.walker.table.at, stoppedAt, why };
+  return { acts: n, of: acts.length, endedIn: p.state.walker.table.at, stoppedAt, why, passedOver };
 }
