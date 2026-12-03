@@ -28,4 +28,6 @@ export function causeway(b: AreaBuilder): void {
   b.sound(cut, 'Machete through air', 'Chops thick vine');
   b.sound(fall, 'Cut vines drop');
   b.sound(snake, 'Snake slides over stone', 'Snake slips into the water');
+  // The lower steps of the flight lie under the surface: the leg of the route that leads in passes through water in this state's place.
+  b.wet(flight);
 }

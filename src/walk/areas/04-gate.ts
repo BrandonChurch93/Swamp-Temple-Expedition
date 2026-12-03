@@ -61,5 +61,6 @@ export function gate(b: AreaBuilder): void {
     cues: ['Disc comes to rest'],
   });
   b.sound(opens, 'Disc turning', 'Disc locks', 'Counterweights shift', 'Round door breaks its seal', 'Round door rolling', 'Round door stops');
-  b.wet(backShallows);
+  // The flight walked back over stands where the causeway's does, its lower steps under the surface.
+  b.wet(backShallows, backFlight);
 }
