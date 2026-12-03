@@ -15,6 +15,10 @@
 // what they hold, and nothing of the place shows. The page says where the head and each hand are in state();
 // a hand at exactly the head's point is a fact read from it, with no threshold. The tool refuses there as it
 // does for a preset that is not built.
+//
+// The same is asked again behind every frame a tool draws (mayKeep): once a frame is drawn the page stands at
+// that frame's tick, and a take whose inputs bring a hand to exactly the head's point at that tick is refused
+// there, before the frame is kept, written or compared. So the fact is read at the load and at each frame drawn.
 
 /** The refusal of a tool: the preset the take names is not built. `lacks` is the page's own line. */
 export class PresetNotBuilt extends Error {
@@ -28,14 +32,15 @@ export class PresetNotBuilt extends Error {
 
 /** The refusal of a tool: after the take is loaded a hand stands exactly at the head and hides the place. */
 export class HandsAtHead extends Error {
-  constructor({ preset, hands, at, said = true }) {
+  constructor({ preset, hands, at, said = true, frame = null }) {
     super(said
-      ? `the hands stand at the head and hide the place, so nothing is drawn or recorded of the preset "${preset}". After the take is loaded the page gives ${hands.length === 1 ? `the hand "${hands[0]}"` : `the hands ${hands.map((h) => `"${h}"`).join(' and ')}`} exactly the head's point (${at.join(', ')}).`
-      : `the page does not say where the head and the hands are once the take is loaded, so nothing is drawn or recorded of the preset "${preset}": the hands may stand at the head and hide the place.`);
+      ? `the hands stand at the head and hide the place, so nothing is drawn or recorded of the preset "${preset}". ${frame === null ? 'After the take is loaded' : `At frame ${frame} of the take`} the page gives ${hands.length === 1 ? `the hand "${hands[0]}"` : `the hands ${hands.map((h) => `"${h}"`).join(' and ')}`} exactly the head's point (${at.join(', ')}).`
+      : `the page does not say where the head and the hands are ${frame === null ? 'once the take is loaded' : `at frame ${frame} of the take`}, so nothing is drawn or recorded of the preset "${preset}": the hands may stand at the head and hide the place.`);
     this.name = 'HandsAtHead';
     this.preset = preset;
     this.hands = hands;
     this.at = at;
+    this.frame = frame;
   }
 }
 
@@ -95,6 +100,22 @@ export async function mayRecord(session, loaded, { given = false, stateOf = page
   if (answer.records === 'preset') {
     const hidden = handsAnswer(await stateOf(session));
     if (hidden) throw new HandsAtHead({ preset: loaded.preset, ...hidden });
+  }
+  return loaded;
+}
+
+/**
+ * The door every tool takes behind each frame it has drawn, before the frame is kept, written or compared.
+ * `frame` is the index the tool asked the page to draw: the page stands at that frame's tick. Where a place is
+ * asked for, the page's state is read again and HandsAtHead is thrown, naming the frame, where a hand stands
+ * exactly at the head (or the page does not say). Where no place is asked for the state is not asked.
+ */
+export async function mayKeep(session, loaded, frame, { given = false, stateOf = pageState } = {}) {
+  const answer = presetAnswer({ world: session?.info?.world ?? null, loaded, given });
+  if (answer.refuse) throw new PresetNotBuilt(answer.refuse);
+  if (answer.records === 'preset') {
+    const hidden = handsAnswer(await stateOf(session));
+    if (hidden) throw new HandsAtHead({ preset: loaded.preset, frame, ...hidden });
   }
   return loaded;
 }

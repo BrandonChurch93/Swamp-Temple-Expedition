@@ -58,9 +58,13 @@ export interface ShippedPackage {
   files: { name: string; text: string }[];
   /** The first copyright line of its licence file, or null when the file has none. */
   copyright: string | null;
+  /** True when a font file of it ships, in a script or as a file of its own: its notice must hold a copyright line. */
+  font: boolean;
 }
 
 const LICENCE_NAME = /^(licen[sc]e|copying|unlicen[sc]e)([.\-_].*)?$/i;
+/** A font file, by its ending. A font takes its licence text and its copyright line into the site (addendum 004, rule 17). */
+const FONT_FILE = /\.(woff2?|ttf|otf)$/i;
 const NOTICE_NAME = /^(notice|copyright|third[-_]?party[-_]?(licen[sc]es?|notices?))([.\-_].*)?$/i;
 
 /** The folder of the package a file under node_modules belongs to, or null for a file that is not under one. */
@@ -103,7 +107,7 @@ function readPackage(dir: string, why: string): ShippedPackage {
       break;
     }
   }
-  return { installedAs, name: pkg.name ?? installedAs, version: pkg.version ?? 'unknown', licence, dir, modules: 0, bytes: 0, shipsAsFiles: [], files, copyright };
+  return { installedAs, name: pkg.name ?? installedAs, version: pkg.version ?? 'unknown', licence, dir, modules: 0, bytes: 0, shipsAsFiles: [], files, copyright, font: false };
 }
 
 /**
@@ -149,6 +153,7 @@ export function shippedPackages(modules: BundledModule[], options: NoticeOptions
     }
     entry.modules += 1;
     entry.bytes += m.renderedLength;
+    if (!m.id.startsWith('\0') && FONT_FILE.test(m.id.replace(/[?#].*$/, ''))) entry.font = true;
   }
   for (const f of files) {
     if (f.from.length === 0) {
@@ -174,6 +179,15 @@ export function shippedPackages(modules: BundledModule[], options: NoticeOptions
         found.set(dir, entry);
       }
       if (!entry.shipsAsFiles.some((x) => x.name === f.name)) entry.shipsAsFiles.push({ name: f.name, bytes: f.bytes });
+      if (FONT_FILE.test(file)) entry.font = true;
+    }
+  }
+  for (const entry of found.values()) {
+    if (entry.font && entry.copyright === null) {
+      throw new Error(
+        `notices: the package "${entry.installedAs}" (${entry.name} ${entry.version}) ships a font in the site, and no licence file in ${entry.dir} holds a copyright line. ` +
+          'A font takes its licence text and its copyright line with it, so the build stops. The line must be found and the lead told.',
+      );
     }
   }
   for (const entry of found.values()) entry.shipsAsFiles.sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));

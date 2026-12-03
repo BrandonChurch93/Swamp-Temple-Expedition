@@ -86,6 +86,16 @@ export interface ActRow {
    * this act's `from`, or that `from` is of the obstacle of, passed going back. The walk sets the act off from where the walker's feet are.
    */
   line?: 'out' | 'back';
+  /**
+   * The act is a step of the walker's feet, between two states that are one place (kit/02-SUBJECT.md, What the
+   * walker can do: "It rears before each strike. Step back, then hit it"). His feet stand in the place of both
+   * states, so the place cannot tell the act; the feet do. back: they have gone the ground of one step
+   * (walk.stepLengthM) back, against the way the set-back of this act's `from` faces, from where they stood as
+   * the table came to `from`. Where he walked into `from` going back, the step is counted from where he first
+   * stands or goes forward there; where he steps in again, from the farthest forward he has stood. The walk sets
+   * the act off from where the walker's feet are (contract.ts, WalkerPart.stoodAt).
+   */
+  step?: 'back';
   /** The way forward of messages.wayForward. */
   wayForward?: boolean;
   /** The cues of the sound list that this act sets off, by their ids there. */

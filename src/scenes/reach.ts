@@ -1,6 +1,7 @@
 // The shapes a hand or a tool can reach in the scenes, each with the verb and the thing of the table's row
 // (the lead's ruling of Dec 3, 2026, 2:43 AM MT, point 2). A scene exports them; `src/hands/` reads them here.
-// Each unit's `system.ts` may export `reach(slot, world)`: what can be reached as its slot stands. A shape is
+// Each unit's `system.ts` may export `reach(slot, world, at)`: what can be reached as its slot stands and where
+// the table stands (`at`, the id of its state; a unit that needs only its slot leaves it unread). A shape is
 // in the layout's frame, in metres; a point is in reach where `within(shape, point)` of ./area.ts holds.
 //
 // WHO REPORTS WHAT (the same ruling, point 1). The scene reports the acts on its own mechanisms: `cut`, `fit`,
@@ -22,7 +23,7 @@ export interface Reach {
   shape: Shape;
 }
 
-export type ReachOf<S = unknown> = (slot: S, world: World) => Reach[];
+export type ReachOf<S = unknown> = (slot: S, world: World, at?: string) => Reach[];
 
 const found = import.meta.glob<{ reach?: ReachOf }>('./*/system.ts', { eager: true });
 
@@ -31,6 +32,6 @@ export function reachAt(world: World, state: WorldState): Reach[] {
   return Object.keys(found).sort().flatMap((path) => {
     const unit = path.split('/')[1];
     const reach = found[path].reach;
-    return reach && unit in state.slots ? reach(state.slots[unit], world) : [];
+    return reach && unit in state.slots ? reach(state.slots[unit], world, state.walker.table.at) : [];
   });
 }

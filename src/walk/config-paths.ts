@@ -37,6 +37,7 @@ export const configPaths: readonly string[] = [
   'walk.walkSpeedMps',
   'walk.wadeSpeedMps',
   'walk.runSpeedMps',
+  'walk.stepLengthM',
   'walk.turn.smoothDegreesPerSecond',
   'danger.flashSeconds',
   'danger.causes',
@@ -72,4 +73,8 @@ export const configPaths: readonly string[] = [
   'creatures.alligator.hitsToFall',
   'creatures.small',
   'elevenlabs.list.file',
+  // Where a hand rests that no input moves: the paths of HAND_REST_PATHS in src/capture/hand-rest.ts (ruling 4).
+  'engine.desktopHandSideM',
+  'engine.desktopHandDownM',
+  'engine.desktopHandNearM',
 ];

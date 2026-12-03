@@ -36,6 +36,18 @@
           "src/scenes/escape/draw.ts"
         ]
       }
+    },
+    {
+      "id": "escape.the-rising-water",
+      "name": "The rising water",
+      "method": "Water",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/escape/draw.ts"
+        ]
+      }
     }
   ]
 }

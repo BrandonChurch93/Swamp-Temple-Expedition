@@ -1,0 +1,149 @@
+// The tests of the performer (kit/08-BUILD-ORDER.md, Phase 2, step 6; kit/03-METHOD.md, The performer).
+// The landing take: the same seed gives the same take, byte for byte; the list, played again by the walk's own
+// play of it, gives the same take; the performer goes through the walk's own code (the table says what he took);
+// and the checks that need no eyes hold at every tick. Each check is shown to fail on a broken copy.
+import { resolve } from 'node:path';
+import { beforeAll, describe, expect, it } from 'vitest';
+import type { TickInputs } from '../walk/contract.ts';
+import { playList, takeOf, TAKE_FORMAT } from '../walk/play.ts';
+import { quatOfYaw } from '../walk/geometry.ts';
+import { motionOf, motionWatch, reachFaults, type Played } from './checks.ts';
+import { configPaths } from './config-paths.ts';
+import { buildOf } from './numbers.ts';
+import { worldOf } from './perform-node.ts';
+import { perform, type Performed } from './take.ts';
+
+const world = worldOf(resolve(import.meta.dirname, '..', '..'));
+const n = buildOf(world);
+let run: Performed;
+let faults: string[];
+let asPlayed: Played;
+
+beforeAll(() => {
+  const watch = motionWatch(world);
+  run = perform(world, n.landingTake, world.sources.config.seed, watch.see);
+  faults = watch.faults;
+  asPlayed = { preset: run.list.preset, seed: run.list.seed as number, inputs: run.performer.inputs };
+}, 240000);
+
+/** A copy of the take's inputs with some ticks changed. */
+function broken(change: (inputs: TickInputs, i: number) => TickInputs, ticks = asPlayed.inputs.length): Played {
+  return { ...asPlayed, inputs: asPlayed.inputs.slice(0, ticks).map((x, i) => change(structuredClone(x), i)) };
+}
+const some = (lines: string[], word: string): boolean => lines.some((l) => l.includes(word));
+
+describe('the landing take', () => {
+  it('is a take of the walk, and the table says what the performer did', () => {
+    expect(run.take.format).toBe(TAKE_FORMAT);
+    expect(run.take.take.inputs.length).toBe(run.performer.inputs.length);
+    expect(run.performer.setBacks).toBe(0);
+    expect(run.performer.events.filter((e) => e.kind === 'refused')).toEqual([]);
+    // He took what the outline of the first area has him take, by closing a hand on it: the table has each in the hand.
+    const taken = world.table.areas[0].outline.filter((a) => a.thing !== undefined).map((a) => a.thing as string);
+    expect(taken.length).toBeGreaterThan(1);
+    for (const thing of taken) expect(run.performer.state.walker.table.tools[thing]).toBe('hand');
+    expect(run.performer.state.walker.table.at).not.toBe(world.table.first);
+  });
+
+  it('is the same take, byte for byte, for the same seed, and another for another seed', () => {
+    const again = perform(world, n.landingTake);
+    expect(JSON.stringify(again.take)).toBe(JSON.stringify(run.take));
+    expect(JSON.stringify(again.list)).toBe(JSON.stringify(run.list));
+    const other = perform(world, n.landingTake, world.sources.config.seed + 1);
+    expect(JSON.stringify(other.take)).not.toBe(JSON.stringify(run.take));
+  }, 240000);
+
+  it('is what the walk\'s own playing makes of its list', () => {
+    const played = playList(world, JSON.parse(JSON.stringify(run.list)));
+    expect(JSON.stringify(played.state)).toBe(JSON.stringify(run.performer.state));
+    expect(JSON.stringify(takeOf(world, run.list, played, run.listFile))).toBe(JSON.stringify(run.take));
+  }, 240000);
+
+  it('holds every check of its motion at every tick', () => {
+    expect(faults).toEqual([]);
+  });
+
+  it('has no two reaches alike and none straight', () => {
+    expect(run.performer.reaches.length).toBeGreaterThan(3);
+    expect(reachFaults(run.performer.reaches)).toEqual([]);
+  });
+});
+
+describe('each check fails on a broken copy', () => {
+  const firstTurn = (): number => asPlayed.inputs.findIndex((x) => x.turnDeg !== 0);
+
+  it('the head turns before the body', () => {
+    const at = firstTurn();
+    expect(at).toBeGreaterThan(0);
+    // The body turns while the head is turned the other way.
+    const got = motionOf(world, broken((x, i) => (i === at ? { ...x, head: { p: x.head.p, q: quatOfYaw(-Math.sign(x.turnDeg) * n.bodyFollowsBeyondDeg) } } : x), at + 2), 200);
+    expect(some(got.faults, 'the head does not lead')).toBe(true);
+    // The body starts to turn at a tick at which the head still looks straight ahead.
+    const still = asPlayed.inputs.findIndex((x, i) => i > 5 && x.turnDeg === 0 && asPlayed.inputs[i - 1].turnDeg === 0);
+    const early = motionOf(world, broken((x, i) => (i === still ? { ...x, turnDeg: Math.sign(x.head.q[1]) * 1e-3 || 1e-3, head: { p: x.head.p, q: quatOfYaw(Math.sign(x.head.q[1]) || 1) } } : x), still + 2), 200);
+    expect(some(early.faults, 'starts to turn with the head only')).toBe(true);
+  });
+
+  it('speeds and turn rates change smoothly', () => {
+    const walking = asPlayed.inputs.findIndex((x) => Math.hypot(x.move.forward, x.move.right) > 0.5);
+    expect(walking).toBeGreaterThan(0);
+    const stopped = motionOf(world, broken((x, i) => (i === walking ? { ...x, move: { forward: 0, right: 0, run: false } } : x), walking + 2), 200);
+    expect(some(stopped.faults, 'the speed of the feet changes')).toBe(true);
+    const at = firstTurn();
+    const snapped = motionOf(world, broken((x, i) => (i === at ? { ...x, turnDeg: x.turnDeg + Math.sign(x.turnDeg) * 5 } : x), at + 2), 200);
+    expect(some(snapped.faults, 'the body\'s rate of turn changes')).toBe(true);
+    const jerked = motionOf(world, broken((x, i) => (i === 60 ? { ...x, head: { p: x.head.p, q: quatOfYaw(25) } } : x), 64), 200);
+    expect(some(jerked.faults, 'the head\'s rate of turn changes')).toBe(true);
+    const thrown = motionOf(world, broken((x, i) => (i === 60 ? { ...x, hands: { ...x.hands, main: { p: [x.hands.main.p[0], x.hands.main.p[1] + 0.1, x.hands.main.p[2]], q: x.hands.main.q } } } : x), 64), 200);
+    expect(some(thrown.faults, 'the speed of the main hand changes')).toBe(true);
+  });
+
+  it('no speed is held and no line is straight', () => {
+    // The same move at every tick of the walk: one speed, one heading.
+    const walking = asPlayed.inputs.findIndex((x) => Math.hypot(x.move.forward, x.move.right) > 0.5);
+    const held = motionOf(world, broken((x, i) => (i >= walking && i < walking + 40 ? { ...x, head: asPlayed.inputs[walking].head, turnDeg: 0, move: asPlayed.inputs[walking].move } : x), walking + 40), 200);
+    expect(some(held.faults, 'has stayed the same')).toBe(true);
+    expect(some(held.faults, 'a straight line')).toBe(true);
+  });
+
+  it('a pause is never frozen, and the two hands are never in step', () => {
+    const frozen = motionOf(world, broken((x, i) => (i >= 30 && i < 34 ? { ...x, head: asPlayed.inputs[30].head, hands: asPlayed.inputs[30].hands } : x), 40), 200);
+    expect(some(frozen.faults, 'the head is frozen')).toBe(true);
+    expect(some(frozen.faults, 'hand is frozen')).toBe(true);
+    // The other hand given the main hand's every move.
+    const start = asPlayed.inputs[0].hands;
+    const inStep = motionOf(world, broken((x) => ({ ...x, hands: { main: x.hands.main, other: { p: [start.other.p[0] + x.hands.main.p[0] - start.main.p[0], start.other.p[1] + x.hands.main.p[1] - start.main.p[1], start.other.p[2] + x.hands.main.p[2] - start.main.p[2]], q: x.hands.other.q } } }), 120), 200);
+    expect(some(inStep.faults, 'the two hands move in step')).toBe(true);
+  });
+
+  it('no two reaches are alike and none is straight', () => {
+    const [first, second] = run.performer.reaches;
+    expect(some(reachFaults([first, second, { ...first, tick: first.tick + 1000 }]), 'again')).toBe(true);
+    expect(some(reachFaults([first, { ...second, bow: [0, 0, 0] }]), 'goes straight')).toBe(true);
+  });
+
+  it('the hands and the head keep clear of each other and of the world', () => {
+    const atHead = motionOf(world, broken((x) => ({ ...x, hands: { ...x.hands, main: { p: [x.head.p[0], x.head.p[1] - n.clearHeadHandM / 2, x.head.p[2]], q: x.hands.main.q } } }), 30), 400);
+    expect(some(atHead.faults, 'from the eyes')).toBe(true);
+    const together = motionOf(world, broken((x) => ({ ...x, hands: { ...x.hands, other: { p: [x.hands.main.p[0] + n.clearHandsM / 2, x.hands.main.p[1], x.hands.main.p[2]], q: x.hands.other.q } } }), 30), 400);
+    expect(some(together.faults, 'the hands are')).toBe(true);
+    // A hand held down into the floor he stands on... the floor is no solid; a hand pushed into the post he stands by is.
+    const last = asPlayed.inputs.length - 1;
+    const post = world.ground.solids.map((s) => s).sort((a, b) => Math.hypot(a.shape.centre[0] - run.performer.feet[0], a.shape.centre[2] - run.performer.feet[2]) - Math.hypot(b.shape.centre[0] - run.performer.feet[0], b.shape.centre[2] - run.performer.feet[2]))[0];
+    const rig = run.performer.state.walker.rig;
+    const c = post.shape.centre;
+    const rad = (-rig.yawDeg * Math.PI) / 180;
+    const [dx, dz] = [c[0] - rig.p[0], c[2] - rig.p[2]];
+    const inRig: [number, number, number] = [dx * Math.cos(rad) + dz * Math.sin(rad), c[1] - rig.p[1], -dx * Math.sin(rad) + dz * Math.cos(rad)];
+    const inPost = motionOf(world, broken((x, i) => (i === last ? { ...x, hands: { ...x.hands, main: { p: inRig, q: x.hands.main.q } } } : x)), 400);
+    expect(some(inPost.faults, `from \`${post.id}\``)).toBe(true);
+  });
+});
+
+describe('the keys of the config', () => {
+  it('lists performer.build among what the folder reads, and every number of it has its note', () => {
+    expect(configPaths).toContain('performer.build');
+    const build = (world.sources.config as unknown as { performer: { build: Record<string, unknown> } }).performer.build;
+    for (const key of Object.keys(build)) if (key !== 'note' && !key.endsWith('Note')) expect(String(build[`${key}Note`] ?? '')).toContain('addendum 005, rule 23');
+  });
+});

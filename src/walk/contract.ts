@@ -167,6 +167,12 @@ export interface WalkerPart {
   flashTicks: number;
   /** The state of the table of Phase 1: its state row, the tools, the fight. */
   table: Walker;
+  /**
+   * Where a step of the table is counted from (types.ts, ActRow.step): where his feet stood as the table came to
+   * the state it stands in, or the farthest forward they have stood there since. Only in a state that such an
+   * act leaves, and not while he has only gone back since he walked into it.
+   */
+  stoodAt?: Vec3;
 }
 
 /** The slots of the systems, by their names. The folder that owns a system declares the type of its slot. */

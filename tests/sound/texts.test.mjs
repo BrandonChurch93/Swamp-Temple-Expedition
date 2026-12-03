@@ -3,6 +3,7 @@
 // a film, a studio or a person, and the line on the blind description on every record.
 import { describe, it, expect } from 'vitest';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { rootPath } from '../../tools/lib/config.mjs';
 import { FACTS, bracketCalls, bracketText, bracketTextFaults, cueOf, modelTestCalls, testListCalls, listTotals } from '../../pipeline/sound/lib/plan.mjs';
 import { KIT_WAY, namesInTheKitsLines, nameFaults, promptFaults, promptText } from '../../pipeline/sound/lib/prompts.mjs';
@@ -115,6 +116,37 @@ describe('the prompts, written the kit\'s way', () => {
     const text = promptText(prompts, config, 'M19').toLowerCase();
     // His words: "The slab sinks into the floor, and water sluices over its top once it is under the surface."
     for (const w of ['slab', 'sinks', 'floor', 'water sluices over', 'top', 'under the surface']) expect(text).toContain(w);
+  });
+
+  it('the text of M19 as it would be sent is the one written before the row was mended, byte for byte (addendum 007, rule 14)', () => {
+    // The text has stood since the commit the manager read the prompts at (`274e8c4`, Dec 3, 2026):
+    // this is its SHA-256, counted then and now. A change of one byte of it fails here.
+    const text = promptText(prompts, config, 'M19');
+    expect(createHash('sha256').update(Buffer.from(text, 'utf8')).digest('hex')).toBe('4c41a869c31dd09a930599e40246037a3fb6737f52306241caca5d35071930b1');
+    // The record of the cue holds that text, whole, as the one text of the cue.
+    const record = readFileSync(rootPath(recordPath('M19')), 'utf8');
+    expect(record).toContain(`as it would be sent (${text.length} of ${el.promptMaxCharacters} characters): "${text}"`);
+    expect(record.match(/as it would be sent/g)).toHaveLength(1);
+    expect(record).toContain('None bought yet.');
+  });
+
+  it('what the build says of the row of M19 is in line with the row: the manager\'s words stand in it, and the hold waits for Brandon\'s answer', () => {
+    const row = cueOf(cues, 'M19').description;
+    const entry = prompts.ways[KIT_WAY].cues.M19;
+    const record = readFileSync(rootPath(recordPath('M19')), 'utf8');
+    // The words the note quotes are the row's own, read from the list.
+    expect(entry.note).toContain(`now holds the manager's words for M19, by the manager's own edit (addendum 007, rule 14): "${row}"`);
+    expect(record).toContain(`- The row's words: "${row}"`);
+    expect(record).toContain(`- Note: ${entry.note}`);
+    expect(record).toContain(`- Used in: nothing yet: ${FACTS.heldCues.M19}`);
+    for (const words of [entry.note, entry.why, record, FACTS.heldCues.M19]) {
+      expect(words).not.toMatch(/still reads|still holds|not the row's|manager's next addendum|mended by/);
+      // Whatever the row once read, no word of the build quotes another description for it than the row's.
+      for (const quoted of words.match(/"The slab [^"]*"/g) ?? []) expect(quoted).toBe(`"${row}"`);
+    }
+    expect(entry.note).toContain('held until the addendum that brings Brandon\'s answer to the sound test, and addendum 007 lifts no hold');
+    // The prompt follows the row's words, which are the manager's.
+    for (const w of ['slab', 'sinks', 'floor', 'water sluices over', 'top', 'under the surface']) expect(row.toLowerCase()).toContain(w);
   });
 
   it('the plan adds up: the three tests to the config\'s numbers, the whole list to its own totals', () => {

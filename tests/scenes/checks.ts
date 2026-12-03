@@ -124,8 +124,15 @@ export function layoutFaults(unit: string, list: DrawList): string[] {
   const build = buildOf(sources, unit);
   const things = standInsOf(list);
   for (const thing of list) if (thing.is !== 'standin' || thing.unit !== unit || thing.standIn !== true) faults.push(`a thing of the list is no stand-in of ${unit}`);
+  // A thing a hand carries (a tool of the table, named among the unit's things by its id) is the hands' thing in
+  // every state: src/hands/ draws it where it lies found, and no scene draws it (the lead's ruling 5, 4:00 AM MT).
+  const carried = world.table.tools.map((t) => build.things[t.id]).filter((name) => name !== undefined);
   for (const solid of areaOf(sources, unit).solids) {
     if (build.others.includes(solid.name)) continue;
+    if (carried.includes(solid.name)) {
+      if (things.some((t) => t.part === partOf(unit, solid.name))) faults.push(`"${solid.name}" is drawn, and it is the hands' to draw`);
+      continue;
+    }
     // A thing that moves and that the unit names as its own (its vines, its door) has no role among the still things.
     const role = solid.moves && Object.values(build.things).includes(solid.name) ? 'solids' : roleOf(sources, unit, solid.kind);
     const found = things.filter((t) => t.part === partOf(unit, solid.name) && t.piece === undefined);

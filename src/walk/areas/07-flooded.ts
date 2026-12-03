@@ -55,7 +55,7 @@ export function flooded(b: AreaBuilder): void {
   // The far door: world/layout.json has where it is and how far it travels, and the cue's words follow it.
   const sinks = b.mechanism('Ring heads and the far door', [pulls[n - 1]], 'when the last catch holds, the far door sinks into the floor and stays down, and water sluices over its top once it is under the surface', {
     point: 'the manager\'s call on the far door, Dec 2, 2026, 10:26 PM MT, as the lead passed it on', ruled: true,
-    reading: `the cue's words follow the layout. world/layout.json has "${b.layoutWords(door, 'Travel')}", and the cue ${b.cue('Far door opens')} now reads: "The slab sinks into the floor, and water sluices over its top once it is under the surface." Those are the manager's words for the cue, ahead of the addendum that mends the sound list, which still holds the old ones. The row stays, set off when the last catch holds`,
+    reading: `the cue's words follow the layout. world/layout.json has "${b.layoutWords(door, 'Travel')}", and the sound list has ${b.cueWords('Far door opens')}, the manager's words for the cue, which the list holds since addendum 007 (rule 14). The row stays, set off when the last catch holds`,
     where: ['| Ring heads and the far door |'],
   });
 
