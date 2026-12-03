@@ -766,6 +766,69 @@ describe('the water as a walker walks from room to room on the site, and stands 
     const slow = { ...system, step: (slot: EscapeSlot, tick: Step[1]) => { const next = system.step(slot, tick); return next.water >= 0 && next.water !== slot.water ? { ...next, riseMps: rooms[next.water].riseMps } : next; } };
     expect(standsFaults(slow, climbed.slice(0, 1))).not.toEqual([]);
   });
+  /** How many times as long as the room's own rise takes the walker who turned back is given before he counts as not caught. */
+  const TURN_TIMES = 2;
+  /** The rooms whose way back leads up out of their water: the point of the room before lies over the room's own. */
+  const turnedHigh = rooms.filter((room, i) => i > 0 && rooms[i - 1].point[1] > room.point[1]);
+  /**
+   * What is wrong with a walker who turns back (kit/03-METHOD.md, Rooms that break, the verification test: "One
+   * turns back, and is caught and set back to that room's point"): he comes into the room and two bodies' widths
+   * on, then goes the way back to the point of the room before and stands where he comes to. He is set back on
+   * the way in; he never comes into the room; he does not get back at all, so that the walk showed nothing; he is
+   * not set back; or he is set back to another point than the room's he came into.
+   */
+  function turnsFaults(sys: System<EscapeSlot>, list: readonly (typeof rooms)[number][]): { faults: string[]; caughtAfter: number[] } {
+    const w = sys === system ? world : makeWorld(sources, systems.map((s) => (s.name === UNIT ? (sys as System) : s)));
+    const still = stillInputs(w);
+    const faults: string[] = [];
+    const caughtAfter: number[] = [];
+    for (const room of list) {
+      const before = rooms[rooms.indexOf(room) - 1];
+      let state = stateAt(before.back, before.point, w);
+      const [from, to] = [alongOf(way, before.point), alongOf(way, room.point) + sources.config.walk.bodyWidthM * 2];
+      const out = [...way.filter((p) => alongOf(way, p) > from + 1e-9 && alongOf(way, p) < to - 1e-9), pointAlong(way, to)];
+      const setBacks: { id: string; point: readonly number[] }[] = [];
+      let [cameIn, ticks] = [false, 0];
+      const step = (move: ReturnType<typeof moveToward>): void => {
+        const stepped = stepState(w, state, { ...still, move });
+        state = stepped.state;
+        ticks += 1;
+        setBacks.push(...stepped.events.flatMap((e) => (e.kind === 'setBack' ? [{ id: e.id, point: e.point }] : [])));
+        cameIn ||= roomAt(world, state.walker.table.at) === rooms.indexOf(room);
+      };
+      const bound = Math.round(2 * before.seconds * hz);
+      const goes = (stops: readonly (readonly number[])[]): void => {
+        for (const stop of stops) for (let n = 0; n < bound && setBacks.length === 0 && Math.hypot(state.walker.feet[0] - stop[0], state.walker.feet[2] - stop[2]) > 1e-6; n += 1) step(moveToward(w, state, still, [stop[0], stop[2]], 1));
+      };
+      goes(out);
+      if (setBacks.length > 0) { faults.push(`${room.id}: he is set back on the way in`); continue; }
+      if (!cameIn) { faults.push(`${room.id}: he never comes into the room`); continue; }
+      const [turnedAt, turnedM] = [ticks, alongOf(way, state.walker.feet)];
+      goes([...out.slice(0, -1).reverse(), before.point]);
+      const backM = turnedM - alongOf(way, state.walker.feet);
+      // He stands for as long as the room's own rise takes, twice over, from where the sheet stands when he has
+      // come back to the eyes of a walker on the highest floor of the way between the two points.
+      const highest = Math.max(before.point[1], room.point[1], ...out.map((p) => p[1])) + sources.config.walk.eyeHeightM;
+      const stoodYM = slotOf<EscapeSlot>(state, UNIT).surfaceYM;
+      for (let n = Math.ceil((TURN_TIMES * (highest - stoodYM)) / (room.riseMps / hz)); n > 0 && setBacks.length === 0; n -= 1) step(still.move);
+      caughtAfter.push(ticks - turnedAt);
+      if (setBacks.length === 0 && !(backM >= sources.config.walk.bodyWidthM)) faults.push(`${room.id}: he gets back ${backM.toFixed(3)} m and no further`);
+      if (setBacks.length === 0) faults.push(`${room.id}: he turns back and is not set back in ${ticks - turnedAt} ticks`);
+      else if (setBacks[0].id !== room.id || setBacks[0].point.some((v, n) => v !== room.point[n])) faults.push(`${room.id}: he is set back to ${setBacks[0].id}, not to the room's point`);
+    }
+    return { faults, caughtAfter };
+  }
+  it('sets back a walker who turns back after his coming into a room, to that room\'s point, in every room after the first (kit/03-METHOD.md, Rooms that break)', { timeout: 600000 }, () => {
+    const got = turnsFaults(system, rooms.slice(1));
+    expect(got.faults).toEqual([]);
+    expect(got.caughtAfter.length).toBe(rooms.length - 1);
+    expect(turnedHigh.length).toBeGreaterThan(0);
+  });
+  it('fails on a broken copy: a water that holds while he is behind the point of the room he came into', { timeout: 600000 }, () => {
+    type Step = Parameters<typeof system.step>;
+    const holds = { ...system, step: (slot: EscapeSlot, tick: Step[1]) => { const next = system.step(slot, tick); const room = rooms[next.water]; return room && next.water === slot.water && alongOf(way, tick.walker.feet) < alongOf(way, room.point) ? { ...next, surfaceYM: slot.surfaceYM } : next; } };
+    expect(turnsFaults(holds, turnedHigh).faults.join('\n')).toMatch(/is not set back/);
+  });
 });
 
 describe('two rows of the table taken in one tick', () => {
