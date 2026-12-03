@@ -13,14 +13,16 @@ import { distFlat } from '../../src/creatures/math.ts';
 import { bodyShapes } from '../../src/creatures/reach.ts';
 import { beatOf, beatsOf, creatureOf } from '../../src/creatures/table.ts';
 import { SPIDER_PARTS, drawing } from '../../src/creatures/spider/draw.ts';
-import { SPIDER, SPIDER_DOES, spiderNumbers, spiderPose, type SpiderAction, type SpiderSlot } from '../../src/creatures/spider/rig.ts';
-import { actFaults, bodyFaults, fangsShownFaults, floorFaults, jointFaults, kneesOutFaults, limitsOf, ontoWalkerFaults, reachFaults, sameFrameFaults, slideFaults, spiderTicks } from './checks.ts';
+import { PAIRS, SPIDER, SPIDER_DOES, spiderNumbers, spiderPose, type SpiderAction, type SpiderSlot } from '../../src/creatures/spider/rig.ts';
+import { actFaults, bodyFaults, fangsShownFaults, floorFaults, holdLifeFaults, jointFaults, kneesOutFaults, limitsOf, ontoWalkerFaults, reachFaults, sameFrameFaults, slideFaults, spiderTicks, unisonFaults } from './checks.ts';
 import { ROOT, atCutWebs, fighter, hallWorld, inputsOf, run, sources, type Drive, type Tick } from './hall.ts';
 
 /** The action each line of `does` starts, by the line's first words. */
 const ACTION_OF: Record<keyof typeof SPIDER_DOES, SpiderAction> = { drops: 'drop', comes: 'come', rears: 'rear', strikes: 'strike', standsOff: 'standOff', flinches: 'flinch', falls: 'fall' };
 /** Every action of the rig: those the lines start, and what lies between them. */
 const ACTIONS: SpiderAction[] = ['webs', 'drop', 'land', 'come', 'rear', 'strike', 'standOff', 'flinch', 'hurt', 'fall', 'fallen'];
+/** The hind leg of the left side: one that no pose lifts, so that a broken copy of a planted foot can be made at any tick on the floor. */
+const BACK_LEG = PAIRS - 1;
 /** The longest run of a test, in ticks: the tests' own. */
 const MAX_TICKS = 1500;
 
@@ -58,11 +60,11 @@ describe('the spider: the checks of the method on a legged rig', () => {
 
   it('no foot slides, at every tick of every action', () => {
     for (const [name, r] of Object.entries(runs)) expect(slideFaults(r.world, spiderTicks(r.ticks), limits), name).toEqual([]);
-    // Broken: one planted foot of one tick lies twice the limit to a side.
+    // Broken: one planted foot of one tick lies twice the limit to a side (a hind foot: a front one may still be on its way down from the strike).
     const { world, ticks } = runs.fight;
     const at = ticks.findIndex((t, i) => i > 0 && t.spider.action === 'standOff' && ticks[i - 1].spider.action === 'standOff');
-    const broken = spiderTicks(ticks).map((t, i) => (i !== at ? t : { ...t, spider: { ...t.spider, feet: t.spider.feet.map((f, k) => (k === 0 ? { ...f, p: [f.p[0] + (2 * limits.footSlideMaxMm) / 1000, f.p[1], f.p[2]] as Vec3 } : f)) } }));
-    expect(slideFaults(world, broken, limits).join('\n')).toMatch(/the foot of leg 0 slides/);
+    const broken = spiderTicks(ticks).map((t, i) => (i !== at ? t : { ...t, spider: { ...t.spider, feet: t.spider.feet.map((f, k) => (k === BACK_LEG ? { ...f, p: [f.p[0] + (2 * limits.footSlideMaxMm) / 1000, f.p[1], f.p[2]] as Vec3 } : f)) } }));
+    expect(slideFaults(world, broken, limits).join('\n')).toMatch(new RegExp(`the foot of leg ${BACK_LEG} slides`));
   });
 
   it('no leg fails to reach its foot, and none goes into the floor, at every tick of every action', () => {
@@ -77,7 +79,7 @@ describe('the spider: the checks of the method on a legged rig', () => {
     const lifted = spiderTicks(ticks).map((t, i) => (i !== at ? t : { ...t, spider: { ...t.spider, body: { ...t.spider.body, p: [t.spider.body.p[0], t.spider.body.p[1] + n.upperM + n.lowerM, t.spider.body.p[2]] as Vec3 } } }));
     expect(reachFaults(world, lifted, limits).join('\n')).toMatch(/misses its foot by/);
     const sunk = spiderTicks(ticks).map((t, i) => (i !== at ? t : { ...t, spider: { ...t.spider, feet: t.spider.feet.map((f) => ({ ...f, p: [f.p[0], f.p[1] - (2 * limits.throughFloorOrBodyMaxMm) / 1000, f.p[2]] as Vec3 })) } }));
-    expect(floorFaults(world, sunk, limits).join('\n')).toMatch(/the tip of leg 0 is .* mm under the floor/);
+    expect(floorFaults(world, sunk, limits).join('\n')).toMatch(new RegExp(`the tip of leg ${BACK_LEG} is .* mm under the floor`));
   });
 
   it('no knee goes past its limit, at every tick of every action', () => {
@@ -96,7 +98,7 @@ describe('the spider: the checks of the method on a legged rig', () => {
     const { world, ticks } = runs.fight;
     const at = ticks.findIndex((t) => t.spider.action === 'standOff');
     const tucked = spiderTicks(ticks).map((t, i) => (i !== at ? t : { ...t, spider: { ...t.spider, feet: t.spider.feet.map((f) => ({ ...f, p: spiderPose(t.spider, t.tick, world).p })) } }));
-    expect(bodyFaults(world, tucked, limits).join('\n')).toMatch(/the lower leg 0 is .* mm inside the body/);
+    expect(bodyFaults(world, tucked, limits).join('\n')).toMatch(new RegExp(`the lower leg ${BACK_LEG} is .* mm inside the body`));
   });
 
   it('the same tick draws the same frame, and the same run played again gives the same frames', () => {
@@ -172,6 +174,49 @@ describe('the spider: its place in the fight (world/layout.json)', () => {
     // Broken: the feet of each side are asked across to the other side of the body.
     const crossed = one.map((t) => ({ ...t, spider: { ...t.spider, feet: t.spider.feet.map((f) => ({ ...f, p: [2 * pose.p[0] - f.p[0], f.p[1], f.p[2]] as Vec3 })) } }));
     expect(kneesOutFaults(world, crossed).join('\n')).toMatch(/the knee of leg \d stands .* m in from its hip, not out to its side/);
+  });
+
+  it('is alive in every hold: reared, standing off and cowering, the body shakes and the fangs work, and neither stands still', () => {
+    /** The ticks of a run at which a pose is held: the action has come to rest for the body and for the leg that lags most. */
+    const holds = (r: Played, action: SpiderAction, restTicks: number) => spiderTicks(r.ticks).filter((t) => t.spider.action === action && t.tick - t.spider.since >= restTicks + Math.max(...spiderNumbers(r.world).legLagTicks));
+    const n = spiderNumbers(runs.caught.world);
+    const held: [string, SpiderAction, number][] = [['caught', 'rear', n.rearRiseTicks], ['noHit', 'standOff', n.rearRiseTicks], ['lantern', 'flinch', n.strikeOutTicks]];
+    for (const [name, action, restTicks] of held) {
+      const ticks = holds(runs[name], action, restTicks);
+      expect(ticks.length, `${name}: ${action}`).toBeGreaterThan(2);
+      expect(holdLifeFaults(runs[name].world, ticks), `${name}: ${action}`).toEqual([]);
+    }
+    // The shake moves no planted foot: the slide check above runs over the same ticks. Broken: the same run with the shake and the working of the fangs at nothing.
+    const config = structuredClone(sources.config);
+    const build = (config.creatures as unknown as Record<string, { build: Record<string, unknown> }>)[SPIDER].build;
+    for (const key of ['tremorM', 'tremorDegrees', 'fangWorkDegrees']) {
+      expect(typeof build[key], key).toBe('number');
+      build[key] = 0;
+    }
+    const world = hallWorld(true, { ...sources, config });
+    const still: Played = { world, ticks: run(world, atCutWebs(world, seed), MAX_TICKS, fighter(world, { hits: false, stepsBack: false })) };
+    const faults = holdLifeFaults(world, holds(still, 'rear', n.rearRiseTicks)).join('\n');
+    expect(faults).toMatch(/the body holds stock-still/);
+    expect(faults).toMatch(/fang 0 holds stock-still/);
+    expect(faults).toMatch(/the two fangs turn as one/);
+  });
+
+  it('breaks the mirror and the unison: in every change of pose no leg starts with the leg across from it or with the one beside it', () => {
+    for (const [name, r] of Object.entries(runs)) expect(unisonFaults(r.world, spiderTicks(r.ticks)), name).toEqual([]);
+    // The config's own lags: no leg of the left side starts with the leg across from it.
+    const n = spiderNumbers(runs.fight.world);
+    expect(new Set(n.legLagTicks.slice(0, PAIRS).map((lag, k) => lag - n.legLagTicks[k + PAIRS])).has(0)).toBe(false);
+    // Broken: the same fight with no leg behind the body.
+    const config = structuredClone(sources.config);
+    const build = (config.creatures as unknown as Record<string, { build: Record<string, unknown> }>)[SPIDER].build;
+    expect(Array.isArray(build.legLagSeconds)).toBe(true);
+    build.legLagSeconds = (build.legLagSeconds as number[]).map(() => 0);
+    const world = hallWorld(true, { ...sources, config });
+    const faults = unisonFaults(world, spiderTicks(run(world, atCutWebs(world, seed), MAX_TICKS, fighter(world, { hits: true, stepsBack: true })))).join('\n');
+    for (const action of ['drop', 'rear', 'strike', 'fall']) {
+      expect(faults).toMatch(new RegExp(`\\(${action}\\): legs 0 and ${PAIRS} start together, as a mirror`));
+      expect(faults).toMatch(new RegExp(`\\(${action}\\): legs 0 and 1 start together, in unison`));
+    }
   });
 
   it('comes up the hall to its place, the layout\'s distance from the walker\'s place there, and stays', () => {
