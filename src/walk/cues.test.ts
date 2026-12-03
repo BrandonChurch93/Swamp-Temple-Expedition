@@ -230,7 +230,7 @@ describe('the rows the cue check asked for', () => {
     const drop = mechanismsNaming(cue('Rope snaps'));
     expect(drop.length).toBe(1);
     expect(drop[0].cues).toEqual(expect.arrayContaining([cue('Log crashes down'), cue('Spikes scrape stone')]));
-    // The fit is one row, and the turn names the grinding, the lock and the door, in the order of the list.
+    // The disc's turn has a length: the fit is one row, and the turn names the grinding, the lock and the door, in the order of the list.
     const fit = mechanismsNaming(cue('Disc set into the socket'));
     const turn = mechanismsNaming(cue('Disc turning'));
     expect(fit.length).toBe(1);
@@ -238,5 +238,6 @@ describe('the rows the cue check asked for', () => {
     expect(fit[0].setOffBy).not.toEqual(turn[0].setOffBy);
     expect(turn[0].cues).toEqual([...turn[0].cues!].sort());
     expect(turn[0].cues).toContain(cue('Disc locks'));
+    expect(turn[0].open?.ruled).toBe(false);
   });
 });

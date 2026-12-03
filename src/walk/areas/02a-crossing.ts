@@ -22,7 +22,11 @@ export function crossing(b: AreaBuilder): void {
     reading: `the line names the tools and the idol, and the disc is neither. At a set-back a disc in the hands stays in the hands; a disc that is down stays where it was set down; a disc out of reach comes back by the rule of messages.returnSeconds, as always, to the place messages.neededLaterNote gives: "${b.comesBack(disc)}" The step moves nothing`,
     where: ['- The tools come back with the walker'],
   });
-  b.mechanism('Flash and set-back', fall, 'the picture flashes; the walker stands at the broken end again');
+  b.mechanism('Flash and set-back', fall, 'the picture flashes; the walker stands at the broken end again', {
+    point: 'the crossing\'s set-back, which world/inventory.json does not list for this area', ruled: true,
+    reading: `the row stays: the line named here and danger.causes hold (the manager's ruling of Dec 2, 2026, 9:51 PM MT, as the lead passed it on), and the cue of this set-back in the sound list speaks for it: ${b.setBackCueWords()}`,
+    where: ['| Flash and set-back |'],
+  });
   b.mechanism('Stone disc, socket and round door', [takeDisc], 'the disc is lifted out of the shallows, in two hands');
 
   b.message(disc, 'dropped', 'set down and down for messages.dropSeconds, above the thing; the count waits while the walker cuts within reach; once more, at reading distance, beyond messages.dropFarM', 'picked up; at once where it cannot be reached');
