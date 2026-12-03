@@ -1208,6 +1208,11 @@
       "width": 2720,
       "height": 1530
     },
+    "window": {
+      "maxPixelRatio": 2,
+      "maxPixels": 3686400,
+      "note": "In live and autopilot the drawing fills the window; these two caps hold its buffer down, and the machine's largest texture side caps it as well; capture keeps its fixed frame."
+    },
     "captureFovDegrees": 70,
     "final": "film.finalResolution",
     "note": "Preview videos, status clips and judged clips are made at preview (tiers.note says at which tier a judged clip is drawn). A judged still is made at the size of the picture it sits beside, read from that picture's file; a still with no picture beside it is made at sceneStill. sceneStill records the size of the scene pictures. Most are 2720x1530; S06 is 2480x1395. The final size comes from film.finalResolution, which reads 4K only: 3840x2160. It is not asked again before the final render. captureFovDegrees is how wide the view is, in degrees, in capture: the planner's call (Dec 1, 2026), the VR Poker kit's number. A judged still that sits beside a picture takes the field of view of that picture's camera in world/layout.json instead. In views, beside names the one picture a still sits next to and is never a list. A view whose beside is none stands at no picture's camera: its lookTargets lists the pictures the critics read for the look of the thing or place, not for the camera, and its still is made at sceneStill and at captureFovDegrees (the manager's call (Dec 2, 2026))."
