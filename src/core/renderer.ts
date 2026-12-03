@@ -195,8 +195,11 @@ export class FrameRenderer {
 
   constructor(canvas: HTMLCanvasElement) {
     this.canvas = canvas;
+    // `depth: true`: the flat view draws into its own targets and needs no depth on the canvas, but the layer of a
+    // session takes its depth from what the context was asked for (three's session manager), and the grey world
+    // drawn straight into that layer needs one.
     const gl = canvas.getContext('webgl2', {
-      antialias: false, alpha: false, depth: false, stencil: false, premultipliedAlpha: false,
+      antialias: false, alpha: false, depth: true, stencil: false, premultipliedAlpha: false,
       preserveDrawingBuffer: true, powerPreference: 'default', desynchronized: false,
     });
     if (!gl) throw new Error('This browser gives no WebGL2 context, and the world is drawn with WebGL2.');
