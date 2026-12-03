@@ -802,7 +802,10 @@ export function sheetLine(ctx) {
   const when = (path) => { const got = ctx.run('git', ['log', '-1', '--format=%ct', '--', path]); const n = Number(String(got.out).trim()); return got.code === 0 && Number.isFinite(n) && n > 0 ? n : null; };
   const made = when(file);
   if (made === null) return fail(`${file} is not committed`);
-  const naming = ctx.list(ADDENDA).filter((f) => /\/\d+[^/]*\.md$/.test(f) && (ctx.read(f) || '').includes(`\`${unit}\``)).sort();
+  // An addendum names the unit by its id in backticks or by its name as units has it ("The boardwalk"), in either case of the letters.
+  const name = String(ctx.config.units[unit]?.name ?? '').toLowerCase();
+  const names = (text) => text.includes(`\`${unit}\``) || (name !== '' && text.toLowerCase().includes(name));
+  const naming = ctx.list(ADDENDA).filter((f) => /\/\d+[^/]*\.md$/.test(f) && names(ctx.read(f) || '')).sort();
   const newer = naming.filter((f) => (when(f) ?? Infinity) > made);
   if (newer.length) return fail(`${file} is older than ${newer.join(', ')}, which name${newer.length === 1 ? 's' : ''} the unit: the sheet is made again after any addendum that names the unit`);
   return pass(`${file} holds the ${sections.length} sections the kit names; committed after the ${naming.length} addend${naming.length === 1 ? 'um' : 'a'} that name${naming.length === 1 ? 's' : ''} \`${unit}\``);

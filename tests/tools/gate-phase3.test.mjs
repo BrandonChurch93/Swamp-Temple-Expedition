@@ -254,7 +254,11 @@ describe('the sheet of the look-sample unit', () => {
     expect(lineOf(repo({ times: { [`${ADDENDA}/001-a-pass.md`]: 150 } }), line)).toMatchObject({ status: FAIL, evidence: expect.stringContaining('001-a-pass.md') });
     expect(lineOf(repo({ times: { [sheetFile]: null } }), line)).toMatchObject({ status: FAIL, evidence: expect.stringContaining('not committed') });
     // A newer addendum that does not name the unit asks nothing of the sheet (002 is newer in every made-up repo), and the folder's README is no addendum.
-    expect(statusOf(repo(), line)).toBe(PASS);
+    expect(lineOf(repo(), line)).toMatchObject({ status: PASS, evidence: expect.stringContaining('after the 1 addendum that names') });
+    // An addendum names the unit by its name as well, as the layout's passes do ("left of the boardwalk"), in either case of the letters.
+    const byName = { [`${ADDENDA}/003-by-name.md`]: `A trunk moves, left of ${config.units[unit].name.toLowerCase()}.` };
+    expect(lineOf(repo({ more: byName, times: { [`${ADDENDA}/003-by-name.md`]: 150 } }), line)).toMatchObject({ status: FAIL, evidence: expect.stringContaining('003-by-name.md') });
+    expect(lineOf(repo({ more: byName, times: { [`${ADDENDA}/003-by-name.md`]: 60 } }), line)).toMatchObject({ status: PASS, evidence: expect.stringContaining('after the 2 addenda that name') });
   });
 });
 
