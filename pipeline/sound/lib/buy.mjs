@@ -76,6 +76,11 @@ export async function buy({ calls, config, cues, ports, row = 1 }) {
   if (refusal) return stop(refusal);
   const { limit } = limitFor(config, row);
 
+  // Addendum 005, rule 26: the code that buys is the code on the build's own branch. Asked before
+  // the account is read and before any call; a tool that cannot ask buys nothing.
+  const code = ports.codeOnMain();
+  if (!code || code.ok !== true) return stop(`${(code && code.why) || 'whether the sound code is the code on the build\'s own branch cannot be told'}: no paid call is made`);
+
   const pushed = ports.privatePushed();
   if (!pushed.ok) return stop(`the newest push to the private sound repo has not gone through (${pushed.why}): no paid call is made (addendum 001, Part B)`);
 

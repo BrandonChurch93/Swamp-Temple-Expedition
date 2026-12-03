@@ -15,7 +15,8 @@
 //        [--try]                  a trial: nothing is written
 //
 // A paid run is refused while a refusal of the kit stands, and `--buy list` is refused outright:
-// the test list waits for one line from the manager.
+// the test list waits for one line from the manager. A paid run and a fix are both refused while
+// the code under pipeline/sound/ is not the code on the build's own branch (addendum 005, rule 26).
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { readConfig, readFlags, rootPath, mountainTime } from '../../tools/lib/config.mjs';
@@ -27,6 +28,7 @@ import { writeTake } from './lib/wav.mjs';
 import { checkFile } from './lib/checks.mjs';
 import { addAssetsRow, addTake, promptRecord, recordPath, takeSection, writePromptRecord } from './lib/records.mjs';
 import { liveService, handleGiven, NO_HANDLE } from './lib/service.mjs';
+import { codeOnBranch } from './lib/code.mjs';
 
 export const LEDGER_PATH = 'audio/LEDGER.csv';
 export const FORMAT_RECORD = 'audio/records/FORMAT.md';
@@ -84,7 +86,7 @@ function commitAs(cwd, message, config) {
   return { ok: false, err: `no commit of ${ref} carries a Co-authored-by line to copy` };
 }
 
-function livePorts(config) {
+export function livePorts(config) {
   const service = liveService(config);
   const ledger = fileLedger(rootPath(LEDGER_PATH));
   const src = config.elevenlabs.sourceRepo;
@@ -95,6 +97,7 @@ function livePorts(config) {
     now: () => mountainTime(new Date()),
     say: (line) => console.log(line),
     openerHold: () => openerHoldOf(readFileSync(rootPath('kit', 'PROGRESS.md'), 'utf8')),
+    codeOnMain: () => codeOnMain(config),
     privatePushed: () => privatePushed(config),
     account: () => service.account(),
     call: (call, format) => service.call(call, format),
@@ -143,12 +146,9 @@ function livePorts(config) {
 }
 
 // The sound code on this machine is the code on the build's own branch (addendum 005, rule 26: a
-// fix to a kept file is made only from code that is on `main` and has a test).
+// paid call is made, and a kept file is mended, only from code that is on `main` and has a test).
 function codeOnMain(config) {
-  const ref = `origin/${config.repo.branch}`;
-  if (!git(rootPath(), ['fetch', 'origin']).ok) return { ok: false, why: 'the fetch of this repo failed' };
-  const same = spawnSync('git', ['diff', '--quiet', ref, '--', 'pipeline/sound'], { cwd: rootPath() }).status === 0;
-  return same ? { ok: true, why: '' } : { ok: false, why: `the code under pipeline/sound/ on this machine is not the code on ${ref}: a fix to a kept file is made only from code that is on it and has a test (addendum 005, rule 26)` };
+  return codeOnBranch({ root: rootPath(), branch: config.repo.branch });
 }
 
 // After a fix: the mended file to the private sound repo, then the take's record to this repo, each
