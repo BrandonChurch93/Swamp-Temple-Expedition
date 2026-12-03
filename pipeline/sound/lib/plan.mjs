@@ -17,6 +17,10 @@ export const FACTS = Object.freeze({
   // The test list waits for one line from the manager (calls of 10:26 and 11:06 PM MT, point 2).
   testListHold: "the test list is not bought: the manager's line has not come (calls of Dec 2, 2026, 10:26 PM MT and 11:06 PM MT)",
   // M19 waits for the manager's next addendum (call of 10:26 PM MT, on M19).
+  // How the sound list marks a row that is not bought: its description opens with these words
+  // (kit/12-SOUND.md, 8: "the list marks them not bought"; addendum 006, rule 10). The list has no
+  // field of its own for it, so these opening words are what the code reads. No id stands here.
+  notBoughtMark: 'Not bought',
   heldCues: Object.freeze({ M19: "M19 is not bought before the manager's next addendum (call of Dec 2, 2026, 10:26 PM MT)" }),
 });
 
@@ -30,6 +34,15 @@ export function cueOf(cues, id) {
   if (!cue) throw new Error(`no cue ${id} in the sound list`);
   return cue;
 }
+
+// A row the sound list itself marks as not bought (FACTS.notBoughtMark). It keeps its row and stays
+// in the counts, so that no id shifts; it gets no file and no row in the ledger, and its credits
+// stay unspent (kit/07-QUALITY-BAR.md, line 110; addendum 006, rule 10).
+export function notBought(cue) {
+  return typeof cue?.description === 'string' && new RegExp(`^${FACTS.notBoughtMark}\\b`).test(cue.description.trim());
+}
+export const notBoughtCues = (cues) => cues.cues.filter(notBought);
+export const notBoughtWords = (cue) => `${cue.id} is not bought: its row in the sound list says so ("${cue.description.split('. ')[0].replace(/\.$/, '')}"). It gets no file and no row in the ledger, and its credits stay unspent`;
 
 const isNumber = (v) => typeof v === 'number' && Number.isFinite(v);
 
