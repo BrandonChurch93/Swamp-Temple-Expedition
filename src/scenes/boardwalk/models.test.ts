@@ -8,13 +8,13 @@ import { boundsOf, rayMeets, readGlb, trianglesOf } from '../../../tests/scenes/
 import { builtModels, modelsFolder, type ModelTable } from './models.ts';
 import { UNIT } from './system.ts';
 
-interface Solid { name: string; kind: string; centre: number[]; size: number[] }
-interface Area { unit?: string; floor_y: number; water_level_y: number; solids: Solid[] }
+interface Solid { name: string; kind: string; centre: number[]; size: number[]; turn_y_deg?: number }
+interface Area { unit?: string; floor_y: number; water_level_y: number; solids: Solid[]; path: { p: number[] }[] }
 interface Shaft { name: string; lands: number[]; radiusM: number; gap: number[]; in: string }
 interface Gaps { part: string; sun: number[]; bounds: { x: number[]; z: number[]; roofY: number }; shafts: Shaft[] }
 
 const json = <T>(...path: string[]): T => JSON.parse(readFileSync(resolve(ROOT, ...path), 'utf8')) as T;
-const config = json<{ repo: { hostedFileMaxMb: number }; world: { layout: { path: string } }; units: Record<string, { build: { models: string } }> }>('config', 'showcase.json');
+const config = json<{ repo: { hostedFileMaxMb: number }; walk: { bodyWidthM: number }; world: { layout: { path: string } }; units: Record<string, { build: { models: string } }> }>('config', 'showcase.json');
 const layout = json<{ areas: Area[]; sun: { on_arrival: { direction_to_sun: number[] } } }>(config.world.layout.path);
 const area = layout.areas.filter((a) => a.unit === UNIT)[0];
 const tablePath = config.units[UNIT].build.models;
@@ -105,6 +105,39 @@ describe('the built models of the boardwalk', () => {
       expect(swings, row.file).toBeGreaterThan(0);
       expect(falls, row.file).toBeGreaterThan(0);
     }
+  });
+
+  it('lays the thickest length that fell onto the planks wholly on a floor of the layout and beside the walker, clear of the middle line of the path by more than half his body', () => {
+    // LOOK shows one short thick length on the deck (the lead, Dec 3, 2026, 11:35 AM MT). Thin stems may lie across the way; the thick one may not.
+    const floors = area.solids.filter((solid) => Math.abs(solid.centre[1] + solid.size[1] / 2 - area.floor_y) < 1e-6);
+    const onFloor = (x: number, z: number): boolean => floors.some((solid) => {
+      const turn = ((solid.turn_y_deg ?? 0) * Math.PI) / 180; const dx = x - solid.centre[0]; const dz = z - solid.centre[2];
+      const along = dx * Math.cos(turn) - dz * Math.sin(turn); const across = dx * Math.sin(turn) + dz * Math.cos(turn);
+      return Math.abs(along) <= solid.size[0] / 2 && Math.abs(across) <= solid.size[2] / 2;
+    });
+    const path = area.path.map((point) => [point.p[0], point.p[2]]);
+    const samples = 400;
+    const fromPath = (min: number[], max: number[]): number => {
+      let least = Infinity;
+      for (let i = 0; i + 1 < path.length; i += 1) for (let n = 0; n <= samples; n += 1) {
+        const x = path[i][0] + ((path[i + 1][0] - path[i][0]) * n) / samples; const z = path[i][1] + ((path[i + 1][1] - path[i][1]) * n) / samples;
+        least = Math.min(least, Math.hypot(Math.max(min[0] - x, 0, x - max[0]), Math.max(min[2] - z, 0, z - max[2])));
+      }
+      return least;
+    };
+    let seen = 0;
+    for (const row of table.parts.filter((part) => part.nodes !== undefined)) {
+      const glb = readGlb(resolve(ROOT, folder, row.file));
+      const lying = (row.nodes ?? []).filter((node) => node.moves?.kind === 'fall').map((node) => ({ node: node.node, ...boundsOf(glb, node.node) })).filter((b) => Math.abs(b.min[1] - area.floor_y) < 0.08);
+      if (lying.length === 0) continue;
+      const thickest = lying.reduce((a, b) => (b.max[1] - b.min[1] > a.max[1] - a.min[1] ? b : a));
+      seen += 1;
+      for (const x of [thickest.min[0], thickest.max[0]]) for (const z of [thickest.min[2], thickest.max[2]]) expect(onFloor(x, z), `${thickest.node}: a corner of where it lies at ${x}, ${z}`).toBe(true);
+      expect(fromPath(thickest.min, thickest.max), `${thickest.node}: from the middle line of the path`).toBeGreaterThan(config.walk.bodyWidthM / 2);
+      // It is thick: it rises over the planks more than any other length that lies there.
+      for (const other of lying) if (other !== thickest) expect(thickest.max[1] - thickest.min[1], `${thickest.node} over ${other.node}`).toBeGreaterThan(other.max[1] - other.min[1]);
+    }
+    expect(seen).toBeGreaterThan(0);
   });
 
   it('puts on every mesh a material name of kit/02-SUBJECT.md, Materials, in lower case with hyphens, or the one name the kit lacks, and gives each map it names', () => {
