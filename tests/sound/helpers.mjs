@@ -1,8 +1,9 @@
 // What the tests of `npm run sound` share: a service that answers from a list, a ledger kept in
 // memory, and sound made by sums, so no test touches the network, the clock or a paid call.
-import { mkdtempSync } from 'node:fs';
+import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { afterAll, afterEach, beforeEach } from 'vitest';
 import { readConfig } from '../../tools/lib/config.mjs';
 import { readCues, rowOfCall } from '../../pipeline/sound/lib/plan.mjs';
 import { readPrompts, promptText } from '../../pipeline/sound/lib/prompts.mjs';
@@ -15,7 +16,20 @@ export const cues = readCues();
 export const prompts = readPrompts();
 export const promptOf = (id, n) => promptText(prompts, config, id, n);
 export const copyOf = (c = config) => JSON.parse(JSON.stringify(c));
-export const workDir = () => mkdtempSync(join(tmpdir(), 'sound-test-'));
+
+// A scratch folder of a test. A test removes the folders it made at its end, also when it fails; a folder made where
+// a file's tests are laid out, before any of them runs, is removed when the file's tests have ended.
+const made = { byTest: [], byFile: [] };
+let inTest = false;
+const clear = (list) => { for (const dir of list.splice(0)) rmSync(dir, { recursive: true, force: true }); };
+export const workDir = () => {
+  const dir = mkdtempSync(join(tmpdir(), 'sound-test-'));
+  (inTest ? made.byTest : made.byFile).push(dir);
+  return dir;
+};
+beforeEach(() => { inTest = true; });
+afterEach(() => { inTest = false; clear(made.byTest); });
+afterAll(() => { clear(made.byTest); clear(made.byFile); });
 
 // Bare 16-bit samples as the service sends them: a tone that fades in and out, `channels` side by side.
 export function tonePcm({ seconds, sampleRate, channels, peak = 0.5, hz = 220 }) {

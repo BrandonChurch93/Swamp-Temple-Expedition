@@ -11,7 +11,7 @@ import { floorAt, makeState, makeWorld, slotOf, stepState, stillInputs } from '.
 import { actsFrom } from '../../walk/step.ts';
 import { allActs } from '../../walk/table.ts';
 import type { ActRow } from '../../walk/types.ts';
-import { carriedOf, takesOf, type GoneSlot } from './takes.ts';
+import { carriedOf, heldOf, takesOf, type GoneSlot } from './takes.ts';
 import { idleSystem } from '../../walk/testworld.ts';
 import { actsOn, areaOf, groundOf, joinsOf, partRows, poseOf, routeAreas, shapeOf, slotAt, statesOf, thingsOf, walkShape, wayOf, wayTo, type FarArea, type Mechanism, type OwnPart, type Reach } from './blockout.ts';
 
@@ -191,8 +191,12 @@ export function takeFaults(sources: WalkSources, world: World, unit: string, mec
   let most = 0;
   for (const state of own.concat(atTheEnd)) {
     const way = wayTo(world.table, seed, state.id);
-    const gone = takes.concat(carried).filter((t) => way.some((r) => r.area === areaOf(sources, unit).id && actsOn(r, t.verb, t.thing))).flatMap((t) => t.parts.map((p) => p.part));
-    most = Math.max(most, gone.length);
+    const cut = takes.concat(carried).filter((t) => way.some((r) => r.area === areaOf(sources, unit).id && actsOn(r, t.verb, t.thing))).flatMap((t) => t.parts.map((p) => p.part));
+    most = Math.max(most, cut.length);
+    // What is cut into and held in the way (takes.ts, `heldOf`) stands until the table has stood where the fight is over.
+    const held = heldOf(sources, world.table, unit);
+    const over = held.until.includes(state.id) || way.some((r) => held.until.includes(r.from));
+    const gone = cut.filter((id) => over || !held.parts.includes(id));
     const slot = slotAt(mech, world, seed, state.id);
     const list = drawAt(slot);
     const hands = carried.flatMap((t) => t.parts.map((p) => p.part));
@@ -210,6 +214,22 @@ export function takeFaults(sources: WalkSources, world: World, unit: string, mec
   return faults;
 }
 
+
+/**
+ * Where a test stands the walker for a state of the table: at the first point of the layout's path of the area that
+ * lies in no place a going of this state leads to, so that the walk takes no step of its own. Where that point lies
+ * in no place of a state of the unit (`unit`: their ids; the stair down to the flooded room), he stands at the
+ * first such point in a place of the state itself, or else of a state of the unit, where there is one, so that he
+ * stands in the room the table speaks of.
+ */
+export function standOf(world: World, area: { path: readonly { p: readonly number[] }[] }, at: string, unit: readonly string[]): readonly number[] | undefined {
+  const leads = actsFrom(world.table, at).filter((r) => r.by === 'walker' && r.thing === undefined).map((r) => r.to);
+  const within = (states: (state: string) => boolean, p: readonly number[]): boolean => world.ground.places.some((pl) => states(pl.state) && inside(pl.shape, p[0], p[2]));
+  const free = area.path.map((x) => x.p).filter((p) => !within((state) => leads.includes(state), p));
+  const ofUnit = (state: string): boolean => unit.includes(state);
+  if (free.length === 0 || within(ofUnit, free[0])) return free[0];
+  return free.find((p) => within((state) => state === at, p)) ?? free.find((p) => within(ofUnit, p)) ?? free[0];
+}
 /**
  * The report of a unit's acts, at every state of the table that names one: the walker stands in the area with no
  * tool in his hand, then the hand that holds the row's tool comes into the reach shape (or a hand closes in it),
@@ -227,9 +247,7 @@ export function reportFaults<S>(sources: WalkSources, sys: System<S>, unit: stri
   for (const at of statesOf(w.table, sources, unit)) {
     const rows = actsFrom(w.table, at.id).filter((r) => r.by === 'walker' && r.thing !== undefined);
     if (rows.length === 0) continue;
-    // He stands at a point of the path that lies in no place a going of this state leads to, so that the walk takes no step of its own.
-    const leads = actsFrom(w.table, at.id).filter((r) => r.by === 'walker' && r.thing === undefined).map((r) => r.to);
-    const stand = area.path.map((x) => x.p).find((p) => !w.ground.places.some((pl) => leads.includes(pl.state) && inside(pl.shape, p[0], p[2])));
+    const stand = standOf(w, area, at.id, statesOf(w.table, sources, unit).map((state) => state.id));
     if (!stand) { faults.push(`${at.id}: no point of the path lies outside the places its goings lead to`); continue; }
     const base = makeState(w, seed, unit);
     // A thing an act of this state gives the walker lies where it is found; every other tool rides or is in a hand.

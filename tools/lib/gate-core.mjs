@@ -70,9 +70,14 @@ export function statusLine(progress, label) {
 }
 
 const isNone = (text) => !text || /^none\.?$/i.test(text.trim());
+const holds = (row, words) => words.every((w) => (w instanceof RegExp ? w.test(row) : row.toLowerCase().includes(w.toLowerCase())));
 /** The first line of the log that holds every word asked for. */
 function logged(progress, words) {
-  return progress.split('\n').find((r) => words.every((w) => (w instanceof RegExp ? w.test(r) : r.toLowerCase().includes(w.toLowerCase())))) || null;
+  return progress.split('\n').find((r) => holds(r, words)) || null;
+}
+/** The last such line: where a thing is measured more than once, the newest measurement is the one that counts. */
+function loggedLast(progress, words) {
+  return progress.split('\n').filter((r) => holds(r, words)).pop() || null;
 }
 
 // ---- Checks that more than one phase uses ----------------------------------------------------
@@ -503,9 +508,12 @@ export function judgedLine(ctx) {
   return /nothing is written under it yet/.test(check.text) ? notThere(`waits for the list under its heading: ${check.text}`) : fail(check.text);
 }
 
-/** The length of the performer's first whole take, from its logged line: { row, minutes } or null. */
+/**
+ * The length of the performer's first whole take, from its logged line: { row, minutes } or null. The take is measured
+ * again when it is mended, so the last line that holds the words is read (the lead's word, Dec 3, 2026).
+ */
 export function firstTakeLine(ctx) {
-  const row = loggedRow(ctx, ['first whole take', 'walk.minPlayMinutes', /\d+(\.\d+)? min/]);
+  const row = loggedLast(ctx.read('kit/PROGRESS.md') || '', ['first whole take', 'walk.minPlayMinutes', /\d+(\.\d+)? min/]);
   if (!row) return null;
   return { row, minutes: Number(row.match(/(\d+(?:\.\d+)?) min/)[1]) };
 }
@@ -552,12 +560,12 @@ const phase2 = [
     if (!took) return notThere('waits for the line of kit/PROGRESS.md on the performer\'s first whole take: one line with the words "first whole take" and "walk.minPlayMinutes" and its length as "<number> min"');
     if (took.minutes >= least) return pass(`${took.minutes} min, not under walk.minPlayMinutes (${least}); ${quoted(took.row)}`);
     const text = ctx.read('kit/PROGRESS.md') || '';
-    const fallback = logged(text, ['first whole take', 'fallback', 'measured again', /\d+(\.\d+)? min/]);
+    const fallback = loggedLast(text, ['first whole take', 'fallback', 'measured again', /\d+(\.\d+)? min/]);
     if (!fallback) return fail(`the take is ${took.minutes} min, under walk.minPlayMinutes (${least}), and no line logs the fallback of step 6 taken and the take measured again (the words "first whole take", "fallback", "measured again" and "<number> min")`);
     const again = Number(fallback.match(/(\d+(?:\.\d+)?) min(?![\s\S]*\d+(?:\.\d+)? min)/)?.[1] ?? fallback.match(/(\d+(?:\.\d+)?) min/)[1]);
     if (again >= least) return pass(`${took.minutes} min at first, ${again} min after the fallback of step 6, not under walk.minPlayMinutes (${least}); ${quoted(fallback)}`);
     // Addendum 006, rule 6: the line to the manager goes by mail, never into a status; the log holds that it went.
-    const told = logged(text, ['first whole take', 'still short', 'manager', 'sent', /\d+(\.\d+)? min/]);
+    const told = loggedLast(text, ['first whole take', 'still short', 'manager', 'sent', /\d+(\.\d+)? min/]);
     if (!told) return fail(`the take is still short after the fallback (${again} min of ${least}) and no line of kit/PROGRESS.md logs the line to the manager as sent (the words "first whole take", "still short", "manager", "sent" and the length; addendum 006, rule 6: it goes by mail)`);
     return pass(`short, which does not hold this gate: ${again} min after the fallback, of walk.minPlayMinutes (${least}); the line to the manager is logged as sent: "${short(told.replace(/^- /, ''), 90)}"`);
   } },

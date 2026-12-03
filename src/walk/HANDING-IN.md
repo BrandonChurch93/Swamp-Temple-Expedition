@@ -72,7 +72,7 @@ The walk itself reports only the goings that name no thing (point 5) and the dan
 
 ## What a system may call
 
-- `timing.ts`: `spiderDropTicks(world)`, to the spider's next drop; `standingRiseMps(world, room)` and `waterNext(world,
+- `timing.ts`: `spiderDropTicks(world)`, the least wait from a return to the spider's next drop; `standingRiseMps(world, room)` and `waterNext(world,
   surfaceYM, eyesYM, gainedM, riseMps)`, a room's water one tick on; `cueTimesInTicks`, `beatTicks`, `changeTicks(world, act)`:
   the swarm's, the tap's, the stand-off's and a mechanism's times; `beginsWalk(world, before)`: the one tick for the cues of the start.
 - `words.ts`: `wordsPlace(numbers, thing, eyes, atShutWay)`, where the words of a dropped thing stand.

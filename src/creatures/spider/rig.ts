@@ -55,6 +55,8 @@ export interface SpiderSlot {
   from: Carry;
   /** The tick at which it drops out of the webs after a set-back; -1 where no drop is set. */
   dropAt: number;
+  /** Set while it waits up in the webs that have strained, for a walker who stands nearer than the fight's distance to where it lands (kit/addenda/008, rule 10). Left out otherwise. */
+  waits?: true;
   /** True for a rear the spider began by itself, after it stood off and no hit came. */
   own: boolean;
   /** True for a strike that gets the walker if he is in reach as it lands. */
@@ -152,6 +154,10 @@ export interface SpiderNumbers {
   followOver01: number;
   /** For each leg: how many ticks after the body it starts into a change of pose. */
   legLagTicks: number[];
+  /** How many ticks after the body the abdomen starts into a change of pose. */
+  abdomenLagTicks: number;
+  /** How far the abdomen swings past its place when it has come to it, as a share of its way there. */
+  abdomenOver01: number;
   /** The table's own names for what starts each action. */
   states: { webs: string; rears: string; opening: string; fallen: string };
   /** The two acts of the table that are done to the spider, which its system reports: the row's id, its words, and the tools it asks for in a hand. */
@@ -281,6 +287,8 @@ export function spiderNumbers(world: World): SpiderNumbers {
     fangWorkApart01: n('fangWorkApart01'),
     followOver01: n('followOver01'),
     legLagTicks: numbersOf(b, SPIDER, 'legLagSeconds', SIDES * PAIRS).map((seconds) => Math.round(seconds * config.clock.tickHz)),
+    abdomenLagTicks: Math.round(n('abdomenLagSeconds') * config.clock.tickHz),
+    abdomenOver01: n('abdomenOver01'),
     states: { webs: stateOf(SPIDER_DOES.drops), rears: stateOf(SPIDER_DOES.rears), opening: stepBack.to, fallen: stateOf(SPIDER_DOES.falls) },
     hit: { act: hitAct.id, verb: hitAct.verb, thing: hitAct.thing ?? fail('the hit names no thing.'), tools: hitAct.needs?.inHand ?? [] },
     light: { act: lightAct.id, verb: lightAct.verb, thing: lightAct.thing ?? fail('the light names no thing.'), tools: lightAct.needs?.inHand ?? [] },
@@ -293,6 +301,8 @@ export function spiderNumbers(world: World): SpiderNumbers {
   if (!(numbers.followOver01 >= 0 && numbers.followOver01 < 1)) fail('creatures.spider.build.followOver01: a raised leg is to swing past its place by a share of its way, from nothing to less than the whole.');
   if (numbers.strikeOutTicks + numbers.strikeHoldTicks >= numbers.strikeTicks) fail('creatures.spider.build: the strike\'s way out and its hold are to be shorter than the strike.');
   if (!(Math.max(...numbers.legLagTicks) < numbers.rearRiseTicks)) fail('creatures.spider.build: the leg that lags most is to start into the rise of a rear before the rise is over.');
+  if (!(numbers.abdomenLagTicks >= 0 && numbers.abdomenLagTicks < numbers.rearRiseTicks)) fail('creatures.spider.build.abdomenLagSeconds: the abdomen is to start into the rise of a rear no sooner than the body and before the rise is over.');
+  if (!(numbers.abdomenOver01 >= 0 && numbers.abdomenOver01 < 1)) fail('creatures.spider.build.abdomenOver01: the abdomen is to swing past its place by a share of its way, from nothing to less than the whole.');
   if (numbers.rearRiseTicks > numbers.rearTicks) fail('creatures.spider.build: the rise is to be no longer than the rear.');
   made.set(world, numbers);
   return numbers;
@@ -318,12 +328,11 @@ export function followThrough(x: number, over01: number): number {
 }
 
 /**
- * How late the abdomen starts into a change of pose, as a share of the change: as late as the leg that lags most
- * starts into the rise of a rear. The config holds no number of its own for it (a key is added only where the lead
- * names it: the note of Dec 3, 2026, 5:30 AM MT), so it goes by the legs'.
+ * How late the abdomen starts into a change of pose, as a share of the rise of a rear: by a number of its own
+ * (`creatures.spider.build.abdomenLagSeconds`, named by the lead's note of Dec 3, 2026, 6:46 AM MT), and by no leg's.
  */
 export function abdomenLate01(n: SpiderNumbers): number {
-  return Math.max(...n.legLagTicks) / n.rearRiseTicks;
+  return n.abdomenLagTicks / n.rearRiseTicks;
 }
 
 /**
@@ -340,7 +349,7 @@ function blend(a: Carry, b: Carry, t: number, ticks: number, n: SpiderNumbers, f
   };
   return {
     aheadM: mix(a.aheadM, b.aheadM, k), upM: mix(a.upM, b.upM, k), pitchDeg: mix(a.pitchDeg, b.pitchDeg, k), rollDeg: mix(a.rollDeg, b.rollDeg, k),
-    abdomenDeg: mix(a.abdomenDeg, b.abdomenDeg, followThrough(t / ticks, n.followOver01)) + (b.pitchDeg - a.pitchDeg) * (followThrough(t / ticks - abdomenLate01(n), n.followOver01) - k),
+    abdomenDeg: mix(a.abdomenDeg, b.abdomenDeg, followThrough(t / ticks, n.abdomenOver01)) + (b.pitchDeg - a.pitchDeg) * (followThrough(t / ticks - abdomenLate01(n), n.abdomenOver01) - k),
     life01: mix(a.life01, b.life01, k), fangDeg: mix(a.fangDeg, b.fangDeg, k),
     lift: a.lift.map((x, leg) => mix(x, b.lift[leg], legK(leg))),
     held: a.held.map((x, leg) => mix3(x, b.held[leg], legK(leg))),
@@ -566,6 +575,8 @@ export function spiderPose(slot: SpiderSlot, tick: number, world: World): Spider
   const pieces = bodyPieces(p, q, abdomenDeg, n);
   // In the webs and in the drop the feet hang under the body: drawn up and in, and let down to the floor as it lands.
   const letOf = (leg: number): number => (slot.action === 'drop' ? letDown(n, tick - slot.since, leg) : 0);
+  // No knee goes past its limits: the rig keeps them itself, and a foot they do not let a leg reach is missed, in the open.
+  const knee = { minDeg: n.kneeMinDeg, maxDeg: n.kneeMaxDeg };
   const legs: LegPose[] = [];
   for (let leg = 0; leg < SIDES * PAIRS; leg += 1) {
     const side = leg < PAIRS ? -1 : 1;
@@ -576,7 +587,7 @@ export function spiderPose(slot: SpiderSlot, tick: number, world: World): Spider
     const g = inAir ? null : gaitFoot(slot.feet[leg], tick, n);
     const lift = carry.lift[leg];
     if (g && lift <= 0) {
-      legs.push({ hip, foot: g, planted: slot.feet[leg].began < 0, ...solveLeg(hip, g, n.upperM, n.lowerM, out) });
+      legs.push({ hip, foot: g, planted: slot.feet[leg].began < 0, ...solveLeg(hip, g, n.upperM, n.lowerM, out, knee) });
       continue;
     }
     // A foot in the air: where the pose asks it, moved out to its own side by `outM` of the body's own frame.
@@ -595,14 +606,14 @@ export function spiderPose(slot: SpiderSlot, tick: number, world: World): Spider
     // No leg goes into the spider's own body: a foot in the air whose lower leg would lie in it is moved out until the leg is clear.
     let outM = 0;
     let foot = footAt(outM);
-    let solved = solveLeg(hip, foot, n.upperM, n.lowerM, out);
+    let solved = solveLeg(hip, foot, n.upperM, n.lowerM, out, knee);
     for (let i = 0; i < CLEAR_TRIES; i += 1) {
       let deep = -Infinity;
       for (let k = 0; k <= LEG_PIECES; k += 1) deep = Math.max(deep, insideBodyM(pieces, mix3(solved.knee, solved.tip, k / LEG_PIECES), n.legThickM / 2));
       if (deep <= 0) break;
       outM += deep + n.legThickM / 2;
       foot = footAt(outM);
-      solved = solveLeg(hip, foot, n.upperM, n.lowerM, out);
+      solved = solveLeg(hip, foot, n.upperM, n.lowerM, out, knee);
     }
     legs.push({ hip, foot, planted: false, ...solved });
   }

@@ -13,7 +13,7 @@
 import { FixedClock } from '../core/clock.ts';
 import { finalSize, type PageConfig, type PageData } from '../core/page-config.ts';
 import { FrameRenderer, type DrawableScene } from '../core/renderer.ts';
-import { STANDIN_VIEWS, StandInWorld } from '../core/standins.ts';
+import { SESSION_COLOUR, STANDIN_VIEWS, StandInWorld } from '../core/standins.ts';
 import { isTierName, samplesOf, shutterSeconds, type TierName } from '../core/sampler.ts';
 import { nearest, presetList, START_PRESET, type Preset } from './presets.ts';
 import { wordsNumbers } from '../core/words.ts';
@@ -346,8 +346,11 @@ export async function startShowcase(o: StartOptions): Promise<void> {
   const headsetNow = (): Record<string, unknown> => ({
     name: 'headset', used: headset!.touched, inSession: session !== null, frames: headset!.frames,
     drawnInto: sessionShown.frames > 0, framesDrawn: sessionShown.frames, passes: [...sessionShown.passes],
+    colour: SESSION_COLOUR,
     way: HEADSET_WAY, turn: headset!.turn, turnWord: `${TURN_WORD}=${TURNS.join('|')}`,
   });
+  /** How many of an eye's most frequent colours headsetEyes() names. No setting: what a test reads. */
+  const EYE_COLOURS = 12;
   const eyesAsked: ((eyes: Record<string, unknown>) => void)[] = [];
   /** One frame of the session, after the device was read: the ticks of real time, then the picture, each eye. */
   const sessionFrame = (elapsedSeconds: number): void => {
@@ -368,13 +371,18 @@ export async function startShowcase(o: StartOptions): Promise<void> {
           gl.readPixels(x, y, w, h, gl.RGBA, gl.UNSIGNED_BYTE, rgba);
           let drawn = 0;
           let mark = 0x811c9dc5;
+          const counted = new Map<number, number>();
           for (let i = 0; i < rgba.length; i += 4) {
             if (rgba[i] + rgba[i + 1] + rgba[i + 2] > 0) drawn += 1;
             for (let c = 0; c < 3; c += 1) mark = Math.imul(mark ^ rgba[i + c], 0x01000193) >>> 0;
+            const colour = (rgba[i] << 16) | (rgba[i + 1] << 8) | rgba[i + 2];
+            counted.set(colour, (counted.get(colour) ?? 0) + 1);
           }
+          // The colours that fill most of the eye, as the layer holds them: red, green, blue of 255, and how many pixels.
+          const colours = [...counted.entries()].sort((p, q) => q[1] - p[1] || p[0] - q[0]).slice(0, EYE_COLOURS).map(([c, n]) => [c >> 16, (c >> 8) & 255, c & 255, n]);
           // Where the eye stands in the world, as it was drawn: the device's head pose of this frame, on the rig.
           const m = eye.matrixWorld.elements;
-          return { part: [x, y, w, h], pixels: w * h, drawn, mark: mark.toString(16), at: [m[12], m[13], m[14]] };
+          return { part: [x, y, w, h], pixels: w * h, drawn, mark: mark.toString(16), colours, at: [m[12], m[13], m[14]] };
         });
         const answer = { eyes, passes: [...sessionShown.passes], framesDrawn: sessionShown.frames, tick: run!.tick };
         for (const resolve of eyesAsked.splice(0)) resolve(answer);
