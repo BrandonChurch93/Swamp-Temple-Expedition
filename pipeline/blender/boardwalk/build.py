@@ -495,7 +495,13 @@ def cut_stems(s, part, stems, c, ax, w, door):
                 # It topples ahead, towards the break, and stays on the planks.
                 # The blade flings it ahead as it cuts: no farther than the planks reach before the break.
                 flung = clamp(r.uniform(*Mv['flungM']), 0.0, max(0.0, to_break - ln - Mv['edgeM']))
-                rest = foot + ax * (side * min(0.0, half - Mv['edgeM'] - abs(x))) + fwd * flung; spread = math.radians(r.uniform(-Mv['spreadDeg'], Mv['spreadDeg']))
+                # Where its foot comes to lie across the planks: strewn to either side of where it hung, from a stream of its own, never past the planks' edge.
+                rs = rng_for(f"{s['name']}:strewn:{k}"); room = half - Mv['edgeM']; across = clamp(clamp(x, -room, room) + rs.uniform(-Mv['strewM'], Mv['strewM']), -room, room)
+                rest = foot + ax * (across - x) + fwd * flung; spread = math.radians(r.uniform(-Mv['spreadDeg'], Mv['spreadDeg']))
+                # Its far end comes to lie anywhere across the planks, so that the lengths cross each other and do not lie side by side
+                # (the draw above stays, unused, so that every number drawn after it is the one of the takes before).
+                turn = math.asin(clamp((rs.uniform(-room, room) - across) / max(ln, 1e-6), -1.0, 1.0)); lim = math.radians(Mv['spreadDeg'])
+                spread = clamp(turn, -lim, lim) * (1.0 if (Quaternion(up, 0.1) @ fwd).dot(ax) > 0 else -1.0)
                 for attempt in range(12):
                     h = Quaternion(up, spread) @ fwd
                     if abs((rest + h * ln - c).dot(ax)) < half - Mv['edgeM']: break
