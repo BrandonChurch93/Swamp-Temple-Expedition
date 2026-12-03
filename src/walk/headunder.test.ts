@@ -30,11 +30,11 @@ const unit = allStates(table).find((s) => s.id === duck.from)!.unit;
 const POOL = { floorM: 40, deepM: 1, sheetM: 0.02, fromM: 2, alongM: 10, acrossM: 10, lowM: 0.2 } as const;
 
 /** The pool: a flat floor at the preset of the unit, water over all of it from `fromM` behind him on, or none. With `hole`, a place for the state under the water where he stands. */
-function pool(how: { hole?: boolean } = {}): { world: World; start: WorldState; surfaceYM: number } {
+function pool(how: { hole?: boolean; deepM?: number } = {}): { world: World; start: WorldState; surfaceYM: number } {
   const first = makeWorld(sources, []);
   const made = makeState(first, seed, unit);
   const [x, y, z] = made.walker.feet;
-  const surfaceYM = y + POOL.deepM;
+  const surfaceYM = y + (how.deepM ?? POOL.deepM);
   // Behind him, so that the first ticks stand on dry ground: one tick of a walk back shows which way that is.
   const dry = makeWorld(sources, [idleSystem('floor', flatFloor({ x, y, z }, POOL.floorM))]);
   const back = stepState(dry, makeState(dry, seed, unit), { ...stillInputs(dry), move: { forward: -1, right: 0, run: false } }).state.walker.feet;
@@ -148,6 +148,23 @@ describe('the head under the water: one place, told by the walker\'s eyes', () =
     let s = p.start;
     expect(s.walker.depthM).toBe(0);
     for (let i = 0; i < 30; i += 1) { s = stepped(p.world, s, 0, POOL.lowM); expect(s.walker.table.at, `tick ${s.tick}`).toBe(duck.from); }
+  });
+
+  it('a sheet of water whose surface lies at the floor he stands on wets nobody: he walks, and no head goes under it', () => {
+    // The least a number of that size can be over the floor: a sheet at the floor's own height, as a sum of the layout's numbers leaves it.
+    const y = pool().start.walker.feet[1];
+    const p = pool({ deepM: Math.max(1, Math.abs(y)) * Number.EPSILON });
+    expect(p.surfaceYM).toBeGreaterThan(y);
+    let s = p.start;
+    const backM = POOL.fromM + 1;
+    for (let i = 0; i < Math.ceil((backM / sources.config.walk.walkSpeedMps) * sources.config.clock.tickHz); i += 1) {
+      s = stepped(p.world, s, -1, POOL.lowM);
+      expect(s.walker.waterYM, `tick ${s.tick}`).toBeNull();
+      expect(s.walker.depthM).toBe(0);
+      expect(s.walker.gait).toBe('walk');
+      expect(s.walker.table.at).toBe(duck.from);
+    }
+    expect(Math.hypot(s.walker.feet[0] - p.start.walker.feet[0], s.walker.feet[2] - p.start.walker.feet[2])).toBeGreaterThan(POOL.fromM);
   });
 
   it('a walker under the water who walks out of it has his head up at the tick his feet leave it', () => {

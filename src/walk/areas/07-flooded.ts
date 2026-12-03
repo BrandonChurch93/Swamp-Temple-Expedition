@@ -11,7 +11,9 @@ export function flooded(b: AreaBuilder): void {
   // The state of the room is the count of catches that hold, none to all. No ring has a state of its own:
   // it runs back into its head when the hand lets go, right or wrong.
   // The first ring is under the surface: its pull leaves the walker under the water, and he rises with one catch held.
-  const foot = b.state('foot', 'at the foot of the stair, waist-deep, at the kerb of the pool; no catch holds');
+  // The path's first point is on the stair, where the water starts. Made by a preset, the state stands where its words hold:
+  // at the path's first stop in the water, on the wading ledge at the foot of the stair (the lead's call of Dec 3, 2026, 5:44 AM MT).
+  const foot = b.state('foot', 'at the foot of the stair, waist-deep, at the kerb of the pool; no catch holds', { stop: b.stopInWater() });
   const under = b.state('under', 'at the kerb, the head under the water; no catch holds', { at: foot });
   const under1 = b.state('under1', `the head still under the water; 1 of the ${n} catches holds`, { at: foot });
   const holds = [under];
