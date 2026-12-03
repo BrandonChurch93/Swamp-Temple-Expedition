@@ -409,6 +409,31 @@ describe('the world on the page', () => {
     expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
   });
 
+  test('the set-back points are presets by the names the walk gives them: listed, built, taken from the address and named by a take', async () => {
+    // The names, from the walk's own code and the repo's sources: none is written here. The walk's code is loaded
+    // here and not at the head of the file, so that this file starts as light as it did.
+    const { readWalkSources } = await import('../../src/walk/sources-node.ts');
+    const { makeWorld, setBackPresets } = await import('../../src/walk/state.ts');
+    const names = setBackPresets(makeWorld(readWalkSources(ROOT), [])).map((b) => b.name);
+    expect(names.length).toBeGreaterThan(0);
+    const [first, last] = [names[0], names[names.length - 1]];
+    const { page, said } = await worldPage({ preset: last });
+    const got = await page.evaluate(async (name) => {
+      const s = window.showcase;
+      const presets = s.info().presets;
+      const at = s.state();
+      const loaded = await s.loadTake({ preset: name, inputs: [] });
+      return { presets, at, loaded, then: s.state() };
+    }, first);
+    const listed = got.presets.filter((p) => names.includes(p.name));
+    expect(listed.map((p) => p.name)).toEqual(names);
+    expect(listed.every((p) => p.built)).toBe(true);
+    expect(got.at.preset).toBe(last);
+    expect(got.loaded).toMatchObject({ preset: first, presetBuilt: true, scene: 'world' });
+    expect(got.then.preset).toBe(first);
+    expect(said.filter((line) => line.includes('is not a preset'))).toEqual([]);
+  });
+
   test('a frame of a run of a list of inputs is drawn from the state at its tick: in any order, and frame B after frame A equals B on a fresh load', async () => {
     const [A, B] = [20, 100];
     const first = await worldPage();

@@ -115,11 +115,6 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     if (Number.isInteger(n) && n >= 0 && n <= 0xffffffff) seed = n;
     else note(`seed "${params.get('seed')}" is not a whole number from 0 to 4294967295; using the config's seed ${config.seed}.`);
   }
-  const lookSample = Object.entries(config.units).find(([, u]) => u.lookSample)?.[0] ?? null;
-  const presets: Preset[] = presetList(Object.keys(config.units), lookSample);
-  const presetAsked = nearest(params.get('preset'), presets.map((p) => p.name), 'start');
-  if (presetAsked.repaired) note(`preset "${params.get('preset')}" is not a preset; using "${presetAsked.value}".`);
-  let preset = presetAsked.value;
   const stats = mode !== 'capture' && params.has('stats') && params.get('stats') !== '0';
 
   const canvas = document.getElementById('view') as HTMLCanvasElement | null;
@@ -135,6 +130,12 @@ export async function startShowcase(o: StartOptions): Promise<void> {
   // a thing to draw; capture and probe keep the heavy test scene unless the address asks for the world.
   const visitorMode = mode === 'live' || mode === 'autopilot';
   const seam: WorldSeam | null = o.loadWorld ? await o.loadWorld() : null;
+  // The presets: the config's units, and the set-back points by the names the state's own code gives them.
+  const lookSample = Object.entries(config.units).find(([, u]) => u.lookSample)?.[0] ?? null;
+  const presets: Preset[] = presetList(Object.keys(config.units), lookSample, seam ? seam.setBacks : []);
+  const presetAsked = nearest(params.get('preset'), presets.map((p) => p.name), 'start');
+  if (presetAsked.repaired) note(`preset "${params.get('preset')}" is not a preset; using "${presetAsked.value}".`);
+  let preset = presetAsked.value;
   const sceneAsked = params.get('scene');
   let drawsWorld = seam !== null && visitorMode && seam.drawings.length > 0;
   if (sceneAsked === 'world') {

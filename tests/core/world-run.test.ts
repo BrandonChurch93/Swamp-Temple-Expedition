@@ -5,7 +5,7 @@ import { walkSeam } from '../../src/capture/walked.ts';
 import { checkWritten, drawAll, gatherDrawings, WorldRun, type WrittenInput } from '../../src/capture/world.ts';
 import type { TickInputs, WorldState } from '../../src/walk/contract.ts';
 import { readWalkSources } from '../../src/walk/sources-node.ts';
-import { makeWorld, stillInputs } from '../../src/walk/state.ts';
+import { makeWorld, SET_BACK_PRESET, setBackPresets, stillInputs } from '../../src/walk/state.ts';
 import { smallWorld, UNREAD_WORLD, type SmallPart } from './small-world/small-world.ts';
 import { BOX, smallSources, smallSystem } from './small-world/system.ts';
 
@@ -177,5 +177,19 @@ describe('the seam over the walk', () => {
     expect(seam.presetBuilt('start')).toBe(true);
     expect(small(seam.make(config.seed, units[0])).taken).toBe(true);
     expect(seam.drawings).toEqual(['small']);
+  });
+
+  it('hands over the set-back points as presets, by the names the walk gives them, and each makes the state at its point', () => {
+    const backs = setBackPresets(world);
+    expect(backs.length).toBeGreaterThan(0);
+    expect(seam.setBacks.map((b) => b.name)).toEqual(backs.map((b) => b.name));
+    for (const { name, row } of backs) {
+      expect(name.startsWith(`${SET_BACK_PRESET}.`)).toBe(true);
+      expect(seam.setBacks.find((b) => b.name === name)?.what).toContain(row.id);
+      expect(seam.presetBuilt(name)).toBe(true);
+      const state = seam.make(config.seed, name);
+      expect(state.preset).toBe(name);
+      expect([state.walker.rig.p[0], state.walker.rig.p[2]]).toEqual([row.point[0], row.point[2]]);
+    }
   });
 });

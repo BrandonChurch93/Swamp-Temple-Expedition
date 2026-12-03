@@ -17,6 +17,8 @@ export interface WorldSeam<S = unknown, I = unknown> {
   readonly drawings: readonly string[];
   /** True where the state behind a preset's name exists. */
   presetBuilt(preset: string): boolean;
+  /** The presets of the set-back points, by the names the state's own code gives them, in its order. */
+  readonly setBacks: readonly { name: string; what: string }[];
   /** The whole state, from a seed and a preset. */
   make(seed: number, preset: string): S;
   /** One tick: the state after it and what happened in it. It never changes the state it was given. */

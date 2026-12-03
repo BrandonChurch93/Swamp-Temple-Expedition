@@ -1,7 +1,8 @@
 // The presets (kit/05-ARCHITECTURE.md, The state): the named states the walk can enter by. An address
 // may name one. A bad value is repaired to the nearest good one with a console note; it never fails a visitor.
-// Until the walk stands, every preset is a name only: `built` says so, and the frame interface draws
-// the stand-in scene for all of them.
+// A preset is a name only until the state behind it exists: `built` says which, from the seam to the one
+// state (./world.ts). The set-back points come from the walk, by the names it gives them, where the page
+// has a state; a page with none lists none.
 
 export interface Preset {
   name: string;
@@ -10,8 +11,8 @@ export interface Preset {
   built: boolean;
 }
 
-/** The names, from the config's units. The set-back points join when the walk builds them (src/walk/). */
-export function presetList(units: readonly string[], lookSample: string | null): Preset[] {
+/** The names: from the config's units, and the set-back points as the walk names them (the seam's `setBacks`), last. */
+export function presetList(units: readonly string[], lookSample: string | null, setBacks: readonly Pick<Preset, 'name' | 'what'>[] = []): Preset[] {
   const list: Preset[] = [{ name: 'start', what: 'the start: the landing', built: false }];
   for (const unit of units) list.push({ name: unit, what: `the start of the unit ${unit}`, built: false });
   if (lookSample) {
@@ -19,6 +20,7 @@ export function presetList(units: readonly string[], lookSample: string | null):
     list.push({ name: `${lookSample}.after`, what: 'the look sample after the walker\'s work on it', built: false });
   }
   list.push({ name: 'escape.start', what: 'the start of the escape', built: false });
+  for (const back of setBacks) if (!list.some((p) => p.name === back.name)) list.push({ name: back.name, what: back.what, built: false });
   return list;
 }
 

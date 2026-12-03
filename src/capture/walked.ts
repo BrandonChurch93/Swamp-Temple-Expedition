@@ -6,7 +6,7 @@ import type { ColliderPicture } from '../core/standins.ts';
 import type { PageConfig } from '../core/page-config.ts';
 import type { Pose, Shape, System, TickInputs, World, WorldState } from '../walk/contract.ts';
 import type { WalkSources } from '../walk/sources.ts';
-import { makeState, makeWorld, movingOf, stepState, stillInputs } from '../walk/state.ts';
+import { makeState, makeWorld, movingOf, setBackPresets, stepState, stillInputs } from '../walk/state.ts';
 import { gatherSystems } from '../walk/systems.ts';
 import { drawAll, gatherDrawings, type WorldSeam } from './world.ts';
 
@@ -82,6 +82,8 @@ export function walkSeam(world: World, drawings: readonly FolderDrawing[], optio
       }
       return built.get(preset) as boolean;
     },
+    // The names are the walk's (setBackPresets, src/walk/state.ts): none is written here.
+    setBacks: setBackPresets(world).map(({ name, row }) => ({ name, what: `the set-back point of ${row.id}: the walker as he is put back to ${row.to}` })),
     make: (seed, preset) => makeState(world, seed, preset),
     step: (state, inputs) => stepState(world, state, inputs),
     still: () => stillInputs(world),
