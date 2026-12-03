@@ -3,13 +3,17 @@
 // line of its pass crosses the walker's path and the built body is wider than its rough solid, so this is held by
 // times and not by places (the lead's words of Dec 3, 2026, 11:35 and 11:58 AM MT): the performer's whole take is
 // played from its start through the pass, and at every tick the skin as the rig poses it is measured against the
-// walker's body. While it glides the rig lays the legs back along the flanks; with the legs left at the file's rest
-// the same play has the skin in the walker's body. What the measure reads from the file is held to the test's own
-// reading of it. Each check is shown once failing on a broken copy of what it guards.
+// walker's body. While it glides the rig lays the legs back along the flanks. What that is worth is measured beside
+// the animal itself and not by where a play has the walker stand: since addendum 009 the performer holds the
+// layout's stop on the deck while the pass goes by, so his play no longer comes near the legs (tools_builder's run
+// of Dec 3, 2026, 4:08 PM MT). Over a net of standing places round one gliding animal a walker's body is met by the
+// legs at the file's rest where the legs laid back leave him clear. What the measure reads from the file is held to
+// the test's own reading of it. Each check is shown once failing on a broken copy of what it guards.
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
 import type { Vec3, WorldState } from '../../src/walk/contract.ts';
+import { add, turned } from '../../src/creatures/math.ts';
 import { slotOf } from '../../src/walk/state.ts';
 import { buildOf } from '../../src/perform/numbers.ts';
 import { worldOf } from '../../src/perform/perform-node.ts';
@@ -41,8 +45,8 @@ const EVERY = 16;
 interface Least { clearM: number; tick: number }
 const lesser = (was: Least | null, clearM: number | null, tick: number): Least | null => (clearM !== null && (was === null || clearM < was.clearM) ? { clearM, tick } : was);
 
-/** What the play through the pass gave: the least as posed, the least with the legs at rest, what the watch for a play gave, the ticks played, and where an early answer was more than the true one. */
-const seen: { posed: Least | null; rest: Least | null; watched: Least | null; names: Set<string>; ticks: number; over: string[]; overBroken: number; passTicks: number } = { posed: null, rest: null, watched: null, names: new Set(), ticks: 0, over: [], overBroken: 0, passTicks: 0 };
+/** What the play through the pass gave: the least as posed, what the watch for a play gave, the ticks played, and where an early answer was more than the true one. */
+const seen: { posed: Least | null; watched: Least | null; names: Set<string>; ticks: number; over: string[]; overBroken: number; passTicks: number } = { posed: null, watched: null, names: new Set(), ticks: 0, over: [], overBroken: 0, passTicks: 0 };
 const END = new Error('the pass is over');
 
 beforeAll(() => {
@@ -60,7 +64,6 @@ beforeAll(() => {
       if (slot.beat === pass) seen.passTicks += 1;
       const clearM = skinClearM(world, state, skin);
       seen.posed = lesser(seen.posed, clearM, state.tick);
-      seen.rest = lesser(seen.rest, skinClearM(world, state, skin, legsAtRest), state.tick);
       for (const row of watch(state)) { seen.names.add(row.creature); seen.watched = lesser(seen.watched, row.clearM, state.tick); }
       if (state.tick % EVERY === 0 && clearM !== null) {
         const true_ = skinClearM(world, state, whole) as number;
@@ -70,6 +73,31 @@ beforeAll(() => {
     });
   } catch (stop) { if (stop !== END) throw stop; }
 }, PLAY_MS);
+
+/**
+ * Round one animal gliding on its longest line: the standing places of a net, a walker's breadth apart and as far out
+ * as the skin is long and reaches, at which a walker's body, upright through the water's height, is in the skin as
+ * the rig poses it with this record; each place named by its two steps.
+ */
+function beside(record: SpineRecord): { places: number; met: string[] } {
+  const run = n.lines.reduce((a, b) => (b.lengthM > a.lengthM ? b : a));
+  const animal: Animal = { line: n.lines.indexOf(run), alongM: n.size[2], deepM: 0 };
+  const posed = skinOf(animal, n, record);
+  const points = posedSkin(skin, posed.bones).map((p) => add(posed.pose.p, turned(posed.pose.q, p)));
+  const nose = posed.pose.p;
+  const stepM = 2 * halfM;
+  const steps = Math.ceil((skin.lengthM + skin.reachM) / stepM);
+  const met: string[] = [];
+  let places = 0;
+  for (let i = -steps; i <= steps; i += 1) {
+    for (let k = -steps; k <= steps; k += 1) {
+      places += 1;
+      const feet: Vec3 = [nose[0] + i * stepM, nose[1] - skin.lengthM, nose[2] + k * stepM];
+      if (points.some((p) => toWalkerM(p, feet, nose[1] + skin.lengthM, halfM) <= 0)) met.push(`${i}:${k}`);
+    }
+  }
+  return { places, met };
+}
 
 describe('the dressed alligator against the walker\'s body', () => {
   it('reads the skin from the file as the test\'s own reading has it: every point where the bones the rig sets carry it', () => {
@@ -106,14 +134,23 @@ describe('the dressed alligator against the walker\'s body', () => {
     expect(toWalkerM([feet[0] + halfM, feet[1] + 2 * halfM, feet[2]], feet, top, halfM)).toBeCloseTo(0, 9);
   });
 
-  it('over the pass of the performer\'s whole take the skin as the rig poses it never meets the walker\'s body; with the legs at the file\'s rest it does', () => {
+  it('over the pass of the performer\'s whole take the skin as the rig poses it never meets the walker\'s body; beside the gliding animal the legs at the file\'s rest meet a body that the legs laid back leave clear', () => {
     expect(seen.passTicks).toBeGreaterThan(0);
     expect(seen.posed).not.toBeNull();
     expect(seen.posed!.clearM).toBeGreaterThan(0);
     // The least is a measure point by point, not an early answer: those are all more than the skin is long.
     expect(seen.posed!.clearM).toBeLessThan(skin.lengthM);
-    // Broken: the legs left at rest, out to the sides: the same play has them in his body.
-    expect(seen.rest!.clearM).toBeLessThanOrEqual(0);
+    // Broken: the legs left at rest, out to the sides. Round one gliding animal the standing places are counted at
+    // which a walker's body is in the skin: with the legs at rest there are more of them, some are the legs' alone,
+    // and nowhere do the legs laid back reach a body that the legs at rest leave clear by the body's own breadth.
+    const laid = beside(body);
+    const rest = beside(legsAtRest);
+    expect(laid.places).toBe(rest.places);
+    expect(laid.met.length).toBeGreaterThan(0);
+    expect(rest.met.length).toBeGreaterThan(laid.met.length);
+    expect(rest.met.filter((place) => !laid.met.includes(place)).length).toBeGreaterThan(0);
+    // The same record twice counts the same places: the difference above is the legs' and nothing else's.
+    expect(beside(body).met).toEqual(laid.met);
   });
 
   it('gives the performer\'s checks one row for the alligator at a tick, its least the same as measured here, and none where no animal shows', () => {
