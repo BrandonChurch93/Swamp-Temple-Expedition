@@ -1,0 +1,95 @@
+// The run of `npm run look`, apart from the command line, so the tests can run it into a folder of
+// their own with a stand-in for the engine. kit/05-ARCHITECTURE.md, The helper commands.
+import { existsSync, readFileSync, writeFileSync, appendFileSync, mkdirSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { mountainTime } from './config.mjs';
+import { makeRecord, sha256Of, writeJson } from './record.mjs';
+import { pngSize } from './png.mjs';
+import { LOOK_COLUMNS, csvLine, parseLooks, lookAllowed, unitOfPart, roundOfUnit, lookFile } from './look-core.mjs';
+
+export const LOOK_TIER = 'rough';
+export const LOOK_LOG = 'out/work/looks.csv';
+
+/**
+ * Draws one look, or says why not. Returns { code, lines, record }: the exit code, what to print, and
+ * the record of the look when one was drawn.
+ *   flags    the flags of the command line
+ *   config   the config
+ *   root     the folder the paths are taken from: the repo's root, or a test's own folder
+ *   capture  what loadCapture() gave: { module, path, standIn } or { module: null, why }
+ *   read     reads a text file of the repo by its path from the root, or gives null
+ */
+export async function runLook({ flags, config, root, capture, read }) {
+  const at = (path) => join(root, path);
+  const stop = (text, code = 1) => ({ code, lines: [`look: ${text}`], record: null });
+  const ownText = (path) => { try { return readFileSync(at(path), 'utf8'); } catch { return null; } };
+
+  const part = typeof flags.part === 'string' ? flags.part : null;
+  if (!part) return stop('name the part, as in: npm run look -- --part <id>');
+
+  let unit = typeof flags.unit === 'string' ? flags.unit : null;
+  if (!unit) {
+    const parts = read('parts/PARTS.json');
+    try { unit = parts ? unitOfPart(JSON.parse(parts), part) : null; } catch { unit = null; }
+    if (!unit && config.units[part]) unit = part;
+    if (!unit) return stop(`parts/PARTS.json ${parts ? 'does not name' : 'is not there to name'} the part "${part}": give its unit with --unit <unit>`);
+  }
+  if (!config.units[unit]) return stop(`"${unit}" is not a unit of the config (${Object.keys(config.units).join(', ')})`);
+
+  const view = typeof flags.view === 'string' ? flags.view : `${unit}.test`;
+  if (!config.views[view]) return stop(`"${view}" is not a view of the config`);
+
+  const round = flags.round !== undefined ? Number(flags.round) : roundOfUnit(read('kit/PROGRESS.md'), unit);
+  if (!Number.isInteger(round) || round < 1) return stop(flags.round !== undefined ? `--round takes a whole number from 1, not "${flags.round}"` : `the Units table of kit/PROGRESS.md gives no round for ${unit}: name it with --round <n>`);
+
+  let { width, height } = config.formats.preview;
+  if (flags.size !== undefined) {
+    const m = String(flags.size).match(/^(\d+)x(\d+)$/);
+    if (!m) return stop(`--size takes <W>x<H>, not "${flags.size}"`);
+    if (Number(m[1]) > width || Number(m[2]) > height || Number(m[1]) < 16 || Number(m[2]) < 16) return stop(`a look is low-tier: at most ${width}x${height} (formats.preview), at least 16x16`);
+    width = Number(m[1]); height = Number(m[2]);
+  }
+  const diagnostic = typeof flags.diagnostic === 'string' ? flags.diagnostic : null;
+
+  const limit = config.work.tuningLooksPerPartPerRound;
+  const count = lookAllowed(parseLooks(ownText(LOOK_LOG) || ''), part, round, limit);
+  if (!count.allowed) {
+    return { code: 0, record: { drawn: false, part, unit, round, looks: count.drawn, limit }, lines: [`look: nothing drawn. The part ${part} has had its ${count.drawn} looks of round ${round} (work.tuningLooksPerPartPerRound is ${limit}). It goes to that round's review as it stands.`] };
+  }
+
+  if (!capture || !capture.module) return stop(`nothing drawn and nothing counted: the engine's capture module is not there (${capture ? capture.why : 'none given'}).`);
+
+  let session = null; let still = null;
+  try {
+    session = await capture.module.openShowcase({ mode: 'capture', width, height, tier: LOOK_TIER, query: { part, look: '1' } });
+    still = await capture.module.drawStill(session, { view, tier: LOOK_TIER, width, height, diagnostic });
+  } catch (error) {
+    if (session) { try { await session.close(); } catch { /* the first fault is the one reported */ } }
+    return stop(`nothing drawn and nothing counted: ${String(error.message || error).split('\n')[0]}`);
+  }
+  const engine = session.info ?? null;
+  await session.close();
+
+  const size = pngSize(still.png);
+  if (!size) return stop('nothing kept and nothing counted: what the engine gave is not a PNG');
+  if (size.width !== width || size.height !== height) return stop(`nothing kept and nothing counted: the engine gave ${size.width}x${size.height}, asked ${width}x${height}`);
+  const sha256 = sha256Of(still.png);
+  if (still.sha256 && still.sha256 !== sha256) return stop('nothing kept and nothing counted: the sha256 the engine named is not that of its PNG');
+
+  const file = lookFile(part, round, count.next, diagnostic);
+  mkdirSync(dirname(at(file)), { recursive: true });
+  writeFileSync(at(file), still.png);
+  const record = makeRecord('look', {
+    drawn: true, judged: false, part, unit, round, look: count.next, of: limit, view, tier: LOOK_TIER, samples: config.tiers[LOOK_TIER].samples,
+    format: { width, height }, diagnostic, seconds: still.seconds, sha256, file, drawnBy: capture.standIn ? `a stand-in (${capture.path})` : capture.path, engine,
+  });
+  writeJson(at(file.replace(/\.png$/, '.json')), record);
+  if (!existsSync(at(LOOK_LOG))) { mkdirSync(dirname(at(LOOK_LOG)), { recursive: true }); writeFileSync(at(LOOK_LOG), `${csvLine(LOOK_COLUMNS)}\n`); }
+  appendFileSync(at(LOOK_LOG), `${csvLine([mountainTime(), part, unit, round, count.next, limit, view, LOOK_TIER, width, height, diagnostic ?? '', still.seconds, sha256, file, record.code.short ?? '', record.drawnBy])}\n`);
+
+  const left = limit - count.next;
+  return { code: 0, record, lines: [
+    `look: ${part} (${unit}), round ${round}, look ${count.next} of ${limit}: ${view} at ${width}x${height}, the ${LOOK_TIER} tier${diagnostic ? `, the diagnostic view ${diagnostic} (flat colour: read it by code, do not open it)` : ''}, ${still.seconds} s. ${file}`,
+    `look: ${left === 0 ? `that was the last look of ${part} in round ${round}` : `${left} left for ${part} in round ${round}`}. A look is never a judged view.${capture.standIn ? ' Drawn by a stand-in, not by the engine.' : ''}`,
+  ] };
+}

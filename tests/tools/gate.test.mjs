@@ -42,7 +42,8 @@ function world() {
     '', '## Opener', '', '```text', 'BUILD MODE', 'Project: Swamp Temple Expedition', '```', '', 'The opener check: no difference.',
     '', '## Sound', '', '- The private sound repo (`elevenlabs.sourceRepo`): created and cloned; a test push to it succeeded.',
     '', '## Workspace record', '', '- To Brandon, attached to a delivered message: a picture was delivered.',
-    '- `npm run caps`: the largest texture is 8192.',
+    '- The browser every drawing tool starts. Its version string is read by `npm run caps`; the largest texture it draws is 8192.',
+    '- `npm run caps` (`tools/caps.mjs`): the record is `out/work/caps/caps.json`; the largest texture is 8192.',
     '- The cross-machine PSNR of the test scene: 61.2 dB between the lead and a helper.',
     '- One take made here and by a helper on its own machine: the same sha256 hash.',
     '', '## Tool record', '', '- The browser.',
@@ -165,6 +166,14 @@ describe('gate: pass, fail and not there', () => {
     expect(result.pass).toBe(false);
     expect(result.exitCode).toBe(2);
     expect(ctx.ran.some((r) => r.includes('tools/world.mjs'))).toBe(false);
+  });
+
+  it('takes the record of caps only from a line that names its file', () => {
+    const ctx = world();
+    ctx.files['kit/PROGRESS.md'] = ctx.files['kit/PROGRESS.md'].replace(/- `npm run caps` \(`tools\/caps\.mjs`\).*\n/, '');
+    const result = runGate(ctx, 0);
+    expect(lineOf(result, '`npm run caps`, its record').status).toBe(FAIL);
+    expect(lineOf(result, 'records, delivery test').status).toBe(FAIL);
   });
 
   it('runs the tests once however many lines ask for them', () => {
