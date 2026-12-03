@@ -10,6 +10,7 @@ import { FrameRenderer, type DrawableScene } from '../core/renderer.ts';
 import { isTierName, samplesOf, shutterSeconds, type TierName } from '../core/sampler.ts';
 import { nearest, presetList, type Preset } from './presets.ts';
 import { afterRest, followDisplay, stopwatch } from './realtime.ts';
+import { hostLines, readHost } from './host.ts';
 import { fittedSize, windowBuffer } from './window.ts';
 
 /** How long a window's size must rest before the buffers are made anew at it, in milliseconds. */
@@ -207,6 +208,10 @@ export async function startShowcase(o: StartOptions): Promise<void> {
 
   const viewNames = () => [...config.views, 'testscene'];
 
+  // Where the page stands: read from the browser each time it is asked, never kept and never guessed.
+  // It asks a policy object only: no headset session is started or asked for.
+  const host = () => readHost({ self: window.self, top: window.top, document: document as unknown as Parameters<typeof readHost>[0]['document'] }, config.host.xrCheck);
+
   const showcase = {
     /** Resolves to info() when everything a frame needs is loaded. Set below. */
     ready: null as unknown as Promise<Record<string, unknown>>,
@@ -220,6 +225,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
         tickHz: config.clock.tickHz,
         physicsSubsteps: config.clock.physicsSubsteps,
         format: { ...format },
+        host: host(),
         window: fillsWindow ? { fills: true, cssWidth: stage.clientWidth, cssHeight: stage.clientHeight, devicePixelRatio: window.devicePixelRatio, caps: { ...windowCaps } } : { fills: false },
         formats: { preview: { ...config.formats.preview }, sceneStill: { ...config.formats.sceneStill }, final },
         tier: { name: tier, samples: tierSamples() },
@@ -458,6 +464,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
         `frames measured: ${times.length}`,
         `seconds a frame: median ${times[Math.floor(times.length / 2)].toFixed(4)}, best ${times[0].toFixed(4)}, worst ${times[times.length - 1].toFixed(4)}`,
         `frames a second (median): ${(1 / times[Math.floor(times.length / 2)]).toFixed(1)}`,
+        ...hostLines(host()),
         `commit: ${o.build.commit ?? 'unknown'}`,
       ];
       if (el) {

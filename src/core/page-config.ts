@@ -10,6 +10,8 @@
 export interface PageConfig {
   name: string;
   seed: number;
+  /** The browser feature a headset session needs; the page asks whether it is allowed to it (src/capture/host.ts). */
+  host: { xrCheck: string };
   clock: { tickHz: number; physicsSubsteps: number; captureFps: number; maxCatchUpTicks: number };
   formats: {
     preview: { width: number; height: number; fps: number };
@@ -45,6 +47,7 @@ export const SMALLEST_SIDE = 16;
 export const PAGE_PATHS: Record<string, 'number' | 'string'> = {
   name: 'string',
   seed: 'number',
+  'host.xrCheck': 'string',
   'clock.tickHz': 'number',
   'clock.physicsSubsteps': 'number',
   'clock.captureFps': 'number',

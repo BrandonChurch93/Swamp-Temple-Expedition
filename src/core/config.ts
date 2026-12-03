@@ -73,7 +73,7 @@ export const TOP_LEVEL_KEYS = [
 
 /** The nested keys the startup checks and the engine read. A missing one is a startup failure. */
 export const REQUIRED_PATHS = [
-  'hold.liftedWords', 'repo.maxFileMb', 'repo.hostedFileMaxMb', 'quality.aim', 'quality.minimum', 'quality.hours', 'quality.pickedOn',
+  'hold.liftedWords', 'host.xrCheck', 'repo.maxFileMb', 'repo.hostedFileMaxMb', 'quality.aim', 'quality.minimum', 'quality.hours', 'quality.pickedOn',
   'review.stops', 'work.freeDiskGb', 'work.sharePsnrDb', 'work.renderProcessesPerMachine',
   'world.inventory.path', 'world.inventory.sha256', 'world.layout.path', 'world.layout.sha256',
   'walk.eyeHeightM', 'walk.bodyWidthM', 'walk.walkSpeedMps', 'walk.wadeSpeedMps',

@@ -49,6 +49,9 @@ describe('startup fails loudly on', () => {
   it('a missing nested key', () => {
     expect(codes((r) => { delete r.clock.tickHz; })).toContain('missing-key');
   });
+  it('a missing name of the browser feature a headset needs, which the page asks about', () => {
+    expect(codes((r) => { delete r.host.xrCheck; })).toContain('missing-key');
+  });
   it('a view that names a unit that does not exist', () => {
     expect(codes((r) => { r.views['gate.test'].unit = 'nowhere'; })).toContain('bad-reference');
   });
