@@ -393,7 +393,7 @@ def curtain(s, part, rng, trees):
                 rad.append(rr * (1 - (1 - cls['tipOfRadius']) * q ** 1.5) * (0.88 + 0.3 * abs(nz(kk, q * ln * 2.2, 3))))
             cut_y = DECK_Y + (r.uniform(*Cu['cutHighM']) if abs(x) < Cu['wayHalfM'] else r.uniform(*Cu['cutLowM']))
             stems.append({'key': key, 'pts': pts, 'rad': rad, 'r': rr, 'segs': cls['segs'], 'twin': (r.uniform(0.45, 0.8) if r.random() < cls['twin'] else 0.0), 'twinAt': r.uniform(0, 6.28), 'twinTurnsPerM': r.uniform(0.5, 1.4),
-                          'leafy': cls['leaves'] * (1.0 if r.random() < cls['leafyShare'] else 0.0), 'cutY': cut_y, 'material': cls.get('material', 'leafy-door-vines'), 'outward': bool(cls.get('fallsOutward'))})
+                          'leafy': cls['leaves'] * (1.0 if r.random() < cls['leafyShare'] else 0.0), 'cutY': cut_y, 'material': cls.get('material', 'leafy-door-vines'), 'outward': bool(cls.get('fallsOutward')), 'cls': cls['name'], 'x': x, 'step': cls['stepM'], 'short': cls.get('shortM')})
     for piece in ('whole', 'cut'):
         # The whole curtain is one shape. The cut one is a file of nodes: what stays still, each stub that hangs and swings, each length that falls.
         own = f'{part}#{piece}' if piece == 'whole' else f'{part}#{piece}@still'
@@ -432,6 +432,10 @@ def cut_stems(s, part, stems, c, ax, w, door):
     Cu = SH['curtain']; Mv = Cu['moves']; fall_s = CFG['units'][UNIT]['build']['cut']['fallSeconds']
     r = rng_for(s['name'] + ':moves'); to_break = Vector((door.x - c.x, 0, door.z - c.z)).length; fwd = Vector((door.x - c.x, 0, door.z - c.z)).normalized(); up = Vector((0, 1, 0))
     def shapes(own, st): return shape(own, st['material']), shape(own, Cu['cutEndMaterial']), shape(own, Cu['leafMaterial'])
+    short = set(); r_short = {}
+    for cls in Cu['classes']:
+        of = [k for k, st in enumerate(stems) if st['cls'] == cls['name'] and st['x'] * Mv['shortSide'] > 0]
+        for k in of[:cls.get('shortOnPlanks', 0)]: short.add(k); r_short[k] = rng_for(f"{s['name']}:short:{k}")
     for k, st in enumerate(stems):
         pts, rad = st['pts'], st['rad']; n = len(pts)
         keep = [i for i, p_ in enumerate(pts) if p_.y >= st['cutY']]
@@ -443,39 +447,58 @@ def cut_stems(s, part, stems, c, ax, w, door):
         NODES[own] = {'node': f'hang-{k:02d}', 'pivot': pts[0].copy(), 'p': pts[0].copy(), 'q': Quaternion(),
                       'moves': {'kind': 'swing', 'startShare': round(start, 3), 'axis': [round(v, 4) for v in axis], 'deg': round(r.uniform(*Mv['swingDeg']) * r.choice((-1, 1)), 2), 'turns': round(r.uniform(*Mv['swingTurns']), 2)}}
         if n - at < 3 or pts[at].y - pts[-1].y < Mv['leastM']: continue
-        own = f'{part}#cut@fall-{k:02d}'; vsh, ends, lsh = shapes(own, st)
-        woody(vsh, pts, rad, st, ends, torn_start=rad[at] * Cu['tornOfRadius'], only=(at, n - 1))
-        foot = pts[-1]; local = [pts[i] - foot for i in range(at, n)]; chord = local[0]; ln = chord.length
-        lr = [r_ * max(1.0, 0.95 + 1.95 * st['twin']) for r_ in rad[at:]]  # as thick as it lies: with the strand wound round it
-        x = (foot - c).dot(ax); side = 1.0 if x >= 0 else -1.0; half = w / 2
-        on_deck = abs(x) < Cu['wayHalfM'] + Mv['wayMarginM'] or r.random() < Mv['outerOnPlanks']
-        if st['outward']: on_deck = False  # a heavy length does not stay on the planks: it topples outward, off the edge
-        if on_deck:
-            # It topples ahead, towards the break, and stays on the planks.
-            # The blade flings it ahead as it cuts: no farther than the planks reach before the break.
-            flung = clamp(r.uniform(*Mv['flungM']), 0.0, max(0.0, to_break - ln - Mv['edgeM']))
-            rest = foot + ax * (side * min(0.0, half - Mv['edgeM'] - abs(x))) + fwd * flung; spread = math.radians(r.uniform(-Mv['spreadDeg'], Mv['spreadDeg']))
-            for attempt in range(12):
-                h = Quaternion(up, spread) @ fwd
-                if abs((rest + h * ln - c).dot(ax)) < half - Mv['edgeM']: break
-                spread *= 0.7
-        else:
-            # It topples outward and lies in the water beside the planks.
-            rest = foot + ax * (side * (half + r.uniform(*Mv['offEdgeM']) - abs(x))); th = math.radians(r.uniform(*Mv['outwardDeg']))
-            h = fwd * math.cos(th) + ax * (side * math.sin(th))
-        align = chord.normalized().rotation_difference(h); best = None
-        for j in range(24):
-            q = Quaternion(h, 2 * math.pi * j / 24) @ align; ys = [(q @ p_).y for p_ in local]
-            lo = min(y - r_ for y, r_ in zip(ys, lr)); hi = max(y + r_ for y, r_ in zip(ys, lr))
-            if best is None or hi - lo < best[0]: best = (hi - lo, q, lo)
-        _, q, lo = best
-        base = (DECK_Y + r.uniform(0, Mv['liftM'])) if on_deck else (WATER_Y - Mv['sunkOfRadius'] * st['r'])
-        rest = Vector((rest.x, base - lo, rest.z)); under = DECK_Y if abs(x) < half else WATER_Y
-        # Its leaves are the stem's own; one that would lie under the planks is left out.
-        leaves(lsh, pts, rad, st, only=(at + 1, n - 1), keep=(lambda V, q=q, rest=rest, foot=foot: all((q @ (Vector(v) - foot)).y + rest.y >= DECK_Y for v in V)) if on_deck else None)
-        drop = Vector((foot.x, min(foot.y, under + lr[-1]), foot.z)); share = clamp(math.sqrt(2 * max(0.0, foot.y - drop.y) / Mv['gravityMps2']) / fall_s, Mv['dropShare'][0], Mv['dropShare'][1])
-        NODES[own] = {'node': f'fall-{k:02d}', 'pivot': foot.copy(), 'p': rest, 'q': q,
-                      'moves': {'kind': 'fall', 'startShare': round(start, 3), 'dropShare': round(share, 3), 'from': [round(v, 4) for v in foot], 'drop': [round(v, 4) for v in drop]}}
+        # A stem falls as one length. A thick one that takes two strokes falls as two: the short length between the strokes
+        # onto the planks beside the walker's way, the long one under it outward. The short one draws from numbers of its own.
+        lengths = [(at, n - 1, f'fall-{k:02d}', r, None)]
+        if k in short:
+            m = max(2, round(r_short[k].uniform(*st['short']) / st['step']))
+            if at + m < n - 3: lengths = [(at, at + m, f'fall-{k:02d}-short', r_short[k], True), (at + m, n - 1, f'fall-{k:02d}', r, None)]
+        for a, b, node, r, lies_short in lengths:
+            own = f'{part}#cut@{node}'; vsh, ends, lsh = shapes(own, st)
+            woody(vsh, pts, rad, st, ends, torn=(rad[b] * Cu['tornOfRadius'] if b < n - 1 else 0.0), torn_start=rad[a] * Cu['tornOfRadius'], only=(a, b))
+            foot = pts[b]; local = [pts[i] - foot for i in range(a, b + 1)]; chord = local[0]; ln = chord.length
+            lr = [r_ * max(1.0, 0.95 + 1.95 * st['twin']) for r_ in rad[a:b + 1]]  # as thick as it lies: with the strand wound round it
+            x = (foot - c).dot(ax); side = 1.0 if x >= 0 else -1.0; half = w / 2
+            on_deck = abs(x) < Cu['wayHalfM'] + Mv['wayMarginM'] or r.random() < Mv['outerOnPlanks']
+            if st['outward']: on_deck = False  # a heavy length does not stay on the planks: it topples outward, off the edge
+            if lies_short: on_deck = True
+            if lies_short:
+                # On the planks beside the middle of the walker's way, flung ahead, lying nearly along the way: its whole girth on the planks.
+                planks = [o for o in AREA['solids'] if o['kind'] == 'platform' and abs(c.x - o['centre'][0]) < o['size'][0] / 2 and abs(c.z - o['centre'][2]) < o['size'][2] / 2]
+                edge = (planks[0]['size'][0] / 2 if planks else half); girth = max(lr); lo_x = min(max(Mv['shortClearM'], CFG['walk']['bodyWidthM'] / 2) + girth, edge - girth); hi_x = max(lo_x, edge - girth)
+                flung = clamp(r.uniform(*Mv['shortFlungM']), 0.0, max(0.0, to_break - ln - Mv['edgeM']))
+                rest = foot + ax * (side * (r.uniform(lo_x, hi_x) - abs(x))) + fwd * flung; spread = math.radians(r.uniform(-Mv['shortSpreadDeg'], Mv['shortSpreadDeg']))
+                for attempt in range(12):
+                    h = Quaternion(up, spread) @ fwd; end = (rest + h * ln - c).dot(ax) * side
+                    if lo_x - 1e-6 <= end <= hi_x + 1e-6: break
+                    spread *= 0.6
+                else: h = fwd
+            elif on_deck:
+                # It topples ahead, towards the break, and stays on the planks.
+                # The blade flings it ahead as it cuts: no farther than the planks reach before the break.
+                flung = clamp(r.uniform(*Mv['flungM']), 0.0, max(0.0, to_break - ln - Mv['edgeM']))
+                rest = foot + ax * (side * min(0.0, half - Mv['edgeM'] - abs(x))) + fwd * flung; spread = math.radians(r.uniform(-Mv['spreadDeg'], Mv['spreadDeg']))
+                for attempt in range(12):
+                    h = Quaternion(up, spread) @ fwd
+                    if abs((rest + h * ln - c).dot(ax)) < half - Mv['edgeM']: break
+                    spread *= 0.7
+            else:
+                # It topples outward and lies in the water beside the planks.
+                rest = foot + ax * (side * (half + r.uniform(*Mv['offEdgeM']) - abs(x))); th = math.radians(r.uniform(*Mv['outwardDeg']))
+                h = fwd * math.cos(th) + ax * (side * math.sin(th))
+            align = chord.normalized().rotation_difference(h); best = None
+            for j in range(24):
+                q = Quaternion(h, 2 * math.pi * j / 24) @ align; ys = [(q @ p_).y for p_ in local]
+                lo = min(y - r_ for y, r_ in zip(ys, lr)); hi = max(y + r_ for y, r_ in zip(ys, lr))
+                if best is None or hi - lo < best[0]: best = (hi - lo, q, lo)
+            _, q, lo = best
+            base = (DECK_Y + r.uniform(0, Mv['liftM'])) if on_deck else (WATER_Y - Mv['sunkOfRadius'] * st['r'])
+            rest = Vector((rest.x, base - lo, rest.z)); under = DECK_Y if abs(x) < half else WATER_Y
+            # Its leaves are the stem's own; one that would lie under the planks is left out.
+            leaves(lsh, pts, rad, st, only=(a + 1, b), keep=(lambda V, q=q, rest=rest, foot=foot: all((q @ (Vector(v) - foot)).y + rest.y >= DECK_Y for v in V)) if on_deck else None)
+            drop = Vector((foot.x, min(foot.y, under + lr[-1]), foot.z)); share = clamp(math.sqrt(2 * max(0.0, foot.y - drop.y) / Mv['gravityMps2']) / fall_s, Mv['dropShare'][0], Mv['dropShare'][1])
+            NODES[own] = {'node': node, 'pivot': foot.copy(), 'p': rest, 'q': q,
+                          'moves': {'kind': 'fall', 'startShare': round(start, 3), 'dropShare': round(share, 3), 'from': [round(v, 4) for v in foot], 'drop': [round(v, 4) for v in drop]}}
 
 def woody(vsh, pts, rad, st, ends, torn=0.0, torn_start=0.0, only=None):
     """One stem of the curtain, and the strand that winds round it where it has one. `only` names the first and last point of the length that is made."""

@@ -478,6 +478,11 @@
     "tipOfRadius": 0.75,
     "besideWay": true,
     "fallsOutward": true,
+    "shortOnPlanks": 1,
+    "shortM": [
+     0.35,
+     0.5
+    ],
     "material": "swamp-trunk-bark"
    },
    {
@@ -527,7 +532,7 @@
     "tipOfRadius": 0.35
    }
   ],
-  "classesNote": "The stems of the curtain by girth (kit/04-LOOK.md, 6: woody stems in many thicknesses, layered deep). count: how many; radiusM: at the top; segs: sides of the round; twin: the share that carries a second strand wound round it; leaves and leafyShare: how thick the leaves stand and on what share of the stems; wanderM: how far a stem strays from its line; kinks: how many knots it turns at; overDeckM: how far over the deck it ends; tipOfRadius: its girth at the tip, as a part of its top; besideWay: only beside the walker's way. fallsOutward: a cut length of the class never stays on the planks, it topples outward into the water beside them (a working choice of the build: LOOK shows one short thick length on the deck, the long ones lay as a heavy knot before the camera). material: the surface a stem of the class wears where it is not the vine's own (the thick ones wear bark).",
+  "classesNote": "The stems of the curtain by girth (kit/04-LOOK.md, 6: woody stems in many thicknesses, layered deep). count: how many; radiusM: at the top; segs: sides of the round; twin: the share that carries a second strand wound round it; leaves and leafyShare: how thick the leaves stand and on what share of the stems; wanderM: how far a stem strays from its line; kinks: how many knots it turns at; overDeckM: how far over the deck it ends; tipOfRadius: its girth at the tip, as a part of its top; besideWay: only beside the walker's way. fallsOutward: a cut length of the class never stays on the planks, it topples outward into the water beside them (a working choice of the build: LOOK shows one short thick length on the deck, the long ones lay as a heavy knot before the camera). shortOnPlanks and shortM: how many stems of the class take two strokes of the blade, and how long the length between the strokes is; that short length falls onto the planks beside the walker's way (LOOK shows one short thick length on the deck; the lead, Dec 3, 2026, 11:35 AM MT). material: the surface a stem of the class wears where it is not the vine's own (the thick ones wear bark).",
   "slantM": [
    0.1,
    0.3
@@ -580,7 +585,15 @@
    "flungM": [
     0.3,
     1.8
-   ]
+   ],
+   "shortSide": 1,
+   "shortFlungM": [
+    2.1,
+    2.5
+   ],
+   "shortSpreadDeg": 30.0,
+   "shortClearM": 0.25,
+   "shortNote": "The short length a thick stem leaves on the planks (classes, shortOnPlanks). shortSide: on which side of the way it lies, 1 to the right seen along the unit's own x, -1 to the left. shortFlungM: how far ahead of where it hung it lies. shortSpreadDeg: how far from straight ahead it may point. shortClearM: the least its skin keeps from the middle line of the way (never less than half the walker's body, walk.bodyWidthM of the config), where the planks are wide enough for it; its whole girth lies on the planks (the platform of world/layout.json under the curtain). shortFlungM is more than the blade's speed times the fall gives (units.boardwalk.build.cut.swingMps times fallSeconds): flung and rolled on, a working number towards LOOK, where the length lies well before the break."
   },
   "leafCards": true,
   "sprigEveryM": [
