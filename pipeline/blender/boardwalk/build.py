@@ -348,6 +348,26 @@ def curtain(s, part, rng, trees):
         vsh = shape(f'{part}#{piece}', 'leafy-door-vines'); r2 = rng_for(s['name'] + ':carrier')
         r0 = r2.uniform(*Cu['carrierRadiusM'])
         vine_run(vsh, trunk_at(-1), left, r2.uniform(0.3, 0.7), r0, r2); vine_run(vsh, left, right, 0.12, r0, r2, n=16); vine_run(vsh, right, trunk_at(1), r2.uniform(0.3, 0.7), r0, r2)
+        # From the curtain's top, beside the walker's way, stems swing ahead to the trunk on their side and sag across the corner of the view.
+        r4 = rng_for(s['name'] + ':ahead'); door = Vector(AREA['doors'][0]['p']) if AREA.get('doors') else c
+        for side in (-1, 1):
+            ahead = [t for t in trees if (t['centre'][0] - c.x) * side > 0 and (Vector(t['centre']) - c).dot(door - c) > 0]
+            if not ahead: continue
+            t = min(ahead, key=lambda t: (Vector(t['centre']) - c).length); tc = Vector((t['centre'][0], 0, t['centre'][2])); inward = (Vector((c.x, 0, c.z)) - tc).normalized()
+            for k in range(Cu['aheadStems']):
+                B = tc + inward * (t['size'][0] * Cu['aheadIntoTrunk']); B.y = WATER_Y + r4.uniform(*Cu['aheadOnTrunkM'])
+                A = c + ax * (side * (Cu['wayHalfM'] + r4.uniform(*Cu['aheadFromWayM']))); A.y = top - r4.uniform(0.0, 0.3)
+                vine_run(vsh, A, B, r4.uniform(*Cu['aheadSagM']), r0 * r4.uniform(0.9, 1.4), r4, strands=r4.choice((1, 2)))
+        if piece == 'cut':
+            # Chips of the cut stems on the boards under the cut.
+            r5 = rng_for(s['name'] + ':chips')
+            for k in range(Cu['chips']):
+                o = Vector((c.x + r5.uniform(-0.6, 0.6), DECK_Y + 0.004, c.z - r5.uniform(0.0, Cu['chipsUpToM']))); ya = r5.uniform(0, math.pi); ca = Vector((math.cos(ya), 0, math.sin(ya))); cb = Vector((-ca.z, 0, ca.x))
+                ln = r5.uniform(*Cu['chipM']); wd = ln * r5.uniform(0.35, 0.6); th = ln * r5.uniform(0.12, 0.25); tip = r5.uniform(0.2, 0.8)
+                def chip(u, v, w, o=o, ca=ca, cb=cb, ln=ln, wd=wd, th=th, tip=tip):
+                    taper = 1 - tip * u
+                    return tuple(o + ca * ((u - 0.5) * ln) + cb * ((v - 0.5) * wd * taper) + Vector((0, w * th * taper, 0)))
+                box(vsh, chip, nu=1, nv=1, nw=1, tile=0.5, size=(ln, wd, th))
         r3 = rng_for(s['name'] + ':strands')
         for i in range(Cu['strands']):
             u = (i + r3.uniform(0.15, 0.85)) / Cu['strands']; x = (u - 0.5) * w; thick = r3.random() < Cu['thickShare'] and abs(x) >= Cu['wayHalfM']; rr = r3.uniform(*(Cu['thickRadiusM'] if thick else Cu['strandRadiusM'])); zz = r3.uniform(-1, 1) * s['size'][2] / 2

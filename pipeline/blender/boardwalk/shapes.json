@@ -397,6 +397,26 @@
   "thickRadiusM": [
    0.055,
    0.08
+  ],
+  "aheadStems": 2,
+  "aheadOnTrunkM": [
+   2.4,
+   4.6
+  ],
+  "aheadIntoTrunk": 0.3,
+  "aheadSagM": [
+   1.1,
+   2.1
+  ],
+  "chips": 46,
+  "chipsUpToM": 3.2,
+  "chipM": [
+   0.03,
+   0.09
+  ],
+  "aheadFromWayM": [
+   0.05,
+   0.3
   ]
  },
  "reeds": {
