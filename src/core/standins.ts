@@ -8,6 +8,7 @@
 // Nothing here reads a clock or a random number: the picture is a function of what it is handed.
 import * as THREE from 'three';
 import { standInsOf, type DrawList, type PlanPoint, type Pose, type StandIn, type StandInShape, type Vec3, type Words } from './draw.ts';
+import { viewHeightDegrees } from './view-angle.ts';
 import type { DrawableScene, FrameRenderer, GradeNumbers, SampleContext } from './renderer.ts';
 
 /** The views this drawer can show beside the clean picture. */
@@ -337,7 +338,7 @@ export class StandInWorld implements DrawableScene {
     // formats.captureFovDegrees is the width of the view (addendum 005, rule 19): the height follows the picture's shape.
     const aspect = frame.width / frame.height;
     this.camera.aspect = aspect;
-    this.camera.fov = THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(this.numbers.fovWidthDegrees) / 2) / aspect));
+    this.camera.fov = viewHeightDegrees(this.numbers.fovWidthDegrees, aspect);
     this.camera.updateProjectionMatrix();
   }
 
