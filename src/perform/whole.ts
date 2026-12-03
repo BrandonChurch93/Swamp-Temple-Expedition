@@ -151,7 +151,20 @@ function squeeze(c: Ctx, done: () => boolean, run: boolean): void {
   const on = r.gap.filter((at) => r.points.indexOf(at) >= 0).slice(1);
   p.gaze = null;
   if (on.length === 0) { settle(p, r); if (!done()) onward(p, r, done, run); return; }
-  p.walk([before], { stop: true, share: slow });
+  // He comes to the gap's line from further out, clear of the end of the wall before it: along the wall as the way
+  // leads, to a stand a body's width back from where he stops before the gap and a body's width out to the side he
+  // comes from; from that stand, slowed, on a line in to where he stops before the gap.
+  const body = p.world.sources.config.walk.bodyWidthM;
+  const middle = gapPoint(p.world.sources, 0);
+  const along = Math.hypot(middle[0] - before[0], middle[2] - before[2]);
+  const [ux, uz] = [(middle[0] - before[0]) / along, (middle[2] - before[2]) / along];
+  const side = (p.feet[0] - before[0]) * -uz + (p.feet[2] - before[2]) * ux < 0 ? -1 : 1;
+  const from: Vec3 = [before[0] + (side * -uz - ux) * body, before[1], before[2] + (side * ux - uz) * body];
+  const lead = r.points.slice(r.next, Math.max(r.next, r.points.indexOf(r.gap[0])));
+  p.walk([...lead, from], { stop: true, run });
+  if (!p.until(() => done() || !p.walking, p.n.wayOnSeconds)) throw new Missed('he did not come along the wall to the gap of the round door');
+  if (done()) return;
+  p.walk([before], { stop: true, share: slow, onLine: true });
   if (!p.until(() => done() || !p.walking, p.n.wayOnSeconds)) throw new Missed('he did not come before the gap of the round door');
   if (done()) return;
   r.next = r.points.indexOf(on[on.length - 1]) + 1;
