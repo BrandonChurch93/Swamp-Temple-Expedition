@@ -200,8 +200,8 @@
         },
         "M19": {
           "body": "A massive stone slab the size of a door sinks slowly straight down into a stone floor: a deep, heavy grind of stone sliding against stone for three seconds, and once its top is under the surface, water sluices over it in a smooth strong sheet, no explosion, no air rush, no human or animal sounds",
-          "note": "The row in sound/cues.json still reads \"The slab lifts and water sluices through the gap.\" The manager's call of Dec 2, 2026, 10:26 PM MT gives the cue new words, which this prompt follows: \"The slab sinks into the floor, and water sluices over its top once it is under the surface.\" The cue list is mended by the manager's next addendum. M19 is in neither test and is not bought before that addendum.",
-          "why": "the manager's words for M19, not the row's"
+          "note": "The row in sound/cues.json now holds the manager's words for M19, by the manager's own edit (addendum 007, rule 14): \"The slab sinks into the floor, and water sluices over its top once it is under the surface.\" Before that edit the row read otherwise, and this prompt followed these words from the manager's call of Dec 2, 2026, 10:26 PM MT; it stays, word for word. M19 is on no test list and has no take. It is held until the addendum that brings Brandon's answer to the sound test, and addendum 007 lifts no hold.",
+          "why": "the row's words, which are the manager's for M19 (his call of Dec 2, 2026, 10:26 PM MT; in the row since addendum 007, rule 14)"
         }
       }
     }

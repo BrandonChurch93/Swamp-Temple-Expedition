@@ -9,6 +9,7 @@ import { areaOf, buildOf, partOf, pointAt, shapeOf, solidOf, thingOf } from '../
 import { cutBuildOf, cutRow } from '../cut.ts';
 import { reachAt } from '../reach.ts';
 import { makeState, makeWorld, movingOf, stillInputs } from '../../walk/state.ts';
+import { allActs } from '../../walk/table.ts';
 import { systems } from '../systems.ts';
 import { actsIn, bladeHand, cutFaults, drawn, fallTicks, farFrom, handAt, lastStateOf, layoutFaults, partsFaults, pathFaults, pathOf, refusedIn, SEED, sources, stateIn, swing, tableBefore, tableIn, tick, walkTo, wayStates, world } from '../../../tests/scenes/checks.ts';
 import type { TickEvent, TickInputs, Vec3, World, WorldState } from '../../walk/contract.ts';
@@ -73,6 +74,31 @@ describe('the gate', () => {
     expect(cutFaults(UNIT, (slot) => (slot as GateSlot).vines)).toEqual([]);
   });
 
+  it('hands over nothing to do at the socket while the walker is on the way back for the disc', () => {
+    // The states of the way back: where the table leads from the socket other than by the fit, until it is at the socket again.
+    const acts = allActs(world.table);
+    const back: string[] = [];
+    const open = acts.filter((a) => a.from === fit.from && a.id !== fit.id && a.to !== fit.from).map((a) => a.to);
+    while (open.length > 0) {
+      const id = open.pop() as string;
+      if (id === fit.from || back.includes(id)) continue;
+      back.push(id);
+      open.push(...acts.filter((a) => a.from === id).map((a) => a.to));
+    }
+    expect(back.length).toBeGreaterThan(0);
+    expect(back).not.toContain(fit.to);
+    const before = tableIn(fit.from);
+    const without = { ...before, tools: { ...before.tools, [fit.thing as string]: 'found' as const } };
+    for (const stateId of back) {
+      const state = stateIn(UNIT, { ...without, at: stateId });
+      expect(slotOf(state).disc, stateId).toBe('none');
+      expect(doorOf(state).stands, stateId).toBe('shut');
+      expect(reachAt(world, state).filter((r) => r.unit === UNIT && r.part === part), stateId).toEqual([]);
+    }
+    // At the socket again, with or without it: the fit is what a hand does there.
+    expect(reachAt(world, stateIn(UNIT, without)).filter((r) => r.unit === UNIT && r.part === part).map((r) => `${r.verb} ${r.thing} ${r.by}`)).toEqual([`${fit.verb} ${fit.thing} scene`]);
+  });
+
   it('has the disc, the socket and the door as the table says, at every state the route stands in', () => {
     const way = wayStates();
     const seen = new Set<string>();
@@ -100,9 +126,12 @@ describe('the gate', () => {
       const disc = things.filter((t) => t.piece === 'disc');
       expect(disc.length, stateId).toBe(wanted === 'none' ? 0 : 1);
       if (disc.length) expect([disc[0].pose.p[0], disc[0].pose.p[1]], stateId).toEqual([centre[0], centre[1]]);
-      // What a hand can do at the socket: fit it, then turn it, then nothing; each the scene's to report.
+      // What a hand can do at the socket: fit it where the fit leads from, turn it where the turn leads from, and
+      // nothing in any other state (on the way back for the disc, behind the open door); each the scene's to report.
       const reach = reachAt(world, state).filter((r) => r.unit === UNIT && r.part === part);
-      expect(reach.map((r) => `${r.verb} ${r.thing} ${r.by}`), stateId).toEqual(wanted === 'none' ? [`${fit.verb} ${fit.thing} scene`] : wanted === 'fitted' ? [`${turn.verb} ${turn.thing} scene`] : []);
+      expect(reach.map((r) => `${r.verb} ${r.thing} ${r.by}`), stateId).toEqual(stateId === fit.from ? [`${fit.verb} ${fit.thing} scene`] : stateId === turn.from ? [`${turn.verb} ${turn.thing} scene`] : []);
+      if (stateId === fit.from) expect(wanted).toBe('none');
+      if (stateId === turn.from) expect(wanted).toBe('fitted');
     });
     expect([...seen].sort()).toEqual(['fitted', 'home', 'none']);
   });

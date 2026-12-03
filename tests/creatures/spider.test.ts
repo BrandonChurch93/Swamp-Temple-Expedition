@@ -14,7 +14,7 @@ import { bodyShapes } from '../../src/creatures/reach.ts';
 import { beatOf, beatsOf, creatureOf } from '../../src/creatures/table.ts';
 import { SPIDER_PARTS, drawing } from '../../src/creatures/spider/draw.ts';
 import { SPIDER, SPIDER_DOES, spiderNumbers, spiderPose, type SpiderAction, type SpiderSlot } from '../../src/creatures/spider/rig.ts';
-import { actFaults, bodyFaults, floorFaults, limitsOf, ontoWalkerFaults, reachFaults, sameFrameFaults, slideFaults, spiderTicks } from './checks.ts';
+import { actFaults, bodyFaults, fangsShownFaults, floorFaults, jointFaults, kneesOutFaults, limitsOf, ontoWalkerFaults, reachFaults, sameFrameFaults, slideFaults, spiderTicks } from './checks.ts';
 import { ROOT, atCutWebs, fighter, hallWorld, inputsOf, run, sources, type Drive, type Tick } from './hall.ts';
 
 /** The action each line of `does` starts, by the line's first words. */
@@ -80,6 +80,16 @@ describe('the spider: the checks of the method on a legged rig', () => {
     expect(floorFaults(world, sunk, limits).join('\n')).toMatch(/the tip of leg 0 is .* mm under the floor/);
   });
 
+  it('no knee goes past its limit, at every tick of every action', () => {
+    for (const [name, r] of Object.entries(runs)) expect(jointFaults(r.world, spiderTicks(r.ticks), limits), name).toEqual([]);
+    // Broken: the body of one tick stands a leg's whole length higher over its planted feet, so that its legs are drawn straight.
+    const { world, ticks } = runs.fight;
+    const n = spiderNumbers(world);
+    const at = ticks.findIndex((t) => t.spider.action === 'standOff');
+    const lifted = spiderTicks(ticks).map((t, i) => (i !== at ? t : { ...t, spider: { ...t.spider, body: { ...t.spider.body, p: [t.spider.body.p[0], t.spider.body.p[1] + n.upperM + n.lowerM, t.spider.body.p[2]] as Vec3 } } }));
+    expect(jointFaults(world, lifted, limits).join('\n')).toMatch(/the knee of leg 0 stands at .* past its limit/);
+  });
+
   it('no leg goes into the spider\'s own body, at every tick of every action', () => {
     for (const [name, r] of Object.entries(runs)) expect(bodyFaults(r.world, spiderTicks(r.ticks), limits), name).toEqual([]);
     // Broken: the feet of one tick are asked to the middle of the body.
@@ -139,6 +149,31 @@ describe('the spider: its place in the fight (world/layout.json)', () => {
     return { fight, walker };
   }
 
+  it('rears with its knees out to the side, and shows its fangs to the walker for as long as it stands reared', () => {
+    const eyeM = sources.config.walk.eyeHeightM;
+    /** The ticks of a run at which the body rears, each with the place of the walker's eyes. */
+    const rearing = (r: Played) => r.ticks.filter((t) => t.spider.action === 'rear').map((t) => ({ tick: t.state.tick, spider: t.spider, eye: [t.state.walker.feet[0], t.state.walker.feet[1] + eyeM, t.state.walker.feet[2]] as Vec3 }));
+    for (const [name, r] of Object.entries(runs)) {
+      const n = spiderNumbers(r.world);
+      /** Of those, the ticks at which it has risen and stands reared. */
+      const reared = rearing(r).filter((t) => t.tick - t.spider.since >= n.rearRiseTicks);
+      // A walker who steps back at once is struck at before it has risen; one who stands sees it reared to the end of its rear.
+      if (name === 'caught') expect(reared.length, name).toBeGreaterThanOrEqual(n.rearTicks - n.rearRiseTicks);
+      expect(rearing(r).length, name).toBeGreaterThan(0);
+      expect(kneesOutFaults(r.world, rearing(r)), name).toEqual([]);
+      expect(fangsShownFaults(r.world, reared), name).toEqual([]);
+    }
+    const { world } = runs.caught;
+    const one = rearing(runs.caught).slice(-1);
+    const pose = spiderPose(one[0].spider, one[0].tick, world);
+    // Broken: a walker who stands behind it sees no fang.
+    const behind = one.map((t) => ({ ...t, eye: [2 * pose.p[0] - t.eye[0], t.eye[1], 2 * pose.p[2] - t.eye[2]] as Vec3 }));
+    expect(fangsShownFaults(world, behind).join('\n')).toMatch(/places measured on fang 0 are hidden from the walker's eyes/);
+    // Broken: the feet of each side are asked across to the other side of the body.
+    const crossed = one.map((t) => ({ ...t, spider: { ...t.spider, feet: t.spider.feet.map((f) => ({ ...f, p: [2 * pose.p[0] - f.p[0], f.p[1], f.p[2]] as Vec3 })) } }));
+    expect(kneesOutFaults(world, crossed).join('\n')).toMatch(/the knee of leg \d stands .* m in from its hip, not out to its side/);
+  });
+
   it('comes up the hall to its place, the layout\'s distance from the walker\'s place there, and stays', () => {
     const { fight, walker } = places();
     const n = spiderNumbers(runs.fight.world);
@@ -164,6 +199,25 @@ describe('the spider: its place in the fight (world/layout.json)', () => {
     const at = ticks.findIndex((t) => t.spider.action === 'strike');
     const broken = withFeet(ticks).map((t, i) => (i !== at ? t : { ...t, feet: spiderPose(t.spider, t.tick, world).p }));
     expect(ontoWalkerFaults(world, broken).join('\n')).toMatch(/the spider's body is 0\.000 m from the walker/);
+  });
+
+  it('stops short of its place, the fight\'s distance from a walker who stands short of his own, and rears at him from there', () => {
+    const world = hallWorld(true);
+    const n = spiderNumbers(world);
+    const ticks = run(world, atCutWebs(world, seed), MAX_TICKS, fighter(world, { hits: false, stepsBack: false, stopsShort: true }));
+    const rears = ticks.filter((t, i) => t.spider.action === 'rear' && ticks[i - 1].spider.action !== 'rear');
+    expect(rears.length).toBeGreaterThan(0);
+    /** The rears that begin nearer to the walker than the fight's distance. */
+    const tooNear = (list: readonly Tick[]): Tick[] => list.filter((t) => distFlat(t.spider.body.p, t.state.walker.feet) < n.fightGapM - 1e-9);
+    expect(tooNear(rears)).toEqual([]);
+    // He stands short of his place, so it stands short of its own, and no nearer to him than at its place it would be to his.
+    expect(distFlat(rears[0].state.walker.feet, n.walkerFight)).toBeGreaterThan(0);
+    expect(rears[0].spider.cameM).toBeLessThan(n.travelM);
+    expect(distFlat(rears[0].spider.body.p, rears[0].state.walker.feet)).toBeCloseTo(n.fightGapM, 9);
+    expect(ontoWalkerFaults(world, withFeet(ticks))).toEqual([]);
+    expect(slideFaults(world, spiderTicks(ticks), limits)).toEqual([]);
+    // Broken: a spider that goes to its place whoever stands before it.
+    expect(tooNear(rears.map((t) => ({ ...t, spider: { ...t.spider, body: { ...t.spider.body, p: n.fight } } }))).length).toBe(rears.length);
   });
 });
 

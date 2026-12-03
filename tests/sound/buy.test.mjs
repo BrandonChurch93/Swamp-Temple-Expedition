@@ -451,6 +451,41 @@ describe('the test list is not bought', () => {
     expect(ports.calls).toHaveLength(0);
   });
 
+  it('a held cue is refused in every row of the order, with Brandon\'s approval or without: no call, no row in the ledger (addendum 007, rule 14)', async () => {
+    const held = Object.keys(FACTS.heldCues);
+    expect(held.length).toBeGreaterThan(0);
+    const approved = copyOf();
+    approved.elevenlabs.soundTest.approvedWords = 'Words of approval, made up for this test.';
+    for (const id of held) {
+      const cue = cueOf(cues, id);
+      // The cue as a call of its own, with its own prompt, as rows 2 to 5 would ask for it.
+      // As a call of the test list it is stopped by the hold of the test list; as any other call, by its own.
+      for (const kind of ['model', 'list']) {
+      const call = { ...price()[0], id, take: `${id}.1`, kind, type: cue.type, seconds: cue.seconds, text: promptOf(id, 1) };
+      for (const cfg of [config, approved]) {
+        for (const rowOfOrder of el.order.map((_, i) => i + 1)) {
+          for (const calls of [[call], [...price(), call]]) {
+            const ports = fakePorts({ answers: good });
+            const res = await buy({ calls, config: cfg, cues, ports, row: rowOfOrder });
+            expect(ports.calls).toHaveLength(0);
+            expect(res.made).toBe(0);
+            expect(ports.ledger.read()).toEqual([]);
+            expect(ports.records).toEqual([]);
+            expect(res.stopped).toBe(kind === 'list' ? FACTS.testListHold : FACTS.heldCues[id]);
+          }
+        }
+      }
+      }
+      // The hold is no part of a test list, and its words say what it waits for: the addendum that
+      // brings Brandon's answer to the sound test. Addendum 007 mended the row and lifts no hold.
+      expect(el.soundTest.cues).not.toContain(id);
+      expect(el.modelTest.sounds.map((x) => x.cue)).not.toContain(id);
+      expect(FACTS.heldCues[id]).toContain(`${id} is not bought before the addendum that brings Brandon's answer to the sound test`);
+      expect(FACTS.heldCues[id]).toContain('addendum 007 lifts no hold');
+      expect(FACTS.heldCues[id]).not.toMatch(/manager's next addendum/);
+    }
+  });
+
   it('the command itself, asked to buy the list, makes no call and says why', () => {
     // A dead address stands where the way out would be, so a broken refusal cannot reach the service.
     const res = spawnSync('node', [rootPath('pipeline', 'sound', 'sound.mjs'), '--buy', 'list'], {

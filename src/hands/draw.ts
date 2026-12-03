@@ -40,12 +40,10 @@ export const drawing: FolderDrawing<HandsSlot> = {
       } else list.push(box(part, sizeOf(world, tool), thing.pose));
     }
 
-    // One line of words for each message that shows, once the config holds the engine's letter height; a message that does not show is left out.
+    // One line of words for each message that shows, at the engine's letter height; a message that does not show is left out.
     const letterHeightM = letterHeightOf(world);
-    if (letterHeightM !== null) {
-      for (const m of slot.messages) {
-        if (m.showing && m.at) list.push({ is: 'words', id: m.id, unit: HANDS, text: m.text, at: [m.at[0], m.at[1], m.at[2]], letterHeightM, why: m.why });
-      }
+    for (const m of slot.messages) {
+      if (m.showing && m.at) list.push({ is: 'words', id: m.id, unit: HANDS, text: m.text, at: [m.at[0], m.at[1], m.at[2]], letterHeightM, why: m.why });
     }
     return list;
   },

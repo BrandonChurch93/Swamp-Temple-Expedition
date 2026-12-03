@@ -13,7 +13,8 @@ import { hostname } from 'node:os';
 import { relative, resolve } from 'node:path';
 import { readConfig, readFlags, rootPath } from './lib/config.mjs';
 import { drawFrame, loadTake, openShowcase, recordOf, standInTake, writeOut } from './lib/capture.mjs';
-import { mayRecord } from './lib/preset-core.mjs';
+import { mayKeep, mayRecord } from './lib/preset-core.mjs';
+import { readToolState } from './lib/record.mjs';
 
 const SIZES = [[1280, 720], [2720, 1530], [3840, 2160]];
 const TIERS = ['rough', 'preview', 'film'];
@@ -57,7 +58,7 @@ async function main() {
       const key = `${info.hashes.commit}${info.hashes.commitDirty ? '+changes' : ''}|${session.browser.version}|${hostname()}|frame ${frame}`;
       if (result.key === null) {
         result.key = key;
-        result.record = recordOf(session, {});
+        result.record = recordOf(session, { drawnBy: readToolState() });
         result.scene = info.scene;
         if (kept && kept.key === key) {
           result.measurements = kept.measurements ?? {};
@@ -65,9 +66,10 @@ async function main() {
         } else if (kept) say('budget: the code, the browser or the machine changed since the last run: measuring everything again.');
       }
       // The budget is measured on the heavy test scene. Were the page to draw the world, its preset would have to be built.
-      await mayRecord(session, await loadTake(session, standInTake(config)), { given: false });
+      const loaded = await mayRecord(session, await loadTake(session, standInTake(config)), { given: false });
       // The first frame after a load pays for compiling the programs and sending the scene to the graphics side.
       const first = await drawFrame(session, 0);
+      await mayKeep(session, loaded, 0, { given: false });
       if (!result.load || width === SIZES[0][0]) {
         result.load = {
           pageReadySeconds: +session.loadSeconds.toFixed(3),
@@ -90,6 +92,7 @@ async function main() {
         let drawn = null;
         for (let i = 0; i < repeats; i += 1) {
           drawn = await drawFrame(session, frame + i);
+          await mayKeep(session, loaded, frame + i, { given: false });
           times.push(drawn.seconds);
         }
         result.measurements[name] = {
