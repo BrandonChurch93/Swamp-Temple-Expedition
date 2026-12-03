@@ -3,6 +3,7 @@
 // world made from the whole config, and with any one path of this list taken out they do not (src/core/draw.ts,
 // THE KEYS OF THE CONFIG A FOLDER READS). Each test here fails on a broken copy of what it guards.
 import { describe, expect, it } from 'vitest';
+import { faultsOf, type DrawList } from '../core/draw.ts';
 import type { Pose, Vec3 } from '../walk/contract.ts';
 import { configPaths as walkPaths } from '../walk/config-paths.ts';
 import type { WalkConfig, WalkSources } from '../walk/sources.ts';
@@ -84,6 +85,11 @@ describe('the keys of the config that the hands read', () => {
     const cut = cutTo(whole, both);
     expect(JSON.stringify(cut).length).toBeLessThan(JSON.stringify(whole).length);
     expect(made(cut)).toBe(all);
+    // The page holds every thing drawn to the units of the config it carries (src/core/draw.ts): the cut has the hands' unit.
+    const units = Object.keys((cut as unknown as { units: object }).units);
+    const lists = (JSON.parse(all) as [DrawList, unknown, unknown][]).map((frame) => frame[0]);
+    expect(lists.length).toBeGreaterThan(0);
+    for (const list of lists) expect(faultsOf(list, units)).toEqual([]);
   });
 
   it('are each read: with any one path carried by no list, the hands fail or make another walk', () => {
