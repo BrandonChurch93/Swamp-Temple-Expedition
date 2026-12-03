@@ -247,6 +247,16 @@ class Walk {
     const r = ((door.size as number[])[0] / 2) * 0.1;
     const beside = (sign: number, deg: number): Vec3 => [socket[0] + sign * r * Math.cos((deg * Math.PI) / 180), socket[1] + sign * r * Math.sin((deg * Math.PI) / 180), front];
     if (this.at === fit.from && this.tools[fit.thing as string] !== 'hand') {
+      // He has come without the disc. He tries the socket with empty hands first: what he carries goes where it
+      // rides, both hands close at the socket and let go there, and nothing is fitted. Then he walks back for it.
+      for (const t of this.of.table.tools) if (handsWith(this.hands, t.id).length > 0) this.stow(t.id);
+      this.go(socket, 0.7);
+      this.beat({ main: { at: beside(-1, 0), closed: false }, other: { at: beside(1, 0), closed: false } });
+      this.beat({ main: { closed: true }, other: { closed: true } });
+      this.beat({ main: { closed: false }, other: { closed: false } });
+      this.home('main', 'other');
+      expect((this.now.slots[GATE] as GateSlot).disc, 'the socket after empty hands let go at it').toBe('none');
+      expect(this.at).toBe(fit.from);
       this.fetch();
       return true;
     }
