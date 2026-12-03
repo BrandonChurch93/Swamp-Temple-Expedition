@@ -63,11 +63,11 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 
 Last tick of `npm run clock`.
 
-- Clock tick, Dec 2, 2026, 5:51 PM MT. 4 minutes added to the build time of Phase 0.
+- Clock tick, Dec 2, 2026, 6:12 PM MT. 21 minutes added to the build time of Phase 0.
 - Quality clock: 0.0 of 36.0 hours used, 36.0 left (not started: it starts when the first scene has no stand-in left in it).
 - Kept for the finished film: 18.0 hours. Free before the build team has finished: 18.0 hours.
 - Project score: none yet. Lowest scene: none yet (0 of 14 units judged).
-- Build time so far, measured only (build work has no hour cap): 0.1 hours (Phase 0: 0.1).
+- Build time so far, measured only (build work has no hour cap): 0.4 hours (Phase 0: 0.4).
 
 The file is `kit/CLOCK.json`. The kit shipped it with the quality hours and Brandon's words for them; `npm run clock` keeps those keys as they are and adds two of its own, `build` (the phase in hand and the build hours measured for each phase) and `task` (the number of the task and the machine's start mark). A tick adds the time since the tick before; it adds none at the start of a task, after a restart of the machine, or after a gap of more than 60 minutes (twice `work.statusMaxGapMinutes`), and writes down each time it added none. The script decides nothing.
 
@@ -121,7 +121,8 @@ none
 - His words on the budget and the sound test. Brandon, Dec 2, 2026, 10:42 AM MT: "I think I'm OK with a 15,000 budget each. But I think we need to have a sound test upfront probably wants the first like a couple thousand tokens are spent. They can put together videos of the sound effects and I can listen to them before proving more budget spend so I think we need like a beginning cap of like two or 3000 and then once that sounds good and as approved then they get access to the full 15,000 to finish the project." He named no single number for the first cap. 3,000 is inside his words and is what the manager told him on Dec 2, 2026; it is not his number. The opener he pastes names it, and he may change it there before he pastes (`kit/10-KICKOFF.md`, Start the build). The 15,000 is his own number (`elevenlabs.capWords`)
 - While the cap or the credits kept for his notes holds no number: no call to ElevenLabs of any kind, not even a test [HOUSE-RULES.md rule 17]
 - The sound test (`elevenlabs.soundTest`), row 1 of `elevenlabs.order`: not bought. Its planned credits and its limit are in `elevenlabs.soundTest.credits`. Brandon's approval of it: not given (`elevenlabs.soundTest.approvedWords`). Until the manager's addendum puts his words there, rows 2 to 5 are not bought
-- The private sound repo (`elevenlabs.sourceRepo`): not created. The lead creates it in Phase 0. No paid call is made until it exists and a test push to it has succeeded (`kit/12-SOUND.md`, 10. Where the sound files live)
+- The private sound repo (`elevenlabs.sourceRepo`): created Dec 2, 2026, 6:10 PM MT, by the lead, on the word of the opener's sentence that names it, as a private repo of Brandon's account: https://github.com/BrandonChurch93/Swamp-Temple-Expedition-Sound (MEASURED: GitHub reports it private). `.gitignore` held both lines before the clone. It is cloned at `audio/private/`, and `git status` in the public repo lists nothing under `audio/` (MEASURED). The lead's test push went through at the first try (commit `4163b91`: its six folders and a README, no sound file). A helper on a machine of its own cloned it and pushed a branch of its own to it (`agent/sandbox-test`, commit `94fbacf`, an empty commit; MEASURED by the helper, and read back from GitHub by the lead at 6:11 PM MT). No paid call has been made (`kit/12-SOUND.md`, 10. Where the sound files live)
+- The account, read at no cost with the saved credential "ElevenLabs" for `api.elevenlabs.io` (Dec 2, 2026, 6:10 PM MT, by the lead, one read of the subscription; the key was never printed or written): the plan is Creator and it is active (MEASURED), and the account holds more credits than the cap in force (MEASURED; the account's own count is not written in this repo). Whether a helper can make the same read is being tested (Running agents)
 - The cap is raised only by the manager's addendum, which quotes Brandon's own words approving the sound test, with their date, puts them in `elevenlabs.soundTest.approvedWords`, and in the same commit sets `elevenlabs.cap` to `elevenlabs.capAfterSoundTest`, or to another number if he names one, and with it `elevenlabs.capWords` and `elevenlabs.heldForNotes`. A model he names comes in the same way (`elevenlabs.soundModel`, `elevenlabs.soundModelWords`). If he types an approval of the sound test or a number in the build chat: log his words with their time under "Notes from Brandon", write one `FOR THE MANAGER:` line, edit no config, buy nothing on it, and keep building. If he names a model in the build chat: log his words and write the line the same way, edit no config, and buy nothing more on rows 2 to 5 of `elevenlabs.order` until the addendum; no other work waits (`kit/12-SOUND.md`, 5. Spending)
 - Sound model: `elevenlabs.soundModel`, the manager's pick (Dec 2, 2026). Brandon has named no model (`elevenlabs.soundModelWords`). The model test is part of the sound test (row 1 of `elevenlabs.order`), on both models. No row of buying waits for Brandon to choose a model. Rows 2 to 5 wait for one thing: his approval of the sound test (Review stop 2). The test's clips go to him at Review stop 2, marked A and B, with no model name. The stop asks him one thing, to approve the sound test or send notes, and the model is not a question to him. Which clip was which is told once he has answered Review stop 2, or sooner if he asks. If a clip on the model in use fails a check that the other model's clip passes: one `FOR THE MANAGER:` line, and buying goes on (`kit/12-SOUND.md`, 5. Spending). A model named by Brandon: none
 - Ledger: no calls made, 0 credits spent. The ledger file is `audio/LEDGER.csv` (`kit/12-SOUND.md`, 5. Spending)
@@ -287,7 +288,15 @@ none
 
 ## Running agents
 
-none
+Every agent goes here when it starts (AGENTS.md, Working rules). Each works on a machine of its own, was briefed from the repo with the rule on marked pictures word for word, has `work.agentWaitMinutes` (120) minutes and returns what it has at the limit, pushes to its own branch at least every `work.heartbeatMinutes` (20) minutes, and never pushes to `main`.
+
+| Agent | Started | Limit | Branch | Work | State |
+| --- | --- | --- | --- | --- | --- |
+| `engine_builder` | Dec 2, 2026, 6:08 PM MT | 8:08 PM MT | `agent/core` | Phase 0, step 8: the config loader, seeded random, the fixed clock, the sampler, the frame interface, the modes, the heavy test scene, and `build`, `test`, `still`, `budget`, `determinism` | working |
+| `tools_builder` | Dec 2, 2026, 6:08 PM MT | 8:08 PM MT | `agent/tools` | Phase 0, steps 6, 8 and 12: `caps`, `world`, `gate`, `status`, `look` | working |
+| `sandbox_tester` | Dec 2, 2026, 5:52 PM MT | done 5:56 PM MT; two short tests more from 6:10 PM MT | `agent/sandbox-test` (an empty commit in each repo) | Phase 0, step 7: what a helper on its own machine can do | the third test, the account read, is running |
+
+The helpers of the picture rounds of planning are left idle and are not used by the build (Calls by the manager, Dec 2, 2026, 5:34 PM MT).
 
 ## Rounds
 
@@ -315,6 +324,7 @@ none
 - Dec 2, 2026, 5:51 PM MT: `eeafc4f` to `main`, taken at the first try. The clock and the opening status.
 - Dec 2, 2026, 6:01 PM MT: `0629182` to `main`, taken at the first try. The pinned packages and the lockfile. It also carries the changed file of the look pick (Session log, 6:02 PM MT).
 - Dec 2, 2026, 6:02 PM MT: `20fe259` to `main`, taken at the first try. The look pick put back as approved.
+- Dec 2, 2026, 6:06 PM MT: `8dd0175` to `main`, taken at the first try. The browser launcher and the commands named.
 
 ## Session log
 
@@ -342,6 +352,9 @@ none
 - Dec 2, 2026, 6:02 PM MT: a fault of the Builder's, found and mended. At 5:54 PM MT the step that attaches a file to a message wrote into the file it was given: it added one block of 12,733 bytes (a PNG chunk named `caBX`, a record of where a picture comes from) to `references/approved/Swamp Temple Expedition - R2 A2 - 2720x1530.png`, the picture `LOOK`. Its pixels did not change (MEASURED: the decoded pixels of the two files are the same, and the picture Brandon received is the picture he picked), but its sha256 did, and the changed file went into commit `0629182` (6:01 PM MT) with the packages. Found at 6:02 PM MT, on reading that commit's list of files. Mended in the commit after it: the file is put back from commit `eeafc4f`, its sha256 is again `cf5e2a6bbf6d6eed758d03e5a0a7de0807174f9883d74aaec4c2d1fc52a2b0a6`, and all 26 pictures of `keys` match the config and `references/approved/MANIFEST.sha256` again (MEASURED, 6:02 PM MT). Commit `0629182` stays in the history with the changed file, because pushed history is never rewritten. Nothing was built from it: the one helper that had cloned by then cloned `eeafc4f`. The rule that follows is under Decisions made by the Builder.
 - Dec 2, 2026, 6:04 PM MT: the cause of the 6:02 PM MT fault is confirmed by a second file (MEASURED): the test video attached in the same message, `out/work/opening/`, changed in the same second, 5:54:03 PM MT, from 6,198,953 to 6,211,808 bytes. Attaching a file to a message writes a record into the file itself.
 - Dec 2, 2026, 6:05 PM MT: Phase 0, toward steps 8 and 13. The browser starts and draws WebGL2 in software at 3840x2160 on the lead's machine (Tool record). The commands of the architecture are named in `package.json`.
+- Dec 2, 2026, 6:08 PM MT: two build helpers started, each on a machine of its own (Running agents). The lead keeps `package.json`, `tools/lib/browser.mjs`, the clock and the records; each helper owns the files its brief names, so that no two write the same file. The two meet at one module, `tools/lib/capture.mjs`, whose three calls are fixed in both briefs.
+- Dec 2, 2026, 6:10 PM MT: Phase 0, step 7, second part. The private sound repo is created, cloned at `audio/private/`, and takes a push from the lead and from a helper (Sound). The ElevenLabs account was read at no cost: the plan is Creator (Sound).
+- Dec 2, 2026, 6:12 PM MT: status delivered, on the 6:08 PM MT wake-up.
 
 ## From planning (Dec 1, 2026)
 
