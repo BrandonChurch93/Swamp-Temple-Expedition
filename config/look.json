@@ -132,7 +132,7 @@
   },
   "fog": {
     "note": "The fog outside: a volume, thicker low over the water and thinning upward, whose density drifts as a function of the tick from the seed (kit/03-METHOD.md, Fog and sun shafts). The shafts are the sun's light in it, read from the shadow map of the canopy and the trunks.",
-    "densityPerM": 0.038,
+    "densityPerM": 0.05,
     "densityPerMNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. How much of the light the fog takes in a metre at the water, where it is thickest.",
     "lowFalloffM": 6,
     "lowFalloffMNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. The height over the water at which the low fog has thinned to about a third, in metres.",
@@ -455,9 +455,9 @@
     "mossEdgeNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. Where in the moss field moss begins; it is full 0.2 above.",
     "wetBandM": 0.35,
     "wetBandMNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The height of the dark wet band over the water line, in metres.",
-    "wetDarken01": 0.55,
+    "wetDarken01": 0.8,
     "wetDarken01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The share of its light a wet surface loses.",
-    "wetRoughness01": 0.4,
+    "wetRoughness01": 0.7,
     "wetRoughness01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The roughness of a wet surface: it shines.",
     "hollowDarken01": 0.45,
     "hollowDarken01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The share of its light a surface keeps deep in a hollow: the blue of a built model's own vertex colour says how open the skin is (1 open, 0 deep in a hollow; the lead's ruling of 9:00 AM MT, Dec 3, 2026). A surface with no vertex colour is open.",
@@ -608,9 +608,9 @@
         "glow": 0,
         "glowNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The light it gives by itself, as a share of its colour: 0 for everything but a flame and a firefly.",
         "sheetTint": [
-          1,
-          1,
-          1
+          0.5,
+          0.45,
+          0.42
         ],
         "sheetTintNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. What a maker's colour sheet is multiplied by on this surface, red, green and blue: the sheet gives the pattern, the look gives how light the surface is; 1 leaves the sheet as it is.",
         "through01": 0.35,
