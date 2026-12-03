@@ -131,6 +131,7 @@ The rows, one for each tool. Each cell is a short form of its block below, where
 - Kept sound (the bracket test): `bracket-test/M07.1.eleven_v4`, made with `eleven_v4`, Dec 3, 2026, 1:26 AM MT. Its record: `audio/records/M07.md`. The file is in the private sound repo and not in this one.
 - Kept sound (the test list): `A04.1`, made with `eleven_text_to_sound_v3`, Dec 3, 2026, 2:25 PM MT. Its record: `audio/records/A04.md`. The file is in the private sound repo and not in this one.
 - Kept sound (the test list): `A07.1`, made with `eleven_text_to_sound_v3`, Dec 3, 2026, 2:25 PM MT. Its record: `audio/records/A07.md`. The file is in the private sound repo and not in this one.
+- Kept sound (the test list): `L01.1`, made with `eleven_text_to_sound_v3`, Dec 3, 2026, 2:25 PM MT. Its record: `audio/records/L01.md`. The file is in the private sound repo and not in this one.
 
 ### Blender
 
