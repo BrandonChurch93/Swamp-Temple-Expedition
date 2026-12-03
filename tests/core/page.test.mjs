@@ -1752,6 +1752,40 @@ describe('the world on the page', () => {
     expect(mean(graded.rgb, filled)[0]).toBeLessThan(mean(bare.rgb, filled)[0] - 20);
   });
 
+  test('the look is told the tier by its name before every frame: the page\'s tier with its count of samples, and the same name with one sample where a diagnostic view is drawn, so that a number kept by tier is never found by the count', async () => {
+    const { LOOK_WORD, LOOK_SEEN } = await import('./small-world/small-look.ts');
+    const tiers = Object.keys(CONFIG.tiers).filter((name) => typeof CONFIG.tiers[name] === 'object');
+    expect(tiers.length).toBeGreaterThan(1);
+    const { page } = await worldPage({ [LOOK_WORD.draws]: '1' });
+    const told = await page.evaluate(async ({ seen, preset, tiers }) => {
+      const s = window.showcase;
+      const since = async (draw) => {
+        const from = window[seen].tiers.length;
+        await draw();
+        return window[seen].tiers.slice(from);
+      };
+      await s.loadTake({ preset, frames: 2, inputs: [] });
+      const out = [];
+      for (const tier of tiers) {
+        s.setTier(tier);
+        const plain = await since(() => s.frame(0));
+        s.setDiagnostic('depth');
+        const diagnostic = await since(() => s.frame(0));
+        s.setDiagnostic(null);
+        out.push({ tier, plain, diagnostic });
+      }
+      return out;
+    }, { seen: LOOK_SEEN, preset: START_PRESET, tiers });
+    expect(told.map((t) => t.tier)).toEqual(tiers);
+    for (const { tier, plain, diagnostic } of told) {
+      expect(plain.length, tier).toBeGreaterThan(0);
+      for (const got of plain) expect(got).toEqual([tier, CONFIG.tiers[tier].samples]);
+      // A diagnostic view is one sample at every tier: the count no longer tells the tier, the name does.
+      expect(diagnostic.length, tier).toBeGreaterThan(0);
+      for (const got of diagnostic) expect(got).toEqual([tier, 1]);
+    }
+  });
+
   test('the small world of these tests is in their own build only: the site as it ships does not hold it', () => {
     const holds = (dir) => readdirSync(join(dir, 'assets')).some((name) => readFileSync(join(dir, 'assets', name), 'utf8').includes('smallworld-of-the-tests'));
     expect(holds(dirs.light)).toBe(true);
@@ -2236,6 +2270,10 @@ describe('the page in the headset emulator', () => {
       // goes on by itself while the test asks, so the count is at least the frames the answer names.
       expect(after.frames - before.frames).toBeGreaterThanOrEqual(got.framesDrawn);
       expect(after.samples - before.samples).toBe(2 * (after.frames - before.frames));
+      // Each frame of the session it was told the page's tier by its name, and one sample an eye.
+      const toldInSession = after.tiers.slice(before.tiers.length);
+      expect(toldInSession.length).toBe(after.frames - before.frames);
+      for (const got of toldInSession) expect(got).toEqual(['rough', 1]);
       for (const eye of got.eyes) {
         // Every pixel of the eye is drawn: the sky stands where nothing else does.
         expect(eye.drawn).toBe(eye.pixels);

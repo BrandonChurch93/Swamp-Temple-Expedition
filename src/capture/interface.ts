@@ -325,7 +325,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
   const drawAt = (seconds: number, what: Record<string, unknown>): Record<string, unknown> => {
     // The world is drawn from the state at the tick the run stands at, and from nothing else.
     if (drawsWorld) showWorld();
-    renderer!.draw(scene, { time: seconds, samples: samplesOf(tierSamples()), shutter: shutter(), diagnostic, lightGroup });
+    renderer!.draw(scene, { time: seconds, samples: samplesOf(tierSamples()), shutter: shutter(), tier, diagnostic, lightGroup });
     lastRgb = mode === 'capture' ? renderer!.readRgb() : null;
     // Where no pixels are read back, the first frame in new buffers is checked all the same: a refused call is loud.
     if (mode !== 'capture' && buffersNew) renderer!.checkGraphics();
@@ -480,7 +480,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     // three lays the eyes of the session under a draw only while this is on: the flat view never sees them.
     three.xr.enabled = true;
     try {
-      sessionShown.passes = grey!.drawInSession(renderer!, clock.seconds);
+      sessionShown.passes = grey!.drawInSession(renderer!, clock.seconds, tier);
       sessionShown.frames += 1;
       if (eyesAsked.length) {
         const gl = three.getContext();

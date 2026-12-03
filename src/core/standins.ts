@@ -413,13 +413,13 @@ export class StandInWorld implements DrawableScene {
   /** The world moves in the state, at a tick: no time moves a thing here. */
   setTime(_seconds: number): void {}
 
-  beginFrame(frame: FrameRenderer, _seconds: number, _tierSamples: number): void {
+  beginFrame(frame: FrameRenderer, _seconds: number, _tierSamples: number, tier: string): void {
     // formats.captureFovDegrees is the width of the view (addendum 005, rule 19): the height follows the picture's shape.
     const aspect = frame.width / frame.height;
     this.camera.aspect = aspect;
     this.camera.fov = this.picture?.viewHeightDegrees ?? viewHeightDegrees(this.numbers.fovWidthDegrees, aspect);
     this.camera.updateProjectionMatrix();
-    this.look?.beginFrame?.(frame, _seconds, _tierSamples);
+    this.look?.beginFrame?.(frame, _seconds, _tierSamples, tier);
   }
 
   /** The colour and the flatness of one stand-in in a view, and whether it is drawn there at all. */
@@ -530,17 +530,18 @@ export class StandInWorld implements DrawableScene {
    * list as the flat view, plain and unlit, with no full-screen pass and no pass of the look. The rig stands
    * where the picture has it (the state's, tick by tick), and three's own session manager lays each eye on it
    * from the device's head pose of this display frame. It is called only inside a frame of the session, with
-   * the session's layer bound. Answers the passes that ran.
+   * the session's layer bound. `tier` is the page's tier by its name, handed to a look that draws the eyes.
+   * Answers the passes that ran.
    *
    * Where a look draws the sample of the flat view, it draws each eye too (drawEyesWithLook): an eye of a
    * session and the flat view show the same world in the same colours, with a look and without.
    */
-  drawInSession(frame: FrameRenderer, seconds: number): readonly string[] {
+  drawInSession(frame: FrameRenderer, seconds: number, tier: string): readonly string[] {
     if (!this.picture.rig) throw new Error('The picture names no rig of the walker, so a session has nothing to stand its eyes on.');
     const renderer = frame.renderer;
     this.dress(null);
     this.sessionRig.updateMatrixWorld(true);
-    if (this.look?.drawSample) return this.drawEyesWithLook(frame, seconds);
+    if (this.look?.drawSample) return this.drawEyesWithLook(frame, seconds, tier);
     renderer.setClearColor(0x000000, 1);
     renderer.clear();
     // No last pass runs in a session, so the drawer's own shaders apply the flat view's curve and the display's transfer while this draw runs.
@@ -567,7 +568,7 @@ export class StandInWorld implements DrawableScene {
    * cameras of the drawer's own, and three's session manager lays no eye under a draw while the passes run,
    * so that every pass of the look has the one camera it was handed.
    */
-  private drawEyesWithLook(frame: FrameRenderer, seconds: number): readonly string[] {
+  private drawEyesWithLook(frame: FrameRenderer, seconds: number, tier: string): readonly string[] {
     const renderer = frame.renderer;
     const layer = renderer.getRenderTarget();
     if (!layer) throw new Error('No layer of a session is bound, so the eyes have nothing to be drawn into.');
@@ -580,7 +581,7 @@ export class StandInWorld implements DrawableScene {
     const wasEnabled = xr.enabled;
     xr.enabled = false;
     try {
-      this.look!.beginFrame?.(frame, seconds, 1);
+      this.look!.beginFrame?.(frame, seconds, 1, tier);
       const scene = {
         grade: this.grade,
         drawSample: (ctx: SampleContext) => this.sampleOfLook(ctx),
