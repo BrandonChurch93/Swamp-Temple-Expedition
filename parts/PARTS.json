@@ -1,6 +1,7 @@
 {
   "about": "Every part of the world: one thing that can be built on its own (kit/00-README.md, Vocabulary), with its unit, its state, its files and their hashes (kit/03-METHOD.md, The parts register and fallback chain; kit/05-ARCHITECTURE.md, Placeholders). Nothing is removed from it. A part is more than a model: every mechanism, every action of a creature, every grip, every pick-up message, every shot of the performer and every sound is a part with a row (kit/03-METHOD.md, the same section).",
   "started": "Dec 2, 2026, 6:29 PM MT, by the Builder in Phase 0, step 15: every unit of `units` in config/showcase.json, and no parts. Phase 2, step 8, fills it with every part as stand-in (kit/08-BUILD-ORDER.md).",
+  "written": "By npm run parts, from the file parts.json beside each folder's drawing. It is never edited by hand.",
   "states": [
     "stand-in",
     "built",
@@ -12,55 +13,107 @@
   "row": {
     "id": "the part's own id, never used twice",
     "name": "what it is, in plain words",
-    "usedBy": "the other units that use the part, if any; the unit that owns it is the one it is listed under",
+    "unit": "the unit that owns it: the unit it is listed under",
+    "usedBy": "the other units that use the part, if any",
+    "method": "the heading of the section of kit/03-METHOD.md that plans how the part is made",
     "state": "one of `states`",
-    "mark": "`sample`, or null",
+    "mark": "one of `sample`, or null",
+    "madeOf": "what the part is made of as it stands: `by` is how it is made (for each state, the ways of tools.parts.madeBy in config/showcase.json); `script` is the branch, the commit and the path of the script that made it, for a part made by script; `planned` is the line of the kit that plans code for it, for a built part made by code; `assets` are its rows in ASSETS.md",
     "files": "the part's files, each as {path, sha256}",
     "standInSha256": "the sha256 of each of its stand-in files, by path, kept when the part stops being a stand-in: the parts check passes only when the hash has changed since",
     "light": "for a part that is a source of light: its group in `look.lightGroups`; else null",
     "fallback": "for a part in state `fallback`: which named fallback of the kit was taken, and where it is logged; else null"
   },
+  "counts": {
+    "stand-in": 0,
+    "built": 0,
+    "fallback": 0
+  },
+  "waiting": [
+    "landing",
+    "boardwalk",
+    "crossing",
+    "causeway",
+    "gate",
+    "logrun",
+    "roots",
+    "flooded",
+    "sideroom",
+    "heart",
+    "escape",
+    "alligator",
+    "spider",
+    "hands"
+  ],
   "units": {
     "landing": {
+      "folder": "src/scenes/landing",
+      "file": null,
       "parts": []
     },
     "boardwalk": {
+      "folder": "src/scenes/boardwalk",
+      "file": null,
       "parts": []
     },
     "crossing": {
+      "folder": "src/scenes/crossing",
+      "file": null,
       "parts": []
     },
     "causeway": {
+      "folder": "src/scenes/causeway",
+      "file": null,
       "parts": []
     },
     "gate": {
+      "folder": "src/scenes/gate",
+      "file": null,
       "parts": []
     },
     "logrun": {
+      "folder": "src/scenes/logrun",
+      "file": null,
       "parts": []
     },
     "roots": {
+      "folder": "src/scenes/roots",
+      "file": null,
       "parts": []
     },
     "flooded": {
+      "folder": "src/scenes/flooded",
+      "file": null,
       "parts": []
     },
     "sideroom": {
+      "folder": "src/scenes/sideroom",
+      "file": null,
       "parts": []
     },
     "heart": {
+      "folder": "src/scenes/heart",
+      "file": null,
       "parts": []
     },
     "escape": {
+      "folder": "src/scenes/escape",
+      "file": null,
       "parts": []
     },
     "alligator": {
+      "folder": "src/creatures/alligator",
+      "file": null,
       "parts": []
     },
     "spider": {
+      "folder": "src/creatures/spider",
+      "file": null,
       "parts": []
     },
     "hands": {
+      "folder": "src/hands",
+      "file": null,
       "parts": []
     }
   }

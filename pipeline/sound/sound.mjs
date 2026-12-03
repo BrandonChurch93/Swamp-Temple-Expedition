@@ -13,9 +13,12 @@
 //        [--from s] [--to s]      the cut of a trim, in seconds of the take
 //        [--crossfade s]          the fade of a join; [--with <take>] a second take joined into one bed
 //        [--try]                  a trial: nothing is written
+//   npm run sound -- --cause <take> --words "<one line>" [--try]
+//                                 writes the cause of a failed check on the take's record: no call, no credit
 //
 // A paid run is refused while a refusal of the kit stands, and `--buy list` is refused outright:
-// the test list waits for one line from the manager.
+// the test list waits for one line from the manager. A paid run and a fix are both refused while
+// the code under pipeline/sound/ is not the code on the build's own branch (addendum 005, rule 26).
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { readConfig, readFlags, rootPath, mountainTime } from '../../tools/lib/config.mjs';
@@ -27,6 +30,7 @@ import { writeTake } from './lib/wav.mjs';
 import { checkFile } from './lib/checks.mjs';
 import { addAssetsRow, addTake, promptRecord, recordPath, takeSection, writePromptRecord } from './lib/records.mjs';
 import { liveService, handleGiven, NO_HANDLE } from './lib/service.mjs';
+import { codeOnBranch } from './lib/code.mjs';
 
 export const LEDGER_PATH = 'audio/LEDGER.csv';
 export const FORMAT_RECORD = 'audio/records/FORMAT.md';
@@ -84,7 +88,7 @@ function commitAs(cwd, message, config) {
   return { ok: false, err: `no commit of ${ref} carries a Co-authored-by line to copy` };
 }
 
-function livePorts(config) {
+export function livePorts(config) {
   const service = liveService(config);
   const ledger = fileLedger(rootPath(LEDGER_PATH));
   const src = config.elevenlabs.sourceRepo;
@@ -95,14 +99,15 @@ function livePorts(config) {
     now: () => mountainTime(new Date()),
     say: (line) => console.log(line),
     openerHold: () => openerHoldOf(readFileSync(rootPath('kit', 'PROGRESS.md'), 'utf8')),
+    codeOnMain: () => codeOnMain(config),
     privatePushed: () => privatePushed(config),
     account: () => service.account(),
     call: (call, format) => service.call(call, format),
     write: (call, bytes, format) => writeTake({ bytes, api: call.api, format, basePath: `${privateDir}/${src.folders.source}/${call.take}` }),
     check: (path, call) => checkFile(path, { type: call.type, seconds: call.seconds }, config),
-    record: ({ call, file, checks, format, charged, total, time }) => {
+    record: ({ call, file, checks, format, charged, total, time, status }) => {
       const privatePath = file.path.slice(privateDir.length + 1);
-      addTake(rootPath(recordPath(call.id)), takeSection({ call, file, checks, format, charged, total, time, config, privatePath }));
+      addTake(rootPath(recordPath(call.id)), takeSection({ call, file, checks, format, charged, total, time, config, privatePath, status }));
       const assets = rootPath('ASSETS.md');
       const row = `- Kept sound (${call.kind === 'bracket' ? 'the bracket test' : call.kind === 'list' ? 'the test list' : 'the model test'}): \`${call.take}\`, made with \`${call.model}\`, ${time}. Its record: \`${recordPath(call.id)}\`. The file is in the private sound repo and not in this one.`;
       writeFileSync(assets, addAssetsRow(readFileSync(assets, 'utf8'), row));
@@ -143,12 +148,9 @@ function livePorts(config) {
 }
 
 // The sound code on this machine is the code on the build's own branch (addendum 005, rule 26: a
-// fix to a kept file is made only from code that is on `main` and has a test).
+// paid call is made, and a kept file is mended, only from code that is on `main` and has a test).
 function codeOnMain(config) {
-  const ref = `origin/${config.repo.branch}`;
-  if (!git(rootPath(), ['fetch', 'origin']).ok) return { ok: false, why: 'the fetch of this repo failed' };
-  const same = spawnSync('git', ['diff', '--quiet', ref, '--', 'pipeline/sound'], { cwd: rootPath() }).status === 0;
-  return same ? { ok: true, why: '' } : { ok: false, why: `the code under pipeline/sound/ on this machine is not the code on ${ref}: a fix to a kept file is made only from code that is on it and has a test (addendum 005, rule 26)` };
+  return codeOnBranch({ root: rootPath(), branch: config.repo.branch });
 }
 
 // After a fix: the mended file to the private sound repo, then the take's record to this repo, each
@@ -219,6 +221,46 @@ async function fixCommand(flags, config, cues, prompts) {
     if (!after.ok) return stop(after.why);
   }
   if (!res.kept) process.exitCode = 1;
+  return undefined;
+}
+
+// After a cause is written: the take's record to this repo, in a commit of its own, pushed.
+function afterCause({ take, record, config }) {
+  const before = git(rootPath(), ['diff', '--cached', '--name-only']).out.split('\n').filter(Boolean);
+  if (before.some((f) => f !== record)) return { ok: false, why: `files are staged that are no part of this cause: ${before.filter((f) => f !== record).join(', ')}` };
+  git(rootPath(), ['add', '--', record]);
+  const staged = git(rootPath(), ['diff', '--cached', '--name-only']).out.split('\n').filter(Boolean);
+  console.log(`staged for this cause: ${staged.join(', ') || 'nothing'}`);
+  if (staged.length !== 1 || staged[0] !== record) return { ok: false, why: 'the record of the take is not what is staged' };
+  const c = commitAs(rootPath(), `Sound: the cause of the failed check of ${take}, on its record`, config);
+  if (!c.ok) return { ok: false, why: `the commit in this repo failed: ${c.err.split('\n').pop()}` };
+  const branch = git(rootPath(), ['rev-parse', '--abbrev-ref', 'HEAD']).out;
+  const p = git(rootPath(), ['push', 'origin', `HEAD:refs/heads/${branch}`]);
+  return p.ok ? { ok: true, why: '' } : { ok: false, why: `the push of ${branch} failed (${p.err.split('\n').pop()}); the commit stands and is pushed with the next (addendum 001, Part B)` };
+}
+
+// The cause of a failed machine check, written on the take's record (addendum 005, rule 39).
+// No call is made and no credential is asked for.
+async function causeCommand(flags, config, cues, prompts) {
+  const { recordWithCause } = await import('./lib/cause.mjs');
+  const { rowOfTake } = await import('./lib/fix.mjs');
+  const stop = (why) => { console.log('no call was made; nothing was charged'); console.log(`STOPPED: ${why}`); process.exitCode = 2; };
+  const take = typeof flags.cause === 'string' ? flags.cause : undefined;
+  const words = typeof flags.words === 'string' ? flags.words : undefined;
+  if (!take || words === undefined) return stop('a cause names a take and its words: --cause <take> --words "<the cause, in one line>"');
+  const row = rowOfTake(take, callsOf('all', config, cues, prompts), cues);
+  if (!row) return stop(`no take is named ${take} in the plans or in the sound list`);
+  const record = recordPath(row.id);
+  if (!existsSync(rootPath(record))) return stop(`no record stands at ${record}`);
+  const res = recordWithCause(readFileSync(rootPath(record), 'utf8'), take, words, mountainTime(new Date()));
+  if (!res.ok) return stop(res.refusal);
+  console.log(`${record}, in the part of ${take}:`);
+  console.log(res.line);
+  if (flags.try === true) { console.log('no call was made; nothing was charged. A trial: nothing was written.'); return undefined; }
+  writeFileSync(rootPath(record), res.text);
+  console.log('no call was made; nothing was charged. The cause is written.');
+  const after = afterCause({ take, record, config });
+  if (!after.ok) return stop(after.why);
   return undefined;
 }
 
@@ -322,6 +364,8 @@ async function main() {
   }
 
   if (flags.fix) return fixCommand(flags, config, cues, prompts);
+
+  if (flags.cause) return causeCommand(flags, config, cues, prompts);
 
   if (flags.buy) {
     const kind = String(flags.buy);

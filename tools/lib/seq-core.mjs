@@ -1,0 +1,107 @@
+// What `npm run seq` works out before a frame is drawn: which frames of a take a run holds, and the plan of
+// the preview of the blockout walk (kit/08-BUILD-ORDER.md, Phase 2, step 7): a few seconds in each area of
+// the route, from the tick the walker first enters it. Plain functions on data: nothing here draws,
+// reads a disk or starts a program.
+
+/** What the command reads of the config. Throws and names what is missing. */
+export function seqSettings(config) {
+  const s = config?.tools?.seq ?? {};
+  const wrong = [];
+  if (typeof s.folder !== 'string' || !s.folder) wrong.push('tools.seq.folder');
+  if (typeof s.tier !== 'string' || typeof config?.tiers?.[s.tier] !== 'object') wrong.push('tools.seq.tier (a tier of tiers)');
+  if (typeof s.format !== 'string' || typeof config?.formats?.[s.format]?.width !== 'number') wrong.push('tools.seq.format (a key of formats)');
+  if (typeof s.blockout?.secondsPerArea !== 'number' || !(s.blockout.secondsPerArea > 0)) wrong.push('tools.seq.blockout.secondsPerArea');
+  if (typeof s.blockout?.file !== 'string' || typeof config?.export?.files?.[s.blockout.file] !== 'string') wrong.push('tools.seq.blockout.file (a key of export.files)');
+  const clock = config?.clock ?? {};
+  if (!Number.isInteger(clock.tickHz) || !Number.isInteger(clock.captureFps) || clock.tickHz % clock.captureFps !== 0) wrong.push('clock.tickHz and clock.captureFps');
+  if (wrong.length) throw new Error(`config/showcase.json does not hold ${wrong.join(', ')}`);
+  const format = config.formats[s.format];
+  if (format.fps !== clock.captureFps) throw new Error(`formats.${s.format}.fps (${format.fps}) is not clock.captureFps (${clock.captureFps}): a frame of a take is one step of the capture clock`);
+  return {
+    folder: s.folder, tier: s.tier, format: s.format, width: format.width, height: format.height, fps: format.fps,
+    ticksPerFrame: clock.tickHz / clock.captureFps, secondsPerArea: s.blockout.secondsPerArea, pattern: config.export.files[s.blockout.file],
+  };
+}
+
+/** The areas of the route in their order: each unit of `units` that is one area of its own, the first unit that names that area. */
+export function routeAreas(config) {
+  const seen = new Set(); const out = [];
+  for (const [unit, body] of Object.entries(config.units ?? {})) {
+    const area = String(body.area ?? '').trim();
+    if (!/^[0-9]+[a-z]?$/.test(area) || seen.has(area)) continue;
+    seen.add(area); out.push({ unit, area, name: body.name });
+  }
+  return out;
+}
+
+/** The faults of a take as the frame interface reads one (src/capture/interface.ts, Take). */
+export function takeFaults(take) {
+  const faults = [];
+  if (!take || typeof take !== 'object' || Array.isArray(take)) return ['a take is an object: { preset, seed, inputs, frames }'];
+  if (take.preset !== undefined && typeof take.preset !== 'string') faults.push('preset is a name');
+  if (take.seed !== undefined && (!Number.isInteger(take.seed) || take.seed < 0)) faults.push('seed is a whole number, 0 or more');
+  if (take.frames !== undefined && (!Number.isInteger(take.frames) || take.frames < 1)) faults.push('frames is a whole number, 1 or more');
+  if (take.inputs !== undefined) {
+    if (!Array.isArray(take.inputs)) faults.push('inputs is a list');
+    else {
+      let last = -1;
+      take.inputs.forEach((input, i) => {
+        if (!input || !Number.isInteger(input.tick) || input.tick < 0) faults.push(`input ${i} has no tick number`);
+        else { if (input.tick < last) faults.push(`input ${i} is at tick ${input.tick}, before the one ahead of it`); last = input.tick; }
+      });
+    }
+  }
+  return faults;
+}
+
+/** The frames of one run: `count` frames from `from`. Throws on a run that is no run or that leaves the take. */
+export function runOf({ from = 0, count, takeFrames }) {
+  if (!Number.isInteger(from) || from < 0) throw new Error(`a run starts at a whole frame, 0 or more; got ${from}`);
+  if (!Number.isInteger(count) || count < 1) throw new Error(`a run holds a whole number of frames, 1 or more; got ${count}`);
+  if (takeFrames !== undefined && takeFrames !== null && from + count > takeFrames) throw new Error(`the run ends at frame ${from + count - 1}; the take holds ${takeFrames} frames`);
+  return { from, count };
+}
+
+/**
+ * The plan of the preview of the blockout walk. `entries` is the list { unit, tick }: the tick at which the
+ * walker of the take first stands in each area, as the walk reports it. Each area gets `secondsPerArea` from
+ * that tick, in the order of the route. Without `entries` (no walk yet) the runs follow one another from
+ * frame 0 of the take, and the plan says that it is a stand-in. Returns { runs, frames, standIn }.
+ */
+export function blockoutPlan({ settings, areas, entries = null, takeFrames = null, secondsPerArea = settings.secondsPerArea }) {
+  const count = Math.round(secondsPerArea * settings.fps);
+  if (!(count >= 1)) throw new Error(`${secondsPerArea} s in an area is less than one frame`);
+  const runs = [];
+  if (entries === null) {
+    areas.forEach((area, i) => runs.push({ unit: area.unit, ...runOf({ from: i * count, count, takeFrames }) }));
+  } else {
+    const missing = areas.filter((a) => !entries.some((e) => e.unit === a.unit)).map((a) => a.unit);
+    if (missing.length) throw new Error(`the walk's report names no first tick for: ${missing.join(', ')}`);
+    let before = -1;
+    for (const area of areas) {
+      const entry = entries.find((e) => e.unit === area.unit);
+      if (!Number.isInteger(entry.tick) || entry.tick < 0) throw new Error(`the first tick of ${area.unit} is no whole tick: ${JSON.stringify(entry.tick)}`);
+      if (entry.tick < before) throw new Error(`the walker enters ${area.unit} at tick ${entry.tick}, before the area ahead of it on the route (tick ${before})`);
+      before = entry.tick;
+      // The first frame at or after the tick: a frame lands on a whole tick (clock.tickHz over clock.captureFps).
+      runs.push({ unit: area.unit, tick: entry.tick, ...runOf({ from: Math.ceil(entry.tick / settings.ticksPerFrame), count, takeFrames }) });
+    }
+  }
+  return { runs, frames: runs.length * count, seconds: runs.length * count / settings.fps, standIn: entries === null };
+}
+
+/** The name of a frame's file: its place in what is written, not its index in the take. */
+export function frameName(place) {
+  return `frame-${String(place).padStart(6, '0')}.png`;
+}
+
+/** What the encoder is started with: the rough cut's own filter, preset, quality, threads and x264 setting (`film.roughCut`, read by roughCutNumbers). */
+export function encodeArgs({ numbers, fps, frames, to }) {
+  return [
+    '-v', 'error', '-y', '-framerate', String(fps), '-start_number', '0', '-i', frames,
+    '-an', '-vf', numbers.encoder.filter, '-c:v', 'libx264', '-preset', numbers.encoder.preset, '-crf', String(numbers.quality),
+    '-x264-params', `aq-mode=${numbers.encoder.aqMode}`, '-threads', String(numbers.encoder.threads), '-pix_fmt', 'yuv420p',
+    '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv',
+    '-map_metadata', '-1', '-fflags', '+bitexact', '-flags:v', '+bitexact', '-movflags', '+faststart', to,
+  ];
+}

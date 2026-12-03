@@ -34,7 +34,7 @@ export const firstFormat = config.elevenlabs.soundFormats[0];
 export const rateOf = (format) => Number(String(format).split('_')[1]);
 
 // Ports for `buy`: `answers` is a list of answers, or a function of (call, format, n).
-export function fakePorts({ answers = [], rows = [], openerHold = 'none', pushed = { ok: true, why: '' }, account = null, dir = workDir(), afterCue = () => ({ ok: true, why: '' }) } = {}) {
+export function fakePorts({ answers = [], rows = [], openerHold = 'none', pushed = { ok: true, why: '' }, code = { ok: true, why: '' }, account = null, dir = workDir(), afterCue = () => ({ ok: true, why: '' }) } = {}) {
   let ledger = withTotals(rows);
   const log = [];
   let n = 0;
@@ -46,6 +46,7 @@ export function fakePorts({ answers = [], rows = [], openerHold = 'none', pushed
     now: () => 'a time from the test',
     say: (line) => log.push(`say:${line}`),
     openerHold: () => openerHold,
+    codeOnMain: () => { log.push('code'); return code; },
     privatePushed: () => pushed,
     account: async () => account ?? { active: true, why: '', freeModels: [config.elevenlabs.bracketTest.model] },
     call: async (call, format) => {

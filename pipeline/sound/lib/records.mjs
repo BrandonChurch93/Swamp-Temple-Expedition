@@ -8,6 +8,8 @@ import { KIT_WAY, promptFaults, promptText } from './prompts.mjs';
 export const RECORDS_DIR = 'audio/records';
 export const TAKES_HEAD = '## Takes';
 const NO_TAKES = 'None bought yet.';
+// The line a take that failed a machine check carries until its cause is written (addendum 005, rule 39).
+export const CAUSE_OPEN = '- Cause: NOT YET LOOKED INTO.';
 
 export const recordPath = (id) => `${RECORDS_DIR}/${id}.md`;
 
@@ -60,7 +62,7 @@ export function writePromptRecord(path, text) {
 }
 
 // The part of a record one kept take adds.
-export function takeSection({ call, file, checks, format, charged, total, time, config, privatePath }) {
+export function takeSection({ call, file, checks, format, charged, total, time, config, privatePath, status }) {
   const el = config.elevenlabs;
   const settings = call.api === 'speech'
     ? `voice: ${el.bracketTest.voice}; no length is asked of a speech model; output format \`${format}\``
@@ -72,6 +74,7 @@ export function takeSection({ call, file, checks, format, charged, total, time, 
     `- Tool and model: ElevenLabs ${call.api === 'speech' ? 'text to speech' : 'sound effects'}, \`${call.model}\`.`,
     `- The text as sent: "${call.text}"`,
     `- Settings: ${settings}.`,
+    ...(Number.isInteger(status) ? [`- The answer of the call: HTTP ${status}, as the service's own first line has it.`] : []),
     `- Credits charged, as the ledger has them: ${charged}. Running total after it: ${total}.`,
     `- The file: \`${privatePath}\` in the private sound repo; ${file.container}; ${file.bytes} bytes. It is not in this repo.`,
     `- MEASURED: length ${checks.measured.seconds ?? 'none'} s, ${checks.measured.channels ?? '?'} channel(s) at ${checks.measured.sampleRate ?? '?'} Hz; sample peak ${checks.measured.peakDb ?? 'none'} dB; loudness (measured on its samples, RMS) ${checks.measured.loudnessRmsDb ?? 'none'} dB.`,
@@ -79,7 +82,7 @@ export function takeSection({ call, file, checks, format, charged, total, time, 
     ...checks.results.map((r) => `  - ${r.check}: ${r.pass === null ? 'NOT CHECKED' : r.pass ? 'pass' : 'FAIL'}. MEASURED: ${r.measured}.`),
     `- Result of the machine checks: ${checks.passed ? 'all passed' : `FAILED (${checks.failed.join(', ')}). The cause is looked into before anything else is said of this take: see "Cause" below`}.`,
   ];
-  if (!checks.passed) lines.push('- Cause: NOT YET LOOKED INTO.');
+  if (!checks.passed) lines.push(CAUSE_OPEN);
   const c = config.elevenlabs.checks;
   if (checks.turnDown) lines.push(`- Free fix that is due: its peak is over \`mix.truePeakMaxDb\` and it is not clipped, so it is turned down at no cost to \`elevenlabs.checks.turnDownToPeakDb\` (${c.turnDownToPeakDb} dB) before it is kept for the world. That is no failed take.`);
   if (checks.failed.length === 1 && checks.failed[0] === 'not silent') lines.push(`- Free fix that is due: it fails only because its peak is under \`elevenlabs.checks.peakMinDb\`, so it is turned up at no cost by ${checks.measured.turnUpDb} dB to \`elevenlabs.checks.turnUpToPeakDb\` (${c.turnUpToPeakDb} dB), checked again, and kept if it then passes (addendum 005, rule 30). No remake is bought for it.`);

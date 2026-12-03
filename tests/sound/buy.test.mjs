@@ -135,6 +135,72 @@ describe('the refusals, each before any call', () => {
     expect(await refused({}, { openerHold: 'not checked' })).toMatch(/Opener hold/);
   });
 
+  it('the sound code on this machine is not the code on the build\'s own branch (addendum 005, rule 26)', async () => {
+    const why = 'the code under pipeline/sound/ on this machine is not the code on origin/main: a paid call is made only from code that is on it (addendum 005, rule 26)';
+    const ports = fakePorts({ answers: good, code: { ok: false, why } });
+    let accountRead = false;
+    const account = ports.account;
+    ports.account = async () => { accountRead = true; return account(); };
+    const res = await buy({ calls: model(), config, cues, ports, row: 1 });
+    expect(res.stopped).toBe(`${why}: no paid call is made`);
+    expect(res.made).toBe(0);
+    expect(ports.calls).toHaveLength(0);
+    expect(ports.ledger.read()).toHaveLength(0);
+    // Refused before the account is read: nothing reaches the service at all.
+    expect(accountRead).toBe(false);
+    // An answer that is no plain yes buys nothing either, and neither does a tool that cannot ask.
+    for (const bad of [null, {}, { ok: 'yes' }, { ok: 1 }, { ok: false }]) {
+      const p = fakePorts({ answers: good, code: bad });
+      const r = await buy({ calls: price(), config, cues, ports: p, row: 1 });
+      expect(r.stopped).toMatch(/no paid call is made/);
+      expect(p.calls).toHaveLength(0);
+      expect(p.ledger.read()).toHaveLength(0);
+    }
+    const none = fakePorts({ answers: good });
+    delete none.codeOnMain;
+    await expect(buy({ calls: price(), config, cues, ports: none, row: 1 })).rejects.toThrow();
+    expect(none.calls).toHaveLength(0);
+    expect(none.ledger.read()).toHaveLength(0);
+  });
+
+  it('the HTTP status of a kept call is printed and goes on the take\'s record', async () => {
+    for (const status of [200, 201]) {
+      const ports = fakePorts({ answers: (call, format) => ({ ...good(call, format), status }) });
+      const res = await buy({ calls: price(), config, cues, ports, row: 1 });
+      expect(res.kept).toHaveLength(1);
+      expect(ports.records[0].status).toBe(status);
+      expect(ports.log.filter((l) => l.startsWith('say:') && l.includes(`kept (HTTP ${status})`))).toHaveLength(1);
+      const { takeSection } = await import('../../pipeline/sound/lib/records.mjs');
+      const text = takeSection({ ...ports.records[0], config, privatePath: 'sfx/source/x.wav' });
+      expect(text.split('\n')).toContain(`- The answer of the call: HTTP ${status}, as the service's own first line has it.`);
+      // A record made with no status says nothing of one, and never the word of a script's fault.
+      const { status: gone, ...rest } = ports.records[0];
+      const bare = takeSection({ ...rest, config, privatePath: 'sfx/source/x.wav' });
+      expect(bare).not.toMatch(/The answer of the call/);
+      expect(bare).not.toMatch(/undefined/);
+    }
+    const source = readFileSync(rootPath('pipeline', 'sound', 'sound.mjs'), 'utf8');
+    expect(source).toMatch(/takeSection\(\{ call, file, checks, format, charged, total, time, config, privatePath, status \}\)/);
+  });
+
+  it('the code is asked once in a run, before the first call, and a yes lets the run buy', async () => {
+    const ports = fakePorts({ answers: good });
+    const res = await buy({ calls: model(), config, cues, ports, row: 1 });
+    expect(res.stopped).toBe(null);
+    expect(ports.calls).toHaveLength(model().length);
+    expect(ports.log.filter((l) => l === 'code')).toHaveLength(1);
+    expect(ports.log.indexOf('code')).toBeLessThan(ports.log.findIndex((l) => l.startsWith('call:')));
+    expect(ports.log.indexOf('code')).toBeLessThan(ports.log.findIndex((l) => l.startsWith('ledger:')));
+  });
+
+  it('the command gives the path that buys the same question the fix asks', async () => {
+    const { livePorts } = await import('../../pipeline/sound/sound.mjs');
+    expect(typeof livePorts(config).codeOnMain).toBe('function');
+    const source = readFileSync(rootPath('pipeline', 'sound', 'sound.mjs'), 'utf8');
+    expect(source).toMatch(/codeOnMain: \(\) => codeOnMain\(config\)/);
+    expect(source).toMatch(/const code = codeOnMain\(config\);\s+if \(!code\.ok\) return stop\(code\.why\);/);
+  });
+
   it('the newest push to the private sound repo has not gone through', async () => {
     expect(await refused({}, { pushed: { ok: false, why: 'commits that are not pushed' } })).toMatch(/addendum 001, Part B/);
   });

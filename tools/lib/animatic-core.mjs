@@ -210,9 +210,13 @@ export function roughCutNumbers(config) {
   const at = (path) => path.split('.').reduce((o, k) => (o === null || typeof o !== 'object' ? undefined : o[k]), from);
   const number = (path) => { const v = at(path); if (typeof v !== 'number' || !Number.isFinite(v)) wrong.push(`film.roughCut.${path}`); return v; };
   const colour = (path) => { const v = at(path); if (!Array.isArray(v) || v.length !== 3 || v.some((c) => !Number.isInteger(c) || c < 0 || c > 255)) wrong.push(`film.roughCut.${path}`); return v; };
+  const name = (path) => { const v = at(path); if (typeof v !== 'string' || !v.trim()) wrong.push(`film.roughCut.${path}`); return v; };
+  const fonts = at('fonts');
+  if (!Array.isArray(fonts) || fonts.length === 0 || fonts.some((f) => typeof f !== 'string' || !f.trim())) wrong.push('film.roughCut.fonts');
   const numbers = {
     quality: number('quality'),
-    encoder: { threads: number('encoder.threads'), aqMode: number('encoder.aqMode') },
+    fonts,
+    encoder: { threads: number('encoder.threads'), aqMode: number('encoder.aqMode'), preset: name('encoder.preset'), filter: name('encoder.filter') },
     words: {
       letters: colour('words.letters'), shadow: colour('words.shadow'), shadowStrength: number('words.shadowStrength'),
       shadowGain: number('words.shadowGain'), softPart: number('words.softPart'), dropPart: number('words.dropPart'),
@@ -221,9 +225,12 @@ export function roughCutNumbers(config) {
       bandPart: number('label.bandPart'), letterPart: number('label.letterPart'), baselinePart: number('label.baselinePart'),
       clearPart: number('label.clearPart'), marginPart: number('label.marginPart'), ground: colour('label.ground'), letters: colour('label.letters'),
     },
-    pageCopy: { roughestQuality: number('pageCopy.roughestQuality'), qualityStep: number('pageCopy.qualityStep'), smallQualityStep: number('pageCopy.smallQualityStep') },
+    pageCopy: {
+      roughestQuality: number('pageCopy.roughestQuality'), qualityStep: number('pageCopy.qualityStep'), smallQualityStep: number('pageCopy.smallQualityStep'),
+      preset: name('pageCopy.preset'), mark: name('pageCopy.mark'),
+    },
   };
-  if (wrong.length) throw new Error(`config/showcase.json holds no number (or no colour of three bytes) in ${wrong.join(', ')}`);
+  if (wrong.length) throw new Error(`config/showcase.json holds no number (or no colour of three bytes, or no name) in ${wrong.join(', ')}`);
   return numbers;
 }
 

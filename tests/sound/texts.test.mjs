@@ -184,8 +184,9 @@ describe('the records under audio/records/', () => {
     }
     for (const f of files) {
       const text = readFileSync(rootPath(RECORDS_DIR, f), 'utf8');
-      // Once for the cue, and once more for every take the record holds.
-      const takes = (text.match(/^### .+\n\n- What it is:/gm) || []).length;
+      // Once for the cue, and once more for every take the record holds. The part of a free fix is
+      // no take: it tells of a mended file, and the take it mends says the line itself.
+      const takes = (text.match(/^### (?!.*, free fix, ).+\n\n- What it is:/gm) || []).length;
       expect((text.match(new RegExp(`Blind description: ${line}`, 'g')) || []).length).toBe(1 + takes);
       expect(text).not.toMatch(/sounds (good|right|real|great|fine)/i);
     }
