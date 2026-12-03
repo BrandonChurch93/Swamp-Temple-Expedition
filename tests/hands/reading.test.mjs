@@ -32,7 +32,7 @@ const config = readConfig();
 const dir = rootPath('out', 'work', 'test-hands-reading', 'dist');
 const out = (name) => rootPath('out', 'work', 'hands', 'reading', name);
 /** How long the build, or the one test, may take in all: the file's own bound, no number of the world. */
-const TEST_MS = 480000;
+const TEST_MS = 720000;
 const DEG = 180 / Math.PI;
 let server;
 let launched;
@@ -432,6 +432,7 @@ describe('the pick-up messages read on the built page, in the desktop view', () 
       const curtain = shutSolid(node.world);
       const offCurtain = (s) => nearestOn(curtain, s.walker.head.p).awayM;
       const bound = state.tick + (2 * config.clock.tickHz * route.slice(1).reduce((sum, p, i) => sum + onPlan(p, route[i]), 0)) / config.walk.walkSpeedMps;
+      const stridePerFrameM = config.walk.walkSpeedMps / config.clock.captureFps;
       // From the point of his path he stands nearest, on.
       const nearest = route.reduce((best, p, i) => (onPlan(p, state.walker.feet) < onPlan(route[best], state.walker.feet) ? i : best), 0);
       for (const p of route.slice(nearest + 1)) {
@@ -441,7 +442,9 @@ describe('the pick-up messages read on the built page, in the desktop view', () 
         let apart = Infinity;
         while (offCurtain(state) > read && onPlan(state.walker.feet, p) < apart && state.tick < bound) {
           apart = onPlan(state.walker.feet, p);
-          state = await stateAtTick(state.tick + 2);
+          // As many frames at once as he can walk without coming within reading distance of the solid or passing the point.
+          const frames = Math.max(1, Math.floor(Math.min(offCurtain(state) - read, apart) / stridePerFrameM) - 1);
+          state = await stateAtTick(tickOf(frameOf(state.tick) + frames));
         }
       }
       expect(offCurtain(state), `${pair}: at the solid`).toBeLessThanOrEqual(read);

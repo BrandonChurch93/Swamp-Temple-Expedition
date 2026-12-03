@@ -257,8 +257,8 @@ export function wordsOf(world: World, table: Walker, things: Record<string, Thin
   let lines = 0;
   const lineUp = (p: Vec3): Vec3 => { const at: Vec3 = [p[0], p[1] + lines * lineStepM, p[2]]; lines += 1; return at; };
   /**
-   * A line of the shut way, at every tick it shows. Where it stood a tick ago it stands, as long as no solid
-   * cuts it there: a line turns with his eyes, so one that stood clear can turn an end into a solid as he walks
+   * A line of the shut way, at every tick it shows, while he is within reading distance of the solid that shuts
+   * the way. Where it stood a tick ago it stands, as long as no solid cuts it there: a line turns with his eyes, so one that stood clear can turn an end into a solid as he walks
    * round it; then it is brought toward his eyes until it is clear. Where no place on that sight is clear, and
    * when it first shows, it is placed by its own rule (`fresh`) and brought toward his eyes until it is clear.
    * And it stands one over the other with every line of the shut way that stands already (the lead's ruling of
@@ -267,11 +267,16 @@ export function wordsOf(world: World, table: Walker, things: Record<string, Thin
    * (upOnPlan), and the new line is lifted a step at a time until it is that far above.
    */
   const shutLine = (id: string, thing: string, text: string, stood: Vec3 | null, fresh: () => Vec3): Vec3 => {
+    // Farther from the solid than reading distance a line that stands is not there to be read: it stays where it stood, and follows him nowhere.
+    if (stood !== null && !within) { lines += 1; return stood; }
     const kept = stood !== null ? clear(stood, text) : null;
     let at: Vec3;
     if (kept !== null && !cut(kept, text)) { at = kept; lines += 1; } else at = clear(lineUp(fresh()), text);
-    // The lines that stand already: those placed in this tick, and those that stood a tick ago and are not yet come to in this one.
-    const stand = [...messages, ...before.filter((m) => m.id !== id && !messages.some((now) => now.id === m.id))].filter((m) => m.floats === 'shut way' && m.showing && m.at !== null);
+    // The lines that stand already: those come to in this tick; and, for a line placed anew, those that stood a
+    // tick ago and are not yet come to in this one. A line that stays is not lifted off its place for one that
+    // is itself looked at again later in this tick.
+    const anew = at !== kept;
+    const stand = [...messages, ...(anew ? before.filter((m) => m.id !== id && !messages.some((now) => now.id === m.id)) : [])].filter((m) => m.floats === 'shut way' && m.showing && m.at !== null);
     const probe = (p: Vec3): Message => ({ id, row: id, thing, text, floats: 'shut way', at: p, letterHeightM: letterM, showing: true, why: '' });
     for (let pass = 0; pass < numbers.readDistanceM / letterM; pass += 1) {
       const near = stand.some((m) => linesApart(world, m, probe(at), eyes).acrossM < linesApart(world, m, probe(at), eyes).sideBySideM && Math.abs(upOnPlan(m.at as Vec3, at, eyes)) < lineStepM - 1e-9);
