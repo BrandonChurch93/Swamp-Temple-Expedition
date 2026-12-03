@@ -675,6 +675,8 @@ function hit(c: Ctx, act: Input, tool: string, done: () => boolean): void {
     p.until(() => done() || (!p.handBusy(hand) && p.handSpeed(hand) < 0.1), 4);
     p.until(done, 0.5 + 0.4 * s.next());
   }
+  // The swing that counted is swung out before the hand comes back: a hand is not turned round in the middle of a stroke.
+  p.until(() => !p.handBusy(hand) && p.handSpeed(hand) < 0.1, 4);
   p.reach(hand, null, { slow: 1.3 });
   void handsRead;
 }
