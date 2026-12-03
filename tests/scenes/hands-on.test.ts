@@ -19,7 +19,7 @@ import { type HandName } from '../../src/walk/contract.ts';
 import { makeWorld } from '../../src/walk/state.ts';
 import { allActs } from '../../src/walk/table.ts';
 import { actsIn, pathOf, refusedIn, sources, stateIn, tableBefore } from './checks.ts';
-import { BOTH, cuts, isNear, outline, route, unitOf, Walk } from './hands-walk.ts';
+import { BOTH, cuts, isNear, NEAR, outline, route, unitOf, Walk } from './hands-walk.ts';
 
 describe('the near half of the route, with the hands', () => {
   it('is walked from the boat through the round door: every act that names a thing is reported once, by its owner, and none is refused', () => {
@@ -45,6 +45,9 @@ describe('the near half of the route, with the hands', () => {
     const owners = new Map<string, string>([...[...cuts].map(([unit, row]): [string, string] => [row.id, unit]), [fit.id, GATE], [turn.id, GATE]]);
     expect(walk.log.map((l) => l.by)).toEqual(things.map((a) => owners.get(a.id ?? '') ?? HANDS));
     expect(new Set(walk.log.map((l) => l.by)).size).toBeGreaterThan(2);
+
+    // The cue of the start of the walk, the bow against the dock, was set off once in the whole walk, by the scene that draws the boat.
+    expect(walk.events.flatMap((e) => (e.kind === 'cue' && walk.of.table.start.cues.includes(e.cue) ? [e.from] : []))).toEqual(walk.of.table.start.cues.map(() => NEAR[0]));
 
     // The rows of the table that were done, the goings among them, are the outline's, each once and in its order.
     expect(actsIn(walk.events)).toEqual(want.acts.map((a) => a.id).filter((id) => id));

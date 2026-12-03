@@ -1,15 +1,16 @@
 // The landing (src/scenes/landing/): what it draws against world/layout.json, its floors from the boat to the
-// first run, where a hand reaches the machete and the lantern at every state of the table (the hands draw them), and the same frame
-// from the same tick.
+// first run, where a hand reaches the machete and the lantern at every state of the table (the hands draw them), the cue of
+// the start of the walk set off once at the bow, and the same frame from the same tick.
 import { describe, expect, it } from 'vitest';
 import { standInsOf } from '../../core/draw.ts';
-import { buildOf, partOf, thingOf, within } from '../area.ts';
+import { buildOf, grown, partOf, shapeOf, thingOf, within } from '../area.ts';
 import { reachAt } from '../reach.ts';
+import { gapTo } from '../../walk/geometry.ts';
 import { makeState, stillInputs } from '../../walk/state.ts';
 import { step } from '../../walk/step.ts';
 import { actsIn, drawn, handAt, lastStateOf, layoutFaults, partsFaults, pathFaults, pathOf, SEED, sources, stateIn, tableIn, tick, wayStates, world } from '../../../tests/scenes/checks.ts';
 import type { TickEvent, WorldState } from '../../walk/contract.ts';
-import { UNIT, boatFloor, toolShape, type LandingBuild, type LandingSlot } from './system.ts';
+import { UNIT, boatFloor, bowPoint, toolShape, type LandingBuild, type LandingSlot } from './system.ts';
 
 const build = buildOf<LandingBuild>(sources, UNIT);
 const tools = Object.keys(build.tools);
@@ -37,7 +38,7 @@ describe('the landing', () => {
     for (const stateId of wayStates()) {
       const state = stateIn(UNIT, stateId);
       const found = tools.filter((tool) => tableIn(stateId).tools[tool] === 'found').sort();
-      expect(Object.keys(state.slots[UNIT] as LandingSlot).filter((tool) => (state.slots[UNIT] as LandingSlot)[tool]).sort(), stateId).toEqual(found);
+      expect(Object.keys((state.slots[UNIT] as LandingSlot).found).filter((tool) => (state.slots[UNIT] as LandingSlot).found[tool]).sort(), stateId).toEqual(found);
       // The tools are the hands' to draw in every state (the lead's ruling 5): the scene draws neither.
       expect(toolsDrawn(state), stateId).toEqual([]);
       const reach = reachAt(world, state).filter((r) => r.unit === UNIT);
@@ -68,6 +69,37 @@ describe('the landing', () => {
     for (let i = 0; i < 30; i++) state = tick(state, { ...handAt(state, i % 4 < 2 ? 'main' : 'other', toolShape(sources, tools[i % tools.length]).centre), grip: { main: i % 2 === 0, other: i % 2 === 1 } }, events);
     expect(state.walker.table.at).toBe(dock);
     expect(actsIn(events)).toEqual([]);
+  });
+
+  it('sets off the cue of the start of the walk once, at the bow of the boat, at the first tick of a walk that starts in the boat', () => {
+    // The table names the cue (src/walk/WALK.md, the start of the walk); the scene draws the boat, so it sets it off.
+    const cues = world.table.start.cues;
+    expect(cues.length).toBeGreaterThan(0);
+    const mine = (events: TickEvent[]) => events.flatMap((e) => (e.kind === 'cue' && e.from === UNIT ? [e] : []));
+    const events: TickEvent[] = [];
+    const start = makeState(world, SEED, UNIT);
+    expect(start.walker.table.at).toBe(world.table.first);
+    let state = tick(start, stillInputs(world), events);
+    expect(mine(events).map((e) => e.cue)).toEqual(cues);
+    // Where: at the rim of the boat's hull, in the middle of the end that lies toward the platform of the dock.
+    const hull = shapeOf(thingOf(sources, UNIT, 'boat'));
+    const dock = shapeOf(thingOf(sources, UNIT, 'platform'));
+    const bow = bowPoint(sources);
+    for (const e of mine(events)) expect(e.p).toEqual(bow);
+    if (hull.kind !== 'box') throw new Error('the boat of the layout is no box');
+    expect(within(grown(hull, 1e-6), bow)).toBe(true);
+    expect(bow[1]).toBeCloseTo(hull.centre[1] + hull.size[1] / 2, 9);
+    expect(Math.hypot(bow[0] - hull.centre[0], bow[2] - hull.centre[2])).toBeCloseTo(Math.max(hull.size[0], hull.size[2]) / 2, 9);
+    const stern = [2 * hull.centre[0] - bow[0], bow[1], 2 * hull.centre[2] - bow[2]];
+    expect(gapTo(dock, bow[0], bow[2])).toBeLessThan(gapTo(dock, stern[0], stern[2]));
+    // Once: not again while he stands in the boat, and not in a walk that begins further along the way.
+    for (let i = 0; i < 120; i++) state = tick(state, stillInputs(world), events);
+    expect(mine(events).length).toBe(cues.length);
+    for (const stateId of wayStates().filter((s) => s !== world.table.first)) {
+      const later: TickEvent[] = [];
+      tick(stateIn(UNIT, stateId), stillInputs(world), later);
+      expect(mine(later), stateId).toEqual([]);
+    }
   });
 
   it('draws the same frame from the same tick', () => {
