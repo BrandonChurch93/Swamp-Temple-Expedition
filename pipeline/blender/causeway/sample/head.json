@@ -25,27 +25,27 @@
    "v": [
     [
      0,
-     0.8
+     0.78
     ],
     [
-     0.1,
-     0.86
-    ],
-    [
-     0.3,
-     0.9
-    ],
-    [
-     0.55,
-     0.9
-    ],
-    [
-     0.72,
+     0.08,
      0.89
     ],
     [
+     0.3,
+     0.94
+    ],
+    [
+     0.6,
+     0.94
+    ],
+    [
+     0.76,
+     0.93
+    ],
+    [
      1.0,
-     0.86
+     0.9
     ]
    ],
    "note": "Starting number, STATED by eye from the sheet: [height, half width] of the block without ears."
@@ -100,12 +100,8 @@
    "v": 0.42,
    "note": "Starting number. Where the block's axis stands before the back of the layout's box, so that the back of the headband stands on the box's back."
   },
-  "domeFromZ": {
-   "v": 0.905,
-   "note": "Starting number, STATED from the sheet: the height at which the crown begins to close."
-  },
   "domePower": {
-   "v": 0.45,
+   "v": 0.62,
    "note": "Starting number. How boxy the crown is (1 a round dome, less a flatter top)."
   },
   "courseEdgeM": {
@@ -113,449 +109,20 @@
    "note": "Starting number. How soft the edge of a course is."
   },
   "cornerPowerFront": {
-   "v": 3.0,
+   "v": 3.6,
    "note": "Starting number. How square the block is seen from above, before the axis (2 round, more squarer)."
   },
   "cornerPowerBack": {
    "v": 4.0,
    "note": "Starting number. The same behind the axis."
   },
-  "cheekU": {
-   "v": 0.56,
-   "note": "Starting number, STATED."
-  },
-  "cheekZ": {
-   "v": 0.43,
-   "note": "Starting number, STATED."
-  },
-  "cheekSinkM": {
-   "v": 0.14,
-   "note": "Starting number."
-  },
-  "cheekRadiiM": {
-   "v": [
-    0.26,
-    0.17,
-    0.24
-   ],
-   "note": "Starting number."
-  },
-  "cheekBlendM": {
-   "v": 0.1,
-   "note": "Starting number."
-  },
-  "muzzleSinkM": {
-   "v": 0.07,
-   "note": "Starting number."
-  },
-  "muzzleRadiiM": {
-   "v": [
-    0.46,
-    0.13,
-    0.27
-   ],
-   "note": "Starting number."
-  },
-  "muzzleBlendM": {
-   "v": 0.09,
-   "note": "Starting number."
-  },
-  "chinZ": {
-   "v": 0.075,
-   "note": "Starting number, STATED from the sheet by eye, held beside it."
-  },
-  "chinSinkM": {
-   "v": 0.05,
-   "note": "Starting number."
-  },
-  "chinRadiiM": {
-   "v": [
-    0.33,
-    0.115,
-    0.17
-   ],
-   "note": "Starting number."
-  },
-  "chinBlendM": {
-   "v": 0.06,
-   "note": "Starting number."
-  },
-  "eyeU": {
-   "v": 0.45,
-   "note": "Starting number, STATED from the sheet by eye, held beside it."
-  },
   "eyeZ": {
    "v": 0.585,
    "note": "Starting number, STATED from the sheet by eye: the height of the middle of the eye (the lid is pale with lichen and casts no row the script finds)."
   },
-  "socketSinkM": {
-   "v": 0.0,
-   "note": "Starting number."
-  },
-  "socketRadiiM": {
-   "v": [
-    0.3,
-    0.085,
-    0.17
-   ],
-   "note": "Starting number, STATED: the eye's hollow, [half across, deep, half tall]; its half height is replaced in code by the measured edge of the brow over the eye's middle."
-  },
-  "socketBlendM": {
-   "v": 0.022,
-   "note": "Starting number. How crisp the brow's edge over the hollow is."
-  },
-  "lidSinkM": {
-   "v": 0.04,
-   "note": "Starting number."
-  },
-  "lidRadiiM": {
-   "v": [
-    0.275,
-    0.075,
-    0.1
-   ],
-   "note": "Starting number, STATED from the sheet: the lid is a large soft swell that fills most of the hollow."
-  },
-  "lidAlmondShiftM": {
-   "v": 0.07,
-   "note": "Starting number."
-  },
-  "lidEdgeM": {
-   "v": 0.035,
-   "note": "Starting number."
-  },
-  "lidBlendM": {
-   "v": 0.03,
-   "note": "Starting number."
-  },
-  "browLine": {
-   "v": [
-    [
-     0.14,
-     -0.01,
-     -0.03
-    ],
-    [
-     0.28,
-     0.012,
-     -0.015
-    ],
-    [
-     0.45,
-     0.02,
-     -0.01
-    ],
-    [
-     0.66,
-     0.008,
-     -0.015
-    ],
-    [
-     0.84,
-     -0.03,
-     -0.035
-    ]
-   ],
-   "note": "Starting number, STATED from the sheet: the swell of the brow over its edge as [across, height above the measured edge of the brow, out of the face in metres]; it lies almost in the forehead, the edge is the hollow's."
-  },
-  "browRadiiM": {
-   "v": [
-    0.04,
-    0.05,
-    0.055,
-    0.05,
-    0.04
-   ],
-   "note": "Starting number."
-  },
-  "browBlendM": {
-   "v": 0.05,
-   "note": "Starting number."
-  },
-  "noseLine": {
-   "v": [
-    [
-     0.0,
-     -0.02
-    ],
-    [
-     0.3,
-     0.03
-    ],
-    [
-     0.75,
-     0.095
-    ],
-    [
-     1.0,
-     0.12
-    ]
-   ],
-   "note": "Starting number, STATED from the sheet: the ridge of the nose as [part of the way from the brow's edge down to the tip, out of the face in metres]."
-  },
-  "noseRadiiM": {
-   "v": [
-    0.09,
-    0.1,
-    0.125,
-    0.14
-   ],
-   "note": "Starting number, STATED: the nose is broad and blunt on the sheet."
-  },
-  "noseWingU": {
-   "v": 0.195,
-   "note": "Starting number, STATED."
-  },
   "noseWingOutM": {
-   "v": 0.0,
-   "note": "Starting number."
-  },
-  "noseWingRadiiM": {
-   "v": [
-    0.12,
-    0.13,
-    0.095
-   ],
-   "note": "Starting number."
-  },
-  "noseWingBlendM": {
-   "v": 0.08,
-   "note": "Starting number."
-  },
-  "noseUnderTilt": {
-   "v": -0.15,
-   "note": "Starting number. How much the underside rises toward the tip."
-  },
-  "noseUnderEdgeM": {
-   "v": 0.025,
-   "note": "Starting number."
-  },
-  "noseBlendM": {
-   "v": 0.06,
-   "note": "Starting number."
-  },
-  "nostrilU": {
-   "v": 0.095,
-   "note": "Starting number."
-  },
-  "nostrilBackM": {
-   "v": 0.1,
-   "note": "Starting number."
-  },
-  "nostrilRadiiM": {
-   "v": [
-    0.045,
-    0.06,
-    0.04
-   ],
-   "note": "Starting number."
-  },
-  "nostrilBlendM": {
-   "v": 0.015,
-   "note": "Starting number."
-  },
-  "lipUpperLine": {
-   "v": [
-    [
-     -0.4,
-     0.0,
-     -0.03
-    ],
-    [
-     -0.24,
-     0.02,
-     0.0
-    ],
-    [
-     -0.08,
-     0.032,
-     0.015
-    ],
-    [
-     0,
-     0.027,
-     0.015
-    ],
-    [
-     0.08,
-     0.032,
-     0.015
-    ],
-    [
-     0.24,
-     0.02,
-     0.0
-    ],
-    [
-     0.4,
-     0.0,
-     -0.03
-    ]
-   ],
-   "note": "Starting number, STATED from the sheet: [across, height above the measured cut of the mouth, out in metres]."
-  },
-  "lipUpperRadiiM": {
-   "v": [
-    0.024,
-    0.05,
-    0.062,
-    0.058,
-    0.062,
-    0.05,
-    0.024
-   ],
-   "note": "Starting number."
-  },
-  "lipLowerLine": {
-   "v": [
-    [
-     -0.38,
-     -0.004,
-     -0.03
-    ],
-    [
-     -0.19,
-     -0.024,
-     0.0
-    ],
-    [
-     0,
-     -0.031,
-     0.012
-    ],
-    [
-     0.19,
-     -0.024,
-     0.0
-    ],
-    [
-     0.38,
-     -0.004,
-     -0.03
-    ]
-   ],
-   "note": "Starting number, STATED from the sheet: [across, height above the measured cut of the mouth, out in metres]."
-  },
-  "lipLowerRadiiM": {
-   "v": [
-    0.022,
-    0.06,
-    0.075,
-    0.06,
-    0.022
-   ],
-   "note": "Starting number."
-  },
-  "lipFlat": {
-   "v": 0.7,
-   "note": "Starting number. How flat a lip is front to back (1 round)."
-  },
-  "lipBlendM": {
-   "v": 0.025,
-   "note": "Starting number."
-  },
-  "mouthLine": {
-   "v": [
-    [
-     -0.42,
-     -0.008
-    ],
-    [
-     -0.22,
-     0.003
-    ],
-    [
-     0,
-     0.0
-    ],
-    [
-     0.22,
-     0.003
-    ],
-    [
-     0.42,
-     -0.008
-    ]
-   ],
-   "note": "Starting number, STATED from the sheet: the cut between the lips as [across, height above the measured cut]."
-  },
-  "mouthLineWidthM": {
-   "v": 0.035,
-   "note": "Starting number."
-  },
-  "mouthLineDepthM": {
-   "v": 0.035,
-   "note": "Starting number."
-  },
-  "philtrumWidthM": {
-   "v": 0.09,
-   "note": "Starting number."
-  },
-  "philtrumDepthM": {
-   "v": 0.015,
-   "note": "Starting number."
-  },
-  "foldLine": {
-   "v": [
-    [
-     0.3,
-     0.36
-    ],
-    [
-     0.44,
-     0.28
-    ],
-    [
-     0.5,
-     0.2
-    ],
-    [
-     0.46,
-     0.12
-    ]
-   ],
+   "v": 0.15,
    "note": "Starting number, STATED from the sheet by eye, held beside it."
-  },
-  "foldWidthM": {
-   "v": 0.26,
-   "note": "Starting number."
-  },
-  "foldDepthM": {
-   "v": 0.022,
-   "note": "Starting number."
-  },
-  "lidLine": {
-   "v": [
-    [
-     0.24,
-     -0.006
-    ],
-    [
-     0.34,
-     -0.02
-    ],
-    [
-     0.45,
-     -0.026
-    ],
-    [
-     0.56,
-     -0.02
-    ],
-    [
-     0.66,
-     -0.004
-    ]
-   ],
-   "note": "Starting number, STATED from the sheet: the closed eye's line as [across, height above the eye's middle]."
-  },
-  "lidLineWidthM": {
-   "v": 0.03,
-   "note": "Starting number."
-  },
-  "lidLineDepthM": {
-   "v": 0.005,
-   "note": "Starting number."
   },
   "earZ": {
    "v": [
@@ -565,7 +132,7 @@
    "note": "Starting number, STATED from the sheet (rows 510 to 990 read by eye): the ear slab from height to height."
   },
   "earThickM": {
-   "v": 0.06,
+   "v": 0.05,
    "note": "Starting number. Half the ear slab's thickness."
   },
   "earBackM": {
@@ -585,7 +152,7 @@
    "note": "Starting number."
   },
   "discProudM": {
-   "v": 0.03,
+   "v": 0.015,
    "note": "Starting number."
   },
   "discThickM": {
@@ -623,7 +190,7 @@
    "note": "Starting number."
   },
   "earLineDepthM": {
-   "v": 0.02,
+   "v": 0.03,
    "note": "Starting number."
   },
   "earLineWidthM": {
@@ -688,49 +255,8 @@
    "note": "Starting number. The even grey of the working look's surface."
   },
   "noseTipAboveBase": {
-   "v": 0.04,
-   "note": "Starting number. How far over the measured underside the middle of the tip stands."
-  },
-  "noseWingAboveBase": {
-   "v": 0.02,
-   "note": "Starting number."
-  },
-  "philtrumGap": {
-   "v": [
-    0.012,
-    0.04
-   ],
-   "note": "Starting number. The furrow under the nose: how far it stops under the nose's underside and over the mouth's cut."
-  },
-  "courseOut": {
-   "v": [
-    0.05,
-    0.022
-   ],
-   "note": "Starting number, STATED: how far the headband and the crown's rim stand out, in metres."
-  },
-  "crownRim": {
-   "v": [
-    0.013,
-    0.975
-   ],
-   "note": "Starting number, STATED: the crown's rim begins this far over the measured top of the headband and ends at this height."
-  },
-  "socketBlendBelowM": {
-   "v": 0.12,
-   "note": "Starting number. How softly the hollow runs out into the cheek."
-  },
-  "lidRimAt": {
-   "v": 0.86,
-   "note": "Starting number. Where the line round the lid runs, as a part of the lid's size."
-  },
-  "lidRimWidthM": {
-   "v": 0.04,
-   "note": "Starting number."
-  },
-  "lidRimDepthM": {
-   "v": 0.014,
-   "note": "Starting number."
+   "v": 0.035,
+   "note": "Starting number, STATED from the sheet by eye, held beside it. Where the ridge reaches its full height, over the measured underside."
   },
   "bandJointInset": {
    "v": 0.004,
@@ -1075,6 +601,331 @@
   "fitToleranceM": {
    "v": 0.03,
    "note": "Starting number. How far the model's stone may stand outside or short of the layout's box, in metres (the test beside the scene's code)."
+  },
+  "edgeWornM": {
+   "v": 0.012,
+   "note": "Starting number, STATED from the sheet by eye, held beside it. How worn an edge between two planes is, in metres."
+  },
+  "edgeCutM": {
+   "v": 0.028,
+   "note": "Starting number, STATED from the sheet by eye, held beside it. How wide the step of a cut edge is, in metres."
+  },
+  "faceFadeDepth": {
+   "v": [
+    0.25,
+    0.6
+   ],
+   "note": "Starting number, STATED from the sheet by eye, held beside it. Where the cut face runs out into the block's sides, as parts of the face's depth before the axis."
+  },
+  "cheekSlope": {
+   "v": 0.2,
+   "note": "Starting number, STATED from the sheet by eye, held beside it. How far the cheek's plane falls back for each metre sideways."
+  },
+  "faceFlatHalfM": {
+   "v": 0.24,
+   "note": "Starting number, STATED from the sheet by eye, held beside it. Half the width of the flat middle of the face."
+  },
+  "browArch": {
+   "v": [
+    [
+     0,
+     -0.03
+    ],
+    [
+     0.1,
+     -0.022
+    ],
+    [
+     0.26,
+     0.0
+    ],
+    [
+     0.5,
+     0.004
+    ],
+    [
+     0.66,
+     -0.012
+    ],
+    [
+     0.8,
+     -0.04
+    ]
+   ],
+   "note": "Starting number, STATED from the sheet by eye, held beside it. The brow's edge as [metres from the middle, height over the measured edge of the brow as a part of the head's height]."
+  },
+  "browOutM": {
+   "v": 0.04,
+   "note": "Starting number, STATED from the sheet by eye, held beside it. How far the brow's shelf stands out at its edge."
+  },
+  "socketLowZ": {
+   "v": 0.52,
+   "note": "Starting number, STATED from the sheet by eye, held beside it. The height at which the eye's hollow has run out into the cheek."
+  },
+  "socketDepthM": {
+   "v": 0.085,
+   "note": "Starting number, STATED from the sheet by eye, held beside it. The depth of the eye's hollow under the brow's edge."
+  },
+  "socketInnerSlope": {
+   "v": 1.2,
+   "note": "Starting number, STATED from the sheet by eye, held beside it."
+  },
+  "socketInnerM": {
+   "v": 0.1,
+   "note": "Starting number, STATED from the sheet by eye, held beside it. Where the hollow's wall toward the nose begins, metres from the middle."
+  },
+  "socketOuterSlope": {
+   "v": 0.7,
+   "note": "Starting number, STATED from the sheet by eye, held beside it."
+  },
+  "socketOuterM": {
+   "v": 0.74,
+   "note": "Starting number, STATED from the sheet by eye, held beside it. Where the hollow's wall toward the temple ends."
+  },
+  "eyeXM": {
+   "v": 0.385,
+   "note": "Starting number, STATED from the sheet by eye, held beside it. The eye's middle, metres from the middle of the face."
+  },
+  "lidOuterM": {
+   "v": [
+    0.27,
+    0.105
+   ],
+   "note": "Starting number, STATED from the sheet by eye, held beside it. The almond of the lids: half across, half tall."
+  },
+  "lidInnerM": {
+   "v": [
+    0.225,
+    0.075
+   ],
+   "note": "Starting number, STATED from the sheet by eye, held beside it. The almond of the blank ball inside the lids."
+  },
+  "lidBandM": {
+   "v": -0.008,
+   "note": "Starting number, STATED from the sheet by eye, held beside it. The height of the band of the lids over the cheek's plane."
+  },
+  "lidBallM": {
+   "v": [
+    -0.03,
+    0.035
+   ],
+   "note": "Starting number, STATED from the sheet by eye, held beside it. The ball: its height at its rim, and how far its middle swells from there."
+  },
+  "noseRootDz": {
+   "v": -0.03,
+   "note": "Starting number, STATED from the sheet by eye, held beside it. The root of the nose under the measured edge of the brow, as a part of the height."
+  },
+  "noseRootOutM": {
+   "v": 0.035,
+   "note": "Starting number, STATED from the sheet by eye, held beside it."
+  },
+  "noseTipOutM": {
+   "v": 0.24,
+   "note": "Starting number, STATED from the sheet by eye, held beside it. How far the tip stands before the face."
+  },
+  "noseBridgeHalfM": {
+   "v": [
+    0.09,
+    0.165
+   ],
+   "note": "Starting number, STATED from the sheet by eye, held beside it. Half the width of the flat ridge: at the root, at the tip."
+  },
+  "noseSideSlope": {
+   "v": 1.6,
+   "note": "Starting number, STATED from the sheet by eye, held beside it. How steep the nose's side planes are."
+  },
+  "noseWingHalfM": {
+   "v": 0.265,
+   "note": "Starting number, STATED from the sheet by eye, held beside it."
+  },
+  "noseWingSideSlope": {
+   "v": 3.0,
+   "note": "Starting number, STATED from the sheet by eye, held beside it."
+  },
+  "noseWingTallM": {
+   "v": 0.2,
+   "note": "Starting number, STATED from the sheet by eye, held beside it."
+  },
+  "noseWingTopSlope": {
+   "v": 0.9,
+   "note": "Starting number, STATED from the sheet by eye, held beside it."
+  },
+  "noseChip": {
+   "v": [
+    0.235,
+    0.35,
+    0.5
+   ],
+   "note": "Starting number, STATED from the sheet by eye, held beside it. The broken tip, a plane: its height at the tip's middle, its fall across, its fall downward."
+  },
+  "noseTopSlope": {
+   "v": 1.2,
+   "note": "Starting number, STATED from the sheet by eye, held beside it."
+  },
+  "noseUnderSlope": {
+   "v": 4.0,
+   "note": "Starting number, STATED from the sheet by eye, held beside it. How steep the flat underside is (a cut face cannot overhang)."
+  },
+  "muzzleLine": {
+   "v": [
+    [
+     null,
+     0,
+     0.05
+    ],
+    [
+     null,
+     0.075,
+     0.095
+    ],
+    [
+     "underLipZ",
+     0,
+     0.02
+    ],
+    [
+     "mouthZ",
+     0,
+     0.045
+    ],
+    [
+     "noseBaseZ",
+     0,
+     0.04
+    ],
+    [
+     "noseBaseZ",
+     0.035,
+     0.0
+    ],
+    [
+     "noseBaseZ",
+     0.25,
+     -0.6
+    ]
+   ],
+   "note": "Starting number, STATED from the sheet by eye, held beside it. The block of the mouth and the chin up the middle: each [a measured height's name or none for the foot, added to it as a part of the height, metres before the face]."
+  },
+  "muzzleSideSlope": {
+   "v": 0.45,
+   "note": "Starting number, STATED from the sheet by eye, held beside it."
+  },
+  "muzzleHalfM": {
+   "v": 0.3,
+   "note": "Starting number, STATED from the sheet by eye, held beside it."
+  },
+  "lipHalfM": {
+   "v": 0.335,
+   "note": "Starting number, STATED from the sheet by eye, held beside it. Half the mouth's width."
+  },
+  "lipTaperPower": {
+   "v": 0.8,
+   "note": "Starting number, STATED from the sheet by eye, held beside it."
+  },
+  "lipLine": {
+   "v": [
+    [
+     "mouthZ",
+     -0.059,
+     0
+    ],
+    [
+     "mouthZ",
+     -0.036,
+     0.065
+    ],
+    [
+     "mouthZ",
+     -0.012,
+     0.075
+    ],
+    [
+     "mouthZ",
+     0,
+     0.05
+    ],
+    [
+     "mouthZ",
+     0.014,
+     0.068
+    ],
+    [
+     "mouthZ",
+     0.045,
+     0.04
+    ],
+    [
+     "mouthZ",
+     0.056,
+     0.015
+    ],
+    [
+     "mouthZ",
+     0.06,
+     0
+    ]
+   ],
+   "note": "Starting number, STATED from the sheet by eye, held beside it. The lips up the middle, over the mouth's block: each [the measured cut between the lips, added to it, metres]. The hollow under the lower lip is the measured one."
+  },
+  "mouthCutM": {
+   "v": [
+    0.035,
+    0.05
+   ],
+   "note": "Starting number, STATED from the sheet by eye, held beside it. The cut between the lips: its depth in the middle and at the corners."
+  },
+  "mouthCutWidthM": {
+   "v": 0.04,
+   "note": "Starting number, STATED from the sheet by eye, held beside it."
+  },
+  "mouthCutReach": {
+   "v": 1.05,
+   "note": "Starting number, STATED from the sheet by eye, held beside it."
+  },
+  "philtrum": {
+   "v": [
+    0.09,
+    0.012,
+    0.06
+   ],
+   "note": "Starting number, STATED from the sheet by eye, held beside it. The furrow under the nose: its width, its depth, and where it ends over the cut between the lips as a part of the height."
+  },
+  "bandOutM": {
+   "v": 0.045,
+   "note": "Starting number, STATED from the sheet by eye, held beside it. How far the headband, and the crown over it, stand out of the face under them."
+  },
+  "bandSeam": {
+   "v": [
+    0.035,
+    0.016
+   ],
+   "note": "Starting number, STATED from the sheet by eye, held beside it. The seam between the headband and the crown at its measured height: its width and its depth."
+  },
+  "edgeSoftM": {
+   "v": 0.05,
+   "note": "Starting number, STATED from the sheet by eye, held beside it. How worn the soft edges are (cheek, wing of the nose, the mouth's block)."
+  },
+  "edgeNoseM": {
+   "v": 0.06,
+   "note": "Starting number, STATED from the sheet by eye, held beside it. How worn the edge between the nose's ridge and its side is."
+  },
+  "cheekSwell": {
+   "v": [
+    0.47,
+    0.42,
+    0.42,
+    0.5,
+    0.04
+   ],
+   "note": "Starting number, STATED from the sheet by eye, held beside it. The cheek's swell: [metres from the middle, height, half across in metres, half tall in metres, how far it stands out]."
+  },
+  "bandLean": {
+   "v": 0.11,
+   "note": "Starting number, STATED from the sheet by eye, held beside it. How much narrower the headband is at its top than at its foot, as a part."
+  },
+  "chipFlatness": {
+   "v": 0.5,
+   "note": "Starting number. A spall is knocked only off skin that is this flat across it (a part of its radius)."
   }
  },
  "sheet": {
@@ -1187,6 +1038,25 @@
     "find": "darkest",
     "how": "Where the chin meets the plinth: the darkest row."
    }
+  },
+  "pairPadRows": {
+   "v": 60,
+   "note": "Starting number. Rows of the sheet kept over the stone's top and under its foot in a side-by-side."
+  },
+  "pairCols": {
+   "v": [
+    820,
+    1900
+   ],
+   "note": "Starting number, STATED: columns of the sheet that hold the head, for a side-by-side."
+  },
+  "pairOffGround": {
+   "v": 24,
+   "note": "Starting number. How far from the look's even ground a pixel is to count as the head."
+  },
+  "pairMaxSide": {
+   "v": 2000,
+   "note": "Starting number. The longest side of a side-by-side, in pixels."
   }
  },
  "measured": {
