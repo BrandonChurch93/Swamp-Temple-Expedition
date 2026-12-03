@@ -392,7 +392,12 @@
    1.1
   ],
   "onPlanks": 0.7,
-  "fellUpToM": 3.4
+  "fellUpToM": 3.4,
+  "thickShare": 0.35,
+  "thickRadiusM": [
+   0.055,
+   0.08
+  ]
  },
  "reeds": {
   "clumpsPerTrunk": [
@@ -415,7 +420,35 @@
   "widthM": [
    0.008,
    0.02
-  ]
+  ],
+  "note": "Clumps round the trunks by the seed, and clumps beside the walk: metres from the door point of the area (the broken end), x to the right seen from the boardwalk, z towards the boardwalk.",
+  "besideTheWalk": [
+   [
+    -1.45,
+    3.1
+   ],
+   [
+    1.5,
+    3.4
+   ],
+   [
+    1.25,
+    2.7
+   ],
+   [
+    -1.7,
+    4.3
+   ],
+   [
+    -1.2,
+    5.6
+   ],
+   [
+    1.35,
+    5.9
+   ]
+  ],
+  "besideTheWalkClearM": 0.9
  },
  "tornPlanks": {
   "note": "Places are metres from the door point of the area (the broken end), x to the right seen from the boardwalk, z towards the boardwalk.",

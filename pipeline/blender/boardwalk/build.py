@@ -350,10 +350,10 @@ def curtain(s, part, rng, trees):
         vine_run(vsh, trunk_at(-1), left, r2.uniform(0.3, 0.7), r0, r2); vine_run(vsh, left, right, 0.12, r0, r2, n=16); vine_run(vsh, right, trunk_at(1), r2.uniform(0.3, 0.7), r0, r2)
         r3 = rng_for(s['name'] + ':strands')
         for i in range(Cu['strands']):
-            u = (i + r3.uniform(0.15, 0.85)) / Cu['strands']; x = (u - 0.5) * w; rr = r3.uniform(*Cu['strandRadiusM']); zz = r3.uniform(-1, 1) * s['size'][2] / 2
+            u = (i + r3.uniform(0.15, 0.85)) / Cu['strands']; x = (u - 0.5) * w; thick = r3.random() < Cu['thickShare'] and abs(x) >= Cu['wayHalfM']; rr = r3.uniform(*(Cu['thickRadiusM'] if thick else Cu['strandRadiusM'])); zz = r3.uniform(-1, 1) * s['size'][2] / 2
             A = c + ax * x + az * zz; A.y = top - 0.12 * 4 * u * (1 - u)
             end_whole = bottom + r3.uniform(*Cu['overDeckM']); cut_at = DECK_Y + (r3.uniform(*Cu['cutHighM']) if abs(x) < Cu['wayHalfM'] else r3.uniform(*Cu['cutLowM']))
-            twin = r3.choice((1, 1, 2))
+            twin = 1 if thick else r3.choice((1, 1, 2))
             if piece == 'whole': vine_run(vsh, A, Vector((A.x + r3.uniform(-0.05, 0.05), end_whole, A.z)), 0.0, rr, r3, strands=twin, n=30)
             else:
                 r3.uniform(-0.05, 0.05)
@@ -370,12 +370,15 @@ def curtain(s, part, rng, trees):
                     if on_deck and any(abs(p_.x - c.x) > w / 2 - 0.25 for p_ in pts): continue
                     tube(vsh, pts, [rr * (0.9 + 0.2 * nz(px, q * 0.5, pz)) for q in range(n + 1)], segs=8, tile=0.5, broken_end=rr * 0.6)
 
-def reeds(part, trees):
-    Rd = SH['reeds']; sh = shape(part, 'fern'); rng = rng_for('reeds')
+def reeds(part, trees, door):
+    Rd = SH['reeds']; sh = shape(part, 'fern'); rng = rng_for('reeds'); spots = []
     for t in trees:
         for ci in range(rng.randint(*Rd['clumpsPerTrunk'])):
-            a = rng.uniform(0, 2 * math.pi); dist = t['size'][0] / 2 * rng.uniform(*Rd['outOfRadius']); bx, bz = t['centre'][0] + dist * math.cos(a), t['centre'][2] + dist * math.sin(a)
-            if in_the_way(bx, bz): continue
+            a = rng.uniform(0, 2 * math.pi); dist = t['size'][0] / 2 * rng.uniform(*Rd['outOfRadius']); spots.append((t['centre'][0] + dist * math.cos(a), t['centre'][2] + dist * math.sin(a), 1.3))
+    # Clumps in the water beside the walk, placed from the door point as the torn planks are.
+    spots += [(door[0] + x, door[2] + z, Rd['besideTheWalkClearM']) for x, z in Rd['besideTheWalk']]
+    for bx, bz, clear in spots:
+            if in_the_way(bx, bz, clear): continue
             for bi in range(rng.randint(*Rd['blades'])):
                 o = Vector((bx + rng.gauss(0, Rd['spreadM']), WATER_Y - 0.25, bz + rng.gauss(0, Rd['spreadM']))); hgt = rng.uniform(*Rd['heightM']); wd = rng.uniform(*Rd['widthM'])
                 ya = rng.uniform(0, 2 * math.pi); out = Vector((math.cos(ya), 0, math.sin(ya))); sidev = Vector((-out.z, 0, out.x)); bend = rng.uniform(0.05, 0.45) * hgt; steps = 7
@@ -596,7 +599,7 @@ def build():
         elif kind == 'prop' and 'curtain' in name: curtain(s, part, rng, trees)
         # The water's sheet is look_builder's.
     if door: torn_planks(f'{UNIT}.torn-planks-at-the-break', door, rng_for('torn planks'))
-    reeds(f'{UNIT}.reeds', trees)
+    reeds(f'{UNIT}.reeds', trees, door or [AREA['solids'][0]['centre'][0], 0, AREA['solids'][0]['centre'][2]])
 
 def to_blender():
     for o in list(bpy.data.objects): bpy.data.objects.remove(o, do_unlink=True)
