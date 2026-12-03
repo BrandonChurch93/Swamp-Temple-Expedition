@@ -137,7 +137,7 @@ def crown(part):
         """One small flat leaf piece: a lozenge that lies along `out`, flat to `up`."""
         side = out.cross(up).normalized(); tip = out.normalized() * length / 2
         V = [at - tip, at + side * width / 2, at + tip, at - side * width / 2]
-        leaf.add([(min(max(v.x, ax - R), ax + R), min(max(v.y, yl), yt), v.z) for v in V], [(0, 1, 2), (0, 2, 3)], [(0.0, 0.5), (0.5, 0.0), (1.0, 0.5), (0.5, 1.0)])
+        leaf.add([(min(max(v.x, fr['leftM']), fr['rightM']), min(max(v.y, yl), yt), v.z) for v in V], [(0, 1, 2), (0, 2, 3)], [(0.0, 0.5), (0.5, 0.0), (1.0, 0.5), (0.5, 1.0)])
     for c, wgt in ends:
         r = rng.uniform(*Cn['massRadiusM']) * wgt; sq = Cn['massSquash']
         rho = math.hypot(c.x - ax, c.z - az) / R; tall = r * sq
