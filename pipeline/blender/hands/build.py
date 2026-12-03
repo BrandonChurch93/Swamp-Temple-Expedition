@@ -230,6 +230,7 @@ def detail(hand, CH):
     c = CH['thumb']; rel = co - np.array(c.base); s = rel @ np.array(c.dir); a = rel @ np.array(c.side); u = rel @ np.array(c.up)       # the thumb's own knuckle: the bone's head on the back of its first joint
     near = (np.abs(a) < c.half_width(np.clip(s, 0, c.long)) * 1.3) * sstep(0.0, 0.5, u / c.half_thick(np.clip(s, 0, c.long)))
     move += m(K['thumbHeight']) * bump(s - c.joints[1], m(K['thumbWide'])) * bump(a, m(K['thumbWide'])) * near
+    move += m(K['thumbSecondHeight']) * bump(s - c.joints[2], m(K['thumbSecondWide'])) * bump(a, m(K['thumbSecondWide'])) * near       # and the smaller head on the back of its last joint
     for c0, c1 in zip(fingers, fingers[1:]):
         mid = (np.array(c0.base)[:2] + np.array(c1.base)[:2]) / 2; d = p2 - mid
         move -= m(K['valley']) * np.exp(-(d[:, 0] / m(K['valleyWide'])) ** 2 - ((d[:, 1] + m(K['valleyLong']) * 0.5) / m(K['valleyLong'])) ** 2) * top
