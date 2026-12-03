@@ -33,6 +33,11 @@ def main():
     r = np.nonzero(on.any(axis=1))[0]
     c = np.nonzero(on.any(axis=0))[0]
     ltop, lfoot = int(r[0]), int(r[-1])
+    side = look_path + ".json"  # the stone's own rows, written by the bake beside the look
+    if os.path.exists(side):
+        with open(side) as f:
+            rows_of = json.load(f)
+        ltop, lfoot = rows_of["topRow"], rows_of["footRow"]
     scale = (foot - top) / float(lfoot - ltop)
     look = look.resize((int(round(look.width * scale)), int(round(look.height * scale))), Image.LANCZOS)
     y0 = int(round(ltop * scale)) - (top - max(0, top - pad))
