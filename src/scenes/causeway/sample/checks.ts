@@ -68,6 +68,7 @@ const WIDTH: Record<string, number> = { SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 4 };
 const FLOAT = 5126;
 const USHORT = 5123;
 const UBYTE = 5121;
+const UINT = 5125;
 
 /** The numbers of one accessor, row by row (floats, or whole numbers made parts of one where the file says so). */
 export function rowsOf(glb: Glb, index: number): number[][] {
@@ -92,6 +93,23 @@ export function rowsOf(glb: Glb, index: number): number[][] {
   return rows;
 }
 
+/** The corners of the triangles of a mesh: the whole numbers of its index accessor, as they stand. */
+export function cornersOf(glb: Glb, index: number): number[] {
+  const a = glb.json.accessors?.[index];
+  const bv = a && glb.json.bufferViews?.[a.bufferView];
+  if (!a || !bv) throw new Error(`the .glb has no accessor ${index}.`);
+  const size = a.componentType === UINT ? 4 : a.componentType === USHORT ? 2 : a.componentType === UBYTE ? 1 : 0;
+  if (!size) throw new Error(`accessor ${index} is of a kind this check does not read.`);
+  const view = new DataView(glb.bin.buffer, glb.bin.byteOffset, glb.bin.byteLength);
+  const start = (bv.byteOffset ?? 0) + (a.byteOffset ?? 0);
+  const corners: number[] = [];
+  for (let i = 0; i < a.count; i += 1) {
+    const p = start + i * size;
+    corners.push(size === 4 ? view.getUint32(p, true) : size === 2 ? view.getUint16(p, true) : view.getUint8(p));
+  }
+  return corners;
+}
+
 export interface ModelRecord {
   file: string; bytes: number; sha256: string; layoutSolid: string;
   meshes: { material: string; triangles: number; points: number }[];
@@ -111,6 +129,8 @@ export interface ModelLimits {
   materials: { stone: string; roots: string };
   /** The heights of the nose on the stone, as parts of its height: its underside and the brow's edge. */
   noseBetween: [number, number];
+  /** A triangle whose area is under the square of this length, in metres, has no area (head.json, `meshNoAreaM`). */
+  noAreaM: number;
 }
 
 /** A plan in the world: from and to along x and along z, in metres. */
@@ -193,6 +213,17 @@ export function modelFaults(bytes: Uint8Array, sha256: string, record: ModelReco
       const pos = rowsOf(glb, prim.attributes.POSITION);
       const nor = rowsOf(glb, prim.attributes.NORMAL);
       const col = rowsOf(glb, prim.attributes.COLOR_0);
+      // no triangle of no area: the thinning of a mesh can leave them (run head.v53 shipped 180 in the roots)
+      const corners = cornersOf(glb, prim.indices ?? -1);
+      let flat = 0;
+      for (let i = 0; i + 2 < corners.length; i += 3) {
+        const [a, b, c] = [pos[corners[i]], pos[corners[i + 1]], pos[corners[i + 2]]];
+        const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
+        const v = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
+        const area = 0.5 * Math.hypot(u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]);
+        if (!(area >= limits.noAreaM * limits.noAreaM)) flat += 1;
+      }
+      if (flat > 0) faults.push(`${flat} triangles of the mesh of "${name}" have no area.`);
       // the box: glTF's y is up, the foot at 0, the middle of the foot at the origin
       // the stone keeps to the box. The trunk and the roots may pass it (ruled Dec 3): they keep to their reach
       // and stay off the ground the walker walks

@@ -33,6 +33,7 @@ const limits: ModelLimits = {
   walked: walkedGround(areaOf(sources, UNIT), BODY),
   materials: { stone: data.materials.stone, roots: data.materials.roots },
   noseBetween: [heightOf('noseBaseZ'), heightOf('browEdgeZ')],
+  noAreaM: numberOf('meshNoAreaM'),
 };
 const faultsOf = (b: Uint8Array, r: ModelRecord = record, l: ModelLimits = limits): string[] => modelFaults(b, sha(b), r, solid, l);
 
@@ -115,6 +116,15 @@ describe('the sample causeway head: its model', () => {
     expect(has(moved(roots, (p) => p.map((v) => v * 1.5)), /stands out of the reach of the roots/)).toBe(true);
     expect(has(moved(stone, (p) => [-p[0], p[1], -p[2]]), /\+z is not the face/)).toBe(true);
     expect(has(faultsOf(broken((g) => changeRows(g, primOf(g, stone).attributes.NORMAL, (n) => n.map((v) => -v)))), /normals of the stone point outward/)).toBe(true);
+    // a triangle of no area: the second corner of the first triangle of the roots set on its first corner
+    const flat = broken((g) => {
+      const a = g.json.accessors![primOf(g, roots).indices!];
+      const bv = g.json.bufferViews![a.bufferView];
+      const size = a.componentType === 5125 ? 4 : a.componentType === 5123 ? 2 : 1;
+      const start = g.bin.byteOffset + (bv.byteOffset ?? 0) + (a.byteOffset ?? 0);
+      new Uint8Array(g.bin.buffer).copyWithin(start + size, start, start + size);
+    });
+    expect(has(faultsOf(flat), /1 triangles of the mesh of .* have no area/)).toBe(true);
     // the point colour, whichever kind of number the file keeps it in: moss gone flat, the stains gone flat, alpha under one
     const coloured = (change: (c: number[]) => number[]) => faultsOf(broken((g) => changeRows(g, primOf(g, stone).attributes.COLOR_0, change)));
     expect(has(coloured((c) => [0.5, ...c.slice(1)]), /red \(moss\) of the stone is one flat number/)).toBe(true);

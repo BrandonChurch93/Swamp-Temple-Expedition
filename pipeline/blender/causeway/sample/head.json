@@ -1075,8 +1075,8 @@
   },
   "rootFlat": {
    "v": [
-    0.6,
-    1.3
+    0.65,
+    1.25
    ],
    "note": "Starting number. A root is flattened on what it lies on: its share of the thickness away from it, and along it."
   },
@@ -1116,8 +1116,8 @@
   },
   "trunkFlare": {
    "v": [
-    0.16,
-    0.35
+    0.05,
+    0.3
    ],
    "note": "Starting number. The trunk is wider where it meets the crown: by how much, and over what height that dies away, in metres."
   },
@@ -1349,9 +1349,9 @@
   },
   "mossHigh": {
    "v": [
-    1.2,
-    0.5,
-    0.25
+    8.0,
+    0.66,
+    0.3
    ],
    "note": "Starting number, STATED from the sheet (moss lies in patches on the sides of the crown and of the band, not only on what faces up). Patches of moss on every face high on the head, as red of the point colour of the stone: how much, from which share of the height of the head upward (rising to the crown), and over which value of the slow noise of mossPatchM a patch begins."
   },
@@ -1390,9 +1390,9 @@
   },
   "trunkButtress": {
    "v": [
-    0.15,
+    0.24,
     0.5,
-    13
+    7
    ],
    "note": "Starting number, STATED from the sheet (the tree stands on the crown on its roots, no smooth cone). Over each root the trunk stands out as a buttress that runs down into that root: how far in metres (for the thickest root; thinner ones by their share), over what height that dies away in metres, and its half width round the trunk in degrees."
   },
@@ -1404,6 +1404,10 @@
     0.25
    ],
    "note": "Starting number, STATED from the sheet (a root is ridged along its length like a rope of wood, no hose). The long ridges of a root: how far apart round it in metres, their height as a share of its radius, the fewest round one root (a count), and their twist in turns a metre."
+  },
+  "meshNoAreaM": {
+   "v": 1e-05,
+   "note": "Starting number. After the kept mesh is thinned, an edge shorter than this, in metres, and a triangle of no area are dissolved, so that the file holds no triangle of no area."
   }
  },
  "sheet": {
