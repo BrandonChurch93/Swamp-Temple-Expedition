@@ -14,7 +14,7 @@ import { bodyShapes } from '../../src/creatures/reach.ts';
 import { beatOf, beatsOf, creatureOf } from '../../src/creatures/table.ts';
 import { SPIDER_PARTS, drawing } from '../../src/creatures/spider/draw.ts';
 import { SPIDER, SPIDER_DOES, spiderNumbers, spiderPose, type SpiderAction, type SpiderSlot } from '../../src/creatures/spider/rig.ts';
-import { actFaults, bodyFaults, floorFaults, jointFaults, limitsOf, ontoWalkerFaults, reachFaults, sameFrameFaults, slideFaults, spiderTicks } from './checks.ts';
+import { actFaults, bodyFaults, fangsShownFaults, floorFaults, jointFaults, kneesOutFaults, limitsOf, ontoWalkerFaults, reachFaults, sameFrameFaults, slideFaults, spiderTicks } from './checks.ts';
 import { ROOT, atCutWebs, fighter, hallWorld, inputsOf, run, sources, type Drive, type Tick } from './hall.ts';
 
 /** The action each line of `does` starts, by the line's first words. */
@@ -148,6 +148,31 @@ describe('the spider: its place in the fight (world/layout.json)', () => {
     const walker = stops[back];
     return { fight, walker };
   }
+
+  it('rears with its knees out to the side, and shows its fangs to the walker for as long as it stands reared', () => {
+    const eyeM = sources.config.walk.eyeHeightM;
+    /** The ticks of a run at which the body rears, each with the place of the walker's eyes. */
+    const rearing = (r: Played) => r.ticks.filter((t) => t.spider.action === 'rear').map((t) => ({ tick: t.state.tick, spider: t.spider, eye: [t.state.walker.feet[0], t.state.walker.feet[1] + eyeM, t.state.walker.feet[2]] as Vec3 }));
+    for (const [name, r] of Object.entries(runs)) {
+      const n = spiderNumbers(r.world);
+      /** Of those, the ticks at which it has risen and stands reared. */
+      const reared = rearing(r).filter((t) => t.tick - t.spider.since >= n.rearRiseTicks);
+      // A walker who steps back at once is struck at before it has risen; one who stands sees it reared to the end of its rear.
+      if (name === 'caught') expect(reared.length, name).toBeGreaterThanOrEqual(n.rearTicks - n.rearRiseTicks);
+      expect(rearing(r).length, name).toBeGreaterThan(0);
+      expect(kneesOutFaults(r.world, rearing(r)), name).toEqual([]);
+      expect(fangsShownFaults(r.world, reared), name).toEqual([]);
+    }
+    const { world } = runs.caught;
+    const one = rearing(runs.caught).slice(-1);
+    const pose = spiderPose(one[0].spider, one[0].tick, world);
+    // Broken: a walker who stands behind it sees no fang.
+    const behind = one.map((t) => ({ ...t, eye: [2 * pose.p[0] - t.eye[0], t.eye[1], 2 * pose.p[2] - t.eye[2]] as Vec3 }));
+    expect(fangsShownFaults(world, behind).join('\n')).toMatch(/places measured on fang 0 are hidden from the walker's eyes/);
+    // Broken: the feet of each side are asked across to the other side of the body.
+    const crossed = one.map((t) => ({ ...t, spider: { ...t.spider, feet: t.spider.feet.map((f) => ({ ...f, p: [2 * pose.p[0] - f.p[0], f.p[1], f.p[2]] as Vec3 })) } }));
+    expect(kneesOutFaults(world, crossed).join('\n')).toMatch(/the knee of leg \d stands .* m in from its hip, not out to its side/);
+  });
 
   it('comes up the hall to its place, the layout\'s distance from the walker\'s place there, and stays', () => {
     const { fight, walker } = places();

@@ -2,12 +2,12 @@
 // and gives back what is wrong in words, one line a fault, so that a test can show the check failing on a broken
 // copy of the run. The limits are the config's (`method.creatureChecks`), read by code.
 import type { DrawList } from '../../src/core/draw.ts';
-import type { Shape, TickEvent, Vec3, World } from '../../src/walk/contract.ts';
+import type { Quat, Shape, TickEvent, Vec3, World } from '../../src/walk/contract.ts';
 import { bottomOf, gapOrDepth, topOf } from '../../src/walk/geometry.ts';
-import { add, dist, distFlat, dot, len, mix3, sub, turned } from '../../src/creatures/math.ts';
+import { add, bodyTurn, dist, distFlat, dot, len, mix3, sub, turned } from '../../src/creatures/math.ts';
 import { alligatorNumbers, bedUnder, eyesOf, onLine, piecesOf, type Animal } from '../../src/creatures/alligator/rig.ts';
 import { SPIDER_PARTS, drawing as spiderDrawing } from '../../src/creatures/spider/draw.ts';
-import { CORNERS, floorUnder, spiderNumbers, spiderPose, type SpiderSlot } from '../../src/creatures/spider/rig.ts';
+import { CORNERS, PAIRS, bodyBoxes, fangsOf, floorUnder, spiderNumbers, spiderPose, type SpiderSlot } from '../../src/creatures/spider/rig.ts';
 import { sources, type Tick } from './hall.ts';
 
 export interface Limits { footSlideMaxMm: number; legReachMissMaxMm: number; jointPastLimitMaxDegrees: number; throughFloorOrBodyMaxMm: number; sameFrameDraws: number }
@@ -182,6 +182,74 @@ export function bedFaults(world: World, animals: readonly Animal[], limits: Limi
       }
     }
     if (worst > limits.throughFloorOrBodyMaxMm) out.push(`line ${animal.line}, ${animal.alongM.toFixed(2)} m along, ${animal.deepM.toFixed(3)} m under: the alligator is ${worst.toFixed(3)} mm in the bed`);
+  }
+  return out;
+}
+
+/** Whether the stretch from `a` to `b` passes through a box of a size about its middle, all in the box's own frame. */
+function crosses(a: Vec3, b: Vec3, middle: Vec3, size: Vec3): boolean {
+  let from = 0;
+  let to = 1;
+  for (let axis = 0; axis < 3; axis += 1) {
+    const way = b[axis] - a[axis];
+    const lo = middle[axis] - size[axis] / 2 - a[axis];
+    const hi = middle[axis] + size[axis] / 2 - a[axis];
+    if (way === 0) {
+      if (lo > 0 || hi < 0) return false;
+      continue;
+    }
+    from = Math.max(from, Math.min(lo / way, hi / way));
+    to = Math.min(to, Math.max(lo / way, hi / way));
+    if (from > to) return false;
+  }
+  return true;
+}
+
+/** Into how many pieces a line of sight and a bone are cut where the two are measured against each other, and how near its end a line of sight stops, as a part of its length: the checks' own. */
+const SIGHT_PIECES = 20;
+const SIGHT_SHORT01 = 0.999;
+
+/** The knees stay out to the side when the body rears (kit/03-METHOD.md, The creatures): each stands out from its hip to its own side of the body. */
+export function kneesOutFaults(world: World, ticks: readonly SpiderTick[]): string[] {
+  const out: string[] = [];
+  for (const t of ticks) {
+    const pose = spiderPose(t.spider, t.tick, world);
+    const right = turned(bodyTurn(pose.yawDeg, 0, 0), [1, 0, 0]);
+    pose.legs.forEach((leg, k) => {
+      const outM = (k < PAIRS ? -1 : 1) * dot(sub(leg.knee, leg.hip), right);
+      if (!(outM > 0)) out.push(`tick ${t.tick} (${t.spider.action}): the knee of leg ${k} stands ${(-outM).toFixed(3)} m in from its hip, not out to its side`);
+    });
+  }
+  return out;
+}
+
+/**
+ * The fangs show in the reared pose from the walker's view (kit/03-METHOD.md, The creatures): the middle and
+ * every corner of each fang is seen from the walker's eyes, hidden neither by a box of the body nor by a bone
+ * of a leg.
+ */
+export function fangsShownFaults(world: World, ticks: readonly (SpiderTick & { eye: Vec3 })[]): string[] {
+  const n = spiderNumbers(world);
+  const boxes = bodyBoxes(n);
+  const out: string[] = [];
+  for (const t of ticks) {
+    const pose = spiderPose(t.spider, t.tick, world);
+    const back: Quat = [-pose.q[0], -pose.q[1], -pose.q[2], pose.q[3]];
+    const eye = turned(back, sub(t.eye, pose.p));
+    for (const fang of fangsOf(pose, n, world)) {
+      const places = [fang.p, ...CORNERS.map((c) => add(fang.p, turned(fang.q, [c[0] * n.fang[0], c[1] * n.fang[1], c[2] * n.fang[2]])))];
+      let hidden = 0;
+      for (const place of places) {
+        const own = turned(back, sub(place, pose.p));
+        const byBody = boxes.some((box) => crosses(eye, mix3(eye, own, SIGHT_SHORT01), box.at, box.size));
+        const byLeg = pose.legs.some((leg) => [[leg.hip, leg.knee], [leg.knee, leg.tip]].some(([from, to]) => {
+          for (let i = 0; i <= SIGHT_PIECES; i += 1) for (let k = 0; k <= SIGHT_PIECES; k += 1) if (dist(mix3(t.eye, place, i / SIGHT_PIECES), mix3(from, to, k / SIGHT_PIECES)) < n.legThickM / 2) return true;
+          return false;
+        }));
+        if (byBody || byLeg) hidden += 1;
+      }
+      if (hidden > 0) out.push(`tick ${t.tick} (${t.spider.action}): ${hidden} of the ${places.length} places measured on fang ${fang.side} are hidden from the walker's eyes`);
+    }
   }
   return out;
 }
