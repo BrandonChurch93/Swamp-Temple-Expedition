@@ -7,13 +7,13 @@
       "strengthNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. The strength of the group sun: the direct low sun outside, as the light a face turned to it takes, before the exposure.",
       "colour": [
         1,
-        0.76,
-        0.5
+        0.7,
+        0.42
       ],
       "colourNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. The colour of the group sun, in linear light."
     },
     "sky": {
-      "strength": 1.9,
+      "strength": 1.6,
       "strengthNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. The strength of the group sky: the soft light of the fog and the open sky outside, from above.",
       "colour": [
         0.55,
@@ -121,7 +121,7 @@
       0.99
     ],
     "highlightTintNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. What the lights are multiplied by: warm.",
-    "saturation": 0.9,
+    "saturation": 0.92,
     "saturationNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. 1 leaves the colours; under 1 mutes them (muted greens and one warm source).",
     "contrast": 1.04,
     "contrastNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. 1 leaves the curve; over 1 deepens it.",
@@ -183,11 +183,11 @@
       0.8
     ],
     "noiseContrastNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. The noise is stretched so that this pair of its values becomes none and full.",
-    "nearClearM": 2,
+    "nearClearM": 6,
     "nearClearMNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. Up to this distance from the eye, in metres, the air holds only nearShare01 of the fog.",
-    "nearFullM": 24,
+    "nearFullM": 16,
     "nearFullMNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. From this distance from the eye on, in metres, the air holds the whole fog; between the two it eases.",
-    "nearShare01": 0.3,
+    "nearShare01": 0.08,
     "nearShare01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The share of the fog's density that stands in the air round the eye: 1 is fog alike near and far.",
     "sunPale01": 0.5,
     "sunPale01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The share by which the fog gives the sun's light back paler than the sun's own colour, toward a grey of the same brightness: 0 is the sun's colour, 1 a grey."
