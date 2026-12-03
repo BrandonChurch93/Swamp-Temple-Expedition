@@ -4,9 +4,11 @@ import { existsSync, readFileSync, writeFileSync, appendFileSync, mkdirSync } fr
 import { dirname, join } from 'node:path';
 import { mountainTime } from './config.mjs';
 import { makeRecord, sha256Of, writeJson, freeDiskGb } from './record.mjs';
+import { thingsOf } from './things.mjs';
 import { pngSize } from './png.mjs';
 import { LOOK_COLUMNS, csvLine, parseLooks, lookAllowed, unitOfPart, roundOfUnit, lookFile } from './look-core.mjs';
 
+const isThing = (value) => value !== null && typeof value === 'object';
 export const LOOK_TIER = 'rough';
 export const LOOK_LOG = 'out/work/looks.csv';
 
@@ -31,13 +33,13 @@ export async function runLook({ flags, config, root, capture, read }) {
   if (!unit) {
     const parts = read('parts/PARTS.json');
     try { unit = parts ? unitOfPart(JSON.parse(parts), part) : null; } catch { unit = null; }
-    if (!unit && config.units[part]) unit = part;
+    if (!unit && isThing(config.units[part])) unit = part;
     if (!unit) return stop(`parts/PARTS.json ${parts ? 'does not name' : 'is not there to name'} the part "${part}": give its unit with --unit <unit>`);
   }
-  if (!config.units[unit]) return stop(`"${unit}" is not a unit of the config (${Object.keys(config.units).join(', ')})`);
+  if (!isThing(config.units[unit])) return stop(`"${unit}" is not a unit of the config (${thingsOf(config.units).map(([id]) => id).join(', ')})`);
 
   const view = typeof flags.view === 'string' ? flags.view : `${unit}.test`;
-  if (!config.views[view]) return stop(`"${view}" is not a view of the config`);
+  if (!isThing(config.views[view])) return stop(`"${view}" is not a view of the config`);
 
   const round = flags.round !== undefined ? Number(flags.round) : roundOfUnit(read('kit/PROGRESS.md'), unit);
   if (!Number.isInteger(round) || round < 1) return stop(flags.round !== undefined ? `--round takes a whole number from 1, not "${flags.round}"` : `the Units table of kit/PROGRESS.md gives no round for ${unit}: name it with --round <n>`);

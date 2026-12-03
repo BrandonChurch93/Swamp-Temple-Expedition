@@ -4,6 +4,7 @@
 // The plan is made from world/layout.json alone. It is never drawn over a picture, it carries no
 // grid, no cells, no rulers and no numbered squares, and it is checked by code, not by eye.
 import { createHash } from 'node:crypto';
+import { thingsOf } from './things.mjs';
 
 const sha = (text) => createHash('sha256').update(text).digest('hex');
 const d3 = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
@@ -95,7 +96,7 @@ export function findViewCamera(viewId, config, layout) {
   if (viewId === 'whole.film') return { ok: true, how: 'take', evidence: 'no camera of its own: the performer\'s take gives it, cut as the film is cut' };
 
   if (/the walker's own view/.test(words) && unitAreas) {
-    const sample = Object.entries(config.units).find(([, u]) => u.lookSample);
+    const sample = thingsOf(config.units).find(([, u]) => u.lookSample);
     const area = sample ? layout.areas.find((a) => a.unit === sample[0]) : null;
     if (!area || !(area.path || []).length) return { ok: false, how: 'placed', evidence: 'the look-sample unit has no area with a path in the layout to stand the view on' };
     return { ok: true, how: 'placed', area: area.id, evidence: `no camera in the layout: the builder places it on the path of the look-sample unit ${sample[0]} (area ${area.id}, ${area.path.length} path points) and records it` };
@@ -170,7 +171,7 @@ export function checkWorld({ config, inventoryText, layoutText }) {
   const areaIds = layout.areas.map((a) => a.id);
   lines.push(line(new Set(areaIds).size === areaIds.length && areaIds.length > 0, 'the layout names each area once', `${areaIds.length} areas: ${areaIds.join(', ')}`));
 
-  for (const [unitId, unit] of Object.entries(config.units)) {
+  for (const [unitId, unit] of thingsOf(config.units)) {
     const ids = unitAreaIds(unit, layout);
     const missing = ids.filter((id) => !areaIds.includes(id));
     const own = layout.areas.filter((a) => a.unit === unitId).map((a) => a.id);
@@ -184,7 +185,7 @@ export function checkWorld({ config, inventoryText, layoutText }) {
   const strays = layout.areas.filter((a) => !config.units[a.unit]).map((a) => `${a.id} (${a.unit})`);
   lines.push(line(strays.length === 0, 'every area of the layout belongs to a unit of the config', strays.length ? `not a unit: ${strays.join(', ')}` : `${layout.areas.length} areas, ${new Set(layout.areas.map((a) => a.unit)).size} units`));
 
-  for (const viewId of Object.keys(config.views)) {
+  for (const [viewId] of thingsOf(config.views)) {
     const found = findViewCamera(viewId, config, layout);
     lines.push(line(found.ok, `view ${viewId} has its camera`, found.evidence));
   }
