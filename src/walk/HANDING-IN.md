@@ -73,8 +73,8 @@ The walk itself reports only the goings that name no thing (point 5) and the dan
 ## What a system may call
 
 - `timing.ts`: `spiderDropTicks(world)`, to the spider's next drop; `standingRiseMps(world, room)` and `waterNext(world,
-  surfaceYM, eyesYM, gainedM, riseMps)`, a room's water one tick on; `cueTimesInTicks`, `beatTicks`: the swarm's, the tap's,
-  the stand-off's times; `beginsWalk(world, before)`: the one tick for the cues of the start, set off by who draws their source.
+  surfaceYM, eyesYM, gainedM, riseMps)`, a room's water one tick on; `cueTimesInTicks`, `beatTicks`, `changeTicks(world, act)`:
+  the swarm's, the tap's, the stand-off's and a mechanism's times; `beginsWalk(world, before)`: the one tick for the cues of the start.
 - `words.ts`: `wordsPlace(numbers, thing, eyes, atShutWay)`, where the words of a dropped thing stand.
 - `logline.ts`: `logRunOf(sources)`, `swingAt(swing, log, seconds)`, `logShape(log, spikeReachM, acrossM)`: the swing and
   the shape that `logs.test.ts` passes. It takes the unit's own logs once a system hands in a `touch` shape in the log run.

@@ -58,7 +58,7 @@ export function flooded(b: AreaBuilder): void {
     point: 'the manager\'s call on the far door, Dec 2, 2026, 10:26 PM MT, as the lead passed it on', ruled: true,
     reading: `the cue's words follow the layout. world/layout.json has "${b.layoutWords(door, 'Travel')}", and the sound list has ${b.cueWords('Far door opens')}, the manager's words for the cue, which the list holds since addendum 007 (rule 14). The row stays, set off when the last catch holds`,
     where: ['| Ring heads and the far door |'],
-  });
+  }, b.unitSeconds('doorSinkSeconds'));
 
   // The cues. A pull is the hand's: the ring is grabbed, pulled and let go; the wall answers with a catch or with all of them.
   b.sound(down, 'Wading, waist-deep');

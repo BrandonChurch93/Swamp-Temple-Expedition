@@ -120,6 +120,8 @@ export interface MechanismRow {
   /** The inputs of the hands that set it off, in every state from this area on. */
   hands?: string[];
   changes: string;
+  /** How long its change takes, in seconds, where the unit's own numbers in the config give it a length (units.<unit>.build). */
+  lastsSeconds?: number;
   /** The cues of the sound list that it sets off, by their ids there. */
   cues?: string[];
   open?: OpenMark;
