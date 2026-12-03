@@ -3,7 +3,7 @@
 // outline is played, the take ends where the table ends, no set-back takes the walker at the logs or anywhere
 // else. Its length is read from its inputs and said against walk.minPlayMinutes: whether a take under that
 // stands is the lead's ruling (his note of Dec 3, 2026, 6:01 AM MT), so the test says SHORT and does not fail on it.
-// Of the checks that need no eyes, one is held here for the whole take: he presses against nothing. The others
+// The same seed gives the same whole take, byte for byte. Of the checks that need no eyes, one is held here for the whole take: he presses against nothing. The others
 // are held at every tick for the landing take (perform.test.ts); for the whole take they are not all clean yet.
 import { resolve } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
@@ -39,6 +39,12 @@ describe('the first whole take', () => {
     expect(run.performer.events.filter((e) => e.kind === 'setBack')).toEqual([]);
     expect(run.performer.events.filter((e) => e.kind === 'refused')).toEqual([]);
   });
+
+  it('is the same take, byte for byte, for the same seed', () => {
+    const again = perform(world, n.wholeTake);
+    expect(JSON.stringify(again.take)).toBe(JSON.stringify(run.take));
+    expect(JSON.stringify(again.list)).toBe(JSON.stringify(run.list));
+  }, 900000);
 
   it('has its length read from its inputs, and says whether it is short of walk.minPlayMinutes', () => {
     const minutes = run.performer.seconds / 60;

@@ -324,7 +324,7 @@ export class Performer {
       const reach = Math.min(brakeAhead + n.passWithinM, near);
       shutPoint = near <= brakeAhead + n.passWithinM && feel.shut(px, pz);
       if (!shutPoint && feel.free(goYaw, reach).free < reach) {
-        search: for (let by = n.bodyFollowsBeyondDeg; by <= 90; by += n.bodyFollowsBeyondDeg) {
+        search: for (let by = n.bodyFollowsBeyondDeg; by <= n.feelVeerMostDeg; by += n.bodyFollowsBeyondDeg) {
           for (const side of [this.roundSide, -this.roundSide]) {
             if (feel.free(goYaw + side * by, reach).free < reach) continue;
             goYaw += side * by;
@@ -402,11 +402,11 @@ export class Performer {
       // No speed is held: the pace rises and falls with each step and drifts slowly.
       const pace = 1 - n.paceVary01 * (0.5 + 0.25 * Math.sin(TURN * this.stepPhase) + 0.25 * this.paceDrift[1](t));
       top = Math.min(here, ahead) * share * facingIt * pace;
-      if (this.ask.stop !== false) top = Math.min(top, Math.sqrt(2 * n.brakeMps2 * left * 0.9));
+      if (this.ask.stop !== false) top = Math.min(top, Math.sqrt(2 * n.brakeMps2 * left * n.brakeWayShare01));
       // He brakes before what stops the body, as before a point he stops at, and does not walk into it.
       if (way && way.free < brakeWay) {
         const room = way.free;
-        top = Math.min(top, Math.sqrt(2 * n.brakeMps2 * room * 0.9));
+        top = Math.min(top, Math.sqrt(2 * n.brakeMps2 * room * n.brakeWayShare01));
         if (room < n.arriveWithinM && this.speed < n.brakeMps2 * dt && (shutPoint || !round)) this.stopped = true;
       }
     }

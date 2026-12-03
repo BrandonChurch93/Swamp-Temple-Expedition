@@ -81,7 +81,7 @@ function rowOf(p: Performer, act: Input): ActRow | undefined {
 }
 
 /** Walks on along the way, point by point, until `done`; where the way has no further point he waits. */
-function onward(p: Performer, r: Route, done: () => boolean, run: boolean, seconds = 240): void {
+function onward(p: Performer, r: Route, done: () => boolean, run: boolean, seconds = p.n.wayOnSeconds): void {
   const end = p.state.tick + Math.round(seconds / p.dt);
   while (!done()) {
     if (!p.walking && r.next < r.points.length) {
@@ -108,15 +108,15 @@ function go(p: Performer, r: Route, act: Input, run: boolean, goesOn: boolean): 
   const places = row && row.line === undefined ? p.world.ground.places.filter((x) => x.state === row.to).map((x) => x.shape) : [];
   const within = (at: readonly number[]): boolean => places.some((s) => inside(s, at[0], at[2]));
   p.gaze = null;
-  if (within(p.feet)) { if (!p.until(changed, 60)) throw new Missed('he stands in the place of the state and the table does not go on'); return; }
+  if (within(p.feet)) { if (!p.until(changed, p.n.comeSeconds)) throw new Missed('he stands in the place of the state and the table does not go on'); return; }
   let target = -1;
   for (let i = r.next; i < Math.min(r.points.length, r.next + 8) && target < 0; i += 1) if (within(r.points[i])) target = i;
   if (target < 0) { onward(p, r, changed, run); return; }
   p.walk(r.points.slice(r.next, target + 1), { stop: !goesOn, run });
   r.goal = r.points[target];
   r.next = target + 1;
-  if (!p.until(() => changed() || !p.walking, 240)) throw new Missed('he did not come to the place of the state');
-  if (!changed()) onward(p, r, changed, run, 60);
+  if (!p.until(() => changed() || !p.walking, p.n.wayOnSeconds)) throw new Missed('he did not come to the place of the state');
+  if (!changed()) onward(p, r, changed, run, p.n.comeSeconds);
 }
 
 /** Before an act of the hands: he comes to the point he was walking to where it is a step away, and stops where he is otherwise. */
@@ -134,7 +134,7 @@ function halt(p: Performer): void {
 /** Lowers the head for a reach that goes below the hips, and raises it after. */
 function bendFor(p: Performer, y: number): void {
   const above = y - p.feet[1];
-  p.duckM = above < 0.8 ? Math.min(p.n.duckM, 0.8 - above) : 0;
+  p.duckM = above < p.n.bendBelowM ? Math.min(p.n.duckM, p.n.bendBelowM - above) : 0;
 }
 
 /** A hand goes to a point and stays until the state has it within `withinM` of it. */
@@ -593,7 +593,7 @@ function passLogs(c: Ctx, sill: readonly number[], done: () => boolean): void {
   const period = Math.round(run.swing.seconds / p.dt);
   const now = p.state.tick + 1;
   let best = -1; let bestRun = 0;
-  for (const slack of [0.12, 0.06, 0.02]) {
+  for (const slack of p.n.logSlacksM) {
     for (let d = 0; d < period; d += 1) {
       if (!clear(now + d, slack)) continue;
       let len = 1;
@@ -668,7 +668,7 @@ function cutRope(c: Ctx, act: Input, tool: string, done: () => boolean): void {
   p.arrive(30);
   halt(p);
   const low = shape.centre[1] - shape.size[1] / 2;
-  cut(p, act, done, { aheadM: p.n.armReachM - 0.06, dropM: 0.15, look: [near[0] - bx * 0.4, low + 0.5, near[2] - bz * 0.4] });
+  cut(p, act, done, { aheadM: p.n.armReachM - p.n.cutRopeShortOfReachM, dropM: p.n.cutRopeDropM, look: [near[0] - bx * 0.4, low + 0.5, near[2] - bz * 0.4] });
   // The log comes down: he watches it lie before he goes on.
   const down = slotOf<LogRunSlot>(p.state, LOGRUN).down;
   const log = logRunOf(p.world.sources).logs[down[down.length - 1] ?? 0];
@@ -716,8 +716,8 @@ function stepBack(c: Ctx, row: ActRow, done: () => boolean): void {
   const stepM = p.world.sources.config.walk.stepLengthM;
   const body = bodyShapes(p.state, p.world)[0];
   if (body) p.gaze = body.centre;
-  for (let i = 0; i < 3 && !done(); i += 1) {
-    const far = stepM * (1.3 + 0.2 * p.stream('step').next());
+  for (let i = 0; i < p.n.stepBackMostSteps && !done(); i += 1) {
+    const far = stepM * (p.n.stepBackStepTimes[0] + p.n.stepBackStepTimes[1] * p.stream('step').next());
     p.walk([[p.feet[0] - fx * far, p.feet[2] - fz * far]], { share: 1, look: false, back: true });
     p.until(() => done() || !p.walking, 8);
   }
@@ -735,7 +735,7 @@ function headAct(c: Ctx, row: ActRow, done: () => boolean): void {
   const cfg = p.world.sources.config as unknown as { engine: { desktopLoweredHeadM: number }; walk: { eyeHeightM: number } };
   if (row.head === 'up') {
     p.duckM = 0;
-    if (!p.until(done, 6)) throw new Missed('he raised his head and the table does not have it');
+    if (!p.until(done, p.n.headActSeconds)) throw new Missed('he raised his head and the table does not have it');
     return;
   }
   // Deep enough where the water stands over the eyes of a head lowered by performer.build.duckM: lowered all the way, they are well under.
@@ -753,13 +753,13 @@ function headAct(c: Ctx, row: ActRow, done: () => boolean): void {
     c.r.goal = c.r.points[last];
     p.walk(c.r.points.slice(c.r.next, last + 1), { stop: true });
     c.r.next = last + 1;
-    p.until(() => left() || !p.walking, 60);
+    p.until(() => left() || !p.walking, p.n.comeSeconds);
   }
-  if (!left() && p.state.walker.depthM < need) onward(p, c.r, () => p.state.walker.depthM >= need || left(), false, 60);
+  if (!left() && p.state.walker.depthM < need) onward(p, c.r, () => p.state.walker.depthM >= need || left(), false, p.n.comeSeconds);
   if (left()) throw new Missed('the way led out of the state before the water stood deep enough to put the head under');
   halt(p);
   p.duckM = cfg.walk.eyeHeightM - cfg.engine.desktopLoweredHeadM;
-  if (!p.until(done, 6)) throw new Missed('he put his head under the water and the table does not have it');
+  if (!p.until(done, p.n.headActSeconds)) throw new Missed('he put his head under the water and the table does not have it');
 }
 
 /** Plays one act of the route. `done` says whether the table has it. */
