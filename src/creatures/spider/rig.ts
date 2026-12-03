@@ -59,7 +59,7 @@ export interface SpiderSlot {
   cameM: number;
   /** The eight feet: the left side's four from the front to the back, then the right side's. */
   feet: Foot[];
-  /** True while the hand with the machete swings within the hit's reach, and while the lantern is held up to it: an act is reported as that begins. */
+  /** True while the hand with the machete swings within the hit's reach, and while the lantern is held up to it as it stands reared: an act is reported as that begins. */
   near: boolean;
   lit: boolean;
 }
@@ -130,8 +130,9 @@ export interface SpiderNumbers {
   fallFeet: Vec3[];
   /** The table's own names for what starts each action. */
   states: { webs: string; rears: string; opening: string; fallen: string };
-  hit: { verb: string; thing: string; tools: string[] };
-  light: { verb: string; thing: string; tools: string[] };
+  /** The two acts of the table that are done to the spider, which its system reports: the row's id, its words, and the tools it asks for in a hand. */
+  hit: { act: string; verb: string; thing: string; tools: string[] };
+  light: { act: string; verb: string; thing: string; tools: string[] };
   /** The first words of the lines of `does`, by the action each starts. */
   setBackWhat: string;
   setBackPoint: Vec3;
@@ -246,8 +247,8 @@ export function spiderNumbers(world: World): SpiderNumbers {
     fallRollDeg: n('fallRollDegrees'),
     fallFeet: homes.slice(PAIRS).map((h): Vec3 => [h[0] * curlIn, n('fallCurlUpM'), h[2] * curlIn]),
     states: { webs: stateOf(SPIDER_DOES.drops), rears: stateOf(SPIDER_DOES.rears), opening: stepBack.to, fallen: stateOf(SPIDER_DOES.falls) },
-    hit: { verb: hitAct.verb, thing: hitAct.thing ?? fail('the hit names no thing.'), tools: hitAct.needs?.inHand ?? [] },
-    light: { verb: lightAct.verb, thing: lightAct.thing ?? fail('the light names no thing.'), tools: lightAct.needs?.inHand ?? [] },
+    hit: { act: hitAct.id, verb: hitAct.verb, thing: hitAct.thing ?? fail('the hit names no thing.'), tools: hitAct.needs?.inHand ?? [] },
+    light: { act: lightAct.id, verb: lightAct.verb, thing: lightAct.thing ?? fail('the light names no thing.'), tools: lightAct.needs?.inHand ?? [] },
     setBackWhat: row.what,
     setBackPoint: point,
   };

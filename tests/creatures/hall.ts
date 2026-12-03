@@ -13,7 +13,7 @@ export const ROOT = fileURLToPath(new URL('../..', import.meta.url));
 export const sources = readWalkSources(ROOT);
 
 /** The sizes of the test hall, the tests' own. */
-const HALL = { floorM: 40, placeAcrossM: 5, placeAlongM: 1, placeHighM: 1 } as const;
+const HALL = { floorM: 40, placeAcrossM: 5, placeAlongM: 1, placeHighM: 1, handRestHighM: 0.9, bladeAheadM: 0.7, bladeHighM: 1.1, lampHighM: 1.6 } as const;
 
 /**
  * The world of the test hall. `apart` puts the place of the step back one place's length behind the place of the
@@ -45,7 +45,9 @@ export function inputsOf(world: World, drive: Drive): TickInputs {
   const still = stillInputs(world);
   const hand = (name: string): 'main' | 'other' => (world.sources.config.hands.items[name].hand === 'main' ? 'main' : 'other');
   const n = spiderNumbers(world);
-  const out: TickInputs = { ...still, hands: { main: { ...still.hands.main }, other: { ...still.hands.other } }, move: { forward: drive.forward ?? 0, right: 0, run: false } };
+  // The hands hang at rest unless the drive raises one: a hand that stands still at the head would hold the lantern up at every tick.
+  const rest = { p: [0, HALL.handRestHighM, 0] as Vec3, q: still.hands.main.q };
+  const out: TickInputs = { ...still, hands: { main: { ...rest }, other: { ...rest } }, move: { forward: drive.forward ?? 0, right: 0, run: false } };
   if (drive.blade) out.hands[hand(n.hit.tools[0])] = { p: [0, drive.blade.highM, -drive.blade.aheadM], q: [0, 0, 0, 1] };
   if (drive.lampHighM !== undefined) out.hands[hand(n.light.tools[0])] = { p: [0, drive.lampHighM, 0], q: [0, 0, 0, 1] };
   return out;
@@ -80,7 +82,8 @@ export function atCutWebs(world: World, seed: number): WorldState {
  */
 export function fighter(world: World, how: { hits: boolean; stepsBack: boolean; lamp?: boolean }): (state: WorldState, spider: SpiderSlot) => Drive | null {
   const n = spiderNumbers(world);
-  const reach = { aheadM: 0.7, highM: 1.1 };
+  const reach = { aheadM: HALL.bladeAheadM, highM: HALL.bladeHighM };
+  let flinched = false;
   return (state, spider) => {
     const at = state.walker.table.at;
     const z = state.walker.feet[2];
@@ -88,7 +91,9 @@ export function fighter(world: World, how: { hits: boolean; stepsBack: boolean; 
     if (spider.action === 'fallen') return null;
     if (at === n.states.webs) return { forward: behind < 0 ? -1 : 0 };
     if (at === n.states.rears) {
-      if (how.lamp && spider.action === 'rear') return { lampHighM: 1.6 };
+      // The lantern goes up to the first rear; once the spider has flinched from it, the fight goes on by the step back.
+      if (spider.action === 'flinch') flinched = true;
+      if (how.lamp && !flinched) return { lampHighM: spider.action === 'rear' ? HALL.lampHighM : undefined };
       return { forward: how.stepsBack && spider.action === 'rear' ? -1 : 0 };
     }
     if (at === n.states.opening) {
