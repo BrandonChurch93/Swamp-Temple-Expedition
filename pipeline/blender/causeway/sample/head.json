@@ -125,8 +125,8 @@
    "note": "Starting number, STATED from the sheet by eye: the height of the middle of the eye (the lid is pale with lichen and casts no row the script finds)."
   },
   "noseWingOutM": {
-   "v": 0.17,
-   "note": "Starting number, STATED from the sheet by eye, held beside it."
+   "v": 0.2,
+   "note": "Starting number, STATED from the sheet by eye, held beside it. Since v64 for the lead's point (b) of 3:06 PM MT, Dec 3, the carving plainer than the sheet: the wings of the nostrils stand out more (before: 0.17)."
   },
   "earThickM": {
    "v": 0.095,
@@ -145,12 +145,12 @@
    "note": "Starting number."
   },
   "discProudM": {
-   "v": 0.02,
-   "note": "Starting number."
+   "v": 0.035,
+   "note": "Starting number. Since v64 for the lead's point (b) of 3:06 PM MT, Dec 3, the carving plainer than the sheet: the spool stands further off the lobe (before: 0.02)."
   },
   "earProudM": {
-   "v": 0.06,
-   "note": "Starting number. How far the ear, with its spool, stands off the block's own side at the ear's height, in metres. Until v58 the ear reached the side of the layout's box, which stood 0.06 m off the block's side as it then was; v59 to v61 broadened the block and buried the ear in it."
+   "v": 0.075,
+   "note": "Starting number. How far the ear, with its spool, stands off the block's own side at the ear's height, in metres. Until v58 the ear reached the side of the layout's box, which stood 0.06 m off the block's side as it then was; v59 to v61 broadened the block and buried the ear in it. Since v64 with discProudM, so that the ear's face stands as far off the side as before (before: 0.06)."
   },
   "discThickM": {
    "v": 0.06,
@@ -161,8 +161,8 @@
    "note": "Starting number, STATED from the sheet (row 905 read by eye)."
   },
   "discRadiusM": {
-   "v": 0.125,
-   "note": "Starting number, STATED from the sheet by eye, held beside it."
+   "v": 0.14,
+   "note": "Starting number, STATED from the sheet by eye, held beside it. Since v64 for the lead's point (b) of 3:06 PM MT, Dec 3, the carving plainer than the sheet (before: 0.125)."
   },
   "discBlendM": {
    "v": 0.01,
@@ -175,8 +175,8 @@
    "note": "Starting number. Rings cut in the disc, as parts of its radius."
   },
   "discRingDepthM": {
-   "v": 0.018,
-   "note": "Starting number."
+   "v": 0.025,
+   "note": "Starting number. Since v64 for the lead's point (b) of 3:06 PM MT, Dec 3, the carving plainer than the sheet (before: 0.018)."
   },
   "discRingWidthM": {
    "v": 0.028,
@@ -188,6 +188,38 @@
     0.33
    ],
    "note": "Starting number. A count of two joints on the front, STATED from the sheet."
+  },
+  "bandJointsRound": {
+   "v": [
+    [
+     -0.38,
+     0.25
+    ],
+    [
+     -0.45,
+     0.15,
+     0.62
+    ],
+    0.6,
+    0.45
+   ],
+   "note": "Starting number, STATED: the joints of the headband's blocks on both sides and on the back, which the sheet does not show (its band runs round the head). The joints on each side, in metres behind the block's axis; the joints on the back, as shares of half the layout's width; from which share of that half width a side begins; from how many metres behind the axis the back begins. New in v64."
+  },
+  "sideFlap": {
+   "v": [
+    0.3,
+    0.64,
+    0.2,
+    0.745,
+    0.012,
+    0.02,
+    0.035,
+    0.022,
+    0.02,
+    0.6,
+    3
+   ],
+   "note": "Starting number, STATED, a choice of the builder where the sheet shows nothing (the side behind the ear lies under roots there, and was bare on the model): the cloth of the headband hangs down behind the ear as a flap in low relief. From how many to how many metres behind the block's axis; from which to which share of the head's height; how far it stands out, in metres (0 leaves the side bare); how soft its edge; how far inside its edge a groove runs, the groove's width and depth, in metres; from which share of half the layout's width a side begins; a count of pleats across it. New in v64. Since v65 the flap stands lower and its groove is deeper: at 0.028 m the stone's side reached the plinth's edge (MEASURED on v64: x from -1.000 to 0.998 m) (before: [0.3, 0.64, 0.2, 0.745, 0.028, 0.02, 0.035, 0.022, 0.014, 0.6, 3])."
   },
   "bandJointWidthM": {
    "v": 0.032,
@@ -452,8 +484,8 @@
      0.12
     ],
     [
-     60,
-     64,
+     108,
+     114,
      0.05,
      0.036,
      0.16
@@ -536,7 +568,7 @@
      0.25
     ]
    ],
-   "note": "Starting number, STATED from the sheet (a thick root down the temple between the eye and the ear, one slanting over the brow to the side of the nose, thin ones slanting over the cheek and the side, thick ones behind the ear). Each root: [where round the head it leaves the trunk in degrees from the front toward the head's left, where round the head it reaches the foot, its radius at the trunk in metres, its radius at the foot, how much it wanders]. The count is the length of the list."
+   "note": "Starting number, STATED from the sheet (a thick root down the temple between the eye and the ear, one slanting over the brow to the side of the nose, thin ones slanting over the cheek and the side, thick ones behind the ear). Each root: [where round the head it leaves the trunk in degrees from the front toward the head's left, where round the head it reaches the foot, its radius at the trunk in metres, its radius at the foot, how much it wanders]. The count is the length of the list. Since v65 the second root leaves the trunk 6 degrees further toward the ear: in v64 it left at the same 55 degrees as the first (the jitter) and the two fused into one broad strap down the temple (before: [[52, 56, 0.065, 0.045, 0.12], [60, 64, 0.05, 0.036, 0.16], [42, 66, 0.042, 0.03, 0.18], [12, -24, 0.06, 0.04, 0.14], [-22, -44, 0.03, 0.02, 0.2], [-72, -84, 0.07, 0.05, 0.15], [-112, -128, 0.045, 0.032, 0.18], [92, 104, 0.03, 0.022, 0.18], [124, 132, 0.075, 0.05, 0.14], [176, 158, 0.05, 0.036, 0.16], [-152, -168, 0.06, 0.04, 0.2], [-60, -100, 0.022, 0.012, 0.3], [150, 142, 0.018, 0.011, 0.25]]). Since v66 the second root runs down behind the ear, where the side was bare: beside the first it joined it under the band (v64 as one strap, v65 as a loop over the band with a knot under it), where the sheet has one thick root that forks at the cheek (before: [[52, 56, 0.065, 0.045, 0.12], [66, 70, 0.05, 0.036, 0.16], [42, 66, 0.042, 0.03, 0.18], [12, -24, 0.06, 0.04, 0.14], [-22, -44, 0.03, 0.02, 0.2], [-72, -84, 0.07, 0.05, 0.15], [-112, -128, 0.045, 0.032, 0.18], [92, 104, 0.03, 0.022, 0.18], [124, 132, 0.075, 0.05, 0.14], [176, 158, 0.05, 0.036, 0.16], [-152, -168, 0.06, 0.04, 0.2], [-60, -100, 0.022, 0.012, 0.3], [150, 142, 0.018, 0.011, 0.25]])."
   },
   "rootAngleJitterDeg": {
    "v": 5,
@@ -631,16 +663,16 @@
    "note": "Starting number, STATED from the sheet by eye, held beside it. The brow's edge as [metres from the middle, height over the measured edge of the brow as a part of the head's height]."
   },
   "browOutM": {
-   "v": 0.085,
-   "note": "Starting number, STATED from the sheet by eye, held beside it. How far the brow's shelf stands out at its edge."
+   "v": 0.1,
+   "note": "Starting number, STATED from the sheet by eye, held beside it. How far the brow's shelf stands out at its edge. Since v64 for the lead's point (b) of 3:06 PM MT, Dec 3, the carving plainer than the sheet (before: 0.085)."
   },
   "socketLowZ": {
    "v": 0.52,
    "note": "Starting number, STATED from the sheet by eye, held beside it. The height at which the eye's hollow has run out into the cheek."
   },
   "socketDepthM": {
-   "v": 0.17,
-   "note": "Starting number, STATED from the sheet by eye, held beside it. The depth of the eye's hollow under the brow's edge."
+   "v": 0.195,
+   "note": "Starting number, STATED from the sheet by eye, held beside it. The depth of the eye's hollow under the brow's edge. Since v64 for the lead's point (b) of 3:06 PM MT, Dec 3, the carving plainer than the sheet: the eye deeper under the brow (before: 0.17)."
   },
   "socketInnerSlope": {
    "v": 1.2,
@@ -683,9 +715,9 @@
   "lidBallM": {
    "v": [
     -0.03,
-    0.04
+    0.055
    ],
-   "note": "Starting number, STATED from the sheet by eye, held beside it. The ball: its height at its rim, and how far its middle swells from there."
+   "note": "Starting number, STATED from the sheet by eye, held beside it. The ball: its height at its rim, and how far its middle swells from there. Since v64 for the lead's point (b) of 3:06 PM MT, Dec 3, the carving plainer than the sheet: the ball fuller between the lids (before: [-0.03, 0.04])."
   },
   "noseRootDz": {
    "v": -0.03,
@@ -711,20 +743,20 @@
    "note": "Starting number, STATED from the sheet by eye, held beside it. How steep the nose's side planes are."
   },
   "noseWingHalfM": {
-   "v": 0.285,
-   "note": "Starting number, STATED from the sheet by eye, held beside it."
+   "v": 0.31,
+   "note": "Starting number, STATED from the sheet by eye, held beside it. Since v64 for the lead's point (b) of 3:06 PM MT, Dec 3, the carving plainer than the sheet (before: 0.285)."
   },
   "noseWingSideSlope": {
-   "v": 2.2,
-   "note": "Starting number, STATED from the sheet by eye, held beside it."
+   "v": 3.0,
+   "note": "Starting number, STATED from the sheet by eye, held beside it. Since v64 for the lead's point (b) of 3:06 PM MT, Dec 3, the carving plainer than the sheet (before: 2.2)."
   },
   "noseWingTallM": {
    "v": 0.2,
    "note": "Starting number, STATED from the sheet by eye, held beside it."
   },
   "noseWingTopSlope": {
-   "v": 0.9,
-   "note": "Starting number, STATED from the sheet by eye, held beside it."
+   "v": 1.5,
+   "note": "Starting number, STATED from the sheet by eye, held beside it. Since v64 for the lead's point (b) of 3:06 PM MT, Dec 3, the carving plainer than the sheet: a crease over the wing (before: 0.9)."
   },
   "noseChip": {
    "v": [
@@ -802,18 +834,23 @@
    "v": [
     [
      "mouthZ",
-     -0.059,
+     -0.062,
      0.0
     ],
     [
      "mouthZ",
-     -0.036,
-     0.1014
+     -0.052,
+     0.085
+    ],
+    [
+     "mouthZ",
+     -0.03,
+     0.118
     ],
     [
      "mouthZ",
      -0.012,
-     0.117
+     0.125
     ],
     [
      "mouthZ",
@@ -822,18 +859,18 @@
     ],
     [
      "mouthZ",
-     0.014,
-     0.1061
+     0.012,
+     0.115
     ],
     [
      "mouthZ",
-     0.045,
-     0.0624
+     0.04,
+     0.085
     ],
     [
      "mouthZ",
-     0.056,
-     0.0234
+     0.052,
+     0.06
     ],
     [
      "mouthZ",
@@ -841,14 +878,14 @@
      0.0
     ]
    ],
-   "note": "Starting number, STATED from the sheet by eye, held beside it. The lips up the middle, over the mouth's block: each [the measured cut between the lips, added to it, metres]. The hollow under the lower lip is the measured one."
+   "note": "Starting number, STATED from the sheet by eye, held beside it. The lips up the middle, over the mouth's block: each [the measured cut between the lips, added to it, metres]. The hollow under the lower lip is the measured one. Since v64 for the lead's point (b) of 3:06 PM MT, Dec 3, the carving plainer than the sheet: the lips rise from a sharp edge to a flat, as the sheet's do (before: [[\"mouthZ\", -0.059, 0.0], [\"mouthZ\", -0.036, 0.1014], [\"mouthZ\", -0.012, 0.117], [\"mouthZ\", 0, 0.078], [\"mouthZ\", 0.014, 0.1061], [\"mouthZ\", 0.045, 0.0624], [\"mouthZ\", 0.056, 0.0234], [\"mouthZ\", 0.06, 0.0]])."
   },
   "mouthCutM": {
    "v": [
-    0.05,
-    0.065
+    0.055,
+    0.07
    ],
-   "note": "Starting number, STATED from the sheet by eye, held beside it. The cut between the lips: its depth in the middle and at the corners."
+   "note": "Starting number, STATED from the sheet by eye, held beside it. The cut between the lips: its depth in the middle and at the corners. Since v64 for the lead's point (b) of 3:06 PM MT, Dec 3, the carving plainer than the sheet (before: [0.05, 0.065])."
   },
   "mouthCutWidthM": {
    "v": 0.036,
@@ -919,6 +956,14 @@
    "v": 3.2,
    "note": "Starting number. How hard a root turns back toward its own line round the head."
   },
+  "rootStall": {
+   "v": [
+    10,
+    0.35,
+    6
+   ],
+   "note": "Starting number. A root stands still where, over this many steps, it has made less than this share of their length as way (it turns on the spot under a ledge, the band's lower edge, and grows a knuckle there); it is then let go straight down for this many steps and sits on the skin again. New in v64, for the lead's point (c) of 3:06 PM MT, Dec 3. MEASURED in v64: no root stands still (the least way made by any root over these steps is 0.62 of their length), so this guard did not act there; the knuckle was a fork's joint, see rootForks."
+  },
   "noseBall": {
    "v": [
     0.24,
@@ -943,10 +988,10 @@
   },
   "lidRidgeM": {
    "v": [
-    0.046,
-    0.022
+    0.06,
+    0.03
    ],
-   "note": "Starting number. How far the fold of the lid stands out, in metres: over the eye, under the eye."
+   "note": "Starting number. How far the fold of the lid stands out, in metres: over the eye, under the eye. Since v64 for the lead's point (b) of 3:06 PM MT, Dec 3, the carving plainer than the sheet: the lids heavier (before: [0.046, 0.022])."
   },
   "lidTurnM": {
    "v": 0.04,
@@ -1020,19 +1065,19 @@
   },
   "bandBreak": {
    "v": [
-    0.66,
-    -0.03,
-    0.17,
-    0.85,
-    1.7,
-    1.0
+    0.42,
+    -0.01,
+    0.2,
+    0.75,
+    2.2,
+    0.9
    ],
-   "note": "Starting number, STATED from the sheet (the lower edge of the band is broken off at one place). Where across the face (share of half the width), how far over the lower edge of the band (share of the height), how large in metres, how far out of the skin its middle lies (share of its size), and how wide and how tall it is (shares of its size)."
+   "note": "Starting number, STATED from the sheet (the lower edge of the band is broken off at one place). Where across the face (share of half the width), how far over the lower edge of the band (share of the height), how large in metres, how far out of the skin its middle lies (share of its size), and how wide and how tall it is (shares of its size). Since v64 for the lead's point (b) of 3:06 PM MT, Dec 3, the carving plainer than the sheet: on the sheet the band's lower edge is broken off over the eye on the ear's side, a third of the face wide and near half the band tall (before: [0.66, -0.03, 0.17, 0.85, 1.7, 1.0])."
   },
   "rootForks": {
    "v": [
     2,
-    0.15,
+    0.3,
     0.7,
     0.55,
     18,
@@ -1040,7 +1085,19 @@
     0.016,
     1
    ],
-   "note": "Starting number. How the roots fork: the most forks of one root, between which shares of the way down the head, the child's share of the thickness, how far it parts round the head in degrees (least, most), the thinnest root in metres, and how deep forks of forks go."
+   "note": "Starting number. How the roots fork: the most forks of one root, between which shares of the way down the head, the child's share of the thickness, how far it parts round the head in degrees (least, most), the thinnest root in metres, and how deep forks of forks go. Since v65 no chance fork above the brow: in v64 one began at z 2.00 m, under the band's lower edge, and its joint stood there as a knuckle (the lead's point (c)) (before: [2, 0.15, 0.7, 0.55, 18, 52, 0.016, 1])."
+  },
+  "rootForkAt": {
+   "v": [
+    [
+     0,
+     0.6,
+     16,
+     0.8,
+     0.85
+    ]
+   ],
+   "note": "Starting number, STATED from the sheet (the thick root down the temple before the ear parts in two at the height of the cheek, and both run on over the plinth). Forks that are sure, each: which root of the list `roots` (counted from 0), at which share of the way down the head, how far the child parts round the head in degrees (toward the head's left), the child's share of the thickness, and the share the root itself keeps. New in v64, for the lead's point (c) of 3:06 PM MT, Dec 3."
   },
   "rootsOpen": {
    "v": [
@@ -1064,11 +1121,11 @@
   "rootFoot": {
    "v": [
     0.3,
-    0.9,
+    0.6,
     30,
-    0.35
+    0.6
    ],
-   "note": "Starting number. The feet of the roots: how far a root runs on over the platform in metres before it goes into it, the share of the thickness its end has, how far it swings aside at the foot in degrees, and how likely it forks on the plinth."
+   "note": "Starting number. The feet of the roots: how far a root runs on over the platform in metres before it goes into it, the share of the thickness its end has, how far it swings aside at the foot in degrees, and how likely it forks on the plinth. Since v66 the roots are thinner at their ends and fork more often on the plinth (the lead's eye on v63 beside the sheet, 3:50 PM MT, Dec 3) (before: [0.3, 0.9, 30, 0.35])."
   },
   "rootFlare": {
    "v": [
@@ -1162,8 +1219,8 @@
    "note": "Starting number. The cell of the field of the wood for the kept model, in metres."
   },
   "rootTriangles": {
-   "v": 56000,
-   "note": "Starting number. A count: triangles of the kept mesh of the trunk and the roots (64000 until v56; fewer since the deeper bark of v58 made the file's maps larger and the file must stay under repo.hostedFileMaxMb)."
+   "v": 53000,
+   "note": "Starting number. A count: triangles of the kept mesh of the trunk and the roots (64000 until v56; fewer since the deeper bark of v58 made the file's maps larger and the file must stay under repo.hostedFileMaxMb). Since v65 fewer, so that the file stays under 10,000,000 bytes as well as under repo.hostedFileMaxMb (v64: 10,019,192 bytes) (before: 56000)."
   },
   "rootDive": {
    "v": [
@@ -1230,11 +1287,11 @@
   "earHollow": {
    "v": [
     0.04,
-    0.06,
+    0.075,
     0.022,
     0.03
    ],
-   "note": "Starting number, STATED from the sheet. The hollow inside the rim of the ear: how wide the rim, how deep the hollow, how soft its edge, and how far over the spool it ends, in metres."
+   "note": "Starting number, STATED from the sheet. The hollow inside the rim of the ear: how wide the rim, how deep the hollow, how soft its edge, and how far over the spool it ends, in metres. Since v64 for the lead's point (b) of 3:06 PM MT, Dec 3, the carving plainer than the sheet: the hollow inside the rim deeper (before: [0.04, 0.06, 0.022, 0.03])."
   },
   "noseBreak": {
    "v": [
@@ -1388,9 +1445,9 @@
   "earChannel": {
    "v": [
     0.09,
-    0.045
+    0.06
    ],
-   "note": "Starting number, STATED from the sheet (the ear stands as a relief on the side of the head, a recess round it). A channel cut into the side of the head round the whole outline of the ear: its width and its depth, in metres."
+   "note": "Starting number, STATED from the sheet (the ear stands as a relief on the side of the head, a recess round it). A channel cut into the side of the head round the whole outline of the ear: its width and its depth, in metres. Since v64 for the lead's point (b) of 3:06 PM MT, Dec 3, the carving plainer than the sheet (before: [0.09, 0.045])."
   },
   "trunkButtress": {
    "v": [
