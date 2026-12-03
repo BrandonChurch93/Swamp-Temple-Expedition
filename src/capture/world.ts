@@ -60,6 +60,17 @@ export function sceneByDefault(mode: string, seam: { drawings: readonly unknown[
   return visitor && seam !== null && seam.drawings.length > 0 ? 'world' : 'testscene';
 }
 
+/** Where the drawing of a rig that moves by itself lies: a creature's folder. */
+const RIG_FOLDER = /^\.\.\/creatures\//;
+
+/**
+ * The slots of the rigs that move by themselves: those whose `draw.ts` lies in a creature's folder. The engine
+ * tells such a rig by its place, as it gathers it by its place, and draws it in the rig's own set of greys.
+ */
+export function gatherRigSlots(files: Record<string, { drawing?: FolderDrawing }> = found): string[] {
+  return Object.keys(files).sort().filter((path) => RIG_FOLDER.test(path)).flatMap((path) => (typeof files[path].drawing?.slot === 'string' ? [files[path].drawing!.slot] : []));
+}
+
 /** Every folder's drawing, in the order of their paths, which is the same on every machine. */
 export function gatherDrawings(files: Record<string, { drawing?: FolderDrawing }> = found): FolderDrawing[] {
   const out: FolderDrawing[] = [];
@@ -81,6 +92,11 @@ export function gatherDrawings(files: Record<string, { drawing?: FolderDrawing }
  * With `units` the list is checked against the contract, and a fault is loud: it names the folder.
  */
 export function drawAll(drawings: readonly FolderDrawing[], slots: Record<string, unknown>, tick: number, world: World, units?: readonly string[]): DrawList {
+  return drawEach(drawings, slots, tick, world, units).flatMap((each) => each.list);
+}
+
+/** The same things, each folder's list beside the name of its slot, in the order of the drawings. */
+export function drawEach(drawings: readonly FolderDrawing[], slots: Record<string, unknown>, tick: number, world: World, units?: readonly string[]): { slot: string; list: DrawList }[] {
   const out = [];
   for (const d of drawings) {
     const list = d.draw(slots[d.slot], tick, world);
@@ -88,9 +104,19 @@ export function drawAll(drawings: readonly FolderDrawing[], slots: Record<string
       const faults = faultsOf(list, units);
       if (faults.length) throw new Error(`The drawing of the slot "${d.slot}" hands over a list the drawing contract finds fault in at tick ${tick}:\n${faults.map((f) => `- ${f}`).join('\n')}`);
     }
-    out.push(...list);
+    out.push({ slot: d.slot, list });
   }
   return out;
+}
+
+/** The ids of the parts that the drawings of the named slots handed in: the parts of the rigs that move by themselves. */
+export function partsOfSlots(each: readonly { slot: string; list: DrawList }[], slots: readonly string[]): string[] {
+  const parts = new Set<string>();
+  for (const { slot, list } of each) {
+    if (!slots.includes(slot)) continue;
+    for (const thing of list) if (thing.is !== 'words') parts.add(thing.part);
+  }
+  return [...parts];
 }
 
 /** Checks a list of written inputs: each with a tick, in tick order, none before `from`. Throws in words. */

@@ -16,6 +16,8 @@
     "standInGreyBack01Note": "Added to the grey of a face that looks along +z of world/layout.json, and taken from one that looks along -z.",
     "standInGreyWater01": 0.2,
     "standInGreyWater01Note": "The one grey of a stand-in sheet of water, darker than a floor so that the walker reads where the water is.",
+    "standInRigGreyShare01": 0.15,
+    "standInRigGreyShare01Note": "The share of a stand-in's greys that a rig which moves by itself (a creature) is drawn with: each of its faces has the fixed grey of its direction times this share, plain and unlit like every stand-in. Darker than floor, wall, ceiling and water, so that the walker tells it from the room at a glance, and still a grey shape that reads as a stand-in. The build's starting number.",
     "standInRoundSidesCount": 24,
     "standInRoundSidesCountNote": "How many flat sides a round stand-in (a trunk, a pillar, a log) is drawn with.",
     "cameraNearM": 0.05,

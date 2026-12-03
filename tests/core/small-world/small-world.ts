@@ -60,6 +60,25 @@ export function smallWorld(unit: string, reading?: Reading): FolderDrawing<Small
   };
 }
 
+/** The one part of the small rig, and where its box stands: its near face 2.5 m ahead of the start, its top below the eyes. */
+export const SMALL_RIG: { slot: string; part: string; size: Vec3; at: Vec3 } = { slot: 'smallrig', part: 'small.rig', size: [1.2, 0.9, 1.0], at: [-0.9, 0.45, -3.0] };
+
+/** The word of the address that adds the small rig to the page, and its value that tells the seam it is a rig that moves by itself. */
+export const RIG_WORD = { key: 'rig', told: 'told', untold: 'untold' } as const;
+
+/**
+ * A rig that moves by itself, as the tests have one: a box on the floor that turns with the tick, handed in by a
+ * drawing of its own, as a creature's folder hands in its rig. It has no part in the state: the tick alone moves it.
+ */
+export function smallRig(unit: string): FolderDrawing<undefined> {
+  return {
+    slot: SMALL_RIG.slot,
+    draw(_part, tick) {
+      return [{ is: 'standin', part: SMALL_RIG.part, piece: 'body', unit, standIn: true, shape: { kind: 'box', size: SMALL_RIG.size }, pose: { p: SMALL_RIG.at, q: turnAboutY(90 * tick) } }];
+    },
+  };
+}
+
 /** What stops the walker in the small world, as the `colliders` view is handed it. */
 export const SMALL_COLLIDERS: ColliderPicture[] = [
   { shape: { kind: 'wall', outline: [[-4, 2], [-4, -10], [4, -10]], heightM: 3, thicknessM: 0.4, closed: false }, pose: { p: [0, 0, 0], q: NO_TURN } },
