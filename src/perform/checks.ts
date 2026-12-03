@@ -160,15 +160,21 @@ export function motionWatch(world: World, most = 20): { see: (was: WorldState, i
   return { see, faults, measures: m };
 }
 
-/** One touching: a hand within performer.build.clearWorldM of a solid, from its first tick to its last. */
-export interface Touching { hand: HandName; solid: string; from: number; ticks: number; leastM: number; insideTicks: number; act: string | null }
+/**
+ * One touching: a hand within performer.build.clearWorldM of a solid, from its first tick to its last. `tool`: the
+ * act that names it is done with a tool in the hand. `thingWithin`: what that act reaches for lies within the solid
+ * as the world has it, so the hand that takes hold of it is inside the solid by the world's own shapes.
+ */
+export interface Touching { hand: HandName; solid: string; from: number; ticks: number; leastM: number; insideTicks: number; act: string | null; tool: boolean; thingWithin: boolean }
 
 /**
  * The watch of what the hands touch (the lead's ruling of Dec 3, 2026, 6:38 AM MT): a hand comes within
  * performer.build.clearWorldM of a solid only where an act of the table has it touch that thing, and it never goes
  * inside one. A touching is named by its act: the act the table could take at a tick of the touching while the
- * hand was at what the scene hands in to reach for it. `faults` names each touching no act names, and each hand
- * inside a solid. Call `end` after the last tick.
+ * hand was at what the scene hands in to reach for it. `faults` names each touching no act names; each touching in
+ * an act done with a tool (the tool touches, the hand stays out); and each hand inside a solid, but for the solid
+ * that the thing of its act itself lies within (a ring under the water of the pool, within the pool's solid).
+ * Call `end` after the last tick.
  */
 export function touchWatch(world: World): { see: (was: WorldState, inputs: TickInputs, state: WorldState) => void; end: () => void; touchings: Touching[]; faults: string[] } {
   const n = buildOf(world);
@@ -178,7 +184,8 @@ export function touchWatch(world: World): { see: (was: WorldState, inputs: TickI
   const close = (t: Touching): void => {
     touchings.push(t);
     if (t.act === null) faults.push(`tick ${t.from}: the ${t.hand} hand is within ${n.clearWorldM} m of \`${t.solid}\` for ${t.ticks} ticks (${t.leastM.toFixed(3)} m at the least), and no act of the table has it touch that`);
-    else if (t.insideTicks > 0) faults.push(`tick ${t.from}: the ${t.hand} hand is inside \`${t.solid}\` for ${t.insideTicks} ticks (\`${t.act}\`)`);
+    else if (t.tool) faults.push(`tick ${t.from}: the ${t.hand} hand is within ${n.clearWorldM} m of \`${t.solid}\` for ${t.ticks} ticks in \`${t.act}\`, an act done with a tool: the tool touches it, the hand stays out`);
+    else if (t.insideTicks > 0 && !t.thingWithin) faults.push(`tick ${t.from}: the ${t.hand} hand is inside \`${t.solid}\` for ${t.insideTicks} ticks (\`${t.act}\`)`);
   };
   const see = (was: WorldState, _inputs: TickInputs, state: WorldState): void => {
     const w = state.walker;
@@ -194,11 +201,15 @@ export function touchWatch(world: World): { see: (was: WorldState, inputs: TickI
         if (gap >= n.clearWorldM) continue;
         const key = `${hand} ${solid.id}`;
         seen.add(key);
-        const t = open.get(key) ?? { hand, solid: solid.id, from: state.tick, ticks: 0, leastM: Infinity, insideTicks: 0, act: null };
+        const t = open.get(key) ?? { hand, solid: solid.id, from: state.tick, ticks: 0, leastM: Infinity, insideTicks: 0, act: null, tool: false, thingWithin: false };
         t.ticks += 1;
         t.leastM = Math.min(t.leastM, gap);
         if (gap <= 0) t.insideTicks += 1;
-        if (t.act === null && at) t.act = `${at.verb} ${at.thing}`;
+        if (t.act === null && at) {
+          t.act = `${at.verb} ${at.thing}`;
+          t.tool = acts.some((a) => a.verb === at.verb && a.thing === at.thing && (a.needs?.inHand ?? []).length > 0);
+          t.thingWithin = clearOf(solid.shape, at.shape.centre) <= 0;
+        }
         open.set(key, t);
       }
       for (const [key, t] of [...open]) if (t.hand === hand && !seen.has(key)) { open.delete(key); close(t); }

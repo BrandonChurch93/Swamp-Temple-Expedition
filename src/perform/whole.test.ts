@@ -75,15 +75,18 @@ describe('the first whole take', () => {
     expect(view.drops.filter((s) => !inFrame(s.framed)).map((s) => `tick ${s.tick}: x ${s.framed.x.toFixed(2)}, y ${s.framed.y.toFixed(2)}`)).toEqual([]);
   });
 
-  it('names each touching of a hand and a solid by its act, and says how many no act names', () => {
-    // The lead's ruling 5 of Dec 3, 2026, 6:38 AM MT. The take is not mended there yet: the touchings no act names are
-    // counted and said, NOT YET CLEAN, and the test does not fail on them until the take is mended.
+  it('keeps the hands clear of the world: a hand touches a solid only where an act of the table has it touch that thing, and it is inside none', () => {
+    // The lead's ruling 5 of Dec 3, 2026, 6:38 AM MT: each touching is named by its act; a solid no act names, a hand
+    // that touches where its tool should, and a hand inside a solid fail it. A hand is inside a solid only where the
+    // thing of its act lies within that solid as the world has it: those ticks are counted and said, not failed.
     const named = touch.touchings.filter((t) => t.act !== null);
     const acts = new Set(world.table.areas.flatMap((a) => a.acts).map((a) => `${a.verb} ${a.thing}`));
     for (const t of named) expect(acts.has(t.act as string)).toBe(true);
     const bare = touch.touchings.filter((t) => t.act === null);
     const ticks = (list: typeof bare): number => list.reduce((sum, t) => sum + t.ticks, 0);
-    console.info(`the whole take: ${named.length} touchings an act names (${ticks(named)} ticks, ${named.reduce((sum, t) => sum + t.insideTicks, 0)} of them inside the solid); ${bare.length} touchings no act names (${ticks(bare)} ticks): ${bare.length === 0 ? 'clean' : 'NOT YET CLEAN'}.`);
+    console.info(`the whole take: ${named.length} touchings an act names (${ticks(named)} ticks); ${bare.length} touchings no act names (${ticks(bare)} ticks).`);
+    for (const t of named) console.info(`the whole take: \`${t.act}\`: the ${t.hand} hand at \`${t.solid}\` from tick ${t.from} for ${t.ticks} ticks${t.insideTicks > 0 ? `, ${t.insideTicks} of them inside it${t.thingWithin ? ' (the thing of the act lies within that solid)' : ''}` : ''}.`);
+    expect(touch.faults).toEqual([]);
   });
 
   it('presses against nothing: the walk never holds his feet back, in one go, by more than performer.build.passWithinM of the way his inputs ask', () => {
