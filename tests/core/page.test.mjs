@@ -12,7 +12,7 @@
 // of shown frames, its notice). The one timeout below only decides when a page that never answers is given up.
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { readdirSync, readFileSync } from 'node:fs';
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { launchBrowser, openPage } from '../../tools/lib/browser.mjs';
@@ -477,6 +477,156 @@ describe('the world on the page', () => {
     expect(got.loaded.presetLacks).toMatch(/No folder hands in a floor/);
     expect(got.then.preset).toBe(first);
     expect(said.filter((line) => line.includes('is not a preset'))).toEqual([]);
+  });
+
+  test('the words of the list are drawn as letters in the world: turned to the walker, and gone when their line leaves the list', async () => {
+    const { page, said } = await worldPage();
+    const got = await page.evaluate(async (take) => {
+      const s = window.showcase;
+      await s.loadTake(take);
+      await s.frame(0);
+      const start = { state: s.state(), scene: s.info().scene };
+      await s.frame(take.frames / 2 - 1);
+      const walked = { state: s.state(), scene: s.info().scene };
+      await s.frame(take.frames - 1);
+      const end = { state: s.state(), scene: s.info().scene };
+      s.setDiagnostic('messages');
+      await s.frame(0);
+      const marked = s.info().scene;
+      s.setDiagnostic(null);
+      return { start, walked, end, marked };
+    }, WALK_TAKE);
+    // At the start the one line of the small world is drawn where the list puts it, and it faces the walker's eyes.
+    for (const at of [got.start, got.walked]) {
+      expect(at.state.slots.small.taken).toBe(false);
+      expect(at.scene.words).toBe(1);
+      expect(at.scene.wordsDrawn.map((w) => [w.id, w.text])).toEqual([['small.take', 'Take the box.']]);
+      const [w] = at.scene.wordsDrawn;
+      const eyes = at.state.walker.head.p;
+      const to = [0, 1, 2].map((i) => eyes[i] - w.at[i]);
+      const far = Math.hypot(...to);
+      for (const i of [0, 1, 2]) expect(w.faces[i]).toBeCloseTo(to[i] / far, 9);
+      // The line is as long as its letters, and a capital is as high as the list says: nothing of it is sized by the screen.
+      expect(w.lineM).toBeGreaterThan(4 * 0.06);
+      expect(w.lineM).toBeLessThan(13 * 0.06);
+      expect(w.sheetM[0]).toBeGreaterThan(w.lineM);
+    }
+    // The walker has moved, so the line has turned with him: it is turned about its own place, not carried by the view.
+    expect(got.walked.state.walker.feet).not.toEqual(got.start.state.walker.feet);
+    expect(got.walked.scene.wordsDrawn[0].faces).not.toEqual(got.start.scene.wordsDrawn[0].faces);
+    expect(got.walked.scene.wordsDrawn[0].at).toEqual(got.start.scene.wordsDrawn[0].at);
+    // The letters of a line are filled once, however often it is turned.
+    expect(got.walked.scene.wordsFilled).toBe(1);
+    // The box is taken: its line has left the list, and nothing of it is drawn.
+    expect(got.end.state.slots.small.taken).toBe(true);
+    expect(got.end.scene.words).toBe(0);
+    expect(got.end.scene.wordsDrawn).toEqual([]);
+    expect(got.marked.words).toBe(1);
+    expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
+  });
+
+  test('the reading test on the grey world: a line at messages.readDistanceM in the desktop view stands where the world puts it, warm white on its shadow, and turns out of the view with the world', async () => {
+    const size = CONFIG.formats.preview;
+    const E = CONFIG.engine;
+    const { page, said } = await worldPage({ reading: 1 });
+    const got = await page.evaluate(async (size) => {
+      const s = window.showcase;
+      s.setFormat({ width: size.width, height: size.height });
+      await s.loadTake({ preset: 'start', frames: 8, inputs: [{ tick: 0, turnDeg: 1 }, { tick: 8, turnDeg: 0 }] });
+      await s.frame(0);
+      const still = { state: s.state(), info: s.info(), px: s.pixels() };
+      await s.frame(4);
+      const turned = { state: s.state(), px: s.pixels() };
+      return { still, turned };
+    }, size);
+    const [W, H] = [size.width, size.height];
+    expect([got.still.px.width, got.still.px.height]).toEqual([W, H]);
+    const rgbOf = (px) => Buffer.from(px.base64, 'base64');
+    // Light as the screen shows it, from a byte of the picture; and the light of a pixel, the eye's weights on its three.
+    const light = (byte) => (byte <= 10 ? byte / 3294.6 : ((byte / 255 + 0.055) / 1.055) ** 2.4);
+    const lightAt = (rgb, x, y) => 0.2126 * light(rgb[3 * (y * W + x)]) + 0.7152 * light(rgb[3 * (y * W + x) + 1]) + 0.0722 * light(rgb[3 * (y * W + x) + 2]);
+    // The grey world has no colour: a pixel that is warmer than grey is a letter's.
+    const warm = (rgb, x, y) => rgb[3 * (y * W + x)] - rgb[3 * (y * W + x) + 2] > 12;
+    const boxOfWarm = (rgb, y0, y1) => {
+      const box = { x0: W, x1: -1, y0: H, y1: -1, count: 0 };
+      for (let y = Math.max(0, y0); y < Math.min(H, y1); y += 1) {
+        for (let x = 0; x < W; x += 1) {
+          if (!warm(rgb, x, y)) continue;
+          box.count += 1;
+          if (x < box.x0) box.x0 = x;
+          if (x > box.x1) box.x1 = x;
+          if (y < box.y0) box.y0 = y;
+          if (y > box.y1) box.y1 = y;
+        }
+      }
+      return box;
+    };
+    // Where a point of the world falls in the picture, for eyes that look along -z: the view is formats.captureFovDegrees wide.
+    const perM = W / 2 / Math.tan((CONFIG.formats.captureFovDegrees * Math.PI) / 360);
+    const eyes = got.still.state.walker.head.p;
+    const fall = (p) => [W / 2 + (perM * (p[0] - eyes[0])) / (eyes[2] - p[2]), H / 2 - (perM * (p[1] - eyes[1])) / (eyes[2] - p[2])];
+    const lines = got.still.info.scene.wordsDrawn.filter((w) => w.id.startsWith('small.read.'));
+    expect(lines.map((w) => w.id)).toEqual(['small.read.dark', 'small.read.bright']);
+    const info = got.still.info.words;
+    expect(info).toMatchObject({ letterHeightM: E.wordsLetterHeightM, readDistanceM: CONFIG.messages.readDistanceM, fixedToScreen: false });
+    const rgb = rgbOf(got.still.px);
+    const measured = {};
+    for (const w of lines) {
+      // The line is at the reading distance from the eyes, at the letter size of the config.
+      expect(Math.hypot(...[0, 1, 2].map((i) => w.at[i] - eyes[i]))).toBeCloseTo(CONFIG.messages.readDistanceM, 9);
+      const [cx, cy] = fall(w.at);
+      const far = eyes[2] - w.at[2];
+      const band = (perM * w.sheetM[1]) / far;
+      const box = boxOfWarm(rgb, Math.floor(cy - band), Math.ceil(cy + band));
+      expect(box.count).toBeGreaterThan(200);
+      // The letters lie where the world puts the line: about its middle, as long as the line is at that distance.
+      const long = (perM * w.lineM) / far;
+      expect(Math.abs((box.x0 + box.x1 + 1) / 2 - cx)).toBeLessThan(4);
+      expect(Math.abs(box.x1 + 1 - box.x0 - long)).toBeLessThan(0.04 * long);
+      expect(box.x0).toBeGreaterThan(0);
+      expect(box.x1).toBeLessThan(W - 1);
+      // The light of the letters, of the shadow close round them and of what lies behind the line.
+      const lights = [];
+      for (let y = box.y0; y <= box.y1; y += 1) for (let x = box.x0; x <= box.x1; x += 1) lights.push(lightAt(rgb, x, y));
+      lights.sort((a, b) => a - b);
+      const letter = lights[Math.floor(lights.length * 0.98)];
+      const shadow = lights[Math.floor(lights.length * 0.02)];
+      // What lies behind the line: the picture just past the line's sheet, on the side of the picture's middle.
+      const behind = lightAt(rgb, Math.round(cx), Math.round(cy + (cy < H / 2 ? 1.2 : -1.2) * band));
+      const ratio = (a, b) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+      measured[w.id] = { box, capitalPx: info.capitalPxAtReadDistance, linePx: long, letter, shadow, behind, letterToBehind: ratio(letter, behind), letterToShadow: ratio(letter, shadow) };
+      // Warm white: the letter's own pixels are the brightest of the picture here, and brighter than what lies behind.
+      expect(letter).toBeGreaterThan(behind);
+      expect(letter).toBeGreaterThan(0.6);
+      // The shadow is never lighter than what lies behind the line: it is a shadow, and nothing glows.
+      expect(shadow).toBeLessThanOrEqual(behind + 1e-3);
+    }
+    // Against the dark the letters stand by themselves; against the bright floor it is the shadow that carries them.
+    expect(measured['small.read.dark'].behind).toBeLessThan(0.01);
+    expect(measured['small.read.bright'].behind).toBeGreaterThan(0.3);
+    expect(measured['small.read.bright'].letterToShadow).toBeGreaterThan(measured['small.read.bright'].letterToBehind);
+    // The floor of the reading: against the bright floor the letters stand three times as light as the shadow round them, and more.
+    expect(measured['small.read.bright'].letterToShadow).toBeGreaterThan(3);
+    // Never fixed to the screen: the walker turns, and the letters move across the picture as the world does.
+    const yaw = (q) => (2 * Math.atan2(q[1], q[3]) * 180) / Math.PI;
+    const turnedBy = yaw(got.turned.state.walker.head.q) - yaw(got.still.state.walker.head.q);
+    expect(Math.abs(turnedBy)).toBeGreaterThan(2);
+    expect(Math.abs(turnedBy)).toBeLessThan(15);
+    const [, cy] = fall(lines[0].at);
+    const band = (perM * lines[0].sheetM[1]) / (eyes[2] - lines[0].at[2]);
+    const before = boxOfWarm(rgb, Math.floor(cy - band), Math.ceil(cy + band));
+    const after = boxOfWarm(rgbOf(got.turned.px), Math.floor(cy - 3 * band), Math.ceil(cy + 3 * band));
+    const moved = (after.x0 + after.x1) / 2 - (before.x0 + before.x1) / 2;
+    if (process.env.WORDS_DUMP) {
+      mkdirSync(process.env.WORDS_DUMP, { recursive: true });
+      writeFileSync(join(process.env.WORDS_DUMP, 'reading-rough.rgb'), rgb);
+      writeFileSync(join(process.env.WORDS_DUMP, 'reading-rough.json'), JSON.stringify({ width: W, height: H, turnedBy, moved, measured, head: got.still.state.walker.head, lines }, null, 1));
+    }
+    // A turn to the left (the head's turn about the upright grows) carries the world, and the letters with it, to the right.
+    expect(Math.abs(moved)).toBeGreaterThan(0.8 * perM * Math.tan((Math.abs(turnedBy) * Math.PI) / 180));
+    expect(Math.abs(moved)).toBeLessThan(1.3 * perM * Math.tan((Math.abs(turnedBy) * Math.PI) / 180));
+    expect(Math.sign(moved)).toBe(Math.sign(turnedBy));
+    expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
   });
 
   test('a frame of a run of a list of inputs is drawn from the state at its tick: in any order, and frame B after frame A equals B on a fresh load', async () => {

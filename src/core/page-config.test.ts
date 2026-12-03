@@ -49,7 +49,9 @@ describe('the cut of the config that the page carries', () => {
     const keys: string[] = [];
     const strings: string[] = [];
     walk(cut, 'config', keys, strings);
-    expect(keys.filter((k) => /note|words|url|address|chat|prompt/i.test(k.split('.').pop()!))).toEqual([]);
+    // A key that ends in "words" holds somebody's quoted words; the engine's numbers of the words that float (engine.words...) begin with it and are numbers.
+    expect(keys.filter((k) => /note|words$|url|address|chat|prompt/i.test(k.split('.').pop()!))).toEqual([]);
+    expect(keys.filter((k) => /^words/i.test(k.split('.').pop()!)).every((k) => k.startsWith('config.engine.'))).toBe(true);
     // The strings it holds: the name of the showcase, the browser feature a headset needs, the final resolution, the way a headset turns, and the ids of the views.
     expect(strings.filter((s) => !s.startsWith('config.views.')).sort()).toEqual([`config.name=${whole.name}`, `config.host.xrCheck=${whole.host.xrCheck}`, `config.film.finalResolution=${whole.film.finalResolution}`, `config.walk.turn.headset=${whole.walk.turn.headset}`].sort());
     const text = JSON.stringify(cut);

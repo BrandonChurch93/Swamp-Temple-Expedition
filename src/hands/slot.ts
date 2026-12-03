@@ -73,9 +73,11 @@ function handFor(world: World, slot: HandsSlot, tool: ToolRow): HandName[] {
  * The slot brought to what the table and the walker say: the hands where the walker has them, each thing where
  * the table has it, the blade and the light measured, the messages placed. `before` is the slot of the tick
  * before, or null where the slot is made; `fresh` is true where nothing moved from the tick before (the slot
- * made, or put back at a set-back), so that no swing is read from a jump of the walker.
+ * made, or put back at a set-back), so that no swing is read from a jump of the walker. `sameTick` is true where
+ * `before` is the slot as it was settled earlier in this same tick: the speed of the blade is the one measured
+ * then, and the words that show for a time count the tick once.
  */
-export function settle(world: World, before: HandsSlot | null, walker: WalkerPart, table: Walker, fresh: boolean): HandsSlot {
+export function settle(world: World, before: HandsSlot | null, walker: WalkerPart, table: Walker, fresh: boolean, sameTick = false): HandsSlot {
   const n = buildOf(world);
   const slot = emptySlot(world, walker);
   if (before) {
@@ -125,7 +127,7 @@ export function settle(world: World, before: HandsSlot | null, walker: WalkerPar
   if (bladeHand !== undefined && bladePose && kindOf(world, n.bladeThing) === 'blade') {
     const edge = bladeEnds(world, bladePose);
     const last = fresh ? null : before?.blade ?? null;
-    const speedMps = last ? Math.hypot(edge.tip[0] - last.tip[0], edge.tip[1] - last.tip[1], edge.tip[2] - last.tip[2]) / world.tickSeconds : 0;
+    const speedMps = !last ? 0 : sameTick ? last.speedMps : Math.hypot(edge.tip[0] - last.tip[0], edge.tip[1] - last.tip[1], edge.tip[2] - last.tip[2]) / world.tickSeconds;
     slot.blade = { from: edge.from, tip: edge.tip, speedMps, swings: speedMps >= n.swingMinSpeedMps, hand: bladeHand };
   }
   const lightHand = handsHolding(slot, n.lightThing)[0];
@@ -135,7 +137,7 @@ export function settle(world: World, before: HandsSlot | null, walker: WalkerPar
   }
 
   // 4. The messages.
-  const words = wordsOf(world, table, slot.things, walker.head.p, before?.messages ?? [], slot.far);
+  const words = wordsOf(world, table, slot.things, walker.head.p, before?.messages ?? [], slot.far, sameTick);
   slot.messages = words.messages;
   slot.far = words.far;
   return slot;
