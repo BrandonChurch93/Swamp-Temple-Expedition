@@ -1,7 +1,8 @@
 // The landing for the walk (src/walk/HANDING-IN.md): its floors, solids, waters and places from
 // world/layout.json, the boat at its rest as a floor, the bow as the step onto the platform, and the machete
 // and the lantern where they are found (src/walk/WALK.md, area 1: "Machete in the mooring post", "Lantern
-// hooks"). The hands report the taking; the scene hands over where a hand reaches them. The scene draws the
+// hooks"). The hands draw them and take them by their own measure; the scene keeps only whether the table has
+// each still found, and hands over no shape for them (the lead's ruling of Dec 3, 2026, 6:01 AM MT). The scene draws the
 // boat, so it sets off the cue of the start of the walk, the bow against the dock, at the bow (the lead's ruling
 // of Dec 3, 2026, 5:08 AM MT: a cue is set off by the one who draws its source, at the source's place). It
 // imports no drawing.
@@ -9,12 +10,11 @@ import type { Floor, Shape, System, Vec3, World } from '../../walk/contract.ts';
 import { topOf, turned } from '../../walk/geometry.ts';
 import { beginsWalk } from '../../walk/timing.ts';
 import type { WalkSources } from '../../walk/sources.ts';
-import { buildOf, grown, groundOf, partOf, pointAt, shapeOf, thingOf, type UnitBuild } from '../area.ts';
-import type { ReachOf } from '../reach.ts';
+import { buildOf, groundOf, partOf, pointAt, shapeOf, thingOf, type UnitBuild } from '../area.ts';
 
 export const UNIT = 'landing';
 
-export interface ToolBuild { verb: string; sizeM: number[]; fromTopM: number[]; reachM: number }
+export interface ToolBuild { verb: string; sizeM: number[]; fromTopM: number[] }
 export interface LandingBuild extends UnitBuild { boatFloorPoint: number; tools: Record<string, ToolBuild> }
 
 /** For each tool of `units.landing.build.tools`: whether it is still where it is found, at the post. */
@@ -71,11 +71,4 @@ export const system: System<LandingSlot> = {
     const now = found(tick.world, tick.table().tools);
     return Object.keys(now).every((tool) => now[tool] === slot[tool]) ? slot : now;
   },
-};
-
-export const reach: ReachOf<LandingSlot> = (slot, world) => {
-  const post = thingOf(world.sources, UNIT, 'post');
-  return Object.entries(build(world.sources).tools)
-    .filter(([tool]) => slot[tool])
-    .map(([tool, t]) => ({ unit: UNIT, part: partOf(UNIT, post.name), verb: t.verb, thing: tool, by: 'hands' as const, shape: grown(toolShape(world.sources, tool), t.reachM) }));
 };
