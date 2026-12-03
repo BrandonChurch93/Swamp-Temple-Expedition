@@ -65,23 +65,16 @@ export function standingRiseMps(world: World, room: { fromYM: number; eyesYM: nu
  *
  * `eyesAheadYM` is the height his eyes will have on the lowest floor of the way out still ahead of him in the
  * room: its owner reads the floors from the layout and hands it in (the lead's ruling of Dec 3, 2026, 10:04 AM
- * MT). With it the water never falls: it rises or holds. While he comes nearer, however slowly, it rises no
- * higher than walk.build.escapeWaterHeldBelowEyesM below the lower of his eyes now and his eyes there, so he wades
- * down a flight into deeper water and a walker who keeps moving keeps that much over it. Water that stands higher
- * than that already, because he stopped, holds where it is while he moves.
- *
- * Without `eyesAheadYM` the rule of before stands in, for a caller that does not hand it in yet: the ceiling is
- * under his eyes now, and where the way takes his eyes down to the water it gives way. It goes when every caller
- * hands the eyes ahead in.
+ * MT). The water never falls: it rises or holds. While he comes nearer, however slowly, it rises no higher than
+ * walk.build.escapeWaterHeldBelowEyesM below the lower of his eyes now and his eyes there, so he wades down a
+ * flight into deeper water and a walker who keeps moving keeps that much over it. Water that stands higher than
+ * that already, because he stopped, holds where it is while he moves.
  */
-export function waterNext(world: World, surfaceYM: number, eyesYM: number, gainedM: number, riseMps: number, eyesAheadYM?: number): number {
+export function waterNext(world: World, surfaceYM: number, eyesYM: number, gainedM: number, riseMps: number, eyesAheadYM: number): number {
   const risen = surfaceYM + riseMps * world.tickSeconds;
   if (!(gainedM > 0)) return risen;
   const below = world.sources.config.walk.build.escapeWaterHeldBelowEyesM;
-  if (eyesAheadYM !== undefined) return Math.max(surfaceYM, Math.min(risen, Math.min(eyesYM, eyesAheadYM) - below));
-  const held = eyesYM - below;
-  const kept = Math.max(surfaceYM, Math.min(risen, held));
-  return kept < eyesYM ? kept : held;
+  return Math.max(surfaceYM, Math.min(risen, Math.min(eyesYM, eyesAheadYM) - below));
 }
 
 /**
