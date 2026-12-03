@@ -480,10 +480,12 @@ def cut_stems(s, part, stems, c, ax, w, door):
             on_deck = abs(x) < Cu['wayHalfM'] + Mv['wayMarginM'] or r.random() < Mv['outerOnPlanks']
             if st['outward']: on_deck = False  # a heavy length does not stay on the planks: it topples outward, off the edge
             if lies_short: on_deck = True
+            # The planks under the curtain (the platform of the layout) and how far from the way's middle their edge lies.
+            planks = [o for o in AREA['solids'] if o['kind'] == 'platform' and abs(c.x - o['centre'][0]) < o['size'][0] / 2 and abs(c.z - o['centre'][2]) < o['size'][2] / 2]
+            edge = (planks[0]['size'][0] / 2 if planks else half)
             if lies_short:
                 # On the planks beside the middle of the walker's way, flung ahead, lying nearly along the way: its whole girth on the planks.
-                planks = [o for o in AREA['solids'] if o['kind'] == 'platform' and abs(c.x - o['centre'][0]) < o['size'][0] / 2 and abs(c.z - o['centre'][2]) < o['size'][2] / 2]
-                edge = (planks[0]['size'][0] / 2 if planks else half); girth = max(lr); lo_x = min(max(Mv['shortClearM'], CFG['walk']['bodyWidthM'] / 2) + girth, edge - girth); hi_x = max(lo_x, edge - girth)
+                girth = max(lr); lo_x = min(max(Mv['shortClearM'], CFG['walk']['bodyWidthM'] / 2) + girth, edge - girth); hi_x = max(lo_x, edge - girth)
                 flung = clamp(r.uniform(*Mv['shortFlungM']), 0.0, max(0.0, to_break - ln - Mv['edgeM']))
                 rest = foot + ax * (side * (r.uniform(lo_x, hi_x) - abs(x))) + fwd * flung; spread = math.radians(r.uniform(-Mv['shortSpreadDeg'], Mv['shortSpreadDeg']))
                 for attempt in range(12):
@@ -496,7 +498,7 @@ def cut_stems(s, part, stems, c, ax, w, door):
                 # The blade flings it ahead as it cuts: no farther than the planks reach before the break.
                 flung = clamp(r.uniform(*Mv['flungM']), 0.0, max(0.0, to_break - ln - Mv['edgeM']))
                 # Where its foot comes to lie across the planks: strewn to either side of where it hung, from a stream of its own, never past the planks' edge.
-                rs = rng_for(f"{s['name']}:strewn:{k}"); room = half - Mv['edgeM']; across = clamp(clamp(x, -room, room) + rs.uniform(-Mv['strewM'], Mv['strewM']), -room, room)
+                rs = rng_for(f"{s['name']}:strewn:{k}"); room = edge - Mv['edgeM']; across = clamp(clamp(x, -room, room) + rs.uniform(-Mv['strewM'], Mv['strewM']), -room, room)
                 rest = foot + ax * (across - x) + fwd * flung; spread = math.radians(r.uniform(-Mv['spreadDeg'], Mv['spreadDeg']))
                 # Its far end comes to lie anywhere across the planks, so that the lengths cross each other and do not lie side by side
                 # (the draw above stays, unused, so that every number drawn after it is the one of the takes before).
@@ -504,7 +506,7 @@ def cut_stems(s, part, stems, c, ax, w, door):
                 spread = clamp(turn, -lim, lim) * (1.0 if (Quaternion(up, 0.1) @ fwd).dot(ax) > 0 else -1.0)
                 for attempt in range(12):
                     h = Quaternion(up, spread) @ fwd
-                    if abs((rest + h * ln - c).dot(ax)) < half - Mv['edgeM']: break
+                    if abs((rest + h * ln - c).dot(ax)) < room: break
                     spread *= 0.7
             else:
                 # It topples outward and lies in the water beside the planks.
