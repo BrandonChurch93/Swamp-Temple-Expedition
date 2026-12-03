@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest';
 import * as THREE from 'three';
 import { readRawConfig } from '../../src/core/config-facts.ts';
 import { readLook } from '../../src/world/look.ts';
-import { farTrunks, fogBankColour, noiseCube, ripples, sunFrame, surroundColour, surroundPicture } from '../../src/world/outside.ts';
+import { airNearTheEye, farTrunks, fogBankColour, fogFrag, fogNear, noiseCube, ripples, sunFrame, surroundColour, surroundPicture } from '../../src/world/outside.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const config = readRawConfig(root) as { seed: number; look: { file: string; lightGroups: string[] }; world: { layout: { path: string } } };
@@ -176,5 +176,36 @@ describe('the far trunks of the outside', () => {
     expect(widestAtTop).toBeCloseTo(first.girthM * t.topShare01, 4);
     // None where the count is 0.
     expect(farTrunks(config.seed, around, waterY, { ...t, count: 0 }).positions).toHaveLength(0);
+  });
+});
+
+describe('the air round the eye', () => {
+  const fog = look.fog;
+
+  it('is clearer than the fog by the share of the look file, takes the whole fog from the far number on, and never thins with distance', () => {
+    expect(fogNear(fog)).toEqual([fog.nearClearM, fog.nearFullM, fog.nearShare01]);
+    expect(fog.nearFullM).toBeGreaterThan(fog.nearClearM);
+    expect(fog.nearShare01).toBeGreaterThanOrEqual(0);
+    expect(fog.nearShare01).toBeLessThan(1);
+    expect(airNearTheEye(0, fog)).toBe(fog.nearShare01);
+    expect(airNearTheEye(fog.nearClearM, fog)).toBe(fog.nearShare01);
+    expect(airNearTheEye(fog.nearFullM, fog)).toBe(1);
+    expect(airNearTheEye(fog.maxDistanceM, fog)).toBe(1);
+    const middle = airNearTheEye((fog.nearClearM + fog.nearFullM) / 2, fog);
+    expect(middle).toBeCloseTo((1 + fog.nearShare01) / 2, 12);
+    let last = airNearTheEye(0, fog);
+    for (let d = 0; d <= fog.nearFullM + 1; d += (fog.nearFullM + 1) / 64) {
+      const now = airNearTheEye(d, fog);
+      expect(now).toBeGreaterThanOrEqual(last);
+      last = now;
+    }
+  });
+
+  it('is the same line in the fog\'s pass: the density of every step of the march is taken by it, by the step\'s distance from the eye', () => {
+    const frag = fogFrag(fog.marchSteps);
+    expect(frag).toMatch(/uniform vec3 uNear;/);
+    expect(frag).toMatch(/float t = \(float\(i\) \+ jitter\) \* stepLen;/);
+    expect(frag).toMatch(/float nearAir = uNear\.z \+ \(1\.0 - uNear\.z\) \* smoothstep\(uNear\.x, uNear\.y, t\);/);
+    expect(frag).toMatch(/float dens = uDensity \* [^;]* \* nearAir;/);
   });
 });

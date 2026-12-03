@@ -174,7 +174,7 @@ void main() {
 }
 `;
 
-const fogFrag = (steps: number) => /* glsl */ `
+export const fogFrag = (steps: number) => /* glsl */ `
 precision highp float;
 precision highp sampler3D;
 precision highp sampler2DShadow;
@@ -201,6 +201,7 @@ uniform vec3 uNoiseScale;
 uniform vec3 uDrift;
 uniform vec2 uNoise;
 uniform vec4 uPhase;
+uniform vec3 uNear;
 uniform vec3 uLampPos;
 uniform vec3 uLampColor;
 uniform vec2 uLamp;
@@ -255,7 +256,10 @@ void main() {
     vec3 p = uCamPos + dir * t;
     float h = max(p.y - uWaterY, 0.0);
     float n = texture(tNoise, p * uNoiseScale + uDrift * uTime).r;
-    float dens = uDensity * ((1.0 - uHigh) * exp(-h / uFalloff) + uHigh) * (uNoise.x + uNoise.y * n);
+    // The air is clearer round the eye and takes its whole fog farther off: what stands near keeps its darks,
+    // and what stands far sinks into the haze (airNearTheEye below is the same line).
+    float nearAir = uNear.z + (1.0 - uNear.z) * smoothstep(uNear.x, uNear.y, t);
+    float dens = uDensity * ((1.0 - uHigh) * exp(-h / uFalloff) + uHigh) * (uNoise.x + uNoise.y * n) * nearAir;
     vec4 sc = uShadowMatrix * vec4(p, 1.0);
     float lit = 1.0;
     if (sc.x > 0.0 && sc.x < 1.0 && sc.y > 0.0 && sc.y < 1.0 && sc.z < 1.0) lit = texture(tShadow, vec3(sc.xy, sc.z - uShadowBias));
@@ -276,6 +280,21 @@ void main() {
   outColor = vec4(shown(col * T + L) * uWeight, uWeight);
 }
 `;
+
+/**
+ * How much of the fog's own density stands at a distance from the eye: the share of the look file up to `nearClearM`,
+ * the whole of it from `nearFullM` on, eased between. The fog's pass reads the same three numbers (fogNear).
+ */
+export function airNearTheEye(distanceM: number, fog: LookNumbers['fog']): number {
+  const [clearM, fullM, share] = fogNear(fog);
+  const x = Math.min(1, Math.max(0, (distanceM - clearM) / (fullM - clearM)));
+  return share + (1 - share) * x * x * (3 - 2 * x);
+}
+
+/** What the fog's pass is handed for it: where the clear air ends, where the whole fog begins, the share at the eye. */
+export function fogNear(fog: LookNumbers['fog']): Triple {
+  return [fog.nearClearM, fog.nearFullM, fog.nearShare01];
+}
 
 /** The cube of drifting noise that the fog and the water read: from the seed alone, and it repeats without a seam. */
 export function noiseCube(seed: number, side: number, shares: Triple, contrast: readonly [number, number]): Uint8Array {
@@ -734,7 +753,7 @@ export class OutsideLook implements DrawableScene {
       uDensity: { value: fog.densityPerM }, uFalloff: { value: fog.lowFalloffM }, uHigh: { value: fog.highShare01 }, uWaterY: { value: facts.waterY },
       uTime: { value: 0 }, uDither: { value: 0 }, uMaxDist: { value: fog.maxDistanceM }, uShadowBias: { value: look.shadow.fogBias },
       uNoiseScale: { value: vec(fog.noiseScalePerM) }, uDrift: { value: vec(fog.driftPerSecond) }, uNoise: { value: new THREE.Vector2(fog.noiseFloor01, fog.noiseGain) },
-      uPhase: { value: new THREE.Vector4(fog.forwardG, fog.forwardShare01, fog.wideG, fog.wideShare01) }, uWeight: { value: 1 }, uEncode: { value: 0 },
+      uPhase: { value: new THREE.Vector4(fog.forwardG, fog.forwardShare01, fog.wideG, fog.wideShare01) }, uNear: { value: vec(fogNear(fog)) }, uWeight: { value: 1 }, uEncode: { value: 0 },
       uLampPos: { value: new THREE.Vector3() }, uLampColor: { value: new THREE.Vector3() }, uLamp: { value: new THREE.Vector2(lantern.nearM, lantern.reachM) },
       uMurk: { value: new THREE.Vector4(0, 0, 0, w.murkSightM) },
     }, true);

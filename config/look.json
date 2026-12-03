@@ -182,7 +182,13 @@
       0.2,
       0.8
     ],
-    "noiseContrastNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. The noise is stretched so that this pair of its values becomes none and full."
+    "noiseContrastNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. The noise is stretched so that this pair of its values becomes none and full.",
+    "nearClearM": 2,
+    "nearClearMNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. Up to this distance from the eye, in metres, the air holds only nearShare01 of the fog.",
+    "nearFullM": 24,
+    "nearFullMNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. From this distance from the eye on, in metres, the air holds the whole fog; between the two it eases.",
+    "nearShare01": 0.3,
+    "nearShare01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The share of the fog's density that stands in the air round the eye: 1 is fog alike near and far."
   },
   "shadow": {
     "note": "The shadow map of the canopy and the trunks, drawn from the sun's direction (the key sun of world/layout.json): it cuts the sun on surfaces and in the fog.",
