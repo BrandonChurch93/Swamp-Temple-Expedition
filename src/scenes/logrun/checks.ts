@@ -11,7 +11,7 @@ import { floorAt, makeState, makeWorld, slotOf, stepState, stillInputs } from '.
 import { actsFrom } from '../../walk/step.ts';
 import { allActs } from '../../walk/table.ts';
 import type { ActRow } from '../../walk/types.ts';
-import { takesOf, type GoneSlot } from './takes.ts';
+import { carriedOf, takesOf, type GoneSlot } from './takes.ts';
 import { idleSystem } from '../../walk/testworld.ts';
 import { actsOn, areaOf, groundOf, joinsOf, partRows, poseOf, routeAreas, shapeOf, slotAt, statesOf, thingsOf, walkShape, wayOf, wayTo, type FarArea, type Mechanism, type Reach } from './blockout.ts';
 
@@ -182,25 +182,27 @@ export function takeFaults(sources: WalkSources, world: World, unit: string, mec
   const seed = sources.config.seed;
   const takes = takesOf(sources, world.table, unit).filter((t) => t.gone);
   if (takes.length === 0) faults.push(`no act of the table takes a thing of ${unit} away`);
+  // What the hands carry off is drawn until they have it, and stops nobody's body either way.
+  const carried = carriedOf(sources, world.table, unit);
   const own = statesOf(world.table, sources, unit);
   const atTheEnd = world.table.areas[world.table.areas.length - 1].states;
   let most = 0;
   for (const state of own.concat(atTheEnd)) {
     const way = wayTo(world.table, seed, state.id);
-    const gone = takes.filter((t) => way.some((r) => actsOn(r, t.verb, t.thing))).flatMap((t) => t.parts);
+    const gone = takes.concat(carried).filter((t) => way.some((r) => r.area === areaOf(sources, unit).id && actsOn(r, t.verb, t.thing))).flatMap((t) => t.parts.map((p) => p.part));
     most = Math.max(most, gone.length);
     const slot = slotAt(mech, world, seed, state.id);
     const list = drawAt(slot);
-    for (const fault of drawnFaults(sources, unit, list, {}, gone.map((p) => p.part))) faults.push(`${state.id}: ${fault}`);
+    for (const fault of drawnFaults(sources, unit, list, {}, gone)) faults.push(`${state.id}: ${fault}`);
     const drawn = new Set(standInsOf(list).map((s) => s.part));
     const solid = new Set(movingAt(slot).filter((m) => m.solid).map((m) => m.id));
-    for (const take of takes) for (const part of take.parts) {
-      const away = gone.includes(part);
+    for (const take of takes.concat(carried)) for (const part of take.parts) {
+      const away = gone.includes(part.part);
       if (drawn.has(part.part) === away) faults.push(`${state.id}: "${part.name}" is ${away ? 'still drawn' : 'not drawn'}`);
-      if (solid.has(part.name) === away) faults.push(`${state.id}: "${part.name}" ${away ? 'still stops the body' : 'does not stop the body'}`);
+      if (!carried.includes(take) && solid.has(part.name) === away) faults.push(`${state.id}: "${part.name}" ${away ? 'still stops the body' : 'does not stop the body'}`);
     }
   }
-  if (most !== takes.flatMap((t) => t.parts).length) faults.push(`at no state of the table is every thing of ${unit} that can be taken away gone`);
+  if (most !== takes.concat(carried).flatMap((t) => t.parts).length) faults.push(`at no state of the table is every thing of ${unit} that can be taken away gone`);
   return faults;
 }
 
@@ -226,7 +228,9 @@ export function reportFaults<S>(sources: WalkSources, sys: System<S>, unit: stri
     const stand = area.path.map((x) => x.p).find((p) => !w.ground.places.some((pl) => leads.includes(pl.state) && inside(pl.shape, p[0], p[2])));
     if (!stand) { faults.push(`${at.id}: no point of the path lies outside the places its goings lead to`); continue; }
     const base = makeState(w, seed, unit);
-    const tools = (place: (tool: string) => string) => Object.fromEntries(Object.keys(base.walker.table.tools).map((t) => [t, place(t)]));
+    // A thing an act of this state gives the walker lies where it is found; every other tool rides or is in a hand.
+    const found = actsFrom(w.table, at.id).map((r) => r.gives);
+    const tools = (place: (tool: string) => string) => Object.fromEntries(Object.keys(base.walker.table.tools).map((t) => [t, found.includes(t) ? 'found' : place(t)]));
     const placed = { ...base, walker: { ...base.walker, rig: { ...base.walker.rig, p: [...stand] }, feet: [...stand], table: { ...base.walker.table, at: at.id, tools: tools(() => 'rides') } } } as WorldState;
     const rested = stepState(w, placed, stillInputs(w)).state;
     if (rested.walker.table.at !== at.id) { faults.push(`${at.id}: the walker at rest left the state for ${rested.walker.table.at}`); continue; }

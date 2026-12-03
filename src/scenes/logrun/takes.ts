@@ -12,7 +12,7 @@ import type { ActRow, WalkTable } from '../../walk/types.ts';
 import { areaOf, creatureWords, drawThings, follow, groundOf, grown, report, slotAt, thingActs, thingsNamed, thingsOf, walkShape, type Mechanism, type Reach, type Seen, type Thing } from './blockout.ts';
 
 /** The words of the acts of gripping, which src/hands/ reports: the ruling's own list, point 1. */
-const GRIPPING: readonly string[] = ['take', 'stow', 'hold', 'set down', 'pick up', 'let go'];
+export const GRIPPING: readonly string[] = ['take', 'stow', 'hold', 'set down', 'pick up', 'let go'];
 
 /** An act of the table on things of a unit, and what it does to them. */
 export interface Take {
@@ -48,13 +48,30 @@ export function takesOf(sources: WalkSources, table: WalkTable, unit: string): T
   });
 }
 
-/** The mechanism of the takes: a row of the unit's area that takes things away adds them to what is gone. */
+/**
+ * What the hands carry off: an act of gripping of the unit's own area that changes the state, on a thing the layout
+ * has as moving and that no take of the unit takes away. src/hands/ reports the act and has the thing from then on;
+ * the unit draws it until then and no longer after.
+ */
+export function carriedOf(sources: WalkSources, table: WalkTable, unit: string): Take[] {
+  const area = areaOf(sources, unit);
+  const things = thingsOf(sources, unit);
+  const taken = takesOf(sources, table, unit).flatMap((t) => t.parts.map((p) => p.part));
+  const rows = table.areas.find((a) => a.area === area.id)?.acts ?? [];
+  return thingActs(table, sources, unit).filter((a) => GRIPPING.includes(a.verb)).flatMap((act): Take[] => {
+    const mine = rows.filter((r) => r.by === 'walker' && r.verb === act.verb && r.thing === act.thing);
+    const parts = thingsNamed(things, act.thing).filter((t) => t.solid.moves && !taken.includes(t.part));
+    return parts.length === 0 || !mine.every((r) => r.to !== r.from) ? [] : [{ verb: act.verb, thing: act.thing, by: 'grip', gone: true, parts }];
+  });
+}
+
+/** The mechanism of the takes: a row of the unit's area that takes things away, or with which the hands carry one off, adds them to what is gone. */
 export function goneMechanism(unit: string): Mechanism<GoneSlot> {
   return {
     rest: (world) => ({ at: world.table.first, gone: [] }),
     on(slot, row: ActRow, world) {
       if (row.by !== 'walker' || row.thing === undefined || row.area !== areaOf(world.sources, unit).id) return slot;
-      const take = takesOf(world.sources, world.table, unit).find((t) => t.gone && t.verb === row.verb && t.thing === row.thing);
+      const take = [...takesOf(world.sources, world.table, unit), ...carriedOf(world.sources, world.table, unit)].find((t) => t.gone && t.verb === row.verb && t.thing === row.thing);
       const more = take?.parts.map((p) => p.part).filter((id) => !slot.gone.includes(id)) ?? [];
       return more.length === 0 ? slot : { ...slot, gone: [...slot.gone, ...more] };
     },
