@@ -75,7 +75,7 @@ function nearestIn(shape: Shape, p: readonly number[], inM: number): number[] {
   return [shape.centre[0] + wx, y, shape.centre[2] + wz];
 }
 
-export interface Walked { faults: string[]; trail: string[]; heard: { act: string; by: string }[]; setBacks: number; ticks: number; notes: string[] }
+export interface Walked { faults: string[]; trail: string[]; heard: { act: string; by: string }[]; setBacks: number; ticks: number; notes: string[]; jumped: string[] }
 
 /** The one walk. `systems`: the world's systems (a broken copy hands in others). */
 export function walkTheFarHalf(systems: readonly System[], say: (line: string) => void = () => undefined, haltOnFault = false): Walked {
@@ -83,6 +83,8 @@ export function walkTheFarHalf(systems: readonly System[], say: (line: string) =
   const HALT = new Error('halt');
   const check = (): void => { if (haltOnFault && faults.length > 0) throw HALT; };
   const notes: string[] = [];
+  /** The rows of the table that are stepped and not walked: the fight, which is the creatures' to walk. */
+  const jumped: string[] = [];
   const log: Said[] = [];
   const w: World = makeWorld(sources, spied(systems, log));
   const first = statesOf(w.table, sources, logrun.UNIT)[0].id;
@@ -331,7 +333,6 @@ export function walkTheFarHalf(systems: readonly System[], say: (line: string) =
   // THE FIGHT IS THE CREATURES' (the ruling of 2:43 AM MT: `hit spider` and `light spider` are theirs, and their own
   // test walks it). Here the table is stepped by the outline of the route until the creature is down, the tools as
   // they are in the hands; every system but the hands' takes its slot from that table, and the walker stands where he is.
-  const jumped: string[] = [];
   {
     const inputs = outlineOf(w.table);
     let t = startWalk(w.table, SEED).walker;
@@ -428,11 +429,11 @@ export function walkTheFarHalf(systems: readonly System[], say: (line: string) =
   say(`away: ${where()} trail ${trail.slice(-3).join(' | ')} setBacks ${setBacks}`);
   void [rel];
   } catch (e) { if (e !== HALT) throw e; }
-  return { faults, trail, heard, setBacks, ticks: s.tick, notes };
+  return { faults, trail, heard, setBacks, ticks: s.tick, notes, jumped };
 }
 
 /** What the outline of the route does from the first state of the far half on: the acts of the table, and the acts on a thing with the one who reports each. */
-function outlined(): { trail: string[]; heard: string[] } {
+function outlined(): { trail: string[]; heard: string[]; hits: string[]; onThing: string } {
   const table = makeWorld(sources, gatherSystems()).table;
   const first = statesOf(table, sources, logrun.UNIT)[0].id;
   const rows = new Map(table.areas.flatMap((a) => a.acts).map((r) => [r.id, r]));
@@ -455,9 +456,20 @@ function outlined(): { trail: string[]; heard: string[] } {
     walker = r.walker;
     if (walker.at === first) far = true;
   }
-  return { trail, heard };
+  const walked = [...rows.values()].filter((r) => trail.includes(r.id));
+  return { trail, heard, hits: walked.filter((r) => r.hits !== undefined).map((r) => r.id), onThing: walked.find((r) => r.thing !== undefined && r.hits === undefined)!.id };
 }
 const gateRow = gate.shutRows(makeWorld(sources, gatherSystems())).through.id;
+
+/**
+ * The faults of what the walk steps in the table and does not walk: only the fight may be stepped so, which is the
+ * creatures' to walk: the hits on a creature, and the rows on no thing between them. An act on a thing that a
+ * folder reports must be walked.
+ */
+function jumpedFaults(jumped: readonly string[]): string[] {
+  const rows = new Map(makeWorld(sources, gatherSystems()).table.areas.flatMap((a) => a.acts).map((r) => [r.id, r]));
+  return jumped.flatMap((id) => { const row = rows.get(id); return !row ? [`${id}: no row of the table`] : row.thing !== undefined && row.hits === undefined ? [`${id}: an act on a thing was stepped in the table and not walked`] : []; });
+}
 
 /** A system that reports each of its acts `times` times. */
 const telling = (system: System, times: number): System => ({
@@ -484,6 +496,12 @@ describe('the far half, walked in one walk with the hands of src/hands/', () => 
     const freed = `stow ${handsBuild.lightThing} by ${HANDS}`;
     expect(heard.filter((x) => x === freed)).toHaveLength(1);
     expect(heard.filter((x) => x !== freed)).toEqual(want.heard);
+    // What is stepped in the table and not walked is the fight alone, the creatures' to walk: some hit, and no act on a thing of a folder.
+    expect(got.jumped.some((id) => want.hits.includes(id))).toBe(true);
+    expect(jumpedFaults(got.jumped)).toEqual([]);
+    // A broken copy: a walk that steps over an act of a folder on a thing, and one that names a row the table lacks.
+    expect(jumpedFaults([...got.jumped, want.onThing])).not.toEqual([]);
+    expect(jumpedFaults([...got.jumped, `${want.onThing}?`])).not.toEqual([]);
   });
 
   it('finds a fault at once on a broken copy: a folder that reports its act twice, one that reports none, and hands that report none', { timeout: 300000 }, () => {
