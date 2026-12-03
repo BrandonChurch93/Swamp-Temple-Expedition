@@ -18,7 +18,7 @@ import { drawing as spiderDrawing } from '../../src/creatures/spider/draw.ts';
 import { SPIDER, spiderNumbers, type SpiderSlot } from '../../src/creatures/spider/rig.ts';
 import { systems } from '../../src/creatures/systems.ts';
 import { bedFaults, bodyFaults, floorFaults, jointFaults, limitsOf, ontoWalkerFaults, reachFaults, slideFaults, spiderTicks, wallFaults, type SpiderTick } from './checks.ts';
-import { ROOT, atCutWebs, fighter, run, sources, takeOf } from './hall.ts';
+import { ROOT, atCutWebs, fighter, inputsOf, run, sources, takeOf } from './hall.ts';
 
 /** The longest fight of this test, in ticks: the test's own. */
 const FIGHT_TICKS = 2500;
@@ -38,7 +38,7 @@ describe('the creatures in the world of every folder', () => {
     for (const s of systems) expect(names.filter((n) => n === s.name)).toEqual([s.name]);
   });
 
-  it('are made, step and are drawn at every preset, the walker standing still, and keep the drawing contract', () => {
+  it('are made, step and are drawn at every preset, the walker standing still (and backing away from the cut webs, where the spider waits for that), and keep the drawing contract', () => {
     expect(presets.length).toBeGreaterThan(world.table.areas.length);
     const n = spiderNumbers(world);
     const ticks = spiderDropTicks(world) + PAST_DROP_TICKS;
@@ -47,8 +47,10 @@ describe('the creatures in the world of every folder', () => {
       let state = makeState(world, seed, preset);
       const from = state.walker.table.at;
       const seen: SpiderTick[] = [];
+      // At the cut webs the spider waits for a walker who stands still (kit/addenda/008, rule 10), so there he backs away up the hall.
+      const inputs = from === n.states.webs ? inputsOf(world, { forward: -1 }) : stillInputs(world);
       for (let i = 0; i < ticks; i += 1) {
-        state = stepState(world, state, stillInputs(world)).state;
+        state = stepState(world, state, inputs).state;
         const lists = [spiderDrawing.draw(slotOf<SpiderSlot>(state, SPIDER), state.tick, world), alligatorDrawing.draw(slotOf<AlligatorSlot>(state, ALLIGATOR), state.tick, world)];
         for (const list of lists) expect(faultsOf(list, units), `${preset}, tick ${state.tick}`).toEqual([]);
         seen.push({ tick: state.tick, spider: slotOf<SpiderSlot>(state, SPIDER) });
@@ -61,7 +63,14 @@ describe('the creatures in the world of every folder', () => {
       }
       // The spider has dropped where the walker stands at the cut webs, and nowhere else; the alligator's beat is one of its own.
       const spider = slotOf<SpiderSlot>(state, SPIDER);
-      if (from === n.states.webs) expect(spider.action, preset).not.toBe('webs');
+      if (from === n.states.webs) {
+        expect(spider.action, preset).not.toBe('webs');
+        // And for the walker who stands still there it waits up in the webs, on the scenes' floors as in the tests' hall.
+        let still = makeState(world, seed, preset);
+        for (let i = 0; i < ticks; i += 1) still = stepState(world, still, stillInputs(world)).state;
+        expect(slotOf<SpiderSlot>(still, SPIDER).action, preset).toBe('webs');
+        expect(slotOf<SpiderSlot>(still, SPIDER).waits, preset).toBe(true);
+      }
       expect(slotOf<AlligatorSlot>(state, ALLIGATOR).beat, preset).toBeLessThan(BEATS.length);
     }
     expect(measured).toBeGreaterThan(0);

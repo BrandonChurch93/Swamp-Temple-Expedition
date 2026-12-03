@@ -55,6 +55,8 @@ export interface SpiderSlot {
   from: Carry;
   /** The tick at which it drops out of the webs after a set-back; -1 where no drop is set. */
   dropAt: number;
+  /** Set while it waits up in the webs that have strained, for a walker who stands nearer than the fight's distance to where it lands (kit/addenda/008, rule 10). Left out otherwise. */
+  waits?: true;
   /** True for a rear the spider began by itself, after it stood off and no hit came. */
   own: boolean;
   /** True for a strike that gets the walker if he is in reach as it lands. */

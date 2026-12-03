@@ -451,6 +451,18 @@ export function abdomenUnderMm(world: World, ticks: readonly SpiderTick[], asked
   return worst;
 }
 
+/** The spider starts its drop only with the walker the fight's distance or more from the place it lands on, seen from above (kit/addenda/008, rule 10). */
+export function dropFaults(world: World, ticks: readonly (SpiderTick & { feet: Vec3 })[]): string[] {
+  const n = spiderNumbers(world);
+  const out: string[] = [];
+  for (const t of ticks) {
+    if (t.spider.action !== 'drop' || t.spider.since !== t.tick) continue;
+    const off = distFlat(t.feet, n.landed);
+    if (off < n.fightGapM) out.push(`tick ${t.tick}: the spider starts its drop with the walker ${off.toFixed(2)} m from where it lands, nearer than the fight's ${n.fightGapM.toFixed(2)} m`);
+  }
+  return out;
+}
+
 /**
  * Only the floor holds the abdomen back: where it stands short of the turn its carry asks, its far end lies on the
  * floor (within the limit of what may go through it), so that it is never dropped to rest in the air from one tick

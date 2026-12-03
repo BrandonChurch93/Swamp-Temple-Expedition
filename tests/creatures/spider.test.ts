@@ -14,7 +14,7 @@ import { bodyShapes } from '../../src/creatures/reach.ts';
 import { beatOf, beatsOf, creatureOf } from '../../src/creatures/table.ts';
 import { SPIDER_PARTS, drawing } from '../../src/creatures/spider/draw.ts';
 import { PAIRS, SPIDER, SPIDER_DOES, spiderNumbers, spiderPose, type SpiderAction, type SpiderSlot } from '../../src/creatures/spider/rig.ts';
-import { abdomenFaults, abdomenHeldFaults, abdomenUnderMm, actFaults, bodyFaults, fangsShownFaults, floorFaults, followFaults, holdLifeFaults, jointFaults, kneesOutFaults, limitsOf, ontoWalkerFaults, reachFaults, sameFrameFaults, slideFaults, spiderTicks, touchFaults, unisonFaults } from './checks.ts';
+import { abdomenFaults, abdomenHeldFaults, abdomenUnderMm, actFaults, bodyFaults, dropFaults, fangsShownFaults, floorFaults, followFaults, holdLifeFaults, jointFaults, kneesOutFaults, limitsOf, ontoWalkerFaults, reachFaults, sameFrameFaults, slideFaults, spiderTicks, touchFaults, unisonFaults } from './checks.ts';
 import { ROOT, atCutWebs, fighter, hallWorld, inputsOf, run, sources, type Drive, type Tick } from './hall.ts';
 
 /** The action each line of `does` starts, by the line's first words. */
@@ -342,10 +342,42 @@ describe('the spider: every line of its `does` is played, each started by the ta
     expect(state.walker.table.at).not.toBe(n.states.webs);
     for (let i = 0; i < MAX_TICKS; i += 1) state = stepState(world, state, stillInputs(world)).state;
     expect(slotOf<SpiderSlot>(state, SPIDER).action).toBe('webs');
-    // And with the webs cut it drops: the same walker, standing as still, at the preset of the cut webs.
-    let cut = atCutWebs(world, seed);
-    for (let i = 0; i < MAX_TICKS; i += 1) cut = stepState(world, cut, stillInputs(world)).state;
-    expect(slotOf<SpiderSlot>(cut, SPIDER).action).not.toBe('webs');
+  });
+
+  it('drops only when the webs are cut into and the walker stands the fight\'s distance or more from where it lands; until then it waits in the webs, with no time-out (addendum 008, rule 10)', () => {
+    const world = runs.fight.world;
+    const n = spiderNumbers(world);
+    const drop = beatOf(world, SPIDER, SPIDER_DOES.drops);
+    const [strain, lands] = [(drop.cues ?? []).slice(0, -1), (drop.cues ?? []).slice(-1)];
+    expect(strain.length).toBeGreaterThan(0);
+    expect(lands.length).toBe(1);
+    const cuesOf = (ticks: readonly Tick[], ids: readonly string[]) => ticks.flatMap((t) => t.events.flatMap((e) => (e.kind === 'cue' && ids.includes(e.cue) ? [{ tick: t.state.tick, cue: e.cue }] : [])));
+    // The fight's distance is the layout's: between the spider's place in the fight and the walker's there (both held to world/layout.json in the test of its place).
+    expect(n.fightGapM).toBeCloseTo(distFlat(n.fight, n.walkerFight), 9);
+    // A walker who stands still at the cut webs stands nearer than that to where it lands: it waits for as long as he stays.
+    const stays = run(world, atCutWebs(world, seed), MAX_TICKS, () => ({}));
+    expect(distFlat(stays[0].state.walker.feet as Vec3, n.landed)).toBeLessThan(n.fightGapM);
+    expect(stays.every((t) => t.spider.action === 'webs')).toBe(true);
+    const due = spiderDropTicks(world);
+    expect(stays.map((t) => t.spider.waits === true)).toEqual(stays.map((t) => t.state.tick >= due));
+    // The webs strain once, as the drop falls due, and nothing lands.
+    expect(cuesOf(stays, strain)).toEqual(strain.map((cue) => ({ tick: due, cue })));
+    expect(cuesOf(stays, lands)).toEqual([]);
+    // When he backs away it drops: at the first tick he stands that far off, and the landing's cue goes off as it lands.
+    const backs = run(world, stays.at(-1)!.state, MAX_TICKS, (_state, spider) => (spider.action === 'come' ? null : { forward: -1 }));
+    const dropped = backs.find((t) => t.spider.action === 'drop')!;
+    const off = (t: Tick) => distFlat(t.state.walker.feet as Vec3, n.landed);
+    expect(off(dropped)).toBeGreaterThanOrEqual(n.fightGapM);
+    expect(off(backs[backs.indexOf(dropped) - 1])).toBeLessThan(n.fightGapM);
+    expect(dropped.spider.waits).toBeUndefined();
+    expect(cuesOf(backs, strain)).toEqual([]);
+    const landed = backs.find((t) => t.spider.action === 'land')!;
+    expect(cuesOf(backs, lands)).toEqual(lands.map((cue) => ({ tick: landed.state.tick, cue })));
+    expect(landed.state.tick - dropped.state.tick).toBe(n.dropTicks);
+    // In every run of these tests it starts its drop with the walker that far off. Broken: the same ticks read with the walker a step nearer.
+    for (const played of [runs.fight, runs.caught, { world, ticks: backs }]) expect(dropFaults(played.world, withFeet(played.ticks))).toEqual([]);
+    const nearer = withFeet(backs).map((t) => ({ ...t, feet: [t.feet[0], t.feet[1], t.feet[2] + (n.landed[2] - t.feet[2]) / 2] as Vec3 }));
+    expect(dropFaults(world, nearer).join('\n')).toMatch(/the spider starts its drop with the walker \d+\.\d+ m from where it lands, nearer than the fight's \d+\.\d+ m/);
   });
 
   it('drops a beat after the walker stands at the cut webs, and again that long after a set-back (spiderDropTicks)', () => {
