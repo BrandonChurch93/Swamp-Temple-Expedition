@@ -148,6 +148,45 @@ function runTool(ctx, name, args = []) {
   return got.code === 0 ? pass(`npm run ${name} ended 0: ${last}`) : fail(`npm run ${name} ended ${got.code}: ${last}`);
 }
 
+// The reds of a test report, one for each heading the runner prints over a failed test or a failed file: its file, the
+// words of the heading after the file, the line of the fault under it, and whether that line says the runner's own
+// clock ended it (a test or a hook "timed out"). A red by time is a fact of the report, read from its words: the gate
+// runs nothing a second time on it (the lead's ruling of Dec 3, 2026, 11:58 AM MT: "no second try in the gate; a red by
+// time is run again, alone, by the one who reads it").
+// A heading names a test file as the runner names one; a line of a test's own output that begins with the same word
+// (a gate line printed by a test, for one) is no heading.
+const RED_HEADING = /^\s*FAIL\s+(\S+\.(?:test|spec)\.[cm]?[jt]sx?)(?:\s+(.*))?$/;
+const RED_BY_TIME = /^Error: (?:Test|Hook) timed out in \d+\s*ms\b/;
+export function redsOfTestReport(report) {
+  const lines = String(report).replace(/\u001b\[[0-9;]*m/g, '').split('\n');
+  const reds = []; const seen = new Set();
+  lines.forEach((line, at) => {
+    const heading = line.match(RED_HEADING);
+    if (!heading) return;
+    const key = `${heading[1]} ${heading[2] || ''}`;
+    if (seen.has(key)) return;
+    seen.add(key);
+    const fault = (lines.slice(at + 1).find((l) => l.trim().length > 0) || '').trim();
+    reds.push({ file: heading[1], name: (heading[2] || '').trim(), fault, byTime: RED_BY_TIME.test(fault) });
+  });
+  return reds;
+}
+
+// What the gate's line says of the reds: the files, in the report's order, each once, apart by time and by what a test
+// holds. A file with a red of each kind stands under what a test holds: running it again alone mends nothing there.
+export function redsLine(reds) {
+  if (!reds.length) return '';
+  const files = [...new Set(reds.map((r) => r.file))];
+  const held = files.filter((f) => reds.some((r) => r.file === f && !r.byTime));
+  const byTime = files.filter((f) => !held.includes(f));
+  const faultOf = (f, timed) => reds.find((r) => r.file === f && r.byTime === timed).fault;
+  const list = (which, timed) => which.map((f) => `${f} ("${short(faultOf(f, timed), 60)}")`).join(', ');
+  const parts = [];
+  if (held.length) parts.push(`red by what a test holds: ${list(held, false)}`);
+  if (byTime.length) parts.push(`red by time alone, not run a second time here (whoever reads this runs it again, alone): ${list(byTime, true)}`);
+  return parts.join('; ');
+}
+
 export function checkTests(ctx) {
   if (!ctx.exists('node_modules/vitest')) return notThere('vitest is not installed: run npm ci');
   const got = ctx.run('npx', ['vitest', 'run']);
@@ -156,7 +195,9 @@ export function checkTests(ctx) {
   const files = (text.match(/Test Files\s+(.+)/) || [])[1];
   const tests = (text.match(/\n\s*Tests\s+(.+)/) || [])[1];
   const what = files ? `files ${short(files, 40)}; tests ${short(tests || '', 40)}` : short(text.trim().split('\n').slice(-1)[0] || 'no output', 100);
-  return got.code === 0 ? pass(`npm test ended 0: ${what}`) : fail(`npm test ended ${got.code}: ${what}`);
+  if (got.code === 0) return pass(`npm test ended 0: ${what}`);
+  const reds = redsLine(redsOfTestReport(text));
+  return fail(`npm test ended ${got.code}: ${what}${reds ? `; ${reds}` : ''}`);
 }
 
 export function checkFileSizes(ctx) {
