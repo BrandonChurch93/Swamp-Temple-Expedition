@@ -1,0 +1,350 @@
+# The sheet of the unit `spider`
+
+This sheet gathers what the kit says of this one unit, each line with its file and heading. It adds nothing: where the sheet and a kit file differ, the kit file is the plan (`kit/05-ARCHITECTURE.md`, Folders; `AGENTS.md`, Memory). It is made again after any addendum that names the unit, and read at the start of every task on the unit and after a compaction (`kit/08-BUILD-ORDER.md`, Phase 4 · The remaining units). It is written by a script that copies each line from its file by its number; a quoted line is the kit's own, word for word. A line is copied where it names the unit by its name.
+
+## The unit in the config
+
+`config/showcase.json`, `units.spider` (without `build`, the build's own numbers):
+
+```json
+{
+  "name": "The spider",
+  "area": "6",
+  "lookSample": false,
+  "what": "the giant spider of the hall of roots: its body and hair, its drop from the webs, rearing, striking, flinching from lantern light, falling",
+  "keys": [
+    "S08",
+    "T-E"
+  ],
+  "pending": []
+}
+```
+
+`config/showcase.json`, `creatures.spider` (without `build`, the build's own numbers):
+
+```json
+{
+  "name": "the giant spider",
+  "unit": "spider",
+  "area": "6",
+  "pictures": [
+    "S08",
+    "T-E"
+  ],
+  "howMany": 1,
+  "size": "ESTIMATED 3 to 4 m across the legs as it stands reared, body about 1 m across (World Inventory); world/layout.json wins. Settled (SP4), from world/layout.json: body 1.2 m across, leg span about 2.6 m.",
+  "does": [
+    "drops out of the webs when they are cut into",
+    "comes up the hall after the walker, who backs to the near end by the murals: the fight is there, the walker at z -16.0 and the spider at z -18.5, 2.5 m off, as S08 has it",
+    "rears before each strike",
+    "strikes",
+    "stands off between a strike and its next rear: it holds low and still, facing the walker",
+    "flinches from lantern light",
+    "falls after the last hit"
+  ],
+  "foughtWith": "the machete",
+  "hitsToFall": "three or four",
+  "standOffSeconds": 2.5,
+  "standOffNote": "The seconds the spider stands off between a strike and its next rear (kit/addenda/006, rule 11; cue C13). The build's own number, a starting number, free to tune (the manager's word, Dec 3, 2026). Its reason: it holds the whole of the cue of the stand-off as the sound list has it, and leaves the walker, who has stepped back, the time to step in at walk.walkSpeedMps and land one swing. The walk's table carries it on the beat of that line of `does`.",
+  "ifItGetsTheWalker": "the picture flashes and the walker is set back to the cut webs, where the fight starts ([0, 0, -25.6] in world/layout.json). The spider is whole again, back up in the webs, and drops again a beat after the walker's return: not under 1 s, set and logged by the builder. Hits landed before do not count. What was cut stays cut. The fight itself is 9.6 m back up the hall, the walker at z -16.0 and the spider at z -18.5",
+  "never": [
+    "shows a health bar or a number",
+    "ends the experience",
+    "leaves the hall of roots",
+    "makes a sound a real animal's body does not make: no roar, no scream"
+  ]
+}
+```
+
+## The world and subject
+
+`kit/02-SUBJECT.md`, The world and subject, line 15:
+
+> Inside: a corridor where spiked logs swing across on ropes; a long hall hung with roots, with murals behind them and one giant spider in the webs at its far end; a flooded room where stone heads hold rings to pull, one of them under the surface among fish and sunken statues; a small side room with the last explorer's bones and journal; and at the heart a chamber open to the sky, where a giant tree has grown through the altar and holds a jade idol in its roots. Taking the idol floods the temple. The walker runs back out through the same rooms as they fill and fall, gets through the round door as it rolls shut, reaches the boat, and looks back as the temple sinks.
+
+`kit/02-SUBJECT.md`, The world and subject, line 41:
+
+> - Consistency: one place, one evening, one way in and the same way out. A room is the same room on the way out as on the way in, with what the walker did to it still done: cut vines stay cut, a dropped log stays down, the round door stays open until the flood rolls it shut. There is one big alligator on the way in, one giant spider and one idol. The tools are the same things from the first minute to the last, and they look the same in every area. Time only goes forward: last light at the landing, the last sunlight in the heart, dusk and the first stars at the end.
+
+## The route
+
+`kit/02-SUBJECT.md`, The route, line 66:
+
+| Area id | Name | Pictures | Space | What it is and how it looks | What moves or changes | What the walker does |
+|---|---|---|---|---|---|---|
+| 6 | The hall of roots | 07, 08, 13 | ESTIMATED 15 m long (12 to 15, camera to the webs, depends on the lens), 5 m wide (4 to 5.5), 6.5 m high to the vault crown (6 to 7). What is behind the webs: not settled. Settled (SP4), from `world/layout.json`: 15 m long, 5 m wide, 6.5 m high. | A long straight hall under a stepped stone vault, two holes in the roof, roots hanging like curtains, webs across the far end. Murals (outline: under moss; inventory: painted reliefs showing between roots, little moss). Square piers, pale mushrooms, wet floor. Settled (SP8): hanging roots, not moss, cover the murals. | Cut roots fall and uncover the murals. Cutting the webs makes the spider drop; it rears, strikes, flinches from lantern light, falls after three or four hits. In the escape blocks fall, water bursts through both side walls, the round door rolls shut. Ruled (the manager's call, Dec 2, 2026): the fight is at the near end of the hall, 9.6 m back from the cut webs, as `S08` has it. The round door is at the gate, not in this hall: the glare of the closing door is seen from the log run. | Cut the hanging roots to uncover the murals. Cut into the webs and the giant spider drops. It rears before each strike: step back, then hit it. Lantern light makes it flinch. Three or four good hits and it falls. |
+
+`kit/02-SUBJECT.md`, The route, line 82:
+
+> - Area 6: the cut webs, [0, 0, -25.6], are the set-back point of the spider. The fight itself is 9.6 m back up the hall, at its near end: the walker at z -16.0 and the spider at z -18.5, 2.5 m off, as `S08` has it.
+
+## Mechanisms
+
+`kit/02-SUBJECT.md`, Mechanisms, line 101:
+
+| Name | Areas | Trigger | What happens | Parts | Pictures |
+|---|---|---|---|---|---|
+| Webs and the spider's drop | 6 | A machete cut into the webs. | The webs are cut into and the spider drops out of them. | Web mass across the far end; giant spider | 07, 08 |
+
+`kit/02-SUBJECT.md`, Mechanisms, line 106:
+
+| Name | Areas | Trigger | What happens | Parts | Pictures |
+|---|---|---|---|---|---|
+| Flash and set-back | 5, 6, 9. Settled (SP2): and 2a, for the fall off the broken end. | A log, the spider or the rising water gets the walker. Settled (SP2): a fall counts too. | The picture flashes and the walker is set back to the start of that one obstacle. No health bar and no game over. Ruled (the manager's call, Dec 2, 2026): in the escape each room is one obstacle: the heart, the flooded room, the hall of roots and the log run, each with its point in `world/layout.json`. | The logs; the spider; the rising water | none |
+
+## Creatures
+
+`kit/02-SUBJECT.md`, Creatures, line 119:
+
+| Name | How many | Size | Where | How it looks | How it moves |
+|---|---|---|---|---|---|
+| Giant spider | 1 | ESTIMATED 3 to 4 m across the legs as it stands reared, 3 to 4 m from the floor to the raised leg tips, body about 1 m across (hall taken as 5 m wide). Settled (SP4), from `world/layout.json`: body 1.2 m across, leg span about 2.6 m. | Area 6, in the webs at the far end of the hall (scene 08; thing E) | Dense brown hair, lit gold at the edges; dark curved fangs; the tarantula type (thing E, the manager's pick). | Drops out of the webs when they are cut. Rears before each strike. Strikes. Flinches from lantern light. Takes three or four good hits, then falls. If it gets the walker: flash and set back to the start of the fight. Ruled (the manager's call, Dec 2, 2026): the walker is set back to the cut webs. The spider is whole again, back up in the webs, and drops again a beat after the walker's return: not under 1 s, set and logged by the builder. Hits landed before do not count. What was cut stays cut. The fight itself is 9.6 m back up the hall, at its near end, the walker 2.5 m from the spider, as `S08` has it. |
+
+`kit/02-SUBJECT.md`, Creatures, line 130:
+
+> Cells changed to apply a settled point, each marked "Settled" inside the cell: row Big alligator, "How it moves" (SP6); row Giant spider, "Size" (SP4). Cells changed to apply a later ruling of the manager, each marked "Ruled" inside the cell: row Giant spider, "How it moves"; row Big alligator, "How many"; row Fireflies, "How it looks"; row Bats, "How it moves"; row Things that brush past under the water, "How it moves". Cells from which old words were taken out, because a ruling of the manager settled what they left open (the manager's call, Dec 2, 2026): row Bats, "How many"; row Bats, "Size"; row Bats, "Where"; row Bats, "How it looks"; row Things that brush past under the water, "How many"; row Things that brush past under the water, "Size"; row Things that brush past under the water, "How it looks". The ruling is in the same cell or under the table. Every other cell is the World Inventory's.
+
+`kit/02-SUBJECT.md`, Creatures, line 132:
+
+> Two creatures are units of their own, the big alligator (`alligator`) and the giant spider (`spider`). What each does, the hits it takes to fall and what it never does are in `creatures`. The alligator is a presence: it is seen, and it never touches the walker. There is one on the way in, the big one. In the escape there are two, the big one and one more, the two pairs of eyes of `S14`: they scatter from the wave in the water of the crossing as the boat passes (cue C05). The 3 or 4 dark shapes in the wave are logs and wreckage, not animals. The small life (the snake, the fish, frogs, fireflies, bats, insects, snails, the wading bird) belongs to the unit of the area it lives in. How a creature is made to move like an animal: `kit/03-METHOD.md`, The creatures.
+
+## Things the walker holds or picks up
+
+`kit/02-SUBJECT.md`, Things the walker holds or picks up, line 144:
+
+| Thing | Where it is found | Picture | What it is for |
+|---|---|---|---|
+| Machete | Area 1: stuck in the top of the near mooring post, blade down, wooden grip with a cord loop. | Thing A; scene 01 | Main hand. Cuts vines, hanging roots, webs, reeds and the log ropes; the weapon against the spider. Plan Inputs (manager's reading, to be settled): a start message says to pick it up, and the way forward stays shut until it is held. |
+
+`kit/02-SUBJECT.md`, Things the walker holds or picks up, line 145:
+
+| Thing | Where it is found | Picture | What it is for |
+|---|---|---|---|
+| Lantern | Area 1: lit, hanging on the iron hook of the same mooring post. Tin hurricane lantern with a belt hook. | Thing B; scene 01 | Other hand. Lights dark places, draws insects, makes the spider flinch and the alligator's eyes shine. Clips to the belt to free a hand. Plan Inputs (manager's reading, to be settled): start message; way forward shut until held. |
+
+## Light by area
+
+`kit/02-SUBJECT.md`, Light by area, line 169:
+
+| Area id | Main light | Other lights | Notes |
+|---|---|---|---|
+| 6 | Outline: the lantern is the main light inside. Inventory lists first daylight through the near roof hole: pale gold-white, one shaft straight down the middle of the hall. Settled (SP10): both. Daylight through the roof as the picture shows it, and the lantern as the walker's own light everywhere else. | Gold-white shaft through the gap high on the right, bright floor patch ESTIMATED 2 m long. Cool white glow through the webs at the far end. Warm orange on the near left roots and wall (reads as the walker's lantern, not in frame). | Lantern light makes the spider flinch. Left dark: the vault either side of the hole, the right wall below the gap, the far end behind the webs. |
+
+## Materials
+
+`kit/02-SUBJECT.md`, Materials, line 218:
+
+> - Creature and body (4): Spider web; Spider hair and fangs; Bone; Alligator hide
+
+## What the walker can do
+
+`kit/02-SUBJECT.md`, What the walker can do, line 230:
+
+| What the walker does | With | What answers |
+| --- | --- | --- |
+| Fights the spider | The machete | It rears before each strike. Step back, then hit it. After the hits in `creatures` it falls |
+
+`kit/02-SUBJECT.md`, What the walker can do, line 231:
+
+| What the walker does | With | What answers |
+| --- | --- | --- |
+| Lights dark places | The lantern, held up or on the belt | Insects are drawn to it, the spider flinches from it, the alligator's eyes shine back in it |
+
+## How danger works
+
+`kit/02-SUBJECT.md`, How danger works, line 268:
+
+| Obstacle | What gets the walker | The walker is set back to |
+| --- | --- | --- |
+| The spider (area 6) | A strike | The cut webs, where the fight starts: [0, 0, -25.6] |
+
+`kit/02-SUBJECT.md`, How danger works, line 292:
+
+> The spider shows each strike before it comes: it rears first. After a set-back the spider is whole again, back up in the webs, and drops again a beat after the walker's return: not under 1 s, set and logged by the builder. Hits landed before do not count. What was cut stays cut. The fight itself is 9.6 m back up the hall from the cut webs, the walker at z -16.0 and the spider at z -18.5.
+
+`kit/02-SUBJECT.md`, How danger works, line 298:
+
+> Each set-back has its sound, and so has the return. `danger.causes` names the cue of each cause (`cue`), and `danger.returnCue` names the cue of the return. The cues are in `sound/cues.json` (`kit/12-SOUND.md`, 3. The list). Here: a fall off the broken end, U04; a swinging log, U03; the spider's strike, U03; the rising water in each of the four rooms of the escape, U04; the return, U05.
+
+## The units
+
+`kit/02-SUBJECT.md`, The units, line 398:
+
+| Unit | Name | Area | Built in | What it covers | Keys | Pending pictures | Fixed stills and clip |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `spider` | The spider | 6 | Phase 4 | The spider in the webs, dropping, rearing, striking, flinching from the lantern, fallen | `S08`, `T-E` | None | `kit/07-QUALITY-BAR.md`, Judged views |
+
+`kit/02-SUBJECT.md`, The units, line 402:
+
+> - The fixed stills and the clip of every unit: `kit/07-QUALITY-BAR.md`, Judged views. Every unit has a test view, `<unit>.test` in `views`. The look-sample unit also has `boardwalk.look`, at the camera of `LOOK`, beside `LOOK`. The units `roots`, `spider` and `escape` also have a walker's still each (`roots.walker`, `spider.walker`, `escape.walker`); Framing checks tells why.
+
+## Views no picture shows
+
+`kit/02-SUBJECT.md`, Views no picture shows, line 425:
+
+| Area id | Views missing |
+|---|---|
+| 6 | 15: the murals uncovered and readable, showing the ring order; 16: the spider in the webs before it drops, and the spider fallen |
+
+## Pieces
+
+`kit/02-SUBJECT.md`, Pieces, line 492:
+
+> Used once: 39 (Flat boat, Coiled mooring rope in the boat, Landing platform of the dock, Iron hook on the mooring post, Boardwalk - one run broken off at its end, Vine curtain across the boardwalk, Fallen branch across the boardwalk, Loose plank standing on end at the break, Flight of steps rising out of the water, Stone disc, Stepped temple front, Door frame: two jambs and a lintel, Round stone door with its socket, Giant tree on the temple roof, Web mass across the far end of the hall, Painted murals, Giant spider, Doorway with a carved frame in the flooded room, Carved band on the back wall of the flooded room, Far door of the flooded room, Sunken step in the flooded room, Ring head under the surface - with ring eyes, Skeleton in khaki, Bush hat, Bedroll, Rusted hurricane lantern, Journal, Tin mug, Candle stub, Giant tree of the heart, Altar, Idol, Root that grips the idol, Fluted pier, Root-wrapped pier at the near right of the heart, Puddle in front of the altar, Machete, Machete sheath, Lantern)
+
+## Framing checks
+
+`kit/02-SUBJECT.md`, Framing checks, line 509:
+
+> - The walker's eyes are at `walk.eyeHeightM` above the floor the walker stands on, in every mode. A test view's camera is the layout's camera, wherever it stands. How far each stands above or below the walker's eye is MEASURED from `world/layout.json`. A low view is a test view whose camera stands more than 1 m below the walker's eye. There are three: `roots.test`, `spider.test` and `escape.test`. They share one camera, which stands 0.28 m over the floor (from `world/layout.json`), because that is where the picture's camera sits. A low view's test still is judged by R1 only (`kit/07-QUALITY-BAR.md`, The critics). Each of the three units also has a walker's still, `<unit>.walker` in `views` (`roots.walker`, `spider.walker`, `escape.walker`): the same place in plan, the same heading, the same state and the same tick as `<unit>.test`, raised to `walk.eyeHeightM` over the floor, level, `formats.captureFovDegrees` wide, at the film tier, at `formats.sceneStill`, with no picture beside it (`beside` is "none"). Each has look targets (`lookTargets`), its unit's pictures, the first of them the picture the unit's test view sits beside: `roots.walker`: `S07`, `S08`; `spider.walker`: `S08`, `T-E`; `escape.walker`: `S13`, `S14`. The critics read them for the look of the place and of the thing in it, not for the camera (the manager's call, Dec 2, 2026). Every critic but R1 judges the walker's still, and R3's crops and the texels measure read it in place of the test still. The walker's stills are for the critics and are not added to a review stop. Every other test view is judged by every critic, as any test view is, the raised ones included (`crossing.test` and `causeway.test`). At a review stop every unit is shown as its test still beside its picture; a unit with no picture at its camera is shown with its look targets beside it. No unit is passed on a still alone (the manager's call, Dec 2, 2026).
+
+## Its views
+
+`config/showcase.json`, `views`, the views of the unit:
+
+`views["spider.test"]`:
+
+```json
+{
+  "unit": "spider",
+  "camera": "world/layout.json, the camera of S08",
+  "beside": "S08",
+  "note": "A low view: the camera stands 0.28 m over the floor, more than 1 m below walk.eyeHeightM. Its still is judged by R1 only; spider.walker is judged by every other critic."
+}
+```
+
+`views["spider.walker"]`:
+
+```json
+{
+  "unit": "spider",
+  "camera": "the place in plan, the heading, the state and the tick of spider.test, raised to walk.eyeHeightM over the floor, level",
+  "fovDegrees": "formats.captureFovDegrees",
+  "tier": "film",
+  "format": "formats.sceneStill",
+  "beside": "none",
+  "lookTargets": [
+    "S08",
+    "T-E"
+  ],
+  "note": "The walker's still of a low view. It stands at no picture's camera: lookTargets names the unit's pictures, the first of them the picture the unit's test view sits beside, read for the look of the place and of the thing in it, not for the camera. Every critic but R1 judges it; R3's crops and the texels measure read it in place of the test still. It is for the critics and is not added to a review stop."
+}
+```
+
+## Its keys
+
+`config/showcase.json`, `units.spider.keys`: `S08`, `T-E`. `units.spider.pending`: []. `keysPending`, the entries that name the unit: {}.
+
+`keys.S08`:
+
+```json
+{
+  "file": "references/approved/Swamp Temple Expedition - SR1 08 Spider - 2720x1530.png",
+  "now": "references/drafts/scene-round-1/Swamp Temple Expedition - SR1 08 Spider - 2720x1530.png",
+  "sha256": "65ee7607eb553d8bb083bd4af77d684b15dcd846491e1261e30f66db17d9872a",
+  "shows": "The spider: the giant spider reared in the webs at the far end of the hall of roots",
+  "units": [
+    "roots",
+    "spider"
+  ]
+}
+```
+
+`keys.T-E`:
+
+```json
+{
+  "file": "references/approved/Swamp Temple Expedition - DS S1 - 2720x1530.png",
+  "now": "references/drafts/design-studies/Swamp Temple Expedition - DS S1 - 2720x1530.png",
+  "sha256": "c6b957013d92f2c3b68a97ec6530a295b336365fd0ba1f6a419bf3024d38e86b",
+  "shows": "The spider: the giant spider",
+  "units": [
+    "spider"
+  ]
+}
+```
+
+## Its settled points
+
+`kit/02-SUBJECT.md`, Settled differences and rejected directions: no row of the table of settled points names the unit.
+
+## Settled differences and rejected directions
+
+`kit/02-SUBJECT.md`, Settled differences and rejected directions, line 544:
+
+> - The spider fight at the near end of the hall of roots.
+
+`kit/02-SUBJECT.md`, Settled differences and rejected directions, line 584:
+
+> - A different creature in place of the spider, or none. The kit's answer: one giant spider in the hall of roots.
+
+## Its area in `world/layout.json`
+
+Copied from `world/layout.json` by the script so that the sheet can be read; the layout stays the source and wins (`kit/02-SUBJECT.md`, The route). The unit's areas are 6 (`config/showcase.json`, `units.spider.area`). Of each area: its id, its name, its bounds, its water, and each of its solids that carries the unit's name, whole. The rest of each area is its place's and stands in the layout.
+
+Area 6:
+
+```json
+{
+  "id": "6",
+  "name": "The hall of roots",
+  "bounds": {
+    "min": [
+      -3.3,
+      -0.3,
+      -28.0
+    ],
+    "max": [
+      3.3,
+      6.9,
+      -13.0
+    ]
+  },
+  "water_level_y": null,
+  "water_note": "Dry on the way in.",
+  "solids": [
+    {
+      "name": "Giant spider",
+      "kind": "prop",
+      "shape": "box",
+      "centre": [
+        0,
+        4.5,
+        -27.0
+      ],
+      "size": [
+        1.2,
+        0.8,
+        1.7
+      ],
+      "turn_y_deg": 0,
+      "moves": true,
+      "basis": "ESTIMATED",
+      "note": "Body about 1.2 wide, leg span about 2.6 (read from picture 08; the design study was not opened). Rest: in the webs at the far end, 4.5 up. Travel: drops 4 m to the floor, then comes up the hall about 8.5 m to the fight place at z -18.5 (picture 08). Rears before each strike. The walker's fight stop is at z -16.0, 2.5 m before it.",
+      "travel": [
+        0,
+        -3.9,
+        8.5
+      ]
+    }
+  ]
+}
+```
+
+## Where else the kit speaks of the unit
+
+Read each from its file; nothing of them is copied here. Each heading holds a line that names the unit.
+
+- `AGENTS.md`, What you are making (lines 9, 14, 34).
+- `kit/00-README.md`, Reading order (line 11); Vocabulary (line 67).
+- `kit/01-BRIEF.md`, What it is (line 12); The nine moments (line 101); Timing (line 126).
+- `kit/03-METHOD.md`, Planning tests, Dec 1, 2026 (line 47); The parts register and fallback chain (line 86); The places (line 118); The creatures (lines 214, 217, 231, 232, 238).
+- `kit/04-LOOK.md`, 2. What sells the subject (line 36); 3. The light (line 48); 4. The lens and camera (line 63).
+- `kit/05-ARCHITECTURE.md`, Folders (line 50); The config (line 61); The state (line 118).
+- `kit/06-ASSETS.md`, The scene pictures and the thing pictures (lines 36, 53).
+- `kit/07-QUALITY-BAR.md`, The standard (line 19); Machine checks (line 51); Measures (line 73); Judged views (lines 133, 134, 158); Until the sets exist (line 195); R3 · Surface and detail (line 250); R9 · Alive (the creatures and the performer) (lines 291, 294, 300).
+- `kit/08-BUILD-ORDER.md`, Phase 2 · Engine and blockout (line 99); Phase 3 · The look sample (quality team) (line 133); Phase 4 · The remaining units (lines 160, 172).
+- `kit/09-QA-GAUNTLET.md`, The product (lines 36, 37); The picture (lines 57, 68).
+- `kit/12-SOUND.md`, 5. Spending (lines 96, 104); 8. In the world (lines 195, 200).
+- `kit/addenda/006-a-status-and-its-turn-cue-list.md`, Part C · The cue list of Swamp Temple Expedition, and three readings (line 47).
+- `kit/addenda/008-the-layouts-sixth-pass.md`, Part B · What the build found, ruled in words (lines 68, 72, 73, 76, 77, 78, 79); Why it exists (line 111); What it changes (lines 133, 136); How the Builder logs this (line 144).

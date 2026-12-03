@@ -25,6 +25,13 @@ const config = readConfig();
 const dir = rootPath('out', 'work', 'test-hands', 'dist');
 /** How long the build, or the one test, may take in all: the file's own bound, no number of the world. */
 const TEST_MS = 240000;
+/**
+ * The page of a test that reads the state alone and never the picture is opened this many times smaller each way
+ * than the preview's: every frame it asks for is drawn, a frame under a look is slow where the processor alone
+ * draws it, and what the state says does not hang on how large the picture is. The file's own, no number of the world.
+ */
+const SMALLER = 8;
+const small = { width: Math.round(config.formats.preview.width / SMALLER), height: Math.round(config.formats.preview.height / SMALLER) };
 let server;
 let launched;
 /** Every page's context, closed at the end. */
@@ -51,7 +58,7 @@ describe('the hands on the built page', () => {
     const handOf = (tool) => config.hands.items[tool.id].hand;
     expect(new Set(tools.map(handOf)).size).toBe(tools.length);
 
-    const opened = await openPage(launched.browser, config.formats.preview);
+    const opened = await openPage(launched.browser, small);
     contexts.push(opened.context);
     opened.context.setDefaultTimeout(TEST_MS);
     const { page } = opened;
@@ -291,7 +298,7 @@ describe('the hands on the built page', () => {
     /** The emulator's controller of a hand: the main hand's is on the side src/capture/hand-side.ts names. */
     const sideOfHand = (hand) => (hand === 'main' ? MAIN_HAND_SIDE : OTHER_HAND_SIDE);
 
-    const opened = await openPage(launched.browser, config.formats.preview);
+    const opened = await openPage(launched.browser, small);
     contexts.push(opened.context);
     opened.context.setDefaultTimeout(TEST_MS);
     const { page } = opened;
