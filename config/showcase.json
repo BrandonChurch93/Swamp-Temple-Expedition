@@ -1632,6 +1632,10 @@
         "lowerLegMNote": "The length of the lower bone of a leg, in metres. The build's starting number (addendum 005, rule 23), free to tune.",
         "legThickM": 0.08,
         "legThickMNote": "How thick the grey box of a leg bone is, in metres. The build's starting number (addendum 005, rule 23), free to tune.",
+        "kneeMinDegrees": 20,
+        "kneeMinDegreesNote": "The least angle between the upper and the lower bone of a leg, in degrees: the limit of the knee as it folds (method.creatureChecks, no joint past its limit). The build's starting number (addendum 005, rule 23), free to tune.",
+        "kneeMaxDegrees": 170,
+        "kneeMaxDegreesNote": "The greatest angle between the upper and the lower bone of a leg, in degrees: the limit of the knee as it straightens; a leg is never drawn quite straight. The build's starting number (addendum 005, rule 23), free to tune.",
         "thoraxLength01": 0.4,
         "thoraxLength01Note": "The share of the body's length (world/layout.json) that is the front piece; the rest is the abdomen. The build's starting number (addendum 005, rule 23), free to tune.",
         "fangM": [0.08, 0.3, 0.08],
@@ -2689,8 +2693,8 @@
       "folder": "out/work/seq",
       "tier": "rough",
       "format": "preview",
-      "blockout": { "secondsPerArea": 4, "file": "previewBlockoutWalk" },
-      "note": "What npm run seq (tools/seq.mjs) reads; the build's starting names and number (Dec 3, 2026). folder is where a run of frames is written (kit/05-ARCHITECTURE.md, The helper commands). tier is the tier of the preview of the blockout walk (kit/08-BUILD-ORDER.md, Phase 2, step 7: the rough tier) and of a run that names none; format is the key of formats a run is drawn at. blockout.secondsPerArea is the build's starting number for 'a few seconds in each area'; blockout.file is the key of export.files that names the preview's file."
+      "blockout": { "secondsPerArea": 4, "file": "previewBlockoutWalk", "trialFile": "TRIAL-of-the-blockout-walk-not-a-preview.mp4" },
+      "note": "What npm run seq (tools/seq.mjs) reads; the build's starting names and number (Dec 3, 2026). folder is where a run of frames is written (kit/05-ARCHITECTURE.md, The helper commands). tier is the tier of the preview of the blockout walk (kit/08-BUILD-ORDER.md, Phase 2, step 7: the rough tier) and of a run that names none; format is the key of formats a run is drawn at. blockout.secondsPerArea is the build's starting number for 'a few seconds in each area'; blockout.file is the key of export.files that names the preview's file. blockout.trialFile is the name of the file a trial writes (npm run seq -- --blockout --walk <file> --trial: only the areas a part-take enters, to try the way from a take file to the encoder); it is no preview, takes no number and is sent to nobody as one."
     },
     "gate": {
       "phase2": { "walkReports": "out/work/walk", "walkReportFormat": "walk-report/1", "walkNotes": "src/walk/WALK.md" },

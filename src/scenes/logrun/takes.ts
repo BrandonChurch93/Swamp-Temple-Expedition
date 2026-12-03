@@ -10,7 +10,7 @@ import type { WalkSources } from '../../walk/sources.ts';
 import { buildWalkTable } from '../../walk/table.ts';
 import type { ActRow, WalkTable } from '../../walk/types.ts';
 import type { Reach as SceneReach, ReachOf } from '../reach.ts';
-import { areaOf, creatureWords, drawThings, follow, groundOf, grown, report, slotAt, thingActs, thingsNamed, thingsOf, walkShape, type Mechanism, type Reach, type Seen, type Thing } from './blockout.ts';
+import { areaOf, creatureWords, kept, drawThings, follow, groundOf, grown, report, slotAt, thingActs, thingsNamed, thingsOf, walkShape, type Mechanism, type Reach, type Seen, type Thing } from './blockout.ts';
 
 /** The words of the acts of gripping, which src/hands/ reports: the ruling's own list, point 1. */
 export const GRIPPING: readonly string[] = ['take', 'stow', 'hold', 'set down', 'pick up', 'let go'];
@@ -31,6 +31,10 @@ export interface GoneSlot extends Seen { gone: string[] }
 
 /** The acts of a unit's own area on its own things, each with the things the table's words name. */
 export function takesOf(sources: WalkSources, table: WalkTable, unit: string): Take[] {
+  return kept(table, `takesOf/${unit}`, () => takesOfAfresh(sources, table, unit), sources);
+}
+
+function takesOfAfresh(sources: WalkSources, table: WalkTable, unit: string): Take[] {
   const area = areaOf(sources, unit);
   const things = thingsOf(sources, unit);
   const creatures = creatureWords(sources);
@@ -51,10 +55,15 @@ export function takesOf(sources: WalkSources, table: WalkTable, unit: string): T
 
 /**
  * What the hands carry off: an act of gripping of the unit's own area that changes the state, on a thing the layout
- * has as moving and that no take of the unit takes away. src/hands/ reports the act and has the thing from then on;
- * the unit draws it until then and no longer after.
+ * has as moving and that no take of the unit takes away. src/hands/ reports the act and draws the thing in every
+ * state, where it lies and where it is carried (the lead's rulings of Dec 3, 2026, 4:00 and 4:20 AM MT: one drawer
+ * for each thing); the unit draws none of it, and keeps its place and the shape a hand reaches while it lies there.
  */
 export function carriedOf(sources: WalkSources, table: WalkTable, unit: string): Take[] {
+  return kept(table, `carriedOf/${unit}`, () => carriedOfAfresh(sources, table, unit), sources);
+}
+
+function carriedOfAfresh(sources: WalkSources, table: WalkTable, unit: string): Take[] {
   const area = areaOf(sources, unit);
   const things = thingsOf(sources, unit);
   const taken = takesOf(sources, table, unit).flatMap((t) => t.parts.map((p) => p.part));
@@ -118,9 +127,12 @@ export function goneList(sources: WalkSources, unit: string, gone: readonly stri
   return drawThings(sources, unit, (thing) => (gone.includes(thing.part) ? [] : undefined));
 }
 
-/** The drawing of a unit of plain mechanisms. */
+/** The parts of a unit that are the hands' to draw in every state: what the hands carry off from it. */
+export const handsParts = (world: Pick<World, 'sources' | 'table'>, unit: string): string[] => carriedOf(world.sources, world.table, unit).flatMap((t) => t.parts.map((p) => p.part));
+
+/** The drawing of a unit of plain mechanisms: its things without those a take took away, and never one that is the hands' to draw. */
 export function goneDrawing(unit: string): FolderDrawing<GoneSlot | undefined> {
-  return { slot: unit, draw: (part, _tick, world) => goneList(world.sources, unit, part?.gone ?? []) };
+  return { slot: unit, draw: (part, _tick, world) => goneList(world.sources, unit, [...(part?.gone ?? []), ...handsParts(world, unit)]) };
 }
 
 /**

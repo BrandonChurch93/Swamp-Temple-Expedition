@@ -5,7 +5,8 @@
 //              after the walker's return.
 //   comes      it has landed: it follows the walker up the hall, keeps the fight's distance from him, and never
 //              goes past its place in the fight (world/layout.json).
-//   rears      the table stands in the state of the rear and the spider is at its place.
+//   rears      the table stands in the state of the rear and the spider has come as far as it may: to its place,
+//              or to the fight's distance from a walker who stands short of his own.
 //   strikes    the table's step back (the strike goes past); or the rear has run its length and the walker has
 //              not stepped back (the strike gets a walker who is in its reach: the set-back).
 //   stands off after a strike, for the length the table gives the beat (beatTicks). If no hit comes, it rears
@@ -65,17 +66,20 @@ function stepFeet(slot: SpiderSlot, body: SpiderSlot['body'], before: SpiderSlot
   return feet;
 }
 
+/**
+ * How far up the hall from where it landed the spider may come at this tick: the fight's distance behind the
+ * walker, and never past its place in the fight. Where the walker stands at his place or behind it, that is its
+ * place; where he stops short of his place, it stops short of its own, and is never onto him.
+ */
+function wantedM(ctx: TickContext, n: SpiderNumbers): number {
+  return clamp(dot(sub(ctx.walker.feet, n.landed), facing(n.upHallDeg)) - n.fightGapM, 0, n.travelM);
+}
+
 /** The body one tick on in a gait: it turns to the walker, and in the coming it goes up the hall after him. */
-function stepBody(slot: SpiderSlot, ctx: TickContext, n: SpiderNumbers, toFight: boolean): { body: SpiderSlot['body']; cameM: number } {
+function stepBody(slot: SpiderSlot, ctx: TickContext, n: SpiderNumbers): { body: SpiderSlot['body']; cameM: number } {
   const dt = ctx.world.tickSeconds;
   let cameM = slot.cameM;
-  if (slot.action === 'come') {
-    // Along the hall from where it landed: the fight's distance behind the walker, and never past its place in the fight.
-    const along = facing(n.upHallDeg);
-    const walkerM = dot(sub(ctx.walker.feet, n.landed), along);
-    const wanted = toFight ? n.travelM : clamp(walkerM - n.fightGapM, 0, n.travelM);
-    cameM = Math.min(Math.max(cameM, wanted), cameM + n.comeSpeedMps * dt, n.travelM);
-  }
+  if (slot.action === 'come') cameM = Math.min(Math.max(cameM, wantedM(ctx, n)), cameM + n.comeSpeedMps * dt, n.travelM);
   const along = facing(n.upHallDeg);
   const p: Vec3 = [n.landed[0] + along[0] * cameM, n.landed[1], n.landed[2] + along[2] * cameM];
   const want = headingTo(p, ctx.walker.feet, slot.body.yawDeg);
@@ -93,7 +97,7 @@ function step(slot: SpiderSlot, ctx: TickContext): SpiderSlot {
 
   // The body and the feet of this tick.
   const gait = GAITS.includes(slot.action);
-  const moved = gait ? stepBody(slot, ctx, n, inFight) : { body: slot.body, cameM: slot.cameM };
+  const moved = gait ? stepBody(slot, ctx, n) : { body: slot.body, cameM: slot.cameM };
   let now: SpiderSlot = { ...slot, body: moved.body, cameM: moved.cameM, feet: stepFeet(slot, moved.body, slot.body, tick, world, n, gait) };
   const pose = spiderPose(now, tick, world);
 
@@ -141,7 +145,8 @@ function step(slot: SpiderSlot, ctx: TickContext): SpiderSlot {
     case 'land':
       return t >= n.landTicks ? begin(now, 'come', tick, n) : now;
     case 'come': {
-      const there = inFight && now.cameM >= n.travelM && now.feet.every((f) => f.began < 0);
+      // It has come as far as it may: to its place, or to the fight's distance from a walker who stands short of his.
+      const there = inFight && now.cameM >= wantedM(ctx, n) && now.feet.every((f) => f.began < 0);
       if (!there) return now;
       cue(ctx, SPIDER_DOES.rears, pose.p);
       return begin(now, 'rear', tick, n);

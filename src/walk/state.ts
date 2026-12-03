@@ -1,5 +1,6 @@
 // The one state and its tick (./contract.ts): made from the config, the layout, a seed and a preset, and
 // stepped one tick from the inputs of that tick. No drawing, no clock of the wall, no unseeded chance.
+import { handAtRest, HAND_REST_PATHS, type HandRestKeys } from '../capture/hand-rest.ts';
 import { Stream } from '../core/random.ts';
 import type {
   Floor, Ground, HandName, MakeContext, Moving, Pose, PutBackContext, Shape, Stepped, System, TickContext, TickEvent, TickInputs, Vec3, WalkerPart, World, WorldState,
@@ -56,14 +57,49 @@ function pastPoint(world: World, row: SetBackRow, feet: Vec3): number {
   return (feet[0] - row.point[0]) * fx + (feet[2] - row.point[2]) * fz;
 }
 
+/** The metres from one point to another, against the way a set-back's row faces: over 0 is back, under 0 is forward. */
+function backM(world: World, row: SetBackRow, from: Vec3, to: Vec3): number {
+  const [fx, fz] = facing(facesOf(world, row, 0));
+  return -((to[0] - from[0]) * fx + (to[2] - from[2]) * fz);
+}
+
+/** The act that is a step of the feet out of a state (types.ts, ActRow.step), with the set-back whose facing says which way is back. */
+function stepOutOf(world: World, at: string): { act: ActRow; row: SetBackRow } | null {
+  const act = actsFrom(world.table, at).find((a) => a.by === 'walker' && a.step !== undefined);
+  const row = act && indexOf(world).setBackFor.get(act.from);
+  return act && row ? { act, row } : null;
+}
+
+/**
+ * Where a step of the table is counted from, after a tick (contract.ts, WalkerPart.stoodAt): none in a state
+ * that no step leaves. Where the table came to the state in this tick: his feet, but none where he walked
+ * into it going back, until he stands or goes forward. In the same state: the farthest forward of the mark
+ * and his feet.
+ */
+function stoodAtOf(world: World, before: WalkerPart, now: WalkerPart, walkedIn: boolean): Vec3 | undefined {
+  const step = stepOutOf(world, now.table.at);
+  if (!step) return undefined;
+  const same = before.table.at === now.table.at;
+  const mark = same ? before.stoodAt : undefined;
+  if (mark === undefined) return (same || walkedIn) && backM(world, step.row, before.feet, now.feet) > 0 ? undefined : [now.feet[0], now.feet[1], now.feet[2]];
+  return backM(world, step.row, mark, now.feet) < 0 ? [now.feet[0], now.feet[1], now.feet[2]] : mark;
+}
+
 /**
  * The act of the table that the walker's going sets off, where there is one: a going with no thing, into a
- * state whose place his feet stand in, or across the line of a set-back point (types.ts, ActRow.line).
+ * state whose place his feet stand in, or across the line of a set-back point (types.ts, ActRow.line), or by
+ * a step of his feet from where they stood (types.ts, ActRow.step).
  */
-function goingOf(world: World, table: Walker, feet: Vec3): ActRow | null {
+function goingOf(world: World, table: Walker, feet: Vec3, stoodAt?: Vec3): ActRow | null {
   const ix = indexOf(world);
   for (const act of actsFrom(world.table, table.at)) {
     if (act.by !== 'walker' || act.thing !== undefined) continue;
+    if (act.step !== undefined) {
+      // The two states are one place: only the feet tell the step, and never before there is a place to count it from.
+      const row = ix.setBackFor.get(act.from);
+      if (row && stoodAt && backM(world, row, stoodAt, feet) >= world.sources.config.walk.stepLengthM) return act;
+      continue;
+    }
     if (act.line !== undefined) {
       const row = act.line === 'out' ? ix.setBackTo.get(act.to) : ix.setBackTo.get(act.from) ?? ix.setBackFor.get(act.from);
       if (!row) continue;
@@ -94,7 +130,10 @@ export function makeWorld(sources: WalkSources, systems: readonly System[]): Wor
   }
   const hz = sources.config.clock.tickHz;
   if (!(hz > 0)) throw new Error('The walk: clock.tickHz is no rate.');
-  return { sources, table: buildWalkTable(sources), systems, ground, tickSeconds: 1 / hz };
+  const table = buildWalkTable(sources);
+  // A step of the feet (types.ts, ActRow.step) is measured against the ground of one step: with no such length the act would never be.
+  if (allActs(table).some((a) => a.step !== undefined) && !(sources.config.walk.stepLengthM > 0)) throw new Error('The walk: walk.stepLengthM is no length, and the table has a step of the feet.');
+  return { sources, table, systems, ground, tickSeconds: 1 / hz };
 }
 
 /** The slot of a system in a state, as the type its owner declares for it. */
@@ -245,11 +284,25 @@ function placed(world: World, rig: WalkerPart['rig'], inputs: Pick<TickInputs, '
   };
 }
 
-/** The inputs of a walker who stands still: the head at the config's eye height, the hands beside it, nothing asked for. */
+/** The three numbers of the config that say where a hand rests, each checked to be a number: a config without one fails here, in words. */
+function restKeys(world: World): HandRestKeys {
+  for (const path of HAND_REST_PATHS) {
+    let at: unknown = world.sources.config;
+    for (const key of path.split('.')) at = at !== null && typeof at === 'object' ? (at as Record<string, unknown>)[key] : undefined;
+    if (typeof at !== 'number' || !Number.isFinite(at)) throw new Error(`The config has no number \`${path}\`: a hand that no input moves has no place to rest.`);
+  }
+  return world.sources.config.engine;
+}
+
+/**
+ * The inputs of a walker who stands still: the head at the config's eye height, looking straight ahead, each hand
+ * at rest (the lead's ruling 4, Dec 3, 2026: beside, below and before the head, never at the head, by the one
+ * function of src/capture/hand-rest.ts), nothing gripped and nothing asked for.
+ */
 export function stillInputs(world: World): TickInputs {
-  const eye = world.sources.config.walk.eyeHeightM;
-  const at = (): Pose => ({ p: [0, eye, 0], q: [0, 0, 0, 1] });
-  return { head: at(), hands: { main: at(), other: at() }, grip: { main: false, other: false }, move: { forward: 0, right: 0, run: false }, turnDeg: 0 };
+  const head: Pose = { p: [0, world.sources.config.walk.eyeHeightM, 0], q: [0, 0, 0, 1] };
+  const engine = restKeys(world);
+  return { head, hands: { main: handAtRest('main', head, engine), other: handAtRest('other', head, engine) }, grip: { main: false, other: false }, move: { forward: 0, right: 0, run: false }, turnDeg: 0 };
 }
 
 /** The first word of the name of a set-back point's preset; the state the set-back puts the walker back to follows it. */
@@ -324,7 +377,9 @@ function rigAt(world: World, preset: string): WalkerPart['rig'] {
 /** Makes the whole state: the world's fixed part, a seed and a preset in; the state at tick 0 out. */
 export function makeState(world: World, seed: number, preset: string): WorldState {
   const table = tableAt(world, seed, preset);
-  const walker = placed(world, rigAt(world, preset), stillInputs(world), { gait: 'still', flashTicks: 0, table }, world.ground.waters);
+  const stands = placed(world, rigAt(world, preset), stillInputs(world), { gait: 'still', flashTicks: 0, table }, world.ground.waters);
+  // A state that a step of the feet leaves: the step is counted from where he is made.
+  const walker: WalkerPart = stepOutOf(world, table.at) ? { ...stands, stoodAt: [stands.feet[0], stands.feet[1], stands.feet[2]] } : stands;
   const slots: WorldState['slots'] = {};
   for (const s of world.systems) {
     const at: MakeContext = { world, seed, preset, table, walker, stream: streamOf(seed, s.name, `preset/${preset}`) };
@@ -410,14 +465,16 @@ export function stepState(world: World, before: WorldState, inputs: TickInputs):
   const rig: WalkerPart['rig'] = { p: [to[0] - hx, y, to[1] - hz], yawDeg };
   let table = before.walker.table;
   // Where he has come to: a going of the table happens when the moving says so, one a tick, and never from outside.
-  const going = goingOf(world, table, [to[0], y, to[1]]);
+  const going = goingOf(world, table, [to[0], y, to[1]], before.walker.stoodAt);
+  let walkedIn = false;
   if (going) {
     const r = stepTable(world.table, table, { verb: going.verb });
     if (r.ok) {
       table = r.walker;
+      walkedIn = true;
       for (const event of r.events) events.push({ kind: 'table', act: going.id, event });
       for (const c of cuesOf(world, r)) events.push({ kind: 'cue', ...c, p: [to[0], y, to[1]] });
-    } else if (!goingOf(world, table, before.walker.feet)) {
+    } else if (!goingOf(world, table, before.walker.feet, before.walker.stoodAt)) {
       // Said once, as he comes there: the table holds the way shut (a thing he must carry is not with him).
       events.push({ kind: 'refused', system: 'walk', what: going.id, why: r.why ?? '' });
     }
@@ -526,6 +583,9 @@ export function stepState(world: World, before: WorldState, inputs: TickInputs):
       }
     }
   }
+  // 5. Where a step of the table is counted from, as he stands now.
+  const stoodAt = stoodAtOf(world, before.walker, state.walker, walkedIn);
+  if (stoodAt) state = { ...state, walker: { ...state.walker, stoodAt } };
   return { state, events };
 }
 

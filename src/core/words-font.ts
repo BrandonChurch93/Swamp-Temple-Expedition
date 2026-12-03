@@ -8,6 +8,7 @@ import { parse, type OpenTypeFont } from 'opentype.js';
 // for the height of a capital, which is what one sample a pixel loses first.
 import fontFile from '@fontsource/literata/files/literata-latin-500-normal.woff?inline';
 import type { LetterFont, PathStep } from './letters.ts';
+import { pairStep } from './words-length.ts';
 
 /** The bytes of the font file, out of the text the bundler made of them. */
 export function fontBytes(): Uint8Array {
@@ -51,8 +52,12 @@ export function readFont(bytes: Uint8Array): LetterFont {
 
 let read: LetterFont | null = null;
 
-/** The font of the words, read once. */
+/**
+ * The font of the words, read once. Its pairs come from the table of the widths (./words-length.ts): opentype.js
+ * leaves this font's pair adjustments unread, and the table is made from the font's own bytes
+ * (src/build/words-widths.mjs).
+ */
 export function wordsFont(): LetterFont {
-  read ??= readFont(fontBytes());
+  read ??= { ...readFont(fontBytes()), kern: pairStep };
   return read;
 }
