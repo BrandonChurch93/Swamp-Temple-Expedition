@@ -2,15 +2,16 @@
 // stepped one tick from the inputs of that tick. No drawing, no clock of the wall, no unseeded chance.
 import { Stream } from '../core/random.ts';
 import type {
-  Ground, HandName, MakeContext, Moving, Pose, PutBackContext, Stepped, System, TickContext, TickEvent, TickInputs, Vec3, WalkerPart, World, WorldState,
+  Floor, Ground, HandName, MakeContext, Moving, Pose, PutBackContext, Shape, Stepped, System, TickContext, TickEvent, TickInputs, Vec3, WalkerPart, World, WorldState,
 } from './contract.ts';
-import { facing, headingOf, inside, quatOfYaw, quatTimes, topOf, turned, yawOf } from './geometry.ts';
+import { bottomOf, facing, gapOrDepth, gapTo, headingOf, inside, quatOfYaw, quatTimes, topOf, turned, yawOf } from './geometry.ts';
 import type { WalkSources } from './sources.ts';
 import { actsFrom, play, startWalk, step as stepTable } from './step.ts';
 import { allActs, allBeats, allMechanisms, allSetBacks, allStates, buildWalkTable, outlineOf } from './table.ts';
 import type { ActRow, BeatRow, Input, MechanismRow, SetBackRow, StateRow, StepResult, Walker } from './types.ts';
 
-const HANDS: readonly HandName[] = ['main', 'other'];
+/** A hair of a metre, so that a rise of exactly a step is a step whatever the sums of the floats give. */
+const EPS_M = 1e-9;
 
 /** What the walk looks up in the table at a tick, made once a world. */
 interface Index {
@@ -19,6 +20,8 @@ interface Index {
   mechanisms: Map<string, MechanismRow>;
   beatsByAct: Map<string, BeatRow[]>;
   setBackFor: Map<string, SetBackRow>;
+  /** The set-back that returns to a state: its row. */
+  setBackTo: Map<string, SetBackRow>;
   cues: Set<string>;
 }
 const indexes = new WeakMap<World, Index>();
@@ -27,14 +30,50 @@ function indexOf(world: World): Index {
   let ix = indexes.get(world);
   if (ix) return ix;
   const t = world.table;
-  ix = { states: new Map(), acts: new Map(), mechanisms: new Map(), beatsByAct: new Map(), setBackFor: new Map(), cues: new Set(world.sources.cues.map((c) => c.id)) };
+  ix = { states: new Map(), acts: new Map(), mechanisms: new Map(), beatsByAct: new Map(), setBackFor: new Map(), setBackTo: new Map(), cues: new Set(world.sources.cues.map((c) => c.id)) };
   for (const s of allStates(t)) ix.states.set(s.id, s);
   for (const r of allActs(t)) ix.acts.set(r.id, r);
   for (const m of allMechanisms(t)) ix.mechanisms.set(`${m.area}/${m.id}`, m);
   for (const b of allBeats(t)) if ('act' in b.on) ix.beatsByAct.set(b.on.act, [...(ix.beatsByAct.get(b.on.act) ?? []), b]);
   for (const sb of allSetBacks(t)) for (const s of sb.obstacle) ix.setBackFor.set(s, sb);
+  for (const sb of allSetBacks(t)) if (!ix.setBackTo.has(sb.to)) ix.setBackTo.set(sb.to, sb);
   indexes.set(world, ix);
   return ix;
+}
+
+/**
+ * The set-back of the state the walker is in: the one whose obstacle the state is of, or the one that returns
+ * to it. So what gets a walker in an obstacle also gets one who waits on its point (kit/02-SUBJECT.md, How
+ * danger works: "The water gains on a walker who stops or turns back"), and puts him on the point again.
+ */
+function rowAt(ix: Index, at: string): SetBackRow | undefined {
+  return ix.setBackFor.get(at) ?? ix.setBackTo.get(at);
+}
+
+/** Which side of the line through a set-back point the feet are on, across the way: 0 and over is past it, going as it faces. */
+function pastPoint(world: World, row: SetBackRow, feet: Vec3): number {
+  const [fx, fz] = facing(facesOf(world, row, 0));
+  return (feet[0] - row.point[0]) * fx + (feet[2] - row.point[2]) * fz;
+}
+
+/**
+ * The act of the table that the walker's going sets off, where there is one: a going with no thing, into a
+ * state whose place his feet stand in, or across the line of a set-back point (types.ts, ActRow.line).
+ */
+function goingOf(world: World, table: Walker, feet: Vec3): ActRow | null {
+  const ix = indexOf(world);
+  for (const act of actsFrom(world.table, table.at)) {
+    if (act.by !== 'walker' || act.thing !== undefined) continue;
+    if (act.line !== undefined) {
+      const row = act.line === 'out' ? ix.setBackTo.get(act.to) : ix.setBackTo.get(act.from) ?? ix.setBackFor.get(act.from);
+      if (!row) continue;
+      const past = pastPoint(world, row, feet) >= 0;
+      if (act.line === 'out' ? past : !past) return act;
+      continue;
+    }
+    if (world.ground.places.some((p) => p.state === act.to && inside(p.shape, feet[0], feet[2]))) return act;
+  }
+  return null;
 }
 
 /** The fixed part of the walk: the table, the systems and their ground, from the loaded sources. */
@@ -77,6 +116,89 @@ export function floorAt(ground: Pick<Ground, 'floors'>, x: number, z: number): n
   return top;
 }
 
+/** The body as the moving reads it: half its width, the rise of a step, and how high the head is over the feet. */
+interface Body { halfM: number; riseM: number; headM: number }
+
+/**
+ * Where the walker can stand at a point of the plan, coming from a floor at `fromY`: the highest floor there
+ * that is no more than a step's rise above him. A floor that stands higher than that in the way of his body
+ * stops him like a wall. One that lies more than a step below him is stood on only where it is marked as a
+ * fall. Null where he cannot go.
+ */
+export function standAt(floors: readonly Floor[], x: number, z: number, fromY: number, body: Pick<Body, 'riseM' | 'headM'>): number | null {
+  let best: Floor | null = null;
+  for (const f of floors) {
+    if (!inside(f.shape, x, z)) continue;
+    const y = topOf(f.shape);
+    if (y > fromY + body.riseM + EPS_M) {
+      if (bottomOf(f.shape) < fromY + body.headM) return null;
+      continue;
+    }
+    if (best === null || y > topOf(best.shape)) best = f;
+  }
+  if (best === null) return null;
+  const y = topOf(best.shape);
+  return y < fromY - body.riseM - EPS_M && !best.fall ? null : y;
+}
+
+/**
+ * The solid that stops the body on its way from one point of the plan to the next, or null. One he already stands
+ * in (a thing that came to stand where he is) lets him out and never further in.
+ */
+function stopOf(stops: readonly Shape[], from: readonly [number, number], to: readonly [number, number], floorY: number, body: Body): Shape | null {
+  for (const s of stops) {
+    if (topOf(s) <= floorY + body.riseM + EPS_M || bottomOf(s) >= floorY + body.headM) continue;
+    const gap = gapOrDepth(s, to[0], to[1]);
+    if (gap < body.halfM && gap < gapOrDepth(s, from[0], from[1])) return s;
+  }
+  return null;
+}
+
+/** The parts of a move along the two sides of a shape (for a round one: along its rim), each as a move of its own. */
+function along(shape: Shape, from: readonly [number, number], dx: number, dz: number): [number, number][] {
+  if (shape.kind === 'round') {
+    const nx = from[0] - shape.centre[0];
+    const nz = from[1] - shape.centre[2];
+    const n = Math.hypot(nx, nz);
+    if (n === 0) return [];
+    const t = (dx * -nz + dz * nx) / (n * n);
+    return [[-nz * t, nx * t]];
+  }
+  const [lx, lz] = turned(dx, dz, -shape.turnYDeg);
+  return [turned(lx, 0, shape.turnYDeg), turned(0, lz, shape.turnYDeg)];
+}
+
+/**
+ * Where a move takes the body: the whole of it where the way is free; else the longest part of it that is,
+ * along the thing that stopped it or along the sides of the floor he stands on, so that he slides along a
+ * wall and along an edge. Null where no part of it is free.
+ */
+function moved(floors: readonly Floor[], stops: readonly Shape[], from: readonly [number, number], y0: number, dx: number, dz: number, body: Body): { to: [number, number]; y: number } | null {
+  const tryMove = (mx: number, mz: number): { to: [number, number]; y: number; stop: null } | { stop: Shape | null; to: null } => {
+    const to: [number, number] = [from[0] + mx, from[1] + mz];
+    const y = standAt(floors, to[0], to[1], y0, body);
+    if (y === null) return { stop: null, to: null };
+    const stop = stopOf(stops, from, to, y, body);
+    return stop ? { stop, to: null } : { to, y, stop: null };
+  };
+  const whole = tryMove(dx, dz);
+  if (whole.to) return { to: whole.to, y: whole.y };
+  const parts: [number, number][] = [];
+  if (whole.stop) parts.push(...along(whole.stop, from, dx, dz));
+  for (const f of floors) if (inside(f.shape, from[0], from[1])) parts.push(...along(f.shape, from, dx, dz));
+  let best: { to: [number, number]; y: number } | null = null;
+  let bestM = EPS_M;
+  for (const [mx, mz] of parts) {
+    const m = Math.hypot(mx, mz);
+    if (m <= bestM) continue;
+    const r = tryMove(mx, mz);
+    if (!r.to) continue;
+    best = { to: r.to, y: r.y };
+    bestM = m;
+  }
+  return best;
+}
+
 /** The surface of the water at a point of the plan, among the waters given: the highest, or null. */
 function waterAt(waters: readonly { shape: Parameters<typeof inside>[0] }[], x: number, z: number): number | null {
   let top: number | null = null;
@@ -107,7 +229,7 @@ function placed(world: World, rig: WalkerPart['rig'], inputs: Pick<TickInputs, '
   const feet: Vec3 = [head.p[0], rig.p[1], head.p[2]];
   const waterYM = waterAt(waters, feet[0], feet[2]);
   const wet = waterYM !== null && waterYM > feet[1];
-  const sb = indexOf(world).setBackFor.get(rest.table.at);
+  const sb = rowAt(indexOf(world), rest.table.at);
   return {
     rig: { p: [...rig.p], yawDeg: rig.yawDeg },
     head,
@@ -130,30 +252,73 @@ export function stillInputs(world: World): TickInputs {
   return { head: at(), hands: { main: at(), other: at() }, grip: { main: false, other: false }, move: { forward: 0, right: 0, run: false }, turnDeg: 0 };
 }
 
-/** The state of the table at a preset: the start, or the outline played until the walker first stands in the preset's unit. */
-export function tableAt(world: World, seed: number, preset: string): Walker {
-  const t = world.table;
-  let w = startWalk(t, seed).walker;
-  const ix = indexOf(world);
-  const unit = preset.split('.')[0];
-  if (!Object.hasOwn(world.sources.config.units, unit)) return w;
-  for (const input of outlineOf(t)) {
-    if (ix.states.get(w.at)?.unit === unit) return w;
-    const r = play(t, w, [input]);
-    w = r.walker;
+/** The first word of the name of a set-back point's preset; the state the set-back puts the walker back to follows it. */
+export const SET_BACK_PRESET = 'setback';
+
+/** The presets of the set-back points: one for each state a set-back puts the walker back to, with its row. */
+export function setBackPresets(world: World): { name: string; row: SetBackRow }[] {
+  const out: { name: string; row: SetBackRow }[] = [];
+  for (const row of allSetBacks(world.table)) {
+    const name = `${SET_BACK_PRESET}.${row.to}`;
+    if (!out.some((x) => x.name === name)) out.push({ name, row });
   }
-  return ix.states.get(w.at)?.unit === unit ? w : startWalk(t, seed).walker;
+  return out;
 }
 
-/** Where a preset places the walker: the first point of the path of the preset's unit, or of the route. */
-function rigAt(world: World, preset: string): WalkerPart['rig'] {
-  const areas = world.sources.layout.areas;
+/** The table's walker who first stands in one of these states: along the outline, or by the shortest row of acts off it. */
+function tableWhere(world: World, seed: number, wanted: (state: StateRow) => boolean): Walker | null {
+  const t = world.table;
+  const ix = indexOf(world);
+  const is = (w: Walker): boolean => { const row = ix.states.get(w.at); return row !== undefined && wanted(row); };
+  let w = startWalk(t, seed).walker;
+  const line: Walker[] = [w];
+  for (const input of outlineOf(t)) {
+    if (is(w)) return w;
+    w = play(t, w, [input]).walker;
+    line.push(w);
+  }
+  if (is(w)) return w;
+  const seen = new Set(line.map((x) => x.at));
+  const queue = [...line];
+  for (let n = 0; n < queue.length; n += 1) {
+    for (const act of actsFrom(t, queue[n].at)) {
+      if (act.by !== 'walker' || seen.has(act.to)) continue;
+      const r = stepTable(t, queue[n], { verb: act.verb, ...(act.thing === undefined ? {} : { thing: act.thing }) });
+      if (!r.ok || seen.has(r.walker.at)) continue;
+      if (is(r.walker)) return r.walker;
+      seen.add(r.walker.at);
+      queue.push(r.walker);
+    }
+  }
+  return null;
+}
+
+/**
+ * The state of the table at a preset: the start; the walker as he first stands in the preset's unit; or, at the
+ * preset of a set-back point, as he first stands in the state that set-back puts him back to.
+ */
+export function tableAt(world: World, seed: number, preset: string): Walker {
+  const back = setBackPresets(world).find((x) => x.name === preset);
+  if (back) return tableWhere(world, seed, (row) => row.id === back.row.to) ?? startWalk(world.table, seed).walker;
+  const unit = preset.split('.')[0];
+  if (!Object.hasOwn(world.sources.config.units, unit)) return startWalk(world.table, seed).walker;
+  return tableWhere(world, seed, (row) => row.unit === unit) ?? startWalk(world.table, seed).walker;
+}
+
+/** Where a preset places the walker: the first point of the path of the preset's unit, or of the route, facing along it. */
+export function presetPlace(sources: WalkSources, preset: string): { p: Vec3; yawDeg: number } {
+  const areas = sources.layout.areas;
   const unit = preset.split('.')[0];
   const area = areas.find((a) => a.unit === unit && a.path.length > 0) ?? areas.find((a) => a.path.length > 0);
   const p = area?.path[0].p ?? [0, 0, 0];
   const next = area?.path[1]?.p;
-  const y = floorAt(world.ground, p[0], p[2]) ?? p[1];
-  return { p: [p[0], y, p[2]], yawDeg: next ? headingOf(next[0] - p[0], next[2] - p[2]) : 0 };
+  return { p: [p[0], p[1], p[2]], yawDeg: next ? headingOf(next[0] - p[0], next[2] - p[2]) : 0 };
+}
+
+function rigAt(world: World, preset: string): WalkerPart['rig'] {
+  const back = setBackPresets(world).find((x) => x.name === preset);
+  const { p, yawDeg } = back ? { p: back.row.point, yawDeg: facesOf(world, back.row, 0) } : presetPlace(world.sources, preset);
+  return { p: [p[0], floorAt(world.ground, p[0], p[2]) ?? p[1], p[2]], yawDeg };
 }
 
 /** Makes the whole state: the world's fixed part, a seed and a preset in; the state at tick 0 out. */
@@ -212,31 +377,51 @@ export function stepState(world: World, before: WorldState, inputs: TickInputs):
   const waters = [...world.ground.waters, ...was.flatMap((m) => m.moving.waters)];
   const floors = [...world.ground.floors, ...was.flatMap((m) => m.moving.floors)];
 
-  // 1. The walker turns and moves.
-  const rig: WalkerPart['rig'] = { p: [...before.walker.rig.p], yawDeg: before.walker.rig.yawDeg + inputs.turnDeg };
-  const [hx, hz] = turned(inputs.head.p[0], inputs.head.p[2], rig.yawDeg);
-  const share = Math.min(1, Math.hypot(inputs.move.forward, inputs.move.right));
+  // 1. The walker turns and moves. A turn of the rig is about the body, so that a turn alone moves nobody.
+  const y0 = before.walker.feet[1];
+  const from: [number, number] = [before.walker.feet[0], before.walker.feet[2]];
+  const yawDeg = before.walker.rig.yawDeg + inputs.turnDeg;
+  const [wasX, wasZ] = turned(from[0] - before.walker.rig.p[0], from[1] - before.walker.rig.p[2], inputs.turnDeg);
+  const [hx, hz] = turned(inputs.head.p[0], inputs.head.p[2], yawDeg);
+  // What is asked for: the head's own move inside the rig (a walker in a headset who steps), and the move of the inputs.
+  let dx = hx - wasX;
+  let dz = hz - wasZ;
+  const length = Math.hypot(inputs.move.forward, inputs.move.right);
+  const share = Math.min(1, length);
   let gait: WalkerPart['gait'] = 'still';
   if (share > 0) {
     const wet = before.walker.waterYM !== null;
     gait = wet ? 'wade' : inputs.move.run ? 'run' : 'walk';
     const speed = wet ? cfg.walk.wadeSpeedMps : inputs.move.run ? cfg.walk.runSpeedMps : cfg.walk.walkSpeedMps;
-    const yaw = rig.yawDeg + yawOf(inputs.head.q);
+    const yaw = yawDeg + yawOf(inputs.head.q);
     const [fx, fz] = facing(yaw);
     const [rx, rz] = turned(1, 0, yaw);
-    const length = Math.hypot(inputs.move.forward, inputs.move.right);
     const d = (share * speed * world.tickSeconds) / length;
-    const dx = (fx * inputs.move.forward + rx * inputs.move.right) * d;
-    const dz = (fz * inputs.move.forward + rz * inputs.move.right) * d;
-    // He cannot leave the floors: the whole step, or the part of it along x or along z that stays on one.
-    for (const [mx, mz] of [[dx, dz], [dx, 0], [0, dz]]) {
-      const y = floorAt({ floors }, rig.p[0] + hx + mx, rig.p[2] + hz + mz);
-      if (y === null) continue;
-      rig.p = [rig.p[0] + mx, y, rig.p[2] + mz];
-      break;
+    dx += (fx * inputs.move.forward + rx * inputs.move.right) * d;
+    dz += (fz * inputs.move.forward + rz * inputs.move.right) * d;
+  }
+  // Walls and solid things stop the body; he cannot leave the floors; a rise or a drop over walk.build.stepRiseM
+  // is no step.
+  const stops = [...world.ground.solids.map((x) => x.shape), ...was.flatMap((m) => m.moving.shapes.filter((x) => x.solid).map((x) => x.shape))];
+  const body: Body = { halfM: cfg.walk.bodyWidthM / 2, riseM: cfg.walk.build.stepRiseM, headM: inputs.head.p[1] };
+  const went = dx === 0 && dz === 0 ? null : moved(floors, stops, from, y0, dx, dz, body);
+  const to = went?.to ?? from;
+  const y = went?.y ?? standAt(floors, from[0], from[1], y0, body) ?? y0;
+  const rig: WalkerPart['rig'] = { p: [to[0] - hx, y, to[1] - hz], yawDeg };
+  let table = before.walker.table;
+  // Where he has come to: a going of the table happens when the moving says so, one a tick, and never from outside.
+  const going = goingOf(world, table, [to[0], y, to[1]]);
+  if (going) {
+    const r = stepTable(world.table, table, { verb: going.verb });
+    if (r.ok) {
+      table = r.walker;
+      for (const event of r.events) events.push({ kind: 'table', act: going.id, event });
+      for (const c of cuesOf(world, r)) events.push({ kind: 'cue', ...c, p: [to[0], y, to[1]] });
+    } else if (!goingOf(world, table, before.walker.feet)) {
+      // Said once, as he comes there: the table holds the way shut (a thing he must carry is not with him).
+      events.push({ kind: 'refused', system: 'walk', what: going.id, why: r.why ?? '' });
     }
   }
-  let table = before.walker.table;
   let walker = placed(world, rig, inputs, { gait, flashTicks: Math.max(0, before.walker.flashTicks - 1), table }, waters);
 
   // 2. Every system steps.
@@ -258,7 +443,7 @@ export function stepState(world: World, before: WorldState, inputs: TickInputs):
         return r;
       },
       setBack(by: string): boolean {
-        if (!ix.setBackFor.has(table.at)) {
+        if (!rowAt(ix, table.at)) {
           events.push({ kind: 'refused', system: s.name, what: `set-back (${by})`, why: `the table has no set-back in \`${table.at}\`` });
           return false;
         }
@@ -279,13 +464,10 @@ export function stepState(world: World, before: WorldState, inputs: TickInputs):
   const now = movingOf(world, state);
   const stoodOn = was.flatMap((m) => m.moving.floors).find((f) => inside(f.shape, before.walker.feet[0], before.walker.feet[2]) && topOf(f.shape) === before.walker.feet[1]);
   const carriedTo = stoodOn && now.flatMap((m) => m.moving.floors).find((f) => f.id === stoodOn.id);
-  if (stoodOn && carriedTo) {
-    const d = [0, 1, 2].map((i) => carriedTo.shape.centre[i] - stoodOn.shape.centre[i]);
-    if (d.some((v) => v !== 0)) {
-      walker = placed(world, { p: [rig.p[0] + d[0], rig.p[1] + d[1], rig.p[2] + d[2]], yawDeg: rig.yawDeg }, inputs, { gait, flashTicks: walker.flashTicks, table }, waters);
-      state = { ...state, walker };
-    }
-  }
+  const d = stoodOn && carriedTo ? [0, 1, 2].map((i) => carriedTo.shape.centre[i] - stoodOn.shape.centre[i]) : [0, 0, 0];
+  const watersNow = [...world.ground.waters, ...now.flatMap((m) => m.moving.waters)];
+  walker = placed(world, { p: [rig.p[0] + d[0], rig.p[1] + d[1], rig.p[2] + d[2]], yawDeg: rig.yawDeg }, inputs, { gait, flashTicks: walker.flashTicks, table }, watersNow);
+  state = { ...state, walker };
   // A shape that meets the body is a touch.
   const half = cfg.walk.bodyWidthM / 2;
   for (const { system, moving } of now) {
@@ -293,8 +475,17 @@ export function stepState(world: World, before: WorldState, inputs: TickInputs):
       if (!meetsBody(m.shape, walker, half)) continue;
       events.push({ kind: 'touch', system, shape: m.id });
       if (!m.touch) continue;
-      if (ix.setBackFor.has(table.at)) asked ??= { system, by: m.id };
+      if (rowAt(ix, table.at)) asked ??= { system, by: m.id };
       else events.push({ kind: 'refused', system, what: `set-back (${m.id})`, why: `the table has no set-back in \`${table.at}\`` });
+    }
+  }
+
+  // The water that rises gets the walker when it closes over his eyes. Water that stands (the ground's) never does.
+  for (const { system, moving } of now) {
+    for (const w of moving.waters) {
+      if (!inside(w.shape, walker.feet[0], walker.feet[2]) || topOf(w.shape) < walker.head.p[1] || bottomOf(w.shape) > walker.head.p[1]) continue;
+      if (rowAt(ix, table.at)) asked ??= { system, by: w.id };
+      else events.push({ kind: 'refused', system, what: `set-back (${w.id})`, why: `the table has no set-back in \`${table.at}\`` });
     }
   }
 
@@ -302,26 +493,36 @@ export function stepState(world: World, before: WorldState, inputs: TickInputs):
   if (asked !== null) {
     const by: { system: string; by: string } = asked;
     const danger = actsFrom(world.table, table.at).find((r) => r.by === 'danger');
-    const row = ix.setBackFor.get(table.at);
-    if (danger && row) {
-      const r = stepTable(world.table, table, { verb: danger.verb, ...(danger.thing === undefined ? {} : { thing: danger.thing }) });
-      if (r.ok) {
-        table = r.walker;
-        const point: Vec3 = [row.point[0], row.point[1], row.point[2]];
-        for (const event of r.events) if (event.kind !== 'setBack') events.push({ kind: 'table', act: danger.id, event });
-        for (const c of cuesOf(world, r)) events.push({ kind: 'cue', ...c, p: point });
+    const row = rowAt(ix, table.at);
+    if (row) {
+      const point: Vec3 = [row.point[0], row.point[1], row.point[2]];
+      // In the obstacle the table steps by its row of the danger. On the point itself it has none: the walker
+      // is in the state he is put back to already, and the set-back's own cues sound.
+      const r = danger ? stepTable(world.table, table, { verb: danger.verb, ...(danger.thing === undefined ? {} : { thing: danger.thing }) }) : null;
+      if (r === null || r.ok) {
+        if (r && danger) {
+          table = r.walker;
+          for (const event of r.events) if (event.kind !== 'setBack') events.push({ kind: 'table', act: danger.id, event });
+          for (const c of cuesOf(world, r)) events.push({ kind: 'cue', ...c, p: point });
+        } else {
+          for (const cue of row.cues) events.push({ kind: 'cue', cue, from: row.id, p: point });
+        }
         const flashTicks = Math.round(cfg.danger.flashSeconds / world.tickSeconds);
         events.push({ kind: 'setBack', id: row.id, cause: row.cause, point, by: by.by, flashSeconds: cfg.danger.flashSeconds, flashTicks });
         // The body stands on the point: the rig is put so that the head is over it.
         const yawDeg = facesOf(world, row, rig.yawDeg);
         const [ox, oz] = turned(inputs.head.p[0], inputs.head.p[2], yawDeg);
-        const back = placed(world, { p: [point[0] - ox, point[1], point[2] - oz], yawDeg }, inputs, { gait: 'still', flashTicks, table }, waters);
+        const backRig: WalkerPart['rig'] = { p: [point[0] - ox, point[1], point[2] - oz], yawDeg };
+        const back = placed(world, backRig, inputs, { gait: 'still', flashTicks, table }, watersNow);
         const put: WorldState['slots'] = {};
         for (const s of world.systems) {
           const ctx: PutBackContext = { world, seed: before.seed, tick, before, walker: back, row, stream: streamOf(before.seed, s.name, `back/${tick}`) };
           put[s.name] = s.putBack ? s.putBack(slots[s.name], ctx) : slots[s.name];
         }
-        state = { ...state, walker: back, slots: put };
+        // The water he stands in is read again, as the obstacle stands now that it is put back.
+        state = { ...state, slots: put };
+        const putWaters = [...world.ground.waters, ...movingOf(world, state).flatMap((m) => m.moving.waters)];
+        state = { ...state, walker: placed(world, backRig, inputs, { gait: 'still', flashTicks, table }, putWaters) };
       }
     }
   }
@@ -330,13 +531,6 @@ export function stepState(world: World, before: WorldState, inputs: TickInputs):
 
 /** Whether a shape meets the walker's body: round, seen from above, from the floor to the head. */
 export function meetsBody(shape: Parameters<typeof inside>[0], walker: Pick<WalkerPart, 'feet' | 'head'>, halfWidthM: number): boolean {
-  const lowM = shape.kind === 'box' ? shape.centre[1] - shape.size[1] / 2 : shape.centre[1] - shape.heightM / 2;
-  if (topOf(shape) < walker.feet[1] || lowM > walker.head.p[1]) return false;
-  const dx = walker.feet[0] - shape.centre[0];
-  const dz = walker.feet[2] - shape.centre[2];
-  if (shape.kind === 'round') return Math.hypot(dx, dz) <= shape.radiusM + halfWidthM;
-  const [lx, lz] = turned(dx, dz, -shape.turnYDeg);
-  const ex = Math.max(0, Math.abs(lx) - shape.size[0] / 2);
-  const ez = Math.max(0, Math.abs(lz) - shape.size[2] / 2);
-  return Math.hypot(ex, ez) <= halfWidthM;
+  if (topOf(shape) < walker.feet[1] || bottomOf(shape) > walker.head.p[1]) return false;
+  return gapTo(shape, walker.feet[0], walker.feet[2]) <= halfWidthM;
 }

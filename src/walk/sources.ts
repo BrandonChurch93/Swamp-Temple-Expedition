@@ -3,8 +3,13 @@
 import type { ShowcaseConfig } from '../core/config.ts';
 
 export interface LayoutObstacle { name: string; start_point: number[]; start_unit: string; faces?: number[] }
-export interface LayoutSolid { name: string; kind: string; moves: boolean; centre: number[]; note?: string }
-export interface LayoutArea { id: string; name: string; unit: string; obstacles: LayoutObstacle[]; solids: LayoutSolid[]; path: { p: number[] }[] }
+export interface LayoutSolid {
+  name: string; kind: string; moves: boolean; centre: number[]; note?: string;
+  shape?: string; size?: number[]; turn_y_deg?: number;
+  /** A thing that swings: the axis it lies along, its length along it, and how far it travels to each side. */
+  axis?: string; length?: number; travel?: number[];
+}
+export interface LayoutArea { id: string; name: string; unit: string; obstacles: LayoutObstacle[]; solids: LayoutSolid[]; path: { p: number[] }[]; bounds?: { min: number[]; max: number[] } }
 export interface WorldLayout { areas: LayoutArea[] }
 export interface InventoryMechanism { name: string; areas: string[] }
 /** A cue of the sound list (elevenlabs.list.file). */
@@ -18,10 +23,32 @@ export interface DangerCause { what: string; unit: string; cue: string }
 export interface BigCreature { name: string; unit: string; area: string; does: string[]; hitsToFall: string }
 export interface SmallCreature { name: string; area: string; does: string }
 
+/** The numbers of walk.build in the config: the unit of each is in its name. */
+export interface WalkBuild {
+  stepRiseM: number;
+  /** The three logs: one swing time, the phase of each log, the reach of the spikes, and the scripted walker's line. */
+  logSwingSeconds: number;
+  logSwingPhaseTurns: number[];
+  logSpikeReachM: number;
+  logLineSide: 'right' | 'left';
+  logLineGapFromWallM: number;
+  logLineStepInAlongM: number;
+  /** How long after the walker's return the spider drops again. */
+  spiderDropAfterReturnSeconds: number;
+  /** The water of the escape: how many times a room's time until it is at a standing walker's eyes, and how far below the eyes it is held while he moves on. */
+  escapeWaterStandingTimes: number;
+  escapeWaterHeldBelowEyesM: number;
+}
+
 /** The config as the table reads it. */
 export type WalkConfig = ShowcaseConfig & {
   danger: { flashSeconds: number; returnCue: string; causes: DangerCause[] };
-  walk: { eyeHeightM: number; bodyWidthM: number; walkSpeedMps: number; wadeSpeedMps: number; runSpeedMps: number };
+  walk: {
+    eyeHeightM: number; bodyWidthM: number; walkSpeedMps: number; wadeSpeedMps: number; runSpeedMps: number;
+    turn: { snapDegrees: number; smoothDegreesPerSecond: number };
+    /** The walk's own numbers, each the build's starting number (config, walk.build). */
+    build: WalkBuild;
+  };
   clock: { tickHz: number };
   seed: number;
   hands: { items: Record<string, HandsItem> };

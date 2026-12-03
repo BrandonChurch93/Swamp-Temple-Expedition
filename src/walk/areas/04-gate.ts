@@ -53,6 +53,13 @@ export function gate(b: AreaBuilder): void {
   b.sound(lift, 'Stone disc lifted out of the shallows');
   b.sound(outAgain, 'Climbing out');
   b.sound(seats, 'Disc set into the socket');
+  // The hands let go before the disc locks (the sound list, and addendum 006, rule 11): it comes to rest where it was turned to, and the state stays.
+  b.free('let go', {
+    thing: disc, holds: [fitted], mechanism: 'Stone disc, socket and round door', kit: '| Finds, carries, fits and turns the stone disc',
+    asks: 'the disc in the socket, turned some way by both hands and not yet locked',
+    what: 'the hands let go of the disc before it locks: the grinding ends, and the disc comes to rest where it was turned to',
+    cues: ['Disc comes to rest'],
+  });
   b.sound(opens, 'Disc turning', 'Disc locks', 'Counterweights shift', 'Round door breaks its seal', 'Round door rolling', 'Round door stops');
   b.wet(backShallows);
 }
