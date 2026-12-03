@@ -1833,6 +1833,28 @@
       "phase2": { "walkReports": "out/work/walk", "walkReportFormat": "walk-report/1", "walkNotes": "src/walk/WALK.md" },
       "note": "What the Phase 2 lines of npm run gate (tools/lib/gate-core.mjs) read; the build's starting names (Dec 3, 2026). walkReports is the folder npm run walk leaves its reports in; walkReportFormat is the name of the format a report carries; walkNotes is the file of the walk whose sentence names the state the walk ends in. All three are the walk's own names, read here so that the gate holds none of them in code."
     },
+    "pictures": {
+      "largestUnscaledPx": 1568,
+      "gapPx": 24,
+      "bandPx": 56,
+      "letterPx": 26,
+      "ground": [24, 24, 24],
+      "letters": [226, 226, 226],
+      "sheetColumns": 4,
+      "sheetCellPx": 360,
+      "patchColumns": 5,
+      "patchSideOfHeight": 0.08,
+      "folders": { "crops": "out/work/crops", "compare": "out/work/compare", "sheets": "out/work/sheets", "measure": "out/work/measure", "packs": "out/work/packs", "packKeys": "out/work/packs-keys" },
+      "note": "What npm run crops, compare, sheet, measure and pack read; the build's starting numbers (Dec 3, 2026), but for the first. largestUnscaledPx is the widest picture a reviewer sees as it is, MEASURED in Phase 0 (kit/PROGRESS.md, Phase 0 measures: 1568 pixels wide is seen as it is, 2048 is not): no picture of a pack is larger on a side, and a larger still goes as crops. gapPx is the plain ground between two pictures set side by side, bandPx the height of the plain band under a picture that holds its name, letterPx the size of the name's letters; ground and letters are their colours. Nothing is ever drawn on a picture. sheetColumns and sheetCellPx are the columns of a contact sheet and the side a still is fitted into on it. patchColumns and patchSideOfHeight place the quality.measures.patchesPerView fixed patches of the patch measure: rows of patchColumns, each patch a square of that part of the picture's height, centres spread evenly; the places are numbers in the record and are never marked on a picture. folders are where each command writes, all under out/work/; packKeys holds the key to a pack's neutral names, outside the pack."
+    },
+    "probe": {
+      "folder": "out/work/probe",
+      "note": "Where npm run probe -- --run writes the page's text, as the table of kit/05-ARCHITECTURE.md has every output under out/work/."
+    },
+    "keep": {
+      "folders": ["out", "cut", "deliver"],
+      "note": "The tracked folders npm run keep copies into, as the row of keep in kit/05-ARCHITECTURE.md, The helper commands, names them. A file over repo.maxFileMb is not kept."
+    },
     "note": "The names and numbers of the helper commands in tools/ that the config held nowhere else (addendum 005, rule 23). Each is the build's starting name or number, set by the build on Dec 3, 2026, read by code; the lead may tune each with a logged reason."
   }
 }
