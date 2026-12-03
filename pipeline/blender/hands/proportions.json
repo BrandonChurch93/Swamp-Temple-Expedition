@@ -12,7 +12,7 @@
  "material": "walker-skin",
  "skin": {
   "voxel": 0.0075,
-  "smoothTimes": 8,
+  "smoothTimes": 14,
   "smooth01": 0.5,
   "around": 28,
   "step": 0.016,
@@ -29,8 +29,8 @@
   "stations": [
    {
     "along": -0.03,
-    "halfWidth": 0.158,
-    "halfThick": 0.1,
+    "halfWidth": 0.156,
+    "halfThick": 0.095,
     "across": 0.0,
     "up": 0.0,
     "square": 2.3
@@ -49,7 +49,7 @@
     "halfThick": 0.098,
     "across": 0.0,
     "up": 0.0,
-    "square": 2.8
+    "square": 2.5
    },
    {
     "along": 0.33,
@@ -57,7 +57,7 @@
     "halfThick": 0.087,
     "across": 0.0,
     "up": 0.0,
-    "square": 3.0
+    "square": 2.5
    },
    {
     "along": 0.47,
@@ -65,7 +65,7 @@
     "halfThick": 0.074,
     "across": 0.0,
     "up": 0.0,
-    "square": 3.0
+    "square": 2.5
    },
    {
     "along": 0.545,
@@ -73,7 +73,7 @@
     "halfThick": 0.06,
     "across": 0.0,
     "up": 0.004,
-    "square": 2.8
+    "square": 2.5
    },
    {
     "along": 0.578,
@@ -89,31 +89,31 @@
   "stations": [
    {
     "along": -0.03,
-    "halfWidth": 0.158,
-    "halfThick": 0.1,
+    "halfWidth": 0.156,
+    "halfThick": 0.095,
     "across": 0.0,
     "up": 0.0,
     "square": 2.3
    },
    {
-    "along": -0.14,
-    "halfWidth": 0.15,
-    "halfThick": 0.105,
+    "along": -0.12,
+    "halfWidth": 0.142,
+    "halfThick": 0.09,
     "across": 0.0,
     "up": 0.0,
     "square": 2.2
    },
    {
     "along": -0.4,
-    "halfWidth": 0.17,
-    "halfThick": 0.128,
+    "halfWidth": 0.172,
+    "halfThick": 0.122,
     "across": 0.0,
     "up": 0.0,
     "square": 2.1
    },
    {
     "along": -0.8,
-    "halfWidth": 0.205,
+    "halfWidth": 0.215,
     "halfThick": 0.165,
     "across": 0.0,
     "up": 0.0,
@@ -134,8 +134,8 @@
   "square": 2.2,
   "rootInside": 0.07,
   "up": 0.014,
-  "bulge01": 0.07,
-  "bulgeLong": 0.024,
+  "bulge01": 0.055,
+  "bulgeLong": 0.032,
   "capOfWidth01": 1.05,
   "blendOfWidth01": 0.75,
   "rootBlend": 0.07,
@@ -150,10 +150,10 @@
     "splayDeg": 7.0,
     "ofMiddle01": 0.92,
     "halfWidth": [
-     0.053,
-     0.05,
-     0.046,
-     0.041
+     0.057,
+     0.051,
+     0.045,
+     0.036
     ]
    },
    "middle": {
@@ -161,10 +161,10 @@
     "splayDeg": 1.0,
     "ofMiddle01": 1.0,
     "halfWidth": [
-     0.054,
-     0.051,
-     0.047,
-     0.042
+     0.058,
+     0.052,
+     0.046,
+     0.037
     ]
    },
    "ring": {
@@ -172,10 +172,10 @@
     "splayDeg": -5.0,
     "ofMiddle01": 0.94,
     "halfWidth": [
-     0.051,
-     0.048,
-     0.044,
-     0.04
+     0.055,
+     0.049,
+     0.043,
+     0.035
     ]
    },
    "little": {
@@ -183,10 +183,10 @@
     "splayDeg": -12.0,
     "ofMiddle01": 0.77,
     "halfWidth": [
-     0.045,
-     0.042,
-     0.039,
-     0.035
+     0.049,
+     0.043,
+     0.038,
+     0.031
     ]
    }
   }
@@ -202,19 +202,19 @@
   "rollDeg": 60.0,
   "bones": [
    0.255,
-   0.19,
-   0.167
+   0.18,
+   0.155
   ],
   "halfWidth": [
-   0.075,
-   0.064,
-   0.058,
-   0.05
+   0.074,
+   0.057,
+   0.055,
+   0.045
   ],
-  "thick01": 0.9,
+  "thick01": 0.98,
   "square": 2.2,
   "rootInside": 0.03,
-  "bulge01": 0.06,
+  "bulge01": 0.1,
   "bulgeLong": 0.028,
   "capOfWidth01": 1.0,
   "blendOfWidth01": 0.8,
@@ -224,28 +224,28 @@
   {
    "name": "thenar",
    "at": [
-    -0.15,
-    0.185,
-    -0.06
+    -0.17,
+    0.19,
+    -0.075
    ],
    "radii": [
     0.125,
-    0.2,
-    0.085
+    0.215,
+    0.105
    ],
-   "yawDeg": 30.0
+   "yawDeg": 34.0
   },
   {
    "name": "hypothenar",
    "at": [
-    0.13,
+    0.135,
     0.2,
-    -0.035
+    -0.045
    ],
    "radii": [
     0.095,
-    0.22,
-    0.07
+    0.23,
+    0.08
    ],
    "yawDeg": -4.0
   }
@@ -253,9 +253,9 @@
  "knuckle": {
   "upOfThick01": 0.35,
   "radii": [
-   0.056,
-   0.075,
-   0.045
+   0.05,
+   0.07,
+   0.04
   ]
  },
  "wristBlend": 0.07,
@@ -439,13 +439,17 @@
  "detail": {
   "note": "Relief pressed into the one skin after it is drawn, along each point's own normal; every length a share of the hand's length. Finer relief than the skin's step holds belongs to a normal map by script.",
   "nail": {
-   "fromOfLast01": 0.42,
-   "toOfCap01": 0.55,
-   "halfOfWidth01": 0.78,
-   "edge": 0.012,
-   "groove": 0.007,
-   "lift": 0.003,
-   "thumbHalfOfWidth01": 0.8
+   "note": "The nail is a flat plate set into the skin: sunk a little, a fold of skin round its sides and its root, its free end standing clear of the finger's end.",
+   "fromOfLast01": 0.4,
+   "toOfCap01": 0.6,
+   "halfOfWidth01": 0.8,
+   "thumbHalfOfWidth01": 0.82,
+   "edge": 0.008,
+   "sink": 0.004,
+   "fold": 0.004,
+   "flat01": 0.55,
+   "endLift": 0.003,
+   "endDrop": 0.007
   },
   "flexCrease": {
    "depth": 0.0045,
@@ -454,14 +458,14 @@
    "secondDepth01": 0.5
   },
   "knuckleWrinkle": {
-   "depth": 0.0018,
-   "wide": 0.008,
-   "gap": 0.019,
+   "depth": 0.0014,
+   "wide": 0.006,
+   "gap": 0.014,
    "count": 3
   },
   "tendon": {
-   "height": 0.006,
-   "wide": 0.016,
+   "height": 0.008,
+   "wide": 0.013,
    "from": [
     0.0,
     0.03
@@ -473,8 +477,8 @@
    "endBeforeKnuckle": 0.05
   },
   "palmCrease": {
-   "depth": 0.003,
-   "wide": 0.016,
+   "depth": 0.0035,
+   "wide": 0.009,
    "lines": [
     [
      [
@@ -526,10 +530,88 @@
    "hollow": 0.25,
    "hollowAt": 0.004,
    "smoothTimes": 3
+  },
+  "knuckle": {
+   "height": 0.011,
+   "wideAcross": 0.042,
+   "wideAlong": 0.06,
+   "valley": 0.006,
+   "valleyWide": 0.022,
+   "valleyLong": 0.07,
+   "secondHeight": 0.006,
+   "secondWide": 0.03
+  },
+  "palmShape": {
+   "hollow": {
+    "at": [
+     -0.01,
+     0.3
+    ],
+    "depth": 0.014,
+    "wide": 0.1
+   },
+   "rootPad": {
+    "back": 0.035,
+    "height": 0.007,
+    "wide": 0.045
+   },
+   "tipPad": {
+    "at01": 0.5,
+    "height": 0.005,
+    "wide": 0.035
+   },
+   "midPad": {
+    "height": 0.003
+   }
+  },
+  "wrist": {
+   "bone": {
+    "at": [
+     0.115,
+     -0.07
+    ],
+    "height": 0.014,
+    "wide": 0.045
+   },
+   "cords": {
+    "across": [
+     -0.035,
+     0.02
+    ],
+    "from": -0.3,
+    "to": -0.02,
+    "height": 0.0025,
+    "wide": 0.012
+   }
   }
  },
  "sides": [
   "right",
   "left"
- ]
+ ],
+ "web": {
+  "note": "The web from the thumb to the forefinger: a sheet of flesh between the thumb's first bone and the palm's edge under the forefinger, thick at the palm, thin at its free edge.",
+  "thumbFrom01": 0.2,
+  "thumbTo01": 1.06,
+  "palmAcross": [
+   -0.13,
+   -0.2
+  ],
+  "palmAlong": [
+   0.12,
+   0.5
+  ],
+  "palmUp": [
+   -0.02,
+   0.0
+  ],
+  "halfThick": [
+   0.075,
+   0.026
+  ],
+  "pad": 0.02,
+  "rings": 8,
+  "around": 20,
+  "reach": 3.0
+ }
 }

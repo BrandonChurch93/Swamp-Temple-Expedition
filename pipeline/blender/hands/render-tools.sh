@@ -11,5 +11,5 @@ for thing in machete lantern; do
 for k in t['config'][sys.argv[3]+'Picture'].split('.'): v=v[k]
 print(c[t['config']['keys']][v]['file'])" "$ROOT/config/showcase.json" "$HERE/tools.json" "$thing")"
   H="$(python3 -c "import json,sys; print(json.load(open(sys.argv[1]))['render']['height'])" "$HERE/tools.json")"
-  ffmpeg -loglevel error -y -i "$ROOT/$KEY" -i "$OUT/$thing.png" -filter_complex "[0]scale=-2:$H[a];[a][1]hstack=inputs=2" "$OUT/beside-$thing.png"
+  ffmpeg -v error -y -i "$ROOT/$KEY" -i "$OUT/$thing.png" -filter_complex "[0]scale=-2:$H[a];[a][1]hstack=inputs=2" "$OUT/beside-$thing.png"
 done

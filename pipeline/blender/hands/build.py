@@ -123,9 +123,27 @@ def chains():
     out['thumb'] = Chain('thumb', V(T['base']), d, up, [m(b) for b in T['bones']], [m(w) for w in T['halfWidth']], T)
     return out
 
+def web(bm, thumb):
+    """The web from the thumb to the forefinger: rings laid between the thumb's first bone and the palm's edge."""
+    W = P['web']; n = W['rings']; rails = []
+    for i in range(n):
+        t = i / (n - 1); k = W['thumbFrom01'] + (W['thumbTo01'] - W['thumbFrom01']) * t
+        a = thumb.base + thumb.dir * (thumb.bones[0] * k)
+        b = Vector((m(np.interp(t, [0, 1], W['palmAcross'])), m(np.interp(t, [0, 1], W['palmAlong'])), m(np.interp(t, [0, 1], W['palmUp']))))
+        rails.append((a, b))
+    rings = []
+    for i, (a, b) in enumerate(rails):
+        a0, b0 = rails[max(i - 1, 0)]; a1, b1 = rails[min(i + 1, n - 1)]
+        run = ((a1 - a0) + (b1 - b0)).normalized(); u = (a - b).normalized(); v = u.cross(run).normalized()
+        if v.z < 0: v = -v
+        t = i / (n - 1); thick = m(W['halfThick'][0] + (W['halfThick'][1] - W['halfThick'][0]) * t)
+        rings.append(ring(bm, (a + b) / 2, u, v, (a - b).length / 2 + m(W['pad']), thick, 2.0, W['around']))
+    loft(bm, rings)
+
 def build_skin(CH):
     bm = bmesh.new()
     stations_loft(bm, P['palm']['stations'], True)
+    web(bm, CH['thumb'])
     stations_loft(bm, list(reversed(P['forearm']['stations'])), False)
     for c in CH.values(): c.build(bm)
     for b in P['blobs']:
@@ -183,13 +201,17 @@ def detail(hand, CH):
         for j in c.joints[1:]:
             g = sum(bump(s - j - (i - (K['count'] - 1) / 2) * m(K['gap']), m(K['wide'])) for i in range(K['count']))
             k = inside * back * g * (1 - sstep(0.55, 0.95, np.abs(a) / hw)); move -= m(K['depth']) * k; crease = np.maximum(crease, np.clip(k * 0.6, 0, 1))
-        # the nail: a plate on the back of the last bone, a groove round it, its free end lifted
+        # the nail: a flat plate set into the back of the last bone, a fold of skin round its sides and root, its free end clear
         N = D['nail']; s0 = c.joints[2] + c.bones[2] * N['fromOfLast01']; s1 = c.long - c.cap * (1 - N['toOfCap01'])
         half = hw * (N['thumbHalfOfWidth01'] if name == 'thumb' else N['halfOfWidth01']); e = m(N['edge'])
-        plate = sstep(s0 - e, s0 + e, s) * (1 - sstep(s1 - e * 0.5, s1 + e * 0.5, s)) * (1 - sstep(half - e, half + e, np.abs(a))) * sstep(-0.1, 0.25, u / ht) * inside
-        rim = 4 * plate * (1 - plate)
-        move += -m(N['groove']) * rim + m(N['lift']) * plate * sstep(s0, s1, s)
-        crease = np.maximum(crease, rim * 0.7)
+        onBack = sstep(-0.1, 0.25, u / ht) * inside
+        root = sstep(s0 - e, s0 + e, s); sides = 1 - sstep(half - e, half + e, np.abs(a)); end = 1 - sstep(s1 - e * 0.5, s1 + e * 0.5, s)
+        plate = root * sides * end * onBack; held = root * sides                      # held: the plate as its sides and its root bound it
+        fold = 4 * held * (1 - held) * end * onBack
+        flat = (ht - np.abs(u)) * N['flat01'] * (1 - (np.abs(a) / np.maximum(half, 1e-9)) ** 2).clip(0, 1) * 0     # the plate keeps the finger's round across; flattening is the normal map's
+        move += -m(N['sink']) * plate + m(N['fold']) * fold + m(N['endLift']) * plate * sstep(s0, s1, s) ** 2
+        move -= m(N['endDrop']) * bump(s - (s1 + e), e) * sides * onBack       # the finger's end falls away under the nail's free edge
+        crease = np.maximum(crease, fold * 0.7)
     # the tendons on the back of the hand, from the wrist toward each knuckle
     T = D['tendon']; p2 = co[:, :2]; top = sstep(0.0, m(0.03), co[:, 2])
     for name, c in CH.items():
@@ -197,6 +219,40 @@ def detail(hand, CH):
         b = np.array(c.base)[:2]; a0 = np.array([m(T['from'][0]), m(T['from'][1])]); b = b - (b - a0) / np.linalg.norm(b - a0) * m(T['endBeforeKnuckle'])
         d, t = seg_dist(p2, a0, b)
         move += m(T['height']) * bump(d, m(T['wide'])) * top * sstep(0.0, 0.25, t) * (1 - sstep(0.8, 1.0, t))
+    # the knuckles: a dome over each finger's root on the back, a valley between two, a smaller dome on the second joint
+    K = D['knuckle']; fingers = [c for k, c in CH.items() if k != 'thumb']
+    for c in fingers:
+        d = p2 - np.array(c.base)[:2]; al = d @ np.array(c.dir)[:2]; ac = d @ np.array(c.side)[:2]
+        move += m(K['height']) * np.exp(-(ac / m(K['wideAcross'])) ** 2 - (al / m(K['wideAlong'])) ** 2) * top
+        rel = co - np.array(c.base); s = rel @ np.array(c.dir); a = rel @ np.array(c.side); u = rel @ np.array(c.up)
+        near = (np.abs(a) < c.half_width(np.clip(s, 0, c.long)) * 1.3) * sstep(0.0, 0.5, u / c.half_thick(np.clip(s, 0, c.long)))
+        move += m(K['secondHeight']) * bump(s - c.joints[1], m(K['secondWide'])) * near
+    for c0, c1 in zip(fingers, fingers[1:]):
+        mid = (np.array(c0.base)[:2] + np.array(c1.base)[:2]) / 2; d = p2 - mid
+        move -= m(K['valley']) * np.exp(-(d[:, 0] / m(K['valleyWide'])) ** 2 - ((d[:, 1] + m(K['valleyLong']) * 0.5) / m(K['valleyLong'])) ** 2) * top
+    # the palm: a hollow in its middle, a pad under each finger's root, pads on the fingers' bones
+    S = D['palmShape']; under0 = sstep(0.0, m(0.02), -co[:, 2])
+    h = S['hollow']; d = p2 - np.array([m(h['at'][0]), m(h['at'][1])])
+    move -= m(h['depth']) * np.exp(-(d[:, 0] / m(h['wide'])) ** 2 - (d[:, 1] / (m(h['wide']) * 1.3)) ** 2) * under0
+    R = S['rootPad']
+    for c in fingers:
+        d = p2 - (np.array(c.base)[:2] - np.array(c.dir)[:2] * m(R['back']))
+        move += m(R['height']) * bump(np.linalg.norm(d, axis=1), m(R['wide'])) * under0
+    for name, c in CH.items():
+        rel = co - np.array(c.base); s = rel @ np.array(c.dir); a = rel @ np.array(c.side); u = rel @ np.array(c.up)
+        sc = np.clip(s, 0, c.long); hw = c.half_width(sc); ht = c.half_thick(sc)
+        front = sstep(0.0, 0.5, -u / ht) * (np.abs(a) < hw * 1.3) * (s > 0) * (s < c.long + c.cap * 0.2)
+        tp = S['tipPad']; move += m(tp['height']) * bump(s - (c.joints[2] + c.bones[2] * tp['at01']), m(tp['wide'])) * front
+        for i in (0, 1):
+            if name == 'thumb' and i == 0: continue
+            move += m(S['midPad']['height']) * bump(s - (c.joints[i] + c.bones[i] * 0.5), c.bones[i] * 0.3) * front
+    # the wrist: the bone's head on the little finger's side of the back, two cords on the palm's side
+    Wr = D['wrist']; wb = Wr['bone']; d = p2 - np.array([m(wb['at'][0]), m(wb['at'][1])])
+    move += m(wb['height']) * bump(np.linalg.norm(d, axis=1), m(wb['wide'])) * top
+    wc = Wr['cords']
+    for x in wc['across']:
+        dd, t = seg_dist(p2, np.array([m(x), m(wc['from'])]), np.array([m(x * 0.6), m(wc['to'])]))
+        move += m(wc['height']) * bump(dd, m(wc['wide'])) * under0 * sstep(0.0, 0.2, t) * (1 - sstep(0.75, 1.0, t))
     # the lines of the palm
     C = D['palmCrease']; under = sstep(0.0, m(0.02), -co[:, 2]) * (co[:, 1] > 0) * (co[:, 1] < m(P['palm']['end']) * 1.02)
     for line in C['lines']:
@@ -301,7 +357,8 @@ def weigh(hand, CH, bones):
         W += chain_weights(c, s, share); taken += share
     W += body * (1 - taken)[:, None]
     c = CH['thumb']; s, dn = along(c); rb = m(c.spec['rootBlend'])
-    share = sstep(-rb * 0.3, rb, s) * (1 - sstep(1.25, 1.9, dn))
+    reach = 1.9 + (P['web']['reach'] - 1.9) * (1 - sstep(c.joints[1] * 0.7, c.joints[1] * 1.1, s))       # the web goes with the thumb's first bone and fades toward the palm
+    share = sstep(-rb * 0.3, rb, s) * (1 - sstep(1.25, reach, dn))
     W = W * (1 - share)[:, None] + chain_weights(c, s, share)
     order = np.argsort(-W, axis=1)[:, :4]
     top = np.take_along_axis(W, order, axis=1); top[top < 0.004] = 0; top /= top.sum(axis=1, keepdims=True)
