@@ -147,7 +147,7 @@ export function viewStill(record, view) {
   if (record.view !== view) throw new ViewWithoutState(`The page's record of the still names the view "${String(record.view)}", and "${view}" was asked for. No still is written.`);
   const { state } = record;
   if (state === null) {
-    throw new ViewWithoutState(`The view "${view}" names no state (views.${view}.state of the config: { preset, tick }), so the page drew the world as it happens to stand${Number.isInteger(record.tick) ? `, at tick ${record.tick}` : ''}: that is not the view its picture shows. No still is written.${typeof record.note === 'string' ? ` The page's line: ${record.note}` : ''}`);
+    throw new ViewWithoutState(`The view "${view}" names no state (views.${view}.state of the config: { preset, tick }), so the page drew the world as it happens to stand${Number.isInteger(record.tick) ? `, at tick ${record.tick}` : ''}: no key fixes what such a still shows, and it is no judged view. No still is written.${typeof record.note === 'string' ? ` The page's line: ${record.note}` : ''}`);
   }
   if (typeof state !== 'object' || typeof state.preset !== 'string' || !state.preset || !Number.isInteger(state.tick) || state.tick < 0) {
     throw new ViewWithoutState(`The page's record of the still of "${view}" holds a state that is no { preset, tick }: ${JSON.stringify(state)}. No still is written.`);
