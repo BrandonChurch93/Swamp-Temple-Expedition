@@ -117,16 +117,16 @@
   "stepM": 0.16,
   "cards": true,
   "tresses": [
-   3,
-   6
+   5,
+   9
   ],
   "tressWide": [
-   1.0,
-   1.5
+   0.45,
+   0.75
   ],
   "tressRows": 4,
   "tressBowM": 0.12,
-  "cardsNote": "cards: the moss is cards that wear the tresses of the moss sheet (pipeline/generated/boardwalk on agent/scenes-near, the surface hanging-moss), where the look cuts a card by its alpha; false: thin strands of their own, strands a clump, widthM wide, in steps of stepM. tresses: how many cards hang at one place of a limb. lengthM: the length of a tress, the long side of its card. tressWide: how much wider than its picture a card may be. tressRows: the rows of a card down its length. tressBowM: how far a card leaves the flat at its lower end."
+  "cardsNote": "cards: the moss is cards that wear the tresses of the moss sheet (pipeline/generated/boardwalk on agent/scenes-near, the surface hanging-moss), where the look cuts a card by its alpha; false: thin strands of their own, strands a clump, widthM wide, in steps of stepM. tresses: how many cards hang at one place of a limb. lengthM: the length of a tress, the long side of its card. tressWide: how much wider than its picture a card may be. tressRows: the rows of a card down its length. tressBowM: how far a card leaves the flat at its lower end. Take 46 (look_builder, Dec 3, 2026, 3:33 PM MT: the moss read as broad curtains on its page; the lead, 3:08 PM MT: LOOK's is long and fine): a card is 0.45 to 0.75 of its picture's width (before 1.0 to 1.5) and 5 to 9 hang at a place (before 3 to 6), so that each tress is narrower and the place as full. Working numbers of the bake, set by eye beside LOOK."
  },
  "liana": {
   "wraps": [
@@ -232,12 +232,12 @@
   },
   "topSkin": {
    "seamMoss": [
-    0.75,
+    0.85,
     1.0
    ],
    "patchMoss": [
-    0.65,
-    0.95
+    0.8,
+    1.0
    ],
    "bareMoss": [
     0.08,
@@ -254,7 +254,7 @@
    "endDeep": 0.25
   },
   "shapeNote": "The deck beside LOOK (the lead, Dec 3, 2026, 3:08 PM MT, 3(d)): uneven, broken, with gaps. overhangM: how far a board runs past the deck's edge at each end, each its own; gapM: the seam between two boards; rollDeg and liftM: how far a board is rolled and lifted out of the deck's plane; brokenEndShare: the share of board ends that are snapped off, brokenEndM: how deep the break is cut into such an end; topCuts: how finely the top of a board is cut along and across it, so that the masks have room; postTornM: how deep the top of a post that stands over the deck is torn; postSplinters: the fibres at such a top, over the curtain's numbers of the same names; standingTornM: how deep the top of the standing plank is torn. Working numbers of the bake, set by eye beside LOOK.",
-  "topSkinNote": "The masks on the top of a board of the deck (look_builder, Dec 3, 2026, 3:10 PM MT; red moss, green wet, blue open skin): seamMoss: the red in the seams between boards and at a board's ends, least and most; patchMoss: the red in the broken patches on its face; bareMoss: the red between them; patchPerM and patchOver: how large the patches are and how much of the face they take (about a third of the top over 0.6, measured); wet: the green on the face, least in the high places and most in its hollows, 1 at its ends; seamWet: where in that span the seams stand; seamDeep and endDeep: how deep a seam and a board's end lie (blue = 1 - it). This stands over dryFace and mossFace for the top of a deck board; those two still hold for the other boards (beams, the standing plank, the torn planks)."
+  "topSkinNote": "The masks on the top of a board of the deck (look_builder, Dec 3, 2026, 3:10 PM MT; red moss, green wet, blue open skin): seamMoss: the red in the seams between boards and at a board's ends, least and most; patchMoss: the red in the broken patches on its face; bareMoss: the red between them; patchPerM and patchOver: how large the patches are and how much of the face they take (about a third of the top over 0.6, measured); wet: the green on the face, least in the high places and most in its hollows, 1 at its ends; seamWet: where in that span the seams stand; seamDeep and endDeep: how deep a seam and a board's end lie (blue = 1 - it). This stands over dryFace and mossFace for the top of a deck board; those two still hold for the other boards (beams, the standing plank, the torn planks). Take 46 (look_builder, Dec 3, 2026, 4:07 PM MT: its moss is thin and broken now, and red of 0.8 and over is what it answers to with green): seamMoss 0.85 to 1 (before 0.75 to 1), patchMoss 0.8 to 1 (before 0.65 to 0.95); where the moss lies is as before."
  },
  "bed": {
   "cellM": 0.5,
@@ -604,14 +604,14 @@
     "name": "beside",
     "count": 2,
     "radiusM": [
-     0.028,
-     0.032
+     0.036,
+     0.042
     ],
     "segs": 14,
     "twin": 0.0,
     "leaves": 0.0,
     "leafyShare": 0.0,
-    "wanderM": 0.04,
+    "wanderM": 0.015,
     "kinks": [
      1,
      2
@@ -620,7 +620,7 @@
      0.02,
      0.25
     ],
-    "stepM": 0.05,
+    "stepM": 0.02,
     "tipOfRadius": 0.8,
     "besideWay": true,
     "fallsOutward": true,
@@ -629,28 +629,35 @@
      0.46
     ],
     "cutM": [
-     1.2,
-     1.27
+     1.31,
+     1.34
     ],
     "material": "swamp-trunk-bark",
-    "note": "Two thick stems that hang one at each side of the walker's way, nearer to it than the others of their girth, as LOOK has two thick cut stubs hanging at the top of its frame. wayXM: how far from the middle of the way each hangs (half the walker's body is walk.bodyWidthM / 2; their girth and their wander stay clear of it). cutM: the height over the planks at which the blade parts them, lower than the strands in the way (cutHighM), so that their stubs show from the camera of the view boardwalk.look. Both are working numbers of the bake, set by the eye beside LOOK. The class stands last so that the stems before it are those of the take before. Take 42: each hangs from the heavy liana that sweeps across on its side (curtain.sweep), not from the curtain's top; girth 0.06 to 0.07 m (before 0.045 to 0.06), a point every 0.05 m (0.09), cut 1.2 to 1.27 m over the planks (1.28 to 1.38), so that a short thick stub hangs under the liana inside the view. Take 45 (the lead, Dec 3, 2026, 3:50 PM MT: the stubs were as thick as barrels and straight, LOOK's cut ends are a third of that, tapered, on thin vines): girth 0.028 to 0.032 m where it hangs (a third of take 43's at the cut end); stubTaper: how much of that girth it loses down to its cut end; fibres: the numbers of its torn end, over the curtain's of the same names, so that an end this thin still frays.",
+    "note": "Two thick stems that hang one at each side of the walker's way, nearer to it than the others of their girth, as LOOK has two thick cut stubs hanging at the top of its frame. wayXM: how far from the middle of the way each hangs (half the walker's body is walk.bodyWidthM / 2; their girth and their wander stay clear of it). cutM: the height over the planks at which the blade parts them, lower than the strands in the way (cutHighM), so that their stubs show from the camera of the view boardwalk.look. Both are working numbers of the bake, set by the eye beside LOOK. The class stands last so that the stems before it are those of the take before. Take 42: each hangs from the heavy liana that sweeps across on its side (curtain.sweep), not from the curtain's top; girth 0.06 to 0.07 m (before 0.045 to 0.06), a point every 0.05 m (0.09), cut 1.2 to 1.27 m over the planks (1.28 to 1.38), so that a short thick stub hangs under the liana inside the view. Take 45 (the lead, Dec 3, 2026, 3:50 PM MT: the stubs were as thick as barrels and straight, LOOK's cut ends are a third of that, tapered, on thin vines): girth 0.028 to 0.032 m where it hangs (a third of take 43's at the cut end); stubTaper: how much of that girth it loses down to its cut end; fibres: the numbers of its torn end, over the curtain's of the same names, so that an end this thin still frays. Take 46 (the lead, 4:21 PM MT: take 45's stubs read as long flat splintered slats; LOOK's are short round cut log ends with a pale cut face, about twice their liana's thickness, the liana grown into the top): girth 0.036 to 0.042 m, cut 1.31 to 1.34 m over the planks so that the stub is short, a point every 0.02 m; neckM and neckOfRadius: the top is that part of the girth and swells to the whole within neckM, and it begins in the liana's middle (sweep.hangsUnder 0); towardWalker: how far the lower end leans to the side the walker comes from, for each metre it hangs, so that the cut face shows to him; fibres: a short fringe round the rim, the face left pale.",
     "hangsFromSweep": true,
-    "stubTaper": 0.3,
+    "stubTaper": 0.1,
     "fibres": {
      "splinterFromRadiusM": 0.0,
      "splinters": [
-      30,
-      42
+      26,
+      36
+     ],
+     "splinterAtRadius": [
+      0.7,
+      0.97
      ],
      "splinterOfRadius": [
-      0.8,
-      3.0
+      0.25,
+      0.8
      ],
      "splinterWideOfRadius": [
-      0.08,
-      0.2
+      0.05,
+      0.12
      ]
-    }
+    },
+    "neckM": 0.05,
+    "neckOfRadius": 0.4,
+    "towardWalker": 0.5
    }
   ],
   "classesNote": "The stems of the curtain by girth (kit/04-LOOK.md, 6: woody stems in many thicknesses, layered deep). count: how many; radiusM: at the top; segs: sides of the round; twin: the share that carries a second strand wound round it; leaves and leafyShare: how thick the leaves stand and on what share of the stems; wanderM: how far a stem strays from its line; kinks: how many knots it turns at; overDeckM: how far over the deck it ends; tipOfRadius: its girth at the tip, as a part of its top; besideWay: only beside the walker's way. fallsOutward: a cut length of the class never stays on the planks, it topples outward into the water beside them (a working choice of the build: LOOK shows one short thick length on the deck, the long ones lay as a heavy knot before the camera). shortOnPlanks and shortM: how many stems of the class take two strokes of the blade, and how long the length between the strokes is; that short length falls onto the planks beside the walker's way (LOOK shows one short thick length on the deck; the lead, Dec 3, 2026, 11:35 AM MT). material: the surface a stem of the class wears where it is not the vine's own (the thick ones wear bark).",
@@ -858,7 +865,7 @@
    "segs": 8,
    "steps": 10,
    "stepM": 0.12,
-   "hangsUnder": 0.5,
+   "hangsUnder": 0.0,
    "skin": {
     "moss": [
      0.6,
@@ -872,7 +879,7 @@
     ]
    },
    "note": "The two heavy twisted lianas that sweep across the top of the view (LOOK; the lead, Dec 3, 2026, 3:08 PM MT, 3(b)): each comes from the trunk nearest on its side, low beside the planks (lowXM from the middle of the way, lowOverDeckM over the planks), rises through the place its thick stem hangs from (hangXM from the middle of the way, hangOverDeckM over the planks: lower than the top edge of the view boardwalk.look, so that liana and stub show in it), crosses over the walker's way (overWayXM past the middle, overWayM over the planks, higher than a walker's head) and ends at the far top corner of the curtain. onTrunkM: how high over the water it leaves its trunk; intoTrunk: how deep it starts inside the trunk, as a share of its width; apartM: how far before and behind the curtain's plane the two run, so that they cross without meeting. strands, strandRadiusM, windOfRadius, turnsPerM: how many strands wind round each other, how thick each is, how far from the middle line and how many turns a metre; swell and lump: how its girth changes along it and round it; steps and stepM: how finely its line is cut; hangsUnder: how far under its middle line a stem that hangs from it starts, in strand radii; stubLean: how far that stem leans in towards the walker's way for each metre it hangs (LOOK's two stubs hang aslant); skin: its masks (as stemSkin). Working numbers of the bake, set by eye beside LOOK. Take 45: strands 0.007 to 0.009 m thick (take 43: 0.02 to 0.026), lighter, as the lead's eye has LOOK's.",
-   "stubLean": 0.25
+   "stubLean": 0.15
   }
  },
  "reeds": {

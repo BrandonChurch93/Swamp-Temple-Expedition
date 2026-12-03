@@ -457,6 +457,8 @@ def curtain(s, part, rng, trees):
                 # It hangs from the heavy liana that sweeps across on its side, where that passes over its place.
                 sw = sweeps[1 if x > 0 else -1]; H = min(sw['line'], key=lambda p_: abs((p_ - c).dot(ax) - x) + (0 if p_.y < DECK_Y + Cu['sweep']['overWayM'][0] else 1e6))
                 A = H - Vector((0, sw['r'] * Cu['sweep']['hangsUnder'], 0)); B = c + ax * ((A - c).dot(ax) - math.copysign(Cu['sweep']['stubLean'] * (A.y - end_y), x)) + az * (A - c).dot(az); B.y = end_y
+                # Its lower end leans to the side the walker comes from, so that he sees the pale face of the cut (LOOK).
+                came = Vector(AREA['path'][0]['p']) - c; B += (az if az.dot(came) > 0 else -az) * (cls.get('towardWalker', 0.0) * (A.y - end_y))
             ln = (B - A).length; n = max(10, int(ln / cls['stepM'])); kk = r.random() * 99
             knots = [(0.0, 0.0, 0.0)] + sorted((r.uniform(0.08, 0.95), r.uniform(-1, 1), r.uniform(-1, 1)) for _ in range(r.randint(*cls['kinks']))) + [(1.0, r.uniform(-0.5, 0.5), r.uniform(-0.5, 0.5))]
             pts, rad = [], []
@@ -469,6 +471,10 @@ def curtain(s, part, rng, trees):
             if cls.get('stubTaper'):
                 # A stub that tapers to its cut end (LOOK): from its full girth where it hangs to a part of it where the blade parts it; below the cut it keeps that girth.
                 for j in range(len(pts)): rad[j] *= 1 - cls['stubTaper'] * clamp((pts[0].y - pts[j].y) / max(1e-6, pts[0].y - cut_y))
+            if cls.get('neckM'):
+                # The liana grown into its top (LOOK): where it hangs it is as thin as a part of its girth and swells to the whole within neckM.
+                for j in range(len(pts)):
+                    g = clamp((pts[0] - pts[j]).length / cls['neckM']); rad[j] *= cls['neckOfRadius'] + (1 - cls['neckOfRadius']) * g * g * (3 - 2 * g)
             lie = 0
             if i < cls.get('liesOnPlanks', 0):
                 # A stem whose cut length lies single on the planks: that length hangs in a bow, as LOOK's lengths lie bent. From a stream of its own.
