@@ -122,6 +122,7 @@ The rows, one for each tool. Each cell is a short form of its block below, where
   - UNKNOWN: whether a sound pack that the live world loads from a public address, several sounds in one file, is "Output combined with other material" or a "collection of sounds". Looked in [E2] for a definition of either: none. It is Brandon's open question of where generated sound may live (kit/12-SOUND.md, 10).
 - Kept sound (the model test): `model-test/C14.1.eleven_text_to_sound_v3`, made with `eleven_text_to_sound_v3`, Dec 3, 2026, 1:23 AM MT. Its record: `audio/records/C14.md`. The file is in the private sound repo and not in this one.
 - Kept sound (the model test): `model-test/C14.1.eleven_text_to_sound_v2`, made with `eleven_text_to_sound_v2`, Dec 3, 2026, 1:25 AM MT. Its record: `audio/records/C14.md`. The file is in the private sound repo and not in this one.
+- Kept sound (the model test): `model-test/M07.1.eleven_text_to_sound_v3`, made with `eleven_text_to_sound_v3`, Dec 3, 2026, 1:25 AM MT. Its record: `audio/records/M07.md`. The file is in the private sound repo and not in this one.
 
 ### Blender
 
