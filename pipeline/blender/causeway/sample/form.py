@@ -309,6 +309,9 @@ def build(data, size, vox, upto=None, seed=0):
     e = N("courseEdgeM")
     # the headband and the crown over it stand out of the face as one course; a seam between them
     off += N("bandOutM") * sstep((zs - N("bandBottomZ") * H) / e + 0.5)
+    st = N("bandSecondStep")  # the band in two steps: the upper course stands back
+    zst = (N("bandBottomZ") + st[0] * (N("bandTopZ") - N("bandBottomZ"))) * H
+    off -= st[1] * sstep((zs - zst) / e + 0.5)
     seam = N("bandSeam")
     off -= seam[1] * sstep(1.0 - np.abs(zs - N("bandTopZ") * H) / (seam[0] / 2.0))
     y0 = D / 2 - N("backDepthAtWidest") * D  # the block's own axis, set so the back stands on the box's back
@@ -431,6 +434,8 @@ def build(data, size, vox, upto=None, seed=0):
     bc = N("bandChips")
     places = [(rng.uniform(-0.95, 0.95), rng.uniform(*N("chipZ")), rng.uniform(lo_r, hi_r), True) for _ in range(nchips)]
     places += [(rng.uniform(-bc[1], bc[1]), N("bandBottomZ") + rng.uniform(bc[2], bc[3]), rng.uniform(bc[4], bc[5]), False) for _ in range(int(bc[0]))]
+    bb = N("bandBreak")  # the band's broken corner: where across, how far over the lower edge, how large
+    places.append((bb[0], N("bandBottomZ") + bb[1], bb[2], False))
     for u, zf, r, flat in places:
         x = u * W / 2; z = zf * H
         y = g.front_y(x, z)

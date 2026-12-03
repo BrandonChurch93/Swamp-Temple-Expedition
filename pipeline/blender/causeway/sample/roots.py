@@ -79,41 +79,88 @@ def lay(N, g, size, seed):
     def az(p):
         return np.arctan2(p[0], -(p[1] - y0))
 
+    W, D = size[0], size[2]
     step = N("rootStepM")
     down = np.array([0.0, 0.0, -1.0])
     out = []
+    fk = N("rootForks")      # most forks of one root, where down the head (two shares), the child's share of the thickness, how far it parts (degrees, two), the thinnest root in metres, how deep forks of forks go
+    opens = N("rootsOpen")   # what stays open: from and to round the head in degrees, from and to up the head in shares, the air kept beside it in degrees
+    lv = N("rootLeave")      # under this share of the height a root leaves the stone, by this many metres at the foot
+    todo = []
     for a_top, a_foot, r_top, r_foot, wander in N("roots"):
         a0 = np.radians(a_top + rng.uniform(-1, 1) * N("rootAngleJitterDeg"))
-        a1 = a0 + np.radians(a_foot - a_top)
         radial = np.array([np.sin(a0), -np.cos(a0), 0.0])
         p = np.array([0.0, y0, H - 2 * e]) + radial * N("rootKnotM")
+        todo.append((p, a0, a0 + np.radians(a_foot - a_top), r_top, r_foot, wander, 0.0, 0, radial))
+    while todo:
+        p, a0, a1, r_top, r_foot, wander, t0, depth, radial = todo.pop(0)
         pts, rad = [], []
         sw = N("rootSway")  # a slow swing round the head: how far in degrees, how many turns down the head
         sway = (np.radians(sw[0]) * rng.uniform(0.4, 1.0) * (1.0 if r_top < sw[2] else 0.4), rng.uniform(0, 2 * np.pi), 2 * np.pi * sw[1] * rng.uniform(0.6, 1.4))
+        nf = 0 if (depth >= fk[7] or r_top * fk[3] < fk[6]) else int(rng.integers(1, int(fk[0]) + 1))
+        forks = sorted(rng.uniform(max(fk[1], t0 + 0.08), max(fk[2], t0 + 0.12), nf).tolist())
         drift = 0.0
+        thin = 1.0
+        keep = None
+        far = (W / 2 + N("rootsOutM") - 0.04, D / 2 + N("rootsOutM") - 0.04)
         for i in range(int(N("rootMaxM") / step)):
             t = float(np.clip(1.0 - p[2] / H, 0.0, 1.0))
-            r = r_top + (r_foot - r_top) * t
+            u = float(np.clip((t - t0) / max(1.0 - t0, 1e-6), 0.0, 1.0))
+            r = (r_top + (r_foot - r_top) * u) * thin
+            leave = lv[1] * float(np.clip(1.0 - p[2] / (lv[0] * H), 0.0, 1.0)) ** 2
             n = grad(p)
-            for _ in range(2):  # sit on the closed skin, part sunk
-                p = p - n * float(np.clip(sample_field(g, p, Fc)[0] - r * N("rootSitOut"), -step, step))
+            for _ in range(2):  # sit on the closed skin, part sunk; near the foot it stands off the stone
+                p = p - n * float(np.clip(sample_field(g, p, Fc)[0] - r * N("rootSitOut") - leave, -step, step))
                 n = grad(p)
             pts.append(p.copy())
             rad.append(r * (1.0 + N("rootLump") * rng.uniform(-1, 1)))
-            if p[2] <= N("rootEndZ") * H:
+            if abs(p[0]) > far[0] - r or abs(p[1]) > far[1] - r:  # never past the air the layout gives the roots
+                break
+            if p[2] <= max(N("rootEndZ") * H, 0.7 * r):  # at the foot: out over the plinth, flat on it, thinning
+                ft = N("rootFoot")  # how far a root runs out over the plinth in metres, its end's share of the thickness, how far it swings in degrees
+                hx, hy = W / 2 + N("rootsOutM") - r - 0.03, D / 2 + N("rootsOutM") - r - 0.03
+                turn = here_az = az(p) + np.radians(rng.uniform(-ft[2], ft[2]))
+                run = ft[0] * rng.uniform(0.45, 1.0)
+                k = max(int(run / step), 2)
+                for j in range(1, k + 1):
+                    turn += np.radians(rng.normal() * 6.0)
+                    q = p + np.array([np.sin(turn), -np.cos(turn), 0.0]) * step
+                    if abs(q[0]) > hx or abs(q[1] - 0.0) > hy:
+                        break
+                    rj = r * (1.0 + (ft[1] - 1.0) * j / k)
+                    q[2] = 0.7 * rj
+                    p = q
+                    pts.append(p.copy())
+                    rad.append(rj)
                 break
             tdir = down - np.dot(down, n) * n
-            if n[2] > N("rootCrownFlat"):  # on the flat of the crown: head outward
+            flat = n[2] > N("rootCrownFlat") and depth == 0
+            if flat:  # on the flat of the crown: head outward
                 tdir = radial - np.dot(radial, n) * n + 0.3 * tdir
             tdir /= max(np.linalg.norm(tdir), 1e-9)
             side = np.cross(n, tdir)
-            want = a0 + (a1 - a0) * t + sway[0] * np.sin(sway[1] + sway[2] * t)
-            err = (want - az(p) + np.pi) % (2 * np.pi) - np.pi
-            sgn = 1.0 if ((az(p + side * e) - az(p) + np.pi) % (2 * np.pi) - np.pi) > 0 else -1.0
-            steer = 0.0 if n[2] > N("rootCrownFlat") else float(np.clip(N("rootSteer") * err, -0.9, 0.9)) * sgn
+            want = a0 + (a1 - a0) * u + sway[0] * np.sin(sway[1] + sway[2] * t)
+            here = az(p)
+            zf = p[2] / H
+            for lo_a, hi_a, lo_z, hi_z, air in opens:  # one eye, the nose and the mouth stay open
+                la, ha = np.radians(lo_a - air), np.radians(hi_a + air)
+                if keep is None:  # a root keeps to one side of the open face all its way down
+                    aim = a1 if depth == 0 else here
+                    keep = -1 if aim < (la + ha) / 2 else 1
+                if lo_z < zf < hi_z + 0.05:
+                    want = min(want, la) if keep < 0 else max(want, ha)
+            err = (want - here + np.pi) % (2 * np.pi) - np.pi
+            sgn = 1.0 if ((az(p + side * e) - here + np.pi) % (2 * np.pi) - np.pi) > 0 else -1.0
+            steer = 0.0 if flat else float(np.clip(N("rootSteer") * err, -1.2, 1.2)) * sgn
             drift = 0.9 * drift + 0.1 * rng.normal() * 3.0
             d = tdir + side * (steer + float(np.clip(drift, -1.0, 1.0)) * wander)
             d /= np.linalg.norm(d)
+            if forks and t >= forks[0] and not flat:  # a fork: a thinner root parts from this one
+                forks.pop(0)
+                part = np.radians(rng.uniform(fk[4], fk[5])) * (1.0 if rng.random() < 0.5 else -1.0)
+                rc = r * fk[3]
+                todo.append((p.copy(), here, want + part, rc, max(rc * 0.45, fk[6] * 0.8), wander * 1.4, t, depth + 1, radial))
+                thin *= 0.88
             p = p + d * step
         if len(pts) > 4:
             pts = np.array(pts)
@@ -123,6 +170,12 @@ def lay(N, g, size, seed):
             for _ in range(6):  # and its thickness: slow swells, no beads
                 rad[1:-1] = 0.25 * rad[:-2] + 0.5 * rad[1:-1] + 0.25 * rad[2:]
             out.append((pts, rad))
+    # the trunk that sits on the crown: a short broken stub the roots run from
+    tr = N("rootTrunk")  # its radius, how deep it sits in the crown, how high it stands over it, its lean (all metres)
+    zs = np.linspace(H - tr[1], H + tr[2], 7)
+    tp = np.array([[tr[3] * (z - zs[0]) / (zs[-1] - zs[0]), y0 + N("rootKnotBackM"), z] for z in zs])
+    trr = tr[0] * np.array([1.25, 1.05, 0.95, 0.9, 0.82, 0.55, 0.04])
+    out.append((tp, trr))
     return out
 
 

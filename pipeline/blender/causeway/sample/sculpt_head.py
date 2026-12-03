@@ -66,7 +66,23 @@ def mesh_from_field(g, name):
     return ob
 
 
-def plain_look(N, ob, size, out, name, looks, keep_material=False):
+def walker_eye(repo, solid):
+    """Where the walker's eyes are when the head comes into reach, in the head's own frame (Blender's axes):
+    the point of the unit's path nearest the head among those before its face, at walk.eyeHeightM over the
+    floor, and how wide the view is (formats.captureFovDegrees) at formats.preview. All read by code."""
+    with open(os.path.join(repo, "world", "layout.json")) as f:
+        L = json.load(f)
+    with open(os.path.join(repo, "config", "showcase.json")) as f:
+        C = json.load(f)
+    area = [a for a in L["areas"] if any(s["name"] == solid["name"] for s in a.get("solids", []))][0]
+    cx, cy, cz = solid["centre"]
+    before = [q["p"] for q in area["path"] if q["p"][2] > cz + solid["size"][2] / 2 and q["p"][1] >= area["floor_y"]]
+    px, py, pz = min(before, key=lambda q: (q[0] - cx) ** 2 + (q[2] - cz) ** 2)
+    eye = (px - cx, -(pz - cz), py + C["walk"]["eyeHeightM"] - (cy - solid["size"][1] / 2))
+    return eye, C["formats"]["captureFovDegrees"], (C["formats"]["preview"]["width"], C["formats"]["preview"]["height"])
+
+
+def plain_look(N, ob, size, out, name, looks, keep_material=False, walker=None):
     sc = bpy.context.scene
     sc.render.engine = "CYCLES"
     sc.cycles.device = "CPU"
@@ -110,7 +126,8 @@ def plain_look(N, ob, size, out, name, looks, keep_material=False):
     fov_v = 2 * math.atan((cam.data.sensor_width * (sc.render.resolution_y / sc.render.resolution_x) / 2) / cam.data.lens) \
         if sc.render.resolution_y > sc.render.resolution_x else 2 * math.atan((cam.data.sensor_width / 2) / cam.data.lens) * sc.render.resolution_y / sc.render.resolution_x
     cam.data.sensor_fit = "AUTO"
-    yaws = {"front": 0.0, "threequarter": N("sheetYawDeg"), "side": 90.0}
+    yaws = {"front": 0.0, "threequarter": N("sheetYawDeg"), "side": 90.0, "walker": 0.0}
+    full, lens = tuple(N("lookSize")), cam.data.lens
     made = []
     for look in looks:
         yaw = math.radians(yaws[look])
@@ -128,6 +145,12 @@ def plain_look(N, ob, size, out, name, looks, keep_material=False):
         dist = max(half_h / tan_h, half_w / tan_w) + max(W, D) / 2
         cz = N("lookCameraZ") * H
         cam.location = (math.sin(yaw) * dist, -math.cos(yaw) * dist, cz)
+        sc.render.resolution_x, sc.render.resolution_y = full
+        cam.data.lens = lens
+        if look == "walker":  # from the walker's eyes on the causeway, as wide as the capture
+            eye, fov, (sc.render.resolution_x, sc.render.resolution_y) = walker
+            cam.location = eye
+            cam.data.angle = math.radians(fov)
         cam.rotation_mode = "QUATERNION"
         cam.rotation_quaternion = (target - cam.location).to_track_quat("-Z", "Y")
         path = os.path.join(out, "%s.%s.png" % (name, look))
@@ -207,7 +230,7 @@ def main():
                 json.dump(rec, f, indent=1)
                 f.write("\n")
         if a.looks:
-            plain_look(N, lo, (W, H, D), a.out, a.name + ".kept", a.looks.split(","), keep_material=True)
+            plain_look(N, lo, (W, H, D), a.out, a.name + ".kept", a.looks.split(","), keep_material=True, walker=walker_eye(a.repo, solid))
     elif a.looks:
         if a.roots:
             import bake
@@ -215,7 +238,7 @@ def main():
             gc = g if not a.fine else form.build(N, (W, H, D), N("voxelM"), seed=seed)
             rt, nroots = bake.roots_object(N, gc, (W, H, D), seed)
             print("ROOTS %d lines, triangles %d in %.1fs" % (nroots, len(rt.data.polygons), time.time() - t))
-        plain_look(N, ob, (W, H, D), a.out, a.name, a.looks.split(","))
+        plain_look(N, ob, (W, H, D), a.out, a.name, a.looks.split(","), walker=walker_eye(a.repo, solid))
 
 
 main()
