@@ -1,0 +1,329 @@
+// The spider as a grey rig (kit/08-BUILD-ORDER.md, Phase 2, step 5): the checks of kit/03-METHOD.md, The
+// creatures, at every tick of every action; its place in the fight from world/layout.json; every line of its
+// `does` played, each started by the table; and the two acts it reports. Each check is shown once failing on a
+// broken copy of what it guards.
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { beforeAll, describe, expect, it } from 'vitest';
+import { faultsOf } from '../../src/core/draw.ts';
+import type { Vec3, World } from '../../src/walk/contract.ts';
+import { makeState, slotOf, stepState, stillInputs } from '../../src/walk/state.ts';
+import { beatTicks, spiderDropTicks } from '../../src/walk/timing.ts';
+import { distFlat } from '../../src/creatures/math.ts';
+import { bodyShapes } from '../../src/creatures/reach.ts';
+import { beatOf, beatsOf, creatureOf } from '../../src/creatures/table.ts';
+import { SPIDER_PARTS, drawing } from '../../src/creatures/spider/draw.ts';
+import { SPIDER, SPIDER_DOES, spiderNumbers, spiderPose, type SpiderAction, type SpiderSlot } from '../../src/creatures/spider/rig.ts';
+import { actFaults, floorFaults, limitsOf, ontoWalkerFaults, reachFaults, sameFrameFaults, slideFaults, spiderTicks } from './checks.ts';
+import { ROOT, atCutWebs, fighter, hallWorld, inputsOf, run, sources, type Drive, type Tick } from './hall.ts';
+
+/** The action each line of `does` starts, by the line's first words. */
+const ACTION_OF: Record<keyof typeof SPIDER_DOES, SpiderAction> = { drops: 'drop', comes: 'come', rears: 'rear', strikes: 'strike', standsOff: 'standOff', flinches: 'flinch', falls: 'fall' };
+/** Every action of the rig: those the lines start, and what lies between them. */
+const ACTIONS: SpiderAction[] = ['webs', 'drop', 'land', 'come', 'rear', 'strike', 'standOff', 'flinch', 'hurt', 'fall', 'fallen'];
+/** The longest run of a test, in ticks: the tests' own. */
+const MAX_TICKS = 1500;
+
+interface Played { world: World; ticks: Tick[] }
+const runs: Record<string, Played> = {};
+const limits = limitsOf();
+const seed = sources.config.seed;
+
+/** The ticks at which an action begins in a run. */
+const begins = (ticks: readonly Tick[], action: SpiderAction): number[] => ticks.filter((t, i) => t.spider.action === action && (i === 0 || ticks[i - 1].spider.action !== action)).map((t) => t.state.tick);
+const tableActs = (ticks: readonly Tick[], act: string): number[] => ticks.filter((t) => t.events.some((e) => e.kind === 'table' && e.act === act && (e.event.kind === 'hit' || e.event.kind === 'beat'))).map((t) => t.state.tick);
+const withFeet = (ticks: readonly Tick[]) => ticks.map((t) => ({ tick: t.state.tick, spider: t.spider, feet: t.state.walker.feet as Vec3 }));
+const withEvents = (ticks: readonly Tick[]) => ticks.map((t) => ({ tick: t.state.tick, events: t.events }));
+
+beforeAll(() => {
+  const play = (apart: boolean, how: Parameters<typeof fighter>[1]): Played => {
+    const world = hallWorld(apart);
+    return { world, ticks: run(world, atCutWebs(world, seed), MAX_TICKS, fighter(world, how)) };
+  };
+  // The fight as the outline has it; the same with the two places of the fight as one; with the lantern held up to
+  // the first rear; a walker who never steps back; and one who steps back and never hits.
+  runs.fight = play(true, { hits: true, stepsBack: true });
+  runs.onePlace = play(false, { hits: true, stepsBack: true });
+  runs.lantern = play(true, { hits: true, stepsBack: true, lamp: true });
+  runs.caught = play(true, { hits: false, stepsBack: false });
+  runs.noHit = play(true, { hits: false, stepsBack: true });
+});
+
+describe('the spider: the checks of the method on a legged rig', () => {
+  it('goes through every action in the runs of these tests, and ends fallen where the walker fights it down', () => {
+    const seen = new Set(Object.values(runs).flatMap((r) => r.ticks.map((t) => t.spider.action)));
+    expect(ACTIONS.filter((a) => !seen.has(a))).toEqual([]);
+    for (const name of ['fight', 'onePlace', 'lantern']) expect(runs[name].ticks.at(-1)!.spider.action, name).toBe('fallen');
+  });
+
+  it('no foot slides, at every tick of every action', () => {
+    for (const [name, r] of Object.entries(runs)) expect(slideFaults(r.world, spiderTicks(r.ticks), limits), name).toEqual([]);
+    // Broken: one planted foot of one tick lies twice the limit to a side.
+    const { world, ticks } = runs.fight;
+    const at = ticks.findIndex((t, i) => i > 0 && t.spider.action === 'standOff' && ticks[i - 1].spider.action === 'standOff');
+    const broken = spiderTicks(ticks).map((t, i) => (i !== at ? t : { ...t, spider: { ...t.spider, feet: t.spider.feet.map((f, k) => (k === 0 ? { ...f, p: [f.p[0] + (2 * limits.footSlideMaxMm) / 1000, f.p[1], f.p[2]] as Vec3 } : f)) } }));
+    expect(slideFaults(world, broken, limits).join('\n')).toMatch(/the foot of leg 0 slides/);
+  });
+
+  it('no leg fails to reach its foot, and none goes into the floor, at every tick of every action', () => {
+    for (const [name, r] of Object.entries(runs)) {
+      expect(reachFaults(r.world, spiderTicks(r.ticks), limits), name).toEqual([]);
+      expect(floorFaults(r.world, spiderTicks(r.ticks), limits), name).toEqual([]);
+    }
+    // Broken: the body of one tick stands a leg's whole length higher over its planted feet; a foot of one tick lies under the floor.
+    const { world, ticks } = runs.fight;
+    const n = spiderNumbers(world);
+    const at = ticks.findIndex((t) => t.spider.action === 'standOff');
+    const lifted = spiderTicks(ticks).map((t, i) => (i !== at ? t : { ...t, spider: { ...t.spider, body: { ...t.spider.body, p: [t.spider.body.p[0], t.spider.body.p[1] + n.upperM + n.lowerM, t.spider.body.p[2]] as Vec3 } } }));
+    expect(reachFaults(world, lifted, limits).join('\n')).toMatch(/misses its foot by/);
+    const sunk = spiderTicks(ticks).map((t, i) => (i !== at ? t : { ...t, spider: { ...t.spider, feet: t.spider.feet.map((f) => ({ ...f, p: [f.p[0], f.p[1] - (2 * limits.throughFloorOrBodyMaxMm) / 1000, f.p[2]] as Vec3 })) } }));
+    expect(floorFaults(world, sunk, limits).join('\n')).toMatch(/the tip of leg 0 is .* mm under the floor/);
+  });
+
+  it('the same tick draws the same frame, and the same run played again gives the same frames', () => {
+    for (const [name, r] of Object.entries(runs)) {
+      const drawn = r.ticks.map((t) => ({ tick: t.state.tick, slot: t.spider }));
+      expect(sameFrameFaults((slot: SpiderSlot, tick) => drawing.draw(slot, tick, r.world), drawn, limits.sameFrameDraws), name).toEqual([]);
+    }
+    const again = run(runs.fight.world, atCutWebs(runs.fight.world, seed), MAX_TICKS, fighter(runs.fight.world, { hits: true, stepsBack: true }));
+    expect(again.map((t) => JSON.stringify(drawing.draw(t.spider, t.state.tick, runs.fight.world)))).toEqual(runs.fight.ticks.map((t) => JSON.stringify(drawing.draw(t.spider, t.state.tick, runs.fight.world))));
+    // Broken: a drawing that reads something besides the part, the tick and the world.
+    let calls = 0;
+    const drifting = (slot: SpiderSlot, tick: number) => { calls += 1; return drawing.draw({ ...slot, body: { ...slot.body, yawDeg: slot.body.yawDeg + calls } }, tick, runs.fight.world); };
+    expect(sameFrameFaults(drifting, [{ tick: runs.fight.ticks[0].state.tick, slot: runs.fight.ticks[0].spider }], limits.sameFrameDraws).join('\n')).toMatch(/is not the first/);
+  });
+
+  it('hands in things that keep the drawing contract, under the ids of its parts.json', () => {
+    const units = Object.keys(sources.config.units);
+    const parts = new Set<string>();
+    for (const r of Object.values(runs)) {
+      for (const t of r.ticks) {
+        const list = drawing.draw(t.spider, t.state.tick, r.world);
+        expect(faultsOf(list, units)).toEqual([]);
+        for (const thing of list) if ('part' in thing) parts.add(thing.part);
+      }
+    }
+    expect([...parts].sort()).toEqual(Object.values(SPIDER_PARTS).sort());
+    // The rows of its parts.json are these parts and no other, every one a stand-in, under the spider's unit.
+    const file = JSON.parse(readFileSync(resolve(ROOT, 'src/creatures', SPIDER, 'parts.json'), 'utf8')) as { unit: string; parts: { id: string; state: string }[] };
+    expect(file.unit).toBe(spiderNumbers(runs.fight.world).unit);
+    expect(file.parts.map((row) => row.id).sort()).toEqual([...parts].sort());
+    expect(new Set(file.parts.map((row) => row.state))).toEqual(new Set(['stand-in']));
+    // Broken: a thing of a unit the config does not have.
+    const list = drawing.draw(runs.fight.ticks[0].spider, runs.fight.ticks[0].state.tick, runs.fight.world);
+    expect(faultsOf([{ ...list[0], unit: `${list[0].unit} of nowhere` }], units).join('\n')).toMatch(/is not a unit of the config/);
+  });
+});
+
+describe('the spider: its place in the fight (world/layout.json)', () => {
+  /** The two places, read here from the layout and the config by a way of the test's own. */
+  function places(): { fight: Vec3; walker: Vec3 } {
+    const unit = sources.config.creatures[SPIDER] as { unit: string };
+    const area = sources.layout.areas.find((a) => a.id === sources.config.units[unit.unit].area)!;
+    const body = area.solids.filter((s) => s.moves && s.travel)[0];
+    const floorY = (area as unknown as { floor_y: number }).floor_y;
+    const fight: Vec3 = [body.centre[0] + body.travel![0], floorY, body.centre[2] + body.travel![2]];
+    // The walker's place: the first stop of the path that lies back up the hall from the stop before it, where the walker backs to.
+    const stops = area.path.map((p) => p.p as Vec3);
+    const back = stops.findIndex((p, i) => i > 0 && distFlat(p, stops[0]) < distFlat(stops[i - 1], stops[0]));
+    const walker = stops[back];
+    return { fight, walker };
+  }
+
+  it('comes up the hall to its place, the layout\'s distance from the walker\'s place there, and stays', () => {
+    const { fight, walker } = places();
+    const n = spiderNumbers(runs.fight.world);
+    expect(distFlat(n.fight, fight)).toBeCloseTo(0, 9);
+    expect(distFlat(n.walkerFight, walker)).toBeCloseTo(0, 9);
+    expect(n.fightGapM).toBeCloseTo(distFlat(fight, walker), 9);
+    expect(n.fightGapM).toBeGreaterThan(0);
+    for (const name of ['fight', 'onePlace', 'lantern', 'noHit']) {
+      const r = runs[name];
+      const from = r.ticks.findIndex((t) => t.spider.action === 'rear');
+      expect(from, name).toBeGreaterThan(0);
+      // From its first rear on, the place its feet stand round is the place of the fight, to the end of the run.
+      for (const t of r.ticks.slice(from)) expect(distFlat(t.spider.body.p, fight), `${name}, tick ${t.state.tick}`).toBeLessThan(1e-6);
+      // And on its way it never goes past it: it comes no farther up the hall than its travel.
+      for (const t of r.ticks) expect(t.spider.cameM, `${name}, tick ${t.state.tick}`).toBeLessThanOrEqual(n.travelM + 1e-9);
+    }
+  });
+
+  it('never comes onto the walker: not in the drop, not on its way, not in a strike', () => {
+    for (const [name, r] of Object.entries(runs)) expect(ontoWalkerFaults(r.world, withFeet(r.ticks)), name).toEqual([]);
+    // Broken: the walker of one tick stands where the spider's body is.
+    const { world, ticks } = runs.fight;
+    const at = ticks.findIndex((t) => t.spider.action === 'strike');
+    const broken = withFeet(ticks).map((t, i) => (i !== at ? t : { ...t, feet: spiderPose(t.spider, t.tick, world).p }));
+    expect(ontoWalkerFaults(world, broken).join('\n')).toMatch(/the spider's body is 0\.000 m from the walker/);
+  });
+});
+
+describe('the spider: every line of its `does` is played, each started by the table', () => {
+  it('has one action for each line of `does`, found by the line\'s first words', () => {
+    const world = runs.fight.world;
+    const lines = creatureOf(world, SPIDER).does;
+    const found = Object.values(SPIDER_DOES).map((starts) => lines.filter((line) => line.startsWith(starts)));
+    expect(found.map((f) => f.length)).toEqual(Object.values(SPIDER_DOES).map(() => 1));
+    expect(found.flat().sort()).toEqual([...lines].sort());
+    for (const [key, action] of Object.entries(ACTION_OF)) {
+      const played = Object.values(runs).some((r) => begins(r.ticks, action).length > 0);
+      expect(played, `"${SPIDER_DOES[key as keyof typeof SPIDER_DOES]}" is played`).toBe(true);
+    }
+    // Broken: first words that no line of `does` starts with.
+    expect(() => beatOf(world, SPIDER, `${SPIDER_DOES.drops} not`)).toThrow(/has 0 lines in its `does`/);
+  });
+
+  it('stays up in the webs for as long as the table has not come to the cut webs: it has no clock of its own', () => {
+    const world = runs.fight.world;
+    const n = spiderNumbers(world);
+    let state = makeState(world, seed, n.unit);
+    expect(state.walker.table.at).not.toBe(n.states.webs);
+    for (let i = 0; i < MAX_TICKS; i += 1) state = stepState(world, state, stillInputs(world)).state;
+    expect(slotOf<SpiderSlot>(state, SPIDER).action).toBe('webs');
+    // And with the webs cut it drops: the same walker, standing as still, at the preset of the cut webs.
+    let cut = atCutWebs(world, seed);
+    for (let i = 0; i < MAX_TICKS; i += 1) cut = stepState(world, cut, stillInputs(world)).state;
+    expect(slotOf<SpiderSlot>(cut, SPIDER).action).not.toBe('webs');
+  });
+
+  it('drops a beat after the walker stands at the cut webs, and again that long after a set-back (spiderDropTicks)', () => {
+    const { world, ticks } = runs.caught;
+    const wait = spiderDropTicks(world);
+    const drops = begins(ticks, 'drop');
+    const backs = ticks.filter((t) => t.events.some((e) => e.kind === 'setBack')).map((t) => t.state.tick);
+    expect(backs.length).toBeGreaterThan(0);
+    expect(drops.slice(0, backs.length + 1)).toEqual([wait, ...backs.map((t) => t + wait)]);
+    // The set-back is the table's own row, asked for by the strike, and the spider is up in the webs again at that tick.
+    const n = spiderNumbers(world);
+    for (const t of ticks) for (const e of t.events) if (e.kind === 'setBack') { expect(e.by).toBe(n.setBackWhat); expect(t.spider.action).toBe('webs'); }
+    // A walker who steps back is not caught.
+    expect(runs.fight.ticks.flatMap((t) => t.events).filter((e) => e.kind === 'setBack')).toEqual([]);
+  });
+
+  it('rears only at its place and in the states of the fight; strikes on the table\'s step back, or when its rear has run out', () => {
+    const { world, ticks } = runs.fight;
+    const n = spiderNumbers(world);
+    const fightStates = [n.states.rears, n.states.opening];
+    for (const r of Object.values(runs)) {
+      for (const t of r.ticks) {
+        if (t.spider.action !== 'rear' && t.spider.action !== 'strike') continue;
+        expect(distFlat(t.spider.body.p, n.fight)).toBeLessThan(1e-6);
+      }
+      for (const tick of begins(r.ticks, 'rear')) expect(fightStates).toContain(r.ticks.find((t) => t.state.tick === tick - 1)!.state.walker.table.at);
+    }
+    // The step back: the strike begins with it, or as soon as the body has risen.
+    const stepBack = ticks.find((t) => t.events.some((e) => e.kind === 'table' && e.event.kind === 'moved' && e.event.from === n.states.rears && e.event.to === n.states.opening))!.state.tick;
+    const rear = begins(ticks, 'rear')[0];
+    expect(begins(ticks, 'strike')[0]).toBe(Math.max(stepBack, rear + n.rearRiseTicks));
+    // No step back: the strike comes when the rear has run its length, and gets the walker.
+    expect(begins(runs.caught.ticks, 'strike')[0]).toBe(begins(runs.caught.ticks, 'rear')[0] + n.rearTicks);
+  });
+
+  it('stands off for the length the table gives the beat, then rears again by itself', () => {
+    const { world, ticks } = runs.noHit;
+    const beat = beatOf(world, SPIDER, SPIDER_DOES.standsOff);
+    const length = beatTicks(world, SPIDER, beat.does);
+    expect(length).not.toBeNull();
+    const off = begins(ticks, 'standOff');
+    const rears = begins(ticks, 'rear');
+    expect(off.length).toBeGreaterThan(1);
+    expect(rears.find((t) => t > off[0])).toBe(off[0] + (length as number));
+  });
+
+  it('sets off the cues of its beats: each of them in the runs, and none twice in one tick', () => {
+    const world = runs.fight.world;
+    const cues = [...new Set(beatsOf(world, SPIDER).flatMap((b) => b.cues ?? []))];
+    expect(cues.length).toBeGreaterThan(0);
+    const heard = new Set(Object.values(runs).flatMap((r) => r.ticks.flatMap((t) => t.events.flatMap((e) => (e.kind === 'cue' ? [e.cue] : [])))));
+    expect(cues.filter((c) => !heard.has(c))).toEqual([]);
+    const twice = (ticks: readonly Tick[]): string[] => ticks.flatMap((t) => {
+      const ids = t.events.flatMap((e) => (e.kind === 'cue' && cues.includes(e.cue) ? [e.cue] : []));
+      return ids.filter((id, i) => ids.indexOf(id) !== i).map((id) => `tick ${t.state.tick}: ${id} twice`);
+    });
+    for (const [name, r] of Object.entries(runs)) expect(twice(r.ticks), name).toEqual([]);
+    // Broken: a tick whose cues are heard a second time.
+    const at = runs.fight.ticks.findIndex((t) => t.events.some((e) => e.kind === 'cue' && cues.includes(e.cue)));
+    const doubled = runs.fight.ticks.map((t, i) => (i === at ? { ...t, events: [...t.events, ...t.events] } : t));
+    expect(twice(doubled).join('\n')).toMatch(/twice/);
+  });
+});
+
+describe('the spider: the acts it reports (the lead\'s ruling of Dec 3, 2026, 2:43 AM MT)', () => {
+  it('reports `hit spider` once for each hit, in the state of the opening, until the spider has fallen', () => {
+    const { world, ticks } = runs.fight;
+    const n = spiderNumbers(world);
+    const hits = ticks.flatMap((t) => t.events.flatMap((e) => (e.kind === 'table' && e.event.kind === 'hit' ? [{ tick: t.state.tick, act: e.act, hits: e.event.hits, of: e.event.of }] : [])));
+    expect(hits.length).toBeGreaterThan(0);
+    expect(hits.map((h) => h.hits)).toEqual(hits.map((_, i) => i + 1));
+    expect(hits.at(-1)!.hits).toBe(hits.at(-1)!.of);
+    expect(new Set(hits.map((h) => h.act))).toEqual(new Set([n.hit.act]));
+    // Each hit is one swing: the spider is hurt, or falls, at the tick of the report.
+    expect([...begins(ticks, 'hurt'), ...begins(ticks, 'fall')].sort((a, b) => a - b)).toEqual(hits.map((h) => h.tick));
+    for (const h of hits) expect(ticks.find((t) => t.state.tick === h.tick - 1)!.state.walker.table.at).toBe(n.states.opening);
+    expect(ticks.at(-1)!.state.walker.table.at).toBe(n.states.fallen);
+    // A walker who never swings reports none.
+    expect(runs.noHit.ticks.flatMap((t) => t.events).filter((e) => e.kind === 'table' && e.event.kind === 'hit')).toEqual([]);
+  });
+
+  it('counts a swing and not a hand that rests near: a blade held out still, within reach, hits nothing', () => {
+    const world = hallWorld(true);
+    const n = spiderNumbers(world);
+    const plain = fighter(world, { hits: true, stepsBack: true });
+    // The same fighter, whose blade is out from the first tick of the fight and never moves again.
+    const held = (state: Parameters<typeof plain>[0], spider: SpiderSlot): Drive | null => {
+      const drive = plain(state, spider);
+      if (drive === null) return null;
+      const at = state.walker.table.at;
+      return at === n.states.rears || at === n.states.opening ? { forward: drive.forward, blade: plainBlade } : drive;
+    };
+    let plainBlade: Drive['blade'];
+    for (const t of runs.fight.ticks) { const d = plain(t.state, t.spider); if (d?.blade) { plainBlade = d.blade; break; } }
+    expect(plainBlade).toBeDefined();
+    const ticks = run(world, atCutWebs(world, seed), MAX_TICKS, held);
+    expect(ticks.some((t) => t.spider.action === 'standOff')).toBe(true);
+    expect(inputsOf(world, { blade: plainBlade }).hands).not.toEqual(inputsOf(world, {}).hands);
+    expect(ticks.flatMap((t) => t.events).filter((e) => e.kind === 'table' && e.event.kind === 'hit')).toEqual([]);
+  });
+
+  it('reports `light spider` once, as the lantern is held up to it while it is reared, and the spider flinches at that tick', () => {
+    const { world, ticks } = runs.lantern;
+    const n = spiderNumbers(world);
+    const lit = tableActs(ticks, n.light.act);
+    expect(lit.length).toBe(1);
+    expect(begins(ticks, 'flinch')).toEqual(lit);
+    expect(ticks.find((t) => t.state.tick === lit[0] - 1)!.spider.action).toBe('rear');
+    expect(ticks.find((t) => t.state.tick === lit[0] - 1)!.state.walker.table.at).toBe(n.states.rears);
+    // No lantern held up: no report.
+    expect(tableActs(runs.fight.ticks, n.light.act)).toEqual([]);
+  });
+
+  it('reports no act that is another folder\'s, none twice in a tick, and is refused none', () => {
+    for (const [name, r] of Object.entries(runs)) {
+      const n = spiderNumbers(r.world);
+      expect(actFaults(r.world, withEvents(r.ticks), [n.hit.act, n.light.act]), name).toEqual([]);
+    }
+    // Broken: the same run read as if the hit were not the creatures' own; and a tick in which the hit is reported twice.
+    const { world, ticks } = runs.fight;
+    const n = spiderNumbers(world);
+    expect(actFaults(world, withEvents(ticks), [n.light.act]).join('\n')).toMatch(/is another folder's to report/);
+    const at = ticks.findIndex((t) => t.events.some((e) => e.kind === 'table' && e.event.kind === 'hit'));
+    const doubled = withEvents(ticks).map((t, i) => (i === at ? { ...t, events: [...t.events, ...t.events] } : t));
+    expect(actFaults(world, doubled, [n.hit.act, n.light.act]).join('\n')).toMatch(/is reported 2 times/);
+  });
+
+  it('exports the body that can be hit or lit: a ball round the spider\'s body, with the table\'s own words for the two acts', () => {
+    const { world, ticks } = runs.fight;
+    const n = spiderNumbers(world);
+    const t = ticks.find((x) => x.spider.action === 'standOff')!;
+    const shapes = bodyShapes(t.state, world);
+    expect(shapes.map((s) => [s.creature, s.verb, s.thing])).toEqual([[SPIDER, n.hit.verb, n.hit.thing], [SPIDER, n.light.verb, n.light.thing]]);
+    for (const s of shapes) {
+      expect(s.centre).toEqual(spiderPose(t.spider, t.state.tick, world).p);
+      expect(s.radiusM).toBe(Math.max(n.body[0], n.body[2]) / 2);
+    }
+    const acts = world.table.areas.flatMap((a) => a.acts).filter((a) => a.thing === SPIDER && a.by === 'walker');
+    expect(acts.map((a) => a.id).sort()).toEqual([n.hit.act, n.light.act].sort());
+    // A state with no spider in it has no such body.
+    expect(bodyShapes({ ...t.state, slots: {} }, world)).toEqual([]);
+  });
+});

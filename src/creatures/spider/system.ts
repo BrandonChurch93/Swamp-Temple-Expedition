@@ -19,6 +19,7 @@ import type { Moving, PutBackContext, System, TickContext, Vec3, World } from '.
 import { spiderDropTicks } from '../../walk/timing.ts';
 import { add, bodyTurn, clamp, dist, distFlat, dot, facing, sub, turnBetween, turned } from '../math.ts';
 import { handWith } from '../hands.ts';
+import { spiderShapes } from '../reach.ts';
 import { beatOf, routeIndex } from '../table.ts';
 import { PAIRS, SIDES, SPIDER, SPIDER_DOES, carryAt, floorUnder, headingTo, homeOf, spiderNumbers, spiderPose, standing, type Foot, type SpiderAction, type SpiderNumbers, type SpiderSlot } from './rig.ts';
 
@@ -101,12 +102,15 @@ function step(slot: SpiderSlot, ctx: TickContext): SpiderSlot {
   const bladeBefore = handWith({ world, walker: ctx.before.walker, table: ctx.table }, n.hit.tools);
   const lamp = handWith(ctx, n.light.tools);
   const swings = blade !== null && bladeBefore !== null && dist(blade, bladeBefore) >= n.hitSwingMps * world.tickSeconds;
-  const near = swings && dist(blade, pose.p) <= n.hitReachM + Math.max(n.body[0], n.body[2]) / 2;
-  const lit = lamp !== null && lamp[1] - ctx.walker.feet[1] >= n.lightHeightM && dist(lamp, pose.p) <= n.lightReachM;
+  const [toHit, toLight] = spiderShapes(now, tick, world);
+  const near = swings && dist(blade, toHit.centre) <= n.hitReachM + toHit.radiusM;
+  const lit = lamp !== null && lamp[1] - ctx.walker.feet[1] >= n.lightHeightM && dist(lamp, toLight.centre) <= n.lightReachM + toLight.radiusM;
   // A hit counts while the spider stands off, or has reared again by itself: its body is at its place then, not in a lunge.
   const hitNow = near && !slot.near && at === n.states.opening && (slot.action === 'standOff' || (slot.action === 'rear' && slot.own));
-  const litNow = lit && !slot.lit && at === n.states.rears && slot.action === 'rear';
-  now = { ...now, near, lit };
+  // The light counts while the spider is reared: from when its body has risen, and once for each rear.
+  const aimed = lit && at === n.states.rears && slot.action === 'rear' && t >= n.rearRiseTicks;
+  const litNow = aimed && !slot.lit;
+  now = { ...now, near, lit: aimed };
 
   if (hitNow) {
     const r = ctx.act({ verb: n.hit.verb, thing: n.hit.thing }, { p: pose.p });
@@ -121,7 +125,7 @@ function step(slot: SpiderSlot, ctx: TickContext): SpiderSlot {
   // The table has come to the fallen spider by another way than a hit seen here: it falls all the same.
   if (ctx.table().at === n.states.fallen && slot.action !== 'fall' && slot.action !== 'fallen') {
     cue(ctx, SPIDER_DOES.falls, pose.p);
-    if (slot.action === 'webs' || slot.action === 'drop') return { ...standing(world, 'fallen', tick, { p: n.fight, yawDeg: n.upHallDeg }, n.travelM), near, lit };
+    if (slot.action === 'webs' || slot.action === 'drop') return { ...standing(world, 'fallen', tick, { p: n.fight, yawDeg: n.upHallDeg }, n.travelM), near, lit: aimed };
     return begin(now, 'fall', tick, n);
   }
 
