@@ -55,7 +55,7 @@
    "colour": "machete-steel.colour.png",
    "sizePx": 1024,
    "bytes": {
-    "colour": 415269
+    "colour": 344480
    },
    "wornBy": [
     "machete"
@@ -66,7 +66,7 @@
    "colour": "tool-grip-wood.colour.png",
    "sizePx": 1024,
    "bytes": {
-    "colour": 516714
+    "colour": 371339
    },
    "wornBy": [
     "machete"
@@ -77,7 +77,7 @@
    "colour": "tool-brass.colour.png",
    "sizePx": 256,
    "bytes": {
-    "colour": 72955
+    "colour": 65382
    },
    "wornBy": [
     "machete",
@@ -90,7 +90,7 @@
    "colour": "tool-copper.colour.png",
    "sizePx": 256,
    "bytes": {
-    "colour": 74831
+    "colour": 68045
    },
    "wornBy": [
     "machete"
@@ -101,7 +101,7 @@
    "colour": "sheath-leather.colour.png",
    "sizePx": 512,
    "bytes": {
-    "colour": 244084
+    "colour": 202250
    },
    "wornBy": [
     "machete",
@@ -113,7 +113,7 @@
    "colour": "lantern-tin.colour.png",
    "sizePx": 1024,
    "bytes": {
-    "colour": 881852
+    "colour": 807406
    },
    "wornBy": [
     "lantern"
@@ -124,7 +124,7 @@
    "colour": "rusted-tin.colour.png",
    "sizePx": 512,
    "bytes": {
-    "colour": 23612
+    "colour": 17339
    },
    "wornBy": [
     "lantern"
