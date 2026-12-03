@@ -4,10 +4,17 @@
 // says it is done. Where the performer cannot yet play an act, the take ends there and says so: nothing is skipped.
 import type { HandName, Shape, Vec3 } from '../walk/contract.ts';
 import { slotOf } from '../walk/state.ts';
-import { facing, gapTo, headingOf } from '../walk/geometry.ts';
+import { facing, gapTo, headingOf, inside } from '../walk/geometry.ts';
 import { actsFrom, HAND_VERBS, startWalk, step } from '../walk/step.ts';
-import type { Input, Walker } from '../walk/types.ts';
-import { reachAt } from '../scenes/reach.ts';
+import type { ActRow, Input, Walker } from '../walk/types.ts';
+import { logRunOf, logShape, swingAt } from '../walk/logline.ts';
+import { reachAt, type Reach as SceneReach } from '../scenes/reach.ts';
+import { discRows, gapPoint, UNIT as GATE, type GateBuild } from '../scenes/gate/system.ts';
+import { buildOf as unitBuild } from '../scenes/area.ts';
+import { bodyShapes } from '../creatures/reach.ts';
+import { handsRead } from '../creatures/hands.ts';
+import { spiderNumbers } from '../creatures/spider/rig.ts';
+import { glide } from './motion.ts';
 import { HANDS, buildOf as handsBuild } from '../hands/numbers.ts';
 import type { HandsSlot } from '../hands/slot.ts';
 import { apart, HAND_NAMES, plus, type Performer } from './performer.ts';
@@ -19,39 +26,99 @@ export interface Told { acts: number; of: number; endedIn: string; stoppedAt: st
 const handsOf = (p: Performer): HandsSlot => slotOf<HandsSlot>(p.state, HANDS);
 const nameOf = (a: Input): string => `${a.verb}${a.thing === undefined ? '' : ` ${a.thing}`}`;
 
-/** The route as the table has it: the outline of each area in order, the optional side way where its area stands. */
+/** The route as the table has it: the outline of each area in order, its optional side way included (the table marks those acts in `optional`). */
 export function routeActs(p: Performer): Input[] {
-  return p.world.table.areas.flatMap((a) => [...a.outline, ...a.optional]);
+  return p.world.table.areas.flatMap((a) => a.outline);
 }
 
-/** The points of the way through the world, area by area, as world/layout.json has them. */
+/**
+ * The points of the way through the world, area by area, as world/layout.json has them. On the way out the logs
+ * hang dead on the axis and the round door stands at its last gap: there the way goes along the wall on the gap's
+ * side, the logged line of the way in turned round, and through the middle of the gap.
+ */
 function wayPoints(p: Performer): Vec3[] {
+  const sources = p.world.sources;
   const out: Vec3[] = [];
-  for (const area of p.world.table.areas) {
-    const found = p.world.sources.layout.areas.find((a) => a.unit === area.unit);
-    for (const point of found?.path ?? []) out.push([point.p[0], point.p[1], point.p[2]]);
-  }
+  const areas = p.world.table.areas;
+  areas.forEach((area, k) => {
+    const found = sources.layout.areas.find((a) => a.unit === area.unit);
+    const path: Vec3[] = (found?.path ?? []).map((point) => [point.p[0], point.p[1], point.p[2]]);
+    if (k < areas.length - 1) { out.push(...path); return; }
+    const run = logRunOf(sources);
+    const gap = gapPoint(sources, 0);
+    const side = Math.sign(gap[0]) || 1;
+    const nearEnd = Math.max(...run.logs.map((l) => l.centre[2] + (l.length ?? 0) / 2));
+    const reach = sources.config.walk.bodyWidthM * 2;
+    for (let i = 0; i < path.length; i += 1) {
+      const at = path[i];
+      // A point of the way at the door gives way to the line through the gap.
+      if (Math.abs(at[2] - gap[2]) <= reach * 1.5 && i > 0) continue;
+      out.push(at);
+      const next = path[i + 1];
+      if (next && at[2] < run.farSideZ && next[2] > nearEnd) {
+        for (const [x, z] of [...run.line].reverse()) out.push([side * Math.abs(x), at[1], z]);
+        for (const by of [reach, 0, -reach]) out.push(gapPoint(sources, by));
+      }
+    }
+  });
   return out;
 }
 
-interface Route { points: Vec3[]; next: number }
+interface Route { points: Vec3[]; next: number; goal: Vec3 | null }
 
-/** A going: he walks on along the way until the table's state changes, without a stop where two goings follow each other. */
-function go(p: Performer, r: Route, run: boolean): void {
-  const from = p.state.walker.table.at;
-  p.gaze = null;
-  const end = p.state.tick + Math.round(240 / p.dt);
-  while (p.state.walker.table.at === from) {
-    if (!p.walking) {
-      // A point he already stands on, or has passed, is not walked back to.
-      while (r.next < r.points.length && p.flatTo(r.points[r.next]) < p.n.passWithinM) r.next += 1;
-      if (r.next >= r.points.length) throw new Missed('the way has no further point');
-      p.walk([r.points[r.next]], { stop: false, run });
+/** What the acts share: the performer, the way, and the table's walker as the route so far leaves him. */
+interface Ctx { p: Performer; r: Route; want: Walker }
+
+const [STOW, HOLD] = HAND_VERBS;
+
+/** The row of the table for an input, from the state the walk stands in. */
+function rowOf(p: Performer, act: Input): ActRow | undefined {
+  return actsFrom(p.world.table, p.state.walker.table.at).find((a) => a.by === 'walker' && a.verb === act.verb && a.thing === act.thing);
+}
+
+/** Walks on along the way, point by point, until `done`; where the way has no further point he waits. */
+function onward(p: Performer, r: Route, done: () => boolean, run: boolean, seconds = 240): void {
+  const end = p.state.tick + Math.round(seconds / p.dt);
+  while (!done()) {
+    if (!p.walking && r.next < r.points.length) {
+      // A point he already stands on is not walked to.
+      while (r.next < r.points.length - 1 && p.flatTo(r.points[r.next]) < p.n.passWithinM) r.next += 1;
+      r.goal = r.points[r.next];
+      p.walk([r.points[r.next]], { stop: r.next === r.points.length - 1, run });
       r.next += 1;
     }
     if (p.state.tick >= end) throw new Missed('the state of the table did not change along the way');
     p.tick();
   }
+}
+
+/**
+ * A going: where the table's state has a place and the way has a point in it, he walks the way to that point;
+ * where his feet stand in the place already he waits for the table; else he walks on until the state changes.
+ * He stops at the point where an act of the hands follows, and walks through where another going does.
+ */
+function go(p: Performer, r: Route, act: Input, run: boolean, goesOn: boolean): void {
+  const from = p.state.walker.table.at;
+  const changed = (): boolean => p.state.walker.table.at !== from;
+  const row = rowOf(p, act);
+  const places = row && row.line === undefined ? p.world.ground.places.filter((x) => x.state === row.to).map((x) => x.shape) : [];
+  const within = (at: readonly number[]): boolean => places.some((s) => inside(s, at[0], at[2]));
+  p.gaze = null;
+  if (within(p.feet)) { if (!p.until(changed, 60)) throw new Missed('he stands in the place of the state and the table does not go on'); return; }
+  let target = -1;
+  for (let i = r.next; i < Math.min(r.points.length, r.next + 8) && target < 0; i += 1) if (within(r.points[i])) target = i;
+  if (target < 0) { onward(p, r, changed, run); return; }
+  p.walk(r.points.slice(r.next, target + 1), { stop: !goesOn, run });
+  r.goal = r.points[target];
+  r.next = target + 1;
+  if (!p.until(() => changed() || !p.walking, 240)) throw new Missed('he did not come to the place of the state');
+  if (!changed()) onward(p, r, changed, run, 60);
+}
+
+/** Before an act of the hands: he comes to the point he was walking to where it is a step away, and stops where he is otherwise. */
+function settle(p: Performer, r: Route): void {
+  if (p.walking && r.goal && p.flatTo(r.goal) <= 1) { p.until(() => !p.walking, 20); }
+  halt(p);
 }
 
 /** He stops where he is: the way is dropped and the speed braked out. */
@@ -197,59 +264,404 @@ function cut(p: Performer, act: Input, done: () => boolean): void {
   p.gaze = null;
 }
 
-/** Plays one act of the route. `done` says whether the table has it. */
-function play(p: Performer, r: Route, act: Input, done: () => boolean, run: boolean): void {
-  if (act.thing === undefined) { go(p, r, run); return; }
+/** The point of a shape nearest to the feet, `inM` further in, at a height the hand comes to. */
+function pointIn(p: Performer, shape: Shape, inM: number): Vec3 {
+  const [x, z] = [p.feet[0], p.feet[2]];
+  let qx: number; let qz: number;
+  if (shape.kind === 'round') {
+    const d = Math.hypot(shape.centre[0] - x, shape.centre[2] - z) || 1;
+    const far = Math.max(0, d - shape.radiusM);
+    qx = x + ((shape.centre[0] - x) / d) * far; qz = z + ((shape.centre[2] - z) / d) * far;
+  } else {
+    qx = Math.min(shape.centre[0] + shape.size[0] / 2, Math.max(shape.centre[0] - shape.size[0] / 2, x));
+    qz = Math.min(shape.centre[2] + shape.size[2] / 2, Math.max(shape.centre[2] - shape.size[2] / 2, z));
+  }
+  const d = Math.hypot(qx - x, qz - z) || 1;
+  const half = (shape.kind === 'box' ? shape.size[1] : shape.heightM) / 2;
+  const edge = Math.min(0.08, half / 2);
+  const y = Math.min(shape.centre[1] + half - edge, Math.max(shape.centre[1] - half + edge, p.state.walker.head.p[1] - 0.3));
+  return [qx + ((qx - x) / d) * inM, y, qz + ((qz - z) / d) * inM];
+}
+
+/** Comes toward a shape until the feet are `gapM` from it, slowly enough to stop there. */
+function approach(p: Performer, shape: Shape, gapM: number, done: () => boolean): void {
+  const gap = (): number => gapTo(shape, p.feet[0], p.feet[2]);
+  if (gap() <= gapM) return;
+  const share = 0.5;
+  const speed = share * p.world.sources.config.walk.walkSpeedMps;
+  const at = pointIn(p, shape, 0);
+  p.gaze = at;
+  p.walk([[at[0], at[2]]], { stop: false, share });
+  p.until(() => done() || !p.walking || gap() <= gapM + (speed * speed) / (2 * p.n.brakeMps2), 40);
   halt(p);
+}
+
+/** The scene's shapes for an act as the state stands, the nearest to the feet first. */
+function shapesFor(p: Performer, act: Input): SceneReach[] {
+  return reachAt(p.world, p.state).filter((x) => x.verb === act.verb && x.thing === act.thing && x.by === 'scene').sort((a, b) => gapTo(a.shape, p.feet[0], p.feet[2]) - gapTo(b.shape, p.feet[0], p.feet[2]));
+}
+
+/** Takes an act of the hands that the outline does not name: the table allows it anywhere, and is told. */
+function extra(c: Ctx, input: Input): void {
+  const next = step(c.p.world.table, c.want, input);
+  if (!next.ok) throw new Missed(`the table refuses \`${nameOf(input)}\`: ${next.why ?? ''}`);
+  if (input.verb === STOW) stow(c.p, input.thing as string); else hold(c.p, input.thing as string);
+  c.p.wait(0.4);
+  if (c.p.state.walker.table.tools[input.thing as string] !== next.walker.tools[input.thing as string]) throw new Missed(`\`${nameOf(input)}\` did not come about`);
+  c.want = next.walker;
+}
+
+/** The tool an act asks for is taken into its hand, where it rides. */
+function inHand(c: Ctx, tool: string): HandName {
+  if (holders(c.p, tool).length === 0) extra(c, { verb: HOLD, thing: tool });
+  const hand = holders(c.p, tool)[0];
+  if (!hand) throw new Missed(`no hand holds \`${tool}\``);
+  return hand;
+}
+
+/** A hand is made free for a grip: the thing in the main hand goes where it rides. */
+function freeHand(c: Ctx): HandName {
+  const free = HAND_NAMES.find((h) => handsOf(c.p).hands[h].holds === null || handsOf(c.p).hands[h].holds === undefined);
+  if (free) return free;
+  const thing = HAND_NAMES.map((h) => handsOf(c.p).hands[h].holds).find((t) => typeof t === 'string' && handsOf(c.p).rides[t] !== undefined);
+  if (typeof thing !== 'string') throw new Missed('no hand is free and nothing held rides anywhere');
+  const hand = holders(c.p, thing)[0];
+  extra(c, { verb: STOW, thing });
+  return hand;
+}
+
+/** An act done with a tool in the hand at a thing of a scene: the blade swings into it, the light is held up to it. */
+function withTool(c: Ctx, act: Input, tool: string, done: () => boolean): void {
+  const p = c.p;
+  const hand = inHand(c, tool);
+  const found = shapesFor(p, act)[0];
+  if (!found) throw new Missed('the scene hands in nothing to reach for it');
+  approach(p, found.shape, 0.5, done);
+  const s = p.stream('tool');
+  const at = pointIn(p, found.shape, 0.1);
+  lookAt(p, at, 0.6);
+  if (handsOf(p).blade?.hand === hand) {
+    for (let i = 0; i < 3 && !done(); i += 1) {
+      // Drawn back to his own side and up, then across and into it.
+      const [rx, rz] = facing(p.state.walker.rig.yawDeg - 90);
+      const side = (hand === 'main' ? 1 : -1) * (0.3 + 0.1 * s.next());
+      const back: Vec3 = [p.feet[0] + rx * side, p.state.walker.head.p[1] - 0.05 - 0.1 * s.next(), p.feet[2] + rz * side];
+      p.reach(hand, back, { slow: 1.1 });
+      p.settled(hand, 6);
+      const to = pointIn(p, found.shape, 0.1 + 0.1 * i);
+      p.reach(hand, to, { seconds: 0.3 + 0.1 * s.next(), settleSeconds: p.n.swingSettleSeconds });
+      p.settled(hand, 4);
+      p.wait(0.3 + 0.3 * s.next());
+    }
+  } else {
+    const up = pointIn(p, found.shape, 0.12);
+    p.reach(hand, up, { slow: 1.7 });
+    p.settled(hand, 8);
+    lookAround(p, 2);
+    lookAt(p, at, 1);
+  }
+  if (!done()) throw new Missed('the tool came to it and the table does not have the act');
+  p.reach(hand, null, { slow: 1.3 });
+  p.wait(0.7);
+  p.gaze = null;
+}
+
+/** An act done by a hand that closes on a thing of a scene: he comes to it along the way, reaches, closes, pulls a little and lets go. */
+function withGrip(c: Ctx, act: Input, done: () => boolean): void {
+  const p = c.p;
+  const r = c.r;
+  const found = shapesFor(p, act)[0];
+  if (!found) throw new Missed('the scene hands in nothing to reach for it');
+  const gap = (at: readonly number[]): number => gapTo(found.shape, at[0], at[2]);
+  // Along the way where a point of it lies nearer to the thing than he stands.
+  let best = -1;
+  for (let i = r.next; i < Math.min(r.points.length, r.next + 4); i += 1) if (gap(r.points[i]) < gap(p.feet) && (best < 0 || gap(r.points[i]) < gap(r.points[best]))) best = i;
+  if (best >= 0 && gap(p.feet) > 0.45) {
+    p.walk(r.points.slice(r.next, best + 1), { share: 0.7 });
+    r.next = best + 1;
+    p.until(() => !p.walking || gap(p.feet) <= 0.5, 60);
+    halt(p);
+  }
+  approach(p, found.shape, 0.42, done);
+  const hand = freeHand(c);
+  const at = pointIn(p, found.shape, 0.1);
+  bendFor(p, at[1]);
+  lookAt(p, at, 0.7);
+  handTo(p, hand, at, 0.07, 1.2);
+  p.grip(hand, true);
+  p.wait(0.35);
+  // The pull: toward himself, with the weight of it.
+  const d = p.flatTo(at) || 1;
+  p.reach(hand, [at[0] + ((p.feet[0] - at[0]) / d) * 0.12, at[1] + 0.03, at[2] + ((p.feet[2] - at[2]) / d) * 0.12], { slow: 2 });
+  p.settled(hand, 6);
+  p.wait(0.5 + 0.4 * p.stream('grip').next());
+  if (!done()) throw new Missed('the hand closed on it and the table does not have the act');
+  p.grip(hand, false);
+  p.wait(0.25);
+  p.duckM = 0;
+  p.reach(hand, null, { slow: 1.2 });
+  p.wait(0.6);
+  p.gaze = null;
+}
+
+/** The thing of two hands is carried to where it fits and let go there: both hands in front of it, at its middle. */
+function fit(c: Ctx, act: Input, done: () => boolean): void {
+  const p = c.p;
+  const found = shapesFor(p, act)[0];
+  const thing = act.thing as string;
+  if (!found || found.shape.kind !== 'box') throw new Missed('the scene hands in nothing to fit it into');
+  if (holders(p, thing).length < 2) throw new Missed(`both hands do not hold \`${thing}\``);
+  approach(p, found.shape, 0.1, done);
+  const mid = pointIn(p, found.shape, 0.2);
+  const centre: Vec3 = [found.shape.centre[0], found.shape.centre[1], mid[2]];
+  if (Math.abs(found.shape.centre[0] - p.feet[0]) > Math.abs(found.shape.centre[2] - p.feet[2])) { centre[0] = mid[0]; centre[2] = found.shape.centre[2]; }
+  lookAt(p, centre, 0.6);
+  const [rx, rz] = facing(p.state.walker.rig.yawDeg - 90);
+  HAND_NAMES.forEach((hand, i) => {
+    const side = hand === 'main' ? 0.15 : -0.15;
+    p.reach(hand, [centre[0] + rx * side, centre[1] + 0.02 * i, centre[2] + rz * side], { slow: 1.6 + 0.2 * i });
+    if (i === 0) p.wait(0.1);
+  });
+  for (const hand of HAND_NAMES) p.settled(hand, 8);
+  p.wait(0.3);
+  // Let go together: the thing is fitted when the hands that hold it open with their middle in its place.
+  for (const hand of HAND_NAMES) p.grip(hand, false);
+  p.wait(0.5);
+  if (!done()) throw new Missed('the hands let go of it there and the table does not have it fitted');
+  HAND_NAMES.forEach((hand, i) => { p.reach(hand, null, { slow: 1.2 + 0.3 * i }); p.wait(0.25); });
+  p.wait(0.6);
+}
+
+/** Both hands grip the fitted thing at its rim and turn it: one goes up as the other goes down, until the table has it home. */
+function turn(c: Ctx, act: Input, done: () => boolean): void {
+  const p = c.p;
+  const found = shapesFor(p, act)[0];
+  if (!found || found.shape.kind !== 'box') throw new Missed('the scene hands in nothing to turn');
+  approach(p, found.shape, 0.1, done);
+  const mid = pointIn(p, found.shape, 0.2);
+  const centre: Vec3 = [found.shape.centre[0], found.shape.centre[1], mid[2]];
+  lookAt(p, centre, 0.5);
+  const [rx] = facing(p.state.walker.rig.yawDeg - 90);
+  const side = Math.sign(rx) || 1;
+  const rim = 0.21;
+  const home = unitBuild<GateBuild>(p.world.sources, GATE).disc.turnHomeDeg;
+  const [from, to] = [-(home / 2 + 8), home / 2 + 8];
+  let began = Number.POSITIVE_INFINITY;
+  const seconds = 2.6;
+  const angle = (): number => ((from + (to - from) * glide((p.state.tick - began) / (seconds / p.dt))) * Math.PI) / 180;
+  const at = (hand: HandName) => (): Vec3 => {
+    const a = (Number.isFinite(began) ? angle() : (from * Math.PI) / 180) + (hand === 'main' ? 0 : Math.PI);
+    return [centre[0] + side * Math.cos(a) * rim, centre[1] + Math.sin(a) * rim, centre[2]];
+  };
+  HAND_NAMES.forEach((hand, i) => { p.reach(hand, at(hand), { slow: 1.3 + 0.25 * i }); if (i === 0) p.wait(0.15); });
+  for (const hand of HAND_NAMES) p.settled(hand, 8);
+  for (const hand of HAND_NAMES) { p.grip(hand, true); p.wait(0.09); }
+  p.wait(0.3);
+  began = p.state.tick;
+  if (!p.until(done, seconds + 2)) throw new Missed('both hands turned it and the table does not have it home');
+  p.wait(0.3);
+  for (const hand of HAND_NAMES) { p.grip(hand, false); p.wait(0.12); }
+  HAND_NAMES.forEach((hand, i) => { p.reach(hand, null, { slow: 1.2 + 0.3 * i }); p.wait(0.2); });
+  // He watches the door roll aside before he walks on.
+  lookAt(p, centre, 0.4);
+  p.wait(unitBuild<GateBuild>(p.world.sources, GATE).doorRollSeconds);
+  p.gaze = null;
+}
+
+/** The fight: he faces the creature from the fight's distance and swings the blade at it whenever the table lets a hit count. */
+function hit(c: Ctx, act: Input, tool: string, done: () => boolean): void {
+  const p = c.p;
+  const body = () => bodyShapes(p.state, p.world).find((b) => b.verb === act.verb && b.thing === act.thing);
+  const first = body();
+  if (!first) throw new Missed('no body stands to be hit');
+  const hand = inHand(c, tool);
+  if (p.walking) p.until(() => !p.walking, 30);
+  halt(p);
+  const n = spiderNumbers(p.world);
+  const centre = (): Vec3 => body()?.centre ?? first.centre;
+  p.gaze = centre;
+  const reachM = n.hitReachM + first.radiusM - 0.45;
+  if (p.flatTo(centre()) > reachM) {
+    p.walk([[centre()[0], centre()[2]]], { stop: false, share: 0.5 });
+    p.until(() => p.flatTo(centre()) <= reachM + 0.1, 30);
+    halt(p);
+  }
+  const s = p.stream('hit');
+  let side = hand === 'main' ? 1 : -1;
+  const end = p.state.tick + Math.round(120 / p.dt);
+  const point = (to: number): Vec3 => {
+    const yaw = headingOf(centre()[0] - p.feet[0], centre()[2] - p.feet[2]);
+    const [fx, fz] = facing(yaw);
+    const [rx, rz] = facing(yaw - 90);
+    const ahead = 0.4 + 0.08 * s.next();
+    const across = to * (p.n.swingLengthM / 2) * (0.85 + 0.3 * s.next());
+    return [p.feet[0] + fx * ahead + rx * across, p.state.walker.head.p[1] - (to > 0 ? 0.12 : 0.6) - 0.1 * s.next(), p.feet[2] + fz * ahead + rz * across];
+  };
+  p.reach(hand, point(side), { slow: 1.2 });
+  p.settled(hand, 6);
+  while (!done()) {
+    if (p.state.tick >= end) throw new Missed('the swings did not count as the hit');
+    if (!rowOf(p, act)) { p.tick(); continue; }
+    side = -side;
+    const to = point(side);
+    p.reach(hand, to, { seconds: (1.875 * apart(p.handAt(hand), to)) / (p.n.swingSpeedTimes * n.hitSwingMps), settleSeconds: p.n.swingSettleSeconds });
+    p.until(() => done() || (!p.handBusy(hand) && p.handSpeed(hand) < 0.1), 4);
+    p.until(done, 0.5 + 0.4 * s.next());
+  }
+  p.reach(hand, null, { slow: 1.3 });
+  void handsRead;
+}
+
+/**
+ * The swinging logs, passed in one go along the wall: he stands at the wall on the sill, watches the logs, and
+ * sets off at the tick from which the line is clear all the way at his walking speed; he does not stop on it.
+ */
+function passLogs(c: Ctx, done: () => boolean): void {
+  const p = c.p;
+  const run = logRunOf(p.world.sources);
+  // The pace rises and falls with each step: its mean is what the line is timed by.
+  const walkMps = p.world.sources.config.walk.walkSpeedMps * (1 - p.n.paceVary01 / 2);
+  const body = p.world.sources.config.walk.bodyWidthM;
+  const start: Vec3 = [run.line[0][0], run.row.point[1], run.row.point[2]];
+  p.walk([[start[0], start[2]]], { share: 0.6 });
+  p.until(() => !p.walking, 30);
+  const mid = run.logs[Math.floor(run.logs.length / 2)].centre;
+  lookAt(p, [mid[0], p.state.walker.head.p[1] - 0.1, mid[2]], 1.2);
+  // He looks down the line he will walk, so that his body is turned to it before he sets off.
+  p.gaze = [run.line[1][0], p.state.walker.head.p[1] - 0.2, run.line[1][1]];
+  p.wait(1.6);
+  const line: [number, number][] = [[start[0], start[2]], ...run.line];
+  const total = line.slice(1).reduce((sum, at, i) => sum + Math.hypot(at[0] - line[i][0], at[1] - line[i][1]), 0);
+  const at = (far: number): [number, number] => {
+    let left = far;
+    for (let i = 1; i < line.length; i += 1) {
+      const leg = Math.hypot(line[i][0] - line[i - 1][0], line[i][1] - line[i - 1][1]);
+      if (left <= leg || i === line.length - 1) return [line[i - 1][0] + ((line[i][0] - line[i - 1][0]) * left) / leg, line[i - 1][1] + ((line[i][1] - line[i - 1][1]) * left) / leg];
+      left -= leg;
+    }
+    return line[line.length - 1];
+  };
+  const ramp = walkMps / p.n.gainMps2;
+  const farAt = (t: number): number => (t < ramp ? (p.n.gainMps2 * t * t) / 2 : (walkMps * ramp) / 2 + walkMps * (t - ramp));
+  const clear = (from: number, slack: number): boolean => {
+    for (let k = 0; ; k += 1) {
+      const far = farAt(k * p.dt);
+      if (far >= total) return true;
+      const [x, z] = at(far);
+      for (let i = 0; i < run.logs.length; i += 1) {
+        const shape = logShape(run.logs[i], run.swing.spikeReachM, swingAt(run.swing, i, (from + k) * p.dt));
+        if (Math.abs(z - shape.centre[2]) <= shape.size[2] / 2 + body / 2 + slack && Math.abs(x - shape.centre[0]) <= shape.size[0] / 2 + body / 2 + slack) return false;
+      }
+    }
+  };
+  // The start in the middle of the longest run of clear starts within one swing.
+  const period = Math.round(run.swing.seconds / p.dt);
+  const now = p.state.tick + 1;
+  let best = -1; let bestRun = 0;
+  for (const slack of [0.12, 0.06, 0.02]) {
+    for (let d = 0; d < period; d += 1) {
+      if (!clear(now + d, slack)) continue;
+      let len = 1;
+      while (len < period && clear(now + d + len, slack)) len += 1;
+      if (len > bestRun) { bestRun = len; best = d + Math.floor(len / 2); }
+      d += len;
+    }
+    if (best >= 0) break;
+  }
+  if (best < 0) throw new Missed('no start from the sill is clear of the logs along the wall');
+  p.wait(best * p.dt);
+  p.walk(run.line, { stop: false, share: 1 });
+  p.gaze = null;
+  if (!p.until(() => done() || p.setBacks > 0, 40)) throw new Missed('he did not come past the logs');
+  if (p.setBacks > 0) { p.walk([]); throw new Missed('a log caught him on the line along the wall'); }
+  // On along the way from the first point of it that lies past the logs.
+  while (c.r.next < c.r.points.length && c.r.points[c.r.next][2] > run.farSideZ && c.r.points[c.r.next][2] <= run.row.point[2]) c.r.next += 1;
+}
+
+/** True for an act at one of the logs that swing: the outline's way of taking one down, which a pass in one go leaves out. */
+function atLogs(p: Performer, act: Input): boolean {
+  const parts = shapesFor(p, act).map((x) => x.part);
+  return parts.length > 0 && act.thing !== undefined && parts.every((part) => logRunOf(p.world.sources).logs.some((l) => part.endsWith(l.name.toLowerCase().replace(/[^a-z0-9]+/g, '-'))));
+}
+
+/** Plays one act of the route. `done` says whether the table has it. */
+function play(c: Ctx, act: Input, done: () => boolean, run: boolean, goesOn: boolean): void {
+  const { p, r } = c;
+  if (act.thing === undefined) {
+    const logs = logRunOf(p.world.sources);
+    if (p.state.walker.table.at === logs.row.to || p.state.walker.table.at === logs.beside) { if (p.state.walker.table.at === logs.row.to) passLogs(c, done); else p.until(done, 40); return; }
+    go(p, r, act, run, goesOn);
+    return;
+  }
   const thing = act.thing;
-  const place = p.state.walker.table.tools[thing];
-  if (act.verb === 'take' && place === 'found') { pickUp(p, thing); return; }
-  if (act.verb === 'stow') { stow(p, thing); return; }
-  if (act.verb === 'hold') { hold(p, thing); return; }
-  if (act.verb === 'set down') { setDown(p, thing); return; }
-  if (act.verb === 'pick up') { pickUp(p, thing); return; }
-  if (reachAt(p.world, p.state).some((x) => x.verb === act.verb && x.thing === thing && x.by === 'scene') && handsOf(p).blade) { cut(p, act, done); return; }
-  throw new Missed('the performer has no way of playing this act yet');
+  const row = rowOf(p, act);
+  const tool = row?.needs?.inHand?.[0];
+  if (bodyShapes(p.state, p.world).some((b) => b.verb === act.verb && b.thing === thing) && tool !== undefined) { hit(c, act, tool, done); return; }
+  settle(p, r);
+  if (done()) return;
+  if (act.verb === 'take' && p.state.walker.table.tools[thing] === 'found') { pickUp(p, thing); return; }
+  if (act.verb === STOW) { stow(p, thing); return; }
+  if (act.verb === HOLD) { hold(p, thing); return; }
+  if (act.verb === HAND_VERBS[2]) { setDown(p, thing); return; }
+  if (act.verb === HAND_VERBS[3]) { pickUp(p, thing); return; }
+  const found = shapesFor(p, act)[0];
+  if (!found) { onward(p, r, done, run); return; }
+  const units = p.world.sources.config.units as unknown as Record<string, { build?: { cut?: { verb?: string; thing?: string } } }>;
+  const near = units[found.unit]?.build?.cut;
+  if (near && near.verb === act.verb && near.thing === thing && handsOf(p).blade) { cut(p, act, done); return; }
+  const disc = discRows(p.world);
+  if (disc.fit.verb === act.verb && disc.fit.thing === thing) { fit(c, act, done); return; }
+  if (disc.turn.verb === act.verb && disc.turn.thing === thing) { turn(c, act, done); return; }
+  if (tool !== undefined) { withTool(c, act, tool, done); return; }
+  withGrip(c, act, done);
 }
 
 /** The whole route. Gives back how far it came. */
 export function wholeRoute(p: Performer): Told {
   const acts = routeActs(p);
   const table = p.world.table;
-  landingClip(p);
-  // The table's walker, stepped along the outline beside the real one: after each act the two must stand alike.
-  let want: Walker = startWalk(table, p.state.seed).walker;
-  let n = 0;
   const same = (w: Walker): boolean => p.state.walker.table.at === w.at && Object.keys(w.tools).every((t) => p.state.walker.table.tools[t] === w.tools[t]);
-  // What the landing clip already played.
-  while (n < acts.length && !same(want)) { want = step(table, want, acts[n]).walker; n += 1; }
-  if (!same(want)) return { acts: 0, of: acts.length, endedIn: p.state.walker.table.at, stoppedAt: nameOf(acts[0]), why: 'the landing clip did not leave the table on the outline' };
-  const r: Route = { points: wayPoints(p), next: 0 };
-  while (r.next < r.points.length - 1 && p.flatTo(r.points[r.next]) > p.flatTo(r.points[r.next + 1])) r.next += 1;
-  r.next += 1;
+  // The table's walker, stepped along the outline beside the real one: after each act the two must stand alike.
+  const c: Ctx = { p, r: { points: wayPoints(p), next: 0, goal: null }, want: startWalk(table, p.state.seed).walker };
+  let n = 0;
+  // A take that begins later begins with what its hands hold held.
+  for (const hand of HAND_NAMES) if (typeof handsOf(p).hands[hand].holds === 'string') p.grip(hand, true);
+  if (same(c.want)) landingClip(p);
+  // What is already played: the landing clip, or what a take that begins later starts with.
+  while (n < acts.length && !same(c.want)) { const next = step(table, c.want, acts[n]); if (next.ok) c.want = next.walker; n += 1; }
+  if (!same(c.want)) return { acts: 0, of: acts.length, endedIn: p.state.walker.table.at, stoppedAt: nameOf(acts[0]), why: 'the walk does not stand on the outline' };
+  const r = c.r;
+  let nearest = 0;
+  r.points.forEach((at, i) => { if (apart(at, p.feet) < apart(r.points[nearest], p.feet)) nearest = i; });
+  r.next = nearest + 1;
   let stoppedAt: string | null = null;
   let why: string | null = null;
   for (; n < acts.length; n += 1) {
     const act = acts[n];
-    const next = step(table, want, act);
-    if (!next.ok) { stoppedAt = nameOf(act); why = `the table refuses it on the outline: ${next.why ?? ''}`; break; }
-    const done = (): boolean => same(next.walker);
     try {
-      const run = actsFrom(table, want.at).find((a) => a.verb === act.verb && a.thing === act.thing)?.verb === 'run';
-      play(p, r, act, done, run);
+      if (atLogs(p, act)) continue;
+      // A tool the act asks for in a hand, put away for a grip before, is taken up again first.
+      const asked = actsFrom(table, c.want.at).find((a) => a.by === 'walker' && a.verb === act.verb && a.thing === act.thing)?.needs?.inHand ?? [];
+      for (const tool of asked) if (c.want.tools[tool] !== undefined && holders(p, tool).length === 0 && handsOf(p).rides[tool] !== undefined && bodyShapes(p.state, p.world).every((b) => b.thing !== act.thing)) { settle(p, c.r); extra(c, { verb: HOLD, thing: tool }); }
+      const next = step(table, c.want, act);
+      // An act of the fight that the outline has for a creature that may be down by then is passed over.
+      if (!next.ok && act.ifHere) continue;
+      if (!next.ok) throw new Missed(`the table refuses it on the outline: ${next.why ?? ''}`);
+      const done = (): boolean => { const now = step(table, c.want, act); return now.ok && same(now.walker); };
+      const after = acts[n + 1];
+      play(c, act, done, act.verb === 'run', after !== undefined && after.thing === undefined);
       if (!p.until(done, 3)) throw new Missed(`the table stands in \`${p.state.walker.table.at}\`, not in \`${next.walker.at}\`, or a thing is not where the act leaves it`);
+      c.want = step(table, c.want, act).walker;
     } catch (fault) {
       if (!(fault instanceof Missed)) throw fault;
       stoppedAt = nameOf(act);
       why = `${fault.message} (tick ${p.state.tick}, in \`${p.state.walker.table.at}\`)`;
       break;
     }
-    want = next.walker;
-    if (p.setBacks > 0) { stoppedAt = nameOf(act); why = 'a set-back took the walker'; break; }
+    if (p.setBacks > 0) { stoppedAt = nameOf(act); why = `a set-back took the walker (tick ${p.state.tick})`; break; }
   }
   halt(p);
-  if (stoppedAt === null) { lookAround(p, 2); }
+  if (stoppedAt === null) lookAround(p, 2);
   p.wait(1);
   return { acts: n, of: acts.length, endedIn: p.state.walker.table.at, stoppedAt, why };
 }
-export { HAND_VERBS };
