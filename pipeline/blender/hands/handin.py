@@ -1,23 +1,48 @@
 # The hand-in of a chosen take: the files the bake wrote are copied to where config/showcase.json names them
-# (hands.build.models), and two records are written beside the code that reads them: src/hands/skin.json (what
-# the rig reads of each hand: the turns of its bones open and shut, the grip) and src/hands/model.json (the
-# record: the branch and the commit of the scripts, the commands, the bytes and the sha256 of each file).
+# (hands.build.models for the two hands, hands.build.toolModels for the things they hold), and the records are
+# written beside the code that reads them: src/hands/skin.json (what the rig reads of each hand: the turns of its
+# bones open and shut, the grip), src/hands/things.json (what the drawing reads of each built thing: its box in
+# its file's own frame, its nodes and its materials) and src/hands/model.json (the record: the branch and the
+# commit of the scripts, the commands, the bytes and the sha256 of each file). With the things go their colour
+# sheets, into the folder of their files, and that folder's table, named as the look file names it
+# (config/look.json, surfaces.sheets.tableFile), with the sheets under `maps` by material name, as the look
+# reads them (src/world/maps.ts).
 # Plain Python: it reads and writes files and never opens Blender.
-#   python3 pipeline/blender/hands/handin.py <folder of the hand's take> <folder of the tools' take, or -> <root of the tree that takes them> <the folder of that tree the site is served from> <branch> <commit>
-# Only the files hands.build.models names are copied: a thing the config does not name yet stays on its bake branch.
-import hashlib, json, os, shutil, sys
+#   python3 pipeline/blender/hands/handin.py <folder of the hand's take, or -> <folder of the tools' take, or -> <root of the tree that takes them> <the folder of that tree the site is served from> <branch> <commit>
+# A side given as - is left as the tree has it: its files, its records and its rows of src/hands/model.json stay.
+# Only the files the config names are copied: a thing the config does not name yet stays on its bake branch.
+import hashlib, json, os, shutil, struct, sys
 
-def main(hand, tools, root, served, branch, commit):
-    tools = None if tools == '-' else tools
-    config = json.load(open(os.path.join(root, 'config', 'showcase.json')))
-    models = config['hands']['build']['models']; under = os.path.join(root, served)
+TOOL_FILES = {'blade': 'machete', 'sheath': 'sheath', 'light': 'lantern'}       # the key of hands.build.toolModels, and the name tools.py gives the thing's file and its row of the record
+SCRIPTS = ['pipeline/blender/hands/build.py', 'pipeline/blender/hands/proportions.json', 'pipeline/blender/hands/mirror.py', 'pipeline/blender/hands/tools.py', 'pipeline/blender/hands/tools.json',
+           'pipeline/blender/hands/check-sheets.py', 'pipeline/blender/hands/handin.py']
+NOTE = 'The record of the built hands and of the things they hold (kit/06-ASSETS.md, Built assets: the script is the recipe). The files are written by the scripts named here, which live only on their bake branch and are never merged into main; this record names that branch and its commit, the commands, and the bytes the scripts wrote. The hands and the things may come from two commits of the branch: `commit` is the hands\', `tools.commit` the things\'. To make the files again: check out the commit on its branch, run each command from the root, then the hand-in. The words of the recipe stand in RECIPE.md beside the scripts.'
+
+def facts(path):
+    return {'bytes': os.path.getsize(path), 'sha256': hashlib.sha256(open(path, 'rb').read()).hexdigest()}
+
+def put(src, dst):
+    os.makedirs(os.path.dirname(dst), exist_ok=True); shutil.copyfile(src, dst); return facts(dst)
+
+def dump(data, path):
+    json.dump(data, open(path, 'w'), indent=1); open(path, 'a').write('\n')
+
+def read_glb(path):
+    """What a model file says of itself: its nodes by name, its materials in the order its meshes wear them, and its box in its own frame."""
+    raw = open(path, 'rb').read(); size = struct.unpack('<I', raw[12:16])[0]; doc = json.loads(raw[20:20 + size])
+    lo = [float('inf')] * 3; hi = [float('-inf')] * 3; names = []
+    for node in doc['nodes']:
+        if any(k in node for k in ('translation', 'rotation', 'scale', 'matrix')): raise SystemExit('%s: the node %s is moved in its file; the box is read with every node at rest at the origin' % (path, node.get('name')))
+        if 'mesh' not in node: continue
+        for prim in doc['meshes'][node['mesh']]['primitives']:
+            acc = doc['accessors'][prim['attributes']['POSITION']]; name = doc['materials'][prim['material']]['name']
+            if name not in names: names.append(name)
+            lo = [min(a, b) for a, b in zip(lo, acc['min'])]; hi = [max(a, b) for a, b in zip(hi, acc['max'])]
+    return {'nodes': [n['name'] for n in doc['nodes'] if 'mesh' in n], 'materials': names, 'boxM': {'min': [round(v, 6) for v in lo], 'max': [round(v, 6) for v in hi]}}
+
+def hand_in(hand, root, under, models, branch, commit, was):
     made = {'handRight': os.path.join(hand, 'hand-right.glb'), 'handLeft': os.path.join(hand, 'hand-left.glb')}
-    if tools: made.update({k: os.path.join(tools, k + '.glb') for k in ('machete', 'sheath', 'lantern')})
-    files = {}
-    for key, src in made.items():
-        if key not in models: continue
-        dst = os.path.join(under, models[key]); os.makedirs(os.path.dirname(dst), exist_ok=True); shutil.copyfile(src, dst)
-        files[key] = {'bytes': os.path.getsize(dst), 'sha256': hashlib.sha256(open(dst, 'rb').read()).hexdigest()}
+    files = {key: put(src, os.path.join(under, models[key])) for key, src in made.items() if key in models}
     r6 = lambda v: [round(float(x), 6) for x in v]
     hands = {}
     for side in ('right', 'left'):
@@ -26,20 +51,62 @@ def main(hand, tools, root, served, branch, commit):
                        'grip': {'centre': r6(rec['grip']['centre']), 'axis': r6(rec['grip']['axis']), 'radiusM': rec['grip']['radiusM']}}
     right = json.load(open(os.path.join(hand, 'hand-right.nodes.json')))
     skin = {'note': 'What the rig (./rig.ts) reads of the two built hands, and nothing else: this file goes onto the page, its record ./model.json does not. Written by the hand-in script from what the bake wrote beside each file (hand-right.nodes.json, hand-left.nodes.json); ./model.json names the scripts and their commit. No path of a file stands here: the paths are the config\'s, hands.build.models.',
-            'turnsNote': 'For each hand, the turn of every bone of its skin with the hand open and with the hand shut round a grip of hands.build.macheteGripM, each as [x, y, z, w] in the frame of the bone\'s parent, as the file holds a node (the turn at rest is inside it). The left hand is the right one mirrored, as a file of its own.',
+            'turnsNote': 'For each hand, the turn of every bone of its skin with the hand open and with the hand shut round a grip of hands.build.macheteGripM, each as [x, y, z, w] in the frame of the bone\'s parent, as the file holds a node (the turn at rest is inside it). The left hand is the right one mirrored: a file of its own, with its own turns.',
             'gripNote': right['grip']['note'],
             'hands': hands}
-    json.dump(skin, open(os.path.join(root, 'src', 'hands', 'skin.json'), 'w'), indent=1); open(os.path.join(root, 'src', 'hands', 'skin.json'), 'a').write('\n')
-    tool_rec = json.load(open(os.path.join(tools, 'tools.nodes.json'))) if tools else {}
-    record = {'note': 'The record of the built hands and of the things they hold (kit/06-ASSETS.md, Built assets: the script is the recipe). The files are written by the scripts named here, which live only on their bake branch and are never merged into main; this record names that branch and its commit, the commands, and the bytes the scripts wrote. To make the files again: check out the commit on its branch, run each command from the root, then the hand-in. The words of the recipe stand in RECIPE.md beside the files.',
-              'branch': branch, 'commit': commit,
-              'scripts': ['pipeline/blender/hands/build.py', 'pipeline/blender/hands/proportions.json', 'pipeline/blender/hands/mirror.py', 'pipeline/blender/hands/tools.py', 'pipeline/blender/hands/tools.json', 'pipeline/blender/hands/handin.py'],
-              'commands': ['<blender 4.5.17> -b --python pipeline/blender/hands/build.py -- --out <take>/model', 'python3 pipeline/blender/hands/mirror.py <take>/model',
-                           'sh pipeline/blender/hands/render-tools.sh <blender 4.5.17> <tools take>', 'python3 pipeline/blender/hands/handin.py <take>/model <tools take, or -> <root> <served folder> <branch> <commit>'],
-              'files': files,
-              'hand': {k: right[k] for k in ('vertices', 'triangles', 'boxM', 'handBoxM', 'masks')}, 'bones': [b['name'] for b in right['bones']],
-              'tools': {k: v for k, v in tool_rec.items() if k != 'unit'}}
-    json.dump(record, open(os.path.join(root, 'src', 'hands', 'model.json'), 'w'), indent=1); open(os.path.join(root, 'src', 'hands', 'model.json'), 'a').write('\n')
-    print('HANDIN', json.dumps(files))
+    dump(skin, os.path.join(root, 'src', 'hands', 'skin.json'))
+    return {'note': NOTE, 'branch': branch, 'commit': commit, 'scripts': SCRIPTS,
+            'commands': ['<blender 4.5.17> -b --python pipeline/blender/hands/build.py -- --out <take>/model', 'python3 pipeline/blender/hands/mirror.py <take>/model',
+                         'python3 pipeline/blender/hands/handin.py <take>/model - <root> <served folder> <branch> <commit>'],
+            'files': files,
+            'hand': {k: right[k] for k in ('vertices', 'triangles', 'boxM', 'handBoxM', 'masks')}, 'bones': [b['name'] for b in right['bones']],
+            'tools': was.get('tools', {})}
+
+def tools_in(tools, root, under, served, config, branch, commit):
+    """The things: their files to where hands.build.toolModels names them, their sheets beside them, the folder's table, and what the drawing reads of them."""
+    build = config['hands']['build']; models = build.get('toolModels')
+    if not models: return {}
+    look = json.load(open(os.path.join(root, 'config', 'look.json')))['surfaces']
+    table_name = look['sheets']['tableFile']; known = look['byName']
+    rec = json.load(open(os.path.join(tools, 'tools.nodes.json')))
+    folders = {os.path.dirname(models[k]) for k in TOOL_FILES}
+    if len(folders) != 1: raise SystemExit('hands.build.toolModels names files in more than one folder: %s; the sheets and their table lie in one' % sorted(folders))
+    folder = os.path.join(under, folders.pop()); files = {}; things = {}; rows = []
+    for key, name in TOOL_FILES.items():
+        files[key] = put(os.path.join(tools, name + '.glb'), os.path.join(under, models[key]))
+        seen = read_glb(os.path.join(under, models[key]))
+        strange = [m for m in seen['materials'] if m not in known]
+        if strange: raise SystemExit('%s wears %s, which config/look.json (surfaces.byName) does not hold: the look draws nothing for a name it does not know' % (name, strange))
+        things[key] = seen
+        rows.append({'thing': key, 'file': os.path.basename(models[key]), 'nodes': seen['nodes'], 'materials': seen['materials'],
+                     'triangles': sum(rec[n]['triangles'] for n in seen['nodes']), 'bytes': files[key]['bytes']})
+    maps = {}; sheets = {}
+    for material, row in rec['maps'].items():
+        sheets[row['colour']] = put(os.path.join(tools, row['colour']), os.path.join(folder, row['colour']))
+        maps[material] = row
+    table = {'unit': rec['unit'],
+             'note': 'The table of the things the walker\'s hands hold: the files of this folder that pipeline/blender/hands/tools.py wrote on its bake branch (src/hands/model.json names the branch and its commit), and under maps the colour sheet of each material, by the material\'s name, as the look reads sheets (src/world/maps.ts). The two hands lie in this folder too and wear no sheet.',
+             'frame': 'metres, +y up. The machete: its length along -z (the hand\'s forward), its edge toward -y, its origin at the middle of the grip, where it is held. The sheath: the same axes, its origin at its mouth. The lantern: its origin at its top, where it hangs; its flame is a node of its own in the same file.',
+             'parts': rows, 'maps': maps}
+    dump(table, os.path.join(folder, table_name))
+    dump({'note': 'What the drawing (./built.ts) reads of the built things the hands hold, and nothing else: this file goes onto the page, its record ./model.json does not. Written by the hand-in script from each file\'s own bytes. No path of a file stands here: the paths are the config\'s, hands.build.toolModels.',
+          'frameNote': table['frame'] + ' boxM is the box of a file in that frame: its least and its greatest [x, y, z].',
+          'things': things}, os.path.join(root, 'src', 'hands', 'things.json'))
+    return {'branch': branch, 'commit': commit,
+            'commands': ['sh pipeline/blender/hands/render-tools.sh <blender 4.5.17> <tools take> --sheets <tools take>/model',
+                         'python3 pipeline/blender/hands/handin.py - <tools take>/model <root> <served folder> <branch> <commit>'],
+            'files': files, 'sheets': sheets, 'table': dict(facts(os.path.join(folder, table_name)), file=os.path.join(served, os.path.relpath(os.path.join(folder, table_name), under)).replace(os.sep, '/')),
+            'record': {k: v for k, v in rec.items() if k != 'unit'}}
+
+def main(hand, tools, root, served, branch, commit):
+    hand = None if hand == '-' else hand; tools = None if tools == '-' else tools
+    config = json.load(open(os.path.join(root, 'config', 'showcase.json'))); under = os.path.join(root, served)
+    path = os.path.join(root, 'src', 'hands', 'model.json'); was = json.load(open(path)) if os.path.exists(path) else {}
+    record = hand_in(hand, root, under, config['hands']['build']['models'], branch, commit, was) if hand else was
+    if not record: raise SystemExit('no record of the hands stands at %s, and no take of the hand was given' % path)
+    record['note'] = NOTE
+    if tools: record['tools'] = tools_in(tools, root, under, served, config, branch, commit)
+    dump(record, path)
+    print('HANDIN', json.dumps({'files': record['files'], 'tools': {k: record['tools'].get(k) for k in ('files', 'sheets', 'table')} if record.get('tools') else {}}))
 
 main(*sys.argv[1:7])
