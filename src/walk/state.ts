@@ -4,7 +4,7 @@ import { Stream } from '../core/random.ts';
 import type {
   Floor, Ground, HandName, MakeContext, Moving, Pose, PutBackContext, Shape, Stepped, System, TickContext, TickEvent, TickInputs, Vec3, WalkerPart, World, WorldState,
 } from './contract.ts';
-import { bottomOf, facing, gapTo, headingOf, inside, quatOfYaw, quatTimes, topOf, turned, yawOf } from './geometry.ts';
+import { bottomOf, facing, gapOrDepth, gapTo, headingOf, inside, quatOfYaw, quatTimes, topOf, turned, yawOf } from './geometry.ts';
 import type { WalkSources } from './sources.ts';
 import { actsFrom, play, startWalk, step as stepTable } from './step.ts';
 import { allActs, allBeats, allMechanisms, allSetBacks, allStates, buildWalkTable, outlineOf } from './table.ts';
@@ -141,12 +141,15 @@ export function standAt(floors: readonly Floor[], x: number, z: number, fromY: n
   return y < fromY - body.riseM - EPS_M && !best.fall ? null : y;
 }
 
-/** The solid that stops the body on its way from one point of the plan to the next, or null. One he already stands in lets him out. */
+/**
+ * The solid that stops the body on its way from one point of the plan to the next, or null. One he already stands
+ * in (a thing that came to stand where he is) lets him out and never further in.
+ */
 function stopOf(stops: readonly Shape[], from: readonly [number, number], to: readonly [number, number], floorY: number, body: Body): Shape | null {
   for (const s of stops) {
     if (topOf(s) <= floorY + body.riseM + EPS_M || bottomOf(s) >= floorY + body.headM) continue;
-    const gap = gapTo(s, to[0], to[1]);
-    if (gap < body.halfM && gap < gapTo(s, from[0], from[1])) return s;
+    const gap = gapOrDepth(s, to[0], to[1]);
+    if (gap < body.halfM && gap < gapOrDepth(s, from[0], from[1])) return s;
   }
   return null;
 }
