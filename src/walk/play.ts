@@ -87,7 +87,7 @@ function inRig(state: WorldState, p: Vec3): Vec3 {
 }
 
 /** Plays a list from its preset to its last step. */
-export function playList(world: World, list: InputList): Played {
+export function playList(world: World, list: InputList, endAtSetBack = false): Played {
   const hz = world.sources.config.clock.tickHz;
   const still = stillInputs(world);
   // What the walker holds from step to step: where the head looks, where the hands are, which hand is closed.
@@ -99,6 +99,8 @@ export function playList(world: World, list: InputList): Played {
   const given: TickInputs[] = [];
   const stood: Stood[] = [{ tick: first, at: state.walker.table.at }];
   const stands = (at: string): void => { if (at !== stood[stood.length - 1].at) stood.push({ tick: state.tick, at }); };
+  /** True once a set-back took the walker: with `endAtSetBack` the list ends at that tick (./setbacklists.ts looks for it). */
+  let taken = false;
   /** One tick. True when a set-back took the walker in it. */
   const tick = (inputs: TickInputs): boolean => {
     const r = stepState(world, state, inputs);
@@ -109,7 +111,9 @@ export function playList(world: World, list: InputList): Played {
     // A state he passed through inside the tick counts as stood in, at the tick the step ends in.
     for (const e of r.events) if (e.kind === 'table' && e.event.kind === 'moved') stands(e.event.to);
     stands(state.walker.table.at);
-    return r.events.some((e) => e.kind === 'setBack');
+    const back = r.events.some((e) => e.kind === 'setBack');
+    taken = taken || back;
+    return back;
   };
   const ticksOf = (seconds: number): number => Math.round(seconds * hz);
 
@@ -158,11 +162,12 @@ export function playList(world: World, list: InputList): Played {
       held.grip = { ...held.grip, [step.hand]: step.do === 'grip' };
       if (tick(held)) end = 'set back';
     } else if (step.do === 'wait') {
-      for (let n = ticksOf(step.seconds); n > 0; n -= 1) if (tick(held)) end = 'set back';
+      for (let n = ticksOf(step.seconds); n > 0 && !(endAtSetBack && taken); n -= 1) if (tick(held)) end = 'set back';
     } else {
       for (const inputs of step.inputs) if (tick(inputs)) end = 'set back';
     }
     steps.push({ do: step.do, ticks: state.tick - from, end });
+    if (endAtSetBack && taken) break;
   }
   const ticks = state.tick - first;
   return { state, ticks, seconds: ticks * world.tickSeconds, events, steps, inputs: given, stood };
