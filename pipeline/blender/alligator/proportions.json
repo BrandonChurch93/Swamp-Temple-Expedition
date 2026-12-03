@@ -52,8 +52,8 @@
     "bellyShare01": 0.45,
     "tailTipWidth01": 0.05,
     "scuteRoom01": 0.09,
-    "noseRound01": 0.035,
-    "noseSmall01": 0.18,
+    "noseRound01": 0.045,
+    "noseSmall01": 0.3,
     "tailTipTop01": 0.14,
     "tailEase": 2.0,
     "thinnest01": 0.02,
@@ -96,19 +96,19 @@
     "wider01": [
       [
         0,
-        1.25
+        1.4
       ],
       [
         0.2,
-        1.25
+        1.42
       ],
       [
         0.3,
-        1.12
+        1.22
       ],
       [
         0.6,
-        1.1
+        1.2
       ],
       [
         0.75,
@@ -136,7 +136,7 @@
     "browAhead01": -0.006,
     "browLong01": 0.062,
     "browWide01": 0.34,
-    "browTall01": 0.1,
+    "browTall01": 0.12,
     "tableRound": 7.0,
     "tableEase01": 0.08,
     "tableUnder01": 0.07,
@@ -148,7 +148,7 @@
       0.2,
       0.27
     ],
-    "eyeBall01": 0.056,
+    "eyeBall01": 0.07,
     "eyeSide01": 0.42,
     "eyeUp01": 0.5,
     "eyeLong": 1.5,
@@ -165,12 +165,12 @@
     "crestFrom01": 0.6,
     "oneCrestFrom01": 0.8,
     "to01": 0.985,
-    "alongCount": 40,
-    "rowsAcross": 8,
-    "rowsReach01": 0.62,
+    "alongCount": 30,
+    "rowsAcross": 6,
+    "rowsReach01": 0.74,
     "long01": 0.94,
     "wide01": 0.92,
-    "tall01": 0.045,
+    "tall01": 0.036,
     "crestTall01": 0.11,
     "tipCrestTall01": 0.05,
     "sink01": 0.25,
@@ -184,11 +184,11 @@
       0.325,
       0.345
     ],
-    "smallest01": 0.3,
+    "smallest01": 0.45,
     "growEase": 0.7,
-    "edgeTall01": 0.3,
-    "differ01": 0.5,
-    "gaps01": 0.12,
+    "edgeTall01": 0.45,
+    "differ01": 0.3,
+    "gaps01": 0.05,
     "shortest01": 0.8,
     "mix": [
       12.9898,
@@ -196,19 +196,19 @@
       37.719,
       43758.5453
     ],
-    "smallFoot01": 0.8,
+    "smallFoot01": 0.9,
     "sizeNote": "The lead's note of Dec 3, 2026, 10:04 AM MT: the scutes are not of one size. A plate of the back is tall01 of the body's height at its tallest: in the middle rows at the middle of the back; smallest01 of that at the neck and the hips, edgeTall01 of it in the outer rows, and each differs from its neighbour by up to differ01. Its footprint goes with its height, down to smallFoot01 of the room of its place, so that skin shows between the small ones.",
-    "padUp01": 0.5,
-    "padIn01": 0.16,
+    "padUp01": 0.62,
+    "padIn01": 0.1,
     "padNote": "A plate is a low slab with a keel on it (the lead's note of Dec 3, 2026, 10:04 AM MT, and the sheet: broad keeled plates that cover the back, not spikes): the slab stands padUp01 of the plate's height over the skin and is drawn in by padIn01 toward its middle; the builder's starting numbers, by eye beside the sheet.",
     "plateFrontTall01": 0.8,
-    "plateNote": "The lead's note of Dec 3, 2026, 10:50 AM MT, (b): broad keeled plates that cover the back, not spikes in even rows. A plate of the back carries a long low keel: its front end stands plateFrontTall01 of its rear end. The crest of the tail keeps ridgeFrontTall01: its plates lean back and stand as teeth, as the sheet has them. The builder's starting number, by eye beside the sheet."
+    "plateNote": "The lead's note of Dec 3, 2026, 10:50 AM MT, (b): broad keeled plates that cover the back, not spikes in even rows. A plate of the back carries a long low keel: its front end stands plateFrontTall01 of its rear end. The crest of the tail keeps ridgeFrontTall01: its plates lean back and stand as teeth, as the sheet has them. The builder's starting number, by eye beside the sheet. After the lead's note of Dec 3, 2026, 12:44 PM MT: fewer and broader plates (alongCount, rowsAcross), reaching farther down the flank (rowsReach01), lower, nearer one size and with fewer gaps, so that they read as a cover of plates."
   },
   "legs": {
     "note": "The four legs, each in three parts on pivots: the upper leg, the lower leg, and the foot with its toes (five before, four behind, as an alligator has). They stand as on the sheet: the upper part out from the flank (frontStance.upper and hindStance.upper: out, up and back, as shares of the leg's length), the lower part down from the elbow or the knee to the ground (lower: out and back), the foot flat on the ground and turned out by footTurnDeg, the toes spread. Where a leg stands is a share of the trunk (from headTo01 to trunkTo01 of sheet.json, measured); the lengths, the thickness and the stance are the builder's starting numbers, read off the sheet by eye, STATED: the stance of the legs is not measured on the sheet (its lower edge does not stand clear of the mud).",
-    "frontLong01": 0.165,
-    "hindLong01": 0.185,
-    "thick01": 0.7,
+    "frontLong01": 0.2,
+    "hindLong01": 0.22,
+    "thick01": 0.56,
     "footLong01": 0.05,
     "footWide01": 0.05,
     "around": 14,
@@ -236,33 +236,33 @@
       0.88
     ],
     "toesAcross01": 0.8,
-    "toeLong01": 0.046,
+    "toeLong01": 0.06,
     "toeInFoot01": 0.3,
-    "toeSpread01": 0.95,
+    "toeSpread01": 1.1,
     "toeThick01": 1.1,
     "clawThick01": 0.1,
     "frontStance": {
       "upper": [
-        0.42,
-        0.3,
-        0.28
+        0.36,
+        0.4,
+        0.42
       ],
       "lower": [
-        0.14,
-        -0.4
+        0.16,
+        -0.46
       ],
       "footTurnDeg": 30,
       "thick01": 1.0
     },
     "hindStance": {
       "upper": [
-        0.4,
-        0.2,
-        -0.26
+        0.36,
+        0.3,
+        -0.36
       ],
       "lower": [
-        0.12,
-        0.18
+        0.14,
+        0.3
       ],
       "footTurnDeg": 35,
       "thick01": 0.74
@@ -286,7 +286,7 @@
     "bendRound01": 0.4,
     "steepLeast": 0.2,
     "stanceNote": "thick01 in a stance: the leg's thickness as a share of thick01 of the body's height where it stands (the builder's starting number, by eye beside the sheet: the hind leg is not as much thicker than the front one as the hips are taller than the shoulders).",
-    "longNote": "The lead's note of Dec 3, 2026, 10:50 AM MT, (a): the elbow stands high on the sheet, the limbs are longer, the toes round. frontLong01 and hindLong01, thick01, the upper parts' rise in the two stances, toeLong01 and toeThick01 are raised for it; the builder's starting numbers, by eye beside the sheet."
+    "longNote": "The lead's note of Dec 3, 2026, 10:50 AM MT, (a): the elbow stands high on the sheet, the limbs are longer, the toes round. frontLong01 and hindLong01, thick01, the upper parts' rise in the two stances, toeLong01 and toeThick01 are raised for it; the builder's starting numbers, by eye beside the sheet. Raised again after the lead's note of Dec 3, 2026, 12:44 PM MT (the mends past their first steps): longer and leaner legs, the elbow higher and farther back, the knee farther forward, longer toes spread wider."
   },
   "uv": {
     "note": "The skin's UVs count in tiles of its sheets (the look's src/world/maps.ts: every sheet tiles, and the mesh's TEXCOORD_0 counts in tiles; the sheet is found by the material's name in the table of the model's folder). u runs along the animal, v round it. tileM: the size of one tile of the hide's sheet on the body, along and round, in metres, as sheets.py says it in sheets.json (pipeline/generated/alligator/ on agent/creatures). Round the body v counts by the metre along the skin, read off the rings the skin is built of, from the middle of the back down both sides alike, so that a scale is as wide as it is long on the head as on the trunk and the two sides meet on the belly with no seam (the lead's note of Dec 3, 2026, 10:50 AM MT: the scales were drawn out long on the top of the head and on the toes). stripAlongTiles and stripAroundTiles: the tiles along and round a leg, a whole count round it; stripStep moves each leg to a stretch of the sheet of its own. A toe counts by its own length and girth; toeApart moves each toe on along the sheet by that many of its lengths. drawnOutOver: from how many times as long as wide a tile counts as drawn out in the script's own count. The take 12b8d03 has the older layout, one unwrap of the whole animal inside the square.",
@@ -387,7 +387,7 @@
   "jaw": {
     "note": "The lower jaw, a piece of its own on its hinge, and the teeth. The head is cut along the line of the mouth from the nose to the hinge; the hinge lies at hingeOfHead01 of the head's length (headTo01 of sheet.json, measured). The upper jaw is the wider, as an alligator's is: its teeth show beside the lower jaw; the lower teeth stand inside its edge and show when the jaw opens. The builder's starting numbers, STATED. The line of the mouth rises from mouth01 of the head's height at the nose to mouthBack01 at the hinge. Behind the hinge the jaw runs on tuck01 of the length inside the throat, shrunk to tuckShrink01, so that no gap opens at its end.",
     "hingeOfHead01": 0.8,
-    "mouth01": 0.35,
+    "mouth01": 0.42,
     "gap01": 0.007,
     "narrow01": 0.9,
     "from01": 0.02,
@@ -401,7 +401,7 @@
     "toothWide01": 0.025,
     "toothInside01": 0.2,
     "lowerToothTall01": 0.7,
-    "mouthBack01": 0.62,
+    "mouthBack01": 0.66,
     "mouthEase": 2.2,
     "tuck01": 0.014,
     "tuckShrink01": 0.9
@@ -438,7 +438,7 @@
         "from01": 0.226,
         "to01": 0.3,
         "count": 3,
-        "deep01": 0.13,
+        "deep01": 0.17,
         "ease": 0.5,
         "sharp": 1.0,
         "lowOnly": true,
@@ -448,8 +448,8 @@
         "what": "the flank, between the legs",
         "from01": 0.31,
         "to01": 0.57,
-        "count": 8,
-        "deep01": 0.085,
+        "count": 6,
+        "deep01": 0.12,
         "ease": 0.4,
         "sharp": 1.0,
         "lowOnly": false,
