@@ -7,7 +7,7 @@ import { bottomOf, gapOrDepth, topOf } from '../../src/walk/geometry.ts';
 import { add, bodyTurn, dist, distFlat, dot, len, mix3, sub, turned } from '../../src/creatures/math.ts';
 import { alligatorNumbers, bedUnder, eyesOf, onLine, piecesOf, type Animal } from '../../src/creatures/alligator/rig.ts';
 import { SPIDER_PARTS, drawing as spiderDrawing } from '../../src/creatures/spider/draw.ts';
-import { CORNERS, PAIRS, bodyBoxes, fangsOf, floorUnder, spiderNumbers, spiderPose, type SpiderSlot } from '../../src/creatures/spider/rig.ts';
+import { CORNERS, PAIRS, SIDES, bodyBoxes, fangsOf, floorUnder, spiderNumbers, spiderPose, type SpiderSlot } from '../../src/creatures/spider/rig.ts';
 import { sources, type Tick } from './hall.ts';
 
 export interface Limits { footSlideMaxMm: number; legReachMissMaxMm: number; jointPastLimitMaxDegrees: number; throughFloorOrBodyMaxMm: number; sameFrameDraws: number }
@@ -252,6 +252,133 @@ export function fangsShownFaults(world: World, ticks: readonly (SpiderTick & { e
     }
   }
   return out;
+}
+
+/**
+ * A hold is alive (kit/03-METHOD.md, The creatures, point 2 of the list): over ticks that follow each other in one
+ * held pose neither the body nor a fang stands still over three ticks (a swing that turns may give the same figure
+ * twice, never three times), and the two fangs do not turn as one.
+ */
+export function holdLifeFaults(world: World, ticks: readonly SpiderTick[]): string[] {
+  const out: string[] = [];
+  const follows = (i: number): boolean => ticks[i].tick === ticks[i - 1].tick + 1 && ticks[i].spider.action === ticks[i - 1].spider.action && ticks[i].spider.since === ticks[i - 1].spider.since;
+  let apart = false;
+  let threes = 0;
+  for (let i = 2; i < ticks.length; i += 1) {
+    if (!follows(i) || !follows(i - 1)) continue;
+    const t = ticks[i];
+    const [a, b, c] = [ticks[i - 2], ticks[i - 1], t].map((at) => spiderPose(at.spider, at.tick, world));
+    threes += 1;
+    const same = (x: readonly number[], y: readonly number[]): boolean => x.every((v, k) => v === y[k]);
+    if (same(a.p, b.p) && same(b.p, c.p) && same(a.q, b.q) && same(b.q, c.q)) out.push(`tick ${t.tick} (${t.spider.action}): the body holds stock-still`);
+    c.fangDeg.forEach((deg, side) => {
+      if (deg === a.fangDeg[side] && deg === b.fangDeg[side]) out.push(`tick ${t.tick} (${t.spider.action}): fang ${side} holds stock-still`);
+    });
+    if (c.fangDeg.some((deg) => deg !== c.fangDeg[0])) apart = true;
+  }
+  if (threes > 0 && !apart) out.push('the two fangs turn as one through the whole hold');
+  return out;
+}
+
+/** Less than this is no start of a leg, only the last figure of the sum: the tests' own. */
+const STARTS_M = 1e-9;
+
+/**
+ * No mirror and no unison (kit/03-METHOD.md, The creatures, point 1 of the list): in every change of pose, a leg
+ * and the leg across from it start at different ticks, and so do two legs that stand next to each other on a
+ * side. What a leg is asked is read from the pose: in the drop where its tip hangs in the body's own frame, on the
+ * floor how far it is lifted and where it is held. A leg that the change does not move is not counted.
+ */
+export function unisonFaults(world: World, ticks: readonly SpiderTick[]): string[] {
+  const out: string[] = [];
+  const asked = (slot: SpiderSlot, tick: number): number[][] => {
+    const pose = spiderPose(slot, tick, world);
+    if (slot.action !== 'drop') return pose.legs.map((_, leg) => [pose.carry.lift[leg], ...pose.carry.held[leg]]);
+    const back: Quat = [-pose.q[0], -pose.q[1], -pose.q[2], pose.q[3]];
+    return pose.legs.map((leg) => turned(back, sub(leg.tip, pose.p)));
+  };
+  ticks.forEach((first, i) => {
+    if (i > 0 && ticks[i - 1].spider.action === first.spider.action && ticks[i - 1].spider.since === first.spider.since) return;
+    // The landing starts no leg: the letting down of the drop goes on into it, and `touchFaults` looks at how it ends.
+    if (first.spider.action === 'land') return;
+    let lasts = 1;
+    while (i + lasts < ticks.length && ticks[i + lasts].spider.action === first.spider.action && ticks[i + lasts].spider.since === first.spider.since) lasts += 1;
+    // The tick at which each leg starts into this change, for as long as the action runs; -1 for a leg it does not move.
+    const starts = new Array<number>(SIDES * PAIRS).fill(-1);
+    let before = asked(first.spider, first.spider.since);
+    for (let d = 1; d <= first.tick - first.spider.since + lasts - 1; d += 1) {
+      const now = asked(first.spider, first.spider.since + d);
+      now.forEach((way, leg) => {
+        if (starts[leg] < 0 && way.some((x, k) => Math.abs(x - before[leg][k]) > STARTS_M)) starts[leg] = d;
+      });
+      before = now;
+    }
+    for (let leg = 0; leg < SIDES * PAIRS; leg += 1) {
+      const across = leg + PAIRS;
+      const next = leg + 1;
+      if (across < SIDES * PAIRS && starts[leg] >= 0 && starts[leg] === starts[across]) out.push(`tick ${first.spider.since} (${first.spider.action}): legs ${leg} and ${across} start together, as a mirror`);
+      if (next % PAIRS !== 0 && starts[leg] >= 0 && starts[leg] === starts[next]) out.push(`tick ${first.spider.since} (${first.spider.action}): legs ${leg} and ${next} start together, in unison`);
+    }
+  });
+  return out;
+}
+
+/**
+ * The landing is no mirror and no unison either (the same point of the list): a foot and the foot across from it
+ * touch the floor at different ticks, and so do two feet next to each other on a side.
+ */
+export function touchFaults(world: World, ticks: readonly SpiderTick[]): string[] {
+  const out: string[] = [];
+  const touches = new Array<number>(SIDES * PAIRS).fill(-1);
+  for (const t of ticks) {
+    if (t.spider.action === 'webs') continue;
+    spiderPose(t.spider, t.tick, world).legs.forEach((leg, k) => {
+      if (touches[k] < 0 && leg.planted) touches[k] = t.tick;
+    });
+    if (touches.every((tick) => tick >= 0)) break;
+  }
+  for (let leg = 0; leg < SIDES * PAIRS; leg += 1) {
+    if (touches[leg] < 0) out.push(`the foot of leg ${leg} never touches the floor`);
+    for (const other of [leg + PAIRS, (leg + 1) % PAIRS === 0 ? -1 : leg + 1]) {
+      if (other >= 0 && other < SIDES * PAIRS && touches[leg] >= 0 && touches[leg] === touches[other]) out.push(`tick ${touches[leg]}: the feet of legs ${leg} and ${other} touch the floor together`);
+    }
+  }
+  return out;
+}
+
+/** A leg that has swung past its place is at rest again when it is back within this share of how far it swung: the tests' own. */
+const REST_SHARE = 0.25;
+
+/**
+ * Follow-through (kit/03-METHOD.md, The creatures, point 3 of the list): in a rear that runs its whole length each
+ * raised leg comes to its place, swings past it after the body has risen, and is back at rest there by the end.
+ * Read from how far the pose lifts each leg (1 is its place). A rear that is cut short is not counted; the
+ * number of rears looked at is handed back with the faults.
+ */
+export function followFaults(world: World, ticks: readonly SpiderTick[]): { faults: string[]; rears: number } {
+  const n = spiderNumbers(world);
+  const faults: string[] = [];
+  let rears = 0;
+  ticks.forEach((first, i) => {
+    if (first.spider.action !== 'rear' || first.tick !== first.spider.since) return;
+    const run = ticks.slice(i).filter((t) => t.spider.action === 'rear' && t.spider.since === first.spider.since);
+    if (run.length < n.rearTicks) return;
+    rears += 1;
+    const lifts = run.map((t) => spiderPose(t.spider, t.tick, world).carry.lift);
+    for (let leg = 0; leg < SIDES * PAIRS; leg += 1) {
+      const last = lifts[lifts.length - 1][leg];
+      if (!(last > 0)) continue;
+      let past = 0;
+      let at = -1;
+      lifts.forEach((lift, d) => {
+        if (lift[leg] - 1 > past) { past = lift[leg] - 1; at = d; }
+      });
+      if (!(past > 0)) faults.push(`tick ${first.tick} (rear): leg ${leg} never swings past its place`);
+      else if (at < n.rearRiseTicks) faults.push(`tick ${first.tick} (rear): leg ${leg} is furthest past its place ${at} ticks in, before the body has risen`);
+      else if (Math.abs(last - 1) > past * REST_SHARE) faults.push(`tick ${first.tick} (rear): leg ${leg} has not come back to rest by the end of the rear`);
+    }
+  });
+  return { faults, rears };
 }
 
 /** The same tick draws the same frame: a part of the state drawn over and over at its tick gives one list, to the last figure. */

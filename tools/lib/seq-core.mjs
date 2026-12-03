@@ -25,6 +25,26 @@ export function seqSettings(config) {
   };
 }
 
+/** What `npm run seq -- --motion` reads of the config beside seqSettings: the name of the clip's file and of a trial's. */
+export function motionSettings(config) {
+  const m = config?.tools?.seq?.motion ?? {};
+  const wrong = [];
+  if (typeof m.file !== 'string' || typeof config?.export?.files?.[m.file] !== 'string') wrong.push('tools.seq.motion.file (a key of export.files)');
+  if (typeof m.trialFile !== 'string' || !m.trialFile) wrong.push('tools.seq.motion.trialFile');
+  if (wrong.length) throw new Error(`config/showcase.json does not hold ${wrong.join(', ')}`);
+  return { pattern: config.export.files[m.file], trialFile: m.trialFile };
+}
+
+/**
+ * The plan of a motion clip: one run, every frame of the take from its first to its last, and the areas the
+ * take enters beside it. Nothing is cut and nothing is seen twice.
+ */
+export function motionPlan({ settings, entries, takeFrames }) {
+  if (!Number.isInteger(takeFrames) || takeFrames < 1) throw new Error(`the take names no whole number of frames (${JSON.stringify(takeFrames)}): a motion clip is the take from its first frame to its last`);
+  const areas = entries.map((e) => e.unit);
+  return { runs: [{ unit: null, areas, ...runOf({ from: 0, count: takeFrames, takeFrames }) }], frames: takeFrames, seconds: takeFrames / settings.fps, standIn: false, notEntered: [], shared: [] };
+}
+
 /** The areas of the route in their order: each unit of `units` that is one area of its own, the first unit that names that area. */
 export function routeAreas(config) {
   const seen = new Set(); const out = [];
@@ -137,16 +157,17 @@ export function runOf({ from = 0, count, takeFrames }) {
 /**
  * The plan of the preview of the blockout walk. `entries` is the list { unit, tick }: the tick at which the
  * walker of the take first stands in each area, as the walk reports it. Each area gets `secondsPerArea` from
- * that tick, in the order of the route. Without `entries` (no walk yet) the runs follow one another from
+ * that tick, in the order of the route, and ends sooner where the walker enters the next area sooner (`short`
+ * names each such part: { unit, next, frames, seconds, askedSeconds }). Without `entries` (no walk yet) the runs follow one another from
  * frame 0 of the take, and the plan says that it is a stand-in. The preview wants every area of the route
  * (`whole`, as step 7 has it); a check of a take that walks a part of the route (`whole: false`) plans the
- * areas the take enters and names the rest. Returns { runs, frames, seconds, standIn, notEntered, shared }
+ * areas the take enters and names the rest. Returns { runs, frames, seconds, askedSeconds, standIn, notEntered, short, shared }
  * (`shared`: see sharedFrames).
  */
 export function blockoutPlan({ settings, areas, entries = null, takeFrames = null, secondsPerArea = settings.secondsPerArea, whole = true }) {
   const count = Math.round(secondsPerArea * settings.fps);
   if (!(count >= 1)) throw new Error(`${secondsPerArea} s in an area is less than one frame`);
-  const runs = []; const notEntered = [];
+  const runs = []; const notEntered = []; const short = [];
   if (entries === null) {
     areas.forEach((area, i) => runs.push({ unit: area.unit, ...runOf({ from: i * count, count, takeFrames }) }));
   } else {
@@ -156,6 +177,7 @@ export function blockoutPlan({ settings, areas, entries = null, takeFrames = nul
     if (strange.length) throw new Error(`the walk's file names an area that is no area of the route (units): ${strange.join(', ')}`);
     notEntered.push(...missing);
     let before = -1;
+    const entered = [];
     for (const area of areas) {
       const entry = entries.find((e) => e.unit === area.unit);
       if (!entry) continue;
@@ -163,17 +185,27 @@ export function blockoutPlan({ settings, areas, entries = null, takeFrames = nul
       if (entry.tick < before) throw new Error(`the walker enters ${area.unit} at tick ${entry.tick}, before the area ahead of it on the route (tick ${before})`);
       before = entry.tick;
       // The first frame at or after the tick: a frame lands on a whole tick (clock.tickHz over clock.captureFps).
-      runs.push({ unit: area.unit, tick: entry.tick, ...runOf({ from: Math.ceil(entry.tick / settings.ticksPerFrame), count, takeFrames }) });
+      entered.push({ unit: area.unit, tick: entry.tick, from: Math.ceil(entry.tick / settings.ticksPerFrame) });
     }
+    entered.forEach((part, i) => {
+      // A part ends where the next area's part begins in the take: every frame of the preview is one tick of the
+      // take, in the take's order, drawn once (the lead's ruling of Dec 3, 2026). A part that comes out shorter
+      // than the seconds asked is named in `short`; nothing is padded. A part with no frame left is no run.
+      const next = entered[i + 1] ?? null;
+      const frames = next ? Math.min(count, next.from - part.from) : count;
+      if (frames < count) short.push({ unit: part.unit, next: next.unit, frames, seconds: frames / settings.fps, askedSeconds: count / settings.fps });
+      if (frames >= 1) runs.push({ unit: part.unit, tick: part.tick, ...runOf({ from: part.from, count: frames, takeFrames }) });
+    });
   }
   if (!runs.length) throw new Error('the walk\'s file enters no area of the route');
-  return { runs, frames: runs.length * count, seconds: runs.length * count / settings.fps, standIn: entries === null, notEntered, shared: sharedFrames(runs) };
+  const frames = runs.reduce((sum, run) => sum + run.count, 0);
+  return { runs, frames, seconds: frames / settings.fps, askedSeconds: count / settings.fps, standIn: entries === null, notEntered, short, shared: sharedFrames(runs) };
 }
 
 /**
- * Where a run reaches into the run after it: the walker entered the next area sooner than the seconds an area
- * is given, so those frames of the take stand in both runs and are seen twice. Returns [{ unit, next, frames }];
- * empty where no frame is shared. Nothing is cut here: the tool says it, and the plan stays as step 7 has it.
+ * Where a run reaches into the run after it, so that frames of the take stand in both runs and would be seen
+ * twice. Returns [{ unit, next, frames }]; empty where no frame is shared. The plan of the blockout preview ends
+ * each part where the next begins, so its own answer here is always empty: the tool holds it to that.
  */
 /**
  * The figure the disk rule (work.freeDiskGb) is held to. Without the flag it is the machine's own, read where the run
