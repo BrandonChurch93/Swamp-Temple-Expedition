@@ -1,0 +1,63 @@
+// Area 6, the hall of roots. Sources: kit/02-SUBJECT.md, The route (area 6), Mechanisms, Creatures, How danger works;
+// world/layout.json, area 6, path and obstacles; creatures.spider, creatures.small; danger.causes; settled SP8.
+import type { AreaBuilder } from '../table.ts';
+
+export function roots(b: AreaBuilder): void {
+  const machete = b.tool('machete');
+  const lantern = b.tool('lantern');
+  const spider = b.creature('spider');
+
+  const curtains = b.state('curtains', 'at the near end, the roots hanging over the murals');
+  const murals = b.state('murals', 'the roots cut, the murals uncovered', { at: curtains });
+  const thin = b.state('thin', 'before the thin roots across the hall');
+  const webs = b.state('webs', 'before the webs at the far end');
+  const cutWebs = b.state('cutWebs', 'at the cut webs, the spider whole and up in them', { at: webs });
+  const rears = b.state('rears', 'backed to the near end, the spider reared before a strike', { at: curtains });
+  const opening = b.state('opening', 'stepped back, the strike past', { at: curtains });
+  const fallen = b.state('fallen', 'the spider fallen', { at: curtains });
+  const far = b.state('far', 'through the cut webs, at the way on');
+  const backInLogRun = b.state('backInLogRun', 'walked back into the far end of the log run, past the logs', { room: 'logrun', at: b.earlier('logrun', 'past') });
+
+  const into = b.act(b.earlier('logrun', 'past'), 'walk', curtains);
+  const cutRoots = b.act(curtains, 'cut', murals, { thing: 'roots', needs: { inHand: [machete] } });
+  const light = b.act(murals, 'light', murals, { thing: 'murals', needs: { inHand: [lantern] } });
+  const on = b.act(murals, 'walk', thin);
+  const pass = b.act(curtains, 'walk', thin);
+  const cutThin = b.act(thin, 'cut', webs, { thing: 'thin roots', needs: { inHand: [machete] } });
+  const cutInto = b.act(webs, 'cut', cutWebs, { thing: 'webs', needs: { inHand: [machete] } });
+  const back = b.act(cutWebs, 'back', rears);
+  const stepBack = b.act(rears, 'step back', opening);
+  const flinch = b.act(rears, 'light', rears, { thing: spider, needs: { inHand: [lantern] } });
+  const hit = b.act(opening, 'hit', rears, { thing: spider, needs: { inHand: [machete] }, hits: spider, toWhenDown: fallen });
+  const through = b.act(fallen, 'walk', far);
+  b.act(murals, 'walk back', backInLogRun);
+  b.act(backInLogRun, 'walk', murals);
+  // The outline hits until the spider falls: the most hits the config gives; the step leaves the fight at the count the seed draws.
+  b.outline(into, cutRoots, light, on, cutThin, cutInto, back);
+  b.fight(stepBack, hit, spider);
+  b.outline(through);
+
+  const strike = b.setBack([rears, opening], cutWebs);
+  b.mechanism('Root curtains over the murals', [cutRoots], 'the roots fall; the murals show the order of the rings');
+  b.mechanism('Webs and the spider\'s drop', [cutInto], 'the webs are cut into; the spider drops out of them');
+  b.mechanism('Flash and set-back', strike, 'the picture flashes; the walker stands at the cut webs; the spider is whole and up in the webs again; hits landed before do not count; what was cut stays cut');
+  b.mechanism('Small reactions', [cutRoots, pass], 'the bats burst out, once');
+
+  // The bats: the burst, once, and from then on one bat now and then, in the hall here and in the log run.
+  const bats = {
+    point: '23', ruled: false,
+    reading: 'ruled, on the line named here: the burst comes at the first cut into the hanging roots at the near end or as the walker passes them, whichever comes first, and after it one bat now and then crosses high up, in the hall of roots or the log run. Open is only how many, their paths and the timing, which stay the builder\'s',
+    where: ['- The bats live in the vault of the hall of roots'],
+  };
+  b.small('bats', cutRoots, bats, 'They burst out once');
+  b.small('bats', pass, bats, 'They burst out once');
+  // From the burst on, whenever the walker is there: the states of the hall after it, and the walk back into the log run.
+  for (const state of [murals, thin, webs, cutWebs, fallen, far, backInLogRun]) b.small('bats', state, bats, 'one bat now and then crosses high up');
+  b.small('insects', light);
+  b.beat(spider, 'drops out of the webs', cutWebs);
+  b.beat(spider, 'comes up the hall after the walker', back);
+  b.beat(spider, 'rears before each strike', rears);
+  b.beat(spider, 'strikes', stepBack);
+  b.beat(spider, 'flinches from lantern light', flinch);
+  b.beat(spider, 'falls after the last hit', fallen);
+}

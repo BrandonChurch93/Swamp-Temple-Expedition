@@ -12,7 +12,10 @@
 //   ctx.size(path)            its size in bytes, or null
 //   ctx.run(cmd, args)        runs a command in the repo; { code, out }
 //   ctx.list(dir)             every file under a folder, as paths from the repo's root
+//   ctx.bytes(path, n)        the first n bytes of a file, or null (the size of a picture is read from them)
 import { thingsOf } from './things.mjs';
+import { pngSize } from './png.mjs';
+import { checkCut, cuesText, gridMap, keptListText } from './cut-core.mjs';
 
 export const PASS = 'pass';
 export const FAIL = 'fail';
@@ -320,7 +323,90 @@ const machineAlways = [
   { line: 'machine check: no tracked file over `repo.maxFileMb`', run: checkFileSizes },
 ];
 
-export const CHECKS = { 0: { gate: phase0, machine: machine0 } };
+// ---- Phase 1 ----------------------------------------------------------------------------------
+
+const CUT_LIST = 'cut/CUTLIST.json';
+const CUT_WORDS = 'cut/CUES.md';
+const CUT_MAP = 'cut/MAP.json';
+const escapeRe = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+/** The cut list as it stands in the repo, checked: { got: {problems, checked}, stale } or { missing }. */
+export function readCutFor(ctx) {
+  const text = ctx.read(CUT_LIST);
+  if (text === null) return { missing: `${CUT_LIST} does not exist yet` };
+  let list;
+  try { list = JSON.parse(text); } catch (error) { return { got: { problems: [`${CUT_LIST} is not JSON: ${short(error.message, 60)}`], checked: null }, stale: [] }; }
+  const mapText = ctx.read(CUT_MAP);
+  const got = checkCut(list, {
+    config: ctx.config,
+    brief: ctx.read('kit/01-BRIEF.md') || '',
+    map: mapText ? JSON.parse(mapText) : gridMap(ctx.config),
+    pictureSize: (id) => { const key = ctx.config.keys[id]; const head = key && ctx.bytes ? ctx.bytes(key.file, 33) : null; const size = head ? pngSize(head) : null; return size ? { width: size.width, height: size.height } : null; },
+  });
+  const stale = [];
+  if (got.checked) {
+    if (keptListText(list, got.checked) !== text) stale.push(CUT_LIST);
+    if (ctx.read(CUT_WORDS) !== cuesText(got.checked, ctx.config)) stale.push(CUT_WORDS);
+  }
+  return { got, stale };
+}
+
+/** The line of the Session log that says the rough cut went out with a delivered status, with its measured length. */
+export function roughCutLine(ctx) {
+  const name = new RegExp(escapeRe(ctx.config.export.files.previewRoughCut).replace('<NN>', '\\d{2}'));
+  const row = logged(section(ctx.read('kit/PROGRESS.md') || '', 'Session log'), [name, 'attached', 'delivered', 'status', 'MEASURED', /\d+(\.\d+)? seconds/]);
+  return row ? { row, file: row.match(name)[0], seconds: Number(row.match(/(\d+(?:\.\d+)?) seconds/)[1]) } : null;
+}
+
+/** The lines of the Session log that say the question for the prompt text was asked. */
+export function promptQuestionLines(ctx) {
+  const need = ['the question for the prompt text asked', 'Decision needed:', 'FOR THE MANAGER:'];
+  return section(ctx.read('kit/PROGRESS.md') || '', 'Session log').split('\n').filter((r) => need.every((w) => r.includes(w)));
+}
+
+const phase1 = [
+  { match: /the state table tests of step 2 green/, run(ctx) {
+    const files = ctx.list('src/walk').filter((f) => /\.test\.ts$/.test(f)).sort();
+    if (files.length === 0) return notThere('no test file of the state table exists yet (src/walk/*.test.ts)');
+    if (!ctx.exists('node_modules/vitest')) return notThere('vitest is not installed: run npm ci');
+    const got = ctx.run('npx', ['vitest', 'run', ...files]);
+    const text = String(got.out).replace(/\u001b\[[0-9;]*m/g, '');
+    if (ctx.keep) ctx.keep('walk-tests.txt', text);
+    const tests = (text.match(/\n\s*Tests\s+(.+)/) || [])[1];
+    const what = `${files.length} file(s) under src/walk: ${tests ? `tests ${short(tests, 40)}` : short(text.trim().split('\n').slice(-1)[0] || 'no output', 90)}`;
+    return got.code === 0 ? pass(what) : fail(`ended ${got.code}; ${what}`);
+  } },
+  { match: /the cut list adds up to at most `film\.bodySeconds` and names a picture for every shot/, run(ctx) {
+    const cut = readCutFor(ctx);
+    if (cut.missing) return notThere(cut.missing);
+    const { problems, checked } = cut.got;
+    // The two points this gate line names are told first: the length of the body, and a picture for every shot.
+    const own = problems.find((p) => /over film\.bodySeconds|no picture|picture of keys/.test(p));
+    if (problems.length) return fail(`${problems.length} fault(s) in ${CUT_LIST}, ${own ? 'among them' : 'the first'}: ${short(own || problems[0], 110)}`);
+    if (cut.stale.length) return fail(`not as the shots now stand: ${cut.stale.join(', ')} (npm run cut -- --keep)`);
+    const pictures = new Set(checked.shots.map((s) => s.picture)).size;
+    return pass(`${checked.shots.length} shots in ${checked.body.bars} bars add up to ${checked.body.seconds} s of at most ${checked.body.atMostSeconds}; every shot names a picture of keys (${pictures} pictures); ${CUT_WORDS} is as the shots stand`);
+  } },
+  { match: /the rough cut is attached to a delivered status, with its measured length/, run(ctx) {
+    const line = roughCutLine(ctx);
+    if (!line) return fail(`the Session log of kit/PROGRESS.md holds no line with the rough cut's file name ("${ctx.config.export.files.previewRoughCut}"), the words "attached", "delivered", "status" and "MEASURED", and its length as "<number> seconds"`);
+    const frame = 1 / ctx.config.film.fps;
+    if (line.seconds > ctx.config.film.bodySeconds + frame) return fail(`the rough cut logged is ${line.seconds} s long, over film.bodySeconds (${ctx.config.film.bodySeconds})`);
+    const cut = readCutFor(ctx);
+    const body = cut.got && cut.got.checked ? cut.got.checked.body.seconds : null;
+    if (body === null) return fail(`the rough cut is logged (${line.seconds} s), and ${CUT_LIST} does not stand, so its length cannot be held against the list`);
+    if (Math.abs(line.seconds - body) > frame) return fail(`the rough cut logged is ${line.seconds} s long and the cut list is ${body} s: the rough cut is not of this list`);
+    return pass(`logged: "${short(line.row.replace(/^- /, ''), 120)}"; ${line.seconds} s, as the cut list (${body} s)`);
+  } },
+  { match: /the question for the prompt text asked once/, run(ctx) {
+    const rows = promptQuestionLines(ctx);
+    if (rows.length === 0) return fail('the Session log of kit/PROGRESS.md holds no line with the words "the question for the prompt text asked", "Decision needed:" and "FOR THE MANAGER:"');
+    if (rows.length > 1) return fail(`the Session log of kit/PROGRESS.md holds ${rows.length} such lines: the question is asked once`);
+    return pass(`asked once; logged: "${short(rows[0].replace(/^- /, ''), 120)}"`);
+  } },
+];
+
+export const CHECKS = { 0: { gate: phase0, machine: machine0 }, 1: { gate: phase1, machine: machineAlways } };
 
 /** Runs the gate of one phase. Returns { phase, name, results: [{ line, status, evidence }], pass, exitCode }. */
 export function runGate(ctx, phase) {

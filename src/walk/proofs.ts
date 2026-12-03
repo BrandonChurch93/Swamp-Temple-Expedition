@@ -1,0 +1,313 @@
+// The proofs of the walk's table (kit/08-BUILD-ORDER.md, Phase 1, step 2), by program, with no drawing.
+// Each proof takes a table and gives back what is wrong with it, in words; an empty list is a pass.
+// The tests run them on the real table and on broken copies of it.
+import { HAND_VERBS, hitsToFall, messagesShowing, play, startWalk, step } from './step.ts';
+import { allActs, allSetBacks, allStates, outlineOf } from './table.ts';
+import type { ActRow, Input, WalkTable, Walker } from './types.ts';
+
+const withWalker = (w: Walker, tool: string) => w.tools[tool] === 'hand' || w.tools[tool] === 'rides';
+
+const keyOf = (w: Walker) => JSON.stringify([w.at, w.tools, w.seconds, w.lies, w.hits, w.fight]);
+
+/** For every creature that takes hits: one fight number for each count the seed can draw. */
+function fightsToTry(table: WalkTable, seed: number): number[] {
+  const fights = new Set<number>([0]);
+  for (const [creature, range] of Object.entries(table.numbers.hitsToFall)) {
+    for (let need = range.min; need <= range.max; need += 1) {
+      for (let fight = 0; fight < 4096; fight += 1) {
+        if (hitsToFall(table, { at: '', tools: {}, seconds: {}, lies: {}, hits: 0, fight, seed }, creature) === need) { fights.add(fight); break; }
+      }
+    }
+  }
+  return [...fights];
+}
+
+export interface Explored {
+  /** Every state of the walk the inputs can bring about, by its key. */
+  walkers: Map<string, Walker>;
+  /** For each key: the keys one input leads to, with the row taken, if the input was a row. */
+  next: Map<string, { key: string; act?: string }[]>;
+}
+
+/**
+ * Every state of the walk that any list of inputs can bring about from the first state: every row,
+ * every input of the hands on every tool, and waits of both of the messages' times.
+ * After a set-back every count of hits the seed can draw is followed, so no fight is left out.
+ */
+export function explore(table: WalkTable, seed: number): Explored {
+  const times = [table.numbers.dropSeconds, table.numbers.returnSeconds];
+  if (!times.every((s) => Number.isFinite(s) && s > 0)) throw new Error('The walk\'s table: the times of the messages are not numbers above zero, so its states cannot be counted.');
+  const fights = fightsToTry(table, seed);
+  const inputsAt = new Map<string, Input[]>();
+  const handInputs: Input[] = [{ verb: 'wait', seconds: table.numbers.dropSeconds }, { verb: 'wait', seconds: table.numbers.returnSeconds }];
+  for (const t of table.tools) for (const verb of HAND_VERBS) if (verb !== 'wait') handInputs.push({ verb, thing: t.id });
+  for (const r of allActs(table)) {
+    const list = inputsAt.get(r.from) ?? [];
+    list.push({ verb: r.verb, ...(r.thing === undefined ? {} : { thing: r.thing }) });
+    inputsAt.set(r.from, list);
+  }
+  const walkers = new Map<string, Walker>();
+  const next = new Map<string, { key: string; act?: string }[]>();
+  const queue: Walker[] = [];
+  // Time is never walked. A thing that lies down is before its dropped words or at them; a thing out of reach is
+  // out of reach until the one wait of messages.returnSeconds brings it back. So the search costs the same
+  // whatever the config's numbers are.
+  const settle = (w: Walker): Walker => {
+    const seconds = { ...w.seconds };
+    for (const t of table.tools) {
+      if (w.tools[t.id] === 'lost') seconds[t.id] = 0;
+      else if (w.tools[t.id] === 'down') seconds[t.id] = seconds[t.id] >= table.numbers.dropSeconds ? table.numbers.dropSeconds : 0;
+    }
+    return { ...w, seconds };
+  };
+  const add = (found: Walker) => { const w = settle(found); const k = keyOf(w); if (!walkers.has(k)) { walkers.set(k, w); queue.push(w); } return k; };
+  for (const fight of fights) add({ ...startWalk(table, seed).walker, fight });
+  while (queue.length > 0) {
+    const w = queue.pop()!;
+    const out: { key: string; act?: string }[] = [];
+    for (const input of [...(inputsAt.get(w.at) ?? []), ...handInputs]) {
+      const r = step(table, w, input);
+      if (!r.ok) continue;
+      const setBack = r.events.some((e) => e.kind === 'setBack');
+      for (const fight of setBack ? fights : [r.walker.fight]) out.push({ key: add({ ...r.walker, fight }), act: r.act });
+    }
+    next.set(keyOf(w), out);
+  }
+  return { walkers, next };
+}
+
+/** From the first state, the acts of the outline reach the last state. */
+export function proveOutlineReachesLast(table: WalkTable, seed: number): string[] {
+  const faults: string[] = [];
+  for (const withOptional of [true, false]) {
+    const inputs = outlineOf(table, withOptional);
+    const what = withOptional ? 'the outline' : 'the outline without its optional side way';
+    if (inputs.length === 0) { faults.push(`${what} has no act`); continue; }
+    const r = play(table, startWalk(table, seed).walker, inputs);
+    if (r.stoppedAt >= 0) faults.push(`${what} stops at its act ${r.stoppedAt} in \`${r.walker.at}\` (${r.why})`);
+    else if (r.walker.at !== table.last) faults.push(`${what} ends in \`${r.walker.at}\`, not in the last state \`${table.last}\``);
+  }
+  return faults;
+}
+
+/** No state is a dead end. */
+export function proveNoDeadEnd(table: WalkTable, seed: number, explored = explore(table, seed)): string[] {
+  const faults: string[] = [];
+  // By the rows alone: every state but the last has something the walker does that leads to another state.
+  const acts = allActs(table);
+  for (const s of allStates(table)) {
+    if (s.id === table.last) continue;
+    if (!acts.some((r) => r.from === s.id && r.by === 'walker' && r.to !== s.id)) faults.push(`\`${s.id}\` has no act of the walker that leads on`);
+  }
+  // By every state of the walk that can come about, the tools and the fight counted in: the last state can still be reached.
+  const before = new Map<string, string[]>();
+  for (const [from, outs] of explored.next) for (const o of outs) { const l = before.get(o.key) ?? []; l.push(from); before.set(o.key, l); }
+  const good = new Set<string>();
+  const queue: string[] = [];
+  for (const [k, w] of explored.walkers) if (w.at === table.last) { good.add(k); queue.push(k); }
+  if (queue.length === 0) faults.push(`the last state \`${table.last}\` is never reached`);
+  while (queue.length > 0) for (const from of before.get(queue.pop()!) ?? []) if (!good.has(from)) { good.add(from); queue.push(from); }
+  const stuck = new Map<string, Walker>();
+  for (const [k, w] of explored.walkers) if (!good.has(k) && !stuck.has(w.at)) stuck.set(w.at, w);
+  for (const [at, w] of stuck) faults.push(`from \`${at}\` with the tools ${JSON.stringify(w.tools)} the last state cannot be reached`);
+  return faults;
+}
+
+/** The states that the rows lead to from the first state, with some states and rows left out. */
+function reachedByRows(table: WalkTable, without: (r: ActRow) => boolean, closed: Set<string> = new Set()): Set<string> {
+  const acts = allActs(table);
+  const seen = new Set<string>();
+  if (closed.has(table.first)) return seen;
+  seen.add(table.first);
+  const queue = [table.first];
+  while (queue.length > 0) {
+    const s = queue.pop()!;
+    for (const r of acts) {
+      if (r.from !== s || without(r)) continue;
+      for (const to of [r.to, ...(r.toWhenDown === undefined ? [] : [r.toWhenDown])]) if (!closed.has(to) && !seen.has(to)) { seen.add(to); queue.push(to); }
+    }
+  }
+  return seen;
+}
+
+/**
+ * Every set-back returns to a state before its obstacle: every way from the first state to a state
+ * of the obstacle goes through the state it returns to, whatever the order of the rows.
+ */
+export function proveSetBacksBefore(table: WalkTable, seed: number): string[] {
+  const faults: string[] = [];
+  const states = new Set(allStates(table).map((s) => s.id));
+  const setBacks = allSetBacks(table);
+  if (setBacks.length === 0) faults.push('the table has no set-back');
+  const start = startWalk(table, seed).walker;
+  const all = reachedByRows(table, () => false);
+  for (const sb of setBacks) {
+    if (!states.has(sb.to)) { faults.push(`the set-back \`${sb.id}\` returns to \`${sb.to}\`, which is no state`); continue; }
+    if (sb.obstacle.length === 0) faults.push(`the set-back \`${sb.id}\` has no state in which it gets the walker`);
+    if (sb.obstacle.includes(sb.to)) faults.push(`the set-back \`${sb.id}\` returns to \`${sb.to}\`, which is not before its obstacle: it is a state of it`);
+    if (!all.has(sb.to)) faults.push(`the set-back \`${sb.id}\` returns to \`${sb.to}\`, which the walker never comes to`);
+    // With the state it returns to shut, no state of the obstacle may still be come to.
+    const round = reachedByRows(table, () => false, new Set([sb.to]));
+    for (const s of sb.obstacle) {
+      if (!states.has(s)) { faults.push(`the set-back \`${sb.id}\` names \`${s}\`, which is no state`); continue; }
+      if (round.has(s)) faults.push(`the set-back \`${sb.id}\` returns to \`${sb.to}\`, which is not before \`${s}\` of its obstacle: a way leads there that does not pass it`);
+      // The step itself: caught there, the walker stands at the set-back's state.
+      const r = step(table, { ...start, at: s }, { verb: 'caught' });
+      if (!r.ok) faults.push(`in \`${s}\` nothing gets the walker, though the set-back \`${sb.id}\` names it`);
+      else if (r.walker.at !== sb.to) faults.push(`caught in \`${s}\`, the walker stands in \`${r.walker.at}\`, not in \`${sb.to}\``);
+      else if (!r.events.some((e) => e.kind === 'setBack' && e.id === sb.id)) faults.push(`caught in \`${s}\`, the step does not name the set-back \`${sb.id}\``);
+    }
+  }
+  // Nothing gets the walker outside a set-back's own states.
+  for (const r of allActs(table)) {
+    if (r.by !== 'danger') continue;
+    const sb = setBacks.find((x) => x.obstacle.includes(r.from));
+    if (!sb) faults.push(`\`${r.id}\` gets the walker, and no set-back names \`${r.from}\``);
+    else if (sb.to !== r.to) faults.push(`\`${r.id}\` goes to \`${r.to}\`, not to \`${sb.to}\` of the set-back \`${sb.id}\``);
+  }
+  return faults;
+}
+
+/** How many states the rows lead to from the first state when the marked acts of the way forward are left out. */
+export function statesRoundTheWayForward(table: WalkTable): Set<string> {
+  return reachedByRows(table, (r) => r.wayForward === true);
+}
+
+/** The way forward is shut until every tool in messages.items is with the walker, in a hand or in the place where it rides. */
+export function proveWayForwardShut(table: WalkTable, seed: number, items: string[], explored = explore(table, seed)): string[] {
+  const faults: string[] = [];
+  const acts = allActs(table);
+  const gates = acts.filter((r) => r.wayForward);
+  if (gates.length === 0) return ['the table has no way forward that is shut'];
+  if (items.length === 0) faults.push('messages.items names no tool');
+  for (const tool of items) if (!table.tools.some((t) => t.id === tool && t.mustCarry)) faults.push(`\`${tool}\` of messages.items is no tool the table asks for`);
+
+  // The rows: without the marked acts, nothing leads from the first state to the last. A fight's last hit is followed too.
+  if (statesRoundTheWayForward(table).has(table.last)) faults.push('a way round leads to the last state without the way forward');
+
+  // Every state of the walk that can come about at a gate: it opens with every tool, and is shut without one.
+  // Every marked act of a state is tried, not the first alone.
+  let opened = 0;
+  for (const w of explored.walkers.values()) {
+    for (const g of gates) {
+      if (g.from !== w.at) continue;
+      const missing = items.filter((t) => !withWalker(w, t));
+      const r = step(table, w, { verb: g.verb, ...(g.thing === undefined ? {} : { thing: g.thing }) });
+      if (r.act !== g.id) { faults.push(`\`${g.id}\` cannot be told from another act of its state`); continue; }
+      if (missing.length > 0) {
+        if (r.ok) faults.push(`\`${g.id}\` opens without ${missing.join(' and ')} (${JSON.stringify(w.tools)})`);
+        else {
+          const shut = r.events.find((e) => e.kind === 'shut');
+          if (!shut || shut.kind !== 'shut' || shut.missing.join() !== missing.join()) faults.push(`\`${g.id}\` is shut without ${missing.join(' and ')}, and the step does not name them`);
+          for (const t of missing) {
+            const id = `${t}.${w.tools[t] === 'found' ? 'leftBehind' : 'dropped'}`;
+            if (!r.events.some((e) => e.kind === 'message' && e.id === id && e.change === 'shows')) faults.push(`at the shut way the words \`${id}\` do not show`);
+          }
+        }
+      } else if (r.ok) opened += 1;
+    }
+  }
+  if (opened === 0) faults.push('the way forward never opens');
+  // And over every step that can come about: none takes a gate without every tool.
+  for (const [k, outs] of explored.next) {
+    const w = explored.walkers.get(k)!;
+    for (const o of outs) if (o.act && gates.some((g) => g.id === o.act) && items.some((t) => !withWalker(w, t))) faults.push(`a step takes \`${o.act}\` without every tool`);
+  }
+  return [...new Set(faults)];
+}
+
+/** Where a thing comes back, read here from the config's own words: its returnsTo, and the place where it rides. */
+export function placeInWords(returnsTo: string, ridesAt: string | null): 'rides' | 'hand' | 'down' | null {
+  if (ridesAt !== null && ridesAt.startsWith(returnsTo)) return 'rides';
+  if (/\bhand\b/.test(returnsTo.split(':')[0])) return 'hand';
+  if (/\bground\b/.test(returnsTo)) return 'down';
+  return null;
+}
+
+/** A tool that cannot be reached comes back (messages.returnSeconds). */
+export function proveToolsComeBack(table: WalkTable, seed: number, things: string[], known?: Explored): string[] {
+  const faults: string[] = [];
+  const n = table.numbers;
+  if (!(Number.isFinite(n.returnSeconds) && n.returnSeconds > 0)) return [`messages.returnSeconds is ${n.returnSeconds}, no time after which a thing comes back`];
+  const explored = known ?? explore(table, seed);
+  for (const thing of things) if (!table.tools.some((t) => t.id === thing)) faults.push(`\`${thing}\` of messages is no tool of the table`);
+  for (const t of table.tools) {
+    let tried = 0;
+    const bad = new Set<string>();
+    // The place is read from the words of returnsTo and ridesAt here, not taken from the table's own row.
+    const want = placeInWords(t.returnsTo, t.ridesAt);
+    if (want === null) { faults.push(`\`${t.id}\`: the words of its returnsTo, "${t.returnsTo}", name no place`); continue; }
+    for (const w of explored.walkers.values()) {
+      if (w.tools[t.id] !== 'hand' && w.tools[t.id] !== 'rides' && w.tools[t.id] !== 'down') continue;
+      tried += 1;
+      const lost = step(table, w, { verb: 'lose', thing: t.id });
+      if (!lost.ok || lost.walker.tools[t.id] !== 'lost') { bad.add('it cannot be lost, so the proof has nothing to show'); continue; }
+      const half = step(table, lost.walker, { verb: 'wait', seconds: n.returnSeconds / 2 });
+      if (half.walker.tools[t.id] !== 'lost') bad.add('it is back before messages.returnSeconds');
+      if (messagesShowing(table, lost.walker).includes(`${t.id}.dropped`) || messagesShowing(table, half.walker).includes(`${t.id}.dropped`)) bad.add('its dropped words show while it cannot be reached');
+      const whole = step(table, half.walker, { verb: 'wait', seconds: n.returnSeconds / 2 });
+      const place = whole.walker.tools[t.id];
+      if (place === 'lost') bad.add('it is not back after messages.returnSeconds');
+      else if (place !== want) bad.add(`it is back at \`${place}\`, not at its returnsTo (\`${want}\`: "${t.returnsTo}")`);
+      if (!whole.events.some((e) => e.kind === 'tool' && e.tool === t.id && e.how === 'came back')) bad.add('the step does not say that it came back');
+      if (whole.events.some((e) => e.kind === 'message' && e.id.startsWith(`${t.id}.`) && e.change === 'shows')) bad.add('it comes back with a message');
+    }
+    if (tried === 0) faults.push(`\`${t.id}\` is never with the walker, so nothing shows that it comes back`);
+    for (const b of bad) faults.push(`\`${t.id}\`: ${b}`);
+  }
+  return faults;
+}
+
+/**
+ * Things that are worked in an order (the rings): from every count of right acts done, an act out of turn
+ * leads to the count of none, with no set-back and no message; and from every count the last can still be come to.
+ */
+export function proveOutOfTurnStartsAgain(table: WalkTable, seed: number): string[] {
+  const faults: string[] = [];
+  const acts = allActs(table);
+  const right = acts.filter((r) => r.turn === 'right');
+  if (right.length === 0) return ['the table has no act that is done in its turn'];
+  const firsts = right.filter((r) => !right.some((x) => x.to === r.from));
+  if (firsts.length === 0) return ['the acts done in their turn go round and have no first'];
+  if (firsts.length !== 1) faults.push(`the acts done in their turn start in ${firsts.length} states, not in one`);
+  // The states by count: none, one, ... all.
+  const counts = [firsts[0].from];
+  const things: string[] = [];
+  for (let r: ActRow | undefined = firsts[0]; r; r = right.find((x) => x.from === counts[counts.length - 1])) {
+    if (counts.includes(r.to)) { faults.push(`\`${r.id}\` is done in its turn and leads back to \`${r.to}\``); break; }
+    counts.push(r.to);
+    things.push(r.thing ?? '');
+  }
+  if (things.length !== right.length) faults.push(`the acts done in their turn are ${right.length}, and ${things.length} of them stand in one line`);
+  // The last of the line: where the last act done in its turn leads, whether or not the line is whole.
+  const last = [...right].reverse().find((r) => !right.some((x) => x.from === r.to))?.to ?? counts[counts.length - 1];
+  // The count of none: its state, and the states from which one act that is no turn leads to it.
+  const none = new Set([counts[0], ...acts.filter((r) => r.to === counts[0] && r.by === 'walker' && r.turn === undefined).map((r) => r.from)]);
+  const start = startWalk(table, seed).walker;
+  for (let k = 0; k < things.length; k += 1) {
+    const here = k === 0 ? [...none] : [counts[k]];
+    for (const [j, thing] of things.entries()) {
+      if (j === k) continue;
+      const rows = acts.filter((r) => here.includes(r.from) && r.turn === 'wrong' && r.thing === thing);
+      if (rows.length === 0) { faults.push(`at the count of ${k}, \`${thing}\` out of its turn has no row`); continue; }
+      for (const r of rows) {
+        if (!none.has(r.to)) faults.push(`\`${r.id}\` is out of turn and leads to \`${r.to}\`, not to the count of none`);
+        const out = step(table, { ...start, at: r.from }, { verb: r.verb, ...(r.thing === undefined ? {} : { thing: r.thing }) });
+        if (!out.ok) faults.push(`\`${r.id}\` cannot be done`);
+        else if (out.events.some((e) => e.kind === 'setBack' || e.kind === 'message' || e.kind === 'tool')) faults.push(`\`${r.id}\` does more than let the catches go`);
+      }
+    }
+  }
+  for (const r of acts) if (r.turn === 'wrong' && r.by !== 'walker') faults.push(`\`${r.id}\` is out of turn and is no act of the walker's`);
+  // From every count, and from the count of none, the last can still be come to by the walker's own rows.
+  for (const s of new Set([...counts, ...right.map((r) => r.from), ...none])) {
+    const seen = new Set([s]);
+    const queue = [s];
+    while (queue.length > 0) {
+      const at = queue.pop()!;
+      for (const r of acts) if (r.from === at && r.by === 'walker' && !seen.has(r.to)) { seen.add(r.to); queue.push(r.to); }
+    }
+    if (!seen.has(last)) faults.push(`from \`${s}\` the last of the line, \`${last}\`, cannot be come to: the walker is stuck`);
+  }
+  return faults;
+}

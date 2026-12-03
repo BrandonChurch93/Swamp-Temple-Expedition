@@ -21,7 +21,10 @@
     "look": "node tools/look.mjs",
     "clock": "node tools/clock.mjs",
     "pictures": "node tools/pictures.mjs",
-    "review": "node tools/working-review.mjs"
+    "review": "node tools/working-review.mjs",
+    "audiomap": "node tools/audiomap.mjs",
+    "cut": "node tools/cut.mjs",
+    "animatic": "node tools/animatic.mjs"
   },
   "dependencies": {
     "@iwsdk/core": "1.1.0",

@@ -1,0 +1,229 @@
+// The walk as a state table (kit/08-BUILD-ORDER.md, Phase 1, step 1): the types of its rows.
+// Data only: nothing here draws, and nothing here knows three.js or a browser.
+
+/**
+ * Where a tool is. found: where the world has it, not yet taken. rides: on its holder. down: let go, within reach.
+ * lost: where it cannot be reached. done: it has done its work and stays where the walker put it.
+ */
+export type ToolPlace = 'found' | 'hand' | 'rides' | 'down' | 'lost' | 'done';
+
+/** A row that rests on a point of kit/02-SUBJECT.md, Points the pictures do not settle. */
+export interface OpenMark {
+  /** The start of the point's own line in that section: its number, or the first words of an unnumbered line. */
+  point: string;
+  /** The reading the table takes, short. */
+  reading: string;
+  /** True where the section rules the point; false where it leaves the reading to the builder. */
+  ruled: boolean;
+  /** For a point that is not of that section (a call of the manager's on lines elsewhere): the first words of each line of kit/02-SUBJECT.md it rests on. */
+  where?: string[];
+}
+
+export interface StateRow {
+  id: string;
+  area: string;
+  unit: string;
+  what: string;
+  /** A thing let go here cannot be reached (messages.unreachable): under the water of the escape, or left as the boat goes. */
+  noReach?: boolean;
+  /** The unit of the room it stands in, where that is not the area's own unit (the escape runs through the rooms of the way in). */
+  room?: string;
+  /** The state whose place in the world this one shares: the same spot, later in the walk. A thing set down in one is within reach in the other. */
+  place?: string;
+  open?: OpenMark;
+}
+
+/** What an act asks of the tools. */
+export interface Needs {
+  /** Each of these is with the walker: in a hand or in the place where it rides. */
+  withWalker?: string[];
+  /** Each of these is in a hand. */
+  inHand?: string[];
+  /** Each of these rides, so that both hands are free of it. */
+  riding?: string[];
+}
+
+export interface ActRow {
+  id: string;
+  area: string;
+  from: string;
+  verb: string;
+  thing?: string;
+  to: string;
+  /** walker: the walker does it. danger: it gets the walker (a set-back). */
+  by: 'walker' | 'danger';
+  needs?: Needs;
+  /** The tool this act puts into the walker's hand for the first time. */
+  gives?: string;
+  /** The tool this act uses up: it leaves the hand and stays where the act puts it. */
+  uses?: string;
+  /** The things whose dropped words wait while this act is done: their count starts when it ends. */
+  holdsWords?: string[];
+  /** The act that counts a hit on a creature; the creature's id. */
+  hits?: string;
+  /** Where this act goes once the creature has taken its hits. */
+  toWhenDown?: string;
+  /** For things that are worked in an order: this act works the right one of its state, or one out of its turn. */
+  turn?: 'right' | 'wrong';
+  /** The way forward of messages.wayForward. */
+  wayForward?: boolean;
+  open?: OpenMark;
+}
+
+export interface MechanismRow {
+  /** The mechanism's name in world/inventory.json. */
+  id: string;
+  area: string;
+  /** The acts that set it off. */
+  setOffBy: string[];
+  /** The inputs of the hands that set it off, in every state from this area on. */
+  hands?: string[];
+  changes: string;
+  open?: OpenMark;
+}
+
+export interface SetBackRow {
+  /** The obstacle's name in world/layout.json. */
+  id: string;
+  area: string;
+  /** The index of its cause in danger.causes. */
+  cause: number;
+  /** What gets the walker: danger.causes[cause].what. */
+  what: string;
+  cue: string;
+  /** The states in which it can get the walker. */
+  obstacle: string[];
+  /** The state the walker is put back to. */
+  to: string;
+  /** The set-back point and the unit it stands in, from world/layout.json. */
+  point: number[];
+  pointUnit: string;
+  open?: OpenMark;
+}
+
+export type MessageKind = 'take' | 'dropped' | 'leftBehind';
+
+export interface MessageRow {
+  /** `<thing>.<key>`, the thing and the key of its words in messages. */
+  id: string;
+  thing: string;
+  kind: MessageKind;
+  words: string;
+  area: string;
+  shows: string;
+  clears: string;
+  open?: OpenMark;
+}
+
+export interface BeatRow {
+  /** The creature: a key of creatures, or the name of one of creatures.small. */
+  creature: string;
+  /** The index in the creature's `does`; -1 for a small creature, whose `does` is one line. */
+  does: number;
+  /** The config's own words for it. */
+  words: string;
+  /** For a line of creatures.small that tells more than one thing: the words of the part this row is. */
+  part?: string;
+  area: string;
+  /** What sets it off: an act, or the walker coming to a state. */
+  on: { act: string } | { state: string };
+  open?: OpenMark;
+}
+
+export interface ToolRow {
+  id: string;
+  name: string;
+  /** True for a thing of messages.items: the way forward is shut without it. */
+  mustCarry: boolean;
+  /** Where it rides; null where hands gives it no place to ride. */
+  ridesAt: string | null;
+  returnsTo: string;
+  /** The place the words of returnsTo mean. */
+  returnPlace: ToolPlace;
+  /** The hands it fills while it is held: two for a thing hands gives to both, else one. */
+  hands: number;
+  /** The state where it is found, and the area of that state. */
+  foundIn: string;
+  foundArea: string;
+}
+
+/** One input of a list. `seconds` is for `wait`. */
+export interface Input {
+  verb: string;
+  thing?: string;
+  seconds?: number;
+  /** Passed over where the state has no such act: for the hits a fight may not need. */
+  ifHere?: boolean;
+}
+
+export interface AreaRows {
+  area: string;
+  unit: string;
+  name: string;
+  states: StateRow[];
+  acts: ActRow[];
+  mechanisms: MechanismRow[];
+  setBacks: SetBackRow[];
+  messages: MessageRow[];
+  beats: BeatRow[];
+  /** The acts of the outline in this area, in order. */
+  outline: Input[];
+  /** The outline's acts that an optional side way adds; left out, the route is still finished. */
+  optional: Input[];
+}
+
+export interface WalkTable {
+  first: string;
+  last: string;
+  /** In route order. */
+  areas: AreaRows[];
+  tools: ToolRow[];
+  numbers: {
+    dropSeconds: number;
+    dropFarM: number;
+    returnSeconds: number;
+    readDistanceM: number;
+    /** The walker's hands: the single hands that hands.items names. */
+    hands: number;
+    flashSeconds: number;
+    returnCue: string;
+    /** The fewest and the most hits a creature takes to fall, by creature id. */
+    hitsToFall: Record<string, { min: number; max: number }>;
+  };
+  wayForward: string;
+}
+
+/** The state of the walk that the table steps. */
+export interface Walker {
+  /** The id of a state row. */
+  at: string;
+  tools: Record<string, ToolPlace>;
+  /** Whole and part seconds since a tool was let go or lost; 0 while it is with the walker. */
+  seconds: Record<string, number>;
+  /** For a thing that is down: the state it was set down in. */
+  lies: Record<string, string>;
+  /** Hits landed in this fight, and the number of the fight. */
+  hits: number;
+  fight: number;
+  seed: number;
+}
+
+export type WalkEvent =
+  | { kind: 'moved'; from: string; to: string }
+  | { kind: 'mechanism'; id: string; area: string }
+  | { kind: 'beat'; creature: string; does: number; part?: string }
+  | { kind: 'setBack'; id: string; to: string; point: number[]; flashSeconds: number; cue: string; returnCue: string }
+  | { kind: 'tool'; tool: string; place: ToolPlace; how: 'taken' | 'stowed' | 'held' | 'set down' | 'picked up' | 'lost' | 'came back' | 'used' }
+  | { kind: 'message'; id: string; change: 'shows' | 'clears' }
+  | { kind: 'hit'; creature: string; hits: number; of: number }
+  | { kind: 'shut'; missing: string[] };
+
+export interface StepResult {
+  /** False where the act cannot be done from here; the walker is then unchanged. */
+  ok: boolean;
+  walker: Walker;
+  /** The row that was taken, if one was. */
+  act?: string;
+  why?: string;
+  events: WalkEvent[];
+}

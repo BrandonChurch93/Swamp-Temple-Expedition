@@ -1,0 +1,1153 @@
+{
+  "what": "The cut list of the film: the nine moments of film.moments in order and the ending, cut and not beginning to end. It is the list of the body, which is the Without Prompt cut; the prompt opening is an entry of its own, outside the body.",
+  "howToRead": [
+    "A shot: its id; its moment, an id of film.timing; its unit, an id of units (with: other units seen in it); its picture, an id of keys; bars, its length in whole bars of the grid of music.grid; does, what the performer does in it.",
+    "Shots follow each other with hard cuts and nothing between them. The first starts on bar line 0, which is frame 0 of the body. No shot carries a start: it starts where the shot before it ends.",
+    "hit: the shot in which the hit of its moment (film.timing) lands, and the bar line inside the shot where it lands; 0 is the shot's first frame.",
+    "sp1: where the walker does something first, the shots show the place before it (before), the action (action) and then the picture's state (state), in that order (settled point SP1).",
+    "bridge: a short bridging shot of a unit that has no moment; it sits inside the seconds of the moment it is listed under.",
+    "move: how the picture is shown. whole is the picture whole, held still. push in, pull back and drift are one slow move of a window inside the picture, in even steps from the first frame of the shot to its last. x and y are the middle of the window and w its width, each as a part of the picture (0 to 1); the height of the window follows from the shape of formats.preview. A window is never smaller than the preview in the picture's own pixels, so no picture is shown larger than it is.",
+    "message: the first pick-up message, shown once. thing is the thing of messages.items whose words are shown; x and y are the middle of the line of words each as a part of the picture, and height the size of its letters as a part of the picture's height. fromBeat and toBeat are the beats of the shot between which it is seen: from 0 it stands from the first frame of the shot, with its thing in the window on every frame, and it does not fade in. toBeat is the beat on which its thing is picked up, the act that until names; the words are gone on that frame, and fadeBeats is how long they take to go.",
+    "Where two shots in a row are drawn from one picture, the window the first ends on and the window the second starts on share at most half of the smaller one's area, or one of them is the picture whole, so that the cut reads as a cut.",
+    "partNotes: a line of words printed under a part in cut/CUES.md, by the id of the part.",
+    "byFrame is made by `npm run cut -- --keep` and never typed. cut/CUES.md is the same list in words, made by the same command."
+  ],
+  "notes": [
+    "A picture shows a place at one moment, after what the walker did there (settled point SP1). The rough cut has no picture of a place before the action, so a shot marked as the place before, or as the action, is drawn from the picture of the same place or of the thing in hand, and the words say what the film will show.",
+    "The thing pictures (`T-A`, `T-C`, `T-D`, `T-F`, `T-J`) stand in the rough cut for a close view of the thing. In the film those seconds are seen from the performer's eyes, in the world.",
+    "The first vine curtain is not in any picture. Shot m2.2 shows the hanging vines of `LOOK`; shot m2.3 is `LOOK` as Brandon picked it, with the cut vines on the planks.",
+    "No picture shows the water bursting into the heart. Shot m8.4 uses `S13`, which shows the hall of roots coming down. `S13` stands for the look of the collapse and not for where the round door is: the door is at the gate.",
+    "The ending holds `S14`, which shows the temple part-way down. The film ends with only the crown of the tree above the water (settled point SP12); no picture shows that last state.",
+    "The causeway has one bridging shot, m3.5, inside the seconds of moment 3; it ends at the top of the steps. The cut through the thick vines that close the causeway is in the world and not in the film (`kit/01-BRIEF.md`, line 110: \"The film does not have to show them\"). The side room has no shot.",
+    "The world floats a message beside each thing the walker must carry. The body of the film shows the first only, \"Take the machete.\" (`kit/01-BRIEF.md`, line 108: \"No other words appear in the body.\"). The take of the film is recorded with the others, such as \"Take the lantern.\", not drawn, by a switch that belongs to the take alone and that the world a visitor walks never reads; the switch is logged with the take (the manager's ruling, Dec 2, 2026, 9:51 PM MT, for both builds).",
+    "Shot m2.3 shows `LOOK` whole, and `LOOK` has an alligator in the water. That alligator is not the film's: in the film the alligator is first seen far off from the broken end, in shot m3.1 (settled point SP6), and `LOOK` is not the target for its alligator, its vine stems or its carved heads (settled point SP14).",
+    "The entry of `S08` in `keys` says the spider is reared in the webs at the far end of the hall of roots. The layout puts the fight at the near end of the hall, 9.6 m back from the cut webs (`settled`, the layout; `kit/02-SUBJECT.md`, line 82), and shots m6.4 and m6.5 follow the layout.",
+    "No picture settles which side the main hand is (`hands.note`), so the list says the main hand and the other hand and never a side.",
+    "Every hit lands on the first frame of a shot here, so that it reads as a cut in a silent rough cut. In the film a hit may land inside a shot, on a bar line."
+  ],
+  "promptOpening": {
+    "id": "prompt",
+    "cut": "With Prompt",
+    "does": "The prompt text is typed and the build runs on the screen. The text is Brandon's and is not known yet. A hard cut leads to frame 0 of the body.",
+    "frames": null
+  },
+  "partNotes": {
+    "m9": "Whole bars stand. The cut list is in whole bars (`kit/08-BUILD-ORDER.md`, line 76; `kit/05-ARCHITECTURE.md`, line 213), and every bar line is a beat of the grid (`kit/01-BRIEF.md`, line 134). The seconds of `film.timing` are starting values: they stand last among the fitting priorities and are open to tuning (`kit/01-BRIEF.md`, lines 141 and 220). This is the lead's reading (Dec 2, 2026); it goes to the manager, and nothing waits for an answer."
+  },
+  "shots": [
+    {
+      "id": "m1.1",
+      "moment": "m1",
+      "unit": "landing",
+      "picture": "S01",
+      "bars": 1,
+      "does": "Stands in the flat boat as it glides toward the rotten dock, and the fog drifts past. The head is held straight and looks ahead over the bow; the hands hang empty.",
+      "move": {
+        "kind": "push in",
+        "from": {
+          "x": 0.5,
+          "y": 0.5,
+          "w": 1
+        },
+        "to": {
+          "x": 0.6,
+          "y": 0.44,
+          "w": 0.8
+        }
+      }
+    },
+    {
+      "id": "m1.2",
+      "moment": "m1",
+      "unit": "landing",
+      "with": [
+        "alligator"
+      ],
+      "picture": "S01",
+      "bars": 2,
+      "does": "Turns the head and shoulders to look back over the water as the long wake of the alligator crosses behind the boat, and follows it across.",
+      "hit": {
+        "bar": 0
+      },
+      "move": {
+        "kind": "drift",
+        "from": {
+          "x": 0.28,
+          "y": 0.7,
+          "w": 0.56
+        },
+        "to": {
+          "x": 0.34,
+          "y": 0.66,
+          "w": 0.56
+        }
+      }
+    },
+    {
+      "id": "m1.3",
+      "moment": "m1",
+      "unit": "landing",
+      "picture": "S01",
+      "bars": 6,
+      "does": "Turns back as the boat nudges the dock, steps off onto the planks and stops at the near mooring post. Pulls the machete out of the top of the post with the main hand; it comes free on bar line 3 of the shot, and the message goes. Then lifts the lantern off its hook on the same post with the other hand.",
+      "move": {
+        "kind": "push in",
+        "from": {
+          "x": 0.66,
+          "y": 0.5,
+          "w": 0.68
+        },
+        "to": {
+          "x": 0.71,
+          "y": 0.43,
+          "w": 0.5
+        }
+      },
+      "message": {
+        "thing": "machete",
+        "x": 0.635,
+        "y": 0.27,
+        "height": 0.042,
+        "fromBeat": 0,
+        "toBeat": 12,
+        "fadeBeats": 0.4,
+        "until": "the machete is pulled out of the post"
+      }
+    },
+    {
+      "id": "m2.1",
+      "moment": "m2",
+      "unit": "hands",
+      "picture": "T-A",
+      "bars": 2,
+      "sp1": "before",
+      "does": "Walks the boardwalk to the first vine curtain, which hangs across the way and hides the swamp behind it. The main hand brings the machete up; the other hand holds the lantern low.",
+      "move": {
+        "kind": "drift",
+        "from": {
+          "x": 0.58,
+          "y": 0.5,
+          "w": 0.7
+        },
+        "to": {
+          "x": 0.44,
+          "y": 0.55,
+          "w": 0.7
+        }
+      }
+    },
+    {
+      "id": "m2.2",
+      "moment": "m2",
+      "unit": "boardwalk",
+      "with": [
+        "hands"
+      ],
+      "picture": "LOOK",
+      "bars": 2,
+      "sp1": "action",
+      "does": "Cuts through the vine curtain with two full strokes of the machete, the second finished before the cut.",
+      "move": {
+        "kind": "push in",
+        "from": {
+          "x": 0.33,
+          "y": 0.36,
+          "w": 0.62
+        },
+        "to": {
+          "x": 0.3,
+          "y": 0.32,
+          "w": 0.5
+        }
+      }
+    },
+    {
+      "id": "m2.3",
+      "moment": "m2",
+      "unit": "boardwalk",
+      "picture": "LOOK",
+      "bars": 3,
+      "sp1": "state",
+      "does": "Lowers the machete as the cut vines fall, and stands still while the swamp opens up: black water, rays through the canopy, the stone heads and the temple far off.",
+      "hit": {
+        "bar": 0
+      },
+      "move": {
+        "kind": "push in",
+        "from": {
+          "x": 0.5,
+          "y": 0.5,
+          "w": 1
+        },
+        "to": {
+          "x": 0.5,
+          "y": 0.5,
+          "w": 0.84
+        }
+      }
+    },
+    {
+      "id": "m3.1",
+      "moment": "m3",
+      "unit": "boardwalk",
+      "with": [
+        "alligator"
+      ],
+      "picture": "S02",
+      "bars": 3,
+      "does": "Walks to the broken end of the boardwalk and stops at the last sound plank. The head follows the eye bumps and the faint wake far out in the water.",
+      "move": {
+        "kind": "push in",
+        "from": {
+          "x": 0.5,
+          "y": 0.5,
+          "w": 1
+        },
+        "to": {
+          "x": 0.55,
+          "y": 0.6,
+          "w": 0.72
+        }
+      }
+    },
+    {
+      "id": "m3.2",
+      "moment": "m3",
+      "unit": "alligator",
+      "picture": "T-F",
+      "bars": 2,
+      "does": "Looks down as the alligator glides past just below the broken end, and lowers the lantern toward it.",
+      "move": {
+        "kind": "drift",
+        "from": {
+          "x": 0.72,
+          "y": 0.62,
+          "w": 0.5
+        },
+        "to": {
+          "x": 0.62,
+          "y": 0.62,
+          "w": 0.5
+        }
+      }
+    },
+    {
+      "id": "m3.3",
+      "moment": "m3",
+      "unit": "alligator",
+      "picture": "T-F",
+      "bars": 2,
+      "does": "Holds the lantern still over the water: the eyes of the alligator shine back in its light, and it slides under.",
+      "hit": {
+        "bar": 0
+      },
+      "move": {
+        "kind": "push in",
+        "from": {
+          "x": 0.3,
+          "y": 0.62,
+          "w": 0.56
+        },
+        "to": {
+          "x": 0.27,
+          "y": 0.62,
+          "w": 0.5
+        }
+      }
+    },
+    {
+      "id": "m3.4",
+      "moment": "m3",
+      "unit": "crossing",
+      "picture": "S03",
+      "bars": 2,
+      "does": "Climbs down into the water and wades across, waist-deep, with the lantern held up in the other hand. Rings spread from the body; the head stays on the causeway steps ahead.",
+      "move": {
+        "kind": "push in",
+        "from": {
+          "x": 0.5,
+          "y": 0.5,
+          "w": 1
+        },
+        "to": {
+          "x": 0.5,
+          "y": 0.52,
+          "w": 0.8
+        }
+      }
+    },
+    {
+      "id": "m3.5",
+      "moment": "m3",
+      "unit": "causeway",
+      "bridge": "causeway",
+      "picture": "S04",
+      "bars": 3,
+      "does": "Hooks the lantern on the belt with one motion, where it keeps lighting; the machete is in its sheath. Lifts the carved stone disc out of the shallows in both hands and climbs the worn steps out of the water. The shot ends at the top of the steps, before the vines that close the causeway.",
+      "move": {
+        "kind": "push in",
+        "from": {
+          "x": 0.5,
+          "y": 0.5,
+          "w": 1
+        },
+        "to": {
+          "x": 0.5,
+          "y": 0.5,
+          "w": 0.8
+        }
+      }
+    },
+    {
+      "id": "m4.1",
+      "moment": "m4",
+      "unit": "gate",
+      "picture": "T-J",
+      "bars": 1,
+      "sp1": "before",
+      "does": "Walks up to the temple front with the stone disc in both hands and stops before the round stone door, which vines still cover.",
+      "move": {
+        "kind": "push in",
+        "from": {
+          "x": 0.5,
+          "y": 0.5,
+          "w": 1
+        },
+        "to": {
+          "x": 0.5,
+          "y": 0.6,
+          "w": 0.76
+        }
+      }
+    },
+    {
+      "id": "m4.2",
+      "moment": "m4",
+      "unit": "gate",
+      "picture": "S05",
+      "bars": 3,
+      "sp1": "action",
+      "does": "Sets the disc down on the paving, within reach. Hacks the vines off the door with two strokes of the machete; they fall to the paving. Sheathes the machete.",
+      "move": {
+        "kind": "drift",
+        "from": {
+          "x": 0.37,
+          "y": 0.46,
+          "w": 0.6
+        },
+        "to": {
+          "x": 0.45,
+          "y": 0.52,
+          "w": 0.6
+        }
+      }
+    },
+    {
+      "id": "m4.3",
+      "moment": "m4",
+      "unit": "gate",
+      "picture": "T-C",
+      "bars": 2,
+      "sp1": "action",
+      "does": "Lifts the stone disc in both hands, fits it into the socket of the door and turns it.",
+      "move": {
+        "kind": "push in",
+        "from": {
+          "x": 0.5,
+          "y": 0.5,
+          "w": 1
+        },
+        "to": {
+          "x": 0.48,
+          "y": 0.48,
+          "w": 0.72
+        }
+      }
+    },
+    {
+      "id": "m4.4",
+      "moment": "m4",
+      "unit": "gate",
+      "picture": "S05",
+      "bars": 2,
+      "sp1": "state",
+      "does": "Lets go of the disc and steps back, the lantern on the belt, as the door starts to roll aside.",
+      "hit": {
+        "bar": 0
+      },
+      "move": {
+        "kind": "push in",
+        "from": {
+          "x": 0.5,
+          "y": 0.55,
+          "w": 0.8
+        },
+        "to": {
+          "x": 0.5,
+          "y": 0.57,
+          "w": 0.6
+        }
+      }
+    },
+    {
+      "id": "m5.1",
+      "moment": "m5",
+      "unit": "logrun",
+      "picture": "S06",
+      "bars": 3,
+      "sp1": "before",
+      "does": "Stands on the sill just inside the door and watches the spiked logs swing across the corridor, one after another; the head follows the nearest one there and back.",
+      "move": {
+        "kind": "pull back",
+        "from": {
+          "x": 0.5,
+          "y": 0.5,
+          "w": 0.82
+        },
+        "to": {
+          "x": 0.5,
+          "y": 0.5,
+          "w": 1
+        }
+      }
+    },
+    {
+      "id": "m5.2",
+      "moment": "m5",
+      "unit": "logrun",
+      "picture": "S06",
+      "bars": 1,
+      "sp1": "action",
+      "does": "Steps to the wall and cuts the rope of the first log with one stroke of the machete.",
+      "move": {
+        "kind": "push in",
+        "from": {
+          "x": 0.3,
+          "y": 0.4,
+          "w": 0.6
+        },
+        "to": {
+          "x": 0.28,
+          "y": 0.38,
+          "w": 0.54
+        }
+      }
+    },
+    {
+      "id": "m5.3",
+      "moment": "m5",
+      "unit": "logrun",
+      "picture": "S06",
+      "bars": 2,
+      "sp1": "state",
+      "does": "Leans back as the log hits the floor, then walks round the fallen log, along the wall.",
+      "hit": {
+        "bar": 0
+      },
+      "move": {
+        "kind": "drift",
+        "from": {
+          "x": 0.44,
+          "y": 0.66,
+          "w": 0.62
+        },
+        "to": {
+          "x": 0.5,
+          "y": 0.62,
+          "w": 0.62
+        }
+      }
+    },
+    {
+      "id": "m6.1",
+      "moment": "m6",
+      "unit": "roots",
+      "picture": "S07",
+      "bars": 3,
+      "sp1": "before",
+      "does": "Walks into the hall of roots with the lantern raised. The head goes up to the shafts of light from the roof holes and down the hanging roots to the webs across the far end.",
+      "move": {
+        "kind": "pull back",
+        "from": {
+          "x": 0.5,
+          "y": 0.45,
+          "w": 0.78
+        },
+        "to": {
+          "x": 0.5,
+          "y": 0.5,
+          "w": 1
+        }
+      }
+    },
+    {
+      "id": "m6.2",
+      "moment": "m6",
+      "unit": "roots",
+      "picture": "S07",
+      "bars": 2,
+      "sp1": "action",
+      "does": "Cuts the hanging roots away from the wall with two strokes and holds the lantern to the mural they covered.",
+      "move": {
+        "kind": "drift",
+        "from": {
+          "x": 0.68,
+          "y": 0.5,
+          "w": 0.5
+        },
+        "to": {
+          "x": 0.74,
+          "y": 0.5,
+          "w": 0.5
+        }
+      }
+    },
+    {
+      "id": "m6.3",
+      "moment": "m6",
+      "unit": "roots",
+      "picture": "S07",
+      "bars": 2,
+      "sp1": "action",
+      "does": "Walks to the far end and cuts into the webs with one stroke.",
+      "move": {
+        "kind": "push in",
+        "from": {
+          "x": 0.36,
+          "y": 0.5,
+          "w": 0.6
+        },
+        "to": {
+          "x": 0.42,
+          "y": 0.48,
+          "w": 0.5
+        }
+      }
+    },
+    {
+      "id": "m6.4",
+      "moment": "m6",
+      "unit": "spider",
+      "with": [
+        "roots"
+      ],
+      "picture": "S08",
+      "bars": 2,
+      "sp1": "state",
+      "does": "The giant spider drops out of the webs and lands. Backs up the hall to its near end, by the murals, as the spider comes after him; there it rears, and the head goes up with it.",
+      "hit": {
+        "bar": 0
+      },
+      "move": {
+        "kind": "pull back",
+        "from": {
+          "x": 0.5,
+          "y": 0.46,
+          "w": 0.8
+        },
+        "to": {
+          "x": 0.5,
+          "y": 0.5,
+          "w": 1
+        }
+      }
+    },
+    {
+      "id": "m6.5",
+      "moment": "m6",
+      "unit": "spider",
+      "picture": "S08",
+      "bars": 2,
+      "does": "At the near end of the hall, thrusts the lantern forward so that the spider flinches from its light, steps in and strikes it with the machete.",
+      "move": {
+        "kind": "push in",
+        "from": {
+          "x": 0.52,
+          "y": 0.55,
+          "w": 0.7
+        },
+        "to": {
+          "x": 0.52,
+          "y": 0.52,
+          "w": 0.55
+        }
+      }
+    },
+    {
+      "id": "m7.1",
+      "moment": "m7",
+      "unit": "flooded",
+      "picture": "S09",
+      "bars": 3,
+      "does": "Comes down the stair into the dark water and wades along the ledge, waist-deep, past the stone heads, the machete in its sheath and the lantern in the other hand; the main hand pulls the first ring, in the order read off the murals.",
+      "move": {
+        "kind": "pull back",
+        "from": {
+          "x": 0.55,
+          "y": 0.48,
+          "w": 0.8
+        },
+        "to": {
+          "x": 0.5,
+          "y": 0.5,
+          "w": 1
+        }
+      }
+    },
+    {
+      "id": "m7.2",
+      "moment": "m7",
+      "unit": "flooded",
+      "picture": "S09",
+      "bars": 1,
+      "does": "At the edge of the landing, bends down for the ring that is under the water, the lantern held clear in the other hand, and holds with the face at the surface.",
+      "move": {
+        "kind": "push in",
+        "from": {
+          "x": 0.45,
+          "y": 0.66,
+          "w": 0.62
+        },
+        "to": {
+          "x": 0.45,
+          "y": 0.7,
+          "w": 0.55
+        }
+      }
+    },
+    {
+      "id": "m7.3",
+      "moment": "m7",
+      "unit": "flooded",
+      "picture": "S10",
+      "bars": 4,
+      "does": "The head goes under the surface. Under it: green murk lit from above, small fish that turn together and scatter from the hand, sunken statues and glints of gold. The main hand reaches the ring of the head under the surface and closes on it.",
+      "hit": {
+        "bar": 0
+      },
+      "move": {
+        "kind": "drift",
+        "from": {
+          "x": 0.42,
+          "y": 0.5,
+          "w": 0.8
+        },
+        "to": {
+          "x": 0.58,
+          "y": 0.5,
+          "w": 0.8
+        }
+      }
+    },
+    {
+      "id": "m8.1",
+      "moment": "m8",
+      "unit": "heart",
+      "picture": "S12",
+      "bars": 3,
+      "sp1": "before",
+      "does": "Walks into the heart, the chamber open to the sky, and stops before the tree that has grown up through the altar; the head finds the idol held in its roots.",
+      "move": {
+        "kind": "push in",
+        "from": {
+          "x": 0.5,
+          "y": 0.5,
+          "w": 1
+        },
+        "to": {
+          "x": 0.48,
+          "y": 0.5,
+          "w": 0.75
+        }
+      }
+    },
+    {
+      "id": "m8.2",
+      "moment": "m8",
+      "unit": "heart",
+      "picture": "S12b",
+      "bars": 2,
+      "sp1": "action",
+      "does": "Cuts the roots away from the idol with short strokes of the machete.",
+      "move": {
+        "kind": "drift",
+        "from": {
+          "x": 0.45,
+          "y": 0.5,
+          "w": 0.8
+        },
+        "to": {
+          "x": 0.55,
+          "y": 0.5,
+          "w": 0.8
+        }
+      }
+    },
+    {
+      "id": "m8.3",
+      "moment": "m8",
+      "unit": "heart",
+      "picture": "T-D",
+      "bars": 2,
+      "sp1": "action",
+      "does": "Sheathes the machete and lifts the idol out of the roots with the main hand.",
+      "move": {
+        "kind": "push in",
+        "from": {
+          "x": 0.5,
+          "y": 0.5,
+          "w": 1
+        },
+        "to": {
+          "x": 0.42,
+          "y": 0.5,
+          "w": 0.75
+        }
+      }
+    },
+    {
+      "id": "m8.4",
+      "moment": "m8",
+      "unit": "escape",
+      "picture": "S13",
+      "bars": 2,
+      "sp1": "state",
+      "does": "Turns from the tree as it groans and the water bursts in from every side, and starts to run, the idol in the main hand and the lantern in the other.",
+      "hit": {
+        "bar": 0
+      },
+      "move": {
+        "kind": "pull back",
+        "from": {
+          "x": 0.5,
+          "y": 0.55,
+          "w": 0.8
+        },
+        "to": {
+          "x": 0.5,
+          "y": 0.5,
+          "w": 1
+        }
+      }
+    },
+    {
+      "id": "m9.1",
+      "moment": "m9",
+      "unit": "escape",
+      "picture": "S13",
+      "bars": 2,
+      "does": "Runs back through the hall of roots as it comes down: blocks fall ahead, torrents cross the floor, and the head stays on the way out.",
+      "move": {
+        "kind": "drift",
+        "from": {
+          "x": 0.3,
+          "y": 0.56,
+          "w": 0.55
+        },
+        "to": {
+          "x": 0.36,
+          "y": 0.52,
+          "w": 0.55
+        }
+      }
+    },
+    {
+      "id": "m9.2",
+      "moment": "m9",
+      "unit": "escape",
+      "picture": "S13",
+      "bars": 2,
+      "does": "Reaches the round door, at the end of the log run, as it rolls shut, steps to the side and goes through the last gap.",
+      "move": {
+        "kind": "push in",
+        "from": {
+          "x": 0.68,
+          "y": 0.58,
+          "w": 0.6
+        },
+        "to": {
+          "x": 0.58,
+          "y": 0.6,
+          "w": 0.5
+        }
+      }
+    },
+    {
+      "id": "m9.3",
+      "moment": "m9",
+      "unit": "escape",
+      "with": [
+        "alligator"
+      ],
+      "picture": "S14",
+      "bars": 2,
+      "does": "At the foot of the causeway flight, where the boat waits, steps into it and turns to look back as the wave rolls out over the water.",
+      "move": {
+        "kind": "drift",
+        "from": {
+          "x": 0.36,
+          "y": 0.7,
+          "w": 0.55
+        },
+        "to": {
+          "x": 0.62,
+          "y": 0.7,
+          "w": 0.55
+        }
+      }
+    },
+    {
+      "id": "m9.4",
+      "moment": "m9",
+      "unit": "escape",
+      "picture": "S14",
+      "bars": 3,
+      "does": "Stands in the boat as it drifts away, looking back, the idol in the main hand: two alligators scatter from the wave in the water of the crossing as the boat passes, and the temple front goes under the water.",
+      "hit": {
+        "bar": 0
+      },
+      "move": {
+        "kind": "push in",
+        "from": {
+          "x": 0.52,
+          "y": 0.34,
+          "w": 0.62
+        },
+        "to": {
+          "x": 0.52,
+          "y": 0.33,
+          "w": 0.5
+        }
+      }
+    },
+    {
+      "id": "end.1",
+      "moment": "ending",
+      "unit": "escape",
+      "picture": "S14",
+      "bars": 3,
+      "does": "The last look back from the boat, held still: only the crown of the tree is above the water, and the idol is in the hand.",
+      "move": {
+        "kind": "whole"
+      }
+    }
+  ],
+  "byFrame": {
+    "madeBy": "npm run cut -- --keep",
+    "note": "Made from the shots above, the map and the config. Never typed: change a shot and run the command again.",
+    "map": "the marked grid",
+    "fps": 30,
+    "shots": [
+      {
+        "id": "m1.1",
+        "bar": 0,
+        "first": 0,
+        "last": 59,
+        "frames": 60
+      },
+      {
+        "id": "m1.2",
+        "bar": 1,
+        "first": 60,
+        "last": 179,
+        "frames": 120
+      },
+      {
+        "id": "m1.3",
+        "bar": 3,
+        "first": 180,
+        "last": 539,
+        "frames": 360
+      },
+      {
+        "id": "m2.1",
+        "bar": 9,
+        "first": 540,
+        "last": 659,
+        "frames": 120
+      },
+      {
+        "id": "m2.2",
+        "bar": 11,
+        "first": 660,
+        "last": 779,
+        "frames": 120
+      },
+      {
+        "id": "m2.3",
+        "bar": 13,
+        "first": 780,
+        "last": 959,
+        "frames": 180
+      },
+      {
+        "id": "m3.1",
+        "bar": 16,
+        "first": 960,
+        "last": 1139,
+        "frames": 180
+      },
+      {
+        "id": "m3.2",
+        "bar": 19,
+        "first": 1140,
+        "last": 1259,
+        "frames": 120
+      },
+      {
+        "id": "m3.3",
+        "bar": 21,
+        "first": 1260,
+        "last": 1379,
+        "frames": 120
+      },
+      {
+        "id": "m3.4",
+        "bar": 23,
+        "first": 1380,
+        "last": 1499,
+        "frames": 120
+      },
+      {
+        "id": "m3.5",
+        "bar": 25,
+        "first": 1500,
+        "last": 1679,
+        "frames": 180
+      },
+      {
+        "id": "m4.1",
+        "bar": 28,
+        "first": 1680,
+        "last": 1739,
+        "frames": 60
+      },
+      {
+        "id": "m4.2",
+        "bar": 29,
+        "first": 1740,
+        "last": 1919,
+        "frames": 180
+      },
+      {
+        "id": "m4.3",
+        "bar": 32,
+        "first": 1920,
+        "last": 2039,
+        "frames": 120
+      },
+      {
+        "id": "m4.4",
+        "bar": 34,
+        "first": 2040,
+        "last": 2159,
+        "frames": 120
+      },
+      {
+        "id": "m5.1",
+        "bar": 36,
+        "first": 2160,
+        "last": 2339,
+        "frames": 180
+      },
+      {
+        "id": "m5.2",
+        "bar": 39,
+        "first": 2340,
+        "last": 2399,
+        "frames": 60
+      },
+      {
+        "id": "m5.3",
+        "bar": 40,
+        "first": 2400,
+        "last": 2519,
+        "frames": 120
+      },
+      {
+        "id": "m6.1",
+        "bar": 42,
+        "first": 2520,
+        "last": 2699,
+        "frames": 180
+      },
+      {
+        "id": "m6.2",
+        "bar": 45,
+        "first": 2700,
+        "last": 2819,
+        "frames": 120
+      },
+      {
+        "id": "m6.3",
+        "bar": 47,
+        "first": 2820,
+        "last": 2939,
+        "frames": 120
+      },
+      {
+        "id": "m6.4",
+        "bar": 49,
+        "first": 2940,
+        "last": 3059,
+        "frames": 120
+      },
+      {
+        "id": "m6.5",
+        "bar": 51,
+        "first": 3060,
+        "last": 3179,
+        "frames": 120
+      },
+      {
+        "id": "m7.1",
+        "bar": 53,
+        "first": 3180,
+        "last": 3359,
+        "frames": 180
+      },
+      {
+        "id": "m7.2",
+        "bar": 56,
+        "first": 3360,
+        "last": 3419,
+        "frames": 60
+      },
+      {
+        "id": "m7.3",
+        "bar": 57,
+        "first": 3420,
+        "last": 3659,
+        "frames": 240
+      },
+      {
+        "id": "m8.1",
+        "bar": 61,
+        "first": 3660,
+        "last": 3839,
+        "frames": 180
+      },
+      {
+        "id": "m8.2",
+        "bar": 64,
+        "first": 3840,
+        "last": 3959,
+        "frames": 120
+      },
+      {
+        "id": "m8.3",
+        "bar": 66,
+        "first": 3960,
+        "last": 4079,
+        "frames": 120
+      },
+      {
+        "id": "m8.4",
+        "bar": 68,
+        "first": 4080,
+        "last": 4199,
+        "frames": 120
+      },
+      {
+        "id": "m9.1",
+        "bar": 70,
+        "first": 4200,
+        "last": 4319,
+        "frames": 120
+      },
+      {
+        "id": "m9.2",
+        "bar": 72,
+        "first": 4320,
+        "last": 4439,
+        "frames": 120
+      },
+      {
+        "id": "m9.3",
+        "bar": 74,
+        "first": 4440,
+        "last": 4559,
+        "frames": 120
+      },
+      {
+        "id": "m9.4",
+        "bar": 76,
+        "first": 4560,
+        "last": 4739,
+        "frames": 180
+      },
+      {
+        "id": "end.1",
+        "bar": 79,
+        "first": 4740,
+        "last": 4919,
+        "frames": 180
+      }
+    ],
+    "hits": [
+      {
+        "moment": "m1",
+        "shot": "m1.2",
+        "bar": 1,
+        "frame": 60
+      },
+      {
+        "moment": "m2",
+        "shot": "m2.3",
+        "bar": 13,
+        "frame": 780
+      },
+      {
+        "moment": "m3",
+        "shot": "m3.3",
+        "bar": 21,
+        "frame": 1260
+      },
+      {
+        "moment": "m4",
+        "shot": "m4.4",
+        "bar": 34,
+        "frame": 2040
+      },
+      {
+        "moment": "m5",
+        "shot": "m5.3",
+        "bar": 40,
+        "frame": 2400
+      },
+      {
+        "moment": "m6",
+        "shot": "m6.4",
+        "bar": 49,
+        "frame": 2940
+      },
+      {
+        "moment": "m7",
+        "shot": "m7.3",
+        "bar": 57,
+        "frame": 3420
+      },
+      {
+        "moment": "m8",
+        "shot": "m8.4",
+        "bar": 68,
+        "frame": 4080
+      },
+      {
+        "moment": "m9",
+        "shot": "m9.4",
+        "bar": 76,
+        "frame": 4560
+      }
+    ],
+    "body": {
+      "bars": 82,
+      "frames": 4920,
+      "seconds": 164
+    },
+    "promptOpening": {
+      "frames": null,
+      "longestSeconds": 15
+    }
+  }
+}
