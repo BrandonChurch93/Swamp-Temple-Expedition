@@ -15,7 +15,9 @@ def flag(name, default=None):
 
 CFG = json.load(open(os.path.join(ROOT, 'config', 'showcase.json'), encoding='utf8'))
 LAY = json.load(open(os.path.join(ROOT, CFG['world']['layout']['path']), encoding='utf8'))
-SH = json.load(open(os.path.join(HERE, 'shapes.json'), encoding='utf8'))
+SH = json.load(open(flag('shapes') or os.path.join(HERE, 'shapes.json'), encoding='utf8'))
+# The sheets made out of generated pictures (pipeline/generated/<unit>/sheets.py on agent/scenes-near), where a folder of them is named.
+SHEETS = json.load(open(os.path.join(flag('sheets'), 'sheets.json'), encoding='utf8')) if flag('sheets') else {'tiles': {}, 'cards': {}}
 SEED = CFG['seed']
 AREA = [a for a in LAY['areas'] if a.get('unit') == UNIT][0]
 WATER_Y = AREA['water_level_y']
@@ -65,7 +67,7 @@ def mask(p, normal, extra_moss=0.0):
     wet = 1.0 if t <= 0 else math.exp(-(t / 0.45) ** 2)
     return (moss, wet, 0.0)
 
-def tube(sh, pts, radii, segs=8, tile=1.0, broken_end=0.0, rng=None, moss=0.0, grain_along=False, torn_start=0.0, end_sh=None):
+def tube(sh, pts, radii, segs=8, tile=1.0, broken_end=0.0, rng=None, moss=0.0, grain_along=False, torn_start=0.0, end_sh=None, lump=0.0):
     """A round sweep along points, closed at both ends; a broken end is torn, not cut square."""
     pts = [Vector(p) for p in pts]
     n = len(pts)
@@ -85,6 +87,7 @@ def tube(sh, pts, radii, segs=8, tile=1.0, broken_end=0.0, rng=None, moss=0.0, g
             a = 2 * math.pi * j / segs
             dirn = side * math.cos(a) + up * math.sin(a)
             r = radii[ii] * scale
+            if lump: r *= 1 + lump * nz(pts[ii].x * 2.3 + dirn.x * 1.7, pts[ii].y * 2.3 + dirn.y * 1.7, pts[ii].z * 2.3 + dirn.z * 1.7)  # no true round: knots and flats
             p = pts[ii] + dirn * r
             if i == n: p += tang[ii] * (radii[ii] * 0.3)
             if i == -1: p -= tang[ii] * (radii[ii] * 0.3)
@@ -94,7 +97,7 @@ def tube(sh, pts, radii, segs=8, tile=1.0, broken_end=0.0, rng=None, moss=0.0, g
                 p -= tang[ii] * (torn_start * (0.5 + nz(p.x * 40 + 7, p.y * 40, p.z * 40)) * (1.0 if i == 0 else -0.6))
             uv_ = (j / segs * max(1, round(2 * math.pi * radii[ii] / tile)) if tile else j / segs, run / (tile or 1.0))
             row.append(tuple(p)); uvr.append((uv_[1], uv_[0]) if grain_along else uv_)
-            cr.append(mask(p, dirn, moss))
+            cr.append(mask(p, dirn, moss[ii] if isinstance(moss, (list, tuple)) else moss))
         P.append(row); UV.append(uvr); C.append(cr)
     for k in range(len(P) - 1):
         # The torn face of an end is its own surface where one is named: the bare wood inside the bark.
@@ -240,7 +243,7 @@ def trunk(s, part, rng):
     def point(y, th):
         c = centre(y); r = radius(y, th)
         return Vector((c.x + r * math.cos(th), y, c.z + r * math.sin(th)))
-    U = max(2, round(2 * math.pi * Rt * 1.5 / T['uvTileM']))
+    U = max(2, round(2 * math.pi * Rt * T['uvRound'] / T['uvTileM']))
     if flag('debug'): print('RADII', part, 'Hb', round(Hb, 2), [(t_, [round(radius(WATER_Y + t_, 2 * math.pi * j / 24), 2) for j in range(24)]) for t_ in (0.0, 1.0, 2.5)])
     P, UV, C = [], [], []
     for y in ys:
@@ -346,7 +349,7 @@ def in_the_way(x, z, clear=1.3):
             if abs(d.dot(ax)) < s_['size'][0] / 2 + 0.45 and abs(d.dot(az)) < s_['size'][2] / 2 + 0.45: return True
     return False
 
-def vine_run(vsh, A, B, sag, r0, rng, strands=2, n=48, broken_end=0.0):
+def vine_run(vsh, A, B, sag, r0, rng, strands=2, n=48, broken_end=0.0, at_trunk=(False, False)):
     """A vine from A to B, sagging; two strands wind round each other."""
     kk = rng.random() * 77; d = (B - A); ln = d.length; d = d.normalized()
     e1 = d.cross(Vector((0, 1, 0))); e1 = e1.normalized() if e1.length > 1e-3 else Vector((1, 0, 0)); e2 = d.cross(e1)
@@ -358,7 +361,9 @@ def vine_run(vsh, A, B, sag, r0, rng, strands=2, n=48, broken_end=0.0):
             p += (e1 * nz(kk, q * ln * 0.8, 0) + e2 * nz(0, q * ln * 0.8, kk)) * (wob * ends)
             if strands > 1: tw = sidx * math.pi + q * ln * 2.4; p += (e1 * math.cos(tw) + e2 * math.sin(tw)) * (r0 * 1.05)
             pts.append(p)
-        tube(vsh, pts, [r0 * (0.8 + 0.4 * abs(nz(kk, i * 0.3, sidx))) for i in range(n + 1)], segs=8, tile=0.5, broken_end=broken_end)
+        # Moss gathers on a vine where it meets its trunk.
+        Cu = SH['curtain']; near = [min((q_ * ln) if at_trunk[0] else 1e9, ((1 - q_) * ln) if at_trunk[1] else 1e9) for q_ in (i / n for i in range(n + 1))]
+        tube(vsh, pts, [r0 * (0.8 + 0.4 * abs(nz(kk, i * 0.3, sidx))) for i in range(n + 1)], segs=8, tile=0.5, broken_end=broken_end, moss=[Cu['mossAtTrunk'] * clamp(1 - d_ / Cu['mossAtTrunkM']) for d_ in near])
 
 def curtain(s, part, rng, trees):
     """The vine curtain across the boardwalk, in two pieces of one part: whole, and cut with what fell. The mechanism says which stands."""
@@ -388,14 +393,14 @@ def curtain(s, part, rng, trees):
                 rad.append(rr * (1 - (1 - cls['tipOfRadius']) * q ** 1.5) * (0.88 + 0.3 * abs(nz(kk, q * ln * 2.2, 3))))
             cut_y = DECK_Y + (r.uniform(*Cu['cutHighM']) if abs(x) < Cu['wayHalfM'] else r.uniform(*Cu['cutLowM']))
             stems.append({'key': key, 'pts': pts, 'rad': rad, 'r': rr, 'segs': cls['segs'], 'twin': (r.uniform(0.45, 0.8) if r.random() < cls['twin'] else 0.0), 'twinAt': r.uniform(0, 6.28), 'twinTurnsPerM': r.uniform(0.5, 1.4),
-                          'leafy': cls['leaves'] * (1.0 if r.random() < cls['leafyShare'] else 0.0), 'cutY': cut_y})
+                          'leafy': cls['leaves'] * (1.0 if r.random() < cls['leafyShare'] else 0.0), 'cutY': cut_y, 'material': cls.get('material', 'leafy-door-vines')})
     for piece in ('whole', 'cut'):
         # The whole curtain is one shape. The cut one is a file of nodes: what stays still, each stub that hangs and swings, each length that falls.
         own = f'{part}#{piece}' if piece == 'whole' else f'{part}#{piece}@still'
         if piece == 'cut': NODES[own] = {'node': 'still', 'pivot': Vector((0, 0, 0)), 'p': Vector((0, 0, 0)), 'q': Quaternion()}
         vsh = shape(own, 'leafy-door-vines'); r2 = rng_for(s['name'] + ':carrier')
         r0 = r2.uniform(*Cu['carrierRadiusM'])
-        vine_run(vsh, trunk_at(-1), left, r2.uniform(0.3, 0.7), r0, r2); vine_run(vsh, left, right, 0.12, r0, r2, n=16); vine_run(vsh, right, trunk_at(1), r2.uniform(0.3, 0.7), r0, r2)
+        vine_run(vsh, trunk_at(-1), left, r2.uniform(0.3, 0.7), r0, r2, at_trunk=(True, False)); vine_run(vsh, left, right, 0.12, r0, r2, n=16); vine_run(vsh, right, trunk_at(1), r2.uniform(0.3, 0.7), r0, r2, at_trunk=(False, True))
         # From the curtain's top, beside the walker's way, stems swing ahead to the trunk on their side and sag across the corner of the view.
         r4 = rng_for(s['name'] + ':ahead'); door = Vector(AREA['doors'][0]['p']) if AREA.get('doors') else c
         for side in (-1, 1):
@@ -405,7 +410,7 @@ def curtain(s, part, rng, trees):
             for k in range(Cu['aheadStems']):
                 B = tc + inward * (t['size'][0] * Cu['aheadIntoTrunk']); B.y = WATER_Y + r4.uniform(*Cu['aheadOnTrunkM'])
                 A = c + ax * (side * (Cu['wayHalfM'] + r4.uniform(*Cu['aheadFromWayM']))); A.y = top - r4.uniform(0.0, 0.3)
-                vine_run(vsh, A, B, r4.uniform(*Cu['aheadSagM']), r0 * r4.uniform(0.9, 1.4), r4, strands=r4.choice((1, 2)))
+                vine_run(vsh, A, B, r4.uniform(*Cu['aheadSagM']), r0 * r4.uniform(0.9, 1.4), r4, strands=r4.choice((1, 2)), at_trunk=(False, True))
         if piece == 'cut':
             # Chips of the cut stems on the boards under the cut.
             r5 = rng_for(s['name'] + ':chips')
@@ -418,7 +423,7 @@ def curtain(s, part, rng, trees):
                 box(vsh, chip, nu=1, nv=1, nw=1, tile=0.5, size=(ln, wd, th))
         if piece == 'whole':
             ends = shape(own, Cu['cutEndMaterial']); lsh = shape(own, Cu['leafMaterial'])
-            for st in stems: woody(vsh, st['pts'], st['rad'], st, ends); leaves(lsh, st['pts'], st['rad'], st)
+            for st in stems: woody(shape(own, st['material']), st['pts'], st['rad'], st, ends); leaves(lsh, st['pts'], st['rad'], st)
         else: cut_stems(s, part, stems, c, ax, w, door)
 
 def cut_stems(s, part, stems, c, ax, w, door):
@@ -426,19 +431,19 @@ def cut_stems(s, part, stems, c, ax, w, door):
     swings; the length under the cut drops on its foot and topples to where it lies. The file holds each at its rest; the table says how it came there."""
     Cu = SH['curtain']; Mv = Cu['moves']; fall_s = CFG['units'][UNIT]['build']['cut']['fallSeconds']
     r = rng_for(s['name'] + ':moves'); to_break = Vector((door.x - c.x, 0, door.z - c.z)).length; fwd = Vector((door.x - c.x, 0, door.z - c.z)).normalized(); up = Vector((0, 1, 0))
-    def shapes(own): return shape(own, 'leafy-door-vines'), shape(own, Cu['cutEndMaterial']), shape(own, Cu['leafMaterial'])
+    def shapes(own, st): return shape(own, st['material']), shape(own, Cu['cutEndMaterial']), shape(own, Cu['leafMaterial'])
     for k, st in enumerate(stems):
         pts, rad = st['pts'], st['rad']; n = len(pts)
         keep = [i for i, p_ in enumerate(pts) if p_.y >= st['cutY']]
         if len(keep) < 3: continue
         at = keep[-1]; start = r.uniform(0, Mv['startShare'])
-        own = f'{part}#cut@hang-{k:02d}'; vsh, ends, lsh = shapes(own)
+        own = f'{part}#cut@hang-{k:02d}'; vsh, ends, lsh = shapes(own, st)
         woody(vsh, pts, rad, st, ends, torn=rad[at] * Cu['tornOfRadius'], only=(0, at)); leaves(lsh, pts, rad, st, only=(0, at))
         axis = Quaternion(up, math.radians(r.uniform(-Mv['swingYawDeg'], Mv['swingYawDeg']))) @ ax
         NODES[own] = {'node': f'hang-{k:02d}', 'pivot': pts[0].copy(), 'p': pts[0].copy(), 'q': Quaternion(),
                       'moves': {'kind': 'swing', 'startShare': round(start, 3), 'axis': [round(v, 4) for v in axis], 'deg': round(r.uniform(*Mv['swingDeg']) * r.choice((-1, 1)), 2), 'turns': round(r.uniform(*Mv['swingTurns']), 2)}}
         if n - at < 3 or pts[at].y - pts[-1].y < Mv['leastM']: continue
-        own = f'{part}#cut@fall-{k:02d}'; vsh, ends, lsh = shapes(own)
+        own = f'{part}#cut@fall-{k:02d}'; vsh, ends, lsh = shapes(own, st)
         woody(vsh, pts, rad, st, ends, torn_start=rad[at] * Cu['tornOfRadius'], only=(at, n - 1))
         foot = pts[-1]; local = [pts[i] - foot for i in range(at, n)]; chord = local[0]; ln = chord.length
         lr = [r_ * max(1.0, 0.95 + 1.95 * st['twin']) for r_ in rad[at:]]  # as thick as it lies: with the strand wound round it
@@ -488,6 +493,27 @@ def leaves(lsh, pts, rad, st, only=None, keep=None):
     """The leaves of a stem: small, in ones and twos and threes, each on its own short stalk, folded along its rib; both faces are made. `only` names the first and last point of the length whose leaves are made; `keep` says of a leaf's corners whether it is made."""
     Cu = SH['curtain']
     if not st['leafy']: return
+    cards = SHEETS['cards'].get(Cu['leafMaterial'], {}).get('cards') if Cu['leafCards'] else None
+    if Cu['leafCards'] and not cards: raise SystemExit(f"curtain.leafCards is set and no sheet of cards is given for {Cu['leafMaterial']} (--sheets)")
+    if cards:
+        # Sprigs: each a card that wears one sprig of the leaf sheet, hanging out and down from the stem, turned its own way. One face; the look shows a card from both sides.
+        r = rng_for(st['key'] + ':sprigs'); run = 0.0; nxt = r.uniform(*Cu['sprigEveryM']); upv = Vector((0, 1, 0))
+        for i in range(1, len(pts)):
+            run += (pts[i] - pts[i - 1]).length
+            while run >= nxt:
+                nxt += r.uniform(*Cu['sprigEveryM']) / st['leafy']
+                for k in range(r.choice(Cu['sprigsAtOnce'])):
+                    card = cards[r.randrange(len(cards))]; u0, v0, u1, v1 = card['uv']; H = r.uniform(*Cu['sprigM']); W = H * card['px'][0] / card['px'][1]
+                    a = r.uniform(0, 2 * math.pi); out = Vector((math.cos(a), 0, math.sin(a))); down = (out * r.uniform(*Cu['sprigOut']) - upv).normalized()
+                    side = Quaternion(down, r.uniform(-Cu['sprigTwistRad'], Cu['sprigTwistRad'])) @ out.cross(upv).normalized()
+                    if r.random() < 0.5: v0, v1 = v1, v0
+                    if r.random() < 0.5: u0, u1 = u1, u0
+                    mid = pts[i] + out * rad[i] + down * (H * r.uniform(*Cu['sprigHangs']))
+                    V = [tuple(mid - down * (H / 2) - side * (W / 2)), tuple(mid - down * (H / 2) + side * (W / 2)), tuple(mid + down * (H / 2) + side * (W / 2)), tuple(mid + down * (H / 2) - side * (W / 2))]
+                    if only and not only[0] <= i <= only[1]: continue  # the same sprigs on the whole stem and on its lengths
+                    if keep and not keep(V): continue
+                    lsh.tris(V, [[0, 1, 2], [0, 2, 3]], [(u0, v1), (u1, v1), (u1, v0), (u0, v0)], [(0.0, 0.0, 0.0)] * 4)
+        return
     r = rng_for(st['key'] + ':leaves'); run = 0.0; nxt = r.uniform(*Cu['leafEveryM'])
     for i in range(1, len(pts)):
         run += (pts[i] - pts[i - 1]).length
@@ -550,9 +576,15 @@ def torn_planks(part, door, rng):
         plank(sh, Vector((d.x + x, BED_Y + r2.uniform(*Tp['sunkenOverBedM']), d.z + z)), ax, az, ln, r2.uniform(*D['plankWidthM']), D['plankThickM'], r2, ragged=0.03, tilt=(r2.uniform(-0.12, 0.12), r2.uniform(-0.05, 0.05)), ends=(-0.02, -0.02))
 
 def branch(s, part, rng):
-    sh = shape(part, 'swamp-trunk-bark'); c, ax, az = frame_of(s); L = s['size'][0]; r = s['size'][1] / 2; n = 24; k = rng.random() * 30
+    """The fallen branch across the deck: bark over a body that is no true round, a broken end with bare old wood in it, the stub of a limb, a few twigs."""
+    Br = SH['branch']; sh = shape(part, 'swamp-trunk-bark'); wood = shape(part, Br['endMaterial']); c, ax, az = frame_of(s); L = s['size'][0]; r = s['size'][1] / 2; n = 24; k = rng.random() * 30
     pts = [c + ax * ((i / n - 0.5) * L) + az * (0.22 * math.sin(i / n * 2.6 + 0.4) - 0.1 + 0.05 * nz(k, i * 0.3, 0)) + Vector((0, 0.035 * nz(0, i * 0.3, k) + (-(r * 2.2) * clamp((abs(i / n - 0.5) * 2 - 0.55) / 0.45) ** 2), 0)) for i in range(n + 1)]
-    tube(sh, pts, [r * (1.25 - 0.7 * i / n) * (1 + 0.12 * nz(k, i * 0.5, 4)) for i in range(n + 1)], segs=10, tile=0.5, broken_end=0.05)
+    rad = [r * (1.25 - 0.7 * i / n) * (1 + 0.12 * nz(k, i * 0.5, 4)) for i in range(n + 1)]
+    tube(sh, pts, rad, segs=Br['segs'], tile=0.5, torn_start=rad[0] * Br['tornOfRadius'], broken_end=rad[-1] * Br['tornOfRadius'], end_sh=wood, lump=Br['lump'])
+    # The stub of a limb that broke off: short, thick, standing up and aside, its end bare.
+    i = int(n * rng.uniform(*Br['stubAt'])); a = rng.uniform(-0.9, 0.9); ln = rng.uniform(*Br['stubM']); rs = rad[i] * rng.uniform(*Br['stubOfRadius'])
+    d = (ax * (0.35 * rng.choice((-1, 1))) + az * math.sin(a) + Vector((0, math.cos(a), 0))).normalized()
+    tube(sh, [pts[i] + d * (rad[i] * 0.5 + ln * q / 4) for q in range(5)], [rs * (1 - 0.12 * q) for q in range(5)], segs=8, tile=0.5, broken_end=rs * Br['tornOfRadius'], end_sh=wood, lump=Br['lump'])
     for t in range(3):
         i = rng.randint(6, n - 3); a = rng.uniform(-1.2, 1.2); ln = rng.uniform(0.25, 0.6)
         tw = [pts[i] + (ax * math.cos(a) + az * math.sin(a) + Vector((0, 0.35, 0))) * (ln * q / 5) for q in range(6)]
@@ -709,9 +741,18 @@ def maps(out):
         fx = np.fft.fftfreq(n) * n; kx, ky = np.meshgrid(fx, fx); k = np.sqrt((kx * ax) ** 2 + (ky * ay) ** 2); k[0, 0] = 1e9
         f = np.fft.ifft2(np.exp(2j * np.pi * r.random((n, n))) / k ** beta).real
         return (f - f.mean()) / f.std()
+    import shutil
     table = {}
+    worn = {mat for by_mat in PARTS.values() for mat, sh_ in by_mat.items() if sh_.f}
+    # A sheet made out of a generated picture stands in for the map by rule of the same material; only what a shape wears is laid beside the models.
+    for kind in ('tiles', 'cards'):
+        for name, T_ in SHEETS[kind].items():
+            if name not in worn: continue
+            for key in ('colour', 'normal', 'height'):
+                if key in T_: shutil.copyfile(os.path.join(flag('sheets'), T_[key]), os.path.join(out, T_[key]))
+            table[name] = T_; print('SHEET', name, T_['bytes'])
     for name, M in SH['maps'].items():
-        if name == 'note': continue
+        if name == 'note' or name in table or name not in worn: continue
         n = M['sizePx']; r = np.random.default_rng(int(rng_for('map:' + name).random() * 2 ** 31)); u, v = np.meshgrid(np.arange(n) / n, np.arange(n) / n)
         if M['kind'] == 'bark':
             ridge = np.abs(np.sin(np.pi * (M['ridges'] * u + M['wander'] * field(n, 2.2, 1, 5, r)))) ** 0.55
@@ -769,7 +810,7 @@ def to_blender():
             for vi, cc in enumerate(sh.col): col.data[vi].color = (cc[0], cc[1], 1.0 - cc[2], 1.0)  # the third number of a shape is how deep in a hollow; the file's blue is how open
             for poly in me.polygons: poly.use_smooth = True
             if mat not in mats:
-                mats[mat] = bpy.data.materials.new(mat); mats[mat].use_backface_culling = mat != 'hanging-moss'
+                mats[mat] = bpy.data.materials.new(mat); mats[mat].use_backface_culling = mat != 'hanging-moss' and mat not in SHEETS['cards']
             me.materials.append(mats[mat]); me.update()
             ob = bpy.data.objects.new(f"{nd['node']}:{mat}" if nd else f'{part}:{mat}', me); ob['part'] = base
             bpy.context.scene.collection.objects.link(ob); made.append(ob)
@@ -809,6 +850,12 @@ def render(mats, png, view):
     for name, m in mats.items():
         m.use_nodes = True; bsdf = m.node_tree.nodes.get('Principled BSDF'); cc = Rr['colours'].get(name, [0.4, 0.4, 0.4])
         bsdf.inputs['Base Color'].default_value = (cc[0], cc[1], cc[2], 1); bsdf.inputs['Roughness'].default_value = 0.85
+        colour = os.path.join(flag('out') or '', f'{name}.colour.png')
+        if os.path.exists(colour):
+            # Where a colour sheet lies beside the models the working look wears it, cut by its alpha where it is a card.
+            cimg = bpy.data.images.load(colour); ctex = m.node_tree.nodes.new('ShaderNodeTexImage'); ctex.image = cimg
+            m.node_tree.links.new(ctex.outputs['Color'], bsdf.inputs['Base Color'])
+            if name in SHEETS['cards']: m.node_tree.links.new(ctex.outputs['Alpha'], bsdf.inputs['Alpha'])
         relief = os.path.join(flag('out') or '', f'{name}.normal.png')
         if os.path.exists(relief):
             # The shapes carry their own relief maps in this look, nothing else.

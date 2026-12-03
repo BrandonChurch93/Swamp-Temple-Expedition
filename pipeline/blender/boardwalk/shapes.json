@@ -93,7 +93,9 @@
   "kneeNote": "A knee stands out of the bed beside the foot: kneeRadiusM is its girth under the head, kneeFoot is how much wider it is at the water for a knee as tall as it stands (it widens on into the bed), kneeHeadOfRadius is how long its round head is, in its own radius, kneeLean is how far the head stands off the foot, as a part of the height.",
   "kneeHeadOfRadius": 1.2,
   "rootMoss": 0.45,
-  "rootMossNote": "How much moss the upper faces of the buttress roots gather over the rest of the trunk (look_builder, Dec 3, 2026, 9:20 AM MT: red can go higher there)."
+  "rootMossNote": "How much moss the upper faces of the buttress roots gather over the rest of the trunk (look_builder, Dec 3, 2026, 9:20 AM MT: red can go higher there).",
+  "uvRound": 2.4,
+  "uvRoundNote": "uvRound: how many times the girth above the buttress the bark sheet is counted round the trunk, so that its strips keep their width on the wide foot the walker stands beside."
  },
  "moss": {
   "clumpEveryM": [
@@ -474,7 +476,8 @@
     ],
     "stepM": 0.09,
     "tipOfRadius": 0.75,
-    "besideWay": true
+    "besideWay": true,
+    "material": "swamp-trunk-bark"
    },
    {
     "name": "middle",
@@ -523,7 +526,7 @@
     "tipOfRadius": 0.35
    }
   ],
-  "classesNote": "The stems of the curtain by girth (kit/04-LOOK.md, 6: woody stems in many thicknesses, layered deep). count: how many; radiusM: at the top; segs: sides of the round; twin: the share that carries a second strand wound round it; leaves and leafyShare: how thick the leaves stand and on what share of the stems; wanderM: how far a stem strays from its line; kinks: how many knots it turns at; overDeckM: how far over the deck it ends; tipOfRadius: its girth at the tip, as a part of its top; besideWay: only beside the walker's way.",
+  "classesNote": "The stems of the curtain by girth (kit/04-LOOK.md, 6: woody stems in many thicknesses, layered deep). count: how many; radiusM: at the top; segs: sides of the round; twin: the share that carries a second strand wound round it; leaves and leafyShare: how thick the leaves stand and on what share of the stems; wanderM: how far a stem strays from its line; kinks: how many knots it turns at; overDeckM: how far over the deck it ends; tipOfRadius: its girth at the tip, as a part of its top; besideWay: only beside the walker's way. material: the surface a stem of the class wears where it is not the vine's own (the thick ones wear bark).",
   "slantM": [
    0.1,
    0.3
@@ -577,7 +580,34 @@
     0.3,
     1.8
    ]
-  }
+  },
+  "leafCards": false,
+  "sprigEveryM": [
+   0.08,
+   0.2
+  ],
+  "sprigsAtOnce": [
+   1,
+   1,
+   2
+  ],
+  "sprigM": [
+   0.13,
+   0.24
+  ],
+  "sprigOut": [
+   0.25,
+   1.0
+  ],
+  "sprigTwistRad": 0.9,
+  "sprigHangs": [
+   0.25,
+   0.45
+  ],
+  "sprigNote": "leafCards: the leaves are cards that wear the sprigs of the leaf sheet (pipeline/generated/boardwalk on agent/scenes-near), where the look cuts a card by its alpha; false: small shapes of their own. sprigEveryM: the run of stem between two places with sprigs, for a stem in full leaf. sprigsAtOnce: how many at one place. sprigM: the long side of a card. sprigOut: how far a sprig leans out from straight down. sprigTwistRad: how far it turns about its own length. sprigHangs: where on its length it meets the stem.",
+  "mossAtTrunk": 0.8,
+  "mossAtTrunkM": 0.9,
+  "mossAtTrunkNote": "Moss on a vine where it meets its trunk: the red of the mask at the trunk, falling to nothing over mossAtTrunkM of vine."
  },
  "reeds": {
   "clumpsPerTrunk": [
@@ -701,7 +731,7 @@
   ]
  },
  "maps": {
-  "note": "One height map and its normal map for each surface kind that carries relief, by the material's name (look_builder's ask of Dec 3: per kind, no atlas, linear; 2048 for trunks and deck, 1024 for vines). tileM is what one tile covers on the mesh, about, along u and v; reliefM the depth the height spans.",
+  "note": "One height map and its normal map for each surface kind that carries relief, by the material's name (look_builder's ask of Dec 3: per kind, no atlas, linear; 2048 for trunks and deck, 1024 for vines). tileM is what one tile covers on the mesh, about, along u and v; reliefM the depth the height spans. Where the bake is given sheets made out of generated pictures (--sheets), those stand in for the maps by rule of the same material.",
   "swamp-trunk-bark": {
    "kind": "bark",
    "sizePx": 2048,
@@ -737,5 +767,25 @@
    "twist": 2,
    "wander": 0.5
   }
+ },
+ "branch": {
+  "note": "The fallen branch across the deck (world/layout.json gives its place and size).",
+  "segs": 12,
+  "lump": 0.22,
+  "tornOfRadius": 0.9,
+  "endMaterial": "dock-and-boardwalk-wood",
+  "stubAt": [
+   0.3,
+   0.6
+  ],
+  "stubM": [
+   0.14,
+   0.26
+  ],
+  "stubOfRadius": [
+   0.45,
+   0.65
+  ],
+  "numbersNote": "segs: sides of the round. lump: how far the body strays from a true round. tornOfRadius: how deep an end is torn, as a part of its girth. endMaterial: the bare old wood in a broken end. stubAt: where along the branch the stub of a limb stands. stubM: its length. stubOfRadius: its girth, as a part of the branch's there."
  }
 }
