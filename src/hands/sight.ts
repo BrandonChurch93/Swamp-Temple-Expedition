@@ -80,23 +80,35 @@ export function before(world: World, tool: ToolRow, waiting: readonly ToolRow[],
   return names;
 }
 
+/** Where the words of a thing that waits are read from, and the way the walker walks there: one metre long on the plan, x and z. */
+export interface ReadPlace { eyes: Vec3; ahead: [number, number] }
+
 /**
  * The eyes of a walker who reads the words of a thing that waits: on the path of its area, on the way in to the
  * path's point nearest the thing, where the thing is messages.readDistanceM away on the plan; the start of the
- * path where the whole way in is nearer than that. The eyes are walk.eyeHeightM above the path.
+ * path where the whole way in is nearer than that. The eyes are walk.eyeHeightM above the path. `ahead` is the
+ * way the path runs there, on toward the thing.
  */
-export function readFrom(world: World, tool: ToolRow): Vec3 {
+export function readPlace(world: World, tool: ToolRow): ReadPlace {
   const path = solidOf(world, tool)?.area.path ?? [];
   const grip = gripPoint(world, tool, foundPose(world, tool));
   const eyeM = world.sources.config.walk.eyeHeightM;
   if (path.length === 0) throw new Error(`The hands: the area where the ${tool.name} waits has no path in world/layout.json to read its words from.`);
   const far = (p: readonly number[]): number => Math.hypot(p[0] - grip[0], p[2] - grip[2]);
+  /** The way from one point of the path to the next, one metre long; the way to the thing where the path has no other point. */
+  const run = (from: number, to: number): [number, number] => {
+    const [a, b] = [path[Math.max(0, Math.min(from, to))].p, path[Math.min(path.length - 1, Math.max(from, to, 1))].p];
+    const [x, z] = a === b ? [grip[0] - a[0], grip[2] - a[2]] : [b[0] - a[0], b[2] - a[2]];
+    const length = Math.hypot(x, z);
+    return length > 0 ? [x / length, z / length] : [0, -1];
+  };
   let at = 0;
   for (const [i, point] of path.entries()) if (far(point.p) < far(path[at].p)) at = i;
   const read = world.table.numbers.readDistanceM;
   for (let k = at; k >= 0; k -= 1) {
     const a = path[k].p;
-    if (far(a) >= read || k === 0) return [a[0], a[1] + eyeM, a[2]];
+    // At a point of the path: the way runs on to the next point toward the thing, or came in from the one before.
+    if (far(a) >= read || k === 0) return { eyes: [a[0], a[1] + eyeM, a[2]], ahead: k < at ? run(k, k + 1) : run(k - 1, k) };
     // Back along the way in, to where the thing is at reading distance.
     const b = path[k - 1].p;
     const [dx, dz] = [b[0] - a[0], b[2] - a[2]];
@@ -104,7 +116,12 @@ export function readFrom(world: World, tool: ToolRow): Vec3 {
     const along = dx * dx + dz * dz;
     const half = dx * ex + dz * ez;
     const t = along === 0 ? Infinity : (-half + Math.sqrt(half * half - along * (ex * ex + ez * ez - read * read))) / along;
-    if (t <= 1) return [a[0] + dx * t, a[1] + (b[1] - a[1]) * t + eyeM, a[2] + dz * t];
+    if (t <= 1) return { eyes: [a[0] + dx * t, a[1] + (b[1] - a[1]) * t + eyeM, a[2] + dz * t], ahead: run(k - 1, k) };
   }
-  return [path[0].p[0], path[0].p[1] + eyeM, path[0].p[2]];
+  return { eyes: [path[0].p[0], path[0].p[1] + eyeM, path[0].p[2]], ahead: run(0, 1) };
+}
+
+/** The eyes of `readPlace`. */
+export function readFrom(world: World, tool: ToolRow): Vec3 {
+  return readPlace(world, tool).eyes;
 }
