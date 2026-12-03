@@ -1769,7 +1769,7 @@ describe('the world on the page', () => {
       for (const tier of tiers) {
         s.setTier(tier);
         const plain = await since(() => s.frame(0));
-        s.setDiagnostic('depth');
+        s.setDiagnostic('ids');
         const diagnostic = await since(() => s.frame(0));
         s.setDiagnostic(null);
         out.push({ tier, plain, diagnostic });
