@@ -109,27 +109,194 @@ How to read the blocks:
 
 ### Blender
 
-Read in progress; this block is written before Phase 0, step 6 closes.
+- Used for: modelling the rooms and the props by script with no window, and baking light (`method.baseline` in `config/showcase.json`). A tool of the build.
+- In use: yes.
+- Version in this build: 4.5.17 LTS, kept in `.tools/blender-4.5.17-linux-x64/` on the lead's machine (STATED: kit/PROGRESS.md, Pinned versions and Workspace record). Not on this reader's machine (MEASURED: `which blender` gave nothing), so nothing here was read from the program itself.
+- Terms:
+  - [BL1] https://www.blender.org/about/license/, the page "Blender is Free Software"; no date on the page.
+  - [BL2] https://raw.githubusercontent.com/blender/blender/v4.5.17/COPYING, the file `COPYING` at the tag `v4.5.17` of Blender's mirror on GitHub; it carries the line "2010, Blender Foundation".
+  - [GN1] https://www.gnu.org/licenses/gpl-faq.en.html, the Free Software Foundation's questions and answers on the GNU licences; the page ends "$Date: 2026/01/13 15:26:29 $".
+- Read: Dec 2, 2026, 6:25 to 6:36 PM MT. [BL1] could not be fetched fresh: `curl` got HTTP 403 (a challenge page), the workspace's page fetcher with its cache off returned an error and no text, a reader view (r.jina.ai) refused the request, and the Internet Archive's copy answered HTTP 403 with a challenge page. The text read is the copy the workspace's page fetcher holds in its cache (it marked the answer as cached), taken at 6:25 PM MT and read whole. MEASURED: that copy has every sentence quoted here. UNKNOWN: the day that cached copy was taken, so whether the page reads the same today. [BL2] with `curl` (HTTP 200). [GN1] through the workspace's page fetcher with its cache off (`curl` got HTTP 502).
+- In a public world on the web: allowed. STATED [BL1], Your Artwork: "What you create with Blender is your sole property. All your artwork – images or movie files – including the .blend files and other data files Blender can write, is free for you to use as you like." And: "Blender’s GNU GPL license guarantees you this freedom." So the models and the baked light that the scripts write are the build's own. STATED [GN1]: "The output of a program is not, in general, covered by the copyright on the code of the program."
+- In a published film: allowed, by the same sentences. STATED [BL1], in the page's heading: "Free to Share. Free to Sell Your Work."
+- Limits that matter here:
+  - Blender itself is under the GPL. STATED [BL1]: "Blender is released under the GNU General Public License (GPL, or “free software”)." and "All the components that together make Blender are compatible under the newer GNU GPL Version 3 or later. That is also the license to use for any distribution of Blender binaries." STATED [BL2]: "Apart from the GNU GPL, Blender is not available under other licenses."
+  - The kit lets a GPL tool be used at build time only (kit/06-ASSETS.md, Licences this project allows: "A tool under GPL or AGPL may be used at build time under `pipeline/` and never ships to the browser."). Blender fits that: it runs on the build machine, `.tools/` is ignored by git, and no part of the program goes into the site or the film. Only the files it writes do.
+  - The build's own Blender scripts call Blender's Python interface. STATED [BL1], Add-ons (Python scripts): "The GNU GPL license therefore requires that such scripts (if published) are being shared under a GPL compliant license." The scripts under `pipeline/` lie in a public repo, so they are published. This reaches the scripts only, not the models they make.
+- Open:
+  - UNKNOWN: which licence the repo gives its own Blender scripts, and whether it is one the GPL accepts. Looked for a licence file at the root of the repo: none (MEASURED Dec 2, 2026, 6:42 PM MT: no `LICENSE`, `LICENCE` or `COPYING` at the root, no licence field in `package.json`, no such word in `README.md`; `pipeline/` did not exist yet at `origin/main` `58c24b5`). One sentence for the manager; the reader changes nothing outside this file.
+  - UNKNOWN: the licence of any file that comes with Blender and that a script might copy into the build (a bundled picture of the sky, a bundled brush or font). [BL1] speaks of what a user creates, not of files Blender brings. Looked in [BL1] for `HDRI`, `bundled` and `font`: `bundled` stands once, in a sentence on add-ons; there is no sentence on such files. If a script uses one, it gets its own row under Outside files first.
 
 ### ffmpeg and ffprobe
 
-Read in progress.
+- Used for: writing the film and every test video (H.264 picture; AAC or MP3 sound), and reading files with `ffprobe`. A tool of the build.
+- In use: yes.
+- Version in this build: `ffmpeg version 8.0.1-3ubuntu2` and `ffprobe version 8.0.1-3ubuntu2` (MEASURED on this reader's machine, Dec 2, 2026, 6:32 PM MT, with `ffmpeg -version` and `ffprobe -version`; kit/PROGRESS.md gives the same string for the lead's machine). From the line `configuration:` of `ffmpeg -version` and from `ffmpeg -encoders`, MEASURED the same way:
+  - `--enable-gpl` is there. `--enable-nonfree` is not there. `--enable-version3` is not there. `ffmpeg -L` says the program is under the GPL, version 2 or later.
+  - H.264 encoders: `libx264` and `libx264rgb` (built in with `--enable-libx264`), and the hardware ones `h264_nvenc`, `h264_qsv`, `h264_v4l2m2m`, `h264_vaapi`, `h264_vulkan`, which need hardware this machine does not have.
+  - AAC encoder: `aac`, FFmpeg's own. `libfdk_aac` is not built in, which fits a build without `--enable-nonfree`.
+  - MP3 encoders: `libmp3lame` (`--enable-libmp3lame`) and `libshine` (`--enable-libshine`).
+- Terms: [FF1] https://ffmpeg.org/legal.html, "FFmpeg License and Legal Considerations"; no date on the page. [GN1] https://www.gnu.org/licenses/gpl-faq.en.html (see Blender), which [FF1] points to with the words "You may also wish to have a look at the GPL FAQ."
+- Read: Dec 2, 2026, 6:23 PM MT, [FF1] with `curl` (HTTP 200), whole. [GN1] at 6:34 PM MT through the workspace's page fetcher with its cache off (`curl` got HTTP 502).
+- The licence of the tool. STATED [FF1]: "FFmpeg is licensed under the GNU Lesser General Public License (LGPL) version 2.1 or later. However, FFmpeg incorporates several optional parts and optimizations that are covered by the GNU General Public License (GPL) version 2 or later. If those parts get used the GPL applies to all of FFmpeg." This build of the tool has those parts (`--enable-gpl`, `libx264`), so the GPL applies to the program. STATED [FF1]: "Note that FFmpeg is not available under any other licensing terms, especially not proprietary/commercial ones, not even in exchange for payment."
+- In a public world on the web: allowed for the files it writes; the program itself never ships. [FF1] has no sentence that claims anything in a file FFmpeg writes (MEASURED: [FF1] searched for `output`, `encoded`, `files you`, `your video`; no sentence on the files a user makes with it; the page is about the licence of the program and of programs built on it). STATED [GN1]: "The output of a program is not, in general, covered by the copyright on the code of the program. So the license of the code of the program does not apply to the output, whether you pipe it into a file, make a screenshot, screencast, or video." The kit lets a GPL tool be used at build time only; `ffmpeg` runs on the build machine and no part of it goes into the site.
+- In a published film: allowed as far as copyright in the film goes, by the same sentences. On patents, see the limits.
+- Limits that matter here:
+  - Patents on the codecs. STATED [FF1], Patent Mini-FAQ: "Q: Does FFmpeg use patented algorithms?" "A: We do not know, we are not lawyers so we are not qualified to answer this." The page then says that standards FFmpeg supports "contain vague hints that any conforming implementation might be subject to some patent rights in some jurisdictions", and gives the notices of two standards, under "For H.264:" and "And for MPEG-4:". For H.264 it gives: "ITU draws attention to the possibility that the practice or implementation of this Recommendation may involve the use of a claimed Intellectual Property Right."
+  - STATED [FF1]: "Patent laws vary wildly between jurisdictions, and in many countries patents on algorithms are not recognized." and "So whether you are safe or not depends on where you live and how judges interpret the law in your jurisdiction."
+  - STATED [FF1]: "Are you a private user working with FFmpeg for your own personal purposes? If so, there is remarkably little reason to be concerned. Are you using FFmpeg in a commercial software product? Read on to the next question..." The next answer is about a company that builds FFmpeg into a product it sells: "These companies found out that once you start trying to make money from patented technologies, the owners of the patents will come after their licensing fees. Notably, MPEG LA is vigilant and diligent about collecting for MPEG-related technologies." This build does not put FFmpeg into a product.
+  - The page names neither AAC nor MP3 (MEASURED: [FF1] searched for `AAC` and `MP3`, without regard to case: neither word is on the page).
+  - The H.264 encoder is not the same from machine to machine (STATED: kit/PROGRESS.md, Workspace record). That is a fact of the build, not of the terms.
+- Open:
+  - UNKNOWN: whether publishing a film encoded as H.264 with AAC or MP3 sound, free of charge, needs a patent licence from anyone. [FF1] does not say; it speaks of people who use the program and of companies that sell products with it, and says its makers "are not lawyers". Looked in [FF1] for a sentence on publishing or distributing encoded video: none. The patent pools' own pages were not read; they are not among the pages this read was given.
 
 ### The code stack
 
-Read in progress.
+- Used for: the world itself (the SDK and three.js), and building, type checking, testing and drawing it (the rest).
+- In use: yes.
+- Version in this build: as pinned in `package.json` and `package-lock.json` (MEASURED: both files read, Dec 2, 2026, 6:32 PM MT; `npm install` was not run). `dependencies`: `@iwsdk/core` 1.1.0 and `three`, which is `npm:super-three@0.185.0`. `devDependencies`: `typescript` 7.0.2, `vite` 8.4.1, `vitest` 4.1.12, `playwright-core` 1.65.1. Chromium is the workspace's own, Playwright build 1255 (STATED: kit/PROGRESS.md, Pinned versions).
+- Terms: the licence of each package as the npm registry gives it, and the licence file in the package's own repo. Addresses in the table.
+- Read: Dec 2, 2026, 6:32 to 6:38 PM MT. The licence and the repo with `npm view <name>@<version> license` and `npm view <name>@<version> repository.url`; each licence file with `curl` from the address in the table (HTTP 200) and its first lines read; for the packages in the list of dependencies, the licence file inside the package's own archive from the registry, read with `tar` without unpacking or installing it.
+
+| Package | Version | Licence, as the registry gives it | Licence file | Ships to the browser |
+| --- | --- | --- | --- | --- |
+| `@iwsdk/core` | 1.1.0 | MIT | https://raw.githubusercontent.com/facebook/immersive-web-sdk/main/LICENSE | yes |
+| `three` (`super-three`) | 0.185.0 | MIT | https://raw.githubusercontent.com/supermedium/three.js/afdd423e6187f679c383d6a4ebb69e9efd6b0825/LICENSE | yes |
+| `typescript` | 7.0.2 | Apache-2.0 | https://raw.githubusercontent.com/microsoft/TypeScript/v7.0.2/LICENSE.txt | no, build time |
+| `vite` | 8.4.1 | MIT | https://raw.githubusercontent.com/vitejs/vite/v8.4.1/packages/vite/LICENSE.md | no, build time |
+| `vitest` | 4.1.12 | MIT | https://raw.githubusercontent.com/vitest-dev/vitest/v4.1.12/packages/vitest/LICENSE.md | no, test time |
+| `playwright-core` | 1.65.1 | Apache-2.0 | https://raw.githubusercontent.com/microsoft/playwright/bbd948344ea9a60bf1e6f125c02ca99b2b51593b/LICENSE | no, test and capture time |
+| Chromium | Playwright build 1255 | not an npm package; its licence file is the BSD licence with three clauses | https://chromium.googlesource.com/chromium/src/+/main/LICENSE | no, a tool of the build |
+
+- Notes to the table (all MEASURED Dec 2, 2026, with the commands above):
+  - `@iwsdk/core`: the repo has no tag `v1.1.0` (that address gave HTTP 404), so the file is the one on the branch `main`. The package's own archive for 1.1.0 holds a `LICENSE` that begins "MIT License" and "Copyright (c) Meta Platforms, Inc. and affiliates."
+  - `three`: the commit is the `gitHead` the registry gives for `super-three@0.185.0`. The file begins "The MIT License".
+  - `typescript`: the `gitHead` the registry gives for 7.0.2 is not a commit of the repo the registry names (GitHub answered that it found no such commit), so the file is the one at the tag `v7.0.2`. It begins "Apache License".
+  - `vite` and `vitest`: each file begins by saying the tool "is released under the MIT license" and then lists the licences of the packages bundled inside the tool. Those run at build or test time only.
+  - `playwright-core`: the commit is the `gitHead` the registry gives for 1.65.1.
+  - Chromium: the file on the branch `main`, not the file of build 1255. It names "The Chromium Authors".
+- In a public world on the web: allowed. The two packages that ship are MIT, and so is every package they bring that names a licence; the exceptions are flagged below. MIT asks one thing of a site that ships the code. STATED in the licence files of `@iwsdk/core` and `three`: "The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software."
+- In a published film: allowed. A film is pictures of the running world and holds no copy of the code. None of the licence files read has a sentence about pictures a program draws (MEASURED: the MIT files are the standard short text, read whole).
+- What the kit allows (kit/06-ASSETS.md, Licences this project allows): "Code: packages from npm under MIT, Apache 2.0, BSD or ISC licences. A tool under GPL or AGPL may be used at build time under `pipeline/` and never ships to the browser." The six packages named above fit: four MIT, two Apache 2.0. Chromium's own licence file is BSD, and Chromium does not ship.
+- The direct dependencies of `@iwsdk/core@1.1.0` (MEASURED: `npm view @iwsdk/core@1.1.0 dependencies`, then the version the lockfile holds, then `npm view <name>@<version> license`). All of them ship to the browser with the SDK, as far as the SDK uses them.
+  - `@babylonjs/havok` 1.3.14: MIT.
+  - `@drawcall/uikitml` 0.1.8: MIT. FLAG, small: the lockfile holds no licence for it and the package's archive holds no licence file; the registry says MIT, and the repo's file (https://raw.githubusercontent.com/drawcall-ai/uikitml/main/LICENSE) begins "MIT License".
+  - `@iwsdk/locomotor` 1.1.0: MIT.
+  - `@iwsdk/scene-composition` 1.1.0: MIT.
+  - `@iwsdk/xr-input` 1.1.0: MIT.
+  - `@pmndrs/handle` 6.6.32: the registry gives "SEE LICENSE IN LICENSE". FLAG: the registry names no licence. The file in the package's archive is the MIT text (MEASURED: it holds the sentence of MIT quoted above, and "Copyright 2024 Bela Bohlender"). Repo file: https://raw.githubusercontent.com/pmndrs/xr/main/LICENSE.
+  - `@pmndrs/pointer-events` 6.6.32: "SEE LICENSE IN LICENSE". FLAG, the same; the file in the archive is the MIT text. Same repo file.
+  - `@pmndrs/uikit` 1.0.78: "SEE LICENSE IN LICENSE". FLAG, the same; the file in the archive is the MIT text. Repo file: https://raw.githubusercontent.com/pmndrs/uikit/main/LICENSE.
+  - `@preact/signals-core` 1.14.5: MIT.
+  - `@types/three` 0.185.4: MIT. Types only; nothing of it reaches the browser.
+  - `@types/webxr` 0.5.24: MIT. Types only.
+  - `elics` 3.4.2: MIT.
+  - `three`, as `npm:super-three@0.185.0`: MIT.
+  - `three-mesh-bvh` 0.9.18: MIT.
+- Limits that matter here. Further down the tree, in the whole lockfile (MEASURED: `package-lock.json` read by script, 157 entries under `packages` beside the root; kit/PROGRESS.md says 148 packages; the two counts were not reconciled). Every entry is MIT, Apache-2.0, ISC, BSD-2-Clause or BSD-3-Clause but these:
+  - FLAG: `@pmndrs/msdfonts` 1.0.78, brought by `@pmndrs/uikit` and `@drawcall/uikitml`; it can ship. The registry gives "SEE LICENSE IN LICENSE". Its licence file says "This package redistributes fonts from Google Fonts in MSDF format." and lists Roboto under "FONTS LICENSED UNDER APACHE LICENSE 2.0:" and sixteen more families, Inter and Open Sans among them, under "FONTS LICENSED UNDER SIL OPEN FONT LICENSE 1.1:". The SIL Open Font License is not one of the four the kit names. It is a licence for fonts, not for code. It matters only if the world draws text with one of those fonts through the SDK's panels.
+  - FLAG, small: `@pmndrs/uikit-horizon` 1.0.78 and `@pmndrs/uikit-lucide` 1.0.78, brought by `@drawcall/uikitml`; they can ship. "SEE LICENSE IN LICENSE"; the file in each archive is the MIT text. The licence of the icon drawings inside `@pmndrs/uikit-lucide` was not read apart from that file.
+  - FLAG: `railroad-diagrams` 1.0.0, CC0-1.0, brought by `nearley` 2.20.1 (MIT), which `@drawcall/uikitml` brings. CC0 gives up all rights and asks nothing, yet it is not one of the four the kit names. Whether its code reaches the browser is UNKNOWN (see Open).
+  - FLAG: `lightningcss` 1.33.0 and its eleven packages for single platforms, MPL-2.0, brought by `vite`. A tool of the build only; it does not ship. MPL 2.0 is not GPL or AGPL and not one of the four; the kit's sentence names neither case.
+- Open:
+  - UNKNOWN: which of the flagged packages end up in the built site. No build was run by this reader. `npm run build` and a search of `dist/` for the fonts of `@pmndrs/msdfonts` and for `railroad-diagrams` would settle it.
+  - UNKNOWN: whether the built site keeps the copyright and permission notices of the MIT packages it ships. A bundler may strip comments. Not measured; a search of the built files for `Copyright` would settle it, and a short notices file shipped with the site would mend it.
+  - UNKNOWN: the licences of the parts other projects have put inside Chromium build 1255. Only Chromium's own licence file was read. Chromium does not ship.
+  - For the manager: the kit's sentence allows MIT, Apache 2.0, BSD and ISC. The tree as pinned also holds CC0-1.0 (one package), MPL-2.0 (a build tool) and fonts under the SIL Open Font License 1.1. Whether those are let in is the manager's ruling; the reader flags them and changes nothing.
 
 ### Spark
 
-Read in progress.
+- Used for: drawing splat scenery beside the meshes, only if splat scenery is ever switched on.
+- In use: no (off: `method.scenery` is `baseline`; MEASURED: read from `config/showcase.json`). Not installed: `@sparkjsdev/spark` is in neither `package.json` nor `package-lock.json` (MEASURED: both searched).
+- Version in this build: none. The config names 2.4.0 for the day it is switched on (`method.spark.version`).
+- Terms: the registry gives MIT for `@sparkjsdev/spark@2.4.0` and the repo `git+https://github.com/sparkjsdev/spark.git`. Licence file: [SP1] https://raw.githubusercontent.com/sparkjsdev/spark/ffe210dc0a45d0515a06c9235878108112827d61/LICENSE, at the commit the registry gives as `gitHead` for 2.4.0; no date in the file but the year in its copyright line.
+- Read: Dec 2, 2026, 6:32 PM MT (`npm view @sparkjsdev/spark@2.4.0 license`, `repository.url` and `gitHead`) and 6:34 PM MT ([SP1] with `curl`, HTTP 200, whole). The licence file inside the package's archive from the registry begins with the same two lines (MEASURED with `tar`, not installed).
+- In a public world on the web: allowed. STATED [SP1]: "The MIT License" and "Copyright © 2025 WORLD LABS TECHNOLOGIES, INC." The file is the MIT text; it asks that "The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software."
+- In a published film: allowed; the licence has no sentence about pictures the code draws.
+- Limits that matter here: MIT is one of the licences the kit allows, so Spark could ship to the browser. The licence covers the code only. A splat file is not covered by it: its terms are those of the service that made it (see World Labs Atlas).
+- Open: UNKNOWN: the licences of the packages Spark itself brings. They were not read, since Spark is not installed. They are read from the lockfile on the day it is added.
 
 ### World Labs Atlas
 
-Read in progress.
+- Used for: nothing now. It would make a splat room from a picture (kit/03-METHOD.md, Scenery from the pictures).
+- In use: no (off: `method.scenery` is `baseline`; MEASURED: read from `config/showcase.json`). No account, no key, no call.
+- Version in this build: none.
+- Terms: [W1] https://docs.atlas.worldlabs.ai/terms-of-service.md, "Terms of Service"; the page says "Last updated date: 11.10.26".
+- Read: Dec 2, 2026, 6:23 PM MT, with `curl` (HTTP 200); the address serves Markdown, kept as served and read whole for sections 1.12, 2.3, 2.7 and the definitions 9.10, 9.23, 9.30, 9.31 and 9.34.
+- Is what kit/06-ASSETS.md states still on the page: yes, in substance, with two things the kit's sentence leaves out (below).
+  - The date. The kit says "last updated November 10, 2026". The page writes it as "11.10.26". Read month first, that is November 10, 2026; the page does not spell the month.
+  - Paid use. The kit says that what paid use through the developer key makes is the customer's, for any purpose. STATED [W1], 2.3 b: "As between the Parties and to the extent permitted under Applicable Law, Customer owns Outputs generated through Eligible Paid Access." And: "Customer may use, reproduce, modify, adapt, publish, translate, create derivative works from, sublicense, distribute, publicly perform and display such Outputs for any purpose, including Commercial Purposes, provided that such use complies with this TOS." STATED [W1], 9.23, that Eligible Paid Access "means use of: (a) an active Pro or higher Subscription Service; (b) paid API access; or (c) paid access other than a Subscription Service that World Labs designates as eligible."
+  - Free use. The kit says that what free, trial or promotional credit makes stays World Labs' and is for personal, non-commercial use only. STATED [W1], 2.3 a: "World Labs retains all rights in and to any Output generated through Low-Tier Access, excluding any portion of Inputs incorporated into the Output. World Labs grants Customer a revocable, non-exclusive, royalty-free, worldwide license to use, reproduce, modify, adapt, translate, and create derivative works from such Output solely for personal, Non-Commercial Use." STATED [W1], 9.30, that Low-Tier Access "means use of a free or Standard tier, including a trial, promotional, or other service arrangement that World Labs designates as Low-Tier Access, and any other use of the Services that is not Eligible Paid Access."
+  - Left out by the kit's sentence, first: Low-Tier Access is wider than free credit. By 9.30 it also holds the "Standard tier" and every use that is not Eligible Paid Access. So a paid plan under Pro gives output that stays World Labs'.
+  - Left out by the kit's sentence, second: for the developer key the right is conditional. STATED [W1], 2.3 b: "For API access, such rights are further subject to Section 1.12 and applicable Order Forms."
+- In a public world on the web: allowed only for output of Eligible Paid Access (2.3 b, quoted above). Output of Low-Tier Access may not ship: the licence in 2.3 a is "solely for personal, Non-Commercial Use", it does not list publishing or public display, and it is "revocable". So a room made on free credit never ships, as the kit says.
+- In a published film: the same line. 2.3 b lists "publish" and "publicly perform and display"; 2.3 a does not.
+- Limits that matter here:
+  - STATED [W1], 2.3 c: "Rights associated with an Output are determined by the access used to generate it at the time of Output generation." And: "an Output generated through Low-Tier Access remains subject to Section 2.3(a) even if Customer later upgrades". So paying later does not free a room made on free credit; it is made again on paid access.
+  - STATED [W1], 2.7: "Customer Parties may not misrepresent the origin or method of creation of Output. Upon World Labs' reasonable request, Customer will identify World Labs as the service provider in connection with public distribution or commercial exploitation of Output, in a manner specified by World Labs. Customer Parties may not remove, obscure, or alter any watermark, notice, or provenance data embedded in Output by World Labs or designated by World Labs to be preserved, including for compliance with Applicable Law."
+  - STATED [W1], 2.2: "World Labs may in its sole discretion charge fees for third-party access to, viewing, downloading, or other interaction with Outputs displayed publicly on the Site or through the Services." This is about World Labs' own site and services, not about the build's site.
+  - STATED [W1], 1.12 b: "End users who access the Services solely through Customer's applications are not Authorized Users." The same paragraph has the customer bind such end users to parts of these terms. A world that only shows a finished splat file does not give its visitors access to the Services; whether World Labs reads it so is not on the page.
+- Open:
+  - UNKNOWN: what an Order Form for the developer key would add to 2.3 b. The page holds a blank form (Exhibit A); a real one exists only after a sign-up, which the build never makes.
+  - UNKNOWN: what "Standard tier" costs and whether the developer key can run on it. The pricing pages [W1] names (https://marble.worldlabs.ai/pricing and https://atlas.worldlabs.ai/settings/credits/studio) were not read: the tool is off, and the second is behind an account.
+  - The addendum that would switch this on quotes 2.3 again as it stands that day (kit/06-ASSETS.md, Terms of the tools).
 
 ### The two hosts
 
-Read in progress.
+- Used for: putting the world on the web. The kit names two hosts (kit/05-ARCHITECTURE.md, Hosting): the site hosting of Perplexity Computer, and Vercel.
+- In use: neither had been published to by this reader. Which host carries the world is the build's to record in kit/PROGRESS.md, not here.
+- Version in this build: none; these are services.
+- This block holds only what the public pages say. It holds nothing about any person's account, plan, usage or bill at either host, and the reader read none of that.
+
+(a) Perplexity Computer's site hosting
+
+- Terms:
+  - [H1] https://www.perplexity.ai/help-center/en/articles/20260711-publishing-your-website-to-the-web, the help page "Publishing your website to the web"; no date on the page.
+  - [H2] https://www.perplexity.ai/help-center/en/articles/2026102801-what-are-artifacts, the help page on artifacts; no date on the page.
+  - [P1], [P2], [P3] and [P4] as in the block of the picture generator: the Terms of Service in force for consumer plans, the next Terms of Service (effective January 1, 2027), the Enterprise Terms, the Acceptable Use Policy.
+- Read: Dec 2, 2026, 6:25 to 6:27 PM MT, through the workspace's page fetcher with its cache off (`curl` got HTTP 403), each page whole.
+- What the hosting is. STATED [H1]: "Publish a Computer-built website to a customizable Perplexity-hosted pplx.app address or your own domain through Vercel." STATED [H1]: "Sites published by organization users are visible only to your organization by default. Consumer-published sites are public to everyone by default." STATED [H1]: "Publishing and visibility are separate — publishing a site does not make it public unless you choose that visibility level." STATED [H1]: an organization's admins can switch public publishing off; "When it’s off, users can still publish pplx.app sites but can’t make them public".
+- In a public world on the web, what the terms say of content a user publishes:
+  - No page read sets terms for a published site apart from the terms of the Services as a whole (MEASURED: [H1] and [H2] searched for `terms`, `policy`, `acceptable`, `commercial`: none of the four words is in the text of either page; [P1] and [P2] searched for `pplx.app`: not there). So the site's files fall under what [P1] calls "Your Content": "you may be able to post, upload, or submit content to be made available through the Services (collectively with Input, “Your Content”)".
+  - Ownership. STATED [P1], 6.4.1: "As between the Company and you, the Company does not claim any ownership in Your Content".
+  - The licence the user gives. STATED [P1], 6.4.2, and [P2], 6.4 b, in the same words: "by using the Service and uploading Your Content, you grant us a license to access, use, host, cache, store, reproduce, transmit, display, publish, distribute, and modify Your Content to operate, improve, promote and provide the Services". And: "You agree that these rights and licenses are royalty free, transferable, sub-licensable, worldwide and irrevocable (for so long as Your Content is stored with us)".
+  - Removal. STATED [P1], 6.4.3: "the Company reserves the right, and has absolute discretion, to remove, screen, edit, or delete any of Your Content at any time, for any reason, and without notice." STATED [P2], 6.4 c: "the Company may in our sole discretion remove, screen, edit, or delete any of Your Content."
+  - What the user promises. STATED [P1], 6.4.3, and [P2], 6.4 c: "You agree that Your Content will not contain material subject to copyright or other proprietary rights, unless you have the necessary permission or are otherwise legally entitled to post the material and to grant us the license described above." So every outside file, picture and sound in the published site needs terms that let it be hosted there under that licence; that is what the rows of this file are for.
+  - Commercial use. The limits of the consumer terms in force, quoted in the block of the picture generator ([P1], 5.1: "personal, non-commercial use only"), are limits on use of the Services as a whole, and site hosting is one of the Services. From January 1, 2027, [P2] has no such word.
+- In a published film: does not apply; a host carries the site, not the film.
+- Limits that matter here: the user's licence to Perplexity above; removal at Perplexity's discretion; the size limits of the hosting, which are not terms and are in kit/shared/PERPLEXITY-FACTS.md, Hosting limits.
+- Open:
+  - UNKNOWN: whether the files of a published site are "Your Content" or "Output" under [P1], or both, since Computer writes part of them. No page says. Looked in [H1], [H2], [P1] and [P2] for a sentence on what a published site is under the terms: none.
+  - UNKNOWN: whether a public site on a consumer plan, open to anyone free of charge, is "personal, non-commercial use" under [P1]. The same open point as in the block of the picture generator.
+  - UNKNOWN: what the Enterprise Terms [P3] say of a published site. Looked in [P3] for `publish`, `host` and `pplx.app`: the only match is 11.10, on Perplexity's use of a customer's name. [P3] calls a customer's material "Input" and "Output" and gives both to the customer (1.3.1, quoted in the block of the picture generator).
+
+(b) Vercel
+
+- Terms:
+  - [V1] https://vercel.com/legal/terms, "Terms of Service"; "Last Updated October 19, 2026".
+  - [V2] https://vercel.com/docs/limits/fair-use-guidelines, "Fair Use Guidelines"; its Markdown form at https://vercel.com/docs/limits/fair-use-guidelines.md carries the line "last_updated: 2026-11-12".
+- Read: Dec 2, 2026, 6:23 PM MT ([V1] and [V2] with `curl`, HTTP 200, whole) and 6:35 PM MT ([V2] again in its Markdown form, which leaves out the two lists of examples; the lists were read from the page's HTML form).
+- Commercial use, by plan:
+  - The free plan. STATED [V1], 4. Hobby Plan: "You shall only use the Services under a Hobby plan for your personal or non-commercial use." And: "We reserve the right to disable or remove any Project or website deployment on the Hobby plan with or without notice at our sole discretion."
+  - Paid plans. STATED [V1], 2: the licence is "to use the Services for your internal business or personal purposes according to the service capacity of your account". [V1] puts no ban on commercial use on a paid plan (MEASURED: [V1] searched for `commercial`, without regard to case: three places, section 4 as quoted, "commercially exploit" in the list of things a user may not do with the Services themselves, and "commercially reasonable" of Vercel's support).
+  - The fair-use page does not speak of commercial use at all (MEASURED: `commercial` is not in [V2], in the HTML form or the Markdown form, nor in https://vercel.com/docs/plans/hobby.md or https://vercel.com/docs/limits.md, both fetched Dec 2, 2026, 6:35 PM MT with `curl`). So no page read defines "commercial" for Vercel; the rule is the one sentence of [V1], section 4.
+- In a public world on the web, what the terms say of content a customer hosts:
+  - STATED [V1], 3. Your Content: "You are solely responsible for all software, code, data, information, feedback, suggestions, text, input, content, and other materials that you upload, post, deliver, provide or otherwise transmit or store"; the page goes on to name all of that "Your Content".
+  - The licence the customer gives. STATED [V1], 3: "By submitting Your Content on or through the Services, you grant Vercel a worldwide, non-exclusive, royalty-free, fully paid, sublicensable and transferable license to use, copy, modify, adapt, reproduce, distribute, display, publish, store, perform, and create derivatives of Your Content to provide and improve the Services, develop new products and services, secure and protect the Services and third parties from fraud, abuse, malware, malicious files or content, viruses and the like."
+  - Training. STATED [V1], 3: "In addition, if you are on a Hobby plan or trial Pro plan, you agree that we may use Your Content to train our artificial intelligence (“AI”) and machine learning models, and we may share Your Content with third parties for the purpose of developing and improving their products, including training and improving their AI and machine learning models (collectively, “Model Training”). If you are on a paid Pro plan, Model Training is not enabled by default and you may opt in to Model Training. You may opt-out of Model Training at any time by adjusting your Team account settings or by upgrading to an Enterprise plan."
+  - Removal. STATED [V1], 3: "We may remove or disable any of Your Content at any time for any reason (including, but not limited to, upon receipt of claims or allegations from third-parties or authorities relating to Your Content), or for no reason at all".
+  - What the customer promises. STATED [V1], 15.1: "you own all Your Content or have obtained all permissions, releases, rights or licenses required to engage in posting and other activities (and allow Vercel to perform its obligations) in connection with the Services without obtaining any further releases or consents".
+  - Ownership. [V1] has no sentence that says in so many words who owns Your Content. It has the customer warrant ownership or permission (15.1), and it gives Vercel ownership of the Services only. STATED [V1], 17.2: "Vercel shall own and retain all right, title and interest in and to (a) the Services, all improvements, enhancements or modifications thereto and (b) all intellectual property rights related to any of the foregoing."
+- In a published film: does not apply.
+- Limits that matter here:
+  - Fair use. STATED [V2]: "Vercel usage is subject to these fair use guidelines across plans and usage-based resources." Its "Examples of fair use" list has "Static sites" and "Single page applications"; its "Never fair use" list has "Media hosting for hot-linking". The world is a static site that serves its own models, pictures and sounds to its own page. It must not become a store of media that other sites load.
+  - STATED [V2], of the usage it expects on the free plan: Fast Data Transfer "First 100 GB" a month. STATED [V2]: "We will notify you if your usage is an outlier." and "Circumventing or otherwise misusing Vercel's limits or usage guidelines is a violation of our fair use guidelines."
+  - STATED [V1], 8: "Your use of the Services (which include, for the purposes of this Section 8, participation in the Vercel Community or similar discussion forums, if applicable) must comply with Vercel’s Acceptable Use Policy, which is incorporated by reference." That policy was not read (see Open).
+  - The licence to Vercel reaches every file of the site, the outside files with it. A file whose own terms forbid passing on such a licence, or forbid use for training, cannot be hosted on a plan where Model Training is on.
+- Open:
+  - UNKNOWN: whether a public world on the web, open to anyone free of charge and shown as a portfolio piece, is "personal or non-commercial use" under [V1], section 4. Looked for a definition of `commercial` in [V1], in [V2] and in the two other Vercel pages named above: none.
+  - UNKNOWN: what Vercel's Acceptable Use Policy says of hosted content. It was not among the pages this read was given and was not fetched; [V1] makes it part of the terms.
+  - Which plan applies is a fact of an account and is not written here.
 
 ### A paid picture-to-model service
 
