@@ -67,7 +67,7 @@ function wayPoints(p: Performer): Vec3[] {
 interface Route { points: Vec3[]; next: number; goal: Vec3 | null }
 
 /** What the acts share: the performer, the way, and the table's walker as the route so far leaves him. */
-interface Ctx { p: Performer; r: Route; want: Walker }
+interface Ctx { p: Performer; r: Route; want: Walker; pace?: () => void }
 
 const [STOW, HOLD] = HAND_VERBS;
 
@@ -516,11 +516,24 @@ function hit(c: Ctx, act: Input, tool: string, done: () => boolean): void {
  * The swinging logs, passed in one go along the wall: he stands at the wall on the sill, watches the logs, and
  * sets off at the tick from which the line is clear all the way at his walking speed; he does not stop on it.
  */
+/** He walks on along the wall until the table has the act, in step with the logs; a log that touches him ends it. */
+function passing(c: Ctx, done: () => boolean): void {
+  const p = c.p;
+  const before = p.setBacks;
+  const came = p.until(() => { c.pace?.(); return done() || p.setBacks > before; }, 40);
+  if (p.setBacks > before) { c.pace = undefined; p.walk([]); throw new Missed('a log caught him on the line along the wall'); }
+  if (!came) throw new Missed('he did not come past the logs');
+}
+
 function passLogs(c: Ctx, done: () => boolean): void {
   const p = c.p;
   const run = logRunOf(p.world.sources);
   // The pace rises and falls with each step: its mean is what the line is timed by.
-  const walkMps = p.world.sources.config.walk.walkSpeedMps * (1 - p.n.paceVary01 / 2);
+  const pacing = (p.world.sources.config as unknown as { performer: { build: { logPaceShare01?: number; logPaceGainPerM?: number } } }).performer.build;
+  if (typeof pacing.logPaceShare01 !== 'number' || typeof pacing.logPaceGainPerM !== 'number') throw new Error('performer.build.logPaceShare01 and performer.build.logPaceGainPerM are missing from config/showcase.json');
+  const plan = pacing.logPaceShare01;
+  const gain = pacing.logPaceGainPerM;
+  const walkMps = p.world.sources.config.walk.walkSpeedMps * plan * (1 - p.n.paceVary01 / 2);
   const body = p.world.sources.config.walk.bodyWidthM;
   const start: Vec3 = [run.line[0][0], run.row.point[1], run.row.point[2]];
   p.walk([[start[0], start[2]]], { share: 0.6 });
@@ -570,10 +583,25 @@ function passLogs(c: Ctx, done: () => boolean): void {
   }
   if (best < 0) throw new Missed('no start from the sill is clear of the logs along the wall');
   p.wait(best * p.dt);
-  p.walk(run.line, { stop: false, share: 1 });
+  // He times his steps as a person does: where he is on the line is held to where the chosen start has him.
+  const ask = { stop: false, share: plan, onLine: true };
+  p.walk(run.line, ask);
   p.gaze = null;
-  if (!p.until(() => done() || p.setBacks > 0, 40)) throw new Missed('he did not come past the logs');
-  if (p.setBacks > 0) { p.walk([]); throw new Missed('a log caught him on the line along the wall'); }
+  const t0 = p.state.tick;
+  const farOf = (x: number, z: number): number => {
+    let best = Number.POSITIVE_INFINITY; let far = 0; let sum = 0;
+    for (let i = 1; i < line.length; i += 1) {
+      const dx = line[i][0] - line[i - 1][0]; const dz = line[i][1] - line[i - 1][1];
+      const leg = Math.hypot(dx, dz);
+      const t = Math.min(1, Math.max(0, ((x - line[i - 1][0]) * dx + (z - line[i - 1][1]) * dz) / (leg * leg)));
+      const gap = Math.hypot(x - line[i - 1][0] - dx * t, z - line[i - 1][1] - dz * t);
+      if (gap < best) { best = gap; far = sum + leg * t; }
+      sum += leg;
+    }
+    return far;
+  };
+  c.pace = (): void => { ask.share = Math.min(1, Math.max(plan / 2, plan + gain * (farAt((p.state.tick - t0) * p.dt) - farOf(p.feet[0], p.feet[2])))); };
+  passing(c, done);
   // On along the way from the first point of it that lies past the logs.
   while (c.r.next < c.r.points.length && c.r.points[c.r.next][2] > run.farSideZ && c.r.points[c.r.next][2] <= run.row.point[2]) c.r.next += 1;
 }
@@ -584,12 +612,36 @@ function atLogs(p: Performer, act: Input): boolean {
   return parts.length > 0 && act.thing !== undefined && parts.every((part) => logRunOf(p.world.sources).logs.some((l) => part.endsWith(l.name.toLowerCase().replace(/[^a-z0-9]+/g, '-'))));
 }
 
+/** One stop of the route where the performer takes more time at what stands there. */
+interface Stay { from: string; act: string; looks: number }
+
+/** The stops with more time, and how long a look there lasts beside a plain look: `performer.build`. */
+function staysOf(p: Performer): { stays: Stay[]; times: number } {
+  const build = (p.world.sources.config as unknown as { performer: { build: { stays?: Stay[]; stayLookTimes?: number } } }).performer.build;
+  if (!Array.isArray(build.stays) || typeof build.stayLookTimes !== 'number') throw new Error('performer.build.stays and performer.build.stayLookTimes are missing from config/showcase.json');
+  return { stays: build.stays, times: build.stayLookTimes };
+}
+
+/**
+ * More time at what already stands (kit/03-METHOD.md, The performer, the named fallback of the length of the
+ * play): he stands and looks, at the thing and about him by turns, each look as far and as long as the seed
+ * draws. He is not slowed, nothing is added, and the pause is never frozen: the head, the breath and the hands go on.
+ */
+function stay(c: Ctx, looks: number, times: number, shape: SceneReach['shape'] | undefined): void {
+  const p = c.p;
+  settle(p, c.r);
+  for (let i = 0; i < looks; i += 1) {
+    if (shape !== undefined && i % 2 === 0) lookAt(p, pointIn(p, shape, 0.1), times);
+    else { const [least, most] = p.n.lookSeconds; lookAround(p, 1); p.wait((least + (most - least) * p.stream('stay').next()) * (times - 1)); }
+  }
+}
+
 /** Plays one act of the route. `done` says whether the table has it. */
 function play(c: Ctx, act: Input, done: () => boolean, run: boolean, goesOn: boolean): void {
   const { p, r } = c;
   if (act.thing === undefined) {
     const logs = logRunOf(p.world.sources);
-    if (p.state.walker.table.at === logs.row.to || p.state.walker.table.at === logs.beside) { if (p.state.walker.table.at === logs.row.to) passLogs(c, done); else p.until(done, 40); return; }
+    if (p.state.walker.table.at === logs.row.to || p.state.walker.table.at === logs.beside) { if (p.state.walker.table.at === logs.row.to) passLogs(c, done); else { passing(c, done); c.pace = undefined; } return; }
     go(p, r, act, run, goesOn);
     return;
   }
@@ -636,6 +688,7 @@ export function wholeRoute(p: Performer): Told {
   r.next = nearest + 1;
   let stoppedAt: string | null = null;
   let why: string | null = null;
+  const lingers = staysOf(p);
   for (; n < acts.length; n += 1) {
     const act = acts[n];
     try {
@@ -649,9 +702,12 @@ export function wholeRoute(p: Performer): Told {
       if (!next.ok) throw new Missed(`the table refuses it on the outline: ${next.why ?? ''}`);
       const done = (): boolean => { const now = step(table, c.want, act); return now.ok && same(now.walker); };
       const after = acts[n + 1];
+      const linger = lingers.stays.find((x) => x.from === c.want.at && x.act === nameOf(act));
+      const seen = linger !== undefined && act.thing !== undefined ? shapesFor(p, act)[0]?.shape : undefined;
       play(c, act, done, act.verb === 'run', after !== undefined && after.thing === undefined);
       if (!p.until(done, 3)) throw new Missed(`the table stands in \`${p.state.walker.table.at}\`, not in \`${next.walker.at}\`, or a thing is not where the act leaves it`);
       c.want = step(table, c.want, act).walker;
+      if (linger !== undefined) stay(c, linger.looks, lingers.times, seen);
     } catch (fault) {
       if (!(fault instanceof Missed)) throw fault;
       stoppedAt = nameOf(act);

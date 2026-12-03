@@ -30,7 +30,8 @@ export interface Reach { hand: HandName; tick: number; ticks: number; lengthM: n
 
 export type TimedEvent = TickEvent & { tick: number };
 
-export interface WalkAsk { run?: boolean; share?: number; stop?: boolean; look?: boolean }
+/** `onLine`: he keeps to the line from point to point, without the drift to a side and without cutting a corner. */
+export interface WalkAsk { run?: boolean; share?: number; stop?: boolean; look?: boolean; onLine?: boolean }
 
 export class Performer {
   readonly world: World;
@@ -54,6 +55,8 @@ export class Performer {
   /** How far the head is asked to be lowered, in metres. */
   duckM = 0;
   private way: [number, number][] = [];
+  /** Where the leg he walks began: the place he set off from, or the point of the way he passed last. */
+  private legFrom: [number, number] = [0, 0];
   private ask: WalkAsk = {};
   private readonly hands: Record<HandName, Hand>;
   private readonly headDrift: ((s: number) => number)[];
@@ -138,6 +141,7 @@ export class Performer {
   walk(points: readonly (readonly number[])[], ask: WalkAsk = {}): void {
     this.way = points.map((p) => (p.length > 2 ? [p[0], p[2]] : [p[0], p[1]]));
     this.ask = ask;
+    this.legFrom = [this.state.walker.feet[0], this.state.walker.feet[2]];
   }
   get walking(): boolean { return this.way.length > 0; }
   /** True once the feet stand still. */
@@ -202,6 +206,19 @@ export class Performer {
       const [x, z] = this.way[0];
       const far = Math.hypot(x - w.feet[0], z - w.feet[2]);
       const last = this.way.length === 1;
+      if (this.ask.onLine === true) {
+        // On the line: he aims at a place of the leg a little ahead of where he is beside it, and the leg ends where he has passed its end.
+        const [sx, sz] = this.legFrom;
+        const leg = Math.hypot(x - sx, z - sz);
+        const along = leg > 0 ? ((w.feet[0] - sx) * (x - sx) + (w.feet[2] - sz) * (z - sz)) / leg : 0;
+        if ((!last || this.ask.stop === false) && (leg === 0 || along >= leg)) { this.legFrom = [x, z]; this.way.shift(); continue; }
+        if (last && far < n.arriveWithinM) { this.way.shift(); continue; }
+        const aim = Math.min(leg, along + n.passWithinM) / leg;
+        goYaw = headingOf(sx + (x - sx) * aim - w.feet[0], sz + (z - sz) * aim - w.feet[2]);
+        left = far;
+        for (let i = 1; i < this.way.length; i += 1) left += Math.hypot(this.way[i][0] - this.way[i - 1][0], this.way[i][1] - this.way[i - 1][1]);
+        break;
+      }
       if ((!last || this.ask.stop === false) && far < n.passWithinM) { this.way.shift(); continue; }
       if (last && far < n.arriveWithinM) { this.way.shift(); continue; }
       goYaw = headingOf(x - w.feet[0], z - w.feet[2]);
@@ -246,7 +263,7 @@ export class Performer {
       if (this.speed < 1e-3) this.travelYaw = goYaw;
       const steer = Math.min(360, (n.steerMps2 / Math.max(this.speed, 0.2)) / RAD) * dt;
       // No line is walked straight: the way drifts a little to a side, less as he comes to where he goes.
-      const wander = n.wanderDeg * this.paceDrift[0](t) * clamp(left, 0, 1);
+      const wander = this.ask.onLine === true ? 0 : n.wanderDeg * this.paceDrift[0](t) * clamp(left, 0, 1);
       this.travelYaw += clamp(wrap(goYaw + wander - this.travelYaw), -steer, steer);
       const [ax, az] = facing(this.travelYaw);
       const brakeWay = (this.speed * this.speed) / (2 * n.brakeMps2) + cfg.bodyWidthM / 2;
