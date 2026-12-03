@@ -167,7 +167,14 @@ def fold(s, theta):
         # lean: the folds do not run straight round the body but lean back as they climb, by this many folds from the belly's middle to the top.
         ridge = (0.5 - 0.5 * math.cos(TWO_PI * (row['count'] * k + row.get('lean', 0.0) * abs(math.sin(theta / 2))))) ** row['sharp']
         # cutIn: the fold is a crease cut into the skin, not a roll standing out of it: the body's breadth does not grow by it.
-        out += (-1 if row.get('cutIn') else 1) * row['deep01'] * window * ridge * (low if row['lowOnly'] else low * abs(math.sin(theta)) ** row['flank'])
+        # hang: the fold is loose skin that hangs low on the flank: it is nothing at the body's widest line and at the belly's middle and fullest
+        # between the two, so that the body's breadth does not grow by it; the number shapes how narrow that band is.
+        if 'hang' in row:
+            u = clamp(-cs)
+            where = (4 * u * (1 - u)) ** row['hang']
+        else:
+            where = low if row['lowOnly'] else low * abs(math.sin(theta)) ** row['flank']
+        out += (-1 if row.get('cutIn') else 1) * row['deep01'] * window * ridge * where
     return out
 
 def skin(s, theta, shrink=1.0, part='upper'):

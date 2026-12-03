@@ -55,7 +55,7 @@
     "noseRound01": 0.11,
     "noseSmall01": 0.1,
     "tailTipTop01": 0.14,
-    "tailEase": 2.0,
+    "tailEase": 1.45,
     "thinnest01": 0.02,
     "under01": [
       [
@@ -194,8 +194,8 @@
     "oneCrestFrom01": 0.8,
     "to01": 0.985,
     "alongCount": 30,
-    "rowsAcross": 6,
-    "rowsReach01": 0.84,
+    "rowsAcross": 8,
+    "rowsReach01": 0.93,
     "long01": 0.97,
     "wide01": 0.96,
     "tall01": 0.062,
@@ -214,9 +214,9 @@
     ],
     "smallest01": 0.25,
     "growEase": 1.0,
-    "edgeTall01": 0.5,
+    "edgeTall01": 0.7,
     "differ01": 0.45,
-    "gaps01": 0.09,
+    "gaps01": 0.11,
     "shortest01": 0.8,
     "mix": [
       12.9898,
@@ -226,17 +226,19 @@
     ],
     "smallFoot01": 0.62,
     "sizeNote": "The lead's note of Dec 3, 2026, 10:04 AM MT: the scutes are not of one size. A plate of the back is tall01 of the body's height at its tallest: in the middle rows at the middle of the back; smallest01 of that at the neck and the hips, edgeTall01 of it in the outer rows, and each differs from its neighbour by up to differ01. Its footprint goes with its height, down to smallFoot01 of the room of its place, so that skin shows between the small ones. After the render of e9fb184: the plates began at the neck as a step; they begin smaller (smallest01) and grow evenly (growEase), and the outer rows stand lower (edgeTall01).",
-    "padUp01": 0.3,
+    "padUp01": 0.45,
     "padIn01": 0.1,
     "padNote": "A plate is a low slab with a keel on it (the lead's note of Dec 3, 2026, 10:04 AM MT, and the sheet: broad keeled plates that cover the back, not spikes): the slab stands padUp01 of the plate's height over the skin and is drawn in by padIn01 toward its middle; the builder's starting numbers, by eye beside the sheet.",
     "plateFrontTall01": 0.4,
     "plateNote": "The lead's note of Dec 3, 2026, 10:50 AM MT, (b): broad keeled plates that cover the back, not spikes in even rows. A plate of the back carries a long low keel: its front end stands plateFrontTall01 of its rear end. The crest of the tail keeps ridgeFrontTall01: its plates lean back and stand as teeth, as the sheet has them. The builder's starting number, by eye beside the sheet. After the lead's note of Dec 3, 2026, 12:44 PM MT: fewer and broader plates (alongCount, rowsAcross), reaching farther down the flank (rowsReach01), lower, nearer one size and with fewer gaps, so that they read as a cover of plates. After the render of 63a04d5: lower again (tall01) on a higher slab (padUp01), so that a plate reads as a flat plate with a low keel. Then: the plates differ more from one to the next (differ01) and more are missing (gaps01), against the even comb on the back's top line; tall01 a little up again so that tips stand dry afloat. Then tall01 up to 0.042: at 0.031 a single plate tip stood dry at the meeting, where the kit asks a broken row of them.",
     "rowWide01": [
       0.6,
-      0.95,
+      0.85,
+      1.1,
       1.3,
       1.3,
-      0.95,
+      1.1,
+      0.85,
       0.6
     ],
     "stagger01": 0.5,
@@ -480,7 +482,7 @@
     "weightSlack": 1e-06
   },
   "folds": {
-    "note": "Rolls of skin (the lead's note of Dec 3, 2026, 10:04 AM MT: folds at the flank and the neck). Each row is a run of folds across the body between two shares of its length: count folds, each standing out by deep01 of the skin's distance from the body's line at its crest; ease shapes how the run fades in and out along the body, sharp how narrow a crest is against the hollow between two. lowOnly: the fold runs round the underside and the sides alike (the neck); else it stands on the flank, strongest at the widest line (flank is how fast it fades toward the belly's middle). fadeUp01: above the widest line a fold fades out by this share of the way to the top, so that the plates of the back stand on smooth skin.",
+    "note": "Rolls of skin (the lead's note of Dec 3, 2026, 10:04 AM MT: folds at the flank and the neck). Each row is a run of folds across the body between two shares of its length: count folds, each standing out by deep01 of the skin's distance from the body's line at its crest; ease shapes how the run fades in and out along the body, sharp how narrow a crest is against the hollow between two. lowOnly: the fold runs round the underside and the sides alike (the neck); else it stands on the flank, strongest at the widest line (flank is how fast it fades toward the belly's middle). fadeUp01: above the widest line a fold fades out by this share of the way to the top, so that the plates of the back stand on smooth skin. hang: a row of loose skin that hangs low on the flank (the lead's note of Dec 3, 2026, 1:10 PM MT: the sag of loose skin behind the foreleg): nothing at the body's widest line and at the belly's middle, fullest between the two, so that the body's breadth does not grow by it.",
     "fadeUp01": 0.45,
     "rows": [
       {
@@ -508,16 +510,16 @@
       },
       {
         "what": "the loose skin behind the foreleg",
-        "from01": 0.335,
-        "to01": 0.43,
-        "count": 2.5,
-        "deep01": 0.1,
-        "ease": 0.5,
-        "sharp": 2.0,
+        "from01": 0.33,
+        "to01": 0.45,
+        "count": 2.0,
+        "deep01": 0.16,
+        "ease": 0.6,
+        "sharp": 1.2,
         "lowOnly": true,
         "flank": 0,
-        "cutIn": true,
-        "lean": 1.2
+        "lean": 0.9,
+        "hang": 1.8
       }
     ],
     "sagNote": "The sag of loose skin behind the foreleg (the lead's note of Dec 3, 2026, 1:10 PM MT): creases cut into the skin of the lower flank and the belly there (cutIn), leaning back as they climb (lean), so that the skin between them reads as hanging rolls and the body's breadth does not grow. The builder's starting numbers.",
