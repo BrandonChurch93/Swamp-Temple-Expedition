@@ -58,16 +58,21 @@ PARTS = {}  # part id -> material name -> Shape
 NODES = {}  # part id of a node of a file ('<part>#<piece>@<node>') -> its name, its pivot, where it rests and how it moves
 def shape(part, material): return PARTS.setdefault(part, {}).setdefault(material, Shape())
 
-def mask(p, normal, extra_moss=0.0):
+def mask(p, normal, extra_moss=0.0, skin=None, hollow=0.0):
     """Vertex colour (look_builder's masks): red where moss gathers (up-facing, north side, low), green where wet gathers (the water line); the third number is how deep in a hollow (0: open), written to the file as blue = 1 - it."""
     t = p[1] - WATER_Y
     up = clamp(normal[1]); north = clamp(0.5 + 0.5 * Vector(normal).dot(NORTH))
     patch = clamp(0.5 + 0.9 * fbm(p[0] * 0.7, p[1] * 0.5, p[2] * 0.7))
     moss = clamp((0.55 * up + 0.45 * north * math.exp(-max(t, 0) / 4.0)) * patch * 1.6 + extra_moss) if t > 0 else 0.0
     wet = 1.0 if t <= 0 else math.exp(-(t / 0.45) ** 2)
-    return (moss, wet, 0.0)
+    if skin:
+        # A thick hanging stem (look_builder, Dec 3, 2026, 3:10 PM MT): moss on its upper and north sides, none underneath; wet along the whole of it.
+        lo, hi = skin['moss']; side = clamp(0.5 + skin['upGain'] * normal[1] + skin['northGain'] * (north - 0.5))
+        moss = clamp(max(moss, side * (lo + (hi - lo) * clamp(0.5 + 0.9 * fbm(p[0] * 2.3 + 11, p[1] * 1.1, p[2] * 2.3)))) + extra_moss)
+        wl, wh = skin['wet']; wet = max(wet, wl + (wh - wl) * clamp(0.5 + 0.9 * fbm(p[0] * 1.7, p[1] * 0.8 + 5, p[2] * 1.7)))
+    return (moss, wet, hollow)
 
-def tube(sh, pts, radii, segs=8, tile=1.0, broken_end=0.0, rng=None, moss=0.0, grain_along=False, torn_start=0.0, end_sh=None, lump=0.0):
+def tube(sh, pts, radii, segs=8, tile=1.0, broken_end=0.0, rng=None, moss=0.0, grain_along=False, torn_start=0.0, end_sh=None, lump=0.0, skin=None, hollow=None):
     """A round sweep along points, closed at both ends; a broken end is torn, not cut square."""
     pts = [Vector(p) for p in pts]
     n = len(pts)
@@ -97,7 +102,7 @@ def tube(sh, pts, radii, segs=8, tile=1.0, broken_end=0.0, rng=None, moss=0.0, g
                 p -= tang[ii] * (torn_start * (0.5 + nz(p.x * 40 + 7, p.y * 40, p.z * 40)) * (1.0 if i == 0 else -0.6))
             uv_ = (j / segs * max(1, round(2 * math.pi * radii[ii] / tile)) if tile else j / segs, run / (tile or 1.0))
             row.append(tuple(p)); uvr.append((uv_[1], uv_[0]) if grain_along else uv_)
-            cr.append(mask(p, dirn, moss[ii] if isinstance(moss, (list, tuple)) else moss))
+            cr.append(mask(p, dirn, moss[ii] if isinstance(moss, (list, tuple)) else moss, skin=skin, hollow=hollow[ii] if hollow else 0.0))
         P.append(row); UV.append(uvr); C.append(cr)
     for k in range(len(P) - 1):
         # The torn face of an end is its own surface where one is named: the bare wood inside the bark.
@@ -410,7 +415,18 @@ def curtain(s, part, rng, trees):
                 pts.append(A.lerp(B, q) + (ax * ox + az * (oz * 0.5)) * (cls['wanderM'] * min(1.0, q * 4)))
                 rad.append(rr * (1 - (1 - cls['tipOfRadius']) * q ** 1.5) * (0.88 + 0.3 * abs(nz(kk, q * ln * 2.2, 3))))
             cut_y = DECK_Y + (r.uniform(*cls['cutM']) if cls.get('cutM') else r.uniform(*Cu['cutHighM']) if abs(x) < Cu['wayHalfM'] else r.uniform(*Cu['cutLowM']))
-            stems.append({'key': key, 'pts': pts, 'rad': rad, 'r': rr, 'segs': cls['segs'], 'twin': (r.uniform(0.45, 0.8) if r.random() < cls['twin'] else 0.0), 'twinAt': r.uniform(0, 6.28), 'twinTurnsPerM': r.uniform(0.5, 1.4),
+            lie = 0
+            if i < cls.get('liesOnPlanks', 0):
+                # A stem whose cut length lies single on the planks: that length hangs in a bow, as LOOK's lengths lie bent. From a stream of its own.
+                Ly = Cu['lying']; rb = rng_for(key + ':lies'); last = len(pts) - 1; over = [j for j, p_ in enumerate(pts) if p_.y >= cut_y]
+                if len(over) >= 3:
+                    a_ = over[-1]; m_ = max(3, round(rb.uniform(*Ly['lengthM']) / cls['stepM'])); b_ = a_ + m_ if a_ + m_ < last - 3 else last
+                    amp = rb.uniform(*Ly['bowOfLength']); skew = rb.uniform(*Ly['bowSkew']); phi = rb.uniform(0, 2 * math.pi); bow = ax * math.cos(phi) + az * math.sin(phi)
+                    if b_ - a_ >= 3:
+                        ln_ = sum((pts[j + 1] - pts[j]).length for j in range(a_, b_))
+                        for j in range(a_, b_ + 1): pts[j] = pts[j] + bow * (amp * ln_ * math.sin(math.pi * ((j - a_) / (b_ - a_)) ** skew) ** 2)
+                        lie = b_ - a_
+            stems.append({'lie': lie, 'bark': 'material' in cls, 'key': key, 'pts': pts, 'rad': rad, 'r': rr, 'segs': cls['segs'], 'twin': (r.uniform(0.45, 0.8) if r.random() < cls['twin'] else 0.0), 'twinAt': r.uniform(0, 6.28), 'twinTurnsPerM': r.uniform(0.5, 1.4),
                           'leafy': cls['leaves'] * (1.0 if r.random() < cls['leafyShare'] else 0.0), 'cutY': cut_y, 'material': cls.get('material', 'leafy-door-vines'), 'outward': bool(cls.get('fallsOutward')), 'cls': cls['name'], 'x': x, 'step': cls['stepM'], 'short': cls.get('shortM')})
     for piece in ('whole', 'cut'):
         # The whole curtain is one shape. The cut one is a file of nodes: what stays still, each stub that hangs and swings, each length that falls.
@@ -441,7 +457,13 @@ def curtain(s, part, rng, trees):
                 box(shape(own, Cu['cutEndMaterial']), chip, nu=1, nv=1, nw=1, tile=Cu['chipTileM'], size=(ln, wd, th))  # a chip is bare wood all round
         if piece == 'whole':
             ends = shape(own, Cu['cutEndMaterial']); lsh = shape(own, Cu['leafMaterial'])
-            for st in stems: woody(shape(own, st['material']), st['pts'], st['rad'], st, ends); leaves(lsh, st['pts'], st['rad'], st)
+            for st in stems:
+                woody(shape(own, st['material']), st['pts'], st['rad'], st, ends)
+                if st['lie']:
+                    # The length that will lie single on the planks hangs bare, as it lies.
+                    a_ = max(j for j, p_ in enumerate(st['pts']) if p_.y >= st['cutY'])
+                    leaves(lsh, st['pts'], st['rad'], st, only=(0, a_)); leaves(lsh, st['pts'], st['rad'], st, only=(a_ + st['lie'] + 1, len(st['pts']) - 1))
+                else: leaves(lsh, st['pts'], st['rad'], st)
         else: cut_stems(s, part, stems, c, ax, w, door)
 
 def cut_stems(s, part, stems, c, ax, w, door):
@@ -450,6 +472,16 @@ def cut_stems(s, part, stems, c, ax, w, door):
     Cu = SH['curtain']; Mv = Cu['moves']; fall_s = CFG['units'][UNIT]['build']['cut']['fallSeconds']
     r = rng_for(s['name'] + ':moves'); to_break = Vector((door.x - c.x, 0, door.z - c.z)).length; fwd = Vector((door.x - c.x, 0, door.z - c.z)).normalized(); up = Vector((0, 1, 0))
     def shapes(own, st): return shape(own, st['material']), shape(own, Cu['cutEndMaterial']), shape(own, Cu['leafMaterial'])
+    Ly = Cu['lying']; brk = (door - c).dot(fwd)
+    # What already lies or stands low over the planks before the lengths fall (the fallen branch, the torn planks), and the planks' own tops.
+    decks = {f"{UNIT}.{slug(o['name'])}" for o in AREA['solids'] if o['kind'] == 'platform'}
+    near = lambda v: abs((Vector(v) - c).dot(ax)) < w and -0.6 < (Vector(v) - c).dot(fwd) < to_break + 0.6
+    low = [(v[0], v[2]) for pn, mats in PARTS.items() if pn not in decks and not pn.startswith(part) for shp in mats.values() for v in shp.v if DECK_Y - 0.05 < v[1] < DECK_Y + Ly['lowM'] and near(v)]
+    tops = [v for pn in decks for shp in PARTS.get(pn, {}).values() for v in shp.v if v[1] > DECK_Y - 0.04 and near(v)]
+    def top_at(x, z):
+        ys = [v[1] for v in tops if (v[0] - x) ** 2 + (v[2] - z) ** 2 < Ly['topWithinM'] ** 2]
+        return max(ys) if ys else DECK_Y
+    laid = []  # the points of every length that lies on the planks: (x, z, radius)
     short = set(); r_short = {}
     for cls in Cu['classes']:
         of = [k for k, st in enumerate(stems) if st['cls'] == cls['name'] and st['x'] * Mv['shortSide'] > 0]
@@ -471,6 +503,8 @@ def cut_stems(s, part, stems, c, ax, w, door):
         if k in short:
             m = max(2, round(r_short[k].uniform(*st['short']) / st['step']))
             if at + m < n - 3: lengths = [(at, at + m, f'fall-{k:02d}-short', r_short[k], True), (at + m, n - 1, f'fall-{k:02d}', r, None)]
+        elif st['lie'] and at + st['lie'] < n - 1: lengths = [(at, at + st['lie'], f'fall-{k:02d}-single', rng_for(f"{st['key']}:single"), 'single'), (at + st['lie'], n - 1, f'fall-{k:02d}', r, None)]
+        elif st['lie']: lengths = [(at, n - 1, f'fall-{k:02d}', r, 'single')]
         for a, b, node, r, lies_short in lengths:
             own = f'{part}#cut@{node}'; vsh, ends, lsh = shapes(own, st)
             woody(vsh, pts, rad, st, ends, torn=(rad[b] * torn_of(rad[b]) if b < n - 1 else 0.0), torn_start=rad[a] * torn_of(rad[a]), only=(a, b))
@@ -478,12 +512,38 @@ def cut_stems(s, part, stems, c, ax, w, door):
             lr = [r_ * max(1.0, 0.95 + 1.95 * st['twin']) for r_ in rad[a:b + 1]]  # as thick as it lies: with the strand wound round it
             x = (foot - c).dot(ax); side = 1.0 if x >= 0 else -1.0; half = w / 2
             on_deck = abs(x) < Cu['wayHalfM'] + Mv['wayMarginM'] or r.random() < Mv['outerOnPlanks']
-            if st['outward']: on_deck = False  # a heavy length does not stay on the planks: it topples outward, off the edge
-            if lies_short: on_deck = True
+            # From take 41 only the single bent lengths and the one short thick length lie on the planks; every other length topples outward,
+            # into the water (the draw above stays, so that every number drawn after it is the one of the takes before).
+            on_deck = bool(lies_short); q_laid = None
             # The planks under the curtain (the platform of the layout) and how far from the way's middle their edge lies.
             planks = [o for o in AREA['solids'] if o['kind'] == 'platform' and abs(c.x - o['centre'][0]) < o['size'][0] / 2 and abs(c.z - o['centre'][2]) < o['size'][2] / 2]
             edge = (planks[0]['size'][0] / 2 if planks else half)
-            if lies_short:
+            if lies_short == 'single':
+                # A single bent length: it comes to lie apart from every other, clear of what lies on the planks already, wholly over the planks.
+                r.uniform(*Mv['flungM']); r.uniform(-Mv['spreadDeg'], Mv['spreadDeg'])  # the two draws of the takes before, unused
+                rs = rng_for(f"{st['key']}:laid"); room = edge - Mv['edgeM']; on_deck = False
+                for attempt in range(Ly['tries']):
+                    ahead = rs.uniform(Ly['fromBreakM'], Ly['inViewM'] if attempt < Ly['tries'] // 2 else to_break - Ly['fromCurtainM']); across = rs.uniform(-room, room); th = rs.uniform(0, 2 * math.pi)
+                    h = fwd * math.cos(th) + ax * math.sin(th); align = chord.normalized().rotation_difference(h); best = None
+                    for j in range(24):
+                        q = Quaternion(h, 2 * math.pi * j / 24) @ align; ys = [(q @ p_).y for p_ in local]
+                        lo = min(y - r_ for y, r_ in zip(ys, lr)); hi = max(y + r_ for y, r_ in zip(ys, lr))
+                        if best is None or hi - lo < best[0]: best = (hi - lo, q, lo)
+                    q = best[1]; mid = q @ local[len(local) // 2]; at_ = c + fwd * (to_break - ahead) + ax * across - Vector((mid.x, 0, mid.z))
+                    here = [(at_.x + (q @ p_).x, at_.z + (q @ p_).z, r_) for p_, r_ in zip(local, lr)]
+                    here += [((a_[0] + b_[0]) / 2, (a_[1] + b_[1]) / 2, max(a_[2], b_[2])) for a_, b_ in zip(here[:-1], here[1:])]
+                    def fits(px, pz, pr):
+                        u = (Vector((px, 0, pz)) - c).dot(ax); f_ = to_break - (Vector((px, 0, pz)) - c).dot(fwd)
+                        if abs(u) + pr > room or f_ - pr < Ly['fromBreakM'] or f_ + pr > to_break - Ly['fromCurtainM']: return False
+                        if any((px - lx) ** 2 + (pz - lz) ** 2 < (pr + Ly['clearM']) ** 2 for lx, lz in low): return False
+                        return not any((px - lx) ** 2 + (pz - lz) ** 2 < (pr + lr_ + Ly['clearM']) ** 2 for lx, lz, lr_ in laid)
+                    if all(fits(*pt) for pt in here):
+                        on_deck = True; q_laid = q; rest = Vector((at_.x, 0, at_.z)); laid += here; break
+                if not on_deck:
+                    # No room left for it on the planks: it goes into the water like the others.
+                    rest = foot + ax * (side * (half + rs.uniform(*Mv['offEdgeM']) - abs(x))); th = math.radians(rs.uniform(*Mv['outwardDeg']))
+                    h = fwd * math.cos(th) + ax * (side * math.sin(th))
+            elif lies_short:
                 # On the planks beside the middle of the walker's way, flung ahead, lying nearly along the way: its whole girth on the planks.
                 girth = max(lr); lo_x = min(max(Mv['shortClearM'], CFG['walk']['bodyWidthM'] / 2) + girth, edge - girth); hi_x = max(lo_x, edge - girth)
                 flung = clamp(r.uniform(*Mv['shortFlungM']), 0.0, max(0.0, to_break - ln - Mv['edgeM']))
@@ -493,6 +553,7 @@ def cut_stems(s, part, stems, c, ax, w, door):
                     if lo_x - 1e-6 <= end <= hi_x + 1e-6: break
                     spread *= 0.6
                 else: h = fwd
+                laid += [(rest.x + h.x * ln * j / 8, rest.z + h.z * ln * j / 8, girth) for j in range(9)]
             elif on_deck:
                 # It topples ahead, towards the break, and stays on the planks.
                 # The blade flings it ahead as it cuts: no farther than the planks reach before the break.
@@ -518,10 +579,14 @@ def cut_stems(s, part, stems, c, ax, w, door):
                 lo = min(y - r_ for y, r_ in zip(ys, lr)); hi = max(y + r_ for y, r_ in zip(ys, lr))
                 if best is None or hi - lo < best[0]: best = (hi - lo, q, lo)
             _, q, lo = best
+            if q_laid is not None: q = q_laid; lo = min((q @ p_).y - r_ for p_, r_ in zip(local, lr))
             base = (DECK_Y + r.uniform(0, Mv['liftM'])) if on_deck else (WATER_Y - Mv['sunkOfRadius'] * st['r'])
             rest = Vector((rest.x, base - lo, rest.z)); under = DECK_Y if abs(x) < half else WATER_Y
+            if q_laid is not None:
+                # It rests on the planks as they are built, uneven: lifted until no point of its skin is under the top of a plank.
+                rest.y += max(0.0, max(top_at(rest.x + (q @ p_).x, rest.z + (q @ p_).z) - (rest.y + (q @ p_).y - r_) for p_, r_ in zip(local, lr)))
             # Its leaves are the stem's own; one that would lie under the planks is left out.
-            leaves(lsh, pts, rad, st, only=(a + 1, b), keep=(lambda V, q=q, rest=rest, foot=foot: all((q @ (Vector(v) - foot)).y + rest.y >= DECK_Y for v in V)) if on_deck else None)
+            if lies_short != 'single': leaves(lsh, pts, rad, st, only=(a + 1, b), keep=(lambda V, q=q, rest=rest, foot=foot: all((q @ (Vector(v) - foot)).y + rest.y >= DECK_Y for v in V)) if on_deck else None)
             drop = Vector((foot.x, min(foot.y, under + lr[-1]), foot.z)); share = clamp(math.sqrt(2 * max(0.0, foot.y - drop.y) / Mv['gravityMps2']) / fall_s, Mv['dropShare'][0], Mv['dropShare'][1])
             NODES[own] = {'node': node, 'pivot': foot.copy(), 'p': rest, 'q': q,
                           'moves': {'kind': 'fall', 'startShare': round(start, 3), 'dropShare': round(share, 3), 'from': [round(v, 4) for v in foot], 'drop': [round(v, 4) for v in drop]}}
@@ -550,8 +615,14 @@ def splinters(ends, centre, along, radius, key):
 
 def woody(vsh, pts, rad, st, ends, torn=0.0, torn_start=0.0, only=None):
     """One stem of the curtain, and the strand that winds round it where it has one. `only` names the first and last point of the length that is made."""
-    a, b = only or (0, len(pts) - 1)
-    tube(vsh, pts[a:b + 1], rad[a:b + 1], segs=st['segs'], tile=0.5, broken_end=torn, torn_start=torn_start, end_sh=ends)
+    a, b = only or (0, len(pts) - 1); skin = SH['curtain']['stemSkin'] if st.get('bark') else None; more = {}
+    if skin:
+        # Where it leaves the limb: moss thick, the skin deep in the fork. Measured along the whole stem, so a length of it wears what the stem wore there.
+        run = [0.0]
+        for i in range(1, len(pts)): run.append(run[-1] + (pts[i] - pts[i - 1]).length)
+        top = [math.exp(-d / skin['topM']) for d in run]
+        more = {'skin': skin, 'moss': [skin['topMoss'] * t for t in top[a:b + 1]], 'hollow': [skin['hollowAtTop'] * t for t in top[a:b + 1]]}
+    tube(vsh, pts[a:b + 1], rad[a:b + 1], segs=st['segs'], tile=0.5, broken_end=torn, torn_start=torn_start, end_sh=ends, **more)
     if torn: splinters(ends, pts[b], (pts[b] - pts[b - 1]).normalized(), rad[b], f"{st['key']}:splinters:end:{a}:{b}")
     if torn_start: splinters(ends, pts[a], (pts[a] - pts[a + 1]).normalized(), rad[a], f"{st['key']}:splinters:start:{a}:{b}")
     if st['twin']:
@@ -561,7 +632,7 @@ def woody(vsh, pts, rad, st, ends, torn=0.0, torn_start=0.0, only=None):
             t = (pts[min(i + 1, n - 1)] - pts[max(i - 1, 0)]).normalized(); e1 = t.cross(Vector((0, 0, 1))); e1 = e1.normalized() if e1.length > 1e-3 else Vector((1, 0, 0)); e2 = t.cross(e1)
             tw = st['twinAt'] + run * st['twinTurnsPerM'] * 2 * math.pi
             second.append(p_ + (e1 * math.cos(tw) + e2 * math.sin(tw)) * (rad[i] * (1 + st['twin']) * 0.95))
-        tube(vsh, second[a:b + 1], [r_ * st['twin'] for r_ in rad[a:b + 1]], segs=max(5, st['segs'] - 3), tile=0.5, broken_end=torn * st['twin'], torn_start=torn_start * st['twin'], end_sh=ends)
+        tube(vsh, second[a:b + 1], [r_ * st['twin'] for r_ in rad[a:b + 1]], segs=max(5, st['segs'] - 3), tile=0.5, broken_end=torn * st['twin'], torn_start=torn_start * st['twin'], end_sh=ends, **more)
 
 def leaves(lsh, pts, rad, st, only=None, keep=None):
     """The leaves of a stem: small, in ones and twos and threes, each on its own short stalk, folded along its rib; both faces are made. `only` names the first and last point of the length whose leaves are made; `keep` says of a leaf's corners whether it is made."""
@@ -860,9 +931,11 @@ def build():
         elif kind == 'pillar': snapped_post(s, part, rng)
         elif kind == 'prop' and 'branch' in name: branch(s, part, rng)
         elif kind == 'prop' and 'plank' in name: standing_plank(s, part, rng)
-        elif kind == 'prop' and 'curtain' in name: curtain(s, part, rng, trees)
         # The water's sheet is look_builder's.
     if door: torn_planks(f'{UNIT}.torn-planks-at-the-break', door, rng_for('torn planks'))
+    # The curtain last: its cut lengths lie clear of what lies on the planks, so that must be made before them.
+    for s in solids:
+        if s['kind'] == 'prop' and 'curtain' in s['name'].lower(): curtain(s, f"{UNIT}.{slug(s['name'])}", rng_for(s['name']), trees)
     reeds(f'{UNIT}.reeds', trees, door or [AREA['solids'][0]['centre'][0], 0, AREA['solids'][0]['centre'][2]])
 
 def to_blender():

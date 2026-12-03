@@ -501,8 +501,8 @@
     "name": "middle",
     "count": 9,
     "radiusM": [
-     0.02,
-     0.036
+     0.027,
+     0.04
     ],
     "segs": 8,
     "twin": 0.45,
@@ -519,7 +519,8 @@
     ],
     "stepM": 0.07,
     "tipOfRadius": 0.5,
-    "note": "Take 34: the girth is 0.02 to 0.036 m (before 0.013 to 0.03) and the wander 0.2 m (before 0.1), because the lengths of this girth that lie cut on the planks are thick and bent in LOOK and lay as thin straight sticks. Working numbers of the bake, set by eye beside LOOK."
+    "note": "Take 34: the girth is 0.02 to 0.036 m (before 0.013 to 0.03) and the wander 0.2 m (before 0.1), because the lengths of this girth that lie cut on the planks are thick and bent in LOOK and lay as thin straight sticks. Working numbers of the bake, set by eye beside LOOK. Take 41: the girth is 0.027 to 0.04 m (LOOK's lying lengths are about as thick as a wrist; the lead, Dec 3, 2026, 3:08 PM MT); liesOnPlanks: of how many stems of the class the cut length lies single on the planks (curtain.lying).",
+    "liesOnPlanks": 8
    },
    {
     "name": "thin",
@@ -703,7 +704,45 @@
   "splinterSunk": 0.25,
   "splinterTip": 0.9,
   "splinterNote": "The fibres of a torn end (kit/04-LOOK.md, 6: a cut end is pale, fibrous and splintered), on stems at least splinterFromRadiusM thick. splinters: how many slivers an end has, least and most; splinterAtRadius: where across the end one stands, as a share of the stem's radius; splinterOfRadius: its length, splinterWideOfRadius its width, both as shares of the radius; splinterThickShare: its thickness as a share of its width; splinterLean: how far one may lean outward (never wider out than the far end of splinterAtRadius); splinterSunk: the share of its length that sits inside the end; splinterTip: how much it narrows to its tip. tornOfRadiusThick: how deep the end of such a stem is torn, as a part of its girth (tornOfRadius holds for the thinner ones): LOOK's thick stubs end nearly square, hollow, with a fringe of fine fibres round the rim. Working numbers of the bake, set by eye beside LOOK (take 36; take 35, fewer and wider slivers all over the end, was not kept).",
-  "chipNote": "chipThickShare: how thick a chip is, as a share of its length (a thin sliver, as LOOK has them lying on the planks; take 32, before it 0.12 to 0.25 and a tile of 0.1 m, which read as striped blocks). Working numbers of the bake, set by eye beside LOOK."
+  "chipNote": "chipThickShare: how thick a chip is, as a share of its length (a thin sliver, as LOOK has them lying on the planks; take 32, before it 0.12 to 0.25 and a tile of 0.1 m, which read as striped blocks). Working numbers of the bake, set by eye beside LOOK.",
+  "lying": {
+   "lengthM": [
+    0.5,
+    0.95
+   ],
+   "bowOfLength": [
+    0.1,
+    0.26
+   ],
+   "bowSkew": [
+    0.6,
+    1.6
+   ],
+   "fromBreakM": 0.45,
+   "inViewM": 2.9,
+   "fromCurtainM": 0.25,
+   "clearM": 0.06,
+   "lowM": 0.45,
+   "topWithinM": 0.2,
+   "tries": 600,
+   "note": "The single bent lengths of vine that lie apart on the planks (LOOK has about eight; the lead, Dec 3, 2026, 3:08 PM MT). lengthM: how long such a length is; a stem that is longer under the cut takes a second stroke, and what hangs under it goes into the water. bowOfLength: how far its middle bows out of its line, as a share of its length; bowSkew: where along it the bow is widest (1: in the middle). The stem hangs in that bow in the whole curtain, bare of leaves there, so that the length that falls is the one that hung. fromBreakM: the least a lying length keeps from the break; inViewM: how far from the break the first half of the tries look for room (the stretch of planks the view boardwalk.look shows), the others up to fromCurtainM before the curtain; clearM: the least between the skins of two lying lengths, and between one and what lies on the planks already (the fallen branch of the layout, the torn planks); lowM: how high over the planks a thing counts as lying there; topWithinM: how near a point of a plank's top counts as under a length, which rests on the planks as built and never under their tops; tries: how often a length looks for room before it goes into the water instead. Working numbers of the bake, set by eye beside LOOK."
+  },
+  "stemSkin": {
+   "moss": [
+    0.7,
+    1.0
+   ],
+   "upGain": 1.0,
+   "northGain": 0.6,
+   "wet": [
+    0.5,
+    0.85
+   ],
+   "topMoss": 1.0,
+   "topM": 0.35,
+   "hollowAtTop": 0.6,
+   "note": "The masks on the stems that wear bark (the thick ones and the two beside the way), as look_builder asked on Dec 3, 2026, 3:10 PM MT, on the lead's go of 3:08 PM MT: red (moss) between the two numbers of moss on the upper and north sides, falling to nothing underneath (upGain and northGain weigh the two); green (wet) between the two numbers of wet along the whole stem; topMoss: moss added where the stem leaves the limb, falling over topM of stem; hollowAtTop: how deep in a hollow the skin counts there (blue is one less it). The mask is the shape's; how it reads in light is the look's."
+  }
  },
  "reeds": {
   "clumpsPerTrunk": [
