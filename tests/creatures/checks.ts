@@ -2,8 +2,10 @@
 // and gives back what is wrong in words, one line a fault, so that a test can show the check failing on a broken
 // copy of the run. The limits are the config's (`method.creatureChecks`), read by code.
 import type { DrawList } from '../../src/core/draw.ts';
-import type { TickEvent, Vec3, World } from '../../src/walk/contract.ts';
+import type { Shape, TickEvent, Vec3, World } from '../../src/walk/contract.ts';
+import { bottomOf, gapOrDepth, topOf } from '../../src/walk/geometry.ts';
 import { add, dist, distFlat, dot, len, mix3, sub, turned } from '../../src/creatures/math.ts';
+import { alligatorNumbers, bedUnder, eyesOf, onLine, piecesOf, type Animal } from '../../src/creatures/alligator/rig.ts';
 import { SPIDER_PARTS, drawing as spiderDrawing } from '../../src/creatures/spider/draw.ts';
 import { CORNERS, floorUnder, spiderNumbers, spiderPose, type SpiderSlot } from '../../src/creatures/spider/rig.ts';
 import { sources, type Tick } from './hall.ts';
@@ -125,6 +127,61 @@ export function bodyFaults(world: World, ticks: readonly SpiderTick[], limits: L
       }
       if (worst > limits.throughFloorOrBodyMaxMm) out.push(`tick ${t.tick} (${t.spider.action}): the lower leg ${k} is ${worst.toFixed(3)} mm inside the body`);
     });
+  }
+  return out;
+}
+
+/**
+ * Nothing goes into a wall: no place along a bone of a leg, and no corner of a box of the body or of a fang as it is
+ * drawn at that tick, lies inside a solid of the world's ground. A leg is measured by the line of its bones.
+ */
+export function wallFaults(world: World, ticks: readonly SpiderTick[], limits: Limits): string[] {
+  const out: string[] = [];
+  const deepIn = (shape: Shape, p: Vec3): number => Math.min(-gapOrDepth(shape, p[0], p[2]), topOf(shape) - p[1], p[1] - bottomOf(shape));
+  for (const t of ticks) {
+    const places: { what: string; p: Vec3 }[] = [];
+    spiderPose(t.spider, t.tick, world).legs.forEach((leg, k) => {
+      for (let i = 0; i < LEG_PLACES; i += 1) {
+        places.push({ what: `the upper leg ${k}`, p: mix3(leg.hip, leg.knee, i / (LEG_PLACES - 1)) });
+        places.push({ what: `the lower leg ${k}`, p: mix3(leg.knee, leg.tip, i / (LEG_PLACES - 1)) });
+      }
+    });
+    for (const thing of spiderDrawing.draw(t.spider, t.tick, world)) {
+      if (thing.is !== 'standin' || thing.shape.kind !== 'box' || (thing.part !== SPIDER_PARTS.body && thing.part !== SPIDER_PARTS.fangs)) continue;
+      const size = thing.shape.size;
+      for (const c of CORNERS) places.push({ what: `the ${thing.piece}`, p: add(thing.pose.p, turned(thing.pose.q, [c[0] * size[0], c[1] * size[1], c[2] * size[2]])) });
+    }
+    for (const solid of world.ground.solids) {
+      let worst = 0;
+      let what = '';
+      for (const place of places) {
+        const mm = deepIn(solid.shape, place.p) * MM;
+        if (mm > worst) [worst, what] = [mm, place.what];
+      }
+      if (worst > limits.throughFloorOrBodyMaxMm) out.push(`tick ${t.tick} (${t.spider.action}): ${what} is ${worst.toFixed(3)} mm inside the solid "${solid.id}"`);
+    }
+  }
+  return out;
+}
+
+/**
+ * The alligator never goes into the bed: no corner of a piece of its body or of an eye bump lies under the bed
+ * below it. The bed at a place is the lowest floor there that lies under the animal as it rests on the water.
+ */
+export function bedFaults(world: World, animals: readonly Animal[], limits: Limits): string[] {
+  const n = alligatorNumbers(world);
+  const out: string[] = [];
+  for (const animal of animals) {
+    const restY = onLine(n.lines[animal.line], animal.alongM).p[1] + n.liftM - n.size[1] / 2;
+    let worst = 0;
+    for (const piece of [...piecesOf(animal, n), ...eyesOf(animal, n)]) {
+      for (const c of CORNERS) {
+        const at = add(piece.p, turned(piece.q, [c[0] * piece.size[0], c[1] * piece.size[1], c[2] * piece.size[2]]));
+        const bed = bedUnder(world, at[0], at[2], restY);
+        if (bed !== null) worst = Math.max(worst, (bed - at[1]) * MM);
+      }
+    }
+    if (worst > limits.throughFloorOrBodyMaxMm) out.push(`line ${animal.line}, ${animal.alongM.toFixed(2)} m along, ${animal.deepM.toFixed(3)} m under: the alligator is ${worst.toFixed(3)} mm in the bed`);
   }
   return out;
 }
