@@ -1,8 +1,8 @@
 // Tests of `npm run look`. The engine is a stand-in kept beside these tests (capture-standin.mjs):
 // it starts no browser and draws a ramp of colour by code. Every look goes into a folder of the
 // test's own under out/work/, never into the real look log.
-import { describe, it, expect, beforeEach } from 'vitest';
-import { mkdirSync, mkdtempSync, readFileSync, existsSync } from 'node:fs';
+import { describe, it, expect, beforeEach, afterEach } from 'vitest';
+import { mkdirSync, mkdtempSync, readFileSync, existsSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { readConfig, rootPath } from '../../tools/lib/config.mjs';
 import { runLook, LOOK_LOG } from '../../tools/lib/look-run.mjs';
@@ -22,6 +22,7 @@ beforeEach(() => {
   root = mkdtempSync(rootPath('out', 'work', 'tests', 'look-'));
   standIn.calls.length = 0;
 });
+afterEach(() => { rmSync(root, { recursive: true, force: true }); });
 
 describe('look: one look', () => {
   it('draws the part at the rough tier and the preview size, keeps the still and its row', async () => {
