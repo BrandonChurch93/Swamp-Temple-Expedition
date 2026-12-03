@@ -919,7 +919,7 @@
     0.42,
     0.42,
     0.3,
-    0.095
+    0.115
    ],
    "note": "Starting number, STATED from the sheet by eye, held beside it. The cheek's swell: [metres from the middle, height, half across in metres, half tall in metres, how far it stands out]."
   },
@@ -1050,7 +1050,7 @@
    "v": [
     0.66,
     -0.03,
-    0.13,
+    0.17,
     0.85,
     1.7,
     1.0
@@ -1092,7 +1092,7 @@
   "rootFoot": {
    "v": [
     0.3,
-    0.7,
+    0.9,
     30,
     0.35
    ],
@@ -1100,8 +1100,8 @@
   },
   "rootFlare": {
    "v": [
-    0.25,
-    0.3
+    0.3,
+    0.5
    ],
    "note": "Starting number. Toward the foot a root swells: under this share of the head's height, and by this share of its thickness at the foot."
   },
@@ -1125,8 +1125,8 @@
    "note": "Starting number. How far past the plinth a root may run on over the platform, in metres (the manager ruled on Dec 3 that the roots may pass the layout box of the head so long as the path of the walker stays clear; the test beside the code of the scene checks the path)."
   },
   "rootReachInM": {
-   "v": 0.08,
-   "note": "Starting number. How far inside the edge of the platform the roots stay, in metres."
+   "v": 0.3,
+   "note": "Starting number. How far inside the edge of the platform the roots stay, in metres. Set so that a root with its own width stays off the ground the walker walks beside the platform (the first step of the flight, widened by half of walk.bodyWidthM): the test beside the scene code holds the made model to that."
   },
   "rootFarM": {
    "v": 0.3,
@@ -1268,11 +1268,11 @@
    "v": [
     -0.03,
     0.12,
-    0.05,
+    0.09,
     -0.45,
     -0.8,
     -0.35,
-    0.004,
+    0.007,
     0.03,
     0.2
    ],
