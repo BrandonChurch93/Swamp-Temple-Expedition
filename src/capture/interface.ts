@@ -15,7 +15,7 @@ import { finalSize, type PageConfig, type PageData } from '../core/page-config.t
 import { FrameRenderer, type DrawableScene } from '../core/renderer.ts';
 import { STANDIN_VIEWS, StandInWorld } from '../core/standins.ts';
 import { isTierName, samplesOf, shutterSeconds, type TierName } from '../core/sampler.ts';
-import { nearest, presetList, type Preset } from './presets.ts';
+import { nearest, presetList, START_PRESET, type Preset } from './presets.ts';
 import { afterRest, followDisplay, stopwatch } from './realtime.ts';
 import { shownFrameText, shownFrameTimer } from './frame-times.ts';
 import { hostLines, readHost } from './host.ts';
@@ -23,7 +23,7 @@ import { fittedSize, windowBuffer } from './window.ts';
 import { attachDesktop, DesktopDevice, keyLines } from './desktop.ts';
 import { enterSession, HeadsetDevice } from './headset.ts';
 import type { TickInputs } from '../walk/contract.ts';
-import { checkWritten, WorldRun, type WorldSeam, type WrittenInput } from './world.ts';
+import { checkWritten, sceneByDefault, WorldRun, type WorldSeam, type WrittenInput } from './world.ts';
 
 /** The devices the address can ask for (`device`). */
 const DEVICES: readonly string[] = ['desktop', 'headset'];
@@ -115,11 +115,6 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     if (Number.isInteger(n) && n >= 0 && n <= 0xffffffff) seed = n;
     else note(`seed "${params.get('seed')}" is not a whole number from 0 to 4294967295; using the config's seed ${config.seed}.`);
   }
-  const lookSample = Object.entries(config.units).find(([, u]) => u.lookSample)?.[0] ?? null;
-  const presets: Preset[] = presetList(Object.keys(config.units), lookSample);
-  const presetAsked = nearest(params.get('preset'), presets.map((p) => p.name), 'start');
-  if (presetAsked.repaired) note(`preset "${params.get('preset')}" is not a preset; using "${presetAsked.value}".`);
-  let preset = presetAsked.value;
   const stats = mode !== 'capture' && params.has('stats') && params.get('stats') !== '0';
 
   const canvas = document.getElementById('view') as HTMLCanvasElement | null;
@@ -135,8 +130,14 @@ export async function startShowcase(o: StartOptions): Promise<void> {
   // a thing to draw; capture and probe keep the heavy test scene unless the address asks for the world.
   const visitorMode = mode === 'live' || mode === 'autopilot';
   const seam: WorldSeam | null = o.loadWorld ? await o.loadWorld() : null;
+  // The presets: the config's units, and the set-back points by the names the state's own code gives them.
+  const lookSample = Object.entries(config.units).find(([, u]) => u.lookSample)?.[0] ?? null;
+  const presets: Preset[] = presetList(Object.keys(config.units), lookSample, seam ? seam.setBacks : []);
+  const presetAsked = nearest(params.get('preset'), presets.map((p) => p.name), START_PRESET);
+  if (presetAsked.repaired) note(`preset "${params.get('preset')}" is not a preset; using "${presetAsked.value}".`);
+  let preset = presetAsked.value;
   const sceneAsked = params.get('scene');
-  let drawsWorld = seam !== null && visitorMode && seam.drawings.length > 0;
+  let drawsWorld = sceneByDefault(mode, seam) === 'world';
   if (sceneAsked === 'world') {
     drawsWorld = seam !== null;
     if (!seam) note('scene "world" was asked for, and this page has no state of the world to draw yet; showing the heavy test scene.');
@@ -331,7 +332,15 @@ export async function startShowcase(o: StartOptions): Promise<void> {
   /** The tick and the time the answers speak of: the state's own where the world is drawn, the clock's otherwise. */
   const tickNow = (): number => (run ? run.tick : clock.tick);
   const secondsNow = (): number => tickNow() / config.clock.tickHz;
-  const presetsNow = (): Preset[] => presets.map((p) => ({ ...p, built: seam ? seam.presetBuilt(p.name) : false }));
+  /** Why a preset is not built on this page, in one line; null where it is. */
+  const presetLacks = (name: string): string | null => {
+    if (!seam) return 'This page has no state of the world.';
+    return seam.presetLacks(name);
+  };
+  const presetsNow = (): Preset[] => presets.map((p) => {
+    const why = presetLacks(p.name);
+    return why === null ? { ...p, built: true } : { ...p, built: false, why };
+  });
   const notBuilt = (): Record<string, string> => {
     if (!drawsWorld) return { ...NOT_BUILT };
     // Of the lines of the heavy test scene, the world keeps those that still hold: it has a walker, and a desktop moves him.
@@ -381,7 +390,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
           reachedBy: { world: 'scene=world', testscene: 'scene=testscene' },
           // The device whose mouse and keys make the ticks once it is used, and the lines of its keys.
           device: desktop ? { name: 'desktop', used: desktop.touched, keys: keyLines() } : headset ? { name: 'headset', used: headset.touched, inSession: session !== null, frames: headset.frames, drawnInto: false } : null,
-          byDefault: { live: seam !== null && seam.drawings.length > 0 ? 'world' : 'testscene', autopilot: seam !== null && seam.drawings.length > 0 ? 'world' : 'testscene', capture: 'testscene', probe: 'testscene' },
+          byDefault: { live: sceneByDefault('live', seam), autopilot: sceneByDefault('autopilot', seam), capture: sceneByDefault('capture', seam), probe: sceneByDefault('probe', seam) },
         },
         hashes: {
           commit: o.build.commit,
@@ -439,7 +448,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
       if (!t || typeof t !== 'object') throw new Error('loadTake takes a take: { preset, seed, inputs }.');
       const wantSeed = t.seed ?? config.seed;
       if (!Number.isInteger(wantSeed) || wantSeed < 0 || wantSeed > 0xffffffff) throw new Error(`A take's seed is a whole number from 0 to 4294967295; got ${String(t.seed)}.`);
-      const wantPreset = t.preset ?? 'start';
+      const wantPreset = t.preset ?? START_PRESET;
       if (!presets.some((p) => p.name === wantPreset)) throw new Error(`The take names the preset "${wantPreset}", which is not a preset. The presets are: ${presets.map((p) => p.name).join(', ')}.`);
       const inputs = t.inputs ?? [];
       if (!Array.isArray(inputs)) throw new Error('A take\'s inputs are a list.');
@@ -466,12 +475,13 @@ export async function startShowcase(o: StartOptions): Promise<void> {
       take = { preset: wantPreset, seed: wantSeed, inputs, frames: t.frames, id };
       if (drawsWorld) {
         showWorld();
-        return { id, preset: wantPreset, presetBuilt: seam!.presetBuilt(wantPreset), seed: wantSeed, inputs: inputs.length, inputsHandled: inputs.length, frames: t.frames ?? null, standIn: scene.standIn, scene: scene.name };
+        return { id, preset: wantPreset, presetBuilt: presetLacks(wantPreset) === null, presetLacks: presetLacks(wantPreset), seed: wantSeed, inputs: inputs.length, inputsHandled: inputs.length, frames: t.frames ?? null, standIn: scene.standIn, scene: scene.name };
       }
       return {
         id,
         preset: wantPreset,
         presetBuilt: false,
+        presetLacks: 'The page draws the heavy test scene, which no preset changes.',
         seed: wantSeed,
         inputs: inputs.length,
         inputsHandled: 0,
@@ -548,7 +558,8 @@ export async function startShowcase(o: StartOptions): Promise<void> {
           followsRealTime: clock.followsRealTime,
           seed: run.seed,
           preset: run.preset,
-          presetBuilt: seam!.presetBuilt(run.preset),
+          presetBuilt: presetLacks(run.preset) === null,
+          presetLacks: presetLacks(run.preset),
           scene: scene.name,
           standIn: (showWorld(), scene.standIn),
           inputsRun: run.inputCount,

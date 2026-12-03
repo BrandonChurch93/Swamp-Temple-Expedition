@@ -21,6 +21,29 @@ function found(text: string): string[] {
   return NAMES.filter((name) => tight.includes(name));
 }
 
+// The four hooks of the runner, and the walk of every state, each in two halves for the same reason.
+const HOOKS = [['before', 'All'], ['before', 'Each'], ['after', 'All'], ['after', 'Each']].map((halves) => halves.join(''));
+const WALK_OF_EVERY_STATE = ['exp', 'lore'].join('');
+
+/** The text of each hook of a test file, from its name to the bracket that closes it. */
+function hooksOf(text: string): string[] {
+  const hooks: string[] = [];
+  const start = new RegExp(`\\b(${HOOKS.join('|')})\\s*\\(`, 'g');
+  for (let m = start.exec(text); m; m = start.exec(text)) {
+    let depth = 0;
+    let end = m.index + m[0].length - 1;
+    for (; end < text.length; end++) {
+      if (text[end] === '(') depth++;
+      else if (text[end] === ')' && --depth === 0) break;
+    }
+    hooks.push(text.slice(m.index, end + 1));
+  }
+  return hooks;
+}
+
+/** The hooks of a text that walk every state. */
+const slowHooks = (text: string): string[] => hooksOf(text).filter((hook) => new RegExp(`\\b${WALK_OF_EVERY_STATE}\\s*\\(`).test(hook));
+
 describe('the walk has no clock but its ticks', () => {
   const files = filesUnder(FOLDER);
 
@@ -42,5 +65,23 @@ describe('the walk has no clock but its ticks', () => {
       expect(found(`const t = ${name.replace('.', '\n  .')}();`)).toEqual([name]);
     }
     expect(found('const t = tick * world.tickSeconds;')).toEqual([]);
+  });
+
+  // The runner gives a hook a far shorter limit than it gives a test, and one walk of every state takes seconds:
+  // on a slow, busy machine two of them in a hook ran past it. So a hook makes the tables, and the walk is made
+  // once, inside the first test that asks for it (walk.test.ts, once).
+  it('no hook of a test under src/walk/ walks every state', () => {
+    const tests = files.filter((f) => f.endsWith('.test.ts'));
+    expect(tests.length).toBeGreaterThan(10);
+    expect(tests.flatMap((f) => hooksOf(readFileSync(f, 'utf8'))).length).toBeGreaterThan(0);
+    expect(tests.flatMap((f) => slowHooks(readFileSync(f, 'utf8')).map(() => relative(FOLDER, f)))).toEqual([]);
+  });
+
+  it('the search finds a hook that walks every state, and passes one that does not', () => {
+    for (const hook of HOOKS) {
+      const slow = `${hook}(() => {\n  table = buildWalkTable(src);\n  all = ${WALK_OF_EVERY_STATE}(table, seed);\n})`;
+      expect(slowHooks(`${slow};\nit('x', () => {});`)).toEqual([slow]);
+      expect(slowHooks(`${hook}(() => {\n  table = buildWalkTable(src);\n});\nit('x', () => { ${WALK_OF_EVERY_STATE}(table, seed); });`)).toEqual([]);
+    }
   });
 });

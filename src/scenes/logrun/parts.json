@@ -1,0 +1,137 @@
+{
+  "unit": "logrun",
+  "parts": [
+    {
+      "id": "logrun.floor-slabs",
+      "name": "Floor slabs",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/logrun/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "logrun.left-wall",
+      "name": "Left wall",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/logrun/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "logrun.right-wall",
+      "name": "Right wall",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/logrun/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "logrun.roof-slabs-near",
+      "name": "Roof slabs, near",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/logrun/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "logrun.roof-slabs-far",
+      "name": "Roof slabs, far",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/logrun/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "logrun.wall-pier-left",
+      "name": "Wall pier, left",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/logrun/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "logrun.wall-pier-right",
+      "name": "Wall pier, right",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/logrun/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "logrun.beam-between-the-piers",
+      "name": "Beam between the piers",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/logrun/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "logrun.spiked-log-1",
+      "name": "Spiked log 1",
+      "method": "Hero things",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/logrun/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "logrun.spiked-log-2",
+      "name": "Spiked log 2",
+      "method": "Hero things",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/logrun/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "logrun.spiked-log-3",
+      "name": "Spiked log 3",
+      "method": "Hero things",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/logrun/draw.ts"
+        ]
+      }
+    }
+  ]
+}

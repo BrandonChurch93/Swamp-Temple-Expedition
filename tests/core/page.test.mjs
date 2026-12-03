@@ -300,11 +300,38 @@ describe('the page in a window', () => {
     await page.context().close();
   });
 
-  test('the site as it ships, opened with no parameters, fills its window with the heavy test scene, and again after a resize', async () => {
+  // Which scene a page stands on when its address names none is the page's own code to say (sceneByDefault,
+  // src/capture/world.ts): the heavy test scene while no folder hands in a drawing, the world once one does.
+  // Both sides are held on the tests' own build, by a seam given no drawing and a seam given one, so neither
+  // rests on which folders of units the repo holds today.
+  for (const side of [
+    { given: 'no drawing', query: { drawings: 'none' }, drawings: 0, scene: 'lightscene', byDefault: 'testscene' },
+    { given: 'one drawing', query: {}, drawings: 1, scene: 'world', byDefault: 'world' },
+  ]) {
+    test(`a page whose seam is given ${side.given}, opened with no word on the scene, fills its window with ${side.drawings ? 'the world' : 'the test scene'}, and again after a resize`, async () => {
+      const size = { width: 800, height: 600 };
+      const { page, said } = await openAt({ tier: 'rough', ...side.query }, undefined, size, 'light');
+      const { first } = await fillsItsWindow(page, size);
+      const world = await page.evaluate(() => window.showcase.info().world);
+      expect(world.drawings.length).toBe(side.drawings);
+      expect(first.scene).toBe(side.scene);
+      expect(world.drawn).toBe(side.drawings > 0);
+      expect(world.byDefault).toEqual({ live: side.byDefault, autopilot: side.byDefault, capture: 'testscene', probe: 'testscene' });
+      expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
+      await page.context().close();
+    });
+  }
+
+  test('the site as it ships, opened with no parameters, fills its window with the scene its own list of drawings names, and again after a resize', async () => {
     const size = { width: 800, height: 600 };
     const { page, said } = await openAt({}, undefined, size, 'shipped');
     const { first } = await fillsItsWindow(page, size);
-    expect(first.scene).toBe('testscene');
+    // The folders the repo holds are the repo's to say: the page names the drawings it gathered, and stands on the scene that follows from them.
+    const world = await page.evaluate(() => window.showcase.info().world);
+    const stands = world.drawings.length > 0 ? 'world' : 'testscene';
+    expect(first.scene).toBe(stands);
+    expect(world.drawn).toBe(stands === 'world');
+    expect(world.byDefault).toEqual({ live: stands, autopilot: stands, capture: 'testscene', probe: 'testscene' });
     expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
     await page.context().close();
   });
@@ -409,11 +436,54 @@ describe('the world on the page', () => {
     expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
   });
 
+  test('the set-back points are presets by the names the walk gives them: listed, taken from the address and named by a take, and not built where no floor lies', async () => {
+    // The names, from the walk's own code and the repo's sources: none is written here. The walk's code is loaded
+    // here and not at the head of the file, so that this file starts as light as it did.
+    const { readWalkSources } = await import('../../src/walk/sources-node.ts');
+    const { floorAt, makeWorld, setBackPresets } = await import('../../src/walk/state.ts');
+    const { smallSources, smallSystem } = await import('./small-world/system.ts');
+    const names = setBackPresets(makeWorld(readWalkSources(ROOT), [])).map((b) => b.name);
+    expect(names.length).toBeGreaterThan(0);
+    // Which set-back points the floors of the small world reach, asked of the walk's own code: both kinds are there.
+    // The cue the small system would set off plays no part in where its floors lie.
+    const small = makeWorld(smallSources(readWalkSources(ROOT)), [smallSystem('')]);
+    const onFloor = new Set(setBackPresets(small).filter((b) => floorAt(small.ground, b.row.point[0], b.row.point[2]) !== null).map((b) => b.name));
+    const first = names.find((n) => !onFloor.has(n));
+    const last = names.findLast((n) => onFloor.has(n));
+    expect(first).toBeDefined();
+    expect(last).toBeDefined();
+    const { page, said } = await worldPage({ preset: last });
+    const got = await page.evaluate(async (name) => {
+      const s = window.showcase;
+      const presets = s.info().presets;
+      const at = s.state();
+      const loaded = await s.loadTake({ preset: name, inputs: [] });
+      return { presets, at, loaded, then: s.state() };
+    }, first);
+    const listed = got.presets.filter((p) => names.includes(p.name));
+    expect(listed.map((p) => p.name)).toEqual(names);
+    // A set-back point is built only where a floor of the small world lies under it; one that is not says why.
+    for (const p of listed) {
+      expect(p.built).toBe(onFloor.has(p.name));
+      if (p.built) expect(p.why).toBeUndefined();
+      else expect(p.why).toMatch(/No folder hands in a floor/);
+    }
+    expect(got.presets.find((p) => p.name === 'start')).toMatchObject({ built: true });
+    expect(got.presets.find((p) => p.name === 'start').why).toBeUndefined();
+    expect(got.at.preset).toBe(last);
+    expect(got.at.presetBuilt).toBe(true);
+    expect(got.at.presetLacks).toBe(null);
+    expect(got.loaded).toMatchObject({ preset: first, presetBuilt: false, scene: 'world' });
+    expect(got.loaded.presetLacks).toMatch(/No folder hands in a floor/);
+    expect(got.then.preset).toBe(first);
+    expect(said.filter((line) => line.includes('is not a preset'))).toEqual([]);
+  });
+
   test('a frame of a run of a list of inputs is drawn from the state at its tick: in any order, and frame B after frame A equals B on a fresh load', async () => {
     const [A, B] = [20, 100];
     const first = await worldPage();
     const loaded = await first.page.evaluate((t) => window.showcase.loadTake(t), WALK_TAKE);
-    expect(loaded).toMatchObject({ preset: 'start', presetBuilt: true, inputs: 5, inputsHandled: 5, standIn: true, scene: 'world' });
+    expect(loaded).toMatchObject({ preset: 'start', presetBuilt: true, presetLacks: null, inputs: 5, inputsHandled: 5, standIn: true, scene: 'world' });
     const a = await frameHash(first.page, A);
     const bAfterA = await frameHash(first.page, B);
     const atB = await first.page.evaluate(() => window.showcase.state());
@@ -472,20 +542,42 @@ describe('the world on the page', () => {
     await auto.page.context().close();
   });
 
-  test('the site as it ships makes the one state from its own cut of the config and the world files, and has nothing to draw yet', async () => {
+  test('the site as it ships makes the one state from its own cut of the config and the world files, and names what its folders hand in to draw', async () => {
     const { page } = await worldPage({}, 'shipped');
     const got = await page.evaluate(() => ({ world: window.showcase.info().world, notBuilt: window.showcase.info().notBuilt, standIns: window.showcase.info().standIns, state: (window.showcase.step(30), window.showcase.state()) }));
-    expect(got.world).toMatchObject({ drawn: true, state: true, byDefault: { live: 'testscene', autopilot: 'testscene', capture: 'testscene', probe: 'testscene' } });
-    // Which folders hand over a drawing is the repo's own to say: the page names them, and the list is what was gathered.
+    // Which folders hand over a drawing is the repo's own to say: the page names them, and what a visitor's page stands on follows from the list.
     expect(Array.isArray(got.world.drawings)).toBe(true);
+    const stands = got.world.drawings.length > 0 ? 'world' : 'testscene';
+    expect(got.world).toMatchObject({ drawn: true, state: true, byDefault: { live: stands, autopilot: stands, capture: 'testscene', probe: 'testscene' } });
     if (got.world.drawings.length === 0) {
       expect(got.notBuilt.things).toMatch(/No folder hands over a thing to draw yet/);
       expect(got.standIns).toEqual([]);
       expect(got.state.standIn).toBe(false);
-    }
+    } else expect(got.notBuilt.things).toBeUndefined();
     expect(got.state.tick).toBe(30);
     expect(got.state.walker.head.p.length).toBe(3);
     expect(got.state.preset).toBe('start');
+  });
+
+  test('a world that no folder draws says so and is empty; a world that one folder draws names it, and a visitor is shown it', async () => {
+    const read = () => ({ world: window.showcase.info().world, notBuilt: window.showcase.info().notBuilt, standIns: window.showcase.info().standIns, state: (window.showcase.step(30), window.showcase.state()) });
+    // A seam given no drawing: the world can be asked for, and it is empty and says why. A visitor would get the test scene.
+    const empty = await worldPage({ drawings: 'none' });
+    const none = await empty.page.evaluate(read);
+    expect(none.world).toMatchObject({ drawn: true, state: true, drawings: [], byDefault: { live: 'testscene', autopilot: 'testscene', capture: 'testscene', probe: 'testscene' } });
+    expect(none.notBuilt.things).toMatch(/No folder hands over a thing to draw yet/);
+    expect(none.standIns).toEqual([]);
+    expect(none.state.standIn).toBe(false);
+    expect(none.state.tick).toBe(30);
+    // A seam given one: the same state, with something to draw, and a visitor gets the world.
+    const full = await worldPage();
+    const one = await full.page.evaluate(read);
+    expect(one.world).toMatchObject({ drawn: true, state: true, byDefault: { live: 'world', autopilot: 'world', capture: 'testscene', probe: 'testscene' } });
+    expect(one.world.drawings.length).toBe(1);
+    expect(one.notBuilt.things).toBeUndefined();
+    expect(one.standIns.length).toBeGreaterThan(0);
+    expect(one.state.tick).toBe(30);
+    expect(one.state.walker.head.p).toEqual(none.state.walker.head.p);
   });
 
   test('the small world of these tests is in their own build only: the site as it ships does not hold it', () => {
@@ -722,7 +814,12 @@ describe('the page in the headset emulator', () => {
     expect(moved.walker.rig.p).toEqual(entered.walker.rig.p);
     expect(moved.walker.grip.main).toBe(true);
     expect(moved.walker.grip.other).toBe(false);
-    expect((await page.evaluate(() => window.showcase.info())).world.device).toMatchObject({ name: 'headset', used: true, inSession: true, drawnInto: false });
+    const info = await page.evaluate(() => window.showcase.info());
+    expect(info.world.device).toMatchObject({ name: 'headset', used: true, inSession: true, drawnInto: false });
+    // On the site as it ships a preset is built only where a folder hands in its floor; one that is not says why.
+    expect(info.presets.length).toBeGreaterThan(0);
+    for (const p of info.presets) expect(p.built ? p.why === undefined : typeof p.why === 'string' && p.why.length > 0).toBe(true);
+    expect(moved.presetBuilt).toBe(info.presets.find((p) => p.name === moved.preset).built);
     await page.evaluate(() => window.showcase.leaveHeadset());
     expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
   });
