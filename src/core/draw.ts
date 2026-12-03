@@ -1,0 +1,251 @@
+// The drawing contract (kit/08-BUILD-ORDER.md, Phase 2; kit/05-ARCHITECTURE.md, The state): the types by
+// which a folder tells the engine what stands in the world at a tick. The picture is a function of the
+// state and the tick, so this list is the only thing that feeds it. No three.js type crosses this line:
+// everything here is plain data, in metres, in the frame of world/layout.json (+y up, -z into the site).
+//
+// FOR THE BUILDER OF A FOLDER. What you write, and how the engine finds it:
+//
+// 1. One file named `draw.ts` at the top of your folder: `src/scenes/<unit>/draw.ts`,
+//    `src/creatures/<id>/draw.ts`, `src/hands/draw.ts`. It exports one constant named `drawing`:
+//
+//        import type { FolderDrawing } from '../../core/draw.ts';
+//        export const drawing: FolderDrawing<MyPartOfTheState> = {
+//          slot: 'gate',                       // the name of your slot in the one state (the contract of src/walk/)
+//          draw(part, tick) { return [...]; }, // your part of the state and the tick in, the things to draw out
+//        };
+//
+// 2. The engine gathers every such file by its place, at build time (one pattern over the three folders
+//    above, kept in the engine). A new unit's folder with a `draw.ts` is drawn with no edit of the engine,
+//    and you never edit src/core/ or src/capture/ to be seen. The engine imports nothing else of yours.
+// 3. `draw` is a pure function of its two arguments. It reads no clock, no random number, no device and
+//    no variable of a module that changes: the same part of the state and the same tick give the same
+//    list, on any machine, alone or after any other tick. What moves, moves in the state, at a tick.
+// 4. Every thing names its `part` (the id of its row in parts/PARTS.json) and its `unit` (a key of `units`
+//    in config/showcase.json). A stand-in carries `standIn: true` in the data: the `standins` view,
+//    info() and the checks read the flag from this same list, and there is no second list.
+// 5. A stand-in is plain and unlit (kit/03-METHOD.md, line 71): you give its shape, size and pose and
+//    nothing for the look. The engine picks the grey. No colour, surface or light crosses this line.
+// 6. A creature's grey rig and a hand are sets of stand-ins, one a piece, each with its own pose at the
+//    tick: give them the same `part` and a `piece` name each ("thigh.L2", "blade").
+// 7. Keep `part` and `piece` the same from tick to tick for the same thing: the engine keeps what it has
+//    built under those two names and only moves it. A thing that is gone is left out of the list.
+// 8. Words that float in the world are data too (`Words`): the text, the place, the height of the letters.
+//    The engine turns them to the walker and draws them in the look of `messages.look`.
+// 9. Later, built by nobody now: a `BuiltModel` names the file of a built model. It will join the same
+//    list in the place of the stand-ins of its part, and the part's flag goes with them.
+//
+// A change to this file is a message to the lead first: three folders build against it.
+
+/** A place or a size, in metres: x, y, z in the frame of world/layout.json. */
+export type Vec3 = readonly [number, number, number];
+
+/** A turn as a unit quaternion: x, y, z, w. No turn is [0, 0, 0, 1]. */
+export type Quat = readonly [number, number, number, number];
+
+/** A point of an outline, seen from above: x and z in the thing's own frame, in metres. */
+export type PlanPoint = readonly [number, number];
+
+/** Where a thing is and how it is turned, at the tick it was asked for. */
+export interface Pose {
+  at: Vec3;
+  turn: Quat;
+}
+
+/** No turn. */
+export const NO_TURN: Quat = [0, 0, 0, 1];
+
+/** A turn about the upright axis, in degrees, as world/layout.json gives it (`turn_y_deg`). */
+export function turnAboutY(degrees: number): Quat {
+  const half = (degrees * Math.PI) / 360;
+  return [0, Math.sin(half), 0, Math.cos(half)];
+}
+
+/** A box, centred on its pose: its full sizes along its own x, y and z. */
+export interface BoxShape {
+  kind: 'box';
+  size: Vec3;
+}
+
+/**
+ * A cylinder, centred on its pose, round about one of its own axes. `size` is its full extent along its
+ * own x, y and z, as world/layout.json gives it: the extent along `axis` is its length, the other two
+ * are its widths across (they may differ: an oval).
+ */
+export interface CylinderShape {
+  kind: 'cylinder';
+  size: Vec3;
+  axis: 'x' | 'y' | 'z';
+}
+
+/**
+ * A floor from an outline: a flat slab whose top face lies at the height of its pose, with the outline's
+ * points in order around it, and `thicknessM` of body below the top face.
+ */
+export interface FloorShape {
+  kind: 'floor';
+  outline: readonly PlanPoint[];
+  thicknessM: number;
+}
+
+/**
+ * A wall from an outline: it stands along the line through the outline's points, from the height of its
+ * pose up by `heightM`, `thicknessM` thick about the line. `closed` joins the last point to the first.
+ */
+export interface WallShape {
+  kind: 'wall';
+  outline: readonly PlanPoint[];
+  heightM: number;
+  thicknessM: number;
+  closed: boolean;
+}
+
+/**
+ * A sheet of water at the height of its pose, inside the outline. `depthM` is how deep the water stands
+ * under the sheet where the folder knows it, for the `water` view; null where it does not.
+ */
+export interface WaterShape {
+  kind: 'water';
+  outline: readonly PlanPoint[];
+  depthM: number | null;
+}
+
+export type StandInShape = BoxShape | CylinderShape | FloorShape | WallShape | WaterShape;
+
+/** A stand-in: a plain unlit shape that says in the data that it is one. */
+export interface StandIn {
+  is: 'standin';
+  /** The id of its part (its row in parts/PARTS.json). */
+  part: string;
+  /** Its unit: a key of `units` in config/showcase.json. */
+  unit: string;
+  /** Always true: the flag the `standins` view, info() and the checks read. */
+  standIn: true;
+  /** The piece of a set (a bone of a rig, a finger, a blade). Left out where the part is one shape. */
+  piece?: string;
+  shape: StandInShape;
+  pose: Pose;
+}
+
+/** Words that float in the world. The engine turns them to the walker; they are never fixed to the screen. */
+export interface Words {
+  is: 'words';
+  /** The id of the message (a key of `messages.items`, or the folder's own name for it). */
+  id: string;
+  unit: string;
+  text: string;
+  /** The middle of the line of letters, in metres. */
+  at: Vec3;
+  /** The height of a capital letter, in metres. */
+  letterHeightM: number;
+  /** Why it shows, in a few plain words, for the `messages` view ("the machete was never picked up"). May be left out. */
+  why?: string;
+}
+
+/** A built model, named by its file. Room for what comes after the blockout: nobody builds it now. */
+export interface BuiltModel {
+  is: 'model';
+  part: string;
+  unit: string;
+  standIn: false;
+  piece?: string;
+  /** The model's file, as a path from the root of the repo. */
+  file: string;
+  pose: Pose;
+}
+
+/** One thing to draw. */
+export type DrawThing = StandIn | Words | BuiltModel;
+
+/** What stands in the world at a tick, as far as one folder knows. */
+export type DrawList = readonly DrawThing[];
+
+/** What a folder hands the engine: the name of its slot in the state, and one pure function. */
+export interface FolderDrawing<Part = unknown> {
+  /** The name of the folder's slot in the one state (the contract of src/walk/). */
+  slot: string;
+  /** From the folder's own part of the state and the tick to the things to draw. Pure. */
+  draw(part: Part, tick: number): DrawList;
+}
+
+/** Every stand-in of a list: the one place the `standins` view, info() and the checks take them from. */
+export function standInsOf(list: DrawList): StandIn[] {
+  return list.filter((thing): thing is StandIn => thing.is === 'standin');
+}
+
+const finite = (values: readonly number[]) => values.every((v) => typeof v === 'number' && Number.isFinite(v));
+const positive = (v: unknown) => typeof v === 'number' && Number.isFinite(v) && v > 0;
+const named = (v: unknown) => typeof v === 'string' && v.length > 0;
+
+function poseFaults(pose: Pose | undefined): string[] {
+  if (!pose || !Array.isArray(pose.at) || pose.at.length !== 3 || !finite(pose.at)) return ['its place is not three numbers'];
+  if (!Array.isArray(pose.turn) || pose.turn.length !== 4 || !finite(pose.turn)) return ['its turn is not four numbers'];
+  const length = Math.hypot(...pose.turn);
+  return Math.abs(length - 1) > 1e-6 ? [`its turn is not a unit quaternion (length ${length})`] : [];
+}
+
+function outlineFaults(outline: readonly PlanPoint[] | undefined, least: number): string[] {
+  if (!Array.isArray(outline) || outline.length < least) return [`its outline has fewer than ${least} points`];
+  return outline.every((p) => Array.isArray(p) && p.length === 2 && finite(p)) ? [] : ['a point of its outline is not two numbers'];
+}
+
+function shapeFaults(shape: StandInShape | undefined): string[] {
+  if (!shape) return ['it has no shape'];
+  switch (shape.kind) {
+    case 'box':
+      return Array.isArray(shape.size) && shape.size.length === 3 && shape.size.every(positive) ? [] : ['the sizes of its box are not three numbers above zero'];
+    case 'cylinder':
+      if (!(Array.isArray(shape.size) && shape.size.length === 3 && shape.size.every(positive))) return ['the sizes of its cylinder are not three numbers above zero'];
+      return ['x', 'y', 'z'].includes(shape.axis) ? [] : ['the axis of its cylinder is not x, y or z'];
+    case 'floor':
+      return [...outlineFaults(shape.outline, 3), ...(positive(shape.thicknessM) ? [] : ['the thickness of its floor is not a number above zero'])];
+    case 'wall':
+      return [
+        ...outlineFaults(shape.outline, 2),
+        ...(positive(shape.heightM) ? [] : ['the height of its wall is not a number above zero']),
+        ...(positive(shape.thicknessM) ? [] : ['the thickness of its wall is not a number above zero']),
+        ...(typeof shape.closed === 'boolean' ? [] : ['its wall does not say whether it is closed']),
+      ];
+    case 'water':
+      return [...outlineFaults(shape.outline, 3), ...(shape.depthM === null || positive(shape.depthM) ? [] : ['the depth of its water is neither null nor a number above zero'])];
+    default:
+      return [`its shape "${String((shape as { kind?: unknown }).kind)}" is not a shape of the contract`];
+  }
+}
+
+/**
+ * What is wrong with a list, in words, one line a fault; empty where nothing is. `units` is the list of
+ * the unit names of the config. A folder's own test runs its lists through this, and so does the engine.
+ */
+export function faultsOf(list: DrawList, units: readonly string[]): string[] {
+  const faults: string[] = [];
+  const seen = new Set<string>();
+  list.forEach((thing, i) => {
+    const say = (text: string) => faults.push(`thing ${i}${thing && named((thing as { part?: string }).part) ? ` (${(thing as { part: string }).part})` : ''}: ${text}`);
+    if (!thing || typeof thing !== 'object') return say('it is not a thing to draw');
+    if (!named(thing.unit) || !units.includes(thing.unit)) say(`its unit "${String(thing.unit)}" is not a unit of the config`);
+    if (thing.is === 'words') {
+      if (!named(thing.id)) say('its message has no id');
+      if (!named(thing.text)) say('its words are empty');
+      if (!Array.isArray(thing.at) || thing.at.length !== 3 || !finite(thing.at)) say('its place is not three numbers');
+      if (!positive(thing.letterHeightM)) say('the height of its letters is not a number above zero');
+      if (thing.why !== undefined && !named(thing.why)) say('its reason is empty');
+      return undefined;
+    }
+    if (thing.is !== 'standin' && thing.is !== 'model') return say(`"${String((thing as { is?: unknown }).is)}" is not a kind of thing of the contract`);
+    if (!named(thing.part)) say('it names no part');
+    if (thing.piece !== undefined && !named(thing.piece)) say('its piece has an empty name');
+    const key = `${thing.part}\u0000${thing.piece ?? ''}`;
+    if (seen.has(key)) say(`the part and piece "${thing.part}"${thing.piece ? ` / "${thing.piece}"` : ''} stand twice in the list`);
+    seen.add(key);
+    poseFaults(thing.pose).forEach(say);
+    if (thing.is === 'standin') {
+      if (thing.standIn !== true) say('it is a stand-in and does not carry the flag');
+      shapeFaults(thing.shape).forEach(say);
+    } else {
+      if (thing.standIn !== false) say('it is a built model and carries the flag of a stand-in');
+      if (!named(thing.file)) say('its model names no file');
+    }
+    return undefined;
+  });
+  return faults;
+}
