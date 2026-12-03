@@ -1,8 +1,14 @@
 // A small test world of the walk's own, for its tests and for `npm run walk` until the rooms of the other
 // folders stand: plain shapes, flagged as stand-ins by this file's name, never drawn and never shown as built.
 // Its sizes are the tests' own numbers, in metres; they are no sizes of the site.
-import type { Ground, Shape, System, Vec3 } from './contract.ts';
-import { turned } from './geometry.ts';
+import type { Ground, Moving, Shape, System, Vec3 } from './contract.ts';
+import { facing, headingOf, turned } from './geometry.ts';
+import { INPUT_LIST_FORMAT, type InputList } from './inputs.ts';
+import type { WalkSources } from './sources.ts';
+import { SET_BACK_PRESET } from './state.ts';
+import { actsFrom } from './step.ts';
+import { allSetBacks, buildWalkTable } from './table.ts';
+import type { ActRow, SetBackRow } from './types.ts';
 
 /** Where a test world lies: a point of the floor and the heading that is its forward. */
 export interface TestBase { p: Vec3; yawDeg: number }
@@ -86,5 +92,101 @@ export function idleSystem(name: string, ground?: Ground): System<{ idle: true }
     ...(ground ? { ground: () => ground } : {}),
     make: () => ({ idle: true }),
     step: (slot) => slot,
+  };
+}
+
+/** The numbers of the test world, the tests' own, in metres: where the obstacle begins and where its one thing stands. */
+export const TEST_WORLD = { name: 'test world', obstacleFromM: 2, thingForwardM: 6, thingSideM: 1, thingHighM: 2 } as const;
+
+/** The acts of the walker that lead from the state a set-back puts him back to into its obstacle: the shortest row of them. */
+export function wayInto(sources: WalkSources, row: SetBackRow): ActRow[] {
+  const table = buildWalkTable(sources);
+  const queue: { at: string; acts: ActRow[] }[] = [{ at: row.to, acts: [] }];
+  const seen = new Set([row.to]);
+  for (let n = 0; n < queue.length; n += 1) {
+    for (const act of actsFrom(table, queue[n].at)) {
+      if (act.by !== 'walker' || seen.has(act.to)) continue;
+      const acts = [...queue[n].acts, act];
+      if (row.obstacle.includes(act.to)) return acts;
+      seen.add(act.to);
+      queue.push({ at: act.to, acts });
+    }
+  }
+  throw new Error(`The test world: no way leads from ${row.to} into ${row.obstacle.join(', ')}.`);
+}
+
+export interface TestWorld {
+  /** The preset a list of the test world starts from: the set-back point of the table's first obstacle. */
+  preset: string;
+  base: TestBase;
+  row: SetBackRow;
+  system: System<{ told: number; backs: number }>;
+}
+
+/**
+ * The test world of `npm run walk`: the test ground laid at the set-back point of the table's first obstacle, and
+ * one thing that sets back. The walker is in the obstacle once he is `TEST_WORLD.obstacleFromM` on from the point:
+ * the system reports the acts of the way in there, as a unit's mechanism would. A stand-in: it is no room of the site.
+ */
+export function testWorld(sources: WalkSources): TestWorld {
+  const row = allSetBacks(buildWalkTable(sources))[0];
+  if (!row) throw new Error('The test world: the table has no set-back.');
+  const faces = sources.layout.areas.flatMap((a) => a.obstacles).find((o) => o.name === row.id)?.faces;
+  const base: TestBase = { p: [row.point[0], row.point[1], row.point[2]], yawDeg: faces && Math.hypot(faces[0], faces[2]) > 0 ? headingOf(faces[0], faces[2]) : 0 };
+  const way = wayInto(sources, row);
+  const [fx, fz] = facing(base.yawDeg);
+  const [x, z] = spot(base, TEST_WORLD.thingForwardM, 0);
+  const thing: Shape = { kind: 'box', centre: [x, base.p[1] + TEST_WORLD.thingHighM / 2, z], size: [TEST_WORLD.thingSideM, TEST_WORLD.thingHighM, TEST_WORLD.thingSideM], turnYDeg: base.yawDeg };
+  return {
+    preset: `${SET_BACK_PRESET}.${row.to}`,
+    base,
+    row,
+    system: {
+      name: TEST_WORLD.name,
+      ground: (from) => testGround(base, from.config.walk.build.stepRiseM),
+      make: () => ({ told: 0, backs: 0 }),
+      step(slot, tick) {
+        const on = (tick.walker.feet[0] - base.p[0]) * fx + (tick.walker.feet[2] - base.p[2]) * fz;
+        let told = slot.told;
+        while (on >= TEST_WORLD.obstacleFromM && told < way.length) {
+          const act = way[told];
+          if (!tick.act({ verb: act.verb, ...(act.thing === undefined ? {} : { thing: act.thing }) }).ok) break;
+          told += 1;
+        }
+        return told === slot.told ? slot : { ...slot, told };
+      },
+      moving: (): Moving => ({ shapes: [{ id: 'test thing', shape: thing, solid: false, touch: true }], waters: [], floors: [] }),
+      // The obstacle is put back: the way in is to be gone again.
+      putBack: (slot) => ({ told: 0, backs: slot.backs + 1 }),
+    },
+  };
+}
+
+/**
+ * A list for the test world: up the step and down, through the water, against the wall, and into the thing that
+ * sets back. Its places are made here from the test ground's own sizes, so no number of them is written twice.
+ */
+export function testWorldList(world: TestWorld): InputList {
+  const g = TEST_GROUND;
+  const at = (forwardM: number, rightM: number): [number, number] => spot(world.base, forwardM, rightM);
+  return {
+    format: INPUT_LIST_FORMAT,
+    what: 'The test world of the walk: the step, the water, the wall, and the thing that sets back. A stand-in, no room of the site.',
+    preset: world.preset,
+    steps: [
+      { do: 'walk to', p: at(g.step.forwardM - g.step.sideM, g.step.rightM) },
+      { do: 'walk to', p: at(g.step.forwardM, g.step.rightM) },
+      { do: 'walk to', p: at(g.step.forwardM - g.step.sideM, g.step.rightM) },
+      { do: 'walk to', p: at(0, 0) },
+      { do: 'walk to', p: at(g.water.forwardM, g.water.rightM + g.water.sideM) },
+      { do: 'walk to', p: at(g.water.forwardM, g.water.rightM) },
+      { do: 'walk to', p: at(g.water.forwardM, g.water.rightM + g.water.sideM) },
+      { do: 'walk to', p: at(g.wall.forwardM - g.step.sideM, g.wall.rightM) },
+      { do: 'turn to', yawDeg: world.base.yawDeg },
+      { do: 'walk to', p: at(g.wall.forwardM + g.step.sideM, g.wall.rightM) },
+      { do: 'walk to', p: at(0, 0) },
+      { do: 'wait', seconds: 1 },
+      { do: 'walk to', p: at(TEST_WORLD.thingForwardM, 0), run: true },
+    ],
   };
 }
