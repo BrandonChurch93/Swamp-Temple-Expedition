@@ -107,8 +107,8 @@ async function main() {
       const said = String(error.message).split('\n')[0].replace(/^page\.evaluate:\s*(Error:\s*)?/, '');
       throw new Error(`the page at ${new URL(session.url).search} refused the walk's take: ${said}`);
     }
-    // A take that was given asks for a place, and so does a page that draws the world: no frame is drawn of a preset that is not built.
-    mayRecord(session, loaded, { given: Boolean(walkFile) || typeof flags.take === 'string' });
+    // A take that was given asks for a place, and so does a page that draws the world: no frame is drawn of a preset that is not built, or with a hand standing at the head.
+    await mayRecord(session, loaded, { given: Boolean(walkFile) || typeof flags.take === 'string' });
     if (walkFile) {
       const after = worldFaults({ world, query, loaded, take });
       if (after.length) throw new Error(`the page did not play the walk's take: ${after.join('; ')}`);
