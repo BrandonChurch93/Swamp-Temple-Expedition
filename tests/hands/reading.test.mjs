@@ -374,7 +374,14 @@ describe('the pick-up messages read on the built page, in the desktop view', () 
       const rowsUp = lineM / config.engine.wordsLetterHeightM / 2 + 0.25;
       const stacked = [...lines].sort((a, b) => lineOf(a.id).at[1] - lineOf(b.id).at[1]);
       for (const [i, { item, id }] of stacked.entries()) {
-        if (i > 0) expect(lineOf(id).at[1] - lineOf(stacked[i - 1].id).at[1], `${id} over ${stacked[i - 1].id}`).toBeCloseTo(lineM, 9);
+        // Nearer to his eyes than reading distance a line is as large in his view as at that distance (the lead's ruling of Dec 3, 2026, 9:26 AM MT): its letters, and the step to the line over it, shrink with its distance.
+        const shareOf = (at) => Math.min(1, Math.hypot(at[0] - state.walker.head.p[0], at[1] - state.walker.head.p[1], at[2] - state.walker.head.p[2]) / read);
+        // The step between two lines: no less than a line's step as his view has it there, no more than the step at reading distance.
+        if (i > 0) {
+          const stepM = lineOf(id).at[1] - lineOf(stacked[i - 1].id).at[1];
+          expect(stepM, `${id} over ${stacked[i - 1].id}`).toBeGreaterThanOrEqual(lineM * Math.min(shareOf(lineOf(id).at), shareOf(lineOf(stacked[i - 1].id).at)) - 1e-9);
+          expect(stepM, `${id} over ${stacked[i - 1].id}`).toBeLessThanOrEqual(lineM + 1e-9);
+        }
         // Before the solid that shuts the way, where he looks as he comes: nearer to his eyes than the solid is, and not in it.
         const lineAt = lineOf(id).at;
         expect(nearestOn(curtain, lineAt).awayM, `${id} before the solid`).toBeGreaterThan(0);
@@ -383,7 +390,8 @@ describe('the pick-up messages read on the built page, in the desktop view', () 
         // At reading distance from his eyes or a letter's height before the solid's face, within what he walks in a frame and the lift of a stacked line.
         expect(record.distanceM, `${id} is ${record.distanceM} m from the eyes`).toBeGreaterThan(read - config.engine.wordsLetterHeightM - 2 * perFrameM);
         expect(record.distanceM).toBeLessThan(Math.hypot(read + perFrameM, lineM * i) + 1e-9);
-        expect(record.letterHeightM).toBe(config.engine.wordsLetterHeightM);
+        expect(record.letterHeightM).toBeCloseTo(config.engine.wordsLetterHeightM * shareOf(lineAt), 12);
+        expect(record.letterHeightM).toBeLessThanOrEqual(config.engine.wordsLetterHeightM);
         records.push(record);
         if (i > 0) continue;
         // In the frame that looks at the lowest line: the rows that hold letters, from its middle up to the middle
