@@ -7,6 +7,8 @@ export const configPaths: readonly string[] = [
   'engine.desktopHandNearM',
   'engine.desktopHandSideM',
   'engine.desktopLoweredHeadM',
+  'formats.captureFovDegrees',
+  'formats.preview',
   'hands.build.lanternUpBelowEyesM',
   'hands.build.reachM',
   'hands.build.stowReachM',
