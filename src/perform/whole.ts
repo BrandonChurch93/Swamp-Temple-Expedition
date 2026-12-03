@@ -370,9 +370,12 @@ function cut(p: Performer, act: Input, done: () => boolean, from?: { aheadM: num
   const half = p.n.swingLengthM / 2;
   const eye = p.state.walker.head.p[1];
   let side = blade === 'main' ? 1 : -1;
+  // A swing: how far ahead of him the hand goes and how much further as the seed draws, and how far under his eyes
+  // it begins and ends, and how much lower as the seed draws.
+  const [aheadM, aheadMoreM, highM, lowM, lowerM] = [from?.aheadM ?? 0.38, 0.06, 0.1, from?.dropM ?? 0.62, 0.12];
   // Too near it for a swing with the hand out (handOut), he steps back from it first, as far as the swing asks.
   if (!from) {
-    const tight = [0.1, 0.62 + 0.12].map((down) => { const far: Vec3 = [p.feet[0] + fx * (0.38 + 0.06), eye - down, p.feet[2] + fz * (0.38 + 0.06)]; return apart(far, handOut(p, far)); });
+    const tight = [highM, lowM + lowerM].map((down) => { const far: Vec3 = [p.feet[0] + fx * (aheadM + aheadMoreM), eye - down, p.feet[2] + fz * (aheadM + aheadMoreM)]; return apart(far, handOut(p, far)); });
     const back = Math.max(...tight);
     if (back > 0) {
       p.walk([[p.feet[0] - fx * back, p.feet[2] - fz * back]], { look: false, back: true });
@@ -380,9 +383,9 @@ function cut(p: Performer, act: Input, done: () => boolean, from?: { aheadM: num
     }
   }
   const point = (to: number): Vec3 => {
-    const ahead = (from?.aheadM ?? 0.38) + 0.06 * s.next();
+    const ahead = aheadM + aheadMoreM * s.next();
     const across = to * half * (0.85 + 0.3 * s.next());
-    return handOut(p, [p.feet[0] + fx * ahead + rx * across, eye - (to > 0 ? 0.1 : from?.dropM ?? 0.62) - 0.12 * s.next(), p.feet[2] + fz * ahead + rz * across]);
+    return handOut(p, [p.feet[0] + fx * ahead + rx * across, eye - (to > 0 ? highM : lowM) - lowerM * s.next(), p.feet[2] + fz * ahead + rz * across]);
   };
   const bowOf = (to: Vec3 | null): Vec3 => bowToHim(p, blade, to, s);
   // The hand is drawn back to the side it swings from, then each swing goes across and down, or back across and up.
