@@ -14,6 +14,7 @@ import { areaOf, boundsOf, boxBetween, follow, groundOf, grown, kept, report, sl
 import { inSceneForm, reachMarginM } from '../logrun/takes.ts';
 
 import type { ReachOf } from '../reach.ts';
+import { BY_WALKER, TURN_RIGHT } from '../logrun/words.ts';
 export const UNIT = 'flooded';
 
 /** The flooded room's own numbers in the config: `units.flooded.build`. */
@@ -56,7 +57,7 @@ export function ringsOf(sources: WalkSources, table: WalkTable): Ring[] {
 export function heldAt(world: World, at: string): string[] {
   return kept(world.table, `${UNIT}/held/${at}`, () => {
     const way = wayTo(world.table, world.sources.config.seed, at);
-    return ringsOf(world.sources, world.table).filter((r) => way.some((row) => row.by === 'walker' && row.turn === 'right' && row.verb === r.verb && row.thing === r.thing)).map((r) => r.part.part);
+    return ringsOf(world.sources, world.table).filter((r) => way.some((row) => row.by === BY_WALKER && row.turn === TURN_RIGHT && row.verb === r.verb && row.thing === r.thing)).map((r) => r.part.part);
   }, world.sources);
 }
 
@@ -85,30 +86,22 @@ export const down = (slot: FloodedSlot): boolean => slot.sunk && slot.share >= 1
 export const mechanism: Mechanism<FloodedSlot> = {
   rest: (world) => ({ at: world.table.first, sunk: false, share: 0 }),
   on(slot, row: ActRow, world) {
-    if (slot.sunk || row.by !== 'walker' || row.thing === undefined || row.area !== areaOf(world.sources, UNIT).id) return slot;
+    if (slot.sunk || row.by !== BY_WALKER || row.thing === undefined || row.area !== areaOf(world.sources, UNIT).id) return slot;
     // The last catch: the pull that leads to a state from which no ring is pulled any more.
     const ring = ringsOf(world.sources, world.table).some((r) => r.verb === row.verb && r.thing === row.thing);
-    const more = actsFrom(world.table, row.to).some((r) => r.by === 'walker' && r.thing !== undefined && r.verb === row.verb);
+    const more = actsFrom(world.table, row.to).some((r) => r.by === BY_WALKER && r.thing !== undefined && r.verb === row.verb);
     // A slot that stood in the row's own state sees the door start down; a slot made at a later state has it down.
     return ring && !more && row.to !== row.from ? { ...slot, sunk: true, share: slot.at === row.from ? 0 : 1 } : slot;
   },
 };
 
-/** What a hand reaches of the rings: each ring, a little grown. A hand that closes there pulls it. */
-export function reachOf(_slot: FloodedSlot, world: World): Reach[] {
+/**
+ * What a hand reaches of the rings: each ring where it is drawn (pulled by the layout's travel where its catch
+ * holds, `pulledBy`), a little grown. A hand that closes there pulls it.
+ */
+export function reachOf(slot: Pick<FloodedSlot, 'at'>, world: World): Reach[] {
   const margin = reachMarginM(world.sources);
-  return ringsOf(world.sources, world.table).map((r): Reach => ({ id: r.part.part, verb: r.verb, thing: r.thing, shape: grown(walkShape(r.part.solid), margin), by: 'grip' }));
-}
-
-/** A box seen from above without a smaller box inside it: the four strips around the hole. */
-function around(outer: { min: number[]; max: number[] }, hole: { min: number[]; max: number[] }): Shape[] {
-  const [y0, y1] = [outer.min[1], outer.max[1]];
-  return [
-    boxBetween([outer.min[0], y0, outer.min[2]], [outer.max[0], y1, hole.min[2]]),
-    boxBetween([outer.min[0], y0, hole.max[2]], [outer.max[0], y1, outer.max[2]]),
-    boxBetween([outer.min[0], y0, hole.min[2]], [hole.min[0], y1, hole.max[2]]),
-    boxBetween([hole.max[0], y0, hole.min[2]], [outer.max[0], y1, hole.max[2]]),
-  ];
+  return ringsOf(world.sources, world.table).map((r): Reach => ({ id: r.part.part, verb: r.verb, thing: r.thing, shape: grown(walkShape(r.part.solid, pulledBy(world, slot.at, r.part)), margin), by: 'grip' }));
 }
 
 /**
@@ -128,30 +121,15 @@ export function wadedFrom(sources: WalkSources): number {
 }
 
 /**
- * The places of the table's states. The walker's head is under the water where he stands at the stop of the path
- * before the first ring, a walker's width across; every other state of the room, one for each count of catches,
- * is the rest of the room from the foot of the stair on. A state that shares the place of another has that state's shape.
+ * The places of the table's states: the room from the foot of the stair on, the same for every state that a going
+ * leads into. The state with the head under the water has the place the table gives it, that of the state at the
+ * foot of the stair (src/walk/WALK.md: "the same place as `flooded.foot`"; the lead's ruling of Dec 3, 2026, 7:25 AM
+ * MT): the walk tells the two apart by the walker's eyes against the water's surface, wherever in the room he stands.
  */
 export function placesOf(sources: WalkSources, table: WalkTable): Place[] {
-  const area = areaOf(sources, UNIT);
-  const b = boundsOf(area);
-  const first = ringsOf(sources, table).sort((x, y) => stopOf(sources, x.part) - stopOf(sources, y.part))[0];
-  if (!first) throw new Error('The flooded room: the walk\'s table names no ring that world/layout.json has.');
-  const stop = area.path[stopOf(sources, first.part)].p;
-  const half = sources.config.walk.bodyWidthM / 2;
-  const hole = { min: [stop[0] - half, b.min[1], stop[2] - half], max: [stop[0] + half, b.max[1], stop[2] + half] };
-  const under = boxBetween(hole.min, hole.max);
-  const room = around({ min: b.min, max: [b.max[0], b.max[1], wadedFrom(sources)] }, hole);
-  // The states under the water are those a going leads into from which the first ring is pulled, or that share their place.
-  const states = statesOf(table, sources, UNIT);
-  const pullsFirst = (id: string) => actsFrom(table, id).some((r) => r.by === 'walker' && r.verb === first.verb && r.thing === first.thing && r.turn === 'right');
-  const underStates = states.filter((s) => pullsFirst(s.id)).map((s) => s.id);
-  const places: Place[] = [];
-  for (const state of walkedInto(table, sources, UNIT)) {
-    if (underStates.includes(state.id)) places.push({ state: state.id, shape: under });
-    else for (const shape of room) places.push({ state: state.id, shape });
-  }
-  return places;
+  const b = boundsOf(areaOf(sources, UNIT));
+  const room = boxBetween(b.min, [b.max[0], b.max[1], wadedFrom(sources)]);
+  return walkedInto(table, sources, UNIT).map((state) => ({ state: state.id, shape: room }));
 }
 
 export const system: System<FloodedSlot> = {

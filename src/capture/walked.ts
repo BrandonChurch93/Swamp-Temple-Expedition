@@ -1,7 +1,7 @@
 // The seam to the one state, filled from src/walk/ (./world.ts): the state is made by makeState and stepped by
 // stepState, the inputs of a tick are the walk's TickInputs and no other type, and the things to draw come from
 // the folders' draw.ts files (src/core/draw.ts). Nothing here knows a device or draws a pixel.
-import { turnAboutY, type FolderDrawing, type PlanPoint, type StandInShape, type Vec3 } from '../core/draw.ts';
+import { turnAboutY, type FolderDrawing, type PlanPoint, type StandInShape, type Vec3, type WorldLook } from '../core/draw.ts';
 import type { ColliderPicture } from '../core/standins.ts';
 import type { PageConfig } from '../core/page-config.ts';
 import type { Pose, Shape, System, TickInputs, World, WorldState } from '../walk/contract.ts';
@@ -58,6 +58,8 @@ export interface WalkSeamOptions {
   roundSides: number;
   /** The slots of the rigs that move by themselves (the creatures' drawings): drawn in the rig's own set of greys. */
   rigSlots?: readonly string[];
+  /** The look's hook, where src/world/ hands one in: the light by group at a tick, under which the built models stand. */
+  look?: WorldLook | null;
 }
 
 /** The seam over a world of src/walk/ and the drawings of the folders. */
@@ -156,6 +158,7 @@ export function walkSeam(world: World, drawings: readonly FolderDrawing[], optio
         path,
         floor: floors,
         readDistanceM: config.messages.readDistanceM,
+        ...(options.look ? { lights: options.look.lights(state.tick, world) } : {}),
       };
     },
     plain: (state) => JSON.parse(JSON.stringify({ walker: state.walker, slots: state.slots })) as Record<string, unknown>,
@@ -163,8 +166,22 @@ export function walkSeam(world: World, drawings: readonly FolderDrawing[], optio
 }
 
 /** Makes the world of the walk from its sources and the systems, and lays the seam over it. */
-export function seamFrom(sources: WalkSources, systems: readonly System[], drawings: readonly FolderDrawing[], config: PageConfig, rigSlots: readonly string[] = []): WorldSeam {
-  return walkSeam(makeWorld(sources, systems), drawings, { roundSides: config.engine.standInRoundSidesCount, rigSlots }) as WorldSeam;
+export function seamFrom(sources: WalkSources, systems: readonly System[], drawings: readonly FolderDrawing[], config: PageConfig, rigSlots: readonly string[] = [], look: WorldLook | null = null): WorldSeam {
+  return walkSeam(makeWorld(sources, systems), drawings, { roundSides: config.engine.standInRoundSidesCount, rigSlots, look }) as WorldSeam;
+}
+
+/** Where the look hands in its hook: one file of the quality team's folder, found by its place as the drawings are. */
+const lookFound = import.meta.glob<{ look?: WorldLook }>('../world/look.ts', { eager: true });
+
+/** The look's hook, or null while src/world/look.ts is not there or exports none. */
+export function gatherLook(files: Record<string, { look?: WorldLook }> = lookFound): WorldLook | null {
+  for (const path of Object.keys(files).sort()) {
+    const look = files[path].look;
+    if (look === undefined) continue;
+    if (!look || typeof look.lights !== 'function') throw new Error(`${path.replace(/^\.\.\//, 'src/')} exports a \`look\` with no \`lights\` (src/core/draw.ts, WorldLook).`);
+    return look;
+  }
+  return null;
 }
 
 /**
@@ -173,5 +190,5 @@ export function seamFrom(sources: WalkSources, systems: readonly System[], drawi
  */
 export async function loadWorld(config: PageConfig): Promise<WorldSeam | null> {
   const { sources } = await import('virtual:showcase-world');
-  return seamFrom(sources, gatherSystems(), gatherDrawings(), config, gatherRigSlots());
+  return seamFrom(sources, gatherSystems(), gatherDrawings(), config, gatherRigSlots(), gatherLook());
 }

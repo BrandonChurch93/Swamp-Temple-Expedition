@@ -4,11 +4,12 @@
 // releases it (the run into the forecourt): before that nothing of it is drawn, in no state and at no height. From
 // then it rolls out behind the walker by where he is on the way out and never runs back; from the boarding it goes on
 // from there with the boat, with no jump, to where the layout's travel ends (the lead's rulings of Dec 3, 2026,
-// 4:20, 4:36 and 5:08 AM MT). The blocks fall in the seconds the config gives their fall. The round door is the gate's to draw; the creatures are the creatures'.
+// 4:20, 4:36 and 5:08 AM MT). Outside, where the temple has gone down, the swamp stands over its rooms at the height
+// it holds. The blocks fall in the seconds the config gives their fall. The round door is the gate's to draw; the creatures are the creatures'.
 import type { FolderDrawing, PlanPoint, StandIn } from '../../core/draw.ts';
 import type { World } from '../../walk/contract.ts';
 import { drawThings, standIn } from '../logrun/blockout.ts';
-import { goesDown, lowered } from './sinking.ts';
+import { goesDown, lowered, swampOver } from './sinking.ts';
 import { boatBy, boatOf, mechanism, released, rising, travelBy, travellers, UNIT, waterOf, type EscapeSlot } from './system.ts';
 
 /** The rising water where it stands at a slot: one sheet at its surface, over what the walk is handed as water. None where none stands. */
@@ -37,6 +38,7 @@ export const drawing: FolderDrawing<EscapeSlot | undefined> = {
       return [standIn(thing, travelBy(slot, world, of))];
     });
     // What of the escape's own lies in a room that goes down (the blocks in the hall, the water in the rooms) goes down with it.
-    return lowered([...things, ...risingOf(slot, world)], slot.sink, goesDown(world));
+    // The swamp holds its height: its sheets over the rooms that have gone down are not lowered with them.
+    return [...lowered([...things, ...risingOf(slot, world)], slot.sink, goesDown(world)), ...swampOver(world, slot.sink)];
   },
 };
