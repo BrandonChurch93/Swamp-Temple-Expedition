@@ -31,7 +31,7 @@ beforeAll(() => {
   for (let p = 0; p < png.width * png.height; p += 1) for (let c = 0; c < 3; c += 1) data[p * 3 + c] = png.data[p * png.channels + c];
   picture = { data, width: png.width, height: png.height, channels: 3 };
   layout = labelLayout(preview, BAND_PART);
-  const font = findSerif();
+  const font = findSerif(undefined, roughCutNumbers(readConfig()).fonts);
   const mask = lineMask({ text: labelText(cutShot), fontFile: font.file, letterSize: 8, width: layout.band.width, height: layout.band.height, x: layout.picture.x, baseline: 10, textFile: `${root}/label.txt` });
   label = { layout, ground: GROUND, letters: LETTERS, mask };
 });
@@ -143,9 +143,12 @@ describe('the shot label of the rough cut', () => {
     const from = config.film.roughCut;
     const numbers = roughCutNumbers(config);
     expect(numbers.quality).toBe(from.quality);
-    expect(numbers.encoder).toEqual({ threads: from.encoder.threads, aqMode: from.encoder.aqMode });
+    expect(numbers.encoder).toEqual({ threads: from.encoder.threads, aqMode: from.encoder.aqMode, preset: from.encoder.preset, filter: from.encoder.filter });
+    expect(numbers.fonts).toEqual(from.fonts);
+    expect(from.fontsNote).toMatch(/starting list/);
+    for (const group of ['encoder', 'pageCopy']) expect(from[group].namesNote).toMatch(/starting names/);
     for (const group of ['words', 'label', 'pageCopy']) {
-      const { note, ...plain } = from[group];
+      const { note, namesNote, ...plain } = from[group];
       expect(typeof note).toBe('string');
       expect(note).toMatch(/starting numbers/);
       expect(numbers[group]).toEqual(plain);
@@ -157,12 +160,17 @@ describe('the shot label of the rough cut', () => {
     expect(tool).toMatch(/const QUALITY = numbers\.quality;/);
     expect(tool).toMatch(/const LABEL = numbers\.label;/);
     expect(tool).toMatch(/const LOOK = numbers\.words;/);
+    expect(tool).toMatch(/const FILTER = numbers\.encoder\.filter;/);
+    expect(tool).not.toMatch(/veryslow|aq-mode=\d|scale=|Garamond/);
     // A config without one of them, or with a word in its place, is refused by name.
     const broken = JSON.parse(JSON.stringify(config));
     delete broken.film.roughCut.label.bandPart;
     broken.film.roughCut.quality = 'fine';
     broken.film.roughCut.words.letters = [255, 243];
     expect(() => roughCutNumbers(broken)).toThrow(/film\.roughCut\.quality, film\.roughCut\.words\.letters, film\.roughCut\.label\.bandPart/);
+    const noNames = structuredClone(config);
+    delete noNames.film.roughCut.encoder.preset; noNames.film.roughCut.encoder.filter = ''; delete noNames.film.roughCut.pageCopy.mark; noNames.film.roughCut.fonts = [];
+    expect(() => roughCutNumbers(noNames)).toThrow(/film\.roughCut\.fonts, film\.roughCut\.encoder\.preset, film\.roughCut\.encoder\.filter, film\.roughCut\.pageCopy\.mark/);
     expect(() => roughCutNumbers({ film: {} })).toThrow(/film\.roughCut\.quality/);
   });
 

@@ -37,7 +37,7 @@
 // `System<TheirSlot>`, read back by others with `slotOf<TheirSlot>(state, name)` of ./state.ts.
 //
 // THE RULES OF A SYSTEM. `make` and `step` are pure: the same seed, preset, inputs and state give the same
-// slot. No Math.random, no Date.now, no performance.now: a number left to chance is drawn from `stream()`,
+// slot. No wall clock and no draw of the language's own (src/walk/clock.test.ts): chance is drawn from `stream()`,
 // which is the seeded generator of src/core/random.ts with a stream of the system's own name, made new for
 // each tick from the seed, so that nothing of it has to be kept. A slot is plain data (numbers, strings,
 // booleans, lists and records of them): it is copied, compared and written into a take. `step` returns the

@@ -16,6 +16,8 @@
 import { thingsOf } from './things.mjs';
 import { pngSize } from './png.mjs';
 import { checkCut, cuesText, gridMap, keptListText } from './cut-core.mjs';
+import { gatherParts, partsSettings, registerText, standInState } from './parts-core.mjs';
+import { judgedCheck, judgedList } from './judged-core.mjs';
 
 export const PASS = 'pass';
 export const FAIL = 'fail';
@@ -406,7 +408,172 @@ const phase1 = [
   } },
 ];
 
-export const CHECKS = { 0: { gate: phase0, machine: machine0 }, 1: { gate: phase1, machine: machineAlways } };
+// ---- Phase 2 ----------------------------------------------------------------------------------
+// kit/08-BUILD-ORDER.md, Phase 2 · Engine and blockout. A line whose tool or record does not exist yet reads
+// "not there" and says what it waits for. A record that is there and broken reads FAIL.
+
+/** What the Phase 2 lines read of `tools.gate.phase2`. */
+function phase2Settings(ctx) {
+  const g = ctx.config?.tools?.gate?.phase2 ?? {};
+  const wrong = ['walkReports', 'walkReportFormat', 'walkNotes'].filter((k) => typeof g[k] !== 'string' || !g[k]);
+  if (wrong.length) throw new Error(`config/showcase.json does not hold tools.gate.phase2.${wrong.join(', tools.gate.phase2.')}`);
+  return g;
+}
+
+/** The reports `npm run walk` left: { file, report } each, or { file, broken } for one that cannot be read. */
+export function walkReports(ctx) {
+  const g = phase2Settings(ctx);
+  return ctx.list(g.walkReports).filter((f) => /\.report\.json$/.test(f)).sort().map((file) => {
+    try {
+      const report = JSON.parse(ctx.read(file));
+      if (report?.format !== g.walkReportFormat || typeof report.endedIn?.tableState !== 'string' || !Array.isArray(report.setBacks) || typeof report.take?.minutes !== 'number') return { file, broken: `is no report of the format ${g.walkReportFormat}` };
+      return { file, report };
+    } catch { return { file, broken: 'cannot be read as JSON' }; }
+  });
+}
+
+/** The state the walk ends in, as the walk's own notes name it; null when they do not. */
+export function lastStateOf(ctx) {
+  const text = ctx.read(phase2Settings(ctx).walkNotes) || '';
+  return (text.match(/\bends in `([^`]+)`/) || [])[1] ?? null;
+}
+
+/** The first line of the progress file that holds every word, as { row } or null. */
+const loggedRow = (ctx, words) => logged(ctx.read('kit/PROGRESS.md') || '', words);
+const quoted = (row) => `logged: "${short(row.replace(/^- /, ''), 120)}"`;
+/** A check that needs the tests green: the tests' own result where they do not pass, else null. */
+const testsHold = (ctx, what) => { const got = ctx.tests(); return got.status === PASS ? null : { status: got.status, evidence: `${what}: ${got.evidence}` }; };
+
+export function walkLine(ctx) {
+  const missing = toolMissing(ctx, 'walk');
+  if (missing) return notThere(`waits for npm run walk on this branch: ${missing}`);
+  const g = phase2Settings(ctx);
+  const all = walkReports(ctx);
+  if (all.length === 0) return notThere(`waits for the reports of npm run walk in ${g.walkReports}/: the kept list of the whole route and one list for each of the ${ctx.config.danger.causes.length} causes of danger.causes`);
+  const broken = all.filter((r) => r.broken);
+  if (broken.length) return fail(`${broken.map((r) => `${r.file} ${r.broken}`).join('; ')}`);
+  const site = all.filter((r) => !r.report.standIn);
+  if (site.length === 0) return notThere(`waits for the rooms of the site: all ${all.length} report(s) in ${g.walkReports}/ were played on a stand-in world (${short(String(all[0].report.standIn), 70)})`);
+  const last = lastStateOf(ctx);
+  if (!last) return notThere(`waits for ${g.walkNotes} to name the state the walk ends in (a sentence with "ends in \`<state>\`")`);
+  const route = site.filter((r) => r.report.setBacks.length === 0 && r.report.endedIn.tableState === last);
+  if (route.length === 0) return fail(`no list with no set-back ends in \`${last}\`; the lists ended in: ${short(site.map((r) => `${r.file.split('/').pop()} in \`${r.report.endedIn.tableState}\` with ${r.report.setBacks.length} set-back(s)`).join(', '), 200)}`);
+  const causes = ctx.config.danger.causes;
+  const seen = new Set(site.flatMap((r) => r.report.setBacks.map((e) => e.cause)));
+  const badEvent = site.flatMap((r) => r.report.setBacks.filter((e) => !Number.isInteger(e.cause) || e.cause < 0 || e.cause >= causes.length || !Array.isArray(e.point)).map(() => r.file));
+  if (badEvent.length) return fail(`a set-back in ${[...new Set(badEvent)].join(', ')} names no cause of danger.causes or no point`);
+  const unproved = causes.map((c, i) => ({ c, i })).filter(({ i }) => !seen.has(i));
+  if (unproved.length) return fail(`no list takes the set-back of: ${short(unproved.map(({ c }) => c.what).join('; '), 200)} (${causes.length - unproved.length} of ${causes.length} causes of danger.causes have a list)`);
+  const tests = testsHold(ctx, 'where each set-back list ends is held by the walk\'s own tests');
+  if (tests) return tests;
+  return pass(`${route[0].file.split('/').pop()} ends in \`${last}\` with no set-back after ${route[0].report.take.minutes.toFixed(2)} min; every one of the ${causes.length} causes of danger.causes has a list that takes its set-back (${site.length} reports, none on a stand-in world); where each ends is held by the walk's own tests, which are green`);
+}
+
+export function partsLine(ctx) {
+  const settings = partsSettings(ctx.config);
+  const under = (path) => ctx.list(path);
+  const repo = {
+    exists: (path) => ctx.read(path) !== null,
+    isFolder: (path) => under(path).length > 0,
+    read: (path) => ctx.read(path),
+    sha256: (path) => ctx.sha256(path),
+    folders: (path) => [...new Set(under(path).map((f) => f.slice(path.length + 1)).filter((f) => f.includes('/')).map((f) => f.split('/')[0]))].sort(),
+  };
+  const onDisk = ctx.read(settings.register);
+  if (onDisk === null) return fail(`${settings.register} is missing`);
+  let before = null;
+  try { before = JSON.parse(onDisk); } catch { return fail(`${settings.register} cannot be read as JSON`); }
+  const got = gatherParts({ settings, repo, before, head: { about: before?.about ?? null, started: before?.started ?? null, marks: before?.marks ?? null } });
+  if (got.faults.length) return fail(`${got.faults.length} fault(s) in the lists of parts, the first: ${short(got.faults[0], 140)}`);
+  if (got.waits.length) return notThere(`waits for the list of parts (${settings.file}) of ${got.waits.length} of ${settings.units.length} units, whose folder is not there yet: ${short(got.waits.map((w) => (typeof w === 'string' ? w : w.unit)).join(', '), 160)}`);
+  if (registerText(got.register) !== onDisk) return fail(`${settings.register} is not as the folders' lists now stand: run npm run parts`);
+  const rows = Object.entries(got.register.units).flatMap(([unit, body]) => body.parts.map((row) => ({ unit, ...row })));
+  const empty = settings.units.filter((unit) => !rows.some((row) => row.unit === unit));
+  if (empty.length) return fail(`a unit lists no part: ${empty.join(', ')}`);
+  const standIn = standInState(settings);
+  const other = rows.filter((row) => row.state !== standIn);
+  if (other.length) return fail(`in Phase 2 every part is listed as \`${standIn}\` (step 8); ${other.length} read otherwise: ${short(other.map((row) => `${row.id} (${row.state})`).join(', '), 140)}`);
+  return pass(`${rows.length} parts of ${settings.units.length} units in ${settings.register}, each listed as \`${standIn}\`; the register is as the folders' lists stand`);
+}
+
+export function judgedLine(ctx) {
+  const sizeOf = (id) => { const file = ctx.config.keys?.[id]?.file; const head = file ? ctx.bytes(file, 33) : null; const size = head ? pngSize(head) : null; return size ? { width: size.width, height: size.height } : null; };
+  const check = judgedCheck(ctx.config, judgedList(ctx.config, sizeOf), ctx.read(ctx.config.tools.judged.progress) || '');
+  if (check.ok) return pass(check.text);
+  return /nothing is written under it yet/.test(check.text) ? notThere(`waits for the list under its heading: ${check.text}`) : fail(check.text);
+}
+
+/** The length of the performer's first whole take, from its logged line: { row, minutes } or null. */
+export function firstTakeLine(ctx) {
+  const row = loggedRow(ctx, ['first whole take', 'walk.minPlayMinutes', /\d+(\.\d+)? min/]);
+  if (!row) return null;
+  return { row, minutes: Number(row.match(/(\d+(?:\.\d+)?) min/)[1]) };
+}
+
+const phase2 = [
+  { match: /^build, tests, `determinism` and `hostcheck` green$/, run(ctx) {
+    return [
+      { line: 'build green', ...runTool(ctx, 'build') },
+      { line: 'tests green', ...ctx.tests() },
+      { line: '`determinism` green', ...runTool(ctx, 'determinism') },
+      { line: '`hostcheck` green', ...runTool(ctx, 'hostcheck') },
+    ];
+  } },
+  { match: /`npm run walk` ends in the last state from inputs/, run: walkLine },
+  { match: /the three logs can be passed green/, run(ctx) {
+    const missing = toolMissing(ctx, 'walk');
+    if (missing) return notThere(`waits for npm run walk on this branch: ${missing}`);
+    const row = loggedRow(ctx, ['three logs', 'line', 'swing', 'phase', 'width', 'MEASURED']);
+    if (!row) return notThere('waits for the line of kit/PROGRESS.md that logs the pass of the three logs: one line with the words "three logs", the builder\'s "line", the "swing" with its time, its "phase" and its "width", and "MEASURED"');
+    if (!/swing[^,;.\d]{0,30}\d+(\.\d+)? s\b/.test(row)) return fail(`the line on the three logs gives no time of the swing as "swing <number> s": "${short(row, 110)}"`);
+    return testsHold(ctx, 'the lists of the three logs run in the tests') ?? pass(`${quoted(row)}; the lists run in the tests, which are green`);
+  } },
+  { match: /the pick-up message tests green/, run(ctx) {
+    const row = loggedRow(ctx, ['pick-up message', 'stills', 'both views', 'letter size']);
+    if (!row) return notThere('waits for the line of kit/PROGRESS.md on the pick-up messages test: one line with the words "pick-up message", "stills", "both views" and "letter size", naming the kept stills as files');
+    const stills = [...row.matchAll(/`([^`]+\.png)`/g)].map((m) => m[1]);
+    if (stills.length < 2) return fail(`the line names ${stills.length} kept still(s) as a file in backticks; the messages are kept in both views: "${short(row, 100)}"`);
+    const gone = stills.filter((f) => !ctx.exists(f));
+    if (gone.length) return fail(`a kept still the line names is not there: ${gone.join(', ')}`);
+    if (!/letter size[^.;]*?\d/.test(row)) return fail(`the line gives no number for the letter size the reading test set: "${short(row, 110)}"`);
+    return testsHold(ctx, 'the pick-up message tests') ?? pass(`${quoted(row)}; ${stills.length} kept stills are there; the tests are green`);
+  } },
+  { match: /the creature checks of step 5 green/, run(ctx) {
+    const folder = ctx.config.tools.parts.folders.creatures;
+    const without = Object.keys(ctx.config.creatures).filter((id) => ctx.config.units[id] && ctx.list(`${folder}/${id}`).length === 0);
+    if (without.length) return notThere(`waits for the creatures as grey rigs: no file under ${without.map((id) => `${folder}/${id}/`).join(', ')}`);
+    const row = loggedRow(ctx, ['creature checks', 'no foot slides', 'MEASURED']);
+    if (!row) return notThere('waits for the line of kit/PROGRESS.md on the creature checks of step 5: one line with the words "creature checks", "no foot slides" and "MEASURED"');
+    return testsHold(ctx, 'the creature checks run in the tests') ?? pass(`${quoted(row)}; the tests are green`);
+  } },
+  { match: /the length of the performer's first whole take recorded beside `walk\.minPlayMinutes`/, run(ctx) {
+    const took = firstTakeLine(ctx);
+    const least = ctx.config.walk.minPlayMinutes;
+    if (!took) return notThere('waits for the line of kit/PROGRESS.md on the performer\'s first whole take: one line with the words "first whole take" and "walk.minPlayMinutes" and its length as "<number> min"');
+    if (took.minutes >= least) return pass(`${took.minutes} min, not under walk.minPlayMinutes (${least}); ${quoted(took.row)}`);
+    const text = ctx.read('kit/PROGRESS.md') || '';
+    const fallback = logged(text, ['first whole take', 'fallback', 'measured again', /\d+(\.\d+)? min/]);
+    if (!fallback) return fail(`the take is ${took.minutes} min, under walk.minPlayMinutes (${least}), and no line logs the fallback of step 6 taken and the take measured again (the words "first whole take", "fallback", "measured again" and "<number> min")`);
+    const again = Number(fallback.match(/(\d+(?:\.\d+)?) min(?![\s\S]*\d+(?:\.\d+)? min)/)?.[1] ?? fallback.match(/(\d+(?:\.\d+)?) min/)[1]);
+    if (again >= least) return pass(`${took.minutes} min at first, ${again} min after the fallback of step 6, not under walk.minPlayMinutes (${least}); ${quoted(fallback)}`);
+    // Addendum 006, rule 6: the line to the manager goes by mail, never into a status; the log holds that it went.
+    const told = logged(text, ['first whole take', 'still short', 'manager', 'sent', /\d+(\.\d+)? min/]);
+    if (!told) return fail(`the take is still short after the fallback (${again} min of ${least}) and no line of kit/PROGRESS.md logs the line to the manager as sent (the words "first whole take", "still short", "manager", "sent" and the length; addendum 006, rule 6: it goes by mail)`);
+    return pass(`short, which does not hold this gate: ${again} min after the fallback, of walk.minPlayMinutes (${least}); the line to the manager is logged as sent: "${short(told.replace(/^- /, ''), 90)}"`);
+  } },
+  { match: /the blockout plays from the deployed address/, run(ctx) {
+    const live = statusLine(ctx.read('kit/PROGRESS.md') || '', 'Live address');
+    const address = live && !isNone(live) ? (live.match(/https?:\/\/[^\s),]+/) || [])[0] : null;
+    if (!address) return notThere('waits for the "Live address:" line of the Status of kit/PROGRESS.md to name an address');
+    const row = loggedRow(ctx, ['blockout', 'plays', address, 'MEASURED']);
+    if (!row) return notThere(`waits for the line of kit/PROGRESS.md that logs the blockout played at ${address}: one line with the words "blockout", "plays", the address and "MEASURED"`);
+    return pass(quoted(row));
+  } },
+  { match: /^every part registered$/, run: partsLine },
+  { match: /^judged list written$/, run: judgedLine },
+];
+
+export const CHECKS = { 0: { gate: phase0, machine: machine0 }, 1: { gate: phase1, machine: machineAlways }, 2: { gate: phase2, machine: machineAlways } };
 
 /** Runs the gate of one phase. Returns { phase, name, results: [{ line, status, evidence }], pass, exitCode }. */
 export function runGate(ctx, phase) {
@@ -419,7 +586,8 @@ export function runGate(ctx, phase) {
   const guarded = (line, run) => {
     let got;
     try { got = run(context); } catch (error) { got = fail(`the check itself broke: ${short(error.message, 120)}`); }
-    results.push({ line, status: got.status, evidence: got.evidence });
+    // A line of the kit that holds more than one clause gives one result a clause.
+    for (const one of Array.isArray(got) ? got : [{ line, ...got }]) results.push({ line: one.line, status: one.status, evidence: one.evidence });
   };
   for (const line of gate.lines) {
     const check = set.gate.find((c) => c.match.test(line));

@@ -1,0 +1,106 @@
+// The plain rules of `compare`, `pack` and `keep`, with no disk in them: what a view is put beside, how a file of
+// a pack is named, and where a kept file may go. Every name and number is read from the config.
+
+/** Whether a view stands beside no picture. */
+const besideNone = (view) => !view.beside || String(view.beside).toLowerCase() === 'none';
+
+/**
+ * What `npm run compare` puts beside the still of a view (kit/07-QUALITY-BAR.md, Judged views; kit/05, the row of
+ * compare): its picture, or its look targets where it stands beside none. A walker's still is put beside nothing.
+ * Returns { view, unit, unitName, beside: [{ key, file }], lookTargets: bool, pattern }.
+ */
+export function comparePlan(config, viewId) {
+  const view = config.views?.[viewId];
+  if (!view) throw new Error(`"${viewId}" is no view of views in config/showcase.json`);
+  const unit = config.units?.[view.unit];
+  if (!unit) throw new Error(`the view ${viewId} belongs to no unit of units (it is the view of ${JSON.stringify(view.unit)}): it is not put beside a picture`);
+  const keyOf = (id) => { const key = config.keys?.[id]; if (!key?.file) throw new Error(`views.${viewId} names ${id}, which is no key of keys with a file`); return { key: id, file: key.file }; };
+  const files = config.export.files;
+  if (!besideNone(view)) return { view: viewId, unit: view.unit, unitName: unit.name, beside: [keyOf(view.beside)], lookTargets: false, pattern: files.unitStill };
+  // A walker's still: a view beside no picture in a unit that has a view beside one. It is for the critics, with nothing beside it.
+  const walkers = Object.values(config.views).some((other) => other !== view && other.unit === view.unit && !besideNone(other));
+  if (walkers) throw new Error(`${viewId} is a walker's still: it is put beside nothing (kit/05-ARCHITECTURE.md, the row of compare). Its look targets are read as they are: ${(view.lookTargets ?? []).join(', ')}`);
+  if (!Array.isArray(view.lookTargets) || view.lookTargets.length === 0) throw new Error(`views.${viewId} stands beside no picture and names no look targets`);
+  return { view: viewId, unit: view.unit, unitName: unit.name, beside: view.lookTargets.map(keyOf), lookTargets: true, pattern: files.unitStillLookTargets };
+}
+
+/** A further picture of the picture set a frame is put beside for R1 (a compare still): { key, file }. */
+export function compareKey(config, keyId) {
+  const key = config.keys?.[keyId];
+  if (!key?.file) throw new Error(`"${keyId}" is no key of keys with a file`);
+  return { key: keyId, file: key.file };
+}
+
+const titled = (name) => name.split(' ').map((w) => (w ? w[0].toUpperCase() + w.slice(1) : w)).join(' ');
+
+/** The name of a unit's still beside its picture, from the pattern of export.files: <Unit>, <NN> and <Res> filled in. */
+export function compareFileName(pattern, { unitName, number, width, height }) {
+  if (!/^\d{2}$/.test(String(number))) throw new Error(`the number of a still is two digits, as in --number 01; got "${number}"`);
+  for (const mark of ['<Unit>', '<NN>', '<Res>']) if (!pattern.includes(mark)) throw new Error(`the pattern "${pattern}" has no ${mark}`);
+  return pattern.replace('<Unit>', titled(unitName)).replace('<NN>', String(number)).replace('<Res>', `${width}x${height}`);
+}
+
+/** The names under the pictures of a compare: the build's still first, then each picture by its key. */
+export function compareNames(plan) {
+  return [`the build: ${plan.view}`, ...plan.beside.map((b) => (plan.lookTargets ? `look target ${b.key}: what this was made from` : `the picture: ${b.key}`))];
+}
+
+/**
+ * The neutral names of a pack's files, in the order given: "<kind>-01.<ext>", the kind being picture, clip or file
+ * by the ending. Returns [{ source, name }]. The key from name to source is kept outside the pack.
+ */
+export function packNames(sources) {
+  const kinds = { png: 'picture', jpg: 'picture', jpeg: 'picture', mp4: 'clip', mov: 'clip', webm: 'clip' };
+  const count = {};
+  return sources.map((source) => {
+    const ext = (source.split('.').pop() || '').toLowerCase();
+    const kind = kinds[ext] ?? 'file';
+    count[kind] = (count[kind] ?? 0) + 1;
+    return { source, name: `${kind}-${String(count[kind]).padStart(2, '0')}.${ext}` };
+  });
+}
+
+/** The name of a pack's folder. Throws on a unit the config does not have or a round that is no whole number from 1. */
+export function packFolder(config, unit, round) {
+  if (!config.units?.[unit]) throw new Error(`"${unit}" is no unit of units. The units are: ${Object.keys(config.units).join(', ')}`);
+  if (!/^[1-9]\d*$/.test(String(round))) throw new Error(`--round is a whole number from 1; got "${round}"`);
+  return `${unit}-round-${String(round).padStart(2, '0')}`;
+}
+
+/**
+ * Where `npm run keep` copies a file: { to, record }. Throws when the folder is none of tools.keep.folders, when it
+ * is one git ignores (`ignored` is a list of path prefixes), or when the file is over repo.maxFileMb.
+ */
+export function keepPlan(config, { file, to, name, bytes, ignored = [] }) {
+  const folders = config.tools?.keep?.folders;
+  if (!Array.isArray(folders) || folders.length === 0) throw new Error('config/showcase.json does not hold tools.keep.folders');
+  const clean = String(to ?? '').replace(/\/+$/, '');
+  if (!clean || clean.split('/').includes('..') || clean.startsWith('/')) throw new Error('--to names a folder of the repo, from its root');
+  if (!folders.some((f) => clean === f || clean.startsWith(`${f}/`))) throw new Error(`--to ${clean} lies in none of the folders keep copies into: ${folders.join(', ')}`);
+  const target = `${clean}/${name ?? file.split('/').pop()}`;
+  const under = ignored.find((prefix) => target === prefix || target.startsWith(prefix.endsWith('/') ? prefix : `${prefix}/`));
+  if (under) throw new Error(`${target} lies under ${under}, which git ignores: nothing is kept there`);
+  const most = config.repo.maxFileMb;
+  if (bytes > most * 1024 * 1024) throw new Error(`${file} is ${(bytes / 1048576).toFixed(1)} MB, over repo.maxFileMb (${most}): it is not kept in the repo`);
+  return { to: target, record: `${target}.record.json` };
+}
+
+/** The address of the page in probe mode, from the address a server gave: ?mode=probe, and the tier when one is named. */
+export function probeAddress(base, { tier } = {}) {
+  const url = new URL(base);
+  url.searchParams.set('mode', 'probe');
+  if (tier) url.searchParams.set('tier', tier);
+  return url.toString();
+}
+
+/**
+ * What a probe's text is a measure of. The page says what drew it; a run in the build's own browser is drawn by
+ * software and is labelled so: it is never reported as a graphics card or as a headset.
+ */
+export function probeLabel(text, { cloudRun }) {
+  const drawnBy = (String(text).split('\n').find((l) => l.startsWith('drawn by:')) || '').slice('drawn by:'.length).trim();
+  if (!drawnBy) return { software: null, label: 'UNKNOWN: the text does not say what drew it' };
+  const software = /\(software/i.test(drawnBy);
+  if (software || cloudRun) return { software: true, label: `SOFTWARE: drawn by ${drawnBy}${software ? '' : ' in a cloud run'}. This is not the frame rate of a graphics card or of a headset.` };
+  return { software: false, label: `drawn by ${drawnBy}` };
+}

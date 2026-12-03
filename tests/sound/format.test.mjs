@@ -80,4 +80,17 @@ describe('the pick', () => {
     expect(text).toContain('UNKNOWN: how any format sounds');
     expect(text).toContain('UNKNOWN: Firefox, Safari');
   });
+
+  it('the record counts its sizes on the sound list as it stands now (addendum 006, rule 14)', () => {
+    // The counts are read from the list by code; none stands here as a literal.
+    const text = readFileSync(rootPath(FORMAT_RECORD), 'utf8');
+    const said = /\((\d+) files, ([\d.]+) s\)/.exec(text);
+    expect(said).not.toBe(null);
+    const files = cues.cues.reduce((t, c) => t + c.files, 0);
+    const seconds = cues.cues.reduce((t, c) => t + c.seconds * c.files, 0);
+    expect(files).toBe(config.elevenlabs.list.files);
+    expect(Number(said[1])).toBe(files);
+    expect(Number(said[2])).toBe(Math.round(seconds * 10) / 10);
+    expect(Number(said[2])).toBe(config.elevenlabs.list.seconds);
+  });
 });

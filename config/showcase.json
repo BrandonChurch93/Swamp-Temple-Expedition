@@ -798,6 +798,29 @@
     "note": "world/ holds the planning data. It changes only by addendum (kit/addenda/). The World Layout is delivered and ruled. For a size or a place, world/layout.json wins over an ESTIMATED size read off a picture (settled, SP4) and over an ESTIMATED size in world/inventory.json. world.layout.differences is the number of lines under differences in world/layout.json. A line there that reads \"look target only for\" a thing means the picture is a target for the look of that thing, and not for where it stands or how large it is. A camera whose match is weak or fails is still the view's camera. A low view is a test view whose camera stands more than 1 m below the walker's eye, which is the floor plus walk.eyeHeightM. Its test still is judged by R1 only, and its unit also has <unit>.walker in views, the walker's still, judged by every other critic. Every other test view is judged by every critic, the raised ones included. No unit is passed on a still alone (the manager's call (Dec 2, 2026)). This project has three low views: roots.test, spider.test and escape.test. In world/layout.json a camera carries the path of its picture's file."
   },
   "walk": {
+    "build": {
+      "note": "The walk's own numbers (src/walk/), each the build's starting number, set in Phase 2 where the kit leaves the number to the builder (addendum 005, rule 23). Each key carries its unit in its name and a note beside it.",
+      "logSwingSeconds": 3,
+      "logSwingSecondsNote": "The time of one swing of a spiked log, there and back, in seconds: one time for the three logs. The kit's own figure for a 2.2 m rope (kit/02-SUBJECT.md, How danger works: about 3 s there and back). The build's starting number; phase, width and line are tuned before it.",
+      "logSwingPhaseTurns": [0, 0.487, 0.974],
+      "logSwingPhaseNote": "Where each log is in its swing at tick 0, as a share of one whole swing, in the order of the logs of world/layout.json: 0 is the log on the axis and going toward the walker's right, 0.5 the same going toward his left. Each log swings opposite to the one before it, as the kit has it, less 0.013 of a swing a log: the 0.04 s by which the 2.0 m from one log to the next, at walk.walkSpeedMps, is longer than half a swing. Tuned on the stand-in logs of the walk's test (Dec 3, 2026): with 0, 0.5, 0 the starts that get through make a window of 0.50 s in each swing, with these 0.58 s. The build's starting numbers. A log never waits for the walker: its place is a function of the tick alone.",
+      "logSpikeReachM": 0.15,
+      "logSpikeReachNote": "How far the spikes that point to the sides reach beyond the log, in metres, so that a log 0.45 m thick is 0.75 m across seen from above (kit/02-SUBJECT.md, How danger works: the manager's starting shape, Dec 2, 2026). The stand-in logs of the walk's test take their shape from it.",
+      "logLineSide": "right",
+      "logLineSideNote": "The wall the scripted walker passes the logs along, as he faces into the corridor from the sill: right or left. The build's choice; the logs are passed in one go along a wall, not on the axis.",
+      "logLineGapFromWallM": 0.02,
+      "logLineGapNote": "The gap the scripted walker's body keeps from the wall, and from the pier as he passes it, in metres. The build's starting number: a hair, so that the line touches neither.",
+      "logLineStepInAlongM": 0.6,
+      "logLineStepInNote": "The length along the corridor over which the scripted walker steps in from the wall to clear the piers, in metres. The step in ends where his body reaches the near face of the piers (z -7.0 with walk.bodyWidthM 0.4, the kit's 'by z -7.0'), so it is made beside the third log. The build's starting number.",
+      "spiderDropAfterReturnSeconds": 1.5,
+      "spiderDropNote": "After a set-back in the spider's fight the spider is whole again, back up in the webs, and drops again this long after the walker's return, in seconds. The kit leaves it to the builder and says not under 1 s (kit/02-SUBJECT.md, How danger works). The build's starting number: a beat over the kit's floor, so that the flash (danger.flashSeconds) is over and the walker has looked up before it drops.",
+      "escapeWaterStandingTimes": 2,
+      "escapeWaterStandingNote": "In each room of the escape the water reaches a standing walker's eyes after this many times the time the room takes at the layout's speeds (kit/02-SUBJECT.md, How danger works: about twice; a planning number, the builder sets the rise in each room and logs it). No unit: a count of the room's time. The build's starting number, one for every room.",
+      "escapeWaterHeldBelowEyesM": 0.25,
+      "escapeWaterHeldNote": "While the walker comes nearer the way out, however slowly, the water of his room rises no higher than this far below his eyes, in metres, so that he is never caught while he keeps moving; it rises freely in every tick in which he stops or turns back (kit/02-SUBJECT.md, How danger works: the water gains on a walker who stops or turns back; this is not a race against a clock). The build's starting number: the water at his chin.",
+      "stepRiseM": 0.25,
+      "stepRiseNote": "The highest rise or drop the walker takes in one step, in metres. A floor that stands higher above his feet than this stops him like a wall; a floor that lies lower than this below his feet is left only where its owner marks a fall. The build's starting number: the risers of world/layout.json are 0.2 m, and this stands a little over them."
+    },
     "eyeHeightM": 1.65,
     "bodyWidthM": 0.4,
     "walkSpeedMps": 1.3,
@@ -1370,6 +1393,9 @@
       "encoder": {
         "threads": 4,
         "aqMode": 3,
+        "preset": "slow",
+        "filter": "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p",
+        "namesNote": "The build's starting names (Dec 2, 2026). preset is the preset of libx264 for the cut. filter is what every frame goes through before the encoder: to the colours and the pixel format of the file.",
         "note": "The build's starting numbers (Dec 2, 2026). threads is the count of threads libx264 is given, so that the same frames give the same bytes on every machine. aqMode is its adaptive quantisation mode (aq-mode); 3 spends more of the bits on dark, even areas (fog, black water)."
       },
       "words": {
@@ -1395,8 +1421,13 @@
         "roughestQuality": 40,
         "qualityStep": 1,
         "smallQualityStep": 0.25,
+        "preset": "veryslow",
+        "mark": "Page Copy",
+        "namesNote": "The build's starting names (Dec 3, 2026). preset is the preset of libx264 for the copy alone: slower than the cut's own, because it was MEASURED on the frames of the rough cut of Dec 2, 2026, to lose less and to give a smaller file at the same quality. mark stands in the name of the copy's file, after the cut's own name.",
         "note": "The build's starting numbers (Dec 3, 2026) for the copy of the rough cut that fits the working review page (npm run animatic -- --page; the limit is repo.hostedFileMaxMb). The copy is tried from quality in steps of qualityStep until a file comes under the limit, then in steps of smallQualityStep between the last that was over and that one; past roughestQuality the tool gives up and writes no copy."
       },
+      "fonts": ["Linux Libertine O", "Libertinus Serif", "EB Garamond", "Liberation Serif", "DejaVu Serif", "FreeSerif", "Georgia", "Times New Roman"],
+      "fontsNote": "The build's starting list (Dec 2, 2026): the serif families looked for on the machine, in this order, for the floating words and the label of the rough cut. The first that the machine has is used; none is downloaded.",
       "note": "The numbers of npm run animatic (tools/animatic.mjs), which makes the rough cut of Phase 1 from the pictures on the cut list. They stand here by rule 23 of addendum 005 and are read by code. Every number in this object is the build's starting number, set by the build on Dec 2 and 3, 2026; none is Brandon's or the manager's, and the lead may tune each with a logged reason. quality is the constant rate factor of libx264 for the cut (a larger number gives a smaller file and a rougher picture); 29 was set on Dec 2, 2026, so that the cut could go out as an attached file."
     },
     "note": "maxSeconds is his words (\"three minute or less\"): the longest the With Prompt cut may be, the prompt opening included. bodySeconds and fps are the planner's numbers (Dec 1, 2026): bodySeconds is the length of the film after the prompt opening, moments 1 to 9 and the ending, and so of the Without Prompt cut; fps equals clock.captureFps and formats.preview.fps. moments are the outline's nine moments for the film, word for word, in order; the film shows them cut, not beginning to end. timing holds the starting seconds of m1 to m9 and the ending, which add up to bodySeconds, and for each its hit: the event that lands on the music (kit/01-BRIEF.md, Timing). hookSeconds, timing, minShotSeconds, cutToleranceFrames, shutterDegrees and loop are the planner's call (Dec 1, 2026). shutterDegrees is the film shutter that sets the motion blur. loop is the portfolio looping video: its length range and the crops it must survive. finalResolution reads 4K only (finalResolutionWords): each cut is rendered once, at 3840x2160, and no separate 1080p film is made. The resolution is asked before the final render only if finalResolution reads \"Ask before final render\", so it is not asked again; the render host is asked before the final render, with the measured hours and the disk space each way (kit/08-BUILD-ORDER.md, Phase 7; the manager's call (Dec 2, 2026))."
@@ -1804,5 +1835,75 @@
       "firstLoadMb": 25,
       "note": "largestFileMb is the same number as repo.hostedFileMaxMb; the startup check fails if they differ. totalMb and firstLoadMb are the planner's starting numbers (Dec 1, 2026)."
     }
+  },
+  "tools": {
+    "parts": {
+      "register": "parts/PARTS.json",
+      "file": "parts.json",
+      "folders": {
+        "scenes": "src/scenes",
+        "creatures": "src/creatures",
+        "hands": "src/hands"
+      },
+      "handsUnit": "hands",
+      "methodFile": "kit/03-METHOD.md",
+      "madeBy": {
+        "stand-in": ["stand-in", "staging in code"],
+        "built": ["script", "code"],
+        "fallback": ["fallback"]
+      },
+      "scriptMade": "script",
+      "codeMade": "code",
+      "marks": ["sample"],
+      "note": "What npm run parts (tools/parts.mjs) reads; the build's starting names (Dec 3, 2026), none Brandon's or the manager's. register is the file it writes. file is the name of the list of parts that the owner of a folder keeps beside its drawing. folders are where those folders stand, as the drawing contract (src/core/draw.ts) has them: under scenes one folder for each unit of an area, under creatures one for each unit that is a key of creatures, and hands is the one folder of the unit handsUnit. methodFile is the kit file whose headings a row's method names. madeBy gives, for each state of the kit (kit/03-METHOD.md, The parts register and fallback chain; addendum 005, rules 54 and 55), the ways a part in that state may be made; a row made the way scriptMade names gives the branch and the commit of its script (addendum 005, rule 56), and one made the way codeMade names gives the line of the kit that plans code for it. marks are the marks a row may carry (kit/05-ARCHITECTURE.md, Folders)."
+    },
+    "hostcheck": {
+      "addressWaitSeconds": 30,
+      "note": "The build's starting number (Dec 3, 2026) for npm run hostcheck (tools/hostcheck.mjs): how long its browser waits at an address for the world to answer before the line on the headset feature (host.xrCheck) reads UNKNOWN."
+    },
+    "judged": {
+      "file": "out/work/judged/JUDGED.md",
+      "progress": "kit/PROGRESS.md",
+      "heading": "Judged list",
+      "stillTier": "film",
+      "clipTiers": { "working": "preview", "record": "film" },
+      "clipFormat": "preview",
+      "pictureCritic": "R1",
+      "note": "What npm run judged (tools/judged.mjs) reads to write the judged list from views; the build's starting names (Dec 3, 2026), each the name of a thing kit/07-QUALITY-BAR.md, Judged views, already rules and the config held in words only (tiers.note, formats.note). file is where the list is written; progress and heading are where it stands once the lead has put it there. stillTier is the tier of every judged still. clipTiers are the tiers of a judged clip in working rounds and for the record round and a review stop; clipFormat is the key of formats a judged clip is made at. pictureCritic is the critic that alone judges the test still of a low view and reads the compare stills."
+    },
+    "seq": {
+      "folder": "out/work/seq",
+      "tier": "rough",
+      "format": "preview",
+      "blockout": { "secondsPerArea": 4, "file": "previewBlockoutWalk" },
+      "note": "What npm run seq (tools/seq.mjs) reads; the build's starting names and number (Dec 3, 2026). folder is where a run of frames is written (kit/05-ARCHITECTURE.md, The helper commands). tier is the tier of the preview of the blockout walk (kit/08-BUILD-ORDER.md, Phase 2, step 7: the rough tier) and of a run that names none; format is the key of formats a run is drawn at. blockout.secondsPerArea is the build's starting number for 'a few seconds in each area'; blockout.file is the key of export.files that names the preview's file."
+    },
+    "gate": {
+      "phase2": { "walkReports": "out/work/walk", "walkReportFormat": "walk-report/1", "walkNotes": "src/walk/WALK.md" },
+      "note": "What the Phase 2 lines of npm run gate (tools/lib/gate-core.mjs) read; the build's starting names (Dec 3, 2026). walkReports is the folder npm run walk leaves its reports in; walkReportFormat is the name of the format a report carries; walkNotes is the file of the walk whose sentence names the state the walk ends in. All three are the walk's own names, read here so that the gate holds none of them in code."
+    },
+    "pictures": {
+      "largestUnscaledPx": 1568,
+      "gapPx": 24,
+      "bandPx": 56,
+      "letterPx": 26,
+      "ground": [24, 24, 24],
+      "letters": [226, 226, 226],
+      "sheetColumns": 4,
+      "sheetCellPx": 360,
+      "patchColumns": 5,
+      "patchSideOfHeight": 0.08,
+      "folders": { "crops": "out/work/crops", "compare": "out/work/compare", "sheets": "out/work/sheets", "measure": "out/work/measure", "packs": "out/work/packs", "packKeys": "out/work/packs-keys" },
+      "note": "What npm run crops, compare, sheet, measure and pack read; the build's starting numbers (Dec 3, 2026), but for the first. largestUnscaledPx is the widest picture a reviewer sees as it is, MEASURED in Phase 0 (kit/PROGRESS.md, Phase 0 measures: 1568 pixels wide is seen as it is, 2048 is not): no picture of a pack is larger on a side, and a larger still goes as crops. gapPx is the plain ground between two pictures set side by side, bandPx the height of the plain band under a picture that holds its name, letterPx the size of the name's letters; ground and letters are their colours. Nothing is ever drawn on a picture. sheetColumns and sheetCellPx are the columns of a contact sheet and the side a still is fitted into on it. patchColumns and patchSideOfHeight place the quality.measures.patchesPerView fixed patches of the patch measure: rows of patchColumns, each patch a square of that part of the picture's height, centres spread evenly; the places are numbers in the record and are never marked on a picture. folders are where each command writes, all under out/work/; packKeys holds the key to a pack's neutral names, outside the pack."
+    },
+    "probe": {
+      "folder": "out/work/probe",
+      "note": "Where npm run probe -- --run writes the page's text, as the table of kit/05-ARCHITECTURE.md has every output under out/work/."
+    },
+    "keep": {
+      "folders": ["out", "cut", "deliver"],
+      "note": "The tracked folders npm run keep copies into, as the row of keep in kit/05-ARCHITECTURE.md, The helper commands, names them. A file over repo.maxFileMb is not kept."
+    },
+    "note": "The names and numbers of the helper commands in tools/ that the config held nowhere else (addendum 005, rule 23). Each is the build's starting name or number, set by the build on Dec 3, 2026, read by code; the lead may tune each with a logged reason."
   }
 }

@@ -21,40 +21,30 @@ import { boxOf, holdsStill, labelFits, labelLayout, labelText, pngChunks, roughC
 import { findSerif, lineMask } from './lib/animatic-run.mjs';
 import { encodeFromFrames, makePageCopy, measureFilm, pageCopyName, pageLimitBytes, qualitiesBetween, qualitySteps, startFramesKeeper, writeToAll } from './lib/animatic-page.mjs';
 
-// The numbers of this tool stand in the config, under `film.roughCut`, each with a note that it is the
-// build's starting number (addendum 005, rule 23), and are read from there by code. What stands here are
-// names that are no numbers, and the size of the runs the work is handed out in.
-// LOOK (film.roughCut.words): the look of the floating words. `messages.look` gives it in words; the
-// numbers stand in the record. Colours are red, green, blue; the parts are parts of the height of the letters.
-// The serif fonts looked for on the machine stand in tools/lib/animatic-run.mjs (SERIFS), in their order;
-// --font <file> names another. None is downloaded.
-// The label of a shot: small plain letters on the plain dark ground of a band under the picture, in the
-// same font. No box, no rule and no line. bandPart is the band's height as a part of the frame's height;
-// the picture stands above it at the frame's own shape, and what is left at its two sides is the same
-// ground. The other parts are parts of the band's height: letterPart the size of the letters,
-// baselinePart how far under the band's top the letters stand, clearPart the plain ground kept above
-// and below the letters, and marginPart how far the label starts right of the picture's left edge.
-// It is LABEL (film.roughCut.label).
-// QUALITY (film.roughCut.quality) is the quality of the encode, one number: the constant rate factor of
-// libx264. A larger number gives a smaller file and a rougher picture.
-// ENCODE is the rest of the encoder: H.264 as a phone plays it. The count of threads
-// (film.roughCut.encoder.threads) is fixed so that it does not follow the machine; the adaptive
-// quantisation mode (film.roughCut.encoder.aqMode) spends more of the bits on dark, even areas (fog,
-// black water). The preset is a name of the encoder's and stands here.
-const CUT_PRESET = 'slow';
-// How many frames of a moving shot one run of work holds. It changes no pixel and no byte of the cut.
+// The numbers and the names of this tool that change what it writes stand in the config, under
+// `film.roughCut`, each with a note that it is the build's starting number or name (addendum 005, rule 23),
+// and are read from there by code:
+// LOOK (film.roughCut.words): the look of the floating words. `messages.look` gives it in words. Colours
+// are red, green, blue; the parts are parts of the height of the letters.
+// The serif fonts looked for on the machine are film.roughCut.fonts, in their order; --font <file> names
+// another. None is downloaded.
+// LABEL (film.roughCut.label): the label of a shot: small plain letters on the plain dark ground of a band
+// under the picture, in the same font. No box, no rule and no line. bandPart is the band's height as a
+// part of the frame's height; the picture stands above it at the frame's own shape, and what is left at
+// its two sides is the same ground. The other parts are parts of the band's height.
+// QUALITY (film.roughCut.quality): the constant rate factor of libx264. A larger number gives a smaller
+// file and a rougher picture.
+// ENCODE (film.roughCut.encoder): H.264 as a phone plays it: the preset, the count of threads (fixed so
+// that it does not follow the machine) and the adaptive quantisation mode.
+// FILTER (film.roughCut.encoder.filter): what every frame goes through before the encoder.
+// PAGE (film.roughCut.pageCopy): the copy for the working review page (--page). mark stands in its name,
+// after the cut's own name. Its quality is found by trying: from the cut's own QUALITY in steps of `step`
+// towards `roughest` until a file comes under the limit, then in steps of `smallStep` between the last
+// that was over and that one. The finest quality tried that comes under the limit is kept; past
+// `roughest` the tool gives up. preset is the encoder's preset for the copy alone.
+
+// How many frames of a moving shot one run of work holds. No setting: it changes no byte of what the tool writes.
 const CHUNK = 12;
-// The copy for the working review page (--page). mark stands in its name, after the cut's own name.
-// Its quality is found by trying: from the cut's own QUALITY in steps of `step` towards `roughest` until a
-// file comes under the limit, then in steps of `smallStep` between the last that was over and that one.
-// The finest quality tried that comes under the limit is kept; past `roughest` the tool gives up.
-// preset is the encoder's preset for the copy alone: slower than the cut's own, because it was MEASURED
-// on the frames of the rough cut of Dec 2, 2026, to lose less and to give a smaller file at the same quality.
-// The steps and the roughest quality are film.roughCut.pageCopy; the mark and the preset are names and stand here.
-const PAGE_MARK = 'Page Copy';
-const PAGE_PRESET = 'veryslow';
-// What every encode of the frames goes through first: to the colours and the pixel format of the file.
-const FILTER = 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p';
 
 const { flags } = readFlags();
 const config = readConfig();
@@ -64,8 +54,9 @@ try { numbers = roughCutNumbers(config); } catch (error) { fail(error.message); 
 const LOOK = numbers.words;
 const LABEL = numbers.label;
 const QUALITY = numbers.quality;
-const ENCODE = { preset: CUT_PRESET, threads: numbers.encoder.threads, x264: `aq-mode=${numbers.encoder.aqMode}` };
-const PAGE = { mark: PAGE_MARK, preset: PAGE_PRESET, roughest: numbers.pageCopy.roughestQuality, step: numbers.pageCopy.qualityStep, smallStep: numbers.pageCopy.smallQualityStep };
+const ENCODE = { preset: numbers.encoder.preset, threads: numbers.encoder.threads, x264: `aq-mode=${numbers.encoder.aqMode}` };
+const FILTER = numbers.encoder.filter;
+const PAGE = { mark: numbers.pageCopy.mark, preset: numbers.pageCopy.preset, roughest: numbers.pageCopy.roughestQuality, step: numbers.pageCopy.qualityStep, smallStep: numbers.pageCopy.smallQualityStep };
 if (typeof flags.number !== 'string') fail('give the number of the preview, as in: npm run animatic -- --number 02');
 const name = previewName(config.export.files.previewRoughCut, flags.number);
 const preview = config.formats.preview;
@@ -80,7 +71,7 @@ const outDir = rootPath('out', 'work', 'animatic');
 mkdirSync(outDir, { recursive: true });
 
 function findFont() {
-  try { return findSerif(flags.font); } catch (error) { return fail(error.message); }
+  try { return findSerif(flags.font, numbers.fonts); } catch (error) { return fail(error.message); }
 }
 
 /** The floating words as two masks at the size of the shot's picture: the letters and their soft shadow. */
@@ -179,6 +170,7 @@ async function writeJob(job, frames) {
   written += job.repeat * (buffer.length / frameBytes);
 }
 
+// The size of the pool of workers, and how far ahead of the writer they may draw. No settings: they change no byte of what the tool writes.
 const threads = Math.max(1, Math.min(4, os.cpus().length) - 1);
 const workerData = { shots: checked.shots, preview, framesPerBeat, words, root: ROOT, labels: labels.map((l) => l.mask), labelLook: { layout, ground: LABEL.ground, letters: LABEL.letters } };
 await new Promise((resolve, reject) => {
