@@ -148,13 +148,16 @@
       37.719,
       43758.5453
     ],
-    "smallFoot01": 0.55,
-    "sizeNote": "The lead's note of Dec 3, 2026, 10:04 AM MT: the scutes are not of one size. A plate of the back is tall01 of the body's height at its tallest: in the middle rows at the middle of the back; smallest01 of that at the neck and the hips, edgeTall01 of it in the outer rows, and each differs from its neighbour by up to differ01. Its footprint goes with its height, down to smallFoot01 of the room of its place, so that skin shows between the small ones."
+    "smallFoot01": 0.8,
+    "sizeNote": "The lead's note of Dec 3, 2026, 10:04 AM MT: the scutes are not of one size. A plate of the back is tall01 of the body's height at its tallest: in the middle rows at the middle of the back; smallest01 of that at the neck and the hips, edgeTall01 of it in the outer rows, and each differs from its neighbour by up to differ01. Its footprint goes with its height, down to smallFoot01 of the room of its place, so that skin shows between the small ones.",
+    "padUp01": 0.4,
+    "padIn01": 0.16,
+    "padNote": "A plate is a low slab with a keel on it (the lead's note of Dec 3, 2026, 10:04 AM MT, and the sheet: broad keeled plates that cover the back, not spikes): the slab stands padUp01 of the plate's height over the skin and is drawn in by padIn01 toward its middle; the builder's starting numbers, by eye beside the sheet."
   },
   "legs": {
     "note": "The four legs, each in three parts on pivots: the upper leg, the lower leg, and the foot with its toes (five before, four behind, as an alligator has). They stand as on the sheet: the upper part out from the flank (frontStance.upper and hindStance.upper: out, up and back, as shares of the leg's length), the lower part down from the elbow or the knee to the ground (lower: out and back), the foot flat on the ground and turned out by footTurnDeg, the toes spread. Where a leg stands is a share of the trunk (from headTo01 to trunkTo01 of sheet.json, measured); the lengths, the thickness and the stance are the builder's starting numbers, read off the sheet by eye, STATED: the stance of the legs is not measured on the sheet (its lower edge does not stand clear of the mud).",
-    "frontLong01": 0.11,
-    "hindLong01": 0.14,
+    "frontLong01": 0.14,
+    "hindLong01": 0.16,
     "thick01": 0.62,
     "footLong01": 0.05,
     "footWide01": 0.05,
@@ -190,13 +193,13 @@
     "clawThick01": 0.1,
     "frontStance": {
       "upper": [
-        0.45,
-        0.05,
-        0.25
+        0.42,
+        0.2,
+        0.28
       ],
       "lower": [
-        0.1,
-        -0.3
+        0.14,
+        -0.4
       ],
       "footTurnDeg": 30,
       "thick01": 1.0
@@ -204,12 +207,12 @@
     "hindStance": {
       "upper": [
         0.4,
-        -0.06,
-        -0.22
+        0.1,
+        -0.26
       ],
       "lower": [
-        0.1,
-        0.2
+        0.12,
+        0.18
       ],
       "footTurnDeg": 35,
       "thick01": 0.74

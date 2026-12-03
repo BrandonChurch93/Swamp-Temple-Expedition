@@ -306,8 +306,12 @@ def scute(sh, s, across01, long01, wide01, tall_m):
     front = sh.point(lerp(top_at(s0, across01), top_at(s1, across01), SC['ridgeFrontAt01']) + Vector((0, tall_m * SC['ridgeFrontTall01'], 0)), body_uv(lerp(s0, s1, SC['ridgeFrontAt01']), theta(across01)))
     back = sh.point(lerp(top_at(s0, across01), top_at(s1, across01), SC['ridgeBackAt01']) + Vector((0, tall_m, 0)), body_uv(lerp(s0, s1, SC['ridgeBackAt01']), theta(across01)))
     inside = middle + sink
-    sh.face([base[0], base[1], front], inside); sh.face([base[2], base[3], back], inside)
-    sh.face([base[1], base[2], back, front], inside); sh.face([base[3], base[0], front, back], inside)
+    # The plate itself: a low slab on the skin, drawn in a little from its foot, and the keel stands on that.
+    rise = Vector((0, tall_m * SC['padUp01'], 0))
+    pad = [sh.point(lerp(c, middle, SC['padIn01']) + rise, uv) for c, uv in zip(corners, uvs)]
+    for j in range(len(base)): sh.face([base[j], base[(j + 1) % len(base)], pad[(j + 1) % len(base)], pad[j]], inside)
+    sh.face([pad[0], pad[1], front], inside); sh.face([pad[2], pad[3], back], inside)
+    sh.face([pad[1], pad[2], back, front], inside); sh.face([pad[3], pad[0], front, back], inside)
 
 def tube(sh, joints, radii, flats, row, v_from, v_to, wide_last=None):
     """A tube through its joints, closed at both ends: a part of a leg. Its UVs lie in a row of the strip beside the body's skin."""
