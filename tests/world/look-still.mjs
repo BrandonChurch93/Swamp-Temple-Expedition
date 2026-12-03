@@ -4,6 +4,7 @@
 //   node tests/world/look-still.mjs --view boardwalk.look --tier preview --format preview --out out/work/look/x.png
 //   --alone sun          the `light` view with that group alone
 //   --frame 45           a frame of the stand-in take in place of the still at second 0
+//   --under 0.4          the view's camera put that many metres under the water's surface, looking level
 //   --nobuild            use the build that stands in out/work/look-page/dist
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
@@ -49,20 +50,21 @@ export async function openLookPage({ tier, width, height }) {
 }
 
 /** Draws a view: the still at second 0, or a frame of the stand-in take. Resolves to { rgb, width, height, seconds, record }. */
-export async function drawLook(session, { view, alone = null, frame = null, take = null }) {
+export async function drawLook(session, { view, alone = null, frame = null, take = null, under = null }) {
   const started = process.hrtime.bigint();
-  const got = await session.page.evaluate(async ({ view, alone, frame, take }) => {
+  const got = await session.page.evaluate(async ({ view, alone, frame, take, under }) => {
     const s = window.showcase;
-    window.lookSample.setView(view);
+    if (under === null) window.lookSample.setView(view); else window.lookSample.setUnder(view, under);
     window.lookSample.showAlone(alone);
     s.setDiagnostic(alone === null ? null : 'light');
     if (frame === null) await s.still(view);
     else {
-      await s.loadTake(take);
+      // The page makes its scene anew for the take, and the scene takes up the view picked above.
+      if (window.lookSample.takeLoaded !== true) { await s.loadTake(take); window.lookSample.takeLoaded = true; }
       await s.frame(frame);
     }
     return s.pixels();
-  }, { view, alone, frame, take });
+  }, { view, alone, frame, take, under });
   return { rgb: Buffer.from(got.base64, 'base64'), width: got.width, height: got.height, record: got.record, seconds: Number(process.hrtime.bigint() - started) / 1e9 };
 }
 
@@ -77,7 +79,7 @@ if (process.argv[1] && resolve(process.argv[1]) === resolve(new URL(import.meta.
   if (!flags.nobuild) buildLookPage();
   const session = await openLookPage({ tier, width: format.width, height: format.height });
   try {
-    const drawn = await drawLook(session, { view, alone, frame, take: standInTake(config) });
+    const drawn = await drawLook(session, { view, alone, frame, take: standInTake(config), under: flags.under !== undefined ? Number(flags.under) : null });
     const png = encodePng(drawn.rgb, drawn.width, drawn.height);
     const out = resolve(typeof flags.out === 'string' ? flags.out : rootPath('out', 'work', 'look', `${view}${alone ? `-light-${alone}` : ''}${frame !== null ? `-frame-${frame}` : ''}-${tier}-${drawn.width}x${drawn.height}.png`));
     mkdirSync(dirname(out), { recursive: true });

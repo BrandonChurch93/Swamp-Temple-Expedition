@@ -17,7 +17,7 @@
       "strengthNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. The strength of the group sky: the soft light of the fog and the open sky outside, from above.",
       "colour": [
         0.6,
-        0.585,
+        0.55,
         0.5
       ],
       "colourNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. The colour of the group sky, in linear light.",
@@ -45,7 +45,7 @@
       "colourNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. The colour of the group openings, in linear light."
     },
     "lantern": {
-      "strength": 5,
+      "strength": 3.5,
       "strengthNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. The strength of the group lantern: the carried light at its flame.",
       "colour": [
         1,
@@ -58,7 +58,11 @@
       "flickerShare01": 0.07,
       "flickerShare01Note": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. How much of the strength the flame gives and takes as it flickers, a function of the tick and the seed.",
       "flickerHz": 7,
-      "flickerHzNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. How fast the flame flickers, in turns a second."
+      "flickerHzNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. How fast the flame flickers, in turns a second.",
+      "fogScatter": 0.6,
+      "fogScatterNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of the carried light the fog near it turns toward the eye: the warm glow around the flame.",
+      "nearM": 0.25,
+      "nearMNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The size of the flame's glow in the fog, in metres: closer than this the glow grows no brighter."
     },
     "dusk": {
       "strength": 0.6,
@@ -119,7 +123,7 @@
     "highlightTintNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. What the lights are multiplied by: warm.",
     "saturation": 0.92,
     "saturationNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. 1 leaves the colours; under 1 mutes them (muted greens and one warm source).",
-    "contrast": 1.06,
+    "contrast": 1.12,
     "contrastNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. 1 leaves the curve; over 1 deepens it.",
     "vignette": 0.18,
     "vignetteNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. How far the corners fall, 0 to 1.",
@@ -128,7 +132,7 @@
   },
   "fog": {
     "note": "The fog outside: a volume, thicker low over the water and thinning upward, whose density drifts as a function of the tick from the seed (kit/03-METHOD.md, Fog and sun shafts). The shafts are the sun's light in it, read from the shadow map of the canopy and the trunks.",
-    "densityPerM": 0.03,
+    "densityPerM": 0.045,
     "densityPerMNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. How much of the light the fog takes in a metre at the water, where it is thickest.",
     "lowFalloffM": 6,
     "lowFalloffMNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. The height over the water at which the low fog has thinned to about a third, in metres.",
@@ -154,9 +158,9 @@
     "marchStepsNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. How many steps the march along an eye ray takes for one sample; the samples of a tier shift them.",
     "maxDistanceM": 150,
     "maxDistanceMNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. How far along an eye ray the fog is marched, in metres.",
-    "sunScatter": 0.9,
+    "sunScatter": 0.6,
     "sunScatterNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. How much of the sun group the fog turns toward the eye: the brightness of a shaft against the fog.",
-    "skyScatter": 0.4,
+    "skyScatter": 0.23,
     "skyScatterNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. How much of the sky group the fog turns toward the eye: the glow of the fog itself.",
     "forwardG": 0.82,
     "forwardGNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. How narrowly the fog throws the sun forward (0 even, 1 a point).",
@@ -198,25 +202,25 @@
   "sky": {
     "note": "What is seen where nothing stands: the fog bank and the sky behind the trunks. It is the thing the sky group comes from.",
     "horizonColour": [
-      0.62,
+      0.6,
       0.54,
-      0.38
+      0.5
     ],
     "horizonColourNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. The fog bank at eye height, pale gold.",
     "zenithColour": [
       0.34,
-      0.38,
+      0.36,
       0.36
     ],
     "zenithColourNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. Overhead, cooler and darker.",
     "zenithAtUp01": 0.55,
     "zenithAtUp01Note": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. How far up the colour has turned to the zenith, as the upward part of the eye ray.",
-    "strength": 1.6,
+    "strength": 0.45,
     "strengthNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. What the sky seen is multiplied by.",
     "sunGlow": [
-      0.5,
+      0.15,
       6,
-      2.2,
+      0.5,
       48,
       14,
       900
@@ -276,7 +280,7 @@
     ],
     "murkColourNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. The green murk under the surface. Not drawn yet.",
     "murkSightM": 4,
-    "murkSightMNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. How far sight reaches under the surface, in metres. Not drawn yet.",
+    "murkSightMNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. How far sight reaches under the surface, in metres.",
     "mirrorFogPerM": 0.022,
     "mirrorFogPerMNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. How much of the light the plain fog of the mirrored pass takes in a metre: the mirror is drawn with fog by distance alone, in the colour of the fog bank.",
     "rippleFade": [
@@ -311,7 +315,31 @@
     "shadowBias": 0.0015,
     "shadowBiasNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. The depth by which the water's reading of the sun's shadow map is moved, so that the sheet does not shade itself.",
     "reachM": 300,
-    "reachMNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. How far the open water of the swamp reaches from the middle of the outside, in metres: to where the fog has taken it."
+    "reachMNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. How far the open water of the swamp reaches from the middle of the outside, in metres: to where the fog has taken it.",
+    "ringMax": 8,
+    "ringMaxNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How many rings the surface carries at once (the walker's, a thrown stone's, a fallen piece's). A whole number.",
+    "ringSpeedMps": 0.55,
+    "ringSpeedMpsNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How fast a ring runs outward, in metres a second.",
+    "ringLengthM": 0.32,
+    "ringLengthMNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The length from one crest of a ring to the next, in metres.",
+    "ringWidthM": 0.7,
+    "ringWidthMNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How wide the band of crests is that runs outward, in metres.",
+    "ringLifeSeconds": 6,
+    "ringLifeSecondsNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The time in which a ring fades to about a third, in seconds.",
+    "ringSlope": 0.55,
+    "ringSlopeNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The steepness of a ring of strength 1 where it starts.",
+    "seeIntoM": 0.3,
+    "seeIntoMNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How deep the eye sees into the water from above before what stands in it is gone, in metres: a hand's depth (kit/04-LOOK.md, 2. What sells the subject, 3).",
+    "murkLight": 0.5,
+    "murkLightNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of the light from above the murk sends to an eye under the surface.",
+    "underWindowCos": 0.66,
+    "underWindowCosNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The cosine of the angle from straight up inside which an eye under the surface sees the world above: the bright window.",
+    "underWindowSoft": 0.07,
+    "underWindowSoftNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How soft the rim of the bright window is, as a step of that cosine.",
+    "underWindowLight": 0.45,
+    "underWindowLightNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How bright the window is, as a share of the light that falls on the water.",
+    "underMirror01": 0.7,
+    "underMirror01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How bright the underside of the surface is outside the window, where it mirrors the murk, as a share of the murk's own light."
   },
   "dust": {
     "note": "What drifts in a shaft: specks, few. Not drawn yet.",

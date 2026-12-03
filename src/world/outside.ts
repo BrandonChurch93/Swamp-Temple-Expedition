@@ -20,7 +20,7 @@ export interface OutsideFacts {
   seed: number;
   look: LookNumbers;
   /** The names of the groups this look draws, as look.lightGroups of the config has them. */
-  groups: { sun: string; sky: string };
+  groups: { sun: string; sky: string; lantern: string };
   /** The direction to the sun (world/layout.json, sun). */
   directionToSun: Triple;
   /** The height of the water's surface, in metres. */
@@ -31,6 +31,14 @@ export interface OutsideFacts {
   roundSides: number;
   /** The exposure of the area the view stands in (exposure.byArea of the look file). */
   exposure: number;
+}
+
+/** A ring on the water: where it started, when (in seconds of the clock), and how strong (1 = a thrown stone). */
+export interface Ring {
+  x: number;
+  z: number;
+  bornSeconds: number;
+  strength: number;
 }
 
 /** A camera of a judged view, as world/layout.json gives it. */
@@ -73,7 +81,7 @@ void main() {
   gl_Position = projectionMatrix * viewMatrix * w;
 }
 `;
-const waterFrag = (waves: number) => /* glsl */ `
+const waterFrag = (waves: number, rings: number) => /* glsl */ `
 precision highp sampler3D;
 precision highp sampler2DShadow;
 uniform sampler2D tMirror;
@@ -95,6 +103,11 @@ uniform vec4 uWeedShape;
 uniform vec4 uWeedSpeck;
 uniform float uShadowBias;
 uniform vec4 uWaves[${waves}];
+uniform vec4 uRings[${rings}];
+uniform vec4 uRing;
+uniform vec2 uRingSlope;
+uniform vec4 uUnder;
+uniform vec3 uMurk;
 varying vec3 vWorld;
 void main() {
   vec3 toEye = cameraPosition - vWorld;
@@ -113,6 +126,18 @@ void main() {
   }
   float calm = texture(tNoise, vec3(vWorld.xz * uCalm.x, 0.31) + vec3(uTime * uCalm.y, 0.0, 0.0)).r;
   g *= uCalm.z + uCalm.w * calm;
+  // Rings: from each place where something met the water a band of crests runs outward and fades.
+  for (int i = 0; i < ${rings}; i++) {
+    vec4 ring = uRings[i];
+    float age = uTime - ring.z;
+    if (ring.w <= 0.0 || age < 0.0) continue;
+    vec2 off = vWorld.xz - ring.xy;
+    float d = max(length(off), 0.0001);
+    float u = d - uRing.x * age;
+    float band = exp(-(u * u) / (uRing.z * uRing.z)) * exp(-age / uRing.w) / (1.0 + d);
+    float fine = (abs(dx.x) + abs(dx.y) + abs(dy.x) + abs(dy.y)) * 6.2831853 / uRing.y;
+    g += (off / d) * (uRingSlope.x * ring.w * band * cos(6.2831853 * u / uRing.y) * (1.0 - smoothstep(uFade.x, uFade.y, fine)));
+  }
   vec3 n = normalize(vec3(-g.x, 1.0, -g.y));
   float cosV = max(dot(n, V), 0.0);
   float fres = uFresnel.x + (1.0 - uFresnel.x) * pow(1.0 - cosV, uFresnel.y);
@@ -122,6 +147,14 @@ void main() {
   float lit = 1.0;
   if (sc.x > 0.0 && sc.x < 1.0 && sc.y > 0.0 && sc.y < 1.0 && sc.z < 1.0) lit = texture(tShadow, vec3(sc.xy, sc.z - uShadowBias));
   vec3 light = uSkyColor + uSunColor * lit * max(uSunDir.y, 0.0);
+  if (!gl_FrontFacing) {
+    // Seen from under the surface: a bright window straight overhead where the world above shows, and around
+    // it the surface as a moving mirror of the murk.
+    float up = max(-dot(n, V), 0.0);
+    float window = smoothstep(uUnder.x - uUnder.y, uUnder.x + uUnder.y, up);
+    gl_FragColor = vec4(mix(uMurk * light * uUnder.w, light * uUnder.z, window), 1.0);
+    return;
+  }
   // The black water: almost nothing comes back from under it.
   vec3 col = uDeep * light * (1.0 - fres) + refl * fres;
   // Duckweed in drifts, with loose specks near a drift.
@@ -133,7 +166,8 @@ void main() {
   weed = max(weed, speck * uWeedSpeck.z);
   vec3 weedCol = uWeed * (0.75 + 0.5 * b) * light;
   col = mix(col, weedCol + refl * uWeedSpeck.w, weed);
-  gl_FragColor = vec4(col, 1.0);
+  // What stands in the water shows through where the surface mirrors least: the drawer blends by this share.
+  gl_FragColor = vec4(col, 1.0 - (1.0 - fres) * (1.0 - weed));
 }
 `;
 
@@ -164,8 +198,20 @@ uniform vec3 uNoiseScale;
 uniform vec3 uDrift;
 uniform vec2 uNoise;
 uniform vec4 uPhase;
+uniform vec3 uLampPos;
+uniform vec3 uLampColor;
+uniform vec2 uLamp;
+uniform vec4 uMurk;
 uniform float uWeight;
+uniform float uEncode;
 out vec4 outColor;
+// The \`light\` view is written as it is, with no grade after it: there the light is put on the screen's own
+// curve here, so that a still of it reads like any other still and is measured like one.
+vec3 shown(vec3 c) {
+  if (uEncode < 0.5) return c;
+  c = clamp(c, 0.0, 1.0);
+  return mix(c * 12.92, 1.055 * pow(c, vec3(1.0 / 2.4)) - 0.055, step(vec3(0.0031308), c));
+}
 const int STEPS = ${steps};
 float phaseHG(float c, float g) {
   float d = 1.0 + g * g - 2.0 * g * c;
@@ -180,6 +226,13 @@ void main() {
   vec3 ray = wp.xyz / wp.w - uCamPos;
   float dist = length(ray);
   vec3 dir = ray / dist;
+  if (uCamPos.y < uWaterY) {
+    // The eye is under the surface: green murk lit from above, and sight that fades with the length of the way.
+    float keep = exp(-dist / uMurk.w);
+    float fromAbove = exp(-(uWaterY - uCamPos.y) / uMurk.w);
+    outColor = vec4(shown(col * keep + uMurk.rgb * fromAbove * (1.0 - keep)) * uWeight, uWeight);
+    return;
+  }
   dist = min(dist, uMaxDist);
   // One fixed value a pixel from whole-number arithmetic, with no order in it across the picture,
   // so what is left of the march's steps reads as fine grain and never as stripes.
@@ -206,7 +259,16 @@ void main() {
     L += T * S * (1.0 - a);
     T *= a;
   }
-  outColor = vec4((col * T + L) * uWeight, uWeight);
+  // The carried light in the fog near it: the sum along the way of what a small flame sends to all sides alike,
+  // worked out whole, so the glow has no grain of the march in it.
+  vec3 toLamp = uLampPos - uCamPos;
+  float along = dot(toLamp, dir);
+  float aside = sqrt(max(dot(toLamp, toLamp) - along * along, 0.0) + uLamp.x * uLamp.x);
+  float far = min(dist, along + uLamp.y);
+  float nearT = max(0.0, along - uLamp.y);
+  float lampDens = uDensity * ((1.0 - uHigh) * exp(-max(uLampPos.y - uWaterY, 0.0) / uFalloff) + uHigh);
+  L += uLampColor * (0.0795775 * lampDens * max(atan((far - along) / aside) - atan((nearT - along) / aside), 0.0) / aside);
+  outColor = vec4(shown(col * T + L) * uWeight, uWeight);
 }
 `;
 
@@ -361,6 +423,13 @@ export class OutsideLook implements DrawableScene {
   private readonly world = new THREE.Group();
   private readonly sun: THREE.DirectionalLight;
   private readonly skyLight: THREE.HemisphereLight;
+  private readonly lamp: THREE.PointLight;
+  /** Where the carried light is, or null where nobody carries one. */
+  private lampAt: Triple | null = null;
+  private seconds = 0;
+  private rings: Ring[] = [];
+  /** What the stand-ins' surface needs to know of the water: its height, how deep the eye sees into it, and whether this pass looks into it. */
+  private readonly into = { uLookWaterY: { value: 0 }, uLookSee: { value: 1 }, uLookOn: { value: 1 } };
   private readonly sky: THREE.Mesh;
   private readonly skyMaterial: THREE.ShaderMaterial;
   private readonly solid: THREE.Mesh;
@@ -413,11 +482,32 @@ export class OutsideLook implements DrawableScene {
     this.sun.shadow.normalBias = look.shadow.normalBias;
     // The sky's soft light: from above in the sky's colour, from below in what the water and the mud send up.
     this.skyLight = new THREE.HemisphereLight(colour(sky.colour), colour(sky.groundColour), sky.strength);
-    this.world.add(this.sun, this.sun.target, this.skyLight);
+    // The carried light: a small warm flame that reaches a few steps (kit/04-LOOK.md, 2. What sells the subject, 8).
+    const lantern = look.lantern;
+    this.lamp = new THREE.PointLight(colour(lantern.colour), lantern.strength, lantern.reachM);
+    this.lamp.visible = false;
+    this.world.add(this.sun, this.sun.target, this.skyLight, this.lamp);
 
     // What stands: one mesh of every stand-in, in the stand-in's one grey.
     const grey = look.standIn.albedo01;
-    this.solid = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshStandardMaterial({ color: colour([grey, grey, grey]), roughness: look.standIn.roughness01, metalness: 0 }));
+    const surface = new THREE.MeshStandardMaterial({ color: colour([grey, grey, grey]), roughness: look.standIn.roughness01, metalness: 0 });
+    // What stands in the water is seen a hand's depth into it and no deeper: its light is lost with the length of the way under the surface.
+    this.into.uLookWaterY.value = facts.waterY;
+    this.into.uLookSee.value = look.water.seeIntoM;
+    surface.onBeforeCompile = (shader) => {
+      Object.assign(shader.uniforms, this.into);
+      shader.vertexShader = shader.vertexShader
+        .replace('#include <common>', '#include <common>\nvarying vec3 vLookWorld;')
+        .replace('#include <project_vertex>', '#include <project_vertex>\nvLookWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+      shader.fragmentShader = shader.fragmentShader
+        .replace('#include <common>', '#include <common>\nvarying vec3 vLookWorld;\nuniform float uLookWaterY;\nuniform float uLookSee;\nuniform float uLookOn;')
+        .replace('#include <opaque_fragment>', `#include <opaque_fragment>
+          if (uLookOn > 0.5 && vLookWorld.y < uLookWaterY && cameraPosition.y > uLookWaterY) {
+            vec3 lookV = normalize(cameraPosition - vLookWorld);
+            gl_FragColor.rgb *= exp(-(uLookWaterY - vLookWorld.y) / (max(lookV.y, 0.001) * uLookSee));
+          }`);
+    };
+    this.solid = new THREE.Mesh(new THREE.BufferGeometry(), surface);
     this.solid.castShadow = true;
     this.solid.receiveShadow = true;
     this.solid.frustumCulled = false;
@@ -433,7 +523,9 @@ export class OutsideLook implements DrawableScene {
         uGlow: { value: [0, 1, 2].map((i) => new THREE.Vector3(seen.sunGlow[2 * i], seen.sunGlow[2 * i + 1], 0)) },
       },
     });
-    this.sky = new THREE.Mesh(new THREE.SphereGeometry(seen.domeRadiusM, seen.domeSides, seen.domeSides / 2), this.skyMaterial);
+    // The upper half alone, from the water's line up: under the water there is no sky, and the water's mirror turns this half over.
+    this.sky = new THREE.Mesh(new THREE.SphereGeometry(seen.domeRadiusM, seen.domeSides, seen.domeSides / 2, 0, 2 * Math.PI, 0, Math.PI / 2), this.skyMaterial);
+    this.sky.position.y = facts.waterY;
     this.sky.frustumCulled = false;
     this.sky.renderOrder = -10;
     this.world.add(this.sky);
@@ -442,7 +534,9 @@ export class OutsideLook implements DrawableScene {
     const w = look.water;
     const noise = noiseTexture(noiseCube(facts.seed, look.fog.noiseSide, look.fog.noiseOctaveShares, look.fog.noiseContrast), look.fog.noiseSide);
     this.waterMaterial = new THREE.ShaderMaterial({
-      vertexShader: WATER_VERT, fragmentShader: waterFrag(w.rippleCount), fog: false,
+      vertexShader: WATER_VERT, fragmentShader: waterFrag(w.rippleCount, w.ringMax), fog: false, side: THREE.DoubleSide,
+      // The surface lies over what stands in the water and lets it through by the share the shader gives.
+      transparent: true, depthWrite: true, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor,
       uniforms: {
         tMirror: { value: null }, tNoise: { value: noise }, tShadow: { value: null }, uShadowMatrix: { value: new THREE.Matrix4() },
         uResolution: { value: new THREE.Vector2(1, 1) }, uTime: { value: 0 }, uSunDir: { value: this.sunDir.clone() },
@@ -453,6 +547,9 @@ export class OutsideLook implements DrawableScene {
         uWeedShape: { value: new THREE.Vector4(1 / w.weedPatchM, 1 / w.weedFineM, w.weedFineShare01, 1 - w.weedCover01) },
         uWeedSpeck: { value: new THREE.Vector4(w.weedEdge01, 1 / w.weedSpeckM, w.weedSpeckShare01, w.weedMirror01) },
         uShadowBias: { value: w.shadowBias }, uWaves: { value: ripples(facts.seed, w).map((r) => new THREE.Vector4(...r)) },
+        uRings: { value: Array.from({ length: w.ringMax }, () => new THREE.Vector4(0, 0, 0, 0)) },
+        uRing: { value: new THREE.Vector4(w.ringSpeedMps, w.ringLengthM, w.ringWidthM, w.ringLifeSeconds) }, uRingSlope: { value: new THREE.Vector2(w.ringSlope, 0) },
+        uUnder: { value: new THREE.Vector4(w.underWindowCos, w.underWindowSoft, w.underWindowLight, w.underMirror01) }, uMurk: { value: vec(w.murkColour, w.murkLight) },
       },
     });
     this.water = new THREE.Mesh(new THREE.BufferGeometry(), this.waterMaterial);
@@ -469,7 +566,9 @@ export class OutsideLook implements DrawableScene {
       uDensity: { value: fog.densityPerM }, uFalloff: { value: fog.lowFalloffM }, uHigh: { value: fog.highShare01 }, uWaterY: { value: facts.waterY },
       uTime: { value: 0 }, uDither: { value: 0 }, uMaxDist: { value: fog.maxDistanceM }, uShadowBias: { value: look.shadow.fogBias },
       uNoiseScale: { value: vec(fog.noiseScalePerM) }, uDrift: { value: vec(fog.driftPerSecond) }, uNoise: { value: new THREE.Vector2(fog.noiseFloor01, fog.noiseGain) },
-      uPhase: { value: new THREE.Vector4(fog.forwardG, fog.forwardShare01, fog.wideG, fog.wideShare01) }, uWeight: { value: 1 },
+      uPhase: { value: new THREE.Vector4(fog.forwardG, fog.forwardShare01, fog.wideG, fog.wideShare01) }, uWeight: { value: 1 }, uEncode: { value: 0 },
+      uLampPos: { value: new THREE.Vector3() }, uLampColor: { value: new THREE.Vector3() }, uLamp: { value: new THREE.Vector2(lantern.nearM, lantern.reachM) },
+      uMurk: { value: new THREE.Vector4(0, 0, 0, w.murkSightM) },
     }, true);
     this.mirrorFog = new THREE.FogExp2(colour(fogBankColour(look, facts.groups)), w.mirrorFogPerM);
     // The mirror keeps what stands over the water, and a little under it, so no gap opens at a waterline.
@@ -512,6 +611,26 @@ export class OutsideLook implements DrawableScene {
     this.place();
   }
 
+  /** Says where the carried light is now, or that nobody carries one (null). */
+  setLantern(at: Triple | null): void {
+    this.lampAt = at;
+  }
+
+  /** Hands the rings of the water: of those that have started by the time drawn, the newest `water.ringMax` are drawn. */
+  setRings(rings: readonly Ring[]): void {
+    this.rings = [...rings].sort((x, y) => y.bornSeconds - x.bornSeconds || x.x - y.x || x.z - y.z);
+    this.placeRings();
+  }
+
+  private placeRings(): void {
+    const slots = this.waterMaterial.uniforms.uRings.value as THREE.Vector4[];
+    const started = this.rings.filter((ring) => ring.bornSeconds <= this.seconds);
+    slots.forEach((slot, i) => {
+      const ring = started[i];
+      if (ring) slot.set(ring.x, ring.z, ring.bornSeconds, ring.strength); else slot.set(0, 0, 0, 0);
+    });
+  }
+
   /** Draws one light group alone (the `light` view), or all of them with null. */
   showAlone(group: string | null): void {
     if (group !== null && !Object.hasOwn(this.facts.look.lightGroups, group)) throw new Error(`There is no light group "${group}".`);
@@ -528,6 +647,8 @@ export class OutsideLook implements DrawableScene {
 
   setTime(seconds: number): void {
     this.place();
+    this.seconds = seconds;
+    this.placeRings();
     this.waterMaterial.uniforms.uTime.value = seconds;
     this.fogMaterial.uniforms.uTime.value = seconds;
   }
@@ -535,7 +656,7 @@ export class OutsideLook implements DrawableScene {
   /** Sets the strength of each group for what is drawn now: all of them, or one alone. */
   private setGroups(alone: string | null): void {
     const look = this.facts.look;
-    const { sun, sky } = this.facts.groups;
+    const { sun, sky, lantern } = this.facts.groups;
     const on = (name: string) => (alone === null || alone === name ? 1 : 0);
     const s = look.lightGroups[sun];
     const k = look.sky;
@@ -548,6 +669,20 @@ export class OutsideLook implements DrawableScene {
     const fu = this.fogMaterial.uniforms;
     fu.uSunColor.value.copy(vec(s.colour, s.strength * look.fog.sunScatter * on(sun)));
     fu.uAmbient.value.copy(vec(k.colour, k.strength * look.fog.skyScatter * on(sky)));
+    // The carried light: its flame gives and takes a little, as a function of the time alone.
+    const l = look.lantern;
+    const flame = this.lampAt ? l.strength * (1 + l.flickerShare01 * Math.sin(2 * Math.PI * l.flickerHz * this.seconds)) * on(lantern) : 0;
+    this.lamp.visible = flame > 0;
+    this.lamp.intensity = flame;
+    if (this.lampAt) {
+      this.lamp.position.set(...this.lampAt);
+      fu.uLampPos.value.set(...this.lampAt);
+    }
+    fu.uLampColor.value.copy(vec(l.colour, flame * l.fogScatter));
+    // The murk under the surface is lit by what falls on the water from above.
+    const above = k.strength * on(sky) + s.strength * on(sun) * Math.max(this.sunDir.y, 0);
+    const murk = vec(look.water.murkColour, look.water.murkLight * above);
+    (fu.uMurk.value as THREE.Vector4).set(murk.x, murk.y, murk.z, look.water.murkSightM);
     const bank = fogBankColour(look, this.facts.groups);
     this.mirrorFog.color.copy(colour(alone === null ? bank : [0, 0, 0]));
   }
@@ -587,12 +722,17 @@ export class OutsideLook implements DrawableScene {
     if (ctx.diagnostic !== null && ctx.diagnostic !== LIGHT_VIEW) throw new Error(`The look of the outside cannot draw the view "${ctx.diagnostic}".`);
     this.setGroups(ctx.diagnostic === LIGHT_VIEW ? (this.alone ?? this.facts.groups.sun) : this.alone);
     const shadowTexture = this.sun.shadow.map ? this.sun.shadow.map.depthTexture : null;
+    // The \`light\` view shows the light without surfaces: what stands is white for it.
+    const grey = ctx.diagnostic === LIGHT_VIEW ? 1 : this.facts.look.standIn.albedo01;
+    (this.solid.material as THREE.MeshStandardMaterial).color.setRGB(grey, grey, grey, THREE.LinearSRGBColorSpace);
+    this.fogMaterial.uniforms.uEncode.value = ctx.diagnostic === LIGHT_VIEW ? 1 : 0;
 
     // 1. The water's mirror: the world turned over at the water line.
     this.world.matrixAutoUpdate = false;
     this.world.matrix.copy(this.mirrorMatrix);
     this.world.updateMatrixWorld(true);
     this.water.visible = false;
+    this.into.uLookOn.value = 0;
     this.scene.fog = this.mirrorFog;
     this.sun.shadow.matrix.copy(this.shadowMatrix).multiply(this.mirrorMatrix);
     r.clippingPlanes = [this.clip];
@@ -603,6 +743,7 @@ export class OutsideLook implements DrawableScene {
     r.clippingPlanes = [];
     this.sun.shadow.matrix.copy(this.shadowMatrix);
     this.scene.fog = null;
+    this.into.uLookOn.value = 1;
     this.water.visible = true;
     this.world.matrix.identity();
     this.world.updateMatrixWorld(true);

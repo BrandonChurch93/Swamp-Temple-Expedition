@@ -24,7 +24,15 @@ import { LIGHT_VIEW, OutsideLook } from '../../../src/world/outside.ts';
 export const TESTSCENE_DIAGNOSTICS: readonly string[] = [LIGHT_VIEW];
 
 /** The stand-in canopy of the tests: its own numbers, in metres. */
-export const CANOPY = { cellM: 5, thickM: 1.2, underTopM: 2, openShare01: 0.22, towardSunM: 64, besideM: 28 };
+export const CANOPY = { cellM: 2, thickM: 0.25, underTopM: 2, openShare01: 0.14, towardSunM: 80, besideM: 40 };
+
+/** Where the tests put the carried light and the rings, in metres from the camera of the view: to its left, above it, ahead of it. */
+export const LANTERN_AT = { leftM: 0.9, upM: 0.6, aheadM: 0.2 };
+/** The rings of the tests: the walker's, one every `everySeconds` from `fromSeconds` on beside the boardwalk, and a stone that lands at `stoneSeconds`. */
+export const RINGS = { walker: { leftM: 1.6, aheadM: 4, everySeconds: 0.8, fromSeconds: -4, untilSeconds: 8, strength: 0.45 }, stone: { leftM: -2.2, aheadM: 8, atSeconds: 2, strength: 1 } };
+
+/** What the still's tool picked last: the view, the depth under the surface (or null), the group shown alone (or null). */
+const chosen: { view: string | null; underM: number | null; alone: string | null } = { view: null, underM: null, alone: null };
 
 type Box = { min: [number, number, number]; max: [number, number, number] };
 
@@ -81,22 +89,48 @@ export function createTestScene(seed: number, _numbers: unknown): OutsideLook {
   }
   const picture = seam.picture(state);
   const box = canopyBox(facts.covers, facts.directionToSun);
-  const [sun, sky] = facts.lightGroups;
+  const [sun, sky, , lantern] = facts.lightGroups;
   const scene = new OutsideLook({
-    seed, look, groups: { sun, sky }, directionToSun: facts.directionToSun, waterY: facts.waterY, covers: box,
+    seed, look, groups: { sun, sky, lantern }, directionToSun: facts.directionToSun, waterY: facts.waterY, covers: box,
     roundSides: config.engine.standInRoundSidesCount, exposure: look.exposure.byArea[first.area],
   });
+  // From a view's camera: the place of the carried light and of the rings on the water, by the tests' own numbers.
+  const dress = (camera: { p: readonly number[]; lookAt: readonly number[] }, lit: boolean) => {
+    const ahead = [camera.lookAt[0] - camera.p[0], camera.lookAt[2] - camera.p[2]];
+    const len = Math.hypot(ahead[0], ahead[1]);
+    const f = [ahead[0] / len, ahead[1] / len];
+    const left = [f[1], -f[0]];
+    const at = (leftM: number, aheadM: number): [number, number] => [camera.p[0] + left[0] * leftM + f[0] * aheadM, camera.p[2] + left[1] * leftM + f[1] * aheadM];
+    const lamp = at(LANTERN_AT.leftM, LANTERN_AT.aheadM);
+    scene.setLantern(lit ? [lamp[0], camera.p[1] + LANTERN_AT.upM, lamp[1]] : null);
+    const rings = [];
+    const w = RINGS.walker;
+    const [wx, wz] = at(w.leftM, w.aheadM);
+    for (let t = w.fromSeconds; t < w.untilSeconds; t += w.everySeconds) rings.push({ x: wx, z: wz, bornSeconds: t, strength: w.strength });
+    const [sx, sz] = at(RINGS.stone.leftM, RINGS.stone.aheadM);
+    rings.push({ x: sx, z: sz, bornSeconds: RINGS.stone.atSeconds, strength: RINGS.stone.strength });
+    scene.setRings(rings);
+  };
   scene.setPicture({ ...picture, things: [...picture.things, ...canopyStandIns(seed, facts.sampleUnit, box)] });
-  scene.setView(first.camera);
-  // The still's tool picks the view and the light group through this: the page's own interface has no word for either yet.
+  // The still's tool picks the view and the light group through this: the page's own interface has no word for either
+  // yet. What it picked is kept beside the scene, because the page makes the scene anew for every take it loads.
+  const apply = () => {
+    const name = chosen.view ?? names[0];
+    if (!Object.hasOwn(facts.views, name)) throw new Error(`"${name}" is not a view of the look sample. The views are: ${names.join(', ')}.`);
+    const c = facts.views[name].camera;
+    if (chosen.underM === null) scene.setView(c);
+    else scene.setView({ p: [c.p[0], facts.waterY - chosen.underM, c.p[2]], lookAt: [c.lookAt[0], facts.waterY - chosen.underM, c.lookAt[2]], heightDegrees: c.heightDegrees });
+    dress(c, true);
+    scene.showAlone(chosen.alone);
+  };
+  apply();
   (window as unknown as Record<string, unknown>).lookSample = {
     views: names,
     preset,
-    setView: (name: string) => {
-      if (!Object.hasOwn(facts.views, name)) throw new Error(`"${name}" is not a view of the look sample. The views are: ${names.join(', ')}.`);
-      scene.setView(facts.views[name].camera);
-    },
-    showAlone: (group: string | null) => scene.showAlone(group),
+    setView: (name: string) => { chosen.view = name; chosen.underM = null; apply(); },
+    // A view's camera put under the water's surface by so many metres, looking level: the look under the surface.
+    setUnder: (name: string, depthM: number) => { chosen.view = name; chosen.underM = depthM; apply(); },
+    showAlone: (group: string | null) => { chosen.alone = group; apply(); },
   };
   return scene;
 }
