@@ -223,7 +223,7 @@ function pickUp(p: Performer, thing: string): void {
 function comeTo(p: Performer, shape: Shape, gapM: number): void {
   if (gapTo(shape, p.feet[0], p.feet[2]) <= gapM) return;
   p.walk([[shape.centre[0], shape.centre[2]]], { stop: false, share: 0.5 });
-  p.until(() => gapTo(shape, p.feet[0], p.feet[2]) <= gapM, 30);
+  p.until(() => gapTo(shape, p.feet[0], p.feet[2]) <= gapM || !p.walking, 30);
   halt(p);
 }
 
@@ -515,7 +515,7 @@ function hit(c: Ctx, act: Input, tool: string, done: () => boolean): void {
   p.reach(hand, point(side), { slow: 0.8 });
   if (p.flatTo(centre()) > reachM) {
     p.walk([[centre()[0], centre()[2]]], { stop: false, share: 1, look: false });
-    p.until(() => p.flatTo(centre()) <= reachM + 0.1, 30);
+    p.until(() => p.flatTo(centre()) <= reachM + 0.1 || !p.walking, 30);
   }
   halt(p);
   p.settled(hand, 2);
