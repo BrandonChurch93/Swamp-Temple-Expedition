@@ -242,7 +242,10 @@ def trunk(s, part, rng):
     M = SH['moss']; msh = shape(part.rsplit('.', 1)[0] + '.hanging-moss', 'hanging-moss')
     for li in range(rng.randint(*T['limbs'])):
         y0 = WATER_Y + rng.uniform(*T['limbHeightM']); a = rng.uniform(0, 2 * math.pi); Ln = rng.uniform(*T['limbLengthM'])
-        if li == 0 and DOOR: a = math.atan2(DOOR[2] + 1.0 - cz, DOOR[0] - cx) + rng.uniform(-0.35, 0.35); Ln = T['limbLengthM'][1] * rng.uniform(0.75, 1.0)
+        if li == 0 and DOOR:
+            # The first limb reaches towards the walk before the break and stops short of it, low enough that what hangs from it shows from the walk.
+            reach = math.hypot(DOOR[0] - cx, DOOR[2] + 1.0 - cz); a = math.atan2(DOOR[2] + 1.0 - cz, DOOR[0] - cx) + rng.uniform(-0.2, 0.2)
+            Ln = max(T['limbLengthM'][0], min(T['limbLengthM'][1], reach - Rt * 0.7 - rng.uniform(*T['limbShortOfWalkM']))); y0 = WATER_Y + T['limbHeightM'][0] + rng.uniform(0, 0.8)
         dirn = Vector((math.cos(a), 0, math.sin(a))); bend = rng.uniform(-0.5, 0.5); n = 18
         pts, rad = [], []
         for i in range(n + 1):

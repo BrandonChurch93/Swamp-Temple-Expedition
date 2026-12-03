@@ -73,6 +73,10 @@
   "fluteWidthRad": [
    0.17,
    0.28
+  ],
+  "limbShortOfWalkM": [
+   1.3,
+   2.1
   ]
  },
  "moss": {
