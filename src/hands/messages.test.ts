@@ -84,10 +84,10 @@ describe('the words that tell the walker to take a thing', () => {
         // a round of half its length. The thing is crossed where that round meets it at the height of the letters.
         const top = topOfThing(w.world, tool, pose);
         const low = Math.min(pose.p[1] - size[1] / 2, top - size[1], top - size[2]);
-        const level = at[1] + letterM / 2 > low && at[1] - letterM / 2 < top;
+        const sameHeight = at[1] + letterM / 2 > low && at[1] - letterM / 2 < top;
         const reach = half + Math.max(size[0], size[1]) / 2;
         const near = Math.hypot(at[0] - pose.p[0], at[2] - pose.p[2]) < reach;
-        expect(level && near, `${m.id} across the ${tool.name}`).toBe(false);
+        expect(sameHeight && near, `${m.id} across the ${tool.name}`).toBe(false);
       }
     }
   });
