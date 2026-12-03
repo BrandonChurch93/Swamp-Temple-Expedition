@@ -108,6 +108,13 @@ def half_width(s):
 
 SKIN_TALL = TALL * (1 - B['scuteRoom01'])
 def top_share(s):
+    """The top edge as a share of the highest. Behind the skull the neck rises evenly (neckEven01): the top runs straight from the back of the skull to the shoulder, with no notch between."""
+    if 'neckEven01' in B and B['neckEven01'][0] < s < B['neckEven01'][1]:
+        a, b = B['neckEven01']
+        return lerp(top_plain(a), top_plain(b), (s - a) / (b - a))
+    return top_plain(s)
+
+def top_plain(s):
     """The top edge as a share of the highest: the sheet's as far as the tail, then the builder's own fall to the tip."""
     # taller01: the builder's own share on the sheet's top edge (the head on the sheet is turned toward the eye and stands deeper than its measured edge).
     if s <= TAIL_FROM: return sampled(SHEET['top01'], s) * (eased(B['taller01'], s) if 'taller01' in B else 1.0)
@@ -157,8 +164,10 @@ def fold(s, theta):
         if not a < s < b: continue
         k = (s - a) / (b - a)
         window = math.sin(math.pi * k) ** row['ease']
-        ridge = (0.5 - 0.5 * math.cos(TWO_PI * row['count'] * k)) ** row['sharp']
-        out += row['deep01'] * window * ridge * (low if row['lowOnly'] else low * abs(math.sin(theta)) ** row['flank'])
+        # lean: the folds do not run straight round the body but lean back as they climb, by this many folds from the belly's middle to the top.
+        ridge = (0.5 - 0.5 * math.cos(TWO_PI * (row['count'] * k + row.get('lean', 0.0) * abs(math.sin(theta / 2))))) ** row['sharp']
+        # cutIn: the fold is a crease cut into the skin, not a roll standing out of it: the body's breadth does not grow by it.
+        out += (-1 if row.get('cutIn') else 1) * row['deep01'] * window * ridge * (low if row['lowOnly'] else low * abs(math.sin(theta)) ** row['flank'])
     return out
 
 def skin(s, theta, shrink=1.0, part='upper'):
@@ -348,9 +357,10 @@ def eye(sh, s, side):
     for up, tall in ((HD['lidUp01'], HD['lidTall01']), (-HD['lidUp01'], HD['lowerLidTall01'])):
         orb(sh, middle + Vector((-side * r * HD['lidIn01'], r * up, 0)), (r * HD['lidWide'], r * tall, r * HD['eyeLong'] * HD['lidWide']), 'eye', bind, uv)
 
-def scute(sh, s, across01, long01, wide01, tall_m, front_tall01=None):
+def scute(sh, s, across01, long01, wide01, tall_m, front_tall01=None, pad_up01=None):
     """One keeled scute: its base on the skin, its ridge along the body. front_tall01: how high the ridge's front end stands, of its rear end; left out, it is the crest's."""
     if front_tall01 is None: front_tall01 = SC['ridgeFrontTall01']
+    if pad_up01 is None: pad_up01 = SC['padUp01']
     sh.tag = 'scute'
     sh.bind = spine_weights(s)  # a plate is held whole as the skin under its middle is
     s0, s1 = clamp(s - long01 / 2), clamp(s + long01 / 2)
@@ -365,7 +375,7 @@ def scute(sh, s, across01, long01, wide01, tall_m, front_tall01=None):
     back = sh.point(lerp(top_at(s0, across01), top_at(s1, across01), SC['ridgeBackAt01']) + Vector((0, tall_m, 0)), body_uv(lerp(s0, s1, SC['ridgeBackAt01']), theta(across01)))
     inside = middle + sink
     # The plate itself: a low slab on the skin, drawn in a little from its foot, and the keel stands on that.
-    rise = Vector((0, tall_m * SC['padUp01'], 0))
+    rise = Vector((0, tall_m * pad_up01, 0))
     pad = [sh.point(lerp(c, middle, SC['padIn01']) + rise, uv) for c, uv in zip(corners, uvs)]
     for j in range(len(base)): sh.face([base[j], base[(j + 1) % len(base)], pad[(j + 1) % len(base)], pad[j]], inside)
     sh.face([pad[0], pad[1], front], inside); sh.face([pad[2], pad[3], back], inside)
@@ -547,12 +557,16 @@ def build():
             # The rows of the back: the plates grow from the neck to the middle of the back and shrink to the hips, the middle rows stand higher
             # than the outer ones, each differs a little from its neighbour, and here and there one is missing: the rows stand broken.
             grow = lerp(SC['smallest01'], 1, math.sin(math.pi * clamp((s - SC['from01']) / (SC['crestFrom01'] - SC['from01']))) ** SC['growEase'])
-            for r in range(SC['rowsAcross']):
-                across = (-1 + (2 * r + 1) / SC['rowsAcross']) * SC['rowsReach01']
+            # The rows are not of one breadth (rowWide01: the middle rows broad, the outer ones narrow), and every second row is set off along the body
+            # by stagger01 of a step, so that the plates lie over the back as a cover of many sizes and not as a comb of even blocks.
+            shares = SC.get('rowWide01') or [1.0] * SC['rowsAcross']
+            edges = [sum(shares[:r]) / sum(shares) for r in range(len(shares) + 1)]
+            for r in range(len(shares)):
+                across = (edges[r] + edges[r + 1] - 1) * SC['rowsReach01']
                 if chance(i, r, 0) < SC['gaps01']: continue
                 size = grow * lerp(SC['edgeTall01'], 1, 1 - abs(across) / SC['rowsReach01']) * (1 + SC['differ01'] * (2 * chance(i, r, 1) - 1))
-                foot = lerp(SC['smallFoot01'], 1, clamp(size))  # a low plate is a small plate: the rows show skin between them toward the flank and the neck
-                scute(sh, s, across, step * SC['long01'] * lerp(SC['shortest01'], 1, grow) * foot, 2 * SC['rowsReach01'] / SC['rowsAcross'] * SC['wide01'] * foot, SC['tall01'] * TALL * size, SC['plateFrontTall01'])
+                foot = lerp(SC['smallFoot01'], 1, clamp(size)) * (1 + SC.get('footDiffer01', 0.0) * (2 * chance(i, r, 2) - 1))  # a low plate is a small plate: the rows show skin between them toward the flank and the neck
+                scute(sh, s + step * SC.get('stagger01', 0.0) * (r % 2), across, step * SC['long01'] * lerp(SC['shortest01'], 1, grow) * foot, 2 * SC['rowsReach01'] * (edges[r + 1] - edges[r]) * SC['wide01'] * foot, SC['tall01'] * TALL * size, SC['plateFrontTall01'])
             continue
         elif s < SC['oneCrestFrom01']:
             k = (s - SC['crestFrom01']) / (SC['oneCrestFrom01'] - SC['crestFrom01'])
@@ -561,7 +575,7 @@ def build():
         else:
             k = (s - SC['oneCrestFrom01']) / (SC['to01'] - SC['oneCrestFrom01'])
             rows, wide, tall = [0.0], SC['oneCrestWide01'], lerp(SC['crestTall01'], SC['tipCrestTall01'], k) * TALL
-        for across in rows: scute(sh, s, across, step * SC['long01'], wide, tall)
+        for across in rows: scute(sh, s, across, step * SC['long01'], wide, tall, None, SC.get('crestPadUp01'))
     jaw_piece(sh)
     teeth(sh)
     # The skeleton: the spine and the tail as one chain along the spine's line, from the nose to the tip of the tail; the lower jaw on the head; a leg of three bones on the bone of the spine at its shoulder or its hip.
@@ -677,6 +691,20 @@ def pose_of(nose_up, pitches):
     pose, at = {}, Vector((0, nose_up, z_of(JOINTS[0])))
     for k, name in enumerate(SPINE):
         m = Matrix.Translation(at) @ Matrix.Rotation(pitches[k], 4, 'X') @ Matrix.Translation(-Vector((0, 0, z_of(JOINTS[k]))))
+        pose[name] = m
+        at = m @ Vector((0, 0, z_of(JOINTS[k + 1])))
+    for name, _, _, parent in BONES:
+        if name not in pose: pose[name] = pose[parent]
+    return pose
+
+def curved(yaws_deg):
+    """The skeleton with a curve in its tail, as the sheet's animal lies: each bone of the tail turned to a side on the one before it, the chain unbroken and no bone stretched.
+    A pose for a picture only: in the file the tail lies straight, and in the world the rig bends it."""
+    pose, at, turn = {}, Vector((0, 0, z_of(JOINTS[0]))), Matrix.Identity(4)
+    first = len(SPINE) - SK['tailBones']
+    for k, name in enumerate(SPINE):
+        if k >= first: turn = turn @ Matrix.Rotation(math.radians(yaws_deg[k - first]), 4, 'Y')
+        m = Matrix.Translation(at) @ turn @ Matrix.Translation(-Vector((0, 0, z_of(JOINTS[k]))))
         pose[name] = m
         at = m @ Vector((0, 0, z_of(JOINTS[k + 1])))
     for name, _, _, parent in BONES:
@@ -802,6 +830,7 @@ def render(png):
         tilt = math.radians(view['tiltDeg'])
         eye = look + Vector((-math.cos(tilt), math.sin(tilt), 0)) * view['backM']
         flat_plane('floor', GROUND, R['floor'], half, 1)
+        if view.get('tailYawDeg'): set_pose(RIG, curved(view['tailYawDeg']))
     elif view.get('from') == 'meeting':
         m = MEET
         eye, look = m['eye'], m['look']
