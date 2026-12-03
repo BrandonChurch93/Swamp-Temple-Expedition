@@ -592,11 +592,11 @@
   },
   "fileRootColour": {
    "v": [
-    0.36,
-    0.33,
-    0.29
+    0.172,
+    0.157,
+    0.119
    ],
-   "note": "Starting number. The colour of the file's own stand-by material of the roots, drawn only until look_builder's recipe dresses the mesh by its name."
+   "note": "Starting number, MEASURED on the sheet by code (measure_root_colour.py) and then scaled (STATED): the median colour of the window sheet.rootWindow on the thick root beside the eye, scaled so that it stands to the stand-by colour of the stone (fileStoneColour) as that root stands to the bare stone in sheet.stoneWindow (1.4 times its brightness). The colour of the stand-by material of the roots in the file, drawn only until the recipe of look_builder dresses the material by its name."
   },
   "fileRootRoughness": {
    "v": 0.8,
@@ -1338,6 +1338,17 @@
     ]
    ],
    "note": "Starting number. The weathered grain of the stone skin in its normal map, swells too small for the form itself: each [swells a metre, depth in metres]. An empty list adds none."
+  },
+  "rootMossUp": {
+   "v": [
+    0.6,
+    0.3
+   ],
+   "note": "Starting number. Moss on the roots, as red of their point colour: how much more of it lies on what faces up (over rootMoss, from mossUpFrom of the up part of the normal), and the size of a patch in metres."
+  },
+  "rootHollowReachM": {
+   "v": 0.035,
+   "note": "Starting number. The hollow measure of the roots (blue of their point colour, 1 open): a point of a root this far from the skin of the stone, in metres, or further, is open; at the skin it is 0. Asked by look_builder so that a root reads as lying on the face."
   }
  },
  "sheet": {
@@ -1469,6 +1480,24 @@
   "pairMaxSide": {
    "v": 2000,
    "note": "Starting number. The longest side of a side-by-side, in pixels."
+  },
+  "rootWindow": {
+   "v": [
+    1570,
+    1603,
+    218,
+    573
+   ],
+   "note": "Starting number, STATED by eye from the sheet: columns from and to, rows from and to, of a window that lies on the thick root beside the eye. Its median colour is read by measure_root_colour.py."
+  },
+  "stoneWindow": {
+   "v": [
+    1468,
+    1532,
+    431,
+    550
+   ],
+   "note": "Starting number, STATED by eye from the sheet: columns from and to, rows from and to, of a window on the bare stone beside that root. Its median colour is read by measure_root_colour.py."
   }
  },
  "measured": {
