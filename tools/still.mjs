@@ -10,10 +10,15 @@
 //   npm run still -- --scene world --preset landing         a still of the world, the walker at that preset (any preset the
 //                                                           page lists: the start, a unit, a set-back point); --frame <n> for a
 //                                                           later frame of the same resting take, --seed <n> for another seed
+//   npm run still -- --scene world --view boardwalk.look    a judged view of the world, one by one: the page draws it from
+//                                                           the view's camera in the state the view names (views.<view>.state
+//                                                           of the config); nothing is passed and nothing is loaded for it
 //
 // A place that is asked for (--preset, or the take of --take) is drawn only where the page says its preset is
 // built. Where it is not, no still is made: the tool prints the page's line of what the preset lacks and exits 1
 // (tools/lib/preset-core.mjs). --view and --frame alone draw the heavy test scene, flagged as the stand-in it is.
+// A view of the world is written only where the page's own record says the state it was drawn in: a view that
+// names no state, or a page built before the key, gives no still, the line of why, and exit 1.
 //
 // With no --tier a still is drawn at the film tier and a frame at the preview tier; with no size, a still
 // at formats.sceneStill and a frame at formats.preview (kit/05-ARCHITECTURE.md, Recording and rendering).
@@ -21,7 +26,7 @@ import { readFileSync } from 'node:fs';
 import { relative, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { readConfig, readFlags, rootPath } from './lib/config.mjs';
-import { mayKeep, mayRecord } from './lib/preset-core.mjs';
+import { mayKeep, mayRecord, viewStill } from './lib/preset-core.mjs';
 import { readToolState } from './lib/record.mjs';
 
 function sizeOf(config, flags, isFrame) {
@@ -86,8 +91,6 @@ export async function runStill({ flags, config = readConfig(), capture, say = co
         const how = Object.entries(world?.reachedBy ?? {}).map(([name, by]) => `${by} (${name})`);
         throw new Error(`--preset ${preset} puts the walker in the world, and the page ${scene !== null ? `draws the scene "${scene}", which no preset changes` : 'was not asked for the world'}. ${world?.state === false ? 'The page has no state of the world yet.' : how.length ? `Give --scene with it: the page reaches its scenes by ${how.join(', ')}.` : 'The page names no scene (info().world.reachedBy): its build is older than the drawing of the world.'}`);
       }
-    } else if (drawsWorld && !isFrame && flags.view) {
-      throw new Error(`--view ${flags.view} with a page that draws the world: a still of the world is the walker at a preset. Give --preset <preset> in place of --view.`);
     }
     if (flags.pieces) {
       const doc = await session.page.evaluate(() => window.showcase.testscene.pieces());
@@ -97,6 +100,8 @@ export async function runStill({ flags, config = readConfig(), capture, say = co
     }
     let drawn;
     let name;
+    // A judged view of the world: what the page's own record says of its state and its camera.
+    let view = null;
     if (isFrame) {
       const take = preset !== null
         ? { preset, ...(seed !== null ? { seed } : {}), inputs: [], frames: index + 1 }
@@ -112,22 +117,26 @@ export async function runStill({ flags, config = readConfig(), capture, say = co
       name = preset !== null ? `${scene ?? loaded.scene ?? 'scene'}-${preset.replace(/[^\w.-]+/g, '-')}${index ? `-frame-${String(index).padStart(5, '0')}` : ''}` : `frame-${String(index).padStart(5, '0')}`;
     } else {
       drawn = await drawStill(session, { view: flags.view, tier, width, height, diagnostic });
+      // Of the world, a view is kept only in the state it names: read from the page's record before anything is written.
+      if (drawsWorld) view = viewStill(drawn.record, flags.view);
       name = `view-${flags.view}`;
     }
     const stem = `${name}${diagnostic ? `-${diagnostic}` : ''}-${tier}-${width}x${height}`;
     const to = file ?? rootPath('out', 'work', 'stills', `${stem}.png`);
     writeOut(to, drawn.png);
     const record = recordOf(session, {
-      what: preset !== null ? 'one still of the world, the walker at a preset' : isFrame ? 'one frame of a take' : 'one view',
+      what: preset !== null ? 'one still of the world, the walker at a preset' : isFrame ? 'one frame of a take' : view ? 'one view of the world, in the state the view names' : 'one view',
       file: relative(rootPath(), to), sha256: drawn.sha256, pixelSha256: drawn.pixelSha256,
       width: drawn.width, height: drawn.height, tier, diagnostic, seconds: +drawn.seconds.toFixed(3), loadSeconds: +session.loadSeconds.toFixed(3),
-      drawn: drawn.record, take: drawn.take ?? null,
+      drawn: drawn.record, take: drawn.take ?? null, view,
       drawnBy: readToolState(),
       world: drawsWorld ? { address: query, preset: drawn.take?.preset ?? null, presetBuilt: drawn.take?.presetBuilt ?? null, drawings: world.drawings ?? null } : null,
     });
     writeOut(to.replace(/\.png$/, '') + '.json', JSON.stringify(record, null, 1) + '\n');
     say(`still: ${relative(rootPath(), to)}`);
-    if (drawsWorld) say(`  the world, the walker at the preset ${drawn.take?.preset}, which the page says is built; ${world.drawings?.length ?? 0} drawings handed in${(world.drawings?.length ?? 0) ? `: ${world.drawings.join(', ')}` : ''}`);
+    const handed = `${world?.drawings?.length ?? 0} drawings handed in${(world?.drawings?.length ?? 0) ? `: ${world.drawings.join(', ')}` : ''}`;
+    if (view) say(`  the world, the view ${view.id} in the state it names: the preset ${view.state.preset} at tick ${view.state.tick}; ${view.camera ? `from the camera of ${view.camera.key} in area ${view.camera.area}` : 'from the walker\'s eyes (the page has no camera for this view)'}; ${handed}`);
+    else if (drawsWorld) say(`  the world, the walker at the preset ${drawn.take?.preset}, which the page says is built; ${handed}`);
     say(`  ${drawn.width}x${drawn.height}, tier ${tier} (${drawn.record.samples} sample${drawn.record.samples === 1 ? '' : 's'})${diagnostic ? `, diagnostic ${diagnostic}` : ''}, ${drawn.seconds.toFixed(2)} s to draw, ${session.loadSeconds.toFixed(2)} s to load`);
     say(`  sha256 ${drawn.sha256}`);
     if (drawn.record.standIn) say(drawsWorld ? '  STAND-IN: the world is drawn grey; every thing in it stands in for what is not built yet.' : `  STAND-IN: this is the heavy test scene${drawn.record.standsInFor ? `, standing in for the view ${drawn.record.standsInFor}, which is not built` : ''}.`);
