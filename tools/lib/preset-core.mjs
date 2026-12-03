@@ -22,7 +22,7 @@ export class PresetNotBuilt extends Error {
 
 /** Said where the page answers that a preset is not built and gives no line of why. */
 export const NO_LINE = {
-  world: 'The page gives no line of why: its build is older than presetLacks.',
+  world: 'The page gives no line of what it lacks: its build is older than presetLacks, and says of no preset whether a floor is under it.',
   testscene: 'The page does not draw the world, so the walker stands at no preset.',
 };
 
@@ -38,7 +38,9 @@ export function presetAnswer({ world = null, loaded = null, given = false } = {}
   const asked = given === true || drawsWorld;
   const preset = loaded && typeof loaded.preset === 'string' ? loaded.preset : null;
   if (!asked) return { asked, refuse: null, records: 'testscene' };
-  if (loaded && loaded.presetBuilt === true && (loaded.presetLacks ?? null) === null) return { asked, refuse: null, records: 'preset' };
+  // Built is a plain yes with a plain "lacks nothing" beside it. A page that gives no `presetLacks` at all is older
+  // than that answer: its yes meant only that the walk makes a state there, floor or no floor, and is not taken.
+  if (loaded && loaded.presetBuilt === true && Object.hasOwn(loaded, 'presetLacks') && loaded.presetLacks === null) return { asked, refuse: null, records: 'preset' };
   const said = loaded && typeof loaded.presetLacks === 'string' ? loaded.presetLacks.trim() : '';
   return { asked, refuse: { preset, lacks: said || (drawsWorld ? NO_LINE.world : NO_LINE.testscene) }, records: null };
 }

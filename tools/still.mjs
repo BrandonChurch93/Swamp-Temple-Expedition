@@ -7,13 +7,20 @@
 //   --diagnostic ids            a diagnostic view (flat colours, drawn by code from the scene)
 //   --out <file under out/work/>
 //   --pieces                    also writes the test scene's placed pieces to out/work/testscene/pieces.json
+//   npm run still -- --scene world --preset landing         a still of the world, the walker at that preset (any preset the
+//                                                           page lists: the start, a unit, a set-back point); --frame <n> for a
+//                                                           later frame of the same resting take, --seed <n> for another seed
+//
+// A place that is asked for (--preset, or the take of --take) is drawn only where the page says its preset is
+// built. Where it is not, no still is made: the tool prints the page's line of what the preset lacks and exits 1
+// (tools/lib/preset-core.mjs). --view and --frame alone draw the heavy test scene, flagged as the stand-in it is.
 //
 // With no --tier a still is drawn at the film tier and a frame at the preview tier; with no size, a still
 // at formats.sceneStill and a frame at formats.preview (kit/05-ARCHITECTURE.md, Recording and rendering).
 import { readFileSync } from 'node:fs';
 import { relative, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { readConfig, readFlags, rootPath } from './lib/config.mjs';
-import { drawFrame, drawStill, loadTake, openShowcase, recordOf, standInTake, writeOut } from './lib/capture.mjs';
 import { mayRecord } from './lib/preset-core.mjs';
 
 function sizeOf(config, flags, isFrame) {
@@ -33,61 +40,104 @@ function sizeOf(config, flags, isFrame) {
   return { width: named[name].width, height: named[name].height };
 }
 
-async function main() {
-  const { flags } = readFlags();
-  const config = readConfig();
-  const isFrame = flags.frame !== undefined;
-  if (!isFrame && !flags.view && !flags.pieces) throw new Error('Give --view <view> or --frame <index> (or --pieces). Example: npm run still -- --view testscene --tier rough');
-  const tier = flags.tier ?? (isFrame ? 'preview' : 'film');
+/**
+ * One run of the tool. `capture` is the engine's capture module (tools/lib/capture.mjs); a test hands in its own.
+ * Resolves to { file, record, drawn } once the still is written, or to null where only --pieces was asked for.
+ */
+export async function runStill({ flags, config = readConfig(), capture, say = console.log }) {
+  const { drawFrame, drawStill, loadTake, openShowcase, recordOf, standInTake, writeOut } = capture;
+  const scene = typeof flags.scene === 'string' ? flags.scene : null;
+  const preset = typeof flags.preset === 'string' ? flags.preset : null;
+  if (flags.scene !== undefined && scene === null) throw new Error('--scene takes the name of a scene. Example: npm run still -- --scene world --preset landing');
+  if (flags.preset !== undefined && preset === null) throw new Error('--preset takes the name of a preset. Example: npm run still -- --scene world --preset landing');
+  if (preset !== null && typeof flags.take === 'string') throw new Error('--preset and --take are two ways to name a place: a take names its own preset. Give one of them.');
+  if (preset !== null && flags.view) throw new Error('--preset and --view are two stills: the walker at a preset, or one view. Give one of them.');
+  // A preset is drawn through a take: the walker put there, at rest. Without --frame it is the take's first frame.
+  const isFrame = flags.frame !== undefined || preset !== null;
+  if (!isFrame && !flags.view && !flags.pieces) throw new Error('Give --view <view>, --frame <index> or --scene <scene> --preset <preset> (or --pieces). Example: npm run still -- --view testscene --tier rough');
+  const tier = flags.tier ?? (isFrame && preset === null ? 'preview' : 'film');
   if (!config.tiers[tier] || typeof config.tiers[tier] !== 'object') throw new Error(`--tier ${tier} is not a tier. The tiers are: rough, preview, film.`);
-  const { width, height } = sizeOf(config, flags, isFrame);
+  const { width, height } = sizeOf(config, flags, isFrame && preset === null);
   const diagnostic = typeof flags.diagnostic === 'string' ? flags.diagnostic : null;
-  const query = flags.seed !== undefined ? { seed: flags.seed } : {};
+  const index = flags.frame !== undefined ? Number(flags.frame) : 0;
+  if (isFrame && (!Number.isInteger(index) || index < 0)) throw new Error('--frame is a whole number, 0 or more.');
+  const seed = flags.seed !== undefined ? Number(flags.seed) : null;
+  const query = { ...(flags.seed !== undefined ? { seed: flags.seed } : {}), ...(scene !== null ? { scene } : {}), ...(preset !== null ? { preset } : {}) };
+  const file = typeof flags.out === 'string' ? resolve(flags.out) : null;
+  if (file !== null && !file.startsWith(rootPath('out', 'work'))) throw new Error('--out must be a file under out/work/.');
 
   const session = await openShowcase({ mode: 'capture', width, height, tier, query });
   try {
+    // Which scene stands behind the page is read from the page, never taken from the flag.
+    const world = session.info?.world ?? null;
+    const drawsWorld = Boolean(world && world.drawn === true);
+    if (scene !== null) {
+      const reached = world && world.reachedBy && typeof world.reachedBy === 'object' ? world.reachedBy : {};
+      const want = new URLSearchParams(Object.entries({ scene }));
+      if (!Object.hasOwn(reached, scene) || new URLSearchParams(String(reached[scene])).toString() !== want.toString()) {
+        throw new Error(`--scene ${scene} is not a scene of the page. ${Object.keys(reached).length ? `Its scenes are: ${Object.keys(reached).join(', ')}.` : 'The page names no scene (info().world.reachedBy): its build is older than the drawing of the world.'}`);
+      }
+    }
+    if (preset !== null) {
+      const names = (session.info?.presets ?? []).map((p) => p.name);
+      if (!names.includes(preset)) throw new Error(`--preset ${preset} is not a preset of the page. The presets are: ${names.join(', ')}.`);
+      if (!drawsWorld) {
+        const how = Object.entries(world?.reachedBy ?? {}).map(([name, by]) => `${by} (${name})`);
+        throw new Error(`--preset ${preset} puts the walker in the world, and the page ${scene !== null ? `draws the scene "${scene}", which no preset changes` : 'was not asked for the world'}. ${world?.state === false ? 'The page has no state of the world yet.' : how.length ? `Give --scene with it: the page reaches its scenes by ${how.join(', ')}.` : 'The page names no scene (info().world.reachedBy): its build is older than the drawing of the world.'}`);
+      }
+    } else if (drawsWorld && !isFrame && flags.view) {
+      throw new Error(`--view ${flags.view} with a page that draws the world: a still of the world is the walker at a preset. Give --preset <preset> in place of --view.`);
+    }
     if (flags.pieces) {
       const doc = await session.page.evaluate(() => window.showcase.testscene.pieces());
-      const file = writeOut(rootPath('out', 'work', 'testscene', 'pieces.json'), JSON.stringify(doc, null, 1) + '\n');
-      console.log(`pieces: ${doc.count} pieces of the heavy test scene (seed ${doc.seed}) -> ${relative(rootPath(), file)}`);
-      if (!isFrame && !flags.view) return;
+      const piecesFile = writeOut(rootPath('out', 'work', 'testscene', 'pieces.json'), JSON.stringify(doc, null, 1) + '\n');
+      say(`pieces: ${doc.count} pieces of the heavy test scene (seed ${doc.seed}) -> ${relative(rootPath(), piecesFile)}`);
+      if (!isFrame && !flags.view) return null;
     }
     let drawn;
     let name;
     if (isFrame) {
-      const index = Number(flags.frame);
-      if (!Number.isInteger(index) || index < 0) throw new Error('--frame is a whole number, 0 or more.');
-      const take = typeof flags.take === 'string' ? JSON.parse(readFileSync(resolve(flags.take), 'utf8')) : standInTake(config);
-      // A take that was given asks for a place: the frame is drawn only where the page says its preset is built.
-      const loaded = mayRecord(session, await loadTake(session, take), { given: typeof flags.take === 'string' });
+      const take = preset !== null
+        ? { preset, ...(seed !== null ? { seed } : {}), inputs: [], frames: index + 1 }
+        : typeof flags.take === 'string' ? JSON.parse(readFileSync(resolve(flags.take), 'utf8')) : standInTake(config);
+      // A place that is asked for is drawn only where the page says its preset is built; the tool's own take on the heavy test scene asks for none.
+      const loaded = mayRecord(session, await loadTake(session, take), { given: preset !== null || typeof flags.take === 'string' });
       if (diagnostic) await session.page.evaluate((d) => window.showcase.setDiagnostic(d), diagnostic);
       drawn = await drawFrame(session, index);
       drawn.take = loaded;
-      name = `frame-${String(index).padStart(5, '0')}`;
+      name = preset !== null ? `${scene ?? loaded.scene ?? 'scene'}-${preset.replace(/[^\w.-]+/g, '-')}${index ? `-frame-${String(index).padStart(5, '0')}` : ''}` : `frame-${String(index).padStart(5, '0')}`;
     } else {
       drawn = await drawStill(session, { view: flags.view, tier, width, height, diagnostic });
       name = `view-${flags.view}`;
     }
     const stem = `${name}${diagnostic ? `-${diagnostic}` : ''}-${tier}-${width}x${height}`;
-    const file = typeof flags.out === 'string' ? resolve(flags.out) : rootPath('out', 'work', 'stills', `${stem}.png`);
-    if (!file.startsWith(rootPath('out', 'work'))) throw new Error('--out must be a file under out/work/.');
-    writeOut(file, drawn.png);
+    const to = file ?? rootPath('out', 'work', 'stills', `${stem}.png`);
+    writeOut(to, drawn.png);
     const record = recordOf(session, {
-      what: isFrame ? 'one frame of a take' : 'one view', file: relative(rootPath(), file), sha256: drawn.sha256, pixelSha256: drawn.pixelSha256,
+      what: preset !== null ? 'one still of the world, the walker at a preset' : isFrame ? 'one frame of a take' : 'one view',
+      file: relative(rootPath(), to), sha256: drawn.sha256, pixelSha256: drawn.pixelSha256,
       width: drawn.width, height: drawn.height, tier, diagnostic, seconds: +drawn.seconds.toFixed(3), loadSeconds: +session.loadSeconds.toFixed(3),
       drawn: drawn.record, take: drawn.take ?? null,
+      world: drawsWorld ? { address: query, preset: drawn.take?.preset ?? null, presetBuilt: drawn.take?.presetBuilt ?? null, drawings: world.drawings ?? null } : null,
     });
-    writeOut(file.replace(/\.png$/, '') + '.json', JSON.stringify(record, null, 1) + '\n');
-    console.log(`still: ${relative(rootPath(), file)}`);
-    console.log(`  ${drawn.width}x${drawn.height}, tier ${tier} (${drawn.record.samples} sample${drawn.record.samples === 1 ? '' : 's'})${diagnostic ? `, diagnostic ${diagnostic}` : ''}, ${drawn.seconds.toFixed(2)} s to draw, ${session.loadSeconds.toFixed(2)} s to load`);
-    console.log(`  sha256 ${drawn.sha256}`);
-    if (drawn.record.standIn) console.log(`  STAND-IN: this is the heavy test scene${drawn.record.standsInFor ? `, standing in for the view ${drawn.record.standsInFor}, which is not built` : ''}.`);
+    writeOut(to.replace(/\.png$/, '') + '.json', JSON.stringify(record, null, 1) + '\n');
+    say(`still: ${relative(rootPath(), to)}`);
+    if (drawsWorld) say(`  the world, the walker at the preset ${drawn.take?.preset}, which the page says is built; ${world.drawings?.length ?? 0} drawings handed in${(world.drawings?.length ?? 0) ? `: ${world.drawings.join(', ')}` : ''}`);
+    say(`  ${drawn.width}x${drawn.height}, tier ${tier} (${drawn.record.samples} sample${drawn.record.samples === 1 ? '' : 's'})${diagnostic ? `, diagnostic ${diagnostic}` : ''}, ${drawn.seconds.toFixed(2)} s to draw, ${session.loadSeconds.toFixed(2)} s to load`);
+    say(`  sha256 ${drawn.sha256}`);
+    if (drawn.record.standIn) say(drawsWorld ? '  STAND-IN: the world is drawn grey; every thing in it stands in for what is not built yet.' : `  STAND-IN: this is the heavy test scene${drawn.record.standsInFor ? `, standing in for the view ${drawn.record.standsInFor}, which is not built` : ''}.`);
+    return { file: to, record, drawn };
   } finally {
     await session.close();
   }
 }
 
-main().catch((e) => {
-  console.error(`still: ${e.message}`);
-  process.exit(1);
-});
+// Run as a command (not where a test imports it).
+if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
+  import('./lib/capture.mjs')
+    .then((capture) => runStill({ flags: readFlags().flags, capture }))
+    .catch((e) => {
+      console.error(`still: ${e.message}`);
+      process.exit(1);
+    });
+}

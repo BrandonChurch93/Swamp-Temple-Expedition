@@ -47,6 +47,9 @@ describe('what the page says of a preset', () => {
     expect(presetAnswer({ world, loaded: old, given: true }).refuse).toEqual({ preset: 'start', lacks: NO_LINE.world });
     expect(presetAnswer({ world: heavy, loaded: old, given: true }).refuse).toEqual({ preset: 'start', lacks: NO_LINE.testscene });
     expect(presetAnswer({ world, loaded: { ...old, presetBuilt: false, presetLacks: '  ' }, given: true }).refuse.lacks).toBe(NO_LINE.world);
+    // The page of before presetLacks said `presetBuilt: true` of a place with no floor under it: that yes is not taken.
+    expect(presetAnswer({ world, loaded: { ...old, presetBuilt: true }, given: true }).refuse).toEqual({ preset: 'start', lacks: NO_LINE.world });
+    expect(presetAnswer({ world, loaded: { ...old, presetBuilt: true, presetLacks: undefined }, given: true }).refuse).not.toBe(null);
     expect(presetAnswer({ world, loaded: { ...built, presetBuilt: 'yes' }, given: true }).refuse).not.toBe(null);
     expect(presetAnswer({ world, loaded: { ...built, presetLacks: WHY }, given: true }).refuse).toEqual({ preset: 'start', lacks: WHY });
     expect(presetAnswer({ world, loaded: null, given: true }).refuse).toEqual({ preset: null, lacks: NO_LINE.world });
@@ -124,6 +127,24 @@ describe('npm run still, on the built page', () => {
     expect(done.stderr).toMatch(/the preset "start" is not built, so nothing is drawn or recorded of it\. \S/);
     expect(existsSync(out)).toBe(false);
     expect(existsSync(out.replace(/\.png$/, '.json'))).toBe(false);
+  }, 120000);
+
+  it.skipIf(!hasDist)(`makes a still of the world at a preset only where the page says the preset is built, and none where it does not${hasDist ? '' : ' (NOT RUN here: dist/ is not built; make it with: npm run build)'}`, () => {
+    mkdirSync(scratch, { recursive: true });
+    const out = join(scratch, 'world.png');
+    const record = out.replace(/\.png$/, '.json');
+    const done = spawnSync(process.execPath, [rootPath('tools', 'still.mjs'), '--scene', 'world', '--preset', 'start', '--tier', 'rough', '--width', '160', '--height', '90', '--out', out], { cwd: rootPath(), encoding: 'utf8' });
+    if (done.status === 0) {
+      // A floor has been handed in under the start: the page says so in full, and the record carries its words.
+      const kept = JSON.parse(readFileSync(record, 'utf8'));
+      expect(kept.take).toMatchObject({ preset: 'start', presetBuilt: true, presetLacks: null });
+      expect(kept.world).toMatchObject({ preset: 'start', presetBuilt: true });
+      expect(existsSync(out)).toBe(true);
+    } else {
+      expect(done.stderr).toMatch(/the preset "start" is not built, so nothing is drawn or recorded of it\. \S/);
+      expect(existsSync(out)).toBe(false);
+      expect(existsSync(record)).toBe(false);
+    }
   }, 120000);
 
   it.skipIf(!hasDist)(`still records the heavy test scene from its own take, flagged as a stand-in${hasDist ? '' : ' (NOT RUN here: dist/ is not built; make it with: npm run build)'}`, () => {
