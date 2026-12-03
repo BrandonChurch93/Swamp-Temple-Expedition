@@ -507,7 +507,7 @@ none
 - `@iwsdk/core` is installed and no code of it is in the built site: five packages on its notices file (MEASURED Dec 3, 6:05 AM MT). The repo's text says so on `main`; `AGENTS.md`, `kit/` and `walk.move.headset` are the manager's.
 - In a session on the emulator the stand-ins' greys follow the flat view's curve (MEASURED by `engine_builder`, on `main`; not seen by the lead). The grade in a session stays open (`QUEST.md`).
 - Preview 03 is a clip of stand-ins from `main` at `7c1a4a8`: the lantern's words are hidden at its first frame, the machete's run off the frame as he turns, no hand shows at rest. `hands_builder` mends the words.
-- The shut way's two left-behind lines stand one over the other at the curtain (seen by the lead, on `agent/hands`). The overprinted still came from a test's broken copy (MEASURED by `hands_builder`: the same bytes).
+- The shut way's two left-behind lines stand one over the other at the curtain (seen by the lead). On `35b12d9` the curtain cuts a line's end once he steps aside (MEASURED by `hands_builder`); the mend is not pushed.
 - Preview 04 is a clip of stand-ins drawn before the layout's sixth pass, from a take that passes over `cut rope`. Its parts of the gate and the escape show little but a pale surface close by.
 - How the letters read in the brightest and the darkest real place is UNKNOWN: no place has its light yet. The emulator's view of the words waits for the headset rulings.
 - Two places found with the cut check, inside `kit/01-BRIEF.md` and between it and `kit/02-SUBJECT.md` (Decisions made by the Builder, Dec 2, 2026, 9:32 PM MT), go to the manager, one line each. Nothing waits.
@@ -960,6 +960,8 @@ none
 - Dec 3, 2026, 7:20 AM MT: the full test of batch 9 on `lead/batch9` `a4e8991`: 118 of 118 files, 1236 passed, 2 skipped; `tsc` 0, build 0. `main` takes it with this commit, in one push.
 - Dec 3, 2026, 7:20 AM MT: reports at the limit, not yet merged: `agent/scenes-far` `84f949b`, `agent/perform` `f63d89b` (the whole take 10.82 minutes), `agent/core` `f25b7e5`, `agent/hands` `35b12d9`, `agent/tools` `6266b26`, `agent/scenes-near` `985889a`, `agent/walk` `7225d42` (the seven set-back lists).
 - Dec 3, 2026, 7:21 AM MT: the judged list stands under its heading as `npm run judged` wrote it at `a4e8991`. Rulings on the reports at the limit (Decisions); the eight builders' new limit is 9:25 AM MT.
+- Dec 3, 2026, 7:14 AM MT: `hands_builder` drew the overprinted still again from its test's broken copy on a clean `9a1b287`: the same sha256 (MEASURED by it). The real code's still shows two lines, one over the other.
+- Dec 3, 2026, 7:26 AM MT: compaction, the fifty-eighth. The check of the approved pictures passed, 26 of 26. The log's push (`ccbd688`) stands between the summary and the reading: a fault; nothing paid, published or taken back.
 
 ## From planning (Dec 1, 2026)
 
