@@ -11,7 +11,7 @@
    7,
    10
   ],
-  "valley": 0.22,
+  "valley": 0.24,
   "rootSpreadPerM": 0.55,
   "around": 144,
   "ringStepM": [
@@ -22,12 +22,12 @@
    0.0,
    0.5
   ],
-  "ridgeM": 0.035,
+  "ridgeM": 0.05,
   "uvTileM": 2.0,
   "belowBedM": 0.4,
   "limbs": [
-   2,
-   4
+   3,
+   5
   ],
   "limbHeightM": [
    4.2,
@@ -40,6 +40,39 @@
   "limbRadiusM": [
    0.2,
    0.04
+  ],
+  "roots": [
+   2,
+   4
+  ],
+  "rootReach": [
+   1.25,
+   1.7
+  ],
+  "rootNote": "A root is a flute that runs out past the layout's width of the trunk at the water line (that width times up to rootReach of the flare) and dies fast above it; LOOK shows the feet wider than the bole by far.",
+  "fluteUpOfRadius": 0.3,
+  "fluteUpM": 7.0,
+  "knees": [
+   4,
+   9
+  ],
+  "kneeOutOfRadius": [
+   1.2,
+   2.3
+  ],
+  "kneeHeightM": [
+   0.1,
+   0.5
+  ],
+  "kneeRadiusM": [
+   0.05,
+   0.1
+  ],
+  "flareOverButtress": 1.3,
+  "flareBow": 1.15,
+  "fluteWidthRad": [
+   0.17,
+   0.28
   ]
  },
  "moss": {
@@ -48,42 +81,50 @@
    0.8
   ],
   "strands": [
-   8,
-   16
+   12,
+   24
   ],
   "lengthM": [
    0.7,
    3.2
   ],
   "widthM": [
-   0.015,
-   0.05
+   0.006,
+   0.02
   ],
   "stepM": 0.16
  },
  "liana": {
-  "perTrunk": [
-   2,
-   4
+  "wraps": [
+   1,
+   2
+  ],
+  "hung": [
+   1,
+   2
+  ],
+  "turns": [
+   0.5,
+   1.3
   ],
   "topM": [
-   8.0,
-   12.0
-  ],
-  "outM": [
-   0.9,
-   3.2
+   6.0,
+   11.0
   ],
   "radiusM": [
-   0.025,
+   0.03,
    0.06
   ],
-  "waveM": 0.25
+  "waveM": 0.22,
+  "footOutM": [
+   0.2,
+   2.2
+  ]
  },
  "deck": {
   "plankWidthM": [
-   0.13,
-   0.22
+   0.2,
+   0.3
   ],
   "gapM": [
    0.004,
@@ -106,10 +147,10 @@
    0.065,
    0.09
   ],
-  "postRiseChance": 0.3,
+  "postRiseChance": 0.12,
   "postRiseM": [
-   0.35,
-   1.0
+   0.12,
+   0.45
   ],
   "stringer": [
    0.09,
@@ -162,6 +203,16 @@
     0.015,
     0.015,
     0.012
+   ],
+   "bracket-fungus": [
+    0.5,
+    0.38,
+    0.24
+   ],
+   "fern": [
+    0.2,
+    0.26,
+    0.12
    ]
   }
  },
@@ -289,5 +340,154 @@
    "root"
   ],
   "beamsPassNote": "Kinds of world/layout.json that do not count when a shaft's axis is tried for a free way to the sun: the water, and things too thin to close a beam."
+ },
+ "fungus": {
+  "perTrunk": [
+   3,
+   6
+  ],
+  "heightM": [
+   0.25,
+   2.4
+  ],
+  "widthM": [
+   0.16,
+   0.38
+  ]
+ },
+ "curtain": {
+  "note": "The vine curtain of world/layout.json (its place and size from there). Two pieces of one part: whole, and cut. Cut: the strands in the walker's way end overhead, the others lower; what fell lies in lengths on the planks towards the break and in the water beside them (the note of the view boardwalk.look in config/showcase.json).",
+  "strands": 13,
+  "strandRadiusM": [
+   0.02,
+   0.045
+  ],
+  "carrierRadiusM": [
+   0.04,
+   0.06
+  ],
+  "carrierOnTrunkM": [
+   5.0,
+   7.0
+  ],
+  "overDeckM": [
+   0.05,
+   0.4
+  ],
+  "wayHalfM": 0.5,
+  "cutHighM": [
+   1.75,
+   2.1
+  ],
+  "cutLowM": [
+   1.1,
+   1.6
+  ],
+  "pieceM": [
+   0.3,
+   1.1
+  ],
+  "onPlanks": 0.7,
+  "fellUpToM": 3.4
+ },
+ "reeds": {
+  "clumpsPerTrunk": [
+   2,
+   4
+  ],
+  "outOfRadius": [
+   1.0,
+   1.7
+  ],
+  "blades": [
+   14,
+   30
+  ],
+  "spreadM": 0.18,
+  "heightM": [
+   0.5,
+   1.4
+  ],
+  "widthM": [
+   0.008,
+   0.02
+  ]
+ },
+ "tornPlanks": {
+  "note": "Places are metres from the door point of the area (the broken end), x to the right seen from the boardwalk, z towards the boardwalk.",
+  "standing": [
+   [
+    -0.52,
+    0.35
+   ],
+   [
+    -0.3,
+    0.12
+   ]
+  ],
+  "standM": [
+   0.8,
+   1.15
+  ],
+  "floating": [
+   [
+    -2.0,
+    1.6,
+    2.3
+   ],
+   [
+    -1.5,
+    2.4,
+    1.0
+   ],
+   [
+    1.7,
+    0.7,
+    0.9
+   ],
+   [
+    2.3,
+    2.9,
+    1.4
+   ]
+  ]
+ },
+ "maps": {
+  "note": "One height map and its normal map for each surface kind that carries relief, by the material's name (look_builder's ask of Dec 3: per kind, no atlas, linear; 2048 for trunks and deck, 1024 for vines). tileM is what one tile covers on the mesh, about, along u and v; reliefM the depth the height spans.",
+  "swamp-trunk-bark": {
+   "kind": "bark",
+   "sizePx": 2048,
+   "tileM": [
+    1.5,
+    2.0
+   ],
+   "reliefM": 0.03,
+   "ridges": 16,
+   "wander": 0.9
+  },
+  "dock-and-boardwalk-wood": {
+   "kind": "board",
+   "sizePx": 2048,
+   "tileM": [
+    1.0,
+    1.0
+   ],
+   "reliefM": 0.004,
+   "lines": 120,
+   "wander": 1.2,
+   "checksOver": 1.6
+  },
+  "leafy-door-vines": {
+   "kind": "vine",
+   "sizePx": 1024,
+   "tileM": [
+    0.25,
+    0.5
+   ],
+   "reliefM": 0.006,
+   "strands": 6,
+   "twist": 2,
+   "wander": 0.5
+  }
  }
 }

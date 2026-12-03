@@ -64,7 +64,7 @@ def mask(p, normal, extra_moss=0.0):
     wet = 1.0 if t <= 0 else math.exp(-(t / 0.45) ** 2)
     return (moss, wet, 0.0)
 
-def tube(sh, pts, radii, segs=8, tile=1.0, broken_end=0.0, rng=None, moss=0.0):
+def tube(sh, pts, radii, segs=8, tile=1.0, broken_end=0.0, rng=None, moss=0.0, grain_along=False):
     """A round sweep along points, closed at both ends; a broken end is torn, not cut square."""
     pts = [Vector(p) for p in pts]
     n = len(pts)
@@ -89,7 +89,8 @@ def tube(sh, pts, radii, segs=8, tile=1.0, broken_end=0.0, rng=None, moss=0.0):
             if i == -1: p -= tang[ii] * (radii[ii] * 0.3)
             if broken_end and i >= n - 1:
                 p += tang[ii] * (broken_end * (0.5 + nz(p.x * 40, p.y * 40, p.z * 40)) * (1.0 if i == n - 1 else -0.6))
-            row.append(tuple(p)); uvr.append((j / segs * max(1, round(2 * math.pi * radii[ii] / tile)) if tile else j / segs, run / (tile or 1.0)))
+            uv_ = (j / segs * max(1, round(2 * math.pi * radii[ii] / tile)) if tile else j / segs, run / (tile or 1.0))
+            row.append(tuple(p)); uvr.append((uv_[1], uv_[0]) if grain_along else uv_)
             cr.append(mask(p, dirn, moss))
         P.append(row); UV.append(uvr); C.append(cr)
     for k in range(len(P) - 1):
@@ -119,10 +120,10 @@ def frame_of(s):
     a = math.radians(s.get('turn_y_deg') or 0)
     return Vector(s['centre']), Vector((math.cos(a), 0, -math.sin(a))), Vector((math.sin(a), 0, math.cos(a)))
 
-def plank(sh, c, ax, az, length, width, thick, rng, ragged=0.012, sag=0.0, tilt=(0, 0), ends=(0, 0)):
+def plank(sh, c, ax, az, length, width, thick, rng, ragged=0.012, sag=0.0, tilt=(0, 0), ends=(0, 0), up=None):
     """One board: c the middle of its top, ax along it, az across it. Never straight, never square at its ends."""
     k = rng.random() * 100
-    up = Vector((0, 1, 0))
+    up = up or Vector((0, 1, 0))
     def f(u, v, w):
         x = (u - 0.5) * length; z = (v - 0.5) * width
         if u == 0: x -= ends[0] + ragged * (1 + nz(k, v * 9, w * 3)) + (ragged * 6 * abs(nz(k + 5, v * 4, 0)) if ends[0] < 0 else 0)
@@ -179,7 +180,7 @@ def deck(s, part, rng, break_at=None):
             lean = Vector((rng.uniform(-0.03, 0.03), 0, rng.uniform(-0.03, 0.03)))
             n = 14
             pts = [Vector((foot.x, y0 + (y1 - y0) * i / n, foot.z)) + lean * ((y0 + (y1 - y0) * i / n) - y0) + Vector((0.012 * nz(foot.x, i * 0.4, foot.z), 0, 0.012 * nz(foot.z, i * 0.4, foot.x))) for i in range(n + 1)]
-            tube(sh, pts, [r0 * (1.08 - 0.12 * i / n) * (1 + 0.05 * nz(foot.x * 3, i * 0.7, 2)) for i in range(n + 1)], segs=10, tile=0.5, broken_end=0.03 if rise > 0.2 else 0.008)
+            tube(sh, pts, [r0 * (1.08 - 0.12 * i / n) * (1 + 0.05 * nz(foot.x * 3, i * 0.7, 2)) for i in range(n + 1)], segs=10, tile=0.5, broken_end=0.03 if rise > 0.2 else 0.008, grain_along=True)
 
 def trunk(s, part, rng):
     T = SH['trunk']; sh = shape(part, 'swamp-trunk-bark')
@@ -189,8 +190,11 @@ def trunk(s, part, rng):
     Hb = rng.uniform(*T['buttressHeightM']); nfl = rng.randint(*T['flutes'])
     lobes = []
     for i in range(nfl):
-        lobes.append((2 * math.pi * (i + rng.uniform(-0.3, 0.3)) / nfl, rng.uniform(0.16, 0.3), rng.uniform(0.6, 1.0), rng.uniform(-0.05, 0.05), rng.uniform(0.75, 1.25)))
+        lobes.append((2 * math.pi * (i + rng.uniform(-0.3, 0.3)) / nfl, rng.uniform(*T['fluteWidthRad']), rng.uniform(0.6, 1.0), rng.uniform(-0.05, 0.05), rng.uniform(0.75, 1.25)))
     lobes[rng.randrange(nfl)] = lobes[0][:2] + (1.0,) + lobes[0][3:]
+    # Some flutes are roots: they run out past the trunk's width at the water line and die fast above it.
+    for i in rng.sample(range(nfl), rng.randint(*T['roots'])):
+        lobes[i] = (lobes[i][0], lobes[i][1] * 0.7, rng.uniform(*T['rootReach']), lobes[i][3], rng.uniform(0.45, 0.75))
     lean_a = rng.uniform(0, 2 * math.pi); lean = rng.uniform(*T['leanM']); k = rng.random() * 50
     ys = [y_bot]
     while ys[-1] < y_top:
@@ -202,14 +206,15 @@ def trunk(s, part, rng):
         return Vector((cx + math.cos(lean_a) * lean * q * q + 0.08 * nz(k, y * 0.25, 0), y, cz + math.sin(lean_a) * lean * q * q + 0.08 * nz(0, y * 0.25, k)))
     def radius(y, th):
         t = y - WATER_Y
-        L = 0.0
+        L = 0.0; Lup = 0.0
         for a0, wd, amp, tw, reach in lobes:
             dth = (th - a0 - tw * t + math.pi) % (2 * math.pi) - math.pi
-            fall = math.exp(-max(t, 0) / (Hb * 0.42 * reach)) if t >= 0 else 1 + (-t) * T['rootSpreadPerM'] * reach
+            fall = clamp(1 - t / (Hb * T['flareOverButtress'] * reach)) ** T['flareBow'] if t >= 0 else 1 + (-t) * T['rootSpreadPerM'] * reach
             wide = wd * (1 + 0.35 * clamp(t / Hb))
-            L = max(L, amp * fall * math.exp(-(dth / wide) ** 2))
-        body = math.exp(-max(t, 0) / (Hb * 0.5)) if t >= 0 else 1.0
+            g = math.exp(-(dth / wide) ** 2); L = max(L, amp * fall * g); Lup = max(Lup, g)
+        body = clamp(1 - t / (Hb * T['flareOverButtress'])) ** T['flareBow'] if t >= 0 else 1.0
         r = Rt * (1 - 0.15 * clamp(t / (y_top - WATER_Y))) + (R - Rt) * (T['valley'] * body + (1 - T['valley']) * L)
+        r += Rt * T['fluteUpOfRadius'] * (Lup - 0.5) * math.exp(-max(t, 0) / T['fluteUpM'])
         # The bark's long ridges, cut into the form; the fine grain is the map's.
         px, pz = math.cos(th) * 2.2, math.sin(th) * 2.2
         ridge = abs(fbm(px * 2.4 + k, y * 0.22, pz * 2.4, 3)) - 0.25
@@ -219,6 +224,7 @@ def trunk(s, part, rng):
         c = centre(y); r = radius(y, th)
         return Vector((c.x + r * math.cos(th), y, c.z + r * math.sin(th)))
     U = max(2, round(2 * math.pi * Rt * 1.5 / T['uvTileM']))
+    if flag('debug'): print('RADII', part, 'Hb', round(Hb, 2), [(t_, [round(radius(WATER_Y + t_, 2 * math.pi * j / 24), 2) for j in range(24)]) for t_ in (0.0, 1.0, 2.5)])
     P, UV, C = [], [], []
     for y in ys:
         row, uvr, cr = [], [], []
@@ -236,6 +242,7 @@ def trunk(s, part, rng):
     M = SH['moss']; msh = shape(part.rsplit('.', 1)[0] + '.hanging-moss', 'hanging-moss')
     for li in range(rng.randint(*T['limbs'])):
         y0 = WATER_Y + rng.uniform(*T['limbHeightM']); a = rng.uniform(0, 2 * math.pi); Ln = rng.uniform(*T['limbLengthM'])
+        if li == 0 and DOOR: a = math.atan2(DOOR[2] + 1.0 - cz, DOOR[0] - cx) + rng.uniform(-0.35, 0.35); Ln = T['limbLengthM'][1] * rng.uniform(0.75, 1.0)
         dirn = Vector((math.cos(a), 0, math.sin(a))); bend = rng.uniform(-0.5, 0.5); n = 18
         pts, rad = [], []
         for i in range(n + 1):
@@ -244,7 +251,7 @@ def trunk(s, part, rng):
             c = centre(y0)
             pts.append(Vector((c.x, y0 + Ln * (0.28 * q - 0.42 * q * q) + 0.1 * nz(k + li, q * 3, 0), c.z)) + dd * out + Vector((0.12 * nz(q * 3, k, li), 0, 0.12 * nz(li, q * 3, k))))
             rad.append(T['limbRadiusM'][0] + (T['limbRadiusM'][1] - T['limbRadiusM'][0]) * q ** 0.7)
-        tube(sh, pts, rad, segs=10, tile=T['uvTileM'], moss=0.35)
+        tube(sh, pts, rad, segs=10, tile=T['uvTileM'], moss=0.35); LIMB_ENDS.append(pts[int(n * rng.uniform(0.35, 0.8))].copy())
         run = rng.uniform(0.5, 1.0)
         while run < Ln:
             q = run / Ln; i = min(n - 1, int(q * n)); base = pts[i].lerp(pts[i + 1], q * n - i)
@@ -262,21 +269,130 @@ def trunk(s, part, rng):
                     Pm.append([tuple(cen - dv), tuple(cen + dv)]); UVm.append([(0, g * ln), (1, g * ln)]); Cm.append([(1, 0, 0), (1, 0, 0)])
                 msh.grid(Pm, UVm, Cm, tuple(o + Vector((math.sin(ya), 0, -math.cos(ya)))))
             run += rng.uniform(*M['clumpEveryM'])
-    # Lianas: from high on the trunk down to the water beside it.
+    # Lianas: one or two wind up the trunk, others hang from the limbs to the water.
     Lz = SH['liana']; vsh = shape(part.rsplit('.', 1)[0] + '.lianas', 'leafy-door-vines')
-    for vi in range(rng.randint(*Lz['perTrunk'])):
-        a = rng.uniform(0, 2 * math.pi); topy = WATER_Y + rng.uniform(*Lz['topM']); out = rng.uniform(*Lz['outM']); r0 = rng.uniform(*Lz['radiusM']); kk = rng.random() * 77; n = 40
-        strands = rng.choice((1, 2, 2))
-        for sidx in range(strands):
-            pts = []
-            for i in range(n + 1):
-                q = i / n; y = topy + (BED_Y - topy) * q
-                c = centre(y); reach = radius(y, a) * (1 - q) ** 2 + (R + out) * (1 - (1 - q) ** 2) * (0.35 + 0.65 * q)
-                wob = Lz['waveM'] * (0.3 + q)
-                tw = sidx * math.pi + q * 9
-                pts.append(Vector((c.x + reach * math.cos(a) + wob * nz(kk, q * 5, 0) + r0 * 1.3 * math.cos(tw) * (strands - 1), y,
-                                   c.z + reach * math.sin(a) + wob * nz(0, q * 5, kk) + r0 * 1.3 * math.sin(tw) * (strands - 1))))
-            tube(vsh, pts, [r0 * (0.8 + 0.4 * abs(nz(kk, i * 0.3, sidx))) for i in range(n + 1)], segs=8, tile=0.5)
+    for vi in range(rng.randint(*Lz['wraps'])):
+        a = rng.uniform(0, 2 * math.pi); topy = WATER_Y + rng.uniform(*Lz['topM']); r0 = rng.uniform(*Lz['radiusM']); turns = rng.uniform(*Lz['turns']) * rng.choice((-1, 1)); n = 70; kk = rng.random() * 77
+        pts = []
+        for i in range(n + 1):
+            q = i / n; y = WATER_Y - 0.6 + (topy - WATER_Y + 0.6) * q; th = a + turns * 2 * math.pi * q + 0.25 * nz(kk, q * 7, 0)
+            c = centre(y); rr = radius(y, th) + r0 * 0.6
+            pts.append(Vector((c.x + rr * math.cos(th), y, c.z + rr * math.sin(th))))
+        tube(vsh, pts, [r0 * (1.3 - 0.6 * i / n) * (0.85 + 0.3 * abs(nz(kk, i * 0.3, 2))) for i in range(n + 1)], segs=8, tile=0.5)
+    for A in LIMB_ENDS:
+      for hv in range(rng.randint(*Lz['hung'])):
+        A = A + Vector((rng.uniform(-0.5, 0.5), 0, rng.uniform(-0.5, 0.5))); ha = rng.uniform(0, 2 * math.pi); hd = rng.uniform(*Lz['footOutM'])
+        vine_run(vsh, A, Vector((A.x + hd * math.cos(ha), BED_Y, A.z + hd * math.sin(ha))), rng.uniform(0.0, 0.5), rng.uniform(*Lz['radiusM']) * 0.8, rng, strands=rng.choice((1, 1, 2)))
+    del LIMB_ENDS[:]
+    # Knees round the foot, out of the walker's way.
+    for ki in range(rng.randint(*T['knees'])):
+        a = rng.uniform(0, 2 * math.pi); dist = R * rng.uniform(*T['kneeOutOfRadius']); kx, kz = cx + dist * math.cos(a), cz + dist * math.sin(a)
+        hgt = rng.uniform(*T['kneeHeightM']); r0 = rng.uniform(*T['kneeRadiusM'])
+        if in_the_way(kx, kz): continue
+        n = 8; pts = [Vector((kx + 0.03 * nz(kx, i * 0.5, 0), BED_Y - 0.1 + (WATER_Y + hgt - BED_Y + 0.1) * i / n, kz + 0.03 * nz(0, i * 0.5, kz))) for i in range(n + 1)]
+        tube(sh, pts, [r0 * (1.5 - 1.1 * (i / n) ** 1.6) for i in range(n + 1)], segs=9, tile=0.5)
+    # Bracket fungus on the foot, in tiers.
+    F = SH['fungus']; fsh = shape(part.rsplit('.', 1)[0] + '.bracket-fungus', 'bracket-fungus')
+    for fi in range(rng.randint(*F['perTrunk'])):
+        th = rng.uniform(0, 2 * math.pi); y = WATER_Y + rng.uniform(*F['heightM'])
+        for tier in range(rng.randint(1, 3)):
+            yy = y + tier * rng.uniform(0.07, 0.14); tt = th + rng.uniform(-0.12, 0.12); base = point(yy, tt); out = Vector((math.cos(tt), 0, math.sin(tt))); tan = Vector((-math.sin(tt), 0, math.cos(tt)))
+            wd = rng.uniform(*F['widthM']); dp = wd * rng.uniform(0.45, 0.7); tk = wd * rng.uniform(0.18, 0.3); kk = rng.random() * 50; base = base - out * 0.04
+            na, nr = 10, 4
+            def at(i, j, top):
+                phi = -math.pi / 2 + math.pi * i / na; rho = j / nr; edge = 1 + 0.12 * nz(kk, i * 0.9, 0)
+                yv = (tk * 0.35 * (1 - rho) + 0.012 * nz(kk, i, j)) if top else (-tk * (1 - rho) ** 0.7)
+                return tuple(base + out * (rho * math.cos(phi) * dp * edge) + tan * (rho * math.sin(phi) * wd / 2 * edge) + Vector((0, yv - 0.02 * rho, 0)))
+            for top in (True, False):
+                fsh.grid([[at(i, j, top) for j in range(nr + 1)] for i in range(na + 1)], [[(i / na, j / nr) for j in range(nr + 1)] for i in range(na + 1)],
+                         [[(0, 0, 0)] * (nr + 1)] * (na + 1), tuple(base + out * (dp * 0.4) + Vector((0, tk * 0.1 if not top else -tk * 0.3, 0))))
+
+LIMB_ENDS = []
+DOOR = AREA['doors'][0]['p'] if AREA.get('doors') else None
+def in_the_way(x, z, clear=1.3):
+    """Whether a place lies on a deck or near a point of the walker's path, in any area of world/layout.json."""
+    for a in LAY['areas']:
+        for pt in a.get('path') or []:
+            if math.hypot(x - pt['p'][0], z - pt['p'][2]) < clear: return True
+        for s_ in a['solids']:
+            if s_['kind'] != 'platform': continue
+            c, ax, az = frame_of(s_); d = Vector((x, 0, z)) - Vector((c.x, 0, c.z))
+            if abs(d.dot(ax)) < s_['size'][0] / 2 + 0.45 and abs(d.dot(az)) < s_['size'][2] / 2 + 0.45: return True
+    return False
+
+def vine_run(vsh, A, B, sag, r0, rng, strands=2, n=48, broken_end=0.0):
+    """A vine from A to B, sagging; two strands wind round each other."""
+    kk = rng.random() * 77; d = (B - A); ln = d.length; d = d.normalized()
+    e1 = d.cross(Vector((0, 1, 0))); e1 = e1.normalized() if e1.length > 1e-3 else Vector((1, 0, 0)); e2 = d.cross(e1)
+    wob = SH['liana']['waveM'] * min(1.0, ln / 4)
+    for sidx in range(strands):
+        pts = []
+        for i in range(n + 1):
+            q = i / n; p = A.lerp(B, q); p.y -= sag * 4 * q * (1 - q); ends = math.sin(math.pi * q) if not broken_end else math.sin(math.pi * q / 2)
+            p += (e1 * nz(kk, q * ln * 0.8, 0) + e2 * nz(0, q * ln * 0.8, kk)) * (wob * ends)
+            if strands > 1: tw = sidx * math.pi + q * ln * 2.4; p += (e1 * math.cos(tw) + e2 * math.sin(tw)) * (r0 * 1.05)
+            pts.append(p)
+        tube(vsh, pts, [r0 * (0.8 + 0.4 * abs(nz(kk, i * 0.3, sidx))) for i in range(n + 1)], segs=8, tile=0.5, broken_end=broken_end)
+
+def curtain(s, part, rng, trees):
+    """The vine curtain across the boardwalk, in two pieces of one part: whole, and cut with what fell. The mechanism says which stands."""
+    Cu = SH['curtain']; c, ax, az = frame_of(s); w, h, _ = s['size']; top = c.y + h / 2; bottom = c.y - h / 2
+    left = c - ax * (w / 2); right = c + ax * (w / 2); left.y = right.y = top
+    def trunk_at(side):
+        t = min(trees, key=lambda t: (Vector(t['centre']) - c).length + (0 if (t['centre'][0] - c.x) * side > 0 else 1e6))
+        y = WATER_Y + rng.uniform(*Cu['carrierOnTrunkM']); return Vector((t['centre'][0], y, t['centre'][2]))
+    for piece in ('whole', 'cut'):
+        vsh = shape(f'{part}#{piece}', 'leafy-door-vines'); r2 = rng_for(s['name'] + ':carrier')
+        r0 = r2.uniform(*Cu['carrierRadiusM'])
+        vine_run(vsh, trunk_at(-1), left, r2.uniform(0.3, 0.7), r0, r2); vine_run(vsh, left, right, 0.12, r0, r2, n=16); vine_run(vsh, right, trunk_at(1), r2.uniform(0.3, 0.7), r0, r2)
+        r3 = rng_for(s['name'] + ':strands')
+        for i in range(Cu['strands']):
+            u = (i + r3.uniform(0.15, 0.85)) / Cu['strands']; x = (u - 0.5) * w; rr = r3.uniform(*Cu['strandRadiusM']); zz = r3.uniform(-1, 1) * s['size'][2] / 2
+            A = c + ax * x + az * zz; A.y = top - 0.12 * 4 * u * (1 - u)
+            end_whole = bottom + r3.uniform(*Cu['overDeckM']); cut_at = DECK_Y + (r3.uniform(*Cu['cutHighM']) if abs(x) < Cu['wayHalfM'] else r3.uniform(*Cu['cutLowM']))
+            twin = r3.choice((1, 1, 2))
+            if piece == 'whole': vine_run(vsh, A, Vector((A.x + r3.uniform(-0.05, 0.05), end_whole, A.z)), 0.0, rr, r3, strands=twin, n=30)
+            else:
+                r3.uniform(-0.05, 0.05)
+                vine_run(vsh, A, Vector((A.x, cut_at, A.z)), 0.0, rr, r3, strands=twin, n=16, broken_end=rr * 0.8)
+                # What fell: lengths of it on the planks before the break, some in the water beside them.
+                fell = end_whole and (cut_at - end_whole); run = 0.0
+                while run < fell - 0.2:
+                    ln = min(r3.uniform(*Cu['pieceM']), fell - run); run += ln
+                    on_deck = r3.random() < Cu['onPlanks']
+                    px = r3.uniform(-0.55, 0.55) if on_deck else r3.choice((-1, 1)) * r3.uniform(0.95, 2.2); pz = c.z - r3.uniform(0.3, Cu['fellUpToM'])
+                    yaw = r3.uniform(0, math.pi); dv = Vector((math.cos(yaw), 0, math.sin(yaw))); nv = Vector((-dv.z, 0, dv.x)); bend = r3.uniform(-0.25, 0.25) * ln; n = 10
+                    y0 = (DECK_Y + rr) if on_deck else (WATER_Y + rr * 0.2)
+                    pts = [Vector((px, y0, pz)) + dv * ((q / n - 0.5) * ln) + nv * (bend * (1 - (2 * q / n - 1) ** 2)) for q in range(n + 1)]
+                    if on_deck and any(abs(p_.x - c.x) > w / 2 - 0.25 for p_ in pts): continue
+                    tube(vsh, pts, [rr * (0.9 + 0.2 * nz(px, q * 0.5, pz)) for q in range(n + 1)], segs=8, tile=0.5, broken_end=rr * 0.6)
+
+def reeds(part, trees):
+    Rd = SH['reeds']; sh = shape(part, 'fern'); rng = rng_for('reeds')
+    for t in trees:
+        for ci in range(rng.randint(*Rd['clumpsPerTrunk'])):
+            a = rng.uniform(0, 2 * math.pi); dist = t['size'][0] / 2 * rng.uniform(*Rd['outOfRadius']); bx, bz = t['centre'][0] + dist * math.cos(a), t['centre'][2] + dist * math.sin(a)
+            if in_the_way(bx, bz): continue
+            for bi in range(rng.randint(*Rd['blades'])):
+                o = Vector((bx + rng.gauss(0, Rd['spreadM']), WATER_Y - 0.25, bz + rng.gauss(0, Rd['spreadM']))); hgt = rng.uniform(*Rd['heightM']); wd = rng.uniform(*Rd['widthM'])
+                ya = rng.uniform(0, 2 * math.pi); out = Vector((math.cos(ya), 0, math.sin(ya))); sidev = Vector((-out.z, 0, out.x)); bend = rng.uniform(0.05, 0.45) * hgt; steps = 7
+                P, UV, C = [], [], []
+                for st in range(steps + 1):
+                    g = st / steps; cen = o + Vector((0, (hgt + 0.25) * g, 0)) + out * (bend * g * g); half = wd * (1 - g) ** 0.6 + 0.001
+                    P.append([tuple(cen - sidev * half), tuple(cen + sidev * half)]); UV.append([(0, g), (1, g)]); C.append([(0, 1.0 if g < 0.2 else 0.0, 0)] * 2)
+                sh.grid(P, UV, C, tuple(o - out))
+
+def torn_planks(part, door, rng):
+    """At the break: boards that stand on end beside it, and boards that float (the outline asks for both; world/layout.json, the note of the loose plank)."""
+    Tp = SH['tornPlanks']; sh = shape(part, 'dock-and-boardwalk-wood'); D = SH['deck']; d = Vector(door)
+    for x, z in Tp['standing']:
+        lean = Vector((rng.uniform(-0.12, 0.12), 1, rng.uniform(-0.1, 0.1))).normalized(); across = Vector((1, 0, 0)); thick = lean.cross(across).normalized()
+        hgt = rng.uniform(*Tp['standM']); foot = Vector((d.x + x, DECK_Y - 0.5, d.z + z))
+        plank(sh, foot + lean * (hgt / 2) + thick * 0.02, lean, across, hgt + 0.5, rng.uniform(*D['plankWidthM']), D['plankThickM'] * 1.4, rng, ragged=0.035, ends=(0, -0.03), up=thick)
+    for x, z, ln in Tp['floating']:
+        yaw = rng.uniform(0, math.pi); ax = Vector((math.cos(yaw), 0, math.sin(yaw))); az = Vector((-ax.z, 0, ax.x))
+        if in_the_way(d.x + x, d.z + z, 0.9): continue
+        plank(sh, Vector((d.x + x, WATER_Y + 0.018, d.z + z)), ax, az, ln, rng.uniform(*D['plankWidthM']), D['plankThickM'], rng, ragged=0.03, tilt=(rng.uniform(-0.01, 0.01), rng.uniform(-0.03, 0.03)), ends=(-0.02, -0.02))
 
 def branch(s, part, rng):
     sh = shape(part, 'swamp-trunk-bark'); c, ax, az = frame_of(s); L = s['size'][0]; r = s['size'][1] / 2; n = 24; k = rng.random() * 30
@@ -290,14 +406,13 @@ def branch(s, part, rng):
 def standing_plank(s, part, rng):
     sh = shape(part, 'dock-and-boardwalk-wood'); c, ax, az = frame_of(s); w, hgt, th = s['size']
     lean = Vector((0.07, 1, -0.05)).normalized(); across = ax; thick = lean.cross(across).normalized()
-    top = c + thick * (th / 2)
-    plank(sh, Vector((top.x, c.y, top.z)), lean, across, hgt, w, th, rng, ragged=0.03, ends=(0, -0.02))
+    plank(sh, c + thick * (th / 2), lean, across, hgt, w, th, rng, ragged=0.03, ends=(0, -0.02), up=thick)
 
 def snapped_post(s, part, rng):
     sh = shape(part, 'dock-and-boardwalk-wood'); c = Vector(s['centre']); r = s['size'][0] / 2; hgt = s['size'][1]; n = 12
     for off in (Vector((0, 0, 0)), Vector((1.35, 0, 0.05))):
         pts = [c + off + Vector((0.02 * nz(i * 0.4, off.x, 0), -hgt / 2 - 0.3 + (hgt + 0.3 + (0.25 if off.x else 0)) * i / n, 0.03 * i / n)) for i in range(n + 1)]
-        tube(sh, pts, [r * (1.1 - 0.1 * i / n) for i in range(n + 1)], segs=10, tile=0.5, broken_end=0.09)
+        tube(sh, pts, [r * (1.1 - 0.1 * i / n) for i in range(n + 1)], segs=10, tile=0.5, broken_end=0.09, grain_along=True)
 
 def bed(s, part, trees):
     sh = shape(part, 'silt-floor'); c = Vector(s['centre']); sx, _, sz = s['size']; cell = SH['bed']['cellM']
@@ -314,9 +429,9 @@ def bed(s, part, trees):
         P.append(row); UV.append(uvr); C.append(cr)
     sh.grid(P, UV, C, (c.x, BED_Y - 5, c.z))
 
-def ico(level):
+def ico(steps):
     import bmesh
-    bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=level, radius=1.0)
+    bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=steps, radius=1.0)
     V = [tuple(v.co) for v in bm.verts]; F = [[v.index for v in f.verts] for f in bm.faces]; bm.free()
     return V, F
 
@@ -324,7 +439,6 @@ def solids_mesh(passing, skip=()):
     """The plain solids of the outside areas of world/layout.json, in the layout's frame, for rays."""
     V, F = [], []
     for a in LAY['areas']:
-        if not a.get('fog_end_m'): continue
         for s_ in a['solids']:
             if s_['kind'] in passing or s_['name'] in skip or (s_['kind'] == 'floor' and s_['centre'][1] < WATER_Y): continue
             c, ax, az = frame_of(s_); hx, hy, hz = [v / 2 for v in s_['size']]
@@ -423,6 +537,46 @@ def canopy(part):
     return {'unit': UNIT, 'part': part, 'sun': list(SUN), 'bounds': {'x': [x0, x1], 'z': [z0, z1], 'roofY': yR}, 'crowns': crowns,
             'shafts': [{k: v for k, v in sf.items() if k != 'P'} for sf in shafts]}
 
+
+def maps(out):
+    """The relief of each surface kind as a height map and the normal map of that height, both linear, each tiling.
+    The height is written here by rule (ridges, furrows, grain, checks), by the seed; it is not sculpted by a hand."""
+    import numpy as np, zlib, struct
+    def png(path, arr):
+        arr = arr[::-1]  # row 0 of the file is v = 1, as Blender saves a picture
+        h, w = arr.shape[:2]; ch = 1 if arr.ndim == 2 else 3; a3 = arr.reshape(h, w, ch)
+        sub = a3.copy(); sub[:, 1:] = a3[:, 1:] - a3[:, :-1]
+        raw = np.concatenate([np.ones((h, 1), np.uint8), sub.reshape(h, w * ch)], axis=1).tobytes()
+        def chunk(t, d): return struct.pack('>I', len(d)) + t + d + struct.pack('>I', zlib.crc32(t + d) & 0xffffffff)
+        open(path, 'wb').write(b'\x89PNG\r\n\x1a\n' + chunk(b'IHDR', struct.pack('>IIBBBBB', w, h, 8, 0 if ch == 1 else 2, 0, 0, 0)) + chunk(b'IDAT', zlib.compress(raw, 9)) + chunk(b'IEND', b''))
+    def field(n, beta, ax, ay, r):
+        """Noise that tiles: large ax draws it out along u, large ay along v."""
+        fx = np.fft.fftfreq(n) * n; kx, ky = np.meshgrid(fx, fx); k = np.sqrt((kx * ax) ** 2 + (ky * ay) ** 2); k[0, 0] = 1e9
+        f = np.fft.ifft2(np.exp(2j * np.pi * r.random((n, n))) / k ** beta).real
+        return (f - f.mean()) / f.std()
+    table = {}
+    for name, M in SH['maps'].items():
+        if name == 'note': continue
+        n = M['sizePx']; r = np.random.default_rng(int(rng_for('map:' + name).random() * 2 ** 31)); u, v = np.meshgrid(np.arange(n) / n, np.arange(n) / n)
+        if M['kind'] == 'bark':
+            ridge = np.abs(np.sin(np.pi * (M['ridges'] * u + M['wander'] * field(n, 2.2, 1, 5, r)))) ** 0.55
+            h = 0.62 * ridge + 0.22 * (0.5 + 0.25 * field(n, 1.9, 1, 3, r)) + 0.16 * (0.5 + 0.25 * field(n, 1.7, 1, 8, r))
+        elif M['kind'] == 'board':
+            soft = field(n, 1.6, 6, 1, r); grain = 0.5 + 0.5 * np.sin(2 * np.pi * (M['lines'] * v + M['wander'] * field(n, 2.0, 8, 1, r)))
+            checks = np.clip(field(n, 1.0, 14, 1, r) - M['checksOver'], 0, None)
+            h = 0.45 * grain ** 1.5 * (0.6 + 0.2 * soft) + 0.4 * (0.5 + 0.22 * soft) - 0.6 * np.clip(checks * 1.2, 0, 1)
+        else:
+            h = (0.5 + 0.5 * np.sin(2 * np.pi * (M['strands'] * u + M['twist'] * v + M['wander'] * field(n, 2.0, 1, 4, r)))) ** 0.7 + 0.25 * field(n, 1.4, 1, 3, r)
+        lo, hi = np.percentile(h, 0.5), np.percentile(h, 99.5); h = np.clip((h - lo) / (hi - lo), 0, 1)
+        du = (np.roll(h, -1, 1) - np.roll(h, 1, 1)) / 2 * n / M['tileM'][0] * M['reliefM']; dv = (np.roll(h, -1, 0) - np.roll(h, 1, 0)) / 2 * n / M['tileM'][1] * M['reliefM']
+        ln = np.sqrt(du * du + dv * dv + 1); nrm = np.stack([-du / ln, -dv / ln, 1 / ln], axis=2)
+        files = {'normal': f'{name}.normal.png', 'height': f'{name}.height.png'}
+        png(os.path.join(out, files['normal']), np.round(127.5 + 127.5 * nrm).astype(np.uint8)); png(os.path.join(out, files['height']), np.round(h * 255).astype(np.uint8))
+        table[name] = {**files, 'sizePx': n, 'tileM': M['tileM'], 'reliefM': M['reliefM'], 'bytes': {k: os.path.getsize(os.path.join(out, f)) for k, f in files.items()},
+                       'reads': 'linear, 8 bits a channel; the normal map has +y up in the map (the green of OpenGL), in the tangent frame of the mesh; the height is 0 at the deepest and 1 at the highest, reliefM metres between; row 0 of the file is v = 1; each map tiles; made by rule and by the seed, not sculpted by a hand'}
+        print('MAP', name, table[name]['bytes'])
+    return table
+
 GAPS = None
 def build():
     global GAPS
@@ -436,7 +590,10 @@ def build():
         elif kind == 'pillar': snapped_post(s, part, rng)
         elif kind == 'prop' and 'branch' in name: branch(s, part, rng)
         elif kind == 'prop' and 'plank' in name: standing_plank(s, part, rng)
-        # The water's sheet is look_builder's; the vine curtain moves with the state and is built with its mechanism.
+        elif kind == 'prop' and 'curtain' in name: curtain(s, part, rng, trees)
+        # The water's sheet is look_builder's.
+    if door: torn_planks(f'{UNIT}.torn-planks-at-the-break', door, rng_for('torn planks'))
+    reeds(f'{UNIT}.reeds', trees)
 
 def to_blender():
     for o in list(bpy.data.objects): bpy.data.objects.remove(o, do_unlink=True)
@@ -466,13 +623,14 @@ def export(objects, out):
         mine = [o for o in objects if o['part'] == part]
         for o in mine: o.select_set(True)
         bpy.context.view_layer.objects.active = mine[0]
-        file = os.path.join(out, part.split('.', 1)[1] + '.glb')
+        file = os.path.join(out, part.split('.', 1)[1].replace('#', '.') + '.glb')
         bpy.ops.export_scene.gltf(filepath=file, export_format='GLB', use_selection=True, export_yup=True, export_apply=True, export_tangents=True,
                                   export_normals=True, export_texcoords=True, export_materials='EXPORT', export_vertex_color='ACTIVE', export_all_vertex_colors=True,
                                   export_active_vertex_color_when_no_material=True, export_extras=False, export_animations=False, export_cameras=False, export_lights=False)
-        table.append({'part': part, 'file': os.path.relpath(file, ROOT).replace(os.sep, '/'), 'materials': sorted({o.data.materials[0].name for o in mine}),
+        table.append({'part': part.split('#')[0], **({'piece': part.split('#')[1]} if '#' in part else {}), 'file': os.path.basename(file), 'materials': sorted({o.data.materials[0].name for o in mine}),
                       'triangles': sum(len(p.vertices) - 2 for o in mine for p in o.data.polygons), 'bytes': os.path.getsize(file)})
-    json.dump({'unit': UNIT, 'seed': SEED, 'blender': bpy.app.version_string, 'parts': table}, open(os.path.join(out, 'models.json'), 'w', encoding='utf8'), indent=1)
+    made_maps = maps(out) if flag('maps') else json.load(open(os.path.join(out, 'models.json'), encoding='utf8')).get('maps', {}) if os.path.exists(os.path.join(out, 'models.json')) else {}
+    json.dump({'unit': UNIT, 'seed': SEED, 'blender': bpy.app.version_string, 'frame': "the frame of world/layout.json, metres, +y up; every file stands at its place with no pose", 'vertexColour': 'red: where moss gathers; green: where wet gathers; blue: unused', 'parts': table, 'maps': made_maps}, open(os.path.join(out, 'models.json'), 'w', encoding='utf8'), indent=1)
     json.dump(GAPS, open(os.path.join(out, 'canopy-gaps.json'), 'w', encoding='utf8'), indent=1)
     return table
 
@@ -483,12 +641,26 @@ def render(mats, png, view):
     for name, m in mats.items():
         m.use_nodes = True; bsdf = m.node_tree.nodes.get('Principled BSDF'); cc = Rr['colours'].get(name, [0.4, 0.4, 0.4])
         bsdf.inputs['Base Color'].default_value = (cc[0], cc[1], cc[2], 1); bsdf.inputs['Roughness'].default_value = 0.85
+        relief = os.path.join(flag('out') or '', f'{name}.normal.png')
+        if os.path.exists(relief):
+            # The shapes carry their own relief maps in this look, nothing else.
+            img = bpy.data.images.load(relief); img.colorspace_settings.name = 'Non-Color'
+            tex = m.node_tree.nodes.new('ShaderNodeTexImage'); tex.image = img; nm = m.node_tree.nodes.new('ShaderNodeNormalMap')
+            m.node_tree.links.new(tex.outputs['Color'], nm.inputs['Color']); m.node_tree.links.new(nm.outputs['Normal'], bsdf.inputs['Normal'])
+    for o in bpy.data.objects:
+        part = o.get('part') or ''
+        # The state of the view (config/showcase.json, the note of boardwalk.look): the vine curtain is cut.
+        if part.endswith('#whole'): o.hide_render = True
+        # The canopy stands beyond the fog's end from here and is the sun's caster only: it throws its shadow and is not seen, and the even ground light passes it.
+        if part.endswith('.canopy'): o.visible_camera = False; o.visible_diffuse = False; o.visible_glossy = False; o.hide_render = bool(flag('eye'))
     w = [s for s in AREA['solids'] if s['kind'] == 'water'][0]
     bpy.ops.mesh.primitive_plane_add(size=1, location=(w['centre'][0], -w['centre'][2], WATER_Y)); pl = bpy.context.object; pl.scale = (w['size'][0] * 6, w['size'][2] * 6, 1)
     wm = bpy.data.materials.new('black-swamp-water'); wm.use_nodes = True; b = wm.node_tree.nodes['Principled BSDF']; cc = Rr['colours']['black-swamp-water']
-    b.inputs['Base Color'].default_value = (cc[0], cc[1], cc[2], 1); b.inputs['Roughness'].default_value = Rr['waterRoughness']; b.inputs['Specular IOR Level'].default_value = 0.0; pl.data.materials.append(wm)
+    b.inputs['Base Color'].default_value = (cc[0], cc[1], cc[2], 1); b.inputs['Roughness'].default_value = Rr['waterRoughness']; pl.data.materials.append(wm)
     cam = bpy.data.cameras.new('view'); ob = bpy.data.objects.new('view', cam); sc.collection.objects.link(ob); sc.camera = ob
-    p, la = cam_of['p'], cam_of['look_at']; ob.location = (p[0], -p[2], p[1])
+    p, la = cam_of['p'], cam_of['look_at']
+    if flag('eye'): p = [float(v) for v in flag('eye').split(',')]; la = [float(v) for v in flag('at').split(',')]  # a working eye, to judge one shape close
+    ob.location = (p[0], -p[2], p[1])
     d = Vector((la[0] - p[0], -(la[2] - p[2]), la[1] - p[1])); ob.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler()
     cam.sensor_fit = 'VERTICAL'; cam.angle_y = math.radians(cam_of['vfov_deg']); cam.clip_start = 0.05; cam.clip_end = 400
     sun = bpy.data.lights.new('sun', 'SUN'); sun.energy = Rr['sun']; sun.angle = math.radians(2); so = bpy.data.objects.new('sun', sun); sc.collection.objects.link(so)
@@ -518,15 +690,16 @@ def sun_check(objects):
     for sf in GAPS['shafts']:
         p = (sf['lands'][0], WATER_Y, sf['lands'][1]); sf['axisStoppedAt'] = stopped_by(p, 1.5)
         print('SHAFT', sf['name'], 'gap', sf['gap'], sf['in'], 'lands', sf['lands'], 'axis stopped at:', sf['axisStoppedAt'])
-    rng = rng_for('sun-check'); b = GAPS['bounds']; n = 4000; seen = 0; stray = 0
+    rng = rng_for('sun-check'); b = GAPS['bounds']; n = 4000; seen = 0; stray = 0; strays = []
     for i in range(n):
         p = Vector((rng.uniform(b['x'][0] + 6, b['x'][1] - 6), rng.uniform(WATER_Y, 6.0), rng.uniform(b['z'][0] + 6, b['z'][1] - 6)))
         if lit(p):
             seen += 1
             near = min((((p - Vector((sf['lands'][0], WATER_Y, sf['lands'][1]))) - SUN.normalized() * (p - Vector((sf['lands'][0], WATER_Y, sf['lands'][1]))).dot(SUN.normalized())).length - sf['radiusM'] - 1.5) for sf in GAPS['shafts'])
             stray += near > 0
+            if near > 0: strays.append([round(v, 1) for v in p])
     GAPS['check'] = {'points': n, 'seeTheSun': seen, 'ofThoseOutsideEveryShaft': stray, 'note': 'points by the seed between the water and 6 m over the outside areas; rays against the shapes of this script and the plain solids of the other outside things of world/layout.json; outside means more than a shaft radius and 1.5 m from every axis'}
-    print('SUNCHECK', GAPS['check'])
+    print('SUNCHECK', GAPS['check']); print('STRAYS', strays)
 
 build()
 objects, mats = to_blender()
