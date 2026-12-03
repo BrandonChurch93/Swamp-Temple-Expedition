@@ -3,6 +3,7 @@
 // builder of the near half. Everything here is read from world/layout.json, the config and the walk's table:
 // a thing's size and place are the layout's, a part's id is made from the unit and the layout's name for it.
 // A stand-in is grey and plain (kit/03-METHOD.md): nothing here says how a thing looks.
+import { HANDS as HANDS_UNIT, handsOf, handsWith } from '../../hands/shapes.ts';
 import { NO_TURN, turnAboutY, type DrawList, type PlanPoint, type Pose, type StandIn, type StandInShape } from '../../core/draw.ts';
 import type { Floor, Ground, HandName, Place, Shape, Solid, TickContext, Vec3, Water, World } from '../../walk/contract.ts';
 import { bottomOf, inside, topOf } from '../../walk/geometry.ts';
@@ -452,11 +453,14 @@ export interface Reach {
 const HANDS: readonly HandName[] = ['main', 'other'];
 
 /**
- * The hands that hold a tool at this tick. The one place that reads where the hands are and what they grip, until
- * src/hands/ exports it: a tool in a hand is in the hand the config gives it, or in either where it gives both.
+ * The hands that hold a tool at this tick. The one place that reads what the hands grip. In a world without the
+ * hands' system (a unit's own tests) a tool in a hand is in the hand the config gives it, or in either where it gives both.
  */
 export function handsHolding(tick: TickContext, tool: string): HandName[] {
   if (tick.table().tools[tool] !== 'hand') return [];
+  // Where the hands' own system stands in the world, the hands say which of them holds the tool (src/hands/shapes.ts):
+  // the scenes step before the hands, so that is the hands as the walker last saw them.
+  if (HANDS_UNIT in tick.before.slots) return handsWith(handsOf(tick.before), tool);
   const hand = tick.world.sources.config.hands.items[tool]?.hand;
   return HANDS.includes(hand as HandName) ? [hand as HandName] : [...HANDS];
 }
