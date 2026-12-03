@@ -1,5 +1,5 @@
 {
- "note": "The record of the built hands and of the things they hold (kit/06-ASSETS.md, Built assets: the script is the recipe). The files are written by the scripts named here, which live only on their bake branch and are never merged into main; this record names that branch and its commit, the commands, and the bytes the scripts wrote. To make the files again: check out the commit on its branch, run each command from the root, then the hand-in. The words of the recipe stand in RECIPE.md beside the files.",
+ "note": "The record of the built hands and of the things they hold (kit/06-ASSETS.md, Built assets: the script is the recipe). The files are written by the scripts named here, which live only on their bake branch and are never merged into main; this record names that branch and its commit, the commands, and the bytes the scripts wrote. The hands and the things may come from two commits of the branch: `commit` is the hands', `tools.commit` the things'. To make the files again: check out the commit on its branch, run each command from the root, then the hand-in. The words of the recipe stand in RECIPE.md beside the scripts.",
  "branch": "agent/hands-bake",
  "commit": "05b89d0",
  "scripts": [
@@ -76,5 +76,200 @@
   "thumb_2",
   "thumb_3"
  ],
- "tools": {}
+ "tools": {
+  "branch": "agent/hands-bake",
+  "commit": "264aac3",
+  "commands": [
+   "sh pipeline/blender/hands/render-tools.sh <blender 4.5.17> <tools take> --sheets <tools take>/model",
+   "python3 pipeline/blender/hands/handin.py - <tools take>/model <root> <served folder> <branch> <commit>"
+  ],
+  "files": {
+   "blade": {
+    "bytes": 1063340,
+    "sha256": "86ba3a0776193fa5534225125936714230295ceb363eecf944bb6451eb7a0ba1"
+   },
+   "sheath": {
+    "bytes": 605840,
+    "sha256": "eaa577996e121a9fed9d08ff1768227234c83b13a97c3a7777dccbec5613545c"
+   },
+   "light": {
+    "bytes": 2467136,
+    "sha256": "9ecc0c77fc4b0179b41ab3505c3ca062c952afed022df75e4baa3bd4b8376469"
+   }
+  },
+  "sheets": {
+   "machete-steel.colour.png": {
+    "bytes": 415269,
+    "sha256": "54b7106148cc17c4ada428d9de7222bd352db6280b2b00d657a7d2bab6cb9438"
+   },
+   "tool-grip-wood.colour.png": {
+    "bytes": 516714,
+    "sha256": "4b5da3513561914c8d3e39381edbfa6d8124196f4046c77e905a4bc217ec5aea"
+   },
+   "tool-brass.colour.png": {
+    "bytes": 72955,
+    "sha256": "3c979369d90ef0ed7cad4467d6541d12b9eb57f1bb415afb7bd2391580cd74c6"
+   },
+   "tool-copper.colour.png": {
+    "bytes": 74831,
+    "sha256": "031877f4a6deb604ec718442ff8788d29f04e706b68c189946ff25972c6e89a7"
+   },
+   "sheath-leather.colour.png": {
+    "bytes": 244084,
+    "sha256": "459c5c469b5f535aabb0d04e1b1a3fb7a9b5f3f75e1816db65e97bc9e57d5792"
+   },
+   "lantern-tin.colour.png": {
+    "bytes": 881852,
+    "sha256": "29bc91c49c3a7dfbdae62fb99f1d3eaa22f3389834e4eca721974e2fc13bfc46"
+   },
+   "rusted-tin.colour.png": {
+    "bytes": 23612,
+    "sha256": "cf14a33c07e01204bc2f636dd4f72613b31f4985da74ec097fbc2cf30ab2a1c1"
+   }
+  },
+  "table": {
+   "bytes": 4707,
+   "sha256": "91c4a33b0abd650fd48ead74496beb6e8fa02784f1e521286c92f294f2757632",
+   "file": "public/models/hands/models.json"
+  },
+  "record": {
+   "machete": {
+    "triangles": 16464,
+    "boxM": [
+     0.0335,
+     0.6078,
+     0.0885
+    ],
+    "materials": [
+     "machete-steel",
+     "tool-grip-wood",
+     "tool-brass",
+     "tool-copper",
+     "sheath-leather"
+    ],
+    "bytes": 1063340
+   },
+   "sheath": {
+    "triangles": 8432,
+    "boxM": [
+     0.0495,
+     0.5648,
+     0.1078
+    ],
+    "materials": [
+     "sheath-leather",
+     "tool-brass"
+    ],
+    "bytes": 605840
+   },
+   "lantern": {
+    "triangles": 47652,
+    "boxM": [
+     0.2114,
+     0.144,
+     0.3039
+    ],
+    "materials": [
+     "lantern-tin",
+     "tool-brass",
+     "lantern-glass",
+     "rusted-tin"
+    ],
+    "bytes": 2467136
+   },
+   "lantern-flame": {
+    "triangles": 192,
+    "boxM": [
+     0.0168,
+     0.0168,
+     0.0306
+    ],
+    "materials": [
+     "lantern-flame"
+    ]
+   },
+   "maps": {
+    "machete-steel": {
+     "colour": "machete-steel.colour.png",
+     "sizePx": 1024,
+     "bytes": {
+      "colour": 415269
+     },
+     "wornBy": [
+      "machete"
+     ],
+     "reads": "sRGB, 8 bits a channel; the surface's own colour with its wear, no light, shadow, moss or wet in it; row 0 of the file is v = 1; it lies on the faces' own places (TEXCOORD_0 inside one tile) and does not tile; made by rule from the layers of wear in pipeline/blender/hands/tools.json"
+    },
+    "tool-grip-wood": {
+     "colour": "tool-grip-wood.colour.png",
+     "sizePx": 1024,
+     "bytes": {
+      "colour": 516714
+     },
+     "wornBy": [
+      "machete"
+     ],
+     "reads": "sRGB, 8 bits a channel; the surface's own colour with its wear, no light, shadow, moss or wet in it; row 0 of the file is v = 1; it lies on the faces' own places (TEXCOORD_0 inside one tile) and does not tile; made by rule from the layers of wear in pipeline/blender/hands/tools.json"
+    },
+    "tool-brass": {
+     "colour": "tool-brass.colour.png",
+     "sizePx": 256,
+     "bytes": {
+      "colour": 72955
+     },
+     "wornBy": [
+      "machete",
+      "sheath",
+      "lantern"
+     ],
+     "reads": "sRGB, 8 bits a channel; the surface's own colour with its wear, no light, shadow, moss or wet in it; row 0 of the file is v = 1; it lies on the faces' own places (TEXCOORD_0 inside one tile) and does not tile; made by rule from the layers of wear in pipeline/blender/hands/tools.json"
+    },
+    "tool-copper": {
+     "colour": "tool-copper.colour.png",
+     "sizePx": 256,
+     "bytes": {
+      "colour": 74831
+     },
+     "wornBy": [
+      "machete"
+     ],
+     "reads": "sRGB, 8 bits a channel; the surface's own colour with its wear, no light, shadow, moss or wet in it; row 0 of the file is v = 1; it lies on the faces' own places (TEXCOORD_0 inside one tile) and does not tile; made by rule from the layers of wear in pipeline/blender/hands/tools.json"
+    },
+    "sheath-leather": {
+     "colour": "sheath-leather.colour.png",
+     "sizePx": 512,
+     "bytes": {
+      "colour": 244084
+     },
+     "wornBy": [
+      "machete",
+      "sheath"
+     ],
+     "reads": "sRGB, 8 bits a channel; the surface's own colour with its wear, no light, shadow, moss or wet in it; row 0 of the file is v = 1; it lies on the faces' own places (TEXCOORD_0 inside one tile) and does not tile; made by rule from the layers of wear in pipeline/blender/hands/tools.json"
+    },
+    "lantern-tin": {
+     "colour": "lantern-tin.colour.png",
+     "sizePx": 1024,
+     "bytes": {
+      "colour": 881852
+     },
+     "wornBy": [
+      "lantern"
+     ],
+     "reads": "sRGB, 8 bits a channel; the surface's own colour with its wear, no light, shadow, moss or wet in it; row 0 of the file is v = 1; it lies on the faces' own places (TEXCOORD_0 inside one tile) and does not tile; made by rule from the layers of wear in pipeline/blender/hands/tools.json"
+    },
+    "rusted-tin": {
+     "colour": "rusted-tin.colour.png",
+     "sizePx": 512,
+     "bytes": {
+      "colour": 23612
+     },
+     "wornBy": [
+      "lantern"
+     ],
+     "reads": "sRGB, 8 bits a channel; the surface's own colour with its wear, no light, shadow, moss or wet in it; row 0 of the file is v = 1; it lies on the faces' own places (TEXCOORD_0 inside one tile) and does not tile; made by rule from the layers of wear in pipeline/blender/hands/tools.json"
+    }
+   }
+  }
+ }
 }

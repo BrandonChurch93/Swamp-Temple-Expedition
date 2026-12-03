@@ -11,7 +11,7 @@ import type { ToolRow } from '../walk/types.ts';
 import type { WalkSources } from '../walk/sources.ts';
 import { drawing, partOf } from './draw.ts';
 import { HANDS, HAND_NAMES, buildOf, type HandName } from './numbers.ts';
-import { bodyOf, gripPoint, ridePoint } from './places.ts';
+import { bodyOf, gripPoint, kindOf, ridePoint } from './places.ts';
 import { bladeShape, handShapes, handsOf, holding, lanternInHandShape, lanternShape, lightAt, swingShape, swingSpeedMps } from './shapes.ts';
 import { systems } from './systems.ts';
 import { ROOT, Walk, sources, ticksUntil, withLetterHeight } from './testing.ts';
@@ -74,7 +74,7 @@ describe('the drawing of the hands', () => {
     for (const list of a.drawn) expect(faultsOf(list, units)).toEqual([]);
   });
 
-  it('draws the parts that ./parts.json lists and no other: the two hands as built files made by script, every other part a stand-in of the unit of the hands', () => {
+  it('draws the parts that ./parts.json lists and no other: the two hands, the machete, its sheath and the lantern as built files made by script, every other part a stand-in of the unit of the hands', () => {
     const file = JSON.parse(readFileSync(resolve(ROOT, partsOf.folders.hands, partsOf.file), 'utf8')) as { unit: string; parts: { id: string; state: string; method: string; madeOf: { by: string; files: string[]; script?: { branch: string; commit: string; path: string } } }[] };
     expect(file.unit).toBe(partsOf.handsUnit);
     expect(file.unit).toBe(HANDS);
@@ -86,10 +86,14 @@ describe('the drawing of the hands', () => {
     const words = file.parts.filter((p) => p.id === partOf('messages'));
     expect(words.length).toBe(1);
     expect([...drawnParts].sort()).toEqual(file.parts.filter((p) => p.id !== partOf('messages')).map((p) => p.id).sort());
-    // A part is drawn as a built file or as a stand-in, never as both; the hands are the built ones.
-    expect([...models].sort()).toEqual(HAND_NAMES.map((hand) => partOf(hand)).sort());
+    // A part is drawn as a built file or as a stand-in, never as both; the hands are built, and so are the blade, its sheath and the light.
+    const tools = w.world.table.tools.filter((t) => kindOf(w.world, t.id) !== 'plain').map((t) => partOf(t.id));
+    expect(tools.length).toBe(2);
+    const things = [...tools, partOf('sheath')];
+    expect([...models].sort()).toEqual([...HAND_NAMES.map((hand) => partOf(hand)), ...things].sort());
     for (const part of models) expect(standIns.has(part), part).toBe(false);
-    const record = JSON.parse(readFileSync(resolve(ROOT, partsOf.folders.hands, 'model.json'), 'utf8')) as { branch: string; commit: string; scripts: string[] };
+    const whole = JSON.parse(readFileSync(resolve(ROOT, partsOf.folders.hands, 'model.json'), 'utf8')) as { branch: string; commit: string; scripts: string[]; tools: { branch: string; commit: string } };
+    // The hands and the things are takes of their own on the one bake branch: each row names the commit of its own.
     for (const row of file.parts) {
       expect(row.madeOf.files).toContain(`${partsOf.folders.hands}/draw.ts`);
       for (const path of row.madeOf.files) expect(existsSync(resolve(ROOT, path)), path).toBe(true);
@@ -97,9 +101,10 @@ describe('the drawing of the hands', () => {
         // A built row names the script that made it, as the record beside the file has it (addendum 005, rule 56).
         expect(row.state).toBe('built');
         expect(row.madeOf.by).toBe(partsOf.scriptMade);
+        const record = things.includes(row.id) ? whole.tools : whole;
         expect(row.madeOf.script?.branch).toBe(record.branch);
         expect(row.madeOf.script?.commit).toBe(record.commit);
-        expect(record.scripts).toContain(row.madeOf.script?.path);
+        expect(whole.scripts).toContain(row.madeOf.script?.path);
       } else {
         expect(row.state).toBe('stand-in');
         expect(partsOf.madeBy['stand-in']).toContain(row.madeOf.by);
