@@ -6,9 +6,9 @@ One causeway head (`Near left head (wrapped in roots)` of `world/layout.json`, u
 
 | File | What it is | Bytes | sha256 |
 |---|---|---|---|
-| `public/models/causeway/head-wrapped-in-roots.glb` | the model the site ships: the stone and the roots (with the trunk) as two meshes, each with its own tangent normal map inside (WebP, 2048 px for the stone's marks and 2048 px for the roots' bark, OpenGL, green up), one UV set, tangents, vertex colour (red moss, green wet, blue how open a point lies) | 9847876 | `6be5713399a3e0496f9c7845b56a228a07b19cf267e8f7c40b655d91d8f6a6e0` |
-| `pipeline/blender/causeway/sample/maps/head-wrapped-in-roots.height.png` | the stone's height map, 2048 px, 16 bit grey: beside the scripts, not shipped, read by nothing today | 3273297 | `51a71d23d8e3a9219421ba164e616a64cba018e9a4a6ce6aa3eb93b03faac086` |
-| `src/scenes/causeway/sample/model.json` | the table of the made model, written by the bake, read by the scene's code and its test | 923 | `1b8ad84875568a15c828a953841283167943bac44864ad192aa4445cba600300` |
+| `public/models/causeway/head-wrapped-in-roots.glb` | the model the site ships: the stone and the roots (with the trunk) as two meshes, each with its own tangent normal map inside (WebP, 2048 px for the stone's marks and 2048 px for the roots' bark, OpenGL, green up), one UV set, tangents, vertex colour (red moss, green wet, blue how open a point lies) | 9892624 | `c641740a48cf50b215d701aa36d6b4bd5a46c9a6bb53f582d3dc36673b826174` |
+| `pipeline/blender/causeway/sample/maps/head-wrapped-in-roots.height.png` | the stone's height map, 2048 px, 16 bit grey: beside the scripts, not shipped, read by nothing today | 3281378 | `8afa5616a5401c4252b48c0b3b07081dc581127334afd1bfe9bf5a87ea245fb4` |
+| `src/scenes/causeway/sample/model.json` | the table of the made model, written by the bake, read by the scene's code and its test | 925 | `c22b9e76bc56a8a11a155f73795ff16b2bde16979358f33d6c288864f279dada` |
 
 ## The tool
 
@@ -16,7 +16,7 @@ Blender 4.5.17 LTS for Linux, headless, unpacked under `.tools/` (git ignores it
 
 ## The scripts
 
-The scripts import Blender's module, so they are not on this branch. They live on the branch `agent/hero-bake`, which is never merged into `main`, at the commit `fa2af24`, under `pipeline/blender/causeway/sample/`: `sculpt_head.py` (the run), `form.py` (the stone as a field of distances: the block, the band, the face cut in planes, the ears, the joints, the wear), `roots.py` (the trunk on the crown and the roots as one field of distances: each root begins on the trunk and is laid by the seed down over the stone, out over the plinth, down its side and on over the platform, where it goes in; they taper, fork, fuse where they meet and lie flattened on what they grip; kept off one eye, the nose and the mouth), `bake.py` (the lighter copies, their UV, the stone's normal and height maps baked from the fine form, the bark's normal map baked from the full roots, the vertex colour, the `.glb`).
+The scripts import Blender's module, so they are not on this branch. They live on the branch `agent/hero-bake`, which is never merged into `main`, at the commit `3a69acb`, under `pipeline/blender/causeway/sample/`: `sculpt_head.py` (the run), `form.py` (the stone as a field of distances: the block, the band, the face cut in planes, the ears, the joints, the wear), `roots.py` (the trunk on the crown and the roots as one field of distances: each root begins on the trunk and is laid by the seed down over the stone, out over the plinth, down its side and on over the platform, where it goes in; they taper, fork, fuse where they meet and lie flattened on what they grip; kept off one eye, the nose and the mouth), `bake.py` (the lighter copies, their UV, the stone's normal and height maps baked from the fine form, the bark's normal map baked from the full roots, the vertex colour, the `.glb`).
 
 ## The inputs
 
@@ -32,19 +32,19 @@ From the root of this branch's tree, with the bake branch checked out beside it 
 ```
 python3 pipeline/blender/causeway/sample/measure_sheet.py
 python3 pipeline/blender/causeway/sample/measure_root_colour.py
-.tools/blender-4.5.17-linux-x64/blender -b --python ../ste-bake/pipeline/blender/causeway/sample/sculpt_head.py -- --repo "$PWD" --out out/work/hero/looks --name head.v58 --fine --roots --export --record out/work/hero/looks/head.v58.model.json
-cp out/work/hero/looks/head.v58.glb public/models/causeway/head-wrapped-in-roots.glb
-cp out/work/hero/looks/head.v58.height.png pipeline/blender/causeway/sample/maps/head-wrapped-in-roots.height.png
-cp out/work/hero/looks/head.v58.model.json src/scenes/causeway/sample/model.json
+.tools/blender-4.5.17-linux-x64/blender -b --python ../ste-bake/pipeline/blender/causeway/sample/sculpt_head.py -- --repo "$PWD" --out out/work/hero/looks --name head.v63 --fine --roots --export --record out/work/hero/looks/head.v63.model.json
+cp out/work/hero/looks/head.v63.glb public/models/causeway/head-wrapped-in-roots.glb
+cp out/work/hero/looks/head.v63.height.png pipeline/blender/causeway/sample/maps/head-wrapped-in-roots.height.png
+cp out/work/hero/looks/head.v63.model.json src/scenes/causeway/sample/model.json
 ```
 
-The fine form is cut at 0.007 m a cell; the stone ships as 90000 triangles, the roots as 55437.
+The fine form is cut at 0.007 m a cell; the stone ships as 90000 triangles, the roots as 55460.
 
 ## Takes, and why this one is kept
 
-Each run of the script is a take; this is run `head.v58`. It is kept because it is the newest: each earlier run was looked at beside the sheet, unmarked, and its differences were mended in the script or in the numbers. The looks under `looks/` are working looks at shapes from Blender, never the world's own frame.
+Each run of the script is a take; this is run `head.v63`. It is kept because it is the newest: each earlier run was looked at beside the sheet, unmarked, and its differences were mended in the script or in the numbers. The looks under `looks/` are working looks at shapes from Blender, never the world's own frame.
 
-Four takes were looked at and not kept, and none was shipped: run `head.v43` (the roots tapering harder to the foot: the thick root down the temple became two thin ones and a net of thin roots lay over the face again), run `head.v48` (one fork a root at most: the seed then laid the roots anew, and more thin roots crossed the face than in `head.v47`), run `head.v52` (the buttresses under the trunk as fins: they read as flat-cut stubs) and run `head.v57` (deeper bark on 64000 triangles of wood: the file came out at 10,760,776 bytes, over the size the site may ship).
+Eight takes were looked at and not kept, and none was shipped: run `head.v43` (the roots tapering harder to the foot: the thick root down the temple became two thin ones and a net of thin roots lay over the face again), run `head.v48` (one fork a root at most: the seed then laid the roots anew, and more thin roots crossed the face than in `head.v47`), run `head.v52` (the buttresses under the trunk as fins: they read as flat-cut stubs), run `head.v57` (deeper bark on 64000 triangles of wood: the file came out at 10,760,776 bytes, over the size the site may ship), run `head.v59` (the broader block with more air round the field: the bake then took the field's top for the head's height and the band lost half its high moss; mended on the bake branch in `0cfe98b`), run `head.v60` (the same numbers with that mend: the outline three quarters on was 0.797 of the height against the sheet's 0.851), run `head.v61` (a squarer and deeper block: its back stood 0.11 m past the layout's box and past the plinth's edge) and run `head.v62`, stopped before its end (in v59 to v62 the ears, which were set to the side of the layout's box, lay buried in the broader block; mended on the bake branch for `head.v63`).
 
 ## Whether a second run gives the same bytes
 
@@ -52,4 +52,4 @@ UNKNOWN: the same script, numbers and seed give the same form, but a second run 
 
 ## The date
 
-Dec 3, 2026, 2:26 PM MT, by the clock of the machine that baked it.
+Dec 3, 2026, 3:28 PM MT, by the clock of the machine that baked it.

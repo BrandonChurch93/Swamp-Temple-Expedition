@@ -6,8 +6,8 @@
  "layoutSolidNote": "The solid of world/layout.json whose box the head fills: its place, size and turn are read there by code. The config has no key that names it (named to the lead).",
  "numbers": {
   "gridMarginM": {
-   "v": 0.06,
-   "note": "Starting number. Air kept round the box when the field is made."
+   "v": 0.16,
+   "note": "Starting number. Air kept round the box when the field is made. 0.06 until v58; wider since v59, whose block and ears pass the layout's box sideways."
   },
   "voxelM": {
    "v": 0.012,
@@ -25,34 +25,34 @@
    "v": [
     [
      0,
-     0.84
+     0.92
     ],
     [
      0.1,
-     0.89
+     0.97
     ],
     [
      0.3,
-     0.93
+     1.015
     ],
     [
      0.5,
-     0.935
+     1.022
     ],
     [
      0.7,
-     0.93
+     1.015
     ],
     [
      0.85,
-     0.9
+     0.985
     ],
     [
      1,
-     0.84
+     0.92
     ]
    ],
-   "note": "Starting number, STATED by eye from the sheet: [height, half width] of the block without ears."
+   "note": "Starting number: [height, half width] of the block without ears, as a share of half the layout's box. Since v59 set from a measure: the outline of stone and roots over the rows of the face, seen three quarters on, is 0.85 of the stone's height on the sheet (measured.sheetWidthOverHeight) and was 0.74 on the mesh of v58 turned 35 degrees (measure_outline.py); the block is widened and squared to close that. Over 1 the block passes the layout's box sideways (the manager's ruling of Dec 3: a dressed shape may pass the layout's rough solid so long as the walker's path stays clear); it stays on the plinth."
   },
   "faceDepth": {
    "v": [
@@ -87,18 +87,18 @@
    "v": [
     [
      0,
-     0.37
+     0.39
     ],
     [
      0.3,
-     0.39
+     0.42
     ],
     [
      1,
-     0.39
+     0.42
     ]
    ],
-   "note": "Starting number, STATED: [height, depth behind the block's axis]. The sheet does not show the back."
+   "note": "Starting number, STATED: [height, depth behind the block's axis]. The sheet does not show the back. Deeper since v63 (0.37, 0.39, 0.39 until v60), so far that the band's back still stands on the plinth: the outline three quarters on was short of the sheet's (measure_outline.py)."
   },
   "backDepthAtWidest": {
    "v": 0.42,
@@ -113,12 +113,12 @@
    "note": "Starting number. How soft the edge of a course is."
   },
   "cornerPowerFront": {
-   "v": 3.8,
-   "note": "Starting number. How square the block is seen from above, before the axis (2 round, more squarer)."
+   "v": 7.5,
+   "note": "Starting number. How square the block is seen from above, before the axis (2 round, more squarer). Squarer since v63 (4.6 and 5.0 in v60, 3.8 and 4.0 until v58): on the sheet the block shows a corner between face and side, and the outline three quarters on was short of the sheet's (measure_outline.py)."
   },
   "cornerPowerBack": {
-   "v": 4.0,
-   "note": "Starting number. The same behind the axis."
+   "v": 8.5,
+   "note": "Starting number. The same behind the axis. Squarer since v63 (4.6 and 5.0 in v60, 3.8 and 4.0 until v58): on the sheet the block shows a corner between face and side, and the outline three quarters on was short of the sheet's (measure_outline.py)."
   },
   "eyeZ": {
    "v": 0.585,
@@ -147,6 +147,10 @@
   "discProudM": {
    "v": 0.02,
    "note": "Starting number."
+  },
+  "earProudM": {
+   "v": 0.06,
+   "note": "Starting number. How far the ear, with its spool, stands off the block's own side at the ear's height, in metres. Until v58 the ear reached the side of the layout's box, which stood 0.06 m off the block's side as it then was; v59 to v61 broadened the block and buried the ear in it."
   },
   "discThickM": {
    "v": 0.06,
@@ -571,8 +575,8 @@
    "note": "Starting number."
   },
   "fitToleranceM": {
-   "v": 0.03,
-   "note": "Starting number. How far the model's stone may stand outside or short of the layout's box, in metres (the test beside the scene's code)."
+   "v": 0.12,
+   "note": "Starting number. How far the model's stone may stand outside or short of the layout's box, in metres (the test beside the scene's code). 0.03 until v58; since v59 the block is as broad as the sheet's and its ears pass the box sideways (the manager's ruling of Dec 3: a dressed shape may pass the layout's rough solid so long as the walker's path stays clear)."
   },
   "edgeWornM": {
    "v": 0.012,
@@ -594,7 +598,7 @@
    "note": "Starting number, STATED from the sheet by eye, held beside it. How far the cheek's plane falls back for each metre sideways."
   },
   "faceFlatHalfM": {
-   "v": 0.24,
+   "v": 0.265,
    "note": "Starting number, STATED from the sheet by eye, held beside it. Half the width of the flat middle of the face."
   },
   "browArch": {
@@ -651,11 +655,11 @@
    "note": "Starting number, STATED from the sheet by eye, held beside it."
   },
   "socketOuterM": {
-   "v": 0.82,
+   "v": 0.895,
    "note": "Starting number, STATED from the sheet by eye, held beside it. Where the hollow's wall toward the temple ends."
   },
   "eyeXM": {
-   "v": 0.415,
+   "v": 0.45,
    "note": "Starting number, STATED from the sheet by eye, held beside it. The eye's middle, metres from the middle of the face."
   },
   "lidOuterM": {
@@ -783,11 +787,11 @@
    "note": "Starting number, STATED from the sheet by eye, held beside it."
   },
   "muzzleHalfM": {
-   "v": 0.3,
+   "v": 0.325,
    "note": "Starting number, STATED from the sheet by eye, held beside it."
   },
   "lipHalfM": {
-   "v": 0.355,
+   "v": 0.385,
    "note": "Starting number, STATED from the sheet by eye, held beside it. Half the mouth's width."
   },
   "lipTaperPower": {
@@ -1572,6 +1576,19 @@
     550
    ],
    "note": "Starting number, STATED by eye from the sheet: columns from and to, rows from and to, of a window on the bare stone beside that root. Its median colour is read by measure_root_colour.py."
+  },
+  "outlineTurnsDeg": {
+   "v": [
+    0,
+    25,
+    35,
+    45
+   ],
+   "note": "Starting number, STATED: the turns about the upright axis, in degrees, at which measure_outline.py reads the outline of the mesh. The sheet has one view, three quarters on; its own turn is UNKNOWN (between 25 and 45 by eye)."
+  },
+  "outlineSlices": {
+   "v": 40,
+   "note": "Starting number. A count: the slices of height over sheet.widthRows in which measure_outline.py reads the mesh's width."
   }
  },
  "measured": {
