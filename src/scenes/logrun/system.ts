@@ -14,6 +14,7 @@ import { areaOf, boundsOf, boxBetween, follow, groundOf, grown, report, slotAt, 
 
 import { inSceneForm } from './takes.ts';
 import type { ReachOf } from '../reach.ts';
+import { BY_WALKER, KIND } from './words.ts';
 export const UNIT = 'logrun';
 
 /** The slot of the log run: the state of the table it last saw, the logs that lie fallen (their places in the layout's order), and whether the rest hang dead. */
@@ -70,7 +71,7 @@ export const mechanism: Mechanism<LogRunSlot> = {
     const rope = ropeAct(world.table, world.sources);
     const area = areaOf(world.sources, UNIT);
     let next = slot;
-    if (row.area === area.id && row.by === 'walker' && row.verb === rope.verb && row.thing === rope.thing) next = withLogDown(next, logsOf(world.sources).length);
+    if (row.area === area.id && row.by === BY_WALKER && row.verb === rope.verb && row.thing === rope.thing) next = withLogDown(next, logsOf(world.sources).length);
     const last = world.table.areas[world.table.areas.length - 1]?.area;
     const dead = stateRow(world.table, row.to)?.area === last;
     return dead === next.dead ? next : { ...next, dead };
@@ -99,7 +100,7 @@ export function placesOf(sources: WalkSources, table: WalkTable): Place[] {
   const area = areaOf(sources, UNIT);
   const b = boundsOf(area);
   const rows = allSetBacks(table).filter((r) => area.obstacles.some((o) => o.name === r.id));
-  const piers = area.solids.filter((s) => s.kind === 'pillar' && s.size !== undefined);
+  const piers = area.solids.filter((s) => s.kind === KIND.pillar && s.size !== undefined);
   if (rows.length === 0 || piers.length === 0) throw new Error('The log run: the table has no set-back for it, or world/layout.json no pier.');
   const pierFarZ = Math.min(...piers.map((s) => s.centre[2] - s.size![2] / 2));
   const places: Place[] = [];
@@ -110,7 +111,7 @@ export function placesOf(sources: WalkSources, table: WalkTable): Place[] {
     places.push({ state: row.to, shape: span(area, b.max[2], row.point[2] + out) });
     for (const beside of row.obstacle) {
       places.push({ state: beside, shape: span(area, b.max[2], pierFarZ) });
-      for (const act of actsFrom(table, beside)) if (act.by === 'walker' && act.thing === undefined && !row.obstacle.includes(act.to)) pasts.add(act.to);
+      for (const act of actsFrom(table, beside)) if (act.by === BY_WALKER && act.thing === undefined && !row.obstacle.includes(act.to)) pasts.add(act.to);
     }
   }
   for (const past of pasts) places.push({ state: past, shape: span(area, pierFarZ, b.min[2]) });
