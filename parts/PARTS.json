@@ -1,0 +1,67 @@
+{
+  "about": "Every part of the world: one thing that can be built on its own (kit/00-README.md, Vocabulary), with its unit, its state, its files and their hashes (kit/03-METHOD.md, The parts register and fallback chain; kit/05-ARCHITECTURE.md, Placeholders). Nothing is removed from it. A part is more than a model: every mechanism, every action of a creature, every grip, every pick-up message, every shot of the performer and every sound is a part with a row (kit/03-METHOD.md, the same section).",
+  "started": "Dec 2, 2026, 6:29 PM MT, by the Builder in Phase 0, step 15: every unit of `units` in config/showcase.json, and no parts. Phase 2, step 8, fills it with every part as stand-in (kit/08-BUILD-ORDER.md).",
+  "states": [
+    "stand-in",
+    "built",
+    "fallback"
+  ],
+  "marks": {
+    "sample": "A part built in Phase 3 for the frames of Review stop 1 carries this mark until its unit has finished it in Phase 4 (kit/05-ARCHITECTURE.md, Folders)."
+  },
+  "row": {
+    "id": "the part's own id, never used twice",
+    "name": "what it is, in plain words",
+    "usedBy": "the other units that use the part, if any; the unit that owns it is the one it is listed under",
+    "state": "one of `states`",
+    "mark": "`sample`, or null",
+    "files": "the part's files, each as {path, sha256}",
+    "standInSha256": "the sha256 of each of its stand-in files, by path, kept when the part stops being a stand-in: the parts check passes only when the hash has changed since",
+    "light": "for a part that is a source of light: its group in `look.lightGroups`; else null",
+    "fallback": "for a part in state `fallback`: which named fallback of the kit was taken, and where it is logged; else null"
+  },
+  "units": {
+    "landing": {
+      "parts": []
+    },
+    "boardwalk": {
+      "parts": []
+    },
+    "crossing": {
+      "parts": []
+    },
+    "causeway": {
+      "parts": []
+    },
+    "gate": {
+      "parts": []
+    },
+    "logrun": {
+      "parts": []
+    },
+    "roots": {
+      "parts": []
+    },
+    "flooded": {
+      "parts": []
+    },
+    "sideroom": {
+      "parts": []
+    },
+    "heart": {
+      "parts": []
+    },
+    "escape": {
+      "parts": []
+    },
+    "alligator": {
+      "parts": []
+    },
+    "spider": {
+      "parts": []
+    },
+    "hands": {
+      "parts": []
+    }
+  }
+}
