@@ -715,7 +715,12 @@
         "S10",
         "T-I"
       ],
-      "pending": []
+      "pending": [],
+      "build": {
+        "note": "The flooded room's own numbers (src/scenes/flooded/). Each the build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of the far scenes.",
+        "doorSinkSeconds": 2,
+        "doorSinkSecondsNote": "The seconds the far door and the head it carries take to sink by the whole of the travel world/layout.json gives them (2.6 m down), from the tick the last catch holds; the door stops the body until it is wholly down. The kit and the layout give the travel and no time; 2 s is that travel at the walking speed of the config. The build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/flooded/ (Dec 3, 2026)."
+      }
     },
     "sideroom": {
       "name": "The side room",
@@ -752,7 +757,9 @@
       "build": {
         "note": "The escape's own numbers (src/scenes/escape/). Each the build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of the far scenes.",
         "boatSpeedMps": 1.3,
-        "boatSpeedMpsNote": "The speed at which the wave carries the flat boat off along its line of world/layout.json, in metres a second, from the tick the walker boards it. The kit and the layout give the line and no speed; this is the walking speed of the config, so that the line of 34.8 m takes about 27 s. The build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/escape/ (Dec 3, 2026)."
+        "boatSpeedMpsNote": "The speed at which the wave carries the flat boat off along its line of world/layout.json, in metres a second, from the tick the walker boards it. The kit and the layout give the line and no speed; this is the walking speed of the config, so that the line of 34.8 m takes about 27 s. The build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/escape/ (Dec 3, 2026).",
+        "blockFallSeconds": 1.2,
+        "blockFallSecondsNote": "The seconds the falling blocks of the hall of roots take for the whole of the travel world/layout.json gives them (6.5 m down), from the tick the walker comes into the hall on the way out. The kit and the layout give the travel and no time; a free fall over that drop takes about 1.15 s. The build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/escape/ (Dec 3, 2026)."
       }
     },
     "alligator": {

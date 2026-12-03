@@ -6,11 +6,12 @@ import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import type { DrawList } from '../../core/draw.ts';
 import { readWalkSources } from '../../walk/sources-node.ts';
-import { makeWorld } from '../../walk/state.ts';
+import type { WorldState } from '../../walk/contract.ts';
+import { makeState, makeWorld, slotOf, stepState, stillInputs } from '../../walk/state.ts';
 import { areaOf, groundOf, routeAreas, slotAt, statesOf, walkedInto, wayTo, type Mechanism } from '../logrun/blockout.ts';
 import { drawnFaults, floorWorld, frameFaults, partsFaults, reportFaults, walkFaults, withOneMoved, withoutFloorAt, type Moved } from '../logrun/checks.ts';
 import { drawing } from './draw.ts';
-import { mechanism, reachOf, ringsOf, sinkersOf, system, UNIT, type FloodedSlot } from './system.ts';
+import { down as wholly, mechanism, reachOf, ringsOf, sinkersOf, sunkBy, system, UNIT, type FloodedSlot } from './system.ts';
 
 const ROOT = resolve(__dirname, '../../..');
 const sources = readWalkSources(ROOT);
@@ -20,7 +21,7 @@ const area = areaOf(sources, UNIT);
 const sinkers = sinkersOf(sources, world.table);
 /** Where the layout has the things that sink once they are down: each by its own travel. */
 const down: Record<string, Moved> = Object.fromEntries(sinkers.map((t) => [t.part, { size: t.solid.size!, p: t.solid.centre.map((v, i) => v + t.solid.travel![i]) }]));
-const sunkSlot: FloodedSlot = { ...mechanism.rest(world), sunk: true };
+const sunkSlot: FloodedSlot = { ...mechanism.rest(world), sunk: true, share: 1 };
 
 describe('the flooded room, drawn', () => {
   it('draws every thing of the layout at its size and place, and the far door and its head sunk by the layout\'s travel once they are down', () => {
@@ -103,6 +104,57 @@ describe('the far door', () => {
   it('fails on a broken copy: a mechanism that takes no row of the table, and one that sinks the door at the first pull', () => {
     expect(doorFaults({ ...mechanism, on: (slot) => slot })).not.toEqual([]);
     expect(doorFaults({ ...mechanism, on: (slot, row) => (row.thing === undefined ? slot : { ...slot, sunk: true }) })).not.toEqual([]);
+  });
+});
+
+describe('the far door on its way down', () => {
+  const rows = world.table.areas.find((a) => a.area === area.id)!.acts;
+  const rings = ringsOf(sources, world.table);
+  const rights = rows.filter((r) => r.turn === 'right' && rings.some((x) => x.verb === r.verb && x.thing === r.thing));
+  const lastPull = rights[rights.length - 1];
+  const seconds = (sources.config.units as unknown as Record<string, { build: { doorSinkSeconds: number } }>)[UNIT].build.doorSinkSeconds;
+  const hz = sources.config.clock.tickHz;
+  const door = sinkers.find((t) => t.solid.kind !== 'statue')!;
+  /** The slot of a walker who stood in the state the last right pull is made from, after that pull. */
+  const pulled = (): FloodedSlot => ({ ...mechanism.on(slotAt(mechanism, world, seed, lastPull.from), lastPull, world), at: lastPull.to });
+  /** The ticks a resting walker waits until the door is wholly down, from a slot; and what was wrong on the way. */
+  function wayDown(from: FloodedSlot): { ticks: number; faults: string[] } {
+    const base = makeState(world, seed, UNIT);
+    const stop = area.path[area.path.length - 2].p;
+    let s = { ...base, walker: { ...base.walker, rig: { ...base.walker.rig, p: [...stop] }, feet: [...stop], table: { ...base.walker.table, at: lastPull.to } }, slots: { ...base.slots, [UNIT]: from } } as unknown as WorldState;
+    const faults: string[] = [];
+    let ticks = 0;
+    let last = sunkBy(slotOf<FloodedSlot>(s, UNIT), door)[1];
+    while (!wholly(slotOf<FloodedSlot>(s, UNIT)) && ticks < 100 * hz) {
+      if (system.moving!(slotOf<FloodedSlot>(s, UNIT), s.tick, world).shapes.length === 0) faults.push(`tick ${ticks}: the door does not stop the body, and is not down`);
+      s = stepState(world, s, stillInputs(world)).state;
+      ticks += 1;
+      const by = sunkBy(slotOf<FloodedSlot>(s, UNIT), door)[1];
+      if (!(by < last)) faults.push(`tick ${ticks}: the door did not go on down (${last} to ${by})`);
+      if (Math.abs(by - last) > Math.abs(door.solid.travel![1]) / (seconds * hz) + 1e-9) faults.push(`tick ${ticks}: the door went ${Math.abs(by - last)} m in a tick`);
+      last = by;
+    }
+    if (Math.abs(last - door.solid.travel![1]) > 1e-9) faults.push(`the door ends ${last} m from its place, and the layout's travel is ${door.solid.travel![1]}`);
+    if (system.moving!(slotOf<FloodedSlot>(s, UNIT), s.tick, world).shapes.length !== 0) faults.push('the door still stops the body when it is down');
+    return { ticks, faults };
+  }
+  it('starts down at the last right pull and takes the seconds of the config for the whole of the layout\'s travel, stopping the body until it is wholly down', () => {
+    expect(seconds).toBeGreaterThan(0);
+    expect(pulled()).toMatchObject({ sunk: true, share: 0 });
+    const walked = wayDown(pulled());
+    expect(walked.faults).toEqual([]);
+    expect(walked.ticks).toBe(Math.round(seconds * hz));
+    // A slot made at a state after the pull (a preset, a set-back) has the door down.
+    expect(wholly(slotAt(mechanism, world, seed, lastPull.to))).toBe(true);
+  });
+  it('fails on a broken copy: a door that is down at once, as the blockout had it, and one that never goes down', () => {
+    expect(wayDown({ ...pulled(), share: 1 }).ticks).not.toBe(Math.round(seconds * hz));
+    const never: typeof system = { ...system, step: (slot, tick) => ({ ...system.step(slot, tick), share: 0 }) };
+    const stuck = makeWorld(sources, [never]);
+    let s = { ...makeState(stuck, seed, UNIT) } as WorldState;
+    s = { ...s, walker: { ...s.walker, table: { ...s.walker.table, at: lastPull.to } }, slots: { ...s.slots, [UNIT]: pulled() } } as unknown as WorldState;
+    for (let i = 0; i < 2 * Math.round(seconds * hz); i += 1) s = stepState(stuck, s, stillInputs(stuck)).state;
+    expect(wholly(slotOf<FloodedSlot>(s, UNIT))).toBe(false);
   });
 });
 
