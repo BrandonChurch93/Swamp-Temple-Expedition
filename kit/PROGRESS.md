@@ -577,11 +577,11 @@ Every agent goes here when it starts (AGENTS.md, Working rules). Each works on a
 | `sound_builder` | Dec 2, 2026, 11:54 PM MT | none | `agent/sound` | The one buyer of sound; merged at `f4e0fc4` | stopped; waits for the brief on Review stop 2 |
 | `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | 1:35 PM MT | `agent/scenes-near` | Quality team: `boardwalk` beside `LOOK`: cut stubs in the frame, moss from its limbs | working; take 31 `8a7bff8` (green with look `a1f1a92`) offered for batch 13; the switch waits |
 | `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | 1:35 PM MT | `agent/scenes-far` | The sheet kept at the log run's gate; the slow mover's lane | working; `3ea0792` (green in walk's run of the three) for batch 13; `6c1c036` under test |
-| `hands_builder` | Dec 3, 2026, 2:35 AM MT | 1:35 PM MT | `agent/hands`; bake `agent/hands-bake` | Both hands, the machete and the lantern by Blender script; a lighter reading test | working; `1b73005` in batch 12; `7669d0c` (under test) for batch 13 |
-| `creatures_builder` | Dec 3, 2026, 2:35 AM MT | 1:35 PM MT | `agent/creatures` | The alligator beside `T-F`: legs, plates, trunk, eye, folds; its hand-in on batch 12's head; then the spider | working; `393cdea` not green (the hands' three tests); merges `2e497ef` |
+| `hands_builder` | Dec 3, 2026, 2:35 AM MT | 1:35 PM MT | `agent/hands`; bake `agent/hands-bake` | Both hands, the machete and the lantern by Blender script | working; `652ef91` (the lighter test) ready for batch 12; `49fe967` (green without the look) for batch 13 |
+| `creatures_builder` | Dec 3, 2026, 2:35 AM MT | 1:35 PM MT | `agent/creatures` | The alligator beside `T-F`: legs, plates, trunk, eye, folds; its hand-in on batch 12's head; then the spider | working; `641d3e9` on `2e497ef`: green, the hands' reading test not run |
 | `perform_builder` | Dec 3, 2026, 3:45 AM MT | 1:35 PM MT | `agent/perform` | The dressed alligator's skin against the walker in the take's report, with creatures | working; `beaba7b` (green in walk's run of the three) for batch 13 |
 | `look_builder` | Dec 3, 2026, 7:46 AM MT | 1:35 PM MT | `agent/look` | Quality team: light, fog, shafts, water, grade and surfaces at `boardwalk.look` beside `LOOK` | working; `3ba8172` (green) for batch 13; next: stronger shafts, darker roots on the head |
-| `hero_builder` | Dec 3, 2026, 8:18 AM MT | 1:35 PM MT | `agent/hero` | Quality team: one causeway head with its roots by Blender script from `T-G` | working; v25 `b1e1c25` in batch 12; v45 `fbb2810` (green) for batch 13; v47 `a03922f` under test |
+| `hero_builder` | Dec 3, 2026, 8:18 AM MT | 1:35 PM MT | `agent/hero` | Quality team: one causeway head with its roots by Blender script from `T-G` | working; v25 `b1e1c25` in batch 12; v47 `a03922f` (green) for batch 13 |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts that import `bpy`; never merged into `main` (addendum 004, rule 13), read from the branch.
 - Bake branches (`bpy`), never merged, read from the branch: `agent/scenes-near-bake` `7e8699e`, `agent/creatures-bake` `470ccc2`, `agent/hero-bake` `fff6947`, `agent/hands-bake` `c813625`.
@@ -1062,6 +1062,8 @@ none
 - Dec 3, 2026, 12:52 PM MT: MEASURED by `engine_builder`: no tick of the alligator's path shows it at the right of the deck's end from `LOOK`'s camera; it dives before the end. Tick 348 stands until the lead's ruling.
 - Dec 3, 2026, 12:52 PM MT: the manager's mail `1fd49b15` went at 12:44 PM MT: batch 12 on its branch, the deciding run, the engine's finding, the faults, the disk. `hands_builder` lightens its reading test for batch 12.
 - Dec 3, 2026, 12:52 PM MT: green by their builders' runs (STATED): walk `7c6e518` with far `3ea0792` and perform `beaba7b`, the look's `3ba8172`, the head's v45 `fbb2810`, near's take 31 `8a7bff8`, the hands' `1b73005` alone. The status follows.
+- Dec 3, 2026, 1:00 PM MT: compaction, the eightieth. The check of the approved pictures passed, 26 of 26. A note to `scenes_near_builder`, four logged lines and twenty files shared with Brandon stood before the reading: a fault.
+- Dec 3, 2026, 1:00 PM MT: green by their builders' runs (STATED): the head's v47 `a03922f`; the hands' `49fe967` without the look. The hands' lighter reading test `652ef91` stands ready for batch 12. The status follows.
 
 ## From planning (Dec 1, 2026)
 
