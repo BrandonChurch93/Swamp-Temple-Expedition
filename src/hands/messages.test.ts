@@ -545,7 +545,7 @@ describe('the words at the way forward that is shut', () => {
       for (const s of solids) { const part = insideSolid(eyes, p, s); expect(part === null || part[0] <= 0, `${m.id} behind or in "${s.name}"`).toBe(true); }
     }
   };
-  /** Two lines in his view: one over the other with a line's step between, or side by side; never nearer. */
+  /** Two lines of the shut way in his view: one over the other with a line's step between, wherever they stand across his view. */
   const apartInView = (w: Walk, a: Message, b: Message): ReturnType<typeof linesApart> => {
     // A line's step is as large in his view as at reading distance: it shrinks with the nearer line's letters.
     const stepM = (letterHeightOf(w.world) + buildOf(w.world).wordsLineGapM) * (Math.min(a.letterHeightM, b.letterHeightM) / letterHeightOf(w.world));
@@ -555,7 +555,9 @@ describe('the words at the way forward that is shut', () => {
     const plan = (m: Message): number => Math.hypot((m.at as Vec3)[0] - eyes[0], (m.at as Vec3)[2] - eyes[2]);
     const [nearer, farther] = plan(a) <= plan(b) ? [a, b] : [b, a];
     const upM = (((farther.at as Vec3)[1] - eyes[1]) * plan(nearer)) / plan(farther) - ((nearer.at as Vec3)[1] - eyes[1]);
-    expect(now.acrossM < now.sideBySideM && Math.abs(upM) < stepM - 1e-9, `${a.id} and ${b.id}: ${now.acrossM} m across, ${upM} m up`).toBe(false);
+    // One over the other in every pair, also where they would stand side by side (the lead's ruling of Dec 3, 2026,
+    // 6:51 AM MT: with empty rows between): the two share no row of his view. The built page reads the same from its pixels (tests/hands/reading.test.mjs).
+    expect(Math.abs(upM) < stepM - 1e-9, `${a.id} and ${b.id}: ${now.acrossM} m across, ${upM} m up, a step is ${stepM} m`).toBe(false);
     return now;
   };
 
@@ -687,7 +689,7 @@ describe('the words at the way forward that is shut', () => {
     expect(shown(both)).toEqual([]);
   });
 
-  it('stand apart in every pair, one over the other with a line\'s step between or side by side: dropped with left behind, dropped with dropped, and clear of every solid', () => {
+  it('stand one over the other in every pair, a line\'s step between, also where they would stand side by side: dropped with left behind, dropped with dropped, and clear of every solid', () => {
     const way = shutWay(new Walk().world) as { from: string; wants: string[] };
     const [first, second] = items;
     /** A point of the floor's air before the solid, a part of its width off its middle, where a hand lets a thing go. */
@@ -714,7 +716,7 @@ describe('the words at the way forward that is shut', () => {
     expect(shutLines(one).map((m) => m.id).sort()).toEqual([`${first.thing}.dropped.shutWay`, `${second.thing}.leftBehind`].sort());
     expect(message(one, `${second.thing}.leftBehind`).at).toEqual(stood);
     const mixed = apartInView(one, message(one, `${first.thing}.dropped.shutWay`), message(one, `${second.thing}.leftBehind`));
-    // Nearer than reading distance the lines are shorter in the world: the two stand one over the other or side by side, never nearer (apartInView).
+    // Nearer than reading distance the lines are shorter in the world: the two stand one over the other, a step of that size between (apartInView).
     expect(mixed.acrossM < mixed.sideBySideM ? Math.abs(mixed.upM) : mixed.acrossM).toBeGreaterThan(0);
     for (const m of shutLines(one)) clearOfSolids(one, m);
 

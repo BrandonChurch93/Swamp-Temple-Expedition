@@ -321,13 +321,15 @@ export function wordsOf(world: World, table: Walker, things: Record<string, Thin
     const stand = [...messages, ...(anew ? before.filter((m) => m.id !== id && !messages.some((now) => now.id === m.id)) : [])].filter((m) => m.floats === 'shut way' && m.showing && m.at !== null);
     // The step between the lines keeps its size in his view as their letters do: a line over others starts from the
     // lowest row that stands and is lifted from there, a step at a time, so that it sinks toward that row as he comes near.
+    // It stands over every line that stands, also over one it would stand beside (the lead's ruling of
+    // Dec 3, 2026, 6:51 AM MT: one over the other with empty rows between, in every pair): two lines of the shut way never share a row.
     const low = Math.min(...stand.map((m) => (m.at as Vec3)[1]));
     if (low < at[1]) at = [at[0], low, at[2]];
     const probe = (p: Vec3): Message => ({ id, row: id, thing, text, floats: 'shut way', at: p, letterHeightM: heightAt(p), showing: true, why: '' });
     // The step between two lines is as large in his view as at reading distance: it shrinks with the nearer of the two.
     const stepTo = (m: Message, p: Vec3): number => lineStepM * Math.min(shareOf(m.at as Vec3), shareOf(p));
     for (let pass = 0; pass < numbers.readDistanceM / letterM; pass += 1) {
-      const near = stand.find((m) => linesApart(world, m, probe(at), eyes).acrossM < linesApart(world, m, probe(at), eyes).sideBySideM && Math.abs(upOnPlan(m.at as Vec3, at, eyes)) < stepTo(m, at) - 1e-9);
+      const near = stand.find((m) => Math.abs(upOnPlan(m.at as Vec3, at, eyes)) < stepTo(m, at) - 1e-9);
       if (!near) break;
       at = [at[0], at[1] + stepTo(near, at), at[2]];
     }
@@ -337,7 +339,7 @@ export function wordsOf(world: World, table: Walker, things: Record<string, Thin
     if (stood === null) return at;
     // In open air a place on its way that is nearer than the least distance is put out to it, within the same bound:
     // a walker who walks at a stood line pushes it before him by what he walks, which is less than the bound.
-    return atFace ? toward(stood, at) : toward(stood, clear(noNearer(toward(stood, at)), text));
+    return atFace ? toward(stood, clear(toward(stood, at), text)) : toward(stood, clear(noNearer(toward(stood, at)), text));
   };
 
   for (const row of rows) {
