@@ -59,6 +59,27 @@ export function kept<T>(of: object, name: string, make: () => T, also?: object):
   return byOther.get(also) as T;
 }
 
+/** The unit whose part of the config carries the readings the six far scenes share (`units.logrun.build`). */
+const SHARED = 'logrun';
+/**
+ * The readings the six far scenes share, each the build's own and each a key of the config with its note
+ * (`units.logrun.build`; the lead's ruling 4 of Dec 3, 2026, 9:00 AM MT): how far beyond a thing's shape a hand
+ * or a tool still reaches it, the step at which a way is sampled for a floor the layout lists none of and the
+ * width of the slab laid there, all in widths of the walker's body; the arm of the walker of the far half's own
+ * walk in lengths of a step; and how far down the water the eyes of a walker rest in a state under it.
+ */
+export interface FarBuild { reachMarginBodyWidths: number; joinStepBodyWidths: number; joinWidthBodyWidths: number; armStepLengths: number; restEyesDepthShare: number }
+const FAR_KEYS: readonly (keyof FarBuild)[] = ['reachMarginBodyWidths', 'joinStepBodyWidths', 'joinWidthBodyWidths', 'armStepLengths', 'restEyesDepthShare'];
+/** A unit's own numbers of the config (`units.<unit>.build`): each of `keys` a number above zero, or an error that names the key. */
+export function buildOf<K extends string>(sources: WalkSources, unit: string, keys: readonly K[]): Record<K, number> {
+  const build = (sources.config.units as unknown as Record<string, { build?: Record<string, unknown> }>)[unit]?.build ?? {};
+  for (const key of keys) { const v = build[key]; if (typeof v !== 'number' || !(v > 0)) throw new Error(`The far scenes: config/showcase.json has no number above zero at units.${unit}.build.${key}.`); }
+  return build as Record<K, number>;
+}
+export const farBuild = (sources: WalkSources): FarBuild => buildOf(sources, SHARED, FAR_KEYS);
+/** How far beyond a thing a hand or a tool still reaches it, in metres: `reachMarginBodyWidths` widths of the walker's body. */
+export const reachMarginM = (sources: WalkSources): number => farBuild(sources).reachMarginBodyWidths * sources.config.walk.bodyWidthM;
+
 /** The area of a unit: the one whose id the config gives the unit. */
 export function areaOf(sources: WalkSources, unit: string): FarArea {
   const id = (sources.config.units as unknown as Record<string, { area: string }>)[unit]?.area;
@@ -210,9 +231,10 @@ export function joinsOf(sources: WalkSources, unit: string): Join[] {
   const b = area.bounds;
   const floors = floorsOf(area);
   if (floors.length === 0) return [];
-  const stepM = sources.config.walk.bodyWidthM / 4;
+  const far = farBuild(sources);
+  const stepM = far.joinStepBodyWidths * sources.config.walk.bodyWidthM;
   const widths = (area.doors ?? []).map((d) => d.width).filter((w): w is number => typeof w === 'number' && w > 0);
-  const widthM = widths.length > 0 ? Math.min(...widths) : sources.config.walk.bodyWidthM * 2;
+  const widthM = widths.length > 0 ? Math.min(...widths) : far.joinWidthBodyWidths * sources.config.walk.bodyWidthM;
   const way = wayOf(sources, unit);
   const before = neighbour(sources, area, 'before');
   // A place of the way is the unit's to floor where it lies in the unit's box, or, on the leg into it, in no box at all.

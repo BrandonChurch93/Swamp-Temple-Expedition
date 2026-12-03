@@ -1,8 +1,9 @@
 // The escape (area 9): the way back out as the water rises. Its own mechanisms are the water of each room, the
 // blocks that fall in the hall, the flat boat that the wave carries off, and the wave. Each is moved by the state
-// of the table and by the tick: the water of a room stands as high as world/layout.json has it when the
-// walker comes into the room, gains on a walker who stops and never catches one who keeps moving (src/walk/
-// timing.ts); the boat goes along its line from the tick the walker boards it. The round door is the gate's
+// of the table and by the tick: the water of a room goes on from where it stood when the walker himself comes
+// into the room (it climbs to the room's floor, fast and smooth, where it stood below it), and stands as high as
+// world/layout.json has it where the room is made at once (a preset, a set-back); it gains on a walker who stops, never catches one who keeps moving and never
+// falls (src/walk/timing.ts); the boat goes along its line from the tick the walker boards it. The round door is the gate's
 // (the lead's line of Dec 3, 2026, 3:18 AM MT): this folder neither draws it nor moves it nor reports the act at it.
 import type { Floor, Ground, Place, Shape, System, Vec3, Water, World } from '../../walk/contract.ts';
 import type { WalkSources } from '../../walk/sources.ts';
@@ -14,14 +15,15 @@ import type { ActRow, WalkTable } from '../../walk/types.ts';
 import { areaOf, boundsOf, boxBetween, follow, kept, groundOf, METHOD, partId, report, routeAreas, slotAt, thingActs, thingsNamed, thingsOf, walkShape, walkedInto, type FarArea, type Mechanism, type OwnPart, type Reach, type Seen, type Thing } from '../logrun/blockout.ts';
 import { GRIPPING } from '../logrun/takes.ts';
 import { placesOf as heartPlaces } from '../heart/system.ts';
-import { alongOf, lengthOf, pointAlong, UNIT, wayOut } from './way.ts';
+import { alongOf, lengthOf, lowestBetween, pointAlong, UNIT, wayOut } from './way.ts';
 import { sinkingOf, sunkAtMake, sunkAtTick } from './sinking.ts';
 import { BY_WALKER, START_UNIT_KEY } from '../logrun/words.ts';
+import { doorState, shutRows, UNIT as GATE, type GateSlot } from '../gate/system.ts';
 
 export { alongOf, lengthOf, pointAlong, UNIT, wayOut };
 
 /** The escape's own numbers in the config: `units.escape.build`. */
-interface EscapeBuild { boatSpeedMps: number; blockFallSeconds: number }
+interface EscapeBuild { boatSpeedMps: number; blockFallSeconds: number; sheetClimbMps: number }
 const buildOf = (sources: WalkSources): EscapeBuild => (sources.config.units as unknown as Record<string, { build: EscapeBuild }>)[UNIT].build;
 
 /**
@@ -29,9 +31,25 @@ const buildOf = (sources: WalkSources): EscapeBuild => (sources.config.units as 
  * rooms, or -1 outside) and that water's surface; how far along the way out the walker was a tick ago; how far
  * the boat has gone along its line; the parts that have fallen, and for each the share of its fall it has made
  * (`units.escape.build.blockFallSeconds` for the whole of it); and the furthest share of the stretch between the
- * release and the boarding that the wave's front has reached (it never runs back).
+ * release and the boarding that the wave's front has reached (it never runs back). And how the room's water goes
+ * on: its rise for a walker who stands, in metres a second, as it was set when the room's water took over; and
+ * the climb of the sheet to the room's floor where the walker himself came into a room whose floor lay over it:
+ * from where, to where, in how many ticks, and how many of them are done (all 0 where there is none). And
+ * `kept`: true from the tick the walker is through the gap of the round door until that door is shut for good;
+ * the sheet of the last room is drawn as it stood for so long, neither rising nor falling (the lead's ruling of
+ * Dec 3, 2026, 11:58 AM MT: the sheet never goes at once where he can see it).
  */
-export interface EscapeSlot extends Seen { water: number; surfaceYM: number; alongM: number; boatM: number; fell: string[]; fallen: number[]; waveShare: number }
+export interface EscapeSlot extends Seen { water: number; surfaceYM: number; alongM: number; boatM: number; fell: string[]; fallen: number[]; waveShare: number; riseMps: number; climbFromYM: number; climbToYM: number; climbTicks: number; climbedTicks: number; kept: boolean }
+
+/** How the gate's door stands when nothing can be seen through it any more (src/scenes/gate/system.ts, DoorState). */
+const SHUT_FOR_GOOD: ReturnType<typeof doorState>['stands'] = 'shut for good';
+
+/** No climb of the sheet. */
+const NO_CLIMB = { climbFromYM: 0, climbToYM: 0, climbTicks: 0, climbedTicks: 0 };
+
+/** The ease of the sheet's climb: the share of the way made at a share of the time, slow at both ends; and how many times the climb's mean speed its fastest tick is. */
+export const eased = (share: number): number => { const x = Math.max(0, Math.min(1, share)); return x * x * (3 - 2 * x); };
+export const EASE_PEAK = 1.5;
 
 /**
  * A room of the escape: an obstacle of world/layout.json for the area, with the table's set-back row of the same
@@ -48,8 +66,12 @@ export interface Room {
   /** The height the water starts from in the room, and its rise for a walker who stands, in metres a second. */
   fromYM: number;
   riseMps: number;
+  /** The height of the floor at the room's point, where the walker comes into the room. */
+  floorYM: number;
   /** The seconds the room takes at the wading speed of the config, from its point to the next room's. */
   seconds: number;
+  /** Where the room's stretch of the way out ends, in metres along the way: where the next room's water takes over, or the last point of the way in the room. */
+  endM: number;
 }
 
 const roomsByWorld = new WeakMap<object, Room[]>();
@@ -75,11 +97,49 @@ export function roomsOf(world: World): Room[] {
     const end = found[i + 1]?.row.point ?? inRoom[inRoom.length - 1] ?? f.row.point;
     const seconds = Math.abs(alongOf(way, end) - alongOf(way, f.row.point)) / sources.config.walk.wadeSpeedMps;
     const eyesYM = f.row.point[1] + sources.config.walk.eyeHeightM;
-    return { id: f.row.id, area: f.area, rising: f.row.obstacle, back: f.row.to, point: f.row.point, fromYM: f.fromYM, seconds, riseMps: standingRiseMps(world, { fromYM: f.fromYM, eyesYM, seconds }) };
+    return { id: f.row.id, area: f.area, rising: f.row.obstacle, back: f.row.to, point: f.row.point, fromYM: f.fromYM, floorYM: f.row.point[1], seconds, endM: alongOf(way, end), riseMps: standingRiseMps(world, { fromYM: f.fromYM, eyesYM, seconds }) };
   });
   roomsByWorld.set(world, rooms);
   return rooms;
 }
+
+/**
+ * How the water goes on from the tick the walker himself comes into a room (the lead's rulings of Dec 3, 2026,
+ * 10:04 and 11:18 AM MT; kit/02-SUBJECT.md, How danger works). The one sheet never moves at once anywhere he can
+ * see, the room behind him included, and never falls: it goes on from where it stood. Where it stood below the
+ * floor of the room's point (or below the room's own height of world/layout.json, where that lies lower), it
+ * climbs there, fast and smooth: eased, at the mean speed `units.escape.build.sheetClimbMps`. From there it rises
+ * at a rate set so that it reaches the eyes of a walker who stands still on the room's point from his coming in
+ * at about walk.build.escapeWaterStandingTimes the room's time, the climb included. With no room before, the
+ * water starts at the lower of the room's floor and its own height: nothing of it stood anywhere yet.
+ */
+export function comeInto(world: World, room: Pick<Room, 'fromYM' | 'floorYM' | 'seconds'>, stoodYM?: number): Pick<EscapeSlot, 'surfaceYM' | 'riseMps' | 'climbFromYM' | 'climbToYM' | 'climbTicks' | 'climbedTicks'> {
+  const config = world.sources.config;
+  const start = Math.min(room.floorYM, room.fromYM);
+  const from = stoodYM === undefined ? start : stoodYM;
+  const to = Math.max(from, start);
+  const climbTicks = to > from ? Math.ceil((to - from) / (buildOf(world.sources).sheetClimbMps * world.tickSeconds)) : 0;
+  // The room's time less the climb's share of it: the climb is part of the time a standing walker has.
+  const seconds = room.seconds - (climbTicks * world.tickSeconds) / config.walk.build.escapeWaterStandingTimes;
+  const riseMps = standingRiseMps(world, { fromYM: to, eyesYM: room.floorYM + config.walk.eyeHeightM, seconds });
+  return { surfaceYM: from, riseMps, ...(climbTicks > 0 ? { climbFromYM: from, climbToYM: to, climbTicks, climbedTicks: 0 } : NO_CLIMB) };
+}
+
+/** True while the sheet climbs to the floor of the room the walker came into. */
+export const climbing = (slot: Pick<EscapeSlot, 'climbTicks' | 'climbedTicks'>): boolean => slot.climbedTicks < slot.climbTicks;
+
+/**
+ * The height the walker's eyes will have on the lowest floor of the way out still ahead of him in the room: the
+ * lowest height of the layout's way from where he is to the end of the room's stretch, and his eyes as high over
+ * it as they are over his feet now. It is what `waterNext` of src/walk/timing.ts holds the water's ceiling under
+ * (the lead's ruling of Dec 3, 2026, 10:04 AM MT), so that the water never falls where the way goes down.
+ */
+export function eyesAhead(world: World, room: Pick<Room, 'endM'>, alongM: number, eyesOverFeetM: number): number {
+  return lowestBetween(wayOut(world.sources), alongM, room.endM) + eyesOverFeetM;
+}
+
+/** True where the water of a room rises at a state of the table: in the states of its obstacle, and in the state the walker is put back to. */
+export const risesAt = (room: Room, state: string): boolean => room.rising.includes(state) || room.back === state;
 
 /** The room whose water stands at a state of the table: its place in the rooms, or -1. */
 export const roomAt = (world: World, state: string): number => roomsOf(world).findIndex((r) => r.back === state || r.rising.includes(state));
@@ -202,16 +262,23 @@ export function travelBy(slot: EscapeSlot, world: World, of: { thing: Thing; inR
 }
 
 export const mechanism: Mechanism<EscapeSlot> = {
-  rest: (world) => ({ at: world.table.first, water: -1, surfaceYM: 0, alongM: 0, boatM: 0, fell: [], fallen: [], waveShare: 0 }),
+  rest: (world) => ({ at: world.table.first, water: -1, surfaceYM: 0, alongM: 0, boatM: 0, fell: [], fallen: [], waveShare: 0, riseMps: 0, ...NO_CLIMB, kept: false }),
   on(slot, row: ActRow, world) {
     const rooms = roomsOf(world);
     const water = roomAt(world, row.to);
     let next = slot;
-    // A room's water starts from its own height when the walker comes into the room, and again after a set-back.
-    if (water !== slot.water || row.by !== BY_WALKER) next = { ...next, water, surfaceYM: water < 0 ? 0 : rooms[water].fromYM };
-    const board = boarding(world.sources, world.table);
     // A slot that stood in the row's own state takes the row as it happens; a slot made at a later state has it behind it.
     const live = slot.at === row.from;
+    // A room's water starts from its own height where the room is made at once (a preset, a set-back). Where the
+    // walker himself comes into the room, `comeInto` says where it stands: no sheet appears at once.
+    // The walker himself goes out through the gap of the round door: the sheet stays as it stood, and rises no more,
+    // until the door is shut for good (the step of the system ends it), over a further row he takes outside too.
+    if (live && slot.water >= 0 && water < 0 && (slot.kept || row.id === shutRows(world).through.id)) next = { ...next, kept: true, riseMps: 0, ...NO_CLIMB };
+    else if (slot.kept || water !== slot.water || row.by !== BY_WALKER) {
+      const comes = live && row.by === BY_WALKER && water >= 0;
+      next = { ...next, kept: false, water, ...(water < 0 ? { surfaceYM: 0, riseMps: 0, ...NO_CLIMB } : comes ? comeInto(world, rooms[water], slot.water < 0 ? undefined : slot.surfaceYM) : { surfaceYM: rooms[water].fromYM, riseMps: rooms[water].riseMps, ...NO_CLIMB }) };
+    }
+    const board = boarding(world.sources, world.table);
     // The wave is released with nothing of its way made; a slot made aboard has the whole of it behind it.
     if (row.to === board.from) next = { ...next, waveShare: 0 };
     else if (board.carried.includes(row.to) && !live) next = { ...next, waveShare: 1 };
@@ -375,10 +442,23 @@ export const system: System<EscapeSlot> = {
     let slot = follow(mechanism, before, world, tick.table().at);
     report(tick, reachOf(slot, world), (_reach, row) => { const next = mechanism.on(slot, row, world); slot = { ...next, at: row.to }; });
     slot = follow(mechanism, slot, world, tick.table().at);
+    // The sheet kept since he went through the gap is drawn no more once the round door is shut for good; the door
+    // is the gate's, read as it stood a tick ago (and a world with no gate has no door to see it through).
+    if (slot.kept) {
+      const door = tick.before.slots[GATE] as GateSlot | undefined;
+      if (door === undefined || doorState(door, world).stands === SHUT_FOR_GOOD) slot = { ...slot, kept: false, water: -1, surfaceYM: 0 };
+    }
     const at = tick.table().at;
     const alongM = alongOf(wayOut(world.sources), tick.walker.feet);
     const room = roomsOf(world)[slot.water];
-    const surfaceYM = room && room.rising.includes(at) ? waterNext(world, slot.surfaceYM, tick.walker.head.p[1], alongM - slot.alongM, room.riseMps) : slot.surfaceYM;
+    // The water rises wherever it can get him: in the states of the row's obstacle, and in the state he is put back to, where he may wait (the lead's ruling of Dec 3, 2026, 9:00 AM MT).
+    // While the sheet climbs to the room's floor it goes by the ease of its climb and by no walker; from there it
+    // rises as walk's rule has it, at the rate set when he came in.
+    const rises = !slot.kept && room !== undefined && risesAt(room, at);
+    const climbedTicks = rises && climbing(slot) ? slot.climbedTicks + 1 : slot.climbedTicks;
+    const surfaceYM = !rises ? slot.surfaceYM
+      : climbing(slot) ? Math.max(slot.surfaceYM, slot.climbFromYM + (slot.climbToYM - slot.climbFromYM) * eased(climbedTicks / slot.climbTicks))
+      : waterNext(world, slot.surfaceYM, tick.walker.head.p[1], alongM - slot.alongM, slot.riseMps, eyesAhead(world, room, alongM, tick.walker.head.p[1] - tick.walker.feet[1]));
     const length = lengthOf(boatOf(world.sources).line);
     const boatM = boarding(world.sources, world.table).carried.includes(at) ? Math.min(length, slot.boatM + buildOf(world.sources).boatSpeedMps * world.tickSeconds) : slot.boatM;
     // A block falls by the tick, in the seconds the config gives the fall; the wave's front keeps the furthest share it has reached.
@@ -386,16 +466,18 @@ export const system: System<EscapeSlot> = {
     const fallen = slot.fallen.some((f) => f < 1) ? slot.fallen.map((f) => (f + perTick >= 1 - 1e-9 ? 1 : f + perTick)) : slot.fallen;
     const wave = travellers(world).find((t) => t.inRoom < 0);
     const waveShare = wave && at === boarding(world.sources, world.table).from ? waveFront({ alongM, waveShare: slot.waveShare }, world, wave.thing).share : slot.waveShare;
-    return sunkAtTick({ ...slot, surfaceYM, alongM, boatM, fallen, waveShare }, before, tick);
+    return sunkAtTick({ ...slot, surfaceYM, climbedTicks, alongM, boatM, fallen, waveShare }, before, tick);
   },
   moving(slot, _tick, world) {
     const step = slot.boatM === 0 ? stepOn(world) : null;
     return { shapes: [], waters: waterOf(slot, world), floors: step ? [boatFloor(slot, world.sources), step] : [boatFloor(slot, world.sources)] };
   },
-  // After a set-back the room's water starts again from its own height.
+  // After a set-back the room's water starts again from its own height, at once: the set-back stands behind the flash.
   putBack(slot, back) {
-    const next = follow(mechanism, slot, back.world, back.row.to);
+    const went = follow(mechanism, slot, back.world, back.row.to);
+    // A sheet kept at the round door is behind the flash: the state he is put back to says which water stands.
+    const next = went.kept ? { ...went, kept: false, water: roomAt(back.world, back.row.to), surfaceYM: 0 } : went;
     const room = roomsOf(back.world)[next.water];
-    return { ...next, surfaceYM: room ? room.fromYM : next.surfaceYM, alongM: alongOf(wayOut(back.world.sources), back.walker.feet), fallen: next.fallen.map(() => 1), waveShare: released(next, back.world) ? next.waveShare : 0 };
+    return { ...next, surfaceYM: room ? room.fromYM : next.surfaceYM, riseMps: room ? room.riseMps : next.riseMps, ...NO_CLIMB, alongM: alongOf(wayOut(back.world.sources), back.walker.feet), fallen: next.fallen.map(() => 1), waveShare: released(next, back.world) ? next.waveShare : 0 };
   },
 };

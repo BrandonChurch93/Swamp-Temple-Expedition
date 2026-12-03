@@ -11,7 +11,7 @@ import { buildWalkTable } from '../../walk/table.ts';
 import type { ActRow, WalkTable } from '../../walk/types.ts';
 import type { Reach as SceneReach, ReachOf } from '../reach.ts';
 import { lowered, sunkAtMake, sunkAtTick } from '../escape/sinking.ts';
-import { areaOf, boxBetween, creatureWords, kept, drawThings, follow, groundOf, grown, methodOf, partId, report, slotAt, thingActs, thingsNamed, thingsOf, walkShape, withMet, type Mechanism, type OwnPart, type Reach, type Seen, type Thing } from './blockout.ts';
+import { areaOf, boxBetween, creatureWords, kept, drawThings, follow, groundOf, grown, methodOf, partId, reachMarginM, report, slotAt, thingActs, thingsNamed, thingsOf, walkShape, withMet, type Mechanism, type OwnPart, type Reach, type Seen, type Thing } from './blockout.ts';
 import { BY_DANGER, BY_WALKER } from './words.ts';
 
 /** The words of the acts of gripping, which src/hands/ reports: the ruling's own list, point 1. */
@@ -137,8 +137,8 @@ export function goneMechanism(unit: string): Mechanism<GoneSlot> {
   };
 }
 
-/** How far beyond a thing a hand or a tool still reaches it: half the walker's width, until src/hands/ exports its shapes. */
-export const reachMarginM = (sources: WalkSources): number => sources.config.walk.bodyWidthM / 2;
+/** How far beyond a thing a hand or a tool still reaches it (./blockout.ts, from the config). */
+export { reachMarginM };
 
 /** What a hand or a tool reaches of the takes: every part that still stands, a little grown. */
 export function takeReaches(slot: GoneSlot, world: World, unit: string): Reach[] {
@@ -149,12 +149,14 @@ export function takeReaches(slot: GoneSlot, world: World, unit: string): Reach[]
 
 /**
  * STAND-IN, named as one: a thing that is held in the way reaches both walls (the manager's call of Dec 3, 2026,
- * 6:24 AM MT, in kit/PROGRESS.md: until the layout's seventh pass widens the entry, the build holds the way shut
- * with a named stand-in solid from wall to wall, at the thing's own place and height). On each side of the thing's
- * box a solid fills what is open as far as the nearest face of a solid of the ground that stands beside it. It
- * stops the body with the thing and goes with it, and no point of the layout moves. It is drawn in the grey of the
- * stand-ins and has its row in the unit's parts.json (the lead's ruling of Dec 3, 2026, 7:25 AM MT: no unseen wall
- * stands in the blockout): `wallParts`.
+ * 6:24 AM MT, in kit/PROGRESS.md: the build holds the way shut with a named stand-in solid from wall to wall, at
+ * the thing's own place and height). It stands only where world/layout.json leaves a gap between the thing and a
+ * wall (the lead's note of Dec 3, 2026, 10:04 AM MT): on each side of the thing's box a solid fills what is open
+ * as far as the nearest face of a solid of the ground that stands beside it, and where the thing itself reaches
+ * that face there is none. The gap is read from the layout by code, so the same code holds whichever width the
+ * layout gives the thing. It stops the body with the thing and goes with it, and no point of the layout moves. It
+ * is drawn in the grey of the stand-ins and has its row in the unit's parts.json (the lead's ruling of Dec 3,
+ * 2026, 7:25 AM MT: no unseen wall stands in the blockout): `wallParts`.
  */
 export const TO_THE_WALL = 'STAND-IN to the wall';
 

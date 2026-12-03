@@ -4,6 +4,7 @@
 export const configPaths: readonly string[] = [
   'units.logrun.area',
   'units.escape.area',
+  'units.logrun.build',
   'clock.tickHz',
   'walk.bodyWidthM',
   'walk.build.stepRiseM',
