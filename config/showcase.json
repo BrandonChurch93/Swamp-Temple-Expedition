@@ -4,6 +4,25 @@
   "slug": "swamp-temple-expedition",
   "kind": "interactive 3D piece that also gets a film",
   "plan": "The showcase version only: the world at full quality and the film made from it. The version that runs smoothly on Quest headsets is a later stage with its own plan, added under kit/addenda/ after this one is finished and approved.",
+  "engine": {
+    "note": "The engine's own numbers (addendum 005, rule 23): each is the build's starting number, set by the builder of the engine on Dec 3, 2026, and none is the kit's. Each key has its unit in its name and its note beside it.",
+    "standInGreyMiddle01": 0.34,
+    "standInGreyMiddle01Note": "The grey of a stand-in's face that looks to no side, as a share of white in linear light. A stand-in is plain and unlit: its face has one fixed grey by the way it looks, so that the shape of a room can be read.",
+    "standInGreyUp01": 0.2,
+    "standInGreyUp01Note": "Added to the grey of a face that looks straight up, and taken from one that looks straight down.",
+    "standInGreyRight01": 0.06,
+    "standInGreyRight01Note": "Added to the grey of a face that looks along +x of world/layout.json, and taken from one that looks along -x.",
+    "standInGreyBack01": 0.03,
+    "standInGreyBack01Note": "Added to the grey of a face that looks along +z of world/layout.json, and taken from one that looks along -z.",
+    "standInGreyWater01": 0.2,
+    "standInGreyWater01Note": "The one grey of a stand-in sheet of water, darker than a floor so that the walker reads where the water is.",
+    "standInRoundSidesCount": 24,
+    "standInRoundSidesCountNote": "How many flat sides a round stand-in (a trunk, a pillar, a log) is drawn with.",
+    "cameraNearM": 0.05,
+    "cameraNearMNote": "Nearer to the eye than this nothing is drawn: closer than a held thing comes.",
+    "cameraFarM": 400,
+    "cameraFarMNote": "Further from the eye than this nothing is drawn: longer than the longest line of sight across the bounds of world/layout.json."
+  },
   "hold": {
     "liftedWords": "Brandon, Dec 2, 2026, 10:50 AM MT: \"Awesome, yeah everything you just said sounds great to me. Let's get the models to work on this as soon as you're done with the plan.\" It answers the manager's reply of about 10:47 AM MT to his message of 10:42 AM MT, which reads, whole, in its three paragraphs: \"For the sound on 11 labs, don't forget on model v4 were able to put brackets and explain the sounds like [this]\" \"I think I'm OK with a 15,000 budget each. But I think we need to have a sound test upfront probably wants the first like a couple thousand tokens are spent. They can put together videos of the sound effects and I can listen to them before proving more budget spend so I think we need like a beginning cap of like two or 3000 and then once that sounds good and as approved then they get access to the full 15,000 to finish the project.\" \"I noticed that the chats aren't actually working? Is that because you're still riding the plan?\" The manager's reply began, in the manager's own words: \"Yes, that is the reason. The two project chats finished their part last night (pictures and maps) and have nothing to build from until the plan is final. The plans are written as drafts here and were checked through the night. They stay drafts under your hold from yesterday, and each build starts on your word.\" His answer names the plan and asks for the builds to begin once it is done: that is his word lifting the hold. The manager's read-back to him, 10:50 to 10:53 AM MT, the manager's own words: \"Your hold on the final plans is lifted.\" He has not answered the read-back, and silence is not his yes. So the opener he pastes says it too (kit/10-KICKOFF.md, Start the build: The hold on the final plan is lifted.), and his paste is his word for it.",
     "exchange": [
@@ -1342,6 +1361,40 @@
         "4:3",
         "1:1"
       ]
+    },
+    "roughCut": {
+      "quality": 29,
+      "encoder": {
+        "threads": 4,
+        "aqMode": 3,
+        "note": "The build's starting numbers (Dec 2, 2026). threads is the count of threads libx264 is given, so that the same frames give the same bytes on every machine. aqMode is its adaptive quantisation mode (aq-mode); 3 spends more of the bits on dark, even areas (fog, black water)."
+      },
+      "words": {
+        "letters": [255, 243, 222],
+        "shadow": [14, 10, 6],
+        "shadowStrength": 0.85,
+        "shadowGain": 2.2,
+        "softPart": 0.1,
+        "dropPart": 0.05,
+        "note": "The build's starting numbers (Dec 2, 2026) for the look of the floating words of the first pick-up message in the rough cut; messages.look gives that look in words. letters and shadow are colours as red, green, blue, each 0 to 255. shadowStrength (0 to 1) is how dark the shadow lies, shadowGain how much the softened shadow is turned up. softPart and dropPart are parts of the height of the letters: how far the shadow is softened and how far it lies under the letters."
+      },
+      "label": {
+        "bandPart": 0.0625,
+        "letterPart": 0.5,
+        "baselinePart": 0.66,
+        "clearPart": 0.15,
+        "marginPart": 0,
+        "ground": [16, 14, 12],
+        "letters": [205, 198, 186],
+        "note": "The build's starting numbers (Dec 3, 2026) for the small shot label under each picture of the rough cut, never across it (kit/05-ARCHITECTURE.md, Rendering; addendum 005, rule 20). bandPart is the height of the plain band under the picture as a part of the frame's height (a sixteenth); the picture stands above it at the frame's own shape. The other parts are parts of the band's height: letterPart the size of the letters, baselinePart how far under the band's top the letters stand, clearPart the plain ground kept above and below the letters, marginPart how far the label starts right of the picture's left edge. ground and letters are colours as red, green, blue, each 0 to 255."
+      },
+      "pageCopy": {
+        "roughestQuality": 40,
+        "qualityStep": 1,
+        "smallQualityStep": 0.25,
+        "note": "The build's starting numbers (Dec 3, 2026) for the copy of the rough cut that fits the working review page (npm run animatic -- --page; the limit is repo.hostedFileMaxMb). The copy is tried from quality in steps of qualityStep until a file comes under the limit, then in steps of smallQualityStep between the last that was over and that one; past roughestQuality the tool gives up and writes no copy."
+      },
+      "note": "The numbers of npm run animatic (tools/animatic.mjs), which makes the rough cut of Phase 1 from the pictures on the cut list. They stand here by rule 23 of addendum 005 and are read by code. Every number in this object is the build's starting number, set by the build on Dec 2 and 3, 2026; none is Brandon's or the manager's, and the lead may tune each with a logged reason. quality is the constant rate factor of libx264 for the cut (a larger number gives a smaller file and a rougher picture); 29 was set on Dec 2, 2026, so that the cut could go out as an attached file."
     },
     "note": "maxSeconds is his words (\"three minute or less\"): the longest the With Prompt cut may be, the prompt opening included. bodySeconds and fps are the planner's numbers (Dec 1, 2026): bodySeconds is the length of the film after the prompt opening, moments 1 to 9 and the ending, and so of the Without Prompt cut; fps equals clock.captureFps and formats.preview.fps. moments are the outline's nine moments for the film, word for word, in order; the film shows them cut, not beginning to end. timing holds the starting seconds of m1 to m9 and the ending, which add up to bodySeconds, and for each its hit: the event that lands on the music (kit/01-BRIEF.md, Timing). hookSeconds, timing, minShotSeconds, cutToleranceFrames, shutterDegrees and loop are the planner's call (Dec 1, 2026). shutterDegrees is the film shutter that sets the motion blur. loop is the portfolio looping video: its length range and the crops it must survive. finalResolution reads 4K only (finalResolutionWords): each cut is rendered once, at 3840x2160, and no separate 1080p film is made. The resolution is asked before the final render only if finalResolution reads \"Ask before final render\", so it is not asked again; the render host is asked before the final render, with the measured hours and the disk space each way (kit/08-BUILD-ORDER.md, Phase 7; the manager's call (Dec 2, 2026))."
   },
