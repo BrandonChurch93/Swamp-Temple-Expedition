@@ -2,34 +2,18 @@
 // the dead logs, onto the line through the door's last gap and out to the forecourt. The round door is the gate's
 // through the whole walk (the lead's ruling of Dec 3, 2026, 3:18 AM MT): the gate's folder draws it, moves it and
 // reports the act at it; this folder reads how it stands from what the gate's folder exports and reports nothing
-// of it. Until that export stands on `main` these tests are skipped, and say so by their count.
+// of it.
 import { describe, expect, it } from 'vitest';
-import type { Shape, System, TickEvent, Vec3, World, WorldState } from '../../walk/contract.ts';
-import type { WalkSources } from '../../walk/sources.ts';
+import type { Shape, System, TickEvent, World, WorldState } from '../../walk/contract.ts';
 import { makeWorld, movingOf, stillInputs } from '../../walk/state.ts';
-import type { ActRow } from '../../walk/types.ts';
 import { actsIn, farFrom, sources, stateIn, tick, walkTo, world } from '../../../tests/scenes/checks.ts';
 import * as gate from '../gate/system.ts';
 import { systems } from '../systems.ts';
 import { boundsOf } from '../logrun/blockout.ts';
 import { reachOf, roomsOf, UNIT, wayOut, type EscapeSlot } from './system.ts';
 
-/**
- * A STAND-IN of this folder, named as one: the form of what `src/scenes/gate/system.ts` exports of the round door
- * for the escape (scenes_near_builder, `agent/scenes-near` at `67fa094`), read here until it stands on `main`.
- * Nothing of the gate's file is copied: these are the names and the kinds this test reads, and no more.
- */
-interface DoorExport {
-  UNIT: string;
-  system: System;
-  doorState(slot: unknown, of: World): { stands: string; clearM: number };
-  shutRows(of: World): { through: ActRow; follows: string; shut: Set<string> };
-  gapPoint(from: WalkSources, byM: number): Vec3;
-  insideM(from: WalkSources, p: readonly number[]): number;
-  slamTicks(of: World): number;
-}
-const door = gate as unknown as DoorExport;
-const stands = typeof (gate as unknown as Partial<DoorExport>).doorState === 'function';
+/** The round door as the gate's folder exports it: how it stands, the table's rows at it, the line through its gap. */
+const door = gate;
 
 const body = sources.config.walk.bodyWidthM;
 
@@ -37,7 +21,7 @@ const body = sources.config.walk.bodyWidthM;
 function wayFaults(of: World): string[] {
   const faults: string[] = [];
   const { through, follows, shut } = door.shutRows(of);
-  const doorOf = (state: WorldState) => door.doorState(state.slots[door.UNIT], of);
+  const doorOf = (state: WorldState) => door.doorState(state.slots[door.UNIT] as gate.GateSlot, of);
   // The far end of the log run: the point the water of the log run puts the walker back to, in the state that row leads to.
   const room = roomsOf(of).find((r) => r.rising.includes(follows));
   if (!room) return [`no room of the escape has the state ${follows}`];
@@ -91,7 +75,7 @@ function wayFaults(of: World): string[] {
   return faults;
 }
 
-describe.skipIf(!stands)('the way out through the round door, which is the gate\'s', () => {
+describe('the way out through the round door, which is the gate\'s', () => {
   it('is walked from the far end of the log run through the last gap: the door rolls shut after the walker, the gate reports him through once, the door slams, and the escape reports nothing of it', () => {
     expect(wayFaults(world)).toEqual([]);
   });
