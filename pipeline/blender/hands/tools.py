@@ -37,9 +37,13 @@ class Shape:
     def slot(self, kind):
         if kind not in self.slots: self.slots.append(kind)
         return self.slots.index(kind)
-    def loft(self, rings, kind, closed=True, cap=(True, True)):
+    def loft(self, rings, kind, closed=True, cap=(True, True), worn=None):
         i = self.slot(kind); bm = self.bm
+        lay = bm.verts.layers.float.get('worn') or bm.verts.layers.float.new('worn')       # made before the points: a new layer drops the points made before it
         vs = [[bm.verts.new(p) for p in r] for r in rings]; n = len(rings[0])
+        if worn:       # how bare each point of a ring is worn (0 to 1): the layers of wear read it by its name
+            for r in vs:
+                for v, k in zip(r, worn): v[lay] = k
         last = n if closed else n - 1
         for a, b in zip(vs, vs[1:]):
             for k in range(last):
@@ -89,9 +93,51 @@ def material(kind):
     s = T['swatches'][kind]; mat = bpy.data.materials.new(T['materials'][kind]); mat.use_nodes = True
     b = mat.node_tree.nodes['Principled BSDF']; b.inputs['Base Color'].default_value = (*s['colour'], 1)
     b.inputs['Metallic'].default_value = s.get('metal', 0.0); b.inputs['Roughness'].default_value = s.get('rough', 0.5)
-    if s.get('glass'): b.inputs['Transmission Weight'].default_value = 1.0; b.inputs['IOR'].default_value = 1.45
+    if s.get('glass'): b.inputs['Transmission Weight'].default_value = 1.0; b.inputs['IOR'].default_value = s.get('ior', 1.45)
     if s.get('glow'): b.inputs['Emission Color'].default_value = (*s['colour'], 1); b.inputs['Emission Strength'].default_value = s['glow']
     MATS[kind] = mat; return mat
+
+def wear(kind):
+    """Lays the wear of tools.json over a material, for the working renders: layers of noise in the thing's own space, each a colour,
+    a roughness and a share of metal, some held to a band of the lantern's height. Called after the files are written: a model file
+    carries no node of this; the sheets that carry it to the page are baked from these same layers."""
+    s = T['swatches'][kind]; mat = material(kind); nt = mat.node_tree; b = nt.nodes['Principled BSDF']; link = nt.links.new
+    tc = nt.nodes.new('ShaderNodeTexCoord'); sep = nt.nodes.new('ShaderNodeSeparateXYZ'); link(tc.outputs['Object'], sep.inputs[0])
+    col = None; cur = {'Base Color': (*s['colour'], 1), 'Roughness': s.get('rough', 0.5), 'Metallic': s.get('metal', 0.0)}; out = {}
+    masks = []
+    for w in s.get('wear', []):
+        mp = nt.nodes.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = w.get('stretch', [1, 1, 1]); link(tc.outputs['Object'], mp.inputs['Vector'])
+        nz = nt.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = w['perMetre']; nz.inputs['Detail'].default_value = w.get('detail', 6.0); link(mp.outputs[0], nz.inputs['Vector'])
+        mr = nt.nodes.new('ShaderNodeMapRange'); mr.inputs['From Min'].default_value = w['from']; mr.inputs['From Max'].default_value = w['to']; link(nz.outputs['Fac'], mr.inputs['Value'])
+        mask = mr.outputs[0]
+        if 'by' in w:       # drawn in by a number the shape wrote on its points (the blade's edge), not by noise
+            an = nt.nodes.new('ShaderNodeAttribute'); an.attribute_name = w['by']; link(an.outputs['Fac'], mr.inputs['Value'])
+        if 'height01' in w:       # a band of the lantern's height, from its foot; the lantern's own origin is at its top
+            H = at(T['config']['lantern'])[1]; g = nt.nodes.new('ShaderNodeMapRange')
+            g.inputs['From Min'].default_value = (w['height01'][0] - 1) * H; g.inputs['From Max'].default_value = (w['height01'][1] - 1) * H; link(sep.outputs['Z'], g.inputs['Value'])
+            mu = nt.nodes.new('ShaderNodeMath'); mu.operation = 'MULTIPLY'; mu.inputs[1].default_value = w.get('least01', 0.0)
+            ad = nt.nodes.new('ShaderNodeMath'); ad.operation = 'MAXIMUM'; link(mask, ad.inputs[0]); ad.inputs[1].default_value = w.get('least01', 0.0)
+            mu = nt.nodes.new('ShaderNodeMath'); mu.operation = 'MULTIPLY'; link(ad.outputs[0], mu.inputs[0]); link(g.outputs[0], mu.inputs[1]); mask = mu.outputs[0]
+        masks.append((w, mask))
+    for name, kind_of, key in (('Base Color', 'RGBA', 'colour'), ('Roughness', 'FLOAT', 'rough'), ('Metallic', 'FLOAT', 'metal')):
+        last = None
+        for w, mask in masks:
+            if key not in w: continue
+            mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = kind_of; A, B = ('A', 'B'); ins = [i for i in mx.inputs if i.enabled]
+            fa = next(i for i in ins if i.name == 'Factor'); a = next(i for i in ins if i.name == 'A'); bb = next(i for i in ins if i.name == 'B')
+            link(mask, fa)
+            if last is None: a.default_value = cur[name]
+            else: link(last, a)
+            bb.default_value = (*w[key], 1) if kind_of == 'RGBA' else w[key]
+            last = next(o for o in mx.outputs if o.enabled)
+        if last is not None: out[name] = last; link(last, b.inputs[name])
+    if s.get('glass'):       # the globe as a thin wall for the render: it bends no ray, and its shine is broad, so no bright spot of the sun stands in it like a second flame; soot where the layers say
+        tr = nt.nodes.new('ShaderNodeBsdfTransparent'); gl = nt.nodes.new('ShaderNodeBsdfGlossy'); gl.inputs['Roughness'].default_value = s.get('shineRough', s.get('rough', 0.05))
+        if 'Base Color' in out: link(out['Base Color'], tr.inputs['Color'])
+        else: tr.inputs['Color'].default_value = (*s['colour'], 1)
+        fr = nt.nodes.new('ShaderNodeFresnel'); fr.inputs['IOR'].default_value = s.get('ior', 1.45)
+        mx = nt.nodes.new('ShaderNodeMixShader'); link(fr.outputs[0], mx.inputs[0]); link(tr.outputs[0], mx.inputs[1]); link(gl.outputs[0], mx.inputs[2])
+        link(mx.outputs[0], nt.nodes['Material Output'].inputs['Surface'])
 
 def smooth_path(pts, times):
     """Corners of a path cut round (each pass cuts every corner once); its two ends stay."""
@@ -126,7 +172,7 @@ def machete():
         t = thick * B['spineOfThick01'] / 2 * (1 - (1 - B['tipThick01']) * ub ** 2); e = t * B['edge01']
         bev = low + (top - low) * B['bevelOfHeight01']
         rings.append([Vector((-t, y, top)), Vector((t, y, top)), Vector((t, y, bev)), Vector((e, y, low)), Vector((-e, y, low)), Vector((-t, y, bev))])
-    sh.loft(rings, 'steel')
+    sh.loft(rings, 'steel', worn=B['worn'])
     for r0, r1 in zip(rings, rings[1:]): sh.hard += [(r0[2], r1[2]), (r0[5], r1[5])]       # the line where the bevel meets the flat
     # the grip: two scales of wood round the tang, swelling to the butt, the butt's underside drawn down
     G = M['grip']; rings = []; half = gr[1] * G['halfThickOfBox01']
@@ -330,6 +376,7 @@ def main():
     print('TOOLS', json.dumps(record))
     shots = flag('render')
     if shots:
+        for kind in list(MATS): wear(kind)
         os.makedirs(shots, exist_ok=True); cam, ground = stage(); R = T['render']; gr = at(T['config']['grip']); box = at(T['config']['lantern'])
         # the machete and its sheath lying on their flats, as the picture has them
         lan.hide_render = flame.hide_render = True; v = R['machete']; lay = Matrix.Rotation(math.pi / 2, 4, 'Y')
@@ -338,6 +385,7 @@ def main():
         shoot(cam, v, os.path.join(shots, 'machete.png'))
         mach.hide_render = she.hide_render = True; lan.hide_render = flame.hide_render = False
         lan.matrix_world = flame.matrix_world = Matrix.Translation((0, 0, box[1]))
+        flame.visible_glossy = False       # one flame: the globe and the tin show no second one in their shine
         shoot(cam, R['lantern'], os.path.join(shots, 'lantern.png'))
 
 main()

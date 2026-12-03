@@ -28,7 +28,66 @@
     0.35
    ],
    "metal": 1.0,
-   "rough": 0.42
+   "rough": 0.42,
+   "wear": [
+    {
+     "note": "dark patina over most of the blade",
+     "colour": [
+      0.07,
+      0.07,
+      0.072
+     ],
+     "rough": 0.6,
+     "metal": 0.8,
+     "perMetre": 14.0,
+     "from": 0.28,
+     "to": 0.52
+    },
+    {
+     "note": "fine scratches run along the blade",
+     "colour": [
+      0.42,
+      0.42,
+      0.42
+     ],
+     "rough": 0.32,
+     "perMetre": 420.0,
+     "stretch": [
+      1.0,
+      0.03,
+      1.0
+     ],
+     "from": 0.58,
+     "to": 0.72
+    },
+    {
+     "note": "specks of rust",
+     "colour": [
+      0.2,
+      0.09,
+      0.045
+     ],
+     "rough": 0.9,
+     "metal": 0.15,
+     "perMetre": 110.0,
+     "from": 0.62,
+     "to": 0.7
+    },
+    {
+     "note": "the cutting edge worn bare and bright",
+     "by": "worn",
+     "colour": [
+      0.62,
+      0.62,
+      0.61
+     ],
+     "rough": 0.3,
+     "metal": 1.0,
+     "perMetre": 1.0,
+     "from": 0.15,
+     "to": 0.9
+    }
+   ]
   },
   "wood": {
    "colour": [
@@ -37,7 +96,50 @@
     0.045
    ],
    "metal": 0.0,
-   "rough": 0.6
+   "rough": 0.6,
+   "wear": [
+    {
+     "note": "grain along the grip",
+     "colour": [
+      0.04,
+      0.028,
+      0.02
+     ],
+     "rough": 0.7,
+     "perMetre": 520.0,
+     "stretch": [
+      1.0,
+      0.05,
+      1.0
+     ],
+     "from": 0.45,
+     "to": 0.65
+    },
+    {
+     "note": "where the hand has worn it pale and smooth",
+     "colour": [
+      0.19,
+      0.13,
+      0.085
+     ],
+     "rough": 0.38,
+     "perMetre": 28.0,
+     "from": 0.52,
+     "to": 0.72
+    },
+    {
+     "note": "dirt",
+     "colour": [
+      0.025,
+      0.02,
+      0.015
+     ],
+     "rough": 0.85,
+     "perMetre": 70.0,
+     "from": 0.6,
+     "to": 0.75
+    }
+   ]
   },
   "leather": {
    "colour": [
@@ -46,7 +148,33 @@
     0.045
    ],
    "metal": 0.0,
-   "rough": 0.7
+   "rough": 0.7,
+   "wear": [
+    {
+     "note": "dark stains",
+     "colour": [
+      0.075,
+      0.03,
+      0.02
+     ],
+     "rough": 0.8,
+     "perMetre": 14.0,
+     "from": 0.45,
+     "to": 0.7
+    },
+    {
+     "note": "scuffs",
+     "colour": [
+      0.27,
+      0.13,
+      0.08
+     ],
+     "rough": 0.9,
+     "perMetre": 85.0,
+     "from": 0.6,
+     "to": 0.74
+    }
+   ]
   },
   "tin": {
    "colour": [
@@ -55,7 +183,67 @@
     0.35
    ],
    "metal": 1.0,
-   "rough": 0.5
+   "rough": 0.5,
+   "wear": [
+    {
+     "note": "the dull grey of old zinc",
+     "colour": [
+      0.15,
+      0.15,
+      0.145
+     ],
+     "rough": 0.72,
+     "metal": 0.55,
+     "perMetre": 9.0,
+     "from": 0.3,
+     "to": 0.55
+    },
+    {
+     "note": "rust in patches",
+     "colour": [
+      0.17,
+      0.075,
+      0.038
+     ],
+     "rough": 0.92,
+     "metal": 0.05,
+     "perMetre": 26.0,
+     "detail": 9.0,
+     "from": 0.5,
+     "to": 0.66
+    },
+    {
+     "note": "specks of rust",
+     "colour": [
+      0.15,
+      0.065,
+      0.035
+     ],
+     "rough": 0.95,
+     "metal": 0.05,
+     "perMetre": 140.0,
+     "from": 0.6,
+     "to": 0.7
+    },
+    {
+     "note": "soot on the hood and the chimney",
+     "colour": [
+      0.02,
+      0.02,
+      0.02
+     ],
+     "rough": 0.96,
+     "metal": 0.0,
+     "perMetre": 18.0,
+     "from": 0.3,
+     "to": 0.6,
+     "height01": [
+      0.6,
+      0.72
+     ],
+     "least01": 0.8
+    }
+   ]
   },
   "rust": {
    "colour": [
@@ -68,13 +256,34 @@
   },
   "glass": {
    "colour": [
-    0.9,
-    0.92,
-    0.9
+    0.97,
+    0.975,
+    0.97
    ],
    "metal": 0.0,
    "rough": 0.06,
-   "glass": true
+   "glass": true,
+   "ior": 1.45,
+   "wear": [
+    {
+     "note": "soot inside the globe, thickest under the hood",
+     "colour": [
+      0.6,
+      0.56,
+      0.5
+     ],
+     "perMetre": 22.0,
+     "from": 0.2,
+     "to": 0.6,
+     "height01": [
+      0.46,
+      0.6
+     ],
+     "least01": 0.6
+    }
+   ],
+   "shineRough": 0.4,
+   "shineNote": "The roughness of the globe's shine in the working render only: broad, so the sun leaves no bright spot in the glass that reads as a second flame."
   },
   "flame": {
    "colour": [
@@ -91,7 +300,22 @@
     0.17
    ],
    "metal": 1.0,
-   "rough": 0.38
+   "rough": 0.38,
+   "wear": [
+    {
+     "note": "tarnish",
+     "colour": [
+      0.2,
+      0.13,
+      0.055
+     ],
+     "rough": 0.62,
+     "metal": 0.7,
+     "perMetre": 60.0,
+     "from": 0.42,
+     "to": 0.66
+    }
+   ]
   },
   "copper": {
    "colour": [
@@ -100,8 +324,24 @@
     0.18
    ],
    "metal": 1.0,
-   "rough": 0.4
-  }
+   "rough": 0.4,
+   "wear": [
+    {
+     "note": "tarnish",
+     "colour": [
+      0.2,
+      0.12,
+      0.085
+     ],
+     "rough": 0.6,
+     "metal": 0.7,
+     "perMetre": 90.0,
+     "from": 0.42,
+     "to": 0.66
+    }
+   ]
+  },
+  "note": "wear: layers laid over a swatch for the working renders (tools.py, wear): each a patch of noise in the thing's own space, perMetre features to a metre, stretch per axis, drawn in between the noise's from and to, with its colour, roughness and share of metal; height01 holds a layer to a band of the lantern's height from its foot, least01 is the least of it inside the band. A model file carries none of it yet."
  },
  "machete": {
   "blade": {
@@ -122,7 +362,16 @@
    "nickLong01": 0.006,
    "seed": 7,
    "bellyOfHeight01": 1.45,
-   "note": "The blade's height at its base is the config box's (hands.build.macheteBladeM, which is what the cut is measured with and stays as it is); the drawn belly is bellyOfHeight01 of that, as the picture T-A has a broad blade (the lead's word of Dec 3, 10:12 AM MT). A drop of the spine below zero lifts the tip. The line where the bevel meets the flat is a hard edge."
+   "note": "The blade's height at its base is the config box's (hands.build.macheteBladeM, which is what the cut is measured with and stays as it is); the drawn belly is bellyOfHeight01 of that, as the picture T-A has a broad blade (the lead's word of Dec 3, 10:12 AM MT). A drop of the spine below zero lifts the tip. The line where the bevel meets the flat is a hard edge.",
+   "worn": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    1.0,
+    0.0
+   ],
+   "wornNote": "How bare each of a section's six points is worn: the two of the cutting edge are bare, so the bevel runs from dark at its line to bright at the edge."
   },
   "grip": {
    "rings": 40,
