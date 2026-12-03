@@ -4,6 +4,7 @@
 // it closes near it. Every size is the test's own; nothing of it ships.
 import type { System, Vec3 } from '../../../src/walk/contract.ts';
 import type { WalkSources } from '../../../src/walk/sources.ts';
+import { START_PRESET } from '../../../src/capture/presets.ts';
 import { SMALL_PATH, type SmallPart } from './small-world.ts';
 
 /** How near the walker must stand to the box for a closing hand to take it: the test's own. */
@@ -26,7 +27,7 @@ export function smallSystem(cue: string): System<SmallPart> {
       places: [],
     }),
     // Every preset of the small world starts with the box where it lies but the start's own does: any other has it taken.
-    make: (at) => ({ swingTicks: Math.round(SWING_SECONDS / at.world.tickSeconds), taken: at.preset !== 'start' }),
+    make: (at) => ({ swingTicks: Math.round(SWING_SECONDS / at.world.tickSeconds), taken: at.preset !== START_PRESET }),
     step(slot, tick) {
       if (slot.taken || !tick.gripped.main) return slot;
       const feet = tick.walker.feet;

@@ -131,6 +131,15 @@ export class Performer {
     return floor !== null && waters.some((w) => inside(w.shape, x, z) && topOf(w.shape) > floor);
   }
 
+  /** The surface of the water at a place, or null where the ground is dry there. */
+  surfaceAt(x: number, z: number): number | null {
+    const floor = floorAt(this.world.ground, x, z);
+    if (floor === null) return null;
+    const waters = [...this.world.ground.waters, ...movingOf(this.world, this.state).flatMap((m) => m.moving.waters)];
+    const tops = waters.filter((w) => inside(w.shape, x, z) && topOf(w.shape) > floor).map((w) => topOf(w.shape));
+    return tops.length > 0 ? Math.max(...tops) : null;
+  }
+
   /** The solid things as they stand at this tick. */
   solids(): Shape[] {
     return [...this.world.ground.solids.map((s) => s.shape), ...movingOf(this.world, this.state).flatMap((m) => m.moving.shapes.filter((s) => s.solid).map((s) => s.shape))];

@@ -88,9 +88,10 @@ function stoodAtOf(world: World, before: WalkerPart, now: WalkerPart, walkedIn: 
 /**
  * The act of the table that the walker's going sets off, where there is one: a going with no thing, into a
  * state whose place his feet stand in, or across the line of a set-back point (types.ts, ActRow.line), or by
- * a step of his feet from where they stood (types.ts, ActRow.step).
+ * a step of his feet from where they stood (types.ts, ActRow.step), or by his eyes against the surface of the
+ * water at his feet (types.ts, ActRow.head).
  */
-function goingOf(world: World, table: Walker, feet: Vec3, stoodAt?: Vec3): ActRow | null {
+function goingOf(world: World, table: Walker, feet: Vec3, stoodAt: Vec3 | undefined, head: { eyesYM: number; waterYM: number | null }): ActRow | null {
   const ix = indexOf(world);
   for (const act of actsFrom(world.table, table.at)) {
     if (act.by !== 'walker' || act.thing !== undefined) continue;
@@ -98,6 +99,12 @@ function goingOf(world: World, table: Walker, feet: Vec3, stoodAt?: Vec3): ActRo
       // The two states are one place: only the feet tell the step, and never before there is a place to count it from.
       const row = ix.setBackFor.get(act.from);
       if (row && stoodAt && backM(world, row, stoodAt, feet) >= world.sources.config.walk.stepLengthM) return act;
+      continue;
+    }
+    if (act.head !== undefined) {
+      // The two states are one place: only his eyes tell whether his head is under the water he stands in.
+      const under = head.waterYM !== null && head.eyesYM < head.waterYM;
+      if (act.head === 'under' ? under : !under) return act;
       continue;
     }
     if (act.line !== undefined) {
@@ -267,7 +274,8 @@ function placed(world: World, rig: WalkerPart['rig'], inputs: Pick<TickInputs, '
   const head = inWorld(inputs.head, rig);
   const feet: Vec3 = [head.p[0], rig.p[1], head.p[2]];
   const waterYM = waterAt(waters, feet[0], feet[2]);
-  const wet = waterYM !== null && waterYM > feet[1];
+  // In water only where it stands over the floor: a sheet whose surface lies at the floor he stands on wets nobody.
+  const wet = waterYM !== null && waterYM > feet[1] + EPS_M;
   const sb = rowAt(indexOf(world), rest.table.at);
   return {
     rig: { p: [...rig.p], yawDeg: rig.yawDeg },
@@ -358,26 +366,33 @@ export function tableAt(world: World, seed: number, preset: string): Walker {
   return tableWhere(world, seed, (row) => row.unit === unit) ?? startWalk(world.table, seed).walker;
 }
 
-/** Where a preset places the walker: the first point of the path of the preset's unit, or of the route, facing along it. */
-export function presetPlace(sources: WalkSources, preset: string): { p: Vec3; yawDeg: number } {
+/**
+ * Where a preset places the walker: the first point of the path of the preset's unit, or of the route, facing
+ * along it. Where the state the preset makes names a stop of its own (types.ts, StateRow.stop), that stop.
+ */
+export function presetPlace(sources: WalkSources, preset: string, stop = 0): { p: Vec3; yawDeg: number } {
   const areas = sources.layout.areas;
   const unit = preset.split('.')[0];
   const area = areas.find((a) => a.unit === unit && a.path.length > 0) ?? areas.find((a) => a.path.length > 0);
-  const p = area?.path[0].p ?? [0, 0, 0];
-  const next = area?.path[1]?.p;
+  const at = area?.path[stop] ? stop : 0;
+  const p = area?.path[at].p ?? [0, 0, 0];
+  const next = area?.path[at + 1]?.p;
   return { p: [p[0], p[1], p[2]], yawDeg: next ? headingOf(next[0] - p[0], next[2] - p[2]) : 0 };
 }
 
-function rigAt(world: World, preset: string): WalkerPart['rig'] {
+function rigAt(world: World, preset: string, at: string): WalkerPart['rig'] {
   const back = setBackPresets(world).find((x) => x.name === preset);
-  const { p, yawDeg } = back ? { p: back.row.point, yawDeg: facesOf(world, back.row, 0) } : presetPlace(world.sources, preset);
+  const row = indexOf(world).states.get(at);
+  // The state's own stop holds only where the preset is of the state's unit: a preset that names no unit makes the walk's first state.
+  const stop = row && row.unit === preset.split('.')[0] ? row.stop : undefined;
+  const { p, yawDeg } = back ? { p: back.row.point, yawDeg: facesOf(world, back.row, 0) } : presetPlace(world.sources, preset, stop);
   return { p: [p[0], floorAt(world.ground, p[0], p[2]) ?? p[1], p[2]], yawDeg };
 }
 
 /** Makes the whole state: the world's fixed part, a seed and a preset in; the state at tick 0 out. */
 export function makeState(world: World, seed: number, preset: string): WorldState {
   const table = tableAt(world, seed, preset);
-  const stands = placed(world, rigAt(world, preset), stillInputs(world), { gait: 'still', flashTicks: 0, table }, world.ground.waters);
+  const stands = placed(world, rigAt(world, preset, table.at), stillInputs(world), { gait: 'still', flashTicks: 0, table }, world.ground.waters);
   // A state that a step of the feet leaves: the step is counted from where he is made.
   const walker: WalkerPart = stepOutOf(world, table.at) ? { ...stands, stoodAt: [stands.feet[0], stands.feet[1], stands.feet[2]] } : stands;
   const slots: WorldState['slots'] = {};
@@ -465,7 +480,7 @@ export function stepState(world: World, before: WorldState, inputs: TickInputs):
   const rig: WalkerPart['rig'] = { p: [to[0] - hx, y, to[1] - hz], yawDeg };
   let table = before.walker.table;
   // Where he has come to: a going of the table happens when the moving says so, one a tick, and never from outside.
-  const going = goingOf(world, table, [to[0], y, to[1]], before.walker.stoodAt);
+  const going = goingOf(world, table, [to[0], y, to[1]], before.walker.stoodAt, { eyesYM: y + inputs.head.p[1], waterYM: waterAt(waters, to[0], to[1]) });
   let walkedIn = false;
   if (going) {
     const r = stepTable(world.table, table, { verb: going.verb });
@@ -474,7 +489,7 @@ export function stepState(world: World, before: WorldState, inputs: TickInputs):
       walkedIn = true;
       for (const event of r.events) events.push({ kind: 'table', act: going.id, event });
       for (const c of cuesOf(world, r)) events.push({ kind: 'cue', ...c, p: [to[0], y, to[1]] });
-    } else if (!goingOf(world, table, before.walker.feet, before.walker.stoodAt)) {
+    } else if (!goingOf(world, table, before.walker.feet, before.walker.stoodAt, { eyesYM: before.walker.head.p[1], waterYM: before.walker.waterYM })) {
       // Said once, as he comes there: the table holds the way shut (a thing he must carry is not with him).
       events.push({ kind: 'refused', system: 'walk', what: going.id, why: r.why ?? '' });
     }
