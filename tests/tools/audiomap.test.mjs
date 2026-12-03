@@ -7,15 +7,16 @@
 // elsewhere it is reported by name as not run.
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import { join } from 'node:path';
 import { readConfig, rootPath } from '../../tools/lib/config.mjs';
 import { sha256OfFile } from '../../tools/lib/record.mjs';
 import { checkCut, gridMap } from '../../tools/lib/cut-core.mjs';
 import { LIST_PATH, cutContext } from '../../tools/lib/cut-run.mjs';
 import { envelopes, findOnsets, fromSkillMap, mapSamples, segmentsOf } from '../../tools/lib/audiomap-core.mjs';
-import { decodeFile, makeMap, musicFileOf, skillBlockOf } from '../../tools/lib/audiomap-run.mjs';
+import { decodeFile, makeMap, musicFileOf, packageList, skillBlockOf } from '../../tools/lib/audiomap-run.mjs';
 import { retimeList, spreadBars, strongestMomentOf } from '../../tools/lib/retime-core.mjs';
-import { runAudiomap } from '../../tools/audiomap.mjs';
+import { packageLines, runAudiomap } from '../../tools/audiomap.mjs';
 import { whoMade } from '../../tools/keep.mjs';
 
 const config = readConfig();
@@ -357,5 +358,63 @@ describe('npm run audiomap', () => {
     expect(Math.abs(map.grid.bodyStartsAtTrackSeconds - 1.2)).toBeLessThan(0.01);
     expect(map.gates.click_track_by_ear.pass).toBe(null);
     expect(checkCut(JSON.parse(readFileSync(join(outDir, a.retimedFile), 'utf8')), { ...ctx, map }).problems).toEqual([]);
+    // The record of a map the skill's script made carries the packages of its environment, each with its version and licence.
+    const record = JSON.parse(readFileSync(join(outDir, 'record.json'), 'utf8'));
+    expect(record.environment.dir).toBe(a.skill.envDir);
+    expect(record.environment.packages).toEqual(packageList(config).list);
   }, 120000);
+
+  // The packages of the skill's environment, as the tool is recorded (the manager's call of Dec 3, 2026, 3:24 AM MT).
+  it('records every package of the skill\'s environment with its version and its licence, and names one that lacks either', () => {
+    const s = a.skill;
+    const { list, faults } = packageList(config);
+    expect(faults).toEqual([]);
+    expect(list.map((p) => p.name)).toEqual(Object.keys(s.packages));
+    expect(Object.keys(s.licences).sort()).toEqual(Object.keys(s.packages).sort());
+    for (const p of list) {
+      expect(p.version).toBe(s.packages[p.name]);
+      expect(p.licence).toBe(s.licences[p.name]);
+      expect(p.licence.trim()).not.toBe('');
+    }
+    expect(typeof s.licencesNote).toBe('string');
+    // The lines the command prints: one for each package, with both.
+    const lines = packageLines({ list, faults });
+    expect(lines).toHaveLength(list.length + 1);
+    expect(lines[0]).toContain(`the ${list.length} packages`);
+    list.forEach((p, i) => expect(lines[i + 1]).toBe(`audiomap:   ${p.name} ${p.version}  ${p.licence}`));
+    // A package with no licence beside it, and a licence of a package that is not pinned, are named.
+    const broken = structuredClone(config);
+    const [first, second] = Object.keys(s.packages);
+    delete broken.tools.audiomap.skill.licences[first];
+    broken.tools.audiomap.skill.licences[second] = ' ';
+    broken.tools.audiomap.skill.licences['not-pinned'] = 'MIT';
+    const got = packageList(broken);
+    expect(got.faults).toEqual([
+      `tools.audiomap.skill.licences names no licence for ${first}`,
+      `tools.audiomap.skill.licences names no licence for ${second}`,
+      'tools.audiomap.skill.licences names not-pinned, which tools.audiomap.skill.packages does not pin',
+    ]);
+    expect(packageLines(got).filter((l) => l.startsWith('FAIL  '))).toHaveLength(3);
+    expect(packageLines(got)[1]).toContain('NO LICENCE NAMED');
+    const none = structuredClone(config);
+    delete none.tools.audiomap.skill.licences;
+    expect(packageList(none).faults).toHaveLength(list.length);
+    // No record of a map the skill's script did not make claims the environment.
+    const outDir = join(root, 'out-grid-packages');
+    runAudiomap(config, { sourceDir: join(root, 'no-source'), outDir });
+    expect(JSON.parse(readFileSync(join(outDir, 'record.json'), 'utf8')).environment).toBe(null);
+  });
+
+  it.skipIf(block !== null)(`the licences recorded are those the packages name in the environment${block ? ` (NOT RUN here: ${block.why})` : ''}`, () => {
+    const code = 'import importlib.metadata as m, json\nout = {}\nfor d in m.distributions():\n    md = d.metadata\n    out[md["Name"]] = [md.get("License-Expression") or "", (md.get("License") or "").strip().split("\\n")[0], [c.split(" :: ")[-1] for c in (md.get_all("Classifier") or []) if c.startswith("License ::")]]\nprint(json.dumps(out))';
+    const held = JSON.parse(execFileSync(join(rootPath(a.skill.envDir), 'bin', a.skill.python), ['-c', code], { encoding: 'utf8' }));
+    const norm = (n) => n.toLowerCase().replace(/[-_.]+/g, '-');
+    const byName = Object.fromEntries(Object.entries(held).map(([n, v]) => [norm(n), v]));
+    for (const { name, licence } of packageList(config).list) {
+      const [expression, field, classifiers] = byName[norm(name)];
+      // The expression where the package gives one; else its licence field or its classifier, one of which the recorded words begin with.
+      if (expression) expect(licence, name).toBe(expression);
+      else expect([field, ...classifiers].filter(Boolean).some((said) => licence === said || licence.startsWith(said)), `${name}: ${licence} against ${JSON.stringify([field, classifiers])}`).toBe(true);
+    }
+  }, 60000);
 });
