@@ -1822,6 +1822,13 @@
       "pictureCritic": "R1",
       "note": "What npm run judged (tools/judged.mjs) reads to write the judged list from views; the build's starting names (Dec 3, 2026), each the name of a thing kit/07-QUALITY-BAR.md, Judged views, already rules and the config held in words only (tiers.note, formats.note). file is where the list is written; progress and heading are where it stands once the lead has put it there. stillTier is the tier of every judged still. clipTiers are the tiers of a judged clip in working rounds and for the record round and a review stop; clipFormat is the key of formats a judged clip is made at. pictureCritic is the critic that alone judges the test still of a low view and reads the compare stills."
     },
+    "seq": {
+      "folder": "out/work/seq",
+      "tier": "rough",
+      "format": "preview",
+      "blockout": { "secondsPerArea": 4, "file": "previewBlockoutWalk" },
+      "note": "What npm run seq (tools/seq.mjs) reads; the build's starting names and number (Dec 3, 2026). folder is where a run of frames is written (kit/05-ARCHITECTURE.md, The helper commands). tier is the tier of the preview of the blockout walk (kit/08-BUILD-ORDER.md, Phase 2, step 7: the rough tier) and of a run that names none; format is the key of formats a run is drawn at. blockout.secondsPerArea is the build's starting number for 'a few seconds in each area'; blockout.file is the key of export.files that names the preview's file."
+    },
     "note": "The names and numbers of the helper commands in tools/ that the config held nowhere else (addendum 005, rule 23). Each is the build's starting name or number, set by the build on Dec 3, 2026, read by code; the lead may tune each with a logged reason."
   }
 }

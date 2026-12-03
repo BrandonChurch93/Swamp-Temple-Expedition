@@ -28,6 +28,7 @@
     "parts": "node tools/parts.mjs",
     "hostcheck": "node tools/hostcheck.mjs",
     "judged": "node tools/judged.mjs",
+    "seq": "node tools/seq.mjs",
     "sound": "node pipeline/sound/sound.mjs"
   },
   "dependencies": {
