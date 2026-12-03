@@ -1,0 +1,7 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "git": {
+    "deploymentEnabled": false
+  },
+  "ignoreCommand": "[ \"$VERCEL_GIT_COMMIT_REF\" = \"main\" ] || exit 0; P=$(git rev-parse --verify -q HEAD^ 2>/dev/null) || exit 0; [ -n \"$P\" ] || exit 0; { git log -1 --format=%B 2>/dev/null; printf '%s\\n' \"$VERCEL_GIT_COMMIT_MESSAGE\"; } | tr -d '\\r' | grep -Fxq -- \"Deploy-To-Vercel: swamp-temple-expedition $P\" && exit 1; exit 0"
+}

@@ -4,16 +4,16 @@ The Builder's memory. Read it at the start of every task and after every compact
 
 ## Status
 
-- Build: not started. The kit is final (Dec 2, 2026): Brandon lifted his hold on the final plan that day (`hold.liftedWords`).
-- Phase: none
+- Build: in progress. Started Dec 2, 2026, 5:30 PM MT, in this chat, on Brandon's paste of the opener (5:28 PM MT) and his answer "Start it here" (5:30 PM MT). The kit is final (Dec 2, 2026): Brandon lifted his hold on the final plan that day (`hold.liftedWords`).
+- Phase: 0 · Ground truth, in progress
 - Review stop 1 (Phase 3, holds recording the full film): not reached
 - Review stop 2 (the sound test, from Phase 2; holds every further paid ElevenLabs call, except the remakes his notes on the test ask for): not reached
 - Review stop 3 (Phase 6, holds the final render and `BUILD COMPLETE`): not reached
-- Opener hold: not checked
+- Opener hold: none
 - Quality check: not reached
-- Wake-up: not set
+- Wake-up: set. One repeating wake-up every 30 minutes (`work.statusMaxGapMinutes`), delivered to this chat, named "Swamp Temple Expedition build wake-up". Set Dec 2, 2026, 5:38 PM MT; first run 6:08 PM MT. MEASURED: this chat's list of wake-ups was empty before it was set
 - Extensions: 0
-- Shared rules: `kit/shared/` copied from `studio-workflow` at commit: `f3d58b2`, by the planner on Dec 1, 2026. The Builder's own copy in Phase 0: not copied
+- Shared rules: `kit/shared/` copied from `studio-workflow` at commit: `f3d58b2`, by the planner on Dec 1, 2026. The Builder's own copy in Phase 0: read at commit `7921650` on Dec 2, 2026, 5:39 PM MT. Five files copied (`HOUSE-RULES.md`, `quality-bar.md`, `status.md`, `openers.md`, `closing-blocks.md`); MEASURED: each is byte for byte what `kit/shared/` already held. `PERPLEXITY-FACTS.md` was not copied (addendum 001, Part E): MEASURED, the newer file differs from the copy here in two places only, its date line and one new section about a hosting account, and details of an account do not go into this public repo. The lead reads the newer file in the private repo and follows it; every task goes on reading the copy here. No `anchors/` folder exists at `7921650` (MEASURED)
 - Review page: none
 - Live address: none
 - Repo: public. MEASURED by the planner, Dec 2, 2026, 5:32 AM MT. It stays public while the build runs (`repo.publicNote`).
@@ -22,7 +22,36 @@ The "Build:" line takes one of three values: `not started`, `in progress`, `comp
 
 ## Opener
 
-none. Phase 0 records here, word for word, the opener that started the build, and checks that it carries every field of the one in `kit/10-KICKOFF.md`, Start the build. Phase 0 then runs the opener check: it compares the opener with the config, line by line, and logs under "Notes from Brandon" both readings of every line that differs from the config, and of each of the three sentences that is missing from its Notes (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth). Where its ElevenLabs line names a smaller number than `elevenlabs.cap`, or no number, or its Notes leave out the sentence on the private sound repo, no paid call is made until the manager's addendum, and the "Opener hold" line under Status says so (the same place).
+Pasted by Brandon in this chat on Dec 2, 2026, 5:28 PM MT. Word for word, read back from the chat's own record of his message:
+
+```text
+BUILD MODE
+Project: Swamp Temple Expedition
+Mode: Multi-agent
+Repo: https://github.com/BrandonChurch93/Swamp-Temple-Expedition (branch main)
+Kit path: AGENTS.md and kit/
+Final resolution: 4K only
+Render host: Asked before the final render, with the measured numbers. Cloud until then
+Music file: None yet. Brandon hand-picks royalty-free music. The cut is made on a marked grid until his file arrives, and the final render waits for it
+ElevenLabs budget: 3,000 credits. This is the first cap, for the sound test. The full 15,000 comes only after Brandon has heard the sound test and approved it
+Quality clock: 36 hours
+Review stops: Three. 1: the first finished area, with the human-motion clip. 2: the sound test. 3: the whole piece
+Notes: This chat builds the showcase version only: the world at full quality and the film made from it. The repo is the plan. Read AGENTS.md, then kit/00-README.md, then the kit in its order, and work from start to finish. The hold on the final plan is lifted. The final picture set of this project is approved, and its pictures are the targets. Generated sound files are kept in a private repo that the lead of this chat creates, Swamp-Temple-Expedition-Sound; none is committed to the public repo as a file of its own or published at an address by itself. The prompt text for the With Prompt cut is asked at the rough cut. A message that starts with MANAGER: is from the manager, the Desert/Swamp VR manager, https://www.perplexity.ai/computer/tasks/e3024a60-59ab-4d07-9194-addf68eb2230 (AGENTS.md, The manager).
+```
+
+The opener check, Dec 2, 2026, 5:35 PM MT (`kit/08-BUILD-ORDER.md`, Phase 0, step 1; addendum 001, Part C):
+
+- The whole block against the block of `kit/10-KICKOFF.md`, Start the build (lines 23 to 34): MEASURED, 12 lines and 1,548 characters each, the same byte for byte. 0 differences.
+- Every field of the BUILD MODE opener is there (`kit/shared/openers.md`): Project, Mode, Repo, Kit path, Final resolution, Render host, Music file, ElevenLabs budget, Quality clock, Review stops, Notes. No placeholder is left in it.
+- Final resolution: "4K only" in the opener, "4K only" in `film.finalResolution`. Same.
+- ElevenLabs budget: 3,000 credits in the opener, 3000 in `elevenlabs.cap`. Same.
+- Quality clock: 36 hours in the opener, 36 in `quality.hours`. Same.
+- Review stops: three in the opener (the first finished area with the human-motion clip, the sound test, the whole piece), three in `review.stops` (Phase 3, Phase 2, Phase 6). Same.
+- The three sentences of its Notes are all there: "The hold on the final plan is lifted." (`hold.liftedWords`); "The final picture set of this project is approved, and its pictures are the targets." (`keysPendingWords`); the sentence on the private sound repo, which names `Swamp-Temple-Expedition-Sound` (`elevenlabs.sourceRepo`).
+- Result: no difference and nothing missing, so nothing is held: "Opener hold: none". No config was changed.
+- Words of his outside the block: "Start it here" (5:30 PM MT) and "Start listen to manager" (5:11 PM MT), logged under "Notes from Brandon".
+
+The rule this section follows: Phase 0 records here, word for word, the opener that started the build, and checks that it carries every field of the one in `kit/10-KICKOFF.md`, Start the build. Phase 0 then runs the opener check: it compares the opener with the config, line by line, and logs under "Notes from Brandon" both readings of every line that differs from the config, and of each of the three sentences that is missing from its Notes (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth). Where its ElevenLabs line names a smaller number than `elevenlabs.cap`, or no number, or its Notes leave out the sentence on the private sound repo, no paid call is made until the manager's addendum, and the "Opener hold" line under Status says so (the same place).
 
 ## Latest pictures
 
@@ -40,7 +69,7 @@ From Phase 2 on, two teams work at the same time and the lead builds nothing (`k
 
 | Phase | Plain summary (one line) | Brandon receives | Status |
 | --- | --- | --- | --- |
-| 0 | Ground truth: measure the workspace, pin every version, set up the repo's tools, create the private sound repo | The first status with his look pick and a still of the heavy test scene | pending |
+| 0 | Ground truth: measure the workspace, pin every version, set up the repo's tools, create the private sound repo | The first status with his look pick and a still of the heavy test scene | in progress |
 | 1 | The adventure on paper and the rough cut: the whole route written out step by step, and the film cut from the pictures | The rough cut made from the pictures on the cut list, and the question for the prompt text | pending |
 | 2 | Engine and blockout: the whole walk from start to end on grey stand-ins. The sound test (row 1 of `elevenlabs.order`) is started at the start of the phase and does not wait for the other steps | The whole walk on grey stand-ins at the live address, a preview of the blockout walk, the first motion test clip. Review stop 2, the sound test, in the first status after row 1 of `elevenlabs.order` ends, in Phase 2 or in whatever phase the build then is. It holds further paid ElevenLabs calls and never the gate of the phase; while rows 2 to 5 wait for his approval, the final render and `BUILD COMPLETE` wait for them | pending |
 | 3 | The look sample: the boardwalk (`boardwalk`) finished, with the method tests; the parts of `crossing`, `causeway`, `gate` and `landing` that the frames of Review stop 1 have in sight; the alligator, which the two stills show; the hands and the tools the human-motion clip shows | Review stop 1: the look-sample unit as two stills (one beside his look pick, one beside its scene picture), a clip of it, the human-motion test clip | pending |
@@ -117,7 +146,12 @@ none
 
 ## Decisions made by the Builder
 
-none
+- Dec 2, 2026, 5:30 PM MT: the chat's title is not changed by the Builder. It read "Swamp Temple Expedition (Planning)" when Brandon pasted the opener here. The house rules give the stage mark in a chat's title to Brandon, and `kit/10-KICKOFF.md`, which names the title "(Building)", is not a file the Builder acts on. The manager made the same call at 5:34 PM MT (Calls by the manager, Later calls) and is telling him.
+- Dec 2, 2026, 5:35 PM MT: the build works in a fresh clone of `main` in a new folder of the workspace, taken at commit `2423ffb`. Nothing from the planning-era folders is copied into it, and none of them is deleted (the manager's call of 5:34 PM MT).
+- Dec 2, 2026, 5:40 PM MT: the mark for a build on Vercel (addendum 001, Part A, rule 24). It is one whole line of the commit's message: `Deploy-To-Vercel: swamp-temple-expedition <the full sha of the commit's first parent>`. Why the parent's sha is in it: a message copied onto another commit (a cherry-pick, a squash, a revert) then holds a line that no longer fits, so no other commit can carry the mark by accident. A marked commit is made on top of a pushed commit and needs to change no file of the world. The lead never writes that line by itself in any other message.
+- Dec 2, 2026, 5:40 PM MT: the two locks in `vercel.json`. Lock 1: `git.deploymentEnabled` is `false`, which switches every branch off (STATED: https://vercel.com/docs/project-configuration/git-configuration). Lock 2: `ignoreCommand`, written inline so that no missing file can make it fail open. It ends 0 unless the branch Vercel names is `main` and the commit's message, read by git and from the value Vercel hands it, holds the mark as a whole line; every failure on the way ends 0. For a marked commit lock 1 is opened by `"deploymentEnabled": {"main": true, "*": false, "**": false}` (STATED by the same page: where a branch fits several rules, one `true` is enough) and the commit after it sets `false` again. Neither lock has been seen at work on Vercel: UNKNOWN until a project is connected.
+- Dec 2, 2026, 5:41 PM MT: the hand runs of the skip step, MEASURED before the first push, in a clone made as Vercel makes its own (`git clone --depth=10`), with the values Vercel hands the step (`VERCEL_GIT_COMMIT_REF`, `VERCEL_GIT_COMMIT_MESSAGE`). The two endings the addendum asks for: a commit of `main` with no mark ends 0 (skipped); a commit of `main` with the mark ends 1 (built), under `sh` and under `bash`. Eight more ways, each ends 0 unless said: the marked commit on a branch `agent/x`; the branch value missing; the mark's line copied onto another commit; the mark quoted inside a longer line; no git folder; git not installed; the first commit of a repo, which has no parent; and the message value holding only the first line, where git still reads the whole message and it ends 1.
+- Dec 2, 2026, 5:41 PM MT: the start check is logged (Session log) with each of the five long keys as its opening sentence, its length and its sha256, and the two short keys in full. Each long key is about 1,700 characters, and seven whole copies would be read again at every task. The whole values are in `config/showcase.json` at commit `2423ffb`.
 
 ## Calls by the manager
 
@@ -161,11 +195,26 @@ From planning. The Builder logs later calls under these.
 - Dec 2, 2026, 1:59 PM MT (the manager's call): the opener check. The opener is Brandon's to paste, and he may change a line before he pastes. Compare the opener with the config, line by line: the final resolution (`film.finalResolution`), the ElevenLabs budget (`elevenlabs.cap`), the quality clock (`quality.hours`), the review stops (`review.stops`), and the three sentences of its Notes on the hold, the pictures and the private sound repo (`hold.liftedWords`, `keysPendingWords`, `elevenlabs.sourceRepo`). A field of the opener that is missing is the first-minute check of `kit/shared/openers.md`: stop and ask for it. Where a line differs from the config, or one of the three sentences is missing from its Notes, log both as they read under "Notes from Brandon" in `kit/PROGRESS.md`, write one `FOR THE MANAGER:` line, change no config, and keep building from the config. Two things follow at once, because they only ever lower a spend: where the opener's ElevenLabs line names a smaller number than `elevenlabs.cap`, or no number, no paid call is made until the manager's addendum, which, where the line names a number, sets the cap to it and with it the credits kept for his notes and the test list; and where the sentence on the private sound repo is missing, the repo is not created and no paid call is made until the manager's addendum. Either is a hold of the opener check. Write the result of the check on the "Opener hold" line under Status in `kit/PROGRESS.md`: `none`, or what is held back. `npm run sound` makes no paid call unless that line reads `none`, and a hold written there is changed to `none` only on the manager's addendum. Where the sentence on the pictures is missing, the pictures of `keys` stay the targets by the manager's call, and no message to him says that Brandon approved the set until the manager's addendum brings his words on it: where a message would say "its approved picture", it says "its picture" (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth).
 - Dec 2, 2026, 1:59 PM MT (the manager's call): how a stop is shown. At a review stop no picture or video sent is taller than about 1.5 times its width. The `REVIEW` block, with its one question, is the first message of the stop; where one message cannot carry every file, the rest follow at once in the next (`kit/08-BUILD-ORDER.md`, The three review stops; `AGENTS.md`, Showing the work).
 
-Later calls: none
+Later calls:
+
+- Addendum 001, Dec 2, 2026, 3:54 PM MT (`kit/addenda/001-hosting-pushes-opener.md`), in force from the first step of the build. How each part was applied:
+  - Part A (where things are hosted): `vercel.json` with both locks shut is in the first commit this build pushes, the mark is chosen and the skip step was run by hand both ways (Decisions made by the Builder). The working address and the working review page stay private for the whole build, and a look without an account that is refused is the pass. `README.md` names no Perplexity address. Nothing goes up on Vercel before Brandon's go, asked once after Review stop 3. `BUILD COMPLETE` never waits for Vercel.
+  - Part B (a failed push): no paid call is made while the newest push to the private sound repo has not gone through; `npm run sound` will check that before each paid call; two failed pushes in a row to either repo go to the manager at once and the paid calls rest. No paid call has been made.
+  - Part C (an edited opener): the whole pasted block was compared with `kit/10-KICKOFF.md`, lines 23 to 34. No difference (Opener), so the "Opener hold" line reads `none`.
+  - Part D (the first cap, clock times): 3,000 stands, as his paste names it. A time of day without a zone is read as Mountain Time.
+  - Part E (the copy of the shared rules): five files copied, `PERPLEXITY-FACTS.md` left as it stands here, the newer one read in the private repo at `7921650` (Status, Shared rules). Nothing of its new section is written in this repo.
+- The manager's mail of Dec 2, 2026, 5:34 PM MT, the first to the build. It starts no work: the start is Brandon's paste of 5:28 PM MT and his "Start it here" of 5:30 PM MT. Its five parts:
+  - Part 1, "Brandon's words in my chat since your start": named here by its heading only, as the mail asks. It changes nothing in what is bought or when. Addendum 002 is to carry it; it is not in the repo yet.
+  - Part 2, "This chat is the build chat": where the kit says that the build chat is new, or titled "Swamp Temple Expedition (Building)", read: this chat. The Builder does not rename the chat. The repo is the plan, and what this chat and its helpers remember from planning is not; where they differ the repo holds. The manager's mails from before 5:28 PM MT are spent. The build works in a fresh clone of `main` in a new folder (done, 5:35 PM MT). Nothing from the planning-era disk goes into the repo and none of it is deleted; a file of it that seems needed is named to the manager in one line first. The picture targets are the files `keys` names, read from the fresh clone, and no picture file of the planning-era disk is opened. Helpers are made new for the build and briefed from the repo with the rule on grids word for word; the helpers of the picture rounds are left idle and not reused.
+  - Part 3, "The rest of the hosting note (addendum 001, Part E, rule 3)": named here by its heading only. It is kept in the chat, and nothing of it is written in this repo.
+  - Part 4, "How I hear you": every `FOR THE MANAGER:` line is mailed to the manager's chat as well; one line by mail when a phase ends and when a review stop is shown, with the commit, and it is never waited on.
+  - Part 5, "What stays his": a review stop is released only by Brandon's own words. A new cap, his approval of the sound test, or a sound model he names reaches the build only by the manager's addendum.
 
 ## Notes from Brandon
 
-none
+- Dec 2, 2026, 5:11 PM MT, in this chat, before the opener: "Start listen to manager". Applied: his words went to the manager at once, and the chat took its work from the manager's mail.
+- Dec 2, 2026, 5:28 PM MT, in this chat: the BUILD MODE opener (Opener, above). The chat was titled "Swamp Temple Expedition (Planning)" at that minute. The manager's mail of 4:57 PM MT had asked for one question to him if he pasted the block here, so the lead asked whether he wants the build started in this chat.
+- Dec 2, 2026, 5:30 PM MT, in this chat, his answer to that question: "Start it here". Applied: the build started here at 5:30 PM MT. His words and their time were mailed to the manager.
 
 ## Blocked turns
 
@@ -225,7 +274,20 @@ none
 
 ## Session log
 
-none
+- Dec 2, 2026, 5:30 PM MT: the build starts in this chat (Notes from Brandon). Stop condition 1 checked first, MEASURED: all 26 files that `keys` names exist and each matches its sha256 in the config and in `references/approved/MANIFEST.sha256`; `keysPending` is empty.
+- Dec 2, 2026, 5:33 PM MT: the start check (`kit/08-BUILD-ORDER.md`, Before Phase 0, in every task). Pass. The kit does not say draft: the "Build:" line read "not started. The kit is final (Dec 2, 2026)", and the kit lies in `kit/`, not under `planning/kit-draft/`. The seven keys as they read at commit `2423ffb`:
+  - `hold.liftedWords` (1,758 characters, sha256 `6ffc9ca2f8bddd2e6fed7a58aa4dea4c96faf7396a984742470dacf10b65c1ca`) opens: Brandon, Dec 2, 2026, 10:50 AM MT: "Awesome, yeah everything you just said sounds great to me. Let's get the models to work on this as soon as you're done with the plan."
+  - `quality.hours`: 36
+  - `quality.pickedOn` (1,634 characters, sha256 `a279ac746a77bf2f0a7f34fad5839e46d9bf2a15c5bd29ac9c57d4989b7be689`) opens with the same words of his, of the same minute.
+  - `film.finalResolution`: "4K only", one of the four answers of the opener.
+  - `film.finalResolutionWords` (1,683 characters, sha256 `f86bef96d7089cf1fccc70eca62ef97415215708944ab17fc7ea2bcc8e359446`) opens with the same words of his.
+  - `review.words` (1,779 characters, sha256 `a5d83b19b9b3fd7fcbce06b9195802d3a342627d31f473f3d93f3175463bc2c0`) opens with the same words of his.
+  - `keysPendingWords` (2,327 characters, sha256 `f39bd8048e17ec7138cebd022f6521de4b40e8e8e9a51292af5250909fec2c84`) opens with the same words of his.
+- Dec 2, 2026, 5:35 PM MT: Phase 0, step 1. The opener is recorded and checked: no difference (Opener). A fresh clone of `main` at `2423ffb` is the working copy.
+- Dec 2, 2026, 5:38 PM MT: the wake-up is set, every 30 minutes, to this chat (Status).
+- Dec 2, 2026, 5:39 PM MT: Phase 0, step 2. The shared rules were read at `7921650`; five files copied, none of them changed by it (Status, Shared rules).
+- Dec 2, 2026, 5:42 PM MT: Phase 0, step 3. `vercel.json` written with both locks shut and the skip step run by hand (Decisions made by the Builder). "Build:" reads `in progress`. First push of the build: see Push log.
+- MEASURED on the lead's machine, Dec 2, 2026, 5:37 PM MT: 7.3 GB of disk free of 20 GB, under `work.freeDiskGb` (10). About 3.7 GB of it is planning-era folders, which stay (the manager's call). Renders check free disk before they start; the long renders are planned for helper machines. One `FOR THE MANAGER:` line goes with the opening status.
 
 ## From planning (Dec 1, 2026)
 
