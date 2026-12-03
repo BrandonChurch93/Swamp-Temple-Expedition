@@ -47,10 +47,8 @@ const UNREAD: Record<string, string> = {
   'MessageRow.clears': 'hands',
   // The units: the acts that change no state, what a mechanism changes, the room of a state, the unit of a point.
   'FreeRow.asks': 'scenes',
-  'FreeRow.mechanism': 'scenes',
   'FreeRow.kit': 'scenes',
   'MechanismRow.changes': 'scenes',
-  'StateRow.room': 'scenes',
   'SetBackRow.pointUnit': 'scenes',
   // The open marks are for a person: the copy prints them as open points, and no code steps by them.
   'OpenMark.reading': 'walk',
