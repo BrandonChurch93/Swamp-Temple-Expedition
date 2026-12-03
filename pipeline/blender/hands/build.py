@@ -1,0 +1,379 @@
+# The walker's hand: one skin over a skeleton, made by this script. The script is the recipe.
+#
+#   blender -b --python pipeline/blender/hands/build.py -- --out <folder> [--side right|left]
+#           [--render <folder>] [--poses open,closed] [--views back,palm,thumb,walker] [--samples n]
+#
+# Shape numbers: proportions.json beside this file. Sizes: config/showcase.json, by the paths that file names.
+# Frames: the hand's own axes are across, along, up (see proportions.json). In Blender they are X, Y, Z;
+# the exporter turns them into the model file's x, -z, y (metres, +y up, -z forward).
+import bpy, bmesh, json, math, os, sys
+import numpy as np
+from mathutils import Vector, Matrix, Quaternion
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+ARGS = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
+def flag(name, default=None):
+    key = '--' + name
+    return ARGS[ARGS.index(key) + 1] if key in ARGS else default
+
+CFG = json.load(open(os.path.join(ROOT, 'config', 'showcase.json')))
+P = json.load(open(os.path.join(HERE, 'proportions.json')))
+def at(path):
+    v = CFG
+    for k in path.split('.'): v = v[k]
+    return v
+SIZE = at(P['config']['handSize']); L = SIZE[2]
+GRIP = at(P['config']['grip'])
+SIDE = flag('side', P['builtSide'])
+TWO_PI = math.pi * 2
+X, Y, Z = Vector((1, 0, 0)), Vector((0, 1, 0)), Vector((0, 0, 1))
+def m(share): return share * L
+def V(a): return Vector((m(a[0]), m(a[1]), m(a[2])))
+def rad(d): return math.radians(d)
+
+# ---- the shape, as closed pieces that one skin is then drawn over -------------------------------------------
+
+def ring(bm, c, u, v, a, b, square, n):
+    out = []
+    for i in range(n):
+        t = TWO_PI * i / n; cu, sv = math.cos(t), math.sin(t)
+        out.append(bm.verts.new(c + u * (a * math.copysign(abs(cu) ** (2 / square), cu)) + v * (b * math.copysign(abs(sv) ** (2 / square), sv))))
+    return out
+
+def loft(bm, rings):
+    n = len(rings[0])
+    for r0, r1 in zip(rings, rings[1:]):
+        for i in range(n): bm.faces.new((r0[i], r0[(i + 1) % n], r1[(i + 1) % n], r1[i]))
+    bm.faces.new(list(reversed(rings[0]))); bm.faces.new(rings[-1])
+
+def palm_end(across):
+    """Where the palm ends (the line of the webs) at a place across the hand, in metres along."""
+    pa = P['palm']; k = (across - m(pa['arcAt'])) / m(pa['halfWidth'])
+    return m(pa['end']) - m(pa['dropLittle'] if k > 0 else pa['dropIndex']) * k * k
+
+def stations_loft(bm, stations, bend):
+    n = P['skin']['around']; rings = []
+    for s in stations:
+        c = Vector((m(s['across']), m(s['along']), m(s['up'])))
+        rings.append(ring(bm, c, X, Z, m(s['halfWidth']), m(s['halfThick']), s['square'], n))
+    if bend:
+        for r in rings:
+            for v in r: v.co.y *= palm_end(v.co.x) / m(P['palm']['end'])
+    loft(bm, rings)
+
+def blob(bm, centre, long_dir, up_dir, radii):
+    """An egg: radii across, along its own long direction, up."""
+    side = long_dir.cross(up_dir).normalized(); rings = []; k = 9
+    for i in range(1, k):
+        t = -1 + 2 * i / k; w = math.sqrt(1 - t * t)
+        rings.append(ring(bm, centre + long_dir * (radii[1] * t), side, up_dir, radii[0] * w, radii[2] * w, 2.0, 16))
+    loft(bm, rings)
+
+class Chain:
+    """A finger or the thumb: a straight run of three bones from its base joint, with its widths."""
+    def __init__(self, name, base, direction, up, bones, widths, spec):
+        self.name, self.base, self.dir = name, base, direction.normalized()
+        self.up = (up - self.dir * up.dot(self.dir)).normalized()
+        self.side = self.dir.cross(self.up).normalized()
+        self.bones, self.long = bones, sum(bones)
+        self.joints = [0.0, bones[0], bones[0] + bones[1]]
+        self.spec = spec
+        self.cap = widths[3] * spec['capOfWidth01']
+        self.marks = [0.0, self.joints[1], self.joints[2], self.long - self.cap]
+        self.widths = widths
+    def half_width(self, s):
+        w = np.interp(s, self.marks, self.widths); sp = self.spec
+        for j in self.joints[1:]: w = w * (1 + sp['bulge01'] * np.exp(-((s - j) / m(sp['bulgeLong'])) ** 2))
+        return w
+    def half_thick(self, s): return self.half_width(s) * self.spec['thick01']
+    def build(self, bm):
+        sp = self.spec; n = P['skin']['around'] * 3 // 4; rings = []
+        s = -m(sp['rootInside']); end = self.long - self.cap; step = m(P['skin']['step'])
+        w = float(self.half_width(s))
+        for i in range(5, 0, -1):       # a round root, so no flat end shows where a root is not covered
+            a = i / 6 * math.pi / 2 * 0.985; k = math.cos(a)
+            rings.append(ring(bm, self.base + self.dir * (s - w * math.sin(a)), self.side, self.up, w * k, w * sp['thick01'] * k, sp['square'], n))
+        while s < end:
+            rings.append(ring(bm, self.base + self.dir * s, self.side, self.up, float(self.half_width(s)), float(self.half_thick(s)), sp['square'], n)); s += step
+        w = float(self.half_width(end))
+        for i in range(0, 6):
+            a = i / 6 * math.pi / 2 * 0.985; k = math.cos(a)
+            rings.append(ring(bm, self.base + self.dir * (end + self.cap * math.sin(a)), self.side, self.up, w * k, w * sp['thick01'] * k, sp['square'], n))
+        loft(bm, rings)
+
+def thumb_frame(t):
+    """The thumb's first bone by three angles in the hand's axes: yaw toward the thumb's side, pitch toward the palm,
+    roll of the nail (0 = up like the fingers' nails, 90 = toward the thumb's side, 180 = toward the palm's side)."""
+    yaw, pitch = rad(t['yawDeg']), rad(t['pitchDeg'])
+    d = Vector((-math.sin(yaw) * math.cos(pitch), math.cos(yaw) * math.cos(pitch), -math.sin(pitch)))
+    side = Vector((math.cos(yaw), math.sin(yaw), 0.0)); up0 = side.cross(d).normalized()
+    return d, Quaternion(d, -rad(t['rollDeg'])) @ up0
+
+def chains():
+    out = {}; F = P['fingers']; mid = F['each']['middle']
+    web = m(P['palm']['webDepth'])
+    middle_long = L - (palm_end(m(mid['across'])) - web)
+    for name, f in F['each'].items():
+        x = m(f['across']); base = Vector((x, palm_end(x) - web, m(F['up'])))
+        d = Quaternion(Z, rad(f['splayDeg'])) @ Y
+        long = middle_long * f['ofMiddle01']
+        out[name] = Chain(name, base, d, Z, [long * k for k in F['bones01']], [m(w) for w in f['halfWidth']], F)
+    T = P['thumb']; d, up = thumb_frame(T)
+    out['thumb'] = Chain('thumb', V(T['base']), d, up, [m(b) for b in T['bones']], [m(w) for w in T['halfWidth']], T)
+    return out
+
+def build_skin(CH):
+    bm = bmesh.new()
+    stations_loft(bm, P['palm']['stations'], True)
+    stations_loft(bm, list(reversed(P['forearm']['stations'])), False)
+    for c in CH.values(): c.build(bm)
+    for b in P['blobs']:
+        blob(bm, V(b['at']), Quaternion(Z, rad(b['yawDeg'])) @ Y, Z, [m(r) for r in b['radii']])
+    K = P['knuckle']
+    for name, c in CH.items():
+        if name == 'thumb': continue
+        blob(bm, c.base + Z * float(c.half_thick(0.0)) * K['upOfThick01'], c.dir, Z, [m(r) for r in K['radii']])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    raw = bpy.data.meshes.new('hand-pieces'); bm.to_mesh(raw); bm.free()
+    ob = bpy.data.objects.new('hand-pieces', raw); bpy.context.scene.collection.objects.link(ob)
+    S = P['skin']
+    r = ob.modifiers.new('one skin', 'REMESH'); r.mode = 'VOXEL'; r.voxel_size = m(S['voxel']); r.adaptivity = 0.0; r.use_smooth_shade = True
+    s = ob.modifiers.new('smooth', 'SMOOTH'); s.factor = S['smooth01']; s.iterations = S['smoothTimes']
+    dg = bpy.context.evaluated_depsgraph_get()
+    mesh = bpy.data.meshes.new_from_object(ob.evaluated_get(dg)); mesh.name = 'hand'
+    bpy.data.objects.remove(ob); bpy.data.meshes.remove(raw)
+    for p in mesh.polygons: p.use_smooth = True
+    hand = bpy.data.objects.new('hand', mesh); bpy.context.scene.collection.objects.link(hand)
+    mat = bpy.data.materials.new(P['material']); mat.use_nodes = True
+    bsdf = mat.node_tree.nodes['Principled BSDF']
+    bsdf.inputs['Base Color'].default_value = (*P['render']['clay'], 1); bsdf.inputs['Roughness'].default_value = P['render']['clayRough']
+    mesh.materials.append(mat)
+    return hand
+
+# ---- the skeleton --------------------------------------------------------------------------------------------
+
+def bone_list(CH):
+    """name, parent, head, tail, up: wrist is the bone of the forearm's stub and turns at the wrist."""
+    mid = CH['middle']; stub = m(P['forearm']['stations'][-1]['along'])
+    out = [('palm', None, Vector((0, 0, 0)), Vector((0, mid.base.y, 0)), Z),
+           ('wrist', 'palm', Vector((0, 0, 0)), Vector((0, stub, 0)), Z)]
+    for name, c in CH.items():
+        parent = 'palm'
+        for i in range(3):
+            head = c.base + c.dir * c.joints[i]; tail = head + c.dir * c.bones[i]
+            out.append(('%s_%d' % (name, i + 1), parent, head, tail, c.up)); parent = out[-1][0]
+    return out
+
+def build_skeleton(bones):
+    arm = bpy.data.armatures.new('hand-skeleton'); ob = bpy.data.objects.new('hand-skeleton', arm)
+    bpy.context.scene.collection.objects.link(ob); bpy.context.view_layer.objects.active = ob
+    bpy.ops.object.mode_set(mode='EDIT')
+    for name, parent, head, tail, up in bones:
+        b = arm.edit_bones.new(name); b.head, b.tail = head, tail; b.align_roll(up)
+        if parent: b.parent = arm.edit_bones[parent]; b.use_connect = False
+    bpy.ops.object.mode_set(mode='OBJECT')
+    return ob
+
+def sstep(a, b, x):
+    t = np.clip((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t)
+
+def weigh(hand, CH, bones):
+    names = [b[0] for b in bones]; col = {n: i for i, n in enumerate(names)}
+    n = len(hand.data.vertices); co = np.empty(n * 3); hand.data.vertices.foreach_get('co', co); co = co.reshape(n, 3)
+    W = np.zeros((n, len(names)))
+    h = m(P['wristBlend']); wp = sstep(-h, h, co[:, 1])
+    body = np.zeros((n, len(names))); body[:, col['palm']] = wp; body[:, col['wrist']] = 1 - wp
+    def along(c):
+        rel = co - np.array(c.base); s = rel @ np.array(c.dir)
+        r = np.linalg.norm(rel - np.outer(s, np.array(c.dir)), axis=1)
+        dn = r / c.half_width(np.clip(s, 0, c.long))
+        dn = np.where(s > c.long + c.cap, 99.0, dn)
+        return s, dn
+    def chain_weights(c, s, share):
+        hb = c.spec['blendOfWidth01']
+        b1 = sstep(c.joints[1] - hb * c.widths[1], c.joints[1] + hb * c.widths[1], s)
+        b2 = sstep(c.joints[2] - hb * c.widths[2], c.joints[2] + hb * c.widths[2], s)
+        out = np.zeros((n, len(names)))
+        out[:, col[c.name + '_1']] = share * (1 - b1); out[:, col[c.name + '_2']] = share * b1 * (1 - b2); out[:, col[c.name + '_3']] = share * b2
+        return out
+    fingers = [c for k, c in CH.items() if k != 'thumb']
+    sd = [along(c) for c in fingers]
+    dns = np.stack([np.where(s > -m(c.spec['rootBlend']), dn, 99.0) for c, (s, dn) in zip(fingers, sd)], axis=1)
+    near = dns.min(axis=1, keepdims=True)
+    aff = np.clip(1 - (dns - near) / 0.12, 0, 1); aff /= aff.sum(axis=1, keepdims=True)
+    taken = np.zeros(n)
+    for i, c in enumerate(fingers):
+        s, dn = sd[i]; rb = m(c.spec['rootBlend'])
+        share = aff[:, i] * sstep(-rb, rb, s) * (1 - sstep(1.5, 2.1, dn))
+        W += chain_weights(c, s, share); taken += share
+    W += body * (1 - taken)[:, None]
+    c = CH['thumb']; s, dn = along(c); rb = m(c.spec['rootBlend'])
+    share = sstep(-rb * 0.3, rb, s) * (1 - sstep(1.25, 1.9, dn))
+    W = W * (1 - share)[:, None] + chain_weights(c, s, share)
+    order = np.argsort(-W, axis=1)[:, :4]
+    top = np.take_along_axis(W, order, axis=1); top[top < 0.004] = 0; top /= top.sum(axis=1, keepdims=True)
+    groups = [hand.vertex_groups.new(name=nm) for nm in names]
+    for g in range(len(names)):
+        for k in range(4):
+            idx = np.nonzero((order[:, k] == g) & (top[:, k] > 0))[0]
+            for i in idx: groups[g].add([int(i)], float(top[i, k]), 'REPLACE')
+    return co
+
+# ---- poses ---------------------------------------------------------------------------------------------------
+
+def turn(splay_deg, flex_deg): return Quaternion(Z, rad(splay_deg)) @ Quaternion(X, -rad(flex_deg))
+
+def rod(CH):
+    """The grip the closed hand is shut round: a rod of the config's grip, lying across the palm."""
+    G = P['grip']; r = GRIP[0] / 2; a = Quaternion(Z, -rad(G['yawDeg'])) @ X
+    thick = np.interp(m(G['along']), [m(s['along']) for s in P['palm']['stations']], [m(s['halfThick']) for s in P['palm']['stations']])
+    c = Vector((m(G['across']), m(G['along']), -(float(thick) + r - m(G['sinkIntoPalm']))))
+    return c, a.normalized(), r
+
+def close_on(c, splay, centre, axis, radius, C, rest=None, first=0):
+    """Bends one finger joint after joint until each bone lies on the rod. Returns the three bends in degrees."""
+    rest = rest or Matrix((c.side, c.dir, c.up)).transposed()
+    flex = [0.0, 0.0, 0.0]
+    def touches(j):
+        M = rest; head = c.base
+        for i in range(j + 1):
+            M = M @ turn(splay if i == 0 else 0.0, flex[i]).to_matrix()
+            tail = head + M @ Vector((0, c.bones[i], 0))
+            if i == j:
+                for k in (0.3, 0.5, 0.7, 0.9, 1.0):
+                    p = head.lerp(tail, k); rel = p - centre; d = (rel - axis * rel.dot(axis)).length
+                    if d <= radius + float(c.half_thick(c.joints[i] + c.bones[i] * k)) - m(C['press']): return True
+            head = tail
+        return False
+    for j in range(first, 3):
+        while flex[j] < C['limitsDeg'][j] and not touches(j): flex[j] += C['stepDeg']
+    return flex
+
+def pose_angles(CH, name):
+    C = P['poses'][name]; out = {'fingers': {}, 'thumb': dict(C['thumb']), 'wrist': C['wrist']}
+    if C.get('round') == 'grip':
+        centre, axis, radius = rod(CH)
+        for k, c in CH.items():
+            if k == 'thumb': continue
+            splay = C['fingersSplayToDeg'] - P['fingers']['each'][k]['splayDeg']
+            out['fingers'][k] = {'splayDeg': splay, 'flexDeg': close_on(c, splay, centre, axis, radius, C)}
+        c = CH['thumb']; d, up = thumb_frame(C['thumb'])       # the thumb lies over the fingers that lie on the rod
+        bends = close_on(c, 0.0, centre, axis, radius + m(C['thumbOverFingers']), C, Matrix((d.cross(up), d, up)).transposed(), 1)
+        out['thumb']['flexDeg'] = [min(bends[1], C['thumbLimitsDeg'][0]), min(bends[2], C['thumbLimitsDeg'][1])]
+    else: out['fingers'] = C['fingers']
+    return out
+
+def set_pose(skeleton, A):
+    pb = skeleton.pose.bones
+    for b in pb: b.rotation_mode = 'QUATERNION'; b.rotation_quaternion = Quaternion()
+    for k, f in A['fingers'].items():
+        pb[k + '_1'].rotation_quaternion = turn(f['splayDeg'], f['flexDeg'][0])
+        pb[k + '_2'].rotation_quaternion = turn(0, f['flexDeg'][1]); pb[k + '_3'].rotation_quaternion = turn(0, f['flexDeg'][2])
+    t = A['thumb']; d, up = thumb_frame(t)     # the thumb's free base: set whole, by its three angles in the hand's axes
+    rest = skeleton.data.bones['thumb_1'].matrix_local.to_3x3()
+    pb['thumb_1'].rotation_quaternion = (rest.inverted() @ Matrix((d.cross(up), d, up)).transposed()).to_quaternion()
+    pb['thumb_2'].rotation_quaternion = turn(0, t['flexDeg'][0]); pb['thumb_3'].rotation_quaternion = turn(0, t['flexDeg'][1])
+    w = A['wrist']; pb['wrist'].rotation_quaternion = Quaternion(Z, rad(w[1])) @ Quaternion(X, -rad(w[0]))
+    bpy.context.view_layer.update()
+
+# ---- working renders: plain views of the shape ---------------------------------------------------------------
+
+def aim(ob, eye, target, up):
+    f = (target - eye).normalized(); r = f.cross(up).normalized(); u = r.cross(f)
+    M = Matrix((r, u, -f)).transposed().to_4x4(); M.translation = eye; ob.matrix_world = M
+
+def stage():
+    R = P['render']; sc = bpy.context.scene
+    cam = bpy.data.cameras.new('view'); cam.sensor_fit = 'VERTICAL'; cam.clip_start = 0.01
+    co = bpy.data.objects.new('view', cam); sc.collection.objects.link(co); sc.camera = co
+    sun = bpy.data.lights.new('sun', 'SUN'); sun.energy = R['sunStrength']; sun.angle = rad(R['sunWideDeg'])
+    so = bpy.data.objects.new('sun', sun); sc.collection.objects.link(so)
+    world = bpy.data.worlds.new('sky'); world.use_nodes = True; sc.world = world
+    world.node_tree.nodes['Background'].inputs['Color'].default_value = (*R['skyColour'], 1)
+    world.node_tree.nodes['Background'].inputs['Strength'].default_value = R['sky']
+    sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = int(flag('samples', R['samples'])); sc.cycles.use_denoising = True
+    sc.render.image_settings.file_format = 'PNG'; sc.view_settings.view_transform = 'Standard'
+    return co, so
+
+def shoot(co, so, view, png):
+    R = P['render']; v = R['views'][view]; sc = bpy.context.scene
+    target = V(v.get('target', R['target'])); up = Vector(v['up'])
+    if v.get('eye'):       # the walker's own eye, as the config places the hand before it, looking at the hand
+        side = at(P['config']['eyeSide']) * (1 if SIDE == 'right' else -1)
+        eye = Vector((-side, -at(P['config']['eyeNear']), at(P['config']['eyeDown'])))
+        co.data.angle_y = rad(v.get('fovDeg', at(P['config']['fov'])))       # narrowed to the hand where the view says so
+    else:
+        eye = target + Vector(v['from']).normalized() * m(R['distance']); co.data.angle_y = rad(R['fovDeg'])
+    aim(co, eye, target, up)
+    tilt = R['sunFromViewDeg']
+    so.matrix_world = co.matrix_world @ Matrix.Rotation(rad(tilt[1]), 4, 'Y') @ Matrix.Rotation(rad(tilt[0]), 4, 'X')
+    sc.render.resolution_x = R['height'] * 16 // 9 if v.get('wide') else R['width']
+    sc.render.resolution_y = R['height']; sc.render.resolution_percentage = 100
+    sc.render.filepath = os.path.abspath(png)
+    bpy.ops.render.render(write_still=True)
+
+def show_rod(CH):
+    centre, axis, radius = rod(CH)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=48, radius=radius, depth=GRIP[2] * P['grip']['shownLong01'], location=centre)
+    ob = bpy.context.active_object; ob.name = 'grip'
+    ob.rotation_mode = 'QUATERNION'; ob.rotation_quaternion = Z.rotation_difference(axis)
+    mat = bpy.data.materials.new('grip'); mat.use_nodes = True
+    mat.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (*P['render']['rod'], 1)
+    ob.data.materials.append(mat); bpy.ops.object.shade_smooth()
+    return ob
+
+# ---- the file ------------------------------------------------------------------------------------------------
+
+def nodes_of(file):
+    """The turn and the place of every named node of a .glb, in its parent's frame, as the file holds them."""
+    raw = open(file, 'rb').read(); n = int.from_bytes(raw[12:16], 'little'); doc = json.loads(raw[20:20 + n])
+    return {nd['name']: {'q': nd.get('rotation', [0, 0, 0, 1]), 'p': nd.get('translation', [0, 0, 0])} for nd in doc['nodes'] if 'name' in nd}
+
+def write_glb(hand, skeleton, file, at_rest):
+    bpy.ops.object.select_all(action='DESELECT'); hand.select_set(True); skeleton.select_set(True)
+    bpy.context.view_layer.objects.active = skeleton
+    bpy.ops.export_scene.gltf(filepath=file, export_format='GLB', use_selection=True, export_yup=True, export_apply=False, export_tangents=True,
+                              export_skins=True, export_extras=False, export_animations=False, export_cameras=False, export_lights=False,
+                              export_rest_position_armature=at_rest)
+
+def export(hand, skeleton, folder, record):
+    os.makedirs(folder, exist_ok=True); name = 'hand-' + SIDE
+    names = [b.name for b in skeleton.pose.bones]; record['turns'] = {}; tmp = os.path.join(folder, name + '.pose.glb')
+    for pose, angles in record['poses'].items():       # each pose as the turns a node of the file takes, read back from a posed file
+        set_pose(skeleton, angles); write_glb(hand, skeleton, tmp, False); got = nodes_of(tmp)
+        record['turns'][pose] = {k: got[k]['q'] for k in names}
+    os.remove(tmp)
+    for b in skeleton.pose.bones: b.rotation_quaternion = Quaternion()
+    bpy.context.view_layer.update()
+    file = os.path.join(folder, name + '.glb'); write_glb(hand, skeleton, file, True)
+    rest = nodes_of(file); record['rest'] = {k: rest[k] for k in names}
+    record['file'] = name + '.glb'; record['bytes'] = os.path.getsize(file)
+    json.dump(record, open(os.path.join(folder, name + '.nodes.json'), 'w'), indent=1)
+
+def main():
+    for o in list(bpy.data.objects): bpy.data.objects.remove(o)
+    CH = chains(); hand = build_skin(CH); bones = bone_list(CH)
+    skeleton = build_skeleton(bones); co = weigh(hand, CH, bones)
+    mod = hand.modifiers.new('skeleton', 'ARMATURE'); mod.object = skeleton; hand.parent = skeleton
+    hand.data.calc_loop_triangles()
+    lo, hi = co.min(axis=0), co.max(axis=0); front = co[co[:, 1] >= 0]
+    record = {'unit': 'hands', 'side': SIDE, 'vertices': len(hand.data.vertices), 'triangles': len(hand.data.loop_triangles),
+              'boxM': {'across': [float(lo[0]), float(hi[0])], 'along': [float(lo[1]), float(hi[1])], 'up': [float(lo[2]), float(hi[2])]},
+              'handBoxM': [float(front[:, 0].max() - front[:, 0].min()), float(front[:, 2].max() - front[:, 2].min()), float(front[:, 1].max())],
+              'bones': [{'name': n, 'parent': p, 'head': [h.x, h.z, -h.y], 'tail': [t.x, t.z, -t.y]} for n, p, h, t, u in bones],
+              'poses': {k: pose_angles(CH, k) for k in P['poses']}}
+    print('HAND', json.dumps({k: record[k] for k in ('vertices', 'triangles', 'boxM', 'handBoxM')}))
+    print('POSES', json.dumps(record['poses']))
+    shots = flag('render')
+    if shots:
+        os.makedirs(shots, exist_ok=True); cam, sun = stage(); grip = None
+        for pose in flag('poses', ','.join(P['poses'])).split(','):
+            set_pose(skeleton, record['poses'][pose])
+            if P['poses'][pose].get('round') == 'grip' and grip is None: grip = show_rod(CH)
+            if grip: grip.hide_render = P['poses'][pose].get('round') != 'grip'
+            for view in flag('views', ','.join(P['render']['views'])).split(','):
+                shoot(cam, sun, view, os.path.join(shots, '%s-%s-%s.png' % (SIDE, pose, view)))
+    if flag('out'): export(hand, skeleton, flag('out'), record)
+
+main()
