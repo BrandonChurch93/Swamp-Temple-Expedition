@@ -25,7 +25,7 @@ import * as flooded from '../flooded/system.ts';
 import * as heart from '../heart/system.ts';
 import * as roots from '../roots/system.ts';
 import * as sideroom from '../sideroom/system.ts';
-import { areaOf, boundsOf, statesOf } from './blockout.ts';
+import { areaOf, boundsOf, farBuild, statesOf } from './blockout.ts';
 import { withHandAt } from './checks.ts';
 import * as logrun from './system.ts';
 import { BY_WALKER } from './words.ts';
@@ -55,7 +55,7 @@ function spied(systems: readonly System[], log: Said[]): System[] {
 const cfg = sources.config;
 const handsBuild = (cfg.hands as unknown as { build: { swingMinSpeedMps: number; lanternUpBelowEyesM: number; reachM: number; bladeThing: string; lightThing: string; sheathAtM: number[] } }).build;
 /** An arm: a hand is never further from the shoulder (a point below the eyes) than a step is long. */
-const ARM = cfg.walk.stepLengthM as number;
+const ARM = farBuild(sources).armStepLengths * (cfg.walk.stepLengthM as number);
 const turnTo = (from: number, to: number): number => ((((to - from) % 360) + 540) % 360) - 180;
 
 /** The point of a shape nearest to a point, kept a little inside its faces. */
@@ -75,7 +75,7 @@ function nearestIn(shape: Shape, p: readonly number[], inM: number): number[] {
   return [shape.centre[0] + wx, y, shape.centre[2] + wz];
 }
 
-export interface Walked { faults: string[]; trail: string[]; heard: { act: string; by: string }[]; setBacks: number; ticks: number; notes: string[]; jumped: string[] }
+export interface Walked { faults: string[]; trail: string[]; heard: { act: string; by: string }[]; setBacks: number; ticks: number; notes: string[]; jumped: string[]; openTicks: number; shutTicks: number }
 
 /** The one walk. `systems`: the world's systems (a broken copy hands in others). */
 export function walkTheFarHalf(systems: readonly System[], say: (line: string) => void = () => undefined, haltOnFault = false): Walked {
@@ -90,6 +90,13 @@ export function walkTheFarHalf(systems: readonly System[], say: (line: string) =
   const first = statesOf(w.table, sources, logrun.UNIT)[0].id;
   let s: WorldState = stateIn(logrun.UNIT, tableIn(first), w);
   const REST = stillInputs(w);
+  /** The water of the way out as the escape's slot has it, and the most a room's water rises in a tick. */
+  const wetOf = (state: WorldState): escape.EscapeSlot => state.slots[escape.UNIT] as escape.EscapeSlot;
+  /** How the gate's door stands when nothing is seen through it any more (src/scenes/gate/system.ts, DoorState). */
+  const SHUT_FOR_GOOD: gate.DoorState['stands'] = 'shut for good';
+  const mostRise = Math.max(...escape.roomsOf(w).map((room) => room.riseMps)) * w.tickSeconds;
+  /** The most the one sheet moves in a tick anywhere: the fastest tick of its eased climb to a room's floor (the lead's ruling of 11:18 AM MT). */
+  const mostClimb = escape.EASE_PEAK * (sources.config.units as unknown as Record<string, { build: { sheetClimbMps: number } }>)[escape.UNIT].build.sheetClimbMps * w.tickSeconds;
   const grip: Record<HandName, boolean> = { main: false, other: false };
   /** Where a hand is asked to be: a point of the world, a point of the rig's frame, or at rest. */
   const abs: Partial<Record<HandName, number[]>> = {};
@@ -98,6 +105,10 @@ export function walkTheFarHalf(systems: readonly System[], say: (line: string) =
   const trail: string[] = [];
   const heard: { act: string; by: string }[] = [];
   let setBacks = 0;
+  // The sheet at the round door (the lead's ruling of Dec 3, 2026, 11:58 AM MT): the states in which he is through the
+  // gap, the height the sheet last stood at inside, and the ticks counted with the door open and with it shut for good.
+  const outside = gate.shutRows(w).shut;
+  let [stoodInside, openTicks, shutTicks] = [NaN, 0, 0];
   const eyes = (): number[] => [...s.walker.head.p];
   /** An act that changes no state (a row of the table's free acts: a hand drawn through the water on its way to a ring) is no fault beside another. */
   const changesNone = (i: Input): boolean => w.table.free.some((r) => r.verb === i.verb && r.thing === i.thing);
@@ -124,8 +135,38 @@ export function walkTheFarHalf(systems: readonly System[], say: (line: string) =
       inputs = { ...inputs, hands: { ...inputs.hands, [h]: { ...inputs.hands[h], p: [...cur[h]] } } };
     }
     inputs = { ...inputs, grip: { ...grip } };
+    const [wasWet, wasFeet] = [wetOf(s), s.walker.feet[1]];
     const stepped = stepState(w, s, inputs);
     s = stepped.state;
+    // The water of the way out as he walks it (the lead's rulings of Dec 3, 2026, 10:04 and 11:18 AM MT): it never
+    // falls; the one sheet moves at once nowhere, by no more in a tick than the fastest tick of its climb; and no
+    // sheet stands over his feet at once: it is never deeper there in one tick than it was, by more than his feet
+    // went down and a tick of the fastest room's rise. A set-back starts the room's water again and is counted apart.
+    const nowWet = wetOf(s);
+    if (wasWet.water >= 0 && nowWet.water >= 0 && !stepped.events.some((e) => e.kind === 'setBack')) {
+      if (nowWet.surfaceYM < wasWet.surfaceYM - 1e-12) faults.push(`tick ${s.tick}, ${s.walker.table.at}: the water of the way out falls from ${wasWet.surfaceYM.toFixed(3)} to ${nowWet.surfaceYM.toFixed(3)}`);
+      if (nowWet.surfaceYM > wasWet.surfaceYM + mostClimb + 1e-9) faults.push(`tick ${s.tick}, ${s.walker.table.at}: the sheet of the way out moves at once, from ${wasWet.surfaceYM.toFixed(3)} to ${nowWet.surfaceYM.toFixed(3)}`);
+      const [was, is] = [Math.max(0, wasWet.surfaceYM - wasFeet), nowWet.surfaceYM - s.walker.feet[1]];
+      if (is > was + Math.max(0, wasFeet - s.walker.feet[1]) + mostRise + 1e-9) faults.push(`tick ${s.tick}, ${s.walker.table.at}: the water stands ${is.toFixed(3)} m over his feet at once, and stood ${was.toFixed(3)} m over them a tick before`);
+    }
+    // Once he is through the gap of the round door the sheet stays drawn as it stood, neither falling nor stepping,
+    // for as long as the door still stands open; when the door is shut for good it is drawn no more (the escape
+    // reads the door a tick late, so the first such tick is let be). And he does not wade outside the door.
+    if (outside.has(s.walker.table.at)) {
+      const door = gate.doorState(s.slots[gate.UNIT] as gate.GateSlot, w).stands;
+      const sheet = escape.waterOf(nowWet, w);
+      if (door !== SHUT_FOR_GOOD) {
+        openTicks += 1;
+        // The tick of the squeeze itself is the last in which the sheet rises, by no more than a tick of its rise.
+        if (openTicks === 1 && nowWet.surfaceYM >= stoodInside && nowWet.surfaceYM <= stoodInside + mostRise) stoodInside = nowWet.surfaceYM;
+        if (sheet.length !== 1) faults.push(`tick ${s.tick}, ${s.walker.table.at}: he is through the gap, the round door stands open (${door}), and the sheet of the way out is drawn no more`);
+        else if (nowWet.surfaceYM !== stoodInside) faults.push(`tick ${s.tick}, ${s.walker.table.at}: he is through the gap, the round door stands open (${door}), and the sheet moved from ${stoodInside} to ${nowWet.surfaceYM}`);
+      } else {
+        shutTicks += 1;
+        if (shutTicks > 1 && sheet.length > 0) faults.push(`tick ${s.tick}, ${s.walker.table.at}: the round door is shut for good and the sheet of the way out is still drawn`);
+      }
+      if (s.walker.waterYM !== null) faults.push(`tick ${s.tick}, ${s.walker.table.at}: he is through the gap and stands in water`);
+    } else if (nowWet.water >= 0) stoodInside = nowWet.surfaceYM;
     for (const e of stepped.events) {
       // The trail is the way through the table's states: an act that changes none (a row of the free acts) is not on it.
       if (e.kind === 'table' && e.act !== undefined && !w.table.free.some((r) => r.id === e.act) && trail[trail.length - 1] !== e.act) trail.push(e.act);
@@ -437,7 +478,7 @@ export function walkTheFarHalf(systems: readonly System[], say: (line: string) =
   say(`away: ${where()} trail ${trail.slice(-3).join(' | ')} setBacks ${setBacks}`);
   void [rel];
   } catch (e) { if (e !== HALT) throw e; }
-  return { faults, trail, heard, setBacks, ticks: s.tick, notes, jumped };
+  return { faults, trail, heard, setBacks, ticks: s.tick, notes, jumped, openTicks, shutTicks };
 }
 
 /** What the outline of the route does from the first state of the far half on: the acts of the table, and the acts on a thing with the one who reports each. */
@@ -498,6 +539,9 @@ describe('the far half, walked in one walk with the hands of src/hands/', () => 
     const want = outlined();
     expect(got.faults).toEqual([]);
     expect(got.setBacks).toBe(0);
+    // The round door stood open behind him for some ticks, and was shut for good for some: both were looked at.
+    expect(got.openTicks).toBeGreaterThan(0);
+    expect(got.shutTicks).toBeGreaterThan(1);
     expect(got.trail).toEqual(want.trail);
     // What is heard is the outline whole. He puts the light back where it rides, once, before the rings (a hand must be
     // free to close on a ring), and the outline carries that act (the lead's rulings of 9:00 and 9:26 AM MT).
@@ -517,6 +561,34 @@ describe('the far half, walked in one walk with the hands of src/hands/', () => 
     expect(broken(logrun.UNIT, 2).faults.join('\n')).toMatch(/reported 2 times/);
     expect(broken(logrun.UNIT, 0).faults.join('\n')).toMatch(/reported 0 times/);
     expect(broken(HANDS, 0).faults.join('\n')).toMatch(/reported 0 times/);
+  });
+
+  it('finds a fault on a broken copy of the water: an escape whose water stands at a room\'s own height at once when he comes into it, as the blockout had it, and one whose sheet is at the room\'s floor at once, as it stood before the ruling of 11:18', { timeout: 900000 }, () => {
+    const rooms = escape.roomsOf(makeWorld(sources, gatherSystems()));
+    const atOnce = (x: System): System => ({ ...x, step: (slot: unknown, tick: TickContext) => {
+      const [was, next] = [slot as escape.EscapeSlot, x.step(slot, tick) as escape.EscapeSlot];
+      return next.water >= 0 && next.water !== was.water ? { ...next, surfaceYM: rooms[next.water].fromYM } : next;
+    } });
+    const got = walkTheFarHalf(gatherSystems().map((x) => (x.name === escape.UNIT ? atOnce(x) : x)));
+    expect(got.faults.join('\n')).toMatch(/over his feet at once/);
+    const atFloor = (x: System): System => ({ ...x, step: (slot: unknown, tick: TickContext) => {
+      const [was, next] = [slot as escape.EscapeSlot, x.step(slot, tick) as escape.EscapeSlot];
+      return next.water >= 0 && next.water !== was.water ? { ...next, surfaceYM: Math.max(next.surfaceYM, Math.min(rooms[next.water].floorYM, rooms[next.water].fromYM)) } : next;
+    } });
+    expect(walkTheFarHalf(gatherSystems().map((x) => (x.name === escape.UNIT ? atFloor(x) : x))).faults.join('\n')).toMatch(/the sheet of the way out moves at once/);
+  });
+
+  it('finds a fault on a broken copy of the sheet at the round door: an escape whose sheet is gone at the tick he is through the gap, as it stood before the ruling of 11:58, and one whose sheet stays when the door is shut for good', { timeout: 900000 }, () => {
+    const gone = (x: System): System => ({ ...x, step: (slot: unknown, tick: TickContext) => {
+      const next = x.step(slot, tick) as escape.EscapeSlot;
+      return next.kept ? { ...next, kept: false, water: -1, surfaceYM: 0 } : next;
+    } });
+    expect(walkTheFarHalf(gatherSystems().map((x) => (x.name === escape.UNIT ? gone(x) : x))).faults.join('\n')).toMatch(/the round door stands open \([a-z ]+\), and the sheet of the way out is drawn no more/);
+    const stays = (x: System): System => ({ ...x, step: (slot: unknown, tick: TickContext) => {
+      const [was, next] = [slot as escape.EscapeSlot, x.step(slot, tick) as escape.EscapeSlot];
+      return was.kept && !next.kept && next.water < 0 ? { ...next, kept: true, water: was.water, surfaceYM: was.surfaceYM } : next;
+    } });
+    expect(walkTheFarHalf(gatherSystems().map((x) => (x.name === escape.UNIT ? stays(x) : x))).faults.join('\n')).toMatch(/shut for good and the sheet of the way out is still drawn/);
   });
 
   it('takes an act that changes no state, reported by another system beside the hands\' act, for no fault; and finds one at once on a broken copy: an act that changes a state reported so', { timeout: 900000 }, () => {

@@ -239,55 +239,8 @@ export function piecesOf(animal: Animal, n: AlligatorNumbers): PiecePose[] {
   });
 }
 
-/** One piece of the built body at a tick: where its pivot stands, the middle of the piece on the spine, and how it is turned. */
+/** Where the frame of the built body's file stands at a tick, and how it is turned (./skin.ts). */
 export interface BuiltPose { p: Vec3; q: Quat }
-
-/**
- * The pieces of the built body, from the nose to the tip of the tail (kit/03-METHOD.md, The creatures: a body in
- * parts on pivots). The ends of the pieces, its joints, lie on the line behind the nose and swing to a side with the
- * way travelled: the tip of the tail the most, the nose not at all. Each piece lies from its front joint to its rear
- * one, its nose end toward -z of its own frame, so the body bends at its joints and the wave runs down spine and
- * tail. No clock is read.
- */
-export function builtPiecesOf(animal: Animal, n: AlligatorNumbers): BuiltPose[] {
-  const line = n.lines[animal.line];
-  const count = n.widths01.length;
-  const each = n.size[2] / count;
-  const joints: Vec3[] = Array.from({ length: count + 1 }, (_, j) => {
-    const alongM = animal.alongM - j * each;
-    const on = onLine(line, alongM);
-    const swing = n.waveReachM * (j / count) * Math.sin((2 * Math.PI * alongM) / n.waveLengthM);
-    return add(on.p, turned(bodyTurn(on.yawDeg, 0, 0), [swing, n.liftM - animal.deepM, 0]));
-  });
-  return n.widths01.map((_, k) => {
-    const front = joints[k];
-    const rear = joints[k + 1];
-    return { p: mix3(front, rear, 1 / 2), q: bodyTurn(headingOf(front[0] - rear[0], front[2] - rear[2]), 0, 0) };
-  });
-}
-
-/** A node of the built body as its record keeps it: its name in the file, the node it rides (none: a piece of the spine) and its pivot in the body's frame. */
-export interface BuiltNode { name: string; rides: string | null; pivot: readonly number[] }
-
-/**
- * Every node of the built body at a tick, in the order of its record. A piece of the spine stands where
- * `builtPiecesOf` puts it. A node that rides another (the lower jaw on the head, each part of a leg on its piece of
- * the trunk) is carried by it whole: it keeps its place on that piece and turns with it. The jaw is shut and the
- * legs lie as the file has them; no motion of their own is built yet.
- */
-export function builtNodesOf(animal: Animal, n: AlligatorNumbers, nodes: readonly BuiltNode[]): BuiltPose[] {
-  const spine = builtPiecesOf(animal, n);
-  const pieces = nodes.filter((node) => node.rides === null);
-  if (pieces.length !== spine.length) fail(`the record of the built body names ${pieces.length} pieces of the spine, creatures.alligator.build.widths01 has ${spine.length}.`);
-  const poseOf = new Map(pieces.map((node, k) => [node.name, { node, pose: spine[k] }]));
-  return nodes.map((node) => {
-    const own = poseOf.get(node.name);
-    if (own) return own.pose;
-    const carrier = poseOf.get(node.rides ?? '') ?? fail(`the node ${node.name} of the built body rides ${node.rides}, which is no piece of the spine.`);
-    const off: Vec3 = [node.pivot[0] - carrier.node.pivot[0], node.pivot[1] - carrier.node.pivot[1], node.pivot[2] - carrier.node.pivot[2]];
-    return { p: add(carrier.pose.p, turned(carrier.pose.q, off)), q: carrier.pose.q };
-  });
-}
 
 /** The two eye bumps of an animal: on the second piece from the nose, standing over the back. */
 export function eyesOf(animal: Animal, n: AlligatorNumbers): PiecePose[] {

@@ -354,22 +354,36 @@ describe('the alligator: every line of its `does` is played, each started by the
     // one more list of points under a name of its own, here before its line and set off from it by the animal's length.
     const other = `${LINE}_before`;
     const n0 = alligatorNumbers(makeWorld(sources, systems));
-    const coming = {
-      ...sources,
-      layout: {
-        ...sources.layout,
-        areas: sources.layout.areas.map((area) => ({
-          ...area,
-          solids: (area.solids as unknown as Record<string, unknown>[]).map((solid) =>
-            String(solid.name).toLowerCase().includes(ALLIGATOR) && Array.isArray(solid[LINE]) && !Array.isArray(solid[SECOND])
-              ? { [other]: (solid[LINE] as Vec3[]).map((p): Vec3 => [p[0] + n0.size[2], p[1], p[2] + n0.size[2]]), ...solid }
-              : solid,
-          ),
-        })),
-      },
-    } as unknown as typeof sources;
+    // The layout on disk may carry such a list already (the layout's seventh pass, kit/addenda/009; the lead's note of
+    // Dec 3, 2026, 1:43 PM MT). So both layouts are made here from the one on disk: one whose solids of the alligator
+    // carry their named lines and no other list of points, and one with one more list on the solid of the way in.
+    const named = [LINE, SECOND];
+    const withSolids = (change: (solid: Record<string, unknown>) => Record<string, unknown>): typeof sources =>
+      ({
+        ...sources,
+        layout: {
+          ...sources.layout,
+          areas: sources.layout.areas.map((area) => ({
+            ...area,
+            solids: (area.solids as unknown as Record<string, unknown>[]).map((solid) => (String(solid.name).toLowerCase().includes(ALLIGATOR) ? change(solid) : solid)),
+          })),
+        },
+      }) as unknown as typeof sources;
+    const stripped = (solid: Record<string, unknown>): Record<string, unknown> =>
+      Object.fromEntries(Object.entries(solid).filter(([key, value]) => named.includes(key) || !(key.startsWith(LINE) && Array.isArray(value))));
+    const bare = withSolids(stripped);
+    const coming = withSolids((solid) =>
+      Array.isArray(solid[LINE]) && !Array.isArray(solid[SECOND])
+        ? { [other]: (solid[LINE] as Vec3[]).map((p): Vec3 => [p[0] + n0.size[2], p[1], p[2] + n0.size[2]]), ...stripped(solid) }
+        : stripped(solid),
+    );
+    expect(JSON.stringify(bare.layout)).not.toContain(`"${other}"`);
     expect(JSON.stringify(coming.layout)).toContain(`"${other}"`);
+    expect(layoutLines(bare.layout)).toEqual(layoutLines());
     expect(layoutLines(coming.layout)).toEqual(layoutLines());
+    const nBare = alligatorNumbers(makeWorld(bare, systems));
+    expect(nBare.lines).toEqual(n0.lines);
+    expect(nBare.scatterLines).toEqual(n0.scatterLines);
     // The rig reads them by name too: its three lines are the same under both layouts, and they are the layout's own.
     const n = alligatorNumbers(makeWorld(coming, systems));
     expect(n.lines).toEqual(n0.lines);
@@ -382,7 +396,7 @@ describe('the alligator: every line of its `does` is played, each started by the
           .filter((solid) => String(solid.name).toLowerCase().includes(ALLIGATOR))
           .flatMap((solid) => Object.entries(solid).filter(([key, value]) => key.startsWith(LINE) && Array.isArray(value)).map(([, value]) => value as Vec3[])),
       );
-    expect(byPlace(sources.layout)).toEqual(layoutLines().all);
+    expect(byPlace(bare.layout)).toEqual(layoutLines().all);
     expect(byPlace(coming.layout).length).toBe(layoutLines().all.length + 1);
     expect(byPlace(coming.layout)[0]).not.toEqual(layoutLines().way);
     expect(byPlace(coming.layout).slice(1).length).not.toBe(layoutLines().escape.length);

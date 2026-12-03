@@ -78,3 +78,44 @@ export function eyesLookingAt(p: Vec3, lookAt: Vec3): Pose {
   }
   return { p: [p[0], p[1], p[2]], q: q as unknown as Quat };
 }
+
+/** The ball a part fills in the world as it is drawn: its middle, and how far its farthest corner lies from it, in metres. */
+export interface PartBall {
+  middle: Vec3;
+  radiusM: number;
+}
+
+/** The camera a look of one part is drawn from, and how it came from the camera it started at. */
+export interface LookCamera {
+  /** Where it stands and the point it looks at: the part's middle, where it was turned. */
+  p: Vec3;
+  lookAt: Vec3 | null;
+  /** How far it stands from the part's middle, and how far the part's ball just fills the picture from, in metres. */
+  awayM: number;
+  fitsFromM: number;
+  /** Whether it was moved along its line to the part, and whether it was turned to the part. */
+  moved: boolean;
+  turned: boolean;
+}
+
+/**
+ * The camera of a look of one part (`npm run look -- --part <id>`; kit/05-ARCHITECTURE.md, The helper commands:
+ * "A look is a low-tier still that an agent draws to see what it is tuning"). It starts where the still's own
+ * camera stands and keeps that camera's height of view; it is turned to the part's middle and brought along
+ * that line to where the part's ball just fills the picture, across its narrower side. It has no number of its
+ * own. A camera that stands nearer than that is turned and not moved; one that stands inside the part's ball
+ * (a sheet of water, a bed, a floor around it) is left as it is: the whole view is the look of such a part.
+ */
+export function lookCamera(from: Vec3, viewHeightDeg: number, aspect: number, ball: PartBall): LookCamera {
+  const line: Vec3 = [ball.middle[0] - from[0], ball.middle[1] - from[1], ball.middle[2] - from[2]];
+  const awayM = Math.hypot(line[0], line[1], line[2]);
+  const halfHeight = (viewHeightDeg * Math.PI) / 360;
+  // The narrower half of the view: its height in a wide picture, its width in a tall one.
+  const half = Math.min(halfHeight, Math.atan(Math.tan(halfHeight) * aspect));
+  const fitsFromM = ball.radiusM / Math.sin(half);
+  if (!(awayM > ball.radiusM) || !(ball.radiusM > 0)) return { p: from, lookAt: null, awayM, fitsFromM, moved: false, turned: false };
+  if (awayM <= fitsFromM) return { p: from, lookAt: ball.middle, awayM, fitsFromM, moved: false, turned: true };
+  const back = fitsFromM / awayM;
+  const p: Vec3 = [ball.middle[0] - line[0] * back, ball.middle[1] - line[1] * back, ball.middle[2] - line[2] * back];
+  return { p, lookAt: ball.middle, awayM: fitsFromM, fitsFromM, moved: true, turned: true };
+}

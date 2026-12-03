@@ -4,7 +4,7 @@
 // Every proof itself runs on the whole table. The broken copies of the three proofs that walk every state the
 // inputs can bring about are made from a narrowed copy (below), which one test proves whole first, so that
 // the side way's states are proved once and not walked again for each broken case.
-import { beforeAll, describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { resolve } from 'node:path';
 import { readWalkSources } from './sources-node.ts';
 import { allActs, allSetBacks, allStates, buildWalkTable, outlineOf } from './table.ts';
@@ -12,6 +12,10 @@ import { explore, placeInWords, proveNoDeadEnd, proveOutlineReachesLast, proveSe
 import { fightOf, play, startWalk, step } from './step.ts';
 import type { WalkSources } from './sources.ts';
 import type { WalkTable } from './types.ts';
+import { SLOW_TEST_MS } from './testworld.ts';
+
+// No test of this file fails by the machine's time alone (./testworld.ts): its proofs walk the whole table.
+vi.setConfig({ testTimeout: SLOW_TEST_MS, hookTimeout: SLOW_TEST_MS });
 
 const ROOT = resolve(__dirname, '..', '..');
 let src: WalkSources;
