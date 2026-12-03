@@ -13,9 +13,10 @@ import { dirname } from 'node:path';
 import { checkFile, checkSound } from './checks.mjs';
 import { decodeFile, wavBytes } from './wav.mjs';
 import { formatShape } from './plan.mjs';
+import { CAUSE_OPEN } from './records.mjs';
 
 export const FIXES = ['up', 'down', 'trim', 'join'];
-export const CAUSE_OPEN = '- Cause: NOT YET LOOKED INTO.';
+export { CAUSE_OPEN };
 const FIX_MARK = 'free fix';
 
 // A mended file holds 16-bit samples, as the one writer of the bought files writes them.
@@ -226,7 +227,7 @@ export function sourceOf(dir, take, config) {
 }
 
 // The part of a record that is the take as it was bought: from its heading to the next heading.
-function takePart(text, take) {
+export function takePart(text, take) {
   const head = `\n### ${take}, `;
   let at = -1;
   for (let i = text.indexOf(head); i >= 0; i = text.indexOf(head, i + 1)) {

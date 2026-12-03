@@ -8,6 +8,8 @@ import { KIT_WAY, promptFaults, promptText } from './prompts.mjs';
 export const RECORDS_DIR = 'audio/records';
 export const TAKES_HEAD = '## Takes';
 const NO_TAKES = 'None bought yet.';
+// The line a take that failed a machine check carries until its cause is written (addendum 005, rule 39).
+export const CAUSE_OPEN = '- Cause: NOT YET LOOKED INTO.';
 
 export const recordPath = (id) => `${RECORDS_DIR}/${id}.md`;
 
@@ -79,7 +81,7 @@ export function takeSection({ call, file, checks, format, charged, total, time, 
     ...checks.results.map((r) => `  - ${r.check}: ${r.pass === null ? 'NOT CHECKED' : r.pass ? 'pass' : 'FAIL'}. MEASURED: ${r.measured}.`),
     `- Result of the machine checks: ${checks.passed ? 'all passed' : `FAILED (${checks.failed.join(', ')}). The cause is looked into before anything else is said of this take: see "Cause" below`}.`,
   ];
-  if (!checks.passed) lines.push('- Cause: NOT YET LOOKED INTO.');
+  if (!checks.passed) lines.push(CAUSE_OPEN);
   const c = config.elevenlabs.checks;
   if (checks.turnDown) lines.push(`- Free fix that is due: its peak is over \`mix.truePeakMaxDb\` and it is not clipped, so it is turned down at no cost to \`elevenlabs.checks.turnDownToPeakDb\` (${c.turnDownToPeakDb} dB) before it is kept for the world. That is no failed take.`);
   if (checks.failed.length === 1 && checks.failed[0] === 'not silent') lines.push(`- Free fix that is due: it fails only because its peak is under \`elevenlabs.checks.peakMinDb\`, so it is turned up at no cost by ${checks.measured.turnUpDb} dB to \`elevenlabs.checks.turnUpToPeakDb\` (${c.turnUpToPeakDb} dB), checked again, and kept if it then passes (addendum 005, rule 30). No remake is bought for it.`);
