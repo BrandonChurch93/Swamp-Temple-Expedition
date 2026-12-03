@@ -704,6 +704,117 @@ describe('the world on the page', () => {
     expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
   });
 
+  test('under a look whose last pass lays air by the depth it reads, a line of words takes the air of its own place: the same before nothing and before the floor, never the air of what lies behind it, and the look is handed no words', async () => {
+    const { LOOK_WORD, LOOK_SEEN, AIR, AIR_SHARE } = await import('./small-world/small-look.ts');
+    const size = CONFIG.formats.preview;
+    const [W, H] = [size.width, size.height];
+    const drawn = async (query) => {
+      const { page, said } = await worldPage({ reading: 1, [LOOK_WORD.draws]: 1, ...query });
+      const got = await page.evaluate(async ({ size, preset, seen }) => {
+        const s = window.showcase;
+        s.setFormat({ width: size.width, height: size.height });
+        await s.loadTake({ preset, frames: 2, inputs: [] });
+        await s.frame(0);
+        return { state: s.state(), info: s.info(), px: s.pixels(), seen: window[seen] };
+      }, { size, preset: START_PRESET, seen: LOOK_SEEN });
+      return { ...got, rgb: Buffer.from(got.px.base64, 'base64'), said: said.filter((line) => !line.includes('silent-world')) };
+    };
+    const plain = await drawn({});
+    const aired = await drawn({ [LOOK_WORD.air]: 1 });
+    const bare = await drawn({ [LOOK_WORD.air]: 1, [WORDS_WORD]: WORDS_OFF });
+    for (const one of [plain, aired, bare]) expect(one.said).toEqual([]);
+    expect(aired.state).toEqual(plain.state);
+    // The look is handed no words in a sample of the clean picture, with its air or without, and what it set on its last pass stands after.
+    expect(plain.seen.samples).toBeGreaterThan(0);
+    expect(plain.seen.wordsShown.every((shown) => shown === false)).toBe(true);
+    expect(aired.seen.wordsShown.every((shown) => shown === false)).toBe(true);
+    expect(aired.seen.airReads.length).toBe(aired.seen.samples);
+    expect(aired.seen.airReads.every((stood) => stood === true)).toBe(true);
+    const at = (rgb, x, y) => [rgb[3 * (y * W + x)], rgb[3 * (y * W + x) + 1], rgb[3 * (y * W + x) + 2]];
+    const perM = W / 2 / Math.tan((CONFIG.formats.captureFovDegrees * Math.PI) / 360);
+    const eyes = aired.state.walker.head.p;
+    const fall = (p) => [W / 2 + (perM * (p[0] - eyes[0])) / (eyes[2] - p[2]), H / 2 - (perM * (p[1] - eyes[1])) / (eyes[2] - p[2])];
+    const lines = aired.info.scene.wordsDrawn.filter((w) => w.id.startsWith('small.read.'));
+    expect(lines.map((w) => w.id)).toEqual(['small.read.dark', 'small.read.bright']);
+    // What a line changed: where the picture with the words is not the same picture without them. (The plain look has no such pair here: its whole band is read.)
+    const faceOf = (one, w) => {
+      const [cx, cy] = fall(w.at);
+      const far = eyes[2] - w.at[2];
+      const band = (perM * w.sheetM[1]) / far;
+      const half = (perM * w.sheetM[0]) / far / 2;
+      const found = [];
+      for (let y = Math.max(0, Math.floor(cy - band)); y < Math.min(H, Math.ceil(cy + band)); y += 1) {
+        for (let x = Math.max(0, Math.floor(cx - half)); x < Math.min(W, Math.ceil(cx + half)); x += 1) {
+          const [r, g, b] = at(one.rgb, x, y);
+          const [r0, , b0] = at(bare.rgb, x, y);
+          if (one !== plain && r - r0 < 12 && Math.abs(b - b0) < 12) continue;
+          found.push({ red: r, rgb: [r, g, b] });
+        }
+      }
+      // The face of a letter is the reddest hundredth of that: the shadow, the air and the floor all have less red than a letter. Its middle one stands for it.
+      found.sort((p, q) => q.red - p.red);
+      const faces = found.slice(0, Math.max(1, Math.floor(found.length / 100)));
+      const middle = (i) => faces.map((f) => f.rgb[i]).sort((p, q) => p - q)[Math.floor(faces.length / 2)];
+      // What lies behind the line, on the page without the words: just past the sheet, on the side away from the picture's middle.
+      const behind = at(bare.rgb, Math.round(cx), Math.round(cy + (cy < H / 2 ? -1.2 : 1.2) * band));
+      return { changed: found.length, face: [middle(0), middle(1), middle(2)], behind };
+    };
+    const byte = (linear) => Math.round(255 * (linear <= 0.0031308 ? 12.92 * linear : 1.055 * linear ** (1 / 2.4) - 0.055));
+    const [dark, bright] = lines.map((w) => faceOf(aired, w));
+    const [darkPlain, brightPlain] = lines.map((w) => faceOf(plain, w));
+    if (process.env.WORDS_DUMP) {
+      mkdirSync(process.env.WORDS_DUMP, { recursive: true });
+      writeFileSync(join(process.env.WORDS_DUMP, 'words-air.json'), JSON.stringify({ dark, bright, darkPlain, brightPlain, air: AIR.map(byte) }, null, 1));
+    }
+    expect(dark.changed).toBeGreaterThan(200);
+    expect(bright.changed).toBeGreaterThan(200);
+    // Behind the upper line nothing was drawn, and there the air is all there is; behind the lower one lies the floor, in a share of it.
+    const greenOver = (rgb) => rgb[1] - Math.max(rgb[0], rgb[2]);
+    expect(greenOver(dark.behind)).toBeGreaterThan(100);
+    expect(greenOver(bright.behind)).toBeLessThan(greenOver(dark.behind) - 40);
+    // The ruling: both lines stand at the same distance, and their letters are of one colour whatever lies behind.
+    for (const i of [0, 1, 2]) expect(Math.abs(dark.face[i] - bright.face[i]), `the face of the two lines, colour ${i}: ${dark.face} and ${bright.face}`).toBeLessThanOrEqual(2);
+    // It is the air of the line's own place, and not no air: the letter gives up a share of its red and its blue to the air's green, as the look's last pass has it for anything nearer than nothing.
+    // MEASURED Dec 3, 2026 on the built page: the face reads 232, 227, 210 under the plain look and 223, 223, 196 in this air, on both lines.
+    for (const [face, plainFace] of [[dark.face, darkPlain.face], [bright.face, brightPlain.face]]) {
+      expect(plainFace[0] - face[0], `red: ${plainFace} without the air, ${face} in it`).toBeGreaterThanOrEqual(5);
+      expect(plainFace[2] - face[2], `blue: ${plainFace} without the air, ${face} in it`).toBeGreaterThanOrEqual(8);
+      expect(plainFace[1] - face[1], `green: ${plainFace} without the air, ${face} in it`).toBeLessThan(plainFace[2] - face[2]);
+    }
+    expect(AIR_SHARE).toBeGreaterThan(0);
+    expect(AIR_SHARE).toBeLessThan(0.5);
+    // A letter is still a letter: warmer than the air it stands in.
+    expect(dark.face[0] - dark.face[2]).toBeGreaterThan(12);
+    // Outside the lines' sheets the picture with the words is the picture without them, byte for byte: the words change no pixel they do not cover.
+    const outside = (withWords, without) => {
+      // Every line the page draws, the small world's own with the two of the reading.
+      const sheets = aired.info.scene.wordsDrawn.map((w) => {
+        const [cx, cy] = fall(w.at);
+        const far = eyes[2] - w.at[2];
+        const [halfW, halfH] = [(perM * w.sheetM[0]) / far / 2 + 2, (perM * w.sheetM[1]) / far / 2 + 2];
+        return [cx - halfW, cy - halfH, cx + halfW, cy + halfH];
+      });
+      let [differing, inside] = [0, 0];
+      for (let y = 0; y < H; y += 1) {
+        for (let x = 0; x < W; x += 1) {
+          const same = [0, 1, 2].every((i) => withWords.rgb[3 * (y * W + x) + i] === without.rgb[3 * (y * W + x) + i]);
+          if (sheets.some(([x0, y0, x1, y1]) => x >= x0 && x <= x1 && y >= y0 && y <= y1)) inside += same ? 0 : 1;
+          else differing += same ? 0 : 1;
+        }
+      }
+      return { differing, inside };
+    };
+    expect(outside(aired, bare)).toMatchObject({ differing: 0 });
+    expect(outside(aired, bare).inside).toBeGreaterThan(200);
+    // And so where a frame is the sum of many samples, each a share of it.
+    const many = await drawn({ [LOOK_WORD.air]: 1, tier: 'preview' });
+    const manyBare = await drawn({ [LOOK_WORD.air]: 1, tier: 'preview', [WORDS_WORD]: WORDS_OFF });
+    expect(many.said).toEqual([]);
+    expect(many.seen.samples).toBeGreaterThan(aired.seen.samples);
+    expect(outside(many, manyBare)).toMatchObject({ differing: 0 });
+    expect(outside(many, manyBare).inside).toBeGreaterThan(200);
+  });
+
   test('a frame of a run of a list of inputs is drawn from the state at its tick: in any order, and frame B after frame A equals B on a fresh load', async () => {
     const [A, B] = [20, 100];
     const first = await worldPage();
