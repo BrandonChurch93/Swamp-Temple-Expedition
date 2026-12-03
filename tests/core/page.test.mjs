@@ -12,7 +12,8 @@
 // of shown frames, its notice). The one timeout below only decides when a page that never answers is given up.
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { launchBrowser, openPage } from '../../tools/lib/browser.mjs';
@@ -813,6 +814,62 @@ describe('the world on the page', () => {
     expect(one.standIns.length).toBeGreaterThan(0);
     expect(one.state.tick).toBe(30);
     expect(one.state.walker.head.p).toEqual(none.state.walker.head.p);
+  });
+
+  test('autopilot plays a take that is handed in as a file of the site named in the address: it ends in the state and at the tick that `npm run walk` gives for its inputs, and holds there; the page makes no take', async () => {
+    const { runWalk } = await import('../../src/walk/play-node.ts');
+    const { INPUT_LIST_FORMAT } = await import('../../src/walk/inputs.ts');
+    const { tickHz, captureFps } = CONFIG.clock;
+    const scratch = mkdtempSync(join(tmpdir(), 'core-autopilot-'));
+    // A short list on the world as it ships: stand, turn, stand. A tick more where it would not end on a frame's tick, the last a take names.
+    const played = (more) => {
+      const file = join(scratch, `turn-${more}.json`);
+      writeFileSync(file, JSON.stringify({ format: INPUT_LIST_FORMAT, what: 'A test of the engine: stand, turn, stand.', preset: START_PRESET, steps: [{ do: 'wait', seconds: 0.25 }, { do: 'turn to', yawDeg: 25 }, { do: 'wait', seconds: 0.25 + more / tickHz }] }));
+      return runWalk(ROOT, file, false);
+    };
+    let walked = played(0);
+    for (let more = 1; walked.report.take.ticks % (tickHz / captureFps) !== 0; more += 1) walked = played(more);
+    const { ticks } = walked.report.take;
+    const ended = walked.report.endedIn;
+    // The turn took ticks of its own: the take is more than its two waits.
+    expect(ticks).toBeGreaterThan(tickHz / 2 + 1);
+    // Handed in as the lead hands one in: a copy of the take's file in a folder of the site.
+    mkdirSync(join(dirs.shipped, 'takes'), { recursive: true });
+    writeFileSync(join(dirs.shipped, 'takes', 'core-test.take.json'), JSON.stringify(walked.take));
+    const { page, said } = await openAt({ mode: 'autopilot', tier: 'rough', take: 'takes/core-test.take.json' });
+    await page.evaluate(() => window.showcase.ready);
+    // Played in real time to its end, in whole ticks.
+    await waitOnPage(page, () => window.showcase.info().world.autopilot.ended);
+    expect((await page.evaluate(() => window.showcase.state())).tick).toBe(ticks);
+    // In a test its clock is stepped like any other: past the take's end the state holds.
+    const state = await page.evaluate((t) => {
+      window.showcase.step(0);
+      window.showcase.step(t);
+      return window.showcase.state();
+    }, tickHz);
+    expect(state.tick).toBe(ticks);
+    expect(state.walker.feet).toEqual(ended.feet);
+    expect(state.walker.rig.yawDeg).toBe(ended.headingDeg);
+    expect(state.walker.gait).toBe(ended.gait);
+    expect(state.walker.table.at).toBe(ended.tableState);
+    const info = await page.evaluate(() => window.showcase.info());
+    expect(info.world.autopilot).toMatchObject({ take: 'takes/core-test.take.json', loaded: true, endTick: ticks, ended: true, fault: null });
+    expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
+    // A file that is not there, and a word that is no file of the site: said, and the walker stands at the start.
+    for (const word of ['takes/none.take.json', 'https://elsewhere.invalid/a.json', '../a.json']) {
+      const other = await openAt({ mode: 'autopilot', tier: 'rough', take: word });
+      const got = await other.page.evaluate(async () => {
+        await window.showcase.ready;
+        window.showcase.step(0);
+        const stood = window.showcase.state().tick;
+        window.showcase.step(30);
+        return { info: window.showcase.info(), state: window.showcase.state(), stood };
+      });
+      expect(got.info.world.autopilot).toMatchObject({ take: word, loaded: false, ended: false });
+      expect(got.info.world.autopilot.fault, word).toMatch(/is not played/);
+      expect(got.state.tick).toBe(got.stood + 30);
+      expect(got.state.walker.rig.yawDeg).not.toBe(ended.headingDeg);
+    }
   });
 
   test('the small world of these tests is in their own build only: the site as it ships does not hold it', () => {

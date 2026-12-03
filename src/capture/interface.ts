@@ -77,10 +77,15 @@ export interface Take {
   frames?: number;
 }
 
+/** The word of the address that names the take autopilot plays: a file of the site, by its path from the page. */
+export const TAKE_WORD = 'take';
+/** A take's path from the page: plain names with a slash between, no step up and no address of another place. */
+const TAKE_PATH = /^[A-Za-z0-9_-][A-Za-z0-9._-]*(\/[A-Za-z0-9_-][A-Za-z0-9._-]*)*\.json$/;
+
 const NOT_BUILT: Record<string, string> = {
   world: 'The world (src/world/, src/scenes/) is not built: Phase 0 builds the engine base only. The heavy test scene stands in for it, flagged.',
   walker: 'The walker and the state of the walk (src/walk/) are not built: state() holds the clock, the seed and the preset only.',
-  performer: 'The performer\'s part on the page is not built: src/perform/ makes his takes (npm run perform) and the page plays none of them. Autopilot plays the stand-in scene\'s own move, and inputs() steps the clock and handles no input.',
+  performer: 'The performer\'s part on the page is not built: src/perform/ makes his takes (npm run perform) and the page plays one only in the world, where it is handed in. Here autopilot plays the stand-in scene\'s own move, and inputs() steps the clock and handles no input.',
   film: 'The film (src/film/) is not built: film() and filmState() are placeholders with no frame count, shot or camera.',
   sound: 'No sound event exists: events() is empty and says so.',
   headset: 'No session in a headset is entered while the heavy test scene stands in: it is drawn to the page only. Where the world is drawn, the page\'s own renderer enters a session through WebXR itself. The SDK (@iwsdk/core) is installed and is not in the page.',
@@ -331,12 +336,19 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     attachDesktop(desktop, canvas!, { free: deviceAsked === 'desktop', onList: () => { if (list) list.hidden = !list.hidden; } });
   }
 
+  /** The take autopilot was handed in the address: its file, whether it is loaded, and the tick it ends at. */
+  const handed = { file: null as string | null, loaded: false, endTick: 0, fault: null as string | null };
   if (drawsWorld) {
     startRun(seed, preset);
     // The clock beats the ticks; the state is made by the run. A tick is made from the list of inputs, or
     // from a device once it is in the walker's hands (./desktop.ts): from its first key or move of the mouse.
     // The headset makes the ticks while a session runs, and where no desktop stands beside it.
     clock.onTick(() => {
+      // A take handed to autopilot is played to its last frame's tick and held there; no device moves the walker meanwhile.
+      if (handed.loaded) {
+        if (run!.tick < handed.endTick) run!.goTo(run!.tick + 1);
+        return;
+      }
       if (headset && headset.touched && (session !== null || !desktop)) run!.drive(headset.take(seam!.still(run!.state) as TickInputs) as unknown);
       else if (desktop && desktop.touched) run!.drive(desktop.take() as unknown);
       else run!.goTo(run!.tick + 1);
@@ -434,7 +446,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     return {
       ...rest,
       look: 'The world is drawn grey: every thing in it is a stand-in, plain and unlit, flagged in the list it is drawn from. No material, light, water or fog of the world is built.',
-      performer: 'The performer\'s part on the page is not built: src/perform/ makes his takes (npm run perform) and the page plays none of them. Autopilot plays the list of inputs it is given, and with none the walker stands.',
+      performer: `The performer's part on the page is not built beyond this: autopilot plays a take of his that is handed in, as a file of the site named in the address (${TAKE_WORD}=<file>, a take as npm run perform and npm run walk write it). The page makes no take. With none handed in, autopilot plays the list of inputs it is given, and with none the walker stands.`,
       headset: HEADSET_WAY,
       ...(desktop ? {} : headset ? {} : { controls: 'No device stands behind this page: open it in live, or with device=desktop or device=headset in the address, and until then a list of inputs moves the walker.' }),
       ...(seam!.drawings.length === 0 ? { things: 'No folder hands over a thing to draw yet (no draw.ts under src/scenes/, src/creatures/ or src/hands/): the world is empty.' } : {}),
@@ -479,6 +491,8 @@ export async function startShowcase(o: StartOptions): Promise<void> {
           // The headset beside the desktop, where the page offers both: what its session is and what was drawn into it.
           headset: headset ? headsetNow() : null,
           byDefault: { live: sceneByDefault('live', seam), autopilot: sceneByDefault('autopilot', seam), capture: sceneByDefault('capture', seam), probe: sceneByDefault('probe', seam) },
+          // The take autopilot was handed in the address, where one was: its file, the tick it ends at, and whether it has ended.
+          autopilot: { word: TAKE_WORD, take: handed.file, loaded: handed.loaded, endTick: handed.loaded ? handed.endTick : null, ended: handed.loaded && run!.tick >= handed.endTick, fault: handed.fault },
         },
         hashes: {
           commit: o.build.commit,
@@ -813,7 +827,28 @@ export async function startShowcase(o: StartOptions): Promise<void> {
   // live and autopilot: the ticks follow real time in whole ticks; a slow machine runs slow and never skips.
   // The drawing fills the window. When the window's size has rested, the buffers are made anew at that size.
   clock.resume();
-  if (mode === 'autopilot') note(notBuilt().performer);
+  const takeAsked = mode === 'autopilot' && drawsWorld ? params.get(TAKE_WORD) : null;
+  /** Fetches the take the address names from the site's own files and has autopilot play it. A fault is said, and the walker stands. */
+  const playHanded = async (file: string): Promise<void> => {
+    handed.file = file;
+    try {
+      if (!TAKE_PATH.test(file)) throw new Error('it is no path of a file of the site (plain names with a slash between, ending in .json)');
+      const answer = await fetch(new URL(file, window.location.href));
+      if (!answer.ok) throw new Error(`the site answered ${answer.status}`);
+      const read = (await answer.json()) as { take?: Take };
+      if (!read || typeof read !== 'object' || !read.take) throw new Error('it holds no take (a file as npm run perform and npm run walk write it has one under "take")');
+      if (!Number.isInteger(read.take.frames)) throw new Error('its take names no count of frames, so it has no end');
+      await showcase.loadTake(read.take);
+      handed.endTick = clock.tickOfFrame(read.take.frames! - 1);
+      handed.loaded = true;
+      // loadTake stops the clock at the take's start; autopilot follows real time from there.
+      clock.resume();
+    } catch (e) {
+      handed.fault = `The take "${file}" is not played: ${(e as Error).message}.`;
+      note(handed.fault);
+    }
+  };
+  if (mode === 'autopilot' && takeAsked === null) note(notBuilt().performer);
   if (drawsWorld && seam!.drawings.length === 0) note(notBuilt().things);
   drawAt(0, { kind: 'live' });
   countShown();
@@ -840,5 +875,5 @@ export async function startShowcase(o: StartOptions): Promise<void> {
       if (stats) say(`${mode} · tick ${tickNow()} · ${tier} · ${renderer!.width}x${renderer!.height} · ${renderer!.lastFrame.calls} draws · ${renderer!.lastFrame.triangles} triangles · ${shownFrameText(sinceShown)} · ${drawsWorld ? `the world, grey: ${grey!.standInParts().length} stand-in parts` : 'stand-in scene'}`);
     }
   });
-  showcase.ready = Promise.resolve(showcase.info());
+  showcase.ready = takeAsked === null ? Promise.resolve(showcase.info()) : playHanded(takeAsked).then(() => showcase.info());
 }
