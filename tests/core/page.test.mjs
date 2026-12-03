@@ -1987,6 +1987,32 @@ describe('the page in the headset emulator', () => {
     expect(skies[0]).not.toEqual(skies[1]);
   });
 
+  test('an emulator run: an eye the device gives no size is not drawn: where one eye is laid over the whole layer and the other has no width, a look draws the one alone, and the page says nothing', async () => {
+    const { LOOK_WORD, LOOK_SEEN } = await import('./small-world/small-look.ts');
+    // The emulator as it starts shows one eye: the first over the whole layer, the second with no width. So does the
+    // site as it ships when a test enters a session on it without asking for two.
+    const { page, said } = await openAt({ mode: 'capture', tier: 'rough', scene: 'world', device: 'headset', [LOOK_WORD.draws]: '1' }, EMULATOR, SIZE, 'light');
+    await page.evaluate((eyeHeightM) => {
+      window.emulator.primaryInputMode = 'controller';
+      window.emulator.position.set(0, eyeHeightM, 0);
+    }, CONFIG.walk.eyeHeightM);
+    const before = await page.evaluate((seen) => ({ ...window[seen] }), LOOK_SEEN);
+    await page.evaluate(() => window.showcase.enterHeadset());
+    const got = await page.evaluate(() => window.showcase.headsetEyes());
+    const after = await page.evaluate((seen) => ({ ...window[seen] }), LOOK_SEEN);
+    expect(got.passes).toEqual([...SESSION_PASSES_LOOK]);
+    expect(got.eyes.length).toBe(2);
+    const sized = got.eyes.filter((eye) => eye.part[2] > 0 && eye.part[3] > 0);
+    expect(sized.length).toBe(1);
+    expect(sized[0].part).toEqual([0, 0, SIZE.width, SIZE.height]);
+    expect(sized[0].drawn).toBe(sized[0].pixels);
+    expect(sized[0].pixels).toBe(SIZE.width * SIZE.height);
+    // One sample of the look a frame: the eye that has a size, and no buffer of no size made for the other.
+    expect(after.frames - before.frames).toBeGreaterThanOrEqual(got.framesDrawn);
+    expect(after.samples - before.samples).toBe(after.frames - before.frames);
+    expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
+  });
+
   test('an emulator run: a session the device ends by itself is over for the page too; the flat view draws as before, the ticks go on, and the page enters again', async () => {
     // The session the page was given is kept by the test, so that it can be ended from outside the page's own code, as a device does.
     const kept = `${EMULATOR}
