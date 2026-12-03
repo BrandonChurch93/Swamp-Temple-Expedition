@@ -10,7 +10,7 @@ import { describe, expect, it } from 'vitest';
 import { readRawConfig } from '../../src/core/config-facts.ts';
 import type { SampleContext } from '../../src/core/renderer.ts';
 import { configPaths } from '../../src/world/config-paths.ts';
-import { areaAt, areasOf, makeLook, unitTablesOf } from '../../src/world/index.ts';
+import { areaAt, areasOf, makeLook, sheetsOfThePage, unitTablesOf } from '../../src/world/index.ts';
 import { readLook } from '../../src/world/look.ts';
 import { surfaceMaterial, surfaceNames } from '../../src/world/surfaces.ts';
 
@@ -50,7 +50,18 @@ describe('the look\'s hook', () => {
       expect(() => makeLook({ ...facts, config: rest }), path).toThrow(/of the config|has no key/);
     }
     // The cut alone is enough: only what the list names.
-    const cut = { seed: config.seed, look: { lightGroups: config.look.lightGroups }, engine: { standInRoundSidesCount: (config.engine as { standInRoundSidesCount: number }).standInRoundSidesCount } };
+    const cut: Record<string, unknown> = {};
+    for (const path of configPaths) {
+      const keys = path.split('.');
+      let from: unknown = config;
+      let into = cut;
+      keys.forEach((key, i) => {
+        from = (from as Record<string, unknown>)[key];
+        if (i === keys.length - 1) into[key] = from;
+        else into = (into[key] ??= {}) as Record<string, unknown>;
+      });
+    }
+    expect(Object.keys(cut).sort()).toEqual([...new Set(configPaths.map((path) => path.split('.')[0]))].sort());
     expect(() => makeLook({ ...facts, config: cut })).not.toThrow();
     expect(() => makeLook({ ...facts, lookFile: null })).toThrow(/look file/);
   });
@@ -64,6 +75,30 @@ describe('the look\'s hook', () => {
     expect(() => unitTablesOf({ units: {} }, ['units.a-unit.build.models'])).toThrow(/units\.a-unit\.build\.models/);
     // With the build's own list: every such path it names is a text in the config.
     for (const table of unitTablesOf(config)) expect(typeof table).toBe('string');
+  });
+
+  it('binds the makers\' sheets by the page it stands on where no loader is handed in, and none where it stands on no page', async () => {
+    // A test stands on no page: no loader, and a look that is settled at once.
+    expect(sheetsOfThePage()).toBeNull();
+    await expect(makeLook(facts).settled()).resolves.toBeUndefined();
+    // On a page the loader is the page's own, and `makeLook` takes it where none is handed in.
+    const world = globalThis as { location?: unknown };
+    const before = world.location;
+    world.location = { href: 'http://a-page.invalid/the-world/index.html' };
+    try {
+      const loader = sheetsOfThePage();
+      expect(loader).not.toBeNull();
+      expect(typeof loader!.table).toBe('function');
+    } finally {
+      if (before === undefined) delete world.location;
+      else world.location = before;
+    }
+    const source = readFileSync(resolve(root, 'src/world/index.ts'), 'utf8');
+    expect(source.match(/export function makeLook\(facts: LookFactsIn, sheetLoader: SheetLoader \| null = sheetsOfThePage\(\)\): LookOut \{/g)).toHaveLength(1);
+    // The unit's own key names the boardwalk's table, and the look's list of keys holds it.
+    const named = configPaths.filter((path) => /^units\.[^.]+\.build\.models$/.test(path));
+    expect(named.length).toBeGreaterThan(0);
+    expect(unitTablesOf(config)).toEqual(named.map((path) => path.split('.').reduce<unknown>((at, key) => (at as Record<string, unknown>)[key], config)));
   });
 
   it('hands in the sun as a far light from where the layout has it and the sky as a dome, with the look file\'s numbers', () => {

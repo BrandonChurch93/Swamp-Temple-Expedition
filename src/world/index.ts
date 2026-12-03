@@ -123,10 +123,11 @@ export function sheetsOfThePage(): SheetLoader | null {
 
 /**
  * The look of the world. `sheetLoader` is how the makers' sheets beside the models are read (./maps.ts); where
- * it is left out, as the page leaves it out today, no sheet is bound and every surface is the look's own made
- * grain: the page must await `settled()` before it draws, and does not yet.
+ * it is left out it is the page's own (`sheetsOfThePage`), and where the look stands on no page (a test, the
+ * build) no sheet is bound and every surface is the look's own made grain. The drawer awaits `settled()` before
+ * it draws, so a frame never shows a surface before its sheets.
  */
-export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = null): LookOut {
+export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = sheetsOfThePage()): LookOut {
   if (facts.lookFile === null) throw new Error('The look file that `look.file` of config/showcase.json names is not there: the look has no numbers.');
   const seed = configAt(facts.config, 'seed');
   const groups = configAt(facts.config, 'look.lightGroups');
@@ -148,7 +149,9 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = n
   const [sun, sky, , lantern] = groups as string[];
   const outside = new OutsideLook({ seed, look, groups: { sun, sky, lantern }, directionToSun, waterY: wet.waterY, covers, around, roundSides, exposure: look.exposure.byArea[wet.id] });
   outside.shadowWithSample = true;
-  const sheets = sheetLoader ? new Sheets(sheetLoader, look.surfaces.sheets, unitTablesOf(facts.config)) : null;
+  // The units' tables are read from the config whether or not sheets are bound, so that a cut that lacks one says so.
+  const unitTables = unitTablesOf(facts.config);
+  const sheets = sheetLoader ? new Sheets(sheetLoader, look.surfaces.sheets, unitTables) : null;
 
   let area: AreaIn | null = null;
   let thingsKey = '';
