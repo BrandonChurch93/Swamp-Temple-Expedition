@@ -9,6 +9,7 @@ import { allActs, allMessages } from '../walk/table.ts';
 import { turned, yawOf } from '../walk/geometry.ts';
 import type { ToolPlace, ToolRow, Walker } from '../walk/types.ts';
 import { wordsPlace } from '../walk/words.ts';
+import { lineLengthM as engineLineLengthM } from '../core/words-length.ts';
 import { buildOf, letterHeightOf } from './numbers.ts';
 import { foundPose, sizeOf, topOfThing } from './places.ts';
 import type { ThingPart } from './slot.ts';
@@ -37,13 +38,12 @@ export interface FarWords { state: 'showing' | 'shown'; ticksLeft: number; at: V
 const withWalker = (place: ToolPlace): boolean => place === 'hand' || place === 'rides';
 
 /**
- * The length of a line of words, as the hands reckon it from the engine's letter height; 0 where the config does
- * not hold that key. A reckoning, not the engine's measure: the reader of the font (src/core/words-font.ts) may
- * not come into the world's part of the page (tests/core/site.test.mjs), so the hands do not import it. The
- * test of the messages holds the places to the line as the engine draws it (./messages.test.ts).
+ * The length of a line of words at the engine's letter height, as the engine draws it: the engine's own function
+ * (src/core/words-length.ts, which reads a table of the font's widths and no font reader, so the world's part of
+ * the page stays free of one).
  */
 export function lineLengthM(world: World, text: string): number {
-  return text.length * buildOf(world).wordsLetterWidthPerHeight * (letterHeightOf(world) ?? 0);
+  return engineLineLengthM(text, letterHeightOf(world));
 }
 
 /**
@@ -103,7 +103,7 @@ export function wordsOf(world: World, table: Walker, things: Record<string, Thin
   const waiting = world.table.tools.filter((t) => table.tools[t.id] === 'found' && rows.some((r) => r.id === `${t.id}.take`));
   // The lines that stand at reading distance are stacked, so that two never lie across each other.
   let lines = 0;
-  const lineUp = (p: Vec3): Vec3 => { const at: Vec3 = [p[0], p[1] + lines * ((letterHeightOf(world) ?? 0) + n.wordsLineGapM), p[2]]; lines += 1; return at; };
+  const lineUp = (p: Vec3): Vec3 => { const at: Vec3 = [p[0], p[1] + lines * (letterHeightOf(world) + n.wordsLineGapM), p[2]]; lines += 1; return at; };
 
   for (const row of rows) {
     const tool = world.table.tools.find((t) => t.id === row.thing);

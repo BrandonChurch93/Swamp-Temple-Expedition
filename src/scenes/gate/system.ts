@@ -265,15 +265,20 @@ export const system: System<GateSlot> = {
   },
 };
 
-export const reach: ReachOf<GateSlot> = (slot, world) => {
+/**
+ * What a hand reaches at the gate: the vines while they stand, and the socket for the act the table has there
+ * where it stands: the fit in the state the fit leads from, the turn in the state the turn leads from. A walker
+ * who has walked back for the disc is in neither, and nothing is to be done at the socket then.
+ */
+export const reach: ReachOf<GateSlot> = (slot, world, at) => {
   const b = build(world.sources).disc;
   const { fit, turn } = discRows(world);
   const part = partOf(UNIT, thingOf(world.sources, UNIT, 'door').name);
   const socket = socketShape(world.sources);
   return [
     ...reachCut(slot.vines, world, UNIT),
-    ...(slot.disc === 'none' ? [{ unit: UNIT, part, verb: fit.verb, thing: b.tool, by: 'scene' as const, shape: socket }] : []),
-    ...(slot.disc === 'fitted' ? [{ unit: UNIT, part, verb: turn.verb, thing: b.tool, by: 'scene' as const, shape: socket }] : []),
+    ...(slot.disc === 'none' && (at === undefined || at === fit.from) ? [{ unit: UNIT, part, verb: fit.verb, thing: b.tool, by: 'scene' as const, shape: socket }] : []),
+    ...(slot.disc === 'fitted' && (at === undefined || at === turn.from) ? [{ unit: UNIT, part, verb: turn.verb, thing: b.tool, by: 'scene' as const, shape: socket }] : []),
   ];
 };
 

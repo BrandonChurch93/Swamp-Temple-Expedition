@@ -1,6 +1,8 @@
-// What a scene reads of the hands, in one place (the lead's ruling of Dec 3, 2026, 2:43 AM MT, point 3): until
-// `src/hands/` is on `main`, the hands' places and what they grip come from the tick. When the hands export
-// who holds what, this file changes and no scene does.
+// What a scene reads of the hands, in one place (the lead's ruling of Dec 3, 2026, 2:43 AM MT, point 3). The
+// hands' places come from the tick. Who holds what comes from what `src/hands/` exports (../hands/shapes.ts),
+// as the hands stood after the tick before (the scenes step before the hands); in a world without the hands'
+// system (a test of the scenes alone) the hand is the one the config gives the thing.
+import { HANDS, handsWith, type HandsSlot } from '../hands/shapes.ts';
 import type { HandName, TickContext, Vec3 } from '../walk/contract.ts';
 
 export const HAND_NAMES: readonly HandName[] = ['main', 'other'];
@@ -25,9 +27,15 @@ export function handsNow(tick: TickContext): HandNow[] {
   });
 }
 
-/** The hands that hold a thing the table has in the hand: the hand the config gives the thing, or both. */
+/**
+ * The hands that hold a thing the table has in the hand: the hands the hands' slot says hold it, whichever they
+ * are; without the hands' system, or where its slot names no hand yet, the hand the config gives the thing, or both.
+ */
 export function holding(tick: TickContext, thing: string): HandNow[] {
   if (tick.table().tools[thing] !== 'hand') return [];
+  const slot = tick.before.slots[HANDS] as HandsSlot | undefined;
+  const held = slot ? handsWith(slot, thing) : [];
+  if (held.length > 0) return handsNow(tick).filter((h) => held.includes(h.name));
   const hand = tick.world.sources.config.hands.items[thing]?.hand;
   return handsNow(tick).filter((h) => hand === h.name || !HAND_NAMES.includes(hand as HandName));
 }
