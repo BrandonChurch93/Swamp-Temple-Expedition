@@ -3,7 +3,7 @@
 // A check gives back what is wrong, in words; an empty list is a pass. The limits are performer.build's.
 import type { HandName, TickInputs, Vec3, World, WorldState } from '../walk/contract.ts';
 import { makeState, movingOf, slotOf, stepState } from '../walk/state.ts';
-import { yawOf } from '../walk/geometry.ts';
+import { inside, topOf, yawOf } from '../walk/geometry.ts';
 import { lookOf } from '../capture/hand-rest.ts';
 import { HANDS } from '../hands/numbers.ts';
 import type { HandsSlot } from '../hands/slot.ts';
@@ -17,7 +17,7 @@ export interface Played { preset: string; seed: number; inputs: readonly TickInp
 export interface Measures {
   ticks: number;
   feetMps: number; feetMps2: number; turnDegPerSecond: number; turnDegPerSecond2: number; headDegPerSecond: number; headDegPerSecond2: number;
-  handMps: number; handMps2: number; leastHeadHandM: number; leastHandsM: number; leastWorldM: number; longestHeldSeconds: number;
+  handMps: number; handMps2: number; leastHeadHandM: number; leastHandsM: number; leastWorldM: number; longestHeldSeconds: number; mostHeldBackM: number;
 }
 
 const HAND_NAMES: readonly HandName[] = ['main', 'other'];
@@ -33,7 +33,7 @@ export function motionWatch(world: World, most = 20): { see: (was: WorldState, i
   const dt = world.tickSeconds;
   const faults: string[] = [];
   const say = (tick: number, what: string): void => { if (faults.length < most) faults.push(`tick ${tick}: ${what}`); };
-  const m: Measures = { ticks: 0, feetMps: 0, feetMps2: 0, turnDegPerSecond: 0, turnDegPerSecond2: 0, headDegPerSecond: 0, headDegPerSecond2: 0, handMps: 0, handMps2: 0, leastHeadHandM: Infinity, leastHandsM: Infinity, leastWorldM: Infinity, longestHeldSeconds: 0 };
+  const m: Measures = { ticks: 0, feetMps: 0, feetMps2: 0, turnDegPerSecond: 0, turnDegPerSecond2: 0, headDegPerSecond: 0, headDegPerSecond2: 0, handMps: 0, handMps2: 0, leastHeadHandM: Infinity, leastHandsM: Infinity, leastWorldM: Infinity, longestHeldSeconds: 0, mostHeldBackM: 0 };
   // The round of the inputs is one part in roundTo: a rate made from two of them is off by that over a tick, a change of a rate by twice that.
   const grain = 4 / n.roundTo / dt / dt;
   let feetV: [number, number] | null = null;
@@ -44,6 +44,7 @@ export function motionWatch(world: World, most = 20): { see: (was: WorldState, i
   let before: TickInputs | null = null;
   let heldSpeed = 0;
   let heldHeading = 0;
+  let heldBack = 0;
   let inStep = 0;
   let i = -1;
   const see = (was: WorldState, inputs: TickInputs, state: WorldState): void => {
@@ -51,6 +52,7 @@ export function motionWatch(world: World, most = 20): { see: (was: WorldState, i
     m.ticks += 1;
     const tick = state.tick;
     const w = state.walker;
+    const movingNow = movingOf(world, state);
     const headYaw = yawOf(inputs.head.q);
 
     // The head turns before the body: the body turns only toward where the head is already turned, never past it, and a turn starts only once the head leads by performer.build.bodyFollowsBeyondDeg.
@@ -60,9 +62,21 @@ export function motionWatch(world: World, most = 20): { see: (was: WorldState, i
     }
 
     // Speeds and turn rates change smoothly.
-    const v: [number, number] = [(w.feet[0] - was.walker.feet[0]) / dt, (w.feet[2] - was.walker.feet[2]) / dt];
-    const speed = Math.hypot(v[0], v[1]);
+    // The feet's own going: what a floor that moves carries him (a boat under way) is the world's and is taken off, as the walk adds it (src/walk/state.ts).
+    const stoodOn = movingOf(world, was).flatMap((x) => x.moving.floors).find((f) => inside(f.shape, was.walker.feet[0], was.walker.feet[2]) && topOf(f.shape) === was.walker.feet[1]);
+    const carriedTo = stoodOn && movingNow.flatMap((x) => x.moving.floors).find((f) => f.id === stoodOn.id);
+    const carried = stoodOn && carriedTo ? [carriedTo.shape.centre[0] - stoodOn.shape.centre[0], carriedTo.shape.centre[2] - stoodOn.shape.centre[2]] : [0, 0];
+    const v: [number, number] = [(w.feet[0] - was.walker.feet[0] - carried[0]) / dt, (w.feet[2] - was.walker.feet[2] - carried[1]) / dt];
+    // On a floor that carries him his own going is told only to the grain of the inputs: under it he stands.
+    const own = Math.hypot(v[0], v[1]);
+    const speed = stoodOn && own < 1 / n.roundTo / dt ? 0 : own;
     m.feetMps = Math.max(m.feetMps, speed);
+    // He presses against a thing where the walk gives his feet less way than his inputs ask (src/walk/state.ts, part 1):
+    // the way so lost is added up for as long as it goes on, tick after tick.
+    const gaits = world.sources.config.walk;
+    const askedM = Math.min(1, Math.hypot(inputs.move.forward, inputs.move.right)) * (was.walker.waterYM !== null ? gaits.wadeSpeedMps : inputs.move.run ? gaits.runSpeedMps : gaits.walkSpeedMps) * dt;
+    heldBack = askedM - own * dt > 1 / n.roundTo ? heldBack + askedM - own * dt : 0;
+    m.mostHeldBackM = Math.max(m.mostHeldBackM, heldBack);
     if (feetV) {
       const change = Math.hypot(v[0] - feetV[0], v[1] - feetV[1]) / dt;
       m.feetMps2 = Math.max(m.feetMps2, change);
@@ -131,7 +145,7 @@ export function motionWatch(world: World, most = 20): { see: (was: WorldState, i
     const between = apart(w.hands.main.p, w.hands.other.p);
     m.leastHandsM = Math.min(m.leastHandsM, between);
     if (!both && between < n.clearHandsM) say(tick, `the hands are ${between.toFixed(3)} m apart, under ${n.clearHandsM}`);
-    const solids = [...world.ground.solids, ...movingOf(world, state).flatMap((x) => x.moving.shapes.filter((s) => s.solid))];
+    const solids = [...world.ground.solids, ...movingNow.flatMap((x) => x.moving.shapes.filter((s) => s.solid))];
     for (const [name, p] of [['head', w.head.p], ['main hand', w.hands.main.p], ['other hand', w.hands.other.p]] as const) {
       for (const solid of solids) {
         const gap = clearOf(solid.shape, p);
