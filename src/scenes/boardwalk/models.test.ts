@@ -130,6 +130,9 @@ describe('the built models of the boardwalk', () => {
     expect(names.size).toBeGreaterThan(30);
     // The kit names no leaf of the crowns: the canopy is a caster of shadow, named to the lead and to look_builder (Dec 3).
     names.add('canopy-leaf');
+    // The look's two working names for the curtain's leaf and for the bare wood of a cut end (the lead's note of 10:04 AM MT, Dec 3).
+    names.add('vine-leaf');
+    names.add('cut-vine-wood');
     things.forEach((thing, i) => {
       const glb = readGlb(resolve(ROOT, thing.file));
       const inFile = [...new Set((glb.json.materials ?? []).map((m) => m.name))].sort();
@@ -142,13 +145,29 @@ describe('the built models of the boardwalk', () => {
     });
     for (const [name, row] of Object.entries(table.maps)) {
       expect(names.has(name), name).toBe(true);
-      for (const kind of ['normal', 'height'] as const) {
-        const path = resolve(ROOT, folder, row[kind]);
-        expect(existsSync(path), row[kind]).toBe(true);
+      // Sheets lie beside the models only for a surface some mesh wears, and a row names at least one.
+      expect(table.parts.some((part) => part.materials.includes(name)), name).toBe(true);
+      const kinds = (['colour', 'normal', 'height'] as const).filter((kind) => row[kind] !== undefined);
+      expect(kinds.length, name).toBeGreaterThan(0);
+      expect(Object.keys(row.bytes).sort(), name).toEqual([...kinds].sort());
+      for (const kind of kinds) {
+        const file = row[kind] as string;
+        const path = resolve(ROOT, folder, file);
+        expect(existsSync(path), file).toBe(true);
         const data = readFileSync(path);
-        expect(data.subarray(1, 4).toString('latin1'), row[kind]).toBe('PNG');
-        expect([data.readUInt32BE(16), data.readUInt32BE(20)], row[kind]).toEqual([row.sizePx, row.sizePx]);
-        expect(data.length, row[kind]).toBeLessThanOrEqual(config.repo.hostedFileMaxMb * 1024 * 1024);
+        expect(data.subarray(1, 4).toString('latin1'), file).toBe('PNG');
+        const side = kind === 'colour' ? row.sizePx : row.reliefSizePx ?? row.sizePx;
+        expect([data.readUInt32BE(16), data.readUInt32BE(20)], file).toEqual(Array.isArray(side) ? side : [side, side]);
+        // The colour type of a PNG: 6 holds an alpha, 2 and 0 do not. Only a card's colour sheet is cut by one.
+        expect(data[25] === 6, file).toBe(kind === 'colour' && row.alpha === true);
+        expect(data.length, file).toBe(row.bytes[kind]);
+        expect(data.length, file).toBeLessThanOrEqual(config.repo.hostedFileMaxMb * 1024 * 1024);
+      }
+      // A sheet made out of a generated picture names it, and the picture lies untouched where its recipe is.
+      if (row.from !== undefined) expect(existsSync(resolve(ROOT, 'pipeline', 'generated', table.unit, row.from)), row.from).toBe(true);
+      if (row.alpha === true) {
+        expect(row.cards?.length ?? 0, name).toBeGreaterThan(0);
+        for (const card of row.cards ?? []) for (const edge of card.uv) { expect(edge, name).toBeGreaterThanOrEqual(0); expect(edge, name).toBeLessThanOrEqual(1); }
       }
     }
   });

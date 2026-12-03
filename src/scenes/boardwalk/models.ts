@@ -16,8 +16,18 @@ export interface NodeRow { node: string; at: { p: number[]; q: number[] }; moves
 export interface SwingRow { kind: 'swing'; startShare: number; axis: number[]; deg: number; turns: number }
 export interface FallRow { kind: 'fall'; startShare: number; dropShare: number; from: number[]; drop: number[] }
 
-/** The maps of one surface kind, by the material's name. */
-export interface MapRow { normal: string; height: string; sizePx: number; tileM: number[]; reliefM: number; bytes: { normal: number; height: number }; reads: string }
+/** The box of one sprig on a sheet of cards: `uv` as u0, v0, u1, v1 (row 0 of the file is v = 1), `px` its width and height. */
+export interface CardRow { uv: number[]; px: number[] }
+/**
+ * The sheets of one surface kind, by the material's name: its colour, its normal map and its height, each where
+ * the bake laid one. `sizePx` is the side of the colour sheet (width and height where the sheet is no square),
+ * `reliefSizePx` that of the normal map and the height where it differs. `alpha`: the colour sheet's alpha cuts
+ * the shape (a card). `from`: the generated picture the sheets were made out of, in `pipeline/generated/<unit>/`.
+ */
+export interface MapRow {
+  colour?: string; normal?: string; height?: string; alpha?: boolean; sizePx: number | number[]; reliefSizePx?: number;
+  tileM?: number[]; reliefM?: number; bytes: { colour?: number; normal?: number; height?: number }; from?: string; cards?: CardRow[]; reads: string;
+}
 
 /** The bake's table. */
 export interface ModelTable { unit: string; seed: number; blender: string; frame: string; vertexColour: string; parts: ModelRow[]; maps: Record<string, MapRow> }
