@@ -30,3 +30,4 @@ time_mt,cue_file,model,seconds,loop,planned_credits,charged_credits,running_tota
 "Dec 3, 2026, 2:27 PM MT",F08.1,eleven_text_to_sound_v3,2.5,off,28,28,1083,kept,a take; format=pcm_48000; charged figure from: header: charged as the answer of the call itself reports; checks: all passed
 "Dec 3, 2026, 2:27 PM MT",F09.1,eleven_text_to_sound_v3,0.5,off,6,6,1089,kept,a take; format=pcm_48000; charged figure from: header: charged as the answer of the call itself reports; checks: all passed
 "Dec 3, 2026, 2:27 PM MT",F10.1,eleven_text_to_sound_v3,0.6,off,7,7,1096,kept,a take; format=pcm_48000; charged figure from: header: charged as the answer of the call itself reports; checks: all passed
+"Dec 3, 2026, 2:27 PM MT",F15.1,eleven_text_to_sound_v3,1.5,off,17,17,1113,kept,a take; format=pcm_48000; charged figure from: header: charged as the answer of the call itself reports; checks: all passed
