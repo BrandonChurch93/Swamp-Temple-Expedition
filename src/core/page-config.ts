@@ -44,6 +44,19 @@ export interface PageConfig {
     desktopHandWheelStepM: number;
     windowResizeRestMs: number;
     probeFramesCount: number;
+    wordsLetterHeightM: number;
+    wordsColourRed01: number;
+    wordsColourGreen01: number;
+    wordsColourBlue01: number;
+    wordsShadowReachLetterHeights: number;
+    wordsShadowDropLetterHeights: number;
+    wordsShadowStrength01: number;
+    wordsShadowSpreadTimes: number;
+    wordsStrongerShadow01: number;
+    wordsStrongerShadowStrength01: number;
+    wordsStrongerShadowSpreadTimes: number;
+    wordsPictureLetterHeightPx: number;
+    wordsPictureMaxWidthPx: number;
     headsetStickDeadZone01: number;
     headsetSnapStick01: number;
     headsetGripClosed01: number;
@@ -118,6 +131,19 @@ export const PAGE_PATHS: Record<string, 'number' | 'string'> = {
   'engine.desktopHandWheelStepM': 'number',
   'engine.windowResizeRestMs': 'number',
   'engine.probeFramesCount': 'number',
+  'engine.wordsLetterHeightM': 'number',
+  'engine.wordsColourRed01': 'number',
+  'engine.wordsColourGreen01': 'number',
+  'engine.wordsColourBlue01': 'number',
+  'engine.wordsShadowReachLetterHeights': 'number',
+  'engine.wordsShadowDropLetterHeights': 'number',
+  'engine.wordsShadowStrength01': 'number',
+  'engine.wordsShadowSpreadTimes': 'number',
+  'engine.wordsStrongerShadow01': 'number',
+  'engine.wordsStrongerShadowStrength01': 'number',
+  'engine.wordsStrongerShadowSpreadTimes': 'number',
+  'engine.wordsPictureLetterHeightPx': 'number',
+  'engine.wordsPictureMaxWidthPx': 'number',
   'engine.headsetStickDeadZone01': 'number',
   'engine.headsetSnapStick01': 'number',
   'engine.headsetGripClosed01': 'number',
