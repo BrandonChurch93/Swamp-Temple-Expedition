@@ -75,6 +75,14 @@ def trunk_field(N, X, Y, Z, H, y0, top=None):
     dx, dy = X - tk[4] * s, Y - y0
     ang = np.arctan2(dx, -dy)
     r = r * (1.0 + fu[1] * np.cos(fu[0] * ang + 2.0 * np.pi * fu[2] * Z))
+    bt = N("trunkButtress")  # over each root the trunk stands out as a buttress: how far (metres, for the thickest root), over what height that dies away (metres), its half width round the trunk (degrees)
+    rows = N("roots")
+    thick = max(row[2] for row in rows)
+    lobes = np.zeros_like(ang)
+    for row in rows:
+        turn = (ang - np.radians(row[0]) + np.pi) % (2.0 * np.pi) - np.pi
+        lobes = np.maximum(lobes, (row[2] / thick) * np.exp(-(turn / np.radians(bt[2])) ** 2))
+    r = r + bt[0] * lobes * np.exp(-np.clip(Z - H, 0.0, None) / bt[1])
     d = np.sqrt(dx * dx + dy * dy) - r
     cap = (Z - zt) if top is None else (Z - top)
     return np.maximum(np.maximum(d, cap), zb - Z).astype(np.float32)
@@ -244,8 +252,12 @@ def field(N, L, lines, size, vox, seed):
     fa, fb = N("rootFlat")  # a root's share of its thickness away from what it lies on, and along it
     lo_ = min(fa, fb)
     rng = np.random.default_rng(seed + 3)
+    rg = N("rootRidges")  # the long ridges of a root: how far apart round it (metres), their height as a share of its radius, the fewest round one root, their twist in turns a metre
     for pts, rad, lie in lines:
-        padl = float(rad.max()) * max(fa, fb) + k + 3 * vox
+        padl = float(rad.max()) * max(fa, fb) * (1.0 + rg[1]) + k + 3 * vox
+        count = max(int(rg[2]), int(round(2.0 * np.pi * float(rad.mean()) * 0.5 * (fa + fb) / rg[0])))
+        phase = rng.uniform(0.0, 2.0 * np.pi)
+        along = np.concatenate([[0.0], np.cumsum(np.linalg.norm(np.diff(pts, axis=0), axis=1))])
         sl, X, Y, Z = R.box(pts.min(0) - padl, pts.max(0) + padl)
         T = np.full((X.shape[0], Y.shape[1], Z.shape[2]), 1.0e3, np.float32)
         b0 = np.array([s.start for s in sl])
@@ -258,7 +270,8 @@ def field(N, L, lines, size, vox, seed):
             nm = lie[i] + lie[i + 1]
             nm = nm - (nm @ ab) / den * ab
             nm /= max(np.linalg.norm(nm), 1e-9)
-            pad = max(rad[i], rad[i + 1]) * max(fa, fb) + k + 2 * vox
+            pad = max(rad[i], rad[i + 1]) * max(fa, fb) * (1.0 + rg[1]) + k + 2 * vox
+            sd = np.cross(nm, ab / np.sqrt(den))
             s2, Xc, Yc, Zc = R.box(np.minimum(a, b) - pad, np.maximum(a, b) + pad)
             loc = tuple(slice(max(s.start - o, 0), s.stop - o) for s, o in zip(s2, b0))
             px, py, pz = Xc - a[0], Yc - a[1], Zc - a[2]
@@ -267,6 +280,8 @@ def field(N, L, lines, size, vox, seed):
             h = ox * nm[0] + oy * nm[1] + oz * nm[2]
             w2 = np.maximum(ox * ox + oy * oy + oz * oz - h * h, 0.0)
             r = rad[i] + (rad[i + 1] - rad[i]) * tt
+            turn = np.arctan2(h / fa, (ox * sd[0] + oy * sd[1] + oz * sd[2]) / fb)
+            r = r * (1.0 + rg[1] * np.cos(count * turn + phase + 2.0 * np.pi * rg[3] * (along[i] + (along[i + 1] - along[i]) * tt)))
             dd = ((np.sqrt(w2 / (fb * fb) + h * h / (fa * fa)) - r) * lo_).astype(np.float32)
             T[loc] = np.minimum(T[loc], dd[tuple(slice(0, l.stop - l.start) for l in loc)])
         R.F[sl] = smin(R.F[sl], T, k)
