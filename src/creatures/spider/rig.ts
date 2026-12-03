@@ -512,6 +512,9 @@ const SHAKE_WAYS = 3;
 const CLEAR_TRIES = 8;
 /** How often the share of its turn that the floor leaves the abdomen is halved to find it: the rig's own. */
 const FLOOR_HALVINGS = 24;
+/** The ends of the abdomen along the body, as the signs of its corners: the far end (away from the joint), and both. The rig's own. */
+const FAR_END: readonly number[] = [1];
+const BOTH_ENDS: readonly number[] = [-1, 1];
 
 /** The pose at a tick: a function of the slot, the tick and the world, and of nothing else. */
 export function spiderPose(slot: SpiderSlot, tick: number, world: World): SpiderPose {
@@ -532,28 +535,33 @@ export function spiderPose(slot: SpiderSlot, tick: number, world: World): Spider
     }
     if (under > 0) p = add(p, [0, under, 0]);
   }
-  // The abdomen turns on its joint as far as the floor lets it: the body is carried as above, and the abdomen never goes into the floor to follow it.
+  // The abdomen turns on its joint as far as the floor lets its far end go: the body is carried as above, and the
+  // abdomen's end never goes into the floor to follow it. Where the turn then puts the abdomen's near edge under
+  // the floor (a body that lies nose down on that edge), the whole body is carried by that much more.
   let abdomenDeg = carry.abdomenDeg;
   if (!inAir && abdomenDeg !== 0) {
-    const underAt = (deg: number): number => {
+    const underAt = (deg: number, ends: readonly number[]): number => {
       const piece = bodyPieces(p, q, deg, n)[1];
       let most = -Infinity;
       for (const c of CORNERS) {
+        if (!ends.includes(Math.sign(c[2]))) continue;
         const at = add(piece.p, turned(piece.q, [c[0] * piece.size[0], c[1] * piece.size[1], c[2] * piece.size[2]]));
         most = Math.max(most, floorUnder(world, n, at[0], at[2]) - at[1]);
       }
       return most;
     };
-    if (underAt(abdomenDeg) > 0) {
+    if (underAt(abdomenDeg, FAR_END) > 0) {
       let free = 0;
       let held = 1;
       for (let i = 0; i < FLOOR_HALVINGS; i += 1) {
         const share = (free + held) / 2;
-        if (underAt(abdomenDeg * share) > 0) held = share;
+        if (underAt(abdomenDeg * share, FAR_END) > 0) held = share;
         else free = share;
       }
       abdomenDeg *= free;
     }
+    const under = underAt(abdomenDeg, BOTH_ENDS);
+    if (under > 0) p = add(p, [0, under, 0]);
   }
   const pieces = bodyPieces(p, q, abdomenDeg, n);
   // In the webs and in the drop the feet hang under the body: drawn up and in, and let down to the floor as it lands.

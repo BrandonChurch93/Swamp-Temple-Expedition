@@ -7,7 +7,7 @@ import { bottomOf, gapOrDepth, topOf } from '../../src/walk/geometry.ts';
 import { add, bodyTurn, dist, distFlat, dot, len, mix3, quatTimes, sub, turned } from '../../src/creatures/math.ts';
 import { alligatorNumbers, bedUnder, eyesOf, onLine, piecesOf, type Animal } from '../../src/creatures/alligator/rig.ts';
 import { SPIDER_PARTS, drawing as spiderDrawing } from '../../src/creatures/spider/draw.ts';
-import { CORNERS, PAIRS, SIDES, bodyPieces, carryAt, fangsOf, floorUnder, spiderNumbers, spiderPose, type SpiderSlot } from '../../src/creatures/spider/rig.ts';
+import { CORNERS, PAIRS, SIDES, bodyPieces, carryAt, fangsOf, floorUnder, spiderNumbers, spiderPose, type SpiderPose, type SpiderSlot } from '../../src/creatures/spider/rig.ts';
 import { sources, type Tick } from './hall.ts';
 
 export interface Limits { footSlideMaxMm: number; legReachMissMaxMm: number; jointPastLimitMaxDegrees: number; throughFloorOrBodyMaxMm: number; sameFrameDraws: number }
@@ -449,6 +449,31 @@ export function abdomenUnderMm(world: World, ticks: readonly SpiderTick[], asked
     }
   }
   return worst;
+}
+
+/**
+ * Only the floor holds the abdomen back: where it stands short of the turn its carry asks, its far end lies on the
+ * floor (within the limit of what may go through it), so that it is never dropped to rest in the air from one tick
+ * to the next. `stands` is the turn it stands at; the rig's own, where none is given.
+ */
+export function abdomenHeldFaults(world: World, ticks: readonly SpiderTick[], limits: Limits, stands: (pose: SpiderPose) => number = (pose) => pose.abdomenDeg): string[] {
+  const n = spiderNumbers(world);
+  const out: string[] = [];
+  for (const t of ticks) {
+    if (t.spider.action === 'webs' || t.spider.action === 'drop') continue;
+    const pose = spiderPose(t.spider, t.tick, world);
+    const turn = stands(pose);
+    if (Math.abs(turn - pose.carry.abdomenDeg) <= SAME_DEGREES) continue;
+    const piece = bodyPieces(pose.p, pose.q, turn, n)[1];
+    let over = Infinity;
+    for (const c of CORNERS) {
+      if (c[2] < 0) continue;
+      const at = add(piece.p, turned(piece.q, [c[0] * piece.size[0], c[1] * piece.size[1], c[2] * piece.size[2]]));
+      over = Math.min(over, (at[1] - floorUnder(world, n, at[0], at[2])) * MM);
+    }
+    if (over > limits.throughFloorOrBodyMaxMm) out.push(`tick ${t.tick} (${t.spider.action}): the abdomen stands at ${turn.toFixed(2)} degrees of the ${pose.carry.abdomenDeg.toFixed(2)} its carry asks, and its end is ${over.toFixed(1)} mm over the floor`);
+  }
+  return out;
 }
 
 /** The same tick draws the same frame: a part of the state drawn over and over at its tick gives one list, to the last figure. */

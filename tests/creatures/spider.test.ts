@@ -14,7 +14,7 @@ import { bodyShapes } from '../../src/creatures/reach.ts';
 import { beatOf, beatsOf, creatureOf } from '../../src/creatures/table.ts';
 import { SPIDER_PARTS, drawing } from '../../src/creatures/spider/draw.ts';
 import { PAIRS, SPIDER, SPIDER_DOES, spiderNumbers, spiderPose, type SpiderAction, type SpiderSlot } from '../../src/creatures/spider/rig.ts';
-import { abdomenFaults, abdomenUnderMm, actFaults, bodyFaults, fangsShownFaults, floorFaults, followFaults, holdLifeFaults, jointFaults, kneesOutFaults, limitsOf, ontoWalkerFaults, reachFaults, sameFrameFaults, slideFaults, spiderTicks, touchFaults, unisonFaults } from './checks.ts';
+import { abdomenFaults, abdomenHeldFaults, abdomenUnderMm, actFaults, bodyFaults, fangsShownFaults, floorFaults, followFaults, holdLifeFaults, jointFaults, kneesOutFaults, limitsOf, ontoWalkerFaults, reachFaults, sameFrameFaults, slideFaults, spiderTicks, touchFaults, unisonFaults } from './checks.ts';
 import { ROOT, atCutWebs, fighter, hallWorld, inputsOf, run, sources, type Drive, type Tick } from './hall.ts';
 
 /** The action each line of `does` starts, by the line's first words. */
@@ -268,6 +268,9 @@ describe('the spider: its place in the fight (world/layout.json)', () => {
     // The floor stops it: as it stands it is never under the floor. Broken: turned as far as its carry asks, it is.
     expect(abdomenUnderMm(runs.fight.world, spiderTicks(runs.fight.ticks), false)).toBeLessThanOrEqual(limits.throughFloorOrBodyMaxMm);
     expect(abdomenUnderMm(runs.fight.world, spiderTicks(runs.fight.ticks), true)).toBeGreaterThan(limits.throughFloorOrBodyMaxMm);
+    // And only the floor holds it back: where it stands short of what is asked, its end lies on the floor. Broken: an abdomen put to rest wherever it is asked to turn.
+    expect(abdomenHeldFaults(runs.fight.world, spiderTicks(runs.fight.ticks), limits)).toEqual([]);
+    expect(abdomenHeldFaults(runs.fight.world, spiderTicks(runs.fight.ticks), limits, () => 0).join('\n')).toMatch(/the abdomen stands at 0\.00 degrees of the -?\d+\.\d+ its carry asks, and its end is \d+\.\d mm over the floor/);
   });
 
   it('comes up the hall to its place, the layout\'s distance from the walker\'s place there, and stays', () => {
