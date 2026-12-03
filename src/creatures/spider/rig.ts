@@ -388,14 +388,17 @@ export function spiderPose(slot: SpiderSlot, tick: number, world: World): Spider
       const lift = carry.lift[pair];
       if (lift > 0) {
         const held = carry.held[pair];
-        foot = mix3(g, add(p, turned(q, [side * Math.abs(held[0]), held[1], held[2]])), lift);
+        const at = mix3(g, add(p, turned(q, [side * Math.abs(held[0]), held[1], held[2]])), lift);
+        // A foot that is carried is carried over the floor, never through it: as the body rolls down, the feet of its low side come to lie on the floor.
+        foot = [at[0], Math.max(at[1], floorUnder(world, n, at[0], at[2])), at[2]];
       } else {
         foot = g;
         planted = slot.feet[leg].began < 0;
       }
     }
-    // The knee is held up and out to the side, also when the body rears.
-    const out = turned(bodyTurn(slot.body.yawDeg, 0, 0), [side, 1, 0]);
+    // The knee is held up and out to the side, also when the body rears; as the body rolls down in its fall the knees fold up over it.
+    const folded = n.fallRollDeg === 0 ? 0 : Math.min(1, Math.abs(carry.rollDeg / n.fallRollDeg));
+    const out = turned(bodyTurn(slot.body.yawDeg, 0, 0), [side * (1 - folded), 1, 0]);
     legs.push({ hip, foot, planted, ...solveLeg(hip, foot, n.upperM, n.lowerM, out) });
   }
   return { p, q, yawDeg: slot.body.yawDeg, carry, legs };
