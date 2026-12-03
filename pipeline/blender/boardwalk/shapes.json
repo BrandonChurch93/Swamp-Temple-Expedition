@@ -542,6 +542,41 @@
     ],
     "stepM": 0.06,
     "tipOfRadius": 0.35
+   },
+   {
+    "name": "beside",
+    "count": 2,
+    "radiusM": [
+     0.045,
+     0.06
+    ],
+    "segs": 14,
+    "twin": 0.0,
+    "leaves": 0.0,
+    "leafyShare": 0.0,
+    "wanderM": 0.04,
+    "kinks": [
+     1,
+     2
+    ],
+    "overDeckM": [
+     0.02,
+     0.25
+    ],
+    "stepM": 0.09,
+    "tipOfRadius": 0.8,
+    "besideWay": true,
+    "fallsOutward": true,
+    "wayXM": [
+     0.38,
+     0.46
+    ],
+    "cutM": [
+     1.28,
+     1.38
+    ],
+    "material": "swamp-trunk-bark",
+    "note": "Two thick stems that hang one at each side of the walker's way, nearer to it than the others of their girth, as LOOK has two thick cut stubs hanging at the top of its frame. wayXM: how far from the middle of the way each hangs (half the walker's body is walk.bodyWidthM / 2; their girth and their wander stay clear of it). cutM: the height over the planks at which the blade parts them, lower than the strands in the way (cutHighM), so that their stubs show from the camera of the view boardwalk.look. Both are working numbers of the bake, set by the eye beside LOOK. The class stands last so that the stems before it are those of the take before."
    }
   ],
   "classesNote": "The stems of the curtain by girth (kit/04-LOOK.md, 6: woody stems in many thicknesses, layered deep). count: how many; radiusM: at the top; segs: sides of the round; twin: the share that carries a second strand wound round it; leaves and leafyShare: how thick the leaves stand and on what share of the stems; wanderM: how far a stem strays from its line; kinks: how many knots it turns at; overDeckM: how far over the deck it ends; tipOfRadius: its girth at the tip, as a part of its top; besideWay: only beside the walker's way. fallsOutward: a cut length of the class never stays on the planks, it topples outward into the water beside them (a working choice of the build: LOOK shows one short thick length on the deck, the long ones lay as a heavy knot before the camera). shortOnPlanks and shortM: how many stems of the class take two strokes of the blade, and how long the length between the strokes is; that short length falls onto the planks beside the walker's way (LOOK shows one short thick length on the deck; the lead, Dec 3, 2026, 11:35 AM MT). material: the surface a stem of the class wears where it is not the vine's own (the thick ones wear bark).",

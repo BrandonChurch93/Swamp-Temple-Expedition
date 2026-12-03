@@ -303,7 +303,7 @@ def trunk(s, part, rng):
                     Wc = Hc * card['px'][0] / card['px'][1] * r.uniform(*M['tressWide'])
                     if r.random() < 0.5: u0, u1 = u1, u0
                     ya = r.uniform(0, math.pi); side = Vector((math.cos(ya), 0, math.sin(ya))); across = Vector((-side.z, 0, side.x)); kk = r.random() * 99
-                    o = base + Vector((r.uniform(-0.1, 0.1), -rad[i] * 0.6, r.uniform(-0.1, 0.1)))
+                    o = base + Vector((r.uniform(-0.5, 0.5) * rad[i], 0, r.uniform(-0.5, 0.5) * rad[i]))  # its top inside the limb, so that no tress starts in open air
                     Pm, UVm, Cm = [], [], []
                     for st in range(M['tressRows'] + 1):
                         g = st / M['tressRows']; cen = o + Vector((0, -Hc * g, 0)) + across * (M['tressBowM'] * g * nz(kk, g * 2, 0)) + side * (M['tressBowM'] * g * nz(0, g * 2, kk))
@@ -397,7 +397,7 @@ def curtain(s, part, rng, trees):
         for i in range(cls['count']):
             key = f"{s['name']}:stem:{cls['name']}:{i}"; r = rng_for(key)
             u = (i + r.uniform(0.1, 0.9)) / cls['count']; x = (u - 0.5) * w
-            if cls.get('besideWay'): side = -1 if i % 2 == 0 else 1; x = side * r.uniform(Cu['wayHalfM'] + 0.08, w / 2)
+            if cls.get('besideWay'): side = -1 if i % 2 == 0 else 1; x = side * r.uniform(*(cls.get('wayXM') or (Cu['wayHalfM'] + 0.08, w / 2)))
             rr = r.uniform(*cls['radiusM']); zz = r.uniform(-1, 1) * s['size'][2] / 2
             A = c + ax * (x + (math.copysign(r.uniform(*Cu['slantM']), x) if cls.get('besideWay') else 0.0)) + az * zz; A.y = top - 0.12 * 4 * clamp(u) * (1 - clamp(u))
             end_y = bottom + r.uniform(*cls['overDeckM']); B = c + ax * (x + r.uniform(-0.08, 0.08)) + az * (zz + r.uniform(-0.08, 0.08)); B.y = end_y
@@ -409,7 +409,7 @@ def curtain(s, part, rng, trees):
                 ox = a_[1] + (b_[1] - a_[1]) * f + 0.35 * nz(kk, q * ln * 1.6, 0); oz = a_[2] + (b_[2] - a_[2]) * f + 0.35 * nz(0, q * ln * 1.6, kk)
                 pts.append(A.lerp(B, q) + (ax * ox + az * (oz * 0.5)) * (cls['wanderM'] * min(1.0, q * 4)))
                 rad.append(rr * (1 - (1 - cls['tipOfRadius']) * q ** 1.5) * (0.88 + 0.3 * abs(nz(kk, q * ln * 2.2, 3))))
-            cut_y = DECK_Y + (r.uniform(*Cu['cutHighM']) if abs(x) < Cu['wayHalfM'] else r.uniform(*Cu['cutLowM']))
+            cut_y = DECK_Y + (r.uniform(*cls['cutM']) if cls.get('cutM') else r.uniform(*Cu['cutHighM']) if abs(x) < Cu['wayHalfM'] else r.uniform(*Cu['cutLowM']))
             stems.append({'key': key, 'pts': pts, 'rad': rad, 'r': rr, 'segs': cls['segs'], 'twin': (r.uniform(0.45, 0.8) if r.random() < cls['twin'] else 0.0), 'twinAt': r.uniform(0, 6.28), 'twinTurnsPerM': r.uniform(0.5, 1.4),
                           'leafy': cls['leaves'] * (1.0 if r.random() < cls['leafyShare'] else 0.0), 'cutY': cut_y, 'material': cls.get('material', 'leafy-door-vines'), 'outward': bool(cls.get('fallsOutward')), 'cls': cls['name'], 'x': x, 'step': cls['stepM'], 'short': cls.get('shortM')})
     for piece in ('whole', 'cut'):
