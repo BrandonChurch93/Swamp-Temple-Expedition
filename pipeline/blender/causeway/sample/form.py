@@ -417,7 +417,10 @@ def build(data, size, vox, upto=None, seed=0):
         inset = -oval(Y, Z, eu)  # how far inside the upper ear's outline a point lies, in metres
         hollow = eh[1] * sstep((inset - eh[0]) / eh[2]) * sstep((rad - dr - eh[3]) / eh[2])
         er = N("earInnerRidge")  # a ridge left standing in the hollow, round the bowl of the ear: its inset from the outline, its height and its width in metres
-        hollow = hollow - np.minimum(hollow, er[1] * sstep(1.0 - np.abs(inset - er[0]) / (er[2] / 2)))
+        ra = N("earRidgeArc")  # the ridge is no closed ring: the direction of its middle (degrees, 0 back, 90 up), and from which to which cosine round that it fades in
+        turn = np.arctan2(Z - eu[0] * H, Y - yc) - np.radians(ra[0])
+        arc = sstep((np.cos(turn) - ra[1]) / (ra[2] - ra[1]))
+        hollow = hollow - np.minimum(hollow, er[1] * arc * sstep(1.0 - np.abs(inset - er[0]) / (er[2] / 2)))
         cdepth = cdepth + hollow
         outer = (side * X) > (side * xo)
         g.F[s] = g.F[s] + (cdepth * outer).astype(np.float32)
