@@ -25,7 +25,7 @@
     "fallback": "for a part in state `fallback`: which named fallback of the kit was taken, and where it is logged; else null"
   },
   "counts": {
-    "stand-in": 287,
+    "stand-in": 290,
     "built": 0,
     "fallback": 0
   },
@@ -4014,6 +4014,54 @@
           "standInSha256": null,
           "light": null,
           "fallback": null
+        },
+        {
+          "id": "roots.stand-in-to-the-wall-webs-across-the-far-end-as-far-as-left-wall",
+          "name": "STAND-IN to the wall: Webs across the far end, as far as Left wall",
+          "unit": "roots",
+          "usedBy": [],
+          "method": "Hero things",
+          "state": "stand-in",
+          "mark": null,
+          "madeOf": {
+            "by": "stand-in",
+            "script": null,
+            "planned": null,
+            "assets": []
+          },
+          "files": [
+            {
+              "path": "src/scenes/roots/draw.ts",
+              "sha256": "48fdc12b17e5da06215bbef6c64a17da60e5f2117fbf66faac39f488583de3ac"
+            }
+          ],
+          "standInSha256": null,
+          "light": null,
+          "fallback": null
+        },
+        {
+          "id": "roots.stand-in-to-the-wall-webs-across-the-far-end-as-far-as-right-wall-lower",
+          "name": "STAND-IN to the wall: Webs across the far end, as far as Right wall, lower",
+          "unit": "roots",
+          "usedBy": [],
+          "method": "Hero things",
+          "state": "stand-in",
+          "mark": null,
+          "madeOf": {
+            "by": "stand-in",
+            "script": null,
+            "planned": null,
+            "assets": []
+          },
+          "files": [
+            {
+              "path": "src/scenes/roots/draw.ts",
+              "sha256": "48fdc12b17e5da06215bbef6c64a17da60e5f2117fbf66faac39f488583de3ac"
+            }
+          ],
+          "standInSha256": null,
+          "light": null,
+          "fallback": null
         }
       ]
     },
@@ -6960,7 +7008,7 @@
           "files": [
             {
               "path": "src/scenes/escape/draw.ts",
-              "sha256": "ef88ce427e14652521e80b74167923d13913b8e8726f0608229ab83330020a7a"
+              "sha256": "fd0d4ed8d7e343bcb0cd512f2cdb7c8be54521e5896667bb5237535e9db84b0f"
             }
           ],
           "standInSha256": null,
@@ -6984,7 +7032,7 @@
           "files": [
             {
               "path": "src/scenes/escape/draw.ts",
-              "sha256": "ef88ce427e14652521e80b74167923d13913b8e8726f0608229ab83330020a7a"
+              "sha256": "fd0d4ed8d7e343bcb0cd512f2cdb7c8be54521e5896667bb5237535e9db84b0f"
             }
           ],
           "standInSha256": null,
@@ -7008,7 +7056,7 @@
           "files": [
             {
               "path": "src/scenes/escape/draw.ts",
-              "sha256": "ef88ce427e14652521e80b74167923d13913b8e8726f0608229ab83330020a7a"
+              "sha256": "fd0d4ed8d7e343bcb0cd512f2cdb7c8be54521e5896667bb5237535e9db84b0f"
             }
           ],
           "standInSha256": null,
@@ -7032,7 +7080,31 @@
           "files": [
             {
               "path": "src/scenes/escape/draw.ts",
-              "sha256": "ef88ce427e14652521e80b74167923d13913b8e8726f0608229ab83330020a7a"
+              "sha256": "fd0d4ed8d7e343bcb0cd512f2cdb7c8be54521e5896667bb5237535e9db84b0f"
+            }
+          ],
+          "standInSha256": null,
+          "light": null,
+          "fallback": null
+        },
+        {
+          "id": "escape.the-swamp-over-the-temple",
+          "name": "The swamp over the temple",
+          "unit": "escape",
+          "usedBy": [],
+          "method": "Water",
+          "state": "stand-in",
+          "mark": null,
+          "madeOf": {
+            "by": "stand-in",
+            "script": null,
+            "planned": null,
+            "assets": []
+          },
+          "files": [
+            {
+              "path": "src/scenes/escape/draw.ts",
+              "sha256": "fd0d4ed8d7e343bcb0cd512f2cdb7c8be54521e5896667bb5237535e9db84b0f"
             }
           ],
           "standInSha256": null,
@@ -7128,7 +7200,7 @@
             },
             {
               "path": "src/creatures/spider/rig.ts",
-              "sha256": "213eae54d1befd2a4cebb71f487d9d9b38e655e041829cdf80e59f2fcd875e38"
+              "sha256": "7c934e0282edd3b786ebd716706b23038121947a695fd1187d6dff77fafd927a"
             }
           ],
           "standInSha256": null,
@@ -7156,7 +7228,7 @@
             },
             {
               "path": "src/creatures/spider/rig.ts",
-              "sha256": "213eae54d1befd2a4cebb71f487d9d9b38e655e041829cdf80e59f2fcd875e38"
+              "sha256": "7c934e0282edd3b786ebd716706b23038121947a695fd1187d6dff77fafd927a"
             }
           ],
           "standInSha256": null,
@@ -7184,7 +7256,7 @@
             },
             {
               "path": "src/creatures/spider/rig.ts",
-              "sha256": "213eae54d1befd2a4cebb71f487d9d9b38e655e041829cdf80e59f2fcd875e38"
+              "sha256": "7c934e0282edd3b786ebd716706b23038121947a695fd1187d6dff77fafd927a"
             }
           ],
           "standInSha256": null,
@@ -7470,7 +7542,7 @@
             },
             {
               "path": "src/hands/messages.ts",
-              "sha256": "244e939d38e0856b5c97389c2c297a1771bd868bdf99f2d41bd5b37a874c347f"
+              "sha256": "a7de196d57694293ae53e651d03b65f3a18412217a020f8b59dcb1e763d6e8b4"
             }
           ],
           "standInSha256": null,
