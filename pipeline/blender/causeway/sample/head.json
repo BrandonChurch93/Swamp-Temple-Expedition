@@ -25,31 +25,31 @@
    "v": [
     [
      0,
-     0.64
+     0.84
     ],
     [
      0.1,
-     0.72
+     0.89
     ],
     [
      0.3,
-     0.8
+     0.93
     ],
     [
      0.5,
-     0.83
+     0.935
     ],
     [
      0.7,
-     0.82
+     0.93
     ],
     [
      0.85,
-     0.77
+     0.9
     ],
     [
      1,
-     0.71
+     0.84
     ]
    ],
    "note": "Starting number, STATED by eye from the sheet: [height, half width] of the block without ears."
@@ -113,11 +113,11 @@
    "note": "Starting number. How soft the edge of a course is."
   },
   "cornerPowerFront": {
-   "v": 2.1,
+   "v": 3.0,
    "note": "Starting number. How square the block is seen from above, before the axis (2 round, more squarer)."
   },
   "cornerPowerBack": {
-   "v": 2.2,
+   "v": 3.4,
    "note": "Starting number. The same behind the axis."
   },
   "eyeZ": {
@@ -443,7 +443,7 @@
     [
      52,
      56,
-     0.06,
+     0.065,
      0.045,
      0.12
     ],
@@ -464,22 +464,22 @@
     [
      12,
      -24,
-     0.05,
-     0.036,
+     0.06,
+     0.04,
      0.14
     ],
     [
      -22,
      -44,
-     0.036,
-     0.026,
+     0.03,
+     0.02,
      0.2
     ],
     [
      -72,
      -84,
+     0.07,
      0.05,
-     0.036,
      0.15
     ],
     [
@@ -492,15 +492,15 @@
     [
      92,
      104,
-     0.04,
      0.03,
+     0.022,
      0.18
     ],
     [
      124,
      132,
-     0.055,
-     0.04,
+     0.075,
+     0.05,
      0.14
     ],
     [
@@ -513,16 +513,9 @@
     [
      -152,
      -168,
-     0.045,
-     0.032,
+     0.06,
+     0.04,
      0.2
-    ],
-    [
-     30,
-     72,
-     0.024,
-     0.014,
-     0.25
     ],
     [
      -60,
@@ -534,8 +527,8 @@
     [
      150,
      142,
-     0.024,
-     0.014,
+     0.018,
+     0.011,
      0.25
     ]
    ],
@@ -554,7 +547,7 @@
    "note": "Starting number."
   },
   "rootSitOut": {
-   "v": 0.5,
+   "v": 0.4,
    "note": "Starting number. How far out of the skin a root's middle sits, as a part of its radius."
   },
   "rootLump": {
@@ -601,7 +594,7 @@
    "note": "Starting number, STATED from the sheet by eye, held beside it. How far the cheek's plane falls back for each metre sideways."
   },
   "faceFlatHalfM": {
-   "v": 0.2,
+   "v": 0.24,
    "note": "Starting number, STATED from the sheet by eye, held beside it. Half the width of the flat middle of the face."
   },
   "browArch": {
@@ -658,11 +651,11 @@
    "note": "Starting number, STATED from the sheet by eye, held beside it."
   },
   "socketOuterM": {
-   "v": 0.74,
+   "v": 0.82,
    "note": "Starting number, STATED from the sheet by eye, held beside it. Where the hollow's wall toward the temple ends."
   },
   "eyeXM": {
-   "v": 0.385,
+   "v": 0.415,
    "note": "Starting number, STATED from the sheet by eye, held beside it. The eye's middle, metres from the middle of the face."
   },
   "lidOuterM": {
@@ -794,7 +787,7 @@
    "note": "Starting number, STATED from the sheet by eye, held beside it."
   },
   "lipHalfM": {
-   "v": 0.335,
+   "v": 0.355,
    "note": "Starting number, STATED from the sheet by eye, held beside it. Half the mouth's width."
   },
   "lipTaperPower": {
@@ -1040,7 +1033,7 @@
     0.55,
     18,
     52,
-    0.012,
+    0.016,
     1
    ],
    "note": "Starting number. How the roots fork: the most forks of one root, between which shares of the way down the head, the child's share of the thickness, how far it parts round the head in degrees (least, most), the thinnest root in metres, and how deep forks of forks go."
@@ -1082,7 +1075,7 @@
   },
   "rootFlat": {
    "v": [
-    0.8,
+    0.7,
     1.15
    ],
    "note": "Starting number. A root is flattened on what it lies on: its share of the thickness away from it, and along it."
@@ -1114,32 +1107,32 @@
   "trunk": {
    "v": [
     0.3,
-    0.23,
+    0.2,
     0.12,
-    1.0,
-    0.08
+    2.2,
+    0.18
    ],
    "note": "Starting number, STATED from the sheet (a trunk about a third of the width of the head sits on the crown and rises out of the sheet): its radius at the crown, its radius at its top, how deep it sits in the crown, how high it stands over it, and its lean at the top, in metres. How high the true tree stands is UNKNOWN: the sheet does not show it; here it ends broken."
   },
   "trunkFlare": {
    "v": [
-    0.1,
-    0.3
+    0.16,
+    0.35
    ],
    "note": "Starting number. The trunk is wider where it meets the crown: by how much, and over what height that dies away, in metres."
   },
   "trunkFlutes": {
    "v": [
-    7,
-    0.05,
-    0.4
+    9,
+    0.12,
+    0.15
    ],
    "note": "Starting number. The flutes of the trunk: a count round it, their depth as a share of the radius, their twist in turns a metre."
   },
   "trunkBreak": {
    "v": [
-    0.12,
-    0.12,
+    0.5,
+    0.25,
     0.03
    ],
    "note": "Starting number. The broken top of the trunk: how far the break slants over the radius, how tall its splinters, how wide one fibre, in metres."
@@ -1177,8 +1170,8 @@
   },
   "rootStartUp": {
    "v": [
-    0.3,
-    0.75
+    0.0,
+    0.12
    ],
    "note": "Starting number. Where on the trunk a root begins: between these two shares of the height of the trunk."
   },
@@ -1268,7 +1261,7 @@
    "v": [
     0.55,
     0.85,
-    1.25
+    2.45
    ],
    "note": "Starting number. How far the trunk and the roots may reach past the layout box of the head: sideways (the plinth and rootRunOutM past it), below its foot (the plinth and the dive into the platform) and over its top (the trunk), in metres. The manager ruled on Dec 3 that they may pass the box so long as the path of the walker stays clear; the test beside the code of the scene checks both."
   },
@@ -1387,6 +1380,13 @@
     ]
    ],
    "note": "Starting number, STATED (asked by the builder of the look on Dec 3: runs 5 to 10 cm wide, full over their upper half, since narrower and fainter ones did not show in the page). How the runs of the stains differ from one another: between which shares of the half width one is wide, between which shares of the strength one is strong, over which upper share of its length it stands full before it fades downward, and between which numbers of waves per metre of height it wavers."
+  },
+  "earChannel": {
+   "v": [
+    0.09,
+    0.045
+   ],
+   "note": "Starting number, STATED from the sheet (the ear stands as a relief on the side of the head, a recess round it). A channel cut into the side of the head round the whole outline of the ear: its width and its depth, in metres."
   }
  },
  "sheet": {
