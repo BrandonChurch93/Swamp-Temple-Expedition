@@ -55,7 +55,7 @@ function handsOnFaults(systems: readonly System[], lazy = false): { faults: stri
     for (const at of statesOf(w.table, sources, folder.UNIT)) {
       const rows = actsFrom(w.table, at.id).filter((r) => r.by === 'walker' && r.thing !== undefined);
       // He stands where the checks stand him for a state: in its own place, in no place a going of it leads to.
-      const stand = standOf(w, area, at.id);
+      const stand = standOf(w, area, at.id, statesOf(w.table, sources, folder.UNIT).map((state) => state.id));
       if (!stand) continue;
       // The table stands in the state, with a thing an act of this state gives lying where it is found and every other tool where it rides.
       const made = makeState(w, sources.config.seed, folder.UNIT).walker.table;

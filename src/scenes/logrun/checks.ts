@@ -218,15 +218,17 @@ export function takeFaults(sources: WalkSources, world: World, unit: string, mec
 /**
  * Where a test stands the walker for a state of the table: at the first point of the layout's path of the area that
  * lies in no place a going of this state leads to, so that the walk takes no step of its own. Where that point lies
- * in no place of any state (the stair down to the flooded room), he stands at the first such point in a place of
- * the state itself, where there is one, so that he stands where the state's words hold.
+ * in no place of a state of the unit (`unit`: their ids; the stair down to the flooded room), he stands at the
+ * first such point in a place of the state itself, or else of a state of the unit, where there is one, so that he
+ * stands in the room the table speaks of.
  */
-export function standOf(world: World, area: { path: readonly { p: readonly number[] }[] }, at: string): readonly number[] | undefined {
+export function standOf(world: World, area: { path: readonly { p: readonly number[] }[] }, at: string, unit: readonly string[]): readonly number[] | undefined {
   const leads = actsFrom(world.table, at).filter((r) => r.by === 'walker' && r.thing === undefined).map((r) => r.to);
   const within = (states: (state: string) => boolean, p: readonly number[]): boolean => world.ground.places.some((pl) => states(pl.state) && inside(pl.shape, p[0], p[2]));
   const free = area.path.map((x) => x.p).filter((p) => !within((state) => leads.includes(state), p));
-  if (free.length === 0 || within(() => true, free[0])) return free[0];
-  return free.find((p) => within((state) => state === at, p)) ?? free[0];
+  const ofUnit = (state: string): boolean => unit.includes(state);
+  if (free.length === 0 || within(ofUnit, free[0])) return free[0];
+  return free.find((p) => within((state) => state === at, p)) ?? free.find((p) => within(ofUnit, p)) ?? free[0];
 }
 /**
  * The report of a unit's acts, at every state of the table that names one: the walker stands in the area with no
@@ -245,7 +247,7 @@ export function reportFaults<S>(sources: WalkSources, sys: System<S>, unit: stri
   for (const at of statesOf(w.table, sources, unit)) {
     const rows = actsFrom(w.table, at.id).filter((r) => r.by === 'walker' && r.thing !== undefined);
     if (rows.length === 0) continue;
-    const stand = standOf(w, area, at.id);
+    const stand = standOf(w, area, at.id, statesOf(w.table, sources, unit).map((state) => state.id));
     if (!stand) { faults.push(`${at.id}: no point of the path lies outside the places its goings lead to`); continue; }
     const base = makeState(w, seed, unit);
     // A thing an act of this state gives the walker lies where it is found; every other tool rides or is in a hand.
