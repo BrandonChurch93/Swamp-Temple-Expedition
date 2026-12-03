@@ -10,11 +10,11 @@ import type { Vec3, World } from '../../src/walk/contract.ts';
 import { makeState, slotOf, stepState, stillInputs } from '../../src/walk/state.ts';
 import { beatTicks, spiderDropTicks } from '../../src/walk/timing.ts';
 import { distFlat, dot, len, solveLeg, sub } from '../../src/creatures/math.ts';
-import { bodyShapes } from '../../src/creatures/reach.ts';
+import { bodyShapes, spiderShapes } from '../../src/creatures/reach.ts';
 import { beatOf, beatsOf, creatureOf } from '../../src/creatures/table.ts';
 import { SPIDER_PARTS, drawing } from '../../src/creatures/spider/draw.ts';
 import { PAIRS, SPIDER, SPIDER_DOES, spiderNumbers, spiderPose, type SpiderAction, type SpiderPose, type SpiderSlot } from '../../src/creatures/spider/rig.ts';
-import { abdomenFaults, abdomenHeldFaults, abdomenUnderMm, actFaults, bodyFaults, dropFaults, fangsShownFaults, floorFaults, followFaults, holdLifeFaults, jointFaults, kneesOutFaults, limitsOf, ontoWalkerFaults, reachFaults, sameFrameFaults, slideFaults, spiderTicks, touchFaults, unisonFaults } from './checks.ts';
+import { abdomenFaults, abdomenHeldFaults, abdomenUnderMm, actFaults, ballFaults, bodyFaults, dropFaults, fangsShownFaults, floorFaults, followFaults, holdLifeFaults, jointFaults, kneesOutFaults, limitsOf, ontoWalkerFaults, reachFaults, sameFrameFaults, slideFaults, spiderTicks, touchFaults, unisonFaults } from './checks.ts';
 import { ROOT, atCutWebs, fighter, hallWorld, inputsOf, run, sources, type Drive, type Tick } from './hall.ts';
 
 /** The action each line of `does` starts, by the line's first words. */
@@ -550,10 +550,17 @@ describe('the spider: the acts it reports (the lead\'s ruling of Dec 3, 2026, 2:
     const t = ticks.find((x) => x.spider.action === 'standOff')!;
     const shapes = bodyShapes(t.state, world);
     expect(shapes.map((s) => [s.creature, s.verb, s.thing])).toEqual([[SPIDER, n.hit.verb, n.hit.thing], [SPIDER, n.light.verb, n.light.thing]]);
-    for (const s of shapes) {
-      expect(s.centre).toEqual(spiderPose(t.spider, t.state.tick, world).p);
-      expect(s.radiusM).toBe(Math.max(n.body[0], n.body[2]) / 2);
-    }
+    for (const s of shapes) expect(s.radiusM).toBe(Math.max(n.body[0], n.body[2]) / 2);
+    // What is drawn is what is hit: at every tick of the fight the ball lies round the middle of the body as it is drawn, the abdomen turned as it is.
+    const ball = ballFaults(world, spiderTicks(ticks), (slot, tick) => spiderShapes(slot, tick, world)[0].centre);
+    expect(ball.turned).toBeGreaterThan(0);
+    expect(ball.faults).toEqual([]);
+    for (const s of spiderShapes(t.spider, t.state.tick, world)) expect(s.centre).toEqual(shapes[0].centre);
+    // Where the abdomen stands unturned, that is the body's own middle, to the last figure.
+    const still = ticks.find((x) => spiderPose(x.spider, x.state.tick, world).abdomenDeg === 0)!;
+    expect(spiderShapes(still.spider, still.state.tick, world)[0].centre).toEqual(spiderPose(still.spider, still.state.tick, world).p);
+    // Broken: a ball round the body's own middle, whatever the abdomen does.
+    expect(ballFaults(world, spiderTicks(ticks), (slot, tick) => spiderPose(slot, tick, world).p).faults.join('\n')).toMatch(/the ball's middle lies \d+\.\d+ mm from the middle of the body as it is drawn/);
     const acts = world.table.areas.flatMap((a) => a.acts).filter((a) => a.thing === SPIDER && a.by === 'walker');
     expect(acts.map((a) => a.id).sort()).toEqual([n.hit.act, n.light.act].sort());
     // A state with no spider in it has no such body.

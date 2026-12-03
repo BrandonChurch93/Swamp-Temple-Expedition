@@ -8,12 +8,13 @@ import { reachAt } from '../reach.ts';
 import { gapTo } from '../../walk/geometry.ts';
 import { makeState, stillInputs } from '../../walk/state.ts';
 import { step } from '../../walk/step.ts';
-import { actsIn, drawn, handAt, lastStateOf, layoutFaults, partsFaults, pathFaults, pathOf, SEED, sources, stateIn, tableIn, tick, wayStates, world } from '../../../tests/scenes/checks.ts';
+import { actsIn, drawn, foundIn, handAt, lastStateOf, layoutFaults, partsFaults, pathFaults, pathOf, SEED, sources, stateIn, tableIn, tick, wayStates, world } from '../../../tests/scenes/checks.ts';
 import type { TickEvent, WorldState } from '../../walk/contract.ts';
-import { UNIT, boatFloor, bowPoint, toolShape, type LandingBuild, type LandingSlot } from './system.ts';
+import { UNIT, boatFloor, bowPoint, type LandingBuild } from './system.ts';
 
 const build = buildOf<LandingBuild>(sources, UNIT);
-const tools = Object.keys(build.tools);
+/** The things the table has found here, each with the act that takes it and where a hand grips it (the hands' own measure). */
+const tools = foundIn(UNIT);
 const post = partOf(UNIT, thingOf(sources, UNIT, 'post').name);
 const toolsDrawn = (state: WorldState) => standInsOf(drawn(UNIT, state)).filter((t) => t.part === post && t.piece !== undefined).map((t) => t.piece).sort();
 
@@ -34,23 +35,25 @@ describe('the landing', () => {
     expect(pathFaults(stateIn(UNIT, lastStateOf(UNIT)), pathOf(UNIT))).toEqual([]);
   });
 
-  it('keeps whether the table has each tool found at the post, hands over no shape for it, and draws neither tool in any state the route stands in', () => {
+  it('keeps no state of the tools found at the post, hands over no shape for them, and draws neither in any state the route stands in', () => {
+    expect(tools.length).toBeGreaterThan(0);
     for (const stateId of wayStates()) {
       const state = stateIn(UNIT, stateId);
-      const found = tools.filter((tool) => tableIn(stateId).tools[tool] === 'found').sort();
-      expect(Object.keys(state.slots[UNIT] as LandingSlot).filter((tool) => (state.slots[UNIT] as LandingSlot)[tool]).sort(), stateId).toEqual(found);
+      // The scene keeps nothing of them (the lead's ruling of 7:25 AM MT): its slot is the same in every state.
+      expect(state.slots[UNIT], stateId).toBeNull();
       // The tools are the hands' to draw in every state (the lead's ruling 5): the scene draws neither.
       expect(toolsDrawn(state), stateId).toEqual([]);
       // The taking is the hands' act, by the hands' own measure (the lead's ruling of 6:01 AM MT): the scene hands over no shape for it.
       expect(reachAt(world, state).filter((r) => r.unit === UNIT), stateId).toEqual([]);
     }
     // Each tool before and after its own taking, by the table's own act.
-    const dock = tableIn(wayStates().find((s) => tools.every((tool) => tableIn(s).tools[tool] === 'found') && step(world.table, tableIn(s), { verb: build.tools[tools[0]].verb, thing: tools[0] }).ok) as string);
-    for (const tool of tools) {
-      const taken = step(world.table, dock, { verb: build.tools[tool].verb, thing: tool });
-      expect(taken.ok).toBe(true);
+    const dock = tableIn(tools[0].take.from);
+    for (const { tool, take } of tools) {
+      const taken = step(world.table, dock, { verb: take.verb, thing: take.thing });
+      expect(taken.ok, tool.id).toBe(true);
       const before = stateIn(UNIT, dock.at);
       const after = tick({ ...before, walker: { ...before.walker, table: taken.walker } }, stillInputs(world));
+      expect(after.slots[UNIT], tool.id).toBeNull();
       expect(toolsDrawn(before)).toEqual([]);
       expect(toolsDrawn(after)).toEqual([]);
     }
@@ -58,10 +61,10 @@ describe('the landing', () => {
 
   it('reports no act of its own: the tools are the hands to take', () => {
     const events: TickEvent[] = [];
-    // In the state in which the tools can be taken, with the hands closing and opening at them.
-    const dock = wayStates().find((s) => tools.every((tool) => step(world.table, tableIn(s), { verb: build.tools[tool].verb, thing: tool }).ok)) as string;
+    // In the state in which the tools can be taken, with the hands closing and opening where a hand grips them.
+    const dock = wayStates().find((s) => tools.every(({ take }) => step(world.table, tableIn(s), { verb: take.verb, thing: take.thing }).ok)) as string;
     let state = stateIn(UNIT, dock);
-    for (let i = 0; i < 30; i++) state = tick(state, { ...handAt(state, i % 4 < 2 ? 'main' : 'other', toolShape(sources, tools[i % tools.length]).centre), grip: { main: i % 2 === 0, other: i % 2 === 1 } }, events);
+    for (let i = 0; i < 30; i++) state = tick(state, { ...handAt(state, i % 4 < 2 ? 'main' : 'other', tools[i % tools.length].at), grip: { main: i % 2 === 0, other: i % 2 === 1 } }, events);
     expect(state.walker.table.at).toBe(dock);
     expect(actsIn(events)).toEqual([]);
   });
