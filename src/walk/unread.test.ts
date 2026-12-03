@@ -1,7 +1,12 @@
 // Addendum 005, rule 18: a field of the table that nothing reads is a claim nothing checks. The fields that only
 // the table's own making, the copy and the proofs read today are listed here as data, each with the folder whose
-// code will read it. The list can only shrink: a field on it that has got a reader fails, and so does a field
-// with no reader that is not on it. What is still on it at the gate of Phase 2 goes to the lead.
+// code will read it. A field with no reader that is not on the list fails, and so does a field on the list that
+// the walk itself has come to read. What is still on it at the gate of Phase 2 goes to the lead.
+//
+// Another folder that comes to read a field on the list breaks nothing here (the lead's note of Dec 3, 2026,
+// 3:18 AM MT: four folders went round the list rather than read a field on it, since they may not edit this
+// file). Its entry is then stale, and the walk's builder takes it off at the next merge of `main`: run with
+// WALK_UNREAD=strict, this file fails on every stale entry and names the file that reads the field.
 //
 // A reader is found by the field's name (`.name`, or the name taken out of a row in braces), in every file of
 // src/ that is not a test: in src/walk/ every file but those that make, print or prove the table; in another
@@ -122,10 +127,27 @@ function readerOf(field: string, files: { file: string; text: string }[]): strin
   return files.find(({ text }) => read.some((r) => r.test(text)))?.file ?? null;
 }
 
+/** What is wrong with a list, one line a fault, by kind. Only `stale` is no fault of a plain run. */
+function faultsOf(list: Record<string, string>, fields: string[], files: { file: string; text: string }[]) {
+  const own = files.filter(({ file }) => file.startsWith(`${HERE}/`));
+  const others = files.filter(({ file }) => !file.startsWith(`${HERE}/`));
+  const by = (from: { file: string; text: string }[], say: string) => Object.keys(list).flatMap((f) => { const file = readerOf(f, from); return file === null ? [] : [`${f} is read in src/${file}: ${say}`]; });
+  return {
+    /** A field on the list that the walk itself reads. */
+    walkReads: by(own, 'take it off the list in src/walk/unread.test.ts'),
+    /** A field on the list that another folder reads: stale, and taken off at the next merge of `main`. */
+    stale: by(others, 'the walk\'s builder takes it off the list at the next merge'),
+    /** A field that nothing reads and the list does not name. */
+    missing: fields.filter((f) => readerOf(f, files) === null && !Object.hasOwn(list, f)).map((f) => `${f} has no reader and is not on the list`),
+    /** A name on the list that is no field of the table. */
+    noField: Object.keys(list).filter((f) => !fields.includes(f)).map((f) => `${f} is no field of the table`),
+  };
+}
+
 describe('the fields of the table that nothing reads yet (addendum 005, rule 18)', () => {
   const fields = fieldsOfTheTable();
   const files = readers();
-  const unread = fields.filter((f) => readerOf(f, files) === null);
+  const faults = faultsOf(UNREAD, fields, files);
 
   it('finds the table\'s fields and the files that may read them', () => {
     expect(fields.length).toBeGreaterThan(Object.keys(UNREAD).length);
@@ -136,14 +158,13 @@ describe('the fields of the table that nothing reads yet (addendum 005, rule 18)
     expect(readerOf('SetBackRow.point', files)).not.toBeNull();
   });
 
-  it('a field on the list that has got a reader comes off the list', () => {
-    const got = Object.keys(UNREAD).flatMap((f) => { const by = readerOf(f, files); return by === null ? [] : [`${f} is read in src/${by}: take it off the list in src/walk/unread.test.ts`]; });
-    expect(got).toEqual([]);
+  it('a field on the list that the walk itself has come to read comes off the list', () => {
+    expect(faults.walkReads).toEqual([]);
   });
 
   it('a field that nothing reads is on the list, and the list names no field the table does not have', () => {
-    expect(unread.filter((f) => !Object.hasOwn(UNREAD, f)).map((f) => `${f} has no reader and is not on the list`)).toEqual([]);
-    expect(Object.keys(UNREAD).filter((f) => !fields.includes(f)).map((f) => `${f} is no field of the table`)).toEqual([]);
+    expect(faults.missing).toEqual([]);
+    expect(faults.noField).toEqual([]);
   });
 
   it('names for each the folder whose code will read it', () => {
@@ -151,4 +172,32 @@ describe('the fields of the table that nothing reads yet (addendum 005, rule 18)
     const planned = ['scenes', 'hands', 'creatures', 'perform', 'sound'];
     for (const [field, folder] of Object.entries(UNREAD)) expect(folders.includes(folder) || planned.includes(folder), `${field}: ${folder}`).toBe(true);
   });
+
+  it('another folder that comes to read a field on the list breaks nothing here; the walk that does is told', () => {
+    const theirs = Object.entries(UNREAD).filter(([, folder]) => folder !== HERE);
+    expect(theirs.length).toBeGreaterThan(0);
+    const made = (folder: string, field: string) => ({ file: `${folder}/made-up.ts`, text: `const row = world.table.areas[0];\nconst got = row.${field.split('.').at(-1)!};\n` });
+    for (const [field, folder] of theirs) {
+      // A made-up file of the folder the list names, that names the walk's table and reads the field of a row.
+      const read = faultsOf(UNREAD, fields, [made(folder, field)]);
+      expect(read.walkReads, field).toEqual([]);
+      expect(read.stale.some((line) => line.startsWith(`${field} is read in src/${folder}/made-up.ts`)), field).toBe(true);
+      // The same line in a file of the walk is a fault, as it was.
+      const mine = faultsOf(UNREAD, fields, [made(HERE, field)]);
+      expect(mine.walkReads.some((line) => line.startsWith(`${field} is read in src/${HERE}/made-up.ts`)), field).toBe(true);
+    }
+    // With every one of them read by its folder, the tree of today has no fault.
+    const all = faultsOf(UNREAD, fields, [...files, ...theirs.map(([field, folder]) => made(folder, field))]);
+    expect([all.walkReads, all.missing, all.noField]).toEqual([[], [], []]);
+    // And a field that loses its reader and is not on the list is a fault, whoever read it.
+    const { [theirs[0][0]]: _gone, ...shorter } = UNREAD;
+    expect(faultsOf(shorter, fields, files).missing).toEqual([`${theirs[0][0]} has no reader and is not on the list`]);
+  });
+
+  // The walk's builder runs this at every merge of `main` (WALK_UNREAD=strict), and takes off what it names.
+  if (process.env.WALK_UNREAD === 'strict') {
+    it('the list holds no field that another folder reads', () => {
+      expect(faults.stale).toEqual([]);
+    });
+  }
 });
