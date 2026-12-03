@@ -86,12 +86,15 @@ export function floorFaults(world: World, ticks: readonly SpiderTick[], limits: 
   return out;
 }
 
-/** No joint goes past its limit: the knee of every leg, the angle between its two bones as they are drawn, stays within the rig's two limits. */
-export function jointFaults(world: World, ticks: readonly SpiderTick[], limits: Limits): string[] {
+/**
+ * No joint goes past its limit: the knee of every leg, the angle between its two bones as they are drawn, stays
+ * within the rig's two limits. `poseOf` is the rig's own pose; a test hands in another to show the check failing.
+ */
+export function jointFaults(world: World, ticks: readonly SpiderTick[], limits: Limits, poseOf: (slot: SpiderSlot, tick: number, world: World) => SpiderPose = spiderPose): string[] {
   const n = spiderNumbers(world);
   const out: string[] = [];
   for (const t of ticks) {
-    spiderPose(t.spider, t.tick, world).legs.forEach((leg, k) => {
+    poseOf(t.spider, t.tick, world).legs.forEach((leg, k) => {
       const upper = sub(leg.hip, leg.knee);
       const lower = sub(leg.tip, leg.knee);
       const degrees = (Math.acos(Math.max(-1, Math.min(1, dot(upper, lower) / (len(upper) * len(lower))))) * 180) / Math.PI;

@@ -568,6 +568,8 @@ export function spiderPose(slot: SpiderSlot, tick: number, world: World): Spider
   const pieces = bodyPieces(p, q, abdomenDeg, n);
   // In the webs and in the drop the feet hang under the body: drawn up and in, and let down to the floor as it lands.
   const letOf = (leg: number): number => (slot.action === 'drop' ? letDown(n, tick - slot.since, leg) : 0);
+  // No knee goes past its limits: the rig keeps them itself, and a foot they do not let a leg reach is missed, in the open.
+  const knee = { minDeg: n.kneeMinDeg, maxDeg: n.kneeMaxDeg };
   const legs: LegPose[] = [];
   for (let leg = 0; leg < SIDES * PAIRS; leg += 1) {
     const side = leg < PAIRS ? -1 : 1;
@@ -578,7 +580,7 @@ export function spiderPose(slot: SpiderSlot, tick: number, world: World): Spider
     const g = inAir ? null : gaitFoot(slot.feet[leg], tick, n);
     const lift = carry.lift[leg];
     if (g && lift <= 0) {
-      legs.push({ hip, foot: g, planted: slot.feet[leg].began < 0, ...solveLeg(hip, g, n.upperM, n.lowerM, out) });
+      legs.push({ hip, foot: g, planted: slot.feet[leg].began < 0, ...solveLeg(hip, g, n.upperM, n.lowerM, out, knee) });
       continue;
     }
     // A foot in the air: where the pose asks it, moved out to its own side by `outM` of the body's own frame.
@@ -597,14 +599,14 @@ export function spiderPose(slot: SpiderSlot, tick: number, world: World): Spider
     // No leg goes into the spider's own body: a foot in the air whose lower leg would lie in it is moved out until the leg is clear.
     let outM = 0;
     let foot = footAt(outM);
-    let solved = solveLeg(hip, foot, n.upperM, n.lowerM, out);
+    let solved = solveLeg(hip, foot, n.upperM, n.lowerM, out, knee);
     for (let i = 0; i < CLEAR_TRIES; i += 1) {
       let deep = -Infinity;
       for (let k = 0; k <= LEG_PIECES; k += 1) deep = Math.max(deep, insideBodyM(pieces, mix3(solved.knee, solved.tip, k / LEG_PIECES), n.legThickM / 2));
       if (deep <= 0) break;
       outM += deep + n.legThickM / 2;
       foot = footAt(outM);
-      solved = solveLeg(hip, foot, n.upperM, n.lowerM, out);
+      solved = solveLeg(hip, foot, n.upperM, n.lowerM, out, knee);
     }
     legs.push({ hip, foot, planted: false, ...solved });
   }

@@ -9,11 +9,11 @@ import { faultsOf } from '../../src/core/draw.ts';
 import type { Vec3, World } from '../../src/walk/contract.ts';
 import { makeState, slotOf, stepState, stillInputs } from '../../src/walk/state.ts';
 import { beatTicks, spiderDropTicks } from '../../src/walk/timing.ts';
-import { distFlat } from '../../src/creatures/math.ts';
+import { distFlat, dot, len, solveLeg, sub } from '../../src/creatures/math.ts';
 import { bodyShapes } from '../../src/creatures/reach.ts';
 import { beatOf, beatsOf, creatureOf } from '../../src/creatures/table.ts';
 import { SPIDER_PARTS, drawing } from '../../src/creatures/spider/draw.ts';
-import { PAIRS, SPIDER, SPIDER_DOES, spiderNumbers, spiderPose, type SpiderAction, type SpiderSlot } from '../../src/creatures/spider/rig.ts';
+import { PAIRS, SPIDER, SPIDER_DOES, spiderNumbers, spiderPose, type SpiderAction, type SpiderPose, type SpiderSlot } from '../../src/creatures/spider/rig.ts';
 import { abdomenFaults, abdomenHeldFaults, abdomenUnderMm, actFaults, bodyFaults, dropFaults, fangsShownFaults, floorFaults, followFaults, holdLifeFaults, jointFaults, kneesOutFaults, limitsOf, ontoWalkerFaults, reachFaults, sameFrameFaults, slideFaults, spiderTicks, touchFaults, unisonFaults } from './checks.ts';
 import { ROOT, atCutWebs, fighter, hallWorld, inputsOf, run, sources, type Drive, type Tick } from './hall.ts';
 
@@ -82,14 +82,38 @@ describe('the spider: the checks of the method on a legged rig', () => {
     expect(floorFaults(world, sunk, limits).join('\n')).toMatch(new RegExp(`the tip of leg ${BACK_LEG} is .* mm under the floor`));
   });
 
-  it('no knee goes past its limit, at every tick of every action', () => {
+  it('no knee goes past its limit, at every tick of every action, and the rig keeps the two limits itself', () => {
     for (const [name, r] of Object.entries(runs)) expect(jointFaults(r.world, spiderTicks(r.ticks), limits), name).toEqual([]);
-    // Broken: the body of one tick stands a leg's whole length higher over its planted feet, so that its legs are drawn straight.
+    // The rig keeps them itself: with the body of one tick a leg's whole length higher over its planted feet, no
+    // knee is stretched past its limit to reach them, and the legs miss their feet, in the open.
     const { world, ticks } = runs.fight;
     const n = spiderNumbers(world);
     const at = ticks.findIndex((t) => t.spider.action === 'standOff');
     const lifted = spiderTicks(ticks).map((t, i) => (i !== at ? t : { ...t, spider: { ...t.spider, body: { ...t.spider.body, p: [t.spider.body.p[0], t.spider.body.p[1] + n.upperM + n.lowerM, t.spider.body.p[2]] as Vec3 } } }));
-    expect(jointFaults(world, lifted, limits).join('\n')).toMatch(/the knee of leg 0 stands at .* past its limit/);
+    expect(jointFaults(world, lifted, limits)).toEqual([]);
+    expect(reachFaults(world, lifted, limits).join('\n')).toMatch(/misses its foot by/);
+    // Broken: a rig that keeps no limit and draws each leg as far to its foot as its two bones go.
+    const loose = (slot: SpiderSlot, tick: number, w: World): SpiderPose => {
+      const pose = spiderPose(slot, tick, w);
+      return { ...pose, legs: pose.legs.map((leg) => ({ ...leg, ...solveLeg(leg.hip, leg.foot, n.upperM, n.lowerM, sub(leg.knee, leg.hip)) })) };
+    };
+    expect(jointFaults(world, lifted, limits, loose).join('\n')).toMatch(/the knee of leg 0 stands at .* past its limit/);
+    // The other limit: a foot asked for close under its hip is missed, the knee no further bent than its least angle.
+    const knee = { minDeg: n.kneeMinDeg, maxDeg: n.kneeMaxDeg };
+    const angleOf = (hip: Vec3, solved: { knee: Vec3; tip: Vec3 }): number => {
+      const upper = sub(hip, solved.knee);
+      const lower = sub(solved.tip, solved.knee);
+      return (Math.acos(dot(upper, lower) / (len(upper) * len(lower))) * 180) / Math.PI;
+    };
+    const hip: Vec3 = [0, n.upperM + n.lowerM, 0];
+    const near: Vec3 = [0, hip[1] - Math.abs(n.upperM - n.lowerM), 0];
+    const kept = solveLeg(hip, near, n.upperM, n.lowerM, [1, 0, 0], knee);
+    expect(angleOf(hip, kept)).toBeCloseTo(n.kneeMinDeg, 6);
+    expect(kept.missM).toBeGreaterThan(0);
+    // Broken: the same foot with no limits is reached, by a knee folded shut.
+    const shut = solveLeg(hip, near, n.upperM, n.lowerM, [1, 0, 0]);
+    expect(angleOf(hip, shut)).toBeLessThan(n.kneeMinDeg);
+    expect(shut.missM).toBeCloseTo(0, 9);
   });
 
   it('no leg goes into the spider\'s own body, at every tick of every action', () => {
