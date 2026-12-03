@@ -95,6 +95,14 @@ describe('the keys of the config that the walk reads', () => {
     expect(configPaths.filter((p) => /note$/i.test(p))).toEqual(['messages.neededLaterNote']);
   });
 
+  it('fail in words when a path names a key the config does not have', () => {
+    const absent = `${configPaths[0]}.absent`;
+    expect(Object.hasOwn(whole, absent)).toBe(false);
+    for (const path of ['absent', absent, 'walk.build.absent', 'walk.absent.walkSpeedMps']) {
+      expect(() => cutTo(whole, [...configPaths, path]), path).toThrow(`The config has no \`${path}\`.`);
+    }
+  });
+
   it('carry the same world: the cut and the whole config step to the same bytes of state and events', () => {
     const cut = cutTo(whole, configPaths);
     expect(JSON.stringify(cut).length).toBeLessThan(JSON.stringify(whole).length);
