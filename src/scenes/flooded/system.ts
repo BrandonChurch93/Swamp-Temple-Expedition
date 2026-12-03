@@ -112,9 +112,25 @@ function around(outer: { min: number[]; max: number[] }, hole: { min: number[]; 
 }
 
 /**
+ * Where the room starts for the table, along the way in (z): the near face of its floors that lie waist-deep under
+ * its water (world/layout.json: `waist_deep_m` under the area's `water_level_y`), the foot of the stair. The stair
+ * down to it is the room's ground and no place of a state: the table's first state of the room is "at the foot of
+ * the stair, waist-deep" (src/walk/WALK.md), and the going that leads to it sets off the cue of the wading.
+ */
+export function wadedFrom(sources: WalkSources): number {
+  const area = areaOf(sources, UNIT);
+  const waist = (sources.layout as { waist_deep_m?: number }).waist_deep_m;
+  if (waist === undefined || area.water_level_y === undefined) throw new Error('The flooded room: world/layout.json does not say where its water stands, or how deep waist-deep is.');
+  const top = area.water_level_y - waist;
+  const deep = groundOf(sources, UNIT, []).floors.flatMap((f) => (f.shape.kind === 'box' && f.shape.centre[1] + f.shape.size[1] / 2 <= top + 1e-6 ? [f.shape.centre[2] + f.shape.size[2] / 2] : []));
+  if (deep.length === 0) throw new Error('The flooded room: no floor of world/layout.json lies waist-deep under its water.');
+  return Math.max(...deep);
+}
+
+/**
  * The places of the table's states. The walker's head is under the water where he stands at the stop of the path
  * before the first ring, a walker's width across; every other state of the room, one for each count of catches,
- * is the rest of the room. A state that shares the place of another has that state's shape.
+ * is the rest of the room from the foot of the stair on. A state that shares the place of another has that state's shape.
  */
 export function placesOf(sources: WalkSources, table: WalkTable): Place[] {
   const area = areaOf(sources, UNIT);
@@ -125,7 +141,7 @@ export function placesOf(sources: WalkSources, table: WalkTable): Place[] {
   const half = sources.config.walk.bodyWidthM / 2;
   const hole = { min: [stop[0] - half, b.min[1], stop[2] - half], max: [stop[0] + half, b.max[1], stop[2] + half] };
   const under = boxBetween(hole.min, hole.max);
-  const room = around(b, hole);
+  const room = around({ min: b.min, max: [b.max[0], b.max[1], wadedFrom(sources)] }, hole);
   // The states under the water are those a going leads into from which the first ring is pulled, or that share their place.
   const states = statesOf(table, sources, UNIT);
   const pullsFirst = (id: string) => actsFrom(table, id).some((r) => r.by === 'walker' && r.verb === first.verb && r.thing === first.thing && r.turn === 'right');
