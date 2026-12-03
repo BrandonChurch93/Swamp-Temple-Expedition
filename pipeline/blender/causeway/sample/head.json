@@ -558,7 +558,7 @@
    "note": "Starting number. How far out of the skin a root's middle sits, as a part of its radius."
   },
   "rootLump": {
-   "v": 0.2,
+   "v": 0.35,
    "note": "Starting number. How much a root's thickness swells and thins along it, as a part of its radius (eased along the root)."
   },
   "rootMoss": {
@@ -1349,6 +1349,18 @@
     0.6
    ],
    "note": "Starting number, STATED from the sheet (dark runs stand on the brow, under the eyes and down the cheeks). The stains of the stone, as green of its point colour: how many runs round the head, half the width of one in degrees round the head, how strong one is at its top, between which shares of the height of the head a run begins, between which shares of that height it is long, and how far it wavers in degrees."
+  },
+  "earEndsThinM": {
+   "v": 0.07,
+   "note": "Starting number, STATED from the sheet (the slab of the ear is rounded at its top and at the end of its lobe). How much thinner the slab of the ear is at its two ends than at its middle, in metres."
+  },
+  "mossHigh": {
+   "v": [
+    1.2,
+    0.5,
+    0.25
+   ],
+   "note": "Starting number, STATED from the sheet (moss lies in patches on the sides of the crown and of the band, not only on what faces up). Patches of moss on every face high on the head, as red of the point colour of the stone: how much, from which share of the height of the head upward (rising to the crown), and over which value of the slow noise of mossPatchM a patch begins."
   }
  },
  "sheet": {
