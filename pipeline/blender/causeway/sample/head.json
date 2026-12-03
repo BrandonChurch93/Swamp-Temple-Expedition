@@ -25,31 +25,31 @@
    "v": [
     [
      0,
-     0.68
+     0.64
     ],
     [
      0.1,
-     0.76
+     0.72
     ],
     [
      0.3,
-     0.84
+     0.8
     ],
     [
      0.5,
-     0.87
+     0.83
     ],
     [
      0.7,
-     0.86
+     0.82
     ],
     [
      0.85,
-     0.81
+     0.77
     ],
     [
      1,
-     0.75
+     0.71
     ]
    ],
    "note": "Starting number, STATED by eye from the sheet: [height, half width] of the block without ears."
@@ -129,7 +129,7 @@
    "note": "Starting number, STATED from the sheet by eye, held beside it."
   },
   "earThickM": {
-   "v": 0.07,
+   "v": 0.095,
    "note": "Starting number. Half the ear slab's thickness."
   },
   "earBackM": {
@@ -145,7 +145,7 @@
    "note": "Starting number."
   },
   "discProudM": {
-   "v": 0.035,
+   "v": 0.045,
    "note": "Starting number."
   },
   "discThickM": {
@@ -247,15 +247,15 @@
    "v": [
     [
      0.45,
-     0.012
+     0.014
     ],
     [
      0.14,
-     0.004
+     0.007
     ],
     [
      0.045,
-     0.0015
+     0.003
     ]
    ],
    "note": "Starting number. The wear of the stone's skin, each [size of a swell in metres, how far in or out in metres]."
@@ -326,18 +326,18 @@
     [
      60,
      0.25,
-     0.55,
+     0.35,
      0.004
     ],
     [
      22,
-     0.22,
+     0.24,
      0.4,
-     0.007
+     0.008
     ],
     [
      7,
-     0.2,
+     0.22,
      0.3,
      0.016
     ]
@@ -357,7 +357,7 @@
    "note": "Starting number."
   },
   "toolDepthM": {
-   "v": 0.0026,
+   "v": 0.004,
    "note": "Starting number."
   },
   "cracks": {
@@ -1078,9 +1078,16 @@
      0.1,
      0.66,
      4
+    ],
+    [
+     79,
+     103,
+     0.17,
+     0.6,
+     2
     ]
    ],
-   "note": "Starting number. What the roots leave open (one eye, the nose and the mouth): from and to round the head in degrees (0 the face's middle), from and to up the head (shares), and the air kept beside it in degrees."
+   "note": "Starting number. What the roots leave open (first: one eye, the nose and the mouth; second: the ear on the side the walker passes, with its lobe and its spool): each from and to round the head in degrees (0 the middle of the face, toward the left of the head), from and to up the head (shares), and the air kept beside it in degrees."
   },
   "rootFoot": {
    "v": [
@@ -1314,13 +1321,22 @@
   },
   "pitWobble": {
    "v": [
-    0.0,
+    0.012,
     40
    ],
    "note": "Starting number. The pits are not round: how far the place a pit is looked up at is pushed about (a part; 0 leaves the pits round), and the size of that push as swells a metre."
   },
   "skinGrain": {
-   "v": [],
+   "v": [
+    [
+     35,
+     0.003
+    ],
+    [
+     110,
+     0.0012
+    ]
+   ],
    "note": "Starting number. The weathered grain of the stone skin in its normal map, swells too small for the form itself: each [swells a metre, depth in metres]. An empty list adds none."
   }
  },
