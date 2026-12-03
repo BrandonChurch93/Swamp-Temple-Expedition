@@ -1,5 +1,5 @@
 // The landing (src/scenes/landing/): what it draws against world/layout.json, its floors from the boat to the
-// first run, where a hand reaches the machete and the lantern at every state of the table (the hands draw them), the cue of
+// first run, the machete and the lantern at every state of the table (the hands draw them and take them), the cue of
 // the start of the walk set off once at the bow, and the same frame from the same tick.
 import { describe, expect, it } from 'vitest';
 import { standInsOf } from '../../core/draw.ts';
@@ -34,20 +34,15 @@ describe('the landing', () => {
     expect(pathFaults(stateIn(UNIT, lastStateOf(UNIT)), pathOf(UNIT))).toEqual([]);
   });
 
-  it('hands over where a hand reaches each tool at the post while the table has it found, and draws neither tool in any state the route stands in', () => {
+  it('keeps whether the table has each tool found at the post, hands over no shape for it, and draws neither tool in any state the route stands in', () => {
     for (const stateId of wayStates()) {
       const state = stateIn(UNIT, stateId);
       const found = tools.filter((tool) => tableIn(stateId).tools[tool] === 'found').sort();
       expect(Object.keys(state.slots[UNIT] as LandingSlot).filter((tool) => (state.slots[UNIT] as LandingSlot)[tool]).sort(), stateId).toEqual(found);
       // The tools are the hands' to draw in every state (the lead's ruling 5): the scene draws neither.
       expect(toolsDrawn(state), stateId).toEqual([]);
-      const reach = reachAt(world, state).filter((r) => r.unit === UNIT);
-      expect(reach.map((r) => r.thing).sort(), stateId).toEqual(found);
-      // The taking is the hands' act to report, and a hand at the tool is within its reach shape.
-      for (const r of reach) {
-        expect(r).toMatchObject({ by: 'hands', verb: build.tools[r.thing].verb, part: post });
-        expect(within(r.shape, toolShape(sources, r.thing).centre)).toBe(true);
-      }
+      // The taking is the hands' act, by the hands' own measure (the lead's ruling of 6:01 AM MT): the scene hands over no shape for it.
+      expect(reachAt(world, state).filter((r) => r.unit === UNIT), stateId).toEqual([]);
     }
     // Each tool before and after its own taking, by the table's own act.
     const dock = tableIn(wayStates().find((s) => tools.every((tool) => tableIn(s).tools[tool] === 'found') && step(world.table, tableIn(s), { verb: build.tools[tools[0]].verb, thing: tools[0] }).ok) as string);

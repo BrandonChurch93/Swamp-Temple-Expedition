@@ -183,7 +183,7 @@ function areaSection(a: AreaRows, subject: string, table: WalkTable, told: Told)
       const atStates = beats.flatMap((x) => ('state' in x.on ? [x.on.state] : [])).map(code);
       const on = [atActs.length ? `at ${list(atActs)}` : '', atStates.length ? `as the walker comes to ${list(atStates)}` : ''].filter(Boolean).join(', and ');
       const first = told.words.get(key);
-      out.push(`- The ${b.creature}, ${on}: ${first === undefined ? end(b.part ?? b.words) : `the same words as in area ${first}.`}${b.lastsSeconds === undefined ? '' : ` It lasts ${b.lastsSeconds} s.`}${cuesOf(b.cues, table)}`);
+      out.push(`- The ${b.creature}, ${on}: ${first === undefined ? end(b.part ?? b.words) : `the same words as in area ${first}.`}${b.lastsSeconds === undefined ? '' : ` It lasts ${b.lastsSeconds} s.`}${cuesOf(b.cues, table)}${beats.some((x) => x.open?.ruled) ? ' The words are the config\'s; a ruling reads them, under the open points below.' : ''}`);
       if (first === undefined) told.words.set(key, a.area);
       mark(`The beats of the ${b.creature}`, b.open);
     }
@@ -259,7 +259,7 @@ const LATER: { what: string; from: string; to?: string; now: string }[] = [
   },
   {
     what: 'The timing of the spider\'s strike', from: 'The spider shows each strike before it comes',
-    now: 'the drop after a set-back is `walk.build.spiderDropAfterReturnSeconds`, read by `spiderDropTicks` in `src/walk/timing.ts`. How long the spider rears before a strike is the creature\'s own, in `src/creatures/`, and is not in the walk',
+    now: 'the drop after a set-back comes not sooner than `walk.build.spiderDropAfterReturnSeconds` after the return, read by `spiderDropTicks` in `src/walk/timing.ts`, and not before the walker stands off from the place it lands on (`kit/addenda/008-the-layouts-sixth-pass.md`, rule 10), which the creature tests. How long the spider rears before a strike is the creature\'s own, in `src/creatures/`, and is not in the walk',
   },
   {
     what: 'The timing of the water, of the round door and of what falls in the escape', from: '- The water gets the walker when it closes over his eyes', to: '- Nothing that falls in the escape lands on the walker',

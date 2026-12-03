@@ -327,6 +327,26 @@ describe('the disk rule of a run of frames', () => {
     for (const flag of [true, '', 'much', '-1']) expect(() => diskFigure({ flag, need })).toThrow(/takes a number of GB that is not negative/);
     expect(() => diskFigure({ flag: '1', need: undefined })).toThrow(/work\.freeDiskGb/);
   });
+  it('takes a handed figure at the tier a test draws at only: a run of frames at another tier reads the machine\'s own disk', () => {
+    const testTier = config.tools.seq.tier;
+    const others = Object.keys(config.tiers).filter((name) => typeof config.tiers[name] === 'object' && name !== testTier);
+    expect(others.length).toBeGreaterThan(0);
+    expect(diskFigure({ flag: String(need), need, tier: testTier, testTier })).toEqual({ handed: true, need, free: need });
+    for (const tier of others) {
+      expect(() => diskFigure({ flag: String(need), need, tier, testTier })).toThrow(new RegExp(`--free-disk-gb is taken at the ${testTier} tier only \\(tools\\.seq\\.tier\\).*frames of the ${tier} tier`));
+      // Without the flag the run of that tier goes on to the machine's own figure.
+      expect(diskFigure({ flag: undefined, need, tier, testTier })).toEqual({ handed: false, need, free: null });
+    }
+  });
+  it('the command refuses a handed figure for a run of frames at another tier, before a folder is made or a page opened', () => {
+    const testTier = config.tools.seq.tier;
+    const other = Object.keys(config.tiers).find((name) => typeof config.tiers[name] === 'object' && name !== testTier);
+    const name = 'test-disk-figure-at-another-tier';
+    const run = spawnSync(process.execPath, [rootPath('tools', 'seq.mjs'), '--from', '0', '--count', '1', '--tier', other, '--name', name, '--free-disk-gb', String(need)], { cwd: rootPath(), encoding: 'utf8' });
+    expect(run.status).not.toBe(0);
+    expect(run.stderr).toMatch(new RegExp(`--free-disk-gb is taken at the ${testTier} tier only`));
+    expect(existsSync(rootPath(config.tools.seq.folder, name))).toBe(false);
+  });
   it('stands in the command: where no figure is handed in, the machine\'s own disk is read by the capture\'s check, after the refusals in words and before a folder is cleared', () => {
     const tool = readFileSync(rootPath('tools', 'seq.mjs'), 'utf8');
     const rule = tool.indexOf('else { checkFreeDisk(config);');

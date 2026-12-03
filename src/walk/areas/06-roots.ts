@@ -41,7 +41,14 @@ export function roots(b: AreaBuilder): void {
 
   const strike = b.setBack([rears, opening], cutWebs);
   b.mechanism('Root curtains over the murals', [cutRoots], 'the roots fall; the murals show the order of the rings');
-  b.mechanism('Webs and the spider\'s drop', [cutInto], 'the webs are cut into; the spider drops out of them');
+  // Where the spider lands (kit/addenda/008-the-layouts-sixth-pass.md, rule 10). The rows stay as they were: the drop lies inside the
+  // state of the cut webs, where the table already has it, so the words say when it comes and who tests it.
+  const drop = {
+    point: 'the manager\'s rule 10 of `kit/addenda/008-the-layouts-sixth-pass.md`, Dec 3, 2026, on where the spider lands', ruled: true,
+    reading: 'the manager\'s rule: no point moves, and the spider lands straight under its rest. It drops when both hold: the webs are cut into, and the walker stands the fight\'s own distance in the layout or more from the place it lands on, seen from above. Until then it is up in the webs, in plain sight, and the webs strain: the cue of the strain goes off as the table comes to the state of the cut webs, and the cue of the landing goes with the landing. There is no time-out: a walker who stays at the webs waits under a spider that does not drop. After a set-back it drops again not sooner than `walk.build.spiderDropAfterReturnSeconds` after the walker\'s return, and not before he stands that far off. The distance is tested when the drop starts. The way on stays shut until the spider has fallen. In the build: the table\'s rows do not change, since the drop lies inside the state of the cut webs; the creature tests the drop and sets off both cues (`src/creatures/spider/`); the hall holds the webs shut for the body until the state of the fallen spider (`src/scenes/`)',
+    where: ['| Webs and the spider\'s drop |', 'The spider shows each strike before it comes'],
+  };
+  b.mechanism('Webs and the spider\'s drop', [cutInto], 'the webs are cut into and strain; the spider stays up in them, in plain sight, until the walker stands off from the place it lands on, and then drops out of them', drop);
   b.mechanism('Flash and set-back', strike, 'the picture flashes; the walker stands at the cut webs; the spider is whole and up in the webs again; hits landed before do not count; what was cut stays cut');
   b.mechanism('Small reactions', [cutRoots, pass], 'the bats burst out, once');
 
@@ -55,7 +62,7 @@ export function roots(b: AreaBuilder): void {
   // From the burst on, whenever the walker is there: the states of the hall after it, and the walk back into the log run.
   for (const state of [murals, thin, webs, cutWebs, fallen, far, backInLogRun]) b.sound(b.small('bats', state, bats, 'one bat now and then crosses high up'), 'One bat passes');
   b.small('insects', light);
-  b.sound(b.beat(spider, 'drops out of the webs', cutWebs), 'Webs strain overhead', 'Spider lands');
+  b.sound(b.beat(spider, 'drops out of the webs', cutWebs, drop), 'Webs strain overhead', 'Spider lands');
   b.sound(b.beat(spider, 'comes up the hall after the walker', back), 'Spider footfalls', 'Spider hiss');
   b.sound(b.beat(spider, 'rears before each strike', rears), 'Spider rears');
   b.sound(b.beat(spider, 'strikes', stepBack), 'Spider strikes');

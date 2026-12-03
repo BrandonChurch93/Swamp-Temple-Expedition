@@ -42,7 +42,11 @@ export function changeTicks(world: World, act: string): number | null {
   return seconds === null ? null : Math.round(seconds * world.sources.config.clock.tickHz);
 }
 
-/** The ticks after the walker's return at which the spider drops again. */
+/**
+ * The ticks after the walker's return before which the spider does not drop again. It drops then or later: not
+ * before the walker stands off from the place it lands on (kit/addenda/008-the-layouts-sixth-pass.md, rule 10),
+ * which the creature tests.
+ */
 export function spiderDropTicks(world: World): number {
   return Math.round(world.sources.config.walk.build.spiderDropAfterReturnSeconds * world.sources.config.clock.tickHz);
 }
