@@ -197,7 +197,7 @@
     "rowsReach01": 0.74,
     "long01": 0.94,
     "wide01": 0.92,
-    "tall01": 0.031,
+    "tall01": 0.042,
     "crestTall01": 0.11,
     "tipCrestTall01": 0.05,
     "sink01": 0.25,
@@ -211,9 +211,9 @@
       0.325,
       0.345
     ],
-    "smallest01": 0.45,
-    "growEase": 0.7,
-    "edgeTall01": 0.45,
+    "smallest01": 0.25,
+    "growEase": 1.0,
+    "edgeTall01": 0.35,
     "differ01": 0.55,
     "gaps01": 0.09,
     "shortest01": 0.8,
@@ -224,12 +224,12 @@
       43758.5453
     ],
     "smallFoot01": 0.9,
-    "sizeNote": "The lead's note of Dec 3, 2026, 10:04 AM MT: the scutes are not of one size. A plate of the back is tall01 of the body's height at its tallest: in the middle rows at the middle of the back; smallest01 of that at the neck and the hips, edgeTall01 of it in the outer rows, and each differs from its neighbour by up to differ01. Its footprint goes with its height, down to smallFoot01 of the room of its place, so that skin shows between the small ones.",
+    "sizeNote": "The lead's note of Dec 3, 2026, 10:04 AM MT: the scutes are not of one size. A plate of the back is tall01 of the body's height at its tallest: in the middle rows at the middle of the back; smallest01 of that at the neck and the hips, edgeTall01 of it in the outer rows, and each differs from its neighbour by up to differ01. Its footprint goes with its height, down to smallFoot01 of the room of its place, so that skin shows between the small ones. After the render of e9fb184: the plates began at the neck as a step; they begin smaller (smallest01) and grow evenly (growEase), and the outer rows stand lower (edgeTall01).",
     "padUp01": 0.6,
     "padIn01": 0.1,
     "padNote": "A plate is a low slab with a keel on it (the lead's note of Dec 3, 2026, 10:04 AM MT, and the sheet: broad keeled plates that cover the back, not spikes): the slab stands padUp01 of the plate's height over the skin and is drawn in by padIn01 toward its middle; the builder's starting numbers, by eye beside the sheet.",
     "plateFrontTall01": 0.8,
-    "plateNote": "The lead's note of Dec 3, 2026, 10:50 AM MT, (b): broad keeled plates that cover the back, not spikes in even rows. A plate of the back carries a long low keel: its front end stands plateFrontTall01 of its rear end. The crest of the tail keeps ridgeFrontTall01: its plates lean back and stand as teeth, as the sheet has them. The builder's starting number, by eye beside the sheet. After the lead's note of Dec 3, 2026, 12:44 PM MT: fewer and broader plates (alongCount, rowsAcross), reaching farther down the flank (rowsReach01), lower, nearer one size and with fewer gaps, so that they read as a cover of plates. After the render of 63a04d5: lower again (tall01) on a higher slab (padUp01), so that a plate reads as a flat plate with a low keel. Then: the plates differ more from one to the next (differ01) and more are missing (gaps01), against the even comb on the back's top line; tall01 a little up again so that tips stand dry afloat."
+    "plateNote": "The lead's note of Dec 3, 2026, 10:50 AM MT, (b): broad keeled plates that cover the back, not spikes in even rows. A plate of the back carries a long low keel: its front end stands plateFrontTall01 of its rear end. The crest of the tail keeps ridgeFrontTall01: its plates lean back and stand as teeth, as the sheet has them. The builder's starting number, by eye beside the sheet. After the lead's note of Dec 3, 2026, 12:44 PM MT: fewer and broader plates (alongCount, rowsAcross), reaching farther down the flank (rowsReach01), lower, nearer one size and with fewer gaps, so that they read as a cover of plates. After the render of 63a04d5: lower again (tall01) on a higher slab (padUp01), so that a plate reads as a flat plate with a low keel. Then: the plates differ more from one to the next (differ01) and more are missing (gaps01), against the even comb on the back's top line; tall01 a little up again so that tips stand dry afloat. Then tall01 up to 0.042: at 0.031 a single plate tip stood dry at the meeting, where the kit asks a broken row of them."
   },
   "legs": {
     "note": "The four legs, each in three parts on pivots: the upper leg, the lower leg, and the foot with its toes (five before, four behind, as an alligator has). They stand as on the sheet: the upper part out from the flank (frontStance.upper and hindStance.upper: out, up and back, as shares of the leg's length), the lower part down from the elbow or the knee to the ground (lower: out and back), the foot flat on the ground and turned out by footTurnDeg, the toes spread. Where a leg stands is a share of the trunk (from headTo01 to trunkTo01 of sheet.json, measured); the lengths, the thickness and the stance are the builder's starting numbers, read off the sheet by eye, STATED: the stance of the legs is not measured on the sheet (its lower edge does not stand clear of the mud).",
