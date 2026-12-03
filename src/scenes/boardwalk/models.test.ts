@@ -14,13 +14,14 @@ interface Shaft { name: string; lands: number[]; radiusM: number; gap: number[];
 interface Gaps { part: string; sun: number[]; bounds: { x: number[]; z: number[]; roofY: number }; shafts: Shaft[] }
 
 const json = <T>(...path: string[]): T => JSON.parse(readFileSync(resolve(ROOT, ...path), 'utf8')) as T;
-const config = json<{ repo: { hostedFileMaxMb: number }; world: { layout: { path: string } } }>('config', 'showcase.json');
+const config = json<{ repo: { hostedFileMaxMb: number }; world: { layout: { path: string } }; units: Record<string, { build: { models: string } }> }>('config', 'showcase.json');
 const layout = json<{ areas: Area[]; sun: { on_arrival: { direction_to_sun: number[] } } }>(config.world.layout.path);
 const area = layout.areas.filter((a) => a.unit === UNIT)[0];
-const folder = modelsFolder(UNIT);
-const table = json<ModelTable>(folder, 'models.json');
+const tablePath = config.units[UNIT].build.models;
+const folder = modelsFolder(tablePath);
+const table = json<ModelTable>(tablePath);
 const gaps = json<Gaps>(folder, 'canopy-gaps.json');
-const things = builtModels(table);
+const things = builtModels(table, tablePath);
 const slug = (name: string): string => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const sun = layout.sun.on_arrival.direction_to_sun;
 const unitSun = sun.map((v) => v / Math.hypot(...sun));

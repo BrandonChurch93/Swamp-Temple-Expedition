@@ -3,7 +3,7 @@
  "seed": 1936,
  "blender": "4.5.17 LTS",
  "frame": "the frame of world/layout.json, metres, +y up; every file stands at its place with no pose",
- "vertexColour": "red: where moss gathers; green: where wet gathers; blue: unused",
+ "vertexColour": "red: where moss gathers; green: where wet gathers; blue: how open the skin is (1 open, 0 deep in a hollow): 1 at every vertex in this take, no hollow is marked yet",
  "parts": [
   {
    "part": "boardwalk.bed-under-the-boardwalk",
@@ -56,8 +56,8 @@
    "materials": [
     "canopy-leaf"
    ],
-   "triangles": 39128,
-   "bytes": 2714028
+   "triangles": 39180,
+   "bytes": 2715460
   },
   {
    "part": "boardwalk.fallen-branch-across-the-planks",
@@ -101,8 +101,8 @@
    "materials": [
     "swamp-trunk-bark"
    ],
-   "triangles": 33348,
-   "bytes": 2097888
+   "triangles": 35076,
+   "bytes": 2205696
   },
   {
    "part": "boardwalk.near-trunk-right-of-the-break",
@@ -110,8 +110,8 @@
    "materials": [
     "swamp-trunk-bark"
    ],
-   "triangles": 32232,
-   "bytes": 2025108
+   "triangles": 33960,
+   "bytes": 2132920
   },
   {
    "part": "boardwalk.reeds",
@@ -146,8 +146,8 @@
    "materials": [
     "swamp-trunk-bark"
    ],
-   "triangles": 33208,
-   "bytes": 2088072
+   "triangles": 34936,
+   "bytes": 2195880
   },
   {
    "part": "boardwalk.trunk-boardwalk-right",
@@ -155,8 +155,8 @@
    "materials": [
     "swamp-trunk-bark"
    ],
-   "triangles": 35152,
-   "bytes": 2207256
+   "triangles": 36016,
+   "bytes": 2261160
   },
   {
    "part": "boardwalk.vine-curtain-across-the-boardwalk",

@@ -244,8 +244,8 @@
   {
    "name": "landing-2",
    "lands": [
-    3.46,
-    69.38
+    2.9,
+    70.56
    ],
    "radiusM": 1.2,
    "shows": "kit/02-SUBJECT.md, Light by area, area 1 (no picture opened for it)",
@@ -255,21 +255,17 @@
    ],
    "free": true,
    "gap": [
-    24.1,
+    23.54,
     15.0,
-    12.59
+    13.76
    ],
    "in": "roof",
-   "axisStoppedAt": [
-    9.6,
-    3.6,
-    52.4
-   ]
+   "axisStoppedAt": null
   }
  ],
  "check": {
   "points": 4000,
-  "seeTheSun": 184,
+  "seeTheSun": 180,
   "ofThoseOutsideEveryShaft": 9,
   "note": "points by the seed between the water and 6 m over the outside areas; rays against the shapes of this script and the plain solids of the other outside things of world/layout.json; outside means more than a shaft radius and 1.5 m from every axis"
  }

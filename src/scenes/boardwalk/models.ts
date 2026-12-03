@@ -12,20 +12,20 @@ export interface MapRow { normal: string; height: string; sizePx: number; tileM:
 /** The bake's table. */
 export interface ModelTable { unit: string; seed: number; blender: string; frame: string; vertexColour: string; parts: ModelRow[]; maps: Record<string, MapRow> }
 
-/** The folder of a unit's models, from the root of the repo. The drawer reads a model under `public/` only. */
-export function modelsFolder(unit: string): string {
-  return `public/models/${unit}`;
+/** The folder a table lies in, from the root of the repo: the files a table names lie beside it. The path of the table is the config's (`units.<unit>.build.models`). */
+export function modelsFolder(tablePath: string): string {
+  return tablePath.slice(0, tablePath.lastIndexOf('/'));
 }
 
 /** The things to draw for the rows of the table: every piece of every part, each where the layout has it. The mechanism says which piece of a part stands. */
-export function builtModels(table: ModelTable): BuiltModel[] {
+export function builtModels(table: ModelTable, tablePath: string): BuiltModel[] {
   return table.parts.map((row) => ({
     is: 'model' as const,
     part: row.part,
     unit: table.unit,
     standIn: false as const,
     ...(row.piece === undefined ? {} : { piece: row.piece }),
-    file: `${modelsFolder(table.unit)}/${row.file}`,
+    file: `${modelsFolder(tablePath)}/${row.file}`,
     pose: { p: [0, 0, 0], q: NO_TURN },
   }));
 }

@@ -359,3 +359,9 @@ none yet
 ## Music
 
 none yet
+
+## Built files
+
+Files the build made by script that the world loads (`kit/06-ASSETS.md`, Built assets). The script is the recipe; each row names where it lies.
+
+- Dec 3, 2026, 9:06 AM MT: `public/models/boardwalk/`, the built shapes of the boardwalk: 19 models (`.glb`, binary glTF 2.0), 6 relief maps (`.png`: normal and height for `swamp-trunk-bark`, `dock-and-boardwalk-wood` and `leafy-door-vines`) and 2 tables (`models.json`, `canopy-gaps.json`). Script: `pipeline/blender/boardwalk/build.py` with `shapes.json`, on the branch `agent/scenes-near-bake` at `fe0b732` (it imports `bpy` and lies only there). Tool: Blender 4.5.17 LTS, headless. Inputs: `config/showcase.json` (the seed) and `world/layout.json`; no picture is read and none was generated. Recipe: `pipeline/blender/boardwalk/RECIPE.md`. The fallback, logged: the maps are PNG and not KTX2, because no tool that writes KTX2 is installed in the workspace and the kit names none; the models are not packed with meshopt.
