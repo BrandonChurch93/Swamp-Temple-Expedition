@@ -27,8 +27,17 @@ import { STRIKE, spiderEyes, viewOf } from './view.ts';
 import { gripOf, handFor, landingClip, lookAround, lookAt, Missed, takeThing } from './route.ts';
 
 /** What became of the whole take: how many acts of the route were played, and, where it ended early, at which act and why. */
-/** How far the whole take came. `acts` counts the acts of the outline it came past; `passedOver` names those of them it did not play. */
-export interface Told { acts: number; of: number; endedIn: string; stoppedAt: string | null; why: string | null; passedOver: string[] }
+/** A stop of the way in as the take held it: its point, the seconds the layout gives it, and the seconds he held of it by his own count. */
+export interface StopHeld { at: Vec3; seconds: number; heldSeconds: number }
+
+/**
+ * How far the whole take came. `acts` counts the acts of the outline it came past; `passedOver` names those of them
+ * it did not play; `stops` has each stop of the way in with what he held of it.
+ */
+export interface Told { acts: number; of: number; endedIn: string; stoppedAt: string | null; why: string | null; passedOver: string[]; stops: StopHeld[] }
+
+/** How near a point of the way his feet count as standing by it: a reach and a stand-off from it, with the body's width. */
+export const stopNearM = (world: Pick<Performer['world'], 'sources'>, n: { armReachM: number; standOffM: number }): number => n.armReachM + n.standOffM + world.sources.config.walk.bodyWidthM;
 
 const handsOf = (p: Performer): HandsSlot => slotOf<HandsSlot>(p.state, HANDS);
 const nameOf = (a: Input): string => `${a.verb}${a.thing === undefined ? '' : ` ${a.thing}`}`;
@@ -83,8 +92,7 @@ function wayPoints(p: Performer): { points: Vec3[]; gap: Vec3[]; stops: number[]
  */
 interface Route { points: Vec3[]; gap: Vec3[]; stops: number[]; held: number[]; hands: boolean; feetWas: [number, number] | null; next: number; goal: Vec3 | null }
 
-/** How near a point of the way his feet count as standing by it: a reach and a stand-off from it, with the body's width. */
-const byM = (p: Performer): number => p.n.armReachM + p.n.standOffM + p.world.sources.config.walk.bodyWidthM;
+const byM = (p: Performer): number => stopNearM(p.world, p.n);
 
 /**
  * Counts, after a tick, what he holds of the stops of the way. A tick counts for a stop where his feet are by its
@@ -1187,7 +1195,8 @@ export function wholeRoute(p: Performer): Told {
   if (same(c.want)) landingClip(p);
   // What is already played: the landing clip, or what a take that begins later starts with.
   while (n < acts.length && !same(c.want)) { const next = step(table, c.want, acts[n]); if (next.ok) c.want = next.walker; n += 1; }
-  if (!same(c.want)) return { acts: 0, of: acts.length, endedIn: p.state.walker.table.at, stoppedAt: nameOf(acts[0]), why: 'the walk does not stand on the outline', passedOver: [] };
+  const stops = (): StopHeld[] => c.r.stops.flatMap((seconds, i) => (seconds > 0 ? [{ at: c.r.points[i], seconds, heldSeconds: stoodBy(p, c.r, i) }] : []));
+  if (!same(c.want)) return { acts: 0, of: acts.length, endedIn: p.state.walker.table.at, stoppedAt: nameOf(acts[0]), why: 'the walk does not stand on the outline', passedOver: [], stops: stops() };
   const r = c.r;
   let nearest = 0;
   r.points.forEach((at, i) => { if (apart(at, p.feet) < apart(r.points[nearest], p.feet)) nearest = i; });
@@ -1234,5 +1243,5 @@ export function wholeRoute(p: Performer): Told {
   p.wait(1);
   // A whole take ends on an even count of ticks: where it would be odd, he holds still one tick more.
   if (p.inputs.length % 2 !== 0) p.wait(p.dt);
-  return { acts: n, of: acts.length, endedIn: p.state.walker.table.at, stoppedAt, why, passedOver };
+  return { acts: n, of: acts.length, endedIn: p.state.walker.table.at, stoppedAt, why, passedOver, stops: stops() };
 }
