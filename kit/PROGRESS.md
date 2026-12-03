@@ -18,7 +18,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Review page: https://www.perplexity.ai/computer/a/swamp-temple-expedition-workin-oXfGJ1OxQE.5bokp68KKVA is the working review page, private, last published Dec 2, 2026, 11:36 PM MT, from commit `ebecfcc`, and again at every phase gate. The public review page: not made (Phase 7).
 - Live address: https://www.perplexity.ai/computer/a/swamp-temple-expedition-l0f3AxwFRreFmM1kWtLoGA is the working address, the private working copy of the world, last published Dec 2, 2026, 11:35 PM MT, from commit `ebecfcc`. On Vercel: none, and nothing goes up there before Brandon's go.
 - Repo: public. It stays public while the build runs (`repo.publicNote`).
-- Open step: merge `agent/core` at `4fad711` (nine set-back presets) under a full test, and the four new builders' branches as each reports; then the blockout preview and the gate of Phase 2.
+- Open step: merge `agent/core` at `edd0ea7` and `agent/walk` at `67570d9` under one full test, and the four new builders' branches as each reports; then the blockout preview and the gate of Phase 2.
 - Open step: the brief of `sound_builder` for what Review stop 2 shows, at no cost, with the lead's word on its two keys for trims and joins. M19 stays held until addendum 007.
 - Open step: the judged list goes under its heading here from the tools builder's text, then `npm run judged -- --check`.
 - Open step: rulings owed to `engine_builder`: the entry into a headset and who draws in a session; what the page carries of the inventory and the cue list (addendum 006, rule 15).
@@ -89,11 +89,11 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 
 Last tick of `npm run clock`.
 
-- Clock tick, Dec 3, 2026, 1:55 AM MT. 28 minutes added to the build time of Phase 2.
+- Clock tick, Dec 3, 2026, 2:45 AM MT. 50 minutes added to the build time of Phase 2.
 - Quality clock: 0.0 of 36.0 hours used, 36.0 left (not started: it starts when the first scene has no stand-in left in it).
 - Kept for the finished film: 18.0 hours. Free before the build team has finished: 18.0 hours.
 - Project score: none yet. Lowest scene: none yet (0 of 14 units judged).
-- Build time so far, measured only (build work has no hour cap): 8.1 hours (Phase 0: 3.0; Phase 1: 2.7; Phase 2: 2.4).
+- Build time so far, measured only (build work has no hour cap): 9.0 hours (Phase 0: 3.0; Phase 1: 2.7; Phase 2: 3.3).
 
 The file is `kit/CLOCK.json`. The kit shipped it with the quality hours and Brandon's words for them; `npm run clock` keeps those keys as they are and adds two of its own, `build` (the phase in hand and the build hours measured for each phase) and `task` (the number of the task and the machine's start mark). A tick adds the time since the tick before; it adds none at the start of a task, after a restart of the machine, or after a gap of more than 60 minutes (twice `work.statusMaxGapMinutes`), and writes down each time it added none. The script decides nothing.
 
@@ -290,6 +290,10 @@ none
 - Dec 3, 2026, 2:34 AM MT: the three keys that rule 11 of addendum 006 needs are on `main` (`d680788`). `hands.items.lantern.swarmGatherSeconds` 3 and `creatures.spider.standOffSeconds` 2.5 are the build's own starting numbers, free to tune; `hands.items.lantern.mothTapLeastGapSeconds` 30 is the manager's number (its mail of 2:10 AM MT). No act ends a stand-off without a hit: it ends by its seconds.
 - Dec 3, 2026, 2:35 AM MT: `src/scenes/` is built by two builders at once, split by area folder: landing to gate (`scenes_near_builder`, who also owns the files directly under `src/scenes/`) and log run to escape (`scenes_far_builder`). Each folder keeps one owner. `walk_builder` owns `src/perform/` beside `src/walk/`.
 - Dec 3, 2026, 2:37 AM MT: the font of the words in the world is one under the SIL Open Font License, imported from its npm package so that its notice ships (addendum 004, rule 17), picked by the reading test of Phase 2, step 4; nothing is fetched at run time. Until the lead rules otherwise the main hand is the right hand.
+- Dec 3, 2026, 2:44 AM MT: who reports an act of the table: the folder that owns the thing the act changes. A scene reports the acts on its own mechanisms (`cut`, `fit`, `turn`), the creatures' systems `hit spider` and `light spider`, `src/hands/` the acts of gripping, the disc included; a thing let go inside a scene's reach shape for it is the scene's act. Each folder exports its shapes, and `walk_builder` writes the rule into `src/walk/HANDING-IN.md`. The spider's body is no solid on the blockout: an open point for its unit.
+- Dec 3, 2026, 2:44 AM MT: `npm run audiomap` maps with the `beat-sync` skill's script where its environment exists on the machine, and by the build's own code elsewhere, so that it works by itself (`kit/08-BUILD-ORDER.md`, line 80, and `kit/03-METHOD.md`, line 327, read together). Every map says who made it, and the map kept for the film is the skill's. `tools_builder` may add keys inside its own top object `tools` of the config.
+- Dec 3, 2026, 2:50 AM MT: the table's two hand inputs that no folder gave, `wait` and `lose`, are reported by `src/hands/`, which owns what a hand carries (`walk_builder`'s proposal); the mover gives neither. A folder hands a message in as one `Words` thing in its list, its letter height from the config (`engine_builder`'s words, passed on to `hands_builder`). Every tool that puts the walker at a preset reads `presetBuilt` and refuses where the preset is not built.
+- Dec 3, 2026, 2:50 AM MT: the font of the words in the world is `engine_builder`'s pick, and the lead let it stand: Literata, weight 500, out of `@fontsource/literata` 5.3.0 (OFL-1.1), read with `opentype.js` 2.0.0 (MIT). Picked by measure: the thickest thin strokes of ten fonts measured (STATED by it). It is set unkerned (Open items).
 
 ## Calls by the manager
 
@@ -410,7 +414,7 @@ none
 - `npm run look -- --part` shows the whole view until the engine reads the part it is given.
 - The largest file the way to Brandon carries is not measured as a limit. Carried so far: a picture of 8.0 MB, a video of 6.2 MB. A delivered file is compared as a picture, never by hash.
 - The temporary address left by the refused publish of Dec 2, 2026, 7:29 PM MT ends by itself 24 hours later; one Session log line when it is refused after that. It is written nowhere.
-- A font put into `public/` by hand would ship with no notice. The first font is imported from its package (the lead's ruling to `engine_builder`, Dec 3, 2026, 2:37 AM MT; addendum 004, rule 17).
+- The words in the world stand unkerned: `opentype.js` does not read the pair kerning of Literata (STATED by `engine_builder`). An open point for the look of `hands`. That the font's notice ships with the built site is not checked.
 - Two places found with the cut check, inside `kit/01-BRIEF.md` and between it and `kit/02-SUBJECT.md` (Decisions made by the Builder, Dec 2, 2026, 9:32 PM MT), go to the manager, one line each. Nothing waits.
 - KTX2: no tool that writes it is installed and the kit names none. Textures and baked maps are PNG or WebP (`kit/06-ASSETS.md`, line 142), and each entry of `ASSETS.md` says so.
 - The headset permission (`host.xrCheck`) is not measured at the working address, where the world is shown inside a frame. The result that counts is the one at the live address on Vercel at delivery.
@@ -445,9 +449,9 @@ Every agent goes here when it starts (AGENTS.md, Working rules). Each works on a
 
 | Agent | Started | Limit | Branch | Work | State |
 | --- | --- | --- | --- | --- | --- |
-| `engine_builder` | Dec 2, 2026, 6:08 PM MT | 4:36 AM MT, Dec 3 | `agent/core` | The words in the world; `presetBuilt` narrower | working; `4fad711` (nine set-back presets) waits to be merged |
-| `walk_builder` | Dec 2, 2026, 9:07 PM MT | 4:36 AM MT, Dec 3 | `agent/walk` | A test's hook, then the performer: `src/perform/`, `npm run perform` | working |
-| `tools_builder` | Dec 2, 2026, 6:08 PM MT | 4:36 AM MT, Dec 3 | `agent/tools` | `npm run audiomap` for a real music file; the settings of `tools/animatic.mjs` | working |
+| `engine_builder` | Dec 2, 2026, 6:08 PM MT | 4:36 AM MT, Dec 3 | `agent/core` | The words in the world, in the font it picked | working; `edd0ea7` (nine set-back presets; `presetBuilt` narrower) waits to be merged |
+| `walk_builder` | Dec 2, 2026, 9:07 PM MT | 4:36 AM MT, Dec 3 | `agent/walk` | The performer: `src/perform/`, `npm run perform`; who reports an act, into `src/walk/HANDING-IN.md` | working; `67570d9` (a test's hook mended) waits to be merged |
+| `tools_builder` | Dec 2, 2026, 6:08 PM MT | 4:36 AM MT, Dec 3 | `agent/tools` | `npm run audiomap` for a real music file; no tool records a preset that is not built; the settings of `tools/animatic.mjs` | working |
 | `sound_builder` | Dec 2, 2026, 11:54 PM MT | none | `agent/sound` | The one buyer of sound; merged at `a823dad` | stopped; waits for the brief on Review stop 2 |
 | `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | 4:34 AM MT | `agent/scenes-near` | Grey `landing`, `boardwalk`, `crossing`, `causeway`, `gate`; the shared files of `src/scenes/` | working |
 | `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | 4:34 AM MT | `agent/scenes-far` | Grey `logrun`, `roots`, `flooded`, `sideroom`, `heart`, `escape` | working |
@@ -739,6 +743,11 @@ none
 - Dec 3, 2026, 2:35 AM MT: four builders started, each on its own machine, limit 4:34 AM MT: `scenes_near_builder`, `scenes_far_builder`, `hands_builder`, `creatures_builder` (Running agents). Each brief carries the rule on marked pictures word for word.
 - Dec 3, 2026, 2:37 AM MT: notes to `walk_builder` (a test's hook, then the performer), `engine_builder` (the words in the world) and `tools_builder` (`npm run audiomap`), limits 4:36 AM MT. `sound_builder` waits for its brief.
 - Dec 3, 2026, 2:42 AM MT: Status, Open items and Running agents brought to what stands now, one line each (the manager's call of 2:19 AM MT, under Calls by the manager). The commit before the trim: `d680788`.
+- Dec 3, 2026, 2:44 AM MT: a ruling to five builders on who reports an act of the table, and a note to `tools_builder` on `npm run audiomap` and its keys (Decisions made by the Builder).
+- Dec 3, 2026, 2:45 AM MT: clock ticked for the status that follows this commit: 50 minutes added to the build time of Phase 2.
+- Dec 3, 2026, 2:48 AM MT: compaction, the fortieth. The check of the approved pictures passed, 26 of 26.
+- Dec 3, 2026, 2:50 AM MT: a second ruling, to `hands_builder`, `walk_builder` and `tools_builder` (Decisions made by the Builder). In: `engine_builder` (`edd0ea7`, 778 of 778 tests, STATED) and `walk_builder` (`67570d9`, 777 of 777, STATED); both wait to be merged.
+- Dec 3, 2026, 2:51 AM MT: the status that follows this commit goes out about 11 minutes past its time (due 2:43 AM MT). Cause: the readings after two compactions, the trim, and the builders' questions.
 
 ## From planning (Dec 1, 2026)
 
