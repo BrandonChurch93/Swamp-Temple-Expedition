@@ -1,0 +1,26 @@
+{
+  "note": "The numbers of sheets.py, each the builder's starting number of Dec 3, 2026, set by eye beside the alligator's sheet (T-F of keys) and tuned by looking at the working render; none is measured on a picture.",
+  "tiles": {
+    "alligator-hide": {
+      "from": "alligator-hide.generated.png",
+      "sizePx": 1024,
+      "sizePxNote": "The side of the colour sheet in pixels. The picture shows about 0.4 m of skin: 1024 px is 2.6 px a millimetre.",
+      "reliefSizePx": 1024,
+      "tileM": [0.4, 0.4],
+      "tileMNote": "The size of one tile on the body, along and round, in metres: what the picture was asked to show, and what the UVs of the alligator's bake count in (pipeline/blender/alligator/proportions.json, uv.tileM, on agent/creatures-bake).",
+      "seamBand01": 0.12,
+      "seamBand01Note": "The share of the side, at each edge, over which the picture is laid over its own middle so that it repeats.",
+      "flatten01": 0.85,
+      "flatten01Note": "How much of the slow change of brightness across the picture is taken out, so that no patch shows when the sheet repeats.",
+      "slowPx01": 0.125,
+      "slowPx01Note": "The width of what counts as slow, as a share of the side.",
+      "grainPx01": 0.02,
+      "grainPx01Note": "The width of a scale's relief, as a share of the side: brightness is counted as height only up to this width.",
+      "smoothPx": 0.8,
+      "ends01": [0.005, 0.995],
+      "ends01Note": "The shares of the heights that become the deepest (0) and the highest (1).",
+      "reliefM": 0.004,
+      "reliefMNote": "The depth of the relief the normal map is made for, in metres."
+    }
+  }
+}
