@@ -680,7 +680,44 @@ describe('the page in the headset emulator', () => {
     expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
   });
 
-  test('in a browser with no WebXR the page has no session to enter, and says so', async () => {
+  test('an emulator run on the site as it ships: the same page a visitor gets enters a session, and the head and a squeeze reach state()', async () => {
+    const { page, said } = await openAt({ mode: 'capture', tier: 'rough', scene: 'world', device: 'headset' }, EMULATOR, SIZE, 'shipped');
+    const state = () => page.evaluate(() => window.showcase.state());
+    const step = (ticks) => page.evaluate((t) => window.showcase.step(t), ticks);
+    const seen = async () => {
+      const from = (await page.evaluate(() => window.showcase.info())).world.device.frames;
+      await waitOnPage(page, (n) => window.showcase.info().world.device.frames >= n + 2, from);
+    };
+    const far = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+    await page.evaluate(() => {
+      window.emulator.primaryInputMode = 'controller';
+      window.emulator.position.set(0, 1.6, 0);
+    });
+    expect(await page.evaluate(() => window.showcase.enterHeadset())).toMatchObject({ inSession: true, drawnInto: false });
+    await seen();
+    await step(1);
+    const entered = await state();
+    expect(entered.walker.grip.main).toBe(false);
+    // The head is 1.6 m over the rig's point on the floor, wherever the world's start has the rig.
+    expect(entered.walker.head.p[1] - entered.walker.rig.p[1]).toBeCloseTo(1.6, 5);
+    // The head goes 0.3 m to a side and 0.4 m down: half a metre in the world, whichever way the rig faces.
+    await page.evaluate(() => {
+      window.emulator.position.set(0.3, 1.2, 0);
+      window.emulator.controllers.right.updateButtonValue('squeeze', 1);
+    });
+    await seen();
+    await step(1);
+    const moved = await state();
+    expect(far(moved.walker.head.p, entered.walker.head.p)).toBeCloseTo(0.5, 5);
+    expect(moved.walker.rig.p).toEqual(entered.walker.rig.p);
+    expect(moved.walker.grip.main).toBe(true);
+    expect(moved.walker.grip.other).toBe(false);
+    expect((await page.evaluate(() => window.showcase.info())).world.device).toMatchObject({ name: 'headset', used: true, inSession: true, drawnInto: false });
+    await page.evaluate(() => window.showcase.leaveHeadset());
+    expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
+  });
+
+  test('in a browser with no WebXR the page has no session to enter, and says s', async () => {
     const { page } = await openAt({ mode: 'capture', tier: 'rough', scene: 'world', device: 'headset' }, 'delete Navigator.prototype.xr;', SIZE, 'light');
     const error = await page.evaluate(() => window.showcase.enterHeadset().then(() => null, (e) => String(e.message)));
     expect(error).toMatch(/no WebXR/);
