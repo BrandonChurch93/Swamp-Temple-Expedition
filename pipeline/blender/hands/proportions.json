@@ -191,7 +191,7 @@
    }
   },
   "rootLean": 0.8,
-  "rootLeanNote": "How far the fold at a finger's root leans: on the back the skin over the knuckle stays with the palm (by this many root blends), so the bone's head stands out of a shut hand; under it the fold comes that much sooner."
+  "rootLeanNote": "How far the fold at a finger's root leans on the back of the hand: the skin over the knuckle stays with the palm (by this many root blends), so the bone's head stands out of a shut hand. The palm's side folds where it did."
  },
  "thumb": {
   "base": [
@@ -548,10 +548,11 @@
    "valley": 0.009,
    "valleyWide": 0.022,
    "valleyLong": 0.07,
-   "secondHeight": 0.008,
-   "secondWide": 0.03,
+   "secondHeight": 0.009,
+   "secondWide": 0.026,
    "thumbHeight": 0.012,
-   "thumbWide": 0.04
+   "thumbWide": 0.04,
+   "secondAcross01": 0.7
   },
   "palmShape": {
    "hollow": {

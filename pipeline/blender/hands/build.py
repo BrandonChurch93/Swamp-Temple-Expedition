@@ -226,7 +226,7 @@ def detail(hand, CH):
         move += m(K['height']) * np.exp(-(ac / m(K['wideAcross'])) ** 2 - (al / m(K['wideAlong'])) ** 2) * top
         rel = co - np.array(c.base); s = rel @ np.array(c.dir); a = rel @ np.array(c.side); u = rel @ np.array(c.up)
         near = (np.abs(a) < c.half_width(np.clip(s, 0, c.long)) * 1.3) * sstep(0.0, 0.5, u / c.half_thick(np.clip(s, 0, c.long)))
-        move += m(K['secondHeight']) * bump(s - c.joints[1], m(K['secondWide'])) * near
+        move += m(K['secondHeight']) * bump(s - c.joints[1], m(K['secondWide'])) * near * np.exp(-(a / (c.half_width(np.clip(s, 0, c.long)) * K['secondAcross01'])) ** 2)       # a dome on the middle of the back, not a ring round the finger
     c = CH['thumb']; rel = co - np.array(c.base); s = rel @ np.array(c.dir); a = rel @ np.array(c.side); u = rel @ np.array(c.up)       # the thumb's own knuckle: the bone's head on the back of its first joint
     near = (np.abs(a) < c.half_width(np.clip(s, 0, c.long)) * 1.3) * sstep(0.0, 0.5, u / c.half_thick(np.clip(s, 0, c.long)))
     move += m(K['thumbHeight']) * bump(s - c.joints[1], m(K['thumbWide'])) * bump(a, m(K['thumbWide'])) * near
@@ -356,7 +356,7 @@ def weigh(hand, CH, bones):
     taken = np.zeros(n)
     for i, c in enumerate(fingers):
         s, dn = sd[i]; rb = m(c.spec['rootBlend'])
-        lean = np.clip(((co - np.array(c.base)) @ np.array(c.up)) / float(c.half_thick(0.0)), -1, 1) * rb * c.spec.get('rootLean', 0.0)       # on the back the skin over the knuckle stays with the palm, so the bone's head stands out of a shut hand; under it the fold comes sooner
+        lean = np.clip(((co - np.array(c.base)) @ np.array(c.up)) / float(c.half_thick(0.0)), 0, 1) * rb * c.spec.get('rootLean', 0.0)       # on the back the skin over the knuckle stays with the palm, so the bone's head stands out of a shut hand; the palm's side folds where it did
         share = aff[:, i] * sstep(-rb, rb, s - lean) * (1 - sstep(1.5, 2.1, dn))
         W += chain_weights(c, s, share); taken += share
     W += body * (1 - taken)[:, None]
