@@ -76,6 +76,7 @@ export function logRunOf(sources: WalkSources): LogRun {
   if (past === undefined) throw new Error('The log run: the table has no way on from beside the logs.');
   if (build.logSwingPhaseTurns.length !== logs.length) throw new Error('The log run: walk.build.logSwingPhaseTurns has not one phase for each log of world/layout.json.');
 
+  if (build.logLineSide !== 'left' && build.logLineSide !== 'right') throw new Error('The log run: walk.build.logLineSide names no side.');
   const side = build.logLineSide === 'left' ? -1 : 1;
   const faces = (kind: string): LayoutSolid[] => area.solids.filter((s) => s.kind === kind && !s.moves && s.centre[0] * side > 0 && s.size !== undefined);
   const inner = (s: LayoutSolid): number => Math.abs(s.centre[0]) - s.size![0] / 2;

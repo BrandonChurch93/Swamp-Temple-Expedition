@@ -20,6 +20,7 @@ function fail(message: string): never {
  */
 export function handsOf(src: WalkSources): number {
   const named = Object.values(src.config.hands.items).map((i) => i.hand);
+  if (named.some((h) => typeof h !== 'string' || h === '')) fail('a thing of hands.items names no hand.');
   const single = new Set(named.filter((h) => h !== 'both' && h !== 'either'));
   if (single.size === 0) fail('hands.items names no hand.');
   if (named.includes('both') && single.size !== 2) fail(`hands.items gives a thing to both hands and names ${single.size} single hands.`);
