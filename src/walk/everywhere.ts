@@ -19,15 +19,18 @@ export function everywhere(t: TableBuilder): void {
   t.free('throw', {
     thing: 'stone', mechanism: 'Loose things', kit: '- Things the walker does not need', asks: 'a loose stone in a hand',
     what: `a stone in the hand is thrown or dropped, and lands. ${met}`,
-    meets: [['water', 'Stone lands in water'], ['stone', 'Stone hits stone and skitters'], ['wood', 'Stone hits wood'], ['mud', 'Stone lands in mud']],
+    meets: [
+      ['water', 'Stone lands in water'], ['stone', 'Stone hits stone and skitters'], ['wood', 'Stone hits wood'], ['mud', 'Stone lands in mud'],
+      ['reeds at the waterside, or leaf litter in the hall of roots and the heart', 'Something lands in reeds or leaf litter'],
+    ],
   });
 
   // The machete swung at more than what bars the way.
   t.free('swing', {
     thing: machete, needs: { inHand: [machete] }, kit: '| Cuts vines, hanging roots, webs, reeds and the log ropes',
-    what: `the machete is swung at the air, at a wall, at wood, at water or at the reeds by the waterside; a held tool stops at stone, wood and water as the real one would. Nothing that bars the way is cut by it. ${met}`,
+    what: `the machete is swung at the air, at a wall, at wood, at water or at the reeds by the waterside; a held tool stops at stone, wood and water as the real one would. Nothing that bars the way is cut by it. The world has no bare earth, so a swing into earth has no cue: the mud under the shallows goes with the water (addendum 006, rule 12). ${met}`,
     cues: ['Machete through air'],
-    meets: [['reeds', 'Cuts reeds'], ['stone', 'Blade on stone'], ['wood', 'Blade bites wood'], ['water', 'Blade through water']],
+    meets: [['reeds', 'Cuts reeds'], ['stone', 'Blade on stone'], ['wood', 'Blade bites wood'], ['water, or the shallows and the soft mud under them', 'Blade through water']],
   });
 
   // Steps and wading inside a state. The same cues go with the steps of an act that leads on.
@@ -53,32 +56,54 @@ export function everywhere(t: TableBuilder): void {
   // The inputs of the hands (step.ts), a thing each.
   t.hand('hold', machete, 'drawn out of the sheath', ['Machete out of the sheath']);
   t.hand('stow', machete, 'into the sheath', ['Machete into the sheath']);
-  t.hand('hold', lantern, 'unclipped from the belt', ['Lantern unclipped']);
-  t.hand('stow', lantern, 'clipped to the belt', ['Lantern clipped to the belt']);
-  const macheteDown: [string, string][] = [['wood', 'Machete dropped on wood'], ['stone', 'Machete dropped on stone'], ['water', 'Machete dropped into water']];
-  const lanternDown: [string, string][] = [['wood', 'Lantern set down or dropped on wood'], ['stone', 'Lantern set down or dropped on stone']];
+  // The lantern held up (addendum 006, rule 11, the manager's call of Dec 3, 2026): the swarm at the glass and the moth that taps it.
+  // The lantern is held up by an input of the hands, in whatever state the walker stands, so both are cues of this input,
+  // each where it is met; no state of the table holds whether the lantern is up.
+  t.hand(
+    'hold', lantern,
+    'unclipped from the belt and held up. Wherever it is held up outside, in the hall of roots or in the heart, a small swarm of moths and gnats gathers at the glass within a few seconds and circles it, lit by it; the bed of the swarm comes up and dies away with it, on the lantern. While the swarm is at the glass, now and then and not more than once in half a minute, one moth flies into the glass and taps it. It is the same from the moment the lantern is taken up into a hand by any other act',
+    ['Lantern unclipped'],
+    [
+      ['held up outside, in the hall of roots or in the heart: the swarm at the glass', 'Insects at the lantern'],
+      ['the swarm at the glass: one moth taps it, now and then', 'Moth taps the lantern glass'],
+    ],
+  );
+  t.hand('stow', lantern, 'clipped to the belt; the swarm at the glass thins away, and its bed dies away with it', ['Lantern clipped to the belt']);
+  const soft: [string, string][] = [
+    ['soft mud under a skin of water, by the causeway steps', 'Tool set down or dropped in mud and shallows'],
+    ['reeds at the waterside, or leaf litter in the hall of roots and the heart', 'Something lands in reeds or leaf litter'],
+  ];
+  const macheteDown: [string, string][] = [['wood', 'Machete dropped on wood'], ['stone', 'Machete dropped on stone'], ['water', 'Machete dropped into water'], ...soft];
+  const lanternDown: [string, string][] = [
+    ['wood', 'Lantern set down or dropped on wood'], ['stone', 'Lantern set down or dropped on stone'],
+    ['water, in the crossing and the flooded room', 'Lantern set down or dropped into water'], ...soft,
+  ];
+  const stoneInWater: [string, string] = ['water: the shallows, the crossing and the water of the escape', 'Heavy stone thing dropped into water'];
   for (const verb of ['set down', 'lose']) {
     t.hand(verb, machete, `the machete meets what it is put or let fall on. ${met}`, [], macheteDown);
     t.hand(verb, lantern, `the lantern meets what it is put or let fall on. ${met}`, [], lanternDown);
-    t.hand(verb, disc, 'the disc knocks on the stone or the wood it is put or let fall on', ['Stone disc knocks']);
-    t.hand(verb, idol, 'the idol meets the stone it is put or let fall on', ['Idol set down or dropped on stone']);
+    t.hand(verb, disc, `the disc meets what it is put or let fall on. ${met}`, [], [['stone or wood', 'Stone disc knocks'], stoneInWater]);
+    t.hand(verb, idol, `the idol meets what it is put or let fall on. ${met}`, [], [['stone, or the wood of the boat', 'Idol set down or dropped on stone'], stoneInWater]);
   }
   t.hand('pick up', machete, 'taken up from where it lies', ['Machete picked up']);
+  for (const stone of [disc, idol]) t.hand('pick up', stone, 'lifted by hand off the stone or the wood it lay on, where it was set down', ['Stone disc or idol picked up again']);
 
   // The cues that no act of the walker and no event of the walk sets off.
   t.silent(
     'a bed that runs with a place',
     'Swamp at dusk', 'Insect layer', 'Canopy air', 'Water on wood', 'Open water', 'Boat hull', 'Temple air', 'Drips', 'Log run ropes', 'Flooded room', 'The heart',
   );
-  t.silent('a bed that runs with the lantern, always', 'Lantern flame', 'Insects at the lantern');
+  t.silent('a bed that runs with the lantern, always', 'Lantern flame');
   t.silent(
     'life at random, placed or far off',
-    'Bullfrog', 'Tree frogs', 'Heron', 'Owl', 'Night birds', 'Fish breaks the surface', 'Mosquito by the ear', 'Moth taps the lantern glass', 'Single drips',
-    'Old timber creaks', 'Living roots creak', 'Grit falls', 'Leaves stir in a gust', 'Branch cracks far off', 'Spider at rest',
-    'Hull knocks against the dock', 'Mooring rope stretches',
+    'Bullfrog', 'Tree frogs', 'Heron', 'Owl', 'Night birds', 'Fish breaks the surface', 'Mosquito by the ear', 'Single drips',
+    'Old timber creaks', 'Living roots creak', 'Grit falls', 'Leaves stir in a gust', 'Branch cracks far off',
+    'Hull knocks against the dock',
   );
-  t.silent('a sound that only goes with another: the body moving', 'Wet boots', 'Clothes and kit');
-  t.silent('a sound that only goes with another: the lantern swinging in the hand', 'Lantern handle squeaks');
-  t.silent('of the film\'s opening, which is no act of the walk', 'Pole pushes off the bottom');
+  t.silent('a sound that only goes with another: the body moving', 'Wet boots');
+  t.silent('a sound that only goes with another: the body moving, and the body squeezing through the last gap of the round door, which has no cue of its own (addendum 006, rule 12)', 'Clothes and kit');
+  t.silent('a sound that only goes with another: the lantern swinging in the hand, and the lantern picked up by its handle from where it lies', 'Lantern handle squeaks');
+  t.silent('not bought: the mooring rope lies coiled on the floor of the boat and nothing stretches it (addendum 006, rule 10)', 'Mooring rope stretches');
+  t.silent('not bought: the world has no pole, and nobody poles the boat (addendum 006, rule 10)', 'Pole pushes off the bottom');
   t.silent('not bought: a pick-up message is floating words and makes no sound (messages.soundNote)', 'Pick-up message appears', 'Message clears');
 }

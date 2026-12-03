@@ -20,14 +20,17 @@ let seed: number;
 /** The ids and the names of the sound list, from its file as the config names it. */
 let ids: string[];
 let nameOf: Map<string, string>;
+/** What the list says of each cue, by its id. */
+let saidOf: Map<string, string>;
 
 beforeAll(() => {
   src = readWalkSources(ROOT);
   table = buildWalkTable(src);
   seed = src.config.seed;
-  const file = JSON.parse(readFileSync(resolve(ROOT, src.config.elevenlabs.list.file), 'utf8')) as { cues: { id: string; name: string }[] };
+  const file = JSON.parse(readFileSync(resolve(ROOT, src.config.elevenlabs.list.file), 'utf8')) as { cues: { id: string; name: string; description: string }[] };
   ids = file.cues.map((c) => c.id);
   nameOf = new Map(file.cues.map((c) => [c.name, c.id]));
+  saidOf = new Map(file.cues.map((c) => [c.id, c.description]));
 });
 
 function broken(change: (t: WalkTable) => void): WalkTable {
@@ -257,5 +260,74 @@ describe('the rows the cue check asked for', () => {
     expect(turn[0].cues).toEqual([...turn[0].cues!].sort());
     expect(turn[0].cues).toContain(cue('Disc locks'));
     expect(turn[0].open?.ruled).toBe(false);
+  });
+});
+
+describe('the table in line with the list as kit/addenda/006 has it (rules 10 to 12)', () => {
+  /** The inputs of the hands that name a cue, as `verb thing`, in order. */
+  const handsNaming = (id: string) => table.handRows.filter((r) => r.cues.includes(id) || (r.meets ?? []).some((m) => m.cue === id)).map((r) => `${r.verb} ${r.thing}`).sort();
+  const freeNaming = (id: string) => table.free.filter((r) => r.cues.includes(id) || (r.meets ?? []).some((m) => m.cue === id));
+  const thingOf = (name: string) => table.handRows.find((r) => r.cues.includes(cue(name)) || (r.meets ?? []).some((m) => m.cue === cue(name)))!.thing;
+  const onList = (name: string) => table.noEvent.some((n) => n.cue === cue(name));
+  const down = (...things: string[]) => things.flatMap((t) => [`lose ${t}`, `set down ${t}`]).sort();
+
+  it('each of the six new cues has its row at the act its words name', () => {
+    const [machete, lantern, disc, idol] = [thingOf('Machete picked up'), thingOf('Lantern unclipped'), thingOf('Stone disc knocks'), thingOf('Idol set down or dropped on stone')];
+    expect(new Set([machete, lantern, disc, idol]).size).toBe(table.tools.length);
+    expect(handsNaming(cue('Lantern set down or dropped into water'))).toEqual(down(lantern));
+    expect(handsNaming(cue('Tool set down or dropped in mud and shallows'))).toEqual(down(machete, lantern));
+    expect(handsNaming(cue('Heavy stone thing dropped into water'))).toEqual(down(disc, idol));
+    expect(handsNaming(cue('Stone disc or idol picked up again'))).toEqual([`pick up ${disc}`, `pick up ${idol}`].sort());
+    expect(handsNaming(cue('Something lands in reeds or leaf litter'))).toEqual(down(machete, lantern));
+    expect(freeNaming(cue('Something lands in reeds or leaf litter')).map((r) => r.verb)).toEqual(['throw']);
+    // The disc comes to rest: an act that changes no state, in the one state in which the disc is turned, and nowhere else.
+    const rest = freeNaming(cue('Disc comes to rest'));
+    expect(rest.length).toBe(1);
+    const turned = allActs(table).filter((r) => (r.cues ?? []).includes(cue('Disc turning')) || mechanismsNaming(cue('Disc turning')).some((m) => m.setOffBy.includes(r.id)));
+    expect(turned.length).toBe(1);
+    expect(rest[0].holds).toEqual([turned[0].from]);
+    expect(rest[0].thing).toBe(disc);
+    for (const name of ['Lantern set down or dropped into water', 'Tool set down or dropped in mud and shallows', 'Heavy stone thing dropped into water', 'Stone disc or idol picked up again', 'Something lands in reeds or leaf litter', 'Disc comes to rest']) expect(onList(name), name).toBe(false);
+  });
+
+  it('the swarm at the lantern, the moth at its glass and the spider standing off each have an event, and are off the list of cues with no event', () => {
+    const lantern = thingOf('Lantern unclipped');
+    for (const name of ['Insects at the lantern', 'Moth taps the lantern glass']) {
+      expect(handsNaming(cue(name)), name).toEqual([`hold ${lantern}`]);
+      expect(onList(name), name).toBe(false);
+    }
+    // The spider stands off after its strike: the beat of the strike names both, the strike first.
+    const beats = allBeats(table).filter((b) => (b.cues ?? []).includes(cue('Spider at rest')));
+    expect(beats.length).toBe(1);
+    expect(beats[0].cues).toEqual([cue('Spider strikes'), cue('Spider at rest')]);
+    expect(Object.keys(table.numbers.hitsToFall)).toContain(beats[0].creature);
+    expect(onList('Spider at rest')).toBe(false);
+  });
+
+  it('the cues the list has as not bought stand on the list of cues with no event, each with that reason, and no other does', () => {
+    const notBought = ids.filter((id) => saidOf.get(id)!.startsWith('Not bought'));
+    expect(notBought.length).toBeGreaterThan(0);
+    expect(table.noEvent.filter((n) => n.why.startsWith('not bought')).map((n) => n.cue).sort()).toEqual([...notBought].sort());
+    // Broken: one of them is given a row.
+    expect(proveCuesHaveRows(broken((t) => { allActs(t)[0].cues = [notBought[0]]; }), ids).join('\n')).toContain(`the cue \`${notBought[0]}\` is on the list of cues with no event and is named by`);
+  });
+
+  it('what a cue that exists carries gets no cue of its own: a ring out of its turn, above the water or under it, and the body in the last gap', () => {
+    const wrong = allActs(table).filter((r) => r.turn === 'wrong');
+    expect(wrong.length).toBeGreaterThan(0);
+    const letGo = mechanismsNaming(cue('Wrong order'));
+    expect(letGo.length).toBeGreaterThan(0);
+    for (const r of wrong) expect(letGo.some((m) => m.setOffBy.includes(r.id)), r.id).toBe(true);
+    // And nothing else sets it off: the catches let go for a ring out of its turn only.
+    for (const m of letGo) for (const id of m.setOffBy) expect(wrong.some((r) => r.id === id), id).toBe(true);
+    expect(actsNaming(cue('Wrong order'))).toEqual([]);
+    // One of them is pulled from the state the ring under the surface leaves the walker in.
+    const under = allActs(table).filter((r) => r.turn === 'right')[0].to;
+    expect(wrong.some((r) => r.from === under)).toBe(true);
+    // The body's own sounds, and the lantern's handle, stay sounds that only go with another: no row names them.
+    for (const name of ['Clothes and kit', 'Lantern handle squeaks']) {
+      expect(onList(name), name).toBe(true);
+      expect(cuesNamed(table).has(cue(name)), name).toBe(false);
+    }
   });
 });
