@@ -293,9 +293,9 @@
   "water": {
     "note": "The water: one set of numbers from above and from below (kit/03-METHOD.md, Water).",
     "deepColour": [
-      0.011,
-      0.0095,
-      0.0065
+      0.036,
+      0.026,
+      0.016
     ],
     "deepColourNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. What comes back from under the black water, as a share of the light on it.",
     "fresnelFloor01": 0.02,
@@ -398,7 +398,9 @@
     "underWindowLight": 0.18,
     "underWindowLightNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How bright the window is, as a share of the light that falls on the water.",
     "underMirror01": 0.8,
-    "underMirror01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How bright the underside of the surface is outside the window, where it mirrors the murk, as a share of the murk's own light."
+    "underMirror01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How bright the underside of the surface is outside the window, where it mirrors the murk, as a share of the murk's own light.",
+    "deepSun01": 0.25,
+    "deepSun01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The share of the sun's own light that the deep colour of the water gives back, from 0 to 1; the sky's light it gives back whole. Stained water swallows a beam: at 1 a sunlit stretch of water is as pale as the sun makes it, at 0 the sun shows on the water only as a mirror."
   },
   "dust": {
     "note": "What drifts in a shaft: specks, few. Not drawn yet.",

@@ -98,6 +98,7 @@ uniform vec3 uSunDir;
 uniform vec3 uSunColor;
 uniform vec3 uSkyColor;
 uniform vec3 uDeep;
+uniform float uDeepSun;
 uniform vec3 uWeed;
 uniform vec2 uFresnel;
 uniform vec2 uFade;
@@ -159,8 +160,11 @@ void main() {
     gl_FragColor = vec4(mix(uMurk * uUnder.w, light * uUnder.z, window), 1.0);
     return;
   }
-  // The black water: almost nothing comes back from under it.
-  vec3 col = uDeep * light * (1.0 - fres) + refl * fres;
+  // The black water: almost nothing comes back from under it. Of the sun's own light it gives back a share only
+  // (the look file's): stained water swallows a beam, so a sunlit stretch stays dark, while the sky's light keeps
+  // a shaded stretch seen steeply from going flat black.
+  vec3 deepLit = uSkyColor + uSunColor * (lit * max(uSunDir.y, 0.0) * uDeepSun);
+  vec3 col = uDeep * deepLit * (1.0 - fres) + refl * fres;
   // Duckweed in drifts, with loose specks near a drift.
   float a = texture(tNoise, vec3(vWorld.xz * uWeedShape.x, 0.77)).r;
   float b = texture(tNoise, vec3(vWorld.xz * uWeedShape.y, 0.13)).r;
@@ -743,7 +747,7 @@ export class OutsideLook implements DrawableScene {
         tMirror: { value: null }, tNoise: { value: noise }, tShadow: { value: null }, uShadowMatrix: { value: new THREE.Matrix4() },
         uResolution: { value: new THREE.Vector2(1, 1) }, uTime: { value: 0 }, uSunDir: { value: this.sunDir.clone() },
         uSunColor: { value: vec(sun.colour, sun.strength) }, uSkyColor: { value: vec(sky.colour, sky.strength) },
-        uDeep: { value: vec(w.deepColour) }, uWeed: { value: vec(w.weedColour, w.weedLight) }, uFresnel: { value: new THREE.Vector2(w.fresnelFloor01, w.fresnelPower) },
+        uDeep: { value: vec(w.deepColour) }, uDeepSun: { value: w.deepSun01 }, uWeed: { value: vec(w.weedColour, w.weedLight) }, uFresnel: { value: new THREE.Vector2(w.fresnelFloor01, w.fresnelPower) },
         uFade: { value: new THREE.Vector2(...w.rippleFade) }, uCalm: { value: new THREE.Vector4(1 / w.calmPatchM, w.calmDriftPerSecond, w.calmFloor01, w.calmGain) },
         uBend: { value: new THREE.Vector2(w.rippleBend, w.bendFadePerM) },
         uWeedShape: { value: new THREE.Vector4(1 / w.weedPatchM, 1 / w.weedFineM, w.weedFineShare01, 1 - w.weedCover01) },

@@ -258,3 +258,18 @@ describe('what the fog\'s pass reads of the frame', () => {
     expect(frag.match(/\btDepth\b/g)).toHaveLength(2);
   });
 });
+
+describe('the sun\'s light on the deep of the water', () => {
+  it('is given back by the look file\'s share only, while the sky\'s light is given back whole', () => {
+    expect(look.water.deepSun01).toBeGreaterThanOrEqual(0);
+    expect(look.water.deepSun01).toBeLessThanOrEqual(1);
+    const source = readFileSync(resolve(root, 'src/world/outside.ts'), 'utf8');
+    // The deep colour takes the sky whole and the sun by the share: one line makes that light and one line uses it.
+    expect(source.match(/vec3 deepLit = uSkyColor \+ uSunColor \* \(lit \* max\(uSunDir\.y, 0\.0\) \* uDeepSun\);/g)).toHaveLength(1);
+    expect(source.match(/vec3 col = uDeep \* deepLit \* \(1\.0 - fres\) \+ refl \* fres;/g)).toHaveLength(1);
+    // The deep colour is lit by nothing else, and the share is the look file's number, not a literal.
+    expect(source.match(/uDeep \* /g)).toHaveLength(1);
+    expect(source.match(/uDeepSun: \{ value: w\.deepSun01 \}/g)).toHaveLength(1);
+    expect(source.match(/uDeepSun/g)).toHaveLength(3);
+  });
+});
