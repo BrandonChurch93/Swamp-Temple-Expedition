@@ -500,6 +500,8 @@ export class OutsideLook implements DrawableScene {
   private readonly tiny: THREE.WebGLRenderTarget;
   private mirror: THREE.WebGLRenderTarget | null = null;
   private view: ViewCamera | null = null;
+  /** What the drawer of built models draws, where it was handed in. */
+  private guest: THREE.Object3D | null = null;
   /** The one light group that is drawn alone, or null for all of them. */
   private alone: string | null = null;
   private triangles = 0;
@@ -661,6 +663,44 @@ export class OutsideLook implements DrawableScene {
     }
     set(this.water, new Float32Array(sheets));
     this.triangles = (solid.length + water.length) / 9;
+  }
+
+  /**
+   * Hands the look what the drawer of built models draws: one object that holds every model where it stands.
+   * It stands in the world for every pass (the sun's shadow map, the water's mirror, the picture) and is the
+   * drawer's still: the look adds it and never changes what is in it. Null takes it out again.
+   */
+  setGuest(guest: THREE.Object3D | null): void {
+    if (this.guest) this.world.remove(this.guest);
+    this.guest = guest;
+    if (guest) this.world.add(guest);
+  }
+
+  /**
+   * Dresses a built model as it is placed: each mesh takes the surface of the look that has the name of the
+   * mesh's own material, with the maps that material holds kept under it; it casts and takes the sun's shadow.
+   * A name the look file has no surface for throws, with the names it has.
+   */
+  dressModel(object: THREE.Object3D): void {
+    const made = new Map<string, THREE.MeshStandardMaterial>();
+    // The grain runs along a mesh's tangents; a mesh that has none takes it upward.
+    const dressed = (own: THREE.Material, grain: 'tangent' | 'up'): THREE.MeshStandardMaterial => {
+      const key = `${own.uuid} ${grain}`;
+      let have = made.get(key);
+      if (!have) {
+        have = surfaceMaterial(own.name, this.facts.look, { seed: this.facts.seed, waterY: this.facts.waterY, pass: this.into }, grain, (own as THREE.MeshStandardMaterial).isMeshStandardMaterial ? (own as THREE.MeshStandardMaterial) : null);
+        made.set(key, have);
+      }
+      return have;
+    };
+    object.traverse((o) => {
+      const mesh = o as THREE.Mesh;
+      if (!mesh.isMesh) return;
+      const grain = mesh.geometry.getAttribute('tangent') ? 'tangent' : 'up';
+      mesh.material = Array.isArray(mesh.material) ? mesh.material.map((own) => dressed(own, grain)) : dressed(mesh.material, grain);
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
+    });
   }
 
   /** Sets the camera of a judged view. */

@@ -85,7 +85,7 @@ if (uSfOn > 0.5 && uLookPlain < 0.5) {
   #ifdef USE_COLOR
     vec3 sfMask = vColor.rgb;
   #else
-    vec3 sfMask = vec3(0.0, 0.0, 1.0);
+    vec3 sfMask = vec3(0.0);
   #endif
   sfP += uSfSeed;
   vec3 sfG = normalize(vLookGrain);
@@ -103,30 +103,32 @@ if (uSfOn > 0.5 && uLookPlain < 0.5) {
     sfSeam = 1.0 - smoothstep(0.0, uSfTone.z, min(f, 1.0 - f));
   }
   vec3 sfGp = sfAcross / uSfGrain.y + sfG * (sfAlong / uSfGrain.x + sfPlank * 37.0);
-  float sfN1 = sfFbm(sfGp);
-  float sfFurrow = smoothstep(0.0, uSfTone.x, abs(2.0 * sfFbm(sfGp * 0.5 + 3.7) - 1.0)) * (0.7 + 0.3 * sfN1);
+  // Where a pixel is wider than the grain, the grain goes to its mean: no single bright or dark pixels far off.
+  float sfWide = length(fwidth(vLookWorld));
+  float sfFar = smoothstep(0.25, 1.5, sfWide / uSfGrain.y);
+  float sfN1 = mix(sfFbm(sfGp), 0.5, sfFar);
+  float sfFurrow = mix(smoothstep(0.0, uSfTone.x, abs(2.0 * sfFbm(sfGp * 0.5 + 3.7) - 1.0)) * (0.7 + 0.3 * sfN1), 0.7, sfFar);
   float sfH = mix(sfN1, sfFurrow, uSfGrain.z);
-  float sfFine = sfNoise(sfP / uSfPatch.w);
+  float sfFine = mix(sfNoise(sfP / uSfPatch.w), 0.5, smoothstep(0.35, 1.5, sfWide / uSfPatch.w));
   vec3 sfAlbedo = mix(uSfDark, uSfColour, clamp(sfH * (0.75 + 0.5 * sfFine), 0.0, 1.0)) * (1.0 + uSfTone.y * (sfPlank - 0.5));
   sfAlbedo = mix(sfAlbedo, uSfDark * 0.5, sfSeam);
   float sfRough = uSfMore.w;
   // Lichen: pale specks on what has stood long in the air.
-  float sfLichen = smoothstep(0.6, 0.7, sfFbm(sfP / uSfPatch.z + 17.0)) * uSfMore.z;
+  float sfLichen = smoothstep(0.6, 0.7, sfFbm(sfP / uSfPatch.z + 17.0)) * uSfMore.z * (1.0 - smoothstep(0.1, 0.6, sfWide / uSfPatch.z));
   sfAlbedo = mix(sfAlbedo, uSfLichen * (0.7 + 0.6 * sfFine), sfLichen);
   // Moss: where a face looks up, near the water, and where the model's own mask (red) says so.
   float sfLow = 1.0 - smoothstep(0.0, uSfMossWhere.z, sfOverWater);
-  float sfField = sfFbm(sfP / uSfPatch.x + 31.0) + uSfMossWhere.x * sfN.y + uSfMossWhere.y * sfLow + sfMask.r + uSfMore.y - 1.0;
+  float sfField = sfFbm(sfP / uSfPatch.x + 31.0) + uSfMossWhere.x * sfN.y + uSfMossWhere.y * sfLow + uSfPatch.y * sfMask.r + uSfMore.y - 1.0;
   float sfMoss = smoothstep(uSfMossWhere.w, uSfMossWhere.w + 0.2, sfField) * step(0.001, uSfMore.y + sfMask.r);
   sfAlbedo = mix(sfAlbedo, uSfMoss * (0.45 + 1.1 * sfFine * sfN1), sfMoss);
   sfRough = mix(sfRough, 1.0, sfMoss);
   sfH = mix(sfH, 0.6 + 0.4 * sfFine, sfMoss);
   // Wet: the dark band at the water line, and where the model's own mask (green) says so.
   float sfWet = clamp(1.0 - smoothstep(0.0, uSfWet.x, sfOverWater) + sfMask.g, 0.0, 1.0);
-  sfAlbedo *= (1.0 - uSfWet.y * sfWet) * mix(uSfWet.w, 1.0, sfMask.b);
+  sfAlbedo *= (1.0 - uSfWet.y * sfWet) * (1.0 - uSfWet.w * sfMask.b);
   sfRough = mix(sfRough, uSfWet.z, sfWet * (1.0 - sfMoss));
   // The small relief: the height, bent into the normal, and let go where a pixel is wider than the grain.
-  float sfWide = length(fwidth(vLookWorld));
-  float sfHm = sfH * uSfGrain.w * (1.0 - smoothstep(0.5, 2.0, sfWide / uSfGrain.y)) * (1.0 - sfSeam) - sfSeam * uSfGrain.w;
+  float sfHm = sfH * uSfGrain.w * (1.0 - smoothstep(0.04, 0.3, sfWide / uSfGrain.y)) * (1.0 - sfSeam) - sfSeam * uSfGrain.w;
   normal = sfBump(-vViewPosition, normal, vec2(dFdx(sfHm), dFdy(sfHm)));
   diffuseColor.rgb = sfAlbedo;
   roughnessFactor = sfRough;
@@ -180,7 +182,7 @@ export function surfaceMaterial(name: string | null, look: LookNumbers, facts: S
     uSfMore: { value: n ? new THREE.Vector4(n.seamM, n.moss01, n.lichen01, n.roughness01) : new THREE.Vector4(0, 0, 0, look.standIn.roughness01) },
     uSfMoss: { value: new THREE.Vector3(...s.mossColour) },
     uSfLichen: { value: new THREE.Vector3(...s.lichenColour) },
-    uSfPatch: { value: new THREE.Vector4(s.mossPatchM, 0, s.lichenM, s.fineM) },
+    uSfPatch: { value: new THREE.Vector4(s.mossPatchM, s.mossMask01, s.lichenM, s.fineM) },
     uSfMossWhere: { value: new THREE.Vector4(s.mossUp, s.mossLow, s.mossLowM, s.mossEdge) },
     uSfWet: { value: new THREE.Vector4(s.wetBandM, s.wetDarken01, s.wetRoughness01, s.hollowDarken01) },
     uSfTone: { value: new THREE.Vector4(s.furrowWidth01, s.plankVary01, s.seamWidth01, s.seamFaceSin) },
@@ -189,7 +191,7 @@ export function surfaceMaterial(name: string | null, look: LookNumbers, facts: S
     Object.assign(shader.uniforms, uniforms);
     const grainLine = grain === 'attribute' ? 'vLookGrain = aLookGrain;' : grain === 'tangent' ? 'vLookGrain = normalize(mat3(modelMatrix) * tangent.xyz);' : 'vLookGrain = vec3(0.0, 1.0, 0.0);';
     shader.vertexShader = shader.vertexShader
-      .replace('#include <common>', `#include <common>\nvarying vec3 vLookWorld;\nvarying vec3 vLookGrain;${grain === 'attribute' ? '\nattribute vec3 aLookGrain;' : ''}`)
+      .replace('#include <common>', `#include <common>\nvarying vec3 vLookWorld;\nvarying vec3 vLookGrain;${grain === 'attribute' ? '\nattribute vec3 aLookGrain;' : grain === 'tangent' ? '\n#ifndef USE_TANGENT\nattribute vec4 tangent;\n#endif' : ''}`)
       .replace('#include <project_vertex>', `#include <project_vertex>\nvLookWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;\n${grainLine}`);
     shader.fragmentShader = shader.fragmentShader
       .replace('#include <common>', `#include <common>\n${SURFACE_PARS}`)
