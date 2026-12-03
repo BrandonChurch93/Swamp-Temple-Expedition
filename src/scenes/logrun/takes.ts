@@ -10,7 +10,7 @@ import type { WalkSources } from '../../walk/sources.ts';
 import { buildWalkTable } from '../../walk/table.ts';
 import type { ActRow, WalkTable } from '../../walk/types.ts';
 import type { Reach as SceneReach, ReachOf } from '../reach.ts';
-import { areaOf, creatureWords, kept, drawThings, follow, groundOf, grown, report, slotAt, thingActs, thingsNamed, thingsOf, walkShape, type Mechanism, type Reach, type Seen, type Thing } from './blockout.ts';
+import { areaOf, creatureWords, kept, drawThings, follow, groundOf, grown, report, slotAt, thingActs, thingsNamed, thingsOf, walkShape, withMet, type Mechanism, type Reach, type Seen, type Thing } from './blockout.ts';
 
 /** The words of the acts of gripping, which src/hands/ reports: the ruling's own list, point 1. */
 export const GRIPPING: readonly string[] = ['take', 'stow', 'hold', 'set down', 'pick up', 'let go'];
@@ -113,8 +113,8 @@ export function goneSystem(unit: string, placesOf: (sources: WalkSources, table:
     make: (at) => slotAt(mech, at.world, at.seed, at.table.at),
     step(before, tick) {
       let slot = follow(mech, before, tick.world, tick.table().at);
-      report(tick, takeReaches(slot, tick.world, unit), (_reach, row) => { slot = { ...mech.on(slot, row, tick.world), at: row.to }; });
-      return follow(mech, slot, tick.world, tick.table().at);
+      const met = report(tick, takeReaches(slot, tick.world, unit), (_reach, row) => { slot = { ...mech.on(slot, row, tick.world), at: row.to }; }, before.met);
+      return withMet(follow(mech, slot, tick.world, tick.table().at), met);
     },
     moving: (slot, _tick, world) => ({ shapes: takeShapes(slot, world, unit), waters: [], floors: [] }),
     // A set-back leaves what was cut as it is: what was cut stays cut.
