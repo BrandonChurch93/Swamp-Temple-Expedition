@@ -599,9 +599,12 @@ export class StandInWorld implements DrawableScene {
    * on every load; the loop of a visitor's page does not wait, and draws a model from the frame its file is there.
    */
   async settled(): Promise<void> {
-    if (!this.models) return;
-    await this.models.settled();
-    this.show(this.picture);
+    if (this.models) {
+      await this.models.settled();
+      this.show(this.picture);
+    }
+    // The look's own loads come after: laying the list dressed every loaded model, and a dressing may have started one.
+    await this.look?.settled?.();
   }
 
   /** What stands in the picture, counted from the list it is drawn from. */
@@ -621,7 +624,7 @@ export class StandInWorld implements DrawableScene {
       wordsFilled: this.words ? this.words.filled : 0,
       models: this.picture.things.filter((t) => t.is === 'model').length,
       // The built models as they are drawn: how many the list names, how many are drawn, the files on their way and the files that failed.
-      modelsDrawn: this.models ? this.models.describe() : null,
+      modelsDrawn: this.models ? { ...this.models.describe(), lookWithout: [...(this.look?.without ?? [])] } : null,
       shapesBuilt: this.builtCount,
       passesASample: ['scene'],
       diagnostics: [...STANDIN_VIEWS, ...this.viewsOfLook()],

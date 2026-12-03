@@ -997,7 +997,7 @@ describe('the world on the page', () => {
     // The list names one model, and it is drawn, under the two groups.
     expect(bare.scene.models).toBe(0);
     expect(lit.scene.models).toBe(1);
-    expect(lit.scene.modelsDrawn).toEqual({ named: 1, drawn: 1, loading: 0, failed: [], lightGroups: [far, dome] });
+    expect(lit.scene.modelsDrawn).toEqual({ named: 1, drawn: 1, loading: 0, failed: [], lightGroups: [far, dome], lookWithout: [] });
     expect(lit.record.drawCalls).toBe(bare.record.drawCalls + 1);
     expect(lit.record.triangles).toBe(bare.record.triangles + 2);
     expect(lit.said.filter((line) => !line.includes('silent-world'))).toEqual([]);
@@ -1201,7 +1201,7 @@ describe('the world on the page', () => {
     const { sheetGlb } = await import('./small-world/glb.mjs');
     const { PUBLIC_DIR, MODEL_ENDING } = await import('../../src/core/models.ts');
     const { SMALL_MODEL, MODEL_WORD } = await import('./small-world/small-world.ts');
-    const { LOOK_WORD, LOOK_SEEN, LOOK_VIEW, DRESS } = await import('./small-world/small-look.ts');
+    const { LOOK_WORD, LOOK_SEEN, LOOK_VIEW, DRESS, LOST } = await import('./small-world/small-look.ts');
     const folder = 'models-of-the-tests';
     mkdirSync(join(dirs.light, folder), { recursive: true });
     // The file gives its corners a mask (`COLOR_0`): the look's, never a colour (src/core/draw.ts, BuiltModel).
@@ -1281,6 +1281,16 @@ describe('the world on the page', () => {
     const undressed = await drawn({ [MODEL_WORD.key]: file, [LOOK_WORD.dress]: DRESS.none });
     expect(undressed.scene.modelsDrawn).toMatchObject({ named: 1, drawn: 0, failed: [{ file, why: 'the look does not dress it: no recipe for the material "sheet"' }] });
     expect(undressed.rgb.equals(bare.rgb)).toBe(true);
+    // What the look loads for itself (a sheet it binds to a model) is waited for: a still asked for while such a
+    // load is on its way is drawn when it has ended, and is the still of the look that paints at once.
+    const late = await drawn({ [MODEL_WORD.key]: file, [LOOK_WORD.dress]: DRESS.late });
+    expect(late.rgb.equals(painted.rgb)).toBe(true);
+    expect(late.scene.modelsDrawn.lookWithout).toEqual([]);
+    // A load of the look's that fails: the page shows what the look says it lacks, and the model wears what the look gave it first.
+    const lost = await drawn({ [MODEL_WORD.key]: file, [LOOK_WORD.dress]: DRESS.lost });
+    expect(lost.scene.modelsDrawn).toMatchObject({ named: 1, drawn: 1, failed: [], lookWithout: [LOST] });
+    const [lr, lg] = mean(lost.rgb, sheet);
+    expect(lr).toBeGreaterThan(lg + 100);
     // A light from one place, by its group: the flame in front of the sheet lights it.
     const flame = await drawn({ [MODEL_WORD.key]: file, [LOOK_WORD.point]: group });
     expect(flame.scene.modelsDrawn.lightGroups).toEqual([group]);
