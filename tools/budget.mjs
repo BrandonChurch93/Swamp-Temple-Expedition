@@ -13,6 +13,7 @@ import { hostname } from 'node:os';
 import { relative, resolve } from 'node:path';
 import { readConfig, readFlags, rootPath } from './lib/config.mjs';
 import { drawFrame, loadTake, openShowcase, recordOf, standInTake, writeOut } from './lib/capture.mjs';
+import { mayRecord } from './lib/preset-core.mjs';
 
 const SIZES = [[1280, 720], [2720, 1530], [3840, 2160]];
 const TIERS = ['rough', 'preview', 'film'];
@@ -63,7 +64,8 @@ async function main() {
           result.load = kept.load ?? null;
         } else if (kept) say('budget: the code, the browser or the machine changed since the last run: measuring everything again.');
       }
-      await loadTake(session, standInTake(config));
+      // The budget is measured on the heavy test scene. Were the page to draw the world, its preset would have to be built.
+      await mayRecord(session, await loadTake(session, standInTake(config)), { given: false });
       // The first frame after a load pays for compiling the programs and sending the scene to the graphics side.
       const first = await drawFrame(session, 0);
       if (!result.load || width === SIZES[0][0]) {

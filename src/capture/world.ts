@@ -15,8 +15,15 @@ import type { World } from '../walk/contract.ts';
 export interface WorldSeam<S = unknown, I = unknown> {
   /** The slots of the folders that hand over a drawing. Empty while no folder does: nothing stands in the world yet. */
   readonly drawings: readonly string[];
-  /** True where the state behind a preset's name exists. */
+  /**
+   * Why a preset is not built, in one line; null where it is. A preset is built where the state has a name for it
+   * and a folder hands in what it shows: a floor stands at the place the preset puts the walker.
+   */
+  presetLacks(preset: string): string | null;
+  /** True where the preset is built: `presetLacks` has nothing to say. */
   presetBuilt(preset: string): boolean;
+  /** The presets of the set-back points, by the names the state's own code gives them, in its order. */
+  readonly setBacks: readonly { name: string; what: string }[];
   /** The whole state, from a seed and a preset. */
   make(seed: number, preset: string): S;
   /** One tick: the state after it and what happened in it. It never changes the state it was given. */
@@ -38,6 +45,20 @@ export interface WrittenInput {
 }
 
 const found = import.meta.glob<{ drawing?: FolderDrawing }>(['../scenes/*/draw.ts', '../creatures/*/draw.ts', '../hands/draw.ts'], { eager: true });
+
+/** The two scenes a page can stand on: the world, and the heavy test scene. */
+export type SceneName = 'world' | 'testscene';
+
+/**
+ * Which scene a page draws when its address names none. A visitor's page (live and autopilot) draws the world
+ * once a folder hands in a drawing, and the heavy test scene while none does: an empty world is nothing to
+ * open a page on. Capture and probe keep the heavy test scene, which is what the checks measure, until the
+ * address asks for the world.
+ */
+export function sceneByDefault(mode: string, seam: { drawings: readonly unknown[] } | null): SceneName {
+  const visitor = mode === 'live' || mode === 'autopilot';
+  return visitor && seam !== null && seam.drawings.length > 0 ? 'world' : 'testscene';
+}
 
 /** Every folder's drawing, in the order of their paths, which is the same on every machine. */
 export function gatherDrawings(files: Record<string, { drawing?: FolderDrawing }> = found): FolderDrawing[] {

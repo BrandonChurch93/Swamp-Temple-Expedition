@@ -1,0 +1,497 @@
+// The spider's grey rig: its numbers (the config's `creatures.spider.build` and world/layout.json), its slot in the
+// one state, and its pose at a tick as a function of that slot and the tick alone. The system (./system.ts) steps
+// the slot; the drawing (./draw.ts) and the checks (./rig.test.ts) read the same pose, so what is checked is what
+// is drawn. Nothing here reads a clock or draws a chance.
+//
+// The gait is driven by the ground and the target, not by a loop (kit/03-METHOD.md, The creatures): a foot stays
+// where it was planted until its place under the body has moved away from it, then it steps to that place, and
+// each leg is solved from its hip to its foot.
+import type { Quat, Vec3, World } from '../../walk/contract.ts';
+import { floorAt } from '../../walk/state.ts';
+import { add, bodyTurn, distFlat, ease, facing, headingOf, mix, mix3, quatAbout, quatTimes, solveLeg, sub, turned, type LegSolved } from '../math.ts';
+import { actOf, areaOf, beatOf, buildOf, creatureOf, numberOf, numbersOf, pointsOf } from '../table.ts';
+
+/** The spider's key in `creatures` of the config: the name of its system and of its slot. */
+export const SPIDER = 'spider';
+
+/** The pairs of legs a side: four, from the front to the back. */
+export const PAIRS = 4;
+/** The two sides: 0 is the left (-x of the body), 1 the right. */
+export const SIDES = 2;
+/** The front pairs that are raised to rear, to strike and to flinch. */
+export const RAISED_PAIRS = 2;
+
+export type SpiderAction = 'webs' | 'drop' | 'land' | 'come' | 'rear' | 'strike' | 'standOff' | 'flinch' | 'hurt' | 'fall' | 'fallen';
+
+/** How the body is carried off its standing place: the offsets an action leaves, kept so that the next action starts from them. */
+export interface Carry {
+  /** Metres ahead of the body's place, along its heading. */
+  aheadM: number;
+  /** Metres above its standing height. */
+  upM: number;
+  pitchDeg: number;
+  rollDeg: number;
+  /** For each pair of legs: how far its feet are lifted off their planted places toward `held` (0 planted, 1 held). */
+  lift: number[];
+  /** For each pair: where its right foot is held, in the body's own frame; the left foot mirrors it. */
+  held: Vec3[];
+}
+
+/** A foot: where it is planted; and, while it steps, where from, where to and since which tick (`began` is -1 while planted). */
+export interface Foot { p: Vec3; from: Vec3; to: Vec3; began: number }
+
+/** The spider's part of the one state. Plain data. */
+export interface SpiderSlot {
+  action: SpiderAction;
+  /** The tick at which the action began. */
+  since: number;
+  /** The carry at the tick the action began: the action leads on from it. */
+  from: Carry;
+  /** The tick at which it drops out of the webs after a set-back; -1 where no drop is set. */
+  dropAt: number;
+  /** True for a rear the spider began by itself, after it stood off and no hit came. */
+  own: boolean;
+  /** True for a strike that gets the walker if he is in reach as it lands. */
+  catches: boolean;
+  /** The body's standing place: the middle of the body, and its heading. */
+  body: { p: Vec3; yawDeg: number };
+  /** How far it has come up the hall from where it landed, in metres. */
+  cameM: number;
+  /** The eight feet: the left side's four from the front to the back, then the right side's. */
+  feet: Foot[];
+  /** True while the hand with the machete swings within the hit's reach, and while the lantern is held up to it as it stands reared: an act is reported as that begins. */
+  near: boolean;
+  lit: boolean;
+  /** Where the middle of the machete's blade was at the tick before, to tell a swing from a blade that rests; null while no hand held it. */
+  blade: Vec3 | null;
+}
+
+/** The spider's numbers: the config's and world/layout.json's, read once for a world. */
+export interface SpiderNumbers {
+  unit: string;
+  /** The size of the body: across, high, long. */
+  body: Vec3;
+  /** The middle of the body where it hangs in the webs, where it lands, and at its place in the fight. */
+  webs: Vec3;
+  landed: Vec3;
+  fight: Vec3;
+  /** The walker's place in the fight, and how far the two places are apart. */
+  walkerFight: Vec3;
+  fightGapM: number;
+  /** The floor of the hall, and the height of the middle of the body above it as it stands. */
+  floorY: number;
+  standM: number;
+  /** The heading up the hall, from where it lands to its place in the fight; and how far that is. */
+  upHallDeg: number;
+  travelM: number;
+  hips: Vec3[];
+  homes: Vec3[];
+  upperM: number;
+  lowerM: number;
+  legThickM: number;
+  thoraxLength01: number;
+  fang: Vec3;
+  stepTicks: number;
+  stepLiftM: number;
+  stepTriggerM: number;
+  stepLead01: number;
+  stepForcedReach01: number;
+  comeSpeedMps: number;
+  turnDegPerSecond: number;
+  dropTicks: number;
+  hangLiftM: number;
+  hangIn01: number;
+  landTicks: number;
+  landDipM: number;
+  rearTicks: number;
+  rearRiseTicks: number;
+  rearPitchDeg: number;
+  rearLiftM: number;
+  rearFeet: Vec3[];
+  strikeTicks: number;
+  strikeOutTicks: number;
+  strikeHoldTicks: number;
+  strikeLungeM: number;
+  strikePitchDeg: number;
+  strikeFeet: Vec3[];
+  strikeReachM: number;
+  standOffLowerM: number;
+  standOffTicks: number;
+  hitReachM: number;
+  hitSwingMps: number;
+  hurtTicks: number;
+  hurtBackM: number;
+  hurtPitchDeg: number;
+  flinchTicks: number;
+  flinchBackM: number;
+  flinchFeet: Vec3[];
+  lightReachM: number;
+  lightHeightM: number;
+  fallTicks: number;
+  fallRollDeg: number;
+  fallFeet: Vec3[];
+  /** The table's own names for what starts each action. */
+  states: { webs: string; rears: string; opening: string; fallen: string };
+  /** The two acts of the table that are done to the spider, which its system reports: the row's id, its words, and the tools it asks for in a hand. */
+  hit: { act: string; verb: string; thing: string; tools: string[] };
+  light: { act: string; verb: string; thing: string; tools: string[] };
+  /** The first words of the lines of `does`, by the action each starts. */
+  setBackWhat: string;
+  setBackPoint: Vec3;
+}
+
+/** The first words of the spider's lines in `does` of the config, by which the table and this folder find them. */
+export const SPIDER_DOES = { drops: 'drops', comes: 'comes', rears: 'rears', strikes: 'strikes', standsOff: 'stands off', flinches: 'flinches', falls: 'falls' } as const;
+
+const fail = (what: string): never => { throw new Error(`The spider: ${what}`); };
+const v3 = (p: readonly number[] | undefined, what: string): Vec3 => (p && p.length === 3 ? [p[0], p[1], p[2]] : fail(`${what} is not a point of three numbers in world/layout.json.`));
+
+const made = new WeakMap<World, SpiderNumbers>();
+
+/** The spider's numbers for a world. Every one of them comes from the config or from world/layout.json. */
+export function spiderNumbers(world: World): SpiderNumbers {
+  const kept = made.get(world);
+  if (kept) return kept;
+  const { config, layout } = world.sources;
+  const creature = creatureOf(world, SPIDER);
+  const b = buildOf(world, SPIDER);
+  const n = (key: string): number => numberOf(b, SPIDER, key);
+  const ticks = (key: string): number => Math.max(1, Math.round(n(key) * config.clock.tickHz));
+  const areaId = areaOf(world, SPIDER);
+  const area = layout.areas.find((a) => a.id === areaId) ?? fail(`world/layout.json has no area \`${areaId}\`.`);
+  const solids = area.solids.filter((s) => s.moves && s.travel !== undefined && s.size !== undefined);
+  if (solids.length !== 1) fail(`area ${area.id} of world/layout.json has ${solids.length} solids that move and travel; the spider is the one.`);
+  const body = v3(solids[0].size, 'the size of the spider');
+  const webs = v3(solids[0].centre, 'the centre of the spider');
+  const travel = v3(solids[0].travel, 'the travel of the spider');
+  const landed: Vec3 = [webs[0], webs[1] + travel[1], webs[2]];
+  const fight = add(webs, travel);
+  const floorY = (area as unknown as { floor_y?: number }).floor_y;
+  if (typeof floorY !== 'number') fail(`area ${area.id} of world/layout.json has no floor_y.`);
+  const row = world.table.areas.flatMap((a) => a.setBacks).find((r) => r.area === area.id) ?? fail(`the table has no set-back in area ${area.id}.`);
+  const point = v3(row.point, 'the set-back point of the spider');
+  const at = area.path.findIndex((p) => distFlat(v3(p.p, 'a point of the path'), point) === 0);
+  const walkerFight = at >= 0 && area.path[at + 1] ? v3(area.path[at + 1].p, 'the walker\'s place in the fight') : fail('the path of the hall has no point after the cut webs: the walker\'s place in the fight.');
+  const standM = landed[1] - (floorY as number);
+  const angles = numbersOf(b, SPIDER, 'legAnglesDegrees', PAIRS);
+  const spanM = n('legSpanM');
+  const hipM = n('hipRadiusM');
+  const around = (radiusM: number, y: number): Vec3[] => {
+    const out: Vec3[] = [];
+    for (let side = 0; side < SIDES; side += 1) for (const a of angles) {
+      const r = (a * Math.PI) / 180;
+      out.push([(side === 0 ? -1 : 1) * Math.sin(r) * radiusM, y, -Math.cos(r) * radiusM]);
+    }
+    return out;
+  };
+  const homes = around(spanM / 2, -standM);
+  const curlIn = n('fallCurlIn01');
+  const strikes = beatOf(world, SPIDER, SPIDER_DOES.strikes);
+  const flinches = beatOf(world, SPIDER, SPIDER_DOES.flinches);
+  const stepBack = 'act' in strikes.on ? actOf(world, strikes.on.act) : fail('the beat of the strike hangs on no act of the table.');
+  const lightAct = 'act' in flinches.on ? actOf(world, flinches.on.act) : fail('the beat of the flinch hangs on no act of the table.');
+  const hitAct = world.table.areas.flatMap((a) => a.acts).find((a) => a.hits === SPIDER) ?? fail('the table has no act that hits the spider.');
+  const stateOf = (starts: string): string => { const beat = beatOf(world, SPIDER, starts); return 'state' in beat.on ? beat.on.state : fail(`the beat "${starts}" hangs on no state of the table.`); };
+  const standOff = beatOf(world, SPIDER, SPIDER_DOES.standsOff);
+  if (standOff.lastsSeconds === undefined) fail('the table gives the stand-off no length.');
+  const numbers: SpiderNumbers = {
+    unit: creature.unit,
+    body, webs, landed, fight, walkerFight,
+    fightGapM: distFlat(fight, walkerFight),
+    floorY: floorY as number,
+    standM,
+    upHallDeg: headingOf(fight[0] - landed[0], fight[2] - landed[2]),
+    travelM: distFlat(fight, landed),
+    hips: around(hipM, 0),
+    homes,
+    upperM: n('upperLegM'),
+    lowerM: n('lowerLegM'),
+    legThickM: n('legThickM'),
+    thoraxLength01: n('thoraxLength01'),
+    fang: v3(numbersOf(b, SPIDER, 'fangM', 3), 'fangM'),
+    stepTicks: ticks('stepSeconds'),
+    stepLiftM: n('stepLiftM'),
+    stepTriggerM: n('stepTriggerM'),
+    stepLead01: n('stepLead01'),
+    stepForcedReach01: n('stepForcedReach01'),
+    comeSpeedMps: n('comeSpeedMps'),
+    turnDegPerSecond: n('turnDegreesPerSecond'),
+    dropTicks: ticks('dropSeconds'),
+    hangLiftM: n('hangLiftM'),
+    hangIn01: n('hangIn01'),
+    landTicks: ticks('landSeconds'),
+    landDipM: n('landDipM'),
+    rearTicks: ticks('rearSeconds'),
+    rearRiseTicks: ticks('rearRiseSeconds'),
+    rearPitchDeg: n('rearPitchDegrees'),
+    rearLiftM: n('rearLiftM'),
+    rearFeet: pointsOf(b, SPIDER, 'rearFeetM', RAISED_PAIRS),
+    strikeTicks: ticks('strikeSeconds'),
+    strikeOutTicks: ticks('strikeOutSeconds'),
+    strikeHoldTicks: ticks('strikeHoldSeconds'),
+    strikeLungeM: n('strikeLungeM'),
+    strikePitchDeg: n('strikePitchDegrees'),
+    strikeFeet: pointsOf(b, SPIDER, 'strikeFeetM', RAISED_PAIRS),
+    strikeReachM: n('strikeReachM'),
+    standOffLowerM: n('standOffLowerM'),
+    standOffTicks: Math.round((standOff.lastsSeconds as number) * config.clock.tickHz),
+    hitReachM: n('hitReachM'),
+    hitSwingMps: n('hitSwingMps'),
+    hurtTicks: ticks('hurtSeconds'),
+    hurtBackM: n('hurtBackM'),
+    hurtPitchDeg: n('hurtPitchDegrees'),
+    flinchTicks: ticks('flinchSeconds'),
+    flinchBackM: n('flinchBackM'),
+    flinchFeet: pointsOf(b, SPIDER, 'flinchFeetM', RAISED_PAIRS),
+    lightReachM: n('lightReachM'),
+    lightHeightM: n('lightHeightM'),
+    fallTicks: ticks('fallSeconds'),
+    fallRollDeg: n('fallRollDegrees'),
+    fallFeet: homes.slice(PAIRS).map((h): Vec3 => [h[0] * curlIn, n('fallCurlUpM'), h[2] * curlIn]),
+    states: { webs: stateOf(SPIDER_DOES.drops), rears: stateOf(SPIDER_DOES.rears), opening: stepBack.to, fallen: stateOf(SPIDER_DOES.falls) },
+    hit: { act: hitAct.id, verb: hitAct.verb, thing: hitAct.thing ?? fail('the hit names no thing.'), tools: hitAct.needs?.inHand ?? [] },
+    light: { act: lightAct.id, verb: lightAct.verb, thing: lightAct.thing ?? fail('the light names no thing.'), tools: lightAct.needs?.inHand ?? [] },
+    setBackWhat: row.what,
+    setBackPoint: point,
+  };
+  if (numbers.strikeOutTicks + numbers.strikeHoldTicks >= numbers.strikeTicks) fail('creatures.spider.build: the strike\'s way out and its hold are to be shorter than the strike.');
+  if (numbers.rearRiseTicks > numbers.rearTicks) fail('creatures.spider.build: the rise is to be no longer than the rear.');
+  made.set(world, numbers);
+  return numbers;
+}
+
+/** No carry: the body stands at its place, every foot planted. */
+export function noCarry(n: SpiderNumbers): Carry {
+  return { aheadM: 0, upM: 0, pitchDeg: 0, rollDeg: 0, lift: new Array<number>(PAIRS).fill(0), held: n.homes.slice(PAIRS).map((h): Vec3 => [h[0], h[1], h[2]]) };
+}
+
+function blend(a: Carry, b: Carry, k: number): Carry {
+  return {
+    aheadM: mix(a.aheadM, b.aheadM, k), upM: mix(a.upM, b.upM, k), pitchDeg: mix(a.pitchDeg, b.pitchDeg, k), rollDeg: mix(a.rollDeg, b.rollDeg, k),
+    lift: a.lift.map((x, i) => mix(x, b.lift[i], k)),
+    held: a.held.map((x, i) => mix3(x, b.held[i], k)),
+  };
+}
+
+/** A carry with the front pairs held at the given places and the rest planted. */
+function frontHeld(n: SpiderNumbers, feet: Vec3[], rest: Omit<Carry, 'lift' | 'held'>): Carry {
+  const base = noCarry(n);
+  return { ...rest, lift: base.lift.map((_, i) => (i < RAISED_PAIRS ? 1 : 0)), held: base.held.map((h, i) => (i < RAISED_PAIRS ? feet[i] : h)) };
+}
+
+/** The carry of the body at a tick: where the action that runs has brought it from the carry it began with. */
+export function carryAt(slot: SpiderSlot, tick: number, n: SpiderNumbers): Carry {
+  const t = Math.max(0, tick - slot.since);
+  const low: Carry = { ...noCarry(n), upM: -n.standOffLowerM };
+  switch (slot.action) {
+    case 'webs':
+      return { ...noCarry(n), upM: n.webs[1] - n.landed[1] };
+    case 'drop': {
+      const k = Math.min(1, t / n.dropTicks);
+      return { ...noCarry(n), upM: (n.webs[1] - n.landed[1]) * (1 - k * k) };
+    }
+    case 'land': {
+      const k = Math.min(1, t / n.landTicks);
+      return { ...noCarry(n), upM: -n.landDipM * Math.sin(Math.PI * k) };
+    }
+    case 'come':
+      return blend(slot.from, noCarry(n), ease(t / n.rearRiseTicks));
+    case 'rear':
+      return blend(slot.from, frontHeld(n, n.rearFeet, { aheadM: 0, upM: n.rearLiftM, pitchDeg: n.rearPitchDeg, rollDeg: 0 }), ease(t / n.rearRiseTicks));
+    case 'strike': {
+      const far = frontHeld(n, n.strikeFeet, { aheadM: n.strikeLungeM, upM: -n.standOffLowerM, pitchDeg: n.strikePitchDeg, rollDeg: 0 });
+      const held = n.strikeOutTicks + n.strikeHoldTicks;
+      if (t <= held) return blend(slot.from, far, ease(t / n.strikeOutTicks));
+      return blend(far, { ...low, held: far.held }, ease((t - held) / (n.strikeTicks - held)));
+    }
+    case 'standOff':
+      return blend(slot.from, low, ease(t / n.rearRiseTicks));
+    case 'hurt': {
+      const k = Math.min(1, t / n.hurtTicks);
+      const c = blend(slot.from, { ...low, held: slot.from.held }, ease(2 * k));
+      const knock = Math.sin(Math.PI * k);
+      return { ...c, aheadM: c.aheadM - n.hurtBackM * knock, pitchDeg: c.pitchDeg + n.hurtPitchDeg * knock };
+    }
+    case 'flinch': {
+      const cower = frontHeld(n, n.flinchFeet, { aheadM: -n.flinchBackM, upM: -n.standOffLowerM, pitchDeg: 0, rollDeg: 0 });
+      // A sharp began: it is in the cower as fast as a strike snaps out, and holds it.
+      return blend(slot.from, cower, ease(t / n.strikeOutTicks));
+    }
+    case 'fall':
+    case 'fallen': {
+      const down: Carry = { aheadM: 0, upM: n.body[1] / 2 - n.standM, pitchDeg: 0, rollDeg: n.fallRollDeg, lift: new Array<number>(PAIRS).fill(1), held: n.fallFeet };
+      return slot.action === 'fallen' ? down : blend(slot.from, down, ease(t / n.fallTicks));
+    }
+  }
+}
+
+/** The floor under a point: the walk's ground where a folder has handed one in there, the hall's own height otherwise. */
+export function floorUnder(world: World, n: SpiderNumbers, x: number, z: number): number {
+  return floorAt(world.ground, x, z) ?? n.floorY;
+}
+
+/** Where a foot's place under the body is, on the floor, for a body that stands at `p` with a heading. */
+export function homeOf(world: World, n: SpiderNumbers, body: { p: Vec3; yawDeg: number }, leg: number): Vec3 {
+  const h = turned(bodyTurn(body.yawDeg, 0, 0), n.homes[leg]);
+  const x = body.p[0] + h[0];
+  const z = body.p[2] + h[2];
+  return [x, floorUnder(world, n, x, z), z];
+}
+
+/** Where a foot of the gait is at a tick: planted, or on the arc of its step. */
+export function gaitFoot(foot: Foot, tick: number, n: SpiderNumbers): Vec3 {
+  if (foot.began < 0) return foot.p;
+  const k = Math.min(1, Math.max(0, (tick - foot.began) / n.stepTicks));
+  const at = mix3(foot.from, foot.to, ease(k));
+  return [at[0], at[1] + n.stepLiftM * Math.sin(Math.PI * k), at[2]];
+}
+
+/** One leg as it stands at a tick. */
+export interface LegPose extends LegSolved {
+  hip: Vec3;
+  /** Where the foot is asked to be. */
+  foot: Vec3;
+  /** True while the foot bears on the floor: it may not slide then. */
+  planted: boolean;
+}
+
+/** The spider as it stands at a tick. */
+export interface SpiderPose {
+  /** The middle of the body, and its turn. */
+  p: Vec3;
+  q: Quat;
+  yawDeg: number;
+  carry: Carry;
+  legs: LegPose[];
+}
+
+/** A box of the body in the body's own frame: its piece, its size and its middle. */
+export interface OwnBox { piece: string; size: Vec3; at: Vec3 }
+
+/** The body in two boxes, in its own frame: the front piece and the abdomen, along the body's own z (ahead is less than nothing). */
+export function bodyBoxes(n: SpiderNumbers): OwnBox[] {
+  const [across, high, long] = n.body;
+  const front = long * n.thoraxLength01;
+  return [
+    { piece: 'thorax', size: [across * (1 - n.thoraxLength01), high * (1 - n.thoraxLength01), front], at: [0, 0, -(long - front) / 2] },
+    { piece: 'abdomen', size: [across, high, long - front], at: [0, 0, front / 2] },
+  ];
+}
+
+/** How deep a point of the body's own frame lies inside the body's boxes, each grown by `grownM`: nothing or less where it is outside them all. */
+export function insideBodyM(boxes: readonly OwnBox[], own: Vec3, grownM: number): number {
+  let deep = -Infinity;
+  for (const box of boxes) deep = Math.max(deep, Math.min(...box.size.map((size, axis) => size / 2 + grownM - Math.abs(own[axis] - box.at[axis]))));
+  return deep;
+}
+
+/** The corners of a box, from its middle: the rig's own. */
+export const CORNERS: Vec3[] = [-1, 1].flatMap((x) => [-1, 1].flatMap((y) => [-1, 1].map((z): Vec3 => [x / 2, y / 2, z / 2])));
+/** Into how many pieces a lower leg is cut where it is measured against the body, and how often a foot in the air is moved out of it: the rig's own. */
+const LEG_PIECES = 8;
+const CLEAR_TRIES = 8;
+
+/** The pose at a tick: a function of the slot, the tick and the world, and of nothing else. */
+export function spiderPose(slot: SpiderSlot, tick: number, world: World): SpiderPose {
+  const n = spiderNumbers(world);
+  const carry = carryAt(slot, tick, n);
+  const q = bodyTurn(slot.body.yawDeg, carry.pitchDeg, carry.rollDeg);
+  const back: Quat = [-q[0], -q[1], -q[2], q[3]];
+  const boxes = bodyBoxes(n);
+  let p = add(add(slot.body.p, [0, carry.upM, 0]), [facing(slot.body.yawDeg)[0] * carry.aheadM, 0, facing(slot.body.yawDeg)[2] * carry.aheadM]);
+  const inAir = slot.action === 'webs' || slot.action === 'drop';
+  // On the floor the body lies on it, never in it: as it pitches or rolls, its lowest corner carries it.
+  if (!inAir) {
+    let under = 0;
+    for (const box of boxes) for (const c of CORNERS) {
+      const at = add(p, turned(q, [box.at[0] + c[0] * box.size[0], box.at[1] + c[1] * box.size[1], box.at[2] + c[2] * box.size[2]]));
+      under = Math.max(under, floorUnder(world, n, at[0], at[2]) - at[1]);
+    }
+    if (under > 0) p = add(p, [0, under, 0]);
+  }
+  // In the webs and in the drop the feet hang under the body: drawn up and in, and let down to the floor as it lands.
+  const let01 = slot.action === 'drop' ? ease((tick - slot.since) / n.dropTicks) : 0;
+  const legs: LegPose[] = [];
+  for (let leg = 0; leg < SIDES * PAIRS; leg += 1) {
+    const pair = leg % PAIRS;
+    const side = leg < PAIRS ? -1 : 1;
+    const hip = add(p, turned(q, n.hips[leg]));
+    // The knee is held up and out to the side, also when the body rears; as the body rolls down in its fall the knees fold up over it.
+    const folded = n.fallRollDeg === 0 ? 0 : Math.min(1, Math.abs(carry.rollDeg / n.fallRollDeg));
+    const out = turned(bodyTurn(slot.body.yawDeg, 0, 0), [side * (1 - folded), 1, 0]);
+    const g = inAir ? null : gaitFoot(slot.feet[leg], tick, n);
+    const lift = carry.lift[pair];
+    if (g && lift <= 0) {
+      legs.push({ hip, foot: g, planted: slot.feet[leg].began < 0, ...solveLeg(hip, g, n.upperM, n.lowerM, out) });
+      continue;
+    }
+    // A foot in the air: where the pose asks it, moved out to its own side by `outM` of the body's own frame.
+    const footAt = (outM: number): Vec3 => {
+      if (!g) {
+        const home = n.homes[leg];
+        const inK = mix(n.hangIn01, 1, let01);
+        return add(p, turned(q, [home[0] * inK + side * outM, home[1] + n.hangLiftM * (1 - let01), home[2] * inK]));
+      }
+      const held = carry.held[pair];
+      const at = add(mix3(g, add(p, turned(q, [side * Math.abs(held[0]), held[1], held[2]])), lift), turned(q, [side * outM, 0, 0]));
+      // A foot that is carried is carried over the floor, never through it: as the body rolls down, the feet of its low side come to lie on the floor.
+      return [at[0], Math.max(at[1], floorUnder(world, n, at[0], at[2])), at[2]];
+    };
+    // No leg goes into the spider's own body: a foot in the air whose lower leg would lie in it is moved out until the leg is clear.
+    let outM = 0;
+    let foot = footAt(outM);
+    let solved = solveLeg(hip, foot, n.upperM, n.lowerM, out);
+    for (let i = 0; i < CLEAR_TRIES; i += 1) {
+      let deep = -Infinity;
+      for (let k = 0; k <= LEG_PIECES; k += 1) deep = Math.max(deep, insideBodyM(boxes, turned(back, sub(mix3(solved.knee, solved.tip, k / LEG_PIECES), p)), n.legThickM / 2));
+      if (deep <= 0) break;
+      outM += deep + n.legThickM / 2;
+      foot = footAt(outM);
+      solved = solveLeg(hip, foot, n.upperM, n.lowerM, out);
+    }
+    legs.push({ hip, foot, planted: false, ...solved });
+  }
+  return { p, q, yawDeg: slot.body.yawDeg, carry, legs };
+}
+
+/** A fang at a pose: its side, its middle and its turn. */
+export interface FangPose { side: number; p: Vec3; q: Quat }
+
+/**
+ * The two fangs at a pose: hung under the front of the body, so that they show to the walker when it rears, and
+ * folded ahead about where they hang by as much as the floor asks, so that they never lie in it.
+ */
+export function fangsOf(pose: SpiderPose, n: SpiderNumbers, world: World): FangPose[] {
+  const thorax = bodyBoxes(n)[0];
+  const [thick, long, deep] = n.fang;
+  // The body's own up and its own back, as high as each stands in the world.
+  const up = turned(pose.q, [0, 1, 0])[1];
+  const behind = turned(pose.q, [0, 0, 1])[1];
+  const out: FangPose[] = [];
+  for (let side = 0; side < SIDES; side += 1) {
+    const hung = add(pose.p, turned(pose.q, [(side === 0 ? -1 : 1) * thick * 2, -thorax.size[1] / 2, -(n.body[2] - deep) / 2]));
+    // The room under where it hangs, less the fang's own thickness, as a part of its length.
+    const room = Math.max(0, hung[1] - floorUnder(world, n, hung[0], hung[2]) - (thick + deep) / 2) / long;
+    const foldDeg = up <= room ? 0 : ((Math.atan2(behind, up) + Math.acos(Math.min(1, room / Math.hypot(up, behind)))) * 180) / Math.PI;
+    const q = quatTimes(pose.q, quatAbout('x', foldDeg));
+    out.push({ side, p: add(hung, turned(q, [0, -long / 2, 0])), q });
+  }
+  return out;
+}
+
+/** The slot of a spider that stands whole at a place with every foot planted under it. */
+export function standing(world: World, action: SpiderAction, tick: number, body: { p: Vec3; yawDeg: number }, cameM: number): SpiderSlot {
+  const n = spiderNumbers(world);
+  const feet: Foot[] = [];
+  for (let leg = 0; leg < SIDES * PAIRS; leg += 1) {
+    const home = homeOf(world, n, body, leg);
+    feet.push({ p: home, from: home, to: home, began: -1 });
+  }
+  return { action, since: tick, from: noCarry(n), dropAt: -1, own: false, catches: false, body: { p: [body.p[0], body.p[1], body.p[2]], yawDeg: body.yawDeg }, cameM, feet, near: false, lit: false, blade: null };
+}
+
+/** The way from one point to another on the floor, as a heading; the fallback where they are the same. */
+export function headingTo(from: Vec3, to: Vec3, fallback: number): number {
+  const d = sub(to, from);
+  return Math.hypot(d[0], d[2]) > 0 ? headingOf(d[0], d[2]) : fallback;
+}

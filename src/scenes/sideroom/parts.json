@@ -1,0 +1,317 @@
+{
+  "unit": "sideroom",
+  "parts": [
+    {
+      "id": "sideroom.side-passage-step-up-1",
+      "name": "Side passage step up 1",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/sideroom/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "sideroom.side-passage-step-up-2",
+      "name": "Side passage step up 2",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/sideroom/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "sideroom.side-passage-step-up-3",
+      "name": "Side passage step up 3",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/sideroom/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "sideroom.side-passage-step-up-4",
+      "name": "Side passage step up 4",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/sideroom/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "sideroom.side-passage-step-up-5",
+      "name": "Side passage step up 5",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/sideroom/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "sideroom.side-passage-step-up-6",
+      "name": "Side passage step up 6",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/sideroom/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "sideroom.side-passage-floor-wet-end",
+      "name": "Side passage floor, wet end",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/sideroom/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "sideroom.side-passage-landing",
+      "name": "Side passage landing",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/sideroom/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "sideroom.side-passage-wall-north",
+      "name": "Side passage wall, north",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/sideroom/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "sideroom.side-passage-wall-south",
+      "name": "Side passage wall, south",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/sideroom/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "sideroom.side-passage-roof",
+      "name": "Side passage roof",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/sideroom/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "sideroom.water-in-the-side-passage",
+      "name": "Water in the side passage",
+      "method": "Water",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/sideroom/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "sideroom.cell-floor",
+      "name": "Cell floor",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/sideroom/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "sideroom.cell-back-wall",
+      "name": "Cell back wall",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/sideroom/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "sideroom.cell-wall-left-of-the-camera",
+      "name": "Cell wall, left of the camera",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/sideroom/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "sideroom.cell-wall-right-of-the-camera",
+      "name": "Cell wall, right of the camera",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/sideroom/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "sideroom.jamb-left-of-the-camera",
+      "name": "Jamb, left of the camera",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/sideroom/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "sideroom.jamb-right-of-the-camera",
+      "name": "Jamb, right of the camera",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/sideroom/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "sideroom.cell-roof-main",
+      "name": "Cell roof, main",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/sideroom/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "sideroom.cell-roof-edge",
+      "name": "Cell roof, edge",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/sideroom/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "sideroom.skeleton-sitting-against-the-back-wall",
+      "name": "Skeleton sitting against the back wall",
+      "method": "Scenery from the pictures",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/sideroom/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "sideroom.bedroll",
+      "name": "Bedroll",
+      "method": "Scenery from the pictures",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/sideroom/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "sideroom.raised-slab",
+      "name": "Raised slab",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/sideroom/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "sideroom.journal-on-the-raised-slab",
+      "name": "Journal on the raised slab",
+      "method": "Hero things",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/sideroom/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "sideroom.rusted-lantern-on-its-side",
+      "name": "Rusted lantern on its side",
+      "method": "Scenery from the pictures",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/sideroom/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "sideroom.cans-mug-and-candle-stub",
+      "name": "Cans, mug and candle stub",
+      "method": "Scenery from the pictures",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/sideroom/draw.ts"
+        ]
+      }
+    }
+  ]
+}

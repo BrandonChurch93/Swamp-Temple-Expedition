@@ -11,6 +11,7 @@ import { readFileSync } from 'node:fs';
 import { relative, resolve } from 'node:path';
 import { readConfig, readFlags, rootPath } from './lib/config.mjs';
 import { drawFrame, loadTake, openShowcase, recordOf, sha256, standInTake, writeOut } from './lib/capture.mjs';
+import { mayRecord } from './lib/preset-core.mjs';
 
 async function main() {
   const { flags } = readFlags();
@@ -22,6 +23,8 @@ async function main() {
   const frames = String(flags.frames ?? '0,45,90').split(',').map((s) => Number(s.trim()));
   if (frames.length < 2 || frames.some((f) => !Number.isInteger(f) || f < 0)) throw new Error('--frames is a list of two or more whole numbers, such as 0,45,90.');
   const take = typeof flags.take === 'string' ? JSON.parse(readFileSync(resolve(flags.take), 'utf8')) : standInTake(config);
+  // A take that was given asks for a place: its frames are drawn only where the page says its preset is built.
+  const given = typeof flags.take === 'string';
   const outDir = rootPath('out', 'work', 'determinism');
   const draws = [];
   const problems = [];
@@ -38,7 +41,7 @@ async function main() {
     const session = await openShowcase({ mode: 'capture', width, height, tier });
     try {
       record = recordOf(session, {});
-      takeIds.push((await loadTake(session, take)).id);
+      takeIds.push((await mayRecord(session, await loadTake(session, take), { given })).id);
       for (const index of frames) {
         const d = await drawFrame(session, index);
         draws.push({ how: 'in a run', process: 1, index, sha256: d.sha256, pixelSha256: d.pixelSha256, seconds: +d.seconds.toFixed(3), png: d.png });
@@ -59,7 +62,7 @@ async function main() {
     processNumber += 1;
     const session = await openShowcase({ mode: 'capture', width, height, tier });
     try {
-      takeIds.push((await loadTake(session, take)).id);
+      takeIds.push((await mayRecord(session, await loadTake(session, take), { given })).id);
       const d = await drawFrame(session, index);
       draws.push({ how: 'alone', process: processNumber, index, sha256: d.sha256, pixelSha256: d.pixelSha256, seconds: +d.seconds.toFixed(3), png: d.png });
       say(`  process ${processNumber}, alone:         frame ${index}  ${d.sha256}  ${d.seconds.toFixed(2)} s`);

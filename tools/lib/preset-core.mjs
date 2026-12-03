@@ -1,0 +1,100 @@
+// Whether a tool may record the take a page has just loaded.
+// (The lead's ruling of Dec 3, 2026, 2:49 AM MT, item 3: no tool records an empty or half-built place as
+// if it were the place asked for.)
+//
+// The page says of every take whether its preset is built: `presetBuilt`, with `presetLacks` (one line, or
+// null) beside it, in what loadTake() answers. A place is asked for
+//   - where the take was given to the tool (the file of --take or of --walk), and
+//   - where the page draws the world (info().world.drawn): the walker stands at the take's preset there.
+// In both the tool records only where the page says the preset is built. Where the tool loads its own
+// stand-in take into a page that draws the heavy test scene, no place is asked for and none is claimed:
+// the frames are the heavy test scene's, and their record says so.
+//
+// (The lead's ruling 4 of Dec 3, 2026, 3:29 AM MT, point 3.) A built preset is still not the place asked for
+// where, after the take is loaded, a hand stands exactly at the head: the eyes are then inside the hands and
+// what they hold, and nothing of the place shows. The page says where the head and each hand are in state();
+// a hand at exactly the head's point is a fact read from it, with no threshold. The tool refuses there as it
+// does for a preset that is not built.
+
+/** The refusal of a tool: the preset the take names is not built. `lacks` is the page's own line. */
+export class PresetNotBuilt extends Error {
+  constructor({ preset, lacks }) {
+    super(`the preset "${preset}" is not built, so nothing is drawn or recorded of it. ${lacks}`);
+    this.name = 'PresetNotBuilt';
+    this.preset = preset;
+    this.lacks = lacks;
+  }
+}
+
+/** The refusal of a tool: after the take is loaded a hand stands exactly at the head and hides the place. */
+export class HandsAtHead extends Error {
+  constructor({ preset, hands, at, said = true }) {
+    super(said
+      ? `the hands stand at the head and hide the place, so nothing is drawn or recorded of the preset "${preset}". After the take is loaded the page gives ${hands.length === 1 ? `the hand "${hands[0]}"` : `the hands ${hands.map((h) => `"${h}"`).join(' and ')}`} exactly the head's point (${at.join(', ')}).`
+      : `the page does not say where the head and the hands are once the take is loaded, so nothing is drawn or recorded of the preset "${preset}": the hands may stand at the head and hide the place.`);
+    this.name = 'HandsAtHead';
+    this.preset = preset;
+    this.hands = hands;
+    this.at = at;
+  }
+}
+
+/**
+ * What the page's state() says of the hands once a take is loaded.
+ * Returns null where every hand stands somewhere else than the head, { hands: [names], at: the head's point }
+ * where one or more stand exactly at it, and { hands: [], at: null, said: false } where the state names no
+ * head, no hand, or a point that is not three numbers.
+ */
+export function handsAnswer(state) {
+  const walker = state && typeof state === 'object' ? state.walker : null;
+  const point = (p) => (Array.isArray(p) && p.length === 3 && p.every((n) => Number.isFinite(n)) ? p : null);
+  const head = point(walker?.head?.p);
+  const hands = walker?.hands && typeof walker.hands === 'object' ? Object.entries(walker.hands) : [];
+  if (!head || hands.length === 0 || hands.some(([, hand]) => !point(hand?.p))) return { hands: [], at: null, said: false };
+  const atHead = hands.filter(([, hand]) => hand.p.every((n, i) => n === head[i])).map(([name]) => name);
+  return atHead.length ? { hands: atHead, at: [...head], said: true } : null;
+}
+
+/** How the door reads the page's state: the page's own state(), asked once the take is loaded. */
+export const pageState = (session) => session.page.evaluate(() => window.showcase.state());
+
+/** Said where the page answers that a preset is not built and gives no line of why. */
+export const NO_LINE = {
+  world: 'The page gives no line of what it lacks: its build is older than presetLacks, and says of no preset whether a floor is under it.',
+  testscene: 'The page does not draw the world, so the walker stands at no preset.',
+};
+
+/**
+ * What the page's answer means for the tool.
+ *   world   info().world of the page ({ drawn, ... }), or null where the page says nothing of it
+ *   loaded  what loadTake() answered
+ *   given   true where the take was given to the tool; false for the tool's own stand-in take
+ * Returns { asked, refuse: null | { preset, lacks }, records: 'preset' | 'testscene' | null }.
+ */
+export function presetAnswer({ world = null, loaded = null, given = false } = {}) {
+  const drawsWorld = Boolean(world && typeof world === 'object' && world.drawn === true);
+  const asked = given === true || drawsWorld;
+  const preset = loaded && typeof loaded.preset === 'string' ? loaded.preset : null;
+  if (!asked) return { asked, refuse: null, records: 'testscene' };
+  // Built is a plain yes with a plain "lacks nothing" beside it. A page that gives no `presetLacks` at all is older
+  // than that answer: its yes meant only that the walk makes a state there, floor or no floor, and is not taken.
+  if (loaded && loaded.presetBuilt === true && Object.hasOwn(loaded, 'presetLacks') && loaded.presetLacks === null) return { asked, refuse: null, records: 'preset' };
+  const said = loaded && typeof loaded.presetLacks === 'string' ? loaded.presetLacks.trim() : '';
+  return { asked, refuse: { preset, lacks: said || (drawsWorld ? NO_LINE.world : NO_LINE.testscene) }, records: null };
+}
+
+/**
+ * The door every tool takes between loading a take and drawing its first frame.
+ * Gives `loaded` where the tool may record. Throws PresetNotBuilt where the preset is not built, and
+ * HandsAtHead where a place is asked for and a hand stands exactly at the head (or the page does not say).
+ * `stateOf` reads the page's state; it is asked only where a place is asked for and its preset is built.
+ */
+export async function mayRecord(session, loaded, { given = false, stateOf = pageState } = {}) {
+  const answer = presetAnswer({ world: session?.info?.world ?? null, loaded, given });
+  if (answer.refuse) throw new PresetNotBuilt(answer.refuse);
+  if (answer.records === 'preset') {
+    const hidden = handsAnswer(await stateOf(session));
+    if (hidden) throw new HandsAtHead({ preset: loaded.preset, ...hidden });
+  }
+  return loaded;
+}

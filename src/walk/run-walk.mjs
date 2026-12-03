@@ -1,5 +1,7 @@
 // npm run walk -- --inputs <file>: plays a list of inputs through the world with no drawing and reports the
 // state it ended in and how long the take ran, into out/work/walk/ (kit/05-ARCHITECTURE.md, The helper commands).
+// Beside the report it writes the take (its preset, seed and inputs, as loadTake of the page takes them, src/capture/interface.ts) and
+// the tick at which the walker first enters each area: <list>.take.json.
 //   --inputs <file>   the list to play (src/walk/inputs.ts has the format)
 //   --test-list       writes the list of the walk's own test world into out/work/walk/ and plays it there
 //   --test-world      plays the list on the test world, whatever the other folders hand in
@@ -28,7 +30,8 @@ try {
   const run = module.runWalk(root, file, Boolean(flags['test-list'] || flags['test-world']));
   const out = writeJson(resolve(folder, run.name), { record: makeRecord('walk', { inputs: file }), ...run.report });
   for (const line of run.lines) console.log(line);
-  console.log(`walk: report in ${relative(root, out)}.`);
+  const take = writeJson(resolve(folder, run.takeName), { record: makeRecord('walk', { inputs: file }), ...run.take });
+  console.log(`walk: report in ${relative(root, out)}; take and areas in ${relative(root, take)}.`);
 } catch (fault) {
   console.error(`walk: ${fault instanceof Error ? fault.message : fault}`);
   process.exit(1);

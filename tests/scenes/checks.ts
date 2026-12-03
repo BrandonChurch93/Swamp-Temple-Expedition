@@ -1,0 +1,290 @@
+// What every unit's test of src/scenes/ checks, written once (the far units' tests may use it as it stands).
+// Everything is read by code: the layout, the config, the table, the drawing.
+import { existsSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { faultsOf, standInsOf, type DrawList, type FolderDrawing, type StandIn } from '../../src/core/draw.ts';
+import { Stream } from '../../src/core/random.ts';
+import { areaOf, buildOf, partOf, roleOf } from '../../src/scenes/area.ts';
+import { systems } from '../../src/scenes/systems.ts';
+import type { TickEvent, TickInputs, Vec3, World, WorldState } from '../../src/walk/contract.ts';
+import { headingOf, turned } from '../../src/walk/geometry.ts';
+import { readWalkSources } from '../../src/walk/sources-node.ts';
+import { makeState, makeWorld, stepState, stillInputs } from '../../src/walk/state.ts';
+import { startWalk, step } from '../../src/walk/step.ts';
+import { allStates, outlineOf } from '../../src/walk/table.ts';
+import type { Walker } from '../../src/walk/types.ts';
+
+export const ROOT = resolve(__dirname, '..', '..');
+export const sources = readWalkSources(ROOT);
+export const world: World = makeWorld(sources, systems);
+export const SEED = sources.config.seed;
+
+const drawings = import.meta.glob<{ drawing: FolderDrawing }>('../../src/scenes/*/draw.ts', { eager: true });
+
+/** The drawing of a unit's folder. */
+export function drawingOf(unit: string): FolderDrawing {
+  const path = Object.keys(drawings).find((p) => p.endsWith(`/${unit}/draw.ts`));
+  if (!path) throw new Error(`no draw.ts of ${unit}`);
+  return drawings[path].drawing;
+}
+
+/** What a unit draws as a state stands. */
+export const drawn = (unit: string, state: WorldState): DrawList => drawingOf(unit).draw(state.slots[unit], state.tick, world);
+
+/** The table's walker in a state, reached by the acts of the route's outline from the start. */
+export function tableIn(stateId: string): Walker {
+  let walker = startWalk(world.table, SEED).walker;
+  if (walker.at === stateId) return walker;
+  for (const input of outlineOf(world.table)) {
+    const r = step(world.table, walker, input);
+    if (!r.ok) throw new Error(`the outline stops at ${walker.at}: ${r.why}`);
+    walker = r.walker;
+    if (walker.at === stateId) return walker;
+  }
+  throw new Error(`the outline never stands in ${stateId}`);
+}
+
+/** The table's walker just before the outline of the route does an act (by the id of its row): what he holds is as that act needs it. */
+export function tableBefore(actId: string): Walker {
+  let walker = startWalk(world.table, SEED).walker;
+  for (const input of outlineOf(world.table)) {
+    const r = step(world.table, walker, input);
+    if (!r.ok) throw new Error(`the outline stops at ${walker.at}: ${r.why}`);
+    if (r.act === actId) return walker;
+    walker = r.walker;
+  }
+  throw new Error(`the outline never does ${actId}`);
+}
+
+/** The states of a unit that the outline of the route stands in, in its order. */
+export function statesOnTheWay(unit: string): string[] {
+  const ids = new Set(allStates(world.table).filter((s) => s.unit === unit).map((s) => s.id));
+  const out: string[] = [];
+  let walker = startWalk(world.table, SEED).walker;
+  if (ids.has(walker.at)) out.push(walker.at);
+  for (const input of outlineOf(world.table)) {
+    walker = step(world.table, walker, input).walker;
+    if (ids.has(walker.at) && !out.includes(walker.at)) out.push(walker.at);
+  }
+  return out;
+}
+
+/** The whole state at a preset's place, with the table in a state of its own and every slot made to fit it. */
+export function stateIn(preset: string, stateId: string | Walker, of: World = world): WorldState {
+  const base = makeState(of, SEED, preset);
+  const table = typeof stateId === 'string' ? tableIn(stateId) : stateId;
+  const walker = { ...base.walker, table };
+  const slots: WorldState['slots'] = {};
+  for (const s of of.systems) slots[s.name] = s.make({ world: of, seed: SEED, preset, table, walker, stream: (part?: string) => new Stream(SEED, `${s.name}/test/${part ?? ''}`) });
+  return { ...base, walker, slots };
+}
+
+/** One tick with given inputs; the events are added to `events`. */
+export function tick(state: WorldState, inputs: TickInputs, events: TickEvent[] = [], of: World = world): WorldState {
+  const stepped = stepState(of, state, inputs);
+  ticksOf.set(events, [...(ticksOf.get(events) ?? []), events.length]);
+  events.push(...stepped.events);
+  return stepped.state;
+}
+
+const turnTo = (from: number, to: number): number => ((((to - from) % 360) + 540) % 360) - 180;
+
+/** Walks toward a point of the plan, a tick at a time, until the feet are within `nearM` of it or the ticks are over. */
+export function walkTo(state: WorldState, target: readonly number[], options: { nearM?: number; maxTicks?: number; events?: TickEvent[]; of?: World } = {}): WorldState {
+  const of = options.of ?? world;
+  const nearM = options.nearM ?? 0.05;
+  let now = state;
+  for (let i = 0; i < (options.maxTicks ?? 6000); i++) {
+    const dx = target[0] - now.walker.feet[0];
+    const dz = target[2] - now.walker.feet[2];
+    const far = Math.hypot(dx, dz);
+    if (far <= nearM) return now;
+    const stride = of.sources.config.walk.wadeSpeedMps * of.tickSeconds;
+    const inputs: TickInputs = { ...stillInputs(of), turnDeg: turnTo(now.walker.rig.yawDeg, headingOf(dx, dz)), move: { forward: Math.min(1, far / stride), right: 0, run: false } };
+    now = tick(now, inputs, options.events, of);
+  }
+  return now;
+}
+
+/** How far the feet are from a point, seen from above. */
+export const farFrom = (state: WorldState, p: readonly number[]): number => Math.hypot(state.walker.feet[0] - p[0], state.walker.feet[2] - p[2]);
+
+/** The inputs of a walker who stands still with a hand at a point of the world (the hand's pose is given in the rig's frame). */
+export function handAt(state: WorldState, hand: 'main' | 'other', p: readonly number[], inputs: TickInputs = stillInputs(world)): TickInputs {
+  const [x, z] = turned(p[0] - state.walker.rig.p[0], p[2] - state.walker.rig.p[2], -state.walker.rig.yawDeg);
+  const at: Vec3 = [x, p[1] - state.walker.rig.p[1], z];
+  return { ...inputs, hands: { ...inputs.hands, [hand]: { p: at, q: inputs.hands[hand].q } } };
+}
+
+const near = (a: number, b: number) => Math.abs(a - b) < 1e-9;
+
+/** The faults of a unit's drawing against the layout: every thing of its area, at its size and place, under its part id. */
+export function layoutFaults(unit: string, list: DrawList): string[] {
+  const faults = faultsOf(list, Object.keys(sources.config.units));
+  const build = buildOf(sources, unit);
+  const things = standInsOf(list);
+  for (const thing of list) if (thing.is !== 'standin' || thing.unit !== unit || thing.standIn !== true) faults.push(`a thing of the list is no stand-in of ${unit}`);
+  for (const solid of areaOf(sources, unit).solids) {
+    if (build.others.includes(solid.name)) continue;
+    // A thing that moves and that the unit names as its own (its vines, its door) has no role among the still things.
+    const role = solid.moves && Object.values(build.things).includes(solid.name) ? 'solids' : roleOf(sources, unit, solid.kind);
+    const found = things.filter((t) => t.part === partOf(unit, solid.name) && t.piece === undefined);
+    if (role === 'notDrawn') { if (found.length) faults.push(`"${solid.name}" is drawn and its kind is not`); continue; }
+    if (found.length !== 1) { faults.push(`"${solid.name}" is drawn ${found.length} times`); continue; }
+    const [t] = found as [StandIn];
+    const size = solid.size as number[];
+    const turn = solid.turn_y_deg ?? 0;
+    const half = (turn * Math.PI) / 360;
+    if (!near(t.pose.q[1], Math.sin(half)) || !near(t.pose.q[3], Math.cos(half)) || !near(t.pose.q[0], 0) || !near(t.pose.q[2], 0)) faults.push(`"${solid.name}" is not turned as the layout turns it`);
+    if (t.shape.kind === 'water') {
+      const xs = t.shape.outline.map((p) => p[0]);
+      const zs = t.shape.outline.map((p) => p[1]);
+      if (role !== 'waters') faults.push(`"${solid.name}" is drawn as water and is none`);
+      if (!near(Math.max(...xs) - Math.min(...xs), size[0]) || !near(Math.max(...zs) - Math.min(...zs), size[2]) || !near(Math.max(...xs) + Math.min(...xs), 0) || !near(Math.max(...zs) + Math.min(...zs), 0)) faults.push(`"${solid.name}" has not the layout's size`);
+      if (!near(t.pose.p[0], solid.centre[0]) || !near(t.pose.p[1], solid.centre[1] + size[1] / 2) || !near(t.pose.p[2], solid.centre[2])) faults.push(`"${solid.name}" is not at the layout's place`);
+      continue;
+    }
+    if (role === 'waters') faults.push(`"${solid.name}" is water and is not drawn as water`);
+    if (t.shape.kind !== 'box' && t.shape.kind !== 'cylinder') { faults.push(`"${solid.name}" is neither a box nor a cylinder`); continue; }
+    if ((solid.shape === 'cylinder') !== (t.shape.kind === 'cylinder') || (t.shape.kind === 'cylinder' && t.shape.axis !== (solid.axis ?? 'y'))) faults.push(`"${solid.name}" has not the layout's shape`);
+    if (![0, 1, 2].every((k) => near(t.shape.kind === 'water' ? 0 : (t.shape as { size: Vec3 }).size[k], size[k]))) faults.push(`"${solid.name}" has not the layout's size`);
+    if (![0, 1, 2].every((k) => near(t.pose.p[k], solid.centre[k]))) faults.push(`"${solid.name}" is not at the layout's place`);
+  }
+  return faults;
+}
+
+interface PartsFile { unit: string; parts: { id: string; name: string; method: string; state: string; madeOf: { by: string; files: string[] } }[] }
+
+/** The faults of a unit's parts.json against the format, the kit's headings and what the unit draws. */
+export function partsFaults(unit: string, lists: readonly DrawList[]): string[] {
+  const faults: string[] = [];
+  const file = JSON.parse(readFileSync(resolve(ROOT, 'src', 'scenes', unit, 'parts.json'), 'utf8')) as PartsFile;
+  const headings = new Set([...readFileSync(resolve(ROOT, 'kit', '03-METHOD.md'), 'utf8').matchAll(/^#{2,3} (.+)$/gm)].map((m) => m[1].trim()));
+  if (file.unit !== unit) faults.push(`its unit is ${file.unit}`);
+  const ids = file.parts.map((p) => p.id);
+  if (new Set(ids).size !== ids.length) faults.push('an id stands twice');
+  for (const p of file.parts) {
+    if (/\s/.test(p.id) || !p.id.startsWith(`${unit}.`)) faults.push(`the id "${p.id}" has a space or is not the unit's`);
+    if (!headings.has(p.method)) faults.push(`${p.id}: "${p.method}" is no heading of kit/03-METHOD.md`);
+    if (p.state !== 'stand-in' || p.madeOf.by !== 'stand-in') faults.push(`${p.id} is not a stand-in`);
+    if (p.madeOf.files.length === 0 || !p.madeOf.files.every((f) => existsSync(resolve(ROOT, f)))) faults.push(`${p.id}: a file it is made of is not there`);
+    if (!p.name) faults.push(`${p.id} has no name`);
+  }
+  const drawnParts = new Set(lists.flatMap((list) => standInsOf(list).map((t) => t.part)));
+  for (const id of ids) if (!drawnParts.has(id)) faults.push(`${id} is in parts.json and is never drawn`);
+  for (const part of drawnParts) if (!ids.includes(part)) faults.push(`${part} is drawn and is not in parts.json`);
+  return faults;
+}
+
+const ticksOf = new WeakMap<TickEvent[], number[]>();
+
+/**
+ * The acts of the table that a list of events reports, by the id of their rows: one for each act in each tick
+ * (an act hands on several events under its id; the ticks are kept as `tick` below adds them). An act that is
+ * refused is not among them: `refusedIn` has those.
+ */
+export function actsIn(events: TickEvent[]): string[] {
+  const starts = ticksOf.get(events) ?? [0];
+  const out: string[] = [];
+  starts.forEach((from, i) => {
+    const seen = new Set<string>();
+    for (const e of events.slice(from, starts[i + 1] ?? events.length)) if (e.kind === 'table' && e.act !== undefined && !seen.has(e.act)) { seen.add(e.act); out.push(e.act); }
+  });
+  return out;
+}
+
+/** The acts that were asked of the table and refused. */
+export const refusedIn = (events: readonly TickEvent[]): TickEvent[] => events.filter((e) => e.kind === 'refused');
+
+// ---- The vines that are cut (src/scenes/cut.ts) ----
+import { cutBuildOf, cutRow, fallTicks, type CutSlot } from '../../src/scenes/cut.ts';
+import { reachAt } from '../../src/scenes/reach.ts';
+import { shapeOf, thingOf } from '../../src/scenes/area.ts';
+import { movingOf } from '../../src/walk/state.ts';
+
+/** Every state the outline of the route stands in, in its order. */
+export function wayStates(): string[] {
+  const out: string[] = [];
+  let walker = startWalk(world.table, SEED).walker;
+  out.push(walker.at);
+  for (const input of outlineOf(world.table)) {
+    walker = step(world.table, walker, input).walker;
+    if (!out.includes(walker.at)) out.push(walker.at);
+  }
+  return out;
+}
+
+/**
+ * The faults of a unit's vines against the table, at every state the route stands in: whole, solid, within reach
+ * and drawn as the layout's one box in every state before the cut; cut, no solid, out of reach and drawn in
+ * pieces in every state from the cut on. `slotOf` gives the vines' part of the unit's slot.
+ */
+export function cutFaults(unit: string, slotOf: (slot: unknown) => CutSlot): string[] {
+  const faults: string[] = [];
+  const { row } = cutRow(world, unit);
+  const way = wayStates();
+  const from = way.indexOf(row.to);
+  if (from < 0) return [`the route never stands in ${row.to}`];
+  const vines = thingOf(sources, unit, 'cut');
+  const part = partOf(unit, vines.name);
+  way.forEach((stateId, i) => {
+    const state = stateIn(unit, stateId);
+    const wanted = i >= from;
+    const slot = slotOf(state.slots[unit]);
+    if (slot.cut !== wanted) faults.push(`${stateId}: the slot says cut is ${slot.cut}`);
+    const solid = movingOf(world, state).filter((m) => m.system === unit).flatMap((m) => m.moving.shapes).filter((s) => s.id === part && s.solid);
+    if ((solid.length === 1) === wanted) faults.push(`${stateId}: ${solid.length} solid shapes of the vines`);
+    if (solid.length === 1 && JSON.stringify(solid[0].shape) !== JSON.stringify(shapeOf(vines))) faults.push(`${stateId}: the solid is not the layout's box`);
+    const reach = reachAt(world, state).filter((r) => r.unit === unit && r.part === part);
+    if ((reach.length === 1) === wanted) faults.push(`${stateId}: ${reach.length} reach shapes of the vines`);
+    const things = standInsOf(drawn(unit, state)).filter((t) => t.part === part);
+    const whole = things.length === 1 && things[0].piece === undefined;
+    const pieces = things.length === cutBuildOf(sources, unit).pieces && things.every((t) => t.piece !== undefined);
+    if (wanted ? !pieces : !whole) faults.push(`${stateId}: the vines are drawn as ${things.length} things`);
+    // Fallen: every piece lies no higher than the vines stood.
+    if (wanted && !things.every((t) => t.pose.p[1] < vines.centre[1])) faults.push(`${stateId}: a cut piece has not fallen`);
+  });
+  return faults;
+}
+
+/** Swings of a hand through a unit's vines, from a state: each swing is a fast move within reach and a tick of rest. */
+export function swing(state: WorldState, unit: string, hand: 'main' | 'other', swings: number, events: TickEvent[] = []): WorldState {
+  const c = thingOf(sources, unit, 'cut').centre;
+  const ends: Vec3[] = [[c[0] - 0.3, c[1] - 0.2, c[2] + 0.3], [c[0] + 0.3, c[1] - 0.6, c[2] + 0.3]];
+  let now = state;
+  for (let i = 0; i < swings; i++) {
+    now = tick(now, handAt(now, hand, ends[i % 2]), events);
+    now = tick(now, handAt(now, hand, ends[i % 2]), events);
+  }
+  return now;
+}
+
+/** The hand the config gives the blade of a unit's cut. */
+export function bladeHand(unit: string): 'main' | 'other' {
+  const tool = cutRow(world, unit).row.needs?.inHand?.[0] as string;
+  return sources.config.hands.items[tool].hand as 'main' | 'other';
+}
+
+export { fallTicks };
+
+/**
+ * The faults of the floors along path points: from a state, the walker is steered to each point in turn, and at
+ * each one the feet are at the point and no further from its height than a step's rise.
+ */
+export function pathFaults(state: WorldState, points: readonly (readonly number[])[], events: TickEvent[] = []): string[] {
+  const faults: string[] = [];
+  const rise = sources.config.walk.build.stepRiseM;
+  let now = state;
+  for (const p of points) {
+    now = walkTo(now, p, { events });
+    if (farFrom(now, p) > 0.06) faults.push(`the walker does not reach ${p.join(', ')}: he stands at ${now.walker.feet.map((v) => v.toFixed(2)).join(', ')}`);
+    else if (Math.abs(now.walker.feet[1] - p[1]) > rise + 1e-9) faults.push(`at ${p.join(', ')} the feet are at the height ${now.walker.feet[1].toFixed(3)}`);
+  }
+  return faults;
+}
+
+/** The path points of a unit's area. */
+export const pathOf = (unit: string): number[][] => areaOf(sources, unit).path.map((at) => at.p);
+
+/** The last state of a unit that the route stands in. */
+export const lastStateOf = (unit: string): string => statesOnTheWay(unit).slice(-1)[0];

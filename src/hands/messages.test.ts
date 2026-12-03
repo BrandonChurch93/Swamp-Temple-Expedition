@@ -1,0 +1,229 @@
+// The pick-up messages by state (kit/08-BUILD-ORDER.md, Phase 2, step 4, the pick-up messages test): what each
+// says, where it floats, when it shows and when it goes. The letters are the engine's; here every message is its
+// words, its place and whether it shows. Each test here fails on a broken copy of what it guards.
+import { describe, expect, it } from 'vitest';
+import type { Pose, Vec3 } from '../walk/contract.ts';
+import type { ToolRow } from '../walk/types.ts';
+import { wordsPlace } from '../walk/words.ts';
+import { HAND_NAMES, buildOf, letterHeightOf, type HandName } from './numbers.ts';
+import { apart, foundPose, gripPoint, sizeOf, topOfThing } from './places.ts';
+import { lineLengthM, shutWay, wordsOf, type FarWords, type Message } from './messages.ts';
+import { Walk, sources, ticksUntil, withLetterHeight } from './testing.ts';
+
+const items = sources.config.messages.items as readonly { thing: string; take: string; dropped: string; leftBehind: string }[];
+const later = sources.config.messages.neededLater as readonly { thing: string; dropped: string }[];
+const toolOf = (w: Walk, id: string): ToolRow => w.world.table.tools.find((t) => t.id === id) as ToolRow;
+const carried = (w: Walk): ToolRow[] => w.world.table.tools.filter((t) => t.mustCarry);
+const dock = (w: Walk): Walk => w.to(carried(w)[0].foundIn);
+const gripOf = (w: Walk, id: string): Vec3 => gripPoint(w.world, toolOf(w, id), w.hands.things[id].pose as Pose);
+const grip = (w: Walk, hand: HandName, id: string): Walk => w.tick({ [hand]: { at: gripOf(w, id), closed: true } });
+const away = (w: Walk, alongM = 1): Vec3 => [w.state.walker.feet[0], w.state.walker.feet[1] + buildOf(w.world).reachM * 2, w.state.walker.feet[2] - alongM];
+/** A hand takes a thing at the dock and lets it down on the floor beside the walker. */
+const letDown = (w: Walk, hand: HandName, id: string): Walk => grip(w, hand, id).tick({ [hand]: { at: away(w) } }).tick({ [hand]: { closed: false } });
+/** A hand takes a thing at the dock and lets it go where no floor is. */
+const letFall = (w: Walk, hand: HandName, id: string): Walk => {
+  grip(w, hand, id);
+  const feet = w.state.walker.feet;
+  return w.tick({ [hand]: { at: [feet[0] + sources.config.walk.bodyWidthM * 20, feet[1] + 1, feet[2]] } }).tick({ [hand]: { closed: false } });
+};
+const shown = (w: Walk): Message[] => w.hands.messages.filter((m) => m.showing);
+const message = (w: Walk, id: string): Message => w.hands.messages.find((m) => m.id === id) as Message;
+/** A letter height for the tests that run before the engine's key is in the config: a length the config holds, not the engine's number. */
+const testLetterM = sources.config.walk.bodyWidthM / 10;
+
+describe('the words that tell the walker to take a thing', () => {
+  it('say what the config says, show from the start at their thing, and go when a hand takes it', () => {
+    const w = new Walk();
+    expect(items.length).toBeGreaterThan(0);
+    for (const item of items) {
+      const m = message(w, `${item.thing}.take`);
+      const tool = toolOf(w, item.thing);
+      const pose = foundPose(w.world, tool);
+      expect(m.text).toBe(item.take);
+      expect(m.showing).toBe(true);
+      // Near its thing: above a thing that stands, beside one that hangs.
+      const at = m.at as Vec3;
+      if (m.floats === 'above') {
+        expect([at[0], at[2]]).toEqual([pose.p[0], pose.p[2]]);
+        expect(at[1]).toBeCloseTo(topOfThing(w.world, tool, pose) + buildOf(w.world).wordsAboveM, 9);
+      } else {
+        expect(m.floats).toBe('beside');
+        expect(at[1]).toBe(pose.p[1]);
+        expect(Math.hypot(at[0] - pose.p[0], at[2] - pose.p[2])).toBeCloseTo(sizeOf(w.world, tool)[0] / 2 + buildOf(w.world).wordsBesideM, 9);
+      }
+    }
+    // The things found later on the way get no words to take them.
+    for (const item of later) expect(w.hands.messages.some((m) => m.id === `${item.thing}.take`)).toBe(false);
+    expect(shown(w).map((m) => m.id).sort()).toEqual(items.map((i) => `${i.thing}.take`).sort());
+    dock(w);
+    expect(shown(w).length).toBe(items.length);
+    for (const [i, item] of items.entries()) {
+      grip(w, HAND_NAMES[i], item.thing);
+      expect(message(w, `${item.thing}.take`).showing).toBe(false);
+      expect(shown(w).map((m) => m.id).sort()).toEqual(items.slice(i + 1).map((x) => `${x.thing}.take`).sort());
+    }
+    // Put away and held again, they stay gone.
+    w.wait(3);
+    expect(shown(w)).toEqual([]);
+  });
+
+  it('lie across no thing the walker must take: not their own, not another', () => {
+    const w = new Walk({ sources: withLetterHeight(testLetterM) });
+    const letterM = letterHeightOf(w.world) as number;
+    expect(letterM).toBe(testLetterM);
+    const taking = shown(w);
+    expect(taking.length).toBe(items.length);
+    for (const m of taking) {
+      const half = lineLengthM(w.world, m.text) / 2;
+      expect(half).toBeGreaterThan(0);
+      const at = m.at as Vec3;
+      for (const tool of carried(w)) {
+        const pose = foundPose(w.world, tool);
+        const size = sizeOf(w.world, tool);
+        // The engine turns the line to the walker about its middle: whichever way it is turned, it stays inside
+        // a round of half its length. The thing is crossed where that round meets it at the height of the letters.
+        const top = topOfThing(w.world, tool, pose);
+        const low = Math.min(pose.p[1] - size[1] / 2, top - size[1], top - size[2]);
+        const sameHeight = at[1] + letterM / 2 > low && at[1] - letterM / 2 < top;
+        const reach = half + Math.max(size[0], size[1]) / 2;
+        const near = Math.hypot(at[0] - pose.p[0], at[2] - pose.p[2]) < reach;
+        expect(sameHeight && near, `${m.id} across the ${tool.name}`).toBe(false);
+      }
+    }
+  });
+});
+
+describe('the words for a thing that was let go', () => {
+  it('show above it once it has lain for messages.dropSeconds, stay while it lies, and go when a hand picks it up', () => {
+    const w = dock(new Walk());
+    const tool = carried(w)[0];
+    const item = items.find((i) => i.thing === tool.id) as (typeof items)[number];
+    letDown(w, 'main', tool.id);
+    expect(w.table.tools[tool.id]).toBe('down');
+    const id = `${tool.id}.dropped`;
+    const after = ticksUntil(w.world, w.world.table.numbers.dropSeconds);
+    for (let i = 0; i < after - 1; i += 1) {
+      w.wait(1);
+      expect(message(w, id).showing, `tick ${i + 1} of ${after}`).toBe(false);
+    }
+    w.wait(1);
+    const m = message(w, id);
+    expect(m.showing).toBe(true);
+    expect(m.text).toBe(item.dropped);
+    expect(m.floats).toBe('above');
+    const lies = w.hands.things[tool.id].pose as Pose;
+    expect(m.at).toEqual([lies.p[0], topOfThing(w.world, tool, lies) + buildOf(w.world).wordsAboveM, lies.p[2]]);
+    // A walker who stands by it gets the words above it and no second line.
+    expect(shown(w).filter((x) => x.thing === tool.id).map((x) => x.id)).toEqual([id]);
+    w.wait(after);
+    expect(message(w, id).showing).toBe(true);
+    expect(message(w, id).at).toEqual(m.at);
+    w.tick({ main: { at: gripOf(w, tool.id), closed: true } });
+    expect(w.table.tools[tool.id]).toBe('hand');
+    expect(shown(w).filter((x) => x.thing === tool.id)).toEqual([]);
+    // Let down again, the count starts again.
+    w.tick({ main: { at: away(w) } }).tick({ main: { closed: false } }).wait(after - 1);
+    expect(message(w, id).showing).toBe(false);
+    w.wait(1);
+    expect(message(w, id).showing).toBe(true);
+  });
+
+  it('show once more at reading distance for a walker who went past messages.dropFarM, stand still in the world, go, and do not come again', () => {
+    const w = dock(new Walk());
+    const tool = carried(w)[0];
+    letDown(w, 'main', tool.id);
+    w.wait(ticksUntil(w.world, w.world.table.numbers.dropSeconds));
+    const id = `${tool.id}.dropped`;
+    expect(message(w, id).showing).toBe(true);
+    const numbers = w.world.table.numbers;
+    const lies = (w.hands.things[tool.id].pose as Pose).p;
+    const eyeY = w.state.walker.head.p[1];
+    const eyesAt = (awayM: number): Vec3 => [lies[0], eyeY, lies[2] + awayM];
+    let before: Message[] = [];
+    let far: Record<string, FarWords> = {};
+    const step = (eyes: Vec3): Message => {
+      const got = wordsOf(w.world, w.table, w.hands.things, eyes, before, far);
+      before = got.messages;
+      far = got.far;
+      // The words above the thing stay all the while.
+      expect((got.messages.find((m) => m.id === id) as Message).showing).toBe(true);
+      return got.messages.find((m) => m.id === `${id}.far`) as Message;
+    };
+    // At messages.dropFarM and nearer: no second line.
+    expect(step(eyesAt(numbers.dropFarM / 2)).showing).toBe(false);
+    expect(step(eyesAt(numbers.dropFarM)).showing).toBe(false);
+    // Past it: the words at messages.readDistanceM before the eyes, toward the thing, at the height of the eyes.
+    const from = eyesAt(numbers.dropFarM + numbers.readDistanceM);
+    const first = step(from);
+    expect(first.showing).toBe(true);
+    expect(first.text).toBe(message(w, id).text);
+    expect(first.at).toEqual(wordsPlace(numbers, lies, from, false).p);
+    expect(Math.hypot((first.at as Vec3)[0] - from[0], (first.at as Vec3)[2] - from[2])).toBeCloseTo(numbers.readDistanceM, 9);
+    expect((first.at as Vec3)[1]).toBe(eyeY);
+    // They show for hands.build.wordsFarSeconds, in the world where they first showed, however the walker moves.
+    const ticks = Math.round(buildOf(w.world).wordsFarSeconds / w.world.tickSeconds);
+    for (let i = 1; i < ticks; i += 1) {
+      const m = step(eyesAt(numbers.dropFarM + numbers.readDistanceM + i * w.world.tickSeconds));
+      expect(m.showing, `tick ${i + 1} of ${ticks}`).toBe(true);
+      expect(m.at).toEqual(first.at);
+    }
+    expect(step(from).showing).toBe(false);
+    // Once: not again while it lies, near or far.
+    expect(step(eyesAt(numbers.dropFarM / 2)).showing).toBe(false);
+    expect(step(eyesAt(numbers.dropFarM * 3)).showing).toBe(false);
+  });
+});
+
+describe('the words at the way forward that is shut', () => {
+  it('name each thing the walker lacks: left behind for one never taken, the dropped words at once for one let go, none for one out of reach or with the walker', () => {
+    const way = shutWay(new Walk().world) as { from: string; wants: string[] };
+    expect(way.wants.sort()).toEqual(items.map((i) => i.thing).sort());
+    const [first, second] = items;
+
+    // Nothing taken: both left behind, each line at reading distance toward its thing, one over the other, still in the world.
+    const none = dock(new Walk()).to(way.from);
+    expect(shown(none).map((m) => m.id).sort()).toEqual([...items.map((i) => `${i.thing}.leftBehind`), ...items.map((i) => `${i.thing}.take`)].sort());
+    const lines = items.map((i) => message(none, `${i.thing}.leftBehind`));
+    for (const [i, item] of items.entries()) {
+      expect(lines[i].text).toBe(item.leftBehind);
+      expect(lines[i].floats).toBe('shut way');
+    }
+    const numbers = none.world.table.numbers;
+    const flat = (m: Message, thing: string): number => {
+      const to = foundPose(none.world, toolOf(none, thing)).p;
+      const at = m.at as Vec3;
+      return apart([at[0], 0, at[2]], [to[0], 0, to[2]]);
+    };
+    for (const [i, item] of items.entries()) {
+      // Toward its thing: nearer to it than the eyes are, by the reading distance.
+      const eyes = none.state.walker.head.p;
+      const to = foundPose(none.world, toolOf(none, item.thing)).p;
+      expect(Math.hypot(to[0] - eyes[0], to[2] - eyes[2]) - flat(lines[i], item.thing)).toBeCloseTo(numbers.readDistanceM, 6);
+    }
+    const gap = (letterHeightOf(none.world) ?? 0) + buildOf(none.world).wordsLineGapM;
+    expect(Math.abs((lines[1].at as Vec3)[1] - (lines[0].at as Vec3)[1])).toBeCloseTo(gap, 9);
+    const were = lines.map((m) => m.at);
+    none.wait(3);
+    expect(items.map((i) => message(none, `${i.thing}.leftBehind`).at)).toEqual(were);
+
+    // One taken and let down on the way, the other never taken.
+    const one = letDown(dock(new Walk()), 'main', first.thing).to(way.from);
+    expect(one.state.tick).toBeLessThan(ticksUntil(one.world, numbers.dropSeconds));
+    expect(message(one, `${first.thing}.dropped.shutWay`).showing).toBe(true);
+    expect(message(one, `${first.thing}.dropped.shutWay`).text).toBe(first.dropped);
+    expect(message(one, `${first.thing}.leftBehind`).showing).toBe(false);
+    expect(message(one, `${second.thing}.leftBehind`).showing).toBe(true);
+    expect(message(one, `${second.thing}.dropped.shutWay`).showing).toBe(false);
+
+    // One out of reach: it has no words; it comes back by itself.
+    const lost = letFall(dock(new Walk()), 'main', first.thing).to(way.from);
+    expect(lost.table.tools[first.thing]).toBe('lost');
+    expect(shown(lost).filter((m) => m.thing === first.thing)).toEqual([]);
+
+    // Both with the walker: no words at all.
+    const both = dock(new Walk());
+    items.forEach((item, i) => grip(both, HAND_NAMES[i], item.thing));
+    both.to(way.from);
+    expect(shown(both)).toEqual([]);
+  });
+});
