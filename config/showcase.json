@@ -1516,7 +1516,11 @@
       "wordsLineGapM": 0.05,
       "wordsLineGapMNote": "The gap between two lines of words that stand over each other at reading distance. The build's starting number, set in Phase 2 (addendum 005, rule 23), free to tune.",
       "wordsFarSeconds": 4,
-      "wordsFarSecondsNote": "How long the dropped words show at reading distance, once, for a walker who has gone more than messages.dropFarM from the thing, before they fade. The build's starting number, set in Phase 2 (addendum 005, rule 23), free to tune."
+      "wordsFarSecondsNote": "How long the dropped words show at reading distance, once, for a walker who has gone more than messages.dropFarM from the thing, before they fade. The build's starting number, set in Phase 2 (addendum 005, rule 23), free to tune.",
+      "wordsNearLeastM": 0.4,
+      "wordsNearLeastMNote": "The least distance a line of words at the shut way stands from the walker's eyes: nearer than messages.readDistanceM its letters shrink with its distance, so that it is as large in his view as at that distance, and it never stands nearer than this (the lead's ruling of Dec 3, 2026, 9:26 AM MT). The build's starting number, set in Phase 2 (addendum 005, rule 23), free to tune.",
+      "wordsMoveMps": 3.0,
+      "wordsMoveMpsNote": "The bound on the speed of a line of words at the shut way: a line that is moved goes no faster than this, with no jump from one tick to the next (the lead's ruling of Dec 3, 2026, 9:26 AM MT). Above walk.runSpeedMps, so that a line stays before a walker who runs at the solid. The build's starting number, set in Phase 2 (addendum 005, rule 23), free to tune."
     },
     "bothHandsFree": "For the moments both hands are wanted, such as turning the stone disc, the machete goes in its sheath and the lantern on its belt hook. The stone disc is carried in two hands, and the machete is needed twice on the way to the gate: at the thick vines on the causeway and at the vines on the door. The walker sets the disc down within reach, on the stone, while the machete works, and picks it up again. The performer does it this way in the film (the manager's call (Dec 2, 2026)).",
     "look": "What the walker's own hands and arms look like is not settled by any picture. The planner's call (Dec 1, 2026): plain bare hands in the look of the pictures' period, no gloves unless a picture shows them, until Brandon says otherwise: the hands are among the things he checks at Review stop 1, with no question of their own.",
