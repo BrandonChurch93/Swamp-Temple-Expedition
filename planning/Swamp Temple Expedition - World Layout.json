@@ -68,7 +68,7 @@
     "max": [
      24,
      16,
-     72
+     90
     ]
    },
    "fog_end_m": 40,
@@ -83,12 +83,12 @@
      "centre": [
       3.0,
       -1.21,
-      58.0
+      67.0
      ],
      "size": [
       42,
       0.02,
-      28
+      46
      ],
      "turn_y_deg": 0,
      "moves": false,
@@ -102,12 +102,12 @@
      "centre": [
       3.0,
       -2.3,
-      58.0
+      67.0
      ],
      "size": [
       42,
       0.2,
-      28
+      46
      ],
      "turn_y_deg": 0,
      "moves": false,
@@ -169,7 +169,19 @@
      "turn_y_deg": 0,
      "moves": true,
      "basis": "CHOSEN",
-     "note": "Rest: bow against the near corner of the platform. 1.2 wide (ESTIMATED), 4.5 long (CHOSEN: only the front 1.5 m is pictured). Travel: drifts in the last 3 m along -z and nudges the dock. At the end it waits at the foot of the causeway flight (area 9), about 43 m from here in a straight line. RULED: the flood lifts it off its mooring and the water running in toward the temple carries it there."
+     "note": "Rest: bow against the near corner of the platform. 1.2 wide (ESTIMATED), 4.5 long (CHOSEN: only the front 1.5 m is pictured). Travel (field \"line_in\", seventh pass): glides in 8.0 m along -z, slowing to nudge the dock (not more than about 10 to 12 s; dressing extends past z 90 to the fog's end). At the end it waits at the foot of the causeway flight (area 9), about 43 m from here in a straight line. RULED: the flood lifts it off its mooring and the water running in toward the temple carries it there.",
+     "line_in": [
+      [
+       3.1,
+       -1.2,
+       75.2
+      ],
+      [
+       3.1,
+       -1.2,
+       67.2
+      ]
+     ]
     },
     {
      "name": "Alligator (wake)",
@@ -188,7 +200,7 @@
      "turn_y_deg": 40,
      "moves": true,
      "basis": "ESTIMATED",
-     "note": "Rest at the first sight: 15 m from the bow, ahead and left (picture 01). 3.8 long is CHOSEN from the inventory 3.5 to 4. Line through the water (field \"line\"), re-laid in the sixth pass clear of every trunk and post: away from the landing, round the left of the boardwalk, across the axis 2.0 m past the broken end, then down the right of the crossing, where it lies 3.8 m to the right of the walker's wading path. About 34 m in all.",
+     "note": "Arrival wake (field \"line_before\", seventh pass): crosses the water behind the boat as it glides in (14.6 m, clear of every solid), then goes under and is seen again at its rest 12.2 m from the bow, ahead and left (picture 01). 3.8 long is CHOSEN from the inventory 3.5 to 4. Line through the water (field \"line\"), re-laid in the sixth pass clear of every trunk and post: away from the landing, round the left of the boardwalk, across the axis 2.0 m past the broken end, then down the right of the crossing, where it lies 3.8 m to the right of the walker's wading path. About 34 m in all.",
      "line": [
       [
        -4.0,
@@ -214,6 +226,18 @@
        4.4,
        -1.2,
        28.5
+      ]
+     ],
+     "line_before": [
+      [
+       8.5,
+       -1.2,
+       82.3
+      ],
+      [
+       -6.0,
+       -1.2,
+       84.0
       ]
      ]
     },
@@ -3869,14 +3893,14 @@
       -27.05
      ],
      "size": [
-      4.0,
+      5.0,
       5.0,
       0.3
      ],
      "turn_y_deg": 0,
      "moves": true,
      "basis": "ESTIMATED",
-     "note": "3 to 4 wide, 5 high (inventory). Cut into by the walker."
+     "note": "5 wide (seventh pass: spans the full 5 m hall between the walls; inventory read 3 to 4), 5 high. Cut into by the walker."
     },
     {
      "name": "Web sheets on the left wall",
@@ -5442,9 +5466,9 @@
     },
     {
      "p": [
-      -1.0,
+      -0.9,
       -2.2,
-      -38.3
+      -38.1
      ],
      "stop_s": 8,
      "note": "Pull the left ring on the back wall (4 s). The far door sinks (4 s)."
@@ -7309,7 +7333,7 @@
      "centre": [
       0.0,
       -0.575,
-      27.75
+      -0.75
      ],
      "size": [
       20,
@@ -7319,11 +7343,11 @@
      "turn_y_deg": 0,
      "moves": true,
      "basis": "ESTIMATED",
-     "note": "1 to 1.5 m high, across the whole width, about 12 m from the bow in picture 14. Travel: rolls outward from the temple, at least 30 m.",
+     "note": "1 to 1.5 m high, across the whole width, about 12 m from the bow in picture 14. Seventh pass: no wave in the scene before the boat leaves the flight; from then its place is centre plus travel times the boat's share of its 33.79 m line. Front starts at z 0.0 (the round door), reaches z 20.5 at boat metre 10.5 (picture 14's moment, 12.0 m off the temple-side end of the boat), meets the boat's temple-side end at metre 22.51 (17.3 s at 1.3 m/s, after the 6 s look back and settle end), leaves its far end at metre 26.86, and reaches z 66.0 at the line's end. Over paving and causeway deck (y 0) it runs as a sheet.",
      "travel": [
       0,
       0,
-      30
+      66.0
      ]
     },
     {
@@ -7382,18 +7406,18 @@
     },
     {
      "p": [
-      0,
+      0.0,
       -2.2,
-      -38.95
+      -38.2
      ],
      "stop_s": 0,
      "note": "Flooded room, chest-deep and climbing."
     },
     {
      "p": [
-      1.4,
+      1.1,
       -2.2,
-      -38.3
+      -37.9
      ],
      "stop_s": 0,
      "note": "Along the ledge."
@@ -7555,7 +7579,7 @@
      "in_picture_14_m": 4.2,
      "settled_m": 10.0,
      "basis": "ESTIMATED 4.2 from picture 14 (the third tier just awash); settled 10 is CHOSEN",
-     "note": "Settled point, at the last look back: only the crown of the tree is above the water. With 10 m down, the top of the front is 5.7 m under and the top of the heart trunk (y 22) stands 13 m clear."
+     "note": "Settled point, at the last look back: only the crown of the tree is above the water. With 10 m down, the top of the front (y 5.5) is 3.3 m under and the top of the heart trunk (y 22) stands 13 m clear."
     },
     "caught": "RULED (Dec 2): the water gets the walker when it closes over his eyes. In each room it reaches a standing walker's eyes at about twice the time the room takes at this file's speeds (a planning number); the builder sets the rise in each room and logs it. A walker who keeps moving at this file's speeds is never caught. After a set-back the room's water starts again from its level in inside_levels. Outside the round door nothing catches the walker."
    },
@@ -8063,7 +8087,8 @@
    "Third pass, 11:31 PM: wading ledge on three sides, pool to the left wall.",
    "Fourth pass, Dec 2, 2026, 12:27 AM MT: the camera of picture 02 was re-solved held on the deck at the broken end, by the manager's ruling.",
    "Fifth pass, Dec 2, 2026, 1:20 AM MT: the spider fight is at the near end of the hall (walker z -16.0, spider z -18.5); the logs are passed in one go and the set-back point is just inside the round door; the escape has one set-back point for each room and the water catches at the eyes; the round door follows the walker; two alligators in the escape; the escape inside keeps the last daylight.",
-   "Sixth pass, Dec 3, 2026, 5:40 AM MT: the walker steps onto the boardwalk 0.28 m further right, clear of the dock post; the alligator's line on the way in is re-laid clear of every trunk and post and crosses the axis 2.0 m past the broken end; the solid \"Trunk, boardwalk right\" of area 2 stands 4.2 m further right, and the boat's line out is re-laid so that the boat clears every trunk; the two lines of the scatter are re-laid inside the water of the crossing, and the big one is the one on the right; the stone disc lies on the eighth step of the flight. The way in is 0.009 m shorter, 138.84 m, which reads 138.8 to one decimal where 138.85 read 138.9. No time of the walk changed, and no other length."
+   "Sixth pass, Dec 3, 2026, 5:40 AM MT: the walker steps onto the boardwalk 0.28 m further right, clear of the dock post; the alligator's line on the way in is re-laid clear of every trunk and post and crosses the axis 2.0 m past the broken end; the solid \"Trunk, boardwalk right\" of area 2 stands 4.2 m further right, and the boat's line out is re-laid so that the boat clears every trunk; the two lines of the scatter are re-laid inside the water of the crossing, and the big one is the one on the right; the stone disc lies on the eighth step of the flight. The way in is 0.009 m shorter, 138.84 m, which reads 138.8 to one decimal where 138.85 read 138.9. No time of the walk changed, and no other length.",
+   "Seventh pass, Dec 3, 2026, 2:38 PM MT: the wave starts at z 0.0 (centre [0, -0.575, -0.75], travel [0, 0, 66.0]) when the boat leaves the flight, passing picture 14's moment 12.0 m off the boat's temple-side end and reaching the boat after the 6 s look back ends; the sinking note is mended (top of the front, y 5.5, is 3.3 m under at 10 m down); \"Webs across the far end\" is 5.0 m wide across the full hall; three path points in the flooded room (area 7 index 7, area 9 indices 3 and 4) move clear of every wall and carved head (way in 138.79 m, escape on foot 72.58 m; both one-decimal figures unchanged); area 1 extends to z 90 with \"line_in\" on the flat boat (8.0 m glide to the dock) and \"line_before\" on the alligator (14.6 m wake behind the boat)."
   ]
  },
  "differences": [
