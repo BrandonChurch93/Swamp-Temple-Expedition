@@ -29,7 +29,16 @@ export interface WaterLine { points: Vec3[]; at: number[]; lengthM: number }
 export interface Animal { line: number; alongM: number; deepM: number }
 
 /** The alligator's part of the state. Plain data. `beat` is the last beat begun, -1 before the first. */
-export interface AlligatorSlot { beat: number; animals: Animal[] }
+export interface AlligatorSlot {
+  beat: number;
+  animals: Animal[];
+  /**
+   * Set while the cues of the beat are still owed: the beat was begun as the state was made (the start of the
+   * walk, a preset or a set-back that puts the table in the beat's state), where nothing can be set off. The
+   * first step sets them off and the mark is gone.
+   */
+  owes?: true;
+}
 
 export interface AlligatorNumbers {
   unit: string;

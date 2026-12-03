@@ -16,13 +16,12 @@ import { readFileSync } from 'node:fs';
 import { relative, resolve } from 'node:path';
 import { readConfig, readFlags, rootPath } from './lib/config.mjs';
 import { drawFrame, loadTake, openShowcase, recordOf, sha256, standInTake, writeOut } from './lib/capture.mjs';
-import { mayKeep, mayRecord } from './lib/preset-core.mjs';
+import { WORLD_ADDRESS, mayKeep, mayRecord } from './lib/preset-core.mjs';
 import { readToolState } from './lib/record.mjs';
 import { worldFaults } from './lib/seq-core.mjs';
 
-// The address that asks the page for the world: the frame interface's own words (src/capture/interface.ts). The page
-// names them itself in info().world.reachedBy, and the run is refused where they differ.
-const WORLD = { scene: 'world' };
+// The address that asks the page for the world stands once, in tools/lib/preset-core.mjs.
+const WORLD = WORLD_ADDRESS;
 
 async function main() {
   const { flags } = readFlags();
