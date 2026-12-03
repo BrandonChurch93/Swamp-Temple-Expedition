@@ -288,10 +288,50 @@ export function placeFaults(thing: BuiltModel, solid: LayoutSolid, unit: string,
   return faults;
 }
 
+/** One record of the table of the made models: the file made for one tier. */
+export interface TierRecord extends ModelRecord { tier: string; mapSize: number }
+
+/**
+ * What is wrong with the table of the made models against the config: a record for every tier under the
+ * tier's own name, each for the layout's thing the config names, no two for one file; the heaviest tier's
+ * file the one the config names; a lighter tier's model no heavier than the config's count for it and
+ * lighter than the heaviest; and the side of each tier's maps the config's.
+ */
+export function tierFaults(
+  table: { tiers: Record<string, TierRecord | undefined> },
+  keys: { solid: string; file: string; triangles: Record<string, number>; mapSide: Record<string, number> },
+  tiers: readonly string[],
+  full: string,
+): string[] {
+  const faults: string[] = [];
+  const count = (r: TierRecord): number => r.meshes.reduce((sum, m) => sum + m.triangles, 0);
+  const files = new Set<string>();
+  for (const tier of tiers) {
+    const r = table.tiers[tier];
+    if (!r) { faults.push(`the table has no record for the tier "${tier}".`); continue; }
+    if (r.tier !== tier) faults.push(`the record under "${tier}" says it is of the tier "${r.tier}".`);
+    if (r.layoutSolid !== keys.solid) faults.push(`the record of "${tier}" is not for the thing of the layout the config names.`);
+    if (files.has(r.file)) faults.push(`two tiers name the file ${r.file}.`);
+    files.add(r.file);
+    if (r.mapSize !== keys.mapSide[tier]) faults.push(`the maps of "${tier}" are ${r.mapSize} px a side, the config has ${keys.mapSide[tier]}.`);
+    if (tier === full) {
+      if (r.file !== keys.file) faults.push(`the file of "${tier}" is not the one the config names.`);
+      continue;
+    }
+    const most = keys.triangles[tier];
+    if (!(count(r) <= most)) faults.push(`the model of "${tier}" has ${count(r)} triangles, over the config's ${most}.`);
+    const heaviest = table.tiers[full];
+    if (heaviest && !(count(r) < count(heaviest))) faults.push(`the model of "${tier}" is no lighter than that of "${full}".`);
+  }
+  for (const tier of Object.keys(table.tiers)) if (!tiers.includes(tier)) faults.push(`the table has a record for "${tier}", which is no tier of the config.`);
+  return faults;
+}
+
 export interface HeadData {
   numbers: Record<string, { v?: unknown; note?: string }>;
   sheet: Record<string, unknown>;
   measured: Record<string, { v?: number } | unknown>;
+  /** The file of the heaviest tier's model, as the config names it (`units.<unit>.build.sampleHead.file`). */
   modelFile: string;
 }
 

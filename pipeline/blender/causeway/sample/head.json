@@ -2,8 +2,6 @@
  "what": "The numbers of the shape of the sample causeway head (kit/03-METHOD.md, Hero things; kit/08-BUILD-ORDER.md, Phase 3, One hero thing). Read by code by the sculpt script on the bake branch and by the tests beside it; none is written in a script.",
  "note": "Every entry under numbers is The build's starting number (addendum 005, rule 23), set in Phase 3 by the builder of the sample head. Its own note says how it was got: MEASURED on the sheet by code (measure_sheet.py writes measured.json beside this file), or STATED: read from the sheet by eye and then held against it side by side. Heights are parts of the head's height, widths parts of half its width, depths parts of its depth unless the name ends in M (metres at the layout's size).",
  "sheetKey": "T-G",
- "layoutSolid": "Near left head (wrapped in roots)",
- "layoutSolidNote": "The solid of world/layout.json whose box the head fills: its place, size and turn are read there by code. The config has no key that names it (named to the lead).",
  "numbers": {
   "gridMarginM": {
    "v": 0.16,
@@ -336,10 +334,6 @@
   "uvMargin": {
    "v": 0.003,
    "note": "Starting number."
-  },
-  "mapSize": {
-   "v": 2048,
-   "note": "Starting number. Side of the head's maps in pixels (the piece kind's larger size, as agreed with look_builder)."
   },
   "bakeSamples": {
    "v": 4,
@@ -1336,10 +1330,6 @@
    ],
    "note": "Starting number, STATED from the sheet (bark, not hose). The bark of the roots, baked into their normal map: fibres a metre across a root, how many times longer than wide they run with an upright root, the depth of the furrows between them in metres, the grain a metre, and its depth in metres."
   },
-  "rootMapSize": {
-   "v": 2048,
-   "note": "Starting number. Side of the roots normal map in pixels (the piece kind larger size)."
-  },
   "rootBakeCageM": {
    "v": 0.012,
    "note": "Starting number. How far off the kept roots the bake of the bark starts, in metres."
@@ -1702,6 +1692,5 @@
   "roots": "pale-root-bark-of-the-temple-tree",
   "rootsNote": "STATED: world/inventory.json gives the roots of the giant tree (pale grey-tan root bark) as also in area 3, the causeway; look_builder draws both root barks."
  },
- "modelFile": "public/models/causeway/head-wrapped-in-roots.glb",
- "modelFileNote": "Where the made model lies, as a path from the repo's root: a .glb under public/models/<unit>/, the form agreed by scenes_near_builder and look_builder. Read by code."
+ "configNote": "Which thing of world/layout.json the head stands for, the model's file, the side of its maps at each tier and the triangles of the lighter tiers are the config's (units.causeway.build.sampleHead, since Dec 3, 2026, 4:00 PM MT, on the lead's word of 3:50 PM MT); the bake reads them there, and this file no longer repeats them. keptTriangles and rootTriangles below are the heaviest tier's."
 }

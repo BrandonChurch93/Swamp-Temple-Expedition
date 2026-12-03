@@ -37,8 +37,9 @@ def points(path):
 def main(path=None):
     with open(os.path.join(HERE, "head.json")) as f:
         data = json.load(f)
-    if path is None:
-        path = os.path.join(ROOT, data["modelFile"])
+    if path is None:  # the heaviest tier's file, as the config names it (the unit is the folder this script lies under)
+        with open(os.path.join(ROOT, "config", "showcase.json")) as f:
+            path = os.path.join(ROOT, json.load(f)["units"][os.path.basename(os.path.dirname(HERE))]["build"]["sampleHead"]["file"])
     meshes = list(points(path).values())
     stone, wood = meshes[0], meshes[1:]  # the order the bake writes them: the stone, then the trunk and roots
     tall = stone[:, 1].max()

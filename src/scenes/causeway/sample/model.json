@@ -1,35 +1,110 @@
 {
- "what": "The table of the made model of the sample causeway head, written by the bake (sculpt_head.py --export --record). Read by code by src/scenes/causeway/sample/ and its test.",
- "file": "public/models/causeway/head-wrapped-in-roots.glb",
- "bytes": 9812268,
- "sha256": "0022600fdab59bc101d90de5debef13fe368261268c24be102ac8068e0b778a6",
- "layoutSolid": "Near left head (wrapped in roots)",
- "sheetKey": "T-G",
- "meshes": [
-  {
-   "material": "causeway-head-stone-pitted-with-lichen",
-   "triangles": 89999,
-   "points": 45002
+ "what": "The table of the made models of the sample causeway head: a record for each tier of the config, each written by the bake (sculpt_head.py --export --record --tier) and joined by join_records.py. Read by code by src/scenes/causeway/sample/ and its test.",
+ "tiers": {
+  "rough": {
+   "tier": "rough",
+   "file": "public/models/causeway/head-wrapped-in-roots.rough.glb",
+   "bytes": 2063396,
+   "sha256": "a49012e6b2c0a21001b65cfd6b932323f8af8bd4747e9e8c41ca52178488368a",
+   "layoutSolid": "Near left head (wrapped in roots)",
+   "sheetKey": "T-G",
+   "meshes": [
+    {
+     "material": "causeway-head-stone-pitted-with-lichen",
+     "triangles": 12585,
+     "points": 6295
+    },
+    {
+     "material": "pale-root-bark-of-the-temple-tree",
+     "triangles": 7039,
+     "points": 3656
+    }
+   ],
+   "mapSize": 1024,
+   "voxelM": 0.007,
+   "seed": 1936,
+   "boxMin": [
+    -1.0,
+    -0.8725,
+    -0.0
+   ],
+   "boxMax": [
+    0.9982,
+    0.9545,
+    2.5899
+   ],
+   "boxNote": "The sculpt's own box in Blender's axes (x right, y back, z up), metres, the head's foot at z 0.",
+   "blender": "4.5.17 LTS"
   },
-  {
-   "material": "pale-root-bark-of-the-temple-tree",
-   "triangles": 52626,
-   "points": 26449
+  "preview": {
+   "tier": "preview",
+   "file": "public/models/causeway/head-wrapped-in-roots.preview.glb",
+   "bytes": 5925264,
+   "sha256": "13d5b875737988eba5cbdde0c45d388f24c4111bd2be1f9af76b29560848d017",
+   "layoutSolid": "Near left head (wrapped in roots)",
+   "sheetKey": "T-G",
+   "meshes": [
+    {
+     "material": "causeway-head-stone-pitted-with-lichen",
+     "triangles": 37761,
+     "points": 18883
+    },
+    {
+     "material": "pale-root-bark-of-the-temple-tree",
+     "triangles": 21865,
+     "points": 11069
+    }
+   ],
+   "mapSize": 2048,
+   "voxelM": 0.007,
+   "seed": 1936,
+   "boxMin": [
+    -1.0,
+    -0.8725,
+    -0.0
+   ],
+   "boxMax": [
+    0.9982,
+    0.9545,
+    2.5899
+   ],
+   "boxNote": "The sculpt's own box in Blender's axes (x right, y back, z up), metres, the head's foot at z 0.",
+   "blender": "4.5.17 LTS"
+  },
+  "film": {
+   "tier": "film",
+   "file": "public/models/causeway/head-wrapped-in-roots.glb",
+   "bytes": 9814036,
+   "sha256": "06613dcb172e7b68213a6ab0c1c915e1027be413514bc5a31c2015a1a7b79d24",
+   "layoutSolid": "Near left head (wrapped in roots)",
+   "sheetKey": "T-G",
+   "meshes": [
+    {
+     "material": "causeway-head-stone-pitted-with-lichen",
+     "triangles": 89999,
+     "points": 45002
+    },
+    {
+     "material": "pale-root-bark-of-the-temple-tree",
+     "triangles": 52626,
+     "points": 26449
+    }
+   ],
+   "mapSize": 2048,
+   "voxelM": 0.007,
+   "seed": 1936,
+   "boxMin": [
+    -1.0,
+    -0.8725,
+    -0.0
+   ],
+   "boxMax": [
+    0.9982,
+    0.9545,
+    2.5899
+   ],
+   "boxNote": "The sculpt's own box in Blender's axes (x right, y back, z up), metres, the head's foot at z 0.",
+   "blender": "4.5.17 LTS"
   }
- ],
- "mapSize": 2048,
- "voxelM": 0.007,
- "seed": 1936,
- "boxMin": [
-  -1.0,
-  -0.8725,
-  -0.0
- ],
- "boxMax": [
-  0.9982,
-  0.9545,
-  2.5899
- ],
- "boxNote": "The sculpt's own box in Blender's axes (x right, y back, z up), metres, the head's foot at z 0.",
- "blender": "4.5.17 LTS"
+ }
 }

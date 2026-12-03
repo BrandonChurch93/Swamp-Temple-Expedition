@@ -8,20 +8,23 @@ import { describe, expect, it } from 'vitest';
 import { ROOT, sources } from '../../../../tests/scenes/checks.ts';
 import { areaOf } from '../../area.ts';
 import { UNIT } from '../system.ts';
-import { blenderFaults, dataFaults, modelFaults, placeFaults, readGlb, rowsOf, walkedGround, writeGlb, type Glb, type HeadData, type ModelLimits, type ModelRecord } from './checks.ts';
-import { headRecord, sampleHead, sampleHeadSolid } from './head.ts';
+import { blenderFaults, dataFaults, modelFaults, placeFaults, readGlb, rowsOf, tierFaults, walkedGround, writeGlb, type Glb, type HeadData, type ModelLimits, type ModelRecord, type TierRecord } from './checks.ts';
+import { fullTier, headRecord, headTable, sampleHead, sampleHeadKeys, sampleHeadSolid, tierNames } from './head.ts';
 import { closeWorkingCamera, heightOfView, nearestOnPath } from './working-frame.ts';
 
 const HERE = resolve(__dirname);
 const BAKE = join(ROOT, 'pipeline', 'blender', UNIT, 'sample');
-const data = JSON.parse(readFileSync(join(BAKE, 'head.json'), 'utf8')) as HeadData & { materials: { stone: string; roots: string } };
+const keys = sampleHeadKeys(sources);
+const TIERS = tierNames(sources);
+const FULL = fullTier(sources);
+const data = { ...JSON.parse(readFileSync(join(BAKE, 'head.json'), 'utf8')), modelFile: keys.file } as HeadData & { materials: { stone: string; roots: string } };
 const numberOf = (name: string): number => data.numbers[name].v as number;
 const heightOf = (name: string): number => (data.measured[name] as { v: number }).v;
 const HEIGHTS = ['bandTopZ', 'bandBottomZ', 'browEdgeZ', 'noseBaseZ', 'mouthZ', 'underLipZ'] as const;
 
 const BODY = (sources.config.walk as { bodyWidthM: number }).bodyWidthM;
 
-const record: ModelRecord = headRecord;
+const record: ModelRecord = headRecord(sources);
 const solid = sampleHeadSolid(sources);
 const bytes = new Uint8Array(readFileSync(join(ROOT, record.file)));
 const sha = (b: Uint8Array): string => createHash('sha256').update(b).digest('hex');
@@ -214,6 +217,57 @@ describe('the sample causeway head: its place', () => {
   it('follows the layout: the same head on another thing of the layout stands on that thing', () => {
     const other = { ...solid, centre: [solid.centre[0] + 1, solid.centre[1], solid.centre[2]] };
     expect(has(placeFaults(sampleHead(sources), other, UNIT, record.file), /foot stands at/)).toBe(true);
+  });
+});
+
+describe('the sample causeway head: a file for each tier', () => {
+  const copy = (): { tiers: Record<string, TierRecord | undefined> } => JSON.parse(JSON.stringify(headTable)) as { tiers: Record<string, TierRecord> };
+  const lighter = TIERS.filter((t) => t !== FULL);
+
+  it('has the table the config names, with a record a tier: the config\'s thing, the config\'s file, counts and map sides', () => {
+    expect(JSON.parse(readFileSync(join(ROOT, keys.models), 'utf8'))).toEqual(headTable);
+    expect(lighter.length).toBeGreaterThan(0);
+    expect(tierFaults(headTable, keys, TIERS, FULL)).toEqual([]);
+  });
+
+  it('is told from a table with a tier missing, misnamed, too heavy, with other maps, for another thing, or with one file twice', () => {
+    const t = lighter[0];
+    const told = (change: (table: { tiers: Record<string, TierRecord | undefined> }) => void, pattern: RegExp): boolean => {
+      const table = copy();
+      change(table);
+      return has(tierFaults(table, keys, TIERS, FULL), pattern);
+    };
+    expect(told((c) => { delete c.tiers[t]; }, /no record for the tier/)).toBe(true);
+    expect(told((c) => { c.tiers[t]!.tier = FULL; }, /says it is of the tier/)).toBe(true);
+    expect(told((c) => { c.tiers[t]!.meshes[0].triangles = keys.triangles[t] + 1; }, /over the config's/)).toBe(true);
+    expect(told((c) => { c.tiers[t]!.meshes = c.tiers[FULL]!.meshes; }, /no lighter than/)).toBe(true);
+    expect(told((c) => { c.tiers[t]!.mapSize += 1; }, /px a side/)).toBe(true);
+    expect(told((c) => { c.tiers[t]!.layoutSolid = 'another thing'; }, /not for the thing/)).toBe(true);
+    expect(told((c) => { c.tiers[t]!.file = c.tiers[FULL]!.file; }, /two tiers name the file/)).toBe(true);
+    expect(told((c) => { c.tiers[FULL]!.file = 'public/elsewhere/head.glb'; }, /not the one the config names/)).toBe(true);
+    expect(told((c) => { c.tiers.other = c.tiers[t]; }, /no tier of the config/)).toBe(true);
+    expect(has(tierFaults(headTable, { ...keys, triangles: { ...keys.triangles, [t]: 1 } }, TIERS, FULL), /over the config's/)).toBe(true);
+  });
+
+  it('has each lighter file as its record has it, in the agreed form, inside the same box, and is told from a copy of another length', () => {
+    for (const t of lighter) {
+      const r = headRecord(sources, t);
+      const b = new Uint8Array(readFileSync(join(ROOT, r.file)));
+      expect(modelFaults(b, sha(b), r, solid, limits), t).toEqual([]);
+      expect(has(modelFaults(b.subarray(0, b.length - 4), sha(b), r, solid, limits), /bytes, its record/), t).toBe(true);
+    }
+  });
+
+  it('hands in the tier\'s file at the same place, the heaviest where no tier is named, and stops on a name that is no tier', () => {
+    const whole = sampleHead(sources);
+    expect(whole.file).toBe(headRecord(sources, FULL).file);
+    for (const t of TIERS) {
+      const thing = sampleHead(sources, t);
+      expect(thing.file).toBe(headRecord(sources, t).file);
+      expect({ ...thing, file: whole.file }).toEqual(whole);
+    }
+    expect(new Set(TIERS.map((t) => sampleHead(sources, t).file)).size).toBe(TIERS.length);
+    expect(() => sampleHead(sources, 'no-such-tier')).toThrow(/not a tier of the config/);
   });
 });
 
