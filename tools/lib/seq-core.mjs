@@ -54,6 +54,76 @@ export function takeFaults(take) {
   return faults;
 }
 
+/**
+ * Reads the file `npm run walk` writes beside its report: { format, list, take, areas: [{ unit, tick }] }.
+ * `format` is the name the walk gives that file, handed in by the caller, who reads it from the walk itself:
+ * this tool holds no such name. A file of another format name is refused in words, and so is one whose take
+ * the frame interface would not read or whose areas are no list of first ticks.
+ * Returns { take, entries, list }: `take` whole, as loadTake of the page takes it.
+ */
+export function walkTakeOf(file, { format, name = 'the file' }) {
+  if (typeof format !== 'string' || !format) throw new Error('the name of the format of the walk\'s take file was not handed in');
+  if (!file || typeof file !== 'object' || Array.isArray(file)) throw new Error(`${name} is no take of the walk: it holds no object`);
+  if (file.format !== format) {
+    const has = file.format === undefined ? 'it names no format' : `its format is ${JSON.stringify(file.format)}`;
+    throw new Error(`${name} is not the file this tool reads: ${has}, and the take the walk writes beside its report is "${format}". Give the file whose name ends in .take.json`);
+  }
+  const faults = takeFaults(file.take);
+  const take = file.take;
+  if (!faults.length) {
+    if (!Array.isArray(take.inputs) || take.inputs.length === 0) faults.push('the take holds no inputs: the walk writes one at tick 0 always');
+    else if (take.inputs[0].tick !== 0) faults.push(`the first input is at tick ${take.inputs[0].tick}: the walk writes one at tick 0 always`);
+    if (!Number.isInteger(take.frames)) faults.push('the take names no count of frames');
+  }
+  if (!Array.isArray(file.areas) || file.areas.length === 0) faults.push('areas is a list with one entry for each area the walker stands in: { unit, tick }');
+  else {
+    let before = -1; const seen = new Set();
+    file.areas.forEach((entry, i) => {
+      if (!entry || typeof entry.unit !== 'string' || !entry.unit) { faults.push(`area ${i} names no unit`); return; }
+      if (seen.has(entry.unit)) faults.push(`the area ${entry.unit} stands twice: an area has one tick of first entry`);
+      seen.add(entry.unit);
+      if (!Number.isInteger(entry.tick) || entry.tick < 0) { faults.push(`the first tick of ${entry.unit} is no whole tick: ${JSON.stringify(entry.tick)}`); return; }
+      if (entry.tick < before) faults.push(`${entry.unit} is entered at tick ${entry.tick}, before the area ahead of it in the list (tick ${before}): the list is in order of entry`);
+      before = entry.tick;
+    });
+  }
+  if (faults.length) throw new Error(`${name} carries the format "${format}" and is not as the walk writes it: ${faults.join('; ')}`);
+  return { take, entries: file.areas.map((e) => ({ unit: e.unit, tick: e.tick })), list: typeof file.list === 'string' ? file.list : null };
+}
+
+/** The name the walk gives its take file, from the walk's own module; null where the walk on this branch names none yet. */
+export function takeFormatOf(walkModule) {
+  const name = walkModule?.TAKE_FORMAT;
+  return typeof name === 'string' && name ? name : null;
+}
+
+/**
+ * What the page answered to a take, read against what was asked of it: the faults, in words. The take of a
+ * walk is played through the walk's state only where the page draws the world; a page that keeps the heavy
+ * test scene handles none of its inputs, and that never passes by silence.
+ *   world   info().world of the page: { drawn, state, reachedBy }
+ *   query   what the address asked for, as { key: value }
+ *   loaded  what loadTake answered, or null before it is called
+ *   take    the take handed over
+ */
+export function worldFaults({ world, query, loaded = null, take = null }) {
+  const faults = [];
+  if (!world || typeof world !== 'object') return ['the page says nothing of which scene stands behind it (info().world): its build is older than the drawing of the world'];
+  const named = new URLSearchParams(String(world.reachedBy?.world ?? ''));
+  const asked = new URLSearchParams(Object.entries(query).map(([k, v]) => [k, String(v)]));
+  for (const [key, value] of named) if (asked.get(key) !== value) faults.push(`the page reaches the world by "${named.toString()}", and the address asked for "${asked.toString()}"`);
+  if (![...named].length) faults.push('the page names no address for the world (info().world.reachedBy.world)');
+  if (world.state !== true) faults.push('the page has no state of the world to play a take through yet');
+  if (world.drawn !== true) faults.push('the page did not put the world behind the frame interface: it kept the heavy test scene');
+  if (loaded && take) {
+    const count = Array.isArray(take.inputs) ? take.inputs.length : 0;
+    if (loaded.inputs !== count) faults.push(`the page counted ${loaded.inputs} inputs; the take holds ${count}`);
+    if (loaded.inputsHandled !== count) faults.push(`the page handled ${loaded.inputsHandled} of the take's ${count} inputs: the take was not played through the walk's state`);
+    if ((loaded.frames ?? null) !== (take.frames ?? null)) faults.push(`the page holds ${loaded.frames} frames for the take; the file names ${take.frames}`);
+  }
+  return faults;
+}
+
 /** The frames of one run: `count` frames from `from`. Throws on a run that is no run or that leaves the take. */
 export function runOf({ from = 0, count, takeFrames }) {
   if (!Number.isInteger(from) || from < 0) throw new Error(`a run starts at a whole frame, 0 or more; got ${from}`);
@@ -66,20 +136,26 @@ export function runOf({ from = 0, count, takeFrames }) {
  * The plan of the preview of the blockout walk. `entries` is the list { unit, tick }: the tick at which the
  * walker of the take first stands in each area, as the walk reports it. Each area gets `secondsPerArea` from
  * that tick, in the order of the route. Without `entries` (no walk yet) the runs follow one another from
- * frame 0 of the take, and the plan says that it is a stand-in. Returns { runs, frames, standIn }.
+ * frame 0 of the take, and the plan says that it is a stand-in. The preview wants every area of the route
+ * (`whole`, as step 7 has it); a check of a take that walks a part of the route (`whole: false`) plans the
+ * areas the take enters and names the rest. Returns { runs, frames, seconds, standIn, notEntered }.
  */
-export function blockoutPlan({ settings, areas, entries = null, takeFrames = null, secondsPerArea = settings.secondsPerArea }) {
+export function blockoutPlan({ settings, areas, entries = null, takeFrames = null, secondsPerArea = settings.secondsPerArea, whole = true }) {
   const count = Math.round(secondsPerArea * settings.fps);
   if (!(count >= 1)) throw new Error(`${secondsPerArea} s in an area is less than one frame`);
-  const runs = [];
+  const runs = []; const notEntered = [];
   if (entries === null) {
     areas.forEach((area, i) => runs.push({ unit: area.unit, ...runOf({ from: i * count, count, takeFrames }) }));
   } else {
     const missing = areas.filter((a) => !entries.some((e) => e.unit === a.unit)).map((a) => a.unit);
-    if (missing.length) throw new Error(`the walk's report names no first tick for: ${missing.join(', ')}`);
+    if (missing.length && whole) throw new Error(`the walk's report names no first tick for: ${missing.join(', ')}`);
+    const strange = entries.filter((e) => !areas.some((a) => a.unit === e.unit)).map((e) => e.unit);
+    if (strange.length) throw new Error(`the walk's file names an area that is no area of the route (units): ${strange.join(', ')}`);
+    notEntered.push(...missing);
     let before = -1;
     for (const area of areas) {
       const entry = entries.find((e) => e.unit === area.unit);
+      if (!entry) continue;
       if (!Number.isInteger(entry.tick) || entry.tick < 0) throw new Error(`the first tick of ${area.unit} is no whole tick: ${JSON.stringify(entry.tick)}`);
       if (entry.tick < before) throw new Error(`the walker enters ${area.unit} at tick ${entry.tick}, before the area ahead of it on the route (tick ${before})`);
       before = entry.tick;
@@ -87,7 +163,8 @@ export function blockoutPlan({ settings, areas, entries = null, takeFrames = nul
       runs.push({ unit: area.unit, tick: entry.tick, ...runOf({ from: Math.ceil(entry.tick / settings.ticksPerFrame), count, takeFrames }) });
     }
   }
-  return { runs, frames: runs.length * count, seconds: runs.length * count / settings.fps, standIn: entries === null };
+  if (!runs.length) throw new Error('the walk\'s file enters no area of the route');
+  return { runs, frames: runs.length * count, seconds: runs.length * count / settings.fps, standIn: entries === null, notEntered };
 }
 
 /** The name of a frame's file: its place in what is written, not its index in the take. */
