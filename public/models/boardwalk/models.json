@@ -137,8 +137,8 @@
    "materials": [
     "dock-and-boardwalk-wood"
    ],
-   "triangles": 1032,
-   "bytes": 57556
+   "triangles": 1892,
+   "bytes": 104164
   },
   {
    "part": "boardwalk.trunk-boardwalk-left",
@@ -165,8 +165,8 @@
    "materials": [
     "leafy-door-vines"
    ],
-   "triangles": 13280,
-   "bytes": 917980
+   "triangles": 19432,
+   "bytes": 1369520
   },
   {
    "part": "boardwalk.vine-curtain-across-the-boardwalk",
@@ -175,8 +175,8 @@
    "materials": [
     "leafy-door-vines"
    ],
-   "triangles": 11968,
-   "bytes": 827452
+   "triangles": 17568,
+   "bytes": 1213856
   }
  ],
  "maps": {

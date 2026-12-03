@@ -6,7 +6,7 @@ Written Dec 3, 2026, 8:32 AM MT, by `scenes_near_builder`. `kit/06-ASSETS.md`, B
 
 The script imports `bpy`, so it is not on this branch (note of the lead, Dec 3, 2026, 7:46 AM MT, step 4). It lies on the branch `agent/scenes-near-bake`, which is never merged into `main`:
 
-- branch `agent/scenes-near-bake`, commit `fb84179`
+- branch `agent/scenes-near-bake`, commit `afbceac`
 - `pipeline/blender/boardwalk/build.py`: the script
 - `pipeline/blender/boardwalk/shapes.json`: every shape number the script uses, each the build's starting number
 
@@ -24,7 +24,7 @@ Blender 4.5.17 LTS for Linux (`blender-4.5.17-linux-x64.tar.xz`, sha256 `b7d09d1
 
 `--render <png> --view <a view of the config>` adds a plain render of the shapes at that view's camera, for a working look only. One take was made of each file at this commit; the files here are that take.
 
-MEASURED (Dec 3, 2026, 8:31 AM MT): two runs at `2155f9b`, the commit before, on one machine wrote the same bytes for all 27 files (sha256 of each compared). Not measured again at `fb84179`. UNKNOWN: the same on another machine.
+MEASURED (Dec 3, 2026, 8:31 AM MT): two runs at `2155f9b`, the commit before, on one machine wrote the same bytes for all 27 files (sha256 of each compared). Not measured again at `afbceac`. UNKNOWN: the same on another machine.
 
 ## What it writes (all in `public/models/boardwalk/`)
 
