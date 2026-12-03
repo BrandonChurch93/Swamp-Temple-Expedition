@@ -18,6 +18,7 @@ import { placesOf as heartPlaces } from '../heart/system.ts';
 import { alongOf, lengthOf, lowestBetween, pointAlong, UNIT, wayOut } from './way.ts';
 import { sinkingOf, sunkAtMake, sunkAtTick } from './sinking.ts';
 import { BY_WALKER, START_UNIT_KEY } from '../logrun/words.ts';
+import { doorState, shutRows, UNIT as GATE, type GateSlot } from '../gate/system.ts';
 
 export { alongOf, lengthOf, pointAlong, UNIT, wayOut };
 
@@ -33,9 +34,15 @@ const buildOf = (sources: WalkSources): EscapeBuild => (sources.config.units as 
  * release and the boarding that the wave's front has reached (it never runs back). And how the room's water goes
  * on: its rise for a walker who stands, in metres a second, as it was set when the room's water took over; and
  * the climb of the sheet to the room's floor where the walker himself came into a room whose floor lay over it:
- * from where, to where, in how many ticks, and how many of them are done (all 0 where there is none).
+ * from where, to where, in how many ticks, and how many of them are done (all 0 where there is none). And
+ * `kept`: true from the tick the walker is through the gap of the round door until that door is shut for good;
+ * the sheet of the last room is drawn as it stood for so long, neither rising nor falling (the lead's ruling of
+ * Dec 3, 2026, 11:58 AM MT: the sheet never goes at once where he can see it).
  */
-export interface EscapeSlot extends Seen { water: number; surfaceYM: number; alongM: number; boatM: number; fell: string[]; fallen: number[]; waveShare: number; riseMps: number; climbFromYM: number; climbToYM: number; climbTicks: number; climbedTicks: number }
+export interface EscapeSlot extends Seen { water: number; surfaceYM: number; alongM: number; boatM: number; fell: string[]; fallen: number[]; waveShare: number; riseMps: number; climbFromYM: number; climbToYM: number; climbTicks: number; climbedTicks: number; kept: boolean }
+
+/** How the gate's door stands when nothing can be seen through it any more (src/scenes/gate/system.ts, DoorState). */
+const SHUT_FOR_GOOD: ReturnType<typeof doorState>['stands'] = 'shut for good';
 
 /** No climb of the sheet. */
 const NO_CLIMB = { climbFromYM: 0, climbToYM: 0, climbTicks: 0, climbedTicks: 0 };
@@ -255,7 +262,7 @@ export function travelBy(slot: EscapeSlot, world: World, of: { thing: Thing; inR
 }
 
 export const mechanism: Mechanism<EscapeSlot> = {
-  rest: (world) => ({ at: world.table.first, water: -1, surfaceYM: 0, alongM: 0, boatM: 0, fell: [], fallen: [], waveShare: 0, riseMps: 0, ...NO_CLIMB }),
+  rest: (world) => ({ at: world.table.first, water: -1, surfaceYM: 0, alongM: 0, boatM: 0, fell: [], fallen: [], waveShare: 0, riseMps: 0, ...NO_CLIMB, kept: false }),
   on(slot, row: ActRow, world) {
     const rooms = roomsOf(world);
     const water = roomAt(world, row.to);
@@ -264,9 +271,12 @@ export const mechanism: Mechanism<EscapeSlot> = {
     const live = slot.at === row.from;
     // A room's water starts from its own height where the room is made at once (a preset, a set-back). Where the
     // walker himself comes into the room, `comeInto` says where it stands: no sheet appears at once.
-    if (water !== slot.water || row.by !== BY_WALKER) {
+    // The walker himself goes out through the gap of the round door: the sheet stays as it stood, and rises no more,
+    // until the door is shut for good (the step of the system ends it).
+    if (live && slot.water >= 0 && water < 0 && row.id === shutRows(world).through.id) next = { ...next, kept: true, riseMps: 0, ...NO_CLIMB };
+    else if (water !== slot.water || row.by !== BY_WALKER) {
       const comes = live && row.by === BY_WALKER && water >= 0;
-      next = { ...next, water, ...(water < 0 ? { surfaceYM: 0, riseMps: 0, ...NO_CLIMB } : comes ? comeInto(world, rooms[water], slot.water < 0 ? undefined : slot.surfaceYM) : { surfaceYM: rooms[water].fromYM, riseMps: rooms[water].riseMps, ...NO_CLIMB }) };
+      next = { ...next, kept: false, water, ...(water < 0 ? { surfaceYM: 0, riseMps: 0, ...NO_CLIMB } : comes ? comeInto(world, rooms[water], slot.water < 0 ? undefined : slot.surfaceYM) : { surfaceYM: rooms[water].fromYM, riseMps: rooms[water].riseMps, ...NO_CLIMB }) };
     }
     const board = boarding(world.sources, world.table);
     // The wave is released with nothing of its way made; a slot made aboard has the whole of it behind it.
@@ -432,13 +442,19 @@ export const system: System<EscapeSlot> = {
     let slot = follow(mechanism, before, world, tick.table().at);
     report(tick, reachOf(slot, world), (_reach, row) => { const next = mechanism.on(slot, row, world); slot = { ...next, at: row.to }; });
     slot = follow(mechanism, slot, world, tick.table().at);
+    // The sheet kept since he went through the gap is drawn no more once the round door is shut for good; the door
+    // is the gate's, read as it stood a tick ago (and a world with no gate has no door to see it through).
+    if (slot.kept) {
+      const door = tick.before.slots[GATE] as GateSlot | undefined;
+      if (door === undefined || doorState(door, world).stands === SHUT_FOR_GOOD) slot = { ...slot, kept: false, water: -1, surfaceYM: 0 };
+    }
     const at = tick.table().at;
     const alongM = alongOf(wayOut(world.sources), tick.walker.feet);
     const room = roomsOf(world)[slot.water];
     // The water rises wherever it can get him: in the states of the row's obstacle, and in the state he is put back to, where he may wait (the lead's ruling of Dec 3, 2026, 9:00 AM MT).
     // While the sheet climbs to the room's floor it goes by the ease of its climb and by no walker; from there it
     // rises as walk's rule has it, at the rate set when he came in.
-    const rises = room !== undefined && risesAt(room, at);
+    const rises = !slot.kept && room !== undefined && risesAt(room, at);
     const climbedTicks = rises && climbing(slot) ? slot.climbedTicks + 1 : slot.climbedTicks;
     const surfaceYM = !rises ? slot.surfaceYM
       : climbing(slot) ? Math.max(slot.surfaceYM, slot.climbFromYM + (slot.climbToYM - slot.climbFromYM) * eased(climbedTicks / slot.climbTicks))
