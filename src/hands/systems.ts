@@ -1,0 +1,105 @@
+// The system of the hands (src/walk/contract.ts, What another folder writes; src/walk/HANDING-IN.md). It reports
+// the acts of gripping to the table, for the tools and for every other thing a hand carries (the lead's ruling,
+// Dec 3, 2026, 2:43 AM MT): taking, drawing a thing from where it rides (`hold`), putting it away (`stow`),
+// setting it down, picking it up, and losing one let go over no floor. It also tells the table the time that
+// passes for the things that lie or are out of reach (`wait`), a tick at a time. It reports no act of a scene's
+// mechanism and none on a creature. It draws nothing: ./draw.ts draws what the slot holds.
+import type { Moving, System, TickContext, Vec3, World } from '../walk/contract.ts';
+import { floorAt } from '../walk/state.ts';
+import { yawOf } from '../walk/geometry.ts';
+import { allActs } from '../walk/table.ts';
+import type { ToolRow } from '../walk/types.ts';
+import { HANDS, HAND_NAMES, buildOf, type HandName } from './numbers.ts';
+import { apart, gapToThing, lyingPose } from './places.ts';
+import { lanternShape, swingShape } from './shapes.ts';
+import { handsHolding, settle, type HandsSlot } from './slot.ts';
+
+/** The act of the table that takes a thing for the first time. */
+function takeOf(world: World, id: string): { verb: string; thing?: string } | null {
+  const row = allActs(world.table).find((a) => a.gives === id && a.by === 'walker');
+  return row ? { verb: row.verb, ...(row.thing === undefined ? {} : { thing: row.thing }) } : null;
+}
+
+/** A closing hand takes the nearest thing within reach that the table lets it have. Returns the slot with the thing in the hand, or the slot as it was. */
+function close(slot: HandsSlot, hand: HandName, tick: TickContext): HandsSlot {
+  const { world } = tick;
+  const n = buildOf(world);
+  const table = tick.table();
+  const at = slot.hands[hand].pose.p;
+  const near: { tool: ToolRow; gap: number }[] = [];
+  for (const tool of world.table.tools) {
+    const place = table.tools[tool.id];
+    const pose = slot.things[tool.id]?.pose;
+    if (!pose || (place !== 'found' && place !== 'rides' && place !== 'down')) continue;
+    const gap = gapToThing(world, tool, pose, at);
+    if (gap > n.reachM) continue;
+    // A thing for both hands wants both closed on it, and both empty.
+    if (tool.hands > 1 && !HAND_NAMES.every((h) => tick.walker.grip[h] && slot.hands[h].holds === null && gapToThing(world, tool, pose, slot.hands[h].pose.p) <= n.reachM)) continue;
+    near.push({ tool, gap });
+  }
+  near.sort((a, b) => a.gap - b.gap);
+  for (const { tool } of near) {
+    const place = table.tools[tool.id];
+    const input = place === 'found' ? takeOf(world, tool.id) : { verb: place === 'rides' ? 'hold' : 'pick up', thing: tool.id };
+    if (!input || !tick.act(input, { p: at }).ok) continue;
+    const hands = { ...slot.hands };
+    for (const h of tool.hands > 1 ? HAND_NAMES : [hand]) hands[h] = { ...hands[h], holds: tool.id };
+    return { ...slot, hands, things: { ...slot.things, [tool.id]: { ...slot.things[tool.id], place: 'hand', loose: false, lastHand: hand } } };
+  }
+  return slot;
+}
+
+/** An opening hand lets its thing go: into the place where it rides if the hand is there, else down onto the floor under the hand, else, over no floor, out of reach. */
+function open(slot: HandsSlot, hand: HandName, tick: TickContext): HandsSlot {
+  const { world } = tick;
+  const n = buildOf(world);
+  const id = slot.hands[hand].holds;
+  const tool = world.table.tools.find((t) => t.id === id);
+  if (!tool || id === null || tick.table().tools[id] !== 'hand') return slot;
+  const at: Vec3 = slot.hands[hand].pose.p;
+  const hands = { ...slot.hands };
+  for (const h of handsHolding(slot, id)) hands[h] = { ...hands[h], holds: null };
+  const gone = (thing: HandsSlot['things'][string]): HandsSlot => ({ ...slot, hands, things: { ...slot.things, [id]: thing } });
+  const was = slot.things[id];
+  const ride = slot.rides[id];
+  if (ride && apart(ride, at) <= n.stowReachM && tick.act({ verb: 'stow', thing: id }, { p: at }).ok) return gone({ ...was, place: 'rides', lastHand: hand });
+  const floor = floorAt(world.ground, at[0], at[2]);
+  if (floor === null) return tick.act({ verb: 'lose', thing: id }, { p: at }).ok ? gone({ ...was, place: 'lost', pose: null, lastHand: hand }) : slot;
+  if (!tick.act({ verb: 'set down', thing: id }, { p: at }).ok) return slot;
+  // The table itself says whether it lies within reach or is out of reach where it fell.
+  const place = tick.table().tools[id];
+  return gone({ ...was, place, pose: place === 'down' ? lyingPose(world, tool, at[0], floor, at[2], yawOf(slot.hands[hand].pose.q)) : null, lastHand: hand });
+}
+
+const hands: System<HandsSlot> = {
+  name: HANDS,
+  make: (at) => settle(at.world, null, at.walker, at.table, true),
+  step(before, tick) {
+    // The time of the things that lie or are out of reach, once at every tick, in the shape src/walk/HANDING-IN.md
+    // gives it (Who reports an act, point 4): nobody else tells the table of it.
+    tick.act({ verb: 'wait', seconds: tick.world.tickSeconds });
+    // What the table did since the tick before (a scene's act on a thing, a thing that came back) comes first.
+    let slot = settle(tick.world, before, tick.walker, tick.table(), false);
+    for (const hand of HAND_NAMES) {
+      const held = slot.hands[hand].holds;
+      if (tick.gripped[hand]) {
+        // A hand that closes on what it already holds has gripped it: from now it lets go as any hand does.
+        if (held !== null) slot = { ...slot, things: { ...slot.things, [held]: { ...slot.things[held], loose: false } } };
+        else slot = close(slot, hand, tick);
+      }
+      if (tick.letGo[hand] && held !== null && !slot.things[held].loose) slot = open(slot, hand, tick);
+    }
+    return settle(tick.world, slot, tick.walker, tick.table(), false);
+  },
+  moving(slot, _tick, world): Moving {
+    const shapes: Moving['shapes'] = [];
+    const swing = swingShape(slot, world);
+    if (swing) shapes.push({ id: `${HANDS}.swing`, shape: swing, solid: false, touch: false });
+    const light = lanternShape(slot, world);
+    if (light) shapes.push({ id: `${HANDS}.light`, shape: light, solid: false, touch: false });
+    return { shapes, waters: [], floors: [] };
+  },
+  putBack: (slot, back) => settle(back.world, slot, back.walker, back.walker.table, true),
+};
+
+export const systems: readonly System[] = [hands as System];

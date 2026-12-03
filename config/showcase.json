@@ -964,6 +964,90 @@
         "use": "taking it starts the flood; it is in the walker's hand at the last look back"
       }
     },
+    "build": {
+      "note": "The hands' own numbers (src/hands/), each the build's starting number, set in Phase 2 where the kit leaves the number to the builder (addendum 005, rule 23). Metres, seconds and metres a second, as each key's name says. A list of three sizes is across, up and along: [x, y, z] of the shape's own frame.",
+      "reachM": 0.35,
+      "reachMNote": "How near a closing hand must be to a thing (to its grip, or to its side for a thing wider than a hand) to take it, to draw it from where it rides, or to pick it up. The build's starting number, set in Phase 2 (addendum 005, rule 23), free to tune.",
+      "stowReachM": 0.35,
+      "stowReachMNote": "How near an opening hand must be to the place where its thing rides for the thing to be put away there and not set down. The build's starting number, set in Phase 2 (addendum 005, rule 23), free to tune.",
+      "handSizeM": [
+        0.09,
+        0.05,
+        0.18
+      ],
+      "handSizeMNote": "The grey stand-in of one hand: a box. The build's starting number, set in Phase 2 (addendum 005, rule 23), free to tune.",
+      "macheteBladeM": [
+        0.05,
+        0.012,
+        0.45
+      ],
+      "macheteBladeMNote": "The grey stand-in of the machete's blade: a box, its length along the hand's forward. The build's starting number, set in Phase 2 (addendum 005, rule 23), free to tune.",
+      "macheteGripM": [
+        0.035,
+        0.035,
+        0.14
+      ],
+      "macheteGripMNote": "The grey stand-in of the machete's grip: a box, held at its middle. The build's starting number, set in Phase 2 (addendum 005, rule 23), free to tune.",
+      "lanternBodyM": [
+        0.16,
+        0.3,
+        0.16
+      ],
+      "lanternBodyMNote": "The grey stand-in of the lantern: a box, hung by its top. Its height is the 0.30 m that world/inventory.json takes the lantern as. The build's starting number, set in Phase 2 (addendum 005, rule 23), free to tune.",
+      "sheathM": [
+        0.07,
+        0.4,
+        0.04
+      ],
+      "sheathMNote": "The grey stand-in of the sheath on the hip: a box. The build's starting number, set in Phase 2 (addendum 005, rule 23), free to tune.",
+      "beltHookM": [
+        0.04,
+        0.06,
+        0.04
+      ],
+      "beltHookMNote": "The grey stand-in of the hook on the belt: a box. The build's starting number, set in Phase 2 (addendum 005, rule 23), free to tune.",
+      "sheathAtM": [
+        0.2,
+        0.95,
+        0
+      ],
+      "sheathAtMNote": "Where the mouth of the sheath is on the walker: to the side of the main hand, above the feet, behind the middle of the body. The build's starting number, set in Phase 2 (addendum 005, rule 23), free to tune.",
+      "beltHookAtM": [
+        0.2,
+        0.95,
+        0
+      ],
+      "beltHookAtMNote": "Where the hook on the belt is on the walker: to the side of the other hand, above the feet, behind the middle of the body. The build's starting number, set in Phase 2 (addendum 005, rule 23), free to tune.",
+      "bladeThing": "machete",
+      "bladeThingNote": "The thing of hands.items that is a blade on a grip: the hands draw it as macheteBladeM on macheteGripM, and its swing is the shape of that blade. The build's reading, set in Phase 2 (addendum 005, rule 23).",
+      "lightThing": "lantern",
+      "lightThingNote": "The thing of hands.items that hangs from the hand by its top and is held up: the hands draw it as lanternBodyM. The build's reading, set in Phase 2 (addendum 005, rule 23).",
+      "foundAt": {
+        "machete": "top",
+        "lantern": "hook"
+      },
+      "foundAtNote": "How a thing waits on the solid of world/layout.json that names it: top is stuck into its top (hands.items.machete.foundAt), hook is hung at its side toward the nearest point of the path (hands.items.lantern.foundAt). A thing not named here is the solid itself. The build's reading of the two foundAt lines, set in Phase 2 (addendum 005, rule 23).",
+      "postHookBelowTopM": 0.15,
+      "postHookBelowTopMNote": "How far below the top of the mooring post the top of the lantern hangs on its hook. The build's starting number, set in Phase 2 (addendum 005, rule 23), free to tune.",
+      "postHookOutM": 0.15,
+      "postHookOutMNote": "How far out from the side of the mooring post the lantern hangs on its hook. The build's starting number, set in Phase 2 (addendum 005, rule 23), free to tune.",
+      "bladeInPostM": 0.15,
+      "bladeInPostMNote": "How deep the machete's blade is stuck into the top of the mooring post. The build's starting number, set in Phase 2 (addendum 005, rule 23), free to tune.",
+      "swingMinSpeedMps": 2,
+      "swingMinSpeedMpsNote": "The least speed of the tip of the machete's blade at which the machete counts as swung, and its swing is a shape the walk and the scenes can meet. The build's starting number, set in Phase 2 (addendum 005, rule 23), free to tune.",
+      "lanternUpBelowEyesM": 0.45,
+      "lanternUpBelowEyesMNote": "The lantern counts as held up while the hand that holds it is no more than this far below the walker's eyes. The build's starting number, set in Phase 2 (addendum 005, rule 23), free to tune.",
+      "wordsLetterWidthPerHeight": 0.6,
+      "wordsLetterWidthPerHeightNote": "The width one letter of a line takes, as a part of the height of a capital (engine.wordsLetterHeightM, the engine's key): what the hands reckon the length of a line with, so that no line lies across another thing the walker must take. The build's starting number, set in Phase 2 (addendum 005, rule 23), free to tune.",
+      "wordsAboveM": 0.15,
+      "wordsAboveMNote": "How far above the top of its thing the middle of a line of words floats. The build's starting number, set in Phase 2 (addendum 005, rule 23), free to tune.",
+      "wordsBesideM": 0.12,
+      "wordsBesideMNote": "The gap between the side of a thing and the near end of the line of words that floats beside it. The build's starting number, set in Phase 2 (addendum 005, rule 23), free to tune.",
+      "wordsLineGapM": 0.05,
+      "wordsLineGapMNote": "The gap between two lines of words that stand over each other at reading distance. The build's starting number, set in Phase 2 (addendum 005, rule 23), free to tune.",
+      "wordsFarSeconds": 4,
+      "wordsFarSecondsNote": "How long the dropped words show at reading distance, once, for a walker who has gone more than messages.dropFarM from the thing, before they fade. The build's starting number, set in Phase 2 (addendum 005, rule 23), free to tune."
+    },
     "bothHandsFree": "For the moments both hands are wanted, such as turning the stone disc, the machete goes in its sheath and the lantern on its belt hook. The stone disc is carried in two hands, and the machete is needed twice on the way to the gate: at the thick vines on the causeway and at the vines on the door. The walker sets the disc down within reach, on the stone, while the machete works, and picks it up again. The performer does it this way in the film (the manager's call (Dec 2, 2026)).",
     "look": "What the walker's own hands and arms look like is not settled by any picture. The planner's call (Dec 1, 2026): plain bare hands in the look of the pictures' period, no gloves unless a picture shows them, until Brandon says otherwise: the hands are among the things he checks at Review stop 1, with no question of their own.",
     "note": "hand: main is the walker's stronger hand, other is the other hand. No picture settles which side the main hand is: the builder picks the side once, for the whole film, before the first still that is judged, looking at where the approved pictures have the carried light fall (world/inventory.json), and logs it in kit/PROGRESS.md under Decisions made by the Builder (the manager's call, Dec 2, 2026). Which hand holds what, and where each thing rides when it is not held, follow the outline (In your hands); a thing with ridesAt none is the planner's call (Dec 1, 2026). How the stone disc is set down while the machete works is the manager's call (Dec 2, 2026). picture names the picture of the thing, a key of the final picture set (keysPendingWords). Grips and how the hands move: kit/03-METHOD.md, The hands and the tools."
