@@ -24,6 +24,15 @@ def facts(path):
 def put(src, dst):
     os.makedirs(os.path.dirname(dst), exist_ok=True); shutil.copyfile(src, dst); return facts(dst)
 
+def put_sheet(src, dst):
+    """A sheet as the look reads it (src/world/maps.ts: row 0 of a file is v = 1 of the mesh's TEXCOORD_0). The bake
+    writes a sheet as the .glb's own pictures lie (row 0 is v = 0), which is how its own render reads it, so the rows
+    are turned top to bottom here, pixel for pixel, and nothing else of the picture changes."""
+    from PIL import Image
+    os.makedirs(os.path.dirname(dst), exist_ok=True)
+    with Image.open(src) as picture: picture.transpose(Image.FLIP_TOP_BOTTOM).save(dst, format='PNG', optimize=True)
+    return facts(dst)
+
 def dump(data, path):
     json.dump(data, open(path, 'w'), indent=1); open(path, 'a').write('\n')
 
@@ -82,7 +91,8 @@ def tools_in(tools, root, under, served, config, branch, commit):
                      'triangles': sum(rec[n]['triangles'] for n in seen['nodes']), 'bytes': files[key]['bytes']})
     maps = {}; sheets = {}
     for material, row in rec['maps'].items():
-        sheets[row['colour']] = put(os.path.join(tools, row['colour']), os.path.join(folder, row['colour']))
+        sheets[row['colour']] = put_sheet(os.path.join(tools, row['colour']), os.path.join(folder, row['colour']))
+        row = dict(row, bytes=dict(row.get('bytes', {}), colour=sheets[row['colour']]['bytes']))
         maps[material] = row
     table = {'unit': rec['unit'],
              'note': 'The table of the things the walker\'s hands hold: the files of this folder that pipeline/blender/hands/tools.py wrote on its bake branch (src/hands/model.json names the branch and its commit), and under maps the colour sheet of each material, by the material\'s name, as the look reads sheets (src/world/maps.ts). The two hands lie in this folder too and wear no sheet.',
