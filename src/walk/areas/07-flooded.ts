@@ -13,7 +13,7 @@ export function flooded(b: AreaBuilder): void {
   const foot = b.state('foot', 'at the foot of the stair, waist-deep, at the kerb of the pool; no catch holds');
   const under = b.state('under', 'at the kerb, the head under the water; no catch holds', { at: foot });
   const holds = [under];
-  for (let k = 1; k < n; k += 1) holds.push(b.state(`catch${k}`, `${k} of ${n} catches hold`));
+  for (let k = 1; k < n; k += 1) holds.push(b.state(`catch${k}`, `${k} of the ${n} catches ${k === 1 ? 'holds' : 'hold'}`));
   const open = b.state('open', `all ${n} catches hold, the far door sunk`);
   holds.push(open);
 

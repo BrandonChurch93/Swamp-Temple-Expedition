@@ -105,8 +105,15 @@ interface Told { rows: Map<Input, ActRow>; acts: Map<string, ActRow>; words: Map
 
 function areaSection(a: AreaRows, subject: string, table: WalkTable, told: Told): string[] {
   const out: string[] = [];
-  const open: string[] = [];
-  const mark = (what: string, m: OpenMark | undefined) => { if (m) open.push(openLine(what, m, subject)); };
+  // A mark that stands on several rows of the area is printed once, with every row it stands on named.
+  const open = new Map<string, { whats: string[]; m: OpenMark }>();
+  const mark = (what: string, m: OpenMark | undefined) => {
+    if (!m) return;
+    const key = openLine('', m, subject);
+    const g = open.get(key) ?? { whats: [], m };
+    if (!g.whats.includes(what)) g.whats.push(what);
+    open.set(key, g);
+  };
   out.push(`## Area ${a.area} · ${a.name} (${code(a.unit)})`, '');
 
   out.push('States:', '');
@@ -172,7 +179,7 @@ function areaSection(a: AreaRows, subject: string, table: WalkTable, told: Told)
     }
   }
   out.push('', 'Open points:', '');
-  out.push(...(open.length ? [...new Set(open)] : ['- None.']), '');
+  out.push(...(open.size ? [...open.values()].map((g) => openLine(list(g.whats.map((w, i) => (i ? `${w[0].toLowerCase()}${w.slice(1)}` : w))), g.m, subject)) : ['- None.']), '');
   return out;
 }
 
