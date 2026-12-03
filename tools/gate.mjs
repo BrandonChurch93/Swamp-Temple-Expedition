@@ -3,7 +3,7 @@
 // commands; kit/08-BUILD-ORDER.md ("Done when" is the phase's gate); kit/07-QUALITY-BAR.md, Machine checks.
 // It ends 0 only when every line passes: 1 when a line fails, 2 when none fails but a check or the
 // tool it needs is not there yet. A line that is not there is never counted as passed.
-import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { closeSync, existsSync, openSync, readFileSync, readSync, readdirSync, statSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { join } from 'node:path';
 import { ROOT, readConfig, readFlags, rootPath } from './lib/config.mjs';
@@ -28,6 +28,7 @@ const ctx = {
   exists: (path) => existsSync(rootPath(path)),
   sha256: (path) => { try { return sha256OfFile(rootPath(path)); } catch { return null; } },
   size: (path) => { try { return statSync(rootPath(path)).size; } catch { return null; } },
+  bytes: (path, n) => { try { const fd = openSync(rootPath(path), 'r'); const head = Buffer.alloc(n); const got = readSync(fd, head, 0, n, 0); closeSync(fd); return head.subarray(0, got); } catch { return null; } },
   run: (cmd, args) => {
     const got = spawnSync(cmd, args, { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, env: { ...process.env, NO_COLOR: '1', FORCE_COLOR: '0' } });
     return { code: got.status === null ? 1 : got.status, out: `${got.stdout || ''}${got.stderr || ''}` };

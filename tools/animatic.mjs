@@ -19,8 +19,12 @@ import { boxOf, holdsStill, pngChunks, shifted, soften, topBoxes, wordsInside } 
 const LOOK = { letters: [255, 243, 222], shadow: [14, 10, 6], shadowStrength: 0.85, shadowGain: 2.2, softPart: 0.1, dropPart: 0.05 };
 // Serif fonts looked for on the machine, in this order; --font <file> names another. None is downloaded.
 const SERIFS = ['Linux Libertine O', 'Libertinus Serif', 'EB Garamond', 'Liberation Serif', 'DejaVu Serif', 'FreeSerif', 'Georgia', 'Times New Roman'];
-// The encoder: H.264 as a phone plays it. The thread count is fixed so that it does not follow the machine.
-const ENCODE = { crf: 23, preset: 'medium', threads: 4, maxRate: '3M', buffer: '6M' };
+// The quality of the encode, one number: the constant rate factor of libx264. A larger number gives a
+// smaller file and a rougher picture. It is set so that the rough cut can go out as an attached file.
+const QUALITY = 30;
+// The rest of the encoder: H.264 as a phone plays it. The thread count is fixed so that it does not
+// follow the machine. `aq-mode=3` spends more of the bits on dark, even areas (fog, black water).
+const ENCODE = { preset: 'slow', threads: 4, x264: 'aq-mode=3' };
 const CHUNK = 12;
 
 const { flags } = readFlags();
@@ -92,8 +96,8 @@ checked.shots.forEach((shot, index) => {
 const file = `${outDir}/${name}`;
 const encoder = spawn('ffmpeg', [
   '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', `${preview.width}x${preview.height}`, '-r', String(preview.fps), '-i', '-',
-  '-an', '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-c:v', 'libx264', '-preset', ENCODE.preset, '-crf', String(ENCODE.crf),
-  '-maxrate', ENCODE.maxRate, '-bufsize', ENCODE.buffer, '-threads', String(ENCODE.threads), '-pix_fmt', 'yuv420p',
+  '-an', '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-c:v', 'libx264', '-preset', ENCODE.preset, '-crf', String(QUALITY),
+  '-x264-params', ENCODE.x264, '-threads', String(ENCODE.threads), '-pix_fmt', 'yuv420p',
   '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv',
   '-map_metadata', '-1', '-fflags', '+bitexact', '-flags:v', '+bitexact', '-movflags', '+faststart', file,
 ], { stdio: ['pipe', 'inherit', 'inherit'] });
@@ -185,7 +189,7 @@ const record = makeRecord('animatic', {
   framesSha256Of: `the ${written} frames as they go to the encoder, rgb24, ${preview.width}x${preview.height}, in order`,
   font: { family: font.family, style: font.style, file: font.file, sha256: font.sha256, chosenBy: font.chosenBy },
   message: messageShot ? { shot: messageShot.id, thing: messageShot.message.thing, words: messageShot.message.words, look: messageShot.message.look, lookNumbers: LOOK, letterSizeInThePicture: words.size, boxInThePicture: words.box } : null,
-  encoder: { ...ENCODE, ffmpeg: execFileSync('ffmpeg', ['-version'], { encoding: 'utf8' }).split('\n')[0] },
+  encoder: { quality: QUALITY, qualityIs: 'the constant rate factor of libx264 (-crf)', ...ENCODE, ffmpeg: execFileSync('ffmpeg', ['-version'], { encoding: 'utf8' }).split('\n')[0] },
   pictures,
   recipe: `Each frame is a window of one approved picture, brought down to ${preview.width}x${preview.height} by code (the mean of the pixels each output pixel covers), never enlarged; the frames go as raw pixels to ffmpeg (libx264, yuv420p, moov first, no audio). The approved pictures are read and not changed. A content credentials block of a picture is not carried into the MP4 by this change of format.`,
 });

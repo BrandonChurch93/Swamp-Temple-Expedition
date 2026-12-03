@@ -7,7 +7,9 @@
     "sp1: where the walker does something first, the shots show the place before it (before), the action (action) and then the picture's state (state), in that order (settled point SP1).",
     "bridge: a short bridging shot of a unit that has no moment; it sits inside the seconds of the moment it is listed under.",
     "move: how the picture is shown. whole is the picture whole, held still. push in, pull back and drift are one slow move of a window inside the picture, in even steps from the first frame of the shot to its last. x and y are the middle of the window and w its width, each as a part of the picture (0 to 1); the height of the window follows from the shape of formats.preview. A window is never smaller than the preview in the picture's own pixels, so no picture is shown larger than it is.",
-    "message: the first pick-up message, shown once. thing is the thing of messages.items whose words are shown; x and y are the middle of the line of words and height the height of its letters, each as a part of the picture; fromBeat and toBeat are the beats of the shot between which it is seen, and fadeBeats how long it takes to come and to go.",
+    "message: the first pick-up message, shown once. thing is the thing of messages.items whose words are shown; x and y are the middle of the line of words each as a part of the picture, and height the size of its letters as a part of the picture's height; fromBeat and toBeat are the beats of the shot between which it is seen, and fadeBeats how long it takes to come and to go.",
+    "Where two shots in a row are drawn from one picture, the window the first ends on and the window the second starts on share at most half of the smaller one's area, or one of them is the picture whole, so that the cut reads as a cut.",
+    "partNotes: a line of words printed under a part in cut/CUES.md, by the id of the part.",
     "byFrame is made by `npm run cut -- --keep` and never typed. cut/CUES.md is the same list in words, made by the same command."
   ],
   "notes": [
@@ -25,6 +27,9 @@
     "does": "The prompt text is typed and the build runs on the screen. The text is Brandon's and is not known yet. A hard cut leads to frame 0 of the body.",
     "frames": null
   },
+  "partNotes": {
+    "m9": "Whole bars stand. The cut list is in whole bars (`kit/08-BUILD-ORDER.md`, line 76; `kit/05-ARCHITECTURE.md`, line 213), and every bar line is a beat of the grid (`kit/01-BRIEF.md`, line 134). The seconds of `film.timing` are starting values: they stand last among the fitting priorities and are open to tuning (`kit/01-BRIEF.md`, lines 141 and 220). This is the lead's reading (Dec 2, 2026); it goes to the manager, and nothing waits for an answer."
+  },
   "shots": [
     {
       "id": "m1.1",
@@ -41,9 +46,9 @@
           "w": 1
         },
         "to": {
-          "x": 0.5,
-          "y": 0.52,
-          "w": 0.86
+          "x": 0.62,
+          "y": 0.45,
+          "w": 0.62
         }
       }
     },
@@ -84,19 +89,19 @@
       "move": {
         "kind": "push in",
         "from": {
-          "x": 0.62,
+          "x": 0.68,
           "y": 0.5,
-          "w": 0.76
+          "w": 0.64
         },
         "to": {
-          "x": 0.66,
+          "x": 0.7,
           "y": 0.44,
-          "w": 0.6
+          "w": 0.56
         }
       },
       "message": {
         "thing": "machete",
-        "x": 0.585,
+        "x": 0.6,
         "y": 0.25,
         "height": 0.042,
         "fromBeat": 0,
@@ -163,16 +168,16 @@
         "bar": 0
       },
       "move": {
-        "kind": "pull back",
+        "kind": "push in",
         "from": {
           "x": 0.5,
           "y": 0.5,
-          "w": 0.84
+          "w": 1
         },
         "to": {
           "x": 0.5,
           "y": 0.5,
-          "w": 1
+          "w": 0.84
         }
       }
     },
@@ -210,14 +215,14 @@
       "move": {
         "kind": "drift",
         "from": {
-          "x": 0.62,
+          "x": 0.72,
           "y": 0.62,
-          "w": 0.6
+          "w": 0.5
         },
         "to": {
-          "x": 0.38,
-          "y": 0.64,
-          "w": 0.6
+          "x": 0.62,
+          "y": 0.62,
+          "w": 0.5
         }
       }
     },
@@ -235,12 +240,12 @@
         "kind": "push in",
         "from": {
           "x": 0.3,
-          "y": 0.64,
+          "y": 0.62,
           "w": 0.56
         },
         "to": {
           "x": 0.27,
-          "y": 0.66,
+          "y": 0.62,
           "w": 0.5
         }
       }
@@ -388,16 +393,16 @@
       "sp1": "before",
       "does": "Stands on the sill just inside the door and watches the spiked logs swing across the corridor, one after another; the head follows the nearest one there and back.",
       "move": {
-        "kind": "push in",
+        "kind": "pull back",
         "from": {
           "x": 0.5,
           "y": 0.5,
-          "w": 1
+          "w": 0.82
         },
         "to": {
           "x": 0.5,
           "y": 0.5,
-          "w": 0.82
+          "w": 1
         }
       }
     },
@@ -457,16 +462,16 @@
       "sp1": "before",
       "does": "Walks into the hall of roots with the lantern raised. The head goes up to the shafts of light from the roof holes and down the hanging roots to the webs across the far end.",
       "move": {
-        "kind": "push in",
+        "kind": "pull back",
         "from": {
           "x": 0.5,
-          "y": 0.5,
-          "w": 1
+          "y": 0.45,
+          "w": 0.78
         },
         "to": {
           "x": 0.5,
           "y": 0.5,
-          "w": 0.8
+          "w": 1
         }
       }
     },
@@ -503,12 +508,12 @@
       "move": {
         "kind": "push in",
         "from": {
-          "x": 0.5,
+          "x": 0.36,
           "y": 0.5,
-          "w": 0.7
+          "w": 0.6
         },
         "to": {
-          "x": 0.5,
+          "x": 0.42,
           "y": 0.48,
           "w": 0.5
         }
@@ -529,16 +534,16 @@
         "bar": 0
       },
       "move": {
-        "kind": "push in",
+        "kind": "pull back",
         "from": {
           "x": 0.5,
-          "y": 0.5,
-          "w": 1
+          "y": 0.46,
+          "w": 0.8
         },
         "to": {
           "x": 0.5,
           "y": 0.5,
-          "w": 0.86
+          "w": 1
         }
       }
     },
@@ -571,16 +576,16 @@
       "bars": 3,
       "does": "Comes down the stair into the dark water and wades along the ledge, waist-deep, past the stone heads; the right hand pulls the ring of the first head.",
       "move": {
-        "kind": "push in",
+        "kind": "pull back",
         "from": {
+          "x": 0.55,
+          "y": 0.48,
+          "w": 0.8
+        },
+        "to": {
           "x": 0.5,
           "y": 0.5,
           "w": 1
-        },
-        "to": {
-          "x": 0.55,
-          "y": 0.5,
-          "w": 0.8
         }
       }
     },
@@ -730,14 +735,14 @@
       "move": {
         "kind": "drift",
         "from": {
-          "x": 0.42,
-          "y": 0.55,
-          "w": 0.6
+          "x": 0.3,
+          "y": 0.56,
+          "w": 0.55
         },
         "to": {
-          "x": 0.56,
-          "y": 0.5,
-          "w": 0.6
+          "x": 0.36,
+          "y": 0.52,
+          "w": 0.55
         }
       }
     },
@@ -751,13 +756,13 @@
       "move": {
         "kind": "push in",
         "from": {
-          "x": 0.52,
-          "y": 0.56,
-          "w": 0.7
+          "x": 0.68,
+          "y": 0.58,
+          "w": 0.6
         },
         "to": {
-          "x": 0.52,
-          "y": 0.58,
+          "x": 0.58,
+          "y": 0.6,
           "w": 0.5
         }
       }
@@ -775,14 +780,14 @@
       "move": {
         "kind": "drift",
         "from": {
-          "x": 0.38,
-          "y": 0.52,
-          "w": 0.7
+          "x": 0.36,
+          "y": 0.7,
+          "w": 0.55
         },
         "to": {
-          "x": 0.6,
-          "y": 0.52,
-          "w": 0.7
+          "x": 0.62,
+          "y": 0.7,
+          "w": 0.55
         }
       }
     },
@@ -800,13 +805,13 @@
         "kind": "push in",
         "from": {
           "x": 0.52,
-          "y": 0.42,
-          "w": 0.8
+          "y": 0.34,
+          "w": 0.62
         },
         "to": {
           "x": 0.52,
-          "y": 0.38,
-          "w": 0.55
+          "y": 0.33,
+          "w": 0.5
         }
       }
     },

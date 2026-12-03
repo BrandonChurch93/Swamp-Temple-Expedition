@@ -13,6 +13,10 @@ const MOVES = ['whole', 'push in', 'pull back', 'drift'];
 const SP1 = ['before', 'action', 'state'];
 const SHOT_KEYS = ['id', 'moment', 'unit', 'with', 'bridge', 'picture', 'bars', 'does', 'sp1', 'hit', 'move', 'message'];
 const EPS = 1e-9;
+// Where two shots in a row are drawn from one picture, the windows on the two sides of the cut may share
+// at most this part of the smaller one's area, unless one of them is the picture whole: so that the cut
+// reads as a cut (the lead's rule for the rough cut, Dec 2, 2026). The config has no key for it.
+export const MOST_SHARED = 0.5;
 
 // ---- The grid and the map ----------------------------------------------------------------------
 
@@ -93,6 +97,38 @@ export function windowAt(ends, size, preview, i, n) {
   const t = n > 1 ? i / (n - 1) : 0;
   const mix = (a, b) => a + (b - a) * t;
   return windowPx({ x: mix(ends.from.x, ends.to.x), y: mix(ends.from.y, ends.to.y), w: mix(ends.from.w, ends.to.w) }, size, preview);
+}
+
+/** The part of the smaller of two windows (in the picture's own pixels) that lies inside the other. */
+export function sharedPart(a, b) {
+  const w = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x);
+  const h = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y);
+  if (w <= 0 || h <= 0) return 0;
+  return (w * h) / Math.min(a.w * a.h, b.w * b.h);
+}
+
+/** Whether a window is the picture whole. */
+export function isWhole(win, size) {
+  return win.w >= size.width - 1e-6 || win.h >= size.height - 1e-6;
+}
+
+/**
+ * The windows of a shot on every one of its frames, held against the preview: the smallest one, and
+ * what is wrong with any of them. `shot` carries move and frames; `size` is its picture's.
+ */
+export function everyWindow(shot, size, preview) {
+  const ends = moveEnds(shot.move, size, preview);
+  const out = { smallest: null, problems: [] };
+  let small = 0; let outside = 0;
+  for (let i = 0; i < shot.frames; i += 1) {
+    const w = windowAt(ends, size, preview, i, shot.frames);
+    if (!out.smallest || w.w < out.smallest.width) out.smallest = { frame: i, width: w.w, height: w.h };
+    if (w.w < preview.width - 1e-6 || w.h < preview.height - 1e-6) small += 1;
+    if (w.x < -1e-6 || w.y < -1e-6 || w.x + w.w > size.width + 1e-6 || w.y + w.h > size.height + 1e-6) outside += 1;
+  }
+  if (small) out.problems.push(`on ${small} of its ${shot.frames} frames the window is smaller than the preview (${preview.width} by ${preview.height}) in the picture's own pixels: the picture would be shown larger than it is`);
+  if (outside) out.problems.push(`on ${outside} of its ${shot.frames} frames the window reaches outside the picture`);
+  return out;
 }
 
 function moveProblems(shot, size, preview) {
@@ -203,8 +239,14 @@ export function checkCut(list, ctx) {
       const size = ctx.pictureSize(s.picture);
       if (!size) say(`${name}: the file of ${s.picture} cannot be read`);
       else {
-        for (const p of moveProblems(s, size, preview)) say(`${name}: ${p}`);
+        const wrong = moveProblems(s, size, preview);
+        for (const p of wrong) say(`${name}: ${p}`);
         s.size = size;
+        if (wrong.length === 0) {
+          const every = everyWindow(s, size, preview);
+          for (const p of every.problems) say(`${name}: ${p}`);
+          s.smallest = every.smallest;
+        }
       }
     }
     if (s.sp1 !== undefined && !SP1.includes(s.sp1)) say(`${name}: sp1 is none of: ${SP1.join(', ')}`);
@@ -269,6 +311,23 @@ export function checkCut(list, ctx) {
     }
   }
 
+  // Two shots in a row from one picture: the windows on the two sides of the cut.
+  const sameCuts = [];
+  for (let i = 1; i < shots.length; i += 1) {
+    const a = shots[i - 1]; const b = shots[i];
+    if (a.picture !== b.picture || !a.size || !a.smallest || !b.smallest) continue;
+    const before = windowAt(moveEnds(a.move, a.size, preview), a.size, preview, a.frames - 1, a.frames);
+    const after = windowAt(moveEnds(b.move, b.size, preview), b.size, preview, 0, b.frames);
+    const whole = isWhole(before, a.size) || isWhole(after, b.size);
+    const shared = sharedPart(before, after);
+    if (!whole && shared > MOST_SHARED + EPS) say(`shots ${a.id} and ${b.id} are both drawn from ${a.picture}, and at the cut the smaller window has ${Math.round(shared * 100)}% of its area inside the other: more than ${Math.round(MOST_SHARED * 100)}%, and neither is the picture whole, so the cut would not read as a cut`);
+    sameCuts.push({ from: a.id, to: b.id, picture: a.picture, shared, oneIsThePictureWhole: whole });
+  }
+  const measured = shots.filter((s) => s.smallest);
+  const smallestOf = measured.length ? measured.reduce((m, s) => (s.smallest.width < m.smallest.width ? s : m)) : null;
+  const partNotes = list.partNotes && typeof list.partNotes === 'object' ? list.partNotes : {};
+  for (const id of Object.keys(partNotes)) if (!partOf.has(id)) say(`partNotes names "${id}", which is no part of film.timing`);
+
   const checked = {
     map: { source: map.source, file: map.file, bpm: map.bpm, beatsPerBar: map.beatsPerBar, barSeconds: map.barSeconds, framesPerBar: map.framesPerBar },
     fps,
@@ -276,7 +335,12 @@ export function checkCut(list, ctx) {
     body: { bars: bodyBars, seconds: bodySeconds, frames: bodyFrames, atMostSeconds: film.bodySeconds },
     promptOpening: opening ? { ...opening, longestSeconds: promptLongest, frames: null } : null,
     film: { longestSeconds: bodySeconds + promptLongest, atMostSeconds: film.maxSeconds },
-    parts: partRows,
+    parts: partRows.map((p) => ({ ...p, note: typeof partNotes[p.id] === 'string' ? partNotes[p.id] : null })),
+    windows: {
+      mostShared: MOST_SHARED,
+      smallest: smallestOf ? { shot: smallestOf.id, picture: smallestOf.picture, frame: smallestOf.smallest.frame, width: smallestOf.smallest.width, height: smallestOf.smallest.height } : null,
+      cutsInsideOnePicture: sameCuts,
+    },
     shots: shots.map((s) => {
       const key = config.keys[s.picture];
       const out = { id: s.id, moment: s.moment, unit: s.unit, with: s.with || [], bridge: s.bridge || null, picture: s.picture, pictureFile: key ? key.file : null, pictureSize: s.size || null, does: s.does, sp1: s.sp1 || null, bars: s.bars, bar: s.bar, startSeconds: s.startSeconds, seconds: s.seconds, first: s.first, last: s.last, frames: s.frames, move: s.move, hit: s.hit !== undefined ? { bar: s.bar + s.hit.bar } : null, message: null };
@@ -354,6 +418,13 @@ export function cuesText(checked, config) {
   say(`- The body, which is the Without Prompt cut: ${plural(checked.shots.length, 'shot', 'shots')}, ${plural(checked.body.bars, 'bar', 'bars')}, ${plural(checked.body.seconds, 'second', 'seconds')} (${clock(checked.body.seconds)}), ${plural(checked.body.frames, 'frame', 'frames')}. The most it may be is ${num(checked.body.atMostSeconds)} seconds (\`film.bodySeconds\`).`);
   if (checked.promptOpening) say(`- The prompt opening stands before the body in the ${checked.promptOpening.cut} cut only. It may be at most ${plural(checked.promptOpening.longestSeconds, 'second', 'seconds')} long and has no frames yet, because its text is not known. With it the film is at most ${num(checked.film.longestSeconds)} seconds; the limit is ${num(checked.film.atMostSeconds)} (\`film.maxSeconds\`).`);
   say('- The rough cut is made from the approved pictures alone. Each shot shows one picture, whole or with one slow move inside it. Nothing is drawn on a picture; the one thing over a picture is the first pick-up message.');
+  if (checked.windows.smallest) {
+    const w = checked.windows.smallest;
+    say(`- No picture is shown larger than it is. On every frame of every shot the window is at least ${num(checked.preview.width)} by ${num(checked.preview.height)} of the picture's own pixels, the size of the rough cut; the smallest, in shot ${w.shot}, is ${Math.round(w.width)} by ${Math.round(w.height)}.`);
+  }
+  if (checked.windows.cutsInsideOnePicture.length) {
+    say(`- Where two shots in a row are drawn from one picture, the cut must read as a cut: at the cut the smaller window has at most ${pct(checked.windows.mostShared)} of its area inside the other, or one of the two is the picture whole. As it stands: ${checked.windows.cutsInsideOnePicture.map((c) => `${c.from} to ${c.to} ${c.oneIsThePictureWhole ? 'one is the picture whole' : pct(c.shared)}`).join('; ')}.`);
+  }
   say();
   say('## The parts');
   say();
@@ -376,6 +447,7 @@ export function cuesText(checked, config) {
     say();
     const diff = p.seconds - p.timingSeconds;
     say(`${plural(p.bars, 'bar', 'bars')}, ${plural(p.seconds, 'second', 'seconds')}${Math.abs(diff) > EPS ? ` (\`film.timing\` gives ${num(p.timingSeconds)}: ${num(Math.abs(diff))} ${diff < 0 ? 'less' : 'more'}, the nearest whole number of bars that keeps the body inside its limit)` : ''}.`);
+    if (p.note) say(p.note);
     if (p.hitShot) say(`The hit, "${p.hit}", lands on bar line ${p.hitBar}, at ${clock(p.hitSeconds)} (frame ${p.hitFrame}), in shot ${p.hitShot}.`);
     else say(`The hit: ${p.hit}.`);
     say();

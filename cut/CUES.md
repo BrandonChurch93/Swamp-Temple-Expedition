@@ -9,6 +9,8 @@ This file is made by `npm run cut -- --keep` from `cut/CUTLIST.json`, the config
 - The body, which is the Without Prompt cut: 35 shots, 82 bars, 164 seconds (2:44), 4920 frames. The most it may be is 165 seconds (`film.bodySeconds`).
 - The prompt opening stands before the body in the With Prompt cut only. It may be at most 15 seconds long and has no frames yet, because its text is not known. With it the film is at most 179 seconds; the limit is 180 (`film.maxSeconds`).
 - The rough cut is made from the approved pictures alone. Each shot shows one picture, whole or with one slow move inside it. Nothing is drawn on a picture; the one thing over a picture is the first pick-up message.
+- No picture is shown larger than it is. On every frame of every shot the window is at least 1280 by 720 of the picture's own pixels, the size of the rough cut; the smallest, in shot m5.2, is 1339 by 753.
+- Where two shots in a row are drawn from one picture, the cut must read as a cut: at the cut the smaller window has at most 50% of its area inside the other, or one of the two is the picture whole. As it stands: m1.1 to m1.2 43%; m1.2 to m1.3 36%; m2.2 to m2.3 one is the picture whole; m3.2 to m3.3 42%; m5.1 to m5.2 one is the picture whole; m5.2 to m5.3 43%; m6.1 to m6.2 one is the picture whole; m6.2 to m6.3 34%; m6.4 to m6.5 one is the picture whole; m7.1 to m7.2 one is the picture whole; m8.4 to m9.1 one is the picture whole; m9.1 to m9.2 43%; m9.3 to m9.4 36%; m9.4 to end.1 one is the picture whole.
 
 ## The parts
 
@@ -37,9 +39,9 @@ The hit, "the wake crosses the water", lands on bar line 4, at 0:08 (frame 240),
 
 | Shot | Starts | Length | Frames | Unit | Picture | What the performer does | How the picture is shown |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| m1.1 | 0:00 | 4 bars, 8 s | 0 to 239 | The landing | `S01` | Stands in the flat boat as it glides through the fog toward the rotten dock. The head is held straight and looks ahead over the bow; the hands hang empty. | A slow push in: from the picture whole to 86% of its width about a point 50% across and 52% down. |
+| m1.1 | 0:00 | 4 bars, 8 s | 0 to 239 | The landing | `S01` | Stands in the flat boat as it glides through the fog toward the rotten dock. The head is held straight and looks ahead over the bow; the hands hang empty. | A slow push in: from the picture whole to 62% of its width about a point 62% across and 45% down. |
 | m1.2 | 0:08 | 2 bars, 4 s | 240 to 359 | The landing; The alligator | `S01` | Turns the head and shoulders to look back over the water: the long wake of the alligator crosses behind the boat. | A slow drift: a window of 60% of the picture's width moves from a point 36% across and 62% down to a point 31% across and 60% down. |
-| m1.3 | 0:12 | 3 bars, 6 s | 360 to 539 | The landing | `S01` | Turns back as the boat nudges the dock, steps off, pulls the machete out of the mooring post with the right hand and lifts the lantern off its hook with the left. | A slow push in: from 76% of its width about a point 62% across and 50% down to 60% of its width about a point 66% across and 44% down. The first pick-up message, "Take the machete.", floats beside the machete in the mooring post, at the landing, from beat 0 to beat 8 of the shot (floating words, warm white, soft shadow, no panel). |
+| m1.3 | 0:12 | 3 bars, 6 s | 360 to 539 | The landing | `S01` | Turns back as the boat nudges the dock, steps off, pulls the machete out of the mooring post with the right hand and lifts the lantern off its hook with the left. | A slow push in: from 64% of its width about a point 68% across and 50% down to 56% of its width about a point 70% across and 44% down. The first pick-up message, "Take the machete.", floats beside the machete in the mooring post, at the landing, from beat 0 to beat 8 of the shot (floating words, warm white, soft shadow, no panel). |
 
 ## Moment 2. The first vine curtain is cut and the swamp opens up.
 
@@ -50,7 +52,7 @@ The hit, "the curtain falls and the swamp shows", lands on bar line 13, at 0:26 
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | m2.1 | 0:18 | 2 bars, 4 s | 540 to 659 | In your hands | `T-A` | The place before the action. Walks the boardwalk to the first vine curtain, which hangs across the way and hides the swamp behind it. The right hand brings the machete up; the left holds the lantern low. | A slow drift: a window of 70% of the picture's width moves from a point 58% across and 50% down to a point 44% across and 55% down. |
 | m2.2 | 0:22 | 2 bars, 4 s | 660 to 779 | The boardwalk; In your hands | `LOOK` | The action. Cuts through the vine curtain with two full strokes of the machete, the second finished before the cut. | A slow push in: from 62% of its width about a point 33% across and 36% down to 50% of its width about a point 30% across and 32% down. |
-| m2.3 | 0:26 | 3 bars, 6 s | 780 to 959 | The boardwalk | `LOOK` | The picture's state, after the action. Lowers the machete as the cut vines fall, and stands still while the swamp opens up: black water, rays through the canopy, the stone heads and the temple far off. | A slow pull back: from 84% of its width about a point 50% across and 50% down to the picture whole. |
+| m2.3 | 0:26 | 3 bars, 6 s | 780 to 959 | The boardwalk | `LOOK` | The picture's state, after the action. Lowers the machete as the cut vines fall, and stands still while the swamp opens up: black water, rays through the canopy, the stone heads and the temple far off. | A slow push in: from the picture whole to 84% of its width about a point 50% across and 50% down. |
 
 ## Moment 3. The alligator passes the broken end of the boardwalk, and then you wade across.
 
@@ -60,8 +62,8 @@ The hit, "the alligator's eyes shine in the lantern light", lands on bar line 21
 | Shot | Starts | Length | Frames | Unit | Picture | What the performer does | How the picture is shown |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | m3.1 | 0:32 | 3 bars, 6 s | 960 to 1139 | The boardwalk; The alligator | `S02` | Walks to the broken end of the boardwalk and stops at the last sound plank. The head follows the eye bumps and the faint wake far out in the water. | A slow push in: from the picture whole to 72% of its width about a point 55% across and 60% down. |
-| m3.2 | 0:38 | 2 bars, 4 s | 1140 to 1259 | The alligator | `T-F` | Looks down as the alligator glides past just below the broken end, and lowers the lantern toward it. | A slow drift: a window of 60% of the picture's width moves from a point 62% across and 62% down to a point 38% across and 64% down. |
-| m3.3 | 0:42 | 2 bars, 4 s | 1260 to 1379 | The alligator | `T-F` | Holds the lantern still over the water: the eyes of the alligator shine back in its light, and it slides under. | A slow push in: from 56% of its width about a point 30% across and 64% down to 50% of its width about a point 27% across and 66% down. |
+| m3.2 | 0:38 | 2 bars, 4 s | 1140 to 1259 | The alligator | `T-F` | Looks down as the alligator glides past just below the broken end, and lowers the lantern toward it. | A slow drift: a window of 50% of the picture's width moves from a point 72% across and 62% down to a point 62% across and 62% down. |
+| m3.3 | 0:42 | 2 bars, 4 s | 1260 to 1379 | The alligator | `T-F` | Holds the lantern still over the water: the eyes of the alligator shine back in its light, and it slides under. | A slow push in: from 56% of its width about a point 30% across and 62% down to 50% of its width about a point 27% across and 62% down. |
 | m3.4 | 0:46 | 3 bars, 6 s | 1380 to 1559 | The crossing | `S03` | Climbs down into the water and wades across, waist-deep, with the lantern held up in the left hand. Rings spread from the body; the head stays on the causeway steps ahead. | A slow push in: from the picture whole to 80% of its width about a point 50% across and 52% down. |
 | m3.5 | 0:52 | 2 bars, 4 s | 1560 to 1679 | The causeway | `S04` | A bridging shot of the causeway, which has no moment of its own. Lifts the carved stone disc out of the shallows, climbs the worn steps out of the water and walks on between the carved heads toward the temple front. | A slow push in: from the picture whole to 80% of its width about a point 50% across and 50% down. |
 
@@ -84,7 +86,7 @@ The hit, "the log hits the floor", lands on bar line 40, at 1:20 (frame 2400), i
 
 | Shot | Starts | Length | Frames | Unit | Picture | What the performer does | How the picture is shown |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| m5.1 | 1:12 | 3 bars, 6 s | 2160 to 2339 | The log run | `S06` | The place before the action. Stands on the sill just inside the door and watches the spiked logs swing across the corridor, one after another; the head follows the nearest one there and back. | A slow push in: from the picture whole to 82% of its width about a point 50% across and 50% down. |
+| m5.1 | 1:12 | 3 bars, 6 s | 2160 to 2339 | The log run | `S06` | The place before the action. Stands on the sill just inside the door and watches the spiked logs swing across the corridor, one after another; the head follows the nearest one there and back. | A slow pull back: from 82% of its width about a point 50% across and 50% down to the picture whole. |
 | m5.2 | 1:18 | 1 bar, 2 s | 2340 to 2399 | The log run | `S06` | The action. Steps to the wall and cuts the rope of the first log with one stroke of the machete. | A slow push in: from 60% of its width about a point 30% across and 40% down to 54% of its width about a point 28% across and 38% down. |
 | m5.3 | 1:20 | 2 bars, 4 s | 2400 to 2519 | The log run | `S06` | The picture's state, after the action. Leans back as the log hits the floor, then walks round it and on down the corridor. | A slow drift: a window of 62% of the picture's width moves from a point 44% across and 66% down to a point 50% across and 62% down. |
 
@@ -95,10 +97,10 @@ The hit, "the spider lands", lands on bar line 49, at 1:38 (frame 2940), in shot
 
 | Shot | Starts | Length | Frames | Unit | Picture | What the performer does | How the picture is shown |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| m6.1 | 1:24 | 3 bars, 6 s | 2520 to 2699 | The hall of roots | `S07` | The place before the action. Walks into the hall of roots with the lantern raised. The head goes up to the shafts of light from the roof holes and down the hanging roots to the webs across the far end. | A slow push in: from the picture whole to 80% of its width about a point 50% across and 50% down. |
+| m6.1 | 1:24 | 3 bars, 6 s | 2520 to 2699 | The hall of roots | `S07` | The place before the action. Walks into the hall of roots with the lantern raised. The head goes up to the shafts of light from the roof holes and down the hanging roots to the webs across the far end. | A slow pull back: from 78% of its width about a point 50% across and 45% down to the picture whole. |
 | m6.2 | 1:30 | 2 bars, 4 s | 2700 to 2819 | The hall of roots | `S07` | The action. Cuts the hanging roots away from the wall with two strokes and holds the lantern to the mural they covered. | A slow drift: a window of 50% of the picture's width moves from a point 68% across and 50% down to a point 74% across and 50% down. |
-| m6.3 | 1:34 | 2 bars, 4 s | 2820 to 2939 | The hall of roots | `S07` | The action. Walks to the far end and cuts into the webs with one stroke. | A slow push in: from 70% of its width about a point 50% across and 50% down to 50% of its width about a point 50% across and 48% down. |
-| m6.4 | 1:38 | 2 bars, 4 s | 2940 to 3059 | The spider; The hall of roots | `S08` | The picture's state, after the action. Steps back as the giant spider drops out of the webs and lands; it rears, and the head goes up with it. | A slow push in: from the picture whole to 86% of its width about a point 50% across and 50% down. |
+| m6.3 | 1:34 | 2 bars, 4 s | 2820 to 2939 | The hall of roots | `S07` | The action. Walks to the far end and cuts into the webs with one stroke. | A slow push in: from 60% of its width about a point 36% across and 50% down to 50% of its width about a point 42% across and 48% down. |
+| m6.4 | 1:38 | 2 bars, 4 s | 2940 to 3059 | The spider; The hall of roots | `S08` | The picture's state, after the action. Steps back as the giant spider drops out of the webs and lands; it rears, and the head goes up with it. | A slow pull back: from 80% of its width about a point 50% across and 46% down to the picture whole. |
 | m6.5 | 1:42 | 2 bars, 4 s | 3060 to 3179 | The spider | `S08` | Thrusts the lantern forward so that the spider flinches from its light, steps in and strikes it with the machete, and steps back again. | A slow push in: from 70% of its width about a point 52% across and 55% down to 55% of its width about a point 52% across and 52% down. |
 
 ## Moment 7. Head under the water: fish and sunken statues.
@@ -108,7 +110,7 @@ The hit, "the head goes under the surface", lands on bar line 57, at 1:54 (frame
 
 | Shot | Starts | Length | Frames | Unit | Picture | What the performer does | How the picture is shown |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| m7.1 | 1:46 | 3 bars, 6 s | 3180 to 3359 | The flooded room | `S09` | Comes down the stair into the dark water and wades along the ledge, waist-deep, past the stone heads; the right hand pulls the ring of the first head. | A slow push in: from the picture whole to 80% of its width about a point 55% across and 50% down. |
+| m7.1 | 1:46 | 3 bars, 6 s | 3180 to 3359 | The flooded room | `S09` | Comes down the stair into the dark water and wades along the ledge, waist-deep, past the stone heads; the right hand pulls the ring of the first head. | A slow pull back: from 80% of its width about a point 55% across and 48% down to the picture whole. |
 | m7.2 | 1:52 | 1 bar, 2 s | 3360 to 3419 | The flooded room | `S09` | At the edge of the landing, bends down toward the surface for the ring that is under the water, the lantern held clear in the left hand. | A slow push in: from 62% of its width about a point 45% across and 66% down to 55% of its width about a point 45% across and 70% down. |
 | m7.3 | 1:54 | 4 bars, 8 s | 3420 to 3659 | The flooded room | `S10` | The head goes under the surface. Under it: green murk lit from above, small fish that turn together and scatter from the hand, sunken statues and glints of gold. The right hand reaches for the ring in the mouth of the stone head. | A slow drift: a window of 80% of the picture's width moves from a point 42% across and 50% down to a point 58% across and 50% down. |
 
@@ -127,14 +129,15 @@ The hit, "the water bursts in", lands on bar line 68, at 2:16 (frame 4080), in s
 ## Moment 9. The run out, and the temple sinking behind the boat.
 
 9 bars, 18 seconds (`film.timing` gives 19: 1 less, the nearest whole number of bars that keeps the body inside its limit).
+Whole bars stand. The cut list is in whole bars (`kit/08-BUILD-ORDER.md`, line 76; `kit/05-ARCHITECTURE.md`, line 213), and every bar line is a beat of the grid (`kit/01-BRIEF.md`, line 134). The seconds of `film.timing` are starting values: they stand last among the fitting priorities and are open to tuning (`kit/01-BRIEF.md`, lines 141 and 220). This is the lead's reading (Dec 2, 2026); it goes to the manager, and nothing waits for an answer.
 The hit, "the temple goes under", lands on bar line 76, at 2:32 (frame 4560), in shot m9.4.
 
 | Shot | Starts | Length | Frames | Unit | Picture | What the performer does | How the picture is shown |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| m9.1 | 2:20 | 2 bars, 4 s | 4200 to 4319 | The escape | `S13` | Runs back through the hall of roots as it comes down: blocks fall ahead, torrents cross the floor, and the head stays on the way out. | A slow drift: a window of 60% of the picture's width moves from a point 42% across and 55% down to a point 56% across and 50% down. |
-| m9.2 | 2:24 | 2 bars, 4 s | 4320 to 4439 | The escape | `S13` | Reaches the round door as it rolls shut and goes through the last gap without stopping, shoulder first. | A slow push in: from 70% of its width about a point 52% across and 56% down to 50% of its width about a point 52% across and 58% down. |
-| m9.3 | 2:28 | 2 bars, 4 s | 4440 to 4559 | The escape; The alligator | `S14` | Runs out along the causeway, steps into the waiting boat and turns to look back: the wave rolls out over the water and two alligators scatter from it. | A slow drift: a window of 70% of the picture's width moves from a point 38% across and 52% down to a point 60% across and 52% down. |
-| m9.4 | 2:32 | 3 bars, 6 s | 4560 to 4739 | The escape | `S14` | Stands in the boat as it drifts away, looking back, the idol in the right hand: the temple front goes under the water. | A slow push in: from 80% of its width about a point 52% across and 42% down to 55% of its width about a point 52% across and 38% down. |
+| m9.1 | 2:20 | 2 bars, 4 s | 4200 to 4319 | The escape | `S13` | Runs back through the hall of roots as it comes down: blocks fall ahead, torrents cross the floor, and the head stays on the way out. | A slow drift: a window of 55% of the picture's width moves from a point 30% across and 56% down to a point 36% across and 52% down. |
+| m9.2 | 2:24 | 2 bars, 4 s | 4320 to 4439 | The escape | `S13` | Reaches the round door as it rolls shut and goes through the last gap without stopping, shoulder first. | A slow push in: from 60% of its width about a point 68% across and 58% down to 50% of its width about a point 58% across and 60% down. |
+| m9.3 | 2:28 | 2 bars, 4 s | 4440 to 4559 | The escape; The alligator | `S14` | Runs out along the causeway, steps into the waiting boat and turns to look back: the wave rolls out over the water and two alligators scatter from it. | A slow drift: a window of 55% of the picture's width moves from a point 36% across and 70% down to a point 62% across and 70% down. |
+| m9.4 | 2:32 | 3 bars, 6 s | 4560 to 4739 | The escape | `S14` | Stands in the boat as it drifts away, looking back, the idol in the right hand: the temple front goes under the water. | A slow push in: from 62% of its width about a point 52% across and 34% down to 50% of its width about a point 52% across and 33% down. |
 
 ## The ending: the last look back
 
