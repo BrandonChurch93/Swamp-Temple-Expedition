@@ -14,6 +14,10 @@ export function heart(b: AreaBuilder): void {
   b.found(b.tool('idol'), freed);
   b.outline(into, across, cut);
 
-  b.mechanism('Idol and the flood', [cut], 'the roots round the idol are cut away');
+  const letGo = b.mechanism('Idol and the flood', [cut], 'the roots round the idol are cut away: their fibres creak and part, and the idol is free to take');
   b.small('insects', chamber);
+
+  b.sound(cut, 'Machete through air', 'Cuts a hanging root');
+  // The cutting of the roots; the lifting is the act that takes the idol (the escape's first row).
+  b.sound(letGo, 'Roots let go of the idol');
 }

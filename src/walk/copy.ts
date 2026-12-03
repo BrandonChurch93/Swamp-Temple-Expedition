@@ -2,7 +2,7 @@
 // Pure: the table and the text of the kit's subject file in, the Markdown out.
 import { HAND_VERBS } from './step.ts';
 import { allActs, allBeats, allMechanisms, allMessages, allSetBacks, allStates } from './table.ts';
-import type { ActRow, AreaRows, Input, OpenMark, WalkTable } from './types.ts';
+import type { ActRow, AreaRows, FreeRow, Input, Meets, OpenMark, WalkTable } from './types.ts';
 
 /**
  * The kit file whose section rules the open points, and that section's heading. Step 1 of Phase 1 names both.
@@ -59,6 +59,11 @@ function openLine(what: string, mark: OpenMark, subject: string): string {
   return `- ${what}: ${name} (${where}). The reading taken: ${end(mark.reading)} ${rule}`;
 }
 
+/** Cues as the copy names them: the id and the name of the sound list beside it. */
+const cueName = (id: string, table: WalkTable) => `${id} "${table.cueNames[id] ?? fail(`the cue ${id} is not in the sound list.`)}"`;
+const cuesOf = (ids: string[] | undefined, table: WalkTable) => (ids?.length ? ` Cue${ids.length > 1 ? 's' : ''}: ${list(ids.map((id) => cueName(id, table)))}.` : '');
+const meetsOf = (meets: Meets[] | undefined, table: WalkTable) => (meets?.length ? ` By what is met: ${meets.map((m) => `${m.what}, ${cueName(m.cue, table)}`).join('; ')}.` : '');
+
 /** An act, written one way everywhere: the words of its input, with its id beside it. */
 const actName = (r: { id: string; verb: string; thing?: string }) => `${code(said(r))} (${code(r.id)})`;
 
@@ -79,6 +84,7 @@ function actLine(r: ActRow, table: WalkTable): string {
   if (r.wayForward) line += ' This is the way forward that is shut.';
   if (r.turn === 'right') line += ' It is in its turn.';
   if (r.turn === 'wrong') line += ' It is out of its turn.';
+  line += cuesOf(r.cues, table);
   return `- ${line}`;
 }
 
@@ -141,21 +147,21 @@ function areaSection(a: AreaRows, subject: string, table: WalkTable, told: Told)
     out.push('', 'Mechanisms:', '');
     for (const m of a.mechanisms) {
       const by = [...m.setOffBy.map((id) => { const r = told.acts.get(id); return r ? actName(r) : code(id); }), ...(m.hands ?? []).map((v) => `the hand input ${code(v)}`)];
-      out.push(`- ${m.id}. Set off by ${list(by)}. It changes: ${end(m.changes)}`);
+      out.push(`- ${m.id}. Set off by ${list(by)}. It changes: ${end(m.changes)}${cuesOf(m.cues, table)}`);
       mark(`The mechanism "${m.id}"`, m.open);
     }
   }
   if (a.setBacks.length) {
     out.push('', 'Set-backs:', '');
     for (const s of a.setBacks) {
-      out.push(`- ${s.id}. The cause: ${s.what} (cue ${s.cue}). It gets the walker in ${list(s.obstacle.map(code))} and puts the walker in ${code(s.to)}, at the point [${s.point.join(', ')}] of ${code(s.pointUnit)}.`);
+      out.push(`- ${s.id}. The cause: ${s.what}. Cues: ${cueName(s.cue, table)} at the flash${s.cues.filter((c) => c !== s.cue).map((c) => `, ${cueName(c, table)} on the return`).join('')}. It gets the walker in ${list(s.obstacle.map(code))} and puts the walker in ${code(s.to)}, at the point [${s.point.join(', ')}] of ${code(s.pointUnit)}.`);
       mark(`The set-back "${s.id}"`, s.open);
     }
   }
   if (a.messages.length) {
     out.push('', 'Pick-up messages:', '');
     for (const m of a.messages) {
-      out.push(`- ${code(m.id)}, "${m.words}" It shows: ${end(m.shows)} It clears: ${end(m.clears)}`);
+      out.push(`- ${code(m.id)}, "${m.words}" It shows: ${end(m.shows)} It clears: ${end(m.clears)}${cuesOf(m.cues, table)}`);
       mark(`The message ${code(m.id)}`, m.open);
     }
   }
@@ -164,7 +170,7 @@ function areaSection(a: AreaRows, subject: string, table: WalkTable, told: Told)
     // The beats of one creature that are the same words stand in one line, and the words stand once in the whole copy.
     const groups = new Map<string, typeof a.beats>();
     for (const b of a.beats) {
-      const key = `${b.creature}|${b.does}|${b.part ?? ''}`;
+      const key = `${b.creature}|${b.does}|${b.part ?? ''}|${(b.cues ?? []).join(' ')}`;
       groups.set(key, [...(groups.get(key) ?? []), b]);
     }
     for (const [key, beats] of groups) {
@@ -173,13 +179,57 @@ function areaSection(a: AreaRows, subject: string, table: WalkTable, told: Told)
       const atStates = beats.flatMap((x) => ('state' in x.on ? [x.on.state] : [])).map(code);
       const on = [atActs.length ? `at ${list(atActs)}` : '', atStates.length ? `as the walker comes to ${list(atStates)}` : ''].filter(Boolean).join(', and ');
       const first = told.words.get(key);
-      out.push(`- The ${b.creature}, ${on}: ${first === undefined ? end(b.part ?? b.words) : `the same words as in area ${first}.`}`);
+      out.push(`- The ${b.creature}, ${on}: ${first === undefined ? end(b.part ?? b.words) : `the same words as in area ${first}.`}${cuesOf(b.cues, table)}`);
       if (first === undefined) told.words.set(key, a.area);
       mark(`The beats of the ${b.creature}`, b.open);
     }
   }
   out.push('', 'Open points:', '');
   out.push(...(open.size ? [...open.values()].map((g) => openLine(list(g.whats.map((w, i) => (i ? `${w[0].toLowerCase()}${w.slice(1)}` : w))), g.m, subject)) : ['- None.']), '');
+  return out;
+}
+
+/** The line of the kit's table "What the walker can do" that a row names by its first words: its number and its own words of what answers. */
+function kitAnswer(f: FreeRow, subject: string): string {
+  const lines = subject.split('\n');
+  const i = lines.findIndex((l) => l.startsWith(f.kit));
+  if (i < 0) fail(`no line of ${SUBJECT_FILE} starts with "${f.kit}".`);
+  const cells = lines[i].split('|').map((c) => c.trim()).filter(Boolean);
+  const words = lines[i].startsWith('|') ? cells[cells.length - 1] : lines[i].replace(/^- /, '');
+  return `${SUBJECT_FILE}, line ${i + 1}: "${words}"`;
+}
+
+/** The rows that belong to no one area: the acts that change no state, the cues of the hands' inputs, and the beds that an event starts and ends. */
+function everywhereSection(table: WalkTable, subject: string, told: Told): string[] {
+  const out: string[] = ['## Acts that change no state', ''];
+  out.push('These rows are a kind of their own. Each is an act of the walker\'s that the world answers and that leaves the state as it was: the step of the table gives the walker back unchanged, with the cues. Where the cue depends on what a thing meets, the row names every cue, and the world gives the one of what was met, at the place of contact. No state of the table holds a ground kind.', '');
+  const marks: string[] = [];
+  for (const f of table.free) {
+    const where = f.holds === 'every state' ? 'It holds in every state' : `It holds in ${list(f.holds.map(code))}`;
+    const asks = [f.needs?.inHand?.length ? `the ${list(f.needs.inHand)} in a hand` : '', f.asks ?? ''].filter(Boolean).join('; ');
+    out.push(`- ${actName(f)}: ${end(f.what)} ${where}${f.mechanism ? `; ${code('world/inventory.json')} has it as "${f.mechanism}"` : ''}. It asks for ${asks === '' ? 'nothing' : asks}. What answers, in the kit's words (${kitAnswer(f, subject)}).${cuesOf(f.cues, table)}${meetsOf(f.meets, table)} The state stays as it was.`);
+    if (f.open) marks.push(openLine(`The act ${actName(f)}`, f.open, subject));
+  }
+  out.push(...(marks.length ? ['', ...marks] : []));
+  out.push('', 'The hand inputs and their cues. What an input does to the walker\'s hands is told above, under the things the walker carries; these lines name what sounds:', '');
+  for (const h of table.handRows) out.push(`- ${code(`${h.verb} ${h.thing}`)}: ${end(h.what)}${cuesOf(h.cues, table)}${meetsOf(h.meets, table)}`);
+  out.push('', '## Beds that an event starts and ends', '');
+  for (const b of table.beds) {
+    const name = (id: string) => { const r = told.acts.get(id); return r ? actName(r) : code(id); };
+    out.push(`- ${cueName(b.cue, table)}: starts at ${name(b.starts)}; ${b.ends.length ? `ends at ${b.ends.map(name).join(' or at ')}` : 'runs to the end of the walk'}.`);
+    if (b.open) out.push(`  ${openLine(`The bed ${b.cue}`, b.open, subject)}`);
+  }
+  out.push('');
+  return out;
+}
+
+/** The foot of the copy: the cues that no act of the walker and no event of the walk sets off, each with its reason. */
+function noEventLines(table: WalkTable): string[] {
+  const out = ['## Cues with no event', '', `No act of the walker and no event of the walk sets these ${table.noEvent.length} cues off. Every other cue of the sound list is named above by the row that sets it off, and none stands in both places: a test reads the list's own file and proves it.`, ''];
+  const reasons = new Map<string, string[]>();
+  for (const n of table.noEvent) reasons.set(n.why, [...(reasons.get(n.why) ?? []), n.cue]);
+  for (const [why, cues] of reasons) out.push(`- ${why[0].toUpperCase()}${why.slice(1)}: ${list(cues.map((c) => cueName(c, table)))}.`);
+  out.push('');
   return out;
 }
 
@@ -192,6 +242,7 @@ const LATER: { what: string; from: string; to?: string }[] = [
   { what: 'The timing of the water, of the round door and of what falls in the escape', from: '- The water gets the walker when it closes over his eyes', to: '- Nothing that falls in the escape lands on the walker' },
   { what: 'Whether a walker who waits in the escape is caught: the table has no row for it', from: '- The water gains on a walker who stops or turns back' },
   { what: 'The metres of the pick-up messages: the table has their words and what shows and clears them, and no distance', from: '- The way forward stays shut until the walker has them all', to: '- Dropped: after `messages.dropSeconds`' },
+  { what: 'How far the stone disc is turned before it locks: a number for the config. The table has the turning as one act with a length, and no measure of it', from: '| Finds, carries, fits and turns the stone disc' },
   { what: 'The rows of the side room from the ledge at every count of rings pulled', from: '- Area 7: The stair comes down into waist-deep water' },
 ];
 
@@ -222,6 +273,7 @@ export function counts(table: WalkTable): Record<string, number> {
     'set-backs': allSetBacks(table).length,
     messages: allMessages(table).length,
     'creature beats': allBeats(table).length,
+    'acts that change no state': table.free.length,
   };
 }
 
@@ -234,6 +286,8 @@ export function renderCopy(table: WalkTable, subject: string): string {
     '# The walk on paper', '',
     'This file is made from the data under `src/walk/` by `node src/walk/write-copy.mjs`. It is not written by hand: a test fails when it is stale.', '',
     `The table has ${Object.entries(c).map(([k, v]) => `${v} ${k}`).join(', ')}. The walk starts in ${code(table.first)} and ends in ${code(table.last)}.`, '',
+    `The start of the walk. Before the walker's first act: ${end(table.start.what)}${cuesOf(table.start.cues, table)}`, '',
+    `The cues. Every row that sets something off names its cues, by the ids of ${code(table.cueFile)} with the name the list gives each. An act that moves the walker on is walked, waded or run: the cues of the feet go with its steps by the ground they meet, and the row ${code('step')} under "Acts that change no state" names them once. The cues that nothing sets off stand at the foot, each with its reason.`, '',
     'How to read it. A state is where the walker stands and what is done so far. An act is what the walker does there; it leads to the next state. The step of the table takes a state and an act and gives the next state and what happened. An act is written as the words of its input with its id beside it, `verb thing` (`state:verb:thing`).', '',
     `What ${code('caught')} is. It is no act of the walker's: it is the row by which a set-back gets him, in the states its set-back names. In the world the picture flashes once, for ${n.flashSeconds} s, and the walker stands at the set-back's point, in the state the row leads to (cue ${n.returnCue}). There is no health bar and no end of the walk. A thing with a place to ride that was down or out of reach rides again; ${toHand} is in the hand; a fight starts again with the creature whole. A set-back with more rows than one is one obstacle, for states that differ only in what is already done.`, '',
     '## The things the walker carries', '',
@@ -245,14 +299,17 @@ export function renderCopy(table: WalkTable, subject: string): string {
     '', `The way forward: ${end(table.wayForward)}`, '',
     `The hand inputs, which hold in every state: ${list(HAND_VERBS.map(code))}. ${code('stow')} puts a thing where it rides, ${code('hold')} takes it in the hand, ${code('set down')} lays it within reach, ${code('pick up')} takes it up again, ${code('lose')} lets it go where it cannot be reached, and ${code('wait')} lets seconds pass.`, '',
     `The hands. The walker has ${n.hands} hands. ${code('hold')}, ${code('pick up')} and an act that takes a thing are refused while the hands it needs are full. A thing that comes back to a hand by itself (${toHand}) takes the hand that held it, or the other if that one is full; if both are full, what the first hand holds goes to the place where it rides, or is let fall where it has no such place, and the thing takes that hand.`, '',
-    `Where a thing lies. A thing set down lies in the state it was set down in, and ${code('pick up')} is good only in that place; states that are the same place say so. A walker who has gone on walks back to it by the rows named ${code('walk back')}. Under the water of the escape, and in the boat as it is carried off, a thing let go cannot be reached. A reading of the table's own, which the kit's list of such places does not name: a thing that lies where no row of the walker's leads back is out of reach too, so it shows no words and comes back, and nobody is stuck.`, '',
+    `Where a thing lies. A thing set down lies in the state it was set down in, and ${code('pick up')} is good only in that place; states that are the same place say so. A walker who has gone on walks back to it by the rows named ${code('walk back')}. Under the water of the escape, and in the boat as it is carried off, a thing let go cannot be reached. A reading of the table's own, which the kit's list of such places does not name: a thing that lies where no row of the walker's leads back is out of reach too, so it shows no words and comes back, and nobody is stuck. The lead ruled on Dec 2, 2026, 10:20 PM MT that this reading stands: it is ${code('messages.unreachable')}'s "behind a shut door" in the table's own terms, for where the walker cannot go back, the thing cannot be reached. It stays marked as a reading.`, '',
+    `The stone disc and the way back. No row hands the walker a thing where it does not lie, and the table has no row named ${code('fetch')}: at the first check that row stood at the socket and put the disc in the hands there, and it is gone. A walker who comes to the gate without the disc finds the way forward shut, walks back by the rows named ${code('walk back')} to the shallows where the disc lies, and lifts it there with ${code('take disc')}. A disc lifted out of the shallows is the only lifting that names the cue of the mud letting go.`, '',
     `The times: the dropped words show after ${n.dropSeconds} s, and once more beyond ${n.dropFarM} m; a thing that cannot be reached is back after ${n.returnSeconds} s, with no words; words are read at ${n.readDistanceM} m. A set-back is one flash of ${n.flashSeconds} s (cue ${n.returnCue} on the return). ${Object.entries(n.hitsToFall).map(([k, v]) => `The ${k} falls after ${v.min === v.max ? v.min : `${v.min} or ${v.max}`} hits; the seed draws which.`).join(' ')}`, '',
   );
   const told = tellOf(table);
   for (const a of table.areas) out.push(...areaSection(a, subject, table, told));
+  out.push(...everywhereSection(table, subject, told));
   out.push('## Every open point, in route order', '');
   out.push(...openPoints(table, subject), '');
   out.push('## Left for Phase 2', '', 'For the owner of the moving. These lines of the kit are not in the table, or only in part:', '');
   out.push(...laterLines(subject), '');
+  out.push(...noEventLines(table));
   return out.join('\n');
 }

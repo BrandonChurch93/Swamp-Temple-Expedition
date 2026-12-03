@@ -5,6 +5,15 @@ import { hash01, hashText } from '../core/random.ts';
 import type { ActRow, BeatRow, Input, MechanismRow, MessageRow, SetBackRow, StateRow, StepResult, ToolPlace, ToolRow, WalkEvent, WalkTable, Walker } from './types.ts';
 
 /** The inputs of the hands, good in every state. Every other verb is a row of the table. */
+/** An act that changes no state: the world answers, and the walker stays where and as he was. Undefined where no such row holds here. */
+function freeAct(table: WalkTable, walker: Walker, input: Input): StepResult | undefined {
+  const free = table.free.find((f) => f.verb === input.verb && f.thing === input.thing && (f.holds === 'every state' || f.holds.includes(walker.at)));
+  if (!free) return undefined;
+  const notHeld = (free.needs?.inHand ?? []).filter((t) => walker.tools[t] !== 'hand');
+  if (notHeld.length > 0) return { ...refuse(walker, `not in a hand: ${notHeld.join(', ')}`), act: free.id };
+  return { ok: true, walker, act: free.id, events: [{ kind: 'free', id: free.id, cues: [...free.cues, ...(free.meets ?? []).map((m) => m.cue)] }] };
+}
+
 export const HAND_VERBS = ['stow', 'hold', 'set down', 'pick up', 'lose', 'wait'] as const;
 
 interface Index {
@@ -182,7 +191,7 @@ function hand(table: WalkTable, ix: Index, walker: Walker, input: Input): StepRe
     }
   } else {
     const t = input.thing === undefined ? undefined : ix.tools.get(input.thing);
-    if (!t) return refuse(walker, 'no such thing of the hands');
+    if (!t) return freeAct(table, walker, input) ?? refuse(walker, 'no such thing of the hands');
     const place = w.tools[t.id];
     if (input.verb === 'stow') {
       if (place !== 'hand') return refuse(walker, 'it is not in a hand');
@@ -233,7 +242,7 @@ export function step(table: WalkTable, walker: Walker, input: Input): StepResult
   if ((HAND_VERBS as readonly string[]).includes(input.verb)) return hand(table, ix, walker, input);
 
   const row = (ix.actsFrom.get(walker.at) ?? []).find((r) => r.verb === input.verb && r.thing === input.thing);
-  if (!row) return refuse(walker, 'no such act here');
+  if (!row) return freeAct(table, walker, input) ?? refuse(walker, 'no such act here');
 
   const need = row.needs ?? {};
   const missing = (need.withWalker ?? []).filter((t) => !withWalker(walker.tools[t]));

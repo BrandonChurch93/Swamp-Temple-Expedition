@@ -267,25 +267,31 @@ export function proveOutOfTurnStartsAgain(table: WalkTable, seed: number): strin
   const acts = allActs(table);
   const right = acts.filter((r) => r.turn === 'right');
   if (right.length === 0) return ['the table has no act that is done in its turn'];
-  const firsts = right.filter((r) => !right.some((x) => x.to === r.from));
+  // A count is the states that an act with no turn joins, among the states the acts with a turn touch:
+  // the head up or under the water changes no count.
+  const touched = new Set(acts.filter((r) => r.turn !== undefined).flatMap((r) => [r.from, r.to]));
+  const count = new Map<string, string>([...touched].map((s) => [s, s]));
+  const of = (s: string): string => { let c = s; while (count.get(c) !== c) c = count.get(c)!; return c; };
+  for (const r of acts) if (r.turn === undefined && r.by === 'walker' && touched.has(r.from) && touched.has(r.to)) count.set(of(r.from), of(r.to));
+  const firsts = [...new Set(right.filter((r) => !right.some((x) => of(x.to) === of(r.from))).map((r) => of(r.from)))];
   if (firsts.length === 0) return ['the acts done in their turn go round and have no first'];
   if (firsts.length !== 1) faults.push(`the acts done in their turn start in ${firsts.length} states, not in one`);
-  // The states by count: none, one, ... all.
-  const counts = [firsts[0].from];
+  // The counts: none, one, ... all.
+  const counts = [firsts[0]];
   const things: string[] = [];
-  for (let r: ActRow | undefined = firsts[0]; r; r = right.find((x) => x.from === counts[counts.length - 1])) {
-    if (counts.includes(r.to)) { faults.push(`\`${r.id}\` is done in its turn and leads back to \`${r.to}\``); break; }
-    counts.push(r.to);
+  for (let r = right.find((x) => of(x.from) === firsts[0]); r; r = right.find((x) => of(x.from) === counts[counts.length - 1])) {
+    if (counts.includes(of(r.to))) { faults.push(`\`${r.id}\` is done in its turn and leads back to \`${r.to}\``); break; }
+    counts.push(of(r.to));
     things.push(r.thing ?? '');
   }
   if (things.length !== right.length) faults.push(`the acts done in their turn are ${right.length}, and ${things.length} of them stand in one line`);
   // The last of the line: where the last act done in its turn leads, whether or not the line is whole.
-  const last = [...right].reverse().find((r) => !right.some((x) => x.from === r.to))?.to ?? counts[counts.length - 1];
-  // The count of none: its state, and the states from which one act that is no turn leads to it.
-  const none = new Set([counts[0], ...acts.filter((r) => r.to === counts[0] && r.by === 'walker' && r.turn === undefined).map((r) => r.from)]);
+  const last = [...right].reverse().find((r) => !right.some((x) => of(x.from) === of(r.to)))?.to ?? counts[counts.length - 1];
+  const statesOf = (c: string) => [...touched].filter((s) => of(s) === c);
+  const none = new Set(statesOf(counts[0]));
   const start = startWalk(table, seed).walker;
   for (let k = 0; k < things.length; k += 1) {
-    const here = k === 0 ? [...none] : [counts[k]];
+    const here = statesOf(counts[k]);
     for (const [j, thing] of things.entries()) {
       if (j === k) continue;
       const rows = acts.filter((r) => here.includes(r.from) && r.turn === 'wrong' && r.thing === thing);
@@ -300,7 +306,7 @@ export function proveOutOfTurnStartsAgain(table: WalkTable, seed: number): strin
   }
   for (const r of acts) if (r.turn === 'wrong' && r.by !== 'walker') faults.push(`\`${r.id}\` is out of turn and is no act of the walker's`);
   // From every count, and from the count of none, the last can still be come to by the walker's own rows.
-  for (const s of new Set([...counts, ...right.map((r) => r.from), ...none])) {
+  for (const s of new Set([...touched].filter((x) => x !== last))) {
     const seen = new Set([s]);
     const queue = [s];
     while (queue.length > 0) {
@@ -308,6 +314,79 @@ export function proveOutOfTurnStartsAgain(table: WalkTable, seed: number): strin
       for (const r of acts) if (r.from === at && r.by === 'walker' && !seen.has(r.to)) { seen.add(r.to); queue.push(r.to); }
     }
     if (!seen.has(last)) faults.push(`from \`${s}\` the last of the line, \`${last}\`, cannot be come to: the walker is stuck`);
+  }
+  return faults;
+}
+
+/** Every id of a cue that the table names, with the rows that name it. */
+export function cuesNamed(table: WalkTable): Map<string, string[]> {
+  const named = new Map<string, string[]>();
+  const add = (cue: string, row: string) => named.set(cue, [...(named.get(cue) ?? []), row]);
+  for (const c of table.start.cues) add(c, 'the start of the walk');
+  for (const a of table.areas) {
+    for (const r of a.acts) for (const c of r.cues ?? []) add(c, `the act \`${r.id}\``);
+    for (const m of a.mechanisms) for (const c of m.cues ?? []) add(c, `the mechanism "${m.id}" of area ${a.area}`);
+    for (const s of a.setBacks) for (const c of s.cues) add(c, `the set-back "${s.id}"`);
+    for (const m of a.messages) for (const c of m.cues ?? []) add(c, `the message \`${m.id}\``);
+    for (const b of a.beats) for (const c of b.cues ?? []) add(c, `a beat of the ${b.creature} in area ${a.area}`);
+  }
+  for (const f of table.free) for (const c of [...f.cues, ...(f.meets ?? []).map((m) => m.cue)]) add(c, `the act \`${f.id}\``);
+  for (const h of table.handRows) for (const c of [...h.cues, ...(h.meets ?? []).map((m) => m.cue)]) add(c, `the hands' input \`${h.verb} ${h.thing}\``);
+  for (const b of table.beds) add(b.cue, `the bed that \`${b.starts}\` starts`);
+  return named;
+}
+
+/**
+ * The sound list against the table. `ids` are the ids of the list, read from its file by the caller and never from a copy:
+ * each is named by a row or stands on the list of cues with no event, never both; and every id the table names is in the file.
+ */
+export function proveCuesHaveRows(table: WalkTable, ids: string[]): string[] {
+  const faults: string[] = [];
+  const inFile = new Set(ids);
+  const named = cuesNamed(table);
+  const silent = new Map<string, number>();
+  for (const n of table.noEvent) silent.set(n.cue, (silent.get(n.cue) ?? 0) + 1);
+  for (const id of ids) {
+    if (!named.has(id) && !silent.has(id)) faults.push(`the cue \`${id}\` is named by no row and is not on the list of cues with no event`);
+    if (named.has(id) && silent.has(id)) faults.push(`the cue \`${id}\` is on the list of cues with no event and is named by ${named.get(id)![0]}`);
+  }
+  for (const [id, rows] of named) if (!inFile.has(id)) faults.push(`the cue \`${id}\`, named by ${rows[0]}, is not in the sound list`);
+  for (const [id, times] of silent) {
+    if (!inFile.has(id)) faults.push(`the cue \`${id}\` on the list of cues with no event is not in the sound list`);
+    if (times > 1) faults.push(`the cue \`${id}\` stands ${times} times on the list of cues with no event`);
+  }
+  for (const n of table.noEvent) if (n.why.trim() === '') faults.push(`the cue \`${n.cue}\` has no reason on the list of cues with no event`);
+  // A bed that an event starts and ends names rows of the table.
+  const acts = new Set(allActs(table).map((r) => r.id));
+  for (const b of table.beds) {
+    for (const id of [b.starts, ...b.ends]) if (!acts.has(id)) faults.push(`the bed \`${b.cue}\` names \`${id}\`, which is no act of the table`);
+  }
+  return faults;
+}
+
+/**
+ * The acts that change no state: done in any state where one holds, by a walker who has what it asks for,
+ * the walker is where and as he was. A row of that state with the same words would move him on instead.
+ */
+export function proveFreeActsStay(table: WalkTable, seed: number): string[] {
+  const faults: string[] = [];
+  const start = startWalk(table, seed).walker;
+  const states = allStates(table).map((s) => s.id);
+  const known = new Set(states);
+  const acts = allActs(table).filter((r) => r.by === 'walker');
+  for (const f of table.free) {
+    const input = { verb: f.verb, ...(f.thing === undefined ? {} : { thing: f.thing }) };
+    for (const s of f.holds === 'every state' ? states : f.holds) {
+      if (!known.has(s)) { faults.push(`\`${f.id}\` holds in \`${s}\`, which is no state`); continue; }
+      // A row of the state with the same words would move the walker on, or stand in this one's way.
+      for (const r of acts) if (r.from === s && r.verb === f.verb && r.thing === f.thing) faults.push(`\`${f.id}\` changes no state, and \`${r.id}\` has the same words in \`${s}\` and leads to \`${r.to}\``);
+      const tools = { ...start.tools };
+      for (const t of f.needs?.inHand ?? []) tools[t] = 'hand';
+      const before = { ...start, at: s, tools };
+      const out = step(table, before, input);
+      if (!out.ok) faults.push(`\`${f.id}\` cannot be done in \`${s}\`: ${out.why ?? ''}`);
+      else if (out.act !== f.id || JSON.stringify(out.walker) !== JSON.stringify(before)) faults.push(`\`${f.id}\` done in \`${s}\` moves the walker on: it is the row \`${out.act}\` there, and leads to \`${out.walker.at}\``);
+    }
   }
   return faults;
 }
