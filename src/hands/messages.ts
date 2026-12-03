@@ -227,13 +227,16 @@ export function wordsOf(world: World, table: Walker, things: Record<string, Thin
   const letterM = letterHeightOf(world);
   const lineStepM = letterM + n.wordsLineGapM;
   /** No line stands inside or behind a solid: the line is brought toward his eyes, a letter's height at a time, until the way to every point of it is clear. A solid he stands in is no solid here. */
+  const hidden = (p: Vec3): boolean => solids.some((s) => { const part = insideSolid(eyes, p, s); return part !== null && part[0] > 0; });
+  const cut = (at: Vec3, text: string): boolean => linePoints(world, at, eyes, text).some(hidden);
   const clear = (at: Vec3, text: string): Vec3 => {
+    // Where it is clear as it stands, it stands: not a digit of its place moves.
+    if (!cut(at, text)) return at;
     const [dx, dz] = [at[0] - eyes[0], at[2] - eyes[2]];
     const far = Math.hypot(dx, dz);
-    const hidden = (p: Vec3): boolean => solids.some((s) => { const part = insideSolid(eyes, p, s); return part !== null && part[0] > 0; });
-    for (let reach = far; reach > letterM; reach -= letterM) {
+    for (let reach = far - letterM; reach > letterM; reach -= letterM) {
       const spot: Vec3 = [eyes[0] + (dx / far) * reach, at[1], eyes[2] + (dz / far) * reach];
-      if (!linePoints(world, spot, eyes, text).some(hidden)) return spot;
+      if (!cut(spot, text)) return spot;
     }
     return at;
   };
@@ -254,14 +257,19 @@ export function wordsOf(world: World, table: Walker, things: Record<string, Thin
   let lines = 0;
   const lineUp = (p: Vec3): Vec3 => { const at: Vec3 = [p[0], p[1] + lines * lineStepM, p[2]]; lines += 1; return at; };
   /**
-   * A line of the shut way where it is placed: clear of every solid, and one over the other with every line of
-   * the shut way that stands already (the lead's ruling of Dec 3, 2026, 6:51 AM MT: left behind with left
-   * behind, dropped with left behind, dropped with dropped). Where two of them stand at different distances
+   * A line of the shut way, at every tick it shows. Where it stood a tick ago it stands, as long as no solid
+   * cuts it there: a line turns with his eyes, so one that stood clear can turn an end into a solid as he walks
+   * round it; then it is brought toward his eyes until it is clear. Where no place on that sight is clear, and
+   * when it first shows, it is placed by its own rule (`fresh`) and brought toward his eyes until it is clear.
+   * And it stands one over the other with every line of the shut way that stands already (the lead's ruling of
+   * Dec 3, 2026, 6:51 AM MT: left behind with left behind, dropped with left behind, dropped with dropped). Where two of them stand at different distances
    * from his eyes, the step of a line is measured at the nearer of the two as it stands on the plan
    * (upOnPlan), and the new line is lifted a step at a time until it is that far above.
    */
-  const shutLine = (id: string, thing: string, text: string, spot: Vec3): Vec3 => {
-    let at = clear(lineUp(spot), text);
+  const shutLine = (id: string, thing: string, text: string, stood: Vec3 | null, fresh: () => Vec3): Vec3 => {
+    const kept = stood !== null ? clear(stood, text) : null;
+    let at: Vec3;
+    if (kept !== null && !cut(kept, text)) { at = kept; lines += 1; } else at = clear(lineUp(fresh()), text);
     // The lines that stand already: those placed in this tick, and those that stood a tick ago and are not yet come to in this one.
     const stand = [...messages, ...before.filter((m) => m.id !== id && !messages.some((now) => now.id === m.id))].filter((m) => m.floats === 'shut way' && m.showing && m.at !== null);
     const probe = (p: Vec3): Message => ({ id, row: id, thing, text, floats: 'shut way', at: p, letterHeightM: letterM, showing: true, why: '' });
@@ -295,8 +303,8 @@ export function wordsOf(world: World, table: Walker, things: Record<string, Thin
       // At the shut way forward: at once, toward the thing, placed where it first shows.
       const shutId = `${row.id}.shutWay`;
       const shutShows = missing && lies !== null && (within || was(shutId)?.showing === true);
-      const shutAt = shutShows ? was(shutId)?.showing ? (was(shutId) as Message).at : shutLine(shutId, tool.id, text, wordsPlace(numbers, lies.p, eyes, true).p) : null;
-      if (shutShows && was(shutId)?.showing) lines += 1;
+      const stood = was(shutId)?.showing ? (was(shutId) as Message).at : null;
+      const shutAt = shutShows ? shutLine(shutId, tool.id, text, stood, () => wordsPlace(numbers, lies.p, eyes, true).p) : null;
       messages.push({ ...base, id: shutId, floats: 'shut way', at: shutAt, showing: shutShows, why: shutShows ? `the way forward is shut: the ${tool.name} was let go on the way` : 'the walker is not at the shut way forward without it' });
       // Once at reading distance for a walker who went far, unless the shut way already shows them.
       const farId = `${row.id}.far`;
@@ -312,8 +320,8 @@ export function wordsOf(world: World, table: Walker, things: Record<string, Thin
     } else {
       // leftBehind: at the shut way forward, for a thing never taken, before the solid that shuts the way, placed where it first shows.
       const shows = missing && place === 'found' && (within || was(row.id)?.showing === true);
-      const at = shows ? was(row.id)?.showing ? (was(row.id) as Message).at : shutLine(row.id, tool.id, text, beforeCurtain(foundPose(world, tool).p)) : null;
-      if (shows && was(row.id)?.showing) lines += 1;
+      const stood = was(row.id)?.showing ? (was(row.id) as Message).at : null;
+      const at = shows ? shutLine(row.id, tool.id, text, stood, () => beforeCurtain(foundPose(world, tool).p)) : null;
       messages.push({ ...base, id: row.id, floats: 'shut way', at, showing: shows, why: shows ? `the way forward is shut: the ${tool.name} was never taken` : 'the walker is not at the shut way forward without it' });
     }
   }

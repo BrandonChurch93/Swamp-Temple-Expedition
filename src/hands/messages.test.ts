@@ -608,7 +608,18 @@ describe('the words at the way forward that is shut', () => {
     none.walkTo(route[0], (w) => off(w) > numbers.readDistanceM * 2);
     expect(off(none)).toBeGreaterThan(numbers.readDistanceM);
     expect(none.table.at).toBe(way.from);
-    expect(items.map((i) => message(none, `${i.thing}.leftBehind`).at)).toEqual(were);
+    // A line turns with his eyes: as he walks off to the side of the way he came, an end of one that stood a letter's
+    // height before the solid would turn into it. So each still shows, clear of every solid, before the solid, no
+    // farther from where it was placed than half its own length, and the two one over the other.
+    const back = items.map((i) => message(none, `${i.thing}.leftBehind`));
+    for (const [i, m] of back.entries()) {
+      expect(m.showing).toBe(true);
+      clearOfSolids(none, m);
+      expect(nearestOn(solid, m.at as Vec3).awayM).toBeGreaterThan(0);
+      const moved = Math.hypot((m.at as Vec3)[0] - (were[i] as Vec3)[0], (m.at as Vec3)[2] - (were[i] as Vec3)[2]);
+      expect(moved).toBeLessThan(lineLengthM(none.world, m.text) / 2);
+    }
+    apartInView(none, back[0], back[1]);
 
     // The table's state is the walk's: once it leaves the state before the shut way the lines go.
     dock(none);
@@ -707,5 +718,54 @@ describe('the words at the way forward that is shut', () => {
     const dropped = apartInView(two, message(two, `${first.thing}.dropped.shutWay`), message(two, `${second.thing}.dropped.shutWay`));
     expect(dropped.acrossM, 'the two lines stand in one view, one over the other').toBeLessThan(dropped.sideBySideM);
     for (const m of shutLines(two)) clearOfSolids(two, m);
+  });
+  it('are brought before a solid: a line whose end would stand in the solid that shuts the way is nearer to him than reading distance, on his way to the thing, and clear', () => {
+    const way = shutWay(new Walk().world) as { from: string; wants: string[] };
+    const [first, second] = items;
+    const w = dock(new Walk());
+    grip(w, 'main', first.thing);
+    w.to(way.from);
+    const numbers = w.world.table.numbers;
+    const solid = curtainOf(w);
+    const size = solid.size as number[];
+    // He comes to the solid's one end, well within reading distance of it, and lets the thing down at its foot near the other end.
+    toCurtain(w, (x) => off(x) <= numbers.readDistanceM / 3);
+    const face = nearestOn(solid, w.state.walker.head.p).p;
+    const feet = w.state.walker.feet;
+    w.walkTo([solid.centre[0] + size[0] / 2, feet[1], feet[2]]);
+    w.tick();
+    expect(within(w)).toBe(true);
+    expect(shutLines(w).map((m) => m.id)).toEqual([`${second.thing}.leftBehind`]);
+    const footM = sources.config.walk.bodyWidthM / 10;
+    const front = Math.sign(w.state.walker.feet[2] - face[1]);
+    w.tick({ main: { at: [solid.centre[0] - (size[0] / 2) * 0.8, w.state.walker.feet[1] + buildOf(w.world).reachM * 2, face[1] + front * footM] } }).tick({ main: { closed: false } }).wait(2);
+    expect(w.table.tools[first.thing]).toBe('down');
+    const said = message(w, `${first.thing}.dropped.shutWay`);
+    expect(said.showing).toBe(true);
+    const eyes = w.state.walker.head.p;
+    const lies = (w.hands.things[first.thing].pose as Pose).p;
+    const at = said.at as Vec3;
+    // Where the walk's own rule has the words, at reading distance toward the thing, an end of the line would stand in the solid.
+    const plain = wordsPlace(numbers, lies, eyes, true).p;
+    expect(Math.hypot(plain[0] - eyes[0], plain[2] - eyes[2])).toBeCloseTo(numbers.readDistanceM, 9);
+    const hides = linePoints(w.world, [plain[0], at[1], plain[2]], eyes, said.text, said.letterHeightM).some((p) => { const part = insideSolid(eyes, p, solid); return part !== null && part[0] > 0; });
+    expect(hides, 'the line at reading distance would stand in or behind the solid').toBe(true);
+    // So it stands nearer, on the same way to the thing, and clear of every solid.
+    const far = Math.hypot(at[0] - eyes[0], at[2] - eyes[2]);
+    expect(far).toBeLessThan(numbers.readDistanceM - letterHeightOf(w.world) / 2);
+    expect(far).toBeGreaterThan(0);
+    const toThing = Math.hypot(lies[0] - eyes[0], lies[2] - eyes[2]);
+    expect(Math.hypot(lies[0] - at[0], lies[2] - at[2])).toBeCloseTo(toThing - far, 9);
+    for (const m of shutLines(w)) clearOfSolids(w, m);
+
+    // Nearer the solid than half the line is long, his sight to the thing runs along its face and no place on that
+    // sight is clear: there the line stands before the solid, as a left-behind line does, and clear.
+    w.walkTo([w.state.walker.feet[0], feet[1], face[1]], (x) => off(x) <= lineLengthM(x.world, said.text) / 3);
+    w.tick();
+    expect(off(w)).toBeLessThan(lineLengthM(w.world, said.text) / 2);
+    expect(shutLines(w).map((m) => m.id).sort()).toEqual([`${first.thing}.dropped.shutWay`, `${second.thing}.leftBehind`].sort());
+    for (const m of shutLines(w)) { clearOfSolids(w, m); expect(nearestOn(solid, m.at as Vec3).awayM).toBeGreaterThan(0); }
+    const [low, high] = shutLines(w);
+    apartInView(w, low, high);
   });
 });
