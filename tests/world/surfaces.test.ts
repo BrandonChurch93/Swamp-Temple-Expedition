@@ -9,7 +9,7 @@ import { readRawConfig } from '../../src/core/config-facts.ts';
 import { NO_TURN, turnAboutY, type StandIn } from '../../src/core/draw.ts';
 import { readLook } from '../../src/world/look.ts';
 import { standInSurfaces, type Worn } from '../../src/world/outside.ts';
-import { grainOffset, surfaceMaterial, surfaceNames } from '../../src/world/surfaces.ts';
+import { grainOffset, rimShare, surfaceMaterial, surfaceNames } from '../../src/world/surfaces.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const config = readRawConfig(root) as { seed: number; look: { file: string; lightGroups: string[] }; world: { layout: { path: string } }; engine: { standInRoundSidesCount: number } };
@@ -21,6 +21,49 @@ const pass = { uLookWaterY: { value: 0 }, uLookSee: { value: 1 }, uLookOn: { val
 const facts = { seed: config.seed, waterY: 0, pass };
 
 const thing = (part: string, shape: StandIn['shape'], turnDeg = 0): StandIn => ({ is: 'standin', part, unit: 'a unit of the test', standIn: true, shape, pose: { p: [0, 0, 0], q: turnDeg === 0 ? NO_TURN : turnAboutY(turnDeg) } });
+
+describe('the rim of sunlight', () => {
+  it('lies at the edge of a surface seen against the sun, on the side the sun falls on, and nowhere else', () => {
+    const power = look.surfaces.rimPower;
+    // The very edge, looking straight at the sun, the face turned to it: the whole share.
+    expect(rimShare(0, 1, 0.3, power)).toBe(1);
+    // A face that looks at the eye has none, and the rim narrows toward the edge.
+    expect(rimShare(1, 1, 0.3, power)).toBe(0);
+    expect(rimShare(0.5, 1, 0.3, power)).toBeCloseTo(Math.pow(0.5, power), 12);
+    expect(rimShare(0.5, 1, 0.3, power)).toBeLessThan(rimShare(0.2, 1, 0.3, power));
+    // With the sun behind the eye there is none, and none on a face turned from the sun: nothing shines that no sun falls on.
+    expect(rimShare(0, -0.4, 0.3, power)).toBe(0);
+    expect(rimShare(0, 0, 0.3, power)).toBe(0);
+    expect(rimShare(0, 1, -0.2, power)).toBe(0);
+    expect(rimShare(0, 0.5, 0.3, power)).toBeCloseTo(0.5, 12);
+    expect(power).toBeGreaterThan(1);
+    expect(look.surfaces.rimGain).toBeGreaterThan(0);
+  });
+
+  it('is the sun\'s own light under the sun\'s own shadow in the surface\'s shader, by the look file\'s numbers, and each surface takes its own share', () => {
+    const source = readFileSync(resolve(root, 'src/world/surfaces.ts'), 'utf8');
+    expect(source.match(/float sfRim = pow\(1\.0 - clamp\(dot\(geometryNormal, geometryViewDir\), 0\.0, 1\.0\), uSfRim\.y\) \* max\(-dot\(directionalLights\[0\]\.direction, geometryViewDir\), 0\.0\) \* step\(0\.0, dot\(geometryNormal, directionalLights\[0\]\.direction\)\);/g)).toHaveLength(1);
+    expect(source.match(/if \(receiveShadow\) sfRim \*= getShadow\(directionalShadowMap\[0\]/g)).toHaveLength(1);
+    expect(source.match(/reflectedLight\.directDiffuse \+= uSfRim\.x \* sfRim \* directionalLights\[0\]\.color \* BRDF_Lambert\(material\.diffuseColor\);/g)).toHaveLength(1);
+    expect(source.match(/\$\{THROUGH\}\\n\$\{RIM\}/g)).toHaveLength(1);
+    let withRim = 0;
+    for (const name of names) {
+      const m = surfaceMaterial(name, look, facts, 'attribute');
+      const shader = { uniforms: {} as Record<string, { value: unknown }>, vertexShader: '#include <common>\n#include <project_vertex>', fragmentShader: '#include <common>\n#include <normal_fragment_maps>\n#include <lights_fragment_end>\n#include <opaque_fragment>' };
+      m.onBeforeCompile(shader as never, null as never);
+      const rim = shader.uniforms.uSfRim.value as { x: number; y: number };
+      expect(rim.x).toBeCloseTo(look.surfaces.rimGain * look.surfaces.byName[name].rim01, 12);
+      expect(rim.y).toBe(look.surfaces.rimPower);
+      expect(shader.fragmentShader).toContain('uSfRim.x * sfRim');
+      expect(look.surfaces.byName[name].rim01).toBeGreaterThanOrEqual(0);
+      expect(look.surfaces.byName[name].rim01).toBeLessThanOrEqual(1);
+      if (rim.x > 0) withRim++;
+    }
+    // Bark takes it; a surface that gives light by itself (the flame) and bare metal take none.
+    expect(withRim).toBeGreaterThan(0);
+    for (const name of names) if (look.surfaces.byName[name].glow > 0 || look.surfaces.byName[name].metal01 === 1) expect(look.surfaces.byName[name].rim01).toBe(0);
+  });
+});
 
 describe('a surface of the look', () => {
   it('is found by the name of its material in the look file, and a name the file lacks is a loud failure', () => {

@@ -15,6 +15,7 @@ import { configPaths } from './config-paths.ts';
 import { readLook, type Triple } from './look.ts';
 import { Sheets, pageSheets, type SheetLoader } from './maps.ts';
 import { LIGHT_VIEW, OutsideLook } from './outside.ts';
+import { shoreFeet } from './shore.ts';
 
 /** What the page hands the look at its start. */
 export interface LookFactsIn {
@@ -147,7 +148,7 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
   const directionToSun = sunOf(facts.layout);
   // The groups the outside draws are found by their place in the config's list, as ./look.ts finds them.
   const [sun, sky, , lantern] = groups as string[];
-  const outside = new OutsideLook({ seed, look, groups: { sun, sky, lantern }, directionToSun, waterY: wet.waterY, covers, around, roundSides, exposure: look.exposure.byArea[wet.id] });
+  const outside = new OutsideLook({ seed, look, groups: { sun, sky, lantern }, directionToSun, waterY: wet.waterY, covers, around, roundSides, exposure: look.exposure.byArea[wet.id], shore: shoreFeet(facts.layout, look.water.weedShoreUnderM, look.water.weedShoreRiseM) });
   outside.shadowWithSample = true;
   // The units' tables are read from the config whether or not sheets are bound, so that a cut that lacks one says so.
   const unitTables = unitTablesOf(facts.config);

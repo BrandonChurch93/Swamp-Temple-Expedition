@@ -15,6 +15,7 @@ import { passMaterial, type DrawableScene, type FrameRenderer, type GradeNumbers
 import { trianglesOf, type WorldPicture } from '../core/standins.ts';
 import type { LookNumbers, Triple } from './look.ts';
 import { cutCards, cutOfSample } from './maps.ts';
+import { shoreMap, type ShoreFoot } from './shore.ts';
 import { surfaceMaterial } from './surfaces.ts';
 
 /** What the look of the outside is made from, beside the look's numbers. */
@@ -35,6 +36,8 @@ export interface OutsideFacts {
   around?: { min: Triple; max: Triple };
   /** The exposure of the area the view stands in (exposure.byArea of the look file). */
   exposure: number;
+  /** What stands in the water and never moves (./shore.ts, shoreFeet): the duckweed gathers at its feet. Left out, it gathers nowhere. */
+  shore?: readonly ShoreFoot[];
 }
 
 /** A ring on the water: where it started, when (in seconds of the clock), and how strong (1 = a thrown stone). */
@@ -108,6 +111,9 @@ uniform vec4 uWeedShape;
 uniform vec4 uWeedSpeck;
 uniform vec2 uWeedSlant;
 uniform vec4 uWeedFleck;
+uniform sampler2D tShore;
+uniform vec4 uShore;
+uniform float uShoreGain;
 uniform float uShadowBias;
 uniform vec4 uWaves[${waves}];
 uniform vec4 uRings[${rings}];
@@ -173,6 +179,8 @@ void main() {
   float a = texture(tNoise, vec3(vWorld.xz * uWeedShape.x, 0.77 + dot(vWorld.xz, uWeedSlant) * uWeedShape.x)).r;
   float b = texture(tNoise, vec3(vWorld.xz * uWeedShape.y, 0.13 + dot(vWorld.xz, uWeedSlant) * uWeedShape.y)).r;
   float at = a * (1.0 - uWeedShape.z) + b * uWeedShape.z;
+  // The shore draws the weed: it gathers at the feet of what stands in the water and along the deck (./shore.ts, weedWithShore).
+  at += uShoreGain * texture(tShore, (vWorld.xz - uShore.xy) * uShore.zw).r;
   // The duckweed lies as small separate flecks: a few where a drift is thin, a mat with dark gaps where it is thick,
   // none where there is no drift. The drift moves the edge a fleck must pass (the look file's two edges).
   float drift = smoothstep(uWeedShape.w - uWeedSpeck.x, uWeedShape.w + uWeedSpeck.x, at);
@@ -769,6 +777,17 @@ export class OutsideLook implements DrawableScene {
 
     // The water.
     const w = look.water;
+    // The shore's map covers what the sun's shadow covers: the whole outside, seen from above.
+    const shore = shoreMap(facts.shore ?? [], [facts.covers.min[0], facts.covers.min[2]], [facts.covers.max[0], facts.covers.max[2]], w.weedShoreCellM, w.weedShoreReachM);
+    const shoreTexture = new THREE.DataTexture(shore.data, shore.width, shore.height, THREE.RedFormat, THREE.UnsignedByteType);
+    shoreTexture.minFilter = THREE.LinearFilter;
+    shoreTexture.magFilter = THREE.LinearFilter;
+    shoreTexture.wrapS = THREE.ClampToEdgeWrapping;
+    shoreTexture.wrapT = THREE.ClampToEdgeWrapping;
+    shoreTexture.generateMipmaps = false;
+    shoreTexture.colorSpace = THREE.NoColorSpace;
+    shoreTexture.unpackAlignment = 1;
+    shoreTexture.needsUpdate = true;
     const noise = noiseTexture(noiseCube(facts.seed, look.fog.noiseSide, look.fog.noiseOctaveShares, look.fog.noiseContrast), look.fog.noiseSide);
     this.waterMaterial = new THREE.ShaderMaterial({
       vertexShader: WATER_VERT, fragmentShader: waterFrag(w.rippleCount, w.ringMax), fog: false, side: THREE.DoubleSide,
@@ -785,6 +804,7 @@ export class OutsideLook implements DrawableScene {
         uWeedSpeck: { value: new THREE.Vector4(w.weedEdge01, 1 / w.weedSpeckM, w.weedSpeckShare01, w.weedMirror01) },
         uWeedSlant: { value: new THREE.Vector2(...w.weedSlant) },
         uWeedFleck: { value: new THREE.Vector4(...w.weedFleck, w.weedFlecksPerLength) },
+        tShore: { value: shoreTexture }, uShore: { value: new THREE.Vector4(shore.minX, shore.minZ, 1 / (shore.width * shore.cellM), 1 / (shore.height * shore.cellM)) }, uShoreGain: { value: w.weedShore01 },
         uShadowBias: { value: w.shadowBias }, uWaves: { value: ripples(facts.seed, w).map((r) => new THREE.Vector4(...r)) },
         uRings: { value: Array.from({ length: w.ringMax }, () => new THREE.Vector4(0, 0, 0, 0)) },
         uRing: { value: new THREE.Vector4(w.ringSpeedMps, w.ringLengthM, w.ringWidthM, w.ringLifeSeconds) }, uRingSlope: { value: new THREE.Vector2(w.ringSlope, 0) },

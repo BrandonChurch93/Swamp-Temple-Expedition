@@ -44,6 +44,7 @@ uniform vec4 uSfMossWhere;
 uniform vec4 uSfWet;
 uniform vec4 uSfTone;
 uniform vec2 uSfCluster;
+uniform vec2 uSfRim;
 float sfHash(vec3 p) {
   p = fract(p * 0.3183099 + vec3(0.71, 0.113, 0.419));
   p *= 17.0;
@@ -194,6 +195,32 @@ if (uSfOn > 0.5 && uLookPlain < 0.5 && uSfSheet.w > 0.0) {
 }
 `;
 
+// The rim: where a surface with a fuzz (bark, moss, a vine) is seen against the sun, the sunlight that falls on it
+// catches its edge. It is the sun's own light, under the sun's own shadow: where no sun falls there is no rim.
+// rimShare below is the same line.
+const RIM = /* glsl */ `
+if (uSfOn > 0.5 && uLookPlain < 0.5 && uSfRim.x > 0.0) {
+  #if NUM_DIR_LIGHTS > 0
+    float sfRim = pow(1.0 - clamp(dot(geometryNormal, geometryViewDir), 0.0, 1.0), uSfRim.y) * max(-dot(directionalLights[0].direction, geometryViewDir), 0.0) * step(0.0, dot(geometryNormal, directionalLights[0].direction));
+    #if defined(USE_SHADOWMAP) && NUM_DIR_LIGHT_SHADOWS > 0
+      if (receiveShadow) sfRim *= getShadow(directionalShadowMap[0], directionalLightShadows[0].shadowMapSize, directionalLightShadows[0].shadowIntensity, directionalLightShadows[0].shadowBias, directionalLightShadows[0].shadowRadius, vDirectionalShadowCoord[0]);
+    #endif
+    reflectedLight.directDiffuse += uSfRim.x * sfRim * directionalLights[0].color * BRDF_Lambert(material.diffuseColor);
+  #endif
+}
+`;
+
+/**
+ * The share of the sun's light a surface's edge catches when it is seen against the sun. `normalToEye` is the
+ * cosine between the surface's normal and the way to the eye (0 at the very edge), `sunBehind` the cosine between
+ * the way to the sun and the way the eye looks (1 looking straight at the sun), `normalToSun` the cosine between
+ * the normal and the way to the sun (a face turned from the sun has no rim), `power` how narrow the rim is.
+ */
+export function rimShare(normalToEye: number, sunBehind: number, normalToSun: number, power: number): number {
+  if (normalToSun < 0) return 0;
+  return Math.pow(1 - Math.min(1, Math.max(0, normalToEye)), power) * Math.max(sunBehind, 0);
+}
+
 // What stands in the water is seen a hand's depth into it and no deeper: its light is lost with the length of the way under the surface.
 const SEE_INTO = /* glsl */ `
 if (uLookOn > 0.5 && vLookWorld.y < uLookWaterY && cameraPosition.y > uLookWaterY) {
@@ -259,6 +286,7 @@ export function surfaceMaterial(name: string | null, look: LookNumbers, facts: S
     uSfWet: { value: new THREE.Vector4(s.wetBandM, s.wetDarken01, s.wetRoughness01, s.hollowDarken01) },
     uSfTone: { value: new THREE.Vector4(s.furrowWidth01, s.plankVary01, s.seamWidth01, s.seamFaceSin) },
     uSfCluster: { value: new THREE.Vector2(s.lichenClusterM, s.lichenCluster01) },
+    uSfRim: { value: new THREE.Vector2(n ? s.rimGain * n.rim01 : 0, s.rimPower) },
   };
   // The grain of a shape that moves goes with the shape.
   const ownSpace = moves || (n !== null && n.carried01 > 0);
@@ -271,7 +299,7 @@ export function surfaceMaterial(name: string | null, look: LookNumbers, facts: S
     shader.fragmentShader = shader.fragmentShader
       .replace('#include <common>', `#include <common>\n${ownSpace ? '#define LOOK_OWN_SPACE\n' : ''}${SURFACE_PARS}`)
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>\n${SURFACE_BODY}`)
-      .replace('#include <lights_fragment_end>', `#include <lights_fragment_end>\n${THROUGH}`)
+      .replace('#include <lights_fragment_end>', `#include <lights_fragment_end>\n${THROUGH}\n${RIM}`)
       .replace('#include <opaque_fragment>', `#include <opaque_fragment>\n${SEE_INTO}`);
   };
   // One program for each way the grain is found, shared by every surface: the surfaces differ by their numbers alone.
