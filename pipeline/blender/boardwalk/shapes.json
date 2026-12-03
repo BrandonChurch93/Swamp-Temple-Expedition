@@ -161,18 +161,18 @@
    0.3
   ],
   "gapM": [
-   0.004,
-   0.02
+   0.006,
+   0.035
   ],
   "plankThickM": 0.04,
   "overhangM": [
    0.0,
-   0.07
+   0.16
   ],
   "yawDeg": 1.6,
-  "rollDeg": 1.2,
+  "rollDeg": 2.0,
   "sagM": 0.012,
-  "liftM": 0.006,
+  "liftM": 0.012,
   "postEveryM": [
    1.7,
    2.3
@@ -199,7 +199,62 @@
   "dryFace": 0.8,
   "dryFaceNote": "How much of the wet (green of the vertex colour) the top face of a board sheds between its seams and ends: LOOK's deck is wet in the seams and at the edges and dry on the plank faces (look_builder, Dec 3, 2026).",
   "mossFace": 0.45,
-  "mossFaceNote": "The share of the moss (red of the vertex colour) the top face of a board keeps between its seams and ends: S02's planks are grey on their faces and green in the seams and at the edges."
+  "mossFaceNote": "The share of the moss (red of the vertex colour) the top face of a board keeps between its seams and ends: S02's planks are grey on their faces and green in the seams and at the edges.",
+  "brokenEndShare": 0.4,
+  "brokenEndM": [
+   0.04,
+   0.16
+  ],
+  "topCuts": [
+   12,
+   5
+  ],
+  "postTornM": 0.14,
+  "standingTornM": 0.1,
+  "postSplinters": {
+   "splinters": [
+    26,
+    38
+   ],
+   "splinterAtRadius": [
+    0.2,
+    0.98
+   ],
+   "splinterOfRadius": [
+    0.5,
+    2.2
+   ],
+   "splinterWideOfRadius": [
+    0.06,
+    0.16
+   ],
+   "splinterLean": 0.08
+  },
+  "topSkin": {
+   "seamMoss": [
+    0.75,
+    1.0
+   ],
+   "patchMoss": [
+    0.65,
+    0.95
+   ],
+   "bareMoss": [
+    0.08,
+    0.4
+   ],
+   "patchPerM": 1.6,
+   "patchOver": 0.82,
+   "wet": [
+    0.6,
+    1.0
+   ],
+   "seamWet": 0.9,
+   "seamDeep": 0.6,
+   "endDeep": 0.25
+  },
+  "shapeNote": "The deck beside LOOK (the lead, Dec 3, 2026, 3:08 PM MT, 3(d)): uneven, broken, with gaps. overhangM: how far a board runs past the deck's edge at each end, each its own; gapM: the seam between two boards; rollDeg and liftM: how far a board is rolled and lifted out of the deck's plane; brokenEndShare: the share of board ends that are snapped off, brokenEndM: how deep the break is cut into such an end; topCuts: how finely the top of a board is cut along and across it, so that the masks have room; postTornM: how deep the top of a post that stands over the deck is torn; postSplinters: the fibres at such a top, over the curtain's numbers of the same names; standingTornM: how deep the top of the standing plank is torn. Working numbers of the bake, set by eye beside LOOK.",
+  "topSkinNote": "The masks on the top of a board of the deck (look_builder, Dec 3, 2026, 3:10 PM MT; red moss, green wet, blue open skin): seamMoss: the red in the seams between boards and at a board's ends, least and most; patchMoss: the red in the broken patches on its face; bareMoss: the red between them; patchPerM and patchOver: how large the patches are and how much of the face they take (about a third of the top over 0.6, measured); wet: the green on the face, least in the high places and most in its hollows, 1 at its ends; seamWet: where in that span the seams stand; seamDeep and endDeep: how deep a seam and a board's end lie (blue = 1 - it). This stands over dryFace and mossFace for the top of a deck board; those two still hold for the other boards (beams, the standing plank, the torn planks)."
  },
  "bed": {
   "cellM": 0.5,

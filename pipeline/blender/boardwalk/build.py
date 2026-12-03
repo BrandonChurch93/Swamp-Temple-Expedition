@@ -109,10 +109,10 @@ def tube(sh, pts, radii, segs=8, tile=1.0, broken_end=0.0, rng=None, moss=0.0, g
         torn = end_sh is not None and ((broken_end and rings[k + 1][0] == n) or (torn_start and rings[k][0] == -1))
         (end_sh if torn else sh).grid(P[k:k + 2], UV[k:k + 2], C[k:k + 2], tuple(pts[clamp(rings[k][0], 0, n - 1)].lerp(pts[clamp(rings[k + 1][0], 0, n - 1)], 0.5)))
 
-def box(sh, f, nu=8, nv=2, nw=1, tile=1.0, size=(1, 1, 1), moss=0.0, dry_top=0.0, face_moss=1.0):
+def box(sh, f, nu=8, nv=2, nw=1, tile=1.0, size=(1, 1, 1), moss=0.0, dry_top=0.0, face_moss=1.0, top_skin=None):
     """A bent box: f(u, v, w) gives the point for u, v, w in 0..1 (length, width, thickness). Six sides, hard edges between them."""
     inside = f(0.5, 0.5, 0.5)
-    def side(g, na, nb, sa, sb, dry=0.0, fm=1.0):
+    def side(g, na, nb, sa, sb, dry=0.0, fm=1.0, top=None):
         P = [[g(a / na, b / nb) for b in range(nb + 1)] for a in range(na + 1)]
         UV = [[(a / na * sa / tile, b / nb * sb / tile) for b in range(nb + 1)] for a in range(na + 1)]
         C = []
@@ -121,12 +121,20 @@ def box(sh, f, nu=8, nv=2, nw=1, tile=1.0, size=(1, 1, 1), moss=0.0, dry_top=0.0
             for b in range(nb + 1):
                 normal = (Vector(P[a][b]) - Vector(inside)).normalized()
                 m = mask(P[a][b], normal, moss)
+                if top:
+                    # The top of a board of the deck (look_builder, Dec 3, 2026, 3:10 PM MT): moss in the seams, at the board's ends and in broken patches on its face;
+                    # wet over the whole of it, most in its hollows and at its ends; the seams lie deep.
+                    p = P[a][b]; seam = b in (0, nb); end = a in (0, na)
+                    n1 = clamp(0.5 + 0.9 * fbm(p[0] * top['patchPerM'] + 3, 7, p[2] * top['patchPerM'])); n2 = clamp(0.5 + 0.9 * fbm(p[0] * 5.1 + 40, 2, p[2] * 5.1))
+                    lo, hi = top['seamMoss'] if (seam or end) else top['patchMoss'] if n1 > top['patchOver'] else top['bareMoss']
+                    hollow = clamp(0.5 + 0.9 * fbm(p[0] * 1.9 + 17, 4, p[2] * 1.9)); wl, wh = top['wet']
+                    row.append((lo + (hi - lo) * n2, 1.0 if end else wl + (wh - wl) * (top['seamWet'] if seam else hollow), top['seamDeep'] if seam else top['endDeep'] if end else 0.0)); continue
                 # The face of a board sheds the wet and holds less moss; both stay in the seams and at the ends (dry: how much of the wet the face sheds; fm: the share of the moss it keeps).
                 row.append((m[0] * fm, m[1] * (1 - dry), m[2]) if 0 < a < na and 0 < b < nb else m)
             C.append(row)
         sh.grid(P, UV, C, inside)
     L, W, T = size
-    side(lambda a, b: f(a, b, 1), nu, nv, L, W, dry_top, face_moss); side(lambda a, b: f(a, b, 0), nu, nv, L, W)
+    side(lambda a, b: f(a, b, 1), nu, nv, L, W, dry_top, face_moss, top_skin); side(lambda a, b: f(a, b, 0), nu, nv, L, W)
     side(lambda a, b: f(a, 0, b), nu, nw, L, T); side(lambda a, b: f(a, 1, b), nu, nw, L, T)
     side(lambda a, b: f(0, a, b), nv, nw, W, T); side(lambda a, b: f(1, a, b), nv, nw, W, T)
 
@@ -135,7 +143,7 @@ def frame_of(s):
     a = math.radians(s.get('turn_y_deg') or 0)
     return Vector(s['centre']), Vector((math.cos(a), 0, -math.sin(a))), Vector((math.sin(a), 0, math.cos(a)))
 
-def plank(sh, c, ax, az, length, width, thick, rng, ragged=0.012, sag=0.0, tilt=(0, 0), ends=(0, 0), up=None):
+def plank(sh, c, ax, az, length, width, thick, rng, ragged=0.012, sag=0.0, tilt=(0, 0), ends=(0, 0), up=None, jag=(0, 0), top_skin=None, nu=10, nv=3):
     """One board: c the middle of its top, ax along it, az across it. Never straight, never square at its ends."""
     k = rng.random() * 100
     up = up or Vector((0, 1, 0))
@@ -143,16 +151,19 @@ def plank(sh, c, ax, az, length, width, thick, rng, ragged=0.012, sag=0.0, tilt=
         x = (u - 0.5) * length; z = (v - 0.5) * width
         if u == 0: x -= ends[0] + ragged * (1 + nz(k, v * 9, w * 3)) + (ragged * 6 * abs(nz(k + 5, v * 4, 0)) if ends[0] < 0 else 0)
         if u == 1: x += ends[1] + ragged * (1 + nz(k + 9, v * 9, w * 3)) + (-ragged * 6 * abs(nz(k + 7, v * 4, 0)) if ends[1] < 0 else 0)
+        # A broken end: the board is snapped off there, each fibre at its own length.
+        if u == 0 and jag[0]: x += jag[0] * (0.25 + 1.5 * abs(nz(k + 21, v * 3.3, 0)))
+        if u == 1 and jag[1]: x -= jag[1] * (0.25 + 1.5 * abs(nz(k + 27, v * 3.3, 0)))
         y = -sag * (1 - (2 * u - 1) ** 2) + tilt[0] * x + tilt[1] * z
         if w == 1: y += 0.003 * (2 * v - 1) ** 2 + 0.0025 * nz(k + x * 2.5, z * 70, 0) + 0.004 * nz(k + x * 0.8, z * 6, 3)
         else: y -= thick * (1 + 0.15 * nz(k + x, z * 5, 7))
         return tuple(c + ax * x + az * (z * (1 + 0.04 * nz(k, x * 1.5, 1)) + 0.006 * nz(k + 3, x * 2, 0)) + up * y)
-    box(sh, f, nu=10, nv=3, nw=1, tile=SH['trunk']['uvTileM'] / 2, size=(length, width, thick), dry_top=SH['deck']['dryFace'], face_moss=SH['deck']['mossFace'])
+    box(sh, f, nu=nu, nv=nv, nw=1, tile=SH['trunk']['uvTileM'] / 2, size=(length, width, thick), dry_top=SH['deck']['dryFace'], face_moss=SH['deck']['mossFace'], top_skin=top_skin)
 
 def deck(s, part, rng, break_at=None):
     D = SH['deck']; sh = shape(part, 'dock-and-boardwalk-wood')
     c, ax, az = frame_of(s); w, _, length = s['size']
-    top = Vector((c.x, DECK_Y, c.z))
+    top = Vector((c.x, DECK_Y, c.z)); rb = rng_for(s['name'] + ':ends')
     z = -length / 2
     while z < length / 2 - 0.05:
         pw = min(rng.uniform(*D['plankWidthM']), length / 2 - z)
@@ -170,10 +181,12 @@ def deck(s, part, rng, break_at=None):
                 keep = rng.random() > (1 - D['breakKeep']) * near * 1.6
                 side_ = rng.choice((0, 1)); ends[side_] = -rng.uniform(0.1, 0.75) * w * near
                 tilt = (tilt[0] + rng.uniform(-0.1, 0.1) * near, tilt[1] + rng.uniform(-0.12, 0.12) * near); lift -= rng.uniform(0, 0.05) * near
+        # Some boards are snapped off at an end (LOOK: uneven lengths, broken ends). From a stream of their own.
+        jag = [rb.uniform(*D['brokenEndM']) if rb.random() < D['brokenEndShare'] else 0.0 for _ in (0, 1)]
         if keep:
             L = w + ends[0] + ends[1]
             plank(sh, mid + pax * ((ends[1] - ends[0]) / 2) + Vector((0, lift, 0)), pax, paz, L, pw, D['plankThickM'] * rng.uniform(0.85, 1.2), rng,
-                  sag=D['sagM'] * rng.random(), tilt=tilt, ends=(min(ends[0], 0), min(ends[1], 0)))
+                  sag=D['sagM'] * rng.random(), tilt=tilt, ends=(min(ends[0], 0), min(ends[1], 0)), jag=jag, top_skin=D['topSkin'], nu=D['topCuts'][0], nv=D['topCuts'][1])
         z += pw + rng.uniform(*D['gapM'])
     # What carries the boards: two long beams, and at every pair of posts a beam across.
     under = top - Vector((0, D['plankThickM'], 0))
@@ -195,7 +208,8 @@ def deck(s, part, rng, break_at=None):
             lean = Vector((rng.uniform(-0.03, 0.03), 0, rng.uniform(-0.03, 0.03)))
             n = 14
             pts = [Vector((foot.x, y0 + (y1 - y0) * i / n, foot.z)) + lean * ((y0 + (y1 - y0) * i / n) - y0) + Vector((0.012 * nz(foot.x, i * 0.4, foot.z), 0, 0.012 * nz(foot.z, i * 0.4, foot.x))) for i in range(n + 1)]
-            tube(sh, pts, [r0 * (1.08 - 0.12 * i / n) * (1 + 0.05 * nz(foot.x * 3, i * 0.7, 2)) for i in range(n + 1)], segs=10, tile=0.5, broken_end=0.03 if rise > 0.2 else 0.008, grain_along=True)
+            tube(sh, pts, [r0 * (1.08 - 0.12 * i / n) * (1 + 0.05 * nz(foot.x * 3, i * 0.7, 2)) for i in range(n + 1)], segs=10, tile=0.5, broken_end=D['postTornM'] if rise > 0.2 else 0.008, grain_along=True)
+            if rise > 0.2: splinters(sh, pts[-1], (pts[-1] - pts[-2]).normalized(), r0 * 0.96, f"{s['name']}:post:{zq:.3f}:{sx}", of=D['postSplinters'])
 
 def trunk(s, part, rng):
     T = SH['trunk']; sh = shape(part, 'swamp-trunk-bark')
@@ -634,10 +648,10 @@ def torn_of(radius):
     Cu = SH['curtain']
     return Cu['tornOfRadiusThick'] if radius >= Cu['splinterFromRadiusM'] else Cu['tornOfRadius']
 
-def splinters(ends, centre, along, radius, key):
+def splinters(ends, centre, along, radius, key, of=None):
     """The fibres of a torn end of a thick stem: thin slivers of bare wood that stand out of the end along the stem, each its own length,
     none wider out than the stem's own skin. They draw from a stream of their own."""
-    Cu = SH['curtain']
+    Cu = dict(SH['curtain'], **of) if of else SH['curtain']  # of: the numbers of another thing's fibres (a post of the deck), over the curtain's
     if ends is None or radius < Cu['splinterFromRadiusM']: return
     r = rng_for(key)
     e1 = along.cross(Vector((0, 1, 0))); e1 = e1.normalized() if e1.length > 1e-3 else Vector((1, 0, 0)); e2 = along.cross(e1)
@@ -783,13 +797,14 @@ def branch(s, part, rng):
 def standing_plank(s, part, rng):
     sh = shape(part, 'dock-and-boardwalk-wood'); c, ax, az = frame_of(s); w, hgt, th = s['size']
     lean = Vector((0.07, 1, -0.05)).normalized(); across = ax; thick = lean.cross(across).normalized()
-    plank(sh, c + thick * (th / 2), lean, across, hgt, w, th, rng, ragged=0.03, ends=(0, -0.02), up=thick)
+    plank(sh, c + thick * (th / 2), lean, across, hgt, w, th, rng, ragged=0.03, ends=(0, -0.02), up=thick, jag=(0, SH['deck']['standingTornM']), nv=5)
 
 def snapped_post(s, part, rng):
     sh = shape(part, 'dock-and-boardwalk-wood'); c = Vector(s['centre']); r = s['size'][0] / 2; hgt = s['size'][1]; n = 12
     for off in (Vector((0, 0, 0)), Vector((1.35, 0, 0.05))):
         pts = [c + off + Vector((0.02 * nz(i * 0.4, off.x, 0), -hgt / 2 - 0.3 + (hgt + 0.3 + (0.25 if off.x else 0)) * i / n, 0.03 * i / n)) for i in range(n + 1)]
-        tube(sh, pts, [r * (1.1 - 0.1 * i / n) for i in range(n + 1)], segs=10, tile=0.5, broken_end=0.09, grain_along=True)
+        tube(sh, pts, [r * (1.1 - 0.1 * i / n) for i in range(n + 1)], segs=10, tile=0.5, broken_end=SH['deck']['postTornM'], grain_along=True)
+        splinters(sh, pts[-1], (pts[-1] - pts[-2]).normalized(), r, f"{s['name']}:top:{off.x}", of=SH['deck']['postSplinters'])
 
 def bed(s, part, trees):
     sh = shape(part, 'silt-floor'); c = Vector(s['centre']); sx, _, sz = s['size']; cell = SH['bed']['cellM']
