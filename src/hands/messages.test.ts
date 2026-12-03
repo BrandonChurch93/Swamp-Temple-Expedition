@@ -37,6 +37,46 @@ const letFall = (w: Walk, hand: HandName, id: string): Walk => {
 };
 const shown = (w: Walk): Message[] => w.hands.messages.filter((m) => m.showing);
 const message = (w: Walk, id: string): Message => w.hands.messages.find((m) => m.id === id) as Message;
+/** Where a hand lies that nothing holds: the engine's keys of the rest, read from the config, never written here as numbers. */
+const restKeys = (sources.config as unknown as { engine: HandRestingKeys }).engine;
+/**
+ * The lead's ruling of 12:31 PM MT, Dec 3, 2026: when the walker looks at a message's words (the words' middle
+ * on the middle of his view), no resting hand lies in his sight to any letter of it. A hand that rests in a
+ * lower corner of the view may cover what lies in that corner while he looks elsewhere, as a hand does.
+ * Given his eyes, the middle of a line and the points of its letters: the head is turned to that middle, both
+ * hands lie where the engine's `handResting` puts them by its keys of the rest, and what comes back names every
+ * point that lies behind a hand. Nothing comes back for words that hold the rule.
+ */
+function behindRestingHands(world: Walk['world'], eyes: Vec3, at: readonly number[], points: readonly (readonly number[])[]): string[] {
+  for (const path of HAND_RESTING_PATHS) {
+    const value = path.split('.').reduce<unknown>((o, k) => (o as Record<string, unknown> | undefined)?.[k], sources.config);
+    if (!(typeof value === 'number' && Number.isFinite(value) && value > 0)) return [`${path} is no length in the config`];
+  }
+  const handM = Math.hypot(...buildOf(world).handSizeM) / 2;
+  const toWords = [at[0] - eyes[0], at[1] - eyes[1], at[2] - eyes[2]];
+  const toWordsM = Math.hypot(...toWords);
+  const reader: Pose = { p: eyes, q: turnOf((Math.atan2(-toWords[0], -toWords[2]) * 180) / Math.PI, (Math.asin(toWords[1] / toWordsM) * 180) / Math.PI) };
+  // The way that head looks, read back from its turn as the engine reads it: it passes through the words' middle.
+  const facing = lookOf(reader.q);
+  const [yaw, pitch] = [(facing.yawDeg * Math.PI) / 180, (facing.pitchDeg * Math.PI) / 180];
+  const ahead = [-Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), -Math.cos(yaw) * Math.cos(pitch)];
+  const found: string[] = [];
+  const offM = Math.hypot(...toWords.map((c, i) => c - ahead[i] * toWordsM));
+  if (!(offM < 1e-9)) found.push(`the words' middle lies ${offM} m off the middle of his view`);
+  for (const hand of HAND_NAMES) {
+    const place = handResting(hand, reader, restKeys).p;
+    const e = [place[0] - eyes[0], place[1] - eyes[1], place[2] - eyes[2]];
+    // A hand at rest lies before him: in his sight.
+    if (!(e[0] * ahead[0] + e[1] * ahead[1] + e[2] * ahead[2] > 0)) found.push(`the ${hand} hand at rest does not lie before him`);
+    for (const p of points) {
+      const d = [p[0] - eyes[0], p[1] - eyes[1], p[2] - eyes[2]];
+      const t = Math.min(1, Math.max(0, (d[0] * e[0] + d[1] * e[1] + d[2] * e[2]) / (d[0] * d[0] + d[1] * d[1] + d[2] * d[2])));
+      const passM = Math.hypot(e[0] - d[0] * t, e[1] - d[1] * t, e[2] - d[2] * t);
+      if (!(passM > handM)) found.push(`a letter at ${p.join(' ')} behind the ${hand} hand at rest: its sight passes the hand at ${passM} m, the hand reaches ${handM} m`);
+    }
+  }
+  return found;
+}
 /** A letter height for the tests that run before the engine's key is in the config: a length the config holds, not the engine's number. */
 const testLetterM = sources.config.walk.bodyWidthM / 10;
 /** The height of a capital as the engine's key has it. */
@@ -79,12 +119,6 @@ describe('the words that tell the walker to take a thing', () => {
   it('stand beside their thing as the walker sees them from where he is: neither hides its thing, no solid and no thing hides either, no hand at rest lies in his sight to a letter of the words he looks at, and each stays whole in the view of a walker who looks along the path while he walks in', () => {
     const w = new Walk();
     const tools = items.map((i) => toolOf(w, i.thing));
-    // Where a hand lies that nothing holds: the engine's keys of the rest, each read from the config by the path the engine names.
-    const engine = (sources.config as unknown as { engine: HandRestingKeys }).engine;
-    for (const path of HAND_RESTING_PATHS) {
-      const value = path.split('.').reduce<unknown>((o, k) => (o as Record<string, unknown> | undefined)?.[k], sources.config);
-      expect(typeof value === 'number' && Number.isFinite(value) && value > 0, path).toBe(true);
-    }
     const formats = (sources.config as unknown as { formats: { captureFovDegrees: number; preview: { width: number; height: number } } }).formats;
     // Half the view, as a length across for each metre ahead: its width is the config's, its height follows the picture's shape.
     const halfWide = Math.tan((formats.captureFovDegrees * Math.PI) / 360);
@@ -139,19 +173,8 @@ describe('the words that tell the walker to take a thing', () => {
         expect((at[0] - takenAt[0]) * (takenAt[0] - eyes[0]) + (at[2] - takenAt[2]) * (takenAt[2] - eyes[2]), from).toBeCloseTo(0, 9);
         const look = [takenAt[0] - eyes[0], takenAt[2] - eyes[2]];
         const lookM = Math.hypot(look[0], look[1]);
-        // The head of a walker who looks at the words: their middle on the middle of his view (the lead's ruling
-        // of 12:31 PM MT, Dec 3, 2026). A hand that rests in a lower corner of the view may cover what lies in
-        // that corner while he looks elsewhere, as a hand does; while he looks at the words it covers no letter.
-        const toWords = [at[0] - eyes[0], at[1] - eyes[1], at[2] - eyes[2]];
-        const toWordsM = Math.hypot(...toWords);
-        const reader: Pose = { p: eyes, q: turnOf((Math.atan2(-toWords[0], -toWords[2]) * 180) / Math.PI, (Math.asin(toWords[1] / toWordsM) * 180) / Math.PI) };
-        const facing = lookOf(reader.q);
-        const [yaw, pitch] = [(facing.yawDeg * Math.PI) / 180, (facing.pitchDeg * Math.PI) / 180];
-        const aheadOfHim: Vec3 = [-Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), -Math.cos(yaw) * Math.cos(pitch)];
-        expect(passes(eyes, [eyes[0] + aheadOfHim[0] * toWordsM * 2, eyes[1] + aheadOfHim[1] * toWordsM * 2, eyes[2] + aheadOfHim[2] * toWordsM * 2], at), `${from}: the words' middle on the middle of his view`).toBeLessThan(1e-9);
-        const resting = HAND_NAMES.map((hand) => ({ hand, p: handResting(hand, reader, engine).p }));
-        // Each hand rests before him, lower than the middle of his view and on its own side of it: in his sight.
-        for (const { hand, p } of resting) expect((p[0] - eyes[0]) * aheadOfHim[0] + (p[1] - eyes[1]) * aheadOfHim[1] + (p[2] - eyes[2]) * aheadOfHim[2], `${from}: the ${hand} hand before him`).toBeGreaterThan(0);
+        // No hand at rest lies in his sight to a letter of the words he looks at (the lead's ruling of 12:31 PM MT, Dec 3, 2026).
+        expect(behindRestingHands(w.world, eyes, at, points), from).toEqual([]);
         for (const p of points) {
           // Whole in the view of a walker who looks along the path: every point ahead of him, inside the width and the height of the view.
           const aheadM = (p[0] - eyes[0]) * ahead[0] + (p[2] - eyes[2]) * ahead[1];
@@ -163,8 +186,6 @@ describe('the words that tell the walker to take a thing', () => {
           expect(Math.hypot(p[0] - eyes[0], p[2] - eyes[2]), `${from}: nearer than the thing`).toBeGreaterThan(lookM);
           // No solid of the area (the post among them) and no thing that waits stands before the words.
           expect(before(w.world, tool, tools, eyes, p), from).toEqual([]);
-          // No hand at rest lies in his sight to a letter of the words he looks at.
-          for (const { hand, p: handAt } of resting) expect(passes(eyes, p, handAt), `${from} behind the ${hand} hand at rest`).toBeGreaterThan(handM);
           // The words stand before no thing that waits: the way to each thing's top, grip and foot passes clear of the line.
           for (const other of tools) {
             const r = foundRound(w.world, other);
@@ -337,6 +358,7 @@ describe('the words that tell the walker to take a thing', () => {
         expect(drawn.find((t) => t.id === m.id)?.letterHeightM, from).toBe(m.letterHeightM);
         const thing = view(grips[i]);
         const points = linePoints(w.world, at, eyes, m.text, m.letterHeightM);
+        expect(behindRestingHands(w.world, eyes, at, points), from).toEqual([]);
         if (planM(eyes, grips[i]) < readM) {
           if (thing.inView) count[i].ahead += 1;
           else count[i].out += 1;
@@ -522,6 +544,8 @@ describe('the lines of two things in one view', () => {
           expect(now.upM, `${m.id} at spot ${k}`).toBeCloseTo(gapM, 9);
           lifted.push(m.id);
         } else expect(at[1], `${m.id} at spot ${k}`).toBe(own[m.id][1]);
+        // No hand at rest lies in his sight to a letter of the line he looks at, lifted or not.
+        expect(behindRestingHands(w.world, eyes, at, linePoints(w.world, at, eyes, m.text, m.letterHeightM)), `${m.id} at spot ${k}`).toEqual([]);
         // No line lies across a thing he must take: the way to its top, its grip and its foot passes clear of every letter.
         for (const other of carried(w)) {
           if (w.hands.things[other.id].place !== 'found') continue;
@@ -564,6 +588,7 @@ describe('the words at the way forward that is shut', () => {
     const eyes = w.state.walker.head.p;
     // The engine turns the letters to his eyes, so an edge of a line over or under his eyes lies farther from him than
     // its middle: each point is held clear half the height of the line's letters beyond it, on his sight of it.
+    expect(behindRestingHands(w.world, eyes, m.at as Vec3, linePoints(w.world, m.at as Vec3, eyes, m.text, m.letterHeightM)), m.id).toEqual([]);
     for (const p of linePoints(w.world, m.at as Vec3, eyes, m.text, m.letterHeightM)) {
       const edge = edgeOf(eyes, p, m.letterHeightM);
       for (const s of solids) { const part = insideSolid(eyes, edge, s); expect(part === null || part[0] <= 0, `${m.id} behind or in "${s.name}", or an edge of its letters`).toBe(true); }
@@ -795,6 +820,7 @@ describe('the words at the way forward that is shut', () => {
         const away = Math.hypot(at[0] - eyes[0], at[1] - eyes[1], at[2] - eyes[2]);
         expect(m.letterHeightM, `${m.id} at ${away} m`).toBeCloseTo(letterM * Math.min(1, away / readM), 12);
         // Whole inside the frame while he looks at the face: every point of the line, and a letter's height over and under it.
+        expect(behindRestingHands(x.world, eyes, at, linePoints(x.world, at, eyes, m.text, m.letterHeightM)), `${m.id} at ${away} m`).toEqual([]);
         for (const p of linePoints(x.world, at, eyes, m.text, m.letterHeightM)) {
           const ahead = (p[0] - eyes[0]) * look[0] + (p[2] - eyes[2]) * look[1];
           const across = (p[0] - eyes[0]) * -look[1] + (p[2] - eyes[2]) * look[0];
