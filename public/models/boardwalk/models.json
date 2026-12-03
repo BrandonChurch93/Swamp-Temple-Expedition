@@ -3,7 +3,7 @@
  "seed": 1936,
  "blender": "4.5.17 LTS",
  "frame": "the frame of world/layout.json, metres, +y up; every file stands at its place with no pose",
- "vertexColour": "red: where moss gathers; green: where wet gathers; blue: how open the skin is (1 open, 0 deep in a hollow): 1 at every vertex in this take, no hollow is marked yet",
+ "vertexColour": "red: where moss gathers; green: where wet gathers; blue: how open the skin is (1 open, 0 deep in a hollow): below 1 only in the valleys between the flutes of the trunks, from the bed up to the top of the buttress, and there no lower than 1 less trunk.hollowDeep of shapes.json of the bake; 1 at every other vertex",
  "parts": [
   {
    "part": "boardwalk.bed-under-the-boardwalk",
@@ -47,8 +47,8 @@
    "materials": [
     "bracket-fungus"
    ],
-   "triangles": 5920,
-   "bytes": 279212
+   "triangles": 4800,
+   "bytes": 225784
   },
   {
    "part": "boardwalk.canopy",
@@ -84,7 +84,7 @@
     "leafy-door-vines"
    ],
    "triangles": 26912,
-   "bytes": 1858532
+   "bytes": 1858536
   },
   {
    "part": "boardwalk.loose-plank-standing-on-end-at-the-break",
@@ -101,8 +101,8 @@
    "materials": [
     "swamp-trunk-bark"
    ],
-   "triangles": 35076,
-   "bytes": 2205696
+   "triangles": 36976,
+   "bytes": 2333128
   },
   {
    "part": "boardwalk.near-trunk-right-of-the-break",
@@ -110,8 +110,8 @@
    "materials": [
     "swamp-trunk-bark"
    ],
-   "triangles": 33960,
-   "bytes": 2132920
+   "triangles": 36400,
+   "bytes": 2297192
   },
   {
    "part": "boardwalk.reeds",
@@ -146,8 +146,8 @@
    "materials": [
     "swamp-trunk-bark"
    ],
-   "triangles": 34936,
-   "bytes": 2195880
+   "triangles": 37696,
+   "bytes": 2381784
   },
   {
    "part": "boardwalk.trunk-boardwalk-right",
@@ -155,28 +155,30 @@
    "materials": [
     "swamp-trunk-bark"
    ],
-   "triangles": 36016,
-   "bytes": 2261160
+   "triangles": 39136,
+   "bytes": 2471624
   },
   {
    "part": "boardwalk.vine-curtain-across-the-boardwalk",
    "piece": "cut",
    "file": "vine-curtain-across-the-boardwalk.cut.glb",
    "materials": [
+    "canopy-leaf",
     "leafy-door-vines"
    ],
-   "triangles": 19432,
-   "bytes": 1369520
+   "triangles": 46226,
+   "bytes": 3110564
   },
   {
    "part": "boardwalk.vine-curtain-across-the-boardwalk",
    "piece": "whole",
    "file": "vine-curtain-across-the-boardwalk.whole.glb",
    "materials": [
+    "canopy-leaf",
     "leafy-door-vines"
    ],
-   "triangles": 17568,
-   "bytes": 1213856
+   "triangles": 50732,
+   "bytes": 3334280
   }
  ],
  "maps": {
