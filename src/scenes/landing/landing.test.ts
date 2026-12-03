@@ -138,7 +138,7 @@ describe('the landing', () => {
     expect([here(after), there(after)]).toEqual([0, 1]);
   });
 
-  it('switches the boat out of the walker\'s sight: from his eyes wherever he can stand in the place he is in at that tick, every line to either boat is shut by a wall or a floor of the ground', () => {
+  it('switches the boat out of the walker\'s sight: from his eyes wherever he can stand in the place he is in at that tick, every line to either boat is shut by a wall or a floor of the ground (the state the row is taken from has no place of its own: the test takes the altar\'s point, where that state is entered)', () => {
     // Where he stands when the row is taken: the place of the state it is taken from, or, where that state has none
     // of its own, the place of the last state before it on the way that has one (src/walk/WALK.md gives such a
     // state "the same place" as the one before). His eyes: over every floor of that place, on a net of points across it.
