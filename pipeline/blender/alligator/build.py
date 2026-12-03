@@ -192,15 +192,64 @@ class Shell:
         self.f.append(list(idx) if n.dot(middle - Vector(inside)) >= 0 else list(idx)[::-1])
     def tris(self): return sum(len(f) - 2 for f in self.f)
 
+ARCS = []
+def round_m(s, around01):
+    """How far round the body a place lies, in metres along the skin from the belly's middle, at a share of the length: read off the rings the skin is built of."""
+    if not ARCS:
+        A, n = B['around'], B['rings']
+        for i in range(n + 1):
+            ring = [skin(i / n, TWO_PI * j / A) for j in range(A + 1)]
+            run = [0.0]
+            for a, b in zip(ring, ring[1:]): run.append(run[-1] + (b - a).length)
+            ARCS.append(run)
+    f = clamp(s) * (len(ARCS) - 1)
+    i = min(int(f), len(ARCS) - 2)
+    return lerp(sampled(ARCS[i], around01), sampled(ARCS[i + 1], around01), f - i)
+
 def uv_body(around01, s):
-    """The skin's place on its sheets, counted in tiles (the look lays a sheet that repeats, found by the material's name): u runs along the animal from the nose, v round it from the belly's middle, a whole count of tiles round so that no seam shows there."""
-    return (s * LONG / UVS['tileM'][0], around01 * UVS['bodyAroundTiles'])
+    """The skin's place on its sheets, counted in tiles (the look lays a sheet that repeats, found by the material's name): u runs along the animal from the nose; v runs round it by the metre, from the middle of the back down each side alike to the belly's middle, so that a scale is as wide as it is long on the head and the tail as on the trunk, and the two sides meet on the belly with no seam."""
+    return (s * LONG / UVS['tileM'][0], abs(round_m(s, around01) - round_m(s, 1 / 2)) / UVS['tileM'][1])
 
 def uv_strip(around01, row, v01):
-    """The same for a leg or the lower jaw: u along it, v round it, each on a stretch of the sheet of its own."""
+    """The same for a leg: u along it, v round it, each on a stretch of the sheet of its own."""
     return (row * UVS['stripStep'] + v01 * UVS['stripAlongTiles'], around01 * UVS['stripAroundTiles'])
 
-def body_uv(s, theta): return uv_body((theta % TWO_PI) / TWO_PI, s)
+def uv_metres(row, along_m, around01, girth_m):
+    """The same for a small part, by its own size: as many tiles along it and round it as its length and its girth hold."""
+    return (row * UVS['stripStep'] + along_m / UVS['tileM'][0], around01 * girth_m / UVS['tileM'][1])
+
+def body_uv(s, theta):
+    """For what stands on the skin (a bump, a scute, a tooth): its place round the body, counted on from the middle of the back to both sides, so that no face of it lies over the line where the skin's sheet turns."""
+    return (s * LONG / UVS['tileM'][0], (round_m(s, (theta % TWO_PI) / TWO_PI) - round_m(s, 1 / 2)) / UVS['tileM'][1])
+
+TENTHS = 10
+def drawn_out(sh):
+    """How far the sheet is drawn out on each face: the longer side of a tile's square as it lies on the face over the shorter. By kind of point: the share of the area that is drawn out more than the proportions allow."""
+    over = UVS['drawnOutOver']
+    by, along = {}, {}
+    for f in sh.f:
+        for k in range(1, len(f) - 1):
+            a, b, c = f[0], f[k], f[k + 1]
+            e1, e2 = sh.v[b] - sh.v[a], sh.v[c] - sh.v[a]
+            area = e1.cross(e2).length / 2
+            if area <= 0: continue
+            d1 = [(sh.uv[b][i] - sh.uv[a][i]) * UVS['tileM'][i] for i in range(2)]
+            d2 = [(sh.uv[c][i] - sh.uv[a][i]) * UVS['tileM'][i] for i in range(2)]
+            det = d1[0] * d2[1] - d1[1] * d2[0]
+            rows = [by.setdefault(sh.t[a], [0.0, 0.0])]
+            if sh.t[a] == 'skin': rows.append(along.setdefault(min(TENTHS - 1, int((sh.v[a].z + LONG / 2) / LONG * TENTHS)), [0.0, 0.0]))
+            for row in rows: row[0] += area
+            if abs(det) < 1e-12:
+                for row in rows: row[1] += area
+                continue
+            # The face's two sides as the sheet's two ways lie on it: [e1 e2] = J [d1 d2].
+            ju = (e1 * d2[1] - e2 * d1[1]) / det
+            jv = (e2 * d1[0] - e1 * d2[0]) / det
+            g11, g22, g12 = ju.dot(ju), jv.dot(jv), ju.dot(jv)
+            half, root = (g11 + g22) / 2, math.sqrt(max(0.0, ((g11 - g22) / 2) ** 2 + g12 * g12))
+            if half - root <= 0 or math.sqrt((half + root) / (half - root)) > over:
+                for row in rows: row[1] += area
+    return {tag: (round(area, 4), round(out / area, 4)) for tag, (area, out) in sorted(by.items())}, [round(along[i][1] / along[i][0], 3) if i in along else 0.0 for i in range(TENTHS)]
 
 def body_skin(sh):
     """The skin of the body: one run of rings from the nose to the tip of the tail, closed at both, each ring held by the bones of the spine at its place."""
@@ -266,12 +315,15 @@ def orb(sh, middle, half, tag, bind, uv):
     """A closed lump round a middle, with its own half sizes: the ball of an eye, a lid."""
     sh.tag, sh.bind = tag, bind
     R, A = HD['bumpRings'], HD['bumpAround']
+    # Its UVs are laid out from its top, by how far each point lies from there over the lump: true to size on its top, which is what shows.
+    far = sum(half) / len(half)
+    at = lambda a, j: (uv[0] + a * far * math.sin(TWO_PI * j / A) / UVS['tileM'][0], uv[1] + a * far * math.cos(TWO_PI * j / A) / UVS['tileM'][1])
     top = sh.point(middle + Vector((0, half[1], 0)), uv)
     rows = []
     for i in range(1, R):
         a = math.pi * i / R
-        rows.append([sh.point(middle + Vector((half[0] * math.sin(a) * math.cos(TWO_PI * j / A), half[1] * math.cos(a), half[2] * math.sin(a) * math.sin(TWO_PI * j / A))), uv) for j in range(A)])
-    bottom = sh.point(middle - Vector((0, half[1], 0)), uv)
+        rows.append([sh.point(middle + Vector((half[0] * math.sin(a) * math.cos(TWO_PI * j / A), half[1] * math.cos(a), half[2] * math.sin(a) * math.sin(TWO_PI * j / A))), at(a, j)) for j in range(A)])
+    bottom = sh.point(middle - Vector((0, half[1], 0)), (uv[0], uv[1] + math.pi * far / UVS['tileM'][1]))
     for j in range(A):
         sh.face([top, rows[0][j], rows[0][(j + 1) % A]], middle)
         sh.face([bottom, rows[-1][j], rows[-1][(j + 1) % A]], middle)
@@ -313,22 +365,25 @@ def scute(sh, s, across01, long01, wide01, tall_m):
     sh.face([pad[0], pad[1], front], inside); sh.face([pad[2], pad[3], back], inside)
     sh.face([pad[1], pad[2], back, front], inside); sh.face([pad[3], pad[0], front, back], inside)
 
-def tube(sh, joints, radii, flats, row, v_from, v_to, wide_last=None):
-    """A tube through its joints, closed at both ends: a part of a leg. Its UVs lie in a row of the strip beside the body's skin."""
+def tube(sh, joints, radii, flats, row, v_from, wide_last=None):
+    """A tube through its joints, closed at both ends: a toe. Its UVs lie in the leg's row of the strip beside the body's skin, from v_from metres on."""
     A = LG['around']
     rings = []
+    # Its UVs count by its own size: how far each ring lies along it, and its girth in the mean.
+    runs = [0.0]
+    for a, b in zip(joints, joints[1:]): runs.append(runs[-1] + (b - a).length)
+    girth = TWO_PI * sum(radii) / len(radii)
     for i, p in enumerate(joints):
         along = (joints[min(i + 1, len(joints) - 1)] - joints[max(i - 1, 0)]).normalized()
         sidev = along.cross(Vector((0, 1, 0))).normalized()
         upv = sidev.cross(along).normalized()
         wide = wide_last if (wide_last is not None and i == len(joints) - 1) else radii[i]
-        v = lerp(v_from, v_to, i / (len(joints) - 1))
-        rings.append([sh.point(p + sidev * math.cos(TWO_PI * j / A) * wide + upv * math.sin(TWO_PI * j / A) * radii[i] * flats[i], uv_strip(j / A, row, v)) for j in range(A + 1)])
+        rings.append([sh.point(p + sidev * math.cos(TWO_PI * j / A) * wide + upv * math.sin(TWO_PI * j / A) * radii[i] * flats[i], uv_metres(row, v_from + runs[i], j / A, girth)) for j in range(A + 1)])
     for i, (ra, rb) in enumerate(zip(rings, rings[1:])):
         inside = (joints[i] + joints[i + 1]) / 2
         for j in range(A): sh.face([ra[j], ra[j + 1], rb[j + 1], rb[j]], inside)
-    for ring, p, inward, v in ((rings[0], joints[0], joints[1], v_from), (rings[-1], joints[-1], joints[-2], v_to)):
-        c = sh.point(p, uv_strip(1 / 2, row, v))
+    for ring, p, inward, run in ((rings[0], joints[0], joints[1], runs[0]), (rings[-1], joints[-1], joints[-2], runs[-1])):
+        c = sh.point(p, uv_metres(row, v_from + run, 1 / 2, girth))
         for j in range(A): sh.face([ring[j], ring[j + 1], c], lerp(p, inward, LG['capInside01']))
 
 def limb(sh, joints, radii, flats, wides, row, cuts, names):
@@ -411,7 +466,7 @@ def leg(sh, bones, name, at01, side, long01, row, toes, stance):
         pad_end.y = GROUND + r[3] * LG['toeThick01'] * LG['toeEnd01']
         claw = pad_end + reach.normalized() * LG['clawLong01'] * LONG
         claw.y = GROUND
-        tube(sh, [base, knuckle, pad_end, claw], [r[3] * LG['toeThick01'], r[3] * LG['toeThick01'] * LG['knuckleThick01'], r[3] * LG['toeThick01'] * LG['toeEnd01'], r[3] * LG['clawThick01']], [1, 1, 1, 1], row, cuts[2], 1)
+        tube(sh, [base, knuckle, pad_end, claw], [r[3] * LG['toeThick01'], r[3] * LG['toeThick01'] * LG['knuckleThick01'], r[3] * LG['toeThick01'] * LG['toeEnd01'], r[3] * LG['clawThick01']], [1, 1, 1, 1], row, (i + 1) * LG['toeLong01'] * LONG * UVS['toeApart'])
     # Every point of a leg is held to the ground the animal lies on.
     for v in sh.v[first:]: v.y = max(v.y, GROUND)
     rides = SPINE[bone_of(at01)]
@@ -429,12 +484,18 @@ def jaw_piece(sh):
     sh.tag = 'jaw'
     sh.bind = {JAW: 1.0}
     A = B['around']
-    uv = lambda s, j: uv_strip(j / A, LEGS, clamp(s / HINGE))
+    uv = lambda s, j: uv_body(j / A, s)  # the jaw wears the sheet as the skull over it does
     stations = [lerp(JW['from01'], 1, i / JW['rings']) * HINGE for i in range(JW['rings'] + 1)]
     shrinks = [1.0] * len(stations)
     # Behind the hinge the jaw runs on a little way inside the throat, so that no gap opens between its end and the skin of the neck.
     stations.append(HINGE + JW['tuck01']); shrinks.append(JW['tuckShrink01'])
-    rings = [[sh.point(skin(s, TWO_PI * j / A, shrink, 'jaw'), uv(s, j)) for j in range(A + 1)] for s, shrink in zip(stations, shrinks)]
+    rings = []
+    for s, shrink in zip(stations, shrinks):
+        ring = [skin(s, TWO_PI * j / A, shrink, 'jaw') for j in range(A + 1)]
+        # Round the jaw the sheet counts by the metre along the jaw's own skin, from its upper middle down both sides alike.
+        run = [0.0]
+        for a, b in zip(ring, ring[1:]): run.append(run[-1] + (b - a).length)
+        rings.append([sh.point(p, (s * LONG / UVS['tileM'][0], abs(run[j] - run[-1] / 2) / UVS['tileM'][1])) for j, p in enumerate(ring)])
     middle = lambda s: Vector((0, (mouth(s)[1] + mouth(s)[0] - JW['gap01'] * TALL) / 2, z_of(s)))
     for a, (ra, rb) in enumerate(zip(rings, rings[1:])):
         inside = middle((stations[a] + stations[a + 1]) / 2)
@@ -458,7 +519,7 @@ def teeth(sh):
             x2 = half_width(s2) * nose_round(s2) * JW['narrow01']
             sh.bind = {JAW: 1.0}
             tooth(sh, Vector((side * x2 * JW['teethOut01'], mouth(s2)[0] - JW['gap01'] * TALL, z_of(s2))), tall * JW['lowerToothTall01'], JW['toothWide01'] * TALL,
-                  uv_strip(1 / 2, LEGS, 1 / 2))
+                  body_uv(HINGE / 2, 0))
 
 def build():
     """The one skin, and the skeleton under it: each bone as (its name, its head and its tail in the animal's frame, the bone it hangs on or None)."""
@@ -795,6 +856,8 @@ if out:
     print(f"{UNIT}: afloat, set in the skeleton: the nose lifted {REST['noseUp']:+.3f} m; the bones pitched, the front end over the rear, by {', '.join(f'{name} {math.degrees(a):.2f}' for name, a in zip(SPINE, REST['pitches']))} degrees; the joints stand, from the nose to the tip of the tail, {', '.join(f'{u:+.3f}' for u in REST['joints'])} m over the animal's middle at rest; the water stands {MEET['waterY']:+.3f} m over it and the bed {MEET['bedY']:+.3f} m; the lowest point lies {REST['low'] - MEET['bedY']:+.3f} m over the bed")
     print(f"{UNIT}: read back from the file: {HELD['skins']} skin on {HELD['meshes']} mesh, material {', '.join(HELD['materials'])}, {len(HELD['bones'])} joints, each named as built and hung on the bone built for it: {all(HELD['bones'][name]['on'] == parent for name, _, _, parent in BONES)}; each bone's rest place in the file lies within {off * 1000:.3f} mm of the head the script built")
     print(f"{UNIT}: afloat: the skin as Blender bends it under that pose lies within {apart * 1000:.3f} mm of where the code's sum puts each of its {len(SKIN.v)} points")
+    DRAWN = drawn_out(SKIN)
+    print(f"{UNIT}: the sheet on the skin: by kind, the area in square metres and the share of it on which a tile is drawn out more than {UVS['drawnOutOver']} times as long as wide: " + ', '.join(f'{tag} {area} m2 {share:.3f}' for tag, (area, share) in DRAWN[0].items()) + f'; of the skin, by tenths of the length from the nose: {DRAWN[1]}')
     for tag in sorted(set(SKIN.t)):
         row = REST['byKind'].get(tag)
         print(f"{UNIT}: afloat: {tag}: " + (f"{row['points']} points dry, the highest {row['highestM'] * 1000:.0f} mm over the water, from {row['from01']} to {row['to01']} of the length" if row else 'wholly under the water'))

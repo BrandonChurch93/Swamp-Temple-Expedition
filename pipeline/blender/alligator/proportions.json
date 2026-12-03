@@ -238,15 +238,16 @@
     "stanceNote": "thick01 in a stance: the leg's thickness as a share of thick01 of the body's height where it stands (the builder's starting number, by eye beside the sheet: the hind leg is not as much thicker than the front one as the hips are taller than the shoulders)."
   },
   "uv": {
-    "note": "The skin's UVs count in tiles of its sheets (the look's src/world/maps.ts: every sheet tiles, and the mesh's TEXCOORD_0 counts in tiles; the sheet is found by the material's name in the table of the model's folder). u runs along the animal, v round it. tileM: the size of one tile of the hide's sheet on the body, along and round, in metres (the sheet shows about 0.4 m of skin: pipeline/generated/alligator/RECIPE.md on agent/creatures). bodyAroundTiles: a whole count of tiles round the body, so that the skin's seam on the belly does not show; the builder's starting number, the girth of the trunk over tileM, rounded. stripAlongTiles and stripAroundTiles: the same for a leg and the lower jaw, along and round; stripStep moves each leg to a stretch of the sheet of its own. The take 12b8d03 has the older layout, one unwrap of the whole animal inside the square.",
+    "note": "The skin's UVs count in tiles of its sheets (the look's src/world/maps.ts: every sheet tiles, and the mesh's TEXCOORD_0 counts in tiles; the sheet is found by the material's name in the table of the model's folder). u runs along the animal, v round it. tileM: the size of one tile of the hide's sheet on the body, along and round, in metres, as sheets.py says it in sheets.json (pipeline/generated/alligator/ on agent/creatures). Round the body v counts by the metre along the skin, read off the rings the skin is built of, from the middle of the back down both sides alike, so that a scale is as wide as it is long on the head as on the trunk and the two sides meet on the belly with no seam (the lead's note of Dec 3, 2026, 10:50 AM MT: the scales were drawn out long on the top of the head and on the toes). stripAlongTiles and stripAroundTiles: the tiles along and round a leg, a whole count round it; stripStep moves each leg to a stretch of the sheet of its own. A toe counts by its own length and girth; toeApart moves each toe on along the sheet by that many of its lengths. drawnOutOver: from how many times as long as wide a tile counts as drawn out in the script's own count. The take 12b8d03 has the older layout, one unwrap of the whole animal inside the square.",
     "tileM": [
-      0.4,
-      0.4
+      0.1688,
+      0.1781
     ],
-    "bodyAroundTiles": 6,
-    "stripAlongTiles": 1.5,
-    "stripAroundTiles": 1,
-    "stripStep": 0.37
+    "stripAlongTiles": 3.5,
+    "stripAroundTiles": 2,
+    "stripStep": 0.37,
+    "toeApart": 1.5,
+    "drawnOutOver": 2
   },
   "render": {
     "note": "The working render of the shape: plain clay on a plain floor, one sun, unmarked. views: the places it is seen from, in the layout's frame with the animal's middle at 0 (the nose toward -z); 'side' is the sheet's own side, the head to the left. A view 'from' the sheet is the sheet's own side and frame, measured (sheet.json), for a look beside the sheet at one size. A view 'from' the meeting is where the walker meets the animal: views.alligator.test of the config and world/layout.json, with the water at its height as a plain dark plane.",
@@ -266,7 +267,7 @@
     "sunDeg": [
       50,
       0,
-      140
+      320
     ],
     "sunStrength": 4.0,
     "sky": 0.45,
