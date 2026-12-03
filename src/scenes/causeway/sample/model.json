@@ -1,8 +1,8 @@
 {
  "what": "The table of the made model of the sample causeway head, written by the bake (sculpt_head.py --export --record). Read by code by src/scenes/causeway/sample/ and its test.",
  "file": "public/models/causeway/head-wrapped-in-roots.glb",
- "bytes": 9761388,
- "sha256": "264447adef70e62d6968f74eb15c02afc8be4424762fc5003d5a48ace104e137",
+ "bytes": 9761320,
+ "sha256": "75835f01694db993e62a12996e718b7f8c8216154f2a37f7754fae9216107889",
  "layoutSolid": "Near left head (wrapped in roots)",
  "sheetKey": "T-G",
  "meshes": [

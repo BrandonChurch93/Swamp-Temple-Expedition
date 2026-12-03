@@ -1349,9 +1349,9 @@
   },
   "mossHigh": {
    "v": [
-    8.0,
-    0.66,
-    0.3
+    2.5,
+    0.6,
+    -0.1
    ],
    "note": "Starting number, STATED from the sheet (moss lies in patches on the sides of the crown and of the band, not only on what faces up). Patches of moss on every face high on the head, as red of the point colour of the stone: how much, from which share of the height of the head upward (rising to the crown), and over which value of the slow noise of mossPatchM a patch begins."
   },
@@ -1408,6 +1408,13 @@
   "meshNoAreaM": {
    "v": 1e-05,
    "note": "Starting number. After the kept mesh is thinned, an edge shorter than this, in metres, and a triangle of no area are dissolved, so that the file holds no triangle of no area."
+  },
+  "mossBreak": {
+   "v": [
+    0.06,
+    0.25
+   ],
+   "note": "Starting number, asked by look_builder on Dec 3 (the edge of a patch of moss broken by the file itself, its red running from 0.4 to 0.7 there). The edge of a patch of moss is broken by a finer noise: its size in metres, and how far it moves the slow noise of mossPatchM."
   }
  },
  "sheet": {
