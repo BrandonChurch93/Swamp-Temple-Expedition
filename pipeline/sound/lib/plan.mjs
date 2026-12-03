@@ -14,8 +14,9 @@ export const FACTS = Object.freeze({
   channels: Object.freeze({ sound: 2, speech: 1 }),
   // The manager's call of Dec 2, 2026, 11:31 PM MT, point 1: one tag, one space, three full stops.
   bracketTail: ' ...',
-  // The test list waits for one line from the manager (calls of 10:26 and 11:06 PM MT, point 2).
-  testListHold: "the test list is not bought: the manager's line has not come (calls of Dec 2, 2026, 10:26 PM MT and 11:06 PM MT)",
+  // The test list waited for one line from the manager (calls of Dec 2, 2026, 10:26 and 11:06 PM MT,
+  // point 2; addendum 005, rule 32). The line has come: this is the release, and all of it.
+  testListRelease: "the manager's mail of Dec 3, 2026, 1:19 PM MT: the test list is bought as row 1 of elevenlabs.order has it, one take of file 1 of each cue of elevenlabs.soundTest.cues on elevenlabs.soundModel, and nothing beyond row 1",
   // How the sound list marks a row that is not bought: its description opens with these words
   // (kit/12-SOUND.md, 8: "the list marks them not bought"; addendum 006, rule 10). The list has no
   // field of its own for it, so these opening words are what the code reads. No id stands here.
@@ -157,15 +158,42 @@ export function bracketCalls(config, cues) {
   return calls;
 }
 
+// The row of elevenlabs.order in which the test list is bought, and the file of a cue it takes.
+export const TEST_LIST = Object.freeze({ row: 1, file: 1 });
+
+// What stands against buying the calls of the test list in a plan; null where each of them is what
+// the release names (FACTS.testListRelease) and nothing else: in row 1, the one take of file 1 of a
+// cue of elevenlabs.soundTest.cues, on elevenlabs.soundModel, with the length, the loop switch and
+// the credits of its own row, each cue once. So no second file, no second take, no remake, no
+// other model and no cue outside the list is bought as a call of the list.
+export function testListFault(calls, config, cues, row) {
+  const el = config.elevenlabs;
+  const list = calls.filter((c) => c.kind === 'list');
+  if (!list.length) return null;
+  const only = `only that is released (${FACTS.testListRelease}): no call is made`;
+  if (row !== TEST_LIST.row) return `the test list is bought in row ${TEST_LIST.row} of elevenlabs.order and in no other, and this is row ${row}; ${only}`;
+  const seen = new Set();
+  for (const c of list) {
+    if (!el.soundTest.cues.includes(c.id)) return `${c.take}: ${c.id} is no cue of elevenlabs.soundTest.cues; ${only}`;
+    if (c.file !== TEST_LIST.file || c.take !== takeName('list', c.id, TEST_LIST.file, el.soundModel)) return `${c.take}: it is not the one take of file ${TEST_LIST.file} of ${c.id}; ${only}`;
+    if (c.api !== 'sound' || c.model !== el.soundModel) return `${c.take}: its model is not elevenlabs.soundModel; ${only}`;
+    const cue = cueOf(cues, c.id);
+    if (c.seconds !== cue.seconds || c.loop !== (cue.type === 'loop') || c.type !== cue.type || c.planned !== cue.credits_each) return `${c.take}: its length, its loop switch or its planned credits are not those of its row in the sound list; ${only}`;
+    if (seen.has(c.id)) return `${c.take}: ${c.id} stands twice in the plan; ${only}`;
+    seen.add(c.id);
+  }
+  return null;
+}
+
 // The test list: one take of file 1 of every cue of elevenlabs.soundTest.cues, on the model in use.
-// A plan only: this build of the command has no path that buys it (FACTS.testListHold).
+// It is bought by FACTS.testListRelease, and `testListFault` holds every call of it to that.
 export function testListCalls(config, cues, promptOf) {
   const el = config.elevenlabs;
   // The planned credits of a take are the row's own count (credits_each), made at the stated price.
   const calls = el.soundTest.cues.map((id) => {
     const cue = cueOf(cues, id);
     return {
-      kind: 'list', api: 'sound', id, file: 1, take: takeName('list', id, 1, el.soundModel), model: el.soundModel,
+      kind: 'list', api: 'sound', id, file: TEST_LIST.file, take: takeName('list', id, TEST_LIST.file, el.soundModel), model: el.soundModel,
       text: promptOf(id, 1), seconds: cue.seconds, loop: cue.type === 'loop', type: cue.type,
       promptInfluence: el.promptInfluence, planned: cue.credits_each, label: cue.name, rowLength: true,
     };
