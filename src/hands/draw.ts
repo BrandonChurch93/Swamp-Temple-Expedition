@@ -1,10 +1,10 @@
-// The drawing of the hands (src/core/draw.ts): the walker's two hands, the things they carry, the sheath and
-// the belt hook, each a grey stand-in, and the pick-up messages that show, each as its words and its place.
+// The drawing of the hands (src/core/draw.ts): the walker's two hands, the things they carry, the sheath, the
+// belt hook and the hook on the mooring post, each a grey stand-in, and the pick-up messages that show, each as its words and its place.
 // Staging in code: nothing here is built, and every row of ./parts.json reads as a stand-in (addendum 005, rule 55).
 import { type DrawThing, type FolderDrawing, type Pose, type StandIn, type Vec3 } from '../core/draw.ts';
 import { quatOfYaw, turnedBy } from '../walk/geometry.ts';
 import { HANDS, HAND_NAMES, buildOf } from './numbers.ts';
-import { isRound, kindOf, sizeOf } from './places.ts';
+import { isRound, kindOf, postHook, sizeOf } from './places.ts';
 import type { HandsSlot } from './slot.ts';
 
 const box = (part: string, size: Vec3, pose: Pose, piece?: string): StandIn => ({
@@ -28,6 +28,9 @@ export const drawing: FolderDrawing<HandsSlot> = {
       const ride = slot.rides[tool.id];
       if (ride && kind === 'blade') list.push(box(partOf('sheath'), n.sheathM, { p: [ride[0], ride[1] - n.sheathM[1] / 2, ride[2]], q: quatOfYaw(slot.body.yawDeg) }));
       if (ride && kind === 'light') list.push(box(partOf('beltHook'), n.beltHookM, { p: ride, q: quatOfYaw(slot.body.yawDeg) }));
+      // The hook a thing hangs on where it waits stays on its post, whether the thing hangs there or not.
+      const hook = postHook(world, tool);
+      if (hook) list.push(box(partOf('postHook'), hook.size, { p: hook.centre, q: quatOfYaw(hook.turnYDeg) }));
       if (!thing?.pose) continue;
       const part = partOf(tool.id);
       if (kind === 'blade') {

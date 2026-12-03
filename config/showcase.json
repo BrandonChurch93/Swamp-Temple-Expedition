@@ -1518,6 +1518,12 @@
       "postHookBelowTopMNote": "How far below the top of the mooring post the top of the lantern hangs on its hook. The build's starting number, set in Phase 2 (addendum 005, rule 23), free to tune.",
       "postHookOutM": 0.15,
       "postHookOutMNote": "How far out from the side of the mooring post the lantern hangs on its hook. The build's starting number, set in Phase 2 (addendum 005, rule 23), free to tune.",
+      "postHookM": [
+        0.02,
+        0.02,
+        0.15
+      ],
+      "postHookMNote": "The grey stand-in of the hook on the mooring post, the lantern hangs on: a box, its three lengths across, up and out from the side of the post. A stand-in's size, taken from the lantern's ring so that the ring hangs on it: it reaches out as far as hands.build.postHookOutM, to over the middle of the lantern, and its underside is where the top of the lantern hangs (hands.build.postHookBelowTopM); world/inventory.json takes the hook as 0.15 long. The hands draw it and count it among what may stand before a line of words. The landing's builder sets its size when the landing is built. The build's starting number, set in Phase 2 (addendum 005, rule 23; the lead's ruling of Dec 3, 2026, 5:30 AM MT, point 2), free to tune.",
       "bladeInPostM": 0.15,
       "bladeInPostMNote": "How deep the machete's blade is stuck into the top of the mooring post. The build's starting number, set in Phase 2 (addendum 005, rule 23), free to tune.",
       "swingMinSpeedMps": 2,
