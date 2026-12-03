@@ -149,6 +149,8 @@ export function walkSeam(world: World, drawings: readonly FolderDrawing[], optio
         rigParts: partsOfSlots(each, options.rigSlots ?? []),
         // The camera is the walker's eyes: the head of the state, in the world's frame.
         eyes: state.walker.head,
+        // The rig a session stands its eyes on: the state's, at this tick.
+        rig: { p: state.walker.rig.p, q: turnAboutY(state.walker.rig.yawDeg) },
         colliders: [...solids, ...moving],
         walker: { feet: state.walker.feet, headY: state.walker.head.p[1], widthM: config.walk.bodyWidthM },
         path,
