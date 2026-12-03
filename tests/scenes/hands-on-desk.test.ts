@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { discRows, UNIT as GATE, type GateSlot } from '../../src/scenes/gate/system.ts';
 import { buildOf as handNumbers } from '../../src/hands/numbers.ts';
 import { allActs } from '../../src/walk/table.ts';
+import { NAME as WATERS } from '../../src/scenes/water.ts';
 import { refusedIn } from './checks.ts';
 import { DESK_MISS_M, isNear, outline, route, Walk } from './hands-walk.ts';
 
@@ -22,6 +23,10 @@ describe('the near half of the route, with the hands: from a desktop', () => {
     const things = want.acts.filter((a) => a.input.thing !== undefined);
     expect(walk.log.map((l) => `${l.input.verb} ${l.input.thing}`)).toEqual(things.map((a) => `${a.input.verb} ${a.input.thing}`));
     expect(walk.missM).toBeLessThanOrEqual(DESK_MISS_M);
+    // His hand goes into the shallows for the disc: it is drawn through the water there, said by the scenes' one
+    // system for the waters and held by the table each time.
+    expect(walk.through.length).toBeGreaterThan(0);
+    for (const l of walk.through) expect(l, `${l.tick}`).toMatchObject({ by: WATERS, ok: true });
     // The head stays up: the C key is never needed. A hand that reaches toward a thing that lies low comes, with the
     // head up, within what the hands ask of a closing hand (src/hands/places.ts): at the disc in the shallows, where it
     // is lifted (addendum 008, rule 7), and at the disc where it was set down for the blade's work.

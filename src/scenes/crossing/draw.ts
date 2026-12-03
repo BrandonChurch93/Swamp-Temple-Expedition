@@ -4,9 +4,9 @@
 // and this folder does not. Nothing here is built (addendum 005, rule 55).
 import type { FolderDrawing } from '../../core/draw.ts';
 import { stillStandIns } from '../standins.ts';
-import { UNIT, type CrossingSlot } from './system.ts';
+import { UNIT } from './system.ts';
 
-export const drawing: FolderDrawing<CrossingSlot> = {
+export const drawing: FolderDrawing<null> = {
   slot: UNIT,
   draw: (_slot, _tick, world) => stillStandIns(world.sources, UNIT),
 };
