@@ -65,7 +65,7 @@ Named, not settled.
 4. L9 "If the lead cannot read that repo, the numbers below stand" against L15 "The build measures again before it relies on a number."
 5. L117 "The way of working that passes there is the way every other unit is made" against L119 "Phase 4 goes on meanwhile" after a no at Review stop 1.
 6. L97 "A fallback is taken only when" against L103 "the manager's to decide when asked; the build does not wait for the answer".
-7. L330 "The first mix he hears is the whole-film preview at Review stop 3" against L326 (the sound test, Review stop 2) and addendum 002 line 92 (the sound test as one audio file).
+7. L330 "The first mix he hears is the whole-film preview at Review stop 3" against L326 (the sound test, Review stop 2) and addendum 002 line 92 (the sound test as one audio file). `kit/12-SOUND.md` line 214 has "the samplers are single sounds, not a mix".
 8. L84 puts vines under `causeway`, `gate`, `logrun`, `roots`, `flooded`; `units.boardwalk.what` holds "the first vine curtain".
 9. L346 points at the deploy check of `kit/shared/HOUSE-RULES.md`; addendum 001 (lines 14 and 89) holds against that house rule, and its lists name no line of this file.
 
