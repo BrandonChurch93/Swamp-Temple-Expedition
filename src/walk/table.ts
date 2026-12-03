@@ -77,6 +77,7 @@ export interface ActOptions {
   turn?: 'right' | 'wrong';
   line?: 'out' | 'back';
   step?: 'back';
+  head?: 'under' | 'up';
   open?: OpenMark;
 }
 
