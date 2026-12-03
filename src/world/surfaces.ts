@@ -94,15 +94,19 @@ if (uSfOn > 0.5 && uLookPlain < 0.5) {
   // The seams between planks, and each plank a little its own.
   float sfPlank = 0.5;
   float sfSeam = 0.0;
+  // Each plank's grain is slid along it by its own length; a surface without planks is slid by none, or its grain
+  // would swirl wherever the direction of the grain turns over a shape (a head's unwrap, a trunk's round).
+  float sfSlide = 0.0;
   vec3 sfS = cross(sfG, sfN);
   float sfSl = length(sfS);
   if (uSfMore.x > 0.0 && sfSl > uSfTone.w) {
     float s = dot(sfP, sfS / sfSl) / uSfMore.x;
     sfPlank = sfHash(vec3(floor(s), 3.0, 9.0));
+    sfSlide = sfPlank * 37.0;
     float f = fract(s);
     sfSeam = 1.0 - smoothstep(0.0, uSfTone.z, min(f, 1.0 - f));
   }
-  vec3 sfGp = sfAcross / uSfGrain.y + sfG * (sfAlong / uSfGrain.x + sfPlank * 37.0);
+  vec3 sfGp = sfAcross / uSfGrain.y + sfG * (sfAlong / uSfGrain.x + sfSlide);
   // Where a pixel is wider than the grain, the grain goes to its mean: no single bright or dark pixels far off.
   float sfWide = length(fwidth(vLookWorld));
   float sfFar = smoothstep(0.25, 1.5, sfWide / uSfGrain.y);

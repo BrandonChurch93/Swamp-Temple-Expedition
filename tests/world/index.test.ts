@@ -137,4 +137,12 @@ describe('the masks of a surface', () => {
     expect(shader.fragmentShader).toMatch(/sfFar = smoothstep\([^;]*sfWide \/ uSfGrain\.y\)/);
     expect(shader.fragmentShader).toMatch(/sfHm = [^;]*\(1\.0 - smoothstep\([^;]*sfWide \/ uSfGrain\.y\)\)/);
   });
+
+  it('slide the grain along a plank by the plank alone: a surface without planks is slid by none', () => {
+    // Where the direction of the grain turns over a shape (a head's unwrap, a trunk's round), a slide along it would swirl the grain.
+    expect(shader.fragmentShader).toMatch(/float sfSlide = 0\.0;/);
+    expect(shader.fragmentShader).toMatch(/if \(uSfMore\.x > 0\.0[^{]*\{[^}]*sfSlide = sfPlank \* [0-9.]+;[^}]*\}/);
+    expect(shader.fragmentShader).toMatch(/sfGp = [^;]*sfG \* \(sfAlong \/ uSfGrain\.x \+ sfSlide\);/);
+    expect(shader.fragmentShader).not.toMatch(/sfGp = [^;]*sfPlank/);
+  });
 });
