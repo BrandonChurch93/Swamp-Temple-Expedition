@@ -85,6 +85,12 @@ describe('the hands on the built page', () => {
     expect(state.walker.table.at).not.toBe(foundIn);
     for (const tool of tools) expect(placeOf(state, tool)).toBe('found');
     const bound = config.clock.tickHz * config.messages.returnSeconds;
+    // A second of the clock at a time until the table has him there, then the frames of that last second one by
+    // one: the first frame that has him there is the same one, and the page draws a few frames for it and not
+    // every frame of the walk (a frame under a look is slow where the processor alone draws it).
+    let before = state;
+    while (state.walker.table.at !== foundIn && state.tick < bound) { before = state; state = await at(state.tick + config.clock.tickHz); }
+    state = before;
     while (state.walker.table.at !== foundIn && state.tick < bound) state = await at(state.tick + 1);
     expect(state.walker.table.at).toBe(foundIn);
 
