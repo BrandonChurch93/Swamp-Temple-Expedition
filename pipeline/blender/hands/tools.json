@@ -1,0 +1,748 @@
+{
+ "note": "The shapes of the things the walker's hands hold, as shares. A length of the machete is a share of the box the config gives its part (blade, grip, sheath); a length of the lantern is a share of its height or of half its width. The render's colours are swatches for the working render alone: the look's materials, by the names here, colour the things in the world.",
+ "config": {
+  "blade": "hands.build.macheteBladeM",
+  "grip": "hands.build.macheteGripM",
+  "sheath": "hands.build.sheathM",
+  "lantern": "hands.build.lanternBodyM",
+  "keys": "keys",
+  "machetePicture": "hands.items.machete.picture",
+  "lanternPicture": "hands.items.lantern.picture"
+ },
+ "materials": {
+  "steel": "machete-steel",
+  "wood": "tool-grip-wood",
+  "leather": "sheath-leather",
+  "tin": "lantern-tin",
+  "rust": "rusted-tin",
+  "glass": "lantern-glass",
+  "flame": "lantern-flame",
+  "brass": "tool-brass",
+  "copper": "tool-copper"
+ },
+ "swatches": {
+  "steel": {
+   "colour": [
+    0.33,
+    0.34,
+    0.35
+   ],
+   "metal": 1.0,
+   "rough": 0.42
+  },
+  "wood": {
+   "colour": [
+    0.085,
+    0.06,
+    0.045
+   ],
+   "metal": 0.0,
+   "rough": 0.6
+  },
+  "leather": {
+   "colour": [
+    0.2,
+    0.075,
+    0.045
+   ],
+   "metal": 0.0,
+   "rough": 0.7
+  },
+  "tin": {
+   "colour": [
+    0.36,
+    0.36,
+    0.35
+   ],
+   "metal": 1.0,
+   "rough": 0.5
+  },
+  "rust": {
+   "colour": [
+    0.05,
+    0.035,
+    0.03
+   ],
+   "metal": 0.3,
+   "rough": 0.9
+  },
+  "glass": {
+   "colour": [
+    0.9,
+    0.92,
+    0.9
+   ],
+   "metal": 0.0,
+   "rough": 0.06,
+   "glass": true
+  },
+  "flame": {
+   "colour": [
+    1.0,
+    0.62,
+    0.2
+   ],
+   "glow": 18.0
+  },
+  "brass": {
+   "colour": [
+    0.6,
+    0.45,
+    0.17
+   ],
+   "metal": 1.0,
+   "rough": 0.38
+  },
+  "copper": {
+   "colour": [
+    0.62,
+    0.3,
+    0.18
+   ],
+   "metal": 1.0,
+   "rough": 0.4
+  }
+ },
+ "machete": {
+  "blade": {
+   "stations": 160,
+   "spineOfThick01": 0.36,
+   "edge01": 0.02,
+   "bevelOfHeight01": 0.3,
+   "heightAtBase01": 0.7,
+   "fullAt01": 0.7,
+   "sweepFrom01": 0.62,
+   "sweepPower": 2.0,
+   "spineDropAtTip01": -0.12,
+   "spineDropFrom01": 0.7,
+   "tipThick01": 0.35,
+   "tangIntoGrip01": 0.12,
+   "nicks": 9,
+   "nickDeep01": 0.035,
+   "nickLong01": 0.006,
+   "seed": 7,
+   "bellyOfHeight01": 1.45,
+   "note": "The blade's height at its base is the config box's; at its belly it is bellyOfHeight01 of that, as the picture has a broad blade. A drop of the spine below zero lifts the tip."
+  },
+  "grip": {
+   "rings": 40,
+   "around": 20,
+   "halfThickOfBox01": 0.37,
+   "square": 3.2,
+   "height01": [
+    [
+     0.0,
+     0.92
+    ],
+    [
+     0.12,
+     0.9
+    ],
+    [
+     0.5,
+     0.84
+    ],
+    [
+     0.8,
+     0.95
+    ],
+    [
+     1.0,
+     1.12
+    ]
+   ],
+   "drop01": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.6,
+     0.02
+    ],
+    [
+     0.85,
+     0.1
+    ],
+    [
+     1.0,
+     0.3
+    ]
+   ],
+   "capRings": 5
+  },
+  "pins": {
+   "at01": [
+    0.16,
+    0.5,
+    0.86
+   ],
+   "radiusOfHeight01": 0.1,
+   "proud01": 0.03,
+   "around": 14
+  },
+  "wraps": {
+   "at01": [
+    0.3,
+    0.68
+   ],
+   "turns": 9,
+   "wireOfHeight01": 0.024,
+   "around": 28,
+   "sides": 6
+  },
+  "cord": {
+   "radiusOfHeight01": 0.045,
+   "sides": 7,
+   "holeAt01": 0.93,
+   "path": [
+    [
+     0.0,
+     -0.93,
+     0.05
+    ],
+    [
+     0.25,
+     -1.02,
+     -0.1
+    ],
+    [
+     0.3,
+     -1.12,
+     -0.45
+    ],
+    [
+     0.0,
+     -1.1,
+     -0.95
+    ],
+    [
+     -0.25,
+     -1.02,
+     -1.25
+    ],
+    [
+     -0.1,
+     -0.98,
+     -1.5
+    ],
+    [
+     0.2,
+     -1.0,
+     -1.3
+    ],
+    [
+     0.15,
+     -1.08,
+     -0.9
+    ],
+    [
+     -0.3,
+     -1.1,
+     -0.45
+    ],
+    [
+     -0.25,
+     -1.0,
+     -0.1
+    ],
+    [
+     0.0,
+     -0.93,
+     0.05
+    ]
+   ],
+   "pathNote": "across, along and up; across and up as shares of the grip's height, along as a share of the grip's length (0 at the blade's base, -1 at the butt)",
+   "knotAt": 5,
+   "knot01": 0.12
+  }
+ },
+ "sheath": {
+  "stations": 60,
+  "around": 20,
+  "square": 2.6,
+  "mouthHeight01": 0.86,
+  "fullAt01": 0.68,
+  "sweepFrom01": 0.7,
+  "sweepPower": 2.0,
+  "tipHeight01": 0.22,
+  "halfThick01": 0.5,
+  "wall01": 0.06,
+  "chape": {
+   "from01": 0.85,
+   "grow01": 1.07
+  },
+  "band": {
+   "from01": 0.2,
+   "to01": 0.27,
+   "grow01": 1.1
+  },
+  "strap": {
+   "from01": 0.27,
+   "to01": 0.33,
+   "grow01": 1.06
+  },
+  "loop": {
+   "wide01": 0.7,
+   "thick01": 0.12,
+   "long01": 0.13,
+   "rise01": 0.32,
+   "points": 14,
+   "side": -1
+  },
+  "welt": {
+   "radius01": 0.045,
+   "sides": 6
+  },
+  "bellyOfWide01": 1.3
+ },
+ "lantern": {
+  "around": 40,
+  "tank": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.83,
+    0.0
+   ],
+   [
+    0.86,
+    0.012
+   ],
+   [
+    0.86,
+    0.035
+   ],
+   [
+    0.82,
+    0.045
+   ],
+   [
+    0.82,
+    0.15
+   ],
+   [
+    0.78,
+    0.168
+   ],
+   [
+    0.5,
+    0.2
+   ],
+   [
+    0.3,
+    0.215
+   ],
+   [
+    0.27,
+    0.225
+   ]
+  ],
+  "burner": [
+   [
+    0.27,
+    0.225
+   ],
+   [
+    0.27,
+    0.27
+   ],
+   [
+    0.2,
+    0.285
+   ],
+   [
+    0.0,
+    0.285
+   ]
+  ],
+  "plate": [
+   [
+    0.3,
+    0.27
+   ],
+   [
+    0.52,
+    0.275
+   ],
+   [
+    0.55,
+    0.29
+   ],
+   [
+    0.52,
+    0.3
+   ],
+   [
+    0.45,
+    0.3
+   ]
+  ],
+  "globe": [
+   [
+    0.43,
+    0.3
+   ],
+   [
+    0.5,
+    0.33
+   ],
+   [
+    0.58,
+    0.39
+   ],
+   [
+    0.61,
+    0.45
+   ],
+   [
+    0.59,
+    0.51
+   ],
+   [
+    0.54,
+    0.565
+   ],
+   [
+    0.5,
+    0.6
+   ]
+  ],
+  "globeWall01": 0.012,
+  "gallery": [
+   [
+    0.44,
+    0.595
+   ],
+   [
+    0.53,
+    0.6
+   ],
+   [
+    0.53,
+    0.615
+   ],
+   [
+    0.37,
+    0.625
+   ],
+   [
+    0.37,
+    0.735
+   ],
+   [
+    0.44,
+    0.74
+   ]
+  ],
+  "hood": [
+   [
+    0.36,
+    0.735
+   ],
+   [
+    0.57,
+    0.745
+   ],
+   [
+    0.57,
+    0.765
+   ],
+   [
+    0.47,
+    0.775
+   ],
+   [
+    0.46,
+    0.85
+   ],
+   [
+    0.4,
+    0.875
+   ],
+   [
+    0.3,
+    0.885
+   ],
+   [
+    0.3,
+    0.915
+   ],
+   [
+    0.5,
+    0.92
+   ],
+   [
+    0.51,
+    0.935
+   ],
+   [
+    0.4,
+    0.95
+   ],
+   [
+    0.12,
+    0.957
+   ],
+   [
+    0.0,
+    0.957
+   ]
+  ],
+  "holes": {
+   "rows": [
+    0.655,
+    0.7
+   ],
+   "count": 10,
+   "radius01": 0.035,
+   "at01": 0.375
+  },
+  "ring": {
+   "radius01": 0.11,
+   "wire01": 0.02,
+   "at01": 0.955,
+   "sides": 8,
+   "around": 24
+  },
+  "tubes": {
+   "wide01": 0.14,
+   "deep01": 0.1,
+   "sides": 14,
+   "path": [
+    [
+     0.6,
+     0.185
+    ],
+    [
+     0.8,
+     0.2
+    ],
+    [
+     0.88,
+     0.26
+    ],
+    [
+     0.88,
+     0.5
+    ],
+    [
+     0.88,
+     0.78
+    ],
+    [
+     0.82,
+     0.84
+    ],
+    [
+     0.66,
+     0.85
+    ],
+    [
+     0.5,
+     0.83
+    ]
+   ],
+   "smooth": 6
+  },
+  "guard": {
+   "wire01": 0.02,
+   "sides": 6,
+   "rings": [
+    [
+     0.62,
+     0.325
+    ],
+    [
+     0.64,
+     0.5
+    ]
+   ],
+   "ringR01": [
+    0.6,
+    0.66
+   ],
+   "cross": 4,
+   "crossFrom01": 0.325,
+   "crossTo01": 0.5,
+   "crossSweepDeg": 140,
+   "steps": 18
+  },
+  "cap": {
+   "at": [
+    0.0,
+    -0.6,
+    0.172
+   ],
+   "radius01": 0.17,
+   "high01": 0.03,
+   "tiltDeg": 28,
+   "around": 22,
+   "knurl01": 0.06
+  },
+  "wickKnob": {
+   "path": [
+    [
+     0.28,
+     0.25
+    ],
+    [
+     0.62,
+     0.25
+    ],
+    [
+     0.7,
+     0.25
+    ]
+   ],
+   "ring01": 0.07,
+   "wire01": 0.02
+  },
+  "hook": {
+   "wide01": 0.07,
+   "thick01": 0.022,
+   "path": [
+    [
+     0.98,
+     0.73
+    ],
+    [
+     1.1,
+     0.735
+    ],
+    [
+     1.14,
+     0.7
+    ],
+    [
+     1.14,
+     0.45
+    ],
+    [
+     1.11,
+     0.395
+    ],
+    [
+     1.05,
+     0.39
+    ],
+    [
+     1.02,
+     0.43
+    ],
+    [
+     1.02,
+     0.62
+    ]
+   ],
+   "smooth": 5,
+   "pathNote": "the flat wire hook for the belt at the side of the other hand: out from the tube, down, and back up inside"
+  },
+  "flame": [
+   [
+    0.0,
+    0.335
+   ],
+   [
+    0.03,
+    0.342
+   ],
+   [
+    0.045,
+    0.355
+   ],
+   [
+    0.035,
+    0.375
+   ],
+   [
+    0.015,
+    0.392
+   ],
+   [
+    0.0,
+    0.402
+   ]
+  ],
+  "wick": [
+   [
+    0.0,
+    0.285
+   ],
+   [
+    0.07,
+    0.285
+   ],
+   [
+    0.07,
+    0.325
+   ],
+   [
+    0.03,
+    0.335
+   ],
+   [
+    0.0,
+    0.335
+   ]
+  ]
+ },
+ "render": {
+  "samples": 48,
+  "height": 765,
+  "ground": [
+   0.11,
+   0.115,
+   0.11
+  ],
+  "groundRough": 0.75,
+  "sky": 1.0,
+  "skyColour": [
+   0.6,
+   0.62,
+   0.64
+  ],
+  "sunStrength": 2.0,
+  "sunWideDeg": 20,
+  "machete": {
+   "eye": [
+    0.02,
+    -0.56,
+    0.4
+   ],
+   "target": [
+    0.0,
+    0.045,
+    0.0
+   ],
+   "fovDeg": 33,
+   "macheteAt": [
+    0.2,
+    -0.03,
+    0.0
+   ],
+   "sheathAt": [
+    0.1,
+    0.14,
+    0.0
+   ],
+   "macheteTurnDeg": 96,
+   "sheathTurnDeg": 84
+  },
+  "lantern": {
+   "eye": [
+    0.0,
+    -1.0,
+    0.2
+   ],
+   "target": [
+    0.0,
+    0.0,
+    0.15
+   ],
+   "fovDeg": 21
+  }
+ }
+}

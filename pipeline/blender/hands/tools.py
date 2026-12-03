@@ -1,0 +1,309 @@
+# The things the walker's hands hold: the machete, its sheath and the lantern, made by this script. The script is the recipe.
+#
+#   blender -b --python pipeline/blender/hands/tools.py -- --out <folder> [--render <folder>] [--samples n]
+#
+# Shape numbers: tools.json beside this file. Sizes: config/showcase.json, by the paths that file names.
+# Frames (Blender X, Y, Z; the exporter turns them into the model file's x, -z, y):
+#   machete: its length along +Y (the hand's forward), the edge down, its origin at the middle of the grip, where it is held.
+#   sheath:  the same axes, its origin at its mouth.
+#   lantern: +Z up, its origin at its top, where it hangs.
+import bpy, bmesh, json, math, os, random, sys
+from mathutils import Vector, Matrix, Quaternion
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+ARGS = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
+def flag(name, default=None):
+    key = '--' + name
+    return ARGS[ARGS.index(key) + 1] if key in ARGS else default
+CFG = json.load(open(os.path.join(ROOT, 'config', 'showcase.json')))
+T = json.load(open(os.path.join(HERE, 'tools.json')))
+def at(path):
+    v = CFG
+    for k in path.split('.'): v = v[k]
+    return v
+def rad(d): return math.radians(d)
+def lerp(table, x):
+    for (x0, y0), (x1, y1) in zip(table, table[1:]):
+        if x <= x1: return y0 + (y1 - y0) * (x - x0) / (x1 - x0)
+    return table[-1][1]
+X, Y, Z = Vector((1, 0, 0)), Vector((0, 1, 0)), Vector((0, 0, 1))
+
+# ---- makers of shapes ----------------------------------------------------------------------------------------
+
+class Shape:
+    """Faces gathered under the material each wears; joined into one mesh at the end."""
+    def __init__(self): self.bm = bmesh.new(); self.slots = []
+    def slot(self, kind):
+        if kind not in self.slots: self.slots.append(kind)
+        return self.slots.index(kind)
+    def loft(self, rings, kind, closed=True, cap=(True, True)):
+        i = self.slot(kind); bm = self.bm
+        vs = [[bm.verts.new(p) for p in r] for r in rings]; n = len(rings[0])
+        last = n if closed else n - 1
+        for a, b in zip(vs, vs[1:]):
+            for k in range(last):
+                f = bm.faces.new((a[k], a[(k + 1) % n], b[(k + 1) % n], b[k])); f.material_index = i; f.smooth = True
+        if closed and cap[0]: f = bm.faces.new(list(reversed(vs[0]))); f.material_index = i
+        if closed and cap[1]: f = bm.faces.new(vs[-1]); f.material_index = i
+    def lathe(self, profile, kind, around, centre=Vector((0, 0, 0)), axis=None):
+        """A profile of (radius, height) turned round the up axis; a point on the axis closes it."""
+        rot = Matrix.Identity(3) if axis is None else axis
+        rings = [[centre + rot @ Vector((r * math.cos(a), r * math.sin(a), z)) for a in [k / around * 2 * math.pi for k in range(around)]] for r, z in profile]
+        self.loft(rings, kind, True, (profile[0][0] > 0 and False, profile[-1][0] > 0 and False))
+    def tube(self, path, kind, wide, deep, sides, up=Z, closed_path=False, square=2.0):
+        """A tube along a path; its section is wide across and deep along `up` (a wire where both are one radius)."""
+        rings = []; n = len(path)
+        for i, p in enumerate(path):
+            a = path[(i - 1) % n] if (closed_path or i > 0) else p; b = path[(i + 1) % n] if (closed_path or i < n - 1) else p
+            t = (b - a).normalized(); u = (up - t * up.dot(t)); u = u.normalized() if u.length > 1e-6 else t.orthogonal().normalized(); s = t.cross(u)
+            ring = []
+            for k in range(sides):
+                an = k / sides * 2 * math.pi; c, sn = math.cos(an), math.sin(an)
+                e = 2.0 / square; ring.append(p + s * (wide * math.copysign(abs(c) ** e, c)) + u * (deep * math.copysign(abs(sn) ** e, sn)))
+            rings.append(ring)
+        if closed_path: rings.append(rings[0])
+        self.loft(rings, kind, True, (not closed_path, not closed_path))
+    def mesh(self, name):
+        bmesh.ops.remove_doubles(self.bm, verts=self.bm.verts, dist=1e-6)
+        bmesh.ops.recalc_face_normals(self.bm, faces=self.bm.faces)
+        bmesh.ops.triangulate(self.bm, faces=[f for f in self.bm.faces if len(f.verts) > 4])       # a tangent is worked out on three or four corners only
+        me = bpy.data.meshes.new(name); self.bm.to_mesh(me); self.bm.free()
+        for kind in self.slots: me.materials.append(material(kind))
+        ob = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(ob)
+        e = ob.modifiers.new('edges', 'EDGE_SPLIT'); e.split_angle = rad(40)
+        att = me.color_attributes.new('Color', 'FLOAT_COLOR', 'POINT')       # the look's masks: no moss, not wet, open
+        for d in att.data: d.color = (0, 0, 1, 1)
+        me.color_attributes.active_color = att
+        bpy.ops.object.select_all(action='DESELECT'); ob.select_set(True); bpy.context.view_layer.objects.active = ob
+        bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.uv.smart_project(angle_limit=rad(66), island_margin=0.003); bpy.ops.object.mode_set(mode='OBJECT')
+        return ob
+
+MATS = {}
+def material(kind):
+    if kind in MATS: return MATS[kind]
+    s = T['swatches'][kind]; mat = bpy.data.materials.new(T['materials'][kind]); mat.use_nodes = True
+    b = mat.node_tree.nodes['Principled BSDF']; b.inputs['Base Color'].default_value = (*s['colour'], 1)
+    b.inputs['Metallic'].default_value = s.get('metal', 0.0); b.inputs['Roughness'].default_value = s.get('rough', 0.5)
+    if s.get('glass'): b.inputs['Transmission Weight'].default_value = 1.0; b.inputs['IOR'].default_value = 1.45
+    if s.get('glow'): b.inputs['Emission Color'].default_value = (*s['colour'], 1); b.inputs['Emission Strength'].default_value = s['glow']
+    MATS[kind] = mat; return mat
+
+def smooth_path(pts, times):
+    """Corners of a path cut round (each pass cuts every corner once); its two ends stay."""
+    for _ in range(times):
+        out = [pts[0]]
+        for a, b in zip(pts, pts[1:]): out += [a * 0.75 + b * 0.25, a * 0.25 + b * 0.75]
+        out.append(pts[-1]); pts = out
+    return pts
+
+# ---- the machete ---------------------------------------------------------------------------------------------
+
+def blade_profile(B, length, height, u):
+    """The spine's and the edge's height at a share u of the blade's length: broadest past its middle, the edge swept up to the spine at the tip."""
+    top = height / 2
+    if u > B['spineDropFrom01']: top -= height * B['spineDropAtTip01'] * ((u - B['spineDropFrom01']) / (1 - B['spineDropFrom01'])) ** 2
+    full = height * B['bellyOfHeight01'] * (B['heightAtBase01'] + (1 - B['heightAtBase01']) * min(1.0, u / B['fullAt01']) ** 0.8)
+    if u > B['sweepFrom01']: full *= max(0.0, 1 - ((u - B['sweepFrom01']) / (1 - B['sweepFrom01'])) ** B['sweepPower'])
+    return top, top - full
+
+def machete():
+    M = T['machete']; bl = at(T['config']['blade']); gr = at(T['config']['grip'])
+    height, thick, length = bl[0], bl[1], bl[2]; gh, glen = gr[0], gr[2]
+    sh = Shape(); B = M['blade']; rnd = random.Random(B['seed'])
+    y0 = glen / 2                                        # the blade's base: the grip's front end; the origin is the grip's middle
+    nicks = [(rnd.uniform(0.12, 0.9), rnd.uniform(0.4, 1.0)) for _ in range(B['nicks'])]
+    rings = []; tang = glen * B['tangIntoGrip01']
+    for i in range(B['stations'] + 1):
+        u = i / B['stations']; y = y0 - tang + (length + tang) * u; ub = max(0.0, (y - y0) / length)
+        top, low = blade_profile(B, length, height, ub)
+        for nu, deep in nicks: low += height * B['nickDeep01'] * deep * math.exp(-((ub - nu) / B['nickLong01']) ** 2)
+        low = min(low, top - 1e-4)
+        t = thick * B['spineOfThick01'] / 2 * (1 - (1 - B['tipThick01']) * ub ** 2); e = t * B['edge01']
+        bev = low + (top - low) * B['bevelOfHeight01']
+        rings.append([Vector((-t, y, top)), Vector((t, y, top)), Vector((t, y, bev)), Vector((e, y, low)), Vector((-e, y, low)), Vector((-t, y, bev))])
+    sh.loft(rings, 'steel')
+    # the grip: two scales of wood round the tang, swelling to the butt, the butt's underside drawn down
+    G = M['grip']; rings = []; half = gr[1] * G['halfThickOfBox01']
+    def grip_ring(v, grow=1.0, scale=1.0):
+        y = y0 - glen * v; hh = gh * lerp(G['height01'], v) / 2; mid = -gh * lerp(G['drop01'], v) / 2; e = 2.0 / G['square']; ring = []
+        for k in range(G['around']):
+            a = k / G['around'] * 2 * math.pi; c, s = math.cos(a), math.sin(a)
+            ring.append(Vector((half * grow * scale * math.copysign(abs(c) ** e, c), y, mid + hh * grow * scale * math.copysign(abs(s) ** e, s))))
+        return ring
+    for i in range(G['capRings'], 0, -1): rings.append([Vector((p.x, y0 + gh * 0.04 * math.sin(i / G['capRings'] * math.pi / 2) * 0 + 0, p.z)) for p in grip_ring(0.0, 1.0, math.cos(i / (G['capRings'] + 1) * math.pi / 2) * 0.25 + 0.75)])
+    for i in range(G['rings'] + 1): rings.append(grip_ring(i / G['rings']))
+    for i in range(1, G['capRings'] + 1):
+        k = math.cos(i / (G['capRings'] + 0.3) * math.pi / 2); r = grip_ring(1.0, 1.0, k)
+        rings.append([Vector((p.x, p.y - gh * 0.12 * math.sin(i / G['capRings'] * math.pi / 2), p.z)) for p in r])
+    sh.loft(list(reversed(rings)), 'wood')
+    # three pins of brass through the grip
+    Pn = M['pins']
+    for v in Pn['at01']:
+        y = y0 - glen * v; mid = -gh * lerp(G['drop01'], v) / 2; r = gh * Pn['radiusOfHeight01']; x = half + gh * Pn['proud01']
+        rot = Matrix.Rotation(math.pi / 2, 3, 'Y')
+        sh.lathe([(0, -x), (r * 0.8, -x), (r, -x + gh * 0.02), (r, x - gh * 0.02), (r * 0.8, x), (0, x)], 'brass', Pn['around'], Vector((0, y, mid)), rot)
+    # two wraps of copper wire
+    W = M['wraps']; wire = gh * W['wireOfHeight01']
+    for v in W['at01']:
+        path = []
+        for i in range(W['turns'] * W['around'] + 1):
+            a = i / W['around'] * 2 * math.pi; vv = v + (i / W['around'] - W['turns'] / 2) * wire * 2.05 / glen
+            ring = grip_ring(vv, 1.0); hh = gh * lerp(G['height01'], vv) / 2 + wire; mid = -gh * lerp(G['drop01'], vv) / 2; e = 2.0 / G['square']; c, s = math.cos(a), math.sin(a)
+            path.append(Vector(((half + wire) * math.copysign(abs(c) ** e, c), y0 - glen * vv, mid + hh * math.copysign(abs(s) ** e, s))))
+        sh.tube(path, 'copper', wire, wire, W['sides'], up=Y)
+    # the cord of leather through the butt, knotted
+    C = M['cord']; cr = gh * C['radiusOfHeight01']
+    pts = [Vector((p[0] * gh, y0 + p[1] * glen, p[2] * gh)) for p in C['path']]
+    sh.tube(smooth_path(pts, 3), 'leather', cr, cr, C['sides'], up=X)
+    k = pts[C['knotAt']]; sh.lathe([(0, -gh * C['knot01'])] + [(gh * C['knot01'] * math.sin(a / 8 * math.pi), -gh * C['knot01'] * math.cos(a / 8 * math.pi)) for a in range(1, 8)] + [(0, gh * C['knot01'])], 'leather', 12, k)
+    return sh.mesh('machete')
+
+def sheath():
+    S = T['sheath']; box = at(T['config']['sheath']); bl = at(T['config']['blade'])
+    wide, length, thick = box[0], box[1], box[2]; sh = Shape()
+    def section(u, grow=1.0, inner=False):
+        """The sheath at a share u of its length from its mouth (at the origin) to its tip: a flat pocket that follows the blade."""
+        full = wide * (S['mouthHeight01'] + (S['bellyOfWide01'] - S['mouthHeight01']) * min(1.0, u / S['fullAt01']))
+        top = wide * S['mouthHeight01'] / 2; low = top - full
+        if u > S['sweepFrom01']:
+            k = ((u - S['sweepFrom01']) / (1 - S['sweepFrom01'])) ** S['sweepPower']; low = low + (full - wide * S['tipHeight01']) * k
+        hz = (top - low) / 2 * grow; mid = (top + low) / 2; hx = thick * S['halfThick01'] / 2 * grow * (1 - 0.45 * u)
+        if inner: hz -= wide * S['wall01']; hx -= wide * S['wall01'] * 0.6
+        e = 2.0 / S['square']; ring = []
+        for k in range(S['around']):
+            a = k / S['around'] * 2 * math.pi; c, s = math.cos(a), math.sin(a)
+            ring.append(Vector((hx * math.copysign(abs(c) ** e, c), length * u, mid + hz * math.copysign(abs(s) ** e, s))))
+        return ring
+    n = S['stations']; us = [i / n for i in range(n + 1)]
+    body = [section(u) for u in us if u <= S['chape']['from01'] + 1e-9]
+    inner = [section(u, 1.0, True) for u in (0.12, 0.0)]
+    sh.loft(inner + body, 'leather', True, (True, True))                 # a mouth that is open: the wall turns in at the origin
+    ch = S['chape']; tip = [section(u, ch['grow01']) for u in us if u >= ch['from01'] - 1e-9]
+    last = section(1.0, ch['grow01']); mid = sum(last, Vector()) / len(last)
+    tip += [[mid + (p - mid) * k + Y * (length * 0.012 * (1 - k)) for p in last] for k in (0.7, 0.35, 0.05)]
+    sh.loft(tip, 'brass')
+    for part, kind in ((S['band'], 'brass'), (S['strap'], 'leather')):
+        sh.loft([section(u, part['grow01']) for u in (part['from01'], (part['from01'] + part['to01']) / 2, part['to01'])], kind)
+    # the loop for the belt: a strap of leather folded back over the mouth
+    L = S['loop']; hw = wide * L['wide01'] / 2; th = thick * L['thick01'] / 2; x0 = thick * S['halfThick01'] / 2
+    turn = [Vector((x0 + th + thick * L['rise01'] * (0.5 - 0.5 * math.cos(a)), -length * L['long01'] - thick * L['rise01'] * 0.5 * math.sin(a), 0)) for a in [k / 8 * math.pi for k in range(1, 8)]]
+    flat = [Vector((x0 + th, length * S['band']['from01'] - (length * (S['band']['from01'] + L['long01'])) * (i / L['points']), 0)) for i in range(L['points'] + 1)]
+    back = [Vector((x0 + th + thick * L['rise01'], p.y, 0)) for p in reversed(flat)]
+    sh.tube([Vector((p.x * L['side'], p.y, p.z)) for p in flat + turn + back], 'leather', hw, th, 10, up=X, square=6.0)
+    # the welt along the edge's side, where the two leathers are sewn
+    We = S['welt']; r = wide * We['radius01']
+    sh.tube([min(section(u), key=lambda p: p.z) + Vector((0, 0, -r * 0.2)) for u in us if 0.02 <= u <= S['chape']['from01']], 'leather', r, r, We['sides'], up=X)
+    return sh.mesh('sheath')
+
+# ---- the lantern ---------------------------------------------------------------------------------------------
+
+def lantern():
+    N = T['lantern']; box = at(T['config']['lantern']); R = box[0] / 2; H = box[1]; n = N['around']
+    sh = Shape(); fl = Shape(); base = Vector((0, 0, -H))                # the origin at the top: where it hangs
+    def prof(key): return [(r * R, z * H) for r, z in N[key]]
+    sh.lathe(prof('tank'), 'tin', n, base); sh.lathe(prof('burner'), 'brass', n, base); sh.lathe(prof('plate'), 'tin', n, base)
+    g = prof('globe'); w = N['globeWall01'] * R
+    sh.lathe(g + [(r - w, z) for r, z in reversed(g)] + [g[0]], 'glass', n, base)
+    sh.lathe(prof('gallery'), 'tin', n, base); sh.lathe(prof('hood'), 'tin', n, base); sh.lathe(prof('wick'), 'brass', 12, base)
+    Ho = N['holes']
+    for z in Ho['rows']:                                                  # the holes of the chimney, as dark plugs of rusted tin
+        for k in range(Ho['count']):
+            a = (k + (0.5 if z == Ho['rows'][1] else 0)) / Ho['count'] * 2 * math.pi; d = Vector((math.cos(a), math.sin(a), 0))
+            rot = Quaternion(Z, a).to_matrix() @ Matrix.Rotation(math.pi / 2, 3, 'Y')
+            sh.lathe([(0, -0.004 * R), (Ho['radius01'] * R, -0.004 * R), (Ho['radius01'] * R, 0.012 * R), (0, 0.012 * R)], 'rust', 8, base + d * (Ho['at01'] * R) + Z * (z * H), rot)
+    Rg = N['ring']; c = base + Z * (Rg['at01'] * H + Rg['radius01'] * R * 0.8)
+    sh.tube([c + Vector((math.cos(a) * Rg['radius01'] * R, 0, math.sin(a) * Rg['radius01'] * R)) for a in [k / Rg['around'] * 2 * math.pi for k in range(Rg['around'])]], 'tin', Rg['wire01'] * R, Rg['wire01'] * R, Rg['sides'], up=Y, closed_path=True)
+    Tu = N['tubes']
+    for side in (1, -1):                                                  # the two tubes at its sides, from the tank up to the hood
+        path = smooth_path([base + Vector((side * r * R, 0, z * H)) for r, z in Tu['path']], Tu['smooth'])
+        sh.tube(path, 'tin', Tu['deep01'] * R, Tu['wide01'] * R, Tu['sides'], up=Y, square=2.6)
+    Gd = N['guard']; wr = Gd['wire01'] * R
+    for (r, z), _ in zip(Gd['rings'], range(2)):
+        sh.tube([base + Vector((math.cos(a) * r * R, math.sin(a) * r * R, z * H)) for a in [k / n * 2 * math.pi for k in range(n)]], 'tin', wr, wr, Gd['sides'], up=Z, closed_path=True)
+    for k in range(Gd['cross']):
+        for way in (1, -1):                                               # the wires of the guard, crossed before the glass
+            a0 = k / Gd['cross'] * 2 * math.pi; path = []
+            for i in range(Gd['steps'] + 1):
+                t = i / Gd['steps']; a = a0 + way * rad(Gd['crossSweepDeg']) * t; z = Gd['crossFrom01'] + (Gd['crossTo01'] - Gd['crossFrom01']) * t
+                r = lerp([(0.0, Gd['rings'][0][0]), (0.5, Gd['ringR01'][1]), (1.0, Gd['rings'][1][0])], t)
+                path.append(base + Vector((math.cos(a) * r * R, math.sin(a) * r * R, z * H)))
+            sh.tube(path, 'tin', wr, wr, Gd['sides'], up=Z)
+    Cp = N['cap']; rot = Matrix.Rotation(-rad(Cp['tiltDeg']), 3, 'X'); cr = Cp['radius01'] * R; chh = Cp['high01'] * H
+    ring = lambda r, z: [base + Vector((Cp['at'][0] * R, Cp['at'][1] * R, Cp['at'][2] * H)) + rot @ Vector((r * (1 + (Cp['knurl01'] if k % 2 else 0)) * math.cos(k / (Cp['around'] * 2) * 2 * math.pi), r * (1 + (Cp['knurl01'] if k % 2 else 0)) * math.sin(k / (Cp['around'] * 2) * 2 * math.pi), z)) for k in range(Cp['around'] * 2)]
+    sh.loft([ring(cr * 0.75, -chh * 0.6), ring(cr * 0.75, 0), ring(cr, 0), ring(cr, chh), ring(cr * 0.8, chh * 1.15)], 'brass')
+    Wk = N['wickKnob']; pts = [base + Vector((r * R, -0.25 * R, z * H)) for r, z in Wk['path']]
+    sh.tube(pts, 'tin', Wk['wire01'] * R, Wk['wire01'] * R, 6, up=Z)
+    c = pts[-1] + X * (Wk['ring01'] * R)
+    sh.tube([c + Vector((math.cos(a) * Wk['ring01'] * R, 0, math.sin(a) * Wk['ring01'] * R)) for a in [k / 16 * 2 * math.pi for k in range(16)]], 'tin', Wk['wire01'] * R, Wk['wire01'] * R, 6, up=Y, closed_path=True)
+    Hk = N['hook']
+    sh.tube(smooth_path([base + Vector((r * R, 0, z * H)) for r, z in Hk['path']], Hk['smooth']), 'tin', Hk['thick01'] * R, Hk['wide01'] * R, 8, up=Y, square=5.0)
+    fl.lathe(prof('flame'), 'flame', 16, base)
+    return sh.mesh('lantern'), fl.mesh('lantern-flame')
+
+# ---- files and working renders ---------------------------------------------------------------------------------
+
+def write(objs, file):
+    bpy.ops.object.select_all(action='DESELECT')
+    for o in objs: o.select_set(True)
+    bpy.context.view_layer.objects.active = objs[0]
+    bpy.ops.export_scene.gltf(filepath=file, export_format='GLB', use_selection=True, export_yup=True, export_apply=True, export_tangents=True,
+                              export_vertex_color='ACTIVE', export_all_vertex_colors=True, export_active_vertex_color_when_no_material=True,
+                              export_extras=False, export_animations=False, export_cameras=False, export_lights=False)
+    return os.path.getsize(file)
+
+def count(o):
+    dg = bpy.context.evaluated_depsgraph_get(); me = o.evaluated_get(dg).to_mesh(); me.calc_loop_triangles()
+    lo = [min(v.co[i] for v in me.vertices) for i in range(3)]; hi = [max(v.co[i] for v in me.vertices) for i in range(3)]
+    return {'triangles': len(me.loop_triangles), 'boxM': [round(hi[i] - lo[i], 4) for i in range(3)], 'materials': [m.name for m in o.data.materials]}
+
+def aim(ob, eye, target, up=Z):
+    f = (target - eye).normalized(); r = f.cross(up).normalized(); u = r.cross(f)
+    M = Matrix((r, u, -f)).transposed().to_4x4(); M.translation = eye; ob.matrix_world = M
+
+def stage():
+    R = T['render']; sc = bpy.context.scene
+    cam = bpy.data.cameras.new('view'); cam.sensor_fit = 'VERTICAL'; cam.clip_start = 0.01
+    co = bpy.data.objects.new('view', cam); sc.collection.objects.link(co); sc.camera = co
+    sun = bpy.data.lights.new('sun', 'SUN'); sun.energy = R['sunStrength']; sun.angle = rad(R['sunWideDeg'])
+    so = bpy.data.objects.new('sun', sun); sc.collection.objects.link(so); so.rotation_euler = (rad(35), rad(-20), rad(25))
+    world = bpy.data.worlds.new('sky'); world.use_nodes = True; sc.world = world
+    world.node_tree.nodes['Background'].inputs['Color'].default_value = (*R['skyColour'], 1)
+    world.node_tree.nodes['Background'].inputs['Strength'].default_value = R['sky']
+    me = bpy.data.meshes.new('ground'); bm = bmesh.new(); bmesh.ops.create_grid(bm, x_segments=1, y_segments=1, size=6); bm.to_mesh(me); bm.free()
+    mat = bpy.data.materials.new('ground'); mat.use_nodes = True; b = mat.node_tree.nodes['Principled BSDF']
+    b.inputs['Base Color'].default_value = (*R['ground'], 1); b.inputs['Roughness'].default_value = R['groundRough']; me.materials.append(mat)
+    ground = bpy.data.objects.new('ground', me); sc.collection.objects.link(ground)
+    sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = int(flag('samples', R['samples'])); sc.cycles.use_denoising = True
+    sc.render.image_settings.file_format = 'PNG'; sc.view_settings.view_transform = 'Standard'
+    sc.render.resolution_y = R['height']; sc.render.resolution_x = R['height'] * 16 // 9; sc.render.resolution_percentage = 100
+    return co, ground
+
+def shoot(co, v, png):
+    co.data.angle_y = rad(v['fovDeg']); aim(co, Vector(v['eye']), Vector(v['target']))
+    bpy.context.scene.render.filepath = os.path.abspath(png); bpy.ops.render.render(write_still=True)
+
+def main():
+    for o in list(bpy.data.objects): bpy.data.objects.remove(o)
+    mach = machete(); she = sheath(); lan, flame = lantern()
+    record = {'unit': 'hands', 'machete': count(mach), 'sheath': count(she), 'lantern': count(lan), 'lantern-flame': count(flame)}
+    out = flag('out')
+    if out:
+        os.makedirs(out, exist_ok=True)
+        record['machete']['bytes'] = write([mach], os.path.join(out, 'machete.glb')); record['sheath']['bytes'] = write([she], os.path.join(out, 'sheath.glb'))
+        record['lantern']['bytes'] = write([lan, flame], os.path.join(out, 'lantern.glb'))
+        json.dump(record, open(os.path.join(out, 'tools.nodes.json'), 'w'), indent=1)
+    print('TOOLS', json.dumps(record))
+    shots = flag('render')
+    if shots:
+        os.makedirs(shots, exist_ok=True); cam, ground = stage(); R = T['render']; gr = at(T['config']['grip']); box = at(T['config']['lantern'])
+        # the machete and its sheath lying on their flats, as the picture has them
+        lan.hide_render = flame.hide_render = True; v = R['machete']; lay = Matrix.Rotation(math.pi / 2, 4, 'Y')
+        mach.matrix_world = Matrix.Translation(Vector(v['macheteAt']) + Z * gr[1] * 0.5) @ Matrix.Rotation(rad(v['macheteTurnDeg']), 4, 'Z') @ lay
+        she.matrix_world = Matrix.Translation(Vector(v['sheathAt']) + Z * gr[1] * 0.45) @ Matrix.Rotation(rad(v['sheathTurnDeg']), 4, 'Z') @ lay
+        shoot(cam, v, os.path.join(shots, 'machete.png'))
+        mach.hide_render = she.hide_render = True; lan.hide_render = flame.hide_render = False
+        lan.matrix_world = flame.matrix_world = Matrix.Translation((0, 0, box[1]))
+        shoot(cam, R['lantern'], os.path.join(shots, 'lantern.png'))
+
+main()

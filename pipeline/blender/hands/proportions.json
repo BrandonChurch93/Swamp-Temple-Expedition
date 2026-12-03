@@ -15,7 +15,9 @@
   "smoothTimes": 8,
   "smooth01": 0.5,
   "around": 28,
-  "step": 0.016
+  "step": 0.016,
+  "keep01": 0.34,
+  "keepNote": "The share of the skin's triangles the model file keeps: the skin is drawn fine, the relief is pressed in, and then the triangles that carry the least shape are folded away, so that two hands at every tick cost the drawer less."
  },
  "palm": {
   "end": 0.578,

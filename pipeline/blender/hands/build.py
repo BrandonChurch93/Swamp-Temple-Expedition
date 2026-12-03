@@ -227,6 +227,15 @@ def masks(hand, crease):
     me.color_attributes.active_color = att; me.color_attributes.render_color_index = 0
     return float(blue.min()), float(blue.mean())
 
+def thin(hand):
+    """Folds away the triangles that carry the least shape, down to the share proportions.json names; the masks go with their points."""
+    keep = float(flag('keep', P['skin'].get('keep01', 1.0)))
+    if keep >= 1.0: return
+    bpy.ops.object.select_all(action='DESELECT'); hand.select_set(True); bpy.context.view_layer.objects.active = hand
+    d = hand.modifiers.new('fewer', 'DECIMATE'); d.decimate_type = 'COLLAPSE'; d.ratio = keep
+    bpy.ops.object.modifier_apply(modifier=d.name)
+    for p in hand.data.polygons: p.use_smooth = True
+
 def unwrap(hand):
     """One TEXCOORD_0: the skin laid out by angle, each island whole."""
     bpy.ops.object.select_all(action='DESELECT'); hand.select_set(True); bpy.context.view_layer.objects.active = hand
@@ -437,7 +446,7 @@ def export(hand, skeleton, folder, record):
 def main():
     for o in list(bpy.data.objects): bpy.data.objects.remove(o)
     CH = chains(); hand = build_skin(CH); bones = bone_list(CH)
-    crease = detail(hand, CH); low, mean_blue = masks(hand, crease); unwrap(hand)
+    crease = detail(hand, CH); low, mean_blue = masks(hand, crease); thin(hand); unwrap(hand)
     skeleton = build_skeleton(bones); co = weigh(hand, CH, bones)
     mod = hand.modifiers.new('skeleton', 'ARMATURE'); mod.object = skeleton; hand.parent = skeleton
     hand.data.calc_loop_triangles()
