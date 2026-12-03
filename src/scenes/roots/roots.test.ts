@@ -8,10 +8,11 @@ import { describe, expect, it } from 'vitest';
 import type { DrawList } from '../../core/draw.ts';
 import { placeOf } from '../../walk/step.ts';
 import { readWalkSources } from '../../walk/sources-node.ts';
+import type { MovingShape, Shape } from '../../walk/contract.ts';
 import { makeWorld } from '../../walk/state.ts';
-import { areaOf, creatureWords, follow, groundOf, slotAt, statesOf, walkedInto } from '../logrun/blockout.ts';
+import { areaOf, creatureWords, follow, groundOf, slotAt, statesOf, walkedInto, walkShape } from '../logrun/blockout.ts';
 import { drawnFaults, floorWorld, frameFaults, partsFaults, reportFaults, takeFaults, walkFaults, withOneMoved, withoutFloorAt } from '../logrun/checks.ts';
-import { heldOf, takeReaches, takesOf } from '../logrun/takes.ts';
+import { heldOf, takeReaches, takesOf, TO_THE_WALL } from '../logrun/takes.ts';
 import { drawing } from './draw.ts';
 import { mechanism, system, UNIT } from './system.ts';
 
@@ -129,6 +130,35 @@ describe('the cut webs, held in the way until the spider has fallen (kit/addenda
     }
     const fallen = follow(mechanism, follow(mechanism, atCut, world, hit.from), world, hit.toWhenDown!);
     expect(names.some((name) => solidAt(fallen).includes(name))).toBe(false);
+  });
+  /** The box of a shape that stands square to the hall. */
+  const span = (shape: Shape): { min: number[]; max: number[] } | undefined =>
+    shape.kind === 'box' && shape.turnYDeg === 0 ? { min: shape.centre.map((c, i) => c - shape.size[i] / 2), max: shape.centre.map((c, i) => c + shape.size[i] / 2) } : undefined;
+  /** How wide the hall stands open beside and between what stops the body where the held webs hang, from the outermost solid on one side to that on the other. */
+  const openAt = (shapes: readonly MovingShape[]): number[] => takesOf(sources, world.table, UNIT).flatMap((t) => t.parts).filter((p) => held.parts.includes(p.part)).flatMap((p) => {
+    const webs = span(walkShape(p.solid))!;
+    const across = [...world.ground.solids.map((solid) => solid.shape), ...shapes.filter((m) => m.solid).map((m) => m.shape)].map(span)
+      .filter((b): b is { min: number[]; max: number[] } => b !== undefined && [1, 2].every((i) => b.min[i] < webs.max[i] && b.max[i] > webs.min[i])).sort((a, b) => a.min[0] - b.min[0]);
+    const open: number[] = [];
+    let reached = across[0].max[0];
+    for (const b of across) { if (b.min[0] - reached > 1e-9) open.push(b.min[0] - reached); reached = Math.max(reached, b.max[0]); }
+    return open;
+  });
+  const body = sources.config.walk.bodyWidthM;
+  it('reach both walls by a named stand-in solid while they stand: no body passes beside them, before the cut and through the fight', () => {
+    for (const state of [cut.from, ...fight]) {
+      const shapes = system.moving!(slotAt(mechanism, world, seed, state), 0, world).shapes;
+      expect(shapes.filter((m) => m.id.startsWith(TO_THE_WALL)).length, state).toBe(2 * held.parts.length);
+      expect(openAt(shapes).filter((m) => m >= body), state).toEqual([]);
+    }
+    // Once the spider has fallen the way is open across the hall, and nothing of the stand-in is left.
+    const after = system.moving!(slotAt(mechanism, world, seed, hit.toWhenDown!), 0, world).shapes;
+    expect(after.some((m) => m.id.startsWith(TO_THE_WALL))).toBe(false);
+    expect(openAt(after).some((m) => m >= body)).toBe(true);
+  });
+  it('fails on a broken copy: the webs at the layout\'s width alone, which a body passes on either side', () => {
+    const shapes = system.moving!(slotAt(mechanism, world, seed, cut.to), 0, world).shapes.filter((m) => !m.id.startsWith(TO_THE_WALL));
+    expect(openAt(shapes).filter((m) => m >= body).length).toBe(2);
   });
   it('fail on a broken copy: webs that are gone with the cut, and webs that never open', () => {
     const goneWithTheCut = (state: string) => { const { shut: _shut, ...slot } = slotAt(mechanism, world, seed, state); return slot; };
