@@ -55,7 +55,7 @@ export function inputsOf(world: World, drive: Drive): TickInputs {
   return out;
 }
 
-export interface Tick { state: WorldState; events: TickEvent[]; spider: SpiderSlot }
+export interface Tick { state: WorldState; events: TickEvent[]; spider: SpiderSlot; inputs: TickInputs; from: number }
 
 /** Steps a state by a driver, tick by tick, until the driver says stop or the ticks run out. Every tick is kept. */
 export function run(world: World, from: WorldState, maxTicks: number, driver: (state: WorldState, spider: SpiderSlot) => Drive | null): Tick[] {
@@ -64,9 +64,11 @@ export function run(world: World, from: WorldState, maxTicks: number, driver: (s
   for (let i = 0; i < maxTicks; i += 1) {
     const drive = driver(state, slotOf<SpiderSlot>(state, SPIDER));
     if (drive === null) break;
-    const stepped = stepState(world, state, inputsOf(world, drive));
+    const inputs = inputsOf(world, drive);
+    const from = state.tick;
+    const stepped = stepState(world, state, inputs);
     state = stepped.state;
-    out.push({ state, events: stepped.events, spider: slotOf<SpiderSlot>(state, SPIDER) });
+    out.push({ state, events: stepped.events, spider: slotOf<SpiderSlot>(state, SPIDER), inputs, from });
   }
   return out;
 }
@@ -106,6 +108,21 @@ export function fighter(world: World, how: { hits: boolean; stepsBack: boolean; 
     }
     return {};
   };
+}
+
+/**
+ * A run as a take of the page: its preset, its seed and its inputs as a list, each written at the tick its step
+ * leaves, an input only where it differs from the one before it (a written input holds until the next).
+ */
+export function takeOf(preset: string, seed: number, ticks: readonly Tick[]): { preset: string; seed: number; inputs: ({ tick: number } & TickInputs)[] } {
+  const inputs: ({ tick: number } & TickInputs)[] = [];
+  let last = '';
+  for (const t of ticks) {
+    const now = JSON.stringify(t.inputs);
+    if (now !== last) inputs.push({ tick: t.from, ...t.inputs });
+    last = now;
+  }
+  return { preset, seed, inputs };
 }
 
 export const feetOf = (state: WorldState): Vec3 => state.walker.feet;
