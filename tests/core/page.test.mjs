@@ -24,6 +24,7 @@ import { RIG_WORD, SMALL_RIG } from './small-world/small-world.ts';
 import { TURN_WORD, TURNS } from '../../src/capture/headset.ts';
 import { START_PRESET } from '../../src/capture/presets.ts';
 import { WORDS_OFF, WORDS_WORD } from '../../src/capture/interface.ts';
+import { SESSION_PASSES, SESSION_PASSES_LOOK } from '../../src/core/standins.ts';
 import { BOX } from './small-world/system.ts';
 
 // The timeouts of this file, in one place. They are constants of the tests, not settings of the world.
@@ -1875,7 +1876,9 @@ describe('the page in the headset emulator', () => {
       const flatColours = [...counted.entries()].filter(([, n]) => n >= 16).map(([c]) => [c >> 16, (c >> 8) & 255, c & 255]);
       await page.evaluate(() => window.showcase.enterHeadset());
       const got = await page.evaluate(() => window.showcase.headsetEyes());
-      expect(got.passes).toEqual(['scene']);
+      // Where a look draws the flat view it draws the eyes too (the test above); without one the scene is drawn plain.
+      const lookDraws = (await page.evaluate(() => window.showcase.info())).scene.lookDraws;
+      expect(got.passes).toEqual(lookDraws ? [...SESSION_PASSES_LOOK] : [...SESSION_PASSES]);
       expect(got.eyes.length).toBe(2);
       for (const eye of got.eyes) {
         // The four colours that fill most of the eye, the dark where nothing stands left out.
@@ -1893,7 +1896,6 @@ describe('the page in the headset emulator', () => {
 
   test('an emulator run: where a look draws the sample of the flat view it draws each eye of a session too, through its own passes and the last pass with its grade: an eye shows the look\'s sky and the stand-ins in the flat view\'s colours', async () => {
     const { LOOK_WORD, LOOK_SEEN } = await import('./small-world/small-look.ts');
-    const { SESSION_PASSES_LOOK } = await import('../../src/core/standins.ts');
     const size = CONFIG.formats.preview;
     const skies = [];
     // The small look, plain and with a grade of its own: the eye follows the flat view in both.
@@ -1947,6 +1949,7 @@ describe('the page in the headset emulator', () => {
       expect(got.eyes[0].at).not.toEqual(got.eyes[1].at);
       expect(got.eyes[0].mark).not.toBe(got.eyes[1].mark);
       const colour = (await page.evaluate(() => window.showcase.info())).world.device.colour;
+      expect((await page.evaluate(() => window.showcase.info())).scene.lookDraws).toBe(true);
       expect(colour).toMatch(/the look's own sample for each eye/);
       expect(colour).toMatch(/filmic curve and the display's transfer/);
       // The flat view draws as before once the frame of the session is over.

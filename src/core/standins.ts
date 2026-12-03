@@ -686,6 +686,8 @@ export class StandInWorld implements DrawableScene {
       standInParts: parts,
       // The parts drawn in the set of greys of a rig that moves by itself, as the picture names them.
       rigParts: [...this.rigs],
+      // Whether a look draws the sample of the clean picture, in the flat view and in each eye of a session; where none does, the drawer's plain pass runs.
+      lookDraws: Boolean(this.look?.drawSample),
       words: this.picture.things.filter((t) => t.is === 'words').length,
       wordsDrawn: this.words ? this.words.drawn() : [],
       wordsFilled: this.words ? this.words.filled : 0,
