@@ -10,7 +10,9 @@ import { FrameRenderer, type DrawableScene } from '../core/renderer.ts';
 import { isTierName, samplesOf, shutterSeconds, type TierName } from '../core/sampler.ts';
 import { nearest, presetList, type Preset } from './presets.ts';
 import { afterRest, followDisplay, stopwatch } from './realtime.ts';
-import { fittedSize, WINDOW_CAPS, windowBuffer } from './window.ts';
+import { shownFrameText, shownFrameTimer } from './frame-times.ts';
+import { hostLines, readHost } from './host.ts';
+import { fittedSize, windowBuffer } from './window.ts';
 
 /** How long a window's size must rest before the buffers are made anew at it, in milliseconds. */
 const RESIZE_REST_MS = 150;
@@ -121,6 +123,8 @@ export async function startShowcase(o: StartOptions): Promise<void> {
   // How the canvas is shown. In the modes a visitor sees (live, autopilot) the drawing fills the window and
   // is drawn at the size it is shown. In capture and probe the picture keeps its fixed size and is fitted.
   const fillsWindow = mode === 'live' || mode === 'autopilot';
+  // The two caps of the buffer in a window, from the config (formats.window).
+  const windowCaps = { maxPixelRatio: config.formats.window.maxPixelRatio, maxPixels: config.formats.window.maxPixels };
   const stage = canvas!.parentElement ?? document.body;
   let buffersNew = true;
   /** capture and probe: centred by the page's style, fitted inside the window, never larger than its own pixels. */
@@ -137,7 +141,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     canvas!.style.height = '100%';
     // A window of no size (a hidden tab on some machines): the buffers stay as they are until it has one.
     if (!(cssWidth > 0) || !(cssHeight > 0)) return false;
-    const buffer = windowBuffer(cssWidth, cssHeight, window.devicePixelRatio, { ...WINDOW_CAPS, maxSide: renderer!.maxSide });
+    const buffer = windowBuffer(cssWidth, cssHeight, window.devicePixelRatio, { ...windowCaps, maxSide: renderer!.maxSide });
     if (buffer.width === renderer!.width && buffer.height === renderer!.height && format.name === 'window') return false;
     // setSize disposes the old targets before it makes the new ones; the scene's own follow at its next draw.
     renderer!.setSize(buffer.width, buffer.height);
@@ -205,6 +209,10 @@ export async function startShowcase(o: StartOptions): Promise<void> {
 
   const viewNames = () => [...config.views, 'testscene'];
 
+  // Where the page stands: read from the browser each time it is asked, never kept and never guessed.
+  // It asks a policy object only: no headset session is started or asked for.
+  const host = () => readHost({ self: window.self, top: window.top, document: document as unknown as Parameters<typeof readHost>[0]['document'] }, config.host.xrCheck);
+
   const showcase = {
     /** Resolves to info() when everything a frame needs is loaded. Set below. */
     ready: null as unknown as Promise<Record<string, unknown>>,
@@ -218,7 +226,8 @@ export async function startShowcase(o: StartOptions): Promise<void> {
         tickHz: config.clock.tickHz,
         physicsSubsteps: config.clock.physicsSubsteps,
         format: { ...format },
-        window: fillsWindow ? { fills: true, cssWidth: stage.clientWidth, cssHeight: stage.clientHeight, devicePixelRatio: window.devicePixelRatio, caps: { ...WINDOW_CAPS } } : { fills: false },
+        host: host(),
+        window: fillsWindow ? { fills: true, cssWidth: stage.clientWidth, cssHeight: stage.clientHeight, devicePixelRatio: window.devicePixelRatio, caps: { ...windowCaps } } : { fills: false },
         formats: { preview: { ...config.formats.preview }, sceneStill: { ...config.formats.sceneStill }, final },
         tier: { name: tier, samples: tierSamples() },
         tiers: { rough: config.tiers.rough.samples, preview: config.tiers.preview.samples, film: config.tiers.film.samples },
@@ -456,6 +465,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
         `frames measured: ${times.length}`,
         `seconds a frame: median ${times[Math.floor(times.length / 2)].toFixed(4)}, best ${times[0].toFixed(4)}, worst ${times[times.length - 1].toFixed(4)}`,
         `frames a second (median): ${(1 / times[Math.floor(times.length / 2)]).toFixed(1)}`,
+        ...hostLines(host()),
         `commit: ${o.build.commit ?? 'unknown'}`,
       ];
       if (el) {
@@ -474,10 +484,12 @@ export async function startShowcase(o: StartOptions): Promise<void> {
   if (mode === 'autopilot') note(NOT_BUILT.performer);
   drawAt(0, { kind: 'live' });
   window.addEventListener('resize', afterRest(() => void fillWindow(), RESIZE_REST_MS));
+  // The real time from one shown frame to the next, for the stats line only: it never reaches the state or a pixel.
+  const shownTimer = shownFrameTimer();
   const stop = followDisplay((elapsed) => {
+    shownTimer.passed(elapsed);
     const ran = clock.follow(elapsed);
     if (ran > 0 || clock.followsRealTime) {
-      const watch = stats ? stopwatch() : null;
       try {
         drawAt(clock.seconds, { kind: mode });
       } catch (e) {
@@ -485,7 +497,10 @@ export async function startShowcase(o: StartOptions): Promise<void> {
         stop();
         o.fail(`Swamp Temple Expedition stopped drawing. ${(e as Error).message}`);
       }
-      if (watch) say(`${mode} · tick ${clock.tick} · ${tier} · ${renderer!.width}x${renderer!.height} · ${renderer!.lastFrame.calls} draws · ${renderer!.lastFrame.triangles} triangles · ${(watch() * 1000).toFixed(0)} ms a frame · stand-in scene`);
+      const sinceShown = shownTimer.shown();
+      // The time given is the display's own: from the frame shown before this one to this one. Timing the
+      // call that hands a frame over would read a few milliseconds also where the drawing takes seconds.
+      if (stats) say(`${mode} · tick ${clock.tick} · ${tier} · ${renderer!.width}x${renderer!.height} · ${renderer!.lastFrame.calls} draws · ${renderer!.lastFrame.triangles} triangles · ${shownFrameText(sinceShown)} · stand-in scene`);
     }
   });
   showcase.ready = Promise.resolve(showcase.info());

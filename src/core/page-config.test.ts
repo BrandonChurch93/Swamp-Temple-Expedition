@@ -28,7 +28,21 @@ describe('the cut of the config that the page carries', () => {
     expect(Object.keys(cut.units)).toEqual(Object.keys(whole.units));
     for (const [id, u] of Object.entries(cut.units)) expect(u).toEqual({ lookSample: whole.units[id].lookSample === true });
     expect(cut.views).toEqual(Object.keys(whole.views));
-    expect(Object.keys(cut).sort()).toEqual(['clock', 'film', 'formats', 'name', 'seed', 'tiers', 'units', 'views', 'walk']);
+    expect(Object.keys(cut).sort()).toEqual(['clock', 'film', 'formats', 'host', 'name', 'seed', 'tiers', 'units', 'views', 'walk']);
+  });
+
+  it('carries the two caps of the window, which the page reads, and not their note', () => {
+    expect(Object.keys(PAGE_PATHS)).toContain('formats.window.maxPixelRatio');
+    expect(Object.keys(PAGE_PATHS)).toContain('formats.window.maxPixels');
+    expect(cut.formats.window).toEqual({ maxPixelRatio: whole.formats.window.maxPixelRatio, maxPixels: whole.formats.window.maxPixels });
+    expect(typeof whole.formats.window.note).toBe('string');
+    expect(Object.keys(cut.formats).sort()).toEqual(['captureFovDegrees', 'preview', 'sceneStill', 'window']);
+  });
+
+  it('carries the name of the browser feature a headset needs, which the page asks about, and nothing else of the host', () => {
+    expect(Object.keys(PAGE_PATHS)).toContain('host.xrCheck');
+    expect(cut.host).toEqual({ xrCheck: whole.host.xrCheck });
+    expect(Object.keys(whole.host).length).toBeGreaterThan(1);
   });
 
   it('holds no note, no quoted words, no address and no name of a service', () => {
@@ -36,8 +50,8 @@ describe('the cut of the config that the page carries', () => {
     const strings: string[] = [];
     walk(cut, 'config', keys, strings);
     expect(keys.filter((k) => /note|words|url|address|chat|prompt/i.test(k.split('.').pop()!))).toEqual([]);
-    // The strings it holds: the name of the showcase, the final resolution, and the ids of the views.
-    expect(strings.filter((s) => !s.startsWith('config.views.'))).toEqual([`config.name=${whole.name}`, `config.film.finalResolution=${whole.film.finalResolution}`]);
+    // The strings it holds: the name of the showcase, the browser feature a headset needs, the final resolution, and the ids of the views.
+    expect(strings.filter((s) => !s.startsWith('config.views.'))).toEqual([`config.name=${whole.name}`, `config.host.xrCheck=${whole.host.xrCheck}`, `config.film.finalResolution=${whole.film.finalResolution}`]);
     const text = JSON.stringify(cut);
     expect(text).not.toMatch(/https?:|www\.|perplexity|elevenlabs|github|brandon|["“”]\s*:\s*"[^"]{120,}/i);
     expect(text.length).toBeLessThan(2500);
@@ -71,6 +85,7 @@ describe('reading the cut strictly', () => {
     expect(() => open.elevenlabs).toThrow(/no key `config\.elevenlabs`/);
     expect(() => open.walk.walkSpeedMps).toThrow(/no key `config\.walk\.walkSpeedMps`/);
     expect(() => open.formats.note).toThrow(/no key `config\.formats\.note`/);
+    expect(() => open.formats.window.note).toThrow(/no key `config\.formats\.window\.note`/);
     expect(() => open.tiers.film.what).toThrow(/no key `config\.tiers\.film\.what`/);
     expect(() => open.units.nosuchunit).toThrow(/no key `config\.units\.nosuchunit`/);
     expect(() => { open.seed = 1; }).toThrow(/read only/);
