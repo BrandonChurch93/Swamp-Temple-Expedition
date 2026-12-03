@@ -2,9 +2,13 @@
 // says, where it floats, when it shows and when it goes. The letters are the engine's; here every message is its
 // words, its place and whether it shows. Each test here fails on a broken copy of what it guards.
 import { describe, expect, it } from 'vitest';
+import type { Words } from '../core/draw.ts';
+import { lineWidth } from '../core/letters.ts';
+import { wordsFont } from '../core/words-font.ts';
 import type { Pose, Vec3 } from '../walk/contract.ts';
 import type { ToolRow } from '../walk/types.ts';
 import { wordsPlace } from '../walk/words.ts';
+import { drawing } from './draw.ts';
 import { HAND_NAMES, buildOf, letterHeightOf, type HandName } from './numbers.ts';
 import { apart, foundPose, gripPoint, sizeOf, topOfThing } from './places.ts';
 import { lineLengthM, shutWay, wordsOf, type FarWords, type Message } from './messages.ts';
@@ -30,6 +34,8 @@ const shown = (w: Walk): Message[] => w.hands.messages.filter((m) => m.showing);
 const message = (w: Walk, id: string): Message => w.hands.messages.find((m) => m.id === id) as Message;
 /** A letter height for the tests that run before the engine's key is in the config: a length the config holds, not the engine's number. */
 const testLetterM = sources.config.walk.bodyWidthM / 10;
+/** The height of a capital as the engine's key has it. */
+const engineLetterM = (sources.config as unknown as { engine: { wordsLetterHeightM: number } }).engine.wordsLetterHeightM;
 
 describe('the words that tell the walker to take a thing', () => {
   it('say what the config says, show from the start at their thing, and go when a hand takes it', () => {
@@ -49,7 +55,7 @@ describe('the words that tell the walker to take a thing', () => {
       } else {
         expect(m.floats).toBe('beside');
         expect(at[1]).toBe(pose.p[1]);
-        expect(Math.hypot(at[0] - pose.p[0], at[2] - pose.p[2])).toBeCloseTo(sizeOf(w.world, tool)[0] / 2 + buildOf(w.world).wordsBesideM, 9);
+        expect(Math.hypot(at[0] - pose.p[0], at[2] - pose.p[2])).toBeCloseTo(sizeOf(w.world, tool)[0] / 2 + buildOf(w.world).wordsBesideM + lineLengthM(w.world, m.text) / 2, 9);
       }
     }
     // The things found later on the way get no words to take them.
@@ -68,14 +74,18 @@ describe('the words that tell the walker to take a thing', () => {
   });
 
   it('lie across no thing the walker must take: not their own, not another', () => {
-    const w = new Walk({ sources: withLetterHeight(testLetterM) });
-    const letterM = letterHeightOf(w.world) as number;
-    expect(letterM).toBe(testLetterM);
-    const taking = shown(w);
-    expect(taking.length).toBe(items.length);
-    for (const m of taking) {
-      const half = lineLengthM(w.world, m.text) / 2;
-      expect(half).toBeGreaterThan(0);
+    // At a letter height of the test's own, and at the engine's as the config holds it.
+    const walks = [new Walk({ sources: withLetterHeight(testLetterM) }), new Walk()];
+    expect(letterHeightOf(walks[0].world)).toBe(testLetterM);
+    expect(letterHeightOf(walks[1].world)).toBe(engineLetterM);
+    for (const w of walks) for (const m of shown(w)) {
+      const letterM = letterHeightOf(w.world) as number;
+      expect(shown(w).length).toBe(items.length);
+      // The hands' line is the line as the engine draws it, from the letters of its font.
+      const drawn = lineWidth(wordsFont(), m.text) * letterM;
+      expect(drawn).toBeGreaterThan(0);
+      expect(lineLengthM(w.world, m.text)).toBeCloseTo(drawn, 9);
+      const half = drawn / 2;
       const at = m.at as Vec3;
       for (const tool of carried(w)) {
         const pose = foundPose(w.world, tool);
@@ -90,6 +100,19 @@ describe('the words that tell the walker to take a thing', () => {
         expect(sameHeight && near, `${m.id} across the ${tool.name}`).toBe(false);
       }
     }
+  });
+
+  it('are handed in at the engine\'s letter height, in letters its font holds', () => {
+    // The reading test of the step sets engine.wordsLetterHeightM; the hands put no number of their own beside it.
+    expect(engineLetterM).toBeGreaterThan(0);
+    const w = new Walk();
+    const words = drawing.draw(w.hands, w.state.tick, w.world).filter((t): t is Words => t.is === 'words');
+    expect(words.map((t) => t.id).sort()).toEqual(items.map((i) => `${i.thing}.take`).sort());
+    for (const t of words) expect(t.letterHeightM).toBe(engineLetterM);
+    // Every line the config has for a message can be set in the engine's font: it holds each of its letters.
+    const lines = [...items.flatMap((i) => [i.take, i.dropped, i.leftBehind]), ...later.map((i) => i.dropped), ...w.hands.messages.map((m) => m.text)];
+    expect(lines.length).toBeGreaterThan(items.length);
+    for (const text of lines) expect(lineWidth(wordsFont(), text) * engineLetterM, text).toBeGreaterThan(text.length * engineLetterM / 2);
   });
 });
 
@@ -160,6 +183,12 @@ describe('the words for a thing that was let go', () => {
     expect(first.at).toEqual(wordsPlace(numbers, lies, from, false).p);
     expect(Math.hypot((first.at as Vec3)[0] - from[0], (first.at as Vec3)[2] - from[2])).toBeCloseTo(numbers.readDistanceM, 9);
     expect((first.at as Vec3)[1]).toBe(eyeY);
+    // Asked again within the same tick, they count no time.
+    for (let i = 0; i < 3; i += 1) {
+      const again = wordsOf(w.world, w.table, w.hands.things, from, before, far, true);
+      expect(again.far).toEqual(far);
+      expect((again.messages.find((m) => m.id === `${id}.far`) as Message).at).toEqual(first.at);
+    }
     // They show for hands.build.wordsFarSeconds, in the world where they first showed, however the walker moves.
     const ticks = Math.round(buildOf(w.world).wordsFarSeconds / w.world.tickSeconds);
     for (let i = 1; i < ticks; i += 1) {

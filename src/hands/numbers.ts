@@ -28,14 +28,13 @@ export interface HandsBuild {
   bladeInPostM: number;
   swingMinSpeedMps: number;
   lanternUpBelowEyesM: number;
-  wordsLetterWidthPerHeight: number;
   wordsAboveM: number;
   wordsBesideM: number;
   wordsLineGapM: number;
   wordsFarSeconds: number;
 }
 
-const NUMBERS = ['reachM', 'stowReachM', 'postHookBelowTopM', 'postHookOutM', 'bladeInPostM', 'swingMinSpeedMps', 'lanternUpBelowEyesM', 'wordsLetterWidthPerHeight', 'wordsAboveM', 'wordsBesideM', 'wordsLineGapM', 'wordsFarSeconds'] as const;
+const NUMBERS = ['reachM', 'stowReachM', 'postHookBelowTopM', 'postHookOutM', 'bladeInPostM', 'swingMinSpeedMps', 'lanternUpBelowEyesM', 'wordsAboveM', 'wordsBesideM', 'wordsLineGapM', 'wordsFarSeconds'] as const;
 const SIZES = ['handSizeM', 'macheteBladeM', 'macheteGripM', 'lanternBodyM', 'sheathM', 'beltHookM'] as const;
 const PLACES = ['sheathAtM', 'beltHookAtM'] as const;
 const THINGS = ['bladeThing', 'lightThing'] as const;
@@ -44,9 +43,12 @@ const cache = new WeakMap<object, HandsBuild>();
 
 /** hands.build, checked once a config: a key that is missing or is no number of its kind stops the build here, by name. */
 export function buildOf(world: Pick<World, 'sources'>): HandsBuild {
-  const config = world.sources.config as unknown as { hands: { build?: Record<string, unknown>; items: Record<string, unknown> } };
+  const config = world.sources.config as unknown as { units?: Record<string, unknown>; hands: { build?: Record<string, unknown>; items: Record<string, unknown> } };
   const known = cache.get(config);
   if (known) return known;
+  // Every thing the hands draw names this unit, and the drawing contract holds it to the units of the config the
+  // page carries (src/core/draw.ts, faultsOf): a config without it stops here, by name, and not on the page.
+  if (!config.units || !Object.hasOwn(config.units, HANDS)) throw new Error(`The hands: config/showcase.json holds no unit \`${HANDS}\` (\`units.${HANDS}\`), which every thing the hands draw names as its unit.`);
   const from = config.hands.build;
   if (from === null || typeof from !== 'object') throw new Error('The hands: config/showcase.json holds no `hands.build`.');
   const wrong: string[] = [];
