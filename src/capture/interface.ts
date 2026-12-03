@@ -28,7 +28,7 @@ import { checkWritten, sceneByDefault, WorldRun, type WorldSeam, type WrittenInp
 
 /** The devices the address can ask for (`device`). */
 const DEVICES: readonly string[] = ['desktop', 'headset'];
-const HEADSET_WAY = "The page's own renderer enters a session through three's renderer.xr, on the page's one context, and draws the grey world straight into the session's layer, each eye from the device's own head pose on the rig of the state, with no full-screen pass: the grade and every pass of the look do not run there. The session is asked of WebXR itself, from a press of the button or by enterHeadset(). The page imports nothing of @iwsdk/core: that package is installed for the three.js build it ships with and for the emulator of the tests. Not built: the hands drawn from the device between two ticks, a switch for a left-handed walker, the grade in a session.";
+const HEADSET_WAY = "The page's own renderer enters a session through WebXR itself: the session is asked of navigator.xr, from a press of the button or by enterHeadset(), and given to the renderer's own xr manager, on the page's one context. The grey world is drawn straight into the session's layer, each eye from the device's own head pose on the rig of the state, with no full-screen pass: the grade and every pass of the look do not run there. Walking and turning take a controller's sticks; bare hands reach and grab. The SDK (@iwsdk/core) is installed and is not in the page: the page imports nothing of @iwsdk/core. The emulator of the tests (iwer) is a dev dependency of its own, not the SDK's. Not built: the hands drawn from the device between two ticks, a switch for a left-handed walker, the grade in a session.";
 
 export type Mode = 'live' | 'autopilot' | 'capture' | 'probe';
 export const MODES: readonly Mode[] = ['live', 'autopilot', 'capture', 'probe'];
@@ -48,6 +48,8 @@ export interface BuildFacts {
   dirty: boolean | null;
   configSha256?: string;
   versions: Record<string, string>;
+  /** Packages that are installed and have no code in the page, with their versions. */
+  installedNotInPage?: Record<string, string>;
 }
 
 export interface StartOptions {
@@ -78,10 +80,10 @@ export interface Take {
 const NOT_BUILT: Record<string, string> = {
   world: 'The world (src/world/, src/scenes/) is not built: Phase 0 builds the engine base only. The heavy test scene stands in for it, flagged.',
   walker: 'The walker and the state of the walk (src/walk/) are not built: state() holds the clock, the seed and the preset only.',
-  performer: 'The performer (src/perform/) is not built: autopilot plays the stand-in scene\'s own move, and inputs() steps the clock and handles no input.',
+  performer: 'The performer\'s part on the page is not built: src/perform/ makes his takes (npm run perform) and the page plays none of them. Autopilot plays the stand-in scene\'s own move, and inputs() steps the clock and handles no input.',
   film: 'The film (src/film/) is not built: film() and filmState() are placeholders with no frame count, shot or camera.',
   sound: 'No sound event exists: events() is empty and says so.',
-  headset: 'The headset session through @iwsdk/core is not wired: live mode draws to the page only.',
+  headset: 'No session in a headset is entered while the heavy test scene stands in: it is drawn to the page only. Where the world is drawn, the page\'s own renderer enters a session through WebXR itself. The SDK (@iwsdk/core) is installed and is not in the page.',
   controls: 'Mouse and keys do not move a walker yet: there is none.',
 };
 
@@ -392,7 +394,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
   // beside it the one control by which the walker switches smooth turning on (walk.turn.smoothNote). A session is
   // asked only from a press of the button.
   if (headset && visitorMode) {
-    const panel = document.getElementById('start');
+    const panel = document.getElementById('startPanel');
     const button = document.getElementById('enter');
     const smooth = document.getElementById('smooth') as HTMLInputElement | null;
     if (panel && button) {
@@ -424,7 +426,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     return {
       ...rest,
       look: 'The world is drawn grey: every thing in it is a stand-in, plain and unlit, flagged in the list it is drawn from. No material, light, water or fog of the world is built.',
-      performer: 'The performer (src/perform/) is not built: autopilot plays the list of inputs it is given, and with none the walker stands.',
+      performer: 'The performer\'s part on the page is not built: src/perform/ makes his takes (npm run perform) and the page plays none of them. Autopilot plays the list of inputs it is given, and with none the walker stands.',
       headset: HEADSET_WAY,
       ...(desktop ? {} : headset ? {} : { controls: 'No device stands behind this page: open it in live, or with device=desktop or device=headset in the address, and until then a list of inputs moves the walker.' }),
       ...(seam!.drawings.length === 0 ? { things: 'No folder hands over a thing to draw yet (no draw.ts under src/scenes/, src/creatures/ or src/hands/): the world is empty.' } : {}),
@@ -478,6 +480,8 @@ export async function startShowcase(o: StartOptions): Promise<void> {
           inventory: o.page.hashes.inventory,
         },
         versions: { ...o.build.versions },
+        // Installed, and not in the page: the page imports nothing of them (tests/core/site.test.mjs holds the built site to it).
+        installedNotInPage: { ...(o.build.installedNotInPage ?? {}) },
         // The stand-ins: of the world, every flagged part of the list the picture is drawn from; of the test scene, the scene itself.
         standIns: drawsWorld
           ? (showWorld(), grey!.standInParts().map((s) => ({ ...s, flaggedIn: 'the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame' })))

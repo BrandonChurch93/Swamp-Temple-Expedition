@@ -11,7 +11,7 @@
 // tier, samples, seed, stand-in or not).
 import { createHash } from 'node:crypto';
 import { cpus, freemem, hostname, platform, release, totalmem } from 'node:os';
-import { statfsSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { statfsSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { deflateSync } from 'node:zlib';
 import { launchBrowser, openPage } from './browser.mjs';
@@ -213,7 +213,21 @@ export async function loadTake(session, take) {
   return session.page.evaluate((t) => window.showcase.loadTake(t), take);
 }
 
+/** Where the presets get their names: the one file that gives them (kit/05-ARCHITECTURE.md, The state). */
+const PRESETS_FILE = ['src', 'capture', 'presets.ts'];
+
+/**
+ * The name of the start preset, read from the file that gives it. The helper commands run in node, which
+ * reads no TypeScript, so the one line that names it is read as text; a file that no longer has the line is loud.
+ */
+export function startPreset() {
+  const text = readFileSync(rootPath(...PRESETS_FILE), 'utf8');
+  const found = /^export const START_PRESET = '([^']+)';$/m.exec(text);
+  if (!found) throw new Error(`${PRESETS_FILE.join('/')} has no line \`export const START_PRESET = '...';\`: the helper commands read the start preset's name from it.`);
+  return found[1];
+}
+
 /** The take of the stand-in scene: the start, the config's seed, no inputs. Used until `npm run perform` makes real takes. */
 export function standInTake(config = readConfig(), frames) {
-  return { preset: 'start', seed: config.seed, inputs: [], ...(frames ? { frames } : {}) };
+  return { preset: startPreset(), seed: config.seed, inputs: [], ...(frames ? { frames } : {}) };
 }
