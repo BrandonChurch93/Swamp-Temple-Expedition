@@ -2,7 +2,7 @@
 // Each proof takes a table and gives back what is wrong with it, in words; an empty list is a pass.
 // The tests run them on the real table and on broken copies of it.
 import { HAND_VERBS, hitsToFall, messagesShowing, play, startWalk, step } from './step.ts';
-import { allActs, allSetBacks, allStates, outlineOf } from './table.ts';
+import { allActs, allBeats, allSetBacks, allStates, outlineOf, type ConfigTimes } from './table.ts';
 import type { ActRow, Input, WalkTable, Walker } from './types.ts';
 
 const withWalker = (w: Walker, tool: string) => w.tools[tool] === 'hand' || w.tools[tool] === 'rides';
@@ -361,6 +361,44 @@ export function proveCuesHaveRows(table: WalkTable, ids: string[]): string[] {
   for (const b of table.beds) {
     for (const id of [b.starts, ...b.ends]) if (!acts.has(id)) faults.push(`the bed \`${b.cue}\` names \`${id}\`, which is no act of the table`);
   }
+  return faults;
+}
+
+/**
+ * The times the config gives the rows (addendum 006, rule 11) against the table. `times` are read from the config by
+ * the caller (`timesOf`): each stands on one row and no more, with the config's number, above zero; and no row carries
+ * a time the config does not give. The swarm's and the tap's are on an input of the hands with their thing, each with a
+ * cue; a creature's stand-off is on a beat of that creature that has a cue.
+ */
+export function proveTimesOnRows(table: WalkTable, times: ConfigTimes): string[] {
+  const faults: string[] = [];
+  const good = (seconds: number): boolean => typeof seconds === 'number' && Number.isFinite(seconds) && seconds > 0;
+  const kinds = [
+    { name: 'withinSeconds', given: times.within, words: 'the seconds within which the swarm has gathered at' },
+    { name: 'leastGapSeconds', given: times.leastGap, words: 'the least seconds between two taps on' },
+  ] as const;
+  for (const kind of kinds) {
+    const on = table.handRows.flatMap((h) => (h.meets ?? []).filter((m) => m[kind.name] !== undefined).map((m) => ({ thing: h.thing, row: `${h.verb} ${h.thing}`, seconds: m[kind.name]! })));
+    for (const want of kind.given) {
+      const rows = on.filter((x) => x.thing === want.thing);
+      if (!good(want.seconds)) faults.push(`${kind.words} \`${want.thing}\` are ${String(want.seconds)} in the config, no number above zero`);
+      if (rows.length !== 1) faults.push(`${kind.words} \`${want.thing}\` stand on ${rows.length} rows of the hands' inputs, not on one`);
+      for (const r of rows) if (r.seconds !== want.seconds) faults.push(`the hands' input \`${r.row}\` has ${r.seconds} for ${kind.words} it, and the config has ${String(want.seconds)}`);
+    }
+    for (const r of on) if (!kind.given.some((w) => w.thing === r.thing)) faults.push(`the hands' input \`${r.row}\` carries \`${kind.name}\`, and the config gives \`${r.thing}\` none`);
+    for (const f of table.free) for (const m of f.meets ?? []) if (m[kind.name] !== undefined) faults.push(`the act \`${f.id}\` carries \`${kind.name}\`, which only an input of the hands carries`);
+  }
+  const lasting = allBeats(table).filter((b) => b.lastsSeconds !== undefined);
+  for (const want of times.lasts) {
+    const beats = lasting.filter((b) => b.creature === want.creature);
+    if (!good(want.seconds)) faults.push(`the seconds \`${want.creature}\` stands off are ${String(want.seconds)} in the config, no number above zero`);
+    if (beats.length !== 1) faults.push(`the seconds \`${want.creature}\` stands off stand on ${beats.length} of its beats, not on one`);
+    for (const b of beats) {
+      if (b.lastsSeconds !== want.seconds) faults.push(`a beat of \`${b.creature}\` lasts ${b.lastsSeconds} s, and the config has ${String(want.seconds)}`);
+      if (!(b.cues ?? []).length) faults.push(`the beat of \`${b.creature}\` that lasts ${b.lastsSeconds} s sets off no cue`);
+    }
+  }
+  for (const b of lasting) if (!times.lasts.some((w) => w.creature === b.creature)) faults.push(`a beat of \`${b.creature}\` carries a length, and the config gives it none`);
   return faults;
 }
 

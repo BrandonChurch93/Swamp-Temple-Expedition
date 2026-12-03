@@ -62,7 +62,8 @@ function openLine(what: string, mark: OpenMark, subject: string): string {
 /** Cues as the copy names them: the id and the name of the sound list beside it. */
 const cueName = (id: string, table: WalkTable) => `${id} "${table.cueNames[id] ?? fail(`the cue ${id} is not in the sound list.`)}"`;
 const cuesOf = (ids: string[] | undefined, table: WalkTable) => (ids?.length ? ` Cue${ids.length > 1 ? 's' : ''}: ${list(ids.map((id) => cueName(id, table)))}.` : '');
-const meetsOf = (meets: Meets[] | undefined, table: WalkTable) => (meets?.length ? ` By what is met: ${meets.map((m) => `${m.what}, ${cueName(m.cue, table)}`).join('; ')}.` : '');
+const timesOfMeet = (m: Meets) => [m.withinSeconds === undefined ? '' : `within ${m.withinSeconds} s`, m.leastGapSeconds === undefined ? '' : `at least ${m.leastGapSeconds} s between two`].filter(Boolean).join(', ');
+const meetsOf = (meets: Meets[] | undefined, table: WalkTable) => (meets?.length ? ` By what is met: ${meets.map((m) => `${m.what}, ${cueName(m.cue, table)}${timesOfMeet(m) ? ` (${timesOfMeet(m)})` : ''}`).join('; ')}.` : '');
 
 /** An act, written one way everywhere: the words of its input, with its id beside it. */
 const actName = (r: { id: string; verb: string; thing?: string }) => `${code(said(r))} (${code(r.id)})`;
@@ -180,7 +181,7 @@ function areaSection(a: AreaRows, subject: string, table: WalkTable, told: Told)
       const atStates = beats.flatMap((x) => ('state' in x.on ? [x.on.state] : [])).map(code);
       const on = [atActs.length ? `at ${list(atActs)}` : '', atStates.length ? `as the walker comes to ${list(atStates)}` : ''].filter(Boolean).join(', and ');
       const first = told.words.get(key);
-      out.push(`- The ${b.creature}, ${on}: ${first === undefined ? end(b.part ?? b.words) : `the same words as in area ${first}.`}${cuesOf(b.cues, table)}`);
+      out.push(`- The ${b.creature}, ${on}: ${first === undefined ? end(b.part ?? b.words) : `the same words as in area ${first}.`}${b.lastsSeconds === undefined ? '' : ` It lasts ${b.lastsSeconds} s.`}${cuesOf(b.cues, table)}`);
       if (first === undefined) told.words.set(key, a.area);
       mark(`The beats of the ${b.creature}`, b.open);
     }

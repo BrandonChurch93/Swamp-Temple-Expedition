@@ -3,6 +3,32 @@
 // of the creature and the system of the escape's unit call these; nothing here reads a clock but the tick's length.
 import type { World } from './contract.ts';
 
+/**
+ * The times a cue of the hands' inputs carries in the table (addendum 006, rule 11), in ticks: the ticks within which
+ * it has come up (the swarm at the lantern's glass), and the least ticks between two of it (a moth's tap). The cue is
+ * its id in the sound list. A cue with no time gives neither.
+ */
+export function cueTimesInTicks(world: World, cue: string): { withinTicks?: number; leastGapTicks?: number } {
+  const hz = world.sources.config.clock.tickHz;
+  const out: { withinTicks?: number; leastGapTicks?: number } = {};
+  for (const row of world.table.handRows) {
+    for (const m of row.meets ?? []) {
+      if (m.cue !== cue) continue;
+      if (m.withinSeconds !== undefined) out.withinTicks = Math.round(m.withinSeconds * hz);
+      if (m.leastGapSeconds !== undefined) out.leastGapTicks = Math.round(m.leastGapSeconds * hz);
+    }
+  }
+  return out;
+}
+
+/** The ticks a beat of a creature lasts, where the table gives it a length (the spider's stand-off); null where it gives none. `does` is the index of its line. */
+export function beatTicks(world: World, creature: string, does: number): number | null {
+  for (const area of world.table.areas) {
+    for (const b of area.beats) if (b.creature === creature && b.does === does && b.lastsSeconds !== undefined) return Math.round(b.lastsSeconds * world.sources.config.clock.tickHz);
+  }
+  return null;
+}
+
 /** The ticks after the walker's return at which the spider drops again. */
 export function spiderDropTicks(world: World): number {
   return Math.round(world.sources.config.walk.build.spiderDropAfterReturnSeconds * world.sources.config.clock.tickHz);

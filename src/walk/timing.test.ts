@@ -4,7 +4,8 @@ import { describe, expect, it } from 'vitest';
 import { resolve } from 'node:path';
 import { readWalkSources } from './sources-node.ts';
 import { makeWorld } from './state.ts';
-import { spiderDropTicks, standingRiseMps, waterNext } from './timing.ts';
+import { beatTicks, cueTimesInTicks, spiderDropTicks, standingRiseMps, waterNext } from './timing.ts';
+import { timesOf } from './table.ts';
 import { wordsPlace } from './words.ts';
 
 const ROOT = resolve(__dirname, '..', '..');
@@ -73,6 +74,23 @@ describe('the timings of walk.build', () => {
 describe('the metres of the pick-up messages', () => {
   const eyes: [number, number, number] = [1, cfg.walk.eyeHeightM, 2];
   const thingAt = (awayM: number): [number, number, number] => [eyes[0] + awayM * 0.6, 0, eyes[2] - awayM * 0.8];
+
+  it('the swarm\'s, the tap\'s and the stand-off\'s times reach a caller in ticks, from the rows that carry them, and no other cue or beat has one', () => {
+    const times = timesOf(cfg);
+    const lantern = world.table.handRows.filter((h) => (h.meets ?? []).some((m) => m.withinSeconds !== undefined || m.leastGapSeconds !== undefined));
+    expect(lantern).toHaveLength(1);
+    const swarm = lantern[0].meets!.find((m) => m.withinSeconds !== undefined)!;
+    const tap = lantern[0].meets!.find((m) => m.leastGapSeconds !== undefined)!;
+    expect(cueTimesInTicks(world, swarm.cue)).toEqual({ withinTicks: Math.round(cfg.hands.items[lantern[0].thing].swarmGatherSeconds! * hz) });
+    expect(cueTimesInTicks(world, tap.cue)).toEqual({ leastGapTicks: Math.round(cfg.hands.items[lantern[0].thing].mothTapLeastGapSeconds! * hz) });
+    expect(cueTimesInTicks(world, lantern[0].cues[0])).toEqual({});
+    const beats = world.table.areas.flatMap((a) => a.beats);
+    const standsOff = beats.filter((b) => b.lastsSeconds !== undefined);
+    expect(standsOff).toHaveLength(1);
+    expect(beatTicks(world, standsOff[0].creature, standsOff[0].does)).toBe(Math.round(times.lasts[0].seconds * hz));
+    expect(times.lasts[0].creature).toBe(standsOff[0].creature);
+    for (const b of beats) if (b !== standsOff[0]) expect(beatTicks(world, b.creature, b.does), `${b.creature} ${b.does}`).toBe(b.creature === standsOff[0].creature && b.does === standsOff[0].does ? beatTicks(world, standsOff[0].creature, standsOff[0].does) : null);
+  });
 
   it('the table\'s numbers are the config\'s', () => {
     expect(numbers.dropFarM).toBe(cfg.messages.dropFarM);

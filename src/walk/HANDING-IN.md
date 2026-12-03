@@ -49,9 +49,9 @@ For the builders of `src/scenes/`, `src/hands/` and `src/creatures/`. Written by
 
 ## What a system may call
 
-- `timing.ts`: `spiderDropTicks(world)`, the ticks from the walker's return to the spider's next drop;
-  `standingRiseMps(world, room)` and `waterNext(world, surfaceYM, eyesYM, gainedM, riseMps)`, the height of a room's
-  water one tick on. The room's time and the height it starts from are the unit's.
+- `timing.ts`: `spiderDropTicks(world)`, from the walker's return to the spider's next drop; `standingRiseMps(world, room)`
+  and `waterNext(world, surfaceYM, eyesYM, gainedM, riseMps)`, a room's water one tick on (its time and start are the unit's);
+  `cueTimesInTicks(world, cue)`, `beatTicks(world, creature, does)`: the swarm's, the tap's and the stand-off's times.
 - `words.ts`: `wordsPlace(numbers, thing, eyes, atShutWay)`, where the words of a dropped thing stand.
 - `logline.ts`: `logRunOf(sources)`, `swingAt(swing, log, seconds)`, `logShape(log, spikeReachM, acrossM)`: the swing and
   the shape that `logs.test.ts` passes. It takes the unit's own logs once a system hands in a `touch` shape in the log run.

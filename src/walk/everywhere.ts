@@ -2,7 +2,7 @@
 // inputs, and the cues of the sound list that no act of the walker and no event of the walk sets off.
 // Sources: kit/02-SUBJECT.md, What the walker can do; kit/12-SOUND.md; the sound list (elevenlabs.list.file); hands.items.
 // A cue is named by its name in the sound list and looked up there: an id is never written here.
-import type { TableBuilder } from './table.ts';
+import { fail, type TableBuilder } from './table.ts';
 
 export function everywhere(t: TableBuilder): void {
   const machete = t.tool('machete');
@@ -58,14 +58,18 @@ export function everywhere(t: TableBuilder): void {
   t.hand('stow', machete, 'into the sheath', ['Machete into the sheath']);
   // The lantern held up (addendum 006, rule 11, the manager's call of Dec 3, 2026): the swarm at the glass and the moth that taps it.
   // The lantern is held up by an input of the hands, in whatever state the walker stands, so both are cues of this input,
-  // each where it is met; no state of the table holds whether the lantern is up.
+  // each where it is met; no state of the table holds whether the lantern is up. The two times are the config's (hands.items):
+  // the seconds within which the swarm has gathered, and the least seconds between two taps.
+  const times = t.times();
+  const gather = times.within.find((x) => x.thing === lantern)?.seconds ?? fail(`\`hands.items.${lantern}\` has no \`swarmGatherSeconds\` in the config.`);
+  const gap = times.leastGap.find((x) => x.thing === lantern)?.seconds ?? fail(`\`hands.items.${lantern}\` has no \`mothTapLeastGapSeconds\` in the config.`);
   t.hand(
     'hold', lantern,
-    'unclipped from the belt and held up. Wherever it is held up outside, in the hall of roots or in the heart, a small swarm of moths and gnats gathers at the glass within a few seconds and circles it, lit by it; the bed of the swarm comes up and dies away with it, on the lantern. While the swarm is at the glass, now and then and not more than once in half a minute, one moth flies into the glass and taps it. It is the same from the moment the lantern is taken up into a hand by any other act',
+    `unclipped from the belt and held up. Wherever it is held up outside, in the hall of roots or in the heart, a small swarm of moths and gnats gathers at the glass within ${gather} seconds and circles it, lit by it; the bed of the swarm comes up and dies away with it, on the lantern. While the swarm is at the glass, now and then and not more than once in ${gap} seconds, one moth flies into the glass and taps it. It is the same from the moment the lantern is taken up into a hand by any other act`,
     ['Lantern unclipped'],
     [
-      ['held up outside, in the hall of roots or in the heart: the swarm at the glass', 'Insects at the lantern'],
-      ['the swarm at the glass: one moth taps it, now and then', 'Moth taps the lantern glass'],
+      ['held up outside, in the hall of roots or in the heart: the swarm at the glass', 'Insects at the lantern', { withinSeconds: gather }],
+      ['the swarm at the glass: one moth taps it, now and then', 'Moth taps the lantern glass', { leastGapSeconds: gap }],
     ],
   );
   t.hand('stow', lantern, 'clipped to the belt; the swarm at the glass thins away, and its bed dies away with it', ['Lantern clipped to the belt']);
