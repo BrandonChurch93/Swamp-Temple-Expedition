@@ -433,10 +433,33 @@ def build(data, size, vox, upto=None, seed=0):
     if upto == "ears":
         return g
 
-    # the joints of the headband's blocks
+    # the side behind the ear: the cloth of the headband hangs down there, a flap in low relief, a groove inside its edge, pleats across it
+    fl = N("sideFlap")
+    if fl[4] > 0:
+        for side in (-1.0, 1.0):
+            xa, xb = sorted((side * fl[9] * W / 2, side * (W / 2 + m)))
+            s, X, Y, Z = g.box((xa, y0 + fl[0] - fl[5], fl[2] * H - fl[5]), (xb, y0 + fl[1] + fl[5], fl[3] * H + fl[5]))
+            inside = np.minimum(np.minimum(Y - (y0 + fl[0]), (y0 + fl[1]) - Y), np.minimum(Z - fl[2] * H, fl[3] * H - Z))  # metres inside the flap's outline
+            up = fl[4] * sstep(inside / fl[5] + 0.5)
+            cut = fl[8] * sstep(1.0 - np.abs(inside - fl[6]) / (fl[7] / 2.0))
+            for i in range(int(fl[10])):
+                zp = (fl[2] + (fl[3] - fl[2]) * (i + 1) / (fl[10] + 1)) * H
+                cut = np.maximum(cut, fl[8] * sstep(1.0 - np.abs(Z - zp) / (fl[7] / 2.0)) * (inside > fl[6]))
+            g.F[s] = g.F[s] - (up - cut).astype(np.float32)
+    # the joints of the headband's blocks: on the front, on both sides and on the back
     zb0, zb1 = N("bandBottomZ") + N("bandJointInset"), N("bandTopZ") - N("bandJointInset")
+    jw, jd = N("bandJointWidthM"), N("bandJointDepthM")
     for u in N("bandJointsFrontU"):
-        relief([(u, zb0), (u, zb1)], N("bandJointWidthM"), N("bandJointDepthM"))
+        relief([(u, zb0), (u, zb1)], jw, jd)
+    bj = N("bandJointsRound")
+    for yj in bj[0]:
+        s, X, Y, Z = g.box((-W / 2 - m, y0 + yj - jw, zb0 * H), (W / 2 + m, y0 + yj + jw, zb1 * H))
+        c = jd * sstep(1.0 - np.abs(Y - (y0 + yj)) / (jw / 2)) * (np.abs(X) > bj[2] * W / 2) * (Z > zb0 * H) * (Z < zb1 * H)
+        g.F[s] = g.F[s] + c.astype(np.float32)
+    for u in bj[1]:
+        s, X, Y, Z = g.box((u * W / 2 - jw, y0 + bj[3], zb0 * H), (u * W / 2 + jw, D / 2 + m, zb1 * H))
+        c = jd * sstep(1.0 - np.abs(X - u * W / 2) / (jw / 2)) * (Y > y0 + bj[3]) * (Z > zb0 * H) * (Z < zb1 * H)
+        g.F[s] = g.F[s] + c.astype(np.float32)
     # one pass that wears every edge: the sheet has no crisp edge anywhere
     g.F = worn(g.F, N("wearRoundM") / vox)
     g.F = np.maximum(g.F, -(g.ax[2][None, None, :]))

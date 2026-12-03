@@ -150,14 +150,17 @@ def lay(N, L, size, foot, seed):
     up = N("rootStartUp")    # where on the trunk a root begins: two shares of the trunk's height
     flat0, flat1 = N("rootFlatFrom"), N("rootCrownFlat")
     sit0 = N("rootSitOut")
+    stall = N("rootStall")   # a root stands still where, over this many steps, it has made less than this share of their length; it is then let go straight down for this many steps
     todo = []
-    for a_top, a_foot, r_top, r_foot, wander in N("roots"):
+    sure = N("rootForkAt")   # forks that are sure, each: which root of the list (from 0), at which share of the way down the head, how far the child parts round the head in degrees, the child's share of the thickness, the share the root itself keeps
+    for ir, (a_top, a_foot, r_top, r_foot, wander) in enumerate(N("roots")):
         a0 = np.radians(a_top + rng.uniform(-1, 1) * N("rootAngleJitterDeg"))
         sh = rng.uniform(up[0], up[1])
         p = np.array([tk[4] * sh, y0, H + tk[3] * sh]) + np.array([np.sin(a0), -np.cos(a0), 0.0]) * tk[0]
-        todo.append((p, a0, a0 + np.radians(a_foot - a_top), r_top, r_foot, wander, 0.0, 0))
+        todo.append((p, a0, a0 + np.radians(a_foot - a_top), r_top, r_foot, wander, 0.0, 0, ir))
     while todo:
-        p, a0, a1, r_top, r_foot, wander, t0, depth = todo.pop(0)
+        p, a0, a1, r_top, r_foot, wander, t0, depth, ir = todo.pop(0)
+        mine = sorted([f for f in sure if int(f[0]) == ir], key=lambda f: f[1])
         pts, rad, lie = [], [], []
         sway = (np.radians(sw[0]) * rng.uniform(0.4, 1.0) * (1.0 if r_top < sw[2] else 0.4), rng.uniform(0, 2 * np.pi), 2 * np.pi * sw[1] * rng.uniform(0.6, 1.4))
         nf = 0 if (depth >= fk[7] or r_top * fk[3] < fk[6]) else int(rng.integers(1, int(fk[0]) + 1))
@@ -165,6 +168,7 @@ def lay(N, L, size, foot, seed):
         drift, thin, keep = 0.0, 1.0, {}
         on_ground, a_ground, gdist, grun, dive = False, None, 0.0, 0.0, -1
         my_run = ft[0] * rng.uniform(0.35, 1.0)
+        free, least = 0, (9e9, 0.0)
         for i in range(int(N("rootMaxM") / step)):
             zf = p[2] / H
             t = float(np.clip(1.0 - zf, 0.0, 1.0))
@@ -190,7 +194,7 @@ def lay(N, L, size, foot, seed):
                 if rng.random() < ft[3] and r * fk[3] >= fk[6] and depth <= fk[7]:
                     part = np.radians(rng.uniform(fk[4], fk[5])) * (1.0 if rng.random() < 0.5 else -1.0)
                     rc = r * fk[3] / (thin * taper)
-                    todo.append((p.copy(), az(p), az(p) + part, rc, rc, wander * 1.4, 1.0, depth + 1))
+                    todo.append((p.copy(), az(p), az(p) + part, rc, rc, wander * 1.4, 1.0, depth + 1, -1))
             if on_ground:
                 gdist += step
             if dive < 0 and flat_here and p[2] < -ph + 2 * r + e:  # on the platform
@@ -220,12 +224,27 @@ def lay(N, L, size, foot, seed):
             drift = 0.9 * drift + 0.1 * rng.normal() * 3.0
             d = tdir + side * (steer + float(np.clip(drift, -1.0, 1.0)) * wander * (N("rootGroundWander") if on_ground else 1.0))
             d /= np.linalg.norm(d)
+            # a root that makes no way (it turns on the spot under a ledge and grows a knuckle there) is let go straight down for a few steps
+            if len(pts) > stall[0] and dive < 0 and not on_ground:
+                made = float(np.linalg.norm(p - pts[-1 - int(stall[0])])) / (stall[0] * step)
+                if made < least[0]:
+                    least = (made, float(zf))
+                if made < stall[1] and free == 0:
+                    free = int(stall[2])
+            if free > 0:
+                free -= 1
+                d = down.copy()
             if forks and t >= forks[0] and 0.0 < zf < 1.0:  # a fork: a thinner root parts from this one
                 forks.pop(0)
                 part = np.radians(rng.uniform(fk[4], fk[5])) * (1.0 if rng.random() < 0.5 else -1.0)
                 rc = r * fk[3]
-                todo.append((p.copy(), here, want + part, rc, max(rc * 0.5, fk[6]), wander * 1.4, t, depth + 1))
+                todo.append((p.copy(), here, want + part, rc, max(rc * 0.5, fk[6]), wander * 1.4, t, depth + 1, -1))
                 thin *= 0.9
+            if mine and t >= mine[0][1] and 0.0 < zf < 1.0:  # a fork that is sure: the root parts in two that both run on
+                _, _, part_deg, child, own = mine.pop(0)
+                rc = r * child
+                todo.append((p.copy(), here, want + np.radians(part_deg), rc, rc * r_foot / max(r_top, 1e-9), wander, t, depth + 1, -1))
+                thin *= own
             q = p + d * step
             if dive < 0 and not (lim[0] < q[0] < lim[1] and lim[2] < q[1] < lim[3]):  # never past what the layout leaves the roots
                 dive = 0
@@ -241,6 +260,8 @@ def lay(N, L, size, foot, seed):
             for _ in range(6):  # and its thickness: slow swells, no beads
                 rad[1:-1] = 0.25 * rad[:-2] + 0.5 * rad[1:-1] + 0.25 * rad[2:]
             out.append((pts, rad, np.array(lie)))
+            print("ROOT %2d fork-depth %d, %.3f m thick, leaves at %4.0f deg, %5.2f m long, from z %.2f to z %.2f, %s; least way made %.2f of its steps at %.2f of the height" % (
+                len(out), depth, r_top, np.degrees(a0), step * (len(pts) - 1), pts[0][2], pts[-1][2], "into the ground" if dive >= 0 else "ENDS IN THE AIR", least[0] if least[0] < 9e8 else 1.0, least[1]))
     return out
 
 
