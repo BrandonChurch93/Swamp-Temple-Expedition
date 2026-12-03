@@ -1,15 +1,16 @@
 // The temple going down, outside the round door (world/layout.json, the escape, `water.temple_goes_down`): nothing
 // of it while the walker is in the temple; from where he comes out, by the share of the way to the last look back
 // he has made; never back up; and every folder of a room that goes down draws its room lower by the same metres.
+// Where it has gone down the swamp stands over its rooms, at the height it holds outside.
 import { describe, expect, it } from 'vitest';
 import { standInsOf, type DrawList } from '../../core/draw.ts';
 import type { System, TickContext, World, WorldState } from '../../walk/contract.ts';
 import { makeWorld } from '../../walk/state.ts';
-import { drawingOf, sources, stateIn, walkTo, world } from '../../../tests/scenes/checks.ts';
+import { drawingOf, sources, stateIn, statesOnTheWay, walkTo, world } from '../../../tests/scenes/checks.ts';
 import * as gate from '../gate/system.ts';
 import { systems } from '../systems.ts';
-import { areaOf, type Seen, type Sink } from '../logrun/blockout.ts';
-import { downAt, goesDown, lowered, sinkAt, sinkingOf, sinkNext } from './sinking.ts';
+import { areaOf, boundsOf, routeAreas, type Seen, type Sink } from '../logrun/blockout.ts';
+import { downAt, goesDown, lowered, sinkAt, sinkingOf, sinkNext, swamp, swampHeight, swampOver } from './sinking.ts';
 import { alongOf, pointAlong, UNIT, wayOut } from './way.ts';
 
 const rule = sinkingOf(world);
@@ -39,7 +40,8 @@ function drawnFaults(state: WorldState, of: World, draw: Draw = own): string[] {
   for (const unit of MINE) {
     const sink = sinkOf(state, unit);
     const slot = state.slots[unit] as Seen;
-    const [stood, now] = [standInsOf(own(unit, without(slot), state.tick, of)), standInsOf(draw(unit, slot, state.tick, of))];
+    // The swamp over the sunk rooms is the escape's own and is drawn only once the temple is down: it has its own test below.
+    const [stood, now] = [standInsOf(own(unit, without(slot), state.tick, of)), standInsOf(draw(unit, slot, state.tick, of)).filter((t) => t.part !== swamp.part)];
     if (stood.length === 0 || stood.length !== now.length) { faults.push(`${unit}: ${now.length} stand-ins drawn, ${stood.length} with the temple standing`); continue; }
     let lower = 0;
     stood.forEach((s, i) => {
@@ -163,5 +165,67 @@ describe('the temple going down outside the round door', () => {
     expect(drawnFaults(down, world)).toEqual([]);
     for (const unit of rule.whole) expect(drawnFaults(down, world, (u, slot, at, of) => own(u, u === unit ? without(slot) : slot, at, of))).not.toEqual([]);
     expect(drawnFaults(down, world, (u, slot, at, of) => (u === UNIT ? lowered(own(u, without(slot), at, of), slot.sink) : own(u, slot, at, of)))).not.toEqual([]);
+  });
+});
+
+/**
+ * What is wrong with the swamp over the temple in what the escape draws, for the metres the temple is down: none
+ * while it stands; once it is down, over every point of every room that goes down whole one sheet of water, at the
+ * height the layout gives the swamp where the walk begins, and no lower however far the temple is down.
+ */
+function swampFaults(list: DrawList, sink: Sink | undefined): string[] {
+  const faults: string[] = [];
+  const sheets = standInsOf(list).filter((t) => t.part === swamp.part);
+  if ((sink?.downM ?? 0) <= 0) return sheets.length > 0 ? [`${sheets.length} sheets of the swamp are drawn over a temple that stands`] : [];
+  const height = routeAreas(sources)[0].water_level_y as number;
+  const holds = (t: (typeof sheets)[number], x: number, z: number): boolean => {
+    if (t.shape.kind !== 'water') return false;
+    const [xs, zs] = [t.shape.outline.map((q) => q[0] + t.pose.p[0]), t.shape.outline.map((q) => q[1] + t.pose.p[2])];
+    return x >= Math.min(...xs) && x <= Math.max(...xs) && z >= Math.min(...zs) && z <= Math.max(...zs);
+  };
+  for (const unit of rule.whole) {
+    const b = boundsOf(areaOf(sources, unit));
+    for (const fx of [0.02, 0.5, 0.98]) for (const fz of [0.02, 0.5, 0.98]) {
+      const [x, z] = [b.min[0] + fx * (b.max[0] - b.min[0]), b.min[2] + fz * (b.max[2] - b.min[2])];
+      const over = sheets.filter((t) => holds(t, x, z));
+      if (over.length !== 1) faults.push(`${unit}: ${over.length} sheets of the swamp over ${x.toFixed(2)}, ${z.toFixed(2)}`);
+      else if (Math.abs(over[0].pose.p[1] - height) > 1e-9) faults.push(`${unit}: the swamp over ${x.toFixed(2)}, ${z.toFixed(2)} stands at ${over[0].pose.p[1]}, not at ${height}`);
+    }
+  }
+  if (sheets.some((t) => t.unit !== UNIT || !t.standIn)) faults.push('a sheet of the swamp is no stand-in of the escape');
+  return faults;
+}
+
+describe('the swamp over the temple that has gone down', () => {
+  const last = stateIn(UNIT, world.table.last);
+  const slot = last.slots[UNIT] as Seen;
+  const drawn = (sink: Sink | undefined): DrawList => own(UNIT, sink ? { ...without(slot), sink } : without(slot), last.tick, world);
+  const down = (m: number): Sink => ({ fromM: rule.fromM, downM: m });
+  it('is drawn over every room that goes down whole, at the height the swamp holds, from the first metre down to the settled ones, and by no other folder', () => {
+    expect(typeof swampHeight(world)).toBe('number');
+    for (const m of [0.01, picture.m, settled]) {
+      expect(swampFaults(drawn(down(m)), down(m)), `${m} m down`).toEqual([]);
+      expect(standInsOf(drawn(down(m))).filter((t) => t.part === swamp.part).length).toBe(rule.whole.length);
+      for (const unit of rule.whole) expect(standInsOf(own(unit, { ...(last.slots[unit] as Seen), sink: down(m) }, last.tick, world)).some((t) => t.part === swamp.part), unit).toBe(false);
+    }
+  });
+  it('is not drawn while the temple stands: at rest, in every state inside, and outside before the first metre', () => {
+    expect(swampFaults(own(UNIT, undefined as unknown as Seen, 0, world), undefined)).toEqual([]);
+    expect(swampFaults(drawn(undefined), undefined)).toEqual([]);
+    expect(swampFaults(drawn(down(0)), down(0))).toEqual([]);
+    const inside = statesOnTheWay(UNIT).filter((id) => !rule.outside.includes(id));
+    expect(inside.length).toBeGreaterThan(0);
+    for (const id of inside) { const state = stateIn(UNIT, id); expect(swampFaults(own(UNIT, state.slots[UNIT] as Seen, state.tick, world), sinkOf(state, UNIT)), id).toEqual([]); }
+    expect(swampOver(world, undefined)).toEqual([]);
+  });
+  it('fails on a broken copy: no sheet over the sunk rooms, a room left open, sheets that go down with the temple, sheets over a temple that stands', () => {
+    const sink = down(picture.m);
+    const list = drawn(sink);
+    const isSheet = (t: DrawList[number]): boolean => t.is === 'standin' && t.part === swamp.part;
+    expect(swampFaults(list.filter((t) => !isSheet(t)), sink)).not.toEqual([]);
+    const first = list.findIndex(isSheet);
+    expect(swampFaults(list.filter((_t, i) => i !== first), sink)).not.toEqual([]);
+    expect(swampFaults(lowered(list, sink), sink)).not.toEqual([]);
+    expect(swampFaults(list, undefined)).not.toEqual([]);
   });
 });

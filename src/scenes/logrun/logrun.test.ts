@@ -14,6 +14,7 @@ import { areaOf, groundOf, rowsBetween, slotAt, stateRow, statesOf, thingActs, w
 import { drawnFaults, floorWorld, frameFaults, partsFaults, walkFaults, withHandAt, withOneMoved, withoutFloorAt, type Moved } from './checks.ts';
 import { drawing } from './draw.ts';
 import { logsOf, mechanism, reachOf, swingOf, system, UNIT, type LogRunSlot } from './system.ts';
+import { BY_WALKER, TOOL_IN_HAND } from './words.ts';
 
 const ROOT = resolve(__dirname, '../../..');
 const sources = readWalkSources(ROOT);
@@ -82,7 +83,7 @@ function logFaults(mech: Mechanism<LogRunSlot>): string[] {
   for (const state of states) {
     const cut = rowsBetween(world.table, states[0].id, state.id).filter((r) => r.verb === rope.verb && r.thing === rope.thing).length;
     // The state past the logs is reached with any count: the walker of a preset comes the outline's way, with one rope cut.
-    const walkedPast = !rowsBetween(world.table, states[0].id, state.id).every((r) => r.thing !== undefined || r.by !== 'walker') && cut === 0 && state.id === states[states.length - 1].id;
+    const walkedPast = !rowsBetween(world.table, states[0].id, state.id).every((r) => r.thing !== undefined || r.by !== BY_WALKER) && cut === 0 && state.id === states[states.length - 1].id;
     const slot = slotAt(mech, world, seed, state.id);
     if (!walkedPast && slot.down.length !== cut) faults.push(`${state.id}: ${slot.down.length} logs are down, the table has ${cut} ropes cut`);
     for (const tick of [0, 11, 95]) {
@@ -132,7 +133,7 @@ function cutFaults(sys: System<LogRunSlot>): string[] {
   const w: World = makeWorld(sources, [sys]);
   const rope = thingActs(w.table, sources, UNIT)[0];
   let state = makeState(w, seed, UNIT);
-  state = { ...state, walker: { ...state.walker, table: { ...state.walker.table, tools: { ...state.walker.table.tools, [rope.tool!]: 'hand' } } } };
+  state = { ...state, walker: { ...state.walker, table: { ...state.walker.table, tools: { ...state.walker.table.tools, [rope.tool!]: TOOL_IN_HAND } } } };
   const hand = sources.config.hands.items[rope.tool!].hand;
   const reach = reachOf(slotOf<LogRunSlot>(state, UNIT), w)[1];
   const inRope: TickInputs = withHandAt(stillInputs(w), state.walker.rig, hand, reach.shape.centre);

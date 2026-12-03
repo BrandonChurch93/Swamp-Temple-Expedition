@@ -13,8 +13,8 @@ import { distFlat, dot, len, solveLeg, sub } from '../../src/creatures/math.ts';
 import { bodyShapes, spiderShapes } from '../../src/creatures/reach.ts';
 import { beatOf, beatsOf, creatureOf } from '../../src/creatures/table.ts';
 import { SPIDER_PARTS, drawing } from '../../src/creatures/spider/draw.ts';
-import { PAIRS, SPIDER, SPIDER_DOES, spiderNumbers, spiderPose, type SpiderAction, type SpiderPose, type SpiderSlot } from '../../src/creatures/spider/rig.ts';
-import { abdomenFaults, abdomenHeldFaults, abdomenUnderMm, actFaults, ballFaults, bodyFaults, dropFaults, fangsShownFaults, floorFaults, followFaults, holdLifeFaults, jointFaults, kneesOutFaults, limitsOf, ontoWalkerFaults, reachFaults, sameFrameFaults, slideFaults, spiderTicks, touchFaults, unisonFaults } from './checks.ts';
+import { PAIRS, SIDES, SPIDER, SPIDER_DOES, buckle01, spiderNumbers, spiderPose, type SpiderAction, type SpiderPose, type SpiderSlot } from '../../src/creatures/spider/rig.ts';
+import { abdomenFaults, abdomenHeldFaults, abdomenUnderMm, actFaults, ballFaults, bodyFaults, buckleFaults, dropFaults, fangsShownFaults, floorFaults, followFaults, holdLifeFaults, jointFaults, kneesOutFaults, limitsOf, ontoWalkerFaults, plantAgainFaults, reachFaults, sameFrameFaults, slideFaults, spiderTicks, touchFaults, unisonFaults } from './checks.ts';
 import { ROOT, atCutWebs, fighter, hallWorld, inputsOf, run, sources, type Drive, type Tick } from './hall.ts';
 
 /** The action each line of `does` starts, by the line's first words. */
@@ -223,6 +223,55 @@ describe('the spider: its place in the fight (world/layout.json)', () => {
     expect(faults).toMatch(/the body holds stock-still/);
     expect(faults).toMatch(/fang 0 holds stock-still/);
     expect(faults).toMatch(/the two fangs turn as one/);
+  });
+
+  it('plants its feet again in every hold: reared, standing off and cowering, a foot on the floor lifts and is set down at its place, one at a time', () => {
+    const n = spiderNumbers(runs.caught.world);
+    const of = (r: Played, action: SpiderAction) => spiderTicks(r.ticks).filter((t) => t.spider.action === action);
+    for (const [name, r] of Object.entries(runs)) expect(plantAgainFaults(r.world, spiderTicks(r.ticks)).faults, name).toEqual([]);
+    // In each of the three holds, where it runs its length: a rear that nobody ends has room for more than one.
+    const held: [string, SpiderAction][] = [['caught', 'rear'], ['noHit', 'standOff'], ['lantern', 'flinch']];
+    for (const [name, action] of held) expect(plantAgainFaults(runs[name].world, of(runs[name], action)).plants, `${name}: ${action}`).toBeGreaterThan(0);
+    const { world } = runs.caught;
+    const reared = of(runs.caught, 'rear');
+    expect(plantAgainFaults(world, reared).plants).toBeGreaterThan(reared.filter((t) => t.tick === t.spider.since).length);
+    // No hold is made longer by it: a stand-off ends when its time is up, with every foot down.
+    for (const r of Object.values(runs)) {
+      r.ticks.forEach((t, i) => {
+        if (i > 0 && t.spider.action === 'rear' && r.ticks[i - 1].spider.action === 'standOff') expect(t.state.tick - r.ticks[i - 1].spider.since).toBe(n.standOffTicks);
+      });
+    }
+    // Broken: the same rears with every foot left where it stands.
+    const rooted = reared.map((t) => ({ ...t, spider: { ...t.spider, feet: t.spider.feet.map((f) => ({ p: f.p, from: f.p, to: f.p, began: -1 })) } }));
+    expect(plantAgainFaults(world, rooted).faults.join('\n')).toMatch(/\(rear\): no foot leaves the floor and plants again in the hold/);
+    // Broken: a foot that is set down beside its place; and two that lift together.
+    const beside = reared.map((t) => ({ ...t, spider: { ...t.spider, feet: t.spider.feet.map((f) => ({ ...f, to: [f.to[0] + n.stepTriggerM, f.to[1], f.to[2]] as Vec3 })) } }));
+    expect(plantAgainFaults(world, beside).faults.join('\n')).toMatch(/the foot of leg \d is set down \d+\.\d+ m from its place under the body/);
+    const together = reared.map((t) => {
+      const lifts = t.spider.feet.findIndex((f) => f.began === t.tick);
+      const other = lifts === PAIRS - 1 ? SIDES * PAIRS - 1 : PAIRS - 1;
+      return lifts < 0 ? t : { ...t, spider: { ...t.spider, feet: t.spider.feet.map((f, leg) => (leg === other ? { ...f, began: t.tick } : f)) } };
+    });
+    expect(plantAgainFaults(world, together).faults.join('\n')).toMatch(/the foot of leg \d lifts while another is in the air/);
+  });
+
+  it('buckles on a hit: every knee gives against a rigid shove, each leg in its own time, and all have caught themselves as the hurt ends', () => {
+    for (const name of ['fight', 'onePlace', 'lantern']) {
+      const r = runs[name];
+      const got = buckleFaults(r.world, spiderTicks(r.ticks));
+      expect(got.hurts, name).toBeGreaterThan(0);
+      expect(got.faults, name).toEqual([]);
+    }
+    // The checks of the method hold through it: no slide, no miss, no knee past its limit, nothing through the floor or the body (the tests above run over the same ticks).
+    const { world, ticks } = runs.fight;
+    // Broken: the rigid shove, no leg buckled.
+    const rigid = buckleFaults(world, spiderTicks(ticks), (slot, tick, w) => spiderPose(slot, tick, w, () => 0)).faults.join('\n');
+    expect(rigid).toMatch(/the knee of leg 0 does not sink against its hip, the leg does not buckle/);
+    // Broken: every leg gives with the first; and legs that are still down as the hurt ends.
+    const asOne = buckleFaults(world, spiderTicks(ticks), (slot, tick, w) => spiderPose(slot, tick, w, (s, at, _leg, numbers) => buckle01(s, at, 0, numbers))).faults.join('\n');
+    expect(asOne).toMatch(/legs 0 and \d start to give at one tick/);
+    const late = buckleFaults(world, spiderTicks(ticks), (slot, tick, w) => spiderPose(slot, tick, w, (s, at, leg, numbers) => buckle01(s, at - numbers.hurtTicks / SIDES, leg, numbers))).faults.join('\n');
+    expect(late).toMatch(/a leg is still buckled at the tick the hurt ends/);
   });
 
   it('breaks the mirror and the unison: in every change of pose no leg starts, and in the landing no foot touches, with the leg across from it or the one beside it', () => {

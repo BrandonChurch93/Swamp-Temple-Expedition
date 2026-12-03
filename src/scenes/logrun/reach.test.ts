@@ -16,6 +16,7 @@ import * as sideroom from '../sideroom/system.ts';
 import { creatureWords, slotAt, statesOf, thingsOf, type Mechanism, type Seen } from './blockout.ts';
 import * as logrun from './system.ts';
 import { GRIPPING } from './takes.ts';
+import { BY_WALKER } from './words.ts';
 
 const sources = readWalkSources(resolve(__dirname, '../../..'));
 const world = makeWorld(sources, systems);
@@ -39,7 +40,7 @@ function reachFaults(of: (folder: Folder, slot: Seen, w: World) => Reach[]): { f
         if (GRIPPING.includes(r.verb) !== (r.by === 'hands')) faults.push(`${state.id}: ${r.verb} ${r.thing} is given as the ${r.by}' to report`);
       }
       for (const row of actsFrom(world.table, state.id)) {
-        if (row.by !== 'walker' || row.thing === undefined || creatures.some((c) => row.thing!.toLowerCase().includes(c))) continue;
+        if (row.by !== BY_WALKER || row.thing === undefined || creatures.some((c) => row.thing!.toLowerCase().includes(c))) continue;
         const mine = list.filter((r) => r.verb === row.verb && r.thing === row.thing);
         if (GRIPPING.includes(row.verb)) { hands += mine.length; continue; }
         if (mine.length === 0) faults.push(`${state.id}: no shape stands for ${row.verb} ${row.thing}`);

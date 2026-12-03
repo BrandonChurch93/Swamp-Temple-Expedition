@@ -21,6 +21,7 @@ import { glide } from './motion.ts';
 import { HANDS, buildOf as handsBuild } from '../hands/numbers.ts';
 import type { HandsSlot } from '../hands/slot.ts';
 import { apart, HAND_NAMES, plus, type Performer } from './performer.ts';
+import { viewOf } from './view.ts';
 import { gripOf, handFor, landingClip, lookAround, lookAt, Missed, takeThing } from './route.ts';
 
 /** What became of the whole take: how many acts of the route were played, and, where it ended early, at which act and why. */
@@ -227,8 +228,132 @@ function comeTo(p: Performer, shape: Shape, gapM: number): void {
   halt(p);
 }
 
+/**
+ * True where the way goes on behind him as he stands before a thing: what he does to it done, he backs away from
+ * it at once (addendum 008, rule 10: the cut webs) and waits for nothing.
+ */
+function backsAway(p: Performer, r: Route, shape: Shape): boolean {
+  const on = r.points[r.next];
+  if (!on) return false;
+  return (on[0] - p.feet[0]) * (shape.centre[0] - p.feet[0]) + (on[2] - p.feet[2]) * (shape.centre[2] - p.feet[2]) < 0;
+}
+
+/**
+ * The body that waits over what he comes to, in plain sight (addendum 008, rule 10: the spider up in the webs): where
+ * it is, tick by tick, or null where none stands above his eyes over the thing.
+ */
+function waitsOver(p: Performer, shape: Shape): (() => Vec3) | null {
+  const body = bodyShapes(p.state, p.world)[0];
+  if (!body || body.centre[1] <= p.state.walker.head.p[1] || gapTo(shape, body.centre[0], body.centre[2]) > body.radiusM) return null;
+  return () => bodyShapes(p.state, p.world)[0]?.centre ?? body.centre;
+}
+
+/**
+ * He stands where he sees what waits over the thing (the lead's ruling of Dec 3, 2026, 6:38 AM MT): along the
+ * thing's near side, as far to the side of the body as brings the whole of it, its ball as the creatures hand it
+ * in, down into his view with his head raised (performer.build.headMaxPitchDeg and the frame's upper half), and
+ * no further than the thing is wide.
+ */
+function standToSee(p: Performer, shape: Shape, over: () => Vec3): void {
+  const b = over();
+  const radiusM = bodyShapes(p.state, p.world)[0]?.radiusM ?? 0;
+  // The highest he sees: his head raised as far as it goes, and the top edge of the frame above his look.
+  const most = (p.n.headMaxPitchDeg * Math.PI) / 180 + Math.atan(viewOf(p.world).halfHigh);
+  const high = b[1] - p.state.walker.head.p[1];
+  // How far off he stands for the top of the ball to lie under that: found by steps, each nearer than the last.
+  let need = high / Math.tan(most);
+  for (let was = -Infinity; need - was > p.n.arriveWithinM; ) {
+    was = need;
+    need = high / Math.tan(most - Math.asin(Math.min(1, radiusM / Math.hypot(high, need))));
+  }
+  if (p.flatTo(b) >= need) return;
+  const near = pointIn(p, shape, 0);
+  const d = p.flatTo(near);
+  if (!(d > 0)) return;
+  const [nx, nz] = [(near[0] - p.feet[0]) / d, (near[2] - p.feet[2]) / d];
+  let [tx, tz] = [-nz, nx];
+  if ((p.feet[0] - b[0]) * tx + (p.feet[2] - b[2]) * tz < 0) [tx, tz] = [-tx, -tz];
+  const along = (p.feet[0] - b[0]) * tx + (p.feet[2] - b[2]) * tz;
+  const off = (p.feet[0] - b[0]) * nx + (p.feet[2] - b[2]) * nz;
+  const half = shape.kind === 'box' ? Math.max(shape.size[0], shape.size[2]) / 2 : shape.radiusM;
+  const room = half - p.world.sources.config.walk.bodyWidthM - ((b[0] - shape.centre[0]) * tx + (b[2] - shape.centre[2]) * tz);
+  const want = Math.min(Math.sqrt(Math.max(0, need * need - off * off)), room);
+  if (want <= along) return;
+  p.gaze = over;
+  p.walk([[p.feet[0] + tx * (want - along), p.feet[2] + tz * (want - along)]], { share: 0.5, look: false, back: true });
+  p.arrive(p.n.comeSeconds);
+}
+
+/**
+ * He backs away from what comes down, his look on it (the same ruling): back along the way that goes on behind
+ * him, until it falls no more.
+ */
+function backsOff(p: Performer, r: Route, over: () => Vec3): void {
+  const on = r.points[r.next];
+  if (!on) return;
+  // His eyes lead what falls by as long as his head takes to come round: where it will be, no lower than the floor.
+  const leadSeconds = p.n.headSettleSeconds;
+  let was = over();
+  let lead: Vec3 = was;
+  let tick = p.state.tick;
+  let fell = false; let lies = false;
+  p.gaze = () => {
+    if (p.state.tick !== tick) {
+      const now = over();
+      if (now[1] < was[1]) fell = true; else if (fell) lies = true;
+      const ahead = leadSeconds / ((p.state.tick - tick) * p.dt);
+      lead = [now[0] + (now[0] - was[0]) * ahead, Math.max(p.feet[1], now[1] + (now[1] - was[1]) * ahead), now[2] + (now[2] - was[2]) * ahead];
+      was = now;
+      tick = p.state.tick;
+    }
+    return lead;
+  };
+  // It drops once he stands far enough from where it lands (addendum 008, rule 10): he goes on back up the hall as
+  // the path has it, point after point for as long as each lies further from it, his look on it still, until it
+  // has come down. The points he has passed are behind him when the way goes on.
+  let last = r.next;
+  while (last + 1 < r.points.length && apart(r.points[last + 1], was) > apart(r.points[last], was)) last += 1;
+  const given = last + 1 - r.next;
+  p.walk(r.points.slice(r.next, last + 1), { look: false, back: true, stop: false });
+  p.until(() => lies || !p.walking, p.n.wayOnSeconds);
+  r.next += given - p.wayLeft;
+  // He comes to a stand with his look on it, and only then turns to the way.
+  halt(p);
+}
+
+/**
+ * The blade goes in and the hand stays out (the lead's ruling of Dec 3, 2026, 6:38 AM MT): a place for the hand that
+ * holds a tool, drawn back toward him until it stands half a hand's length clear of every solid thing, so that the
+ * hand's own shape stands clear of what the tool touches.
+ */
+function handOut(p: Performer, at: Vec3): Vec3 {
+  const short = handsBuild(p.world).handSizeM[2] / 2 + p.n.clearWorldM;
+  const far = p.flatTo(at);
+  if (!(far > 0)) return at;
+  const [bx, bz] = [(p.feet[0] - at[0]) / far, (p.feet[2] - at[2]) / far];
+  let q = at;
+  for (let back = 0; back < far && p.gapAt(q) < short; back += p.n.clearWorldM) q = [q[0] + bx * p.n.clearWorldM, q[1], q[2] + bz * p.n.clearWorldM];
+  return q;
+}
+
+/**
+ * The bow of a way of the hand that holds a tool before a thing, to a place or back to its rest (null): toward him,
+ * never into the thing, and up or down as the seed draws; no two alike.
+ */
+function bowToHim(p: Performer, hand: HandName, to: Vec3 | null, s: { next: () => number }): Vec3 {
+  const from = p.handAt(hand);
+  const end: Vec3 = to ?? [p.feet[0], from[1], p.feet[2]];
+  const mid: Vec3 = [(from[0] + end[0]) / 2, 0, (from[2] + end[2]) / 2];
+  const off = Math.hypot(p.feet[0] - mid[0], p.feet[2] - mid[2]);
+  const far = apart(from, end) * p.n.reachBulge01 * (1 + p.n.reachVary01 * (2 * s.next() - 1));
+  const lean = (0.25 + 0.5 * s.next()) * Math.PI * 0.5;
+  const up = s.next() < 0.5 ? 1 : -1;
+  const [hx, hz] = off > 0 ? [(p.feet[0] - mid[0]) / off, (p.feet[2] - mid[2]) / off] : [0, 0];
+  return [hx * Math.sin(lean) * far, up * Math.cos(lean) * far, hz * Math.sin(lean) * far];
+}
+
 /** Cuts with the blade: swings across what is to be cut, each swing a curve of its own, until the table has the act. */
-function cut(p: Performer, act: Input, done: () => boolean, from?: { aheadM: number; dropM: number; look: Vec3 }): void {
+function cut(p: Performer, act: Input, done: () => boolean, from?: { aheadM: number; dropM: number; look: Vec3 }, away = false): void {
   const found = (): Shape | null => reachAt(p.world, p.state).find((r) => r.verb === act.verb && r.thing === act.thing)?.shape ?? null;
   const shape = found();
   if (!shape) throw new Missed('the scene hands in nothing to reach for it');
@@ -245,13 +370,27 @@ function cut(p: Performer, act: Input, done: () => boolean, from?: { aheadM: num
   const half = p.n.swingLengthM / 2;
   const eye = p.state.walker.head.p[1];
   let side = blade === 'main' ? 1 : -1;
+  // A swing: how far ahead of him the hand goes and how much further as the seed draws, and how far under his eyes
+  // it begins and ends, and how much lower as the seed draws.
+  const [aheadM, aheadMoreM, highM, lowM, lowerM] = [from?.aheadM ?? 0.38, 0.06, 0.1, from?.dropM ?? 0.62, 0.12];
+  // Too near it for a swing with the hand out (handOut), he steps back from it first, as far as the swing asks.
+  if (!from) {
+    const tight = [highM, lowM + lowerM].map((down) => { const far: Vec3 = [p.feet[0] + fx * (aheadM + aheadMoreM), eye - down, p.feet[2] + fz * (aheadM + aheadMoreM)]; return apart(far, handOut(p, far)); });
+    const back = Math.max(...tight);
+    if (back > 0) {
+      p.walk([[p.feet[0] - fx * back, p.feet[2] - fz * back]], { look: false, back: true });
+      p.arrive(p.n.comeSeconds);
+    }
+  }
   const point = (to: number): Vec3 => {
-    const ahead = (from?.aheadM ?? 0.38) + 0.06 * s.next();
+    const ahead = aheadM + aheadMoreM * s.next();
     const across = to * half * (0.85 + 0.3 * s.next());
-    return [p.feet[0] + fx * ahead + rx * across, eye - (to > 0 ? 0.1 : from?.dropM ?? 0.62) - 0.12 * s.next(), p.feet[2] + fz * ahead + rz * across];
+    return handOut(p, [p.feet[0] + fx * ahead + rx * across, eye - (to > 0 ? highM : lowM) - lowerM * s.next(), p.feet[2] + fz * ahead + rz * across]);
   };
+  const bowOf = (to: Vec3 | null): Vec3 => bowToHim(p, blade, to, s);
   // The hand is drawn back to the side it swings from, then each swing goes across and down, or back across and up.
-  p.reach(blade, point(side), { slow: 1.2 });
+  const first = point(side);
+  p.reach(blade, first, { slow: 1.2, bow: bowOf(first) });
   p.settled(blade, 6);
   const swingMps = (p.world.sources.config.units as unknown as Record<string, { build?: { cut?: { swingMps?: number } } }>)[reachAt(p.world, p.state).find((r) => r.verb === act.verb && r.thing === act.thing)?.unit ?? '']?.build?.cut?.swingMps ?? handsBuild(p.world).swingMinSpeedMps;
   for (let i = 0; i < 12 && !done(); i += 1) {
@@ -259,13 +398,14 @@ function cut(p: Performer, act: Input, done: () => boolean, from?: { aheadM: num
     const to = point(side);
     const far = apart(p.handAt(blade), to);
     // The fastest of a glide is 1.875 times its mean speed.
-    p.reach(blade, to, { seconds: (1.875 * far) / (p.n.swingSpeedTimes * swingMps), settleSeconds: p.n.swingSettleSeconds });
+    p.reach(blade, to, { seconds: (1.875 * far) / (p.n.swingSpeedTimes * swingMps), settleSeconds: p.n.swingSettleSeconds, bow: bowOf(to) });
     p.settled(blade, 4);
+    if (away && done()) break;
     p.wait(0.25 + 0.3 * s.next());
   }
   if (!done()) throw new Missed('the swings did not cut it');
-  p.reach(blade, null, { slow: 1.2 });
-  p.wait(0.6);
+  p.reach(blade, null, { slow: 1.2, bow: bowOf(null) });
+  if (!away) p.wait(0.6);
   p.gaze = null;
 }
 
@@ -342,20 +482,26 @@ function withTool(c: Ctx, act: Input, tool: string, done: () => boolean): void {
   const found = shapesFor(p, act)[0];
   if (!found) throw new Missed('the scene hands in nothing to reach for it');
   approach(p, found.shape, 0.5, done);
+  const away = backsAway(p, c.r, found.shape);
+  const over = waitsOver(p, found.shape);
+  if (over) standToSee(p, found.shape, over);
   const s = p.stream('tool');
   const at = pointIn(p, found.shape, 0.1);
-  lookAt(p, at, 0.6);
+  // What waits over it holds his look: he sees it strain as he cuts.
+  lookAt(p, over ?? at, 0.6);
   if (handsOf(p).blade?.hand === hand) {
     for (let i = 0; i < 3 && !done(); i += 1) {
       // Drawn back to his own side and up, then across and into it.
       const [rx, rz] = facing(p.state.walker.rig.yawDeg - 90);
       const side = (hand === 'main' ? 1 : -1) * (0.3 + 0.1 * s.next());
       const back: Vec3 = [p.feet[0] + rx * side, p.state.walker.head.p[1] - 0.05 - 0.1 * s.next(), p.feet[2] + rz * side];
-      p.reach(hand, back, { slow: 1.1 });
+      p.reach(hand, back, { slow: 1.1, bow: bowToHim(p, hand, back, s) });
       p.settled(hand, 6);
-      const to = pointIn(p, found.shape, 0.1 + 0.1 * i);
-      p.reach(hand, to, { seconds: 0.3 + 0.1 * s.next(), settleSeconds: p.n.swingSettleSeconds });
+      // The blade goes into it and the hand stays out.
+      const to = handOut(p, pointIn(p, found.shape, 0.1 + 0.1 * i));
+      p.reach(hand, to, { seconds: 0.3 + 0.1 * s.next(), settleSeconds: p.n.swingSettleSeconds, bow: bowToHim(p, hand, to, s) });
       p.settled(hand, 4);
+      if (away && done()) break;
       p.wait(0.3 + 0.3 * s.next());
     }
   } else {
@@ -366,8 +512,9 @@ function withTool(c: Ctx, act: Input, tool: string, done: () => boolean): void {
     lookAt(p, at, 1);
   }
   if (!done()) throw new Missed('the tool came to it and the table does not have the act');
-  p.reach(hand, null, { slow: 1.3 });
-  p.wait(0.7);
+  p.reach(hand, null, { slow: 1.3, bow: bowToHim(p, hand, null, s) });
+  if (over && away) backsOff(p, c.r, over);
+  else if (!away) p.wait(0.7);
   p.gaze = null;
 }
 
@@ -528,6 +675,8 @@ function hit(c: Ctx, act: Input, tool: string, done: () => boolean): void {
     p.until(() => done() || (!p.handBusy(hand) && p.handSpeed(hand) < 0.1), 4);
     p.until(done, 0.5 + 0.4 * s.next());
   }
+  // The swing that counted is swung out before the hand comes back: a hand is not turned round in the middle of a stroke.
+  p.until(() => !p.handBusy(hand) && p.handSpeed(hand) < 0.1, 4);
   p.reach(hand, null, { slow: 1.3 });
   void handsRead;
 }
@@ -792,7 +941,7 @@ function play(c: Ctx, act: Input, done: () => boolean, run: boolean, goesOn: boo
   if (!found) { onward(p, r, done, run); return; }
   const units = p.world.sources.config.units as unknown as Record<string, { build?: { cut?: { verb?: string; thing?: string } } }>;
   const near = units[found.unit]?.build?.cut;
-  if (near && near.verb === act.verb && near.thing === thing && handsOf(p).blade) { cut(p, act, done); return; }
+  if (near && near.verb === act.verb && near.thing === thing && handsOf(p).blade) { cut(p, act, done, undefined, backsAway(p, r, found.shape)); return; }
   const disc = discRows(p.world);
   if (disc.fit.verb === act.verb && disc.fit.thing === thing) { fit(c, act, done); return; }
   if (disc.turn.verb === act.verb && disc.turn.thing === thing) { turn(c, act, done); return; }
