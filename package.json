@@ -27,6 +27,7 @@
     "animatic": "node tools/animatic.mjs",
     "parts": "node tools/parts.mjs",
     "hostcheck": "node tools/hostcheck.mjs",
+    "judged": "node tools/judged.mjs",
     "sound": "node pipeline/sound/sound.mjs"
   },
   "dependencies": {

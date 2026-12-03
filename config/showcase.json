@@ -1812,6 +1812,16 @@
       "addressWaitSeconds": 30,
       "note": "The build's starting number (Dec 3, 2026) for npm run hostcheck (tools/hostcheck.mjs): how long its browser waits at an address for the world to answer before the line on the headset feature (host.xrCheck) reads UNKNOWN."
     },
+    "judged": {
+      "file": "out/work/judged/JUDGED.md",
+      "progress": "kit/PROGRESS.md",
+      "heading": "Judged list",
+      "stillTier": "film",
+      "clipTiers": { "working": "preview", "record": "film" },
+      "clipFormat": "preview",
+      "pictureCritic": "R1",
+      "note": "What npm run judged (tools/judged.mjs) reads to write the judged list from views; the build's starting names (Dec 3, 2026), each the name of a thing kit/07-QUALITY-BAR.md, Judged views, already rules and the config held in words only (tiers.note, formats.note). file is where the list is written; progress and heading are where it stands once the lead has put it there. stillTier is the tier of every judged still. clipTiers are the tiers of a judged clip in working rounds and for the record round and a review stop; clipFormat is the key of formats a judged clip is made at. pictureCritic is the critic that alone judges the test still of a low view and reads the compare stills."
+    },
     "note": "The names and numbers of the helper commands in tools/ that the config held nowhere else (addendum 005, rule 23). Each is the build's starting name or number, set by the build on Dec 3, 2026, read by code; the lead may tune each with a logged reason."
   }
 }
