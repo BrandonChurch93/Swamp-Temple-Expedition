@@ -240,5 +240,72 @@ export function wordsOf(world: World, table: Walker, things: Record<string, Thin
       messages.push({ ...base, id: row.id, floats: 'shut way', at, showing: shows, why: shows ? `the way forward is shut: the ${tool.name} was never taken` : 'the walker is not at the shut way forward without it' });
     }
   }
-  return { messages, far };
+  return { messages: liftedApart(world, messages, eyes), far };
+}
+
+/** How two lines of words stand to each other in a walker's view, measured across his sight at the nearer of the two. */
+export interface LinesApart { nearer: Message; farther: Message; acrossM: number; upM: number; sideBySideM: number }
+
+/**
+ * Two lines as a walker sees them from `eyes`: the farther one is brought along his sight of it to the distance
+ * of the nearer one; `acrossM` is then how far its middle stands from the nearer line's middle on the plan,
+ * `upM` how far above it (below: less than 0), and `sideBySideM` half the length of the one plus half the
+ * length of the other as it is seen there. Lines whose middles are less than `sideBySideM` apart on the plan
+ * stand one over the other in his view.
+ */
+export function linesApart(world: World, a: Message, b: Message, eyes: Vec3): LinesApart {
+  const far = (m: Message): number => Math.hypot((m.at as Vec3)[0] - eyes[0], (m.at as Vec3)[1] - eyes[1], (m.at as Vec3)[2] - eyes[2]);
+  const [nearer, farther] = far(a) <= far(b) ? [a, b] : [b, a];
+  const [n, f] = [nearer.at as Vec3, farther.at as Vec3];
+  const scale = far(farther) > 0 ? far(nearer) / far(farther) : 1;
+  const seen: Vec3 = [eyes[0] + (f[0] - eyes[0]) * scale, eyes[1] + (f[1] - eyes[1]) * scale, eyes[2] + (f[2] - eyes[2]) * scale];
+  return {
+    nearer, farther, acrossM: Math.hypot(seen[0] - n[0], seen[2] - n[2]), upM: seen[1] - n[1],
+    sideBySideM: lineLengthM(world, nearer.text, nearer.letterHeightM) / 2 + (lineLengthM(world, farther.text, farther.letterHeightM) / 2) * scale,
+  };
+}
+
+/** Whether a line stands at its thing: beside it while it waits, or above it where it lies. The lines at reading distance are stacked where they are placed. */
+const atItsThing = (m: Message): boolean => m.showing && m.at !== null && (m.floats === 'beside' || m.floats === 'above');
+
+/**
+ * The lines of two things near each other in one view (the lead's ruling of Dec 3, 2026, 5:44 AM MT, point 1):
+ * where the lines of two things would stand one over the other in his view nearer than a letter's height plus
+ * hands.build.wordsLineGapM, measured across his sight at the nearer line, the line of the thing farther from
+ * his eyes is lifted straight up until it stands that far above the nearer one, as the lines at the shut way
+ * are stacked. Only the lines that stand at their thing are lifted, and only against each other.
+ */
+function liftedApart(world: World, messages: readonly Message[], eyes: Vec3): Message[] {
+  const gapM = letterHeightOf(world) + buildOf(world).wordsLineGapM;
+  const far = (m: Message): number => Math.hypot((m.at as Vec3)[0] - eyes[0], (m.at as Vec3)[1] - eyes[1], (m.at as Vec3)[2] - eyes[2]);
+  const out = [...messages];
+  // From the nearest line outward: each is lifted clear of every nearer line of another thing.
+  const order = out.map((m, i) => i).filter((i) => atItsThing(out[i])).sort((i, j) => far(out[i]) - far(out[j]) || i - j);
+  const placed: Message[] = [];
+  for (const i of order) {
+    let line = out[i];
+    for (let pass = 0; pass <= placed.length; pass += 1) {
+      let lifted = false;
+      for (const nearer of placed) {
+        if (nearer.thing === line.thing) continue;
+        const apart = linesApart(world, nearer, line, eyes);
+        if (apart.farther !== line || apart.acrossM >= apart.sideBySideM || Math.abs(apart.upM) >= gapM) continue;
+        // The height at which, brought to the nearer line's distance, it stands a line's step above the nearer one.
+        const at = line.at as Vec3;
+        const onPlanM = Math.hypot(at[0] - eyes[0], at[2] - eyes[2]);
+        const wanted = (nearer.at as Vec3)[1] + gapM - eyes[1];
+        const room = far(nearer) ** 2 - wanted ** 2;
+        // Straight over or under his eyes, or steeper than his sight can be brought: no lift sets it apart, it stays.
+        if (onPlanM <= 0 || room <= 0) continue;
+        const y = eyes[1] + (wanted * onPlanM) / Math.sqrt(room);
+        if (y <= at[1]) continue;
+        line = { ...line, at: [at[0], y, at[2]] };
+        lifted = true;
+      }
+      if (!lifted) break;
+    }
+    out[i] = line;
+    placed.push(line);
+  }
+  return out;
 }

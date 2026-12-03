@@ -13,7 +13,7 @@ import { wordsPlace } from '../walk/words.ts';
 import { drawing } from './draw.ts';
 import { HAND_NAMES, buildOf, letterHeightOf, type HandName } from './numbers.ts';
 import { apart, foundPose, gripPoint, sizeOf, solidOf, topOfThing } from './places.ts';
-import { lineLengthM, linePoints, shutWay, takeAt, takeWords, wordsOf, type FarWords, type Message } from './messages.ts';
+import { lineLengthM, linePoints, linesApart, shutWay, takeAt, takeWords, wordsOf, type FarWords, type Message } from './messages.ts';
 import { before, foundRound, readPlace } from './sight.ts';
 import { Walk, sources, ticksUntil, withLetterHeight } from './testing.ts';
 import { stepState, stillInputs } from '../walk/state.ts';
@@ -444,6 +444,81 @@ describe('the words for a thing that was let go', () => {
     // Once: not again while it lies, near or far.
     expect(step(eyesAt(numbers.dropFarM / 2)).showing).toBe(false);
     expect(step(eyesAt(numbers.dropFarM * 3)).showing).toBe(false);
+  });
+});
+
+describe('the lines of two things in one view', () => {
+  it('stand a line\'s step apart where one would lie over the other: the line of the thing farther from his eyes is lifted straight up, and no line lies across a thing he must take', () => {
+    // The lead's ruling of Dec 3, 2026, 5:44 AM MT, point 1. One thing is taken at the dock and let down on
+    // the floor, at one spot after another along the walker's sight of the words of the thing that still
+    // waits, nearer than those and beyond them; its dropped words show above it.
+    const plain = new Walk();
+    const [down, waits] = carried(plain);
+    const hand = (sources.config.hands.items as unknown as Record<string, { hand: HandName }>)[down.id].hand;
+    const gapM = engineLetterM + buildOf(plain.world).wordsLineGapM;
+    const [droppedId, takeId] = [`${down.id}.dropped`, `${waits.id}.take`];
+    const eyes = plain.state.walker.head.p;
+    const beside = message(plain, takeId).at as Vec3;
+    const sightM = Math.hypot(beside[0] - eyes[0], beside[2] - eyes[2]);
+    const way = [(beside[0] - eyes[0]) / sightM, (beside[2] - eyes[2]) / sightM];
+    /** How near the way from the eyes to a point passes a place. */
+    const passes = (point: Vec3, place: Vec3): number => {
+      const d = [point[0] - eyes[0], point[1] - eyes[1], point[2] - eyes[2]];
+      const e = [place[0] - eyes[0], place[1] - eyes[1], place[2] - eyes[2]];
+      const t = Math.min(1, Math.max(0, (d[0] * e[0] + d[1] * e[1] + d[2] * e[2]) / (d[0] * d[0] + d[1] * d[1] + d[2] * d[2])));
+      return Math.hypot(e[0] - d[0] * t, e[1] - d[1] * t, e[2] - d[2] * t);
+    };
+    const SPOTS = 24;
+    const lifted: string[] = [];
+    let lay = 0;
+    for (let k = 1; k <= SPOTS; k += 1) {
+      const w = dock(new Walk());
+      expect(w.state.walker.head.p).toEqual(eyes);
+      grip(w, hand, down.id);
+      // From half the way to the waiting thing's words to three and a half times as far.
+      const alongM = sightM * (0.5 + (3 * k) / SPOTS);
+      const over: Vec3 = [eyes[0] + way[0] * alongM, w.state.walker.feet[1] + buildOf(w.world).reachM * 4, eyes[2] + way[1] * alongM];
+      w.tick({ [hand]: { at: over } }).tick({ [hand]: { closed: false } });
+      if (w.table.tools[down.id] !== 'down') continue;
+      lay += 1;
+      w.wait(ticksUntil(w.world, w.world.table.numbers.dropSeconds));
+      const [above, take] = [message(w, droppedId), message(w, takeId)];
+      expect(above.showing && take.showing, `spot ${k}`).toBe(true);
+      // Where each would stand by its own rule: above the thing where it lies, beside the thing that waits.
+      const lies = w.hands.things[down.id].pose as Pose;
+      const own: Record<string, Vec3> = {
+        [droppedId]: [lies.p[0], topOfThing(w.world, down, lies) + buildOf(w.world).wordsAboveM, lies.p[2]],
+        [takeId]: takeAt(w.world, waits, take.text, carried(w), eyes),
+      };
+      const unlifted = linesApart(w.world, { ...above, at: own[droppedId] }, { ...take, at: own[takeId] }, eyes);
+      const would = unlifted.acrossM < unlifted.sideBySideM && Math.abs(unlifted.upM) < gapM;
+      const now = linesApart(w.world, above, take, eyes);
+      // Never one over the other nearer than a letter's height and the gap between two lines.
+      expect(now.acrossM < now.sideBySideM && Math.abs(now.upM) < gapM * (1 - 1e-9), `spot ${k}: ${now.acrossM} across, ${now.upM} up`).toBe(false);
+      for (const m of [above, take]) {
+        const at = m.at as Vec3;
+        // A line moves only straight up, and only the line of the thing farther from his eyes, and only where it must.
+        expect([at[0], at[2]], `${m.id} at spot ${k}`).toEqual([own[m.id][0], own[m.id][2]]);
+        if (would && m.id === unlifted.farther.id) {
+          expect(at[1], `${m.id} at spot ${k}`).toBeGreaterThan(own[m.id][1]);
+          expect(now.farther.id).toBe(m.id);
+          expect(now.upM, `${m.id} at spot ${k}`).toBeCloseTo(gapM, 9);
+          lifted.push(m.id);
+        } else expect(at[1], `${m.id} at spot ${k}`).toBe(own[m.id][1]);
+        // No line lies across a thing he must take: the way to its top, its grip and its foot passes clear of every letter.
+        for (const other of carried(w)) {
+          if (w.hands.things[other.id].place !== 'found') continue;
+          const r = foundRound(w.world, other);
+          const g = gripPoint(w.world, other, foundPose(w.world, other));
+          for (const p of linePoints(w.world, at, eyes, m.text, m.letterHeightM)) for (const y of [r.top, g[1], r.low]) expect(passes([r.x, y, r.z], p), `${m.id} at spot ${k} before the ${other.name}`).toBeGreaterThan(m.letterHeightM / 2);
+        }
+      }
+      // The engine is handed each line where the state has it.
+      const drawn = drawing.draw(w.hands, w.state.tick, w.world).filter((t): t is Words => t.is === 'words');
+      for (const m of [above, take]) expect(drawn.find((t) => t.id === m.id)?.at).toEqual(m.at);
+    }
+    expect(lay, 'spots with a floor to lie on').toBeGreaterThan(SPOTS / 2);
+    expect(lifted.length, 'spots where a line had to be lifted').toBeGreaterThan(0);
   });
 });
 
