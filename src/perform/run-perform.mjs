@@ -27,7 +27,8 @@ try {
   const take = writeText(resolve(root, run.takeFile), JSON.stringify(run.take));
   writeJson(resolve(root, run.takeFile.replace(/\.json$/, '.record.json')), { record: makeRecord('perform', given), list: run.listFile, take: run.takeFile, length: run.report.take, endedIn: run.report.endedIn, counts: run.report.counts });
   for (const line of run.lines) console.log(line.replace(/^walk:/, 'perform:'));
-  if (run.told) console.log(`perform: ${run.told.acts} of the ${run.told.of} acts of the route played${run.told.stoppedAt === null ? ': the whole route' : `; ENDS BEFORE \`${run.told.stoppedAt}\`: ${run.told.why}`}.`);
+  if (run.told && run.told.passedOver.length > 0) console.log(`perform: ${run.told.passedOver.length} of those acts of the outline are passed over, not played: ${run.told.passedOver.join('; ')}.`);
+  if (run.told) console.log(`perform: ${run.told.acts} of the ${run.told.of} acts of the route come past${run.told.stoppedAt === null ? ': the whole route' : `; ENDS BEFORE \`${run.told.stoppedAt}\`: ${run.told.why}`}.`);
   const minutes = run.report.take.minutes;
   if (name === known.wholeTake) console.log(`perform: the whole take runs ${minutes.toFixed(2)} min; walk.minPlayMinutes is ${known.minPlayMinutes}: ${minutes >= known.minPlayMinutes ? 'not short' : 'SHORT'}.`);
   console.log(`perform: list in ${relative(root, list)}; take in ${relative(root, take)}.`);

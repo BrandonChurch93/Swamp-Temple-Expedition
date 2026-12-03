@@ -6,15 +6,15 @@
 import type { Vec3, World } from '../walk/contract.ts';
 import { messagesShowing } from '../walk/step.ts';
 import { allActs, allMessages } from '../walk/table.ts';
-import { turned, yawOf } from '../walk/geometry.ts';
 import type { ToolPlace, ToolRow, Walker } from '../walk/types.ts';
 import { wordsPlace } from '../walk/words.ts';
 import { lineLengthM as engineLineLengthM } from '../core/words-length.ts';
 import { buildOf, letterHeightOf } from './numbers.ts';
-import { foundPose, sizeOf, topOfThing } from './places.ts';
+import { foundPose, gripPoint, topOfThing } from './places.ts';
+import { before, foundRound, readFrom } from './sight.ts';
 import type { ThingPart } from './slot.ts';
 
-/** Where a message floats: beside or above its thing, or at reading distance toward it. */
+/** Where a message floats: beside its thing while it waits, above it where it was dropped, or at reading distance toward it. */
 export type WordsWhere = 'beside' | 'above' | 'far' | 'shut way';
 
 export interface Message {
@@ -63,20 +63,60 @@ export function shutWay(world: World): { from: string; wants: string[] } | null 
   return act ? { from: act.from, wants: act.needs?.withWalker ?? [] } : null;
 }
 
-/** Where the words of a thing that waits to be taken float: above a thing that stands on top of its solid, beside one that hangs at its side, on the side free of the other things to take. */
-function takePlace(world: World, tool: ToolRow, text: string, others: readonly Vec3[]): { at: Vec3; floats: WordsWhere } {
+/** The points of a line of words that are held in sight: its two ends, its middle, and as many between as the line has letter heights. */
+export function linePoints(world: World, at: Vec3, eyes: Vec3, text: string): Vec3[] {
+  const half = lineLengthM(world, text) / 2;
+  const [dx, dz] = [at[0] - eyes[0], at[2] - eyes[2]];
+  const far = Math.hypot(dx, dz);
+  // The engine turns the line to the eyes about its middle: it lies across the way the eyes look at it.
+  const across = far > 0 ? [-dz / far, dx / far] : [1, 0];
+  const steps = Math.max(1, Math.ceil(half / letterHeightOf(world)));
+  return Array.from({ length: 2 * steps + 1 }, (_, i): Vec3 => { const out = ((i - steps) / steps) * half; return [at[0] + across[0] * out, at[1], at[2] + across[1] * out]; });
+}
+
+/**
+ * Where the words of a thing that waits to be taken float: beside it (kit/02-SUBJECT.md, The pick-up messages,
+ * first point; the lead's ruling of Dec 3, 2026, 4:31 AM MT), never above it. Beside is as the walker sees it
+ * from where he reads the words (./sight.ts, readFrom: messages.readDistanceM before the thing on the way in):
+ * the line lies across his line of sight, at the height where a hand takes the thing, its near end
+ * hands.build.wordsBesideM clear of the thing. The side is settled by this rule, in this order: the side on
+ * which fewer points of the line have a solid of the area or a thing that waits standing before them; then the
+ * side farther from the other things to take; then the walker's right.
+ */
+function takePlace(world: World, tool: ToolRow, text: string, waiting: readonly ToolRow[]): { at: Vec3; floats: WordsWhere } {
+  // The place hangs on the layout, the config and the words alone: it is worked out once for a world's sources and kept.
+  const kept = takePlaces.get(world.sources) ?? new Map<string, { at: Vec3; floats: WordsWhere }>();
+  takePlaces.set(world.sources, kept);
+  const key = JSON.stringify([tool.id, text, waiting.map((t) => t.id)]);
+  const had = kept.get(key);
+  if (had) return { at: [had.at[0], had.at[1], had.at[2]], floats: had.floats };
+  const made = takePlaceOf(world, tool, text, waiting);
+  kept.set(key, made);
+  return { at: [made.at[0], made.at[1], made.at[2]], floats: made.floats };
+}
+
+const takePlaces = new WeakMap<object, Map<string, { at: Vec3; floats: WordsWhere }>>();
+
+function takePlaceOf(world: World, tool: ToolRow, text: string, waiting: readonly ToolRow[]): { at: Vec3; floats: WordsWhere } {
   const n = buildOf(world);
-  const pose = foundPose(world, tool);
-  if (n.foundAt[tool.id] !== 'hook') return { at: [pose.p[0], topOfThing(world, tool, pose) + n.wordsAboveM, pose.p[2]], floats: 'above' };
-  // Beside: along the line that lies across the way the hook looks, so that the words stand to one side of the
-  // thing for a walker who stands before it. The side is the one farther from the other things to take.
-  const out = sizeOf(world, tool)[0] / 2 + n.wordsBesideM + lineLengthM(world, text) / 2;
-  const sides = [1, -1].map((side): Vec3 => {
-    const [x, z] = turned(side * out, 0, yawOf(pose.q));
-    return [pose.p[0] + x, pose.p[1], pose.p[2] + z];
+  const grip = gripPoint(world, tool, foundPose(world, tool));
+  const eyes = readFrom(world, tool);
+  const [dx, dz] = [grip[0] - eyes[0], grip[2] - eyes[2]];
+  const far = Math.hypot(dx, dz);
+  const across = far > 0 ? [-dz / far, dx / far] : [1, 0];
+  const out = foundRound(world, tool).radiusM + n.wordsBesideM + lineLengthM(world, text) / 2;
+  const others = waiting.filter((t) => t.id !== tool.id).map((t) => foundPose(world, t).p);
+  const sides = [1, -1].map((side) => {
+    const at: Vec3 = [grip[0] + side * out * across[0], grip[1], grip[2] + side * out * across[1]];
+    return {
+      at,
+      hidden: linePoints(world, at, eyes, text).filter((p) => before(world, tool, waiting, eyes, p).length > 0).length,
+      clear: Math.min(Infinity, ...others.map((o) => Math.hypot(o[0] - at[0], o[1] - at[1], o[2] - at[2]))),
+    };
   });
-  const clear = (p: Vec3) => Math.min(Infinity, ...others.map((o) => Math.hypot(o[0] - p[0], o[1] - p[1], o[2] - p[2])));
-  return { at: clear(sides[1]) > clear(sides[0]) ? sides[1] : sides[0], floats: 'beside' };
+  const [right, left] = sides;
+  const takesLeft = left.hidden !== right.hidden ? left.hidden < right.hidden : left.clear > right.clear;
+  return { at: takesLeft ? left.at : right.at, floats: 'beside' };
 }
 
 /**
@@ -100,7 +140,8 @@ export function wordsOf(world: World, table: Walker, things: Record<string, Thin
   const messages: Message[] = [];
   const far: Record<string, FarWords> = {};
   const was = (id: string) => before.find((m) => m.id === id);
-  const waiting = world.table.tools.filter((t) => table.tools[t.id] === 'found' && rows.some((r) => r.id === `${t.id}.take`));
+  // Every thing with words to take it, taken or not: the words of one do not move when a hand takes another.
+  const waiting = world.table.tools.filter((t) => rows.some((r) => r.id === `${t.id}.take`));
   // The lines that stand at reading distance are stacked, so that two never lie across each other.
   let lines = 0;
   const lineUp = (p: Vec3): Vec3 => { const at: Vec3 = [p[0], p[1] + lines * (letterHeightOf(world) + n.wordsLineGapM), p[2]]; lines += 1; return at; };
@@ -117,8 +158,7 @@ export function wordsOf(world: World, table: Walker, things: Record<string, Thin
 
     if (row.kind === 'take') {
       const shows = place === 'found';
-      const others = waiting.filter((t) => t.id !== tool.id).map((t) => foundPose(world, t).p);
-      const spot = takePlace(world, tool, text, others);
+      const spot = takePlace(world, tool, text, waiting);
       messages.push({ ...base, id: row.id, floats: spot.floats, at: spot.at, showing: shows, why: shows ? `the ${tool.name} waits to be taken` : `the ${tool.name} is taken` });
     } else if (row.kind === 'dropped') {
       const lies = place === 'down' && thing?.pose ? thing.pose : null;

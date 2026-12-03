@@ -22,7 +22,7 @@ import { shownFrameText, shownFrameTimer } from './frame-times.ts';
 import { hostLines, readHost } from './host.ts';
 import { fittedSize, windowBuffer } from './window.ts';
 import { attachDesktop, DesktopDevice, keyLines } from './desktop.ts';
-import { enterSession, HeadsetDevice } from './headset.ts';
+import { enterSession, HeadsetDevice, TURN_WORD, TURNS } from './headset.ts';
 import type { TickInputs } from '../walk/contract.ts';
 import { checkWritten, sceneByDefault, WorldRun, type WorldSeam, type WrittenInput } from './world.ts';
 
@@ -155,6 +155,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
         greyRight01: config.engine.standInGreyRight01,
         greyBack01: config.engine.standInGreyBack01,
         greyWater01: config.engine.standInGreyWater01,
+        rigGreyShare01: config.engine.standInRigGreyShare01,
         roundSides: config.engine.standInRoundSidesCount,
         words: wordsNumbers(config.engine),
       })
@@ -287,9 +288,13 @@ export async function startShowcase(o: StartOptions): Promise<void> {
   if (deviceAsked !== null && !DEVICES.includes(deviceAsked)) note(`device "${deviceAsked}" is not a device (${DEVICES.join(', ')}); ${mode === 'live' ? 'using "desktop".' : 'using none.'}`);
   // The headset, where the address asks for it (`device=headset`): its session is entered by enterHeadset(), and
   // what the session tracks makes the ticks. Nothing is drawn into the session yet (./headset.ts, the head comment).
+  // How the stick turns the walker: as walk.turn.headset has it, or the other way where the walker switched it
+  // on by the address (`turn=smooth`; walk.turn.smoothNote). A bad value is repaired, with a note.
+  const turnAsked = nearest(params.get(TURN_WORD), TURNS, config.walk.turn.headset);
+  if (turnAsked.repaired) note(`${TURN_WORD} "${params.get(TURN_WORD)}" is not a way to turn (${TURNS.join(', ')}); using "${turnAsked.value}".`);
   const headset = drawsWorld && deviceAsked === 'headset'
     ? new HeadsetDevice({
-        turn: config.walk.turn.headset,
+        turn: turnAsked.value,
         snapDegrees: config.walk.turn.snapDegrees,
         smoothDegreesPerSecond: config.walk.turn.smoothDegreesPerSecond,
         tickHz: config.clock.tickHz,
@@ -391,7 +396,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
           drawings: seam ? [...seam.drawings] : [],
           reachedBy: { world: 'scene=world', testscene: 'scene=testscene' },
           // The device whose mouse and keys make the ticks once it is used, and the lines of its keys.
-          device: desktop ? { name: 'desktop', used: desktop.touched, keys: keyLines() } : headset ? { name: 'headset', used: headset.touched, inSession: session !== null, frames: headset.frames, drawnInto: false } : null,
+          device: desktop ? { name: 'desktop', used: desktop.touched, keys: keyLines() } : headset ? { name: 'headset', used: headset.touched, inSession: session !== null, frames: headset.frames, drawnInto: false, turn: turnAsked.value, turnWord: `${TURN_WORD}=${TURNS.join('|')}` } : null,
           byDefault: { live: sceneByDefault('live', seam), autopilot: sceneByDefault('autopilot', seam), capture: sceneByDefault('capture', seam), probe: sceneByDefault('probe', seam) },
         },
         hashes: {

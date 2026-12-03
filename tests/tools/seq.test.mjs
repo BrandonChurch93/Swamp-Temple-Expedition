@@ -7,7 +7,7 @@ import { readConfig, rootPath } from '../../tools/lib/config.mjs';
 import { readToolState } from '../../tools/lib/record.mjs';
 import { roughCutNumbers } from '../../tools/lib/animatic-core.mjs';
 import { previewName } from '../../tools/lib/cut-core.mjs';
-import { blockoutPlan, diskFigure, encodeArgs, frameName, routeAreas, runOf, seqSettings, sharedFrames, takeFaults, takeFormatOf, walkTakeOf, worldFaults } from '../../tools/lib/seq-core.mjs';
+import { blockoutPlan, diskFigure, encodeArgs, motionPlan, motionSettings, frameName, routeAreas, runOf, seqSettings, sharedFrames, takeFaults, takeFormatOf, walkTakeOf, worldFaults } from '../../tools/lib/seq-core.mjs';
 
 const config = readConfig();
 const settings = seqSettings(config);
@@ -92,16 +92,33 @@ describe('a take', () => {
 
 describe('the plan of the preview of the blockout walk', () => {
   const count = Math.round(settings.secondsPerArea * settings.fps);
-  it('names the frames two runs share, where the walker enters the next area sooner than an area is given', () => {
-    // Three areas entered `count` frames apart share nothing; the second entered one frame sooner shares one frame with the first.
+  it('ends a part where the next area\'s part begins: no frame of the take twice, nothing padded, the shorter part named', () => {
     const ticks = (frame) => frame * settings.ticksPerFrame;
     const three = areas.slice(0, 3);
+    const framesOf = (plan) => plan.runs.flatMap((run) => Array.from({ length: run.count }, (_, k) => run.from + k));
+    // Three areas entered `count` frames apart: each gets the seconds asked, and nothing is short.
     const apart = blockoutPlan({ settings, areas: three, entries: three.map((a, i) => ({ unit: a.unit, tick: ticks(i * count) })) });
+    expect(apart.short).toEqual([]);
     expect(apart.shared).toEqual([]);
+    expect(apart.runs.map((r) => r.count)).toEqual([count, count, count]);
+    // The second entered one frame sooner: the first part ends there, one frame shorter, and is named.
     const near = blockoutPlan({ settings, areas: three, entries: three.map((a, i) => ({ unit: a.unit, tick: ticks(i === 1 ? count - 1 : i * count) })) });
-    expect(near.shared).toEqual([{ unit: three[0].unit, next: three[1].unit, frames: 1 }]);
-    // Two areas entered at one tick share the whole run, and no more than it.
+    expect(near.runs.map((r) => r.count)).toEqual([count - 1, count, count]);
+    expect(near.short).toEqual([{ unit: three[0].unit, next: three[1].unit, frames: count - 1, seconds: (count - 1) / settings.fps, askedSeconds: count / settings.fps }]);
+    expect(near.shared).toEqual([]);
+    expect(near.frames).toBe(3 * count - 1);
+    expect(near.seconds).toBe((3 * count - 1) / settings.fps);
+    // Every frame of the plan is one frame of the take, in the take's order, once.
+    const drawn = framesOf(near);
+    expect(new Set(drawn).size).toBe(drawn.length);
+    expect([...drawn].sort((a, b) => a - b)).toEqual(drawn);
+    // Two areas entered at one frame: the first has no frame left, is no run, and is named with 0 frames.
+    const same = blockoutPlan({ settings, areas: three, entries: three.map((a, i) => ({ unit: a.unit, tick: ticks(i === 0 ? 0 : (i - 1) * count) })) });
+    expect(same.runs.map((r) => r.unit)).toEqual([three[1].unit, three[2].unit]);
+    expect(same.short).toEqual([{ unit: three[0].unit, next: three[1].unit, frames: 0, seconds: 0, askedSeconds: count / settings.fps }]);
+    // What the plan is held to: frames that two runs would share are found where a plan is not made this way.
     expect(sharedFrames([{ unit: 'a', from: 5, count }, { unit: 'b', from: 5, count }])).toEqual([{ unit: 'a', next: 'b', frames: count }]);
+    expect(sharedFrames([{ unit: 'a', from: 0, count }, { unit: 'b', from: count - 1, count }])).toEqual([{ unit: 'a', next: 'b', frames: 1 }]);
     expect(sharedFrames([{ unit: 'a', from: 0, count }])).toEqual([]);
   });
   const entries = areas.map((a, i) => ({ unit: a.unit, tick: i * 1000 + 1 }));
@@ -130,6 +147,26 @@ describe('the plan of the preview of the blockout walk', () => {
     expect(() => blockoutPlan({ settings, areas, entries, takeFrames: 10 })).toThrow(/holds 10 frames/);
     expect(() => blockoutPlan({ settings, areas, entries: entries.map((e) => ({ ...e, tick: 1.5 })) })).toThrow(/no whole tick/);
     expect(() => blockoutPlan({ settings, areas, secondsPerArea: 0 })).toThrow(/less than one frame/);
+  });
+});
+
+describe('the plan of a motion clip', () => {
+  it('is one run: every frame of the take from its first to its last, with the areas the take enters beside it', () => {
+    const plan = motionPlan({ settings, entries: [{ unit: areas[0].unit, tick: 0 }, { unit: areas[1].unit, tick: 40 }], takeFrames: 597 });
+    expect(plan.runs).toEqual([{ unit: null, areas: [areas[0].unit, areas[1].unit], from: 0, count: 597 }]);
+    expect(plan.frames).toBe(597);
+    expect(plan.seconds).toBe(597 / settings.fps);
+    expect(plan.shared).toEqual([]);
+    expect(() => motionPlan({ settings, entries: [], takeFrames: null })).toThrow(/names no whole number of frames/);
+    expect(() => motionPlan({ settings, entries: [], takeFrames: 0 })).toThrow(/names no whole number of frames/);
+  });
+  it('takes the name of its file and of a trial from the config, and names what the config does not hold', () => {
+    expect(motionSettings(config)).toEqual({ pattern: config.export.files[config.tools.seq.motion.file], trialFile: config.tools.seq.motion.trialFile });
+    expect(previewName(motionSettings(config).pattern, '03')).toBe(config.export.files[config.tools.seq.motion.file].replace('<NN>', '03'));
+    let changed = copy(); delete changed.tools.seq.motion;
+    expect(() => motionSettings(changed)).toThrow(/tools\.seq\.motion\.file.*tools\.seq\.motion\.trialFile/);
+    changed = copy(); changed.tools.seq.motion.file = 'noSuchFile';
+    expect(() => motionSettings(changed)).toThrow(/tools\.seq\.motion\.file \(a key of export\.files\)/);
   });
 });
 
@@ -338,4 +375,75 @@ describe('npm run seq -- --blockout --walk <file> --check, on the built page', (
     expect(preview.status).not.toBe(0);
     expect(preview.stderr).toMatch(/--free-disk-gb is not taken for a preview/);
   }, 120000);
+});
+
+describe('npm run seq, a trial on the built page: from a take file to an encoded file', () => {
+  const scratch = rootPath('out', 'work', 'scratch', 'seq-trial-test');
+  const names = ['seq-test-blockout-trial', 'seq-test-motion-trial'];
+  // The two trials reach the page and are handed the figure of the disk rule; the refusals in words are handed none.
+  const enoughDisk = ['--free-disk-gb', String(config.work.freeDiskGb)];
+  const clear = () => { rmSync(scratch, { recursive: true, force: true }); for (const name of names) rmSync(rootPath(settings.folder, name), { recursive: true, force: true }); };
+  afterAll(clear);
+  const seq = (flags) => spawnSync(process.execPath, [rootPath('tools', 'seq.mjs'), ...flags], { cwd: rootPath(), encoding: 'utf8' });
+  // A take file made by code: the walker stands at the start for six frames, the hands apart. Its list of areas is this
+  // test's own: the first area from tick 0 and the second from frame 2, sooner than the part asked for (4 frames).
+  const asked = 4; const frames = 6; const second = 2;
+  const still = { tick: 0, head: { p: [0, 1.65, 0], q: [0, 0, 0, 1] }, hands: { main: { p: [0.22, 1.35, -0.3], q: [0, 0, 0, 1] }, other: { p: [-0.22, 1.35, -0.3], q: [0, 0, 0, 1] } }, grip: { main: false, other: false }, move: { forward: 0, right: 0, run: false }, turnDeg: 0 };
+  const write = async () => {
+    const { TAKE_FORMAT } = await import('../../src/walk/play.ts');
+    mkdirSync(scratch, { recursive: true });
+    const file = join(scratch, 'six.take.json');
+    writeFileSync(file, `${JSON.stringify({ record: { tool: 'walk' }, format: TAKE_FORMAT, list: 'made by tests/tools/seq.test.mjs', take: { preset: 'start', seed: config.seed, inputs: [still], frames }, areas: [{ unit: areas[0].unit, tick: 0 }, { unit: areas[1].unit, tick: second * settings.ticksPerFrame }] })}\n`);
+    return file;
+  };
+
+  it.skipIf(!hasDist)(`the blockout trial ends the first part where the second begins, draws each frame of the take once and encodes them${notRun}`, async () => {
+    const file = await write();
+    const folder = rootPath(settings.folder, names[0]);
+    const done = seq(['--blockout', '--walk', file, '--trial', '--name', names[0], '--seconds-per-area', String(asked / settings.fps), ...enoughDisk]);
+    if (done.status === 0) {
+      const record = JSON.parse(readFileSync(join(folder, 'record.json'), 'utf8'));
+      expect(record.frames.map((f) => f.frame)).toEqual([0, 1, 2, 3, 4, 5]);
+      expect(record.frames.map((f) => f.unit)).toEqual([areas[0].unit, areas[0].unit, areas[1].unit, areas[1].unit, areas[1].unit, areas[1].unit]);
+      expect(record.framesSeenTwice).toEqual([]);
+      expect(record.shorterParts).toEqual([{ unit: areas[0].unit, next: areas[1].unit, frames: second, seconds: second / settings.fps, askedSeconds: asked / settings.fps }]);
+      expect(record.preview.measured).toMatchObject({ frames, width: settings.width, height: settings.height });
+      expect(record.preview.file).toBe(`${settings.folder}/${names[0]}/${settings.trialFile}`);
+      expect(existsSync(rootPath(record.preview.file))).toBe(true);
+      expect(record.trial.areasDrawn).toEqual([areas[0].unit, areas[1].unit]);
+      expect(done.stdout).toMatch(new RegExp(`NOTE: ${areas[0].unit} is given ${second / settings.fps} s, not ${asked / settings.fps}: the walker enters ${areas[1].unit} then, and no frame of the take is drawn twice\\.`));
+    } else {
+      expect(done.stderr).toMatch(/the preset "start" is not built/);
+      expect(existsSync(join(folder, 'record.json'))).toBe(false);
+    }
+  }, 240000);
+
+  it.skipIf(!hasDist)(`the motion trial draws the whole take, first frame to last, under the trial's name; a motion clip without its number, and a number with a trial, are refused${notRun}`, async () => {
+    const file = await write();
+    const folder = rootPath(settings.folder, names[1]);
+    const done = seq(['--motion', '--walk', file, '--trial', '--name', names[1], ...enoughDisk]);
+    if (done.status === 0) {
+      const record = JSON.parse(readFileSync(join(folder, 'record.json'), 'utf8'));
+      expect(record.frames.map((f) => f.frame)).toEqual([0, 1, 2, 3, 4, 5]);
+      expect(record.preview.measured).toMatchObject({ frames, width: settings.width, height: settings.height });
+      expect(record.preview.file).toBe(`${settings.folder}/${names[1]}/${motionSettings(config).trialFile}`);
+      expect(record.preview.plan.areasEntered).toEqual([areas[0].unit, areas[1].unit]);
+      expect(record.trial.is).toMatch(/no preview/);
+      expect(record.tier).toBe(settings.tier);
+    } else {
+      expect(done.stderr).toMatch(/the preset "start" is not built/);
+    }
+    const bare = seq(['--motion', '--walk', file]);
+    expect(bare.status).not.toBe(0);
+    expect(bare.stderr).toMatch(/give the number of the preview/);
+    const both = seq(['--motion', '--walk', file, '--trial', '--number', '03']);
+    expect(both.status).not.toBe(0);
+    expect(both.stderr).toMatch(/a trial takes no number/);
+    const named = seq(['--motion', '--walk', file, '--number', '03', '--name', names[1]]);
+    expect(named.status).not.toBe(0);
+    expect(named.stderr).toMatch(/--name names the folder of a run of frames or of a trial/);
+    const handed = seq(['--motion', '--walk', file, '--number', '03', ...enoughDisk]);
+    expect(handed.status).not.toBe(0);
+    expect(handed.stderr).toMatch(/--free-disk-gb is not taken for a preview/);
+  }, 240000);
 });
