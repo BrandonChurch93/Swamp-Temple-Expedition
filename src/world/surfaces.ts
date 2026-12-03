@@ -149,6 +149,13 @@ if (uSfOn > 0.5 && uLookPlain < 0.5) {
   diffuseColor.rgb = sfAlbedo;
   roughnessFactor = sfRough;
 }
+#ifdef USE_COLOR
+else {
+  // A model's vertex colour is the look's masks, never a colour: where the surface is not drawn (the light view,
+  // a stand-in's grey) the one colour of the material stands, untinted by them.
+  diffuseColor.rgb = diffuse;
+}
+#endif
 `;
 
 // What stands in the water is seen a hand's depth into it and no deeper: its light is lost with the length of the way under the surface.
@@ -188,6 +195,12 @@ export function surfaceMaterial(name: string | null, look: LookNumbers, facts: S
     numbers = s.byName[name];
   }
   const n = numbers;
+  if (n) {
+    // A metal mirrors what stands around it in its own colour; a flame gives its colour as light, and nothing else does.
+    material.metalness = n.metal01;
+    material.emissive = colourOf(n.colour);
+    material.emissiveIntensity = n.glow;
+  }
   const uniforms: Record<string, { value: unknown }> = {
     ...facts.pass,
     uSfOn: { value: n ? 1 : 0 },

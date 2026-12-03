@@ -28,9 +28,34 @@ describe('a surface of the look', () => {
     for (const name of names) {
       const m = surfaceMaterial(name, look, facts, 'attribute');
       expect(m.name).toBe(name);
-      expect(m.metalness).toBe(0);
     }
     expect(() => surfaceMaterial('a surface the look file lacks', look, facts, 'attribute')).toThrow(/has no surface "a surface the look file lacks"/);
+  });
+
+  it('is as much a metal as the look file says, and gives light by itself only where it is a flame or a firefly', () => {
+    let metals = 0;
+    let lit = 0;
+    for (const name of names) {
+      const numbers = look.surfaces.byName[name];
+      const m = surfaceMaterial(name, look, facts, 'attribute');
+      expect(m.metalness).toBe(numbers.metal01);
+      expect(m.emissiveIntensity).toBe(numbers.glow);
+      if (numbers.metal01 > 0) metals += 1;
+      if (numbers.glow > 0) {
+        lit += 1;
+        // Nothing in this world glows by itself except a flame and a firefly (the kit's rule).
+        expect(name).toMatch(/flame|firefly/);
+        expect([m.emissive.r, m.emissive.g, m.emissive.b]).toEqual([...numbers.colour]);
+      } else {
+        expect(m.emissiveIntensity).toBe(0);
+      }
+    }
+    expect(metals).toBeGreaterThan(0);
+    expect(lit).toBeGreaterThan(0);
+    // A stand-in with no surface is no metal and gives no light.
+    const plain = surfaceMaterial(null, look, facts, 'attribute');
+    expect(plain.metalness).toBe(0);
+    expect(plain.emissive.getHex()).toBe(0);
   });
 
   it('gives a stand-in without a surface the one grey of the look file', () => {

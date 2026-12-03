@@ -57,6 +57,8 @@ export interface LookNumbers {
 /** One surface, by the name of its material: its two colours, its grain, its relief, its seams, and what grows on it. */
 export interface SurfaceNumbers {
   colour: Triple; darkColour: Triple; roughness01: number; grainM: readonly [number, number]; furrow01: number; reliefM: number; seamM: number; moss01: number; lichen01: number;
+  /** How much of a metal it is, and the light it gives by itself (0 for everything but a flame and a firefly). */
+  metal01: number; glow: number;
 }
 
 const isRecord = (v: unknown): v is Record<string, unknown> => v !== null && typeof v === 'object' && !Array.isArray(v);
@@ -172,7 +174,7 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
     const s = byName.child(name);
     return {
       colour: s.triple('colour'), darkColour: s.triple('darkColour'), roughness01: s.number('roughness01'), grainM: s.pair('grainM'), furrow01: s.number('furrow01'),
-      reliefM: s.number('reliefM'), seamM: s.number('seamM'), moss01: s.number('moss01'), lichen01: s.number('lichen01'),
+      reliefM: s.number('reliefM'), seamM: s.number('seamM'), moss01: s.number('moss01'), lichen01: s.number('lichen01'), metal01: s.number('metal01'), glow: s.number('glow'),
     };
   };
   const whole = (r: Reader, key: string, least: number): number => {

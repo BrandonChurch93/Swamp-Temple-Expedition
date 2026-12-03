@@ -157,6 +157,13 @@ describe('the sheets of a dressed model', () => {
     expect(body.indexOf('sfHm *= sfMoss;')).toBeLessThan(body.indexOf('normal = sfBump('));
     expect(body.indexOf('diffuseColor.rgb = sfAlbedo;')).toBeGreaterThan(body.indexOf('float sfWet'));
   });
+
+  it('never tint a surface with a model\'s masks: where the surface is not drawn, as in the light view, the material\'s one colour stands', () => {
+    const shader = { uniforms: {}, vertexShader: '#include <common>\n#include <project_vertex>', fragmentShader: '#include <common>\n#include <normal_fragment_maps>\n#include <opaque_fragment>' };
+    surface(bark).onBeforeCompile(shader as never, null as never);
+    const body = shader.fragmentShader;
+    expect(body).toMatch(/roughnessFactor = sfRough;\s*\}\s*#ifdef USE_COLOR\s*else \{[^}]*diffuseColor\.rgb = diffuse;\s*\}\s*#endif/);
+  });
 });
 
 describe('the look the page is handed, and the sheets', () => {
