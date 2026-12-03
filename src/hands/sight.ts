@@ -7,7 +7,7 @@ import type { Vec3, World } from '../walk/contract.ts';
 import { turned } from '../walk/geometry.ts';
 import type { LayoutSolid } from '../walk/sources.ts';
 import type { ToolRow } from '../walk/types.ts';
-import { foundPose, gripPoint, sizeOf, solidOf, topOfThing } from './places.ts';
+import { areaOf, foundPose, gripPoint, postHook, sizeOf, solidOf, topOfThing } from './places.ts';
 import { buildOf } from './numbers.ts';
 
 /** An upright round: its middle on the plan, its radius, and its lowest and highest point. */
@@ -72,11 +72,19 @@ export function insideSolid(from: Vec3, to: Vec3, solid: LayoutSolid): [number, 
   return insideBox(from, to, solid.centre, size, solid.turn_y_deg ?? 0);
 }
 
-/** What stands on the way from the eyes to a point: the names of the solids of the thing's area and of the things that wait there. Empty: the point is in clear sight. */
+/** How `before` names the hook a thing hangs on where it waits. */
+export const hookName = (tool: ToolRow): string => `the hook of the ${tool.name}`;
+
+/** What stands on the way from the eyes to a point: the names of the solids of the thing's area, of the things that wait there and of the hooks they hang on. Empty: the point is in clear sight. */
 export function before(world: World, tool: ToolRow, waiting: readonly ToolRow[], eyes: Vec3, point: Vec3): string[] {
   const names: string[] = [];
   for (const solid of solidOf(world, tool)?.area.solids ?? []) if (insideSolid(eyes, point, solid)) names.push(solid.name);
   for (const other of waiting) if (insideRound(eyes, point, foundRound(world, other))) names.push(other.name);
+  // The hook a thing of the area hangs on stays on its post when the thing is taken: it hides as a solid does.
+  for (const other of world.table.tools) {
+    const hook = areaOf(world, other) === areaOf(world, tool) ? postHook(world, other) : null;
+    if (hook && insideBox(eyes, point, hook.centre, hook.size, hook.turnYDeg)) names.push(hookName(other));
+  }
   return names;
 }
 
