@@ -3,14 +3,43 @@
 // Every id in a row is looked up here in the config or in a world file, and a missing one fails loudly:
 // a row never carries a number, a name or words of its own where a source has them.
 import type {
-  ActRow, AreaRows, BeatRow, BedRow, FreeRow, HandRow, Input, MechanismRow, MessageKind, MessageRow, Needs, NoEventRow, OpenMark, SetBackRow, StateRow,
+  ActRow, AreaRows, BeatRow, BedRow, FreeRow, HandRow, Input, MechanismRow, Meets, MessageKind, MessageRow, Needs, NoEventRow, OpenMark, SetBackRow, StateRow,
   ToolPlace, ToolRow, WalkTable,
 } from './types.ts';
 import type { BigCreature, LayoutArea, LayoutSolid, MessageItem, WalkSources } from './sources.ts';
 import { AREAS } from './areas/index.ts';
 import { everywhere } from './everywhere.ts';
 
-function fail(message: string): never {
+/**
+ * The times the config gives a row of the table (addendum 006, rule 11), each with the thing or the creature it
+ * belongs to: the seconds within which the swarm has gathered at a thing held up, the least seconds between two
+ * taps on it, and the seconds a creature stands off. `strict` fails in words on one that is no number above zero.
+ */
+export interface ConfigTimes {
+  within: { thing: string; seconds: number }[];
+  leastGap: { thing: string; seconds: number }[];
+  lasts: { creature: string; seconds: number }[];
+}
+
+export function timesOf(config: WalkSources['config'], strict = false): ConfigTimes {
+  const out: ConfigTimes = { within: [], leastGap: [], lasts: [] };
+  const good = (value: unknown, path: string): value is number => {
+    if (value === undefined) return false;
+    if (typeof value === 'number' && Number.isFinite(value) && value > 0) return true;
+    return strict ? fail(`\`${path}\` of the config is ${JSON.stringify(value)}, no number of seconds above zero.`) : true;
+  };
+  for (const [thing, item] of Object.entries(config.hands.items)) {
+    if (good(item.swarmGatherSeconds, `hands.items.${thing}.swarmGatherSeconds`)) out.within.push({ thing, seconds: item.swarmGatherSeconds });
+    if (good(item.mothTapLeastGapSeconds, `hands.items.${thing}.mothTapLeastGapSeconds`)) out.leastGap.push({ thing, seconds: item.mothTapLeastGapSeconds });
+  }
+  for (const [creature, c] of Object.entries(config.creatures)) {
+    if (Array.isArray(c) || typeof c === 'string') continue;
+    if (good(c.standOffSeconds, `creatures.${creature}.standOffSeconds`)) out.lasts.push({ creature, seconds: c.standOffSeconds });
+  }
+  return out;
+}
+
+export function fail(message: string): never {
   throw new Error(`The walk's table: ${message}`);
 }
 
@@ -252,14 +281,23 @@ export class AreaBuilder {
   }
 
   /** A beat of a creature with a unit of its own: the line of its `does`, looked up by the words it starts with. */
-  beat(creature: string, starts: string, on: ActRow | string, open?: OpenMark): BeatRow {
+  beat(creature: string, starts: string, on: ActRow | string, open?: OpenMark, lastsSeconds?: number): BeatRow {
     const c = this.t.src.config.creatures[creature] as BigCreature | undefined;
     if (!c || Array.isArray(c) || typeof c === 'string') fail(`\`${creature}\` is no creature of the config.`);
     const lines = c.does.filter((line) => line.startsWith(starts));
     if (lines.length !== 1) fail(`\`${creature}\` has ${lines.length} lines in its \`does\` that start with "${starts}".`);
     const does = c.does.indexOf(lines[0]);
     const words = lines[0];
-    return this.pushBeat({ creature, does, words, area: this.rows.area, on: typeof on === 'string' ? { state: on } : { act: on.id }, ...(open ? { open } : {}) });
+    return this.pushBeat({
+      creature, does, words, area: this.rows.area, on: typeof on === 'string' ? { state: on } : { act: on.id },
+      ...(lastsSeconds === undefined ? {} : { lastsSeconds }), ...(open ? { open } : {}),
+    });
+  }
+
+  /** The seconds a creature stands off, as the config has them for it. */
+  standOffSeconds(creature: string): number {
+    const found = this.t.times().lasts.find((x) => x.creature === creature);
+    return found ? found.seconds : fail(`\`${creature}\` has no \`standOffSeconds\` in the config.`);
   }
 
   /** A beat of the small life: one of creatures.small, by its name there. */
@@ -331,11 +369,16 @@ export class TableBuilder {
   }
 
   /** An input of the hands and a thing, with its cues. */
-  hand(verb: string, thing: string, what: string, cues: string[], meets: [what: string, cue: string][] = []): void {
+  hand(verb: string, thing: string, what: string, cues: string[], meets: [what: string, cue: string, times?: Pick<Meets, 'withinSeconds' | 'leastGapSeconds'>][] = []): void {
     this.handRows.push({
       verb, thing: this.tool(thing), what, cues: cues.map((n) => this.cue(n)),
-      ...(meets.length ? { meets: meets.map(([w, c]) => ({ what: w, cue: this.cue(c) })) } : {}),
+      ...(meets.length ? { meets: meets.map(([w, c, times]) => ({ what: w, cue: this.cue(c), ...(times ?? {}) })) } : {}),
     });
+  }
+
+  /** The times the config gives the rows, each a number above zero: a table is not made from a config that lacks one. */
+  times(): ConfigTimes {
+    return timesOf(this.src.config, true);
   }
 
   /** A cue that no act and no event sets off, by its name in the sound list, with the reason. */

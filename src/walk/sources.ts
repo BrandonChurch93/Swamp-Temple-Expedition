@@ -18,9 +18,17 @@ export interface InventoryCreature { name: string }
 export interface WorldInventory { areas: { id: string; name: string }[]; mechanisms: InventoryMechanism[]; creatures: InventoryCreature[] }
 
 export interface MessageItem { thing: string; take?: string; dropped: string; leftBehind?: string; returnsTo: string }
-export interface HandsItem { name: string; hand: string; ridesAt: string; mustCarry: boolean }
+export interface HandsItem {
+  name: string; hand: string; ridesAt: string; mustCarry: boolean;
+  /** The lantern's: the seconds within which the swarm has gathered at its glass, and the least seconds between two taps of a moth on it. */
+  swarmGatherSeconds?: number; mothTapLeastGapSeconds?: number;
+}
 export interface DangerCause { what: string; unit: string; cue: string }
-export interface BigCreature { name: string; unit: string; area: string; does: string[]; hitsToFall: string }
+export interface BigCreature {
+  name: string; unit: string; area: string; does: string[]; hitsToFall: string;
+  /** The spider's: the seconds it stands off between a strike and its next rear. */
+  standOffSeconds?: number;
+}
 export interface SmallCreature { name: string; area: string; does: string }
 
 /** The numbers of walk.build in the config: the unit of each is in its name. */
