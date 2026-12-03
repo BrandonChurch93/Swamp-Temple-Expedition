@@ -8,7 +8,7 @@
 // walk.build.escapeWaterStandingTimes times the room's time (./timing.ts), and a room's time is a part of the time
 // the whole way out takes at walk.wadeSpeedMps. So within that many times the whole way's time, by the layout's
 // path of the last area, he is set back at every one of its points.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { resolve } from 'node:path';
 import type { World, WorldState } from './contract.ts';
 import { awayFrom, moveToward } from './drive.ts';
@@ -16,6 +16,10 @@ import { topOf } from './geometry.ts';
 import { readWalkSources } from './sources-node.ts';
 import { makeState, makeWorld, movingOf, setBackPresets, stepState, stillInputs } from './state.ts';
 import { gatherSystems } from './systems.ts';
+import { SLOW_TEST_MS } from './testworld.ts';
+
+// No test of this file fails by the machine's time alone (./testworld.ts): it steps the site tick by tick.
+vi.setConfig({ testTimeout: SLOW_TEST_MS, hookTimeout: SLOW_TEST_MS });
 
 const sources = readWalkSources(resolve(__dirname, '..', '..'));
 const cfg = sources.config;
@@ -52,13 +56,13 @@ describe('a walker who waits on the way out', () => {
     expect(boundTicks()).toBeGreaterThan(0);
   });
 
-  it('is set back on the site at every set-back point of the way out where he stands still: the water rises there in the state the row puts him back to', { timeout: 300000 }, () => {
+  it('is set back on the site at every set-back point of the way out where he stands still: the water rises there in the state the row puts him back to', { timeout: SLOW_TEST_MS }, () => {
     const bound = boundTicks();
     const never = points.map((p) => ({ state: p.row.to, row: p.row.id, tick: caughtAt(site, p.name, p.row.id, bound) })).filter((x) => x.tick < 0);
     expect(never.map((x) => `\`${x.state}\`: a walker who stands there is not set back by "${x.row}" within ${bound} ticks`)).toEqual([]);
   });
 
-  it('a broken copy: on a world with no system no water rises, and he is set back at none of them', { timeout: 300000 }, () => {
+  it('a broken copy: on a world with no system no water rises, and he is set back at none of them', { timeout: SLOW_TEST_MS }, () => {
     const alone = makeWorld(sources, []);
     const bound = boundTicks();
     for (const p of points) expect(caughtAt(alone, p.name, p.row.id, bound), p.row.to).toBe(-1);
@@ -115,7 +119,7 @@ describe('a walker who waited at the altar and then keeps going down the steps',
     expect(Math.min(...stretch.map((p) => p[1]))).toBeLessThan(stretch[0][1] - below);
   });
 
-  it('is not set back on the site; the water never falls; and his eyes stay walk.build.escapeWaterHeldBelowEyesM or more over it all the way to the next room\'s point', { timeout: 300000 }, () => {
+  it('is not set back on the site; the water never falls; and his eyes stay walk.build.escapeWaterHeldBelowEyesM or more over it all the way to the next room\'s point', { timeout: SLOW_TEST_MS }, () => {
     const shown = waitsAndGoes(site);
     // The water rises while he waits, up to the ceiling: he has waited, and not for the whole bound.
     expect(shown.waited).toBeGreaterThan(0);
