@@ -252,15 +252,22 @@ export async function buy({ calls, config, cues, ports, row = 1 }) {
   return out;
 }
 
-// A dry run: no call, no read, no row. One line of facts for every call a plan would make.
-export function dryRun({ calls, config, cues, startTotal = 0, row = 1 }) {
+// A dry run: no call, no read of the service, no row. One line of facts for every call of a plan.
+// `rows` are the rows of the ledger as they stand: a take the ledger holds as kept is not bought
+// twice, so a run would be charged nothing for it, and the dry run counts it so. What it prints is
+// what a run started now would add to the ledger at the planned credits.
+export function dryRun({ calls, config, cues, rows = [], startTotal = runningTotal(rows), row = 1 }) {
   const lim = limitFor(config, row);
   let total = startTotal;
   return calls.map((c, i) => {
-    total += c.planned;
+    const keptAlready = rows.some((r) => r.cue_file === c.take && r.outcome === OUTCOME.kept);
+    const off = cues.cues.find((q) => q.id === c.id);
+    const refusedRow = off && notBought(off) ? notBoughtWords(off) : null;
+    const plannedNow = keptAlready || refusedRow ? 0 : c.planned;
+    total += plannedNow;
     return {
       n: i + 1, kind: c.kind, take: c.take, model: c.model, text: c.text, characters: c.text.length,
-      seconds: c.seconds, loop: c.loop, planned: c.planned, totalAfter: total,
+      seconds: c.seconds, loop: c.loop, planned: c.planned, plannedNow, keptAlready, notBought: refusedRow, totalAfter: total,
       underLimit: lim.refusal ? false : total <= lim.limit, limit: lim.limit ?? null,
       faults: textFaults(c, config, cues),
       promptInfluence: c.promptInfluence ?? null,

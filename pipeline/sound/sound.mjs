@@ -22,8 +22,8 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { readConfig, readFlags, rootPath, mountainTime } from '../../tools/lib/config.mjs';
-import { FACTS, bracketCalls, cueOf, limitFor, listTotals, modelTestCalls, readCues, testListCalls } from './lib/plan.mjs';
-import { fileLedger, ledgerFaults, runningTotal } from './lib/ledger.mjs';
+import { FACTS, bracketCalls, cueOf, limitFor, listTotals, modelTestCalls, notBoughtCues, readCues, testListCalls } from './lib/plan.mjs';
+import { OUTCOME, fileLedger, ledgerFaults, runningTotal } from './lib/ledger.mjs';
 import { readPrompts, promptText } from './lib/prompts.mjs';
 import { buy, dryRun } from './lib/buy.mjs';
 import { writeTake } from './lib/wav.mjs';
@@ -264,11 +264,31 @@ async function causeCommand(flags, config, cues, prompts) {
   return undefined;
 }
 
+// The sound test by part: what the plan holds, what the ledger says was charged for its kept takes,
+// and what a run started now would still add at the planned credits. All counted here, by code.
+export function partLines(calls, rows) {
+  const parts = [['the model test, with the price test', (c) => c.kind === 'price' || c.kind === 'model'], ['the bracket test', (c) => c.kind === 'bracket'], ['the test list', (c) => c.kind === 'list']];
+  const keptRow = (c) => rows.find((r) => r.cue_file === c.take && r.outcome === OUTCOME.kept);
+  const out = ['The sound test by part, as the plan and the ledger stand now:'];
+  let all = { planned: 0, charged: 0, left: 0 };
+  for (const [name, has] of parts) {
+    const of = calls.filter(has);
+    const kept = of.filter(keptRow);
+    const planned = of.reduce((t, c) => t + c.planned, 0);
+    const charged = kept.reduce((t, c) => t + Number(keptRow(c).charged_credits), 0);
+    const left = of.filter((c) => !keptRow(c)).reduce((t, c) => t + c.planned, 0);
+    all = { planned: all.planned + planned, charged: all.charged + charged, left: all.left + left };
+    out.push(`- ${name}: ${of.length} calls planned at ${planned} credits; ${kept.length} kept, charged ${charged}; ${of.length - kept.length} not yet made, ${left} planned credits.`);
+  }
+  out.push(`- all of it: planned ${all.planned}; charged for what is kept ${all.charged}; not yet made ${all.left} planned credits.`);
+  return out;
+}
+
 function printDryRun(kind, config, cues, prompts) {
   const ledger = fileLedger(rootPath(LEDGER_PATH)).read();
   const start = runningTotal(ledger);
   const calls = callsOf(kind, config, cues, prompts);
-  const lines = dryRun({ calls, config, cues, startTotal: start });
+  const lines = dryRun({ calls, config, cues, rows: ledger });
   const lim = limitFor(config, 1);
   const out = [];
   out.push(`DRY RUN of "${kind}": no call is made, nothing is charged, no row is written. ${mountainTime(new Date())}.`);
@@ -282,20 +302,26 @@ function printDryRun(kind, config, cues, prompts) {
     out.push(`   loop switch: ${l.seconds === null ? 'none (a speech model has no loop switch)' : l.loop ? 'on' : 'off'}`);
     if (l.promptInfluence !== null) out.push(`   prompt_influence: ${l.promptInfluence}`);
     out.push(`   planned credits: ${l.planned}`);
+    if (l.keptAlready) out.push('   KEPT ALREADY: the ledger has its row; it is not bought twice, and a run now would be charged nothing for it');
+    if (l.notBought) out.push(`   NOT BOUGHT: ${l.notBought}`);
     out.push(`   running total after it: ${l.totalAfter}${l.underLimit ? '' : '  (WOULD PASS THE LIMIT: not made)'}`);
     if (l.faults.length) out.push(`   FAULT, no call would be made with this text: ${l.faults.join('; ')}`);
     if (l.kind === 'list') out.push(`   NOT BOUGHT: ${FACTS.testListHold}`);
   }
-  const planned = lines.reduce((t, l) => t + l.planned, 0);
+  const plannedNow = lines.reduce((t, l) => t + l.plannedNow, 0);
+  const keptLines = lines.filter((l) => l.keptAlready);
   out.push('');
-  out.push(`${lines.length} calls, ${planned} planned credits; the running total would end at ${start + planned}${lim.refusal ? '' : ` of ${lim.limit}`}.`);
+  out.push(`${lines.length} calls in this plan; ${keptLines.length} of them kept already and not bought twice; ${lines.length - keptLines.length} would be asked for, at ${plannedNow} planned credits; the running total would go from ${start} to ${start + plannedNow}${lim.refusal ? '' : ` of ${lim.limit}`}.`);
   const faulty = lines.filter((l) => l.faults.length).length;
   out.push(faulty ? `${faulty} text(s) have a fault and would be refused.` : 'No text has a fault.');
   if (kind === 'all') {
     const t = listTotals(cues);
     const st = config.elevenlabs.soundTest.credits;
     out.push(`The sound test as planned: model test ${st.modelTest}, bracket test ${st.bracketTest}, test list ${st.list}: ${st.modelTest + st.bracketTest + st.list} (elevenlabs.soundTest.credits.planned is ${st.planned}).`);
-    out.push(`The whole sound list at the stated price: ${t.cues} cues, ${t.files} files, ${t.credits} credits; equal to the list's own totals: ${t.equal ? 'yes' : 'NO'}.`);
+    out.push(...partLines(calls, ledger));
+    out.push(`The whole sound list at the stated price: ${t.cues} cues, ${t.files} files, ${t.credits} credits; equal to the list's own totals: ${t.equal ? 'yes' : 'NO'}; equal to elevenlabs.list: ${t.cues === config.elevenlabs.list.cues && t.files === config.elevenlabs.list.files && t.credits === config.elevenlabs.list.firstPassCredits ? 'yes' : 'NO'}.`);
+    const off = notBoughtCues(cues);
+    out.push(`Of these the list marks as not bought (its row's description opens with "${FACTS.notBoughtMark}"): ${off.map((c) => c.id).join(', ') || 'none'}: ${off.reduce((n, c) => n + c.files, 0)} files and ${off.reduce((n, c) => n + c.credits_total, 0)} credits that stay unspent. They get no file and no row in the ledger, and a buying run refuses each.`);
   }
   const text = out.join('\n');
   console.log(text);
