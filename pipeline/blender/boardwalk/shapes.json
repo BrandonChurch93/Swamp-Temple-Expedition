@@ -670,7 +670,12 @@
   "mossAtTrunk": 0.8,
   "mossAtTrunkM": 0.9,
   "mossAtTrunkNote": "Moss on a vine where it meets its trunk: the red of the mask at the trunk, falling to nothing over mossAtTrunkM of vine.",
-  "chipTileM": 0.1
+  "chipTileM": 0.3,
+  "chipThickShare": [
+   0.05,
+   0.11
+  ],
+  "chipNote": "chipThickShare: how thick a chip is, as a share of its length (a thin sliver, as LOOK has them lying on the planks; take 32, before it 0.12 to 0.25 and a tile of 0.1 m, which read as striped blocks). Working numbers of the bake, set by eye beside LOOK."
  },
  "reeds": {
   "clumpsPerTrunk": [

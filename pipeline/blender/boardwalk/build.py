@@ -434,7 +434,7 @@ def curtain(s, part, rng, trees):
             r5 = rng_for(s['name'] + ':chips')
             for k in range(Cu['chips']):
                 o = Vector((c.x + r5.uniform(-0.6, 0.6), DECK_Y + 0.004, c.z - r5.uniform(0.0, Cu['chipsUpToM']))); ya = r5.uniform(0, math.pi); ca = Vector((math.cos(ya), 0, math.sin(ya))); cb = Vector((-ca.z, 0, ca.x))
-                ln = r5.uniform(*Cu['chipM']); wd = ln * r5.uniform(0.35, 0.6); th = ln * r5.uniform(0.12, 0.25); tip = r5.uniform(0.2, 0.8)
+                ln = r5.uniform(*Cu['chipM']); wd = ln * r5.uniform(0.35, 0.6); th = ln * r5.uniform(*Cu['chipThickShare']); tip = r5.uniform(0.2, 0.8)
                 def chip(u, v, w, o=o, ca=ca, cb=cb, ln=ln, wd=wd, th=th, tip=tip):
                     taper = 1 - tip * u
                     return tuple(o + ca * ((u - 0.5) * ln) + cb * ((v - 0.5) * wd * taper) + Vector((0, w * th * taper, 0)))
