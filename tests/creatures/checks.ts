@@ -4,7 +4,7 @@
 import type { DrawList } from '../../src/core/draw.ts';
 import type { Quat, Shape, TickEvent, Vec3, World } from '../../src/walk/contract.ts';
 import { bottomOf, gapOrDepth, topOf } from '../../src/walk/geometry.ts';
-import { add, bodyTurn, dist, distFlat, dot, len, mix3, quatTimes, sub, turned } from '../../src/creatures/math.ts';
+import { add, bodyTurn, dist, distFlat, dot, facing, len, mix3, quatTimes, sub, turned } from '../../src/creatures/math.ts';
 import { alligatorNumbers, bedUnder, eyesOf, onLine, piecesOf, type Animal } from '../../src/creatures/alligator/rig.ts';
 import { SPIDER_PARTS, drawing as spiderDrawing } from '../../src/creatures/spider/draw.ts';
 import { CORNERS, PAIRS, SIDES, bodyPieces, carryAt, fangsOf, floorUnder, holdTicks, homeOf, spiderNumbers, spiderPose, type SpiderPose, type SpiderSlot } from '../../src/creatures/spider/rig.ts';
@@ -359,6 +359,46 @@ export function buckleFaults(world: World, ticks: readonly SpiderTick[], poseOf:
 
 /** How far from its place under the body a foot that plants again may be set down, in metres: the rounding of a sum, the checks' own. */
 const PLACE_M = 1e-9;
+
+/**
+ * A foot stumbles on a hit (kit/03-METHOD.md, The creatures, point 5 of the list: bend, buckle and stumble on a hit,
+ * not a rigid shove). In each hurt that is seen from its first tick: one foot, and one only, leaves the floor at
+ * the tick of the hit and steps back, the way the body is thrown; no two feet begin a step at one tick of the hurt;
+ * and at the tick the hurt ends that foot stands at its place under the body again. `backMm` is the longest such
+ * step back.
+ */
+export function stumbleFaults(world: World, ticks: readonly SpiderTick[]): { faults: string[]; hurts: number; backMm: number } {
+  const n = spiderNumbers(world);
+  const faults: string[] = [];
+  let hurts = 0;
+  let backMm = 0;
+  let first = 0;
+  for (let i = 1; i <= ticks.length; i += 1) {
+    if (i < ticks.length && ticks[i].spider.action === ticks[first].spider.action && ticks[i].spider.since === ticks[first].spider.since && ticks[i].tick === ticks[i - 1].tick + 1) continue;
+    const hurt = ticks.slice(first, i);
+    first = i;
+    if (hurt[0].spider.action !== 'hurt' || hurt[0].tick !== hurt[0].spider.since || hurt.length < n.hurtTicks) continue;
+    hurts += 1;
+    const name = `the hurt of ticks ${hurt[0].tick} to ${hurt.at(-1)!.tick}`;
+    for (const t of hurt) if (t.spider.feet.filter((f) => f.began === t.tick).length > 1) faults.push(`${name}: two feet begin a step at one tick (${t.tick})`);
+    const steps = hurt[0].spider.feet.flatMap((f, leg) => (f.began === hurt[0].tick ? [leg] : []));
+    if (steps.length !== 1) {
+      if (steps.length === 0) faults.push(`${name}: no foot leaves the floor as the body is thrown, the spider does not stumble`);
+      continue;
+    }
+    const leg = steps[0];
+    const foot = hurt[0].spider.feet[leg];
+    const back = -dot(sub(foot.to, foot.from), facing(hurt[0].spider.body.yawDeg));
+    backMm = Math.max(backMm, back * MM);
+    if (back <= GIVEN_M) faults.push(`${name}: the foot of leg ${leg} steps ${(back * MM).toFixed(0)} mm back, not the way the body is thrown`);
+    const after = i < ticks.length && ticks[i].tick === hurt.at(-1)!.tick + 1 ? ticks[i] : null;
+    if (!after) continue;
+    const then = after.spider.feet[leg];
+    const off = dist(then.p, homeOf(world, n, after.spider.body, leg));
+    if (then.began >= 0 || off > PLACE_M) faults.push(`${name}: the foot of leg ${leg} does not stand at its place under the body as the hurt ends (${then.began >= 0 ? 'in the air' : `${off.toFixed(3)} m from it`})`);
+  }
+  return { faults, hurts, backMm };
+}
 
 /**
  * Feet plant again in a hold (kit/03-METHOD.md, The creatures, point 2 of the list). In every held pose that lasts

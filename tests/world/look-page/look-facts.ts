@@ -3,6 +3,8 @@
 // names and world/layout.json by code. Read outside that build, the file holds nothing and says so.
 export interface LookSampleFacts {
   look: unknown;
+  /** The table of the sample unit's built models (public/models/, models.json), or null while there is none. */
+  models: { unit: string; parts: { part: string; piece?: string; file: string }[]; maps: Record<string, { normal: string; tileM: number[] }> } | null;
   lightGroups: string[];
   areaIds: string[];
   directionToSun: [number, number, number];

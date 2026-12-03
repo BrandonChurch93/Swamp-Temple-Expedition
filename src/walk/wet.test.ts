@@ -1,8 +1,10 @@
 // The states that stand in water: the list the areas give (`b.wet` in ./areas/), in which the free row of the
 // hand drawn through the water holds (./everywhere.ts). These tests hold the list against the site's own world:
 // world/layout.json and the ground, the places and the waters of every folder that hands a system in. A state
-// stands in water where the route does: a stop of the layout's path of its unit lies in its place, under the
-// surface of water that stands. And where water rises: a set-back by water that a system moves holds in it, in
+// stands in water where the route does: a point of the route in its unit lies in its place, under the surface of
+// water that stands. The route is the layout's path of the unit, its stops and the legs between them, and the leg
+// that leads in from the area before; the height along a leg is the leg's own, from stop to stop (the lines held
+// with scenes_far_builder, Dec 3, 2026, 9:04 AM MT). And where water rises: a set-back by water that a system moves holds in it, in
 // the obstacle and on its point. The list is those states and no other. How deep the hand is, and where, is
 // read by the scene from where the hand is; the list only says in which states the row can be asked for.
 import { describe, expect, it } from 'vitest';
@@ -21,20 +23,51 @@ const site = makeWorld(sources, gatherSystems());
 
 type How = 'stands' | 'rises';
 
+/**
+ * The legs of the route in a unit, each from a point to a point: the layout's path of the unit from stop to stop,
+ * and before them the leg that leads in, from the last stop of the area before to the path's first. A path that
+ * ends where it began is a side way, in and back out: the route does not go on from it, so the leg that leads in
+ * to the area after it starts at the area before it.
+ */
+function legsOf(world: World, unit: string): [number[], number[]][] {
+  const areas = world.sources.layout.areas.filter((a) => a.path.length > 0);
+  const ends = (i: number): { first: number[]; last: number[] } => ({ first: areas[i].path[0].p, last: areas[i].path[areas[i].path.length - 1].p });
+  const comesBack = (i: number): boolean => areas[i].path.length > 1 && ends(i).first.every((v, k) => v === ends(i).last[k]);
+  const legs: [number[], number[]][] = [];
+  areas.forEach((area, i) => {
+    if (area.unit !== unit) return;
+    let before = i - 1;
+    while (before >= 0 && comesBack(before)) before -= 1;
+    if (before >= 0) legs.push([ends(before).last, ends(i).first]);
+    for (let k = 1; k < area.path.length; k += 1) legs.push([area.path[k - 1].p, area.path[k].p]);
+  });
+  return legs;
+}
+
+/** The points of a leg, its two ends among them, no further apart than the walker is wide; the height is the leg's own, from end to end. */
+function alongLeg(world: World, [a, b]: [number[], number[]]): number[][] {
+  const pieces = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[2] - a[2]) / world.sources.config.walk.bodyWidthM));
+  const out: number[][] = [];
+  for (let k = 0; k <= pieces; k += 1) out.push(a.map((v, j) => v + ((b[j] - v) * k) / pieces));
+  return out;
+}
+
 /** The states in which the walk stands the walker in water, each with what tells it. */
 function inWater(world: World): Map<string, How> {
   const found = new Map<string, How>();
   const g = world.ground;
   const states = allStates(world.table);
   const unitOf = new Map(states.map((s) => [s.id, s.unit]));
+  const routes = new Map<string, number[][]>();
   for (const s of states) {
-    // The place is the state's own, or that of the state whose spot it shares; the path is that of the place's unit.
+    // The place is the state's own, or that of the state whose spot it shares; the route is that of the place's unit.
     const at = placeOf(world.table, s.id);
     const places = g.places.filter((p) => p.state === at);
-    const stops = world.sources.layout.areas.filter((a) => a.unit === unitOf.get(at)).flatMap((a) => a.path.map((x) => x.p));
+    const unit = unitOf.get(at) as string;
+    if (!routes.has(unit)) routes.set(unit, legsOf(world, unit).flatMap((leg) => alongLeg(world, leg)));
     // The walk's own measure (./state.ts, placed): the surface of a water at that spot lies over the feet.
     const under = (p: number[]): boolean => g.waters.some((w) => inside(w.shape, p[0], p[2]) && topOf(w.shape) > p[1]);
-    if (stops.some((p) => under(p) && places.some((place) => inside(place.shape, p[0], p[2])))) found.set(s.id, 'stands');
+    if ((routes.get(unit) as number[][]).some((p) => under(p) && places.some((place) => inside(place.shape, p[0], p[2])))) found.set(s.id, 'stands');
   }
   for (const { name, row } of setBackPresets(world)) {
     // Water that rises is water a system moves: it is there at the tick the walker is made on the set-back's point.

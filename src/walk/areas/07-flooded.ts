@@ -46,7 +46,9 @@ export function flooded(b: AreaBuilder): void {
       else wrong.push(b.act(k === 0 ? foot : holds[k], 'pull', foot, { thing: ring(j), turn: 'wrong', open: outOfTurn }));
     }
   }
-  b.outline(down, duck, pulls[0], rise, ...pulls.slice(1));
+  // A ring is pulled by a hand that closes on it. He comes down with the blade in one hand and the light in the other, so the light is
+  // clipped to the belt, where it still lights, before the first ring (the lead's ruling of Dec 3, 2026, 9:00 AM MT).
+  b.outline(down, { verb: 'stow', thing: b.tool('lantern') }, duck, pulls[0], rise, ...pulls.slice(1));
 
   b.mechanism('Head under the water', [duck], 'the view goes to the world under the surface; the ring on the sunken head is found');
   b.mechanism('Head under the water', [up, rise], 'the head comes up: water streams off, and the view and the air of the room come back');
