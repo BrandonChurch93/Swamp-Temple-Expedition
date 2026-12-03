@@ -8,9 +8,18 @@
     "node": ">=20"
   },
   "scripts": {
-    "clock": "node tools/clock.mjs",
+    "dev": "vite",
+    "build": "vite build",
+    "test": "vitest run",
+    "still": "node tools/still.mjs",
+    "budget": "node tools/budget.mjs",
+    "determinism": "node tools/determinism.mjs",
+    "caps": "node tools/caps.mjs",
+    "world": "node tools/world.mjs",
+    "gate": "node tools/gate.mjs",
+    "status": "node tools/status.mjs",
     "look": "node tools/look.mjs",
-    "caps": "node tools/caps.mjs"
+    "clock": "node tools/clock.mjs"
   },
   "dependencies": {
     "@iwsdk/core": "1.1.0",
