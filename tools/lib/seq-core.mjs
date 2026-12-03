@@ -157,8 +157,9 @@ export function runOf({ from = 0, count, takeFrames }) {
 /**
  * The plan of the preview of the blockout walk. `entries` is the list { unit, tick }: the tick at which the
  * walker of the take first stands in each area, as the walk reports it. Each area gets `secondsPerArea` from
- * that tick, in the order of the route, and ends sooner where the walker enters the next area sooner (`short`
- * names each such part: { unit, next, frames, seconds, askedSeconds }). Without `entries` (no walk yet) the runs follow one another from
+ * that tick, in the order of the route, and ends sooner where the walker enters the next area sooner or where the
+ * take ends (`short` names each such part: { unit, next, frames, seconds, askedSeconds }; `next` is null and
+ * `takeEnds` true where it is the end of the take that ends the last part). Without `entries` (no walk yet) the runs follow one another from
  * frame 0 of the take, and the plan says that it is a stand-in. The preview wants every area of the route
  * (`whole`, as step 7 has it); a check of a take that walks a part of the route (`whole: false`) plans the
  * areas the take enters and names the rest. Returns { runs, frames, seconds, askedSeconds, standIn, notEntered, short, shared }
@@ -185,15 +186,19 @@ export function blockoutPlan({ settings, areas, entries = null, takeFrames = nul
       if (entry.tick < before) throw new Error(`the walker enters ${area.unit} at tick ${entry.tick}, before the area ahead of it on the route (tick ${before})`);
       before = entry.tick;
       // The first frame at or after the tick: a frame lands on a whole tick (clock.tickHz over clock.captureFps).
-      entered.push({ unit: area.unit, tick: entry.tick, from: Math.ceil(entry.tick / settings.ticksPerFrame) });
+      const from = Math.ceil(entry.tick / settings.ticksPerFrame);
+      if (takeFrames !== null && from >= takeFrames) throw new Error(`the walker enters ${area.unit} at tick ${entry.tick}, frame ${from}; the take holds ${takeFrames} frames`);
+      entered.push({ unit: area.unit, tick: entry.tick, from });
     }
     entered.forEach((part, i) => {
       // A part ends where the next area's part begins in the take: every frame of the preview is one tick of the
       // take, in the take's order, drawn once (the lead's ruling of Dec 3, 2026). A part that comes out shorter
       // than the seconds asked is named in `short`; nothing is padded. A part with no frame left is no run.
+      // The last part ends where the take ends, shorter and named like any shorter part (ruling of 5:08 AM MT).
       const next = entered[i + 1] ?? null;
-      const frames = next ? Math.min(count, next.from - part.from) : count;
-      if (frames < count) short.push({ unit: part.unit, next: next.unit, frames, seconds: frames / settings.fps, askedSeconds: count / settings.fps });
+      const left = next ? next.from - part.from : takeFrames === null ? count : takeFrames - part.from;
+      const frames = Math.min(count, left);
+      if (frames < count) short.push({ unit: part.unit, next: next ? next.unit : null, ...(next ? {} : { takeEnds: true }), frames, seconds: frames / settings.fps, askedSeconds: count / settings.fps });
       if (frames >= 1) runs.push({ unit: part.unit, tick: part.tick, ...runOf({ from: part.from, count: frames, takeFrames }) });
     });
   }
@@ -202,11 +207,6 @@ export function blockoutPlan({ settings, areas, entries = null, takeFrames = nul
   return { runs, frames, seconds: frames / settings.fps, askedSeconds: count / settings.fps, standIn: entries === null, notEntered, short, shared: sharedFrames(runs) };
 }
 
-/**
- * Where a run reaches into the run after it, so that frames of the take stand in both runs and would be seen
- * twice. Returns [{ unit, next, frames }]; empty where no frame is shared. The plan of the blockout preview ends
- * each part where the next begins, so its own answer here is always empty: the tool holds it to that.
- */
 /**
  * The figure the disk rule (work.freeDiskGb) is held to. Without the flag it is the machine's own, read where the run
  * starts. `--free-disk-gb <GB>` hands the check a figure in its place, so that a test never rests on the disk of the
@@ -223,6 +223,11 @@ export function diskFigure({ flag, need, preview = false }) {
   return { handed: true, need, free };
 }
 
+/**
+ * Where a run reaches into the run after it, so that frames of the take stand in both runs and would be seen
+ * twice. Returns [{ unit, next, frames }]; empty where no frame is shared. The plan of the blockout preview ends
+ * each part where the next begins, so its own answer here is always empty: the tool holds it to that.
+ */
 export function sharedFrames(runs) {
   const out = [];
   for (let i = 0; i + 1 < runs.length; i += 1) {

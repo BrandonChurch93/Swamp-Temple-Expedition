@@ -60,6 +60,13 @@ export function handsAnswer(state) {
   return atHead.length ? { hands: atHead, at: [...head], said: true } : null;
 }
 
+/**
+ * The address that asks the page for the world: the frame interface's own words (src/capture/interface.ts), as
+ * `mode` is. The page names them itself in info().world.reachedBy, and a run is refused where they differ. It stands
+ * here once; every tool and every test of the tools reads it from here.
+ */
+export const WORLD_ADDRESS = Object.freeze({ scene: 'world' });
+
 /** How the door reads the page's state: the page's own state(), asked once the take is loaded. */
 export const pageState = (session) => session.page.evaluate(() => window.showcase.state());
 

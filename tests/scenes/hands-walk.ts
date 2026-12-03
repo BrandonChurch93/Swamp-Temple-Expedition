@@ -107,6 +107,9 @@ export class Walk {
   private readonly aims: Record<HandName, Aim> = { main: { yawDeg: 0, pitchDeg: 0, notches: 0 }, other: { yawDeg: 0, pitchDeg: 0, notches: 0 } };
   private readonly shut: Record<HandName, boolean> = { main: false, other: false };
   missM = 0;
+  /** With free hands: the farthest a hand was put from the head, along the floor, and the lowest it was put above the floor he stands on. */
+  armM = 0;
+  lowM = Infinity;
   /** The places he strayed toward. */
   readonly strayed: number[][] = [];
   /** The ticks made with the head lowered, by the state of the table. */
@@ -124,8 +127,8 @@ export class Walk {
     if (options.desk) this.desk = new DesktopDevice(this.numbers);
   }
 
-  /** How near the walker comes to a thing his hands are to work at: the desktop's hand reaches less far than a free one. */
-  get nearM(): number { return this.desk ? this.numbers.handFarM * 0.6 : 0.7; }
+  /** How near the walker comes to a thing his hands are to work at: well inside the reach of an arm, which the config gives as the desktop's farthest hand. */
+  get nearM(): number { return this.numbers.handFarM * 0.6; }
 
   get at(): string { return this.now.walker.table.at; }
   /** How many points of the way he walks lie behind him. */
@@ -247,6 +250,12 @@ export class Walk {
     }
     if (this.desk) { this.deskBeat(move); return this; }
     const still = stillInputs(this.of);
+    for (const h of BOTH) {
+      if (this.carry[h].resting) continue;
+      const p = this.carry[h].at;
+      this.armM = Math.max(this.armM, Math.hypot(p[0] - still.head.p[0], p[2] - still.head.p[2]));
+      this.lowM = Math.min(this.lowM, p[1]);
+    }
     const inputs: TickInputs = {
       ...still,
       hands: { main: { p: [...this.carry.main.at], q: still.hands.main.q }, other: { p: [...this.carry.other.at], q: still.hands.other.q } },
