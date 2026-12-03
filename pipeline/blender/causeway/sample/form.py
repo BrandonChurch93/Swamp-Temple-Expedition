@@ -387,9 +387,13 @@ def build(data, size, vox, upto=None, seed=0):
             a, b = o[1], o[2]
             return (np.sqrt(((Y - yc) / a) ** 2 + ((Z - o[0] * H) / b) ** 2) - 1.0) * min(a, b)
 
+        ez0, ez1 = el[0] * H - el[2], eu[0] * H + eu[2]  # the ear from its lobe's end to its top
+
         def ear(X, Y, Z):
             d2 = smin(oval(Y, Z, eu), oval(Y, Z, el), N("earJoinM"))
-            return smax(d2, np.abs(X - xo) - t, N("earRoundM"))
+            # the slab is thinner toward its two ends, so that from the front it is no plank
+            thin = N("earEndsThinM") * np.clip(np.abs(Z - (ez0 + ez1) / 2) / ((ez1 - ez0) / 2), 0.0, 1.0) ** 2
+            return smax(d2, np.abs(X - xo) - (t - thin), N("earRoundM"))
 
         lo = (xo - t, yc - max(eu[1], el[1]), el[0] * H - el[2])
         hi = (xo + t, yc + max(eu[1], el[1]), eu[0] * H + eu[2])

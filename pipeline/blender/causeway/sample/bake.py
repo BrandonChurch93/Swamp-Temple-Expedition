@@ -240,7 +240,9 @@ def skin_colour(N, g, lo, seed):
     q = np.clip(((co - g.lo[None, :]) / g.vox).round().astype(int), 0, np.array(g.n) - 1)
     patch = nz[q[:, 0], q[:, 1], q[:, 2]]
     up = np.clip((no[:, 2] - N("mossUpFrom")) / (1.0 - N("mossUpFrom")), 0, 1)
-    moss = np.clip(up + N("mossInHollow") * (1.0 - open_) + N("mossPatch") * patch - N("mossLess") * (1.0 - co[:, 2] / H), 0, 1)
+    mh = N("mossHigh")  # patches of moss on every face high on the head: how much, from which share of the height, over which value of the slow noise
+    high = mh[0] * np.clip(patch - mh[2], 0.0, 1.0) * np.clip((co[:, 2] / H - mh[1]) / (1.0 - mh[1]), 0.0, 1.0)
+    moss = np.clip(up + N("mossInHollow") * (1.0 - open_) + N("mossPatch") * patch - N("mossLess") * (1.0 - co[:, 2] / H) + high, 0, 1)
     # wet: streaks that run down the upright faces from the ledges, by the angle round the head
     ang = np.arctan2(co[:, 0], -co[:, 1])
     streak = np.zeros(nv)
