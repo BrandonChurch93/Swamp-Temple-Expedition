@@ -1,0 +1,26 @@
+{
+  "unit": "spider",
+  "parts": [
+    {
+      "id": "spider.body",
+      "name": "the spider's body: the front piece and the abdomen",
+      "method": "The creatures",
+      "state": "stand-in",
+      "madeOf": { "by": "stand-in", "files": ["src/creatures/spider/draw.ts", "src/creatures/spider/rig.ts"] }
+    },
+    {
+      "id": "spider.fangs",
+      "name": "the spider's two fangs",
+      "method": "The creatures",
+      "state": "stand-in",
+      "madeOf": { "by": "stand-in", "files": ["src/creatures/spider/draw.ts", "src/creatures/spider/rig.ts"] }
+    },
+    {
+      "id": "spider.legs",
+      "name": "the spider's eight legs, two bones each",
+      "method": "The creatures",
+      "state": "stand-in",
+      "madeOf": { "by": "stand-in", "files": ["src/creatures/spider/draw.ts", "src/creatures/spider/rig.ts"] }
+    }
+  ]
+}

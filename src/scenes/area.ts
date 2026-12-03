@@ -35,7 +35,12 @@ export interface UnitBuild {
   stairs: Record<string, Stairs>;
   falls: Stretch[];
   joinM: number;
+  /** Things of the layout that are drawn and do not stop the body (a post the layout's own path runs into). */
+  noStop?: string[];
 }
+
+/** Smaller than any turn or length the layout gives. */
+const EPS = 1e-9;
 
 const fail = (text: string): never => { throw new Error(`src/scenes: ${text}`); };
 
@@ -186,8 +191,11 @@ export function roleOf(sources: WalkSources, unit: string, kind: string): keyof 
   return roles.length === 1 ? roles[0] : fail(`\`units.${unit}.build.kinds\` names the kind "${kind}" ${roles.length} times; once is wanted.`);
 }
 
-/** The seams between floors of one height: a round where two ends meet, a strip where an end meets a side. */
-function joinsOf(floors: readonly Floor[], joinM: number): Floor[] {
+/**
+ * The seams between floors of one height, or of heights no more than a step's rise apart (the treads of a flight):
+ * a round where two ends meet, a strip where an end meets a side, at the height of the lower of the two.
+ */
+function joinsOf(floors: readonly Floor[], joinM: number, riseM: number): Floor[] {
   const out: Floor[] = [];
   const sides = (f: Floor): { p: [number, number]; alongM: number; deg: number }[] => {
     if (f.shape.kind !== 'box') return [];
@@ -204,9 +212,12 @@ function joinsOf(floors: readonly Floor[], joinM: number): Floor[] {
   floors.forEach((a, i) => {
     for (const side of sides(a)) {
       floors.forEach((b, j) => {
-        if (i === j || Math.abs(topOf(a.shape) - topOf(b.shape)) > joinM || gapTo(b.shape, side.p[0], side.p[1]) > joinM) return;
-        const top = topOf(a.shape);
-        const met = sides(b).find((other) => Math.hypot(other.p[0] - side.p[0], other.p[1] - side.p[1]) <= joinM);
+        const apart = Math.abs(topOf(a.shape) - topOf(b.shape));
+        if (i === j || (apart > joinM && apart > riseM + joinM) || gapTo(b.shape, side.p[0], side.p[1]) > joinM) return;
+        const top = Math.min(topOf(a.shape), topOf(b.shape));
+        // A round only at a bend, where the two are turned against each other; two in one line meet in a strip.
+        const bent = a.shape.kind === 'box' && b.shape.kind === 'box' && Math.abs(Math.sin(((a.shape.turnYDeg - b.shape.turnYDeg) * Math.PI) / 180)) > EPS;
+        const met = bent ? sides(b).find((other) => Math.hypot(other.p[0] - side.p[0], other.p[1] - side.p[1]) <= joinM) : undefined;
         if (met && j < i) return;
         const id = `${a.id}/join/${out.length}`;
         if (met) out.push({ id, shape: { kind: 'round', centre: [side.p[0], top - joinM / 2, side.p[1]], radiusM: Math.min(side.alongM, met.alongM) / 2, heightM: joinM } });
@@ -261,8 +272,8 @@ export function groundOf(sources: WalkSources, unit: string): Ground {
   // The seams are found among the floors of every unit, and each unit hands in those of its own floors.
   const all: Floor[] = sources.layout.areas.flatMap((a) => (a.unit === unit || !hasBuild(sources, a.unit) ? [] : layoutFloors(sources, a.unit)));
   const mine = new Set(own.map((f) => f.id));
-  const joins = joinsOf([...own, ...all], build.joinM).filter((j) => mine.has(j.id.split('/join/')[0]));
-  const solids: Solid[] = of('solids').map(({ solid, part }) => ({ id: part, shape: shapeOf(solid) }));
+  const joins = joinsOf([...own, ...all], build.joinM, sources.config.walk.build.stepRiseM).filter((j) => mine.has(j.id.split('/join/')[0]));
+  const solids: Solid[] = of('solids').filter(({ solid }) => !(build.noStop ?? []).includes(solid.name)).map(({ solid, part }) => ({ id: part, shape: shapeOf(solid) }));
   const waters: Water[] = of('waters').map(({ solid, part }) => ({ id: part, shape: shapeOf(solid) }));
   return { floors: [...falls, ...own, ...joins], solids, waters, places: placesOf(sources, unit) };
 }

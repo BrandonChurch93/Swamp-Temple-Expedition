@@ -1,0 +1,389 @@
+{
+  "unit": "roots",
+  "parts": [
+    {
+      "id": "roots.floor-slabs",
+      "name": "Floor slabs",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/roots/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "roots.left-wall",
+      "name": "Left wall",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/roots/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "roots.right-wall-lower",
+      "name": "Right wall, lower",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/roots/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "roots.right-wall-upper-near",
+      "name": "Right wall, upper, near",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/roots/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "roots.right-wall-upper-far",
+      "name": "Right wall, upper, far",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/roots/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "roots.stepped-vault-course-1-left",
+      "name": "Stepped vault, course 1, left",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/roots/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "roots.stepped-vault-course-1-right",
+      "name": "Stepped vault, course 1, right",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/roots/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "roots.stepped-vault-course-2-left",
+      "name": "Stepped vault, course 2, left",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/roots/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "roots.stepped-vault-course-2-right",
+      "name": "Stepped vault, course 2, right",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/roots/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "roots.stepped-vault-course-3-left",
+      "name": "Stepped vault, course 3, left",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/roots/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "roots.stepped-vault-course-3-right",
+      "name": "Stepped vault, course 3, right",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/roots/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "roots.vault-crown-entry-end",
+      "name": "Vault crown, entry end",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/roots/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "roots.vault-crown-middle",
+      "name": "Vault crown, middle",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/roots/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "roots.far-wall-left-of-the-way-on",
+      "name": "Far wall, left of the way on",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/roots/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "roots.far-wall-right-of-the-way-on",
+      "name": "Far wall, right of the way on",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/roots/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "roots.far-wall-above-the-way-on",
+      "name": "Far wall, above the way on",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/roots/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "roots.entry-wall-left-of-the-way-in",
+      "name": "Entry wall, left of the way in",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/roots/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "roots.entry-wall-right-of-the-way-in",
+      "name": "Entry wall, right of the way in",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/roots/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "roots.entry-wall-above-the-way-in",
+      "name": "Entry wall, above the way in",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/roots/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "roots.square-pier-left-1",
+      "name": "Square pier, left 1",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/roots/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "roots.square-pier-left-2",
+      "name": "Square pier, left 2",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/roots/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "roots.square-pier-left-3",
+      "name": "Square pier, left 3",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/roots/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "roots.square-pier-right-1",
+      "name": "Square pier, right 1",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/roots/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "roots.square-pier-right-2",
+      "name": "Square pier, right 2",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/roots/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "roots.square-pier-right-3",
+      "name": "Square pier, right 3",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/roots/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "roots.hanging-roots-thick-near-left",
+      "name": "Hanging roots, thick, near left",
+      "method": "Scenery from the pictures",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/roots/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "roots.hanging-roots-thin-across-the-hall",
+      "name": "Hanging roots, thin, across the hall",
+      "method": "Scenery from the pictures",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/roots/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "roots.hanging-roots-thick-right-over-the-murals",
+      "name": "Hanging roots, thick, right (over the murals)",
+      "method": "Scenery from the pictures",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/roots/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "roots.murals-on-the-right-wall",
+      "name": "Murals on the right wall",
+      "method": "Scenery from the pictures",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/roots/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "roots.roots-sprawling-over-the-floor-on-the-path",
+      "name": "Roots sprawling over the floor on the path",
+      "method": "Scenery from the pictures",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/roots/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "roots.webs-across-the-far-end",
+      "name": "Webs across the far end",
+      "method": "Hero things",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/roots/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "roots.web-sheets-on-the-left-wall",
+      "name": "Web sheets on the left wall",
+      "method": "Hero things",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/roots/draw.ts"
+        ]
+      }
+    }
+  ]
+}

@@ -23,7 +23,7 @@ import { fittedSize, windowBuffer } from './window.ts';
 import { attachDesktop, DesktopDevice, keyLines } from './desktop.ts';
 import { enterSession, HeadsetDevice } from './headset.ts';
 import type { TickInputs } from '../walk/contract.ts';
-import { checkWritten, WorldRun, type WorldSeam, type WrittenInput } from './world.ts';
+import { checkWritten, sceneByDefault, WorldRun, type WorldSeam, type WrittenInput } from './world.ts';
 
 /** The devices the address can ask for (`device`). */
 const DEVICES: readonly string[] = ['desktop', 'headset'];
@@ -137,7 +137,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
   if (presetAsked.repaired) note(`preset "${params.get('preset')}" is not a preset; using "${presetAsked.value}".`);
   let preset = presetAsked.value;
   const sceneAsked = params.get('scene');
-  let drawsWorld = seam !== null && visitorMode && seam.drawings.length > 0;
+  let drawsWorld = sceneByDefault(mode, seam) === 'world';
   if (sceneAsked === 'world') {
     drawsWorld = seam !== null;
     if (!seam) note('scene "world" was asked for, and this page has no state of the world to draw yet; showing the heavy test scene.');
@@ -390,7 +390,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
           reachedBy: { world: 'scene=world', testscene: 'scene=testscene' },
           // The device whose mouse and keys make the ticks once it is used, and the lines of its keys.
           device: desktop ? { name: 'desktop', used: desktop.touched, keys: keyLines() } : headset ? { name: 'headset', used: headset.touched, inSession: session !== null, frames: headset.frames, drawnInto: false } : null,
-          byDefault: { live: seam !== null && seam.drawings.length > 0 ? 'world' : 'testscene', autopilot: seam !== null && seam.drawings.length > 0 ? 'world' : 'testscene', capture: 'testscene', probe: 'testscene' },
+          byDefault: { live: sceneByDefault('live', seam), autopilot: sceneByDefault('autopilot', seam), capture: sceneByDefault('capture', seam), probe: sceneByDefault('probe', seam) },
         },
         hashes: {
           commit: o.build.commit,
