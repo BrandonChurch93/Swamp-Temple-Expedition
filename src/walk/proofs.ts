@@ -428,3 +428,33 @@ export function proveFreeActsStay(table: WalkTable, seed: number): string[] {
   }
   return faults;
 }
+
+/**
+ * The acts that are a step of the walker's feet (types.ts, ActRow.step). Each is the walker's, names no thing and
+ * passes no line; its two states are one place, so that the place cannot tell it; and its `from` is of the obstacle
+ * of a set-back, whose facing says which way is back. A state is left by one such act at most.
+ */
+export function proveStepActs(table: WalkTable): string[] {
+  const faults: string[] = [];
+  const states = new Map(allStates(table).map((s) => [s.id, s]));
+  const placeOf = (id: string): string => states.get(id)?.place ?? id;
+  const inObstacle = new Set(allSetBacks(table).flatMap((sb) => sb.obstacle));
+  const left = new Map<string, number>();
+  for (const r of allActs(table)) {
+    if (r.step === undefined) continue;
+    left.set(r.from, (left.get(r.from) ?? 0) + 1);
+    if (r.by !== 'walker') faults.push(`${r.id} is a step and is not the walker's.`);
+    if (r.thing !== undefined) faults.push(`${r.id} is a step and names a thing: the feet tell a step, a system tells an act on a thing.`);
+    if (r.line !== undefined) faults.push(`${r.id} is a step and the passing of a line: it is one or the other.`);
+    if (r.from === r.to) faults.push(`${r.id} is a step and leads nowhere.`);
+    if (placeOf(r.from) !== placeOf(r.to)) faults.push(`${r.id} is a step between two places (${placeOf(r.from)}, ${placeOf(r.to)}): a going into another place is told by the place.`);
+    if (!inObstacle.has(r.from)) faults.push(`${r.id} is a step out of ${r.from}, which is of no set-back's obstacle: nothing says which way is back.`);
+  }
+  for (const [from, n] of left) if (n > 1) faults.push(`${from} is left by ${n} steps of the feet: the walk tells one.`);
+  // A going with no thing between two states of one place, told by neither a step nor a line, happens at once: his feet stand there already.
+  for (const r of allActs(table)) {
+    if (r.by !== 'walker' || r.thing !== undefined || r.step !== undefined || r.line !== undefined || r.from === r.to) continue;
+    if (placeOf(r.from) === placeOf(r.to) && inObstacle.has(r.from)) faults.push(`${r.id} goes between two states of one place in an obstacle and is no step: it happens in the tick after its state is come to.`);
+  }
+  return faults;
+}

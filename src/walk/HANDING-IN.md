@@ -8,18 +8,18 @@ For the builders of `src/scenes/`, `src/hands/` and `src/creatures/`. Written by
 1. **One file.** `src/<folder>/systems.ts` exports `systems: readonly System[]` and nothing else is looked for:
    `contract.ts` 26 to 37 (`WHAT ANOTHER FOLDER WRITES`). The walk gathers scenes, then hands, then creatures, and
    steps them in that order. The file runs under `npm run walk` with no page: it imports no three.js and no drawing.
-2. **A system.** `contract.ts` 244 to 257 (`System`): `name`, `ground`, `make`, `step`, `moving`, `putBack`.
+2. **A system.** `contract.ts` 250 to 263 (`System`): `name`, `ground`, `make`, `step`, `moving`, `putBack`.
    `make` and `step` are pure; chance comes from `stream()` only: `contract.ts` 39 to 46 (`THE RULES OF A SYSTEM`).
-3. **A slot.** `contract.ts` 172 to 173 (`Slots`). A system's `name` is its slot: a unit's id, a creature's key. Its type is
+3. **A slot.** `contract.ts` 178 to 179 (`Slots`). A system's `name` is its slot: a unit's id, a creature's key. Its type is
    yours, declared beside your system, plain data. Others read it with `slotOf<YourSlot>(state, name)` of `state.ts`.
 4. **The colliders.** `contract.ts` 104 to 109 (`Ground`), from `ground(sources)`, once, in metres, in the layout's frame:
    - `floors`: `contract.ts` 87 to 92 (`Floor`). The top of a shape is a floor. The walker cannot go where no floor
      is. He takes a rise or a drop up to `walk.build.stepRiseM`; a drop beyond it only onto a floor marked `fall`.
    - `solids`: `contract.ts` 93 to 94 (`Solid`). They stop his body, round and `walk.bodyWidthM` across.
    - `waters`: `contract.ts` 95 to 96 (`Water`). Water that stands. With his feet in it he wades at `walk.wadeSpeedMps`.
-5. **The places.** `contract.ts` 97 to 98 (`Place`): where a state of the table is, seen from above. A going of the
-   table that names no thing happens at the tick his feet stand in a place of the state it leads to. A state with
-   no place is never walked into. The states that need one, by their names in the table:
+5. **The places.** `contract.ts` 97 to 98 (`Place`): where a state of the table is, seen from above. A going with no
+   thing happens at the tick his feet stand in a place of the state it leads to; a state with no place is never walked
+   into. Not so the step back of the fight (`WALK.md`, area 6): his feet tell it. The states that need a place:
    - landing: `landing.dock`, `landing.run`. Boardwalk: `boardwalk.curtain`, `boardwalk.end`. Crossing:
      `crossing.water`, `crossing.shallows`, `crossing.climb`. Causeway: `causeway.flight`, `causeway.vines`.
    - gate: `gate.vines`, `gate.socket`, `gate.backCauseway`, `gate.backFlight`, `gate.backShallows`.
@@ -39,13 +39,13 @@ For the builders of `src/scenes/`, `src/hands/` and `src/creatures/`. Written by
 
 ## What a system does at a tick
 
-7. `contract.ts` 199 to 228 (`TickContext`). `act(input, where)` reports an act of the table (a vine cut, the disc
+7. `contract.ts` 205 to 234 (`TickContext`). `act(input, where)` reports an act of the table (a vine cut, the disc
    fitted, a hit landed); the table steps at once and the result says whether it held. `setBack(by)` asks for the
    set-back of the obstacle he is in. `cue(id, p)` sets off a cue no row carries. `table()` is the table's state now.
-8. `contract.ts` 185 to 197 (`MakeContext`). `make` builds your slot to fit `table`, the table's state at the preset.
-9. `contract.ts` 230 to 241 (`PutBackContext`). At a set-back the walk puts the walker on the point, starts the flash
+8. `contract.ts` 191 to 203 (`MakeContext`). `make` builds your slot to fit `table`, the table's state at the preset.
+9. `contract.ts` 236 to 247 (`PutBackContext`). At a set-back the walk puts the walker on the point, starts the flash
    and steps the table. Your `putBack` returns your slot with your part of that obstacle put back, as the kit says.
-10. `contract.ts` 259 to 270 (`TickEvent`). What the walk gives back for the take and the drawing; you write none.
+10. `contract.ts` 265 to 276 (`TickEvent`). What the walk gives back for the take and the drawing; you write none.
 
 ## Who reports an act
 
