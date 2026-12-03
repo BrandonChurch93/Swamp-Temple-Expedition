@@ -194,6 +194,8 @@ def plain_look(N, ob, size, out, name, looks, keep_material=False, walker=None, 
         cam.data.lens = lens
         if look == "walker":  # from the walker's eyes on the causeway, as wide as the capture
             eye, fov, (sc.render.resolution_x, sc.render.resolution_y) = walker
+            el, az = [math.radians(a) for a in N("lookSunWalkerDeg")]  # the sun on the side he sees
+            sun.rotation_quaternion = mathutils.Vector((math.sin(az) * math.cos(el), -math.cos(az) * math.cos(el), math.sin(el))).to_track_quat("Z", "Y")
             cam.location = eye
             cam.data.angle = math.radians(fov)
         cam.rotation_mode = "QUATERNION"

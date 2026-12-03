@@ -376,39 +376,43 @@ def build(data, size, vox, upto=None, seed=0):
     if upto in ("planes", "eyes", "nose", "lips"):
         return g
 
-    # the ears: a long slab on each side, a disc in its lobe
+    # the ears: a long form that stands off each side: a rim round a hollow, a long lobe, a spool in the lobe
+    eu, el = N("earUpper"), N("earLobe")  # each: its middle up the head (share), its half depth and half height in metres
     for side in (-1.0, 1.0):
-        ez0, ez1 = N("earZ")[0] * H, N("earZ")[1] * H
         t = N("earThickM")
-        xo = side * (W / 2 - t - N("discProudM"))
+        xo = side * (W / 2 - N("discProudM") - t)
         yc = y0 + N("earBackM")
-        c = (xo, yc, (ez0 + ez1) / 2)
-        h = (t, N("earHalfDeepM"), (ez1 - ez0) / 2)
-        add((np.array(c) - h, np.array(c) + h, lambda X, Y, Z, c=c, h=h: rbox(X, Y, Z, c, h, N("earRoundM"))), N("earBlendM"))
+
+        def oval(Y, Z, o):
+            a, b = o[1], o[2]
+            return (np.sqrt(((Y - yc) / a) ** 2 + ((Z - o[0] * H) / b) ** 2) - 1.0) * min(a, b)
+
+        def ear(X, Y, Z):
+            d2 = smin(oval(Y, Z, eu), oval(Y, Z, el), N("earJoinM"))
+            return smax(d2, np.abs(X - xo) - t, N("earRoundM"))
+
+        lo = (xo - t, yc - max(eu[1], el[1]), el[0] * H - el[2])
+        hi = (xo + t, yc + max(eu[1], el[1]), eu[0] * H + eu[2])
+        add((np.array(lo), np.array(hi), ear), N("earBlendM"))
         dc = (side * (W / 2 - N("discThickM")), yc, N("discZ") * H)
         dr = N("discRadiusM")
 
         def disc(X, Y, Z, dc=dc, dr=dr):
             rad = np.sqrt((Y - dc[1]) ** 2 + (Z - dc[2]) ** 2)
-            d = np.maximum(rad - dr, np.abs(X - dc[0]) - N("discThickM"))
-            return d
+            return np.maximum(rad - dr, np.abs(X - dc[0]) - N("discThickM"))
 
         h2 = (N("discThickM"), dr, dr)
         add((np.array(dc) - h2, np.array(dc) + h2, disc), N("discBlendM"))
-        # rings cut into the disc and a line round the slab, seen from the side
-        lo = (min(xo, side * W / 2) - 0.02, yc - N("earHalfDeepM") - 0.05, ez0 - 0.05)
-        hi = (max(xo, side * W / 2) + m, yc + N("earHalfDeepM") + 0.05, ez1 + 0.05)
-        s, X, Y, Z = g.box(lo, hi)
+        # cut into the ear's outer face: the hollow inside its rim, and the rings of the spool
+        s, X, Y, Z = g.box((min(lo[0], hi[0], side * W / 2) - m, lo[1] - m, lo[2] - m), (max(lo[0], hi[0], side * W / 2) + m, hi[1] + m, hi[2] + m))
         rad = np.sqrt((Y - dc[1]) ** 2 + (Z - dc[2]) ** 2)
         cdepth = np.zeros(np.broadcast_shapes(X.shape, Y.shape, Z.shape), np.float32)
         for rr in N("discRingsAt"):
             cdepth = cdepth + N("discRingDepthM") * sstep(1.0 - np.abs(rad - rr * dr) / (N("discRingWidthM") / 2))
-        inset = N("earLineInsetM")
-        qy = np.abs(Y - yc) - (N("earHalfDeepM") - inset - N("earRoundM"))
-        qz = np.abs(Z - c[2]) - ((ez1 - ez0) / 2 - inset - N("earRoundM"))
-        rr2 = np.sqrt(np.maximum(qy, 0) ** 2 + np.maximum(qz, 0) ** 2) + np.minimum(np.maximum(qy, qz), 0) - N("earRoundM")
-        cdepth = cdepth + N("earLineDepthM") * sstep(1.0 - np.abs(rr2) / (N("earLineWidthM") / 2)) * (rad > dr + N("earLineWidthM"))
-        outer = (side * X) > (W / 2 - 2 * t - N("discProudM"))
+        eh = N("earHollow")  # how wide the rim, how deep the hollow, how soft its edge (metres), and how far over the spool it ends
+        hollow = eh[1] * sstep((-oval(Y, Z, eu) - eh[0]) / eh[2]) * sstep((rad - dr - eh[3]) / eh[2])
+        cdepth = cdepth + hollow
+        outer = (side * X) > (side * xo)
         g.F[s] = g.F[s] + (cdepth * outer).astype(np.float32)
     if upto == "ears":
         return g
@@ -427,6 +431,22 @@ def build(data, size, vox, upto=None, seed=0):
     rng = np.random.default_rng(seed)
     for cellM, ampM in N("wear"):
         g.F += (ampM * noise3(g.F.shape, max(cellM / vox, 1.0), rng)).astype(np.float32)
+    # the nose's broken tip: a flat rough face, cut across the tip
+    nk = N("noseBreak")  # where across (share), how far over the nose's base (share of the height), how deep behind the tip (metres), which way the break faces (three parts), how rough, the size of its grain, how far it reaches (metres)
+    bx = nk[0] * W / 2
+    tips = [(g.front_y(bx, zz), zz) for zz in np.arange(N("noseBaseZ") * H, (N("noseBaseZ") + nk[1]) * H, vox)]
+    tips = [q for q in tips if q[0] is not None]
+    if tips and nk[2] > 0:
+        by, bz = min(tips)  # the foremost point of the nose
+        nrm = np.array(nk[3:6], float)
+        nrm /= np.linalg.norm(nrm)
+        tip = np.array([bx, by, bz])
+        c = tip - nrm * nk[2]
+        s, X, Y, Z = g.box(tip - nk[8], tip + nk[8])
+        plane = (X - c[0]) * nrm[0] + (Y - c[1]) * nrm[1] + (Z - c[2]) * nrm[2]
+        rough = nk[6] * np.clip(noise3(plane.shape, max(nk[7] / vox, 1.0), np.random.default_rng(seed + 5)), -2.0, 2.0)
+        near = nk[8] - np.sqrt((X - tip[0]) ** 2 + (Y - tip[1]) ** 2 + (Z - tip[2]) ** 2)  # only the tip is broken off
+        g.F[s] = smax(g.F[s], np.minimum(plane + rough, near).astype(np.float32), N("noseBreakEdgeM"))
     # chips knocked off the edges: blunt bites at seeded places on the skin
     nchips = N("chipCount")
     lo_r, hi_r = N("chipRadiusM")
@@ -434,8 +454,6 @@ def build(data, size, vox, upto=None, seed=0):
     bc = N("bandChips")
     places = [(rng.uniform(-0.95, 0.95), rng.uniform(*N("chipZ")), rng.uniform(lo_r, hi_r), True) for _ in range(nchips)]
     places += [(rng.uniform(-bc[1], bc[1]), N("bandBottomZ") + rng.uniform(bc[2], bc[3]), rng.uniform(bc[4], bc[5]), False) for _ in range(int(bc[0]))]
-    bb = N("bandBreak")  # the band's broken corner: where across, how far over the lower edge, how large
-    places.append((bb[0], N("bandBottomZ") + bb[1], bb[2], False))
     for u, zf, r, flat in places:
         x = u * W / 2; z = zf * H
         y = g.front_y(x, z)
@@ -446,6 +464,14 @@ def build(data, size, vox, upto=None, seed=0):
             continue  # a spall comes off a flat of the skin, not out of a hollow
         c = (x + rng.uniform(-r, r) * 0.3, y - r * rng.uniform(*N("chipOut")), z)
         rr = (r * rng.uniform(0.8, 1.6), r, r * rng.uniform(0.6, 1.2))
+        s, X, Y, Z = g.box(np.array(c) - 2 * np.array(rr), np.array(c) + 2 * np.array(rr))
+        g.F[s] = smax(g.F[s], -ell(X, Y, Z, c, rr), N("chipEdgeM"))
+    bb = N("bandBreak")  # the band's broken lower edge: where across, how far over the lower edge (shares), how large, how far out of the skin its middle lies (share of its size), how wide and how tall (shares)
+    x, z = bb[0] * W / 2, (N("bandBottomZ") + bb[1]) * H
+    y = g.front_y(x, z)
+    if y is not None and bb[2] > 0:
+        c = (x, y - bb[2] * bb[3], z)
+        rr = (bb[2] * bb[4], bb[2], bb[2] * bb[5])
         s, X, Y, Z = g.box(np.array(c) - 2 * np.array(rr), np.array(c) + 2 * np.array(rr))
         g.F[s] = smax(g.F[s], -ell(X, Y, Z, c, rr), N("chipEdgeM"))
     g.F = np.maximum(g.F, -(g.ax[2][None, None, :]))
