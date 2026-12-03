@@ -427,15 +427,17 @@ def build(data, size, vox, upto=None, seed=0):
     # chips knocked off the edges: blunt bites at seeded places on the skin
     nchips = N("chipCount")
     lo_r, hi_r = N("chipRadiusM")
-    for _ in range(nchips):
-        u = rng.uniform(-0.95, 0.95); zf = rng.uniform(*N("chipZ"))
+    # first the spalls of the skin, then the bites out of the headband's lower edge
+    bc = N("bandChips")
+    places = [(rng.uniform(-0.95, 0.95), rng.uniform(*N("chipZ")), rng.uniform(lo_r, hi_r), True) for _ in range(nchips)]
+    places += [(rng.uniform(-bc[1], bc[1]), N("bandBottomZ") + rng.uniform(bc[2], bc[3]), rng.uniform(bc[4], bc[5]), False) for _ in range(int(bc[0]))]
+    for u, zf, r, flat in places:
         x = u * W / 2; z = zf * H
         y = g.front_y(x, z)
         if y is None:
             continue
-        r = rng.uniform(lo_r, hi_r)
         ya, yb = g.front_y(x - r, z), g.front_y(x + r, z)
-        if ya is None or yb is None or max(abs(ya - y), abs(yb - y)) > N("chipFlatness") * r:
+        if flat and (ya is None or yb is None or max(abs(ya - y), abs(yb - y)) > N("chipFlatness") * r):
             continue  # a spall comes off a flat of the skin, not out of a hollow
         c = (x + rng.uniform(-r, r) * 0.3, y - r * rng.uniform(*N("chipOut")), z)
         rr = (r * rng.uniform(0.8, 1.6), r, r * rng.uniform(0.6, 1.2))
