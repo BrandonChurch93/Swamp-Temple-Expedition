@@ -1,0 +1,291 @@
+{
+  "unit": "landing",
+  "parts": [
+    {
+      "id": "landing.swamp-water-landing",
+      "name": "Swamp water, landing",
+      "method": "Water",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/landing/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "landing.bed-under-the-landing",
+      "name": "Bed under the landing",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/landing/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "landing.landing-platform-of-the-dock",
+      "name": "Landing platform of the dock",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/landing/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "landing.boardwalk-first-run-from-the-platform",
+      "name": "Boardwalk, first run from the platform",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/landing/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "landing.flat-boat",
+      "name": "Flat boat",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/landing/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "landing.sunken-plank-beside-the-dock",
+      "name": "Sunken plank beside the dock",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/landing/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "landing.pale-roots-under-the-surface-beside-the-dock",
+      "name": "Pale roots under the surface beside the dock",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/landing/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "landing.near-mooring-post-machete-stuck-in-its-top-iron-hook-with-the-lantern",
+      "name": "Near mooring post (machete stuck in its top, iron hook with the lantern)",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/landing/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "landing.dock-post-far-right",
+      "name": "Dock post, far right",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/landing/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "landing.dock-post-leaning-left",
+      "name": "Dock post, leaning, left",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/landing/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "landing.dock-post-far-left",
+      "name": "Dock post, far left",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/landing/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "landing.dock-post-centre-far",
+      "name": "Dock post, centre far",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/landing/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "landing.dock-post-right-far",
+      "name": "Dock post, right far",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/landing/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "landing.boardwalk-post",
+      "name": "Boardwalk post",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/landing/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "landing.giant-trunk-beside-the-dock-left-of-the-boardwalk",
+      "name": "Giant trunk beside the dock (left of the boardwalk)",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/landing/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "landing.trunk-left",
+      "name": "Trunk, left",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/landing/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "landing.trunk-right-of-the-boardwalk",
+      "name": "Trunk, right of the boardwalk",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/landing/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "landing.trunk-far-right",
+      "name": "Trunk, far right",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/landing/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "landing.trunk-right-near",
+      "name": "Trunk, right near",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/landing/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "landing.trunk-far-left",
+      "name": "Trunk, far left",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/landing/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "landing.trunk-left-far",
+      "name": "Trunk, left far",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/landing/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "landing.step-off",
+      "name": "The bow of the boat as the step onto the platform (not in the layout: the walk needs it)",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/landing/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    }
+  ]
+}

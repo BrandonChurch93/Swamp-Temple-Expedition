@@ -1,0 +1,13 @@
+// The keys of config/showcase.json that the code of src/scenes/roots/ reads on the page (src/core/draw.ts, THE KEYS
+// OF THE CONFIG A FOLDER READS), through ../logrun/blockout.ts and ../logrun/takes.ts. This file imports nothing
+// and exports one constant.
+export const configPaths: readonly string[] = [
+  'units.roots.area',
+  'clock.tickHz',
+  'walk.bodyWidthM',
+  'walk.build.stepRiseM',
+  'hands.items.machete.hand',
+  'hands.items.lantern.hand',
+  'creatures.spider.unit',
+  'creatures.alligator.does',
+];

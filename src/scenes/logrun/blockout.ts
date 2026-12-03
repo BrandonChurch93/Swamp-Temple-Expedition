@@ -1,0 +1,458 @@
+// The blockout of the far half of the route, shared by the folders of its six units (logrun, roots, flooded,
+// sideroom, heart, escape). It lies in this folder because the files directly under src/scenes/ belong to the
+// builder of the near half. Everything here is read from world/layout.json, the config and the walk's table:
+// a thing's size and place are the layout's, a part's id is made from the unit and the layout's name for it.
+// A stand-in is grey and plain (kit/03-METHOD.md): nothing here says how a thing looks.
+import { NO_TURN, turnAboutY, type DrawList, type PlanPoint, type Pose, type StandIn, type StandInShape } from '../../core/draw.ts';
+import type { Floor, Ground, HandName, Place, Shape, Solid, TickContext, Vec3, Water, World } from '../../walk/contract.ts';
+import { bottomOf, inside, topOf } from '../../walk/geometry.ts';
+import type { LayoutArea, LayoutSolid, WalkSources } from '../../walk/sources.ts';
+import { actsFrom, placeOf, startWalk, step as stepTable } from '../../walk/step.ts';
+import { allActs, allStates, outlineOf } from '../../walk/table.ts';
+import type { ActRow, StateRow, WalkTable } from '../../walk/types.ts';
+
+/** A solid of world/layout.json with the keys the far areas use beside the walk's own. */
+export interface FarSolid extends LayoutSolid { line?: number[][] }
+export interface FarDoor { name: string; p: number[] | null; width: number | null; height: number | null; from_unit: string; to_unit: string }
+export interface FarArea extends Omit<LayoutArea, 'solids'> {
+  solids: FarSolid[];
+  doors?: FarDoor[];
+  water_level_y?: number;
+  walk_keep_out?: { name: string; min: number[]; max: number[] }[];
+  boat_from_index?: number;
+  water?: { inside_levels: { area: string; level_y: number }[] };
+}
+
+/** The kinds of world/layout.json, as the blockout reads them. */
+const FLOOR_KINDS: readonly string[] = ['floor', 'step', 'platform'];
+const SOLID_KINDS: readonly string[] = ['wall', 'pillar', 'statue', 'plinth', 'rock', 'tree', 'prop'];
+const WATER_KIND = 'water';
+const LEFT_OUT_KINDS: readonly string[] = ['void'];
+
+/** The headings of kit/03-METHOD.md that plan a kind of thing: the `method` of its row in parts.json. */
+const METHOD = { place: 'The places', scenery: 'Scenery from the pictures', hero: 'Hero things', water: 'Water', breaks: 'Rooms that break' } as const;
+
+const v3 = (n: readonly number[]): Vec3 => [n[0], n[1], n[2]];
+
+/** The area of a unit: the one whose id the config gives the unit. */
+export function areaOf(sources: WalkSources, unit: string): FarArea {
+  const id = (sources.config.units as unknown as Record<string, { area: string }>)[unit]?.area;
+  const area = sources.layout.areas.find((a) => a.id === id);
+  if (!area) throw new Error(`The blockout of ${unit}: world/layout.json has no area for it.`);
+  return area as FarArea;
+}
+
+/** The areas of the route in the layout's order. */
+export const routeAreas = (sources: WalkSources): FarArea[] => sources.layout.areas as FarArea[];
+
+/** The keys of the big creatures of the config: a thing of the layout named for one is the creature's folder's to draw. */
+export function creatureWords(sources: WalkSources): string[] {
+  return Object.entries(sources.config.creatures).filter(([, v]) => typeof v === 'object' && v !== null && !Array.isArray(v)).map(([k]) => k.toLowerCase());
+}
+
+/** A thing of an area: a solid of the layout with the id of its part. */
+export interface Thing { part: string; unit: string; name: string; solid: FarSolid }
+
+const slug = (name: string): string => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+
+/** The id of a part: the unit, a dot, and the layout's name in small letters with no space. */
+export const partId = (unit: string, name: string): string => `${unit}.${slug(name)}`;
+
+/** Every thing of a unit's area that this folder draws: all the layout names but the empty spaces and the creatures. */
+export function thingsOf(sources: WalkSources, unit: string): Thing[] {
+  const creatures = creatureWords(sources);
+  return areaOf(sources, unit).solids
+    .filter((s) => !LEFT_OUT_KINDS.includes(s.kind) && s.size !== undefined && !creatures.some((c) => s.name.toLowerCase().includes(c)))
+    .map((solid) => ({ part: partId(unit, solid.name), unit, name: solid.name, solid }));
+}
+
+/** The words of a name, in small letters. */
+const wordsOf = (text: string): string[] => text.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 0);
+
+/** The things whose name holds every word of these words (the table's word for a thing: "thin roots", "webs", "journal"). */
+export function thingsNamed(things: readonly Thing[], words: string): Thing[] {
+  const asked = wordsOf(words);
+  return things.filter((t) => { const has = wordsOf(t.name); return asked.every((w) => has.includes(w)); });
+}
+
+const sizeOf = (s: LayoutSolid): Vec3 => [s.size?.[0] ?? 0, s.size?.[1] ?? 0, s.size?.[2] ?? 0];
+const axisOf = (s: LayoutSolid): 'x' | 'y' | 'z' => (s.axis === 'x' || s.axis === 'z' ? s.axis : 'y');
+
+/** The stand-in's shape of a solid of the layout, at the layout's size. */
+export function shapeOf(s: LayoutSolid): StandInShape {
+  const size = sizeOf(s);
+  if (s.kind === WATER_KIND) {
+    const [hx, hz] = [size[0] / 2, size[2] / 2];
+    const outline: PlanPoint[] = [[-hx, -hz], [hx, -hz], [hx, hz], [-hx, hz]];
+    return { kind: 'water', outline, depthM: size[1] };
+  }
+  return s.shape === 'cylinder' ? { kind: 'cylinder', size, axis: axisOf(s) } : { kind: 'box', size };
+}
+
+/** The pose of a solid of the layout, moved by `by`: its centre, or for water the middle of its surface. */
+export function poseOf(s: LayoutSolid, by: readonly number[] = [0, 0, 0]): Pose {
+  const up = s.kind === WATER_KIND ? sizeOf(s)[1] / 2 : 0;
+  return { p: [s.centre[0] + by[0], s.centre[1] + by[1] + up, s.centre[2] + by[2]], q: s.turn_y_deg ? turnAboutY(s.turn_y_deg) : [...NO_TURN] };
+}
+
+/** The stand-in of a thing as the layout has it, or moved by `by`, or with another shape of the folder's own. */
+export function standIn(thing: Thing, by: readonly number[] = [0, 0, 0], shape: StandInShape = shapeOf(thing.solid)): StandIn {
+  return { is: 'standin', part: thing.part, unit: thing.unit, standIn: true, shape, pose: poseOf(thing.solid, by) };
+}
+
+/** The shape of a solid for the walk, moved by `by`: an upright cylinder is round, everything else a box. */
+export function walkShape(s: LayoutSolid, by: readonly number[] = [0, 0, 0]): Shape {
+  const size = sizeOf(s);
+  const centre: Vec3 = [s.centre[0] + by[0], s.centre[1] + by[1], s.centre[2] + by[2]];
+  if (s.shape === 'cylinder' && axisOf(s) === 'y') return { kind: 'round', centre, radiusM: size[0] / 2, heightM: size[1] };
+  return { kind: 'box', centre, size, turnYDeg: s.turn_y_deg ?? 0 };
+}
+
+/** A box between two corners. */
+export function boxBetween(min: readonly number[], max: readonly number[]): Shape {
+  return { kind: 'box', centre: [(min[0] + max[0]) / 2, (min[1] + max[1]) / 2, (min[2] + max[2]) / 2], size: [max[0] - min[0], max[1] - min[1], max[2] - min[2]], turnYDeg: 0 };
+}
+
+/** The whole box of an area. */
+export function boundsOf(area: FarArea): { min: number[]; max: number[] } {
+  if (!area.bounds) throw new Error(`The blockout: the area ${area.id} has no bounds in world/layout.json.`);
+  return area.bounds;
+}
+
+/** The part of an area's box between two places along the way in (z): a place of the table that runs from wall to wall. */
+export function span(area: FarArea, nearZ: number, farZ: number): Shape {
+  const b = boundsOf(area);
+  return boxBetween([b.min[0], b.min[1], Math.min(nearZ, farZ)], [b.max[0], b.max[1], Math.max(nearZ, farZ)]);
+}
+
+/** A shape grown by `m` to every side: what a hand can reach of a thing. */
+export function grown(shape: Shape, m: number): Shape {
+  if (shape.kind === 'round') return { ...shape, radiusM: shape.radiusM + m, heightM: shape.heightM + 2 * m };
+  return { ...shape, size: [shape.size[0] + 2 * m, shape.size[1] + 2 * m, shape.size[2] + 2 * m] };
+}
+
+/** True where a point lies inside a shape, in all three directions. */
+export const holds = (shape: Shape, p: readonly number[]): boolean => inside(shape, p[0], p[2]) && p[1] >= bottomOf(shape) && p[1] <= topOf(shape);
+
+/** The floors that the layout leaves out along a unit's way, as the blockout joins them. */
+export interface Join { id: string; part: string; name: string; shape: Shape }
+
+/** The area a door of this area leads to: the first door leads back, the last one on. */
+function neighbour(sources: WalkSources, area: FarArea, which: 'before' | 'after'): FarArea | undefined {
+  const own = area.unit;
+  const others = (area.doors ?? []).map((d) => d.to_unit).filter((u) => u !== own);
+  const unit = which === 'before' ? others[0] : others.length > 1 ? others[others.length - 1] : undefined;
+  return unit === undefined ? undefined : routeAreas(sources).find((a) => a.unit === unit && a.path.length > 0);
+}
+
+const inBox = (area: FarArea | undefined, p: readonly number[]): boolean => {
+  const b = area?.bounds;
+  return b !== undefined && p[0] >= b.min[0] - 1e-6 && p[0] <= b.max[0] + 1e-6 && p[2] >= b.min[2] - 1e-6 && p[2] <= b.max[2] + 1e-6;
+};
+
+/**
+ * The way of a unit: the last point of the path of the area it is entered from, its own path, and the first point
+ * of the area it leads on to. A unit's first point may stand well inside it (the flooded room's is on its stair),
+ * and the floor up to it, and on to its far door, is the unit's to hold.
+ */
+export function wayOf(sources: WalkSources, unit: string): Vec3[] {
+  const area = areaOf(sources, unit);
+  const before = neighbour(sources, area, 'before');
+  const after = neighbour(sources, area, 'after');
+  return [...(before ? [v3(before.path[before.path.length - 1].p)] : []), ...area.path.map((x) => v3(x.p)), ...(after ? [v3(after.path[0].p)] : [])];
+}
+
+const floorsOf = (area: FarArea): Floor[] => area.solids.filter((s) => FLOOR_KINDS.includes(s.kind) && !s.moves && s.size !== undefined).map((s) => ({ id: s.name, shape: walkShape(s) }));
+
+const topAt = (floors: readonly Floor[], x: number, z: number): number | null => {
+  let top: number | null = null;
+  for (const f of floors) if (inside(f.shape, x, z)) top = top === null ? topOf(f.shape) : Math.max(top, topOf(f.shape));
+  return top;
+};
+
+/**
+ * Where the layout lists no floor under a unit's way inside the unit's own box, a slab of the blockout joins the
+ * floors on both sides: at the height of the floor before the gap, as wide as the unit's narrowest door, down to
+ * the bottom of the unit's box. Each is an open point for the layout, and is drawn and listed as a part.
+ */
+export function joinsOf(sources: WalkSources, unit: string): Join[] {
+  const area = areaOf(sources, unit);
+  if (!area.bounds) return [];
+  const b = area.bounds;
+  const floors = floorsOf(area);
+  if (floors.length === 0) return [];
+  const stepM = sources.config.walk.bodyWidthM / 4;
+  const widths = (area.doors ?? []).map((d) => d.width).filter((w): w is number => typeof w === 'number' && w > 0);
+  const widthM = widths.length > 0 ? Math.min(...widths) : sources.config.walk.bodyWidthM * 2;
+  const way = wayOf(sources, unit);
+  const before = neighbour(sources, area, 'before');
+  // A place of the way is the unit's to floor where it lies in the unit's box, or, on the leg into it, in no box at all.
+  const own = (p: readonly number[], leg: number) => inBox(area, p) || (before !== undefined && leg === 0 && !inBox(before, p));
+  const joins: Join[] = [];
+  let lastTop: number | null = null;
+  let gap: { from: Vec3; to: Vec3; top: number } | null = null;
+  const close = () => {
+    if (!gap) return;
+    const [dx, dz] = [gap.to[0] - gap.from[0], gap.to[2] - gap.from[2]];
+    const alongZ = Math.abs(dz) >= Math.abs(dx);
+    const lengthM = Math.hypot(dx, dz) + 2 * stepM;
+    const bottom = Math.min(b.min[1], gap.top - sources.config.walk.build.stepRiseM);
+    const n = joins.length + 1;
+    const name = `Floor joined where the layout lists none, ${n}`;
+    joins.push({
+      id: name, part: partId(unit, name), name,
+      shape: { kind: 'box', centre: [(gap.from[0] + gap.to[0]) / 2, (gap.top + bottom) / 2, (gap.from[2] + gap.to[2]) / 2], size: alongZ ? [widthM, gap.top - bottom, lengthM] : [lengthM, gap.top - bottom, widthM], turnYDeg: 0 },
+    });
+    gap = null;
+  };
+  for (let i = 0; i + 1 < way.length; i += 1) {
+    const [p, q] = [way[i], way[i + 1]];
+    const n = Math.max(1, Math.ceil(Math.hypot(q[0] - p[0], q[2] - p[2]) / stepM));
+    for (let k = 0; k <= n; k += 1) {
+      const at: Vec3 = [p[0] + ((q[0] - p[0]) * k) / n, p[1] + ((q[1] - p[1]) * k) / n, p[2] + ((q[2] - p[2]) * k) / n];
+      const top = topAt(floors, at[0], at[2]);
+      if (top !== null || !own(at, i)) { close(); if (top !== null) lastTop = top; continue; }
+      if (gap) gap.to = at; else gap = { from: at, to: at, top: lastTop ?? way[0][1] };
+    }
+  }
+  close();
+  return joins;
+}
+
+/** The stand-in of a joined floor: a box at its place. */
+export function joinStandIn(unit: string, join: Join): StandIn {
+  const s = join.shape;
+  if (s.kind !== 'box') throw new Error('A joined floor is a box.');
+  return { is: 'standin', part: join.part, unit, standIn: true, shape: { kind: 'box', size: s.size }, pose: { p: s.centre, q: [...NO_TURN] } };
+}
+
+/**
+ * The ground of a unit as the layout gives it: its floors (floors, steps, platforms), its solids (walls, pillars,
+ * statues, plinths, rocks, trees, things that stand), its waters, the boxes the layout keeps the walker out of,
+ * and the joined floors. What moves is left out: its system hands it over at every tick. Roots, webs and roofs
+ * stop nobody.
+ */
+export function groundOf(sources: WalkSources, unit: string, places: Place[]): Ground {
+  const area = areaOf(sources, unit);
+  const things = thingsOf(sources, unit).filter((t) => !t.solid.moves);
+  const solids: Solid[] = things.filter((t) => SOLID_KINDS.includes(t.solid.kind)).map((t) => ({ id: t.name, shape: walkShape(t.solid) }));
+  for (const keep of area.walk_keep_out ?? []) solids.push({ id: keep.name, shape: boxBetween(keep.min, keep.max) });
+  const waters: Water[] = things.filter((t) => t.solid.kind === WATER_KIND).map((t) => ({ id: t.name, shape: walkShape(t.solid) }));
+  return { floors: [...floorsOf(area), ...joinsOf(sources, unit).map((j) => ({ id: j.id, shape: j.shape }))], solids, waters, places };
+}
+
+/** Every stand-in of a unit: each thing as the layout has it, but for those `over` gives another list for (none: it is gone). */
+export function drawThings(sources: WalkSources, unit: string, over: (thing: Thing) => StandIn[] | undefined = () => undefined): DrawList {
+  const list: StandIn[] = [];
+  for (const thing of thingsOf(sources, unit)) list.push(...(over(thing) ?? [standIn(thing)]));
+  for (const join of joinsOf(sources, unit)) list.push(joinStandIn(unit, join));
+  return list;
+}
+
+/** A row of a folder's parts.json. */
+export interface PartRow { id: string; name: string; method: string; state: 'stand-in'; madeOf: { by: 'stand-in'; files: string[] } }
+
+/** The method that plans a thing, by the layout's kind for it. */
+function methodOf(s: FarSolid): string {
+  if (s.kind === WATER_KIND) return METHOD.water;
+  if (FLOOR_KINDS.includes(s.kind) || ['wall', 'ceiling', 'pillar', 'plinth'].includes(s.kind)) return METHOD.place;
+  if (s.moves && s.kind === 'rock') return METHOD.breaks;
+  if (s.moves && (s.kind === 'prop' || s.kind === 'statue')) return METHOD.hero;
+  return METHOD.scenery;
+}
+
+/** The rows of a unit's parts.json: one for each thing it draws, each a stand-in made in the unit's draw.ts. */
+export function partRows(sources: WalkSources, unit: string): { unit: string; parts: PartRow[] } {
+  const files = [`src/scenes/${unit}/draw.ts`];
+  const row = (id: string, name: string, method: string): PartRow => ({ id, name, method, state: 'stand-in', madeOf: { by: 'stand-in', files } });
+  return {
+    unit,
+    parts: [
+      ...thingsOf(sources, unit).map((t) => row(t.part, t.name, methodOf(t.solid))),
+      ...joinsOf(sources, unit).map((j) => row(j.part, j.name, METHOD.place)),
+    ],
+  };
+}
+
+// THE TABLE. A mechanism is moved by the state the walk hands over: a folder's slot keeps the state of the table
+// it last saw, and takes each row of the table that lies between that state and the one of this tick.
+
+export const stateRow = (table: WalkTable, id: string): StateRow | undefined => allStates(table).find((s) => s.id === id);
+
+/** The id of a state of a unit by the walk's key for it; it fails in words where the table has none. */
+export function stateOf(table: WalkTable, unit: string, key: string): string {
+  const id = `${unit}.${key}`;
+  if (!stateRow(table, id)) throw new Error(`The blockout of ${unit}: the walk's table has no state \`${id}\`.`);
+  return id;
+}
+
+/** The states of a unit's own area, in the table's order. */
+export function statesOf(table: WalkTable, sources: WalkSources, unit: string): StateRow[] {
+  const area = areaOf(sources, unit);
+  return table.areas.find((a) => a.area === area.id)?.states ?? [];
+}
+
+/** The states of a unit's area that a going of the table leads into: each needs a place under its own id (the walk's state.ts, goingOf). */
+export function walkedInto(table: WalkTable, sources: WalkSources, unit: string): StateRow[] {
+  const goings = allActs(table).filter((r) => r.by === 'walker' && r.thing === undefined && r.line === undefined);
+  return statesOf(table, sources, unit).filter((s) => goings.some((r) => r.to === s.id));
+}
+
+/**
+ * The places, with one more for every state walked into that the table gives the place of another state: the
+ * same shape under its own id. `elsewhere` are the places of another unit, for a state that stands in its room.
+ */
+export function withShared(table: WalkTable, sources: WalkSources, unit: string, places: readonly Place[], elsewhere: readonly Place[] = []): Place[] {
+  const out = [...places];
+  for (const state of walkedInto(table, sources, unit)) {
+    if (out.some((p) => p.state === state.id)) continue;
+    const of = placeOf(table, state.id);
+    for (const p of [...places, ...elsewhere]) if (p.state === of) out.push({ state: state.id, shape: p.shape });
+  }
+  return out;
+}
+
+/** The fewest rows of the table that lead from one state to another: one row where one joins them. */
+export function rowsBetween(table: WalkTable, from: string, to: string): ActRow[] {
+  if (from === to) return [];
+  const came = new Map<string, ActRow>();
+  const queue = [from];
+  const seen = new Set(queue);
+  for (let n = 0; n < queue.length; n += 1) {
+    for (const row of actsFrom(table, queue[n])) {
+      if (seen.has(row.to)) continue;
+      seen.add(row.to);
+      came.set(row.to, row);
+      if (row.to === to) {
+        const rows: ActRow[] = [];
+        for (let at = to; at !== from;) { const r = came.get(at)!; rows.unshift(r); at = r.from; }
+        return rows;
+      }
+      queue.push(row.to);
+    }
+  }
+  return [];
+}
+
+/**
+ * The rows that lead a walker from the start of the walk to a state: along the outline as far as it comes nearest,
+ * then by the fewest rows off it. A slot made at a preset is the slot of a walker who came this way.
+ */
+export function wayTo(table: WalkTable, seed: number, to: string): ActRow[] {
+  const rowsById = new Map(allActs(table).map((r) => [r.id, r]));
+  let walker = startWalk(table, seed).walker;
+  const taken: ActRow[] = [];
+  let best: { rows: ActRow[]; more: ActRow[] } | null = walker.at === to ? { rows: [], more: [] } : null;
+  const weigh = () => {
+    if (best && best.more.length === 0) return;
+    const more = walker.at === to ? [] : rowsBetween(table, walker.at, to);
+    if (walker.at !== to && more.length === 0) return;
+    if (!best || more.length < best.more.length) best = { rows: [...taken], more };
+  };
+  weigh();
+  for (const input of outlineOf(table)) {
+    if (best && best.more.length === 0) break;
+    const r = stepTable(table, walker, input);
+    if (!r.ok) continue;
+    const row = r.act === undefined ? undefined : rowsById.get(r.act);
+    if (row) taken.push(row);
+    walker = r.walker;
+    weigh();
+  }
+  return best ? [...best.rows, ...best.more] : [];
+}
+
+/** A folder's slot: the state of the table it last saw, and whatever of its own. */
+export interface Seen { at: string }
+
+/** A mechanism as a fold over the rows of the table. */
+export interface Mechanism<S extends Seen> {
+  /** The slot before the walk's first act. */
+  rest(world: World): S;
+  /** The slot after one row of the table was taken. */
+  on(slot: S, row: ActRow, world: World): S;
+}
+
+/** The slot of a walker who stands in a state, come the way of `wayTo`. */
+export function slotAt<S extends Seen>(mech: Mechanism<S>, world: World, seed: number, at: string): S {
+  let slot = mech.rest(world);
+  for (const row of wayTo(world.table, seed, at)) slot = mech.on(slot, row, world);
+  return { ...slot, at };
+}
+
+/** The slot brought to the state of the table of this tick: every row between the state it last saw and this one is taken. */
+export function follow<S extends Seen>(mech: Mechanism<S>, slot: S, world: World, at: string): S {
+  if (slot.at === at) return slot;
+  let next = slot;
+  for (const row of rowsBetween(world.table, slot.at, at)) next = mech.on(next, row, world);
+  return { ...next, at };
+}
+
+/** True for a row that a walker's hand or tool does to a thing with these words. */
+export const actsOn = (row: ActRow, verb: string, thing: string): boolean => row.by === 'walker' && row.verb === verb && row.thing === thing;
+
+/** The acts on things of a unit's own area that a walker does: each verb and thing once. */
+export function thingActs(table: WalkTable, sources: WalkSources, unit: string): { verb: string; thing: string; tool?: string }[] {
+  const area = areaOf(sources, unit);
+  const out: { verb: string; thing: string; tool?: string }[] = [];
+  for (const row of table.areas.find((a) => a.area === area.id)?.acts ?? []) {
+    if (row.by !== 'walker' || row.thing === undefined || out.some((x) => x.verb === row.verb && x.thing === row.thing)) continue;
+    out.push({ verb: row.verb, thing: row.thing, ...(row.needs?.inHand?.[0] === undefined ? {} : { tool: row.needs.inHand[0] }) });
+  }
+  return out;
+}
+
+// THE REACH. What a hand or a tool can reach of a unit's things, each with the table's verb and thing for it
+// (the lead's ruling of Dec 3, 2026, 2:43 AM MT: a scene reports the acts on its own mechanisms). Until
+// src/scenes/reach.ts of the near half and the exports of src/hands/ stand, this is the folder's own form.
+
+export interface Reach {
+  /** The thing reached: the name of its part. */
+  id: string;
+  verb: string;
+  thing: string;
+  shape: Shape;
+  /** `tool`: the hand that holds the row's tool comes into the shape. `grip`: a hand closes inside it. `feet`: the walker steps into it. */
+  by: 'tool' | 'grip' | 'feet';
+}
+
+const HANDS: readonly HandName[] = ['main', 'other'];
+
+/**
+ * The hands that hold a tool at this tick. The one place that reads where the hands are and what they grip, until
+ * src/hands/ exports it: a tool in a hand is in the hand the config gives it, or in either where it gives both.
+ */
+export function handsHolding(tick: TickContext, tool: string): HandName[] {
+  if (tick.table().tools[tool] !== 'hand') return [];
+  const hand = tick.world.sources.config.hands.items[tool]?.hand;
+  return HANDS.includes(hand as HandName) ? [hand as HandName] : [...HANDS];
+}
+
+/**
+ * Reports each act of the table that the walker does on a reach shape at this tick, once: at the tick the tool's
+ * hand comes into the shape, a hand closes inside it, or the feet step into it. `done` is told each act that held.
+ */
+export function report(tick: TickContext, reaches: readonly Reach[], done: (reach: Reach, row: ActRow) => void = () => undefined): void {
+  const rowsById = new Map(allActs(tick.world.table).map((r) => [r.id, r]));
+  for (const reach of reaches) {
+    const row = actsFrom(tick.world.table, tick.table().at).find((r) => actsOn(r, reach.verb, reach.thing));
+    if (!row) continue;
+    let where: Vec3 | null = null;
+    if (reach.by === 'feet') {
+      const [now, was] = [tick.walker.feet, tick.before.walker.feet];
+      if (inside(reach.shape, now[0], now[2]) && !inside(reach.shape, was[0], was[2])) where = now;
+    } else {
+      const tool = row.needs?.inHand?.[0];
+      const hands = reach.by === 'tool' && tool !== undefined ? handsHolding(tick, tool) : HANDS;
+      for (const hand of hands) {
+        const now = tick.walker.hands[hand].p;
+        const entered = reach.by === 'tool' ? !holds(reach.shape, tick.before.walker.hands[hand].p) : tick.gripped[hand];
+        if (holds(reach.shape, now) && entered) { where = now; break; }
+      }
+    }
+    if (!where) continue;
+    const result = tick.act({ verb: reach.verb, thing: reach.thing }, { p: where });
+    const taken = result.ok && result.act !== undefined ? rowsById.get(result.act) : undefined;
+    if (taken) done(reach, taken);
+  }
+}

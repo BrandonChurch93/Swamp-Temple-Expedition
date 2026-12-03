@@ -26,8 +26,7 @@ export function pictureSizeOf(config, id) {
 }
 
 /** The music files in `music.sourceDir`, by name. Empty when the folder is not there. */
-export function musicFiles(config) {
-  const dir = rootPath(config.music.sourceDir);
+export function musicFiles(config, dir = rootPath(config.music.sourceDir)) {
   if (!existsSync(dir)) return [];
   return readdirSync(dir).filter((f) => SOUND_FILES.test(f)).sort();
 }
