@@ -578,6 +578,63 @@ describe('the water at the tick the walker himself comes into a room (the lead\'
   });
 });
 
+describe('the water at a walker\'s feet as he walks from room to room on the site', () => {
+  /**
+   * A walker who goes the layout's way out from the point of the room before to a room's point and a body's
+   * length on: tick by tick the state of the table, the water's height and the height of his feet.
+   */
+  function goesInto(sys: System<EscapeSlot>, room: (typeof rooms)[number], before: (typeof rooms)[number]): { at: string[]; surface: number[]; feet: number[]; setBacks: string[] } {
+    const w = sys === system ? world : makeWorld(sources, systems.map((s) => (s.name === UNIT ? (sys as System) : s)));
+    const still = stillInputs(w);
+    let state = stateAt(before.back, before.point, w);
+    const [from, to] = [alongOf(way, before.point), alongOf(way, room.point) + sources.config.walk.bodyWidthM * 2];
+    const stops = [...way.filter((p) => alongOf(way, p) > from + 1e-9 && alongOf(way, p) < to - 1e-9), pointAlong(way, to)];
+    const shown = { at: [state.walker.table.at], surface: [slotOf<EscapeSlot>(state, UNIT).surfaceYM], feet: [state.walker.feet[1]], setBacks: [] as string[] };
+    const bound = Math.round(2 * before.seconds * hz);
+    for (const stop of stops) {
+      for (let n = 0; n < bound && Math.hypot(state.walker.feet[0] - stop[0], state.walker.feet[2] - stop[2]) > 1e-6; n += 1) {
+        const stepped = stepState(w, state, { ...still, move: moveToward(w, state, still, [stop[0], stop[2]]) });
+        state = stepped.state;
+        shown.setBacks.push(...stepped.events.flatMap((e) => (e.kind === 'setBack' ? [e.id] : [])));
+        shown.at.push(state.walker.table.at);
+        shown.surface.push(slotOf<EscapeSlot>(state, UNIT).surfaceYM);
+        shown.feet.push(state.walker.feet[1]);
+      }
+    }
+    return shown;
+  }
+  /**
+   * What is wrong with it: he is set back; he never comes into the room; the water falls; or water stands over
+   * his feet at once: deeper in one tick than it was, by more than his feet went down and a tick of the fastest
+   * room's rise.
+   */
+  function feetFaults(sys: System<EscapeSlot>): string[] {
+    const faults: string[] = [];
+    const most = Math.max(...rooms.map((room) => room.riseMps)) / hz;
+    for (const [i, room] of rooms.entries()) {
+      if (i === 0) continue;
+      const shown = goesInto(sys, room, rooms[i - 1]);
+      if (shown.setBacks.length > 0) faults.push(`${room.id}: he is set back on the way in`);
+      if (!shown.at.some((id) => roomAt(world, id) === i)) { faults.push(`${room.id}: he never comes into the room`); continue; }
+      for (let n = 1; n < shown.surface.length; n += 1) {
+        if (shown.surface[n] < shown.surface[n - 1] - 1e-12) faults.push(`${room.id}, tick ${n}: the water falls from ${shown.surface[n - 1]} to ${shown.surface[n]}`);
+        const [was, is] = [Math.max(0, shown.surface[n - 1] - shown.feet[n - 1]), shown.surface[n] - shown.feet[n]];
+        if (is > was + Math.max(0, shown.feet[n - 1] - shown.feet[n]) + most + 1e-9) faults.push(`${room.id}, tick ${n} (${shown.at[n]}): the water stands ${is.toFixed(3)} m over his feet at once, and stood ${was.toFixed(3)} m over them a tick before`);
+      }
+    }
+    return faults;
+  }
+  it('never stands over his feet at once and never falls, into every room after the first', { timeout: 300000 }, () => {
+    expect(rooms.length).toBeGreaterThan(1);
+    expect(feetFaults(system)).toEqual([]);
+  });
+  it('fails on a broken copy: a water that stands at the room\'s own height at once when he comes in, as the blockout had it', { timeout: 300000 }, () => {
+    const atOnce = { ...system, step: (slot: EscapeSlot, tick: Parameters<typeof system.step>[1]) => { const next = system.step(slot, tick); return next.water >= 0 && next.water !== slot.water ? { ...next, surfaceYM: rooms[next.water].fromYM } : next; } };
+    const faults = feetFaults(atOnce);
+    expect(faults.some((fault) => fault.includes('at once'))).toBe(true);
+  });
+});
+
 describe('the eyes ahead that the water\'s ceiling is held under (the lead\'s ruling of Dec 3, 2026, 10:04 AM MT)', () => {
   const below = sources.config.walk.build.escapeWaterHeldBelowEyesM;
   const eyes = sources.config.walk.eyeHeightM;
