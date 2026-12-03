@@ -12,7 +12,7 @@ import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync 
 import { dirname } from 'node:path';
 import { checkFile, checkSound } from './checks.mjs';
 import { decodeFile, wavBytes } from './wav.mjs';
-import { formatShape } from './plan.mjs';
+import { formatShape, rowOfCall } from './plan.mjs';
 import { CAUSE_OPEN } from './records.mjs';
 
 export const FIXES = ['up', 'down', 'trim', 'join'];
@@ -25,6 +25,11 @@ const db = (x) => (x > 0 ? 20 * Math.log10(x) : -Infinity);
 const linear = (dbValue) => 10 ** (dbValue / 20);
 const round = (x, places = 2) => (Number.isFinite(x) ? Math.round(x * 10 ** places) / 10 ** places : x);
 const isNumber = (v) => typeof v === 'number' && Number.isFinite(v);
+// The fade of a trim and the crossfade of a join each have a key of their own under elevenlabs.checks
+// (one key, one meaning: the lead, Dec 3, 2026). Until a key holds a number, its fix is not made.
+export const FADE_KEYS = { trim: 'trimFadeSeconds', join: 'joinCrossfadeSeconds' };
+const noKey = (name, what) => `the config holds no number for elevenlabs.checks.${name}: ${what} is made until that key stands (the lead, Dec 3, 2026)`;
+
 const quantise = (v) => Math.max(-STEPS, Math.min(STEPS - 1, Math.round(v * STEPS))) / STEPS;
 
 function peakOf(sound) {
@@ -57,7 +62,10 @@ function turnUp(sound, row, config) {
   if (!now.failed.includes('not silent')) return { refusal: `its peak (${now.measured.peakDb} dB) is not under elevenlabs.checks.peakMinDb (${c.peakMinDb} dB): there is nothing to turn up` };
   if (now.failed.length > 1) return { refusal: `it fails more than its peak (${now.failed.join(', ')}): a take is turned up when it fails only because its peak is under elevenlabs.checks.peakMinDb (addendum 005, rule 30)` };
   const g = gainTo(sound, c.turnUpToPeakDb);
-  return { sound: g.sound, row, did: `turned up by ${round(g.gainDb)} dB, one gain for the whole take: sample peak ${round(g.fromDb)} dB before, ${round(g.toDb)} dB after (the aim is \`elevenlabs.checks.turnUpToPeakDb\`, ${c.turnUpToPeakDb} dB; addendum 005, rule 30)`, gainDb: g.gainDb };
+  // Two numbers, and each is rounded once, here where it is written: what the check names (from the
+  // peak up to the aim itself) and the gain that was applied (up to the largest step a 16-bit file
+  // holds at or under the aim), which is the smaller of the two by less than one such step.
+  return { sound: g.sound, row, did: `turned up by ${round(g.gainDb)} dB, one gain for the whole take: sample peak ${round(g.fromDb)} dB before, ${round(g.toDb)} dB after (the aim is \`elevenlabs.checks.turnUpToPeakDb\`, ${c.turnUpToPeakDb} dB; addendum 005, rule 30). The check names ${round(now.exact.turnUpDb)} dB, from the peak up to the aim itself; the gain applied puts the peak on the largest step a 16-bit file holds at or under the aim, so it is the smaller by ${round(now.exact.turnUpDb - g.gainDb, 4)} dB`, gainDb: g.gainDb, needDb: now.exact.turnUpDb };
 }
 
 // kit/12-SOUND.md, 6: a take that is not clipped and peaks over mix.truePeakMaxDb is turned down.
@@ -87,6 +95,7 @@ function headSilence(sound, config) {
 // the asked length, silence at its head first and the rest from its end.
 function trim(sound, row, config, options) {
   const c = config.elevenlabs.checks;
+  if (!isNumber(c[FADE_KEYS.trim]) || c[FADE_KEYS.trim] <= 0) return { refusal: noKey(FADE_KEYS.trim, 'no trim') };
   const rate = sound.sampleRate;
   const named = options.from !== undefined || options.to !== undefined;
   let from = 0;
@@ -111,18 +120,18 @@ function trim(sound, row, config, options) {
     how = `to the ${row.seconds} s asked: ${round(from / rate, 3)} s of silence cut from its head and ${round((sound.frames - to) / rate, 3)} s from its end`;
   }
   const channels = sound.channels.map((ch) => Float32Array.from(ch.subarray(from, to)));
-  // A cut end of a one-shot is faded over one slice of elevenlabs.checks.levelWindowSeconds, so the cut
-  // makes no click. A loop is not faded: its ends are proven by the loop checks and mended by the join.
+  // A cut end of a one-shot is faded over elevenlabs.checks.trimFadeSeconds, so the cut makes no
+  // click. A loop is not faded: its ends are proven by the loop checks and mended by the join.
   let fade = 'no fade, for a loop\'s ends are checked as a join';
-  if (row.type !== 'loop') {
-    const w = Math.max(1, Math.min(Math.floor((to - from) / 2), Math.round(c.levelWindowSeconds * rate)));
+  if (row.type !== 'loop' || row.clip) {
+    const w = Math.max(1, Math.min(Math.floor((to - from) / 2), Math.round(c[FADE_KEYS.trim] * rate)));
     for (const ch of channels) {
       for (let i = 0; i < w; i += 1) {
         if (from > 0) ch[i] *= i / w;
         if (to < sound.frames) ch[ch.length - 1 - i] *= i / w;
       }
     }
-    fade = `each cut end faded over ${c.levelWindowSeconds} s (\`elevenlabs.checks.levelWindowSeconds\`), so the cut makes no click`;
+    fade = `each cut end faded over ${c[FADE_KEYS.trim]} s (\`elevenlabs.checks.${FADE_KEYS.trim}\`), so the cut makes no click`;
   }
   return { sound: soundOf(sound, channels), row, did: `trimmed ${how}; ${round(sound.frames / rate, 3)} s before, ${round((to - from) / rate, 3)} s after; ${fade}` };
 }
@@ -144,8 +153,10 @@ function crossfade(a, b, x) {
 // the last sample runs on into the first. With a second take the two are first joined into one bed.
 function join(sound, row, config, options) {
   const c = config.elevenlabs.checks;
+  if (row.clip) return { refusal: 'a join is the fix of a loop file, and a clip of the bracket test is none: it is kept as it comes (addendum 005, rule 33)' };
   if (row.type !== 'loop') return { refusal: 'a join is the fix of a loop, and this row is a one-shot' };
-  const seconds = options.crossfade === undefined ? c.loopJoinWindowSeconds : Number(options.crossfade);
+  if (!isNumber(c[FADE_KEYS.join]) || c[FADE_KEYS.join] <= 0) return { refusal: noKey(FADE_KEYS.join, 'no join') };
+  const seconds = options.crossfade === undefined ? c[FADE_KEYS.join] : Number(options.crossfade);
   if (!isNumber(seconds) || seconds <= 0) return { refusal: '--crossfade takes seconds as a number over 0' };
   const x = Math.round(seconds * sound.sampleRate);
   const other = options.withSound;
@@ -163,7 +174,7 @@ function join(sound, row, config, options) {
   if (x < 1 || 2 * x >= frames) return { refusal: `a crossfade of ${seconds} s is too long for this take` };
   // The loop starts with its old end fading into its old start, and ends where that fade began.
   const looped = channels.map((ch) => crossfade(ch.subarray(frames - x), ch.subarray(0, frames - x), x));
-  const source = options.crossfade === undefined ? '`elevenlabs.checks.loopJoinWindowSeconds`' : 'the caller\'s --crossfade';
+  const source = options.crossfade === undefined ? `\`elevenlabs.checks.${FADE_KEYS.join}\`` : 'the caller\'s --crossfade';
   return { sound: soundOf(sound, looped), row: outRow, did: `joined as a loop on this side: ${words}the last ${seconds} s faded into the first at equal power (${source}); ${round((other ? sound.frames + other.frames : sound.frames) / sound.sampleRate, 3)} s before, ${round(looped[0].length / sound.sampleRate, 3)} s after` };
 }
 
@@ -212,7 +223,7 @@ export function pcmOf(sound) {
 // the test list, and for any other file of the sound list from its own row.
 export function rowOfTake(take, calls, cues) {
   const call = calls.find((c) => c.take === take);
-  if (call) return { id: call.id, type: call.type, seconds: call.seconds };
+  if (call) return { id: call.id, ...rowOfCall(call) };
   const m = /^([^./]+)\.(\d+)$/.exec(String(take));
   const cue = m && cues.cues.find((c) => c.id === m[1]);
   if (cue && Number(m[2]) >= 1 && Number(m[2]) <= cue.files) return { id: cue.id, type: cue.type, seconds: cue.seconds };

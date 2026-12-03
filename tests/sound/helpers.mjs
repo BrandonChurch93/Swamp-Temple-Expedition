@@ -4,7 +4,7 @@ import { mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { readConfig } from '../../tools/lib/config.mjs';
-import { readCues } from '../../pipeline/sound/lib/plan.mjs';
+import { readCues, rowOfCall } from '../../pipeline/sound/lib/plan.mjs';
 import { readPrompts, promptText } from '../../pipeline/sound/lib/prompts.mjs';
 import { withTotals } from '../../pipeline/sound/lib/ledger.mjs';
 import { writeTake } from '../../pipeline/sound/lib/wav.mjs';
@@ -59,7 +59,7 @@ export function fakePorts({ answers = [], rows = [], openerHold = 'none', pushed
       return a;
     },
     write: (call, bytes, format) => writeTake({ bytes, api: call.api, format, basePath: join(dir, call.take) }),
-    check: (path, call) => checkFile(path, { type: call.type, seconds: call.seconds }, config),
+    check: (path, call) => checkFile(path, rowOfCall(call), config),
     record: (r) => { ports.records.push(r); log.push(`record:${r.call.take}`); },
     afterCue: (x) => { log.push(`after:${x.call.take}`); return afterCue(x); },
   };
