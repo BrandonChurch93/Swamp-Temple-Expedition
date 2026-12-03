@@ -53,6 +53,7 @@ The film is three minutes or less and is cut from the walk. The walk itself is m
 - Third pass, 11:31 PM: wading ledge on three sides, pool to the left wall.
 - Fourth pass, Dec 2, 2026, 12:27 AM MT: the camera of picture 02 was re-solved held on the deck at the broken end, by the manager's ruling.
 - Fifth pass, Dec 2, 2026, 1:20 AM MT: the spider fight is at the near end of the hall (walker z -16.0, spider z -18.5); the logs are passed in one go and the set-back point is just inside the round door; the escape has one set-back point for each room and the water catches at the eyes; the round door follows the walker; two alligators in the escape; the escape inside keeps the last daylight.
+- Sixth pass, Dec 3, 2026, 5:40 AM MT: the walker steps onto the boardwalk 0.28 m further right, clear of the dock post; the alligator's line on the way in is re-laid clear of every trunk and post and crosses the axis 2.0 m past the broken end; the solid "Trunk, boardwalk right" of area 2 stands 4.2 m further right, and the boat's line out is re-laid so that the boat clears every trunk; the two lines of the scatter are re-laid inside the water of the crossing, and the big one is the one on the right; the stone disc lies on the eighth step of the flight. The way in is 0.009 m shorter, 138.84 m, which reads 138.8 to one decimal where 138.85 read 138.9. No time of the walk changed, and no other length. The rest of this paper and the drawn map are not re-made for it: where either differs from `world/layout.json`, the file holds.
 
 ## Area table
 
