@@ -36,7 +36,12 @@ export interface FarWords { state: 'showing' | 'shown'; ticksLeft: number; at: V
 
 const withWalker = (place: ToolPlace): boolean => place === 'hand' || place === 'rides';
 
-/** The length of a line of words, as the hands reckon it from the engine's letter height; 0 while the config does not hold that key yet. */
+/**
+ * The length of a line of words, as the hands reckon it from the engine's letter height; 0 where the config does
+ * not hold that key. A reckoning, not the engine's measure: the reader of the font (src/core/words-font.ts) may
+ * not come into the world's part of the page (tests/core/site.test.mjs), so the hands do not import it. The
+ * test of the messages holds the places to the line as the engine draws it (./messages.test.ts).
+ */
 export function lineLengthM(world: World, text: string): number {
   return text.length * buildOf(world).wordsLetterWidthPerHeight * (letterHeightOf(world) ?? 0);
 }

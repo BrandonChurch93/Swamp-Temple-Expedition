@@ -15,4 +15,5 @@ export const configPaths: readonly string[] = [
   'hands.items.idol.hand',
   'messages.items',
   'messages.neededLater',
+  'engine.wordsLetterHeightM',
 ];
