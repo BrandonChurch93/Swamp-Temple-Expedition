@@ -299,15 +299,35 @@ describe('the encoder of the preview', () => {
     expect(after('-x264-params')).toBe(`aq-mode=${config.film.roughCut.encoder.aqMode}`);
     expect(after('-framerate')).toBe(String(config.clock.captureFps));
     expect(args[args.length - 1]).toBe('out.mp4');
-    // The whole line, word for word as it stood before the words of the file were keys of tools.animatic.file.
-    const r = config.film.roughCut;
-    expect(args).toEqual([
-      '-v', 'error', '-y', '-framerate', String(settings.fps), '-start_number', '0', '-i', 'in/frame-%06d.png',
-      '-an', '-vf', r.encoder.filter, '-c:v', 'libx264', '-preset', r.encoder.preset, '-crf', String(r.quality),
-      '-x264-params', `aq-mode=${r.encoder.aqMode}`, '-threads', String(r.encoder.threads), '-pix_fmt', 'yuv420p',
-      '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv',
-      '-map_metadata', '-1', '-fflags', '+bitexact', '-flags:v', '+bitexact', '-movflags', '+faststart', 'out.mp4',
-    ]);
+    // The whole line: ffmpeg's own flags in their order, and after each flag the word of the config. The words of
+    // the file stand in tools.animatic.file and nowhere else, this test included.
+    const lineOf = (from) => {
+      const r = from.film.roughCut;
+      const f = from.tools.animatic.file;
+      return [
+        '-v', 'error', '-y', '-framerate', String(settings.fps), '-start_number', '0', '-i', 'in/frame-%06d.png',
+        '-an', '-vf', r.encoder.filter, '-c:v', f.encoder, '-preset', r.encoder.preset, '-crf', String(r.quality),
+        '-x264-params', `aq-mode=${r.encoder.aqMode}`, '-threads', String(r.encoder.threads), '-pix_fmt', f.pixelFormat,
+        '-colorspace', f.colour.space, '-color_primaries', f.colour.primaries, '-color_trc', f.colour.transfer, '-color_range', f.colour.range,
+        ...f.plain, '-movflags', f.start, 'out.mp4',
+      ];
+    };
+    expect(args).toEqual(lineOf(config));
+    // Another word in the config is another word for ffmpeg, in the same place of the same line; no other word moves.
+    const other = structuredClone(config);
+    const file = other.tools.animatic.file;
+    const another = (word) => `another-${word}`;
+    file.encoder = another(file.encoder); file.pixelFormat = another(file.pixelFormat); file.start = another(file.start); file.plain = [...file.plain].reverse();
+    for (const key of Object.keys(file.colour)) file.colour[key] = another(`${key}-${file.colour[key]}`);
+    other.film.roughCut.encoder.preset = another(other.film.roughCut.encoder.preset);
+    const changed = encodeArgs({ numbers: roughCutNumbers(other), fps: settings.fps, frames: 'in/frame-%06d.png', to: 'out.mp4' });
+    expect(changed).toEqual(lineOf(other));
+    expect(changed).toHaveLength(args.length);
+    // The encoder, the preset, the pixel format, the four words of the colour, the start, and each word of the plain list that the turn moved.
+    const before = config.tools.animatic.file;
+    const moved = file.plain.filter((word, i) => word !== before.plain[i]).length;
+    expect(moved).toBeGreaterThan(0);
+    expect(changed.filter((word, i) => word !== args[i])).toHaveLength(4 + Object.keys(before.colour).length + moved);
     // Nothing is drawn across a frame: the one filter is the rough cut's own, which draws nothing.
     expect(args.filter((a) => a === '-vf' || a === '-filter_complex' || a === '-filter:v').length).toBe(1);
     expect(args.join(' ')).not.toMatch(/drawtext|drawbox|drawgrid|overlay/);

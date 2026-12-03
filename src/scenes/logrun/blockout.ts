@@ -9,7 +9,7 @@ import type { Floor, Ground, HandName, Place, Shape, Solid, TickContext, Vec3, W
 import { bottomOf, gapTo, inside, topOf, turned } from '../../walk/geometry.ts';
 import type { LayoutArea, LayoutSolid, WalkSources } from '../../walk/sources.ts';
 import { actsFrom, placeOf, startWalk, step as stepTable } from '../../walk/step.ts';
-import { allActs, allStates, outlineOf } from '../../walk/table.ts';
+import { allActs, allStates, buildWalkTable, outlineOf } from '../../walk/table.ts';
 import type { ActRow, StateRow, WalkTable } from '../../walk/types.ts';
 import { BY_WALKER, KIND, LAYOUT_CYLINDER, TOOL_IN_HAND, UPRIGHT_AXIS } from './words.ts';
 
@@ -34,8 +34,15 @@ const LEFT_OUT_KINDS: readonly string[] = [KIND.void];
 /** The kinds that are the place itself, beside its floors: their method is the places'. */
 const PLACE_KINDS: readonly string[] = [KIND.wall, KIND.ceiling, KIND.pillar, KIND.plinth];
 
-/** The headings of kit/03-METHOD.md that plan a kind of thing: the `method` of its row in parts.json. */
-export const METHOD = { place: 'The places', scenery: 'Scenery from the pictures', hero: 'Hero things', water: 'Water', breaks: 'Rooms that break' } as const;
+/**
+ * The headings of kit/03-METHOD.md under which a thing is made to act: the `method` of its row in parts.json
+ * (kit/03-METHOD.md, The parts register and fallback chain: the table of parts and their method sections; a row
+ * names one heading, ruled by the lead, Dec 3, 2026, 1:09 PM MT).
+ */
+export const METHOD = {
+  place: 'The places', scenery: 'Scenery from the pictures', hero: 'Hero things', water: 'Water', breaks: 'Rooms that break',
+  hands: 'The hands and the tools', run: 'Determinism and simulation caching',
+} as const;
 
 const v3 = (n: readonly number[]): Vec3 => [n[0], n[1], n[2]];
 
@@ -58,6 +65,27 @@ export function kept<T>(of: object, name: string, make: () => T, also?: object):
   if (!byOther.has(also)) byOther.set(also, make());
   return byOther.get(also) as T;
 }
+
+/** The unit whose part of the config carries the readings the six far scenes share (`units.logrun.build`). */
+const SHARED = 'logrun';
+/**
+ * The readings the six far scenes share, each the build's own and each a key of the config with its note
+ * (`units.logrun.build`; the lead's ruling 4 of Dec 3, 2026, 9:00 AM MT): how far beyond a thing's shape a hand
+ * or a tool still reaches it, the step at which a way is sampled for a floor the layout lists none of and the
+ * width of the slab laid there, all in widths of the walker's body; the arm of the walker of the far half's own
+ * walk in lengths of a step; and how far down the water the eyes of a walker rest in a state under it.
+ */
+export interface FarBuild { reachMarginBodyWidths: number; joinStepBodyWidths: number; joinWidthBodyWidths: number; armStepLengths: number; restEyesDepthShare: number }
+const FAR_KEYS: readonly (keyof FarBuild)[] = ['reachMarginBodyWidths', 'joinStepBodyWidths', 'joinWidthBodyWidths', 'armStepLengths', 'restEyesDepthShare'];
+/** A unit's own numbers of the config (`units.<unit>.build`): each of `keys` a number above zero, or an error that names the key. */
+export function buildOf<K extends string>(sources: WalkSources, unit: string, keys: readonly K[]): Record<K, number> {
+  const build = (sources.config.units as unknown as Record<string, { build?: Record<string, unknown> }>)[unit]?.build ?? {};
+  for (const key of keys) { const v = build[key]; if (typeof v !== 'number' || !(v > 0)) throw new Error(`The far scenes: config/showcase.json has no number above zero at units.${unit}.build.${key}.`); }
+  return build as Record<K, number>;
+}
+export const farBuild = (sources: WalkSources): FarBuild => buildOf(sources, SHARED, FAR_KEYS);
+/** How far beyond a thing a hand or a tool still reaches it, in metres: `reachMarginBodyWidths` widths of the walker's body. */
+export const reachMarginM = (sources: WalkSources): number => farBuild(sources).reachMarginBodyWidths * sources.config.walk.bodyWidthM;
 
 /** The area of a unit: the one whose id the config gives the unit. */
 export function areaOf(sources: WalkSources, unit: string): FarArea {
@@ -210,9 +238,10 @@ export function joinsOf(sources: WalkSources, unit: string): Join[] {
   const b = area.bounds;
   const floors = floorsOf(area);
   if (floors.length === 0) return [];
-  const stepM = sources.config.walk.bodyWidthM / 4;
+  const far = farBuild(sources);
+  const stepM = far.joinStepBodyWidths * sources.config.walk.bodyWidthM;
   const widths = (area.doors ?? []).map((d) => d.width).filter((w): w is number => typeof w === 'number' && w > 0);
-  const widthM = widths.length > 0 ? Math.min(...widths) : sources.config.walk.bodyWidthM * 2;
+  const widthM = widths.length > 0 ? Math.min(...widths) : far.joinWidthBodyWidths * sources.config.walk.bodyWidthM;
   const way = wayOf(sources, unit);
   const before = neighbour(sources, area, 'before');
   // A place of the way is the unit's to floor where it lies in the unit's box, or, on the leg into it, in no box at all.
@@ -281,13 +310,76 @@ export function drawThings(sources: WalkSources, unit: string, over: (thing: Thi
 /** A row of a folder's parts.json. */
 export interface PartRow { id: string; name: string; method: string; state: 'stand-in'; madeOf: { by: 'stand-in'; files: string[] } }
 
-/** The method that plans a thing, by the layout's kind for it. */
+/** A thing that swings: the layout has it moving, with a length along an axis and a travel to each side. */
+export const swings = (s: LayoutSolid): boolean => s.moves && s.travel !== undefined && s.length !== undefined;
+
+/**
+ * The heading under which a thing is made to act, by what the layout alone says of it: water that moves is the
+ * wave of a room that breaks, and so is rock that moves; a thing that swings is run by the tick (the spiked logs
+ * with their ropes); any other thing that moves is a hero thing; what stands is the place or its scenery.
+ */
 export function methodOf(s: FarSolid): string {
-  if (s.kind === WATER_KIND) return METHOD.water;
+  if (s.kind === WATER_KIND) return s.moves ? METHOD.breaks : METHOD.water;
   if (FLOOR_KINDS.includes(s.kind) || PLACE_KINDS.includes(s.kind)) return METHOD.place;
   if (s.moves && s.kind === KIND.rock) return METHOD.breaks;
+  if (swings(s)) return METHOD.run;
   if (s.moves && (s.kind === KIND.prop || s.kind === KIND.statue)) return METHOD.hero;
   return METHOD.scenery;
+}
+
+/** The letter that makes a word many. */
+const MANY = 's';
+/** Two words that are one word, in the one and in the many ("web", "webs"). */
+const oneWord = (a: string, b: string): boolean => a === b || a === `${b}${MANY}` || b === `${a}${MANY}`;
+
+/**
+ * Whether an act's words for its thing name a thing of the layout: every word stands in the thing's name, in the
+ * one or in the many. Where the table counts things of one word ("ring 1"), the layout names each of them with
+ * that word first (as the flooded room's `ringsOf` reads them), and the count is left aside.
+ */
+function namedByAct(thing: Thing, words: string): boolean {
+  const has = wordsOf(thing.name);
+  const asked = wordsOf(words);
+  const counted = asked.length > 1 && Number.isInteger(Number(asked[asked.length - 1]));
+  if (counted) return asked.slice(0, -1).every((w, i) => has[i] !== undefined && oneWord(has[i], w));
+  return asked.every((w) => has.some((h) => oneWord(h, w)));
+}
+
+/**
+ * The things of a unit that a walker's hand or tool works where they hang: the layout has each as moving, an act
+ * of the table that a walker does in the unit's own area names it (`namedByAct`), and either the act is done with a tool in the hand (the hanging roots and the webs, cut), or the layout
+ * gives the thing a travel of its own that the bare hand moves it along (the rings, pulled). What a hand carries
+ * off or steps into has no such travel and is none of these.
+ */
+export function workedOf(sources: WalkSources, table: WalkTable, unit: string): Thing[] {
+  return kept(table, `worked/${unit}`, () => {
+    const acts = thingActs(table, sources, unit);
+    return thingsOf(sources, unit).filter((t) => t.solid.moves && acts.some((act) => namedByAct(t, act.thing) && (act.tool !== undefined || t.solid.travel !== undefined)));
+  }, sources);
+}
+
+/** The carved things that carry what the bare hand pulls (the heads the rings hang on): for each such thing the statue of the unit nearest to it. */
+export function carriersOf(sources: WalkSources, table: WalkTable, unit: string): Thing[] {
+  return kept(table, `carriers/${unit}`, () => {
+    const statues = thingsOf(sources, unit).filter((t) => t.solid.kind === KIND.statue);
+    const far = (a: Thing, b: Thing): number => Math.hypot(...a.solid.centre.map((v, i) => v - b.solid.centre[i]));
+    const pulled = workedOf(sources, table, unit).filter((t) => t.solid.travel !== undefined);
+    const carriers = statues.length === 0 ? [] : pulled.map((ring) => statues.reduce((best, s) => (far(s, ring) < far(best, ring) ? s : best)));
+    return statues.filter((s) => carriers.includes(s));
+  }, sources);
+}
+
+/**
+ * The heading under which a thing of a unit is made to act: "The hands and the tools" for what a hand or a tool
+ * works where it hangs, "Hero things" for the carved thing that carries one of those, and for every other thing
+ * what the layout alone says of it.
+ */
+export function methodIn(sources: WalkSources, table: WalkTable, unit: string, part: string): string {
+  if (workedOf(sources, table, unit).some((t) => t.part === part)) return METHOD.hands;
+  if (carriersOf(sources, table, unit).some((t) => t.part === part)) return METHOD.hero;
+  const thing = thingsOf(sources, unit).find((t) => t.part === part);
+  if (!thing) throw new Error(`The blockout of ${unit}: the layout has no thing \`${part}\` to name a method for.`);
+  return methodOf(thing.solid);
 }
 
 /** A part that a unit draws of its own, beside the things of the layout: one that comes and goes with a mechanism. */
@@ -297,11 +389,12 @@ export interface OwnPart { part: string; name: string; method: string }
 export function partRows(sources: WalkSources, unit: string, own: readonly OwnPart[] = [], others: readonly string[] = []): { unit: string; parts: PartRow[] } {
   const files = [`src/scenes/${unit}/draw.ts`];
   const row = (id: string, name: string, method: string): PartRow => ({ id, name, method, state: 'stand-in', madeOf: { by: 'stand-in', files } });
+  const table = kept(sources, 'the table, for the methods of the rows', () => buildWalkTable(sources));
   return {
     unit,
     parts: [
       // A thing of the layout that another folder draws (`others`: the idol, which is the hands') has its row in that folder's list.
-      ...thingsOf(sources, unit).filter((t) => !others.includes(t.part)).map((t) => row(t.part, t.name, methodOf(t.solid))),
+      ...thingsOf(sources, unit).filter((t) => !others.includes(t.part)).map((t) => row(t.part, t.name, methodIn(sources, table, unit, t.part))),
       ...joinsOf(sources, unit).map((j) => row(j.part, j.name, METHOD.place)),
       ...own.map((o) => row(o.part, o.name, o.method)),
     ],
@@ -346,23 +439,31 @@ export function withShared(table: WalkTable, sources: WalkSources, unit: string,
   return out;
 }
 
-/** The fewest rows of the table that lead from one state to another: one row where one joins them. */
-export function rowsBetween(table: WalkTable, from: string, to: string): ActRow[] {
+/** The states a row of the table can lead into: its own, and for a hit the one it leads into when the thing hit is down. */
+export const leadsTo = (row: ActRow): string[] => [row.to, ...(row.toWhenDown === undefined ? [] : [row.toWhenDown])];
+
+/**
+ * The fewest rows of the table that lead from one state to another: one row where one joins them. A hit joins its
+ * state to both of the states it can lead into, so the state behind a fight is reached by the hit that ends it.
+ */
+export function rowsBetween(table: WalkTable, from: string, to: string, leads: (row: ActRow) => string[] = leadsTo): ActRow[] {
   if (from === to) return [];
   const came = new Map<string, ActRow>();
   const queue = [from];
   const seen = new Set(queue);
   for (let n = 0; n < queue.length; n += 1) {
     for (const row of actsFrom(table, queue[n])) {
-      if (seen.has(row.to)) continue;
-      seen.add(row.to);
-      came.set(row.to, row);
-      if (row.to === to) {
-        const rows: ActRow[] = [];
-        for (let at = to; at !== from;) { const r = came.get(at)!; rows.unshift(r); at = r.from; }
-        return rows;
+      for (const into of leads(row)) {
+        if (seen.has(into)) continue;
+        seen.add(into);
+        came.set(into, row);
+        if (into === to) {
+          const rows: ActRow[] = [];
+          for (let at = to; at !== from;) { const r = came.get(at)!; rows.unshift(r); at = r.from; }
+          return rows;
+        }
+        queue.push(into);
       }
-      queue.push(row.to);
     }
   }
   return [];

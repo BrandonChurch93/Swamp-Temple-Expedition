@@ -10,7 +10,7 @@ export interface LayoutSolid {
   /** A thing that swings: the axis it lies along, its length along it, and how far it travels to each side. */
   axis?: string; length?: number; travel?: number[];
 }
-export interface LayoutArea { id: string; name: string; unit: string; obstacles: LayoutObstacle[]; solids: LayoutSolid[]; path: { p: number[] }[]; bounds?: { min: number[]; max: number[] } }
+export interface LayoutArea { id: string; name: string; unit: string; obstacles: LayoutObstacle[]; solids: LayoutSolid[]; path: { p: number[]; stop_s?: number }[]; bounds?: { min: number[]; max: number[] } }
 export interface WorldLayout { areas: LayoutArea[] }
 export interface InventoryMechanism { name: string; areas: string[] }
 /** A cue of the sound list (elevenlabs.list.file). */
@@ -47,6 +47,8 @@ export interface WalkBuild {
   /** The water of the escape: how many times a room's time until it is at a standing walker's eyes, and how far below the eyes it is held while he moves on. */
   escapeWaterStandingTimes: number;
   escapeWaterHeldBelowEyesM: number;
+  /** The depth of water at the feet at which the wading speed is full; from dry feet to it the speed comes in with the depth. */
+  wadeFullDepthM: number;
 }
 
 /** The config as the table reads it. */

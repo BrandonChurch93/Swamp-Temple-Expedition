@@ -36,6 +36,22 @@ export function pointAlong(line: readonly (readonly number[])[], m: number): Vec
   return [end[0], end[1], end[2]];
 }
 
+/**
+ * The lowest height of a line of points between `fromM` and `toM` metres along it, both ends counted; at `fromM`
+ * alone where `toM` is not further on.
+ */
+export function lowestBetween(line: readonly (readonly number[])[], fromM: number, toM: number): number {
+  let low = pointAlong(line, fromM)[1];
+  if (!(toM > fromM)) return low;
+  low = Math.min(low, pointAlong(line, toM)[1]);
+  let at = 0;
+  for (let i = 0; i < line.length; i += 1) {
+    if (i > 0) at += flat(line[i - 1], line[i]);
+    if (at > fromM && at < toM) low = Math.min(low, line[i][1]);
+  }
+  return low;
+}
+
 export const lengthOf = (line: readonly (readonly number[])[]): number => line.slice(1).reduce((sum, p, i) => sum + flat(line[i], p), 0);
 
 /** The way out, as the layout's path of the escape has it. */

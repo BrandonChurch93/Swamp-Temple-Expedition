@@ -2,7 +2,7 @@
 // danger.causes, made from the table and the rooms the folders hand in, and played here on those rooms. Each
 // is held to end where it should: one set-back, of its own cause, at the list's last tick, in the state the
 // set-back returns the walker to, with his feet on its point. A broken copy of a list fails the same check.
-import { beforeAll, describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { resolve } from 'node:path';
 import { playList, type Played } from './play.ts';
 import { setBackLists, verdictOf, waysIn, type SetBackList } from './setbacklists.ts';
@@ -10,6 +10,10 @@ import { readWalkSources } from './sources-node.ts';
 import { makeWorld } from './state.ts';
 import { gatherSystems } from './systems.ts';
 import { allSetBacks } from './table.ts';
+import { SLOW_TEST_MS } from './testworld.ts';
+
+// No test of this file fails by the machine's time alone (./testworld.ts): it steps the site tick by tick.
+vi.setConfig({ testTimeout: SLOW_TEST_MS, hookTimeout: SLOW_TEST_MS });
 
 const sources = readWalkSources(resolve(__dirname, '..', '..'));
 const gathered = gatherSystems();
@@ -23,7 +27,7 @@ describe.runIf(site)('the set-back lists', () => {
   let lists: SetBackList[] = [];
   /** Each list played once, as it stands. */
   let plays: Played[] = [];
-  beforeAll(() => { lists = setBackLists(world); plays = lists.map((l) => playList(world, l.list)); }, 600000);
+  beforeAll(() => { lists = setBackLists(world); plays = lists.map((l) => playList(world, l.list)); }, SLOW_TEST_MS);
 
   it('there is one for each cause of danger.causes, in their order, each from the preset of the state its set-back returns to', () => {
     expect(lists.map((l) => l.cause)).toEqual(causes.map((_, i) => i));
@@ -67,7 +71,7 @@ describe.runIf(site)('the set-back lists', () => {
       expect(short.verdict, l.name).toBe('FAIL');
       expect(short.setBacks, l.name).toBe(0);
     });
-  }, 600000);
+  }, SLOW_TEST_MS);
 
   it('the ways in are places of the folders and stops of the layout\'s path: for every set-back of the table there is at least the standing', () => {
     for (const row of allSetBacks(world.table)) {

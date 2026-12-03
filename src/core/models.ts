@@ -314,6 +314,11 @@ export class ModelsDrawer {
     }
   }
 
+  /** What is drawn of one part: the root of each of its models that stands in the scene. */
+  rootsOf(part: string): THREE.Object3D[] {
+    return [...this.placed.values()].filter((placed) => placed.thing.part === part).map((placed) => placed.root);
+  }
+
   /** The models of the shown list: how many it names, how many are drawn, and the files that failed, with the reason. */
   describe(): { named: number; drawn: number; loading: number; failed: { file: string; why: string; node?: string }[]; lightGroups: string[] } {
     const files = [...new Set(this.models.map((thing) => thing.file))];

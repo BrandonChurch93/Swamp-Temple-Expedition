@@ -5,4 +5,5 @@ export const configPaths: readonly string[] = [
   'seed',
   'look.lightGroups',
   'engine.standInRoundSidesCount',
+  'units.boardwalk.build.models',
 ];

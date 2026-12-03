@@ -1,21 +1,19 @@
 {
-  "note": "The record of the alligator's built body (kit/03-METHOD.md, The creatures: a body in parts on pivots, built by Blender script; kit/06-ASSETS.md, Built assets: the script is the recipe). The file is written by the script named here, which lives only on its bake branch and is never merged into main; this record names that branch and its commit, and the bytes the script wrote. To make the file again: check out the commit of script on its branch, run each line of command from the root, and copy the file written to the config's path under the folder of under. The page does not draw the file yet: the grey boxes of draw.ts stand until the page draws a model and lights it. Its skin is the quality team's, put on by the name of material. The nodes of the file and the folder it lies under stand in ./body.json, which is what the page reads.",
-  "sha256": "520ec9e4eab6ac6aebe41eb2b48491a94164188da76700a8fc657f816a58b080",
-  "bytes": 417552,
-  "piece": "piece-",
-  "pieceNote": "The name of a node of the file is this and the number of the piece, counted from the nose (0). Each node holds one mesh; its own place in the file is its pivot: the middle of the piece on the spine, at half the height of the solid of world/layout.json, the nose toward -z.",
-  "limb": "leg-",
-  "limbNote": "A node whose name starts with this is a part of a leg. The legs stand out from the flank, beyond the width of the solid of world/layout.json, which is the trunk's; in height and in length they lie inside it.",
-  "material": "alligator-hide",
-  "materialNote": "kit/02-SUBJECT.md, Materials, Creature and body: Alligator hide, written lower case with hyphens.",
+  "note": "The record of the alligator's built body (kit/06-ASSETS.md, Built assets: binary glTF written by headless Blender, with a skeleton inside; the script is the recipe). The file is one skin over a skeleton, written by the script named here, which imports bpy and so lives only on its bake branch, never merged into main; this record names that branch and its commit. The bytes the script wrote, and what the file holds by name, stand in ./body.json, which is what the page reads; pipeline/blender/alligator/RECIPE.md says how the file is made again. The take is the one with its UVs counted in tiles of the hide's sheets, which the lead's word of Dec 3, 2026, 10:50 AM MT put in the place of the take chosen at 10:04 AM MT (12b8d03); it is a working shape, not yet the alligator of its sheet. The sheets it wears lie beside it, in the folder's table by the material's name; ./sheets.json says what they are, and pipeline/generated/alligator/RECIPE.md how they are made.",
   "script": {
     "branch": "agent/creatures-bake",
-    "commit": "7c939872b7c42af9ba2da5e3ed1e4d62d7841f27",
+    "commit": "07a5c8de2be6db56df918c69574c577bc21f9fb1",
     "path": "pipeline/blender/alligator/build.py"
   },
+  "recordScript": {
+    "branch": "agent/creatures-bake",
+    "commit": "470ccc212fe87dde7f5d621537cb7e585ca38e87",
+    "path": "pipeline/blender/alligator/record.py"
+  },
+  "recipe": "pipeline/blender/alligator/RECIPE.md",
   "tool": "Blender 4.5.17 LTS for Linux, from https://mirrors.ocf.berkeley.edu/blender/release/Blender4.5/, its sha256 checked against the list of the same folder, unpacked under .tools/",
   "command": [
-    "python3 pipeline/blender/alligator/measure.py",
-    ".tools/blender-4.5.17-linux-x64/blender -b --python pipeline/blender/alligator/build.py -- --out out/work/creatures/bake"
+    ".tools/blender-4.5.17-linux-x64/blender -b --python pipeline/blender/alligator/build.py -- --out out/work/creatures/bake4",
+    "python3 pipeline/blender/alligator/record.py out/work/creatures/bake4"
   ]
 }

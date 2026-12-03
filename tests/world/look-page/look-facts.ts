@@ -10,6 +10,8 @@ export interface LookSampleFacts {
   directionToSun: [number, number, number];
   waterY: number;
   covers: { min: [number, number, number]; max: [number, number, number] };
+  /** The box that every area of world/layout.json fills. */
+  around: { min: [number, number, number]; max: [number, number, number] };
   sampleUnit: string;
   views: Record<string, { unit: string; area: string; beside: string; camera: { p: [number, number, number]; lookAt: [number, number, number]; heightDegrees: number }; size: [number, number] }>;
 }
