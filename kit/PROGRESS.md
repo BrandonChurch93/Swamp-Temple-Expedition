@@ -254,11 +254,13 @@ Later calls:
   - Part 5, "What stays his": a review stop is released only by Brandon's own words. A new cap, his approval of the sound test, or a sound model he names reaches the build only by the manager's addendum.
 
 - Addendum 002, Dec 2, 2026, 6:11 PM MT (`kit/addenda/002-this-chat-first-cap-compilation.md`, commit `ba4152e`, merged into the lead's clone at 6:12 PM MT and read whole at 6:13 PM MT). It starts no work and stops none. How each part was applied:
-  - Part A (this chat builds): this chat is the build chat and has not changed its title. The build works in a fresh clone in a new folder (5:35 PM MT) and from the repo alone. Nothing from the folders of the planning days has gone into the repo and none of it is deleted. No picture file of those days has been opened; the picture targets are the files of `keys` in the fresh clone. The helpers are new (Running agents) and the helpers of the picture rounds are idle. Rule 8, what is read after a compaction: a compaction took place at about 6:00 PM MT. Read again from disk since then, whole: this addendum and `kit/shared/status.md`. Still to read again, whole: `kit/PROGRESS.md`, addendum 001 and the other shared rules. That is the first work after the 6:15 PM MT status, and the Session log says when it is done.
+  - Part A (this chat builds): this chat is the build chat and has not changed its title. The build works in a fresh clone in a new folder (5:35 PM MT) and from the repo alone. Nothing from the folders of the planning days has gone into the repo and none of it is deleted. No picture file of those days has been opened; the picture targets are the files of `keys` in the fresh clone. The helpers are new (Running agents) and the helpers of the picture rounds are idle. Rule 8, what is read after a compaction: two compactions have taken place, at about 6:00 PM MT and at about 6:15 PM MT. The second came after this addendum was first read, and the 6:16 PM MT status named only the first: corrected in the status after it. After the second, between 6:17 and 6:19 PM MT, read again from disk, whole: `kit/PROGRESS.md`, addendum 001, this addendum, `kit/addenda/README.md` and the six files of `kit/shared/`. Each later compaction and its whole re-read is one line in the Session log.
   - Part B (the first cap is his own number): no number changed. From now on a status, a record or a ledger gives the first cap as Brandon's own number, with the date and time of his words (Sound; Notes from Brandon).
   - Part C (the sound test as one audio file): nothing to do yet. It is done in the step that makes the videos of Review stop 2: the compilation and its time list are made at no cost in credits, checked by machine, pushed to the private sound repo, and one `FOR THE MANAGER:` line goes to the manager by mail. It goes into the brief of the owner of `pipeline/sound/`.
   - Part D (a file is attached as a copy): rule 1 has been the Builder's own rule since 6:02 PM MT and is in the brief of both build helpers. Rule 4: the lead reads the list of staged files before each commit, and its clone refuses a commit that changes a file lying under `references/`. Rule 5 was met before the addendum came: the look pick was put back from commit `eeafc4f` (Session log, 6:02 PM MT). Rule 6, checked Dec 2, 2026, 6:13 PM MT: no file under `references/` shows as changed in the lead's clone, and all 26 pictures of `keys` match the config and `references/approved/MANIFEST.sha256` (`keysPending` holds none).
 - The manager's mail of Dec 2, 2026, 6:13 PM MT, on addendum 002. It starts no work and stops none. It asked for a pull with a rebase; the addendum had by then come in by a merge (commit `9f31ce5`), as `AGENTS.md` has it (Push: merge, never rebase), and the kit holds over a mail. On the disk: the Builder's call holds (stills and short tests on the lead's machine, longer renders on helpers' machines, the folders of the planning days stay); if a step is refused for disk, or free space falls under about 4 GB, the manager gets one line with the folders by size before anything is removed.
+- The manager's mail of Dec 2, 2026, 6:16 PM MT, a correction: the words "pull with a rebase" in the mail of 6:13 PM MT were a mistake and not a call. `AGENTS.md`, line 210, holds as written: fetch and merge, never rebase. The merge `9f31ce5` was right.
+- The manager's mail of Dec 2, 2026, 6:16 PM MT, a fact: Partner read addendum 002 whole in both repos and passed it at 6:14 PM MT with no change. No addendum follows from its check.
 
 ## Notes from Brandon
 
@@ -336,6 +338,7 @@ none
 - Dec 2, 2026, 6:02 PM MT: `20fe259` to `main`, taken at the first try. The look pick put back as approved.
 - Dec 2, 2026, 6:06 PM MT: `8dd0175` to `main`, taken at the first try. The browser launcher and the commands named.
 - Dec 2, 2026, 6:12 PM MT: `9f31ce5` to `main`, taken at the first try. A merge: the manager's addendum 002 (`ba4152e`) had come in while `8531306` (the private sound repo, the account read, the helpers) was being committed.
+- Dec 2, 2026, 6:15 PM MT: `b086ae7` to `main`, taken at the first try. Addendum 002 logged, step 7 done.
 
 ## Session log
 
@@ -369,7 +372,11 @@ none
 - Dec 2, 2026, 6:13 PM MT: addendum 002, Part D, rule 6, checked once: no file under `references/` shows as changed in the lead's clone, and all 26 pictures of `keys` match the config and the manifest.
 - Dec 2, 2026, 6:12 PM MT: Phase 0, step 7, third part. A helper on its own machine read the ElevenLabs account with the saved credential, at no cost (Sound). Step 7 is done.
 - Dec 2, 2026, 6:14 PM MT: `tools_builder` pushed `agent/tools` (`4454338`): it reports `npm run caps` working on its machine, with drawing buffers of 1280x720, 2720x1530 and 3840x2160 read back right. Not yet checked by the lead.
-- Dec 2, 2026, 6:15 PM MT: status delivered, on the 6:08 PM MT wake-up. Nothing new was attached: no picture of the build exists yet.
+- Dec 2, 2026, 6:15 PM MT: the status of the 6:08 PM MT wake-up was written. It went out a minute later (next line). Nothing new was attached: no picture of the build exists yet.
+- Dec 2, 2026, 6:16 PM MT: the status went out, and its six `FOR THE MANAGER:` lines went to the manager's chat by mail (mail `bf5deb04-02bf-56a8-9139-bdefddf3ab6f`).
+- Dec 2, 2026, 6:16 PM MT: two mails from the manager, a correction and a fact, each logged in one line (Calls by the manager).
+- Dec 2, 2026, 6:19 PM MT: the whole re-read after the compaction of about 6:15 PM MT is done (addendum 002, Part A, rule 8): `kit/PROGRESS.md`, both addenda, `kit/addenda/README.md` and the six files of `kit/shared/`, each read whole from disk. The steps of Phase 0 were read again in `kit/08-BUILD-ORDER.md` before the work went on.
+- Dec 2, 2026, 6:18 PM MT: `tools_builder` pushed `agent/tools` again (`c5b13ee`): it reports `npm run world` working, 44 of 44 checks, 17 tests green. Not yet checked by the lead.
 
 ## From planning (Dec 1, 2026)
 
