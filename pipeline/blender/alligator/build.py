@@ -347,8 +347,9 @@ def eye(sh, s, side):
     for up, tall in ((HD['lidUp01'], HD['lidTall01']), (-HD['lidUp01'], HD['lowerLidTall01'])):
         orb(sh, middle + Vector((-side * r * HD['lidIn01'], r * up, 0)), (r * HD['lidWide'], r * tall, r * HD['eyeLong'] * HD['lidWide']), 'eye', bind, uv)
 
-def scute(sh, s, across01, long01, wide01, tall_m):
-    """One keeled scute: its base on the skin, its ridge along the body."""
+def scute(sh, s, across01, long01, wide01, tall_m, front_tall01=None):
+    """One keeled scute: its base on the skin, its ridge along the body. front_tall01: how high the ridge's front end stands, of its rear end; left out, it is the crest's."""
+    if front_tall01 is None: front_tall01 = SC['ridgeFrontTall01']
     sh.tag = 'scute'
     sh.bind = spine_weights(s)  # a plate is held whole as the skin under its middle is
     s0, s1 = clamp(s - long01 / 2), clamp(s + long01 / 2)
@@ -359,7 +360,7 @@ def scute(sh, s, across01, long01, wide01, tall_m):
     uvs = [body_uv(s0, theta(across01 - wide01 / 2)), body_uv(s0, theta(across01 + wide01 / 2)), body_uv(s1, theta(across01 + wide01 / 2)), body_uv(s1, theta(across01 - wide01 / 2))]
     base = [sh.point(c + sink, uv) for c, uv in zip(corners, uvs)]
     # The ridge leans back: low at the front, highest near the rear end, as a scute stands.
-    front = sh.point(lerp(top_at(s0, across01), top_at(s1, across01), SC['ridgeFrontAt01']) + Vector((0, tall_m * SC['ridgeFrontTall01'], 0)), body_uv(lerp(s0, s1, SC['ridgeFrontAt01']), theta(across01)))
+    front = sh.point(lerp(top_at(s0, across01), top_at(s1, across01), SC['ridgeFrontAt01']) + Vector((0, tall_m * front_tall01, 0)), body_uv(lerp(s0, s1, SC['ridgeFrontAt01']), theta(across01)))
     back = sh.point(lerp(top_at(s0, across01), top_at(s1, across01), SC['ridgeBackAt01']) + Vector((0, tall_m, 0)), body_uv(lerp(s0, s1, SC['ridgeBackAt01']), theta(across01)))
     inside = middle + sink
     # The plate itself: a low slab on the skin, drawn in a little from its foot, and the keel stands on that.
@@ -550,7 +551,7 @@ def build():
                 if chance(i, r, 0) < SC['gaps01']: continue
                 size = grow * lerp(SC['edgeTall01'], 1, 1 - abs(across) / SC['rowsReach01']) * (1 + SC['differ01'] * (2 * chance(i, r, 1) - 1))
                 foot = lerp(SC['smallFoot01'], 1, clamp(size))  # a low plate is a small plate: the rows show skin between them toward the flank and the neck
-                scute(sh, s, across, step * SC['long01'] * lerp(SC['shortest01'], 1, grow) * foot, 2 * SC['rowsReach01'] / SC['rowsAcross'] * SC['wide01'] * foot, SC['tall01'] * TALL * size)
+                scute(sh, s, across, step * SC['long01'] * lerp(SC['shortest01'], 1, grow) * foot, 2 * SC['rowsReach01'] / SC['rowsAcross'] * SC['wide01'] * foot, SC['tall01'] * TALL * size, SC['plateFrontTall01'])
             continue
         elif s < SC['oneCrestFrom01']:
             k = (s - SC['crestFrom01']) / (SC['oneCrestFrom01'] - SC['crestFrom01'])

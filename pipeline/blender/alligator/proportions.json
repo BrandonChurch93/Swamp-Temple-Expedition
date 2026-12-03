@@ -187,7 +187,7 @@
     "smallest01": 0.3,
     "growEase": 0.7,
     "edgeTall01": 0.3,
-    "differ01": 0.4,
+    "differ01": 0.5,
     "gaps01": 0.12,
     "shortest01": 0.8,
     "mix": [
@@ -198,15 +198,17 @@
     ],
     "smallFoot01": 0.8,
     "sizeNote": "The lead's note of Dec 3, 2026, 10:04 AM MT: the scutes are not of one size. A plate of the back is tall01 of the body's height at its tallest: in the middle rows at the middle of the back; smallest01 of that at the neck and the hips, edgeTall01 of it in the outer rows, and each differs from its neighbour by up to differ01. Its footprint goes with its height, down to smallFoot01 of the room of its place, so that skin shows between the small ones.",
-    "padUp01": 0.4,
+    "padUp01": 0.5,
     "padIn01": 0.16,
-    "padNote": "A plate is a low slab with a keel on it (the lead's note of Dec 3, 2026, 10:04 AM MT, and the sheet: broad keeled plates that cover the back, not spikes): the slab stands padUp01 of the plate's height over the skin and is drawn in by padIn01 toward its middle; the builder's starting numbers, by eye beside the sheet."
+    "padNote": "A plate is a low slab with a keel on it (the lead's note of Dec 3, 2026, 10:04 AM MT, and the sheet: broad keeled plates that cover the back, not spikes): the slab stands padUp01 of the plate's height over the skin and is drawn in by padIn01 toward its middle; the builder's starting numbers, by eye beside the sheet.",
+    "plateFrontTall01": 0.8,
+    "plateNote": "The lead's note of Dec 3, 2026, 10:50 AM MT, (b): broad keeled plates that cover the back, not spikes in even rows. A plate of the back carries a long low keel: its front end stands plateFrontTall01 of its rear end. The crest of the tail keeps ridgeFrontTall01: its plates lean back and stand as teeth, as the sheet has them. The builder's starting number, by eye beside the sheet."
   },
   "legs": {
     "note": "The four legs, each in three parts on pivots: the upper leg, the lower leg, and the foot with its toes (five before, four behind, as an alligator has). They stand as on the sheet: the upper part out from the flank (frontStance.upper and hindStance.upper: out, up and back, as shares of the leg's length), the lower part down from the elbow or the knee to the ground (lower: out and back), the foot flat on the ground and turned out by footTurnDeg, the toes spread. Where a leg stands is a share of the trunk (from headTo01 to trunkTo01 of sheet.json, measured); the lengths, the thickness and the stance are the builder's starting numbers, read off the sheet by eye, STATED: the stance of the legs is not measured on the sheet (its lower edge does not stand clear of the mud).",
-    "frontLong01": 0.14,
-    "hindLong01": 0.16,
-    "thick01": 0.62,
+    "frontLong01": 0.165,
+    "hindLong01": 0.185,
+    "thick01": 0.7,
     "footLong01": 0.05,
     "footWide01": 0.05,
     "around": 14,
@@ -234,15 +236,15 @@
       0.88
     ],
     "toesAcross01": 0.8,
-    "toeLong01": 0.04,
+    "toeLong01": 0.046,
     "toeInFoot01": 0.3,
     "toeSpread01": 0.95,
-    "toeThick01": 0.9,
+    "toeThick01": 1.1,
     "clawThick01": 0.1,
     "frontStance": {
       "upper": [
         0.42,
-        0.2,
+        0.3,
         0.28
       ],
       "lower": [
@@ -255,7 +257,7 @@
     "hindStance": {
       "upper": [
         0.4,
-        0.1,
+        0.2,
         -0.26
       ],
       "lower": [
@@ -283,7 +285,8 @@
     "shapeNote": "The lead's note of Dec 3, 2026, 10:04 AM MT: round thighs, a wrist, toes with claws. around is the points round a leg; swell01 is how much thicker each part (upper, lower, foot) is in its middle than its joints give, the round of the thigh and the forearm; radii01 are the radii at the root, the elbow or knee, the wrist or ankle (the leanest) and the pad of the foot. A toe has three joints: it rises to its knuckle (knuckleAt01 of its length along, knuckleUp01 of its length up), comes down to the ground at its end (toeEnd01 of its thickness) and ends in a claw clawLong01 of the animal's length long, down to a point on the ground. bendRound01: the share of a part, on each side of a joint, over which the leg's middle runs round the joint in a bow. steepLeast: under this length of the cross of a part's way with straight up, the part counts as running straight up or down and a ring keeps the side of the ring before it.",
     "bendRound01": 0.4,
     "steepLeast": 0.2,
-    "stanceNote": "thick01 in a stance: the leg's thickness as a share of thick01 of the body's height where it stands (the builder's starting number, by eye beside the sheet: the hind leg is not as much thicker than the front one as the hips are taller than the shoulders)."
+    "stanceNote": "thick01 in a stance: the leg's thickness as a share of thick01 of the body's height where it stands (the builder's starting number, by eye beside the sheet: the hind leg is not as much thicker than the front one as the hips are taller than the shoulders).",
+    "longNote": "The lead's note of Dec 3, 2026, 10:50 AM MT, (a): the elbow stands high on the sheet, the limbs are longer, the toes round. frontLong01 and hindLong01, thick01, the upper parts' rise in the two stances, toeLong01 and toeThick01 are raised for it; the builder's starting numbers, by eye beside the sheet."
   },
   "uv": {
     "note": "The skin's UVs count in tiles of its sheets (the look's src/world/maps.ts: every sheet tiles, and the mesh's TEXCOORD_0 counts in tiles; the sheet is found by the material's name in the table of the model's folder). u runs along the animal, v round it. tileM: the size of one tile of the hide's sheet on the body, along and round, in metres, as sheets.py says it in sheets.json (pipeline/generated/alligator/ on agent/creatures). Round the body v counts by the metre along the skin, read off the rings the skin is built of, from the middle of the back down both sides alike, so that a scale is as wide as it is long on the head as on the trunk and the two sides meet on the belly with no seam (the lead's note of Dec 3, 2026, 10:50 AM MT: the scales were drawn out long on the top of the head and on the toes). stripAlongTiles and stripAroundTiles: the tiles along and round a leg, a whole count round it; stripStep moves each leg to a stretch of the sheet of its own. A toe counts by its own length and girth; toeApart moves each toe on along the sheet by that many of its lengths. drawnOutOver: from how many times as long as wide a tile counts as drawn out in the script's own count. The take 12b8d03 has the older layout, one unwrap of the whole animal inside the square.",
