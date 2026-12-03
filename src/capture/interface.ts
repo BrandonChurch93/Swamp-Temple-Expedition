@@ -16,6 +16,7 @@ import { FrameRenderer, type DrawableScene } from '../core/renderer.ts';
 import { STANDIN_VIEWS, StandInWorld } from '../core/standins.ts';
 import { isTierName, samplesOf, shutterSeconds, type TierName } from '../core/sampler.ts';
 import { nearest, presetList, START_PRESET, type Preset } from './presets.ts';
+import { wordsNumbers } from '../core/words.ts';
 import { afterRest, followDisplay, stopwatch } from './realtime.ts';
 import { shownFrameText, shownFrameTimer } from './frame-times.ts';
 import { hostLines, readHost } from './host.ts';
@@ -155,6 +156,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
         greyBack01: config.engine.standInGreyBack01,
         greyWater01: config.engine.standInGreyWater01,
         roundSides: config.engine.standInRoundSidesCount,
+        words: wordsNumbers(config.engine),
       })
     : null;
   /** The run of the world: the state at a tick. It keeps the state once a second of ticks, so that a tick out of order is near. */
@@ -405,6 +407,13 @@ export async function startShowcase(o: StartOptions): Promise<void> {
           ? (showWorld(), grey!.standInParts().map((s) => ({ ...s, flaggedIn: 'the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame' })))
           : [{ part: scene.name, standsInFor: 'the whole world', flaggedIn: 'the standins view and every record of a drawn frame (standIn: true)' }],
         scene: scene.describe(),
+        // The letters of a message at the distance it is read from, in the frame as it is drawn now: what the reading test sets.
+        words: {
+          letterHeightM: config.engine.wordsLetterHeightM,
+          readDistanceM: config.messages.readDistanceM,
+          capitalPxAtReadDistance: (config.engine.wordsLetterHeightM * format.width) / (2 * config.messages.readDistanceM * Math.tan((config.formats.captureFovDegrees * Math.PI) / 360)),
+          fixedToScreen: false,
+        },
         graphics: renderer!.describe(),
         take: take ? { id: take.id, preset: take.preset ?? preset, seed: take.seed ?? scene.seed, inputs: take.inputs?.length ?? 0, frames: take.frames ?? null } : null,
         silentWorld: o.page.silentWorld,

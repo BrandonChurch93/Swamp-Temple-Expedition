@@ -17,8 +17,13 @@ export const NO_DRAWING = { key: 'drawings', value: 'none' } as const;
 
 export async function loadWorld(config: PageConfig): Promise<WorldSeam | null> {
   console.debug(SMALL_WORLD_MARK);
+  const address = new URLSearchParams(window.location.search);
   // Two seams over the same state: one given the small world's drawing, and one given none.
-  const none = new URLSearchParams(window.location.search).get(NO_DRAWING.key) === NO_DRAWING.value;
-  const drawings = none ? [] : [smallWorld(Object.keys(config.units)[0]) as FolderDrawing];
+  const none = address.get(NO_DRAWING.key) === NO_DRAWING.value;
+  // `reading` in the address adds the two lines of the reading test, at the letter size and the distance of the config.
+  const reading = address.has('reading')
+    ? { letterHeightM: config.engine.wordsLetterHeightM, readDistanceM: config.messages.readDistanceM, eyeHeightM: config.walk.eyeHeightM }
+    : undefined;
+  const drawings = none ? [] : [smallWorld(Object.keys(config.units)[0], reading) as FolderDrawing];
   return seamFrom(smallSources(sources), [smallSystem(sources.cues[0].id)], drawings, config);
 }
