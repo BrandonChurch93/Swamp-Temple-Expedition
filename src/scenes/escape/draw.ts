@@ -1,8 +1,9 @@
 // The escape (area 9) as grey stand-ins: every thing world/layout.json names for it, at its size and place: the
 // flat boat where it has been carried to along its line, the blocks of the hall where they fell, and the rising
 // water of the rooms as a sheet at the height the walk is handed. The wave is drawn only from the tick the escape
-// releases it, as it runs on with the boat: before that nothing of it is drawn, in no state and at no height (the
-// lead's ruling of Dec 3, 2026, 4:20 AM MT). The round door is the gate's to draw; the creatures are the creatures'.
+// releases it (the run into the forecourt): before that nothing of it is drawn, in no state and at no height. From
+// then it rolls out behind the walker by where he is on the way out, and from the boarding it runs on with the boat (the
+// lead's rulings of Dec 3, 2026, 4:20 and 4:36 AM MT). The round door is the gate's to draw; the creatures are the creatures'.
 import type { FolderDrawing, PlanPoint, StandIn } from '../../core/draw.ts';
 import type { World } from '../../walk/contract.ts';
 import { drawThings, standIn } from '../logrun/blockout.ts';

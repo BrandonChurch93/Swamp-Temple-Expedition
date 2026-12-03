@@ -1,6 +1,7 @@
 // The escape's folder: every thing of the layout drawn at its size and place, floors that hold the walker along
 // the way out, the water of each room, the blocks of the hall, the boat and the wave as the state has them at every
-// state of the table that names them, nothing of the wave in the scene before the escape releases it, the boarding of the boat reported once and the act at the round door left
+// state of the table that names them, nothing of the wave in the scene before the run into the forecourt, the
+// wave behind the walker from there and at the boat at the boarding, the boarding of the boat reported once and the act at the round door left
 // to the gate, and the same frame from the same tick. Each test also shows a broken copy of what it guards failing.
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -14,7 +15,7 @@ import { systems } from '../systems.ts';
 import { areaOf, boundsOf, slotAt, statesOf, walkedInto } from '../logrun/blockout.ts';
 import { drawnFaults, frameFaults, partsFaults, withOneMoved, withoutFloorAt, type Moved } from '../logrun/checks.ts';
 import { drawing, risingOf } from './draw.ts';
-import { boarding, boatFloor, boatOf, lengthOf, mechanism, pointAlong, reachOf, released, rising, roomAt, roomsOf, system, travelBy, travellers, UNIT, waterOf, wayOut, type EscapeSlot } from './system.ts';
+import { alongOf, boarding, boatFloor, boatOf, lengthOf, mechanism, pointAlong, reachOf, released, rising, roomAt, roomsOf, system, travelBy, travellers, UNIT, waterOf, waveFront, wayOut, type EscapeSlot } from './system.ts';
 
 const ROOT = resolve(__dirname, '../../..');
 const sources = readWalkSources(ROOT);
@@ -44,7 +45,9 @@ function movedAt(slot: EscapeSlot): Record<string, Moved> {
     const size = t.thing.solid.size!;
     // Water is placed by the middle of its surface (the blockout's poseOf).
     const up = t.thing.solid.kind === 'water' ? size[1] / 2 : 0;
-    out[t.thing.part] = { size, p: added(added(t.thing.solid.centre, [0, up, 0]), t.thing.solid.travel!.map((v) => v * share)) };
+    // Between its release and the boarding the wave stands where its front is behind the walker (the tests of the wave hold where).
+    const by = t.inRoom < 0 && slot.at === board.from ? travelBy(slot, world, t) : t.thing.solid.travel!.map((v) => v * share);
+    out[t.thing.part] = { size, p: added(added(t.thing.solid.centre, [0, up, 0]), by) };
   }
   return out;
 }
@@ -57,16 +60,43 @@ const heldBack = (slot: EscapeSlot): string[] => (released(slot, world) ? [] : w
 /** Every state of the whole table, in its order: the wave is in none of them before the release. */
 const everyState = world.table.areas.flatMap((a) => a.states);
 
-/** What of the wave a drawing of the escape has in the scene before the release: at every state of the table, at rest, and with the boat's metres at any share. */
+/** What of the wave a drawing of the escape has in the scene before the release: at every state of the table, at rest, and with the boat's metres and the walker's way at any share. */
 function waveBefore(draw: (slot: EscapeSlot | undefined) => DrawList): string[] {
   const found: string[] = [];
   const has = (list: DrawList): boolean => list.some((t) => t.is === 'standin' && waveParts.includes(t.part));
   if (has(draw(undefined))) found.push('at rest');
   for (const state of everyState) {
-    if (board.carried.includes(state.id)) continue;
-    for (const boatM of [0, length / 3, length]) if (has(draw({ ...at(state.id), boatM }))) found.push(`${state.id} with the boat ${boatM} m on`);
+    if (state.id === board.from || board.carried.includes(state.id)) continue;
+    for (const boatM of [0, length / 3, length]) for (const alongM of [0, lengthOf(way) / 2, lengthOf(way)]) if (has(draw({ ...at(state.id), boatM, alongM }))) found.push(`${state.id} with the boat ${boatM} m on`);
   }
   return found;
+}
+
+/** The wave's travel as a direction of the plan, and a point's metres along it. */
+const travel = wave[0].thing.solid.travel!;
+const alongWave = (p: readonly number[]): number => (p[0] * travel[0] + p[2] * travel[2]) / Math.hypot(travel[0], travel[2]);
+const halfWave = (size: readonly number[]): number => (Math.abs(travel[0]) * size[0] + Math.abs(travel[2]) * size[2]) / (2 * Math.hypot(travel[0], travel[2]));
+/** Where the front of the drawn wave stands, in metres along its travel; NaN where no wave is drawn. */
+function frontOf(list: DrawList): number {
+  const drawn = list.filter((t) => t.is === 'standin' && waveParts.includes(t.part));
+  return drawn.length === 1 && drawn[0].is === 'standin' ? alongWave(drawn[0].pose.p) + halfWave(wave[0].thing.solid.size!) : NaN;
+}
+/** The stretch of the way out between the release and the boarding: from the first point of the way in the place of the state he boards from, to the last before the boat's part. */
+const releasePlaces = world.ground.places.filter((p) => p.state === board.from);
+const firstIn = way.findIndex((p) => releasePlaces.some((pl) => p[0] >= pl.shape.centre[0] - (pl.shape as { size: number[] }).size[0] / 2 && p[0] <= pl.shape.centre[0] + (pl.shape as { size: number[] }).size[0] / 2 && p[2] >= pl.shape.centre[2] - (pl.shape as { size: number[] }).size[2] / 2 && p[2] <= pl.shape.centre[2] + (pl.shape as { size: number[] }).size[2] / 2));
+const [alongRelease, alongBoard] = [alongOf(way, way[firstIn]), alongOf(way, way[from - 1])];
+const body = sources.config.walk.bodyWidthM;
+/** The ticks' worth of places on that stretch, a body's width apart, and a little before and behind it. */
+const alongs = (): number[] => { const out: number[] = []; for (let a = alongRelease - 2 * body; a <= alongBoard + 2 * body; a += body) out.push(a); return [...out, alongRelease, alongBoard]; };
+/** Where the wave is not behind the walker, for a drawing of the state he boards from, at every place of the stretch. */
+function notBehind(draw: (slot: EscapeSlot) => DrawList): string[] {
+  const faults: string[] = [];
+  for (const alongM of alongs()) {
+    const p = pointAlong(way, alongM);
+    const front = frontOf(draw({ ...at(board.from), alongM }));
+    if (!(front < alongWave(p) - body / 2)) faults.push(`${alongM.toFixed(2)} m along the way out: the wave's front at ${front.toFixed(2)}, the walker's back at ${(alongWave(p) - body / 2).toFixed(2)}`);
+  }
+  return faults;
 }
 
 /** A state of the walk with the walker put at a point in a state of the table, the idol in his hand. */
@@ -95,41 +125,84 @@ describe('the escape, drawn', () => {
     expect(drawnFaults(sources, UNIT, list.slice(1), {}, waveParts)).not.toEqual([]);
     expect(drawnFaults(sources, UNIT, drawing.draw({ ...mechanism.rest(world), boatM: length }, 0, world), {}, waveParts)).not.toEqual([]);
   });
-  it('has nothing of the wave in the scene in any state before the escape releases it, and draws it from that tick on as it runs', () => {
+  const drawnAt = (slot: EscapeSlot | undefined): DrawList => drawing.draw(slot, 0, world);
+  /** A drawing that has the wave at its place in the layout wherever the real one has none: the wave as it was drawn before the rulings. */
+  const atRest = (slot: EscapeSlot | undefined): DrawList => {
+    const list = drawnAt(slot);
+    if (list.some((t) => t.is === 'standin' && waveParts.includes(t.part))) return list;
+    return [...list, ...drawnAt({ ...at(board.carried[0]), boatM: 0 }).filter((t) => t.is === 'standin' && waveParts.includes(t.part))];
+  };
+  const stateBefore = everyState[everyState.findIndex((s) => s.id === board.from) - 1];
+
+  it('has nothing of the wave in the scene in any state before the run into the forecourt', () => {
     expect(wave.length).toBe(1);
-    expect(everyState.filter((s) => !board.carried.includes(s.id)).length).toBeGreaterThan(states.length);
-    expect(waveBefore((slot) => drawing.draw(slot, 0, world))).toEqual([]);
+    expect(firstIn).toBeGreaterThan(0);
+    expect(everyState.filter((s) => !released({ at: s.id }, world)).length).toBeGreaterThan(states.length - 3);
+    expect(waveBefore(drawnAt)).toEqual([]);
     // No shape of it is handed to the walk either: no water, floor or solid of the ground or of what moves bears its name.
     const named = (o: unknown): boolean => JSON.stringify(o).includes(JSON.stringify(wave[0].thing.name));
     expect(named(system.ground?.(sources))).toBe(false);
-    for (const state of everyState) if (!board.carried.includes(state.id)) expect(named(system.moving?.(at(state.id), 0, world)), state.id).toBe(false);
-    // From the release on: drawn once in every state, moved on by as much of its travel as the boat has of its line.
+    for (const state of everyState) if (!released({ at: state.id }, world)) expect(named(system.moving?.(at(state.id), 0, world)), state.id).toBe(false);
+  });
+  it('fails on a broken copy: a drawing that has the wave at rest in every state, and one that lets it out a state early', () => {
+    expect(waveBefore(atRest)).not.toEqual([]);
+    const early = (slot: EscapeSlot | undefined): DrawList => (slot && slot.at === stateBefore.id ? atRest(slot) : drawnAt(slot));
+    expect(waveBefore(early)).not.toEqual([]);
+  });
+  it('has the wave in the scene from the run into the forecourt on: once in every state from there, first in the state that run leads to', () => {
+    // The act that leads to the state he boards from is the table's run into the forecourt, and no other row leads there.
+    const into = world.table.areas.flatMap((a) => a.acts).filter((r) => r.to === board.from);
+    expect(into.map((r) => r.from)).toEqual([stateBefore.id]);
+    expect(into.every((r) => r.by === 'walker' && r.thing === undefined)).toBe(true);
+    const shown = (draw: (slot: EscapeSlot) => DrawList): string[] => [board.from, ...board.carried].flatMap((id) => [0, length / 3, length].flatMap((boatM) => (Number.isNaN(frontOf(draw({ ...at(id), boatM }))) ? [`${id}: no wave, or more than one`] : [])));
+    expect(shown(drawnAt)).toEqual([]);
+    expect(Number.isNaN(frontOf(drawnAt(at(stateBefore.id))))).toBe(true);
+    // The step that takes the run is the first whose slot draws it: a walker who comes into the forecourt.
+    let s = stateAt(stateBefore.id, pointAlong(way, alongRelease - 2 * body));
+    const frames: boolean[] = [];
+    for (let i = 0; i < 4 * hz && s.walker.table.at !== board.from; i += 1) {
+      const p = pointAlong(way, alongRelease + 2 * body);
+      const yaw = (Math.atan2(-(p[0] - s.walker.feet[0]), -(p[2] - s.walker.feet[2])) * 180) / Math.PI;
+      s = stepState(world, s, { ...stillInputs(world), turnDeg: yaw - s.walker.rig.yawDeg, move: { forward: 1, right: 0, run: false } }).state;
+      frames.push(!Number.isNaN(frontOf(drawnAt(slotOf<EscapeSlot>(s, UNIT)))));
+    }
+    expect(s.walker.table.at).toBe(board.from);
+    expect(frames.slice(0, -1).every((f) => !f)).toBe(true);
+    expect(frames[frames.length - 1]).toBe(true);
+    // The broken copy: a drawing that holds it back until the boarding, as the blockout did.
+    const late = (slot: EscapeSlot): DrawList => (slot.at === board.from ? drawnAt(slot).filter((t) => !(t.is === 'standin' && waveParts.includes(t.part))) : drawnAt(slot));
+    expect(shown(late)).not.toEqual([]);
+  });
+  it('keeps the wave behind the walker at every place between the run into the forecourt and the boarding, by where he is and by no clock', () => {
+    expect(alongBoard).toBeGreaterThan(alongRelease);
+    expect(notBehind(drawnAt)).toEqual([]);
+    // It rolls on as he goes on, and stands as he stands: the same place from the same feet at any tick and any boat metres.
+    const fronts = alongs().slice(0, -2).map((alongM) => frontOf(drawnAt({ ...at(board.from), alongM })));
+    for (let i = 1; i < fronts.length; i += 1) expect(fronts[i]).toBeGreaterThanOrEqual(fronts[i - 1]);
+    expect(fronts[fronts.length - 1]).toBeGreaterThan(fronts[0]);
+    const mid = { ...at(board.from), alongM: (alongRelease + alongBoard) / 2 };
+    expect(frontOf(drawing.draw(mid, 0, world))).toBe(frontOf(drawing.draw(mid, 7 * hz, world)));
+    // At the release it stands where he came out of the temple: at the last point of the way out before the forecourt.
+    expect(frontOf(drawnAt({ ...at(board.from), alongM: alongRelease }))).toBeCloseTo(alongWave(way[firstIn - 1]), 9);
+  });
+  it('fails on a broken copy: a wave that stands at its place in the layout while he runs, and one that runs a body ahead of the rule', () => {
+    expect(notBehind((slot) => drawnAt({ ...at(board.carried[0]), boatM: 0, alongM: slot.alongM }))).not.toEqual([]);
+    expect(notBehind((slot) => drawnAt({ ...slot, alongM: slot.alongM + (alongBoard - alongRelease) / 4 }))).not.toEqual([]);
+  });
+  it('has the wave at the boat at the boarding: its front at the boat\'s near face when the walker is where he boards from; from there it runs on with the boat', () => {
+    const near = alongWave(boat.solid.centre) - halfWave(boat.solid.size!);
+    const atBoat = (draw: (slot: EscapeSlot) => DrawList): number => Math.abs(frontOf(draw({ ...at(board.from), alongM: alongBoard })) - near);
+    expect(atBoat(drawnAt)).toBeLessThan(1e-9);
+    expect(waveFront({ alongM: alongBoard }, world, wave[0].thing).share).toBe(1);
+    // From the boarding the blockout stands as it was: the wave by as much of its travel as the boat has of its line.
     for (const id of board.carried) {
       for (const boatM of [0, length / 3, length]) {
-        const slot = { ...at(id), boatM };
-        const drawn = drawing.draw(slot, 0, world).filter((t) => t.is === 'standin' && waveParts.includes(t.part));
-        expect(drawn.length, `${id} with the boat ${boatM} m on`).toBe(1);
-        const by = travelBy(slot, world, wave[0]);
-        wave[0].thing.solid.travel!.forEach((v, i) => expect(by[i]).toBeCloseTo((v * boatM) / length, 9));
+        const by = travelBy({ ...at(id), boatM }, world, wave[0]);
+        travel.forEach((v, i) => expect(by[i]).toBeCloseTo((v * boatM) / length, 9));
       }
     }
-    // The tick of the release: the step that takes the act at the boat is the first whose slot draws it.
-    const first = board.carried[0];
-    const before = everyState[everyState.findIndex((s) => s.id === first) - 1];
-    expect(drawing.draw(at(before.id), 0, world).some((t) => t.is === 'standin' && waveParts.includes(t.part))).toBe(false);
-    expect(drawing.draw(at(first), 0, world).some((t) => t.is === 'standin' && waveParts.includes(t.part))).toBe(true);
-  });
-  it('fails on a broken copy: a drawing that has the wave at rest in every state, as the layout alone gives it', () => {
-    const broken = (slot: EscapeSlot | undefined): DrawList => {
-      const list = drawing.draw(slot, 0, world);
-      if (list.some((t) => t.is === 'standin' && waveParts.includes(t.part))) return list;
-      const shown = drawing.draw({ ...at(board.carried[0]), boatM: 0 }, 0, world).filter((t) => t.is === 'standin' && waveParts.includes(t.part));
-      return [...list, ...shown];
-    };
-    expect(waveBefore(broken)).not.toEqual([]);
-    // And one that lets it out a state early, at the run to the boat, is caught too.
-    const early = (slot: EscapeSlot | undefined): DrawList => (slot && slot.at === states[states.length - 1 - board.carried.filter((id) => states.some((s) => s.id === id)).length].id ? broken(slot) : drawing.draw(slot, 0, world));
-    expect(waveBefore(early)).not.toEqual([]);
+    // The broken copy: a wave that stays where it was released, and never comes to the boat.
+    expect(atBoat((slot) => drawnAt({ ...slot, alongM: alongRelease }))).toBeGreaterThan(body);
   });
   it('draws the same frame from the same tick, and a copy that counts its calls does not', () => {
     const slot = { ...at(states[states.length - 1].id), boatM: length / 2 };
