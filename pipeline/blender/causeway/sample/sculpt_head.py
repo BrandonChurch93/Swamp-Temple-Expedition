@@ -29,7 +29,36 @@ def args():
     p.add_argument("--export", action="store_true", help="make the kept model: lighter mesh, maps, vertex colour, .glb")
     p.add_argument("--roots", action="store_true", help="a working look with the roots laid on")
     p.add_argument("--record", default=None, help="where the table of the made model is written")
+    p.add_argument("--tier", default=None, help="a tier of the config's `tiers`: the model is made as light as the config has it for that tier; left out, the heaviest (the tier the config gives no count)")
     return p.parse_args(sys.argv[sys.argv.index("--") + 1:])
+
+
+def from_config(repo, N, tier):
+    """What the config holds of the sample head (`units.<unit>.build.sampleHead`, the unit being the folder
+    this script lies under): the layout's solid, the model's file, and for a lighter tier its triangles and
+    the side of its maps. They are laid into the data so that every later line reads them from one place.
+    Returns the tier's name."""
+    with open(os.path.join(repo, "config", "showcase.json")) as f:
+        C = json.load(f)
+    unit = os.path.basename(os.path.dirname(HERE))
+    build = C["units"][unit]["build"]
+    head = build["sampleHead"]
+    full = [t for t in C["tiers"] if isinstance(C["tiers"][t], dict) and t not in head["triangles"]]
+    if len(full) != 1:
+        raise SystemExit("the config must leave exactly one tier without a count of triangles: " + str(full))
+    tier = tier or full[0]
+    if tier not in head["mapSide"]:
+        raise SystemExit("no such tier in the config's sampleHead.mapSide: " + tier)
+    stem, ending = os.path.splitext(head["file"])
+    N.j["layoutSolid"] = head["solid"]
+    N.j["modelFile"] = head["file"] if tier == full[0] else stem + "." + tier + ending
+    for name in ("mapSize", "rootMapSize"):
+        N.n[name] = {"v": head["mapSide"][tier], "note": "From the config."}
+    if tier != full[0]:
+        stone, wood = N("keptTriangles"), N("rootTriangles")
+        for name, part in (("keptTriangles", stone), ("rootTriangles", wood)):
+            N.n[name] = {"v": int(round(head["triangles"][tier] * part / (stone + wood))), "note": "From the config, shared out as the heaviest tier's are."}
+    return tier
 
 
 def layout_solid(repo, name):
@@ -228,6 +257,7 @@ def main():
     a = args()
     data_path = a.data or os.path.join(a.repo, "pipeline", "blender", "causeway", "sample", "head.json")
     N = form.Data(data_path)
+    tier = from_config(a.repo, N, a.tier)
     solid = layout_solid(a.repo, N.j["layoutSolid"])
     W, H, D = solid["size"]
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -268,7 +298,7 @@ def main():
                 sha = hashlib.sha256(f.read()).hexdigest()
             rec = {
                 "what": "The table of the made model of the sample causeway head, written by the bake (sculpt_head.py --export --record). Read by code by src/scenes/causeway/sample/ and its test.",
-                "file": N.j["modelFile"], "bytes": os.path.getsize(glb), "sha256": sha,
+                "tier": tier, "file": N.j["modelFile"], "bytes": os.path.getsize(glb), "sha256": sha,
                 "layoutSolid": N.j["layoutSolid"], "sheetKey": N.j["sheetKey"],
                 "meshes": [{"material": lo.data.materials[0].name, "triangles": len(lo.data.polygons), "points": len(lo.data.vertices)},
                            {"material": rt.data.materials[0].name, "triangles": len(rt.data.polygons), "points": len(rt.data.vertices)}],
