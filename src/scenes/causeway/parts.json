@@ -1,0 +1,408 @@
+{
+  "unit": "causeway",
+  "parts": [
+    {
+      "id": "causeway.flight-step-1",
+      "name": "Flight step 1",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/causeway/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "causeway.flight-step-2",
+      "name": "Flight step 2",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/causeway/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "causeway.flight-step-3",
+      "name": "Flight step 3",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/causeway/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "causeway.flight-step-4",
+      "name": "Flight step 4",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/causeway/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "causeway.flight-step-5",
+      "name": "Flight step 5",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/causeway/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "causeway.flight-step-6",
+      "name": "Flight step 6",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/causeway/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "causeway.flight-step-7",
+      "name": "Flight step 7",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/causeway/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "causeway.flight-step-8",
+      "name": "Flight step 8",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/causeway/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "causeway.flight-step-9",
+      "name": "Flight step 9",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/causeway/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "causeway.flight-step-10",
+      "name": "Flight step 10",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/causeway/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "causeway.swamp-water-causeway-left",
+      "name": "Swamp water, causeway left",
+      "method": "Water",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/causeway/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "causeway.swamp-water-causeway-right",
+      "name": "Swamp water, causeway right",
+      "method": "Water",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/causeway/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "causeway.bed-beside-the-causeway",
+      "name": "Bed beside the causeway",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/causeway/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "causeway.flight-side-wall-left",
+      "name": "Flight side wall, left",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/causeway/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "causeway.flight-side-wall-right",
+      "name": "Flight side wall, right",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/causeway/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "causeway.head-platform-left-wing",
+      "name": "Head platform, left wing",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/causeway/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "causeway.head-platform-right-wing",
+      "name": "Head platform, right wing",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/causeway/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "causeway.causeway-deck-paved-way",
+      "name": "Causeway deck (paved way)",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/causeway/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "causeway.kerb-left",
+      "name": "Kerb, left",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/causeway/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "causeway.kerb-right",
+      "name": "Kerb, right",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/causeway/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "causeway.plinth-of-the-near-left-head",
+      "name": "Plinth of the near left head",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/causeway/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "causeway.plinth-of-the-near-right-head",
+      "name": "Plinth of the near right head",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/causeway/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "causeway.near-left-head-wrapped-in-roots",
+      "name": "Near left head (wrapped in roots)",
+      "method": "Hero things",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/causeway/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "causeway.near-right-head-flat-disc-and-fringe",
+      "name": "Near right head (flat disc and fringe)",
+      "method": "Hero things",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/causeway/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "causeway.plinth-of-the-far-left-head",
+      "name": "Plinth of the far left head",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/causeway/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "causeway.plinth-of-the-far-right-head",
+      "name": "Plinth of the far right head",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/causeway/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "causeway.far-left-head-wrapped-in-roots",
+      "name": "Far left head (wrapped in roots)",
+      "method": "Hero things",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/causeway/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "causeway.far-right-head-plain-brow-band",
+      "name": "Far right head (plain, brow band)",
+      "method": "Hero things",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/causeway/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "causeway.fallen-head-in-the-water-left",
+      "name": "Fallen head in the water, left",
+      "method": "Hero things",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/causeway/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "causeway.fallen-head-in-the-water-right",
+      "name": "Fallen head in the water, right",
+      "method": "Hero things",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/causeway/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    },
+    {
+      "id": "causeway.thick-vines-that-close-the-way",
+      "name": "Thick vines that close the way",
+      "method": "The hands and the tools",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/causeway/draw.ts",
+          "src/scenes/standins.ts"
+        ]
+      }
+    }
+  ]
+}
