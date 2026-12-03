@@ -24,6 +24,7 @@ import { RIG_WORD, SMALL_RIG } from './small-world/small-world.ts';
 import { TURN_WORD, TURNS } from '../../src/capture/headset.ts';
 import { START_PRESET } from '../../src/capture/presets.ts';
 import { WORDS_OFF, WORDS_WORD } from '../../src/capture/interface.ts';
+import { MAKE_LOOK } from '../../src/core/look-hook.ts';
 import { SESSION_PASSES, SESSION_PASSES_LOOK } from '../../src/core/standins.ts';
 import { BOX } from './small-world/system.ts';
 
@@ -1767,8 +1768,15 @@ describe('the page in the headset emulator', () => {
     expect(moved.walker.grip.main).toBe(true);
     expect(moved.walker.grip.other).toBe(false);
     const info = await page.evaluate(() => window.showcase.info());
-    // The world as it ships is drawn into the session: the scene alone, with no pass after it.
-    expect(info.world.device).toMatchObject({ name: 'headset', used: true, inSession: true, drawnInto: true, passes: ['scene'] });
+    // The world as it ships is drawn into the session by what the site hands in. Where src/world/ hands in no look
+    // (the file the page finds it by is not there, or does not export the name), no look draws and the scene is drawn
+    // alone, with no pass after it. Where a look that draws is handed in, each eye is drawn by the look's own sample
+    // and the last pass with its grade, as the flat view is (the lead's ruling of 11:35 AM MT, Dec 3, 2026).
+    const lookFile = rootPath('src', 'world', 'index.ts');
+    const looked = existsSync(lookFile) && new RegExp(`\\bexport\\b[^;\\n]*\\b${MAKE_LOOK}\\b`).test(readFileSync(lookFile, 'utf8'));
+    if (!looked) expect(info.scene.lookDraws).toBe(false);
+    expect(info.world.device).toMatchObject({ name: 'headset', used: true, inSession: true, drawnInto: true });
+    expect(info.world.device.passes).toEqual(info.scene.lookDraws ? [...SESSION_PASSES_LOOK] : [...SESSION_PASSES]);
     // On the site as it ships a preset is built only where a folder hands in its floor; one that is not says why.
     expect(info.presets.length).toBeGreaterThan(0);
     for (const p of info.presets) expect(p.built ? p.why === undefined : typeof p.why === 'string' && p.why.length > 0).toBe(true);
