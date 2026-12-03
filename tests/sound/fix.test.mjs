@@ -4,13 +4,20 @@
 import { describe, expect, it } from 'vitest';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { config, copyOf, cues, firstFormat, prompts, rateOf, workDir } from './helpers.mjs';
-import { FIXES, CAUSE_OPEN, listeningGain, mendSound, rowOfTake, runFix, sourceOf } from '../../pipeline/sound/lib/fix.mjs';
+import { config as asItStands, copyOf as copyOfAny, cues, firstFormat, prompts, rateOf, workDir } from './helpers.mjs';
+import { FADE_KEYS, FIXES, CAUSE_OPEN, listeningGain, mendSound, rowOfTake, runFix, sourceOf } from '../../pipeline/sound/lib/fix.mjs';
 import { decodeFile, writeTake } from '../../pipeline/sound/lib/wav.mjs';
 import { checkFile, checkSound } from '../../pipeline/sound/lib/checks.mjs';
 import { addTake, takeSection } from '../../pipeline/sound/lib/records.mjs';
 import { callsOf } from '../../pipeline/sound/sound.mjs';
 
+// The fade of a trim and the crossfade of a join have keys of their own, which the lead brings. Until
+// the config holds them, these tests set them on a copy, to the two numbers the builder named for
+// them, each read from the config: the slice a level is measured over, and the window of the loop check.
+const config = copyOfAny(asItStands);
+config.elevenlabs.checks[FADE_KEYS.trim] ??= asItStands.elevenlabs.checks.levelWindowSeconds;
+config.elevenlabs.checks[FADE_KEYS.join] ??= asItStands.elevenlabs.checks.loopJoinWindowSeconds;
+const copyOf = (x = config) => copyOfAny(x);
 const c = config.elevenlabs.checks;
 const rate = rateOf(firstFormat);
 const linear = (db) => 10 ** (db / 20);
@@ -326,7 +333,7 @@ describe('trim', () => {
     expect(res.done[0]).toContain('of silence cut from its head');
     // Sound starts within two slices of the start of the mended take.
     const first = res.sound.channels[0].findIndex((v) => Math.abs(v) > 0.01);
-    expect(first).toBeLessThan(2 * frames(c.levelWindowSeconds) + frames(0.005));
+    expect(first).toBeLessThan(frames(c.levelWindowSeconds) + frames(c[FADE_KEYS.trim]) + frames(0.005));
   });
 
   it('cuts where the caller names it, and refuses a cut outside the take', () => {
@@ -363,12 +370,12 @@ describe('join', () => {
     expect(res.after.failed).toEqual([]);
     const bought = decodeFile(loop.paths.source);
     const mended = decodeFile(loop.paths.ship);
-    const x = Math.round(c.loopJoinWindowSeconds * rate);
+    const x = Math.round(c[FADE_KEYS.join] * rate);
     // Shorter by the fade, and the last sample runs on into the first as it did in the take.
     expect(mended.frames).toBe(bought.frames - x);
     expect(mended.channels[0][mended.frames - 1]).toBe(bought.channels[0][bought.frames - x - 1]);
     expect(Math.abs(mended.channels[0][0] - bought.channels[0][bought.frames - x])).toBeLessThanOrEqual(1 / 32768);
-    expect(res.done[0]).toContain('elevenlabs.checks.loopJoinWindowSeconds');
+    expect(res.done[0]).toContain(`elevenlabs.checks.${FADE_KEYS.join}`);
   });
 
   it('takes the length of its fade from the caller where one is named', () => {
@@ -384,7 +391,7 @@ describe('join', () => {
     const a = decodeFile(keptTake({ bytes: pcm(steady(0.4, 1.2), { seconds }), call: loopCall }).paths.source);
     const b = decodeFile(keptTake({ bytes: pcm(steady(0.4, 0.3), { seconds }), call: loopCall }).paths.source);
     const res = mendSound({ sound: a, row, steps: ['join'], options: { withSound: b, withTake: 'the second take', withRow: row }, config });
-    const x = Math.round(c.loopJoinWindowSeconds * rate);
+    const x = Math.round(c[FADE_KEYS.join] * rate);
     expect(res.sound.frames).toBe(a.frames + b.frames - 2 * x);
     expect(res.row.seconds).toBe(2 * loopCall.seconds);
     expect(res.done[0]).toContain('the take the second take joined to its end as one bed');
@@ -417,5 +424,60 @@ describe('the one gain for listening (addendum 005, rule 49)', () => {
     expect(sound.channels[0]).toEqual(samples);
     expect(readFileSync(take.paths.source).equals(bought)).toBe(true);
     expect(existsSync(take.paths.ship)).toBe(false);
+  });
+});
+
+describe('no trim and no join until their numbers stand as keys of the config (the lead, Dec 3, 2026)', () => {
+  const without = (name) => { const x = copyOf(); delete x.elevenlabs.checks[name]; return x; };
+  const shot = { type: 'shot', seconds: shotCall.seconds };
+  const loop = { type: 'loop', seconds: loopCall.seconds };
+  const long = () => decodeFile(keptTake({ bytes: pcm(tone(0.3), { seconds: shotCall.seconds * 2 }), call: shotCall }).paths.source);
+  const bed = () => decodeFile(keptTake({ bytes: pcm(tone(0.3), { seconds: loopCall.seconds }), call: loopCall }).paths.source);
+
+  it('a trim refuses while its key holds no number, whatever the cut and the row, and is made when it does', () => {
+    for (const cfg of [without(FADE_KEYS.trim), { ...copyOf(), elevenlabs: { ...copyOf().elevenlabs, checks: { ...c, [FADE_KEYS.trim]: 0 } } }]) {
+      for (const options of [{}, { to: String(shotCall.seconds) }, { from: '0.1' }]) {
+        expect(mendSound({ sound: long(), row: shot, steps: ['trim'], options, config: cfg }).refusal).toContain(`elevenlabs.checks.${FADE_KEYS.trim}`);
+        expect(mendSound({ sound: long(), row: loop, steps: ['trim'], options, config: cfg }).refusal).toContain('no trim is made until that key stands');
+      }
+    }
+    const made = mendSound({ sound: long(), row: shot, steps: ['trim'], config });
+    expect(made.refusal).toBeUndefined();
+    expect(made.done[0]).toContain(`each cut end faded over ${c[FADE_KEYS.trim]} s (\`elevenlabs.checks.${FADE_KEYS.trim}\`)`);
+    // The fade is that key's number and no other: twice the number, twice the fade.
+    const twice = copyOf();
+    twice.elevenlabs.checks[FADE_KEYS.trim] = 2 * c[FADE_KEYS.trim];
+    const wide = mendSound({ sound: long(), row: shot, steps: ['trim'], config: twice });
+    const end = (res) => { const ch = res.sound.channels[0]; let n = 0; while (Math.abs(ch[ch.length - 1 - n]) < 0.15) n += 1; return n; };
+    expect(end(wide)).toBeGreaterThan(1.5 * end(made));
+    // The key of the join does not stand in for it.
+    expect(mendSound({ sound: long(), row: shot, steps: ['trim'], config: without(FADE_KEYS.join) }).refusal).toBeUndefined();
+  });
+
+  it('a join refuses while its key holds no number, with a crossfade named by the caller as without, and is made when it does', () => {
+    const cfg = without(FADE_KEYS.join);
+    expect(mendSound({ sound: bed(), row: loop, steps: ['join'], config: cfg }).refusal).toContain(`elevenlabs.checks.${FADE_KEYS.join}`);
+    expect(mendSound({ sound: bed(), row: loop, steps: ['join'], options: { crossfade: '0.2' }, config: cfg }).refusal).toContain('no join is made until that key stands');
+    expect(mendSound({ sound: bed(), row: loop, steps: ['join'], options: { withSound: bed(), withTake: 'a second take', withRow: loop }, config: cfg }).refusal).toContain('no join is made');
+    const made = mendSound({ sound: bed(), row: loop, steps: ['join'], config });
+    expect(made.refusal).toBeUndefined();
+    expect(made.done[0]).toContain(`the last ${c[FADE_KEYS.join]} s faded into the first at equal power (\`elevenlabs.checks.${FADE_KEYS.join}\`)`);
+    expect(mendSound({ sound: bed(), row: loop, steps: ['join'], config: without(FADE_KEYS.trim) }).refusal).toBeUndefined();
+    // The crossfade is that key's number and no other: twice the number, and the bed is shorter by twice as much.
+    const twice = copyOf();
+    twice.elevenlabs.checks[FADE_KEYS.join] = 2 * c[FADE_KEYS.join];
+    const wide = mendSound({ sound: bed(), row: loop, steps: ['join'], config: twice });
+    const whole = bed().frames;
+    expect(whole - made.sound.frames).toBe(Math.round(c[FADE_KEYS.join] * rate));
+    expect(whole - wide.sound.frames).toBe(Math.round(2 * c[FADE_KEYS.join] * rate));
+  });
+
+  it('the config as it stands: if it holds the keys they are numbers over 0, and if not the tool refuses a trim and a join on it', () => {
+    const real = asItStands.elevenlabs.checks;
+    for (const [step, row, sound] of [['trim', shot, long()], ['join', loop, bed()]]) {
+      const res = mendSound({ sound, row, steps: [step], config: asItStands });
+      if (real[FADE_KEYS[step]] === undefined) expect(res.refusal).toContain(`elevenlabs.checks.${FADE_KEYS[step]}`);
+      else { expect(real[FADE_KEYS[step]]).toBeGreaterThan(0); expect(res.refusal).toBeUndefined(); }
+    }
   });
 });
