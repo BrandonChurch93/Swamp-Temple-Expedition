@@ -98,12 +98,13 @@ def nose_round(s):
     return lerp(B['noseSmall01'], 1.0, math.sqrt(1 - (1 - k) ** 2))
 
 def half_width(s):
-    """Half the body's width at a share of its length: the config's widths at the middles of the pieces, the tail running out to its tip."""
+    """Half the body's width at a share of its length: the config's widths at the middles of the pieces, the tail running out to its tip,
+    and broader by the builder's own share where the sheet's animal is broader than the rig's rough pieces (wider01)."""
     f = s * N - 0.5
     if f <= 0: share = WIDTHS[0]
     elif f >= N - 1: share = lerp(WIDTHS[-1], B['tailTipWidth01'], clamp((f - (N - 1)) / 0.5))
     else: share = lerp(WIDTHS[int(f)], WIDTHS[int(f) + 1], f - int(f))
-    return share * WIDE / 2
+    return share * WIDE / 2 * eased(B['wider01'], s)
 
 SKIN_TALL = TALL * (1 - B['scuteRoom01'])
 def top_share(s):
@@ -804,7 +805,7 @@ def render(png):
     ob.location = eye
     ob.rotation_euler = (look - eye).to_track_quat('-Z', 'Y').to_euler()
     sun = bpy.data.lights.new('sun', 'SUN'); sun.energy = R['sunStrength']; sun.angle = math.radians(R['sunWideDeg'])
-    so = bpy.data.objects.new('sun', sun); so.rotation_euler = [math.radians(d) for d in R['sunDeg']]; sc.collection.objects.link(so)
+    so = bpy.data.objects.new('sun', sun); so.rotation_euler = [math.radians(d) for d in view.get('sunDeg', R['sunDeg'])]; sc.collection.objects.link(so)
     world = bpy.data.worlds.new('sky'); world.use_nodes = True
     world.node_tree.nodes['Background'].inputs['Color'].default_value = (*R['skyColour'], 1)
     world.node_tree.nodes['Background'].inputs['Strength'].default_value = R['sky']

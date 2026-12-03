@@ -146,32 +146,41 @@ def tube(sh, rows, around, row, across):
         c = sh.point(at[0], strip_uv(row, 0.5, at[2]))
         for j in range(around): sh.face([ring[j], ring[j + 1], c], lerp(at[0], inward[0], LG['capInside01']))
 
-def limb(sh, joints, names, thick, row):
-    """A leg of two parts as one run of skin: no seam at the knee. A ring in the middle of a part is held by that part's bone alone;
-    toward the knee it is shared with the other bone, half and half at the knee itself. names: a bone for each part, or one for both."""
-    M, h = LG['rings'], LG['blend01']
-    outline = (LG['upper01'], LG['lower01'])
-    hinge = (joints[1] - joints[0]).cross(joints[2] - joints[1]).normalized()  # the line the knee folds about
-    # The lower part is bowed a little away from the body, as the shin and the foot of the sheet's leg are; its bone runs straight through it.
-    shin = joints[2] - joints[1]
-    bow = hinge.cross(shin).normalized()
-    if bow.dot(joints[1] - (joints[0] + joints[2]) / 2) < 0: bow = -bow
+def limb(sh, joints, names, thick, row, outlines):
+    """A limb of two or three parts as one run of skin: no seam at a joint. A ring in the middle of a part is held by that part's bone alone;
+    toward a joint it is shared with the bone of the part beyond it, half and half at the joint itself. names: a bone for each part, or one for all.
+    outlines: for each part its radius along it."""
+    M, h, parts = LG['rings'], LG['blend01'], len(joints) - 1
+    hinge = (joints[1] - joints[0]).cross(joints[2] - joints[1]).normalized()  # the line the joints fold about
+    # The last part of a limb of two parts (a feeler) is bowed a little away from the body; a leg has its own third part instead.
+    last = joints[-1] - joints[-2]
+    bow = hinge.cross(last).normalized()
+    if bow.dot(joints[1] - (joints[0] + joints[-1]) / 2) < 0: bow = -bow
+    bowed = LG['shinBow01'] * last.length if parts == 2 else 0.0
     rows = []
-    for i in range(2):
-        for m in range(M + i):
+    for i in range(parts):
+        for m in range(M + (1 if i == parts - 1 else 0)):
             u = m / M
             bind = {names[i]: 1.0}
-            if names[0] != names[1]:
-                if i == 1 and u < h: k = (1 + u / h) / 2; bind = {names[1]: k, names[0]: 1 - k}
-                elif i == 0 and u > 1 - h: k = (1 + (1 - u) / h) / 2; bind = {names[0]: k, names[1]: 1 - k}
-            rows.append((lerp(joints[i], joints[i + 1], u) + bow * (i * LG['shinBow01'] * shin.length * math.sin(math.pi * u)), eased(outline[i], u) * thick, (i + u) / 2, bind))
+            if i > 0 and u < h and names[i] != names[i - 1]: k = (1 + u / h) / 2; bind = {names[i]: k, names[i - 1]: 1 - k}
+            elif i < parts - 1 and u > 1 - h and names[i] != names[i + 1]: k = (1 + (1 - u) / h) / 2; bind = {names[i]: k, names[i + 1]: 1 - k}
+            rows.append((lerp(joints[i], joints[i + 1], u) + bow * ((bowed if i == parts - 1 else 0.0) * math.sin(math.pi * u)), eased(outlines[i], u) * thick, (i + u) / parts, bind))
     tube(sh, rows, LG['around'], row, hinge)
 
-def knee_of(hip, foot, side):
-    """Where the knee stands between a hip and a foot: up and out to its own side, as the rig holds it (src/creatures/spider/rig.ts)."""
-    a, b = BUILD['upperLegM'], BUILD['lowerLegM']
-    d = (foot - hip).length
-    u = (foot - hip) / d
+def ankle_of(hip, foot):
+    """Where the ankle stands over a foot, by rule: the foot's part, footLong01 of the config's lower leg long, stands footSteepDeg steep to the floor
+    and leans in toward the hip, so that the foot is the leg's outermost and lowest place."""
+    inward = Vector((hip[0] - foot[0], 0, hip[2] - foot[2])).normalized()
+    steep = math.radians(LG['footSteepDeg'])
+    return foot + (inward * math.cos(steep) + Vector((0, 1, 0)) * math.sin(steep)) * (LG['footLong01'] * BUILD['lowerLegM'])
+
+def knee_of(hip, ankle, side):
+    """Where the knee stands between a hip and an ankle: up and out to its own side, as the rig holds it (src/creatures/spider/rig.ts).
+    The thigh is the config's upper leg; the shin is what the foot's part leaves of the config's lower leg."""
+    a, b = BUILD['upperLegM'], BUILD['lowerLegM'] * (1 - LG['footLong01'])
+    d = (ankle - hip).length
+    if not abs(a - b) < d < a + b: raise RuntimeError(f'a leg does not reach: its hip and its ankle stand {d:.3f} m apart, its thigh and its shin are {a:.3f} and {b:.3f} m')
+    u = (ankle - hip) / d
     x = (a * a - b * b + d * d) / (2 * d)
     out = Vector((side, 1, 0))
     out = (out - u * out.dot(u)).normalized()
@@ -190,15 +199,17 @@ def build():
             r = math.radians(deg)
             hip = Vector((side * math.sin(r) * BUILD['hipRadiusM'], 0, -math.cos(r) * BUILD['hipRadiusM']))
             foot = Vector((side * math.sin(r) * BUILD['legSpanM'] / 2, GROUND, -math.cos(r) * BUILD['legSpanM'] / 2))
-            knee = knee_of(hip, foot, side)
+            ankle = ankle_of(hip, foot)
+            knee = knee_of(hip, ankle, side)
             name = leg_name(side, pair)
             sh.tag = 'leg'
-            limb(sh, [hip, knee, foot], [name + SK['upper'], name + SK['lower']], thick, row); row += 1
+            limb(sh, [hip, knee, ankle, foot], [name + SK['upper'], name + SK['lower'], name + SK['foot']], thick, row, (LG['upper01'], LG['shin01'], LG['foot01'])); row += 1
             bones.append((name + SK['upper'], hip, knee, BODY))
-            bones.append((name + SK['lower'], knee, foot, name + SK['upper']))
+            bones.append((name + SK['lower'], knee, ankle, name + SK['upper']))
+            bones.append((name + SK['foot'], ankle, foot, name + SK['lower']))
     for side in SIDES:
         sh.tag = 'palp'
-        limb(sh, [Vector((side * j[0] * WIDE, j[1] * TALL, j[2] * LONG)) for j in PL['joints01']], [BODY, BODY], thick * PL['thick01'], row); row += 1
+        limb(sh, [Vector((side * j[0] * WIDE, j[1] * TALL, j[2] * LONG)) for j in PL['joints01']], [BODY, BODY], thick * PL['thick01'], row, (LG['upper01'], LG['lower01'])); row += 1
     for side in SIDES:
         sh.tag = 'jaw'
         middle = Vector((side * JW['atWide01'] * WIDE, JW['atTall01'] * TALL, JW['atLong01'] * LONG))
@@ -320,12 +331,13 @@ def bend_pose():
     for side in SIDES:
         pose[fang_name(side)] = about(at[fang_name(side)][0], Vector((0, 0, 1)), side * BEND['fangDeg'])
         for pair in range(PAIRS):
-            upper, lower = leg_name(side, pair) + SK['upper'], leg_name(side, pair) + SK['lower']
+            upper, lower, foot = (leg_name(side, pair) + SK[part] for part in ('upper', 'lower', 'foot'))
             hip, knee, _ = at[upper]
-            foot = at[lower][1]
-            hinge = (knee - hip).cross(foot - knee).normalized()  # the line the knee folds about
+            ankle = at[lower][1]
+            hinge = (knee - hip).cross(ankle - knee).normalized()  # the line the knee folds about
             pose[upper] = about(hip, hinge, BEND['hipDeg'])
             pose[lower] = pose[upper] @ about(knee, hinge, BEND['kneeDeg'])
+            pose[foot] = pose[lower] @ about(ankle, hinge, BEND['ankleDeg'])
     return pose
 
 def held(v, bind, pose):
@@ -403,7 +415,7 @@ if out:
     half = (WIDE / 2, TALL / 2, LONG / 2)
     past = [(max(0.0, -half[k] - body_low_high[k][0]), max(0.0, body_low_high[k][1] - half[k])) for k in range(3)]
     # What the rig needs of the file and cannot read on the page: each bone, the bone it hangs on, where its two ends stand in the animal's frame at rest, and its rest place and turn in the file; and the pose the skin was proved by.
-    json.dump({'skin': UNIT, 'skeleton': SK['name'], 'material': HELD['materials'], 'standsOverFloorM': round(STAND, 5),
+    json.dump({'skin': UNIT, 'skeleton': SK['name'], 'material': HELD['materials'], 'standsOverFloorM': round(STAND, 5), 'foot': {'long01': LG['footLong01'], 'steepDeg': LG['footSteepDeg']},
                'bones': [{'name': name, 'on': parent, 'head': rnd(head), 'tail': rnd(tail), 'rest': {'p': HELD['bones'][name]['p'], 'q': HELD['bones'][name]['q']}} for name, head, tail, parent in BONES],
                'bodyPassesSolidM': {'side': rnd(past[0]), 'downUp': rnd(past[1]), 'aheadBehind': rnd(past[2])},
                'bend': {'degrees': {k: v for k, v in BEND.items() if k != 'note'}, 'bones': bones_for_the_page(HELD['bones'], POSE), 'skinFollowsWithinM': round(apart, 6)}},
@@ -413,5 +425,5 @@ if out:
     print(f'{UNIT}: {file}, {os.path.getsize(file)} bytes: one skin of {len(SKIN.v)} points and {SKIN.tris()} triangles over a skeleton of {len(BONES)} bones ({", ".join(name for name, _, _, _ in BONES)}); {two} points are held by two bones, the rest by one; points by kind: {kinds}')
     print(f'{UNIT}: the solid of world/layout.json is {WIDE} x {TALL} x {LONG} m; the body, its jaws and its eyes span x {body_low_high[0][0]:+.3f} to {body_low_high[0][1]:+.3f}, y {body_low_high[1][0]:+.3f} to {body_low_high[1][1]:+.3f}, z {body_low_high[2][0]:+.3f} to {body_low_high[2][1]:+.3f} m and pass the solid by {past[0][1]:.3f} m to a side, {past[1][0]:.3f} m down, {past[1][1]:.3f} m up, {past[2][0]:.3f} m ahead and {past[2][1]:.3f} m behind; with its legs, feelers and fangs the animal spans {low_high[0][1] - low_high[0][0]:.3f} x {low_high[1][1] - low_high[1][0]:.3f} x {low_high[2][1] - low_high[2][0]:.3f} m; its lowest point stands {low_high[1][0] - GROUND:+.3f} m from the floor, which lies {STAND:.3f} m under its middle; behind its place in the webs the hall has {SOLID["centre"][2] - AREA["bounds"]["min"][2]:.2f} m, the abdomen ends {body_low_high[2][1]:.3f} m behind its middle')
     print(f"{UNIT}: read back from the file: {HELD['skins']} skin on {HELD['meshes']} mesh, material {', '.join(HELD['materials'])}, {len(HELD['bones'])} joints, each named as built and hung on the bone built for it: {all(HELD['bones'][name]['on'] == parent for name, _, _, parent in BONES)}; each bone's rest place in the file lies within {off * 1000:.3f} mm of the head the script built")
-    print(f"{UNIT}: bent (abdomen {BEND['abdomenDeg']}, fangs {BEND['fangDeg']}, hips {BEND['hipDeg']}, knees {BEND['kneeDeg']} degrees): the skin as Blender bends it lies within {apart * 1000:.3f} mm of where the code's sum puts each of its {len(SKIN.v)} points")
+    print(f"{UNIT}: bent (abdomen {BEND['abdomenDeg']}, fangs {BEND['fangDeg']}, hips {BEND['hipDeg']}, knees {BEND['kneeDeg']}, ankles {BEND['ankleDeg']} degrees): the skin as Blender bends it lies within {apart * 1000:.3f} mm of where the code's sum puts each of its {len(SKIN.v)} points")
 if flag('render'): render(flag('render')); print(f'{UNIT}: render {flag("render")}')
