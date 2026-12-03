@@ -19,10 +19,11 @@ const HALL = { floorM: 40, placeAcrossM: 5, placeAlongM: 1, placeHighM: 1, handR
 /**
  * The world of the test hall. `apart` puts the place of the step back one place's length behind the place of the
  * rear, up the hall; without it the two are the same place, as src/walk/WALK.md has them.
+ * `from` is for a broken copy: the same hall on sources whose config a test has changed.
  */
-export function hallWorld(apart: boolean): World {
+export function hallWorld(apart: boolean, from: typeof sources = sources): World {
   // A first world, only to read the names of the states and the places of the fight.
-  const n = spiderNumbers(makeWorld(sources, systems));
+  const n = spiderNumbers(makeWorld(from, systems));
   const place = (state: string, backM: number): { state: string; shape: Shape } => ({
     state,
     shape: { kind: 'box', centre: [n.walkerFight[0], n.floorY + HALL.placeHighM / 2, n.walkerFight[2] + backM], size: [HALL.placeAcrossM, HALL.placeHighM, HALL.placeAlongM], turnYDeg: 0 },
@@ -30,7 +31,7 @@ export function hallWorld(apart: boolean): World {
   const floor = flatFloor({ x: n.fight[0], y: n.floorY, z: n.fight[2] }, HALL.floorM);
   const ground: Ground = { ...floor, places: [place(n.states.rears, 0), place(n.states.opening, apart ? HALL.placeAlongM : 0)] };
   // The hands' own system stands in the hall with the creatures': the spider reads the swing and the light from what the hands hand over.
-  return makeWorld(sources, [idleSystem('test hall', ground), ...handsSystems, ...systems]);
+  return makeWorld(from, [idleSystem('test hall', ground), ...handsSystems, ...systems]);
 }
 
 /** How the walker is driven in one tick of a test. */

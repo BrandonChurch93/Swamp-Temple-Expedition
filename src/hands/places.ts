@@ -35,7 +35,7 @@ export function areaOf(world: World, tool: ToolRow): string | null {
  * begins with the thing's name, or else holds it; failing both, the same by the last word of the name (the
  * layout calls the jade idol "Idol").
  */
-function solidOf(world: World, tool: ToolRow) {
+export function solidOf(world: World, tool: ToolRow) {
   const found = areaOf(world, tool);
   const area = world.sources.layout.areas.find((a) => a.id === found);
   const name = tool.name.toLowerCase();
