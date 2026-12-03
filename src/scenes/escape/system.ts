@@ -48,6 +48,8 @@ export interface Room {
   /** The height the water starts from in the room, and its rise for a walker who stands, in metres a second. */
   fromYM: number;
   riseMps: number;
+  /** The height of the floor at the room's point, where the walker comes into the room. */
+  floorYM: number;
   /** The seconds the room takes at the wading speed of the config, from its point to the next room's. */
   seconds: number;
 }
@@ -75,10 +77,22 @@ export function roomsOf(world: World): Room[] {
     const end = found[i + 1]?.row.point ?? inRoom[inRoom.length - 1] ?? f.row.point;
     const seconds = Math.abs(alongOf(way, end) - alongOf(way, f.row.point)) / sources.config.walk.wadeSpeedMps;
     const eyesYM = f.row.point[1] + sources.config.walk.eyeHeightM;
-    return { id: f.row.id, area: f.area, rising: f.row.obstacle, back: f.row.to, point: f.row.point, fromYM: f.fromYM, seconds, riseMps: standingRiseMps(world, { fromYM: f.fromYM, eyesYM, seconds }) };
+    return { id: f.row.id, area: f.area, rising: f.row.obstacle, back: f.row.to, point: f.row.point, fromYM: f.fromYM, floorYM: f.row.point[1], seconds, riseMps: standingRiseMps(world, { fromYM: f.fromYM, eyesYM, seconds }) };
   });
   roomsByWorld.set(world, rooms);
   return rooms;
+}
+
+/**
+ * Where the water stands at the tick the walker himself comes into a room (the lead's ruling of Dec 3, 2026,
+ * 10:04 AM MT: no sheet of water appears at once where he stands or can see; it rises from the floor from the
+ * state's change, at the rate the rooms rise). It goes on from where it stood in the room before, and is at the
+ * floor of the room's point where it stood below that floor; it starts no higher than the room's own height from
+ * world/layout.json, and it never falls. With no room before, it starts at the lower of the two.
+ */
+export function comeInto(room: Pick<Room, 'fromYM' | 'floorYM'>, stoodYM?: number): number {
+  const start = Math.min(room.floorYM, room.fromYM);
+  return stoodYM === undefined ? start : Math.max(stoodYM, start);
 }
 
 /** True where the water of a room rises at a state of the table: in the states of its obstacle, and in the state the walker is put back to. */
@@ -210,11 +224,15 @@ export const mechanism: Mechanism<EscapeSlot> = {
     const rooms = roomsOf(world);
     const water = roomAt(world, row.to);
     let next = slot;
-    // A room's water starts from its own height when the walker comes into the room, and again after a set-back.
-    if (water !== slot.water || row.by !== BY_WALKER) next = { ...next, water, surfaceYM: water < 0 ? 0 : rooms[water].fromYM };
-    const board = boarding(world.sources, world.table);
     // A slot that stood in the row's own state takes the row as it happens; a slot made at a later state has it behind it.
     const live = slot.at === row.from;
+    // A room's water starts from its own height where the room is made at once (a preset, a set-back). Where the
+    // walker himself comes into the room, `comeInto` says where it stands: no sheet appears at once.
+    if (water !== slot.water || row.by !== BY_WALKER) {
+      const comes = live && row.by === BY_WALKER && water >= 0;
+      next = { ...next, water, surfaceYM: water < 0 ? 0 : comes ? comeInto(rooms[water], slot.water < 0 ? undefined : slot.surfaceYM) : rooms[water].fromYM };
+    }
+    const board = boarding(world.sources, world.table);
     // The wave is released with nothing of its way made; a slot made aboard has the whole of it behind it.
     if (row.to === board.from) next = { ...next, waveShare: 0 };
     else if (board.carried.includes(row.to) && !live) next = { ...next, waveShare: 1 };

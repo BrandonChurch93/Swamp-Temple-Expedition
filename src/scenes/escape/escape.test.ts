@@ -13,11 +13,11 @@ import { floorAt, makeState, makeWorld, slotOf, stepState, stillInputs } from '.
 import { actsFrom } from '../../walk/step.ts';
 import { topOf } from '../../walk/geometry.ts';
 import { systems } from '../systems.ts';
-import { areaOf, boundsOf, slotAt, statesOf, walkedInto, type FarArea } from '../logrun/blockout.ts';
+import { areaOf, boundsOf, follow, slotAt, statesOf, walkedInto, type FarArea } from '../logrun/blockout.ts';
 import { drawnFaults, frameFaults, partsFaults, withOneMoved, withoutFloorAt, type Moved } from '../logrun/checks.ts';
 import { drawing, risingOf } from './draw.ts';
 import { sinkingOf, swamp } from './sinking.ts';
-import { alongOf, boarding, boatFloor, boatOf, fallActs, lengthOf, mechanism, pointAlong, reachOf, released, rising, roomAt, roomsOf, system, travelBy, travellers, underWater, UNIT, waterOf, waveFront, wayOut, type EscapeSlot } from './system.ts';
+import { alongOf, boarding, boatFloor, boatOf, comeInto, fallActs, lengthOf, mechanism, pointAlong, reachOf, released, rising, roomAt, roomsOf, system, travelBy, travellers, underWater, UNIT, waterOf, waveFront, wayOut, type EscapeSlot } from './system.ts';
 import { BY_WALKER } from '../logrun/words.ts';
 
 const ROOT = resolve(__dirname, '../../..');
@@ -516,6 +516,62 @@ describe('the water of the rooms', () => {
   it('fails on a broken copy: a water that never rises, and one that is not put back', () => {
     expect(standingFaults({ ...system, step: (slot, tick) => ({ ...system.step(slot, tick), surfaceYM: slot.surfaceYM }) }, rooms.slice(0, 1))).not.toEqual([]);
     expect(standingFaults({ ...system, putBack: (slot) => slot }, rooms.slice(0, 1))).not.toEqual([]);
+  });
+});
+
+describe('the water at the tick the walker himself comes into a room (the lead\'s ruling of Dec 3, 2026, 10:04 AM MT)', () => {
+  const EPS = 1e-9;
+  /** The rows by which a walker himself comes out of one room's states, or out of none, into another room's. */
+  const comings = world.table.areas.flatMap((a) => a.acts).filter((r) => r.by === BY_WALKER && roomAt(world, r.to) >= 0 && roomAt(world, r.to) !== roomAt(world, r.from));
+  /**
+   * What is wrong with the water when a walker who stood in a row's own state comes into its room, the water
+   * having stood at several heights before: it never falls; where it stood below the floor of the room's point it
+   * is at that floor and not above it, so that no sheet stands at once where he comes to stand; where it stood at
+   * that floor or above, it goes on from where it stood. With no room before, it starts at the room's own height
+   * or at the floor, whichever is lower.
+   */
+  const comingFaults = (mech: typeof mechanism): string[] => {
+    const faults: string[] = [];
+    for (const row of comings) {
+      const room = rooms[roomAt(world, row.to)];
+      const before = rooms[roomAt(world, row.from)];
+      const start = Math.min(room.floorYM, room.fromYM);
+      const stoodAt = before ? [before.fromYM, (before.fromYM + room.floorYM) / 2, room.floorYM, (room.floorYM + room.fromYM) / 2, room.fromYM, room.fromYM + sources.config.walk.eyeHeightM] : [undefined];
+      for (const stood of stoodAt) {
+        const slot = stood === undefined ? at(row.from) : { ...at(row.from), surfaceYM: stood };
+        const after = follow(mech, slot, world, row.to);
+        const name = `${row.id}, the water at ${stood ?? 'no height'} before`;
+        if (after.water !== roomAt(world, row.to)) { faults.push(`${name}: the water is not the room's`); continue; }
+        if (stood === undefined) { if (Math.abs(after.surfaceYM - start) > EPS) faults.push(`${name}: it starts at ${after.surfaceYM}, not at ${start}`); continue; }
+        if (after.surfaceYM < stood - EPS) faults.push(`${name}: it falls to ${after.surfaceYM}`);
+        if (stood < start && Math.abs(after.surfaceYM - start) > EPS) faults.push(`${name}: it stands at ${after.surfaceYM} at once, and the floor he comes onto is at ${room.floorYM}`);
+        if (stood >= start && Math.abs(after.surfaceYM - stood) > EPS) faults.push(`${name}: it stands at ${after.surfaceYM} at once`);
+      }
+    }
+    return faults;
+  };
+  it('goes on from where it stood, is at the floor of the room\'s point where it stood below it, and never falls: no sheet stands at once where he comes to stand', () => {
+    expect(comings.length).toBe(rooms.length);
+    // Some room's own height lies above the floor of its point: there the sheet would stand at once.
+    expect(rooms.some((room) => room.fromYM > room.floorYM)).toBe(true);
+    for (const room of rooms) expect(room.floorYM, room.id).toBe(room.point[1]);
+    expect(comingFaults(mechanism)).toEqual([]);
+    expect(comeInto({ fromYM: 1, floorYM: 0 })).toBe(0);
+    expect(comeInto({ fromYM: 1, floorYM: 0 }, -1)).toBe(0);
+    expect(comeInto({ fromYM: 1, floorYM: 0 }, 2)).toBe(2);
+    expect(comeInto({ fromYM: -1, floorYM: 0 }, -2)).toBe(-1);
+  });
+  it('fails on a broken copy: a water that stands at the room\'s own height at once, as the blockout had it, and one that falls to the floor', () => {
+    const atOnce = { ...mechanism, on: (slot: EscapeSlot, row: Parameters<typeof mechanism.on>[1], w: World) => { const next = mechanism.on(slot, row, w); return next.water >= 0 && next.water !== slot.water ? { ...next, surfaceYM: rooms[next.water].fromYM } : next; } };
+    const faults = comingFaults(atOnce);
+    expect(faults).not.toEqual([]);
+    // It fails in the rooms whose own height lies above the floor of their point, and for the heights below that.
+    expect(rooms.filter((room) => room.fromYM > room.floorYM).every((room) => faults.some((fault) => comings.some((row) => rooms[roomAt(world, row.to)] === room && fault.startsWith(row.id))))).toBe(true);
+    const falls = { ...mechanism, on: (slot: EscapeSlot, row: Parameters<typeof mechanism.on>[1], w: World) => { const next = mechanism.on(slot, row, w); return next.water >= 0 && next.water !== slot.water ? { ...next, surfaceYM: Math.min(rooms[next.water].floorYM, rooms[next.water].fromYM) } : next; } };
+    expect(comingFaults(falls).some((fault) => fault.includes('it falls'))).toBe(true);
+  });
+  it('still starts from the room\'s own height where the room is made at once: at a preset and after a set-back (the tests of the standing walker hold the set-back)', () => {
+    for (const room of rooms) for (const state of [room.back, ...room.rising]) expect(at(state).surfaceYM, state).toBe(room.fromYM);
   });
 });
 
