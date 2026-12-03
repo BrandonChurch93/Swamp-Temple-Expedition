@@ -58,3 +58,25 @@ The duckweed and scum are part of the water's surface, not pieces.
 
 `npm run still -- --pieces` writes every placed piece (kind, position, rotation, scale) and the unit
 shape of each kind, in words, to `out/work/testscene/pieces.json`.
+
+## Known faults of the stand-in (left as they are)
+
+Found by tools_builder on Dec 2, 2026, and measured by the engine builder from `shapes.ts` and
+`pieces.ts` (seed 1936). The frames of this scene are what the checks across machines and the light
+bake rest on, so the scene is left as it is drawn; this is the record.
+
+- The vine. `tube()` in `shapes.ts` cuts every ring square to the centre line in the unit shape's own
+  space, before the piece's scale. The vine's unit centre line swings 0.5 sideways over a length of 1,
+  and the piece is then scaled 0.012 to 0.114 m across and 2.67 to 14.51 m long. A ring cut square to
+  that steep line is tilted, and the scale stretches the tilt: MEASURED, a vine's ring is up to 13.96 m
+  tall (4.53 m on average) and at most 0.114 m across. What is drawn is still a strip no wider than
+  the vine, so the pictures show a thin vine; its rings and its shading normals are wrong.
+- The words of `SHAPES.vine` in `pieces.ts` ("radius 0.5 in x and z before scale") describe level
+  rings, which is what was meant and not what `tube()` builds. A tool that builds the vine from the
+  words gets level rings at most 0.114 m across: the same strip to within the vine's own width.
+- The same cause, far smaller: the fallen branch (a ring up to 0.53 m along its 3 m) and, where their
+  lines bend, the roots and the draped vines.
+- It is in `src/testscene/` only. `tube()` is private to `shapes.ts`; nothing under `src/core/` builds
+  a tube or a sweep, and the world never imports this folder (`tests/core/stand-in-stays-out.test.ts`).
+  A sweep built for the world later must cut its rings square to the line as it lies after the scale,
+  or be scaled evenly.

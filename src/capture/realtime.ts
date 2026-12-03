@@ -26,3 +26,18 @@ export function stopwatch(): () => number {
   const start = performance.now();
   return () => (performance.now() - start) / 1000;
 }
+
+/**
+ * Calls `run` once the calls to the returned function have rested for `restMs` (a window being dragged
+ * to a new size sends many). It decides when buffers are made anew, never what is drawn in them.
+ */
+export function afterRest(run: () => void, restMs: number): () => void {
+  let handle: ReturnType<typeof setTimeout> | null = null;
+  return () => {
+    if (handle !== null) clearTimeout(handle);
+    handle = setTimeout(() => {
+      handle = null;
+      run();
+    }, restMs);
+  };
+}
