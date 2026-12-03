@@ -3,7 +3,7 @@
 // as optional; each act is played by the head, the feet and the hands, and counts only when the walk's own state
 // says it is done. Where the performer cannot yet play an act, the take ends there and says so: nothing is skipped.
 import type { HandName, Shape, Vec3 } from '../walk/contract.ts';
-import { slotOf } from '../walk/state.ts';
+import { movingOf, slotOf } from '../walk/state.ts';
 import { facing, gapTo, headingOf, inside } from '../walk/geometry.ts';
 import { actsFrom, HAND_VERBS, startWalk, step } from '../walk/step.ts';
 import type { ActRow, Input, Walker } from '../walk/types.ts';
@@ -13,6 +13,7 @@ import { changeTicks } from '../walk/timing.ts';
 import { reachAt, type Reach as SceneReach } from '../scenes/reach.ts';
 import { discRows, gapPoint, UNIT as GATE, type GateBuild } from '../scenes/gate/system.ts';
 import { UNIT as LOGRUN, type LogRunSlot } from '../scenes/logrun/system.ts';
+import { boarding } from '../scenes/escape/system.ts';
 import { buildOf as unitBuild } from '../scenes/area.ts';
 import { bodyShapes } from '../creatures/reach.ts';
 import { handsRead } from '../creatures/hands.ts';
@@ -83,11 +84,20 @@ function rowOf(p: Performer, act: Input): ActRow | undefined {
   return actsFrom(p.world.table, p.state.walker.table.at).find((a) => a.by === 'walker' && a.verb === act.verb && a.thing === act.thing);
 }
 
+/**
+ * The floor of the boat while it is carried off with him on it, or null. The points of the way ahead of him then are the
+ * boat's line over the water and no places of his: he walks to none of them.
+ */
+function aboard(p: Performer): Shape | null {
+  if (!boarding(p.world.sources, p.world.table).carried.includes(p.state.walker.table.at)) return null;
+  return movingOf(p.world, p.state).flatMap((m) => m.moving.floors).find((f) => inside(f.shape, p.feet[0], p.feet[2]))?.shape ?? null;
+}
+
 /** Walks on along the way, point by point, until `done`; where the way has no further point he waits. */
 function onward(p: Performer, r: Route, done: () => boolean, run: boolean, seconds = p.n.wayOnSeconds): void {
   const end = p.state.tick + Math.round(seconds / p.dt);
   while (!done()) {
-    if (!p.walking && r.next < r.points.length) {
+    if (!p.walking && r.next < r.points.length && aboard(p) === null) {
       // A point he already stands on is not walked to.
       while (r.next < r.points.length - 1 && p.flatTo(r.points[r.next]) < p.n.passWithinM) r.next += 1;
       r.goal = r.points[r.next];
@@ -111,6 +121,13 @@ function go(p: Performer, r: Route, act: Input, run: boolean, goesOn: boolean): 
   const places = row && row.line === undefined ? p.world.ground.places.filter((x) => x.state === row.to).map((x) => x.shape) : [];
   const within = (at: readonly number[]): boolean => places.some((s) => inside(s, at[0], at[2]));
   p.gaze = null;
+  // On the boat he steps to the middle of its floor, a place the boat carries with it, and the boat brings him on.
+  const boat = aboard(p);
+  if (boat) {
+    p.walk([boat.centre], { stop: true });
+    if (!p.until(changed, p.n.wayOnSeconds)) throw new Missed('the boat did not carry him on');
+    return;
+  }
   if (within(p.feet)) { if (!p.until(changed, p.n.comeSeconds)) throw new Missed('he stands in the place of the state and the table does not go on'); return; }
   let target = -1;
   for (let i = r.next; i < Math.min(r.points.length, r.next + 8) && target < 0; i += 1) if (within(r.points[i])) target = i;
