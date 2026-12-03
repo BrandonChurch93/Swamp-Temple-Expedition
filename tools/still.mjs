@@ -21,7 +21,7 @@ import { readFileSync } from 'node:fs';
 import { relative, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { readConfig, readFlags, rootPath } from './lib/config.mjs';
-import { mayRecord } from './lib/preset-core.mjs';
+import { mayKeep, mayRecord } from './lib/preset-core.mjs';
 
 function sizeOf(config, flags, isFrame) {
   const named = {
@@ -101,9 +101,12 @@ export async function runStill({ flags, config = readConfig(), capture, say = co
         ? { preset, ...(seed !== null ? { seed } : {}), inputs: [], frames: index + 1 }
         : typeof flags.take === 'string' ? JSON.parse(readFileSync(resolve(flags.take), 'utf8')) : standInTake(config);
       // A place that is asked for is drawn only where the page says its preset is built and no hand stands at the head; the tool's own take on the heavy test scene asks for none.
-      const loaded = await mayRecord(session, await loadTake(session, take), { given: preset !== null || typeof flags.take === 'string' });
+      const given = preset !== null || typeof flags.take === 'string';
+      const loaded = await mayRecord(session, await loadTake(session, take), { given });
       if (diagnostic) await session.page.evaluate((d) => window.showcase.setDiagnostic(d), diagnostic);
       drawn = await drawFrame(session, index);
+      // The frame asked for may lie later than the load: the hands are read again at its tick, before anything is written.
+      await mayKeep(session, loaded, index, { given });
       drawn.take = loaded;
       name = preset !== null ? `${scene ?? loaded.scene ?? 'scene'}-${preset.replace(/[^\w.-]+/g, '-')}${index ? `-frame-${String(index).padStart(5, '0')}` : ''}` : `frame-${String(index).padStart(5, '0')}`;
     } else {

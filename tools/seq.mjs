@@ -3,6 +3,9 @@
 //   npm run seq -- --from 0 --count 60                    frames 0 to 59 of the take (the stand-in take until takes exist)
 //   npm run seq -- --take <file> --from 300 --seconds 4   a take: { preset, seed, inputs: [{ tick, ... }], frames }
 //   --tier rough|preview|film    --name <folder under out/work/seq/>
+//   npm run seq -- --scene world --take <file> --from 0 --count 60   the same run where the page draws the world: the take is
+//                                                         played through the walk's state, and the run is refused where the page
+//                                                         does not handle its inputs, its preset is not built or a hand stands at the head
 //
 //   npm run seq -- --blockout --number 03                 the preview of the blockout walk (kit/08-BUILD-ORDER.md, Phase 2, step 7):
 //   npm run seq -- --blockout --number 03 --walk <file>   a few seconds in each area, drawn in capture at the rough tier and
@@ -27,7 +30,7 @@ import { relative, resolve } from 'node:path';
 import { runnerImport } from 'vite';
 import { readConfig, readFlags, rootPath } from './lib/config.mjs';
 import { checkFreeDisk, drawFrame, loadTake, openShowcase, recordOf, standInTake, writeOut } from './lib/capture.mjs';
-import { mayRecord } from './lib/preset-core.mjs';
+import { HandsAtHead, mayKeep, mayRecord } from './lib/preset-core.mjs';
 import { roughCutNumbers } from './lib/animatic-core.mjs';
 import { measureFilm } from './lib/animatic-page.mjs';
 import { previewName } from './lib/cut-core.mjs';
@@ -98,33 +101,39 @@ async function main() {
   rmSync(framesDir, { recursive: true, force: true });
   mkdirSync(framesDir, { recursive: true });
 
-  const query = walkFile ? WORLD : {};
+  // The world is asked for by the walk's file, or by --scene with the page's own word for it.
+  if (flags.scene !== undefined && flags.scene !== WORLD.scene) throw new Error(`--scene takes ${WORLD.scene}: the scene a take is played in. Without it the page draws the heavy test scene. Example: npm run seq -- --scene ${WORLD.scene} --take <file> --from 0 --count 60`);
+  const inWorld = Boolean(walkFile) || flags.scene === WORLD.scene;
+  const query = inWorld ? WORLD : {};
   const session = await openShowcase({ mode: 'capture', width: settings.width, height: settings.height, tier, query });
   const frames = []; let drawSeconds = 0; let loaded; let record; let world = null;
   try {
-    if (walkFile) {
+    if (inWorld) {
       // The take of a walk is played only where the page draws the world. What the page says of itself is read first.
       world = session.info.world ?? null;
       const before = worldFaults({ world, query });
-      if (before.length) throw new Error(`the page was opened at ${new URL(session.url).search} and cannot play the walk's take: ${before.join('; ')}${session.messages.length ? `. The page said: ${session.messages.join(' / ')}` : ''}`);
+      if (before.length) throw new Error(`the page was opened at ${new URL(session.url).search} and cannot play the take: ${before.join('; ')}${session.messages.length ? `. The page said: ${session.messages.join(' / ')}` : ''}`);
     }
     try { loaded = await loadTake(session, take); } catch (error) {
-      if (!walkFile) throw error;
+      if (!inWorld) throw error;
       // The page's own words, without the lines of where in its code it stood.
       const said = String(error.message).split('\n')[0].replace(/^page\.evaluate:\s*(Error:\s*)?/, '');
-      throw new Error(`the page at ${new URL(session.url).search} refused the walk's take: ${said}`);
+      throw new Error(`the page at ${new URL(session.url).search} refused the take: ${said}`);
     }
     // A take that was given asks for a place, and so does a page that draws the world: no frame is drawn of a preset that is not built, or with a hand standing at the head.
-    await mayRecord(session, loaded, { given: Boolean(walkFile) || typeof flags.take === 'string' });
-    if (walkFile) {
+    const given = Boolean(walkFile) || typeof flags.take === 'string';
+    await mayRecord(session, loaded, { given });
+    if (inWorld) {
       const after = worldFaults({ world, query, loaded, take });
-      if (after.length) throw new Error(`the page did not play the walk's take: ${after.join('; ')}`);
+      if (after.length) throw new Error(`the page did not play the take: ${after.join('; ')}`);
       console.log(`seq: the page at ${new URL(session.url).search} took the take: ${loaded.inputsHandled} of ${loaded.inputs} inputs handled, ${loaded.frames} frames, scene "${loaded.scene}", preset ${loaded.preset}, built; the world hands in ${world.drawings?.length ?? 0} drawings.`);
     }
     let place = 0;
     for (const run of runs) {
       for (let index = run.from; index < run.from + run.count; index += 1) {
         const drawn = await drawFrame(session, index);
+        // The hands are read again at this frame's tick, before the frame is written.
+        await mayKeep(session, loaded, index, { given });
         if (drawn.width !== settings.width || drawn.height !== settings.height) throw new Error(`frame ${index} came out ${drawn.width}x${drawn.height}, not ${settings.width}x${settings.height}`);
         if (!check) writeOut(`${framesDir}/${frameName(place)}`, drawn.png);
         const row = { place, frame: index, unit: run.unit, sha256: drawn.sha256, pixelSha256: drawn.pixelSha256 };
@@ -142,13 +151,14 @@ async function main() {
     record = recordOf(session, { tool: 'seq', tier, width: settings.width, height: settings.height, fps: settings.fps });
   } catch (error) {
     // A take that was refused, by the page or at the door, leaves no folder of frames behind it, not even an empty one.
-    if (frames.length === 0) rmSync(framesDir, { recursive: true, force: true });
+    // A take that brings a hand to the head at a later frame leaves none of the frames written before it.
+    if (frames.length === 0 || error instanceof HandsAtHead) rmSync(framesDir, { recursive: true, force: true });
     throw error;
   } finally { await session.close(); }
 
   const out = {
     ...record, take: loaded, takeFile: typeof flags.take === 'string' ? flags.take : walkFile ? flags.walk : null,
-    standInTake: !flags.take && !walkFile, walk: walkFile ? { list: walkList, address: query, world, notEntered: plan.notEntered } : null,
+    standInTake: !flags.take && !walkFile, worldAsked: inWorld ? { address: query } : null, walk: walkFile ? { list: walkList, address: query, world, notEntered: plan.notEntered } : null,
     check: check ? 'the first frame of each area the take enters was drawn and read back; no frame and no preview was written' : null,
     runs, framesSeenTwice: plan && !check ? plan.shared : null, framesDrawn: frames.length, drawSeconds: +drawSeconds.toFixed(2),
     nothingDrawnAcross: 'each PNG is the drawing buffer of the page as it was read back; this tool draws nothing on a frame',
