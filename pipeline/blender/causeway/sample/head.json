@@ -137,7 +137,7 @@
    "note": "Starting number."
   },
   "earRoundM": {
-   "v": 0.05,
+   "v": 0.038,
    "note": "Starting number."
   },
   "earBlendM": {
@@ -145,7 +145,7 @@
    "note": "Starting number."
   },
   "discProudM": {
-   "v": 0.045,
+   "v": 0.02,
    "note": "Starting number."
   },
   "discThickM": {
@@ -421,25 +421,21 @@
    "v": [
     [
      17,
-     0.22
+     0.03
     ],
     [
      41,
-     0.16
-    ],
-    [
-     83,
-     0.1
+     0.02
     ]
    ],
    "note": "Starting number: each [streaks round the head, strength]."
   },
   "wetBase": {
-   "v": 0.28,
+   "v": 0.03,
    "note": "Starting number."
   },
   "wetInHollow": {
-   "v": 0.25,
+   "v": 0.15,
    "note": "Starting number."
   },
   "roots": {
@@ -1336,6 +1332,23 @@
     0.05
    ],
    "note": "Starting number, STATED from the sheet (the hollow of the ear is not one dish: a bowl lies inside a channel). A ridge left standing in the hollow of the ear: its inset from the outline of the upper ear, its height and its width, in metres."
+  },
+  "wetDrips": {
+   "v": [
+    100,
+    1.1,
+    0.95,
+    [
+     0.3,
+     0.93
+    ],
+    [
+     0.25,
+     0.7
+    ],
+    0.6
+   ],
+   "note": "Starting number, STATED from the sheet (dark runs stand on the brow, under the eyes and down the cheeks). The stains of the stone, as green of its point colour: how many runs round the head, half the width of one in degrees round the head, how strong one is at its top, between which shares of the height of the head a run begins, between which shares of that height it is long, and how far it wavers in degrees."
   }
  },
  "sheet": {

@@ -55,10 +55,18 @@ function changeRows(glb: Glb, index: number, change: (row: number[]) => number[]
   const width = rowsOf(glb, index)[0].length;
   const view = new DataView(glb.bin.buffer, glb.bin.byteOffset, glb.bin.byteLength);
   const start = (bv.byteOffset ?? 0) + (a.byteOffset ?? 0);
-  const stride = bv.byteStride ?? width * 4;
+  // floats, or parts of one kept as whole numbers of two bytes or of one (the point colour of the made file)
+  const size = a.componentType === 5126 ? 4 : a.componentType === 5123 ? 2 : 1;
+  const stride = bv.byteStride ?? width * size;
+  const get = (p: number): number => (size === 4 ? view.getFloat32(p, true) : size === 2 ? view.getUint16(p, true) / 65535 : view.getUint8(p) / 255);
+  const set = (p: number, v: number): void => {
+    if (size === 4) view.setFloat32(p, v, true);
+    else if (size === 2) view.setUint16(p, Math.round(Math.min(Math.max(v, 0), 1) * 65535), true);
+    else view.setUint8(p, Math.round(Math.min(Math.max(v, 0), 1) * 255));
+  };
   for (let i = 0; i < a.count; i += 1) {
-    const row = Array.from({ length: width }, (_, k) => view.getFloat32(start + i * stride + k * 4, true));
-    change(row).forEach((v, k) => view.setFloat32(start + i * stride + k * 4, v, true));
+    const row = Array.from({ length: width }, (_, k) => get(start + i * stride + k * size));
+    change(row).forEach((v, k) => set(start + i * stride + k * size, v));
   }
 }
 const has = (faults: string[], pattern: RegExp): boolean => faults.some((f) => pattern.test(f));
@@ -107,11 +115,13 @@ describe('the sample causeway head: its model', () => {
     expect(has(moved(roots, (p) => p.map((v) => v * 1.5)), /stands out of the reach of the roots/)).toBe(true);
     expect(has(moved(stone, (p) => [-p[0], p[1], -p[2]]), /\+z is not the face/)).toBe(true);
     expect(has(faultsOf(broken((g) => changeRows(g, primOf(g, stone).attributes.NORMAL, (n) => n.map((v) => -v)))), /normals of the stone point outward/)).toBe(true);
+    // the point colour, whichever kind of number the file keeps it in: moss gone flat, the stains gone flat, alpha under one
+    const coloured = (change: (c: number[]) => number[]) => faultsOf(broken((g) => changeRows(g, primOf(g, stone).attributes.COLOR_0, change)));
+    expect(has(coloured((c) => [0.5, ...c.slice(1)]), /red \(moss\) of the stone is one flat number/)).toBe(true);
+    expect(has(coloured((c) => [c[0], 0.03, ...c.slice(2)]), /green \(wet\) of the stone is one flat number/)).toBe(true);
     const colour = readGlb(bytes).json.accessors![primOf(readGlb(bytes), stone).attributes.COLOR_0];
-    if (colour.componentType === 5126) {
-      expect(has(faultsOf(broken((g) => changeRows(g, primOf(g, stone).attributes.COLOR_0, (c) => [0.5, c[1], c[2], c[3] ?? 1].slice(0, c.length)))), /red \(moss\) of the stone is one flat number/)).toBe(true);
-      expect(has(faultsOf(broken((g) => changeRows(g, primOf(g, stone).attributes.COLOR_0, (c) => [c[0], 2, c[2], c[3] ?? 1].slice(0, c.length)))), /green \(wet\).*leaves 0 to 1/)).toBe(true);
-    }
+    if (colour.type === 'VEC4') expect(has(coloured((c) => [c[0], c[1], c[2], 0.5]), /alpha of .* is not one/)).toBe(true);
+    if (colour.componentType === 5126) expect(has(coloured((c) => [c[0], 2, ...c.slice(2)]), /green \(wet\).*leaves 0 to 1/)).toBe(true);
   });
 });
 
