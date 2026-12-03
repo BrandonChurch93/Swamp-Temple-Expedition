@@ -13,8 +13,16 @@ export const LOOK_SEEN = 'lookOfTheTests';
 export const LOOK_SKY: [number, number, number] = [0.05, 0.0, 0.4];
 /** The one view the small look draws, and the colour it clears that view to by the group it is asked for. */
 export const LOOK_VIEW = 'light';
-export const DRESS = { paint: 'paint', none: 'none' } as const;
+/**
+ * How the small look dresses a model: `paint` at once; `late` in a first colour, and in the paint only when a
+ * load of its own has ended, LATE_MS later; `lost` as `late`, but the load fails, the first colour stays and
+ * the look lists what it lacks; `none` dresses nothing and refuses every material.
+ */
+export const DRESS = { paint: 'paint', late: 'late', lost: 'lost', none: 'none' } as const;
 export const PAINT: [number, number, number] = [0.0, 0.8, 0.1];
+export const FIRST_PAINT: [number, number, number] = [0.8, 0.0, 0.3];
+export const LATE_MS = 400;
+export const LOST = { file: 'sheets/of-the-tests.png', why: 'the sheet is not there' } as const;
 
 export interface Seen {
   pictures: number;
@@ -66,6 +74,14 @@ export function smallLookOf(address: URLSearchParams): LookHook {
     };
   }
   const dress = address.get(LOOK_WORD.dress);
+  const onTheirWay: Promise<void>[] = [];
+  const without: { file: string; why: string }[] = [];
+  if (dress === DRESS.late || dress === DRESS.lost) {
+    look.settled = async () => {
+      while (onTheirWay.length > 0) await onTheirWay.shift();
+    };
+    look.without = without;
+  }
   if (dress !== null) {
     look.dressModel = (thing, object) => {
       const materials: string[] = [];
@@ -77,8 +93,20 @@ export function smallLookOf(address: URLSearchParams): LookHook {
         if (corners && mask === null) mask = Array.from({ length: corners.itemSize }, (_, i) => corners.getComponent(0, i));
         const name = (mesh.material as THREE.Material).name;
         materials.push(name);
-        if (dress !== DRESS.paint) throw new Error(`no recipe for the material "${name}"`);
-        mesh.material = new THREE.MeshBasicMaterial({ color: new THREE.Color().setRGB(PAINT[0], PAINT[1], PAINT[2], THREE.LinearSRGBColorSpace) });
+        if (dress === DRESS.none) throw new Error(`no recipe for the material "${name}"`);
+        const first = dress === DRESS.paint ? PAINT : FIRST_PAINT;
+        const material = new THREE.MeshBasicMaterial({ color: new THREE.Color().setRGB(first[0], first[1], first[2], THREE.LinearSRGBColorSpace) });
+        mesh.material = material;
+        // A load of the look's own, as a sheet is one: it ends after the model is placed.
+        if (dress === DRESS.late || dress === DRESS.lost) {
+          onTheirWay.push(new Promise<void>((done) => {
+            setTimeout(() => {
+              if (dress === DRESS.late) material.color.setRGB(PAINT[0], PAINT[1], PAINT[2], THREE.LinearSRGBColorSpace);
+              else if (!without.some((one) => one.file === LOST.file)) without.push({ ...LOST });
+              done();
+            }, LATE_MS);
+          }));
+        }
       });
       seen.dressed.push({ part: thing.part, materials, userData: { ...object.userData }, mask });
     };

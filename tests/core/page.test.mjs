@@ -23,6 +23,8 @@ import { serveDist } from '../../tools/lib/serve.mjs';
 import { RIG_WORD, SMALL_RIG } from './small-world/small-world.ts';
 import { TURN_WORD, TURNS } from '../../src/capture/headset.ts';
 import { START_PRESET } from '../../src/capture/presets.ts';
+import { WORDS_OFF, WORDS_WORD } from '../../src/capture/interface.ts';
+import { SESSION_PASSES, SESSION_PASSES_LOOK } from '../../src/core/standins.ts';
 import { BOX } from './small-world/system.ts';
 
 // The timeouts of this file, in one place. They are constants of the tests, not settings of the world.
@@ -388,6 +390,18 @@ async function worldPage(query = {}, site = 'light') {
   return { page, said };
 }
 
+/**
+ * The most of a frame that the one line of the small world may change, sheet and letters. A constant of the tests.
+ * MEASURED Dec 3, 2026 at 320 by 180: the page with the line and the page without it differ in 320 of 57,600 pixels,
+ * a 180th of the frame; the bound is a fiftieth.
+ */
+const LETTERS_SHARE = 0.02;
+
+/** The exposure of the small look's own grade in the test of the eyes of a session: a constant of the tests. */
+const EYE_GRADE = '0.5';
+/** How far the blue of the small look's sky stands over its red in a finished picture, of 255, at the least: no grey has it. */
+const SKY_BLUE_OVER_RED = 40;
+
 /** Walk in for two seconds, stop by the box, close the main hand, open it and turn, then lower the head. */
 const WALK_TAKE = {
   preset: START_PRESET,
@@ -541,6 +555,48 @@ describe('the world on the page', () => {
     expect(got.end.scene.wordsDrawn).toEqual([]);
     expect(got.marked.words).toBe(1);
     expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
+  });
+
+  test('a capture asked for the picture without the floating words draws the same tick without them: the list still counts its line, nothing of it is drawn, and the two pictures differ by the letters alone', async () => {
+    const draw = async (query) => {
+      const { page, said } = await worldPage(query);
+      const got = await page.evaluate(async (take) => {
+        const s = window.showcase;
+        await s.loadTake(take);
+        await s.frame(0);
+        const start = { state: s.state(), scene: s.info().scene, px: s.pixels() };
+        await s.frame(take.frames - 1);
+        return { start, end: { scene: s.info().scene, px: s.pixels() } };
+      }, WALK_TAKE);
+      return { got, said: said.filter((line) => !line.includes('silent-world')) };
+    };
+    const withWords = await draw({});
+    const without = await draw({ [WORDS_WORD]: WORDS_OFF });
+    expect(withWords.said).toEqual([]);
+    expect(without.said).toEqual([]);
+    // The same state on both pages: the word of the address changes the picture, never the world.
+    expect(without.got.start.state).toEqual(withWords.got.start.state);
+    expect(withWords.got.start.scene.wordsDrawn.map((w) => w.id)).toEqual(['small.take']);
+    expect(without.got.start.scene.words).toBe(1);
+    expect(without.got.start.scene.wordsDrawn).toEqual([]);
+    const bytes = (px) => Buffer.from(px.base64, 'base64');
+    // While the line is in the list the pictures differ, and only inside the sheet of the line.
+    const [a, b] = [bytes(withWords.got.start.px), bytes(without.got.start.px)];
+    expect(a.length).toBe(b.length);
+    const { width, height } = withWords.got.start.px;
+    const perPixel = a.length / (width * height);
+    let differ = 0;
+    for (let i = 0; i < width * height; i++) {
+      for (let c = 0; c < perPixel; c++) if (a[i * perPixel + c] !== b[i * perPixel + c]) { differ++; break; }
+    }
+    expect(differ).toBeGreaterThan(0);
+    expect(differ).toBeLessThan(width * height * LETTERS_SHARE);
+    // Once the line has left the list the two pages draw the same bytes.
+    expect(withWords.got.end.scene.words).toBe(0);
+    expect(bytes(without.got.end.px).equals(bytes(withWords.got.end.px))).toBe(true);
+    // Outside a capture the word does nothing but a note.
+    const live = await openAt({ mode: 'live', tier: 'rough', [WORDS_WORD]: WORDS_OFF }, undefined, SIZE, 'light');
+    expect(live.said.filter((line) => line.includes(WORDS_WORD)).length).toBe(1);
   });
 
   test('the reading test on the grey world: a line at messages.readDistanceM in the desktop view stands where the world puts it, warm white on its shadow, and turns out of the view with the world', async () => {
@@ -997,7 +1053,7 @@ describe('the world on the page', () => {
     // The list names one model, and it is drawn, under the two groups.
     expect(bare.scene.models).toBe(0);
     expect(lit.scene.models).toBe(1);
-    expect(lit.scene.modelsDrawn).toEqual({ named: 1, drawn: 1, loading: 0, failed: [], lightGroups: [far, dome] });
+    expect(lit.scene.modelsDrawn).toEqual({ named: 1, drawn: 1, loading: 0, failed: [], lightGroups: [far, dome], lookWithout: [] });
     expect(lit.record.drawCalls).toBe(bare.record.drawCalls + 1);
     expect(lit.record.triangles).toBe(bare.record.triangles + 2);
     expect(lit.said.filter((line) => !line.includes('silent-world'))).toEqual([]);
@@ -1197,11 +1253,111 @@ describe('the world on the page', () => {
     expect(bare.camera).toEqual(before.camera);
   });
 
+  test('a still of a view that names a state is drawn of the world in that state: made anew from the state\'s preset, at its tick; the page\'s own run stands as it was after it; a state that cannot be reached stops the still', async () => {
+    const { stripGlb, STRIP } = await import('./small-world/glb.mjs');
+    const { PUBLIC_DIR, MODEL_ENDING } = await import('../../src/core/models.ts');
+    const { MODEL_WORD, BONE_WITH_TICK, VIEW_STATE } = await import('./small-world/small-world.ts');
+    const folder = join(...PUBLIC_DIR.split('/'), 'test-state');
+    mkdirSync(join(dirs.light, folder), { recursive: true });
+    writeFileSync(join(dirs.light, folder, `skinned${MODEL_ENDING}`), stripGlb({ colour: [0.2, 0.9, 0.3] }));
+    const [far, dome] = CONFIG.look.lightGroups;
+    // A strip whose second bone bends with the tick: a picture of it tells the tick it was drawn at.
+    const strip = { [MODEL_WORD.key]: `${PUBLIC_DIR}/test-state/skinned${MODEL_ENDING}`, [MODEL_WORD.bones]: `${STRIP.bones[1]}:${BONE_WITH_TICK}`, [MODEL_WORD.far]: far, [MODEL_WORD.dome]: dome };
+    const view = Object.keys(CONFIG.views)[0];
+    const frameOfState = 3;
+    const tick = frameOfState * CONFIG.clock.tickHz / CONFIG.clock.captureFps;
+    expect(Number.isInteger(tick) && tick > 0).toBe(true);
+    // On one fresh page: the first frame of a take, the still of the view, the same frame again, and the frame of the state's tick.
+    const drawn = async (query) => {
+      const { page } = await worldPage({ ...strip, ...query });
+      return page.evaluate(async ({ view, preset, frameOfState }) => {
+        const bytes = () => window.showcase.pixels().base64;
+        await window.showcase.loadTake({ preset, frames: frameOfState + 1, inputs: [] });
+        await window.showcase.frame(0);
+        const before = bytes();
+        const tickBefore = window.showcase.state().tick;
+        let record = null;
+        let refused = null;
+        let still = null;
+        try {
+          record = await window.showcase.still(view);
+          still = bytes();
+        } catch (error) {
+          refused = String(error.message);
+        }
+        const tickAfter = window.showcase.state().tick;
+        await window.showcase.frame(0);
+        const after = bytes();
+        await window.showcase.frame(frameOfState);
+        return { before, record, refused, still, after, later: bytes(), tickBefore, tickAfter };
+      }, { view, preset: START_PRESET, frameOfState });
+    };
+    const stated = await drawn({ [VIEW_STATE]: `${view}:${START_PRESET}:${tick}` });
+    // The still is the world at the state's tick, not at the page's: the very bytes of the take's frame at that tick.
+    expect(stated.refused).toBeNull();
+    expect(stated.record.state).toEqual({ preset: START_PRESET, tick });
+    expect(stated.record.tick).toBe(tick);
+    expect(stated.record.note).toContain(`the preset "${START_PRESET}" with the config's seed and no inputs, at tick ${tick}`);
+    expect(stated.later).not.toBe(stated.before);
+    expect(stated.still).toBe(stated.later);
+    // And the page's own run is where it was: its tick, and its frame, the same bytes as before the still.
+    expect(stated.tickBefore).toBe(0);
+    expect(stated.tickAfter).toBe(0);
+    expect(stated.after).toBe(stated.before);
+    // A view that names no state is drawn of the world as it stands, and its record says so.
+    const unstated = await drawn({});
+    expect(unstated.record.state).toBeNull();
+    expect(unstated.record.note).toContain('names no state');
+    expect(unstated.still).toBe(unstated.before);
+    expect(unstated.before).toBe(stated.before);
+    // No still is drawn of another state in the place of one that cannot be reached.
+    const nowhere = await drawn({ [VIEW_STATE]: `${view}:nowhere:${tick}` });
+    expect(nowhere.record).toBeNull();
+    expect(nowhere.refused).toMatch(/names the preset "nowhere" for its state, which is not a preset/);
+    expect(nowhere.after).toBe(stated.before);
+    const unread = await drawn({ [VIEW_STATE]: `${view}:${START_PRESET}:soon` });
+    expect(unread.refused).toMatch(/The state of the view .* cannot be read: the tick of its `state` is null, no whole number of 0 or more/);
+  });
+
+  test('on the site as it ships, every view of the config that names a state is drawn in it, from its camera, and is not blind: no one part fills most of its frame', async () => {
+    // What "most of a frame" is here: a camera that stands behind one stand-in sees that part and little else.
+    const MOST_OF_A_FRAME = 0.5;
+    const stated = Object.entries(CONFIG.views).filter(([, described]) => described.state);
+    // The views the look sample is judged by name one: its camera stands behind the vine curtain until the walker has cut it.
+    const [sample] = Object.entries(CONFIG.units).find(([, unit]) => unit.lookSample === true);
+    const judged = Object.entries(CONFIG.views).filter(([, described]) => described.unit === sample && CONFIG.keys[described.beside]).map(([name]) => name);
+    for (const view of judged) expect(stated.map(([name]) => name), view).toContain(view);
+    // In the view of the parts, where every part has one colour of its own and nothing is black but the empty frame.
+    const { page, said } = await worldPage({ view: 'ids' }, 'shipped');
+    for (const [view, described] of stated) {
+      const got = await page.evaluate(async (view) => {
+        const record = await window.showcase.still(view);
+        return { record, base64: window.showcase.pixels().base64, tick: window.showcase.state().tick, preset: window.showcase.state().preset };
+      }, view);
+      expect(got.record.state, view).toEqual({ preset: described.state.preset, tick: described.state.tick });
+      expect(got.record.tick, view).toBe(described.state.tick);
+      expect(got.record.camera, view).not.toBeNull();
+      // The page's own run is not moved by it.
+      expect(got.tick, view).toBe(0);
+      expect(got.preset, view).toBe(START_PRESET);
+      const rgb = Buffer.from(got.base64, 'base64');
+      const counted = new Map();
+      for (let i = 0; i < rgb.length; i += 3) {
+        const colour = (rgb[i] << 16) | (rgb[i + 1] << 8) | rgb[i + 2];
+        if (colour !== 0) counted.set(colour, (counted.get(colour) ?? 0) + 1);
+      }
+      const most = Math.max(...counted.values()) / (rgb.length / 3);
+      expect(counted.size, view).toBeGreaterThan(2);
+      expect(most, `${view}: one part fills ${most} of the frame`).toBeLessThan(MOST_OF_A_FRAME);
+    }
+    expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
+  });
+
   test('the look reaches the drawer through one hook: it is handed the picture, the frame and the drawer\'s group, draws the sample and its own views, dresses a model and grades the frame', async () => {
     const { sheetGlb } = await import('./small-world/glb.mjs');
     const { PUBLIC_DIR, MODEL_ENDING } = await import('../../src/core/models.ts');
     const { SMALL_MODEL, MODEL_WORD } = await import('./small-world/small-world.ts');
-    const { LOOK_WORD, LOOK_SEEN, LOOK_VIEW, DRESS } = await import('./small-world/small-look.ts');
+    const { LOOK_WORD, LOOK_SEEN, LOOK_VIEW, DRESS, LOST } = await import('./small-world/small-look.ts');
     const folder = 'models-of-the-tests';
     mkdirSync(join(dirs.light, folder), { recursive: true });
     // The file gives its corners a mask (`COLOR_0`): the look's, never a colour (src/core/draw.ts, BuiltModel).
@@ -1281,6 +1437,16 @@ describe('the world on the page', () => {
     const undressed = await drawn({ [MODEL_WORD.key]: file, [LOOK_WORD.dress]: DRESS.none });
     expect(undressed.scene.modelsDrawn).toMatchObject({ named: 1, drawn: 0, failed: [{ file, why: 'the look does not dress it: no recipe for the material "sheet"' }] });
     expect(undressed.rgb.equals(bare.rgb)).toBe(true);
+    // What the look loads for itself (a sheet it binds to a model) is waited for: a still asked for while such a
+    // load is on its way is drawn when it has ended, and is the still of the look that paints at once.
+    const late = await drawn({ [MODEL_WORD.key]: file, [LOOK_WORD.dress]: DRESS.late });
+    expect(late.rgb.equals(painted.rgb)).toBe(true);
+    expect(late.scene.modelsDrawn.lookWithout).toEqual([]);
+    // A load of the look's that fails: the page shows what the look says it lacks, and the model wears what the look gave it first.
+    const lost = await drawn({ [MODEL_WORD.key]: file, [LOOK_WORD.dress]: DRESS.lost });
+    expect(lost.scene.modelsDrawn).toMatchObject({ named: 1, drawn: 1, failed: [], lookWithout: [LOST] });
+    const [lr, lg] = mean(lost.rgb, sheet);
+    expect(lr).toBeGreaterThan(lg + 100);
     // A light from one place, by its group: the flame in front of the sheet lights it.
     const flame = await drawn({ [MODEL_WORD.key]: file, [LOOK_WORD.point]: group });
     expect(flame.scene.modelsDrawn.lightGroups).toEqual([group]);
@@ -1710,7 +1876,9 @@ describe('the page in the headset emulator', () => {
       const flatColours = [...counted.entries()].filter(([, n]) => n >= 16).map(([c]) => [c >> 16, (c >> 8) & 255, c & 255]);
       await page.evaluate(() => window.showcase.enterHeadset());
       const got = await page.evaluate(() => window.showcase.headsetEyes());
-      expect(got.passes).toEqual(['scene']);
+      // Where a look draws the flat view it draws the eyes too (the test above); without one the scene is drawn plain.
+      const lookDraws = (await page.evaluate(() => window.showcase.info())).scene.lookDraws;
+      expect(got.passes).toEqual(lookDraws ? [...SESSION_PASSES_LOOK] : [...SESSION_PASSES]);
       expect(got.eyes.length).toBe(2);
       for (const eye of got.eyes) {
         // The four colours that fill most of the eye, the dark where nothing stands left out.
@@ -1724,6 +1892,76 @@ describe('the page in the headset emulator', () => {
       expect((await page.evaluate(() => window.showcase.info())).world.device.colour).toMatch(/filmic curve and the display's transfer/);
       expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
     }
+  });
+
+  test('an emulator run: where a look draws the sample of the flat view it draws each eye of a session too, through its own passes and the last pass with its grade: an eye shows the look\'s sky and the stand-ins in the flat view\'s colours', async () => {
+    const { LOOK_WORD, LOOK_SEEN } = await import('./small-world/small-look.ts');
+    const size = CONFIG.formats.preview;
+    const skies = [];
+    // The small look, plain and with a grade of its own: the eye follows the flat view in both.
+    for (const grade of [null, EYE_GRADE]) {
+      const { page, said } = await openAt({ mode: 'capture', tier: 'rough', scene: 'world', device: 'headset', [LOOK_WORD.draws]: '1', ...(grade === null ? {} : { [LOOK_WORD.grade]: grade }) }, EMULATOR, size, 'light');
+      await page.evaluate((eyeHeightM) => {
+        window.emulator.stereoEnabled = true;
+        window.emulator.primaryInputMode = 'controller';
+        window.emulator.position.set(0, eyeHeightM, 0);
+      }, CONFIG.walk.eyeHeightM);
+      const flat = await page.evaluate(async (take) => {
+        await window.showcase.loadTake(take);
+        await window.showcase.frame(0);
+        return window.showcase.pixels();
+      }, { preset: START_PRESET, seed: CONFIG.seed, inputs: [] });
+      const rgb = Buffer.from(flat.base64, 'base64');
+      const counted = new Map();
+      for (let i = 0; i < rgb.length; i += 3) {
+        const colour = (rgb[i] << 16) | (rgb[i + 1] << 8) | rgb[i + 2];
+        counted.set(colour, (counted.get(colour) ?? 0) + 1);
+      }
+      const byCount = [...counted.entries()].sort((p, q) => q[1] - p[1]);
+      const flatColours = byCount.filter(([, n]) => n >= 16).map(([c]) => [c >> 16, (c >> 8) & 255, c & 255]);
+      // The look's sky fills most of the flat view, and it is no grey.
+      const sky = flatColours[0];
+      expect(sky[2] - sky[0], `the flat view's first colour ${sky}`).toBeGreaterThan(SKY_BLUE_OVER_RED);
+      skies.push(sky);
+      const before = await page.evaluate((seen) => ({ ...window[seen] }), LOOK_SEEN);
+      await page.evaluate(() => window.showcase.enterHeadset());
+      const got = await page.evaluate(() => window.showcase.headsetEyes());
+      const after = await page.evaluate((seen) => ({ ...window[seen] }), LOOK_SEEN);
+      expect(got.passes).toEqual([...SESSION_PASSES_LOOK]);
+      expect(got.eyes.length).toBe(2);
+      // The look began each frame of the session once and drew a sample for each of its two eyes; the session
+      // goes on by itself while the test asks, so the count is at least the frames the answer names.
+      expect(after.frames - before.frames).toBeGreaterThanOrEqual(got.framesDrawn);
+      expect(after.samples - before.samples).toBe(2 * (after.frames - before.frames));
+      for (const eye of got.eyes) {
+        // Every pixel of the eye is drawn: the sky stands where nothing else does.
+        expect(eye.drawn).toBe(eye.pixels);
+        const main = eye.colours.slice(0, 4);
+        const near = ([r, g, b], f) => Math.max(Math.abs(f[0] - r), Math.abs(f[1] - g), Math.abs(f[2] - b));
+        // The sky of the flat view, grade and all, is one of the colours that fill most of the eye.
+        expect(Math.min(...main.map((m) => near(m, sky))), `grade ${grade}: the eye's first colours ${main.join(' | ')} against the flat view's sky ${sky}`).toBeLessThanOrEqual(1);
+        for (const [r, g, b, n] of main) {
+          const nearest = Math.min(...flatColours.map((f) => near([r, g, b], f)));
+          expect(nearest, `grade ${grade}: ${r},${g},${b} fills ${n} pixels of an eye and is no colour of the flat view`).toBeLessThanOrEqual(1);
+        }
+      }
+      // The two eyes stand apart, each where the device has it on the rig.
+      expect(got.eyes[0].at).not.toEqual(got.eyes[1].at);
+      expect(got.eyes[0].mark).not.toBe(got.eyes[1].mark);
+      const colour = (await page.evaluate(() => window.showcase.info())).world.device.colour;
+      expect((await page.evaluate(() => window.showcase.info())).scene.lookDraws).toBe(true);
+      expect(colour).toMatch(/the look's own sample for each eye/);
+      expect(colour).toMatch(/filmic curve and the display's transfer/);
+      // The flat view draws as before once the frame of the session is over.
+      const again = await page.evaluate(async () => {
+        await window.showcase.frame(0);
+        return window.showcase.pixels().base64;
+      });
+      expect(again).toBe(flat.base64);
+      expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
+    }
+    // The grade reaches the eye: the two skies differ, as the two flat views do.
+    expect(skies[0]).not.toEqual(skies[1]);
   });
 
   test('an emulator run: a session the device ends by itself is over for the page too; the flat view draws as before, the ticks go on, and the page enters again', async () => {

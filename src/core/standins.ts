@@ -272,8 +272,12 @@ const plain = (v: Vec3): [number, number, number] => [v[0], v[1], v[2]];
 /** The grey world: what the frame renderer draws once the page draws the world. */
 /** The passes a frame of a session is made of: the scene, once for each eye, and nothing after it. */
 export const SESSION_PASSES: readonly string[] = ['scene'];
+/** The passes of a frame of a session where a look draws the sample: the look's own passes and the frame's last pass, once for each eye. */
+export const SESSION_PASSES_LOOK: readonly string[] = ['look', 'grade'];
 /** What a session's draw does to the colour it writes, said where the page says what ran. */
 export const SESSION_COLOUR = 'the flat view\'s filmic curve and the display\'s transfer, applied in the drawer\'s own shaders; no grade of a look, no vignette, no pattern against banding';
+/** The same where a look draws the sample: each eye goes through the flat view's own passes. */
+export const SESSION_COLOUR_LOOK = 'the look\'s own sample for each eye and the frame\'s last pass after it: the look\'s grade, the flat view\'s filmic curve and the display\'s transfer, the pattern against banding; no vignette';
 
 export class StandInWorld implements DrawableScene {
   readonly name = 'world';
@@ -292,6 +296,8 @@ export class StandInWorld implements DrawableScene {
   /** The rig of a session, where the state has the walker's rig, and the camera three lays each eye on. */
   private readonly sessionRig = new THREE.Group();
   private readonly sessionCamera: THREE.PerspectiveCamera;
+  /** The camera of each eye of a session where a look draws it: the device's own, copied whole for the look's passes. */
+  private readonly eyeCameras: THREE.PerspectiveCamera[] = [];
   private readonly kept = new Map<string, Kept>();
   private picture: WorldPicture = { things: [], eyes: { p: [0, 0, 0], q: [0, 0, 0, 1] } };
   /** The parts of the picture that are rigs which move by themselves. */
@@ -525,11 +531,16 @@ export class StandInWorld implements DrawableScene {
    * where the picture has it (the state's, tick by tick), and three's own session manager lays each eye on it
    * from the device's head pose of this display frame. It is called only inside a frame of the session, with
    * the session's layer bound. Answers the passes that ran.
+   *
+   * Where a look draws the sample of the flat view, it draws each eye too (drawEyesWithLook): an eye of a
+   * session and the flat view show the same world in the same colours, with a look and without.
    */
-  drawInSession(renderer: THREE.WebGLRenderer): readonly string[] {
+  drawInSession(frame: FrameRenderer, seconds: number): readonly string[] {
     if (!this.picture.rig) throw new Error('The picture names no rig of the walker, so a session has nothing to stand its eyes on.');
+    const renderer = frame.renderer;
     this.dress(null);
     this.sessionRig.updateMatrixWorld(true);
+    if (this.look?.drawSample) return this.drawEyesWithLook(frame, seconds);
     renderer.setClearColor(0x000000, 1);
     renderer.clear();
     // No last pass runs in a session, so the drawer's own shaders apply the flat view's curve and the display's transfer while this draw runs.
@@ -542,6 +553,62 @@ export class StandInWorld implements DrawableScene {
       if (this.words) this.words.display.value = 0;
     }
     return SESSION_PASSES;
+  }
+
+  /** What a session's draw does to the colour it writes, as it stands now: with a look that draws, or without. */
+  get sessionColour(): string {
+    return this.look?.drawSample ? SESSION_COLOUR_LOOK : SESSION_COLOUR;
+  }
+
+  /**
+   * A frame of a session where a look draws: each eye of the device goes through the look's own sample and the
+   * frame's last pass (FrameRenderer.drawEye), in buffers of the eye's size, and is laid into its part of the
+   * layer. The eyes are the device's, on the rig: their places and their projections are copied whole into
+   * cameras of the drawer's own, and three's session manager lays no eye under a draw while the passes run,
+   * so that every pass of the look has the one camera it was handed.
+   */
+  private drawEyesWithLook(frame: FrameRenderer, seconds: number): readonly string[] {
+    const renderer = frame.renderer;
+    const layer = renderer.getRenderTarget();
+    if (!layer) throw new Error('No layer of a session is bound, so the eyes have nothing to be drawn into.');
+    renderer.setClearColor(0x000000, 1);
+    renderer.clear();
+    const xr = renderer.xr;
+    // The device's head pose of this display frame, laid on the rig: what a draw of three's own would do first.
+    xr.updateCamera(this.sessionCamera);
+    const eyes = xr.getCamera().cameras;
+    const wasEnabled = xr.enabled;
+    xr.enabled = false;
+    try {
+      this.look!.beginFrame?.(frame, seconds, 1);
+      const scene = {
+        grade: this.grade,
+        drawSample: (ctx: SampleContext) => this.look!.drawSample!(ctx, { group: this.scene, camera: ctx.camera, picture: this.picture }),
+      };
+      eyes.forEach((eye, i) => {
+        let camera = this.eyeCameras[i];
+        if (!camera) {
+          camera = new THREE.PerspectiveCamera();
+          // Its place is the device's, set whole below: nothing makes it again from parts.
+          camera.matrixAutoUpdate = false;
+          camera.matrixWorldAutoUpdate = false;
+          this.eyeCameras[i] = camera;
+        }
+        camera.matrixWorld.copy(eye.matrixWorld);
+        camera.matrixWorldInverse.copy(eye.matrixWorldInverse);
+        camera.matrix.copy(eye.matrixWorld);
+        camera.matrixWorld.decompose(camera.position, camera.quaternion, camera.scale);
+        camera.projectionMatrix.copy(eye.projectionMatrix);
+        camera.projectionMatrixInverse.copy(eye.projectionMatrixInverse);
+        camera.near = this.sessionCamera.near;
+        camera.far = this.sessionCamera.far;
+        frame.drawEye(scene, { time: seconds, camera, layer, part: [eye.viewport.x, eye.viewport.y, eye.viewport.z, eye.viewport.w] });
+      });
+    } finally {
+      xr.enabled = wasEnabled;
+      renderer.setRenderTarget(layer);
+    }
+    return SESSION_PASSES_LOOK;
   }
 
   drawSample(ctx: SampleContext): void {
@@ -599,9 +666,12 @@ export class StandInWorld implements DrawableScene {
    * on every load; the loop of a visitor's page does not wait, and draws a model from the frame its file is there.
    */
   async settled(): Promise<void> {
-    if (!this.models) return;
-    await this.models.settled();
-    this.show(this.picture);
+    if (this.models) {
+      await this.models.settled();
+      this.show(this.picture);
+    }
+    // The look's own loads come after: laying the list dressed every loaded model, and a dressing may have started one.
+    await this.look?.settled?.();
   }
 
   /** What stands in the picture, counted from the list it is drawn from. */
@@ -616,12 +686,14 @@ export class StandInWorld implements DrawableScene {
       standInParts: parts,
       // The parts drawn in the set of greys of a rig that moves by itself, as the picture names them.
       rigParts: [...this.rigs],
+      // Whether a look draws the sample of the clean picture, in the flat view and in each eye of a session; where none does, the drawer's plain pass runs.
+      lookDraws: Boolean(this.look?.drawSample),
       words: this.picture.things.filter((t) => t.is === 'words').length,
       wordsDrawn: this.words ? this.words.drawn() : [],
       wordsFilled: this.words ? this.words.filled : 0,
       models: this.picture.things.filter((t) => t.is === 'model').length,
       // The built models as they are drawn: how many the list names, how many are drawn, the files on their way and the files that failed.
-      modelsDrawn: this.models ? this.models.describe() : null,
+      modelsDrawn: this.models ? { ...this.models.describe(), lookWithout: [...(this.look?.without ?? [])] } : null,
       shapesBuilt: this.builtCount,
       passesASample: ['scene'],
       diagnostics: [...STANDIN_VIEWS, ...this.viewsOfLook()],

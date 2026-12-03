@@ -60,6 +60,16 @@ export interface LookHook extends WorldLook {
    * drawn and is listed, with the look's words.
    */
   dressModel?(thing: BuiltModel, object: THREE.Object3D): void;
+  /**
+   * Resolves once nothing the look started for itself is on its way: the sheets it binds to a model it has
+   * dressed, read from files of its own. It never rejects. A frame or a still that is asked for waits on it,
+   * after the files of the models are loaded and the list is laid with them (so that every loaded model is
+   * dressed first), and is drawn only then: the same frame on every load. The loop of a visitor's page does not
+   * wait. What the look could not load it lists in `without` and draws in its own way.
+   */
+  settled?(): Promise<void>;
+  /** What the look could not load for itself, each with the look's words. The page shows it beside the models that failed (`modelsDrawn.lookWithout`). */
+  readonly without?: readonly { file: string; why: string }[];
 }
 
 /** The name of what src/world/index.ts exports for the page to find the look by (src/capture/walked.ts): `makeLook(facts)`. */

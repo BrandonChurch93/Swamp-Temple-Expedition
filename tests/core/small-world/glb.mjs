@@ -61,13 +61,18 @@ export function sheetGlb({ colour, normal, nodes = [{ name: 'sheet' }], mask = n
   return Buffer.concat([head, chunk(0x4e4f534a, text), chunk(0x004e4942, bin)]);
 }
 
-/** The bones of the strip of `stripGlb`, by their names in the file, and where the second one's pivot lies in the strip's own frame. */
-export const STRIP = { bones: ['root', 'tip'], widthM: 0.5, heightM: 1, tipPivot: [0, 0, 0] };
+/**
+ * The bones of the strip of `stripGlb`, by their names in the file, and where the second one's pivot lies in the
+ * strip's own frame. The second name carries a dot, as the names Blender gives a mirrored or a numbered bone do
+ * (`finger.L`, `tail.003`): the loader strips the dot from the name of its own node, and the drawer still finds
+ * the bone by the name the file gives it.
+ */
+export const STRIP = { bones: ['root', 'tip.001'], widthM: 0.5, heightM: 1, tipPivot: [0, 0, 0] };
 
 /**
  * A strip for the tests of a skin: half a metre wide and a metre high, standing in the plane of x and y with its
  * face to +z and its middle at its origin, in two halves one above the other. With `skin` it carries a skeleton
- * of two bones: `root` at the middle of its lower edge holds the lower half, and `tip`, its child, at the
+ * of two bones: the first at the middle of its lower edge holds the lower half, and the second, its child, at the
  * strip's middle holds the upper edge. Without, it is the same shape with no skeleton. `colour` as in `sheetGlb`.
  */
 export function stripGlb({ colour, skin = true, mask = null }) {
@@ -80,10 +85,10 @@ export function stripGlb({ colour, skin = true, mask = null }) {
   const uvs = f32(rows.flatMap((y) => [0, 0.5 - y, 1, 0.5 - y]));
   const indices = Buffer.from(new Uint16Array([0, 1, 3, 0, 3, 2, 2, 3, 5, 2, 5, 4]).buffer);
   const colourMap = encodePng(4, 4, () => [byte(colour[0]), byte(colour[1]), byte(colour[2]), 255]);
-  // The lower and the middle row hang on `root` (joint 0), the upper row on `tip` (joint 1), each whole.
+  // The lower and the middle row hang on the first bone (joint 0), the upper row on the second (joint 1), each whole.
   const joints = Buffer.from(new Uint8Array(rows.flatMap((_, row) => [row === 2 ? 1 : 0, 0, 0, 0, row === 2 ? 1 : 0, 0, 0, 0])));
   const weights = f32(rows.flatMap(() => [1, 0, 0, 0, 1, 0, 0, 0]));
-  // The inverse of each bone's rest place in the strip's frame: `root` rests at the lower edge, `tip` at the middle.
+  // The inverse of each bone's rest place in the strip's frame: the first rests at the lower edge, the second at the middle.
   const inverseBinds = f32([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, h, 0, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]);
   const masks = mask ? f32(rows.flatMap(() => [mask[0], mask[1], mask[2], 1, mask[0], mask[1], mask[2], 1])) : null;
   const whole = [positions, normals, uvs, indices, colourMap, ...(skin ? [joints, weights, inverseBinds] : []), ...(masks ? [masks] : [])];

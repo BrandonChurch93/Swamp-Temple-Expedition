@@ -146,6 +146,15 @@ out vec4 outColor;
 void main() { outColor = vec4(texelFetch(tColor, ivec2(gl_FragCoord.xy), 0).rgb, 1.0); }
 `;
 
+/** The copy of a finished eye into its part of a session's layer: the part's lower left corner is `uCorner`, in the layer's pixels. */
+const COPY_AT_FRAG = /* glsl */ `
+precision highp float;
+uniform sampler2D tColor;
+uniform vec2 uCorner;
+out vec4 outColor;
+void main() { outColor = vec4(texelFetch(tColor, ivec2(gl_FragCoord.xy - uCorner), 0).rgb, 1.0); }
+`;
+
 function fullscreenTriangle(): THREE.BufferGeometry {
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.BufferAttribute(new Float32Array([-1, -1, 0, 3, -1, 0, -1, 3, 0]), 3));
@@ -199,6 +208,9 @@ export class FrameRenderer {
   private readonly addMaterial: THREE.RawShaderMaterial;
   private readonly gradeMaterial: THREE.RawShaderMaterial;
   private readonly copyMaterial: THREE.RawShaderMaterial;
+  private readonly copyAtMaterial: THREE.RawShaderMaterial;
+  /** The buffers of one eye of a session, made when an eye of that size is first drawn (drawEye). */
+  private eye: { width: number; height: number; scene: THREE.WebGLRenderTarget; accum: THREE.WebGLRenderTarget; final: THREE.WebGLRenderTarget } | null = null;
   /** Counts of the last frame drawn: draw calls and triangles over all its passes and samples. */
   lastFrame = { calls: 0, triangles: 0, samples: 0 };
 
@@ -251,6 +263,7 @@ export class FrameRenderer {
       uSaturation: { value: 1 }, uContrast: { value: 1 }, uVignette: { value: 0 }, uPlain: { value: 0 },
     });
     this.copyMaterial = passMaterial(COPY_FRAG, { tColor: { value: null } });
+    this.copyAtMaterial = passMaterial(COPY_AT_FRAG, { tColor: { value: null }, uCorner: { value: new THREE.Vector2(0, 0) } });
     this.setSize(canvas.width || 1280, canvas.height || 720);
   }
 
@@ -340,22 +353,89 @@ export class FrameRenderer {
       camera.updateProjectionMatrix();
     }
 
-    const g = scene.grade;
+    this.gradeInto(this.final, this.accum, width, height, scene.grade, scene.grade.vignette, diagnostic !== null);
+    this.copyMaterial.uniforms.tColor.value = this.final.texture;
+    this.pass(this.copyMaterial, null);
+    renderer.setRenderTarget(null);
+    this.lastFrame = { calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, samples: samples.length };
+  }
+
+  /** The last pass: the sum of the samples through the grade, the filmic curve and the display's transfer, into 8 bits. */
+  private gradeInto(into: THREE.WebGLRenderTarget, sum: THREE.WebGLRenderTarget, width: number, height: number, g: GradeNumbers, vignette: number, plain: boolean): void {
     const u = this.gradeMaterial.uniforms;
-    u.tAccum.value = this.accum.texture;
+    u.tAccum.value = sum.texture;
     u.uResolution.value.set(width, height);
     u.uExposure.value = g.exposure;
     u.uShadowTint.value.set(...g.shadowTint);
     u.uHighlightTint.value.set(...g.highlightTint);
     u.uSaturation.value = g.saturation;
     u.uContrast.value = g.contrast;
-    u.uVignette.value = g.vignette;
-    u.uPlain.value = diagnostic ? 1 : 0;
-    this.pass(this.gradeMaterial, this.final);
-    this.copyMaterial.uniforms.tColor.value = this.final.texture;
-    this.pass(this.copyMaterial, null);
-    renderer.setRenderTarget(null);
-    this.lastFrame = { calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, samples: samples.length };
+    u.uVignette.value = vignette;
+    u.uPlain.value = plain ? 1 : 0;
+    this.pass(this.gradeMaterial, into);
+  }
+
+  /**
+   * Draws one eye of a session through a scene's own sample and the frame's last pass, into the eye's part of
+   * the session's layer: the same passes as a frame of the flat view, with one sample through the middle of
+   * each pixel, in buffers of the eye's own size. The camera is handed in whole, as the device gives the eye:
+   * its place in the world and its projection, which no width of view and no shape of a picture make. The
+   * grade is the scene's, without the vignette: that belongs to the edge of a frame, and an eye has none.
+   * It is called only inside a frame of the session, while three's session manager lays no eye under a draw
+   * (`xr.enabled` off): every pass here has its one camera.
+   */
+  drawEye(scene: Pick<DrawableScene, 'drawSample' | 'grade'>, o: { time: number; camera: THREE.PerspectiveCamera; layer: THREE.WebGLRenderTarget; part: readonly [number, number, number, number] }): void {
+    const [x, y, width, height] = o.part;
+    if (!this.eye || this.eye.width !== width || this.eye.height !== height) {
+      if (this.eye) {
+        for (const t of [this.eye.scene, this.eye.accum, this.eye.final]) t.dispose();
+        this.eye.scene.depthTexture?.dispose();
+      }
+      const half = { type: THREE.HalfFloatType, format: THREE.RGBAFormat, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, generateMipmaps: false, colorSpace: THREE.NoColorSpace };
+      const sceneTarget = new THREE.WebGLRenderTarget(width, height, { ...half, depthBuffer: true, stencilBuffer: false, samples: 0 });
+      const depth = new THREE.DepthTexture(width, height, THREE.UnsignedIntType);
+      depth.minFilter = THREE.NearestFilter;
+      depth.magFilter = THREE.NearestFilter;
+      sceneTarget.depthTexture = depth;
+      this.eye = {
+        width, height, scene: sceneTarget,
+        accum: new THREE.WebGLRenderTarget(width, height, { ...half, depthBuffer: false, stencilBuffer: false, samples: 0 }),
+        final: new THREE.WebGLRenderTarget(width, height, {
+          type: THREE.UnsignedByteType, format: THREE.RGBAFormat, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter,
+          generateMipmaps: false, colorSpace: THREE.NoColorSpace, depthBuffer: false, stencilBuffer: false, samples: 0,
+        }),
+      };
+    }
+    const eye = this.eye;
+    const { renderer } = this;
+    renderer.setRenderTarget(eye.accum);
+    renderer.setClearColor(0x000000, 0);
+    renderer.clear(true, false, false);
+    const sample: Sample = { index: 0, count: 1, pixel: [0, 0], lens: [0, 0], shutter: 0, dither: 0.5, weight: 1 };
+    scene.drawSample({
+      frame: this, sample, time: o.time, width, height, camera: o.camera, sceneTarget: eye.scene, diagnostic: null, lightGroup: null,
+      accumulate: (material?: THREE.RawShaderMaterial) => {
+        const m = material ?? this.addMaterial;
+        if (m === this.addMaterial) this.addMaterial.uniforms.tColor.value = eye.scene.texture;
+        m.uniforms.uWeight.value = sample.weight;
+        this.pass(m, eye.accum);
+      },
+    });
+    this.gradeInto(eye.final, eye.accum, width, height, scene.grade, 0, false);
+    // Into the layer, the eye's part alone: the layer's own view is put back after.
+    const was = { viewport: o.layer.viewport.clone(), scissor: o.layer.scissor.clone(), scissorTest: o.layer.scissorTest };
+    o.layer.viewport.set(x, y, width, height);
+    o.layer.scissor.set(x, y, width, height);
+    o.layer.scissorTest = true;
+    try {
+      this.copyAtMaterial.uniforms.tColor.value = eye.final.texture;
+      this.copyAtMaterial.uniforms.uCorner.value.set(x, y);
+      this.pass(this.copyAtMaterial, o.layer);
+    } finally {
+      o.layer.viewport.copy(was.viewport);
+      o.layer.scissor.copy(was.scissor);
+      o.layer.scissorTest = was.scissorTest;
+    }
   }
 
   /** A frame is trusted only if the graphics side took every call of it: one refused draw is one thing missing. Throws if not. */

@@ -13,7 +13,7 @@
 import { FixedClock } from '../core/clock.ts';
 import { finalSize, type PageConfig, type PageData } from '../core/page-config.ts';
 import { FrameRenderer, type DrawableScene } from '../core/renderer.ts';
-import { SESSION_COLOUR, STANDIN_VIEWS, StandInWorld } from '../core/standins.ts';
+import { STANDIN_VIEWS, StandInWorld } from '../core/standins.ts';
 import { ModelsDrawer } from '../core/models.ts';
 import { eyesLookingAt, type ViewCamera } from '../core/view-camera.ts';
 import { isTierName, samplesOf, shutterSeconds, type TierName } from '../core/sampler.ts';
@@ -86,6 +86,14 @@ export interface Take {
  */
 export const PART_WORD = 'part';
 
+/**
+ * The word of the address that leaves the floating words out of the picture: `words=off`, in capture mode only.
+ * The state and the list are untouched (`info().scene.words` still counts the lines); nothing of them is drawn,
+ * so that the same tick drawn on a page with the words and on a page without them differs by the letters alone.
+ */
+export const WORDS_WORD = 'words';
+export const WORDS_OFF = 'off';
+
 const NOT_BUILT: Record<string, string> = {
   world: 'The world (src/world/, src/scenes/) is not built: Phase 0 builds the engine base only. The heavy test scene stands in for it, flagged.',
   walker: 'The walker and the state of the walk (src/walk/) are not built: state() holds the clock, the seed and the preset only.',
@@ -128,6 +136,14 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     else note(`seed "${params.get('seed')}" is not a whole number from 0 to 4294967295; using the config's seed ${config.seed}.`);
   }
   const stats = mode !== 'capture' && params.has('stats') && params.get('stats') !== '0';
+  // The floating words are drawn unless a capture is asked for the picture without them.
+  const wordsAsked = params.get(WORDS_WORD);
+  const wordsOff = mode === 'capture' && wordsAsked === WORDS_OFF;
+  if (wordsAsked !== null && !wordsOff) {
+    note(mode === 'capture'
+      ? `${WORDS_WORD} "${wordsAsked}" is not known (${WORDS_OFF}); the floating words are drawn.`
+      : `${WORDS_WORD}=${WORDS_OFF} holds in capture mode only; the floating words are drawn.`);
+  }
 
   const canvas = document.getElementById('view') as HTMLCanvasElement | null;
   if (!canvas) o.fail('The page has no canvas with the id "view".');
@@ -171,7 +187,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
         greyWater01: config.engine.standInGreyWater01,
         rigGreyShare01: config.engine.standInRigGreyShare01,
         roundSides: config.engine.standInRoundSidesCount,
-        words: wordsNumbers(config.engine),
+        ...(wordsOff ? {} : { words: wordsNumbers(config.engine) }),
       }, new ModelsDrawer(new URL('.', window.location.href).href, async (address) => {
         // A model's file is a file of the site itself, read once.
         const answer = await fetch(address);
@@ -423,7 +439,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
   const headsetNow = (): Record<string, unknown> => ({
     name: 'headset', used: headset!.touched, inSession: session !== null, frames: headset!.frames,
     drawnInto: sessionShown.frames > 0, framesDrawn: sessionShown.frames, passes: [...sessionShown.passes],
-    colour: SESSION_COLOUR,
+    colour: grey!.sessionColour,
     way: HEADSET_WAY, turn: headset!.turn, turnWord: `${TURN_WORD}=${TURNS.join('|')}`,
   });
   /** How many of an eye's most frequent colours headsetEyes() names. No setting: what a test reads. */
@@ -438,7 +454,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     // three lays the eyes of the session under a draw only while this is on: the flat view never sees them.
     three.xr.enabled = true;
     try {
-      sessionShown.passes = grey!.drawInSession(three);
+      sessionShown.passes = grey!.drawInSession(renderer!, clock.seconds);
       sessionShown.frames += 1;
       if (eyesAsked.length) {
         const gl = three.getContext();
@@ -690,9 +706,27 @@ export async function startShowcase(o: StartOptions): Promise<void> {
         // A judged view is drawn from its own camera, as world/layout.json carries it for the picture it is set beside.
         const camera = seam!.viewCameras?.cameras[view] ?? null;
         const lacks = seam!.viewCameras?.without[view] ?? null;
+        // And of the world in the state its picture shows, where the view names one (`views.<view>.state`): made
+        // anew from the state's preset with the config's seed and no inputs, at the state's tick. No still is
+        // drawn of another state in its place: a state that cannot be reached stops the still, in words.
+        const unread = seam!.viewCameras?.statesWithout[view] ?? null;
+        if (unread) throw new Error(`The state of the view "${view}" cannot be read: ${unread} (views.${view}.state of the config: { preset, tick }).`);
+        // Only where the page draws on request: a page that follows a clock keeps its own run under its loop.
+        const state = mode === 'capture' ? seam!.viewCameras?.states[view] ?? null : null;
+        if (state) {
+          if (!presets.some((p) => p.name === state.preset)) throw new Error(`The view "${view}" names the preset "${state.preset}" for its state, which is not a preset. The presets are: ${presets.map((p) => p.name).join(', ')}.`);
+          const why = presetLacks(state.preset);
+          if (why !== null) throw new Error(`The view "${view}" names the preset "${state.preset}" for its state, which is not built: ${why}`);
+        }
+        const pageRun = run;
         viewCamera = camera;
         try {
+          if (state) {
+            startRun(config.seed, state.preset);
+            run!.goTo(state.tick);
+          }
           await modelsSettled();
+          const where = camera ? `From the camera of ${camera.key} in area ${camera.area} of the layout.` : `The camera of the view "${view}" is not built${lacks ? ` (${lacks})` : ''}: from the walker's eyes.`;
           const record = drawAt(secondsNow(), {
             kind: 'still',
             view,
@@ -700,14 +734,20 @@ export async function startShowcase(o: StartOptions): Promise<void> {
             standIn: scene.standIn,
             standsInFor: null,
             camera,
-            note: camera
-              ? `From the camera of ${camera.key} in area ${camera.area} of the layout. The state and the tick of the view "${view}" are not built: this is the world at the tick it stands at.`
-              : `The camera of the view "${view}" is not built${lacks ? ` (${lacks})` : ''}: this is the world at the tick it stands at, from the walker's eyes.`,
+            state,
+            note: state
+              ? `${where} The world in the state the view names: the preset "${state.preset}" with the config's seed and no inputs, at tick ${state.tick}.`
+              : `${where} The view "${view}" names no state: this is the world at the tick it stands at.`,
           });
           // What the drawer itself drew from: its camera's place and turn and the height of its view, read back from it.
           return Object.assign(record, { drawnFrom: grey!.cameraNow() });
         } finally {
           viewCamera = null;
+          // The page's own run stands again, at its own tick: the still of a view moves nothing of it.
+          if (state) {
+            run = pageRun;
+            grey!.seed = pageRun ? pageRun.seed : seed;
+          }
         }
       }
       return drawAt(clock.seconds, {

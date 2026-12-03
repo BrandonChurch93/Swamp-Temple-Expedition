@@ -62,7 +62,51 @@ describe('the cameras of the judged views', () => {
     expect(viewCameras(CONFIG, blind).without[view]).toMatch(/lacks a place, a point it looks at/);
     for (const broken of [noKey]) expect(viewCameras(broken, LAYOUT).cameras[view]).toBeUndefined();
     for (const broken of [none, two, blind]) expect(viewCameras(CONFIG, broken).cameras[view]).toBeUndefined();
-    expect(viewCameras(null, LAYOUT)).toEqual({ cameras: {}, without: {} });
+    expect(viewCameras(null, LAYOUT)).toEqual({ cameras: {}, without: {}, states: {}, statesWithout: {} });
+  });
+});
+
+describe('the states of the judged views', () => {
+  const copy = (value) => JSON.parse(JSON.stringify(value));
+  const [view] = Object.keys(CONFIG.views);
+
+  it('are read from `views.<view>.state`: a preset by its name and a whole tick; a view that names none has none, and one that cannot be read says why', () => {
+    const stated = copy(CONFIG);
+    for (const described of Object.values(stated.views)) delete described.state;
+    expect(viewCameras(stated, LAYOUT).states).toEqual({});
+    stated.views[view].state = { preset: 'somewhere', tick: 12, note: 'a note is not read' };
+    const read = viewCameras(stated, LAYOUT);
+    expect(read.states).toEqual({ [view]: { preset: 'somewhere', tick: 12 } });
+    expect(read.statesWithout).toEqual({});
+    // The cameras are as they were: a state is no part of them, and it is read with no layout too.
+    expect(read.cameras).toEqual(viewCameras(CONFIG, LAYOUT).cameras);
+    expect(viewCameras(stated, null).states).toEqual(read.states);
+    const broken = (state) => { const c = copy(stated); c.views[view].state = state; return viewCameras(c, LAYOUT); };
+    for (const [state, why] of [
+      ['somewhere', /no object with a preset and a tick/],
+      [{ tick: 12 }, /names no preset/],
+      [{ preset: '', tick: 12 }, /names no preset/],
+      [{ preset: 'somewhere' }, /the tick of its `state` is undefined, no whole number of 0 or more/],
+      [{ preset: 'somewhere', tick: 1.5 }, /the tick of its `state` is 1.5/],
+      [{ preset: 'somewhere', tick: -1 }, /the tick of its `state` is -1/],
+      [{ preset: 'somewhere', tick: '12' }, /the tick of its `state` is "12"/],
+    ]) {
+      const got = broken(state);
+      expect(got.states[view], JSON.stringify(state)).toBeUndefined();
+      expect(got.statesWithout[view], JSON.stringify(state)).toMatch(why);
+    }
+  });
+
+  it('of the config are all readable, each names a view of the config, and the views of the look sample that are judged beside a key share one state', () => {
+    const { states, statesWithout } = viewCameras(CONFIG, LAYOUT);
+    expect(statesWithout).toEqual({});
+    for (const name of Object.keys(states)) expect(CONFIG.views[name].state.note, name).toEqual(expect.any(String));
+    const [sample] = Object.entries(CONFIG.units).find(([, unit]) => unit.lookSample === true);
+    const judged = Object.entries(CONFIG.views).filter(([, described]) => described.unit === sample && CONFIG.keys[described.beside]).map(([name]) => name);
+    const named = judged.filter((name) => states[name]);
+    for (const name of named) expect(states[name], name).toEqual(states[named[0]]);
+    // One tick fixes the state of the world for both stills (the note of the look sample's view): both or neither.
+    expect([0, judged.length]).toContain(named.length);
   });
 });
 

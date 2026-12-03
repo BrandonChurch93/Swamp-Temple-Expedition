@@ -69,6 +69,13 @@ export const SMALL_RIG: { slot: string; part: string; size: Vec3; at: Vec3 } = {
  */
 export const VIEW_CAMERAS = 'cameras';
 
+/**
+ * The word of the address by which a test gives a view of the config a state, as the config's `views.<view>.state`
+ * does on the site: `<view>:<preset>:<tick>`. The states of the config itself name presets of the world, which the
+ * small world has none of, and are left out of it.
+ */
+export const VIEW_STATE = 'state';
+
 /** The word of the address that adds the small rig to the page, and its value that tells the seam it is a rig that moves by itself. */
 export const RIG_WORD = { key: 'rig', told: 'told', untold: 'untold' } as const;
 
