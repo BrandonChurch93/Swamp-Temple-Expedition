@@ -241,19 +241,21 @@ def skin_colour(N, g, lo, seed):
     return {"moss": float(moss.mean()), "wet": float(wet.mean()), "open": float(open_.mean())}
 
 
-def roots_object(N, g, size, seed):
+def roots_object(N, g, size, seed, foot, mesher, fine=False, kept=False):
+    """The trunk and the roots as one mesh, from their field. kept: the lighter mesh with its unwrap, for the file."""
     import roots
-    lines = roots.lay(N, g, size, seed)
-    V, T, UV = roots.tubes(lines, N("rootSides"))
-    me = bpy.data.meshes.new("causeway-head-roots")
-    me.from_pydata(V.tolist(), [], T.tolist())
-    me.update()
-    li = np.empty(len(me.loops), np.int32)
-    me.loops.foreach_get("vertex_index", li)
-    uv = me.uv_layers.new(name="UVMap")
-    uvs = UV[li].copy()
-    uvs[:, 1] *= 1.0 / N("rootUvMetres")
-    uv.data.foreach_set("uv", uvs.ravel())
+    L = roots.ground(N, g, size, foot)
+    lines = roots.lay(N, L, size, foot, seed)
+    R = roots.field(N, L, lines, size, N("rootVoxelFineM") if fine else N("rootVoxelM"), seed)
+    ob = mesher(R, "causeway-head-roots-full")
+    if kept:
+        hi = ob
+        ob = lighter_copy(hi, N("rootTriangles"), "causeway-head-roots")
+        bpy.data.objects.remove(hi)
+        unwrap(ob, N)
+    me = ob.data
+    me.name = "causeway-head-roots"
+    ob.name = "causeway-head-roots"
     me.polygons.foreach_set("use_smooth", np.ones(len(me.polygons), bool))
     col = np.tile(np.array([N("rootMoss"), 0.0, 1.0, 1.0], np.float32), (len(me.vertices), 1))
     ca = me.color_attributes.new("Color", "FLOAT_COLOR", "POINT")
@@ -265,9 +267,8 @@ def roots_object(N, g, size, seed):
     c = N("fileRootColour")
     b.inputs["Base Color"].default_value = (c[0], c[1], c[2], 1)
     b.inputs["Roughness"].default_value = N("fileRootRoughness")
+    me.materials.clear()
     me.materials.append(mat)
-    ob = bpy.data.objects.new("causeway-head-roots", me)
-    bpy.context.scene.collection.objects.link(ob)
     return ob, len(lines)
 
 

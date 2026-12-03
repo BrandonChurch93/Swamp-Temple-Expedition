@@ -42,6 +42,50 @@ def layout_solid(repo, name):
     raise SystemExit("no solid of that name in the layout: " + name)
 
 
+def footing(repo, solid):
+    """What the head stands on, from the layout by code, in the head's own frame (Blender's axes, the
+    head's foot at z 0): the plinth (the solid whose top carries the head) as x from, x to, y from, y to
+    and its height, and the reach the roots have on the ground: the plan of the solid the plinth stands on."""
+    with open(os.path.join(repo, "world", "layout.json")) as f:
+        L = json.load(f)
+    area = [a for a in L["areas"] if any(s["name"] == solid["name"] for s in a.get("solids", []))][0]
+    if solid["turn_y_deg"] != 0:
+        raise SystemExit("the head is turned in the layout: the footing is not worked out for a turned head")
+
+    def under(s):
+        foot_y = s["centre"][1] - s["size"][1] / 2
+        for q in area["solids"]:
+            top = q["centre"][1] + q["size"][1] / 2
+            if q is not s and abs(top - foot_y) < 1e-6 and all(abs(s["centre"][i] - q["centre"][i]) <= q["size"][i] / 2 for i in (0, 2)):
+                return q
+        raise SystemExit("nothing in the layout carries " + s["name"])
+
+    def plan(q):  # world x is the frame's x; world z is the frame's -y
+        return (q["centre"][0] - q["size"][0] / 2 - solid["centre"][0], q["centre"][0] + q["size"][0] / 2 - solid["centre"][0],
+                -(q["centre"][2] + q["size"][2] / 2 - solid["centre"][2]), -(q["centre"][2] - q["size"][2] / 2 - solid["centre"][2]))
+
+    pl = under(solid)
+    return {"plinth": plan(pl) + (pl["size"][1],), "reach": plan(under(pl))}
+
+
+def stand_ins(N, foot):
+    """The plinth and the platform's top as plain boxes in a working look, so that the roots are seen to lie on them."""
+    px0, px1, py0, py1, ph = foot["plinth"]
+    rx0, rx1, ry0, ry1 = foot["reach"]
+    mat = bpy.data.materials.new("stand-in-grey")
+    mat.use_nodes = True
+    g = N("lookStandInGrey")
+    mat.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (g, g, g, 1)
+    mat.node_tree.nodes["Principled BSDF"].inputs["Roughness"].default_value = 0.9
+    for name, (x0, x1, y0, y1, z0, z1) in (("plinth-stand-in", (px0, px1, py0, py1, -ph, 0.0)), ("platform-stand-in", (rx0, rx1, ry0, ry1, -ph - N("lookPlatformThickM"), -ph))):
+        me = bpy.data.meshes.new(name)
+        v = [(x, y, z) for x in (x0, x1) for y in (y0, y1) for z in (z0, z1)]
+        me.from_pydata(v, [], [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)])
+        me.update()
+        me.materials.append(mat)
+        bpy.context.scene.collection.objects.link(bpy.data.objects.new(name, me))
+
+
 def mesh_from_field(g, name):
     grid = vdb.FloatGrid(background=1.0e3)
     grid.copyFromArray(g.F)
@@ -82,7 +126,7 @@ def walker_eye(repo, solid):
     return eye, C["formats"]["captureFovDegrees"], (C["formats"]["preview"]["width"], C["formats"]["preview"]["height"])
 
 
-def plain_look(N, ob, size, out, name, looks, keep_material=False, walker=None):
+def plain_look(N, ob, size, out, name, looks, keep_material=False, walker=None, foot=None):
     sc = bpy.context.scene
     sc.render.engine = "CYCLES"
     sc.cycles.device = "CPU"
@@ -122,7 +166,8 @@ def plain_look(N, ob, size, out, name, looks, keep_material=False, walker=None):
     cam.data.lens = N("lookLensMm")
     sc.collection.objects.link(cam)
     sc.camera = cam
-    target = mathutils.Vector((0, 0, H * 0.5))
+    below, above = (foot["plinth"][4] + N("lookShowBelowM"), N("lookShowAboveM")) if foot else (0.0, 0.0)  # with the roots on: the plinth and some trunk are in the look
+    target = mathutils.Vector((0, 0, (H + above - below) * 0.5))
     fov_v = 2 * math.atan((cam.data.sensor_width * (sc.render.resolution_y / sc.render.resolution_x) / 2) / cam.data.lens) \
         if sc.render.resolution_y > sc.render.resolution_x else 2 * math.atan((cam.data.sensor_width / 2) / cam.data.lens) * sc.render.resolution_y / sc.render.resolution_x
     cam.data.sensor_fit = "AUTO"
@@ -133,7 +178,7 @@ def plain_look(N, ob, size, out, name, looks, keep_material=False, walker=None):
         yaw = math.radians(yaws[look])
         # far enough to hold the whole head with some air
         aspect = sc.render.resolution_x / sc.render.resolution_y
-        half_h = H * 0.58
+        half_h = (H + above + below) * 0.5 + H * 0.08
         half_w = max(W, D) * 0.80
         sens = cam.data.sensor_width
         fl = cam.data.lens
@@ -143,7 +188,7 @@ def plain_look(N, ob, size, out, name, looks, keep_material=False, walker=None):
         else:
             tan_h, tan_w = sens / 2 / fl, sens / 2 / fl * aspect
         dist = max(half_h / tan_h, half_w / tan_w) + max(W, D) / 2
-        cz = N("lookCameraZ") * H
+        cz = N("lookCameraZ") * H + (above - below) * 0.5
         cam.location = (math.sin(yaw) * dist, -math.cos(yaw) * dist, cz)
         sc.render.resolution_x, sc.render.resolution_y = full
         cam.data.lens = lens
@@ -206,8 +251,10 @@ def main():
         print("SKIN", bake.skin_colour(N, g, lo, seed))
         ob.hide_render = True
         gc = g if not a.fine else form.build(N, (W, H, D), N("voxelM"), seed=seed)  # the roots are laid over the coarser field
-        rt, nroots = bake.roots_object(N, gc, (W, H, D), seed)
-        print("ROOTS %d lines, triangles %d" % (nroots, len(rt.data.polygons)))
+        foot = footing(a.repo, solid)
+        t = time.time()
+        rt, nroots = bake.roots_object(N, gc, (W, H, D), seed, foot, mesh_from_field, fine=a.fine, kept=True)
+        print("ROOTS %d lines, triangles %d in %.1fs" % (nroots, len(rt.data.polygons), time.time() - t))
         glb = os.path.join(a.out, a.name + ".glb")
         bake.export_glb([lo, rt], glb)
         print("GLB %s %d bytes" % (glb, os.path.getsize(glb)))
@@ -230,15 +277,19 @@ def main():
                 json.dump(rec, f, indent=1)
                 f.write("\n")
         if a.looks:
-            plain_look(N, lo, (W, H, D), a.out, a.name + ".kept", a.looks.split(","), keep_material=True, walker=walker_eye(a.repo, solid))
+            stand_ins(N, foot)
+            plain_look(N, lo, (W, H, D), a.out, a.name + ".kept", a.looks.split(","), keep_material=True, walker=walker_eye(a.repo, solid), foot=foot)
     elif a.looks:
+        foot = None
         if a.roots:
             import bake
             t = time.time()
             gc = g if not a.fine else form.build(N, (W, H, D), N("voxelM"), seed=seed)
-            rt, nroots = bake.roots_object(N, gc, (W, H, D), seed)
+            foot = footing(a.repo, solid)
+            rt, nroots = bake.roots_object(N, gc, (W, H, D), seed, foot, mesh_from_field, fine=a.fine)
             print("ROOTS %d lines, triangles %d in %.1fs" % (nroots, len(rt.data.polygons), time.time() - t))
-        plain_look(N, ob, (W, H, D), a.out, a.name, a.looks.split(","), walker=walker_eye(a.repo, solid))
+            stand_ins(N, foot)
+        plain_look(N, ob, (W, H, D), a.out, a.name, a.looks.split(","), walker=walker_eye(a.repo, solid), foot=foot)
 
 
 main()
