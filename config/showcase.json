@@ -1344,6 +1344,9 @@
       "encoder": {
         "threads": 4,
         "aqMode": 3,
+        "preset": "slow",
+        "filter": "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p",
+        "namesNote": "The build's starting names (Dec 2, 2026). preset is the preset of libx264 for the cut. filter is what every frame goes through before the encoder: to the colours and the pixel format of the file.",
         "note": "The build's starting numbers (Dec 2, 2026). threads is the count of threads libx264 is given, so that the same frames give the same bytes on every machine. aqMode is its adaptive quantisation mode (aq-mode); 3 spends more of the bits on dark, even areas (fog, black water)."
       },
       "words": {
@@ -1369,8 +1372,13 @@
         "roughestQuality": 40,
         "qualityStep": 1,
         "smallQualityStep": 0.25,
+        "preset": "veryslow",
+        "mark": "Page Copy",
+        "namesNote": "The build's starting names (Dec 3, 2026). preset is the preset of libx264 for the copy alone: slower than the cut's own, because it was MEASURED on the frames of the rough cut of Dec 2, 2026, to lose less and to give a smaller file at the same quality. mark stands in the name of the copy's file, after the cut's own name.",
         "note": "The build's starting numbers (Dec 3, 2026) for the copy of the rough cut that fits the working review page (npm run animatic -- --page; the limit is repo.hostedFileMaxMb). The copy is tried from quality in steps of qualityStep until a file comes under the limit, then in steps of smallQualityStep between the last that was over and that one; past roughestQuality the tool gives up and writes no copy."
       },
+      "fonts": ["Linux Libertine O", "Libertinus Serif", "EB Garamond", "Liberation Serif", "DejaVu Serif", "FreeSerif", "Georgia", "Times New Roman"],
+      "fontsNote": "The build's starting list (Dec 2, 2026): the serif families looked for on the machine, in this order, for the floating words and the label of the rough cut. The first that the machine has is used; none is downloaded.",
       "note": "The numbers of npm run animatic (tools/animatic.mjs), which makes the rough cut of Phase 1 from the pictures on the cut list. They stand here by rule 23 of addendum 005 and are read by code. Every number in this object is the build's starting number, set by the build on Dec 2 and 3, 2026; none is Brandon's or the manager's, and the lead may tune each with a logged reason. quality is the constant rate factor of libx264 for the cut (a larger number gives a smaller file and a rougher picture); 29 was set on Dec 2, 2026, so that the cut could go out as an attached file."
     },
     "note": "maxSeconds is his words (\"three minute or less\"): the longest the With Prompt cut may be, the prompt opening included. bodySeconds and fps are the planner's numbers (Dec 1, 2026): bodySeconds is the length of the film after the prompt opening, moments 1 to 9 and the ending, and so of the Without Prompt cut; fps equals clock.captureFps and formats.preview.fps. moments are the outline's nine moments for the film, word for word, in order; the film shows them cut, not beginning to end. timing holds the starting seconds of m1 to m9 and the ending, which add up to bodySeconds, and for each its hit: the event that lands on the music (kit/01-BRIEF.md, Timing). hookSeconds, timing, minShotSeconds, cutToleranceFrames, shutterDegrees and loop are the planner's call (Dec 1, 2026). shutterDegrees is the film shutter that sets the motion blur. loop is the portfolio looping video: its length range and the crops it must survive. finalResolution reads 4K only (finalResolutionWords): each cut is rendered once, at 3840x2160, and no separate 1080p film is made. The resolution is asked before the final render only if finalResolution reads \"Ask before final render\", so it is not asked again; the render host is asked before the final render, with the measured hours and the disk space each way (kit/08-BUILD-ORDER.md, Phase 7; the manager's call (Dec 2, 2026))."
