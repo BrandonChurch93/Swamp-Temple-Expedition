@@ -4,7 +4,7 @@
 # Lives only on the bake branch: it imports bpy. What it writes goes onto the unit's branch with this branch and commit named.
 # The frame of world/layout.json is +y up, -z into the site; Blender's is +z up: a point (x, y, z) stands at (x, -z, y).
 import bpy, json, math, os, random, sys
-from mathutils import Vector, noise
+from mathutils import Quaternion, Vector, noise
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
@@ -53,6 +53,7 @@ class Shape:
         self.f += [[base + i for i in f] for f in F]
 
 PARTS = {}  # part id -> material name -> Shape
+NODES = {}  # part id of a node of a file ('<part>#<piece>@<node>') -> its name, its pivot, where it rests and how it moves
 def shape(part, material): return PARTS.setdefault(part, {}).setdefault(material, Shape())
 
 def mask(p, normal, extra_moss=0.0):
@@ -251,7 +252,7 @@ def trunk(s, part, rng):
             n = (point(y, th + e) - p).cross(point(y + 0.05, th) - p)
             n = n.normalized() if n.length > 1e-9 else Vector((math.cos(th), 0, math.sin(th)))
             if n.dot(Vector((math.cos(th), 0, math.sin(th)))) < 0: n = -n
-            row.append(tuple(p)); uvr.append((j / segs * U, (y - y_bot) / T['uvTileM'])); cr.append(mask(p, n)[:2] + (hollow(y, th),))
+            row.append(tuple(p)); uvr.append((j / segs * U, (y - y_bot) / T['uvTileM'])); cr.append(mask(p, n, T['rootMoss'] * clamp(n.y * 2.0) * clamp(1 - (y - WATER_Y) / Hb))[:2] + (hollow(y, th),))
         P.append(row); UV.append(uvr); C.append(cr)
     for i in range(len(P) - 1): sh.grid(P[i:i + 2], UV[i:i + 2], C[i:i + 2], tuple(centre((ys[i] + ys[i + 1]) / 2)))
     # Limbs, and what hangs from them.
@@ -389,7 +390,10 @@ def curtain(s, part, rng, trees):
             stems.append({'key': key, 'pts': pts, 'rad': rad, 'r': rr, 'segs': cls['segs'], 'twin': (r.uniform(0.45, 0.8) if r.random() < cls['twin'] else 0.0), 'twinAt': r.uniform(0, 6.28), 'twinTurnsPerM': r.uniform(0.5, 1.4),
                           'leafy': cls['leaves'] * (1.0 if r.random() < cls['leafyShare'] else 0.0), 'cutY': cut_y})
     for piece in ('whole', 'cut'):
-        vsh = shape(f'{part}#{piece}', 'leafy-door-vines'); r2 = rng_for(s['name'] + ':carrier')
+        # The whole curtain is one shape. The cut one is a file of nodes: what stays still, each stub that hangs and swings, each length that falls.
+        own = f'{part}#{piece}' if piece == 'whole' else f'{part}#{piece}@still'
+        if piece == 'cut': NODES[own] = {'node': 'still', 'pivot': Vector((0, 0, 0)), 'p': Vector((0, 0, 0)), 'q': Quaternion()}
+        vsh = shape(own, 'leafy-door-vines'); r2 = rng_for(s['name'] + ':carrier')
         r0 = r2.uniform(*Cu['carrierRadiusM'])
         vine_run(vsh, trunk_at(-1), left, r2.uniform(0.3, 0.7), r0, r2); vine_run(vsh, left, right, 0.12, r0, r2, n=16); vine_run(vsh, right, trunk_at(1), r2.uniform(0.3, 0.7), r0, r2)
         # From the curtain's top, beside the walker's way, stems swing ahead to the trunk on their side and sag across the corner of the view.
@@ -412,43 +416,62 @@ def curtain(s, part, rng, trees):
                     taper = 1 - tip * u
                     return tuple(o + ca * ((u - 0.5) * ln) + cb * ((v - 0.5) * wd * taper) + Vector((0, w * th * taper, 0)))
                 box(vsh, chip, nu=1, nv=1, nw=1, tile=0.5, size=(ln, wd, th))
-        ends = shape(f'{part}#{piece}', Cu['cutEndMaterial']); lsh = shape(f'{part}#{piece}', Cu['leafMaterial'])
-        for st in stems:
-            pts, rad = st['pts'], st['rad']
-            if piece == 'whole':
-                woody(vsh, pts, rad, st, ends); leaves(lsh, pts, rad, st, 0.0)
-                continue
-            # Cut: what hangs ends torn at the height of the swing; the rest of it fell.
-            keep = [i for i, p_ in enumerate(pts) if p_.y >= st['cutY']]
-            if len(keep) >= 3:
-                woody(vsh, [pts[i] for i in keep], [rad[i] for i in keep], st, ends, torn=rad[keep[-1]] * Cu['tornOfRadius']); leaves(lsh, [pts[i] for i in keep], [rad[i] for i in keep], st, 0.0)
-        if piece == 'cut':
-            # What fell: each cut length lies as one stem, never straight, torn at both ends; the thin ones curl at the tip. Some lie on the planks before the break, the others in the water beside them.
-            F = Cu['fallen']; r6 = rng_for(s['name'] + ':fallen'); on = {'thick': 0, 'thin': 0}
-            for st in sorted(stems, key=lambda st_: -st_['r']):
-                kind = 'thick' if st['r'] >= F['thickFromM'] else 'thin'
-                fell = st['cutY'] - st['pts'][-1].y
-                if fell < 0.3: continue
-                ln = min(fell, r6.uniform(*F[kind + 'M'])); on_deck = on[kind] < F[kind + 'OnPlanks']; n = max(8, int(ln / 0.05))
-                for attempt in range(12):
-                    px = c.x + (r6.uniform(-0.5, 0.5) if on_deck else r6.choice((-1, 1)) * r6.uniform(1.0, 2.4)); pz = c.z - r6.uniform(0.4, Cu['fellUpToM'])
-                    yaw = r6.uniform(0, 2 * math.pi); curv = r6.uniform(-1.2, 1.2) / max(ln, 0.5); curl = r6.uniform(*F['curl']) * r6.choice((-1, 1)) if kind == 'thin' else 0.0; kk = r6.random() * 60
-                    y0 = (DECK_Y + st['r']) if on_deck else (WATER_Y + st['r'] * 0.2)
-                    pts = [Vector((px, y0, pz))]; rad = []
-                    for i in range(n + 1):
-                        q = i / n; rad.append(st['r'] * (1 - (1 - F['taper']) * q) * (0.9 + 0.2 * abs(nz(kk, q * 6, 1))))
-                        if i == n: break
-                        yaw += (curv + curl * q ** 3 + 2.5 * nz(kk, q * 4, 0) / max(ln, 0.5)) * (ln / n)
-                        pts.append(pts[-1] + Vector((math.cos(yaw), 0, math.sin(yaw))) * (ln / n))
-                    for i, p_ in enumerate(pts): p_.y = (DECK_Y if on_deck else WATER_Y - rad[i] * 0.8) + rad[i]
-                    if not on_deck or all(abs(p_.x - c.x) < w / 2 - 0.25 - rad[0] for p_ in pts): break
-                else: continue
-                on[kind] += 1 if on_deck else 0
-                tube(vsh, pts, rad, segs=st['segs'], tile=0.5, broken_end=rad[-1] * Cu['tornOfRadius'] * 0.7, torn_start=rad[0] * Cu['tornOfRadius'], end_sh=ends)
+        if piece == 'whole':
+            ends = shape(own, Cu['cutEndMaterial']); lsh = shape(own, Cu['leafMaterial'])
+            for st in stems: woody(vsh, st['pts'], st['rad'], st, ends); leaves(lsh, st['pts'], st['rad'], st)
+        else: cut_stems(s, part, stems, c, ax, w, door)
 
-def woody(vsh, pts, rad, st, ends, torn=0.0):
-    """One stem of the curtain, and the strand that winds round it where it has one."""
-    tube(vsh, pts, rad, segs=st['segs'], tile=0.5, broken_end=torn, end_sh=ends)
+def cut_stems(s, part, stems, c, ax, w, door):
+    """The cut curtain's stems as pieces that move, each a node of the cut file with its origin at its pivot. A stub hangs from its top and
+    swings; the length under the cut drops on its foot and topples to where it lies. The file holds each at its rest; the table says how it came there."""
+    Cu = SH['curtain']; Mv = Cu['moves']; fall_s = CFG['units'][UNIT]['build']['cut']['fallSeconds']
+    r = rng_for(s['name'] + ':moves'); to_break = Vector((door.x - c.x, 0, door.z - c.z)).length; fwd = Vector((door.x - c.x, 0, door.z - c.z)).normalized(); up = Vector((0, 1, 0))
+    def shapes(own): return shape(own, 'leafy-door-vines'), shape(own, Cu['cutEndMaterial']), shape(own, Cu['leafMaterial'])
+    for k, st in enumerate(stems):
+        pts, rad = st['pts'], st['rad']; n = len(pts)
+        keep = [i for i, p_ in enumerate(pts) if p_.y >= st['cutY']]
+        if len(keep) < 3: continue
+        at = keep[-1]; start = r.uniform(0, Mv['startShare'])
+        own = f'{part}#cut@hang-{k:02d}'; vsh, ends, lsh = shapes(own)
+        woody(vsh, pts, rad, st, ends, torn=rad[at] * Cu['tornOfRadius'], only=(0, at)); leaves(lsh, pts, rad, st, only=(0, at))
+        axis = Quaternion(up, math.radians(r.uniform(-Mv['swingYawDeg'], Mv['swingYawDeg']))) @ ax
+        NODES[own] = {'node': f'hang-{k:02d}', 'pivot': pts[0].copy(), 'p': pts[0].copy(), 'q': Quaternion(),
+                      'moves': {'kind': 'swing', 'startShare': round(start, 3), 'axis': [round(v, 4) for v in axis], 'deg': round(r.uniform(*Mv['swingDeg']) * r.choice((-1, 1)), 2), 'turns': round(r.uniform(*Mv['swingTurns']), 2)}}
+        if n - at < 3 or pts[at].y - pts[-1].y < Mv['leastM']: continue
+        own = f'{part}#cut@fall-{k:02d}'; vsh, ends, lsh = shapes(own)
+        woody(vsh, pts, rad, st, ends, torn_start=rad[at] * Cu['tornOfRadius'], only=(at, n - 1)); leaves(lsh, pts, rad, st, only=(at + 1, n - 1))
+        foot = pts[-1]; local = [pts[i] - foot for i in range(at, n)]; lr = rad[at:]; chord = local[0]; ln = chord.length
+        x = (foot - c).dot(ax); side = 1.0 if x >= 0 else -1.0; half = w / 2
+        on_deck = abs(x) < Cu['wayHalfM'] + Mv['wayMarginM'] or r.random() < Mv['outerOnPlanks']
+        if on_deck:
+            # It topples ahead, towards the break, and stays on the planks.
+            # The blade flings it ahead as it cuts: no farther than the planks reach before the break.
+            flung = clamp(r.uniform(*Mv['flungM']), 0.0, max(0.0, to_break - ln - Mv['edgeM']))
+            rest = foot + ax * (side * min(0.0, half - Mv['edgeM'] - abs(x))) + fwd * flung; spread = math.radians(r.uniform(-Mv['spreadDeg'], Mv['spreadDeg']))
+            for attempt in range(12):
+                h = Quaternion(up, spread) @ fwd
+                if abs((rest + h * ln - c).dot(ax)) < half - Mv['edgeM']: break
+                spread *= 0.7
+        else:
+            # It topples outward and lies in the water beside the planks.
+            rest = foot + ax * (side * (half + r.uniform(*Mv['offEdgeM']) - abs(x))); th = math.radians(r.uniform(*Mv['outwardDeg']))
+            h = fwd * math.cos(th) + ax * (side * math.sin(th))
+        align = chord.normalized().rotation_difference(h); best = None
+        for j in range(24):
+            q = Quaternion(h, 2 * math.pi * j / 24) @ align; ys = [(q @ p_).y for p_ in local]
+            lo = min(y - r_ for y, r_ in zip(ys, lr)); hi = max(y + r_ for y, r_ in zip(ys, lr))
+            if best is None or hi - lo < best[0]: best = (hi - lo, q, lo)
+        _, q, lo = best
+        base = (DECK_Y + r.uniform(0, Mv['liftM'])) if on_deck else (WATER_Y - Mv['sunkOfRadius'] * st['r'])
+        rest = Vector((rest.x, base - lo, rest.z)); under = DECK_Y if abs(x) < half else WATER_Y
+        drop = Vector((foot.x, min(foot.y, under + lr[-1]), foot.z)); share = clamp(math.sqrt(2 * max(0.0, foot.y - drop.y) / Mv['gravityMps2']) / fall_s, Mv['dropShare'][0], Mv['dropShare'][1])
+        NODES[own] = {'node': f'fall-{k:02d}', 'pivot': foot.copy(), 'p': rest, 'q': q,
+                      'moves': {'kind': 'fall', 'startShare': round(start, 3), 'dropShare': round(share, 3), 'from': [round(v, 4) for v in foot], 'drop': [round(v, 4) for v in drop]}}
+
+def woody(vsh, pts, rad, st, ends, torn=0.0, torn_start=0.0, only=None):
+    """One stem of the curtain, and the strand that winds round it where it has one. `only` names the first and last point of the length that is made."""
+    a, b = only or (0, len(pts) - 1)
+    tube(vsh, pts[a:b + 1], rad[a:b + 1], segs=st['segs'], tile=0.5, broken_end=torn, torn_start=torn_start, end_sh=ends)
     if st['twin']:
         n = len(pts); run = 0.0; second = []
         for i, p_ in enumerate(pts):
@@ -456,13 +479,13 @@ def woody(vsh, pts, rad, st, ends, torn=0.0):
             t = (pts[min(i + 1, n - 1)] - pts[max(i - 1, 0)]).normalized(); e1 = t.cross(Vector((0, 0, 1))); e1 = e1.normalized() if e1.length > 1e-3 else Vector((1, 0, 0)); e2 = t.cross(e1)
             tw = st['twinAt'] + run * st['twinTurnsPerM'] * 2 * math.pi
             second.append(p_ + (e1 * math.cos(tw) + e2 * math.sin(tw)) * (rad[i] * (1 + st['twin']) * 0.95))
-        tube(vsh, second, [r_ * st['twin'] for r_ in rad], segs=max(5, st['segs'] - 3), tile=0.5, broken_end=torn * st['twin'], end_sh=ends)
+        tube(vsh, second[a:b + 1], [r_ * st['twin'] for r_ in rad[a:b + 1]], segs=max(5, st['segs'] - 3), tile=0.5, broken_end=torn * st['twin'], torn_start=torn_start * st['twin'], end_sh=ends)
 
-def leaves(lsh, pts, rad, st, from_m):
-    """The leaves of a stem: small, in ones and twos and threes, each on its own short stalk, folded along its rib; both faces are made."""
+def leaves(lsh, pts, rad, st, only=None):
+    """The leaves of a stem: small, in ones and twos and threes, each on its own short stalk, folded along its rib; both faces are made. `only` names the first and last point of the length whose leaves are made."""
     Cu = SH['curtain']
     if not st['leafy']: return
-    r = rng_for(st['key'] + ':leaves'); run = 0.0; nxt = from_m + r.uniform(*Cu['leafEveryM'])
+    r = rng_for(st['key'] + ':leaves'); run = 0.0; nxt = r.uniform(*Cu['leafEveryM'])
     for i in range(1, len(pts)):
         run += (pts[i] - pts[i - 1]).length
         while run >= nxt:
@@ -482,6 +505,7 @@ def leaves(lsh, pts, rad, st, from_m):
                 F = [[0, Lf, Rb], [0, Rb, Rt], [Rb + k_ - 1, Lf + k_ - 1, 1], [Rb + k_ - 1, 1, Rt + k_ - 1]]
                 for j in range(k_ - 1): F += [[Rb + j, Lf + j, Lf + j + 1], [Rb + j, Lf + j + 1, Rb + j + 1], [Rb + j, Rb + j + 1, Rt + j + 1], [Rb + j, Rt + j + 1, Rt + j]]
                 C = [(0.0, 0.0, 0.0)] * len(V)
+                if only and not only[0] <= i <= only[1]: continue  # the same leaves on the whole stem and on its lengths
                 lsh.tris(V, F, UV, C); lsh.tris(V, [f[::-1] for f in F], UV, C)
 
 LEAF_T = (0.22, 0.5, 0.78)
@@ -727,10 +751,15 @@ def to_blender():
     mats = {}
     made = []
     for part, by_mat in PARTS.items():
+        nd = NODES.get(part); base = part.split('@')[0]; pv = nd['pivot'] if nd else Vector((0, 0, 0)); holder = None
+        if nd:
+            # A node of a file: an empty at its rest, and its shapes about its pivot.
+            holder = bpy.data.objects.new(nd['node'], None); holder['part'] = base; bpy.context.scene.collection.objects.link(holder); made.append(holder)
+            holder.location = (nd['p'].x, -nd['p'].z, nd['p'].y); holder.rotation_mode = 'QUATERNION'; holder.rotation_quaternion = Quaternion((nd['q'].w, nd['q'].x, -nd['q'].z, nd['q'].y))
         for mat, sh in by_mat.items():
             if not sh.f: continue
             me = bpy.data.meshes.new(f'{part}:{mat}')
-            me.from_pydata([(p[0], -p[2], p[1]) for p in sh.v], [], sh.f)
+            me.from_pydata([(p[0] - pv.x, -(p[2] - pv.z), p[1] - pv.y) for p in sh.v], [], sh.f)
             uv = me.uv_layers.new(name='UVMap'); col = me.color_attributes.new('Color', 'FLOAT_COLOR', 'POINT')
             for li, loop in enumerate(me.loops): uv.data[li].uv = sh.uv[loop.vertex_index]
             for vi, cc in enumerate(sh.col): col.data[vi].color = (cc[0], cc[1], 1.0 - cc[2], 1.0)  # the third number of a shape is how deep in a hollow; the file's blue is how open
@@ -738,9 +767,16 @@ def to_blender():
             if mat not in mats:
                 mats[mat] = bpy.data.materials.new(mat); mats[mat].use_backface_culling = mat != 'hanging-moss'
             me.materials.append(mats[mat]); me.update()
-            ob = bpy.data.objects.new(f'{part}:{mat}', me); ob['part'] = part
+            ob = bpy.data.objects.new(f"{nd['node']}:{mat}" if nd else f'{part}:{mat}', me); ob['part'] = base
             bpy.context.scene.collection.objects.link(ob); made.append(ob)
+            if holder: ob.parent = holder
+    bpy.context.view_layer.update()
     return made, mats
+
+def nodes_of(part):
+    """The nodes of a file, for the table: each by its name, where it rests in the file (`at`: place and turn, the layout's frame, the turn as x, y, z, w) and how it moves."""
+    return [{'node': nd['node'], 'at': {'p': [round(v, 4) for v in nd['p']], 'q': [round(v, 6) for v in (nd['q'].x, nd['q'].y, nd['q'].z, nd['q'].w)]}, **({'moves': nd['moves']} if 'moves' in nd else {})}
+            for key, nd in NODES.items() if key.split('@')[0] == part]
 
 def export(objects, out):
     os.makedirs(out, exist_ok=True)
@@ -754,8 +790,9 @@ def export(objects, out):
         bpy.ops.export_scene.gltf(filepath=file, export_format='GLB', use_selection=True, export_yup=True, export_apply=True, export_tangents=True,
                                   export_normals=True, export_texcoords=True, export_materials='EXPORT', export_vertex_color='ACTIVE', export_all_vertex_colors=True,
                                   export_active_vertex_color_when_no_material=True, export_extras=False, export_animations=False, export_cameras=False, export_lights=False)
-        table.append({'part': part.split('#')[0], **({'piece': part.split('#')[1]} if '#' in part else {}), 'file': os.path.basename(file), 'materials': sorted({o.data.materials[0].name for o in mine}),
-                      'triangles': sum(len(p.vertices) - 2 for o in mine for p in o.data.polygons), 'bytes': os.path.getsize(file)})
+        table.append({'part': part.split('#')[0], **({'piece': part.split('#')[1]} if '#' in part else {}), 'file': os.path.basename(file), 'materials': sorted({o.data.materials[0].name for o in mine if o.type == 'MESH'}),
+                      'triangles': sum(len(p.vertices) - 2 for o in mine if o.type == 'MESH' for p in o.data.polygons), 'bytes': os.path.getsize(file),
+                      **({'nodes': nodes_of(part)} if nodes_of(part) else {})})
     made_maps = maps(out) if flag('maps') else json.load(open(os.path.join(out, 'models.json'), encoding='utf8')).get('maps', {}) if os.path.exists(os.path.join(out, 'models.json')) else {}
     json.dump({'unit': UNIT, 'seed': SEED, 'blender': bpy.app.version_string, 'frame': "the frame of world/layout.json, metres, +y up; every file stands at its place with no pose", 'vertexColour': 'red: where moss gathers; green: where wet gathers; blue: how open the skin is (1 open, 0 deep in a hollow): below 1 only in the valleys between the flutes of the trunks, from the bed up to the top of the buttress, and there no lower than 1 less trunk.hollowDeep of shapes.json of the bake; 1 at every other vertex', 'parts': table, 'maps': made_maps}, open(os.path.join(out, 'models.json'), 'w', encoding='utf8'), indent=1)
     json.dump(GAPS, open(os.path.join(out, 'canopy-gaps.json'), 'w', encoding='utf8'), indent=1)
@@ -805,7 +842,8 @@ def sun_check(objects):
     from mathutils.bvhtree import BVHTree
     V, F = [], []
     for o in objects:
-        base = len(V); V += [tuple(v.co) for v in o.data.vertices]; F += [[base + i for i in p.vertices] for p in o.data.polygons]
+        if o.type != 'MESH': continue
+        base = len(V); V += [tuple(o.matrix_world @ v.co) for v in o.data.vertices]; F += [[base + i for i in p.vertices] for p in o.data.polygons]
     # The things of world/layout.json in the outside areas that this script does not build stand in the check as their plain solids.
     V2, F2 = solids_mesh(('water', 'void'), skip={s_['name'] for s_ in AREA['solids']}); base = len(V)
     V += [(p[0], -p[2], p[1]) for p in V2]; F += [[base + i for i in f] for f in F2]
