@@ -549,8 +549,8 @@
     "name": "beside",
     "count": 2,
     "radiusM": [
-     0.045,
-     0.06
+     0.06,
+     0.07
     ],
     "segs": 14,
     "twin": 0.0,
@@ -565,7 +565,7 @@
      0.02,
      0.25
     ],
-    "stepM": 0.09,
+    "stepM": 0.05,
     "tipOfRadius": 0.8,
     "besideWay": true,
     "fallsOutward": true,
@@ -574,11 +574,12 @@
      0.46
     ],
     "cutM": [
-     1.28,
-     1.38
+     1.2,
+     1.27
     ],
     "material": "swamp-trunk-bark",
-    "note": "Two thick stems that hang one at each side of the walker's way, nearer to it than the others of their girth, as LOOK has two thick cut stubs hanging at the top of its frame. wayXM: how far from the middle of the way each hangs (half the walker's body is walk.bodyWidthM / 2; their girth and their wander stay clear of it). cutM: the height over the planks at which the blade parts them, lower than the strands in the way (cutHighM), so that their stubs show from the camera of the view boardwalk.look. Both are working numbers of the bake, set by the eye beside LOOK. The class stands last so that the stems before it are those of the take before."
+    "note": "Two thick stems that hang one at each side of the walker's way, nearer to it than the others of their girth, as LOOK has two thick cut stubs hanging at the top of its frame. wayXM: how far from the middle of the way each hangs (half the walker's body is walk.bodyWidthM / 2; their girth and their wander stay clear of it). cutM: the height over the planks at which the blade parts them, lower than the strands in the way (cutHighM), so that their stubs show from the camera of the view boardwalk.look. Both are working numbers of the bake, set by the eye beside LOOK. The class stands last so that the stems before it are those of the take before. Take 42: each hangs from the heavy liana that sweeps across on its side (curtain.sweep), not from the curtain's top; girth 0.06 to 0.07 m (before 0.045 to 0.06), a point every 0.05 m (0.09), cut 1.2 to 1.27 m over the planks (1.28 to 1.38), so that a short thick stub hangs under the liana inside the view.",
+    "hangsFromSweep": true
    }
   ],
   "classesNote": "The stems of the curtain by girth (kit/04-LOOK.md, 6: woody stems in many thicknesses, layered deep). count: how many; radiusM: at the top; segs: sides of the round; twin: the share that carries a second strand wound round it; leaves and leafyShare: how thick the leaves stand and on what share of the stems; wanderM: how far a stem strays from its line; kinks: how many knots it turns at; overDeckM: how far over the deck it ends; tipOfRadius: its girth at the tip, as a part of its top; besideWay: only beside the walker's way. fallsOutward: a cut length of the class never stays on the planks, it topples outward into the water beside them (a working choice of the build: LOOK shows one short thick length on the deck, the long ones lay as a heavy knot before the camera). shortOnPlanks and shortM: how many stems of the class take two strokes of the blade, and how long the length between the strokes is; that short length falls onto the planks beside the walker's way (LOOK shows one short thick length on the deck; the lead, Dec 3, 2026, 11:35 AM MT). material: the surface a stem of the class wears where it is not the vine's own (the thick ones wear bark).",
@@ -679,21 +680,21 @@
    0.11
   ],
   "splinters": [
-   30,
-   42
+   56,
+   72
   ],
   "splinterFromRadiusM": 0.04,
   "splinterAtRadius": [
-   0.7,
+   0.25,
    0.97
   ],
   "splinterOfRadius": [
-   0.35,
-   1.3
+   0.4,
+   1.5
   ],
   "splinterWideOfRadius": [
-   0.03,
-   0.09
+   0.04,
+   0.1
   ],
   "splinterThickShare": [
    0.5,
@@ -703,7 +704,7 @@
   "tornOfRadiusThick": 0.6,
   "splinterSunk": 0.25,
   "splinterTip": 0.9,
-  "splinterNote": "The fibres of a torn end (kit/04-LOOK.md, 6: a cut end is pale, fibrous and splintered), on stems at least splinterFromRadiusM thick. splinters: how many slivers an end has, least and most; splinterAtRadius: where across the end one stands, as a share of the stem's radius; splinterOfRadius: its length, splinterWideOfRadius its width, both as shares of the radius; splinterThickShare: its thickness as a share of its width; splinterLean: how far one may lean outward (never wider out than the far end of splinterAtRadius); splinterSunk: the share of its length that sits inside the end; splinterTip: how much it narrows to its tip. tornOfRadiusThick: how deep the end of such a stem is torn, as a part of its girth (tornOfRadius holds for the thinner ones): LOOK's thick stubs end nearly square, hollow, with a fringe of fine fibres round the rim. Working numbers of the bake, set by eye beside LOOK (take 36; take 35, fewer and wider slivers all over the end, was not kept).",
+  "splinterNote": "The fibres of a torn end (kit/04-LOOK.md, 6: a cut end is pale, fibrous and splintered), on stems at least splinterFromRadiusM thick. splinters: how many slivers an end has, least and most; splinterAtRadius: where across the end one stands, as a share of the stem's radius; splinterOfRadius: its length, splinterWideOfRadius its width, both as shares of the radius; splinterThickShare: its thickness as a share of its width; splinterLean: how far one may lean outward (never wider out than the far end of splinterAtRadius); splinterSunk: the share of its length that sits inside the end; splinterTip: how much it narrows to its tip. tornOfRadiusThick: how deep the end of such a stem is torn, as a part of its girth (tornOfRadius holds for the thinner ones): LOOK's thick stubs end nearly square, hollow, with a fringe of fine fibres round the rim. Working numbers of the bake, set by eye beside LOOK (take 36; take 35, fewer and wider slivers all over the end, was not kept). Take 42: 56 to 72 slivers that stand over the whole end from a quarter of the radius outward, 0.4 to 1.5 of the radius long, 0.04 to 0.1 wide (before: 30 to 42 round the rim only), because the ends read as flat discs beside LOOK's splintered fibres (the lead, 3:08 PM MT, 3(b)).",
   "chipNote": "chipThickShare: how thick a chip is, as a share of its length (a thin sliver, as LOOK has them lying on the planks; take 32, before it 0.12 to 0.25 and a tile of 0.1 m, which read as striped blocks). Working numbers of the bake, set by eye beside LOOK.",
   "lying": {
    "lengthM": [
@@ -742,6 +743,65 @@
    "topM": 0.35,
    "hollowAtTop": 0.6,
    "note": "The masks on the stems that wear bark (the thick ones and the two beside the way), as look_builder asked on Dec 3, 2026, 3:10 PM MT, on the lead's go of 3:08 PM MT: red (moss) between the two numbers of moss on the upper and north sides, falling to nothing underneath (upGain and northGain weigh the two); green (wet) between the two numbers of wet along the whole stem; topMoss: moss added where the stem leaves the limb, falling over topM of stem; hollowAtTop: how deep in a hollow the skin counts there (blue is one less it). The mask is the shape's; how it reads in light is the look's."
+  },
+  "endCore": 0.5,
+  "endShut": 0.001,
+  "endNote": "endCore: where the middle of a torn end stands, as a part of how deep the end is torn: above nothing it stands proud of the skin's foot, so that the end is closed and full and not a hollow (the lead, Dec 3, 2026, 3:08 PM MT, 3(c)); before take 42 it lay 0.6 of that depth inside. endShut: the share of the girth the last ring of an end closes to (0.02 before, which left a pinhole).",
+  "sweep": {
+   "hangXM": 0.42,
+   "hangOverDeckM": 1.47,
+   "lowXM": [
+    1.05,
+    1.35
+   ],
+   "lowOverDeckM": [
+    0.9,
+    1.1
+   ],
+   "overWayXM": [
+    0.05,
+    0.2
+   ],
+   "overWayM": [
+    2.15,
+    2.3
+   ],
+   "onTrunkM": [
+    1.6,
+    2.4
+   ],
+   "intoTrunk": 0.3,
+   "apartM": 0.11,
+   "strands": 2,
+   "strandRadiusM": [
+    0.02,
+    0.026
+   ],
+   "windOfRadius": 1.0,
+   "turnsPerM": [
+    1.6,
+    2.4
+   ],
+   "swell": 0.18,
+   "lump": 0.12,
+   "segs": 8,
+   "steps": 10,
+   "stepM": 0.12,
+   "hangsUnder": 0.5,
+   "skin": {
+    "moss": [
+     0.6,
+     1.0
+    ],
+    "upGain": 1.0,
+    "northGain": 0.4,
+    "wet": [
+     0.4,
+     0.8
+    ]
+   },
+   "note": "The two heavy twisted lianas that sweep across the top of the view (LOOK; the lead, Dec 3, 2026, 3:08 PM MT, 3(b)): each comes from the trunk nearest on its side, low beside the planks (lowXM from the middle of the way, lowOverDeckM over the planks), rises through the place its thick stem hangs from (hangXM from the middle of the way, hangOverDeckM over the planks: lower than the top edge of the view boardwalk.look, so that liana and stub show in it), crosses over the walker's way (overWayXM past the middle, overWayM over the planks, higher than a walker's head) and ends at the far top corner of the curtain. onTrunkM: how high over the water it leaves its trunk; intoTrunk: how deep it starts inside the trunk, as a share of its width; apartM: how far before and behind the curtain's plane the two run, so that they cross without meeting. strands, strandRadiusM, windOfRadius, turnsPerM: how many strands wind round each other, how thick each is, how far from the middle line and how many turns a metre; swell and lump: how its girth changes along it and round it; steps and stepM: how finely its line is cut; hangsUnder: how far under its middle line a stem that hangs from it starts, in strand radii; stubLean: how far that stem leans in towards the walker's way for each metre it hangs (LOOK's two stubs hang aslant); skin: its masks (as stemSkin). Working numbers of the bake, set by eye beside LOOK.",
+   "stubLean": 0.25
   }
  },
  "reeds": {
@@ -921,6 +981,40 @@
    0.45,
    0.65
   ],
-  "numbersNote": "segs: sides of the round. lump: how far the body strays from a true round. tornOfRadius: how deep an end is torn, as a part of its girth. endMaterial: the bare old wood in a broken end. stubAt: where along the branch the stub of a limb stands. stubM: its length. stubOfRadius: its girth, as a part of the branch's there."
+  "numbersNote": "segs: sides of the round. lump: how far the body strays from a true round. tornOfRadius: how deep an end is torn, as a part of its girth. endMaterial: the bare old wood in a broken end. stubAt: where along the branch the stub of a limb stands. stubM: its length. stubOfRadius: its girth, as a part of the branch's there.",
+  "rings": 36,
+  "knots": [
+   3,
+   5
+  ],
+  "turnM": 0.05,
+  "knotSwell": 0.35,
+  "twigs": [
+   5,
+   7
+  ],
+  "twigM": [
+   0.06,
+   0.2
+  ],
+  "twigOfRadius": [
+   0.25,
+   0.45
+  ],
+  "endCore": 0.3,
+  "endShut": 0.001,
+  "skin": {
+   "moss": [
+    0.7,
+    1.0
+   ],
+   "upGain": 1.2,
+   "northGain": 0.0,
+   "wet": [
+    0.3,
+    0.6
+   ]
+  },
+  "takeNote": "Take 42 (the lead, Dec 3, 2026, 3:21 PM MT: it reads as a fallen branch, not as a smooth pipe): rings: how finely its length is cut; knots: how many knots it has, at each of which it turns aside by up to turnM of its length for each part of its length and swells by knotSwell; twigs: how many stubs of twigs stand on it, each twigM long and twigOfRadius of the branch's girth there, broken at its end; endCore and endShut: as the curtain's; skin: its masks, moss on its upper side and none underneath (as curtain.stemSkin). Its place and its size stay those of world/layout.json. Working numbers of the bake, set by eye."
  }
 }

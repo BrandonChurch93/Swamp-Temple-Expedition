@@ -72,7 +72,7 @@ def mask(p, normal, extra_moss=0.0, skin=None, hollow=0.0):
         wl, wh = skin['wet']; wet = max(wet, wl + (wh - wl) * clamp(0.5 + 0.9 * fbm(p[0] * 1.7, p[1] * 0.8 + 5, p[2] * 1.7)))
     return (moss, wet, hollow)
 
-def tube(sh, pts, radii, segs=8, tile=1.0, broken_end=0.0, rng=None, moss=0.0, grain_along=False, torn_start=0.0, end_sh=None, lump=0.0, skin=None, hollow=None):
+def tube(sh, pts, radii, segs=8, tile=1.0, broken_end=0.0, rng=None, moss=0.0, grain_along=False, torn_start=0.0, end_sh=None, lump=0.0, skin=None, hollow=None, core=-0.6, shut=0.02):
     """A round sweep along points, closed at both ends; a broken end is torn, not cut square."""
     pts = [Vector(p) for p in pts]
     n = len(pts)
@@ -81,7 +81,7 @@ def tube(sh, pts, radii, segs=8, tile=1.0, broken_end=0.0, rng=None, moss=0.0, g
     side = tang[0].cross(ref).normalized()
     P, UV, C = [], [], []
     run = 0.0
-    rings = [(-1, 0.02)] + [(i, 1.0) for i in range(n)] + [(n, 0.02)]
+    rings = [(-1, shut)] + [(i, 1.0) for i in range(n)] + [(n, shut)]
     for k, (i, scale) in enumerate(rings):
         ii = clamp(i, 0, n - 1)
         if 0 < i < n: run += (pts[i] - pts[i - 1]).length
@@ -97,9 +97,9 @@ def tube(sh, pts, radii, segs=8, tile=1.0, broken_end=0.0, rng=None, moss=0.0, g
             if i == n: p += tang[ii] * (radii[ii] * 0.3)
             if i == -1: p -= tang[ii] * (radii[ii] * 0.3)
             if broken_end and i >= n - 1:
-                p += tang[ii] * (broken_end * (0.5 + nz(p.x * 40, p.y * 40, p.z * 40)) * (1.0 if i == n - 1 else -0.6))
+                p += tang[ii] * (broken_end * (0.5 + nz(p.x * 40, p.y * 40, p.z * 40)) * (1.0 if i == n - 1 else core))
             if torn_start and i <= 0:
-                p -= tang[ii] * (torn_start * (0.5 + nz(p.x * 40 + 7, p.y * 40, p.z * 40)) * (1.0 if i == 0 else -0.6))
+                p -= tang[ii] * (torn_start * (0.5 + nz(p.x * 40 + 7, p.y * 40, p.z * 40)) * (1.0 if i == 0 else core))
             uv_ = (j / segs * max(1, round(2 * math.pi * radii[ii] / tile)) if tile else j / segs, run / (tile or 1.0))
             row.append(tuple(p)); uvr.append((uv_[1], uv_[0]) if grain_along else uv_)
             cr.append(mask(p, dirn, moss[ii] if isinstance(moss, (list, tuple)) else moss, skin=skin, hollow=hollow[ii] if hollow else 0.0))
@@ -388,6 +388,38 @@ def vine_run(vsh, A, B, sag, r0, rng, strands=2, n=48, broken_end=0.0, at_trunk=
         Cu = SH['curtain']; near = [min((q_ * ln) if at_trunk[0] else 1e9, ((1 - q_) * ln) if at_trunk[1] else 1e9) for q_ in (i / n for i in range(n + 1))]
         tube(vsh, pts, [r0 * (0.8 + 0.4 * abs(nz(kk, i * 0.3, sidx))) for i in range(n + 1)], segs=8, tile=0.5, broken_end=broken_end, moss=[Cu['mossAtTrunk'] * clamp(1 - d_ / Cu['mossAtTrunkM']) for d_ in near])
 
+def sweep_line(s, side, trees):
+    """The middle line of one heavy liana that sweeps from a trunk beside the walk up across the walker's way to the far top corner of the curtain
+    (LOOK: two of them cross the top of the view, and a thick cut stub hangs from each). From a stream of its own."""
+    Sw = SH['curtain']['sweep']; c, ax, az = frame_of(s); w, h, _ = s['size']; rs = rng_for(f"{s['name']}:sweep:{side}")
+    t = min(trees, key=lambda t: (Vector(t['centre']) - c).length + (0 if (t['centre'][0] - c.x) * side > 0 else 1e6)); tc = Vector((t['centre'][0], 0, t['centre'][2]))
+    inward = (Vector((c.x, 0, c.z)) - tc).normalized(); off = az * (side * Sw['apartM'])
+    def at(x, over, k=1.0): p = c + ax * x + off * k; p.y = DECK_Y + over; return p
+    P0 = tc + inward * (t['size'][0] * Sw['intoTrunk']); P0.y = WATER_Y + rs.uniform(*Sw['onTrunkM'])
+    ctrl = [P0, at(side * rs.uniform(*Sw['lowXM']), rs.uniform(*Sw['lowOverDeckM'])), at(side * Sw['hangXM'], Sw['hangOverDeckM']),
+            at(-side * rs.uniform(*Sw['overWayXM']), rs.uniform(*Sw['overWayM'])), at(-side * w / 2, c.y + h / 2 - DECK_Y, 0.3)]
+    ext = [ctrl[0]] + ctrl + [ctrl[-1]]; line = []
+    for k in range(1, len(ext) - 2):
+        p0, p1, p2, p3 = ext[k - 1], ext[k], ext[k + 1], ext[k + 2]; steps = max(Sw['steps'], int((p2 - p1).length / Sw['stepM']))
+        for j in range(steps + (1 if k == len(ext) - 3 else 0)):
+            u = j / steps
+            line.append(0.5 * ((2 * p1) + (p2 - p0) * u + (2 * p0 - 5 * p1 + 4 * p2 - p3) * u * u + (3 * p1 - p0 - 3 * p2 + p3) * u ** 3))
+    return {'line': line, 'r': rs.uniform(*Sw['strandRadiusM']), 'turnsPerM': rs.uniform(*Sw['turnsPerM']), 'k': rs.random() * 50}
+
+def sweep(vsh, sw):
+    """One heavy liana as strands wound round each other along its middle line; moss on its upper side, wet along it."""
+    Sw = SH['curtain']['sweep']; line = sw['line']; n = len(line); run = 0.0
+    tang = [(line[min(i + 1, n - 1)] - line[max(i - 1, 0)]).normalized() for i in range(n)]
+    e1 = tang[0].cross(Vector((0, 1, 0))); e1 = e1.normalized() if e1.length > 1e-3 else Vector((1, 0, 0)); strands = [[] for _ in range(Sw['strands'])]; radii = []
+    for i in range(n):
+        if i: run += (line[i] - line[i - 1]).length
+        e1 = (e1 - tang[i] * e1.dot(tang[i])).normalized(); e2 = tang[i].cross(e1)
+        rr = sw['r'] * (1 + Sw['swell'] * nz(sw['k'], run * 1.3, 0)); radii.append(rr)
+        for j in range(Sw['strands']):
+            tw = 2 * math.pi * (j / Sw['strands'] + run * sw['turnsPerM'])
+            strands[j].append(line[i] + (e1 * math.cos(tw) + e2 * math.sin(tw)) * (rr * Sw['windOfRadius']))
+    for pts in strands: tube(vsh, pts, radii, segs=Sw['segs'], tile=0.5, lump=Sw['lump'], skin=Sw['skin'])
+
 def curtain(s, part, rng, trees):
     """The vine curtain across the boardwalk, in two pieces of one part: whole, and cut with what fell. The mechanism says which stands."""
     Cu = SH['curtain']; c, ax, az = frame_of(s); w, h, _ = s['size']; top = c.y + h / 2; bottom = c.y - h / 2
@@ -395,6 +427,7 @@ def curtain(s, part, rng, trees):
     def trunk_at(side):
         t = min(trees, key=lambda t: (Vector(t['centre']) - c).length + (0 if (t['centre'][0] - c.x) * side > 0 else 1e6))
         y = WATER_Y + rng.uniform(*Cu['carrierOnTrunkM']); return Vector((t['centre'][0], y, t['centre'][2]))
+    sweeps = {side: sweep_line(s, side, trees) for side in (-1, 1)} if Cu.get('sweep') else {}
     # The stems of the curtain, made once: a few thick ones beside the walker's way, more of middle girth, many thin ones with leaves.
     # Each hangs from the carrier, wanders, turns at its knots and ends at its own height; none is like its neighbour.
     stems = []
@@ -406,6 +439,10 @@ def curtain(s, part, rng, trees):
             rr = r.uniform(*cls['radiusM']); zz = r.uniform(-1, 1) * s['size'][2] / 2
             A = c + ax * (x + (math.copysign(r.uniform(*Cu['slantM']), x) if cls.get('besideWay') else 0.0)) + az * zz; A.y = top - 0.12 * 4 * clamp(u) * (1 - clamp(u))
             end_y = bottom + r.uniform(*cls['overDeckM']); B = c + ax * (x + r.uniform(-0.08, 0.08)) + az * (zz + r.uniform(-0.08, 0.08)); B.y = end_y
+            if cls.get('hangsFromSweep') and sweeps:
+                # It hangs from the heavy liana that sweeps across on its side, where that passes over its place.
+                sw = sweeps[1 if x > 0 else -1]; H = min(sw['line'], key=lambda p_: abs((p_ - c).dot(ax) - x) + (0 if p_.y < DECK_Y + Cu['sweep']['overWayM'][0] else 1e6))
+                A = H - Vector((0, sw['r'] * Cu['sweep']['hangsUnder'], 0)); B = c + ax * ((A - c).dot(ax) - math.copysign(Cu['sweep']['stubLean'] * (A.y - end_y), x)) + az * (A - c).dot(az); B.y = end_y
             ln = (B - A).length; n = max(10, int(ln / cls['stepM'])); kk = r.random() * 99
             knots = [(0.0, 0.0, 0.0)] + sorted((r.uniform(0.08, 0.95), r.uniform(-1, 1), r.uniform(-1, 1)) for _ in range(r.randint(*cls['kinks']))) + [(1.0, r.uniform(-0.5, 0.5), r.uniform(-0.5, 0.5))]
             pts, rad = [], []
@@ -435,6 +472,7 @@ def curtain(s, part, rng, trees):
         vsh = shape(own, 'leafy-door-vines'); r2 = rng_for(s['name'] + ':carrier')
         r0 = r2.uniform(*Cu['carrierRadiusM'])
         vine_run(vsh, trunk_at(-1), left, r2.uniform(0.3, 0.7), r0, r2, at_trunk=(True, False)); vine_run(vsh, left, right, 0.12, r0, r2, n=16); vine_run(vsh, right, trunk_at(1), r2.uniform(0.3, 0.7), r0, r2, at_trunk=(False, True))
+        for side in sweeps: sweep(vsh, sweeps[side])
         # From the curtain's top, beside the walker's way, stems swing ahead to the trunk on their side and sag across the corner of the view.
         r4 = rng_for(s['name'] + ':ahead'); door = Vector(AREA['doors'][0]['p']) if AREA.get('doors') else c
         for side in (-1, 1):
@@ -622,7 +660,7 @@ def woody(vsh, pts, rad, st, ends, torn=0.0, torn_start=0.0, only=None):
         for i in range(1, len(pts)): run.append(run[-1] + (pts[i] - pts[i - 1]).length)
         top = [math.exp(-d / skin['topM']) for d in run]
         more = {'skin': skin, 'moss': [skin['topMoss'] * t for t in top[a:b + 1]], 'hollow': [skin['hollowAtTop'] * t for t in top[a:b + 1]]}
-    tube(vsh, pts[a:b + 1], rad[a:b + 1], segs=st['segs'], tile=0.5, broken_end=torn, torn_start=torn_start, end_sh=ends, **more)
+    tube(vsh, pts[a:b + 1], rad[a:b + 1], segs=st['segs'], tile=0.5, broken_end=torn, torn_start=torn_start, end_sh=ends, core=SH['curtain']['endCore'], shut=SH['curtain']['endShut'], **more)
     if torn: splinters(ends, pts[b], (pts[b] - pts[b - 1]).normalized(), rad[b], f"{st['key']}:splinters:end:{a}:{b}")
     if torn_start: splinters(ends, pts[a], (pts[a] - pts[a + 1]).normalized(), rad[a], f"{st['key']}:splinters:start:{a}:{b}")
     if st['twin']:
@@ -632,7 +670,7 @@ def woody(vsh, pts, rad, st, ends, torn=0.0, torn_start=0.0, only=None):
             t = (pts[min(i + 1, n - 1)] - pts[max(i - 1, 0)]).normalized(); e1 = t.cross(Vector((0, 0, 1))); e1 = e1.normalized() if e1.length > 1e-3 else Vector((1, 0, 0)); e2 = t.cross(e1)
             tw = st['twinAt'] + run * st['twinTurnsPerM'] * 2 * math.pi
             second.append(p_ + (e1 * math.cos(tw) + e2 * math.sin(tw)) * (rad[i] * (1 + st['twin']) * 0.95))
-        tube(vsh, second[a:b + 1], [r_ * st['twin'] for r_ in rad[a:b + 1]], segs=max(5, st['segs'] - 3), tile=0.5, broken_end=torn * st['twin'], torn_start=torn_start * st['twin'], end_sh=ends, **more)
+        tube(vsh, second[a:b + 1], [r_ * st['twin'] for r_ in rad[a:b + 1]], segs=max(5, st['segs'] - 3), tile=0.5, broken_end=torn * st['twin'], torn_start=torn_start * st['twin'], end_sh=ends, core=SH['curtain']['endCore'], shut=SH['curtain']['endShut'], **more)
 
 def leaves(lsh, pts, rad, st, only=None, keep=None):
     """The leaves of a stem: small, in ones and twos and threes, each on its own short stalk, folded along its rib; both faces are made. `only` names the first and last point of the length whose leaves are made; `keep` says of a leaf's corners whether it is made."""
@@ -721,19 +759,26 @@ def torn_planks(part, door, rng):
         plank(sh, Vector((d.x + x, BED_Y + r2.uniform(*Tp['sunkenOverBedM']), d.z + z)), ax, az, ln, r2.uniform(*D['plankWidthM']), D['plankThickM'], r2, ragged=0.03, tilt=(r2.uniform(-0.12, 0.12), r2.uniform(-0.05, 0.05)), ends=(-0.02, -0.02))
 
 def branch(s, part, rng):
-    """The fallen branch across the deck: bark over a body that is no true round, a broken end with bare old wood in it, the stub of a limb, a few twigs."""
-    Br = SH['branch']; sh = shape(part, 'swamp-trunk-bark'); wood = shape(part, Br['endMaterial']); c, ax, az = frame_of(s); L = s['size'][0]; r = s['size'][1] / 2; n = 24; k = rng.random() * 30
-    pts = [c + ax * ((i / n - 0.5) * L) + az * (0.22 * math.sin(i / n * 2.6 + 0.4) - 0.1 + 0.05 * nz(k, i * 0.3, 0)) + Vector((0, 0.035 * nz(0, i * 0.3, k) + (-(r * 2.2) * clamp((abs(i / n - 0.5) * 2 - 0.55) / 0.45) ** 2), 0)) for i in range(n + 1)]
-    rad = [r * (1.25 - 0.7 * i / n) * (1 + 0.12 * nz(k, i * 0.5, 4)) for i in range(n + 1)]
-    tube(sh, pts, rad, segs=Br['segs'], tile=0.5, torn_start=rad[0] * Br['tornOfRadius'], broken_end=rad[-1] * Br['tornOfRadius'], end_sh=wood, lump=Br['lump'])
+    """The fallen branch across the deck: bark over a body that is no true round and turns at its knots, a broken end with bare old wood and its fibres,
+    the stub of a limb, broken stubs of twigs, moss on its upper side (the lead, Dec 3, 2026, 3:21 PM MT: a fallen branch, not a smooth pipe)."""
+    Br = SH['branch']; sh = shape(part, 'swamp-trunk-bark'); wood = shape(part, Br['endMaterial']); c, ax, az = frame_of(s); L = s['size'][0]; r = s['size'][1] / 2; n = Br['rings']; k = rng.random() * 30
+    knots = sorted(rng.uniform(0.12, 0.9) for _ in range(rng.randint(*Br['knots']))); turns = [rng.uniform(-1, 1) * Br['turnM'] for _ in knots]
+    def aside(q): return sum(t * max(0.0, q - kq) for kq, t in zip(knots, turns)) * L
+    pts = [c + ax * ((i / n - 0.5) * L) + az * (0.22 * math.sin(i / n * 2.6 + 0.4) - 0.1 + 0.05 * nz(k, i * 0.3, 0) + aside(i / n) - aside(0.5)) + Vector((0, 0.035 * nz(0, i * 0.3, k) + (-(r * 2.2) * clamp((abs(i / n - 0.5) * 2 - 0.55) / 0.45) ** 2), 0)) for i in range(n + 1)]
+    swell = lambda q: 1 + Br['knotSwell'] * sum(math.exp(-((q - kq) / 0.025) ** 2) for kq in knots)
+    rad = [r * (1.25 - 0.7 * i / n) * (1 + 0.12 * nz(k, i * 0.5, 4)) * swell(i / n) for i in range(n + 1)]
+    tube(sh, pts, rad, segs=Br['segs'], tile=0.5, torn_start=rad[0] * Br['tornOfRadius'], broken_end=rad[-1] * Br['tornOfRadius'], end_sh=wood, lump=Br['lump'], skin=Br['skin'], core=Br['endCore'], shut=Br['endShut'])
+    splinters(wood, pts[0], (pts[0] - pts[1]).normalized(), rad[0], f"{s['name']}:splinters:thick end")
     # The stub of a limb that broke off: short, thick, standing up and aside, its end bare.
     i = int(n * rng.uniform(*Br['stubAt'])); a = rng.uniform(-0.9, 0.9); ln = rng.uniform(*Br['stubM']); rs = rad[i] * rng.uniform(*Br['stubOfRadius'])
     d = (ax * (0.35 * rng.choice((-1, 1))) + az * math.sin(a) + Vector((0, math.cos(a), 0))).normalized()
-    tube(sh, [pts[i] + d * (rad[i] * 0.5 + ln * q / 4) for q in range(5)], [rs * (1 - 0.12 * q) for q in range(5)], segs=8, tile=0.5, broken_end=rs * Br['tornOfRadius'], end_sh=wood, lump=Br['lump'])
-    for t in range(3):
-        i = rng.randint(6, n - 3); a = rng.uniform(-1.2, 1.2); ln = rng.uniform(0.25, 0.6)
-        tw = [pts[i] + (ax * math.cos(a) + az * math.sin(a) + Vector((0, 0.35, 0))) * (ln * q / 5) for q in range(6)]
-        tube(sh, tw, [r * 0.3 * (1 - q / 7) for q in range(6)], segs=6, tile=0.5, broken_end=0.01)
+    tube(sh, [pts[i] + d * (rad[i] * 0.5 + ln * q / 4) for q in range(5)], [rs * (1 - 0.12 * q) for q in range(5)], segs=8, tile=0.5, broken_end=rs * Br['tornOfRadius'], end_sh=wood, lump=Br['lump'], skin=Br['skin'], core=Br['endCore'], shut=Br['endShut'])
+    # Stubs of twigs, each broken off short, at the knots and between them: none lies under the planks.
+    for t in range(rng.randint(*Br['twigs'])):
+        i = min(n - 2, max(2, int(n * (knots[t] if t < len(knots) else rng.uniform(0.15, 0.92))))); a = rng.uniform(-1.3, 1.3); ln = rng.uniform(*Br['twigM']); rt = rad[i] * rng.uniform(*Br['twigOfRadius'])
+        d = (ax * rng.uniform(-0.5, 0.5) + az * math.sin(a) + Vector((0, max(0.25, math.cos(a)), 0))).normalized()
+        tw = [pts[i] + d * (rad[i] * 0.6 + ln * q / 4) + az * (0.02 * q * q * rng.uniform(-1, 1)) for q in range(5)]
+        tube(sh, tw, [rt * (1 - 0.1 * q) for q in range(5)], segs=7, tile=0.5, broken_end=rt * Br['tornOfRadius'], end_sh=wood, lump=Br['lump'], skin=Br['skin'], core=Br['endCore'], shut=Br['endShut'])
 
 def standing_plank(s, part, rng):
     sh = shape(part, 'dock-and-boardwalk-wood'); c, ax, az = frame_of(s); w, hgt, th = s['size']
