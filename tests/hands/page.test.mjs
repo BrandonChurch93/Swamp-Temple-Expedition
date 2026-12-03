@@ -27,8 +27,9 @@ const dir = rootPath('out', 'work', 'test-hands', 'dist');
 const TEST_MS = 240000;
 /**
  * The page of a test that reads the state alone and never the picture is opened this many times smaller each way
- * than the preview's: every frame it asks for is drawn, a frame under a look is slow where the processor alone
- * draws it, and what the state says does not hang on how large the picture is. The file's own, no number of the world.
+ * than the preview's, and its format is set as small (`setFormat`): a frame under a look is slow where the
+ * processor alone draws it, and what the state says does not hang on how large the picture is. Where no frame is
+ * needed the state is reached by `step`. The file's own, no number of the world.
  */
 const SMALLER = 8;
 const small = { width: Math.round(config.formats.preview.width / SMALLER), height: Math.round(config.formats.preview.height / SMALLER) };
@@ -69,10 +70,31 @@ describe('the hands on the built page', () => {
     await page.waitForFunction(() => Boolean(window.showcase && window.showcase.ready));
     const info = await page.evaluate(() => window.showcase.ready);
     expect(info.scene.name).toBe('world');
+    // The one frame this test asks for is drawn small: what the state says does not hang on how large the picture is.
+    await page.evaluate((format) => window.showcase.setFormat(format), small);
 
     const load = (inputs) => page.evaluate((take) => window.showcase.loadTake(take), { preset: 'start', seed: config.seed, inputs });
-    /** The state of the page after the frame that holds a tick, or the first frame after it. */
-    const at = (tick) => page.evaluate(async (frame) => { await window.showcase.frame(frame); return window.showcase.state(); }, Math.ceil((tick / config.clock.tickHz) * config.clock.captureFps));
+    /** The frame that holds a tick, or the first frame after it, and the tick that frame is drawn at. */
+    const ticksPerFrame = config.clock.tickHz / config.clock.captureFps;
+    expect(Number.isInteger(ticksPerFrame)).toBe(true);
+    const frameOf = (tick) => Math.ceil(tick / ticksPerFrame);
+    const tickOf = (frame) => frame * ticksPerFrame;
+    /**
+     * The state of the loaded take at the tick of the frame that holds a tick: the clock is stepped there by the
+     * take's own inputs and no frame is drawn, since the state is all that is read (the lead's word of Dec 3, 2026,
+     * 3:50 PM MT). The take is made anew at each load, so a tick is only ever ahead.
+     */
+    const at = async (tick) => {
+      const to = tickOf(frameOf(tick));
+      const now = (await page.evaluate(() => window.showcase.state())).tick;
+      expect(to).toBeGreaterThanOrEqual(now);
+      if (to > now) await page.evaluate((ticks) => window.showcase.step(ticks), to - now);
+      const state = await page.evaluate(() => window.showcase.state());
+      expect(state.tick).toBe(to);
+      return state;
+    };
+    /** The same, as a film has it: the frame is drawn, and the state is read after it. */
+    const drawnAt = (tick) => page.evaluate(async (frame) => { await window.showcase.frame(frame); return window.showcase.state(); }, frameOf(tick));
     const placeOf = (state, tool) => state.walker.table.tools[tool.id];
 
     // The walker walks ahead from the boat until the table has him where the tools are found.
@@ -85,12 +107,6 @@ describe('the hands on the built page', () => {
     expect(state.walker.table.at).not.toBe(foundIn);
     for (const tool of tools) expect(placeOf(state, tool)).toBe('found');
     const bound = config.clock.tickHz * config.messages.returnSeconds;
-    // A second of the clock at a time until the table has him there, then the frames of that last second one by
-    // one: the first frame that has him there is the same one, and the page draws a few frames for it and not
-    // every frame of the walk (a frame under a look is slow where the processor alone draws it).
-    let before = state;
-    while (state.walker.table.at !== foundIn && state.tick < bound) { before = state; state = await at(state.tick + config.clock.tickHz); }
-    state = before;
     while (state.walker.table.at !== foundIn && state.tick < bound) state = await at(state.tick + 1);
     expect(state.walker.table.at).toBe(foundIn);
 
@@ -120,9 +136,9 @@ describe('the hands on the built page', () => {
       expect(placeOf(state, tool), tool.id).toBe('rides');
       expect(state.slots[HANDS].hands[handOf(tool)].holds, tool.id).toBe(null);
     }
-    // The same take, loaded again, comes to the same state.
+    // The same take, loaded again and drawn as a film draws it, one frame, comes to the same state.
     await load([walk, stand, take, carry, open]);
-    expect(await at(open.tick + 1)).toEqual(state);
+    expect(await drawnAt(open.tick + 1)).toEqual(state);
     expect(said).toEqual([]);
   }, TEST_MS);
   it('are taken and put away by the mouse and the keys of a desktop alone: W walks to the dock, the mouse turns to the post, E and Q aim a hand, the wheel reaches, a press closes and opens', async () => {
