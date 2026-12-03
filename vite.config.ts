@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { defineConfig, type Plugin } from 'vite';
 import { loadConfig } from './src/core/config.ts';
 import { readConfigFacts, readRawConfig } from './src/core/config-facts.ts';
+import { cutForPage, type PageData } from './src/core/page-config.ts';
 
 const root = dirname(fileURLToPath(import.meta.url));
 
@@ -53,7 +54,16 @@ function showcaseFacts(): Plugin {
           typescript: versionOf('typescript'),
         },
       };
-      return `export const rawConfig = ${JSON.stringify(raw)};\nexport const facts = ${JSON.stringify(facts)};\nexport const build = ${JSON.stringify(build)};\n`;
+      // The page carries the cut of the config that it reads and nothing else of the file: the whole
+      // config was checked just above, here, where the whole file can be read.
+      const world = loaded.config.world;
+      const page: PageData = {
+        config: cutForPage(raw),
+        warnings: loaded.warnings.map((w) => ({ code: w.code, message: w.message })),
+        silentWorld: loaded.silentWorld,
+        hashes: { layout: facts.files[world.layout.path] ?? null, inventory: facts.files[world.inventory.path] ?? null },
+      };
+      return `export const page = ${JSON.stringify(page)};\nexport const build = ${JSON.stringify(build)};\n`;
     },
   };
 }

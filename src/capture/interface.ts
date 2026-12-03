@@ -5,7 +5,7 @@
 // the film are not built: every call that needs one of them says so in what it returns (`placeholder`,
 // `standIn`, `notBuilt`), and returns no number, camera, shot or event that was not computed.
 import { FixedClock } from '../core/clock.ts';
-import { finalSize, type ConfigFacts, type LoadedConfig } from '../core/config.ts';
+import { finalSize, type PageConfig, type PageData } from '../core/page-config.ts';
 import { FrameRenderer, type DrawableScene } from '../core/renderer.ts';
 import { isTierName, samplesOf, shutterSeconds, type TierName } from '../core/sampler.ts';
 import { nearest, presetList, type Preset } from './presets.ts';
@@ -36,8 +36,10 @@ export interface BuildFacts {
 }
 
 export interface StartOptions {
-  loaded: LoadedConfig;
-  facts: ConfigFacts;
+  /** The page's cut of the config, read strictly (src/core/page-config.ts). */
+  config: PageConfig;
+  /** What the whole config's check found at build time. */
+  page: PageData;
   build: BuildFacts;
   fail(text: string): never;
   /** The stand-in scene and the diagnostic views it can draw. The interface never imports it itself. */
@@ -77,7 +79,7 @@ async function sha256Hex(text: string): Promise<string | null> {
 }
 
 export async function startShowcase(o: StartOptions): Promise<void> {
-  const config = o.loaded.config;
+  const config = o.config;
   const params = new URLSearchParams(location.search);
   const note = (text: string) => console.warn(`showcase: ${text}`);
 
@@ -201,7 +203,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     return lastRecord;
   };
 
-  const viewNames = () => [...Object.keys(config.views), 'testscene'];
+  const viewNames = () => [...config.views, 'testscene'];
 
   const showcase = {
     /** Resolves to info() when everything a frame needs is loaded. Set below. */
@@ -217,7 +219,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
         physicsSubsteps: config.clock.physicsSubsteps,
         format: { ...format },
         window: fillsWindow ? { fills: true, cssWidth: stage.clientWidth, cssHeight: stage.clientHeight, devicePixelRatio: window.devicePixelRatio, caps: { ...WINDOW_CAPS } } : { fills: false },
-        formats: { preview: config.formats.preview, sceneStill: config.formats.sceneStill, final },
+        formats: { preview: { ...config.formats.preview }, sceneStill: { ...config.formats.sceneStill }, final },
         tier: { name: tier, samples: tierSamples() },
         tiers: { rough: config.tiers.rough.samples, preview: config.tiers.preview.samples, film: config.tiers.film.samples },
         shutterSeconds: shutter(),
@@ -230,16 +232,16 @@ export async function startShowcase(o: StartOptions): Promise<void> {
           commit: o.build.commit,
           commitDirty: o.build.dirty,
           config: o.build.configSha256 ?? null,
-          layout: o.facts.files[config.world.layout.path] ?? null,
-          inventory: o.facts.files[config.world.inventory.path] ?? null,
+          layout: o.page.hashes.layout,
+          inventory: o.page.hashes.inventory,
         },
         versions: { ...o.build.versions },
         standIns: [{ part: scene.name, standsInFor: 'the whole world', flaggedIn: 'the standins view and every record of a drawn frame (standIn: true)' }],
         scene: scene.describe(),
         graphics: renderer!.describe(),
         take: take ? { id: take.id, preset: take.preset ?? preset, seed: take.seed ?? scene.seed, inputs: take.inputs?.length ?? 0, frames: take.frames ?? null } : null,
-        silentWorld: o.loaded.silentWorld,
-        warnings: o.loaded.warnings.map((w) => ({ ...w })),
+        silentWorld: o.page.silentWorld,
+        warnings: o.page.warnings.map((w) => ({ ...w })),
         notBuilt: { ...NOT_BUILT },
       };
     },
