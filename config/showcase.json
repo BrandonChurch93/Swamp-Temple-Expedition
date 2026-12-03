@@ -1829,6 +1829,10 @@
       "blockout": { "secondsPerArea": 4, "file": "previewBlockoutWalk" },
       "note": "What npm run seq (tools/seq.mjs) reads; the build's starting names and number (Dec 3, 2026). folder is where a run of frames is written (kit/05-ARCHITECTURE.md, The helper commands). tier is the tier of the preview of the blockout walk (kit/08-BUILD-ORDER.md, Phase 2, step 7: the rough tier) and of a run that names none; format is the key of formats a run is drawn at. blockout.secondsPerArea is the build's starting number for 'a few seconds in each area'; blockout.file is the key of export.files that names the preview's file."
     },
+    "gate": {
+      "phase2": { "walkReports": "out/work/walk", "walkReportFormat": "walk-report/1", "walkNotes": "src/walk/WALK.md" },
+      "note": "What the Phase 2 lines of npm run gate (tools/lib/gate-core.mjs) read; the build's starting names (Dec 3, 2026). walkReports is the folder npm run walk leaves its reports in; walkReportFormat is the name of the format a report carries; walkNotes is the file of the walk whose sentence names the state the walk ends in. All three are the walk's own names, read here so that the gate holds none of them in code."
+    },
     "note": "The names and numbers of the helper commands in tools/ that the config held nowhere else (addendum 005, rule 23). Each is the build's starting name or number, set by the build on Dec 3, 2026, read by code; the lead may tune each with a logged reason."
   }
 }
