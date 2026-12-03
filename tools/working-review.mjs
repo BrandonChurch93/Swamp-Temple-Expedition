@@ -19,7 +19,7 @@
 // (Status: the Phase, Review stop and Quality check lines; Clock: its bullet lines; Phases and Units:
 // their tables), and shows them as they are written.
 //
-// The page is plain HTML in one file, with one style element, no script and no outside call. A picture
+// The page is plain HTML in one file, with one style element, no script and no outside call (its one link element is an empty icon, so that no favicon is asked for). A picture
 // is never shown larger than its own pixels: its width and height are read from the file's header by
 // code and written on its tag. Nothing is drawn over a picture; a stand-in is named in the words under
 // it. Every check is made before anything is written: when one fails, the command says why in plain
@@ -283,6 +283,7 @@ export function buildPage({ name, repoUrl, commit, madeAt, progress, items }) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
 ${PAGE_MARK}
 <title>${escapeHtml(name)}: working review page</title>
 <style>${STYLE}</style>
@@ -292,7 +293,7 @@ ${PAGE_MARK}
 <header>
 <h1>${escapeHtml(name)}</h1>
 <p class="made">Working review page. Private. Made from commit <a href="${escapeHtml(commitUrl)}" rel="noreferrer">${commit.slice(0, 7)}</a>, ${escapeHtml(madeAt)}.</p>
-<p class="world"><a href="../">Open the world</a></p>
+<p class="world"><a href="../index.html">Open the world</a></p>
 </header>
 <section>
 <h2>Where the build stands</h2>

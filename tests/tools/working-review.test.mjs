@@ -121,7 +121,9 @@ describe('working-review: the page', () => {
     const { html } = run(standardItems());
     expect(html).toContain(`<h1>${config.name}</h1>`);
     expect(html).toContain(`Working review page. Private. Made from commit <a href="${commitUrl}" rel="noreferrer">0123456</a>, ${madeAt}.`);
-    expect(html).toContain('<a href="../">Open the world</a>');
+    expect(html).toContain('<a href="../index.html">Open the world</a>');
+    // No request for a favicon: a page of the working copy asks its host for nothing but its own files.
+    expect(html).toContain('<link rel="icon" href="data:,">');
     expect(html).toContain('<meta name="viewport" content="width=device-width, initial-scale=1">');
     expect(html).toContain(PAGE_MARK);
     expect(tags(html, 'a')).toHaveLength(2);
@@ -168,7 +170,10 @@ describe('working-review: the page', () => {
   it('has no script, no outside call, one address that starts with http, and never that one word', () => {
     const { html, printed } = run(standardItems());
     expect(html).not.toMatch(/<script/i);
-    expect(html).not.toMatch(/<link\b|@import|url\(|<iframe|<object|<embed|<form|<base\b/i);
+    // One link element stands, the empty icon: it stops the browser's own request for a favicon and calls nothing.
+    const icon = '<link rel="icon" href="data:,">';
+    expect(html.split(icon).length).toBe(2);
+    expect(html.replace(icon, '')).not.toMatch(/<link\b|@import|url\(|<iframe|<object|<embed|<form|<base\b/i);
     for (const tag of html.match(/<[a-z][^>]*>/g)) expect(tag).not.toMatch(/\son[a-z]+=|srcset=|poster=/i);
     expect(html.match(/https?:[^\s"'<>]*/gi)).toEqual([commitUrl]);
     expect(html).not.toMatch(/perplexity/i);
