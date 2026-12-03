@@ -6,7 +6,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync
 import { readConfig, rootPath } from '../../tools/lib/config.mjs';
 import { coveringCrops, cropOf, fittedSize, holdsUnmarked, nameInBand, patchMean, patchPlaces, patchRect, patchesAgainst, pictureOf, placeInWords, plain, pngOf, scaled, sideBySide } from '../../tools/lib/picture-core.mjs';
 import { picturesSettings } from '../../tools/lib/picture-run.mjs';
-import { compareFileName, compareNames, comparePlan, keepPlan, packFolder, packNames, probeAddress, probeLabel } from '../../tools/lib/judge-core.mjs';
+import { compareFileName, compareNames, comparePlan, keepPlan, packFolder, packNames, probeAddress, probeLabel, stillSays } from '../../tools/lib/judge-core.mjs';
 import { rectsOf, runCrops } from '../../tools/crops.mjs';
 import { runCompare } from '../../tools/compare.mjs';
 import { sha256OfFile } from '../../tools/lib/record.mjs';
@@ -290,7 +290,16 @@ describe('the commands, run on made-up pictures', () => {
     const stale = JSON.parse(readFileSync(rootPath(`${runCompare(made, { view: withPicture, still: at('still.png') }).file}.json`), 'utf8'));
     expect(stale.standIn).toBeNull();
     expect(stale.still).toBeNull();
-    expect(stale.standInSays).toMatch(/^UNKNOWN/);
+    expect(stale.standInSays).toMatch(/^UNKNOWN.*another file/);
+    // A record that is the still's own and holds no word on a stand-in says UNKNOWN, never "no stand-in".
+    const { standIn: _word, ...drawnWithout } = own.drawn;
+    writeFileSync(rootPath(at('still.json')), JSON.stringify({ ...own, drawn: drawnWithout }));
+    const silent = JSON.parse(readFileSync(rootPath(`${runCompare(made, { view: withPicture, still: at('still.png') }).file}.json`), 'utf8'));
+    expect(silent.standIn).toBeNull();
+    expect(silent.standInSays).toMatch(/^UNKNOWN.*does not say/);
+    expect(silent.still).toEqual({ view: withPicture, state, tick: state.tick });
+    for (const word of ['yes', 1, null]) expect(stillSays({ drawn: { standIn: word } }, 'a').standIn).toBeNull();
+    expect(stillSays(null, 'a')).toEqual({ standIn: null, says: expect.stringMatching(/^UNKNOWN: no record/), still: null });
     rmSync(rootPath(at('still.json')));
     expect(() => runCompare(made, { view: walkersStill, still: at('still.png') })).toThrow(/walker's still/);
     expect(() => runCompare(made, { view: withPicture, still: at('no-such.png') })).toThrow(/no such file/);

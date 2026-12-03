@@ -686,7 +686,7 @@ export function comparisonLine(ctx) {
       if (typeof record.kept !== 'string' || !committed.has(record.kept)) return `${file} names ${record.kept ?? 'no file'}, which is not committed`;
       if (ctx.sha256(record.kept) !== record.sha256 || made.sha256 !== record.sha256) return `${record.kept} is not the file its records name (another sha256)`;
       if (made.standIn === true) return `${record.kept} is of a stand-in, by the still's own record`;
-      if (made.standIn !== false) return `${record.kept} does not say whether its still is a stand-in: no record lay beside the still`;
+      if (made.standIn !== false) return `${record.kept} does not say whether its still is a stand-in: ${typeof made.standInSays === 'string' && made.standInSays ? made.standInSays : 'its record holds no word of it'}`;
       const beside = (made.pictures ?? []).find((p) => p.what === view.beside);
       if (!beside || beside.sha256 !== config.keys?.[view.beside]?.sha256) return `${record.kept} does not stand beside ${view.beside} as keys has it`;
       // The still is of this view, drawn in the state the view names: its preset and its tick (views.<view>.state).
