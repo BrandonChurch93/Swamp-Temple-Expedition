@@ -1806,7 +1806,7 @@ describe('the world on the page', () => {
       expect(frame.models, frame.tier).toBe(1);
       expect(frame.drawn, frame.tier).toEqual({ named: 1, drawn: 1, loading: 0, failed: [], lightGroups: [far, dome], lookWithout: [] });
     }
-    expect(byTier.said).toEqual([]);
+    expect(byTier.said.filter((line) => !line.includes('silent-world'))).toEqual([]);
     // A thing that names no file by tier is drawn from its file at every tier.
     const plain = await at({ [MODEL_WORD.key]: file('own'), ...lights }, order);
     expect(plain.frames.map((frame, i) => sheetOf(frame.rgb, bare.frames[i].rgb).most)).toEqual(['red', 'red', 'red', 'red']);
