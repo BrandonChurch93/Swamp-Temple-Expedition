@@ -9,6 +9,7 @@ import { actsFrom, HAND_VERBS, startWalk, step } from '../walk/step.ts';
 import type { ActRow, Input, Walker } from '../walk/types.ts';
 import { logRunOf, logShape, swingAt } from '../walk/logline.ts';
 import { allSetBacks } from '../walk/table.ts';
+import { changeTicks } from '../walk/timing.ts';
 import { reachAt, type Reach as SceneReach } from '../scenes/reach.ts';
 import { discRows, gapPoint, UNIT as GATE, type GateBuild } from '../scenes/gate/system.ts';
 import { UNIT as LOGRUN, type LogRunSlot } from '../scenes/logrun/system.ts';
@@ -401,7 +402,10 @@ function withGrip(c: Ctx, act: Input, done: () => boolean): void {
   approach(p, found.shape, 0.42, done);
   const hand = freeHand(c);
   const at = pointIn(p, found.shape, 0.1);
+  // A head that is under the water as he comes (the act before put it there) stays under until the grip is done.
+  const under = p.duckM;
   bendFor(p, at[1]);
+  p.duckM = Math.max(p.duckM, under);
   headUnder(p, at[1]);
   lookAt(p, at, 0.7);
   handTo(p, hand, at, 0.07, 1.2);
@@ -415,7 +419,7 @@ function withGrip(c: Ctx, act: Input, done: () => boolean): void {
   if (!done()) throw new Missed('the hand closed on it and the table does not have the act');
   p.grip(hand, false);
   p.wait(0.25);
-  p.duckM = 0;
+  p.duckM = under;
   p.reach(hand, null, { slow: 1.2 });
   p.wait(0.6);
   p.gaze = null;
@@ -721,6 +725,29 @@ function stepBack(c: Ctx, row: ActRow, done: () => boolean): void {
   if (!p.until(done, 2)) throw new Missed('he stepped back and the table does not have the step');
 }
 
+/**
+ * An act that the table reads from the head against the water he stands in (types.ts, ActRow.head). Under: he
+ * wades on along the way to where the water stands over his eyes as he lowers them, and puts his head under,
+ * down to the height the config has for a lowered head (engine.desktopLoweredHeadM). Up: he raises it again.
+ */
+function headAct(c: Ctx, row: ActRow, done: () => boolean): void {
+  const p = c.p;
+  const cfg = p.world.sources.config as unknown as { engine: { desktopLoweredHeadM: number }; walk: { eyeHeightM: number } };
+  if (row.head === 'up') {
+    p.duckM = 0;
+    if (!p.until(done, 6)) throw new Missed('he raised his head and the table does not have it');
+    return;
+  }
+  // Deep enough where the water stands over the eyes of a head lowered by performer.build.duckM: lowered all the way, they are well under.
+  const need = cfg.walk.eyeHeightM - p.n.duckM;
+  const from = p.state.walker.table.at;
+  onward(p, c.r, () => p.state.walker.depthM >= need || p.state.walker.table.at !== from, false, 60);
+  if (p.state.walker.table.at !== from) throw new Missed('the way led out of the state before the water stood deep enough to put the head under');
+  halt(p);
+  p.duckM = cfg.walk.eyeHeightM - cfg.engine.desktopLoweredHeadM;
+  if (!p.until(done, 6)) throw new Missed('he put his head under the water and the table does not have it');
+}
+
 /** Plays one act of the route. `done` says whether the table has it. */
 function play(c: Ctx, act: Input, done: () => boolean, run: boolean, goesOn: boolean): void {
   const { p, r } = c;
@@ -731,6 +758,7 @@ function play(c: Ctx, act: Input, done: () => boolean, run: boolean, goesOn: boo
     if (logRows(p).some((x) => x.obstacle.includes(at))) { passing(c, done); c.pace = undefined; return; }
     const stepRow = rowOf(p, act);
     if (stepRow?.step !== undefined) { stepBack(c, stepRow, done); return; }
+    if (stepRow?.head !== undefined) { headAct(c, stepRow, done); return; }
     go(p, r, act, run, goesOn);
     return;
   }
@@ -794,7 +822,11 @@ export function wholeRoute(p: Performer): Told {
       const after = acts[n + 1];
       const linger = lingers.stays.find((x) => x.from === c.want.at && x.act === nameOf(act));
       const seen = linger !== undefined && act.thing !== undefined ? shapesFor(p, act)[0]?.shape : undefined;
+      const row = rowOf(p, act);
       play(c, act, done, act.verb === 'run', after !== undefined && after.thing === undefined);
+      // A change that an act of the hands sets off and that takes its time (the far door's sinking) is watched to its end before he goes on.
+      const lasts = row !== undefined && act.thing !== undefined ? changeTicks(p.world, row.id) : null;
+      if (lasts !== null && p.until(done, 3)) { const on = c.r.points[c.r.next]; if (on) p.gaze = [on[0], p.state.walker.head.p[1], on[2]]; p.wait(lasts * p.dt); p.gaze = null; }
       if (!p.until(done, 3)) throw new Missed(`the table stands in \`${p.state.walker.table.at}\`, not in \`${next.walker.at}\`, or a thing is not where the act leaves it`);
       c.want = step(table, c.want, act).walker;
       if (linger !== undefined) stay(c, linger.looks, lingers.times, seen);
