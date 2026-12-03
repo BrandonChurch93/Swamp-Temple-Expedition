@@ -439,8 +439,9 @@ def cut_stems(s, part, stems, c, ax, w, door):
                       'moves': {'kind': 'swing', 'startShare': round(start, 3), 'axis': [round(v, 4) for v in axis], 'deg': round(r.uniform(*Mv['swingDeg']) * r.choice((-1, 1)), 2), 'turns': round(r.uniform(*Mv['swingTurns']), 2)}}
         if n - at < 3 or pts[at].y - pts[-1].y < Mv['leastM']: continue
         own = f'{part}#cut@fall-{k:02d}'; vsh, ends, lsh = shapes(own)
-        woody(vsh, pts, rad, st, ends, torn_start=rad[at] * Cu['tornOfRadius'], only=(at, n - 1)); leaves(lsh, pts, rad, st, only=(at + 1, n - 1))
-        foot = pts[-1]; local = [pts[i] - foot for i in range(at, n)]; lr = rad[at:]; chord = local[0]; ln = chord.length
+        woody(vsh, pts, rad, st, ends, torn_start=rad[at] * Cu['tornOfRadius'], only=(at, n - 1))
+        foot = pts[-1]; local = [pts[i] - foot for i in range(at, n)]; chord = local[0]; ln = chord.length
+        lr = [r_ * max(1.0, 0.95 + 1.95 * st['twin']) for r_ in rad[at:]]  # as thick as it lies: with the strand wound round it
         x = (foot - c).dot(ax); side = 1.0 if x >= 0 else -1.0; half = w / 2
         on_deck = abs(x) < Cu['wayHalfM'] + Mv['wayMarginM'] or r.random() < Mv['outerOnPlanks']
         if on_deck:
@@ -464,6 +465,8 @@ def cut_stems(s, part, stems, c, ax, w, door):
         _, q, lo = best
         base = (DECK_Y + r.uniform(0, Mv['liftM'])) if on_deck else (WATER_Y - Mv['sunkOfRadius'] * st['r'])
         rest = Vector((rest.x, base - lo, rest.z)); under = DECK_Y if abs(x) < half else WATER_Y
+        # Its leaves are the stem's own; one that would lie under the planks is left out.
+        leaves(lsh, pts, rad, st, only=(at + 1, n - 1), keep=(lambda V, q=q, rest=rest, foot=foot: all((q @ (Vector(v) - foot)).y + rest.y >= DECK_Y for v in V)) if on_deck else None)
         drop = Vector((foot.x, min(foot.y, under + lr[-1]), foot.z)); share = clamp(math.sqrt(2 * max(0.0, foot.y - drop.y) / Mv['gravityMps2']) / fall_s, Mv['dropShare'][0], Mv['dropShare'][1])
         NODES[own] = {'node': f'fall-{k:02d}', 'pivot': foot.copy(), 'p': rest, 'q': q,
                       'moves': {'kind': 'fall', 'startShare': round(start, 3), 'dropShare': round(share, 3), 'from': [round(v, 4) for v in foot], 'drop': [round(v, 4) for v in drop]}}
@@ -481,8 +484,8 @@ def woody(vsh, pts, rad, st, ends, torn=0.0, torn_start=0.0, only=None):
             second.append(p_ + (e1 * math.cos(tw) + e2 * math.sin(tw)) * (rad[i] * (1 + st['twin']) * 0.95))
         tube(vsh, second[a:b + 1], [r_ * st['twin'] for r_ in rad[a:b + 1]], segs=max(5, st['segs'] - 3), tile=0.5, broken_end=torn * st['twin'], torn_start=torn_start * st['twin'], end_sh=ends)
 
-def leaves(lsh, pts, rad, st, only=None):
-    """The leaves of a stem: small, in ones and twos and threes, each on its own short stalk, folded along its rib; both faces are made. `only` names the first and last point of the length whose leaves are made."""
+def leaves(lsh, pts, rad, st, only=None, keep=None):
+    """The leaves of a stem: small, in ones and twos and threes, each on its own short stalk, folded along its rib; both faces are made. `only` names the first and last point of the length whose leaves are made; `keep` says of a leaf's corners whether it is made."""
     Cu = SH['curtain']
     if not st['leafy']: return
     r = rng_for(st['key'] + ':leaves'); run = 0.0; nxt = r.uniform(*Cu['leafEveryM'])
@@ -506,6 +509,7 @@ def leaves(lsh, pts, rad, st, only=None):
                 for j in range(k_ - 1): F += [[Rb + j, Lf + j, Lf + j + 1], [Rb + j, Lf + j + 1, Rb + j + 1], [Rb + j, Rb + j + 1, Rt + j + 1], [Rb + j, Rt + j + 1, Rt + j]]
                 C = [(0.0, 0.0, 0.0)] * len(V)
                 if only and not only[0] <= i <= only[1]: continue  # the same leaves on the whole stem and on its lengths
+                if keep and not keep(V): continue
                 lsh.tris(V, F, UV, C); lsh.tris(V, [f[::-1] for f in F], UV, C)
 
 LEAF_T = (0.22, 0.5, 0.78)
