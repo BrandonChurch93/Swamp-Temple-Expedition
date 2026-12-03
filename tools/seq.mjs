@@ -22,6 +22,9 @@
 //                   it enters are drawn and encoded as the preview would be, into out/work/seq/blockout-trial/, under the name
 //                   tools.seq.blockout.trialFile. It is no preview: it takes no number, and its record says what it lacks.
 //   --seconds-per-area <s>   for a trial; the number of the build is tools.seq.blockout.secondsPerArea
+//   --free-disk-gb <GB>      for a test: the figure the disk rule (work.freeDiskGb) is given in the place of the machine's own,
+//                   so that no test rests on the disk of the machine it runs on. The rule and its number stay; a preview
+//                   never takes it, and the record says where the figure came from.
 //
 // A frame is written as the drawing buffer gave it. Nothing is drawn on or across a frame: no label, no mark.
 import { execFileSync } from 'node:child_process';
@@ -29,13 +32,13 @@ import { mkdirSync, readFileSync, rmSync, statSync } from 'node:fs';
 import { relative, resolve } from 'node:path';
 import { runnerImport } from 'vite';
 import { readConfig, readFlags, rootPath } from './lib/config.mjs';
-import { checkFreeDisk, drawFrame, loadTake, openShowcase, recordOf, standInTake, writeOut } from './lib/capture.mjs';
+import { checkFreeDisk, drawFrame, freeDiskGb, loadTake, openShowcase, recordOf, standInTake, writeOut } from './lib/capture.mjs';
 import { HandsAtHead, mayKeep, mayRecord } from './lib/preset-core.mjs';
 import { roughCutNumbers } from './lib/animatic-core.mjs';
 import { measureFilm } from './lib/animatic-page.mjs';
 import { previewName } from './lib/cut-core.mjs';
-import { sha256OfFile } from './lib/record.mjs';
-import { blockoutPlan, encodeArgs, frameName, routeAreas, runOf, seqSettings, takeFaults, takeFormatOf, walkTakeOf, worldFaults } from './lib/seq-core.mjs';
+import { readToolState, sha256OfFile } from './lib/record.mjs';
+import { blockoutPlan, diskFigure, encodeArgs, frameName, routeAreas, runOf, seqSettings, takeFaults, takeFormatOf, walkTakeOf, worldFaults } from './lib/seq-core.mjs';
 
 // The address that asks the page for the world: the frame interface's own words (src/capture/interface.ts),
 // as `mode` is. The page names them itself in info().world.reachedBy, and the run is refused where they differ.
@@ -54,7 +57,6 @@ async function main() {
   const tier = typeof flags.tier === 'string' ? flags.tier : settings.tier;
   if (typeof config.tiers[tier] !== 'object') throw new Error(`--tier ${tier} is not a tier of tiers`);
   if (flags.blockout && tier !== settings.tier) throw new Error(`the preview of the blockout walk is drawn at the ${settings.tier} tier (tools.seq.tier)`);
-  checkFreeDisk(config);
 
   // The take, and the runs of frames to draw.
   let take; let runs; let plan = null; let walkFile = null; let walkList = null;
@@ -95,14 +97,21 @@ async function main() {
   const faults = takeFaults(take);
   if (faults.length) throw new Error(`the take is not one the frame interface reads: ${faults.join('; ')}`);
 
+  // The world is asked for by the walk's file, or by --scene with the page's own word for it.
+  if (flags.scene !== undefined && flags.scene !== WORLD.scene) throw new Error(`--scene takes ${WORLD.scene}: the scene a take is played in. Without it the page draws the heavy test scene. Example: npm run seq -- --scene ${WORLD.scene} --take <file> --from 0 --count 60`);
+
+  // The disk rule (work.freeDiskGb), asked once the flags and the take are read and nothing of them is refused, and
+  // before a folder is cleared, a page opened or a frame drawn. The figure is the machine's own unless a test hands one in.
+  const disk = diskFigure({ flag: flags['free-disk-gb'], need: config.work.freeDiskGb, preview: Boolean(flags.blockout) && !check && !trial });
+  if (disk.handed) console.log(`seq: NOTE: the disk rule was given ${disk.free} GB by --free-disk-gb, in the place of the machine's own figure; it needs ${disk.need} GB (work.freeDiskGb).`);
+  else { checkFreeDisk(config); disk.free = +freeDiskGb().toFixed(1); }
+
   const name = check ? 'blockout-check' : trial ? 'blockout-trial' : flags.blockout ? 'blockout' : typeof flags.name === 'string' ? flags.name.replace(/[^\w.-]+/g, '-') : `frames-${runs[0].from}-${runs[0].from + runs[0].count - 1}`;
   const outDir = rootPath(settings.folder, name);
   const framesDir = `${outDir}/frames`;
   rmSync(framesDir, { recursive: true, force: true });
   mkdirSync(framesDir, { recursive: true });
 
-  // The world is asked for by the walk's file, or by --scene with the page's own word for it.
-  if (flags.scene !== undefined && flags.scene !== WORLD.scene) throw new Error(`--scene takes ${WORLD.scene}: the scene a take is played in. Without it the page draws the heavy test scene. Example: npm run seq -- --scene ${WORLD.scene} --take <file> --from 0 --count 60`);
   const inWorld = Boolean(walkFile) || flags.scene === WORLD.scene;
   const query = inWorld ? WORLD : {};
   const session = await openShowcase({ mode: 'capture', width: settings.width, height: settings.height, tier, query });
@@ -148,7 +157,7 @@ async function main() {
         drawSeconds += drawn.seconds; place += 1;
       }
     }
-    record = recordOf(session, { tool: 'seq', tier, width: settings.width, height: settings.height, fps: settings.fps });
+    record = recordOf(session, { tool: 'seq', drawnBy: readToolState(), tier, width: settings.width, height: settings.height, fps: settings.fps });
   } catch (error) {
     // A take that was refused, by the page or at the door, leaves no folder of frames behind it, not even an empty one.
     // A take that brings a hand to the head at a later frame leaves none of the frames written before it.
@@ -160,6 +169,7 @@ async function main() {
     ...record, take: loaded, takeFile: typeof flags.take === 'string' ? flags.take : walkFile ? flags.walk : null,
     standInTake: !flags.take && !walkFile, worldAsked: inWorld ? { address: query } : null, walk: walkFile ? { list: walkList, address: query, world, notEntered: plan.notEntered } : null,
     check: check ? 'the first frame of each area the take enters was drawn and read back; no frame and no preview was written' : null,
+    disk: { neededGb: disk.need, freeGb: disk.free, figure: disk.handed ? 'handed in by --free-disk-gb, in the place of the machine\'s own' : 'the machine\'s own, read before the run' },
     runs, framesSeenTwice: plan && !check ? plan.shared : null, framesDrawn: frames.length, drawSeconds: +drawSeconds.toFixed(2),
     nothingDrawnAcross: 'each PNG is the drawing buffer of the page as it was read back; this tool draws nothing on a frame',
     frames,

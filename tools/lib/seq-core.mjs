@@ -175,6 +175,22 @@ export function blockoutPlan({ settings, areas, entries = null, takeFrames = nul
  * is given, so those frames of the take stand in both runs and are seen twice. Returns [{ unit, next, frames }];
  * empty where no frame is shared. Nothing is cut here: the tool says it, and the plan stays as step 7 has it.
  */
+/**
+ * The figure the disk rule (work.freeDiskGb) is held to. Without the flag it is the machine's own, read where the run
+ * starts. `--free-disk-gb <GB>` hands the check a figure in its place, so that a test never rests on the disk of the
+ * machine it runs on; the rule and its number stay as they are, and a figure under the number is refused in the same
+ * words. A preview never takes a figure that was handed in.
+ */
+export function diskFigure({ flag, need, preview = false }) {
+  if (typeof need !== 'number' || !(need > 0)) throw new Error('config/showcase.json is missing: work.freeDiskGb');
+  if (flag === undefined) return { handed: false, need, free: null };
+  if (preview) throw new Error('--free-disk-gb is not taken for a preview: a preview is drawn only where the free disk of the machine itself is read (work.freeDiskGb)');
+  const free = typeof flag === 'string' && flag.trim() !== '' ? Number(flag) : NaN;
+  if (!Number.isFinite(free) || free < 0) throw new Error('--free-disk-gb takes a number of GB that is not negative: the figure the disk rule is given in the place of the machine\'s own, for a test');
+  if (free < need) throw new Error(`Free disk is ${free.toFixed(1)} GB and a render needs ${need} GB (work.freeDiskGb). Nothing was drawn. The figure was handed in by --free-disk-gb.`);
+  return { handed: true, need, free };
+}
+
 export function sharedFrames(runs) {
   const out = [];
   for (let i = 0; i + 1 < runs.length; i += 1) {

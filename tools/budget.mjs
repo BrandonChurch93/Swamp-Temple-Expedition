@@ -14,6 +14,7 @@ import { relative, resolve } from 'node:path';
 import { readConfig, readFlags, rootPath } from './lib/config.mjs';
 import { drawFrame, loadTake, openShowcase, recordOf, standInTake, writeOut } from './lib/capture.mjs';
 import { mayKeep, mayRecord } from './lib/preset-core.mjs';
+import { readToolState } from './lib/record.mjs';
 
 const SIZES = [[1280, 720], [2720, 1530], [3840, 2160]];
 const TIERS = ['rough', 'preview', 'film'];
@@ -57,7 +58,7 @@ async function main() {
       const key = `${info.hashes.commit}${info.hashes.commitDirty ? '+changes' : ''}|${session.browser.version}|${hostname()}|frame ${frame}`;
       if (result.key === null) {
         result.key = key;
-        result.record = recordOf(session, {});
+        result.record = recordOf(session, { drawnBy: readToolState() });
         result.scene = info.scene;
         if (kept && kept.key === key) {
           result.measurements = kept.measurements ?? {};

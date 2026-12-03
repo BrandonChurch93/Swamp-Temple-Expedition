@@ -1,9 +1,13 @@
 // What `npm run seq` works out before a frame is drawn. Nothing is drawn here and no program is started.
-import { describe, expect, it } from 'vitest';
-import { readConfig } from '../../tools/lib/config.mjs';
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { join } from 'node:path';
+import { afterAll, describe, expect, it } from 'vitest';
+import { readConfig, rootPath } from '../../tools/lib/config.mjs';
+import { readToolState } from '../../tools/lib/record.mjs';
 import { roughCutNumbers } from '../../tools/lib/animatic-core.mjs';
 import { previewName } from '../../tools/lib/cut-core.mjs';
-import { blockoutPlan, encodeArgs, frameName, routeAreas, runOf, seqSettings, sharedFrames, takeFaults, takeFormatOf, walkTakeOf, worldFaults } from '../../tools/lib/seq-core.mjs';
+import { blockoutPlan, diskFigure, encodeArgs, frameName, routeAreas, runOf, seqSettings, sharedFrames, takeFaults, takeFormatOf, walkTakeOf, worldFaults } from '../../tools/lib/seq-core.mjs';
 
 const config = readConfig();
 const settings = seqSettings(config);
@@ -241,4 +245,97 @@ describe('the encoder of the preview', () => {
     expect(args.filter((a) => a === '-vf' || a === '-filter_complex' || a === '-filter:v').length).toBe(1);
     expect(args.join(' ')).not.toMatch(/drawtext|drawbox|drawgrid|overlay/);
   });
+});
+
+const hasDist = existsSync(rootPath('dist', 'index.html'));
+const notRun = hasDist ? '' : ' (NOT RUN here: dist/ is not built; make it with: npm run build)';
+describe('the disk rule of a run of frames', () => {
+  const need = config.work.freeDiskGb;
+  it('takes the machine\'s own figure, or one handed in for a test; a figure under the number is refused in the rule\'s words, and a preview takes none', () => {
+    expect(diskFigure({ flag: undefined, need })).toEqual({ handed: false, need, free: null });
+    expect(diskFigure({ flag: String(need), need })).toEqual({ handed: true, need, free: need });
+    expect(() => diskFigure({ flag: String(need - 0.5), need })).toThrow(new RegExp(`Free disk is ${(need - 0.5).toFixed(1)} GB and a render needs ${need} GB \\(work\\.freeDiskGb\\)\\. Nothing was drawn\\.`));
+    expect(() => diskFigure({ flag: String(need), need, preview: true })).toThrow(/not taken for a preview/);
+    expect(diskFigure({ flag: undefined, need, preview: true })).toEqual({ handed: false, need, free: null });
+    for (const flag of [true, '', 'much', '-1']) expect(() => diskFigure({ flag, need })).toThrow(/takes a number of GB that is not negative/);
+    expect(() => diskFigure({ flag: '1', need: undefined })).toThrow(/work\.freeDiskGb/);
+  });
+  it('stands in the command: where no figure is handed in, the machine\'s own disk is read by the capture\'s check, after the refusals in words and before a folder is cleared', () => {
+    const tool = readFileSync(rootPath('tools', 'seq.mjs'), 'utf8');
+    const rule = tool.indexOf('else { checkFreeDisk(config);');
+    expect(rule).toBeGreaterThan(-1);
+    expect(tool.match(/checkFreeDisk\(/g)).toHaveLength(1);
+    expect(rule).toBeGreaterThan(tool.indexOf('const faults = takeFaults(take);'));
+    expect(rule).toBeLessThan(tool.indexOf('rmSync(framesDir'));
+    expect(rule).toBeLessThan(tool.indexOf('await openShowcase('));
+  });
+});
+
+describe('npm run seq -- --blockout --walk <file> --check, on the built page', () => {
+  const scratch = rootPath('out', 'work', 'scratch', 'seq-test');
+  afterAll(() => rmSync(scratch, { recursive: true, force: true }));
+  const seq = (flags) => spawnSync(process.execPath, [rootPath('tools', 'seq.mjs'), ...flags], { cwd: rootPath(), encoding: 'utf8' });
+  // A run that reaches the page is handed the figure of the disk rule, so that it does not rest on the disk of the
+  // machine the test runs on. A run that is refused in words before it is given none: it never comes to the rule.
+  const enoughDisk = ['--free-disk-gb', String(config.work.freeDiskGb)];
+  // A take file made by code, as the walk writes one: the walker stands at the start, the hands apart, for as long as
+  // one area is given in the preview (a check plans the area's whole run and draws its first frame).
+  const frames = settings.fps * config.tools.seq.blockout.secondsPerArea;
+  const still = { tick: 0, head: { p: [0, 1.65, 0], q: [0, 0, 0, 1] }, hands: { main: { p: [0.22, 1.35, -0.3], q: [0, 0, 0, 1] }, other: { p: [-0.22, 1.35, -0.3], q: [0, 0, 0, 1] } }, grip: { main: false, other: false }, move: { forward: 0, right: 0, run: false }, turnDeg: 0 };
+  const fileOf = (format) => ({ record: { tool: 'walk' }, format, list: 'made by tests/tools/seq.test.mjs', take: { preset: 'start', seed: config.seed, inputs: [still], frames }, areas: [{ unit: areas[0].unit, tick: 0 }] });
+
+  it.skipIf(!hasDist)(`reads a take file of the walk's format, has the page play it in the world, and says in which row of the table the page's walker stands; it writes no frame${notRun}`, async () => {
+    const { TAKE_FORMAT } = await import('../../src/walk/play.ts');
+    mkdirSync(scratch, { recursive: true });
+    const file = join(scratch, 'stands.take.json');
+    writeFileSync(file, `${JSON.stringify(fileOf(TAKE_FORMAT))}\n`);
+    const folder = rootPath(settings.folder, 'blockout-check');
+    rmSync(folder, { recursive: true, force: true });
+    const done = seq(['--blockout', '--walk', file, '--check', ...enoughDisk]);
+    expect(existsSync(join(folder, 'frames'))).toBe(false);
+    if (done.status === 0) {
+      // A floor lies under the start: the page took the take whole and drew the first frame of the one area.
+      expect(done.stdout).toMatch(new RegExp(`took the take: 1 of 1 inputs handled, ${frames} frames, scene "world", preset start, built`));
+      expect(done.stdout).toMatch(new RegExp(`CHECK: the file is read and the page plays its take; the first frame of 1 areas was drawn \\(${areas[0].unit} at frame 0: the page at tick 0, its walker in the table's row \\S+\\)\\. No frame and no preview is written\\.`));
+      const record = JSON.parse(readFileSync(join(folder, 'record.json'), 'utf8'));
+      expect(record.check).toMatch(/no frame and no preview was written/);
+      expect(record.framesDrawn).toBe(1);
+      // The record names the tool's own working copy beside the page's build.
+      expect(record.drawnBy).toEqual(readToolState());
+      expect(record.walk.notEntered).toEqual(areas.slice(1).map((a) => a.unit));
+    } else {
+      // No floor under the start on this tree: one line of why, and no record of a check that was not made.
+      expect(done.stderr).toMatch(/the preset "start" is not built/);
+      expect(existsSync(join(folder, 'record.json'))).toBe(false);
+    }
+  }, 120000);
+
+  it.skipIf(!hasDist)(`refuses the whole preview of a take that enters one area only, and a file of another format name, each in words and with a code that is not 0${notRun}`, async () => {
+    const { TAKE_FORMAT } = await import('../../src/walk/play.ts');
+    mkdirSync(scratch, { recursive: true });
+    const part = join(scratch, 'part.take.json');
+    writeFileSync(part, `${JSON.stringify(fileOf(TAKE_FORMAT))}\n`);
+    const whole = seq(['--blockout', '--walk', part, '--number', '00']);
+    expect(whole.status).not.toBe(0);
+    expect(whole.stderr).toMatch(new RegExp(`names no first tick for: ${areas.slice(1).map((a) => a.unit).join(', ')}`));
+    const other = join(scratch, 'other.take.json');
+    writeFileSync(other, `${JSON.stringify(fileOf(`${TAKE_FORMAT}-of-another-day`))}\n`);
+    // Neither run is handed a figure of the disk: each is refused before the rule is asked.
+    const refused = seq(['--blockout', '--walk', other, '--check']);
+    expect(refused.status).not.toBe(0);
+    expect(refused.stderr).toContain(`${TAKE_FORMAT}-of-another-day`);
+    expect(refused.stderr).toContain(TAKE_FORMAT);
+    // The disk rule holds on any machine: a figure under its number refuses the run in the rule's words, one line,
+    // before a page is opened; and a preview takes no figure that was handed in.
+    const folder = rootPath(settings.folder, 'blockout-check');
+    rmSync(folder, { recursive: true, force: true });
+    const short = seq(['--blockout', '--walk', part, '--check', '--free-disk-gb', String(config.work.freeDiskGb / 2)]);
+    expect(short.status).not.toBe(0);
+    expect(short.stderr.trim().split('\n')).toHaveLength(1);
+    expect(short.stderr).toContain(`Free disk is ${(config.work.freeDiskGb / 2).toFixed(1)} GB and a render needs ${config.work.freeDiskGb} GB (work.freeDiskGb). Nothing was drawn.`);
+    expect(existsSync(folder)).toBe(false);
+    const preview = seq(['--blockout', '--number', '00', ...enoughDisk]);
+    expect(preview.status).not.toBe(0);
+    expect(preview.stderr).toMatch(/--free-disk-gb is not taken for a preview/);
+  }, 120000);
 });
