@@ -258,6 +258,21 @@
     0.075
    ],
    "yawDeg": -4.0
+  },
+  {
+   "name": "webMuscle",
+   "note": "The muscle on the back between the thumb's first bone and the forefinger's: a mound in the open hand, the full flesh over the web when the hand shuts.",
+   "at": [
+    -0.19,
+    0.27,
+    0.01
+   ],
+   "radii": [
+    0.055,
+    0.13,
+    0.055
+   ],
+   "yawDeg": 22.0
   }
  ],
  "knuckle": {
