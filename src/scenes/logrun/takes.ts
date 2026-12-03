@@ -11,7 +11,7 @@ import { buildWalkTable } from '../../walk/table.ts';
 import type { ActRow, WalkTable } from '../../walk/types.ts';
 import type { Reach as SceneReach, ReachOf } from '../reach.ts';
 import { lowered, sunkAtMake, sunkAtTick } from '../escape/sinking.ts';
-import { areaOf, boxBetween, creatureWords, kept, drawThings, follow, groundOf, grown, methodOf, partId, reachMarginM, report, slotAt, thingActs, thingsNamed, thingsOf, walkShape, withMet, type Mechanism, type OwnPart, type Reach, type Seen, type Thing } from './blockout.ts';
+import { areaOf, boxBetween, creatureWords, kept, drawThings, follow, groundOf, grown, methodIn, partId, reachMarginM, report, slotAt, thingActs, thingsNamed, thingsOf, walkShape, withMet, type Mechanism, type OwnPart, type Reach, type Seen, type Thing } from './blockout.ts';
 import { BY_DANGER, BY_WALKER } from './words.ts';
 
 /** The words of the acts of gripping, which src/hands/ reports: the ruling's own list, point 1. */
@@ -189,7 +189,7 @@ export function wallParts(world: World, unit: string): WallPart[] {
   if (!walls) {
     const held = heldOf(world.sources, world.table, unit).parts;
     walls = takesOf(world.sources, world.table, unit).filter((t) => t.gone).flatMap((take) => take.parts).filter((p) => held.includes(p.part)).flatMap((p) =>
-      toTheWalls(p.name, walkShape(p.solid), world.ground.solids).map((m): WallPart => ({ of: p.part, own: { part: partId(unit, m.id), name: m.id, method: methodOf(p.solid) }, shape: m.shape })));
+      toTheWalls(p.name, walkShape(p.solid), world.ground.solids).map((m): WallPart => ({ of: p.part, own: { part: partId(unit, m.id), name: m.id, method: methodIn(world.sources, world.table, unit, p.part) }, shape: m.shape })));
     known.set(unit, walls);
   }
   return walls;

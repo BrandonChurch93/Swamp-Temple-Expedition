@@ -12,6 +12,7 @@
 // Through each strike of the spider its body and its eyes stay in his frame (the lead's note of Dec 3, 2026, 10:04 AM MT).
 import { resolve } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
+import { SPIDER } from '../creatures/spider/rig.ts';
 import { boarding } from '../scenes/escape/system.ts';
 import { gapPoint, shutRows } from '../scenes/gate/system.ts';
 import type { WorldState } from '../walk/contract.ts';
@@ -20,9 +21,11 @@ import { TAKE_FORMAT } from '../walk/play.ts';
 import { movingOf } from '../walk/state.ts';
 import { motionWatch, skinWatch, touchWatch, type SkinRow } from './checks.ts';
 import { buildOf } from './numbers.ts';
+import { clearOf } from './performer.ts';
 import { skinRowsOf, worldOf } from './perform-node.ts';
 import { perform, type Performed } from './take.ts';
 import { inFrame, viewWatch } from './view.ts';
+import { stopNearM } from './whole.ts';
 
 const root = resolve(import.meta.dirname, '..', '..');
 const world = worldOf(root);
@@ -50,6 +53,19 @@ const gapBefore = gapPoint(world.sources, world.sources.config.walk.bodyWidthM);
 const toGap = { ticks: 0, mostOffM: 0, came: false, side: 0 };
 /** On the boat as it is carried off: the ticks he is on its floor, how far from its middle he stands at the last, and the ticks his inputs ask a step after he has come to stand there. */
 const onBoat = { ticks: 0, lastOffM: Infinity, stood: false, stepsAfter: 0 };
+/**
+ * The stops the layout gives the walker on the way in (`stop_s` at a point of an area's path, every area of the
+ * table but its last, which is the way out), each with the ticks his feet stand by its point while the table
+ * stands in none of the last area's states, as the states of the take give them: by, as the performer has it,
+ * is within a reach and a stand-off of the point, with the body's width.
+ */
+const wayOut = new Set(world.table.areas[world.table.areas.length - 1].states.map((row) => row.id));
+const stopsIn = world.table.areas.slice(0, -1).flatMap((area) => (world.sources.layout.areas.find((a) => a.unit === area.unit)?.path ?? [])
+  .map((point) => ({ area: area.area, at: point.p, seconds: (point as { stop_s?: number }).stop_s ?? 0, byTicks: 0 }))
+  .filter((stop) => stop.seconds > 0));
+const stopNear = stopNearM(world, n);
+/** Where each hand stood at each tick of the way in, as the states of the take have them: the tick, then the main hand's point and the other's. */
+const handsIn: number[] = [];
 
 beforeAll(() => {
   const halfM = Math.hypot(gapInside[0] - gapMiddle[0], gapInside[2] - gapMiddle[2]);
@@ -58,6 +74,8 @@ beforeAll(() => {
   const carried = boarding(world.sources, world.table).carried;
   run = perform(world, n.wholeTake, world.sources.config.seed, (was, inputs, state) => {
     watch.see(was, inputs, state); view.see(was, inputs, state); touch.see(was, inputs, state); skin.see(was, inputs, state);
+    if (!wayOut.has(state.walker.table.at)) handsIn.push(state.tick, ...state.walker.hands.main.p, ...state.walker.hands.other.p);
+    if (!wayOut.has(state.walker.table.at)) for (const stop of stopsIn) if (Math.hypot(state.walker.feet[0] - stop.at[0], state.walker.feet[2] - stop.at[2]) <= stopNear) stop.byTicks += 1;
     if (carried.includes(state.walker.table.at)) {
       const floor = movingOf(world, state).flatMap((m) => m.moving.floors).find((f) => inside(f.shape, state.walker.feet[0], state.walker.feet[2]));
       if (floor) {
@@ -123,6 +141,22 @@ describe('the first whole take', () => {
     expect(run.performer.inputs.length % 2).toBe(0);
   });
 
+  it('holds the stops the layout gives the walker on the way in: by his own count he holds each as long as the layout says, and none of the layout\'s is left out', () => {
+    const held = run.told?.stops ?? [];
+    for (const stop of held) console.log(`a stop of the way at [${stop.at.join(', ')}]: ${stop.seconds} s in the layout, ${stop.heldSeconds.toFixed(1)} s held.`);
+    expect(stopsIn.length).toBeGreaterThan(0);
+    expect(held.map((stop) => [stop.at, stop.seconds])).toEqual(stopsIn.map((stop) => [stop.at, stop.seconds]));
+    expect(held.filter((stop) => stop.heldSeconds < stop.seconds)).toEqual([]);
+  });
+
+  it('stays by each stop of the way in as long as the layout says: his feet stand by its point, as the states of the take have them, for no less than its seconds (the stops of the area where the spider is fought are held by the fight, wherever it takes him, and are not counted here)', () => {
+    const fought = (world.sources.config.creatures[SPIDER] as { area?: string }).area;
+    const dt = run.performer.dt;
+    const short = stopsIn.filter((stop) => stop.area !== fought && stop.byTicks * dt < stop.seconds);
+    expect(stopsIn.some((stop) => stop.area !== fought)).toBe(true);
+    expect(short.map((stop) => `[${stop.at.join(', ')}]: ${(stop.byTicks * dt).toFixed(1)} s of ${stop.seconds} s`)).toEqual([]);
+  });
+
   it('has each thing in view as he takes it: at the tick a hand takes a thing, its grip stands inside the frame drawn from his head', () => {
     // The things the outline takes from the world, each once at the least: the take picks up no fewer.
     const taken = new Set(world.table.areas.flatMap((a) => a.outline ?? []).map((a) => a.thing).filter((t): t is string => t !== undefined && world.table.tools.some((tool) => tool.id === t)));
@@ -167,6 +201,29 @@ describe('the first whole take', () => {
   // The lead's word of Dec 3, 2026, 11:58 AM MT: the take's count of touchings reads the layout's rough solids; a
   // dressed creature's skin is measured by the creatures' own function, and a take in which one touches him fails.
   // Where this tree has no such measure the test is passed over, and shows as passed over: it never says clear.
+  it('brings a hand back clear of the solid it reached into (addendum 009, rule 7: the hand\'s way up at the deep pool\'s kerb): once a hand that gripped a thing within a solid has left that solid by performer.build.clearHandsM, it stays that clear of it for the rest of the way in', () => {
+    const within = touch.touchings.filter((t) => t.act !== null && t.thingWithin);
+    expect(within.length).toBeGreaterThan(0);
+    for (const t of within) {
+      const shape = world.ground.solids.find((solid) => solid.id === t.solid)?.shape;
+      expect(shape).toBeDefined();
+      if (!shape) continue;
+      let left = false;
+      let least = Infinity;
+      let at = -1;
+      for (let i = 0; i < handsIn.length; i += 7) {
+        if (handsIn[i] < t.from + t.ticks) continue;
+        const from = i + (t.hand === 'main' ? 1 : 4);
+        const gap = clearOf(shape, [handsIn[from], handsIn[from + 1], handsIn[from + 2]]);
+        if (!left) { left = gap >= n.clearHandsM; continue; }
+        if (gap < least) { least = gap; at = handsIn[i]; }
+      }
+      console.info(`the whole take: after \`${t.act}\` the ${t.hand} hand stays ${least.toFixed(3)} m clear of \`${t.solid}\` at the least (tick ${at}) on the rest of the way in.`);
+      expect(left).toBe(true);
+      expect(least).toBeGreaterThanOrEqual(n.clearHandsM);
+    }
+  });
+
   it.skipIf(!skin.measured)('is touched by no dressed creature: at every tick the skin of each, as its rig poses it, stands clear of his body', () => {
     for (const line of skin.lines()) console.info(`the whole take: ${line}`);
     expect(skin.faults()).toEqual([]);

@@ -36,6 +36,10 @@
     "desktopHandDownMNote": "On a desktop, how far below the eyes a hand is held, in metres: in the lower part of the view, where a held thing is seen and hides little. It is where every reach of a desktop hand starts, not the rest alone: set to 0.15 by the lead's ruling of 10:04 AM MT, Dec 3, 2026, it made four tests of the walk, the hands, the performer and the near half red (MEASURED, 10:31 AM MT), and it is back at 0.3 by the lead's ruling of 10:52 AM MT, Dec 3, 2026. Where a hand rests gets keys of its own.",
     "desktopHandNearM": 0.3,
     "desktopHandNearMNote": "On a desktop, how far ahead of the walker a hand rests, in metres, and the nearest the wheel draws it. It is the near end of every reach of a desktop hand, not the rest alone: set to 0.45 by the lead's ruling of 10:04 AM MT, Dec 3, 2026, it made four tests of the walk, the hands, the performer and the near half red (MEASURED, 10:31 AM MT), and it is back at 0.3 by the lead's ruling of 10:52 AM MT, Dec 3, 2026. Where a hand rests gets keys of its own.",
+    "desktopHandRestDownM": 0.15,
+    "desktopHandRestDownMNote": "On a desktop, how far below the eyes a hand lies that the mouse and the wheel have not moved, in metres: at the lower edge of the view, so that a walker who looks straight ahead sees both hands (the lead's ruling of 10:04 AM MT, Dec 3, 2026, which named 0.15). A key of the rest alone, by the lead's ruling of 10:52 AM MT, Dec 3, 2026: no reach starts here, and the walk, the performer's take, the set-back lists and the hands' words do not read it.",
+    "desktopHandRestNearM": 0.45,
+    "desktopHandRestNearMNote": "On a desktop, how far ahead of the head a hand lies that the mouse and the wheel have not moved, in metres, along the way the head looks: far enough out to be seen whole at the lower edge of the view (the lead's ruling of 10:04 AM MT, Dec 3, 2026, which named 0.45). A key of the rest alone, by the lead's ruling of 10:52 AM MT, Dec 3, 2026: no reach starts here, and the walk, the performer's take, the set-back lists and the hands' words do not read it.",
     "desktopHandFarM": 0.75,
     "desktopHandFarMNote": "On a desktop, the farthest the wheel reaches a hand out ahead of the walker, in metres: about the length of an arm.",
     "desktopHandWheelStepM": 0.05,
@@ -806,8 +810,8 @@
       "beside": "S02",
       "state": {
         "preset": "setback.boardwalk.end",
-        "tick": 348,
-        "note": "The same state as views.boardwalk.look.state, whose note says how the preset and the tick 348 were found (the lead's ruling of 10:04 AM MT and word of 10:12 AM MT, Dec 3, 2026): one tick fixes the state of the world for both stills. From the camera of S02, at that tick, 20,569 pixels of a 1280x720 still are the stand-in alligator's own (measured 10:19 AM MT, Dec 3, 2026)."
+        "tick": 479,
+        "note": "The same state as views.boardwalk.look.state, whose note says how the preset and the tick were found (the lead's rulings of 10:04 AM MT and of 3:06 PM MT, Dec 3, 2026): one tick fixes the state of the world for both stills. tests/creatures/alligator-judged.test.ts holds the tick and prints the share of the built alligator's skin that shows from the camera of S02 at it. Until 3:06 PM MT, Dec 3, 2026 the tick was 348, at which 20,569 pixels of a 1280x720 still from the camera of S02 were the stand-in alligator's own (measured 10:19 AM MT, Dec 3, 2026)."
       }
     },
     "boardwalk.look": {
@@ -816,8 +820,8 @@
       "beside": "LOOK",
       "state": {
         "preset": "setback.boardwalk.end",
-        "tick": 348,
-        "note": "The state the still of this view is drawn in, the state LOOK shows (the lead's ruling of 10:04 AM MT and word of 10:12 AM MT, Dec 3, 2026): the world made anew from the preset, with the config's seed and no inputs, at this tick after it. The preset is the set-back point at the boardwalk's broken end: the vine curtain is cut and its pieces have come to rest (curtain.cut true, fallenTicks past the fall), the walker stands at the broken end, and the alligator glides on its line (scenes_near_builder read the same off LOOK at 10:08 AM MT, Dec 3). The tick is 348, found by code at 10:19 AM MT, Dec 3, 2026 on the page of agent/core: of the even ticks 0 to 960 (the walker's 8 s stop) it is the one at which most pixels of a 1280x720 still from the camera of LOOK are the alligator's own (15,730, the stand-in alligator; none before tick 290 and none from tick 400, where it has gone under). It is to be found again when the built alligator stands in its place. boardwalk.test carries the same state: one tick fixes the state of the world for both stills."
+        "tick": 479,
+        "note": "The state the still of this view is drawn in, the state LOOK shows (the lead's ruling of 10:04 AM MT and word of 10:12 AM MT, Dec 3, 2026): the world made anew from the preset, with the config's seed and no inputs, at this tick after it. The preset is the set-back point at the boardwalk's broken end: the vine curtain is cut and its pieces have come to rest (curtain.cut true, fallenTicks past the fall), the walker stands at the broken end, and the alligator glides on its line (scenes_near_builder read the same off LOOK at 10:08 AM MT, Dec 3). The tick is 479 (the lead's ruling of 3:06 PM MT, Dec 3, 2026, on kit/07-QUALITY-BAR.md, Judged views; changed from 348 by creatures_builder on that word): the last tick of the walker's 8 s stop at the broken end, which is world/layout.json's (the stop_s of the path point the preset puts him on, by clock.tickHz: ticks 0 to 479 after the preset; walk_builder, 3:09 PM MT, Dec 3, 2026). The built alligator lies afloat with every dry point of it right of the deck from both cameras from tick 467 to tick 493 after the preset (with creatures.alligator.build.underAfterPassM), and of the ticks that lie in that row and in the stop this is the one at which the largest share of its skin's points shows from the camera of LOOK: the share rises with every tick as its tail comes out from behind the deck. tests/creatures/alligator-judged.test.ts holds all three and prints the shares; it is to be run again when the body handed in or the layout changes. Before it the tick was 348, found by code at 10:19 AM MT, Dec 3, 2026 on the page of agent/core with the stand-in alligator: of the even ticks 0 to 960 the one at which most pixels of a 1280x720 still from the camera of LOOK were the stand-in's own (15,730); the built alligator of the 1:43 PM MT ruling has not yet passed the deck's end at that tick. boardwalk.test carries the same state: one tick fixes the state of the world for both stills."
       },
       "note": "The look-sample view: the look-sample unit seen from the camera of the key LOOK, judged beside LOOK. It is taken at the same tick as boardwalk.test: one tick fixes the state of the world for both stills. The walker's hands and tools are not drawn in them. The carried light is placed for each still at that still's own camera: where it rides on a walker standing at the camera's place in plan. The builder records the tick and the place of the light in kit/PROGRESS.md. A still's take need not be the film's take. The state of the world at that tick: the vine curtain is cut and its pieces lie on the planks, and the tick lies within the walker's 8 s stop at the broken end, where the alligator, on its line, has passed the deck's end and glides off to the right of the deck; the builder picks the tick, through both cameras, at which most of the alligator shows from the camera of LOOK. Full text: kit/07-QUALITY-BAR.md, Judged views. The manager's call (Dec 2, 2026)."
     },
@@ -1558,7 +1562,24 @@
       "wordsNearLeastM": 0.4,
       "wordsNearLeastMNote": "The least distance a line of words at the shut way stands from the walker's eyes: nearer than messages.readDistanceM its letters shrink with its distance, so that it is as large in his view as at that distance, and it never stands nearer than this (the lead's ruling of Dec 3, 2026, 9:26 AM MT). The build's starting number, set in Phase 2 (addendum 005, rule 23), free to tune.",
       "wordsMoveMps": 3.0,
-      "wordsMoveMpsNote": "The bound on the speed of a line of words at the shut way: a line that is moved goes no faster than this, with no jump from one tick to the next (the lead's ruling of Dec 3, 2026, 9:26 AM MT). Above walk.runSpeedMps, so that a line stays before a walker who runs at the solid. The build's starting number, set in Phase 2 (addendum 005, rule 23), free to tune."
+      "wordsMoveMpsNote": "The bound on the speed of a line of words at the shut way: a line that is moved goes no faster than this, with no jump from one tick to the next (the lead's ruling of Dec 3, 2026, 9:26 AM MT). Above walk.runSpeedMps, so that a line stays before a walker who runs at the solid. The build's starting number, set in Phase 2 (addendum 005, rule 23), free to tune.",
+      "models": {
+        "handRight": "models/hands/hand-right.glb",
+        "handLeft": "models/hands/hand-left.glb"
+      },
+      "modelsNote": "The files of the walker's built hands, each as a path under the folder the build copies into the site: one skin over a skeleton for each hand, the left one the right one mirrored, written by a Blender script on its bake branch (src/hands/model.json names the branch and its commit; the lead's rulings of Dec 3, 2026, 9:07 and 9:12 AM MT). Added by the hands' builder with the hand-in of the files; the build's starting names (addendum 005, rule 23).",
+      "toolModels": {
+        "blade": "models/hands/machete.glb",
+        "sheath": "models/hands/sheath.glb",
+        "light": "models/hands/lantern.glb"
+      },
+      "toolModelsNote": "The files of the built things the hands hold, each as a path under the folder the build copies into the site: the blade on its grip (hands.build.bladeThing), the sheath it rides in, and the light (hands.build.lightThing) with its flame as a node of its own. Written by a Blender script on its bake branch (src/hands/model.json names the branch and its commit; the lead's word of Dec 3, 2026, 2:50 PM MT), with their colour sheets and the folder's table beside them. Each file stands in its own frame as src/hands/things.json says it; the boxes hands.build.macheteBladeM, macheteGripM, lanternBodyM and sheathM stay what the walk measures with. The build's starting names, set in Phase 2 (addendum 005, rule 23).",
+      "gripCurl01": {
+        "blade": 1,
+        "light": 1,
+        "plain": 0.35
+      },
+      "gripCurl01Note": "How far a hand is shut on a thing of each kind it holds, from 0 (open) to 1 (shut round a grip of hands.build.macheteGripM, as the hand's file has it): the grip of the blade, the ring of the light, and a plain thing that is wider than a hand and lies in it. The code of src/hands/ sets every bone of the hand between its open and its shut turn by this share at every tick (the lead's ruling of Dec 3, 2026, 9:12 AM MT). The build's starting number (addendum 005, rule 23), free to tune."
     },
     "bothHandsFree": "For the moments both hands are wanted, such as turning the stone disc, the machete goes in its sheath and the lantern on its belt hook. The stone disc is carried in two hands, and the machete is needed twice on the way to the gate: at the thick vines on the causeway and at the vines on the door. The walker sets the disc down within reach, on the stone, while the machete works, and picks it up again. The performer does it this way in the film (the manager's call (Dec 2, 2026)).",
     "look": "What the walker's own hands and arms look like is not settled by any picture. The planner's call (Dec 1, 2026): plain bare hands in the look of the pictures' period, no gloves unless a picture shows them, until Brandon says otherwise: the hands are among the things he checks at Review stop 1, with no question of their own.",
@@ -1649,13 +1670,13 @@
         "note": "The spider's own numbers (src/creatures/spider/), each the build's starting number, set in Phase 2 where the kit leaves the number to the builder (addendum 005, rule 23): its grey rig, its gait and the lengths and reaches of its actions. Each key carries its unit in its name and a note beside it.",
         "legSpanM": 2.6,
         "legSpanMNote": "The span of the spider across its planted feet, in metres. world/layout.json gives it only in the words of the note of its solid (about 2.6, read from picture 08), so it stands here as a number. The build's starting number (addendum 005, rule 23), free to tune.",
-        "legAnglesDegrees": [38, 72, 108, 142],
+        "legAnglesDegrees": [38, 72, 108, 128],
         "legAnglesDegreesNote": "Where the four legs of a side stand around the body, in degrees from straight ahead. The build's starting number (addendum 005, rule 23), free to tune.",
         "hipRadiusM": 0.35,
         "hipRadiusMNote": "How far from the middle of the body a hip sits, in metres. The build's starting number (addendum 005, rule 23), free to tune.",
-        "upperLegM": 0.8,
+        "upperLegM": 0.65,
         "upperLegMNote": "The length of the upper bone of a leg, in metres. The build's starting number (addendum 005, rule 23), free to tune.",
-        "lowerLegM": 1.1,
+        "lowerLegM": 0.9,
         "lowerLegMNote": "The length of the lower bone of a leg, in metres. The build's starting number (addendum 005, rule 23), free to tune.",
         "legThickM": 0.08,
         "legThickMNote": "How thick the grey box of a leg bone is, in metres. The build's starting number (addendum 005, rule 23), free to tune.",
@@ -1707,7 +1728,7 @@
         "strikeOutSecondsNote": "The seconds of the strike's way out: the snap. The build's starting number (addendum 005, rule 23), free to tune.",
         "strikeHoldSeconds": 0.08,
         "strikeHoldSecondsNote": "The seconds the strike holds at its far end: the hard stop. The build's starting number (addendum 005, rule 23), free to tune.",
-        "strikeLungeM": 0.7,
+        "strikeLungeM": 0.4,
         "strikeLungeMNote": "How far the body lunges at the walker in a strike, in metres; its planted feet stay where they are. The build's starting number (addendum 005, rule 23), free to tune.",
         "strikePitchDegrees": -8,
         "strikePitchDegreesNote": "The tip of the body at the far end of a strike, in degrees: the front down. The build's starting number (addendum 005, rule 23), free to tune.",
@@ -1723,7 +1744,7 @@
         "hitSwingMpsNote": "How fast the hand that holds the machete has to move for a hit, in metres a second: a swing, and not a hand that only comes near. The build's starting number (addendum 005, rule 23), free to tune.",
         "hurtSeconds": 0.4,
         "hurtSecondsNote": "The seconds the spider buckles at a hit. The build's starting number (addendum 005, rule 23), free to tune.",
-        "hurtBackM": 0.25,
+        "hurtBackM": 0.22,
         "hurtBackMNote": "How far the body is knocked back at a hit, in metres. The build's starting number (addendum 005, rule 23), free to tune.",
         "hurtPitchDegrees": 12,
         "hurtPitchDegreesNote": "How far the body buckles at a hit, in degrees. The build's starting number (addendum 005, rule 23), free to tune.",
@@ -1810,8 +1831,8 @@
         "eyeMNote": "The size of the grey box of one eye bump on the head, in metres. The build's starting number (addendum 005, rule 23), free to tune.",
         "model": "models/alligator/alligator.glb",
         "modelNote": "The file of the alligator's built body, as a path under the folder the build copies into the site: a body in parts on pivots, written by a Blender script on its bake branch (src/creatures/alligator/model.json is its record). A text, not a number; it stands here, as a key of its own with its note, the way the build's starting number (addendum 005, rule 23) does, so that no code names the file.",
-        "underAfterPassM": 1.5,
-        "underAfterPassMNote": "How far past the broken end of the boardwalk it glides before it starts to slide under, in metres. The build's starting number (addendum 005, rule 23), free to tune.",
+        "underAfterPassM": 5.5,
+        "underAfterPassMNote": "How far past the broken end of the boardwalk it glides before it starts to slide under, in metres. The build's starting number (addendum 005, rule 23), free to tune. Tuned on the lead's word of Dec 3, 2026, 1:43 PM MT, between 5.5 and 6.3: far enough that it lies afloat to the right of the deck, clear of the planks from the cameras of LOOK and of S02, before it slides under, and short of the end of its line, so that it is still gliding as it goes down (tests/creatures/alligator-judged.test.ts).",
         "underDepthM": 0.8,
         "underDepthMNote": "How far below its gliding height it lies when it has slid under, in metres. The build's starting number (addendum 005, rule 23), free to tune.",
         "eyesDepthM": 0.1,

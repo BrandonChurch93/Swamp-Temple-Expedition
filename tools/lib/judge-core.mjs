@@ -2,7 +2,29 @@
 // a pack is named, and where a kept file may go. Every name and number is read from the config.
 
 /** Whether a view stands beside no picture. */
-const besideNone = (view) => !view.beside || String(view.beside).toLowerCase() === 'none';
+export const besideNone = (view) => !view.beside || String(view.beside).toLowerCase() === 'none';
+
+/**
+ * What a still's own record says of the still, for the record of `npm run compare`: the view it is of and the state
+ * of the world it was drawn in (`views.<view>.state`; tools/still.mjs writes both as `view`). `record` is the JSON
+ * that lies beside the still, or null; `sha256` is the still's own. A record that names another file's sha256 is
+ * not this still's record and says nothing of it. Returns { standIn, says, still }: standIn true or false only where
+ * the record says so in `drawn.standIn`, and null where nothing is known (no record, another file's record, or a
+ * record without that word: a still is never taken for "no stand-in" by silence); `says` is the line that tells
+ * which; still { view, state: { preset, tick } | null, tick } or null.
+ */
+export function stillSays(record, sha256) {
+  if (!record || typeof record !== 'object') return { standIn: null, says: 'UNKNOWN: no record of the still lies beside it', still: null };
+  if (typeof record.sha256 === 'string' && record.sha256 !== sha256) return { standIn: null, says: 'UNKNOWN: the record beside the still names another file (another sha256)', still: null };
+  const state = record.view?.state;
+  const whole = state && typeof state.preset === 'string' && Number.isInteger(state.tick);
+  const standIn = typeof record.drawn?.standIn === 'boolean' ? record.drawn.standIn : null;
+  return {
+    standIn,
+    says: standIn === null ? 'UNKNOWN: the record beside the still does not say whether it is a stand-in (no drawn.standIn)' : (standIn ? 'the still is a stand-in, by its own record' : 'the still is no stand-in, by its own record'),
+    still: { view: record.view?.id ?? record.drawn?.view ?? null, state: whole ? { preset: state.preset, tick: state.tick } : null, tick: Number.isInteger(record.drawn?.tick) ? record.drawn.tick : null },
+  };
+}
 
 /**
  * What `npm run compare` puts beside the still of a view (kit/07-QUALITY-BAR.md, Judged views; kit/05, the row of
