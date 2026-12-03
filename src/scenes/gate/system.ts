@@ -1,7 +1,8 @@
 // The gate for the walk (src/walk/HANDING-IN.md): its floors, solids, waters and places from world/layout.json,
 // the vines over the door that are cut, and the stone disc, the socket and the round door (src/walk/WALK.md,
 // area 4; kit/02-SUBJECT.md, Mechanisms). The scene reports `cut`, `fit` and `turn`; the hands report the acts
-// of gripping (the lead's ruling of Dec 3, 2026, 2:43 AM MT). Everything stands as the table's state says and
+// of gripping (the lead's ruling of Dec 3, 2026, 2:43 AM MT). Hands that let go of the disc in its socket before
+// it locks let go of the gate's mechanism, which only this folder knows the turn of: the scene reports that too. Everything stands as the table's state says and
 // is moved by the unit's slot alone. It imports no drawing.
 //
 // The round door is the gate's thing through the whole walk, the escape too (the lead's ruling of Dec 3, 2026,
@@ -12,7 +13,7 @@
 // door starts to roll shut by itself in the state `shutRows(world).follows`.
 import type { Shape, System, TickContext, Vec3, World } from '../../walk/contract.ts';
 import type { WalkSources } from '../../walk/sources.ts';
-import type { ActRow } from '../../walk/types.ts';
+import type { ActRow, FreeRow } from '../../walk/types.ts';
 import { actOf, areaOf, buildOf, grown, groundOf, movedBy, partOf, pointAt, shapeOf, solidOf, statesAfter, thingOf, within, type UnitBuild } from '../area.ts';
 import { makeCut, movingCut, reachCut, stepCut, type CutBuild, type CutSlot } from '../cut.ts';
 import { handsNow, holding } from '../hands.ts';
@@ -32,6 +33,8 @@ export interface GateSlot {
   /** How far the disc is turned, in degrees, and the angle of the line between the two hands a tick ago (null: they were not both on it). */
   turnedDeg: number;
   handsDeg: number | null;
+  /** True while both hands are on the disc and have turned it some way since they came on it. */
+  turning: boolean;
   /** The ticks the door has rolled, up to the ticks of its rolling aside. */
   rolledTicks: number;
   /** The escape: the door stands as on the way in, follows the walker toward its last gap, or slams shut behind him. */
@@ -56,16 +59,19 @@ export interface DoorState {
 
 const build = (sources: WalkSources) => buildOf<GateBuild>(sources, UNIT);
 
-const rows = new WeakMap<object, { fit: ActRow; turn: ActRow; fitted: Set<string>; home: Set<string> }>();
+const rows = new WeakMap<object, { fit: ActRow; turn: ActRow; fitted: Set<string>; home: Set<string>; letGo: FreeRow | undefined }>();
 
 /** The table's rows of the fitting and the turning, and the states in which each is done. */
-export function discRows(world: World): { fit: ActRow; turn: ActRow; fitted: Set<string>; home: Set<string> } {
+export function discRows(world: World): { fit: ActRow; turn: ActRow; fitted: Set<string>; home: Set<string>; letGo: FreeRow | undefined } {
   let found = rows.get(world.table);
   if (!found) {
     const b = build(world.sources).disc;
     const fit = actOf(world.table, UNIT, b.fitVerb, b.tool);
     const turn = actOf(world.table, UNIT, b.turnVerb, b.tool);
-    found = { fit, turn, fitted: statesAfter(world.table, fit), home: statesAfter(world.table, turn) };
+    // The act that changes no state, of the mechanism the turn sets off, in the state the turn starts from: the hands let go before the disc locks.
+    const mechanism = world.table.areas.flatMap((a) => a.mechanisms).find((m) => m.setOffBy.includes(turn.id));
+    const letGo = world.table.free.find((f) => mechanism !== undefined && f.mechanism === mechanism.id && f.holds !== 'every state' && f.holds.includes(turn.from));
+    found = { fit, turn, fitted: statesAfter(world.table, fit), home: statesAfter(world.table, turn), letGo };
     if (found.fitted.has(fit.from) || found.home.has(turn.from)) throw new Error('src/scenes/gate: the table leads back before the disc is fitted or turned, so its state does not say how the disc stands.');
     rows.set(world.table, found);
   }
@@ -209,14 +215,14 @@ function stepDoor(slot: GateSlot, tick: TickContext): GateSlot {
 const turnBetween = (from: number, to: number): number => ((((to - from) % 360) + 540) % 360) - 180;
 
 function stepDisc(slot: GateSlot, tick: TickContext): GateSlot {
-  const { fit, turn, fitted, home } = discRows(tick.world);
+  const { fit, turn, fitted, home, letGo } = discRows(tick.world);
   const b = build(tick.world.sources).disc;
   const at = tick.table().at;
   const socket = socketShape(tick.world.sources);
   const centre: Vec3 = [socket.centre[0], socket.centre[1], socket.centre[2]];
   if (slot.disc === 'home') return slot.rolledTicks < rollTicks(tick.world) ? { ...slot, rolledTicks: slot.rolledTicks + 1 } : slot;
   // The table went on without the hands (a preset, a take that begins later): the disc stands as its state says.
-  if (home.has(at)) return { ...slot, disc: 'home', turnedDeg: b.turnHomeDeg, handsDeg: null, rolledTicks: 0 };
+  if (home.has(at)) return { ...slot, disc: 'home', turnedDeg: b.turnHomeDeg, handsDeg: null, turning: false, rolledTicks: 0 };
   if (slot.disc === 'none') {
     if (fitted.has(at)) return { ...slot, disc: 'fitted' };
     if (at !== fit.from) return slot;
@@ -225,18 +231,24 @@ function stepDisc(slot: GateSlot, tick: TickContext): GateSlot {
     if (hands.length === 0 || !hands.some((h) => h.letGo)) return slot;
     const mid = [0, 1, 2].map((k) => hands.reduce((sum, h) => sum + h.p[k], 0) / hands.length);
     if (!within(socket, mid)) return slot;
-    return tick.act({ verb: fit.verb, thing: b.tool }, { p: centre }).ok ? { ...slot, disc: 'fitted', turnedDeg: 0, handsDeg: null } : slot;
+    return tick.act({ verb: fit.verb, thing: b.tool }, { p: centre }).ok ? { ...slot, disc: 'fitted', turnedDeg: 0, handsDeg: null, turning: false } : slot;
   }
   // Fitted: it turns while both hands grip it at the socket, by as much as the line between them turns.
   const hands = handsNow(tick);
-  if (at !== turn.from || !hands.every((h) => h.grips && within(socket, h.p))) return slot.handsDeg === null ? slot : { ...slot, handsDeg: null };
+  if (at !== turn.from || !hands.every((h) => h.grips && within(socket, h.p))) {
+    if (slot.handsDeg === null) return slot;
+    // The hands let go before it locks: the disc comes to rest where it was turned to, and that is said once, at the socket.
+    if (slot.turning && letGo && at === turn.from) tick.act({ verb: letGo.verb, ...(letGo.thing === undefined ? {} : { thing: letGo.thing }) }, { p: centre });
+    return { ...slot, handsDeg: null, turning: false };
+  }
   const handsDeg = (Math.atan2(hands[1].p[1] - hands[0].p[1], hands[1].p[0] - hands[0].p[0]) * 180) / Math.PI;
   if (slot.handsDeg === null) return { ...slot, handsDeg };
   const turnedDeg = slot.turnedDeg + turnBetween(slot.handsDeg, handsDeg);
-  if (Math.abs(turnedDeg) < b.turnHomeDeg) return { ...slot, turnedDeg, handsDeg };
+  const turning = slot.turning || turnedDeg !== slot.turnedDeg;
+  if (Math.abs(turnedDeg) < b.turnHomeDeg) return { ...slot, turnedDeg, handsDeg, turning };
   if (Math.abs(slot.turnedDeg) >= b.turnHomeDeg) return { ...slot, handsDeg };
   const done = tick.act({ verb: turn.verb, thing: b.tool }, { p: centre });
-  return done.ok ? { ...slot, disc: 'home', turnedDeg: Math.sign(turnedDeg) * b.turnHomeDeg, handsDeg: null, rolledTicks: 0 } : { ...slot, turnedDeg, handsDeg };
+  return done.ok ? { ...slot, disc: 'home', turnedDeg: Math.sign(turnedDeg) * b.turnHomeDeg, handsDeg: null, turning: false, rolledTicks: 0 } : { ...slot, turnedDeg, handsDeg, turning };
 }
 
 export const system: System<GateSlot> = {
@@ -249,7 +261,7 @@ export const system: System<GateSlot> = {
     const { follows, shut } = shutRows(at.world);
     const closing = shut.has(at.table.at) ? 'slams' : at.table.at === follows ? 'follows' : 'no';
     return {
-      vines: makeCut(at, UNIT), disc, turnedDeg: disc === 'home' ? b.turnHomeDeg : 0, handsDeg: null, rolledTicks: disc === 'home' ? rollTicks(at.world) : 0,
+      vines: makeCut(at, UNIT), disc, turnedDeg: disc === 'home' ? b.turnHomeDeg : 0, handsDeg: null, turning: false, rolledTicks: disc === 'home' ? rollTicks(at.world) : 0,
       closing, closedShare: closing === 'slams' ? 1 : closing === 'follows' ? closedShareAt(at.world.sources, at.walker.feet) : 0, slamTicks: closing === 'slams' ? slamTicks(at.world) : 0,
     };
   },

@@ -51,10 +51,11 @@ function showcaseFacts(): Plugin {
         versions: {
           app: JSON.parse(readFileSync(resolve(root, 'package.json'), 'utf8')).version,
           three: versionOf('three'),
-          iwsdk: versionOf('@iwsdk/core'),
           vite: versionOf('vite'),
           typescript: versionOf('typescript'),
         },
+        // Installed, and not in the page: the page imports nothing of the SDK (src/capture/headset.ts).
+        installedNotInPage: { '@iwsdk/core': versionOf('@iwsdk/core') },
       };
       // The page carries the cut of the config that it reads and nothing else of the file: the whole
       // config was checked just above, here, where the whole file can be read.

@@ -6,6 +6,7 @@ import { expect } from 'vitest';
 import { DesktopDevice, type DesktopNumbers } from '../../src/capture/desktop.ts';
 import { Stream } from '../../src/core/random.ts';
 import { MAIN_HAND_SIDE } from '../../src/capture/hand-side.ts';
+import { gapToThing } from '../../src/hands/places.ts';
 import { handsOf, handsWith } from '../../src/hands/shapes.ts';
 import { systems as handSystems } from '../../src/hands/systems.ts';
 import { buildOf, thingOf, within } from '../../src/scenes/area.ts';
@@ -48,7 +49,8 @@ function spied(systems: readonly System[], log: Told[]): System[] {
 export const cuts = new Map<string, ActRow>();
 for (const unit of NEAR) { try { cuts.set(unit, cutRow(makeWorld(sources, sceneSystems), unit).row); } catch { /* a unit without vines */ } }
 
-interface Ask { at?: readonly number[]; closed?: boolean }
+/** What a beat asks of a hand: a point of the world, closed or open. `toward`: a hand at a desktop goes as near the point as it comes with the head up, and the hands' own reach says whether that is near enough. */
+interface Ask { at?: readonly number[]; closed?: boolean; toward?: boolean }
 interface Options {
   /** False: the hands take nothing on the way. */
   takes?: boolean;
@@ -100,7 +102,7 @@ export class Walk {
   readonly of: World;
   now: WorldState;
   /** Each hand in the rig's frame, whether it is closed, and whether it is where the walker carries it. */
-  private carry: Record<HandName, { at: Vec3; closed: boolean; resting: boolean }>;
+  private carry: Record<HandName, { at: Vec3; closed: boolean; resting: boolean; toward?: boolean }>;
   /** The desktop's device, and what the test knows of it: each hand's aim, which hands are closed, the most a hand missed by. */
   private readonly desk: DesktopDevice | null = null;
   private readonly numbers = deskNumbers();
@@ -112,6 +114,8 @@ export class Walk {
   lowM = Infinity;
   /** The places he strayed toward. */
   readonly strayed: number[][] = [];
+  /** The farthest a closing hand was from a thing it took, by the hands' own measure (src/hands/places.ts), by thing and by the state of the table. */
+  readonly gripGapM = new Map<string, number>();
   /** The ticks made with the head lowered, by the state of the table. */
   readonly lowered = new Map<string, number>();
   private readonly options: Options;
@@ -143,7 +147,7 @@ export class Walk {
   }
 
   /** The desktop's hand: the point it is held from with the head at a height, and the aim that brings it nearest a point of the rig's frame. */
-  private aimAt(hand: HandName, at: Vec3, headM: number): { aim: Aim; missM: number } {
+  private aimAt(hand: HandName, at: Vec3, headM: number): { aim: Aim; missM: number; p: Vec3 } {
     const n = this.numbers;
     const side = ((hand === 'main') === (MAIN_HAND_SIDE === 'right') ? 1 : -1) * n.handSideM;
     const from: Vec3 = [side, headM - n.handDownM, 0];
@@ -158,8 +162,8 @@ export class Walk {
     };
     const reach = n.handNearM + aim.notches * n.handWheelStepM;
     const [yaw, pitch] = [aim.yawDeg * DEG, aim.pitchDeg * DEG];
-    const p = [from[0] - Math.sin(yaw) * Math.cos(pitch) * reach, from[1] + Math.sin(pitch) * reach, from[2] - Math.cos(yaw) * Math.cos(pitch) * reach];
-    return { aim, missM: Math.hypot(p[0] - at[0], p[1] - at[1], p[2] - at[2]) };
+    const p: Vec3 = [from[0] - Math.sin(yaw) * Math.cos(pitch) * reach, from[1] + Math.sin(pitch) * reach, from[2] - Math.cos(yaw) * Math.cos(pitch) * reach];
+    return { aim, missM: Math.hypot(p[0] - at[0], p[1] - at[1], p[2] - at[2]), p };
   }
 
   /**
@@ -174,6 +178,8 @@ export class Walk {
     const solve = (headM: number) => asked.map((h) => ({ h, ...this.aimAt(h, this.carry[h].at, headM) }));
     let found = solve(n.eyeHeightM);
     let low = false;
+    // A hand that reaches toward a thing stays where it comes to with the head up: it is asked no further.
+    for (const f of found) if (this.carry[f.h].toward && f.missM > DESK_MISS_M) { this.carry[f.h].at = f.p; f.missM = 0; }
     if (found.some((f) => f.missM > DESK_MISS_M)) {
       const stooped = solve(n.loweredHeadM);
       if (stooped.some((f) => f.missM > DESK_MISS_M)) {
@@ -245,7 +251,7 @@ export class Walk {
   beat(ask: Partial<Record<HandName, Ask>> = {}, move: Partial<Pick<TickInputs, 'move' | 'turnDeg'>> = {}): this {
     for (const h of BOTH) {
       const a = ask[h];
-      if (a?.at) { this.carry[h].at = this.inRig(a.at); this.carry[h].resting = false; }
+      if (a?.at) { this.carry[h].at = this.inRig(a.at); this.carry[h].resting = false; this.carry[h].toward = a.toward === true; }
       if (a?.closed !== undefined) this.carry[h].closed = a.closed;
     }
     if (this.desk) { this.deskBeat(move); return this; }
@@ -268,7 +274,7 @@ export class Walk {
 
   /** A hand back to where it is carried. */
   home(...hands: HandName[]): this {
-    for (const h of hands) { this.carry[h].at = this.rest(h); this.carry[h].resting = true; }
+    for (const h of hands) { this.carry[h].at = this.rest(h); this.carry[h].resting = true; this.carry[h].toward = false; }
     return this.beat();
   }
 
@@ -332,20 +338,30 @@ export class Walk {
     return { main: [p[0] + half, p[1], p[2]], other: [p[0] - half, p[1], p[2]] };
   }
 
+  /** Writes down how far the hands that are about to close on a thing are from it. */
+  private gapOf(tool: World['table']['tools'][number], hands: readonly HandName[]): void {
+    const pose = this.hands.things[tool.id].pose;
+    if (!pose) return;
+    const key = `${tool.id} in ${this.at}`;
+    for (const h of hands) this.gripGapM.set(key, Math.max(this.gripGapM.get(key) ?? 0, gapToThing(this.of, tool, pose, this.hands.hands[h].pose.p)));
+  }
+
   /** The hands close on a thing where it waits, rides or lies: one hand, or both for a thing of both. */
   grasp(id: string, hand?: HandName): this {
     const tool = this.of.table.tools.find((t) => t.id === id);
     if (!tool) throw new Error(`no thing ${id}`);
     if (tool.hands > 1) {
       const at = this.sides(id);
-      this.beat({ main: { at: at.main, closed: false }, other: { at: at.other, closed: false } });
+      this.beat({ main: { at: at.main, closed: false, toward: true }, other: { at: at.other, closed: false, toward: true } });
+      this.gapOf(tool, BOTH);
       this.beat({ main: { closed: true }, other: { closed: true } });
       // Lifted, it is carried where the hands are carried.
       return this.home('main', 'other');
     }
     const h = hand ?? this.options.takeWith?.[id] ?? (sources.config.hands.items[id].hand as HandName);
     const p = this.hands.things[id].pose?.p as Vec3;
-    this.beat({ [h]: { at: p, closed: false } });
+    this.beat({ [h]: { at: p, closed: false, toward: true } });
+    this.gapOf(tool, [h]);
     this.beat({ [h]: { closed: true } });
     return this.home(h);
   }
