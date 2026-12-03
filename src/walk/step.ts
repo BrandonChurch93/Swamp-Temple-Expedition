@@ -259,6 +259,7 @@ export function play(table: WalkTable, walker: Walker, inputs: Input[]): { walke
   const events: WalkEvent[] = [];
   for (let i = 0; i < inputs.length; i += 1) {
     const r = step(table, w, inputs[i]);
+    if (!r.ok && inputs[i].ifHere && r.act === undefined) continue;
     events.push(...r.events);
     if (!r.ok) return { walker: w, events, stoppedAt: i, why: `${inputs[i].verb}${inputs[i].thing ? ` ${inputs[i].thing}` : ''}: ${r.why}` };
     w = r.walker;

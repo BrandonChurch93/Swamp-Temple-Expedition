@@ -5,6 +5,8 @@ import { boardwalk } from './02-boardwalk.ts';
 import { crossing } from './02a-crossing.ts';
 import { causeway } from './03-causeway.ts';
 import { gate } from './04-gate.ts';
+import { logrun } from './05-logrun.ts';
+import { roots } from './06-roots.ts';
 
 export const AREAS: Record<string, (b: AreaBuilder) => void> = {
   landing,
@@ -12,4 +14,6 @@ export const AREAS: Record<string, (b: AreaBuilder) => void> = {
   crossing,
   causeway,
   gate,
+  logrun,
+  roots,
 };

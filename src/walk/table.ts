@@ -87,6 +87,15 @@ export class AreaBuilder {
     for (const s of steps) this.rows.outline.push('id' in s ? { verb: s.verb, ...(s.thing === undefined ? {} : { thing: s.thing }) } : s);
   }
 
+  /** The outline's fight: step back and hit, as often as the creature can take; the hits past its fewest are passed over once it is down. */
+  fight(dodge: ActRow, hit: ActRow, creature: string): void {
+    const c = this.t.src.config.creatures[this.creature(creature)] as BigCreature;
+    const counts = countsInWords(c.hitsToFall) ?? fail(`\`${creature}\` takes no hits in the config.`);
+    for (let n = 0; n < counts.max; n += 1) {
+      for (const row of [dodge, hit]) this.rows.outline.push({ verb: row.verb, ...(row.thing === undefined ? {} : { thing: row.thing }), ...(n >= counts.min ? { ifHere: true } : {}) });
+    }
+  }
+
   /** The outline's acts of a side way that may be left out. */
   optional(...steps: ActRow[]): void {
     for (const s of steps) {

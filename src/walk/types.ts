@@ -142,6 +142,8 @@ export interface Input {
   verb: string;
   thing?: string;
   seconds?: number;
+  /** Passed over where the state has no such act: for the hits a fight may not need. */
+  ifHere?: boolean;
 }
 
 export interface AreaRows {
