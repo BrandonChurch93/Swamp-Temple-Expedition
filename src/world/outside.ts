@@ -106,6 +106,7 @@ uniform vec4 uCalm;
 uniform vec2 uBend;
 uniform vec4 uWeedShape;
 uniform vec4 uWeedSpeck;
+uniform vec2 uWeedSlant;
 uniform float uShadowBias;
 uniform vec4 uWaves[${waves}];
 uniform vec4 uRings[${rings}];
@@ -166,11 +167,13 @@ void main() {
   vec3 deepLit = uSkyColor + uSunColor * (lit * max(uSunDir.y, 0.0) * uDeepSun);
   vec3 col = uDeep * deepLit * (1.0 - fres) + refl * fres;
   // Duckweed in drifts, with loose specks near a drift.
-  float a = texture(tNoise, vec3(vWorld.xz * uWeedShape.x, 0.77)).r;
-  float b = texture(tNoise, vec3(vWorld.xz * uWeedShape.y, 0.13)).r;
+  // Each field crosses the noise's cube on a slanted plane (the look file's slant): read flat, the cube came back
+  // after one field's length and the drifts stood as a regular net of squares on the water.
+  float a = texture(tNoise, vec3(vWorld.xz * uWeedShape.x, 0.77 + dot(vWorld.xz, uWeedSlant) * uWeedShape.x)).r;
+  float b = texture(tNoise, vec3(vWorld.xz * uWeedShape.y, 0.13 + dot(vWorld.xz, uWeedSlant) * uWeedShape.y)).r;
   float at = a * (1.0 - uWeedShape.z) + b * uWeedShape.z;
   float weed = smoothstep(uWeedShape.w - uWeedSpeck.x, uWeedShape.w + uWeedSpeck.x, at);
-  float speck = smoothstep(0.62, 0.7, texture(tNoise, vec3(vWorld.xz * uWeedSpeck.y, 0.5)).r) * smoothstep(uWeedShape.w - 4.0 * uWeedSpeck.x, uWeedShape.w, at);
+  float speck = smoothstep(0.62, 0.7, texture(tNoise, vec3(vWorld.xz * uWeedSpeck.y, 0.5 + dot(vWorld.xz, uWeedSlant) * uWeedSpeck.y)).r) * smoothstep(uWeedShape.w - 4.0 * uWeedSpeck.x, uWeedShape.w, at);
   weed = max(weed, speck * uWeedSpeck.z);
   vec3 weedCol = uWeed * (0.75 + 0.5 * b) * light;
   col = mix(col, weedCol + refl * uWeedSpeck.w, weed);
@@ -384,6 +387,15 @@ export function fogBankColour(look: LookNumbers, groups: { sun: string; sky: str
   const all = 1 / (4 * Math.PI);
   const lit = fogSunLight(sun, look.fog);
   return [0, 1, 2].map((i) => sky.colour[i] * sky.strength * look.fog.skyScatter + lit[i] * all) as unknown as Triple;
+}
+
+/**
+ * Where a field of the duckweed reads the noise's cube at a place on the water: across the cube by the field's
+ * length, and up through it by the look file's slant, so that the field does not come back after its own length.
+ * The water's shader reads the cube at the same place.
+ */
+export function weedCubePlace(x: number, z: number, lengthM: number, slot: number, slant: readonly [number, number]): Triple {
+  return [x / lengthM, z / lengthM, slot + (x * slant[0] + z * slant[1]) / lengthM];
 }
 
 /**
@@ -752,6 +764,7 @@ export class OutsideLook implements DrawableScene {
         uBend: { value: new THREE.Vector2(w.rippleBend, w.bendFadePerM) },
         uWeedShape: { value: new THREE.Vector4(1 / w.weedPatchM, 1 / w.weedFineM, w.weedFineShare01, 1 - w.weedCover01) },
         uWeedSpeck: { value: new THREE.Vector4(w.weedEdge01, 1 / w.weedSpeckM, w.weedSpeckShare01, w.weedMirror01) },
+        uWeedSlant: { value: new THREE.Vector2(...w.weedSlant) },
         uShadowBias: { value: w.shadowBias }, uWaves: { value: ripples(facts.seed, w).map((r) => new THREE.Vector4(...r)) },
         uRings: { value: Array.from({ length: w.ringMax }, () => new THREE.Vector4(0, 0, 0, 0)) },
         uRing: { value: new THREE.Vector4(w.ringSpeedMps, w.ringLengthM, w.ringWidthM, w.ringLifeSeconds) }, uRingSlope: { value: new THREE.Vector2(w.ringSlope, 0) },

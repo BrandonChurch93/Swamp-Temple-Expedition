@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest';
 import * as THREE from 'three';
 import { readRawConfig } from '../../src/core/config-facts.ts';
 import { readLook } from '../../src/world/look.ts';
-import { LUMA, airNearTheEye, farTrunks, fogBankColour, fogFrag, fogNear, fogSunLight, noiseCube, ripples, sunFrame, surroundColour, surroundPicture } from '../../src/world/outside.ts';
+import { LUMA, airNearTheEye, farTrunks, fogBankColour, fogFrag, fogNear, fogSunLight, noiseCube, ripples, sunFrame, surroundColour, surroundPicture, weedCubePlace } from '../../src/world/outside.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const config = readRawConfig(root) as { seed: number; look: { file: string; lightGroups: string[] }; world: { layout: { path: string } } };
@@ -271,5 +271,55 @@ describe('the sun\'s light on the deep of the water', () => {
     expect(source.match(/uDeep \* /g)).toHaveLength(1);
     expect(source.match(/uDeepSun: \{ value: w\.deepSun01 \}/g)).toHaveLength(1);
     expect(source.match(/uDeepSun/g)).toHaveLength(3);
+  });
+});
+
+describe('the duckweed on the water', () => {
+  const side = look.fog.noiseSide;
+  const cube = noiseCube(config.seed, side, look.fog.noiseOctaveShares, look.fog.noiseContrast);
+  const wrap = (v: number) => ((Math.floor(v * side) % side) + side) % side;
+  const at = (p: readonly number[]) => cube[(wrap(p[2]) * side + wrap(p[1])) * side + wrap(p[0])];
+  /** How alike a field of the given length is to itself one length further along x: 1 where it has come back whole. */
+  const alike = (lengthM: number, slant: readonly [number, number]) => {
+    const a: number[] = [];
+    const b: number[] = [];
+    for (let i = 0; i < 48; i++) {
+      for (let j = 0; j < 48; j++) {
+        const x = (i + 0.5) * lengthM / 48;
+        const z = (j + 0.5) * lengthM / 48;
+        a.push(at(weedCubePlace(x, z, lengthM, 0.25, slant)));
+        b.push(at(weedCubePlace(x + lengthM, z, lengthM, 0.25, slant)));
+      }
+    }
+    const mean = (v: number[]) => v.reduce((t, n) => t + n, 0) / v.length;
+    const ma = mean(a);
+    const mb = mean(b);
+    const cov = mean(a.map((n, i) => (n - ma) * (b[i] - mb)));
+    return cov / Math.sqrt(mean(a.map((n) => (n - ma) ** 2)) * mean(b.map((n) => (n - mb) ** 2)));
+  };
+
+  it('does not come back after a field\'s own length: no regular net of drifts on the water', () => {
+    const water = look.water;
+    for (const lengthM of [water.weedPatchM, water.weedFineM, water.weedSpeckM]) {
+      // Read flat, the cube comes back whole after one length: that was the net.
+      expect(alike(lengthM, [0, 0])).toBeGreaterThan(0.99);
+      // On the look file's slant it does not.
+      expect(Math.abs(alike(lengthM, water.weedSlant))).toBeLessThan(0.5);
+      // Nor within six lengths along x, along z or along either diagonal: the place in the cube stays a cell and a half away.
+      for (const [dx, dz] of [[1, 0], [0, 1], [1, 1], [1, -1]]) {
+        for (let k = 1; k <= 6; k++) {
+          const climbed = weedCubePlace(k * dx * lengthM, k * dz * lengthM, lengthM, 0, water.weedSlant)[2];
+          const away = Math.abs(climbed - Math.round(climbed));
+          expect(away * side, `${dx},${dz} x ${k}`).toBeGreaterThan(1.5);
+        }
+      }
+    }
+    // The water's shader reads the cube at the same place, for each of the three fields.
+    const source = readFileSync(resolve(root, 'src/world/outside.ts'), 'utf8');
+    expect(source.match(/\+ dot\(vWorld\.xz, uWeedSlant\) \* uWeedShape\.x\)\)\.r;/g)).toHaveLength(1);
+    expect(source.match(/\+ dot\(vWorld\.xz, uWeedSlant\) \* uWeedShape\.y\)\)\.r;/g)).toHaveLength(1);
+    expect(source.match(/\+ dot\(vWorld\.xz, uWeedSlant\) \* uWeedSpeck\.y\)\)\.r\)/g)).toHaveLength(1);
+    expect(source.match(/texture\(tNoise, vec3\(vWorld\.xz \* uWeed/g)).toHaveLength(3);
+    expect(source.match(/uWeedSlant: \{ value: new THREE\.Vector2\(\.\.\.w\.weedSlant\) \}/g)).toHaveLength(1);
   });
 });

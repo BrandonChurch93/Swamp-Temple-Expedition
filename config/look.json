@@ -328,7 +328,7 @@
       0.022
     ],
     "weedColourNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. The duckweed, green-gold.",
-    "weedCover01": 0.38,
+    "weedCover01": 0.36,
     "weedCover01Note": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. About how much of the surface the duckweed and the scum cover.",
     "weedPatchM": 9,
     "weedPatchMNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. The size of a drift of duckweed, in metres.",
@@ -359,13 +359,13 @@
     "calmGainNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. How much the liveliest water adds to that.",
     "bendFadePerM": 0.12,
     "bendFadePerMNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. How fast the bending of the mirror by the ripples falls off with distance, a metre.",
-    "weedFineM": 0.5,
+    "weedFineM": 1.4,
     "weedFineMNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. The size of the finer break-up of the duckweed drifts, in metres.",
-    "weedFineShare01": 0.5,
+    "weedFineShare01": 0.4,
     "weedFineShare01Note": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. The share of the finer break-up in where the duckweed lies.",
-    "weedEdge01": 0.03,
+    "weedEdge01": 0.05,
     "weedEdge01Note": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. Half the softness of a drift's edge, in the noise's own measure.",
-    "weedSpeckM": 0.12,
+    "weedSpeckM": 0.6,
     "weedSpeckMNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. The size of the loose specks of duckweed near a drift, in metres.",
     "weedSpeckShare01": 0.8,
     "weedSpeckShare01Note": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. How much a loose speck covers at its middle.",
@@ -400,7 +400,12 @@
     "underMirror01": 0.8,
     "underMirror01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How bright the underside of the surface is outside the window, where it mirrors the murk, as a share of the murk's own light.",
     "deepSun01": 0.25,
-    "deepSun01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The share of the sun's own light that the deep colour of the water gives back, from 0 to 1; the sky's light it gives back whole. Stained water swallows a beam: at 1 a sunlit stretch of water is as pale as the sun makes it, at 0 the sun shows on the water only as a mirror."
+    "deepSun01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The share of the sun's own light that the deep colour of the water gives back, from 0 to 1; the sky's light it gives back whole. Stained water swallows a beam: at 1 a sunlit stretch of water is as pale as the sun makes it, at 0 the sun shows on the water only as a mirror.",
+    "weedSlant": [
+      0.381966,
+      0.2360679
+    ],
+    "weedSlantNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The slant of the plane on which the duckweed's fields cross the cube of noise: how far a field climbs through the cube for each of its own lengths along x and along z. At [0, 0] a field comes back after its own length and stands as a regular net; two shares that are no simple fractions keep it from coming back within the water a frame can show."
   },
   "dust": {
     "note": "What drifts in a shaft: specks, few. Not drawn yet.",
