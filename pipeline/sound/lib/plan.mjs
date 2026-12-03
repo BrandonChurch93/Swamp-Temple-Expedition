@@ -16,12 +16,14 @@ export const FACTS = Object.freeze({
   bracketTail: ' ...',
   // The test list waits for one line from the manager (calls of 10:26 and 11:06 PM MT, point 2).
   testListHold: "the test list is not bought: the manager's line has not come (calls of Dec 2, 2026, 10:26 PM MT and 11:06 PM MT)",
-  // M19 waits for the manager's next addendum (call of 10:26 PM MT, on M19).
   // How the sound list marks a row that is not bought: its description opens with these words
   // (kit/12-SOUND.md, 8: "the list marks them not bought"; addendum 006, rule 10). The list has no
   // field of its own for it, so these opening words are what the code reads. No id stands here.
   notBoughtMark: 'Not bought',
-  heldCues: Object.freeze({ M19: "M19 is not bought before the manager's next addendum (call of Dec 2, 2026, 10:26 PM MT)" }),
+  // M19 is held (the manager's call of Dec 2, 2026, 10:26 PM MT, on M19). The addendum that call
+  // waits for is the one that brings Brandon's answer to the sound test: addendum 007 mended the
+  // row's words and lifts no hold (its rule 14).
+  heldCues: Object.freeze({ M19: "M19 is not bought before the addendum that brings Brandon's answer to the sound test; addendum 007 lifts no hold (its rule 14; the manager's call of Dec 2, 2026, 10:26 PM MT)" }),
 });
 
 export function readCues() {

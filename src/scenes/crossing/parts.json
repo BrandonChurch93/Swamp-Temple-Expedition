@@ -106,19 +106,6 @@
       }
     },
     {
-      "id": "crossing.stone-disc-in-the-shallows-by-the-steps",
-      "name": "Stone disc in the shallows by the steps",
-      "method": "Hero things",
-      "state": "stand-in",
-      "madeOf": {
-        "by": "stand-in",
-        "files": [
-          "src/scenes/crossing/draw.ts",
-          "src/scenes/standins.ts"
-        ]
-      }
-    },
-    {
       "id": "crossing.pale-roots-under-the-surface-on-the-path",
       "name": "Pale roots under the surface on the path",
       "method": "The places",

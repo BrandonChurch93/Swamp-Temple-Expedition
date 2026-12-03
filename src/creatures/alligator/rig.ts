@@ -6,6 +6,7 @@
 // The second alligator of the escape is the same rig on a line of its own.
 import type { Quat, Vec3, World } from '../../walk/contract.ts';
 import type { LayoutSolid } from '../../walk/sources.ts';
+import { inside, topOf } from '../../walk/geometry.ts';
 import type { BeatRow } from '../../walk/types.ts';
 import { add, bodyTurn, distFlat, headingOf, mix3, turned } from '../math.ts';
 import { areaOf, beatOf, buildOf, creatureOf, numberOf, numbersOf, stateOfBeat } from '../table.ts';
@@ -98,6 +99,36 @@ function nearestAlong(line: WaterLine, to: Vec3): number {
   return best;
 }
 
+/** The bed under a point of the plan, for an animal whose underside lies at `undersideY`: the lowest top among the floors under it there, or null where there is none. */
+export function bedUnder(world: World, x: number, z: number, undersideY: number): number | null {
+  let bed: number | null = null;
+  for (const f of world.ground.floors) {
+    if (!inside(f.shape, x, z)) continue;
+    const y = topOf(f.shape);
+    if (y <= undersideY && (bed === null || y < bed)) bed = y;
+  }
+  return bed;
+}
+
+/**
+ * How far an animal can slide under before its underside meets the bed: the least room between the two, from its
+ * underside as it lies on the water, at every piece's length along every line, the tail's length before the start
+ * among them. Without end where no folder has handed in a floor under the lines.
+ */
+function bedRoomM(world: World, lines: readonly WaterLine[], size: Vec3, liftM: number, pieces: number): number {
+  let room = Infinity;
+  const each = size[2] / pieces;
+  for (const line of lines) {
+    for (let alongM = -size[2]; alongM <= line.lengthM; alongM += each) {
+      const on = onLine(line, alongM);
+      const undersideY = on.p[1] + liftM - size[1] / 2;
+      const bed = bedUnder(world, on.p[0], on.p[2], undersideY);
+      if (bed !== null) room = Math.min(room, undersideY - bed);
+    }
+  }
+  return room;
+}
+
 const made = new WeakMap<World, AlligatorNumbers>();
 
 /** Every number of the alligator, read once for a world. */
@@ -133,10 +164,14 @@ export function alligatorNumbers(world: World): AlligatorNumbers {
   const pastPass = way.at.find((a) => a > passAtM) ?? way.lengthM;
   const widths01 = numbersOf(build, ALLIGATOR, 'widths01');
   if (widths01.length < 2 || widths01.some((w) => !(w > 0) || w > 1)) fail('creatures.alligator.build.widths01 is not a list of two shares or more, each over 0 and no more than 1.');
+  const liftM = v3(first[0].centre, 'the centre of the alligator in world/layout.json')[1] - way.points[0][1];
+  // It slides under by the config's depth, and no deeper than the bed under its lines lets it: its underside never goes into the bed.
+  const underDepthM = Math.min(n('underDepthM'), bedRoomM(world, lines, size, liftM, widths01.length));
+  if (!(underDepthM > n('eyesDepthM'))) fail('the bed under its lines leaves it no room to slide under: less than creatures.alligator.build.eyesDepthM.');
   const out: AlligatorNumbers = {
     unit: creature.unit,
     size,
-    liftM: v3(first[0].centre, 'the centre of the alligator in world/layout.json')[1] - way.points[0][1],
+    liftM,
     lines,
     scatterLines: [1, 2],
     passAtM,
@@ -152,7 +187,7 @@ export function alligatorNumbers(world: World): AlligatorNumbers {
     waveReachM: n('waveReachM'),
     eyeM: n('eyeM'),
     underAfterPassM: n('underAfterPassM'),
-    underDepthM: n('underDepthM'),
+    underDepthM,
     eyesDepthM: n('eyesDepthM'),
   };
   if (!(out.waveLengthM > 0)) fail('creatures.alligator.build.waveLengthM is not over 0.');

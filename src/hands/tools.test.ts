@@ -3,16 +3,18 @@
 // forward stays shut until every tool is with the walker. Each test here fails on a broken copy of what it guards.
 import { describe, expect, it } from 'vitest';
 import { faultsOf, standInsOf } from '../core/draw.ts';
-import type { Pose, Vec3 } from '../walk/contract.ts';
+import type { Pose, TickContext, Vec3, WalkerPart } from '../walk/contract.ts';
 import { turnedBy } from '../walk/geometry.ts';
-import { floorAt } from '../walk/state.ts';
+import { floorAt, stillInputs } from '../walk/state.ts';
+import { actsFrom, step } from '../walk/step.ts';
 import { allActs, allStates } from '../walk/table.ts';
-import type { Input, ToolPlace, ToolRow } from '../walk/types.ts';
+import type { Input, ToolPlace, ToolRow, Walker } from '../walk/types.ts';
 import { drawing, partOf } from './draw.ts';
 import { HAND_NAMES, buildOf, type HandName } from './numbers.ts';
 import { apart, bodyOf, foundPose, gripPoint, kindOf, ridePoint, ridePose, sizeOf } from './places.ts';
 import { handsWith, holding } from './shapes.ts';
-import { settle } from './slot.ts';
+import { settle, type HandsSlot } from './slot.ts';
+import { systems } from './systems.ts';
 import { Walk, sources, spied, ticksUntil } from './testing.ts';
 
 const PLACES: readonly ToolPlace[] = ['found', 'hand', 'rides', 'down', 'lost', 'done'];
@@ -224,6 +226,25 @@ describe('where each thing of the hands is', () => {
     w.tick({ [hand]: { closed: false } });
     expect(w.table.tools[id]).not.toBe('hand');
     expect(w.hands.hands[hand].holds).toBeNull();
+
+    // Out of reach, it comes back into the hand that held it, though that hand is closed by then: the hand
+    // opens and it stays, for the hand has not closed on it; the hand closes and opens, and it goes.
+    const v = new Walk({ preset: 'escape' });
+    v.tick({ [hand]: { closed: true } });
+    const feet = v.state.walker.feet;
+    const off: Vec3 = [feet[0] + sources.config.walk.bodyWidthM * 20, feet[1] + 1, feet[2]];
+    expect(floorAt(v.world.ground, off[0], off[2])).toBeNull();
+    v.tick({ [hand]: { at: off } }).tick({ [hand]: { closed: false } });
+    expect(v.table.tools[id]).toBe('lost');
+    v.tick({ [hand]: { at: away(v), closed: true } }).wait(ticksUntil(v.world, v.world.table.numbers.returnSeconds));
+    expect(v.table.tools[id]).toBe('hand');
+    expect(handsWith(v.hands, id)).toEqual([hand]);
+    expect(v.hands.things[id].loose).toBe(true);
+    v.tick({ [hand]: { closed: false } }).wait(2);
+    expect(v.table.tools[id]).toBe('hand');
+    expect(v.hands.hands[hand].holds).toBe(id);
+    v.tick({ [hand]: { closed: true } }).tick({ [hand]: { closed: false } });
+    expect(v.table.tools[id]).not.toBe('hand');
   });
 });
 
@@ -254,6 +275,79 @@ describe('what the hands report to the table', () => {
     const own = new Set([...takes, ...w.world.table.handRows.map((r) => r.verb), 'wait']);
     for (const l of log) expect(own.has(l.input.verb)).toBe(true);
     for (const l of log) if (l.input.verb !== 'wait') expect(w.world.table.tools.some((t) => t.id === l.input.thing)).toBe(true);
+  });
+
+  it('reports, at every state of the table, the one act a hand does there and no other: a taking only where the table has one', () => {
+    const w = new Walk();
+    const { world } = w;
+    const base = w.state.walker;
+    const own = new Set(['wait', ...allActs(world.table).filter((a) => a.gives !== undefined).map((a) => a.verb), ...world.table.handRows.map((r) => r.verb)]);
+    const others = allActs(world.table).filter((a) => a.gives === undefined).map((a) => a.verb).filter((v) => !own.has(v));
+    expect(others.length).toBeGreaterThan(0);
+    interface Ask { at: Vec3; closed: boolean; gripped?: boolean; letGo?: boolean }
+    /** One tick of the hands' system from a state of the table, with the hands as asked: what it reported, in order. */
+    const tickAt = (table: Walker, ask: Partial<Record<HandName, Ask>>): Input[] => {
+      const walker: WalkerPart = { ...base, table, hands: { ...base.hands }, grip: { ...base.grip } };
+      // The slot of the tick before: every thing where the table has it, the hands where they were.
+      const settled = settle(world, null, { ...walker, hands: base.hands, grip: { main: false, other: false } }, table, true);
+      // What is in a hand was gripped by it: a hand that opens lets it go.
+      const before: HandsSlot = { ...settled, things: Object.fromEntries(Object.entries(settled.things).map(([id, thing]) => [id, { ...thing, loose: false }])) };
+      for (const h of HAND_NAMES) if (ask[h]) { walker.hands[h] = { p: (ask[h] as Ask).at, q: base.hands[h].q }; walker.grip[h] = (ask[h] as Ask).closed; }
+      let now = table;
+      const said: Input[] = [];
+      const tick = {
+        world, seed: sources.config.seed, tick: w.state.tick + 1, inputs: stillInputs(world), before: w.state, walker,
+        gripped: { main: ask.main?.gripped === true, other: ask.other?.gripped === true },
+        letGo: { main: ask.main?.letGo === true, other: ask.other?.letGo === true },
+        table: () => now,
+        act: (input: Input) => { said.push(input); const got = step(world.table, now, input); if (got.ok) now = got.walker; return got; },
+        setBack: () => false,
+        cue: () => undefined,
+      } as unknown as TickContext;
+      systems[0].step(before, tick);
+      const waits = said.filter((i) => i.verb === 'wait');
+      expect(waits).toEqual([{ verb: 'wait', seconds: world.tickSeconds }]);
+      for (const i of said) { expect(own.has(i.verb), i.verb).toBe(true); expect(others).not.toContain(i.verb); }
+      return said.filter((i) => i.verb !== 'wait');
+    };
+    const places = (place: ToolPlace, id: string): Walker['tools'] => ({ ...Object.fromEntries(world.table.tools.map((t) => [t.id, t.ridesAt === null ? 'found' : 'rides'])), [id]: place }) as Walker['tools'];
+    const feet = base.feet;
+    const overFloor: Vec3 = away(w);
+    const overNone: Vec3 = [feet[0] + sources.config.walk.bodyWidthM * 20, feet[1] + 1, feet[2]];
+    expect(floorAt(world.ground, overFloor[0], overFloor[2])).not.toBeNull();
+    expect(floorAt(world.ground, overNone[0], overNone[2])).toBeNull();
+    const where_ = (tool: string, state: string): string => `${tool} at ${state}`;
+    let takings = 0;
+    for (const state of allStates(world.table)) {
+      for (const tool of world.table.tools) {
+        const both = tool.hands > 1;
+        const closeOn = (at: Vec3): Partial<Record<HandName, Ask>> => (both ? { main: { at, closed: true, gripped: true }, other: { at, closed: true, gripped: true } } : { main: { at, closed: true, gripped: true } });
+        const at = (place: ToolPlace): Walker => ({ ...w.table, at: state.id, tools: places(place, tool.id) });
+        // The hand the table's thing is in: the one the config gives it, or both.
+        const [holder, second] = handsWith(settle(world, null, base, at('hand'), true), tool.id);
+        expect(second === undefined, where_(tool.id, state.id)).toBe(!both);
+        const openAt = (p: Vec3): Partial<Record<HandName, Ask>> => ({ [holder]: { at: p, closed: false, letGo: true }, ...(both ? { [second]: { at: p, closed: true } } : {}) });
+        const where = where_(tool.id, state.id);
+        // Where it waits: a taking where this state of the table has one for it, once; nothing where it has none.
+        const taking = actsFrom(world.table, state.id).filter((a) => a.gives === tool.id);
+        const took = tickAt(at('found'), closeOn(gripPoint(world, tool, foundPose(world, tool))));
+        expect(took, where).toEqual(taking.length ? [{ verb: taking[0].verb, thing: taking[0].thing }] : []);
+        takings += took.length;
+        // In a hand: put away where it rides, set down over a floor, lost over none; each once.
+        const ride = ridePoint(world, tool, bodyOf(base));
+        if (ride) expect(tickAt(at('hand'), openAt(ride)), where).toEqual([{ verb: 'stow', thing: tool.id }]);
+        expect(tickAt(at('hand'), openAt(overFloor)), where).toEqual([{ verb: 'set down', thing: tool.id }]);
+        expect(tickAt(at('hand'), openAt(overNone)), where).toEqual([{ verb: 'lose', thing: tool.id }]);
+        // Where it rides: drawn by a hand that closes on it, once.
+        if (ride) expect(tickAt(at('rides'), closeOn(gripPoint(world, tool, ridePose(world, tool, bodyOf(base)) as Pose))), where).toEqual([{ verb: 'hold', thing: tool.id }]);
+        // On the ground: picked up by a hand that closes on it, once.
+        const lies = settle(world, null, base, at('down'), true).things[tool.id].pose as Pose;
+        expect(tickAt(at('down'), closeOn(gripPoint(world, tool, lies))), where).toEqual([{ verb: 'pick up', thing: tool.id }]);
+        // A hand that neither closes nor opens reports nothing but the time.
+        expect(tickAt(at('hand'), {}), where).toEqual([]);
+      }
+    }
+    expect(takings).toBe(allActs(world.table).filter((a) => a.gives !== undefined).length);
   });
 
   it('keeps the way forward shut until every tool is with the walker, in a hand or where it rides', () => {

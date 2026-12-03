@@ -2,13 +2,15 @@
 // and gives back what is wrong in words, one line a fault, so that a test can show the check failing on a broken
 // copy of the run. The limits are the config's (`method.creatureChecks`), read by code.
 import type { DrawList } from '../../src/core/draw.ts';
-import type { TickEvent, Vec3, World } from '../../src/walk/contract.ts';
-import { add, dist, distFlat, mix3, sub, turned } from '../../src/creatures/math.ts';
+import type { Quat, Shape, TickEvent, Vec3, World } from '../../src/walk/contract.ts';
+import { bottomOf, gapOrDepth, topOf } from '../../src/walk/geometry.ts';
+import { add, bodyTurn, dist, distFlat, dot, len, mix3, sub, turned } from '../../src/creatures/math.ts';
+import { alligatorNumbers, bedUnder, eyesOf, onLine, piecesOf, type Animal } from '../../src/creatures/alligator/rig.ts';
 import { SPIDER_PARTS, drawing as spiderDrawing } from '../../src/creatures/spider/draw.ts';
-import { CORNERS, floorUnder, spiderNumbers, spiderPose, type SpiderSlot } from '../../src/creatures/spider/rig.ts';
+import { CORNERS, PAIRS, bodyBoxes, fangsOf, floorUnder, spiderNumbers, spiderPose, type SpiderSlot } from '../../src/creatures/spider/rig.ts';
 import { sources, type Tick } from './hall.ts';
 
-export interface Limits { footSlideMaxMm: number; legReachMissMaxMm: number; throughFloorOrBodyMaxMm: number; sameFrameDraws: number }
+export interface Limits { footSlideMaxMm: number; legReachMissMaxMm: number; jointPastLimitMaxDegrees: number; throughFloorOrBodyMaxMm: number; sameFrameDraws: number }
 
 /** The limits of the config's checks on the creatures. A key that is no number fails by its name. */
 export function limitsOf(): Limits {
@@ -18,7 +20,7 @@ export function limitsOf(): Limits {
     if (typeof v !== 'number') throw new Error(`method.creatureChecks.${key} is not a number in the config.`);
     return v;
   };
-  return { footSlideMaxMm: n('footSlideMaxMm'), legReachMissMaxMm: n('legReachMissMaxMm'), throughFloorOrBodyMaxMm: n('throughFloorOrBodyMaxMm'), sameFrameDraws: n('sameFrameDraws') };
+  return { footSlideMaxMm: n('footSlideMaxMm'), legReachMissMaxMm: n('legReachMissMaxMm'), jointPastLimitMaxDegrees: n('jointPastLimitMaxDegrees'), throughFloorOrBodyMaxMm: n('throughFloorOrBodyMaxMm'), sameFrameDraws: n('sameFrameDraws') };
 }
 
 const MM = 1000;
@@ -84,6 +86,22 @@ export function floorFaults(world: World, ticks: readonly SpiderTick[], limits: 
   return out;
 }
 
+/** No joint goes past its limit: the knee of every leg, the angle between its two bones as they are drawn, stays within the rig's two limits. */
+export function jointFaults(world: World, ticks: readonly SpiderTick[], limits: Limits): string[] {
+  const n = spiderNumbers(world);
+  const out: string[] = [];
+  for (const t of ticks) {
+    spiderPose(t.spider, t.tick, world).legs.forEach((leg, k) => {
+      const upper = sub(leg.hip, leg.knee);
+      const lower = sub(leg.tip, leg.knee);
+      const degrees = (Math.acos(Math.max(-1, Math.min(1, dot(upper, lower) / (len(upper) * len(lower))))) * 180) / Math.PI;
+      const past = Math.max(n.kneeMinDeg - degrees, degrees - n.kneeMaxDeg);
+      if (past > limits.jointPastLimitMaxDegrees) out.push(`tick ${t.tick} (${t.spider.action}): the knee of leg ${k} stands at ${degrees.toFixed(3)} degrees, ${past.toFixed(3)} past its limit`);
+    });
+  }
+  return out;
+}
+
 /** How many places along a lower leg are measured against the body, its two ends among them: the checks' own. */
 const LEG_PLACES = 5;
 
@@ -109,6 +127,129 @@ export function bodyFaults(world: World, ticks: readonly SpiderTick[], limits: L
       }
       if (worst > limits.throughFloorOrBodyMaxMm) out.push(`tick ${t.tick} (${t.spider.action}): the lower leg ${k} is ${worst.toFixed(3)} mm inside the body`);
     });
+  }
+  return out;
+}
+
+/**
+ * Nothing goes into a wall: no place along a bone of a leg, and no corner of a box of the body or of a fang as it is
+ * drawn at that tick, lies inside a solid of the world's ground. A leg is measured by the line of its bones.
+ */
+export function wallFaults(world: World, ticks: readonly SpiderTick[], limits: Limits): string[] {
+  const out: string[] = [];
+  const deepIn = (shape: Shape, p: Vec3): number => Math.min(-gapOrDepth(shape, p[0], p[2]), topOf(shape) - p[1], p[1] - bottomOf(shape));
+  for (const t of ticks) {
+    const places: { what: string; p: Vec3 }[] = [];
+    spiderPose(t.spider, t.tick, world).legs.forEach((leg, k) => {
+      for (let i = 0; i < LEG_PLACES; i += 1) {
+        places.push({ what: `the upper leg ${k}`, p: mix3(leg.hip, leg.knee, i / (LEG_PLACES - 1)) });
+        places.push({ what: `the lower leg ${k}`, p: mix3(leg.knee, leg.tip, i / (LEG_PLACES - 1)) });
+      }
+    });
+    for (const thing of spiderDrawing.draw(t.spider, t.tick, world)) {
+      if (thing.is !== 'standin' || thing.shape.kind !== 'box' || (thing.part !== SPIDER_PARTS.body && thing.part !== SPIDER_PARTS.fangs)) continue;
+      const size = thing.shape.size;
+      for (const c of CORNERS) places.push({ what: `the ${thing.piece}`, p: add(thing.pose.p, turned(thing.pose.q, [c[0] * size[0], c[1] * size[1], c[2] * size[2]])) });
+    }
+    for (const solid of world.ground.solids) {
+      let worst = 0;
+      let what = '';
+      for (const place of places) {
+        const mm = deepIn(solid.shape, place.p) * MM;
+        if (mm > worst) [worst, what] = [mm, place.what];
+      }
+      if (worst > limits.throughFloorOrBodyMaxMm) out.push(`tick ${t.tick} (${t.spider.action}): ${what} is ${worst.toFixed(3)} mm inside the solid "${solid.id}"`);
+    }
+  }
+  return out;
+}
+
+/**
+ * The alligator never goes into the bed: no corner of a piece of its body or of an eye bump lies under the bed
+ * below it. The bed at a place is the lowest floor there that lies under the animal as it rests on the water.
+ */
+export function bedFaults(world: World, animals: readonly Animal[], limits: Limits): string[] {
+  const n = alligatorNumbers(world);
+  const out: string[] = [];
+  for (const animal of animals) {
+    const restY = onLine(n.lines[animal.line], animal.alongM).p[1] + n.liftM - n.size[1] / 2;
+    let worst = 0;
+    for (const piece of [...piecesOf(animal, n), ...eyesOf(animal, n)]) {
+      for (const c of CORNERS) {
+        const at = add(piece.p, turned(piece.q, [c[0] * piece.size[0], c[1] * piece.size[1], c[2] * piece.size[2]]));
+        const bed = bedUnder(world, at[0], at[2], restY);
+        if (bed !== null) worst = Math.max(worst, (bed - at[1]) * MM);
+      }
+    }
+    if (worst > limits.throughFloorOrBodyMaxMm) out.push(`line ${animal.line}, ${animal.alongM.toFixed(2)} m along, ${animal.deepM.toFixed(3)} m under: the alligator is ${worst.toFixed(3)} mm in the bed`);
+  }
+  return out;
+}
+
+/** Whether the stretch from `a` to `b` passes through a box of a size about its middle, all in the box's own frame. */
+function crosses(a: Vec3, b: Vec3, middle: Vec3, size: Vec3): boolean {
+  let from = 0;
+  let to = 1;
+  for (let axis = 0; axis < 3; axis += 1) {
+    const way = b[axis] - a[axis];
+    const lo = middle[axis] - size[axis] / 2 - a[axis];
+    const hi = middle[axis] + size[axis] / 2 - a[axis];
+    if (way === 0) {
+      if (lo > 0 || hi < 0) return false;
+      continue;
+    }
+    from = Math.max(from, Math.min(lo / way, hi / way));
+    to = Math.min(to, Math.max(lo / way, hi / way));
+    if (from > to) return false;
+  }
+  return true;
+}
+
+/** Into how many pieces a line of sight and a bone are cut where the two are measured against each other, and how near its end a line of sight stops, as a part of its length: the checks' own. */
+const SIGHT_PIECES = 20;
+const SIGHT_SHORT01 = 0.999;
+
+/** The knees stay out to the side when the body rears (kit/03-METHOD.md, The creatures): each stands out from its hip to its own side of the body. */
+export function kneesOutFaults(world: World, ticks: readonly SpiderTick[]): string[] {
+  const out: string[] = [];
+  for (const t of ticks) {
+    const pose = spiderPose(t.spider, t.tick, world);
+    const right = turned(bodyTurn(pose.yawDeg, 0, 0), [1, 0, 0]);
+    pose.legs.forEach((leg, k) => {
+      const outM = (k < PAIRS ? -1 : 1) * dot(sub(leg.knee, leg.hip), right);
+      if (!(outM > 0)) out.push(`tick ${t.tick} (${t.spider.action}): the knee of leg ${k} stands ${(-outM).toFixed(3)} m in from its hip, not out to its side`);
+    });
+  }
+  return out;
+}
+
+/**
+ * The fangs show in the reared pose from the walker's view (kit/03-METHOD.md, The creatures): the middle and
+ * every corner of each fang is seen from the walker's eyes, hidden neither by a box of the body nor by a bone
+ * of a leg.
+ */
+export function fangsShownFaults(world: World, ticks: readonly (SpiderTick & { eye: Vec3 })[]): string[] {
+  const n = spiderNumbers(world);
+  const boxes = bodyBoxes(n);
+  const out: string[] = [];
+  for (const t of ticks) {
+    const pose = spiderPose(t.spider, t.tick, world);
+    const back: Quat = [-pose.q[0], -pose.q[1], -pose.q[2], pose.q[3]];
+    const eye = turned(back, sub(t.eye, pose.p));
+    for (const fang of fangsOf(pose, n, world)) {
+      const places = [fang.p, ...CORNERS.map((c) => add(fang.p, turned(fang.q, [c[0] * n.fang[0], c[1] * n.fang[1], c[2] * n.fang[2]])))];
+      let hidden = 0;
+      for (const place of places) {
+        const own = turned(back, sub(place, pose.p));
+        const byBody = boxes.some((box) => crosses(eye, mix3(eye, own, SIGHT_SHORT01), box.at, box.size));
+        const byLeg = pose.legs.some((leg) => [[leg.hip, leg.knee], [leg.knee, leg.tip]].some(([from, to]) => {
+          for (let i = 0; i <= SIGHT_PIECES; i += 1) for (let k = 0; k <= SIGHT_PIECES; k += 1) if (dist(mix3(t.eye, place, i / SIGHT_PIECES), mix3(from, to, k / SIGHT_PIECES)) < n.legThickM / 2) return true;
+          return false;
+        }));
+        if (byBody || byLeg) hidden += 1;
+      }
+      if (hidden > 0) out.push(`tick ${t.tick} (${t.spider.action}): ${hidden} of the ${places.length} places measured on fang ${fang.side} are hidden from the walker's eyes`);
+    }
   }
   return out;
 }

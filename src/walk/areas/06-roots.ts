@@ -26,7 +26,9 @@ export function roots(b: AreaBuilder): void {
   const cutThin = b.act(thin, 'cut', webs, { thing: 'thin roots', needs: { inHand: [machete] } });
   const cutInto = b.act(webs, 'cut', cutWebs, { thing: 'webs', needs: { inHand: [machete] } });
   const back = b.act(cutWebs, 'back', rears);
-  const stepBack = b.act(rears, 'step back', opening);
+  // The two states of the fight are one place: the step back is told by the walker's feet, not by where they stand
+  // (types.ts, ActRow.step). Until he has made it the table stands in the rear, and the lantern can be held up to it.
+  const stepBack = b.act(rears, 'step back', opening, { step: 'back' });
   const flinch = b.act(rears, 'light', rears, { thing: spider, needs: { inHand: [lantern] } });
   const hit = b.act(opening, 'hit', rears, { thing: spider, needs: { inHand: [machete] }, hits: spider, toWhenDown: fallen });
   const through = b.act(fallen, 'walk', far);

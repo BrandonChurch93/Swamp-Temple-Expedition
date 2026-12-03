@@ -7,8 +7,8 @@
 // The keys are named by where they lie on the keyboard (KeyboardEvent.code), not by their letter, so that
 // they lie the same on every layout. DESKTOP_KEYS below is the one list of them: the page shows it, and the
 // lines for README.md are the same lines.
-import type { HandName, Pose, Quat, TickInputs, Vec3 } from '../walk/contract.ts';
-import { MAIN_HAND_SIDE } from './hand-side.ts';
+import type { HandName, Pose, TickInputs, Vec3 } from '../walk/contract.ts';
+import { handHeld, turnOf, type HandRestKeys } from './hand-rest.ts';
 
 /** The numbers of the desktop, from `walk` and `engine` in config/showcase.json. */
 export interface DesktopNumbers {
@@ -58,15 +58,8 @@ export const LIST_KEY = 'KeyH';
 /** The mouse buttons, by MouseEvent.button: the left one is the main hand, the right one the other. */
 const BUTTON_HANDS: Record<number, HandName> = { 0: 'main', 2: 'other' };
 
-const RAD = Math.PI / 180;
 const clamp = (v: number, low: number, high: number) => Math.min(high, Math.max(low, v));
 
-/** A turn to the left about the upright by `yawDeg`, then a tilt up by `pitchDeg` about the thing's own side. */
-function turnOf(yawDeg: number, pitchDeg: number): Quat {
-  const [sy, cy] = [Math.sin((yawDeg * RAD) / 2), Math.cos((yawDeg * RAD) / 2)];
-  const [sx, cx] = [Math.sin((pitchDeg * RAD) / 2), Math.cos((pitchDeg * RAD) / 2)];
-  return [cy * sx, sy * cx, 0 - sy * sx, cy * cx];
-}
 
 /**
  * The desktop as a device: it gathers what the mouse and the keys did, and `take()` gives the inputs of the
@@ -74,6 +67,8 @@ function turnOf(yawDeg: number, pitchDeg: number): Quat {
  */
 export class DesktopDevice {
   private readonly n: DesktopNumbers;
+  /** The three keys of the rest place, under the names ./hand-rest.ts reads them by. */
+  private readonly restKeys: HandRestKeys;
   private readonly down = new Set<string>();
   /** The turn the mouse asked for since the last tick, in degrees to the left. */
   private turnDeg = 0;
@@ -88,6 +83,7 @@ export class DesktopDevice {
 
   constructor(numbers: DesktopNumbers) {
     this.n = numbers;
+    this.restKeys = { desktopHandSideM: numbers.handSideM, desktopHandDownM: numbers.handDownM, desktopHandNearM: numbers.handNearM };
     this.aim = { main: this.rest(), other: this.rest() };
   }
 
@@ -154,18 +150,15 @@ export class DesktopDevice {
     this.down.clear();
   }
 
+  /**
+   * Where a hand is held. The sum is ./hand-rest.ts's, written once: a hand that the mouse and the wheel have
+   * not moved stands exactly where `handAtRest` puts it for this head.
+   */
   private hand(name: HandName, head: Vec3): Pose {
     const a = this.aim[name];
-    const [yaw, pitch] = [a.yawDeg * RAD, clamp(this.pitchDeg + a.pitchDeg, -this.n.pitchLimitDegrees, this.n.pitchLimitDegrees) * RAD];
-    // In the rig's frame -z is ahead, +x the walker's right, +y up. Which side the main hand is on: ./hand-side.ts.
-    const right = (name === 'main') === (MAIN_HAND_SIDE === 'right');
-    const side = right ? this.n.handSideM : -this.n.handSideM;
-    const p: Vec3 = [
-      head[0] + side - Math.sin(yaw) * Math.cos(pitch) * a.reachM,
-      head[1] - this.n.handDownM + Math.sin(pitch) * a.reachM,
-      head[2] - Math.cos(yaw) * Math.cos(pitch) * a.reachM,
-    ];
-    return { p, q: turnOf(a.yawDeg, pitch / RAD) };
+    const pitchDeg = clamp(this.pitchDeg + a.pitchDeg, -this.n.pitchLimitDegrees, this.n.pitchLimitDegrees);
+    // In the rig's frame the walker faces ahead: the rig turns, and the head only tilts.
+    return handHeld(name, head, 0, this.restKeys, { yawDeg: a.yawDeg, pitchDeg, reachM: a.reachM });
   }
 
   /** The inputs of the tick that is made now. The turn gathered since the last tick goes into this tick and is gone. */
