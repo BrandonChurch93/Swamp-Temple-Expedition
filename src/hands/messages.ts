@@ -236,14 +236,23 @@ export function wordsOf(world: World, table: Walker, things: Record<string, Thin
   const shareOf = (at: Vec3): number => Math.min(1, Math.hypot(at[0] - eyes[0], at[1] - eyes[1], at[2] - eyes[2]) / numbers.readDistanceM);
   const heightAt = (at: Vec3): number => letterM * shareOf(at);
   const cut = (at: Vec3, text: string): boolean => linePoints(world, at, eyes, text, heightAt(at)).some(hidden);
-  /** The same ruling: such a line never stands nearer to his eyes than hands.build.wordsNearLeastM, measured on the plan. */
+  /**
+   * The same ruling: in open air such a line never stands nearer to his eyes than hands.build.wordsNearLeastM,
+   * measured on the plan. A solid goes before the least distance (the lead's ruling of Dec 3, 2026, 10:12 AM MT):
+   * where the face of a solid is nearer to him than the least distance and what the line needs, the line stands
+   * before that face, nearer than the least distance, its letters at the same angle. No line stands in or behind
+   * a solid, ever.
+   */
   const leastM = n.wordsNearLeastM;
   const along = (at: Vec3, reach: number): Vec3 => {
     const [dx, dz] = [at[0] - eyes[0], at[2] - eyes[2]];
     const far = Math.hypot(dx, dz);
     return far > 0 ? [eyes[0] + (dx / far) * reach, at[1], eyes[2] + (dz / far) * reach] : [eyes[0], at[1], eyes[2] - reach];
   };
+  /** Out to the least distance on his sight of it. Whether a solid stands there is `clear`'s to say, which comes after this at every use. */
   const noNearer = (at: Vec3): Vec3 => (Math.hypot(at[0] - eyes[0], at[2] - eyes[2]) >= leastM ? at : along(at, leastM));
+  /** How far a line is brought toward his eyes in one try: the height of its letters where it stands, which shrinks as it comes. */
+  const tryM = (reach: number): number => letterM * Math.min(1, reach / numbers.readDistanceM);
   const clear = (at: Vec3, text: string): Vec3 => {
     // Where it is clear as it stands, it stands: not a digit of its place moves.
     if (!cut(at, text)) return at;
@@ -251,13 +260,14 @@ export function wordsOf(world: World, table: Walker, things: Record<string, Thin
     // Toward his eyes a letter's height at a time until it is clear, then back toward the solid as far as the
     // solid lets it (halved eight times), so that the line gives way by as much as the solid asks and no more:
     // a walker who walks on at the solid sees it draw back evenly, not a letter's height at a time.
-    for (let reach = far - letterM; reach > leastM; reach -= letterM) {
+    // Nearer than the least distance too: a solid goes before it. Down to the height of one letter at reading distance from his eyes.
+    for (let [reach, back] = [far - tryM(far), tryM(far)]; reach > letterM; back = tryM(reach), reach -= back) {
       if (cut(along(at, reach), text)) continue;
-      let [open, shut] = [reach, reach + letterM];
+      let [open, shut] = [reach, reach + back];
       for (let halving = 0; halving < 8; halving += 1) { const mid = (open + shut) / 2; if (cut(along(at, mid), text)) shut = mid; else open = mid; }
       return along(at, open);
     }
-    // No place on that sight is clear: it stands at the least distance, and no nearer.
+    // No place on that sight is clear (he stands with his eyes at a solid's face): it stands at the least distance, and no nearer.
     return far > leastM ? along(at, leastM) : at;
   };
   /** The same ruling: a line that stood a tick ago goes toward its place no faster than hands.build.wordsMoveMps: no jump from one tick to the next. */
@@ -270,7 +280,8 @@ export function wordsOf(world: World, table: Walker, things: Record<string, Thin
   const beforeCurtain = (thing: Vec3): Vec3 => {
     if (toCurtain === null || toCurtain.awayM <= 0) return wordsPlace(numbers, thing, eyes, true).p;
     const [dx, dz] = [toCurtain.p[0] - eyes[0], toCurtain.p[1] - eyes[2]];
-    const reach = Math.max(leastM, Math.min(numbers.readDistanceM, toCurtain.awayM - letterM));
+    // What the line needs before the face: the height of its letters as they are there. With reach = awayM - letterM * reach / readDistanceM:
+    const reach = Math.min(numbers.readDistanceM, toCurtain.awayM / (1 + letterM / numbers.readDistanceM));
     return [eyes[0] + (dx / toCurtain.awayM) * reach, eyes[1], eyes[2] + (dz / toCurtain.awayM) * reach];
   };
   const farTicks = Math.max(1, Math.round(n.wordsFarSeconds / world.tickSeconds));
@@ -294,15 +305,24 @@ export function wordsOf(world: World, table: Walker, things: Record<string, Thin
    */
   const shutLine = (id: string, thing: string, text: string, stood: Vec3 | null, fresh: () => Vec3): Vec3 => {
     // Farther from the solid than reading distance a line that stands is not there to be read: it stays where it stood, and follows him nowhere.
-    if (stood !== null && !within) { lines += 1; return stood; }
-    const kept = stood !== null ? clear(noNearer(stood), text) : null;
+    // And a line that was come to earlier in this same tick has gone its way for this tick: it is moved no second time.
+    if (stood !== null && (!within || sameTick)) { lines += 1; return stood; }
+    // Where the face of the solid that shuts the way is nearer to him than the least distance and what a line needs,
+    // every line of the shut way is placed by its own rule at every tick (before that face for a thing left behind),
+    // and goes there at its bounded speed: it stands before the face where he looks at it, nearer than the least distance.
+    const atFace = toCurtain !== null && toCurtain.awayM > 0 && toCurtain.awayM / (1 + letterM / numbers.readDistanceM) < leastM;
+    const kept = stood !== null && !atFace ? clear(noNearer(stood), text) : null;
     let at: Vec3;
     if (kept !== null && !cut(kept, text)) { at = kept; lines += 1; } else at = clear(noNearer(lineUp(fresh())), text);
     // The lines that stand already: those come to in this tick; and, for a line placed anew, those that stood a
     // tick ago and are not yet come to in this one. A line that stays is not lifted off its place for one that
     // is itself looked at again later in this tick.
-    const anew = at !== kept;
+    const anew = at !== kept && !atFace;
     const stand = [...messages, ...(anew ? before.filter((m) => m.id !== id && !messages.some((now) => now.id === m.id)) : [])].filter((m) => m.floats === 'shut way' && m.showing && m.at !== null);
+    // The step between the lines keeps its size in his view as their letters do: a line over others starts from the
+    // lowest row that stands and is lifted from there, a step at a time, so that it sinks toward that row as he comes near.
+    const low = Math.min(...stand.map((m) => (m.at as Vec3)[1]));
+    if (low < at[1]) at = [at[0], low, at[2]];
     const probe = (p: Vec3): Message => ({ id, row: id, thing, text, floats: 'shut way', at: p, letterHeightM: heightAt(p), showing: true, why: '' });
     // The step between two lines is as large in his view as at reading distance: it shrinks with the nearer of the two.
     const stepTo = (m: Message, p: Vec3): number => lineStepM * Math.min(shareOf(m.at as Vec3), shareOf(p));
@@ -312,8 +332,12 @@ export function wordsOf(world: World, table: Walker, things: Record<string, Thin
       at = [at[0], at[1] + stepTo(near, at), at[2]];
     }
     // A line that stood a tick ago goes to its place at its bounded speed, whatever moved that place (a solid that
-    // cuts it, a line it must stand over, a place anew), and never nearer than the least distance.
-    return stood !== null ? noNearer(toward(stood, at)) : at;
+    // cuts it, a line it must stand over, a place anew), and in open air never nearer than the least distance.
+    // At the solid's face its place is nearer than the least distance by the ruling: there the least distance asks nothing of it on its way.
+    if (stood === null) return at;
+    // In open air a place on its way that is nearer than the least distance is put out to it, within the same bound:
+    // a walker who walks at a stood line pushes it before him by what he walks, which is less than the bound.
+    return atFace ? toward(stood, at) : toward(stood, clear(noNearer(toward(stood, at)), text));
   };
 
   for (const row of rows) {
