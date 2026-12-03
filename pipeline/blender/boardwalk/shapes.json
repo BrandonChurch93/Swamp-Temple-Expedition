@@ -1,19 +1,293 @@
 {
-  "note": "The numbers of the boardwalk's shapes, read by build.py. Each is the build's starting number, set in Phase 3 by the owner of the look-sample unit, judged beside LOOK and S02; none is a size or place of world/layout.json, which the script reads from that file. Metres, degrees, counts.",
-  "trunk": {
-    "aboveButtressOfWidth": 0.4, "aboveButtressNote": "world/layout.json, the note of every tree: the trunk narrows to about 0.4 of its width at the water line above the buttress",
-    "buttressHeightM": [3.0, 4.4], "flutes": [7, 10], "valley": 0.22, "rootSpreadPerM": 0.55, "around": 144,
-    "ringStepM": [0.07, 0.5], "leanM": [0.0, 0.5], "ridgeM": 0.035, "uvTileM": 2.0, "belowBedM": 0.4,
-    "limbs": [2, 4], "limbHeightM": [4.2, 7.5], "limbLengthM": [3.0, 6.5], "limbRadiusM": [0.2, 0.04]
-  },
-  "moss": { "clumpEveryM": [0.35, 0.8], "strands": [8, 16], "lengthM": [0.7, 3.2], "widthM": [0.015, 0.05], "stepM": 0.16 },
-  "liana": { "perTrunk": [2, 4], "topM": [8.0, 12.0], "outM": [0.9, 3.2], "radiusM": [0.025, 0.06], "waveM": 0.25 },
-  "deck": {
-    "plankWidthM": [0.13, 0.22], "gapM": [0.004, 0.02], "plankThickM": 0.04, "overhangM": [0.0, 0.07], "yawDeg": 1.6, "rollDeg": 1.2,
-    "sagM": 0.012, "liftM": 0.006, "postEveryM": [1.7, 2.3], "postRadiusM": [0.065, 0.09], "postRiseChance": 0.3, "postRiseM": [0.35, 1.0],
-    "stringer": [0.09, 0.15], "crossBeam": [0.1, 0.13], "breakM": 1.5, "breakKeep": 0.55
-  },
-  "bed": { "cellM": 0.5, "bumpM": 0.14 },
-  "render": { "samples": 32, "scale": 1.0, "sun": 3.5, "ground": 0.55, "waterRoughness": 1.0,
-    "colours": { "swamp-trunk-bark": [0.16, 0.12, 0.09], "dock-and-boardwalk-wood": [0.3, 0.29, 0.26], "hanging-moss": [0.33, 0.36, 0.27], "leafy-door-vines": [0.2, 0.19, 0.12], "silt-floor": [0.08, 0.07, 0.05], "black-swamp-water": [0.015, 0.015, 0.012] } }
+ "note": "The numbers of the boardwalk's shapes, read by build.py. Each is the build's starting number, set in Phase 3 by the owner of the look-sample unit, judged beside LOOK and S02; none is a size or place of world/layout.json, which the script reads from that file. Metres, degrees, counts.",
+ "trunk": {
+  "aboveButtressOfWidth": 0.4,
+  "aboveButtressNote": "world/layout.json, the note of every tree: the trunk narrows to about 0.4 of its width at the water line above the buttress",
+  "buttressHeightM": [
+   3.0,
+   4.4
+  ],
+  "flutes": [
+   7,
+   10
+  ],
+  "valley": 0.22,
+  "rootSpreadPerM": 0.55,
+  "around": 144,
+  "ringStepM": [
+   0.07,
+   0.5
+  ],
+  "leanM": [
+   0.0,
+   0.5
+  ],
+  "ridgeM": 0.035,
+  "uvTileM": 2.0,
+  "belowBedM": 0.4,
+  "limbs": [
+   2,
+   4
+  ],
+  "limbHeightM": [
+   4.2,
+   7.5
+  ],
+  "limbLengthM": [
+   3.0,
+   6.5
+  ],
+  "limbRadiusM": [
+   0.2,
+   0.04
+  ]
+ },
+ "moss": {
+  "clumpEveryM": [
+   0.35,
+   0.8
+  ],
+  "strands": [
+   8,
+   16
+  ],
+  "lengthM": [
+   0.7,
+   3.2
+  ],
+  "widthM": [
+   0.015,
+   0.05
+  ],
+  "stepM": 0.16
+ },
+ "liana": {
+  "perTrunk": [
+   2,
+   4
+  ],
+  "topM": [
+   8.0,
+   12.0
+  ],
+  "outM": [
+   0.9,
+   3.2
+  ],
+  "radiusM": [
+   0.025,
+   0.06
+  ],
+  "waveM": 0.25
+ },
+ "deck": {
+  "plankWidthM": [
+   0.13,
+   0.22
+  ],
+  "gapM": [
+   0.004,
+   0.02
+  ],
+  "plankThickM": 0.04,
+  "overhangM": [
+   0.0,
+   0.07
+  ],
+  "yawDeg": 1.6,
+  "rollDeg": 1.2,
+  "sagM": 0.012,
+  "liftM": 0.006,
+  "postEveryM": [
+   1.7,
+   2.3
+  ],
+  "postRadiusM": [
+   0.065,
+   0.09
+  ],
+  "postRiseChance": 0.3,
+  "postRiseM": [
+   0.35,
+   1.0
+  ],
+  "stringer": [
+   0.09,
+   0.15
+  ],
+  "crossBeam": [
+   0.1,
+   0.13
+  ],
+  "breakM": 1.5,
+  "breakKeep": 0.55
+ },
+ "bed": {
+  "cellM": 0.5,
+  "bumpM": 0.14
+ },
+ "render": {
+  "samples": 32,
+  "scale": 1.0,
+  "sun": 3.5,
+  "ground": 0.55,
+  "waterRoughness": 1.0,
+  "colours": {
+   "swamp-trunk-bark": [
+    0.16,
+    0.12,
+    0.09
+   ],
+   "dock-and-boardwalk-wood": [
+    0.3,
+    0.29,
+    0.26
+   ],
+   "hanging-moss": [
+    0.33,
+    0.36,
+    0.27
+   ],
+   "leafy-door-vines": [
+    0.2,
+    0.19,
+    0.12
+   ],
+   "silt-floor": [
+    0.08,
+    0.07,
+    0.05
+   ],
+   "black-swamp-water": [
+    0.015,
+    0.015,
+    0.012
+   ]
+  }
+ },
+ "canopy": {
+  "note": "The canopy over the outside areas of the way in (the areas of world/layout.json that carry fog_end_m). A closed sheet with crown masses on it, a roof and two walls on the sun's side, and gaps where a shaft is to fall. Each shaft is a point its axis passes through and its radius; the gap is where that axis, followed towards the sun of world/layout.json, meets the sheet. A shaft at the layout's sun (15 degrees up) is long: one beam passes high over the causeway and comes down at the break, so each is named by where its axis meets the water.",
+  "marginM": 5.0,
+  "roofM": 15.0,
+  "roofBumpM": 1.0,
+  "cellM": 1.0,
+  "skirtBottomM": 0.4,
+  "overInsideM": 3.0,
+  "crownEveryM": 3.2,
+  "crownRadiusM": [
+   2.0,
+   3.3
+  ],
+  "crownSquash": 0.55,
+  "ragged": 0.3,
+  "shafts": [
+   {
+    "name": "deck-patch",
+    "lands": [
+     0.3,
+     41.5
+    ],
+    "radiusM": 0.75,
+    "shows": "LOOK: the lit boards before the break; higher up the same beam is the ray at the upper right of LOOK and S02"
+   },
+   {
+    "name": "water-right-near",
+    "lands": [
+     3.6,
+     38.6
+    ],
+    "radiusM": 0.9,
+    "shows": "S02: the warm light on the water right of the break"
+   },
+   {
+    "name": "right",
+    "lands": [
+     7.2,
+     35.5
+    ],
+    "radiusM": 1.2,
+    "shows": "LOOK: the broad soft shaft behind the near right trunk"
+   },
+   {
+    "name": "far-right",
+    "lands": [
+     10.5,
+     29.5
+    ],
+    "radiusM": 1.4,
+    "shows": "S02: the rays in the upper right"
+   },
+   {
+    "name": "crossing-right",
+    "lands": [
+     2.6,
+     29.5
+    ],
+    "radiusM": 1.0,
+    "shows": "LOOK: the rays that cross before the right heads"
+   },
+   {
+    "name": "temple-front",
+    "lands": [
+     -4.5,
+     26.5
+    ],
+    "radiusM": 1.2,
+    "shows": "kit/02-SUBJECT.md, Light by area, area 2: gold-white shafts through the fog across the temple front"
+   },
+   {
+    "name": "left",
+    "lands": [
+     -6.0,
+     33.5
+    ],
+    "radiusM": 1.0,
+    "shows": "LOOK: the faint rays at the upper left"
+   },
+   {
+    "name": "far-left",
+    "lands": [
+     -8.0,
+     24.5
+    ],
+    "radiusM": 1.1,
+    "shows": "LOOK: the pale light behind the left heads"
+   },
+   {
+    "name": "water-left",
+    "lands": [
+     -3.6,
+     44.2
+    ],
+    "radiusM": 0.9,
+    "shows": "LOOK: the lit duckweed at the lower left"
+   },
+   {
+    "name": "landing-1",
+    "lands": [
+     5.0,
+     60.0
+    ],
+    "radiusM": 1.4,
+    "shows": "kit/02-SUBJECT.md, Light by area, area 1: broad shafts through the fog (no picture opened for it)"
+   },
+   {
+    "name": "landing-2",
+    "lands": [
+     -1.0,
+     66.0
+    ],
+    "radiusM": 1.2,
+    "shows": "kit/02-SUBJECT.md, Light by area, area 1 (no picture opened for it)"
+   }
+  ],
+  "beamsPass": [
+   "water",
+   "void",
+   "pillar",
+   "prop",
+   "root"
+  ],
+  "beamsPassNote": "Kinds of world/layout.json that do not count when a shaft's axis is tried for a free way to the sun: the water, and things too thin to close a beam."
+ }
 }

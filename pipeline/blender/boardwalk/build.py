@@ -48,6 +48,10 @@ class Shape:
                 q = [base + i * cols + j, base + i * cols + j + 1, base + (i + 1) * cols + j + 1, base + (i + 1) * cols + j]
                 self.f.append(q[::-1] if flip else q)
 
+    def tris(self, V, F, UV, C):
+        base = len(self.v); self.v += V; self.uv += UV; self.col += C
+        self.f += [[base + i for i in f] for f in F]
+
 PARTS = {}  # part id -> material name -> Shape
 def shape(part, material): return PARTS.setdefault(part, {}).setdefault(material, Shape())
 
@@ -310,7 +314,119 @@ def bed(s, part, trees):
         P.append(row); UV.append(uvr); C.append(cr)
     sh.grid(P, UV, C, (c.x, BED_Y - 5, c.z))
 
+def ico(level):
+    import bmesh
+    bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=level, radius=1.0)
+    V = [tuple(v.co) for v in bm.verts]; F = [[v.index for v in f.verts] for f in bm.faces]; bm.free()
+    return V, F
+
+def solids_mesh(passing, skip=()):
+    """The plain solids of the outside areas of world/layout.json, in the layout's frame, for rays."""
+    V, F = [], []
+    for a in LAY['areas']:
+        if not a.get('fog_end_m'): continue
+        for s_ in a['solids']:
+            if s_['kind'] in passing or s_['name'] in skip or (s_['kind'] == 'floor' and s_['centre'][1] < WATER_Y): continue
+            c, ax, az = frame_of(s_); hx, hy, hz = [v / 2 for v in s_['size']]
+            pieces = [(c, hx, hy, hz)]
+            if s_['kind'] == 'tree':
+                # A trunk is as wide as the layout says at the water line and narrows above its buttress (the layout's own note).
+                top = c.y + hy; cut = WATER_Y + SH['trunk']['buttressHeightM'][0] / 2; k = SH['trunk']['aboveButtressOfWidth'] * 1.5
+                if cut < top: pieces = [(Vector((c.x, (c.y - hy + cut) / 2, c.z)), hx, (cut - c.y + hy) / 2, hz), (Vector((c.x, (cut + top) / 2, c.z)), hx * k, (top - cut) / 2, hz * k)]
+            for c, hx, hy, hz in pieces:
+                base = len(V)
+                for dx in (-1, 1):
+                    for dy in (-1, 1):
+                        for dz in (-1, 1): V.append(tuple(c + ax * (dx * hx) + Vector((0, dy * hy, 0)) + az * (dz * hz)))
+                F += [[base + i for i in f] for f in ([0, 1, 3, 2], [4, 5, 7, 6], [0, 1, 5, 4], [2, 3, 7, 6], [0, 2, 6, 4], [1, 3, 7, 5])]
+    return V, F
+
+def canopy(part):
+    """The canopy over the outside areas: a closed sheet that casts, crown masses on it, and the gaps of the shafts."""
+    Cn = SH['canopy']; sh = shape(part, 'canopy-leaf'); rng = rng_for('canopy')
+    outside = [a for a in LAY['areas'] if a.get('fog_end_m')]
+    lo = [min(a['bounds']['min'][i] for a in outside) for i in range(3)]; hi = [max(a['bounds']['max'][i] for a in outside) for i in range(3)]
+    span = hi[0] - lo[0]
+    inside = [a for a in LAY['areas'] if not a.get('fog_end_m') and a['bounds']['max'][0] - a['bounds']['min'][0] < span]
+    x0, x1, z0, z1 = lo[0] - Cn['marginM'], hi[0] + Cn['marginM'], lo[2] - Cn['marginM'], hi[2] + Cn['marginM']
+    yR = Cn['roofM']; s = SUN.normalized()
+    shafts = []
+    from mathutils.bvhtree import BVHTree
+    tree = BVHTree.FromPolygons(*solids_mesh(SH['canopy']['beamsPass'])); side_u = Vector((-s.z, 0, s.x)).normalized(); side_v = s.cross(side_u)
+    def free(P, r):
+        return all(tree.ray_cast(P + side_u * (a * r) + side_v * (b * r) + s * 1.5, s, 400)[0] is None for a, b in ((0, 0), (0.6, 0), (-0.6, 0), (0, 0.6), (0, -0.6)))
+    for sf in Cn['shafts']:
+        asked = Vector((sf['lands'][0], WATER_Y, sf['lands'][1])); P = None
+        for ring in range(0, 22):
+            for q in range(8 if ring else 1):
+                cand = asked + Vector((math.cos(q * math.pi / 4 + ring), 0, math.sin(q * math.pi / 4 + ring))) * (ring * 0.4)
+                if P is None and free(cand, sf['radiusM']): P = cand
+        sf = {**sf, 'asked': sf['lands'], 'free': P is not None}
+        P = P or asked; sf['lands'] = [round(P.x, 2), round(P.z, 2)]
+        ts = {'roof': (yR - P.y) / s.y, 'far wall': (z0 - P.z) / s.z, 'side wall': (x1 - P.x) / s.x}
+        where = min(ts, key=lambda q: ts[q]); H = P + s * ts[where]
+        shafts.append({**sf, 'gap': [round(v, 2) for v in H], 'in': where, 'P': P})
+    def off_axis(c):
+        """How far a point stands from the nearest shaft's axis, less that shaft's radius: below zero it is in a gap."""
+        best = 1e9
+        for sf in shafts:
+            d = c - sf['P']; d = d - s * d.dot(s)
+            best = min(best, d.length - sf['radiusM'] * (1 + Cn['ragged'] * nz(c.x * 0.8, c.y * 0.8, c.z * 0.8)))
+        return best
+    def floor_of(x, z):
+        b = Cn['skirtBottomM'] + 1.2 * nz(x * 0.3, 7, z * 0.3)
+        for a in inside:
+            if a['bounds']['min'][0] - 2 < x < a['bounds']['max'][0] + 2 and a['bounds']['min'][2] - 2 < z < a['bounds']['max'][2] + 2: b = max(b, a['bounds']['max'][1] + Cn['overInsideM'])
+        return b
+    cell = Cn['cellM']
+    def sheet(f, na, nb, inside_pt):
+        V = [[f(a / na, b / nb) for b in range(nb + 1)] for a in range(na + 1)]
+        for a in range(na):
+            for b in range(nb):
+                q = [V[a][b], V[a][b + 1], V[a + 1][b + 1], V[a + 1][b]]
+                c = (Vector(q[0]) + Vector(q[1]) + Vector(q[2]) + Vector(q[3])) / 4
+                if off_axis(c) < 0: continue
+                sh.grid([[q[0], q[1]], [q[3], q[2]]], [[(0, 0), (1, 0)], [(0, 1), (1, 1)]], [[(0, 0, 0)] * 2] * 2, inside_pt)
+    mid = ((x0 + x1) / 2, 0.0, (z0 + z1) / 2)
+    sheet(lambda a, b: (x0 + (x1 - x0) * a, yR + Cn['roofBumpM'] * fbm(a * 9, 0, b * 14), z0 + (z1 - z0) * b), int((x1 - x0) / cell), int((z1 - z0) / cell), mid)
+    def far(a, b):
+        x = x0 + (x1 - x0) * a; fl = floor_of(x, z0); return (x, fl + (yR + 1.0 - fl) * b, z0 + 0.8 * nz(x * 0.2, b * 3, 0))
+    def east(a, b):
+        z = z0 + (z1 - z0) * a; fl = floor_of(x1, z); return (x1 + 0.8 * nz(0, b * 3, z * 0.2), fl + (yR + 1.0 - fl) * b, z)
+    sheet(far, int((x1 - x0) / cell), 12, mid); sheet(east, int((z1 - z0) / cell), 12, mid)
+    # Crown masses, placed by the seed: none where it would stand in a shaft.
+    V1, F1 = ico(1); V2, F2 = ico(2); step = Cn['crownEveryM']; crowns = 0
+    def crown(c, r, fine):
+        nonlocal crowns
+        if off_axis(c) < r * 0.8: return
+        V, F = (V2, F2) if fine else (V1, F1); k = rng.random() * 100; out = []
+        for v in V:
+            g = 1 + 0.38 * fbm(v[0] * 1.6 + k, v[1] * 1.6, v[2] * 1.6, 3)
+            out.append((c.x + v[0] * r * g, min(c.y + v[2] * r * g * Cn['crownSquash'], 19.5), c.z - v[1] * r * g))
+        sh.tris(out, [f[::-1] for f in F], [(0.5 + math.atan2(v[1], v[0]) / (2 * math.pi), 0.5 + v[2] / 2) for v in V], [(0, 0, 0)] * len(V)); crowns += 1
+    x = x0
+    while x <= x1:
+        z = z0
+        while z <= z1:
+            crown(Vector((x + rng.uniform(-1, 1) * step * 0.4, yR + rng.uniform(-1.4, 0.6), z + rng.uniform(-1, 1) * step * 0.4)), rng.uniform(*Cn['crownRadiusM']), False)
+            z += step
+        fl = floor_of(x, z0); y = fl + 1.0
+        while y < yR:
+            crown(Vector((x + rng.uniform(-1, 1), y, z0 + rng.uniform(-0.6, 1.2))), rng.uniform(*Cn['crownRadiusM']) * 0.85, True); y += step * 0.8
+        x += step
+    z = z0
+    while z <= z1:
+        fl = floor_of(x1, z); y = fl + 1.0
+        while y < yR:
+            crown(Vector((x1 + rng.uniform(-1.2, 0.6), y, z + rng.uniform(-1, 1))), rng.uniform(*Cn['crownRadiusM']) * 0.85, True); y += step * 0.8
+        z += step
+    return {'unit': UNIT, 'part': part, 'sun': list(SUN), 'bounds': {'x': [x0, x1], 'z': [z0, z1], 'roofY': yR}, 'crowns': crowns,
+            'shafts': [{k: v for k, v in sf.items() if k != 'P'} for sf in shafts]}
+
+GAPS = None
 def build():
+    global GAPS
+    GAPS = canopy(f'{UNIT}.canopy')
     solids = AREA['solids']; trees = [s for s in solids if s['kind'] == 'tree']; door = AREA['doors'][0]['p'] if AREA.get('doors') else None
     for s in solids:
         part = f"{UNIT}.{slug(s['name'])}"; rng = rng_for(s['name']); kind, name = s['kind'], s['name'].lower()
@@ -357,6 +473,7 @@ def export(objects, out):
         table.append({'part': part, 'file': os.path.relpath(file, ROOT).replace(os.sep, '/'), 'materials': sorted({o.data.materials[0].name for o in mine}),
                       'triangles': sum(len(p.vertices) - 2 for o in mine for p in o.data.polygons), 'bytes': os.path.getsize(file)})
     json.dump({'unit': UNIT, 'seed': SEED, 'blender': bpy.app.version_string, 'parts': table}, open(os.path.join(out, 'models.json'), 'w', encoding='utf8'), indent=1)
+    json.dump(GAPS, open(os.path.join(out, 'canopy-gaps.json'), 'w', encoding='utf8'), indent=1)
     return table
 
 def render(mats, png, view):
@@ -384,8 +501,36 @@ def render(mats, png, view):
     sc.render.image_settings.file_format = 'PNG'; sc.render.filepath = png; sc.view_settings.view_transform = 'Standard'
     bpy.ops.render.render(write_still=True)
 
+def sun_check(objects):
+    """Measured by rays against everything built here: does each shaft's axis reach the sun, and how much else does."""
+    from mathutils.bvhtree import BVHTree
+    V, F = [], []
+    for o in objects:
+        base = len(V); V += [tuple(v.co) for v in o.data.vertices]; F += [[base + i for i in p.vertices] for p in o.data.polygons]
+    # The things of world/layout.json in the outside areas that this script does not build stand in the check as their plain solids.
+    V2, F2 = solids_mesh(('water', 'void'), skip={s_['name'] for s_ in AREA['solids']}); base = len(V)
+    V += [(p[0], -p[2], p[1]) for p in V2]; F += [[base + i for i in f] for f in F2]
+    tree = BVHTree.FromPolygons(V, F); s = Vector((SUN.x, -SUN.z, SUN.y)).normalized()
+    def lit(p, skip=0.05): return tree.ray_cast(Vector((p[0], -p[2], p[1])) + s * skip, s, 400)[0] is None
+    def stopped_by(p, skip):
+        hit = tree.ray_cast(Vector((p[0], -p[2], p[1])) + s * skip, s, 400)
+        return None if hit[0] is None else [round(hit[0].x, 1), round(hit[0].z, 1), round(-hit[0].y, 1)]
+    for sf in GAPS['shafts']:
+        p = (sf['lands'][0], WATER_Y, sf['lands'][1]); sf['axisStoppedAt'] = stopped_by(p, 1.5)
+        print('SHAFT', sf['name'], 'gap', sf['gap'], sf['in'], 'lands', sf['lands'], 'axis stopped at:', sf['axisStoppedAt'])
+    rng = rng_for('sun-check'); b = GAPS['bounds']; n = 4000; seen = 0; stray = 0
+    for i in range(n):
+        p = Vector((rng.uniform(b['x'][0] + 6, b['x'][1] - 6), rng.uniform(WATER_Y, 6.0), rng.uniform(b['z'][0] + 6, b['z'][1] - 6)))
+        if lit(p):
+            seen += 1
+            near = min((((p - Vector((sf['lands'][0], WATER_Y, sf['lands'][1]))) - SUN.normalized() * (p - Vector((sf['lands'][0], WATER_Y, sf['lands'][1]))).dot(SUN.normalized())).length - sf['radiusM'] - 1.5) for sf in GAPS['shafts'])
+            stray += near > 0
+    GAPS['check'] = {'points': n, 'seeTheSun': seen, 'ofThoseOutsideEveryShaft': stray, 'note': 'points by the seed between the water and 6 m over the outside areas; rays against the shapes of this script and the plain solids of the other outside things of world/layout.json; outside means more than a shaft radius and 1.5 m from every axis'}
+    print('SUNCHECK', GAPS['check'])
+
 build()
 objects, mats = to_blender()
+sun_check(objects)
 if flag('out'):
     for row in export(objects, flag('out')): print('MADE', row['file'], row['triangles'], 'triangles', row['bytes'], 'bytes', row['materials'])
 if flag('render'): render(mats, flag('render'), flag('view', f'{UNIT}.look'))
