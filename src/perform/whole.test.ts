@@ -84,6 +84,25 @@ const looksUpAt = (head: Pose, top: Vec3): boolean => {
   const up = Math.min(top[1] - head.p[1], Math.tan((n.headMaxPitchDeg * Math.PI) / 180) * flat);
   return inFrame(framed(world, head, [top[0], head.p[1] + up, top[2]]), 1 / 2);
 };
+/**
+ * The last look back (world/layout.json, the last stop of the last area's path), read here on its own: its seconds,
+ * and what its words name: the top of the highest solid of the layout of a kind they name ("the crown of the
+ * tree"), as far down as the layout has the temple settled by then. And the ticks, in the last state of the table,
+ * at which that point stands in the frame drawn from his head.
+ */
+const lookBack = (() => {
+  const areas = world.sources.layout.areas as unknown as { unit: string; path?: { stop_s?: number; note?: string }[]; solids?: { kind?: string; centre: number[]; size: number[] }[]; water?: { temple_goes_down?: { settled_m?: number } } }[];
+  const last = areas.find((a) => a.unit === world.table.areas[world.table.areas.length - 1].unit);
+  const stop = [...(last?.path ?? [])].reverse().find((point) => (point.stop_s ?? 0) > 0);
+  const words = (stop?.note ?? '').toLowerCase().split(/[^a-z]+/);
+  let top: Vec3 | null = null;
+  for (const a of areas) for (const solid of a.solids ?? []) {
+    const y = solid.centre[1] + solid.size[1] / 2;
+    if (solid.kind !== undefined && words.includes(solid.kind) && (top === null || y > top[1])) top = [solid.centre[0], y, solid.centre[2]];
+  }
+  const down = last?.water?.temple_goes_down?.settled_m;
+  return { seconds: stop?.stop_s ?? 0, at: top === null || down === undefined ? null : ([top[0], top[1] - down, top[2]] as Vec3), ticks: 0, lastState: '' };
+})();
 /** Where each hand stood at each tick of the way in, as the states of the take have them: the tick, then the main hand's point and the other's. */
 const handsIn: number[] = [];
 
@@ -100,6 +119,8 @@ beforeAll(() => {
       const top = lookedUpAt(stop);
       if (top !== null && looksUpAt(state.walker.head, top)) stop.lookTicks += 1;
     }
+    if (state.walker.table.at !== lookBack.lastState) { lookBack.lastState = state.walker.table.at; lookBack.ticks = 0; }
+    if (lookBack.at !== null && inFrame(framed(world, state.walker.head, lookBack.at))) lookBack.ticks += 1;
     if (carried.includes(state.walker.table.at)) {
       const floor = movingOf(world, state).flatMap((m) => m.moving.floors).find((f) => inside(f.shape, state.walker.feet[0], state.walker.feet[2]));
       if (floor) {
@@ -187,6 +208,15 @@ describe('the first whole take', () => {
     for (const { stop, top } of named) console.log(`the stop of the way at [${stop.at.join(', ')}] (${stop.seconds} s): his head is up at [${top.map((v) => v.toFixed(2)).join(', ')}] for ${(stop.lookTicks * dt).toFixed(1)} s of the ${(stop.byTicks * dt).toFixed(1)} s he is by it.`);
     expect(named.length).toBeGreaterThan(0);
     expect(named.filter(({ stop }) => stop.lookTicks * dt < stop.seconds).map(({ stop }) => `[${stop.at.join(', ')}]: ${(stop.lookTicks * dt).toFixed(1)} s of ${stop.seconds} s`)).toEqual([]);
+  });
+
+  it('looks back at the last: in the last state of the table, as the boat carries him on, what the words of the last stop name (the crown of the tree, as far down as the temple has settled) stands in the frame drawn from his head for no less than the stop\'s seconds', () => {
+    const dt = run.performer.dt;
+    console.log(`the whole take: in \`${lookBack.lastState}\` the crown at [${(lookBack.at ?? []).map((v) => v.toFixed(2)).join(', ')}] is in his frame for ${(lookBack.ticks * dt).toFixed(1)} s; the last stop has ${lookBack.seconds} s.`);
+    expect(lookBack.at).not.toBeNull();
+    expect(lookBack.seconds).toBeGreaterThan(0);
+    expect(lookBack.lastState).toBe(run.told?.endedIn);
+    expect(lookBack.ticks).toBeGreaterThanOrEqual(Math.round(lookBack.seconds / dt));
   });
 
   it('has each thing in view as he takes it: at the tick a hand takes a thing, its grip stands inside the frame drawn from his head', () => {

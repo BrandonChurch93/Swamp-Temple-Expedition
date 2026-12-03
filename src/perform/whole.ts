@@ -14,6 +14,7 @@ import { reachAt, type Reach as SceneReach } from '../scenes/reach.ts';
 import { discRows, gapPoint, UNIT as GATE, type GateBuild } from '../scenes/gate/system.ts';
 import { UNIT as LOGRUN, type LogRunSlot } from '../scenes/logrun/system.ts';
 import { boarding } from '../scenes/escape/system.ts';
+import { sinkingOf } from '../scenes/escape/sinking.ts';
 import { buildOf as unitBuild } from '../scenes/area.ts';
 import { bodyShapes } from '../creatures/reach.ts';
 import { ALLIGATOR, alligatorNumbers, noseOf, shows, type AlligatorSlot } from '../creatures/alligator/rig.ts';
@@ -190,6 +191,26 @@ function standOut(p: Performer, r: Route, i: number, run: boolean): void {
   p.gaze = null;
 }
 
+/**
+ * The last stop of the way out (world/layout.json, the last area's path) and what its words name: the top of the
+ * highest solid of the layout of a kind they name ("Last look back: the crown of the tree above the water"), as far
+ * down as the temple has settled by then (`settled_m`). The lead's ruling of Dec 3, 2026, 3:50 PM MT: a stop on
+ * the boat is held by its act, the look back for its seconds, while the boat carries him.
+ */
+function lastLook(p: Performer): { at: Vec3; seconds: number } | null {
+  const layout = p.world.sources.layout as unknown as { areas: { unit: string; path?: { stop_s?: number; note?: string }[]; solids?: { kind?: string; centre: number[]; size: number[] }[] }[] };
+  const last = layout.areas.find((a) => a.unit === p.world.table.areas[p.world.table.areas.length - 1].unit);
+  const stop = [...(last?.path ?? [])].reverse().find((point) => (point.stop_s ?? 0) > 0);
+  if (!stop) return null;
+  const words = (stop.note ?? '').toLowerCase().split(/[^a-z]+/);
+  let best: Vec3 | null = null;
+  for (const a of layout.areas) for (const solid of a.solids ?? []) {
+    const top = solid.centre[1] + solid.size[1] / 2;
+    if (solid.kind !== undefined && words.includes(solid.kind) && (best === null || top > best[1])) best = [solid.centre[0], top, solid.centre[2]];
+  }
+  return best === null ? null : { at: [best[0], best[1] - sinkingOf(p.world).settledM, best[2]], seconds: stop.stop_s ?? 0 };
+}
+
 /** What the acts share: the performer, the way, and the table's walker as the route so far leaves him. */
 interface Ctx { p: Performer; r: Route; want: Walker; pace?: () => void; after?: Input }
 
@@ -305,6 +326,10 @@ function go(p: Performer, r: Route, act: Input, run: boolean, goesOn: boolean): 
   const boat = aboard(p);
   if (boat) {
     p.walk([boat.centre], { stop: true });
+    // Once he stands in the boat he turns round to what the words of the last stop name, and the boat carries him on.
+    p.until(() => changed() || !p.walking, p.n.comeSeconds);
+    const back = lastLook(p);
+    if (back) p.gaze = back.at;
     if (!p.until(changed, p.n.wayOnSeconds)) throw new Missed('the boat did not carry him on');
     return;
   }
@@ -1267,8 +1292,10 @@ export function wholeRoute(p: Performer): Told {
     if (p.setBacks > 0) { stoppedAt = nameOf(act); why = `a set-back took the walker (tick ${p.state.tick})`; break; }
   }
   halt(p);
-  if (stoppedAt === null) lookAround(p, 2);
-  p.wait(1);
+  // The last look back lasts the stop's seconds while the boat carries him on; the take ends with it.
+  const back = stoppedAt === null && aboard(p) !== null ? lastLook(p) : null;
+  if (back) { p.gaze = back.at; p.wait(back.seconds); }
+  else { if (stoppedAt === null) lookAround(p, 2); p.wait(1); }
   // A whole take ends on an even count of ticks: where it would be odd, he holds still one tick more.
   if (p.inputs.length % 2 !== 0) p.wait(p.dt);
   return { acts: n, of: acts.length, endedIn: p.state.walker.table.at, stoppedAt, why, passedOver, stops: stops() };
