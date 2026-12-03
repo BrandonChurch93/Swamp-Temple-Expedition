@@ -367,6 +367,7 @@ def eye(sh, s, side):
 
 def scute(sh, s, across01, long01, wide01, tall_m, front_tall01=None, pad_up01=None):
     """One keeled scute: its base on the skin, its ridge along the body. front_tall01: how high the ridge's front end stands, of its rear end; left out, it is the crest's."""
+    knob = front_tall01 is not None  # a plate of the back; the crest of the tail keeps its leaning ridge
     if front_tall01 is None: front_tall01 = SC['ridgeFrontTall01']
     if pad_up01 is None: pad_up01 = SC['padUp01']
     sh.tag = 'scute'
@@ -380,14 +381,22 @@ def scute(sh, s, across01, long01, wide01, tall_m, front_tall01=None, pad_up01=N
     base = [sh.point(c + sink, uv) for c, uv in zip(corners, uvs)]
     # The ridge leans back: low at the front, highest near the rear end, as a scute stands.
     front = sh.point(lerp(top_at(s0, across01), top_at(s1, across01), SC['ridgeFrontAt01']) + Vector((0, tall_m * front_tall01, 0)), body_uv(lerp(s0, s1, SC['ridgeFrontAt01']), theta(across01)))
-    back = sh.point(lerp(top_at(s0, across01), top_at(s1, across01), SC['ridgeBackAt01']) + Vector((0, tall_m, 0)), body_uv(lerp(s0, s1, SC['ridgeBackAt01']), theta(across01)))
+    back = sh.point(lerp(top_at(s0, across01), top_at(s1, across01), SC['ridgeBackAt01']) + Vector((0, tall_m * (front_tall01 if knob else 1), 0)), body_uv(lerp(s0, s1, SC['ridgeBackAt01']), theta(across01)))
     inside = middle + sink
     # The plate itself: a low slab on the skin, drawn in a little from its foot, and the keel stands on that.
     rise = Vector((0, tall_m * pad_up01, 0))
     pad = [sh.point(lerp(c, middle, SC['padIn01']) + rise, uv) for c, uv in zip(corners, uvs)]
     for j in range(len(base)): sh.face([base[j], base[(j + 1) % len(base)], pad[(j + 1) % len(base)], pad[j]], inside)
     sh.face([pad[0], pad[1], front], inside); sh.face([pad[2], pad[3], back], inside)
-    sh.face([pad[1], pad[2], back, front], inside); sh.face([pad[3], pad[0], front, back], inside)
+    if knob:
+        # A plate of the back is a low knob with a ridge: the keel is highest at plateMidAt01 of its run and falls to both ends.
+        at = SC['plateMidAt01']
+        mid = sh.point(lerp(top_at(s0, across01), top_at(s1, across01), at) + Vector((0, tall_m, 0)), body_uv(lerp(s0, s1, at), theta(across01)))
+        for a, b in ((pad[1], pad[2]), (pad[3], pad[0])):
+            first, last = (front, back) if a is pad[1] else (back, front)
+            sh.face([a, b, mid], inside); sh.face([b, last, mid], inside); sh.face([a, mid, first], inside)
+    else:
+        sh.face([pad[1], pad[2], back, front], inside); sh.face([pad[3], pad[0], front, back], inside)
 
 def tube(sh, joints, radii, flats, row, v_from, wide_last=None):
     """A tube through its joints, closed at both ends: a toe. Its UVs lie in the leg's row of the strip beside the body's skin, from v_from metres on."""
@@ -533,10 +542,12 @@ def teeth(sh):
     n = JW['teeth']
     sh.tag = sh.mat = 'tooth'
     for i in range(n):
-        for side in SIDES:
+        for k, side in enumerate(SIDES):
             s = lerp(JW['teethFrom01'], JW['teethTo01'], (i + 1 / 2) / n) * HINGE
             x = half_width(s) * nose_round(s)
-            tall = JW['toothTall01'] * TALL * lerp(1, JW['toothBackTall01'], i / n)
+            # Few and uneven, as the sheet has them: some places stand empty and each tooth has a height of its own.
+            if chance(i, k, JW['toothMix'][0]) < JW['toothGaps01']: continue
+            tall = JW['toothTall01'] * TALL * lerp(1, JW['toothBackTall01'], i / n) * (1 - JW['toothDiffer01'] * chance(i, k, JW['toothMix'][1]))
             sh.bind = spine_weights(s)
             tooth(sh, Vector((side * x * JW['teethOut01'], mouth(s)[0], z_of(s))), -tall, JW['toothWide01'] * TALL, body_uv(s, math.pi + side * math.pi / 2))
             s2 = lerp(JW['teethFrom01'], JW['teethTo01'], (i + 1) / n) * HINGE
