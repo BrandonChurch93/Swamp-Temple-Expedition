@@ -735,6 +735,20 @@ export class StandInWorld implements DrawableScene {
     return { p: this.camera.position.toArray(), q: this.camera.quaternion.toArray(), viewHeightDegrees: this.camera.fov };
   }
 
+  /**
+   * The ball one part fills in the world as the list has it now: around the box of every stand-in piece and every
+   * built model of the part that is drawn. Null where nothing of the part is drawn.
+   */
+  ballOfPart(part: string): { middle: [number, number, number]; radiusM: number } | null {
+    const all = new THREE.Box3();
+    const one = new THREE.Box3();
+    for (const kept of this.kept.values()) if (kept.thing.part === part) all.union(one.setFromObject(kept.mesh));
+    for (const root of this.models?.rootsOf(part) ?? []) all.union(one.setFromObject(root));
+    if (all.isEmpty()) return null;
+    const ball = all.getBoundingSphere(new THREE.Sphere());
+    return { middle: [ball.center.x, ball.center.y, ball.center.z], radiusM: ball.radius };
+  }
+
   /** The views the look draws in the drawer's place: its own list, less the drawer's own views. None where the look draws no sample. */
   viewsOfLook(): string[] {
     if (!this.look?.drawSample) return [];

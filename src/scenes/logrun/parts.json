@@ -100,7 +100,7 @@
     {
       "id": "logrun.spiked-log-1",
       "name": "Spiked log 1",
-      "method": "Hero things",
+      "method": "Determinism and simulation caching",
       "state": "stand-in",
       "madeOf": {
         "by": "stand-in",
@@ -112,7 +112,7 @@
     {
       "id": "logrun.spiked-log-2",
       "name": "Spiked log 2",
-      "method": "Hero things",
+      "method": "Determinism and simulation caching",
       "state": "stand-in",
       "madeOf": {
         "by": "stand-in",
@@ -124,7 +124,7 @@
     {
       "id": "logrun.spiked-log-3",
       "name": "Spiked log 3",
-      "method": "Hero things",
+      "method": "Determinism and simulation caching",
       "state": "stand-in",
       "madeOf": {
         "by": "stand-in",

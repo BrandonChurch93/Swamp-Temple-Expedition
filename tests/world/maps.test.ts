@@ -9,7 +9,8 @@ import { describe, expect, it } from 'vitest';
 import { readRawConfig } from '../../src/core/config-facts.ts';
 import { makeLook } from '../../src/world/index.ts';
 import { readLook } from '../../src/world/look.ts';
-import { folderOfModel, Sheets, sheetsOf, type SheetLoader } from '../../src/world/maps.ts';
+import { cutCards, cutOfSample, folderOfModel, Sheets, sheetsOf, type SheetLoader } from '../../src/world/maps.ts';
+import { OutsideLook } from '../../src/world/outside.ts';
 import { surfaceMaterial, surfaceNames } from '../../src/world/surfaces.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -138,6 +139,24 @@ describe('the sheets of a dressed model', () => {
     expect(none.without).toEqual([]);
   });
 
+  it('are found in the table a unit names for the folder of its models, and in the look file\'s table only where no unit names one', async () => {
+    const ofUnit = `public/${folder}the-table-of-the-unit.json`;
+    const table = { maps: { [bark]: { colour: 'bark.colour.png' } } };
+    const loader = memory(table);
+    const sheets = new Sheets(loader, numbers, [ofUnit, 'public/models/another-unit/models-of-another.json']);
+    expect(sheets.tableNameOf(file)).toBe('the-table-of-the-unit.json');
+    expect(sheets.tableNameOf('public/models/another-unit/a-stone.glb')).toBe('models-of-another.json');
+    expect(sheets.tableNameOf('public/models/a-third-unit/a-stone.glb')).toBe(numbers.tableFile);
+    expect(numbers.tableFile).not.toBe('the-table-of-the-unit.json');
+    const trunk = surface(bark);
+    sheets.dress(file, trunk);
+    await sheets.settled();
+    expect(loader.asked).toContain(`${folder}the-table-of-the-unit.json`);
+    expect(loader.asked).not.toContain(folder + numbers.tableFile);
+    // A unit's table that is no plain file name is said at once.
+    expect(() => new Sheets(loader, numbers, ['public/models/a-unit/'])).toThrow(/no plain file name/);
+  });
+
   it('give the surface their colour and their height in place of the made grain, and their normal in place of the made relief', () => {
     const shader = {
       uniforms: {},
@@ -146,14 +165,14 @@ describe('the sheets of a dressed model', () => {
     };
     surface(bark).onBeforeCompile(shader as never, null as never);
     const body = shader.fragmentShader;
-    expect(body).toMatch(/#ifdef USE_MAP[^#]*sfAlbedo = texture2D\(map, vMapUv\)\.rgb;\s*sfSeam = 0\.0;\s*#endif/);
+    expect(body).toMatch(/#ifdef USE_MAP[^#]*sfAlbedo = texture2D\(map, vMapUv\)\.rgb \* uSfSheet\.rgb;\s*sfSeam = 0\.0;\s*#endif/);
     expect(body).toMatch(/#ifdef USE_BUMPMAP[^#]*sfH = texture2D\(bumpMap, vBumpMapUv\)\.r;[^#]*sfAlbedo = mix\(uSfDark, uSfColour, sfH \* sfH\)[^#]*sfSeam = 0\.0;\s*#endif/);
     expect(body).toMatch(/#if defined\(USE_NORMALMAP\) \|\| defined\(USE_BUMPMAP\)[^#]*sfHm \*= sfMoss;\s*#endif/);
     // The colour sheet is read after the height, so it wins where both lie.
     expect(body.indexOf('#ifdef USE_BUMPMAP')).toBeLessThan(body.indexOf('#ifdef USE_MAP'));
     // The sheet's colour is taken before the lichen, the moss and the wet are laid over it, and the relief is let go before it bends the normal.
-    expect(body.indexOf('sfAlbedo = texture2D(map, vMapUv).rgb;')).toBeGreaterThan(0);
-    expect(body.indexOf('sfAlbedo = texture2D(map, vMapUv).rgb;')).toBeLessThan(body.indexOf('float sfLichen'));
+    expect(body.indexOf('sfAlbedo = texture2D(map, vMapUv).rgb * uSfSheet.rgb;')).toBeGreaterThan(0);
+    expect(body.indexOf('sfAlbedo = texture2D(map, vMapUv).rgb * uSfSheet.rgb;')).toBeLessThan(body.indexOf('float sfLichen'));
     expect(body.indexOf('sfHm *= sfMoss;')).toBeLessThan(body.indexOf('normal = sfBump('));
     expect(body.indexOf('diffuseColor.rgb = sfAlbedo;')).toBeGreaterThan(body.indexOf('float sfWet'));
   });
@@ -193,5 +212,52 @@ describe('the look the page is handed, and the sheets', () => {
     expect((mesh.material as THREE.MeshStandardMaterial).map).toBeNull();
     expect((mesh.material as THREE.MeshStandardMaterial).name).toBe(bark);
     expect(made.without).toEqual([]);
+  });
+});
+
+describe('the alpha of a card', () => {
+  const tiers = (config as unknown as { tiers: Record<string, { samples: number }> }).tiers;
+  const counts = Object.values(tiers).map((t) => t.samples).filter((n) => n > 1);
+
+  it('is a share of cover: the samples of a frame cut it at even steps, so the share of them a place passes is its alpha', () => {
+    expect(counts.length).toBeGreaterThan(0);
+    for (const count of counts) {
+      const cuts = Array.from({ length: count }, (_, i) => cutOfSample(i, count, numbers.alphaCut01));
+      for (const cut of cuts) expect(cut > 0 && cut < 1).toBe(true);
+      expect(new Set(cuts).size).toBe(count);
+      for (const alpha of [0, 0.1, 0.3, 0.5, 0.77, 1]) {
+        const passed = cuts.filter((cut) => alpha > cut).length / count;
+        expect(Math.abs(passed - alpha)).toBeLessThanOrEqual(0.5 / count + 1e-9);
+      }
+    }
+    // A frame of one sample cuts at the look's one cut.
+    expect(cutOfSample(0, 1, numbers.alphaCut01)).toBe(numbers.alphaCut01);
+  });
+
+  it('is cut by the sample while the look draws it, on cards alone, and stands at the look\'s one cut again after', async () => {
+    const loader = memory({ maps: { [bark]: { colour: 'bark.colour.png' }, [leaves]: { colour: 'leaves.colour.png', alpha: true } } });
+    const sheets = new Sheets(loader, numbers);
+    const trunk = surface(bark);
+    const card = surface(leaves);
+    sheets.dress(file, trunk);
+    sheets.dress(file, card);
+    await sheets.settled();
+    const group = new THREE.Group();
+    group.add(new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), trunk), new THREE.Mesh(new THREE.PlaneGeometry(1, 1), card), new THREE.Mesh(new THREE.PlaneGeometry(1, 1), card));
+    const count = Math.max(...counts);
+    const seen: number[] = [];
+    for (let index = 0; index < count; index += 1) {
+      const back = cutCards(group, cutOfSample(index, count, numbers.alphaCut01));
+      seen.push(card.alphaTest);
+      expect(card.alphaTest).toBe((index + 0.5) / count);
+      expect(trunk.alphaTest).toBe(0);
+      back();
+      // The shadow's map is drawn once a frame, between samples: it finds the one cut.
+      expect(card.alphaTest).toBe(numbers.alphaCut01);
+    }
+    expect(new Set(seen).size).toBe(count);
+    // The look of the outside does so for each sample it draws: after the shadow's map, around its own three passes.
+    const drawn = OutsideLook.prototype.drawSample.toString();
+    expect(drawn).toMatch(/castShadows\(r\);[\s\S]*cutCards\)?\(this\.world, [\s\S]*cutOfSample\)?\(ctx\.sample\.index, ctx\.sample\.count, this\.facts\.look\.surfaces\.sheets\.alphaCut01\)\);[\s\S]*try \{[\s\S]*this\.drawCut\(ctx\);[\s\S]*finally \{[\s\S]*uncut\(\);/);
   });
 });

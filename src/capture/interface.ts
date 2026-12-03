@@ -12,10 +12,10 @@
 // a number, camera, shot or event that was not computed.
 import { FixedClock } from '../core/clock.ts';
 import { finalSize, type PageConfig, type PageData } from '../core/page-config.ts';
-import { FrameRenderer, type DrawableScene } from '../core/renderer.ts';
+import { FrameRenderer, viewHeightDegrees, type DrawableScene } from '../core/renderer.ts';
 import { STANDIN_VIEWS, StandInWorld } from '../core/standins.ts';
 import { ModelsDrawer } from '../core/models.ts';
-import { eyesLookingAt, type ViewCamera } from '../core/view-camera.ts';
+import { eyesLookingAt, lookCamera, type ViewCamera } from '../core/view-camera.ts';
 import { isTierName, samplesOf, shutterSeconds, type TierName } from '../core/sampler.ts';
 import { nearest, presetList, START_PRESET, type Preset } from './presets.ts';
 import { wordsNumbers } from '../core/words.ts';
@@ -85,6 +85,9 @@ export interface Take {
  * the part's row in parts/PARTS.json, which is the `part` of the things a folder hands the drawer (src/core/draw.ts).
  */
 export const PART_WORD = 'part';
+/** The word in the address that marks a look, as `npm run look` gives it beside the part: `look=1`. With it, the still of a view is the look of the part. */
+export const LOOK_WORD = 'look';
+export const LOOK_MARK = '1';
 
 /**
  * The word of the address that leaves the floating words out of the picture: `words=off`, in capture mode only.
@@ -168,6 +171,8 @@ export async function startShowcase(o: StartOptions): Promise<void> {
   // The part a look is of. A part is a thing of the world, so a page that is given one draws the world for it,
   // in capture too, where it has a world with things to draw; the address may still ask for the test scene.
   const partAsked = params.get(PART_WORD) || null;
+  // The mark of a look: with it and a part, the still of a view is drawn of that part (../core/view-camera.ts, lookCamera).
+  const lookAsked = partAsked !== null && params.get(LOOK_WORD) === LOOK_MARK;
   let drawsWorld = sceneByDefault(mode, seam) === 'world' || (partAsked !== null && sceneByDefault('live', seam) === 'world');
   if (sceneAsked === 'world') {
     drawsWorld = seam !== null;
@@ -206,6 +211,25 @@ export async function startShowcase(o: StartOptions): Promise<void> {
    * frame, a still of a view with no camera of its own and the walk in a window are seen from the walker's eyes.
    */
   let viewCamera: ViewCamera | null = null;
+  /**
+   * The look of the part the address named, for the still that is being drawn: where its camera stands. It starts
+   * at the camera of the view, or at the walker's eyes where the view has none, and is turned and brought to the
+   * part (../core/view-camera.ts, lookCamera). Where the list draws nothing of the part, or the part lies all
+   * around the camera, the view is drawn as it is, and the record says which.
+   */
+  const lookOfPart = (camera: ViewCamera | null): { camera: ViewCamera | null; says: Record<string, unknown> } => {
+    showWorld();
+    const ball = grey!.ballOfPart(partAsked!);
+    if (!ball) return { camera: null, says: { part: partAsked, drawn: false, why: 'The list the picture is drawn from draws nothing of this part at this tick: the view is drawn whole.' } };
+    const aspect = renderer!.width / renderer!.height;
+    const eyes = seam!.picture(run!.state).eyes;
+    const from = camera ? camera.p : (eyes.p as [number, number, number]);
+    const vfovDeg = camera ? camera.vfovDeg : viewHeightDegrees(config.formats.captureFovDegrees, aspect);
+    const at = lookCamera(from, vfovDeg, aspect, ball);
+    const says = { part: partAsked, drawn: true, middle: ball.middle, radiusM: ball.radiusM, from: camera ? `the camera of ${camera.key}` : "the walker's eyes", ...at };
+    if (!at.lookAt) return { camera: null, says: { ...says, why: "The camera stands inside the part's ball: the part lies around it, and the view is drawn whole." } };
+    return { camera: { key: camera ? camera.key : 'eyes', area: camera ? camera.area : '', p: at.p, lookAt: at.lookAt, vfovDeg }, says };
+  };
   /** Hands the drawer what stands in the world at the tick the run is at: from the walker's eyes, or from the camera of the judged view. */
   const showWorld = (): void => {
     const picture = seam!.picture(run!.state);
@@ -728,6 +752,10 @@ export async function startShowcase(o: StartOptions): Promise<void> {
             run!.goTo(state.tick);
           }
           await modelsSettled();
+          // A look of a part (the address has the part and the mark of a look): the camera is turned to the part
+          // and brought to where the part fills the picture. The state of the world is the view's, untouched.
+          const lookOf = lookAsked ? lookOfPart(camera) : undefined;
+          if (lookOf && lookOf.camera) viewCamera = lookOf.camera;
           const where = camera ? `From the camera of ${camera.key} in area ${camera.area} of the layout.` : `The camera of the view "${view}" is not built${lacks ? ` (${lacks})` : ''}: from the walker's eyes.`;
           const record = drawAt(secondsNow(), {
             kind: 'still',
@@ -740,6 +768,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
             note: state
               ? `${where} The world in the state the view names: the preset "${state.preset}" with the config's seed and no inputs, at tick ${state.tick}.`
               : `${where} The view "${view}" names no state: this is the world at the tick it stands at.`,
+            ...(lookOf === undefined ? {} : { look: lookOf.says }),
           });
           // What the drawer itself drew from: its camera's place and turn and the height of its view, read back from it.
           return Object.assign(record, { drawnFrom: grey!.cameraNow() });
