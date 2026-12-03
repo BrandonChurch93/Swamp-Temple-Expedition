@@ -61,7 +61,7 @@ function handsOnFaults(systems: readonly System[]): { faults: string[]; scene: n
         if (!row) continue;
         const what = `${at.id}: ${row.verb} ${row.thing}`;
         let s = placed;
-        const still = stillInputs(w);
+        let still = stillInputs(w);
         // The ticks at which the table took the row: one act gives several events of a tick, so it is counted once a tick.
         let taken = 0;
         const step = (inputs: TickInputs): void => {
@@ -73,7 +73,11 @@ function handsOnFaults(systems: readonly System[]): { faults: string[]; scene: n
           const moved = withHandAt(from, s.walker.rig, hand, p);
           return { ...moved, grip: { ...moved.grip, [hand]: closed } };
         };
+        const stood = s;
         step(still);
+        // A state under the water holds only while his head is under it (the walk tells it by his eyes against the
+        // surface): where standing does not hold him and he stands in water, he rests with his eyes halfway down it.
+        if (s.walker.table.at !== at.id && s.walker.depthM > 0) { still = { ...still, head: { ...still.head, p: [still.head.p[0], s.walker.depthM / 2, still.head.p[2]] } }; s = stood; step(still); }
         if (s.walker.table.at !== at.id) { faults.push(`${what}: the walker at rest left the state for ${s.walker.table.at}`); continue; }
         // The tool of the row comes into its hand through the hands' own system: the hand closes where the tool rides.
         const tool = row.needs?.inHand?.[0];
