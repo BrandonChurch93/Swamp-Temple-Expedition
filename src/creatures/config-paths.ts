@@ -79,6 +79,7 @@ export const configPaths: readonly string[] = [
   'creatures.alligator.build.waveLengthM',
   'creatures.alligator.build.waveReachM',
   'creatures.alligator.build.eyeM',
+  'creatures.alligator.build.model',
   'creatures.alligator.build.underAfterPassM',
   'creatures.alligator.build.underDepthM',
   'creatures.alligator.build.eyesDepthM',

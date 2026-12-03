@@ -1,0 +1,191 @@
+// The sheets a maker lays beside a unit's models (the lead's ruling of 9:26 AM MT, Dec 3, 2026: material sheets,
+// height maps and normal maps are made by the builder whose shapes wear them; the look says which it reads).
+//
+// Where: beside the models, in the folder of the model's own file, listed in that folder's table (the file the
+// look file names, `surfaces.sheets.tableFile`) under `maps[<the name of the mesh's material>]`:
+//   colour   a PNG, sRGB: the surface's own colour, with no light, shadow, moss or wet in it; where the entry
+//            says `"alpha": true` its alpha cuts the shape (a card of leaves), at `surfaces.sheets.alphaCut01`;
+//   normal   a PNG, linear: +y up in the map, in the tangent frame of the mesh;
+//   height   a PNG, linear grey: 0 the deepest, 1 the highest. It shades the surface between its dark and its
+//            own colour where no colour sheet lies (dark in the furrows), and bends the normal where no
+//            normal sheet does.
+// Every sheet tiles, row 0 of the file is v = 1, and the mesh's `TEXCOORD_0` counts in tiles. The look finds
+// such a sheet by the name of the material alone. A map that is baked to a model's own unwrap and cannot tile
+// (a sculpted head) stays inside the model's file: the surface keeps the normal map its file's material holds
+// (./surfaces.ts, `own`), and a sheet of the table lies over it only where the table names one.
+//
+// The look lays its moss, lichen and wet over a sheet's colour (./surfaces.ts), by the masks of `COLOR_0` and
+// by where a face stands; where a normal or a height sheet is bound the look's own made grain is left out.
+import * as THREE from 'three';
+import { addressOfModel } from '../core/models.ts';
+
+/** What the site answers where a file is not there. */
+const NOT_FOUND = 404;
+
+/** The names of a sheet's file: plain, in the table's own folder, no step up and no address of another place. */
+const PLAIN_NAME = /^[A-Za-z0-9_-][A-Za-z0-9._-]*$/;
+
+/** What a table says of one material's sheets, as the look reads it. */
+export interface SheetEntry {
+  colour: string | null;
+  normal: string | null;
+  height: string | null;
+  alpha: boolean;
+}
+
+/** How a table and a sheet are read: on the page from the site's own address, in a test from memory. */
+export interface SheetLoader {
+  /** The table at an address, or null where the folder has none: a folder with no table has no sheets, and that is no fault. */
+  table(address: string): Promise<unknown>;
+  picture(address: string): Promise<THREE.Texture>;
+}
+
+/** The numbers of the look file for the sheets. */
+export interface SheetNumbers {
+  tableFile: string;
+  alphaCut01: number;
+  anisotropy: number;
+}
+
+/** The folder of a model's file as the site serves it, with its last slash, or null where the file is none the drawer would load. */
+export function folderOfModel(file: string): string | null {
+  const address = addressOfModel(file);
+  return address === null ? null : address.slice(0, address.lastIndexOf('/') + 1);
+}
+
+/**
+ * What a folder's table says of the sheets of one material: null where it names none. A name that is not a
+ * plain file name of the folder throws, with the name.
+ */
+export function sheetsOf(table: unknown, material: string): SheetEntry | null {
+  const maps = (table as { maps?: unknown } | null)?.maps;
+  if (typeof maps !== 'object' || maps === null || !Object.hasOwn(maps, material)) return null;
+  const entry = (maps as Record<string, unknown>)[material];
+  if (typeof entry !== 'object' || entry === null) throw new Error(`The table's entry for the sheets of "${material}" is no object.`);
+  const name = (key: string): string | null => {
+    const value = (entry as Record<string, unknown>)[key];
+    if (value === undefined || value === null) return null;
+    if (typeof value !== 'string' || !PLAIN_NAME.test(value)) throw new Error(`The table names the ${key} sheet of "${material}" as ${JSON.stringify(value)}: it is no plain file name of the table's own folder.`);
+    return value;
+  };
+  const alpha = (entry as Record<string, unknown>).alpha;
+  if (alpha !== undefined && typeof alpha !== 'boolean') throw new Error(`\`alpha\` of the sheets of "${material}" is neither true nor false.`);
+  const found = { colour: name('colour'), normal: name('normal'), height: name('height'), alpha: alpha === true };
+  if (found.alpha && found.colour === null) throw new Error(`The sheets of "${material}" say \`alpha\` and name no colour sheet to carry it.`);
+  return found.colour === null && found.normal === null && found.height === null ? null : found;
+}
+
+/** The sheets of one surface as they were read: null where the table names none or it could not be read. */
+export interface ReadSheets {
+  colour: THREE.Texture | null;
+  normal: THREE.Texture | null;
+  height: THREE.Texture | null;
+}
+
+/** Puts the read sheets on a surface of the look: the colour under its moss and wet, the normal and the height in place of its made grain. */
+export function laySheets(material: THREE.MeshStandardMaterial, entry: SheetEntry, read: ReadSheets, numbers: SheetNumbers): void {
+  const { colour, normal, height } = read;
+  for (const sheet of [colour, normal, height]) {
+    if (!sheet) continue;
+    sheet.wrapS = THREE.RepeatWrapping;
+    sheet.wrapT = THREE.RepeatWrapping;
+    sheet.anisotropy = numbers.anisotropy;
+    sheet.needsUpdate = true;
+  }
+  if (colour) {
+    colour.colorSpace = THREE.SRGBColorSpace;
+    material.map = colour;
+    if (entry.alpha) {
+      // A card: cut by the sheet's alpha, seen from both sides, and its shadow cut the same way.
+      material.alphaTest = numbers.alphaCut01;
+      material.side = THREE.DoubleSide;
+    }
+  }
+  if (normal) {
+    normal.colorSpace = THREE.NoColorSpace;
+    material.normalMap = normal;
+  }
+  if (height) {
+    // The height lies where three keeps a bump: the surface reads it there (./surfaces.ts).
+    height.colorSpace = THREE.NoColorSpace;
+    material.bumpMap = height;
+  }
+  material.needsUpdate = true;
+}
+
+/** Finds, loads and lays the sheets of the surfaces of built models, each file once. */
+export class Sheets {
+  /** Every sheet or table that could not be read or was named wrongly, with why: its surface keeps the look's own made grain. */
+  readonly without: { file: string; why: string }[] = [];
+  private readonly tables = new Map<string, Promise<unknown>>();
+  private readonly pictures = new Map<string, Promise<THREE.Texture | null>>();
+  private readonly onTheWay = new Set<Promise<void>>();
+
+  constructor(private readonly loader: SheetLoader, private readonly numbers: SheetNumbers) {}
+
+  private table(folder: string): Promise<unknown> {
+    const address = folder + this.numbers.tableFile;
+    let have = this.tables.get(address);
+    if (!have) {
+      have = this.loader.table(address).catch((e: unknown) => {
+        this.without.push({ file: address, why: String((e as Error)?.message ?? e).split('\n')[0] });
+        return null;
+      });
+      this.tables.set(address, have);
+    }
+    return have;
+  }
+
+  private picture(address: string): Promise<THREE.Texture | null> {
+    let have = this.pictures.get(address);
+    if (!have) {
+      have = this.loader.picture(address).catch((e: unknown) => {
+        this.without.push({ file: address, why: String((e as Error)?.message ?? e).split('\n')[0] });
+        return null;
+      });
+      this.pictures.set(address, have);
+    }
+    return have;
+  }
+
+  /** Lays on `material` the sheets that the table beside the model `file` names for the material's name, once they are read. */
+  dress(file: string, material: THREE.MeshStandardMaterial): void {
+    const folder = folderOfModel(file);
+    if (folder === null) return;
+    const work = this.table(folder)
+      .then(async (table) => {
+        const entry = sheetsOf(table, material.name);
+        if (entry === null) return;
+        const one = (name: string | null) => (name === null ? null : this.picture(folder + name));
+        const [colour, normal, height] = await Promise.all([one(entry.colour), one(entry.normal), one(entry.height)]);
+        laySheets(material, entry, { colour, normal, height }, this.numbers);
+      })
+      .catch((e: unknown) => {
+        this.without.push({ file: folder + this.numbers.tableFile, why: String((e as Error)?.message ?? e).split('\n')[0] });
+      })
+      .finally(() => {
+        this.onTheWay.delete(work);
+      });
+    this.onTheWay.add(work);
+  }
+
+  /** Resolves once nothing of the sheets is on its way. It never rejects: what failed is in `without`. */
+  async settled(): Promise<void> {
+    while (this.onTheWay.size > 0) await Promise.all([...this.onTheWay]);
+  }
+}
+
+/** The loader of the page: tables and pictures from the site's own address. */
+export function pageSheets(base: string): SheetLoader {
+  const pictures = new THREE.TextureLoader();
+  return {
+    table: async (address) => {
+      const got = await fetch(new URL(address, base).href);
+      // A folder with no table has no sheets: its models wear what their own files hold and the look's made grain.
+      if (got.status === NOT_FOUND) return null;
+      if (!got.ok) throw new Error(`${address}: ${got.status}`);
+      return got.json();
+    },
+    picture: (address) => pictures.loadAsync(new URL(address, base).href),
+  };
+}

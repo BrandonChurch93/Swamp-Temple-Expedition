@@ -81,6 +81,9 @@ export function roomsOf(world: World): Room[] {
   return rooms;
 }
 
+/** True where the water of a room rises at a state of the table: in the states of its obstacle, and in the state the walker is put back to. */
+export const risesAt = (room: Room, state: string): boolean => room.rising.includes(state) || room.back === state;
+
 /** The room whose water stands at a state of the table: its place in the rooms, or -1. */
 export const roomAt = (world: World, state: string): number => roomsOf(world).findIndex((r) => r.back === state || r.rising.includes(state));
 
@@ -378,7 +381,8 @@ export const system: System<EscapeSlot> = {
     const at = tick.table().at;
     const alongM = alongOf(wayOut(world.sources), tick.walker.feet);
     const room = roomsOf(world)[slot.water];
-    const surfaceYM = room && room.rising.includes(at) ? waterNext(world, slot.surfaceYM, tick.walker.head.p[1], alongM - slot.alongM, room.riseMps) : slot.surfaceYM;
+    // The water rises wherever it can get him: in the states of the row's obstacle, and in the state he is put back to, where he may wait (the lead's ruling of Dec 3, 2026, 9:00 AM MT).
+    const surfaceYM = room && risesAt(room, at) ? waterNext(world, slot.surfaceYM, tick.walker.head.p[1], alongM - slot.alongM, room.riseMps) : slot.surfaceYM;
     const length = lengthOf(boatOf(world.sources).line);
     const boatM = boarding(world.sources, world.table).carried.includes(at) ? Math.min(length, slot.boatM + buildOf(world.sources).boatSpeedMps * world.tickSeconds) : slot.boatM;
     // A block falls by the tick, in the seconds the config gives the fall; the wave's front keeps the furthest share it has reached.

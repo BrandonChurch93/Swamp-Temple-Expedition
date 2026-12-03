@@ -67,6 +67,8 @@ export interface AlligatorNumbers {
   underAfterPassM: number;
   underDepthM: number;
   eyesDepthM: number;
+  /** The file of the built body, as a path under the folder the build copies into the site. */
+  model: string;
 }
 
 function v3(v: unknown, what: string): Vec3 {
@@ -176,6 +178,7 @@ export function alligatorNumbers(world: World): AlligatorNumbers {
   // The wake of the landing runs the first stretch of the line; the pass runs on to the first corner past the broken end; the crossing to the line's end.
   const pastPass = way.at.find((a) => a > passAtM) ?? way.lengthM;
   const widths01 = numbersOf(build, ALLIGATOR, 'widths01');
+  const model = typeof build.model === 'string' && build.model !== '' ? build.model : fail('creatures.alligator.build.model is not a path in the config.');
   if (widths01.length < 2 || widths01.some((w) => !(w > 0) || w > 1)) fail('creatures.alligator.build.widths01 is not a list of two shares or more, each over 0 and no more than 1.');
   const liftM = v3(first[0].centre, 'the centre of the alligator in world/layout.json')[1] - way.points[0][1];
   // It slides under by the config's depth, and no deeper than the bed under its lines lets it: its underside never goes into the bed.
@@ -197,6 +200,7 @@ export function alligatorNumbers(world: World): AlligatorNumbers {
     scatterTickM: n('scatterSpeedMps') * world.tickSeconds,
     sinkTickM: n('sinkMps') * world.tickSeconds,
     widths01,
+    model,
     waveLengthM: n('waveLengthM'),
     waveReachM: n('waveReachM'),
     eyeM: n('eyeM'),
@@ -232,6 +236,56 @@ export function piecesOf(animal: Animal, n: AlligatorNumbers): PiecePose[] {
     const swing = n.waveReachM * (k / (count - 1)) * Math.sin((2 * Math.PI * alongM) / n.waveLengthM);
     const p = add(on.p, turned(q, [swing, n.liftM - animal.deepM, 0]));
     return { p, q, size: [n.size[0] * share, n.size[1], each] };
+  });
+}
+
+/** One piece of the built body at a tick: where its pivot stands, the middle of the piece on the spine, and how it is turned. */
+export interface BuiltPose { p: Vec3; q: Quat }
+
+/**
+ * The pieces of the built body, from the nose to the tip of the tail (kit/03-METHOD.md, The creatures: a body in
+ * parts on pivots). The ends of the pieces, its joints, lie on the line behind the nose and swing to a side with the
+ * way travelled: the tip of the tail the most, the nose not at all. Each piece lies from its front joint to its rear
+ * one, its nose end toward -z of its own frame, so the body bends at its joints and the wave runs down spine and
+ * tail. No clock is read.
+ */
+export function builtPiecesOf(animal: Animal, n: AlligatorNumbers): BuiltPose[] {
+  const line = n.lines[animal.line];
+  const count = n.widths01.length;
+  const each = n.size[2] / count;
+  const joints: Vec3[] = Array.from({ length: count + 1 }, (_, j) => {
+    const alongM = animal.alongM - j * each;
+    const on = onLine(line, alongM);
+    const swing = n.waveReachM * (j / count) * Math.sin((2 * Math.PI * alongM) / n.waveLengthM);
+    return add(on.p, turned(bodyTurn(on.yawDeg, 0, 0), [swing, n.liftM - animal.deepM, 0]));
+  });
+  return n.widths01.map((_, k) => {
+    const front = joints[k];
+    const rear = joints[k + 1];
+    return { p: mix3(front, rear, 1 / 2), q: bodyTurn(headingOf(front[0] - rear[0], front[2] - rear[2]), 0, 0) };
+  });
+}
+
+/** A node of the built body as its record keeps it: its name in the file, the node it rides (none: a piece of the spine) and its pivot in the body's frame. */
+export interface BuiltNode { name: string; rides: string | null; pivot: readonly number[] }
+
+/**
+ * Every node of the built body at a tick, in the order of its record. A piece of the spine stands where
+ * `builtPiecesOf` puts it. A node that rides another (the lower jaw on the head, each part of a leg on its piece of
+ * the trunk) is carried by it whole: it keeps its place on that piece and turns with it. The jaw is shut and the
+ * legs lie as the file has them; no motion of their own is built yet.
+ */
+export function builtNodesOf(animal: Animal, n: AlligatorNumbers, nodes: readonly BuiltNode[]): BuiltPose[] {
+  const spine = builtPiecesOf(animal, n);
+  const pieces = nodes.filter((node) => node.rides === null);
+  if (pieces.length !== spine.length) fail(`the record of the built body names ${pieces.length} pieces of the spine, creatures.alligator.build.widths01 has ${spine.length}.`);
+  const poseOf = new Map(pieces.map((node, k) => [node.name, { node, pose: spine[k] }]));
+  return nodes.map((node) => {
+    const own = poseOf.get(node.name);
+    if (own) return own.pose;
+    const carrier = poseOf.get(node.rides ?? '') ?? fail(`the node ${node.name} of the built body rides ${node.rides}, which is no piece of the spine.`);
+    const off: Vec3 = [node.pivot[0] - carrier.node.pivot[0], node.pivot[1] - carrier.node.pivot[1], node.pivot[2] - carrier.node.pivot[2]];
+    return { p: add(carrier.pose.p, turned(carrier.pose.q, off)), q: carrier.pose.q };
   });
 }
 
