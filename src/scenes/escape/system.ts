@@ -12,7 +12,7 @@ import { buildWalkTable } from '../../walk/table.ts';
 import { inside, topOf } from '../../walk/geometry.ts';
 import { standingRiseMps, waterNext } from '../../walk/timing.ts';
 import type { ActRow, WalkTable } from '../../walk/types.ts';
-import { areaOf, boundsOf, boxBetween, follow, kept, groundOf, METHOD, partId, report, routeAreas, slotAt, thingActs, thingsNamed, thingsOf, walkShape, walkedInto, type FarArea, type Mechanism, type OwnPart, type Reach, type Seen, type Thing } from '../logrun/blockout.ts';
+import { areaOf, boundsOf, boxBetween, follow, kept, groundOf, rowsBetween, METHOD, partId, report, routeAreas, slotAt, thingActs, thingsNamed, thingsOf, walkShape, walkedInto, type FarArea, type Mechanism, type OwnPart, type Reach, type Seen, type Thing } from '../logrun/blockout.ts';
 import { GRIPPING } from '../logrun/takes.ts';
 import { placesOf as heartPlaces } from '../heart/system.ts';
 import { alongOf, lengthOf, lowestBetween, pointAlong, UNIT, wayOut } from './way.ts';
@@ -395,6 +395,19 @@ export function reachOf(slot: EscapeSlot, world: World): Reach[] {
 }
 
 /**
+ * The slot brought to the table's state inside the system's own step. Every row between the two is one the walk
+ * took since the tick before, so each is taken as it happens, also where the table took two in one tick: no sheet
+ * and no block is made at once before his eyes. (A slot made at once, at a preset or behind a set-back, goes by
+ * `follow` and has its rows behind it.)
+ */
+function walked(slot: EscapeSlot, world: World, at: string): EscapeSlot {
+  if (slot.at === at) return slot;
+  let next = slot;
+  for (const row of rowsBetween(world.table, slot.at, at)) next = { ...mechanism.on({ ...next, at: row.from }, row, world), at: row.to };
+  return { ...next, at };
+}
+
+/**
  * The places of the table's states that a going leads into. A state of a room is the room, seen from above (the
  * heart without the altar's place, where the walker is put back to). Of the states outside, the first is the area
  * the way out crosses before the boat, and the last is where the way goes on by boat after the first point of it.
@@ -439,9 +452,9 @@ export const system: System<EscapeSlot> = {
   make: (at) => sunkAtMake({ ...slotAt(mechanism, at.world, at.seed, at.table.at), alongM: alongOf(wayOut(at.world.sources), at.walker.feet) }, at),
   step(before, tick) {
     const world = tick.world;
-    let slot = follow(mechanism, before, world, tick.table().at);
+    let slot = walked(before, world, tick.table().at);
     report(tick, reachOf(slot, world), (_reach, row) => { const next = mechanism.on(slot, row, world); slot = { ...next, at: row.to }; });
-    slot = follow(mechanism, slot, world, tick.table().at);
+    slot = walked(slot, world, tick.table().at);
     // The sheet kept since he went through the gap is drawn no more once the round door is shut for good; the door
     // is the gate's, read as it stood a tick ago (and a world with no gate has no door to see it through).
     if (slot.kept) {
