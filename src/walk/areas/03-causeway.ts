@@ -8,7 +8,7 @@ export function causeway(b: AreaBuilder): void {
 
   const flight = b.state('flight', 'out of the water, on the flight');
   const vines = b.state('vines', 'before the thick vines that close the way');
-  const open = b.state('open', 'past the cut vines, between the heads');
+  const open = b.state('open', 'past the cut vines, between the heads', { at: vines });
 
   const out = b.act(b.earlier('crossing', 'shallows'), 'climb', flight);
   const up = b.act(flight, 'walk', vines);
@@ -19,7 +19,13 @@ export function causeway(b: AreaBuilder): void {
     { verb: 'set down', thing: disc }, { verb: 'hold', thing: machete }, cut, { verb: 'stow', thing: machete }, { verb: 'pick up', thing: disc },
   );
 
-  b.mechanism('Vines that are cut', [cut], 'the thick vines are cut through; the causeway is open');
-  b.small('snake', cut);
-  b.mechanism('Small reactions', [cut], 'the snake moves off');
+  const fall = b.mechanism('Vines that are cut', [cut], 'the thick vines are cut through; the causeway is open');
+  // The walker coming near sets it off, not the cut.
+  const snake = b.small('snake', up);
+  b.mechanism('Small reactions', [up], 'the snake moves off');
+
+  b.sound(out, 'Climbing out');
+  b.sound(cut, 'Machete through air', 'Chops thick vine');
+  b.sound(fall, 'Cut vines drop');
+  b.sound(snake, 'Snake slides over stone', 'Snake slips into the water');
 }

@@ -3,17 +3,28 @@
 // Every id in a row is looked up here in the config or in a world file, and a missing one fails loudly:
 // a row never carries a number, a name or words of its own where a source has them.
 import type {
-  ActRow, AreaRows, BeatRow, Input, MechanismRow, MessageKind, MessageRow, Needs, OpenMark, SetBackRow, StateRow, ToolPlace, ToolRow, WalkTable,
+  ActRow, AreaRows, BeatRow, BedRow, FreeRow, HandRow, Input, MechanismRow, MessageKind, MessageRow, Needs, NoEventRow, OpenMark, SetBackRow, StateRow,
+  ToolPlace, ToolRow, WalkTable,
 } from './types.ts';
-import type { BigCreature, LayoutArea, MessageItem, WalkSources } from './sources.ts';
+import type { BigCreature, LayoutArea, LayoutSolid, MessageItem, WalkSources } from './sources.ts';
 import { AREAS } from './areas/index.ts';
+import { everywhere } from './everywhere.ts';
 
 function fail(message: string): never {
   throw new Error(`The walk's table: ${message}`);
 }
 
-/** The walker has two hands. */
-export const HANDS = 2;
+/**
+ * The walker's hands, counted from the config: the single hands that hands.items names.
+ * A thing given to both needs two of them, so anything but two fails where "both" stands.
+ */
+export function handsOf(src: WalkSources): number {
+  const named = Object.values(src.config.hands.items).map((i) => i.hand);
+  const single = new Set(named.filter((h) => h !== 'both' && h !== 'either'));
+  if (single.size === 0) fail('hands.items names no hand.');
+  if (named.includes('both') && single.size !== 2) fail(`hands.items gives a thing to both hands and names ${single.size} single hands.`);
+  return single.size;
+}
 
 const NUMBER_WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
 
@@ -33,6 +44,25 @@ export interface ActOptions {
   hits?: string;
   toWhenDown?: string;
   wayForward?: boolean;
+  turn?: 'right' | 'wrong';
+  open?: OpenMark;
+}
+
+/** An act that changes no state, as an area's file or everywhere.ts writes it. Cues are named by their names in the sound list. */
+export interface FreeOptions {
+  thing?: string;
+  /** The states it holds in; left out, it holds in every state. */
+  holds?: string[];
+  needs?: Needs;
+  asks?: string;
+  /** Its mechanism in world/inventory.json, by its name there, where that file has one for it. */
+  mechanism?: string;
+  /** The first words of its line in kit/02-SUBJECT.md, What the walker can do. */
+  kit: string;
+  what: string;
+  cues?: string[];
+  /** What the thing may meet, and the cue of each. */
+  meets?: [what: string, cue: string][];
   open?: OpenMark;
 }
 
@@ -49,11 +79,13 @@ export class AreaBuilder {
   }
 
   /** A state of this area. Its id is the unit's id and a short word of the table's own. */
-  state(key: string, what: string, extra: { noReach?: boolean; room?: string; open?: OpenMark } = {}): string {
+  state(key: string, what: string, extra: { noReach?: boolean; room?: string; at?: string; open?: OpenMark } = {}): string {
     const id = `${this.rows.unit}.${key}`;
     if (extra.room !== undefined) this.t.unit(extra.room);
     if (this.t.states.has(id)) fail(`the state \`${id}\` is written twice.`);
-    const row: StateRow = { id, area: this.rows.area, unit: this.rows.unit, what, ...extra };
+    const { at, ...rest } = extra;
+    const same = at === undefined ? undefined : this.t.states.get(at) ?? fail(`the state \`${id}\` shares the place of \`${at}\`, which is no state.`);
+    const row: StateRow = { id, area: this.rows.area, unit: this.rows.unit, what, ...rest, ...(same ? { place: same.place ?? same.id } : {}) };
     this.rows.states.push(row);
     this.t.states.set(id, row);
     return id;
@@ -111,17 +143,34 @@ export class AreaBuilder {
   solid(name: string): string {
     return (this.layoutArea.solids.find((x) => x.name === name) ?? fail(`\`${name}\` is no solid of area ${this.rows.area} in world/layout.json.`)).name;
   }
+  /** The solids of this area in world/layout.json that move and whose name starts with a word, in the list's order. */
+  moving(word: string): LayoutSolid[] {
+    const list = this.layoutArea.solids.filter((x) => x.moves && x.name.startsWith(word));
+    if (list.length === 0) fail(`area ${this.rows.area} has no moving solid named "${word} ..." in world/layout.json.`);
+    return list;
+  }
+  /** The place of a solid in the order of the path's stops: the stop of the layout's path that lies nearest to it. */
+  stopOf(solid: LayoutSolid): number {
+    const far = this.layoutArea.path.map((s) => Math.hypot(s.p[0] - solid.centre[0], s.p[2] - solid.centre[2]));
+    return far.indexOf(Math.min(...far));
+  }
   /** A creature with a unit of its own, by its key in creatures. */
   creature(id: string): string {
     const c = this.t.src.config.creatures[id];
     if (!c || Array.isArray(c) || typeof c === 'string') fail(`\`${id}\` is no creature of the config.`);
     return id;
   }
+  /** The sentence of messages.neededLaterNote that says where a thing comes back, word for word. */
+  comesBack(tool: string): string {
+    const name = this.t.src.config.hands.items[this.t.tool(tool)].name;
+    return this.t.src.config.messages.neededLaterNote.split(/(?<=\.)\s+/).find((s) => s.includes(name) && s.includes('comes back'))
+      ?? fail(`messages.neededLaterNote has no sentence on where the ${name} comes back.`);
+  }
   /** Every thing of messages.items: what the way forward asks for. */
   mustCarry(): string[] { return this.t.src.config.messages.items.map((i) => i.thing); }
 
   /** A mechanism of world/inventory.json, by its name there, with the acts that set it off. */
-  mechanism(name: string, setOffBy: (ActRow | string)[], changes: string, open?: OpenMark): void {
+  mechanism(name: string, setOffBy: (ActRow | string)[], changes: string, open?: OpenMark): MechanismRow {
     const m = this.t.src.inventory.mechanisms.find((x) => x.name === name) ?? fail(`\`${name}\` is no mechanism of world/inventory.json.`);
     const hands = setOffBy.filter((a): a is string => typeof a === 'string');
     const row: MechanismRow = {
@@ -129,19 +178,54 @@ export class AreaBuilder {
       ...(hands.length > 0 ? { hands } : {}), changes, ...(open ? { open } : {}),
     };
     this.rows.mechanisms.push(row);
+    return row;
+  }
+
+  /** The cues that rows set off, by their names in the sound list (elevenlabs.list.file). A name that is not there fails. */
+  sound(rows: { cues?: string[] } | { cues?: string[] }[], ...names: string[]): void {
+    for (const r of Array.isArray(rows) ? rows : [rows]) r.cues = [...new Set([...(r.cues ?? []), ...names.map((n) => this.t.cue(n))])];
+  }
+  /** The id of a cue of the sound list, by its name there. */
+  cue(name: string): string { return this.t.cue(name); }
+  /** A cue of the sound list in its own words, by its name there: its id, its name and what the list says of it. */
+  cueWords(name: string): string { return this.t.cueWords(this.t.cue(name)); }
+  /** The cue of the last set-back written here, in the sound list's own words. */
+  setBackCueWords(): string {
+    const last = this.rows.setBacks[this.rows.setBacks.length - 1] ?? fail(`area ${this.rows.area} has no set-back yet.`);
+    return this.t.cueWords(last.cue);
+  }
+  /** The words of a solid's note in world/layout.json that start with a word, to the end of that sentence. */
+  layoutWords(solid: LayoutSolid, starts: string): string {
+    const sentence = (solid.note ?? '').split(/(?<=\.)\s+/).find((x) => x.startsWith(starts)) ?? fail(`the note of "${solid.name}" in world/layout.json has no sentence that starts with "${starts}".`);
+    return sentence.replace(/\.$/, '');
+  }
+  /** The start of the walk: what happens before the walker's first act, with its cues. */
+  start(what: string, ...names: string[]): void { this.t.start = { what, cues: names.map((n) => this.t.cue(n)) }; }
+  /** An act that changes no state, in states of this area. */
+  free(verb: string, o: FreeOptions): FreeRow { return this.t.free(verb, o); }
+  /** States that stand in water: where a hand can go through it. It is a list of the act's, and no state holds a ground kind. */
+  wet(...states: string[]): void { this.t.wet.push(...states); }
+  /** A bed of the sound list: the act that starts it and the acts that end it; none where it runs to the end of the walk. */
+  bed(name: string, starts: ActRow, ends: ActRow[], open?: OpenMark): void {
+    this.t.beds.push({ cue: this.t.cue(name), starts: starts.id, ends: ends.map((e) => e.id), ...(open ? { open } : {}) });
   }
 
   /**
    * The next obstacle of this area in world/layout.json, with its cause in danger.causes:
    * the states in which it can get the walker, and the state it puts the walker back to.
    */
-  setBack(obstacle: string[], to: string, open?: OpenMark): ActRow[] {
+  setBack(obstacle: string[], to: string, open?: OpenMark, again = false): ActRow[] {
+    // `again`: one more row of the obstacle before, for a state of the walk that differs only in what is already done.
+    if (again) this.nextObstacle -= 1;
     const o = this.layoutArea.obstacles[this.nextObstacle] ?? fail(`area ${this.rows.area} has no obstacle ${this.nextObstacle} in world/layout.json.`);
     this.nextObstacle += 1;
-    const cause = this.t.nextCause(this.rows);
+    const before = this.rows.setBacks[this.rows.setBacks.length - 1];
+    if (again && !before) fail(`area ${this.rows.area} has no set-back to write again.`);
+    const cause = again ? before.cause : this.t.nextCause(this.rows);
     const what = this.t.src.config.danger.causes[cause];
     const row: SetBackRow = {
       id: o.name, area: this.rows.area, cause, what: what.what, cue: what.cue,
+      cues: [this.t.cueById(what.cue), this.t.cueById(this.t.src.config.danger.returnCue)],
       obstacle, to, point: [...o.start_point], pointUnit: o.start_unit, ...(open ? { open } : {}),
     };
     this.rows.setBacks.push(row);
@@ -149,29 +233,39 @@ export class AreaBuilder {
   }
 
   /** A pick-up message: the words of a thing in messages, by their key there. */
-  message(thing: string, kind: MessageKind, shows: string, clears: string, open?: OpenMark): void {
+  message(thing: string, kind: MessageKind, shows: string, clears: string, open?: OpenMark): MessageRow {
     const item = this.t.messageItem(thing);
     const words = item[kind] ?? fail(`\`${thing}\` has no \`${kind}\` words in messages.`);
     const row: MessageRow = { id: `${item.thing}.${kind}`, thing: item.thing, kind, words, area: this.rows.area, shows, clears, ...(open ? { open } : {}) };
     this.rows.messages.push(row);
+    return row;
   }
 
-  /** A beat of a creature with a unit of its own: the line of its `does`, by its place in the list. */
-  beat(creature: string, does: number, on: ActRow | string, open?: OpenMark): void {
+  /** A beat of a creature with a unit of its own: the line of its `does`, looked up by the words it starts with. */
+  beat(creature: string, starts: string, on: ActRow | string, open?: OpenMark): BeatRow {
     const c = this.t.src.config.creatures[creature] as BigCreature | undefined;
     if (!c || Array.isArray(c) || typeof c === 'string') fail(`\`${creature}\` is no creature of the config.`);
-    const words = c.does[does] ?? fail(`\`${creature}\` has no line ${does} in its \`does\`.`);
-    this.pushBeat({ creature, does, words, area: this.rows.area, on: typeof on === 'string' ? { state: on } : { act: on.id }, ...(open ? { open } : {}) });
+    const lines = c.does.filter((line) => line.startsWith(starts));
+    if (lines.length !== 1) fail(`\`${creature}\` has ${lines.length} lines in its \`does\` that start with "${starts}".`);
+    const does = c.does.indexOf(lines[0]);
+    const words = lines[0];
+    return this.pushBeat({ creature, does, words, area: this.rows.area, on: typeof on === 'string' ? { state: on } : { act: on.id }, ...(open ? { open } : {}) });
   }
 
   /** A beat of the small life: one of creatures.small, by its name there. */
-  small(name: string, on: ActRow | string, open?: OpenMark): void {
+  small(name: string, on: ActRow | string, open?: OpenMark, part?: string): BeatRow {
     const c = this.t.src.config.creatures.small.find((x) => x.name === name) ?? fail(`\`${name}\` is not in creatures.small.`);
-    this.pushBeat({ creature: c.name, does: -1, words: c.does, area: this.rows.area, on: typeof on === 'string' ? { state: on } : { act: on.id }, ...(open ? { open } : {}) });
+    // A part of the line is looked up by its words: the sentence of `does` that holds them.
+    const sentence = part === undefined ? undefined : c.does.split(/(?<=\.)\s+/).find((s) => s.includes(part)) ?? fail(`the \`does\` of \`${name}\` has no words "${part}".`);
+    return this.pushBeat({
+      creature: c.name, does: -1, words: c.does, ...(sentence === undefined ? {} : { part: sentence }),
+      area: this.rows.area, on: typeof on === 'string' ? { state: on } : { act: on.id }, ...(open ? { open } : {}),
+    });
   }
 
-  private pushBeat(row: BeatRow): void {
+  private pushBeat(row: BeatRow): BeatRow {
     this.rows.beats.push(row);
+    return row;
   }
 
   /** Where a tool is found: the state, in this area. */
@@ -185,9 +279,59 @@ export class TableBuilder {
   readonly acts = new Map<string, ActRow>();
   readonly foundIn = new Map<string, { state: string; area: string }>();
   readonly areas: AreaRows[] = [];
+  readonly freeRows: FreeRow[] = [];
+  readonly handRows: HandRow[] = [];
+  readonly beds: BedRow[] = [];
+  readonly noEvent: NoEventRow[] = [];
+  readonly wet: string[] = [];
+  start: { what: string; cues: string[] } = { what: '', cues: [] };
   private causesUsed = new Set<number>();
 
   constructor(readonly src: WalkSources) {}
+
+  /** The id of a cue of the sound list, by its name there. */
+  cue(name: string): string {
+    return (this.src.cues.find((c) => c.name === name) ?? fail(`"${name}" is no cue of the sound list (${this.src.config.elevenlabs.list.file}).`)).id;
+  }
+  cueWords(id: string): string {
+    const c = this.src.cues.find((x) => x.id === id) ?? fail(`the cue \`${id}\` is not in the sound list.`);
+    return `${c.id} "${c.name}": "${c.description}"`;
+  }
+  /** A cue id that a source gives (danger.causes, danger.returnCue): it must be in the sound list. */
+  cueById(id: string): string {
+    return (this.src.cues.find((c) => c.id === id) ?? fail(`the cue \`${id}\` is not in the sound list (${this.src.config.elevenlabs.list.file}).`)).id;
+  }
+
+  /** An act that changes no state. Its answer is the inventory's own line for its mechanism. */
+  free(verb: string, o: FreeOptions): FreeRow {
+    const m = o.mechanism === undefined ? undefined
+      : this.src.inventory.mechanisms.find((x) => x.name === o.mechanism) ?? fail(`\`${o.mechanism}\` is no mechanism of world/inventory.json.`);
+    const id = `free:${verb}${o.thing === undefined ? '' : `:${o.thing}`}`;
+    if (this.freeRows.some((r) => r.id === id)) fail(`the act \`${id}\` is written twice.`);
+    for (const s of o.holds ?? []) if (!this.states.has(s)) fail(`the act \`${id}\` holds in \`${s}\`, which is no state.`);
+    const meets = (o.meets ?? []).map(([what, cue]) => ({ what, cue: this.cue(cue) }));
+    const row: FreeRow = {
+      id, verb, ...(o.thing === undefined ? {} : { thing: o.thing }), holds: o.holds ?? 'every state',
+      ...(o.needs ? { needs: o.needs } : {}), ...(o.asks ? { asks: o.asks } : {}),
+      ...(m ? { mechanism: m.name } : {}), kit: o.kit, what: o.what, cues: (o.cues ?? []).map((n) => this.cue(n)),
+      ...(meets.length ? { meets } : {}), ...(o.open ? { open: o.open } : {}),
+    };
+    this.freeRows.push(row);
+    return row;
+  }
+
+  /** An input of the hands and a thing, with its cues. */
+  hand(verb: string, thing: string, what: string, cues: string[], meets: [what: string, cue: string][] = []): void {
+    this.handRows.push({
+      verb, thing: this.tool(thing), what, cues: cues.map((n) => this.cue(n)),
+      ...(meets.length ? { meets: meets.map(([w, c]) => ({ what: w, cue: this.cue(c) })) } : {}),
+    });
+  }
+
+  /** A cue that no act and no event sets off, by its name in the sound list, with the reason. */
+  silent(why: string, ...names: string[]): void {
+    for (const n of names) this.noEvent.push({ cue: this.cue(n), why });
+  }
 
   unit(id: string): string {
     if (!(id in this.src.config.units)) fail(`\`${id}\` is no unit of the config.`);
@@ -253,6 +397,7 @@ export function buildWalkTable(src: WalkSources, upTo?: number): WalkTable {
   }
 
   const m = src.config.messages;
+  const hands = handsOf(src);
   const tools: ToolRow[] = [];
   for (const [list, mustCarry] of [[m.items, true], [m.neededLater, false]] as const) {
     for (const item of list) {
@@ -261,7 +406,7 @@ export function buildWalkTable(src: WalkSources, upTo?: number): WalkTable {
       const hand = src.config.hands.items[item.thing] ?? fail(`\`${item.thing}\` of messages is no thing of hands.items.`);
       const ridesAt = hand.ridesAt.startsWith('none') ? null : hand.ridesAt;
       tools.push({
-        id: item.thing, name: hand.name, mustCarry, ridesAt, returnsTo: item.returnsTo, hands: hand.hand === 'both' ? HANDS : 1,
+        id: item.thing, name: hand.name, mustCarry, ridesAt, returnsTo: item.returnsTo, hands: hand.hand === 'both' ? hands : 1,
         returnPlace: returnPlace(item.returnsTo, ridesAt), foundIn: found.state, foundArea: found.area,
       });
     }
@@ -274,6 +419,10 @@ export function buildWalkTable(src: WalkSources, upTo?: number): WalkTable {
     if (counts) hitsToFall[id] = counts;
   }
 
+  everywhere(t);
+  const cueNames: Record<string, string> = {};
+  for (const c of src.cues) cueNames[c.id] = c.name;
+
   const lastArea = t.areas[t.areas.length - 1];
   return {
     first: t.areas[0].states[0].id,
@@ -281,10 +430,17 @@ export function buildWalkTable(src: WalkSources, upTo?: number): WalkTable {
     areas: t.areas,
     tools,
     numbers: {
-      dropSeconds: m.dropSeconds, dropFarM: m.dropFarM, returnSeconds: m.returnSeconds, readDistanceM: m.readDistanceM,
+      dropSeconds: m.dropSeconds, dropFarM: m.dropFarM, returnSeconds: m.returnSeconds, readDistanceM: m.readDistanceM, hands,
       flashSeconds: src.config.danger.flashSeconds, returnCue: src.config.danger.returnCue, hitsToFall,
     },
     wayForward: m.wayForward,
+    start: t.start,
+    free: t.freeRows,
+    handRows: t.handRows,
+    beds: t.beds,
+    noEvent: t.noEvent,
+    cueNames,
+    cueFile: src.config.elevenlabs.list.file,
   };
 }
 

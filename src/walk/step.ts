@@ -2,10 +2,18 @@
 // Pure and fixed: no clock, no Math.random. The one drawn number, the hits a creature takes in a fight,
 // comes from the seed (creatures.note). Time passes only by the input `wait`, in the seconds it names.
 import { hash01, hashText } from '../core/random.ts';
-import { HANDS } from './table.ts';
 import type { ActRow, BeatRow, Input, MechanismRow, MessageRow, SetBackRow, StateRow, StepResult, ToolPlace, ToolRow, WalkEvent, WalkTable, Walker } from './types.ts';
 
 /** The inputs of the hands, good in every state. Every other verb is a row of the table. */
+/** An act that changes no state: the world answers, and the walker stays where and as he was. Undefined where no such row holds here. */
+function freeAct(table: WalkTable, walker: Walker, input: Input): StepResult | undefined {
+  const free = table.free.find((f) => f.verb === input.verb && f.thing === input.thing && (f.holds === 'every state' || f.holds.includes(walker.at)));
+  if (!free) return undefined;
+  const notHeld = (free.needs?.inHand ?? []).filter((t) => walker.tools[t] !== 'hand');
+  if (notHeld.length > 0) return { ...refuse(walker, `not in a hand: ${notHeld.join(', ')}`), act: free.id };
+  return { ok: true, walker, act: free.id, events: [{ kind: 'free', id: free.id, cues: [...free.cues, ...(free.meets ?? []).map((m) => m.cue)] }] };
+}
+
 export const HAND_VERBS = ['stow', 'hold', 'set down', 'pick up', 'lose', 'wait'] as const;
 
 interface Index {
@@ -17,6 +25,8 @@ interface Index {
   beatsByState: Map<string, BeatRow[]>;
   setBackFor: Map<string, SetBackRow>;
   messages: Map<string, MessageRow>;
+  /** For a state: the places that the walker's own rows lead to from it, itself among them. */
+  reach: Map<string, Set<string>>;
 }
 
 const indexes = new WeakMap<WalkTable, Index>();
@@ -29,7 +39,7 @@ function push<K, V>(map: Map<K, V[]>, key: K, value: V): void {
 function indexOf(table: WalkTable): Index {
   let ix = indexes.get(table);
   if (ix) return ix;
-  ix = { states: new Map(), actsFrom: new Map(), tools: new Map(), mechanismsBy: new Map(), beatsByAct: new Map(), beatsByState: new Map(), setBackFor: new Map(), messages: new Map() };
+  ix = { states: new Map(), actsFrom: new Map(), tools: new Map(), mechanismsBy: new Map(), beatsByAct: new Map(), beatsByState: new Map(), setBackFor: new Map(), messages: new Map(), reach: new Map() };
   for (const a of table.areas) {
     for (const s of a.states) ix.states.set(s.id, s);
     for (const r of a.acts) push(ix.actsFrom, r.from, r);
@@ -44,6 +54,59 @@ function indexOf(table: WalkTable): Index {
 }
 
 const withWalker = (p: ToolPlace) => p === 'hand' || p === 'rides';
+
+/** The place of a state in the world: its own, or that of the state it shares it with. */
+export function placeOf(table: WalkTable, state: string): string {
+  return indexOf(table).states.get(state)?.place ?? state;
+}
+
+/** The places the walker's own rows lead to from a state. What gets the walker is no way of his. */
+function reachOf(ix: Index, state: string): Set<string> {
+  let places = ix.reach.get(state);
+  if (places) return places;
+  places = new Set<string>();
+  const seen = new Set<string>([state]);
+  const queue = [state];
+  while (queue.length > 0) {
+    const s = queue.pop()!;
+    places.add(ix.states.get(s)?.place ?? s);
+    for (const r of ix.actsFrom.get(s) ?? []) {
+      if (r.by !== 'walker') continue;
+      for (const to of [r.to, ...(r.toWhenDown === undefined ? [] : [r.toWhenDown])]) if (!seen.has(to)) { seen.add(to); queue.push(to); }
+    }
+  }
+  ix.reach.set(state, places);
+  return places;
+}
+
+/** True where a thing that is down lies within reach of the walker's hand: in the place where he stands. */
+export function withinReach(table: WalkTable, w: Walker, tool: string): boolean {
+  return w.tools[tool] === 'down' && placeOf(table, w.lies[tool] ?? '') === placeOf(table, w.at);
+}
+
+function putDown(w: Walker, tool: string): void {
+  w.tools[tool] = 'down';
+  w.seconds[tool] = 0;
+  w.lies[tool] = w.at;
+}
+
+/**
+ * After a move: a thing that is down where the walker cannot come to it any more is out of reach.
+ * That is so under the water of the escape and in a boat that is carried off (the state's own mark),
+ * and, as a reading of the table's own, wherever no row of the walker's leads back to the place where it lies.
+ */
+function outOfReach(table: WalkTable, ix: Index, w: Walker, events: WalkEvent[]): void {
+  const here = ix.states.get(w.at);
+  const places = reachOf(ix, w.at);
+  for (const t of table.tools) {
+    if (w.tools[t.id] !== 'down') continue;
+    if (here?.noReach !== true && places.has(placeOf(table, w.lies[t.id] ?? ''))) continue;
+    w.tools[t.id] = 'lost';
+    w.seconds[t.id] = 0;
+    delete w.lies[t.id];
+    events.push({ kind: 'tool', tool: t.id, place: 'lost', how: 'lost' });
+  }
+}
 
 function handsFull(table: WalkTable, w: Walker, without?: string): number {
   return table.tools.reduce((n, t) => n + (t.id !== without && w.tools[t.id] === 'hand' ? t.hands : 0), 0);
@@ -70,10 +133,10 @@ export function messagesShowing(table: WalkTable, walker: Walker): string[] {
 /** The first state: every tool where the world has it. */
 export function startWalk(table: WalkTable, seed: number): { walker: Walker; events: WalkEvent[] } {
   const ix = indexOf(table);
-  const walker: Walker = { at: table.first, tools: {}, seconds: {}, hits: 0, fight: 0, seed };
+  const walker: Walker = { at: table.first, tools: {}, seconds: {}, lies: {}, hits: 0, fight: 0, seed };
   for (const t of table.tools) { walker.tools[t.id] = 'found'; walker.seconds[t.id] = 0; }
   const events: WalkEvent[] = messagesShowing(table, walker).map((id) => ({ kind: 'message', id, change: 'shows' }));
-  for (const b of ix.beatsByState.get(table.first) ?? []) events.push({ kind: 'beat', creature: b.creature, does: b.does });
+  for (const b of ix.beatsByState.get(table.first) ?? []) events.push({ kind: 'beat', creature: b.creature, does: b.does, ...(b.part === undefined ? {} : { part: b.part }) });
   return { walker, events };
 }
 
@@ -83,20 +146,21 @@ export function actsFrom(table: WalkTable, state: string): ActRow[] {
 }
 
 function copyOf(w: Walker): Walker {
-  return { ...w, tools: { ...w.tools }, seconds: { ...w.seconds } };
+  return { ...w, tools: { ...w.tools }, seconds: { ...w.seconds }, lies: { ...w.lies } };
 }
 
 /** Puts a thing into a hand that may be full: what the hands hold goes to its own place until it fits. */
 function intoHand(table: WalkTable, w: Walker, tool: ToolRow, events: WalkEvent[]): void {
   for (const other of table.tools) {
-    if (handsFull(table, w, tool.id) + tool.hands <= HANDS) break;
+    if (handsFull(table, w, tool.id) + tool.hands <= table.numbers.hands) break;
     if (other.id === tool.id || w.tools[other.id] !== 'hand') continue;
-    w.tools[other.id] = other.returnPlace === 'hand' ? 'down' : other.returnPlace;
-    w.seconds[other.id] = 0;
+    // What the hand holds goes to its own returnsTo, or is let fall where it has none (the pick-up messages, on a thing that comes back to a hand).
+    if (other.returnPlace === 'rides') { w.tools[other.id] = 'rides'; w.seconds[other.id] = 0; } else putDown(w, other.id);
     events.push({ kind: 'tool', tool: other.id, place: w.tools[other.id], how: w.tools[other.id] === 'rides' ? 'stowed' : 'set down' });
   }
   w.tools[tool.id] = 'hand';
   w.seconds[tool.id] = 0;
+  delete w.lies[tool.id];
 }
 
 function refuse(walker: Walker, why: string, events: WalkEvent[] = []): StepResult {
@@ -118,14 +182,16 @@ function hand(table: WalkTable, ix: Index, walker: Walker, input: Input): StepRe
         w.seconds[t.id] += dt;
         if (w.seconds[t.id] >= n.returnSeconds) {
           // It comes back at its returnsTo, with no message.
-          if (t.returnPlace === 'hand') intoHand(table, w, t, events); else { w.tools[t.id] = t.returnPlace; w.seconds[t.id] = 0; }
+          if (t.returnPlace === 'hand') intoHand(table, w, t, events);
+          else if (t.returnPlace === 'down') { if (ix.states.get(w.at)?.noReach) { w.seconds[t.id] = 0; continue; } putDown(w, t.id); }
+          else { w.tools[t.id] = t.returnPlace; w.seconds[t.id] = 0; }
           events.push({ kind: 'tool', tool: t.id, place: w.tools[t.id], how: 'came back' });
         }
       }
     }
   } else {
     const t = input.thing === undefined ? undefined : ix.tools.get(input.thing);
-    if (!t) return refuse(walker, 'no such thing of the hands');
+    if (!t) return freeAct(table, walker, input) ?? refuse(walker, 'no such thing of the hands');
     const place = w.tools[t.id];
     if (input.verb === 'stow') {
       if (place !== 'hand') return refuse(walker, 'it is not in a hand');
@@ -134,26 +200,29 @@ function hand(table: WalkTable, ix: Index, walker: Walker, input: Input): StepRe
       events.push({ kind: 'tool', tool: t.id, place: 'rides', how: 'stowed' });
     } else if (input.verb === 'hold') {
       if (place !== 'rides') return refuse(walker, 'it does not ride');
-      if (handsFull(table, w) + t.hands > HANDS) return refuse(walker, 'the hands are full');
+      if (handsFull(table, w) + t.hands > table.numbers.hands) return refuse(walker, 'the hands are full');
       w.tools[t.id] = 'hand';
       events.push({ kind: 'tool', tool: t.id, place: 'hand', how: 'held' });
     } else if (input.verb === 'set down') {
       if (place !== 'hand') return refuse(walker, 'it is not in a hand');
       const lost = ix.states.get(w.at)?.noReach === true;
-      w.tools[t.id] = lost ? 'lost' : 'down';
-      w.seconds[t.id] = 0;
+      if (lost) { w.tools[t.id] = 'lost'; w.seconds[t.id] = 0; } else putDown(w, t.id);
       events.push({ kind: 'tool', tool: t.id, place: w.tools[t.id], how: lost ? 'lost' : 'set down' });
     } else if (input.verb === 'pick up') {
       if (place !== 'down') return refuse(walker, 'it does not lie within reach');
-      if (handsFull(table, w) + t.hands > HANDS) return refuse(walker, 'the hands are full');
+      // A thing lies where it was set down, and is picked up only there.
+      if (!withinReach(table, w, t.id)) return refuse(walker, `it lies in \`${w.lies[t.id]}\`, not here`);
+      if (handsFull(table, w) + t.hands > table.numbers.hands) return refuse(walker, 'the hands are full');
       w.tools[t.id] = 'hand';
       w.seconds[t.id] = 0;
+      delete w.lies[t.id];
       events.push({ kind: 'tool', tool: t.id, place: 'hand', how: 'picked up' });
     } else {
       // lose: the thing comes to rest where the walker's hand cannot get to it.
       if (place !== 'hand' && place !== 'rides' && place !== 'down') return refuse(walker, 'it is not the walker\'s to lose');
       w.tools[t.id] = 'lost';
       w.seconds[t.id] = 0;
+      delete w.lies[t.id];
       events.push({ kind: 'tool', tool: t.id, place: 'lost', how: 'lost' });
     }
   }
@@ -173,7 +242,7 @@ export function step(table: WalkTable, walker: Walker, input: Input): StepResult
   if ((HAND_VERBS as readonly string[]).includes(input.verb)) return hand(table, ix, walker, input);
 
   const row = (ix.actsFrom.get(walker.at) ?? []).find((r) => r.verb === input.verb && r.thing === input.thing);
-  if (!row) return refuse(walker, 'no such act here');
+  if (!row) return freeAct(table, walker, input) ?? refuse(walker, 'no such act here');
 
   const need = row.needs ?? {};
   const missing = (need.withWalker ?? []).filter((t) => !withWalker(walker.tools[t]));
@@ -201,14 +270,16 @@ export function step(table: WalkTable, walker: Walker, input: Input): StepResult
   if (row.gives !== undefined) {
     const t = ix.tools.get(row.gives);
     if (!t || w.tools[t.id] !== 'found') return { ...refuse(walker, 'it is not there to take'), act: row.id };
-    if (handsFull(table, w) + t.hands > HANDS) return { ...refuse(walker, 'the hands are full'), act: row.id };
+    if (handsFull(table, w) + t.hands > table.numbers.hands) return { ...refuse(walker, 'the hands are full'), act: row.id };
     w.tools[t.id] = 'hand';
+    delete w.lies[t.id];
     events.push({ kind: 'tool', tool: t.id, place: 'hand', how: 'taken' });
   }
 
   if (row.uses !== undefined) {
     w.tools[row.uses] = 'done';
     w.seconds[row.uses] = 0;
+    delete w.lies[row.uses];
     events.push({ kind: 'tool', tool: row.uses, place: 'done', how: 'used' });
   }
   for (const t of row.holdsWords ?? []) if (w.tools[t] === 'down') w.seconds[t] = 0;
@@ -227,28 +298,24 @@ export function step(table: WalkTable, walker: Walker, input: Input): StepResult
     // A fight starts again with the creature whole, and the tools come back with the walker.
     w.hits = 0;
     w.fight += 1;
+    // The tools and the idol come back with the walker. The disc is neither: in the hands it stays there, down it stays
+    // where it was set down, out of reach it comes back by messages.returnSeconds (the lead's reading, on the row of the crossing's fall).
     for (const t of table.tools) {
       if (w.tools[t.id] !== 'down' && w.tools[t.id] !== 'lost') continue;
-      if (t.ridesAt !== null) { w.tools[t.id] = 'rides'; w.seconds[t.id] = 0; } else if (t.returnPlace === 'hand') intoHand(table, w, t, events); else continue;
+      if (t.ridesAt !== null) { w.tools[t.id] = 'rides'; w.seconds[t.id] = 0; delete w.lies[t.id]; } else if (t.returnPlace === 'hand') intoHand(table, w, t, events); else continue;
       events.push({ kind: 'tool', tool: t.id, place: w.tools[t.id], how: 'came back' });
     }
   }
 
   for (const m of ix.mechanismsBy.get(row.id) ?? []) events.push({ kind: 'mechanism', id: m.id, area: m.area });
-  for (const b of ix.beatsByAct.get(row.id) ?? []) events.push({ kind: 'beat', creature: b.creature, does: b.does });
+  const beat = (b: BeatRow): WalkEvent => ({ kind: 'beat', creature: b.creature, does: b.does, ...(b.part === undefined ? {} : { part: b.part }) });
+  for (const b of ix.beatsByAct.get(row.id) ?? []) events.push(beat(b));
   if (to !== w.at) {
     events.push({ kind: 'moved', from: w.at, to });
     w.at = to;
-    for (const b of ix.beatsByState.get(to) ?? []) events.push({ kind: 'beat', creature: b.creature, does: b.does });
+    for (const b of ix.beatsByState.get(to) ?? []) events.push(beat(b));
   }
-  if (ix.states.get(w.at)?.noReach) {
-    for (const t of table.tools) {
-      if (w.tools[t.id] !== 'down') continue;
-      w.tools[t.id] = 'lost';
-      w.seconds[t.id] = 0;
-      events.push({ kind: 'tool', tool: t.id, place: 'lost', how: 'lost' });
-    }
-  }
+  outOfReach(table, ix, w, events);
   messageChanges(table, before, w, events);
   return { ok: true, walker: w, act: row.id, events };
 }

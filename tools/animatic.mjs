@@ -1,0 +1,205 @@
+// npm run animatic -- --number 02: makes the rough cut from the pictures on the cut list, with no 3D.
+// It is the body alone, the Without Prompt cut, silent, at `formats.preview`, on the grid. Each shot
+// shows its picture whole or with the one slow move the cut list gives. Nothing is drawn on a picture
+// but the first pick-up message, as floating words. Writes the MP4 and its record to out/work/animatic/.
+// kit/08-BUILD-ORDER.md, Phase 1, step 4; kit/05-ARCHITECTURE.md, The helper commands.
+import { execFileSync, spawn } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { closeSync, existsSync, mkdirSync, openSync, readFileSync, readSync, statSync, writeFileSync } from 'node:fs';
+import { Worker } from 'node:worker_threads';
+import os from 'node:os';
+import { ROOT, readConfig, readFlags, rootPath } from './lib/config.mjs';
+import { makeRecord, sha256Of, sha256OfFile, writeJson } from './lib/record.mjs';
+import { previewName } from './lib/cut-core.mjs';
+import { LIST_PATH, readCut } from './lib/cut-run.mjs';
+import { boxOf, holdsStill, pngChunks, shifted, soften, topBoxes, wordsInside } from './lib/animatic-core.mjs';
+
+// The look of the floating words. `messages.look` gives it in words; the numbers are this tool's and
+// stand in the record. Colours are red, green, blue; the parts are parts of the height of the letters.
+const LOOK = { letters: [255, 243, 222], shadow: [14, 10, 6], shadowStrength: 0.85, shadowGain: 2.2, softPart: 0.1, dropPart: 0.05 };
+// Serif fonts looked for on the machine, in this order; --font <file> names another. None is downloaded.
+const SERIFS = ['Linux Libertine O', 'Libertinus Serif', 'EB Garamond', 'Liberation Serif', 'DejaVu Serif', 'FreeSerif', 'Georgia', 'Times New Roman'];
+// The quality of the encode, one number: the constant rate factor of libx264. A larger number gives a
+// smaller file and a rougher picture. It is set so that the rough cut can go out as an attached file.
+const QUALITY = 29;
+// The rest of the encoder: H.264 as a phone plays it. The thread count is fixed so that it does not
+// follow the machine. `aq-mode=3` spends more of the bits on dark, even areas (fog, black water).
+const ENCODE = { preset: 'slow', threads: 4, x264: 'aq-mode=3' };
+const CHUNK = 12;
+
+const { flags } = readFlags();
+const config = readConfig();
+const fail = (text) => { console.error(`animatic: ${text}`); process.exit(1); };
+if (typeof flags.number !== 'string') fail('give the number of the preview, as in: npm run animatic -- --number 02');
+const name = previewName(config.export.files.previewRoughCut, flags.number);
+const preview = config.formats.preview;
+if (!name.includes(`${preview.width}x${preview.height}`)) fail(`the name "${name}" does not carry the size of formats.preview, ${preview.width}x${preview.height}`);
+
+const cut = readCut(config);
+if (!cut.checked || cut.problems.length) fail(`${LIST_PATH} does not stand (${cut.problems.length} fault(s)). Run: npm run cut`);
+if (cut.stale.length) fail(`not as the shots now stand: ${cut.stale.join(', ')}. Run: npm run cut -- --keep`);
+const checked = cut.checked;
+const framesPerBeat = checked.map.framesPerBar / checked.map.beatsPerBar;
+const outDir = rootPath('out', 'work', 'animatic');
+mkdirSync(outDir, { recursive: true });
+
+function findFont() {
+  if (typeof flags.font === 'string') {
+    if (!existsSync(flags.font)) fail(`--font ${flags.font}: no such file`);
+    return { family: null, style: null, file: flags.font, chosenBy: '--font' };
+  }
+  let rows;
+  try { rows = execFileSync('fc-list', ['--format', '%{family}\t%{style}\t%{file}\n'], { encoding: 'utf8' }).split('\n').filter(Boolean).map((l) => l.split('\t')); } catch { fail('fc-list did not run, so no font of the machine can be named. Give one with --font <file>.'); }
+  const plain = rows.filter(([, style]) => /(^|,)(Regular|Book|Roman)(,|$)/i.test(style ?? ''));
+  for (const want of SERIFS) {
+    const hit = plain.find(([family]) => family.split(',').includes(want));
+    if (hit) return { family: want, style: hit[1], file: hit[2], chosenBy: 'the first of the tool\'s list that fc-list has' };
+  }
+  const any = plain.find(([family]) => /serif/i.test(family) && !/sans/i.test(family));
+  if (any) return { family: any[0], style: any[1], file: any[2], chosenBy: 'the first serif family fc-list has' };
+  return fail('no serif font is on this machine (fc-list). None is downloaded. Give one with --font <file>.');
+}
+
+/** The floating words as two masks at the size of the shot's picture: the letters and their soft shadow. */
+function wordsOf(shot, font) {
+  const { width, height } = shot.pictureSize;
+  const m = shot.message;
+  const size = Math.round(m.height * height);
+  const textFile = rootPath('out', 'work', 'animatic', 'message.txt');
+  writeFileSync(textFile, m.words);
+  const esc = (p) => p.replace(/\\/g, '\\\\').replace(/:/g, '\\:').replace(/'/g, "\\'");
+  const draw = `drawtext=fontfile='${esc(font.file)}':textfile='${esc(textFile)}':fontcolor=white:fontsize=${size}:x=${Math.round(m.x * width)}-text_w/2:y=${Math.round(m.y * height)}-text_h/2`;
+  const rgb = execFileSync('ffmpeg', ['-v', 'error', '-f', 'lavfi', '-i', `color=c=black:s=${width}x${height}:r=1`, '-vf', draw, '-frames:v', '1', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], { maxBuffer: width * height * 3 + 1024 });
+  const letters = new Uint8Array(width * height);
+  for (let p = 0; p < letters.length; p += 1) letters[p] = rgb[p * 3];
+  const box = boxOf(letters, width, height);
+  if (!box) fail(`the words of the message of shot ${shot.id} did not come out (no letter drawn)`);
+  if (!wordsInside(shot, preview, box, framesPerBeat)) fail(`the words of the message of shot ${shot.id} do not lie inside the window of the shot on every frame they are seen (their box in the picture: ${box.x0},${box.y0} to ${box.x1},${box.y1})`);
+  const soft = soften(letters, width, height, LOOK.softPart * size);
+  for (let p = 0; p < soft.length; p += 1) soft[p] = Math.min(255, Math.round(soft[p] * LOOK.shadowGain));
+  const shadow = shifted(soft, width, height, 0, Math.round(LOOK.dropPart * size));
+  return { letters, shadow, look: LOOK, size, box };
+}
+
+const font = findFont();
+font.sha256 = sha256OfFile(font.file);
+const messageShot = checked.shots.find((s) => s.message);
+const words = messageShot ? wordsOf(messageShot, font) : null;
+
+// The jobs: a shot that holds still is one frame, shown for its whole length; a move goes in small runs.
+const jobs = [];
+checked.shots.forEach((shot, index) => {
+  if (holdsStill(shot) && !shot.message) { jobs.push({ shot: index, from: 0, to: 0, repeat: shot.frames }); return; }
+  for (let from = 0; from < shot.frames; from += CHUNK) jobs.push({ shot: index, from, to: Math.min(shot.frames, from + CHUNK) - 1, repeat: 1 });
+});
+
+const file = `${outDir}/${name}`;
+const encoder = spawn('ffmpeg', [
+  '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', `${preview.width}x${preview.height}`, '-r', String(preview.fps), '-i', '-',
+  '-an', '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-c:v', 'libx264', '-preset', ENCODE.preset, '-crf', String(QUALITY),
+  '-x264-params', ENCODE.x264, '-threads', String(ENCODE.threads), '-pix_fmt', 'yuv420p',
+  '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv',
+  '-map_metadata', '-1', '-fflags', '+bitexact', '-flags:v', '+bitexact', '-movflags', '+faststart', file,
+], { stdio: ['pipe', 'inherit', 'inherit'] });
+const encoded = new Promise((resolve) => encoder.on('close', resolve));
+encoder.stdin.on('error', () => {});
+
+const frameBytes = preview.width * preview.height * 3;
+const all = createHash('sha256');
+const firstHash = new Map();
+let written = 0;
+async function writeJob(job, frames) {
+  const buffer = Buffer.from(frames.buffer, frames.byteOffset, frames.byteLength);
+  if (job.from === 0) firstHash.set(job.shot, sha256Of(buffer.subarray(0, frameBytes)));
+  for (let r = 0; r < job.repeat; r += 1) {
+    all.update(buffer);
+    if (!encoder.stdin.write(buffer)) await new Promise((resolve) => encoder.stdin.once('drain', resolve));
+  }
+  written += job.repeat * (buffer.length / frameBytes);
+}
+
+const threads = Math.max(1, Math.min(4, os.cpus().length) - 1);
+const workerData = { shots: checked.shots, preview, framesPerBeat, words, root: ROOT };
+await new Promise((resolve, reject) => {
+  const done = new Map();
+  let next = 0; let writeAt = 0; let writing = false; let ended = false;
+  const idle = [];
+  const feed = () => {
+    while (idle.length && next < jobs.length && next - writeAt < threads * 3) { const w = idle.pop(); w.postMessage({ job: next, ...jobs[next] }); next += 1; }
+  };
+  const drain = async () => {
+    if (writing) return;
+    writing = true;
+    try {
+      while (done.has(writeAt)) { const frames = done.get(writeAt); done.delete(writeAt); await writeJob(jobs[writeAt], frames); writeAt += 1; feed(); }
+    } catch (error) { reject(error); return; }
+    writing = false;
+    if (writeAt === jobs.length && !ended) { ended = true; for (const w of pool) w.terminate(); resolve(); }
+  };
+  const pool = Array.from({ length: threads }, () => {
+    const w = new Worker(new URL('./lib/animatic-worker.mjs', import.meta.url), { workerData });
+    w.on('message', ({ job, frames }) => { done.set(job, frames); idle.push(w); feed(); drain(); });
+    w.on('error', reject);
+    idle.push(w);
+    return w;
+  });
+  feed();
+});
+encoder.stdin.end();
+const code = await encoded;
+if (code !== 0) fail(`the encoder ended with ${code}`);
+if (written !== checked.body.frames) fail(`${written} frames were made; the cut list has ${checked.body.frames}`);
+
+// What the file is, MEASURED from the file itself.
+const probe = JSON.parse(execFileSync('ffprobe', ['-v', 'error', '-count_frames', '-show_entries', 'stream=codec_type,codec_name,pix_fmt,width,height,r_frame_rate,nb_read_frames,duration:format=duration', '-of', 'json', file], { encoding: 'utf8' }));
+const video = probe.streams.filter((s) => s.codec_type === 'video');
+const head = Buffer.alloc(1 << 16);
+const fd = openSync(file, 'r'); const got = readSync(fd, head, 0, head.length, 0); closeSync(fd);
+const mp4 = readFileSync(file);
+const boxes = topBoxes(mp4).map((b) => b.type);
+void got;
+const measured = {
+  seconds: Number(probe.format.duration), frames: Number(video[0]?.nb_read_frames), codec: video[0]?.codec_name, pixelFormat: video[0]?.pix_fmt,
+  width: video[0]?.width, height: video[0]?.height, frameRate: video[0]?.r_frame_rate, videoStreams: video.length,
+  audioStreams: probe.streams.filter((s) => s.codec_type === 'audio').length, boxes, moovFirst: boxes.indexOf('moov') >= 0 && boxes.indexOf('moov') < boxes.indexOf('mdat'),
+};
+const faults = [];
+if (measured.frames !== checked.body.frames) faults.push(`${measured.frames} frames in the file; the cut list has ${checked.body.frames}`);
+if (measured.codec !== 'h264' || measured.pixelFormat !== 'yuv420p') faults.push(`the file is ${measured.codec}, ${measured.pixelFormat}; H.264, yuv420p is asked for`);
+if (measured.width !== preview.width || measured.height !== preview.height || measured.frameRate !== `${preview.fps}/1`) faults.push(`the file is ${measured.width}x${measured.height} at ${measured.frameRate}; formats.preview is ${preview.width}x${preview.height} at ${preview.fps}`);
+if (measured.audioStreams !== 0) faults.push(`the file has ${measured.audioStreams} audio stream(s); the rough cut is silent and has none`);
+if (!measured.moovFirst) faults.push('the moov box does not stand before the mdat box');
+if (Math.abs(measured.seconds - checked.body.seconds) > 1 / preview.fps) faults.push(`the file is ${measured.seconds} s long; the cut list is ${checked.body.seconds} s`);
+
+const used = [...new Set(checked.shots.map((s) => s.picture))];
+const pictures = used.map((id) => {
+  const key = config.keys[id];
+  const bytes = readFileSync(rootPath(key.file));
+  const sha256 = sha256Of(bytes);
+  return { id, file: key.file, sha256, asKeysHasIt: sha256 === key.sha256, holdsAContentCredentialsChunk: pngChunks(bytes).includes('caBX') };
+});
+const record = makeRecord('animatic', {
+  what: 'The rough cut: the body alone (the Without Prompt cut), silent, made from the pictures on the cut list.',
+  file: `out/work/animatic/${name}`, number: flags.number, mp4Sha256: sha256Of(mp4), mp4Bytes: statSync(file).size,
+  cutList: LIST_PATH, cutListSha256: sha256Of(cut.text), map: checked.map,
+  measuredWithFfprobe: measured, faults,
+  body: checked.body,
+  shots: checked.shots.map((s, i) => ({ id: s.id, moment: s.moment, picture: s.picture, first: s.first, last: s.last, frames: s.frames, move: s.move.kind, firstFrameSha256: firstHash.get(i) })),
+  framesSha256: all.digest('hex'),
+  framesSha256Of: `the ${written} frames as they go to the encoder, rgb24, ${preview.width}x${preview.height}, in order`,
+  font: { family: font.family, style: font.style, file: font.file, sha256: font.sha256, chosenBy: font.chosenBy },
+  message: messageShot ? { shot: messageShot.id, thing: messageShot.message.thing, words: messageShot.message.words, look: messageShot.message.look, lookNumbers: LOOK, letterSizeInThePicture: words.size, boxInThePicture: words.box } : null,
+  encoder: { quality: QUALITY, qualityIs: 'the constant rate factor of libx264 (-crf)', ...ENCODE, ffmpeg: execFileSync('ffmpeg', ['-version'], { encoding: 'utf8' }).split('\n')[0] },
+  pictures,
+  recipe: `Each frame is a window of one approved picture, brought down to ${preview.width}x${preview.height} by code (the mean of the pixels each output pixel covers), never enlarged; the frames go as raw pixels to ffmpeg (libx264, yuv420p, moov first, no audio). The approved pictures are read and not changed. A content credentials block of a picture is not carried into the MP4 by this change of format.`,
+});
+const recordFile = writeJson(`${outDir}/${name.replace(/\.mp4$/, '')}.record.json`, record);
+for (const f of faults) console.log(`FAIL  ${f}`);
+console.log(`animatic: ${checked.shots.length} shots, ${written} frames made on ${threads} thread(s).`);
+console.log(`animatic: MEASURED with ffprobe: ${measured.seconds} seconds, ${measured.frames} frames, ${measured.codec} ${measured.pixelFormat}, ${measured.width}x${measured.height} at ${measured.frameRate}, ${measured.audioStreams} audio streams, moov first: ${measured.moovFirst}.`);
+console.log(`animatic: the words in ${font.family ?? font.file} (${font.file}).`);
+console.log(`animatic: frames sha256 ${record.framesSha256}`);
+console.log(`animatic: MP4 sha256 ${record.mp4Sha256}, ${record.mp4Bytes} bytes`);
+console.log(`animatic: written ${file}`);
+console.log(`animatic: record ${recordFile}`);
+if (faults.length) process.exit(1);
