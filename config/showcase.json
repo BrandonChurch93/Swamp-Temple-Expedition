@@ -250,38 +250,7 @@
         "joinM": 0.05,
         "joinMNote": "How near two floors of one height, or of heights no more than a step's rise apart (the treads of a flight), lie, in metres, to be joined over the seam between them, so that the walker does not stick in a seam of the layout's boxes. The build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
         "boatFloorPoint": 0,
-        "boatFloorPointNote": "The path point of the area whose height is the floor of the boat the walker stands on (world/layout.json: in the boat, floor about 0.1 above the water). The boat stands at its rest at the landing in Phase 2: its drifting in is not built. The build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
-        "tools": {
-          "machete": {
-            "verb": "take",
-            "sizeM": [
-              0.05,
-              0.6,
-              0.03
-            ],
-            "fromTopM": [
-              0,
-              0.2,
-              0
-            ],
-            "reachM": 0.25
-          },
-          "lantern": {
-            "verb": "take",
-            "sizeM": [
-              0.16,
-              0.3,
-              0.16
-            ],
-            "fromTopM": [
-              -0.2,
-              -0.3,
-              0
-            ],
-            "reachM": 0.25
-          }
-        },
-        "toolsNote": "The machete stuck in the top of the near mooring post and the lantern on its hook, while the table has them as found: verb is the table's row; sizeM the grey stand-in's sizes in metres (the lantern 0.30 tall as world/inventory.json takes it; the machete's length is the build's); fromTopM where its centre is from the centre of the post's top; reachM how far around it a hand reaches it. Each The build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/."
+        "boatFloorPointNote": "The path point of the area whose height is the floor of the boat the walker stands on (world/layout.json: in the boat, floor about 0.1 above the water). The boat stands at its rest at the landing in Phase 2: its drifting in is not built. The build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/."
       }
     },
     "boardwalk": {
@@ -467,13 +436,7 @@
         },
         "handThroughNote": "The hand drawn through the water (src/scenes/water.ts), kept here for every water of the world, the crossing's being the first on the way: verb and thing are the table's row; mps is how fast a hand under the surface must move, by its own going and not by the walker's, to count as drawn through, in metres a second; againSeconds is how long after it was said the same hand is not said again, in seconds. Each The build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
         "joinM": 0.05,
-        "joinMNote": "How near two floors of one height, or of heights no more than a step's rise apart (the treads of a flight), lie, in metres, to be joined over the seam between them. The build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
-        "disc": {
-          "tool": "disc",
-          "verb": "take",
-          "reachM": 0.3
-        },
-        "discNote": "The stone disc where it lies in the shallows while the table has it as found: tool is the thing of the table, verb the table's row, reachM how far around it a hand reaches it, in metres. Each The build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/."
+        "joinMNote": "How near two floors of one height, or of heights no more than a step's rise apart (the treads of a flight), lie, in metres, to be joined over the seam between them. The build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/."
       }
     },
     "causeway": {
