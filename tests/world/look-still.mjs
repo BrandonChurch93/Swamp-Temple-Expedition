@@ -4,7 +4,7 @@
 //   node tests/world/look-still.mjs --view boardwalk.look --tier preview --format preview --out out/work/look/x.png
 //   --alone sun          the `light` view with that group alone
 //   --frame 45           a frame of the stand-in take in place of the still at second 0
-//   --under 0.4          the view's camera put that many metres under the water's surface, looking level
+//   --under 0.4          the view's camera put that many metres under the water's surface, looking a little upward
 //   --nobuild            use the build that stands in out/work/look-page/dist
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';

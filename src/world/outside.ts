@@ -9,11 +9,12 @@
 // A frame is a pure function of the picture it was handed, the time and the sample: a frame drawn alone
 // is the same frame drawn in a run.
 import * as THREE from 'three';
-import { standInsOf, type Pose } from '../core/draw.ts';
+import { standInsOf, type Pose, type StandIn } from '../core/draw.ts';
 import { Random } from '../core/random.ts';
 import { passMaterial, type DrawableScene, type FrameRenderer, type GradeNumbers, type SampleContext } from '../core/renderer.ts';
 import { trianglesOf, type WorldPicture } from '../core/standins.ts';
 import type { LookNumbers, Triple } from './look.ts';
+import { surfaceMaterial } from './surfaces.ts';
 
 /** What the look of the outside is made from, beside the look's numbers. */
 export interface OutsideFacts {
@@ -152,7 +153,7 @@ void main() {
     // it the surface as a moving mirror of the murk.
     float up = max(-dot(n, V), 0.0);
     float window = smoothstep(uUnder.x - uUnder.y, uUnder.x + uUnder.y, up);
-    gl_FragColor = vec4(mix(uMurk * light * uUnder.w, light * uUnder.z, window), 1.0);
+    gl_FragColor = vec4(mix(uMurk * uUnder.w, light * uUnder.z, window), 1.0);
     return;
   }
   // The black water: almost nothing comes back from under it.
@@ -229,7 +230,9 @@ void main() {
   if (uCamPos.y < uWaterY) {
     // The eye is under the surface: green murk lit from above, and sight that fades with the length of the way.
     float keep = exp(-dist / uMurk.w);
-    float fromAbove = exp(-(uWaterY - uCamPos.y) / uMurk.w);
+    // The light comes from above: the murk is brighter where the eye looks up through less water, darker where it looks down into more.
+    float seen = min(dist, uMurk.w);
+    float fromAbove = exp(-max(uWaterY - (uCamPos.y + dir.y * seen), 0.0) / uMurk.w);
     outColor = vec4(shown(col * keep + uMurk.rgb * fromAbove * (1.0 - keep)) * uWeight, uWeight);
     return;
   }
@@ -408,6 +411,57 @@ export function standInTriangles(picture: WorldPicture, roundSides: number): { s
   return { solid: new Float32Array(solid), water: new Float32Array(water) };
 }
 
+/** The surface a stand-in wears in a picture: the name of its material, and how its grain runs (along its longest side, across it, or up). */
+export interface Worn {
+  name: string;
+  grain: 'long' | 'across' | 'up';
+}
+
+/**
+ * The stand-ins of a picture as the look draws them: the triangles in the world's own frame, the direction of
+ * the grain at each corner, and the runs of triangles that wear one surface (null: the plain grey of a stand-in).
+ */
+export function standInSurfaces(picture: WorldPicture, roundSides: number, wornBy: (thing: StandIn) => Worn | null): {
+  positions: Float32Array; grains: Float32Array; runs: { surface: string | null; start: number; count: number }[];
+} {
+  const positions: number[] = [];
+  const grains: number[] = [];
+  const runs: { surface: string | null; start: number; count: number }[] = [];
+  const m = new THREE.Matrix4();
+  const v = new THREE.Vector3();
+  const g = new THREE.Vector3();
+  const things = standInsOf(picture.things).filter((thing) => thing.shape.kind !== 'water').map((thing) => ({ thing, worn: wornBy(thing) }));
+  const names = [...new Set(things.map((t) => t.worn?.name ?? null))].sort((a, b) => (a === null ? -1 : b === null ? 1 : a < b ? -1 : a > b ? 1 : 0));
+  for (const name of names) {
+    const start = positions.length / 3;
+    for (const { thing, worn } of things) {
+      if ((worn?.name ?? null) !== name) continue;
+      const shape = thing.shape;
+      const q = new THREE.Quaternion(...thing.pose.q);
+      m.compose(new THREE.Vector3(...thing.pose.p), q, new THREE.Vector3(1, 1, 1));
+      // The grain in the thing's own frame, then turned with the thing.
+      g.set(0, 1, 0);
+      if (worn && worn.grain !== 'up') {
+        if (shape.kind === 'cylinder') g.set(shape.axis === 'x' ? 1 : 0, shape.axis === 'y' ? 1 : 0, shape.axis === 'z' ? 1 : 0);
+        else if (shape.kind === 'box') {
+          const [sx, sy, sz] = shape.size;
+          if (worn.grain === 'across') g.set(sx <= sz ? 1 : 0, 0, sx <= sz ? 0 : 1);
+          else g.set(sx >= sy && sx >= sz ? 1 : 0, sy > sx && sy >= sz ? 1 : 0, sz > sx && sz > sy ? 1 : 0);
+        } else g.set(1, 0, 0);
+      }
+      g.applyQuaternion(q);
+      const own = trianglesOf(shape, roundSides);
+      for (let i = 0; i < own.length; i += 3) {
+        v.set(own[i], own[i + 1], own[i + 2]).applyMatrix4(m);
+        positions.push(v.x, v.y, v.z);
+        grains.push(g.x, g.y, g.z);
+      }
+    }
+    runs.push({ surface: name, start, count: positions.length / 3 - start });
+  }
+  return { positions: new Float32Array(positions), grains: new Float32Array(grains), runs };
+}
+
 const vec = (t: Triple, by = 1) => new THREE.Vector3(t[0] * by, t[1] * by, t[2] * by);
 const colour = (t: Triple) => new THREE.Color().setRGB(t[0], t[1], t[2], THREE.LinearSRGBColorSpace);
 
@@ -429,7 +483,8 @@ export class OutsideLook implements DrawableScene {
   private seconds = 0;
   private rings: Ring[] = [];
   /** What the stand-ins' surface needs to know of the water: its height, how deep the eye sees into it, and whether this pass looks into it. */
-  private readonly into = { uLookWaterY: { value: 0 }, uLookSee: { value: 1 }, uLookOn: { value: 1 } };
+  private readonly into = { uLookWaterY: { value: 0 }, uLookSee: { value: 1 }, uLookOn: { value: 1 }, uLookPlain: { value: 0 } };
+  private readonly surfaces = new Map<string | null, THREE.MeshStandardMaterial>();
   private readonly sky: THREE.Mesh;
   private readonly skyMaterial: THREE.ShaderMaterial;
   private readonly solid: THREE.Mesh;
@@ -488,26 +543,10 @@ export class OutsideLook implements DrawableScene {
     this.lamp.visible = false;
     this.world.add(this.sun, this.sun.target, this.skyLight, this.lamp);
 
-    // What stands: one mesh of every stand-in, in the stand-in's one grey.
-    const grey = look.standIn.albedo01;
-    const surface = new THREE.MeshStandardMaterial({ color: colour([grey, grey, grey]), roughness: look.standIn.roughness01, metalness: 0 });
-    // What stands in the water is seen a hand's depth into it and no deeper: its light is lost with the length of the way under the surface.
+    // What stands: one mesh of every stand-in, each run of it in the surface it wears (./surfaces.ts), or in the stand-in's one grey.
     this.into.uLookWaterY.value = facts.waterY;
     this.into.uLookSee.value = look.water.seeIntoM;
-    surface.onBeforeCompile = (shader) => {
-      Object.assign(shader.uniforms, this.into);
-      shader.vertexShader = shader.vertexShader
-        .replace('#include <common>', '#include <common>\nvarying vec3 vLookWorld;')
-        .replace('#include <project_vertex>', '#include <project_vertex>\nvLookWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;');
-      shader.fragmentShader = shader.fragmentShader
-        .replace('#include <common>', '#include <common>\nvarying vec3 vLookWorld;\nuniform float uLookWaterY;\nuniform float uLookSee;\nuniform float uLookOn;')
-        .replace('#include <opaque_fragment>', `#include <opaque_fragment>
-          if (uLookOn > 0.5 && vLookWorld.y < uLookWaterY && cameraPosition.y > uLookWaterY) {
-            vec3 lookV = normalize(cameraPosition - vLookWorld);
-            gl_FragColor.rgb *= exp(-(uLookWaterY - vLookWorld.y) / (max(lookV.y, 0.001) * uLookSee));
-          }`);
-    };
-    this.solid = new THREE.Mesh(new THREE.BufferGeometry(), surface);
+    this.solid = new THREE.Mesh(new THREE.BufferGeometry(), [this.surface(null)]);
     this.solid.castShadow = true;
     this.solid.receiveShadow = true;
     this.solid.frustumCulled = false;
@@ -549,7 +588,7 @@ export class OutsideLook implements DrawableScene {
         uShadowBias: { value: w.shadowBias }, uWaves: { value: ripples(facts.seed, w).map((r) => new THREE.Vector4(...r)) },
         uRings: { value: Array.from({ length: w.ringMax }, () => new THREE.Vector4(0, 0, 0, 0)) },
         uRing: { value: new THREE.Vector4(w.ringSpeedMps, w.ringLengthM, w.ringWidthM, w.ringLifeSeconds) }, uRingSlope: { value: new THREE.Vector2(w.ringSlope, 0) },
-        uUnder: { value: new THREE.Vector4(w.underWindowCos, w.underWindowSoft, w.underWindowLight, w.underMirror01) }, uMurk: { value: vec(w.murkColour, w.murkLight) },
+        uUnder: { value: new THREE.Vector4(w.underWindowCos, w.underWindowSoft, w.underWindowLight, w.underMirror01) }, uMurk: { value: new THREE.Vector3() },
       },
     });
     this.water = new THREE.Mesh(new THREE.BufferGeometry(), this.waterMaterial);
@@ -577,17 +616,36 @@ export class OutsideLook implements DrawableScene {
     this.tiny = new THREE.WebGLRenderTarget(16, 16, { depthBuffer: true });
   }
 
-  /** Hands the look what stands in the world at a tick. */
-  setPicture(picture: WorldPicture): void {
-    const { solid, water } = standInTriangles(picture, this.facts.roundSides);
-    const set = (mesh: THREE.Mesh, triangles: Float32Array) => {
+  /** The material of a surface by its name, made once (null: the grey of a stand-in without a surface). */
+  private surface(name: string | null): THREE.MeshStandardMaterial {
+    let have = this.surfaces.get(name);
+    if (!have) {
+      have = surfaceMaterial(name, this.facts.look, { seed: this.facts.seed, waterY: this.facts.waterY, pass: this.into }, 'attribute');
+      this.surfaces.set(name, have);
+    }
+    return have;
+  }
+
+  /**
+   * Hands the look what stands in the world at a tick. `wornBy` says which surface a stand-in wears, by the name
+   * of its material in the look file; left out, every stand-in is the plain grey of a stand-in.
+   */
+  setPicture(picture: WorldPicture, wornBy: (thing: StandIn) => Worn | null = () => null): void {
+    const { water } = standInTriangles(picture, this.facts.roundSides);
+    const worn = standInSurfaces(picture, this.facts.roundSides, wornBy);
+    const set = (mesh: THREE.Mesh, triangles: Float32Array): THREE.BufferGeometry => {
       mesh.geometry.dispose();
       const g = new THREE.BufferGeometry();
       g.setAttribute('position', new THREE.BufferAttribute(triangles, 3));
       g.computeVertexNormals();
       mesh.geometry = g;
+      return g;
     };
-    set(this.solid, solid);
+    const solid = worn.positions;
+    const stands = set(this.solid, solid);
+    stands.setAttribute('aLookGrain', new THREE.BufferAttribute(worn.grains, 3));
+    worn.runs.forEach((run, i) => stands.addGroup(run.start, run.count, i));
+    this.solid.material = worn.runs.length > 0 ? worn.runs.map((run) => this.surface(run.surface)) : [this.surface(null)];
     // The open water of the swamp: one sheet at the water's height out to where the fog has taken it. The layout's
     // own sheets at that height lie in it; a sheet at another height (a flooded room) is drawn as it stands.
     const y = this.facts.waterY;
@@ -683,6 +741,7 @@ export class OutsideLook implements DrawableScene {
     const above = k.strength * on(sky) + s.strength * on(sun) * Math.max(this.sunDir.y, 0);
     const murk = vec(look.water.murkColour, look.water.murkLight * above);
     (fu.uMurk.value as THREE.Vector4).set(murk.x, murk.y, murk.z, look.water.murkSightM);
+    wu.uMurk.value.copy(murk);
     const bank = fogBankColour(look, this.facts.groups);
     this.mirrorFog.color.copy(colour(alone === null ? bank : [0, 0, 0]));
   }
@@ -724,7 +783,8 @@ export class OutsideLook implements DrawableScene {
     const shadowTexture = this.sun.shadow.map ? this.sun.shadow.map.depthTexture : null;
     // The \`light\` view shows the light without surfaces: what stands is white for it.
     const grey = ctx.diagnostic === LIGHT_VIEW ? 1 : this.facts.look.standIn.albedo01;
-    (this.solid.material as THREE.MeshStandardMaterial).color.setRGB(grey, grey, grey, THREE.LinearSRGBColorSpace);
+    for (const material of this.solid.material as THREE.MeshStandardMaterial[]) material.color.setRGB(grey, grey, grey, THREE.LinearSRGBColorSpace);
+    this.into.uLookPlain.value = ctx.diagnostic === LIGHT_VIEW ? 1 : 0;
     this.fogMaterial.uniforms.uEncode.value = ctx.diagnostic === LIGHT_VIEW ? 1 : 0;
 
     // 1. The water's mirror: the world turned over at the water line.

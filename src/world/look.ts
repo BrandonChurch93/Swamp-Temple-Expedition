@@ -42,6 +42,17 @@ export interface LookNumbers {
   lens: { apertureM: number; focusM: number; nearM: number; farM: number };
   dust: { perCubicM: number; sizeM: number; brightness: number };
   standIn: { albedo01: number; roughness01: number };
+  surfaces: {
+    mossColour: Triple; lichenColour: Triple; mossPatchM: number; lichenM: number; fineM: number; mossUp: number; mossLow: number; mossLowM: number; mossEdge: number;
+    wetBandM: number; wetDarken01: number; wetRoughness01: number; hollowDarken01: number; furrowWidth01: number; plankVary01: number; seamWidth01: number; seamFaceSin: number;
+    /** One entry for each material name the look draws. */
+    byName: Record<string, SurfaceNumbers>;
+  };
+}
+
+/** One surface, by the name of its material: its two colours, its grain, its relief, its seams, and what grows on it. */
+export interface SurfaceNumbers {
+  colour: Triple; darkColour: Triple; roughness01: number; grainM: readonly [number, number]; furrow01: number; reliefM: number; seamM: number; moss01: number; lichen01: number;
 }
 
 const isRecord = (v: unknown): v is Record<string, unknown> => v !== null && typeof v === 'object' && !Array.isArray(v);
@@ -143,6 +154,15 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
   const dust = top.child('dust');
   const standIn = top.child('standIn');
   const lens = top.child('lens');
+  const surfaces = top.child('surfaces');
+  const byName = surfaces.child('byName');
+  const surface = (name: string): SurfaceNumbers => {
+    const s = byName.child(name);
+    return {
+      colour: s.triple('colour'), darkColour: s.triple('darkColour'), roughness01: s.number('roughness01'), grainM: s.pair('grainM'), furrow01: s.number('furrow01'),
+      reliefM: s.number('reliefM'), seamM: s.number('seamM'), moss01: s.number('moss01'), lichen01: s.number('lichen01'),
+    };
+  };
   const whole = (r: Reader, key: string, least: number): number => {
     const n = r.number(key);
     if (!Number.isInteger(n) || n < least) throw new Error(`\`${key}\` of the look file is not a whole number of ${least} or more.`);
@@ -184,5 +204,12 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
     lens: { apertureM: lens.number('apertureM'), focusM: lens.number('focusM'), nearM: lens.number('nearM'), farM: lens.number('farM') },
     dust: { perCubicM: dust.number('perCubicM'), sizeM: dust.number('sizeM'), brightness: dust.number('brightness') },
     standIn: { albedo01: standIn.number('albedo01'), roughness01: standIn.number('roughness01') },
+    surfaces: {
+      mossColour: surfaces.triple('mossColour'), lichenColour: surfaces.triple('lichenColour'), mossPatchM: surfaces.number('mossPatchM'), lichenM: surfaces.number('lichenM'),
+      fineM: surfaces.number('fineM'), mossUp: surfaces.number('mossUp'), mossLow: surfaces.number('mossLow'), mossLowM: surfaces.number('mossLowM'), mossEdge: surfaces.number('mossEdge'),
+      wetBandM: surfaces.number('wetBandM'), wetDarken01: surfaces.number('wetDarken01'), wetRoughness01: surfaces.number('wetRoughness01'), hollowDarken01: surfaces.number('hollowDarken01'),
+      furrowWidth01: surfaces.number('furrowWidth01'), plankVary01: surfaces.number('plankVary01'), seamWidth01: surfaces.number('seamWidth01'), seamFaceSin: surfaces.number('seamFaceSin'),
+      byName: Object.fromEntries(byName.names().map((name) => [name, surface(name)])),
+    },
   };
 }
