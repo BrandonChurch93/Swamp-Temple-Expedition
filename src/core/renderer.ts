@@ -323,6 +323,12 @@ export class FrameRenderer {
     const { width, height } = this;
     const rgba = new Uint8Array(width * height * 4);
     this.renderer.readRenderTargetPixels(this.final, 0, 0, width, height, rgba);
+    // A frame is trusted only if the graphics side took every call of it: one refused draw is one thing missing.
+    const gl = this.renderer.getContext();
+    if (gl.isContextLost()) throw new Error('The graphics context was lost while this frame was drawn: the frame is not trusted. Reload the page and draw it again.');
+    const refused: string[] = [];
+    for (let e = gl.getError(); e !== gl.NO_ERROR && refused.length < 8; e = gl.getError()) refused.push(`0x${e.toString(16)}`);
+    if (refused.length) throw new Error(`The graphics side refused a call while this frame was drawn (WebGL error ${refused.join(', ')}): the frame is not trusted.`);
     const rgb = new Uint8Array(width * height * 3);
     for (let y = 0; y < height; y += 1) {
       let src = (height - 1 - y) * width * 4;
