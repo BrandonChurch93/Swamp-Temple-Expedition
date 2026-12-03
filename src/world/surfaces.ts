@@ -85,7 +85,7 @@ if (uSfOn > 0.5 && uLookPlain < 0.5) {
   #ifdef USE_COLOR
     vec3 sfMask = vColor.rgb;
   #else
-    vec3 sfMask = vec3(0.0);
+    vec3 sfMask = vec3(0.0, 0.0, 1.0);
   #endif
   sfP += uSfSeed;
   vec3 sfG = normalize(vLookGrain);
@@ -125,7 +125,7 @@ if (uSfOn > 0.5 && uLookPlain < 0.5) {
   sfH = mix(sfH, 0.6 + 0.4 * sfFine, sfMoss);
   // Wet: the dark band at the water line, and where the model's own mask (green) says so.
   float sfWet = clamp(1.0 - smoothstep(0.0, uSfWet.x, sfOverWater) + sfMask.g, 0.0, 1.0);
-  sfAlbedo *= (1.0 - uSfWet.y * sfWet) * (1.0 - uSfWet.w * sfMask.b);
+  sfAlbedo *= (1.0 - uSfWet.y * sfWet) * mix(uSfWet.w, 1.0, sfMask.b);
   sfRough = mix(sfRough, uSfWet.z, sfWet * (1.0 - sfMoss));
   // The small relief: the height, bent into the normal, and let go where a pixel is wider than the grain.
   float sfHm = sfH * uSfGrain.w * (1.0 - smoothstep(0.04, 0.3, sfWide / uSfGrain.y)) * (1.0 - sfSeam) - sfSeam * uSfGrain.w;
