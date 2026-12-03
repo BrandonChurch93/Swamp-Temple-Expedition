@@ -1,7 +1,7 @@
 // The timings the kit leaves to the builder (kit/02-SUBJECT.md, How danger works), as the walk reads them from
 // walk.build: the spider's drop after a set-back, and the rise of the water in a room of the escape. The system
 // of the creature and the system of the escape's unit call these; nothing here reads a clock but the tick's length.
-import type { World } from './contract.ts';
+import type { World, WorldState } from './contract.ts';
 
 /**
  * The times a cue of the hands' inputs carries in the table (addendum 006, rule 11), in ticks: the ticks within which
@@ -54,4 +54,14 @@ export function waterNext(world: World, surfaceYM: number, eyesYM: number, gaine
   const held = eyesYM - world.sources.config.walk.build.escapeWaterHeldBelowEyesM;
   const kept = Math.max(surfaceYM, Math.min(risen, held));
   return kept < eyesYM ? kept : held;
+}
+
+/**
+ * True at the one tick that begins the walk: the first tick of a state made in the table's first state. No act and
+ * no set-back of the table leads to its first state, so no row marks that tick. The one who draws the source of a
+ * cue that belongs to it (the bow of the boat for the cues of the table's start, a creature for those of its beat on
+ * the first state) asks here and sets the cue off itself, at the source's place. The walk sets off none of them.
+ */
+export function beginsWalk(world: World, before: WorldState): boolean {
+  return before.tick === 0 && before.walker.table.at === world.table.first;
 }

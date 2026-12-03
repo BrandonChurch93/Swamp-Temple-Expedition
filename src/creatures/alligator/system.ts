@@ -13,7 +13,10 @@
 // stays. It is never fought, it touches nobody and it stops nobody: no shape is handed to the walk for it.
 //
 // The cues of a beat that hangs on an act are set off by the walk with the act. The cues of a beat that hangs on a
-// state are set off here, at the tick the beat begins and at the animal's nose.
+// state are set off here, by the one who draws their source and at the source's place (the lead's ruling of
+// Dec 3, 2026, 5:08 AM MT): at the animal's nose, at the tick the beat begins. A beat that begins as the state is
+// made (the wake at the start of the walk: the table never comes to its first state, it starts in it) owes its
+// cues to the first step, which sets them off at the nose as the animal lies then.
 import type { Moving, System, TickContext, World } from '../../walk/contract.ts';
 import { beatStarts, routeIndex } from '../table.ts';
 import { ALLIGATOR, BEATS, alligatorNumbers, noseOf, type AlligatorBeat, type AlligatorNumbers, type AlligatorSlot, type Animal } from './rig.ts';
@@ -54,6 +57,12 @@ function beginBeat(index: number, n: AlligatorNumbers): AlligatorSlot {
   return { beat: index, animals: afterBeat(index - 1, n) };
 }
 
+/** The cues of a beat that the alligator sets off itself: those of a beat that hangs on a state. */
+function cuesHere(n: AlligatorNumbers, index: number): string[] {
+  const beat = n.beats[BEATS[index]];
+  return 'state' in beat.on ? beat.cues ?? [] : [];
+}
+
 function make(world: World, at: string): AlligatorSlot {
   const n = alligatorNumbers(world);
   const here = routeIndex(world, at);
@@ -61,7 +70,9 @@ function make(world: World, at: string): AlligatorSlot {
   BEATS.forEach((beat, i) => { if (routeIndex(world, n.states[beat]) <= here) last = i; });
   if (last < 0) return { beat: -1, animals: afterBeat(-1, n) };
   // In the state a beat starts in, the beat begins; past it, the beat has run out.
-  return n.states[BEATS[last]] === at ? beginBeat(last, n) : { beat: last, animals: afterBeat(last, n) };
+  if (n.states[BEATS[last]] !== at) return { beat: last, animals: afterBeat(last, n) };
+  const begun = beginBeat(last, n);
+  return cuesHere(n, last).length > 0 ? { ...begun, owes: true } : begun;
 }
 
 function step(slot: AlligatorSlot, ctx: TickContext): AlligatorSlot {
@@ -69,12 +80,14 @@ function step(slot: AlligatorSlot, ctx: TickContext): AlligatorSlot {
   const n = alligatorNumbers(world);
   const at = ctx.table().at;
   const was = ctx.before.walker.table.at;
-  let now = slot;
+  let now: AlligatorSlot = { beat: slot.beat, animals: slot.animals };
+  // The cues a beat owes since the state was made, each once, at the nose.
+  if (slot.owes) for (const id of cuesHere(n, slot.beat)) ctx.cue(id, noseOf(slot.animals[0], n));
   // A beat begins as the table comes to its state, or by its act; each once, and none before the one ahead of it.
   BEATS.forEach((beat, i) => {
     if (i <= now.beat || !beatStarts(world, n.beats[beat], was, at)) return;
     now = beginBeat(i, n);
-    if ('state' in n.beats[beat].on) for (const id of n.beats[beat].cues ?? []) ctx.cue(id, noseOf(now.animals[0], n));
+    for (const id of cuesHere(n, i)) ctx.cue(id, noseOf(now.animals[0], n));
   });
   if (now.beat < 0) return now;
   const beat = BEATS[now.beat];

@@ -81,8 +81,10 @@ describe('the run of the world', () => {
     r.goTo(END);
     r.goTo(0);
     r.goTo(END);
-    // The walk's own event of the tick in which the hand closed on the box: the cue the system set off, where the box lay.
+    // The one event of the run, in the tick in which the hand closed on the box: the cue is set off by the one who draws
+    // its source (the small system), at the source's place (where the box lay). The walk sets off none at the first tick.
     expect(r.events()).toEqual([{ tick: 2 * HZ + 6, event: { kind: 'cue', cue: CUE, from: 'small', p: BOX } }]);
+    expect(r.events().filter((e) => e.tick < 2 * HZ + 6)).toEqual([]);
   });
 
   it('holds an input from its tick until the next, and stands still before the first', () => {

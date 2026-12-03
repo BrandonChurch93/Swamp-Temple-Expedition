@@ -22,13 +22,13 @@ import { shownFrameText, shownFrameTimer } from './frame-times.ts';
 import { hostLines, readHost } from './host.ts';
 import { fittedSize, windowBuffer } from './window.ts';
 import { attachDesktop, DesktopDevice, keyLines } from './desktop.ts';
-import { enterSession, HeadsetDevice, TURN_WORD, TURNS } from './headset.ts';
+import { enterSession, HeadsetDevice, sessionOffered, TURN_WORD, TURNS, type SessionManagerLike } from './headset.ts';
 import type { TickInputs } from '../walk/contract.ts';
 import { checkWritten, sceneByDefault, WorldRun, type WorldSeam, type WrittenInput } from './world.ts';
 
 /** The devices the address can ask for (`device`). */
 const DEVICES: readonly string[] = ['desktop', 'headset'];
-const HEADSET_NOT_BUILT = 'The headset is built as far as its inputs: a session is entered by enterHeadset() through WebXR itself, and what it tracks makes the ticks. Nothing is drawn into the session, no button offers it, and @iwsdk/core is not in its way yet.';
+const HEADSET_WAY = "The page's own renderer enters a session through three's renderer.xr, on the page's one context, and draws the grey world straight into the session's layer, each eye from the device's own head pose on the rig of the state, with no full-screen pass: the grade and every pass of the look do not run there. The session is asked of WebXR itself, from a press of the button or by enterHeadset(). The page imports nothing of @iwsdk/core: that package is installed for the three.js build it ships with and for the emulator of the tests. Not built: the hands drawn from the device between two ticks, a switch for a left-handed walker, the grade in a session.";
 
 export type Mode = 'live' | 'autopilot' | 'capture' | 'probe';
 export const MODES: readonly Mode[] = ['live', 'autopilot', 'capture', 'probe'];
@@ -286,13 +286,14 @@ export async function startShowcase(o: StartOptions): Promise<void> {
   // for them (`device=desktop`, which also takes the mouse as it moves, without the page holding it: the tests).
   const deviceAsked = params.get('device');
   if (deviceAsked !== null && !DEVICES.includes(deviceAsked)) note(`device "${deviceAsked}" is not a device (${DEVICES.join(', ')}); ${mode === 'live' ? 'using "desktop".' : 'using none.'}`);
-  // The headset, where the address asks for it (`device=headset`): its session is entered by enterHeadset(), and
-  // what the session tracks makes the ticks. Nothing is drawn into the session yet (./headset.ts, the head comment).
+  // The headset, where the walker walks the world himself (live) or the address asks for it (`device=headset`):
+  // its session is entered from a press of the page's button or by enterHeadset(), never by a word of the
+  // address, and what the session tracks makes the ticks. The world is drawn into the session (./headset.ts).
   // How the stick turns the walker: as walk.turn.headset has it, or the other way where the walker switched it
   // on by the address (`turn=smooth`; walk.turn.smoothNote). A bad value is repaired, with a note.
   const turnAsked = nearest(params.get(TURN_WORD), TURNS, config.walk.turn.headset);
   if (turnAsked.repaired) note(`${TURN_WORD} "${params.get(TURN_WORD)}" is not a way to turn (${TURNS.join(', ')}); using "${turnAsked.value}".`);
-  const headset = drawsWorld && deviceAsked === 'headset'
+  const headset = drawsWorld && (deviceAsked === 'headset' || mode === 'live')
     ? new HeadsetDevice({
         turn: turnAsked.value,
         snapDegrees: config.walk.turn.snapDegrees,
@@ -304,7 +305,9 @@ export async function startShowcase(o: StartOptions): Promise<void> {
       })
     : null;
   let session: { leave(): Promise<void> } | null = null;
-  const desktop = drawsWorld && !headset && (mode === 'live' || deviceAsked === 'desktop')
+  /** What was drawn into the session so far: its frames, and the passes the last one was made of. */
+  const sessionShown = { frames: 0, passes: [] as readonly string[] };
+  const desktop = drawsWorld && deviceAsked !== 'headset' && (mode === 'live' || deviceAsked === 'desktop')
     ? new DesktopDevice({
         eyeHeightM: config.walk.eyeHeightM,
         mouseDegreesPerPixel: config.engine.desktopMouseDegreesPerPixel,
@@ -330,12 +333,78 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     startRun(seed, preset);
     // The clock beats the ticks; the state is made by the run. A tick is made from the list of inputs, or
     // from a device once it is in the walker's hands (./desktop.ts): from its first key or move of the mouse.
+    // The headset makes the ticks while a session runs, and where no desktop stands beside it.
     clock.onTick(() => {
-      if (desktop && desktop.touched) run!.drive(desktop.take() as unknown);
-      else if (headset && headset.touched) run!.drive(headset.take(seam!.still(run!.state) as TickInputs) as unknown);
+      if (headset && headset.touched && (session !== null || !desktop)) run!.drive(headset.take(seam!.still(run!.state) as TickInputs) as unknown);
+      else if (desktop && desktop.touched) run!.drive(desktop.take() as unknown);
       else run!.goTo(run!.tick + 1);
     });
   }
+  /** The headset as info() tells it. */
+  const headsetNow = (): Record<string, unknown> => ({
+    name: 'headset', used: headset!.touched, inSession: session !== null, frames: headset!.frames,
+    drawnInto: sessionShown.frames > 0, framesDrawn: sessionShown.frames, passes: [...sessionShown.passes],
+    way: HEADSET_WAY, turn: headset!.turn, turnWord: `${TURN_WORD}=${TURNS.join('|')}`,
+  });
+  const eyesAsked: ((eyes: Record<string, unknown>) => void)[] = [];
+  /** One frame of the session, after the device was read: the ticks of real time, then the picture, each eye. */
+  const sessionFrame = (elapsedSeconds: number): void => {
+    // live and autopilot follow real time in whole ticks, by the session's own frames; capture steps only when asked.
+    if (visitorMode) clock.follow(elapsedSeconds);
+    showWorld();
+    const three = renderer!.renderer;
+    // three lays the eyes of the session under a draw only while this is on: the flat view never sees them.
+    three.xr.enabled = true;
+    try {
+      sessionShown.passes = grey!.drawInSession(three);
+      sessionShown.frames += 1;
+      if (eyesAsked.length) {
+        const gl = three.getContext();
+        const eyes = three.xr.getCamera().cameras.map((eye) => {
+          const [x, y, w, h] = [eye.viewport.x, eye.viewport.y, eye.viewport.z, eye.viewport.w];
+          const rgba = new Uint8Array(w * h * 4);
+          gl.readPixels(x, y, w, h, gl.RGBA, gl.UNSIGNED_BYTE, rgba);
+          let drawn = 0;
+          let mark = 0x811c9dc5;
+          for (let i = 0; i < rgba.length; i += 4) {
+            if (rgba[i] + rgba[i + 1] + rgba[i + 2] > 0) drawn += 1;
+            for (let c = 0; c < 3; c += 1) mark = Math.imul(mark ^ rgba[i + c], 0x01000193) >>> 0;
+          }
+          // Where the eye stands in the world, as it was drawn: the device's head pose of this frame, on the rig.
+          const m = eye.matrixWorld.elements;
+          return { part: [x, y, w, h], pixels: w * h, drawn, mark: mark.toString(16), at: [m[12], m[13], m[14]] };
+        });
+        const answer = { eyes, passes: [...sessionShown.passes], framesDrawn: sessionShown.frames, tick: run!.tick };
+        for (const resolve of eyesAsked.splice(0)) resolve(answer);
+      }
+    } finally {
+      three.xr.enabled = false;
+    }
+  };
+  const enterHeadset = async (): Promise<Record<string, unknown>> => {
+    if (!headset) throw new Error('No headset stands behind this page: open it in live, or with scene=world and device=headset.');
+    if (!session) {
+      session = await enterSession(headset, renderer!.renderer.xr as unknown as SessionManagerLike, sessionFrame, () => { session = null; });
+    }
+    return { inSession: true, way: HEADSET_WAY };
+  };
+  // The start panel: one button that enters, shown only where the browser says it can give such a session, and
+  // beside it the one control by which the walker switches smooth turning on (walk.turn.smoothNote). A session is
+  // asked only from a press of the button.
+  if (headset && visitorMode) {
+    const panel = document.getElementById('start');
+    const button = document.getElementById('enter');
+    const smooth = document.getElementById('smooth') as HTMLInputElement | null;
+    if (panel && button) {
+      button.addEventListener('click', () => void enterHeadset().catch((e) => note(`No session was entered. ${(e as Error).message}`)));
+      if (smooth) {
+        smooth.checked = headset.turn === TURNS[1];
+        smooth.addEventListener('change', () => headset.setTurn(smooth.checked ? TURNS[1] : TURNS[0]));
+      }
+      void sessionOffered().then((yes) => { panel.hidden = !yes; });
+    }
+  }
+
   /** The tick and the time the answers speak of: the state's own where the world is drawn, the clock's otherwise. */
   const tickNow = (): number => (run ? run.tick : clock.tick);
   const secondsNow = (): number => tickNow() / config.clock.tickHz;
@@ -356,7 +425,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
       ...rest,
       look: 'The world is drawn grey: every thing in it is a stand-in, plain and unlit, flagged in the list it is drawn from. No material, light, water or fog of the world is built.',
       performer: 'The performer (src/perform/) is not built: autopilot plays the list of inputs it is given, and with none the walker stands.',
-      headset: HEADSET_NOT_BUILT,
+      headset: HEADSET_WAY,
       ...(desktop ? {} : headset ? {} : { controls: 'No device stands behind this page: open it in live, or with device=desktop or device=headset in the address, and until then a list of inputs moves the walker.' }),
       ...(seam!.drawings.length === 0 ? { things: 'No folder hands over a thing to draw yet (no draw.ts under src/scenes/, src/creatures/ or src/hands/): the world is empty.' } : {}),
     };
@@ -396,7 +465,9 @@ export async function startShowcase(o: StartOptions): Promise<void> {
           drawings: seam ? [...seam.drawings] : [],
           reachedBy: { world: 'scene=world', testscene: 'scene=testscene' },
           // The device whose mouse and keys make the ticks once it is used, and the lines of its keys.
-          device: desktop ? { name: 'desktop', used: desktop.touched, keys: keyLines() } : headset ? { name: 'headset', used: headset.touched, inSession: session !== null, frames: headset.frames, drawnInto: false, turn: turnAsked.value, turnWord: `${TURN_WORD}=${TURNS.join('|')}` } : null,
+          device: headset && (session !== null || !desktop) ? headsetNow() : desktop ? { name: 'desktop', used: desktop.touched, keys: keyLines() } : null,
+          // The headset beside the desktop, where the page offers both: what its session is and what was drawn into it.
+          headset: headset ? headsetNow() : null,
           byDefault: { live: sceneByDefault('live', seam), autopilot: sceneByDefault('autopilot', seam), capture: sceneByDefault('capture', seam), probe: sceneByDefault('probe', seam) },
         },
         hashes: {
@@ -542,13 +613,20 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     },
 
     /**
-     * Enters an immersive session through WebXR; from its first frame what it tracks makes the ticks. Nothing is
-     * drawn into the session yet, and no button of the page offers it: the headset is not built past its inputs.
+     * Enters an immersive session through WebXR with the page's own renderer; from its first frame what it tracks
+     * makes the ticks and the world is drawn into it. The page's button calls this from a press; the tests call it.
      */
     async enterHeadset(): Promise<Record<string, unknown>> {
-      if (!headset) throw new Error('No headset stands behind this page: open it with scene=world and device=headset.');
-      if (!session) session = await enterSession(headset, renderer!.renderer.getContext() as WebGL2RenderingContext);
-      return { inSession: true, drawnInto: false, note: HEADSET_NOT_BUILT };
+      return enterHeadset();
+    },
+
+    /**
+     * What the eyes of the session hold after its next frame, read from the session's layer: for each eye its
+     * part of the layer, how many of its pixels were drawn, and a number that differs where the pixels differ.
+     */
+    headsetEyes(): Promise<Record<string, unknown>> {
+      if (!session) throw new Error('No session runs: enterHeadset() first.');
+      return new Promise((resolve) => eyesAsked.push(resolve));
     },
 
     /** Leaves the session entered by enterHeadset(). */
@@ -731,6 +809,8 @@ export async function startShowcase(o: StartOptions): Promise<void> {
   // The real time from one shown frame to the next, for the stats line only: it never reaches the state or a pixel.
   const shownTimer = shownFrameTimer();
   const stop = followDisplay((elapsed) => {
+    // While a session runs its own frames beat the ticks and draw: the flat view rests.
+    if (session) return;
     shownTimer.passed(elapsed);
     const ran = clock.follow(elapsed);
     if (ran > 0 || clock.followsRealTime) {
