@@ -8,6 +8,7 @@
 // curtain run with the scenes and the hands alone.
 import { describe, expect, it } from 'vitest';
 import { DesktopDevice, type DesktopNumbers } from '../../src/capture/desktop.ts';
+import { Stream } from '../../src/core/random.ts';
 import { MAIN_HAND_SIDE } from '../../src/capture/hand-side.ts';
 import { HANDS, handsOf, handsWith } from '../../src/hands/shapes.ts';
 import { systems as handSystems } from '../../src/hands/systems.ts';
@@ -63,6 +64,8 @@ interface Options {
   leaves?: readonly string[];
   /** True: the page's own world, with the creatures; else the scenes and the hands alone. */
   page?: boolean;
+  /** A name: before each point of the way he strays off it, toward a place the stream of that name picks, and comes to the point from there. */
+  strays?: string;
   /** True: every input comes from the desktop's own device (src/capture/desktop.ts): its mouse, keys, wheel and buttons. */
   desk?: boolean;
 }
@@ -88,6 +91,8 @@ const MOUSE_PIXELS_A_TICK = 100;
 const WHEEL_NOTCHES_A_TICK = 2;
 /** How far from the place asked for a desktop's hand may come to rest, in metres: half a notch of the wheel and the limits of its aim. */
 const DESK_MISS_M = 0.1;
+/** How far off the way a walker who strays heads, in metres, to each side. */
+const STRAY_M = 5;
 const AIM_KEY: Record<HandName, string> = { main: 'KeyE', other: 'KeyQ' };
 const BUTTON: Record<HandName, number> = { main: 0, other: 2 };
 const DEG = Math.PI / 180;
@@ -108,6 +113,8 @@ class Walk {
   private readonly aims: Record<HandName, Aim> = { main: { yawDeg: 0, pitchDeg: 0, notches: 0 }, other: { yawDeg: 0, pitchDeg: 0, notches: 0 } };
   private readonly shut: Record<HandName, boolean> = { main: false, other: false };
   missM = 0;
+  /** The places he strayed toward. */
+  readonly strayed: number[][] = [];
   /** The ticks made with the head lowered, by the state of the table. */
   readonly lowered = new Map<string, number>();
   private readonly options: Options;
@@ -434,15 +441,29 @@ class Walk {
     for (const p of back.slice(0, went).reverse()) this.go(p);
   }
 
+  /** Off the way: toward a place up to `STRAY_M` to any side of where he stands, until he is there, something stops him or the hands have something to do. */
+  private stray(stream: Stream, until: () => boolean): void {
+    const feet = this.now.walker.feet;
+    const off = () => (stream.uint32() / 2 ** 32 - 0.5) * 2 * STRAY_M;
+    this.strayed.push([feet[0] + off(), feet[1], feet[2] + off()]);
+    this.go(this.strayed[this.strayed.length - 1], 0.05, () => until() || this.due());
+  }
+
   /** Walks the route's points, doing what the hands have to do on the way, until `until` holds. Returns where he was stopped, if he was. */
   along(points: readonly (readonly number[])[], until: () => boolean = () => false): string | null {
     this.way = points;
+    const stream = this.options.strays === undefined ? null : new Stream(SEED, this.options.strays);
     for (const [n, p] of points.entries()) {
       this.passed = n;
+      if (stream && n > 0 && !until()) this.stray(stream, until);
+      let back = 0;
       for (let i = 0; i < 40; i++) {
         if (until()) return null;
         if (this.go(p, 0.05, () => until() || this.due())) break;
         if (until()) return null;
+        if (this.business()) continue;
+        // Strayed to where the straight line to the point is shut: he finds the way again at the points behind him.
+        if (stream && back < n && back < 3) { back += 1; this.go(points[n - back], 0.05, () => until() || this.due()); continue; }
         if (!this.business()) return `stopped at ${this.now.walker.feet.map((v) => v.toFixed(2)).join(', ')} in ${this.at}, on the way to ${p.join(', ')}`;
       }
     }
@@ -562,6 +583,25 @@ describe('the near half of the route, with the hands', () => {
     expect([...walk.lowered.keys()]).toContain(lifted?.from);
     expect([...walk.lowered.values()].reduce((sum, ticks) => sum + ticks, 0) * walk.of.tickSeconds).toBeLessThan(2);
   });
+
+  it('takes a walker who strays off the way through the door all the same: the table goes with him wherever he comes from', () => {
+    // Before every point of the way he heads off it, up to 5 m to any side, as the stream has it: over the dock's
+    // edge, off the broken end, round the posts, back the way he came. Then he makes for the point from there.
+    const walk = new Walk({ strays: 'strays/3' });
+    const want = outline(walk.of);
+    expect(walk.along(route(), () => !isNear(walk.at))).toBeNull();
+    expect(walk.strayed.length).toBeGreaterThan(NEAR.length);
+    expect(walk.at).toBe(want.walker.at);
+    expect(walk.tools).toEqual(want.walker.tools);
+    expect(walk.log.filter((l) => !l.ok)).toEqual([]);
+    expect(refusedIn(walk.events)).toEqual([]);
+    // The rows of the outline, each once and in its order, whatever else the table did on the way; and he fell once, and was set back.
+    const done = actsIn(walk.events);
+    const rows = want.acts.map((a) => a.id).filter((id): id is string => id !== undefined && done.includes(id));
+    expect(rows).toEqual(want.acts.map((a) => a.id).filter((id) => id !== undefined && allActs(walk.of.table).some((row) => row.id === id)));
+    expect(done.filter((id) => rows.includes(id))).toEqual(rows);
+    expect(walk.events.filter((e) => e.kind === 'setBack').length).toBe(1);
+  }, 120_000);
 
   it('hands over each thing the hands take in the near half where the hands have it lying', () => {
     // One drawer and one place for each thing (the ruling of 4:00 AM MT): the hands say where it lies found, and
