@@ -27,7 +27,7 @@ import { add, bodyTurn, clamp, dist, distFlat, dot, facing, sub, turnBetween, tu
 import { handsRead } from '../hands.ts';
 import { spiderShapes } from '../reach.ts';
 import { beatOf, routeIndex } from '../table.ts';
-import { PAIRS, SIDES, SPIDER, SPIDER_DOES, carryAt, floorUnder, headingTo, homeOf, plantsAgain, spiderNumbers, spiderPose, standing, type Foot, type SpiderAction, type SpiderNumbers, type SpiderSlot } from './rig.ts';
+import { PAIRS, SIDES, SPIDER, SPIDER_DOES, carryAt, floorUnder, headingTo, homeOf, plantsAgain, spiderNumbers, spiderPose, standing, stumbles, type Foot, type SpiderAction, type SpiderNumbers, type SpiderSlot } from './rig.ts';
 
 /** The actions in which the feet step to keep under the body. */
 export const GAITS: readonly SpiderAction[] = ['come', 'standOff'];
@@ -64,7 +64,13 @@ function stepFeet(slot: SpiderSlot, body: SpiderSlot['body'], before: SpiderSlot
   // In a hold a foot plants again (./rig.ts, plantsAgain): lifted in a step and set down at its place under the body.
   const again = plantsAgain(slot, feet, tick, n);
   if (again >= 0) feet[again] = { p: feet[again].p, from: feet[again].p, to: homeOf(world, n, body, again), began: tick };
-  return feet;
+  return stumbleFeet(slot, feet, tick, world, n);
+}
+
+/** The feet with the stumble of a hit (./rig.ts, stumbles): the foot that stumbles at this tick begins its step. */
+function stumbleFeet(slot: SpiderSlot, feet: Foot[], tick: number, world: World, n: SpiderNumbers): Foot[] {
+  const trips = stumbles(slot, feet, tick, world, n);
+  return trips ? feet.map((f, leg) => (leg === trips.leg ? { p: f.p, from: f.p, to: trips.to, began: tick } : f)) : feet;
 }
 
 /** The steps of a gait at a tick: a foot that lies too far from its place steps, in the order of the gait. */
@@ -143,7 +149,9 @@ function step(slot: SpiderSlot, ctx: TickContext): SpiderSlot {
         cue(ctx, SPIDER_DOES.falls, pose.p);
         return begin(now, 'fall', tick, n);
       }
-      return begin(now, 'hurt', tick, n);
+      // As the body is thrown a foot stumbles back with it, from the tick of the hit on.
+      const hurt = begin(now, 'hurt', tick, n);
+      return { ...hurt, feet: stumbleFeet(hurt, hurt.feet, tick, world, n) };
     }
   }
   // The table has come to the fallen spider by another way than a hit seen here: it falls all the same.

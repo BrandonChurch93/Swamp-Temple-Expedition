@@ -1,0 +1,1296 @@
+{
+ "what": "The numbers of the shape of the sample causeway head (kit/03-METHOD.md, Hero things; kit/08-BUILD-ORDER.md, Phase 3, One hero thing). Read by code by the sculpt script on the bake branch and by the tests beside it; none is written in a script.",
+ "note": "Every entry under numbers is The build's starting number (addendum 005, rule 23), set in Phase 3 by the builder of the sample head. Its own note says how it was got: MEASURED on the sheet by code (measure_sheet.py writes measured.json beside this file), or STATED: read from the sheet by eye and then held against it side by side. Heights are parts of the head's height, widths parts of half its width, depths parts of its depth unless the name ends in M (metres at the layout's size).",
+ "sheetKey": "T-G",
+ "layoutSolid": "Near left head (wrapped in roots)",
+ "layoutSolidNote": "The solid of world/layout.json whose box the head fills: its place, size and turn are read there by code. The config has no key that names it (named to the lead).",
+ "numbers": {
+  "gridMarginM": {
+   "v": 0.06,
+   "note": "Starting number. Air kept round the box when the field is made."
+  },
+  "voxelM": {
+   "v": 0.012,
+   "note": "Starting number. Side of one cell of the field for a working look; the kept model uses voxelFineM."
+  },
+  "voxelFineM": {
+   "v": 0.007,
+   "note": "Starting number. Side of one cell of the field for the kept model."
+  },
+  "profileSmoothM": {
+   "v": 0.03,
+   "note": "Starting number. How far the block's outline is smoothed up and down."
+  },
+  "blockHalfWidth": {
+   "v": [
+    [
+     0,
+     0.68
+    ],
+    [
+     0.1,
+     0.77
+    ],
+    [
+     0.3,
+     0.87
+    ],
+    [
+     0.5,
+     0.905
+    ],
+    [
+     0.7,
+     0.88
+    ],
+    [
+     0.85,
+     0.82
+    ],
+    [
+     1.0,
+     0.75
+    ]
+   ],
+   "note": "Starting number, STATED by eye from the sheet: [height, half width] of the block without ears."
+  },
+  "faceDepth": {
+   "v": [
+    [
+     0,
+     0.36
+    ],
+    [
+     0.1,
+     0.39
+    ],
+    [
+     0.3,
+     0.42
+    ],
+    [
+     0.5,
+     0.43
+    ],
+    [
+     0.72,
+     0.43
+    ],
+    [
+     1,
+     0.4
+    ]
+   ],
+   "note": "Starting number, STATED: [height, depth of the face plane before the block's axis]. Set so that the tip of the nose stands on the front of the layout's box."
+  },
+  "backDepth": {
+   "v": [
+    [
+     0,
+     0.37
+    ],
+    [
+     0.3,
+     0.39
+    ],
+    [
+     1,
+     0.39
+    ]
+   ],
+   "note": "Starting number, STATED: [height, depth behind the block's axis]. The sheet does not show the back."
+  },
+  "backDepthAtWidest": {
+   "v": 0.42,
+   "note": "Starting number. Where the block's axis stands before the back of the layout's box, so that the back of the headband stands on the box's back."
+  },
+  "domePower": {
+   "v": 1.0,
+   "note": "Starting number. How boxy the crown is (1 a round dome, less a flatter top)."
+  },
+  "courseEdgeM": {
+   "v": 0.02,
+   "note": "Starting number. How soft the edge of a course is."
+  },
+  "cornerPowerFront": {
+   "v": 2.25,
+   "note": "Starting number. How square the block is seen from above, before the axis (2 round, more squarer)."
+  },
+  "cornerPowerBack": {
+   "v": 2.5,
+   "note": "Starting number. The same behind the axis."
+  },
+  "eyeZ": {
+   "v": 0.585,
+   "note": "Starting number, STATED from the sheet by eye: the height of the middle of the eye (the lid is pale with lichen and casts no row the script finds)."
+  },
+  "noseWingOutM": {
+   "v": 0.17,
+   "note": "Starting number, STATED from the sheet by eye, held beside it."
+  },
+  "earZ": {
+   "v": [
+    0.165,
+    0.616
+   ],
+   "note": "Starting number, STATED from the sheet (rows 510 to 990 read by eye): the ear slab from height to height."
+  },
+  "earThickM": {
+   "v": 0.06,
+   "note": "Starting number. Half the ear slab's thickness."
+  },
+  "earBackM": {
+   "v": 0.0,
+   "note": "Starting number."
+  },
+  "earHalfDeepM": {
+   "v": 0.17,
+   "note": "Starting number, STATED from the sheet by eye, held beside it."
+  },
+  "earRoundM": {
+   "v": 0.07,
+   "note": "Starting number."
+  },
+  "earBlendM": {
+   "v": 0.015,
+   "note": "Starting number."
+  },
+  "discProudM": {
+   "v": 0.06,
+   "note": "Starting number."
+  },
+  "discThickM": {
+   "v": 0.09,
+   "note": "Starting number."
+  },
+  "discZ": {
+   "v": 0.244,
+   "note": "Starting number, STATED from the sheet (row 905 read by eye)."
+  },
+  "discRadiusM": {
+   "v": 0.125,
+   "note": "Starting number, STATED from the sheet by eye, held beside it."
+  },
+  "discBlendM": {
+   "v": 0.01,
+   "note": "Starting number."
+  },
+  "discRingsAt": {
+   "v": [
+    0.62
+   ],
+   "note": "Starting number. Rings cut in the disc, as parts of its radius."
+  },
+  "discRingDepthM": {
+   "v": 0.04,
+   "note": "Starting number."
+  },
+  "discRingWidthM": {
+   "v": 0.05,
+   "note": "Starting number."
+  },
+  "earLineInsetM": {
+   "v": 0.055,
+   "note": "Starting number."
+  },
+  "earLineDepthM": {
+   "v": 0.05,
+   "note": "Starting number."
+  },
+  "earLineWidthM": {
+   "v": 0.045,
+   "note": "Starting number."
+  },
+  "bandJointsFrontU": {
+   "v": [
+    -0.5,
+    0.33
+   ],
+   "note": "Starting number. A count of two joints on the front, STATED from the sheet."
+  },
+  "bandJointWidthM": {
+   "v": 0.032,
+   "note": "Starting number."
+  },
+  "bandJointDepthM": {
+   "v": 0.028,
+   "note": "Starting number."
+  },
+  "sheetYawDeg": {
+   "v": 35,
+   "note": "Starting number, STATED: how far the sheet's camera stands round to the head's left."
+  },
+  "lookCameraZ": {
+   "v": 0.4,
+   "note": "Starting number. Height of the working look's camera, as a part of the head's height."
+  },
+  "lookLensMm": {
+   "v": 70,
+   "note": "Starting number. Lens of the working look."
+  },
+  "lookSize": {
+   "v": [
+    960,
+    1280
+   ],
+   "note": "Starting number. Size of a working look, in pixels."
+  },
+  "lookSamples": {
+   "v": 32,
+   "note": "Starting number. Samples of a working look (a look at shapes in Blender, never the world's frame)."
+  },
+  "lookSunDeg": {
+   "v": [
+    50,
+    -40
+   ],
+   "note": "Starting number. The one sun of the working look: height and turn from the front, in degrees."
+  },
+  "lookSunStrength": {
+   "v": 3.0,
+   "note": "Starting number."
+  },
+  "lookSkyStrength": {
+   "v": 0.35,
+   "note": "Starting number. The even grey round the working look."
+  },
+  "lookGrey": {
+   "v": 0.5,
+   "note": "Starting number. The even grey of the working look's surface."
+  },
+  "noseTipAboveBase": {
+   "v": 0.035,
+   "note": "Starting number, STATED from the sheet by eye, held beside it. Where the ridge reaches its full height, over the measured underside."
+  },
+  "bandJointInset": {
+   "v": 0.004,
+   "note": "Starting number."
+  },
+  "wear": {
+   "v": [
+    [
+     0.45,
+     0.012
+    ],
+    [
+     0.14,
+     0.004
+    ],
+    [
+     0.045,
+     0.0015
+    ]
+   ],
+   "note": "Starting number. The wear of the stone's skin, each [size of a swell in metres, how far in or out in metres]."
+  },
+  "chipCount": {
+   "v": 14,
+   "note": "Starting number. A count: shallow spalls knocked off the stone by the seed."
+  },
+  "chipRadiusM": {
+   "v": [
+    0.05,
+    0.13
+   ],
+   "note": "Starting number."
+  },
+  "chipZ": {
+   "v": [
+    0.14,
+    0.93
+   ],
+   "note": "Starting number."
+  },
+  "chipEdgeM": {
+   "v": 0.02,
+   "note": "Starting number."
+  },
+  "chipOut": {
+   "v": [
+    0.72,
+    0.9
+   ],
+   "note": "Starting number. How far before the skin the middle of a spall stands, as a part of its radius (near 1 a shallow spall)."
+  },
+  "keptTriangles": {
+   "v": 90000,
+   "note": "Starting number. Triangles of the kept model."
+  },
+  "uvAngleDeg": {
+   "v": 72,
+   "note": "Starting number."
+  },
+  "uvMargin": {
+   "v": 0.003,
+   "note": "Starting number."
+  },
+  "mapSize": {
+   "v": 2048,
+   "note": "Starting number. Side of the head's maps in pixels (the piece kind's larger size, as agreed with look_builder)."
+  },
+  "bakeSamples": {
+   "v": 4,
+   "note": "Starting number."
+  },
+  "bakeCageM": {
+   "v": 0.03,
+   "note": "Starting number."
+  },
+  "bakeRayM": {
+   "v": 0.08,
+   "note": "Starting number."
+  },
+  "bakeMarginPx": {
+   "v": 12,
+   "note": "Starting number."
+  },
+  "pits": {
+   "v": [
+    [
+     60,
+     0.25,
+     0.55,
+     0.004
+    ],
+    [
+     22,
+     0.22,
+     0.4,
+     0.007
+    ],
+    [
+     7,
+     0.2,
+     0.3,
+     0.012
+    ]
+   ],
+   "note": "Starting number, STATED from the sheet (pitted stone): each [cells a metre, radius of a pit as a part of a cell, part of the cells that hold a pit, depth in metres]."
+  },
+  "toolSlantDeg": {
+   "v": 28,
+   "note": "Starting number."
+  },
+  "toolStretch": {
+   "v": 7.0,
+   "note": "Starting number."
+  },
+  "toolScale": {
+   "v": 55.0,
+   "note": "Starting number."
+  },
+  "toolDepthM": {
+   "v": 0.0026,
+   "note": "Starting number."
+  },
+  "cracks": {
+   "v": [
+    2.6,
+    0.012,
+    0.45,
+    0.006
+   ],
+   "note": "Starting number: [cells a metre, half width as a part of a cell, part of the head that cracks, depth in metres]."
+  },
+  "crackWobble": {
+   "v": 0.06,
+   "note": "Starting number."
+  },
+  "heightRangeM": {
+   "v": 0.02,
+   "note": "Starting number. The height map's range from black to white in metres; 0.5 is the sculpt's own skin."
+  },
+  "fileStoneColour": {
+   "v": [
+    0.105,
+    0.115,
+    0.11
+   ],
+   "note": "Starting number. The colour of the file's own stand-by material, drawn only until look_builder's recipe dresses the mesh by its name."
+  },
+  "fileStoneRoughness": {
+   "v": 0.88,
+   "note": "Starting number."
+  },
+  "hollowReachM": {
+   "v": [
+    0.03,
+    0.08,
+    0.18
+   ],
+   "note": "Starting number. Reaches at which the hollow measure looks for stone before the skin."
+  },
+  "mossPatchM": {
+   "v": 0.35,
+   "note": "Starting number."
+  },
+  "mossUpFrom": {
+   "v": 0.45,
+   "note": "Starting number."
+  },
+  "mossInHollow": {
+   "v": 0.5,
+   "note": "Starting number."
+  },
+  "mossPatch": {
+   "v": 0.18,
+   "note": "Starting number."
+  },
+  "mossLess": {
+   "v": 0.35,
+   "note": "Starting number."
+  },
+  "wetStreaks": {
+   "v": [
+    [
+     17,
+     0.22
+    ],
+    [
+     41,
+     0.16
+    ],
+    [
+     83,
+     0.1
+    ]
+   ],
+   "note": "Starting number: each [streaks round the head, strength]."
+  },
+  "wetBase": {
+   "v": 0.28,
+   "note": "Starting number."
+  },
+  "wetInHollow": {
+   "v": 0.25,
+   "note": "Starting number."
+  },
+  "roots": {
+   "v": [
+    [
+     52,
+     50,
+     0.078,
+     0.045,
+     0.1
+    ],
+    [
+     22,
+     -46,
+     0.058,
+     0.03,
+     0.12
+    ],
+    [
+     -6,
+     72,
+     0.045,
+     0.024,
+     0.15
+    ],
+    [
+     -40,
+     -66,
+     0.05,
+     0.026,
+     0.15
+    ],
+    [
+     -95,
+     -118,
+     0.045,
+     0.024,
+     0.15
+    ],
+    [
+     118,
+     128,
+     0.06,
+     0.032,
+     0.12
+    ],
+    [
+     178,
+     160,
+     0.055,
+     0.028,
+     0.15
+    ],
+    [
+     -150,
+     -170,
+     0.048,
+     0.026,
+     0.2
+    ]
+   ],
+   "note": "Starting number, STATED from the sheet (a thick root down the temple between the eye and the ear, one slanting over the brow to the side of the nose, thin ones over the cheek, thick ones behind the ear): a count of fifteen roots, each [where round the head it leaves the crown in degrees from the front toward the head's left, where it reaches the foot, radius at the crown in metres, radius at the foot, how much it wanders]."
+  },
+  "rootAngleJitterDeg": {
+   "v": 5,
+   "note": "Starting number."
+  },
+  "rootBridgeM": {
+   "v": 0.07,
+   "note": "Starting number. Hollows of the stone narrower than twice this are bridged by the roots."
+  },
+  "rootStepM": {
+   "v": 0.035,
+   "note": "Starting number."
+  },
+  "rootSitOut": {
+   "v": 0.4,
+   "note": "Starting number. How far out of the skin a root's middle sits, as a part of its radius."
+  },
+  "rootLump": {
+   "v": 0.14,
+   "note": "Starting number. How much a root's thickness swells and thins along it, as a part of its radius (eased along the root)."
+  },
+  "rootEndZ": {
+   "v": 0.005,
+   "note": "Starting number."
+  },
+  "rootSides": {
+   "v": 9,
+   "note": "Starting number. A count: sides of a root's tube."
+  },
+  "rootUvMetres": {
+   "v": 0.5,
+   "note": "Starting number."
+  },
+  "rootMoss": {
+   "v": 0.15,
+   "note": "Starting number."
+  },
+  "fileRootColour": {
+   "v": [
+    0.36,
+    0.33,
+    0.29
+   ],
+   "note": "Starting number. The colour of the file's own stand-by material of the roots, drawn only until look_builder's recipe dresses the mesh by its name."
+  },
+  "fileRootRoughness": {
+   "v": 0.8,
+   "note": "Starting number."
+  },
+  "fitToleranceM": {
+   "v": 0.03,
+   "note": "Starting number. How far the model's stone may stand outside or short of the layout's box, in metres (the test beside the scene's code)."
+  },
+  "edgeWornM": {
+   "v": 0.012,
+   "note": "Starting number, STATED from the sheet by eye, held beside it. How worn an edge between two planes is, in metres."
+  },
+  "edgeCutM": {
+   "v": 0.028,
+   "note": "Starting number, STATED from the sheet by eye, held beside it. How wide the step of a cut edge is, in metres."
+  },
+  "faceFadeDepth": {
+   "v": [
+    0.25,
+    0.6
+   ],
+   "note": "Starting number, STATED from the sheet by eye, held beside it. Where the cut face runs out into the block's sides, as parts of the face's depth before the axis."
+  },
+  "cheekSlope": {
+   "v": 0.08,
+   "note": "Starting number, STATED from the sheet by eye, held beside it. How far the cheek's plane falls back for each metre sideways."
+  },
+  "faceFlatHalfM": {
+   "v": 0.2,
+   "note": "Starting number, STATED from the sheet by eye, held beside it. Half the width of the flat middle of the face."
+  },
+  "browArch": {
+   "v": [
+    [
+     0,
+     -0.03
+    ],
+    [
+     0.1,
+     -0.022
+    ],
+    [
+     0.26,
+     0.0
+    ],
+    [
+     0.5,
+     0.004
+    ],
+    [
+     0.66,
+     -0.012
+    ],
+    [
+     0.8,
+     -0.04
+    ]
+   ],
+   "note": "Starting number, STATED from the sheet by eye, held beside it. The brow's edge as [metres from the middle, height over the measured edge of the brow as a part of the head's height]."
+  },
+  "browOutM": {
+   "v": 0.06,
+   "note": "Starting number, STATED from the sheet by eye, held beside it. How far the brow's shelf stands out at its edge."
+  },
+  "socketLowZ": {
+   "v": 0.52,
+   "note": "Starting number, STATED from the sheet by eye, held beside it. The height at which the eye's hollow has run out into the cheek."
+  },
+  "socketDepthM": {
+   "v": 0.13,
+   "note": "Starting number, STATED from the sheet by eye, held beside it. The depth of the eye's hollow under the brow's edge."
+  },
+  "socketInnerSlope": {
+   "v": 1.2,
+   "note": "Starting number, STATED from the sheet by eye, held beside it."
+  },
+  "socketInnerM": {
+   "v": 0.1,
+   "note": "Starting number, STATED from the sheet by eye, held beside it. Where the hollow's wall toward the nose begins, metres from the middle."
+  },
+  "socketOuterSlope": {
+   "v": 0.7,
+   "note": "Starting number, STATED from the sheet by eye, held beside it."
+  },
+  "socketOuterM": {
+   "v": 0.74,
+   "note": "Starting number, STATED from the sheet by eye, held beside it. Where the hollow's wall toward the temple ends."
+  },
+  "eyeXM": {
+   "v": 0.385,
+   "note": "Starting number, STATED from the sheet by eye, held beside it. The eye's middle, metres from the middle of the face."
+  },
+  "lidOuterM": {
+   "v": [
+    0.285,
+    0.115
+   ],
+   "note": "Starting number, STATED from the sheet by eye, held beside it. The almond of the lids: half across, half tall."
+  },
+  "lidInnerM": {
+   "v": [
+    0.235,
+    0.08
+   ],
+   "note": "Starting number, STATED from the sheet by eye, held beside it. The almond of the blank ball inside the lids."
+  },
+  "lidBandM": {
+   "v": -0.008,
+   "note": "Starting number, STATED from the sheet by eye, held beside it. The height of the band of the lids over the cheek's plane."
+  },
+  "lidBallM": {
+   "v": [
+    -0.03,
+    0.04
+   ],
+   "note": "Starting number, STATED from the sheet by eye, held beside it. The ball: its height at its rim, and how far its middle swells from there."
+  },
+  "noseRootDz": {
+   "v": -0.03,
+   "note": "Starting number, STATED from the sheet by eye, held beside it. The root of the nose under the measured edge of the brow, as a part of the height."
+  },
+  "noseRootOutM": {
+   "v": 0.03,
+   "note": "Starting number, STATED from the sheet by eye, held beside it."
+  },
+  "noseTipOutM": {
+   "v": 0.245,
+   "note": "Starting number, STATED from the sheet by eye, held beside it. How far the tip stands before the face."
+  },
+  "noseBridgeHalfM": {
+   "v": [
+    0.085,
+    0.16
+   ],
+   "note": "Starting number, STATED from the sheet by eye, held beside it. Half the width of the flat ridge: at the root, at the tip."
+  },
+  "noseSideSlope": {
+   "v": 1.25,
+   "note": "Starting number, STATED from the sheet by eye, held beside it. How steep the nose's side planes are."
+  },
+  "noseWingHalfM": {
+   "v": 0.285,
+   "note": "Starting number, STATED from the sheet by eye, held beside it."
+  },
+  "noseWingSideSlope": {
+   "v": 2.2,
+   "note": "Starting number, STATED from the sheet by eye, held beside it."
+  },
+  "noseWingTallM": {
+   "v": 0.2,
+   "note": "Starting number, STATED from the sheet by eye, held beside it."
+  },
+  "noseWingTopSlope": {
+   "v": 0.9,
+   "note": "Starting number, STATED from the sheet by eye, held beside it."
+  },
+  "noseChip": {
+   "v": [
+    0.125,
+    0.3,
+    1.6
+   ],
+   "note": "Starting number, STATED from the sheet by eye, held beside it. The broken tip, a plane: its height at the tip's middle, its fall across, its fall downward."
+  },
+  "noseTopSlope": {
+   "v": 1.2,
+   "note": "Starting number, STATED from the sheet by eye, held beside it."
+  },
+  "noseUnderSlope": {
+   "v": 4.0,
+   "note": "Starting number, STATED from the sheet by eye, held beside it. How steep the flat underside is (a cut face cannot overhang)."
+  },
+  "muzzleLine": {
+   "v": [
+    [
+     null,
+     0,
+     0.05
+    ],
+    [
+     null,
+     0.075,
+     0.095
+    ],
+    [
+     "underLipZ",
+     0,
+     0.0
+    ],
+    [
+     "mouthZ",
+     0,
+     0.045
+    ],
+    [
+     "noseBaseZ",
+     0,
+     0.04
+    ],
+    [
+     "noseBaseZ",
+     0.035,
+     0.0
+    ],
+    [
+     "noseBaseZ",
+     0.25,
+     -0.6
+    ]
+   ],
+   "note": "Starting number, STATED from the sheet by eye, held beside it. The block of the mouth and the chin up the middle: each [a measured height's name or none for the foot, added to it as a part of the height, metres before the face]."
+  },
+  "muzzleSideSlope": {
+   "v": 0.45,
+   "note": "Starting number, STATED from the sheet by eye, held beside it."
+  },
+  "muzzleHalfM": {
+   "v": 0.3,
+   "note": "Starting number, STATED from the sheet by eye, held beside it."
+  },
+  "lipHalfM": {
+   "v": 0.335,
+   "note": "Starting number, STATED from the sheet by eye, held beside it. Half the mouth's width."
+  },
+  "lipTaperPower": {
+   "v": 0.8,
+   "note": "Starting number, STATED from the sheet by eye, held beside it."
+  },
+  "lipLine": {
+   "v": [
+    [
+     "mouthZ",
+     -0.059,
+     0.0
+    ],
+    [
+     "mouthZ",
+     -0.036,
+     0.1014
+    ],
+    [
+     "mouthZ",
+     -0.012,
+     0.117
+    ],
+    [
+     "mouthZ",
+     0,
+     0.078
+    ],
+    [
+     "mouthZ",
+     0.014,
+     0.1061
+    ],
+    [
+     "mouthZ",
+     0.045,
+     0.0624
+    ],
+    [
+     "mouthZ",
+     0.056,
+     0.0234
+    ],
+    [
+     "mouthZ",
+     0.06,
+     0.0
+    ]
+   ],
+   "note": "Starting number, STATED from the sheet by eye, held beside it. The lips up the middle, over the mouth's block: each [the measured cut between the lips, added to it, metres]. The hollow under the lower lip is the measured one."
+  },
+  "mouthCutM": {
+   "v": [
+    0.05,
+    0.065
+   ],
+   "note": "Starting number, STATED from the sheet by eye, held beside it. The cut between the lips: its depth in the middle and at the corners."
+  },
+  "mouthCutWidthM": {
+   "v": 0.05,
+   "note": "Starting number, STATED from the sheet by eye, held beside it."
+  },
+  "mouthCutReach": {
+   "v": 1.05,
+   "note": "Starting number, STATED from the sheet by eye, held beside it."
+  },
+  "philtrum": {
+   "v": [
+    0.09,
+    0.012,
+    0.06
+   ],
+   "note": "Starting number, STATED from the sheet by eye, held beside it. The furrow under the nose: its width, its depth, and where it ends over the cut between the lips as a part of the height."
+  },
+  "bandOutM": {
+   "v": 0.045,
+   "note": "Starting number, STATED from the sheet by eye, held beside it. How far the headband, and the crown over it, stand out of the face under them."
+  },
+  "bandSeam": {
+   "v": [
+    0.035,
+    0.016
+   ],
+   "note": "Starting number, STATED from the sheet by eye, held beside it. The seam between the headband and the crown at its measured height: its width and its depth."
+  },
+  "edgeSoftM": {
+   "v": 0.05,
+   "note": "Starting number, STATED from the sheet by eye, held beside it. How worn the soft edges are (cheek, wing of the nose, the mouth's block)."
+  },
+  "edgeNoseM": {
+   "v": 0.09,
+   "note": "Starting number, STATED from the sheet by eye, held beside it. How worn the edge between the nose's ridge and its side is."
+  },
+  "cheekSwell": {
+   "v": [
+    0.47,
+    0.42,
+    0.42,
+    0.46,
+    0.07
+   ],
+   "note": "Starting number, STATED from the sheet by eye, held beside it. The cheek's swell: [metres from the middle, height, half across in metres, half tall in metres, how far it stands out]."
+  },
+  "bandLean": {
+   "v": 0.2,
+   "note": "Starting number, STATED from the sheet by eye, held beside it. How much narrower the headband is at its top than at its foot, as a part."
+  },
+  "chipFlatness": {
+   "v": 0.5,
+   "note": "Starting number. A spall is knocked only off skin that is this flat across it (a part of its radius)."
+  },
+  "rootKnotM": {
+   "v": 0.07,
+   "note": "Starting number. How far from the crown's middle a root begins: they leave one knot."
+  },
+  "rootKnotBackM": {
+   "v": 0.0,
+   "note": "Starting number. Where the knot stands behind the block's axis."
+  },
+  "rootMaxM": {
+   "v": 8.0,
+   "note": "Starting number. The longest a root may run, in metres."
+  },
+  "rootCrownFlat": {
+   "v": 0.8,
+   "note": "Starting number. How flat the skin is (the up part of its normal) for a root to run outward instead of down."
+  },
+  "rootSteer": {
+   "v": 3.2,
+   "note": "Starting number. How hard a root turns back toward its own line round the head."
+  },
+  "noseBall": {
+   "v": [
+    0.24,
+    0.2,
+    0.1,
+    0.295,
+    0.5
+   ],
+   "note": "Starting number, STATED from the sheet by eye, held beside it. The swollen tip of the nose: [half across, half tall, its middle over the measured underside, how far it stands out, how blunt (less is blunter)], metres."
+  },
+  "rootSway": {
+   "v": [
+    9,
+    1.3,
+    0.04
+   ],
+   "note": "Starting number. A root's slow swing round the head: how far in degrees, how many swings down the head, and the radius from which a root counts as thick and swings less."
+  },
+  "rootsOutM": {
+   "v": 0.2,
+   "note": "Starting number. How far a root may stand outside the layout's box of the head, in metres (the test beside the scene's code)."
+  },
+  "fillToleranceM": {
+   "v": 0.06,
+   "note": "Starting number. How far the stone may end short of a face of the layout's box of the head, in metres (the test beside the scene's code)."
+  },
+  "lidRidgeM": {
+   "v": [
+    0.036,
+    0.014
+   ],
+   "note": "Starting number. How far the fold of the lid stands out, in metres: over the eye, under the eye."
+  },
+  "lidTurnM": {
+   "v": 0.04,
+   "note": "Starting number. Over how many metres of height the heavy upper lid turns into the lighter lower one."
+  },
+  "lidRidgePower": {
+   "v": 0.7,
+   "note": "Starting number. How full the lid's fold is across its width (below 1 fuller)."
+  },
+  "eyeCornerPit": {
+   "v": [
+    0.9,
+    0.06,
+    0.0,
+    0.03
+   ],
+   "note": "Starting number. The deep inner corner of the eye: where it lies across the lid's half width (share), its radius in metres, its height over the eye's line in metres, its depth in metres."
+  },
+  "cheekFold": {
+   "v": [
+    0.035,
+    0.07,
+    0.05,
+    -0.03,
+    0.02,
+    0.11
+   ],
+   "note": "Starting number. The fold from the nose's wing to the mouth's corner: its start beside the wing and over the nose's base, its end beside the lip's corner and under the mouth's line (four offsets in metres), its depth and its width in metres."
+  },
+  "noseRootMeltM": {
+   "v": 0.07,
+   "note": "Starting number. How wide the join of the nose's root and the brows is eased, in metres."
+  },
+  "lipBow": {
+   "v": [
+    0.11,
+    0.45
+   ],
+   "note": "Starting number. The upper lip's two peaks: the half width of the dip between them in metres, and how much thinner the lip is in the middle (share)."
+  },
+  "chinBoss": {
+   "v": [
+    0.3,
+    0.2,
+    0.07,
+    0.035
+   ],
+   "note": "Starting number. The chin's boss: half width and half height in metres, its height on the head (share), how far it stands out in metres."
+  },
+  "wearRoundM": {
+   "v": 0.015,
+   "note": "Starting number. The pass that wears every edge round: the width of the bell-shaped mean over the form, in metres."
+  },
+  "bandChips": {
+   "v": [
+    6,
+    0.9,
+    -0.004,
+    0.03,
+    0.09,
+    0.17
+   ],
+   "note": "Starting number. The bites out of the headband's lower edge: how many, how far across the face they may lie (share of the half width), how far under and over the edge (shares of the height), and their radius in metres, least and most."
+  },
+  "bandSecondStep": {
+   "v": [
+    0.55,
+    0.055
+   ],
+   "note": "Starting number. The headband in two steps: where in its height the upper course begins (share), and how far that course stands back, in metres."
+  },
+  "bandBreak": {
+   "v": [
+    0.72,
+    0.03,
+    0.26
+   ],
+   "note": "Starting number. The headband's broken corner: where across the face it lies (share of the half width), how far over the band's lower edge (share of the height), and how large the break is, in metres."
+  },
+  "rootForks": {
+   "v": [
+    3,
+    0.18,
+    0.7,
+    0.58,
+    16,
+    52,
+    0.008,
+    1
+   ],
+   "note": "Starting number. How the roots fork: the most forks of one root, between which shares of the way down the head, the child's share of the thickness, how far it parts round the head in degrees (least, most), the thinnest root in metres, and how deep forks of forks go."
+  },
+  "rootsOpen": {
+   "v": [
+    [
+     -11,
+     38,
+     0.1,
+     0.66,
+     3
+    ]
+   ],
+   "note": "Starting number. What the roots leave open (one eye, the nose and the mouth): from and to round the head in degrees (0 the face's middle), from and to up the head (shares), and the air kept beside it in degrees."
+  },
+  "rootLeave": {
+   "v": [
+    0.15,
+    0.07
+   ],
+   "note": "Starting number. Where a root leaves the stone toward the plinth: under this share of the height, and by how many metres at the foot."
+  },
+  "rootTrunk": {
+   "v": [
+    0.24,
+    0.1,
+    0.17,
+    0.04
+   ],
+   "note": "Starting number. The trunk that sits on the crown: its radius, how deep it sits in the crown, how high it stands over it, and its lean, in metres."
+  },
+  "rootFoot": {
+   "v": [
+    0.34,
+    0.6,
+    32
+   ],
+   "note": "Starting number. The roots' feet on the plinth: how far a root runs out over it in metres, its end's share of the thickness, and how far it swings aside in degrees."
+  },
+  "rootFlare": {
+   "v": [
+    0.22,
+    0.55
+   ],
+   "note": "Starting number. Toward the foot a root swells: under this share of the head's height, and by this share of its thickness at the foot."
+  },
+  "rootTip": {
+   "v": [
+    0.7,
+    0.4,
+    0.08
+   ],
+   "note": "Starting number. A root ends in a point: the shares of its thickness at its last three rings."
+  },
+  "rootFlat": {
+   "v": [
+    0.66,
+    1.22
+   ],
+   "note": "Starting number. Where a root lies on the stone it is flattened: its share of the thickness away from the stone, and along it."
+  }
+ },
+ "sheet": {
+  "note": "Where on the sheet the measuring script looks. Each strip (columns of the sheet) and each window (rows) is The build's starting number, STATED by eye from the sheet; the row inside the window is found by code.",
+  "smoothRows": {
+   "v": 6,
+   "note": "Starting number. Rows over which a strip's brightness is smoothed."
+  },
+  "edgeCols": {
+   "v": 200,
+   "note": "Starting number. Columns at each side of the sheet taken as fog."
+  },
+  "offFog": {
+   "v": 0.1,
+   "note": "Starting number. How far from the fog's colour a pixel is to count as the head."
+  },
+  "widthRows": {
+   "v": [
+    420,
+    1080
+   ],
+   "note": "Starting number. Rows of the face over which the width is read."
+  },
+  "strips": {
+   "cheek": {
+    "v": [
+     1260,
+     1470
+    ],
+    "note": "Starting number, STATED: columns over the cheek and the eye, clear of the large roots."
+   },
+   "mouth": {
+    "v": [
+     1010,
+     1210
+    ],
+    "note": "Starting number, STATED: columns over the nose, the lips and the chin."
+   }
+  },
+  "windows": {
+   "stoneTop": {
+    "strip": "mouth",
+    "rows": [
+     60,
+     140
+    ],
+    "find": "darkening",
+    "how": "The top edge of the stone of the crown in the mouth strip: fog and pale roots above, dark stone below. The crown's middle is hidden by roots and cut by the frame, so this is the edge at the strip only (UNKNOWN: the true top)."
+   },
+   "bandTop": {
+    "strip": "cheek",
+    "rows": [
+     170,
+     240
+    ],
+    "find": "darkest",
+    "how": "The seam between the crown and the headband: the darkest row."
+   },
+   "bandBottom": {
+    "strip": "mouth",
+    "rows": [
+     330,
+     400
+    ],
+    "find": "darkening",
+    "how": "The lower edge of the headband: the row where the strip darkens fastest into the band's shadow."
+   },
+   "browEdge": {
+    "strip": "mouth",
+    "rows": [
+     440,
+     500
+    ],
+    "find": "darkening",
+    "how": "The edge of the brow: the row where the strip darkens fastest into the eye's hollow."
+   },
+   "noseBase": {
+    "strip": "mouth",
+    "rows": [
+     770,
+     830
+    ],
+    "find": "darkening",
+    "how": "The underside of the nose: the row where the strip darkens fastest into the shadow under it."
+   },
+   "mouth": {
+    "strip": "mouth",
+    "rows": [
+     900,
+     960
+    ],
+    "find": "darkest",
+    "how": "The cut between the lips: the darkest row."
+   },
+   "underLip": {
+    "strip": "mouth",
+    "rows": [
+     970,
+     1030
+    ],
+    "find": "darkest",
+    "how": "The hollow between the lower lip and the chin: the darkest row."
+   },
+   "chinFoot": {
+    "strip": "mouth",
+    "rows": [
+     1120,
+     1200
+    ],
+    "find": "darkest",
+    "how": "Where the chin meets the plinth: the darkest row."
+   }
+  },
+  "pairPadRows": {
+   "v": 60,
+   "note": "Starting number. Rows of the sheet kept over the stone's top and under its foot in a side-by-side."
+  },
+  "pairCols": {
+   "v": [
+    820,
+    1900
+   ],
+   "note": "Starting number, STATED: columns of the sheet that hold the head, for a side-by-side."
+  },
+  "pairOffGround": {
+   "v": 24,
+   "note": "Starting number. How far from the look's even ground a pixel is to count as the head."
+  },
+  "pairMaxSide": {
+   "v": 2000,
+   "note": "Starting number. The longest side of a side-by-side, in pixels."
+  }
+ },
+ "measured": {
+  "note": "MEASURED on the sheet by code (measure_sheet.py), 2720 x 1530 pixels. A row is found in a window of a strip of the sheet (sheet.windows: the strip and the window are STATED by eye, the row in it is found by code: the darkest row, or the row of the fastest darkening or lightening, of the strip's median brightness smoothed over sheet.smoothRows rows). A height is (chinFoot - row) / (chinFoot - stoneTop). The sheet's camera looks a little down and from the side; no correction is made for that (STATED).",
+  "rows": {
+   "stoneTop": 101,
+   "bandTop": 199,
+   "bandBottom": 358,
+   "browEdge": 473,
+   "noseBase": 800,
+   "mouth": 936,
+   "underLip": 999,
+   "chinFoot": 1165
+  },
+  "spanRows": 1064.0,
+  "bandTopZ": {
+   "v": 0.9079,
+   "row": 199,
+   "how": "The seam between the crown and the headband: the darkest row."
+  },
+  "bandBottomZ": {
+   "v": 0.7585,
+   "row": 358,
+   "how": "The lower edge of the headband: the row where the strip darkens fastest into the band's shadow."
+  },
+  "browEdgeZ": {
+   "v": 0.6504,
+   "row": 473,
+   "how": "The edge of the brow: the row where the strip darkens fastest into the eye's hollow."
+  },
+  "noseBaseZ": {
+   "v": 0.343,
+   "row": 800,
+   "how": "The underside of the nose: the row where the strip darkens fastest into the shadow under it."
+  },
+  "mouthZ": {
+   "v": 0.2152,
+   "row": 936,
+   "how": "The cut between the lips: the darkest row."
+  },
+  "underLipZ": {
+   "v": 0.156,
+   "row": 999,
+   "how": "The hollow between the lower lip and the chin: the darkest row."
+  },
+  "sheetWidthOverHeight": {
+   "v": 0.8506,
+   "how": "The median width of what is not fog (stone and roots) over the rows sheet.widthRows, over the stone's height in rows. Seen from the sheet's camera, three quarters on, so it is wider than the face alone. Not used for the shape: the layout's box gives the size."
+  }
+ },
+ "materials": {
+  "note": "The material names of the model's meshes: the names of kit/02-SUBJECT.md, Materials, lower case with hyphens, as look_builder draws them (config/look.json, surfaces).",
+  "stone": "causeway-head-stone-pitted-with-lichen",
+  "roots": "pale-root-bark-of-the-temple-tree",
+  "rootsNote": "STATED: world/inventory.json gives the roots of the giant tree (pale grey-tan root bark) as also in area 3, the causeway; look_builder draws both root barks."
+ },
+ "modelFile": "public/models/causeway/head-wrapped-in-roots.glb",
+ "modelFileNote": "Where the made model lies, as a path from the repo's root: a .glb under public/models/<unit>/, the form agreed by scenes_near_builder and look_builder. Read by code."
+}

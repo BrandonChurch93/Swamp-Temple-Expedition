@@ -583,7 +583,7 @@ export class StandInWorld implements DrawableScene {
       this.look!.beginFrame?.(frame, seconds, 1);
       const scene = {
         grade: this.grade,
-        drawSample: (ctx: SampleContext) => this.look!.drawSample!(ctx, { group: this.scene, camera: ctx.camera, picture: this.picture }),
+        drawSample: (ctx: SampleContext) => this.sampleOfLook(ctx),
       };
       eyes.forEach((eye, i) => {
         // An eye the device gives no size has nothing to be drawn into: a device that shows one eye lays the first
@@ -614,12 +614,37 @@ export class StandInWorld implements DrawableScene {
     return SESSION_PASSES_LOOK;
   }
 
+  /**
+   * A sample drawn by the look. In the clean picture the words that float are no part of what the look draws:
+   * a line is in the air of its own place, by its own distance from the eye, and never in the air of the ground
+   * behind it (the lead's ruling of Dec 3, 2026, 1:09 PM MT). The look's last pass lays its air by the depth of
+   * what it drew, and the letters write none; so the words are hidden for the whole of the look's draw (its
+   * mirror too), and where the look adds the sample to the frame they are laid over it line by line, each
+   * through the look's own last pass at the line's own depth (./renderer.ts, accumulateUnder). The sample itself
+   * goes to the frame as the look hands it, pass for pass: a pixel no letter and no shadow covers has the bytes
+   * of the picture without the words. A view of the look's is drawn as it was.
+   */
+  private sampleOfLook(ctx: SampleContext): void {
+    const scene = { group: this.scene, camera: ctx.camera, picture: this.picture };
+    const lines = this.words && this.words.group.visible && ctx.diagnostic === null ? this.words.layers(ctx.camera, ctx.width, ctx.height) : [];
+    if (!this.words || lines.length === 0) {
+      this.look!.drawSample!(ctx, scene);
+      return;
+    }
+    this.words.group.visible = false;
+    try {
+      this.look!.drawSample!({ ...ctx, accumulate: (material) => ctx.accumulateUnder(material, lines) }, scene);
+    } finally {
+      this.words.group.visible = true;
+    }
+  }
+
   drawSample(ctx: SampleContext): void {
     // The clean picture, and a view that is not the drawer's own, are the look's where it draws: the list is
     // dressed as for the clean picture and handed over, in the drawer's one scene.
     if (this.look?.drawSample && (ctx.diagnostic === null || this.viewsOfLook().includes(ctx.diagnostic))) {
       this.dress(null);
-      this.look.drawSample(ctx, { group: this.scene, camera: ctx.camera, picture: this.picture });
+      this.sampleOfLook(ctx);
       return;
     }
     this.dress(ctx.diagnostic);

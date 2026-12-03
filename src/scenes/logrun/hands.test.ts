@@ -17,7 +17,7 @@ import * as heart from '../heart/system.ts';
 import * as roots from '../roots/system.ts';
 import * as sideroom from '../sideroom/system.ts';
 import { areaOf, statesOf } from './blockout.ts';
-import { standOf, withHandAt } from './checks.ts';
+import { standsOf, withHandAt } from './checks.ts';
 import * as logrun from './system.ts';
 import { BY_WALKER } from './words.ts';
 
@@ -46,9 +46,10 @@ const handsBuild = (sources.config.hands as unknown as { build: { swingMinSpeedM
  * shape as the hands do not count it (the blade brought in below the speed of a swing and held still, the light
  * held low), and then no act may be heard; `tried` counts those.
  */
-function handsOnFaults(systems: readonly System[], lazy = false): { faults: string[]; scene: number; hands: number; tried: number } {
+function handsOnFaults(systems: readonly System[], lazy = false): { faults: string[]; scene: number; hands: number; tried: number; stops: number } {
   const faults: string[] = [];
-  let [scene, hands, tried] = [0, 0, 0];
+  // `stops` counts the acts of a scene heard from a stop of the path beyond the first place he is stood at.
+  let [scene, hands, tried, stops] = [0, 0, 0, 0];
   const log: Said[] = [];
   const w: World = makeWorld(sources, spied(systems, log));
   for (const folder of folders) {
@@ -56,8 +57,9 @@ function handsOnFaults(systems: readonly System[], lazy = false): { faults: stri
     for (const at of statesOf(w.table, sources, folder.UNIT)) {
       const rows = actsFrom(w.table, at.id).filter((r) => r.by === BY_WALKER && r.thing !== undefined);
       // He stands where the checks stand him for a state: in its own place, in no place a going of it leads to.
-      const stand = standOf(w, area, at.id, statesOf(w.table, sources, folder.UNIT).map((state) => state.id));
-      if (!stand) continue;
+      // And at every other stop of the path in the state's own place (the stop before the thin roots, a body's width from them).
+      const stands = standsOf(w, area, at.id, statesOf(w.table, sources, folder.UNIT).map((state) => state.id));
+      for (const stand of stands) {
       // The table stands in the state, with a thing an act of this state gives lying where it is found and every other tool where it rides.
       const made = makeState(w, sources.config.seed, folder.UNIT).walker.table;
       const found = actsFrom(w.table, at.id).map((r) => r.gives);
@@ -67,7 +69,7 @@ function handsOnFaults(systems: readonly System[], lazy = false): { faults: stri
       for (const reach of folder.reach(placed.slots[folder.UNIT] as never, w)) {
         const row: ActRow | undefined = rows.find((r) => r.verb === reach.verb && r.thing === reach.thing);
         if (!row) continue;
-        const what = `${at.id}: ${row.verb} ${row.thing}`;
+        const what = `${at.id}, standing at (${stand.join(', ')}): ${row.verb} ${row.thing}`;
         let s = placed;
         let still = stillInputs(w);
         // The ticks at which the table took the row: one act gives several events of a tick, so it is counted once a tick.
@@ -146,10 +148,12 @@ function handsOnFaults(systems: readonly System[], lazy = false): { faults: stri
         else if (heard[0].by !== reporter) faults.push(`${what}: reported by ${heard[0].by}, and it is for ${reporter} to report`);
         if (taken !== 1) faults.push(`${what}: the table took the row ${taken} times`);
         if (reach.by === 'hands') hands += heard.length; else scene += heard.length;
+        if (reach.by !== 'hands' && stand !== stands[0] && heard.length === 1 && taken === 1) stops += 1;
+      }
       }
     }
   }
-  return { faults, scene, hands, tried };
+  return { faults, scene, hands, tried, stops };
 }
 
 describe('the far half with the hands of src/hands/', () => {
@@ -158,6 +162,18 @@ describe('the far half with the hands of src/hands/', () => {
     expect(got.faults).toEqual([]);
     expect(got.scene).toBeGreaterThan(0);
     expect(got.hands).toBeGreaterThan(0);
+    // From the stops of the path too, where he stands a body's width from the thing: the blade's swing is counted there.
+    expect(got.stops).toBeGreaterThan(0);
+  });
+  it('fails on a broken copy: far scenes deaf where he stands at a stop of the path beyond the first', () => {
+    const w = makeWorld(sources, gatherSystems());
+    const later = folders.flatMap((folder) => { const ids = statesOf(w.table, sources, folder.UNIT).map((state) => state.id); return ids.flatMap((at) => standsOf(w, areaOf(sources, folder.UNIT), at, ids).slice(1)); });
+    expect(later.length).toBeGreaterThan(0);
+    const atStop = (feet: readonly number[]) => later.some((p) => p[0] === feet[0] && p[2] === feet[2]);
+    const deaf = gatherSystems().map((system) => (folders.some((f) => f.UNIT === system.name) ? ({ ...system, step: (slot: unknown, tick: TickContext) => (atStop(tick.walker.feet) ? slot : system.step(slot, tick)) } as System) : system));
+    const got = handsOnFaults(deaf);
+    expect(got.faults).not.toEqual([]);
+    expect(got.stops).toBe(0);
   });
   it('counts a tool by the hands\' own shapes: a blade that does not swing cuts nothing, and a light held low lights nothing', () => {
     const got = handsOnFaults(gatherSystems(), true);

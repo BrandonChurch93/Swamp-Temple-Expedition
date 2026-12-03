@@ -16,7 +16,10 @@ import type { WorldPicture } from './standins.ts';
 
 /** What the look is handed to draw a sample from. */
 export interface LookScene {
-  /** Every thing of the list at this tick, as the drawer keeps it: stand-ins, built models, the words that float. */
+  /**
+   * Every thing of the list at this tick, as the drawer keeps it: stand-ins, built models, the words that float.
+   * In a sample of the clean picture the words are hidden (see `drawSample`): the drawer lays them over after.
+   */
   group: THREE.Object3D;
   /** The camera of the sample, as the frame set it: the eyes of the picture, with the sample's own offsets. */
   camera: THREE.PerspectiveCamera;
@@ -50,6 +53,15 @@ export interface LookHook extends WorldLook {
    * Draws one sample of the clean picture, or of one of its `views` (`ctx.diagnostic`; for the view of the
    * light, `ctx.lightGroup` is the group shown alone), in place of the drawer's plain pass, and adds it to the
    * frame through `ctx.accumulate`.
+   *
+   * The words that float are not in the group while the clean picture's sample is drawn: the drawer lays them
+   * over what the look hands to `ctx.accumulate`, each line in the air of its own place (the lead's ruling of
+   * Dec 3, 2026, 1:09 PM MT; agreed with the look's builder, 1:15 to 1:17 PM MT). For that the last pass a look
+   * hands in reads the sample's picture and its depth through the uniforms `tColor` and `tDepth`, each with
+   * `texelFetch` at the pixel's own place, and nothing else of the frame; it writes its colour times `uWeight`
+   * with `uWeight` as alpha. The drawer runs that same pass once more over a line alone, with the line's colour
+   * and the line's own depth in the two uniforms' places (a depth of one where the line does not cover), cut to
+   * the line's rectangle by a scissor in a buffer of the picture's size, and puts both uniforms back.
    */
   drawSample?(ctx: SampleContext, scene: LookScene): void;
   /**
