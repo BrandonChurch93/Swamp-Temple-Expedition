@@ -384,30 +384,6 @@
           "src/scenes/roots/draw.ts"
         ]
       }
-    },
-    {
-      "id": "roots.stand-in-to-the-wall-webs-across-the-far-end-as-far-as-left-wall",
-      "name": "STAND-IN to the wall: Webs across the far end, as far as Left wall",
-      "method": "The hands and the tools",
-      "state": "stand-in",
-      "madeOf": {
-        "by": "stand-in",
-        "files": [
-          "src/scenes/roots/draw.ts"
-        ]
-      }
-    },
-    {
-      "id": "roots.stand-in-to-the-wall-webs-across-the-far-end-as-far-as-right-wall-lower",
-      "name": "STAND-IN to the wall: Webs across the far end, as far as Right wall, lower",
-      "method": "The hands and the tools",
-      "state": "stand-in",
-      "madeOf": {
-        "by": "stand-in",
-        "files": [
-          "src/scenes/roots/draw.ts"
-        ]
-      }
     }
   ]
 }

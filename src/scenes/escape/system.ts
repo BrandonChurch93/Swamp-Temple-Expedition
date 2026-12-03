@@ -1,5 +1,5 @@
 // The escape (area 9): the way back out as the water rises. Its own mechanisms are the water of each room, the
-// blocks that fall in the hall, the flat boat that the wave carries off, and the wave. Each is moved by the state
+// blocks that fall in the hall, the flat boat that the water carries off, and the wave that follows it. Each is moved by the state
 // of the table and by the tick: the water of a room goes on from where it stood when the walker himself comes
 // into the room (it climbs to the room's floor, fast and smooth, where it stood below it), and stands as high as
 // world/layout.json has it where the room is made at once (a preset, a set-back); it gains on a walker who stops, never catches one who keeps moving and never

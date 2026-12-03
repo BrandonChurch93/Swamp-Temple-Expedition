@@ -111,18 +111,19 @@ describe('the hall of roots, drawn', () => {
   it('keeps a parts.json that is the list of what it draws, with the rows of the stand-ins to the walls where the webs leave gaps and none drawn where they leave none; a list with a row less is caught', () => {
     const file = JSON.parse(readFileSync(resolve(ROOT, 'src/scenes', UNIT, 'parts.json'), 'utf8')) as { unit: string; parts: { id: string; name: string; state: string }[] };
     const wallRow = (row: { name: string; state: string }): boolean => row.state === 'stand-in' && heldNames.some((name) => row.name.startsWith(`${TO_THE_WALL}: ${name},`));
-    // The file as it lies, against the layout as it stands. Where the layout's webs reach from wall to wall, a row
-    // of a stand-in to their wall may still lie in the file and is let stand, named here: it is the row of what the
-    // narrower webs draw, and it comes off the list with the lead's word. Every other row is held as before.
+    // The file as it lies, against the layout as it stands, whole. A row of a stand-in to the wall lies in it only
+    // where the layout leaves a gap beside the webs: since the layout's seventh pass (addendum 009, rule 4) the webs
+    // reach from wall to wall, and the two rows of the narrower webs are off the list (the lead's note of Dec 3,
+    // 2026, 3:11 PM MT). A row that nothing draws is caught, a row of a stand-in to the wall like any other.
     const letStand = file.parts.filter((row) => wallRow(row) && !ownIds.includes(row.id));
-    const sifted = { ...file, parts: file.parts.filter((row) => !letStand.includes(row)) };
+    const sifted = file;
     const list = drawing.draw(undefined, 0, world);
     const own = walls.map((wall) => wall.own);
     expect(partsFaults(sources, UNIT, sifted, list, own)).toEqual([]);
     expect(partsFaults(sources, UNIT, { ...sifted, parts: sifted.parts.slice(1) }, list, own)).not.toEqual([]);
-    // Nothing is let stand where the layout leaves gaps, and nothing but a row of a stand-in to the wall anywhere:
-    // a row of anything else that nothing draws is caught.
-    if (gapped) expect(letStand).toEqual([]);
+    // No row of a stand-in to the wall lies in the file that the layout as it stands does not ask for, and a row
+    // of anything that nothing draws is caught.
+    expect(letStand).toEqual([]);
     const stray = { ...sifted.parts[0], id: `${sifted.parts[0].id}-twice`, name: `${sifted.parts[0].name}, twice` };
     expect(partsFaults(sources, UNIT, { ...sifted, parts: [...sifted.parts, stray] }, list, own)).not.toEqual([]);
     // Under either width: the list that layout asks for is the list of what is drawn, and it holds a row for every
@@ -137,6 +138,8 @@ describe('the hall of roots, drawn', () => {
     // Where the webs leave gaps, a list without the rows of the stand-ins is caught.
     const wide = partRows(withGaps.src, UNIT, withGaps.walls.map((wall) => wall.own));
     expect(withGaps.ownIds.length).toBeGreaterThan(0);
+    // The broken copy of the file as it lies: with the rows of the narrower webs put back where the webs reach from wall to wall.
+    if (!gapped) expect(partsFaults(sources, UNIT, { ...file, parts: [...file.parts, ...wide.parts.filter((row) => withGaps.ownIds.includes(row.id))] }, list, own)).not.toEqual([]);
     expect(partsFaults(withGaps.src, UNIT, { ...wide, parts: wide.parts.filter((row) => !withGaps.ownIds.includes(row.id)) }, drawing.draw(undefined, 0, withGaps.world), withGaps.walls.map((wall) => wall.own))).not.toEqual([]);
     // Where they reach from wall to wall, none is asked for, and the list of the narrower webs is caught as it is.
     expect(wallToWall.ownIds).toEqual([]);
