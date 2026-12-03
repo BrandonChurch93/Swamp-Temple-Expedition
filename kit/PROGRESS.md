@@ -572,16 +572,16 @@ Every agent goes here when it starts (AGENTS.md, Working rules). Each works on a
 | `walk_builder` | Dec 2, 2026, 9:07 PM MT | 12:04 PM MT, Dec 3 | `agent/walk` | The escape's water held under his eyes; the wading speed by the water's depth | working; merged at `674255e`; `138b1e8` for batch 12 |
 | `tools_builder` | Dec 2, 2026, 6:08 PM MT | 12:04 PM MT, Dec 3 | `agent/tools` | The rough cut's smaller copy for the page; Phase 3's gate checks; judged views drawn one by one | working; merged at `8be5931`; no head for batch 12 |
 | `sound_builder` | Dec 2, 2026, 11:54 PM MT | none | `agent/sound` | The one buyer of sound; merged at `f4e0fc4` | stopped; waits for the brief on Review stop 2 |
-| `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | 12:04 PM MT | `agent/scenes-near` | Quality team: `boardwalk` beside `LOOK`: generated leaf and bark sheets, smaller leaves in clusters | working; merged at `2b5a822`; `d803d49` (green) for batch 12; the switch after the lead's ruling |
+| `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | 12:04 PM MT | `agent/scenes-near` | Quality team: `boardwalk` beside `LOOK`: generated leaf and bark sheets, smaller leaves in clusters | working; merged at `2b5a822`; `d8b6e5f` (green) for batch 12; the switch after the lead's ruling |
 | `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | 12:04 PM MT | `agent/scenes-far` | The roots' side solids under both layouts (addendum 009); then the hall's water rising from the floor | working; merged at `bfab3b6`; `906c230` for batch 12; `7129954` after it |
 | `hands_builder` | Dec 3, 2026, 2:35 AM MT | 12:04 PM MT | `agent/hands`; bake `agent/hands-bake` | Both hands, the machete and the lantern by Blender script: knuckles, tendons, creases, nails; then the other hand | working; merged at `d98b60e`; `5b9a5fc` for batch 12 |
 | `creatures_builder` | Dec 3, 2026, 2:35 AM MT | 12:04 PM MT | `agent/creatures` | First the alligator's test reading its lines by name (addendum 009); then lidded eyes, round legs with toes, folds, scutes | working; merged at `3545643`; `29ee944` (green) for batch 12 |
 | `perform_builder` | Dec 3, 2026, 3:45 AM MT | 12:04 PM MT | `agent/perform` | The spider held in view through its strike; its count again after the pair on the escape's water | working; merged at `112e71d`; `78372c5` (green) for batch 12; `51089e3` next |
-| `look_builder` | Dec 3, 2026, 7:46 AM MT | 12:04 PM MT | `agent/look` | Quality team: light, fog, shafts, water, grade and surfaces at `boardwalk.look` beside `LOOK` | working; merged at `19812df`; `5e3778c` (green) for batch 12 |
-| `hero_builder` | Dec 3, 2026, 8:18 AM MT | 12:04 PM MT | `agent/hero` | Quality team: one causeway head with its roots by Blender script from `T-G` (method test One hero thing) | working; `1ee4a71` (green, model v25) for batch 12 |
+| `look_builder` | Dec 3, 2026, 7:46 AM MT | 12:04 PM MT | `agent/look` | Quality team: light, fog, shafts, water, grade and surfaces at `boardwalk.look` beside `LOOK` | working; merged at `19812df`; `b4f1494` (green) for batch 12 |
+| `hero_builder` | Dec 3, 2026, 8:18 AM MT | 12:04 PM MT | `agent/hero` | Quality team: one causeway head with its roots by Blender script from `T-G` (method test One hero thing) | working; `b1e1c25` (green, model v25) for batch 12 |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts that import `bpy`; never merged into `main` (addendum 004, rule 13), read from the branch.
-- Bake branches (`bpy`), never merged, read from the branch: `agent/scenes-near-bake` `81368da`, `agent/creatures-bake` `12b8d03`, `agent/hero-bake` `23cf696`, `agent/hands-bake` `2f83c4f`.
+- Bake branches (`bpy`), never merged, read from the branch: `agent/scenes-near-bake` `4040b7e`, `agent/creatures-bake` `12b8d03`, `agent/hero-bake` `23cf696`, `agent/hands-bake` `2f83c4f`.
 - `agent/index-a` and `agent/index-b`: the indexes and checks of the kit that two readers wrote; never merged, read by the lead from the branch.
 
 The helpers of the picture rounds of planning are left idle and are not used by the build (Calls by the manager, Dec 2, 2026, 5:34 PM MT).
@@ -1017,7 +1017,9 @@ none
 - Dec 3, 2026, 10:03 AM MT: compaction, the sixty-eighth. The check of the approved pictures passed, 26 of 26. Five opened working renders and ten unsent notes stood before the reading: a fault; nothing paid, published or taken back.
 - Dec 3, 2026, 9:51 AM MT: the status, with thirty-three files. 9:56 AM MT: mail to the manager (`a58f5c66`): addendum 009 lands after two adjustments of the build are on `main` (the alligator's test, the roots' side solids).
 - Dec 3, 2026, 10:04 AM MT: notes to all ten builders: batch 12's heads, each one's points ruled (Decisions), generated material sheets allowed in the common rules. New limit for all ten: 12:04 PM MT.
-- Dec 3, 2026, 10:07 AM MT: the status of this turn follows this commit, with twenty-one files (Latest pictures). Batch 12 is composed after it. Six short answers went to builders at 10:12 AM MT (Decisions).
+- Dec 3, 2026, 10:07 AM MT: the status of this turn follows this commit, with twenty-one files (Latest pictures). Batch 12 is composed after it. Five short answers went to builders at 10:12 AM MT (Decisions).
+- Dec 3, 2026, 10:21 AM MT: compaction, the sixty-ninth. The check of the approved pictures passed, 26 of 26. One opened stand-in still, a push and twenty-one attached files stood before the reading: a fault; nothing paid or published.
+- Dec 3, 2026, 10:21 AM MT: batch 12 takes two newer green heads (Running agents): the look's `b4f1494`, which knows the leaf and cut-wood names, and the boardwalk's `d8b6e5f`, with the cut curtain's nodes; each builder's four passed (STATED).
 
 ## From planning (Dec 1, 2026)
 
