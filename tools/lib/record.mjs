@@ -3,9 +3,9 @@
 // tier, machine)". Nothing here reaches a pixel or a decision of the world.
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, statfsSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
-import { dirname } from 'node:path';
+import { dirname, join } from 'node:path';
 import { ROOT, mountainTime } from './config.mjs';
 
 export function sha256Of(data) {
@@ -31,6 +31,28 @@ export function readCommit() {
   return { commit, short: commit ? commit.slice(0, 7) : null, branch: git(['rev-parse', '--abbrev-ref', 'HEAD']), changed: status === null ? null : status.length > 0 };
 }
 
+/**
+ * The hashes of the code that makes an output: one sha256 over every file under tools/ and one over
+ * every file under src/, each over the files' paths and bytes in the order of their names. They say
+ * which code ran even where the working copy differs from its commit.
+ */
+export function readCodeHashes(root = ROOT) {
+  const walk = (dir) => (existsSync(join(root, dir)) ? readdirSync(join(root, dir), { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(`${dir}/${e.name}`) : [`${dir}/${e.name}`])) : []);
+  const hashOf = (dir) => {
+    const files = walk(dir).sort();
+    if (files.length === 0) return null;
+    const hash = createHash('sha256');
+    for (const file of files) { hash.update(file); hash.update('\0'); hash.update(readFileSync(join(root, file))); hash.update('\0'); }
+    return { files: files.length, sha256: hash.digest('hex') };
+  };
+  return { tools: hashOf('tools'), src: hashOf('src') };
+}
+
+/** The free room on the disk a folder lies on, in GB. Null where the system does not tell. */
+export function freeDiskGb(folder = ROOT) {
+  try { const s = statfsSync(folder); return Math.round((Number(s.bavail) * Number(s.bsize)) / 1e9 * 10) / 10; } catch { return null; }
+}
+
 /** The machine a record was made on. */
 export function readMachine() {
   const cpus = os.cpus();
@@ -45,7 +67,7 @@ export function readMachine() {
 
 /** The record of one run of one tool. `when` is for people only; no tool reads it back to decide anything. */
 export function makeRecord(tool, extra = {}) {
-  return { tool, when: mountainTime(), code: readCommit(), machine: readMachine(), ...extra };
+  return { tool, when: mountainTime(), code: { ...readCommit(), hashes: readCodeHashes() }, machine: readMachine(), ...extra };
 }
 
 export function writeJson(file, value) {
