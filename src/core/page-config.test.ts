@@ -28,7 +28,7 @@ describe('the cut of the config that the page carries', () => {
     expect(Object.keys(cut.units)).toEqual(Object.keys(whole.units));
     for (const [id, u] of Object.entries(cut.units)) expect(u).toEqual({ lookSample: whole.units[id].lookSample === true });
     expect(cut.views).toEqual(Object.keys(whole.views));
-    expect(Object.keys(cut).sort()).toEqual(['clock', 'film', 'formats', 'host', 'name', 'seed', 'tiers', 'units', 'views', 'walk']);
+    expect(Object.keys(cut).sort()).toEqual(['clock', 'engine', 'film', 'formats', 'host', 'messages', 'name', 'seed', 'tiers', 'units', 'views', 'walk']);
   });
 
   it('carries the two caps of the window, which the page reads, and not their note', () => {

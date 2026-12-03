@@ -22,7 +22,19 @@ export interface PageConfig {
   };
   tiers: { rough: { samples: number }; preview: { samples: number }; film: { samples: number } };
   film: { fps: number; shutterDegrees: number; finalResolution: string };
-  walk: { eyeHeightM: number };
+  walk: { eyeHeightM: number; bodyWidthM: number };
+  messages: { readDistanceM: number };
+  /** The engine's own numbers (addendum 005, rule 23). */
+  engine: {
+    standInGreyMiddle01: number;
+    standInGreyUp01: number;
+    standInGreyRight01: number;
+    standInGreyBack01: number;
+    standInGreyWater01: number;
+    standInRoundSidesCount: number;
+    cameraNearM: number;
+    cameraFarM: number;
+  };
   /** The units by id, with the one fact of each that the page reads. */
   units: Record<string, { lookSample: boolean }>;
   /** The names of the views. */
@@ -67,6 +79,16 @@ export const PAGE_PATHS: Record<string, 'number' | 'string'> = {
   'film.shutterDegrees': 'number',
   'film.finalResolution': 'string',
   'walk.eyeHeightM': 'number',
+  'walk.bodyWidthM': 'number',
+  'messages.readDistanceM': 'number',
+  'engine.standInGreyMiddle01': 'number',
+  'engine.standInGreyUp01': 'number',
+  'engine.standInGreyRight01': 'number',
+  'engine.standInGreyBack01': 'number',
+  'engine.standInGreyWater01': 'number',
+  'engine.standInRoundSidesCount': 'number',
+  'engine.cameraNearM': 'number',
+  'engine.cameraFarM': 'number',
 };
 
 function isRecord(v: unknown): v is Record<string, unknown> {

@@ -29,6 +29,8 @@ async function start(): Promise<void> {
       const scene = createTestScene(seed, { fovDegrees: config.formats.captureFovDegrees, eyeHeightM: config.walk.eyeHeightM });
       return { scene, diagnostics: TESTSCENE_DIAGNOSTICS };
     },
+    // The one state of the world, through the seam of src/capture/world.ts.
+    loadWorld: async () => (await import('./capture/walked.ts')).loadWorld(config),
   });
 }
 

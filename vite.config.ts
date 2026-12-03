@@ -10,6 +10,7 @@ import { defineConfig, type Plugin } from 'vite';
 import { loadConfig } from './src/core/config.ts';
 import { readConfigFacts, readRawConfig } from './src/core/config-facts.ts';
 import { cutForPage, type PageData } from './src/core/page-config.ts';
+import { cutToPaths, gatherConfigPaths, pathsForFolders } from './src/build/page-cut.ts';
 import { NOTICES_FILE, noticesText, shippedPackages, type BundledModule } from './src/build/notices.ts';
 
 const root = dirname(fileURLToPath(import.meta.url));
@@ -70,6 +71,38 @@ function showcaseFacts(): Plugin {
 }
 
 /**
+ * What the one state is made from, for the page (src/capture/walked.ts): the cut of the config that the
+ * folders' code reads (src/build/page-cut.ts), and world/layout.json, world/inventory.json and the cues
+ * of the sound list, whole. A module of its own, so that the page's start does not wait for it.
+ */
+function showcaseWorld(): Plugin {
+  const id = 'virtual:showcase-world';
+  const resolved = '\0' + id;
+  return {
+    name: 'showcase-world',
+    resolveId(source) {
+      return source === id ? resolved : null;
+    },
+    async load(which) {
+      if (which !== resolved) return null;
+      const raw = readRawConfig(root);
+      // The whole config is checked here too: the cut is taken from a config that passed.
+      const config = loadConfig(raw, readConfigFacts(root, raw)).config;
+      const read = (path: string) => JSON.parse(readFileSync(resolve(root, path), 'utf8'));
+      const paths = pathsForFolders(await gatherConfigPaths(root));
+      const sources = {
+        config: cutToPaths(raw, paths),
+        layout: read(config.world.layout.path),
+        // The inventory's head names the address of the repo, which no code reads: the site holds no address (tests/core/site.test.mjs).
+        inventory: (({ repo: _address, ...rest }) => rest)(read(config.world.inventory.path)),
+        cues: read((raw as { elevenlabs: { list: { file: string } } }).elevenlabs.list.file).cues,
+      };
+      return `export const sources = ${JSON.stringify(sources)};\nexport const configPaths = ${JSON.stringify(paths)};\n`;
+    },
+  };
+}
+
+/**
  * Writes dist/THIRD-PARTY-NOTICES.txt from the modules the bundler put into the built scripts
  * (src/build/notices.ts). A package with code in the site and no licence file fails the build.
  * Nothing on the page links to the file: it lies at that path of the site.
@@ -87,7 +120,7 @@ function thirdPartyNotices(): Plugin {
       const packages = shippedPackages(modules, {
         root,
         // Made by showcaseFacts() above: the config and the facts of this repo.
-        ownVirtual: ['virtual:showcase-facts'],
+        ownVirtual: ['virtual:showcase-facts', 'virtual:showcase-world'],
         // The bundler's own helpers that it writes into a site: they are code of these packages.
         virtualPackages: {
           'vite/': resolve(root, 'node_modules', 'vite'),
@@ -102,7 +135,7 @@ function thirdPartyNotices(): Plugin {
 export default defineConfig({
   root,
   base: './',
-  plugins: [showcaseFacts(), thirdPartyNotices()],
+  plugins: [showcaseFacts(), showcaseWorld(), thirdPartyNotices()],
   build: {
     outDir: 'dist',
     emptyOutDir: true,

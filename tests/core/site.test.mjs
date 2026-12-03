@@ -6,6 +6,7 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { ROOT, rootPath } from '../../tools/lib/config.mjs';
+import { cutToPaths, gatherConfigPaths, pathsForFolders } from '../../src/build/page-cut.ts';
 
 const dir = rootPath('out', 'work', 'test-site', 'dist');
 
@@ -58,7 +59,7 @@ describe('the built site carries only what the page reads', () => {
     expect(hits).toEqual([]);
   });
 
-  it('holds none of the config\'s notes, quoted words or addresses of a service', () => {
+  it('holds none of the config\'s notes, quoted words or addresses of a service, but for the keys a folder\'s code reads', async () => {
     const config = JSON.parse(readFileSync(rootPath('config', 'showcase.json'), 'utf8'));
     // Every long string of the config (a note, quoted words, a prompt): none of them is in a built file.
     const long = [];
@@ -68,14 +69,26 @@ describe('the built site carries only what the page reads', () => {
     };
     walk(config);
     expect(long.length).toBeGreaterThan(50);
+    // But for what the folders' code reads on the page (addendum 005, rule 9; src/build/page-cut.ts): the
+    // walk's table is made from words of the config, so those keys are carried, and they are data there.
+    const read = [];
+    const carried = (v) => { if (typeof v === 'string') read.push(v); else if (v && typeof v === 'object') Object.values(v).forEach(carried); };
+    carried(cutToPaths(config, pathsForFolders(await gatherConfigPaths(ROOT))));
+    const starts = new Set(read.map((text) => text.slice(0, 60)));
+    // And the two world files go to the page whole (the lead's ruling, Dec 3, 2026): a path of a picture that they name too is theirs.
+    const worldFiles = [config.world.layout.path, config.world.inventory.path].map((path) => readFileSync(rootPath(...path.split('/')), 'utf8'));
+    const kept = long.filter((text) => !starts.has(text.slice(0, 60)) && !worldFiles.some((file) => file.includes(text.slice(0, 60))));
+    expect(kept.length).toBeGreaterThan(50);
     const files = built().filter((f) => f.name !== NOTICES);
     const found = [];
-    for (const text of long) {
+    for (const text of kept) {
       const asWritten = JSON.stringify(text).slice(1, -1);
       for (const f of files) if (f.text.includes(text.slice(0, 60)) || f.text.includes(asWritten.slice(0, 60))) found.push(`${f.name}: ${text.slice(0, 60)}`);
     }
     expect(found).toEqual([]);
-    for (const f of files) expect(f.text, f.name).not.toMatch(/github\.com|sparkjs|Brandon/i);
+    for (const f of files) expect(f.text, f.name).not.toMatch(/github\.com|sparkjs/i);
+    // The notes of the two world files name him, and the walk's table reads their words: only the world's data may.
+    for (const f of files) if (!/^assets\/_virtual_showcase-world-[\w-]+\.js$/.test(f.name)) expect(f.text, f.name).not.toMatch(/Brandon/i);
   });
 
   it('keeps nothing in the browser\'s storage: no built script names localStorage, sessionStorage or indexedDB', () => {

@@ -237,6 +237,8 @@ const plain = (v: Vec3): [number, number, number] => [v[0], v[1], v[2]];
 /** The grey world: what the frame renderer draws once the page draws the world. */
 export class StandInWorld implements DrawableScene {
   readonly name = 'world';
+  /** The seed of the state the picture is drawn from: the frame interface sets it with the state. */
+  seed = 0;
   readonly camera: THREE.PerspectiveCamera;
   readonly lens = { apertureM: 0, focusM: 1 };
   /** No grade of the world: the look is the quality team's. The frame's last pass still runs, with these plain numbers. */
@@ -457,5 +459,21 @@ export class StandInWorld implements DrawableScene {
       passesASample: ['scene'],
       diagnostics: [...STANDIN_VIEWS],
     };
+  }
+
+  /** The list the picture is drawn from, as it stands: every thing with its part, unit, flag, shape and pose. */
+  piecesDocument(): Record<string, unknown> {
+    return { name: this.name, standIn: this.standIn, seed: this.seed, things: this.picture.things };
+  }
+
+  /** The parts that are stand-ins, each once with its unit, read from the list the picture is drawn from. */
+  standInParts(): { part: string; unit: string; pieces: number }[] {
+    const out = new Map<string, { part: string; unit: string; pieces: number }>();
+    for (const s of standInsOf(this.picture.things)) {
+      const have = out.get(s.part);
+      if (have) have.pieces += 1;
+      else out.set(s.part, { part: s.part, unit: s.unit, pieces: 1 });
+    }
+    return [...out.values()];
   }
 }

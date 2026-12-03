@@ -276,7 +276,7 @@ async function fillsItsWindow(page, size) {
 describe('the page in a window', () => {
   for (const size of [{ width: 1356, height: 848 }, { width: 800, height: 600 }]) {
     test(`fills a window of ${size.width}x${size.height} in live mode, at the size it is shown, and again after a resize`, async () => {
-      const { page, said } = await openAt({ mode: 'live', tier: 'rough', stats: '1' }, undefined, size, 'light');
+      const { page, said } = await openAt({ mode: 'live', tier: 'rough', stats: '1', scene: 'testscene' }, undefined, size, 'light');
       const { first, second, next } = await fillsItsWindow(page, size);
       expect(first.scene).toBe('lightscene');
       // The line of ?stats=1 names the size of the frame it speaks of.
@@ -328,6 +328,170 @@ describe('the page in a window', () => {
   });
 });
 
+/** The numbers of the config these tests reckon with, read from the file. */
+const CONFIG = JSON.parse(readFileSync(rootPath('config', 'showcase.json'), 'utf8'));
+const HZ = CONFIG.clock.tickHz;
+
+/** A page that draws the world in capture mode: the small world of the tests, in their own build. */
+async function worldPage(query = {}, site = 'light') {
+  const { page, said } = await openAt({ mode: 'capture', tier: 'rough', scene: 'world', ...query }, undefined, SIZE, site);
+  await page.evaluate(async (size) => {
+    await window.showcase.ready;
+    window.showcase.setFormat(size);
+  }, SIZE);
+  return { page, said };
+}
+
+/** Walk in for two seconds, stop by the box, close the main hand, open it and turn, then lower the head. */
+const WALK_TAKE = {
+  preset: 'start',
+  frames: 2 * CONFIG.clock.captureFps * 2,
+  inputs: [
+    { tick: 0, move: { forward: 1 } },
+    { tick: 2 * HZ, move: { forward: 0 } },
+    { tick: 2 * HZ + 5, grip: { main: true } },
+    { tick: 2 * HZ + 20, grip: { main: false }, turnDeg: 0.5 },
+    { tick: 3 * HZ, head: { p: [0, 0.4, 0] } },
+  ],
+};
+
+describe('the world on the page', () => {
+  test('state(), step(ticks), inputs(list) and events() answer from the one state, made and stepped by src/walk/', async () => {
+    const { page, said } = await worldPage();
+    const got = await page.evaluate((hz) => {
+      const s = window.showcase;
+      const info = s.info();
+      const start = s.state();
+      s.step(hz);
+      const stood = s.state();
+      const ran = s.inputs([{ tick: hz, move: { forward: 1 } }, { tick: 3 * hz, move: { forward: 0 } }, { tick: 3 * hz + 5, grip: { main: true } }]);
+      const stepped = s.step(hz);
+      let past = null;
+      try {
+        s.inputs([{ tick: 3 }]);
+      } catch (e) {
+        past = e.message;
+      }
+      return { world: info.world, presets: info.presets, standIns: info.standIns, notBuilt: info.notBuilt, diagnostics: info.diagnostics, start, stood, ran, stepped, end: s.state(), events: s.events(), past };
+    }, HZ);
+    expect(got.world.drawn).toBe(true);
+    expect(got.world.state).toBe(true);
+    expect(got.world.drawings).toEqual(['small']);
+    expect(got.world.byDefault).toEqual({ live: 'world', autopilot: 'world', capture: 'testscene', probe: 'testscene' });
+    expect(got.presets.find((p) => p.name === 'start').built).toBe(true);
+    // Every stand-in of the list the picture is drawn from, by its flag.
+    expect(got.standIns.map((s) => s.part)).toContain('small.floor');
+    expect(got.standIns.find((s) => s.part === 'small.log').pieces).toBe(2);
+    expect([...got.diagnostics.built].sort()).toEqual(['colliders', 'ids', 'messages', 'path', 'standins', 'water']);
+    expect(got.notBuilt.performer).toMatch(/not built/);
+    expect(got.start.tick).toBe(0);
+    expect(got.start.scene).toBe('world');
+    expect(got.start.standIn).toBe(true);
+    expect(got.start.preset).toBe('start');
+    expect(got.start.walker.feet).toEqual([0, 0, 0]);
+    expect(got.start.walker.head.p[1]).toBe(CONFIG.walk.eyeHeightM);
+    expect(got.start.slots.small.taken).toBe(false);
+    expect(got.stood.tick).toBe(HZ);
+    expect(got.stood.walker.feet).toEqual([0, 0, 0]);
+    expect(got.ran).toMatchObject({ ran: 3, handled: 3, unhandled: 0, tick: 3 * HZ + 5, placeholder: false });
+    expect(got.stepped.tick).toBe(4 * HZ + 5);
+    expect(got.end.tick).toBe(4 * HZ + 5);
+    // Two seconds straight in at walk.walkSpeedMps, in whole ticks.
+    expect(got.end.walker.feet[2]).toBeCloseTo(-2 * CONFIG.walk.walkSpeedMps, 9);
+    expect(got.end.walker.grip.main).toBe(true);
+    expect(got.end.slots.small.taken).toBe(true);
+    expect(got.events.placeholder).toBe(false);
+    expect(got.events.events.map((e) => [e.tick, e.event.kind, e.event.from])).toEqual([[3 * HZ + 6, 'cue', 'small']]);
+    expect(got.past).toMatch(/cannot run in the past/);
+    expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
+  });
+
+  test('a frame of a run of a list of inputs is drawn from the state at its tick: in any order, and frame B after frame A equals B on a fresh load', async () => {
+    const [A, B] = [20, 100];
+    const first = await worldPage();
+    const loaded = await first.page.evaluate((t) => window.showcase.loadTake(t), WALK_TAKE);
+    expect(loaded).toMatchObject({ preset: 'start', presetBuilt: true, inputs: 5, inputsHandled: 5, standIn: true, scene: 'world' });
+    const a = await frameHash(first.page, A);
+    const bAfterA = await frameHash(first.page, B);
+    const atB = await first.page.evaluate(() => window.showcase.state());
+    expect(atB.tick).toBe((B * HZ) / CONFIG.clock.captureFps);
+    expect(atB.slots.small.taken).toBe(true);
+    expect(atB.walker.head.p[1]).toBeCloseTo(0.4, 12);
+    expect(await frameHash(first.page, A)).toBe(a);
+    expect(a).not.toBe(bAfterA);
+    // The picture is no flat field: the grey of a face goes by the way it looks.
+    const shades = await first.page.evaluate(() => new Set(atob(window.showcase.pixels().base64)).size);
+    expect(shades).toBeGreaterThan(8);
+    // What happened in the take, through its last frame, wherever the run stands.
+    const events = await first.page.evaluate(() => window.showcase.events());
+    expect(events.events.map((e) => [e.tick, e.event.kind])).toEqual([[2 * HZ + 6, 'cue']]);
+    expect(events.through).toBe(((WALK_TAKE.frames - 1) * HZ) / CONFIG.clock.captureFps);
+
+    const second = await worldPage();
+    const again = await second.page.evaluate((t) => window.showcase.loadTake(t), WALK_TAKE);
+    expect(again.id).toBe(loaded.id);
+    expect(await frameHash(second.page, B)).toBe(bAfterA);
+    expect(first.said.concat(second.said).filter((line) => !line.includes('silent-world'))).toEqual([]);
+  });
+
+  test('the views of the blockout are drawn from the same data, each its own picture, and a view of a surface says it is not built', async () => {
+    const { page } = await worldPage();
+    await page.evaluate((t) => window.showcase.loadTake(t), WALK_TAKE);
+    const plain = await frameHash(page, 20);
+    const seen = new Set([plain]);
+    for (const view of ['standins', 'ids', 'colliders', 'water', 'path', 'messages']) {
+      const said = await page.evaluate((name) => window.showcase.setDiagnostic(name), view);
+      expect(said).toEqual({ diagnostic: view, standIn: true });
+      seen.add(await frameHash(page, 20));
+    }
+    expect(seen.size).toBe(7);
+    await expect(page.evaluate(() => window.showcase.setDiagnostic('albedo'))).rejects.toThrow(/not built yet[\s\S]*grey world/);
+    await page.evaluate(() => window.showcase.setDiagnostic(null));
+    expect(await frameHash(page, 20)).toBe(plain);
+  });
+
+  test('live draws the world when a folder hands over a thing to draw, steps it in real time, and autopilot says the performer is not built', async () => {
+    const live = await openAt({ tier: 'rough' }, undefined, { width: 480, height: 320 }, 'light');
+    const first = await canvasInWindow(live.page);
+    expect(first.mode).toBe('live');
+    expect(first.scene).toBe('world');
+    expect(first.box).toEqual([0, 0, 480, 320]);
+    await waitOnPage(live.page, () => window.showcase.state().tick > 0);
+    const state = await live.page.evaluate(() => window.showcase.state());
+    expect(state.followsRealTime).toBe(true);
+    expect(state.walker.feet).toEqual([0, 0, 0]);
+    expect(live.said.filter((line) => !line.includes('silent-world'))).toEqual([]);
+    await live.page.context().close();
+
+    const auto = await openAt({ mode: 'autopilot', tier: 'rough' }, undefined, { width: 480, height: 320 }, 'light');
+    expect((await canvasInWindow(auto.page)).scene).toBe('world');
+    expect(auto.said.filter((line) => line.includes('performer') && line.includes('not built')).length).toBe(1);
+    await auto.page.context().close();
+  });
+
+  test('the site as it ships makes the one state from its own cut of the config and the world files, and has nothing to draw yet', async () => {
+    const { page } = await worldPage({}, 'shipped');
+    const got = await page.evaluate(() => ({ world: window.showcase.info().world, notBuilt: window.showcase.info().notBuilt, standIns: window.showcase.info().standIns, state: (window.showcase.step(30), window.showcase.state()) }));
+    expect(got.world).toMatchObject({ drawn: true, state: true, byDefault: { live: 'testscene', autopilot: 'testscene', capture: 'testscene', probe: 'testscene' } });
+    // Which folders hand over a drawing is the repo's own to say: the page names them, and the list is what was gathered.
+    expect(Array.isArray(got.world.drawings)).toBe(true);
+    if (got.world.drawings.length === 0) {
+      expect(got.notBuilt.things).toMatch(/No folder hands over a thing to draw yet/);
+      expect(got.standIns).toEqual([]);
+      expect(got.state.standIn).toBe(false);
+    }
+    expect(got.state.tick).toBe(30);
+    expect(got.state.walker.head.p.length).toBe(3);
+    expect(got.state.preset).toBe('start');
+  });
+
+  test('the small world of these tests is in their own build only: the site as it ships does not hold it', () => {
+    const holds = (dir) => readdirSync(join(dir, 'assets')).some((name) => readFileSync(join(dir, 'assets', name), 'utf8').includes('smallworld-of-the-tests'));
+    expect(holds(dirs.light)).toBe(true);
+    expect(holds(dirs.shipped)).toBe(false);
+  });
+});
+
 /** Makes the graphics side report one refused call, once, after the page has started. */
 function refuseOneCall() {
   const real = WebGL2RenderingContext.prototype.getError;
@@ -359,7 +523,7 @@ describe('a call the graphics side refused', () => {
   });
 
   test('stops the drawing in a window and says so on the page, after a resize too', async () => {
-    const { page } = await openAt({ mode: 'live', tier: 'rough' }, refuseOneCall, { width: 480, height: 320 }, 'light');
+    const { page } = await openAt({ mode: 'live', tier: 'rough', scene: 'testscene' }, refuseOneCall, { width: 480, height: 320 }, 'light');
     await page.evaluate(async () => {
       await window.showcase.ready;
       window.refuseNext = true;
