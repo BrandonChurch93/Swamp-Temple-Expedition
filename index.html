@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Swamp Temple Expedition</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #000; color: #d8d2c0; font: 14px/1.4 system-ui, sans-serif; }
+      #stage { position: fixed; inset: 0; overflow: hidden; }
+      #view { display: block; }
+      #notice { position: fixed; left: 0; right: 0; top: 0; padding: 16px 20px; background: #1a0d0a; color: #f2c9b8; white-space: pre-wrap; font: 13px/1.5 ui-monospace, monospace; }
+      #notice[hidden], #stats[hidden], #probe[hidden] { display: none; }
+      #stats { position: fixed; left: 0; right: 0; bottom: 0; padding: 4px 10px; background: #000; color: #9a947f; font: 12px/1.4 ui-monospace, monospace; }
+      #probe { position: fixed; inset: 0; padding: 20px; background: #000; color: #d8d2c0; white-space: pre-wrap; font: 13px/1.5 ui-monospace, monospace; overflow: auto; user-select: all; }
+    </style>
+  </head>
+  <body>
+    <div id="stage"><canvas id="view" width="1280" height="720"></canvas></div>
+    <pre id="notice" hidden role="alert"></pre>
+    <div id="stats" hidden></div>
+    <pre id="probe" hidden></pre>
+    <noscript>Swamp Temple Expedition needs JavaScript and WebGL2.</noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
