@@ -1,0 +1,144 @@
+// The dressed alligator never touches the walker (kit/02-SUBJECT.md: "The alligator is a presence: it is seen, and
+// it never touches the walker"; kit/03-METHOD.md, The creatures: "The alligator never touches the walker"). The
+// line of its pass crosses the walker's path and the built body is wider than its rough solid, so this is held by
+// times and not by places (the lead's words of Dec 3, 2026, 11:35 and 11:58 AM MT): the performer's whole take is
+// played from its start through the pass, and at every tick the skin as the rig poses it is measured against the
+// walker's body. While it glides the rig lays the legs back along the flanks; with the legs left at the file's rest
+// the same play has the skin in the walker's body. What the measure reads from the file is held to the test's own
+// reading of it. Each check is shown once failing on a broken copy of what it guards.
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { beforeAll, describe, expect, it } from 'vitest';
+import type { Vec3, WorldState } from '../../src/walk/contract.ts';
+import { slotOf } from '../../src/walk/state.ts';
+import { buildOf } from '../../src/perform/numbers.ts';
+import { worldOf } from '../../src/perform/perform-node.ts';
+import { perform } from '../../src/perform/take.ts';
+import { modelFile } from '../../src/creatures/alligator/draw.ts';
+import { ALLIGATOR, BEATS, alligatorNumbers, shows, type AlligatorSlot, type Animal } from '../../src/creatures/alligator/rig.ts';
+import { skinOf, type SpineRecord } from '../../src/creatures/alligator/skin.ts';
+import { animalClearM, posedSkin, readSkin, skinClearM, toWalkerM, type SkinFile } from '../../src/creatures/alligator/touch.ts';
+import { skinWatch } from '../../src/creatures/skin-node.ts';
+import body from '../../src/creatures/alligator/body.json';
+import { ROOT } from './hall.ts';
+import { bent, unpack } from './model.ts';
+
+const world = worldOf(ROOT);
+const n = alligatorNumbers(world);
+const bytes = new Uint8Array(readFileSync(resolve(ROOT, modelFile(world))));
+const skin = readSkin(bytes);
+const halfM = world.sources.config.walk.bodyWidthM / 2;
+/** The record with the legs left out: the rig then leaves the legs at the file's rest, out to the sides. */
+const legsAtRest: SpineRecord = { ...body, legs: [] };
+
+/** How far two readings of one point may lie apart, in metres, and how long the play through the pass may take on a busy machine, in milliseconds: the test's own. */
+const SAME_M = 1e-5;
+const PLAY_MS = 600000;
+/** Of the ticks of the play, every so many is measured both ways (answered early, and point by point): the test's own. */
+const EVERY = 16;
+
+/** The least of a row of measures with its tick. */
+interface Least { clearM: number; tick: number }
+const lesser = (was: Least | null, clearM: number | null, tick: number): Least | null => (clearM !== null && (was === null || clearM < was.clearM) ? { clearM, tick } : was);
+
+/** What the play through the pass gave: the least as posed, the least with the legs at rest, what the watch for a play gave, the ticks played, and where an early answer was more than the true one. */
+const seen: { posed: Least | null; rest: Least | null; watched: Least | null; names: Set<string>; ticks: number; over: string[]; overBroken: number; passTicks: number } = { posed: null, rest: null, watched: null, names: new Set(), ticks: 0, over: [], overBroken: 0, passTicks: 0 };
+const END = new Error('the pass is over');
+
+beforeAll(() => {
+  const watch = skinWatch(world, ROOT);
+  const pass = BEATS.indexOf('pass');
+  // The same skin, said to be endless: no animal is far off for it, and every answer is measured point by point.
+  const whole: SkinFile = { ...skin, lengthM: Infinity };
+  // Broken: a skin said to have no length and no reach answers early where its tail and its flank are nearer than its nose.
+  const short: SkinFile = { ...skin, lengthM: 0, reachM: 0 };
+  try {
+    perform(world, buildOf(world).wholeTake, world.sources.config.seed, (_was, _inputs, state: WorldState) => {
+      const slot = slotOf<AlligatorSlot>(state, ALLIGATOR);
+      if (slot.beat > pass) throw END;
+      seen.ticks += 1;
+      if (slot.beat === pass) seen.passTicks += 1;
+      const clearM = skinClearM(world, state, skin);
+      seen.posed = lesser(seen.posed, clearM, state.tick);
+      seen.rest = lesser(seen.rest, skinClearM(world, state, skin, legsAtRest), state.tick);
+      for (const row of watch(state)) { seen.names.add(row.creature); seen.watched = lesser(seen.watched, row.clearM, state.tick); }
+      if (state.tick % EVERY === 0 && clearM !== null) {
+        const true_ = skinClearM(world, state, whole) as number;
+        if (clearM > true_ + SAME_M) seen.over.push(`tick ${state.tick}: ${clearM} m answered, ${true_} m measured`);
+        if ((skinClearM(world, state, short) as number) > true_ + SAME_M) seen.overBroken += 1;
+      }
+    });
+  } catch (stop) { if (stop !== END) throw stop; }
+}, PLAY_MS);
+
+describe('the dressed alligator against the walker\'s body', () => {
+  it('reads the skin from the file as the test\'s own reading has it: every point where the bones the rig sets carry it', () => {
+    const file = unpack(bytes);
+    const run = n.lines.reduce((a, b) => (b.lengthM > a.lengthM ? b : a));
+    const animal: Animal = { line: n.lines.indexOf(run), alongM: n.size[2], deepM: 0 };
+    const apart = (of: SkinFile, set: Parameters<typeof posedSkin>[1]): number => {
+      const mine = posedSkin(of, set);
+      const theirs = bent(file.json, file.bin, set);
+      expect(mine.length).toBe(theirs.length);
+      return Math.max(...mine.map((p, i) => Math.hypot(p[0] - theirs[i][0], p[1] - theirs[i][1], p[2] - theirs[i][2])));
+    };
+    expect(skin.points.length).toBeGreaterThan(0);
+    for (const set of [{}, skinOf(animal, n, body).bones, skinOf(animal, n, legsAtRest).bones]) expect(apart(skin, set)).toBeLessThan(SAME_M);
+    // At rest the posed skin is the file's own points.
+    expect(Math.max(...posedSkin(skin, {}).map((p, i) => Math.hypot(p[0] - skin.points[i][0], p[1] - skin.points[i][1], p[2] - skin.points[i][2])))).toBeLessThan(SAME_M);
+    // Broken: every point hung on the node after its own: the bent skin is no longer the file's.
+    const wrong: SkinFile = { ...skin, hung: skin.hung.map((row) => row.map((h) => ({ node: (h.node + 1) % skin.nodes.length, weight: h.weight }))) };
+    expect(apart(wrong, skinOf(animal, n, body).bones)).toBeGreaterThan(SAME_M);
+    // Broken: bytes that are no binary glTF are said, not read.
+    expect(() => readSkin(bytes.subarray(1))).toThrow(/no binary glTF/);
+  });
+
+  it('measures a point against the walker\'s body: upright and round, from his feet to his head; less than nothing inside it', () => {
+    const feet: Vec3 = [1, 2, 3];
+    const top = feet[1] + 4 * halfM;
+    expect(toWalkerM([feet[0] + 3 * halfM, feet[1] + halfM, feet[2]], feet, top, halfM)).toBeCloseTo(2 * halfM, 9);
+    expect(toWalkerM([feet[0], top + halfM, feet[2]], feet, top, halfM)).toBeCloseTo(halfM, 9);
+    expect(toWalkerM([feet[0], feet[1] - halfM, feet[2] + halfM / 2], feet, top, halfM)).toBeCloseTo(halfM, 9);
+    // Past the side and over the head at once: the way to the rim.
+    expect(toWalkerM([feet[0] + 4 * halfM, top + 4 * halfM, feet[2]], feet, top, halfM)).toBeCloseTo(5 * halfM, 9);
+    // Inside: how deep, under nothing; on the side itself, nothing.
+    expect(toWalkerM([feet[0] + halfM / 2, feet[1] + 2 * halfM, feet[2]], feet, top, halfM)).toBeCloseTo(-halfM / 2, 9);
+    expect(toWalkerM([feet[0] + halfM, feet[1] + 2 * halfM, feet[2]], feet, top, halfM)).toBeCloseTo(0, 9);
+  });
+
+  it('over the pass of the performer\'s whole take the skin as the rig poses it never meets the walker\'s body; with the legs at the file\'s rest it does', () => {
+    expect(seen.passTicks).toBeGreaterThan(0);
+    expect(seen.posed).not.toBeNull();
+    expect(seen.posed!.clearM).toBeGreaterThan(0);
+    // The least is a measure point by point, not an early answer: those are all more than the skin is long.
+    expect(seen.posed!.clearM).toBeLessThan(skin.lengthM);
+    // Broken: the legs left at rest, out to the sides: the same play has them in his body.
+    expect(seen.rest!.clearM).toBeLessThanOrEqual(0);
+  });
+
+  it('gives the performer\'s checks one row for the alligator at a tick, its least the same as measured here, and none where no animal shows', () => {
+    expect([...seen.names]).toEqual([n.unit]);
+    expect(seen.watched).toEqual(seen.posed);
+    const state = { tick: 0, walker: { feet: [0, 0, 0], head: { p: [0, 1, 0] } }, slots: { [ALLIGATOR]: { beat: -1, animals: [] } } } as unknown as WorldState;
+    expect(skinWatch(world, ROOT)(state)).toEqual([]);
+    // An animal that has slid wholly under is not drawn: no row; the same animal up at its gliding height gives one.
+    const under: Animal = { line: 0, alongM: n.size[2], deepM: Number.MAX_VALUE };
+    expect(shows(under, n)).toBe(false);
+    const withAnimal = (animal: Animal) => ({ ...state, slots: { [ALLIGATOR]: { beat: 0, animals: [animal] } } }) as unknown as WorldState;
+    expect(skinWatch(world, ROOT)(withAnimal(under))).toEqual([]);
+    expect(skinWatch(world, ROOT)(withAnimal({ ...under, deepM: 0 })).map((row) => row.creature)).toEqual([n.unit]);
+  });
+
+  it('answers early for an animal far off with no more than the true distance', () => {
+    expect(seen.over).toEqual([]);
+    // Broken: a skin said to have no length answers early with more than is true.
+    expect(seen.overBroken).toBeGreaterThan(0);
+    // Far off the early answer is more than nothing and never more than the measure point by point.
+    const far: Animal = { line: 0, alongM: n.size[2], deepM: 0 };
+    const nose = skinOf(far, n, body).pose.p;
+    const feet: Vec3 = [nose[0] + 4 * n.size[2], nose[1], nose[2]];
+    const early = animalClearM(skin, far, n, feet, feet[1] + 1, halfM);
+    expect(early).toBeGreaterThan(skin.lengthM);
+    expect(early).toBeLessThanOrEqual(animalClearM({ ...skin, lengthM: Infinity }, far, n, feet, feet[1] + 1, halfM));
+  });
+});
