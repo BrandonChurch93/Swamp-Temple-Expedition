@@ -2,6 +2,7 @@
 // The config is checked here, at build time, against the files on disk: a build with a bad config fails loudly.
 // The same facts travel into the page as a virtual module, so the page checks the config again when it starts.
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -43,6 +44,7 @@ function showcaseFacts(): Plugin {
         commit: git('rev-parse', 'HEAD'),
         // True when tracked files differed from the commit at build time.
         dirty: dirty === null ? null : dirty.length > 0,
+        configSha256: createHash('sha256').update(readFileSync(resolve(root, 'config', 'showcase.json'))).digest('hex'),
         versions: {
           app: JSON.parse(readFileSync(resolve(root, 'package.json'), 'utf8')).version,
           three: versionOf('three'),
