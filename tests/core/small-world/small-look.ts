@@ -3,14 +3,37 @@
 import * as THREE from 'three';
 import type { GroupLight } from '../../../src/core/draw.ts';
 import type { LookHook } from '../../../src/core/look-hook.ts';
+import { passMaterial } from '../../../src/core/renderer.ts';
 import { SMALL_MODEL } from './small-world.ts';
 
 /** The words of the address the small look reads. */
-export const LOOK_WORD = { far: 'far', dome: 'dome', point: 'point', draws: 'look', dress: 'dress', grade: 'grade' } as const;
+export const LOOK_WORD = { far: 'far', dome: 'dome', point: 'point', draws: 'look', dress: 'dress', grade: 'grade', air: 'air' } as const;
 /** What a test finds on the page of what the look was handed: `window[LOOK_SEEN]`. */
 export const LOOK_SEEN = 'lookOfTheTests';
 /** The colour the small look clears its sample to, where it draws: linear, and no grey. */
 export const LOOK_SKY: [number, number, number] = [0.05, 0.0, 0.4];
+/**
+ * The air of the small look (the word `air`, beside the word that makes it draw): its last pass reads the sample's
+ * picture and its depth as the hook says (`tColor`, `tDepth`), and lays its air by the depth alone. Where nothing
+ * was drawn (a depth of one) the air is all there is; before anything nearer it takes AIR_SHARE of the light and
+ * gives as much of its own. The tests' own numbers, and no air of the world.
+ */
+export const AIR: [number, number, number] = [0.0, 0.5, 0.0];
+export const AIR_SHARE = 0.25;
+const AIR_FRAG = /* glsl */ `
+precision highp float;
+uniform sampler2D tColor;
+uniform highp sampler2D tDepth;
+uniform vec3 uAir;
+uniform float uShare;
+uniform float uWeight;
+out vec4 outColor;
+void main() {
+  ivec2 px = ivec2(gl_FragCoord.xy);
+  float share = texelFetch(tDepth, px, 0).r >= 1.0 ? 1.0 : uShare;
+  outColor = vec4(mix(texelFetch(tColor, px, 0).rgb, uAir, share) * uWeight, uWeight);
+}
+`;
 /** The one view the small look draws, and the colour it clears that view to by the group it is asked for. */
 export const LOOK_VIEW = 'light';
 /**
@@ -34,6 +57,10 @@ export interface Seen {
   /** Each model the look was handed to dress: its part, the material names of its meshes as the file has them, and the mask of its first corner (`COLOR_0`), where the file gives one. */
   dressed: { part: string; materials: string[]; userData: Record<string, unknown>; mask: number[] | null }[];
   things: { part: unknown; standIn: unknown }[];
+  /** For each sample drawn with the air: whether the last pass's two uniforms of the frame stood as the look set them after the sample was added. */
+  airReads: boolean[];
+  /** For each sample: whether the words' group was to be seen in what the look was handed. */
+  wordsShown: boolean[];
 }
 
 export function smallLookOf(address: URLSearchParams): LookHook {
@@ -46,10 +73,14 @@ export function smallLookOf(address: URLSearchParams): LookHook {
   if (far) lights[far] = { kind: 'far', to: [1, 0.5, 1], colour: [1, 1, 1], strength: 3 };
   if (dome) lights[dome] = { kind: 'dome', above: [1, 1, 1], below: [0.2, 0.2, 0.2], strength: 1 };
   if (point) lights[point] = { kind: 'point', at: [SMALL_MODEL.at[0], SMALL_MODEL.at[1], SMALL_MODEL.at[2] + 0.5], colour: [1, 1, 1], strength: 2, reachM: 3 };
-  const seen: Seen = { pictures: 0, lastTick: null, frames: 0, samples: 0, views: [], groups: [], dressed: [], things: [] };
+  const seen: Seen = { pictures: 0, lastTick: null, frames: 0, samples: 0, views: [], groups: [], dressed: [], things: [], airReads: [], wordsShown: [] };
   (globalThis as unknown as Record<string, unknown>)[LOOK_SEEN] = seen;
   const look: { -readonly [K in keyof LookHook]: LookHook[K] } = { lights: () => lights };
   if (address.has(LOOK_WORD.grade)) look.grade = { exposure: Number(address.get(LOOK_WORD.grade)), shadowTint: [1, 1, 1], highlightTint: [1, 1, 1], saturation: 1, contrast: 1, vignette: 0 };
+  // The last pass of the small look where the address asks for its air: additive, as the frame's own sum is.
+  const air = address.has(LOOK_WORD.air)
+    ? passMaterial(AIR_FRAG, { tColor: { value: null }, tDepth: { value: null }, uAir: { value: new THREE.Vector3(AIR[0], AIR[1], AIR[2]) }, uShare: { value: AIR_SHARE }, uWeight: { value: 1 } }, true)
+    : null;
   if (address.has(LOOK_WORD.draws)) {
     look.views = [LOOK_VIEW];
     look.setPicture = (picture) => {
@@ -63,6 +94,7 @@ export function smallLookOf(address: URLSearchParams): LookHook {
       seen.samples += 1;
       seen.views.push(ctx.diagnostic);
       seen.groups.push(ctx.lightGroup);
+      seen.wordsShown.push(scene.group.children.some((child) => child.visible && child.children.some((sheet) => (sheet as THREE.Mesh).isMesh && ((sheet as THREE.Mesh).material as THREE.RawShaderMaterial).uniforms?.uLetters !== undefined)));
       seen.things = scene.group.children.filter((child) => (child.userData as { part?: unknown }).part !== undefined).map((child) => ({ part: child.userData.part, standIn: child.userData.standIn }));
       const r = ctx.frame.renderer;
       r.setRenderTarget(ctx.sceneTarget);
@@ -70,6 +102,14 @@ export function smallLookOf(address: URLSearchParams): LookHook {
       r.setClearColor(new THREE.Color().setRGB(LOOK_SKY[0], LOOK_SKY[1], LOOK_SKY[2], THREE.LinearSRGBColorSpace), 1);
       r.clear();
       if (ctx.diagnostic === null) r.render(scene.group, scene.camera);
+      if (air && ctx.diagnostic === null) {
+        air.uniforms.tColor.value = ctx.sceneTarget.texture;
+        air.uniforms.tDepth.value = ctx.sceneTarget.depthTexture;
+        ctx.accumulate(air);
+        // The two stand as the look set them when the sample is in the sum: the drawer puts back what it borrows.
+        seen.airReads.push(air.uniforms.tColor.value === ctx.sceneTarget.texture && air.uniforms.tDepth.value === ctx.sceneTarget.depthTexture);
+        return;
+      }
       ctx.accumulate();
     };
   }
