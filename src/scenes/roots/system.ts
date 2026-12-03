@@ -9,6 +9,7 @@ import type { WalkTable } from '../../walk/types.ts';
 import { areaOf, boundsOf, span, statesOf, withShared, type Thing } from '../logrun/blockout.ts';
 import { placesOf as logRunPlaces } from '../logrun/system.ts';
 import { goneMechanism, goneReach, goneSystem, takesOf, type GoneSlot } from '../logrun/takes.ts';
+import { BY_WALKER } from '../logrun/words.ts';
 
 export const UNIT = 'roots';
 
@@ -25,13 +26,13 @@ function ownPlaces(sources: WalkSources, table: WalkTable): Place[] {
   const b = boundsOf(area);
   const takes = takesOf(sources, table, UNIT).filter((t) => t.gone);
   const states = statesOf(table, sources, UNIT).filter((s) => s.place === undefined);
-  const cutFrom = (state: string) => takes.find((t) => actsFrom(table, state).some((r) => r.by === 'walker' && r.verb === t.verb && r.thing === t.thing));
+  const cutFrom = (state: string) => takes.find((t) => actsFrom(table, state).some((r) => r.by === BY_WALKER && r.verb === t.verb && r.thing === t.thing));
   const first = states[0];
   const nearEnd = cutFrom(first.id);
   if (!nearEnd || takes.length === 0) throw new Error('The hall of roots: the walk\'s table has no cut at its near end.');
   const places: Place[] = [{ state: first.id, shape: span(area, b.max[2], farFace(nearEnd.parts)) }];
   for (const state of states.slice(1)) {
-    const walkedInto = table.areas.some((a) => a.acts.some((r) => r.to === state.id && r.by === 'walker' && r.thing === undefined));
+    const walkedInto = table.areas.some((a) => a.acts.some((r) => r.to === state.id && r.by === BY_WALKER && r.thing === undefined));
     if (!walkedInto) continue;
     const cut = cutFrom(state.id);
     if (cut) places.push({ state: state.id, shape: span(area, farFace(nearEnd.parts), nearFace(cut.parts)) });

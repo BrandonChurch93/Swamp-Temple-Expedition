@@ -7,7 +7,9 @@
 //
 // Nothing here reads a clock or a random number: the picture is a function of what it is handed.
 import * as THREE from 'three';
-import { standInsOf, type DrawList, type PlanPoint, type Pose, type StandIn, type StandInShape, type Vec3, type Words } from './draw.ts';
+import { standInsOf, type BuiltModel, type DrawList, type Lights, type PlanPoint, type Pose, type StandIn, type StandInShape, type Vec3, type Words } from './draw.ts';
+import type { ModelsDrawer } from './models.ts';
+import { countWhite } from './count-white.ts';
 import { WordsDrawer, type WordsNumbers } from './words.ts';
 import { wordsFont } from './words-font.ts';
 import { DISPLAY_GLSL, viewHeightDegrees, type DrawableScene, type FrameRenderer, type GradeNumbers, type SampleContext } from './renderer.ts';
@@ -70,6 +72,8 @@ export interface WorldPicture {
   floor?: readonly { outline: readonly PlanPoint[]; y: number }[];
   /** For `messages`: the distance a message is sized to be read at (messages.readDistanceM). */
   readDistanceM?: number;
+  /** The light at this tick, by group, where the look hands it in (./draw.ts, WorldLook): the built models stand under it. */
+  lights?: Lights;
 }
 
 // The colours of the diagnostic views. They are marks, no setting of the world and no part of the look:
@@ -289,9 +293,13 @@ export class StandInWorld implements DrawableScene {
   private readonly words: WordsDrawer | null;
   /** One for every material of the drawer: 1 only while a session's draw runs, 0 for every draw of the flat view. */
   private readonly display = { value: 0 };
+  /** The drawer of the built models, where the page handed one in (./models.ts). */
+  private readonly models: ModelsDrawer | null;
 
-  constructor(numbers: StandInNumbers) {
+  constructor(numbers: StandInNumbers, models: ModelsDrawer | null = null) {
     this.numbers = numbers;
+    this.models = models;
+    if (models) this.scene.add(models.group);
     this.camera = new THREE.PerspectiveCamera(40, 16 / 9, numbers.nearM, numbers.farM);
     this.scene.add(this.marks);
     this.sessionCamera = new THREE.PerspectiveCamera(40, 1, numbers.nearM, numbers.farM);
@@ -365,6 +373,7 @@ export class StandInWorld implements DrawableScene {
       this.drop(kept);
       this.kept.delete(key);
     }
+    this.models?.show(picture.things.filter((t): t is BuiltModel => t.is === 'model'), picture.lights);
     StandInWorld.place(this.camera, picture.eyes);
     if (picture.rig) StandInWorld.place(this.sessionRig, picture.rig);
     // The words of the list, each turned to the walker's eyes about its own place.
@@ -470,6 +479,9 @@ export class StandInWorld implements DrawableScene {
       u.uMark.value = view === null ? 0 : 1;
       kept.mesh.visible = shown;
     }
+    // A built model wears its file's materials in the picture. A view marks by colour, so there it is flat: its
+    // part's colour in `ids`, away in `colliders` as the stand-ins are, and dim elsewhere, where the marks are others'.
+    this.models?.dress(view === null ? null : (thing) => (view === 'ids' ? colourOfName(thing.part) : view === 'colliders' ? null : [DIM, DIM, DIM]));
     // The letters belong to the picture; a diagnostic view shows its own marks in their place.
     if (this.words) this.words.group.visible = view === null;
     if (!this.marksStale && this.marksOf === view) return;
@@ -523,6 +535,49 @@ export class StandInWorld implements DrawableScene {
     ctx.accumulate();
   }
 
+  /**
+   * How many pixels of a picture of this size are a part's own: where a piece of the part is the nearest thing
+   * of the list, through the camera as it stands. Counted by drawing the list once more into a target of its
+   * own, the part's pieces white and every other stand-in and built model black, one sample through the middle of each pixel,
+   * and counting the white. The picture the page holds is not touched; the words that float and the marks of a
+   * view are no stand-ins and hide nothing here. The next draw dresses the list again.
+   */
+  ownPixels(renderer: THREE.WebGLRenderer, part: string, width: number, height: number): number {
+    const marksShown = this.marks.visible;
+    try {
+      for (const kept of this.kept.values()) {
+        const u = (kept.mesh.material as THREE.RawShaderMaterial).uniforms;
+        const own = kept.thing.part === part ? 1 : 0;
+        u.uTint.value.set(own, own, own);
+        u.uFlat.value = 1;
+        u.uMark.value = 0;
+        kept.mesh.visible = true;
+      }
+      this.models?.dress((thing) => (thing.part === part ? [1, 1, 1] : [0, 0, 0]));
+      this.marks.visible = false;
+      if (this.words) this.words.group.visible = false;
+      const aspect = width / height;
+      this.camera.aspect = aspect;
+      this.camera.fov = viewHeightDegrees(this.numbers.fovWidthDegrees, aspect);
+      this.camera.clearViewOffset();
+      this.camera.updateProjectionMatrix();
+      return countWhite(renderer, width, height, () => renderer.render(this.scene, this.camera));
+    } finally {
+      this.marks.visible = marksShown;
+    }
+  }
+
+  /**
+   * Resolves once the files of every built model of the picture are loaded, or have failed, and lays the
+   * picture again with them. A frame that is asked for by its tick waits on this, so that it is the same frame
+   * on every load; the loop of a visitor's page does not wait, and draws a model from the frame its file is there.
+   */
+  async settled(): Promise<void> {
+    if (!this.models) return;
+    await this.models.settled();
+    this.show(this.picture);
+  }
+
   /** What stands in the picture, counted from the list it is drawn from. */
   describe(): Record<string, unknown> {
     const flagged = standInsOf(this.picture.things);
@@ -539,6 +594,8 @@ export class StandInWorld implements DrawableScene {
       wordsDrawn: this.words ? this.words.drawn() : [],
       wordsFilled: this.words ? this.words.filled : 0,
       models: this.picture.things.filter((t) => t.is === 'model').length,
+      // The built models as they are drawn: how many the list names, how many are drawn, the files on their way and the files that failed.
+      modelsDrawn: this.models ? this.models.describe() : null,
       shapesBuilt: this.builtCount,
       passesASample: ['scene'],
       diagnostics: [...STANDIN_VIEWS],

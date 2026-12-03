@@ -7,11 +7,14 @@ import { describe, expect, it } from 'vitest';
 import type { DrawList } from '../../core/draw.ts';
 import { readWalkSources } from '../../walk/sources-node.ts';
 import type { Place, WorldState } from '../../walk/contract.ts';
+import { inside, topOf } from '../../walk/geometry.ts';
 import { floorAt, makeState, makeWorld, slotOf, stepState, stillInputs } from '../../walk/state.ts';
+import { placeOf } from '../../walk/step.ts';
 import { areaOf, boundsOf, groundOf, routeAreas, slotAt, statesOf, walkedInto, wayTo, type Mechanism } from '../logrun/blockout.ts';
 import { drawnFaults, floorWorld, frameFaults, partsFaults, reportFaults, walkFaults, withOneMoved, withoutFloorAt, type Moved } from '../logrun/checks.ts';
 import { drawing } from './draw.ts';
 import { down as wholly, heldAt, mechanism, reachOf, ringsOf, sinkersOf, sunkBy, system, UNIT, wadedFrom, type FloodedSlot } from './system.ts';
+import { KIND, TURN_RIGHT } from '../logrun/words.ts';
 
 const ROOT = resolve(__dirname, '../../..');
 const sources = readWalkSources(ROOT);
@@ -24,7 +27,7 @@ const down: Record<string, Moved> = Object.fromEntries(sinkers.map((t) => [t.par
 /** The rings whose pull in its turn lies on the table's way to a state, read here from the table's rows; and where the layout has them pulled. */
 function pulledAt(state: string): Record<string, Moved> {
   const way = wayTo(world.table, seed, state);
-  const held = ringsOf(sources, world.table).filter((r) => way.some((row) => row.turn === 'right' && row.verb === r.verb && row.thing === r.thing));
+  const held = ringsOf(sources, world.table).filter((r) => way.some((row) => row.turn === TURN_RIGHT && row.verb === r.verb && row.thing === r.thing));
   return Object.fromEntries(held.map((r) => [r.part.part, { size: r.part.solid.size!, p: r.part.solid.centre.map((v, i) => v + r.part.solid.travel![i]), asLaid: true }]));
 }
 const sunkSlot: FloodedSlot = { ...mechanism.rest(world), sunk: true, share: 1 };
@@ -73,7 +76,7 @@ describe('the flooded room, walked', () => {
   });
   it('stops the body at the far door until it is sunk, and never at the head the door carries', () => {
     const standing = system.moving!(mechanism.rest(world), 0, world).shapes;
-    expect(standing.map((s) => s.id)).toEqual(sinkers.filter((t) => t.solid.kind !== 'statue').map((t) => t.name));
+    expect(standing.map((s) => s.id)).toEqual(sinkers.filter((t) => t.solid.kind !== KIND.statue).map((t) => t.name));
     expect(standing.every((s) => s.solid && !s.touch)).toBe(true);
     expect(system.moving!(sunkSlot, 0, world).shapes).toEqual([]);
   });
@@ -84,7 +87,7 @@ function doorFaults(mech: Mechanism<FloodedSlot>): string[] {
   const faults: string[] = [];
   const rows = world.table.areas.find((a) => a.area === area.id)!.acts;
   const rings = ringsOf(sources, world.table);
-  const rights = rows.filter((r) => r.turn === 'right' && rings.some((x) => x.verb === r.verb && x.thing === r.thing));
+  const rights = rows.filter((r) => r.turn === TURN_RIGHT && rings.some((x) => x.verb === r.verb && x.thing === r.thing));
   const lastPull = rights[rights.length - 1];
   if (rights.length !== rings.length || rings.length === 0) faults.push(`the table has ${rights.length} right pulls for ${rings.length} rings`);
   const route = routeAreas(sources).map((a) => a.id);
@@ -165,16 +168,46 @@ describe('the rings, drawn', () => {
     expect(ringFaults((slot) => drawing.draw({ ...slot, at: world.table.first }, 0, world)).faults).not.toEqual([]);
     expect(ringFaults((slot) => drawing.draw({ ...slot, at: world.table.last }, 0, world)).faults).not.toEqual([]);
   });
+  /** What is wrong with where a hand reaches the rings: a ring's shape does not stand round the place it is drawn at, at a state of the table from the room to the end. */
+  function reachedFaults(reaches: (slot: FloodedSlot) => ReturnType<typeof reachOf>): string[] {
+    const faults: string[] = [];
+    for (const state of after) {
+      const slot = slotAt(mechanism, world, seed, state.id);
+      const drawn = drawing.draw(slot, 0, world);
+      for (const r of rings) {
+        const thing = drawn.flatMap((t) => (t.is === 'standin' && t.part === r.part.part ? [t] : []))[0];
+        const shape = reaches(slot).find((x) => x.id === r.part.part)?.shape;
+        if (!thing || !shape) { faults.push(`${state.id}: "${r.thing}" is not drawn, or a hand reaches no shape of it`); continue; }
+        const off = Math.hypot(...shape.centre.map((v, i) => v - thing.pose.p[i]));
+        if (off > 1e-9) faults.push(`${state.id}: a hand reaches "${r.thing}" ${off} m from where it is drawn`);
+      }
+    }
+    return faults;
+  }
+  it('are reached by a hand where they are drawn, pulled or at rest, at every state of the table from the room to the end', () => {
+    expect(reachedFaults((slot) => reachOf(slot, world))).toEqual([]);
+    // At rest the shape is the layout's place; with every catch holding it has gone by the layout's travel.
+    const [rest, last] = [reachOf(mechanism.rest(world), world), reachOf({ at: world.table.last }, world)];
+    for (const [i, r] of rings.entries()) {
+      const [a, b] = [rest[i].shape, last[i].shape];
+      expect(b.centre.map((v, k) => v - a.centre[k]), r.thing).toEqual(r.part.solid.travel!.map((v) => expect.closeTo(v, 9)));
+    }
+  });
+  it('fail on a broken copy: shapes left at the layout\'s place when the ring is drawn pulled, as the blockout had them', () => {
+    const left = reachedFaults(() => reachOf(mechanism.rest(world), world));
+    expect(left.length).toBeGreaterThan(0);
+    expect(left.every((f) => f.includes('from where it is drawn'))).toBe(true);
+  });
 });
 
 describe('the far door on its way down', () => {
   const rows = world.table.areas.find((a) => a.area === area.id)!.acts;
   const rings = ringsOf(sources, world.table);
-  const rights = rows.filter((r) => r.turn === 'right' && rings.some((x) => x.verb === r.verb && x.thing === r.thing));
+  const rights = rows.filter((r) => r.turn === TURN_RIGHT && rings.some((x) => x.verb === r.verb && x.thing === r.thing));
   const lastPull = rights[rights.length - 1];
   const seconds = (sources.config.units as unknown as Record<string, { build: { doorSinkSeconds: number } }>)[UNIT].build.doorSinkSeconds;
   const hz = sources.config.clock.tickHz;
-  const door = sinkers.find((t) => t.solid.kind !== 'statue')!;
+  const door = sinkers.find((t) => t.solid.kind !== KIND.statue)!;
   /** The slot of a walker who stood in the state the last right pull is made from, after that pull. */
   const pulled = (): FloodedSlot => ({ ...mechanism.on(slotAt(mechanism, world, seed, lastPull.from), lastPull, world), at: lastPull.to });
   /** The ticks a resting walker waits until the door is wholly down, from a slot; and what was wrong on the way. */
@@ -229,5 +262,72 @@ describe('the pull of a ring', () => {
     const swapped = (slot: FloodedSlot, w: typeof world) => reachOf(slot, w).map((r, i, all) => ({ ...r, shape: all[(i + 1) % all.length].shape }));
     expect(rings.length).toBeGreaterThan(1);
     expect(reportFaults(sources, { ...system, step: (slot, tick) => { void swapped; return system.step(slot, tick); } }, UNIT, swapped, () => false)).not.toEqual([]);
+  });
+});
+
+describe('the head under the water, in the whole room', () => {
+  const ground = system.ground!(sources);
+  const into = walkedInto(world.table, sources, UNIT);
+  const sharing = into.filter((s) => placeOf(world.table, s.id) !== s.id).map((s) => s.id);
+  const shapesOf = (places: readonly Place[], state: string): string => JSON.stringify(places.filter((p) => p.state === state).map((p) => p.shape));
+  /** What is wrong with the places of the states that the table gives the place of another state: each has that state's shapes, all of them and no other. */
+  const sharedFaults = (places: readonly Place[]): string[] => sharing.flatMap((id) => {
+    const of = placeOf(world.table, id);
+    return places.some((p) => p.state === id) && shapesOf(places, id) === shapesOf(places, of) ? [] : [`${id} has not the place of ${of}`];
+  });
+  it('gives the state with the head under the water the place the table gives it: that of the state at the foot of the stair, the whole room', () => {
+    expect(sharing.length).toBeGreaterThan(0);
+    expect(sharedFaults(ground.places)).toEqual([]);
+  });
+  it('fails on a broken copy: the place under the water narrowed to a body\'s width', () => {
+    const body = sources.config.walk.bodyWidthM;
+    const narrowed = ground.places.map((place): Place => (sharing.includes(place.state) && place.shape.kind === 'box' ? { ...place, shape: { ...place.shape, size: [body, place.shape.size[1], body] } } : place));
+    expect(sharedFaults(narrowed)).not.toEqual([]);
+    expect(sharedFaults(ground.places.filter((place) => !sharing.includes(place.state)))).not.toEqual([]);
+  });
+
+  /** True where a point of the plan lies inside an outline (its corners in the plan, about the sheet's own place). */
+  const within = (outline: readonly (readonly [number, number])[], x: number, z: number): boolean => {
+    let odd = false;
+    for (let i = 0, j = outline.length - 1; i < outline.length; j = i, i += 1) {
+      const [ax, az] = outline[i];
+      const [bx, bz] = outline[j];
+      if (az > z !== bz > z && x < ((bx - ax) * (z - az)) / (bz - az) + ax) odd = !odd;
+    }
+    return odd;
+  };
+  /**
+   * What is wrong with the water as it is drawn: wherever the walk is handed water in the room, so wherever a
+   * walker's eyes can be under its surface, a sheet of the drawing lies over that point at the surface's height.
+   * The points: across each water of the ground, a little inside its edge.
+   */
+  const sheetFaults = (list: DrawList): string[] => {
+    const faults: string[] = [];
+    const sheets = list.flatMap((t) => (t.is === 'standin' && t.shape.kind === 'water' ? [{ outline: t.shape.outline, p: t.pose.p }] : []));
+    const across = [0.001, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875, 0.999];
+    for (const water of ground.waters) {
+      if (water.shape.kind !== 'box') { faults.push(`${water.id}: its shape is no box`); continue; }
+      const { centre, size } = water.shape;
+      const top = topOf(water.shape);
+      for (const fx of across) for (const fz of across) {
+        const [x, z] = [centre[0] + (fx - 0.5) * size[0], centre[2] + (fz - 0.5) * size[2]];
+        if (!inside(water.shape, x, z)) continue;
+        if (!sheets.some((sheet) => Math.abs(sheet.p[1] - top) < 1e-9 && within(sheet.outline, x - sheet.p[0], z - sheet.p[2]))) faults.push(`${water.id}: no sheet of water is drawn at ${top} over (${x.toFixed(2)}, ${z.toFixed(2)})`);
+      }
+    }
+    return faults;
+  };
+  const slots = (): FloodedSlot[] => [mechanism.rest(world), sunkSlot, ...statesOf(world.table, sources, UNIT).map((state) => slotAt(mechanism, world, seed, state.id))];
+  it('draws the water over the eyes wherever they can be under its surface, in the whole room and up the stair, at every state of the room', () => {
+    expect(ground.waters.length).toBeGreaterThan(0);
+    // The water reaches past the place of the states: up the stair, where no state of the room stands.
+    expect(ground.waters.some((water) => water.shape.kind === 'box' && water.shape.centre[2] + water.shape.size[2] / 2 > wadedFrom(sources))).toBe(true);
+    for (const slot of slots()) expect(sheetFaults(drawing.draw(slot, 0, world)), slot.at).toEqual([]);
+  });
+  it('fails on a broken copy: no sheet drawn, a sheet half as wide, a sheet below the surface', () => {
+    const list = drawing.draw(undefined, 0, world);
+    expect(sheetFaults(list.filter((t) => !(t.is === 'standin' && t.shape.kind === 'water')))).not.toEqual([]);
+    expect(sheetFaults(list.map((t) => (t.is === 'standin' && t.shape.kind === 'water' ? { ...t, shape: { ...t.shape, outline: t.shape.outline.map(([x, z]) => [x / 2, z] as const) } } : t)))).not.toEqual([]);
+    expect(sheetFaults(list.map((t) => (t.is === 'standin' && t.shape.kind === 'water' ? { ...t, pose: { ...t.pose, p: [t.pose.p[0], t.pose.p[1] - 0.5, t.pose.p[2]] } } : t)))).not.toEqual([]);
   });
 });
