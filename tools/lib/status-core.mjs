@@ -96,10 +96,12 @@ export function statusLines({ progress, buildOrder, config, time, landed, attach
 
   const out = [];
   out.push(`Decision needed: ${decision}`);
+  // Addendum 006, rule 4: where a question stands, the line after it says that the build keeps running.
+  if (decision !== 'None') out.push('The build keeps running while this waits.');
   out.push('');
   out.push(last
     ? `Status (${time}): Phase ${last.phase} complete (${last.name})`
-    : `Status (${time}): no phase is complete yet. ${left[0] ? `Phase ${left[0].phase} (${left[0].name}) is ${left[0].status}` : 'The Phases table of kit/PROGRESS.md is empty'}`);
+    : `Status (${time}): no phase is complete yet. ${left[0] ? `Phase ${left[0].phase} (${left[0].name}) is ${left[0].status}` : 'The table of phases is empty'}`);
   out.push(`What landed: ${landed ? plain(landed) : (session.length ? short(session[session.length - 1], 320) : 'nothing logged yet')}`);
   out.push(`Attached: ${attached.length ? attached.join('; ') : 'nothing: no screenshot and no finished preview video is on this machine yet'}`);
   out.push('');
@@ -110,11 +112,11 @@ export function statusLines({ progress, buildOrder, config, time, landed, attach
   out.push(`Open items: ${open.length ? open.map((o) => short(o, 200)).join(' / ') : 'None'}`);
   const sound = cap === null
     ? '0 credits (no budget set)'
-    : (total ? `${total.credits.toLocaleString('en-US')} of ${cap} ElevenLabs credits used, in ${total.calls} calls (MEASURED: audio/LEDGER.csv)` : `0 of ${cap} ElevenLabs credits used (${ledger === null ? 'there is no audio/LEDGER.csv yet, so no call is on record' : 'MEASURED: audio/LEDGER.csv holds no call'})`);
+    : (total ? `${total.credits.toLocaleString('en-US')} of ${cap} ElevenLabs credits used, in ${total.calls} calls (MEASURED from the ledger of the sound)` : `0 of ${cap} ElevenLabs credits used (${ledger === null ? 'there is no ledger of the sound yet, so no call is on record' : 'MEASURED: the ledger of the sound holds no call'})`);
   out.push(`Renders / ElevenLabs credits used: ${counts.stills} stills and ${counts.previews} finished preview videos on this machine (MEASURED); ${sound}`);
   const links = [`${config.repo.url}, branch ${code.branch}, commit ${code.short}`, `the live address: ${live.text}`];
   if (!isNone(review)) links.push(`the review page: ${plain(review)}`);
   out.push(`Links: ${links.join('; ')}`);
-  if (decision !== 'None') { out.push(''); out.push(`FOR THE MANAGER: ${decision}`); }
+  // Addendum 006, rule 6: no line for the manager stands in a status. Those go by mail, before the status.
   return { lines: out, phases, decision, live };
 }

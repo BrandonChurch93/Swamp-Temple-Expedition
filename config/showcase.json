@@ -1855,6 +1855,20 @@
       "folders": ["out", "cut", "deliver"],
       "note": "The tracked folders npm run keep copies into, as the row of keep in kit/05-ARCHITECTURE.md, The helper commands, names them. A file over repo.maxFileMb is not kept."
     },
+    "status": {
+      "template": "kit/shared/status.md",
+      "helpers": { "file": "kit/PROGRESS.md", "section": "Running agents" },
+      "blocks": {
+        "What landed": { "maxLines": 4, "maxWords": 25 },
+        "Open items": { "maxLines": 4, "maxWords": 25 }
+      },
+      "lists": {
+        "Phases remaining": { "maxWords": 30 }
+      },
+      "namesFiles": "Attached",
+      "free": "Links",
+      "note": "What `npm run status -- --check <file>` holds a status text to before it is sent. These are not the build's starting numbers: they are the manager's words of Dec 3, 2026 (addendum 006, Part A, rule 5): four lines of 25 words under What landed and under Open items, 30 words a line of Phases remaining. The headings are those of the template; `free` is the one line where a hash, a path, a branch, a helper's name or a count of files may stand, and `namesFiles` the line that keeps the names of its files. The helpers' names are read from the first column of the table under `helpers.section` in `helpers.file`."
+    },
     "note": "The names and numbers of the helper commands in tools/ that the config held nowhere else (addendum 005, rule 23). Each is the build's starting name or number, set by the build on Dec 3, 2026, read by code; the lead may tune each with a logged reason."
   }
 }
