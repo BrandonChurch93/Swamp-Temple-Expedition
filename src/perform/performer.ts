@@ -31,7 +31,8 @@ export interface Reach { hand: HandName; tick: number; ticks: number; lengthM: n
 export type TimedEvent = TickEvent & { tick: number };
 
 /** `onLine`: he keeps to the line from point to point, without the drift to a side and without cutting a corner. */
-export interface WalkAsk { run?: boolean; share?: number; stop?: boolean; look?: boolean; onLine?: boolean }
+/** `back`: he steps the way he is asked to without turning to it, as a person steps back from what he faces. */
+export interface WalkAsk { run?: boolean; share?: number; stop?: boolean; look?: boolean; onLine?: boolean; back?: boolean }
 
 export class Performer {
   readonly world: World;
@@ -271,7 +272,7 @@ export class Performer {
       const share = this.ask.share ?? (run ? 1 : n.strollShare01);
       // He does not set off across the way his body faces: he waits for the turn, as far as it is from the way.
       const off = Math.abs(wrap(this.travelYaw - rigYaw));
-      const facingIt = clamp((100 - off) / 60, 0.15, 1);
+      const facingIt = this.ask.back === true ? 1 : clamp((100 - off) / 60, 0.15, 1);
       // No speed is held: the pace rises and falls with each step and drifts slowly.
       const pace = 1 - n.paceVary01 * (0.5 + 0.25 * Math.sin(TURN * this.stepPhase) + 0.25 * this.paceDrift[1](t));
       top = Math.min(here, ahead) * share * facingIt * pace;
