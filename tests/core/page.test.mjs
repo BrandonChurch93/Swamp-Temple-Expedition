@@ -23,6 +23,7 @@ import { serveDist } from '../../tools/lib/serve.mjs';
 import { RIG_WORD, SMALL_RIG } from './small-world/small-world.ts';
 import { TURN_WORD, TURNS } from '../../src/capture/headset.ts';
 import { START_PRESET } from '../../src/capture/presets.ts';
+import { WORDS_OFF, WORDS_WORD } from '../../src/capture/interface.ts';
 import { BOX } from './small-world/system.ts';
 
 // The timeouts of this file, in one place. They are constants of the tests, not settings of the world.
@@ -388,6 +389,13 @@ async function worldPage(query = {}, site = 'light') {
   return { page, said };
 }
 
+/**
+ * The most of a frame that the one line of the small world may change, sheet and letters. A constant of the tests.
+ * MEASURED Dec 3, 2026 at 320 by 180: the page with the line and the page without it differ in 320 of 57,600 pixels,
+ * a 180th of the frame; the bound is a fiftieth.
+ */
+const LETTERS_SHARE = 0.02;
+
 /** Walk in for two seconds, stop by the box, close the main hand, open it and turn, then lower the head. */
 const WALK_TAKE = {
   preset: START_PRESET,
@@ -541,6 +549,48 @@ describe('the world on the page', () => {
     expect(got.end.scene.wordsDrawn).toEqual([]);
     expect(got.marked.words).toBe(1);
     expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
+  });
+
+  test('a capture asked for the picture without the floating words draws the same tick without them: the list still counts its line, nothing of it is drawn, and the two pictures differ by the letters alone', async () => {
+    const draw = async (query) => {
+      const { page, said } = await worldPage(query);
+      const got = await page.evaluate(async (take) => {
+        const s = window.showcase;
+        await s.loadTake(take);
+        await s.frame(0);
+        const start = { state: s.state(), scene: s.info().scene, px: s.pixels() };
+        await s.frame(take.frames - 1);
+        return { start, end: { scene: s.info().scene, px: s.pixels() } };
+      }, WALK_TAKE);
+      return { got, said: said.filter((line) => !line.includes('silent-world')) };
+    };
+    const withWords = await draw({});
+    const without = await draw({ [WORDS_WORD]: WORDS_OFF });
+    expect(withWords.said).toEqual([]);
+    expect(without.said).toEqual([]);
+    // The same state on both pages: the word of the address changes the picture, never the world.
+    expect(without.got.start.state).toEqual(withWords.got.start.state);
+    expect(withWords.got.start.scene.wordsDrawn.map((w) => w.id)).toEqual(['small.take']);
+    expect(without.got.start.scene.words).toBe(1);
+    expect(without.got.start.scene.wordsDrawn).toEqual([]);
+    const bytes = (px) => Buffer.from(px.base64, 'base64');
+    // While the line is in the list the pictures differ, and only inside the sheet of the line.
+    const [a, b] = [bytes(withWords.got.start.px), bytes(without.got.start.px)];
+    expect(a.length).toBe(b.length);
+    const { width, height } = withWords.got.start.px;
+    const perPixel = a.length / (width * height);
+    let differ = 0;
+    for (let i = 0; i < width * height; i++) {
+      for (let c = 0; c < perPixel; c++) if (a[i * perPixel + c] !== b[i * perPixel + c]) { differ++; break; }
+    }
+    expect(differ).toBeGreaterThan(0);
+    expect(differ).toBeLessThan(width * height * LETTERS_SHARE);
+    // Once the line has left the list the two pages draw the same bytes.
+    expect(withWords.got.end.scene.words).toBe(0);
+    expect(bytes(without.got.end.px).equals(bytes(withWords.got.end.px))).toBe(true);
+    // Outside a capture the word does nothing but a note.
+    const live = await openAt({ mode: 'live', tier: 'rough', [WORDS_WORD]: WORDS_OFF }, undefined, SIZE, 'light');
+    expect(live.said.filter((line) => line.includes(WORDS_WORD)).length).toBe(1);
   });
 
   test('the reading test on the grey world: a line at messages.readDistanceM in the desktop view stands where the world puts it, warm white on its shadow, and turns out of the view with the world', async () => {

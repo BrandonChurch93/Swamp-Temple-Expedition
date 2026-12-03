@@ -86,6 +86,14 @@ export interface Take {
  */
 export const PART_WORD = 'part';
 
+/**
+ * The word of the address that leaves the floating words out of the picture: `words=off`, in capture mode only.
+ * The state and the list are untouched (`info().scene.words` still counts the lines); nothing of them is drawn,
+ * so that the same tick drawn on a page with the words and on a page without them differs by the letters alone.
+ */
+export const WORDS_WORD = 'words';
+export const WORDS_OFF = 'off';
+
 const NOT_BUILT: Record<string, string> = {
   world: 'The world (src/world/, src/scenes/) is not built: Phase 0 builds the engine base only. The heavy test scene stands in for it, flagged.',
   walker: 'The walker and the state of the walk (src/walk/) are not built: state() holds the clock, the seed and the preset only.',
@@ -128,6 +136,14 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     else note(`seed "${params.get('seed')}" is not a whole number from 0 to 4294967295; using the config's seed ${config.seed}.`);
   }
   const stats = mode !== 'capture' && params.has('stats') && params.get('stats') !== '0';
+  // The floating words are drawn unless a capture is asked for the picture without them.
+  const wordsAsked = params.get(WORDS_WORD);
+  const wordsOff = mode === 'capture' && wordsAsked === WORDS_OFF;
+  if (wordsAsked !== null && !wordsOff) {
+    note(mode === 'capture'
+      ? `${WORDS_WORD} "${wordsAsked}" is not known (${WORDS_OFF}); the floating words are drawn.`
+      : `${WORDS_WORD}=${WORDS_OFF} holds in capture mode only; the floating words are drawn.`);
+  }
 
   const canvas = document.getElementById('view') as HTMLCanvasElement | null;
   if (!canvas) o.fail('The page has no canvas with the id "view".');
@@ -171,7 +187,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
         greyWater01: config.engine.standInGreyWater01,
         rigGreyShare01: config.engine.standInRigGreyShare01,
         roundSides: config.engine.standInRoundSidesCount,
-        words: wordsNumbers(config.engine),
+        ...(wordsOff ? {} : { words: wordsNumbers(config.engine) }),
       }, new ModelsDrawer(new URL('.', window.location.href).href, async (address) => {
         // A model's file is a file of the site itself, read once.
         const answer = await fetch(address);
