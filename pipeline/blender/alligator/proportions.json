@@ -47,8 +47,8 @@
     "note": "The skin of the body: rings of points round the spine from the nose to the tip of the tail. From the hips (trunkTo01 of sheet.json, measured) on, the top edge is the builder's own fall to the tip (tailTipTop01 of the height, STATED): on the sheet the tail is turned away from the eye and its heights there do not stand on the ground line of the body. The body's height is the sheet's (peakOverLength01 of sheet.json, measured), not the solid's. under01 is the underside over the ground as shares of that height, at shares of the length: the chin and the throat off the ground, the belly sagging onto it at the middle of the trunk, the tail lying low (STATED: the sheet's lower edge is not measured). tailRound and tailFlatOver01 square the section behind the hips: the tail has flat sides.",
     "rings": 170,
     "around": 28,
-    "topRound": 2.7,
-    "bellyRound": 3.4,
+    "topRound": 2.0,
+    "bellyRound": 2.6,
     "bellyShare01": 0.45,
     "tailTipWidth01": 0.05,
     "scuteRoom01": 0.09,
@@ -119,7 +119,7 @@
         1.0
       ]
     ],
-    "widerNote": "The lead's note of Dec 3, 2026, 10:50 AM MT: the trunk fuller, the head broader. wider01: the body's width as a multiple of the config's width of its piece (creatures.alligator.build.widths01, the rig's own), at shares of the length, eased: the head and the trunk of the sheet are broader than the rig's rough pieces, the tail is as they have it. The body's height stays the sheet's, measured. The builder's starting numbers, by eye beside the sheet."
+    "widerNote": "The lead's note of Dec 3, 2026, 10:50 AM MT: the trunk fuller, the head broader. wider01: the body's width as a multiple of the config's width of its piece (creatures.alligator.build.widths01, the rig's own), at shares of the length, eased: the head and the trunk of the sheet are broader than the rig's rough pieces, the tail is as they have it. The body's height stays the sheet's, measured. The builder's starting numbers, by eye beside the sheet. After the render of 42bdbd9: the trunk read as a slab with upright sides; topRound and bellyRound come down so that the section is rounder, and the plates' slab (padUp01) lower."
   },
   "head": {
     "note": "The bumps of the head that show over the water: the two eyes and the nostrils. Places as shares of the half width there; sizes as shares of the body's height. brow*: the raised ridge each eye sits on, running forward along the skull. The table of the skull: on the sheet the top edge of the head is the eyes on their ridges, so the skin between them lies tableUnder01 of the body's height under that edge, eased in over tableFrom01 and out over tableTo01 (shares of the length), and the head's top is flat across (tableRound, eased into the trunk's round over tableEase01 behind the skull). STATED: read off the sheet by eye; the sheet shows one side only.",
@@ -136,7 +136,7 @@
     "browAhead01": -0.006,
     "browLong01": 0.062,
     "browWide01": 0.34,
-    "browTall01": 0.12,
+    "browTall01": 0.085,
     "tableRound": 7.0,
     "tableEase01": 0.08,
     "tableUnder01": 0.07,
@@ -148,7 +148,7 @@
       0.2,
       0.27
     ],
-    "eyeBall01": 0.07,
+    "eyeBall01": 0.052,
     "eyeSide01": 0.42,
     "eyeUp01": 0.5,
     "eyeLong": 1.5,
@@ -157,7 +157,7 @@
     "lowerLidTall01": 0.6,
     "lidIn01": 0.3,
     "lidWide": 1.12,
-    "eyeNote": "The eye (the lead's note of Dec 3, 2026, 10:04 AM MT: a lidded eye under a bony brow, not a knob): the brow is a ridge along the skull, browLong01 of the length long, browWide01 of the head's width wide, browTall01 of the body's height tall. The ball of the eye, eyeBall01 of the body's height in radius and eyeLong times as long as tall, sits on the brow's outer flank: eyeSide01 of the brow's width out from its middle, eyeUp01 of its height up. The lids are two flatter lumps over and under the ball: lidUp01 of the ball's radius up or down, lidIn01 of it in toward the brow, lidTall01 and lowerLidTall01 of it tall, lidWide times as wide and long; the ball shows between them. The brow lies on the skull and follows it (its rim stands on the skin all round); eyeSide01 is now a share of the head's half width out from the brow's middle, and eyeUp01 the ball's middle over the skin there, as a share of the brow's height."
+    "eyeNote": "The eye (the lead's note of Dec 3, 2026, 10:04 AM MT: a lidded eye under a bony brow, not a knob): the brow is a ridge along the skull, browLong01 of the length long, browWide01 of the head's width wide, browTall01 of the body's height tall. The ball of the eye, eyeBall01 of the body's height in radius and eyeLong times as long as tall, sits on the brow's outer flank: eyeSide01 of the brow's width out from its middle, eyeUp01 of its height up. The lids are two flatter lumps over and under the ball: lidUp01 of the ball's radius up or down, lidIn01 of it in toward the brow, lidTall01 and lowerLidTall01 of it tall, lidWide times as wide and long; the ball shows between them. The brow lies on the skull and follows it (its rim stands on the skin all round); eyeSide01 is now a share of the head's half width out from the brow's middle, and eyeUp01 the ball's middle over the skin there, as a share of the brow's height. After the render of 42bdbd9: the ball and the brow stood over the head as a bulb; both lower again."
   },
   "scutes": {
     "note": "The scutes of the back, in rows from the neck to the tail, and the crest of the tail: two rows that run into one. Each is a low keeled plate on the skin: a long ridge, nearly as high at its front as at its rear. They grow from the neck to the middle of the back and shrink to the hips (smallest01, growEase, shortest01), the outer rows stand lower (edgeTall01), each differs from its neighbour (differ01), and gaps01 of them are missing, so the rows stand broken; neckGap01 is the bare ring of skin behind the plates of the neck. mix: the four numbers of the share that says which, the same at every run; no dice are thrown.",
@@ -198,7 +198,7 @@
     ],
     "smallFoot01": 0.9,
     "sizeNote": "The lead's note of Dec 3, 2026, 10:04 AM MT: the scutes are not of one size. A plate of the back is tall01 of the body's height at its tallest: in the middle rows at the middle of the back; smallest01 of that at the neck and the hips, edgeTall01 of it in the outer rows, and each differs from its neighbour by up to differ01. Its footprint goes with its height, down to smallFoot01 of the room of its place, so that skin shows between the small ones.",
-    "padUp01": 0.62,
+    "padUp01": 0.45,
     "padIn01": 0.1,
     "padNote": "A plate is a low slab with a keel on it (the lead's note of Dec 3, 2026, 10:04 AM MT, and the sheet: broad keeled plates that cover the back, not spikes): the slab stands padUp01 of the plate's height over the skin and is drawn in by padIn01 toward its middle; the builder's starting numbers, by eye beside the sheet.",
     "plateFrontTall01": 0.8,
@@ -208,7 +208,7 @@
     "note": "The four legs, each in three parts on pivots: the upper leg, the lower leg, and the foot with its toes (five before, four behind, as an alligator has). They stand as on the sheet: the upper part out from the flank (frontStance.upper and hindStance.upper: out, up and back, as shares of the leg's length), the lower part down from the elbow or the knee to the ground (lower: out and back), the foot flat on the ground and turned out by footTurnDeg, the toes spread. Where a leg stands is a share of the trunk (from headTo01 to trunkTo01 of sheet.json, measured); the lengths, the thickness and the stance are the builder's starting numbers, read off the sheet by eye, STATED: the stance of the legs is not measured on the sheet (its lower edge does not stand clear of the mud).",
     "frontLong01": 0.2,
     "hindLong01": 0.22,
-    "thick01": 0.56,
+    "thick01": 0.62,
     "footLong01": 0.05,
     "footWide01": 0.05,
     "around": 14,
@@ -243,26 +243,26 @@
     "clawThick01": 0.1,
     "frontStance": {
       "upper": [
-        0.36,
-        0.4,
-        0.42
+        0.5,
+        0.14,
+        0.34
       ],
       "lower": [
-        0.16,
-        -0.46
+        0.1,
+        -0.4
       ],
       "footTurnDeg": 30,
       "thick01": 1.0
     },
     "hindStance": {
       "upper": [
-        0.36,
-        0.3,
-        -0.36
+        0.46,
+        0.14,
+        -0.38
       ],
       "lower": [
-        0.14,
-        0.3
+        0.12,
+        0.34
       ],
       "footTurnDeg": 35,
       "thick01": 0.74
@@ -286,7 +286,7 @@
     "bendRound01": 0.4,
     "steepLeast": 0.2,
     "stanceNote": "thick01 in a stance: the leg's thickness as a share of thick01 of the body's height where it stands (the builder's starting number, by eye beside the sheet: the hind leg is not as much thicker than the front one as the hips are taller than the shoulders).",
-    "longNote": "The lead's note of Dec 3, 2026, 10:50 AM MT, (a): the elbow stands high on the sheet, the limbs are longer, the toes round. frontLong01 and hindLong01, thick01, the upper parts' rise in the two stances, toeLong01 and toeThick01 are raised for it; the builder's starting numbers, by eye beside the sheet. Raised again after the lead's note of Dec 3, 2026, 12:44 PM MT (the mends past their first steps): longer and leaner legs, the elbow higher and farther back, the knee farther forward, longer toes spread wider."
+    "longNote": "The lead's note of Dec 3, 2026, 10:50 AM MT, (a): the elbow stands high on the sheet, the limbs are longer, the toes round. frontLong01 and hindLong01, thick01, the upper parts' rise in the two stances, toeLong01 and toeThick01 are raised for it; the builder's starting numbers, by eye beside the sheet. Raised again after the lead's note of Dec 3, 2026, 12:44 PM MT (the mends past their first steps): longer and leaner legs, the elbow higher and farther back, the knee farther forward, longer toes spread wider. Third step, the same day, after the render of 42bdbd9 beside the sheet: the elbow and the knee stood too high and the front legs read as folded arms; the upper parts rise less and stand farther out."
   },
   "uv": {
     "note": "The skin's UVs count in tiles of its sheets (the look's src/world/maps.ts: every sheet tiles, and the mesh's TEXCOORD_0 counts in tiles; the sheet is found by the material's name in the table of the model's folder). u runs along the animal, v round it. tileM: the size of one tile of the hide's sheet on the body, along and round, in metres, as sheets.py says it in sheets.json (pipeline/generated/alligator/ on agent/creatures). Round the body v counts by the metre along the skin, read off the rings the skin is built of, from the middle of the back down both sides alike, so that a scale is as wide as it is long on the head as on the trunk and the two sides meet on the belly with no seam (the lead's note of Dec 3, 2026, 10:50 AM MT: the scales were drawn out long on the top of the head and on the toes). stripAlongTiles and stripAroundTiles: the tiles along and round a leg, a whole count round it; stripStep moves each leg to a stretch of the sheet of its own. A toe counts by its own length and girth; toeApart moves each toe on along the sheet by that many of its lengths. drawnOutOver: from how many times as long as wide a tile counts as drawn out in the script's own count. The take 12b8d03 has the older layout, one unwrap of the whole animal inside the square.",
@@ -301,7 +301,7 @@
     "drawnOutOver": 2
   },
   "render": {
-    "note": "The working render of the shape: plain clay on a plain floor, one sun, unmarked. views: the places it is seen from, in the layout's frame with the animal's middle at 0 (the nose toward -z); 'side' is the sheet's own side, the head to the left. A view 'from' the sheet is the sheet's own side and frame, measured (sheet.json), for a look beside the sheet at one size. A view 'from' the meeting is where the walker meets the animal: views.alligator.test of the config and world/layout.json, with the water at its height as a plain dark plane.",
+    "note": "The working render of the shape: plain clay on a plain floor, one sun, unmarked. views: the places it is seen from, in the layout's frame with the animal's middle at 0 (the nose toward -z); 'side' is the sheet's own side, the head to the left. A view 'from' the sheet is the sheet's own side and frame, measured (sheet.json), for a look beside the sheet at one size. A view 'from' the meeting is where the walker meets the animal: views.alligator.test of the config and world/layout.json, with the water at its height as a plain dark plane. tiltDeg of the sheet view: raised from 4 to 10 after the render of 42bdbd9, by eye (STATED): the sheet shows the top of the back, so its eye stands higher than 4 degrees over the ground.",
     "width": 1280,
     "height": 720,
     "samples": 48,
@@ -353,7 +353,7 @@
       "sheet": {
         "from": "sheet",
         "sheetShrink": 2,
-        "tiltDeg": 4,
+        "tiltDeg": 10,
         "backM": 12
       },
       "meeting": {

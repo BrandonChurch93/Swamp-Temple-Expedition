@@ -2,7 +2,7 @@
 # assets: "with skeletons and actions inside for the creatures"; the lead's rulings of Dec 3, 2026, 9:12 AM MT: one skin
 # over a skeleton, "the spider after it, the same way"; the script is the recipe).
 # The rig that sets the bones is code, under src/creatures/spider/ on the branch agent/creatures.
-#   blender -b --python pipeline/blender/spider/build.py -- --out <folder> [--render <png>] [--view <a name of render.views>] [--pose bend]
+#   blender -b --python pipeline/blender/spider/build.py -- --out <folder> [--render <png>] [--view <a name of render.views>] [--pose bend] [--config <a copy of the config>]
 # Lives only on the bake branch: it imports bpy. What it writes goes onto agent/creatures with this branch and commit named.
 # Sizes: world/layout.json (the solid of the spider, its travel and the floor of its hall). The legs, the hips, the stance
 # and the fang: creatures.spider.build of the config. The shares of the shape: proportions.json, set by eye beside the sheet.
@@ -17,7 +17,8 @@ ARGS = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
 def flag(name, default=None):
     return ARGS[ARGS.index('--' + name) + 1] if '--' + name in ARGS else default
 
-CFG = json.load(open(os.path.join(ROOT, 'config', 'showcase.json'), encoding='utf8'))
+# --config <a file>: a copy of the config to read in the place of the tree's own (a trial of other numbers in a working render; what is handed in is built from the tree's own config).
+CFG = json.load(open(flag('config', os.path.join(ROOT, 'config', 'showcase.json')), encoding='utf8'))
 LAY = json.load(open(os.path.join(ROOT, CFG['world']['layout']['path']), encoding='utf8'))
 PR = json.load(open(os.path.join(HERE, 'proportions.json'), encoding='utf8'))
 CREATURE = [c for c in CFG['creatures'].values() if isinstance(c, dict) and c.get('unit') == UNIT][0]
