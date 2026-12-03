@@ -10,6 +10,9 @@ import { makeState, stepState, stillInputs } from './state.ts';
 /** The name of the report's format. */
 export const REPORT_FORMAT = 'walk-report/1';
 
+/** The name of the format of the file beside the report: the take, and the tick of first entry into each area. */
+export const TAKE_FORMAT = 'walk-take/1';
+
 /** How a step of a list ended. */
 export type StepEnd =
   /** It did what it says. */
@@ -24,6 +27,12 @@ export interface StepNote { do: ListStep['do']; ticks: number; end: StepEnd }
 /** A tick's event with the tick it happened at. */
 export type TimedEvent = TickEvent & { tick: number };
 
+/** A state of the table the walker stood in, with the tick of the state in which he first stood in it. */
+export interface Stood { tick: number; at: string }
+
+/** An input as a take holds it (`loadTake` of the page, src/capture/interface.ts): it holds from its tick until the next input of the list. */
+export type TakeInput = { tick: number } & TickInputs;
+
 export interface Played {
   state: WorldState;
   /** The ticks the list ran, and their time on the clock of the world. */
@@ -33,6 +42,8 @@ export interface Played {
   steps: StepNote[];
   /** The inputs of every tick, as they reached the state: played again as one step of `ticks`, they give the same state. */
   inputs: TickInputs[];
+  /** The states of the table in the order he stood in them: the one of the first tick, then each change with its tick. */
+  stood: Stood[];
 }
 
 const HANDS: readonly HandName[] = ['main', 'other'];
@@ -86,12 +97,18 @@ export function playList(world: World, list: InputList): Played {
   const events: TimedEvent[] = [];
   const steps: StepNote[] = [];
   const given: TickInputs[] = [];
+  const stood: Stood[] = [{ tick: first, at: state.walker.table.at }];
+  const stands = (at: string): void => { if (at !== stood[stood.length - 1].at) stood.push({ tick: state.tick, at }); };
   /** One tick. True when a set-back took the walker in it. */
   const tick = (inputs: TickInputs): boolean => {
     const r = stepState(world, state, inputs);
-    given.push(inputs);
+    // A copy: what is held from step to step changes later, and the inputs of this tick must not change with it.
+    given.push({ ...inputs });
     state = r.state;
     for (const e of r.events) events.push({ ...e, tick: state.tick });
+    // A state he passed through inside the tick counts as stood in, at the tick the step ends in.
+    for (const e of r.events) if (e.kind === 'table' && e.event.kind === 'moved') stands(e.event.to);
+    stands(state.walker.table.at);
     return r.events.some((e) => e.kind === 'setBack');
   };
   const ticksOf = (seconds: number): number => Math.round(seconds * hz);
@@ -148,7 +165,47 @@ export function playList(world: World, list: InputList): Played {
     steps.push({ do: step.do, ticks: state.tick - from, end });
   }
   const ticks = state.tick - first;
-  return { state, ticks, seconds: ticks * world.tickSeconds, events, steps, inputs: given };
+  return { state, ticks, seconds: ticks * world.tickSeconds, events, steps, inputs: given, stood };
+}
+
+/**
+ * For each area the walker stood in, the tick at which he first entered it: the tick of the first state in which
+ * the state of his table is one of the area's. The area he starts in is entered at the first tick. In order of entry.
+ */
+export function areasEntered(world: World, stood: readonly Stood[]): { unit: string; tick: number }[] {
+  const out: { unit: string; tick: number }[] = [];
+  for (const s of stood) {
+    const area = world.table.areas.find((a) => a.states.some((row) => row.id === s.at));
+    if (!area) throw new Error(`The state \`${s.at}\` of tick ${s.tick} is in no area of the table.`);
+    if (!out.some((o) => o.unit === area.unit)) out.push({ unit: area.unit, tick: s.tick });
+  }
+  return out;
+}
+
+/**
+ * The take of a played list, in the form `loadTake` of the page takes (src/capture/interface.ts), and the
+ * areas with their ticks of first entry: the file beside the report. An input is written where it is another
+ * than the one before, since an input of a take holds from its tick until the next; the first tick has one always.
+ * `frames` counts the captured frames whose tick the take reaches, the frame of the first tick among them.
+ */
+export function takeOf(world: World, list: InputList, played: Played, file: string) {
+  const { tickHz, captureFps } = world.sources.config.clock;
+  const ticksAFrame = tickHz / captureFps;
+  if (!Number.isInteger(ticksAFrame) || ticksAFrame < 1) throw new Error(`clock.captureFps (${String(captureFps)}) does not divide clock.tickHz (${String(tickHz)}) evenly: the take has no count of frames.`);
+  const first = played.state.tick - played.ticks;
+  const inputs: TakeInput[] = [];
+  let before = '';
+  played.inputs.forEach((given, i) => {
+    const text = JSON.stringify(given);
+    if (text !== before) inputs.push({ tick: first + i, ...given });
+    before = text;
+  });
+  return {
+    format: TAKE_FORMAT,
+    list: file,
+    take: { preset: list.preset, seed: played.state.seed, inputs, frames: Math.floor(played.ticks / ticksAFrame) + 1 },
+    areas: areasEntered(world, played.stood),
+  };
 }
 
 /** The report of a played list, as plain data: the state it ended in, whole, and how long the take ran. */

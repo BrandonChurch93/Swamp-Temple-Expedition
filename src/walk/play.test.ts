@@ -5,10 +5,11 @@ import { describe, expect, it } from 'vitest';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { INPUT_LIST_FORMAT, type InputList } from './inputs.ts';
-import { linesOf, playList, readList, REPORT_FORMAT, reportOf } from './play.ts';
+import type { TickInputs, WorldState } from './contract.ts';
+import { areasEntered, linesOf, playList, readList, REPORT_FORMAT, reportOf, TAKE_FORMAT, takeOf, type Stood, type TakeInput } from './play.ts';
 import { REPORT_FOLDER, runWalk, testListOf } from './play-node.ts';
 import { readWalkSources } from './sources-node.ts';
-import { makeWorld } from './state.ts';
+import { makeState, makeWorld, stepState, stillInputs } from './state.ts';
 import { TEST_GROUND, TEST_WORLD, spot, testWorld, testWorldList } from './testworld.ts';
 
 const ROOT = resolve(__dirname, '..', '..');
@@ -23,6 +24,36 @@ const at = (forwardM: number, rightM: number): [number, number] => spot(tw.base,
 /** The ticks a dry walk takes from a place of the plan to where the feet are. */
 const ticksOfWay = (feet: readonly number[], from: [number, number]): number => Math.ceil((Math.hypot(feet[0] - from[0], feet[2] - from[1]) / cfg.walk.walkSpeedMps) * hz);
 const one = (steps: InputList['steps']): InputList => ({ format: INPUT_LIST_FORMAT, preset: tw.preset, steps });
+
+/** The unit of the area a state of the table belongs to, looked up in the table itself. */
+const unitOf = (at: string): string => world.table.areas.find((a) => a.states.some((row) => row.id === at))!.unit;
+
+/**
+ * A take run as the page runs one (src/capture/world.ts): the step that leaves a tick is made with the last input
+ * whose tick is that one or earlier, and with standing still before the first. Gives the state of every tick.
+ */
+function runTake(take: { preset: string; seed: number; inputs: readonly TakeInput[] }, ticks: number): WorldState[] {
+  const states = [makeState(world, take.seed, take.preset)];
+  for (let t = 0; t < ticks; t += 1) {
+    const written = take.inputs.filter((input) => input.tick <= t).at(-1);
+    const { tick: _tick, ...inputs } = written ?? { tick: 0, ...stillInputs(world) };
+    states.push(stepState(world, states[t], inputs as TickInputs).state);
+  }
+  return states;
+}
+
+/** What is wrong with a list of areas, against the unit the walker stood in at every tick: no words where it is right. */
+function wrongAreas(areas: readonly { unit: string; tick: number }[], unitAtTick: readonly string[]): string[] {
+  const wrong: string[] = [];
+  for (const unit of new Set(unitAtTick)) if (!areas.some((a) => a.unit === unit)) wrong.push(`${unit} is missing`);
+  for (const a of areas) {
+    const first = unitAtTick.indexOf(a.unit);
+    if (first < 0) wrong.push(`${a.unit} was never entered`);
+    else if (first !== a.tick) wrong.push(`${a.unit} is at tick ${a.tick}, and he first entered it at tick ${first}`);
+    if (areas.filter((b) => b.unit === a.unit).length > 1) wrong.push(`${a.unit} is there twice`);
+  }
+  return wrong;
+}
 
 describe('npm run walk', () => {
   it('plays the list of the test world to its end: the step, the water, the wall, and the thing that sets back', () => {
@@ -90,6 +121,77 @@ describe('npm run walk', () => {
     expect(gripped.state.walker.grip.main).toBe(true);
   });
 
+  it('the take is the one the page loads: its preset, its seed, its inputs each at its tick, and its count of frames', () => {
+    const file = takeOf(world, list, played, 'a list');
+    expect(file.format).toBe(TAKE_FORMAT);
+    expect(Object.keys(file)).toEqual(['format', 'list', 'take', 'areas']);
+    expect(Object.keys(file.take)).toEqual(['preset', 'seed', 'inputs', 'frames']);
+    expect(file.take.preset).toBe(list.preset);
+    expect(file.take.seed).toBe(played.state.seed);
+    // The inputs as loadTake checks them: each with a whole tick, in tick order, and nothing but the inputs of a tick beside it.
+    const keys = ['tick', ...Object.keys(stillInputs(world))];
+    file.take.inputs.forEach((input, i) => {
+      expect(Object.keys(input)).toEqual(keys);
+      expect(Number.isInteger(input.tick) && input.tick >= 0).toBe(true);
+      if (i > 0) expect(input.tick).toBeGreaterThan(file.take.inputs[i - 1].tick);
+    });
+    expect(file.take.inputs[0].tick).toBe(0);
+    expect(file.take.inputs.length).toBeLessThan(played.ticks);
+    // Run as the page runs it, after a trip through a file, it is the same state at its end, and the frames are those it reaches.
+    const read = JSON.parse(JSON.stringify(file)) as typeof file;
+    const states = runTake(read.take, played.ticks);
+    expect(states.at(-1)).toEqual(played.state);
+    const perFrame = hz / cfg.clock.captureFps;
+    expect(Number.isInteger(perFrame)).toBe(true);
+    expect((file.take.frames - 1) * perFrame).toBeLessThanOrEqual(played.ticks);
+    expect(file.take.frames * perFrame).toBeGreaterThan(played.ticks);
+    // Every tick's inputs are their own: a head turned later does not turn the head of the ticks before it.
+    const p = at(0.4, 0.2);
+    const turns = playList(world, one([{ do: 'wait', seconds: 0.1 }, { do: 'look at', p: [p[0], tw.base.p[1] + 1, p[1]] }, { do: 'wait', seconds: 0.1 }]));
+    const turned = takeOf(world, one([]), turns, '').take.inputs;
+    expect(turned.map((input) => input.tick)).toEqual([0, Math.round(0.1 * hz)]);
+    expect(turned[0].head).toEqual(stillInputs(world).head);
+    expect(turned[1].head).not.toEqual(turned[0].head);
+    expect(runTake({ preset: tw.preset, seed: turns.state.seed, inputs: turned }, turns.ticks).at(-1)).toEqual(turns.state);
+  });
+
+  it('each area the walker enters is there once, with the tick at which he first enters it; a missing area or a later tick fails', () => {
+    // On the played list: the unit he stands in at every tick, from the take run again tick by tick.
+    const file = takeOf(world, list, played, 'a list');
+    const unitAtTick = runTake(file.take, played.ticks).map((state) => unitOf(state.walker.table.at));
+    expect(file.areas.length).toBeGreaterThan(0);
+    expect(file.areas[0]).toEqual({ unit: unitAtTick[0], tick: 0 });
+    expect(wrongAreas(file.areas, unitAtTick)).toEqual([]);
+
+    // Through every area of the table, some ticks in each, back into the first at the end, and into each a second time.
+    const areas = world.table.areas;
+    expect(areas.length).toBeGreaterThan(1);
+    const stood: Stood[] = [];
+    const units: string[] = [];
+    const visit = (states: readonly { id: string }[], unit: string, n: number): void => {
+      states.forEach((row, i) => {
+        stood.push({ tick: units.length, at: row.id });
+        for (let k = 0; k < n + i; k += 1) units.push(unit);
+      });
+    };
+    areas.forEach((a, i) => visit(a.states, a.unit, 3 + i));
+    [...areas].reverse().forEach((a) => visit(a.states.slice(0, 1), a.unit, 2));
+    const entered = areasEntered(world, stood);
+    expect(entered.map((a) => a.unit)).toEqual([...new Set(areas.map((a) => a.unit))]);
+    expect(wrongAreas(entered, units)).toEqual([]);
+    for (let i = 1; i < entered.length; i += 1) expect(entered[i].tick).toBeGreaterThan(entered[i - 1].tick);
+
+    // The check has teeth: an area left out, a tick that is not the first, an area that was never entered, and one named twice.
+    const last = entered.length - 1;
+    expect(wrongAreas(entered.slice(0, last), units)).toEqual([`${entered[last].unit} is missing`]);
+    expect(wrongAreas(entered.map((a, i) => (i === 1 ? { ...a, tick: a.tick + 1 } : a)), units)).toEqual([`${entered[1].unit} is at tick ${entered[1].tick + 1}, and he first entered it at tick ${entered[1].tick}`]);
+    expect(wrongAreas(entered.map((a, i) => (i === 1 ? { ...a, tick: units.lastIndexOf(a.unit) } : a)), units)).toHaveLength(1);
+    expect(wrongAreas([...entered, { unit: 'no unit', tick: 0 }], units)).toEqual(['no unit was never entered']);
+    expect(wrongAreas([...entered, entered[0]], units).length).toBeGreaterThan(0);
+    // A state that is in no area of the table is said in words.
+    expect(() => areasEntered(world, [{ tick: 0, at: 'no state' }])).toThrow('in no area');
+  });
+
   it('says in words what is wrong with a list that cannot be played', () => {
     expect(() => readList(null)).toThrow('no object');
     expect(() => readList({ ...list, format: 'other' })).toThrow(INPUT_LIST_FORMAT);
@@ -123,5 +225,10 @@ describe('npm run walk', () => {
     expect(run.report.standIn).toContain('test world');
     expect(run.lines.join('\n')).toContain('STAND-IN');
     expect(run.report.systems).toEqual([TEST_WORLD.name]);
+    // The take and the areas go into a file of their own beside the report, and the report keeps its format.
+    expect(run.takeName).toBe('test-world.take.json');
+    expect(run.take).toEqual(takeOf(world, list, played, file));
+    expect(run.report.format).toBe(REPORT_FORMAT);
+    expect(run.lines.join('\n')).toContain(`\`${run.take.areas[0].unit}\` at tick 0`);
   });
 });

@@ -49,7 +49,7 @@ export type WalkConfig = ShowcaseConfig & {
     /** The walk's own numbers, each the build's starting number (config, walk.build). */
     build: WalkBuild;
   };
-  clock: { tickHz: number };
+  clock: { tickHz: number; captureFps: number };
   seed: number;
   hands: { items: Record<string, HandsItem> };
   messages: {
