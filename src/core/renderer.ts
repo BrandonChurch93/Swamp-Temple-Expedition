@@ -5,6 +5,18 @@
 import * as THREE from 'three';
 import type { Sample } from './sampler.ts';
 
+/**
+ * The height of the view in degrees, for a view `widthDegrees` wide in a picture `aspect` times as wide as it
+ * is high. `formats.captureFovDegrees` in config/showcase.json is the WIDTH of the view (addendum 005, rule
+ * 19: at 16:9, 70 wide is 43.0 high), and a camera of three.js is set by the height: every camera of the
+ * engine takes its height from this one function, and none reads the key as the height. It stands in this
+ * file because both scenes already share it: a new shared file would give its name to the built script
+ * that holds three.js, which the tests of the site know by its name.
+ */
+export function viewHeightDegrees(widthDegrees: number, aspect: number): number {
+  return THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(widthDegrees) / 2) / aspect));
+}
+
 /** What one sample of a frame is drawn with. */
 export interface SampleContext {
   frame: FrameRenderer;

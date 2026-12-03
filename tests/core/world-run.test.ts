@@ -1,0 +1,181 @@
+import { resolve } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import type { FolderDrawing } from '../../src/core/draw.ts';
+import { walkSeam } from '../../src/capture/walked.ts';
+import { checkWritten, drawAll, gatherDrawings, WorldRun, type WrittenInput } from '../../src/capture/world.ts';
+import type { TickInputs, WorldState } from '../../src/walk/contract.ts';
+import { readWalkSources } from '../../src/walk/sources-node.ts';
+import { makeWorld, stillInputs } from '../../src/walk/state.ts';
+import { smallWorld, UNREAD_WORLD, type SmallPart } from './small-world/small-world.ts';
+import { BOX, smallSources, smallSystem } from './small-world/system.ts';
+
+const ROOT = resolve(__dirname, '..', '..');
+const sources = smallSources(readWalkSources(ROOT));
+const config = sources.config;
+const units = Object.keys(config.units);
+const HZ = config.clock.tickHz;
+/** The cue the box sets off when it is taken: the first of the sound list, picked by the test. */
+const CUE = sources.cues[0].id;
+const world = makeWorld(sources, [smallSystem(CUE)]);
+const seam = walkSeam(world, [smallWorld(units[0]) as FolderDrawing], { roundSides: 12 });
+const run = () => new WorldRun<WorldState, TickInputs>(seam, config.seed, 'start', HZ);
+const small = (state: WorldState) => state.slots.small as SmallPart;
+
+/** Walk in, turn a little, stop by the box, close the hand, walk on, lower the head. */
+const LIST: WrittenInput[] = [
+  { tick: 0, move: { forward: 1 } },
+  { tick: HZ, move: { forward: 1 }, turnDeg: -0.25 },
+  { tick: 2 * HZ, move: { forward: 0 } },
+  { tick: 2 * HZ + 5, grip: { main: true } },
+  { tick: 2 * HZ + 20, grip: { main: false }, move: { forward: 0.5, right: 0.5 } },
+  { tick: 4 * HZ, head: { p: [0, 0.4, 0] } },
+];
+const END = 5 * HZ;
+
+describe('the run of the world', () => {
+  it('makes the same state at a tick whether the ticks ran one at a time, in groups, or out of order', () => {
+    const one = run();
+    one.add(LIST);
+    for (let t = 1; t <= END; t += 1) one.goTo(t);
+    const groups = run();
+    groups.add(LIST);
+    [7, HZ + 3, 3 * HZ, END].forEach((t) => groups.goTo(t));
+    const jumps = run();
+    jumps.add(LIST);
+    jumps.goTo(END);
+    const back = JSON.stringify(jumps.goTo(2 * HZ + 6));
+    jumps.goTo(3);
+    jumps.goTo(END);
+    expect(JSON.stringify(groups.state)).toBe(JSON.stringify(one.state));
+    expect(JSON.stringify(jumps.state)).toBe(JSON.stringify(one.state));
+    const fresh = run();
+    fresh.add(LIST);
+    expect(JSON.stringify(fresh.goTo(2 * HZ + 6))).toBe(back);
+    expect(one.state.tick).toBe(END);
+    expect(one.tick).toBe(END);
+  });
+
+  it('moves the state by its inputs and by nothing else', () => {
+    const still = run();
+    still.goTo(END);
+    expect(still.state.walker.feet).toEqual([0, 0, 0]);
+    expect(small(still.state).taken).toBe(false);
+    const walked = run();
+    walked.add(LIST);
+    walked.goTo(HZ);
+    // One second straight in at walk.walkSpeedMps, in whole ticks.
+    expect(walked.state.walker.feet[2]).toBeCloseTo(-config.walk.walkSpeedMps, 9);
+    expect(walked.state.walker.feet[0]).toBe(0);
+    walked.goTo(END);
+    expect(small(walked.state).taken).toBe(true);
+    expect(walked.state.walker.head.p[1]).toBeCloseTo(0.4, 12);
+    expect(walked.state.walker.rig.yawDeg).toBeCloseTo(-0.25 * HZ, 9);
+    expect(walked.state.walker.gait).toBe('still');
+  });
+
+  it('keeps what happened in each tick, once, however often the tick is made', () => {
+    const r = run();
+    r.add(LIST);
+    r.goTo(END);
+    r.goTo(0);
+    r.goTo(END);
+    // The walk's own event of the tick in which the hand closed on the box: the cue the system set off, where the box lay.
+    expect(r.events()).toEqual([{ tick: 2 * HZ + 6, event: { kind: 'cue', cue: CUE, from: 'small', p: BOX } }]);
+  });
+
+  it('holds an input from its tick until the next, and stands still before the first', () => {
+    const r = run();
+    r.add([{ tick: 10, move: { forward: 1 } }, { tick: 20, move: { forward: 0 } }]);
+    expect(r.goTo(10).walker.feet[2]).toBe(0);
+    expect(r.goTo(11).walker.feet[2]).toBeCloseTo(-config.walk.walkSpeedMps / HZ, 12);
+    expect(r.goTo(20).walker.feet[2]).toBeCloseTo((-10 * config.walk.walkSpeedMps) / HZ, 12);
+    expect(r.goTo(40).walker.feet[2]).toBeCloseTo((-10 * config.walk.walkSpeedMps) / HZ, 12);
+  });
+
+  it('refuses an input in the past, a list out of order, and an input that is none', () => {
+    const r = run();
+    r.goTo(30);
+    expect(() => r.add([{ tick: 12, move: { forward: 1 } }])).toThrow(/cannot run in the past/);
+    expect(() => r.add([{ tick: 40 }, { tick: 35 }])).toThrow(/tick order/);
+    expect(() => checkWritten([{ move: {} }], 0, 'The inputs')).toThrow(/no tick number/);
+    expect(() => checkWritten('walk', 0, 'The inputs')).toThrow(/are a list/);
+    r.add([{ tick: 30, jump: true }]);
+    expect(() => r.goTo(31)).toThrow(/`jump`/);
+  });
+
+  it('goes on from a device\'s inputs, and says that such ticks cannot be made again', () => {
+    const r = run();
+    r.goTo(5);
+    r.drive({ ...stillInputs(world), move: { forward: 1, right: 0, run: false } });
+    r.drive(null);
+    expect(r.tick).toBe(7);
+    expect(r.state.walker.feet[2]).toBeCloseTo(-config.walk.walkSpeedMps / HZ, 12);
+    expect(() => r.goTo(3)).toThrow(/driven by a device from tick 6/);
+    expect(r.goTo(9).tick).toBe(9);
+  });
+});
+
+describe('the gathering of the folders\' drawings', () => {
+  const folder = smallWorld(units[0]) as FolderDrawing;
+  it('takes every draw.ts by its place, in the order of the paths, and needs no edit for a new one', () => {
+    const second: FolderDrawing = { slot: 'second', draw: () => [] };
+    const got = gatherDrawings({ '../scenes/zeta/draw.ts': { drawing: second }, '../creatures/alpha/draw.ts': { drawing: folder } });
+    expect(got.map((d) => d.slot)).toEqual(['small', 'second']);
+    // What stands in the repo today: every draw.ts there is hands over a drawing, and no slot is named twice.
+    expect(gatherDrawings().every((d) => typeof d.draw === 'function')).toBe(true);
+  });
+
+  it('is loud about a draw.ts with no drawing and about a slot named twice', () => {
+    expect(() => gatherDrawings({ '../hands/draw.ts': {} })).toThrow(/src\/hands\/draw\.ts exports no constant named `drawing`/);
+    expect(() => gatherDrawings({ '../scenes/a/draw.ts': { drawing: folder }, '../scenes/b/draw.ts': { drawing: folder } })).toThrow(/names the slot "small"/);
+  });
+
+  it('puts the things of every folder into one list, each from its own part of the state, and names the folder at fault', () => {
+    const list = drawAll([folder], { small: { swingTicks: 240, taken: false } }, 12, UNREAD_WORLD, units);
+    expect(list.length).toBe(9);
+    const bad: FolderDrawing = { slot: 'bad', draw: () => [{ is: 'standin', part: 'x', unit: 'nowhere', standIn: true, shape: { kind: 'box', size: [1, 1, 1] }, pose: { p: [0, 0, 0], q: [0, 0, 0, 1] } }] };
+    expect(() => drawAll([folder, bad], { small: { swingTicks: 240, taken: false } }, 12, UNREAD_WORLD, units)).toThrow(/slot "bad"[\s\S]*not a unit of the config/);
+  });
+});
+
+describe('the seam over the walk', () => {
+  it('reads a written input as the inputs of a tick of the walk, and names what is none', () => {
+    const still = stillInputs(world);
+    expect(seam.read({ tick: 3 }, seam.make(config.seed, 'start'))).toEqual(still);
+    const read = seam.read({ tick: 3, head: { p: [0, 1, 0] }, hands: { main: { p: [0.2, 1, -0.4] } }, grip: { other: true }, move: { right: -1, run: true }, turnDeg: 30 }, seam.make(config.seed, 'start'));
+    expect(read.head).toEqual({ p: [0, 1, 0], q: still.head.q });
+    expect(read.hands.main.p).toEqual([0.2, 1, -0.4]);
+    expect(read.hands.other).toEqual(still.hands.other);
+    expect(read.grip).toEqual({ main: false, other: true });
+    expect(read.move).toEqual({ forward: 0, right: -1, run: true });
+    expect(read.turnDeg).toBe(30);
+    const state = seam.make(config.seed, 'start');
+    expect(() => seam.read({ tick: 1, head: { at: [0, 1, 0] } }, state)).toThrow(/`head` holds `at`/);
+    expect(() => seam.read({ tick: 1, grip: { main: 1 } }, state)).toThrow(/`grip.main` is not true or false/);
+    expect(() => seam.read({ tick: 1, move: { forward: 'yes' } }, state)).toThrow(/`move.forward` is not a number/);
+  });
+
+  it('draws from the state: the eyes are the walker\'s head, the things the folders\' lists, the colliders the ground\'s solids', () => {
+    const r = run();
+    r.add(LIST);
+    const before = seam.picture(r.goTo(0));
+    expect(before.eyes).toEqual({ p: [0, config.walk.eyeHeightM, 0], q: [0, 0, 0, 1] });
+    expect(before.things.some((t) => t.is === 'words')).toBe(true);
+    expect(before.colliders?.map((c) => c.shape.kind)).toEqual(['cylinder']);
+    expect(before.walker).toEqual({ feet: [0, 0, 0], headY: config.walk.eyeHeightM, widthM: config.walk.bodyWidthM });
+    expect(before.floor?.length).toBe(2);
+    expect(before.path?.[0].length).toBe(4);
+    const after = seam.picture(r.goTo(END));
+    expect(after.eyes).toEqual(r.state.walker.head);
+    expect(after.eyes.p[1]).toBeCloseTo(0.4, 12);
+    expect(after.things.some((t) => t.is === 'words')).toBe(false);
+    // The same state, the same picture.
+    expect(JSON.stringify(seam.picture(r.goTo(END)))).toBe(JSON.stringify(after));
+  });
+
+  it('says a preset is built where the walk makes a state for its name', () => {
+    expect(seam.presetBuilt('start')).toBe(true);
+    expect(small(seam.make(config.seed, units[0])).taken).toBe(true);
+    expect(seam.drawings).toEqual(['small']);
+  });
+});

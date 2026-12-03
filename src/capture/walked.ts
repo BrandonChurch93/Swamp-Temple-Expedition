@@ -1,0 +1,148 @@
+// The seam to the one state, filled from src/walk/ (./world.ts): the state is made by makeState and stepped by
+// stepState, the inputs of a tick are the walk's TickInputs and no other type, and the things to draw come from
+// the folders' draw.ts files (src/core/draw.ts). Nothing here knows a device or draws a pixel.
+import { turnAboutY, type FolderDrawing, type PlanPoint, type StandInShape, type Vec3 } from '../core/draw.ts';
+import type { ColliderPicture } from '../core/standins.ts';
+import type { PageConfig } from '../core/page-config.ts';
+import type { Pose, Shape, System, TickInputs, World, WorldState } from '../walk/contract.ts';
+import type { WalkSources } from '../walk/sources.ts';
+import { makeState, makeWorld, movingOf, stepState, stillInputs } from '../walk/state.ts';
+import { gatherSystems } from '../walk/systems.ts';
+import { drawAll, gatherDrawings, type WorldSeam } from './world.ts';
+
+/** The keys an input of a list may hold beside its tick: the inputs of a tick, as the contract of src/walk/ has them. */
+const INPUT_KEYS = ['head', 'hands', 'grip', 'move', 'turnDeg'] as const;
+
+const isRecord = (v: unknown): v is Record<string, unknown> => v !== null && typeof v === 'object' && !Array.isArray(v);
+
+/** A shape of the walk's ground as a stand-in shape at a pose: for the `colliders` view. */
+function asCollider(shape: Shape): ColliderPicture {
+  if (shape.kind === 'box') return { shape: { kind: 'box', size: shape.size }, pose: { p: shape.centre, q: turnAboutY(shape.turnYDeg) } };
+  const across = 2 * shape.radiusM;
+  return { shape: { kind: 'cylinder', size: [across, shape.heightM, across], axis: 'y' } as StandInShape, pose: { p: shape.centre, q: turnAboutY(0) } };
+}
+
+/** The top of a floor's shape as an outline at a height, seen from above: for the `path` view. */
+function asFloor(shape: Shape, roundSides: number): { outline: PlanPoint[]; y: number } {
+  if (shape.kind === 'round') {
+    const outline: PlanPoint[] = [];
+    for (let i = 0; i < roundSides; i += 1) {
+      const a = (2 * Math.PI * i) / roundSides;
+      outline.push([shape.centre[0] + shape.radiusM * Math.cos(a), shape.centre[2] + shape.radiusM * Math.sin(a)]);
+    }
+    return { outline, y: shape.centre[1] + shape.heightM / 2 };
+  }
+  const turn = (shape.turnYDeg * Math.PI) / 180;
+  const [c, s] = [Math.cos(turn), Math.sin(turn)];
+  const corner = (x: number, z: number): PlanPoint => [shape.centre[0] + c * x + s * z, shape.centre[2] - s * x + c * z];
+  const [hx, hz] = [shape.size[0] / 2, shape.size[2] / 2];
+  return { outline: [corner(-hx, -hz), corner(hx, -hz), corner(hx, hz), corner(-hx, hz)], y: shape.centre[1] + shape.size[1] / 2 };
+}
+
+/** A pose of a written input laid over the still one: its place, its turn, or both. */
+function poseOver(still: Pose, written: unknown, what: string): Pose {
+  if (written === undefined) return still;
+  if (!isRecord(written)) throw new Error(`${what} is not a pose ({ p, q }).`);
+  const strange = Object.keys(written).filter((k) => k !== 'p' && k !== 'q');
+  if (strange.length) throw new Error(`${what} holds ${strange.map((k) => `\`${k}\``).join(', ')}, which a pose does not have ({ p, q }).`);
+  const numbers = (v: unknown, n: number) => Array.isArray(v) && v.length === n && v.every((x) => typeof x === 'number' && Number.isFinite(x));
+  if (written.p !== undefined && !numbers(written.p, 3)) throw new Error(`${what}: \`p\` is not three numbers.`);
+  if (written.q !== undefined && !numbers(written.q, 4)) throw new Error(`${what}: \`q\` is not four numbers.`);
+  return { p: (written.p as Vec3 | undefined) ?? still.p, q: (written.q as Pose['q'] | undefined) ?? still.q };
+}
+
+/** What the views and the drawer need beside the walk's own. */
+export interface WalkSeamOptions {
+  /** The sides of a round floor's outline in the `path` view (engine.standInRoundSidesCount). */
+  roundSides: number;
+}
+
+/** The seam over a world of src/walk/ and the drawings of the folders. */
+export function walkSeam(world: World, drawings: readonly FolderDrawing[], options: WalkSeamOptions): WorldSeam<WorldState, TickInputs> {
+  const config = world.sources.config;
+  const units = Object.keys(config.units);
+  const still = stillInputs(world);
+  const built = new Map<string, boolean>();
+  // What stands at every tick, made once: the solids and the floors of the ground, and the performer's path.
+  const solids = world.ground.solids.map((s) => asCollider(s.shape));
+  const floors = world.ground.floors.map((f) => asFloor(f.shape, options.roundSides));
+  const path = world.sources.layout.areas.filter((a) => a.path.length > 1).map((a) => a.path.map((point) => [point.p[0], point.p[1], point.p[2]] as Vec3));
+  return {
+    drawings: drawings.map((d) => d.slot),
+    presetBuilt(preset) {
+      // The state behind a preset's name exists where the walk makes one for it.
+      if (!built.has(preset)) {
+        let made = true;
+        try {
+          makeState(world, config.seed, preset);
+        } catch {
+          made = false;
+        }
+        built.set(preset, made);
+      }
+      return built.get(preset) as boolean;
+    },
+    make: (seed, preset) => makeState(world, seed, preset),
+    step: (state, inputs) => stepState(world, state, inputs),
+    still: () => stillInputs(world),
+    read(written) {
+      const at = `The input at tick ${String(written.tick)}`;
+      const strange = Object.keys(written).filter((k) => k !== 'tick' && !(INPUT_KEYS as readonly string[]).includes(k));
+      if (strange.length) throw new Error(`${at} holds ${strange.map((k) => `\`${k}\``).join(', ')}, which the inputs of a tick do not have (${INPUT_KEYS.join(', ')}).`);
+      const part = (name: string): Record<string, unknown> => {
+        const v = written[name];
+        if (v === undefined) return {};
+        if (!isRecord(v)) throw new Error(`${at}: \`${name}\` is not an object.`);
+        return v;
+      };
+      const hands = part('hands');
+      const grip = part('grip');
+      const move = part('move');
+      const flag = (v: unknown, or: boolean, what: string): boolean => {
+        if (v === undefined) return or;
+        if (typeof v !== 'boolean') throw new Error(`${at}: \`${what}\` is not true or false.`);
+        return v;
+      };
+      const share = (v: unknown, what: string): number => {
+        if (v === undefined) return 0;
+        if (typeof v !== 'number' || !Number.isFinite(v)) throw new Error(`${at}: \`${what}\` is not a number.`);
+        return v;
+      };
+      return {
+        head: poseOver(still.head, written.head, `${at}: \`head\``),
+        hands: { main: poseOver(still.hands.main, hands.main, `${at}: \`hands.main\``), other: poseOver(still.hands.other, hands.other, `${at}: \`hands.other\``) },
+        grip: { main: flag(grip.main, false, 'grip.main'), other: flag(grip.other, false, 'grip.other') },
+        move: { forward: share(move.forward, 'move.forward'), right: share(move.right, 'move.right'), run: flag(move.run, false, 'move.run') },
+        turnDeg: share(written.turnDeg, 'turnDeg'),
+      };
+    },
+    picture(state) {
+      const moving = movingOf(world, state).flatMap((m) => m.moving.shapes.filter((shape) => shape.solid || shape.touch).map((shape) => asCollider(shape.shape)));
+      return {
+        things: drawAll(drawings, state.slots, state.tick, world, units),
+        // The camera is the walker's eyes: the head of the state, in the world's frame.
+        eyes: state.walker.head,
+        colliders: [...solids, ...moving],
+        walker: { feet: state.walker.feet, headY: state.walker.head.p[1], widthM: config.walk.bodyWidthM },
+        path,
+        floor: floors,
+        readDistanceM: config.messages.readDistanceM,
+      };
+    },
+    plain: (state) => JSON.parse(JSON.stringify({ walker: state.walker, slots: state.slots })) as Record<string, unknown>,
+  };
+}
+
+/** Makes the world of the walk from its sources and the systems, and lays the seam over it. */
+export function seamFrom(sources: WalkSources, systems: readonly System[], drawings: readonly FolderDrawing[], config: PageConfig): WorldSeam {
+  return walkSeam(makeWorld(sources, systems), drawings, { roundSides: config.engine.standInRoundSidesCount }) as WorldSeam;
+}
+
+/**
+ * What the page's start asks for: the sources as the build handed them over (vite.config.ts, showcaseWorld),
+ * the systems and the drawings of the folders as they are gathered by their place.
+ */
+export async function loadWorld(config: PageConfig): Promise<WorldSeam | null> {
+  const { sources } = await import('virtual:showcase-world');
+  return seamFrom(sources, gatherSystems(), gatherDrawings(), config);
+}

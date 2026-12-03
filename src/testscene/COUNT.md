@@ -71,9 +71,9 @@ bake rest on, so the scene is left as it is drawn; this is the record.
   that steep line is tilted, and the scale stretches the tilt: MEASURED, a vine's ring is up to 13.96 m
   tall (4.53 m on average) and at most 0.114 m across. What is drawn is still a strip no wider than
   the vine, so the pictures show a thin vine; its rings and its shading normals are wrong.
-- The words of `SHAPES.vine` in `pieces.ts` ("radius 0.5 in x and z before scale") describe level
+- The words of `SHAPES.vine` in `pieces.ts` ("radius 0.5 in x and z before scale") describe flat
   rings, which is what was meant and not what `tube()` builds. A tool that builds the vine from the
-  words gets level rings at most 0.114 m across: the same strip to within the vine's own width.
+  words gets flat rings at most 0.114 m across: the same strip to within the vine's own width.
 - The same cause, far smaller: the fallen branch (a ring up to 0.53 m along its 3 m) and, where their
   lines bend, the roots and the draped vines.
 - It is in `src/testscene/` only. `tube()` is private to `shapes.ts`; nothing under `src/core/` builds

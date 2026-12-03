@@ -22,7 +22,32 @@ export interface PageConfig {
   };
   tiers: { rough: { samples: number }; preview: { samples: number }; film: { samples: number } };
   film: { fps: number; shutterDegrees: number; finalResolution: string };
-  walk: { eyeHeightM: number };
+  walk: { eyeHeightM: number; bodyWidthM: number; turn: { headset: string; snapDegrees: number; smoothDegreesPerSecond: number } };
+  messages: { readDistanceM: number };
+  /** The engine's own numbers (addendum 005, rule 23). */
+  engine: {
+    standInGreyMiddle01: number;
+    standInGreyUp01: number;
+    standInGreyRight01: number;
+    standInGreyBack01: number;
+    standInGreyWater01: number;
+    standInRoundSidesCount: number;
+    cameraNearM: number;
+    cameraFarM: number;
+    desktopMouseDegreesPerPixel: number;
+    desktopPitchLimitDegrees: number;
+    desktopLoweredHeadM: number;
+    desktopHandSideM: number;
+    desktopHandDownM: number;
+    desktopHandNearM: number;
+    desktopHandFarM: number;
+    desktopHandWheelStepM: number;
+    windowResizeRestMs: number;
+    probeFramesCount: number;
+    headsetStickDeadZone01: number;
+    headsetSnapStick01: number;
+    headsetGripClosed01: number;
+  };
   /** The units by id, with the one fact of each that the page reads. */
   units: Record<string, { lookSample: boolean }>;
   /** The names of the views. */
@@ -40,7 +65,10 @@ export interface PageData {
   hashes: { layout: string | null; inventory: string | null };
 }
 
-/** The smallest side a picture may have, in pixels (src/core/renderer.ts refuses a smaller one). */
+/**
+ * The smallest side a picture may have, in pixels (src/core/renderer.ts refuses a smaller one).
+ * No setting: it is the bound below which a size is a slip of the hand and no picture, and nothing of the experience turns on it.
+ */
 export const SMALLEST_SIDE = 16;
 
 /** The keys of the cut that hold one value, by their path, with the type each must have. */
@@ -67,6 +95,32 @@ export const PAGE_PATHS: Record<string, 'number' | 'string'> = {
   'film.shutterDegrees': 'number',
   'film.finalResolution': 'string',
   'walk.eyeHeightM': 'number',
+  'walk.bodyWidthM': 'number',
+  'walk.turn.headset': 'string',
+  'walk.turn.snapDegrees': 'number',
+  'walk.turn.smoothDegreesPerSecond': 'number',
+  'messages.readDistanceM': 'number',
+  'engine.standInGreyMiddle01': 'number',
+  'engine.standInGreyUp01': 'number',
+  'engine.standInGreyRight01': 'number',
+  'engine.standInGreyBack01': 'number',
+  'engine.standInGreyWater01': 'number',
+  'engine.standInRoundSidesCount': 'number',
+  'engine.cameraNearM': 'number',
+  'engine.cameraFarM': 'number',
+  'engine.desktopMouseDegreesPerPixel': 'number',
+  'engine.desktopPitchLimitDegrees': 'number',
+  'engine.desktopLoweredHeadM': 'number',
+  'engine.desktopHandSideM': 'number',
+  'engine.desktopHandDownM': 'number',
+  'engine.desktopHandNearM': 'number',
+  'engine.desktopHandFarM': 'number',
+  'engine.desktopHandWheelStepM': 'number',
+  'engine.windowResizeRestMs': 'number',
+  'engine.probeFramesCount': 'number',
+  'engine.headsetStickDeadZone01': 'number',
+  'engine.headsetSnapStick01': 'number',
+  'engine.headsetGripClosed01': 'number',
 };
 
 function isRecord(v: unknown): v is Record<string, unknown> {
