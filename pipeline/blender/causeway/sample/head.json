@@ -25,19 +25,19 @@
    "v": [
     [
      0,
-     0.78
+     0.8
     ],
     [
      0.08,
-     0.89
+     0.9
     ],
     [
      0.3,
      0.94
     ],
     [
-     0.6,
-     0.94
+     0.55,
+     0.95
     ],
     [
      0.76,
@@ -101,7 +101,7 @@
    "note": "Starting number. Where the block's axis stands before the back of the layout's box, so that the back of the headband stands on the box's back."
   },
   "domePower": {
-   "v": 0.62,
+   "v": 0.9,
    "note": "Starting number. How boxy the crown is (1 a round dome, less a flatter top)."
   },
   "courseEdgeM": {
@@ -109,7 +109,7 @@
    "note": "Starting number. How soft the edge of a course is."
   },
   "cornerPowerFront": {
-   "v": 3.6,
+   "v": 3.2,
    "note": "Starting number. How square the block is seen from above, before the axis (2 round, more squarer)."
   },
   "cornerPowerBack": {
@@ -121,7 +121,7 @@
    "note": "Starting number, STATED from the sheet by eye: the height of the middle of the eye (the lid is pale with lichen and casts no row the script finds)."
   },
   "noseWingOutM": {
-   "v": 0.15,
+   "v": 0.17,
    "note": "Starting number, STATED from the sheet by eye, held beside it."
   },
   "earZ": {
@@ -205,11 +205,11 @@
    "note": "Starting number. A count of two joints on the front, STATED from the sheet."
   },
   "bandJointWidthM": {
-   "v": 0.016,
+   "v": 0.032,
    "note": "Starting number."
   },
   "bandJointDepthM": {
-   "v": 0.014,
+   "v": 0.028,
    "note": "Starting number."
   },
   "sheetYawDeg": {
@@ -292,13 +292,13 @@
   },
   "chipZ": {
    "v": [
-    0.02,
+    0.14,
     0.93
    ],
    "note": "Starting number."
   },
   "chipEdgeM": {
-   "v": 0.012,
+   "v": 0.02,
    "note": "Starting number."
   },
   "chipOut": {
@@ -639,11 +639,11 @@
    "note": "Starting number, STATED from the sheet by eye, held beside it. Where the cut face runs out into the block's sides, as parts of the face's depth before the axis."
   },
   "cheekSlope": {
-   "v": 0.2,
+   "v": 0.16,
    "note": "Starting number, STATED from the sheet by eye, held beside it. How far the cheek's plane falls back for each metre sideways."
   },
   "faceFlatHalfM": {
-   "v": 0.24,
+   "v": 0.18,
    "note": "Starting number, STATED from the sheet by eye, held beside it. Half the width of the flat middle of the face."
   },
   "browArch": {
@@ -709,15 +709,15 @@
   },
   "lidOuterM": {
    "v": [
-    0.27,
-    0.105
+    0.285,
+    0.115
    ],
    "note": "Starting number, STATED from the sheet by eye, held beside it. The almond of the lids: half across, half tall."
   },
   "lidInnerM": {
    "v": [
-    0.225,
-    0.075
+    0.235,
+    0.08
    ],
    "note": "Starting number, STATED from the sheet by eye, held beside it. The almond of the blank ball inside the lids."
   },
@@ -728,7 +728,7 @@
   "lidBallM": {
    "v": [
     -0.03,
-    0.035
+    0.04
    ],
    "note": "Starting number, STATED from the sheet by eye, held beside it. The ball: its height at its rim, and how far its middle swells from there."
   },
@@ -746,21 +746,21 @@
   },
   "noseBridgeHalfM": {
    "v": [
-    0.07,
-    0.13
+    0.085,
+    0.16
    ],
    "note": "Starting number, STATED from the sheet by eye, held beside it. Half the width of the flat ridge: at the root, at the tip."
   },
   "noseSideSlope": {
-   "v": 1.6,
+   "v": 1.25,
    "note": "Starting number, STATED from the sheet by eye, held beside it. How steep the nose's side planes are."
   },
   "noseWingHalfM": {
-   "v": 0.265,
+   "v": 0.285,
    "note": "Starting number, STATED from the sheet by eye, held beside it."
   },
   "noseWingSideSlope": {
-   "v": 3.0,
+   "v": 2.2,
    "note": "Starting number, STATED from the sheet by eye, held beside it."
   },
   "noseWingTallM": {
@@ -848,55 +848,55 @@
     [
      "mouthZ",
      -0.059,
-     0
+     0.0
     ],
     [
      "mouthZ",
      -0.036,
-     0.065
+     0.0845
     ],
     [
      "mouthZ",
      -0.012,
-     0.075
+     0.0975
     ],
     [
      "mouthZ",
      0,
-     0.05
+     0.065
     ],
     [
      "mouthZ",
      0.014,
-     0.068
+     0.0884
     ],
     [
      "mouthZ",
      0.045,
-     0.04
+     0.052
     ],
     [
      "mouthZ",
      0.056,
-     0.015
+     0.0195
     ],
     [
      "mouthZ",
      0.06,
-     0
+     0.0
     ]
    ],
    "note": "Starting number, STATED from the sheet by eye, held beside it. The lips up the middle, over the mouth's block: each [the measured cut between the lips, added to it, metres]. The hollow under the lower lip is the measured one."
   },
   "mouthCutM": {
    "v": [
-    0.035,
-    0.05
+    0.05,
+    0.065
    ],
    "note": "Starting number, STATED from the sheet by eye, held beside it. The cut between the lips: its depth in the middle and at the corners."
   },
   "mouthCutWidthM": {
-   "v": 0.04,
+   "v": 0.05,
    "note": "Starting number, STATED from the sheet by eye, held beside it."
   },
   "mouthCutReach": {
@@ -927,7 +927,7 @@
    "note": "Starting number, STATED from the sheet by eye, held beside it. How worn the soft edges are (cheek, wing of the nose, the mouth's block)."
   },
   "edgeNoseM": {
-   "v": 0.06,
+   "v": 0.09,
    "note": "Starting number, STATED from the sheet by eye, held beside it. How worn the edge between the nose's ridge and its side is."
   },
   "cheekSwell": {
@@ -935,13 +935,13 @@
     0.47,
     0.42,
     0.42,
-    0.5,
-    0.04
+    0.46,
+    0.07
    ],
    "note": "Starting number, STATED from the sheet by eye, held beside it. The cheek's swell: [metres from the middle, height, half across in metres, half tall in metres, how far it stands out]."
   },
   "bandLean": {
-   "v": 0.11,
+   "v": 0.16,
    "note": "Starting number, STATED from the sheet by eye, held beside it. How much narrower the headband is at its top than at its foot, as a part."
   },
   "chipFlatness": {
@@ -970,11 +970,11 @@
   },
   "noseBall": {
    "v": [
+    0.235,
     0.2,
-    0.19,
     0.1,
-    0.25,
-    0.45
+    0.265,
+    0.5
    ],
    "note": "Starting number, STATED from the sheet by eye, held beside it. The swollen tip of the nose: [half across, half tall, its middle over the measured underside, how far it stands out, how blunt (less is blunter)], metres."
   },
@@ -993,6 +993,65 @@
   "fillToleranceM": {
    "v": 0.06,
    "note": "Starting number. How far the stone may end short of a face of the layout's box of the head, in metres (the test beside the scene's code)."
+  },
+  "lidRidgeM": {
+   "v": [
+    0.032,
+    0.014
+   ],
+   "note": "Starting number. How far the fold of the lid stands out, in metres: over the eye, under the eye."
+  },
+  "lidTurnM": {
+   "v": 0.04,
+   "note": "Starting number. Over how many metres of height the heavy upper lid turns into the lighter lower one."
+  },
+  "lidRidgePower": {
+   "v": 0.7,
+   "note": "Starting number. How full the lid's fold is across its width (below 1 fuller)."
+  },
+  "eyeCornerPit": {
+   "v": [
+    0.9,
+    0.06,
+    0.0,
+    0.03
+   ],
+   "note": "Starting number. The deep inner corner of the eye: where it lies across the lid's half width (share), its radius in metres, its height over the eye's line in metres, its depth in metres."
+  },
+  "cheekFold": {
+   "v": [
+    0.035,
+    0.07,
+    0.05,
+    -0.03,
+    0.02,
+    0.11
+   ],
+   "note": "Starting number. The fold from the nose's wing to the mouth's corner: its start beside the wing and over the nose's base, its end beside the lip's corner and under the mouth's line (four offsets in metres), its depth and its width in metres."
+  },
+  "noseRootMeltM": {
+   "v": 0.07,
+   "note": "Starting number. How wide the join of the nose's root and the brows is eased, in metres."
+  },
+  "lipBow": {
+   "v": [
+    0.11,
+    0.45
+   ],
+   "note": "Starting number. The upper lip's two peaks: the half width of the dip between them in metres, and how much thinner the lip is in the middle (share)."
+  },
+  "chinBoss": {
+   "v": [
+    0.3,
+    0.2,
+    0.07,
+    0.035
+   ],
+   "note": "Starting number. The chin's boss: half width and half height in metres, its height on the head (share), how far it stands out in metres."
+  },
+  "wearRoundM": {
+   "v": 0.015,
+   "note": "Starting number. The pass that wears every edge round: the width of the bell-shaped mean over the form, in metres."
   }
  },
  "sheet": {
