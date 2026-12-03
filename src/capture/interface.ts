@@ -392,7 +392,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
   // beside it the one control by which the walker switches smooth turning on (walk.turn.smoothNote). A session is
   // asked only from a press of the button.
   if (headset && visitorMode) {
-    const panel = document.getElementById('start');
+    const panel = document.getElementById('startPanel');
     const button = document.getElementById('enter');
     const smooth = document.getElementById('smooth') as HTMLInputElement | null;
     if (panel && button) {

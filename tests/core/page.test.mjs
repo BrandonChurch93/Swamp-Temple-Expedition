@@ -20,6 +20,7 @@ import { ROOT, rootPath } from '../../tools/lib/config.mjs';
 import { serveDist } from '../../tools/lib/serve.mjs';
 import { RIG_WORD, SMALL_RIG } from './small-world/small-world.ts';
 import { TURN_WORD, TURNS } from '../../src/capture/headset.ts';
+import { START_PRESET } from '../../src/capture/presets.ts';
 import { BOX } from './small-world/system.ts';
 
 // The timeouts of this file, in one place. They are constants of the tests, not settings of the world.
@@ -87,7 +88,7 @@ async function frameHash(page, index) {
   return createHash('sha256').update(Buffer.from(got.base64, 'base64')).digest('hex');
 }
 
-const TAKE = { preset: 'start', seed: 1936, inputs: [] };
+const TAKE = { preset: START_PRESET, seed: 1936, inputs: [] };
 
 beforeAll(async () => {
   const vite = rootPath('node_modules', 'vite', 'bin', 'vite.js');
@@ -114,7 +115,7 @@ describe('the page in capture mode', () => {
     expect(got.info.frameRate).toEqual({ film: 30, preview: 30, capture: 30 });
     expect(got.info.tickHz).toBe(60);
     expect(got.info.seed).toBe(1936);
-    expect(got.info.preset).toBe('start');
+    expect(got.info.preset).toBe(START_PRESET);
     expect(got.info.tier.name).toBe('rough');
     expect([got.info.format.width, got.info.format.height]).toEqual([SIZE.width, SIZE.height]);
     expect(got.info.standIns.length).toBeGreaterThan(0);
@@ -165,7 +166,7 @@ describe('the page in capture mode', () => {
       return window.showcase.state();
     });
     expect(fresh.tick).toBe(0);
-    expect(fresh.preset).toBe('start');
+    expect(fresh.preset).toBe(START_PRESET);
     const grouped = await page.evaluate(() => {
       window.showcase.step(5);
       window.showcase.step(7);
@@ -377,7 +378,7 @@ async function worldPage(query = {}, site = 'light') {
 
 /** Walk in for two seconds, stop by the box, close the main hand, open it and turn, then lower the head. */
 const WALK_TAKE = {
-  preset: 'start',
+  preset: START_PRESET,
   frames: 2 * CONFIG.clock.captureFps * 2,
   inputs: [
     { tick: 0, move: { forward: 1 } },
@@ -411,7 +412,7 @@ describe('the world on the page', () => {
     expect(got.world.state).toBe(true);
     expect(got.world.drawings).toEqual(['small']);
     expect(got.world.byDefault).toEqual({ live: 'world', autopilot: 'world', capture: 'testscene', probe: 'testscene' });
-    expect(got.presets.find((p) => p.name === 'start').built).toBe(true);
+    expect(got.presets.find((p) => p.name === START_PRESET).built).toBe(true);
     // Every stand-in of the list the picture is drawn from, by its flag.
     expect(got.standIns.map((s) => s.part)).toContain('small.floor');
     expect(got.standIns.find((s) => s.part === 'small.log').pieces).toBe(2);
@@ -420,7 +421,7 @@ describe('the world on the page', () => {
     expect(got.start.tick).toBe(0);
     expect(got.start.scene).toBe('world');
     expect(got.start.standIn).toBe(true);
-    expect(got.start.preset).toBe('start');
+    expect(got.start.preset).toBe(START_PRESET);
     expect(got.start.walker.feet).toEqual([0, 0, 0]);
     expect(got.start.walker.head.p[1]).toBe(CONFIG.walk.eyeHeightM);
     expect(got.start.slots.small.taken).toBe(false);
@@ -473,8 +474,8 @@ describe('the world on the page', () => {
       if (p.built) expect(p.why).toBeUndefined();
       else expect(p.why).toMatch(/No folder hands in a floor/);
     }
-    expect(got.presets.find((p) => p.name === 'start')).toMatchObject({ built: true });
-    expect(got.presets.find((p) => p.name === 'start').why).toBeUndefined();
+    expect(got.presets.find((p) => p.name === START_PRESET)).toMatchObject({ built: true });
+    expect(got.presets.find((p) => p.name === START_PRESET).why).toBeUndefined();
     expect(got.at.preset).toBe(last);
     expect(got.at.presetBuilt).toBe(true);
     expect(got.at.presetLacks).toBe(null);
@@ -534,16 +535,16 @@ describe('the world on the page', () => {
     const size = CONFIG.formats.preview;
     const E = CONFIG.engine;
     const { page, said } = await worldPage({ reading: 1 });
-    const got = await page.evaluate(async (size) => {
+    const got = await page.evaluate(async ({ size, preset }) => {
       const s = window.showcase;
       s.setFormat({ width: size.width, height: size.height });
-      await s.loadTake({ preset: 'start', frames: 8, inputs: [{ tick: 0, turnDeg: 1 }, { tick: 8, turnDeg: 0 }] });
+      await s.loadTake({ preset, frames: 8, inputs: [{ tick: 0, turnDeg: 1 }, { tick: 8, turnDeg: 0 }] });
       await s.frame(0);
       const still = { state: s.state(), info: s.info(), px: s.pixels() };
       await s.frame(4);
       const turned = { state: s.state(), px: s.pixels() };
       return { still, turned };
-    }, size);
+    }, { size, preset: START_PRESET });
     const [W, H] = [size.width, size.height];
     expect([got.still.px.width, got.still.px.height]).toEqual([W, H]);
     const rgbOf = (px) => Buffer.from(px.base64, 'base64');
@@ -638,7 +639,7 @@ describe('the world on the page', () => {
     const [A, B] = [20, 100];
     const first = await worldPage();
     const loaded = await first.page.evaluate((t) => window.showcase.loadTake(t), WALK_TAKE);
-    expect(loaded).toMatchObject({ preset: 'start', presetBuilt: true, presetLacks: null, inputs: 5, inputsHandled: 5, standIn: true, scene: 'world' });
+    expect(loaded).toMatchObject({ preset: START_PRESET, presetBuilt: true, presetLacks: null, inputs: 5, inputsHandled: 5, standIn: true, scene: 'world' });
     const a = await frameHash(first.page, A);
     const bAfterA = await frameHash(first.page, B);
     const atB = await first.page.evaluate(() => window.showcase.state());
@@ -684,13 +685,13 @@ describe('the world on the page', () => {
     const [W, H] = [size.width, size.height];
     const drawn = async (word) => {
       const { page } = await worldPage({ [RIG_WORD.key]: word });
-      const got = await page.evaluate(async (size) => {
+      const got = await page.evaluate(async ({ size, preset }) => {
         const s = window.showcase;
         s.setFormat({ width: size.width, height: size.height });
-        await s.loadTake({ preset: 'start', frames: 2, inputs: [] });
+        await s.loadTake({ preset, frames: 2, inputs: [] });
         await s.frame(0);
         return { state: s.state(), scene: s.info().scene, px: s.pixels() };
-      }, size);
+      }, { size, preset: START_PRESET });
       expect([got.px.width, got.px.height]).toEqual([W, H]);
       return { ...got, rgb: Buffer.from(got.px.base64, 'base64') };
     };
@@ -786,7 +787,7 @@ describe('the world on the page', () => {
     if (got.world.drawings.length > rigFolders.length) expect(got.scene.rigParts.length).toBeLessThan(got.scene.standInParts.length);
     expect(got.state.tick).toBe(30);
     expect(got.state.walker.head.p.length).toBe(3);
-    expect(got.state.preset).toBe('start');
+    expect(got.state.preset).toBe(START_PRESET);
   });
 
   test('a world that no folder draws says so and is empty; a world that one folder draws names it, and a visitor is shown it', async () => {
@@ -1163,6 +1164,8 @@ describe('the page in the headset emulator', () => {
     expect(await flat()).toEqual(flatBefore);
     await page.evaluate(() => window.showcase.leaveHeadset());
     expect((await page.evaluate(() => window.showcase.info())).world.device.inSession).toBe(false);
+    // And after the session the flat view draws as before it.
+    expect(await flat()).toEqual(flatBefore);
     expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
   });
 
@@ -1215,8 +1218,8 @@ describe('the page in the headset emulator', () => {
     const COUNTED = `${EMULATOR};(() => { const xr = navigator.xr; const real = xr.requestSession.bind(xr); window.sessionsAsked = 0; xr.requestSession = (...a) => { window.sessionsAsked += 1; return real(...a); }; })();`;
     const { page } = await openAt({ mode: 'live', tier: 'rough', scene: 'world' }, COUNTED, SIZE, 'light');
     const headset = async () => (await page.evaluate(() => window.showcase.info())).world.headset;
-    await waitOnPage(page, () => !document.getElementById('start').hidden);
-    expect(await page.evaluate(() => document.querySelectorAll('#start button').length)).toBe(1);
+    await waitOnPage(page, () => !document.getElementById('startPanel').hidden);
+    expect(await page.evaluate(() => document.querySelectorAll('#startPanel button').length)).toBe(1);
     // The panel is there and no session was asked for; nor is one after frames of the flat view.
     expect(await page.evaluate(() => window.sessionsAsked)).toBe(0);
     await waitOnPage(page, () => window.showcase.info().shown.frames >= 3);
@@ -1238,7 +1241,7 @@ describe('the page in the headset emulator', () => {
     // A browser with no WebXR: the panel stays away.
     const bare = await openAt({ mode: 'live', tier: 'rough', scene: 'world' }, 'delete Navigator.prototype.xr;', SIZE, 'light');
     await waitOnPage(bare.page, () => window.showcase.info().shown.frames >= 3);
-    expect(await bare.page.evaluate(() => document.getElementById('start').hidden)).toBe(true);
+    expect(await bare.page.evaluate(() => document.getElementById('startPanel').hidden)).toBe(true);
   });
 
   test('in a browser with no WebXR the page has no session to enter, and says s', async () => {
