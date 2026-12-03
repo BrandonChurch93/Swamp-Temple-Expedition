@@ -24,6 +24,7 @@ import { RIG_WORD, SMALL_RIG } from './small-world/small-world.ts';
 import { TURN_WORD, TURNS } from '../../src/capture/headset.ts';
 import { START_PRESET } from '../../src/capture/presets.ts';
 import { WORDS_OFF, WORDS_WORD } from '../../src/capture/interface.ts';
+import { MAKE_LOOK } from '../../src/core/look-hook.ts';
 import { SESSION_PASSES, SESSION_PASSES_LOOK } from '../../src/core/standins.ts';
 import { BOX } from './small-world/system.ts';
 
@@ -1752,8 +1753,15 @@ describe('the page in the headset emulator', () => {
     expect(moved.walker.grip.main).toBe(true);
     expect(moved.walker.grip.other).toBe(false);
     const info = await page.evaluate(() => window.showcase.info());
-    // The world as it ships is drawn into the session: the scene alone, with no pass after it.
-    expect(info.world.device).toMatchObject({ name: 'headset', used: true, inSession: true, drawnInto: true, passes: ['scene'] });
+    // The world as it ships is drawn into the session by what the site hands in. Where src/world/ hands in no look
+    // (the file the page finds it by is not there, or does not export the name), no look draws and the scene is drawn
+    // alone, with no pass after it. Where a look that draws is handed in, each eye is drawn by the look's own sample
+    // and the last pass with its grade, as the flat view is (the lead's ruling of 11:35 AM MT, Dec 3, 2026).
+    const lookFile = rootPath('src', 'world', 'index.ts');
+    const looked = existsSync(lookFile) && new RegExp(`\\bexport\\b[^;\\n]*\\b${MAKE_LOOK}\\b`).test(readFileSync(lookFile, 'utf8'));
+    if (!looked) expect(info.scene.lookDraws).toBe(false);
+    expect(info.world.device).toMatchObject({ name: 'headset', used: true, inSession: true, drawnInto: true });
+    expect(info.world.device.passes).toEqual(info.scene.lookDraws ? [...SESSION_PASSES_LOOK] : [...SESSION_PASSES]);
     // On the site as it ships a preset is built only where a folder hands in its floor; one that is not says why.
     expect(info.presets.length).toBeGreaterThan(0);
     for (const p of info.presets) expect(p.built ? p.why === undefined : typeof p.why === 'string' && p.why.length > 0).toBe(true);
@@ -1962,6 +1970,32 @@ describe('the page in the headset emulator', () => {
     }
     // The grade reaches the eye: the two skies differ, as the two flat views do.
     expect(skies[0]).not.toEqual(skies[1]);
+  });
+
+  test('an emulator run: an eye the device gives no size is not drawn: where one eye is laid over the whole layer and the other has no width, a look draws the one alone, and the page says nothing', async () => {
+    const { LOOK_WORD, LOOK_SEEN } = await import('./small-world/small-look.ts');
+    // The emulator as it starts shows one eye: the first over the whole layer, the second with no width. So does the
+    // site as it ships when a test enters a session on it without asking for two.
+    const { page, said } = await openAt({ mode: 'capture', tier: 'rough', scene: 'world', device: 'headset', [LOOK_WORD.draws]: '1' }, EMULATOR, SIZE, 'light');
+    await page.evaluate((eyeHeightM) => {
+      window.emulator.primaryInputMode = 'controller';
+      window.emulator.position.set(0, eyeHeightM, 0);
+    }, CONFIG.walk.eyeHeightM);
+    const before = await page.evaluate((seen) => ({ ...window[seen] }), LOOK_SEEN);
+    await page.evaluate(() => window.showcase.enterHeadset());
+    const got = await page.evaluate(() => window.showcase.headsetEyes());
+    const after = await page.evaluate((seen) => ({ ...window[seen] }), LOOK_SEEN);
+    expect(got.passes).toEqual([...SESSION_PASSES_LOOK]);
+    expect(got.eyes.length).toBe(2);
+    const sized = got.eyes.filter((eye) => eye.part[2] > 0 && eye.part[3] > 0);
+    expect(sized.length).toBe(1);
+    expect(sized[0].part).toEqual([0, 0, SIZE.width, SIZE.height]);
+    expect(sized[0].drawn).toBe(sized[0].pixels);
+    expect(sized[0].pixels).toBe(SIZE.width * SIZE.height);
+    // One sample of the look a frame: the eye that has a size, and no buffer of no size made for the other.
+    expect(after.frames - before.frames).toBeGreaterThanOrEqual(got.framesDrawn);
+    expect(after.samples - before.samples).toBe(after.frames - before.frames);
+    expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
   });
 
   test('an emulator run: a session the device ends by itself is over for the page too; the flat view draws as before, the ticks go on, and the page enters again', async () => {
