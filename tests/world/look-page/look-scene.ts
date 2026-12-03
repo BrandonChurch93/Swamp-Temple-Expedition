@@ -129,7 +129,7 @@ export function createTestScene(seed: number, _numbers: unknown): OutsideLook {
   const box = canopyBox(facts.covers, facts.directionToSun);
   const [sun, sky, , lantern] = facts.lightGroups;
   const scene = new OutsideLook({
-    seed, look, groups: { sun, sky, lantern }, directionToSun: facts.directionToSun, waterY: facts.waterY, covers: box,
+    seed, look, groups: { sun, sky, lantern }, directionToSun: facts.directionToSun, waterY: facts.waterY, covers: box, around: facts.around,
     roundSides: config.engine.standInRoundSidesCount, exposure: look.exposure.byArea[first.area],
   });
   // From a view's camera: the place of the carried light and of the rings on the water, by the tests' own numbers.

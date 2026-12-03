@@ -49,6 +49,8 @@ export function lookSampleFacts(): Record<string, unknown> {
     directionToSun: Object.values(layout.sun as Record<string, any>)[0].direction_to_sun,
     waterY: sampleArea.water_level_y,
     covers: { min, max },
+    // The box every area fills, the inside's too: the far trunks stand beyond it.
+    around: { min: [0, 1, 2].map((i) => Math.min(...layout.areas.map((a: any) => a.bounds.min[i]))), max: [0, 1, 2].map((i) => Math.max(...layout.areas.map((a: any) => a.bounds.max[i]))) },
     sampleUnit,
     views,
   };

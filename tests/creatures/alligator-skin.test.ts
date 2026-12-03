@@ -2,7 +2,8 @@
 // of built models takes them, each by its name with its turn in the frame of the bone it hangs on. Read as a binary
 // glTF holds nodes, the bones put every joint where the chain has it; no bone changes its length; every joint lies
 // as high as the rest pose afloat has it; the chain follows the line behind the nose and swings with the way
-// travelled; with no swing and no lift it is the file's rest; and an animal that sinks is lowered whole.
+// travelled; with no swing and no lift it is the file's rest; and an animal that sinks is lowered whole. The legs a
+// record names are laid back: each bone along the bone it hangs on, by the shortest way from its rest.
 // The skeleton of this test is made by code from the config and world/layout.json: the record of the built file
 // comes with the file. Each check is shown once failing on a broken copy of what it guards.
 import { describe, expect, it } from 'vitest';
@@ -11,7 +12,7 @@ import { makeWorld } from '../../src/walk/state.ts';
 import { systems } from '../../src/creatures/systems.ts';
 import { add, bodyTurn, dist, quatTimes, sub, turned } from '../../src/creatures/math.ts';
 import { alligatorNumbers, onLine, type AlligatorNumbers, type Animal } from '../../src/creatures/alligator/rig.ts';
-import { skinOf, spineLengthM, type SkinPose, type SpineRecord } from '../../src/creatures/alligator/skin.ts';
+import { laidAlong, skinOf, spineLengthM, type Leg, type SkinPose, type SpineRecord } from '../../src/creatures/alligator/skin.ts';
 import { sources } from './hall.ts';
 
 const world = makeWorld(sources, systems);
@@ -29,6 +30,9 @@ const CROSS_01 = 0.2;
  * A chain of stiff bones cuts the corners of a line: the most found on the three lines is under a quarter of a bone.
  */
 const OFF_LINE_01 = 0.3;
+/** How a leg of this test stands at rest, in degrees: its upper part rolled out to a side from the bone it hangs on, its lower part pitched from the upper: the test's own. */
+const LEG_OUT_DEG = 70;
+const LEG_BENT_DEG = 55;
 /** The turn at rest of the first bone of a chain as Blender writes it into a binary glTF: its own +y along the body's +z, its own +z up. */
 const FIRST: Quat = [0, Math.SQRT1_2, Math.SQRT1_2, 0];
 const NONE: Quat = [0, 0, 0, 1];
@@ -174,6 +178,34 @@ describe('the alligator\'s skeleton at a tick', () => {
     expect(JSON.stringify(under.bones)).toBe(JSON.stringify(up.bones));
     // Broken: an animal further along is not the same bones.
     expect(JSON.stringify(skinOf({ ...afloat, alongM: afloat.alongM + n.waveLengthM / 4 }, n, AFLOAT).bones)).not.toBe(JSON.stringify(up.bones));
+  });
+
+  it('lays the legs back: each bone of a leg along the bone it hangs on, by the shortest way from its rest, and a body with no legs named has none set', () => {
+    const animal = animals[0];
+    const along: Vec3 = [0, 1, 0];
+    // A leg of this test: an upper part that stands out to a side and a little back, a lower part bent down from it.
+    const leg: Leg = { on: AFLOAT.spine[1].name, bones: [{ name: 'limb-upper', q: bodyTurn(0, 0, LEG_OUT_DEG) }, { name: 'limb-lower', q: bodyTurn(0, LEG_BENT_DEG, 0) }] };
+    const skin = skinOf(animal, n, { ...AFLOAT, legs: [leg] });
+    for (const bone of leg.bones) {
+      // In the frame of the bone it hangs on, that bone runs along +y: so does the bone laid along it.
+      expect(dist(turned(skin.bones[bone.name].q, along), along)).toBeLessThan(EXACT_M);
+      expect(skin.bones[bone.name].p).toBeUndefined();
+      // The shortest way: the turn from rest is about an axis square to both ways, and no wider than the angle between them.
+      const way = turned([bone.q[0], bone.q[1], bone.q[2], bone.q[3]], along);
+      const from = quatTimes(skin.bones[bone.name].q, [-bone.q[0], -bone.q[1], -bone.q[2], bone.q[3]]);
+      expect(Math.abs(from[1])).toBeLessThan(TURN);
+      expect(2 * Math.acos(Math.min(1, Math.abs(from[3])))).toBeCloseTo(Math.acos(way[1]), 9);
+    }
+    expect(Object.keys(skin.bones).sort()).toEqual([...AFLOAT.spine.map((bone) => bone.name), ...leg.bones.map((bone) => bone.name)].sort());
+    expect(Object.keys(skinOf(animal, n, AFLOAT).bones).sort()).toEqual(AFLOAT.spine.map((bone) => bone.name).sort());
+    // Broken: a leg left at the file's rest does not lie along the bone it hangs on.
+    expect(dist(turned([leg.bones[0].q[0], leg.bones[0].q[1], leg.bones[0].q[2], leg.bones[0].q[3]], along), along)).toBeGreaterThan(EXACT_M);
+    // What it cannot stand on is said.
+    expect(() => laidAlong({ name: 'limb-upper', q: bodyTurn(0, 0, 180) })).toThrow(/straight against the bone it hangs on/);
+    expect(() => skinOf(animal, n, { ...AFLOAT, legs: [{ ...leg, on: 'wing' }] })).toThrow(/which is no bone of the spine/);
+    expect(() => skinOf(animal, n, { ...AFLOAT, legs: [{ ...leg, bones: [{ ...leg.bones[0], name: 'limb.upper' }] }] })).toThrow(/has a name the page's drawer does not keep/);
+    expect(() => skinOf(animal, n, { ...AFLOAT, legs: [leg, leg] })).toThrow(/two bones have the name/);
+    expect(() => skinOf(animal, n, { ...AFLOAT, legs: [{ ...leg, bones: [{ ...leg.bones[0], name: AFLOAT.spine[0].name }] }] })).toThrow(/two bones have the name/);
   });
 
   it('says what is wrong with a record it cannot stand on', () => {

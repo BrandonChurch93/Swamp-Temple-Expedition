@@ -13,7 +13,7 @@ import type { FrameRenderer, GradeNumbers, SampleContext } from '../core/rendere
 import type { WorldPicture } from '../core/standins.ts';
 import { configPaths } from './config-paths.ts';
 import { readLook, type Triple } from './look.ts';
-import { Sheets, type SheetLoader } from './maps.ts';
+import { Sheets, pageSheets, type SheetLoader } from './maps.ts';
 import { LIGHT_VIEW, OutsideLook } from './outside.ts';
 
 /** What the page hands the look at its start. */
@@ -96,12 +96,38 @@ function sunOf(layout: unknown): Triple {
   return sun.direction_to_sun;
 }
 
+/** A path of ./config-paths.ts that names the table of a unit's built models: `units.<unit>.build.models`. */
+const UNIT_TABLE = /^units\.[^.]+\.build\.models$/;
+
+/**
+ * The tables the units name for their built models: each path of ./config-paths.ts of the kind
+ * `units.<unit>.build.models`, read from the config. A unit whose path is not named there is read by the look
+ * file's own table name (./maps.ts).
+ */
+export function unitTablesOf(config: Record<string, unknown>, paths: readonly string[] = configPaths): string[] {
+  return paths.filter((path) => UNIT_TABLE.test(path)).map((path) => {
+    const table = path.split('.').reduce<unknown>((at, key) => (isRecord(at) ? at[key] : undefined), config);
+    if (typeof table !== 'string') throw new Error(`\`${path}\` of the config is no path of a table of models.`);
+    return table;
+  });
+}
+
+/**
+ * The loader of the page the look stands on: tables and sheets from the folder of the page's own address. Null
+ * where it stands on no page (a test, the build).
+ */
+export function sheetsOfThePage(): SheetLoader | null {
+  const page = (globalThis as { location?: { href?: unknown } }).location;
+  return typeof page?.href === 'string' && typeof fetch === 'function' ? pageSheets(new URL('.', page.href).href) : null;
+}
+
 /**
  * The look of the world. `sheetLoader` is how the makers' sheets beside the models are read (./maps.ts); where
- * it is left out, as the page leaves it out today, no sheet is bound and every surface is the look's own made
- * grain: the page must await `settled()` before it draws, and does not yet.
+ * it is left out it is the page's own (`sheetsOfThePage`), and where the look stands on no page (a test, the
+ * build) no sheet is bound and every surface is the look's own made grain. The drawer awaits `settled()` before
+ * it draws, so a frame never shows a surface before its sheets.
  */
-export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = null): LookOut {
+export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = sheetsOfThePage()): LookOut {
   if (facts.lookFile === null) throw new Error('The look file that `look.file` of config/showcase.json names is not there: the look has no numbers.');
   const seed = configAt(facts.config, 'seed');
   const groups = configAt(facts.config, 'look.lightGroups');
@@ -115,12 +141,17 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = n
   // The sun's shadow map covers every area of the outside.
   const at = (i: number, pick: (...n: number[]) => number, side: 'min' | 'max') => pick(...outsideAreas.map((a) => a.bounds[side][i]));
   const covers: Box = { min: [at(0, Math.min, 'min'), at(1, Math.min, 'min'), at(2, Math.min, 'min')], max: [at(0, Math.max, 'max'), at(1, Math.max, 'max'), at(2, Math.max, 'max')] };
+  // The far trunks stand beyond the box that every area fills, the inside's too.
+  const every = (i: number, pick: (...n: number[]) => number, side: 'min' | 'max') => pick(...areas.map((a) => a.bounds[side][i]));
+  const around: Box = { min: [every(0, Math.min, 'min'), every(1, Math.min, 'min'), every(2, Math.min, 'min')], max: [every(0, Math.max, 'max'), every(1, Math.max, 'max'), every(2, Math.max, 'max')] };
   const directionToSun = sunOf(facts.layout);
   // The groups the outside draws are found by their place in the config's list, as ./look.ts finds them.
   const [sun, sky, , lantern] = groups as string[];
-  const outside = new OutsideLook({ seed, look, groups: { sun, sky, lantern }, directionToSun, waterY: wet.waterY, covers, roundSides, exposure: look.exposure.byArea[wet.id] });
+  const outside = new OutsideLook({ seed, look, groups: { sun, sky, lantern }, directionToSun, waterY: wet.waterY, covers, around, roundSides, exposure: look.exposure.byArea[wet.id] });
   outside.shadowWithSample = true;
-  const sheets = sheetLoader ? new Sheets(sheetLoader, look.surfaces.sheets) : null;
+  // The units' tables are read from the config whether or not sheets are bound, so that a cut that lacks one says so.
+  const unitTables = unitTablesOf(facts.config);
+  const sheets = sheetLoader ? new Sheets(sheetLoader, look.surfaces.sheets, unitTables) : null;
 
   let area: AreaIn | null = null;
   let thingsKey = '';
