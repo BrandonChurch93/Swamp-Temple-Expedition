@@ -1766,6 +1766,8 @@
         "waveReachMNote": "How far the tip of the tail swings to a side in the wave, in metres; the pieces before it swing less, the nose not at all. The build's starting number (addendum 005, rule 23), free to tune.",
         "eyeM": 0.09,
         "eyeMNote": "The size of the grey box of one eye bump on the head, in metres. The build's starting number (addendum 005, rule 23), free to tune.",
+        "model": "models/alligator/alligator.glb",
+        "modelNote": "The file of the alligator's built body, as a path under the folder the build copies into the site: a body in parts on pivots, written by a Blender script on its bake branch (src/creatures/alligator/model.json is its record). A text, not a number; it stands here, as a key of its own with its note, the way the build's starting number (addendum 005, rule 23) does, so that no code names the file.",
         "underAfterPassM": 1.5,
         "underAfterPassMNote": "How far past the broken end of the boardwalk it glides before it starts to slide under, in metres. The build's starting number (addendum 005, rule 23), free to tune.",
         "underDepthM": 0.8,

@@ -8,6 +8,10 @@ export interface ModelRecord {
   sha256: string;
   bytes: number;
   piece: string;
+  /** The start of the name of a node that is a part of a leg: the legs stand out beyond the solid's width. */
+  limb: string;
+  /** Every node of the file: its name, the node it rides (null: a piece of the spine) and its pivot in the body's frame. */
+  nodes: { name: string; rides: string | null; pivot: number[] }[];
   material: string;
   script: { branch: string; commit: string; path: string };
   command: string[];
@@ -90,9 +94,11 @@ function rowsOf(json: Gltf, bin: Uint8Array, index: number): number[][] {
 /**
  * What is wrong with a built body in parts, held against its record and its bar: an empty list where nothing is.
  * The file is the bytes its record names; it lies in its unit's folder and under the size of a shipped file; it holds
- * one node for each piece, by name, flat and without a skeleton, each on its pivot on the spine; each node is one
- * mesh of the one material, with normals and with UVs inside the square; and the whole lies inside its solid and
- * spans its length.
+ * one node for each piece of the spine, by name, each on its pivot on the spine, and every other node its record
+ * names (the lower jaw, the parts of the legs), each on the pivot the record keeps and riding a piece of the spine;
+ * the nodes are a flat list without a skeleton; each node is one mesh of the one material, with normals and with
+ * UVs inside the square; and the whole lies inside its solid and spans its length, but for the legs, which stand
+ * out beyond its width.
  */
 export function modelFaults(bytes: Uint8Array, record: ModelRecord, bar: ModelBar): string[] {
   const faults: string[] = [];
@@ -111,37 +117,48 @@ export function modelFaults(bytes: Uint8Array, record: ModelRecord, bar: ModelBa
   const [wide, tall, long] = bar.size;
   const low = [Infinity, Infinity, Infinity];
   const high = [-Infinity, -Infinity, -Infinity];
-  for (let k = 0; k < bar.count; k++) {
-    const name = `${record.piece}${k}`;
+  const spine = Array.from({ length: bar.count }, (_, k) => `${record.piece}${k}`);
+  const rows = [
+    ...spine.map((name, k) => ({ label: `piece ${k}`, name, want: [0, 0, -long / 2 + ((k + 1 / 2) * long) / bar.count], limb: false })),
+    ...record.nodes.filter((row) => !spine.includes(row.name)).map((row) => ({ label: `node ${row.name}`, name: row.name, want: row.pivot, limb: row.name.startsWith(record.limb) })),
+  ];
+  // The record's own table: the pieces of the spine ride nothing and stand on the spine; every other node rides one of them.
+  spine.forEach((name, k) => {
+    const row = record.nodes.find((r) => r.name === name);
+    if (row && (row.rides !== null || row.pivot.some((v, i) => Math.abs(v - rows[k].want[i]) > NEAR_M))) faults.push(`the record: piece ${k} rides ${row.rides} at ${row.pivot.join(', ')}; a piece of the spine rides nothing and stands on the spine.`);
+    if (!row) faults.push(`the record: it names no node ${name}.`);
+  });
+  for (const row of record.nodes) if (!spine.includes(row.name) && !spine.includes(row.rides ?? '')) faults.push(`the record: the node ${row.name} rides ${row.rides}, which is no piece of the spine.`);
+  for (const { label, name, want, limb } of rows) {
+    const k = label;
     const found = nodes.filter((node) => node.name === name);
-    if (found.length !== 1) { faults.push(`piece ${k}: ${found.length} nodes are named ${name}.`); continue; }
+    if (found.length !== 1) { faults.push(`${label}: ${found.length} nodes are named ${name}.`); continue; }
     const node = found[0];
-    if ((node.children ?? []).length > 0) faults.push(`piece ${k}: the node has children; the pieces are a flat list.`);
+    if ((node.children ?? []).length > 0) faults.push(`${label}: the node has children; the pieces are a flat list.`);
     const turn = node.rotation ?? [0, 0, 0, 1];
-    if (Math.abs(Math.abs(turn[3]) - 1) > NEAR_TURN || (node.scale ?? [1, 1, 1]).some((s) => Math.abs(s - 1) > NEAR_TURN)) faults.push(`piece ${k}: the node is turned or scaled in the file.`);
+    if (Math.abs(Math.abs(turn[3]) - 1) > NEAR_TURN || (node.scale ?? [1, 1, 1]).some((s) => Math.abs(s - 1) > NEAR_TURN)) faults.push(`${k}: the node is turned or scaled in the file.`);
     const pivot = node.translation ?? [0, 0, 0];
-    const want = [0, 0, -long / 2 + ((k + 1 / 2) * long) / bar.count];
-    if (pivot.some((v, i) => Math.abs(v - want[i]) > NEAR_M)) faults.push(`piece ${k}: its pivot is at ${pivot.map((v) => v.toFixed(3)).join(', ')}, the middle of the piece on the spine is ${want.map((v) => v.toFixed(3)).join(', ')}.`);
+    if (pivot.some((v, i) => Math.abs(v - want[i]) > NEAR_M)) faults.push(`${k}: its pivot is at ${pivot.map((v) => v.toFixed(3)).join(', ')}, its place by the spine and the record is ${want.map((v) => v.toFixed(3)).join(', ')}.`);
     const mesh = node.mesh === undefined ? undefined : json.meshes?.[node.mesh];
-    if (!mesh) { faults.push(`piece ${k}: the node holds no mesh.`); continue; }
-    if (mesh.primitives.length !== 1) faults.push(`piece ${k}: its mesh has ${mesh.primitives.length} materials; a material name a mesh.`);
+    if (!mesh) { faults.push(`${k}: the node holds no mesh.`); continue; }
+    if (mesh.primitives.length !== 1) faults.push(`${k}: its mesh has ${mesh.primitives.length} materials; a material name a mesh.`);
     for (const prim of mesh.primitives) {
       const material = prim.material === undefined ? undefined : json.materials?.[prim.material]?.name;
-      if (material !== record.material) faults.push(`piece ${k}: its material is named ${material}, not ${record.material}.`);
-      if (prim.attributes.NORMAL === undefined) faults.push(`piece ${k}: no normals.`);
+      if (material !== record.material) faults.push(`${k}: its material is named ${material}, not ${record.material}.`);
+      if (prim.attributes.NORMAL === undefined) faults.push(`${k}: no normals.`);
       const points = prim.attributes.POSITION === undefined ? [] : rowsOf(json, bin, prim.attributes.POSITION);
-      if (points.length === 0) faults.push(`piece ${k}: no points.`);
-      for (const p of points) for (let i = 0; i < 3; i++) { low[i] = Math.min(low[i], p[i] + pivot[i]); high[i] = Math.max(high[i], p[i] + pivot[i]); }
+      if (points.length === 0) faults.push(`${k}: no points.`);
+      for (const p of points) for (let i = limb ? 1 : 0; i < 3; i++) { low[i] = Math.min(low[i], p[i] + pivot[i]); high[i] = Math.max(high[i], p[i] + pivot[i]); }
       const uvs = prim.attributes.TEXCOORD_0 === undefined ? [] : rowsOf(json, bin, prim.attributes.TEXCOORD_0);
-      if (uvs.length !== points.length || uvs.length === 0) { faults.push(`piece ${k}: no UVs for its points: a skin cannot be put on.`); continue; }
-      if (uvs.some((uv) => uv.some((v) => !(v >= -NEAR_M && v <= 1 + NEAR_M)))) faults.push(`piece ${k}: a UV lies outside the square.`);
+      if (uvs.length !== points.length || uvs.length === 0) { faults.push(`${k}: no UVs for its points: a skin cannot be put on.`); continue; }
+      if (uvs.some((uv) => uv.some((v) => !(v >= -NEAR_M && v <= 1 + NEAR_M)))) faults.push(`${k}: a UV lies outside the square.`);
       const us = uvs.map((uv) => uv[0]);
       const vs = uvs.map((uv) => uv[1]);
-      if (!(Math.max(...us) - Math.min(...us) > NEAR_M) || !(Math.max(...vs) - Math.min(...vs) > NEAR_M)) faults.push(`piece ${k}: its UVs lie on one point or one line.`);
+      if (!(Math.max(...us) - Math.min(...us) > NEAR_M) || !(Math.max(...vs) - Math.min(...vs) > NEAR_M)) faults.push(`${k}: its UVs lie on one point or one line.`);
     }
   }
   const named = nodes.filter((node) => node.mesh !== undefined).length;
-  if (named !== bar.count) faults.push(`the pieces: ${named} nodes hold a mesh, the body has ${bar.count} pieces.`);
+  if (named !== rows.length) faults.push(`the nodes: ${named} nodes of the file hold a mesh, the body has ${bar.count} pieces of the spine and its record ${rows.length - bar.count} more.`);
   if (high[0] !== -Infinity) {
     const half = [wide / 2, tall / 2, long / 2];
     for (let i = 0; i < 3; i++) if (low[i] < -half[i] - NEAR_M || high[i] > half[i] + NEAR_M) faults.push(`the solid: the body runs from ${low[i].toFixed(3)} to ${high[i].toFixed(3)} m on axis ${i}, the solid of world/layout.json from ${(-half[i]).toFixed(3)} to ${half[i].toFixed(3)}.`);
