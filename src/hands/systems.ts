@@ -89,7 +89,7 @@ const hands: System<HandsSlot> = {
       }
       if (tick.letGo[hand] && held !== null && !slot.things[held].loose) slot = open(slot, hand, tick);
     }
-    return settle(tick.world, slot, tick.walker, tick.table(), false);
+    return settle(tick.world, slot, tick.walker, tick.table(), false, true);
   },
   moving(slot, _tick, world): Moving {
     const shapes: Moving['shapes'] = [];

@@ -160,6 +160,12 @@ describe('the words for a thing that was let go', () => {
     expect(first.at).toEqual(wordsPlace(numbers, lies, from, false).p);
     expect(Math.hypot((first.at as Vec3)[0] - from[0], (first.at as Vec3)[2] - from[2])).toBeCloseTo(numbers.readDistanceM, 9);
     expect((first.at as Vec3)[1]).toBe(eyeY);
+    // Asked again within the same tick, they count no time.
+    for (let i = 0; i < 3; i += 1) {
+      const again = wordsOf(w.world, w.table, w.hands.things, from, before, far, true);
+      expect(again.far).toEqual(far);
+      expect((again.messages.find((m) => m.id === `${id}.far`) as Message).at).toEqual(first.at);
+    }
     // They show for hands.build.wordsFarSeconds, in the world where they first showed, however the walker moves.
     const ticks = Math.round(buildOf(w.world).wordsFarSeconds / w.world.tickSeconds);
     for (let i = 1; i < ticks; i += 1) {
