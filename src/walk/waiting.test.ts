@@ -10,9 +10,11 @@
 // path of the last area, he is set back at every one of its points.
 import { describe, expect, it } from 'vitest';
 import { resolve } from 'node:path';
-import type { World } from './contract.ts';
+import type { World, WorldState } from './contract.ts';
+import { awayFrom, moveToward } from './drive.ts';
+import { topOf } from './geometry.ts';
 import { readWalkSources } from './sources-node.ts';
-import { makeState, makeWorld, setBackPresets, stepState, stillInputs } from './state.ts';
+import { makeState, makeWorld, movingOf, setBackPresets, stepState, stillInputs } from './state.ts';
 import { gatherSystems } from './systems.ts';
 
 const sources = readWalkSources(resolve(__dirname, '..', '..'));
@@ -60,5 +62,67 @@ describe('a walker who waits on the way out', () => {
     const alone = makeWorld(sources, []);
     const bound = boundTicks();
     for (const p of points) expect(caughtAt(alone, p.name, p.row.id, bound), p.row.to).toBe(-1);
+  });
+});
+
+// The lead's ruling of Dec 3, 2026, 10:04 AM MT: the water of the way out never falls, it rises or holds; in a room
+// its ceiling is walk.build.escapeWaterHeldBelowEyesM under the eyes he will have on the lowest floor of the way out
+// still ahead of him in that room. So he wades down a flight into deeper water, and a walker who keeps moving keeps
+// that much over it. The rule is ./timing.ts (waterNext); the room's owner hands the eyes ahead in. This test holds
+// the site to it in the first room: he waits at the altar as long as the water is still under that ceiling, then
+// keeps going along the layout's path, down the steps, to the point of the next room.
+describe('a walker who waited at the altar and then keeps going down the steps', () => {
+  const below = cfg.walk.build.escapeWaterHeldBelowEyesM;
+  const way = sources.layout.areas.filter((a) => a.unit === out.unit).flatMap((a) => a.path.map((s) => s.p));
+  const at = (p: number[]): number => way.findIndex((w) => w.every((v, k) => v === p[k]));
+  /** The room's stretch of the way: from its own point to the point of the next room, both stops of the layout's path. */
+  const stretch = points.length > 1 ? way.slice(at(points[0].row.point), at(points[1].row.point) + 1) : [];
+  /** The top of the water the systems move, as it stands in a state: the water of the way out. */
+  const surfaceOf = (world: World, state: WorldState): number => Math.max(...movingOf(world, state).flatMap((m) => m.moving.waters.map((w) => topOf(w.shape))));
+
+  /** What the walk through the room shows: how long he waited, and tick by tick as he goes the water's top and his eyes. */
+  function waitsAndGoes(world: World): { waited: number; reached: boolean; setBacks: string[]; surface: number[]; eyes: number[] } {
+    const still = stillInputs(world);
+    const bound = boundTicks();
+    const lowest = Math.min(...stretch.map((p) => p[1]));
+    const ceiling = lowest + still.head.p[1] - below;
+    let state = makeState(world, seed, points[0].name);
+    // He waits while the water, one tick on, still stands under the ceiling of the room's lowest floor.
+    let waited = 0;
+    for (; waited < bound; waited += 1) {
+      const next = stepState(world, state, still).state;
+      if (!(surfaceOf(world, next) < ceiling)) break;
+      state = next;
+    }
+    const shown = { waited, reached: false, setBacks: [] as string[], surface: [surfaceOf(world, state)], eyes: [state.walker.head.p[1]] };
+    if (waited >= bound) return shown;
+    for (const stop of stretch.slice(1)) {
+      for (let n = 0; n < bound && awayFrom(state, [stop[0], stop[2]]) > 1e-6; n += 1) {
+        const stepped = stepState(world, state, { ...still, move: moveToward(world, state, still, [stop[0], stop[2]]) });
+        state = stepped.state;
+        shown.setBacks.push(...stepped.events.flatMap((e) => (e.kind === 'setBack' ? [e.id] : [])));
+        shown.surface.push(surfaceOf(world, state));
+        shown.eyes.push(state.walker.head.p[1]);
+      }
+    }
+    const end = stretch[stretch.length - 1];
+    shown.reached = awayFrom(state, [end[0], end[2]]) <= 1e-6;
+    return shown;
+  }
+
+  it('the first room of the way out has a stretch of the layout\'s path that goes down: its lowest floor lies under the floor of its point', () => {
+    expect(stretch.length).toBeGreaterThan(1);
+    expect(Math.min(...stretch.map((p) => p[1]))).toBeLessThan(stretch[0][1] - below);
+  });
+
+  it('is not set back on the site; the water never falls; and his eyes stay walk.build.escapeWaterHeldBelowEyesM or more over it all the way to the next room\'s point', { timeout: 300000 }, () => {
+    const shown = waitsAndGoes(site);
+    // The water rises while he waits, up to the ceiling: he has waited, and not for the whole bound.
+    expect(shown.waited).toBeGreaterThan(0);
+    expect(shown.waited).toBeLessThan(boundTicks());
+    expect(shown.reached).toBe(true);
+    expect(shown.setBacks).toEqual([]);
+    expect(shown.surface.filter((y, i) => i > 0 && y < shown.surface[i - 1]).length, 'ticks in which the water fell').toBe(0);
+    expect(Math.min(...shown.eyes.map((e, i) => e - shown.surface[i]))).toBeGreaterThanOrEqual(below - 1e-9);
   });
 });

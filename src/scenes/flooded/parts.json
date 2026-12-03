@@ -472,7 +472,7 @@
     {
       "id": "flooded.carved-head-on-the-back-wall-left-ring",
       "name": "Carved head on the back wall, left (ring)",
-      "method": "Scenery from the pictures",
+      "method": "Hero things",
       "state": "stand-in",
       "madeOf": {
         "by": "stand-in",
@@ -496,7 +496,7 @@
     {
       "id": "flooded.carved-head-on-the-back-wall-right-ring",
       "name": "Carved head on the back wall, right (ring)",
-      "method": "Scenery from the pictures",
+      "method": "Hero things",
       "state": "stand-in",
       "madeOf": {
         "by": "stand-in",
@@ -508,7 +508,7 @@
     {
       "id": "flooded.carved-head-on-the-right-wall-far-ring-half-in-the-water",
       "name": "Carved head on the right wall, far (ring half in the water)",
-      "method": "Scenery from the pictures",
+      "method": "Hero things",
       "state": "stand-in",
       "madeOf": {
         "by": "stand-in",
@@ -532,7 +532,7 @@
     {
       "id": "flooded.ring-head-under-the-surface-in-the-pool",
       "name": "Ring head under the surface, in the pool",
-      "method": "Scenery from the pictures",
+      "method": "Hero things",
       "state": "stand-in",
       "madeOf": {
         "by": "stand-in",
@@ -544,7 +544,7 @@
     {
       "id": "flooded.ring-back-wall-left-head",
       "name": "Ring, back wall left head",
-      "method": "Hero things",
+      "method": "The hands and the tools",
       "state": "stand-in",
       "madeOf": {
         "by": "stand-in",
@@ -556,7 +556,7 @@
     {
       "id": "flooded.ring-back-wall-right-head",
       "name": "Ring, back wall right head",
-      "method": "Hero things",
+      "method": "The hands and the tools",
       "state": "stand-in",
       "madeOf": {
         "by": "stand-in",
@@ -568,7 +568,7 @@
     {
       "id": "flooded.ring-right-wall-far-head-half-in-the-water",
       "name": "Ring, right wall far head (half in the water)",
-      "method": "Hero things",
+      "method": "The hands and the tools",
       "state": "stand-in",
       "madeOf": {
         "by": "stand-in",
@@ -580,7 +580,7 @@
     {
       "id": "flooded.ring-under-the-surface",
       "name": "Ring under the surface",
-      "method": "Hero things",
+      "method": "The hands and the tools",
       "state": "stand-in",
       "madeOf": {
         "by": "stand-in",
