@@ -36,7 +36,7 @@ export function readCommit() {
  * every file under src/, each over the files' paths and bytes in the order of their names. They say
  * which code ran even where the working copy differs from its commit.
  */
-export function readCodeHashes(root = ROOT) {
+export function readCodeHashes(root = ROOT, folders = ['tools', 'src']) {
   const walk = (dir) => (existsSync(join(root, dir)) ? readdirSync(join(root, dir), { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(`${dir}/${e.name}`) : [`${dir}/${e.name}`])) : []);
   const hashOf = (dir) => {
     const files = walk(dir).sort();
@@ -45,7 +45,17 @@ export function readCodeHashes(root = ROOT) {
     for (const file of files) { hash.update(file); hash.update('\0'); hash.update(readFileSync(join(root, file))); hash.update('\0'); }
     return { files: files.length, sha256: hash.digest('hex') };
   };
-  return { tools: hashOf('tools'), src: hashOf('src') };
+  return Object.fromEntries(folders.map((folder) => [folder, hashOf(folder)]));
+}
+
+/**
+ * The working copy a tool ran from: its commit, whether tracked files differ from it, and the hash over tools/.
+ * A tool that draws the built page writes this beside the page's own hashes (recordOf's `code`, which name the
+ * commit the page was built from): the two differ where the site was built before a tool was changed.
+ */
+export function readToolState(root = ROOT) {
+  const { commit, changed } = readCommit();
+  return { commit, changed, tools: readCodeHashes(root, ['tools']).tools };
 }
 
 /** The free room on the disk a folder lies on, in GB. Null where the system does not tell. */

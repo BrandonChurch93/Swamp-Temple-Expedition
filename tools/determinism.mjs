@@ -12,6 +12,7 @@ import { relative, resolve } from 'node:path';
 import { readConfig, readFlags, rootPath } from './lib/config.mjs';
 import { drawFrame, loadTake, openShowcase, recordOf, sha256, standInTake, writeOut } from './lib/capture.mjs';
 import { mayKeep, mayRecord } from './lib/preset-core.mjs';
+import { readToolState } from './lib/record.mjs';
 
 async function main() {
   const { flags } = readFlags();
@@ -40,7 +41,7 @@ async function main() {
   {
     const session = await openShowcase({ mode: 'capture', width, height, tier });
     try {
-      record = recordOf(session, {});
+      record = recordOf(session, { drawnBy: readToolState() });
       const loaded = await mayRecord(session, await loadTake(session, take), { given });
       takeIds.push(loaded.id);
       for (const index of frames) {

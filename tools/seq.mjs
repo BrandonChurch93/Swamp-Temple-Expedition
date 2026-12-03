@@ -34,7 +34,7 @@ import { HandsAtHead, mayKeep, mayRecord } from './lib/preset-core.mjs';
 import { roughCutNumbers } from './lib/animatic-core.mjs';
 import { measureFilm } from './lib/animatic-page.mjs';
 import { previewName } from './lib/cut-core.mjs';
-import { sha256OfFile } from './lib/record.mjs';
+import { readToolState, sha256OfFile } from './lib/record.mjs';
 import { blockoutPlan, encodeArgs, frameName, routeAreas, runOf, seqSettings, takeFaults, takeFormatOf, walkTakeOf, worldFaults } from './lib/seq-core.mjs';
 
 // The address that asks the page for the world: the frame interface's own words (src/capture/interface.ts),
@@ -148,7 +148,7 @@ async function main() {
         drawSeconds += drawn.seconds; place += 1;
       }
     }
-    record = recordOf(session, { tool: 'seq', tier, width: settings.width, height: settings.height, fps: settings.fps });
+    record = recordOf(session, { tool: 'seq', drawnBy: readToolState(), tier, width: settings.width, height: settings.height, fps: settings.fps });
   } catch (error) {
     // A take that was refused, by the page or at the door, leaves no folder of frames behind it, not even an empty one.
     // A take that brings a hand to the head at a later frame leaves none of the frames written before it.

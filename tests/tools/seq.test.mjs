@@ -4,6 +4,7 @@ import { spawnSync } from 'node:child_process';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import { readConfig, rootPath } from '../../tools/lib/config.mjs';
+import { readToolState } from '../../tools/lib/record.mjs';
 import { roughCutNumbers } from '../../tools/lib/animatic-core.mjs';
 import { previewName } from '../../tools/lib/cut-core.mjs';
 import { blockoutPlan, encodeArgs, frameName, routeAreas, runOf, seqSettings, sharedFrames, takeFaults, takeFormatOf, walkTakeOf, worldFaults } from '../../tools/lib/seq-core.mjs';
@@ -274,6 +275,8 @@ describe('npm run seq -- --blockout --walk <file> --check, on the built page', (
       const record = JSON.parse(readFileSync(join(folder, 'record.json'), 'utf8'));
       expect(record.check).toMatch(/no frame and no preview was written/);
       expect(record.framesDrawn).toBe(1);
+      // The record names the tool's own working copy beside the page's build.
+      expect(record.drawnBy).toEqual(readToolState());
       expect(record.walk.notEntered).toEqual(areas.slice(1).map((a) => a.unit));
     } else {
       // No floor under the start on this tree: one line of why, and no record of a check that was not made.

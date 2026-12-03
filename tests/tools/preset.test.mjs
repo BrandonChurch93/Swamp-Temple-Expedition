@@ -7,6 +7,7 @@ import { spawnSync } from 'node:child_process';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import { readConfig, rootPath } from '../../tools/lib/config.mjs';
+import { readToolState } from '../../tools/lib/record.mjs';
 import { HandsAtHead, NO_LINE, PresetNotBuilt, handsAnswer, mayKeep, mayRecord, presetAnswer } from '../../tools/lib/preset-core.mjs';
 
 const config = readConfig();
@@ -245,6 +246,8 @@ describe('npm run still, on the built page', () => {
       const kept = JSON.parse(readFileSync(record, 'utf8'));
       expect(kept.take).toMatchObject({ preset: 'start', presetBuilt: true, presetLacks: null });
       expect(kept.world).toMatchObject({ preset: 'start', presetBuilt: true });
+      // The record names the tool's own working copy beside the page's build.
+      expect(kept.drawnBy).toEqual(readToolState());
       expect(existsSync(out)).toBe(true);
     } else {
       // Either the preset is not built, or it is and a hand stands at the head: one line of which, and no file.
