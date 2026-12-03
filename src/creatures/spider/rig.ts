@@ -146,6 +146,8 @@ export interface SpiderNumbers {
   fangWorkDeg: number;
   fangWorkTicks: number;
   fangWorkApart01: number;
+  /** How far a raised leg swings past its place in a rear or a cower, as a share of its way there. */
+  followOver01: number;
   /** For each leg: how many ticks after the body it starts into a change of pose. */
   legLagTicks: number[];
   /** The table's own names for what starts each action. */
@@ -275,6 +277,7 @@ export function spiderNumbers(world: World): SpiderNumbers {
     fangWorkDeg: n('fangWorkDegrees'),
     fangWorkTicks: n('fangWorkSeconds') * config.clock.tickHz,
     fangWorkApart01: n('fangWorkApart01'),
+    followOver01: n('followOver01'),
     legLagTicks: numbersOf(b, SPIDER, 'legLagSeconds', SIDES * PAIRS).map((seconds) => Math.round(seconds * config.clock.tickHz)),
     states: { webs: stateOf(SPIDER_DOES.drops), rears: stateOf(SPIDER_DOES.rears), opening: stepBack.to, fallen: stateOf(SPIDER_DOES.falls) },
     hit: { act: hitAct.id, verb: hitAct.verb, thing: hitAct.thing ?? fail('the hit names no thing.'), tools: hitAct.needs?.inHand ?? [] },
@@ -285,6 +288,7 @@ export function spiderNumbers(world: World): SpiderNumbers {
   if (numbers.tremorTicks.some((ticks) => !(ticks > 0)) || !(numbers.fangWorkTicks > 0)) fail('creatures.spider.build: a swing of the shake and of the fangs is to be longer than nothing.');
   // A leg that lags the body has come to the far end of the strike before the strike turns back, and hangs let down before it lands.
   if (numbers.legLagTicks.some((lag) => lag < 0 || lag > numbers.strikeHoldTicks || lag >= numbers.dropTicks || lag >= numbers.landTicks)) fail('creatures.spider.build: no leg is to lag by less than nothing, by more than the strike holds, or by as long as the drop.');
+  if (!(numbers.followOver01 >= 0 && numbers.followOver01 < 1)) fail('creatures.spider.build.followOver01: a raised leg is to swing past its place by a share of its way, from nothing to less than the whole.');
   if (numbers.strikeOutTicks + numbers.strikeHoldTicks >= numbers.strikeTicks) fail('creatures.spider.build: the strike\'s way out and its hold are to be shorter than the strike.');
   if (numbers.rearRiseTicks > numbers.rearTicks) fail('creatures.spider.build: the rise is to be no longer than the rear.');
   made.set(world, numbers);
@@ -297,12 +301,30 @@ export function noCarry(n: SpiderNumbers): Carry {
 }
 
 /**
+ * The way of a leg that follows through: it starts from rest, is at its place when the body is (`x` 1), swings
+ * past it by `over01` of its way and comes back to rest there, as a weight on a spring does. With no swing past
+ * it is the plain ease.
+ */
+export function followThrough(x: number, over01: number): number {
+  if (over01 <= 0) return ease(x);
+  if (x <= 0) return 0;
+  // A spring's answer to a step: how fast it dies against how fast it swings gives the share it swings past by.
+  const dies = -Math.log(over01) / Math.PI;
+  const swings = Math.PI - Math.atan(1 / dies);
+  return 1 - Math.exp(-dies * swings * x) * (Math.cos(swings * x) + dies * Math.sin(swings * x));
+}
+
+/**
  * The carry on its way from `a` to `b`, `t` ticks into a change of pose that takes `ticks`: the body leads, and
  * each leg starts its own lag behind it, so that the two sides are no mirror and no two legs move in unison.
+ * Where the change `follows`, a leg that is raised by it follows through.
  */
-function blend(a: Carry, b: Carry, t: number, ticks: number, n: SpiderNumbers): Carry {
+function blend(a: Carry, b: Carry, t: number, ticks: number, n: SpiderNumbers, follows = false): Carry {
   const k = ease(t / ticks);
-  const legK = (leg: number): number => ease((t - n.legLagTicks[leg]) / ticks);
+  const legK = (leg: number): number => {
+    const x = (t - n.legLagTicks[leg]) / ticks;
+    return follows && b.lift[leg] > 0 ? followThrough(x, n.followOver01) : ease(x);
+  };
   return {
     aheadM: mix(a.aheadM, b.aheadM, k), upM: mix(a.upM, b.upM, k), pitchDeg: mix(a.pitchDeg, b.pitchDeg, k), rollDeg: mix(a.rollDeg, b.rollDeg, k),
     life01: mix(a.life01, b.life01, k), fangDeg: mix(a.fangDeg, b.fangDeg, k),
@@ -348,7 +370,7 @@ export function carryAt(slot: SpiderSlot, tick: number, n: SpiderNumbers): Carry
     case 'come':
       return blend(slot.from, noCarry(n), t, n.rearRiseTicks, n);
     case 'rear':
-      return blend(slot.from, frontHeld(n, n.rearFeet, { aheadM: 0, upM: n.rearLiftM, pitchDeg: n.rearPitchDeg, rollDeg: 0, life01: 1, fangDeg: n.fangBareDeg }), t, n.rearRiseTicks, n);
+      return blend(slot.from, frontHeld(n, n.rearFeet, { aheadM: 0, upM: n.rearLiftM, pitchDeg: n.rearPitchDeg, rollDeg: 0, life01: 1, fangDeg: n.fangBareDeg }), t, n.rearRiseTicks, n, true);
     case 'strike': {
       const far = frontHeld(n, n.strikeFeet, { aheadM: n.strikeLungeM, upM: -n.standOffLowerM, pitchDeg: n.strikePitchDeg, rollDeg: 0, life01: 0, fangDeg: n.fangBareDeg });
       const held = n.strikeOutTicks + n.strikeHoldTicks;
@@ -367,7 +389,7 @@ export function carryAt(slot: SpiderSlot, tick: number, n: SpiderNumbers): Carry
     case 'flinch': {
       const cower = frontHeld(n, n.flinchFeet, { aheadM: -n.flinchBackM, upM: -n.standOffLowerM, pitchDeg: 0, rollDeg: 0, life01: 1, fangDeg: 0 });
       // A sharp began: it is in the cower as fast as a strike snaps out, and holds it.
-      return blend(slot.from, cower, t, n.strikeOutTicks, n);
+      return blend(slot.from, cower, t, n.strikeOutTicks, n, true);
     }
     case 'fall':
     case 'fallen': {

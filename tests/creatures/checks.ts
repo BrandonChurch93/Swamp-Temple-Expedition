@@ -346,6 +346,41 @@ export function touchFaults(world: World, ticks: readonly SpiderTick[]): string[
   return out;
 }
 
+/** A leg that has swung past its place is at rest again when it is back within this share of how far it swung: the tests' own. */
+const REST_SHARE = 0.25;
+
+/**
+ * Follow-through (kit/03-METHOD.md, The creatures, point 3 of the list): in a rear that runs its whole length each
+ * raised leg comes to its place, swings past it after the body has risen, and is back at rest there by the end.
+ * Read from how far the pose lifts each leg (1 is its place). A rear that is cut short is not counted; the
+ * number of rears looked at is handed back with the faults.
+ */
+export function followFaults(world: World, ticks: readonly SpiderTick[]): { faults: string[]; rears: number } {
+  const n = spiderNumbers(world);
+  const faults: string[] = [];
+  let rears = 0;
+  ticks.forEach((first, i) => {
+    if (first.spider.action !== 'rear' || first.tick !== first.spider.since) return;
+    const run = ticks.slice(i).filter((t) => t.spider.action === 'rear' && t.spider.since === first.spider.since);
+    if (run.length < n.rearTicks) return;
+    rears += 1;
+    const lifts = run.map((t) => spiderPose(t.spider, t.tick, world).carry.lift);
+    for (let leg = 0; leg < SIDES * PAIRS; leg += 1) {
+      const last = lifts[lifts.length - 1][leg];
+      if (!(last > 0)) continue;
+      let past = 0;
+      let at = -1;
+      lifts.forEach((lift, d) => {
+        if (lift[leg] - 1 > past) { past = lift[leg] - 1; at = d; }
+      });
+      if (!(past > 0)) faults.push(`tick ${first.tick} (rear): leg ${leg} never swings past its place`);
+      else if (at < n.rearRiseTicks) faults.push(`tick ${first.tick} (rear): leg ${leg} is furthest past its place ${at} ticks in, before the body has risen`);
+      else if (Math.abs(last - 1) > past * REST_SHARE) faults.push(`tick ${first.tick} (rear): leg ${leg} has not come back to rest by the end of the rear`);
+    }
+  });
+  return { faults, rears };
+}
+
 /** The same tick draws the same frame: a part of the state drawn over and over at its tick gives one list, to the last figure. */
 export function sameFrameFaults<S>(draw: (slot: S, tick: number) => DrawList, ticks: readonly { tick: number; slot: S }[], draws: number): string[] {
   const out: string[] = [];

@@ -14,7 +14,7 @@ import { bodyShapes } from '../../src/creatures/reach.ts';
 import { beatOf, beatsOf, creatureOf } from '../../src/creatures/table.ts';
 import { SPIDER_PARTS, drawing } from '../../src/creatures/spider/draw.ts';
 import { PAIRS, SPIDER, SPIDER_DOES, spiderNumbers, spiderPose, type SpiderAction, type SpiderSlot } from '../../src/creatures/spider/rig.ts';
-import { actFaults, bodyFaults, fangsShownFaults, floorFaults, holdLifeFaults, jointFaults, kneesOutFaults, limitsOf, ontoWalkerFaults, reachFaults, sameFrameFaults, slideFaults, spiderTicks, touchFaults, unisonFaults } from './checks.ts';
+import { actFaults, bodyFaults, fangsShownFaults, floorFaults, followFaults, holdLifeFaults, jointFaults, kneesOutFaults, limitsOf, ontoWalkerFaults, reachFaults, sameFrameFaults, slideFaults, spiderTicks, touchFaults, unisonFaults } from './checks.ts';
 import { ROOT, atCutWebs, fighter, hallWorld, inputsOf, run, sources, type Drive, type Tick } from './hall.ts';
 
 /** The action each line of `does` starts, by the line's first words. */
@@ -222,6 +222,22 @@ describe('the spider: its place in the fight (world/layout.json)', () => {
       expect(faults).toMatch(new RegExp(`\\(${action}\\): legs 0 and ${PAIRS} start together, as a mirror`));
       expect(faults).toMatch(new RegExp(`\\(${action}\\): legs 0 and 1 start together, in unison`));
     }
+  });
+
+  it('follows through: in a rear that runs its length each raised leg swings past its place after the body has risen, and comes back to rest', () => {
+    const { world, ticks } = runs.caught;
+    const whole = followFaults(world, spiderTicks(ticks));
+    expect(whole.rears).toBeGreaterThan(0);
+    expect(whole.faults).toEqual([]);
+    // Broken: the same run with no swing past.
+    const config = structuredClone(sources.config);
+    const build = (config.creatures as unknown as Record<string, { build: Record<string, unknown> }>)[SPIDER].build;
+    expect(build.followOver01).toBeGreaterThan(0);
+    build.followOver01 = 0;
+    const plain = hallWorld(true, { ...sources, config });
+    const none = followFaults(plain, spiderTicks(run(plain, atCutWebs(plain, seed), MAX_TICKS, fighter(plain, { hits: false, stepsBack: false }))));
+    expect(none.rears).toBe(whole.rears);
+    expect(none.faults.join('\n')).toMatch(/leg 0 never swings past its place/);
   });
 
   it('comes up the hall to its place, the layout\'s distance from the walker\'s place there, and stays', () => {
