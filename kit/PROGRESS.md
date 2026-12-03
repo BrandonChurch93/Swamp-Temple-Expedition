@@ -71,11 +71,11 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 
 Last tick of `npm run clock`.
 
-- Clock tick, Dec 2, 2026, 8:46 PM MT. 0 minutes added to the build time of Phase 1.
+- Clock tick, Dec 2, 2026, 8:51 PM MT. 5 minutes added to the build time of Phase 1.
 - Quality clock: 0.0 of 36.0 hours used, 36.0 left (not started: it starts when the first scene has no stand-in left in it).
 - Kept for the finished film: 18.0 hours. Free before the build team has finished: 18.0 hours.
 - Project score: none yet. Lowest scene: none yet (0 of 14 units judged).
-- Build time so far, measured only (build work has no hour cap): 3.0 hours (Phase 0: 3.0).
+- Build time so far, measured only (build work has no hour cap): 3.1 hours (Phase 0: 3.0; Phase 1: 0.1).
 
 The file is `kit/CLOCK.json`. The kit shipped it with the quality hours and Brandon's words for them; `npm run clock` keeps those keys as they are and adds two of its own, `build` (the phase in hand and the build hours measured for each phase) and `task` (the number of the task and the machine's start mark). A tick adds the time since the tick before; it adds none at the start of a task, after a restart of the machine, or after a gap of more than 60 minutes (twice `work.statusMaxGapMinutes`), and writes down each time it added none. The script decides nothing.
 
@@ -441,6 +441,7 @@ none
 - Dec 2, 2026, 8:13 PM MT: `b4cca87` to `main`, refused once: the manager had pushed `df5cb62` at 8:04 PM MT (its notes of 8:03 PM MT and the papers of addenda 003 and 004). Fetched, merged (`ed37fce`), pushed once more and taken at 8:13:49 PM MT. `75b157a`, the record of the bake, went up with it.
 - Dec 2, 2026, 8:18 PM MT: `28fa99d` to `main`, taken at the first try. The twelfth compaction logged, the clock tick of 8:18 PM MT.
 - Dec 2, 2026, 8:26 PM MT: `e121dcb` to `main`, taken at the first try. The working review page asks for no favicon and links to the world's own file.
+- Dec 2, 2026, 8:46 PM MT: `ec068bb` to `main`, taken at the first try. Phase 0, step 10: the two publishes, `README.md` anew, the gate of Phase 0 met, Phase 1 begun.
 
 ## Session log
 
@@ -552,6 +553,10 @@ none
 - Dec 2, 2026, 8:39 PM MT: `README.md` written anew, 7,300 bytes of text and nothing else: no address of the hosting, no address that starts with http, no licence line, none of the three words the build does not use. Its nine examples were opened first (Tool record).
 - Dec 2, 2026, 8:45 PM MT: `npm run gate -- --phase 0`: 21 of 21 pass, 0 fail, 0 not there. The gate is met. MEASURED on the lead's machine, on `e121dcb` with `README.md` and this file as they stood before this line; it is run once more on the pushed commit and that run is logged. Among its lines: `npm test`, 22 files and 182 tests; the bake of step 14 logged; deployed, by the "Live address" line.
 - Dec 2, 2026, 8:46 PM MT: Phase 0 ends and Phase 1 begins. Every step of Phase 0 is logged, and step 16, the Phase 0 status, goes out with the push of this commit: the film-tier still of the heavy test scene, what steps 5 to 14 measured, and the result of step 9 (no comparison pictures exist, so the test of the scale cannot be run: Session log, 6:23 PM MT). The clock: "Clock tick, Dec 2, 2026, 8:46 PM MT. 5 minutes added to the build time of Phase 0.", and from that tick the build time counts for Phase 1.
+- Dec 2, 2026, 8:41 PM MT: the wake-up of that minute found a turn of the build working and was answered in one line; nothing new was started on it (`AGENTS.md`, Waits).
+- Dec 2, 2026, 8:47 PM MT: three files attached for the Phase 0 status, each a copy under `out/work/share/` made in that minute (addendum 002, Part D, rule 1): the film-tier still of the heavy test scene (2720x1530; the file in its place has sha256 `a3867c4949b4c439a12b595316584d02f687d93da3d7c7f6725f9b8dd6ef4dfb`), and the two stills of the pages as built at `e121dcb` (Latest pictures, 8:27 PM MT). Each is a stand-in and is named so.
+- Dec 2, 2026, 8:51 PM MT: a thirteenth compaction, between 8:47 and 8:49 PM MT, right after those three files were attached and before the words of the Phase 0 status were written. The reading came first: with the summary before it, the lead's first step was Part A of addendum 004 from disk, then alone the reading of rule 2 (MEASURED: the reading tool wrote its file at 8:49:06 PM MT; 42,323 bytes: twelve sections of this file, the Session log from the entry of the twelfth compaction, `kit/addenda/README.md`, the paragraph under Never, the lead's notes), then the check of the approved pictures, MEASURED at 8:49:23 PM MT: 52 files of the 26 pictures in `keys` each equal their sha256, `keysPending` holds 0, 26 of 26 hashes of `references/approved/MANIFEST.sha256` are equal. No unit is in hand, so no sheet. Nothing stands behind this summary: its last step is the last step in the lead's memory, and `git log` and `git status` show what it names, `ec068bb` pushed and a clean tree. The manager's sentence (addendum 004, rule 8) stood in the summary word for word, at its head (MEASURED). Read again after it, each once (rule 4): `AGENTS.md`, Showing the work and Git; `kit/shared/status.md`; addendum 001, Part B; addendum 002, Part D; addendum 004, rules 5 to 18; and in `kit/08-BUILD-ORDER.md` the end of Phase 0 and Phase 1, whole.
+- Dec 2, 2026, 8:51 PM MT: the Phase 0 status (Phase 0, step 16), delivered with the clock tick of that minute: `Decision needed: None`; Phase 0 complete; the three files attached at 8:47 PM MT, each named as a stand-in; what steps 5 to 14 measured; the result of step 9; no score yet, 0 of 14 units judged, 0.0 of 36 quality hours used; the phases to come; 0 renders of the world and 0 of 3,000 credits spent; the commit `ec068bb`. Its three `FOR THE MANAGER:` lines were mailed as the status was delivered (mail `fc2afb6a`; logged 8:52 PM MT): Phase 0 ended at `ec068bb` with the gate at 21 of 21; the working copy is two private apps that no browser of the build can open, so gates are met on the same built files served on the lead's machine, and the headset permission is UNKNOWN there; and every publish hands the build a temporary address, kept written nowhere and used for nothing. None is waited on.
 
 ## From planning (Dec 1, 2026)
 
