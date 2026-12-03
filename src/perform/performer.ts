@@ -66,6 +66,8 @@ export class Performer {
   private roundSide = 1; private stopped = false;
   /** The surface of the water at his feet at the tick before, whether it stands over the floor or under it. */
   private levelWas: number | null = null;
+  /** The floor that moves and that he stands on, and where its middle stood at the tick before. */
+  private carriedBy: { id: string; at: [number, number] } | null = null;
   private readonly hands: Record<HandName, Hand>;
   /** The solid things of a tick, kept for that tick; and where his feet stood at the tick before. */
   private solidsTick = -1; private solidsKept: Shape[] = [];
@@ -305,7 +307,7 @@ export class Performer {
    * How much of its way out from the middle of his body a hand at rest keeps (the lead's ruling of Dec 3, 2026,
    * 6:38 AM MT: a hand is kept clear of what no act has it touch): all of it in the open, less as its place comes
    * near a solid thing, as a person carries a hand in where he passes a wall or stands before one. The body is
-   * kept half its width from what stops it, so a hand carried in by this share stands HAND_KEEPS_M clear of a
+   * kept half its width from what stops it, so a hand carried in by this share stands performer.build.clearHandsM clear of a
    * wall its own place would touch; the share falls smoothly with the gap, never at once. The gap is the least
    * of the place's own and that of the place as his steps and his turn carry it within the time a hand settles in.
    */
@@ -334,6 +336,17 @@ export class Performer {
     const w = this.state.walker;
     const cfg = this.world.sources.config.walk as typeof this.world.sources.config.walk & { stepLengthM: number };
     const t = this.seconds;
+
+    // A floor that moves under his feet carries what he walks to with it: the points of his way are places on that floor.
+    const under = movingOf(this.world, this.state).flatMap((m) => m.moving.floors).find((f) => inside(f.shape, w.feet[0], w.feet[2]));
+    if (under && this.carriedBy !== null && this.carriedBy.id === under.id) {
+      const [dx, dz] = [under.shape.centre[0] - this.carriedBy.at[0], under.shape.centre[2] - this.carriedBy.at[1]];
+      if (dx !== 0 || dz !== 0) {
+        for (const at of this.way) { at[0] += dx; at[1] += dz; }
+        this.legFrom = [this.legFrom[0] + dx, this.legFrom[1] + dz];
+      }
+    }
+    this.carriedBy = under ? { id: under.id, at: [under.shape.centre[0], under.shape.centre[2]] } : null;
 
     // 1. Where to go next, which is also where the eyes go when nothing else has them.
     let goYaw: number | null = null;

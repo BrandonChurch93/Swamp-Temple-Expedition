@@ -1,0 +1,29 @@
+{
+  "note": "What the rig and draw.ts read of the alligator's built body, and nothing else: this file goes onto the page, its record ./model.json (the recipe, the bytes) does not. Written from what the bake script wrote beside the file (alligator.nodes.json); ./model.json names the script and its commit.",
+  "under": "public",
+  "underNote": "The folder of the repo that the build copies into the site. The file's path under it is the config's, creatures.alligator.build.model; no path of the file is written here.",
+  "nodesNote": "Every node of the file as the script wrote it, in the file's order: its name, the node it rides (null: a piece of the spine, which the rig places itself) and its pivot in the body's frame, in metres, the nose toward -z, the origin at the middle of the solid. The lower jaw rides the head on its hinge; each leg is an upper part, a lower part and a foot with toes, each on its own pivot. Written by the script beside the file (alligator.nodes.json).",
+  "nodes": [
+    { "name": "piece-0", "rides": null, "pivot": [0.0, 0.0, -1.6625] },
+    { "name": "piece-1", "rides": null, "pivot": [0.0, 0.0, -1.1875] },
+    { "name": "piece-2", "rides": null, "pivot": [0.0, 0.0, -0.7125] },
+    { "name": "piece-3", "rides": null, "pivot": [0.0, 0.0, -0.2375] },
+    { "name": "piece-4", "rides": null, "pivot": [0.0, 0.0, 0.2375] },
+    { "name": "piece-5", "rides": null, "pivot": [0.0, 0.0, 0.7125] },
+    { "name": "piece-6", "rides": null, "pivot": [0.0, 0.0, 1.1875] },
+    { "name": "piece-7", "rides": null, "pivot": [0.0, 0.0, 1.6625] },
+    { "name": "jaw", "rides": "piece-0", "pivot": [0.0, -0.1303, -1.2245] },
+    { "name": "leg-front-left-upper", "rides": "piece-2", "pivot": [-0.4399, -0.1459, -0.7661] },
+    { "name": "leg-front-left-lower", "rides": "piece-2", "pivot": [-0.4566, -0.1541, -0.5989] },
+    { "name": "leg-front-left-foot", "rides": "piece-2", "pivot": [-0.4566, -0.1676, -0.3899] },
+    { "name": "leg-front-right-upper", "rides": "piece-2", "pivot": [0.4399, -0.1459, -0.7661] },
+    { "name": "leg-front-right-lower", "rides": "piece-2", "pivot": [0.4566, -0.1541, -0.5989] },
+    { "name": "leg-front-right-foot", "rides": "piece-2", "pivot": [0.4566, -0.1676, -0.3899] },
+    { "name": "leg-hind-left-upper", "rides": "piece-4", "pivot": [-0.3572, -0.1369, 0.2474] },
+    { "name": "leg-hind-left-lower", "rides": "piece-4", "pivot": [-0.3785, -0.1464, 0.4602] },
+    { "name": "leg-hind-left-foot", "rides": "piece-4", "pivot": [-0.3785, -0.1622, 0.7262] },
+    { "name": "leg-hind-right-upper", "rides": "piece-4", "pivot": [0.3572, -0.1369, 0.2474] },
+    { "name": "leg-hind-right-lower", "rides": "piece-4", "pivot": [0.3785, -0.1464, 0.4602] },
+    { "name": "leg-hind-right-foot", "rides": "piece-4", "pivot": [0.3785, -0.1622, 0.7262] }
+  ]
+}
