@@ -6,6 +6,7 @@
 import type { HandName, Pose, Shape, TickEvent, TickInputs, Vec3, World, WorldState } from '../walk/contract.ts';
 import { floorAt, makeState, movingOf, standAt, stepState } from '../walk/state.ts';
 import { bottomOf, facing, gapOrDepth, gapTo, headingOf, inside, topOf, turned } from '../walk/geometry.ts';
+import * as walkTiming from '../walk/timing.ts';
 import { handAtRest, turnOf, type HandRestKeys } from '../capture/hand-rest.ts';
 import { MAIN_HAND_SIDE } from '../capture/hand-side.ts';
 import { Stream } from '../core/random.ts';
@@ -33,6 +34,21 @@ export interface Reach { hand: HandName; tick: number; ticks: number; lengthM: n
 export type TimedEvent = TickEvent & { tick: number };
 
 /** `onLine`: he keeps to the line from point to point, without the drift to a side and without cutting a corner. */
+/**
+ * The speed the walk gives his feet at their fastest, from the state before the tick: on dry ground the speed
+ * his inputs ask for; in water the walk's own count of it. Where the walk counts the wading speed in with the
+ * depth at his feet (src/walk/timing.ts, speedInWaterMps; the lead's ruling of Dec 3, 2026, 10:04 AM MT) that
+ * count is read here, so that his own count of his speed and the walk's agree at every depth; a walk that has
+ * no such count gives walk.wadeSpeedMps in any water.
+ */
+export function speedHereMps(world: World, walker: { waterYM: number | null; depthM: number }, run: boolean): number {
+  const cfg = world.sources.config.walk;
+  const dry = run ? cfg.runSpeedMps : cfg.walkSpeedMps;
+  if (walker.waterYM === null) return dry;
+  const byDepth = (walkTiming as unknown as { speedInWaterMps?: (world: World, dryMps: number, depthM: number) => number }).speedInWaterMps;
+  return byDepth ? byDepth(world, dry, walker.depthM) : cfg.wadeSpeedMps;
+}
+
 /** `back`: he steps the way he is asked to without turning to it, as a person steps back from what he faces. */
 export interface WalkAsk { run?: boolean; share?: number; stop?: boolean; look?: boolean; onLine?: boolean; back?: boolean }
 
@@ -391,10 +407,11 @@ export class Performer {
       const [px, pz] = this.way[0];
       const reach = Math.min(brakeAhead + n.passWithinM, near);
       shutPoint = near <= brakeAhead + n.passWithinM && feel.shut(px, pz);
-      if (!shutPoint && feel.free(goYaw, reach).free < reach) {
+      // The way is felt with a skin (clearWorldM) over his half width: what he would only graze is gone round too.
+      if (!shutPoint && feel.free(goYaw, reach, n.clearWorldM).free < reach) {
         search: for (let by = n.bodyFollowsBeyondDeg; by <= n.feelVeerMostDeg; by += n.bodyFollowsBeyondDeg) {
           for (const side of [this.roundSide, -this.roundSide]) {
-            if (feel.free(goYaw + side * by, reach).free < reach) continue;
+            if (feel.free(goYaw + side * by, reach, n.clearWorldM).free < reach) continue;
             goYaw += side * by;
             this.roundSide = side;
             round = true;
@@ -451,7 +468,7 @@ export class Performer {
     let move: TickInputs['move'] = { forward: 0, right: 0, run: false };
     const wet = w.waterYM !== null;
     const run = this.ask.run === true;
-    const here = wet ? cfg.wadeSpeedMps : run ? cfg.runSpeedMps : cfg.walkSpeedMps;
+    const here = speedHereMps(this.world, w, run);
     // In the water the walk gives him the water's speed and no more: his own count of his speed follows it.
     if (this.speed > here) this.speed = here;
     // Water that rises under him: it is met at the water's speed, so he slows for it while it still stands under the floor.
@@ -467,7 +484,7 @@ export class Performer {
       let wander = this.ask.onLine === true || round ? 0 : n.wanderDeg * this.paceDrift[0](t) * clamp(left, 0, 1);
       const brakeWay = brakeAhead;
       // The drift never takes him into a thing beside the way, and he does not steer into one that he passes.
-      if (feel && wander !== 0 && feel.free(goYaw + wander, Math.min(brakeWay, near)).free < Math.min(brakeWay, near)) wander = 0;
+      if (feel && wander !== 0 && feel.free(goYaw + wander, Math.min(brakeWay, near), n.clearWorldM).free < Math.min(brakeWay, near)) wander = 0;
       this.travelYaw += clamp(wrap(goYaw + wander - this.travelYaw), -steer, steer);
       const [ax, az] = facing(this.travelYaw);
       // What lies ahead on the heading he goes: how far it is free, and the floor he comes to at the end of his braking way.

@@ -9,6 +9,7 @@
 // He goes through the gap of the round door on its line and slides along nothing (the lead's ruling of Dec 3, 2026, 9:00 AM MT),
 // and comes to it clear of the end of the wall before it (the lead's note of Dec 3, 2026, 10:12 AM MT). A whole take ends on an even count of ticks.
 // While the spider waits up in the strained webs he has it in view (kit/addenda/008, rule 10: in plain sight), and he stands on the boat as it carries him off.
+// Through each strike of the spider its body and its eyes stay in his frame (the lead's note of Dec 3, 2026, 10:04 AM MT).
 import { resolve } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { boarding } from '../scenes/escape/system.ts';
@@ -129,6 +130,12 @@ describe('the first whole take', () => {
     console.info(`the whole take: the spider waits up in the strained webs for ${view.waits.ticks} ticks: its body in the frame at ${view.waits.seen} of them.`);
     expect(view.waits.ticks).toBeGreaterThan(0);
     expect(view.waits.seen).toBe(view.waits.ticks);
+  });
+
+  it('has the spider in view through each strike: at every tick of a strike its body and its eyes stand inside the frame drawn from his head (its feet may pass the edge)', () => {
+    for (const s of view.strikes) console.info(`the whole take: the spider strikes at tick ${s.tick} for ${s.ticks} ticks: its body in the frame at ${s.body}, its eyes at ${s.eyes} of them.`);
+    expect(view.strikes.length).toBeGreaterThan(0);
+    expect(view.strikes.filter((s) => s.body < s.ticks || s.eyes < s.ticks).map((s) => `tick ${s.tick}: body ${s.body}, eyes ${s.eyes} of ${s.ticks}`)).toEqual([]);
   });
 
   it('keeps the hands clear of the world: a hand touches a solid only where an act of the table has it touch that thing, and it is inside none', () => {

@@ -9,7 +9,7 @@ import { HANDS } from '../hands/numbers.ts';
 import type { HandsSlot } from '../hands/slot.ts';
 import { apart, less, lengthOf, wrap } from './motion.ts';
 import { buildOf } from './numbers.ts';
-import { clearOf, type Reach } from './performer.ts';
+import { clearOf, speedHereMps, type Reach } from './performer.ts';
 import { reachAt } from '../scenes/reach.ts';
 import { actsFrom } from '../walk/step.ts';
 
@@ -75,8 +75,7 @@ export function motionWatch(world: World, most = 20): { see: (was: WorldState, i
     m.feetMps = Math.max(m.feetMps, speed);
     // He presses against a thing where the walk gives his feet less way than his inputs ask (src/walk/state.ts, part 1):
     // the way so lost is added up for as long as it goes on, tick after tick.
-    const gaits = world.sources.config.walk;
-    const askedM = Math.min(1, Math.hypot(inputs.move.forward, inputs.move.right)) * (was.walker.waterYM !== null ? gaits.wadeSpeedMps : inputs.move.run ? gaits.runSpeedMps : gaits.walkSpeedMps) * dt;
+    const askedM = Math.min(1, Math.hypot(inputs.move.forward, inputs.move.right)) * speedHereMps(world, was.walker, inputs.move.run) * dt;
     heldBack = askedM - own * dt > 1 / n.roundTo ? heldBack + askedM - own * dt : 0;
     m.mostHeldBackM = Math.max(m.mostHeldBackM, heldBack);
     if (feetV) {
