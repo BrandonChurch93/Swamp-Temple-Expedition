@@ -8,7 +8,7 @@
 // each leg is solved from its hip to its foot.
 import type { Quat, Vec3, World } from '../../walk/contract.ts';
 import { floorAt } from '../../walk/state.ts';
-import { add, bodyTurn, distFlat, ease, facing, headingOf, mix, mix3, solveLeg, sub, turned, type LegSolved } from '../math.ts';
+import { add, bodyTurn, distFlat, ease, facing, headingOf, mix, mix3, quatAbout, quatTimes, solveLeg, sub, turned, type LegSolved } from '../math.ts';
 import { actOf, areaOf, beatOf, buildOf, creatureOf, numberOf, numbersOf, pointsOf } from '../table.ts';
 
 /** The spider's key in `creatures` of the config: the name of its system and of its slot. */
@@ -365,13 +365,50 @@ export interface SpiderPose {
   legs: LegPose[];
 }
 
+/** A box of the body in the body's own frame: its piece, its size and its middle. */
+export interface OwnBox { piece: string; size: Vec3; at: Vec3 }
+
+/** The body in two boxes, in its own frame: the front piece and the abdomen, along the body's own z (ahead is less than nothing). */
+export function bodyBoxes(n: SpiderNumbers): OwnBox[] {
+  const [across, high, long] = n.body;
+  const front = long * n.thoraxLength01;
+  return [
+    { piece: 'thorax', size: [across * (1 - n.thoraxLength01), high * (1 - n.thoraxLength01), front], at: [0, 0, -(long - front) / 2] },
+    { piece: 'abdomen', size: [across, high, long - front], at: [0, 0, front / 2] },
+  ];
+}
+
+/** How deep a point of the body's own frame lies inside the body's boxes, each grown by `grownM`: nothing or less where it is outside them all. */
+export function insideBodyM(boxes: readonly OwnBox[], own: Vec3, grownM: number): number {
+  let deep = -Infinity;
+  for (const box of boxes) deep = Math.max(deep, Math.min(...box.size.map((size, axis) => size / 2 + grownM - Math.abs(own[axis] - box.at[axis]))));
+  return deep;
+}
+
+/** The corners of a box, from its middle: the rig's own. */
+export const CORNERS: Vec3[] = [-1, 1].flatMap((x) => [-1, 1].flatMap((y) => [-1, 1].map((z): Vec3 => [x / 2, y / 2, z / 2])));
+/** Into how many pieces a lower leg is cut where it is measured against the body, and how often a foot in the air is moved out of it: the rig's own. */
+const LEG_PIECES = 8;
+const CLEAR_TRIES = 8;
+
 /** The pose at a tick: a function of the slot, the tick and the world, and of nothing else. */
 export function spiderPose(slot: SpiderSlot, tick: number, world: World): SpiderPose {
   const n = spiderNumbers(world);
   const carry = carryAt(slot, tick, n);
   const q = bodyTurn(slot.body.yawDeg, carry.pitchDeg, carry.rollDeg);
-  const p = add(add(slot.body.p, [0, carry.upM, 0]), [facing(slot.body.yawDeg)[0] * carry.aheadM, 0, facing(slot.body.yawDeg)[2] * carry.aheadM]);
+  const back: Quat = [-q[0], -q[1], -q[2], q[3]];
+  const boxes = bodyBoxes(n);
+  let p = add(add(slot.body.p, [0, carry.upM, 0]), [facing(slot.body.yawDeg)[0] * carry.aheadM, 0, facing(slot.body.yawDeg)[2] * carry.aheadM]);
   const inAir = slot.action === 'webs' || slot.action === 'drop';
+  // On the floor the body lies on it, never in it: as it pitches or rolls, its lowest corner carries it.
+  if (!inAir) {
+    let under = 0;
+    for (const box of boxes) for (const c of CORNERS) {
+      const at = add(p, turned(q, [box.at[0] + c[0] * box.size[0], box.at[1] + c[1] * box.size[1], box.at[2] + c[2] * box.size[2]]));
+      under = Math.max(under, floorUnder(world, n, at[0], at[2]) - at[1]);
+    }
+    if (under > 0) p = add(p, [0, under, 0]);
+  }
   // In the webs and in the drop the feet hang under the body: drawn up and in, and let down to the floor as it lands.
   const let01 = slot.action === 'drop' ? ease((tick - slot.since) / n.dropTicks) : 0;
   const legs: LegPose[] = [];
@@ -379,31 +416,67 @@ export function spiderPose(slot: SpiderSlot, tick: number, world: World): Spider
     const pair = leg % PAIRS;
     const side = leg < PAIRS ? -1 : 1;
     const hip = add(p, turned(q, n.hips[leg]));
-    let foot: Vec3;
-    let planted = false;
-    if (inAir) {
-      const home = n.homes[leg];
-      const inK = mix(n.hangIn01, 1, let01);
-      foot = add(p, turned(q, [home[0] * inK, home[1] + n.hangLiftM * (1 - let01), home[2] * inK]));
-    } else {
-      const g = gaitFoot(slot.feet[leg], tick, n);
-      const lift = carry.lift[pair];
-      if (lift > 0) {
-        const held = carry.held[pair];
-        const at = mix3(g, add(p, turned(q, [side * Math.abs(held[0]), held[1], held[2]])), lift);
-        // A foot that is carried is carried over the floor, never through it: as the body rolls down, the feet of its low side come to lie on the floor.
-        foot = [at[0], Math.max(at[1], floorUnder(world, n, at[0], at[2])), at[2]];
-      } else {
-        foot = g;
-        planted = slot.feet[leg].began < 0;
-      }
-    }
     // The knee is held up and out to the side, also when the body rears; as the body rolls down in its fall the knees fold up over it.
     const folded = n.fallRollDeg === 0 ? 0 : Math.min(1, Math.abs(carry.rollDeg / n.fallRollDeg));
     const out = turned(bodyTurn(slot.body.yawDeg, 0, 0), [side * (1 - folded), 1, 0]);
-    legs.push({ hip, foot, planted, ...solveLeg(hip, foot, n.upperM, n.lowerM, out) });
+    const g = inAir ? null : gaitFoot(slot.feet[leg], tick, n);
+    const lift = carry.lift[pair];
+    if (g && lift <= 0) {
+      legs.push({ hip, foot: g, planted: slot.feet[leg].began < 0, ...solveLeg(hip, g, n.upperM, n.lowerM, out) });
+      continue;
+    }
+    // A foot in the air: where the pose asks it, moved out to its own side by `outM` of the body's own frame.
+    const footAt = (outM: number): Vec3 => {
+      if (!g) {
+        const home = n.homes[leg];
+        const inK = mix(n.hangIn01, 1, let01);
+        return add(p, turned(q, [home[0] * inK + side * outM, home[1] + n.hangLiftM * (1 - let01), home[2] * inK]));
+      }
+      const held = carry.held[pair];
+      const at = add(mix3(g, add(p, turned(q, [side * Math.abs(held[0]), held[1], held[2]])), lift), turned(q, [side * outM, 0, 0]));
+      // A foot that is carried is carried over the floor, never through it: as the body rolls down, the feet of its low side come to lie on the floor.
+      return [at[0], Math.max(at[1], floorUnder(world, n, at[0], at[2])), at[2]];
+    };
+    // No leg goes into the spider's own body: a foot in the air whose lower leg would lie in it is moved out until the leg is clear.
+    let outM = 0;
+    let foot = footAt(outM);
+    let solved = solveLeg(hip, foot, n.upperM, n.lowerM, out);
+    for (let i = 0; i < CLEAR_TRIES; i += 1) {
+      let deep = -Infinity;
+      for (let k = 0; k <= LEG_PIECES; k += 1) deep = Math.max(deep, insideBodyM(boxes, turned(back, sub(mix3(solved.knee, solved.tip, k / LEG_PIECES), p)), n.legThickM / 2));
+      if (deep <= 0) break;
+      outM += deep + n.legThickM / 2;
+      foot = footAt(outM);
+      solved = solveLeg(hip, foot, n.upperM, n.lowerM, out);
+    }
+    legs.push({ hip, foot, planted: false, ...solved });
   }
   return { p, q, yawDeg: slot.body.yawDeg, carry, legs };
+}
+
+/** A fang at a pose: its side, its middle and its turn. */
+export interface FangPose { side: number; p: Vec3; q: Quat }
+
+/**
+ * The two fangs at a pose: hung under the front of the body, so that they show to the walker when it rears, and
+ * folded ahead about where they hang by as much as the floor asks, so that they never lie in it.
+ */
+export function fangsOf(pose: SpiderPose, n: SpiderNumbers, world: World): FangPose[] {
+  const thorax = bodyBoxes(n)[0];
+  const [thick, long, deep] = n.fang;
+  // The body's own up and its own back, as high as each stands in the world.
+  const up = turned(pose.q, [0, 1, 0])[1];
+  const behind = turned(pose.q, [0, 0, 1])[1];
+  const out: FangPose[] = [];
+  for (let side = 0; side < SIDES; side += 1) {
+    const hung = add(pose.p, turned(pose.q, [(side === 0 ? -1 : 1) * thick * 2, -thorax.size[1] / 2, -(n.body[2] - deep) / 2]));
+    // The room under where it hangs, less the fang's own thickness, as a part of its length.
+    const room = Math.max(0, hung[1] - floorUnder(world, n, hung[0], hung[2]) - (thick + deep) / 2) / long;
+    const foldDeg = up <= room ? 0 : ((Math.atan2(behind, up) + Math.acos(Math.min(1, room / Math.hypot(up, behind)))) * 180) / Math.PI;
+    const q = quatTimes(pose.q, quatAbout('x', foldDeg));
+    out.push({ side, p: add(hung, turned(q, [0, -long / 2, 0])), q });
+  }
+  return out;
 }
 
 /** The slot of a spider that stands whole at a place with every foot planted under it. */

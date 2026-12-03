@@ -14,7 +14,7 @@ import { bodyShapes } from '../../src/creatures/reach.ts';
 import { beatOf, beatsOf, creatureOf } from '../../src/creatures/table.ts';
 import { SPIDER_PARTS, drawing } from '../../src/creatures/spider/draw.ts';
 import { SPIDER, SPIDER_DOES, spiderNumbers, spiderPose, type SpiderAction, type SpiderSlot } from '../../src/creatures/spider/rig.ts';
-import { actFaults, floorFaults, limitsOf, ontoWalkerFaults, reachFaults, sameFrameFaults, slideFaults, spiderTicks } from './checks.ts';
+import { actFaults, bodyFaults, floorFaults, limitsOf, ontoWalkerFaults, reachFaults, sameFrameFaults, slideFaults, spiderTicks } from './checks.ts';
 import { ROOT, atCutWebs, fighter, hallWorld, inputsOf, run, sources, type Drive, type Tick } from './hall.ts';
 
 /** The action each line of `does` starts, by the line's first words. */
@@ -78,6 +78,15 @@ describe('the spider: the checks of the method on a legged rig', () => {
     expect(reachFaults(world, lifted, limits).join('\n')).toMatch(/misses its foot by/);
     const sunk = spiderTicks(ticks).map((t, i) => (i !== at ? t : { ...t, spider: { ...t.spider, feet: t.spider.feet.map((f) => ({ ...f, p: [f.p[0], f.p[1] - (2 * limits.throughFloorOrBodyMaxMm) / 1000, f.p[2]] as Vec3 })) } }));
     expect(floorFaults(world, sunk, limits).join('\n')).toMatch(/the tip of leg 0 is .* mm under the floor/);
+  });
+
+  it('no leg goes into the spider\'s own body, at every tick of every action', () => {
+    for (const [name, r] of Object.entries(runs)) expect(bodyFaults(r.world, spiderTicks(r.ticks), limits), name).toEqual([]);
+    // Broken: the feet of one tick are asked to the middle of the body.
+    const { world, ticks } = runs.fight;
+    const at = ticks.findIndex((t) => t.spider.action === 'standOff');
+    const tucked = spiderTicks(ticks).map((t, i) => (i !== at ? t : { ...t, spider: { ...t.spider, feet: t.spider.feet.map((f) => ({ ...f, p: spiderPose(t.spider, t.tick, world).p })) } }));
+    expect(bodyFaults(world, tucked, limits).join('\n')).toMatch(/the lower leg 0 is .* mm inside the body/);
   });
 
   it('the same tick draws the same frame, and the same run played again gives the same frames', () => {
