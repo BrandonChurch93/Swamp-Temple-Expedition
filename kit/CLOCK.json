@@ -10,18 +10,22 @@
     "buildTeamDone": false,
     "check": "not reached"
   },
-  "lastTickAt": "2026-12-03T03:18:28.608Z",
+  "lastTickAt": "2026-12-03T03:46:21.480Z",
   "lastStatusAt": "2026-12-03T01:15:49.714Z",
   "log": [
     {
       "at": "2026-12-03T00:47:28.852Z",
       "what": "no time added: the start of a task"
+    },
+    {
+      "at": "2026-12-03T03:46:21.480Z",
+      "what": "build phase 0 -> 1"
     }
   ],
   "build": {
-    "phase": "0",
+    "phase": "1",
     "hoursByPhase": {
-      "0": 2.516598888888889
+      "0": 2.981285555555555
     }
   },
   "task": {
