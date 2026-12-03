@@ -11,9 +11,16 @@
 import type { HandName, Pose, TickInputs } from '../walk/contract.ts';
 import { MAIN_HAND_SIDE, OTHER_HAND_SIDE, type Side } from './hand-side.ts';
 
+/**
+ * The two ways the main hand's stick turns the walker (walk.turn): by a snap, the default, or smoothly, the
+ * option the walker can switch on (walk.turn.smoothNote). The word of the page's address that switches is TURN_WORD.
+ */
+export const TURNS = ['snap', 'smooth'] as const;
+export const TURN_WORD = 'turn';
+
 /** The numbers of the headset, from `walk.turn`, `clock` and `engine` in config/showcase.json. */
 export interface HeadsetNumbers {
-  /** walk.turn.headset: `snap`, or `smooth` where the walker switched it on. */
+  /** One of TURNS: walk.turn.headset, or the way the walker switched on by the page's address. */
   turn: string;
   snapDegrees: number;
   smoothDegreesPerSecond: number;
@@ -56,7 +63,7 @@ export class HeadsetDevice {
   frames = 0;
 
   constructor(numbers: HeadsetNumbers) {
-    if (numbers.turn !== 'snap' && numbers.turn !== 'smooth') throw new Error(`walk.turn.headset is "${numbers.turn}": the headset turns by "snap" or "smooth".`);
+    if (!(TURNS as readonly string[]).includes(numbers.turn)) throw new Error(`walk.turn.headset is "${numbers.turn}": the headset turns by "snap" or "smooth".`);
     this.n = numbers;
   }
 
@@ -85,7 +92,7 @@ export class HeadsetDevice {
     // The main hand's stick turns: to the right is a turn to the right, less than nothing to the left.
     let turnDeg = 0;
     const x = main?.stick ? main.stick[0] : 0;
-    if (this.n.turn === 'snap') {
+    if (this.n.turn === TURNS[0]) {
       if (Math.abs(x) < this.n.stickDeadZone01) this.snapArmed = true;
       else if (this.snapArmed && Math.abs(x) >= this.n.snapStick01) {
         turnDeg = 0 - Math.sign(x) * this.n.snapDegrees;

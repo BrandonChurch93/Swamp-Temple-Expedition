@@ -19,6 +19,7 @@ import { launchBrowser, openPage } from '../../tools/lib/browser.mjs';
 import { ROOT, rootPath } from '../../tools/lib/config.mjs';
 import { serveDist } from '../../tools/lib/serve.mjs';
 import { RIG_WORD, SMALL_RIG } from './small-world/small-world.ts';
+import { TURN_WORD, TURNS } from '../../src/capture/headset.ts';
 
 // The timeouts of this file, in one place. They are constants of the tests, not settings of the world.
 // Sized from the measured time of a frame, not picked: MEASURED Dec 2, 2026 on the lead's machine
@@ -1002,6 +1003,61 @@ describe('the page in the headset emulator', () => {
 
     expect(await page.evaluate(() => window.showcase.leaveHeadset())).toEqual({ inSession: false });
     expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
+  });
+
+  test('an emulator run with smooth turning switched on by the page\'s address: the main hand\'s stick turns the walker a tick\'s share of walk.turn.smoothDegreesPerSecond each tick; with no word it snaps; a word that is no way to turn is repaired, with a note', async () => {
+    const T = CONFIG.walk.turn;
+    const HZ = CONFIG.clock.tickHz;
+    const TICKS = 20;
+    const turnBetween = (a, b) => ((((b.walker.rig.yawDeg - a.walker.rig.yawDeg) % 360) + 540) % 360) - 180;
+    // One run: the page is opened with the word or without it, a session is entered in the emulator, the main hand's
+    // stick is pushed right and held, and TICKS ticks are made.
+    const run = async (word) => {
+      const { page, said } = await openAt({ mode: 'capture', tier: 'rough', scene: 'world', device: 'headset', ...(word === null ? {} : { [TURN_WORD]: word }) }, EMULATOR, SIZE, 'light');
+      const state = () => page.evaluate(() => window.showcase.state());
+      const device = async () => (await page.evaluate(() => window.showcase.info())).world.device;
+      const seen = async () => {
+        const from = (await device()).frames;
+        await waitOnPage(page, (n) => window.showcase.info().world.device.frames >= n + 2, from);
+      };
+      await page.evaluate(() => {
+        window.emulator.primaryInputMode = 'controller';
+        window.emulator.position.set(0, 1.6, 0);
+      });
+      expect(await page.evaluate(() => window.showcase.enterHeadset())).toMatchObject({ inSession: true });
+      await seen();
+      await page.evaluate(() => window.showcase.step(1));
+      const before = await state();
+      await page.evaluate(() => window.emulator.controllers.right.updateAxes('thumbstick', 1, 0));
+      await seen();
+      await page.evaluate((t) => window.showcase.step(t), TICKS);
+      const turned = turnBetween(before, await state());
+      const told = await device();
+      await page.evaluate(() => window.showcase.leaveHeadset());
+      return { turned, told, said: said.filter((line) => !line.includes('silent-world')) };
+    };
+    const smoothShare = (T.smoothDegreesPerSecond * TICKS) / HZ;
+    // The two ways must turn the walker by different angles over these ticks, or the test would tell nothing.
+    expect(Math.abs(smoothShare - T.snapDegrees)).toBeGreaterThan(1);
+    const [snap, smooth] = TURNS;
+    expect(T.headset).toBe(snap);
+    // No word: the config's way, one snap however long the stick is held.
+    const plain = await run(null);
+    expect(plain.told).toMatchObject({ turn: snap });
+    expect(plain.turned).toBeCloseTo(0 - T.snapDegrees, 9);
+    expect(plain.said).toEqual([]);
+    // Switched on: the stick held right for TICKS ticks turns the walker by their share of a second's turn.
+    const on = await run(smooth);
+    expect(on.told).toMatchObject({ turn: smooth });
+    expect(on.told.turnWord).toContain(TURN_WORD);
+    expect(on.turned).toBeCloseTo(0 - smoothShare, 9);
+    expect(on.said).toEqual([]);
+    // A word that is no way to turn is repaired to the nearest, and the page says so.
+    const mended = await run(smooth.slice(0, 3));
+    expect(mended.told).toMatchObject({ turn: smooth });
+    expect(mended.turned).toBeCloseTo(0 - smoothShare, 9);
+    expect(mended.said.length).toBe(1);
+    expect(mended.said[0]).toMatch(/is not a way to turn/);
   });
 
   test('an emulator run on the site as it ships: the same page a visitor gets enters a session, and the head and a squeeze reach state()', async () => {
