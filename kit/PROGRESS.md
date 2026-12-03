@@ -562,7 +562,7 @@ Clear restrictions found in the terms of the tools (`kit/06-ASSETS.md`, Terms of
 
 ## Running jobs
 
-- Batch 12's build, two files, full test and `tsc`: detached in the lead's clone from about 11:57 AM MT, about 32 minutes; its end: `out/work/b12e-done.txt`.
+- Batch 12's build, two files, full test and `tsc`: detached in the lead's clone from 12:00 PM MT, about 32 minutes; its end: `out/work/b12e-done.txt`.
 
 ## Running agents
 
@@ -575,12 +575,12 @@ Every agent goes here when it starts (AGENTS.md, Working rules). Each works on a
 | `tools_builder` | Dec 2, 2026, 6:08 PM MT | 1:35 PM MT, Dec 3 | `agent/tools` | The rough cut's smaller copy for the page; Phase 3's gate checks; judged views drawn one by one | working; merged at `8be5931`; `6672622` (green) for batch 13 |
 | `sound_builder` | Dec 2, 2026, 11:54 PM MT | none | `agent/sound` | The one buyer of sound; merged at `f4e0fc4` | stopped; waits for the brief on Review stop 2 |
 | `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | 1:35 PM MT | `agent/scenes-near` | Quality team: `boardwalk` beside `LOOK`: generated leaf and bark sheets, smaller leaves in clusters | working; `4731379` with the look's `a1f1a92` (green together) for batch 13; the switch waits |
-| `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | 1:35 PM MT | `agent/scenes-far` | The escape's one sheet: a smooth climb at the hall, the hall's rate | working; `8e26480` for batch 13's set of three; `3f3f3ea` (green) for the set after it |
+| `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | 1:35 PM MT | `agent/scenes-far` | The sheet kept at the log run's gate until its door is shut; the stuck walker's trace | working; `8e26480` in batch 13's set; `956ce41` (green) for the next |
 | `hands_builder` | Dec 3, 2026, 2:35 AM MT | 1:35 PM MT | `agent/hands`; bake `agent/hands-bake` | Both hands, the machete and the lantern by Blender script; the words clear of solids | working; `1d0d034` (the reading test's mend) merged into batch 12, under test |
 | `creatures_builder` | Dec 3, 2026, 2:35 AM MT | 1:35 PM MT | `agent/creatures` | The alligator's hand-in with the generated hide; then legs, plates, trunk, eye, folds; then the spider | working; the hand-in green on core `791d59a`; next on batch 12 with it |
 | `perform_builder` | Dec 3, 2026, 3:45 AM MT | 1:35 PM MT | `agent/perform` | The dressed alligator's skin against the walker in the take's report, with creatures | working; `df33f09` (green in the set of three) for batch 13 |
-| `look_builder` | Dec 3, 2026, 7:46 AM MT | 1:35 PM MT | `agent/look` | Quality team: light, fog, shafts, water, grade and surfaces at `boardwalk.look` beside `LOOK` | working; `cfd54a9` (green) for batch 13 |
-| `hero_builder` | Dec 3, 2026, 8:18 AM MT | 1:35 PM MT | `agent/hero` | Quality team: one causeway head with its roots by Blender script from `T-G` | working; v25 `b1e1c25` in batch 12; v37 `9db04bb` (green) for batch 13 |
+| `look_builder` | Dec 3, 2026, 7:46 AM MT | 1:35 PM MT | `agent/look` | Quality team: light, fog, shafts, water, grade and surfaces at `boardwalk.look` beside `LOOK` | working; `3e99f4f` (green) for batch 13 |
+| `hero_builder` | Dec 3, 2026, 8:18 AM MT | 1:35 PM MT | `agent/hero` | Quality team: one causeway head with its roots by Blender script from `T-G` | working; v25 `b1e1c25` in batch 12; v37 `9db04bb` (green) for batch 13; v42 `54f69f6` under test |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts that import `bpy`; never merged into `main` (addendum 004, rule 13), read from the branch.
 - Bake branches (`bpy`), never merged, read from the branch: `agent/scenes-near-bake` `6f703aa`, `agent/creatures-bake` `8073e5f`, `agent/hero-bake` `fa0604c`, `agent/hands-bake` `5a8251b`.
@@ -1042,6 +1042,9 @@ none
 - Dec 3, 2026, 11:55 AM MT: the manager's mail of 11:48 AM MT: the sound test reaches Brandon as one explained video, built by the manager from the build's takes; the build makes no compilation; 60 cues stay held.
 - Dec 3, 2026, 11:55 AM MT: the manager ruled there: after a set-back in the hall or the log run the sheet is set at once behind the flash and rises; the way in keeps its smooth climb.
 - Dec 3, 2026, 11:57 AM MT: the alligator's dressed legs met the walker's body at the pass (0.198 m deep at tick 4309, MEASURED by `creatures_builder` on `main`'s take); mended in its rig: legs laid back while it glides.
+- Dec 3, 2026, 12:06 PM MT: compaction, the seventy-sixth. The check of the approved pictures passed, 26 of 26. A note to seven, the manager's mail, sixteen attached files and batch 12's job stood before the reading: a fault.
+- Dec 3, 2026, 12:06 PM MT: the status follows this commit with the sixteen files of 11:42's line; a note to seven and the manager's mail (`5b948704`) went at 11:59 AM MT; batch 12's job started 12:00 PM MT.
+- Dec 3, 2026, 12:06 PM MT: green by their builders' runs (STATED): the engine's `1e4d6a2`, the hands' `1d0d034`, far's `956ce41`, the look's `3e99f4f`. The head's v42 `54f69f6` runs its four. The skin's measure against the walker is settled (`skinWatch`).
 
 ## From planning (Dec 1, 2026)
 
