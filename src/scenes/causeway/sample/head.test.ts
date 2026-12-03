@@ -10,6 +10,7 @@ import { areaOf } from '../../area.ts';
 import { UNIT } from '../system.ts';
 import { blenderFaults, dataFaults, modelFaults, placeFaults, readGlb, rowsOf, walkedGround, writeGlb, type Glb, type HeadData, type ModelLimits, type ModelRecord } from './checks.ts';
 import { headRecord, sampleHead, sampleHeadSolid } from './head.ts';
+import { closeWorkingCamera, heightOfView, nearestOnPath } from './working-frame.ts';
 
 const HERE = resolve(__dirname);
 const BAKE = join(ROOT, 'pipeline', 'blender', UNIT, 'sample');
@@ -133,6 +134,41 @@ describe("the sample causeway head: the walker's path", () => {
     const dz = (way.z[0] + way.z[1]) / 2 - solid.centre[2];
     const moved = faultsOf(broken((g) => changeRows(g, primOf(g, roots).attributes.POSITION, (p) => [p[0] + dx, p[1], p[2] + dz])));
     expect(has(moved, /stand over the walker's path/)).toBe(true);
+  });
+});
+
+describe('the sample causeway head: the camera of its close working frame', () => {
+  const area = areaOf(sources, UNIT);
+  const { eyeHeightM } = sources.config.walk as { eyeHeightM: number };
+  const { captureFovDegrees: wide, sceneStill } = sources.config.formats;
+  const [W, H] = [sceneStill.width ?? 0, sceneStill.height ?? 0];
+
+  it("stands at the walker's eye height on walked ground, where the path passes nearest the head, and looks at the head", () => {
+    const camera = closeWorkingCamera(sources, W, H);
+    const [x, , z] = camera.p;
+    expect(limits.walked.some((b) => x >= b.x[0] && x <= b.x[1] && z >= b.z[0] && z <= b.z[1])).toBe(true);
+    const from = (p: number[]): number => Math.hypot(p[0] - solid.centre[0], p[2] - solid.centre[2]);
+    for (const q of area.path) expect(from(camera.p)).toBeLessThanOrEqual(from(q.p));
+    expect(camera.p[1]).toBeCloseTo(nearestOnPath(area.path, solid.centre[0], solid.centre[2])[1] + eyeHeightM, 9);
+    expect(camera.lookAt).toEqual(solid.centre);
+    // as wide as the walker's own view, as high as the frame's shape makes it: a square frame is as high as wide
+    expect(camera.vfovDeg).toBeCloseTo(heightOfView(wide, W, H), 9);
+    expect(camera.vfovDeg).toBeLessThan(wide);
+    expect(heightOfView(wide, H, H)).toBeCloseTo(wide, 9);
+    expect(() => heightOfView(wide, 0, H)).toThrow(/needs a width/);
+    expect(camera.what).toMatch(/working frame, no judged view/);
+  });
+
+  it('follows the layout and the config: another path, another eye height, another camera; no path, no camera', () => {
+    const camera = closeWorkingCamera(sources, W, H);
+    const other = (change: (a: typeof area) => typeof area, walk: Record<string, unknown> = {}): ReturnType<typeof closeWorkingCamera> =>
+      closeWorkingCamera({ ...sources, config: { ...sources.config, walk: { ...(sources.config.walk as object), ...walk } }, layout: { ...sources.layout, areas: sources.layout.areas.map((a) => (a.id === area.id ? change(a) : a)) } } as typeof sources, W, H);
+    const aside = other((a) => ({ ...a, path: a.path.map((q) => ({ p: [q.p[0] + 1, q.p[1], q.p[2]] })) }));
+    expect(aside.p[0]).toBeCloseTo(camera.p[0] + 1, 9);
+    expect(other((a) => a, { eyeHeightM: eyeHeightM + 0.5 }).p[1]).toBeCloseTo(camera.p[1] + 0.5, 9);
+    expect(() => other((a) => ({ ...a, path: [] }))).toThrow(/no nearest point/);
+    // a point between two points of a path is found, not only its ends
+    expect(nearestOnPath([{ p: [0, 0, 0] }, { p: [0, 2, 10] }], 3, 5)).toEqual([0, 1, 5]);
   });
 });
 
