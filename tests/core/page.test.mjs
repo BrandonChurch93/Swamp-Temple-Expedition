@@ -1207,6 +1207,42 @@ describe('the page in the headset emulator', () => {
     });
   });
 
+  test('an emulator run: a session the device ends by itself is over for the page too; the flat view draws as before, the ticks go on, and the page enters again', async () => {
+    // The session the page was given is kept by the test, so that it can be ended from outside the page's own code, as a device does.
+    const kept = `${EMULATOR}
+;(() => { const xr = navigator.xr; const ask = xr.requestSession.bind(xr); xr.requestSession = async (...a) => { const s = await ask(...a); window.sessionGiven = s; return s; }; })();`;
+    const { page, said } = await openAt({ mode: 'capture', tier: 'rough', scene: 'world', device: 'headset' }, kept, SIZE, 'light');
+    const device = async () => (await page.evaluate(() => window.showcase.info())).world.device;
+    const flat = () => page.evaluate((view) => window.showcase.still(view).then((r) => ({ width: r.width, height: r.height, drawCalls: r.drawCalls > 0 })), Object.keys(CONFIG.views)[0]);
+    await page.evaluate(() => {
+      window.emulator.stereoEnabled = true;
+      window.emulator.primaryInputMode = 'controller';
+    });
+    const flatBefore = await flat();
+    await page.evaluate(() => window.showcase.enterHeadset());
+    const first = await page.evaluate(() => window.showcase.headsetEyes());
+    expect(first.eyes.length).toBe(2);
+    expect(await device()).toMatchObject({ inSession: true, drawnInto: true });
+    await page.evaluate(() => window.sessionGiven.end());
+    await waitOnPage(page, () => window.showcase.info().world.device.inSession === false);
+    const drawnTill = (await device()).framesDrawn;
+    expect(await flat()).toEqual(flatBefore);
+    const tick = (await page.evaluate(() => window.showcase.state())).tick;
+    await page.evaluate(() => window.showcase.step(3));
+    expect((await page.evaluate(() => window.showcase.state())).tick).toBe(tick + 3);
+    // No frame of the ended session was drawn after its end.
+    expect((await device()).framesDrawn).toBe(drawnTill);
+    // And the page enters again: a new session is asked, and both eyes are drawn.
+    await page.evaluate(() => window.showcase.enterHeadset());
+    const again = await page.evaluate(() => window.showcase.headsetEyes());
+    expect(again.eyes.length).toBe(2);
+    for (const eye of again.eyes) expect(eye.drawn).toBeGreaterThan(eye.pixels / 2);
+    expect(await device()).toMatchObject({ inSession: true });
+    expect((await device()).framesDrawn).toBeGreaterThan(drawnTill);
+    await page.evaluate(() => window.showcase.leaveHeadset());
+    expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
+  });
+
   test('an emulator run: the same inputs give the same state with a session and without one', async () => {
     const address = { mode: 'capture', tier: 'rough', scene: 'world', device: 'headset' };
     const TICKS = HZ;
