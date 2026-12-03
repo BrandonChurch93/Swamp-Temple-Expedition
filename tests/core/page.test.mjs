@@ -1061,6 +1061,81 @@ describe('the world on the page', () => {
     expect(outside.rgb.equals(bare.rgb)).toBe(true);
   });
 
+  test('a built model with a skin is drawn with it: at rest the picture of the same shape with no skeleton, bent where a bone is set by its name, the same frame for the same tick in any order', async () => {
+    const { stripGlb, STRIP } = await import('./small-world/glb.mjs');
+    const { PUBLIC_DIR, MODEL_ENDING } = await import('../../src/core/models.ts');
+    const { SMALL_MODEL, MODEL_WORD, BONE_WITH_TICK } = await import('./small-world/small-world.ts');
+    const { LOOK_WORD, LOOK_SEEN, DRESS } = await import('./small-world/small-look.ts');
+    const folder = 'models-of-the-tests';
+    mkdirSync(join(dirs.light, folder), { recursive: true });
+    const colour = [0.2, 0.6, 0.9];
+    const mask = [0.5, 0.25, 1];
+    writeFileSync(join(dirs.light, folder, `skinned${MODEL_ENDING}`), stripGlb({ colour, mask }));
+    writeFileSync(join(dirs.light, folder, `unskinned${MODEL_ENDING}`), stripGlb({ colour, skin: false }));
+    const file = (name) => `${PUBLIC_DIR}/${folder}/${name}${MODEL_ENDING}`;
+    const [far, dome] = CONFIG.look.lightGroups;
+    const lights = { [MODEL_WORD.far]: far, [MODEL_WORD.dome]: dome };
+    const [, tip] = STRIP.bones;
+    // The still of the first view, or the frames of a resting take in the order given, each from one fresh page.
+    const drawn = async (query, frames = null) => {
+      const { page } = await worldPage(query);
+      const got = await page.evaluate(async ({ view, frames, preset, seen }) => {
+        const out = [];
+        if (frames === null) {
+          const record = await window.showcase.still(view);
+          out.push({ record, base64: window.showcase.pixels().base64 });
+        } else {
+          await window.showcase.loadTake({ preset, frames: Math.max(...frames) + 1, inputs: [] });
+          for (const index of frames) {
+            const record = await window.showcase.frame(index);
+            out.push({ record, base64: window.showcase.pixels().base64 });
+          }
+        }
+        return { out, scene: window.showcase.info().scene, seen: window[seen] ?? null };
+      }, { view: Object.keys(CONFIG.views)[0], frames, preset: START_PRESET, seen: LOOK_SEEN });
+      const all = got.out.map((one) => ({ ...one, rgb: Buffer.from(one.base64, 'base64') }));
+      return { ...all[0], all, scene: got.scene, seen: got.seen };
+    };
+    const count = (a, b) => { let n = 0; for (let i = 0; i < a.length; i += 3) if (a[i] !== b[i] || a[i + 1] !== b[i + 1] || a[i + 2] !== b[i + 2]) n += 1; return n; };
+    const bare = await drawn({});
+    const plain = await drawn({ [MODEL_WORD.key]: file('unskinned'), ...lights });
+    expect(count(plain.rgb, bare.rgb)).toBeGreaterThan(500);
+    // At rest a skinned strip stands where the thing's pose puts it: the very picture of the same shape with no skeleton.
+    const rest = await drawn({ [MODEL_WORD.key]: file('skinned'), ...lights });
+    expect(rest.scene.modelsDrawn).toMatchObject({ named: 1, drawn: 1, failed: [] });
+    expect(rest.rgb.equals(plain.rgb)).toBe(true);
+    // A bone set by its name bends the strip: its upper edge swings about the strip's middle, and the lower half stays.
+    const bent = await drawn({ [MODEL_WORD.key]: file('skinned'), [MODEL_WORD.bones]: `${tip}:90`, ...lights });
+    expect(bent.scene.modelsDrawn).toMatchObject({ named: 1, drawn: 1, failed: [] });
+    expect(count(bent.rgb, rest.rgb)).toBeGreaterThan(300);
+    expect(count(bent.rgb, bare.rgb)).toBeGreaterThan(500);
+    const straight = await drawn({ [MODEL_WORD.key]: file('skinned'), [MODEL_WORD.bones]: `${tip}:0`, ...lights });
+    expect(straight.rgb.equals(rest.rgb)).toBe(true);
+    // A bone the skeleton does not hold, and a bone of a file with no skin: not drawn, and said.
+    const lacking = await drawn({ [MODEL_WORD.key]: file('skinned'), [MODEL_WORD.bones]: 'elbow:90', ...lights });
+    expect(lacking.scene.modelsDrawn).toMatchObject({ named: 1, drawn: 0, failed: [{ file: file('skinned'), why: 'its skeleton holds no bone named "elbow"' }] });
+    expect(lacking.rgb.equals(bare.rgb)).toBe(true);
+    const boneless = await drawn({ [MODEL_WORD.key]: file('unskinned'), [MODEL_WORD.bones]: `${tip}:90`, ...lights });
+    expect(boneless.scene.modelsDrawn).toMatchObject({ named: 1, drawn: 0, failed: [{ file: file('unskinned'), why: `it carries no skin, and the thing sets the bone "${tip}"` }] });
+    expect(boneless.rgb.equals(bare.rgb)).toBe(true);
+    // The tick alone bends it: a frame is the same bytes alone, in a run and out of order, and a bone the list
+    // leaves out is back at its rest whatever was drawn before.
+    const byTick = { [MODEL_WORD.key]: file('skinned'), [MODEL_WORD.bones]: `${tip}:${BONE_WITH_TICK}`, ...lights };
+    const run = await drawn(byTick, [0, 4, 8]);
+    const back = await drawn(byTick, [8, 4, 0]);
+    const alone = await drawn(byTick, [4]);
+    expect(run.all[1].record.tick).toBeGreaterThan(0);
+    expect(count(run.all[0].rgb, run.all[1].rgb)).toBeGreaterThan(50);
+    expect(count(run.all[1].rgb, run.all[2].rgb)).toBeGreaterThan(50);
+    [0, 1, 2].forEach((i) => expect(back.all[2 - i].rgb.equals(run.all[i].rgb), `frame ${i * 4}`).toBe(true));
+    expect(alone.rgb.equals(run.all[1].rgb)).toBe(true);
+    // The look dresses a skinned model as any other: by the material name of the file, with the masks on its shapes, and it bends in the look's material.
+    const painted = await drawn({ [MODEL_WORD.key]: file('skinned'), [MODEL_WORD.bones]: `${tip}:90`, [LOOK_WORD.dress]: DRESS.paint });
+    expect(painted.seen.dressed).toEqual([{ part: SMALL_MODEL.part, materials: ['sheet'], userData: expect.objectContaining({ part: SMALL_MODEL.part, standIn: false }), mask: [...mask, 1] }]);
+    expect(count(painted.rgb, bare.rgb)).toBe(count(bent.rgb, bare.rgb));
+    expect(count(painted.rgb, bent.rgb)).toBeGreaterThan(500);
+  });
+
   test('a still of a judged view is drawn from the view\'s own camera, as the layout carries it; a view with none stays at the walker\'s eyes', async () => {
     const { viewCameras } = await import('../../src/build/view-cameras.ts');
     const { VIEW_CAMERAS } = await import('./small-world/small-world.ts');

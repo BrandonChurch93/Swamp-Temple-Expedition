@@ -185,9 +185,27 @@ export interface BuiltModel {
    * not hold is not drawn, and is said. Where it is left out the whole file is drawn.
    */
   node?: string;
+  /**
+   * For a file that carries a skin (a skeleton that bends its mesh): the bones the unit sets at this tick, each
+   * by the name the file gives it. A bone that is not named rests as the file has it. Nothing is kept from one
+   * tick to the next: every bone is put back to its rest and then set from this list, so the same list gives
+   * the same shape whatever was drawn before. No action of the file is played and no clock is read. A name the
+   * file's skeleton does not hold is not drawn, and is said. A thing names bones or a node, not both.
+   */
+  bones?: Readonly<Record<string, BoneSet>>;
   /** The model's file, as a path from the root of the repo: a `.glb` under `public/`, in plain names. */
   file: string;
   pose: Pose;
+}
+
+/**
+ * Where a unit sets one bone, in the frame of the bone's parent in the file (as glTF holds a node): its turn,
+ * and its place in metres where the bone also moves. Where `p` is left out the bone stays at its rest place and
+ * only turns, about its own origin: a joint.
+ */
+export interface BoneSet {
+  q: Quat;
+  p?: Vec3;
 }
 
 /**
@@ -299,6 +317,7 @@ export function faultsOf(list: DrawList, units: readonly string[]): string[] {
     if (!named(thing.part)) say('it names no part');
     if (thing.piece !== undefined && !named(thing.piece)) say('its piece has an empty name');
     if (thing.is === 'model' && thing.node !== undefined && !named(thing.node)) say('its node has an empty name');
+    if (thing.is === 'model' && thing.node !== undefined && thing.bones !== undefined) say('it names a node and bones: a thing names one of the two');
     const key = `${thing.part}\u0000${thing.piece ?? ''}`;
     if (seen.has(key)) say(`the part and piece "${thing.part}"${thing.piece ? ` / "${thing.piece}"` : ''} stand twice in the list`);
     seen.add(key);

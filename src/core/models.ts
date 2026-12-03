@@ -13,6 +13,7 @@
 // actions, the two sets by tier, a material of the look's own, and the flat view's curve in a session.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { clone as cloneWithSkeleton } from 'three/examples/jsm/utils/SkeletonUtils.js';
 import type { BuiltModel, GroupLight, Lights, Pose, Vec3 } from './draw.ts';
 import { PUBLIC_DIR } from './public-dir.ts';
 
@@ -48,7 +49,18 @@ interface Placed {
   /** The material each mesh came with, to put back after a flat draw. */
   own: Map<THREE.Mesh, THREE.Material | THREE.Material[]>;
   flat: THREE.MeshBasicMaterial;
+  /** The bones of the thing's own skeleton, by the names the file gives them, each with its rest in the file. Empty where the file carries no skin. */
+  bones: Map<string, { bone: THREE.Object3D; p: THREE.Vector3; q: THREE.Quaternion }>;
 }
+
+/** True where a file carries a skin: a mesh that a skeleton bends. */
+const hasSkin = (scene: THREE.Object3D): boolean => {
+  let skinned = false;
+  scene.traverse((node) => {
+    if ((node as THREE.SkinnedMesh).isSkinnedMesh) skinned = true;
+  });
+  return skinned;
+};
 
 const keyOf = (thing: BuiltModel): string => `${thing.part}\u0000${thing.piece ?? ''}`;
 
@@ -61,7 +73,8 @@ const nameInFile = (node: THREE.Object3D): string => String((node.userData as { 
  * file holds no node of that name.
  */
 function shapesOf(scene: THREE.Object3D, name: string | undefined): THREE.Object3D | null {
-  if (name === undefined) return scene.clone(true);
+  // A file with a skin is copied with its skeleton, so that each thing bends its own bones and none the file's.
+  if (name === undefined) return hasSkin(scene) ? cloneWithSkeleton(scene) : scene.clone(true);
   let found: THREE.Object3D | null = null;
   scene.traverse((node) => {
     if (found === null && node !== scene && nameInFile(node) === name) found = node;
@@ -151,6 +164,25 @@ export class ModelsDrawer {
     return entry;
   }
 
+  /**
+   * Sets the bones of a thing for this tick: every bone back to its rest in the file, then each bone the thing
+   * names as the thing has it. Nothing is kept from the tick before. Gives the words of what the file lacks,
+   * where the thing names a bone its skeleton does not hold or names bones and the file carries no skin.
+   */
+  private static bend(placed: Placed, thing: BuiltModel): string | null {
+    for (const { bone, p, q } of placed.bones.values()) {
+      bone.position.copy(p);
+      bone.quaternion.copy(q);
+    }
+    for (const [name, set] of Object.entries(thing.bones ?? {})) {
+      const found = placed.bones.get(name);
+      if (!found) return placed.bones.size === 0 ? `it carries no skin, and the thing sets the bone "${name}"` : `its skeleton holds no bone named "${name}"`;
+      found.bone.quaternion.set(set.q[0], set.q[1], set.q[2], set.q[3]);
+      if (set.p) found.bone.position.set(set.p[0], set.p[1], set.p[2]);
+    }
+    return null;
+  }
+
   private static place(root: THREE.Object3D, pose: Pose): void {
     // A model's sizes are in its file, in metres: the pose turns and places and never scales.
     root.position.set(pose.p[0], pose.p[1], pose.p[2]);
@@ -197,16 +229,25 @@ export class ModelsDrawer {
           }
         }
         const own = new Map<THREE.Mesh, THREE.Material | THREE.Material[]>();
+        const bones: Placed['bones'] = new Map();
         root.traverse((o) => {
           if ((o as THREE.Mesh).isMesh) own.set(o as THREE.Mesh, (o as THREE.Mesh).material);
+          // A bent mesh is not where its rest shape lies: it is never left out of a draw by where that shape is.
+          if ((o as THREE.SkinnedMesh).isSkinnedMesh) o.frustumCulled = false;
+          if ((o as THREE.Bone).isBone) bones.set(nameInFile(o), { bone: o, p: o.position.clone(), q: o.quaternion.clone() });
         });
-        placed = { file: thing.file, thing, root, own, flat: new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }) };
+        placed = { file: thing.file, thing, root, own, flat: new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }), bones };
         this.placed.set(key, placed);
         this.group.add(root);
       }
       if (placed) {
         placed.thing = thing;
         ModelsDrawer.place(placed.root, thing.pose);
+        const lacking = ModelsDrawer.bend(placed, thing);
+        if (lacking !== null) {
+          this.without.set(key, { file: thing.file, why: lacking });
+          this.drop(key);
+        }
       }
     }
     for (const key of [...this.placed.keys()]) if (!seen.has(key)) this.drop(key);

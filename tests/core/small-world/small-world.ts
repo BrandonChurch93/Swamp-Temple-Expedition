@@ -2,7 +2,7 @@
 // drawing contract, until the folders of the units deliver theirs. A room with a floor from an outline, two
 // walls, a pool of water, a pillar, a log that swings with the tick, a box to take, and one line of words.
 // Every size here is the test's own and stands in no world: nothing of it ships.
-import { NO_TURN, turnAboutY, type DrawList, type FolderDrawing, type PlanPoint, type Vec3 } from '../../../src/core/draw.ts';
+import { NO_TURN, turnAboutY, type DrawList, type FolderDrawing, type PlanPoint, type Quat, type Vec3 } from '../../../src/core/draw.ts';
 import type { ColliderPicture } from '../../../src/core/standins.ts';
 import type { World } from '../../../src/walk/contract.ts';
 
@@ -91,13 +91,25 @@ export function smallRig(unit: string): FolderDrawing<undefined> {
  * it stands before the walker at the start, a little to the left, with its face to him. `piece` gives it a label
  * and `node` names the one node of the file it draws.
  */
-export const MODEL_WORD = { key: 'model', piece: 'piece', node: 'node', far: 'far', dome: 'dome' } as const;
+export const MODEL_WORD = { key: 'model', piece: 'piece', node: 'node', far: 'far', dome: 'dome', bones: 'bones' } as const;
+/**
+ * How the word `bones` of the address sets a bone of the small model: `<name>:<degrees>` turns the bone by so
+ * many degrees about its own z at every tick; `<name>:tick` leaves it out at the first tick and turns it by
+ * BONE_DEGREES_A_TICK degrees a tick from then on, so that a frame tells its tick by the bend.
+ */
+export const BONE_WITH_TICK = 'tick';
+export const BONE_DEGREES_A_TICK = 5;
+const turnAboutZ = (degrees: number): Quat => [0, 0, Math.sin((degrees * Math.PI) / 360), Math.cos((degrees * Math.PI) / 360)];
 export const SMALL_MODEL: { slot: string; part: string; at: Vec3 } = { slot: 'smallmodel', part: 'small.model', at: [-0.7, 1.3, -3] };
 
-export function smallModel(unit: string, file: string, piece: string | null = null, node: string | null = null): FolderDrawing<undefined> {
+export function smallModel(unit: string, file: string, piece: string | null = null, node: string | null = null, bones: string | null = null): FolderDrawing<undefined> {
+  const [bone, how] = bones === null ? [null, ''] : bones.split(':');
   return {
     slot: SMALL_MODEL.slot,
-    draw: () => [{ is: 'model', part: SMALL_MODEL.part, unit, standIn: false, file, ...(piece === null ? {} : { piece }), ...(node === null ? {} : { node }), pose: { p: SMALL_MODEL.at, q: NO_TURN } }],
+    draw(_part, tick) {
+      const set = bone === null || (how === BONE_WITH_TICK && tick === 0) ? {} : { bones: { [bone]: { q: turnAboutZ(how === BONE_WITH_TICK ? BONE_DEGREES_A_TICK * tick : Number(how)) } } };
+      return [{ is: 'model', part: SMALL_MODEL.part, unit, standIn: false, file, ...(piece === null ? {} : { piece }), ...(node === null ? {} : { node }), ...set, pose: { p: SMALL_MODEL.at, q: NO_TURN } }];
+    },
   };
 }
 
