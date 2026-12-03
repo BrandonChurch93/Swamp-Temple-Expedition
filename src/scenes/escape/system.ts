@@ -12,7 +12,7 @@ import { buildWalkTable } from '../../walk/table.ts';
 import { inside, topOf } from '../../walk/geometry.ts';
 import { standingRiseMps, waterNext } from '../../walk/timing.ts';
 import type { ActRow, WalkTable } from '../../walk/types.ts';
-import { areaOf, boundsOf, boxBetween, follow, kept, groundOf, rowsBetween, METHOD, partId, report, routeAreas, slotAt, thingActs, thingsNamed, thingsOf, walkShape, walkedInto, type FarArea, type Mechanism, type OwnPart, type Reach, type Seen, type Thing } from '../logrun/blockout.ts';
+import { areaOf, boundsOf, boxBetween, follow, kept, groundOf, rowsBetween, METHOD, partId, report, routeAreas, slotAt, statesOf, thingActs, thingsNamed, thingsOf, walkShape, walkedInto, type FarArea, type Mechanism, type OwnPart, type Reach, type Seen, type Thing } from '../logrun/blockout.ts';
 import { GRIPPING } from '../logrun/takes.ts';
 import { placesOf as heartPlaces } from '../heart/system.ts';
 import { alongOf, lengthOf, lowestBetween, pointAlong, UNIT, wayOut } from './way.ts';
@@ -179,6 +179,25 @@ export function boatBy(slot: EscapeSlot, sources: WalkSources): Vec3 {
   const line = boatOf(sources).line;
   const at = pointAlong(line, slot.boatM);
   return [at[0] - line[0][0], at[1] - line[0][1], at[2] - line[0][2]];
+}
+
+/**
+ * Whether the one flat boat has left the landing and stands at this end of its way (the manager's ruling of
+ * Dec 3, 2026, 2:20 PM MT, in the lead's note of 2:24 PM MT: "There is one flat boat"; on the way in it lies at
+ * the landing and the layout's waiting boat "is not in the scene"; while the walker is inside the temple, "at a
+ * moment when neither place can be seen", it leaves the landing and stands where the layout has it waiting).
+ *
+ * THE TRIGGER, this folder's choice: the row of the walk's table that leads out of the heart into the first
+ * state of the escape's own area, the idol lifted off the altar, with which the flood starts (src/walk/WALK.md,
+ * "Idol and the flood"; world/layout.json, the landing's boat: the flood lifts it off its mooring). The walker
+ * stands at the altar then, in the innermost room. It is two things switched, not one moved: from that row on,
+ * in every state of the escape's area, the waiting boat is in the scene (drawn, a floor, a thing the feet
+ * reach), and in every state before it nothing of it is. The landing's folder reads this same function for its
+ * own boat, so that the two switch in one tick. It goes by the table's state alone: a world made at a later
+ * state, at a preset or behind a set-back, has the boat here. No state is added and no number of the layout moves.
+ */
+export function boatLeftLanding(slot: Pick<EscapeSlot, 'at'>, world: Pick<World, 'sources' | 'table'>): boolean {
+  return kept(world.table, 'the states the boat is here in', () => new Set(statesOf(world.table, world.sources, UNIT).map((s) => s.id)), world.sources).has(slot.at);
 }
 
 /** The things that move by a travel of the layout: those that stand in a room fall at the act by which the table sets their fall off (`fallActs`); the others go with the boat. */
@@ -386,6 +405,8 @@ export function waterOf(slot: EscapeSlot, world: World, over: FarArea[] = underW
  * floor less half the body's width on every side, so that the boat never leaves from under a foot on its edge.
  */
 export function reachOf(slot: EscapeSlot, world: World): Reach[] {
+  // The boat is reached only where it is: nothing of it is in the scene before it has left the landing.
+  if (!boatLeftLanding(slot, world)) return [];
   const { verb, thing } = boarding(world.sources, world.table);
   const boat = boatOf(world.sources);
   const deck = boatFloor(slot, world.sources).shape;
@@ -482,6 +503,8 @@ export const system: System<EscapeSlot> = {
     return sunkAtTick({ ...slot, surfaceYM, climbedTicks, alongM, boatM, fallen, waveShare }, before, tick);
   },
   moving(slot, _tick, world) {
+    // No floor of the boat, and no step onto it, stands at the foot of the flight before the boat has come there.
+    if (!boatLeftLanding(slot, world)) return { shapes: [], waters: waterOf(slot, world), floors: [] };
     const step = slot.boatM === 0 ? stepOn(world) : null;
     return { shapes: [], waters: waterOf(slot, world), floors: step ? [boatFloor(slot, world.sources), step] : [boatFloor(slot, world.sources)] };
   },
