@@ -22,71 +22,106 @@ def sample_field(g, P, F=None):
 
 
 def blur(F, r):
-    """The field smoothed over r cells each way, twice: roots bridge the small hollows instead of lining them."""
-    out = np.minimum(F, 0.5).astype(np.float32)
-    for _ in range(2):
-        for ax in range(3):
-            pad = [(0, 0)] * 3
-            pad[ax] = (r + 1, r)
-            c = np.cumsum(np.pad(out, pad, mode="edge"), axis=ax, dtype=np.float32)
-            n = out.shape[ax]
-            hi = np.take(c, np.arange(2 * r + 1, 2 * r + 1 + n), axis=ax)
-            lo = np.take(c, np.arange(0, n), axis=ax)
-            out = (hi - lo) / (2 * r + 1)
+    """The field smoothed over r cells each way."""
+    out = F.astype(np.float32)
+    for ax in range(3):
+        pad = [(0, 0)] * 3
+        pad[ax] = (r + 1, r)
+        c = np.cumsum(np.pad(out, pad, mode="edge"), axis=ax, dtype=np.float64)
+        n = out.shape[ax]
+        hi = np.take(c, np.arange(2 * r + 1, 2 * r + 1 + n), axis=ax)
+        lo = np.take(c, np.arange(0, n), axis=ax)
+        out = ((hi - lo) / (2 * r + 1)).astype(np.float32)
     return out
+
+
+def _slide(F, r, fn):
+    out = F
+    for ax in range(3):
+        pad = [(0, 0)] * 3
+        pad[ax] = (r, r)
+        P = np.pad(out, pad, mode="edge")
+        n = out.shape[ax]
+        acc = None
+        for k in range(2 * r + 1):
+            sl = [slice(None)] * 3
+            sl[ax] = slice(k, k + n)
+            acc = P[tuple(sl)].copy() if acc is None else fn(acc, P[tuple(sl)])
+        out = acc
+    return out
+
+
+def closed(F, r):
+    """The stone with its hollows narrower than r cells filled (grown, then shrunk back):
+    a root bridges the eye's hollow and the cut of the mouth instead of lining them."""
+    m = r + 1  # air round the block, so that the shrinking never reaches in from the grid's edge
+    P = np.pad(F, m, mode="constant", constant_values=float(F.max()))
+    P = _slide(_slide(P, r, np.minimum), r, np.maximum)
+    return P[m:-m, m:-m, m:-m]
 
 
 def lay(N, g, size, seed):
     W, H, D = size
     rng = np.random.default_rng(seed + 2)
-    Fb = blur(g.F, max(1, int(round(N("rootBridgeM") / g.vox))))
+    # the field as a true distance near the skin (it is steeper than one where the crown closes)
+    gx, gy, gz = np.gradient(g.F, g.vox)
+    Fd = np.clip(g.F / np.maximum(np.sqrt(gx * gx + gy * gy + gz * gz), 0.2), -0.3, 0.3).astype(np.float32)
+    del gx, gy, gz
+    Fc = blur(closed(Fd, max(1, int(round(N("rootBridgeM") / g.vox)))), 1)
     e = g.vox
+    y0 = g.y0 + N("rootKnotBackM")
 
     def grad(p):
-        d = np.array([sample_field(g, p + np.array(o) * e, Fb)[0] - sample_field(g, p - np.array(o) * e, Fb)[0] for o in ((1, 0, 0), (0, 1, 0), (0, 0, 1))])
+        d = np.array([sample_field(g, p + np.array(o) * e, Fc)[0] - sample_field(g, p - np.array(o) * e, Fc)[0] for o in ((1, 0, 0), (0, 1, 0), (0, 0, 1))])
         n = np.linalg.norm(d)
         return d / n if n > 1e-9 else np.array([0.0, 0.0, 1.0])
 
+    def az(p):
+        return np.arctan2(p[0], -(p[1] - y0))
+
     step = N("rootStepM")
+    down = np.array([0.0, 0.0, -1.0])
     out = []
-    y0 = g.y0
-    for angle_deg, r_top, r_foot, start_r, wander in N("roots"):
-        a = np.radians(angle_deg + rng.uniform(-1, 1) * N("rootAngleJitterDeg"))
-        radial = np.array([np.sin(a), -np.cos(a), 0.0])
-        p = np.array([0.0, y0, H]) + radial * start_r * W / 2 + np.array([0, 0, 0.15])
+    for a_top, a_foot, r_top, r_foot, wander in N("roots"):
+        a0 = np.radians(a_top + rng.uniform(-1, 1) * N("rootAngleJitterDeg"))
+        a1 = a0 + np.radians(a_foot - a_top)
+        radial = np.array([np.sin(a0), -np.cos(a0), 0.0])
+        p = np.array([0.0, y0, H - 2 * e]) + radial * N("rootKnotM")
         pts, rad = [], []
+        sw = N("rootSway")  # a slow swing round the head: how far in degrees, how many turns down the head
+        sway = (np.radians(sw[0]) * rng.uniform(0.4, 1.0) * (1.0 if r_top < sw[2] else 0.4), rng.uniform(0, 2 * np.pi), 2 * np.pi * sw[1] * rng.uniform(0.6, 1.4))
         drift = 0.0
-        length_guess = H + W / 2
-        for i in range(int(4 * length_guess / step)):
-            t = min(1.0, i * step / length_guess)
+        for i in range(int(N("rootMaxM") / step)):
+            t = float(np.clip(1.0 - p[2] / H, 0.0, 1.0))
             r = r_top + (r_foot - r_top) * t
             n = grad(p)
-            # sit on the smoothed skin, part sunk
-            for _ in range(2):
-                p = p - n * (sample_field(g, p, Fb)[0] - r * N("rootSitOut"))
+            for _ in range(2):  # sit on the closed skin, part sunk
+                p = p - n * float(np.clip(sample_field(g, p, Fc)[0] - r * N("rootSitOut"), -step, step))
                 n = grad(p)
             pts.append(p.copy())
             rad.append(r * (1.0 + N("rootLump") * rng.uniform(-1, 1)))
             if p[2] <= N("rootEndZ") * H:
                 break
-            down = np.array([0.0, 0.0, -1.0])
             tdir = down - np.dot(down, n) * n
-            if np.linalg.norm(tdir) < 0.35:  # on the flat of the crown: head outward
-                tdir = radial - np.dot(radial, n) * n + 0.35 * tdir
-            tdir /= np.linalg.norm(tdir)
+            if n[2] > N("rootCrownFlat"):  # on the flat of the crown: head outward
+                tdir = radial - np.dot(radial, n) * n + 0.3 * tdir
+            tdir /= max(np.linalg.norm(tdir), 1e-9)
             side = np.cross(n, tdir)
-            drift = 0.93 * drift + 0.07 * rng.normal() * 6.0
-            d = tdir + side * np.clip(drift, -1.5, 1.5) * wander
+            want = a0 + (a1 - a0) * t + sway[0] * np.sin(sway[1] + sway[2] * t)
+            err = (want - az(p) + np.pi) % (2 * np.pi) - np.pi
+            sgn = 1.0 if ((az(p + side * e) - az(p) + np.pi) % (2 * np.pi) - np.pi) > 0 else -1.0
+            steer = 0.0 if n[2] > N("rootCrownFlat") else float(np.clip(N("rootSteer") * err, -0.9, 0.9)) * sgn
+            drift = 0.9 * drift + 0.1 * rng.normal() * 3.0
+            d = tdir + side * (steer + float(np.clip(drift, -1.0, 1.0)) * wander)
             d /= np.linalg.norm(d)
             p = p + d * step
         if len(pts) > 4:
             pts = np.array(pts)
             rad = np.array(rad)
-            # ease the line, taper both ends
-            for _ in range(2):
+            for _ in range(2):  # ease the line
                 pts[1:-1] = 0.25 * pts[:-2] + 0.5 * pts[1:-1] + 0.25 * pts[2:]
-            k = np.arange(len(rad))
-            rad = rad * np.clip(k / 3.0, 0.15, 1.0)
+            for _ in range(6):  # and its thickness: slow swells, no beads
+                rad[1:-1] = 0.25 * rad[:-2] + 0.5 * rad[1:-1] + 0.25 * rad[2:]
             out.append((pts, rad))
     return out
 

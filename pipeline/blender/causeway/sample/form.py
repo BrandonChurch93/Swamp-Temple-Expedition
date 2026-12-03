@@ -199,6 +199,9 @@ def face_planes(N, H, x, z, upto=None):
         wing = N("noseWingOutM") - N("noseWingSideSlope") * np.maximum(ax - N("noseWingHalfM"), 0.0) \
             - N("noseWingTopSlope") * np.maximum(z - (znb + N("noseWingTallM")), 0.0)
         nose = smax(nose, wing, ks)
+        nb = N("noseBall")  # the tip swells: a blunt ball at the ridge's end
+        qb = 1.0 - (ax / nb[0]) ** 2 - ((z - (znb + nb[2])) / nb[1]) ** 2
+        nose = smax(nose, nb[3] * np.clip(qb, 0.0, 1.0) ** nb[4] - 10.0 * np.clip(-qb, 0.0, None), ks)
         ch = N("noseChip")  # the broken tip: a plane across one lower corner
         nose = smin(nose, ch[0] + ch[1] * x + ch[2] * (z - zt), k)
         nose = nose - N("noseTopSlope") * np.maximum(z - zr, 0.0) - N("noseUnderSlope") * np.maximum(znb - z, 0.0)

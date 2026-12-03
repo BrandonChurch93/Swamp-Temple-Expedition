@@ -27,6 +27,7 @@ def args():
     p.add_argument("--fine", action="store_true")
     p.add_argument("--looks", default="front,threequarter")
     p.add_argument("--export", action="store_true", help="make the kept model: lighter mesh, maps, vertex colour, .glb")
+    p.add_argument("--roots", action="store_true", help="a working look with the roots laid on")
     p.add_argument("--record", default=None, help="where the table of the made model is written")
     return p.parse_args(sys.argv[sys.argv.index("--") + 1:])
 
@@ -134,6 +135,19 @@ def plain_look(N, ob, size, out, name, looks, keep_material=False):
         t = time.time()
         bpy.ops.render.render(write_still=True)
         print("LOOK %s %.1fs" % (path, time.time() - t))
+        # the rows of the stone alone in this look, found by code, for the side-by-side with the sheet
+        bpy.context.view_layer.update()
+        co = np.empty(len(ob.data.vertices) * 3, np.float32)
+        ob.data.vertices.foreach_get("co", co)
+        co = np.concatenate([co.reshape(-1, 3), np.ones((len(ob.data.vertices), 1), np.float32)], axis=1)
+        V = np.array(cam.matrix_world.inverted())
+        P = np.array(cam.calc_matrix_camera(bpy.context.evaluated_depsgraph_get(), x=sc.render.resolution_x, y=sc.render.resolution_y))
+        c = co @ (P @ V).T
+        rows = (1.0 - (c[:, 1] / c[:, 3] * 0.5 + 0.5)) * sc.render.resolution_y
+        cols = (c[:, 0] / c[:, 3] * 0.5 + 0.5) * sc.render.resolution_x
+        with open(path + ".json", "w") as f:
+            json.dump({"what": "Rows and columns of the stone alone in this working look, from its points through the look's camera.",
+                       "topRow": float(rows.min()), "footRow": float(rows.max()), "leftCol": float(cols.min()), "rightCol": float(cols.max())}, f)
         made.append(path)
     return made
 
@@ -195,6 +209,12 @@ def main():
         if a.looks:
             plain_look(N, lo, (W, H, D), a.out, a.name + ".kept", a.looks.split(","), keep_material=True)
     elif a.looks:
+        if a.roots:
+            import bake
+            t = time.time()
+            gc = g if not a.fine else form.build(N, (W, H, D), N("voxelM"), seed=seed)
+            rt, nroots = bake.roots_object(N, gc, (W, H, D), seed)
+            print("ROOTS %d lines, triangles %d in %.1fs" % (nroots, len(rt.data.polygons), time.time() - t))
         plain_look(N, ob, (W, H, D), a.out, a.name, a.looks.split(","))
 
 
