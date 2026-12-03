@@ -128,7 +128,7 @@ function areaSection(a: AreaRows, subject: string, table: WalkTable, told: Told)
 
   out.push('States:', '');
   for (const s of a.states) {
-    const notes = [s.room ? `in the room of ${code(s.room)}` : '', s.place ? `the same place as ${code(s.place)}` : '', s.noReach ? 'a thing let go here cannot be reached' : ''].filter(Boolean);
+    const notes = [s.room ? `in the room of ${code(s.room)}` : '', s.place ? `the same place as ${code(s.place)}` : '', s.stop !== undefined ? `made by a preset, it stands at stop ${s.stop} of the area's path in ${code('world/layout.json')}, counted from 0` : '', s.noReach ? 'a thing let go here cannot be reached' : ''].filter(Boolean);
     out.push(`- ${code(s.id)}: ${s.what}${notes.length ? ` (${notes.join('; ')})` : ''}.`);
     mark(`The state ${code(s.id)}`, s.open);
   }

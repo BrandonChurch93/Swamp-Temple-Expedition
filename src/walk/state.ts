@@ -366,26 +366,33 @@ export function tableAt(world: World, seed: number, preset: string): Walker {
   return tableWhere(world, seed, (row) => row.unit === unit) ?? startWalk(world.table, seed).walker;
 }
 
-/** Where a preset places the walker: the first point of the path of the preset's unit, or of the route, facing along it. */
-export function presetPlace(sources: WalkSources, preset: string): { p: Vec3; yawDeg: number } {
+/**
+ * Where a preset places the walker: the first point of the path of the preset's unit, or of the route, facing
+ * along it. Where the state the preset makes names a stop of its own (types.ts, StateRow.stop), that stop.
+ */
+export function presetPlace(sources: WalkSources, preset: string, stop = 0): { p: Vec3; yawDeg: number } {
   const areas = sources.layout.areas;
   const unit = preset.split('.')[0];
   const area = areas.find((a) => a.unit === unit && a.path.length > 0) ?? areas.find((a) => a.path.length > 0);
-  const p = area?.path[0].p ?? [0, 0, 0];
-  const next = area?.path[1]?.p;
+  const at = area?.path[stop] ? stop : 0;
+  const p = area?.path[at].p ?? [0, 0, 0];
+  const next = area?.path[at + 1]?.p;
   return { p: [p[0], p[1], p[2]], yawDeg: next ? headingOf(next[0] - p[0], next[2] - p[2]) : 0 };
 }
 
-function rigAt(world: World, preset: string): WalkerPart['rig'] {
+function rigAt(world: World, preset: string, at: string): WalkerPart['rig'] {
   const back = setBackPresets(world).find((x) => x.name === preset);
-  const { p, yawDeg } = back ? { p: back.row.point, yawDeg: facesOf(world, back.row, 0) } : presetPlace(world.sources, preset);
+  const row = indexOf(world).states.get(at);
+  // The state's own stop holds only where the preset is of the state's unit: a preset that names no unit makes the walk's first state.
+  const stop = row && row.unit === preset.split('.')[0] ? row.stop : undefined;
+  const { p, yawDeg } = back ? { p: back.row.point, yawDeg: facesOf(world, back.row, 0) } : presetPlace(world.sources, preset, stop);
   return { p: [p[0], floorAt(world.ground, p[0], p[2]) ?? p[1], p[2]], yawDeg };
 }
 
 /** Makes the whole state: the world's fixed part, a seed and a preset in; the state at tick 0 out. */
 export function makeState(world: World, seed: number, preset: string): WorldState {
   const table = tableAt(world, seed, preset);
-  const stands = placed(world, rigAt(world, preset), stillInputs(world), { gait: 'still', flashTicks: 0, table }, world.ground.waters);
+  const stands = placed(world, rigAt(world, preset, table.at), stillInputs(world), { gait: 'still', flashTicks: 0, table }, world.ground.waters);
   // A state that a step of the feet leaves: the step is counted from where he is made.
   const walker: WalkerPart = stepOutOf(world, table.at) ? { ...stands, stoodAt: [stands.feet[0], stands.feet[1], stands.feet[2]] } : stands;
   const slots: WorldState['slots'] = {};

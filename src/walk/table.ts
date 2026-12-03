@@ -124,13 +124,14 @@ export class AreaBuilder {
   }
 
   /** A state of this area. Its id is the unit's id and a short word of the table's own. */
-  state(key: string, what: string, extra: { noReach?: boolean; room?: string; at?: string; open?: OpenMark } = {}): string {
+  state(key: string, what: string, extra: { noReach?: boolean; room?: string; at?: string; stop?: number; open?: OpenMark } = {}): string {
     const id = `${this.rows.unit}.${key}`;
+    if (extra.stop !== undefined && this.layoutArea.path[extra.stop] === undefined) fail(`the state \`${id}\` stands at stop ${extra.stop} of the path of area ${this.rows.area}, which world/layout.json does not have.`);
     if (extra.room !== undefined) this.t.unit(extra.room);
     if (this.t.states.has(id)) fail(`the state \`${id}\` is written twice.`);
-    const { at, ...rest } = extra;
+    const { at, stop, ...rest } = extra;
     const same = at === undefined ? undefined : this.t.states.get(at) ?? fail(`the state \`${id}\` shares the place of \`${at}\`, which is no state.`);
-    const row: StateRow = { id, area: this.rows.area, unit: this.rows.unit, what, ...rest, ...(same ? { place: same.place ?? same.id } : {}) };
+    const row: StateRow = { id, area: this.rows.area, unit: this.rows.unit, what, ...rest, ...(same ? { place: same.place ?? same.id } : {}), ...(stop === undefined ? {} : { stop }) };
     this.rows.states.push(row);
     this.t.states.set(id, row);
     return id;
@@ -206,6 +207,18 @@ export class AreaBuilder {
   stopOf(solid: LayoutSolid): number {
     const far = this.layoutArea.path.map((s) => Math.hypot(s.p[0] - solid.centre[0], s.p[2] - solid.centre[2]));
     return far.indexOf(Math.min(...far));
+  }
+  /**
+   * The first stop of the layout's path that stands in the area's water: under the top of a sheet of it, inside
+   * the sheet seen from above. Nothing where the path has none: a state then stands at the path's first point.
+   */
+  stopInWater(): number | undefined {
+    const sheets = this.layoutArea.solids.filter((x) => x.kind === 'water' && x.size !== undefined);
+    const at = this.layoutArea.path.findIndex((s) => sheets.some((w) => {
+      const [sx, sy, sz] = w.size as number[];
+      return s.p[1] < w.centre[1] + sy / 2 && Math.abs(s.p[0] - w.centre[0]) <= sx / 2 && Math.abs(s.p[2] - w.centre[2]) <= sz / 2;
+    }));
+    return at < 0 ? undefined : at;
   }
   /** A creature with a unit of its own, by its key in creatures. */
   creature(id: string): string {
