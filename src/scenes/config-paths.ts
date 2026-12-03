@@ -11,5 +11,6 @@ export const configPaths: readonly string[] = [
   'hands.items.lantern.hand',
   'hands.items.disc.hand',
   'walk.eyeHeightM',
+  'walk.bodyWidthM',
   'walk.build.stepRiseM',
 ];

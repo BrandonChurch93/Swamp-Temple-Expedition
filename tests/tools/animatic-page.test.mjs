@@ -24,7 +24,7 @@ beforeAll(async () => {
   root = mkdtempSync(rootPath('out', 'work', 'tests', 'page-'));
   // The frames: a flat colour that changes from frame to frame, with a pattern from a counted rule over it.
   kept = `${root}/frames.mp4`;
-  const keeper = startFramesKeeper({ file: kept, preview: small, filter: FILTER, threads: 1 });
+  const keeper = startFramesKeeper({ file: kept, preview: small, filter: FILTER, threads: 1, words: numbers.file });
   const closed = new Promise((resolve) => keeper.on('close', resolve));
   let seed = 7;
   for (let f = 0; f < FRAMES; f += 1) {
@@ -37,7 +37,7 @@ beforeAll(async () => {
 });
 afterAll(() => { if (root) rmSync(root, { recursive: true, force: true }); });
 
-const real = { encode: (quality, to) => encodeFromFrames({ frames: kept, quality, to, encode: ENCODE }), measure: measureFilm };
+const real = { encode: (quality, to) => encodeFromFrames({ frames: kept, quality, to, encode: ENCODE, words: numbers.file }), measure: measureFilm };
 
 describe('the copy of the rough cut for the working review page', () => {
   it('the limit is repo.hostedFileMaxMb megabytes, read from the config, and the name says what the file is', () => {
@@ -129,7 +129,7 @@ describe('the copy of the rough cut for the working review page', () => {
 
   it('the same frames go to the cut\'s encoder and to the keeper: two files of the same frames, to the byte', async () => {
     const files = [`${root}/one.frames.mp4`, `${root}/two.frames.mp4`];
-    const keepers = files.map((file) => startFramesKeeper({ file, preview: small, filter: FILTER, threads: 1 }));
+    const keepers = files.map((file) => startFramesKeeper({ file, preview: small, filter: FILTER, threads: 1, words: numbers.file }));
     const closed = keepers.map((k) => new Promise((resolve) => k.on('close', resolve)));
     const sinks = keepers.map((k) => k.stdin);
     const many = 90;
