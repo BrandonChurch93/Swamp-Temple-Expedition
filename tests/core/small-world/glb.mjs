@@ -11,8 +11,9 @@ const byte = (share) => Math.max(0, Math.min(255, Math.round(share * 255)));
  * `colour` is the sheet's colour as the bytes of its map hold it (sRGB, 0 to 1 a channel); `normal` is the
  * way its surface faces in the sheet's own frame (x right, y up, z out of the face), as its normal map holds it.
  * `nodes` are the nodes of the file, each the same sheet under its own name: one, at the origin, where none is given.
+ * `mask` gives every corner of the sheet one colour of its own (`COLOR_0`, 0 to 1 a channel): the look's masks.
  */
-export function sheetGlb({ colour, normal, nodes = [{ name: 'sheet' }] }) {
+export function sheetGlb({ colour, normal, nodes = [{ name: 'sheet' }], mask = null }) {
   const length = Math.hypot(...normal);
   const colourMap = encodePng(4, 4, () => [byte(colour[0]), byte(colour[1]), byte(colour[2]), 255]);
   const normalMap = encodePng(4, 4, () => [byte(normal[0] / length / 2 + 0.5), byte(normal[1] / length / 2 + 0.5), byte(normal[2] / length / 2 + 0.5), 255]);
@@ -20,11 +21,13 @@ export function sheetGlb({ colour, normal, nodes = [{ name: 'sheet' }] }) {
   const normals = Buffer.from(new Float32Array([0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1]).buffer);
   const uvs = Buffer.from(new Float32Array([0, 1, 1, 1, 1, 0, 0, 0]).buffer);
   const indices = Buffer.from(new Uint16Array([0, 1, 2, 0, 2, 3]).buffer);
-  const parts = [positions, normals, uvs, indices, colourMap, normalMap].map((b) => pad(b, 0));
+  const masks = mask ? Buffer.from(new Float32Array([0, 1, 2, 3].flatMap(() => [mask[0], mask[1], mask[2], 1])).buffer) : null;
+  const whole = [positions, normals, uvs, indices, colourMap, normalMap, ...(masks ? [masks] : [])];
+  const parts = whole.map((b) => pad(b, 0));
   const views = [];
   let at = 0;
   for (const [i, part] of parts.entries()) {
-    views.push({ buffer: 0, byteOffset: at, byteLength: [positions, normals, uvs, indices, colourMap, normalMap][i].length });
+    views.push({ buffer: 0, byteOffset: at, byteLength: whole[i].length });
     at += part.length;
   }
   const json = {
@@ -33,7 +36,7 @@ export function sheetGlb({ colour, normal, nodes = [{ name: 'sheet' }] }) {
     scenes: [{ nodes: nodes.map((_, i) => i) }],
     // Each node is the one sheet, where the file rests it: at its `at`, turned by its `turn` (a quaternion), where it has them.
     nodes: nodes.map((node) => ({ mesh: 0, name: node.name, ...(node.at ? { translation: node.at } : {}), ...(node.turn ? { rotation: node.turn } : {}) })),
-    meshes: [{ primitives: [{ attributes: { POSITION: 0, NORMAL: 1, TEXCOORD_0: 2 }, indices: 3, material: 0 }] }],
+    meshes: [{ primitives: [{ attributes: { POSITION: 0, NORMAL: 1, TEXCOORD_0: 2, ...(masks ? { COLOR_0: 4 } : {}) }, indices: 3, material: 0 }] }],
     materials: [{ name: 'sheet', pbrMetallicRoughness: { baseColorTexture: { index: 0 }, metallicFactor: 0, roughnessFactor: 1 }, normalTexture: { index: 1 } }],
     textures: [{ source: 0, sampler: 0 }, { source: 1, sampler: 0 }],
     samplers: [{ magFilter: 9728, minFilter: 9728 }],
@@ -43,6 +46,7 @@ export function sheetGlb({ colour, normal, nodes = [{ name: 'sheet' }] }) {
       { bufferView: 1, componentType: 5126, count: 4, type: 'VEC3' },
       { bufferView: 2, componentType: 5126, count: 4, type: 'VEC2' },
       { bufferView: 3, componentType: 5123, count: 6, type: 'SCALAR' },
+      ...(masks ? [{ bufferView: 6, componentType: 5126, count: 4, type: 'VEC4' }] : []),
     ],
     bufferViews: views,
     buffers: [{ byteLength: at }],

@@ -23,7 +23,8 @@ export interface Seen {
   samples: number;
   views: (string | null)[];
   groups: (string | null)[];
-  dressed: { part: string; materials: string[]; userData: Record<string, unknown> }[];
+  /** Each model the look was handed to dress: its part, the material names of its meshes as the file has them, and the mask of its first corner (`COLOR_0`), where the file gives one. */
+  dressed: { part: string; materials: string[]; userData: Record<string, unknown>; mask: number[] | null }[];
   things: { part: unknown; standIn: unknown }[];
 }
 
@@ -68,15 +69,18 @@ export function smallLookOf(address: URLSearchParams): LookHook {
   if (dress !== null) {
     look.dressModel = (thing, object) => {
       const materials: string[] = [];
+      let mask: number[] | null = null;
       object.traverse((o) => {
         const mesh = o as THREE.Mesh;
         if (!mesh.isMesh) return;
+        const corners = mesh.geometry.getAttribute('color');
+        if (corners && mask === null) mask = Array.from({ length: corners.itemSize }, (_, i) => corners.getComponent(0, i));
         const name = (mesh.material as THREE.Material).name;
         materials.push(name);
         if (dress !== DRESS.paint) throw new Error(`no recipe for the material "${name}"`);
         mesh.material = new THREE.MeshBasicMaterial({ color: new THREE.Color().setRGB(PAINT[0], PAINT[1], PAINT[2], THREE.LinearSRGBColorSpace) });
       });
-      seen.dressed.push({ part: thing.part, materials, userData: { ...object.userData } });
+      seen.dressed.push({ part: thing.part, materials, userData: { ...object.userData }, mask });
     };
   }
   return look;

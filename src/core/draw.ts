@@ -165,6 +165,12 @@ export interface Words {
  * world/layout.json when its pose is no turn at [0, 0, 0] (so -z is into the site; glTF's own +z is the
  * model's front). Its origin is the point the pose places; the pose turns and places and never scales, so the
  * file holds the model at its true size. Its maps lie inside the file or beside it, named from its own folder.
+ *
+ * The colours a file gives its corners (`COLOR_0` of glTF) are the look's masks, never a colour (the lead's
+ * ruling of 9:00 AM MT, Dec 3, 2026): red where moss gathers, green where wet gathers, blue how open the skin
+ * is. The drawer leaves them out of the file's own material, so a model with no look on it shows its plain
+ * colour, and hands them to the look on the shapes it dresses (./look-hook.ts, `dressModel`: the attribute
+ * `color` of each mesh's geometry).
  */
 export interface BuiltModel {
   is: 'model';

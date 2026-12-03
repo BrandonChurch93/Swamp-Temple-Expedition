@@ -1051,6 +1051,11 @@ describe('the world on the page', () => {
     const lacking = await drawn({ [MODEL_WORD.key]: file('parts'), [MODEL_WORD.node]: 'piece-9', ...lights });
     expect(lacking.scene.modelsDrawn).toMatchObject({ named: 1, drawn: 0, failed: [{ file: file('parts'), node: 'piece-9', why: 'it holds no node named "piece-9"' }] });
     expect(lacking.rgb.equals(bare.rgb)).toBe(true);
+    // The colours a file gives its corners are the look's masks, never a colour: a sheet with a red mask and no look on it is the very picture of the plain sheet.
+    writeFileSync(join(dirs.light, folder, `masked${MODEL_ENDING}`), sheetGlb({ colour, normal: [0, 0, 1], mask: [1, 0, 0] }));
+    const masked = await drawn({ [MODEL_WORD.key]: file('masked'), ...lights });
+    expect(masked.scene.modelsDrawn).toMatchObject({ named: 1, drawn: 1, failed: [] });
+    expect(masked.rgb.equals(lit.rgb)).toBe(true);
     const outside = await drawn({ [MODEL_WORD.key]: `${folder}/straight${MODEL_ENDING}`, [MODEL_WORD.far]: far });
     expect(outside.scene.modelsDrawn.failed).toEqual([{ file: `${folder}/straight${MODEL_ENDING}`, why: expect.stringMatching(new RegExp(`under ${PUBLIC_DIR}/`)) }]);
     expect(outside.rgb.equals(bare.rgb)).toBe(true);
@@ -1063,7 +1068,9 @@ describe('the world on the page', () => {
     const { LOOK_WORD, LOOK_SEEN, LOOK_VIEW, DRESS } = await import('./small-world/small-look.ts');
     const folder = 'models-of-the-tests';
     mkdirSync(join(dirs.light, folder), { recursive: true });
-    writeFileSync(join(dirs.light, folder, `hooked${MODEL_ENDING}`), sheetGlb({ colour: [0.9, 0.5, 0.1], normal: [0, 0, 1] }));
+    // The file gives its corners a mask (`COLOR_0`): the look's, never a colour (src/core/draw.ts, BuiltModel).
+    const mask = [0.25, 0.5, 0.75];
+    writeFileSync(join(dirs.light, folder, `hooked${MODEL_ENDING}`), sheetGlb({ colour: [0.9, 0.5, 0.1], normal: [0, 0, 1], mask }));
     const file = `${PUBLIC_DIR}/${folder}/hooked${MODEL_ENDING}`;
     const group = CONFIG.look.lightGroups[3];
     const drawn = async (query, view = null, lightGroup = null) => {
@@ -1129,7 +1136,8 @@ describe('the world on the page', () => {
     const sheet = (i) => plain.rgb[i] !== bare.rgb[i] || plain.rgb[i + 1] !== bare.rgb[i + 1] || plain.rgb[i + 2] !== bare.rgb[i + 2];
     expect(Math.max(...mean(plain.rgb, sheet))).toBeLessThan(4);
     const painted = await drawn({ [MODEL_WORD.key]: file, [LOOK_WORD.dress]: DRESS.paint });
-    expect(painted.seen.dressed).toEqual([{ part: SMALL_MODEL.part, materials: ['sheet'], userData: expect.objectContaining({ part: SMALL_MODEL.part, standIn: false }) }]);
+    // The look is handed the file's masks on the shapes it dresses.
+    expect(painted.seen.dressed).toEqual([{ part: SMALL_MODEL.part, materials: ['sheet'], userData: expect.objectContaining({ part: SMALL_MODEL.part, standIn: false }), mask: [...mask, 1] }]);
     const [pr, pg, pb] = mean(painted.rgb, sheet);
     expect(pg).toBeGreaterThan(pr + 100);
     expect(pg).toBeGreaterThan(pb + 60);

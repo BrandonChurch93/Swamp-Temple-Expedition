@@ -76,6 +76,24 @@ function shapesOf(scene: THREE.Object3D, name: string | undefined): THREE.Object
   return root;
 }
 
+/**
+ * The colours a file gives its corners (`COLOR_0`) are the look's masks in this build, never a colour (./draw.ts,
+ * BuiltModel; the lead's ruling of 9:00 AM MT, Dec 3, 2026). The reader of glTF would multiply a surface's
+ * colour by them, as glTF has it: the file's own materials are told not to. The numbers stay on the shapes, as
+ * the attribute `color`, for the look's material (`dressModel`).
+ */
+function withoutMaskAsColour(scene: THREE.Object3D): void {
+  scene.traverse((node) => {
+    const mesh = node as THREE.Mesh;
+    if (!mesh.isMesh) return;
+    for (const material of Array.isArray(mesh.material) ? mesh.material : [mesh.material]) {
+      if (!material.vertexColors) continue;
+      material.vertexColors = false;
+      material.needsUpdate = true;
+    }
+  });
+}
+
 /** Reads the bytes of a model's file from its address under the site's root. */
 export type ModelReader = (address: string) => Promise<ArrayBuffer>;
 
@@ -123,6 +141,7 @@ export class ModelsDrawer {
         // The maps a file names beside itself are taken from its own folder.
         .then((bytes) => this.loader.parseAsync(bytes, from.slice(0, from.lastIndexOf('/') + 1)))
         .then((gltf) => {
+          withoutMaskAsColour(gltf.scene);
           entry.scene = gltf.scene;
           entry.state = 'loaded';
         })

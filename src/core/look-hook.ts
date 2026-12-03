@@ -54,7 +54,9 @@ export interface LookHook extends WorldLook {
   drawSample?(ctx: SampleContext, scene: LookScene): void;
   /**
    * Called once for each built model as it is placed, after its file is loaded: the look puts its own material
-   * on each mesh, by the name the file gives the mesh's material. What it throws is caught: the model is not
+   * on each mesh, by the name the file gives the mesh's material. The colours the file gives its corners
+   * (`COLOR_0`) are the look's masks and reach it here, as the attribute `color` of each mesh's geometry; the
+   * file's own material never shows them (./draw.ts, BuiltModel). What it throws is caught: the model is not
    * drawn and is listed, with the look's words.
    */
   dressModel?(thing: BuiltModel, object: THREE.Object3D): void;
