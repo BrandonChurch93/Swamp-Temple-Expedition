@@ -12,12 +12,13 @@
 // of shown frames, its notice). The one timeout below only decides when a page that never answers is given up.
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { launchBrowser, openPage } from '../../tools/lib/browser.mjs';
 import { ROOT, rootPath } from '../../tools/lib/config.mjs';
 import { serveDist } from '../../tools/lib/serve.mjs';
+import { RIG_WORD, SMALL_RIG } from './small-world/small-world.ts';
 
 // The timeouts of this file, in one place. They are constants of the tests, not settings of the world.
 // Sized from the measured time of a frame, not picked: MEASURED Dec 2, 2026 on the lead's machine
@@ -673,6 +674,73 @@ describe('the world on the page', () => {
     expect(await frameHash(page, 20)).toBe(plain);
   });
 
+  test('a rig that moves by itself reads against floor and wall from the walker\'s eyes at 2.5 m, by the pixels; drawn as a thing like any other, its top is the floor\'s grey', async () => {
+    const size = CONFIG.formats.preview;
+    const [W, H] = [size.width, size.height];
+    const drawn = async (word) => {
+      const { page } = await worldPage({ [RIG_WORD.key]: word });
+      const got = await page.evaluate(async (size) => {
+        const s = window.showcase;
+        s.setFormat({ width: size.width, height: size.height });
+        await s.loadTake({ preset: 'start', frames: 2, inputs: [] });
+        await s.frame(0);
+        return { state: s.state(), scene: s.info().scene, px: s.pixels() };
+      }, size);
+      expect([got.px.width, got.px.height]).toEqual([W, H]);
+      return { ...got, rgb: Buffer.from(got.px.base64, 'base64') };
+    };
+    const told = await drawn(RIG_WORD.told);
+    const untold = await drawn(RIG_WORD.untold);
+    expect(told.scene.rigParts).toEqual([SMALL_RIG.part]);
+    expect(untold.scene.rigParts).toEqual([]);
+    // Where a point of the world falls in the picture, for eyes that look along -z: the view is formats.captureFovDegrees wide.
+    const eyes = told.state.walker.head.p;
+    expect(untold.state.walker.head.p).toEqual(eyes);
+    const perM = W / 2 / Math.tan((CONFIG.formats.captureFovDegrees * Math.PI) / 360);
+    const fall = (p) => [Math.round(W / 2 + (perM * (p[0] - eyes[0])) / (eyes[2] - p[2])), Math.round(H / 2 - (perM * (p[1] - eyes[1])) / (eyes[2] - p[2]))];
+    // The grey world has no colour: a pixel's three bytes are one grey.
+    const greyAt = (rgb, p) => {
+      const [x, y] = fall(p);
+      expect(x >= 0 && x < W && y >= 0 && y < H, `the point ${p} falls in the picture`).toBe(true);
+      const at = 3 * (y * W + x);
+      expect([rgb[at + 1], rgb[at + 2]]).toEqual([rgb[at], rgb[at]]);
+      return rgb[at];
+    };
+    // The rig's box stands with its near face 2.5 m ahead of the eyes. Its top and its near face, just under the top edge;
+    // the floor behind it; the far wall and the left wall, at the height of the eyes.
+    const [at, box] = [SMALL_RIG.at, SMALL_RIG.size];
+    const nearFace = at[2] + box[2] / 2;
+    expect(eyes[2] - nearFace).toBeCloseTo(2.5, 6);
+    const points = {
+      top: [at[0], at[1] + box[1] / 2, at[2]],
+      near: [at[0], at[1] + box[1] / 2 - 0.1, nearFace],
+      floor: [0.2, 0, -5.5],
+      farWall: [0, eyes[1], -9.5],
+      leftWall: [-3.7, eyes[1], -6],
+    };
+    const grey = (side) => Object.fromEntries(Object.entries(points).map(([name, p]) => [name, greyAt(side.rgb, p)]));
+    const [is, was] = [grey(told), grey(untold)];
+    // The room is the same room in both pictures.
+    expect([is.floor, is.farWall, is.leftWall]).toEqual([was.floor, was.farWall, was.leftWall]);
+    // Drawn as a thing like any other, the rig's top is the floor's grey (the finding of creatures_builder, MEASURED by it at 209 to 210 of 255).
+    expect(Math.abs(was.top - was.floor)).toBeLessThanOrEqual(1);
+    // In its own greys each face of the rig that the eyes see stands apart from the floor and from both walls by a
+    // tenth of the way from black to white, and more (the test's own bar, in words), and it is no black shape.
+    const tenth = 255 / 10;
+    for (const face of ['top', 'near']) {
+      for (const room of ['floor', 'farWall', 'leftWall']) expect(Math.abs(is[face] - is[room]), `${face} ${is[face]} against ${room} ${is[room]}`).toBeGreaterThanOrEqual(tenth);
+      expect(is[face], face).toBeGreaterThan(tenth);
+    }
+    // And its faces differ among themselves, by the way each looks: its shape still reads.
+    expect(is.top).not.toBe(is.near);
+    if (process.env.RIG_DUMP) {
+      mkdirSync(process.env.RIG_DUMP, { recursive: true });
+      writeFileSync(join(process.env.RIG_DUMP, 'rig-told.rgb'), told.rgb);
+      writeFileSync(join(process.env.RIG_DUMP, 'rig-untold.rgb'), untold.rgb);
+      writeFileSync(join(process.env.RIG_DUMP, 'rig.json'), JSON.stringify({ width: W, height: H, is, was, share: CONFIG.engine.standInRigGreyShare01, points: Object.fromEntries(Object.entries(points).map(([n, p]) => [n, fall(p)])) }));
+    }
+  });
+
   test('live draws the world when a folder hands over a thing to draw, steps it in real time, and autopilot says the performer is not built', async () => {
     const live = await openAt({ tier: 'rough' }, undefined, { width: 480, height: 320 }, 'light');
     const first = await canvasInWindow(live.page);
@@ -694,7 +762,7 @@ describe('the world on the page', () => {
 
   test('the site as it ships makes the one state from its own cut of the config and the world files, and names what its folders hand in to draw', async () => {
     const { page } = await worldPage({}, 'shipped');
-    const got = await page.evaluate(() => ({ world: window.showcase.info().world, notBuilt: window.showcase.info().notBuilt, standIns: window.showcase.info().standIns, state: (window.showcase.step(30), window.showcase.state()) }));
+    const got = await page.evaluate(() => ({ world: window.showcase.info().world, notBuilt: window.showcase.info().notBuilt, standIns: window.showcase.info().standIns, scene: window.showcase.info().scene, state: (window.showcase.step(30), window.showcase.state()) }));
     // Which folders hand over a drawing is the repo's own to say: the page names them, and what a visitor's page stands on follows from the list.
     expect(Array.isArray(got.world.drawings)).toBe(true);
     const stands = got.world.drawings.length > 0 ? 'world' : 'testscene';
@@ -704,6 +772,13 @@ describe('the world on the page', () => {
       expect(got.standIns).toEqual([]);
       expect(got.state.standIn).toBe(false);
     } else expect(got.notBuilt.things).toBeUndefined();
+    // The rigs that move by themselves: where a creature's folder holds a drawing, the site names the parts of it to
+    // the drawer, each one a part that stands in the picture, and the rooms' and the hands' parts are not among them.
+    const creatures = rootPath('src', 'creatures');
+    const rigFolders = readdirSync(creatures, { withFileTypes: true }).filter((entry) => entry.isDirectory() && existsSync(join(creatures, entry.name, 'draw.ts')));
+    expect(got.scene.rigParts.length > 0).toBe(rigFolders.length > 0);
+    expect(got.scene.rigParts.filter((part) => !got.scene.standInParts.includes(part))).toEqual([]);
+    if (got.world.drawings.length > rigFolders.length) expect(got.scene.rigParts.length).toBeLessThan(got.scene.standInParts.length);
     expect(got.state.tick).toBe(30);
     expect(got.state.walker.head.p.length).toBe(3);
     expect(got.state.preset).toBe('start');

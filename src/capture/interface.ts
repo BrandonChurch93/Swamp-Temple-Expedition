@@ -155,6 +155,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
         greyRight01: config.engine.standInGreyRight01,
         greyBack01: config.engine.standInGreyBack01,
         greyWater01: config.engine.standInGreyWater01,
+        rigGreyShare01: config.engine.standInRigGreyShare01,
         roundSides: config.engine.standInRoundSidesCount,
         words: wordsNumbers(config.engine),
       })
