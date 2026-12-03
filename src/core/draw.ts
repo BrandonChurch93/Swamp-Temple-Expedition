@@ -171,12 +171,14 @@ export interface BuiltModel {
   part: string;
   unit: string;
   standIn: false;
+  /** A label of the scene's own beside the part (one part in two files, "whole" and "cut"). It names nothing in the file. */
+  piece?: string;
   /**
    * Where it is given, the name of one node of the file: that node alone is drawn at the pose, and its rest
    * place in the file is not read (a body in parts on pivots, each part placed by a rig). A name the file does
    * not hold is not drawn, and is said. Where it is left out the whole file is drawn.
    */
-  piece?: string;
+  node?: string;
   /** The model's file, as a path from the root of the repo: a `.glb` under `public/`, in plain names. */
   file: string;
   pose: Pose;
@@ -290,6 +292,7 @@ export function faultsOf(list: DrawList, units: readonly string[]): string[] {
     if (thing.is !== 'standin' && thing.is !== 'model') return say(`"${String((thing as { is?: unknown }).is)}" is not a kind of thing of the contract`);
     if (!named(thing.part)) say('it names no part');
     if (thing.piece !== undefined && !named(thing.piece)) say('its piece has an empty name');
+    if (thing.is === 'model' && thing.node !== undefined && !named(thing.node)) say('its node has an empty name');
     const key = `${thing.part}\u0000${thing.piece ?? ''}`;
     if (seen.has(key)) say(`the part and piece "${thing.part}"${thing.piece ? ` / "${thing.piece}"` : ''} stand twice in the list`);
     seen.add(key);

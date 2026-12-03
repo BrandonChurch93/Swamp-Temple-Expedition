@@ -4,9 +4,9 @@
 // at every tier and in every mode: the same list, the same frame for the same tick. A thing's file and its
 // place come from what the scene hands in. The light comes from the look, by group (./draw.ts, Lights).
 //
-// A thing may name one node of its file as its `piece` (a body in parts on pivots: each part is a node, and a
+// A thing may name one node of its file as its `node` (a body in parts on pivots: each part is a node, and a
 // rig places each by its own pose): that node alone is drawn at the thing's pose, and its rest place in the
-// file is not read.
+// file is not read. Its `piece` is a label of the scene's own and names nothing in the file.
 //
 // A first version. It draws a model with the material its file gives it (colour, normal and the other maps
 // of glTF) under the lights of the kinds `far` and `dome`. Not built here: KTX2 maps, meshopt, skeletons and
@@ -14,9 +14,9 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import type { BuiltModel, GroupLight, Lights, Pose, Vec3 } from './draw.ts';
+import { PUBLIC_DIR } from './public-dir.ts';
 
-/** The folder of the repo whose files the site serves from its own root: vite's `publicDir`, by the name vite gives it, which vite.config.ts keeps. */
-export const PUBLIC_DIR = 'public';
+export { PUBLIC_DIR };
 /** The ending of a model's file: binary glTF (kit/06-ASSETS.md, Sizes and formats). */
 export const MODEL_ENDING = '.glb';
 
@@ -56,15 +56,15 @@ const keyOf = (thing: BuiltModel): string => `${thing.part}\u0000${thing.piece ?
 const nameInFile = (node: THREE.Object3D): string => String((node.userData as { name?: unknown }).name ?? node.name);
 
 /**
- * What of a loaded file a thing draws: the whole of it, or the one node its `piece` names, alone, standing at
+ * What of a loaded file a thing draws: the whole of it, or the one node its `node` names, alone, standing at
  * its own origin with no turn and no scale of the file's (its rest place there is not read). Null where the
  * file holds no node of that name.
  */
-function shapesOf(scene: THREE.Object3D, piece: string | undefined): THREE.Object3D | null {
-  if (piece === undefined) return scene.clone(true);
+function shapesOf(scene: THREE.Object3D, name: string | undefined): THREE.Object3D | null {
+  if (name === undefined) return scene.clone(true);
   let found: THREE.Object3D | null = null;
   scene.traverse((node) => {
-    if (found === null && node !== scene && nameInFile(node) === piece) found = node;
+    if (found === null && node !== scene && nameInFile(node) === name) found = node;
   });
   if (found === null) return null;
   const alone = (found as THREE.Object3D).clone(true);
@@ -86,8 +86,8 @@ export class ModelsDrawer {
   private readonly files = new Map<string, Loaded>();
   private readonly placed = new Map<string, Placed>();
   private models: readonly BuiltModel[] = [];
-  /** The things of the shown list whose file is loaded and holds no node of their piece's name. */
-  private readonly without = new Map<string, { file: string; piece?: string; why: string }>();
+  /** The things of the shown list whose file is loaded and that are not drawn: the file holds no node of the name, or the look does not dress it. */
+  private readonly without = new Map<string, { file: string; node?: string; why: string }>();
   /** The look's own dressing of a model as it is placed (./look-hook.ts, dressModel), where one was handed in. */
   private readonly dressOf: ((thing: BuiltModel, object: THREE.Object3D) => void) | null;
   private lightsKey = '';
@@ -156,15 +156,15 @@ export class ModelsDrawer {
       seen.add(key);
       const file = this.load(thing.file);
       let placed = this.placed.get(key);
-      if (placed && placed.file !== thing.file) {
+      if (placed && (placed.file !== thing.file || placed.thing.node !== thing.node)) {
         this.drop(key);
         placed = undefined;
       }
       if (!placed && file.state === 'loaded') {
         // The shapes and the maps are the file's own, shared by every thing that names it; each thing has its own place.
-        const root = shapesOf(file.scene!, thing.piece);
+        const root = shapesOf(file.scene!, thing.node);
         if (root === null) {
-          this.without.set(key, { file: thing.file, piece: thing.piece!, why: `it holds no node named "${thing.piece}"` });
+          this.without.set(key, { file: thing.file, node: thing.node!, why: `it holds no node named "${thing.node}"` });
           continue;
         }
         root.userData = { ...root.userData, part: thing.part, unit: thing.unit, piece: thing.piece ?? null, standIn: false };
@@ -173,7 +173,7 @@ export class ModelsDrawer {
             this.dressOf(thing, root);
           } catch (e) {
             // The look has no material for a surface of this model: it is not drawn, and the look's words are kept.
-            this.without.set(key, { file: thing.file, ...(thing.piece === undefined ? {} : { piece: thing.piece }), why: `the look does not dress it: ${String((e as Error)?.message ?? e).split('\n')[0]}` });
+            this.without.set(key, { file: thing.file, ...(thing.node === undefined ? {} : { node: thing.node }), why: `the look does not dress it: ${String((e as Error)?.message ?? e).split('\n')[0]}` });
             continue;
           }
         }
@@ -255,7 +255,7 @@ export class ModelsDrawer {
   }
 
   /** The models of the shown list: how many it names, how many are drawn, and the files that failed, with the reason. */
-  describe(): { named: number; drawn: number; loading: number; failed: { file: string; why: string; piece?: string }[]; lightGroups: string[] } {
+  describe(): { named: number; drawn: number; loading: number; failed: { file: string; why: string; node?: string }[]; lightGroups: string[] } {
     const files = [...new Set(this.models.map((thing) => thing.file))];
     return {
       named: this.models.length,
@@ -263,7 +263,7 @@ export class ModelsDrawer {
       loading: files.filter((file) => this.load(file).state === 'loading').length,
       failed: [
         ...files.filter((file) => this.load(file).state === 'failed').map((file) => ({ file, why: this.load(file).why ?? '' })),
-        ...[...this.without.values()].map(({ file, piece, why }) => ({ file, ...(piece === undefined ? {} : { piece }), why })),
+        ...[...this.without.values()].map(({ file, node, why }) => ({ file, ...(node === undefined ? {} : { node }), why })),
       ],
       lightGroups: this.lights.children.filter((child) => (child as THREE.Light).isLight).map((child) => child.name),
     };

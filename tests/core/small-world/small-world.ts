@@ -82,15 +82,16 @@ export function smallRig(unit: string): FolderDrawing<undefined> {
 /** What stops the walker in the small world, as the `colliders` view is handed it. */
 /**
  * A built model in the small world: the address names its file (`model=<path from the root of the repo>`), and
- * it stands before the walker at the start, a little to the left, with its face to him.
+ * it stands before the walker at the start, a little to the left, with its face to him. `piece` gives it a label
+ * and `node` names the one node of the file it draws.
  */
-export const MODEL_WORD = { key: 'model', piece: 'piece', far: 'far', dome: 'dome' } as const;
+export const MODEL_WORD = { key: 'model', piece: 'piece', node: 'node', far: 'far', dome: 'dome' } as const;
 export const SMALL_MODEL: { slot: string; part: string; at: Vec3 } = { slot: 'smallmodel', part: 'small.model', at: [-0.7, 1.3, -3] };
 
-export function smallModel(unit: string, file: string, piece: string | null = null): FolderDrawing<undefined> {
+export function smallModel(unit: string, file: string, piece: string | null = null, node: string | null = null): FolderDrawing<undefined> {
   return {
     slot: SMALL_MODEL.slot,
-    draw: () => [{ is: 'model', part: SMALL_MODEL.part, unit, standIn: false, file, ...(piece === null ? {} : { piece }), pose: { p: SMALL_MODEL.at, q: NO_TURN } }],
+    draw: () => [{ is: 'model', part: SMALL_MODEL.part, unit, standIn: false, file, ...(piece === null ? {} : { piece }), ...(node === null ? {} : { node }), pose: { p: SMALL_MODEL.at, q: NO_TURN } }],
   };
 }
 

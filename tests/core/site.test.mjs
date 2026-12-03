@@ -2,7 +2,7 @@
 // it carries only what the page reads, and it makes no outside call. This test builds the site into
 // out/work/ itself, so it never reads a stale dist/.
 import { execFileSync } from 'node:child_process';
-import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { ROOT, rootPath } from '../../tools/lib/config.mjs';
@@ -70,6 +70,25 @@ describe('a decoder that ships as a file (addendum 005, rule 12)', () => {
     expect(notices).toContain('three.js authors');
     // The real site ships no file of a package today, and says so by having no such line.
     expect(readFileSync(join(dir, NOTICES), 'utf8')).not.toContain('Ships as a file:');
+  });
+});
+
+describe('what the world loads ships from the public folder (kit/05-ARCHITECTURE.md, Folders)', () => {
+  it('is copied into the site by the build: the config names that folder by the one word the drawer of models cuts a path by, and every file under it lies in the site with the same bytes', async () => {
+    const { resolveConfig } = await import('vite');
+    const { PUBLIC_DIR } = await import('../../src/core/public-dir.ts');
+    const { addressOfModel, MODEL_ENDING } = await import('../../src/core/models.ts');
+    const config = await resolveConfig({ root: ROOT, configFile: rootPath('vite.config.ts'), logLevel: 'error' }, 'build');
+    const from = rootPath(PUBLIC_DIR);
+    expect(config.publicDir.split('\\').join('/')).toBe(from.split('\\').join('/'));
+    expect(config.build.copyPublicDir).toBe(true);
+    // A model the scene names by its path in the repo is asked for by the page at that path under the folder: the place the build copies it to.
+    expect(addressOfModel(`${PUBLIC_DIR}/models/a${MODEL_ENDING}`)).toBe(`models/a${MODEL_ENDING}`);
+    for (const file of existsSync(from) ? filesUnder(from) : []) {
+      const name = relative(from, file);
+      expect(existsSync(join(dir, name)), name).toBe(true);
+      expect(readFileSync(join(dir, name)).equals(readFileSync(file)), name).toBe(true);
+    }
   });
 });
 

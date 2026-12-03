@@ -1031,12 +1031,13 @@ describe('the world on the page', () => {
     expect(missing.scene.modelsDrawn).toMatchObject({ named: 1, drawn: 0, loading: 0, failed: [{ file: file('none'), why: expect.stringMatching(/404/) }] });
     expect(missing.rgb.equals(bare.rgb)).toBe(true);
     // A body in parts: a file of two nodes, each resting away from the file's origin and one of them turned. A thing that
-    // names a node as its piece draws that node alone at its pose, the rest place in the file unread: the very
-    // picture of the one sheet. A thing that names none draws the whole file; a name the file lacks is said.
+    // names a node draws that node alone at its pose, the rest place in the file unread: the very picture of
+    // the one sheet. A thing that names none draws the whole file, with or without a piece, which is a label of
+    // the scene's own and names nothing in the file; a node the file lacks is said.
     writeFileSync(join(dirs.light, folder, `parts${MODEL_ENDING}`), sheetGlb({ colour, normal: [0, 0, 1], nodes: [{ name: 'piece-0', at: [0.6, 0.4, 0], turn: [0, Math.SQRT1_2, 0, Math.SQRT1_2] }, { name: 'piece.1 of two', at: [-0.3, -0.5, 0.2] }] }));
     const lights = { [MODEL_WORD.far]: far, [MODEL_WORD.dome]: dome };
     for (const piece of ['piece-0', 'piece.1 of two']) {
-      const one = await drawn({ [MODEL_WORD.key]: file('parts'), [MODEL_WORD.piece]: piece, ...lights });
+      const one = await drawn({ [MODEL_WORD.key]: file('parts'), [MODEL_WORD.node]: piece, ...(piece === 'piece-0' ? { [MODEL_WORD.piece]: 'left' } : {}), ...lights });
       expect(one.scene.modelsDrawn, piece).toMatchObject({ named: 1, drawn: 1, failed: [] });
       expect(one.record.drawCalls, piece).toBe(bare.record.drawCalls + 1);
       expect(one.rgb.equals(lit.rgb), piece).toBe(true);
@@ -1044,8 +1045,11 @@ describe('the world on the page', () => {
     const whole = await drawn({ [MODEL_WORD.key]: file('parts'), ...lights });
     expect(whole.record.drawCalls).toBe(bare.record.drawCalls + 2);
     expect(whole.rgb.equals(lit.rgb)).toBe(false);
-    const lacking = await drawn({ [MODEL_WORD.key]: file('parts'), [MODEL_WORD.piece]: 'piece-9', ...lights });
-    expect(lacking.scene.modelsDrawn).toMatchObject({ named: 1, drawn: 0, failed: [{ file: file('parts'), piece: 'piece-9', why: 'it holds no node named "piece-9"' }] });
+    const labelled = await drawn({ [MODEL_WORD.key]: file('parts'), [MODEL_WORD.piece]: 'piece-0', ...lights });
+    expect(labelled.scene.modelsDrawn).toMatchObject({ named: 1, drawn: 1, failed: [] });
+    expect(labelled.rgb.equals(whole.rgb)).toBe(true);
+    const lacking = await drawn({ [MODEL_WORD.key]: file('parts'), [MODEL_WORD.node]: 'piece-9', ...lights });
+    expect(lacking.scene.modelsDrawn).toMatchObject({ named: 1, drawn: 0, failed: [{ file: file('parts'), node: 'piece-9', why: 'it holds no node named "piece-9"' }] });
     expect(lacking.rgb.equals(bare.rgb)).toBe(true);
     const outside = await drawn({ [MODEL_WORD.key]: `${folder}/straight${MODEL_ENDING}`, [MODEL_WORD.far]: far });
     expect(outside.scene.modelsDrawn.failed).toEqual([{ file: `${folder}/straight${MODEL_ENDING}`, why: expect.stringMatching(new RegExp(`under ${PUBLIC_DIR}/`)) }]);

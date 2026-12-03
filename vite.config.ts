@@ -10,6 +10,7 @@ import { defineConfig, type Plugin } from 'vite';
 import { loadConfig } from './src/core/config.ts';
 import { readConfigFacts, readRawConfig } from './src/core/config-facts.ts';
 import { cutForPage, type PageData } from './src/core/page-config.ts';
+import { PUBLIC_DIR } from './src/core/public-dir.ts';
 import { cutToPaths, gatherConfigPaths, pathsForFolders } from './src/build/page-cut.ts';
 import { NOTICES_FILE, noticesText, shippedPackages, type BundledModule, type EmittedFile } from './src/build/notices.ts';
 
@@ -154,8 +155,10 @@ export default defineConfig({
   root,
   base: './',
   plugins: [showcaseFacts(), showcaseWorld(), thirdPartyNotices()],
-  // Nothing ships past the bundle: a file copied from a public folder would be in no list of the notices.
-  publicDir: false,
+  // What the world loads ships from the public folder (kit/05-ARCHITECTURE.md, Folders): the files of the
+  // build's own pipeline, copied into the site as they lie, each at its path under that folder. They are no
+  // package's files, so the notices, which list the packages of the bundle, name none of them.
+  publicDir: resolve(root, PUBLIC_DIR),
   build: {
     outDir: 'dist',
     emptyOutDir: true,

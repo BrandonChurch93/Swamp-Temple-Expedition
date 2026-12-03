@@ -32,7 +32,7 @@ export async function loadWorld(config: PageConfig): Promise<WorldSeam | null> {
   if (rig !== null && !none) drawings.push(smallRig(Object.keys(config.units)[0]) as FolderDrawing);
   // `model` in the address adds a built model by its file, and `far` and `dome` name the light groups it stands under.
   const model = address.get(MODEL_WORD.key);
-  if (model !== null && !none) drawings.push(smallModel(Object.keys(config.units)[0], model, address.get(MODEL_WORD.piece)) as FolderDrawing);
+  if (model !== null && !none) drawings.push(smallModel(Object.keys(config.units)[0], model, address.get(MODEL_WORD.piece), address.get(MODEL_WORD.node)) as FolderDrawing);
   // The small look stands where a model does or a word of its own asks for it; the seam has none otherwise, as the repo has none before src/world/ hands one in.
   const look = model !== null || Object.values(LOOK_WORD).some((word) => address.has(word)) ? smallLookOf(address) : null;
   return seamFrom(smallSources(sources), [smallSystem(sources.cues[0].id)], drawings, config, rig === RIG_WORD.told ? [SMALL_RIG.slot] : [], look);
