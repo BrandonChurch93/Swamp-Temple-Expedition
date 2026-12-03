@@ -13,6 +13,7 @@ import type { FrameRenderer, GradeNumbers, SampleContext } from '../core/rendere
 import type { WorldPicture } from '../core/standins.ts';
 import { configPaths } from './config-paths.ts';
 import { readLook, type Triple } from './look.ts';
+import { Sheets, type SheetLoader } from './maps.ts';
 import { LIGHT_VIEW, OutsideLook } from './outside.ts';
 
 /** What the page hands the look at its start. */
@@ -44,6 +45,10 @@ export interface LookOut {
   beginFrame(frame: FrameRenderer, seconds: number, tierSamples: number): void;
   drawSample(ctx: SampleContext, scene: LookSceneIn): void;
   dressModel(thing: unknown, object: THREE.Object3D): void;
+  /** Resolves once no sheet of a dressed model is on its way (./maps.ts). It never rejects. */
+  settled(): Promise<void>;
+  /** Every sheet or table of sheets that could not be read, with why: its surface keeps the look's own made grain. */
+  readonly without: readonly { file: string; why: string }[];
 }
 
 type Box = { min: Triple; max: Triple };
@@ -91,7 +96,12 @@ function sunOf(layout: unknown): Triple {
   return sun.direction_to_sun;
 }
 
-export function makeLook(facts: LookFactsIn): LookOut {
+/**
+ * The look of the world. `sheetLoader` is how the makers' sheets beside the models are read (./maps.ts); where
+ * it is left out, as the page leaves it out today, no sheet is bound and every surface is the look's own made
+ * grain: the page must await `settled()` before it draws, and does not yet.
+ */
+export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = null): LookOut {
   if (facts.lookFile === null) throw new Error('The look file that `look.file` of config/showcase.json names is not there: the look has no numbers.');
   const seed = configAt(facts.config, 'seed');
   const groups = configAt(facts.config, 'look.lightGroups');
@@ -110,6 +120,7 @@ export function makeLook(facts: LookFactsIn): LookOut {
   const [sun, sky, , lantern] = groups as string[];
   const outside = new OutsideLook({ seed, look, groups: { sun, sky, lantern }, directionToSun, waterY: wet.waterY, covers, roundSides, exposure: look.exposure.byArea[wet.id] });
   outside.shadowWithSample = true;
+  const sheets = sheetLoader ? new Sheets(sheetLoader, look.surfaces.sheets) : null;
 
   let area: AreaIn | null = null;
   let thingsKey = '';
@@ -169,8 +180,15 @@ export function makeLook(facts: LookFactsIn): LookOut {
         for (const o of hidden) o.visible = true;
       }
     },
-    dressModel(_thing: unknown, object: THREE.Object3D): void {
-      outside.dressModel(object);
+    dressModel(thing: unknown, object: THREE.Object3D): void {
+      const file = isRecord(thing) && typeof thing.file === 'string' ? thing.file : null;
+      outside.dressModel(object, sheets && file !== null ? { dress: (material) => sheets.dress(file, material) } : null);
+    },
+    settled(): Promise<void> {
+      return sheets ? sheets.settled() : Promise.resolve();
+    },
+    get without() {
+      return sheets ? sheets.without : [];
     },
   };
 }

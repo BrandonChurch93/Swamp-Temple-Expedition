@@ -47,6 +47,8 @@ export interface LookNumbers {
   surfaces: {
     mossColour: Triple; lichenColour: Triple; mossPatchM: number; lichenM: number; fineM: number; mossUp: number; mossLow: number; mossLowM: number; mossEdge: number; mossMask01: number;
     wetBandM: number; wetDarken01: number; wetRoughness01: number; hollowDarken01: number; furrowWidth01: number; plankVary01: number; seamWidth01: number; seamFaceSin: number;
+    /** The sheets a maker lays beside a unit's models (./maps.ts). */
+    sheets: { tableFile: string; alphaCut01: number; anisotropy: number };
     /** One entry for each material name the look draws. */
     byName: Record<string, SurfaceNumbers>;
   };
@@ -80,6 +82,12 @@ class Reader {
   number(key: string): number {
     const v = this.at(key);
     if (typeof v !== 'number' || !Number.isFinite(v)) throw new Error(`\`${this.path}.${key}\` of the look file is not a number.`);
+    return v;
+  }
+
+  text(key: string): string {
+    const v = this.at(key);
+    if (typeof v !== 'string' || v.length === 0) throw new Error(`\`${this.path}.${key}\` of the look file is no text.`);
     return v;
   }
 
@@ -159,6 +167,7 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
   const lens = top.child('lens');
   const surfaces = top.child('surfaces');
   const byName = surfaces.child('byName');
+  const sheets = surfaces.child('sheets');
   const surface = (name: string): SurfaceNumbers => {
     const s = byName.child(name);
     return {
@@ -216,6 +225,7 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
       fineM: surfaces.number('fineM'), mossUp: surfaces.number('mossUp'), mossLow: surfaces.number('mossLow'), mossLowM: surfaces.number('mossLowM'), mossEdge: surfaces.number('mossEdge'), mossMask01: surfaces.number('mossMask01'),
       wetBandM: surfaces.number('wetBandM'), wetDarken01: surfaces.number('wetDarken01'), wetRoughness01: surfaces.number('wetRoughness01'), hollowDarken01: surfaces.number('hollowDarken01'),
       furrowWidth01: surfaces.number('furrowWidth01'), plankVary01: surfaces.number('plankVary01'), seamWidth01: surfaces.number('seamWidth01'), seamFaceSin: surfaces.number('seamFaceSin'),
+      sheets: { tableFile: sheets.text('tableFile'), alphaCut01: sheets.number('alphaCut01'), anisotropy: sheets.number('anisotropy') },
       byName: Object.fromEntries(byName.names().map((name) => [name, surface(name)])),
     },
   };

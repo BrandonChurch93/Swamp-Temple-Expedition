@@ -721,7 +721,7 @@ export class OutsideLook implements DrawableScene {
    * mesh's own material, with the maps that material holds kept under it; it casts and takes the sun's shadow.
    * A name the look file has no surface for throws, with the names it has.
    */
-  dressModel(object: THREE.Object3D): void {
+  dressModel(object: THREE.Object3D, sheets: { dress(material: THREE.MeshStandardMaterial): void } | null = null): void {
     const made = new Map<string, THREE.MeshStandardMaterial>();
     // The grain runs along a mesh's tangents; a mesh that has none takes it upward.
     const dressed = (own: THREE.Material, grain: 'tangent' | 'up', masks: boolean): THREE.MeshStandardMaterial => {
@@ -730,6 +730,8 @@ export class OutsideLook implements DrawableScene {
       if (!have) {
         have = surfaceMaterial(own.name, this.facts.look, { seed: this.facts.seed, waterY: this.facts.waterY, pass: this.into }, grain, (own as THREE.MeshStandardMaterial).isMeshStandardMaterial ? (own as THREE.MeshStandardMaterial) : null);
         have.vertexColors = masks;
+        // The maker's sheets for this name, where the folder of the model's file lists them: laid once they are read.
+        sheets?.dress(have);
         made.set(key, have);
       }
       return have;

@@ -112,6 +112,18 @@ if (uSfOn > 0.5 && uLookPlain < 0.5) {
   float sfFine = mix(sfNoise(sfP / uSfPatch.w), 0.5, smoothstep(0.35, 1.5, sfWide / uSfPatch.w));
   vec3 sfAlbedo = mix(uSfDark, uSfColour, clamp(sfH * (0.75 + 0.5 * sfFine), 0.0, 1.0)) * (1.0 + uSfTone.y * (sfPlank - 0.5));
   sfAlbedo = mix(sfAlbedo, uSfDark * 0.5, sfSeam);
+  #ifdef USE_BUMPMAP
+    // A height sheet of the maker's (./maps.ts): dark in its furrows, the surface's own colour on its ridges, in place of the made grain.
+    sfH = texture2D(bumpMap, vBumpMapUv).r;
+    // Darker deep in a furrow than the height alone says, and each stretch of the surface a little its own.
+    sfAlbedo = mix(uSfDark, uSfColour, sfH * sfH) * (1.0 + uSfTone.y * (sfFbm(sfP / uSfPatch.x + 5.0) - 0.5));
+    sfSeam = 0.0;
+  #endif
+  #ifdef USE_MAP
+    // A colour sheet of the maker's: the surface's own colour is the sheet's, and so are its seams.
+    sfAlbedo = texture2D(map, vMapUv).rgb;
+    sfSeam = 0.0;
+  #endif
   float sfRough = uSfMore.w;
   // Lichen: pale specks on what has stood long in the air.
   float sfLichen = smoothstep(0.6, 0.7, sfFbm(sfP / uSfPatch.z + 17.0)) * uSfMore.z * (1.0 - smoothstep(0.1, 0.6, sfWide / uSfPatch.z));
@@ -129,6 +141,10 @@ if (uSfOn > 0.5 && uLookPlain < 0.5) {
   sfRough = mix(sfRough, uSfWet.z, sfWet * (1.0 - sfMoss));
   // The small relief: the height, bent into the normal, and let go where a pixel is wider than the grain.
   float sfHm = sfH * uSfGrain.w * (1.0 - smoothstep(0.04, 0.3, sfWide / uSfGrain.y)) * (1.0 - sfSeam) - sfSeam * uSfGrain.w;
+  #if defined(USE_NORMALMAP) || defined(USE_BUMPMAP)
+    // The maker's sheet has bent the normal already: the look's own made relief stays out, but for the moss that lies over it.
+    sfHm *= sfMoss;
+  #endif
   normal = sfBump(-vViewPosition, normal, vec2(dFdx(sfHm), dFdy(sfHm)));
   diffuseColor.rgb = sfAlbedo;
   roughnessFactor = sfRough;
