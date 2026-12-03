@@ -223,6 +223,9 @@ def leg(nodes, name, at01, side, long01, row, toes):
         tip = pad + (heading + across * k * LG['toeSpread01']).normalized() * LG['toeLong01'] * LONG + across * k * LG['footWide01'] * LONG / 2 * LG['toesAcross01']
         tip.y = max(tip.y - LG['toeDown01'] * LG['toeLong01'] * LONG, -TALL / 2)
         tube(foot, [base, tip], [r[3] * LG['toeThick01'], r[3] * LG['clawThick01']], [1, 1], row, cuts[2], 1)
+    # Where a part runs past its joint it would dip under the belly's line by a millimetre or two: every point of a leg is held to the underside of the solid.
+    for part in (upper, lower, foot):
+        for v in part.v: v.y = max(v.y, -TALL / 2)
     nodes.append((f'{name}-upper', root, upper, rides))
     nodes.append((f'{name}-lower', elbow, lower, rides))
     nodes.append((f'{name}-foot', wrist, foot, rides))
