@@ -198,7 +198,7 @@
     "rowsReach01": 0.84,
     "long01": 0.97,
     "wide01": 0.96,
-    "tall01": 0.05,
+    "tall01": 0.062,
     "crestTall01": 0.11,
     "tipCrestTall01": 0.05,
     "sink01": 0.25,
@@ -215,7 +215,7 @@
     "smallest01": 0.25,
     "growEase": 1.0,
     "edgeTall01": 0.5,
-    "differ01": 0.6,
+    "differ01": 0.45,
     "gaps01": 0.09,
     "shortest01": 0.8,
     "mix": [
