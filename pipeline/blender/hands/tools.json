@@ -241,15 +241,15 @@
     {
      "note": "the dull grey of old zinc",
      "colour": [
-      0.15,
-      0.15,
-      0.145
+      0.19,
+      0.19,
+      0.185
      ],
      "rough": 0.72,
      "metal": 0.55,
      "perMetre": 9.0,
-     "from": 0.26,
-     "to": 0.52
+     "from": 0.3,
+     "to": 0.56
     },
     {
      "note": "the mottle of zinc",
@@ -263,6 +263,43 @@
      "detail": 7.0,
      "from": 0.48,
      "to": 0.68
+    },
+    {
+     "note": "pale streaks that run down the tin",
+     "colour": [
+      0.4,
+      0.4,
+      0.39
+     ],
+     "rough": 0.5,
+     "perMetre": 150.0,
+     "detail": 4.0,
+     "stretch": [
+      1.0,
+      1.0,
+      0.07
+     ],
+     "from": 0.52,
+     "to": 0.7
+    },
+    {
+     "note": "dark streaks that run down the tin",
+     "colour": [
+      0.07,
+      0.068,
+      0.065
+     ],
+     "rough": 0.8,
+     "metal": 0.5,
+     "perMetre": 110.0,
+     "detail": 4.0,
+     "stretch": [
+      1.0,
+      1.0,
+      0.05
+     ],
+     "from": 0.58,
+     "to": 0.74
     },
     {
      "note": "rust in patches",
