@@ -20,6 +20,7 @@ function fail(message: string): never {
  */
 export function handsOf(src: WalkSources): number {
   const named = Object.values(src.config.hands.items).map((i) => i.hand);
+  if (named.some((h) => typeof h !== 'string' || h === '')) fail('a thing of hands.items names no hand.');
   const single = new Set(named.filter((h) => h !== 'both' && h !== 'either'));
   if (single.size === 0) fail('hands.items names no hand.');
   if (named.includes('both') && single.size !== 2) fail(`hands.items gives a thing to both hands and names ${single.size} single hands.`);
@@ -45,6 +46,7 @@ export interface ActOptions {
   toWhenDown?: string;
   wayForward?: boolean;
   turn?: 'right' | 'wrong';
+  line?: 'out' | 'back';
   open?: OpenMark;
 }
 
@@ -96,6 +98,14 @@ export class AreaBuilder {
     const id = `${this.t.unit(unit)}.${key}`;
     if (!this.t.states.has(id)) fail(`the state \`${id}\` is not written before area ${this.rows.area}.`);
     return id;
+  }
+
+  /** The states of an area written before this one that are places of their own (none that shares another's place), in the order written. */
+  placesOf(unit: string): string[] {
+    const id = this.t.unit(unit);
+    const list = [...this.t.states.values()].filter((s) => s.unit === id && s.place === undefined).map((s) => s.id);
+    if (list.length === 0) fail(`no state of \`${unit}\` is written before area ${this.rows.area}.`);
+    return list;
   }
 
   private row(by: 'walker' | 'danger', from: string, verb: string, to: string, o: ActOptions): ActRow {

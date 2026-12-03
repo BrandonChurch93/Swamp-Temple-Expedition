@@ -75,6 +75,13 @@ export interface ActRow {
   toWhenDown?: string;
   /** For things that are worked in an order: this act works the right one of its state, or one out of its turn. */
   turn?: 'right' | 'wrong';
+  /**
+   * The act is the passing of a line: the line through a set-back point, across the way (kit/02-SUBJECT.md, How
+   * danger works: "A room counts as come into when he passes its point going out"). out: the point of the
+   * set-back that returns to this act's `to`, passed going on. back: the point of the set-back that returns to
+   * this act's `from`, or that `from` is of the obstacle of, passed going back. The walk sets the act off from where the walker's feet are.
+   */
+  line?: 'out' | 'back';
   /** The way forward of messages.wayForward. */
   wayForward?: boolean;
   /** The cues of the sound list that this act sets off, by their ids there. */

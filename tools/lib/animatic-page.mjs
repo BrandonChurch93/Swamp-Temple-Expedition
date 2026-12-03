@@ -7,7 +7,7 @@
 import { execFileSync, spawn } from 'node:child_process';
 import { existsSync, renameSync, rmSync, statSync } from 'node:fs';
 
-/** The megabyte of `repo.hostedFileMaxMb`, as `npm run working-review` counts it. */
+/** The megabyte of `repo.hostedFileMaxMb`, as `npm run working-review` counts it. No setting: it is what the word means. */
 export const MEGABYTE = 1024 * 1024;
 
 /** The limit in bytes, read from the config. The copy must be under it. */
@@ -92,6 +92,7 @@ const PLAIN = ['-map_metadata', '-1', '-fflags', '+bitexact', '-flags:v', '+bite
 /**
  * Starts the keeper of the frames: an ffmpeg that takes the same raw frames as the cut's encoder, through
  * the same filter, and writes them without loss (libx264 at -qp 0) to `file`. Returns the process.
+ * Its `-qp 0` and `ultrafast` are no settings: without loss, every preset keeps the same frames, so they change no byte of a file the tool writes from them.
  */
 export function startFramesKeeper({ file, preview, filter, threads }) {
   return spawn('ffmpeg', [

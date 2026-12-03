@@ -4,7 +4,7 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { rootPath } from '../../tools/lib/config.mjs';
-import { gateOf, runGate, gateText, section, statusLine, checkManifest, checkPictures, checkWorldFiles, toolMissing, PASS, FAIL, NOT_THERE } from '../../tools/lib/gate-core.mjs';
+import { gateOf, runGate, gateText, section, statusLine, checkManifest, checkPictures, checkWorldFiles, toolMissing, PASS, FAIL, NOT_THERE, CHECKS } from '../../tools/lib/gate-core.mjs';
 
 const sha = (text) => createHash('sha256').update(text).digest('hex');
 const buildOrder = readFileSync(rootPath('kit', '08-BUILD-ORDER.md'), 'utf8');
@@ -199,9 +199,11 @@ describe('gate: pass, fail and not there', () => {
   });
 
   it('prints every line of a later phase as not there until its check is written', () => {
-    const result = runGate(world(), 2);
-    const gate = gateOf(buildOrder, 2);
-    expect(result.results.slice(0, gate.lines.length).every((r) => r.status === NOT_THERE)).toBe(true);
+    const later = Math.max(...Object.keys(CHECKS).map(Number)) + 1;
+    const result = runGate(world(), later);
+    const gate = gateOf(buildOrder, later);
+    expect(gate.lines.length).toBeGreaterThan(0);
+    expect(result.results.slice(0, gate.lines.length).every((r) => r.status === NOT_THERE && /no check is written/.test(r.evidence))).toBe(true);
     expect(result.pass).toBe(false);
     expect(result.exitCode).not.toBe(0);
   });

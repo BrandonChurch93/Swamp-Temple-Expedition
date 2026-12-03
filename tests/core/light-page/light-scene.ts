@@ -5,7 +5,7 @@
 // site built by `npm run build` never holds it, and tests/core/page.test.mjs checks that.
 import * as THREE from 'three';
 import { hash01 } from '../../../src/core/random.ts';
-import type { DrawableScene, FrameRenderer, GradeNumbers, SampleContext } from '../../../src/core/renderer.ts';
+import { viewHeightDegrees, type DrawableScene, type FrameRenderer, type GradeNumbers, type SampleContext } from '../../../src/core/renderer.ts';
 
 export interface LightSceneNumbers {
   /** Horizontal field of view, degrees (formats.captureFovDegrees). */
@@ -80,7 +80,7 @@ export class LightScene implements DrawableScene {
     // The field of view is given as the view's width in degrees: the height follows the picture's shape.
     const aspect = frame.width / frame.height;
     this.camera.aspect = aspect;
-    this.camera.fov = THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(this.numbers.fovDegrees) / 2) / aspect));
+    this.camera.fov = viewHeightDegrees(this.numbers.fovDegrees, aspect);
     this.camera.updateProjectionMatrix();
   }
 

@@ -64,8 +64,8 @@ export interface LoadedConfig {
   silentWorld: boolean;
 }
 
-/** Every top-level key of the config, in the file's order (kit/05-ARCHITECTURE.md, the table of keys). */
-export const TOP_LEVEL_KEYS = [
+/** Every key at the top of the config, in the file's order (kit/05-ARCHITECTURE.md, the table of keys). */
+export const TOP_KEYS = [
   'version', 'name', 'slug', 'kind', 'plan', 'hold', 'seed', 'seedNote', 'repo', 'host', 'quality', 'review', 'manager', 'work',
   'units', 'views', 'keys', 'keysPending', 'keysPendingWords', 'settled', 'world', 'walk', 'danger', 'hands', 'messages',
   'creatures', 'performer', 'method', 'look', 'clock', 'formats', 'tiers', 'film', 'export', 'elevenlabs', 'music', 'mix', 'budgets',
@@ -135,7 +135,7 @@ export function loadConfig(raw: unknown, facts: ConfigFacts): LoadedConfig {
   if (!isRecord(raw)) throw new ConfigError([{ code: 'missing-key', message: 'The config is not an object.' }]);
 
   // 1. A missing key.
-  for (const key of TOP_LEVEL_KEYS) if (!(key in raw)) fail('missing-key', `The key \`${key}\` is missing.`);
+  for (const key of TOP_KEYS) if (!(key in raw)) fail('missing-key', `The key \`${key}\` is missing.`);
   for (const path of REQUIRED_PATHS) {
     const top = path.split('.')[0];
     if (top in raw && at(raw, path) === undefined) fail('missing-key', `The key \`${path}\` is missing.`);

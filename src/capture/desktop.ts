@@ -1,0 +1,260 @@
+// The inputs of a desktop (kit/05-ARCHITECTURE.md, Modes; kit/02-SUBJECT.md, Moving and hands): the mouse
+// looks and aims a hand, the keys walk, a press closes or opens a hand, one key lowers the head. All of it
+// becomes the inputs of a tick as the contract of src/walk/ has them, and nothing else of the device reaches
+// the state: no grab, no movement and no physics of its own. The device is read once a tick, when the tick is
+// made; between two ticks it only gathers what the mouse and the keys did.
+//
+// The keys are named by where they lie on the keyboard (KeyboardEvent.code), not by their letter, so that
+// they lie the same on every layout. DESKTOP_KEYS below is the one list of them: the page shows it, and the
+// lines for README.md are the same lines.
+import type { HandName, Pose, Quat, TickInputs, Vec3 } from '../walk/contract.ts';
+import { MAIN_HAND_SIDE } from './hand-side.ts';
+
+/** The numbers of the desktop, from `walk` and `engine` in config/showcase.json. */
+export interface DesktopNumbers {
+  /** walk.eyeHeightM: the head's height above the floor. */
+  eyeHeightM: number;
+  /** engine.desktopMouseDegreesPerPixel */
+  mouseDegreesPerPixel: number;
+  /** engine.desktopPitchLimitDegrees */
+  pitchLimitDegrees: number;
+  /** engine.desktopLoweredHeadM */
+  loweredHeadM: number;
+  /** engine.desktopHandSideM, desktopHandDownM, desktopHandNearM, desktopHandFarM, desktopHandWheelStepM */
+  handSideM: number;
+  handDownM: number;
+  handNearM: number;
+  handFarM: number;
+  handWheelStepM: number;
+}
+
+/** What each key and each part of the mouse does. The page lists these lines, and so does README.md. */
+export const DESKTOP_KEYS: readonly { with: string; does: string }[] = [
+  { with: 'Mouse', does: 'looks: turns the walker and tilts the head. Click the picture first, so that the mouse is held by the page; Esc gives it back' },
+  { with: 'W A S D, or the arrow keys', does: 'walk: forward, left, back, right, from where the walker faces' },
+  { with: 'Shift, held', does: 'run' },
+  { with: 'C, held', does: 'lowers the head, so that it can go under the water' },
+  { with: 'Left mouse button', does: 'closes the main hand on what it is at, and opens it at the next press: a press grabs, uses or lets go' },
+  { with: 'Right mouse button', does: 'the same for the other hand' },
+  { with: 'E, held, and the mouse', does: 'aims the main hand: the mouse moves the hand and not the view (a swing of the machete)' },
+  { with: 'Q, held, and the mouse', does: 'aims the other hand (the lantern held up)' },
+  { with: 'Mouse wheel', does: 'reaches the hand that was aimed last farther out or draws it nearer' },
+  { with: 'R', does: 'brings both hands back to where they rest' },
+  { with: 'H', does: 'shows or hides this list' },
+];
+
+const WALK_KEYS: Record<string, [forward: number, right: number]> = {
+  KeyW: [1, 0], ArrowUp: [1, 0],
+  KeyS: [-1, 0], ArrowDown: [-1, 0],
+  KeyA: [0, -1], ArrowLeft: [0, -1],
+  KeyD: [0, 1], ArrowRight: [0, 1],
+};
+const RUN_KEYS = ['ShiftLeft', 'ShiftRight'];
+const LOWER_KEY = 'KeyC';
+const AIM_KEYS: Record<string, HandName> = { KeyE: 'main', KeyQ: 'other' };
+const REST_KEY = 'KeyR';
+/** The key that shows or hides the list of keys on the page. It never reaches the state. */
+export const LIST_KEY = 'KeyH';
+/** The mouse buttons, by MouseEvent.button: the left one is the main hand, the right one the other. */
+const BUTTON_HANDS: Record<number, HandName> = { 0: 'main', 2: 'other' };
+
+const RAD = Math.PI / 180;
+const clamp = (v: number, low: number, high: number) => Math.min(high, Math.max(low, v));
+
+/** A turn to the left about the upright by `yawDeg`, then a tilt up by `pitchDeg` about the thing's own side. */
+function turnOf(yawDeg: number, pitchDeg: number): Quat {
+  const [sy, cy] = [Math.sin((yawDeg * RAD) / 2), Math.cos((yawDeg * RAD) / 2)];
+  const [sx, cx] = [Math.sin((pitchDeg * RAD) / 2), Math.cos((pitchDeg * RAD) / 2)];
+  return [cy * sx, sy * cx, 0 - sy * sx, cy * cx];
+}
+
+/**
+ * The desktop as a device: it gathers what the mouse and the keys did, and `take()` gives the inputs of the
+ * tick that is made now. It reads no clock: a turn of the mouse is the turn of the tick in which it is taken.
+ */
+export class DesktopDevice {
+  private readonly n: DesktopNumbers;
+  private readonly down = new Set<string>();
+  /** The turn the mouse asked for since the last tick, in degrees to the left. */
+  private turnDeg = 0;
+  /** How far the head is tilted up, in degrees. */
+  private pitchDeg = 0;
+  private readonly closed: Record<HandName, boolean> = { main: false, other: false };
+  /** Each hand's own aim away from the view, in degrees (to the left, and up), and its reach along it. */
+  private readonly aim: Record<HandName, { yawDeg: number; pitchDeg: number; reachM: number }>;
+  private aimedLast: HandName = 'main';
+  /** True once a key or the mouse was used: from then on the device makes the ticks. */
+  touched = false;
+
+  constructor(numbers: DesktopNumbers) {
+    this.n = numbers;
+    this.aim = { main: this.rest(), other: this.rest() };
+  }
+
+  private rest(): { yawDeg: number; pitchDeg: number; reachM: number } {
+    return { yawDeg: 0, pitchDeg: 0, reachM: this.n.handNearM };
+  }
+
+  /** A key went down or came up. Answers whether the key is one of the desktop's own. */
+  key(code: string, isDown: boolean): boolean {
+    const own = code in WALK_KEYS || RUN_KEYS.includes(code) || code === LOWER_KEY || code in AIM_KEYS || code === REST_KEY;
+    if (!own) return false;
+    this.touched = true;
+    if (isDown) this.down.add(code);
+    else this.down.delete(code);
+    if (isDown && code === REST_KEY) {
+      this.aim.main = this.rest();
+      this.aim.other = this.rest();
+    }
+    if (isDown && code in AIM_KEYS) this.aimedLast = AIM_KEYS[code];
+    return true;
+  }
+
+  /** The hand the mouse aims now, or null while it turns the view. */
+  private aiming(): HandName | null {
+    for (const [code, hand] of Object.entries(AIM_KEYS)) if (this.down.has(code)) return hand;
+    return null;
+  }
+
+  /** The mouse moved by so many pixels: to the right, and down. */
+  mouseMove(dx: number, dy: number): void {
+    if (!Number.isFinite(dx) || !Number.isFinite(dy) || (dx === 0 && dy === 0)) return;
+    this.touched = true;
+    const [left, up] = [-dx * this.n.mouseDegreesPerPixel, -dy * this.n.mouseDegreesPerPixel];
+    const hand = this.aiming();
+    if (hand) {
+      const a = this.aim[hand];
+      a.yawDeg = clamp(a.yawDeg + left, -this.n.pitchLimitDegrees, this.n.pitchLimitDegrees);
+      a.pitchDeg = clamp(a.pitchDeg + up, -this.n.pitchLimitDegrees, this.n.pitchLimitDegrees);
+      return;
+    }
+    this.turnDeg += left;
+    this.pitchDeg = clamp(this.pitchDeg + up, -this.n.pitchLimitDegrees, this.n.pitchLimitDegrees);
+  }
+
+  /** A mouse button went down: its hand closes if it was open, and opens if it was closed. */
+  press(button: number): boolean {
+    const hand = BUTTON_HANDS[button];
+    if (!hand) return false;
+    this.touched = true;
+    this.closed[hand] = !this.closed[hand];
+    return true;
+  }
+
+  /** The wheel turned: away from the walker reaches the hand aimed last farther out. */
+  wheel(deltaY: number): void {
+    if (!Number.isFinite(deltaY) || deltaY === 0) return;
+    this.touched = true;
+    const a = this.aim[this.aimedLast];
+    a.reachM = clamp(a.reachM - Math.sign(deltaY) * this.n.handWheelStepM, this.n.handNearM, this.n.handFarM);
+  }
+
+  /** The page lost the keyboard: every key counts as let go, so that no key stays held behind the page's back. */
+  letGoOfKeys(): void {
+    this.down.clear();
+  }
+
+  private hand(name: HandName, head: Vec3): Pose {
+    const a = this.aim[name];
+    const [yaw, pitch] = [a.yawDeg * RAD, clamp(this.pitchDeg + a.pitchDeg, -this.n.pitchLimitDegrees, this.n.pitchLimitDegrees) * RAD];
+    // In the rig's frame -z is ahead, +x the walker's right, +y up. Which side the main hand is on: ./hand-side.ts.
+    const right = (name === 'main') === (MAIN_HAND_SIDE === 'right');
+    const side = right ? this.n.handSideM : -this.n.handSideM;
+    const p: Vec3 = [
+      head[0] + side - Math.sin(yaw) * Math.cos(pitch) * a.reachM,
+      head[1] - this.n.handDownM + Math.sin(pitch) * a.reachM,
+      head[2] - Math.cos(yaw) * Math.cos(pitch) * a.reachM,
+    ];
+    return { p, q: turnOf(a.yawDeg, pitch / RAD) };
+  }
+
+  /** The inputs of the tick that is made now. The turn gathered since the last tick goes into this tick and is gone. */
+  take(): TickInputs {
+    let [forward, right] = [0, 0];
+    for (const code of this.down) {
+      const walk = WALK_KEYS[code];
+      if (walk) {
+        forward += walk[0];
+        right += walk[1];
+      }
+    }
+    const turnDeg = this.turnDeg;
+    this.turnDeg = 0;
+    const head: Vec3 = [0, this.down.has(LOWER_KEY) ? this.n.loweredHeadM : this.n.eyeHeightM, 0];
+    return {
+      head: { p: head, q: turnOf(0, this.pitchDeg) },
+      hands: { main: this.hand('main', head), other: this.hand('other', head) },
+      grip: { main: this.closed.main, other: this.closed.other },
+      move: { forward: clamp(forward, -1, 1), right: clamp(right, -1, 1), run: RUN_KEYS.some((code) => this.down.has(code)) },
+      turnDeg,
+    };
+  }
+}
+
+/** The lines of the list of keys, as the page shows them. */
+export function keyLines(): string[] {
+  const width = Math.max(...DESKTOP_KEYS.map((k) => k.with.length));
+  return DESKTOP_KEYS.map((k) => `${k.with.padEnd(width)}  ${k.does}`);
+}
+
+/**
+ * Wires a device to the page: the keys of the window, the mouse over the canvas. The mouse turns the view
+ * while the page holds it (a click on the canvas asks the browser for that); with `free` its movement counts
+ * without that too, for a browser that will not give the mouse over and for the tests. Returns the unwiring.
+ */
+export function attachDesktop(device: DesktopDevice, canvas: HTMLCanvasElement, options: { free: boolean; onList(): void }): () => void {
+  const doc = canvas.ownerDocument;
+  const win = doc.defaultView as Window;
+  let free = options.free;
+  const held = () => doc.pointerLockElement === canvas;
+  const onKey = (isDown: boolean) => (e: KeyboardEvent) => {
+    if (e.code === LIST_KEY) {
+      if (isDown && !e.repeat) options.onList();
+      e.preventDefault();
+      return;
+    }
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (device.key(e.code, isDown)) e.preventDefault();
+  };
+  const keyDown = onKey(true);
+  const keyUp = onKey(false);
+  const move = (e: MouseEvent) => {
+    if (held() || free) device.mouseMove(e.movementX, e.movementY);
+  };
+  const press = (e: MouseEvent) => {
+    // The first click only hands the mouse to the page; it closes no hand.
+    if (!held() && !free) {
+      const asked = canvas.requestPointerLock?.() as unknown;
+      if (asked instanceof Promise) asked.catch(() => { free = true; });
+      return;
+    }
+    if (device.press(e.button)) e.preventDefault();
+  };
+  const refused = () => { free = true; };
+  const wheel = (e: WheelEvent) => {
+    if (held() || free) {
+      device.wheel(e.deltaY);
+      e.preventDefault();
+    }
+  };
+  const menu = (e: Event) => e.preventDefault();
+  const blur = () => device.letGoOfKeys();
+  win.addEventListener('keydown', keyDown);
+  win.addEventListener('keyup', keyUp);
+  win.addEventListener('blur', blur);
+  doc.addEventListener('mousemove', move);
+  doc.addEventListener('pointerlockerror', refused);
+  canvas.addEventListener('mousedown', press);
+  canvas.addEventListener('wheel', wheel, { passive: false });
+  canvas.addEventListener('contextmenu', menu);
+  return () => {
+    win.removeEventListener('keydown', keyDown);
+    win.removeEventListener('keyup', keyUp);
+    win.removeEventListener('blur', blur);
+    doc.removeEventListener('mousemove', move);
+    doc.removeEventListener('pointerlockerror', refused);
+    canvas.removeEventListener('mousedown', press);
+    canvas.removeEventListener('wheel', wheel);
+    canvas.removeEventListener('contextmenu', menu);
+  };
+}

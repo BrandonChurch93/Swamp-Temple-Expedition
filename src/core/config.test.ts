@@ -43,7 +43,7 @@ describe('the config as committed', () => {
 });
 
 describe('startup fails loudly on', () => {
-  it('a missing top-level key', () => {
+  it('a missing key at the top', () => {
     expect(codes((r) => { delete r.seed; })).toContain('missing-key');
   });
   it('a missing nested key', () => {

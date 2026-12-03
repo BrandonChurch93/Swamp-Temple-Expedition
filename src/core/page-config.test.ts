@@ -28,7 +28,7 @@ describe('the cut of the config that the page carries', () => {
     expect(Object.keys(cut.units)).toEqual(Object.keys(whole.units));
     for (const [id, u] of Object.entries(cut.units)) expect(u).toEqual({ lookSample: whole.units[id].lookSample === true });
     expect(cut.views).toEqual(Object.keys(whole.views));
-    expect(Object.keys(cut).sort()).toEqual(['clock', 'film', 'formats', 'host', 'name', 'seed', 'tiers', 'units', 'views', 'walk']);
+    expect(Object.keys(cut).sort()).toEqual(['clock', 'engine', 'film', 'formats', 'host', 'messages', 'name', 'seed', 'tiers', 'units', 'views', 'walk']);
   });
 
   it('carries the two caps of the window, which the page reads, and not their note', () => {
@@ -50,8 +50,8 @@ describe('the cut of the config that the page carries', () => {
     const strings: string[] = [];
     walk(cut, 'config', keys, strings);
     expect(keys.filter((k) => /note|words|url|address|chat|prompt/i.test(k.split('.').pop()!))).toEqual([]);
-    // The strings it holds: the name of the showcase, the browser feature a headset needs, the final resolution, and the ids of the views.
-    expect(strings.filter((s) => !s.startsWith('config.views.'))).toEqual([`config.name=${whole.name}`, `config.host.xrCheck=${whole.host.xrCheck}`, `config.film.finalResolution=${whole.film.finalResolution}`]);
+    // The strings it holds: the name of the showcase, the browser feature a headset needs, the final resolution, the way a headset turns, and the ids of the views.
+    expect(strings.filter((s) => !s.startsWith('config.views.')).sort()).toEqual([`config.name=${whole.name}`, `config.host.xrCheck=${whole.host.xrCheck}`, `config.film.finalResolution=${whole.film.finalResolution}`, `config.walk.turn.headset=${whole.walk.turn.headset}`].sort());
     const text = JSON.stringify(cut);
     expect(text).not.toMatch(/https?:|www\.|perplexity|elevenlabs|github|brandon|["“”]\s*:\s*"[^"]{120,}/i);
     expect(text.length).toBeLessThan(2500);

@@ -56,7 +56,9 @@ export function roots(b: AreaBuilder): void {
   b.sound(b.beat(spider, 'drops out of the webs', cutWebs), 'Webs strain overhead', 'Spider lands');
   b.sound(b.beat(spider, 'comes up the hall after the walker', back), 'Spider footfalls', 'Spider hiss');
   b.sound(b.beat(spider, 'rears before each strike', rears), 'Spider rears');
-  b.sound(b.beat(spider, 'strikes', stepBack), 'Spider strikes');
+  // After the strike the spider stands off, low and still, until it rears again (addendum 006, rule 11): the walker has stepped back, and the
+  // table's state for it is come to by this act only. The config's `does` has no line for standing off, so it is the second cue of this beat.
+  b.sound(b.beat(spider, 'strikes', stepBack), 'Spider strikes', 'Spider at rest');
   b.sound(b.beat(spider, 'flinches from lantern light', flinch), 'Spider flinches from the lantern');
   b.sound(b.beat(spider, 'falls after the last hit', fallen), 'Spider falls', 'Last twitches');
 

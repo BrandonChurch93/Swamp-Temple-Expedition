@@ -5,14 +5,17 @@
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { readConfig, rootPath } from '../../tools/lib/config.mjs';
+import { roughCutNumbers } from '../../tools/lib/animatic-core.mjs';
 import { MEGABYTE, encodeFromFrames, makePageCopy, measureFilm, pageCopyName, pageLimitBytes, qualitiesBetween, qualitySteps, startFramesKeeper, writeToAll } from '../../tools/lib/animatic-page.mjs';
 
 const config = readConfig();
 const small = { width: 96, height: 54, fps: config.formats.preview.fps };
 const FRAMES = 12;
 const want = { frames: FRAMES, seconds: FRAMES / small.fps, fps: small.fps };
-const ENCODE = { preset: 'slow', threads: 1, x264: 'aq-mode=3' };
-const FILTER = 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p';
+const numbers = roughCutNumbers(config);
+// One thread, so that the small encodes of the tests do not follow the machine.
+const ENCODE = { preset: numbers.encoder.preset, threads: 1, x264: `aq-mode=${numbers.encoder.aqMode}` };
+const FILTER = numbers.encoder.filter;
 
 let root; let kept;
 
