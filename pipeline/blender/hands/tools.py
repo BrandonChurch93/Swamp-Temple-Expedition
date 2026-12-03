@@ -118,6 +118,13 @@ def wear(kind):
             mu = nt.nodes.new('ShaderNodeMath'); mu.operation = 'MULTIPLY'; mu.inputs[1].default_value = w.get('least01', 0.0)
             ad = nt.nodes.new('ShaderNodeMath'); ad.operation = 'MAXIMUM'; link(mask, ad.inputs[0]); ad.inputs[1].default_value = w.get('least01', 0.0)
             mu = nt.nodes.new('ShaderNodeMath'); mu.operation = 'MULTIPLY'; link(ad.outputs[0], mu.inputs[0]); link(g.outputs[0], mu.inputs[1]); mask = mu.outputs[0]
+        if 'band01' in w:       # a band of the lantern's height with both its ends: in from the first pair, out again over the second (a seam, a rim)
+            H = at(T['config']['lantern'])[1]; ends = []
+            for (lo, hi), (t0, t1) in ((w['band01'][:2], (0.0, 1.0)), (w['band01'][2:], (1.0, 0.0))):
+                g = nt.nodes.new('ShaderNodeMapRange'); g.inputs['From Min'].default_value = (lo - 1) * H; g.inputs['From Max'].default_value = (hi - 1) * H
+                g.inputs['To Min'].default_value = t0; g.inputs['To Max'].default_value = t1; link(sep.outputs['Z'], g.inputs['Value']); ends.append(g.outputs[0])
+            for e in ends:
+                mu = nt.nodes.new('ShaderNodeMath'); mu.operation = 'MULTIPLY'; link(mask, mu.inputs[0]); link(e, mu.inputs[1]); mask = mu.outputs[0]
         masks.append((w, mask))
     for name, kind_of, key in (('Base Color', 'RGBA', 'colour'), ('Roughness', 'FLOAT', 'rough'), ('Metallic', 'FLOAT', 'metal')):
         last = None
