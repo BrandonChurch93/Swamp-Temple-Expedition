@@ -9,7 +9,7 @@ import type { WalkSources } from '../walk/sources.ts';
 import { floorAt, makeState, makeWorld, movingOf, setBackPresets, stepState, stillInputs } from '../walk/state.ts';
 import { gatherSystems } from '../walk/systems.ts';
 import { START_PRESET } from './presets.ts';
-import { drawAll, gatherDrawings, type WorldSeam } from './world.ts';
+import { drawEach, gatherDrawings, gatherRigSlots, partsOfSlots, type WorldSeam } from './world.ts';
 
 /** The keys an input of a list may hold beside its tick: the inputs of a tick, as the contract of src/walk/ has them. */
 const INPUT_KEYS = ['head', 'hands', 'grip', 'move', 'turnDeg'] as const;
@@ -56,6 +56,8 @@ function poseOver(still: Pose, written: unknown, what: string): Pose {
 export interface WalkSeamOptions {
   /** The sides of a round floor's outline in the `path` view (engine.standInRoundSidesCount). */
   roundSides: number;
+  /** The slots of the rigs that move by themselves (the creatures' drawings): drawn in the rig's own set of greys. */
+  rigSlots?: readonly string[];
 }
 
 /** The seam over a world of src/walk/ and the drawings of the folders. */
@@ -141,8 +143,10 @@ export function walkSeam(world: World, drawings: readonly FolderDrawing[], optio
     },
     picture(state) {
       const moving = movingOf(world, state).flatMap((m) => m.moving.shapes.filter((shape) => shape.solid || shape.touch).map((shape) => asCollider(shape.shape)));
+      const each = drawEach(drawings, state.slots, state.tick, world, units);
       return {
-        things: drawAll(drawings, state.slots, state.tick, world, units),
+        things: each.flatMap((e) => e.list),
+        rigParts: partsOfSlots(each, options.rigSlots ?? []),
         // The camera is the walker's eyes: the head of the state, in the world's frame.
         eyes: state.walker.head,
         colliders: [...solids, ...moving],
@@ -157,8 +161,8 @@ export function walkSeam(world: World, drawings: readonly FolderDrawing[], optio
 }
 
 /** Makes the world of the walk from its sources and the systems, and lays the seam over it. */
-export function seamFrom(sources: WalkSources, systems: readonly System[], drawings: readonly FolderDrawing[], config: PageConfig): WorldSeam {
-  return walkSeam(makeWorld(sources, systems), drawings, { roundSides: config.engine.standInRoundSidesCount }) as WorldSeam;
+export function seamFrom(sources: WalkSources, systems: readonly System[], drawings: readonly FolderDrawing[], config: PageConfig, rigSlots: readonly string[] = []): WorldSeam {
+  return walkSeam(makeWorld(sources, systems), drawings, { roundSides: config.engine.standInRoundSidesCount, rigSlots }) as WorldSeam;
 }
 
 /**
@@ -167,5 +171,5 @@ export function seamFrom(sources: WalkSources, systems: readonly System[], drawi
  */
 export async function loadWorld(config: PageConfig): Promise<WorldSeam | null> {
   const { sources } = await import('virtual:showcase-world');
-  return seamFrom(sources, gatherSystems(), gatherDrawings(), config);
+  return seamFrom(sources, gatherSystems(), gatherDrawings(), config, gatherRigSlots());
 }

@@ -31,6 +31,7 @@ export interface PageConfig {
     standInGreyRight01: number;
     standInGreyBack01: number;
     standInGreyWater01: number;
+    standInRigGreyShare01: number;
     standInRoundSidesCount: number;
     cameraNearM: number;
     cameraFarM: number;
@@ -118,6 +119,7 @@ export const PAGE_PATHS: Record<string, 'number' | 'string'> = {
   'engine.standInGreyRight01': 'number',
   'engine.standInGreyBack01': 'number',
   'engine.standInGreyWater01': 'number',
+  'engine.standInRigGreyShare01': 'number',
   'engine.standInRoundSidesCount': 'number',
   'engine.cameraNearM': 'number',
   'engine.cameraFarM': 'number',

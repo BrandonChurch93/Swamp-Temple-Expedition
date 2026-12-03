@@ -8,6 +8,7 @@ import { facing, gapTo, headingOf, inside } from '../walk/geometry.ts';
 import { actsFrom, HAND_VERBS, startWalk, step } from '../walk/step.ts';
 import type { ActRow, Input, Walker } from '../walk/types.ts';
 import { logRunOf, logShape, swingAt } from '../walk/logline.ts';
+import { allSetBacks } from '../walk/table.ts';
 import { reachAt, type Reach as SceneReach } from '../scenes/reach.ts';
 import { discRows, gapPoint, UNIT as GATE, type GateBuild } from '../scenes/gate/system.ts';
 import { buildOf as unitBuild } from '../scenes/area.ts';
@@ -21,7 +22,8 @@ import { apart, HAND_NAMES, plus, type Performer } from './performer.ts';
 import { gripOf, handFor, landingClip, lookAround, lookAt, Missed, takeThing } from './route.ts';
 
 /** What became of the whole take: how many acts of the route were played, and, where it ended early, at which act and why. */
-export interface Told { acts: number; of: number; endedIn: string; stoppedAt: string | null; why: string | null }
+/** How far the whole take came. `acts` counts the acts of the outline it came past; `passedOver` names those of them it did not play. */
+export interface Told { acts: number; of: number; endedIn: string; stoppedAt: string | null; why: string | null; passedOver: string[] }
 
 const handsOf = (p: Performer): HandsSlot => slotOf<HandsSlot>(p.state, HANDS);
 const nameOf = (a: Input): string => `${a.verb}${a.thing === undefined ? '' : ` ${a.thing}`}`;
@@ -67,7 +69,7 @@ function wayPoints(p: Performer): Vec3[] {
 interface Route { points: Vec3[]; next: number; goal: Vec3 | null }
 
 /** What the acts share: the performer, the way, and the table's walker as the route so far leaves him. */
-interface Ctx { p: Performer; r: Route; want: Walker }
+interface Ctx { p: Performer; r: Route; want: Walker; pace?: () => void }
 
 const [STOW, HOLD] = HAND_VERBS;
 
@@ -475,17 +477,10 @@ function hit(c: Ctx, act: Input, tool: string, done: () => boolean): void {
   const first = body();
   if (!first) throw new Missed('no body stands to be hit');
   const hand = inHand(c, tool);
-  if (p.walking) p.until(() => !p.walking, 30);
-  halt(p);
   const n = spiderNumbers(p.world);
   const centre = (): Vec3 => body()?.centre ?? first.centre;
   p.gaze = centre;
   const reachM = n.hitReachM + first.radiusM - 0.45;
-  if (p.flatTo(centre()) > reachM) {
-    p.walk([[centre()[0], centre()[2]]], { stop: false, share: 0.5 });
-    p.until(() => p.flatTo(centre()) <= reachM + 0.1, 30);
-    halt(p);
-  }
   const s = p.stream('hit');
   let side = hand === 'main' ? 1 : -1;
   const end = p.state.tick + Math.round(120 / p.dt);
@@ -497,8 +492,14 @@ function hit(c: Ctx, act: Input, tool: string, done: () => boolean): void {
     const across = to * (p.n.swingLengthM / 2) * (0.85 + 0.3 * s.next());
     return [p.feet[0] + fx * ahead + rx * across, p.state.walker.head.p[1] - (to > 0 ? 0.12 : 0.6) - 0.1 * s.next(), p.feet[2] + fz * ahead + rz * across];
   };
-  p.reach(hand, point(side), { slow: 1.2 });
-  p.settled(hand, 6);
+  // The stand-off is short: the blade is drawn back while he steps in again to where it reaches.
+  p.reach(hand, point(side), { slow: 0.8 });
+  if (p.flatTo(centre()) > reachM) {
+    p.walk([[centre()[0], centre()[2]]], { stop: false, share: 1, look: false });
+    p.until(() => p.flatTo(centre()) <= reachM + 0.1, 30);
+  }
+  halt(p);
+  p.settled(hand, 2);
   while (!done()) {
     if (p.state.tick >= end) throw new Missed('the swings did not count as the hit');
     if (!rowOf(p, act)) { p.tick(); continue; }
@@ -516,11 +517,24 @@ function hit(c: Ctx, act: Input, tool: string, done: () => boolean): void {
  * The swinging logs, passed in one go along the wall: he stands at the wall on the sill, watches the logs, and
  * sets off at the tick from which the line is clear all the way at his walking speed; he does not stop on it.
  */
+/** He walks on along the wall until the table has the act, in step with the logs; a log that touches him ends it. */
+function passing(c: Ctx, done: () => boolean): void {
+  const p = c.p;
+  const before = p.setBacks;
+  const came = p.until(() => { c.pace?.(); return done() || p.setBacks > before; }, 40);
+  if (p.setBacks > before) { c.pace = undefined; p.walk([]); throw new Missed('a log caught him on the line along the wall'); }
+  if (!came) throw new Missed('he did not come past the logs');
+}
+
 function passLogs(c: Ctx, done: () => boolean): void {
   const p = c.p;
   const run = logRunOf(p.world.sources);
   // The pace rises and falls with each step: its mean is what the line is timed by.
-  const walkMps = p.world.sources.config.walk.walkSpeedMps * (1 - p.n.paceVary01 / 2);
+  const pacing = (p.world.sources.config as unknown as { performer: { build: { logPaceShare01?: number; logPaceGainPerM?: number } } }).performer.build;
+  if (typeof pacing.logPaceShare01 !== 'number' || typeof pacing.logPaceGainPerM !== 'number') throw new Error('performer.build.logPaceShare01 and performer.build.logPaceGainPerM are missing from config/showcase.json');
+  const plan = pacing.logPaceShare01;
+  const gain = pacing.logPaceGainPerM;
+  const walkMps = p.world.sources.config.walk.walkSpeedMps * plan * (1 - p.n.paceVary01 / 2);
   const body = p.world.sources.config.walk.bodyWidthM;
   const start: Vec3 = [run.line[0][0], run.row.point[1], run.row.point[2]];
   p.walk([[start[0], start[2]]], { share: 0.6 });
@@ -570,10 +584,25 @@ function passLogs(c: Ctx, done: () => boolean): void {
   }
   if (best < 0) throw new Missed('no start from the sill is clear of the logs along the wall');
   p.wait(best * p.dt);
-  p.walk(run.line, { stop: false, share: 1 });
+  // He times his steps as a person does: where he is on the line is held to where the chosen start has him.
+  const ask = { stop: false, share: plan, onLine: true };
+  p.walk(run.line, ask);
   p.gaze = null;
-  if (!p.until(() => done() || p.setBacks > 0, 40)) throw new Missed('he did not come past the logs');
-  if (p.setBacks > 0) { p.walk([]); throw new Missed('a log caught him on the line along the wall'); }
+  const t0 = p.state.tick;
+  const farOf = (x: number, z: number): number => {
+    let best = Number.POSITIVE_INFINITY; let far = 0; let sum = 0;
+    for (let i = 1; i < line.length; i += 1) {
+      const dx = line[i][0] - line[i - 1][0]; const dz = line[i][1] - line[i - 1][1];
+      const leg = Math.hypot(dx, dz);
+      const t = Math.min(1, Math.max(0, ((x - line[i - 1][0]) * dx + (z - line[i - 1][1]) * dz) / (leg * leg)));
+      const gap = Math.hypot(x - line[i - 1][0] - dx * t, z - line[i - 1][1] - dz * t);
+      if (gap < best) { best = gap; far = sum + leg * t; }
+      sum += leg;
+    }
+    return far;
+  };
+  c.pace = (): void => { ask.share = Math.min(1, Math.max(plan / 2, plan + gain * (farAt((p.state.tick - t0) * p.dt) - farOf(p.feet[0], p.feet[2])))); };
+  passing(c, done);
   // On along the way from the first point of it that lies past the logs.
   while (c.r.next < c.r.points.length && c.r.points[c.r.next][2] > run.farSideZ && c.r.points[c.r.next][2] <= run.row.point[2]) c.r.next += 1;
 }
@@ -584,12 +613,63 @@ function atLogs(p: Performer, act: Input): boolean {
   return parts.length > 0 && act.thing !== undefined && parts.every((part) => logRunOf(p.world.sources).logs.some((l) => part.endsWith(l.name.toLowerCase().replace(/[^a-z0-9]+/g, '-'))));
 }
 
+/** One stop of the route where the performer takes more time at what stands there. */
+interface Stay { from: string; act: string; looks: number }
+
+/** The stops with more time, and how long a look there lasts beside a plain look: `performer.build`. */
+function staysOf(p: Performer): { stays: Stay[]; times: number } {
+  const build = (p.world.sources.config as unknown as { performer: { build: { stays?: Stay[]; stayLookTimes?: number } } }).performer.build;
+  if (!Array.isArray(build.stays) || typeof build.stayLookTimes !== 'number') throw new Error('performer.build.stays and performer.build.stayLookTimes are missing from config/showcase.json');
+  return { stays: build.stays, times: build.stayLookTimes };
+}
+
+/**
+ * More time at what already stands (kit/03-METHOD.md, The performer, the named fallback of the length of the
+ * play): he stands and looks, at the thing and about him by turns, each look as far and as long as the seed
+ * draws. He is not slowed, nothing is added, and the pause is never frozen: the head, the breath and the hands go on.
+ */
+function stay(c: Ctx, looks: number, times: number, shape: SceneReach['shape'] | undefined): void {
+  const p = c.p;
+  settle(p, c.r);
+  for (let i = 0; i < looks; i += 1) {
+    if (shape !== undefined && i % 2 === 0) lookAt(p, pointIn(p, shape, 0.1), times);
+    else { const [least, most] = p.n.lookSeconds; lookAround(p, 1); p.wait((least + (most - least) * p.stream('stay').next()) * (times - 1)); }
+  }
+}
+
+/**
+ * A step of the feet that the table reads as an act (types.ts, ActRow.step): he steps back from what he faces
+ * without turning from it, the ground of one step and a little more, against the way the set-back of the
+ * state faces (world/layout.json), as the walk measures it.
+ */
+function stepBack(c: Ctx, row: ActRow, done: () => boolean): void {
+  const p = c.p;
+  settle(p, c.r);
+  if (done()) return;
+  const setBack = allSetBacks(p.world.table).find((x) => x.obstacle.includes(row.from));
+  const faces = p.world.sources.layout.areas.flatMap((a) => a.obstacles).find((o) => o.name === setBack?.id)?.faces;
+  const yaw = faces && Math.hypot(faces[0], faces[2]) > 0 ? headingOf(faces[0], faces[2]) : p.state.walker.rig.yawDeg;
+  const [fx, fz] = facing(yaw);
+  const stepM = p.world.sources.config.walk.stepLengthM;
+  const body = bodyShapes(p.state, p.world)[0];
+  if (body) p.gaze = body.centre;
+  for (let i = 0; i < 3 && !done(); i += 1) {
+    const far = stepM * (1.3 + 0.2 * p.stream('step').next());
+    p.walk([[p.feet[0] - fx * far, p.feet[2] - fz * far]], { share: 1, look: false, back: true });
+    p.until(() => done() || !p.walking, 8);
+  }
+  halt(p);
+  if (!p.until(done, 2)) throw new Missed('he stepped back and the table does not have the step');
+}
+
 /** Plays one act of the route. `done` says whether the table has it. */
 function play(c: Ctx, act: Input, done: () => boolean, run: boolean, goesOn: boolean): void {
   const { p, r } = c;
   if (act.thing === undefined) {
     const logs = logRunOf(p.world.sources);
-    if (p.state.walker.table.at === logs.row.to || p.state.walker.table.at === logs.beside) { if (p.state.walker.table.at === logs.row.to) passLogs(c, done); else p.until(done, 40); return; }
+    if (p.state.walker.table.at === logs.row.to || p.state.walker.table.at === logs.beside) { if (p.state.walker.table.at === logs.row.to) passLogs(c, done); else { passing(c, done); c.pace = undefined; } return; }
+    const stepRow = rowOf(p, act);
+    if (stepRow?.step !== undefined) { stepBack(c, stepRow, done); return; }
     go(p, r, act, run, goesOn);
     return;
   }
@@ -629,29 +709,34 @@ export function wholeRoute(p: Performer): Told {
   if (same(c.want)) landingClip(p);
   // What is already played: the landing clip, or what a take that begins later starts with.
   while (n < acts.length && !same(c.want)) { const next = step(table, c.want, acts[n]); if (next.ok) c.want = next.walker; n += 1; }
-  if (!same(c.want)) return { acts: 0, of: acts.length, endedIn: p.state.walker.table.at, stoppedAt: nameOf(acts[0]), why: 'the walk does not stand on the outline' };
+  if (!same(c.want)) return { acts: 0, of: acts.length, endedIn: p.state.walker.table.at, stoppedAt: nameOf(acts[0]), why: 'the walk does not stand on the outline', passedOver: [] };
   const r = c.r;
   let nearest = 0;
   r.points.forEach((at, i) => { if (apart(at, p.feet) < apart(r.points[nearest], p.feet)) nearest = i; });
   r.next = nearest + 1;
   let stoppedAt: string | null = null;
   let why: string | null = null;
+  const lingers = staysOf(p);
+  const passedOver: string[] = [];
   for (; n < acts.length; n += 1) {
     const act = acts[n];
     try {
-      if (atLogs(p, act)) continue;
+      if (atLogs(p, act)) { passedOver.push(`${nameOf(act)} (the logs are passed in one go, their ropes uncut)`); continue; }
       // A tool the act asks for in a hand, put away for a grip before, is taken up again first.
       const asked = actsFrom(table, c.want.at).find((a) => a.by === 'walker' && a.verb === act.verb && a.thing === act.thing)?.needs?.inHand ?? [];
       for (const tool of asked) if (c.want.tools[tool] !== undefined && holders(p, tool).length === 0 && handsOf(p).rides[tool] !== undefined && bodyShapes(p.state, p.world).every((b) => b.thing !== act.thing)) { settle(p, c.r); extra(c, { verb: HOLD, thing: tool }); }
       const next = step(table, c.want, act);
       // An act of the fight that the outline has for a creature that may be down by then is passed over.
-      if (!next.ok && act.ifHere) continue;
+      if (!next.ok && act.ifHere) { passedOver.push(`${nameOf(act)} (the table has no such act there by then)`); continue; }
       if (!next.ok) throw new Missed(`the table refuses it on the outline: ${next.why ?? ''}`);
       const done = (): boolean => { const now = step(table, c.want, act); return now.ok && same(now.walker); };
       const after = acts[n + 1];
+      const linger = lingers.stays.find((x) => x.from === c.want.at && x.act === nameOf(act));
+      const seen = linger !== undefined && act.thing !== undefined ? shapesFor(p, act)[0]?.shape : undefined;
       play(c, act, done, act.verb === 'run', after !== undefined && after.thing === undefined);
       if (!p.until(done, 3)) throw new Missed(`the table stands in \`${p.state.walker.table.at}\`, not in \`${next.walker.at}\`, or a thing is not where the act leaves it`);
       c.want = step(table, c.want, act).walker;
+      if (linger !== undefined) stay(c, linger.looks, lingers.times, seen);
     } catch (fault) {
       if (!(fault instanceof Missed)) throw fault;
       stoppedAt = nameOf(act);
@@ -663,5 +748,5 @@ export function wholeRoute(p: Performer): Told {
   halt(p);
   if (stoppedAt === null) lookAround(p, 2);
   p.wait(1);
-  return { acts: n, of: acts.length, endedIn: p.state.walker.table.at, stoppedAt, why };
+  return { acts: n, of: acts.length, endedIn: p.state.walker.table.at, stoppedAt, why, passedOver };
 }
