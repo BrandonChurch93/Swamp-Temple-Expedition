@@ -1,0 +1,33 @@
+// What the walk's table is made from: the checked config and the two world files.
+// The loader of src/core checks the config; this file only names the parts the table reads.
+import type { ShowcaseConfig } from '../core/config.ts';
+
+export interface LayoutObstacle { name: string; start_point: number[]; start_unit: string }
+export interface LayoutArea { id: string; name: string; unit: string; obstacles: LayoutObstacle[]; solids: { name: string }[] }
+export interface WorldLayout { areas: LayoutArea[] }
+export interface InventoryMechanism { name: string; areas: string[] }
+export interface InventoryCreature { name: string }
+export interface WorldInventory { areas: { id: string; name: string }[]; mechanisms: InventoryMechanism[]; creatures: InventoryCreature[] }
+
+export interface MessageItem { thing: string; take?: string; dropped: string; leftBehind?: string; returnsTo: string }
+export interface HandsItem { name: string; hand: string; ridesAt: string; mustCarry: boolean }
+export interface DangerCause { what: string; unit: string; cue: string }
+export interface BigCreature { name: string; unit: string; area: string; does: string[]; hitsToFall: string }
+export interface SmallCreature { name: string; area: string; does: string }
+
+/** The config as the table reads it. */
+export type WalkConfig = ShowcaseConfig & {
+  danger: { flashSeconds: number; returnCue: string; causes: DangerCause[] };
+  hands: { items: Record<string, HandsItem> };
+  messages: {
+    items: MessageItem[]; neededLater: MessageItem[]; wayForward: string;
+    dropSeconds: number; dropFarM: number; returnSeconds: number; readDistanceM: number;
+  };
+  creatures: Record<string, BigCreature | SmallCreature[] | string> & { small: SmallCreature[] };
+};
+
+export interface WalkSources {
+  config: WalkConfig;
+  layout: WorldLayout;
+  inventory: WorldInventory;
+}

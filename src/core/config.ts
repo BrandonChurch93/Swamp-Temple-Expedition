@@ -41,7 +41,7 @@ export interface ShowcaseConfig {
   slug: string;
   seed: number;
   clock: { tickHz: number; physicsSubsteps: number; captureFps: number; maxCatchUpTicks: number };
-  formats: { preview: Required<FormatConfig>; sceneStill: FormatConfig; captureFovDegrees: number };
+  formats: { preview: Required<FormatConfig>; sceneStill: FormatConfig; window: { maxPixelRatio: number; maxPixels: number }; captureFovDegrees: number };
   tiers: { rough: TierConfig; preview: TierConfig; film: TierConfig };
   film: { fps: number; maxSeconds: number; bodySeconds: number; moments: unknown[]; finalResolution: string; shutterDegrees: number };
   work: { freeDiskGb: number; sharePsnrDb: number; renderProcessesPerMachine: number; [k: string]: unknown };
@@ -73,7 +73,7 @@ export const TOP_LEVEL_KEYS = [
 
 /** The nested keys the startup checks and the engine read. A missing one is a startup failure. */
 export const REQUIRED_PATHS = [
-  'hold.liftedWords', 'repo.maxFileMb', 'repo.hostedFileMaxMb', 'quality.aim', 'quality.minimum', 'quality.hours', 'quality.pickedOn',
+  'hold.liftedWords', 'host.xrCheck', 'repo.maxFileMb', 'repo.hostedFileMaxMb', 'quality.aim', 'quality.minimum', 'quality.hours', 'quality.pickedOn',
   'review.stops', 'work.freeDiskGb', 'work.sharePsnrDb', 'work.renderProcessesPerMachine',
   'world.inventory.path', 'world.inventory.sha256', 'world.layout.path', 'world.layout.sha256',
   'walk.eyeHeightM', 'walk.bodyWidthM', 'walk.walkSpeedMps', 'walk.wadeSpeedMps',
@@ -82,7 +82,7 @@ export const REQUIRED_PATHS = [
   'look.file', 'look.target', 'look.lightGroups',
   'clock.tickHz', 'clock.physicsSubsteps', 'clock.captureFps', 'clock.maxCatchUpTicks',
   'formats.preview.width', 'formats.preview.height', 'formats.preview.fps', 'formats.sceneStill.width', 'formats.sceneStill.height',
-  'formats.captureFovDegrees', 'tiers.rough.samples', 'tiers.preview.samples', 'tiers.film.samples',
+  'formats.window.maxPixelRatio', 'formats.window.maxPixels', 'formats.captureFovDegrees', 'tiers.rough.samples', 'tiers.preview.samples', 'tiers.film.samples',
   'film.maxSeconds', 'film.bodySeconds', 'film.fps', 'film.finalResolution', 'film.moments', 'film.shutterDegrees',
   'elevenlabs.soundTest.cues', 'budgets.site.largestFileMb',
 ] as const;
@@ -249,6 +249,14 @@ export function loadConfig(raw: unknown, facts: ConfigFacts): LoadedConfig {
     fail('clock-divide', '`clock.tickHz` and `clock.captureFps` must both be numbers.');
   }
 
+  // The caps of the drawing buffer in a window: a ratio of 1 or more, and a whole number of pixels that holds the smallest picture.
+  const maxRatio = at(raw, 'formats.window.maxPixelRatio');
+  if (maxRatio !== undefined && !(isNumber(maxRatio) && maxRatio >= 1)) fail('window-caps', `\`formats.window.maxPixelRatio\` (${String(maxRatio)}) is not a number of 1 or more.`);
+  const maxPixels = at(raw, 'formats.window.maxPixels');
+  if (maxPixels !== undefined && !(isNumber(maxPixels) && Number.isInteger(maxPixels) && maxPixels >= SMALLEST_SIDE * SMALLEST_SIDE)) {
+    fail('window-caps', `\`formats.window.maxPixels\` (${String(maxPixels)}) is not a whole number of ${SMALLEST_SIDE * SMALLEST_SIDE} or more (the smallest picture is ${SMALLEST_SIDE} x ${SMALLEST_SIDE}).`);
+  }
+
   // 10 and 11. The film.
   const body = at(raw, 'film.bodySeconds');
   const max = at(raw, 'film.maxSeconds');
@@ -298,4 +306,6 @@ export function loadConfig(raw: unknown, facts: ConfigFacts): LoadedConfig {
   };
 }
 
-export { finalSize } from './page-config.ts';
+import { SMALLEST_SIDE } from './page-config.ts';
+
+export { finalSize, SMALLEST_SIDE } from './page-config.ts';
