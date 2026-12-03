@@ -11,7 +11,7 @@ import { buildWalkTable } from '../../walk/table.ts';
 import { inside, topOf } from '../../walk/geometry.ts';
 import { standingRiseMps, waterNext } from '../../walk/timing.ts';
 import type { ActRow, WalkTable } from '../../walk/types.ts';
-import { areaOf, boundsOf, boxBetween, follow, groundOf, report, routeAreas, slotAt, thingActs, thingsNamed, thingsOf, walkShape, walkedInto, type FarArea, type Mechanism, type Reach, type Seen, type Thing } from '../logrun/blockout.ts';
+import { areaOf, boundsOf, boxBetween, follow, kept, groundOf, report, routeAreas, slotAt, thingActs, thingsNamed, thingsOf, walkShape, walkedInto, type FarArea, type Mechanism, type Reach, type Seen, type Thing } from '../logrun/blockout.ts';
 import { GRIPPING } from '../logrun/takes.ts';
 import { placesOf as heartPlaces } from '../heart/system.ts';
 
@@ -60,7 +60,7 @@ export function pointAlong(line: readonly (readonly number[])[], m: number): Vec
 export const lengthOf = (line: readonly (readonly number[])[]): number => line.slice(1).reduce((sum, p, i) => sum + flat(line[i], p), 0);
 
 /** The way out, as the layout's path of the escape has it. */
-export const wayOut = (sources: WalkSources): number[][] => areaOf(sources, UNIT).path.map((x) => x.p);
+export const wayOut = (sources: WalkSources): number[][] => kept(sources, 'the way out', () => areaOf(sources, UNIT).path.map((x) => x.p));
 
 /**
  * A room of the escape: an obstacle of world/layout.json for the area, with the table's set-back row of the same
@@ -115,6 +115,10 @@ export const roomAt = (world: World, state: string): number => roomsOf(world).fi
 
 /** The boat: the thing of the area that world/layout.json gives a line to go along. */
 export function boatOf(sources: WalkSources): Thing & { line: number[][] } {
+  return kept(sources, 'the boat', () => boatAfresh(sources));
+}
+
+function boatAfresh(sources: WalkSources): Thing & { line: number[][] } {
   const boat = thingsOf(sources, UNIT).find((t) => t.solid.line !== undefined);
   if (!boat) throw new Error('The escape: world/layout.json gives no thing of the area a line to go along.');
   return { ...boat, line: boat.solid.line! };
@@ -122,6 +126,10 @@ export function boatOf(sources: WalkSources): Thing & { line: number[][] } {
 
 /** The act of the table at the boat (the walker boards it), and the states in which the boat is carried off: every state from that act on. */
 export function boarding(sources: WalkSources, table: WalkTable): { verb: string; thing: string; carried: string[] } {
+  return kept(table, 'the boarding', () => boardingAfresh(sources, table), sources);
+}
+
+function boardingAfresh(sources: WalkSources, table: WalkTable): { verb: string; thing: string; carried: string[] } {
   const boat = boatOf(sources);
   const act = thingActs(table, sources, UNIT).find((a) => !GRIPPING.includes(a.verb) && thingsNamed([boat], a.thing).length > 0);
   const area = areaOf(sources, UNIT);

@@ -10,7 +10,7 @@ import type { WalkSources } from '../../walk/sources.ts';
 import { buildWalkTable } from '../../walk/table.ts';
 import type { ActRow, WalkTable } from '../../walk/types.ts';
 import type { Reach as SceneReach, ReachOf } from '../reach.ts';
-import { areaOf, creatureWords, drawThings, follow, groundOf, grown, report, slotAt, thingActs, thingsNamed, thingsOf, walkShape, type Mechanism, type Reach, type Seen, type Thing } from './blockout.ts';
+import { areaOf, creatureWords, kept, drawThings, follow, groundOf, grown, report, slotAt, thingActs, thingsNamed, thingsOf, walkShape, type Mechanism, type Reach, type Seen, type Thing } from './blockout.ts';
 
 /** The words of the acts of gripping, which src/hands/ reports: the ruling's own list, point 1. */
 export const GRIPPING: readonly string[] = ['take', 'stow', 'hold', 'set down', 'pick up', 'let go'];
@@ -31,6 +31,10 @@ export interface GoneSlot extends Seen { gone: string[] }
 
 /** The acts of a unit's own area on its own things, each with the things the table's words name. */
 export function takesOf(sources: WalkSources, table: WalkTable, unit: string): Take[] {
+  return kept(table, `takesOf/${unit}`, () => takesOfAfresh(sources, table, unit), sources);
+}
+
+function takesOfAfresh(sources: WalkSources, table: WalkTable, unit: string): Take[] {
   const area = areaOf(sources, unit);
   const things = thingsOf(sources, unit);
   const creatures = creatureWords(sources);
@@ -55,6 +59,10 @@ export function takesOf(sources: WalkSources, table: WalkTable, unit: string): T
  * the unit draws it until then and no longer after.
  */
 export function carriedOf(sources: WalkSources, table: WalkTable, unit: string): Take[] {
+  return kept(table, `carriedOf/${unit}`, () => carriedOfAfresh(sources, table, unit), sources);
+}
+
+function carriedOfAfresh(sources: WalkSources, table: WalkTable, unit: string): Take[] {
   const area = areaOf(sources, unit);
   const things = thingsOf(sources, unit);
   const taken = takesOf(sources, table, unit).flatMap((t) => t.parts.map((p) => p.part));

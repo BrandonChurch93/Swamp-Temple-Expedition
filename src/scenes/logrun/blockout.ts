@@ -35,6 +35,26 @@ const METHOD = { place: 'The places', scenery: 'Scenery from the pictures', hero
 
 const v3 = (n: readonly number[]): Vec3 => [n[0], n[1], n[2]];
 
+const keptBy = new WeakMap<object, Map<string, unknown>>();
+
+/**
+ * What a function of the sources or of the table gave, kept for the next call with the same ones: the systems ask
+ * for the things and the acts of a unit in every tick, and neither the sources nor the table change in a walk.
+ * What is kept is read and never changed by who gets it.
+ */
+export function kept<T>(of: object, name: string, make: () => T, also?: object): T {
+  let byName = keptBy.get(of);
+  if (!byName) { byName = new Map(); keptBy.set(of, byName); }
+  if (also === undefined) {
+    if (!byName.has(name)) byName.set(name, make());
+    return byName.get(name) as T;
+  }
+  let byOther = byName.get(name) as WeakMap<object, T> | undefined;
+  if (!byOther) { byOther = new WeakMap(); byName.set(name, byOther); }
+  if (!byOther.has(also)) byOther.set(also, make());
+  return byOther.get(also) as T;
+}
+
 /** The area of a unit: the one whose id the config gives the unit. */
 export function areaOf(sources: WalkSources, unit: string): FarArea {
   const id = (sources.config.units as unknown as Record<string, { area: string }>)[unit]?.area;
@@ -61,6 +81,10 @@ export const partId = (unit: string, name: string): string => `${unit}.${slug(na
 
 /** Every thing of a unit's area that this folder draws: all the layout names but the empty spaces and the creatures. */
 export function thingsOf(sources: WalkSources, unit: string): Thing[] {
+  return kept(sources, `things/${unit}`, () => thingsAfresh(sources, unit));
+}
+
+function thingsAfresh(sources: WalkSources, unit: string): Thing[] {
   const creatures = creatureWords(sources);
   return areaOf(sources, unit).solids
     .filter((s) => !LEFT_OUT_KINDS.includes(s.kind) && s.size !== undefined && !creatures.some((c) => s.name.toLowerCase().includes(c)))
@@ -394,6 +418,10 @@ export const actsOn = (row: ActRow, verb: string, thing: string): boolean => row
 
 /** The acts on things of a unit's own area that a walker does: each verb and thing once. */
 export function thingActs(table: WalkTable, sources: WalkSources, unit: string): { verb: string; thing: string; tool?: string }[] {
+  return kept(table, `acts/${unit}`, () => thingActsAfresh(table, sources, unit), sources);
+}
+
+function thingActsAfresh(table: WalkTable, sources: WalkSources, unit: string): { verb: string; thing: string; tool?: string }[] {
   const area = areaOf(sources, unit);
   const out: { verb: string; thing: string; tool?: string }[] = [];
   for (const row of table.areas.find((a) => a.area === area.id)?.acts ?? []) {
@@ -434,7 +462,7 @@ export function handsHolding(tick: TickContext, tool: string): HandName[] {
  * hand comes into the shape, a hand closes inside it, or the feet step into it. `done` is told each act that held.
  */
 export function report(tick: TickContext, reaches: readonly Reach[], done: (reach: Reach, row: ActRow) => void = () => undefined): void {
-  const rowsById = new Map(allActs(tick.world.table).map((r) => [r.id, r]));
+  const rowsById = kept(tick.world.table, 'rows by id', () => new Map(allActs(tick.world.table).map((r) => [r.id, r])));
   for (const reach of reaches) {
     const row = actsFrom(tick.world.table, tick.table().at).find((r) => actsOn(r, reach.verb, reach.thing));
     if (!row) continue;
