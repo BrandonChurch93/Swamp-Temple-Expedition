@@ -188,7 +188,7 @@
      "turn_y_deg": 40,
      "moves": true,
      "basis": "ESTIMATED",
-     "note": "Rest at the first sight: 15 m from the bow, ahead and left (picture 01). 3.8 long is CHOSEN from the inventory 3.5 to 4. Line through the water (field \"line\"): away from the landing, past the broken end of the boardwalk, to the duckweed right of the causeway steps. About 50 m in all.",
+     "note": "Rest at the first sight: 15 m from the bow, ahead and left (picture 01). 3.8 long is CHOSEN from the inventory 3.5 to 4. Line through the water (field \"line\"), re-laid in the sixth pass clear of every trunk and post: away from the landing, round the left of the boardwalk, across the axis 2.0 m past the broken end, then down the right of the crossing, where it lies 3.8 m to the right of the walker's wading path. About 34 m in all.",
      "line": [
       [
        -4.0,
@@ -203,20 +203,15 @@
       [
        -7.0,
        -1.2,
-       41.0
+       42.8
       ],
       [
        4.0,
        -1.2,
-       38.6
+       35.2
       ],
       [
-       8.0,
-       -1.2,
-       34.0
-      ],
-      [
-       7.0,
+       4.4,
        -1.2,
        28.5
       ]
@@ -569,12 +564,12 @@
     },
     {
      "p": [
-      3.0,
+      3.28,
       -0.7,
       60.4
      ],
      "stop_s": 0,
-     "note": "Onto the boardwalk at the far left of the platform."
+     "note": "Onto the boardwalk at the left of the platform, between the leaning dock post and the centre far post."
     },
     {
      "p": [
@@ -904,7 +899,7 @@
      "kind": "tree",
      "shape": "cylinder",
      "centre": [
-      4.6,
+      8.8,
       6.9,
       47.5
      ],
@@ -916,7 +911,7 @@
      "turn_y_deg": 0,
      "moves": false,
      "basis": "CHOSEN",
-     "note": "Not pictured. Width is at the water line; the trunk narrows to about 0.4 of it above the buttress. Top is out of every frame: 16 m is CHOSEN.",
+     "note": "Not pictured. Sixth pass: moved 4.2 m to the right, out of the boat's way out. Width is at the water line; the trunk narrows to about 0.4 of it above the buttress. Top is out of every frame: 16 m is CHOSEN.",
      "axis": "y"
     }
    ],
@@ -1233,7 +1228,7 @@
      "shape": "cylinder",
      "centre": [
       1.3,
-      -1.94,
+      -1.53,
       23.0
      ],
      "size": [
@@ -1244,7 +1239,7 @@
      "turn_y_deg": 0,
      "moves": true,
      "basis": "CHOSEN",
-     "note": "Not pictured in place. Size UNKNOWN: 0.85 is the socket hole it has to fit (picture 05). Picked up here and carried to the gate, about 23 m.",
+     "note": "Not pictured in place. Sixth pass: lifted 0.41 m. As a level solid it lies on the eighth step of the flight (0.01 m over its top) and overhangs the two steps below, under 0.27 m of water; dressed, it may lie tilted on the steps. Size UNKNOWN: 0.85 is the socket hole it has to fit (picture 05). Picked up here and carried to the gate, about 23 m.",
      "axis": "y"
     },
     {
@@ -7225,7 +7220,7 @@
      "turn_y_deg": 0,
      "moves": true,
      "basis": "CHOSEN",
-     "note": "The same boat as at the landing. Rest at the end: bow against the lowest dry step of the causeway flight, on the axis, bow toward the temple. RULED: the flood lifted it off its mooring and carried it here. Travel: backs away along the line in field \"line\", about 36 m, with the bow still toward the temple as in picture 14.",
+     "note": "The same boat as at the landing. Rest at the end: bow against the lowest dry step of the causeway flight, on the axis, bow toward the temple. RULED: the flood lifted it off its mooring and carried it here. Travel: backs away along the line in field \"line\", about 34 m, with the bow still toward the temple as in picture 14. Sixth pass: the line is re-laid so that the boat, carried along it without turning, clears every trunk and post.",
      "line": [
       [
        0,
@@ -7243,19 +7238,19 @@
        38.0
       ],
       [
-       4.6,
+       2.3,
        -1.2,
-       44.0
+       41.0
       ],
       [
-       6.8,
+       7.4,
        -1.2,
-       51.0
+       53.0
       ],
       [
        8.3,
        -1.2,
-       58.0
+       56.8
       ]
      ]
     },
@@ -7264,41 +7259,46 @@
      "kind": "prop",
      "shape": "box",
      "centre": [
-      -6.0,
+      -4.0,
       -1.35,
-      33.0
+      32.4
      ],
      "size": [
       0.9,
       0.4,
       3.8
      ],
-     "turn_y_deg": 70,
+     "turn_y_deg": -40.4,
      "moves": true,
      "basis": "ESTIMATED",
-     "note": "Picture 14: two pairs of eyes (near left, middle right) and 3 or 4 dark shapes in the wave. Rest positions CHOSEN; they move off sideways about 10 m. RULED (Dec 2): two alligators scatter, the big one and one more (the two pairs of eyes of picture 14). The 3 or 4 dark shapes in the wave are logs and wreckage. Field \"line\" is the animal near left (this box). Field \"line_2\" is the second animal, middle right: rest and line CHOSEN, clear of the boat's line; it moves off to the right about 9 m. Which of the two is the big one is not set.",
+     "note": "Picture 14: two pairs of eyes (near left, middle right) and 3 or 4 dark shapes in the wave. RULED (Dec 2): two alligators scatter, the big one and one more (the two pairs of eyes of picture 14). The 3 or 4 dark shapes in the wave are logs and wreckage. Sixth pass: both lines are re-laid through gaps between the trunks, and both end inside the water of the crossing. Field \"line\" is the second animal, near left (this box, which stands at the start of the line): it makes off to the far left, about 8 m. Field \"line_2\" is the big one, on the right: it starts where the way in left it lying (the end of the line of area 1), turned end for end, and makes off to the far right, about 8.5 m. Rest positions and lines CHOSEN.",
      "line": [
       [
-       -6,
+       -4.0,
        -1.2,
-       33
+       32.4
       ],
       [
-       -14,
+       -9.2,
        -1.2,
-       37
+       38.5
       ]
      ],
      "line_2": [
       [
-       5.0,
+       4.17,
        -1.2,
-       34.0
+       32.29
       ],
       [
-       13.0,
+       4.09,
        -1.2,
-       38.0
+       33.59
+      ],
+      [
+       8.67,
+       -1.2,
+       39.2
       ]
      ]
     },
@@ -8062,7 +8062,8 @@
    "The flood lifts the boat off its mooring and carries it to the foot of the causeway flight.",
    "Third pass, 11:31 PM: wading ledge on three sides, pool to the left wall.",
    "Fourth pass, Dec 2, 2026, 12:27 AM MT: the camera of picture 02 was re-solved held on the deck at the broken end, by the manager's ruling.",
-   "Fifth pass, Dec 2, 2026, 1:20 AM MT: the spider fight is at the near end of the hall (walker z -16.0, spider z -18.5); the logs are passed in one go and the set-back point is just inside the round door; the escape has one set-back point for each room and the water catches at the eyes; the round door follows the walker; two alligators in the escape; the escape inside keeps the last daylight."
+   "Fifth pass, Dec 2, 2026, 1:20 AM MT: the spider fight is at the near end of the hall (walker z -16.0, spider z -18.5); the logs are passed in one go and the set-back point is just inside the round door; the escape has one set-back point for each room and the water catches at the eyes; the round door follows the walker; two alligators in the escape; the escape inside keeps the last daylight.",
+   "Sixth pass, Dec 3, 2026, 5:40 AM MT: the walker steps onto the boardwalk 0.28 m further right, clear of the dock post; the alligator's line on the way in is re-laid clear of every trunk and post and crosses the axis 2.0 m past the broken end; the solid \"Trunk, boardwalk right\" of area 2 stands 4.2 m further right, and the boat's line out is re-laid so that the boat clears every trunk; the two lines of the scatter are re-laid inside the water of the crossing, and the big one is the one on the right; the stone disc lies on the eighth step of the flight. The way in is 0.009 m shorter, 138.84 m, which reads 138.8 to one decimal where 138.85 read 138.9. No time of the walk changed, and no other length."
   ]
  },
  "differences": [
