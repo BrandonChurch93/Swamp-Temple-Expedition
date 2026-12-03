@@ -6,7 +6,7 @@ import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { readConfig, rootPath } from '../../tools/lib/config.mjs';
 import { decodePng, encodePng } from '../../tools/lib/png.mjs';
-import { boxOf, labelFits, labelLayout, labelText, setOverBand, shotFrame } from '../../tools/lib/animatic-core.mjs';
+import { boxOf, labelFits, labelLayout, labelText, roughCutNumbers, setOverBand, shotFrame } from '../../tools/lib/animatic-core.mjs';
 import { findSerif, lineMask } from '../../tools/lib/animatic-run.mjs';
 
 // A small frame of the preview's shape, and a flat picture larger than it.
@@ -72,12 +72,15 @@ describe('the shot label of the rough cut', () => {
     expect(at.x * 2 + at.width).toBe(preview.width);
     // A band that would bend the picture's shape is refused.
     expect(() => labelLayout(preview, 1 / 7)).toThrow(/whole number|shape/);
-    // The same holds at the size of the preview, as the config gives it, for a band of a sixteenth.
-    const full = readConfig().formats.preview;
-    const real = labelLayout(full, 1 / 16);
+    // The same holds at the size of the preview for the band the config gives (film.roughCut.label.bandPart).
+    const config = readConfig();
+    const full = config.formats.preview;
+    const part = roughCutNumbers(config).label.bandPart;
+    const real = labelLayout(full, part);
     expect(real.picture.width * full.height).toBe(real.picture.height * full.width);
-    expect(real.band.height * 16).toBe(full.height);
+    expect(real.band.height).toBe(full.height * part);
     expect(real.picture.height + real.band.height).toBe(full.height);
+    expect(real.picture.x * 2 + real.picture.width).toBe(full.width);
   });
 
   it('in every frame of a shot every pixel of the picture\'s rectangle is the picture\'s own colour, and the band under it holds the label', () => {
@@ -133,6 +136,34 @@ describe('the shot label of the rough cut', () => {
       expect(Object.keys(config.keys)).toContain(s.picture);
     }
     expect(() => labelText({ picture: 'S01', bars: 2 })).toThrow(/no id/);
+  });
+
+  it('the numbers of the rough cut are read from film.roughCut of the config, and a missing one is named', () => {
+    const config = readConfig();
+    const from = config.film.roughCut;
+    const numbers = roughCutNumbers(config);
+    expect(numbers.quality).toBe(from.quality);
+    expect(numbers.encoder).toEqual({ threads: from.encoder.threads, aqMode: from.encoder.aqMode });
+    for (const group of ['words', 'label', 'pageCopy']) {
+      const { note, ...plain } = from[group];
+      expect(typeof note).toBe('string');
+      expect(note).toMatch(/starting numbers/);
+      expect(numbers[group]).toEqual(plain);
+    }
+    expect(from.note).toMatch(/starting number/);
+    expect(from.encoder.note).toMatch(/starting numbers/);
+    // The tool holds none of them itself: its text names no key's number where it builds its constants.
+    const tool = readFileSync(rootPath('tools', 'animatic.mjs'), 'utf8');
+    expect(tool).toMatch(/const QUALITY = numbers\.quality;/);
+    expect(tool).toMatch(/const LABEL = numbers\.label;/);
+    expect(tool).toMatch(/const LOOK = numbers\.words;/);
+    // A config without one of them, or with a word in its place, is refused by name.
+    const broken = JSON.parse(JSON.stringify(config));
+    delete broken.film.roughCut.label.bandPart;
+    broken.film.roughCut.quality = 'fine';
+    broken.film.roughCut.words.letters = [255, 243];
+    expect(() => roughCutNumbers(broken)).toThrow(/film\.roughCut\.quality, film\.roughCut\.words\.letters, film\.roughCut\.label\.bandPart/);
+    expect(() => roughCutNumbers({ film: {} })).toThrow(/film\.roughCut\.quality/);
   });
 
   it('the floating words stay over the picture, and the label under it, in a shot that carries the message', () => {

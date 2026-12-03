@@ -199,6 +199,34 @@ export function shotFrame(shot, picture, preview, i, framesPerBeat, words = null
   return label ? setOverBand(frame, preview, label) : frame;
 }
 
+/**
+ * The numbers of the rough cut, read from `film.roughCut` of the config: the quality and the encoder's
+ * numbers, the look of the floating words, the label under the picture, the steps of the copy for the
+ * page. Throws with the name of every key that is missing or is no number (or no colour of three bytes).
+ */
+export function roughCutNumbers(config) {
+  const from = config?.film?.roughCut;
+  const wrong = [];
+  const at = (path) => path.split('.').reduce((o, k) => (o === null || typeof o !== 'object' ? undefined : o[k]), from);
+  const number = (path) => { const v = at(path); if (typeof v !== 'number' || !Number.isFinite(v)) wrong.push(`film.roughCut.${path}`); return v; };
+  const colour = (path) => { const v = at(path); if (!Array.isArray(v) || v.length !== 3 || v.some((c) => !Number.isInteger(c) || c < 0 || c > 255)) wrong.push(`film.roughCut.${path}`); return v; };
+  const numbers = {
+    quality: number('quality'),
+    encoder: { threads: number('encoder.threads'), aqMode: number('encoder.aqMode') },
+    words: {
+      letters: colour('words.letters'), shadow: colour('words.shadow'), shadowStrength: number('words.shadowStrength'),
+      shadowGain: number('words.shadowGain'), softPart: number('words.softPart'), dropPart: number('words.dropPart'),
+    },
+    label: {
+      bandPart: number('label.bandPart'), letterPart: number('label.letterPart'), baselinePart: number('label.baselinePart'),
+      clearPart: number('label.clearPart'), marginPart: number('label.marginPart'), ground: colour('label.ground'), letters: colour('label.letters'),
+    },
+    pageCopy: { roughestQuality: number('pageCopy.roughestQuality'), qualityStep: number('pageCopy.qualityStep'), smallQualityStep: number('pageCopy.smallQualityStep') },
+  };
+  if (wrong.length) throw new Error(`config/showcase.json holds no number (or no colour of three bytes) in ${wrong.join(', ')}`);
+  return numbers;
+}
+
 /** The label of a shot: its id as the cut list has it; then the name of its picture in `keys` and its bars. */
 export function labelText(shot, idAlone = false) {
   if (typeof shot.id !== 'string' || !shot.id) throw new Error('a shot with no id has no label');
