@@ -40,11 +40,10 @@ const withWalker = (place: ToolPlace): boolean => place === 'hand' || place === 
 /**
  * The length of a line of words at the engine's letter height, as the engine draws it: the engine's own function
  * (src/core/words-length.ts, which reads a table of the font's widths and no font reader, so the world's part of
- * the page stays free of one). 0 where the config does not hold the letter height.
+ * the page stays free of one).
  */
 export function lineLengthM(world: World, text: string): number {
-  const letterHeightM = letterHeightOf(world);
-  return letterHeightM === null ? 0 : engineLineLengthM(text, letterHeightM);
+  return engineLineLengthM(text, letterHeightOf(world));
 }
 
 /**
@@ -104,7 +103,7 @@ export function wordsOf(world: World, table: Walker, things: Record<string, Thin
   const waiting = world.table.tools.filter((t) => table.tools[t.id] === 'found' && rows.some((r) => r.id === `${t.id}.take`));
   // The lines that stand at reading distance are stacked, so that two never lie across each other.
   let lines = 0;
-  const lineUp = (p: Vec3): Vec3 => { const at: Vec3 = [p[0], p[1] + lines * ((letterHeightOf(world) ?? 0) + n.wordsLineGapM), p[2]]; lines += 1; return at; };
+  const lineUp = (p: Vec3): Vec3 => { const at: Vec3 = [p[0], p[1] + lines * (letterHeightOf(world) + n.wordsLineGapM), p[2]]; lines += 1; return at; };
 
   for (const row of rows) {
     const tool = world.table.tools.find((t) => t.id === row.thing);

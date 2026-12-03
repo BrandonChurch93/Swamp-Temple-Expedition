@@ -22,7 +22,7 @@ export const sources = readWalkSources(ROOT);
 /** The acts that a test asks the stand-in of the scenes to report at the next tick, and what the table said to each. */
 export interface Told { acts: Input[]; said: StepResult[] }
 
-/** The sources with the engine's letter height set to a test's own number, for the tests that run before the engine's key is in the config. */
+/** The sources with the engine's letter height set to a test's own number, so that a test shows the hands read the key and hold no number of their own. */
 export function withLetterHeight(heightM: number): WalkSources {
   const config = sources.config as unknown as { engine?: object };
   return { ...sources, config: { ...sources.config, engine: { ...config.engine, wordsLetterHeightM: heightM } } as unknown as WalkSources['config'] };
