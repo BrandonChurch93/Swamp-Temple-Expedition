@@ -139,6 +139,21 @@ def noise3(shape, cells, rng):
     return c0 * (1 - fk) + c1 * fk
 
 
+def worn(F, sigma_cells):
+    """Every edge of the field worn round: a bell-shaped mean over sigma_cells cells, axis by axis."""
+    r = int(np.ceil(3.0 * sigma_cells))
+    if r < 1:
+        return F
+    w = np.exp(-0.5 * (np.arange(-r, r + 1) / sigma_cells) ** 2).astype(np.float32)
+    w /= w.sum()
+    for axis in range(3):
+        acc = np.zeros_like(F)
+        for i, wi in enumerate(w):
+            acc += wi * np.roll(F, i - r, axis=axis)  # every border of the grid is air, so the wrap meets air
+        F = acc
+    return F
+
+
 def mix(a, b, d, e):
     """a where d is below zero, b above, eased over e: a cut edge, worn by e."""
     t = sstep(d / e + 0.5)
@@ -169,6 +184,7 @@ def face_planes(N, H, x, z, upto=None):
     outer = -N("socketOuterSlope") * (N("socketOuterM") - ax)
     sock = np.minimum(smax(smax(floor, inner, k), outer, k), 0.0)
     rel = mix(sock, brow, z - zb, e)
+    ez = N("eyeZ") * H
     if upto != "planes":
         # the eye: a band of lid round a blank ball, both almonds
         ex, ez = N("eyeXM"), N("eyeZ") * H
@@ -182,13 +198,28 @@ def face_planes(N, H, x, z, upto=None):
         lo_, li_ = N("lidOuterM"), N("lidInnerM")
         a1, a2 = almond(*lo_), almond(*li_)
         ball = N("lidBallM")[0] + N("lidBallM")[1] * np.sqrt(np.clip(-a2 / li_[1], 0.0, 1.0))
-        eye = mix(ball, N("lidBandM") + 0.0 * a2, a2, e)
+        # the lids: a rounded fold round the ball, heavy over it and lighter under it
+        across = np.clip(a2 / np.maximum(a2 - a1, 1e-6), 0.0, 1.0)
+        lr = N("lidRidgeM")
+        heavy = lr[1] + (lr[0] - lr[1]) * sstep((z - ez) / N("lidTurnM") + 0.5)
+        fold = N("lidBandM") + heavy * np.sin(np.pi * across) ** N("lidRidgePower")
+        eye = mix(ball, fold, a2, e)
         rel = mix(eye, rel, a1, e)
+        # the inner corner lies deep
+        cp = N("eyeCornerPit")
+        qc = ((ax - (ex - lo_[0] * cp[0])) / cp[1]) ** 2 + ((z - (ez + cp[2])) / cp[1]) ** 2
+        rel = rel - cp[3] * np.exp(-qc)
     # the cheek: a low broad swell under the eye
     cs = N("cheekSwell")
     q = np.sqrt(((ax - cs[0]) / cs[2]) ** 2 + ((z - cs[1] * H) / cs[3]) ** 2)
     rel = rel + cs[4] * sstep(1.0 - q) * sstep((zb - z) / (2.0 * e))
+    fold_cut = 0.0
     if upto not in ("planes", "eyes"):
+        # the fold from the nose's wing to the mouth's corner
+        cf = N("cheekFold")
+        fa = (N("noseWingHalfM") + cf[0], znb + cf[1])
+        fb = (N("lipHalfM") + cf[2], zm + cf[3])
+        fold_cut = cf[4] * sstep(1.0 - line2(ax, z, [fa, fb]) / (cf[5] / 2.0))
         # the nose: a wedge. A flat ridge, a plane down each side, blocks for wings, a flat underside
         zr = (N("browEdgeZ") + N("noseRootDz")) * H
         zt = (N("noseBaseZ") + N("noseTipAboveBase")) * H
@@ -205,7 +236,9 @@ def face_planes(N, H, x, z, upto=None):
         ch = N("noseChip")  # the broken tip: a plane across one lower corner
         nose = smin(nose, ch[0] + ch[1] * x + ch[2] * (z - zt), k)
         nose = nose - N("noseTopSlope") * np.maximum(z - zr, 0.0) - N("noseUnderSlope") * np.maximum(znb - z, 0.0)
-        rel = smax(rel, nose, 2.0 * k)
+        # the root of the nose melts into the brows: the join widens toward the top
+        melt = 2.0 * k + N("noseRootMeltM") * sstep((z - ez) / np.maximum(zr - ez, 1e-6))
+        rel = smax(rel, nose, melt)
     if upto not in ("planes", "eyes", "nose"):
         # the mouth's block and the chin: a line of heights up the middle, planes falling off beside it
         def line(name, zz, ease=False):
@@ -223,6 +256,9 @@ def face_planes(N, H, x, z, upto=None):
         lh = N("lipHalfM")
         taper = np.sqrt(np.clip(1.0 - (ax / lh) ** 2, 0.0, 1.0)) ** N("lipTaperPower")
         zz = zm + (z - zm) / np.maximum(taper, 0.05)
+        # the upper lip's two peaks: its edge dips in the middle
+        bow = N("lipBow")
+        zz = np.where(zz > zm, zm + (zz - zm) * (1.0 + bow[1] * sstep(1.0 - ax / bow[0])), zz)
         lip = line("lipLine", zz) * taper
         lip = np.where((zz > zu) & (zz < znb), lip, 0.0)
         rel = rel + lip
@@ -233,6 +269,11 @@ def face_planes(N, H, x, z, upto=None):
         # the furrow under the nose
         ph = N("philtrum")
         rel = rel - ph[1] * sstep(1.0 - ax / (ph[0] / 2.0)) * sstep((znb - z) / e) * sstep((z - (zm + ph[2] * H)) / e)
+        # the chin's boss: a round swell under the lower lip
+        cb = N("chinBoss")
+        qb = np.sqrt((ax / cb[0]) ** 2 + ((z - cb[2] * H) / cb[1]) ** 2)
+        rel = rel + cb[3] * sstep(1.0 - qb)
+    rel = rel - fold_cut
     return base + rel
 
 
@@ -373,6 +414,9 @@ def build(data, size, vox, upto=None, seed=0):
     zb0, zb1 = N("bandBottomZ") + N("bandJointInset"), N("bandTopZ") - N("bandJointInset")
     for u in N("bandJointsFrontU"):
         relief([(u, zb0), (u, zb1)], N("bandJointWidthM"), N("bandJointDepthM"))
+    # one pass that wears every edge: the sheet has no crisp edge anywhere
+    g.F = worn(g.F, N("wearRoundM") / vox)
+    g.F = np.maximum(g.F, -(g.ax[2][None, None, :]))
     if upto == "joints":
         return g
 
