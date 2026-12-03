@@ -33,32 +33,72 @@
     {
      "note": "dark patina over most of the blade",
      "colour": [
-      0.07,
-      0.07,
-      0.072
+      0.06,
+      0.06,
+      0.063
      ],
      "rough": 0.6,
      "metal": 0.8,
      "perMetre": 14.0,
-     "from": 0.28,
-     "to": 0.52
+     "from": 0.24,
+     "to": 0.5
+    },
+    {
+     "note": "grey mottling in the patina",
+     "colour": [
+      0.2,
+      0.2,
+      0.2
+     ],
+     "rough": 0.5,
+     "perMetre": 48.0,
+     "detail": 8.0,
+     "from": 0.5,
+     "to": 0.72
     },
     {
      "note": "fine scratches run along the blade",
      "colour": [
-      0.42,
-      0.42,
-      0.42
+      0.34,
+      0.34,
+      0.34
      ],
      "rough": 0.32,
-     "perMetre": 420.0,
+     "perMetre": 900.0,
      "stretch": [
       1.0,
-      0.03,
+      0.02,
       1.0
      ],
+     "from": 0.6,
+     "to": 0.76
+    },
+    {
+     "note": "pits",
+     "colour": [
+      0.025,
+      0.025,
+      0.025
+     ],
+     "rough": 0.85,
+     "metal": 0.5,
+     "perMetre": 280.0,
+     "from": 0.62,
+     "to": 0.7
+    },
+    {
+     "note": "rust in patches",
+     "colour": [
+      0.2,
+      0.09,
+      0.045
+     ],
+     "rough": 0.9,
+     "metal": 0.15,
+     "perMetre": 38.0,
+     "detail": 9.0,
      "from": 0.58,
-     "to": 0.72
+     "to": 0.7
     },
     {
      "note": "specks of rust",
@@ -91,9 +131,9 @@
   },
   "wood": {
    "colour": [
-    0.085,
-    0.06,
-    0.045
+    0.05,
+    0.035,
+    0.028
    ],
    "metal": 0.0,
    "rough": 0.6,
@@ -118,14 +158,14 @@
     {
      "note": "where the hand has worn it pale and smooth",
      "colour": [
-      0.19,
-      0.13,
-      0.085
+      0.15,
+      0.1,
+      0.065
      ],
      "rough": 0.38,
      "perMetre": 28.0,
-     "from": 0.52,
-     "to": 0.72
+     "from": 0.56,
+     "to": 0.76
     },
     {
      "note": "dirt",
@@ -143,9 +183,9 @@
   },
   "leather": {
    "colour": [
-    0.2,
-    0.075,
-    0.045
+    0.16,
+    0.055,
+    0.035
    ],
    "metal": 0.0,
    "rough": 0.7,
@@ -153,25 +193,38 @@
     {
      "note": "dark stains",
      "colour": [
-      0.075,
-      0.03,
-      0.02
+      0.05,
+      0.02,
+      0.015
      ],
      "rough": 0.8,
-     "perMetre": 14.0,
-     "from": 0.45,
-     "to": 0.7
+     "perMetre": 9.0,
+     "from": 0.4,
+     "to": 0.64
+    },
+    {
+     "note": "mottle of old leather",
+     "colour": [
+      0.23,
+      0.095,
+      0.055
+     ],
+     "rough": 0.75,
+     "perMetre": 42.0,
+     "detail": 8.0,
+     "from": 0.5,
+     "to": 0.72
     },
     {
      "note": "scuffs",
      "colour": [
-      0.27,
-      0.13,
-      0.08
+      0.3,
+      0.15,
+      0.09
      ],
      "rough": 0.9,
-     "perMetre": 85.0,
-     "from": 0.6,
+     "perMetre": 95.0,
+     "from": 0.62,
      "to": 0.74
     }
    ]
@@ -195,22 +248,35 @@
      "rough": 0.72,
      "metal": 0.55,
      "perMetre": 9.0,
-     "from": 0.3,
-     "to": 0.55
+     "from": 0.26,
+     "to": 0.52
+    },
+    {
+     "note": "the mottle of zinc",
+     "colour": [
+      0.27,
+      0.27,
+      0.26
+     ],
+     "rough": 0.55,
+     "perMetre": 70.0,
+     "detail": 7.0,
+     "from": 0.48,
+     "to": 0.68
     },
     {
      "note": "rust in patches",
      "colour": [
-      0.17,
-      0.075,
-      0.038
+      0.19,
+      0.085,
+      0.04
      ],
      "rough": 0.92,
      "metal": 0.05,
      "perMetre": 26.0,
      "detail": 9.0,
-     "from": 0.5,
-     "to": 0.66
+     "from": 0.46,
+     "to": 0.62
     },
     {
      "note": "specks of rust",
@@ -291,7 +357,7 @@
     0.62,
     0.2
    ],
-   "glow": 18.0
+   "glow": 3.0
   },
   "brass": {
    "colour": [
@@ -922,24 +988,24 @@
     0.318
    ],
    [
-    0.03,
+    0.045,
     0.325
    ],
    [
-    0.045,
-    0.338
+    0.07,
+    0.34
    ],
    [
-    0.035,
-    0.358
+    0.055,
+    0.362
    ],
    [
-    0.015,
-    0.375
+    0.022,
+    0.382
    ],
    [
     0.0,
-    0.385
+    0.395
    ]
   ],
   "wick": [
