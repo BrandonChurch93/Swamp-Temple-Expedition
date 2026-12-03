@@ -235,10 +235,15 @@
     "stanceNote": "thick01 in a stance: the leg's thickness as a share of thick01 of the body's height where it stands (the builder's starting number, by eye beside the sheet: the hind leg is not as much thicker than the front one as the hips are taller than the shoulders)."
   },
   "uv": {
-    "note": "One layout for the whole animal, so that a skin can be laid on: the body's skin runs v from the nose (0) to the tail's tip (1) and u round the body from the belly's middle, inside bodyU01; the legs lie in the strip beside it.",
-    "bodyU01": 0.8,
-    "legsU01": 0.2,
-    "legsEdge01": 0.05
+    "note": "The skin's UVs count in tiles of its sheets (the look's src/world/maps.ts: every sheet tiles, and the mesh's TEXCOORD_0 counts in tiles; the sheet is found by the material's name in the table of the model's folder). u runs along the animal, v round it. tileM: the size of one tile of the hide's sheet on the body, along and round, in metres (the sheet shows about 0.4 m of skin: pipeline/generated/alligator/RECIPE.md on agent/creatures). bodyAroundTiles: a whole count of tiles round the body, so that the skin's seam on the belly does not show; the builder's starting number, the girth of the trunk over tileM, rounded. stripAlongTiles and stripAroundTiles: the same for a leg and the lower jaw, along and round; stripStep moves each leg to a stretch of the sheet of its own. The take 12b8d03 has the older layout, one unwrap of the whole animal inside the square.",
+    "tileM": [
+      0.4,
+      0.4
+    ],
+    "bodyAroundTiles": 6,
+    "stripAlongTiles": 1.5,
+    "stripAroundTiles": 1,
+    "stripStep": 0.37
   },
   "render": {
     "note": "The working render of the shape: plain clay on a plain floor, one sun, unmarked. views: the places it is seen from, in the layout's frame with the animal's middle at 0 (the nose toward -z); 'side' is the sheet's own side, the head to the left. A view 'from' the sheet is the sheet's own side and frame, measured (sheet.json), for a look beside the sheet at one size. A view 'from' the meeting is where the walker meets the animal: views.alligator.test of the config and world/layout.json, with the water at its height as a plain dark plane.",
@@ -313,7 +318,10 @@
       0.8,
       0.8,
       0.8
-    ]
+    ],
+    "sheetBump01": 1.0,
+    "sheetReliefM": 0.006,
+    "sheetNote": "--sheet <colour.png> and --relief <height.png>: the working render wears the hide's sheets as the look would lay them (repeating, by the UVs); sheetReliefM is the depth of the relief in the render, the look file's reliefM of alligator-hide as it stood on agent/look on Dec 3, 2026 (a working number of the render only)."
   },
   "jaw": {
     "note": "The lower jaw, a piece of its own on its hinge, and the teeth. The head is cut along the line of the mouth from the nose to the hinge; the hinge lies at hingeOfHead01 of the head's length (headTo01 of sheet.json, measured). The upper jaw is the wider, as an alligator's is: its teeth show beside the lower jaw; the lower teeth stand inside its edge and show when the jaw opens. The builder's starting numbers, STATED. The line of the mouth rises from mouth01 of the head's height at the nose to mouthBack01 at the hinge. Behind the hinge the jaw runs on tuck01 of the length inside the throat, shrunk to tuckShrink01, so that no gap opens at its end.",

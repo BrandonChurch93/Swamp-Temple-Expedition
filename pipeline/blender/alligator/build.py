@@ -192,7 +192,15 @@ class Shell:
         self.f.append(list(idx) if n.dot(middle - Vector(inside)) >= 0 else list(idx)[::-1])
     def tris(self): return sum(len(f) - 2 for f in self.f)
 
-def body_uv(s, theta): return ((theta % TWO_PI) / TWO_PI * UVS['bodyU01'], s)
+def uv_body(around01, s):
+    """The skin's place on its sheets, counted in tiles (the look lays a sheet that repeats, found by the material's name): u runs along the animal from the nose, v round it from the belly's middle, a whole count of tiles round so that no seam shows there."""
+    return (s * LONG / UVS['tileM'][0], around01 * UVS['bodyAroundTiles'])
+
+def uv_strip(around01, row, v01):
+    """The same for a leg or the lower jaw: u along it, v round it, each on a stretch of the sheet of its own."""
+    return (row * UVS['stripStep'] + v01 * UVS['stripAlongTiles'], around01 * UVS['stripAroundTiles'])
+
+def body_uv(s, theta): return uv_body((theta % TWO_PI) / TWO_PI, s)
 
 def body_skin(sh):
     """The skin of the body: one run of rings from the nose to the tip of the tail, closed at both, each ring held by the bones of the spine at its place."""
@@ -203,7 +211,7 @@ def body_skin(sh):
     for s in stations:
         sh.bind = spine_weights(s)
         # The seam of the skin lies on the belly's middle: its points stand twice, once at each end of u.
-        rings.append([sh.point(skin(s, TWO_PI * j / A), (j / A * UVS['bodyU01'], s)) for j in range(A + 1)])
+        rings.append([sh.point(skin(s, TWO_PI * j / A), uv_body(j / A, s)) for j in range(A + 1)])
     for a, (ra, rb) in enumerate(zip(rings, rings[1:])):
         s = (stations[a] + stations[a + 1]) / 2
         inside = Vector((0, section(s)[2], z_of(s)))
@@ -211,7 +219,7 @@ def body_skin(sh):
     for ring, s, away in ((rings[0], stations[0], 1), (rings[-1], stations[-1], -1)):
         sh.bind = spine_weights(s)
         centre = Vector((0, section(s)[2], z_of(s)))
-        c = sh.point(centre, (UVS['bodyU01'] / 2, s))
+        c = sh.point(centre, uv_body(1 / 2, s))
         for j in range(A): sh.face([ring[j], ring[j + 1], c], centre + Vector((0, 0, away * LONG / B['rings'])))
 
 def bump(sh, s, across01, long_m, wide_m, tall_m, tag):
@@ -304,29 +312,25 @@ def scute(sh, s, across01, long01, wide01, tall_m):
 def tube(sh, joints, radii, flats, row, v_from, v_to, wide_last=None):
     """A tube through its joints, closed at both ends: a part of a leg. Its UVs lie in a row of the strip beside the body's skin."""
     A = LG['around']
-    u0 = UVS['bodyU01'] + UVS['legsU01'] * UVS['legsEdge01']
-    use = 1 - 2 * UVS['legsEdge01']
     rings = []
     for i, p in enumerate(joints):
         along = (joints[min(i + 1, len(joints) - 1)] - joints[max(i - 1, 0)]).normalized()
         sidev = along.cross(Vector((0, 1, 0))).normalized()
         upv = sidev.cross(along).normalized()
         wide = wide_last if (wide_last is not None and i == len(joints) - 1) else radii[i]
-        v = (row + UVS['legsEdge01'] + use * lerp(v_from, v_to, i / (len(joints) - 1))) / ROWS
-        rings.append([sh.point(p + sidev * math.cos(TWO_PI * j / A) * wide + upv * math.sin(TWO_PI * j / A) * radii[i] * flats[i], (u0 + UVS['legsU01'] * use * j / A, v)) for j in range(A + 1)])
+        v = lerp(v_from, v_to, i / (len(joints) - 1))
+        rings.append([sh.point(p + sidev * math.cos(TWO_PI * j / A) * wide + upv * math.sin(TWO_PI * j / A) * radii[i] * flats[i], uv_strip(j / A, row, v)) for j in range(A + 1)])
     for i, (ra, rb) in enumerate(zip(rings, rings[1:])):
         inside = (joints[i] + joints[i + 1]) / 2
         for j in range(A): sh.face([ra[j], ra[j + 1], rb[j + 1], rb[j]], inside)
     for ring, p, inward, v in ((rings[0], joints[0], joints[1], v_from), (rings[-1], joints[-1], joints[-2], v_to)):
-        c = sh.point(p, (u0 + UVS['legsU01'] * use / 2, (row + UVS['legsEdge01'] + use * v) / ROWS))
+        c = sh.point(p, uv_strip(1 / 2, row, v))
         for j in range(A): sh.face([ring[j], ring[j + 1], c], lerp(p, inward, LG['capInside01']))
 
 def limb(sh, joints, radii, flats, wides, row, cuts, names):
     """One run of rings through the joints of a leg, closed at both ends: no seam at the elbow or the wrist. A ring in the middle
     of a part is held by that part's bone alone; toward a joint it is shared with the next bone, half and half at the joint itself."""
     A, M = LG['around'], SK['limbRings']
-    u0 = UVS['bodyU01'] + UVS['legsU01'] * UVS['legsEdge01']
-    use = 1 - 2 * UVS['legsEdge01']
     h = SK['limbBlend01']
     last = len(joints) - 2
     c = LG['bendRound01']
@@ -356,13 +360,13 @@ def limb(sh, joints, radii, flats, wides, row, cuts, names):
         before = sidev
         upv = sidev.cross(along).normalized()
         sh.bind = bind
-        rings.append([sh.point(p + sidev * math.cos(TWO_PI * j / A) * wide + upv * math.sin(TWO_PI * j / A) * radius * flat, (u0 + UVS['legsU01'] * use * j / A, (row + UVS['legsEdge01'] + use * v) / ROWS)) for j in range(A + 1)])
+        rings.append([sh.point(p + sidev * math.cos(TWO_PI * j / A) * wide + upv * math.sin(TWO_PI * j / A) * radius * flat, uv_strip(j / A, row, v)) for j in range(A + 1)])
     for i, (ra, rb) in enumerate(zip(rings, rings[1:])):
         inside = (rows[i][0] + rows[i + 1][0]) / 2
         for j in range(A): sh.face([ra[j], ra[j + 1], rb[j + 1], rb[j]], inside)
     for ring, at, inward in ((rings[0], rows[0], rows[1]), (rings[-1], rows[-1], rows[-2])):
         sh.bind = at[5]
-        c = sh.point(at[0], (u0 + UVS['legsU01'] * use / 2, (row + UVS['legsEdge01'] + use * at[4]) / ROWS))
+        c = sh.point(at[0], uv_strip(1 / 2, row, at[4]))
         for j in range(A): sh.face([ring[j], ring[j + 1], c], lerp(at[0], inward[0], LG['capInside01']))
 
 def leg(sh, bones, name, at01, side, long01, row, toes, stance):
@@ -421,9 +425,7 @@ def jaw_piece(sh):
     sh.tag = 'jaw'
     sh.bind = {JAW: 1.0}
     A = B['around']
-    u0 = UVS['bodyU01'] + UVS['legsU01'] * UVS['legsEdge01']
-    use = 1 - 2 * UVS['legsEdge01']
-    uv = lambda s, j: (u0 + UVS['legsU01'] * use * j / A, (LEGS + UVS['legsEdge01'] + use * clamp(s / HINGE)) / ROWS)
+    uv = lambda s, j: uv_strip(j / A, LEGS, clamp(s / HINGE))
     stations = [lerp(JW['from01'], 1, i / JW['rings']) * HINGE for i in range(JW['rings'] + 1)]
     shrinks = [1.0] * len(stations)
     # Behind the hinge the jaw runs on a little way inside the throat, so that no gap opens between its end and the skin of the neck.
@@ -452,7 +454,7 @@ def teeth(sh):
             x2 = half_width(s2) * nose_round(s2) * JW['narrow01']
             sh.bind = {JAW: 1.0}
             tooth(sh, Vector((side * x2 * JW['teethOut01'], mouth(s2)[0] - JW['gap01'] * TALL, z_of(s2))), tall * JW['lowerToothTall01'], JW['toothWide01'] * TALL,
-                  (UVS['bodyU01'] + UVS['legsU01'] / 2, (LEGS + 1 / 2) / ROWS))
+                  uv_strip(1 / 2, LEGS, 1 / 2))
 
 def build():
     """The one skin, and the skeleton under it: each bone as (its name, its head and its tail in the animal's frame, the bone it hangs on or None)."""
@@ -742,6 +744,17 @@ def render(png):
     world.node_tree.nodes['Background'].inputs['Color'].default_value = (*R['skyColour'], 1)
     world.node_tree.nodes['Background'].inputs['Strength'].default_value = R['sky']
     sc.world = world
+    sheet = flag('sheet')
+    if sheet:
+        # The working render wears a colour sheet, laid as the look lays it: repeating, by the skin's UVs. Only the render: the file was written before and holds no picture.
+        tree = bpy.data.materials[MATERIAL].node_tree
+        tex = tree.nodes.new('ShaderNodeTexImage'); tex.image = bpy.data.images.load(os.path.abspath(sheet)); tex.extension = 'REPEAT'
+        tree.links.new(tex.outputs['Color'], tree.nodes['Principled BSDF'].inputs['Base Color'])
+        relief = flag('relief')
+        if relief:
+            high = tree.nodes.new('ShaderNodeTexImage'); high.image = bpy.data.images.load(os.path.abspath(relief)); high.image.colorspace_settings.name = 'Non-Color'; high.extension = 'REPEAT'
+            bump = tree.nodes.new('ShaderNodeBump'); bump.inputs['Strength'].default_value = R['sheetBump01']; bump.inputs['Distance'].default_value = R['sheetReliefM']
+            tree.links.new(high.outputs['Color'], bump.inputs['Height']); tree.links.new(bump.outputs['Normal'], tree.nodes['Principled BSDF'].inputs['Normal'])
     sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = int(flag('samples', R['samples'])); sc.cycles.use_denoising = True
     sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = width, height, 100
     sc.render.image_settings.file_format = 'PNG'
