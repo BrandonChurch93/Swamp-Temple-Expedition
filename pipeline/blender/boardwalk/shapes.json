@@ -14,6 +14,6 @@
     "stringer": [0.09, 0.15], "crossBeam": [0.1, 0.13], "breakM": 1.5, "breakKeep": 0.55
   },
   "bed": { "cellM": 0.5, "bumpM": 0.14 },
-  "render": { "samples": 32, "scale": 1.0, "sun": 3.5, "ground": 0.55, "waterRoughness": 0.6,
+  "render": { "samples": 32, "scale": 1.0, "sun": 3.5, "ground": 0.55, "waterRoughness": 1.0,
     "colours": { "swamp-trunk-bark": [0.16, 0.12, 0.09], "dock-and-boardwalk-wood": [0.3, 0.29, 0.26], "hanging-moss": [0.33, 0.36, 0.27], "leafy-door-vines": [0.2, 0.19, 0.12], "silt-floor": [0.08, 0.07, 0.05], "black-swamp-water": [0.015, 0.015, 0.012] } }
 }

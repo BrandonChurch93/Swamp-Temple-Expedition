@@ -369,7 +369,7 @@ def render(mats, png, view):
     w = [s for s in AREA['solids'] if s['kind'] == 'water'][0]
     bpy.ops.mesh.primitive_plane_add(size=1, location=(w['centre'][0], -w['centre'][2], WATER_Y)); pl = bpy.context.object; pl.scale = (w['size'][0] * 6, w['size'][2] * 6, 1)
     wm = bpy.data.materials.new('black-swamp-water'); wm.use_nodes = True; b = wm.node_tree.nodes['Principled BSDF']; cc = Rr['colours']['black-swamp-water']
-    b.inputs['Base Color'].default_value = (cc[0], cc[1], cc[2], 1); b.inputs['Roughness'].default_value = Rr['waterRoughness']; pl.data.materials.append(wm)
+    b.inputs['Base Color'].default_value = (cc[0], cc[1], cc[2], 1); b.inputs['Roughness'].default_value = Rr['waterRoughness']; b.inputs['Specular IOR Level'].default_value = 0.0; pl.data.materials.append(wm)
     cam = bpy.data.cameras.new('view'); ob = bpy.data.objects.new('view', cam); sc.collection.objects.link(ob); sc.camera = ob
     p, la = cam_of['p'], cam_of['look_at']; ob.location = (p[0], -p[2], p[1])
     d = Vector((la[0] - p[0], -(la[2] - p[2]), la[1] - p[1])); ob.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler()
