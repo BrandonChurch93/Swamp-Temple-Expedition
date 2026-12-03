@@ -6,7 +6,7 @@
 // The facts the look is made from are read here, by code, from config/showcase.json, from the look file it
 // names and from world/layout.json: the camera of a view is the layout's camera whose picture is the file
 // of the view's key.
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { basename, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { mergeConfig, type Plugin } from 'vite';
@@ -38,7 +38,11 @@ export function lookSampleFacts(): Record<string, unknown> {
   const min = [0, 1, 2].map((i) => Math.min(...outside.map((a: any) => a.bounds.min[i])));
   const max = [0, 1, 2].map((i) => Math.max(...outside.map((a: any) => a.bounds.max[i])));
   const sampleArea = layout.areas.find((a: any) => String(a.id) === String(config.units[sampleUnit].area));
+  // The built models of the sample unit, where their table lies in the repo (the bake of the unit's owner): null until then.
+  const tablePath = resolve(root, 'public', 'models', sampleUnit, 'models.json');
+  const models = existsSync(tablePath) ? JSON.parse(readFileSync(tablePath, 'utf8')) : null;
   return {
+    models,
     look: read(config.look.file),
     lightGroups: config.look.lightGroups,
     areaIds: layout.areas.map((a: any) => String(a.id)),

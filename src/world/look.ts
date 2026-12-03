@@ -30,6 +30,8 @@ export interface LookNumbers {
     noiseOctaveShares: Triple; noiseContrast: readonly [number, number];
   };
   shadow: { mapSize: number; bias: number; normalBias: number; marginM: number; fogBias: number; sunDistanceM: number };
+  /** What stands around a surface and comes back from it where it is wet, metal or glass. */
+  surround: { strength: number; aboveColour: Triple; belowColour: Triple; bankUp01: number; awayShare01: number; sidePx: number };
   skySeen: { horizonColour: Triple; zenithColour: Triple; zenithAtUp01: number; strength: number; sunGlow: readonly number[]; domeRadiusM: number; domeSides: number };
   water: {
     deepColour: Triple; fresnelFloor01: number; fresnelPower: number; mirrorScale01: number; mirrorKeepUnderM: number;
@@ -42,6 +44,21 @@ export interface LookNumbers {
   lens: { apertureM: number; focusM: number; nearM: number; farM: number };
   dust: { perCubicM: number; sizeM: number; brightness: number };
   standIn: { albedo01: number; roughness01: number };
+  surfaces: {
+    mossColour: Triple; lichenColour: Triple; mossPatchM: number; lichenM: number; fineM: number; mossUp: number; mossLow: number; mossLowM: number; mossEdge: number; mossMask01: number;
+    wetBandM: number; wetDarken01: number; wetRoughness01: number; hollowDarken01: number; furrowWidth01: number; plankVary01: number; seamWidth01: number; seamFaceSin: number;
+    /** The sheets a maker lays beside a unit's models (./maps.ts). */
+    sheets: { tableFile: string; alphaCut01: number; anisotropy: number };
+    /** One entry for each material name the look draws. */
+    byName: Record<string, SurfaceNumbers>;
+  };
+}
+
+/** One surface, by the name of its material: its two colours, its grain, its relief, its seams, and what grows on it. */
+export interface SurfaceNumbers {
+  colour: Triple; darkColour: Triple; roughness01: number; grainM: readonly [number, number]; furrow01: number; reliefM: number; seamM: number; moss01: number; lichen01: number;
+  /** How much of a metal it is, and the light it gives by itself (0 for everything but a flame and a firefly). */
+  metal01: number; glow: number;
 }
 
 const isRecord = (v: unknown): v is Record<string, unknown> => v !== null && typeof v === 'object' && !Array.isArray(v);
@@ -67,6 +84,12 @@ class Reader {
   number(key: string): number {
     const v = this.at(key);
     if (typeof v !== 'number' || !Number.isFinite(v)) throw new Error(`\`${this.path}.${key}\` of the look file is not a number.`);
+    return v;
+  }
+
+  text(key: string): string {
+    const v = this.at(key);
+    if (typeof v !== 'string' || v.length === 0) throw new Error(`\`${this.path}.${key}\` of the look file is no text.`);
     return v;
   }
 
@@ -140,9 +163,20 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
   const shadow = top.child('shadow');
   const seen = top.child('sky');
   const water = top.child('water');
+  const surround = top.child('surround');
   const dust = top.child('dust');
   const standIn = top.child('standIn');
   const lens = top.child('lens');
+  const surfaces = top.child('surfaces');
+  const byName = surfaces.child('byName');
+  const sheets = surfaces.child('sheets');
+  const surface = (name: string): SurfaceNumbers => {
+    const s = byName.child(name);
+    return {
+      colour: s.triple('colour'), darkColour: s.triple('darkColour'), roughness01: s.number('roughness01'), grainM: s.pair('grainM'), furrow01: s.number('furrow01'),
+      reliefM: s.number('reliefM'), seamM: s.number('seamM'), moss01: s.number('moss01'), lichen01: s.number('lichen01'), metal01: s.number('metal01'), glow: s.number('glow'),
+    };
+  };
   const whole = (r: Reader, key: string, least: number): number => {
     const n = r.number(key);
     if (!Number.isInteger(n) || n < least) throw new Error(`\`${key}\` of the look file is not a whole number of ${least} or more.`);
@@ -167,6 +201,10 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
       noiseSide: whole(fog, 'noiseSide', 8), noiseOctaveShares: fog.triple('noiseOctaveShares'), noiseContrast: fog.pair('noiseContrast'),
     },
     shadow: { mapSize: whole(shadow, 'mapSize', 16), bias: shadow.number('bias'), normalBias: shadow.number('normalBias'), marginM: shadow.number('marginM'), fogBias: shadow.number('fogBias'), sunDistanceM: shadow.number('sunDistanceM') },
+    surround: {
+      strength: surround.number('strength'), aboveColour: surround.triple('aboveColour'), belowColour: surround.triple('belowColour'),
+      bankUp01: surround.number('bankUp01'), awayShare01: surround.number('awayShare01'), sidePx: whole(surround, 'sidePx', 8),
+    },
     skySeen: {
       horizonColour: seen.triple('horizonColour'), zenithColour: seen.triple('zenithColour'), zenithAtUp01: seen.number('zenithAtUp01'),
       strength: seen.number('strength'), sunGlow: seen.list('sunGlow', 6), domeRadiusM: seen.number('domeRadiusM'), domeSides: whole(seen, 'domeSides', 8),
@@ -184,5 +222,13 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
     lens: { apertureM: lens.number('apertureM'), focusM: lens.number('focusM'), nearM: lens.number('nearM'), farM: lens.number('farM') },
     dust: { perCubicM: dust.number('perCubicM'), sizeM: dust.number('sizeM'), brightness: dust.number('brightness') },
     standIn: { albedo01: standIn.number('albedo01'), roughness01: standIn.number('roughness01') },
+    surfaces: {
+      mossColour: surfaces.triple('mossColour'), lichenColour: surfaces.triple('lichenColour'), mossPatchM: surfaces.number('mossPatchM'), lichenM: surfaces.number('lichenM'),
+      fineM: surfaces.number('fineM'), mossUp: surfaces.number('mossUp'), mossLow: surfaces.number('mossLow'), mossLowM: surfaces.number('mossLowM'), mossEdge: surfaces.number('mossEdge'), mossMask01: surfaces.number('mossMask01'),
+      wetBandM: surfaces.number('wetBandM'), wetDarken01: surfaces.number('wetDarken01'), wetRoughness01: surfaces.number('wetRoughness01'), hollowDarken01: surfaces.number('hollowDarken01'),
+      furrowWidth01: surfaces.number('furrowWidth01'), plankVary01: surfaces.number('plankVary01'), seamWidth01: surfaces.number('seamWidth01'), seamFaceSin: surfaces.number('seamFaceSin'),
+      sheets: { tableFile: sheets.text('tableFile'), alphaCut01: sheets.number('alphaCut01'), anisotropy: sheets.number('anisotropy') },
+      byName: Object.fromEntries(byName.names().map((name) => [name, surface(name)])),
+    },
   };
 }

@@ -1,0 +1,157 @@
+// The sample causeway head (src/scenes/causeway/sample/): the model's file against its record, the layout's
+// box and the form agreed for a model; its place from world/layout.json; the data file of its numbers; and
+// that no file of this branch imports Blender's module. Each guard is shown to fail on a broken copy.
+import { createHash } from 'node:crypto';
+import { readdirSync, readFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { ROOT, sources } from '../../../../tests/scenes/checks.ts';
+import { UNIT } from '../system.ts';
+import { blenderFaults, dataFaults, modelFaults, placeFaults, readGlb, rowsOf, writeGlb, type Glb, type HeadData, type ModelLimits, type ModelRecord } from './checks.ts';
+import { headRecord, sampleHead, sampleHeadSolid } from './head.ts';
+
+const HERE = resolve(__dirname);
+const BAKE = join(ROOT, 'pipeline', 'blender', UNIT, 'sample');
+const data = JSON.parse(readFileSync(join(BAKE, 'head.json'), 'utf8')) as HeadData & { materials: { stone: string; roots: string } };
+const numberOf = (name: string): number => data.numbers[name].v as number;
+const heightOf = (name: string): number => (data.measured[name] as { v: number }).v;
+const HEIGHTS = ['bandTopZ', 'bandBottomZ', 'browEdgeZ', 'noseBaseZ', 'mouthZ', 'underLipZ'] as const;
+
+const record: ModelRecord = headRecord;
+const solid = sampleHeadSolid(sources);
+const bytes = new Uint8Array(readFileSync(join(ROOT, record.file)));
+const sha = (b: Uint8Array): string => createHash('sha256').update(b).digest('hex');
+const limits: ModelLimits = {
+  hostedFileMaxMb: (sources.config.repo as { hostedFileMaxMb: number }).hostedFileMaxMb,
+  fitToleranceM: numberOf('fitToleranceM'),
+  fillToleranceM: numberOf('fillToleranceM'),
+  rootsOutM: numberOf('rootsOutM'),
+  materials: { stone: data.materials.stone, roots: data.materials.roots },
+  noseBetween: [heightOf('noseBaseZ'), heightOf('browEdgeZ')],
+};
+const faultsOf = (b: Uint8Array, r: ModelRecord = record, l: ModelLimits = limits): string[] => modelFaults(b, sha(b), r, solid, l);
+
+/** A copy of the model with its table or its numbers changed by `change`, put together again. */
+function broken(change: (glb: Glb) => void): Uint8Array {
+  const glb = readGlb(bytes);
+  const copy: Glb = { json: JSON.parse(JSON.stringify(glb.json)) as Glb['json'], bin: new Uint8Array(glb.bin) };
+  change(copy);
+  return writeGlb(copy);
+}
+/** The mesh of a material in a copy: its primitive. */
+function primOf(glb: Glb, material: string) {
+  for (const mesh of glb.json.meshes ?? []) for (const prim of mesh.primitives) if (glb.json.materials?.[prim.material ?? -1]?.name === material) return prim;
+  throw new Error(`no mesh of ${material}`);
+}
+/** Every float of one accessor of a copy, changed in place. */
+function changeRows(glb: Glb, index: number, change: (row: number[]) => number[]): void {
+  const a = glb.json.accessors![index];
+  const bv = glb.json.bufferViews![a.bufferView];
+  const width = rowsOf(glb, index)[0].length;
+  const view = new DataView(glb.bin.buffer, glb.bin.byteOffset, glb.bin.byteLength);
+  const start = (bv.byteOffset ?? 0) + (a.byteOffset ?? 0);
+  const stride = bv.byteStride ?? width * 4;
+  for (let i = 0; i < a.count; i += 1) {
+    const row = Array.from({ length: width }, (_, k) => view.getFloat32(start + i * stride + k * 4, true));
+    change(row).forEach((v, k) => view.setFloat32(start + i * stride + k * 4, v, true));
+  }
+}
+const has = (faults: string[], pattern: RegExp): boolean => faults.some((f) => pattern.test(f));
+
+describe('the sample causeway head: its model', () => {
+  it('is the file of its record, in the agreed form, inside the layout\'s box, face to +z, skin outward', () => {
+    expect(faultsOf(bytes)).toEqual([]);
+  });
+
+  it('is told from a copy with another length, another sha256, or over the size the site ships', () => {
+    expect(has(faultsOf(bytes, { ...record, bytes: record.bytes + 1 }), /bytes, its record/)).toBe(true);
+    expect(has(modelFaults(bytes, sha(bytes.subarray(1)), record, solid, limits), /sha256/)).toBe(true);
+    expect(has(faultsOf(bytes, record, { ...limits, hostedFileMaxMb: record.bytes / 1024 / 1024 / 2 }), /hostedFileMaxMb/)).toBe(true);
+    expect(has(faultsOf(bytes.subarray(4)), /not a \.glb/)).toBe(true);
+  });
+
+  it('is told from a copy that uses what the page does not read', () => {
+    for (const ext of ['KHR_draco_mesh_compression', 'EXT_meshopt_compression', 'KHR_texture_basisu']) {
+      expect(has(faultsOf(broken((g) => { g.json.extensionsUsed = [...(g.json.extensionsUsed ?? []), ext]; })), /does not read/)).toBe(true);
+    }
+    expect(has(faultsOf(broken((g) => { g.json.skins = [{}]; })), /skeleton/)).toBe(true);
+    expect(has(faultsOf(broken((g) => { g.json.images![0].uri = 'beside.png'; })), /outside the file/)).toBe(true);
+    expect(has(faultsOf(broken((g) => { g.json.images![0].mimeType = 'image/ktx2'; })), /of the kind/)).toBe(true);
+  });
+
+  it('is told from a copy with a wrong material name, a missing mesh, a missing attribute or no normal map', () => {
+    const { stone, roots } = limits.materials;
+    expect(has(faultsOf(broken((g) => { g.json.materials!.find((m) => m.name === stone)!.name = 'Stone 01'; })), /lower case with hyphens/)).toBe(true);
+    expect(has(faultsOf(broken((g) => { g.json.materials!.find((m) => m.name === roots)!.name = 'some-other-bark'; })), /has no mesh of the material/)).toBe(true);
+    for (const key of ['NORMAL', 'TEXCOORD_0', 'COLOR_0', 'TANGENT']) {
+      expect(has(faultsOf(broken((g) => { delete primOf(g, stone).attributes[key]; })), new RegExp(`has no .*${key}`))).toBe(true);
+    }
+    expect(has(faultsOf(broken((g) => { delete g.json.materials!.find((m) => m.name === stone)!.normalTexture; })), /no normal map/)).toBe(true);
+    expect(has(faultsOf(bytes, { ...record, meshes: record.meshes.map((m) => ({ ...m, triangles: m.triangles + 1 })) }), /triangles, its record/)).toBe(true);
+  });
+
+  it('is told from a copy that is too large, too small, inside out, turned away or of one flat colour', () => {
+    const { stone, roots } = limits.materials;
+    const moved = (material: string, change: (row: number[]) => number[]) => faultsOf(broken((g) => changeRows(g, primOf(g, material).attributes.POSITION, change)));
+    expect(has(moved(stone, (p) => p.map((v) => v * 1.2)), /stands out of the layout's box/)).toBe(true);
+    expect(has(moved(stone, (p) => p.map((v) => v * 0.8)), /does not fill the layout's box/)).toBe(true);
+    expect(has(moved(roots, (p) => p.map((v) => v * 1.5)), /stands out of the layout's box/)).toBe(true);
+    expect(has(moved(stone, (p) => [-p[0], p[1], -p[2]]), /\+z is not the face/)).toBe(true);
+    expect(has(faultsOf(broken((g) => changeRows(g, primOf(g, stone).attributes.NORMAL, (n) => n.map((v) => -v)))), /normals of the stone point outward/)).toBe(true);
+    const colour = readGlb(bytes).json.accessors![primOf(readGlb(bytes), stone).attributes.COLOR_0];
+    if (colour.componentType === 5126) {
+      expect(has(faultsOf(broken((g) => changeRows(g, primOf(g, stone).attributes.COLOR_0, (c) => [0.5, c[1], c[2], c[3] ?? 1].slice(0, c.length)))), /red \(moss\) of the stone is one flat number/)).toBe(true);
+      expect(has(faultsOf(broken((g) => changeRows(g, primOf(g, stone).attributes.COLOR_0, (c) => [c[0], 2, c[2], c[3] ?? 1].slice(0, c.length)))), /green \(wet\).*leaves 0 to 1/)).toBe(true);
+    }
+  });
+});
+
+describe('the sample causeway head: its place', () => {
+  it('stands as a built model on the foot of the layout\'s thing, turned as the layout turns it, under the unit\'s part id', () => {
+    expect(placeFaults(sampleHead(sources), solid, UNIT, record.file)).toEqual([]);
+  });
+
+  it('is told from a thing moved, turned, renamed or handed in as a stand-in', () => {
+    const thing = sampleHead(sources);
+    const p = thing.pose.p;
+    expect(has(placeFaults({ ...thing, pose: { ...thing.pose, p: [p[0], p[1] + 0.01, p[2]] } }, solid, UNIT, record.file), /foot stands at/)).toBe(true);
+    expect(has(placeFaults({ ...thing, pose: { ...thing.pose, q: [0, 1, 0, 0] } }, solid, UNIT, record.file), /not turned/)).toBe(true);
+    expect(has(placeFaults({ ...thing, file: `${record.file}.other` }, solid, UNIT, record.file), /does not name the file/)).toBe(true);
+    expect(has(placeFaults({ ...thing, unit: 'elsewhere' }, solid, UNIT, record.file), /not a part of the unit/)).toBe(true);
+    expect(has(placeFaults({ ...thing, standIn: true } as unknown as typeof thing, solid, UNIT, record.file), /not a built model/)).toBe(true);
+  });
+
+  it('follows the layout: the same head on another thing of the layout stands on that thing', () => {
+    const other = { ...solid, centre: [solid.centre[0] + 1, solid.centre[1], solid.centre[2]] };
+    expect(has(placeFaults(sampleHead(sources), other, UNIT, record.file), /foot stands at/)).toBe(true);
+  });
+});
+
+describe('the sample causeway head: its numbers', () => {
+  it('has every number of the shape in the data file with a note that it is a starting number, and the measured heights in order', () => {
+    expect(dataFaults(data, UNIT, HEIGHTS)).toEqual([]);
+    expect(record.file).toBe(data.modelFile);
+  });
+
+  it('is told from a data file with a number without its note, a height out of order or a file elsewhere', () => {
+    const first = Object.keys(data.numbers)[0];
+    expect(has(dataFaults({ ...data, numbers: { ...data.numbers, [first]: { v: 1 } } }, UNIT, HEIGHTS), /no note/)).toBe(true);
+    expect(has(dataFaults({ ...data, numbers: { ...data.numbers, [first]: { note: 'Starting number.' } } }, UNIT, HEIGHTS), /no value/)).toBe(true);
+    expect(has(dataFaults({ ...data, measured: { ...data.measured, mouthZ: { v: heightOf('noseBaseZ') + 0.01 } } }, UNIT, HEIGHTS), /does not lie under/)).toBe(true);
+    expect(has(dataFaults({ ...data, modelFile: 'public/elsewhere/head.glb' }, UNIT, HEIGHTS), /not a \.glb under/)).toBe(true);
+  });
+});
+
+describe('the sample causeway head: no Blender module on this branch', () => {
+  const texts = (dir: string) => readdirSync(dir, { withFileTypes: true })
+    .filter((f) => f.isFile() && /\.(py|ts|json|md)$/.test(f.name) && !f.name.endsWith('.test.ts'))
+    .map((f) => ({ name: f.name, text: readFileSync(join(dir, f.name), 'utf8') }));
+
+  it('has no file beside the data file or beside this test that imports it', () => {
+    expect(blenderFaults([...texts(BAKE), ...texts(HERE)])).toEqual([]);
+  });
+
+  it('is told from a script that does', () => {
+    expect(blenderFaults([{ name: 'sculpt.py', text: 'import json\nimport bpy\n' }, { name: 'bake.py', text: '    from bpy import data\n' }])).toHaveLength(2);
+  });
+});

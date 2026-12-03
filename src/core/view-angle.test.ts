@@ -27,12 +27,12 @@ describe('the angle of the view', () => {
     }
   });
 
-  it('every camera of the engine takes its height from the one function, and none sets it from the key', () => {
+  it('every camera of the engine takes its height from the one function, or from a judged view\'s own camera in the layout, and none sets it from the key', () => {
     for (const file of [['src', 'core', 'standins.ts'], ['src', 'testscene', 'index.ts'], ['tests', 'core', 'light-page', 'light-scene.ts']]) {
       const text = readFileSync(resolve(ROOT, ...file), 'utf8');
       const sets = [...text.matchAll(/camera\.fov = ([^;]+);/g)].map((m) => m[1]);
       expect(sets.length, file.join('/')).toBeGreaterThan(0);
-      for (const set of sets) expect(set, file.join('/')).toMatch(/^viewHeightDegrees\(/);
+      for (const set of sets) expect(set, file.join('/')).toMatch(/^(this\.picture\?\.viewHeightDegrees \?\? )?viewHeightDegrees\(/);
     }
   });
 });

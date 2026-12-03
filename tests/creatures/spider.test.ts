@@ -14,7 +14,7 @@ import { bodyShapes, spiderShapes } from '../../src/creatures/reach.ts';
 import { beatOf, beatsOf, creatureOf } from '../../src/creatures/table.ts';
 import { SPIDER_PARTS, drawing } from '../../src/creatures/spider/draw.ts';
 import { PAIRS, SIDES, SPIDER, SPIDER_DOES, buckle01, spiderNumbers, spiderPose, type SpiderAction, type SpiderPose, type SpiderSlot } from '../../src/creatures/spider/rig.ts';
-import { abdomenFaults, abdomenHeldFaults, abdomenUnderMm, actFaults, ballFaults, bodyFaults, buckleFaults, dropFaults, fangsShownFaults, floorFaults, followFaults, holdLifeFaults, jointFaults, kneesOutFaults, limitsOf, ontoWalkerFaults, plantAgainFaults, reachFaults, sameFrameFaults, slideFaults, spiderTicks, touchFaults, unisonFaults } from './checks.ts';
+import { abdomenFaults, abdomenHeldFaults, abdomenUnderMm, actFaults, ballFaults, bodyFaults, buckleFaults, dropFaults, fangsShownFaults, floorFaults, followFaults, holdLifeFaults, jointFaults, kneesOutFaults, limitsOf, ontoWalkerFaults, plantAgainFaults, reachFaults, sameFrameFaults, slideFaults, spiderTicks, stumbleFaults, touchFaults, unisonFaults } from './checks.ts';
 import { ROOT, atCutWebs, fighter, hallWorld, inputsOf, run, sources, type Drive, type Tick } from './hall.ts';
 
 /** The action each line of `does` starts, by the line's first words. */
@@ -272,6 +272,39 @@ describe('the spider: its place in the fight (world/layout.json)', () => {
     expect(asOne).toMatch(/legs 0 and \d start to give at one tick/);
     const late = buckleFaults(world, spiderTicks(ticks), (slot, tick, w) => spiderPose(slot, tick, w, (s, at, leg, numbers) => buckle01(s, at - numbers.hurtTicks / SIDES, leg, numbers))).faults.join('\n');
     expect(late).toMatch(/a leg is still buckled at the tick the hurt ends/);
+  });
+
+  it('stumbles on a hit: one foot steps back as the body is thrown and stands at its place again as the hurt ends', () => {
+    for (const name of ['fight', 'onePlace', 'lantern']) {
+      const r = runs[name];
+      const got = stumbleFaults(r.world, spiderTicks(r.ticks));
+      expect(got.hurts, name).toBeGreaterThan(0);
+      expect(got.faults, name).toEqual([]);
+      expect(got.backMm, name).toBeGreaterThan(0);
+    }
+    const { world, ticks } = runs.fight;
+    const n = spiderNumbers(world);
+    // The hurt is no longer for it, and the rear that follows begins as the hurt's time is up.
+    ticks.forEach((t, i) => {
+      if (i > 0 && t.spider.action === 'rear' && ticks[i - 1].spider.action === 'hurt') expect(t.state.tick - ticks[i - 1].spider.since).toBe(n.hurtTicks);
+    });
+    const all = spiderTicks(ticks);
+    const inHurt = (change: (t: (typeof all)[number]) => SpiderSlot['feet']) => all.map((t) => (t.spider.action === 'hurt' ? { ...t, spider: { ...t.spider, feet: change(t) } } : t));
+    // Broken: the same fight with every foot rooted through each hurt.
+    const rooted = inHurt((t) => t.spider.feet.map((f) => ({ p: f.p, from: f.p, to: f.p, began: -1 })));
+    expect(stumbleFaults(world, rooted).faults.join('\n')).toMatch(/no foot leaves the floor as the body is thrown, the spider does not stumble/);
+    // Broken: the foot steps toward the hit; and a second foot leaves the floor with it.
+    const toward = inHurt((t) => t.spider.feet.map((f) => ({ ...f, to: sub([f.from[0] + f.from[0], f.from[1] + f.from[1], f.from[2] + f.from[2]], f.to) })));
+    expect(stumbleFaults(world, toward).faults.join('\n')).toMatch(/the foot of leg \d steps -\d+ mm back, not the way the body is thrown/);
+    const together = inHurt((t) => {
+      const lifts = t.spider.feet.findIndex((f) => f.began === t.tick);
+      const other = lifts === BACK_LEG ? SIDES * PAIRS - 1 : BACK_LEG;
+      return lifts < 0 ? t.spider.feet : t.spider.feet.map((f, leg) => (leg === other ? { ...f, began: t.tick } : f));
+    });
+    expect(stumbleFaults(world, together).faults.join('\n')).toMatch(/two feet begin a step at one tick/);
+    // Broken: the foot is left where it stumbled to.
+    const left = all.map((t) => (t.spider.action === 'hurt' ? t : { ...t, spider: { ...t.spider, feet: t.spider.feet.map((f) => ({ ...f, p: [f.p[0] + n.hurtBackM, f.p[1], f.p[2]] as Vec3 })) } }));
+    expect(stumbleFaults(world, left).faults.join('\n')).toMatch(/the foot of leg \d does not stand at its place under the body as the hurt ends \(\d+\.\d+ m from it\)/);
   });
 
   it('breaks the mirror and the unison: in every change of pose no leg starts, and in the landing no foot touches, with the leg across from it or the one beside it', () => {
