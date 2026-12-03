@@ -15,6 +15,7 @@ import { finalSize, type PageConfig, type PageData } from '../core/page-config.t
 import { FrameRenderer, type DrawableScene } from '../core/renderer.ts';
 import { SESSION_COLOUR, STANDIN_VIEWS, StandInWorld } from '../core/standins.ts';
 import { ModelsDrawer } from '../core/models.ts';
+import { eyesLookingAt, type ViewCamera } from '../core/view-camera.ts';
 import { isTierName, samplesOf, shutterSeconds, type TierName } from '../core/sampler.ts';
 import { nearest, presetList, START_PRESET, type Preset } from './presets.ts';
 import { wordsNumbers } from '../core/words.ts';
@@ -176,7 +177,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
         const answer = await fetch(address);
         if (!answer.ok) throw new Error(`the site answered ${answer.status}`);
         return answer.arrayBuffer();
-      }))
+      }, seam?.look?.dressModel ? (thing, object) => seam.look!.dressModel!(thing, object) : null), seam?.look ?? null)
     : null;
   /** The run of the world: the state at a tick. It keeps the state once a second of ticks, so that a tick out of order is near. */
   let run: WorldRun<unknown, unknown> | null = null;
@@ -184,8 +185,16 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     run = new WorldRun(seam!, withSeed, withPreset, config.clock.tickHz);
     grey!.seed = withSeed;
   };
-  /** Hands the drawer what stands in the world at the tick the run is at. */
-  const showWorld = (): void => grey!.show(seam!.picture(run!.state));
+  /**
+   * The camera of the judged view a still is being drawn of, while it is drawn; null at every other time: a
+   * frame, a still of a view with no camera of its own and the walk in a window are seen from the walker's eyes.
+   */
+  let viewCamera: ViewCamera | null = null;
+  /** Hands the drawer what stands in the world at the tick the run is at: from the walker's eyes, or from the camera of the judged view. */
+  const showWorld = (): void => {
+    const picture = seam!.picture(run!.state);
+    grey!.show(viewCamera ? { ...picture, eyes: eyesLookingAt(viewCamera.p, viewCamera.lookAt), viewHeightDegrees: viewCamera.vfovDeg } : picture);
+  };
   /**
    * Waits for the files of the built models that stand in the world at this tick: a frame or a still that is
    * asked for is drawn with every one of them, so that it is the same frame on every load.
@@ -196,7 +205,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     await grey!.settled();
   };
 
-  let standIn = drawsWorld ? { scene: grey as StandInScene, diagnostics: STANDIN_VIEWS as readonly string[] } : await o.loadStandIn(seed);
+  let standIn = drawsWorld ? { scene: grey as StandInScene, diagnostics: [...STANDIN_VIEWS, ...grey!.viewsOfLook()] as readonly string[] } : await o.loadStandIn(seed);
   let scene: StandInScene = standIn.scene;
   const clock = new FixedClock({ tickHz: config.clock.tickHz, physicsSubsteps: config.clock.physicsSubsteps, captureFps: config.clock.captureFps, maxCatchUpTicks: config.clock.maxCatchUpTicks });
   let format = { name: 'preview', width: config.formats.preview.width, height: config.formats.preview.height };
@@ -234,15 +243,18 @@ export async function startShowcase(o: StartOptions): Promise<void> {
   if (fillsWindow) fillWindow();
   else fitToWindow();
   let diagnostic: string | null = null;
+  /** The light group the view of the light shows alone (kit/04-LOOK.md, 9: one light group at a time), where one was asked for. */
+  let lightGroup: string | null = null;
   let take: (Take & { id: string | null }) | null = null;
   let lastRgb: Uint8Array | null = null;
   let lastRecord: Record<string, unknown> | null = null;
   let inputsRun = 0;
 
   const builtDiagnostics = () => DIAGNOSTICS.filter((d) => standIn.diagnostics.includes(d));
-  const setDiagnostic = (name: string | null): { diagnostic: string | null; standIn: boolean } => {
+  const setDiagnostic = (name: string | null, group: string | null = null): { diagnostic: string | null; standIn: boolean; lightGroup?: string | null } => {
     if (name === null || name === '' || name === 'none') {
       diagnostic = null;
+      lightGroup = null;
       return { diagnostic, standIn: false };
     }
     if (!(DIAGNOSTICS as readonly string[]).includes(name)) throw new Error(`"${name}" is not a diagnostic view. The views are: ${DIAGNOSTICS.join(', ')}.`);
@@ -254,7 +266,9 @@ export async function startShowcase(o: StartOptions): Promise<void> {
       );
     }
     diagnostic = name;
-    return { diagnostic, standIn: scene.standIn };
+    // A group is the look's to know: it is handed on as it was given, and the look says where it is none of its own.
+    lightGroup = group === null || group === '' ? null : String(group);
+    return { diagnostic, standIn: scene.standIn, ...(lightGroup === null ? {} : { lightGroup }) };
   };
   if (params.has('view')) {
     try {
@@ -271,7 +285,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
   const drawAt = (seconds: number, what: Record<string, unknown>): Record<string, unknown> => {
     // The world is drawn from the state at the tick the run stands at, and from nothing else.
     if (drawsWorld) showWorld();
-    renderer!.draw(scene, { time: seconds, samples: samplesOf(tierSamples()), shutter: shutter(), diagnostic });
+    renderer!.draw(scene, { time: seconds, samples: samplesOf(tierSamples()), shutter: shutter(), diagnostic, lightGroup });
     lastRgb = mode === 'capture' ? renderer!.readRgb() : null;
     // Where no pixels are read back, the first frame in new buffers is checked all the same: a refused call is loud.
     if (mode !== 'capture' && buffersNew) renderer!.checkGraphics();
@@ -673,15 +687,28 @@ export async function startShowcase(o: StartOptions): Promise<void> {
       const own = view === 'testscene';
       if (drawsWorld) {
         if (own) throw new Error('The view "testscene" is the heavy test scene\'s own: open the page with scene=testscene to draw it.');
-        await modelsSettled();
-        return drawAt(secondsNow(), {
-          kind: 'still',
-          view,
-          tick: tickNow(),
-          standIn: scene.standIn,
-          standsInFor: null,
-          note: `The camera of the view "${view}" is not built: this is the world at the tick it stands at, from the walker's eyes.`,
-        });
+        // A judged view is drawn from its own camera, as world/layout.json carries it for the picture it is set beside.
+        const camera = seam!.viewCameras?.cameras[view] ?? null;
+        const lacks = seam!.viewCameras?.without[view] ?? null;
+        viewCamera = camera;
+        try {
+          await modelsSettled();
+          const record = drawAt(secondsNow(), {
+            kind: 'still',
+            view,
+            tick: tickNow(),
+            standIn: scene.standIn,
+            standsInFor: null,
+            camera,
+            note: camera
+              ? `From the camera of ${camera.key} in area ${camera.area} of the layout. The state and the tick of the view "${view}" are not built: this is the world at the tick it stands at.`
+              : `The camera of the view "${view}" is not built${lacks ? ` (${lacks})` : ''}: this is the world at the tick it stands at, from the walker's eyes.`,
+          });
+          // What the drawer itself drew from: its camera's place and turn and the height of its view, read back from it.
+          return Object.assign(record, { drawnFrom: grey!.cameraNow() });
+        } finally {
+          viewCamera = null;
+        }
       }
       return drawAt(clock.seconds, {
         kind: 'still',

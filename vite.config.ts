@@ -3,14 +3,16 @@
 // The same facts travel into the page as a virtual module, so the page checks the config again when it starts.
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineConfig, type Plugin } from 'vite';
 import { loadConfig } from './src/core/config.ts';
 import { readConfigFacts, readRawConfig } from './src/core/config-facts.ts';
 import { cutForPage, type PageData } from './src/core/page-config.ts';
+import { PUBLIC_DIR } from './src/core/public-dir.ts';
 import { cutToPaths, gatherConfigPaths, pathsForFolders } from './src/build/page-cut.ts';
+import { viewCameras } from './src/build/view-cameras.ts';
 import { NOTICES_FILE, noticesText, shippedPackages, type BundledModule, type EmittedFile } from './src/build/notices.ts';
 
 const root = dirname(fileURLToPath(import.meta.url));
@@ -98,7 +100,12 @@ function showcaseWorld(): Plugin {
         inventory: (({ repo: _address, ...rest }) => rest)(read(config.world.inventory.path)),
         cues: read((raw as { elevenlabs: { list: { file: string } } }).elevenlabs.list.file).cues,
       };
-      return `export const sources = ${JSON.stringify(sources)};\nexport const configPaths = ${JSON.stringify(paths)};\n`;
+      // The look's numbers, where the quality team has made their file: the page hands them to the look whole (src/core/look-hook.ts).
+      const lookPath = resolve(root, (raw as { look: { file: string } }).look.file);
+      const lookFile = existsSync(lookPath) ? JSON.parse(readFileSync(lookPath, 'utf8')) : null;
+      // The cameras of the judged views, found in the layout by the words of the whole config (src/build/view-cameras.ts).
+      const cameras = viewCameras(raw, sources.layout);
+      return `export const sources = ${JSON.stringify(sources)};\nexport const lookFile = ${JSON.stringify(lookFile)};\nexport const configPaths = ${JSON.stringify(paths)};\nexport const viewCameras = ${JSON.stringify(cameras)};\n`;
     },
   };
 }
@@ -151,8 +158,10 @@ export default defineConfig({
   root,
   base: './',
   plugins: [showcaseFacts(), showcaseWorld(), thirdPartyNotices()],
-  // Nothing ships past the bundle: a file copied from a public folder would be in no list of the notices.
-  publicDir: false,
+  // What the world loads ships from the public folder (kit/05-ARCHITECTURE.md, Folders): the files of the
+  // build's own pipeline, copied into the site as they lie, each at its path under that folder. They are no
+  // package's files, so the notices, which list the packages of the bundle, name none of them.
+  publicDir: resolve(root, PUBLIC_DIR),
   build: {
     outDir: 'dist',
     emptyOutDir: true,
