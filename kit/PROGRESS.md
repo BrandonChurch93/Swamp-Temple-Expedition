@@ -18,9 +18,9 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Review page: https://www.perplexity.ai/computer/a/swamp-temple-expedition-workin-oXfGJ1OxQE.5bokp68KKVA is the working review page, private, last published Dec 2, 2026, 11:36 PM MT, from commit `ebecfcc`, and again at every phase gate. The public review page: not made (Phase 7).
 - Live address: https://www.perplexity.ai/computer/a/swamp-temple-expedition-l0f3AxwFRreFmM1kWtLoGA is the working address, the private working copy of the world, last published Dec 2, 2026, 11:35 PM MT, from commit `ebecfcc`. On Vercel: none, and nothing goes up there before Brandon's go.
 - Repo: public. It stays public while the build runs (`repo.publicNote`).
-- Open step: batch 12 on `origin/lead/batch12`, with core `c857c1f`: one red for the engine, `tests/core/page.test.mjs` line 1756 (a session's passes with the look); the hands' `1d0d034` for the reading test; then the full test.
+- Open step: batch 12 on `origin/lead/batch12` with the engine's `1e4d6a2` and the hands' `1d0d034` merged: its two red files, then the full test and `tsc`, run detached (Running jobs); green: onto `main`, a mail to the manager.
 - Open step: the gate of Phase 2: 17 of 18 lines pass on `cfb3317` by `tools_builder`'s run. Left: the blockout at the Live address, a take packed for it.
-- Open step: the brief of `sound_builder` for what Review stop 2 shows, at no cost, with the lead's word on its two keys for trims and joins.
+- Open step: Review stop 2 goes to Brandon as the manager's explained video (mail of 11:48 AM MT): the build makes no compilation; the takes are bought once, on the manager's release; `sound_builder`'s brief follows that.
 - Open step: the log owed since `84a1c36` (Dec 3, 2026, 12:06 AM MT): the manager's mails of 12:20 to 1:42 AM MT under Calls by the manager, and Phase 2's statuses, briefs and reports in short lines.
 - Open step: two kit indexes not yet read by the lead (`kit/01-BRIEF.md`, `kit/09-QA-GAUNTLET.md`), each before the brief that rests on it.
 - Open step: `ASSETS.md` rows for `@fontsource/literata` 5.3.0, `opentype.js` 2.0.0, `iwer` 2.9.2 and the audiomap packages, asked of the idle `terms_reader`; the literals in two tests of the tools.
@@ -526,9 +526,8 @@ none
 - The largest file the way to Brandon carries is not measured as a limit. Carried so far: a picture of 8.0 MB, a video of 6.2 MB. A delivered file is compared as a picture, never by hash.
 - The temporary address left by the refused publish of Dec 2, 2026, 7:29 PM MT ends by itself 24 hours later; one Session log line when it is refused after that. It is written nowhere.
 - The words in the world: a line's length comes from the font's own measure and the letters' pair adjustments from the font (STATED by `engine_builder`, on `main`). How they read to the eye: an open point of `hands`.
-- The entry into a headset is built through the page's own renderer and tried on the emulator only; the manager lets that ruling stand (addendum 008, rule 16). Whether a session opens on a real headset is UNKNOWN.
+- The entry into a headset runs through the page's own renderer, each eye drawn through the look and grade (in batch 12), tried on the emulator only (addendum 008, rule 16); a real headset: UNKNOWN.
 - `@iwsdk/core` is installed and no code of it is in the built site: five packages on its notices file (MEASURED Dec 3, 6:05 AM MT). The repo's text says so on `main`; `AGENTS.md`, `kit/` and `walk.move.headset` are the manager's.
-- In a session on the emulator each eye is drawn through the look and its grade, without the vignette (`agent/core` `c857c1f`, not on `main`; two frames seen by the lead). Its cost on a headset is UNKNOWN.
 - Preview 03's words (stand-ins): the lantern's stand whole now (`hands_builder`, not on `main`). Open: a hand at rest lies under the frame's edge (the engine's keys).
 - The shut way's left-behind lines: at 0.47 m off a solid they jump, fill the frame and cannot be read. Ruled: nearer than the reading distance a line keeps its size, moves smoothly, keeps a least distance. Not built.
 - Preview 04 is a clip of grey stand-ins, made again from batch 11's whole take: 44.0 s (MEASURED by `tools_builder`). Indoors it shows little but pale surfaces close by.
@@ -540,7 +539,7 @@ none
 - The live loop draws every display frame at full window size (STATED by `engine_builder`). In software it plays a take at about 0.58 of real time (MEASURED by it). On a graphics card: UNKNOWN; the build has none.
 - `npm run audiomap` is on `main`; on real music it is UNKNOWN (no file exists). The pictures `S11`, `T-B`, `T-G`, `T-H` and `T-I` are on no shot, and shot `m4.1` is drawn from `T-J` against its words.
 - The rough cut is not on the working review page: 14,087,033 bytes against `repo.hostedFileMaxMb` 10. A smaller copy from the same frames goes up at the gate of Phase 2.
-- The sound test: 478 of 3,000 credits charged (MEASURED, the ledger). Its list of 60 cues waits for the manager's line; how a take sounds is UNKNOWN until Brandon hears it.
+- The sound test: 478 of 3,000 credits charged (MEASURED, the ledger). Its list of 60 cues stays held, no paid call, until the manager's release with Brandon's choice of model and wording; how a take sounds is UNKNOWN.
 - M19 is held until the addendum that brings Brandon's answer to the sound test (addendum 007, Part C). The build's own words are in line on `main`.
 - The cue list of addendum 006 is in line on `main`. Left: the places where its rules read two ways, as `walk_builder` named them, beyond H23, F14 and P06, which the manager ruled.
 - Grey stand-ins of all eleven areas, the hands and both creatures are on `main`; none is built. The boardwalk's script-built models under the look stand on helpers' trial merges only; light difference to `LOOK` 0.059 (the look's measure).
@@ -563,7 +562,7 @@ Clear restrictions found in the terms of the tools (`kit/06-ASSETS.md`, Terms of
 
 ## Running jobs
 
-none
+- Batch 12's build, two files, full test and `tsc`: detached in the lead's clone from 12:00 PM MT, about 32 minutes; its end: `out/work/b12e-done.txt`.
 
 ## Running agents
 
@@ -571,20 +570,20 @@ Every agent goes here when it starts (AGENTS.md, Working rules). Each works on a
 
 | Agent | Started | Limit | Branch | Work | State |
 | --- | --- | --- | --- | --- | --- |
-| `engine_builder` | Dec 2, 2026, 6:08 PM MT | 1:35 PM MT, Dec 3 | `agent/core` | A session's passes with the look in the page's test; a resting hand's keys | working; `c857c1f` in batch 12; `791d59a` (green) for batch 13 |
+| `engine_builder` | Dec 2, 2026, 6:08 PM MT | 1:35 PM MT, Dec 3 | `agent/core` | A session's passes with the look in the page's test; a resting hand's keys | working; `1e4d6a2` (two mends) in batch 12; `6b703b8` under test for batch 13 |
 | `walk_builder` | Dec 2, 2026, 9:07 PM MT | 1:35 PM MT, Dec 3 | `agent/walk` | The escape's water held under his eyes; the wading speed by the water's depth | working; `d5b30a3` (green in the set of three) for batch 13 |
-| `tools_builder` | Dec 2, 2026, 6:08 PM MT | 1:35 PM MT, Dec 3 | `agent/tools` | The rough cut's smaller copy for the page; Phase 3's gate checks; judged views drawn one by one | working; merged at `8be5931`; `68c0867` (green) for batch 13 |
+| `tools_builder` | Dec 2, 2026, 6:08 PM MT | 1:35 PM MT, Dec 3 | `agent/tools` | The rough cut's smaller copy for the page; Phase 3's gate checks; judged views drawn one by one | working; merged at `8be5931`; `6672622` (green) for batch 13 |
 | `sound_builder` | Dec 2, 2026, 11:54 PM MT | none | `agent/sound` | The one buyer of sound; merged at `f4e0fc4` | stopped; waits for the brief on Review stop 2 |
 | `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | 1:35 PM MT | `agent/scenes-near` | Quality team: `boardwalk` beside `LOOK`: generated leaf and bark sheets, smaller leaves in clusters | working; `4731379` with the look's `a1f1a92` (green together) for batch 13; the switch waits |
-| `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | 1:35 PM MT | `agent/scenes-far` | The escape's one sheet: a smooth climb at the hall, the hall's rate | working; `8e26480` for batch 13's set of three; `3f3f3ea` (the hall's water) under test |
-| `hands_builder` | Dec 3, 2026, 2:35 AM MT | 1:35 PM MT | `agent/hands`; bake `agent/hands-bake` | Both hands, the machete and the lantern by Blender script; the words clear of solids | working; `1d0d034` (the reading test's mend, under test) for batch 12 |
-| `creatures_builder` | Dec 3, 2026, 2:35 AM MT | 1:35 PM MT | `agent/creatures` | The alligator's hand-in with the generated hide; then legs, plates, trunk, eye, folds; then the spider | working; the hand-in under test on core `791d59a` |
-| `perform_builder` | Dec 3, 2026, 3:45 AM MT | 1:35 PM MT | `agent/perform` | The spider held in view through its strike; the escape's water with walk and far | working; `df33f09` (green in the set of three) for batch 13 |
-| `look_builder` | Dec 3, 2026, 7:46 AM MT | 1:35 PM MT | `agent/look` | Quality team: light, fog, shafts, water, grade and surfaces at `boardwalk.look` beside `LOOK` | working; `cfd54a9` (green) for batch 13 |
-| `hero_builder` | Dec 3, 2026, 8:18 AM MT | 1:35 PM MT | `agent/hero` | Quality team: one causeway head with its roots by Blender script from `T-G` | working; v25 `b1e1c25` in batch 12; v37 `9db04bb` (green) for batch 13 |
+| `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | 1:35 PM MT | `agent/scenes-far` | The sheet kept at the log run's gate until its door is shut; the stuck walker's trace | working; `8e26480` in batch 13's set; `956ce41` (green) for the next |
+| `hands_builder` | Dec 3, 2026, 2:35 AM MT | 1:35 PM MT | `agent/hands`; bake `agent/hands-bake` | Both hands, the machete and the lantern by Blender script; the words clear of solids | working; `1d0d034` (the reading test's mend) merged into batch 12, under test |
+| `creatures_builder` | Dec 3, 2026, 2:35 AM MT | 1:35 PM MT | `agent/creatures` | The alligator's hand-in with the generated hide; then legs, plates, trunk, eye, folds; then the spider | working; the hand-in green on core `791d59a`; next on batch 12 with it |
+| `perform_builder` | Dec 3, 2026, 3:45 AM MT | 1:35 PM MT | `agent/perform` | The dressed alligator's skin against the walker in the take's report, with creatures | working; `df33f09` (green in the set of three) for batch 13 |
+| `look_builder` | Dec 3, 2026, 7:46 AM MT | 1:35 PM MT | `agent/look` | Quality team: light, fog, shafts, water, grade and surfaces at `boardwalk.look` beside `LOOK` | working; `3e99f4f` (green) for batch 13 |
+| `hero_builder` | Dec 3, 2026, 8:18 AM MT | 1:35 PM MT | `agent/hero` | Quality team: one causeway head with its roots by Blender script from `T-G` | working; v25 `b1e1c25` in batch 12; v37 `9db04bb` (green) for batch 13; v42 `54f69f6` under test |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts that import `bpy`; never merged into `main` (addendum 004, rule 13), read from the branch.
-- Bake branches (`bpy`), never merged, read from the branch: `agent/scenes-near-bake` `6f703aa`, `agent/creatures-bake` `f149340`, `agent/hero-bake` `fa0604c`, `agent/hands-bake` `5a8251b`.
+- Bake branches (`bpy`), never merged, read from the branch: `agent/scenes-near-bake` `6f703aa`, `agent/creatures-bake` `8073e5f`, `agent/hero-bake` `fa0604c`, `agent/hands-bake` `5a8251b`.
 - `agent/index-a` and `agent/index-b`: the indexes and checks of the kit that two readers wrote; never merged, read by the lead from the branch.
 
 The helpers of the picture rounds of planning are left idle and are not used by the build (Calls by the manager, Dec 2, 2026, 5:34 PM MT).
@@ -1037,6 +1036,15 @@ none
 - Dec 3, 2026, 11:39 AM MT: batch 12 is on `origin/lead/batch12` with core `c857c1f`; one red goes to the engine (`tests/core/page.test.mjs`, line 1756), one to the hands' head `1d0d034`. A note to all ten: new limit 1:35 PM MT.
 - Dec 3, 2026, 11:39 AM MT: ruled in that note: the cut curtain's thick length lies on the deck as on `LOOK`; the escape's sheet by line 307 in each room; the alligator's skin against the walker by ticks.
 - Dec 3, 2026, 11:42 AM MT: a mail to the manager and the status of this turn follow this commit, with sixteen files (Latest pictures).
+- Dec 3, 2026, 11:51 AM MT: compaction, the seventy-fifth. The check of the approved pictures passed, 26 of 26. An edit of this file and a push of `main` stood before the reading: a fault.
+- Dec 3, 2026, 11:51 AM MT: ruled for `scenes_far_builder` (`kit/02-SUBJECT.md`, line 85): at the log run's gate the escape's sheet stays drawn as it stood until the round door is shut for good.
+- Dec 3, 2026, 11:51 AM MT: green by their builders' runs (STATED): the look's `cfd54a9`, the head's v37 `9db04bb`, far's `3f3f3ea`, the creatures' hand-in on core `791d59a`. The least of his eyes over the water, 0.357 m, stands.
+- Dec 3, 2026, 11:55 AM MT: the manager's mail of 11:48 AM MT: the sound test reaches Brandon as one explained video, built by the manager from the build's takes; the build makes no compilation; 60 cues stay held.
+- Dec 3, 2026, 11:55 AM MT: the manager ruled there: after a set-back in the hall or the log run the sheet is set at once behind the flash and rises; the way in keeps its smooth climb.
+- Dec 3, 2026, 11:57 AM MT: the alligator's dressed legs met the walker's body at the pass (0.198 m deep at tick 4309, MEASURED by `creatures_builder` on `main`'s take); mended in its rig: legs laid back while it glides.
+- Dec 3, 2026, 12:06 PM MT: compaction, the seventy-sixth. The check of the approved pictures passed, 26 of 26. A note to seven, the manager's mail, sixteen attached files and batch 12's job stood before the reading: a fault.
+- Dec 3, 2026, 12:06 PM MT: the status follows this commit with the sixteen files of 11:42's line; a note to seven and the manager's mail (`5b948704`) went at 11:59 AM MT; batch 12's job started 12:00 PM MT.
+- Dec 3, 2026, 12:06 PM MT: green by their builders' runs (STATED): the engine's `1e4d6a2`, the hands' `1d0d034`, far's `956ce41`, the look's `3e99f4f`. The head's v42 `54f69f6` runs its four. The skin's measure against the walker is settled (`skinWatch`).
 
 ## From planning (Dec 1, 2026)
 
