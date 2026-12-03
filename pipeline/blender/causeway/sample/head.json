@@ -113,11 +113,11 @@
    "note": "Starting number. How soft the edge of a course is."
   },
   "cornerPowerFront": {
-   "v": 3.0,
+   "v": 3.8,
    "note": "Starting number. How square the block is seen from above, before the axis (2 round, more squarer)."
   },
   "cornerPowerBack": {
-   "v": 3.4,
+   "v": 4.0,
    "note": "Starting number. The same behind the axis."
   },
   "eyeZ": {
@@ -1075,8 +1075,8 @@
   },
   "rootFlat": {
    "v": [
-    0.7,
-    1.15
+    0.6,
+    1.3
    ],
    "note": "Starting number. A root is flattened on what it lies on: its share of the thickness away from it, and along it."
   },
@@ -1108,7 +1108,7 @@
    "v": [
     0.3,
     0.2,
-    0.12,
+    0.35,
     2.2,
     0.18
    ],
@@ -1387,6 +1387,23 @@
     0.045
    ],
    "note": "Starting number, STATED from the sheet (the ear stands as a relief on the side of the head, a recess round it). A channel cut into the side of the head round the whole outline of the ear: its width and its depth, in metres."
+  },
+  "trunkButtress": {
+   "v": [
+    0.15,
+    0.5,
+    13
+   ],
+   "note": "Starting number, STATED from the sheet (the tree stands on the crown on its roots, no smooth cone). Over each root the trunk stands out as a buttress that runs down into that root: how far in metres (for the thickest root; thinner ones by their share), over what height that dies away in metres, and its half width round the trunk in degrees."
+  },
+  "rootRidges": {
+   "v": [
+    0.04,
+    0.1,
+    3,
+    0.25
+   ],
+   "note": "Starting number, STATED from the sheet (a root is ridged along its length like a rope of wood, no hose). The long ridges of a root: how far apart round it in metres, their height as a share of its radius, the fewest round one root (a count), and their twist in turns a metre."
   }
  },
  "sheet": {
