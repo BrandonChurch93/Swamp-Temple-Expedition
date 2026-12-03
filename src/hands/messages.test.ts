@@ -554,7 +554,7 @@ describe('the words at the way forward that is shut', () => {
     }
   };
   /** Two lines of the shut way in his view: one over the other with a line's step between, wherever they stand across his view. */
-  const apartInView = (w: Walk, a: Message, b: Message): ReturnType<typeof linesApart> => {
+  const apartInView = (w: Walk, a: Message, b: Message): ReturnType<typeof linesApart> & { stepsUp: number } => {
     // A line's step is as large in his view as at reading distance: it shrinks with the nearer line's letters.
     const stepM = (letterHeightOf(w.world) + buildOf(w.world).wordsLineGapM) * (Math.min(a.letterHeightM, b.letterHeightM) / letterHeightOf(w.world));
     const eyes = w.state.walker.head.p;
@@ -566,7 +566,7 @@ describe('the words at the way forward that is shut', () => {
     // One over the other in every pair, also where they would stand side by side (the lead's ruling of Dec 3, 2026,
     // 6:51 AM MT: with empty rows between): the two share no row of his view. The built page reads the same from its pixels (tests/hands/reading.test.mjs).
     expect(Math.abs(upM) < stepM - 1e-9, `${a.id} and ${b.id}: ${now.acrossM} m across, ${upM} m up, a step is ${stepM} m`).toBe(false);
-    return now;
+    return { ...now, stepsUp: Math.abs(upM) / stepM };
   };
 
   it('are placed when he comes within messages.readDistanceM of the solid that shuts it, before that solid where he looks as he comes, and not when the table steps into the state before it', () => {
@@ -803,7 +803,9 @@ describe('the words at the way forward that is shut', () => {
         expect(went, `${m.id} moved ${went} m in a tick in which he walked ${walked} m`).toBeLessThanOrEqual(n.wordsMoveMps * x.world.tickSeconds + walked + 1e-9);
         if (m.id === lower.id) { if (went === 0) stoodStill += 1; else moved += 1; }
       }
-      apartInView(x, now[0], now[1]);
+      // One step over the other, however little the two differ in their distance from him: the upper line never goes up
+      // a second step (on its way down to a row that sinks as he comes near it is a little over one step, never half a step more).
+      expect(apartInView(x, now[0], now[1]).stepsUp, `at ${off(x)} m from the solid: steps between the two lines`).toBeLessThan(1 + 1 / 2);
       expect((message(x, lower.id).at as Vec3)[1], 'the lower line in its row').toBe(row);
       // Farther from it than the least distance, a line that is clear stands where it stood: not a digit of its place moves.
       if (onPlan(x, first) > n.wordsNearLeastM && off(x) > n.wordsNearLeastM + letterM) expect(message(x, lower.id).at).toEqual(first);

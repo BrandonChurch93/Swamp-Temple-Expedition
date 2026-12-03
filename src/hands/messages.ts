@@ -337,7 +337,11 @@ export function wordsOf(world: World, table: Walker, things: Record<string, Thin
     for (let pass = 0; pass < numbers.readDistanceM / letterM; pass += 1) {
       const near = stand.find((m) => Math.abs(upOnPlan(m.at as Vec3, at, eyes)) < stepTo(m, at) - 1e-9);
       if (!near) break;
-      at = [at[0], at[1] + stepTo(near, at), at[2]];
+      // Onto the row a step over that line as he sees the two, not a step over where it was: two lines a hair apart
+      // in their distance from him would else measure a hair under a step, and the line would go up a second one.
+      const [mine, its] = [Math.hypot(at[0] - eyes[0], at[2] - eyes[2]), Math.hypot((near.at as Vec3)[0] - eyes[0], (near.at as Vec3)[2] - eyes[2])];
+      const over = ((near.at as Vec3)[1] - eyes[1]) * (its > mine && its > 0 ? mine / its : 1) + stepTo(near, at);
+      at = [at[0], eyes[1] + over * (mine > its && its > 0 ? mine / its : 1), at[2]];
     }
     // A line that stood a tick ago goes to its place at its bounded speed, whatever moved that place (a solid that
     // cuts it, a line it must stand over, a place anew), and in open air never nearer than the least distance.
