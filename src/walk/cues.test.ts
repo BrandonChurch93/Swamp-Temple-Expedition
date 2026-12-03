@@ -216,6 +216,7 @@ describe('the rows the cue check asked for', () => {
     const door = mechanismsNaming(cue('Far door opens'));
     expect(door.map((m) => m.setOffBy)).toEqual([[lastPull.id]]);
     expect(door[0].changes).toContain('sinks');
+    expect(door[0].open?.ruled).toBe(true);
     // The cue of the disc leaving the mud: only on an act that takes the disc, in a state that stands in water.
     const disc = table.tools.find((t) => t.hands === table.numbers.hands)!;
     const lifted = actsNaming(cue('Stone disc lifted out of the shallows'));
