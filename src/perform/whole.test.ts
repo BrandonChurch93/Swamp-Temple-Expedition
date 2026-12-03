@@ -29,6 +29,14 @@ const watch = motionWatch(world);
 const view = viewWatch(world);
 const touch = touchWatch(world);
 let run: Performed;
+/**
+ * No limit by the clock on the wall for a play of the take (the lead's note of Dec 3, 2026, 11:18 AM MT: a red by time
+ * alone is no finding). A play is one call that returns: the runner's clock cannot stop it, it can only call a play
+ * that ended well red for having been slow on a busy machine. What ends a play that goes wrong is its own count of
+ * ticks: every wait of the performer ends by the fixed clock (performer.build.comeSeconds, wayOnSeconds,
+ * headActSeconds) and names where it stopped.
+ */
+const NO_CLOCK = 0;
 /** The gap of the round door at its last: its middle, a point half a body's width inside it on the way through, and how he stood to that line while in it. */
 const gapMiddle = gapPoint(world.sources, 0);
 const gapInside = gapPoint(world.sources, world.sources.config.walk.bodyWidthM / 2);
@@ -72,7 +80,7 @@ beforeAll(() => {
     inGap.mostOffM = Math.max(inGap.mostOffM, Math.abs(dx * uz - dz * ux));
   });
   touch.end();
-}, 900000);
+}, NO_CLOCK);
 
 describe('the first whole take', () => {
   it('plays every act of the outline, from the first area to the end of the table', () => {
@@ -96,7 +104,7 @@ describe('the first whole take', () => {
     const again = perform(world, n.wholeTake);
     expect(JSON.stringify(again.take)).toBe(JSON.stringify(run.take));
     expect(JSON.stringify(again.list)).toBe(JSON.stringify(run.list));
-  }, 900000);
+  }, NO_CLOCK);
 
   it('has its length read from its inputs, and says whether it is short of walk.minPlayMinutes', () => {
     const minutes = run.performer.seconds / 60;
