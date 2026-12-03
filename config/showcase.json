@@ -1568,6 +1568,12 @@
         "handLeft": "models/hands/hand-left.glb"
       },
       "modelsNote": "The files of the walker's built hands, each as a path under the folder the build copies into the site: one skin over a skeleton for each hand, the left one the right one mirrored, written by a Blender script on its bake branch (src/hands/model.json names the branch and its commit; the lead's rulings of Dec 3, 2026, 9:07 and 9:12 AM MT). Added by the hands' builder with the hand-in of the files; the build's starting names (addendum 005, rule 23).",
+      "toolModels": {
+        "blade": "models/hands/machete.glb",
+        "sheath": "models/hands/sheath.glb",
+        "light": "models/hands/lantern.glb"
+      },
+      "toolModelsNote": "The files of the built things the hands hold, each as a path under the folder the build copies into the site: the blade on its grip (hands.build.bladeThing), the sheath it rides in, and the light (hands.build.lightThing) with its flame as a node of its own. Written by a Blender script on its bake branch (src/hands/model.json names the branch and its commit; the lead's word of Dec 3, 2026, 2:50 PM MT), with their colour sheets and the folder's table beside them. Each file stands in its own frame as src/hands/things.json says it; the boxes hands.build.macheteBladeM, macheteGripM, lanternBodyM and sheathM stay what the walk measures with. The build's starting names, set in Phase 2 (addendum 005, rule 23).",
       "gripCurl01": {
         "blade": 1,
         "light": 1,

@@ -2,7 +2,7 @@
 // in a hand, riding, set down, out of reach and back; the hands report the acts of gripping and no other; the way
 // forward stays shut until every tool is with the walker. Each test here fails on a broken copy of what it guards.
 import { describe, expect, it } from 'vitest';
-import { faultsOf, standInsOf } from '../core/draw.ts';
+import { faultsOf, type BuiltModel, type DrawThing, type StandIn } from '../core/draw.ts';
 import type { Pose, TickContext, Vec3, WalkerPart } from '../walk/contract.ts';
 import { turnedBy } from '../walk/geometry.ts';
 import { floorAt, stillInputs } from '../walk/state.ts';
@@ -30,7 +30,9 @@ const away = (w: Walk, alongM = 1): Vec3 => [w.state.walker.feet[0], w.state.wal
 const dock = (w: Walk): Walk => w.to(carried(w)[0].foundIn);
 /** Closes a hand on a thing where it is. */
 const grip = (w: Walk, hand: HandName, id: string): Walk => w.tick({ [hand]: { at: gripOf(w, id), closed: true } });
-const drawn = (w: Walk) => standInsOf(drawing.draw(w.hands, w.state.tick, w.world));
+/** The shapes of a drawing: its stand-ins and its built files (the machete, its sheath and the lantern are built, ./built.test.ts). */
+const shapesOf = (list: readonly DrawThing[]): (StandIn | BuiltModel)[] => list.filter((t): t is StandIn | BuiltModel => t.is === 'standin' || t.is === 'model');
+const drawn = (w: Walk) => shapesOf(drawing.draw(w.hands, w.state.tick, w.world));
 
 
 describe('where each thing of the hands is', () => {
@@ -75,7 +77,7 @@ describe('where each thing of the hands is', () => {
           const thing = slot.things[tool.id];
           const body = bodyOf(w.state.walker);
           expect(thing.place).toBe(place);
-          const parts = standInsOf(drawing.draw(slot, 0, w.world)).filter((s) => s.part === partOf(tool.id));
+          const parts = shapesOf(drawing.draw(slot, 0, w.world)).filter((s) => s.part === partOf(tool.id));
           expect(faultsOf(drawing.draw(slot, 0, w.world), units)).toEqual([]);
           if (place === 'found') expect(thing.pose).toEqual(foundPose(w.world, tool));
           if (place === 'rides') expect(thing.pose).toEqual(ridePose(w.world, tool, body));
@@ -174,7 +176,7 @@ describe('where each thing of the hands is', () => {
       expect((hook.centre[0] - post.centre[0]) * (ring[2] - post.centre[2]) - (hook.centre[2] - post.centre[2]) * (ring[0] - post.centre[0])).toBeCloseTo(0, 9);
       expect((hook.centre[0] - post.centre[0]) * (ring[0] - post.centre[0]) + (hook.centre[2] - post.centre[2]) * (ring[2] - post.centre[2])).toBeGreaterThan(0);
       // Drawn once, a grey stand-in of the hands, where the place has it, turned with the thing that hangs on it.
-      const hookOf = (walk: Walk) => drawn(walk).filter((x) => x.part === partOf('postHook'));
+      const hookOf = (walk: Walk) => drawn(walk).filter((x): x is StandIn => x.is === 'standin' && x.part === partOf('postHook'));
       const before0 = hookOf(w);
       expect(before0.length).toBe(hung.length);
       expect(before0[hung.indexOf(tool)].shape).toEqual({ kind: 'box', size: n.postHookM });

@@ -6,7 +6,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { faultsOf, type Quat } from '../core/draw.ts';
+import { faultsOf, type BuiltModel, type Quat } from '../core/draw.ts';
 import type { Pose, Vec3 } from '../walk/contract.ts';
 import { turnedBy } from '../walk/geometry.ts';
 import type { ToolRow } from '../walk/types.ts';
@@ -157,8 +157,12 @@ describe('the built hands', () => {
     w.to(first.foundIn);
     grip(w, 'main', first.id);
     const list = drawing.draw(w.hands, w.state.tick, w.world);
-    const hands = list.filter((t) => t.is === 'model');
+    // A hand is a built file with bones set; the things it holds are built files too (./built.test.ts), with none.
+    const built = list.filter((t): t is BuiltModel => t.is === 'model');
+    const hands = built.filter((t) => t.bones !== undefined);
     expect(hands.map((t) => t.part).sort()).toEqual(HAND_NAMES.map((hand) => partOf(hand)).sort());
+    for (const hand of HAND_NAMES) expect(hands.find((t) => t.part === partOf(hand))?.file).toBe(handFile(w.world, hand));
+    for (const other of built.filter((t) => t.bones === undefined)) expect(HAND_NAMES.map((hand) => handFile(w.world, hand))).not.toContain(other.file);
     expect(faultsOf(list, Object.keys(sources.config.units))).toEqual([]);
     expect(JSON.stringify(drawing.draw(w.hands, w.state.tick, w.world))).toBe(JSON.stringify(list));
   });
