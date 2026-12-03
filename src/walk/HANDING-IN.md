@@ -47,6 +47,29 @@ For the builders of `src/scenes/`, `src/hands/` and `src/creatures/`. Written by
    and steps the table. Your `putBack` returns your slot with your part of that obstacle put back, as the kit says.
 10. `contract.ts` 259 to 270 (`TickEvent`). What the walk gives back for the take and the drawing; you write none.
 
+## Who reports an act
+
+The lead's rulings of Dec 3, 2026, 2:43 AM MT (points 1 to 3, as they stand) and 2:49 AM MT (point 4). The section counts beside the 60 lines of the text above and below.
+
+1. One reporter for each act: the folder that owns the thing the act changes.
+   - A scene's own system reports the acts on its own mechanisms: `cut` (its curtain, its vines), `fit` and `turn` (the disc at its socket), a ring pulled, and the like.
+   - The creatures' systems report the acts on a creature: `hit spider`, `light spider`.
+   - `src/hands/` reports the acts of gripping, for the tools and for anything else a hand carries, the disc included: `take`, `stow`, `hold`, `set down`, `pick up`, `let go`.
+   - Where a hand lets go of a thing inside a scene's reach shape for it (the disc at its socket), the act is the scene's (`fit`), and `src/hands/` reports no `let go` for it.
+2. What each hands over for it, as exports, never as inner files. A scene exports the shapes a hand or a tool can reach, each with the table's `verb` and `thing` (`src/scenes/reach.ts`, the near builder's file). The creatures export the body shapes that can be hit or lit. `src/hands/` exports the shapes of the two hands, of the machete's swing and of the lantern held up, and which hand holds what.
+3. Until `src/hands/` is on `main`, a scene or a creature reads the hands' places and what they grip from the tick (`tick.walker.hands`, `tick.gripped`, `tick.table().tools`), behind one small function of its own, so that the change to the hands' exports is made in one place. An act counts for the hand that holds the tool, whichever hand it is.
+4. `src/hands/` also reports the table's two hand inputs that pass time and lose a thing. The mover gives neither.
+   - `wait`: `tick.act({ verb: 'wait', seconds: tick.world.tickSeconds })`, once at every tick, by one system only, with no
+     thing and no place. It always holds. It counts the seconds a thing set down has lain, up to `messages.dropSeconds`,
+     where its dropped words show; and the seconds a lost thing is gone, up to `messages.returnSeconds`, where the table
+     brings it back to its place and the result's events say so. Two waits in a tick run those clocks twice as fast.
+   - `lose`: `tick.act({ verb: 'lose', thing }, { p })`, once for the thing, at the tick it has come to rest where no hand
+     reaches; `thing` is the tool's id in the table, the point is where it rests. It holds for a thing that is in a hand,
+     rides or lies set down, and is refused for any other. A `set down` in a state the table marks as out of reach
+     loses the thing by itself: report no `lose` after it.
+
+The walk itself reports only the goings that name no thing (point 5) and the danger's row at a set-back (point 9).
+
 ## What a system may call
 
 - `timing.ts`: `spiderDropTicks(world)`, from the walker's return to the spider's next drop; `standingRiseMps(world, room)`
