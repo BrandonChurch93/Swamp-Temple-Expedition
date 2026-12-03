@@ -753,6 +753,11 @@
     "note": "world/ holds the planning data. It changes only by addendum (kit/addenda/). The World Layout is delivered and ruled. For a size or a place, world/layout.json wins over an ESTIMATED size read off a picture (settled, SP4) and over an ESTIMATED size in world/inventory.json. world.layout.differences is the number of lines under differences in world/layout.json. A line there that reads \"look target only for\" a thing means the picture is a target for the look of that thing, and not for where it stands or how large it is. A camera whose match is weak or fails is still the view's camera. A low view is a test view whose camera stands more than 1 m below the walker's eye, which is the floor plus walk.eyeHeightM. Its test still is judged by R1 only, and its unit also has <unit>.walker in views, the walker's still, judged by every other critic. Every other test view is judged by every critic, the raised ones included. No unit is passed on a still alone (the manager's call (Dec 2, 2026)). This project has three low views: roots.test, spider.test and escape.test. In world/layout.json a camera carries the path of its picture's file."
   },
   "walk": {
+    "build": {
+      "note": "The walk's own numbers (src/walk/), each the build's starting number, set in Phase 2 where the kit leaves the number to the builder (addendum 005, rule 23). Each key carries its unit in its name and a note beside it.",
+      "stepRiseM": 0.25,
+      "stepRiseNote": "The highest rise or drop the walker takes in one step, in metres. A floor that stands higher above his feet than this stops him like a wall; a floor that lies lower than this below his feet is left only where its owner marks a fall. The build's starting number: the risers of world/layout.json are 0.2 m, and this stands a little over them."
+    },
     "eyeHeightM": 1.65,
     "bodyWidthM": 0.4,
     "walkSpeedMps": 1.3,

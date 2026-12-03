@@ -2,15 +2,16 @@
 // stepped one tick from the inputs of that tick. No drawing, no clock of the wall, no unseeded chance.
 import { Stream } from '../core/random.ts';
 import type {
-  Ground, HandName, MakeContext, Moving, Pose, PutBackContext, Stepped, System, TickContext, TickEvent, TickInputs, Vec3, WalkerPart, World, WorldState,
+  Floor, Ground, HandName, MakeContext, Moving, Pose, PutBackContext, Shape, Stepped, System, TickContext, TickEvent, TickInputs, Vec3, WalkerPart, World, WorldState,
 } from './contract.ts';
-import { facing, headingOf, inside, quatOfYaw, quatTimes, topOf, turned, yawOf } from './geometry.ts';
+import { bottomOf, facing, gapTo, headingOf, inside, quatOfYaw, quatTimes, topOf, turned, yawOf } from './geometry.ts';
 import type { WalkSources } from './sources.ts';
 import { actsFrom, play, startWalk, step as stepTable } from './step.ts';
 import { allActs, allBeats, allMechanisms, allSetBacks, allStates, buildWalkTable, outlineOf } from './table.ts';
 import type { ActRow, BeatRow, Input, MechanismRow, SetBackRow, StateRow, StepResult, Walker } from './types.ts';
 
-const HANDS: readonly HandName[] = ['main', 'other'];
+/** A hair of a metre, so that a rise of exactly a step is a step whatever the sums of the floats give. */
+const EPS_M = 1e-9;
 
 /** What the walk looks up in the table at a tick, made once a world. */
 interface Index {
@@ -75,6 +76,86 @@ export function floorAt(ground: Pick<Ground, 'floors'>, x: number, z: number): n
     if (top === null || y > top) top = y;
   }
   return top;
+}
+
+/** The body as the moving reads it: half its width, the rise of a step, and how high the head is over the feet. */
+interface Body { halfM: number; riseM: number; headM: number }
+
+/**
+ * Where the walker can stand at a point of the plan, coming from a floor at `fromY`: the highest floor there
+ * that is no more than a step's rise above him. A floor that stands higher than that in the way of his body
+ * stops him like a wall. One that lies more than a step below him is stood on only where it is marked as a
+ * fall. Null where he cannot go.
+ */
+export function standAt(floors: readonly Floor[], x: number, z: number, fromY: number, body: Pick<Body, 'riseM' | 'headM'>): number | null {
+  let best: Floor | null = null;
+  for (const f of floors) {
+    if (!inside(f.shape, x, z)) continue;
+    const y = topOf(f.shape);
+    if (y > fromY + body.riseM + EPS_M) {
+      if (bottomOf(f.shape) < fromY + body.headM) return null;
+      continue;
+    }
+    if (best === null || y > topOf(best.shape)) best = f;
+  }
+  if (best === null) return null;
+  const y = topOf(best.shape);
+  return y < fromY - body.riseM - EPS_M && !best.fall ? null : y;
+}
+
+/** The solid that stops the body on its way from one point of the plan to the next, or null. One he already stands in lets him out. */
+function stopOf(stops: readonly Shape[], from: readonly [number, number], to: readonly [number, number], floorY: number, body: Body): Shape | null {
+  for (const s of stops) {
+    if (topOf(s) <= floorY + body.riseM + EPS_M || bottomOf(s) >= floorY + body.headM) continue;
+    const gap = gapTo(s, to[0], to[1]);
+    if (gap < body.halfM && gap < gapTo(s, from[0], from[1])) return s;
+  }
+  return null;
+}
+
+/** The parts of a move along the two sides of a shape (for a round one: along its rim), each as a move of its own. */
+function along(shape: Shape, from: readonly [number, number], dx: number, dz: number): [number, number][] {
+  if (shape.kind === 'round') {
+    const nx = from[0] - shape.centre[0];
+    const nz = from[1] - shape.centre[2];
+    const n = Math.hypot(nx, nz);
+    if (n === 0) return [];
+    const t = (dx * -nz + dz * nx) / (n * n);
+    return [[-nz * t, nx * t]];
+  }
+  const [lx, lz] = turned(dx, dz, -shape.turnYDeg);
+  return [turned(lx, 0, shape.turnYDeg), turned(0, lz, shape.turnYDeg)];
+}
+
+/**
+ * Where a move takes the body: the whole of it where the way is free; else the longest part of it that is,
+ * along the thing that stopped it or along the sides of the floor he stands on, so that he slides along a
+ * wall and along an edge. Null where no part of it is free.
+ */
+function moved(floors: readonly Floor[], stops: readonly Shape[], from: readonly [number, number], y0: number, dx: number, dz: number, body: Body): { to: [number, number]; y: number } | null {
+  const tryMove = (mx: number, mz: number): { to: [number, number]; y: number; stop: null } | { stop: Shape | null; to: null } => {
+    const to: [number, number] = [from[0] + mx, from[1] + mz];
+    const y = standAt(floors, to[0], to[1], y0, body);
+    if (y === null) return { stop: null, to: null };
+    const stop = stopOf(stops, from, to, y, body);
+    return stop ? { stop, to: null } : { to, y, stop: null };
+  };
+  const whole = tryMove(dx, dz);
+  if (whole.to) return { to: whole.to, y: whole.y };
+  const parts: [number, number][] = [];
+  if (whole.stop) parts.push(...along(whole.stop, from, dx, dz));
+  for (const f of floors) if (inside(f.shape, from[0], from[1])) parts.push(...along(f.shape, from, dx, dz));
+  let best: { to: [number, number]; y: number } | null = null;
+  let bestM = EPS_M;
+  for (const [mx, mz] of parts) {
+    const m = Math.hypot(mx, mz);
+    if (m <= bestM) continue;
+    const r = tryMove(mx, mz);
+    if (!r.to) continue;
+    best = { to: r.to, y: r.y };
+    bestM = m;
+  }
+  return best;
 }
 
 /** The surface of the water at a point of the plan, among the waters given: the highest, or null. */
@@ -145,15 +226,19 @@ export function tableAt(world: World, seed: number, preset: string): Walker {
   return ix.states.get(w.at)?.unit === unit ? w : startWalk(t, seed).walker;
 }
 
-/** Where a preset places the walker: the first point of the path of the preset's unit, or of the route. */
-function rigAt(world: World, preset: string): WalkerPart['rig'] {
-  const areas = world.sources.layout.areas;
+/** Where a preset places the walker: the first point of the path of the preset's unit, or of the route, facing along it. */
+export function presetPlace(sources: WalkSources, preset: string): { p: Vec3; yawDeg: number } {
+  const areas = sources.layout.areas;
   const unit = preset.split('.')[0];
   const area = areas.find((a) => a.unit === unit && a.path.length > 0) ?? areas.find((a) => a.path.length > 0);
   const p = area?.path[0].p ?? [0, 0, 0];
   const next = area?.path[1]?.p;
-  const y = floorAt(world.ground, p[0], p[2]) ?? p[1];
-  return { p: [p[0], y, p[2]], yawDeg: next ? headingOf(next[0] - p[0], next[2] - p[2]) : 0 };
+  return { p: [p[0], p[1], p[2]], yawDeg: next ? headingOf(next[0] - p[0], next[2] - p[2]) : 0 };
+}
+
+function rigAt(world: World, preset: string): WalkerPart['rig'] {
+  const { p, yawDeg } = presetPlace(world.sources, preset);
+  return { p: [p[0], floorAt(world.ground, p[0], p[2]) ?? p[1], p[2]], yawDeg };
 }
 
 /** Makes the whole state: the world's fixed part, a seed and a preset in; the state at tick 0 out. */
@@ -212,30 +297,37 @@ export function stepState(world: World, before: WorldState, inputs: TickInputs):
   const waters = [...world.ground.waters, ...was.flatMap((m) => m.moving.waters)];
   const floors = [...world.ground.floors, ...was.flatMap((m) => m.moving.floors)];
 
-  // 1. The walker turns and moves.
-  const rig: WalkerPart['rig'] = { p: [...before.walker.rig.p], yawDeg: before.walker.rig.yawDeg + inputs.turnDeg };
-  const [hx, hz] = turned(inputs.head.p[0], inputs.head.p[2], rig.yawDeg);
-  const share = Math.min(1, Math.hypot(inputs.move.forward, inputs.move.right));
+  // 1. The walker turns and moves. A turn of the rig is about the body, so that a turn alone moves nobody.
+  const y0 = before.walker.feet[1];
+  const from: [number, number] = [before.walker.feet[0], before.walker.feet[2]];
+  const yawDeg = before.walker.rig.yawDeg + inputs.turnDeg;
+  const [wasX, wasZ] = turned(from[0] - before.walker.rig.p[0], from[1] - before.walker.rig.p[2], inputs.turnDeg);
+  const [hx, hz] = turned(inputs.head.p[0], inputs.head.p[2], yawDeg);
+  // What is asked for: the head's own move inside the rig (a walker in a headset who steps), and the move of the inputs.
+  let dx = hx - wasX;
+  let dz = hz - wasZ;
+  const length = Math.hypot(inputs.move.forward, inputs.move.right);
+  const share = Math.min(1, length);
   let gait: WalkerPart['gait'] = 'still';
   if (share > 0) {
     const wet = before.walker.waterYM !== null;
     gait = wet ? 'wade' : inputs.move.run ? 'run' : 'walk';
     const speed = wet ? cfg.walk.wadeSpeedMps : inputs.move.run ? cfg.walk.runSpeedMps : cfg.walk.walkSpeedMps;
-    const yaw = rig.yawDeg + yawOf(inputs.head.q);
+    const yaw = yawDeg + yawOf(inputs.head.q);
     const [fx, fz] = facing(yaw);
     const [rx, rz] = turned(1, 0, yaw);
-    const length = Math.hypot(inputs.move.forward, inputs.move.right);
     const d = (share * speed * world.tickSeconds) / length;
-    const dx = (fx * inputs.move.forward + rx * inputs.move.right) * d;
-    const dz = (fz * inputs.move.forward + rz * inputs.move.right) * d;
-    // He cannot leave the floors: the whole step, or the part of it along x or along z that stays on one.
-    for (const [mx, mz] of [[dx, dz], [dx, 0], [0, dz]]) {
-      const y = floorAt({ floors }, rig.p[0] + hx + mx, rig.p[2] + hz + mz);
-      if (y === null) continue;
-      rig.p = [rig.p[0] + mx, y, rig.p[2] + mz];
-      break;
-    }
+    dx += (fx * inputs.move.forward + rx * inputs.move.right) * d;
+    dz += (fz * inputs.move.forward + rz * inputs.move.right) * d;
   }
+  // Walls and solid things stop the body; he cannot leave the floors; a rise or a drop over walk.build.stepRiseM
+  // is no step.
+  const stops = [...world.ground.solids.map((x) => x.shape), ...was.flatMap((m) => m.moving.shapes.filter((x) => x.solid).map((x) => x.shape))];
+  const body: Body = { halfM: cfg.walk.bodyWidthM / 2, riseM: cfg.walk.build.stepRiseM, headM: inputs.head.p[1] };
+  const went = dx === 0 && dz === 0 ? null : moved(floors, stops, from, y0, dx, dz, body);
+  const to = went?.to ?? from;
+  const y = went?.y ?? standAt(floors, from[0], from[1], y0, body) ?? y0;
+  const rig: WalkerPart['rig'] = { p: [to[0] - hx, y, to[1] - hz], yawDeg };
   let table = before.walker.table;
   let walker = placed(world, rig, inputs, { gait, flashTicks: Math.max(0, before.walker.flashTicks - 1), table }, waters);
 
@@ -330,13 +422,6 @@ export function stepState(world: World, before: WorldState, inputs: TickInputs):
 
 /** Whether a shape meets the walker's body: round, seen from above, from the floor to the head. */
 export function meetsBody(shape: Parameters<typeof inside>[0], walker: Pick<WalkerPart, 'feet' | 'head'>, halfWidthM: number): boolean {
-  const lowM = shape.kind === 'box' ? shape.centre[1] - shape.size[1] / 2 : shape.centre[1] - shape.heightM / 2;
-  if (topOf(shape) < walker.feet[1] || lowM > walker.head.p[1]) return false;
-  const dx = walker.feet[0] - shape.centre[0];
-  const dz = walker.feet[2] - shape.centre[2];
-  if (shape.kind === 'round') return Math.hypot(dx, dz) <= shape.radiusM + halfWidthM;
-  const [lx, lz] = turned(dx, dz, -shape.turnYDeg);
-  const ex = Math.max(0, Math.abs(lx) - shape.size[0] / 2);
-  const ez = Math.max(0, Math.abs(lz) - shape.size[2] / 2);
-  return Math.hypot(ex, ez) <= halfWidthM;
+  if (topOf(shape) < walker.feet[1] || bottomOf(shape) > walker.head.p[1]) return false;
+  return gapTo(shape, walker.feet[0], walker.feet[2]) <= halfWidthM;
 }

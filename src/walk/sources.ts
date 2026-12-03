@@ -18,10 +18,20 @@ export interface DangerCause { what: string; unit: string; cue: string }
 export interface BigCreature { name: string; unit: string; area: string; does: string[]; hitsToFall: string }
 export interface SmallCreature { name: string; area: string; does: string }
 
+/** The numbers of walk.build in the config: the unit of each is in its name. */
+export interface WalkBuild {
+  stepRiseM: number;
+}
+
 /** The config as the table reads it. */
 export type WalkConfig = ShowcaseConfig & {
   danger: { flashSeconds: number; returnCue: string; causes: DangerCause[] };
-  walk: { eyeHeightM: number; bodyWidthM: number; walkSpeedMps: number; wadeSpeedMps: number; runSpeedMps: number };
+  walk: {
+    eyeHeightM: number; bodyWidthM: number; walkSpeedMps: number; wadeSpeedMps: number; runSpeedMps: number;
+    turn: { snapDegrees: number; smoothDegreesPerSecond: number };
+    /** The walk's own numbers, each the build's starting number (config, walk.build). */
+    build: WalkBuild;
+  };
   clock: { tickHz: number };
   seed: number;
   hands: { items: Record<string, HandsItem> };

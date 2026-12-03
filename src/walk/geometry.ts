@@ -62,3 +62,12 @@ export function inside(s: Shape, x: number, z: number): boolean {
   const [lx, lz] = turned(dx, dz, -s.turnYDeg);
   return Math.abs(lx) <= s.size[0] / 2 && Math.abs(lz) <= s.size[2] / 2;
 }
+
+/** How far a point of the floor plan lies from a shape, seen from above: 0 inside it. */
+export function gapTo(s: Shape, x: number, z: number): number {
+  const dx = x - s.centre[0];
+  const dz = z - s.centre[2];
+  if (s.kind === 'round') return Math.max(0, Math.hypot(dx, dz) - s.radiusM);
+  const [lx, lz] = turned(dx, dz, -s.turnYDeg);
+  return Math.hypot(Math.max(0, Math.abs(lx) - s.size[0] / 2), Math.max(0, Math.abs(lz) - s.size[2] / 2));
+}
