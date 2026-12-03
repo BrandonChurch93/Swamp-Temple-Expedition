@@ -110,9 +110,11 @@ export function escape(b: AreaBuilder): void {
   b.sound(reaches, 'Wave reaches the boat');
   b.sound(scatter, 'Alligators thrash away');
   b.sound(settles, 'Last bubbles');
-  // The beds that the flood starts. Inside they end as the door shuts behind the walker; the rumble ends with the last look back, where the bed of the end starts.
-  for (const name of ['Flood roar', 'Rising water', 'Falling grit']) b.bed(name, take, [squeeze]);
-  b.bed('Collapse rumble', take, [look]);
-  b.bed('After', look, []);
+  // The beds that the flood starts. The sound list gives them to the escape and names no event that ends them: where each ends is a reading.
+  const ends = (reading: string) => ({ point: 'a reading of the table\'s on where a bed of the escape starts and ends, which the lead ruled on Dec 2, 2026, 10:48 PM MT to be marked', ruled: false, reading, where });
+  const indoors = ends('the sound list gives these beds to the escape and names no event that ends them. Their words are of water rushing through stone corridors, of water round the legs and of grit from the ceiling, all of them inside: the table ends them where the round door slams shut behind the walker');
+  for (const name of ['Flood roar', 'Rising water', 'Falling grit']) b.bed(name, take, [squeeze], indoors);
+  b.bed('Collapse rumble', take, [look], ends('the sound list names no event that ends this bed. The temple still sinks once the walker is outside, so the table lets the rumble run on, and ends it at the last look back, where the bed of the end starts'));
+  b.bed('After', look, [], ends(`the sound list has ${b.cueWords('After')}. The table starts it at the act of the last look back, and it runs to the end of the walk`));
   b.wet(heart, farDoor, behindFarDoor, flooded, behindStairTop, roots, behindHallDoor);
 }
