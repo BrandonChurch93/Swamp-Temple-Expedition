@@ -30,6 +30,8 @@ export interface OutsideFacts {
   covers: { min: Triple; max: Triple };
   /** The count of sides of a round stand-in (engine.standInRoundSidesCount). */
   roundSides: number;
+  /** The box that every area of world/layout.json fills: the far trunks stand beyond it. Left out, none stand. */
+  around?: { min: Triple; max: Triple };
   /** The exposure of the area the view stands in (exposure.byArea of the look file). */
   exposure: number;
 }
@@ -497,6 +499,73 @@ export function standInSurfaces(picture: WorldPicture, roundSides: number, wornB
   return { positions: new Float32Array(positions), grains: new Float32Array(grains), runs };
 }
 
+/**
+ * The far trunks of the outside: giant buttressed trunks beyond the box the areas fill, placed by the seed
+ * alone, thicker near than far, never nearer to the box than `nearM`. The fog makes them the flat grey shapes
+ * of the far swamp. Returns the middle of each at the water and its half-width, and the triangles of them all.
+ */
+export function farTrunks(seed: number, around: { min: Triple; max: Triple }, waterY: number, t: LookNumbers['farTrunks']): {
+  trunks: { x: number; z: number; girthM: number }[]; positions: Float32Array;
+} {
+  // A small generator of numbers from the seed (mulberry32): the same seed, the same trunks.
+  let state = (Math.floor(seed) ^ 0x7f4a7c15) >>> 0;
+  const next = (): number => {
+    state = (state + 0x6d2b79f5) >>> 0;
+    let r = Math.imul(state ^ (state >>> 15), 1 | state);
+    r = (r + Math.imul(r ^ (r >>> 7), 61 | r)) ^ r;
+    return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
+  };
+  const trunks: { x: number; z: number; girthM: number }[] = [];
+  const positions: number[] = [];
+  const spanX = around.max[0] - around.min[0] + 2 * t.farM;
+  const spanZ = around.max[2] - around.min[2] + 2 * t.farM;
+  const reach = t.farM - t.nearM;
+  // Each try draws the same count of numbers, whether it is kept or not: a trunk more or less moves no other.
+  for (let tries = 0; trunks.length < t.count && tries < t.count * FAR_TRUNK_TRIES && reach > 0; tries += 1) {
+    const x = around.min[0] - t.farM + next() * spanX;
+    const z = around.min[2] - t.farM + next() * spanZ;
+    const keep = next();
+    const girthM = t.girthM[0] + next() * (t.girthM[1] - t.girthM[0]);
+    const turn = next() * Math.PI * 2;
+    // The distance from the box the areas fill, on the ground.
+    const away = Math.hypot(Math.max(around.min[0] - x, 0, x - around.max[0]), Math.max(around.min[2] - z, 0, z - around.max[2]));
+    if (away < t.nearM + girthM * t.flare || away > t.farM) continue;
+    const thin = (t.farM - away) / reach;
+    if (keep > thin * thin) continue;
+    trunks.push({ x, z, girthM });
+    // The rings of one trunk, from under the water to its top: the wide foot, its narrowing, the trunk, the top.
+    const rings: [number, number][] = [
+      [waterY - t.sinkM, girthM * t.flare * FAR_TRUNK_UNDER],
+      [waterY, girthM * t.flare],
+      [waterY + t.flareHeightM * FAR_TRUNK_KNEE[0], girthM * (1 + (t.flare - 1) * FAR_TRUNK_KNEE[1])],
+      [waterY + t.flareHeightM, girthM],
+      [waterY + t.heightM, girthM * t.topShare01],
+    ];
+    const at = (ring: [number, number], side: number): [number, number, number] => {
+      const a = turn + (side / t.sides) * Math.PI * 2;
+      return [x + Math.cos(a) * ring[1], ring[0], z + Math.sin(a) * ring[1]];
+    };
+    for (let r = 0; r + 1 < rings.length; r += 1) {
+      for (let s = 0; s < t.sides; s += 1) {
+        const a = at(rings[r], s);
+        const b = at(rings[r], s + 1);
+        const c = at(rings[r + 1], s + 1);
+        const d = at(rings[r + 1], s);
+        // Wound so that each face looks outward.
+        positions.push(...a, ...c, ...b, ...a, ...d, ...c);
+      }
+    }
+  }
+  return { trunks, positions: new Float32Array(positions) };
+}
+
+/** How many places are tried for each far trunk before the count is let go: the box and the thinning turn most away. */
+const FAR_TRUNK_TRIES = 200;
+/** The foot of a far trunk under the water, as a share of its width at the water. */
+const FAR_TRUNK_UNDER = 1.15;
+/** The knee of the foot's curve: at this share of the foot's height the trunk still has this share of the foot's extra width. */
+const FAR_TRUNK_KNEE: readonly [number, number] = [0.3, 0.38];
+
 const vec = (t: Triple, by = 1) => new THREE.Vector3(t[0] * by, t[1] * by, t[2] * by);
 const colour = (t: Triple) => new THREE.Color().setRGB(t[0], t[1], t[2], THREE.LinearSRGBColorSpace);
 
@@ -545,6 +614,7 @@ export class OutsideLook implements DrawableScene {
   /** The one light group that is drawn alone, or null for all of them. */
   private alone: string | null = null;
   private triangles = 0;
+  private farTriangles = 0;
 
   constructor(facts: OutsideFacts) {
     this.facts = facts;
@@ -593,6 +663,23 @@ export class OutsideLook implements DrawableScene {
     this.solid.receiveShadow = true;
     this.solid.frustumCulled = false;
     this.world.add(this.solid);
+
+    // The far trunks beyond the areas: they take the light and the fog and stand in the water's mirror; they are
+    // too far to cut the sun for the view, and stay out of its shadow map.
+    if (facts.around && look.farTrunks.count > 0) {
+      const far = farTrunks(facts.seed, facts.around, facts.waterY, look.farTrunks);
+      const shape = new THREE.BufferGeometry();
+      shape.setAttribute('position', new THREE.BufferAttribute(far.positions, 3));
+      shape.computeVertexNormals();
+      const up = new Float32Array(far.positions.length);
+      for (let i = 1; i < up.length; i += 3) up[i] = 1;
+      shape.setAttribute('aLookGrain', new THREE.BufferAttribute(up, 3));
+      const trunks = new THREE.Mesh(shape, this.surface(look.farTrunks.surface));
+      trunks.receiveShadow = true;
+      trunks.frustumCulled = false;
+      this.world.add(trunks);
+      this.farTriangles = far.positions.length / 9;
+    }
 
     // The sky: a dome that also stands in the water's mirror.
     const seen = look.skySeen;
@@ -948,7 +1035,7 @@ export class OutsideLook implements DrawableScene {
   /** What the look is, for info(). */
   describe(): Record<string, unknown> {
     return {
-      name: this.name, standIn: true, seed: this.facts.seed, triangles: this.triangles,
+      name: this.name, standIn: true, seed: this.facts.seed, triangles: this.triangles, farTrunkTriangles: this.farTriangles,
       passesASample: ['mirror', 'world', 'fog and shafts'], shadowMap: this.facts.look.shadow.mapSize, diagnostics: [LIGHT_VIEW],
     };
   }

@@ -13,7 +13,7 @@ import type { FrameRenderer, GradeNumbers, SampleContext } from '../core/rendere
 import type { WorldPicture } from '../core/standins.ts';
 import { configPaths } from './config-paths.ts';
 import { readLook, type Triple } from './look.ts';
-import { Sheets, type SheetLoader } from './maps.ts';
+import { Sheets, pageSheets, type SheetLoader } from './maps.ts';
 import { LIGHT_VIEW, OutsideLook } from './outside.ts';
 
 /** What the page hands the look at its start. */
@@ -97,6 +97,15 @@ function sunOf(layout: unknown): Triple {
 }
 
 /**
+ * The loader of the page the look stands on: tables and sheets from the folder of the page's own address. Null
+ * where it stands on no page (a test, the build).
+ */
+export function sheetsOfThePage(): SheetLoader | null {
+  const page = (globalThis as { location?: { href?: unknown } }).location;
+  return typeof page?.href === 'string' && typeof fetch === 'function' ? pageSheets(new URL('.', page.href).href) : null;
+}
+
+/**
  * The look of the world. `sheetLoader` is how the makers' sheets beside the models are read (./maps.ts); where
  * it is left out, as the page leaves it out today, no sheet is bound and every surface is the look's own made
  * grain: the page must await `settled()` before it draws, and does not yet.
@@ -115,10 +124,13 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = n
   // The sun's shadow map covers every area of the outside.
   const at = (i: number, pick: (...n: number[]) => number, side: 'min' | 'max') => pick(...outsideAreas.map((a) => a.bounds[side][i]));
   const covers: Box = { min: [at(0, Math.min, 'min'), at(1, Math.min, 'min'), at(2, Math.min, 'min')], max: [at(0, Math.max, 'max'), at(1, Math.max, 'max'), at(2, Math.max, 'max')] };
+  // The far trunks stand beyond the box that every area fills, the inside's too.
+  const every = (i: number, pick: (...n: number[]) => number, side: 'min' | 'max') => pick(...areas.map((a) => a.bounds[side][i]));
+  const around: Box = { min: [every(0, Math.min, 'min'), every(1, Math.min, 'min'), every(2, Math.min, 'min')], max: [every(0, Math.max, 'max'), every(1, Math.max, 'max'), every(2, Math.max, 'max')] };
   const directionToSun = sunOf(facts.layout);
   // The groups the outside draws are found by their place in the config's list, as ./look.ts finds them.
   const [sun, sky, , lantern] = groups as string[];
-  const outside = new OutsideLook({ seed, look, groups: { sun, sky, lantern }, directionToSun, waterY: wet.waterY, covers, roundSides, exposure: look.exposure.byArea[wet.id] });
+  const outside = new OutsideLook({ seed, look, groups: { sun, sky, lantern }, directionToSun, waterY: wet.waterY, covers, around, roundSides, exposure: look.exposure.byArea[wet.id] });
   outside.shadowWithSample = true;
   const sheets = sheetLoader ? new Sheets(sheetLoader, look.surfaces.sheets) : null;
 

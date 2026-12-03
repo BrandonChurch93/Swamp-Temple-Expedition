@@ -1,0 +1,1761 @@
+{
+ "made": "2026-12-03T17:16:24.637Z",
+ "code": {
+  "commit": "e0af88663ee293c2754a3e62f3cf68c88b303f75",
+  "commitDirty": true,
+  "config": "3039a0cd46701dbb0ad2ae47d027f9040463d5839b8749cb02619679d81052b4",
+  "layout": "f3d2ae1c8a434e3800b48ea43465bf571aa3e000d3309c4eb6180c9346be5e3b",
+  "inventory": "03a2ea5bc6fa2c2f2db6b4d9678fa3ca787db45f5d0ca63bdcb7be19bfeb0e80"
+ },
+ "versions": {
+  "app": "0.0.0",
+  "three": "0.185.0",
+  "vite": "8.4.1",
+  "typescript": "7.0.2"
+ },
+ "browser": {
+  "build": 1255,
+  "kind": "shell",
+  "version": "159.0.8154.6"
+ },
+ "graphics": {
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "vendor": "Google Inc. (Google)",
+  "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+  "extensionsUsed": [
+   "EXT_color_buffer_float",
+   "EXT_color_buffer_half_float"
+  ],
+  "extensionsRefused": [
+   "WEBGL_clip_cull_distance",
+   "OES_texture_float_linear",
+   "WEBGL_multisampled_render_to_texture",
+   "WEBGL_render_shared_exponent",
+   "OCULUS_multiview"
+  ]
+ },
+ "machine": {
+  "host": "space-sandbox",
+  "platform": "linux 6.1.155",
+  "cpus": 4,
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+  "memoryGb": 8.3,
+  "freeMemoryGb": 6.2,
+  "node": "v20.20.2"
+ },
+ "seed": 1936,
+ "scene": "world",
+ "standIns": [
+  {
+   "part": "alligator.big",
+   "unit": "alligator",
+   "pieces": 10,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "spider.body",
+   "unit": "spider",
+   "pieces": 2,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "spider.fangs",
+   "unit": "spider",
+   "pieces": 2,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "spider.legs",
+   "unit": "spider",
+   "pieces": 16,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "hands.main",
+   "unit": "hands",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "hands.other",
+   "unit": "hands",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "hands.sheath",
+   "unit": "hands",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "hands.machete",
+   "unit": "hands",
+   "pieces": 2,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "hands.beltHook",
+   "unit": "hands",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "hands.postHook",
+   "unit": "hands",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "hands.lantern",
+   "unit": "hands",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "hands.disc",
+   "unit": "hands",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "hands.idol",
+   "unit": "hands",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "boardwalk.swamp-water-boardwalk",
+   "unit": "boardwalk",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "causeway.flight-step-1",
+   "unit": "causeway",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "causeway.flight-step-2",
+   "unit": "causeway",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "causeway.flight-step-3",
+   "unit": "causeway",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "causeway.flight-step-4",
+   "unit": "causeway",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "causeway.flight-step-5",
+   "unit": "causeway",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "causeway.flight-step-6",
+   "unit": "causeway",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "causeway.flight-step-7",
+   "unit": "causeway",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "causeway.flight-step-8",
+   "unit": "causeway",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "causeway.flight-step-9",
+   "unit": "causeway",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "causeway.flight-step-10",
+   "unit": "causeway",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "causeway.swamp-water-causeway-left",
+   "unit": "causeway",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "causeway.swamp-water-causeway-right",
+   "unit": "causeway",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "causeway.bed-beside-the-causeway",
+   "unit": "causeway",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "causeway.flight-side-wall-left",
+   "unit": "causeway",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "causeway.flight-side-wall-right",
+   "unit": "causeway",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "causeway.head-platform-left-wing",
+   "unit": "causeway",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "causeway.head-platform-right-wing",
+   "unit": "causeway",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "causeway.causeway-deck-paved-way",
+   "unit": "causeway",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "causeway.kerb-left",
+   "unit": "causeway",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "causeway.kerb-right",
+   "unit": "causeway",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "causeway.plinth-of-the-near-left-head",
+   "unit": "causeway",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "causeway.plinth-of-the-near-right-head",
+   "unit": "causeway",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "causeway.near-left-head-wrapped-in-roots",
+   "unit": "causeway",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "causeway.near-right-head-flat-disc-and-fringe",
+   "unit": "causeway",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "causeway.plinth-of-the-far-left-head",
+   "unit": "causeway",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "causeway.plinth-of-the-far-right-head",
+   "unit": "causeway",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "causeway.far-left-head-wrapped-in-roots",
+   "unit": "causeway",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "causeway.far-right-head-plain-brow-band",
+   "unit": "causeway",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "causeway.fallen-head-in-the-water-left",
+   "unit": "causeway",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "causeway.fallen-head-in-the-water-right",
+   "unit": "causeway",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "causeway.thick-vines-that-close-the-way",
+   "unit": "causeway",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "crossing.swamp-water-crossing",
+   "unit": "crossing",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "crossing.bed-under-the-crossing",
+   "unit": "crossing",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "crossing.old-post-left-1",
+   "unit": "crossing",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "crossing.old-post-left-2",
+   "unit": "crossing",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "crossing.old-post-left-3",
+   "unit": "crossing",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "crossing.old-post-right-1",
+   "unit": "crossing",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "crossing.old-post-right-2",
+   "unit": "crossing",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "crossing.fallen-head-lying-in-the-water-left-of-the-steps",
+   "unit": "crossing",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "crossing.pale-roots-under-the-surface-on-the-path",
+   "unit": "crossing",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "crossing.sunken-plank-on-the-path",
+   "unit": "crossing",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "crossing.trunk-crossing-left",
+   "unit": "crossing",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "crossing.trunk-crossing-right-1",
+   "unit": "crossing",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "crossing.trunk-crossing-right-2",
+   "unit": "crossing",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "crossing.trunk-crossing-left-far",
+   "unit": "crossing",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "crossing.trunk-crossing-right-far",
+   "unit": "crossing",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "crossing.trunk-behind-the-platform-left",
+   "unit": "crossing",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "crossing.climb",
+   "unit": "crossing",
+   "pieces": 7,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "escape.flat-boat-waiting",
+   "unit": "escape",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "escape.falling-blocks-in-the-hall",
+   "unit": "escape",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "flooded.step-down-1",
+   "unit": "flooded",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "flooded.step-down-2",
+   "unit": "flooded",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "flooded.step-down-3",
+   "unit": "flooded",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "flooded.step-down-4",
+   "unit": "flooded",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "flooded.step-down-5",
+   "unit": "flooded",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "flooded.step-down-6",
+   "unit": "flooded",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "flooded.step-down-7",
+   "unit": "flooded",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "flooded.step-down-8",
+   "unit": "flooded",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "flooded.step-down-9",
+   "unit": "flooded",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "flooded.step-down-10",
+   "unit": "flooded",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "flooded.stair-side-wall-left",
+   "unit": "flooded",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "flooded.stair-side-wall-right",
+   "unit": "flooded",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "flooded.stair-roof",
+   "unit": "flooded",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "flooded.entry-wall-of-the-room-above-the-stair-mouth",
+   "unit": "flooded",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "flooded.entry-wall-left-of-the-stair-mouth",
+   "unit": "flooded",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "flooded.entry-wall-right-of-the-stair-mouth",
+   "unit": "flooded",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "flooded.wading-ledge-landing-at-the-foot-of-the-stair",
+   "unit": "flooded",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "flooded.wading-ledge-along-the-right-wall",
+   "unit": "flooded",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "flooded.wading-ledge-in-front-of-the-back-wall",
+   "unit": "flooded",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "flooded.wading-ledge-back-ledge-widened-at-the-left-end-to-the-side-doorway",
+   "unit": "flooded",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "flooded.floor-of-the-deep-pool-main-part",
+   "unit": "flooded",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "flooded.floor-of-the-deep-pool-far-part",
+   "unit": "flooded",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "flooded.kerb-along-the-landing",
+   "unit": "flooded",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "flooded.kerb-along-the-right-ledge",
+   "unit": "flooded",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "flooded.kerb-along-the-back-ledge",
+   "unit": "flooded",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "flooded.kerb-along-the-widened-left-end-side",
+   "unit": "flooded",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "flooded.kerb-along-the-widened-left-end-front",
+   "unit": "flooded",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "flooded.water-of-the-flooded-room",
+   "unit": "flooded",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "flooded.left-wall-near-part",
+   "unit": "flooded",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "flooded.left-wall-beyond-the-doorway",
+   "unit": "flooded",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "flooded.left-wall-above-the-doorway",
+   "unit": "flooded",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "flooded.right-wall",
+   "unit": "flooded",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "flooded.back-wall-left-of-the-far-door",
+   "unit": "flooded",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "flooded.back-wall-right-of-the-far-door",
+   "unit": "flooded",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "flooded.back-wall-above-the-far-door",
+   "unit": "flooded",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "flooded.far-door-the-block-that-carries-the-middle-head",
+   "unit": "flooded",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "flooded.roof-slabs-main",
+   "unit": "flooded",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "flooded.roof-slabs-back-strip",
+   "unit": "flooded",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "flooded.roof-slabs-back-left-edge",
+   "unit": "flooded",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "flooded.carved-head-on-the-back-wall-left-ring",
+   "unit": "flooded",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "flooded.carved-head-on-the-back-wall-middle-no-ring",
+   "unit": "flooded",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "flooded.carved-head-on-the-back-wall-right-ring",
+   "unit": "flooded",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "flooded.carved-head-on-the-right-wall-far-ring-half-in-the-water",
+   "unit": "flooded",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "flooded.carved-head-on-the-right-wall-near-no-ring",
+   "unit": "flooded",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "flooded.ring-head-under-the-surface-in-the-pool",
+   "unit": "flooded",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "flooded.ring-back-wall-left-head",
+   "unit": "flooded",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "flooded.ring-back-wall-right-head",
+   "unit": "flooded",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "flooded.ring-right-wall-far-head-half-in-the-water",
+   "unit": "flooded",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "flooded.ring-under-the-surface",
+   "unit": "flooded",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "flooded.sunken-head-toppled-wrapped-in-roots",
+   "unit": "flooded",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "flooded.sunken-head-pitted-on-its-side",
+   "unit": "flooded",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "flooded.sunken-boulder-or-broken-piece",
+   "unit": "flooded",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "flooded.sunken-plank",
+   "unit": "flooded",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "flooded.pale-roots-on-the-floor-under-the-water",
+   "unit": "flooded",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "flooded.floor-joined-where-the-layout-lists-none-1",
+   "unit": "flooded",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "flooded.floor-joined-where-the-layout-lists-none-2",
+   "unit": "flooded",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "flooded.floor-joined-where-the-layout-lists-none-3",
+   "unit": "flooded",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "gate.forecourt-paving",
+   "unit": "gate",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "gate.sill-slabs-under-the-door",
+   "unit": "gate",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "gate.water-round-the-forecourt-left",
+   "unit": "gate",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "gate.water-round-the-forecourt-right",
+   "unit": "gate",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "gate.temple-front-base-tier-left",
+   "unit": "gate",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "gate.temple-front-base-tier-right",
+   "unit": "gate",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "gate.temple-front-second-tier-left",
+   "unit": "gate",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "gate.temple-front-second-tier-right",
+   "unit": "gate",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "gate.temple-front-third-tier-left",
+   "unit": "gate",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "gate.temple-front-third-tier-right",
+   "unit": "gate",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "gate.top-blocks-left",
+   "unit": "gate",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "gate.top-blocks-right",
+   "unit": "gate",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "gate.door-jamb-left",
+   "unit": "gate",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "gate.door-jamb-right",
+   "unit": "gate",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "gate.door-lintel",
+   "unit": "gate",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "gate.wall-above-the-lintel",
+   "unit": "gate",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "gate.giant-tree-on-the-roof-front-trunk",
+   "unit": "gate",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "gate.trunk-in-the-fog-left-of-the-front",
+   "unit": "gate",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "gate.trunk-in-the-fog-right-of-the-front",
+   "unit": "gate",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "gate.leafy-vines-and-hanging-roots-over-the-door",
+   "unit": "gate",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "gate.round-stone-door",
+   "unit": "gate",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "heart.step-up-to-the-heart-1",
+   "unit": "heart",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "heart.step-up-to-the-heart-2",
+   "unit": "heart",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "heart.step-up-to-the-heart-3",
+   "unit": "heart",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "heart.step-up-to-the-heart-4",
+   "unit": "heart",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "heart.step-up-to-the-heart-5",
+   "unit": "heart",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "heart.step-up-to-the-heart-6",
+   "unit": "heart",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "heart.passage-wall-left",
+   "unit": "heart",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "heart.passage-wall-right",
+   "unit": "heart",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "heart.passage-roof",
+   "unit": "heart",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "heart.passage-landing",
+   "unit": "heart",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "heart.water-at-the-foot-of-the-steps",
+   "unit": "heart",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "heart.chamber-paving",
+   "unit": "heart",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "heart.chamber-wall-run-1",
+   "unit": "heart",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "heart.chamber-wall-run-2",
+   "unit": "heart",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "heart.chamber-wall-run-3",
+   "unit": "heart",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "heart.chamber-wall-run-4",
+   "unit": "heart",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "heart.chamber-wall-run-5",
+   "unit": "heart",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "heart.chamber-wall-run-6",
+   "unit": "heart",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "heart.chamber-wall-run-7",
+   "unit": "heart",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "heart.chamber-wall-run-8",
+   "unit": "heart",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "heart.chamber-wall-run-9",
+   "unit": "heart",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "heart.chamber-wall-run-10",
+   "unit": "heart",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "heart.chamber-wall-run-11",
+   "unit": "heart",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "heart.chamber-wall-run-12",
+   "unit": "heart",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "heart.chamber-wall-run-13",
+   "unit": "heart",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "heart.chamber-wall-run-14",
+   "unit": "heart",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "heart.chamber-wall-run-15",
+   "unit": "heart",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "heart.fluted-pier-near-left",
+   "unit": "heart",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "heart.pier-with-roots-near-right",
+   "unit": "heart",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "heart.giant-tree-of-the-heart-root-flare",
+   "unit": "heart",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "heart.giant-tree-of-the-heart-trunk",
+   "unit": "heart",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "heart.altar-under-the-tree",
+   "unit": "heart",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "heart.roots-round-the-idol",
+   "unit": "heart",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "heart.thick-root-across-the-altar-front",
+   "unit": "heart",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "heart.stepping-slabs-in-front-of-the-altar",
+   "unit": "heart",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "heart.puddle-in-front-of-the-altar",
+   "unit": "heart",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "heart.fallen-slab-carved-with-ripple-rings-near-left",
+   "unit": "heart",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "heart.fallen-fragment-carved-with-ripple-rings-near-right",
+   "unit": "heart",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "landing.swamp-water-landing",
+   "unit": "landing",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "landing.bed-under-the-landing",
+   "unit": "landing",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "landing.landing-platform-of-the-dock",
+   "unit": "landing",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "landing.boardwalk-first-run-from-the-platform",
+   "unit": "landing",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "landing.sunken-plank-beside-the-dock",
+   "unit": "landing",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "landing.pale-roots-under-the-surface-beside-the-dock",
+   "unit": "landing",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "landing.near-mooring-post-machete-stuck-in-its-top-iron-hook-with-the-lantern",
+   "unit": "landing",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "landing.dock-post-far-right",
+   "unit": "landing",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "landing.dock-post-leaning-left",
+   "unit": "landing",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "landing.dock-post-far-left",
+   "unit": "landing",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "landing.dock-post-centre-far",
+   "unit": "landing",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "landing.dock-post-right-far",
+   "unit": "landing",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "landing.boardwalk-post",
+   "unit": "landing",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "landing.giant-trunk-beside-the-dock-left-of-the-boardwalk",
+   "unit": "landing",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "landing.trunk-left",
+   "unit": "landing",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "landing.trunk-right-of-the-boardwalk",
+   "unit": "landing",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "landing.trunk-far-right",
+   "unit": "landing",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "landing.trunk-right-near",
+   "unit": "landing",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "landing.trunk-far-left",
+   "unit": "landing",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "landing.trunk-left-far",
+   "unit": "landing",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "landing.step-off",
+   "unit": "landing",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "landing.flat-boat",
+   "unit": "landing",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "logrun.floor-slabs",
+   "unit": "logrun",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "logrun.left-wall",
+   "unit": "logrun",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "logrun.right-wall",
+   "unit": "logrun",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "logrun.roof-slabs-near",
+   "unit": "logrun",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "logrun.roof-slabs-far",
+   "unit": "logrun",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "logrun.wall-pier-left",
+   "unit": "logrun",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "logrun.wall-pier-right",
+   "unit": "logrun",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "logrun.beam-between-the-piers",
+   "unit": "logrun",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "logrun.spiked-log-1",
+   "unit": "logrun",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "logrun.spiked-log-2",
+   "unit": "logrun",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "logrun.spiked-log-3",
+   "unit": "logrun",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "roots.floor-slabs",
+   "unit": "roots",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "roots.left-wall",
+   "unit": "roots",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "roots.right-wall-lower",
+   "unit": "roots",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "roots.right-wall-upper-near",
+   "unit": "roots",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "roots.right-wall-upper-far",
+   "unit": "roots",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "roots.stepped-vault-course-1-left",
+   "unit": "roots",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "roots.stepped-vault-course-1-right",
+   "unit": "roots",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "roots.stepped-vault-course-2-left",
+   "unit": "roots",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "roots.stepped-vault-course-2-right",
+   "unit": "roots",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "roots.stepped-vault-course-3-left",
+   "unit": "roots",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "roots.stepped-vault-course-3-right",
+   "unit": "roots",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "roots.vault-crown-entry-end",
+   "unit": "roots",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "roots.vault-crown-middle",
+   "unit": "roots",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "roots.far-wall-left-of-the-way-on",
+   "unit": "roots",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "roots.far-wall-right-of-the-way-on",
+   "unit": "roots",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "roots.far-wall-above-the-way-on",
+   "unit": "roots",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "roots.entry-wall-left-of-the-way-in",
+   "unit": "roots",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "roots.entry-wall-right-of-the-way-in",
+   "unit": "roots",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "roots.entry-wall-above-the-way-in",
+   "unit": "roots",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "roots.square-pier-left-1",
+   "unit": "roots",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "roots.square-pier-left-2",
+   "unit": "roots",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "roots.square-pier-left-3",
+   "unit": "roots",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "roots.square-pier-right-1",
+   "unit": "roots",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "roots.square-pier-right-2",
+   "unit": "roots",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "roots.square-pier-right-3",
+   "unit": "roots",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "roots.hanging-roots-thick-near-left",
+   "unit": "roots",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "roots.hanging-roots-thin-across-the-hall",
+   "unit": "roots",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "roots.hanging-roots-thick-right-over-the-murals",
+   "unit": "roots",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "roots.murals-on-the-right-wall",
+   "unit": "roots",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "roots.roots-sprawling-over-the-floor-on-the-path",
+   "unit": "roots",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "roots.webs-across-the-far-end",
+   "unit": "roots",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "roots.web-sheets-on-the-left-wall",
+   "unit": "roots",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "roots.stand-in-to-the-wall-webs-across-the-far-end-as-far-as-left-wall",
+   "unit": "roots",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "roots.stand-in-to-the-wall-webs-across-the-far-end-as-far-as-right-wall-lower",
+   "unit": "roots",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "sideroom.side-passage-step-up-1",
+   "unit": "sideroom",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "sideroom.side-passage-step-up-2",
+   "unit": "sideroom",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "sideroom.side-passage-step-up-3",
+   "unit": "sideroom",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "sideroom.side-passage-step-up-4",
+   "unit": "sideroom",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "sideroom.side-passage-step-up-5",
+   "unit": "sideroom",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "sideroom.side-passage-step-up-6",
+   "unit": "sideroom",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "sideroom.side-passage-floor-wet-end",
+   "unit": "sideroom",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "sideroom.side-passage-landing",
+   "unit": "sideroom",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "sideroom.side-passage-wall-north",
+   "unit": "sideroom",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "sideroom.side-passage-wall-south",
+   "unit": "sideroom",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "sideroom.side-passage-roof",
+   "unit": "sideroom",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "sideroom.water-in-the-side-passage",
+   "unit": "sideroom",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "sideroom.cell-floor",
+   "unit": "sideroom",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "sideroom.cell-back-wall",
+   "unit": "sideroom",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "sideroom.cell-wall-left-of-the-camera",
+   "unit": "sideroom",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "sideroom.cell-wall-right-of-the-camera",
+   "unit": "sideroom",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "sideroom.jamb-left-of-the-camera",
+   "unit": "sideroom",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "sideroom.jamb-right-of-the-camera",
+   "unit": "sideroom",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "sideroom.cell-roof-main",
+   "unit": "sideroom",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "sideroom.cell-roof-edge",
+   "unit": "sideroom",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "sideroom.skeleton-sitting-against-the-back-wall",
+   "unit": "sideroom",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "sideroom.bedroll",
+   "unit": "sideroom",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "sideroom.raised-slab",
+   "unit": "sideroom",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "sideroom.journal-on-the-raised-slab",
+   "unit": "sideroom",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "sideroom.rusted-lantern-on-its-side",
+   "unit": "sideroom",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "sideroom.cans-mug-and-candle-stub",
+   "unit": "sideroom",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  }
+ ],
+ "what": "one still of the world, the walker at a preset",
+ "file": "out/work/look/h32.png",
+ "sha256": "3ff133af3ced3ed9198823c86374e7041f6590d967ef0b0d04890ee1d4d5667c",
+ "pixelSha256": "8dad493db5ce98ed071cf503520f38cb98da46e1c01d03ea17e88e4e9476547f",
+ "width": 1280,
+ "height": 720,
+ "tier": "preview",
+ "diagnostic": null,
+ "seconds": 30.472,
+ "loadSeconds": 2.19,
+ "drawn": {
+  "kind": "frame",
+  "index": 0,
+  "tick": 0,
+  "take": "1598320363e0d184180aa51db6a72a61c32668f925a02addde32ae02a90570e4",
+  "seconds": 0,
+  "width": 1280,
+  "height": 720,
+  "format": "1280x720",
+  "tier": "preview",
+  "samples": 4,
+  "diagnostic": null,
+  "seed": 1936,
+  "preset": "boardwalk",
+  "scene": "world",
+  "standIn": true,
+  "drawCalls": 211,
+  "triangles": 2984586
+ },
+ "take": {
+  "id": "1598320363e0d184180aa51db6a72a61c32668f925a02addde32ae02a90570e4",
+  "preset": "boardwalk",
+  "presetBuilt": true,
+  "presetLacks": null,
+  "seed": 1936,
+  "inputs": 0,
+  "inputsHandled": 0,
+  "frames": 1,
+  "standIn": true,
+  "scene": "world"
+ },
+ "drawnBy": {
+  "commit": "e0af88663ee293c2754a3e62f3cf68c88b303f75",
+  "changed": true,
+  "tools": {
+   "files": 62,
+   "sha256": "2e1c439860de858686964700e1b27f3121c82094d0af47f0d58df42e1c05d98c"
+  }
+ },
+ "world": {
+  "address": {
+   "scene": "world",
+   "preset": "boardwalk"
+  },
+  "preset": "boardwalk",
+  "presetBuilt": true,
+  "drawings": [
+   "alligator",
+   "spider",
+   "hands",
+   "boardwalk",
+   "causeway",
+   "crossing",
+   "escape",
+   "flooded",
+   "gate",
+   "heart",
+   "landing",
+   "logrun",
+   "roots",
+   "sideroom"
+  ]
+ }
+}

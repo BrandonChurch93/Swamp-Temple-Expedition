@@ -32,6 +32,8 @@ export interface LookNumbers {
   shadow: { mapSize: number; bias: number; normalBias: number; marginM: number; fogBias: number; sunDistanceM: number };
   /** What stands around a surface and comes back from it where it is wet, metal or glass. */
   surround: { strength: number; aboveColour: Triple; belowColour: Triple; bankUp01: number; awayShare01: number; sidePx: number };
+  /** The far trunks beyond the areas: how many, how far, how thick, how high, and the surface they wear. */
+  farTrunks: { count: number; nearM: number; farM: number; girthM: readonly [number, number]; heightM: number; flare: number; flareHeightM: number; sinkM: number; topShare01: number; sides: number; surface: string };
   skySeen: { horizonColour: Triple; zenithColour: Triple; zenithAtUp01: number; strength: number; sunGlow: readonly number[]; domeRadiusM: number; domeSides: number };
   water: {
     deepColour: Triple; fresnelFloor01: number; fresnelPower: number; mirrorScale01: number; mirrorKeepUnderM: number;
@@ -164,6 +166,7 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
   const seen = top.child('sky');
   const water = top.child('water');
   const surround = top.child('surround');
+  const far = top.child('farTrunks');
   const dust = top.child('dust');
   const standIn = top.child('standIn');
   const lens = top.child('lens');
@@ -204,6 +207,10 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
     surround: {
       strength: surround.number('strength'), aboveColour: surround.triple('aboveColour'), belowColour: surround.triple('belowColour'),
       bankUp01: surround.number('bankUp01'), awayShare01: surround.number('awayShare01'), sidePx: whole(surround, 'sidePx', 8),
+    },
+    farTrunks: {
+      count: whole(far, 'count', 0), nearM: far.number('nearM'), farM: far.number('farM'), girthM: far.pair('girthM'), heightM: far.number('heightM'), flare: far.number('flare'),
+      flareHeightM: far.number('flareHeightM'), sinkM: far.number('sinkM'), topShare01: far.number('topShare01'), sides: whole(far, 'sides', 3), surface: far.text('surface'),
     },
     skySeen: {
       horizonColour: seen.triple('horizonColour'), zenithColour: seen.triple('zenithColour'), zenithAtUp01: seen.number('zenithAtUp01'),

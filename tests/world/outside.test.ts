@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest';
 import * as THREE from 'three';
 import { readRawConfig } from '../../src/core/config-facts.ts';
 import { readLook } from '../../src/world/look.ts';
-import { fogBankColour, noiseCube, ripples, sunFrame, surroundColour, surroundPicture } from '../../src/world/outside.ts';
+import { farTrunks, fogBankColour, noiseCube, ripples, sunFrame, surroundColour, surroundPicture } from '../../src/world/outside.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const config = readRawConfig(root) as { seed: number; look: { file: string; lightGroups: string[] }; world: { layout: { path: string } } };
@@ -119,5 +119,62 @@ describe('the surroundings that a wet, metal or glass surface mirrors', () => {
     const near = (a: number[], b: readonly number[]) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
     expect(near(at(middle, 0), s.belowColour)).toBeLessThan(near(at(middle, 0), s.aboveColour));
     expect(near(at(middle, p.height - 1), s.aboveColour)).toBeLessThan(near(at(middle, p.height - 1), s.belowColour));
+  });
+});
+
+describe('the far trunks of the outside', () => {
+  const around = {
+    min: [0, 1, 2].map((i) => Math.min(...layout.areas.map((a) => a.bounds.min[i]))) as [number, number, number],
+    max: [0, 1, 2].map((i) => Math.max(...layout.areas.map((a) => a.bounds.max[i]))) as [number, number, number],
+  };
+  const t = look.farTrunks;
+  const waterY = 0.5;
+  const away = (x: number, z: number) => Math.hypot(Math.max(around.min[0] - x, 0, x - around.max[0]), Math.max(around.min[2] - z, 0, z - around.max[2]));
+
+  it('stand by the seed alone, as many as the look file says, each beyond the box the areas fill by its foot and nearM, none past farM', () => {
+    const far = farTrunks(config.seed, around, waterY, t);
+    expect(far.trunks).toHaveLength(t.count);
+    expect(farTrunks(config.seed, around, waterY, t)).toEqual(far);
+    expect(farTrunks(config.seed + 1, around, waterY, t).trunks).not.toEqual(far.trunks);
+    for (const trunk of far.trunks) {
+      expect(trunk.girthM).toBeGreaterThanOrEqual(t.girthM[0]);
+      expect(trunk.girthM).toBeLessThanOrEqual(t.girthM[1]);
+      // No part of a trunk's foot reaches into the box, or nearer to it than nearM: nobody walks into one.
+      expect(away(trunk.x, trunk.z) - trunk.girthM * t.flare).toBeGreaterThanOrEqual(t.nearM - 1e-9);
+      expect(away(trunk.x, trunk.z)).toBeLessThanOrEqual(t.farM);
+    }
+    // Thicker near than far: more of them stand in the nearer half of the way out than in the farther.
+    const half = (t.nearM + t.farM) / 2;
+    const near = far.trunks.filter((trunk) => away(trunk.x, trunk.z) < half).length;
+    expect(near).toBeGreaterThan(t.count - near);
+  });
+
+  it('are closed tubes of triangles from under the water to their height, the foot wider than the trunk, every corner outside the box', () => {
+    const far = farTrunks(config.seed, around, waterY, t);
+    const ringsOfATrunk = 4;
+    expect(far.positions.length).toBe(t.count * ringsOfATrunk * t.sides * 2 * 9);
+    let low = Infinity;
+    let high = -Infinity;
+    let widestAtWater = 0;
+    let widestAtTop = 0;
+    const first = far.trunks[0];
+    const own = ringsOfATrunk * t.sides * 2 * 9;
+    for (let i = 0; i < far.positions.length; i += 3) {
+      const [x, y, z] = [far.positions[i], far.positions[i + 1], far.positions[i + 2]];
+      low = Math.min(low, y);
+      high = Math.max(high, y);
+      expect(away(x, z)).toBeGreaterThan(0);
+      if (i < own) {
+        const wide = Math.hypot(x - first.x, z - first.z);
+        if (Math.abs(y - waterY) < 1e-6) widestAtWater = Math.max(widestAtWater, wide);
+        if (Math.abs(y - (waterY + t.heightM)) < 1e-4) widestAtTop = Math.max(widestAtTop, wide);
+      }
+    }
+    expect(low).toBeCloseTo(waterY - t.sinkM, 5);
+    expect(high).toBeCloseTo(waterY + t.heightM, 4);
+    expect(widestAtWater).toBeCloseTo(first.girthM * t.flare, 4);
+    expect(widestAtTop).toBeCloseTo(first.girthM * t.topShare01, 4);
+    // None where the count is 0.
+    expect(farTrunks(config.seed, around, waterY, { ...t, count: 0 }).positions).toHaveLength(0);
   });
 });
