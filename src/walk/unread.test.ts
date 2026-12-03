@@ -30,8 +30,6 @@ const UNREAD: Record<string, string> = {
   'WalkTable.last': 'perform',
   'AreaRows.optional': 'perform',
   'BeatRow.words': 'creatures',
-  // The start's cues: the landing's scene sets them off at the bow, as the walk begins (timing.ts, beginsWalk).
-  'WalkTable.start': 'scenes',
   // The cues that no act carries: the beds, and those no event sets off.
   'WalkTable.beds': 'sound',
   'BedRow.starts': 'sound',

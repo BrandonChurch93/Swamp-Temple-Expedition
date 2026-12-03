@@ -25,6 +25,8 @@ export interface Message {
   thing: string;
   text: string;
   floats: WordsWhere;
+  /** The height of a capital of the line, in metres: the engine's, or less for the words beside a thing nearer than reading distance. */
+  letterHeightM: number;
   /** The middle of the line; null while the message has no place (its thing is not there to point at). */
   at: Vec3 | null;
   showing: boolean;
@@ -42,8 +44,8 @@ const withWalker = (place: ToolPlace): boolean => place === 'hand' || place === 
  * (src/core/words-length.ts, which reads a table of the font's widths and no font reader, so the world's part of
  * the page stays free of one).
  */
-export function lineLengthM(world: World, text: string): number {
-  return engineLineLengthM(text, letterHeightOf(world));
+export function lineLengthM(world: World, text: string, letterM: number = letterHeightOf(world)): number {
+  return engineLineLengthM(text, letterM);
 }
 
 /**
@@ -64,13 +66,13 @@ export function shutWay(world: World): { from: string; wants: string[] } | null 
 }
 
 /** The points of a line of words that are held in sight: its two ends, its middle, and as many between as the line has letter heights. */
-export function linePoints(world: World, at: Vec3, eyes: Vec3, text: string): Vec3[] {
-  const half = lineLengthM(world, text) / 2;
+export function linePoints(world: World, at: Vec3, eyes: Vec3, text: string, letterM: number = letterHeightOf(world)): Vec3[] {
+  const half = lineLengthM(world, text, letterM) / 2;
   const [dx, dz] = [at[0] - eyes[0], at[2] - eyes[2]];
   const far = Math.hypot(dx, dz);
   // The engine turns the line to the eyes about its middle: it lies across the way the eyes look at it.
   const across = far > 0 ? [-dz / far, dx / far] : [1, 0];
-  const steps = Math.max(1, Math.ceil(half / letterHeightOf(world)));
+  const steps = Math.max(1, Math.ceil(half / letterM));
   return Array.from({ length: 2 * steps + 1 }, (_, i): Vec3 => { const out = ((i - steps) / steps) * half; return [at[0] + across[0] * out, at[1], at[2] + across[1] * out]; });
 }
 
@@ -82,6 +84,11 @@ export function linePoints(world: World, at: Vec3, eyes: Vec3, text: string): Ve
  * with him: it is never nearer to him than the thing is, so that he never walks through it, and it stays on
  * the one side of the thing as he sees it.
  *
+ * Nearer to his eyes than messages.readDistanceM the line grows no larger in his view than it stands at that
+ * distance (the lead's ruling of Dec 3, 2026, 5:30 AM MT, point 1): the height of its letters, and with it
+ * its length, falls with its distance from his eyes, and its near end stays hands.build.wordsBesideM clear of
+ * the thing. So the line draws in to its thing as he comes near, and follows no walker who passes the thing.
+ *
  * The side is settled once, from the layout, at the place where he reads the words (./sight.ts, readPlace:
  * messages.readDistanceM before the thing on the way in), by this rule, in this order: the side on which fewer
  * points of the line have a solid of the area or a thing that waits standing before them; then the side
@@ -90,9 +97,31 @@ export function linePoints(world: World, at: Vec3, eyes: Vec3, text: string): Ve
  * as long as he is far enough from the thing for the view to hold both side by side);
  * then the side farther from the other things to take; then the walker's right.
  */
-export function takeAt(world: World, tool: ToolRow, text: string, waiting: readonly ToolRow[], eyes: Vec3): Vec3 {
+export function takeWords(world: World, tool: ToolRow, text: string, waiting: readonly ToolRow[], eyes: Vec3): { at: Vec3; letterHeightM: number } {
   const b = besideOf(world, tool, text, waiting);
-  return besideAt(b.grip, b.outM * b.side, eyes);
+  const share = shareAt(b, world.table.numbers.readDistanceM, eyes);
+  return { at: besideAt(b.grip, (b.clearM + share * b.halfM) * b.side, eyes), letterHeightM: share * letterHeightOf(world) };
+}
+
+/** The middle of the line of `takeWords`. */
+export function takeAt(world: World, tool: ToolRow, text: string, waiting: readonly ToolRow[], eyes: Vec3): Vec3 {
+  return takeWords(world, tool, text, waiting, eyes).at;
+}
+
+/**
+ * The share of the engine's letter height a line beside a thing has for these eyes: 1 where its middle is
+ * `readM` or more from the eyes; nearer, the share at which the middle's distance from the eyes is that share
+ * of `readM`, so that a letter is as large in the view as at `readM`. The middle lies `clearM` and half the
+ * line's own length across the sight of the thing, so its distance hangs on the share: with R the way from the
+ * eyes to the grip, (share * readM)^2 = R^2 + (clearM + share * halfM)^2, solved here for the share.
+ */
+function shareAt(b: Beside, readM: number, eyes: Vec3): number {
+  const r2 = (b.grip[0] - eyes[0]) ** 2 + (b.grip[1] - eyes[1]) ** 2 + (b.grip[2] - eyes[2]) ** 2;
+  const room = readM * readM - b.halfM * b.halfM;
+  // A line longer than twice the reading distance has no such share: it keeps the engine's height.
+  if (room <= 0) return 1;
+  const share = (b.clearM * b.halfM + Math.sqrt(b.clearM * b.clearM * b.halfM * b.halfM + room * (r2 + b.clearM * b.clearM))) / room;
+  return Math.min(1, share);
 }
 
 /** The middle of a line that lies `outM` to the right (to the left where it is less than nothing) of a thing as seen from the eyes. */
@@ -104,7 +133,8 @@ function besideAt(grip: Vec3, outM: number, eyes: Vec3): Vec3 {
 }
 
 /** What of a line beside a thing hangs on the layout, the config and the words alone: worked out once for a world's sources and kept. */
-interface Beside { grip: Vec3; outM: number; side: 1 | -1 }
+/** `clearM` is from the grip to the near end of the line, `halfM` half the line's length at the engine's letter height. */
+interface Beside { grip: Vec3; clearM: number; halfM: number; side: 1 | -1 }
 
 const besides = new WeakMap<object, Map<string, Beside>>();
 
@@ -117,7 +147,9 @@ function besideOf(world: World, tool: ToolRow, text: string, waiting: readonly T
   const n = buildOf(world);
   const grip = gripPoint(world, tool, foundPose(world, tool));
   const { eyes, ahead } = readPlace(world, tool);
-  const outM = foundRound(world, tool).radiusM + n.wordsBesideM + lineLengthM(world, text) / 2;
+  const clearM = foundRound(world, tool).radiusM + n.wordsBesideM;
+  const halfM = lineLengthM(world, text) / 2;
+  const outM = clearM + halfM;
   const others = waiting.filter((t) => t.id !== tool.id).map((t) => foundPose(world, t).p);
   const sides = ([1, -1] as const).map((side) => {
     const at = besideAt(grip, outM * side, eyes);
@@ -132,7 +164,7 @@ function besideOf(world: World, tool: ToolRow, text: string, waiting: readonly T
   });
   const [right, left] = sides;
   const takesLeft = left.hidden !== right.hidden ? left.hidden < right.hidden : left.ahead !== right.ahead ? left.ahead > right.ahead : left.clear > right.clear;
-  const made: Beside = { grip, outM, side: takesLeft ? left.side : right.side };
+  const made: Beside = { grip, clearM, halfM, side: takesLeft ? left.side : right.side };
   kept.set(key, made);
   return made;
 }
@@ -172,11 +204,12 @@ export function wordsOf(world: World, table: Walker, things: Record<string, Thin
     const missing = atShut && (shut as { wants: string[] }).wants.includes(tool.id) && !withWalker(place);
     const text = textOf(world, tool.id, row.kind);
     if (text === null) continue;
-    const base = { row: row.id, thing: tool.id, text };
+    const base = { row: row.id, thing: tool.id, text, letterHeightM: letterHeightOf(world) };
 
     if (row.kind === 'take') {
       const shows = place === 'found';
-      messages.push({ ...base, id: row.id, floats: 'beside', at: takeAt(world, tool, text, waiting, eyes), showing: shows, why: shows ? `the ${tool.name} waits to be taken` : `the ${tool.name} is taken` });
+      const words = takeWords(world, tool, text, waiting, eyes);
+      messages.push({ ...base, id: row.id, floats: 'beside', at: words.at, letterHeightM: words.letterHeightM, showing: shows, why: shows ? `the ${tool.name} waits to be taken` : `the ${tool.name} is taken` });
     } else if (row.kind === 'dropped') {
       const lies = place === 'down' && thing?.pose ? thing.pose : null;
       const count = lies !== null && showing.includes(row.id);
@@ -207,5 +240,72 @@ export function wordsOf(world: World, table: Walker, things: Record<string, Thin
       messages.push({ ...base, id: row.id, floats: 'shut way', at, showing: shows, why: shows ? `the way forward is shut: the ${tool.name} was never taken` : 'the walker is not at the shut way forward without it' });
     }
   }
-  return { messages, far };
+  return { messages: liftedApart(world, messages, eyes), far };
+}
+
+/** How two lines of words stand to each other in a walker's view, measured across his sight at the nearer of the two. */
+export interface LinesApart { nearer: Message; farther: Message; acrossM: number; upM: number; sideBySideM: number }
+
+/**
+ * Two lines as a walker sees them from `eyes`: the farther one is brought along his sight of it to the distance
+ * of the nearer one; `acrossM` is then how far its middle stands from the nearer line's middle on the plan,
+ * `upM` how far above it (below: less than 0), and `sideBySideM` half the length of the one plus half the
+ * length of the other as it is seen there. Lines whose middles are less than `sideBySideM` apart on the plan
+ * stand one over the other in his view.
+ */
+export function linesApart(world: World, a: Message, b: Message, eyes: Vec3): LinesApart {
+  const far = (m: Message): number => Math.hypot((m.at as Vec3)[0] - eyes[0], (m.at as Vec3)[1] - eyes[1], (m.at as Vec3)[2] - eyes[2]);
+  const [nearer, farther] = far(a) <= far(b) ? [a, b] : [b, a];
+  const [n, f] = [nearer.at as Vec3, farther.at as Vec3];
+  const scale = far(farther) > 0 ? far(nearer) / far(farther) : 1;
+  const seen: Vec3 = [eyes[0] + (f[0] - eyes[0]) * scale, eyes[1] + (f[1] - eyes[1]) * scale, eyes[2] + (f[2] - eyes[2]) * scale];
+  return {
+    nearer, farther, acrossM: Math.hypot(seen[0] - n[0], seen[2] - n[2]), upM: seen[1] - n[1],
+    sideBySideM: lineLengthM(world, nearer.text, nearer.letterHeightM) / 2 + (lineLengthM(world, farther.text, farther.letterHeightM) / 2) * scale,
+  };
+}
+
+/** Whether a line stands at its thing: beside it while it waits, or above it where it lies. The lines at reading distance are stacked where they are placed. */
+const atItsThing = (m: Message): boolean => m.showing && m.at !== null && (m.floats === 'beside' || m.floats === 'above');
+
+/**
+ * The lines of two things near each other in one view (the lead's ruling of Dec 3, 2026, 5:44 AM MT, point 1):
+ * where the lines of two things would stand one over the other in his view nearer than a letter's height plus
+ * hands.build.wordsLineGapM, measured across his sight at the nearer line, the line of the thing farther from
+ * his eyes is lifted straight up until it stands that far above the nearer one, as the lines at the shut way
+ * are stacked. Only the lines that stand at their thing are lifted, and only against each other.
+ */
+function liftedApart(world: World, messages: readonly Message[], eyes: Vec3): Message[] {
+  const gapM = letterHeightOf(world) + buildOf(world).wordsLineGapM;
+  const far = (m: Message): number => Math.hypot((m.at as Vec3)[0] - eyes[0], (m.at as Vec3)[1] - eyes[1], (m.at as Vec3)[2] - eyes[2]);
+  const out = [...messages];
+  // From the nearest line outward: each is lifted clear of every nearer line of another thing.
+  const order = out.map((m, i) => i).filter((i) => atItsThing(out[i])).sort((i, j) => far(out[i]) - far(out[j]) || i - j);
+  const placed: Message[] = [];
+  for (const i of order) {
+    let line = out[i];
+    for (let pass = 0; pass <= placed.length; pass += 1) {
+      let lifted = false;
+      for (const nearer of placed) {
+        if (nearer.thing === line.thing) continue;
+        const apart = linesApart(world, nearer, line, eyes);
+        if (apart.farther !== line || apart.acrossM >= apart.sideBySideM || Math.abs(apart.upM) >= gapM) continue;
+        // The height at which, brought to the nearer line's distance, it stands a line's step above the nearer one.
+        const at = line.at as Vec3;
+        const onPlanM = Math.hypot(at[0] - eyes[0], at[2] - eyes[2]);
+        const wanted = (nearer.at as Vec3)[1] + gapM - eyes[1];
+        const room = far(nearer) ** 2 - wanted ** 2;
+        // Straight over or under his eyes, or steeper than his sight can be brought: no lift sets it apart, it stays.
+        if (onPlanM <= 0 || room <= 0) continue;
+        const y = eyes[1] + (wanted * onPlanM) / Math.sqrt(room);
+        if (y <= at[1]) continue;
+        line = { ...line, at: [at[0], y, at[2]] };
+        lifted = true;
+      }
+      if (!lifted) break;
+    }
+    out[i] = line;
+    placed.push(line);
+  }
+  return out;
 }

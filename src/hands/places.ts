@@ -88,6 +88,28 @@ export function foundPose(world: World, tool: ToolRow): Pose {
   return { p: c, q: solid.turn_y_deg === undefined ? NO_TURN : quatOfYaw(solid.turn_y_deg) };
 }
 
+/** The hook a thing hangs on where it waits: a box, its middle, its size across, up and out from its solid, and its turn about y. */
+export interface PostHook { centre: Vec3; size: Vec3; turnYDeg: number }
+
+/**
+ * The hook on the solid of a thing that waits hung at its side (hands.build.foundAt, `hook`), or null for a
+ * thing that waits otherwise. It reaches out from the side of the solid toward the nearest point of the path,
+ * hands.build.postHookM long, and its underside is where the top of the thing hangs: the thing's ring hangs on
+ * it. A stand-in: the landing's builder sets the hook's size when the landing is built.
+ */
+export function postHook(world: World, tool: ToolRow): PostHook | null {
+  const n = buildOf(world);
+  const at = solidOf(world, tool);
+  if (n.foundAt[tool.id] !== 'hook' || !at) return null;
+  const size = at.solid.size ?? [0, 0, 0];
+  const hung = foundPose(world, tool);
+  const turnYDeg = yawOf(hung.q);
+  const [fx, fz] = facing(turnYDeg);
+  const out = Math.max(size[0], size[2]) / 2 + n.postHookM[2] / 2;
+  const under = topOfThing(world, tool, hung);
+  return { centre: [at.solid.centre[0] + fx * out, under + n.postHookM[1] / 2, at.solid.centre[2] + fz * out], size: [n.postHookM[0], n.postHookM[1], n.postHookM[2]], turnYDeg };
+}
+
 /** The walker's body as the riding places read it: the feet, and the heading of the head on the plan. */
 export interface Body { feet: Vec3; yawDeg: number }
 

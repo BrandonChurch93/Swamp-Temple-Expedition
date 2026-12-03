@@ -7,8 +7,8 @@
 //
 // The entry (the lead's ruling of Dec 3, 2026, way C): the session is asked of WebXR itself, and the page's own
 // renderer enters it through three's `renderer.xr`, on the page's one context: one drawer, the same list of
-// things as the flat view. The page imports nothing of @iwsdk/core; that package stays installed for the
-// three.js build it ships with and for the emulator of the tests. A run in the emulator is an emulator run.
+// things as the flat view. The SDK (@iwsdk/core) is installed and is not in the page: the page imports nothing
+// of it. The emulator of the tests (iwer) is a dev dependency of its own. A run in the emulator is an emulator run.
 import type { HandName, Pose, TickInputs } from '../walk/contract.ts';
 import { MAIN_HAND_SIDE, OTHER_HAND_SIDE, type Side } from './hand-side.ts';
 
