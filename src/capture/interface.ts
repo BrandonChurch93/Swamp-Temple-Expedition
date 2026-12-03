@@ -10,6 +10,7 @@ import { FrameRenderer, type DrawableScene } from '../core/renderer.ts';
 import { isTierName, samplesOf, shutterSeconds, type TierName } from '../core/sampler.ts';
 import { nearest, presetList, type Preset } from './presets.ts';
 import { afterRest, followDisplay, stopwatch } from './realtime.ts';
+import { shownFrameText, shownFrameTimer } from './frame-times.ts';
 import { hostLines, readHost } from './host.ts';
 import { fittedSize, windowBuffer } from './window.ts';
 
@@ -483,10 +484,12 @@ export async function startShowcase(o: StartOptions): Promise<void> {
   if (mode === 'autopilot') note(NOT_BUILT.performer);
   drawAt(0, { kind: 'live' });
   window.addEventListener('resize', afterRest(() => void fillWindow(), RESIZE_REST_MS));
+  // The real time from one shown frame to the next, for the stats line only: it never reaches the state or a pixel.
+  const shownTimer = shownFrameTimer();
   const stop = followDisplay((elapsed) => {
+    shownTimer.passed(elapsed);
     const ran = clock.follow(elapsed);
     if (ran > 0 || clock.followsRealTime) {
-      const watch = stats ? stopwatch() : null;
       try {
         drawAt(clock.seconds, { kind: mode });
       } catch (e) {
@@ -494,7 +497,10 @@ export async function startShowcase(o: StartOptions): Promise<void> {
         stop();
         o.fail(`Swamp Temple Expedition stopped drawing. ${(e as Error).message}`);
       }
-      if (watch) say(`${mode} · tick ${clock.tick} · ${tier} · ${renderer!.width}x${renderer!.height} · ${renderer!.lastFrame.calls} draws · ${renderer!.lastFrame.triangles} triangles · ${(watch() * 1000).toFixed(0)} ms a frame · stand-in scene`);
+      const sinceShown = shownTimer.shown();
+      // The time given is the display's own: from the frame shown before this one to this one. Timing the
+      // call that hands a frame over would read a few milliseconds also where the drawing takes seconds.
+      if (stats) say(`${mode} · tick ${clock.tick} · ${tier} · ${renderer!.width}x${renderer!.height} · ${renderer!.lastFrame.calls} draws · ${renderer!.lastFrame.triangles} triangles · ${shownFrameText(sinceShown)} · stand-in scene`);
     }
   });
   showcase.ready = Promise.resolve(showcase.info());
