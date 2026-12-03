@@ -13,7 +13,7 @@ import { allActs } from '../../walk/table.ts';
 import type { ActRow } from '../../walk/types.ts';
 import { carriedOf, takesOf, type GoneSlot } from './takes.ts';
 import { idleSystem } from '../../walk/testworld.ts';
-import { actsOn, areaOf, groundOf, joinsOf, partRows, poseOf, routeAreas, shapeOf, slotAt, statesOf, thingsOf, walkShape, wayOf, wayTo, type FarArea, type Mechanism, type Reach } from './blockout.ts';
+import { actsOn, areaOf, groundOf, joinsOf, partRows, poseOf, routeAreas, shapeOf, slotAt, statesOf, thingsOf, walkShape, wayOf, wayTo, type FarArea, type Mechanism, type OwnPart, type Reach } from './blockout.ts';
 
 const EPS = 1e-9;
 const same = (a: readonly number[], b: readonly number[]): boolean => a.length === b.length && a.every((v, i) => Math.abs(v - b[i]) <= EPS);
@@ -33,11 +33,12 @@ export interface Moved { size: readonly number[]; p: readonly number[] }
  * Every thing world/layout.json names for the unit is drawn once, at its size and place (or where `moved` says
  * the state has it; `gone` names the parts the state has taken away), and the list has no fault of the contract.
  */
-export function drawnFaults(sources: WalkSources, unit: string, list: DrawList, moved: Record<string, Moved> = {}, gone: readonly string[] = []): string[] {
+export function drawnFaults(sources: WalkSources, unit: string, list: DrawList, moved: Record<string, Moved> = {}, gone: readonly string[] = [], own: readonly string[] = []): string[] {
   const faults = [...faultsOf(list, Object.keys(sources.config.units))];
   const standIns = standInsOf(list);
   for (const s of standIns) if (s.unit !== unit) faults.push(`${s.part}: its unit is ${s.unit}, not ${unit}`);
-  const known = new Set<string>();
+  // A part of the unit's own (`own`) is no thing of the layout: the unit's test holds where it stands.
+  const known = new Set<string>(own);
   for (const thing of thingsOf(sources, unit)) {
     known.add(thing.part);
     const drawn = standIns.filter((s) => s.part === thing.part);
@@ -140,13 +141,13 @@ export function frameFaults(draw: (tick: number) => DrawList, ticks: readonly nu
 }
 
 /** The folder's parts.json is the list of what its draw.ts draws: the same ids, each row a stand-in in the form of the tools. */
-export function partsFaults(sources: WalkSources, unit: string, file: unknown, list: DrawList): string[] {
+export function partsFaults(sources: WalkSources, unit: string, file: unknown, list: DrawList, own: readonly OwnPart[] = []): string[] {
   const faults: string[] = [];
-  const want = partRows(sources, unit);
+  const want = partRows(sources, unit, own);
   if (JSON.stringify(file) !== JSON.stringify(want)) faults.push('parts.json is not the list the layout gives');
   const rows = (file as { parts?: { id: string }[] }).parts ?? [];
   const drawn = new Set(standInsOf(list).map((s) => s.part));
-  for (const row of rows) if (!drawn.has(row.id)) faults.push(`${row.id}: a row of parts.json that draw.ts does not draw at rest`);
+  for (const row of rows) if (!drawn.has(row.id) && !own.some((o) => o.part === row.id)) faults.push(`${row.id}: a row of parts.json that draw.ts does not draw at rest`);
   for (const part of drawn) if (!rows.some((r) => r.id === part)) faults.push(`${part}: drawn, and no row of parts.json`);
   if (new Set(rows.map((r) => r.id)).size !== rows.length) faults.push('an id stands twice in parts.json');
   for (const row of rows) if (/\s/.test(row.id)) faults.push(`${row.id}: a space in an id`);
