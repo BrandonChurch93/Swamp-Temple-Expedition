@@ -20,10 +20,10 @@ const ROOM = { fromYM: -1, eyesYM: 0.2, seconds: 20 };
 const rise = standingRiseMps(world, ROOM);
 /** The ticks until the water is over the eyes, for a walker whose gain a tick and whose eyes are given tick by tick. */
 function caughtAt(ticks: number, gainedM: (tick: number) => number, eyesYM: (tick: number) => number = () => ROOM.eyesYM): number | null {
-  let level = ROOM.fromYM;
+  let surface = ROOM.fromYM;
   for (let t = 1; t <= ticks; t += 1) {
-    level = waterNext(world, level, eyesYM(t), gainedM(t), rise);
-    if (level >= eyesYM(t)) return t;
+    surface = waterNext(world, surface, eyesYM(t), gainedM(t), rise);
+    if (surface >= eyesYM(t)) return t;
   }
   return null;
 }
@@ -49,21 +49,21 @@ describe('the timings of walk.build', () => {
   it('a walker who keeps moving toward the way out is never caught, however slowly he goes, and the water stays below his eyes', () => {
     const long = 50 * ROOM.seconds * hz;
     for (const gain of [cfg.walk.walkSpeedMps / hz, cfg.walk.wadeSpeedMps / hz, 1e-6]) expect(caughtAt(long, () => gain)).toBeNull();
-    let level = ROOM.fromYM;
-    for (let t = 0; t < long; t += 1) level = waterNext(world, level, ROOM.eyesYM, 1e-6, rise);
-    expect(level).toBeCloseTo(ROOM.eyesYM - build.escapeWaterHeldBelowEyesM, 9);
+    let surface = ROOM.fromYM;
+    for (let t = 0; t < long; t += 1) surface = waterNext(world, surface, ROOM.eyesYM, 1e-6, rise);
+    expect(surface).toBeCloseTo(ROOM.eyesYM - build.escapeWaterHeldBelowEyesM, 9);
     // Down a way that takes his eyes lower, it gives way before him.
     expect(caughtAt(long, () => 1e-6, (t) => ROOM.eyesYM - Math.min(1, t / long))).toBeNull();
   });
 
   it('a walker who stood and moves on again is not caught, and the water does not fall while his eyes stay above it; if he stops again it gains again', () => {
     const stood = Math.round(1.9 * ROOM.seconds * hz);
-    let level = ROOM.fromYM;
-    for (let t = 0; t < stood; t += 1) level = waterNext(world, level, ROOM.eyesYM, 0, rise);
-    expect(level).toBeGreaterThan(ROOM.eyesYM - build.escapeWaterHeldBelowEyesM);
-    expect(level).toBeLessThan(ROOM.eyesYM);
-    const on = waterNext(world, level, ROOM.eyesYM, 0.01, rise);
-    expect(on).toBe(level);
+    let surface = ROOM.fromYM;
+    for (let t = 0; t < stood; t += 1) surface = waterNext(world, surface, ROOM.eyesYM, 0, rise);
+    expect(surface).toBeGreaterThan(ROOM.eyesYM - build.escapeWaterHeldBelowEyesM);
+    expect(surface).toBeLessThan(ROOM.eyesYM);
+    const on = waterNext(world, surface, ROOM.eyesYM, 0.01, rise);
+    expect(on).toBe(surface);
     expect(waterNext(world, on, ROOM.eyesYM, 0, rise)).toBeGreaterThan(on);
     expect(caughtAt(stood + 10 * ROOM.seconds * hz, (t) => (t <= stood ? 0 : 0.01))).toBeNull();
     expect(caughtAt(stood + ROOM.seconds * hz, (t) => (t <= stood || t > stood + hz ? 0 : 0.01))).not.toBeNull();
