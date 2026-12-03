@@ -1,0 +1,121 @@
+// The flooded room's folder: every thing of the layout drawn at its size and place, floors that hold the walker
+// along the path, the far door as the state has it at every state of the table that names it, each pull of a ring
+// reported once, and the same frame from the same tick. Each test also shows a broken copy of what it guards failing.
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import type { DrawList } from '../../core/draw.ts';
+import { readWalkSources } from '../../walk/sources-node.ts';
+import { makeWorld } from '../../walk/state.ts';
+import { areaOf, groundOf, routeAreas, slotAt, statesOf, walkedInto, wayTo, type Mechanism } from '../logrun/blockout.ts';
+import { drawnFaults, floorWorld, frameFaults, partsFaults, reportFaults, walkFaults, withOneMoved, withoutFloorAt, type Moved } from '../logrun/checks.ts';
+import { drawing } from './draw.ts';
+import { mechanism, reachOf, ringsOf, sinkersOf, system, UNIT, type FloodedSlot } from './system.ts';
+
+const ROOT = resolve(__dirname, '../../..');
+const sources = readWalkSources(ROOT);
+const world = makeWorld(sources, [system]);
+const seed = sources.config.seed;
+const area = areaOf(sources, UNIT);
+const sinkers = sinkersOf(sources, world.table);
+/** Where the layout has the things that sink once they are down: each by its own travel. */
+const down: Record<string, Moved> = Object.fromEntries(sinkers.map((t) => [t.part, { size: t.solid.size!, p: t.solid.centre.map((v, i) => v + t.solid.travel![i]) }]));
+const sunkSlot: FloodedSlot = { ...mechanism.rest(world), sunk: true };
+
+describe('the flooded room, drawn', () => {
+  it('draws every thing of the layout at its size and place, and the far door and its head sunk by the layout\'s travel once they are down', () => {
+    expect(sinkers.length).toBe(2);
+    expect(drawnFaults(sources, UNIT, drawing.draw(undefined, 0, world))).toEqual([]);
+    expect(drawnFaults(sources, UNIT, drawing.draw(sunkSlot, 0, world), down)).toEqual([]);
+  });
+  it('fails on a broken copy: one thing moved, one left out, a sunk door read as standing', () => {
+    const list = drawing.draw(undefined, 0, world);
+    expect(drawnFaults(sources, UNIT, withOneMoved(list, list[0].is === 'standin' ? list[0].part : ''))).not.toEqual([]);
+    expect(drawnFaults(sources, UNIT, list.slice(1))).not.toEqual([]);
+    expect(drawnFaults(sources, UNIT, drawing.draw(sunkSlot, 0, world))).not.toEqual([]);
+  });
+  it('draws the same frame from the same tick, and a copy that counts its calls does not', () => {
+    expect(frameFaults((tick) => drawing.draw(sunkSlot, tick, world), [0, 7, 240])).toEqual([]);
+    let calls = 0;
+    const broken = (): DrawList => { calls += 1; return drawing.draw(calls % 3 === 0 ? sunkSlot : undefined, 0, world); };
+    expect(frameFaults(broken, [0, 7, 240])).not.toEqual([]);
+  });
+  it('keeps a parts.json that is the list of what it draws, and a list with a row less is caught', () => {
+    const file = JSON.parse(readFileSync(resolve(ROOT, 'src/scenes', UNIT, 'parts.json'), 'utf8'));
+    const list = drawing.draw(undefined, 0, world);
+    expect(partsFaults(sources, UNIT, file, list)).toEqual([]);
+    expect(partsFaults(sources, UNIT, { ...file, parts: file.parts.slice(1) }, list)).not.toEqual([]);
+  });
+});
+
+describe('the flooded room, walked', () => {
+  it('holds the walker on its floors along the path of the layout, from the stair to the far door', () => {
+    expect(walkFaults(sources, UNIT)).toEqual([]);
+  });
+  it('fails on a broken copy: the floor under a point of the path taken away', () => {
+    const p = area.path[4].p;
+    expect(walkFaults(sources, UNIT, floorWorld(sources, UNIT, withoutFloorAt(groundOf(sources, UNIT, []), p[0], p[2])))).not.toEqual([]);
+  });
+  it('gives the table a place, under its own id, for every state of the area that a going leads into', () => {
+    const places = system.ground!(sources).places.map((p) => p.state);
+    const into = walkedInto(world.table, sources, UNIT);
+    expect(into.length).toBeGreaterThan(3);
+    for (const s of into) expect(places, s.id).toContain(s.id);
+    const fewer = places.filter((id) => id !== into[0].id);
+    expect(into.every((s) => fewer.includes(s.id))).toBe(false);
+  });
+  it('stops the body at the far door until it is sunk, and never at the head the door carries', () => {
+    const standing = system.moving!(mechanism.rest(world), 0, world).shapes;
+    expect(standing.map((s) => s.id)).toEqual(sinkers.filter((t) => t.solid.kind !== 'statue').map((t) => t.name));
+    expect(standing.every((s) => s.solid && !s.touch)).toBe(true);
+    expect(system.moving!(sunkSlot, 0, world).shapes).toEqual([]);
+  });
+});
+
+/** The far door at every state of the table that can name it: sunk from the last right pull on, for good. */
+function doorFaults(mech: Mechanism<FloodedSlot>): string[] {
+  const faults: string[] = [];
+  const rows = world.table.areas.find((a) => a.area === area.id)!.acts;
+  const rings = ringsOf(sources, world.table);
+  const rights = rows.filter((r) => r.turn === 'right' && rings.some((x) => x.verb === r.verb && x.thing === r.thing));
+  const lastPull = rights[rights.length - 1];
+  if (rights.length !== rings.length || rings.length === 0) faults.push(`the table has ${rights.length} right pulls for ${rings.length} rings`);
+  const route = routeAreas(sources).map((a) => a.id);
+  const after = world.table.areas.filter((a) => route.indexOf(a.area) >= route.indexOf(area.id)).flatMap((a) => a.states);
+  let [up, sunk] = [0, 0];
+  for (const state of after) {
+    const want = wayTo(world.table, seed, state.id).some((r) => r.id === lastPull.id);
+    const slot = slotAt(mech, world, seed, state.id);
+    if (slot.sunk !== want) faults.push(`${state.id}: the far door is ${slot.sunk ? 'sunk' : 'up'}, and the table has it ${want ? 'sunk' : 'up'}`);
+    for (const fault of drawnFaults(sources, UNIT, drawing.draw(slot, 0, world), want ? down : {})) faults.push(`${state.id}: ${fault}`);
+    if ((system.moving!(slot, 0, world).shapes.length === 0) !== want) faults.push(`${state.id}: the far door ${want ? 'still stops the body' : 'does not stop the body'}`);
+    if (want) sunk += 1; else up += 1;
+  }
+  if (up === 0 || sunk === 0) faults.push(`the far door is up at ${up} states and sunk at ${sunk}`);
+  return faults;
+}
+
+describe('the far door', () => {
+  it('stands until the last catch holds and is sunk from then on, at every state of the table from the room to the end', () => {
+    expect(statesOf(world.table, sources, UNIT).length).toBeGreaterThan(0);
+    expect(doorFaults(mechanism)).toEqual([]);
+  });
+  it('fails on a broken copy: a mechanism that takes no row of the table, and one that sinks the door at the first pull', () => {
+    expect(doorFaults({ ...mechanism, on: (slot) => slot })).not.toEqual([]);
+    expect(doorFaults({ ...mechanism, on: (slot, row) => (row.thing === undefined ? slot : { ...slot, sunk: true }) })).not.toEqual([]);
+  });
+});
+
+describe('the pull of a ring', () => {
+  it('is reported once at every state of the table that names one, in its turn or out of it, by a hand that closes on the ring', () => {
+    expect(ringsOf(sources, world.table).length).toBe(4);
+    expect(reportFaults(sources, system, UNIT, reachOf, () => false)).toEqual([]);
+  });
+  it('fails on a broken copy: a system that reports nothing, and one whose rings are counted in the layout\'s order', () => {
+    expect(reportFaults(sources, { ...system, step: (slot) => slot }, UNIT, reachOf, () => false)).not.toEqual([]);
+    const rings = ringsOf(sources, world.table);
+    const swapped = (slot: FloodedSlot, w: typeof world) => reachOf(slot, w).map((r, i, all) => ({ ...r, shape: all[(i + 1) % all.length].shape }));
+    expect(rings.length).toBeGreaterThan(1);
+    expect(reportFaults(sources, { ...system, step: (slot, tick) => { void swapped; return system.step(slot, tick); } }, UNIT, swapped, () => false)).not.toEqual([]);
+  });
+});
