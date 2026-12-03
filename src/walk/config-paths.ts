@@ -10,6 +10,7 @@
 export const configPaths: readonly string[] = [
   'seed',
   'clock.tickHz',
+  'clock.captureFps',
   'units.landing.area',
   'units.boardwalk.area',
   'units.crossing.area',

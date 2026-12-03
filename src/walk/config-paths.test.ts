@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { resolve } from 'node:path';
 import { configPaths } from './config-paths.ts';
 import { logList, logRunOf } from './logline.ts';
-import { playList } from './play.ts';
+import { playList, takeOf } from './play.ts';
 import { readWalkSources } from './sources-node.ts';
 import type { WalkConfig } from './sources.ts';
 import { makeState, makeWorld, setBackPresets, tableAt } from './state.ts';
@@ -65,6 +65,7 @@ function made(config: WalkConfig): string {
     state: played.state,
     events: played.events,
     steps: played.steps,
+    take: takeOf(world, testWorldList(tw), played, '').take,
     units: Object.keys(whole.units).map((unit) => tableAt(world, config.seed, unit)),
     setBacks: setBackPresets(world).map((x) => makeState(world, config.seed, x.name)),
     run,
