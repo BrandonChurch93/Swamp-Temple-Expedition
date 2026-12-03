@@ -9,11 +9,12 @@
 import { describe, expect, it } from 'vitest';
 import { HANDS, handsOf, handsWith } from '../../src/hands/shapes.ts';
 import { systems as handSystems } from '../../src/hands/systems.ts';
-import { buildOf, pointAt, thingOf } from '../../src/scenes/area.ts';
+import { buildOf, pointAt, thingOf, within } from '../../src/scenes/area.ts';
 import { configPaths } from '../../src/scenes/config-paths.ts';
 import { statesOfTheFall, UNIT as CROSSING } from '../../src/scenes/crossing/system.ts';
 import { cutBuildOf, cutRow, type CutSlot } from '../../src/scenes/cut.ts';
 import { discRows, rollTicks, socketShape, UNIT as GATE, type GateBuild, type GateSlot } from '../../src/scenes/gate/system.ts';
+import { reachAt } from '../../src/scenes/reach.ts';
 import { systems as sceneSystems } from '../../src/scenes/systems.ts';
 import type { HandName, System, TickContext, TickEvent, TickInputs, Vec3, World, WorldState } from '../../src/walk/contract.ts';
 import { headingOf, turned } from '../../src/walk/geometry.ts';
@@ -22,7 +23,7 @@ import { gatherSystems } from '../../src/walk/systems.ts';
 import { actsFrom, startWalk, step } from '../../src/walk/step.ts';
 import { allActs, allSetBacks, allStates, outlineOf } from '../../src/walk/table.ts';
 import type { ActRow, Input } from '../../src/walk/types.ts';
-import { actsIn, pathOf, refusedIn, SEED, sources, tick } from './checks.ts';
+import { actsIn, pathOf, refusedIn, SEED, sources, stateIn, tableBefore, tick } from './checks.ts';
 
 const order = (unit: string) => sources.layout.areas.findIndex((x) => x.unit === unit);
 const NEAR = configPaths.filter((p) => /^units\.[^.]+\.build$/.test(p)).map((p) => p.split('.')[1]).sort((a, b) => order(a) - order(b));
@@ -400,6 +401,23 @@ describe('the near half of the route, with the hands', () => {
     expect(said(turn.verb)).toEqual([GATE]);
     for (const l of walk.log) if (![cutting, fit.verb, turn.verb].includes(l.input.verb)) expect(l.by, `${l.tick}: ${l.input.verb} ${l.input.thing}`).toBe(HANDS);
     expect(new Set(walk.log.map((l) => `${l.tick} ${l.input.verb} ${l.input.thing}`)).size).toBe(walk.log.length);
+  });
+
+  it('hands over each thing the hands take in the near half where the hands have it lying', () => {
+    // One drawer and one place for each thing (the ruling of 4:00 AM MT): the hands say where it lies found, and
+    // the shape its scene hands over for the taking holds that place, in the state the taking starts from.
+    const of = makeWorld(sources, [...sceneSystems, ...handSystems]);
+    const takes = outline(of).acts.flatMap((a) => allActs(of.table).filter((row) => row.id === a.id && row.gives !== undefined));
+    expect(takes.length).toBeGreaterThan(2);
+    for (const row of takes) {
+      const thing = row.gives as string;
+      const state = stateIn(unitOf.get(row.from) as string, tableBefore(row.id), of);
+      const lies = handsOf(state).things[thing].pose?.p;
+      if (!lies) throw new Error(`the hands have no place for ${thing} in ${row.from}`);
+      const shapes = reachAt(of, state).filter((r) => r.by === 'hands' && r.thing === thing && r.verb === row.verb);
+      expect(shapes.map((r) => r.unit), row.id).toEqual([unitOf.get(row.from)]);
+      expect(within(shapes[0].shape, lies), `${row.id}: ${lies.join(', ')}`).toBe(true);
+    }
   });
 
   it('sets back a walker who falls off the broken end with the tools in his hands, once, and lets him walk on through the door', () => {
