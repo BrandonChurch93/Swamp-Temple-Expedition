@@ -255,7 +255,7 @@ def main():
         gc = g if not a.fine else form.build(N, (W, H, D), N("voxelM"), seed=seed)  # the roots are laid over the coarser field
         foot = footing(a.repo, solid)
         t = time.time()
-        rt, nroots = bake.roots_object(N, gc, (W, H, D), seed, foot, mesh_from_field, fine=a.fine, kept=True)
+        rt, nroots = bake.roots_object(N, gc, (W, H, D), seed, foot, mesh_from_field, fine=a.fine, kept=True, out_dir=a.out, stem=a.name)
         print("ROOTS %d lines, triangles %d in %.1fs" % (nroots, len(rt.data.polygons), time.time() - t))
         glb = os.path.join(a.out, a.name + ".glb")
         bake.export_glb([lo, rt], glb)

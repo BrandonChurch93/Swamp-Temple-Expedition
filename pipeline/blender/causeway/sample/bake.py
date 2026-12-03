@@ -83,15 +83,31 @@ def detail_material(N, name="sculpt-detail"):
         return n.outputs[0]
 
     total = None
+    # the pits are not round: the place a pit is looked up at is pushed about by a noise
+    pw, ps = N("pitWobble")
+    pwn = nodes.new("ShaderNodeTexNoise")
+    pwn.inputs["Scale"].default_value = ps
+    links.new(tc.outputs["Object"], pwn.inputs["Vector"])
+    pmix = nodes.new("ShaderNodeMixRGB")
+    pmix.inputs[0].default_value = pw
+    links.new(tc.outputs["Object"], pmix.inputs[1])
+    links.new(pwn.outputs["Color"], pmix.inputs[2])
     for scale, radius, keep, depth in N("pits"):
         v = nodes.new("ShaderNodeTexVoronoi")
         v.voronoi_dimensions = "3D"
         v.feature = "F1"
         v.inputs["Scale"].default_value = scale
-        links.new(tc.outputs["Object"], v.inputs["Vector"])
+        links.new(pmix.outputs[0], v.inputs["Vector"])
         pit = math_("MULTIPLY", ramp(v.outputs["Distance"], 0.0, radius), math_("GREATER_THAN", sep_r(v.outputs["Color"]), 1.0 - keep))
         h = math_("MULTIPLY", pit, -depth)
         total = h if total is None else math_("ADD", total, h)
+    # the weathered grain of the skin: swells too small for the form itself
+    for scale, depth in N("skinGrain"):
+        gn = nodes.new("ShaderNodeTexNoise")
+        gn.inputs["Scale"].default_value = scale
+        gn.inputs["Detail"].default_value = 3.0
+        links.new(tc.outputs["Object"], gn.inputs["Vector"])
+        total = math_("ADD", total, math_("MULTIPLY", math_("SUBTRACT", gn.outputs["Fac"], 0.5), 2.0 * depth))
     # tool marks: long shallow strokes, slanted
     mp = nodes.new("ShaderNodeMapping")
     mp.inputs["Rotation"].default_value = (0.0, math.radians(N("toolSlantDeg")), 0.0)
@@ -241,17 +257,93 @@ def skin_colour(N, g, lo, seed):
     return {"moss": float(moss.mean()), "wet": float(wet.mean()), "open": float(open_.mean())}
 
 
-def roots_object(N, g, size, seed, foot, mesher, fine=False, kept=False):
-    """The trunk and the roots as one mesh, from their field. kept: the lighter mesh with its unwrap, for the file."""
+def bark_material(N, name="bark-detail"):
+    """The bark of the roots as a height in metres, by nodes: long fibres that run with an upright root, and a grain."""
+    mat = bpy.data.materials.new(name)
+    mat.use_nodes = True
+    nodes, links = mat.node_tree.nodes, mat.node_tree.links
+    bsdf = nodes["Principled BSDF"]
+    tc = nodes.new("ShaderNodeTexCoord")
+    across, longer, deep, grain, grain_deep = N("bark")
+
+    def math_(op, a, b=None):
+        n = nodes.new("ShaderNodeMath")
+        n.operation = op
+        for i, v in enumerate((a, b)):
+            if v is None:
+                continue
+            if isinstance(v, (int, float)):
+                n.inputs[i].default_value = v
+            else:
+                links.new(v, n.inputs[i])
+        return n.outputs[0]
+
+    mp = nodes.new("ShaderNodeMapping")
+    mp.inputs["Scale"].default_value = (1.0, 1.0, 1.0 / longer)
+    links.new(tc.outputs["Object"], mp.inputs["Vector"])
+    nz = nodes.new("ShaderNodeTexNoise")
+    nz.inputs["Scale"].default_value = across
+    nz.inputs["Detail"].default_value = 3.0
+    links.new(mp.outputs["Vector"], nz.inputs["Vector"])
+    # a furrow where the noise crosses its middle: ridges between furrows
+    ridge = math_("SUBTRACT", 0.5, math_("ABSOLUTE", math_("SUBTRACT", math_("MULTIPLY", nz.outputs["Fac"], 2.0), 1.0)))
+    total = math_("MULTIPLY", ridge, deep)
+    gz = nodes.new("ShaderNodeTexNoise")
+    gz.inputs["Scale"].default_value = grain
+    gz.inputs["Detail"].default_value = 2.0
+    links.new(tc.outputs["Object"], gz.inputs["Vector"])
+    total = math_("ADD", total, math_("MULTIPLY", math_("SUBTRACT", gz.outputs["Fac"], 0.5), grain_deep))
+    bump = nodes.new("ShaderNodeBump")
+    bump.inputs["Distance"].default_value = 1.0
+    bump.inputs["Strength"].default_value = 1.0
+    links.new(total, bump.inputs["Height"])
+    links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
+    return mat
+
+
+def bake_bark(N, hi, lo, mat, out_dir, stem):
+    """The bark's normal map, baked from the full roots onto the kept ones; bound in the file's material of the roots."""
+    sc = bpy.context.scene
+    sc.render.engine = "CYCLES"
+    sc.cycles.device = "CPU"
+    sc.cycles.samples = N("bakeSamples")
+    sc.cycles.use_denoising = False
+    size = N("rootMapSize")
+    hi.data.polygons.foreach_set("use_smooth", np.ones(len(hi.data.polygons), bool))
+    hi.data.materials.clear()
+    hi.data.materials.append(bark_material(N))
+    img = bpy.data.images.new(stem + ".roots.normal", size, size, alpha=False)
+    img.colorspace_settings.name = "Non-Color"
+    nt = mat.node_tree
+    tex = nt.nodes.new("ShaderNodeTexImage")
+    tex.image = img
+    nm = nt.nodes.new("ShaderNodeNormalMap")
+    nt.links.new(tex.outputs["Color"], nm.inputs["Color"])
+    nt.links.new(nm.outputs["Normal"], nt.nodes["Principled BSDF"].inputs["Normal"])
+    nt.nodes.active = tex
+    hi.hide_render = False
+    only(lo, also=(hi,))
+    t = time.time()
+    bpy.ops.object.bake(type="NORMAL", normal_space="TANGENT", use_selected_to_active=True, cage_extrusion=N("rootBakeCageM"), max_ray_distance=N("rootBakeRayM"), margin=N("bakeMarginPx"))
+    print("BAKE bark %.1fs" % (time.time() - t))
+    p = os.path.join(out_dir, "%s.roots.normal.png" % stem)
+    img.filepath_raw = p
+    img.file_format = "PNG"
+    img.save()
+    return p
+
+
+def roots_object(N, g, size, seed, foot, mesher, fine=False, kept=False, out_dir=None, stem=None):
+    """The trunk and the roots as one mesh, from their field. kept: the lighter mesh with its unwrap and its bark map, for the file."""
     import roots
     L = roots.ground(N, g, size, foot)
     lines = roots.lay(N, L, size, foot, seed)
     R = roots.field(N, L, lines, size, N("rootVoxelFineM") if fine else N("rootVoxelM"), seed)
     ob = mesher(R, "causeway-head-roots-full")
+    hi = None
     if kept:
         hi = ob
         ob = lighter_copy(hi, N("rootTriangles"), "causeway-head-roots")
-        bpy.data.objects.remove(hi)
         unwrap(ob, N)
     me = ob.data
     me.name = "causeway-head-roots"
@@ -269,6 +361,10 @@ def roots_object(N, g, size, seed, foot, mesher, fine=False, kept=False):
     b.inputs["Roughness"].default_value = N("fileRootRoughness")
     me.materials.clear()
     me.materials.append(mat)
+    if hi is not None:
+        if out_dir:
+            bake_bark(N, hi, ob, mat, out_dir, stem)
+        bpy.data.objects.remove(hi)
     return ob, len(lines)
 
 
