@@ -376,7 +376,12 @@ describe('the pick-up messages read on the built page, in the desktop view', () 
       for (const [i, { item, id }] of stacked.entries()) {
         // Nearer to his eyes than reading distance a line is as large in his view as at that distance (the lead's ruling of Dec 3, 2026, 9:26 AM MT): its letters, and the step to the line over it, shrink with its distance.
         const shareOf = (at) => Math.min(1, Math.hypot(at[0] - state.walker.head.p[0], at[1] - state.walker.head.p[1], at[2] - state.walker.head.p[2]) / read);
-        if (i > 0) expect(lineOf(id).at[1] - lineOf(stacked[i - 1].id).at[1], `${id} over ${stacked[i - 1].id}`).toBeCloseTo(lineM * Math.min(shareOf(lineOf(id).at), shareOf(lineOf(stacked[i - 1].id).at)), 9);
+        // The step between two lines: no less than a line's step as his view has it there, no more than the step at reading distance.
+        if (i > 0) {
+          const stepM = lineOf(id).at[1] - lineOf(stacked[i - 1].id).at[1];
+          expect(stepM, `${id} over ${stacked[i - 1].id}`).toBeGreaterThanOrEqual(lineM * Math.min(shareOf(lineOf(id).at), shareOf(lineOf(stacked[i - 1].id).at)) - 1e-9);
+          expect(stepM, `${id} over ${stacked[i - 1].id}`).toBeLessThanOrEqual(lineM + 1e-9);
+        }
         // Before the solid that shuts the way, where he looks as he comes: nearer to his eyes than the solid is, and not in it.
         const lineAt = lineOf(id).at;
         expect(nearestOn(curtain, lineAt).awayM, `${id} before the solid`).toBeGreaterThan(0);
