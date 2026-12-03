@@ -880,6 +880,35 @@ def render(png):
         tree = bpy.data.materials[MATERIAL].node_tree
         tex = tree.nodes.new('ShaderNodeTexImage'); tex.image = bpy.data.images.load(os.path.abspath(sheet)); tex.extension = 'REPEAT'
         tree.links.new(tex.outputs['Color'], tree.nodes['Principled BSDF'].inputs['Base Color'])
+        if flag('tone') and R.get('tone'):
+            # A trial of the hide's tone, in the working render ALONE (the file holds none of it, and a sheet that tiles cannot):
+            # the sheet darkened toward the top of the back, drawn toward a pale colour low on the flank, the tail and under the jaw,
+            # in bands along the body. By the body's own box: across, along, up, each from 0 to 1.
+            T = R['tone']
+            new = lambda kind, **set_: (lambda node: ([setattr(node, k, v) for k, v in set_.items()], node)[1])(tree.nodes.new(kind))
+            def ranged(value, lo, hi, out_lo, out_hi):
+                node = new('ShaderNodeMapRange', clamp=True)
+                for name, v in (('From Min', lo), ('From Max', hi), ('To Min', out_lo), ('To Max', out_hi)): node.inputs[name].default_value = v
+                tree.links.new(value, node.inputs['Value'])
+                return node.outputs['Result']
+            def math_(kind, a, b_=None):
+                node = new('ShaderNodeMath', operation=kind)
+                for i, v in enumerate((a, b_)):
+                    if v is None: continue
+                    if isinstance(v, (int, float)): node.inputs[i].default_value = v
+                    else: tree.links.new(v, node.inputs[i])
+                return node.outputs['Value']
+            box = new('ShaderNodeSeparateXYZ')
+            tree.links.new(new('ShaderNodeTexCoord').outputs['Generated'], box.inputs['Vector'])
+            dark = ranged(box.outputs['Z'], T['darkFrom01'], T['darkTo01'], 1.0, T['darkest01'])
+            pale = ranged(box.outputs['Z'], T['paleFrom01'], T['paleTo01'], T['palest01'], 0.0)
+            band = ranged(math_('SINE', math_('MULTIPLY', box.outputs['Y'], TWO_PI * T['bands'])), -1.0, 1.0, T['bandLow01'], 1.0)
+            to_pale = new('ShaderNodeMixRGB', blend_type='MIX')
+            tree.links.new(math_('MULTIPLY', pale, band), to_pale.inputs['Fac']); tree.links.new(tex.outputs['Color'], to_pale.inputs['Color1']); to_pale.inputs['Color2'].default_value = (*T['paleColour'], 1)
+            darkened = new('ShaderNodeMixRGB', blend_type='MULTIPLY'); darkened.inputs['Fac'].default_value = 1.0
+            tree.links.new(to_pale.outputs['Color'], darkened.inputs['Color1']); tree.links.new(dark, darkened.inputs['Color2'])
+            tree.links.new(darkened.outputs['Color'], tree.nodes['Principled BSDF'].inputs['Base Color'])
+            tree.nodes['Principled BSDF'].inputs['Roughness'].default_value = T['rough01']
         relief = flag('relief')
         if relief:
             high = tree.nodes.new('ShaderNodeTexImage'); high.image = bpy.data.images.load(os.path.abspath(relief)); high.image.colorspace_settings.name = 'Non-Color'; high.extension = 'REPEAT'

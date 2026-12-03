@@ -186,11 +186,11 @@
     "oneCrestFrom01": 0.8,
     "to01": 0.985,
     "alongCount": 30,
-    "rowsAcross": 8,
+    "rowsAcross": 10,
     "rowsReach01": 0.93,
     "long01": 0.78,
     "wide01": 0.8,
-    "tall01": 0.058,
+    "tall01": 0.062,
     "crestTall01": 0.11,
     "tipCrestTall01": 0.05,
     "sink01": 0.25,
@@ -206,9 +206,9 @@
     ],
     "smallest01": 0.25,
     "growEase": 1.0,
-    "edgeTall01": 0.8,
-    "differ01": 0.3,
-    "gaps01": 0.08,
+    "edgeTall01": 0.4,
+    "differ01": 0.2,
+    "gaps01": 0.04,
     "shortest01": 0.8,
     "mix": [
       12.9898,
@@ -216,7 +216,7 @@
       37.719,
       43758.5453
     ],
-    "smallFoot01": 0.7,
+    "smallFoot01": 0.75,
     "sizeNote": "The lead's note of Dec 3, 2026, 10:04 AM MT: the scutes are not of one size. A plate of the back is tall01 of the body's height at its tallest: in the middle rows at the middle of the back; smallest01 of that at the neck and the hips, edgeTall01 of it in the outer rows, and each differs from its neighbour by up to differ01. Its footprint goes with its height, down to smallFoot01 of the room of its place, so that skin shows between the small ones. After the render of e9fb184: the plates began at the neck as a step; they begin smaller (smallest01) and grow evenly (growEase), and the outer rows stand lower (edgeTall01).",
     "padUp01": 0.4,
     "padIn01": 0.34,
@@ -224,14 +224,16 @@
     "plateFrontTall01": 0.5,
     "plateNote": "The lead's note of Dec 3, 2026, 10:50 AM MT, (b): broad keeled plates that cover the back, not spikes in even rows. A plate of the back carries a long low keel: its front end stands plateFrontTall01 of its rear end. The crest of the tail keeps ridgeFrontTall01: its plates lean back and stand as teeth, as the sheet has them. The builder's starting number, by eye beside the sheet. After the lead's note of Dec 3, 2026, 12:44 PM MT: fewer and broader plates (alongCount, rowsAcross), reaching farther down the flank (rowsReach01), lower, nearer one size and with fewer gaps, so that they read as a cover of plates. After the render of 63a04d5: lower again (tall01) on a higher slab (padUp01), so that a plate reads as a flat plate with a low keel. Then: the plates differ more from one to the next (differ01) and more are missing (gaps01), against the even comb on the back's top line; tall01 a little up again so that tips stand dry afloat. Then tall01 up to 0.042: at 0.031 a single plate tip stood dry at the meeting, where the kit asks a broken row of them.",
     "rowWide01": [
-      0.6,
+      0.5,
+      0.65,
       0.85,
       1.1,
       1.3,
       1.3,
       1.1,
       0.85,
-      0.6
+      0.65,
+      0.5
     ],
     "stagger01": 0.5,
     "footDiffer01": 0.15,
@@ -328,8 +330,8 @@
   "uv": {
     "note": "The skin's UVs count in tiles of its sheets (the look's src/world/maps.ts: every sheet tiles, and the mesh's TEXCOORD_0 counts in tiles; the sheet is found by the material's name in the table of the model's folder). u runs along the animal, v round it. tileM: the size of one tile of the hide's sheet on the body, along and round, in metres, as sheets.py says it in sheets.json (pipeline/generated/alligator/ on agent/creatures). Round the body v counts by the metre along the skin, read off the rings the skin is built of, from the middle of the back down both sides alike, so that a scale is as wide as it is long on the head as on the trunk and the two sides meet on the belly with no seam (the lead's note of Dec 3, 2026, 10:50 AM MT: the scales were drawn out long on the top of the head and on the toes). stripAlongTiles and stripAroundTiles: the tiles along and round a leg, a whole count round it; stripStep moves each leg to a stretch of the sheet of its own. A toe counts by its own length and girth; toeApart moves each toe on along the sheet by that many of its lengths. drawnOutOver: from how many times as long as wide a tile counts as drawn out in the script's own count. The take 12b8d03 has the older layout, one unwrap of the whole animal inside the square.",
     "tileM": [
-      0.1611,
-      0.1781
+      0.097,
+      0.107
     ],
     "stripAlongTiles": 3.5,
     "stripAroundTiles": 2,
@@ -425,8 +427,25 @@
       0.8
     ],
     "sheetBump01": 1.0,
-    "sheetReliefM": 0.006,
-    "sheetNote": "--sheet <colour.png> and --relief <height.png>: the working render wears the hide's sheets as the look would lay them (repeating, by the UVs); sheetReliefM is the depth of the relief in the render, the look file's reliefM of alligator-hide as it stood on agent/look on Dec 3, 2026 (a working number of the render only)."
+    "sheetReliefM": 0.003,
+    "sheetNote": "--sheet <colour.png> and --relief <height.png>: the working render wears the hide's sheets as the look would lay them (repeating, by the UVs); sheetReliefM is the depth of the relief in the render, the look file's reliefM of alligator-hide as it stood on agent/look on Dec 3, 2026 (a working number of the render only).",
+    "tone": {
+      "note": "A trial of the hide's tone in the working render alone (the flag --tone on): the file holds none of it. After the lead's note of Dec 3, 2026, 3:06 PM MT, (e): the sheet is near black on the back with paler bands on flank and tail, pale under the jaw. By the body's own box, each way from 0 to 1: from darkFrom01 of its height up to darkTo01 the sheet's colour is darkened down to darkest01 of itself; from paleTo01 down to paleFrom01 it is drawn toward paleColour by up to palest01, in so many bands along the body, a band's gap keeping bandLow01 of that; rough01 is the render's roughness of the wet hide. The builder's starting numbers, by eye beside the sheet.",
+      "darkFrom01": 0.12,
+      "darkTo01": 0.62,
+      "darkest01": 0.2,
+      "paleFrom01": 0.05,
+      "paleTo01": 0.3,
+      "palest01": 0.5,
+      "paleColour": [
+        0.42,
+        0.4,
+        0.27
+      ],
+      "bands": 16,
+      "bandLow01": 0.2,
+      "rough01": 0.38
+    }
   },
   "jaw": {
     "note": "The lower jaw, a piece of its own on its hinge, and the teeth. The head is cut along the line of the mouth from the nose to the hinge; the hinge lies at hingeOfHead01 of the head's length (headTo01 of sheet.json, measured). The upper jaw is the wider, as an alligator's is: its teeth show beside the lower jaw; the lower teeth stand inside its edge and show when the jaw opens. The builder's starting numbers, STATED. The line of the mouth rises from mouth01 of the head's height at the nose to mouthBack01 at the hinge. Behind the hinge the jaw runs on tuck01 of the length inside the throat, shrunk to tuckShrink01, so that no gap opens at its end.",
