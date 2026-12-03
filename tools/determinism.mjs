@@ -11,7 +11,7 @@ import { readFileSync } from 'node:fs';
 import { relative, resolve } from 'node:path';
 import { readConfig, readFlags, rootPath } from './lib/config.mjs';
 import { drawFrame, loadTake, openShowcase, recordOf, sha256, standInTake, writeOut } from './lib/capture.mjs';
-import { mayRecord } from './lib/preset-core.mjs';
+import { mayKeep, mayRecord } from './lib/preset-core.mjs';
 
 async function main() {
   const { flags } = readFlags();
@@ -41,14 +41,17 @@ async function main() {
     const session = await openShowcase({ mode: 'capture', width, height, tier });
     try {
       record = recordOf(session, {});
-      takeIds.push((await mayRecord(session, await loadTake(session, take), { given })).id);
+      const loaded = await mayRecord(session, await loadTake(session, take), { given });
+      takeIds.push(loaded.id);
       for (const index of frames) {
         const d = await drawFrame(session, index);
+        await mayKeep(session, loaded, index, { given });
         draws.push({ how: 'in a run', process: 1, index, sha256: d.sha256, pixelSha256: d.pixelSha256, seconds: +d.seconds.toFixed(3), png: d.png });
         say(`  process 1, in a run:      frame ${index}  ${d.sha256}  ${d.seconds.toFixed(2)} s`);
       }
       for (const index of outOfOrder) {
         const d = await drawFrame(session, index);
+        await mayKeep(session, loaded, index, { given });
         draws.push({ how: 'out of order', process: 1, index, sha256: d.sha256, pixelSha256: d.pixelSha256, seconds: +d.seconds.toFixed(3), png: d.png });
         say(`  process 1, out of order:  frame ${index}  ${d.sha256}  ${d.seconds.toFixed(2)} s`);
       }
@@ -62,8 +65,10 @@ async function main() {
     processNumber += 1;
     const session = await openShowcase({ mode: 'capture', width, height, tier });
     try {
-      takeIds.push((await mayRecord(session, await loadTake(session, take), { given })).id);
+      const loaded = await mayRecord(session, await loadTake(session, take), { given });
+      takeIds.push(loaded.id);
       const d = await drawFrame(session, index);
+      await mayKeep(session, loaded, index, { given });
       draws.push({ how: 'alone', process: processNumber, index, sha256: d.sha256, pixelSha256: d.pixelSha256, seconds: +d.seconds.toFixed(3), png: d.png });
       say(`  process ${processNumber}, alone:         frame ${index}  ${d.sha256}  ${d.seconds.toFixed(2)} s`);
     } finally {

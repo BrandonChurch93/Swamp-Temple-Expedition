@@ -7,7 +7,7 @@ import { spawnSync } from 'node:child_process';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import { readConfig, rootPath } from '../../tools/lib/config.mjs';
-import { HandsAtHead, NO_LINE, PresetNotBuilt, handsAnswer, mayRecord, presetAnswer } from '../../tools/lib/preset-core.mjs';
+import { HandsAtHead, NO_LINE, PresetNotBuilt, handsAnswer, mayKeep, mayRecord, presetAnswer } from '../../tools/lib/preset-core.mjs';
 
 const config = readConfig();
 const scratch = rootPath('out', 'work', 'scratch', 'preset-test');
@@ -111,6 +111,39 @@ describe('the door between loading a take and drawing it', () => {
   });
 });
 
+describe('the door behind each frame a tool has drawn', () => {
+  it('reads the hands again at the frame, and refuses a take that brings a hand to the head later than its load', async () => {
+    // The page's state as the take goes: the hands at rest at the load and at frame 3, at the head at frame 7.
+    const told = []; let now = stateWith(AWAY);
+    const stateOf = async () => { told.push(now); return now; };
+    const session = { info: { world } };
+    expect(await mayRecord(session, built, { given: true, stateOf })).toBe(built);
+    expect(await mayKeep(session, built, 3, { given: true, stateOf })).toBe(built);
+    now = stateWith({ ...AWAY, main: { p: [...HEAD], q: [0, 0, 0, 1] } });
+    let thrown = null;
+    try { await mayKeep(session, built, 7, { given: true, stateOf }); } catch (error) { thrown = error; }
+    expect(thrown).toBeInstanceOf(HandsAtHead);
+    expect(thrown.frame).toBe(7);
+    expect(thrown.hands).toEqual(['main']);
+    expect(thrown.message).toBe(`the hands stand at the head and hide the place, so nothing is drawn or recorded of the preset "start". At frame 7 of the take the page gives the hand "main" exactly the head's point (${HEAD.join(', ')}).`);
+    expect(thrown.message.split('\n')).toHaveLength(1);
+    // The state was asked once at the load and once behind each frame.
+    expect(told).toHaveLength(3);
+    // The refusal at the load names no frame.
+    await expect(mayRecord(session, built, { given: true, stateOf })).rejects.toThrow(/After the take is loaded/);
+  });
+  it('is not taken for a yes where the page does not say, and asks nothing where no place is asked for', async () => {
+    await expect(mayKeep({ info: { world } }, built, 2, { given: true, stateOf: async () => ({}) })).rejects.toThrow(/does not say where the head and the hands are at frame 2 of the take/);
+    // The tool's own take on a page that draws the world asks for the place as well.
+    await expect(mayKeep({ info: { world } }, built, 0, { stateOf: atHead })).rejects.toThrow(HandsAtHead);
+    // The heavy test scene from the tool's own take: no place, and the state is never asked.
+    const never = async () => { throw new Error('the state was asked'); };
+    expect(await mayKeep({ info: { world: heavy } }, onHeavy, 5, { stateOf: never })).toBe(onHeavy);
+    // A preset that is not built stays refused behind a frame too.
+    await expect(mayKeep({ info: { world } }, notBuilt, 1, { given: true, stateOf: resting })).rejects.toThrow(PresetNotBuilt);
+  });
+});
+
 describe('what the page says of the hands once a take is loaded', () => {
   it('is nothing to refuse where every hand stands somewhere else than the head', () => {
     expect(handsAnswer(stateWith(AWAY))).toBe(null);
@@ -148,6 +181,12 @@ function doorFaults(source, name) {
   const firstDraw = code.search(/\bdrawFrame\(/);
   const firstDoor = code.search(/\bmayRecord\(/);
   if (loads && firstDraw !== -1 && (firstDoor === -1 || firstDraw < firstDoor)) faults.push(`${name} draws a frame before the door`);
+  // Behind each frame drawn the hands are read again: every drawFrame( of a tool that loads a take has a mayKeep( after it, before the next one.
+  if (loads) {
+    const parts = code.split(/\bdrawFrame\(/).slice(1);
+    const bare = parts.filter((part) => !/\bmayKeep\(/.test(part)).length;
+    if (bare) faults.push(`${name} draws a frame ${parts.length} times and ${bare} of them without the door behind it`);
+  }
   return faults;
 }
 
@@ -167,7 +206,14 @@ describe('every tool that loads a take', () => {
       expect(without).not.toBe(tool.source);
       expect(doorFaults(without, tool.name).length).toBeGreaterThan(0);
     }
-    expect(doorFaults('const d = await drawFrame(session, 0);\nmayRecord(session, await loadTake(session, take));', 'x')).toEqual(['x draws a frame before the door']);
+    expect(doorFaults('const d = await drawFrame(session, 0);\nmayKeep(session, loaded, 0);\nmayRecord(session, await loadTake(session, take));', 'x')).toEqual(['x draws a frame before the door']);
+    // The door behind a frame, taken out everywhere, and taken out behind one frame of several.
+    for (const tool of loading) {
+      const without = tool.source.replace(/^\s*await mayKeep\([^\n]*\n/gm, '');
+      expect(without).not.toBe(tool.source);
+      expect(doorFaults(without, tool.name).some((fault) => /without the door behind it/.test(fault))).toBe(true);
+    }
+    expect(doorFaults('mayRecord(session, await loadTake(session, take));\nawait drawFrame(session, 0);\nawait mayKeep(session, l, 0);\nawait drawFrame(session, 1);', 'x')).toEqual(['x draws a frame 2 times and 1 of them without the door behind it']);
     expect(doorFaults('await page.evaluate((t) => window.showcase.loadTake(t), take);', 'x')).toContain('x calls the page\'s loadTake by itself');
   });
 });
@@ -208,6 +254,50 @@ describe('npm run still, on the built page', () => {
       expect(existsSync(record)).toBe(false);
     }
   }, 120000);
+
+  it.skipIf(!hasDist)(`makes no still of a frame at which the take has brought a hand to the head, though its first frame is clear${hasDist ? '' : ' (NOT RUN here: dist/ is not built; make it with: npm run build)'}`, () => {
+    mkdirSync(scratch, { recursive: true });
+    // A take made by code: the hands apart at tick 0, and from a later tick the main hand given the head's own point.
+    // The points are this test's own, in the frame the walk's inputs are given in (src/walk/inputs.ts).
+    const at = (hand) => ({ head: { p: [0, 1.65, 0], q: [0, 0, 0, 1] }, hands: { main: { p: hand, q: [0, 0, 0, 1] }, other: { p: [-0.22, 1.35, -0.3], q: [0, 0, 0, 1] } }, grip: { main: false, other: false }, move: { forward: 0, right: 0, run: false }, turnDeg: 0 });
+    const later = 8;
+    const take = join(scratch, 'hand-later.take.json');
+    writeFileSync(take, `${JSON.stringify({ preset: 'start', seed: config.seed, inputs: [{ tick: 0, ...at([0.22, 1.35, -0.3]) }, { tick: 2, ...at([0, 1.65, 0]) }], frames: later + 1 })}\n`);
+    const still = (frame, out) => spawnSync(process.execPath, [rootPath('tools', 'still.mjs'), '--scene', 'world', '--take', take, '--frame', String(frame), '--tier', 'rough', '--width', '160', '--height', '90', '--out', out], { cwd: rootPath(), encoding: 'utf8' });
+    const first = join(scratch, 'hand-first.png');
+    const clear = still(0, first);
+    const out = join(scratch, 'hand-later.png');
+    const done = still(later, out);
+    expect(done.status).not.toBe(0);
+    expect(existsSync(out)).toBe(false);
+    expect(existsSync(out.replace(/\.png$/, '.json'))).toBe(false);
+    expect(done.stderr.trim().split('\n')).toHaveLength(1);
+    if (clear.status === 0) {
+      // The start is built and the take's first frame is clear: the later frame is refused for the hand, by its frame.
+      expect(existsSync(first)).toBe(true);
+      expect(done.stderr).toMatch(new RegExp(`the hands stand at the head and hide the place, so nothing is drawn or recorded of the preset "start"\\. At frame ${later} of the take the page gives the hand "main" exactly the head's point`));
+    } else {
+      // No floor under the start on this tree: both frames are refused for that, in the page's own line.
+      expect(clear.stderr).toMatch(/the preset "start" is not built, so nothing is drawn or recorded of it\. \S/);
+      expect(done.stderr).toMatch(/the preset "start" is not built, so nothing is drawn or recorded of it\. \S/);
+    }
+
+    // The same take as a run of frames: seq asks for the world by --scene, draws up to the frame where the hand
+    // arrives, and leaves no frame of the run behind.
+    const name = 'preset-test-hand-later';
+    const folder = rootPath(config.tools.seq.folder, name);
+    try {
+      const run = spawnSync(process.execPath, [rootPath('tools', 'seq.mjs'), '--scene', 'world', '--take', take, '--from', '0', '--count', String(later + 1), '--tier', 'rough', '--width', '160', '--height', '90', '--name', name], { cwd: rootPath(), encoding: 'utf8' });
+      expect(run.status).not.toBe(0);
+      expect(run.stderr.trim().split('\n')).toHaveLength(1);
+      expect(existsSync(join(folder, 'frames'))).toBe(false);
+      expect(existsSync(join(folder, 'record.json'))).toBe(false);
+      if (clear.status === 0) expect(run.stderr).toMatch(/the hands stand at the head and hide the place, so nothing is drawn or recorded of the preset "start"\. At frame \d+ of the take the page gives the hand "main" exactly the head's point/);
+      else expect(run.stderr).toMatch(/the preset "start" is not built/);
+    } finally {
+      rmSync(folder, { recursive: true, force: true });
+    }
+  }, 240000);
 
   it.skipIf(!hasDist)(`still records the heavy test scene from its own take, flagged as a stand-in${hasDist ? '' : ' (NOT RUN here: dist/ is not built; make it with: npm run build)'}`, () => {
     mkdirSync(scratch, { recursive: true });

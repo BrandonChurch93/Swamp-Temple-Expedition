@@ -2571,8 +2571,8 @@
       "folder": "out/work/seq",
       "tier": "rough",
       "format": "preview",
-      "blockout": { "secondsPerArea": 4, "file": "previewBlockoutWalk" },
-      "note": "What npm run seq (tools/seq.mjs) reads; the build's starting names and number (Dec 3, 2026). folder is where a run of frames is written (kit/05-ARCHITECTURE.md, The helper commands). tier is the tier of the preview of the blockout walk (kit/08-BUILD-ORDER.md, Phase 2, step 7: the rough tier) and of a run that names none; format is the key of formats a run is drawn at. blockout.secondsPerArea is the build's starting number for 'a few seconds in each area'; blockout.file is the key of export.files that names the preview's file."
+      "blockout": { "secondsPerArea": 4, "file": "previewBlockoutWalk", "trialFile": "TRIAL-of-the-blockout-walk-not-a-preview.mp4" },
+      "note": "What npm run seq (tools/seq.mjs) reads; the build's starting names and number (Dec 3, 2026). folder is where a run of frames is written (kit/05-ARCHITECTURE.md, The helper commands). tier is the tier of the preview of the blockout walk (kit/08-BUILD-ORDER.md, Phase 2, step 7: the rough tier) and of a run that names none; format is the key of formats a run is drawn at. blockout.secondsPerArea is the build's starting number for 'a few seconds in each area'; blockout.file is the key of export.files that names the preview's file. blockout.trialFile is the name of the file a trial writes (npm run seq -- --blockout --walk <file> --trial: only the areas a part-take enters, to try the way from a take file to the encoder); it is no preview, takes no number and is sent to nobody as one."
     },
     "gate": {
       "phase2": { "walkReports": "out/work/walk", "walkReportFormat": "walk-report/1", "walkNotes": "src/walk/WALK.md" },

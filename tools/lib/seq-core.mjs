@@ -13,6 +13,7 @@ export function seqSettings(config) {
   if (typeof s.format !== 'string' || typeof config?.formats?.[s.format]?.width !== 'number') wrong.push('tools.seq.format (a key of formats)');
   if (typeof s.blockout?.secondsPerArea !== 'number' || !(s.blockout.secondsPerArea > 0)) wrong.push('tools.seq.blockout.secondsPerArea');
   if (typeof s.blockout?.file !== 'string' || typeof config?.export?.files?.[s.blockout.file] !== 'string') wrong.push('tools.seq.blockout.file (a key of export.files)');
+  if (typeof s.blockout?.trialFile !== 'string' || !s.blockout.trialFile) wrong.push('tools.seq.blockout.trialFile');
   const clock = config?.clock ?? {};
   if (!Number.isInteger(clock.tickHz) || !Number.isInteger(clock.captureFps) || clock.tickHz % clock.captureFps !== 0) wrong.push('clock.tickHz and clock.captureFps');
   if (wrong.length) throw new Error(`config/showcase.json does not hold ${wrong.join(', ')}`);
@@ -20,7 +21,7 @@ export function seqSettings(config) {
   if (format.fps !== clock.captureFps) throw new Error(`formats.${s.format}.fps (${format.fps}) is not clock.captureFps (${clock.captureFps}): a frame of a take is one step of the capture clock`);
   return {
     folder: s.folder, tier: s.tier, format: s.format, width: format.width, height: format.height, fps: format.fps,
-    ticksPerFrame: clock.tickHz / clock.captureFps, secondsPerArea: s.blockout.secondsPerArea, pattern: config.export.files[s.blockout.file],
+    ticksPerFrame: clock.tickHz / clock.captureFps, secondsPerArea: s.blockout.secondsPerArea, pattern: config.export.files[s.blockout.file], trialFile: s.blockout.trialFile,
   };
 }
 
@@ -139,7 +140,8 @@ export function runOf({ from = 0, count, takeFrames }) {
  * that tick, in the order of the route. Without `entries` (no walk yet) the runs follow one another from
  * frame 0 of the take, and the plan says that it is a stand-in. The preview wants every area of the route
  * (`whole`, as step 7 has it); a check of a take that walks a part of the route (`whole: false`) plans the
- * areas the take enters and names the rest. Returns { runs, frames, seconds, standIn, notEntered }.
+ * areas the take enters and names the rest. Returns { runs, frames, seconds, standIn, notEntered, shared }
+ * (`shared`: see sharedFrames).
  */
 export function blockoutPlan({ settings, areas, entries = null, takeFrames = null, secondsPerArea = settings.secondsPerArea, whole = true }) {
   const count = Math.round(secondsPerArea * settings.fps);
@@ -165,7 +167,21 @@ export function blockoutPlan({ settings, areas, entries = null, takeFrames = nul
     }
   }
   if (!runs.length) throw new Error('the walk\'s file enters no area of the route');
-  return { runs, frames: runs.length * count, seconds: runs.length * count / settings.fps, standIn: entries === null, notEntered };
+  return { runs, frames: runs.length * count, seconds: runs.length * count / settings.fps, standIn: entries === null, notEntered, shared: sharedFrames(runs) };
+}
+
+/**
+ * Where a run reaches into the run after it: the walker entered the next area sooner than the seconds an area
+ * is given, so those frames of the take stand in both runs and are seen twice. Returns [{ unit, next, frames }];
+ * empty where no frame is shared. Nothing is cut here: the tool says it, and the plan stays as step 7 has it.
+ */
+export function sharedFrames(runs) {
+  const out = [];
+  for (let i = 0; i + 1 < runs.length; i += 1) {
+    const frames = runs[i].from + runs[i].count - runs[i + 1].from;
+    if (frames > 0) out.push({ unit: runs[i].unit, next: runs[i + 1].unit, frames: Math.min(frames, runs[i].count) });
+  }
+  return out;
 }
 
 /** The name of a frame's file: its place in what is written, not its index in the take. */
