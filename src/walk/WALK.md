@@ -372,7 +372,7 @@ Open points:
 
 States:
 
-- `flooded.foot`: at the foot of the stair, waist-deep, at the kerb of the pool; no catch holds.
+- `flooded.foot`: at the foot of the stair, waist-deep, at the kerb of the pool; no catch holds (made by a preset, it stands at stop 1 of the area's path in `world/layout.json`, counted from 0).
 - `flooded.under`: at the kerb, the head under the water; no catch holds (the same place as `flooded.foot`).
 - `flooded.under1`: the head still under the water; 1 of the 4 catches holds (the same place as `flooded.foot`).
 - `flooded.catch1`: the head up; 1 of the 4 catches holds.

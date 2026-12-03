@@ -18,6 +18,7 @@ export interface HandsBuild {
   lanternBodyM: Vec3;
   sheathM: Vec3;
   beltHookM: Vec3;
+  postHookM: Vec3;
   sheathAtM: Vec3;
   beltHookAtM: Vec3;
   bladeThing: string;
@@ -35,7 +36,7 @@ export interface HandsBuild {
 }
 
 const NUMBERS = ['reachM', 'stowReachM', 'postHookBelowTopM', 'postHookOutM', 'bladeInPostM', 'swingMinSpeedMps', 'lanternUpBelowEyesM', 'wordsAboveM', 'wordsBesideM', 'wordsLineGapM', 'wordsFarSeconds'] as const;
-const SIZES = ['handSizeM', 'macheteBladeM', 'macheteGripM', 'lanternBodyM', 'sheathM', 'beltHookM'] as const;
+const SIZES = ['handSizeM', 'macheteBladeM', 'macheteGripM', 'lanternBodyM', 'sheathM', 'beltHookM', 'postHookM'] as const;
 const PLACES = ['sheathAtM', 'beltHookAtM'] as const;
 const THINGS = ['bladeThing', 'lightThing'] as const;
 

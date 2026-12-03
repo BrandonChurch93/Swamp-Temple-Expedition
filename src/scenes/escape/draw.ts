@@ -8,6 +8,7 @@
 import type { FolderDrawing, PlanPoint, StandIn } from '../../core/draw.ts';
 import type { World } from '../../walk/contract.ts';
 import { drawThings, standIn } from '../logrun/blockout.ts';
+import { goesDown, lowered } from './sinking.ts';
 import { boatBy, boatOf, mechanism, released, rising, travelBy, travellers, UNIT, waterOf, type EscapeSlot } from './system.ts';
 
 /** The rising water where it stands at a slot: one sheet at its surface, over what the walk is handed as water. None where none stands. */
@@ -35,6 +36,7 @@ export const drawing: FolderDrawing<EscapeSlot | undefined> = {
       if (of.inRoom < 0 && !released(slot, world)) return [];
       return [standIn(thing, travelBy(slot, world, of))];
     });
-    return [...things, ...risingOf(slot, world)];
+    // What of the escape's own lies in a room that goes down (the blocks in the hall, the water in the rooms) goes down with it.
+    return lowered([...things, ...risingOf(slot, world)], slot.sink, goesDown(world));
   },
 };

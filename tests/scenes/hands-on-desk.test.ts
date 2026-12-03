@@ -2,6 +2,7 @@
 // what the page's own device (src/capture/desktop.ts) makes of a mouse, the keys, the wheel and the buttons.
 import { describe, expect, it } from 'vitest';
 import { discRows, UNIT as GATE, type GateSlot } from '../../src/scenes/gate/system.ts';
+import { buildOf as handNumbers } from '../../src/hands/numbers.ts';
 import { allActs } from '../../src/walk/table.ts';
 import { refusedIn } from './checks.ts';
 import { DESK_MISS_M, isNear, outline, route, Walk } from './hands-walk.ts';
@@ -21,10 +22,15 @@ describe('the near half of the route, with the hands: from a desktop', () => {
     const things = want.acts.filter((a) => a.input.thing !== undefined);
     expect(walk.log.map((l) => `${l.input.verb} ${l.input.thing}`)).toEqual(things.map((a) => `${a.input.verb} ${a.input.thing}`));
     expect(walk.missM).toBeLessThanOrEqual(DESK_MISS_M);
-    // The head goes down (the C key) where the disc lies low: in the shallows, where it is lifted. Standing, the wheel does not reach it.
+    // The head stays up: the C key is never needed. A hand that reaches toward a thing that lies low comes, with the
+    // head up, within what the hands ask of a closing hand (src/hands/places.ts): at the disc in the shallows, where it
+    // is lifted (addendum 008, rule 7), and at the disc where it was set down for the blade's work.
+    expect([...walk.lowered.keys()]).toEqual([]);
     const disc = discRows(walk.of).fit.thing as string;
     const lifted = allActs(walk.of.table).find((row) => row.gives === disc && want.acts.some((a) => a.id === row.id));
-    expect([...walk.lowered.keys()]).toContain(lifted?.from);
-    expect([...walk.lowered.values()].reduce((sum, ticks) => sum + ticks, 0) * walk.of.tickSeconds).toBeLessThan(2);
+    const taken = [...walk.gripGapM.keys()];
+    expect(taken).toContain(`${disc} in ${lifted?.from}`);
+    expect(taken.filter((key) => key.startsWith(`${disc} in `)).length).toBeGreaterThan(1);
+    for (const [key, gapM] of walk.gripGapM) expect(gapM, key).toBeLessThanOrEqual(handNumbers(walk.of).reachM);
   });
 });

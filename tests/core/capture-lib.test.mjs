@@ -2,7 +2,8 @@
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { inflateSync } from 'node:zlib';
 import { afterAll, describe, expect, it } from 'vitest';
-import { encodePng, sha256 } from '../../tools/lib/capture.mjs';
+import { encodePng, sha256, standInTake, startPreset } from '../../tools/lib/capture.mjs';
+import { START_PRESET } from '../../src/capture/presets.ts';
 import { rootPath } from '../../tools/lib/config.mjs';
 import { serveDist } from '../../tools/lib/serve.mjs';
 
@@ -75,5 +76,13 @@ describe('the local server', () => {
   });
   it('says what to do when the folder is not built', async () => {
     await expect(serveDist({ dir: rootPath('out', 'work', 'no-such-folder') })).rejects.toThrow(/npm run build/);
+  });
+});
+
+describe('the take of the stand-in scene', () => {
+  it('starts at the preset the engine names as the start, read from the file that names it, with the seed it is given', () => {
+    expect(startPreset()).toBe(START_PRESET);
+    expect(standInTake({ seed: 7 })).toEqual({ preset: START_PRESET, seed: 7, inputs: [] });
+    expect(standInTake({ seed: 7 }, 12)).toEqual({ preset: START_PRESET, seed: 7, inputs: [], frames: 12 });
   });
 });

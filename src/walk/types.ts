@@ -44,6 +44,12 @@ export interface StateRow {
   room?: string;
   /** The state whose place in the world this one shares: the same spot, later in the walk. A thing set down in one is within reach in the other. */
   place?: string;
+  /**
+   * The stop of the layout's path of its unit at which a state made by a preset of the unit stands, counted from 0,
+   * where that is not the path's first point: the stop at which the row's words hold (the lead's call of Dec 3,
+   * 2026, 5:44 AM MT, on the foot of the stair of the flooded room, waist-deep).
+   */
+  stop?: number;
   open?: OpenMark;
 }
 
