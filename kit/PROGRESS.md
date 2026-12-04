@@ -1493,6 +1493,7 @@ none
 - Dec 4, 2026, 4:31 AM MT: batch 22 named to `tools_builder` in n2360: walk `03116d4b`, perform `44ca735d`, hands `3ac7a794`, hero `b2d9fcf7`, creatures `58eb608c`, far `8fa3f4bd` or take 29's `d093116b`; no head of `agent/core` until its test is mended.
 - Dec 4, 2026, 4:31 AM MT: `agent/tools-batch21a` `55ae5b3e` runs since 4:28 AM MT, ends about 5:07. Green by its four: `agent/look` `84ca749c`. Running: `agent/hands` `755f2301` (takes 37, 39), `agent/scenes-far` `d093116b` (take 29).
 - Dec 4, 2026, 4:31 AM MT: `hero_builder` measured the head's stone from 9,156 eye places: 12.4 percent of its triangles are seen from none; nothing thinned. Its far side is seen, against its earlier line. Two ruled-camera frames sent.
+- Dec 4, 2026, 4:35 AM MT: compaction, the hundred-and-fifty-ninth. The check of the approved pictures passed, 26 of 26. After its summary, before its reading, a fault: a note in the lead's file, status s2200 sent; nothing taken back.
 
 ## From planning (Dec 1, 2026)
 
