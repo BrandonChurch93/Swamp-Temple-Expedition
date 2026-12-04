@@ -126,7 +126,7 @@ export function writeOut(file, data) {
  * Serves dist/, starts the browser through tools/lib/browser.mjs, opens the page and waits for window.showcase.ready.
  * Resolves to a session { page, info, close() } (and, beside the contract, loadSeconds, url, browser, messages).
  */
-export async function openShowcase({ mode = 'capture', width, height, tier, query = {} } = {}) {
+export async function openShowcase({ mode = 'capture', width, height, tier, query = {}, before = null } = {}) {
   const config = readConfig();
   const w = width ?? config.formats.preview.width;
   const h = height ?? config.formats.preview.height;
@@ -145,6 +145,8 @@ export async function openShowcase({ mode = 'capture', width, height, tier, quer
     page.on('pageerror', (e) => messages.push(`pageerror: ${e.message}`));
     const params = new URLSearchParams({ mode, ...(tier ? { tier } : {}), ...Object.fromEntries(Object.entries(query).map(([k, v]) => [k, String(v)])) });
     const url = `${server.url}?${params.toString()}`;
+    // `before`, where one is given, is handed the page before it is sent to the address: a probe lays its hold on the page's loads there.
+    if (before) await before(page);
     await page.goto(url, { waitUntil: 'load', timeout: 180000 });
     await page.waitForFunction(() => Boolean(window.showcase && window.showcase.ready), null, { timeout: 180000 });
     let info;
