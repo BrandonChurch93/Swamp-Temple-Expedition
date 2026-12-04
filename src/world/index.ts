@@ -7,11 +7,13 @@
 // `LookScene` and `LookHook`, written out here so that this folder stands on a tree that has no hook yet.
 //
 // Where the walker's eyes stand in no area of the outside (an area of world/layout.json with a fog), the look
-// draws the drawer's own plain pass and hands in no grade: the inside is not built in this folder yet.
+// draws the drawer's own plain pass and hands in no grade, and lights it with the inside's first light
+// (./inside.ts) in the place of the drawer's own lights: the daylight through the openings the layout gives.
 import type * as THREE from 'three';
 import type { FrameRenderer, GradeNumbers, SampleContext } from '../core/renderer.ts';
 import type { WorldPicture } from '../core/standins.ts';
 import { configPaths } from './config-paths.ts';
+import { InsideLook } from './inside.ts';
 import { readLook, type Triple } from './look.ts';
 import { Sheets, pageSheets, type SheetLoader } from './maps.ts';
 import { LIGHT_VIEW, OutsideLook } from './outside.ts';
@@ -147,7 +149,8 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
   const around: Box = { min: [every(0, Math.min, 'min'), every(1, Math.min, 'min'), every(2, Math.min, 'min')], max: [every(0, Math.max, 'max'), every(1, Math.max, 'max'), every(2, Math.max, 'max')] };
   const directionToSun = sunOf(facts.layout);
   // The groups the outside draws are found by their place in the config's list, as ./look.ts finds them.
-  const [sun, sky, , lantern] = groups as string[];
+  const [sun, sky, openings, lantern] = groups as string[];
+  const inside = new InsideLook({ look, layout: facts.layout, openings });
   const outside = new OutsideLook({ seed, look, groups: { sun, sky, lantern }, directionToSun, waterY: wet.waterY, covers, around, roundSides, exposure: look.exposure.byArea[wet.id], shore: shoreFeet(facts.layout, look.water.weedShoreUnderM, look.water.weedShoreRiseM) });
   outside.shadowWithSample = true;
   // The units' tables are read from the config whether or not sheets are bound, so that a cut that lacks one says so.
@@ -184,11 +187,26 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
     drawSample(ctx: SampleContext, scene: LookSceneIn): void {
       const r = ctx.frame.renderer;
       if (!area?.outside) {
-        // The inside: the drawer's own plain pass, as it draws it itself.
-        r.setRenderTarget(ctx.sceneTarget);
-        r.setClearColor(0x000000, 1);
-        r.clear();
-        r.render(scene.group, ctx.camera);
+        // The inside: the drawer's own plain pass, as it draws it itself, but for the light. The drawer's own lights
+        // (the sun and the sky of the outside) are hidden for the sample and the inside's own stand in the group.
+        const dark: THREE.Object3D[] = [];
+        scene.group.traverse((o) => {
+          if ((o as THREE.Light).isLight === true && o.visible) {
+            o.visible = false;
+            dark.push(o);
+          }
+        });
+        inside.showAlone(ctx.diagnostic === LIGHT_VIEW ? ((ctx as { lightGroup?: string | null }).lightGroup ?? null) : null);
+        scene.group.add(inside.rig);
+        try {
+          r.setRenderTarget(ctx.sceneTarget);
+          r.setClearColor(0x000000, 1);
+          r.clear();
+          r.render(scene.group, ctx.camera);
+        } finally {
+          scene.group.remove(inside.rig);
+          for (const o of dark) o.visible = true;
+        }
         ctx.accumulate();
         return;
       }

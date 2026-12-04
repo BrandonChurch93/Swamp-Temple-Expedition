@@ -94,6 +94,40 @@
     "easeSeconds": 1.5,
     "easeSecondsNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. How long the exposure takes to ease from one area to the next, in seconds."
   },
+  "inside": {
+    "note": "The first light of the inside (src/world/inside.ts; kit/04-LOOK.md, 3. The light). Daylight comes in through the openings world/layout.json gives, in the group openings of lightGroups: one narrow cone for each, and a small share of it from all round as the light the room throws back. No shadow, no shaft in the mist, no lantern and no heart's sun yet.",
+    "shaftState": "sun shaft",
+    "shaftStateNote": "The build's starting number (a word here, not a number), set by the quality team on Dec 3, 2026, before any frame of the inside was drawn or measured against a picture; it is tuned by measuring, and every change is logged. The word of `state` in an entry of an inside area's `fires` in world/layout.json that marks daylight through an opening: read here, so that the code holds no word of the layout.",
+    "openingKind": "void",
+    "openingKindNote": "The build's starting number (a word here, not a number), set by the quality team on Dec 3, 2026, before any frame of the inside was drawn or measured against a picture; it is tuned by measuring, and every change is logged. The word of `kind` of a solid of world/layout.json that is an opening: the shaft is as wide as the one its place lies in.",
+    "shaftAlong": [
+      0,
+      -1,
+      0
+    ],
+    "shaftAlongNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any frame of the inside was drawn or measured against a picture; it is tuned by measuring, and every change is logged. The direction a shaft's light travels where shaftAlongByFire names none for it: straight down, as light through a hole in a roof. world/layout.json gives each shaft a place and a note in words and no direction: named to the lead as a key the layout lacks.",
+    "shaftAlongByFire": {
+      "note": "The direction a shaft's light travels, by the name of its entry of `fires` in world/layout.json, in the layout's frame. A name here that the layout does not carry is a loud failure.",
+      "Gap high in the right wall": {
+        "along": [
+          -0.591,
+          -0.748,
+          0.302
+        ],
+        "alongNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any frame of the inside was drawn or measured against a picture; it is tuned by measuring, and every change is logged. STATED by scenes_far_builder for its working take of the hall of roots (its mail of 10:18 PM MT, Dec 3, 2026): the line from the middle of the gap's opening on the wall's inner face, (2.5, 2.72, -18.05), to the bright patch of the layout's note, (0.35, 0, -16.95); 48.4 degrees over the floor. The shaft passes the middle of that face, which the code finds from the layout's void."
+      }
+    },
+    "shaftHalfWidthM": 0.6,
+    "shaftHalfWidthMNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any frame of the inside was drawn or measured against a picture; it is tuned by measuring, and every change is logged. Half the width of a shaft whose place lies in no opening of the layout, m.",
+    "shaftFromM": 30,
+    "shaftFromMNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any frame of the inside was drawn or measured against a picture; it is tuned by measuring, and every change is logged. How far behind its opening a shaft's light starts, m: the further, the nearer its rays run side by side, as the sun's do.",
+    "shaftSoft01": 0.35,
+    "shaftSoft01Note": "The build's starting number, set by the quality team on Dec 3, 2026, before any frame of the inside was drawn or measured against a picture; it is tuned by measuring, and every change is logged. How soft the rim of a shaft is: the share of its half width over which it fades (0 a hard rim, 1 soft to the middle).",
+    "bounce01": 0.012,
+    "bounce01Note": "The build's starting number, set by the quality team on Dec 3, 2026, before any frame of the inside was drawn or measured against a picture; it is tuned by measuring, and every change is logged. The light the room throws back, as a share of the openings' strength, from all round: what no shaft reaches is dark, and the shapes in it can still be made out.",
+    "bounceBelow01": 0.4,
+    "bounceBelow01Note": "The build's starting number, set by the quality team on Dec 3, 2026, before any frame of the inside was drawn or measured against a picture; it is tuned by measuring, and every change is logged. The share of that soft light that comes from below (off the floor) against that from above."
+  },
   "toneCurve": {
     "note": "The filmic curve on linear light, y = x(a x + b) / (x(c x + d) + e), the fitted curve of K. Narkowicz: the numbers the last pass of src/core/renderer.ts holds today as its own; they are named here so that the look owns them once the engine reads them.",
     "a": 2.51,
