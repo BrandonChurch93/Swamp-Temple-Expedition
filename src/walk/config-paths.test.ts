@@ -3,6 +3,8 @@
 // list that lacks one of its paths does not (src/core/draw.ts, THE KEYS OF THE CONFIG A FOLDER READS).
 import { describe, expect, it } from 'vitest';
 import { resolve } from 'node:path';
+import { arrivalOf } from './arrival.ts';
+import { scatterOf } from './scatter.ts';
 import { configPaths } from './config-paths.ts';
 import { freeFigures } from './free.ts';
 import { logList, logRunOf } from './logline.ts';
@@ -76,6 +78,10 @@ function made(config: WalkConfig): string {
     words: wordsPlace(world.table.numbers, far, [0, config.walk.eyeHeightM, 0]),
     // The figures of the lists of free walkers (./free.ts), as the lists read them.
     free: freeFigures(world),
+    // The timetable of the landing's arrival (./arrival.ts), as the animal's code reads it.
+    arrival: arrivalOf(world),
+    // The timetable of the two alligators of the escape (./scatter.ts), as the animal's code reads it.
+    scatter: scatterOf(world),
   });
 }
 
