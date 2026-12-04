@@ -22,6 +22,9 @@ export type GrainFrom = 'attribute' | 'tangent' | 'up';
 
 const SURFACE_PARS = /* glsl */ `
 varying vec3 vLookWorld;
+#ifdef LOOK_TONE
+  varying float vLookTone;
+#endif
 #ifdef LOOK_OWN_SPACE
   varying vec3 vLookOwn;
 #endif
@@ -140,6 +143,10 @@ if (uSfOn > 0.5 && uLookPlain < 0.5) {
     sfAlbedo = texture2D(map, vMapUv).rgb * uSfSheet.rgb;
     sfSeam = 0.0;
   #endif
+  #ifdef LOOK_TONE
+    // The maker's tone, one number a point of the mesh (toneOf): onto the surface's own colour, before lichen, moss and wet.
+    sfAlbedo *= vLookTone;
+  #endif
   float sfRough = uSfMore.w;
   // Lichen: pale specks on what has stood long in the air. Where a pixel is wider than a speck the specks go to their mean:
   // the share of the surface they cover, so that a stone keeps its pale tone far off.
@@ -250,6 +257,21 @@ export function grainOffset(seed: number): Triple {
   return [part(0x9e37), part(0x85eb), part(0xc2b2)];
 }
 
+/**
+ * The name, on the page, of the attribute that holds a built shape's tone (agreed with the maker of the creatures,
+ * Dec 3, 2026): the file has it as `_TONE`, one float a point, and the reader of the file hands it on in small letters.
+ */
+export const TONE_ATTRIBUTE = '_tone';
+
+/**
+ * A surface's own colour under the maker's tone: the same line as the shader's. 1 leaves the colour as it is, less
+ * darkens it, more makes it paler; it is laid in linear light, before lichen, moss, wet and the light, and nothing
+ * is clamped. A mesh without the attribute is drawn by a program that has no such line: it reads as 1.
+ */
+export function toneOf(colour: Triple, tone: number): Triple {
+  return [colour[0] * tone, colour[1] * tone, colour[2] * tone];
+}
+
 // The place of a corner in its shape's own space at rest, in metres: `position` is the corner before any skeleton
 // bends it, and the lengths of the model matrix's columns are the sizes the shape is drawn at.
 const OWN_PLACE = 'vLookOwn = position * vec3(length(modelMatrix[0].xyz), length(modelMatrix[1].xyz), length(modelMatrix[2].xyz));';
@@ -258,9 +280,10 @@ const OWN_PLACE = 'vLookOwn = position * vec3(length(modelMatrix[0].xyz), length
  * The material of one surface. `name` is a key of `surfaces.byName` in the look file, or null for a grey
  * stand-in that has no surface yet (the look's `standIn`). `own` is the material a built model came with:
  * its maps (colour, normal) are kept under the recipe. `moves` says the mesh is bent by a skeleton: its grain is
- * then laid in the shape's own space at rest, as it is for every surface the look file calls carried.
+ * then laid in the shape's own space at rest, as it is for every surface the look file calls carried. `tone` says
+ * the mesh has the attribute `${TONE_ATTRIBUTE}` (see toneOf): one number a point, laid onto the surface's own colour.
  */
-export function surfaceMaterial(name: string | null, look: LookNumbers, facts: SurfaceFacts, grain: GrainFrom, own: THREE.MeshStandardMaterial | null = null, moves = false): THREE.MeshStandardMaterial {
+export function surfaceMaterial(name: string | null, look: LookNumbers, facts: SurfaceFacts, grain: GrainFrom, own: THREE.MeshStandardMaterial | null = null, moves = false, tone = false): THREE.MeshStandardMaterial {
   const s = look.surfaces;
   const grey = look.standIn.albedo01;
   const material = new THREE.MeshStandardMaterial({ color: colourOf([grey, grey, grey]), roughness: look.standIn.roughness01, metalness: 0 });
@@ -308,16 +331,16 @@ export function surfaceMaterial(name: string | null, look: LookNumbers, facts: S
     Object.assign(shader.uniforms, uniforms);
     const grainLine = grain === 'attribute' ? 'vLookGrain = aLookGrain;' : grain === 'tangent' ? (ownSpace ? 'vLookGrain = normalize(tangent.xyz);' : 'vLookGrain = normalize(mat3(modelMatrix) * tangent.xyz);') : 'vLookGrain = vec3(0.0, 1.0, 0.0);';
     shader.vertexShader = shader.vertexShader
-      .replace('#include <common>', `#include <common>\nvarying vec3 vLookWorld;\nvarying vec3 vLookGrain;${ownSpace ? '\nvarying vec3 vLookOwn;' : ''}${grain === 'attribute' ? '\nattribute vec3 aLookGrain;' : grain === 'tangent' ? '\n#ifndef USE_TANGENT\nattribute vec4 tangent;\n#endif' : ''}`)
-      .replace('#include <project_vertex>', `#include <project_vertex>\nvLookWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;\n${ownSpace ? `${OWN_PLACE}\n` : ''}${grainLine}`);
+      .replace('#include <common>', `#include <common>\nvarying vec3 vLookWorld;\nvarying vec3 vLookGrain;${ownSpace ? '\nvarying vec3 vLookOwn;' : ''}${tone ? `\nattribute float ${TONE_ATTRIBUTE};\nvarying float vLookTone;` : ''}${grain === 'attribute' ? '\nattribute vec3 aLookGrain;' : grain === 'tangent' ? '\n#ifndef USE_TANGENT\nattribute vec4 tangent;\n#endif' : ''}`)
+      .replace('#include <project_vertex>', `#include <project_vertex>\nvLookWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;\n${ownSpace ? `${OWN_PLACE}\n` : ''}${tone ? `vLookTone = ${TONE_ATTRIBUTE};\n` : ''}${grainLine}`);
     shader.fragmentShader = shader.fragmentShader
-      .replace('#include <common>', `#include <common>\n${ownSpace ? '#define LOOK_OWN_SPACE\n' : ''}${SURFACE_PARS}`)
+      .replace('#include <common>', `#include <common>\n${ownSpace ? '#define LOOK_OWN_SPACE\n' : ''}${tone ? '#define LOOK_TONE\n' : ''}${SURFACE_PARS}`)
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>\n${SURFACE_BODY}`)
       .replace('#include <lights_fragment_end>', `#include <lights_fragment_end>\n${THROUGH}\n${RIM}`)
       .replace('#include <opaque_fragment>', `#include <opaque_fragment>\n${SEE_INTO}`);
   };
   // One program for each way the grain is found, shared by every surface: the surfaces differ by their numbers alone.
-  material.customProgramCacheKey = () => `look-surface-${grain}${ownSpace ? '-own' : ''}`;
+  material.customProgramCacheKey = () => `look-surface-${grain}${ownSpace ? '-own' : ''}${tone ? '-tone' : ''}`;
   material.name = name ?? '';
   return material;
 }

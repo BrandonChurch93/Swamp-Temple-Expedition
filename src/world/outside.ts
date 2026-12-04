@@ -17,7 +17,7 @@ import { marchStepsOf } from './look.ts';
 import type { LookNumbers, Triple } from './look.ts';
 import { cutCards, cutOfSample } from './maps.ts';
 import { shoreMap, type ShoreFoot } from './shore.ts';
-import { surfaceMaterial } from './surfaces.ts';
+import { TONE_ATTRIBUTE, surfaceMaterial } from './surfaces.ts';
 
 /** What the look of the outside is made from, beside the look's numbers. */
 export interface OutsideFacts {
@@ -906,11 +906,11 @@ export class OutsideLook implements DrawableScene {
   dressModel(object: THREE.Object3D, sheets: { dress(material: THREE.MeshStandardMaterial): void } | null = null): void {
     const made = new Map<string, THREE.MeshStandardMaterial>();
     // The grain runs along a mesh's tangents; a mesh that has none takes it upward.
-    const dressed = (own: THREE.Material, grain: 'tangent' | 'up', masks: boolean, moves: boolean): THREE.MeshStandardMaterial => {
-      const key = `${own.uuid} ${grain} ${masks} ${moves}`;
+    const dressed = (own: THREE.Material, grain: 'tangent' | 'up', masks: boolean, moves: boolean, tone: boolean): THREE.MeshStandardMaterial => {
+      const key = `${own.uuid} ${grain} ${masks} ${moves} ${tone}`;
       let have = made.get(key);
       if (!have) {
-        have = surfaceMaterial(own.name, this.facts.look, { seed: this.facts.seed, waterY: this.facts.waterY, pass: this.into }, grain, (own as THREE.MeshStandardMaterial).isMeshStandardMaterial ? (own as THREE.MeshStandardMaterial) : null, moves);
+        have = surfaceMaterial(own.name, this.facts.look, { seed: this.facts.seed, waterY: this.facts.waterY, pass: this.into }, grain, (own as THREE.MeshStandardMaterial).isMeshStandardMaterial ? (own as THREE.MeshStandardMaterial) : null, moves, tone);
         have.vertexColors = masks;
         // The maker's sheets for this name, where the folder of the model's file lists them: laid once they are read.
         sheets?.dress(have);
@@ -926,7 +926,9 @@ export class OutsideLook implements DrawableScene {
       const masks = Boolean(mesh.geometry.getAttribute('color'));
       // A mesh a skeleton bends (a hand, a creature) carries its grain with it.
       const moves = (mesh as THREE.Mesh & { isSkinnedMesh?: boolean }).isSkinnedMesh === true;
-      mesh.material = Array.isArray(mesh.material) ? mesh.material.map((own) => dressed(own, grain, masks, moves)) : dressed(mesh.material, grain, masks, moves);
+      // The maker's tone: one number a point, where the file has it (./surfaces.ts, toneOf).
+      const tone = Boolean(mesh.geometry.getAttribute(TONE_ATTRIBUTE));
+      mesh.material = Array.isArray(mesh.material) ? mesh.material.map((own) => dressed(own, grain, masks, moves, tone)) : dressed(mesh.material, grain, masks, moves, tone);
       mesh.castShadow = true;
       mesh.receiveShadow = true;
     });
