@@ -410,7 +410,7 @@ def sweep_line(s, side, trees):
     inward = (Vector((c.x, 0, c.z)) - tc).normalized(); off = az * (side * Sw['apartM'])
     def at(x, over, k=1.0): p = c + ax * x + off * k; p.y = DECK_Y + over; return p
     P0 = tc + inward * (t['size'][0] * Sw['intoTrunk']); P0.y = WATER_Y + rs.uniform(*Sw['onTrunkM'])
-    ctrl = [P0, at(side * rs.uniform(*Sw['lowXM']), rs.uniform(*Sw['lowOverDeckM'])), at(side * Sw['hangXM'], Sw['hangOverDeckM']),
+    ctrl = [P0, at(side * rs.uniform(*Sw['lowXM']), rs.uniform(*Sw['lowOverDeckM'])), at(side * (Sw['hangBySideM'][0 if side < 0 else 1][0] if Sw.get('hangBySideM') else Sw['hangXM']), Sw['hangBySideM'][0 if side < 0 else 1][1] if Sw.get('hangBySideM') else Sw['hangOverDeckM']),
             at(-side * rs.uniform(*Sw['overWayXM']), rs.uniform(*Sw['overWayM'])), at(-side * w / 2, c.y + h / 2 - DECK_Y, 0.3)]
     ext = [ctrl[0]] + ctrl + [ctrl[-1]]; line = []
     for k in range(1, len(ext) - 2):
@@ -449,23 +449,28 @@ def curtain(s, part, rng, trees):
         for i in range(cls['count']):
             key = f"{s['name']}:stem:{cls['name']}:{i}"; r = rng_for(key)
             u = (i + r.uniform(0.1, 0.9)) / cls['count']; x = (u - 0.5) * w
-            if cls.get('besideWay'): side = -1 if i % 2 == 0 else 1; x = side * r.uniform(*(cls.get('wayXM') or (Cu['wayHalfM'] + 0.08, w / 2)))
-            rr = r.uniform(*cls['radiusM']); zz = r.uniform(-1, 1) * s['size'][2] / 2
+            if cls.get('besideWay'): side = -1 if i % 2 == 0 else 1; x = side * r.uniform(*((cls['wayXBySideM'][0 if side < 0 else 1] if cls.get('wayXBySideM') else cls.get('wayXM')) or (Cu['wayHalfM'] + 0.08, w / 2)))
+            rr = r.uniform(*cls['radiusM']) * (cls['girthBySide'][0 if x < 0 else 1] if cls.get('girthBySide') else 1.0); zz = r.uniform(-1, 1) * s['size'][2] / 2
             A = c + ax * (x + (math.copysign(r.uniform(*Cu['slantM']), x) if cls.get('besideWay') else 0.0)) + az * zz; A.y = top - 0.12 * 4 * clamp(u) * (1 - clamp(u))
             end_y = bottom + r.uniform(*cls['overDeckM']); B = c + ax * (x + r.uniform(-0.08, 0.08)) + az * (zz + r.uniform(-0.08, 0.08)); B.y = end_y
+            bend = None
             if cls.get('hangsFromSweep') and sweeps:
                 # It hangs from the heavy liana that sweeps across on its side, where that passes over its place.
                 sw = sweeps[1 if x > 0 else -1]; H = min(sw['line'], key=lambda p_: abs((p_ - c).dot(ax) - x) + (0 if p_.y < DECK_Y + Cu['sweep']['overWayM'][0] else 1e6))
-                A = H - Vector((0, sw['r'] * Cu['sweep']['hangsUnder'], 0)); B = c + ax * ((A - c).dot(ax) - math.copysign(Cu['sweep']['stubLean'] * (A.y - end_y), x)) + az * (A - c).dot(az); B.y = end_y
+                A = H - Vector((0, sw['r'] * Cu['sweep']['hangsUnder'], 0)); B = c + ax * ((A - c).dot(ax) - math.copysign((cls['leanBySide'][0 if x < 0 else 1] if cls.get('leanBySide') else Cu['sweep']['stubLean']) * (A.y - end_y), x)) + az * (A - c).dot(az); B.y = end_y
                 # Its lower end leans to the side the walker comes from, so that he sees the pale face of the cut (LOOK).
                 came = Vector(AREA['path'][0]['p']) - c; B += (az if az.dot(came) > 0 else -az) * (cls.get('towardWalker', 0.0) * (A.y - end_y))
-            ln = (B - A).length; n = max(10, int(ln / cls['stepM'])); kk = r.random() * 99
+                if cls.get('fromTopThroughSweep'):
+                    # LOOK: the stub is the lower end of a thick stem that comes down from over the top of the view, and the liana winds past it. From the curtain's top it comes down
+                    # in the curtain's own plane, leaning as its stub leans, to the place where its liana passes; there it turns toward the walker.
+                    bend = A.copy(); A = bend + ax * math.copysign((cls['leanBySide'][0 if x < 0 else 1] if cls.get('leanBySide') else Cu['sweep']['stubLean']) * (top - bend.y), x); A.y = top
+            ln = (B - A).length if bend is None else (bend - A).length + (B - bend).length; qb = None if bend is None else (bend - A).length / ln; n = max(10, int(ln / cls['stepM'])); kk = r.random() * 99
             knots = [(0.0, 0.0, 0.0)] + sorted((r.uniform(0.08, 0.95), r.uniform(-1, 1), r.uniform(-1, 1)) for _ in range(r.randint(*cls['kinks']))) + [(1.0, r.uniform(-0.5, 0.5), r.uniform(-0.5, 0.5))]
             pts, rad = [], []
             for j in range(n + 1):
                 q = j / n; k1 = max(k_ for k_ in range(len(knots) - 1) if knots[k_][0] <= q); a_, b_ = knots[k1], knots[k1 + 1]; f = (q - a_[0]) / max(1e-6, b_[0] - a_[0])
                 ox = a_[1] + (b_[1] - a_[1]) * f + 0.35 * nz(kk, q * ln * 1.6, 0); oz = a_[2] + (b_[2] - a_[2]) * f + 0.35 * nz(0, q * ln * 1.6, kk)
-                pts.append(A.lerp(B, q) + (ax * ox + az * (oz * 0.5)) * (cls['wanderM'] * min(1.0, q * 4)))
+                pts.append((A.lerp(B, q) if bend is None else A.lerp(bend, q / qb) if q < qb else bend.lerp(B, (q - qb) / (1 - qb))) + (ax * ox + az * (oz * 0.5)) * (cls['wanderM'] * min(1.0, q * 4)))
                 rad.append(rr * (1 - (1 - cls['tipOfRadius']) * q ** 1.5) * (0.88 + 0.3 * abs(nz(kk, q * ln * 2.2, 3))))
             cut_y = DECK_Y + (r.uniform(*cls['cutM']) if cls.get('cutM') else r.uniform(*Cu['cutHighM']) if abs(x) < Cu['wayHalfM'] else r.uniform(*Cu['cutLowM']))
             if cls.get('stubTaper'):
@@ -487,7 +492,7 @@ def curtain(s, part, rng, trees):
                         for j in range(a_, b_ + 1): pts[j] = pts[j] + bow * (amp * ln_ * math.sin(math.pi * ((j - a_) / (b_ - a_)) ** skew) ** 2)
                         lie = b_ - a_
             stems.append({'lie': lie, 'bark': 'material' in cls, 'key': key, 'pts': pts, 'rad': rad, 'r': rr, 'segs': cls['segs'], 'twin': (r.uniform(0.45, 0.8) if r.random() < cls['twin'] else 0.0), 'twinAt': r.uniform(0, 6.28), 'twinTurnsPerM': r.uniform(0.5, 1.4),
-                          'leafy': cls['leaves'] * (1.0 if r.random() < cls['leafyShare'] else 0.0), 'cutY': cut_y, 'material': cls.get('material', 'leafy-door-vines'), 'outward': bool(cls.get('fallsOutward')), 'cls': cls['name'], 'x': x, 'step': cls['stepM'], 'short': cls.get('shortM'), 'fibres': cls.get('fibres')})
+                          'leafy': cls['leaves'] * (1.0 if r.random() < cls['leafyShare'] else 0.0), 'cutY': cut_y, 'material': cls.get('material', 'leafy-door-vines'), 'outward': bool(cls.get('fallsOutward')), 'cls': cls['name'], 'x': x, 'step': cls['stepM'], 'short': cls.get('shortM'), 'fibres': cls.get('fibres'), 'endCore': cls.get('endCore'), 'holdAt': 0 if bend is None else next(j for j in range(n + 1) if j / n >= qb)})
     for piece in ('whole', 'cut'):
         # The whole curtain is one shape. The cut one is a file of nodes: what stays still, each stub that hangs and swings, each length that falls.
         own = f'{part}#{piece}' if piece == 'whole' else f'{part}#{piece}@still'
@@ -553,9 +558,13 @@ def cut_stems(s, part, stems, c, ax, w, door):
         if len(keep) < 3: continue
         at = keep[-1]; start = r.uniform(0, Mv['startShare'])
         own = f'{part}#cut@hang-{k:02d}'; vsh, ends, lsh = shapes(own, st)
-        woody(vsh, pts, rad, st, ends, torn=rad[at] * torn_of(rad[at], st.get('fibres')), only=(0, at)); leaves(lsh, pts, rad, st, only=(0, at))
+        h0 = st.get('holdAt', 0) if st.get('holdAt', 0) < at - 2 else 0
+        if h0:
+            # A stem that its liana holds: what is over the liana stays still with the curtain; only the stub under it hangs and swings, about the place where it is held.
+            ssh, sends, _ = shapes(f'{part}#cut@still', st); woody(ssh, pts, rad, st, sends, only=(0, h0))
+        woody(vsh, pts, rad, st, ends, torn=rad[at] * torn_of(rad[at], st.get('fibres')), only=(h0, at)); leaves(lsh, pts, rad, st, only=(h0, at))
         axis = Quaternion(up, math.radians(r.uniform(-Mv['swingYawDeg'], Mv['swingYawDeg']))) @ ax
-        NODES[own] = {'node': f'hang-{k:02d}', 'pivot': pts[0].copy(), 'p': pts[0].copy(), 'q': Quaternion(),
+        NODES[own] = {'node': f'hang-{k:02d}', 'pivot': pts[h0].copy(), 'p': pts[h0].copy(), 'q': Quaternion(),
                       'moves': {'kind': 'swing', 'startShare': round(start, 3), 'axis': [round(v, 4) for v in axis], 'deg': round(r.uniform(*Mv['swingDeg']) * r.choice((-1, 1)), 2), 'turns': round(r.uniform(*Mv['swingTurns']), 2)}}
         if n - at < 3 or pts[at].y - pts[-1].y < Mv['leastM']: continue
         # A stem falls as one length. A thick one that takes two strokes falls as two: the short length between the strokes
@@ -684,7 +693,7 @@ def woody(vsh, pts, rad, st, ends, torn=0.0, torn_start=0.0, only=None):
         for i in range(1, len(pts)): run.append(run[-1] + (pts[i] - pts[i - 1]).length)
         top = [math.exp(-d / skin['topM']) for d in run]
         more = {'skin': skin, 'moss': [skin['topMoss'] * t for t in top[a:b + 1]], 'hollow': [skin['hollowAtTop'] * t for t in top[a:b + 1]]}
-    tube(vsh, pts[a:b + 1], rad[a:b + 1], segs=st['segs'], tile=0.5, broken_end=torn, torn_start=torn_start, end_sh=ends, core=SH['curtain']['endCore'], shut=SH['curtain']['endShut'], **more)
+    tube(vsh, pts[a:b + 1], rad[a:b + 1], segs=st['segs'], tile=0.5, broken_end=torn, torn_start=torn_start, end_sh=ends, core=SH['curtain']['endCore'] if st.get('endCore') is None else st['endCore'], shut=SH['curtain']['endShut'], **more)
     if torn: splinters(ends, pts[b], (pts[b] - pts[b - 1]).normalized(), rad[b], f"{st['key']}:splinters:end:{a}:{b}", of=st.get('fibres'))
     if torn_start: splinters(ends, pts[a], (pts[a] - pts[a + 1]).normalized(), rad[a], f"{st['key']}:splinters:start:{a}:{b}", of=st.get('fibres'))
     if st['twin']:
@@ -694,7 +703,7 @@ def woody(vsh, pts, rad, st, ends, torn=0.0, torn_start=0.0, only=None):
             t = (pts[min(i + 1, n - 1)] - pts[max(i - 1, 0)]).normalized(); e1 = t.cross(Vector((0, 0, 1))); e1 = e1.normalized() if e1.length > 1e-3 else Vector((1, 0, 0)); e2 = t.cross(e1)
             tw = st['twinAt'] + run * st['twinTurnsPerM'] * 2 * math.pi
             second.append(p_ + (e1 * math.cos(tw) + e2 * math.sin(tw)) * (rad[i] * (1 + st['twin']) * 0.95))
-        tube(vsh, second[a:b + 1], [r_ * st['twin'] for r_ in rad[a:b + 1]], segs=max(5, st['segs'] - 3), tile=0.5, broken_end=torn * st['twin'], torn_start=torn_start * st['twin'], end_sh=ends, core=SH['curtain']['endCore'], shut=SH['curtain']['endShut'], **more)
+        tube(vsh, second[a:b + 1], [r_ * st['twin'] for r_ in rad[a:b + 1]], segs=max(5, st['segs'] - 3), tile=0.5, broken_end=torn * st['twin'], torn_start=torn_start * st['twin'], end_sh=ends, core=SH['curtain']['endCore'] if st.get('endCore') is None else st['endCore'], shut=SH['curtain']['endShut'], **more)
 
 def leaves(lsh, pts, rad, st, only=None, keep=None):
     """The leaves of a stem: small, in ones and twos and threes, each on its own short stalk, folded along its rib; both faces are made. `only` names the first and last point of the length whose leaves are made; `keep` says of a leaf's corners whether it is made."""
