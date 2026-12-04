@@ -1305,6 +1305,7 @@ none
 - Dec 3, 2026, 10:39 PM MT: also not handed in: the stubs' sixth run (`agent/scenes-near` `ececbd23`), roof tree take 5 (first split at y 6.9, MEASURED), the arm's takes 27 to 29 and blade take 19 (`agent/hands` `1c06317`).
 - Dec 3, 2026, 10:39 PM MT: the manager's word of 9:34 PM MT is met: its label in the 9:24 PM MT entry (Calls by the manager) reads rows ESTIMATED, heights MEASURED.
 - Dec 3, 2026, 10:39 PM MT: fourteen pictures go with the status, each opened first (Latest pictures). Named from them: the hall's far end stacked bars, the head's face near black, the alligator's eye small, arm and tools hanging.
+- Dec 3, 2026, 10:42 PM MT: compaction, the hundred-and-twenty-eighth. The check of the approved pictures passed, 26 of 26. Two mail-log lines, the PROGRESS edit `cbe47d2` and the tick `f414c88` follow its summary under guard 127: made before it.
 
 ## From planning (Dec 1, 2026)
 
