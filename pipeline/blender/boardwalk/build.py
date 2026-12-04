@@ -748,7 +748,7 @@ def leaves(lsh, pts, rad, st, only=None, keep=None):
 LEAF_T = (0.22, 0.5, 0.78)
 
 def reeds(part, trees, door):
-    Rd = SH['reeds']; sh = shape(part, 'fern'); rng = rng_for('reeds'); spots = []
+    Rd = SH['reeds']; sh = shape(part, Rd['material']); rng = rng_for('reeds'); spots = []
     for t in trees:
         for ci in range(rng.randint(*Rd['clumpsPerTrunk'])):
             a = rng.uniform(0, 2 * math.pi); dist = t['size'][0] / 2 * rng.uniform(*Rd['outOfRadius']); spots.append((t['centre'][0] + dist * math.cos(a), t['centre'][2] + dist * math.sin(a), 1.3))

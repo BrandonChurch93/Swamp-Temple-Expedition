@@ -307,6 +307,11 @@
     0.26,
     0.12
    ],
+   "reed": [
+    0.42,
+    0.36,
+    0.14
+   ],
    "canopy-leaf": [
     0.13,
     0.2,
@@ -883,6 +888,8 @@
   }
  },
  "reeds": {
+  "material": "reed",
+  "materialNote": "The surface name the blades wear (the lead's ruling of Dec 3, 2026, 7:19 PM MT, note n1925, point 2): a name of their own, so that the look can tint them gold in the sun; `fern` stays the causeway head's. The kit's list of materials has no reed.",
   "clumpsPerTrunk": [
    2,
    4
