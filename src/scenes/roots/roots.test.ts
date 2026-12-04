@@ -5,7 +5,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import type { DrawList } from '../../core/draw.ts';
+import { standInsOf, type DrawList } from '../../core/draw.ts';
 import { placeOf } from '../../walk/step.ts';
 import { readWalkSources } from '../../walk/sources-node.ts';
 import type { MovingShape, Shape } from '../../walk/contract.ts';
@@ -14,8 +14,8 @@ import type { World } from '../../walk/contract.ts';
 import type { WalkSources } from '../../walk/sources.ts';
 import { areaOf, creatureWords, follow, groundOf, partId, partRows, slotAt, statesOf, walkedInto, walkShape } from '../logrun/blockout.ts';
 import { drawnFaults, floorWorld, frameFaults, partsFaults, reportFaults, standsOf, takeFaults, walkFaults, withOneMoved, withoutFloorAt } from '../logrun/checks.ts';
-import { heldOf, takeReaches, takesOf, TO_THE_WALL, wallParts, type WallPart } from '../logrun/takes.ts';
-import { dressing } from './dressing.ts';
+import { goneDrawing, heldOf, takeReaches, takesOf, TO_THE_WALL, wallParts, type GoneSlot, type WallPart } from '../logrun/takes.ts';
+import { dressing, handedIn, madeFaults } from './dressing.ts';
 import { drawing } from './draw.ts';
 import { mechanism, system, UNIT } from './system.ts';
 import { BY_DANGER, BY_WALKER, KIND } from '../logrun/words.ts';
@@ -28,12 +28,38 @@ const world = makeWorld(sources, [system]);
 const seed = sources.config.seed;
 const area = areaOf(sources, UNIT);
 const creatures = creatureWords(sources);
+const showcase = JSON.parse(readFileSync(resolve(ROOT, 'config/showcase.json'), 'utf8')) as { tools: { parts: { madeBy: Record<string, string[]>; scriptMade: string; folders: { scenes: string }; file: string } }; units: Record<string, { build: { models: string } }> };
+/** The words of a row of a list of parts, from the config: the states by the ways a part in each may be made, and the way a script makes one. */
+const partsConfig = { states: { built: Object.keys(showcase.tools.parts.madeBy).find((state) => showcase.tools.parts.madeBy[state].includes(showcase.tools.parts.scriptMade))! }, scriptMade: showcase.tools.parts.scriptMade };
+/** The bake's table and its folder, from the root of the repo: the config's. And this folder's drawing, as the rows name it. */
+const modelsTable = showcase.units[UNIT].build.models;
+const modelsFolder = modelsTable.slice(0, modelsTable.lastIndexOf('/'));
+const drawFile = `${showcase.tools.parts.folders.scenes}/${UNIT}/draw.ts`;
 const foreign = (row: { thing?: string }) => creatures.some((c) => row.thing?.toLowerCase().includes(c));
 /** The unit's own parts, no things of the layout: the stand-ins to the walls beside the held webs. */
 const walls = wallParts(world, UNIT);
 const ownIds = walls.map((wall) => wall.own.part);
 /** And the hall's dressing (./dressing.ts): parts of the unit's own under either width of the webs. */
 const dressed = dressing.map((d) => d.part);
+/** The things of the layout that a made file is handed in for (./dressing.ts): the page draws each as that file. */
+const madeThings = handedIn.map((row) => row.part).filter((part) => !dressed.includes(part));
+/** The hall as stand-ins alone, as it was drawn before the made shapes stood on the page. */
+const grey = goneDrawing(UNIT);
+/**
+ * A drawing as the checks that every folder shares read it: each made shape of a thing of the layout swapped for
+ * the grey stand-ins of its part at the same state, the made dressing left out. A made shape that is not drawn
+ * brings no stand-in back, so a thing that is gone, left out or drawn twice still shows; `madeFaults` holds the
+ * made shapes themselves.
+ */
+const greyOf = (list: DrawList, w: World = world, slot?: GoneSlot): DrawList => {
+  const under = grey.draw(slot, 0, w);
+  return list.flatMap((t) => (t.is === 'model' ? under.filter((u) => u.is === 'standin' && u.part === t.part) : [t]));
+};
+const greyAt = (w: World = world, slot?: GoneSlot): DrawList => greyOf(drawing.draw(slot, 0, w), w, slot);
+/** The made things of the layout that a state has taken away: those the grey drawing of that state no longer holds. */
+const takenAt = (w: World = world, slot?: GoneSlot): string[] => madeThings.filter((part) => !standInsOf(grey.draw(slot, 0, w)).some((u) => u.part === part));
+/** A drawing as a list of parts reads it: each made shape as one grey thing under its part's id. */
+const asParts = (list: DrawList): DrawList => { const one = standInsOf(list)[0]; return list.map((t) => (t.is === 'model' ? { ...one, part: t.part } : t)); };
 
 // THE WEBS UNDER EITHER WIDTH. A stand-in to the wall stands only where world/layout.json leaves a gap between the
 // held webs and the wall beside them: the gap is read from the layout by code, and where the webs reach from wall
@@ -94,17 +120,34 @@ const wallId = partId(UNIT, TO_THE_WALL);
 
 describe('the hall of roots, drawn', () => {
   it('draws every thing of the layout at its size and place, under either width of the webs', () => {
-    for (const l of eitherWidth) expect(drawnFaults(l.src, UNIT, drawing.draw(undefined, 0, l.world), {}, [], [...l.ownIds, ...dressed]), l.name).toEqual([]);
+    for (const l of eitherWidth) {
+      expect(drawnFaults(l.src, UNIT, greyAt(l.world), {}, [], l.ownIds), l.name).toEqual([]);
+      // Each thing that the bake made a file of is drawn as that file, once, and as no stand-in beside it.
+      const page = drawing.draw(undefined, 0, l.world);
+      expect(madeFaults(l.src, page), l.name).toEqual([]);
+      expect(standInsOf(page).filter((t) => handedIn.some((row) => row.part === t.part)), l.name).toEqual([]);
+    }
+    expect(madeThings.length).toBeGreaterThan(0);
   });
-  it('fails on a broken copy: one thing moved, one left out', () => {
-    const list = drawing.draw(undefined, 0, world);
-    expect(drawnFaults(sources, UNIT, withOneMoved(list, list[0].is === 'standin' ? list[0].part : ''), {}, [], [...ownIds, ...dressed])).not.toEqual([]);
-    expect(drawnFaults(sources, UNIT, list.slice(1), {}, [], [...ownIds, ...dressed])).not.toEqual([]);
+  it('fails on a broken copy: one thing moved, one left out, a made shape left out, drawn twice, drawn grey beside its file, or from a file that is not its own', () => {
+    const list = greyAt();
+    expect(drawnFaults(sources, UNIT, withOneMoved(list, standInsOf(list)[0].part), {}, [], ownIds)).not.toEqual([]);
+    expect(drawnFaults(sources, UNIT, list.slice(1), {}, [], ownIds)).not.toEqual([]);
     // A part of the unit's own that the test is not told of is a fault too: the stand-ins beside the narrower webs.
     expect(withGaps.ownIds.length).toBeGreaterThan(0);
-    expect(drawnFaults(withGaps.src, UNIT, drawing.draw(undefined, 0, withGaps.world), {}, [], dressed)).not.toEqual([]);
-    // And so is the dressing, where the test is not told of it.
-    expect(drawnFaults(sources, UNIT, list, {}, [], ownIds)).not.toEqual([]);
+    expect(drawnFaults(withGaps.src, UNIT, greyAt(withGaps.world), {}, [], [])).not.toEqual([]);
+    // The made shapes: one of a thing of the layout left out, drawn twice, drawn grey beside its file, from another's file.
+    const page = drawing.draw(undefined, 0, world);
+    const one = page.find((t) => t.is === 'model' && madeThings.includes(t.part))!;
+    const next = page.find((t) => t.is === 'model' && t !== one)!;
+    if (one.is !== 'model' || next.is !== 'model') throw new Error('no made shape is drawn');
+    expect(madeFaults(sources, page.filter((t) => t !== one))).not.toEqual([]);
+    expect(madeFaults(sources, [...page, one])).not.toEqual([]);
+    expect(madeFaults(sources, [...page, ...grey.draw(undefined, 0, world).filter((u) => u.is === 'standin' && u.part === one.part)])).not.toEqual([]);
+    expect(madeFaults(sources, page.map((t) => (t === one ? { ...one, file: next.file } : t)))).not.toEqual([]);
+    expect(madeFaults(sources, page.map((t) => (t === one ? { ...one, files: {} } : t)))).not.toEqual([]);
+    // A thing that a state took away is drawn no more, grey or made: one still drawn is caught.
+    expect(madeFaults(sources, page, [one.part])).not.toEqual([]);
   });
   it('draws the same frame from the same tick, and a copy that counts its calls does not', () => {
     const states = statesOf(world.table, sources, UNIT);
@@ -122,8 +165,34 @@ describe('the hall of roots, drawn', () => {
     // narrower webs draw, and it comes off the list with the lead's word. Every other row is held as before.
     const letStand = file.parts.filter((row) => wallRow(row) && !ownIds.includes(row.id));
     const sifted = { ...file, parts: file.parts.filter((row) => !letStand.includes(row)) };
-    const list = drawing.draw(undefined, 0, world);
+    const list = asParts(drawing.draw(undefined, 0, world));
     const own = [...walls.map((wall) => wall.own), ...dressing];
+    // A row of a part that the page draws as its made file reads `built` (addendum 005, rules 54 to 56): made by
+    // script, its files the made file, the bake's table and this folder's drawing, its script named with its
+    // branch and commit. Every other row is a stand-in's. The list of the layout is held with each built row
+    // read as the row it began as.
+    const asked = partRows(sources, UNIT, own);
+    const builtFaults = (rows: typeof file.parts): string[] => rows.flatMap((row) => {
+      const made = handedIn.find((r) => r.part === row.id);
+      const of = (row as unknown as { madeOf: { by: string; files: string[]; script?: { branch?: string; commit?: string; path?: string } } }).madeOf;
+      if (!made) return row.state === partsConfig.states.built ? [`${row.id}: it reads built and the bake made no file of it`] : [];
+      const out: string[] = [];
+      if (row.state !== partsConfig.states.built || of.by !== partsConfig.scriptMade) out.push(`${row.id}: it is drawn as a made file and its row does not read built by script`);
+      if (!of.files.includes(`${modelsFolder}/${made.file}`) || !of.files.includes(modelsTable) || !of.files.includes(drawFile)) out.push(`${row.id}: its row does not name its made file, the bake's table and the drawing`);
+      if (!of.files.every((f) => existsSync(resolve(ROOT, f)))) out.push(`${row.id}: a file of its row is not there`);
+      if (!of.script?.branch || !of.script?.commit || !of.script?.path) out.push(`${row.id}: its row does not name the script's branch, commit and path`);
+      return out;
+    });
+    expect(builtFaults(sifted.parts)).toEqual([]);
+    const firstBuilt = sifted.parts.findIndex((row) => handedIn.some((r) => r.part === row.id));
+    const withBuilt = (change: (row: Record<string, unknown>) => Record<string, unknown>): typeof file.parts => sifted.parts.map((row, i) => (i === firstBuilt ? change(JSON.parse(JSON.stringify(row)) as Record<string, unknown>) as unknown as typeof row : row));
+    expect(builtFaults(withBuilt((row) => ({ ...row, state: asked.parts[0].state })))).not.toEqual([]);
+    expect(builtFaults(withBuilt((row) => ({ ...row, madeOf: { ...(row.madeOf as object), files: [drawFile] } })))).not.toEqual([]);
+    expect(builtFaults(withBuilt((row) => ({ ...row, madeOf: { ...(row.madeOf as object), script: {} } })))).not.toEqual([]);
+    const greyRow = sifted.parts.findIndex((row) => !handedIn.some((r) => r.part === row.id));
+    expect(builtFaults(sifted.parts.map((row, i) => (i === greyRow ? { ...row, state: partsConfig.states.built } : row)))).not.toEqual([]);
+    // The rows as they began: a built row with the state and the making of the row the layout asks for.
+    sifted.parts = sifted.parts.map((row) => { const began = asked.parts.find((r) => r.id === row.id); return began && handedIn.some((r) => r.part === row.id) ? { ...row, state: began.state, madeOf: began.madeOf } as typeof row : row; });
     expect(partsFaults(sources, UNIT, sifted, list, own)).toEqual([]);
     expect(partsFaults(sources, UNIT, { ...sifted, parts: sifted.parts.slice(1) }, list, own)).not.toEqual([]);
     // Nothing is let stand where the layout leaves gaps, and nothing but a row of a stand-in to the wall anywhere:
@@ -144,7 +213,7 @@ describe('the hall of roots, drawn', () => {
     // stand-in to the wall, each a stand-in, and for no other.
     for (const l of eitherWidth) {
       const asked = partRows(l.src, UNIT, [...l.walls.map((wall) => wall.own), ...dressing]);
-      expect(partsFaults(l.src, UNIT, asked, drawing.draw(undefined, 0, l.world), [...l.walls.map((wall) => wall.own), ...dressing]), l.name).toEqual([]);
+      expect(partsFaults(l.src, UNIT, asked, asParts(drawing.draw(undefined, 0, l.world)), [...l.walls.map((wall) => wall.own), ...dressing]), l.name).toEqual([]);
       expect(asked.parts.filter(wallRow).map((row) => row.id).sort(), l.name).toEqual([...l.ownIds].sort());
       expect(l.ownIds.length, l.name).toBe(gapsOf(l.src).length);
       expect(l.ownIds.every((id) => id.startsWith(wallId)), l.name).toBe(true);
@@ -152,10 +221,10 @@ describe('the hall of roots, drawn', () => {
     // Where the webs leave gaps, a list without the rows of the stand-ins is caught.
     const wide = partRows(withGaps.src, UNIT, [...withGaps.walls.map((wall) => wall.own), ...dressing]);
     expect(withGaps.ownIds.length).toBeGreaterThan(0);
-    expect(partsFaults(withGaps.src, UNIT, { ...wide, parts: wide.parts.filter((row) => !withGaps.ownIds.includes(row.id)) }, drawing.draw(undefined, 0, withGaps.world), [...withGaps.walls.map((wall) => wall.own), ...dressing])).not.toEqual([]);
+    expect(partsFaults(withGaps.src, UNIT, { ...wide, parts: wide.parts.filter((row) => !withGaps.ownIds.includes(row.id)) }, asParts(drawing.draw(undefined, 0, withGaps.world)), [...withGaps.walls.map((wall) => wall.own), ...dressing])).not.toEqual([]);
     // Where they reach from wall to wall, none is asked for, and the list of the narrower webs is caught as it is.
     expect(wallToWall.ownIds).toEqual([]);
-    expect(partsFaults(wallToWall.src, UNIT, wide, drawing.draw(undefined, 0, wallToWall.world), dressing)).not.toEqual([]);
+    expect(partsFaults(wallToWall.src, UNIT, wide, asParts(drawing.draw(undefined, 0, wallToWall.world)), dressing)).not.toEqual([]);
   });
   it('has an ended row asked the other way round by the list check that every folder shares: not drawn is no fault, drawn is the fault, and a row that is not ended and not drawn stays one', () => {
     const file = JSON.parse(readFileSync(resolve(ROOT, 'src/scenes', UNIT, 'parts.json'), 'utf8')) as { parts: { id: string; ended?: unknown }[] };
@@ -201,11 +270,11 @@ describe('the hall of roots, walked', () => {
 describe('the roots and the webs', () => {
   it('stand until their act of the table is taken and are gone from then on, at every state that names them and in the escape', () => {
     expect(takesOf(sources, world.table, UNIT).filter((t) => t.gone).length).toBe(3);
-    expect(takeFaults(sources, world, UNIT, mechanism, (slot) => drawing.draw(slot, 0, world), (slot) => system.moving!(slot, 0, world).shapes, dressed)).toEqual([]);
+    expect(takeFaults(sources, world, UNIT, mechanism, (slot) => greyOf(drawing.draw(slot, 0, world), world, slot), (slot) => system.moving!(slot, 0, world).shapes, dressed)).toEqual([]);
   });
   it('fail on a broken copy: a mechanism that takes no row of the table', () => {
     const broken = { ...mechanism, on: (slot: ReturnType<typeof mechanism.rest>) => slot };
-    expect(takeFaults(sources, world, UNIT, broken, (slot) => drawing.draw(slot, 0, world), (slot) => system.moving!(slot, 0, world).shapes, dressed)).not.toEqual([]);
+    expect(takeFaults(sources, world, UNIT, broken, (slot) => greyOf(drawing.draw(slot, 0, world), world, slot), (slot) => system.moving!(slot, 0, world).shapes, dressed)).not.toEqual([]);
   });
 });
 
@@ -217,7 +286,7 @@ describe('the cut webs, held in the way until the spider has fallen (kit/addenda
   const held = heldOf(sources, world.table, UNIT);
   const names = takesOf(sources, world.table, UNIT).flatMap((t) => t.parts).filter((p) => held.parts.includes(p.part)).map((p) => p.name);
   const solidAt = (slot: ReturnType<typeof mechanism.rest>): string[] => system.moving!(slot, 0, world).shapes.filter((m) => m.solid).map((m) => m.id);
-  const drawnAt = (slot: ReturnType<typeof mechanism.rest>): string[] => drawing.draw(slot, 0, world).flatMap((t) => (t.is === 'standin' ? [t.part] : []));
+  const drawnAt = (slot: ReturnType<typeof mechanism.rest>): string[] => drawing.draw(slot, 0, world).flatMap((t) => (t.is === 'standin' || t.is === 'model' ? [t.part] : []));
   /** The states of the fight: from the state the cut leads to, by the table's rows, as far as the state the last hit leads to. */
   const fight = (() => {
     const seen = [cut.to];
@@ -335,7 +404,7 @@ describe('the cut webs, held in the way until the spider has fallen (kit/addenda
     }
     return faults;
   };
-  const both = (l: Laid, state: string): [DrawList, MovingShape[]] => { const slot = slotAt(mechanism, l.world, seed, state); return [drawing.draw(slot, 0, l.world), system.moving!(slot, 0, l.world).shapes]; };
+  const both = (l: Laid, state: string): [DrawList, MovingShape[]] => { const slot = slotAt(mechanism, l.world, seed, state); return [greyOf(drawing.draw(slot, 0, l.world), l.world, slot), system.moving!(slot, 0, l.world).shapes]; };
   const drawnWalls = (list: DrawList): number => list.filter((t) => t.is === 'standin' && t.part.startsWith(wallId)).length;
   it('are drawn in grey beside the webs wherever a stand-in stops the body and nowhere else: no unseen wall stands in the hall, none is drawn where the webs reach the walls, and none once the spider has fallen', () => {
     for (const l of eitherWidth) {
@@ -351,7 +420,7 @@ describe('the cut webs, held in the way until the spider has fallen (kit/addenda
         expect(wallFaults(l, list, shapes), `${l.name}, ${state}`).toEqual([]);
       }
       // At rest, with no slot, the webs stand and so do their stand-ins.
-      expect(wallFaults(l, drawing.draw(undefined, 0, l.world), system.moving!(mechanism.rest(l.world), 0, l.world).shapes), l.name).toEqual([]);
+      expect(wallFaults(l, greyAt(l.world), system.moving!(mechanism.rest(l.world), 0, l.world).shapes), l.name).toEqual([]);
     }
     expect(drawnWalls(drawing.draw(undefined, 0, withGaps.world))).toBeGreaterThan(0);
     expect(drawnWalls(drawing.draw(undefined, 0, wallToWall.world))).toBe(0);

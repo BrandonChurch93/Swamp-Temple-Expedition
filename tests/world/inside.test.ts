@@ -50,7 +50,7 @@ describe('the shafts of daylight of the inside', () => {
     expect(shafts.some((s) => !named.includes(s.name))).toBe(true);
   });
 
-  it('passes each through the middle of the face of its opening the light leaves by, as wide as that face, and through its own place in the look file\'s width where it lies in no opening', () => {
+  it('passes each through the middle of its opening, as wide as the opening\'s face, and through its own place in the look file\'s width where it lies in no opening', () => {
     const shafts = shaftsOf(layout, n);
     let inOne = 0;
     const sides = new Set<number>();
@@ -65,21 +65,17 @@ describe('the shafts of daylight of the inside', () => {
       inOne += 1;
       const centre = holds.centre!;
       const size = holds.size!;
-      // The point lies on one face of the box, in that face's middle, on the side the light goes to.
-      const off = [0, 1, 2].map((k) => s.through[k] - centre[k]);
-      const moved = [0, 1, 2].filter((k) => Math.abs(off[k]) > 1e-9);
-      expect(moved.length).toBe(1);
-      const out = moved[0];
+      // The shaft's middle passes the middle of the opening, and the light comes in through the wall or the roof
+      // the opening is cut through: the box's thinnest side.
+      expect(s.through).toEqual(centre);
+      const out = size.indexOf(Math.min(...size));
       sides.add(out);
-      expect(Math.abs(off[out])).toBeCloseTo(size[out] / 2, 9);
-      expect(Math.sign(off[out])).toBe(Math.sign(s.along[out]));
-      // It is the face across the box's thinnest side: the wall or the roof the opening is cut through.
-      expect(size[out]).toBe(Math.min(...size));
+      expect(s.along[out]).not.toBe(0);
       const across = [0, 1, 2].filter((k) => k !== out).map((k) => size[k]);
       expect(s.halfWidthM).toBeCloseTo((across[0] + across[1]) / 4, 9);
     }
     expect(inOne).toBeGreaterThan(0);
-    // The gap in the wall leaves by the wall's face and a hole in a roof by its under side: both kinds stand in this world.
+    // A gap through a wall and a hole through a roof: both kinds stand in this world.
     expect(sides.has(1)).toBe(true);
     expect(sides.size).toBeGreaterThan(1);
   });
@@ -120,7 +116,12 @@ describe('the lights of the inside', () => {
     const light = look.lightGroups[openings];
     expect(inside.soft.intensity).toBeCloseTo(light.strength * n.bounce01, 9);
     expect(n.bounce01).toBeGreaterThan(0);
-    expect(n.bounce01).toBeLessThan(0.2);
+    // Less than a half of the openings' strength: at 0.5 the walls measured as bright as the pools of the shafts on the
+    // first stills of the hall beside S07, and the hall was flat (the note of bounce01 in the look file). The first
+    // bound, 0.2, was set before any frame of the inside was drawn, and with it the hall was black beside S07.
+    expect(n.bounce01).toBeLessThan(0.5);
+    expect(n.bounceBelow01).toBeGreaterThan(0);
+    expect(n.bounceBelow01).toBeLessThan(1);
     expect(inside.soft.groundColor.r).toBeCloseTo(inside.soft.color.r * n.bounceBelow01, 6);
     const lights: THREE.Object3D[] = [];
     inside.rig.traverse((o) => { if ((o as THREE.Light).isLight) lights.push(o); });
