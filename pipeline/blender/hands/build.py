@@ -223,8 +223,9 @@ def detail(hand, CH):
         K = D['knuckleWrinkle']
         for j in c.joints[1:]:
             g = sum(bump(s - j - (i - (K['count'] - 1) / 2) * m(K['gap']), m(K['wide'])) for i in range(K['count']))
-            k = inside * back * g * (1 - sstep(0.55, 0.95, np.abs(a) / hw)); move -= m(K['depth']) * k; crease = np.maximum(crease, np.clip(k * 0.6, 0, 1))
-            knuckle = np.maximum(knuckle, inside * back * bump(s - j, m(K['gap']) * K['count'] / 2) * (1 - sstep(0.55, 0.95, np.abs(a) / hw)))
+            kw = K.get('thumb01', 1.0) if name == 'thumb' else 1.0       # the thumb's knuckles are bent in the shut hand, their skin drawn smooth: less of the wrinkles and of their tone
+            k = kw * inside * back * g * (1 - sstep(0.55, 0.95, np.abs(a) / hw)); move -= m(K['depth']) * k; crease = np.maximum(crease, np.clip(k * 0.6, 0, 1))
+            knuckle = np.maximum(knuckle, kw * inside * back * bump(s - j, m(K['gap']) * K['count'] / 2) * (1 - sstep(0.55, 0.95, np.abs(a) / hw)))
         # the nail: a flat plate set into the back of the last bone, a fold of skin round its sides and root, its free end clear
         N = D['nail']; s0 = c.joints[2] + c.bones[2] * N['fromOfLast01']; s1 = c.long - c.cap * (1 - N['toOfCap01'])
         half = hw * (N['thumbHalfOfWidth01'] if name == 'thumb' else N['halfOfWidth01']); e = m(N['edge'])

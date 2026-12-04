@@ -430,10 +430,10 @@
   "thick01": 0.98,
   "square": 2.2,
   "rootInside": 0.03,
-  "bulge01": 0.18,
-  "bulgeLong": 0.028,
+  "bulge01": 0.07,
+  "bulgeLong": 0.05,
   "capOfWidth01": 1.0,
-  "blendOfWidth01": 0.5,
+  "blendOfWidth01": 0.9,
   "rootBlend": 0.08,
   "shareEven": {
    "note": "On the back of the hand the share of the skin that follows the thumb is evened over the skin's edges this many times, between these two heights (shares of the hand's length), so the web swells when the thumb shuts and does not stand as a point.",
@@ -447,7 +447,8 @@
    -0.12,
    0.2
   ],
-  "rootAlongNote": "From where to where along the thumb's first bone, from its base (shares of the hand's length; behind the base is less than 0), the skin goes over from the palm to the thumb: long enough that the ball of the thumb turns with the thumb and the skin is not wrung in a short ring when the hand shuts (the lead's note n2000, point 2 (c)). The builder's number, by eye from the working renders."
+  "rootAlongNote": "From where to where along the thumb's first bone, from its base (shares of the hand's length; behind the base is less than 0), the skin goes over from the palm to the thumb: long enough that the ball of the thumb turns with the thumb and the skin is not wrung in a short ring when the hand shuts (the lead's note n2000, point 2 (c)). The builder's number, by eye from the working renders.",
+  "knuckleNote": "Hand take 30 (the lead's note n2130 of Dec 3, 2026, 10:45 PM MT, point 1: the thumb's outer knuckle read pinched and lumpy where the thumb bends round the grip). The thumb's two outer joints swelled by 0.18 of its width over 0.028 of a hand, a knob; they now swell by bulge01 over bulgeLong, low and long. The skin went over from one bone to the next within half the thumb's width to each side of a joint, so a bend of 45 degrees wrung it; it now goes over within blendOfWidth01 of the width, as the fingers' skin does within theirs. The shut thumb's two bends are 38 and 31 degrees where they were 26 and 45: the bend is shared more evenly, so the outer joint is not the one sharp turn; the end still lies over the fingers round the grip."
  },
  "blobs": [
   {
@@ -574,8 +575,8 @@
     "pitchDeg": 60.2,
     "rollDeg": 100.5,
     "flexDeg": [
-     26.0,
-     45.0
+     38.0,
+     31.0
     ]
    },
    "wrist": [
@@ -745,7 +746,9 @@
    "depth": 0.0014,
    "wide": 0.006,
    "gap": 0.014,
-   "count": 3
+   "count": 3,
+   "thumb01": 0.3,
+   "thumb01Note": "Hand take 30: how much of the wrinkles over a knuckle, and of their tone and their mark in the sheet, the thumb's two knuckles keep. In the shut hand the thumb is bent round the grip and the skin over its knuckles is drawn smooth; whole, the wrinkles read as a dark knot there."
   },
   "tendon": {
    "height": 0.0045,
