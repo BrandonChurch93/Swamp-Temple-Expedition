@@ -160,6 +160,15 @@ def table_under(s):
     a, b = HD['tableFrom01'], HD['tableTo01']
     return HD['tableUnder01'] * TALL * ease(clamp((s - a[0]) / (a[1] - a[0]))) * (1 - ease(clamp((s - b[0]) / (b[1] - b[0]))))
 
+def roof_narrow(s, up01):
+    """How much narrower the skull is toward its roof: the head is broadest at the line of the jaws and its sides lean in to a roof that is roofWide01 of that breadth, so that the eyes stand
+    at the roof's edges, close together, over cheeks that slope away under them. Eased in before the eyes (roofFrom01) and out over the neck (roofTo01); up01: how far up from the widest line to the top."""
+    if 'roofWide01' not in HD: return 1.0
+    ease = lambda t: t * t * (3 - 2 * t)
+    a, b = HD['roofFrom01'], HD['roofTo01']
+    there = ease(clamp((s - a[0]) / (a[1] - a[0]))) * (1 - ease(clamp((s - b[0]) / (b[1] - b[0]))))
+    return 1 - (1 - HD['roofWide01']) * there * clamp(up01) ** HD['roofEase']
+
 def section(s):
     """The section of the skin at a share of the length: half width, the underside, the widest line and the top."""
     lo = under_y(s)
@@ -233,6 +242,7 @@ def skin(s, theta, shrink=1.0, part='upper'):
     top_round, belly_round = rounds(s)
     x = w * spow(sn, 2 / (top_round if cs > 0 else belly_round))
     y = mid + (hi - mid) * abs(cs) ** (2 / top_round) if cs > 0 else mid - (mid - lo) * abs(cs) ** (2 / belly_round)
+    if cs > 0 and part == 'upper' and hi > mid: x *= roof_narrow(s, (y - mid) / (hi - mid))
     f = 1 + fold(s, theta)
     p = Vector((x * rw * f, mid + (y - mid) * r * (f if cs <= 0 else 1), z_of(s)))
     # Before the hinge the head is cut along the line of the mouth: the skull above it, the lower jaw, a piece of its own, below.
@@ -810,9 +820,10 @@ def pose_of(nose_up, pitches):
         if name not in pose: pose[name] = pose[parent]
     return pose
 
-def curved(yaws_deg):
+def curved(yaws_deg, head_deg=0.0):
     """The skeleton with a curve in its tail, as the sheet's animal lies: each bone of the tail turned to a side on the one before it, the chain unbroken and no bone stretched.
-    A pose for a picture only: in the file the tail lies straight, and in the world the rig bends it."""
+    head_deg: the head turned at the neck toward the eye of the view, as the sheet's animal holds it.
+    A pose for a picture only: in the file the tail lies straight and the head looks straight on, and in the world the rig bends them."""
     pose, at, turn = {}, Vector((0, 0, z_of(JOINTS[0]))), Matrix.Identity(4)
     first = len(SPINE) - SK['tailBones']
     for k, name in enumerate(SPINE):
@@ -820,6 +831,9 @@ def curved(yaws_deg):
         m = Matrix.Translation(at) @ turn @ Matrix.Translation(-Vector((0, 0, z_of(JOINTS[k]))))
         pose[name] = m
         at = m @ Vector((0, 0, z_of(JOINTS[k + 1])))
+    if head_deg:
+        neck = Vector((0, 0, z_of(JOINTS[1])))
+        pose[SPINE[0]] = Matrix.Translation(neck) @ Matrix.Rotation(math.radians(head_deg), 4, 'Y') @ Matrix.Translation(-neck)
     for name, _, _, parent in BONES:
         if name not in pose: pose[name] = pose[parent]
     return pose
@@ -943,7 +957,7 @@ def render(png):
         tilt = math.radians(view['tiltDeg'])
         eye = look + Vector((-math.cos(tilt), math.sin(tilt), 0)) * view['backM']
         flat_plane('floor', GROUND, R['floor'], half, 1)
-        if view.get('tailYawDeg'): set_pose(RIG, curved(view['tailYawDeg']))
+        if view.get('tailYawDeg'): set_pose(RIG, curved(view['tailYawDeg'], view.get('headYawDeg', 0.0)))
     elif view.get('from') == 'meeting':
         m = MEET
         eye, look = m['eye'], m['look']

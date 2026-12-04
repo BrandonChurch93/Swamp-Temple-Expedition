@@ -52,7 +52,7 @@
     "bellyShare01": 0.33,
     "tailTipWidth01": 0.05,
     "scuteRoom01": 0.09,
-    "noseRound01": 0.06,
+    "noseRound01": 0.07,
     "noseSmall01": 0.18,
     "tailTipTop01": 0.1,
     "tailEase": 1.25,
@@ -139,11 +139,11 @@
       ],
       [
         0.06,
-        1.0
+        1.1
       ],
       [
         0.09,
-        0.98
+        1.15
       ],
       [
         0.118,
@@ -164,11 +164,11 @@
       0.33
     ],
     "neckEvenNote": "The neck rises evenly behind the skull (the lead's note of Dec 3, 2026, 1:10 PM MT): between these two shares of the length the top edge runs straight from the back of the skull to the shoulder. The builder's starting number, by eye beside the sheet.",
-    "noseBlunt": 2.6,
+    "noseBlunt": 2.1,
     "noseWide": {
-      "round01": 0.05,
-      "small01": 0.3,
-      "blunt": 3.4
+      "round01": 0.06,
+      "small01": 0.34,
+      "blunt": 2.5
     },
     "noseRings": 7,
     "noseNote": "The snout's tip (the lead's eye of Dec 3, 2026, 4:21 PM MT: cut square beside T-F, where the sheet's is broad, blunt and round with the nostril mound on top). The section closes toward the tip by its height (noseRound01 of the length, to noseSmall01 of itself, by noseBlunt: 2 a circle's arc, more a blunter end) and by its breadth with numbers of its own (noseWide), so that the tip is round from the side and broad and blunt from above; noseRings more rings stand where it closes, closer toward the tip. The builder's starting numbers, by eye beside the sheet."
@@ -186,7 +186,7 @@
     "bumpSink01": 0.3,
     "bumpRise01": 1.15,
     "browAhead01": 0.0,
-    "browLong01": 0.085,
+    "browLong01": 0.11,
     "browWide01": 0.26,
     "browTall01": 0.066,
     "tableRound": 6,
@@ -200,16 +200,27 @@
       0.2,
       0.27
     ],
-    "eyeBall01": 0.042,
-    "eyeSide01": 0.8,
-    "eyeUp01": 0.35,
+    "eyeBall01": 0.054,
+    "eyeSide01": 0.2,
+    "eyeUp01": 0.6,
     "eyeLong": 1.5,
     "lidUp01": 0.55,
     "lidTall01": 0.75,
     "lowerLidTall01": 0.6,
     "lidIn01": 0.3,
     "lidWide": 1.12,
-    "eyeNote": "The eye (the lead's note of Dec 3, 2026, 10:04 AM MT: a lidded eye under a bony brow, not a knob): the brow is a ridge along the skull, browLong01 of the length long, browWide01 of the head's width wide, browTall01 of the body's height tall. The ball of the eye, eyeBall01 of the body's height in radius and eyeLong times as long as tall, sits on the brow's outer flank: eyeSide01 of the brow's width out from its middle, eyeUp01 of its height up. The lids are two flatter lumps over and under the ball: lidUp01 of the ball's radius up or down, lidIn01 of it in toward the brow, lidTall01 and lowerLidTall01 of it tall, lidWide times as wide and long; the ball shows between them. The brow lies on the skull and follows it (its rim stands on the skin all round); eyeSide01 is now a share of the head's half width out from the brow's middle, and eyeUp01 the ball's middle over the skin there, as a share of the brow's height. After the render of 42bdbd9: the ball and the brow stood over the head as a bulb; both lower again."
+    "eyeNote": "The eye (the lead's note of Dec 3, 2026, 10:04 AM MT: a lidded eye under a bony brow, not a knob): the brow is a ridge along the skull, browLong01 of the length long, browWide01 of the head's width wide, browTall01 of the body's height tall. The ball of the eye, eyeBall01 of the body's height in radius and eyeLong times as long as tall, sits on the brow's outer flank: eyeSide01 of the brow's width out from its middle, eyeUp01 of its height up. The lids are two flatter lumps over and under the ball: lidUp01 of the ball's radius up or down, lidIn01 of it in toward the brow, lidTall01 and lowerLidTall01 of it tall, lidWide times as wide and long; the ball shows between them. The brow lies on the skull and follows it (its rim stands on the skin all round); eyeSide01 is now a share of the head's half width out from the brow's middle, and eyeUp01 the ball's middle over the skin there, as a share of the brow's height. After the render of 42bdbd9: the ball and the brow stood over the head as a bulb; both lower again.",
+    "roofWide01": 0.66,
+    "roofEase": 1.4,
+    "roofFrom01": [
+      0.085,
+      0.14
+    ],
+    "roofNote": "The skull's roof (the lead's eye of Dec 3, 2026, 4:21 PM MT: the head a straight wedge beside T-F). On the sheet the eyes stand close together at the edges of a narrow roof and the cheeks slope away under them to the line of the jaws, where the head is broadest. roofWide01: the roof's breadth as a share of the head's breadth at the jaws; roofEase: how the sides lean in (1 a straight slope, more a slope that starts higher up); roofFrom01 and roofTo01: the shares of the length over which the lean eases in before the eyes and out over the neck. STATED: read off the sheet by eye; the sheet shows one side only.",
+    "roofTo01": [
+      0.165,
+      0.31
+    ]
   },
   "scutes": {
     "note": "The scutes of the back, in rows from the neck to the tail, and the crest of the tail: two rows that run into one. Each is a low keeled plate on the skin: a long ridge, nearly as high at its front as at its rear. They grow from the neck to the middle of the back and shrink to the hips (smallest01, growEase, shortest01), the outer rows stand lower (edgeTall01), each differs from its neighbour (differ01), and gaps01 of them are missing, so the rows stand broken; neckGap01 is the bare ring of skin behind the plates of the neck. mix: the four numbers of the share that says which, the same at every run; no dice are thrown.",
@@ -434,7 +445,9 @@
           -16,
           -11
         ],
-        "tailYawNote": "The tail's curve in the sheet's view (the lead's note of Dec 3, 2026, 1:10 PM MT): each bone of the tail turned by so many degrees on the one before it, toward the eye of the view. A pose for the picture only: the file's tail lies straight on the solid's middle line, and the rig bends it in the world."
+        "tailYawNote": "The tail's curve in the sheet's view (the lead's note of Dec 3, 2026, 1:10 PM MT): each bone of the tail turned by so many degrees on the one before it, toward the eye of the view. A pose for the picture only: the file's tail lies straight on the solid's middle line, and the rig bends it in the world.",
+        "headYawDeg": 14,
+        "headYawNote": "The head's turn in the sheet's view: on the sheet the animal holds its head a little toward the eye of the view, so the snout shows some of its top and its front. Degrees at the neck, toward the eye. A pose for the picture only: STATED, read off the sheet by eye; the file's head looks straight on."
       },
       "meeting": {
         "from": "meeting",
