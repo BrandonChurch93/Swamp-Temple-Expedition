@@ -650,20 +650,41 @@
     "fromTopThroughSweep": true,
     "behindSweep": true,
     "heart": {
-     "rimOfRadius": 0.55,
-     "ragged": 0.22,
-     "mouthOfRim": 0.93,
-     "mouthBackOfRadius": 0.08,
-     "backOfRadius": 3.0,
-     "floorOfRadius": 0.2,
-     "wallOfSkin": true,
+     "solid": true,
+     "faceRings": [
+      0.88,
+      0.62,
+      0.34
+     ],
+     "faceBack": 0.22,
+     "faceRough": 0.16,
+     "facePerM": 55.0,
+     "faceRagged": 0.12,
+     "faceEdgePow": 2.0,
+     "faceDark": 0.3,
      "edgePerM": 10.0,
-     "floorBack": 1.05,
-     "rimDeep": 0.3,
-     "mouthDeep": 0.9,
-     "evenBack": 1.0,
      "wet": 0.3
     },
+    "faceNote": "The stubs' seventh run, first mend (the lead's note n2150, Dec 3, 2026, 11:53 PM MT, point 2(a): LOOK's cut end is a solid face of torn wood, fibres of unlike length, lit orange; the sixth run's was a dark hollow inside an orange ring and read as a pipe; close the hollow). solid: the end has no hole; faceRings: the rings of the face from the rim in, each a part of the girth; faceBack: how far the face's middle lies back of its rim, in girths (a shallow dish, not a hole); faceRough: how far the face's points stand out of it or lie in it, in girths; facePerM: how fast that changes across the face, in changes a metre; faceRagged: how far a ring's width changes round the end; faceEdgePow: how fast the torn edge's rise dies toward the middle; faceDark: how deep the middle counts for the look, 0 the rim, 1 a hole (the look darkens by it). The keys of the hole (rimOfRadius, mouthOfRim, mouthBackOfRadius, backOfRadius, floorOfRadius, wallOfSkin, floorBack, rimDeep, mouthDeep, evenBack, ragged) are gone with the hole; the notes of the fifth and sixth runs below stay as the record. The build's starting numbers.",
+    "faceFibres": {
+     "splinters": [
+      70,
+      90
+     ],
+     "splinterAtRadius": [
+      0.0,
+      0.84
+     ],
+     "splinterOfRadius": [
+      0.06,
+      0.6
+     ],
+     "splinterWideOfRadius": [
+      0.05,
+      0.13
+     ]
+    },
+    "faceFibresNote": "The fibres of the face itself (n2150, point 2(a): fibres of unlike length): slivers of bare wood that stand out of the whole face, from its middle to 0.84 of the girth, each of its own length between 0.06 and 0.6 of the girth. The rim's long fibres (fibres, below) stay as they were: the lead holds the splintered rim. The build's starting numbers.",
     "skin": {
      "moss": [
       0.8,
@@ -989,7 +1010,35 @@
     }
    },
    "note": "The two heavy twisted lianas that sweep across the top of the view (LOOK; the lead, Dec 3, 2026, 3:08 PM MT, 3(b)): each comes from the trunk nearest on its side, low beside the planks (lowXM from the middle of the way, lowOverDeckM over the planks), rises through the place its thick stem hangs from (hangXM from the middle of the way, hangOverDeckM over the planks: lower than the top edge of the view boardwalk.look, so that liana and stub show in it), crosses over the walker's way (overWayXM past the middle, overWayM over the planks, higher than a walker's head) and ends at the far top corner of the curtain. onTrunkM: how high over the water it leaves its trunk; intoTrunk: how deep it starts inside the trunk, as a share of its width; apartM: how far before and behind the curtain's plane the two run, so that they cross without meeting. strands, strandRadiusM, windOfRadius, turnsPerM: how many strands wind round each other, how thick each is, how far from the middle line and how many turns a metre; swell and lump: how its girth changes along it and round it; steps and stepM: how finely its line is cut; hangsUnder: how far under its middle line a stem that hangs from it starts, in strand radii; stubLean: how far that stem leans in towards the walker's way for each metre it hangs (LOOK's two stubs hang aslant); skin: its masks (as stemSkin). Working numbers of the bake, set by eye beside LOOK. Take 45: strands 0.007 to 0.009 m thick (take 43: 0.02 to 0.026), lighter, as the lead's eye has LOOK's.",
-   "stubLean": 0.15
+   "stubLean": 0.15,
+   "winds": {
+    "trunkTurns": [
+     1.2,
+     1.5
+    ],
+    "trunkRiseM": [
+     0.6,
+     0.9
+    ],
+    "trunkSinkM": 0.03,
+    "trunkWithinOfWidth": 1.6,
+    "trunkEven": 6,
+    "overWaterM": 0.25,
+    "onBarkOfGirth": 0.85,
+    "clearM": 0.01,
+    "stepM": 0.025,
+    "blend": 0.25,
+    "joinPoints": 14,
+    "joinPasses": 40,
+    "bendM": 0.11,
+    "bendUpShare": 0.6,
+    "bendEveryM": 0.55,
+    "bendEaseM": 0.4,
+    "stubTurns": 1.0,
+    "stubReachM": 0.2,
+    "stubLumpShare": 0.14
+   },
+   "windsNote": "The stubs' seventh run, second mend (the lead's note n2150, Dec 3, 2026, 11:53 PM MT, point 2(b): the lianas ran straight as poles; LOOK's wind in bends round the stub and on round the trunk). trunkTurns and trunkRiseM: how many times a heavy liana climbs round its trunk before it leaves it, and how far it climbs in one turn; it lies on the bark as the trunk is built (onBarkOfGirth of its own girth out of the bark, evened trunkEven times), its start sunk trunkSinkM into the bark, never lower than overWaterM over the water; trunkWithinOfWidth: the trunk's points farther from its middle than this many widths of the layout's cylinder are limbs and do not count as bark; clearM: how far clear of the bark the line is taken up again; stepM: the step of the wound line; blend: the part of a winding over which it eases in and out; joinPoints and joinPasses: how the place where it leaves the bark is rounded; bendM, bendEveryM, bendUpShare: how far and how often the line bends between the trunk and the curtain's top, less up and down than sideways; bendEaseM: the length over which the bends die out at the bark, at the stub's place and at the far end, so that the stub stays where it hangs; stubTurns, stubReachM, stubLumpShare: one loop round the stub it holds, over this length of line to each side of it, at the stub's girth with its lumps. The build's starting numbers."
   }
  },
  "reeds": {

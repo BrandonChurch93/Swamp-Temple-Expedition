@@ -95,7 +95,11 @@ def tube(sh, pts, radii, segs=8, tile=1.0, broken_end=0.0, rng=None, moss=0.0, g
     def turn(at): return (grain['turnsPerM'] * at + grain['wander'] * nz(at / grain['everyM'] + 3.1, pts[0].x * 0.7, pts[0].z * 0.7)) if grain else 0.0
     rings = [(-1, shut)] + [(i, 1.0) for i in range(n)] + [(n, shut)]
     ef = (heart or {}).get('edgePerM', 40.0) if broken_end else 40.0  # how fast the torn edge's rise changes round the end: slower on an end with a heart, so that it does not step from side to side
-    if heart and broken_end:
+    solid = bool(heart and heart.get('solid') and broken_end)
+    if solid:
+        # A closed face of torn wood (the lead's note n2150, point 2(a)): rings from the rim in to the middle, each a part of the girth.
+        rings = rings[:-1] + [(n, s_) for s_ in heart['faceRings']] + [(n, shut)]
+    elif heart and broken_end:
         # rim, mouth of the hole, its wall, its floor: each ring as (place, part of the girth, how far back into the stem in girths, how deep in the hollow)
         rings = rings[:-1] + [(n, heart['rimOfRadius'], 0.0, heart['rimDeep']), (n, heart['rimOfRadius'] * heart['mouthOfRim'], heart['mouthBackOfRadius'], heart['mouthDeep']),
                               (n, heart['floorOfRadius'], heart['backOfRadius'], 1.0), (n, shut, heart['backOfRadius'] * heart['floorBack'], 1.0)]
@@ -121,6 +125,13 @@ def tube(sh, pts, radii, segs=8, tile=1.0, broken_end=0.0, rng=None, moss=0.0, g
                 p += tang[ii] * (edge * (1 - heart['evenBack'] * clamp(ring[2] / max(1e-6, heart['backOfRadius']))) - ring[2] * radii[ii])
                 uv_ = ((j / segs + turn(run)) * max(1, round(2 * math.pi * radii[ii] / tile)) if tile else j / segs, (run + ring[2] * radii[ii]) / (tile or 1.0))
                 row.append(tuple(p)); uvr.append((uv_[1], uv_[0]) if grain_along else uv_); cr.append((0.0, heart['wet'], ring[3])); continue
+            if solid and i == n:
+                # The face keeps the torn edge's own line at the rim and lies a little dished toward its middle, rough all over: no hole.
+                q = pts[ii] + dirn * radii[ii]; edge = broken_end * (0.5 + nz(q.x * ef, q.y * ef, q.z * ef)); fp = heart['facePerM']
+                p = pts[ii] + dirn * (radii[ii] * scale * (1 + (heart['faceRagged'] * nz(q.x * 9 + scale * 5, q.y * 9, q.z * 9) if scale > shut else 0.0)))
+                p += tang[ii] * (edge * scale ** heart['faceEdgePow'] - heart['faceBack'] * radii[ii] * (1 - scale) + heart['faceRough'] * radii[ii] * nz(p.x * fp, p.y * fp + 3.3, p.z * fp))
+                uv_ = ((j / segs + turn(run)) * max(1, round(2 * math.pi * radii[ii] / tile)) if tile else j / segs, (run + (1 - scale) * radii[ii]) / (tile or 1.0))
+                row.append(tuple(p)); uvr.append((uv_[1], uv_[0]) if grain_along else uv_); cr.append((0.0, heart['wet'], heart['faceDark'] * (1 - scale))); continue
             if i == n: p += tang[ii] * (radii[ii] * 0.3)
             if i == -1: p -= tang[ii] * (radii[ii] * 0.3)
             if broken_end and i >= n - 1:
@@ -135,7 +146,7 @@ def tube(sh, pts, radii, segs=8, tile=1.0, broken_end=0.0, rng=None, moss=0.0, g
         # The torn face of an end is its own surface where one is named: the bare wood inside the bark.
         torn = end_sh is not None and ((broken_end and rings[k + 1][0] == n) or (torn_start and rings[k][0] == -1))
         inner = tuple(pts[clamp(rings[k][0], 0, n - 1)].lerp(pts[clamp(rings[k + 1][0], 0, n - 1)], 0.5))
-        if len(rings[k + 1]) > 2: inner = tuple(pts[n - 1] - tang[n - 1] * 1000.0)  # the rim and the hole's wall face out of the end, toward who looks into it
+        if len(rings[k + 1]) > 2 or (solid and rings[k + 1][0] == n): inner = tuple(pts[n - 1] - tang[n - 1] * 1000.0)  # the rim and the hole's wall face out of the end, toward who looks into it
         # The hole's wall and floor are dark old wood, not the bare bright wood of the rim (LOOK: a dark heart), where the heart says so.
         if len(rings[k + 1]) > 2 and heart.get('wallOfSkin') and rings[k + 1][2] > heart['mouthBackOfRadius']: torn = False
         (end_sh if torn else sh).grid(P[k:k + 2], UV[k:k + 2], C[k:k + 2], inner)
@@ -465,7 +476,68 @@ def sweep_line(s, side, trees):
         for j, p_ in enumerate(even):
             d = runs[-1] * j / m; ease = clamp(d / Ev['wanderEaseM']) * clamp((runs[-1] - d) / Ev['wanderEaseM'])
             line.append(p_ + Vector((nz(kk, d / Ev['wanderEveryM'], 0), nz(0, d / Ev['wanderEveryM'], kk), nz(kk, 7, d / Ev['wanderEveryM']))) * (Ev['wanderM'] * ease))
-    return {'line': line, 'r': rs.uniform(*Sw['strandRadiusM']) * (Sw['radiusBySide'][0 if side < 0 else 1] if Sw.get('radiusBySide') else 1.0), 'turnsPerM': rs.uniform(*Sw['turnsPerM']), 'k': rs.random() * 50}
+    return {'tree': t, 'line': line, 'r': rs.uniform(*Sw['strandRadiusM']) * (Sw['radiusBySide'][0 if side < 0 else 1] if Sw.get('radiusBySide') else 1.0), 'turnsPerM': rs.uniform(*Sw['turnsPerM']), 'k': rs.random() * 50}
+
+def winds(sw, side, hold, s):
+    """A heavy liana's middle line, wound (the lead's note n2150, point 2(b): LOOK's lianas wind in bends round the stub and on round the trunk;
+    the sixth run's ran straight as poles). Three things, by the keys of `sweep.winds`: from the water it climbs round its trunk, skin to skin
+    with the bark as the trunk is built, and leaves it where the line left it; between the trunk and the curtain's top it runs in bends; and it
+    lays one loop round the stub it holds. `hold`: the stub's place, its line there and its girth, or None. The stub's own place is not moved."""
+    Sw = SH['curtain']['sweep']; Wd = Sw['winds']; line = sw['line']; t = sw['tree']; girth = sw['r'] * (1 + Sw['windOfRadius']); rs = rng_for(f"{s['name']}:winds:{side}")
+    up = Vector((0, 1, 0)); tc = Vector((t['centre'][0], 0, t['centre'][2])); part = f"{UNIT}.{slug(t['name'])}"
+    # The trunk as built: its widest reach from its middle, by height and by the way round.
+    NA, DH = 72, 0.1; reach = {}
+    for shp in PARTS.get(part, {}).values():
+        for v in shp.v:
+            d = math.hypot(v[0] - tc.x, v[2] - tc.z)
+            if d > t['size'][0] * Wd['trunkWithinOfWidth']: continue
+            key = (int(math.floor(v[1] / DH)), int(math.floor((math.atan2(v[2] - tc.z, v[0] - tc.x) % (2 * math.pi)) / (2 * math.pi) * NA)) % NA)
+            if d > reach.get(key, 0.0): reach[key] = d
+    def bark(h, a):
+        kh = int(math.floor(h / DH)); ka = int(math.floor((a % (2 * math.pi)) / (2 * math.pi) * NA))
+        found = [reach[(kh + i, (ka + j) % NA)] for i in (-1, 0, 1) for j in (-2, -1, 0, 1, 2) if (kh + i, (ka + j) % NA) in reach]
+        return max(found) if found else t['size'][0] / 2
+    def flat(p): return math.hypot(p.x - tc.x, p.z - tc.z)
+    def ang(p): return math.atan2(p.z - tc.z, p.x - tc.x)
+    # 1. Round the trunk: the line is taken up where it first stands clear of the bark, and before that it climbs round the trunk.
+    out_at = next((i for i, p_ in enumerate(line) if flat(p_) > bark(p_.y, ang(p_)) + girth + Wd['clearM']), None)
+    if out_at is not None and out_at < len(line) - 6:
+        X = line[out_at]; aX = ang(X); dX = flat(X); phi = Vector((-math.sin(aX), 0, math.cos(aX))); sg = 1.0 if (line[out_at + 4] - X).dot(phi) >= 0 else -1.0
+        turns = rs.uniform(*Wd['trunkTurns']); rise = rs.uniform(*Wd['trunkRiseM']); m = max(24, int(2 * math.pi * turns * dX / Wd['stepM'])); rho = []
+        for j in range(m + 1):
+            q = j / m; a = aX - sg * 2 * math.pi * turns * (1 - q); h = max(WATER_Y + Wd['overWaterM'], X.y - rise * turns * (1 - q)); rho.append((a, h, bark(h, a) + girth * Wd['onBarkOfGirth']))
+        for _ in range(Wd['trunkEven']): rho = [rho[0]] + [(rho[j][0], rho[j][1], rho[j][2] * 0.5 + (rho[j - 1][2] + rho[j + 1][2]) * 0.25) for j in range(1, m)] + [rho[m]]
+        helix = []
+        for j, (a, h, d) in enumerate(rho):
+            q = j / m; w = clamp((q - (1 - Wd['blend'])) / Wd['blend']); w = w * w * (3 - 2 * w); g = clamp(q / Wd['blend']); d = (d * (1 - w) + dX * w) - Wd['trunkSinkM'] * (1 - g * g * (3 - 2 * g))
+            helix.append(Vector((tc.x + math.cos(a) * d, h, tc.z + math.sin(a) * d)))
+        line = helix + line[out_at + 1:]; j0 = len(helix) - 1; lo, hi = max(1, j0 - Wd['joinPoints']), min(len(line) - 2, j0 + Wd['joinPoints'])
+        for _ in range(Wd['joinPasses']):  # where it leaves the bark it turns in a curve, not at a point
+            line = line[:lo] + [line[i] * 0.5 + (line[i - 1] + line[i + 1]) * 0.25 for i in range(lo, hi + 1)] + line[hi + 1:]
+        first_free = j0
+        print('WINDS', json.dumps({'side': side, 'trunk': t['name'], 'turns': round(turns, 2), 'riseM': round(rise, 2), 'leavesAtM': round(X.y - WATER_Y, 2), 'fromM': round(helix[0].y - WATER_Y, 2), 'atRadiusM': [round(min(r_[2] for r_ in rho), 3), round(max(r_[2] for r_ in rho), 3)]}))
+    else: first_free = 0
+    runs = [0.0]
+    for i in range(1, len(line)): runs.append(runs[-1] + (line[i] - line[i - 1]).length)
+    held = min(range(len(line)), key=lambda i: (line[i] - hold['at']).length) if hold else None
+    # 2. Bends between the trunk and the curtain's top: none where it lies on the bark, none at the stub's place, none at its far end.
+    kk = rs.random() * 70
+    for i in range(first_free, len(line)):
+        ease = clamp((runs[i] - runs[first_free]) / Wd['bendEaseM']) * clamp((runs[-1] - runs[i]) / Wd['bendEaseM']) * (clamp(abs(runs[i] - runs[held]) / Wd['bendEaseM']) if held is not None else 1.0)
+        d = runs[i] / Wd['bendEveryM']; line[i] = line[i] + Vector((nz(kk, d, 0), nz(0, d, kk) * Wd['bendUpShare'], nz(kk, 5, d))) * (Wd['bendM'] * ease)
+    # 3. One loop round the stub it holds.
+    if hold:
+        i0 = max(first_free + 1, next(i for i in range(len(line)) if runs[i] >= runs[held] - Wd['stubReachM'])); i1 = min(len(line) - 2, next((i for i in range(len(line)) if runs[i] >= runs[held] + Wd['stubReachM']), len(line) - 2))
+        O = hold['at']; ax_ = hold['along'].normalized(); e1 = ax_.cross(Vector((0, 0, 1))); e1 = e1.normalized() if e1.length > 1e-3 else Vector((1, 0, 0)); e2 = ax_.cross(e1)
+        def polar(P): d = P - O; h = d.dot(ax_); rv = d - ax_ * h; return h, math.atan2(rv.dot(e2), rv.dot(e1)), rv.length
+        hE, aE, dE = polar(line[i0]); hX, aX, dX = polar(line[i1]); da = (aX - aE + math.pi) % (2 * math.pi) - math.pi; total = da + (1.0 if da >= 0 else -1.0) * 2 * math.pi * Wd['stubTurns']
+        rad = hold['r'] * (1 + Wd['stubLumpShare']) + girth * Wd['onBarkOfGirth']; m = max(12, int(abs(total) * rad / Wd['stepM'])); loop = []
+        for j in range(m + 1):
+            q = j / m; w = clamp(min(q, 1 - q) / Wd['blend']); w = w * w * (3 - 2 * w); d = rad * w + (dE + (dX - dE) * q) * (1 - w); a = aE + total * q; h = hE + (hX - hE) * q
+            loop.append(O + ax_ * h + (e1 * math.cos(a) + e2 * math.sin(a)) * d)
+        line = line[:i0] + loop + line[i1 + 1:]
+        print('LOOP', json.dumps({'side': side, 'roundM': round(rad, 3), 'turns': round(total / (2 * math.pi), 2), 'alongM': [round(hE, 3), round(hX, 3)]}))
+    sw['line'] = line
 
 def sweep(vsh, sw):
     """One heavy liana as strands wound round each other along its middle line; moss on its upper side, wet along it."""
@@ -553,7 +625,11 @@ def curtain(s, part, rng, trees):
                         for j in range(a_, b_ + 1): pts[j] = pts[j] + bow * (amp * ln_ * math.sin(math.pi * ((j - a_) / (b_ - a_)) ** skew) ** 2)
                         lie = b_ - a_
             stems.append({'lie': lie, 'bark': 'material' in cls, 'key': key, 'pts': pts, 'rad': rad, 'r': rr, 'segs': cls['segs'], 'twin': (r.uniform(0.45, 0.8) if r.random() < cls['twin'] else 0.0), 'twinAt': r.uniform(0, 6.28), 'twinTurnsPerM': r.uniform(0.5, 1.4),
-                          'leafy': cls['leaves'] * (1.0 if r.random() < cls['leafyShare'] else 0.0), 'cutY': cut_y, 'material': cls.get('material', 'leafy-door-vines'), 'outward': bool(cls.get('fallsOutward')), 'cls': cls['name'], 'x': x, 'step': cls['stepM'], 'short': cls.get('shortM'), 'fibres': cls.get('fibres'), 'endCore': cls.get('endCore'), 'heart': cls.get('heart'), 'skinOf': cls.get('skin'), 'holdAt': 0 if bend is None else next(j for j in range(n + 1) if j / n >= qb)})
+                          'leafy': cls['leaves'] * (1.0 if r.random() < cls['leafyShare'] else 0.0), 'cutY': cut_y, 'material': cls.get('material', 'leafy-door-vines'), 'outward': bool(cls.get('fallsOutward')), 'cls': cls['name'], 'x': x, 'step': cls['stepM'], 'short': cls.get('shortM'), 'fibres': cls.get('fibres'), 'endCore': cls.get('endCore'), 'heart': cls.get('heart'), 'faceFibres': cls.get('faceFibres'), 'sweepSide': ((1 if x > 0 else -1) if cls.get('hangsFromSweep') and sweeps else 0), 'skinOf': cls.get('skin'), 'holdAt': 0 if bend is None else next(j for j in range(n + 1) if j / n >= qb)})
+    if sweeps and Cu['sweep'].get('winds'):
+        for side in sweeps:
+            st = next((st for st in stems if st.get('sweepSide') == side and st['holdAt']), None); h0 = st['holdAt'] if st else 0
+            winds(sweeps[side], side, {'at': st['pts'][h0].copy(), 'along': st['pts'][min(h0 + 4, len(st['pts']) - 1)] - st['pts'][max(h0 - 4, 0)], 'r': st['rad'][h0]} if st else None, s)
     for piece in ('whole', 'cut'):
         # The whole curtain is one shape. The cut one is a file of nodes: what stays still, each stub that hangs and swings, each length that falls.
         own = f'{part}#{piece}' if piece == 'whole' else f'{part}#{piece}@still'
@@ -756,6 +832,8 @@ def woody(vsh, pts, rad, st, ends, torn=0.0, torn_start=0.0, only=None):
         more = {'skin': skin, 'moss': [skin['topMoss'] * t for t in top[a:b + 1]], 'hollow': [max(skin.get('dark', 0.0), skin['hollowAtTop'] * t) for t in top[a:b + 1]], 'lump': skin.get('lump', 0.0)}
     tube(vsh, pts[a:b + 1], rad[a:b + 1], segs=st['segs'], tile=(skin or {}).get('tileM', 0.5), broken_end=torn, torn_start=torn_start, end_sh=ends, core=SH['curtain']['endCore'] if st.get('endCore') is None else st['endCore'], shut=SH['curtain']['endShut'], heart=st.get('heart') if torn else None, **more)
     if torn: splinters(ends, pts[b], (pts[b] - pts[b - 1]).normalized(), rad[b], f"{st['key']}:splinters:end:{a}:{b}", of=st.get('fibres'))
+    # The fibres of the face itself, of unlike length, across the whole end (a class that names them): from a stream of their own.
+    if torn and st.get('faceFibres'): splinters(ends, pts[b], (pts[b] - pts[b - 1]).normalized(), rad[b], f"{st['key']}:splinters:face:{a}:{b}", of=dict(st.get('fibres') or {}, **st['faceFibres']))
     if torn_start: splinters(ends, pts[a], (pts[a] - pts[a + 1]).normalized(), rad[a], f"{st['key']}:splinters:start:{a}:{b}", of=st.get('fibres'))
     if st['twin']:
         n = len(pts); run = 0.0; second = []
