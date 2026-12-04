@@ -6,6 +6,10 @@
 //
 // Its broken copy stands in this file: "the sides open", a world in which every bed that is off the walk is a
 // floor a fall ends on. There each list leaves its floor or is set back.
+// Each test was shown red once by hand on Dec 4, 2026, 12:10 AM MT, on a copy outside the tree: with an edge of the
+// platform left out ("expected 3 to be 4"), with a side of a floor left out ("expected 1 to be 2"), with the last
+// tick of a press stood still, with the sides open in the test that holds him ("expected [ Array(543) ] to deeply
+// equal []"), and with the site whole in the test of the broken copy.
 // No number of the layout or the config is written down here.
 import { describe, expect, it, vi } from 'vitest';
 import { resolve } from 'node:path';
