@@ -2,6 +2,8 @@
 // passage's walls, roof and landing, the round chamber's wall and paving, the two piers, the altar, the stepping
 // slabs and the two fallen carved pieces; kit/03-METHOD.md, The places and Hero things: by Blender script; the
 // two fallen pieces' rows name Scenery from the pictures, which is off, and whose named fallback is The places),
+// and with them, since the same day, the giant tree's root flare and trunk, which the same run of the script
+// writes into the same table (two files of bark, drawn by the same key; their rows keep their method too),
 // a first built pass in place of their grey stand-ins (the lead's note n2500 of Dec 4, 2026, 2:38 PM MT). The
 // bake's table names one made file for each such thing, under the thing's own part id; each file stands in the
 // layout's own frame, inside its thing's box, so it is drawn with no turn at the layout's origin, and it goes

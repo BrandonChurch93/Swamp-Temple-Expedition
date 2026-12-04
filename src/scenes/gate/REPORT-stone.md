@@ -81,6 +81,22 @@ My report of this round lies here and no longer in `src/scenes/logrun/REPORT-far
   3. The floor and the right wall: ours is bare, clean paving, with straight roots hanging over the murals; the picture's floor is strewn with litter and crossed by roots, and a few thick dark roots snake down the right wall.
 - What I mend next: fewer, heavier, twisting trunks at the near left in the place of part of the straight strands; the roots before the webs thicker, and longer at the two sides, off the walker's way.
 
+## The heart: the tree's root flare, its trunk and the thick root, take 1 (written 4:57 PM MT)
+
+- On the lead's note n2500 (every area gets a first built look in place of its stand-ins) and my own largest gap of the heart's stone beside S12 (the middle is white stand-ins).
+- What: three more things of `world/layout.json` are drawn as made files in the place of their white boxes: `giant-tree-of-the-heart-root-flare` (1,344 triangles), `giant-tree-of-the-heart-trunk` (8,344) and `thick-root-across-the-altar-front` (2,232). Flare and trunk are one skin lofted up the layout's two round solids, as wide as each is, with nine ribs and furrows between them, deepest in the flare; the root is three strands laid along the layout's box of it, humped. All wear the look's `bark-of-the-heart-tree`; the colour is the look's. The stone's 32 files are the same bytes (MEASURED by the hand-in script). Full set 35 models, 83,019 triangles; rough set 50,451.
+- Where: `public/models/heart/stone/` (and `rough/`), the stone's own table, drawn through `units.heart.build.stone` by `src/scenes/heart/stone.ts` unchanged in its code (its head comment and the key's note now name the tree). No key added. Three rows of `src/scenes/heart/parts.json` now read `built`, by script (35 of 39); they keep their `method` (Scenery from the pictures, which is off), as the two fallen pieces do (n2530).
+- Script: `pipeline/blender/heart/stone.py` with `stone-shapes.json` (`tree`, `tree.lying`), which runs `pipeline/blender/roots/build.py` (`build_tree`), on `agent/scenes-far-bake` at 8ad1c838 (flare, trunk) and f83db854 (the root).
+- No new test: the heart's own tests hold each new file as they hold the stone (its bytes and hash, a surface the look holds, inside its thing's box within `proudM`, drawn once with no grey box beside it, the same things in the smaller set). Locally: tsc 0; `src/scenes/heart`, `tests/tools/parts.test.mjs`, `src/core/models.test.ts`: 5 files, 61 passed.
+- Still stand-ins at the heart: the roots round the idol (the hands cut them), the two waters, the crown.
+- The pair: view `heart.test` (the camera of S12), half size 1360x765, film tier, 54.76 s to draw, sha256 df99d17c...78b4 (MEASURED), beside the picture S12, unmarked. The still reads: STAND-IN in part (159 built models, 169 stand-in pieces).
+- Seen: a brown trunk of bark stands where the white box stood, and a brown root humps across the altar's front where the long white box lay; the altar's stone shows behind it. The flare hardly shows: it stands behind the altar.
+- Its three largest gaps, by my eye, nothing judged:
+  1. The trunk reads as a smooth, even, red-brown post: the picture's trunk is wider, grey and mossy, deeply furrowed, with roots that run down it, grip the altar and the idol and spread over the ground toward the eye.
+  2. Above the wall all is black: no crown, no sky, no shafts of light; the picture's top is an open sunlit crown.
+  3. White stand-ins remain in the middle of the frame (the roots round the idol, the water in front), on bare dark paving: the picture has earth, leaves, ferns and a shallow pool.
+- What I mend next: roots of the tree down the trunk's front and over the altar's sides to the paving, as dressing; deeper furrows up the trunk.
+
 ## Slips of this round
 
 - 54: after the memory cut of about 2:47 PM MT I made four tool calls (the gate's `stone.ts`, `draw.ts`, `parts.json`, two test runs) before reading the note, the brief and my memory file.

@@ -205,6 +205,26 @@
    "sha256": "eee430e2845d72f31e1cd65beea72a6d50f6fc5335fc898b93de278e58fdae60"
   },
   {
+   "part": "heart.giant-tree-of-the-heart-root-flare",
+   "file": "giant-tree-of-the-heart-root-flare.glb",
+   "materials": [
+    "bark-of-the-heart-tree"
+   ],
+   "triangles": 336,
+   "bytes": 15024,
+   "sha256": "5df6b16e4cfe6b838ecd7d4b40107debc27e9a71b968755d001476ea23034ac0"
+  },
+  {
+   "part": "heart.giant-tree-of-the-heart-trunk",
+   "file": "giant-tree-of-the-heart-trunk.glb",
+   "materials": [
+    "bark-of-the-heart-tree"
+   ],
+   "triangles": 2100,
+   "bytes": 77640,
+   "sha256": "1a9ebfcefab0d699a2bd39d57bc89c529f00415978af56a14a996ffff11e5494"
+  },
+  {
    "part": "heart.passage-landing",
    "file": "passage-landing.glb",
    "materials": [
@@ -323,16 +343,32 @@
    "triangles": 207,
    "bytes": 14380,
    "sha256": "cd888fd08c330d24f79f5f4ba1012ed525b3a7c893540c1849a5c1029416047d"
+  },
+  {
+   "part": "heart.thick-root-across-the-altar-front",
+   "file": "thick-root-across-the-altar-front.glb",
+   "materials": [
+    "bark-of-the-heart-tree"
+   ],
+   "triangles": 1116,
+   "bytes": 52360,
+   "sha256": "b037cd81e26a86eb975737a1daaeeb76566a6001f037e0b71d4ba9d0304c335f"
   }
  ],
  "held": [],
  "maps": {},
- "triangles": 46899,
+ "triangles": 50451,
  "dressing": [],
  "stone": {
   "solids": 32,
   "blocks": 598,
   "leftOpen": [],
-  "paving": 185
+  "paving": 185,
+  "tree": {
+   "sides": 28,
+   "flareRings": 7,
+   "trunkRings": 38,
+   "lying": 3
+  }
  }
 }
