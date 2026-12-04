@@ -1726,6 +1726,7 @@ none
 - Dec 4, 2026, 2:46 PM MT: `scenes_far_builder` (2:43 PM MT): the gate's first built pass under way. `hands_builder`, `scenes_near_builder`, `hero_builder` (to 2:45 PM MT): asks on keys and on v95's four; rulings owed, note n2510.
 - Dec 4, 2026, 2:46 PM MT: the status follows this push: Brandon's words of 2:17 PM MT answered; fourteen files (Latest pictures); the sound prompts' list promised anew, by 3:45 PM MT.
 - Dec 4, 2026, 2:48 PM MT: `tools_builder` (2:46 PM MT): batch 27 green by its four on `811019d8`; to merge: `d900c36a`, the kept take written anew; the lead checks, then merges.
+- Dec 4, 2026, 2:55 PM MT: compaction, the two-hundred-and-eighth. The check of the approved pictures passed, 26 of 26. After the summary stand three mails logged, three edits here, a tick, a commit; side of the cut: UNKNOWN.
 
 ## From planning (Dec 1, 2026)
 
