@@ -119,10 +119,15 @@ export function surfaceOf(world: World, on: { ground: GroundKind | undefined; de
 export function stepOf(world: World, trodM: number, coveredM: number, on: Parameters<typeof surfaceOf>[1]): { trodM: number; cue: { cue: string; from: string } | null } {
   const length = world.sources.config.walk.stepLengthM;
   const now = trodM + coveredM;
-  if (now < length) return { trodM: now, cue: null };
+  if (!stepFalls(world, trodM, coveredM)) return { trodM: now, cue: null };
   const ix = indexOf(world);
   const surface = surfaceOf(world, on);
   return { trodM: now - length, cue: surface === null ? null : { cue: ix.cues.get(surface)!, from: ix.row } };
+}
+
+/** Whether a step of his falls in a tick: the ground since his last step and the tick's reach one step's length. A step falls whether it has a cue or none. */
+export function stepFalls(world: World, trodM: number, coveredM: number): boolean {
+  return trodM + coveredM >= world.sources.config.walk.stepLengthM;
 }
 
 /** Whether his head is under the water he stands in: his eyes below its surface. The one test of it for the whole build. */

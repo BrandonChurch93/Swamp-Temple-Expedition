@@ -17,7 +17,7 @@ import { boarding } from '../scenes/escape/system.ts';
 import { sinkingOf } from '../scenes/escape/sinking.ts';
 import { buildOf as unitBuild } from '../scenes/area.ts';
 import { bodyShapes } from '../creatures/reach.ts';
-import { ALLIGATOR, alligatorNumbers, noseOf, shows, type AlligatorSlot } from '../creatures/alligator/rig.ts';
+import { ALLIGATOR, alligatorNumbers, noseOf, piecesOf, shows, type Animal, type AlligatorNumbers, type AlligatorSlot } from '../creatures/alligator/rig.ts';
 import { handsRead } from '../creatures/hands.ts';
 import { SPIDER, spiderNumbers, spiderPose, standing, type SpiderAction, type SpiderSlot } from '../creatures/spider/rig.ts';
 import { glide } from './motion.ts';
@@ -212,6 +212,90 @@ function lastLook(p: Performer): { at: Vec3; seconds: number } | null {
   return best === null ? null : { at: [best[0], best[1] - sinkingOf(p.world).settledM, best[2]], seconds: stop.stop_s ?? 0 };
 }
 
+/** The middle of an alligator's body as it lies at a tick: the mean of where its pieces are, from the nose to the tip of the tail. */
+export function middleOf(animal: Animal, n: AlligatorNumbers): Vec3 {
+  const pieces = piecesOf(animal, n);
+  const sum = pieces.reduce((at, piece) => [at[0] + piece.p[0], at[1] + piece.p[1], at[2] + piece.p[2]], [0, 0, 0]);
+  return [sum[0] / pieces.length, sum[1] / pieces.length, sum[2] / pieces.length];
+}
+
+/** His look back from the boat, by performer: one look, kept from the step onto the boat to the end of the take. */
+const looksBack = new WeakMap<Performer, () => Vec3>();
+
+/**
+ * The look back from the boat with the glance in it (the lead's note n2450 of Dec 4, 2026, 11:46 AM MT, point 3;
+ * kit/addenda/009-the-layouts-seventh-pass.md, rule 9: the two make off along their lines as the wave comes in
+ * sight). His look rests on what the last stop names (`back`). As the two make off, his head turns to the nearer of
+ * them (the nearer by its nose), to the middle of its body as it lies at each tick, and stays on it until it is
+ * wholly under; then it turns back to what it rested on. The middle of the body, and not the nose: the nose goes
+ * behind a trunk beside the water well before the animal is under, and the body is what there is to see. Once, and never again. Each turn is led at an even pace, eased in and out: the head's whole turn to a
+ * side (performer.build.headMaxYawDeg) in the time of the shortest look (performer.build.lookSeconds), so that a
+ * turn across more of his view takes that much longer and is no faster.
+ */
+function lookBackWithGlance(p: Performer, back: Vec3): () => Vec3 {
+  const kept = looksBack.get(p);
+  if (kept) return kept;
+  const n = alligatorNumbers(p.world);
+  const pace = p.n.headMaxYawDeg / p.n.lookSeconds[0];
+  const RAD = Math.PI / 180;
+  /** The way a point lies from his eyes: its heading, its rise, and how far. */
+  const wayTo = (at: Vec3): [number, number, number] => {
+    const eye = p.state.walker.head.p;
+    const d = [at[0] - eye[0], at[1] - eye[1], at[2] - eye[2]];
+    return [headingOf(d[0], d[2]), Math.atan2(d[1], Math.hypot(d[0], d[2])) / RAD, Math.hypot(d[0], d[1], d[2])];
+  };
+  /** The way his head looks. */
+  const ahead = (): [number, number] => {
+    const [x, y, z, w] = p.state.walker.head.q;
+    const f = [-2 * (x * z + w * y), -2 * (y * z - w * x), -(1 - 2 * (x * x + y * y))];
+    return [headingOf(f[0], f[2]), Math.asin(Math.max(-1, Math.min(1, f[1]))) / RAD];
+  };
+  const turn = (deg: number): number => ((((deg + 180) % 360) + 360) % 360) - 180;
+  let phase: 'back' | 'to' | 'from' | 'done' = 'back';
+  let seen = -1;
+  let led: { tick: number; from: [number, number]; ticks: number } | null = null;
+  const lead = (to: Vec3): void => {
+    const from = ahead();
+    const [yaw, pitch] = wayTo(to);
+    led = { tick: p.state.tick, from, ticks: Math.max(1, Math.ceil(Math.hypot(turn(yaw - from[0]), pitch - from[1]) / pace / p.dt)) };
+  };
+  /** The point his look is led to at this tick on its way to `to`: `to` itself once the turn is led out. */
+  const ledTo = (to: Vec3): Vec3 => {
+    if (led === null) return to;
+    const share = Math.min(1, (p.state.tick - led.tick) / led.ticks);
+    if (share >= 1) return to;
+    const s = share * share * (3 - 2 * share);
+    const [yaw, pitch, far] = wayTo(to);
+    const [h, v] = [led.from[0] + turn(yaw - led.from[0]) * s, led.from[1] + (pitch - led.from[1]) * s];
+    const [fx, fz] = facing(h);
+    const eye = p.state.walker.head.p;
+    return [eye[0] + fx * Math.cos(v * RAD) * far, eye[1] + Math.sin(v * RAD) * far, eye[2] + fz * Math.cos(v * RAD) * far];
+  };
+  const look = (): Vec3 => {
+    const animals = p.alligators();
+    if (phase === 'back') {
+      // Those that make off: they have left their rest along their line, and still show.
+      animals.forEach((animal, k) => { if (animal.alongM > 0 && shows(animal, n) && (seen < 0 || apart(noseOf(animal, n), p.state.walker.head.p) < apart(noseOf(animals[seen], n), p.state.walker.head.p))) seen = k; });
+      if (seen < 0) return back;
+      phase = 'to';
+      lead(middleOf(animals[seen], n));
+    }
+    if (phase === 'to') {
+      const animal = animals[seen];
+      if (animal !== undefined && shows(animal, n)) return ledTo(middleOf(animal, n));
+      phase = 'from';
+      lead(back);
+    }
+    if (phase === 'from') {
+      if (led !== null && p.state.tick - led.tick < led.ticks) return ledTo(back);
+      phase = 'done';
+    }
+    return back;
+  };
+  looksBack.set(p, look);
+  return look;
+}
+
 /** A row of a mechanism as far as this reads it: the acts that set it off, its cues, and the walk's mark that its cues come later (src/walk/types.ts, `cuesLater`, where the table has it). */
 export interface LaterRow { setOffBy: string[]; cues?: string[]; cuesLater?: true }
 
@@ -366,7 +450,7 @@ function go(p: Performer, r: Route, act: Input, run: boolean, goesOn: boolean): 
     // Once he stands in the boat he turns round to what the words of the last stop name, and the boat carries him on.
     p.until(() => changed() || !p.walking, p.n.comeSeconds);
     const back = lastLook(p);
-    if (back) p.gaze = back.at;
+    if (back) p.gaze = lookBackWithGlance(p, back.at);
     if (!p.until(changed, p.n.wayOnSeconds)) throw new Missed('the boat did not carry him on');
     return;
   }
@@ -1736,7 +1820,7 @@ export function wholeRoute(p: Performer): Told {
   // The last look back lasts the stop's seconds while the boat carries him on; then he rides on, looking back, until
   // the world has given every cue it owes the route (the wave has passed the boat) or the boat rests. The take ends there.
   const back = stoppedAt === null && aboard(p) !== null ? lastLook(p) : null;
-  if (back) { p.gaze = back.at; p.wait(back.seconds); ridesOn(p); }
+  if (back) { p.gaze = lookBackWithGlance(p, back.at); p.wait(back.seconds); ridesOn(p); }
   else { if (stoppedAt === null) lookAround(p, 2); p.wait(1); }
   // A whole take ends on an even count of ticks: where it would be odd, he holds still one tick more.
   if (p.inputs.length % 2 !== 0) p.wait(p.dt);
