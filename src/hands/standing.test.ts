@@ -65,8 +65,8 @@ describe('the hands on a walker who stands at a place in plan', () => {
         // The sheath's mouth and the belt's hook: on him.
         const mouth = ridePoint(w.world, blade, body) as Vec3;
         expect(modelOf(list, partOf('sheath'))?.pose).toEqual(sheathPose(mouth, yawDeg));
-        const hook = list.find((t) => t.is === 'standin' && t.part === partOf('beltHook'));
-        expect(hook && hook.is === 'standin' ? hook.pose.p : null).toEqual(ridePoint(w.world, light, body));
+        // The hook on his belt is a built file, its origin where the light rides.
+        expect(modelOf(list, partOf('beltHook'))?.pose.p ?? null).toEqual(ridePoint(w.world, light, body));
         const lantern = modelOf(list, partOf(light.id));
         const machete = modelOf(list, partOf(blade.id));
         if (place === 'rides') {

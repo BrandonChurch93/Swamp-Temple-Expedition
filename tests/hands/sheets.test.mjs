@@ -92,6 +92,11 @@ describe('the colour sheets of the built things the hands hold', () => {
       for (const [material, list] of Object.entries(corners)) {
         const sheet = read[material];
         if (!sheet) continue;
+        // A file that has a row of its own for the material (`mapsByFile`) and names no colour sheet in it wears none:
+        // the look draws its own surface there, and the places of its faces are no places of another thing's sheet
+        // (the two hooks; ../../src/hands/built.test.ts holds that their rows name none).
+        const own = table.mapsByFile?.[part.file]?.[material];
+        if (own && !own.colour) continue;
         worn.add(material);
         expect(list.length, `${part.file}: ${material}`).toBeGreaterThan(0);
         const asTheLookReads = onGround(sheet.picture, sheet.ground, list, 1);
