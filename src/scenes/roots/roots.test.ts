@@ -10,11 +10,15 @@ import { placeOf } from '../../walk/step.ts';
 import { readWalkSources } from '../../walk/sources-node.ts';
 import type { MovingShape, Shape } from '../../walk/contract.ts';
 import { makeWorld } from '../../walk/state.ts';
-import { areaOf, creatureWords, follow, groundOf, slotAt, statesOf, walkedInto, walkShape } from '../logrun/blockout.ts';
-import { drawnFaults, floorWorld, frameFaults, partsFaults, reportFaults, takeFaults, walkFaults, withOneMoved, withoutFloorAt } from '../logrun/checks.ts';
-import { heldOf, takeReaches, takesOf, TO_THE_WALL } from '../logrun/takes.ts';
+import type { World } from '../../walk/contract.ts';
+import type { WalkSources } from '../../walk/sources.ts';
+import { areaOf, creatureWords, follow, groundOf, partId, partRows, slotAt, statesOf, walkedInto, walkShape } from '../logrun/blockout.ts';
+import { drawnFaults, floorWorld, frameFaults, partsFaults, reportFaults, standsOf, takeFaults, walkFaults, withOneMoved, withoutFloorAt } from '../logrun/checks.ts';
+import { heldOf, takeReaches, takesOf, TO_THE_WALL, wallParts, type WallPart } from '../logrun/takes.ts';
 import { drawing } from './draw.ts';
 import { mechanism, system, UNIT } from './system.ts';
+import { BY_DANGER, BY_WALKER, KIND } from '../logrun/words.ts';
+
 
 const ROOT = resolve(__dirname, '../../..');
 const sources = readWalkSources(ROOT);
@@ -23,15 +27,78 @@ const seed = sources.config.seed;
 const area = areaOf(sources, UNIT);
 const creatures = creatureWords(sources);
 const foreign = (row: { thing?: string }) => creatures.some((c) => row.thing?.toLowerCase().includes(c));
+/** The unit's own parts, no things of the layout: the stand-ins to the walls beside the held webs. */
+const walls = wallParts(world, UNIT);
+const ownIds = walls.map((wall) => wall.own.part);
+
+// THE WEBS UNDER EITHER WIDTH. A stand-in to the wall stands only where world/layout.json leaves a gap between the
+// held webs and the wall beside them: the gap is read from the layout by code, and where the webs reach from wall
+// to wall there is none. So that the folder holds whichever width the layout gives the webs, the tests of the
+// stand-ins run on the layout as it stands and on a copy in memory with the other kind of webs: set from wall to
+// wall where the layout leaves gaps, narrowed where it leaves none. The layout itself is never moved.
+const EPS = 1e-9;
+/** How many bodies wide the narrowed copy leaves the hall open on each side of the webs: more than one, so that a body passes. */
+const BODIES_BESIDE = 2;
+const body = sources.config.walk.bodyWidthM;
+const low = (s: { centre: number[]; size?: number[] }, i: number): number => s.centre[i] - s.size![i] / 2;
+const high = (s: { centre: number[]; size?: number[] }, i: number): number => s.centre[i] + s.size![i] / 2;
+const heldParts = heldOf(sources, world.table, UNIT).parts;
+const heldNames = takesOf(sources, world.table, UNIT).flatMap((t) => t.parts).filter((p) => heldParts.includes(p.part)).map((p) => p.name);
+/** A held thing across the hall, by the layout's own numbers: its own two faces, and the faces of the walls that stand beside it. */
+interface Across { name: string; min: number; max: number; left: number; right: number }
+const acrossOf = (src: WalkSources): Across[] => {
+  const solids = areaOf(src, UNIT).solids;
+  return solids.filter((s) => heldNames.includes(s.name)).map((webs) => {
+    const beside = solids.filter((s) => s.kind === KIND.wall && !s.moves && s.size !== undefined && [1, 2].every((i) => low(s, i) < high(webs, i) && high(s, i) > low(webs, i)));
+    return {
+      name: webs.name, min: low(webs, 0), max: high(webs, 0),
+      left: Math.max(...beside.filter((s) => s.centre[0] < webs.centre[0]).map((s) => high(s, 0))),
+      right: Math.min(...beside.filter((s) => s.centre[0] > webs.centre[0]).map((s) => low(s, 0))),
+    };
+  });
+};
+/** The gaps the layout leaves beside the held things, in metres, the narrowest first: none where a thing stands from wall to wall. */
+const gapsOf = (src: WalkSources): number[] => acrossOf(src).flatMap((a) => [a.min - a.left, a.right - a.max]).filter((gap) => gap > EPS).sort((a, b) => a - b);
+/** A copy of the sources in memory with each held thing set between two places across the hall. */
+const withHeld = (place: (a: Across) => [number, number]): WalkSources => {
+  const layout = structuredClone(sources.layout);
+  const solids = layout.areas.find((a) => a.id === area.id)!.solids;
+  for (const a of acrossOf(sources)) {
+    const solid = solids.find((s) => s.name === a.name)!;
+    const [min, max] = place(a);
+    solid.centre[0] = (min + max) / 2;
+    solid.size![0] = max - min;
+  }
+  return { ...sources, layout };
+};
+/** A layout the tests run on: its sources, its world, and the stand-ins to the walls that it asks for. */
+interface Laid { name: string; src: WalkSources; world: World; walls: WallPart[]; ownIds: string[] }
+const laid = (name: string, src: WalkSources, w: World = makeWorld(src, [system])): Laid => {
+  const its = wallParts(w, UNIT);
+  return { name, src, world: w, walls: its, ownIds: its.map((wall) => wall.own.part) };
+};
+const asLaid = laid('the layout as it stands', sources, world);
+const gapped = gapsOf(sources).length > 0;
+const other = gapped
+  ? laid('a copy with the webs set from wall to wall', withHeld((a) => [a.left, a.right]))
+  : laid('a copy with the webs narrowed', withHeld((a) => [a.left + BODIES_BESIDE * body, a.right - BODIES_BESIDE * body]));
+const withGaps = gapped ? asLaid : other;
+const wallToWall = gapped ? other : asLaid;
+const eitherWidth = [asLaid, other];
+/** The ids under which a stand-in to the wall is drawn and listed begin so. */
+const wallId = partId(UNIT, TO_THE_WALL);
 
 describe('the hall of roots, drawn', () => {
-  it('draws every thing of the layout at its size and place', () => {
-    expect(drawnFaults(sources, UNIT, drawing.draw(undefined, 0, world))).toEqual([]);
+  it('draws every thing of the layout at its size and place, under either width of the webs', () => {
+    for (const l of eitherWidth) expect(drawnFaults(l.src, UNIT, drawing.draw(undefined, 0, l.world), {}, [], l.ownIds), l.name).toEqual([]);
   });
   it('fails on a broken copy: one thing moved, one left out', () => {
     const list = drawing.draw(undefined, 0, world);
-    expect(drawnFaults(sources, UNIT, withOneMoved(list, list[0].is === 'standin' ? list[0].part : ''))).not.toEqual([]);
-    expect(drawnFaults(sources, UNIT, list.slice(1))).not.toEqual([]);
+    expect(drawnFaults(sources, UNIT, withOneMoved(list, list[0].is === 'standin' ? list[0].part : ''), {}, [], ownIds)).not.toEqual([]);
+    expect(drawnFaults(sources, UNIT, list.slice(1), {}, [], ownIds)).not.toEqual([]);
+    // A part of the unit's own that the test is not told of is a fault too: the stand-ins beside the narrower webs.
+    expect(withGaps.ownIds.length).toBeGreaterThan(0);
+    expect(drawnFaults(withGaps.src, UNIT, drawing.draw(undefined, 0, withGaps.world))).not.toEqual([]);
   });
   it('draws the same frame from the same tick, and a copy that counts its calls does not', () => {
     const states = statesOf(world.table, sources, UNIT);
@@ -41,13 +108,42 @@ describe('the hall of roots, drawn', () => {
     const broken = (): DrawList => { calls += 1; return drawing.draw(slot, 0, world).slice(calls); };
     expect(frameFaults(broken, [0, 7, 240])).not.toEqual([]);
   });
-  it('keeps a parts.json that is the list of what it draws, and a list with a row less is caught', () => {
-    const file = JSON.parse(readFileSync(resolve(ROOT, 'src/scenes', UNIT, 'parts.json'), 'utf8'));
+  it('keeps a parts.json that is the list of what it draws, with the rows of the stand-ins to the walls where the webs leave gaps and none drawn where they leave none; a list with a row less is caught', () => {
+    const file = JSON.parse(readFileSync(resolve(ROOT, 'src/scenes', UNIT, 'parts.json'), 'utf8')) as { unit: string; parts: { id: string; name: string; state: string }[] };
+    const wallRow = (row: { name: string; state: string }): boolean => row.state === 'stand-in' && heldNames.some((name) => row.name.startsWith(`${TO_THE_WALL}: ${name},`));
+    // The file as it lies, against the layout as it stands. Where the layout's webs reach from wall to wall, a row
+    // of a stand-in to their wall may still lie in the file and is let stand, named here: it is the row of what the
+    // narrower webs draw, and it comes off the list with the lead's word. Every other row is held as before.
+    const letStand = file.parts.filter((row) => wallRow(row) && !ownIds.includes(row.id));
+    const sifted = { ...file, parts: file.parts.filter((row) => !letStand.includes(row)) };
     const list = drawing.draw(undefined, 0, world);
-    expect(partsFaults(sources, UNIT, file, list)).toEqual([]);
-    expect(partsFaults(sources, UNIT, { ...file, parts: file.parts.slice(1) }, list)).not.toEqual([]);
+    const own = walls.map((wall) => wall.own);
+    expect(partsFaults(sources, UNIT, sifted, list, own)).toEqual([]);
+    expect(partsFaults(sources, UNIT, { ...sifted, parts: sifted.parts.slice(1) }, list, own)).not.toEqual([]);
+    // Nothing is let stand where the layout leaves gaps, and nothing but a row of a stand-in to the wall anywhere:
+    // a row of anything else that nothing draws is caught.
+    if (gapped) expect(letStand).toEqual([]);
+    const stray = { ...sifted.parts[0], id: `${sifted.parts[0].id}-twice`, name: `${sifted.parts[0].name}, twice` };
+    expect(partsFaults(sources, UNIT, { ...sifted, parts: [...sifted.parts, stray] }, list, own)).not.toEqual([]);
+    // Under either width: the list that layout asks for is the list of what is drawn, and it holds a row for every
+    // stand-in to the wall, each a stand-in, and for no other.
+    for (const l of eitherWidth) {
+      const asked = partRows(l.src, UNIT, l.walls.map((wall) => wall.own));
+      expect(partsFaults(l.src, UNIT, asked, drawing.draw(undefined, 0, l.world), l.walls.map((wall) => wall.own)), l.name).toEqual([]);
+      expect(asked.parts.filter(wallRow).map((row) => row.id).sort(), l.name).toEqual([...l.ownIds].sort());
+      expect(l.ownIds.length, l.name).toBe(gapsOf(l.src).length);
+      expect(l.ownIds.every((id) => id.startsWith(wallId)), l.name).toBe(true);
+    }
+    // Where the webs leave gaps, a list without the rows of the stand-ins is caught.
+    const wide = partRows(withGaps.src, UNIT, withGaps.walls.map((wall) => wall.own));
+    expect(withGaps.ownIds.length).toBeGreaterThan(0);
+    expect(partsFaults(withGaps.src, UNIT, { ...wide, parts: wide.parts.filter((row) => !withGaps.ownIds.includes(row.id)) }, drawing.draw(undefined, 0, withGaps.world), withGaps.walls.map((wall) => wall.own))).not.toEqual([]);
+    // Where they reach from wall to wall, none is asked for, and the list of the narrower webs is caught as it is.
+    expect(wallToWall.ownIds).toEqual([]);
+    expect(partsFaults(wallToWall.src, UNIT, wide, drawing.draw(undefined, 0, wallToWall.world), [])).not.toEqual([]);
   });
 });
+
 
 describe('the hall of roots, walked', () => {
   it('holds the walker on its floors along the path of the layout, from the log run to the way on', () => {
@@ -82,8 +178,8 @@ describe('the roots and the webs', () => {
 describe('the cut webs, held in the way until the spider has fallen (kit/addenda/008, rule 10)', () => {
   const rows = world.table.areas.find((a) => a.area === area.id)!.acts;
   const hit = rows.find((r) => r.hits !== undefined && r.toWhenDown !== undefined)!;
-  const backTo = [...new Set(rows.filter((r) => r.by === 'danger').map((r) => r.to))];
-  const cut = rows.find((r) => r.by === 'walker' && r.thing !== undefined && backTo.includes(r.to))!;
+  const backTo = [...new Set(rows.filter((r) => r.by === BY_DANGER).map((r) => r.to))];
+  const cut = rows.find((r) => r.by === BY_WALKER && r.thing !== undefined && backTo.includes(r.to))!;
   const held = heldOf(sources, world.table, UNIT);
   const names = takesOf(sources, world.table, UNIT).flatMap((t) => t.parts).filter((p) => held.parts.includes(p.part)).map((p) => p.name);
   const solidAt = (slot: ReturnType<typeof mechanism.rest>): string[] => system.moving!(slot, 0, world).shapes.filter((m) => m.solid).map((m) => m.id);
@@ -124,7 +220,7 @@ describe('the cut webs, held in the way until the spider has fallen (kit/addenda
   });
   it('open at the tick the table comes to the state the last hit leads to, and stay shut through a set-back', () => {
     const atCut = slotAt(mechanism, world, seed, cut.to);
-    for (const row of rows.filter((r) => r.by === 'danger')) {
+    for (const row of rows.filter((r) => r.by === BY_DANGER)) {
       const back = system.putBack!(follow(mechanism, atCut, world, row.from), { world, row } as never);
       expect(names.every((name) => solidAt(back).includes(name)), row.id).toBe(true);
     }
@@ -135,30 +231,103 @@ describe('the cut webs, held in the way until the spider has fallen (kit/addenda
   const span = (shape: Shape): { min: number[]; max: number[] } | undefined =>
     shape.kind === 'box' && shape.turnYDeg === 0 ? { min: shape.centre.map((c, i) => c - shape.size[i] / 2), max: shape.centre.map((c, i) => c + shape.size[i] / 2) } : undefined;
   /** How wide the hall stands open beside and between what stops the body where the held webs hang, from the outermost solid on one side to that on the other. */
-  const openAt = (shapes: readonly MovingShape[]): number[] => takesOf(sources, world.table, UNIT).flatMap((t) => t.parts).filter((p) => held.parts.includes(p.part)).flatMap((p) => {
+  const openAt = (w: World, shapes: readonly MovingShape[]): number[] => takesOf(w.sources, w.table, UNIT).flatMap((t) => t.parts).filter((p) => held.parts.includes(p.part)).flatMap((p) => {
     const webs = span(walkShape(p.solid))!;
-    const across = [...world.ground.solids.map((solid) => solid.shape), ...shapes.filter((m) => m.solid).map((m) => m.shape)].map(span)
+    const across = [...w.ground.solids.map((solid) => solid.shape), ...shapes.filter((m) => m.solid).map((m) => m.shape)].map(span)
       .filter((b): b is { min: number[]; max: number[] } => b !== undefined && [1, 2].every((i) => b.min[i] < webs.max[i] && b.max[i] > webs.min[i])).sort((a, b) => a.min[0] - b.min[0]);
     const open: number[] = [];
     let reached = across[0].max[0];
-    for (const b of across) { if (b.min[0] - reached > 1e-9) open.push(b.min[0] - reached); reached = Math.max(reached, b.max[0]); }
+    for (const b of across) { if (b.min[0] - reached > EPS) open.push(b.min[0] - reached); reached = Math.max(reached, b.max[0]); }
     return open;
   });
-  const body = sources.config.walk.bodyWidthM;
-  it('reach both walls by a named stand-in solid while they stand: no body passes beside them, before the cut and through the fight', () => {
-    for (const state of [cut.from, ...fight]) {
-      const shapes = system.moving!(slotAt(mechanism, world, seed, state), 0, world).shapes;
-      expect(shapes.filter((m) => m.id.startsWith(TO_THE_WALL)).length, state).toBe(2 * held.parts.length);
-      expect(openAt(shapes).filter((m) => m >= body), state).toEqual([]);
+  const shapesAt = (l: Laid, state: string): MovingShape[] => system.moving!(slotAt(mechanism, l.world, seed, state), 0, l.world).shapes;
+  /**
+   * What is wrong with what stops the body beside the held webs, against the layout's own numbers: a stand-in to
+   * the wall in every gap the layout leaves beside them, as wide as that gap; none where it leaves none; and
+   * nowhere a body's width left open.
+   */
+  const besideFaults = (l: Laid, shapes: readonly MovingShape[]): string[] => {
+    const faults: string[] = [];
+    const gaps = gapsOf(l.src);
+    const stand = shapes.filter((m) => m.solid && m.id.startsWith(TO_THE_WALL)).map((m) => (m.shape.kind === 'box' ? m.shape.size[0] : Number.NaN)).sort((a, b) => a - b);
+    if (stand.length !== gaps.length) faults.push(`${stand.length} stand-ins to the walls stand where the layout leaves ${gaps.length} gaps beside the webs`);
+    else gaps.forEach((gap, i) => { if (!(Math.abs(stand[i] - gap) <= EPS)) faults.push(`a stand-in to the wall ${stand[i]} m wide stands in a gap of ${gap} m`); });
+    for (const open of openAt(l.world, shapes).filter((m) => m >= body)) faults.push(`${open} m stand open beside the webs: a body passes`);
+    return faults;
+  };
+  it('reach both walls while they stand, by a named stand-in solid only where the layout leaves a gap beside them and by themselves where it leaves none: no body passes beside them, before the cut and through the fight, under either width of the webs', () => {
+    // The two kinds of webs are both under test, whichever of them the layout holds.
+    expect(gapsOf(withGaps.src).length).toBe(2 * held.parts.length);
+    expect(gapsOf(wallToWall.src)).toEqual([]);
+    for (const l of eitherWidth) {
+      for (const state of [cut.from, ...fight]) expect(besideFaults(l, shapesAt(l, state)), `${l.name}, ${state}`).toEqual([]);
+      // Once the spider has fallen the way is open across the hall, and nothing of a stand-in is left.
+      const after = shapesAt(l, hit.toWhenDown!);
+      expect(after.some((m) => m.id.startsWith(TO_THE_WALL)), l.name).toBe(false);
+      expect(openAt(l.world, after).some((m) => m >= body), l.name).toBe(true);
     }
-    // Once the spider has fallen the way is open across the hall, and nothing of the stand-in is left.
-    const after = system.moving!(slotAt(mechanism, world, seed, hit.toWhenDown!), 0, world).shapes;
-    expect(after.some((m) => m.id.startsWith(TO_THE_WALL))).toBe(false);
-    expect(openAt(after).some((m) => m >= body)).toBe(true);
   });
-  it('fails on a broken copy: the webs at the layout\'s width alone, which a body passes on either side', () => {
-    const shapes = system.moving!(slotAt(mechanism, world, seed, cut.to), 0, world).shapes.filter((m) => !m.id.startsWith(TO_THE_WALL));
-    expect(openAt(shapes).filter((m) => m >= body).length).toBe(2);
+  it('fails on a broken copy: the narrower webs alone, which a body passes on either side; and stand-ins set beside webs that reach the walls', () => {
+    const narrow = shapesAt(withGaps, cut.to);
+    const alone = narrow.filter((m) => !m.id.startsWith(TO_THE_WALL));
+    expect(openAt(withGaps.world, alone).filter((m) => m >= body).length).toBe(gapsOf(withGaps.src).filter((gap) => gap >= body).length);
+    expect(openAt(withGaps.world, alone).filter((m) => m >= body).length).toBeGreaterThan(0);
+    expect(besideFaults(withGaps, alone)).not.toEqual([]);
+    // A stand-in where the layout leaves no gap is a fault as much as none where it leaves one.
+    expect(besideFaults(wallToWall, [...shapesAt(wallToWall, cut.to), ...narrow.filter((m) => m.id.startsWith(TO_THE_WALL))])).not.toEqual([]);
+  });
+  /**
+   * What is wrong with the stand-ins to the walls as drawn in a list, against what stops the body at the same slot:
+   * each solid of the stand-in is drawn once, as a box of its size at its place, none is drawn that stops no body,
+   * and none that is no stand-in of this layout's.
+   */
+  const wallFaults = (l: Laid, list: DrawList, shapes: readonly MovingShape[]): string[] => {
+    const faults: string[] = [];
+    const solid = shapes.filter((m) => m.solid && m.id.startsWith(TO_THE_WALL));
+    const drawn = list.flatMap((t) => (t.is === 'standin' && t.part.startsWith(wallId) ? [t] : []));
+    for (const m of solid) {
+      const wall = l.walls.find((w) => w.own.name === m.id);
+      const its = drawn.filter((t) => t.part === wall?.own.part);
+      if (its.length !== 1) { faults.push(`"${m.id}" stops the body and is drawn ${its.length} times`); continue; }
+      const t = its[0];
+      const stops = m.shape;
+      const seen = t.shape;
+      if (stops.kind !== 'box' || seen.kind !== 'box' || t.unit !== UNIT || !t.standIn) { faults.push(`"${m.id}" is not drawn as a box of the unit's stand-ins`); continue; }
+      if ([0, 1, 2].some((i) => Math.abs(t.pose.p[i] - stops.centre[i]) > EPS || Math.abs(seen.size[i] - stops.size[i]) > EPS)) faults.push(`"${m.id}" is not drawn where it stops the body`);
+    }
+    for (const t of drawn) {
+      if (!l.ownIds.includes(t.part)) faults.push(`${t.part} is drawn and is no stand-in of ${l.name}`);
+      else if (!solid.some((m) => l.walls.find((w) => w.own.name === m.id)?.own.part === t.part)) faults.push(`${t.part} is drawn and stops no body`);
+    }
+    return faults;
+  };
+  const both = (l: Laid, state: string): [DrawList, MovingShape[]] => { const slot = slotAt(mechanism, l.world, seed, state); return [drawing.draw(slot, 0, l.world), system.moving!(slot, 0, l.world).shapes]; };
+  const drawnWalls = (list: DrawList): number => list.filter((t) => t.is === 'standin' && t.part.startsWith(wallId)).length;
+  it('are drawn in grey beside the webs wherever a stand-in stops the body and nowhere else: no unseen wall stands in the hall, none is drawn where the webs reach the walls, and none once the spider has fallen', () => {
+    for (const l of eitherWidth) {
+      expect(l.walls.length, l.name).toBe(gapsOf(l.src).length);
+      for (const state of [cut.from, ...fight]) {
+        const [list, shapes] = both(l, state);
+        expect(drawnWalls(list), `${l.name}, ${state}`).toBe(l.walls.length);
+        expect(wallFaults(l, list, shapes), `${l.name}, ${state}`).toEqual([]);
+      }
+      for (const state of [hit.toWhenDown!, l.world.table.last]) {
+        const [list, shapes] = both(l, state);
+        expect(drawnWalls(list), `${l.name}, ${state}`).toBe(0);
+        expect(wallFaults(l, list, shapes), `${l.name}, ${state}`).toEqual([]);
+      }
+      // At rest, with no slot, the webs stand and so do their stand-ins.
+      expect(wallFaults(l, drawing.draw(undefined, 0, l.world), system.moving!(mechanism.rest(l.world), 0, l.world).shapes), l.name).toEqual([]);
+    }
+    expect(drawnWalls(drawing.draw(undefined, 0, withGaps.world))).toBeGreaterThan(0);
+    expect(drawnWalls(drawing.draw(undefined, 0, wallToWall.world))).toBe(0);
+  });
+  it('fails on a broken copy: a wall that stops the body and is not drawn, one drawn out of place, one drawn after the spider has fallen, one drawn where the webs reach the walls', () => {
+    const [list, shapes] = both(withGaps, cut.to);
+    expect(wallFaults(withGaps, list.filter((t) => !(t.is === 'standin' && withGaps.ownIds.includes(t.part))), shapes)).not.toEqual([]);
+    expect(wallFaults(withGaps, withOneMoved(list, withGaps.ownIds[0]), shapes)).not.toEqual([]);
+    expect(wallFaults(withGaps, list, both(withGaps, hit.toWhenDown!)[1])).not.toEqual([]);
+    expect(wallFaults(wallToWall, list, both(wallToWall, cut.to)[1])).not.toEqual([]);
   });
   it('fail on a broken copy: webs that are gone with the cut, and webs that never open', () => {
     const goneWithTheCut = (state: string) => { const { shut: _shut, ...slot } = slotAt(mechanism, world, seed, state); return slot; };
@@ -176,5 +345,26 @@ describe('the acts of the hall of roots', () => {
     expect(reportFaults(sources, { ...system, step: (slot) => slot }, UNIT, (slot, w) => takeReaches(slot, w, UNIT), foreign)).not.toEqual([]);
     const greedy = { ...system, step: (slot: ReturnType<typeof mechanism.rest>, tick: Parameters<typeof system.step>[1]) => { for (const row of world.table.areas.flatMap((a) => a.acts)) if (row.from === tick.table().at && row.thing !== undefined && foreign(row)) tick.act({ verb: row.verb, thing: row.thing }, { p: tick.walker.feet }); return system.step(slot, tick); } };
     expect(reportFaults(sources, greedy, UNIT, (slot, w) => takeReaches(slot, w, UNIT), foreign)).not.toEqual([]);
+  });
+  // The stops of the path that lie in a state's own place, beside the point the check has always stood him at:
+  // the stop before the thin roots is one, a body's width from them, where the hand at rest is in their shape already.
+  const unitStates = statesOf(world.table, sources, UNIT).map((state) => state.id);
+  const stops = unitStates.flatMap((at) => standsOf(world, area, at, unitStates).slice(1).map((p) => ({ at, p })));
+  const named = (p: readonly number[]) => `standing at (${p.join(', ')})`;
+  it('are heard from every stop of the path in a state\'s own place too, the hand drawn back first where it rests in the shape', () => {
+    expect(stops.length).toBeGreaterThan(0);
+    expect(stops.some((stop) => world.table.areas.flatMap((a) => a.acts).some((r) => r.from === stop.at && r.by === BY_WALKER && r.thing !== undefined && !foreign(r)))).toBe(true);
+    expect(reportFaults(sources, system, UNIT, (slot, w) => takeReaches(slot, w, UNIT), foreign)).toEqual([]);
+  });
+  it('fail on a broken copy: a system deaf at those stops, and a check that leaves the hand at rest inside the shape', () => {
+    const atStop = (feet: readonly number[]) => stops.some((stop) => stop.p[0] === feet[0] && stop.p[2] === feet[2]);
+    const deaf = { ...system, step: (slot: ReturnType<typeof mechanism.rest>, tick: Parameters<typeof system.step>[1]) => (atStop(tick.walker.feet) ? slot : system.step(slot, tick)) };
+    const faults = reportFaults(sources, deaf, UNIT, (slot, w) => takeReaches(slot, w, UNIT), foreign);
+    expect(faults.length).toBeGreaterThan(0);
+    expect(faults.every((fault) => stops.some((stop) => fault.includes(named(stop.p))))).toBe(true);
+    // The check as it stood: the act counts as the hand comes into the shape, and a hand that rests in it never comes in.
+    const stays = reportFaults(sources, system, UNIT, (slot, w) => takeReaches(slot, w, UNIT), foreign, true);
+    expect(stays.length).toBeGreaterThan(0);
+    expect(stays.every((fault) => stops.some((stop) => fault.includes(named(stop.p))))).toBe(true);
   });
 });

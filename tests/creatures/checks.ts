@@ -4,10 +4,11 @@
 import type { DrawList } from '../../src/core/draw.ts';
 import type { Quat, Shape, TickEvent, Vec3, World } from '../../src/walk/contract.ts';
 import { bottomOf, gapOrDepth, topOf } from '../../src/walk/geometry.ts';
-import { add, bodyTurn, dist, distFlat, dot, len, mix3, quatTimes, sub, turned } from '../../src/creatures/math.ts';
+import { add, bodyTurn, dist, distFlat, dot, facing, len, mix3, quatTimes, sub, turned } from '../../src/creatures/math.ts';
 import { alligatorNumbers, bedUnder, eyesOf, onLine, piecesOf, type Animal } from '../../src/creatures/alligator/rig.ts';
 import { SPIDER_PARTS, drawing as spiderDrawing } from '../../src/creatures/spider/draw.ts';
-import { CORNERS, PAIRS, SIDES, bodyPieces, carryAt, fangsOf, floorUnder, spiderNumbers, spiderPose, type SpiderPose, type SpiderSlot } from '../../src/creatures/spider/rig.ts';
+import { CORNERS, PAIRS, SIDES, bodyPieces, carryAt, fangsOf, floorUnder, holdTicks, homeOf, spiderNumbers, spiderPose, type SpiderPose, type SpiderSlot } from '../../src/creatures/spider/rig.ts';
+import { GAITS } from '../../src/creatures/spider/system.ts';
 import { sources, type Tick } from './hall.ts';
 
 export interface Limits { footSlideMaxMm: number; legReachMissMaxMm: number; jointPastLimitMaxDegrees: number; throughFloorOrBodyMaxMm: number; sameFrameDraws: number }
@@ -311,6 +312,131 @@ export function holdLifeFaults(world: World, ticks: readonly SpiderTick[]): stri
   return out;
 }
 
+/** By how little a knee must stand lower than in a rigid shove to count as given way, in metres: the rounding of a sum, the checks' own. */
+const GIVEN_M = 1e-9;
+
+/**
+ * The legs buckle on a hit (kit/03-METHOD.md, The creatures, point 5 of the list: bend, buckle and stumble on a
+ * hit, not a rigid shove). Each hurt that runs its length is held against the rigid shove, the same pose with no
+ * leg buckled: the knee of every leg sinks against its hip; no leg starts to give at the tick the leg across from
+ * it or the leg beside it does; and as the hurt ends every leg has caught itself again. The body does not sink:
+ * where it stands off it lies on the floor already. `poseOf` gives the pose; a test hands in another to show the
+ * check failing. `kneeMm` is the most a knee sinks under the rigid shove's.
+ */
+export function buckleFaults(world: World, ticks: readonly SpiderTick[], poseOf: (slot: SpiderSlot, tick: number, world: World) => SpiderPose = spiderPose): { faults: string[]; hurts: number; kneeMm: number } {
+  const n = spiderNumbers(world);
+  const faults: string[] = [];
+  let hurts = 0;
+  let kneeMm = 0;
+  const legs = Array.from({ length: SIDES * PAIRS }, (_, leg) => leg);
+  let first = 0;
+  for (let i = 1; i <= ticks.length; i += 1) {
+    if (i < ticks.length && ticks[i].spider.action === ticks[first].spider.action && ticks[i].spider.since === ticks[first].spider.since && ticks[i].tick === ticks[i - 1].tick + 1) continue;
+    const hurt = ticks.slice(first, i);
+    first = i;
+    if (hurt[0].spider.action !== 'hurt' || hurt.length < n.hurtTicks) continue;
+    hurts += 1;
+    const name = `the hurt of ticks ${hurt[0].tick} to ${hurt.at(-1)!.tick}`;
+    const kneeUp = (pose: SpiderPose, leg: number): number => pose.legs[leg].knee[1] - pose.legs[leg].hip[1];
+    const poses = hurt.map((t) => ({ t, is: poseOf(t.spider, t.tick, world), rigid: spiderPose(t.spider, t.tick, world, () => 0) }));
+    const starts = legs.map((leg) => poses.findIndex((x) => kneeUp(x.rigid, leg) - kneeUp(x.is, leg) > GIVEN_M));
+    for (const leg of legs) {
+      const given = Math.max(...poses.map((x) => kneeUp(x.rigid, leg) - kneeUp(x.is, leg)));
+      kneeMm = Math.max(kneeMm, given * MM);
+      if (starts[leg] < 0) { faults.push(`${name}: the knee of leg ${leg} does not sink against its hip, the leg does not buckle`); continue; }
+      const across = (leg + PAIRS) % (SIDES * PAIRS);
+      const beside = leg % PAIRS < PAIRS - 1 ? leg + 1 : -1;
+      for (const other of [across, beside]) if (other > leg && starts[other] === starts[leg]) faults.push(`${name}: legs ${leg} and ${other} start to give at one tick (${poses[starts[leg]].t.tick})`);
+    }
+    // As the hurt ends the legs have caught themselves: the pose the next action leads on from is the whole one.
+    const after = hurt.at(-1)!.tick + 1;
+    const ended = { ...hurt.at(-1)!.spider };
+    const [is, rigid] = [poseOf(ended, after, world), spiderPose(ended, after, world, () => 0)];
+    if (legs.some((leg) => Math.abs(kneeUp(is, leg) - kneeUp(rigid, leg)) > GIVEN_M)) faults.push(`${name}: a leg is still buckled at the tick the hurt ends (${after})`);
+  }
+  return { faults, hurts, kneeMm };
+}
+
+/** How far from its place under the body a foot that plants again may be set down, in metres: the rounding of a sum, the checks' own. */
+const PLACE_M = 1e-9;
+
+/**
+ * A foot stumbles on a hit (kit/03-METHOD.md, The creatures, point 5 of the list: bend, buckle and stumble on a hit,
+ * not a rigid shove). In each hurt that is seen from its first tick: one foot, and one only, leaves the floor at
+ * the tick of the hit and steps back, the way the body is thrown; no two feet begin a step at one tick of the hurt;
+ * and at the tick the hurt ends that foot stands at its place under the body again. `backMm` is the longest such
+ * step back.
+ */
+export function stumbleFaults(world: World, ticks: readonly SpiderTick[]): { faults: string[]; hurts: number; backMm: number } {
+  const n = spiderNumbers(world);
+  const faults: string[] = [];
+  let hurts = 0;
+  let backMm = 0;
+  let first = 0;
+  for (let i = 1; i <= ticks.length; i += 1) {
+    if (i < ticks.length && ticks[i].spider.action === ticks[first].spider.action && ticks[i].spider.since === ticks[first].spider.since && ticks[i].tick === ticks[i - 1].tick + 1) continue;
+    const hurt = ticks.slice(first, i);
+    first = i;
+    if (hurt[0].spider.action !== 'hurt' || hurt[0].tick !== hurt[0].spider.since || hurt.length < n.hurtTicks) continue;
+    hurts += 1;
+    const name = `the hurt of ticks ${hurt[0].tick} to ${hurt.at(-1)!.tick}`;
+    for (const t of hurt) if (t.spider.feet.filter((f) => f.began === t.tick).length > 1) faults.push(`${name}: two feet begin a step at one tick (${t.tick})`);
+    const steps = hurt[0].spider.feet.flatMap((f, leg) => (f.began === hurt[0].tick ? [leg] : []));
+    if (steps.length !== 1) {
+      if (steps.length === 0) faults.push(`${name}: no foot leaves the floor as the body is thrown, the spider does not stumble`);
+      continue;
+    }
+    const leg = steps[0];
+    const foot = hurt[0].spider.feet[leg];
+    const back = -dot(sub(foot.to, foot.from), facing(hurt[0].spider.body.yawDeg));
+    backMm = Math.max(backMm, back * MM);
+    if (back <= GIVEN_M) faults.push(`${name}: the foot of leg ${leg} steps ${(back * MM).toFixed(0)} mm back, not the way the body is thrown`);
+    const after = i < ticks.length && ticks[i].tick === hurt.at(-1)!.tick + 1 ? ticks[i] : null;
+    if (!after) continue;
+    const then = after.spider.feet[leg];
+    const off = dist(then.p, homeOf(world, n, after.spider.body, leg));
+    if (then.began >= 0 || off > PLACE_M) faults.push(`${name}: the foot of leg ${leg} does not stand at its place under the body as the hurt ends (${then.began >= 0 ? 'in the air' : `${off.toFixed(3)} m from it`})`);
+  }
+  return { faults, hurts, backMm };
+}
+
+/**
+ * Feet plant again in a hold (kit/03-METHOD.md, The creatures, point 2 of the list). In every held pose that lasts
+ * long enough for it (the pose come to, then one step), a foot leaves the floor and is set down again. A foot that
+ * lifts in a hold is one the pose has on the floor, and it is set down at its place under the body. In a hold that
+ * is no gait, one goes at a time. `plants` counts the feet that lifted in a hold.
+ */
+export function plantAgainFaults(world: World, ticks: readonly SpiderTick[]): { faults: string[]; plants: number } {
+  const n = spiderNumbers(world);
+  const faults: string[] = [];
+  let plants = 0;
+  let first = 0;
+  const sameHold = (a: SpiderTick, b: SpiderTick): boolean => a.spider.action === b.spider.action && a.spider.since === b.spider.since;
+  for (let i = 1; i <= ticks.length; i += 1) {
+    if (i < ticks.length && sameHold(ticks[i], ticks[first]) && ticks[i].tick === ticks[i - 1].tick + 1) continue;
+    const hold = ticks.slice(first, i);
+    first = i;
+    const action = hold[0].spider.action;
+    if (holdTicks(action, n) === null) continue;
+    const settled = hold.filter((t) => t.tick - t.spider.since >= n.rearRiseTicks);
+    for (const t of settled) {
+      t.spider.feet.forEach((f, leg) => {
+        if (f.began !== t.tick) return;
+        plants += 1;
+        if (carryAt(t.spider, t.tick, n).lift[leg] > 0) faults.push(`tick ${t.tick} (${action}): leg ${leg} steps on the floor, and the pose holds its foot in the air`);
+        const off = dist(f.to, homeOf(world, n, t.spider.body, leg));
+        if (off > PLACE_M) faults.push(`tick ${t.tick} (${action}): the foot of leg ${leg} is set down ${off.toFixed(3)} m from its place under the body`);
+        if (!GAITS.includes(action) && t.spider.feet.some((other, at) => at !== leg && other.began >= 0)) faults.push(`tick ${t.tick} (${action}): the foot of leg ${leg} lifts while another is in the air`);
+      });
+    }
+    const last = hold.at(-1)!;
+    if (last.tick - last.spider.since >= n.rearRiseTicks + n.stepTicks && !settled.some((t) => t.spider.feet.some((f) => f.began >= 0))) {
+      faults.push(`ticks ${hold[0].tick} to ${last.tick} (${action}): no foot leaves the floor and plants again in the hold`);
+    }
+  }
+  return { faults, plants };
+}
+
 /** Less than this is no start of a leg, only the last figure of the sum: the tests' own. */
 const STARTS_M = 1e-9;
 
@@ -515,6 +641,33 @@ export function abdomenHeldFaults(world: World, ticks: readonly SpiderTick[], li
     if (over > limits.throughFloorOrBodyMaxMm) out.push(`tick ${t.tick} (${t.spider.action}): the abdomen stands at ${turn.toFixed(2)} degrees of the ${pose.carry.abdomenDeg.toFixed(2)} its carry asks, and its end is ${over.toFixed(1)} mm over the floor`);
   }
   return out;
+}
+
+/** By how much the ball's middle may lie off the middle of the drawn body, in millimetres: the rounding of two sums, the checks' own. */
+const BALL_OFF_MAX_MM = 1e-6;
+
+/**
+ * What is drawn is what is hit (the lead's ruling of Dec 3, 2026, 7:25 AM MT): at every tick the ball that can be
+ * hit or lit lies round the middle of the body as the drawing hands it in, half way between the front end of its
+ * front box and the far end of its abdomen. `ballOf` gives the ball's middle; a test hands in another to show the
+ * check failing. `turned` counts the ticks at which the abdomen is drawn turned.
+ */
+export function ballFaults(world: World, ticks: readonly SpiderTick[], ballOf: (slot: SpiderSlot, tick: number) => Vec3): { faults: string[]; turned: number; mostMm: number } {
+  const faults: string[] = [];
+  let turnedTicks = 0;
+  let mostMm = 0;
+  for (const t of ticks) {
+    const boxes = spiderDrawing.draw(t.spider, t.tick, world).flatMap((thing) => (thing.is === 'standin' && thing.part === SPIDER_PARTS.body && thing.shape.kind === 'box' ? [{ size: thing.shape.size, p: thing.pose.p, q: thing.pose.q }] : []));
+    if (boxes.length !== SIDES) { faults.push(`tick ${t.tick} (${t.spider.action}): the body is drawn in ${boxes.length} boxes`); continue; }
+    const [front, abdomen] = boxes;
+    const drawn = mix3(add(front.p, turned(front.q, [0, 0, -front.size[2] / 2])), add(abdomen.p, turned(abdomen.q, [0, 0, abdomen.size[2] / 2])), 1 / 2);
+    const pose = spiderPose(t.spider, t.tick, world);
+    if (pose.abdomenDeg !== 0) turnedTicks += 1;
+    mostMm = Math.max(mostMm, dist(drawn, pose.p) * MM);
+    const mm = dist(ballOf(t.spider, t.tick), drawn) * MM;
+    if (mm > BALL_OFF_MAX_MM) faults.push(`tick ${t.tick} (${t.spider.action}): the ball's middle lies ${mm.toFixed(3)} mm from the middle of the body as it is drawn`);
+  }
+  return { faults, turned: turnedTicks, mostMm };
 }
 
 /** The same tick draws the same frame: a part of the state drawn over and over at its tick gives one list, to the last figure. */

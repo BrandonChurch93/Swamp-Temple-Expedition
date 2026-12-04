@@ -255,7 +255,7 @@ const tellOf = (table: WalkTable): Told => ({ rows: outlineRows(table), acts: ne
 const LATER: { what: string; from: string; to?: string; now: string }[] = [
   {
     what: 'The timing of the logs: what counts as passable, and the check that is run on it', from: 'A log can be dodged or cut down.', to: '- The check is run in Phase 2 on stand-in logs',
-    now: 'the check is `src/walk/logs.test.ts`, on stand-in logs until the unit\'s own swing is handed in. It is given the swing\'s time and phase, the reach of the spikes and the walker\'s line from `walk.build` (`logSwingSeconds`, `logSwingPhaseTurns`, `logSpikeReachM`, `logLineSide`, `logLineGapFromWallM`, `logLineStepInAlongM`), and the swing\'s width from `world/layout.json`',
+    now: 'the check is `src/walk/logs.test.ts`. It runs on the logs of the unit\'s own folder where a system hands them in, and on stand-in logs where none does; its last line says which. It is given the swing\'s time and phase, the reach of the spikes and the walker\'s line from `walk.build` (`logSwingSeconds`, `logSwingPhaseTurns`, `logSpikeReachM`, `logLineSide`, `logLineGapFromWallM`, `logLineStepInAlongM`), and the swing\'s width from `world/layout.json`',
   },
   {
     what: 'The timing of the spider\'s strike', from: 'The spider shows each strike before it comes',
@@ -275,7 +275,7 @@ const LATER: { what: string; from: string; to?: string; now: string }[] = [
   },
   {
     what: 'How far the stone disc is turned before it locks: a number for the config. The table has the turning as one act with a length, and no measure of it', from: '| Finds, carries, fits and turns the stone disc',
-    now: 'still open: the measure belongs to the mechanism of the gate, in its unit\'s folder, which reports the act `turn` to the table when the disc locks',
+    now: 'the number is in the config, `units.gate.build.disc.turnHomeDeg`, and is read by the mechanism of the gate in its unit\'s folder, which reports the act `turn` to the table when the disc locks. The walk has no measure of it',
   },
   {
     what: 'The rows of the side room from the ledge at every count of rings pulled', from: '- Area 7: The stair comes down into waist-deep water',
@@ -296,7 +296,7 @@ function laterLines(subject: string): string[] {
 export const READINGS: { what: string; lines: string[]; reading: string; where: string }[] = [
   {
     what: '`waterNext`, the rise of the water in a room of the escape', lines: ['- The water gets the walker when it closes over his eyes', '- The water gains on a walker who stops or turns back'],
-    reading: 'the water gains, at the standing rise, in every tick in which the walker came no nearer the way out. While he comes nearer, however slowly, it rises no higher than `walk.build.escapeWaterHeldBelowEyesM` below his eyes, and where the way takes his eyes down to it, it gives way. It never falls otherwise',
+    reading: 'the water gains, at the standing rise, in every tick in which the walker came no nearer the way out. While he comes nearer, however slowly, it rises no higher than `walk.build.escapeWaterHeldBelowEyesM` below the lower of his eyes and the eyes he will have on the lowest floor of the way out still ahead of him in the room, which the room\'s owner reads from the layout and hands in (the lead\'s ruling of Dec 3, 2026, 10:04 AM MT). It never falls: it rises or holds, so he wades down a flight into deeper water. Every caller hands those eyes in: the rule of before, with the ceiling under his eyes now alone, is gone',
     where: '`src/walk/timing.ts`, proved by `src/walk/timing.test.ts`',
   },
   {

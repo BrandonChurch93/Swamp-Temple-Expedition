@@ -1,15 +1,17 @@
 // The escape (area 9) as grey stand-ins: every thing world/layout.json names for it, at its size and place: the
-// flat boat where it has been carried to along its line, the blocks of the hall where they fell, and the rising
+// flat boat where it has been carried to along its line (in the scene only once it has left the landing: the trigger
+// stands at `boatLeftLanding` in ./system.ts), the blocks of the hall where they fell, and the rising
 // water of the rooms as a sheet at the height the walk is handed. The wave is drawn only from the tick the escape
 // releases it (the run into the forecourt): before that nothing of it is drawn, in no state and at no height. From
 // then it rolls out behind the walker by where he is on the way out and never runs back; from the boarding it goes on
 // from there with the boat, with no jump, to where the layout's travel ends (the lead's rulings of Dec 3, 2026,
-// 4:20, 4:36 and 5:08 AM MT). The blocks fall in the seconds the config gives their fall. The round door is the gate's to draw; the creatures are the creatures'.
+// 4:20, 4:36 and 5:08 AM MT). Outside, where the temple has gone down, the swamp stands over its rooms at the height
+// it holds. The blocks fall in the seconds the config gives their fall. The round door is the gate's to draw; the creatures are the creatures'.
 import type { FolderDrawing, PlanPoint, StandIn } from '../../core/draw.ts';
 import type { World } from '../../walk/contract.ts';
 import { drawThings, standIn } from '../logrun/blockout.ts';
-import { goesDown, lowered } from './sinking.ts';
-import { boatBy, boatOf, mechanism, released, rising, travelBy, travellers, UNIT, waterOf, type EscapeSlot } from './system.ts';
+import { goesDown, lowered, swampOver } from './sinking.ts';
+import { boatBy, boatLeftLanding, boatOf, mechanism, released, rising, travelBy, travellers, UNIT, waterOf, type EscapeSlot } from './system.ts';
 
 /** The rising water where it stands at a slot: one sheet at its surface, over what the walk is handed as water. None where none stands. */
 export function risingOf(slot: EscapeSlot, world: World): StandIn[] {
@@ -29,7 +31,8 @@ export const drawing: FolderDrawing<EscapeSlot | undefined> = {
     const boat = boatOf(world.sources).part;
     const moved = travellers(world);
     const things = drawThings(world.sources, UNIT, (thing) => {
-      if (thing.part === boat) return [standIn(thing, boatBy(slot, world.sources))];
+      // The one flat boat lies at the landing on the way in: here it is in the scene only from the trigger on (./system.ts, boatLeftLanding).
+      if (thing.part === boat) return boatLeftLanding(slot, world) ? [standIn(thing, boatBy(slot, world.sources))] : [];
       const of = moved.find((m) => m.thing.part === thing.part);
       if (!of) return undefined;
       // What runs with the boat (the wave) is not in the scene until it is released.
@@ -37,6 +40,7 @@ export const drawing: FolderDrawing<EscapeSlot | undefined> = {
       return [standIn(thing, travelBy(slot, world, of))];
     });
     // What of the escape's own lies in a room that goes down (the blocks in the hall, the water in the rooms) goes down with it.
-    return lowered([...things, ...risingOf(slot, world)], slot.sink, goesDown(world));
+    // The swamp holds its height: its sheets over the rooms that have gone down are not lowered with them.
+    return [...lowered([...things, ...risingOf(slot, world)], slot.sink, goesDown(world)), ...swampOver(world, slot.sink)];
   },
 };

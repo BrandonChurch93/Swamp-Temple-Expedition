@@ -426,6 +426,79 @@ export function carryAt(slot: SpiderSlot, tick: number, n: SpiderNumbers): Carry
   }
 }
 
+/**
+ * How far a leg has buckled at a tick of a hit: 0 not at all, 1 wholly (kit/03-METHOD.md, The creatures, point 5:
+ * bend, buckle and stumble on a hit, not a rigid shove). A stand-in: each leg gives way its own lag behind the
+ * body, its knee sinking from up and out toward straight out to its side, and has caught itself again as the hurt
+ * ends, so that no two give together and the pose the next action leads on from is whole. Outside a hurt no leg
+ * is buckled. It needs no number of its own: a share of the knee's way, and the lags the legs have.
+ */
+export function buckle01(slot: SpiderSlot, tick: number, leg: number, n: SpiderNumbers): number {
+  if (slot.action !== 'hurt') return 0;
+  return Math.sin(Math.PI * clamp((tick - slot.since - n.legLagTicks[leg]) / (n.hurtTicks - Math.max(...n.legLagTicks)), 0, 1));
+}
+
+/** How far each leg has buckled at a tick: the way a pose is asked for it (`buckle01`, or another from a test that shows a check failing). */
+export type BuckleOf = (slot: SpiderSlot, tick: number, leg: number, n: SpiderNumbers) => number;
+
+/**
+ * The foot that stumbles at this tick of a hit, and where it steps to; null where none does (kit/03-METHOD.md, The
+ * creatures, point 5: bend, buckle and stumble on a hit, not a rigid shove). A stand-in: as the body is thrown back
+ * its hindmost foot (of two as far back, the one whose leg lags less) steps back with it, as far as the hit throws
+ * the body from where the foot stands, and with the next step it comes home, so that it stands at its place again as
+ * the hurt ends. It steps only where both steps have room in the hurt, and only a foot that stands on the floor. It
+ * needs no number of its own, and it is told from the tick the hurt began, by no clock of its own. `feet` are the
+ * feet of this tick, a step that has run its length planted; the slot's own are those of the tick before.
+ */
+export function stumbles(slot: SpiderSlot, feet: readonly Foot[], tick: number, world: World, n: SpiderNumbers): { leg: number; to: Vec3 } | null {
+  if (slot.action !== 'hurt' || n.stepTicks + n.stepTicks > n.hurtTicks) return null;
+  const t = tick - slot.since;
+  if (t !== 0 && t !== n.stepTicks) return null;
+  const ahead = facing(slot.body.yawDeg);
+  const behind = (leg: number): number => {
+    const home = homeOf(world, n, slot.body, leg);
+    return (slot.body.p[0] - home[0]) * ahead[0] + (slot.body.p[2] - home[2]) * ahead[2];
+  };
+  const leg = feet.map((_, at) => at).sort((a, b) => behind(b) - behind(a) || n.legLagTicks[a] - n.legLagTicks[b] || a - b)[0];
+  /** Where a foot that stands at `from` stumbles to: as far back as the hit throws the body, on the floor there. */
+  const out = (from: Vec3): Vec3 => {
+    const [x, z] = [from[0] - ahead[0] * n.hurtBackM, from[2] - ahead[2] * n.hurtBackM];
+    return [x, floorUnder(world, n, x, z), z];
+  };
+  if (feet[leg].began >= 0) return null;
+  if (t === 0) return carryAt(slot, tick, n).lift[leg] <= 0 ? { leg, to: out(feet[leg].p) } : null;
+  const was = slot.feet[leg];
+  const stumbled = out(was.from);
+  return was.began === slot.since && was.to.every((v, i) => v === stumbled[i]) ? { leg, to: homeOf(world, n, slot.body, leg) } : null;
+}
+
+/** How long a held pose lasts where nothing ends it sooner, in ticks; nothing for an action that is no hold. */
+export function holdTicks(action: SpiderAction, n: SpiderNumbers): number | null {
+  if (action === 'rear') return n.rearTicks;
+  if (action === 'standOff') return n.standOffTicks;
+  if (action === 'flinch') return n.flinchTicks;
+  return null;
+}
+
+/**
+ * The leg whose foot plants again at this tick of a hold, or -1 (kit/03-METHOD.md, The creatures, point 2: life in
+ * held poses, feet re-planting). A stand-in: once the pose has been come to (the rise of a rear), one foot that
+ * stands on the floor lifts in a step of the gait and is set down again at its place under the body; then all
+ * stand for as long as a step lasts, and the next one goes, in the order of the legs' lags, so that no two go
+ * together and the two sides are no mirror. None begins that would not be down again as the hold runs out, and
+ * none while another foot is in the air. It is told from the tick the action began, and from no clock of its own.
+ */
+export function plantsAgain(slot: SpiderSlot, feet: readonly Foot[], tick: number, n: SpiderNumbers): number {
+  const lasts = holdTicks(slot.action, n);
+  const t = tick - slot.since;
+  if (lasts === null || t < n.rearRiseTicks || t + n.stepTicks > lasts || feet.some((f) => f.began >= 0)) return -1;
+  const turn = (t - n.rearRiseTicks) / (n.stepTicks + n.stepTicks);
+  if (!Number.isInteger(turn)) return -1;
+  const lift = carryAt(slot, tick, n).lift;
+  const down = lift.map((_, leg) => leg).filter((leg) => lift[leg] <= 0).sort((a, b) => n.legLagTicks[a] - n.legLagTicks[b] || a - b);
+  return down.length > 0 ? down[turn % down.length] : -1;
+}
+
 /** The floor under a point: the walk's ground where a folder has handed one in there, the hall's own height otherwise. */
 export function floorUnder(world: World, n: SpiderNumbers, x: number, z: number): number {
   return floorAt(world.ground, x, z) ?? n.floorY;
@@ -526,9 +599,11 @@ const FAR_END: readonly number[] = [1];
 const BOTH_ENDS: readonly number[] = [-1, 1];
 
 /** The pose at a tick: a function of the slot, the tick and the world, and of nothing else. */
-export function spiderPose(slot: SpiderSlot, tick: number, world: World): SpiderPose {
+export function spiderPose(slot: SpiderSlot, tick: number, world: World, buckleOf: BuckleOf = buckle01): SpiderPose {
   const n = spiderNumbers(world);
   const carry = carryAt(slot, tick, n);
+  // On a hit the legs buckle, each its own share. The body has nowhere to sink to: where it stands off it lies on the floor already.
+  const buckled = Array.from({ length: SIDES * PAIRS }, (_, leg) => buckleOf(slot, tick, leg, n));
   // The life of a hold: the body shakes by two swings that do not fall in step, each way of the shake out of step with the others.
   const swing = (ticks: number, shift01: number): number => Math.sin(2 * Math.PI * (tick / ticks + shift01));
   const shake = (way: number): number => (carry.life01 * n.tremorTicks.reduce((sum, ticks, i) => sum + swing(ticks, (way * (i + 1)) / SHAKE_WAYS), 0)) / n.tremorTicks.length;
@@ -582,8 +657,9 @@ export function spiderPose(slot: SpiderSlot, tick: number, world: World): Spider
     const side = leg < PAIRS ? -1 : 1;
     const hip = add(p, turned(q, n.hips[leg]));
     // The knee is held up and out to the side, also when the body rears; as the body rolls down in its fall the knees fold up over it.
+    // A leg that buckles lets its knee sink from up and out toward straight out to its side.
     const folded = n.fallRollDeg === 0 ? 0 : Math.min(1, Math.abs(carry.rollDeg / n.fallRollDeg));
-    const out = turned(bodyTurn(slot.body.yawDeg, 0, 0), [side * (1 - folded), 1, 0]);
+    const out = turned(bodyTurn(slot.body.yawDeg, 0, 0), [side * (1 - folded), 1 - buckled[leg] * (1 - folded), 0]);
     const g = inAir ? null : gaitFoot(slot.feet[leg], tick, n);
     const lift = carry.lift[leg];
     if (g && lift <= 0) {

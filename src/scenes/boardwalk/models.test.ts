@@ -1,0 +1,377 @@
+// The built models of the boardwalk: what the bake's table names lies in the repo as the drawer reads it,
+// wears the names the look keys its surfaces on, stands where the layout has each thing, and the canopy is open where each shaft passes.
+import { existsSync, readFileSync, statSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { ROOT } from '../../../tests/scenes/checks.ts';
+import { boundsOf, pointsOf, rayMeets, readGlb, trianglesOf } from '../../../tests/scenes/glb.ts';
+import { builtModels, modelsFolder, type ModelTable } from './models.ts';
+import { UNIT } from './system.ts';
+
+interface Solid { name: string; kind: string; centre: number[]; size: number[]; turn_y_deg?: number }
+interface Area { unit?: string; floor_y: number; water_level_y: number; solids: Solid[]; path: { p: number[] }[] }
+interface Shaft { name: string; lands: number[]; radiusM: number; gap: number[]; in: string }
+interface Gaps { part: string; sun: number[]; bounds: { x: number[]; z: number[]; roofY: number }; shafts: Shaft[] }
+
+const json = <T>(...path: string[]): T => JSON.parse(readFileSync(resolve(ROOT, ...path), 'utf8')) as T;
+const config = json<{ repo: { hostedFileMaxMb: number }; walk: { bodyWidthM: number; eyeHeightM: number }; world: { layout: { path: string } }; units: Record<string, { build: { models: string } }> }>('config', 'showcase.json');
+const layout = json<{ areas: Area[]; sun: { on_arrival: { direction_to_sun: number[] } } }>(config.world.layout.path);
+const area = layout.areas.filter((a) => a.unit === UNIT)[0];
+const tablePath = config.units[UNIT].build.models;
+const folder = modelsFolder(tablePath);
+const table = json<ModelTable>(tablePath);
+const gaps = json<Gaps>(folder, 'canopy-gaps.json');
+const things = builtModels(table, tablePath);
+const slug = (name: string): string => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const sun = layout.sun.on_arrival.direction_to_sun;
+const unitSun = sun.map((v) => v / Math.hypot(...sun));
+
+describe('the built models of the boardwalk', () => {
+  it('names for every row of the bake a binary glTF 2 under public/ that the drawer reads as it stands, under the hosted size', () => {
+    expect(table.unit).toBe(UNIT);
+    expect(things.length).toBe(table.parts.length);
+    expect(things.length).toBeGreaterThan(0);
+    const seen = new Set<string>();
+    things.forEach((thing, i) => {
+      const row = table.parts[i];
+      expect(thing.file).toMatch(/^public\/([A-Za-z0-9._-]+\/)*[A-Za-z0-9._-]+\.glb$/);
+      expect(thing.file).not.toContain('..');
+      expect(thing.part.startsWith(`${UNIT}.`), thing.part).toBe(true);
+      expect(seen.has(`${thing.part}#${thing.piece ?? ''}`), `${thing.part} twice`).toBe(false);
+      seen.add(`${thing.part}#${thing.piece ?? ''}`);
+      const path = resolve(ROOT, thing.file);
+      expect(existsSync(path), thing.file).toBe(true);
+      const bytes = statSync(path).size;
+      expect(bytes, thing.file).toBe(row.bytes);
+      expect(bytes, thing.file).toBeLessThanOrEqual(config.repo.hostedFileMaxMb * 1024 * 1024);
+      const glb = readGlb(path);
+      expect(glb.magic, thing.file).toBe('glTF');
+      expect(glb.version, thing.file).toBe(2);
+      expect(glb.json.extensionsRequired ?? [], thing.file).toEqual([]);
+      expect((glb.json.extensionsUsed ?? []).filter((name) => /meshopt|draco|basisu/i.test(name)), thing.file).toEqual([]);
+      // Nothing in the file sizes what it holds, and nothing in it is moved or turned but a node the table names.
+      const named = new Set((row.nodes ?? []).map((node) => node.node));
+      for (const node of glb.json.nodes ?? []) {
+        expect(node.scale ?? [1, 1, 1], thing.file).toEqual([1, 1, 1]);
+        if (named.has(node.name ?? '')) continue;
+        // (To the hundredth of a millimetre: the writer of the file leaves that much on a shape under a turned node.)
+        (node.translation ?? [0, 0, 0]).forEach((v) => expect(Math.abs(v), `${thing.file}: ${node.name} is moved`).toBeLessThan(1e-5));
+        expect(Math.abs((node.rotation ?? [0, 0, 0, 1])[3]), `${thing.file}: ${node.name} is turned`).toBeGreaterThan(1 - 1e-9);
+      }
+    });
+  });
+
+  it('holds each node of a file in pieces once, at the rest the table gives, and each length that fell lies on the planks or in the water', () => {
+    const inPieces = table.parts.filter((row) => row.nodes !== undefined);
+    expect(inPieces.length).toBeGreaterThan(0);
+    for (const row of inPieces) {
+      const glb = readGlb(resolve(ROOT, folder, row.file));
+      const inFile = glb.json.nodes ?? [];
+      const rows = row.nodes ?? [];
+      expect(new Set(rows.map((node) => node.node)).size, row.file).toBe(rows.length);
+      // Every shape of the file hangs under a node the table names.
+      const under = new Set<number>();
+      const reach = (index: number): void => { under.add(index); for (const child of inFile[index].children ?? []) reach(child); };
+      inFile.forEach((node, index) => { if (rows.some((r) => r.node === node.name)) reach(index); });
+      inFile.forEach((node, index) => { if (node.mesh !== undefined) expect(under.has(index), `${row.file}: ${node.name} under no named node`).toBe(true); });
+      let swings = 0; let falls = 0;
+      for (const node of rows) {
+        const found = inFile.filter((n) => n.name === node.node);
+        expect(found.length, `${row.file}: ${node.node}`).toBe(1);
+        const p = found[0].translation ?? [0, 0, 0]; const q = found[0].rotation ?? [0, 0, 0, 1];
+        for (let i = 0; i < 3; i += 1) expect(Math.abs(p[i] - node.at.p[i]), `${node.node} place ${i}`).toBeLessThan(1e-3);
+        // A turn and its negative are one turn.
+        expect(Math.abs(q[0] * node.at.q[0] + q[1] * node.at.q[1] + q[2] * node.at.q[2] + q[3] * node.at.q[3]), `${node.node} turn`).toBeGreaterThan(1 - 1e-6);
+        if (node.moves?.kind === 'swing') {
+          swings += 1;
+          expect(Math.hypot(...node.moves.axis), `${node.node} axis`).toBeCloseTo(1, 3);
+          expect(node.moves.axis[1], `${node.node}: it swings about an axis that lies flat`).toBeCloseTo(0, 6);
+        }
+        if (node.moves?.kind === 'fall') {
+          falls += 1;
+          // It dropped straight down on its foot, and lies with its lowest point on the planks or in the water, never in the air and never under the bed.
+          expect([node.moves.drop[0], node.moves.drop[2]], node.node).toEqual([node.moves.from[0], node.moves.from[2]]);
+          expect(node.moves.drop[1], node.node).toBeLessThanOrEqual(node.moves.from[1]);
+          const { min } = boundsOf(glb, node.node);
+          const onPlanks = Math.abs(min[1] - area.floor_y) < 0.08;
+          const inWater = min[1] < area.water_level_y && min[1] > area.water_level_y - 0.3;
+          expect(onPlanks || inWater, `${node.node}: its lowest point at ${min[1]}`).toBe(true);
+        }
+        for (const share of node.moves ? [node.moves.startShare, ...(node.moves.kind === 'fall' ? [node.moves.dropShare] : [])] : []) {
+          expect(share, node.node).toBeGreaterThanOrEqual(0);
+          expect(share, node.node).toBeLessThan(1);
+        }
+      }
+      expect(swings, row.file).toBeGreaterThan(0);
+      expect(falls, row.file).toBeGreaterThan(0);
+    }
+  });
+
+  it('lays the thickest length that fell onto the planks wholly on a floor of the layout and beside the walker, clear of the middle line of the path by more than half his body', () => {
+    // LOOK shows one short thick length on the deck (the lead, Dec 3, 2026, 11:35 AM MT). Thin stems may lie across the way; the thick one may not.
+    const floors = area.solids.filter((solid) => Math.abs(solid.centre[1] + solid.size[1] / 2 - area.floor_y) < 1e-6);
+    const onFloor = (x: number, z: number): boolean => floors.some((solid) => {
+      const turn = ((solid.turn_y_deg ?? 0) * Math.PI) / 180; const dx = x - solid.centre[0]; const dz = z - solid.centre[2];
+      const along = dx * Math.cos(turn) - dz * Math.sin(turn); const across = dx * Math.sin(turn) + dz * Math.cos(turn);
+      return Math.abs(along) <= solid.size[0] / 2 && Math.abs(across) <= solid.size[2] / 2;
+    });
+    const path = area.path.map((point) => [point.p[0], point.p[2]]);
+    const samples = 400;
+    const fromPath = (min: number[], max: number[]): number => {
+      let least = Infinity;
+      for (let i = 0; i + 1 < path.length; i += 1) for (let n = 0; n <= samples; n += 1) {
+        const x = path[i][0] + ((path[i + 1][0] - path[i][0]) * n) / samples; const z = path[i][1] + ((path[i + 1][1] - path[i][1]) * n) / samples;
+        least = Math.min(least, Math.hypot(Math.max(min[0] - x, 0, x - max[0]), Math.max(min[2] - z, 0, z - max[2])));
+      }
+      return least;
+    };
+    let seen = 0;
+    for (const row of table.parts.filter((part) => part.nodes !== undefined)) {
+      const glb = readGlb(resolve(ROOT, folder, row.file));
+      const lying = (row.nodes ?? []).filter((node) => node.moves?.kind === 'fall').map((node) => ({ node: node.node, ...boundsOf(glb, node.node) })).filter((b) => Math.abs(b.min[1] - area.floor_y) < 0.08);
+      if (lying.length === 0) continue;
+      const thickest = lying.reduce((a, b) => (b.max[1] - b.min[1] > a.max[1] - a.min[1] ? b : a));
+      seen += 1;
+      for (const x of [thickest.min[0], thickest.max[0]]) for (const z of [thickest.min[2], thickest.max[2]]) expect(onFloor(x, z), `${thickest.node}: a corner of where it lies at ${x}, ${z}`).toBe(true);
+      expect(fromPath(thickest.min, thickest.max), `${thickest.node}: from the middle line of the path`).toBeGreaterThan(config.walk.bodyWidthM / 2);
+      // It is thick: it rises over the planks more than any other length that lies there.
+      for (const other of lying) if (other !== thickest) expect(thickest.max[1] - thickest.min[1], `${thickest.node} over ${other.node}`).toBeGreaterThan(other.max[1] - other.min[1]);
+    }
+    expect(seen).toBeGreaterThan(0);
+  });
+
+  it('lays the wood of every length that fell onto the planks over a floor of the layout: no point of it lies past the planks\' edge', () => {
+    // A cut length lies on the walk or in the water beside it, never half on air. Its leaves may reach past the edge; its wood may not.
+    const floors = area.solids.filter((solid) => Math.abs(solid.centre[1] + solid.size[1] / 2 - area.floor_y) < 1e-6);
+    const onFloor = (x: number, z: number): boolean => floors.some((solid) => {
+      const turn = ((solid.turn_y_deg ?? 0) * Math.PI) / 180; const dx = x - solid.centre[0]; const dz = z - solid.centre[2];
+      const along = dx * Math.cos(turn) - dz * Math.sin(turn); const across = dx * Math.sin(turn) + dz * Math.cos(turn);
+      return Math.abs(along) <= solid.size[0] / 2 && Math.abs(across) <= solid.size[2] / 2;
+    });
+    const wood = (material: string): boolean => table.maps[material]?.alpha !== true;
+    let lying = 0;
+    for (const row of table.parts.filter((part) => part.nodes !== undefined)) {
+      const glb = readGlb(resolve(ROOT, folder, row.file));
+      for (const node of (row.nodes ?? []).filter((n) => n.moves?.kind === 'fall')) {
+        if (Math.abs(boundsOf(glb, node.node).min[1] - area.floor_y) >= 0.08) continue;
+        lying += 1;
+        const off = pointsOf(glb, node.node, wood).filter((p) => !onFloor(p[0], p[2]));
+        expect(off.length, `${node.node}: points of its wood past the planks, the first at ${off[0]?.[0]}, ${off[0]?.[2]}`).toBe(0);
+      }
+    }
+    expect(lying).toBeGreaterThan(1);
+  });
+
+  it('puts on every mesh a material name of kit/02-SUBJECT.md, Materials, in lower case with hyphens, or the one name the kit lacks, and gives each map it names', () => {
+    const kit = readFileSync(resolve(ROOT, 'kit', '02-SUBJECT.md'), 'utf8');
+    const section = kit.slice(kit.indexOf('\n## Materials'));
+    const list = section.slice(0, section.indexOf('\n## ', 4)).split('\n').filter((line) => line.startsWith('- '));
+    const names = new Set(list.flatMap((line) => line.slice(line.indexOf('):') + 2).split(';').map((name) => slug(name))));
+    expect(names.size).toBeGreaterThan(30);
+    // The kit names no leaf of the crowns: the canopy is a caster of shadow, named to the lead and to look_builder (Dec 3).
+    names.add('canopy-leaf');
+    // The look's two working names for the curtain's leaf and for the bare wood of a cut end (the lead's note of 10:04 AM MT, Dec 3).
+    names.add('vine-leaf');
+    names.add('cut-vine-wood');
+    things.forEach((thing, i) => {
+      const glb = readGlb(resolve(ROOT, thing.file));
+      const inFile = [...new Set((glb.json.materials ?? []).map((m) => m.name))].sort();
+      expect(inFile, thing.file).toEqual([...table.parts[i].materials].sort());
+      for (const name of inFile) expect(names.has(name), `${thing.file}: ${name}`).toBe(true);
+      for (const mesh of glb.json.meshes) for (const prim of mesh.primitives) {
+        expect(prim.material, thing.file).not.toBeUndefined();
+        for (const key of ['POSITION', 'NORMAL', 'TEXCOORD_0', 'TANGENT', 'COLOR_0']) expect(prim.attributes[key], `${thing.file}: ${key}`).not.toBeUndefined();
+      }
+    });
+    for (const [name, row] of Object.entries(table.maps)) {
+      expect(names.has(name), name).toBe(true);
+      // Sheets lie beside the models only for a surface some mesh wears, and a row names at least one.
+      expect(table.parts.some((part) => part.materials.includes(name)), name).toBe(true);
+      const kinds = (['colour', 'normal', 'height'] as const).filter((kind) => row[kind] !== undefined);
+      expect(kinds.length, name).toBeGreaterThan(0);
+      expect(Object.keys(row.bytes).sort(), name).toEqual([...kinds].sort());
+      for (const kind of kinds) {
+        const file = row[kind] as string;
+        const path = resolve(ROOT, folder, file);
+        expect(existsSync(path), file).toBe(true);
+        const data = readFileSync(path);
+        expect(data.subarray(1, 4).toString('latin1'), file).toBe('PNG');
+        const side = kind === 'colour' ? row.sizePx : row.reliefSizePx ?? row.sizePx;
+        expect([data.readUInt32BE(16), data.readUInt32BE(20)], file).toEqual(Array.isArray(side) ? side : [side, side]);
+        // The colour type of a PNG: 6 holds an alpha, 2 and 0 do not. Only a card's colour sheet is cut by one.
+        expect(data[25] === 6, file).toBe(kind === 'colour' && row.alpha === true);
+        expect(data.length, file).toBe(row.bytes[kind]);
+        expect(data.length, file).toBeLessThanOrEqual(config.repo.hostedFileMaxMb * 1024 * 1024);
+      }
+      // A sheet made out of a generated picture names it, and the picture lies untouched where its recipe is.
+      if (row.from !== undefined) expect(existsSync(resolve(ROOT, 'pipeline', 'generated', table.unit, row.from)), row.from).toBe(true);
+      if (row.alpha === true) {
+        expect(row.cards?.length ?? 0, name).toBeGreaterThan(0);
+        for (const card of row.cards ?? []) for (const edge of card.uv) { expect(edge, name).toBeGreaterThanOrEqual(0); expect(edge, name).toBeLessThanOrEqual(1); }
+      }
+    }
+  });
+
+  it('hangs the wood of every stub of the cut curtain clear of the walker: no point of it lower than his eyes comes nearer to the middle line of the path than half his body', () => {
+    // LOOK shows two thick cut stubs hanging at the top of its frame, one at each side of the way. Leaves may brush him; wood may not.
+    const path = area.path.map((point) => [point.p[0], point.p[2]]);
+    const fromPath = (x: number, z: number): number => {
+      let least = Infinity;
+      for (let i = 0; i + 1 < path.length; i += 1) {
+        const dx = path[i + 1][0] - path[i][0]; const dz = path[i + 1][1] - path[i][1];
+        const t = Math.max(0, Math.min(1, ((x - path[i][0]) * dx + (z - path[i][1]) * dz) / (dx * dx + dz * dz)));
+        least = Math.min(least, Math.hypot(x - path[i][0] - t * dx, z - path[i][1] - t * dz));
+      }
+      return least;
+    };
+    const wood = (material: string): boolean => table.maps[material]?.alpha !== true;
+    const eyes = area.floor_y + config.walk.eyeHeightM;
+    let stubs = 0; let low = 0;
+    for (const row of table.parts.filter((part) => part.nodes !== undefined)) {
+      const glb = readGlb(resolve(ROOT, folder, row.file));
+      for (const node of (row.nodes ?? []).filter((n) => n.moves?.kind === 'swing')) {
+        stubs += 1;
+        const under = pointsOf(glb, node.node, wood).filter((p) => p[1] < eyes);
+        if (under.length === 0) continue;
+        low += 1;
+        expect(Math.min(...under.map((p) => fromPath(p[0], p[2]))), `${node.node}: its wood under his eyes, from the middle line of the path`).toBeGreaterThan(config.walk.bodyWidthM / 2);
+      }
+    }
+    // Some stubs end lower than his eyes, beside his way: those are the ones this test holds.
+    expect(stubs).toBeGreaterThan(0);
+    expect(low).toBeGreaterThan(0);
+  });
+
+  it('keeps the wood of every stub clear of the walker through its whole swing: at no angle up to the one the table gives it does a point lower than his eyes come nearer to the middle line of the path than half his body', () => {
+    // A stub swings about its axis through the place it hangs from, never wider than `deg` of its row
+    // (`moves.test.ts` holds the code to that). Every angle from one end of the swing to the other is tried here.
+    const path = area.path.map((point) => [point.p[0], point.p[2]]);
+    const fromPath = (x: number, z: number): number => {
+      let least = Infinity;
+      for (let i = 0; i + 1 < path.length; i += 1) {
+        const dx = path[i + 1][0] - path[i][0]; const dz = path[i + 1][1] - path[i][1];
+        const s = Math.max(0, Math.min(1, ((x - path[i][0]) * dx + (z - path[i][1]) * dz) / (dx * dx + dz * dz)));
+        least = Math.min(least, Math.hypot(x - path[i][0] - s * dx, z - path[i][1] - s * dz));
+      }
+      return least;
+    };
+    const wood = (material: string): boolean => table.maps[material]?.alpha !== true;
+    const eyes = area.floor_y + config.walk.eyeHeightM;
+    const half = config.walk.bodyWidthM / 2;
+    const STEPS = 48; // angles tried from one end of a swing to the other
+    let stubs = 0; let low = 0; let nearest = Infinity;
+    for (const row of table.parts.filter((part) => part.nodes !== undefined)) {
+      const glb = readGlb(resolve(ROOT, folder, row.file));
+      for (const node of row.nodes ?? []) {
+        if (node.moves?.kind !== 'swing') continue;
+        stubs += 1;
+        const [ax, ay, az] = node.moves.axis; const o = node.at.p;
+        const points = pointsOf(glb, node.node, wood).map((p) => [p[0] - o[0], p[1] - o[1], p[2] - o[2]]);
+        let least = Infinity;
+        for (let step = 0; step <= STEPS; step += 1) {
+          const angle = ((node.moves.deg * Math.PI) / 180) * ((2 * step) / STEPS - 1);
+          const c = Math.cos(angle); const s = Math.sin(angle);
+          for (const [x, y, z] of points) {
+            // The turn of a point about an axis of length one (Rodrigues).
+            const d = (ax * x + ay * y + az * z) * (1 - c);
+            const py = o[1] + y * c + (az * x - ax * z) * s + ay * d;
+            if (py >= eyes) continue;
+            const px = o[0] + x * c + (ay * z - az * y) * s + ax * d;
+            const pz = o[2] + z * c + (ax * y - ay * x) * s + az * d;
+            least = Math.min(least, fromPath(px, pz));
+          }
+        }
+        if (least === Infinity) continue;
+        low += 1; nearest = Math.min(nearest, least);
+        expect(least, `${node.node}: its wood under his eyes at some angle of its swing of ${node.moves.deg} degrees, from the middle line of the path`).toBeGreaterThan(half);
+      }
+    }
+    expect(stubs).toBeGreaterThan(0);
+    expect(low).toBeGreaterThan(0);
+    expect(nearest).toBeGreaterThan(half);
+  });
+
+  it('cuts every triangle that wears a sheet of cards out of one box of that sheet, so that a card shows one sprig or one tress and nothing of its neighbours', () => {
+    let seen = 0;
+    const worn = new Set<string>();
+    things.forEach((thing) => {
+      const glb = readGlb(resolve(ROOT, thing.file));
+      for (const mesh of glb.json.meshes) for (const prim of mesh.primitives) {
+        const name = (glb.json.materials ?? [])[prim.material ?? -1]?.name ?? '';
+        const boxes = table.maps[name]?.alpha === true ? table.maps[name].cards ?? [] : [];
+        if (boxes.length === 0) continue;
+        worn.add(name);
+        const ua = glb.json.accessors[prim.attributes.TEXCOORD_0]; const uv = glb.json.bufferViews[ua.bufferView];
+        const stride = uv.byteStride ?? 8; const u0 = (uv.byteOffset ?? 0) + (ua.byteOffset ?? 0);
+        // A glTF file counts v from the top of the picture; the table's boxes count it from the bottom.
+        const at = (i: number): number[] => [glb.bin.readFloatLE(u0 + i * stride), 1 - glb.bin.readFloatLE(u0 + i * stride + 4)];
+        const ia = glb.json.accessors[prim.indices as number]; const iv = glb.json.bufferViews[ia.bufferView]; const i0 = (iv.byteOffset ?? 0) + (ia.byteOffset ?? 0);
+        const index = (i: number): number => (ia.componentType === 5125 ? glb.bin.readUInt32LE(i0 + i * 4) : ia.componentType === 5123 ? glb.bin.readUInt16LE(i0 + i * 2) : glb.bin.readUInt8(i0 + i));
+        const slack = 1 / Math.max(...[table.maps[name].sizePx].flat());
+        let outside = 0;
+        for (let t = 0; t < ia.count; t += 3) {
+          const corners = [0, 1, 2].map((c) => at(index(t + c)));
+          const inOne = boxes.some(({ uv: [a, b, c, d] }) => corners.every(([u, v]) => u >= a - slack && u <= c + slack && v >= b - slack && v <= d + slack));
+          if (!inOne) outside += 1;
+          seen += 1;
+        }
+        expect(outside, `${thing.file}: ${name}`).toBe(0);
+      }
+    });
+    // Every sheet of cards beside the models is worn by a mesh that this test read.
+    expect([...worn].sort()).toEqual(Object.entries(table.maps).filter(([, row]) => row.alpha === true).map(([name]) => name).sort());
+    expect(seen).toBeGreaterThan(0);
+  });
+
+  it('stands each model where world/layout.json has its thing', () => {
+    const built = area.solids.filter((solid) => things.some((thing) => thing.part === `${UNIT}.${slug(solid.name)}`));
+    expect(built.length).toBeGreaterThanOrEqual(area.solids.filter((solid) => solid.kind !== 'water').length);
+    for (const solid of built) {
+      for (const thing of things.filter((t) => t.part === `${UNIT}.${slug(solid.name)}`)) {
+        const { min, max } = boundsOf(readGlb(resolve(ROOT, thing.file)));
+        // The solid's own middle lies inside the model in plan, and the model reaches up to the solid at least.
+        for (const i of [0, 2]) {
+          expect(min[i], `${thing.file} axis ${i}`).toBeLessThanOrEqual(solid.centre[i] + 0.05);
+          expect(max[i], `${thing.file} axis ${i}`).toBeGreaterThanOrEqual(solid.centre[i] - 0.05);
+        }
+        expect(max[1], thing.file).toBeGreaterThanOrEqual(solid.centre[1] - solid.size[1] / 2);
+      }
+    }
+    // Every model under the canopy lies inside the bounds the canopy's table gives, in plan.
+    for (const thing of things.filter((t) => t.part !== gaps.part)) {
+      const { min, max } = boundsOf(readGlb(resolve(ROOT, thing.file)));
+      expect(min[0], thing.file).toBeGreaterThanOrEqual(gaps.bounds.x[0]);
+      expect(max[0], thing.file).toBeLessThanOrEqual(gaps.bounds.x[1]);
+      expect(min[2], thing.file).toBeGreaterThanOrEqual(gaps.bounds.z[0]);
+      expect(max[2], thing.file).toBeLessThanOrEqual(gaps.bounds.z[1]);
+    }
+  });
+
+  it('opens the canopy where the axis of each shaft, followed towards the sun of the layout, leaves it, and nowhere beside it', () => {
+    const canopy = things.filter((thing) => thing.part === gaps.part)[0];
+    const tris = trianglesOf(readGlb(resolve(ROOT, canopy.file)));
+    expect(tris.length).toBeGreaterThan(0);
+    expect(gaps.shafts.length).toBeGreaterThan(0);
+    expect(gaps.sun.map((v) => Math.round(v * 1000))).toEqual(sun.map((v) => Math.round(v * 1000)));
+    const side = [-unitSun[2], 0, unitSun[0]].map((v) => v / Math.hypot(unitSun[2], unitSun[0]));
+    let besides = 0;
+    for (const shaft of gaps.shafts) {
+      const from = [shaft.lands[0], area.water_level_y, shaft.lands[1]];
+      expect(rayMeets(tris, from, unitSun), `${shaft.name}: the axis`).toBe(false);
+      // The gap the table names lies on that axis.
+      const d = shaft.gap.map((v, i) => v - from[i]); const along = d[0] * unitSun[0] + d[1] * unitSun[1] + d[2] * unitSun[2];
+      expect(Math.hypot(...d.map((v, i) => v - along * unitSun[i])), `${shaft.name}: the gap`).toBeLessThan(0.05);
+      // Beside every shaft the sheet is closed: well out to the side of an axis, clear of the other shafts, a ray meets leaves.
+      const out = shaft.radiusM * 4 + 3;
+      for (const sign of [-1, 1]) {
+        const beside = from.map((v, i) => v + side[i] * out * sign);
+        const clear = gaps.shafts.every((other) => {
+          const o = [beside[0] - other.lands[0], 0, beside[2] - other.lands[1]]; const a = o[0] * unitSun[0] + o[2] * unitSun[2];
+          return Math.hypot(o[0] - a * unitSun[0], -a * unitSun[1], o[2] - a * unitSun[2]) > other.radiusM * 2 + 1;
+        });
+        if (clear) { besides += 1; expect(rayMeets(tris, beside, unitSun), `${shaft.name}: beside it`).toBe(true); }
+      }
+    }
+    expect(besides).toBeGreaterThan(0);
+  });
+});

@@ -304,7 +304,7 @@
     {
       "id": "roots.hanging-roots-thick-near-left",
       "name": "Hanging roots, thick, near left",
-      "method": "Scenery from the pictures",
+      "method": "The hands and the tools",
       "state": "stand-in",
       "madeOf": {
         "by": "stand-in",
@@ -316,7 +316,7 @@
     {
       "id": "roots.hanging-roots-thin-across-the-hall",
       "name": "Hanging roots, thin, across the hall",
-      "method": "Scenery from the pictures",
+      "method": "The hands and the tools",
       "state": "stand-in",
       "madeOf": {
         "by": "stand-in",
@@ -328,7 +328,7 @@
     {
       "id": "roots.hanging-roots-thick-right-over-the-murals",
       "name": "Hanging roots, thick, right (over the murals)",
-      "method": "Scenery from the pictures",
+      "method": "The hands and the tools",
       "state": "stand-in",
       "madeOf": {
         "by": "stand-in",
@@ -364,7 +364,7 @@
     {
       "id": "roots.webs-across-the-far-end",
       "name": "Webs across the far end",
-      "method": "Hero things",
+      "method": "The hands and the tools",
       "state": "stand-in",
       "madeOf": {
         "by": "stand-in",
@@ -376,7 +376,31 @@
     {
       "id": "roots.web-sheets-on-the-left-wall",
       "name": "Web sheets on the left wall",
-      "method": "Hero things",
+      "method": "The hands and the tools",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/roots/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "roots.stand-in-to-the-wall-webs-across-the-far-end-as-far-as-left-wall",
+      "name": "STAND-IN to the wall: Webs across the far end, as far as Left wall",
+      "method": "The hands and the tools",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/roots/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "roots.stand-in-to-the-wall-webs-across-the-far-end-as-far-as-right-wall-lower",
+      "name": "STAND-IN to the wall: Webs across the far end, as far as Right wall, lower",
+      "method": "The hands and the tools",
       "state": "stand-in",
       "madeOf": {
         "by": "stand-in",

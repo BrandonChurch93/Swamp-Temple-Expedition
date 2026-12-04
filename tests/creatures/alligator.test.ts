@@ -74,16 +74,27 @@ function actInto(world: World, state: string): { id: string; from: string } {
   return { id: row.id, from: row.from };
 }
 
-/** The lines of the alligator in world/layout.json, read here by a way of the test's own: every list of points that a solid named for it carries. */
-function layoutLines(): Vec3[][] {
-  const out: Vec3[][] = [];
-  for (const area of sources.layout.areas) {
-    for (const solid of area.solids as unknown as Record<string, unknown>[]) {
-      if (!String(solid.name).toLowerCase().includes(ALLIGATOR)) continue;
-      for (const [key, value] of Object.entries(solid)) if (key.startsWith('line') && Array.isArray(value)) out.push(value as Vec3[]);
+/** The names of the three lines of the alligator in world/layout.json: the way in is the `line` of its solid that carries no second line; the escape's two are the `line` and the `line_2` of its solid that carries both. */
+const LINE = 'line';
+const SECOND = 'line_2';
+
+/**
+ * The lines of the alligator in world/layout.json, read here by a way of the test's own and each by its name, never by
+ * its place among the fields of a solid: a field of another name that a solid of the alligator carries (a line of what
+ * it did before, say) is none of the three.
+ */
+function layoutLines(layout: { areas: readonly { solids: readonly unknown[] }[] } = sources.layout): { way: Vec3[]; escape: Vec3[][]; all: Vec3[][] } {
+  const ways: Vec3[][] = [];
+  const escapes: Vec3[][][] = [];
+  for (const area of layout.areas) {
+    for (const solid of area.solids as Record<string, unknown>[]) {
+      if (!String(solid.name).toLowerCase().includes(ALLIGATOR) || !Array.isArray(solid[LINE])) continue;
+      if (Array.isArray(solid[SECOND])) escapes.push([solid[LINE] as Vec3[], solid[SECOND] as Vec3[]]);
+      else ways.push(solid[LINE] as Vec3[]);
     }
   }
-  return out;
+  if (ways.length !== 1 || escapes.length !== 1) throw new Error(`world/layout.json has ${ways.length} solids of the alligator with one line and ${escapes.length} with two; the way in and the escape are one each.`);
+  return { way: ways[0], escape: escapes[0], all: [ways[0], ...escapes[0]] };
 }
 
 /** How far a point lies from a line of corners, seen from above. */
@@ -100,7 +111,7 @@ function offLine(line: readonly Vec3[], p: Vec3): number {
 }
 
 /** The glide keeps to the layout's lines: the nose is on one of them, and no piece swings farther off it than the config's reach (the tail of an animal at the start of its line lies behind the line's first corner, straight on). */
-function lineFaults(run: Played, lines: Vec3[][] = layoutLines()): string[] {
+function lineFaults(run: Played, lines: Vec3[][] = layoutLines().all): string[] {
   const n = alligatorNumbers(run.world);
   const out: string[] = [];
   for (const t of run.ticks) {
@@ -167,7 +178,7 @@ describe('the alligator: every line of its `does` is played, each started by the
     expect(run.ticks[arrives - 1].slot.animals[0].alongM).toBe(n.toM.wake);
     // And there it stays for as long as the table stays: the stretch ends at the second corner of the layout's line.
     expect(run.ticks.at(-1)!.slot).toEqual({ beat: BEATS.indexOf('wake'), animals: [{ line: 0, alongM: n.toM.wake, deepM: 0 }] });
-    expect(distFlat(noseOf(run.ticks.at(-1)!.slot.animals[0], n), layoutLines()[0][1])).toBeCloseTo(0, 9);
+    expect(distFlat(noseOf(run.ticks.at(-1)!.slot.animals[0], n), layoutLines().way[1])).toBeCloseTo(0, 9);
     expect(clockFaults(run, first)).toEqual([]);
     expect(lineFaults(run)).toEqual([]);
     // Broken: a run in which the animal goes on by itself, the table standing; and one in which it leaves its line.
@@ -175,7 +186,7 @@ describe('the alligator: every line of its `does` is played, each started by the
     expect(clockFaults(onward, first).join('\n')).toMatch(/begins and the table has not moved/);
     const leap = { world, ticks: run.ticks.map((t, i) => (i < arrives ? t : { ...t, slot: { ...t.slot, animals: [{ ...t.slot.animals[0], alongM: n.lines[0].lengthM + n.size[2] }] } })) };
     expect(clockFaults(leap, first).join('\n')).toMatch(/moves .* m in a tick/);
-    const aside = layoutLines().map((line) => line.map((p): Vec3 => [p[0] + n.size[2], p[1], p[2] + n.size[2]]));
+    const aside = layoutLines().all.map((line) => line.map((p): Vec3 => [p[0] + n.size[2], p[1], p[2] + n.size[2]]));
     expect(lineFaults(run, aside).join('\n')).toMatch(/the nose of animal 0 is .* m off the lines of the layout/);
   });
 
@@ -235,7 +246,7 @@ describe('the alligator: every line of its `does` is played, each started by the
     const end = area.path.at(-1)!.p as Vec3;
     const gaps = run.ticks.map((t) => distFlat(noseOf(t.slot.animals[0], n), end));
     const nearest = gaps.indexOf(Math.min(...gaps));
-    expect(Math.min(...gaps)).toBeCloseTo(offLine(layoutLines()[0], end), 2);
+    expect(Math.min(...gaps)).toBeCloseTo(offLine(layoutLines().way, end), 2);
     expect(Math.abs(run.ticks[nearest].slot.animals[0].alongM - n.passAtM)).toBeLessThanOrEqual(n.glideTickM);
     // It is on the water as it passes, slides under a little past the end, and is under when it stops: nothing of it is drawn then.
     for (const t of run.ticks) if (t.slot.animals[0].alongM < n.passAtM + n.underAfterPassM) expect(t.slot.animals[0].deepM).toBe(0);
@@ -284,13 +295,13 @@ describe('the alligator: every line of its `does` is played, each started by the
     // It comes up until only its eyes and the tips of its back show, and glides to the end of its line.
     const last = run.ticks.at(-1)!;
     expect(last.slot).toEqual({ beat: BEATS.indexOf('eyes'), animals: [{ line: 0, alongM: n.lines[0].lengthM, deepM: n.eyesDepthM }] });
-    expect(distFlat(noseOf(last.slot.animals[0], n), layoutLines()[0].at(-1)!)).toBeCloseTo(0, 9);
+    expect(distFlat(noseOf(last.slot.animals[0], n), layoutLines().way.at(-1)!)).toBeCloseTo(0, 9);
     expect(n.eyesDepthM).toBeGreaterThan(0);
     expect(n.eyesDepthM).toBeLessThan(n.underDepthM);
     expect(drawing.draw(last.slot, last.tick, world).length).toBeGreaterThan(0);
     // Off to one side: the end of its line lies clear of the walker's path through the crossing.
     const path = sources.layout.areas.find((a) => a.id === beat.area)!.path.map((p) => p.p as Vec3);
-    expect(offLine(path, layoutLines()[0].at(-1)!)).toBeGreaterThan(n.size[0]);
+    expect(offLine(path, layoutLines().way.at(-1)!)).toBeGreaterThan(n.size[0]);
     expect(clockFaults(run, first)).toEqual([]);
     expect(lineFaults(run)).toEqual([]);
   });
@@ -321,7 +332,7 @@ describe('the alligator: every line of its `does` is played, each started by the
     expect(last.slot.animals).toEqual(n.scatterLines.map((line) => ({ line, alongM: n.lines[line].lengthM, deepM: n.underDepthM })));
     expect(drawing.draw(last.slot, last.tick, world)).toEqual([]);
     // The two lines are the layout's own two of the escape.
-    const escape = layoutLines().slice(1);
+    const escape = layoutLines().escape;
     expect(escape.length).toBe(2);
     last.slot.animals.forEach((a, i) => expect(distFlat(noseOf({ ...a, deepM: 0 }, n), escape[a.line - 1].at(-1)!)).toBeCloseTo(0, 9));
     // The big one is the second line's (kit/addenda/008, rule 6): it starts where the way in left it lying, turned end
@@ -336,6 +347,59 @@ describe('the alligator: every line of its `does` is played, each started by the
     if (process.env.CREATURES_PRINT) console.log(`the big one's nose at the start of its line of the escape lies ${(starts[0] * 1000).toFixed(1)} mm from where its tail lay at the end of the way in; the other's ${(starts[1] * 1000).toFixed(1)} mm`);
     expect(clockFaults({ world, ticks: run.ticks.slice(FIRST_ACT - 1) }, begun.slot)).toEqual([]);
     expect(lineFaults(run)).toEqual([]);
+  });
+
+  it('its three lines are read by their names: one more line under another name on its solid changes none of them', () => {
+    // A layout like the one that is coming (the lead's note of Dec 3, 2026, 10:04 AM MT): the solid of the way in carries
+    // one more list of points under a name of its own, here before its line and set off from it by the animal's length.
+    const other = `${LINE}_before`;
+    const n0 = alligatorNumbers(makeWorld(sources, systems));
+    // The layout on disk may carry such a list already (the layout's seventh pass, kit/addenda/009; the lead's note of
+    // Dec 3, 2026, 1:43 PM MT). So both layouts are made here from the one on disk: one whose solids of the alligator
+    // carry their named lines and no other list of points, and one with one more list on the solid of the way in.
+    const named = [LINE, SECOND];
+    const withSolids = (change: (solid: Record<string, unknown>) => Record<string, unknown>): typeof sources =>
+      ({
+        ...sources,
+        layout: {
+          ...sources.layout,
+          areas: sources.layout.areas.map((area) => ({
+            ...area,
+            solids: (area.solids as unknown as Record<string, unknown>[]).map((solid) => (String(solid.name).toLowerCase().includes(ALLIGATOR) ? change(solid) : solid)),
+          })),
+        },
+      }) as unknown as typeof sources;
+    const stripped = (solid: Record<string, unknown>): Record<string, unknown> =>
+      Object.fromEntries(Object.entries(solid).filter(([key, value]) => named.includes(key) || !(key.startsWith(LINE) && Array.isArray(value))));
+    const bare = withSolids(stripped);
+    const coming = withSolids((solid) =>
+      Array.isArray(solid[LINE]) && !Array.isArray(solid[SECOND])
+        ? { [other]: (solid[LINE] as Vec3[]).map((p): Vec3 => [p[0] + n0.size[2], p[1], p[2] + n0.size[2]]), ...stripped(solid) }
+        : stripped(solid),
+    );
+    expect(JSON.stringify(bare.layout)).not.toContain(`"${other}"`);
+    expect(JSON.stringify(coming.layout)).toContain(`"${other}"`);
+    expect(layoutLines(bare.layout)).toEqual(layoutLines());
+    expect(layoutLines(coming.layout)).toEqual(layoutLines());
+    const nBare = alligatorNumbers(makeWorld(bare, systems));
+    expect(nBare.lines).toEqual(n0.lines);
+    expect(nBare.scatterLines).toEqual(n0.scatterLines);
+    // The rig reads them by name too: its three lines are the same under both layouts, and they are the layout's own.
+    const n = alligatorNumbers(makeWorld(coming, systems));
+    expect(n.lines).toEqual(n0.lines);
+    expect(n.scatterLines).toEqual(n0.scatterLines);
+    expect(n.lines.map((line) => line.points.map((p) => [p[0], p[2]]))).toEqual(layoutLines().all.map((line) => line.map((p) => [p[0], p[2]])));
+    // Broken: the lines read by their place, every field of a solid of the alligator whose name begins as a line's does.
+    const byPlace = (layout: typeof sources.layout): Vec3[][] =>
+      layout.areas.flatMap((area) =>
+        (area.solids as unknown as Record<string, unknown>[])
+          .filter((solid) => String(solid.name).toLowerCase().includes(ALLIGATOR))
+          .flatMap((solid) => Object.entries(solid).filter(([key, value]) => key.startsWith(LINE) && Array.isArray(value)).map(([, value]) => value as Vec3[])),
+      );
+    expect(byPlace(bare.layout)).toEqual(layoutLines().all);
+    expect(byPlace(coming.layout).length).toBe(layoutLines().all.length + 1);
+    expect(byPlace(coming.layout)[0]).not.toEqual(layoutLines().way);
+    expect(byPlace(coming.layout).slice(1).length).not.toBe(layoutLines().escape.length);
   });
 
   it('at a preset past a beat stands as that beat left it', () => {

@@ -1,0 +1,274 @@
+// The alligator's built body (kit/06-ASSETS.md, Built assets: "binary glTF (.glb) written by headless Blender, with
+// skeletons ... inside for the creatures"; the lead's ruling of Dec 3, 2026: one skin over a skeleton, the spine and
+// tail as one chain, the jaw, four legs, driven by the build's code, no action of a file played). The file the bake
+// script wrote is the bytes its record names, and it is what the rig and the quality team are promised: one mesh of
+// the kit's material with UVs, hung on a skeleton whose bones are the record's by name, the spine a chain on the
+// middle line of the solid of world/layout.json and exactly its length. Its sheets lie beside it, in the folder's
+// table by the material's name, as the look finds them, and are the bytes their script wrote out of a generated
+// picture that stays untouched. The bones the rig sets at a tick put the
+// file's own joints where the rig's chain has them; afloat, little of the body lies over the water, the head's top
+// and a row along the back, and no dry head and no dry back; and the drawing hands in one thing an animal, the
+// whole file with its bones. Each check is shown once failing on a broken copy of what it guards.
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { makeWorld } from '../../src/walk/state.ts';
+import { systems } from '../../src/creatures/systems.ts';
+import { faultsOf, type DrawList } from '../../src/core/draw.ts';
+import { ALLIGATOR_PARTS, drawing, modelFile } from '../../src/creatures/alligator/draw.ts';
+import { alligatorNumbers, type Animal } from '../../src/creatures/alligator/rig.ts';
+import { skinOf, spineLengthM, type BonePose, type SpineRecord } from '../../src/creatures/alligator/skin.ts';
+import { dot, quatTimes, turned } from '../../src/creatures/math.ts';
+import record from '../../src/creatures/alligator/model.json';
+import body from '../../src/creatures/alligator/body.json';
+import { ROOT, sources } from './hall.ts';
+import sheets from '../../src/creatures/alligator/sheets.json';
+import { bent, modelFaults, pack, passesM, sheetFaults, spanOf, standing, unpack, SHEET_KINDS, type Gltf, type ModelBar, type ModelRecord, type SheetRow } from './model.ts';
+
+const world = makeWorld(sources, systems);
+const n = alligatorNumbers(world);
+const repo = (sources.config as unknown as { repo: { hostedFileMaxMb: number; branch: string } }).repo;
+const bar: ModelBar = { unit: n.unit, size: n.size, maxMb: repo.hostedFileMaxMb, mainBranch: repo.branch };
+// The file's path is the config's, under the folder its record names.
+const kept: ModelRecord = { ...body, script: record.script, command: record.command, file: modelFile(world) };
+const bytes = new Uint8Array(readFileSync(resolve(ROOT, kept.file)));
+const file = unpack(bytes);
+
+/** How far a joint of the file may stand from where the rig's chain has it, in metres: the test's own (the record keeps lengths to a hundredth of a millimetre, the file as floats of 32 bits). */
+const JOINT_M = 5e-4;
+/** How much of the body may lie over the water afloat, as a share of its points, and how far behind the nose the head ends, as a share of the length: the test's own. */
+const DRY_MOST_01 = 0.05;
+const HEAD_01 = 0.3;
+/** How far from 1 the ways of two bones may lie that lie along each other, as the product of their two ways: the test's own. */
+const ALONG_01 = 1e-6;
+
+/** A copy of the file with its text part changed, and the record of that copy's own bytes: only what was changed is wrong with it. */
+function changed(change: (json: Gltf) => void): string[] {
+  const { json, bin } = unpack(bytes);
+  change(json);
+  return modelFaults(pack(json, bin), kept, bar).filter((fault) => !fault.startsWith('the bytes'));
+}
+const nodeOf = (json: Gltf, name: string) => json.nodes!.find((node) => node.name === name)!;
+
+describe('the alligator\'s built body', () => {
+  it('is the file its record names: one skin of the kit\'s material with UVs over one skeleton, the spine a chain on the middle line of its solid and as long', () => {
+    expect(modelFaults(bytes, kept, bar)).toEqual([]);
+    // The round trip of the test's own tools changes nothing but the bytes.
+    expect(changed(() => {})).toEqual([]);
+    // The body follows its sheet, not the solid's height: it is exactly as long as the solid, and where it passes it to a side and in height is what its record says.
+    const passes = passesM(spanOf(file.json, file.bin), n.size);
+    expect(passes.low[2] + passes.high[2]).toBeCloseTo(0, 3);
+    const said = passesM(body.restSpanM, n.size);
+    for (let i = 0; i < n.size.length; i++) { expect(passes.low[i]).toBeCloseTo(said.low[i], 3); expect(passes.high[i]).toBeCloseTo(said.high[i], 3); }
+    expect(passes.low[0]).toBeGreaterThan(0);
+  });
+
+  it('fails on a broken copy of each thing it guards', () => {
+    // One byte of the file changed: it is no longer what the script wrote.
+    const flipped = bytes.slice();
+    flipped[flipped.length - 1] ^= 1;
+    expect(modelFaults(flipped, kept, bar).join(' ')).toMatch(/sha256/);
+    // A record that names the main branch as the script's home, or no command.
+    expect(modelFaults(bytes, { ...kept, script: { ...kept.script, branch: repo.branch } }, bar).join(' ')).toMatch(/the recipe/);
+    expect(modelFaults(bytes, { ...kept, command: [] }, bar).join(' ')).toMatch(/no command/);
+    // A file in another unit's folder, and a file over the size of a shipped one.
+    expect(modelFaults(bytes, { ...kept, file: kept.file.replaceAll(n.unit, 'elsewhere') }, bar).join(' ')).toMatch(/the place/);
+    expect(modelFaults(bytes, kept, { ...bar, maxMb: 0 }).join(' ')).toMatch(/the size/);
+    // No skeleton, and a mesh that hangs on none.
+    expect(changed((json) => { json.skins = []; }).join(' ')).toMatch(/the file holds 0/);
+    expect(changed((json) => { delete json.nodes!.find((node) => node.mesh !== undefined)!.skin; }).join(' ')).toMatch(/hangs on no skeleton/);
+    // A bone under a name the drawer does not keep, a bone the record does not name, and a record with a bone the file lacks.
+    const last = kept.bones[kept.bones.length - 1];
+    expect(changed((json) => { nodeOf(json, last).name = 'jaw.lower'; }).join(' ')).toMatch(/a name the page's drawer does not keep/);
+    expect(changed((json) => { nodeOf(json, last).name = 'other'; }).join(' ')).toMatch(/its bones are not the record's/);
+    expect(modelFaults(bytes, { ...kept, bones: [...kept.bones, 'wing'] }, bar).join(' ')).toMatch(/the file lacks \[wing\]/);
+    // A material under another name, no normals, no UVs, no weights.
+    expect(changed((json) => { json.materials![0].name = 'other'; }).join(' ')).toMatch(/a material is named other/);
+    expect(changed((json) => { delete json.meshes![0].primitives[0].attributes.NORMAL; }).join(' ')).toMatch(/no normals/);
+    expect(changed((json) => { delete json.meshes![0].primitives[0].attributes.TEXCOORD_0; }).join(' ')).toMatch(/no UVs/);
+    expect(changed((json) => { delete json.meshes![0].primitives[0].attributes.WEIGHTS_0; }).join(' ')).toMatch(/not each hung on bones/);
+    // UVs that are no pairs: the accessor read as one number a point (its count is the same, so nothing is read past the file's end).
+    expect(changed((json) => { json.accessors![json.meshes![0].primitives[0].attributes.TEXCOORD_0!].type = 'SCALAR'; }).join(' ')).toMatch(/no pair of numbers/);
+    // A spine that does not begin at the nose, one off the middle line, a bone of another length, one turned at rest, and a bone of the spine that hangs elsewhere.
+    const [first, second, third] = kept.spine.map((bone) => bone.name);
+    expect(changed((json) => { nodeOf(json, first).translation = [0, 0, 0]; }).join(' ')).toMatch(/from the nose of its record/);
+    expect(changed((json) => { const t = nodeOf(json, first).translation!; nodeOf(json, first).translation = [t[0] + n.size[0] / 4, t[1], t[2]]; }).join(' ')).toMatch(/off the middle line/);
+    expect(changed((json) => { const t = nodeOf(json, third).translation!; nodeOf(json, third).translation = [t[0], t[1] * 2, t[2]]; }).join(' ')).toMatch(/mm from the end of the bone before it/);
+    expect(changed((json) => { nodeOf(json, second).rotation = [0, Math.SQRT1_2, 0, Math.SQRT1_2]; }).join(' ')).toMatch(/rests turned/);
+    expect(modelFaults(bytes, { ...kept, spine: [kept.spine[0], ...kept.spine.slice(2)] }, bar).join(' ')).toMatch(/does not hang on the bone before it/);
+    // A record of another span, and a solid of another length.
+    expect(modelFaults(bytes, { ...kept, restSpanM: { low: kept.restSpanM.low.map((v) => v / 2), high: kept.restSpanM.high } }, bar).join(' ')).toMatch(/the span: on axis 0/);
+    expect(modelFaults(bytes, kept, { ...bar, size: [n.size[0], n.size[1], n.size[2] * 2] }).join(' ')).toMatch(/the length: the body runs/);
+  });
+});
+
+describe('the sheets the built body wears', () => {
+  const read = (path: string): Uint8Array | null => { try { return new Uint8Array(readFileSync(resolve(ROOT, path))); } catch { return null; } };
+  const text = (path: string): unknown => JSON.parse(readFileSync(resolve(ROOT, path), 'utf8'));
+  // The table's name is the look's (the file the config names as the look's, `surfaces.sheets.tableFile`); the folder is the model's own.
+  const look = text((sources.config as unknown as { look: { file: string } }).look.file) as { surfaces: { sheets: { tableFile: string } } };
+  const folder = kept.file.slice(0, kept.file.lastIndexOf('/'));
+  const tablePath = `${folder}/${look.surfaces.sheets.tableFile}`;
+  const made = sheets.tiles as Record<string, SheetRow>;
+  const faults = (table: unknown, record = made, reader = read) => sheetFaults(folder, table, record, body.material, repo.hostedFileMaxMb, reader);
+
+  it('lie beside the file, in the table the look reads, a colour, a normal and a height sheet for each material of the mesh, each the bytes its script wrote', () => {
+    expect(body.material.length).toBeGreaterThan(0);
+    expect(faults(text(tablePath))).toEqual([]);
+  });
+
+  it('fails on broken copies: no table entry, a sheet under another name, one that is missing, one changed, one that is no square of a power of two, and a generated picture that was touched', () => {
+    const table = text(tablePath) as { maps: Record<string, Record<string, string>> };
+    const [material] = body.material;
+    const [kind] = SHEET_KINDS;
+    const name = table.maps[material][kind];
+    expect(faults({ maps: {} }).join(' ')).toMatch(/names no sheets for it/);
+    expect(faults({ maps: { [material]: { ...table.maps[material], [kind]: `other/${name}` } } }).join(' ')).toMatch(/no plain file/);
+    expect(faults({ maps: { [material]: { ...table.maps[material], [kind]: `other-${name}` } } }).join(' ')).toMatch(/is not in the folder/);
+    const flipped = (path: string): Uint8Array | null => { const bytes = read(path); if (bytes && path.endsWith(name)) bytes[bytes.length - 1] ^= 1; return bytes; };
+    expect(faults(table, made, flipped).join(' ')).toMatch(/is not the bytes the script wrote/);
+    const wider = (path: string): Uint8Array | null => { const bytes = read(path); if (bytes && path.endsWith(name)) bytes[19] ^= 1; return bytes; };
+    expect(faults(table, made, wider).join(' ')).toMatch(/no square with a side that is a power of two/);
+    const touched = (path: string): Uint8Array | null => { const bytes = read(path); if (bytes && path === made[material].from) bytes[bytes.length - 1] ^= 1; return bytes; };
+    expect(faults(table, made, touched).join(' ')).toMatch(/it was changed/);
+    expect(faults(table, {}).join(' ')).toMatch(/does not name it/);
+  });
+});
+
+/** Animals of this test: on each line, from a body's length in to the line's end by a quarter of a body's length. */
+function animals(): Animal[] {
+  const out: Animal[] = [];
+  n.lines.forEach((line, i) => { for (let alongM = n.size[2]; alongM <= line.lengthM; alongM += n.size[2] / 4) out.push({ line: i, alongM, deepM: 0 }); });
+  return out;
+}
+
+/** What is wrong with the bones of a tick, read on the file itself as a binary glTF holds nodes; empty where nothing is. */
+function boneFaults(bonesOf: (animal: Animal) => { bones: Record<string, BonePose>; joints: readonly (readonly number[])[] }): string[] {
+  const faults: string[] = [];
+  const names = (file.json.skins?.[0]?.joints ?? []).map((index) => file.json.nodes?.[index]?.name);
+  for (const animal of animals()) {
+    const at = `line ${animal.line}, ${animal.alongM.toFixed(2)} m along`;
+    const skin = bonesOf(animal);
+    for (const name of Object.keys(skin.bones)) if (!names.includes(name)) faults.push(`${at}: the rig sets a bone "${name}" the file's skeleton does not hold`);
+    const stand = standing(file.json, skin.bones);
+    body.spine.forEach((bone, k) => {
+      const here = stand.get(bone.name);
+      if (!here) return;
+      const off = Math.hypot(here.p[0] - skin.joints[k][0], here.p[1] - skin.joints[k][1], here.p[2] - skin.joints[k][2]);
+      if (off > JOINT_M) faults.push(`${at}: in the file the bone "${bone.name}" begins ${(off * 1000).toFixed(1)} mm from where the rig's chain has its joint`);
+    });
+  }
+  return faults;
+}
+
+describe('the rig on the file\'s skeleton', () => {
+  it('sets only bones the file holds, each by its name, and they put the file\'s joints where the rig\'s chain has them', () => {
+    expect(animals().length).toBeGreaterThan(n.lines.length);
+    expect(boneFaults((animal) => skinOf(animal, n, body))).toEqual([]);
+    expect(spineLengthM(body)).toBeCloseTo(n.size[2], 3);
+  });
+
+  it('fails on broken copies: a first bone left at the file\'s rest place, turns told in the body\'s frame, and a bone the file lacks', () => {
+    const [first, second] = body.spine.map((bone) => bone.name);
+    const noPlace = (animal: Animal) => { const skin = skinOf(animal, n, body); return { ...skin, bones: { ...skin.bones, [first]: { q: skin.bones[first].q } } }; };
+    expect(boneFaults(noPlace).join('\n')).toMatch(new RegExp(`"${first}" begins \\d+\\.\\d mm from`));
+    const inBody = (animal: Animal) => { const skin = skinOf(animal, n, body); return { ...skin, bones: { ...skin.bones, [second]: skin.bones[first] } }; };
+    expect(boneFaults(inBody).join('\n')).toMatch(/mm from where the rig's chain has its joint/);
+    const renamed = (animal: Animal) => { const skin = skinOf(animal, n, body); return { ...skin, bones: { ...skin.bones, wing: skin.bones[second] } }; };
+    expect(boneFaults(renamed).join('\n')).toMatch(/a bone "wing" the file's skeleton does not hold/);
+  });
+
+  it('afloat, little of the skin lies over the water: some of the head and some of the back behind it, no more than an eye bump high', () => {
+    const dry = (record: typeof body): { count: number; all: number; high: number; head: number; back: number } => {
+      const run = n.lines.reduce((a, b) => (b.lengthM > a.lengthM ? b : a));
+      const animal: Animal = { line: n.lines.indexOf(run), alongM: n.size[2], deepM: 0 };
+      const points = bent(file.json, file.bin, skinOf(animal, { ...n, waveReachM: 0 }, record).bones);
+      const over = points.filter((p) => p[1] > body.waterOverMiddleM);
+      const headEnd = body.nose[2] + HEAD_01 * n.size[2];
+      return { count: over.length, all: points.length, high: Math.max(0, ...over.map((p) => p[1] - body.waterOverMiddleM)), head: over.filter((p) => p[2] < headEnd).length, back: over.filter((p) => p[2] >= headEnd).length };
+    };
+    const afloat = dry(body);
+    expect(afloat.head).toBeGreaterThan(0);
+    expect(afloat.back).toBeGreaterThan(0);
+    expect(afloat.count / afloat.all).toBeLessThan(DRY_MOST_01);
+    expect(afloat.high).toBeLessThan(n.eyeM);
+    // Broken: the file's plain rest for the rest pose afloat: the back lies dry.
+    const flat = dry({ ...body, jointsUpM: body.jointsUpM.map(() => 0) });
+    expect(flat.count / flat.all > DRY_MOST_01 || flat.high >= n.eyeM || flat.head === 0).toBe(true);
+  });
+
+  it('gliding, the legs lie back along the flanks: each bone of a leg along the bone it hangs on in the file, and so laid the skin passes its solid to a side by less than half the walker\'s body', () => {
+    const run = n.lines.reduce((a, b) => (b.lengthM > a.lengthM ? b : a));
+    const animal: Animal = { line: n.lines.indexOf(run), alongM: n.size[2], deepM: 0 };
+    const halfWalkerM = sources.config.walk.bodyWidthM / 2;
+    /** With the bones a record gives: the leg bones that do not lie along the bone they hang on, and how far the skin passes the solid to a side. */
+    const lying = (set: Record<string, BonePose>): { askew: string[]; passM: number } => {
+      const stand = standing(file.json, set);
+      const way = (name: string) => { const q = stand.get(name)!.q; return turned([q[0], q[1], q[2], q[3]], [0, 1, 0]); };
+      const askew: string[] = [];
+      for (const leg of body.legs) leg.bones.forEach((bone, k) => {
+        const on = k === 0 ? leg.on : leg.bones[k - 1].name;
+        if (dot(way(bone.name), way(on)) < 1 - ALONG_01) askew.push(`"${bone.name}" does not lie along "${on}"`);
+      });
+      return { askew, passM: Math.max(...bent(file.json, file.bin, set).map((p) => Math.abs(p[0]))) - n.size[0] / 2 };
+    };
+    const of = (record: SpineRecord) => skinOf(animal, { ...n, waveReachM: 0 }, record).bones;
+    expect(body.legs.length).toBeGreaterThan(0);
+    const laid = lying(of(body));
+    expect(laid.askew).toEqual([]);
+    expect(laid.passM).toBeLessThan(halfWalkerM);
+    // Broken: the legs left at the file's rest stand out to the sides, farther past the solid than half the walker's body.
+    const rest = lying(of({ ...body, legs: [] }));
+    expect(rest.askew.length).toBe(body.legs.reduce((sum, leg) => sum + leg.bones.length, 0));
+    expect(rest.passM).toBeGreaterThan(halfWalkerM);
+    // Broken: only the way from rest handed in, without the bone's turn at rest: no bone of a leg lies along the one it hangs on.
+    const bare = of(body);
+    for (const leg of body.legs) for (const bone of leg.bones) bare[bone.name] = { q: quatTimes(bare[bone.name].q, [-bone.q[0], -bone.q[1], -bone.q[2], bone.q[3]]) };
+    expect(lying(bare).askew.length).toBeGreaterThan(0);
+  });
+});
+
+/** What is wrong with what the drawing hands in for a slot; empty where nothing is. */
+function handFaults(things: DrawList, shown: number): string[] {
+  const faults: string[] = [];
+  const names = (file.json.skins?.[0]?.joints ?? []).map((index) => file.json.nodes?.[index]?.name);
+  if (things.length !== shown) faults.push(`${things.length} things are handed in for ${shown} animals that show`);
+  things.forEach((thing, i) => {
+    if (thing.is !== 'model') { faults.push(`thing ${i} is no built model`); return; }
+    if (thing.file !== kept.file) faults.push(`thing ${i} names the file ${thing.file}, not ${kept.file}`);
+    if (thing.standIn !== false) faults.push(`thing ${i} says it is a stand-in`);
+    if (thing.node !== undefined) faults.push(`thing ${i} names a node: the body is one skin, drawn whole`);
+    const set = Object.keys(thing.bones ?? {});
+    if (set.length === 0) faults.push(`thing ${i} sets no bone: the body would lie at the file's rest`);
+    for (const name of set) if (!names.includes(name)) faults.push(`thing ${i} sets a bone "${name}" the file's skeleton does not hold`);
+  });
+  return faults;
+}
+
+describe('the drawing of the built body', () => {
+  const units = Object.keys(sources.config.units);
+  const slot = { beat: 0, animals: [{ line: 0, alongM: n.size[2] * 2, deepM: 0 }, { line: 1, alongM: n.size[2] * 2, deepM: 0 }] };
+
+  it('hands in one thing an animal that shows: the whole file, its place and the bones of the tick, under the animal\'s own part', () => {
+    const things = drawing.draw(slot, 0, world);
+    expect(faultsOf(things, units)).toEqual([]);
+    expect(handFaults(things, slot.animals.length)).toEqual([]);
+    expect(things.map((thing) => ('part' in thing ? thing.part : ''))).toEqual([...ALLIGATOR_PARTS]);
+    // What is handed in is the rig's skeleton of the tick.
+    const skin = skinOf(slot.animals[0], n, body);
+    expect(things[0]).toMatchObject({ pose: skin.pose, bones: skin.bones });
+    // An animal that has slid wholly under hands nothing in.
+    expect(drawing.draw({ beat: 0, animals: [{ line: 0, alongM: n.size[2] * 2, deepM: n.underDepthM }] }, 0, world)).toEqual([]);
+  });
+
+  it('fails on broken copies: a thing with a node beside its bones, one with no bones, one with a bone the file lacks, two animals under one part', () => {
+    const things = drawing.draw(slot, 0, world);
+    const one = things[0] as Extract<DrawList[number], { is: 'model' }>;
+    expect(faultsOf([{ ...one, node: body.skin }], units).join(' ')).toMatch(/a node and bones/);
+    expect(handFaults([{ ...one, node: body.skin }], 1).join(' ')).toMatch(/names a node/);
+    expect(handFaults([{ ...one, bones: {} }], 1).join(' ')).toMatch(/sets no bone/);
+    expect(handFaults([{ ...one, bones: { wing: { q: [0, 0, 0, 1] } } }], 1).join(' ')).toMatch(/a bone "wing"/);
+    expect(handFaults(things, 1).join(' ')).toMatch(/2 things are handed in for 1/);
+    expect(faultsOf([...things, { ...one }], units).join(' ')).toMatch(/stand twice/);
+  });
+});

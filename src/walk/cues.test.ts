@@ -2,7 +2,7 @@
 // every cue of the list is named by a row that sets it off or stands on the list of cues with no event, never both,
 // and every cue the table names is in the list. The ids are read here from the list's own file, never from a copy.
 // Each proof is shown failing on a copy of the table broken in the way it guards against.
-import { beforeAll, describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { readWalkSources } from './sources-node.ts';
@@ -12,6 +12,10 @@ import { cuesNamed, proveCuesHaveRows, proveFreeActsStay, proveTimesOnRows } fro
 import { HAND_VERBS, play, startWalk, step } from './step.ts';
 import type { WalkSources } from './sources.ts';
 import type { ActRow, WalkTable } from './types.ts';
+import { SLOW_TEST_MS } from './testworld.ts';
+
+// The hook of this file does not fail by the machine's time alone (./testworld.ts): it reads the sources and builds the table.
+vi.setConfig({ testTimeout: SLOW_TEST_MS, hookTimeout: SLOW_TEST_MS });
 
 const ROOT = resolve(__dirname, '..', '..');
 let src: WalkSources;
@@ -204,6 +208,35 @@ describe('the rows the cue check asked for', () => {
     const at = rows.indexOf(first.id);
     expect(at).toBeGreaterThan(-1);
     expect(rows.slice(at, at + 3)).toEqual([first.id, rise.id, second.id]);
+  });
+
+  it('a hand is free at every pull of a ring on the outline: the light is stowed before the first, and the blade and the light are not both in the hands', () => {
+    const pulls = new Set(allActs(table).filter((r) => r.turn === 'right').map((r) => r.id));
+    /** The things in the hands at each pull of a ring in its turn, along an outline. */
+    const handsAtPulls = (t: WalkTable): string[][] => {
+      const out: string[][] = [];
+      let w = startWalk(t, seed).walker;
+      for (const input of outlineOf(t, true)) {
+        const stepped = step(t, w, input);
+        expect(stepped.ok, JSON.stringify(input)).toBe(true);
+        // The hands as they are when the pull is asked for: before the act.
+        if (stepped.act !== undefined && pulls.has(stepped.act)) out.push(Object.keys(w.tools).filter((tool) => w.tools[tool] === 'hand'));
+        w = stepped.walker;
+      }
+      return out;
+    };
+    const held = handsAtPulls(table);
+    expect(held.length).toBe(pulls.size);
+    for (const hands of held) expect(hands.length, hands.join(', ')).toBeLessThan(2);
+    // The stow stands on the outline of the rings' own area, before its first pull.
+    const area = table.areas.find((a) => a.acts.some((r) => pulls.has(r.id)))!;
+    const stow = area.outline.findIndex((i) => (HAND_VERBS as readonly string[]).includes(i.verb) && i.thing !== undefined && table.handRows.some((h) => h.verb === i.verb && h.thing === i.thing));
+    const first = area.outline.findIndex((i) => area.acts.some((r) => pulls.has(r.id) && r.verb === i.verb && r.thing === i.thing));
+    expect(stow).toBeGreaterThan(-1);
+    expect(stow).toBeLessThan(first);
+    // A broken copy: with the stow off the outline both hands are full at the first pull.
+    const full = handsAtPulls(broken((t) => { t.areas.find((a) => a.area === area.area)!.outline.splice(stow, 1); }));
+    expect(full[0].length).toBe(2);
   });
 
   it('each part of the collapse has a row where it happens, in the order of the kit, set off by the act that brings the walker there', () => {

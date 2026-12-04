@@ -1,0 +1,41 @@
+{
+  "note": "What pipeline/generated/alligator/sheets.py made, and out of what (pipeline/generated/alligator/RECIPE.md): written by that script, none of it by hand. cutPx: the part of the picture the tile is cut from (left, top, right, bottom); scaleStepPx: how far a row of scales lies from the next there, down and across; tileM: the size of one tile on the body, along and round, in metres.",
+  "tiles": {
+    "alligator-hide": {
+      "from": "pipeline/generated/alligator/alligator-hide.generated.png",
+      "fromSha256": "a804204d3ef0fa891d7eb3d8e0615c49a92bcde3b82f1ae0375ce42eb32ab10b",
+      "cutPx": [
+        723,
+        645,
+        1548,
+        1557
+      ],
+      "scaleStepPx": [
+        152,
+        165
+      ],
+      "sizePx": 1024,
+      "reliefSizePx": 1024,
+      "tileM": [
+        0.1611,
+        0.1781
+      ],
+      "reliefM": 0.004,
+      "colour": {
+        "file": "alligator-hide.colour.png",
+        "bytes": 2090422,
+        "sha256": "6681b1b6df88c88a708f2b315afd7fd6e5630196c3c092fbe6e2391c69b9c2eb"
+      },
+      "height": {
+        "file": "alligator-hide.height.png",
+        "bytes": 1901199,
+        "sha256": "6743800dbc113f516529a161435cf8325e45ee4276bf7bf435f647ef8a614e9e"
+      },
+      "normal": {
+        "file": "alligator-hide.normal.png",
+        "bytes": 2744617,
+        "sha256": "eb9692a02e81de779d44b6269099b651a07cb36137aedeb18c84a5e9db9d8fa4"
+      }
+    }
+  }
+}

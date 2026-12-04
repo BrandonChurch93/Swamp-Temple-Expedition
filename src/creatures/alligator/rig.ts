@@ -67,6 +67,8 @@ export interface AlligatorNumbers {
   underAfterPassM: number;
   underDepthM: number;
   eyesDepthM: number;
+  /** The file of the built body, as a path under the folder the build copies into the site. */
+  model: string;
 }
 
 function v3(v: unknown, what: string): Vec3 {
@@ -176,6 +178,7 @@ export function alligatorNumbers(world: World): AlligatorNumbers {
   // The wake of the landing runs the first stretch of the line; the pass runs on to the first corner past the broken end; the crossing to the line's end.
   const pastPass = way.at.find((a) => a > passAtM) ?? way.lengthM;
   const widths01 = numbersOf(build, ALLIGATOR, 'widths01');
+  const model = typeof build.model === 'string' && build.model !== '' ? build.model : fail('creatures.alligator.build.model is not a path in the config.');
   if (widths01.length < 2 || widths01.some((w) => !(w > 0) || w > 1)) fail('creatures.alligator.build.widths01 is not a list of two shares or more, each over 0 and no more than 1.');
   const liftM = v3(first[0].centre, 'the centre of the alligator in world/layout.json')[1] - way.points[0][1];
   // It slides under by the config's depth, and no deeper than the bed under its lines lets it: its underside never goes into the bed.
@@ -197,6 +200,7 @@ export function alligatorNumbers(world: World): AlligatorNumbers {
     scatterTickM: n('scatterSpeedMps') * world.tickSeconds,
     sinkTickM: n('sinkMps') * world.tickSeconds,
     widths01,
+    model,
     waveLengthM: n('waveLengthM'),
     waveReachM: n('waveReachM'),
     eyeM: n('eyeM'),
@@ -234,6 +238,9 @@ export function piecesOf(animal: Animal, n: AlligatorNumbers): PiecePose[] {
     return { p, q, size: [n.size[0] * share, n.size[1], each] };
   });
 }
+
+/** Where the frame of the built body's file stands at a tick, and how it is turned (./skin.ts). */
+export interface BuiltPose { p: Vec3; q: Quat }
 
 /** The two eye bumps of an animal: on the second piece from the nose, standing over the back. */
 export function eyesOf(animal: Animal, n: AlligatorNumbers): PiecePose[] {

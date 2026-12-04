@@ -16,7 +16,7 @@
     {
       "id": "escape.the-wave",
       "name": "The wave",
-      "method": "Water",
+      "method": "Rooms that break",
       "state": "stand-in",
       "madeOf": {
         "by": "stand-in",
@@ -40,7 +40,19 @@
     {
       "id": "escape.the-rising-water",
       "name": "The rising water",
-      "method": "Water",
+      "method": "Rooms that break",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/escape/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "escape.the-swamp-over-the-temple",
+      "name": "The swamp over the temple",
+      "method": "Rooms that break",
       "state": "stand-in",
       "madeOf": {
         "by": "stand-in",

@@ -33,12 +33,23 @@ export interface HandsBuild {
   wordsBesideM: number;
   wordsLineGapM: number;
   wordsFarSeconds: number;
+  wordsNearLeastM: number;
+  wordsMoveMps: number;
+  /** The files of the built hands, each a path under the folder the site is served from. */
+  models: { handRight: string; handLeft: string };
+  /** How far a hand is shut on a thing of each kind, 0 (open) to 1 (shut round a grip). */
+  gripCurl01: { blade: number; light: number; plain: number };
+  /** The files of the built things the hands hold, each a path under the folder the site is served from: the blade on its grip, its sheath, the light. */
+  toolModels: { blade: string; sheath: string; light: string };
 }
 
-const NUMBERS = ['reachM', 'stowReachM', 'postHookBelowTopM', 'postHookOutM', 'bladeInPostM', 'swingMinSpeedMps', 'lanternUpBelowEyesM', 'wordsAboveM', 'wordsBesideM', 'wordsLineGapM', 'wordsFarSeconds'] as const;
+const NUMBERS = ['reachM', 'stowReachM', 'postHookBelowTopM', 'postHookOutM', 'bladeInPostM', 'swingMinSpeedMps', 'lanternUpBelowEyesM', 'wordsAboveM', 'wordsBesideM', 'wordsLineGapM', 'wordsFarSeconds', 'wordsNearLeastM', 'wordsMoveMps'] as const;
 const SIZES = ['handSizeM', 'macheteBladeM', 'macheteGripM', 'lanternBodyM', 'sheathM', 'beltHookM', 'postHookM'] as const;
 const PLACES = ['sheathAtM', 'beltHookAtM'] as const;
 const THINGS = ['bladeThing', 'lightThing'] as const;
+const MODELS = ['handRight', 'handLeft'] as const;
+const KINDS = ['blade', 'light', 'plain'] as const;
+const TOOL_MODELS = ['blade', 'sheath', 'light'] as const;
 
 const cache = new WeakMap<object, HandsBuild>();
 
@@ -60,6 +71,12 @@ export function buildOf(world: Pick<World, 'sources'>): HandsBuild {
   for (const key of THINGS) if (!(typeof from[key] === 'string' && Object.hasOwn(config.hands.items, from[key] as string))) wrong.push(key);
   const foundAt = from.foundAt;
   if (foundAt === null || typeof foundAt !== 'object' || !Object.entries(foundAt as object).every(([id, how]) => Object.hasOwn(config.hands.items, id) && (how === 'top' || how === 'hook'))) wrong.push('foundAt');
+  const models = from.models as Record<string, unknown> | null | undefined;
+  if (models === null || typeof models !== 'object' || !MODELS.every((key) => typeof models[key] === 'string' && (models[key] as string).length > 0)) wrong.push('models');
+  const curl = from.gripCurl01 as Record<string, unknown> | null | undefined;
+  if (curl === null || typeof curl !== 'object' || !KINDS.every((key) => number(curl[key]) && (curl[key] as number) >= 0 && (curl[key] as number) <= 1)) wrong.push('gripCurl01');
+  const toolModels = from.toolModels as Record<string, unknown> | null | undefined;
+  if (toolModels === null || typeof toolModels !== 'object' || !TOOL_MODELS.every((key) => typeof toolModels[key] === 'string' && (toolModels[key] as string).length > 0)) wrong.push('toolModels');
   if (wrong.length) throw new Error(`The hands: \`hands.build\` of config/showcase.json does not hold ${wrong.map((k) => `\`${k}\``).join(', ')} as the hands read ${wrong.length === 1 ? 'it' : 'them'}.`);
   const build = from as unknown as HandsBuild;
   cache.set(config, build);

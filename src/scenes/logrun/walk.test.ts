@@ -3,13 +3,13 @@
 // sill of the log run to the boat and away. The walker's feet go by the move asked of the walk, his hands by inputs
 // made by code and never further from his shoulder than a step is long; a tool comes into its hand where it rides.
 // Every act on a thing is written down with the system that reported it: each once, by its one reporter (the
-// ruling of 2:43 AM MT), with the hands' own shapes. Three things it does not walk, and says so: the fight with
+// ruling of 2:43 AM MT), with the hands' own shapes. Two things it does not walk, and says so: the fight with
 // the spider is the creatures' (the table is stepped over it by the outline of the route); the round door is the
-// gate's (he goes by the gate's own points, and the gate reports the gap); and beyond the outline he puts the
-// light back where it rides before the rings, since a hand must be free to close on one.
+// gate's (he goes by the gate's own points, and the gate reports the gap). He puts the light back where it rides
+// before the rings, since a hand must be free to close on one, as the outline has it.
 import { describe, expect, it } from 'vitest';
 import type { HandName, Shape, System, TickContext, TickInputs, World, WorldState } from '../../walk/contract.ts';
-import { bottomOf, headingOf, topOf, turned } from '../../walk/geometry.ts';
+import { bottomOf, facing, headingOf, topOf, turned } from '../../walk/geometry.ts';
 import { Stream } from '../../core/random.ts';
 import { makeWorld, stepState, stillInputs } from '../../walk/state.ts';
 import { actsFrom, startWalk, step as tableStep } from '../../walk/step.ts';
@@ -25,9 +25,18 @@ import * as flooded from '../flooded/system.ts';
 import * as heart from '../heart/system.ts';
 import * as roots from '../roots/system.ts';
 import * as sideroom from '../sideroom/system.ts';
-import { areaOf, boundsOf, statesOf } from './blockout.ts';
+import { areaOf, boundsOf, farBuild, statesOf } from './blockout.ts';
 import { withHandAt } from './checks.ts';
 import * as logrun from './system.ts';
+import { BY_WALKER } from './words.ts';
+
+/**
+ * The acts of the walk by the table's own words, each named once: the walk below tells them in the route's order,
+ * and an act the table does not have where he stands is a fault of the walk (`act`), so a word that is not the
+ * table's cannot pass.
+ */
+const VERB = { cut: 'cut', light: 'light', read: 'read', take: 'take', hold: 'hold', stow: 'stow' } as const;
+const THING = { rope: 'rope', roots: 'roots', murals: 'murals', thinRoots: 'thin roots', webs: 'webs', journal: 'journal', idol: 'idol' } as const;
 
 interface Folder { UNIT: string; reach: ReachOf<never> }
 const folders = [logrun, roots, flooded, sideroom, heart] as unknown as Folder[];
@@ -46,7 +55,7 @@ function spied(systems: readonly System[], log: Said[]): System[] {
 const cfg = sources.config;
 const handsBuild = (cfg.hands as unknown as { build: { swingMinSpeedMps: number; lanternUpBelowEyesM: number; reachM: number; bladeThing: string; lightThing: string; sheathAtM: number[] } }).build;
 /** An arm: a hand is never further from the shoulder (a point below the eyes) than a step is long. */
-const ARM = cfg.walk.stepLengthM as number;
+const ARM = farBuild(sources).armStepLengths * (cfg.walk.stepLengthM as number);
 const turnTo = (from: number, to: number): number => ((((to - from) % 360) + 540) % 360) - 180;
 
 /** The point of a shape nearest to a point, kept a little inside its faces. */
@@ -66,7 +75,7 @@ function nearestIn(shape: Shape, p: readonly number[], inM: number): number[] {
   return [shape.centre[0] + wx, y, shape.centre[2] + wz];
 }
 
-export interface Walked { faults: string[]; trail: string[]; heard: { act: string; by: string }[]; setBacks: number; ticks: number; notes: string[] }
+export interface Walked { faults: string[]; trail: string[]; heard: { act: string; by: string }[]; setBacks: number; ticks: number; notes: string[]; jumped: string[]; openTicks: number; shutTicks: number }
 
 /** The one walk. `systems`: the world's systems (a broken copy hands in others). */
 export function walkTheFarHalf(systems: readonly System[], say: (line: string) => void = () => undefined, haltOnFault = false): Walked {
@@ -74,11 +83,20 @@ export function walkTheFarHalf(systems: readonly System[], say: (line: string) =
   const HALT = new Error('halt');
   const check = (): void => { if (haltOnFault && faults.length > 0) throw HALT; };
   const notes: string[] = [];
+  /** The rows of the table that are stepped and not walked: the fight, which is the creatures' to walk. */
+  const jumped: string[] = [];
   const log: Said[] = [];
   const w: World = makeWorld(sources, spied(systems, log));
   const first = statesOf(w.table, sources, logrun.UNIT)[0].id;
   let s: WorldState = stateIn(logrun.UNIT, tableIn(first), w);
   const REST = stillInputs(w);
+  /** The water of the way out as the escape's slot has it, and the most a room's water rises in a tick. */
+  const wetOf = (state: WorldState): escape.EscapeSlot => state.slots[escape.UNIT] as escape.EscapeSlot;
+  /** How the gate's door stands when nothing is seen through it any more (src/scenes/gate/system.ts, DoorState). */
+  const SHUT_FOR_GOOD: gate.DoorState['stands'] = 'shut for good';
+  const mostRise = Math.max(...escape.roomsOf(w).map((room) => room.riseMps)) * w.tickSeconds;
+  /** The most the one sheet moves in a tick anywhere: the fastest tick of its eased climb to a room's floor (the lead's ruling of 11:18 AM MT). */
+  const mostClimb = escape.EASE_PEAK * (sources.config.units as unknown as Record<string, { build: { sheetClimbMps: number } }>)[escape.UNIT].build.sheetClimbMps * w.tickSeconds;
   const grip: Record<HandName, boolean> = { main: false, other: false };
   /** Where a hand is asked to be: a point of the world, a point of the rig's frame, or at rest. */
   const abs: Partial<Record<HandName, number[]>> = {};
@@ -87,6 +105,10 @@ export function walkTheFarHalf(systems: readonly System[], say: (line: string) =
   const trail: string[] = [];
   const heard: { act: string; by: string }[] = [];
   let setBacks = 0;
+  // The sheet at the round door (the lead's ruling of Dec 3, 2026, 11:58 AM MT): the states in which he is through the
+  // gap, the height the sheet last stood at inside, and the ticks counted with the door open and with it shut for good.
+  const outside = gate.shutRows(w).shut;
+  let [stoodInside, openTicks, shutTicks] = [NaN, 0, 0];
   const eyes = (): number[] => [...s.walker.head.p];
   /** An act that changes no state (a row of the table's free acts: a hand drawn through the water on its way to a ring) is no fault beside another. */
   const changesNone = (i: Input): boolean => w.table.free.some((r) => r.verb === i.verb && r.thing === i.thing);
@@ -113,8 +135,38 @@ export function walkTheFarHalf(systems: readonly System[], say: (line: string) =
       inputs = { ...inputs, hands: { ...inputs.hands, [h]: { ...inputs.hands[h], p: [...cur[h]] } } };
     }
     inputs = { ...inputs, grip: { ...grip } };
+    const [wasWet, wasFeet] = [wetOf(s), s.walker.feet[1]];
     const stepped = stepState(w, s, inputs);
     s = stepped.state;
+    // The water of the way out as he walks it (the lead's rulings of Dec 3, 2026, 10:04 and 11:18 AM MT): it never
+    // falls; the one sheet moves at once nowhere, by no more in a tick than the fastest tick of its climb; and no
+    // sheet stands over his feet at once: it is never deeper there in one tick than it was, by more than his feet
+    // went down and a tick of the fastest room's rise. A set-back starts the room's water again and is counted apart.
+    const nowWet = wetOf(s);
+    if (wasWet.water >= 0 && nowWet.water >= 0 && !stepped.events.some((e) => e.kind === 'setBack')) {
+      if (nowWet.surfaceYM < wasWet.surfaceYM - 1e-12) faults.push(`tick ${s.tick}, ${s.walker.table.at}: the water of the way out falls from ${wasWet.surfaceYM.toFixed(3)} to ${nowWet.surfaceYM.toFixed(3)}`);
+      if (nowWet.surfaceYM > wasWet.surfaceYM + mostClimb + 1e-9) faults.push(`tick ${s.tick}, ${s.walker.table.at}: the sheet of the way out moves at once, from ${wasWet.surfaceYM.toFixed(3)} to ${nowWet.surfaceYM.toFixed(3)}`);
+      const [was, is] = [Math.max(0, wasWet.surfaceYM - wasFeet), nowWet.surfaceYM - s.walker.feet[1]];
+      if (is > was + Math.max(0, wasFeet - s.walker.feet[1]) + mostRise + 1e-9) faults.push(`tick ${s.tick}, ${s.walker.table.at}: the water stands ${is.toFixed(3)} m over his feet at once, and stood ${was.toFixed(3)} m over them a tick before`);
+    }
+    // Once he is through the gap of the round door the sheet stays drawn as it stood, neither falling nor stepping,
+    // for as long as the door still stands open; when the door is shut for good it is drawn no more (the escape
+    // reads the door a tick late, so the first such tick is let be). And he does not wade outside the door.
+    if (outside.has(s.walker.table.at)) {
+      const door = gate.doorState(s.slots[gate.UNIT] as gate.GateSlot, w).stands;
+      const sheet = escape.waterOf(nowWet, w);
+      if (door !== SHUT_FOR_GOOD) {
+        openTicks += 1;
+        // The tick of the squeeze itself is the last in which the sheet rises, by no more than a tick of its rise.
+        if (openTicks === 1 && nowWet.surfaceYM >= stoodInside && nowWet.surfaceYM <= stoodInside + mostRise) stoodInside = nowWet.surfaceYM;
+        if (sheet.length !== 1) faults.push(`tick ${s.tick}, ${s.walker.table.at}: he is through the gap, the round door stands open (${door}), and the sheet of the way out is drawn no more`);
+        else if (nowWet.surfaceYM !== stoodInside) faults.push(`tick ${s.tick}, ${s.walker.table.at}: he is through the gap, the round door stands open (${door}), and the sheet moved from ${stoodInside} to ${nowWet.surfaceYM}`);
+      } else {
+        shutTicks += 1;
+        if (shutTicks > 1 && sheet.length > 0) faults.push(`tick ${s.tick}, ${s.walker.table.at}: the round door is shut for good and the sheet of the way out is still drawn`);
+      }
+      if (s.walker.waterYM !== null) faults.push(`tick ${s.tick}, ${s.walker.table.at}: he is through the gap and stands in water`);
+    } else if (nowWet.water >= 0) stoodInside = nowWet.surfaceYM;
     for (const e of stepped.events) {
       // The trail is the way through the table's states: an act that changes none (a row of the free acts) is not on it.
       if (e.kind === 'table' && e.act !== undefined && !w.table.free.some((r) => r.id === e.act) && trail[trail.length - 1] !== e.act) trail.push(e.act);
@@ -126,7 +178,7 @@ export function walkTheFarHalf(systems: readonly System[], say: (line: string) =
   const still = (ticks: number): void => { for (let i = 0; i < ticks; i += 1) step(); };
 
   /** The feet go toward a point of the plan until they are near it; false if they do not come there. */
-  const go = (p: readonly number[], o: { run?: boolean; nearM?: number; maxTicks?: number; until?: () => boolean } = {}): boolean => {
+  const go = (p: readonly number[], o: { run?: boolean; nearM?: number; maxTicks?: number; until?: () => boolean; turning?: boolean } = {}): boolean => {
     const nearM = o.nearM ?? 0.05;
     for (let i = 0; i < (o.maxTicks ?? 3000); i += 1) {
       if (o.until?.()) return true;
@@ -137,7 +189,14 @@ export function walkTheFarHalf(systems: readonly System[], say: (line: string) =
       // He turns at the speed of the smooth turn, and walks once he faces the way.
       const turn = turnTo(s.walker.rig.yawDeg, headingOf(dx, dz));
       const most = cfg.walk.turn.smoothDegreesPerSecond * w.tickSeconds;
-      if (Math.abs(turn) > most) step(undefined, Math.sign(turn) * most);
+      // `turning`: he does not stand to turn. He goes straight for the point by the move asked of the walk, forward and
+      // to the side as he then faces, while the rig comes round at the same speed of the smooth turn.
+      if (Math.abs(turn) > most && o.turning) {
+        const yaw = s.walker.rig.yawDeg + Math.sign(turn) * most;
+        const [[fx, fz], [rx, rz]] = [facing(yaw), turned(1, 0, yaw)];
+        const share = Math.min(1, far / speed);
+        step({ forward: ((dx * fx + dz * fz) / far) * share, right: ((dx * rx + dz * rz) / far) * share, run: o.run === true }, Math.sign(turn) * most);
+      } else if (Math.abs(turn) > most) step(undefined, Math.sign(turn) * most);
       else step({ forward: Math.min(1, far / speed), right: 0, run: o.run === true }, turn);
     }
     return false;
@@ -171,8 +230,8 @@ export function walkTheFarHalf(systems: readonly System[], say: (line: string) =
     if ((holding(handsOf(s))[hand] === tool) !== close) faults.push(`${verb} ${tool}: the ${hand} hand ${close ? 'does not hold' : 'still holds'} it`);
     check();
   };
-  const hold = (tool: string): void => atRide(tool, 'hold', true);
-  const stow = (tool: string): void => atRide(tool, 'stow', false);
+  const hold = (tool: string): void => atRide(tool, VERB.hold, true);
+  const stow = (tool: string): void => atRide(tool, VERB.stow, false);
 
   /** An act on a thing of the folder the walker stands in, done by the hands with their own shapes. */
   const act = (verb: string, thing: string, o: { stay?: boolean } = {}): void => {
@@ -267,7 +326,7 @@ export function walkTheFarHalf(systems: readonly System[], say: (line: string) =
   // THE LOG RUN. The tools come into the hands at the sill; the first rope is cut from there.
   hold(handsBuild.bladeThing);
   hold(handsBuild.lightThing);
-  act('cut', 'rope');
+  act(VERB.cut, THING.rope);
   say(`after the rope: ${s.walker.table.at} ${JSON.stringify(s.walker.feet)} trail ${trail.join(' | ')}`);
   // The log whose rope was cut lies dead on the axis; the two others swing and wait for nobody. He goes by the
   // lane beside them, and looks ahead: a go that a log would end is not taken, and he waits a tick instead.
@@ -310,19 +369,18 @@ export function walkTheFarHalf(systems: readonly System[], say: (line: string) =
   goOr(rootsPath[0], { until: () => folderOf(s.walker.table.at)?.UNIT === roots.UNIT });
   say(`in the roots: ${where()} trail ${trail.join(' | ')}`);
   // THE HALL OF ROOTS.
-  act('cut', 'roots');
-  act('light', 'murals');
+  act(VERB.cut, THING.roots);
+  act(VERB.light, THING.murals);
   say(`after the murals: ${where()} trail ${trail.slice(-3).join(' | ')}`);
-  goOr(rootsPath[2], { until: () => actsFrom(w.table, s.walker.table.at).some((r) => r.verb === 'cut' && r.thing === 'thin roots') });
-  act('cut', 'thin roots');
+  goOr(rootsPath[2], { until: () => actsFrom(w.table, s.walker.table.at).some((r) => r.verb === VERB.cut && r.thing === THING.thinRoots) });
+  act(VERB.cut, THING.thinRoots);
   say(`after the thin roots: ${where()} trail ${trail.slice(-3).join(' | ')}`);
-  goOr(rootsPath[3], { until: () => actsFrom(w.table, s.walker.table.at).some((r) => r.verb === 'cut' && r.thing === 'webs') });
-  act('cut', 'webs');
+  goOr(rootsPath[3], { until: () => actsFrom(w.table, s.walker.table.at).some((r) => r.verb === VERB.cut && r.thing === THING.webs) });
+  act(VERB.cut, THING.webs);
   say(`after the webs: ${where()} trail ${trail.slice(-3).join(' | ')}`);
   // THE FIGHT IS THE CREATURES' (the ruling of 2:43 AM MT: `hit spider` and `light spider` are theirs, and their own
   // test walks it). Here the table is stepped by the outline of the route until the creature is down, the tools as
   // they are in the hands; every system but the hands' takes its slot from that table, and the walker stands where he is.
-  const jumped: string[] = [];
   {
     const inputs = outlineOf(w.table);
     let t = startWalk(w.table, SEED).walker;
@@ -366,25 +424,26 @@ export function walkTheFarHalf(systems: readonly System[], say: (line: string) =
   });
   // THE SIDE ROOM, and back.
   const sidePath = pathOf(sideroom.UNIT);
-  const journal = (): boolean => actsFrom(w.table, s.walker.table.at).some((r) => r.verb === 'read');
+  const journal = (): boolean => actsFrom(w.table, s.walker.table.at).some((r) => r.verb === VERB.read);
   const sideWalked: number[][] = [[...s.walker.feet]];
   for (const p of sidePath) { if (unitNow() === sideroom.UNIT && sideWalked.length > 2) break; goOr(p); sideWalked.push([...p]); }
   say(`in the side room: ${where()} trail ${trail.slice(-3).join(' | ')}`);
-  if (journal()) act('read', 'journal'); else faults.push(`${s.walker.table.at}: the journal cannot be read here`);
+  if (journal()) act(VERB.read, THING.journal); else faults.push(`${s.walker.table.at}: the journal cannot be read here`);
   along([...sideWalked].reverse(), () => unitNow() === flooded.UNIT);
   say(`back in the flooded room: ${where()} trail ${trail.slice(-3).join(' | ')}`);
   // THE HEART.
   const heartPath = pathOf(heart.UNIT);
   along(floodedPath.slice(stopAt));
-  along(heartPath, () => actsFrom(w.table, s.walker.table.at).some((r) => r.verb === 'cut'));
+  along(heartPath, () => actsFrom(w.table, s.walker.table.at).some((r) => r.verb === VERB.cut));
   say(`in the heart: ${where()} trail ${trail.slice(-3).join(' | ')}`);
-  act('cut', 'roots');
+  act(VERB.cut, THING.roots);
   stow(handsBuild.bladeThing);
-  act('take', 'idol');
+  act(VERB.take, THING.idol);
   say(`with the idol: ${where()} trail ${trail.slice(-3).join(' | ')} tools ${JSON.stringify(s.walker.table.tools)}`);
   // THE ESCAPE. He runs the layout's way out, the idol in his hand and both tools where they ride.
   const way = escape.wayOut(sources);
-  const run = { run: true, nearM: body / 2 };
+  // He does not stand to turn on the way out: the water of a room rises while he waits, at the altar too (the lead's ruling of 9:00 AM MT).
+  const run = { run: true, nearM: body / 2, turning: true };
   const room = boundsOf(areaOf(sources, logrun.UNIT));
   const inRoom = (p: readonly number[]): boolean => p[0] >= room.min[0] && p[0] <= room.max[0] && p[2] >= room.min[2] && p[2] <= room.max[2];
   const firstIn = way.findIndex(inRoom);
@@ -419,11 +478,11 @@ export function walkTheFarHalf(systems: readonly System[], say: (line: string) =
   say(`away: ${where()} trail ${trail.slice(-3).join(' | ')} setBacks ${setBacks}`);
   void [rel];
   } catch (e) { if (e !== HALT) throw e; }
-  return { faults, trail, heard, setBacks, ticks: s.tick, notes };
+  return { faults, trail, heard, setBacks, ticks: s.tick, notes, jumped, openTicks, shutTicks };
 }
 
 /** What the outline of the route does from the first state of the far half on: the acts of the table, and the acts on a thing with the one who reports each. */
-function outlined(): { trail: string[]; heard: string[] } {
+function outlined(): { trail: string[]; heard: string[]; hits: string[]; onThing: string } {
   const table = makeWorld(sources, gatherSystems()).table;
   const first = statesOf(table, sources, logrun.UNIT)[0].id;
   const rows = new Map(table.areas.flatMap((a) => a.acts).map((r) => [r.id, r]));
@@ -446,9 +505,20 @@ function outlined(): { trail: string[]; heard: string[] } {
     walker = r.walker;
     if (walker.at === first) far = true;
   }
-  return { trail, heard };
+  const walked = [...rows.values()].filter((r) => trail.includes(r.id));
+  return { trail, heard, hits: walked.filter((r) => r.hits !== undefined).map((r) => r.id), onThing: walked.find((r) => r.thing !== undefined && r.hits === undefined)!.id };
 }
 const gateRow = gate.shutRows(makeWorld(sources, gatherSystems())).through.id;
+
+/**
+ * The faults of what the walk steps in the table and does not walk: only the fight may be stepped so, which is the
+ * creatures' to walk: the hits on a creature, and the rows on no thing between them. An act on a thing that a
+ * folder reports must be walked.
+ */
+function jumpedFaults(jumped: readonly string[]): string[] {
+  const rows = new Map(makeWorld(sources, gatherSystems()).table.areas.flatMap((a) => a.acts).map((r) => [r.id, r]));
+  return jumped.flatMap((id) => { const row = rows.get(id); return !row ? [`${id}: no row of the table`] : row.thing !== undefined && row.hits === undefined ? [`${id}: an act on a thing was stepped in the table and not walked`] : []; });
+}
 
 /** A system that reports each of its acts `times` times. */
 const telling = (system: System, times: number): System => ({
@@ -469,18 +539,56 @@ describe('the far half, walked in one walk with the hands of src/hands/', () => 
     const want = outlined();
     expect(got.faults).toEqual([]);
     expect(got.setBacks).toBe(0);
+    // The round door stood open behind him for some ticks, and was shut for good for some: both were looked at.
+    expect(got.openTicks).toBeGreaterThan(0);
+    expect(got.shutTicks).toBeGreaterThan(1);
     expect(got.trail).toEqual(want.trail);
-    // Beyond the outline he puts the light back where it rides, once, before the rings: a hand must be free to close on a ring.
+    // What is heard is the outline whole. He puts the light back where it rides, once, before the rings (a hand must be
+    // free to close on a ring), and the outline carries that act (the lead's rulings of 9:00 and 9:26 AM MT).
     const heard = got.heard.map((h) => `${h.act} by ${h.by}`);
     const freed = `stow ${handsBuild.lightThing} by ${HANDS}`;
     expect(heard.filter((x) => x === freed)).toHaveLength(1);
-    expect(heard.filter((x) => x !== freed)).toEqual(want.heard);
+    expect(heard).toEqual(want.heard);
+    // What is stepped in the table and not walked is the fight alone, the creatures' to walk: some hit, and no act on a thing of a folder.
+    expect(got.jumped.some((id) => want.hits.includes(id))).toBe(true);
+    expect(jumpedFaults(got.jumped)).toEqual([]);
+    // A broken copy: a walk that steps over an act of a folder on a thing, and one that names a row the table lacks.
+    expect(jumpedFaults([...got.jumped, want.onThing])).not.toEqual([]);
+    expect(jumpedFaults([...got.jumped, `${want.onThing}?`])).not.toEqual([]);
   });
 
   it('finds a fault at once on a broken copy: a folder that reports its act twice, one that reports none, and hands that report none', { timeout: 300000 }, () => {
     expect(broken(logrun.UNIT, 2).faults.join('\n')).toMatch(/reported 2 times/);
     expect(broken(logrun.UNIT, 0).faults.join('\n')).toMatch(/reported 0 times/);
     expect(broken(HANDS, 0).faults.join('\n')).toMatch(/reported 0 times/);
+  });
+
+  it('finds a fault on a broken copy of the water: an escape whose water stands at a room\'s own height at once when he comes into it, as the blockout had it, and one whose sheet is at the room\'s floor at once, as it stood before the ruling of 11:18', { timeout: 900000 }, () => {
+    const rooms = escape.roomsOf(makeWorld(sources, gatherSystems()));
+    const atOnce = (x: System): System => ({ ...x, step: (slot: unknown, tick: TickContext) => {
+      const [was, next] = [slot as escape.EscapeSlot, x.step(slot, tick) as escape.EscapeSlot];
+      return next.water >= 0 && next.water !== was.water ? { ...next, surfaceYM: rooms[next.water].fromYM } : next;
+    } });
+    const got = walkTheFarHalf(gatherSystems().map((x) => (x.name === escape.UNIT ? atOnce(x) : x)));
+    expect(got.faults.join('\n')).toMatch(/over his feet at once/);
+    const atFloor = (x: System): System => ({ ...x, step: (slot: unknown, tick: TickContext) => {
+      const [was, next] = [slot as escape.EscapeSlot, x.step(slot, tick) as escape.EscapeSlot];
+      return next.water >= 0 && next.water !== was.water ? { ...next, surfaceYM: Math.max(next.surfaceYM, Math.min(rooms[next.water].floorYM, rooms[next.water].fromYM)) } : next;
+    } });
+    expect(walkTheFarHalf(gatherSystems().map((x) => (x.name === escape.UNIT ? atFloor(x) : x))).faults.join('\n')).toMatch(/the sheet of the way out moves at once/);
+  });
+
+  it('finds a fault on a broken copy of the sheet at the round door: an escape whose sheet is gone at the tick he is through the gap, as it stood before the ruling of 11:58, and one whose sheet stays when the door is shut for good', { timeout: 900000 }, () => {
+    const gone = (x: System): System => ({ ...x, step: (slot: unknown, tick: TickContext) => {
+      const next = x.step(slot, tick) as escape.EscapeSlot;
+      return next.kept ? { ...next, kept: false, water: -1, surfaceYM: 0 } : next;
+    } });
+    expect(walkTheFarHalf(gatherSystems().map((x) => (x.name === escape.UNIT ? gone(x) : x))).faults.join('\n')).toMatch(/the round door stands open \([a-z ]+\), and the sheet of the way out is drawn no more/);
+    const stays = (x: System): System => ({ ...x, step: (slot: unknown, tick: TickContext) => {
+      const [was, next] = [slot as escape.EscapeSlot, x.step(slot, tick) as escape.EscapeSlot];
+      return was.kept && !next.kept && next.water < 0 ? { ...next, kept: true, water: was.water, surfaceYM: was.surfaceYM } : next;
+    } });
+    expect(walkTheFarHalf(gatherSystems().map((x) => (x.name === escape.UNIT ? stays(x) : x))).faults.join('\n')).toMatch(/shut for good and the sheet of the way out is still drawn/);
   });
 
   it('takes an act that changes no state, reported by another system beside the hands\' act, for no fault; and finds one at once on a broken copy: an act that changes a state reported so', { timeout: 900000 }, () => {
@@ -494,7 +602,7 @@ describe('the far half, walked in one walk with the hands of src/hands/', () => 
     expect(got.setBacks).toBe(0);
     expect(got.trail).toEqual(outlined().trail);
     // The last act of the far half on a thing that leads from one state to another, reported at every tick by a folder that is not its reporter.
-    const moving = table.areas.flatMap((a) => a.acts).filter((r) => r.by === 'walker' && r.thing !== undefined && r.to !== r.from && r.from.startsWith(`${escape.UNIT}.`));
+    const moving = table.areas.flatMap((a) => a.acts).filter((r) => r.by === BY_WALKER && r.thing !== undefined && r.to !== r.from && r.from.startsWith(`${escape.UNIT}.`));
     const last = moving[moving.length - 1];
     expect(last).toBeDefined();
     expect(beside(flooded.UNIT, { verb: last.verb, thing: last.thing }, true).faults.join('\n')).toMatch(new RegExp(`${flooded.UNIT} also reported ${last.verb} ${last.thing}`));

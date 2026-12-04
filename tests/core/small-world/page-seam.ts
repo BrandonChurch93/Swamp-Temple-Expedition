@@ -1,12 +1,14 @@
 // The small world on the page, in the test build of the site only (tests/core/light-page/vite.config.ts):
 // it stands where src/main.ts asks src/capture/walked.ts for the seam to the one state. The state is the
 // walk's own, made and stepped by src/walk/; only the system, its drawing and the layout are the tests'.
-import { sources } from 'virtual:showcase-world';
+import { sources, viewCameras } from 'virtual:showcase-world';
 import type { PageConfig } from '../../../src/core/page-config.ts';
 import type { FolderDrawing } from '../../../src/core/draw.ts';
 import { seamFrom } from '../../../src/capture/walked.ts';
 import type { WorldSeam } from '../../../src/capture/world.ts';
-import { RIG_WORD, SMALL_RIG, smallRig, smallWorld } from './small-world.ts';
+import { viewCameras as readViews } from '../../../src/build/view-cameras.ts';
+import { MODEL_WORD, RIG_WORD, SMALL_MODEL, SMALL_RIG, VIEW_CAMERAS, VIEW_STATE, smallModel, smallRig, smallWorld } from './small-world.ts';
+import { LOOK_WORD, smallLookOf } from './small-look.ts';
 import { smallSources, smallSystem } from './system.ts';
 
 /** A mark by which a test tells that the built site holds this file. */
@@ -26,8 +28,20 @@ export async function loadWorld(config: PageConfig): Promise<WorldSeam | null> {
     : undefined;
   const drawings = none ? [] : [smallWorld(Object.keys(config.units)[0], reading) as FolderDrawing];
   // `rig` in the address adds the small rig. `rig=told` hands its slot to the seam as a rig that moves by itself,
-  // as the site does for a creature's folder; any other word draws it as a thing like any other.
+  // as the site does for a creature's folder; any other word draws it as a thing like any other. `rig=model` adds
+  // no small rig and hands the seam the slot of the built model as such a rig: a rig's part may be a built model.
   const rig = address.get(RIG_WORD.key);
-  if (rig !== null && !none) drawings.push(smallRig(Object.keys(config.units)[0]) as FolderDrawing);
-  return seamFrom(smallSources(sources), [smallSystem(sources.cues[0].id)], drawings, config, rig === RIG_WORD.told ? [SMALL_RIG.slot] : []);
+  if (rig !== null && rig !== RIG_WORD.model && !none) drawings.push(smallRig(Object.keys(config.units)[0]) as FolderDrawing);
+  // `model` in the address adds a built model by its file, and `far` and `dome` name the light groups it stands under.
+  const model = address.get(MODEL_WORD.key);
+  if (model !== null && !none) drawings.push(smallModel(Object.keys(config.units)[0], model, address.get(MODEL_WORD.piece), address.get(MODEL_WORD.node), address.get(MODEL_WORD.bones)) as FolderDrawing);
+  // The small look stands where a model does or a word of its own asks for it; the seam has none otherwise, as the repo has none before src/world/ hands one in.
+  const look = model !== null || Object.values(LOOK_WORD).some((word) => address.has(word)) ? smallLookOf(address) : null;
+  // `cameras` hands the seam the cameras of the judged views, and `state` the state of one view, read as the build reads the config's.
+  const stated = address.get(VIEW_STATE);
+  const [view, preset, tick] = stated === null ? [] : stated.split(':');
+  const { states, statesWithout } = readViews(stated === null ? {} : { views: { [view]: { state: { preset, tick: Number(tick) } } } }, null);
+  const { cameras, without } = address.has(VIEW_CAMERAS) ? viewCameras : { cameras: {}, without: {} };
+  const views = address.has(VIEW_CAMERAS) || stated !== null ? { cameras, without, states, statesWithout } : null;
+  return seamFrom(smallSources(sources), [smallSystem(sources.cues[0].id)], drawings, config, rig === RIG_WORD.told ? [SMALL_RIG.slot] : rig === RIG_WORD.model ? [SMALL_MODEL.slot] : [], look, views);
 }

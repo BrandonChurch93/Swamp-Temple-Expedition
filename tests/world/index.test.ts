@@ -1,0 +1,283 @@
+// The hook the page finds the look by (src/world/index.ts, `makeLook`): what it reads of the page's cut of the
+// config, the light it hands in by group, the grade by the area the walker's eyes stand in, the dressing of a
+// built model by the name of its material with the masks of its vertex colour, and what it does with the drawer's
+// own things where the eyes stand inside. Nothing here draws: the passes of the outside are held by the stills.
+import { readFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import * as THREE from 'three';
+import { describe, expect, it } from 'vitest';
+import { readRawConfig } from '../../src/core/config-facts.ts';
+import type { SampleContext } from '../../src/core/renderer.ts';
+import { configPaths } from '../../src/world/config-paths.ts';
+import { areaAt, areasOf, makeLook, sheetsOfThePage, unitTablesOf } from '../../src/world/index.ts';
+import { readLook } from '../../src/world/look.ts';
+import { surfaceMaterial, surfaceNames } from '../../src/world/surfaces.ts';
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
+const config = readRawConfig(root) as unknown as Record<string, unknown> & { seed: number; look: { file: string; lightGroups: string[] }; world: { layout: { path: string } } };
+const read = (path: string) => JSON.parse(readFileSync(resolve(root, path), 'utf8'));
+const layout = read(config.world.layout.path) as { areas: { id: string | number; fog_end_m?: number; bounds: { min: number[]; max: number[] } }[]; sun: Record<string, { direction_to_sun: number[] }> };
+const lookFile = read(config.look.file);
+const look = readLook(lookFile, config.look.lightGroups, layout.areas.map((a) => String(a.id)));
+const facts = { config, layout, inventory: null, lookFile };
+const areas = areasOf(layout);
+const middle = (a: { bounds: { min: readonly number[]; max: readonly number[] } }) => [0, 1, 2].map((i) => (a.bounds.min[i] + a.bounds.max[i]) / 2);
+const outsideArea = areas.find((a) => a.outside)!;
+const insideArea = areas.find((a) => !a.outside && areaAt(areas, middle(a))?.id === a.id)!;
+const eyesAt = (p: number[]) => ({ things: [], eyes: { p: p as [number, number, number], q: [0, 0, 0, 1] as [number, number, number, number] } });
+const [sun, sky] = config.look.lightGroups;
+
+describe('the area a point stands in', () => {
+  it('is the smallest box that holds the point, and none where no box holds it', () => {
+    expect(areas.length).toBe(layout.areas.length);
+    expect(areas.filter((a) => a.outside).map((a) => a.id)).toEqual(layout.areas.filter((a) => typeof a.fog_end_m === 'number').map((a) => String(a.id)));
+    // A small box inside a great one: the small one is where the point stands, whatever the order.
+    const great = { id: 'great', bounds: { min: [0, 0, 0], max: [10, 10, 10] }, outside: false, waterY: null } as const;
+    const small = { id: 'small', bounds: { min: [1, 1, 1], max: [2, 2, 2] }, outside: true, waterY: null } as const;
+    expect(areaAt([great, small], [1.5, 1.5, 1.5])?.id).toBe('small');
+    expect(areaAt([small, great], [1.5, 1.5, 1.5])?.id).toBe('small');
+    expect(areaAt([small, great], [5, 5, 5])?.id).toBe('great');
+    expect(areaAt([small, great], [11, 5, 5])).toBeNull();
+  });
+});
+
+describe('the look\'s hook', () => {
+  it('reads of the config the keys its list names and no other, and says which key a cut lacks', () => {
+    for (const path of configPaths) {
+      const top = path.split('.')[0];
+      const { [top]: _gone, ...rest } = config;
+      expect(() => makeLook({ ...facts, config: rest }), path).toThrow(/of the config|has no key/);
+    }
+    // The cut alone is enough: only what the list names.
+    const cut: Record<string, unknown> = {};
+    for (const path of configPaths) {
+      const keys = path.split('.');
+      let from: unknown = config;
+      let into = cut;
+      keys.forEach((key, i) => {
+        from = (from as Record<string, unknown>)[key];
+        if (i === keys.length - 1) into[key] = from;
+        else into = (into[key] ??= {}) as Record<string, unknown>;
+      });
+    }
+    expect(Object.keys(cut).sort()).toEqual([...new Set(configPaths.map((path) => path.split('.')[0]))].sort());
+    expect(() => makeLook({ ...facts, config: cut })).not.toThrow();
+    expect(() => makeLook({ ...facts, lookFile: null })).toThrow(/look file/);
+  });
+
+  it('reads the table of a unit\'s models from the unit\'s own key where its list names that key, and from no key it does not name', () => {
+    const units = { 'a-unit': { build: { models: 'public/models/a-unit/the-table.json' } }, 'another-unit': { build: { models: 'public/models/another-unit/its-table.json' } } };
+    // Only the paths of the kind `units.<unit>.build.models` that the list names are read.
+    expect(unitTablesOf({ units }, ['seed', 'units.a-unit.build.models', 'units.a-unit.area'])).toEqual(['public/models/a-unit/the-table.json']);
+    expect(unitTablesOf({ units }, ['seed'])).toEqual([]);
+    // A named key the config lacks is said, with its path.
+    expect(() => unitTablesOf({ units: {} }, ['units.a-unit.build.models'])).toThrow(/units\.a-unit\.build\.models/);
+    // With the build's own list: every such path it names is a text in the config.
+    for (const table of unitTablesOf(config)) expect(typeof table).toBe('string');
+  });
+
+  it('binds the makers\' sheets by the page it stands on where no loader is handed in, and none where it stands on no page', async () => {
+    // A test stands on no page: no loader, and a look that is settled at once.
+    expect(sheetsOfThePage()).toBeNull();
+    await expect(makeLook(facts).settled()).resolves.toBeUndefined();
+    // On a page the loader is the page's own, and `makeLook` takes it where none is handed in.
+    const world = globalThis as { location?: unknown };
+    const before = world.location;
+    world.location = { href: 'http://a-page.invalid/the-world/index.html' };
+    try {
+      const loader = sheetsOfThePage();
+      expect(loader).not.toBeNull();
+      expect(typeof loader!.table).toBe('function');
+    } finally {
+      if (before === undefined) delete world.location;
+      else world.location = before;
+    }
+    const source = readFileSync(resolve(root, 'src/world/index.ts'), 'utf8');
+    expect(source.match(/export function makeLook\(facts: LookFactsIn, sheetLoader: SheetLoader \| null = sheetsOfThePage\(\)\): LookOut \{/g)).toHaveLength(1);
+    // The unit's own key names the boardwalk's table, and the look's list of keys holds it.
+    const named = configPaths.filter((path) => /^units\.[^.]+\.build\.models$/.test(path));
+    expect(named.length).toBeGreaterThan(0);
+    expect(unitTablesOf(config)).toEqual(named.map((path) => path.split('.').reduce<unknown>((at, key) => (at as Record<string, unknown>)[key], config)));
+  });
+
+  it('hands in the sun as a far light from where the layout has it and the sky as a dome, with the look file\'s numbers', () => {
+    const lights = makeLook(facts).lights(0, null);
+    expect(Object.keys(lights)).toEqual([sun, sky]);
+    expect(lights[sun]).toEqual({ kind: 'far', to: Object.values(layout.sun)[0].direction_to_sun, colour: look.lightGroups[sun].colour, strength: look.lightGroups[sun].strength });
+    expect(lights[sky]).toEqual({ kind: 'dome', above: look.sky.colour, below: look.sky.groundColour, strength: look.sky.strength });
+  });
+
+  it('gives the grade with the exposure of the area the eyes stand in, and none where they stand inside', () => {
+    const hook = makeLook(facts);
+    expect(hook.grade).toBeUndefined();
+    hook.setPicture(eyesAt(middle(outsideArea)));
+    expect(hook.grade?.exposure).toBe(look.exposure.byArea[outsideArea.id]);
+    expect(hook.grade?.contrast).toBe(look.grade.contrast);
+    hook.setPicture(eyesAt(middle(insideArea)));
+    expect(hook.grade).toBeUndefined();
+  });
+
+  it('draws the drawer\'s own plain pass where the eyes stand inside, and leaves the drawer\'s things as they were', () => {
+    const hook = makeLook(facts);
+    hook.setPicture(eyesAt(middle(insideArea)));
+    const group = new THREE.Scene();
+    const standIn = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshBasicMaterial());
+    standIn.userData.standIn = true;
+    group.add(standIn);
+    const calls: string[] = [];
+    const camera = new THREE.PerspectiveCamera();
+    const renderer = { setRenderTarget: () => calls.push('target'), setClearColor: () => calls.push('colour'), clear: () => calls.push('clear'), render: (s: unknown, c: unknown) => calls.push(s === group && c === camera ? 'render the group' : 'render another') };
+    const ctx = { frame: { renderer }, camera, sceneTarget: null, diagnostic: null, lightGroup: null, accumulate: () => calls.push('accumulate') } as unknown as SampleContext;
+    hook.drawSample(ctx, { group, camera, picture: eyesAt(middle(insideArea)) });
+    expect(calls).toEqual(['target', 'colour', 'clear', 'render the group', 'accumulate']);
+    expect(standIn.visible).toBe(true);
+    expect(group.parent).toBeNull();
+  });
+
+  it('dresses a built model by the name of its material, with its vertex colour as the masks, and fails on a name the look file lacks', () => {
+    const hook = makeLook(facts);
+    const name = surfaceNames(look)[0];
+    const own = new THREE.MeshStandardMaterial({ name });
+    const masked = new THREE.BoxGeometry(1, 1, 1);
+    masked.setAttribute('color', new THREE.BufferAttribute(new Float32Array(masked.getAttribute('position').count * 4), 4));
+    const withMasks = new THREE.Mesh(masked, own);
+    const without = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), own);
+    const model = new THREE.Group().add(withMasks, without);
+    hook.dressModel(null, model);
+    for (const mesh of [withMasks, without]) {
+      const m = mesh.material as THREE.MeshStandardMaterial;
+      expect(m).not.toBe(own);
+      expect(m.name).toBe(name);
+      expect(mesh.castShadow && mesh.receiveShadow).toBe(true);
+    }
+    // The masks are the geometry's, whatever the file's material says of its vertex colour.
+    expect(own.vertexColors).toBe(false);
+    expect((withMasks.material as THREE.Material).vertexColors).toBe(true);
+    expect((without.material as THREE.Material).vertexColors).toBe(false);
+    const stranger = new THREE.Group().add(new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial({ name: 'a surface the look file lacks' })));
+    expect(() => hook.dressModel(null, stranger)).toThrow(/a surface the look file lacks/);
+  });
+});
+
+describe('the masks of a surface', () => {
+  const pass = { uLookWaterY: { value: 0 }, uLookSee: { value: 1 }, uLookOn: { value: 1 }, uLookPlain: { value: 0 } };
+  const material = surfaceMaterial(surfaceNames(look)[0], look, { seed: config.seed, waterY: 0, pass }, 'up');
+  const shader = { uniforms: {} as Record<string, { value: THREE.Vector4 }>, vertexShader: THREE.ShaderLib.standard.vertexShader, fragmentShader: THREE.ShaderLib.standard.fragmentShader };
+  material.onBeforeCompile(shader as never, null as never);
+
+  it('weigh the moss by the look file\'s number and darken a closed skin by its share', () => {
+    const first = look.surfaces.byName[surfaceNames(look)[0]];
+    expect(shader.uniforms.uSfPatch.value.y).toBe(look.surfaces.mossMask01 * first.mossMaskTimes);
+    // A surface that asks for more of the mask gets that many times the look's one weight, and no other surface does.
+    const more = surfaceNames(look).find((name) => look.surfaces.byName[name].mossMaskTimes !== first.mossMaskTimes);
+    expect(more).toBeDefined();
+    const other = { uniforms: {} as Record<string, { value: THREE.Vector4 }>, vertexShader: THREE.ShaderLib.standard.vertexShader, fragmentShader: THREE.ShaderLib.standard.fragmentShader };
+    surfaceMaterial(more as string, look, { seed: config.seed, waterY: 0, pass }, 'up').onBeforeCompile(other as never, null as never);
+    expect(other.uniforms.uSfPatch.value.y).toBe(look.surfaces.mossMask01 * look.surfaces.byName[more as string].mossMaskTimes);
+    expect(other.uniforms.uSfPatch.value.y).not.toBe(shader.uniforms.uSfPatch.value.y);
+    expect(shader.uniforms.uSfWet.value.w).toBe(look.surfaces.hollowDarken01);
+    // Red adds to the field the moss grows from, by that number.
+    expect(shader.fragmentShader).toMatch(/sfField = [^;]*uSfPatch\.y \* sfMask\.r/);
+  });
+
+  it('read blue as how open the skin is: a mesh without masks is open, and blue 1 leaves the colour as it is', () => {
+    expect(shader.fragmentShader).toMatch(/#ifdef USE_COLOR\s+vec3 sfMask = vColor\.rgb;\s+#else\s+vec3 sfMask = vec3\(0\.0, 0\.0, 1\.0\);/);
+    expect(shader.fragmentShader).toMatch(/mix\(uSfWet\.w, 1\.0, sfMask\.b\)/);
+  });
+
+  it('let the grain and its relief go where a pixel is wider than the grain', () => {
+    expect(shader.fragmentShader).toMatch(/float sfWide = length\(fwidth\(vLookWorld\)\);/);
+    expect(shader.fragmentShader).toMatch(/sfFar = smoothstep\([^;]*sfWide \/ uSfGrain\.y\)/);
+    expect(shader.fragmentShader).toMatch(/sfHm = [^;]*\(1\.0 - smoothstep\([^;]*sfWide \/ uSfGrain\.y\)\)/);
+  });
+
+  it('slide the grain along a plank by the plank alone: a surface without planks is slid by none', () => {
+    // Where the direction of the grain turns over a shape (a head's unwrap, a trunk's round), a slide along it would swirl the grain.
+    expect(shader.fragmentShader).toMatch(/float sfSlide = 0\.0;/);
+    expect(shader.fragmentShader).toMatch(/if \(uSfMore\.x > 0\.0[^{]*\{[^}]*sfSlide = sfPlank \* [0-9.]+;[^}]*\}/);
+    expect(shader.fragmentShader).toMatch(/sfGp = [^;]*sfG \* \(sfAlong \/ uSfGrain\.x \+ sfSlide\);/);
+    expect(shader.fragmentShader).not.toMatch(/sfGp = [^;]*sfPlank/);
+  });
+
+  it('keep the pale tone of the lichen far off, by the share of the look file, where a pixel is wider than a speck', () => {
+    expect((shader.uniforms.uSfLichen.value as THREE.Vector4).w).toBe(look.surfaces.lichenFarShare01);
+    expect(look.surfaces.lichenFarShare01).toBeGreaterThan(0);
+    expect(shader.fragmentShader).toMatch(/sfLichen = mix\(smoothstep\([^;]*, uSfLichen\.w[^;]*, smoothstep\([^;]*sfWide \/ uSfPatch\.z\)\) \* uSfMore\.z;/);
+  });
+
+  it('gather the lichen into blotches by a second, wider field of the look file, near and far alike', () => {
+    const cluster = shader.uniforms.uSfCluster.value as unknown as THREE.Vector2;
+    expect([cluster.x, cluster.y]).toEqual([look.surfaces.lichenClusterM, look.surfaces.lichenCluster01]);
+    // Wider than a speck, or it would gather nothing.
+    expect(look.surfaces.lichenClusterM).toBeGreaterThan(look.surfaces.lichenM);
+    expect(shader.fragmentShader).toMatch(/float sfGather = uSfCluster\.y \* \(2\.0 \* sfFbm\(sfP \/ uSfCluster\.x \+ [0-9.]+\) - [0-9.]+\);/);
+    // The specks' own field is moved by it, and the pale tone far off goes with the same field.
+    expect(shader.fragmentShader).toMatch(/sfLichen = mix\(smoothstep\([0-9.]+, [0-9.]+, sfFbm\(sfP \/ uSfPatch\.z \+ [0-9.]+\) \+ sfGather\), uSfLichen\.w \* clamp\([^;]*sfGather[^;]*\), smoothstep/);
+  });
+
+  it('multiply a colour sheet of the maker by the tint the look file gives the surface, and by nothing else', () => {
+    const name = surfaceNames(look).find((n) => look.surfaces.byName[n].sheetTint.some((t) => t !== 1))!;
+    const tinted = surfaceMaterial(name, look, { seed: config.seed, waterY: 0, pass }, 'up');
+    const got = { uniforms: {} as Record<string, { value: THREE.Vector3 }>, vertexShader: THREE.ShaderLib.standard.vertexShader, fragmentShader: THREE.ShaderLib.standard.fragmentShader };
+    tinted.onBeforeCompile(got as never, null as never);
+    expect(got.uniforms.uSfSheet.value.toArray().slice(0, 3)).toEqual([...look.surfaces.byName[name].sheetTint]);
+    expect(got.fragmentShader).toMatch(/sfAlbedo = texture2D\(map, vMapUv\)\.rgb \* uSfSheet\.rgb;/);
+  });
+
+  it('lay the grain of a carried or bent shape in the shape\'s own space at rest, and of a standing shape in the world', () => {
+    const compiled = (m: THREE.MeshStandardMaterial) => {
+      const got = { uniforms: {}, vertexShader: THREE.ShaderLib.standard.vertexShader, fragmentShader: THREE.ShaderLib.standard.fragmentShader };
+      m.onBeforeCompile(got as never, null as never);
+      return got;
+    };
+    const facts = { seed: config.seed, waterY: 0, pass };
+    const carried = surfaceNames(look).filter((n) => look.surfaces.byName[n].carried01 > 0);
+    const standing = surfaceNames(look).filter((n) => look.surfaces.byName[n].carried01 === 0);
+    expect(carried.length).toBeGreaterThan(0);
+    expect(standing.length).toBeGreaterThan(0);
+    for (const n of carried) {
+      const m = surfaceMaterial(n, look, facts, 'tangent');
+      const got = compiled(m);
+      expect(got.vertexShader, n).toMatch(/vLookOwn = position \* vec3\(length\(modelMatrix\[0\]\.xyz\), length\(modelMatrix\[1\]\.xyz\), length\(modelMatrix\[2\]\.xyz\)\);/);
+      expect(got.vertexShader, n).toMatch(/vLookGrain = normalize\(tangent\.xyz\);/);
+      expect(got.fragmentShader, n).toMatch(/#define LOOK_OWN_SPACE/);
+      expect(m.customProgramCacheKey()).toBe('look-surface-tangent-own');
+    }
+    // A standing shape: by the world. The same surface on a mesh that a skeleton bends: by the shape.
+    const still = surfaceMaterial(standing[0], look, facts, 'tangent');
+    const stillGot = compiled(still);
+    expect(stillGot.vertexShader).not.toMatch(/vLookOwn/);
+    expect(stillGot.vertexShader).toMatch(/vLookGrain = normalize\(mat3\(modelMatrix\) \* tangent\.xyz\);/);
+    expect(stillGot.fragmentShader).not.toMatch(/#define LOOK_OWN_SPACE/);
+    expect(still.customProgramCacheKey()).toBe('look-surface-tangent');
+    const bent = surfaceMaterial(standing[0], look, facts, 'tangent', null, true);
+    expect(compiled(bent).fragmentShader).toMatch(/#define LOOK_OWN_SPACE/);
+    expect(bent.customProgramCacheKey()).toBe('look-surface-tangent-own');
+    // The grain alone goes with the shape: the water line is still found by the place in the world, before the swap.
+    const body = stillGot.fragmentShader;
+    expect(body).toMatch(/#ifdef LOOK_OWN_SPACE\s*(\/\/[^\n]*\n\s*)*sfP = vLookOwn;\s*#endif/);
+    expect(body.indexOf('float sfOverWater = sfP.y - uLookWaterY;')).toBeGreaterThan(0);
+    expect(body.indexOf('float sfOverWater = sfP.y - uLookWaterY;')).toBeLessThan(body.indexOf('sfP = vLookOwn;'));
+  });
+
+  it('let the light of the far face through a thin surface by the share of the look file, the sun only where no shadow lies, and through nothing thick', () => {
+    const thin = surfaceNames(look).filter((n) => look.surfaces.byName[n].through01 > 0);
+    expect(thin.length).toBeGreaterThan(0);
+    for (const n of surfaceNames(look)) {
+      const t = look.surfaces.byName[n].through01;
+      expect(t).toBeGreaterThanOrEqual(0);
+      expect(t).toBeLessThan(1);
+      const m = surfaceMaterial(n, look, { seed: config.seed, waterY: 0, pass }, 'up');
+      const got = { uniforms: {} as Record<string, { value: THREE.Vector4 }>, vertexShader: THREE.ShaderLib.standard.vertexShader, fragmentShader: THREE.ShaderLib.standard.fragmentShader };
+      m.onBeforeCompile(got as never, null as never);
+      expect(got.uniforms.uSfSheet.value.w).toBe(t);
+    }
+    // After the lights of the face itself; nothing where the share is 0; the sun's part under the sun's own shadow.
+    expect(shader.fragmentShader).toMatch(/#include <lights_fragment_end>\s*if \(uSfOn > 0\.5 && uLookPlain < 0\.5 && uSfSheet\.w > 0\.0\) \{/);
+    expect(shader.fragmentShader).toMatch(/vec3 sfBack = -geometryNormal;/);
+    expect(shader.fragmentShader).toMatch(/if \(receiveShadow\) sfLit \*= getShadow\(directionalShadowMap\[0\]/);
+    expect(shader.fragmentShader).toMatch(/reflectedLight\.directDiffuse \+= uSfSheet\.w \* sfLit \* directionalLights\[0\]\.color \* BRDF_Lambert\(material\.diffuseColor\);/);
+    expect(shader.fragmentShader).toMatch(/reflectedLight\.indirectDiffuse \+= uSfSheet\.w \* getIBLIrradiance\(sfBack\)/);
+  });
+});

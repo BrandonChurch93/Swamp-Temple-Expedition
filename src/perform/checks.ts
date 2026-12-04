@@ -9,7 +9,9 @@ import { HANDS } from '../hands/numbers.ts';
 import type { HandsSlot } from '../hands/slot.ts';
 import { apart, less, lengthOf, wrap } from './motion.ts';
 import { buildOf } from './numbers.ts';
-import { clearOf, type Reach } from './performer.ts';
+import { clearOf, speedHereMps, type Reach } from './performer.ts';
+import { reachAt } from '../scenes/reach.ts';
+import { actsFrom } from '../walk/step.ts';
 
 export interface Played { preset: string; seed: number; inputs: readonly TickInputs[] }
 
@@ -73,8 +75,7 @@ export function motionWatch(world: World, most = 20): { see: (was: WorldState, i
     m.feetMps = Math.max(m.feetMps, speed);
     // He presses against a thing where the walk gives his feet less way than his inputs ask (src/walk/state.ts, part 1):
     // the way so lost is added up for as long as it goes on, tick after tick.
-    const gaits = world.sources.config.walk;
-    const askedM = Math.min(1, Math.hypot(inputs.move.forward, inputs.move.right)) * (was.walker.waterYM !== null ? gaits.wadeSpeedMps : inputs.move.run ? gaits.runSpeedMps : gaits.walkSpeedMps) * dt;
+    const askedM = Math.min(1, Math.hypot(inputs.move.forward, inputs.move.right)) * speedHereMps(world, was.walker, inputs.move.run) * dt;
     heldBack = askedM - own * dt > 1 / n.roundTo ? heldBack + askedM - own * dt : 0;
     m.mostHeldBackM = Math.max(m.mostHeldBackM, heldBack);
     if (feetV) {
@@ -158,6 +159,65 @@ export function motionWatch(world: World, most = 20): { see: (was: WorldState, i
   return { see, faults, measures: m };
 }
 
+/**
+ * One touching: a hand within performer.build.clearWorldM of a solid, from its first tick to its last. `tool`: the
+ * act that names it is done with a tool in the hand. `thingWithin`: what that act reaches for lies within the solid
+ * as the world has it, so the hand that takes hold of it is inside the solid by the world's own shapes.
+ */
+export interface Touching { hand: HandName; solid: string; from: number; ticks: number; leastM: number; insideTicks: number; act: string | null; tool: boolean; thingWithin: boolean }
+
+/**
+ * The watch of what the hands touch (the lead's ruling of Dec 3, 2026, 6:38 AM MT): a hand comes within
+ * performer.build.clearWorldM of a solid only where an act of the table has it touch that thing, and it never goes
+ * inside one. A touching is named by its act: the act the table could take at a tick of the touching while the
+ * hand was at what the scene hands in to reach for it. `faults` names each touching no act names; each touching in
+ * an act done with a tool (the tool touches, the hand stays out); and each hand inside a solid, but for the solid
+ * that the thing of its act itself lies within (a ring under the water of the pool, within the pool's solid).
+ * Call `end` after the last tick.
+ */
+export function touchWatch(world: World): { see: (was: WorldState, inputs: TickInputs, state: WorldState) => void; end: () => void; touchings: Touching[]; faults: string[] } {
+  const n = buildOf(world);
+  const touchings: Touching[] = [];
+  const faults: string[] = [];
+  const open = new Map<string, Touching>();
+  const close = (t: Touching): void => {
+    touchings.push(t);
+    if (t.act === null) faults.push(`tick ${t.from}: the ${t.hand} hand is within ${n.clearWorldM} m of \`${t.solid}\` for ${t.ticks} ticks (${t.leastM.toFixed(3)} m at the least), and no act of the table has it touch that`);
+    else if (t.tool) faults.push(`tick ${t.from}: the ${t.hand} hand is within ${n.clearWorldM} m of \`${t.solid}\` for ${t.ticks} ticks in \`${t.act}\`, an act done with a tool: the tool touches it, the hand stays out`);
+    else if (t.insideTicks > 0 && !t.thingWithin) faults.push(`tick ${t.from}: the ${t.hand} hand is inside \`${t.solid}\` for ${t.insideTicks} ticks (\`${t.act}\`)`);
+  };
+  const see = (was: WorldState, _inputs: TickInputs, state: WorldState): void => {
+    const w = state.walker;
+    const solids = [...world.ground.solids, ...movingOf(world, state).flatMap((x) => x.moving.shapes.filter((s) => s.solid))];
+    const acts = [...actsFrom(world.table, was.walker.table.at), ...actsFrom(world.table, w.table.at)];
+    const reaches = reachAt(world, state).filter((r) => acts.some((a) => a.verb === r.verb && a.thing === r.thing));
+    for (const hand of HAND_NAMES) {
+      const p = w.hands[hand].p;
+      const at = reaches.find((r) => clearOf(r.shape, p) < n.clearWorldM);
+      const seen = new Set<string>();
+      for (const solid of solids) {
+        const gap = clearOf(solid.shape, p);
+        if (gap >= n.clearWorldM) continue;
+        const key = `${hand} ${solid.id}`;
+        seen.add(key);
+        const t = open.get(key) ?? { hand, solid: solid.id, from: state.tick, ticks: 0, leastM: Infinity, insideTicks: 0, act: null, tool: false, thingWithin: false };
+        t.ticks += 1;
+        t.leastM = Math.min(t.leastM, gap);
+        if (gap <= 0) t.insideTicks += 1;
+        if (t.act === null && at) {
+          t.act = `${at.verb} ${at.thing}`;
+          t.tool = acts.some((a) => a.verb === at.verb && a.thing === at.thing && (a.needs?.inHand ?? []).length > 0);
+          t.thingWithin = clearOf(solid.shape, at.shape.centre) <= 0;
+        }
+        open.set(key, t);
+      }
+      for (const [key, t] of [...open]) if (t.hand === hand && !seen.has(key)) { open.delete(key); close(t); }
+    }
+  };
+  const end = (): void => { for (const t of open.values()) close(t); open.clear(); };
+  return { see, end, touchings, faults };
+}
+
 /** Plays the inputs of a take through the walk and checks every tick. */
 export function motionOf(world: World, take: Played, most = 20): { faults: string[]; measures: Measures } {
   const watch = motionWatch(world, most);
@@ -182,4 +242,40 @@ export function reachFaults(reaches: readonly Reach[]): string[] {
     seen.set(key, r);
   }
   return faults;
+}
+
+/** A dressed creature's skin against the walker's body at one tick: what the creatures' own measure gives
+ *  (src/creatures/skin-node.ts, `skinWatch`; node only): `clearM` is the least distance in metres between the skin
+ *  as its rig poses it and his body, 0 or less where they meet. */
+export interface SkinRow { creature: string; clearM: number }
+export type SkinRows = (state: WorldState) => SkinRow[];
+
+/** The least of one creature over a play: how near its skin came and when, the ticks it was drawn, and the ticks it met him. */
+export interface SkinLeast { creature: string; clearM: number; tick: number; ticks: number; meetTicks: number; firstMeet: number | null }
+
+/** Keeps, for every dressed creature, the least distance between its skin and the walker's body with its tick. `rows`
+ *  is the creatures' measure for this world, or null where the tree has none: then nothing is measured, and the
+ *  watch says so; it never says clear. A creature whose skin meets him is a fault. */
+export function skinWatch(rows: SkinRows | null): { measured: boolean; see: (was: WorldState, inputs: unknown, state: WorldState) => void; least: SkinLeast[]; faults: () => string[]; lines: () => string[] } {
+  const least: SkinLeast[] = [];
+  const see = (_was: WorldState, _inputs: unknown, state: WorldState): void => {
+    if (!rows) return;
+    for (const row of rows(state)) {
+      let l = least.find((x) => x.creature === row.creature);
+      if (!l) { l = { creature: row.creature, clearM: Infinity, tick: state.tick, ticks: 0, meetTicks: 0, firstMeet: null }; least.push(l); }
+      l.ticks += 1;
+      if (!(row.clearM > 0)) { l.meetTicks += 1; l.firstMeet ??= state.tick; }
+      if (!(row.clearM >= l.clearM)) { l.clearM = row.clearM; l.tick = state.tick; }
+    }
+  };
+  const met = (l: SkinLeast): boolean => l.meetTicks > 0;
+  const faults = (): string[] => least.filter(met).map((l) => `the skin of \`${l.creature}\` meets the walker's body at ${l.meetTicks} ticks, from tick ${l.firstMeet} on: ${(-l.clearM).toFixed(3)} m deep at the most, at tick ${l.tick}`);
+  const lines = (): string[] => {
+    if (!rows) return ['the skins of the dressed creatures against the walker\'s body: NOT MEASURED on this tree (the creatures\' measure of a skin is not on it).'];
+    if (least.length === 0) return ['the skins of the dressed creatures against the walker\'s body: no dressed creature is drawn at any tick.'];
+    return least.map((l) => met(l)
+      ? `the skin of \`${l.creature}\` MEETS the walker's body at ${l.meetTicks} of the ${l.ticks} ticks it is drawn, from tick ${l.firstMeet} on: ${(-l.clearM).toFixed(3)} m deep at the most, at tick ${l.tick}.`
+      : `the skin of \`${l.creature}\` comes within ${l.clearM.toFixed(3)} m of the walker's body at the least, at tick ${l.tick} (drawn at ${l.ticks} ticks).`);
+  };
+  return { measured: rows !== null, see, least, faults, lines };
 }

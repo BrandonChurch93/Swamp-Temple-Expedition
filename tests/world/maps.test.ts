@@ -1,0 +1,263 @@
+// The sheets a maker lays beside a unit's models (src/world/maps.ts): what the look reads of a folder's table,
+// where it looks for it, how a loaded sheet lies on a surface, and that nothing is drawn while one is on its way
+// (the look's `settled`). Nothing here loads a picture: the loader of these tests answers from memory.
+import { readFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import * as THREE from 'three';
+import { describe, expect, it } from 'vitest';
+import { readRawConfig } from '../../src/core/config-facts.ts';
+import { makeLook } from '../../src/world/index.ts';
+import { readLook } from '../../src/world/look.ts';
+import { cutCards, cutOfSample, folderOfModel, Sheets, sheetsOf, type SheetLoader } from '../../src/world/maps.ts';
+import { OutsideLook } from '../../src/world/outside.ts';
+import { surfaceMaterial, surfaceNames } from '../../src/world/surfaces.ts';
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
+const config = readRawConfig(root) as unknown as Record<string, unknown> & { seed: number; look: { file: string; lightGroups: string[] }; world: { layout: { path: string } } };
+const read = (path: string) => JSON.parse(readFileSync(resolve(root, path), 'utf8'));
+const layout = read(config.world.layout.path) as { areas: { id: string | number }[] };
+const lookFile = read(config.look.file);
+const look = readLook(lookFile, config.look.lightGroups, layout.areas.map((a) => String(a.id)));
+const numbers = look.surfaces.sheets;
+const [bark, wood, leaves] = surfaceNames(look);
+const folder = 'models/a-unit/';
+const file = `public/${folder}a-trunk.glb`;
+
+/** A loader that answers from memory and counts what it was asked for. */
+function memory(table: unknown, missing: readonly string[] = []): SheetLoader & { asked: string[]; sheets: Map<string, THREE.Texture> } {
+  const asked: string[] = [];
+  const sheets = new Map<string, THREE.Texture>();
+  return {
+    asked,
+    sheets,
+    table: async (address) => {
+      asked.push(address);
+      if (table instanceof Error) throw table;
+      return table;
+    },
+    picture: async (address) => {
+      asked.push(address);
+      if (missing.includes(address)) throw new Error(`${address}: 404`);
+      const sheet = new THREE.Texture();
+      sheets.set(address, sheet);
+      return sheet;
+    },
+  };
+}
+const pass = { uLookWaterY: { value: 0 }, uLookSee: { value: 1 }, uLookOn: { value: 1 }, uLookPlain: { value: 0 } };
+const surface = (name: string) => surfaceMaterial(name, look, { seed: config.seed, waterY: 0, pass }, 'up');
+
+describe('what a folder\'s table says of a material\'s sheets', () => {
+  it('is read by the name of the material: the colour, the normal, the height and whether the colour\'s alpha cuts; none where the table names none', () => {
+    const table = { maps: { [bark]: { colour: 'bark.colour.png', normal: 'bark.normal.png', height: 'bark.height.png', sizePx: 2048 }, [leaves]: { colour: 'leaves.colour.png', alpha: true }, [wood]: { height: 'wood.height.png' } } };
+    expect(sheetsOf(table, bark)).toEqual({ colour: 'bark.colour.png', normal: 'bark.normal.png', height: 'bark.height.png', alpha: false });
+    expect(sheetsOf(table, leaves)).toEqual({ colour: 'leaves.colour.png', normal: null, height: null, alpha: true });
+    expect(sheetsOf(table, wood)).toEqual({ colour: null, normal: null, height: 'wood.height.png', alpha: false });
+    // An entry that names no sheet at all is none.
+    expect(sheetsOf({ maps: { [wood]: { sizePx: 1024 } } }, wood)).toBeNull();
+    expect(sheetsOf(table, 'no-such-surface')).toBeNull();
+    expect(sheetsOf({}, bark)).toBeNull();
+    expect(sheetsOf(null, bark)).toBeNull();
+  });
+
+  it('throws on a sheet named outside the table\'s own folder, and on an alpha with no colour to carry it', () => {
+    expect(() => sheetsOf({ maps: { [bark]: { colour: '../other/bark.png' } } }, bark)).toThrow(/no plain file name/);
+    expect(() => sheetsOf({ maps: { [bark]: { normal: 'https://elsewhere/bark.png' } } }, bark)).toThrow(/no plain file name/);
+    expect(() => sheetsOf({ maps: { [bark]: { normal: 'bark.normal.png', alpha: true } } }, bark)).toThrow(/no colour sheet/);
+  });
+
+  it('lies in the folder of the model\'s own file, as the site serves it', () => {
+    expect(folderOfModel(file)).toBe(folder);
+    expect(folderOfModel('elsewhere/a-trunk.glb')).toBeNull();
+    expect(folderOfModel(`public/${folder}a-trunk.png`)).toBeNull();
+  });
+});
+
+describe('the sheets of a dressed model', () => {
+  it('are laid on the surface once they are read: the colour as sRGB, the normal and the height as they are, each tiling, a card cut by its alpha', async () => {
+    const loader = memory({ maps: { [bark]: { colour: 'bark.colour.png', normal: 'bark.normal.png', height: 'bark.height.png' }, [leaves]: { colour: 'leaves.colour.png', alpha: true } } });
+    const sheets = new Sheets(loader, numbers);
+    const trunk = surface(bark);
+    const card = surface(leaves);
+    const plain = surface(wood);
+    sheets.dress(file, trunk);
+    sheets.dress(file, card);
+    sheets.dress(file, plain);
+    // Nothing is laid before it is read.
+    expect(trunk.map).toBeNull();
+    await sheets.settled();
+    expect(trunk.map).toBe(loader.sheets.get(`${folder}bark.colour.png`));
+    expect(trunk.normalMap).toBe(loader.sheets.get(`${folder}bark.normal.png`));
+    expect(trunk.bumpMap).toBe(loader.sheets.get(`${folder}bark.height.png`));
+    expect(trunk.map!.colorSpace).toBe(THREE.SRGBColorSpace);
+    expect(trunk.normalMap!.colorSpace).toBe(THREE.NoColorSpace);
+    expect(trunk.bumpMap!.colorSpace).toBe(THREE.NoColorSpace);
+    for (const sheet of [trunk.map!, trunk.normalMap!, trunk.bumpMap!]) {
+      expect([sheet.wrapS, sheet.wrapT]).toEqual([THREE.RepeatWrapping, THREE.RepeatWrapping]);
+      expect(sheet.anisotropy).toBe(numbers.anisotropy);
+    }
+    expect([trunk.alphaTest, trunk.side]).toEqual([0, THREE.FrontSide]);
+    expect(card.map).toBe(loader.sheets.get(`${folder}leaves.colour.png`));
+    expect([card.alphaTest, card.side]).toEqual([numbers.alphaCut01, THREE.DoubleSide]);
+    expect(numbers.alphaCut01).toBeGreaterThan(0);
+    // A surface the table names no sheet for keeps the look's own made grain.
+    expect([plain.map, plain.normalMap, plain.bumpMap]).toEqual([null, null, null]);
+    // The table is read once for the folder, by the name the look file gives it, and each sheet once.
+    expect(loader.asked.filter((a) => a === folder + numbers.tableFile)).toHaveLength(1);
+    expect(loader.asked.sort()).toEqual([folder + numbers.tableFile, `${folder}bark.colour.png`, `${folder}bark.normal.png`, `${folder}bark.height.png`, `${folder}leaves.colour.png`].sort());
+    expect(sheets.without).toEqual([]);
+  });
+
+  it('that cannot be read are listed with why, never thrown: the surface stays as the look made it', async () => {
+    const loader = memory({ maps: { [bark]: { colour: 'bark.colour.png', normal: 'bark.normal.png' }, [wood]: { colour: '../wood.png' } } }, [`${folder}bark.normal.png`]);
+    const sheets = new Sheets(loader, numbers);
+    const trunk = surface(bark);
+    const deck = surface(wood);
+    sheets.dress(file, trunk);
+    sheets.dress(file, deck);
+    await expect(sheets.settled()).resolves.toBeUndefined();
+    expect(trunk.map).not.toBeNull();
+    expect(trunk.normalMap).toBeNull();
+    expect(deck.map).toBeNull();
+    expect(sheets.without.map((w) => w.file).sort()).toEqual([folder + numbers.tableFile, `${folder}bark.normal.png`].sort());
+    expect(sheets.without.find((w) => w.file === folder + numbers.tableFile)!.why).toMatch(/no plain file name/);
+    // A table that cannot be read: said once, and nothing laid.
+    const broken = new Sheets(memory(new Error('503')), numbers);
+    const other = surface(bark);
+    broken.dress(file, other);
+    broken.dress(file, surface(wood));
+    await broken.settled();
+    expect(other.map).toBeNull();
+    expect(broken.without).toEqual([{ file: folder + numbers.tableFile, why: '503' }]);
+    // A folder with no table at all has no sheets, and that is no fault: nothing is laid and nothing listed.
+    const none = new Sheets(memory(null), numbers);
+    const bare = surface(bark);
+    none.dress(file, bare);
+    await none.settled();
+    expect(bare.map).toBeNull();
+    expect(none.without).toEqual([]);
+  });
+
+  it('are found in the table a unit names for the folder of its models, and in the look file\'s table only where no unit names one', async () => {
+    const ofUnit = `public/${folder}the-table-of-the-unit.json`;
+    const table = { maps: { [bark]: { colour: 'bark.colour.png' } } };
+    const loader = memory(table);
+    const sheets = new Sheets(loader, numbers, [ofUnit, 'public/models/another-unit/models-of-another.json']);
+    expect(sheets.tableNameOf(file)).toBe('the-table-of-the-unit.json');
+    expect(sheets.tableNameOf('public/models/another-unit/a-stone.glb')).toBe('models-of-another.json');
+    expect(sheets.tableNameOf('public/models/a-third-unit/a-stone.glb')).toBe(numbers.tableFile);
+    expect(numbers.tableFile).not.toBe('the-table-of-the-unit.json');
+    const trunk = surface(bark);
+    sheets.dress(file, trunk);
+    await sheets.settled();
+    expect(loader.asked).toContain(`${folder}the-table-of-the-unit.json`);
+    expect(loader.asked).not.toContain(folder + numbers.tableFile);
+    // A unit's table that is no plain file name is said at once.
+    expect(() => new Sheets(loader, numbers, ['public/models/a-unit/'])).toThrow(/no plain file name/);
+  });
+
+  it('give the surface their colour and their height in place of the made grain, and their normal in place of the made relief', () => {
+    const shader = {
+      uniforms: {},
+      vertexShader: '#include <common>\n#include <project_vertex>',
+      fragmentShader: '#include <common>\n#include <normal_fragment_maps>\n#include <opaque_fragment>',
+    };
+    surface(bark).onBeforeCompile(shader as never, null as never);
+    const body = shader.fragmentShader;
+    expect(body).toMatch(/#ifdef USE_MAP[^#]*sfAlbedo = texture2D\(map, vMapUv\)\.rgb \* uSfSheet\.rgb;\s*sfSeam = 0\.0;\s*#endif/);
+    expect(body).toMatch(/#ifdef USE_BUMPMAP[^#]*sfH = texture2D\(bumpMap, vBumpMapUv\)\.r;[^#]*sfAlbedo = mix\(uSfDark, uSfColour, sfH \* sfH\)[^#]*sfSeam = 0\.0;\s*#endif/);
+    expect(body).toMatch(/#if defined\(USE_NORMALMAP\) \|\| defined\(USE_BUMPMAP\)[^#]*sfHm \*= sfMoss;\s*#endif/);
+    // The colour sheet is read after the height, so it wins where both lie.
+    expect(body.indexOf('#ifdef USE_BUMPMAP')).toBeLessThan(body.indexOf('#ifdef USE_MAP'));
+    // The sheet's colour is taken before the lichen, the moss and the wet are laid over it, and the relief is let go before it bends the normal.
+    expect(body.indexOf('sfAlbedo = texture2D(map, vMapUv).rgb * uSfSheet.rgb;')).toBeGreaterThan(0);
+    expect(body.indexOf('sfAlbedo = texture2D(map, vMapUv).rgb * uSfSheet.rgb;')).toBeLessThan(body.indexOf('float sfLichen'));
+    expect(body.indexOf('sfHm *= sfMoss;')).toBeLessThan(body.indexOf('normal = sfBump('));
+    expect(body.indexOf('diffuseColor.rgb = sfAlbedo;')).toBeGreaterThan(body.indexOf('float sfWet'));
+  });
+
+  it('never tint a surface with a model\'s masks: where the surface is not drawn, as in the light view, the material\'s one colour stands', () => {
+    const shader = { uniforms: {}, vertexShader: '#include <common>\n#include <project_vertex>', fragmentShader: '#include <common>\n#include <normal_fragment_maps>\n#include <opaque_fragment>' };
+    surface(bark).onBeforeCompile(shader as never, null as never);
+    const body = shader.fragmentShader;
+    expect(body).toMatch(/roughnessFactor = sfRough;\s*\}\s*#ifdef USE_COLOR\s*else \{[^}]*diffuseColor\.rgb = diffuse;\s*\}\s*#endif/);
+  });
+});
+
+describe('the look the page is handed, and the sheets', () => {
+  const facts = { config, layout: read(config.world.layout.path), inventory: null, lookFile };
+  const model = () => {
+    const own = new THREE.MeshStandardMaterial();
+    own.name = bark;
+    return new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), own);
+  };
+
+  it('binds them where it is handed a loader, and is settled only when each is laid', async () => {
+    const loader = memory({ maps: { [bark]: { colour: 'bark.colour.png' } } });
+    const made = makeLook(facts, loader);
+    const mesh = model();
+    made.dressModel({ is: 'model', file }, mesh);
+    expect((mesh.material as THREE.MeshStandardMaterial).map).toBeNull();
+    await made.settled();
+    expect((mesh.material as THREE.MeshStandardMaterial).map).toBe(loader.sheets.get(`${folder}bark.colour.png`));
+    expect(made.without).toEqual([]);
+  });
+
+  it('binds none where it is handed no loader, as the page hands none today: nothing is read and it is settled at once', async () => {
+    const made = makeLook(facts);
+    const mesh = model();
+    made.dressModel({ is: 'model', file }, mesh);
+    await made.settled();
+    expect((mesh.material as THREE.MeshStandardMaterial).map).toBeNull();
+    expect((mesh.material as THREE.MeshStandardMaterial).name).toBe(bark);
+    expect(made.without).toEqual([]);
+  });
+});
+
+describe('the alpha of a card', () => {
+  const tiers = (config as unknown as { tiers: Record<string, { samples: number }> }).tiers;
+  const counts = Object.values(tiers).map((t) => t.samples).filter((n) => n > 1);
+
+  it('is a share of cover: the samples of a frame cut it at even steps, so the share of them a place passes is its alpha', () => {
+    expect(counts.length).toBeGreaterThan(0);
+    for (const count of counts) {
+      const cuts = Array.from({ length: count }, (_, i) => cutOfSample(i, count, numbers.alphaCut01));
+      for (const cut of cuts) expect(cut > 0 && cut < 1).toBe(true);
+      expect(new Set(cuts).size).toBe(count);
+      for (const alpha of [0, 0.1, 0.3, 0.5, 0.77, 1]) {
+        const passed = cuts.filter((cut) => alpha > cut).length / count;
+        expect(Math.abs(passed - alpha)).toBeLessThanOrEqual(0.5 / count + 1e-9);
+      }
+    }
+    // A frame of one sample cuts at the look's one cut.
+    expect(cutOfSample(0, 1, numbers.alphaCut01)).toBe(numbers.alphaCut01);
+  });
+
+  it('is cut by the sample while the look draws it, on cards alone, and stands at the look\'s one cut again after', async () => {
+    const loader = memory({ maps: { [bark]: { colour: 'bark.colour.png' }, [leaves]: { colour: 'leaves.colour.png', alpha: true } } });
+    const sheets = new Sheets(loader, numbers);
+    const trunk = surface(bark);
+    const card = surface(leaves);
+    sheets.dress(file, trunk);
+    sheets.dress(file, card);
+    await sheets.settled();
+    const group = new THREE.Group();
+    group.add(new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), trunk), new THREE.Mesh(new THREE.PlaneGeometry(1, 1), card), new THREE.Mesh(new THREE.PlaneGeometry(1, 1), card));
+    const count = Math.max(...counts);
+    const seen: number[] = [];
+    for (let index = 0; index < count; index += 1) {
+      const back = cutCards(group, cutOfSample(index, count, numbers.alphaCut01));
+      seen.push(card.alphaTest);
+      expect(card.alphaTest).toBe((index + 0.5) / count);
+      expect(trunk.alphaTest).toBe(0);
+      back();
+      // The shadow's map is drawn once a frame, between samples: it finds the one cut.
+      expect(card.alphaTest).toBe(numbers.alphaCut01);
+    }
+    expect(new Set(seen).size).toBe(count);
+    // The look of the outside does so for each sample it draws: after the shadow's map, around its own three passes.
+    const drawn = OutsideLook.prototype.drawSample.toString();
+    expect(drawn).toMatch(/castShadows\(r\);[\s\S]*cutCards\)?\(this\.world, [\s\S]*cutOfSample\)?\(ctx\.sample\.index, ctx\.sample\.count, this\.facts\.look\.surfaces\.sheets\.alphaCut01\)\);[\s\S]*try \{[\s\S]*this\.drawCut\(ctx\);[\s\S]*finally \{[\s\S]*uncut\(\);/);
+  });
+});

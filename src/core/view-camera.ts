@@ -1,0 +1,121 @@
+// The eyes of a camera that stands at one point and looks at another, as a pose of the drawing contract
+// (./draw.ts): a camera looks along its own -z with +y up, and this one is upright, with no roll. Plain numbers,
+// no three: the cameras of the judged views come from world/layout.json as two points (src/build/view-cameras.ts).
+import type { Pose, Quat, Vec3 } from './draw.ts';
+
+/** The camera of one judged view, as the layout has it. */
+export interface ViewCamera {
+  /** The key whose picture the camera was solved from. */
+  key: string;
+  /** The area of the layout the camera stands in. */
+  area: string;
+  /** Where it stands, and the point it looks at, in the world's frame, in metres. */
+  p: [number, number, number];
+  lookAt: [number, number, number];
+  /** The height of its view, in degrees. */
+  vfovDeg: number;
+}
+
+/**
+ * The state a judged view is drawn in, the state its picture shows (`views.<view>.state` of the config; the
+ * lead's ruling of 10:04 AM MT, Dec 3, 2026): the world made anew from a preset, with the config's seed and no
+ * inputs, at a tick after it. A view that names none is drawn of the world as it stands.
+ */
+export interface ViewState {
+  /** A name of the page's list of presets (src/capture/presets.ts). */
+  preset: string;
+  /** How many ticks after the preset is entered: a whole number, 0 or more. */
+  tick: number;
+}
+
+/**
+ * The cameras of the views that have one in the layout, by the view's name; and, for a view that names a key and
+ * has none, why. With them, the states of the views that name one; and, for a view whose `state` cannot be read, why.
+ */
+export interface ViewCameras {
+  cameras: Record<string, ViewCamera>;
+  without: Record<string, string>;
+  states: Record<string, ViewState>;
+  statesWithout: Record<string, string>;
+}
+
+const minus = (a: Vec3, b: Vec3): Vec3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const cross = (a: Vec3, b: Vec3): Vec3 => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const unit = (a: Vec3): Vec3 => {
+  const length = Math.hypot(a[0], a[1], a[2]);
+  return [a[0] / length, a[1] / length, a[2] / length];
+};
+
+/**
+ * The pose of eyes at `p` that look at `lookAt`, upright. Throws where the two are one point; where the look is
+ * straight up or straight down, the eyes' right is the world's +x.
+ */
+export function eyesLookingAt(p: Vec3, lookAt: Vec3): Pose {
+  const back = minus(p, lookAt);
+  if (Math.hypot(back[0], back[1], back[2]) === 0) throw new Error('A camera cannot look at the point it stands at.');
+  const z = unit(back);
+  const side = cross([0, 1, 0], z);
+  const x: Vec3 = Math.hypot(side[0], side[1], side[2]) < 1e-9 ? [1, 0, 0] : unit(side);
+  const y = cross(z, x);
+  // The quaternion of the turn whose columns are x, y and z.
+  const [m00, m10, m20] = x;
+  const [m01, m11, m21] = y;
+  const [m02, m12, m22] = z;
+  const trace = m00 + m11 + m22;
+  let q: [number, number, number, number];
+  if (trace > 0) {
+    const s = Math.sqrt(trace + 1) * 2;
+    q = [(m21 - m12) / s, (m02 - m20) / s, (m10 - m01) / s, s / 4];
+  } else if (m00 > m11 && m00 > m22) {
+    const s = Math.sqrt(1 + m00 - m11 - m22) * 2;
+    q = [s / 4, (m01 + m10) / s, (m02 + m20) / s, (m21 - m12) / s];
+  } else if (m11 > m22) {
+    const s = Math.sqrt(1 + m11 - m00 - m22) * 2;
+    q = [(m01 + m10) / s, s / 4, (m12 + m21) / s, (m02 - m20) / s];
+  } else {
+    const s = Math.sqrt(1 + m22 - m00 - m11) * 2;
+    q = [(m02 + m20) / s, (m12 + m21) / s, s / 4, (m10 - m01) / s];
+  }
+  return { p: [p[0], p[1], p[2]], q: q as unknown as Quat };
+}
+
+/** The ball a part fills in the world as it is drawn: its middle, and how far its farthest corner lies from it, in metres. */
+export interface PartBall {
+  middle: Vec3;
+  radiusM: number;
+}
+
+/** The camera a look of one part is drawn from, and how it came from the camera it started at. */
+export interface LookCamera {
+  /** Where it stands and the point it looks at: the part's middle, where it was turned. */
+  p: Vec3;
+  lookAt: Vec3 | null;
+  /** How far it stands from the part's middle, and how far the part's ball just fills the picture from, in metres. */
+  awayM: number;
+  fitsFromM: number;
+  /** Whether it was moved along its line to the part, and whether it was turned to the part. */
+  moved: boolean;
+  turned: boolean;
+}
+
+/**
+ * The camera of a look of one part (`npm run look -- --part <id>`; kit/05-ARCHITECTURE.md, The helper commands:
+ * "A look is a low-tier still that an agent draws to see what it is tuning"). It starts where the still's own
+ * camera stands and keeps that camera's height of view; it is turned to the part's middle and brought along
+ * that line to where the part's ball just fills the picture, across its narrower side. It has no number of its
+ * own. A camera that stands nearer than that is turned and not moved; one that stands inside the part's ball
+ * (a sheet of water, a bed, a floor around it) is left as it is: the whole view is the look of such a part.
+ */
+export function lookCamera(from: Vec3, viewHeightDeg: number, aspect: number, ball: PartBall): LookCamera {
+  const line: Vec3 = [ball.middle[0] - from[0], ball.middle[1] - from[1], ball.middle[2] - from[2]];
+  const awayM = Math.hypot(line[0], line[1], line[2]);
+  const halfHeight = (viewHeightDeg * Math.PI) / 360;
+  // The narrower half of the view: its height in a wide picture, its width in a tall one.
+  const half = Math.min(halfHeight, Math.atan(Math.tan(halfHeight) * aspect));
+  const fitsFromM = ball.radiusM / Math.sin(half);
+  if (!(awayM > ball.radiusM) || !(ball.radiusM > 0)) return { p: from, lookAt: null, awayM, fitsFromM, moved: false, turned: false };
+  if (awayM <= fitsFromM) return { p: from, lookAt: ball.middle, awayM, fitsFromM, moved: false, turned: true };
+  const back = fitsFromM / awayM;
+  const p: Vec3 = [ball.middle[0] - line[0] * back, ball.middle[1] - line[1] * back, ball.middle[2] - line[2] * back];
+  return { p, lookAt: ball.middle, awayM: fitsFromM, fitsFromM, moved: true, turned: true };
+}

@@ -10,17 +10,18 @@ import { actsFrom } from '../../walk/step.ts';
 import type { ActRow, WalkTable } from '../../walk/types.ts';
 import { topOf } from '../../walk/geometry.ts';
 import { sunkAtMake, sunkAtTick } from '../escape/sinking.ts';
-import { areaOf, boundsOf, boxBetween, follow, groundOf, grown, report, slotAt, span, stateRow, thingActs, thingsOf, withMet, type Mechanism, type Reach, type Seen, type Thing } from './blockout.ts';
+import { areaOf, boundsOf, boxBetween, follow, groundOf, grown, reachMarginM, report, slotAt, span, stateRow, swings, thingActs, thingsOf, withMet, type Mechanism, type Reach, type Seen, type Thing } from './blockout.ts';
 
 import { inSceneForm } from './takes.ts';
 import type { ReachOf } from '../reach.ts';
+import { BY_WALKER, KIND } from './words.ts';
 export const UNIT = 'logrun';
 
 /** The slot of the log run: the state of the table it last saw, the logs that lie fallen (their places in the layout's order), and whether the rest hang dead. */
 export interface LogRunSlot extends Seen { down: number[]; dead: boolean }
 
 /** The logs: the things of the area that swing, in the layout's order. */
-export const logsOf = (sources: WalkSources): Thing[] => thingsOf(sources, UNIT).filter((t) => t.solid.moves && t.solid.travel !== undefined && t.solid.length !== undefined);
+export const logsOf = (sources: WalkSources): Thing[] => thingsOf(sources, UNIT).filter((t) => swings(t.solid));
 
 /** The swing, from walk.build and the layout: one time, a phase for each log, the width each log travels. */
 export function swingOf(sources: WalkSources): Swing {
@@ -70,7 +71,7 @@ export const mechanism: Mechanism<LogRunSlot> = {
     const rope = ropeAct(world.table, world.sources);
     const area = areaOf(world.sources, UNIT);
     let next = slot;
-    if (row.area === area.id && row.by === 'walker' && row.verb === rope.verb && row.thing === rope.thing) next = withLogDown(next, logsOf(world.sources).length);
+    if (row.area === area.id && row.by === BY_WALKER && row.verb === rope.verb && row.thing === rope.thing) next = withLogDown(next, logsOf(world.sources).length);
     const last = world.table.areas[world.table.areas.length - 1]?.area;
     const dead = stateRow(world.table, row.to)?.area === last;
     return dead === next.dead ? next : { ...next, dead };
@@ -84,7 +85,7 @@ export function reachOf(slot: LogRunSlot, world: World): Reach[] {
   const rope = ropeAct(world.table, sources);
   const swing = swingOf(sources);
   const roof = boundsOf(areaOf(sources, UNIT)).max[1];
-  const margin = sources.config.walk.bodyWidthM / 2;
+  const margin = reachMarginM(sources);
   return logsOf(sources).flatMap((log, i): Reach[] => {
     if (slot.down.includes(i)) return [];
     const hung = logShape(log.solid, swing.spikeReachM, 0);
@@ -99,7 +100,7 @@ export function placesOf(sources: WalkSources, table: WalkTable): Place[] {
   const area = areaOf(sources, UNIT);
   const b = boundsOf(area);
   const rows = allSetBacks(table).filter((r) => area.obstacles.some((o) => o.name === r.id));
-  const piers = area.solids.filter((s) => s.kind === 'pillar' && s.size !== undefined);
+  const piers = area.solids.filter((s) => s.kind === KIND.pillar && s.size !== undefined);
   if (rows.length === 0 || piers.length === 0) throw new Error('The log run: the table has no set-back for it, or world/layout.json no pier.');
   const pierFarZ = Math.min(...piers.map((s) => s.centre[2] - s.size![2] / 2));
   const places: Place[] = [];
@@ -110,7 +111,7 @@ export function placesOf(sources: WalkSources, table: WalkTable): Place[] {
     places.push({ state: row.to, shape: span(area, b.max[2], row.point[2] + out) });
     for (const beside of row.obstacle) {
       places.push({ state: beside, shape: span(area, b.max[2], pierFarZ) });
-      for (const act of actsFrom(table, beside)) if (act.by === 'walker' && act.thing === undefined && !row.obstacle.includes(act.to)) pasts.add(act.to);
+      for (const act of actsFrom(table, beside)) if (act.by === BY_WALKER && act.thing === undefined && !row.obstacle.includes(act.to)) pasts.add(act.to);
     }
   }
   for (const past of pasts) places.push({ state: past, shape: span(area, pierFarZ, b.min[2]) });

@@ -1,0 +1,336 @@
+// The drawer of built models (the lead's ruling of 7:54 AM MT, Dec 3, 2026): a thing handed in as a `BuiltModel`
+// (./draw.ts) is a `.glb` under the site's public folder, written by headless Blender (kit/06-ASSETS.md, Built
+// assets). It is loaded with the maps it names and drawn in the one scene of the world, beside the stand-ins,
+// at every tier and in every mode: the same list, the same frame for the same tick. A thing's file and its
+// place come from what the scene hands in. The light comes from the look, by group (./draw.ts, Lights).
+//
+// A thing may name one node of its file as its `node` (a body in parts on pivots: each part is a node, and a
+// rig places each by its own pose): that node alone is drawn at the thing's pose, and its rest place in the
+// file is not read. Its `piece` is a label of the scene's own and names nothing in the file.
+//
+// A first version. It draws a model with the material its file gives it (colour, normal and the other maps
+// of glTF) under the lights of the kinds `far` and `dome`. Not built here: KTX2 maps, meshopt, skeletons and
+// actions, the two sets by tier, a material of the look's own, and the flat view's curve in a session.
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { clone as cloneWithSkeleton } from 'three/examples/jsm/utils/SkeletonUtils.js';
+import type { BuiltModel, GroupLight, Lights, Pose, Vec3 } from './draw.ts';
+import { PUBLIC_DIR } from './public-dir.ts';
+
+export { PUBLIC_DIR };
+/** The ending of a model's file: binary glTF (kit/06-ASSETS.md, Sizes and formats). */
+export const MODEL_ENDING = '.glb';
+
+/** The names of a path: plain, with a slash between, no step up and no address of another place. */
+const PLAIN_PATH = /^[A-Za-z0-9_-][A-Za-z0-9._-]*(\/[A-Za-z0-9_-][A-Za-z0-9._-]*)*$/;
+
+/**
+ * Where the site serves a model's file, from the path the scene names (from the root of the repo): the path
+ * under the public folder. Null where the file is no `.glb` under that folder, with plain names.
+ */
+export function addressOfModel(file: string): string | null {
+  if (typeof file !== 'string' || !file.startsWith(`${PUBLIC_DIR}/`) || !file.endsWith(MODEL_ENDING)) return null;
+  const under = file.slice(PUBLIC_DIR.length + 1);
+  return PLAIN_PATH.test(under) ? under : null;
+}
+
+/** What is known of a model's file. */
+interface Loaded {
+  state: 'loading' | 'loaded' | 'failed';
+  scene: THREE.Object3D | null;
+  why: string | null;
+  done: Promise<void>;
+}
+
+interface Placed {
+  file: string;
+  thing: BuiltModel;
+  root: THREE.Object3D;
+  /** The material each mesh came with, to put back after a flat draw. */
+  own: Map<THREE.Mesh, THREE.Material | THREE.Material[]>;
+  flat: THREE.MeshBasicMaterial;
+  /** The bones of the thing's own skeleton, by the names the file gives them, each with its rest in the file. Empty where the file carries no skin. */
+  bones: Map<string, { bone: THREE.Object3D; p: THREE.Vector3; q: THREE.Quaternion }>;
+}
+
+/** True where a file carries a skin: a mesh that a skeleton bends. */
+const hasSkin = (scene: THREE.Object3D): boolean => {
+  let skinned = false;
+  scene.traverse((node) => {
+    if ((node as THREE.SkinnedMesh).isSkinnedMesh) skinned = true;
+  });
+  return skinned;
+};
+
+const keyOf = (thing: BuiltModel): string => `${thing.part}\u0000${thing.piece ?? ''}`;
+
+/** The name a node has in its file: three's reader keeps it beside the name it makes safe for its own use. */
+const nameInFile = (node: THREE.Object3D): string => String((node.userData as { name?: unknown }).name ?? node.name);
+
+/**
+ * What of a loaded file a thing draws: the whole of it, or the one node its `node` names, alone, standing at
+ * its own origin with no turn and no scale of the file's (its rest place there is not read). Null where the
+ * file holds no node of that name.
+ */
+function shapesOf(scene: THREE.Object3D, name: string | undefined): THREE.Object3D | null {
+  // A file with a skin is copied with its skeleton, so that each thing bends its own bones and none the file's.
+  if (name === undefined) return hasSkin(scene) ? cloneWithSkeleton(scene) : scene.clone(true);
+  let found: THREE.Object3D | null = null;
+  scene.traverse((node) => {
+    if (found === null && node !== scene && nameInFile(node) === name) found = node;
+  });
+  if (found === null) return null;
+  const alone = (found as THREE.Object3D).clone(true);
+  alone.position.set(0, 0, 0);
+  alone.quaternion.identity();
+  alone.scale.set(1, 1, 1);
+  const root = new THREE.Group();
+  root.add(alone);
+  return root;
+}
+
+/**
+ * The colours a file gives its corners (`COLOR_0`) are the look's masks in this build, never a colour (./draw.ts,
+ * BuiltModel; the lead's ruling of 9:00 AM MT, Dec 3, 2026). The reader of glTF would multiply a surface's
+ * colour by them, as glTF has it: the file's own materials are told not to. The numbers stay on the shapes, as
+ * the attribute `color`, for the look's material (`dressModel`).
+ */
+function withoutMaskAsColour(scene: THREE.Object3D): void {
+  scene.traverse((node) => {
+    const mesh = node as THREE.Mesh;
+    if (!mesh.isMesh) return;
+    for (const material of Array.isArray(mesh.material) ? mesh.material : [mesh.material]) {
+      if (!material.vertexColors) continue;
+      material.vertexColors = false;
+      material.needsUpdate = true;
+    }
+  });
+}
+
+/** Reads the bytes of a model's file from its address under the site's root. */
+export type ModelReader = (address: string) => Promise<ArrayBuffer>;
+
+export class ModelsDrawer {
+  /** What the scene of the world draws: the models, and the lights they stand under. */
+  readonly group = new THREE.Group();
+  private readonly lights = new THREE.Group();
+  private readonly files = new Map<string, Loaded>();
+  private readonly placed = new Map<string, Placed>();
+  private models: readonly BuiltModel[] = [];
+  /** The things of the shown list whose file is loaded and that are not drawn: the file holds no node of the name, or the look does not dress it. */
+  private readonly without = new Map<string, { file: string; node?: string; why: string }>();
+  /** The look's own dressing of a model as it is placed (./look-hook.ts, dressModel), where one was handed in. */
+  private readonly dressOf: ((thing: BuiltModel, object: THREE.Object3D) => void) | null;
+  private lightsKey = '';
+  private readonly loader = new GLTFLoader();
+  private readonly read: ModelReader;
+  private readonly base: string;
+
+  /**
+   * `base` is the address the site's files are taken from (the page's own folder); `read` fetches a file's
+   * bytes from an address under it. Both are handed in: the drawer names no place of its own.
+   */
+  constructor(base: string, read: ModelReader, dressOf: ((thing: BuiltModel, object: THREE.Object3D) => void) | null = null) {
+    this.base = base;
+    this.read = read;
+    this.dressOf = dressOf;
+    this.group.add(this.lights);
+  }
+
+  private load(file: string): Loaded {
+    const have = this.files.get(file);
+    if (have) return have;
+    const entry: Loaded = { state: 'loading', scene: null, why: null, done: Promise.resolve() };
+    const address = addressOfModel(file);
+    const fail = (why: string): void => {
+      entry.state = 'failed';
+      entry.why = why;
+    };
+    if (address === null) {
+      fail(`it is no ${MODEL_ENDING} file under ${PUBLIC_DIR}/ with plain names`);
+    } else {
+      const from = new URL(address, this.base).href;
+      entry.done = this.read(from)
+        // The maps a file names beside itself are taken from its own folder.
+        .then((bytes) => this.loader.parseAsync(bytes, from.slice(0, from.lastIndexOf('/') + 1)))
+        .then((gltf) => {
+          withoutMaskAsColour(gltf.scene);
+          entry.scene = gltf.scene;
+          entry.state = 'loaded';
+        })
+        .catch((e: unknown) => fail(String((e as Error)?.message ?? e).split('\n')[0]));
+    }
+    this.files.set(file, entry);
+    return entry;
+  }
+
+  /**
+   * Sets the bones of a thing for this tick: every bone back to its rest in the file, then each bone the thing
+   * names as the thing has it. Nothing is kept from the tick before. Gives the words of what the file lacks,
+   * where the thing names a bone its skeleton does not hold or names bones and the file carries no skin.
+   */
+  private static bend(placed: Placed, thing: BuiltModel): string | null {
+    for (const { bone, p, q } of placed.bones.values()) {
+      bone.position.copy(p);
+      bone.quaternion.copy(q);
+    }
+    for (const [name, set] of Object.entries(thing.bones ?? {})) {
+      const found = placed.bones.get(name);
+      if (!found) return placed.bones.size === 0 ? `it carries no skin, and the thing sets the bone "${name}"` : `its skeleton holds no bone named "${name}"`;
+      found.bone.quaternion.set(set.q[0], set.q[1], set.q[2], set.q[3]);
+      if (set.p) found.bone.position.set(set.p[0], set.p[1], set.p[2]);
+    }
+    return null;
+  }
+
+  private static place(root: THREE.Object3D, pose: Pose): void {
+    // A model's sizes are in its file, in metres: the pose turns and places and never scales.
+    root.position.set(pose.p[0], pose.p[1], pose.p[2]);
+    root.quaternion.set(pose.q[0], pose.q[1], pose.q[2], pose.q[3]);
+  }
+
+  private drop(key: string): void {
+    const was = this.placed.get(key);
+    if (!was) return;
+    this.group.remove(was.root);
+    was.flat.dispose();
+    this.placed.delete(key);
+  }
+
+  /** Lays the models of a list where the list has them. A model whose file is not loaded yet is asked for and drawn once it is. */
+  show(models: readonly BuiltModel[], lights: Lights | undefined): void {
+    this.models = models;
+    this.without.clear();
+    const seen = new Set<string>();
+    for (const thing of models) {
+      const key = keyOf(thing);
+      seen.add(key);
+      const file = this.load(thing.file);
+      let placed = this.placed.get(key);
+      if (placed && (placed.file !== thing.file || placed.thing.node !== thing.node)) {
+        this.drop(key);
+        placed = undefined;
+      }
+      if (!placed && file.state === 'loaded') {
+        // The shapes and the maps are the file's own, shared by every thing that names it; each thing has its own place.
+        const root = shapesOf(file.scene!, thing.node);
+        if (root === null) {
+          this.without.set(key, { file: thing.file, node: thing.node!, why: `it holds no node named "${thing.node}"` });
+          continue;
+        }
+        root.userData = { ...root.userData, part: thing.part, unit: thing.unit, piece: thing.piece ?? null, standIn: false };
+        if (this.dressOf) {
+          try {
+            this.dressOf(thing, root);
+          } catch (e) {
+            // The look has no material for a surface of this model: it is not drawn, and the look's words are kept.
+            this.without.set(key, { file: thing.file, ...(thing.node === undefined ? {} : { node: thing.node }), why: `the look does not dress it: ${String((e as Error)?.message ?? e).split('\n')[0]}` });
+            continue;
+          }
+        }
+        const own = new Map<THREE.Mesh, THREE.Material | THREE.Material[]>();
+        const bones: Placed['bones'] = new Map();
+        root.traverse((o) => {
+          if ((o as THREE.Mesh).isMesh) own.set(o as THREE.Mesh, (o as THREE.Mesh).material);
+          // A bent mesh is not where its rest shape lies: it is never left out of a draw by where that shape is.
+          if ((o as THREE.SkinnedMesh).isSkinnedMesh) o.frustumCulled = false;
+          if ((o as THREE.Bone).isBone) bones.set(nameInFile(o), { bone: o, p: o.position.clone(), q: o.quaternion.clone() });
+        });
+        placed = { file: thing.file, thing, root, own, flat: new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }), bones };
+        this.placed.set(key, placed);
+        this.group.add(root);
+      }
+      if (placed) {
+        placed.thing = thing;
+        ModelsDrawer.place(placed.root, thing.pose);
+        const lacking = ModelsDrawer.bend(placed, thing);
+        if (lacking !== null) {
+          this.without.set(key, { file: thing.file, why: lacking });
+          this.drop(key);
+        }
+      }
+    }
+    for (const key of [...this.placed.keys()]) if (!seen.has(key)) this.drop(key);
+    this.light(lights);
+  }
+
+  /** The lights of the picture, by group: made again only where they changed. */
+  private light(lights: Lights | undefined): void {
+    const key = JSON.stringify(lights ?? null);
+    if (key === this.lightsKey) return;
+    this.lightsKey = key;
+    for (const child of [...this.lights.children]) {
+      this.lights.remove(child);
+      (child as THREE.Light).dispose?.();
+    }
+    for (const [group, light] of Object.entries(lights ?? {})) {
+      const made = ModelsDrawer.lightOf(light);
+      made.name = group;
+      this.lights.add(made);
+      if ((made as THREE.DirectionalLight).isDirectionalLight) this.lights.add((made as THREE.DirectionalLight).target);
+    }
+  }
+
+  private static lightOf(light: GroupLight): THREE.Light {
+    const colour = (c: Vec3) => new THREE.Color().setRGB(c[0], c[1], c[2], THREE.LinearSRGBColorSpace);
+    if (light.kind === 'far') {
+      // Light from far off: it falls along one line everywhere. `to` points from the world at the light.
+      const far = new THREE.DirectionalLight(colour(light.colour), light.strength);
+      far.position.set(light.to[0], light.to[1], light.to[2]);
+      far.target.position.set(0, 0, 0);
+      return far;
+    }
+    if (light.kind === 'dome') return new THREE.HemisphereLight(colour(light.above), colour(light.below), light.strength);
+    if (light.kind === 'point') {
+      // Light from one place: it falls off with the square of the distance and ends at its reach.
+      const point = new THREE.PointLight(colour(light.colour), light.strength, light.reachM);
+      point.position.set(light.at[0], light.at[1], light.at[2]);
+      return point;
+    }
+    throw new Error(`The drawer of models knows no light of the kind "${String((light as { kind?: unknown }).kind)}".`);
+  }
+
+  /** Resolves once every file the shown list names is loaded or has failed, and the list is laid again with them. */
+  async settled(): Promise<void> {
+    await Promise.all(this.models.map((thing) => this.load(thing.file).done));
+  }
+
+  /** True where a file of the shown list is still on its way. */
+  get loading(): boolean {
+    return this.models.some((thing) => this.load(thing.file).state === 'loading');
+  }
+
+  /**
+   * How the models are drawn in this draw: with the materials of their files (null), or flat in one colour a
+   * thing, for a view that marks by colour and for a count of pixels. A colour of null hides the thing.
+   */
+  dress(flat: ((thing: BuiltModel) => Vec3 | null) | null): void {
+    this.lights.visible = flat === null;
+    for (const placed of this.placed.values()) {
+      const colour = flat === null ? null : flat(placed.thing);
+      placed.root.visible = flat === null || colour !== null;
+      if (colour) placed.flat.color.setRGB(colour[0], colour[1], colour[2], THREE.LinearSRGBColorSpace);
+      for (const [mesh, own] of placed.own) mesh.material = colour ? placed.flat : own;
+    }
+  }
+
+  /** What is drawn of one part: the root of each of its models that stands in the scene. */
+  rootsOf(part: string): THREE.Object3D[] {
+    return [...this.placed.values()].filter((placed) => placed.thing.part === part).map((placed) => placed.root);
+  }
+
+  /** The models of the shown list: how many it names, how many are drawn, and the files that failed, with the reason. */
+  describe(): { named: number; drawn: number; loading: number; failed: { file: string; why: string; node?: string }[]; lightGroups: string[] } {
+    const files = [...new Set(this.models.map((thing) => thing.file))];
+    return {
+      named: this.models.length,
+      drawn: this.models.filter((thing) => this.placed.has(keyOf(thing))).length,
+      loading: files.filter((file) => this.load(file).state === 'loading').length,
+      failed: [
+        ...files.filter((file) => this.load(file).state === 'failed').map((file) => ({ file, why: this.load(file).why ?? '' })),
+        ...[...this.without.values()].map(({ file, node, why }) => ({ file, ...(node === undefined ? {} : { node }), why })),
+      ],
+      lightGroups: this.lights.children.filter((child) => (child as THREE.Light).isLight).map((child) => child.name),
+    };
+  }
+}

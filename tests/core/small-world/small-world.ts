@@ -2,7 +2,7 @@
 // drawing contract, until the folders of the units deliver theirs. A room with a floor from an outline, two
 // walls, a pool of water, a pillar, a log that swings with the tick, a box to take, and one line of words.
 // Every size here is the test's own and stands in no world: nothing of it ships.
-import { NO_TURN, turnAboutY, type DrawList, type FolderDrawing, type PlanPoint, type Vec3 } from '../../../src/core/draw.ts';
+import { NO_TURN, turnAboutY, type DrawList, type FolderDrawing, type PlanPoint, type Quat, type Vec3 } from '../../../src/core/draw.ts';
 import type { ColliderPicture } from '../../../src/core/standins.ts';
 import type { World } from '../../../src/walk/contract.ts';
 
@@ -63,8 +63,25 @@ export function smallWorld(unit: string, reading?: Reading): FolderDrawing<Small
 /** The one part of the small rig, and where its box stands: its near face 2.5 m ahead of the start, its top below the eyes. */
 export const SMALL_RIG: { slot: string; part: string; size: Vec3; at: Vec3 } = { slot: 'smallrig', part: 'small.rig', size: [1.2, 0.9, 1.0], at: [-0.9, 0.45, -3.0] };
 
-/** The word of the address that adds the small rig to the page, and its value that tells the seam it is a rig that moves by itself. */
-export const RIG_WORD = { key: 'rig', told: 'told', untold: 'untold' } as const;
+/**
+ * The word of the address by which a test hands the seam the cameras of the judged views, as the build found them
+ * in world/layout.json. The small world lies at a place of its own, so its other tests look from the walker's eyes.
+ */
+export const VIEW_CAMERAS = 'cameras';
+
+/**
+ * The word of the address by which a test gives a view of the config a state, as the config's `views.<view>.state`
+ * does on the site: `<view>:<preset>:<tick>`. The states of the config itself name presets of the world, which the
+ * small world has none of, and are left out of it.
+ */
+export const VIEW_STATE = 'state';
+
+/**
+ * The word of the address that adds the small rig to the page, and its value that tells the seam it is a rig that
+ * moves by itself. `model` adds no small rig: it tells the seam that the slot of the built model (`model` in the
+ * address) is such a rig, as the site does where a creature's folder hands in a built model for its part.
+ */
+export const RIG_WORD = { key: 'rig', told: 'told', untold: 'untold', model: 'model' } as const;
 
 /**
  * A rig that moves by itself, as the tests have one: a box on the floor that turns with the tick, handed in by a
@@ -80,6 +97,33 @@ export function smallRig(unit: string): FolderDrawing<undefined> {
 }
 
 /** What stops the walker in the small world, as the `colliders` view is handed it. */
+/**
+ * A built model in the small world: the address names its file (`model=<path from the root of the repo>`), and
+ * it stands before the walker at the start, a little to the left, with its face to him. `piece` gives it a label
+ * and `node` names the one node of the file it draws.
+ */
+export const MODEL_WORD = { key: 'model', piece: 'piece', node: 'node', far: 'far', dome: 'dome', bones: 'bones' } as const;
+/**
+ * How the word `bones` of the address sets a bone of the small model: `<name>:<degrees>` turns the bone by so
+ * many degrees about its own z at every tick; `<name>:tick` leaves it out at the first tick and turns it by
+ * BONE_DEGREES_A_TICK degrees a tick from then on, so that a frame tells its tick by the bend.
+ */
+export const BONE_WITH_TICK = 'tick';
+export const BONE_DEGREES_A_TICK = 5;
+const turnAboutZ = (degrees: number): Quat => [0, 0, Math.sin((degrees * Math.PI) / 360), Math.cos((degrees * Math.PI) / 360)];
+export const SMALL_MODEL: { slot: string; part: string; at: Vec3 } = { slot: 'smallmodel', part: 'small.model', at: [-0.7, 1.3, -3] };
+
+export function smallModel(unit: string, file: string, piece: string | null = null, node: string | null = null, bones: string | null = null): FolderDrawing<undefined> {
+  const [bone, how] = bones === null ? [null, ''] : bones.split(':');
+  return {
+    slot: SMALL_MODEL.slot,
+    draw(_part, tick) {
+      const set = bone === null || (how === BONE_WITH_TICK && tick === 0) ? {} : { bones: { [bone]: { q: turnAboutZ(how === BONE_WITH_TICK ? BONE_DEGREES_A_TICK * tick : Number(how)) } } };
+      return [{ is: 'model', part: SMALL_MODEL.part, unit, standIn: false, file, ...(piece === null ? {} : { piece }), ...(node === null ? {} : { node }), ...set, pose: { p: SMALL_MODEL.at, q: NO_TURN } }];
+    },
+  };
+}
+
 export const SMALL_COLLIDERS: ColliderPicture[] = [
   { shape: { kind: 'wall', outline: [[-4, 2], [-4, -10], [4, -10]], heightM: 3, thicknessM: 0.4, closed: false }, pose: { p: [0, 0, 0], q: NO_TURN } },
   { shape: { kind: 'cylinder', size: [0.8, 3, 0.8], axis: 'y' }, pose: { p: [2.5, 1.5, -7], q: NO_TURN } },

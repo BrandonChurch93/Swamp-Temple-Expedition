@@ -7,7 +7,10 @@
 //
 // Nothing here reads a clock or a random number: the picture is a function of what it is handed.
 import * as THREE from 'three';
-import { standInsOf, type DrawList, type PlanPoint, type Pose, type StandIn, type StandInShape, type Vec3, type Words } from './draw.ts';
+import { standInsOf, type BuiltModel, type DrawList, type Lights, type PlanPoint, type Pose, type StandIn, type StandInShape, type Vec3, type Words } from './draw.ts';
+import type { ModelsDrawer } from './models.ts';
+import { countWhite } from './count-white.ts';
+import type { LookHook } from './look-hook.ts';
 import { WordsDrawer, type WordsNumbers } from './words.ts';
 import { wordsFont } from './words-font.ts';
 import { DISPLAY_GLSL, viewHeightDegrees, type DrawableScene, type FrameRenderer, type GradeNumbers, type SampleContext } from './renderer.ts';
@@ -52,6 +55,11 @@ export interface WorldPicture {
   /** The walker's eyes: the camera. */
   eyes: Pose;
   /**
+   * The height of the view in degrees, where the picture is drawn from a camera with a view of its own (the
+   * camera of a judged view, ./view-camera.ts). Left out, the view is formats.captureFovDegrees wide.
+   */
+  viewHeightDegrees?: number;
+  /**
    * The walker's rig, from the state: its point on the floor and its heading. In a session the eyes are laid
    * on it from the device's own head pose, every display frame; the flat view does not read it.
    */
@@ -70,6 +78,10 @@ export interface WorldPicture {
   floor?: readonly { outline: readonly PlanPoint[]; y: number }[];
   /** For `messages`: the distance a message is sized to be read at (messages.readDistanceM). */
   readDistanceM?: number;
+  /** The tick of the state this picture is of, where the seam says it. */
+  tick?: number;
+  /** The light at this tick, by group, where the look hands it in (./draw.ts, WorldLook): the built models stand under it. */
+  lights?: Lights;
 }
 
 // The colours of the diagnostic views. They are marks, no setting of the world and no part of the look:
@@ -260,8 +272,12 @@ const plain = (v: Vec3): [number, number, number] => [v[0], v[1], v[2]];
 /** The grey world: what the frame renderer draws once the page draws the world. */
 /** The passes a frame of a session is made of: the scene, once for each eye, and nothing after it. */
 export const SESSION_PASSES: readonly string[] = ['scene'];
+/** The passes of a frame of a session where a look draws the sample: the look's own passes and the frame's last pass, once for each eye. */
+export const SESSION_PASSES_LOOK: readonly string[] = ['look', 'grade'];
 /** What a session's draw does to the colour it writes, said where the page says what ran. */
 export const SESSION_COLOUR = 'the flat view\'s filmic curve and the display\'s transfer, applied in the drawer\'s own shaders; no grade of a look, no vignette, no pattern against banding';
+/** The same where a look draws the sample: each eye goes through the flat view's own passes. */
+export const SESSION_COLOUR_LOOK = 'the look\'s own sample for each eye and the frame\'s last pass after it: the look\'s grade, the flat view\'s filmic curve and the display\'s transfer, the pattern against banding; no vignette';
 
 export class StandInWorld implements DrawableScene {
   readonly name = 'world';
@@ -269,14 +285,19 @@ export class StandInWorld implements DrawableScene {
   seed = 0;
   readonly camera: THREE.PerspectiveCamera;
   readonly lens = { apertureM: 0, focusM: 1 };
-  /** No grade of the world: the look is the quality team's. The frame's last pass still runs, with these plain numbers. */
-  readonly grade: GradeNumbers = { exposure: 1, shadowTint: [1, 1, 1], highlightTint: [1, 1, 1], saturation: 1, contrast: 1, vignette: 0 };
+  /** No grade of the drawer's own: the look is the quality team's. Without one the frame's last pass still runs, with these plain numbers. */
+  private readonly plain: GradeNumbers = { exposure: 1, shadowTint: [1, 1, 1], highlightTint: [1, 1, 1], saturation: 1, contrast: 1, vignette: 0 };
+  get grade(): GradeNumbers {
+    return this.look?.grade ?? this.plain;
+  }
   private readonly numbers: StandInNumbers;
   private readonly scene = new THREE.Scene();
   private readonly marks = new THREE.Group();
   /** The rig of a session, where the state has the walker's rig, and the camera three lays each eye on. */
   private readonly sessionRig = new THREE.Group();
   private readonly sessionCamera: THREE.PerspectiveCamera;
+  /** The camera of each eye of a session where a look draws it: the device's own, copied whole for the look's passes. */
+  private readonly eyeCameras: THREE.PerspectiveCamera[] = [];
   private readonly kept = new Map<string, Kept>();
   private picture: WorldPicture = { things: [], eyes: { p: [0, 0, 0], q: [0, 0, 0, 1] } };
   /** The parts of the picture that are rigs which move by themselves. */
@@ -289,9 +310,17 @@ export class StandInWorld implements DrawableScene {
   private readonly words: WordsDrawer | null;
   /** One for every material of the drawer: 1 only while a session's draw runs, 0 for every draw of the flat view. */
   private readonly display = { value: 0 };
+  /** The drawer of the built models, where the page handed one in (./models.ts). */
+  private readonly models: ModelsDrawer | null;
 
-  constructor(numbers: StandInNumbers) {
+  /** The look's hook, where the page handed one in (./look-hook.ts): it may draw the sample in the drawer's place. */
+  private readonly look: LookHook | null;
+
+  constructor(numbers: StandInNumbers, models: ModelsDrawer | null = null, look: LookHook | null = null) {
     this.numbers = numbers;
+    this.models = models;
+    this.look = look;
+    if (models) this.scene.add(models.group);
     this.camera = new THREE.PerspectiveCamera(40, 16 / 9, numbers.nearM, numbers.farM);
     this.scene.add(this.marks);
     this.sessionCamera = new THREE.PerspectiveCamera(40, 1, numbers.nearM, numbers.farM);
@@ -354,6 +383,8 @@ export class StandInWorld implements DrawableScene {
       }
       if (!kept) {
         kept = { mesh: this.meshOf(thing.shape, [1, 1, 1]), shapeKey, thing };
+        // What a pass of the look tells a mesh by (./look-hook.ts).
+        kept.mesh.userData = { part: thing.part, unit: thing.unit, piece: thing.piece ?? null, standIn: true };
         this.scene.add(kept.mesh);
         this.kept.set(key, kept);
       }
@@ -365,10 +396,12 @@ export class StandInWorld implements DrawableScene {
       this.drop(kept);
       this.kept.delete(key);
     }
+    this.models?.show(picture.things.filter((t): t is BuiltModel => t.is === 'model'), picture.lights);
     StandInWorld.place(this.camera, picture.eyes);
     if (picture.rig) StandInWorld.place(this.sessionRig, picture.rig);
     // The words of the list, each turned to the walker's eyes about its own place.
     this.words?.show(picture.things.filter((t): t is Words => t.is === 'words'), picture.eyes.p);
+    this.look?.setPicture?.(picture);
   }
 
   private drop(kept: Kept): void {
@@ -384,8 +417,9 @@ export class StandInWorld implements DrawableScene {
     // formats.captureFovDegrees is the width of the view (addendum 005, rule 19): the height follows the picture's shape.
     const aspect = frame.width / frame.height;
     this.camera.aspect = aspect;
-    this.camera.fov = viewHeightDegrees(this.numbers.fovWidthDegrees, aspect);
+    this.camera.fov = this.picture?.viewHeightDegrees ?? viewHeightDegrees(this.numbers.fovWidthDegrees, aspect);
     this.camera.updateProjectionMatrix();
+    this.look?.beginFrame?.(frame, _seconds, _tierSamples);
   }
 
   /** The colour and the flatness of one stand-in in a view, and whether it is drawn there at all. */
@@ -470,6 +504,9 @@ export class StandInWorld implements DrawableScene {
       u.uMark.value = view === null ? 0 : 1;
       kept.mesh.visible = shown;
     }
+    // A built model wears its file's materials in the picture. A view marks by colour, so there it is flat: its
+    // part's colour in `ids`, away in `colliders` as the stand-ins are, and dim elsewhere, where the marks are others'.
+    this.models?.dress(view === null ? null : (thing) => (view === 'ids' ? colourOfName(thing.part) : view === 'colliders' ? null : [DIM, DIM, DIM]));
     // The letters belong to the picture; a diagnostic view shows its own marks in their place.
     if (this.words) this.words.group.visible = view === null;
     if (!this.marksStale && this.marksOf === view) return;
@@ -494,11 +531,16 @@ export class StandInWorld implements DrawableScene {
    * where the picture has it (the state's, tick by tick), and three's own session manager lays each eye on it
    * from the device's head pose of this display frame. It is called only inside a frame of the session, with
    * the session's layer bound. Answers the passes that ran.
+   *
+   * Where a look draws the sample of the flat view, it draws each eye too (drawEyesWithLook): an eye of a
+   * session and the flat view show the same world in the same colours, with a look and without.
    */
-  drawInSession(renderer: THREE.WebGLRenderer): readonly string[] {
+  drawInSession(frame: FrameRenderer, seconds: number): readonly string[] {
     if (!this.picture.rig) throw new Error('The picture names no rig of the walker, so a session has nothing to stand its eyes on.');
+    const renderer = frame.renderer;
     this.dress(null);
     this.sessionRig.updateMatrixWorld(true);
+    if (this.look?.drawSample) return this.drawEyesWithLook(frame, seconds);
     renderer.setClearColor(0x000000, 1);
     renderer.clear();
     // No last pass runs in a session, so the drawer's own shaders apply the flat view's curve and the display's transfer while this draw runs.
@@ -513,7 +555,98 @@ export class StandInWorld implements DrawableScene {
     return SESSION_PASSES;
   }
 
+  /** What a session's draw does to the colour it writes, as it stands now: with a look that draws, or without. */
+  get sessionColour(): string {
+    return this.look?.drawSample ? SESSION_COLOUR_LOOK : SESSION_COLOUR;
+  }
+
+  /**
+   * A frame of a session where a look draws: each eye of the device goes through the look's own sample and the
+   * frame's last pass (FrameRenderer.drawEye), in buffers of the eye's size, and is laid into its part of the
+   * layer. The eyes are the device's, on the rig: their places and their projections are copied whole into
+   * cameras of the drawer's own, and three's session manager lays no eye under a draw while the passes run,
+   * so that every pass of the look has the one camera it was handed.
+   */
+  private drawEyesWithLook(frame: FrameRenderer, seconds: number): readonly string[] {
+    const renderer = frame.renderer;
+    const layer = renderer.getRenderTarget();
+    if (!layer) throw new Error('No layer of a session is bound, so the eyes have nothing to be drawn into.');
+    renderer.setClearColor(0x000000, 1);
+    renderer.clear();
+    const xr = renderer.xr;
+    // The device's head pose of this display frame, laid on the rig: what a draw of three's own would do first.
+    xr.updateCamera(this.sessionCamera);
+    const eyes = xr.getCamera().cameras;
+    const wasEnabled = xr.enabled;
+    xr.enabled = false;
+    try {
+      this.look!.beginFrame?.(frame, seconds, 1);
+      const scene = {
+        grade: this.grade,
+        drawSample: (ctx: SampleContext) => this.sampleOfLook(ctx),
+      };
+      eyes.forEach((eye, i) => {
+        // An eye the device gives no size has nothing to be drawn into: a device that shows one eye lays the first
+        // over the whole layer and gives the second no width. No buffer is made for it and no sample is drawn.
+        if (!(eye.viewport.z > 0 && eye.viewport.w > 0)) return;
+        let camera = this.eyeCameras[i];
+        if (!camera) {
+          camera = new THREE.PerspectiveCamera();
+          // Its place is the device's, set whole below: nothing makes it again from parts.
+          camera.matrixAutoUpdate = false;
+          camera.matrixWorldAutoUpdate = false;
+          this.eyeCameras[i] = camera;
+        }
+        camera.matrixWorld.copy(eye.matrixWorld);
+        camera.matrixWorldInverse.copy(eye.matrixWorldInverse);
+        camera.matrix.copy(eye.matrixWorld);
+        camera.matrixWorld.decompose(camera.position, camera.quaternion, camera.scale);
+        camera.projectionMatrix.copy(eye.projectionMatrix);
+        camera.projectionMatrixInverse.copy(eye.projectionMatrixInverse);
+        camera.near = this.sessionCamera.near;
+        camera.far = this.sessionCamera.far;
+        frame.drawEye(scene, { time: seconds, camera, layer, part: [eye.viewport.x, eye.viewport.y, eye.viewport.z, eye.viewport.w] });
+      });
+    } finally {
+      xr.enabled = wasEnabled;
+      renderer.setRenderTarget(layer);
+    }
+    return SESSION_PASSES_LOOK;
+  }
+
+  /**
+   * A sample drawn by the look. In the clean picture the words that float are no part of what the look draws:
+   * a line is in the air of its own place, by its own distance from the eye, and never in the air of the ground
+   * behind it (the lead's ruling of Dec 3, 2026, 1:09 PM MT). The look's last pass lays its air by the depth of
+   * what it drew, and the letters write none; so the words are hidden for the whole of the look's draw (its
+   * mirror too), and where the look adds the sample to the frame they are laid over it line by line, each
+   * through the look's own last pass at the line's own depth (./renderer.ts, accumulateUnder). The sample itself
+   * goes to the frame as the look hands it, pass for pass: a pixel no letter and no shadow covers has the bytes
+   * of the picture without the words. A view of the look's is drawn as it was.
+   */
+  private sampleOfLook(ctx: SampleContext): void {
+    const scene = { group: this.scene, camera: ctx.camera, picture: this.picture };
+    const lines = this.words && this.words.group.visible && ctx.diagnostic === null ? this.words.layers(ctx.camera, ctx.width, ctx.height) : [];
+    if (!this.words || lines.length === 0) {
+      this.look!.drawSample!(ctx, scene);
+      return;
+    }
+    this.words.group.visible = false;
+    try {
+      this.look!.drawSample!({ ...ctx, accumulate: (material) => ctx.accumulateUnder(material, lines) }, scene);
+    } finally {
+      this.words.group.visible = true;
+    }
+  }
+
   drawSample(ctx: SampleContext): void {
+    // The clean picture, and a view that is not the drawer's own, are the look's where it draws: the list is
+    // dressed as for the clean picture and handed over, in the drawer's one scene.
+    if (this.look?.drawSample && (ctx.diagnostic === null || this.viewsOfLook().includes(ctx.diagnostic))) {
+      this.dress(null);
+      this.sampleOfLook(ctx);
+      return;
+    }
     this.dress(ctx.diagnostic);
     const r = ctx.frame.renderer;
     r.setRenderTarget(ctx.sceneTarget);
@@ -521,6 +654,52 @@ export class StandInWorld implements DrawableScene {
     r.clear();
     r.render(this.scene, ctx.camera);
     ctx.accumulate();
+  }
+
+  /**
+   * How many pixels of a picture of this size are a part's own: where a piece of the part is the nearest thing
+   * of the list, through the camera as it stands. Counted by drawing the list once more into a target of its
+   * own, the part's pieces white and every other stand-in and built model black, one sample through the middle of each pixel,
+   * and counting the white. The picture the page holds is not touched; the words that float and the marks of a
+   * view are no stand-ins and hide nothing here. The next draw dresses the list again.
+   */
+  ownPixels(renderer: THREE.WebGLRenderer, part: string, width: number, height: number): number {
+    const marksShown = this.marks.visible;
+    try {
+      for (const kept of this.kept.values()) {
+        const u = (kept.mesh.material as THREE.RawShaderMaterial).uniforms;
+        const own = kept.thing.part === part ? 1 : 0;
+        u.uTint.value.set(own, own, own);
+        u.uFlat.value = 1;
+        u.uMark.value = 0;
+        kept.mesh.visible = true;
+      }
+      this.models?.dress((thing) => (thing.part === part ? [1, 1, 1] : [0, 0, 0]));
+      this.marks.visible = false;
+      if (this.words) this.words.group.visible = false;
+      const aspect = width / height;
+      this.camera.aspect = aspect;
+      this.camera.fov = this.picture?.viewHeightDegrees ?? viewHeightDegrees(this.numbers.fovWidthDegrees, aspect);
+      this.camera.clearViewOffset();
+      this.camera.updateProjectionMatrix();
+      return countWhite(renderer, width, height, () => renderer.render(this.scene, this.camera));
+    } finally {
+      this.marks.visible = marksShown;
+    }
+  }
+
+  /**
+   * Resolves once the files of every built model of the picture are loaded, or have failed, and lays the
+   * picture again with them. A frame that is asked for by its tick waits on this, so that it is the same frame
+   * on every load; the loop of a visitor's page does not wait, and draws a model from the frame its file is there.
+   */
+  async settled(): Promise<void> {
+    if (this.models) {
+      await this.models.settled();
+      this.show(this.picture);
+    }
+    // The look's own loads come after: laying the list dressed every loaded model, and a dressing may have started one.
+    await this.look?.settled?.();
   }
 
   /** What stands in the picture, counted from the list it is drawn from. */
@@ -533,16 +712,47 @@ export class StandInWorld implements DrawableScene {
       things: this.picture.things.length,
       standIns: flagged.length,
       standInParts: parts,
-      // The parts drawn in the set of greys of a rig that moves by itself, as the picture names them.
+      // The parts that stand in the picture as built models, as the list names them: a part is a stand-in's, a built model's, or both while a folder hands in the two.
+      modelParts: [...new Set(this.picture.things.filter((t) => t.is === 'model').map((t) => t.part))],
+      // The parts of the rigs that move by themselves, as the picture names them. A stand-in of such a part is drawn in the rig's own set of greys; a built model of one is drawn as the model it is.
       rigParts: [...this.rigs],
+      // Whether a look draws the sample of the clean picture, in the flat view and in each eye of a session; where none does, the drawer's plain pass runs.
+      lookDraws: Boolean(this.look?.drawSample),
       words: this.picture.things.filter((t) => t.is === 'words').length,
       wordsDrawn: this.words ? this.words.drawn() : [],
       wordsFilled: this.words ? this.words.filled : 0,
       models: this.picture.things.filter((t) => t.is === 'model').length,
+      // The built models as they are drawn: how many the list names, how many are drawn, the files on their way and the files that failed.
+      modelsDrawn: this.models ? { ...this.models.describe(), lookWithout: [...(this.look?.without ?? [])] } : null,
       shapesBuilt: this.builtCount,
       passesASample: ['scene'],
-      diagnostics: [...STANDIN_VIEWS],
+      diagnostics: [...STANDIN_VIEWS, ...this.viewsOfLook()],
     };
+  }
+
+  /** Where the drawer's camera stands with the picture it holds, how it is turned, and the height of its view as the last frame had it. */
+  cameraNow(): { p: number[]; q: number[]; viewHeightDegrees: number } {
+    return { p: this.camera.position.toArray(), q: this.camera.quaternion.toArray(), viewHeightDegrees: this.camera.fov };
+  }
+
+  /**
+   * The ball one part fills in the world as the list has it now: around the box of every stand-in piece and every
+   * built model of the part that is drawn. Null where nothing of the part is drawn.
+   */
+  ballOfPart(part: string): { middle: [number, number, number]; radiusM: number } | null {
+    const all = new THREE.Box3();
+    const one = new THREE.Box3();
+    for (const kept of this.kept.values()) if (kept.thing.part === part) all.union(one.setFromObject(kept.mesh));
+    for (const root of this.models?.rootsOf(part) ?? []) all.union(one.setFromObject(root));
+    if (all.isEmpty()) return null;
+    const ball = all.getBoundingSphere(new THREE.Sphere());
+    return { middle: [ball.center.x, ball.center.y, ball.center.z], radiusM: ball.radius };
+  }
+
+  /** The views the look draws in the drawer's place: its own list, less the drawer's own views. None where the look draws no sample. */
+  viewsOfLook(): string[] {
+    if (!this.look?.drawSample) return [];
+    return (this.look.views ?? []).filter((view) => !(STANDIN_VIEWS as readonly string[]).includes(view));
   }
 
   /** The list the picture is drawn from, as it stands: every thing with its part, unit, flag, shape and pose. */

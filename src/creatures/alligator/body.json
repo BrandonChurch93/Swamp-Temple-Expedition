@@ -1,0 +1,275 @@
+{
+  "note": "What the page and the tests read of the alligator's built body (kit/06-ASSETS.md, Built assets): the folder the file lies under, and the file's skeleton as its bake wrote it down. Every number here is written by pipeline/blender/alligator/record.py on the bake branch from what the bake script wrote beside the file (./model.json names the branch and the commits); none is set by hand. under: the folder the build copies into the site; the file's path under it is creatures.alligator.build.model of the config. skin and skeleton: the names of the node of the one mesh and of the node the bones hang under. material: the kit's name the look dresses the mesh by. bones: every bone by its name in the file. nose: the first joint of the spine at rest, in the body's frame (metres, +y up, the nose toward -z, the origin at the middle of the solid of world/layout.json). spine: the chain from the nose to the tip of the tail, each bone with its length in metres and its turn at rest in the frame of the bone it hangs on. legs: the four legs, each with the bone of the spine it hangs on and its bones one after another from the body outward, each bone with its turn at rest in the frame of the bone it hangs on; the rig lays them back along the flank while the body glides. jointsUpM: how far each joint of the chain lies over its rest height in the rest pose afloat, in which the bake found only the eye bumps, the nostrils and tips of scutes over the water (the lead's ruling of Dec 3, 2026, 9:00 AM MT). restSpanM: the lowest and the highest of the mesh's points at rest on each axis. waterOverMiddleM: how far the water of world/layout.json lies over the middle of the solid, as the bake read it.",
+  "under": "public",
+  "skin": "alligator",
+  "skeleton": "alligator-skeleton",
+  "material": [
+    "alligator-hide"
+  ],
+  "bytes": 830904,
+  "sha256": "43b3456400f523422a6001b22c5e569a373a1b2fd6948d3bfc87febe5110d273",
+  "bones": [
+    "head",
+    "trunk-1",
+    "trunk-2",
+    "trunk-3",
+    "tail-1",
+    "tail-2",
+    "tail-3",
+    "tail-4",
+    "jaw",
+    "leg-front-left-upper",
+    "leg-front-left-lower",
+    "leg-front-left-foot",
+    "leg-front-right-upper",
+    "leg-front-right-lower",
+    "leg-front-right-foot",
+    "leg-hind-left-upper",
+    "leg-hind-left-lower",
+    "leg-hind-left-foot",
+    "leg-hind-right-upper",
+    "leg-hind-right-lower",
+    "leg-hind-right-foot"
+  ],
+  "nose": [
+    0.0,
+    0.0,
+    -1.9
+  ],
+  "spine": [
+    {
+      "name": "head",
+      "lengthM": 0.92036,
+      "q": [
+        0,
+        0.7071067690849304,
+        0.7071067690849304,
+        0
+      ]
+    },
+    {
+      "name": "trunk-1",
+      "lengthM": 0.45727,
+      "q": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "trunk-2",
+      "lengthM": 0.45726,
+      "q": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "trunk-3",
+      "lengthM": 0.45727,
+      "q": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "tail-1",
+      "lengthM": 0.37696,
+      "q": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "tail-2",
+      "lengthM": 0.37696,
+      "q": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "tail-3",
+      "lengthM": 0.37696,
+      "q": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "tail-4",
+      "lengthM": 0.37696,
+      "q": [
+        0,
+        0,
+        0,
+        1
+      ]
+    }
+  ],
+  "jointsUpM": [
+    0.2737,
+    0.0173,
+    -0.0608,
+    -0.1388,
+    -0.2169,
+    -0.2813,
+    -0.3456,
+    -0.41,
+    -0.4744
+  ],
+  "legs": [
+    {
+      "on": "trunk-1",
+      "bones": [
+        {
+          "name": "leg-front-left-upper",
+          "q": [
+            -4.739672476716805e-08,
+            -0.3742765486240387,
+            -0.4920891523361206,
+            0.7859805226325989
+          ]
+        },
+        {
+          "name": "leg-front-left-lower",
+          "q": [
+            -0.5334389209747314,
+            0.3545742928981781,
+            -0.654036283493042,
+            0.40243834257125854
+          ]
+        },
+        {
+          "name": "leg-front-left-foot",
+          "q": [
+            0.37120550870895386,
+            -0.10023608058691025,
+            0.11312539130449295,
+            0.9161669611930847
+          ]
+        }
+      ]
+    },
+    {
+      "on": "trunk-1",
+      "bones": [
+        {
+          "name": "leg-front-right-upper",
+          "q": [
+            -4.739672476716805e-08,
+            0.3742765486240387,
+            0.4920891523361206,
+            0.7859805226325989
+          ]
+        },
+        {
+          "name": "leg-front-right-lower",
+          "q": [
+            -0.5334389209747314,
+            -0.3545742928981781,
+            0.654036283493042,
+            0.40243834257125854
+          ]
+        },
+        {
+          "name": "leg-front-right-foot",
+          "q": [
+            0.37120550870895386,
+            0.10023608058691025,
+            -0.11312539130449295,
+            0.9161669611930847
+          ]
+        }
+      ]
+    },
+    {
+      "on": "trunk-3",
+      "bones": [
+        {
+          "name": "leg-hind-left-upper",
+          "q": [
+            -8.50898729254368e-09,
+            -0.11714792251586914,
+            -0.8756130933761597,
+            0.46859169006347656
+          ]
+        },
+        {
+          "name": "leg-hind-left-lower",
+          "q": [
+            -0.7648418545722961,
+            0.40631815791130066,
+            -0.022373955696821213,
+            0.4994215667247772
+          ]
+        },
+        {
+          "name": "leg-hind-left-foot",
+          "q": [
+            0.761168897151947,
+            -0.23941510915756226,
+            -0.08831588178873062,
+            0.5962404608726501
+          ]
+        }
+      ]
+    },
+    {
+      "on": "trunk-3",
+      "bones": [
+        {
+          "name": "leg-hind-right-upper",
+          "q": [
+            -8.50898729254368e-09,
+            0.11714792251586914,
+            0.8756130933761597,
+            0.46859169006347656
+          ]
+        },
+        {
+          "name": "leg-hind-right-lower",
+          "q": [
+            -0.7648418545722961,
+            -0.40631815791130066,
+            0.022373955696821213,
+            0.4994215667247772
+          ]
+        },
+        {
+          "name": "leg-hind-right-foot",
+          "q": [
+            0.761168897151947,
+            0.23941510915756226,
+            0.08831588178873062,
+            0.5962404608726501
+          ]
+        }
+      ]
+    }
+  ],
+  "restSpanM": {
+    "low": [
+      -1.00711,
+      -0.2983,
+      -1.9
+    ],
+    "high": [
+      1.00711,
+      0.27486,
+      1.9
+    ]
+  },
+  "waterOverMiddleM": 0.15
+}

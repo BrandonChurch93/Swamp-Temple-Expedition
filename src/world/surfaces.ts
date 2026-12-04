@@ -1,0 +1,286 @@
+// The surfaces of the world, by the name of their material (kit/02-SUBJECT.md, Materials; kit/04-LOOK.md,
+// 4. Materials): how rotten wood, bark, moss, silt and worn stone answer the light. A surface here is a recipe
+// worked out by code in the world's own metres: the grain along a plank or up a trunk, the furrows of bark,
+// the seams between planks, lichen specks, moss where a face looks up or stands near the water, and the dark
+// wet band at the water line. A built model keeps the maps of its own file and takes this grain over them.
+//
+// Every number comes from the look file (`surfaces`), read by ./look.ts. Nothing here glows: a surface only
+// gives back a share of the light that falls on it.
+import * as THREE from 'three';
+import type { LookNumbers, Triple } from './look.ts';
+
+/** What every surface of a look shares: the seed, the water's height, and the uniforms of the pass it is drawn in. */
+export interface SurfaceFacts {
+  seed: number;
+  waterY: number;
+  /** The uniforms the look sets by pass: the water's height, how far the eye sees into the water, and 1 in the world's own pass (0 in the mirror). */
+  pass: { uLookWaterY: { value: number }; uLookSee: { value: number }; uLookOn: { value: number }; uLookPlain: { value: number } };
+}
+
+/** Where the grain of a surface runs: along an attribute of the mesh (`aLookGrain`), along its tangents, or up. */
+export type GrainFrom = 'attribute' | 'tangent' | 'up';
+
+const SURFACE_PARS = /* glsl */ `
+varying vec3 vLookWorld;
+#ifdef LOOK_OWN_SPACE
+  varying vec3 vLookOwn;
+#endif
+varying vec3 vLookGrain;
+uniform float uLookWaterY;
+uniform float uLookSee;
+uniform float uLookOn;
+uniform float uLookPlain;
+uniform float uSfOn;
+uniform vec3 uSfSeed;
+uniform vec3 uSfColour;
+uniform vec3 uSfDark;
+uniform vec4 uSfGrain;
+uniform vec4 uSfMore;
+uniform vec3 uSfMoss;
+uniform vec4 uSfLichen;
+uniform vec4 uSfSheet;
+uniform vec4 uSfPatch;
+uniform vec4 uSfMossWhere;
+uniform vec4 uSfWet;
+uniform vec4 uSfTone;
+uniform vec2 uSfCluster;
+float sfHash(vec3 p) {
+  p = fract(p * 0.3183099 + vec3(0.71, 0.113, 0.419));
+  p *= 17.0;
+  return fract(p.x * p.y * p.z * (p.x + p.y + p.z));
+}
+float sfNoise(vec3 x) {
+  vec3 i = floor(x);
+  vec3 f = fract(x);
+  f = f * f * (3.0 - 2.0 * f);
+  return mix(
+    mix(mix(sfHash(i), sfHash(i + vec3(1.0, 0.0, 0.0)), f.x), mix(sfHash(i + vec3(0.0, 1.0, 0.0)), sfHash(i + vec3(1.0, 1.0, 0.0)), f.x), f.y),
+    mix(mix(sfHash(i + vec3(0.0, 0.0, 1.0)), sfHash(i + vec3(1.0, 0.0, 1.0)), f.x), mix(sfHash(i + vec3(0.0, 1.0, 1.0)), sfHash(i + vec3(1.0, 1.0, 1.0)), f.x), f.y),
+    f.z);
+}
+float sfFbm(vec3 p) {
+  float a = 0.5;
+  float s = 0.0;
+  for (int i = 0; i < 4; i++) {
+    s += a * sfNoise(p);
+    p = p * 2.03 + vec3(11.3, 5.1, 7.7);
+    a *= 0.5;
+  }
+  return s / 0.9375;
+}
+vec3 sfBump(vec3 surfPos, vec3 surfNorm, vec2 dHdxy) {
+  vec3 sx = dFdx(surfPos);
+  vec3 sy = dFdy(surfPos);
+  vec3 r1 = cross(sy, surfNorm);
+  vec3 r2 = cross(surfNorm, sx);
+  float det = dot(sx, r1);
+  vec3 grad = sign(det) * (dHdxy.x * r1 + dHdxy.y * r2);
+  return normalize(abs(det) * surfNorm - grad);
+}
+`;
+
+// After the normal of the fragment is known: the colour, the roughness and the small relief of the surface.
+const SURFACE_BODY = /* glsl */ `
+if (uSfOn > 0.5 && uLookPlain < 0.5) {
+  // The place in the world itself: in the water's mirror the world is drawn turned over, and the grain must not turn with it.
+  vec3 sfP = vLookWorld;
+  vec3 sfN = inverseTransformDirection(normal, viewMatrix);
+  if (uLookOn < 0.5) { sfP.y = 2.0 * uLookWaterY - sfP.y; sfN.y = -sfN.y; }
+  float sfOverWater = sfP.y - uLookWaterY;
+  #ifdef LOOK_OWN_SPACE
+    // A shape that moves (a hand, a tool, a creature) carries its grain with it: the grain is laid by the place in the
+    // shape's own space at rest, never by where the shape happens to be in the world.
+    sfP = vLookOwn;
+  #endif
+  #ifdef USE_COLOR
+    vec3 sfMask = vColor.rgb;
+  #else
+    vec3 sfMask = vec3(0.0, 0.0, 1.0);
+  #endif
+  sfP += uSfSeed;
+  vec3 sfG = normalize(vLookGrain);
+  float sfAlong = dot(sfP, sfG);
+  vec3 sfAcross = sfP - sfG * sfAlong;
+  // The seams between planks, and each plank a little its own.
+  float sfPlank = 0.5;
+  float sfSeam = 0.0;
+  // Each plank's grain is slid along it by its own length; a surface without planks is slid by none, or its grain
+  // would swirl wherever the direction of the grain turns over a shape (a head's unwrap, a trunk's round).
+  float sfSlide = 0.0;
+  vec3 sfS = cross(sfG, sfN);
+  float sfSl = length(sfS);
+  if (uSfMore.x > 0.0 && sfSl > uSfTone.w) {
+    float s = dot(sfP, sfS / sfSl) / uSfMore.x;
+    sfPlank = sfHash(vec3(floor(s), 3.0, 9.0));
+    sfSlide = sfPlank * 37.0;
+    float f = fract(s);
+    sfSeam = 1.0 - smoothstep(0.0, uSfTone.z, min(f, 1.0 - f));
+  }
+  vec3 sfGp = sfAcross / uSfGrain.y + sfG * (sfAlong / uSfGrain.x + sfSlide);
+  // Where a pixel is wider than the grain, the grain goes to its mean: no single bright or dark pixels far off.
+  float sfWide = length(fwidth(vLookWorld));
+  float sfFar = smoothstep(0.25, 1.5, sfWide / uSfGrain.y);
+  float sfN1 = mix(sfFbm(sfGp), 0.5, sfFar);
+  float sfFurrow = mix(smoothstep(0.0, uSfTone.x, abs(2.0 * sfFbm(sfGp * 0.5 + 3.7) - 1.0)) * (0.7 + 0.3 * sfN1), 0.7, sfFar);
+  float sfH = mix(sfN1, sfFurrow, uSfGrain.z);
+  float sfFine = mix(sfNoise(sfP / uSfPatch.w), 0.5, smoothstep(0.35, 1.5, sfWide / uSfPatch.w));
+  vec3 sfAlbedo = mix(uSfDark, uSfColour, clamp(sfH * (0.75 + 0.5 * sfFine), 0.0, 1.0)) * (1.0 + uSfTone.y * (sfPlank - 0.5));
+  sfAlbedo = mix(sfAlbedo, uSfDark * 0.5, sfSeam);
+  #ifdef USE_BUMPMAP
+    // A height sheet of the maker's (./maps.ts): dark in its furrows, the surface's own colour on its ridges, in place of the made grain.
+    sfH = texture2D(bumpMap, vBumpMapUv).r;
+    // Darker deep in a furrow than the height alone says, and each stretch of the surface a little its own.
+    sfAlbedo = mix(uSfDark, uSfColour, sfH * sfH) * (1.0 + uSfTone.y * (sfFbm(sfP / uSfPatch.x + 5.0) - 0.5));
+    sfSeam = 0.0;
+  #endif
+  #ifdef USE_MAP
+    // A colour sheet of the maker's: the surface's own colour is the sheet's, and so are its seams.
+    sfAlbedo = texture2D(map, vMapUv).rgb * uSfSheet.rgb;
+    sfSeam = 0.0;
+  #endif
+  float sfRough = uSfMore.w;
+  // Lichen: pale specks on what has stood long in the air. Where a pixel is wider than a speck the specks go to their mean:
+  // the share of the surface they cover, so that a stone keeps its pale tone far off.
+  // It gathers: a second, wider field moves the specks' own, so that they stand as blotches in a few stretches and
+  // leave most of the surface bare (the field takes away more than it gives), and the pale tone far off goes with the same field.
+  float sfGather = uSfCluster.y * (2.0 * sfFbm(sfP / uSfCluster.x + 43.0) - 1.35);
+  float sfLichen = mix(smoothstep(0.6, 0.7, sfFbm(sfP / uSfPatch.z + 17.0) + sfGather), uSfLichen.w * clamp(1.0 + 4.0 * sfGather, 0.0, 2.0), smoothstep(0.1, 0.6, sfWide / uSfPatch.z)) * uSfMore.z;
+  sfAlbedo = mix(sfAlbedo, uSfLichen.rgb * (0.7 + 0.6 * sfFine), sfLichen);
+  // Moss: where a face looks up, near the water, and where the model's own mask (red) says so.
+  float sfLow = 1.0 - smoothstep(0.0, uSfMossWhere.z, sfOverWater);
+  float sfField = sfFbm(sfP / uSfPatch.x + 31.0) + uSfMossWhere.x * sfN.y + uSfMossWhere.y * sfLow + uSfPatch.y * sfMask.r + uSfMore.y - 1.0;
+  float sfMoss = smoothstep(uSfMossWhere.w, uSfMossWhere.w + 0.2, sfField) * step(0.001, uSfMore.y + sfMask.r);
+  sfAlbedo = mix(sfAlbedo, uSfMoss * (0.45 + 1.1 * sfFine * sfN1), sfMoss);
+  sfRough = mix(sfRough, 1.0, sfMoss);
+  sfH = mix(sfH, 0.6 + 0.4 * sfFine, sfMoss);
+  // Wet: the dark band at the water line, and where the model's own mask (green) says so.
+  float sfWet = clamp(1.0 - smoothstep(0.0, uSfWet.x, sfOverWater) + sfMask.g, 0.0, 1.0);
+  sfAlbedo *= (1.0 - uSfWet.y * sfWet) * mix(uSfWet.w, 1.0, sfMask.b);
+  sfRough = mix(sfRough, uSfWet.z, sfWet * (1.0 - sfMoss));
+  // The small relief: the height, bent into the normal, and let go where a pixel is wider than the grain.
+  float sfHm = sfH * uSfGrain.w * (1.0 - smoothstep(0.04, 0.3, sfWide / uSfGrain.y)) * (1.0 - sfSeam) - sfSeam * uSfGrain.w;
+  #if defined(USE_NORMALMAP) || defined(USE_BUMPMAP)
+    // The maker's sheet has bent the normal already: the look's own made relief stays out, but for the moss that lies over it.
+    sfHm *= sfMoss;
+  #endif
+  normal = sfBump(-vViewPosition, normal, vec2(dFdx(sfHm), dFdy(sfHm)));
+  diffuseColor.rgb = sfAlbedo;
+  roughnessFactor = sfRough;
+}
+#ifdef USE_COLOR
+else {
+  // A model's vertex colour is the look's masks, never a colour: where the surface is not drawn (the light view,
+  // a stand-in's grey) the one colour of the material stands, untinted by them.
+  diffuseColor.rgb = diffuse;
+}
+#endif
+`;
+
+// A thin surface (a leaf) lets through a share of the light that falls on its far face: the sun where no shadow lies on
+// it, and the soft light of what stands around. Nothing is added that no light gives.
+const THROUGH = /* glsl */ `
+if (uSfOn > 0.5 && uLookPlain < 0.5 && uSfSheet.w > 0.0) {
+  vec3 sfBack = -geometryNormal;
+  #if NUM_DIR_LIGHTS > 0
+    float sfLit = max(dot(sfBack, directionalLights[0].direction), 0.0);
+    #if defined(USE_SHADOWMAP) && NUM_DIR_LIGHT_SHADOWS > 0
+      if (receiveShadow) sfLit *= getShadow(directionalShadowMap[0], directionalLightShadows[0].shadowMapSize, directionalLightShadows[0].shadowIntensity, directionalLightShadows[0].shadowBias, directionalLightShadows[0].shadowRadius, vDirectionalShadowCoord[0]);
+    #endif
+    reflectedLight.directDiffuse += uSfSheet.w * sfLit * directionalLights[0].color * BRDF_Lambert(material.diffuseColor);
+  #endif
+  #if defined(USE_ENVMAP) && defined(STANDARD)
+    reflectedLight.indirectDiffuse += uSfSheet.w * getIBLIrradiance(sfBack) * RECIPROCAL_PI * material.diffuseColor;
+  #endif
+}
+`;
+
+// What stands in the water is seen a hand's depth into it and no deeper: its light is lost with the length of the way under the surface.
+const SEE_INTO = /* glsl */ `
+if (uLookOn > 0.5 && vLookWorld.y < uLookWaterY && cameraPosition.y > uLookWaterY) {
+  vec3 lookV = normalize(cameraPosition - vLookWorld);
+  gl_FragColor.rgb *= exp(-(uLookWaterY - vLookWorld.y) / (max(lookV.y, 0.001) * uLookSee));
+}
+`;
+
+const colourOf = (t: Triple) => new THREE.Color().setRGB(t[0], t[1], t[2], THREE.LinearSRGBColorSpace);
+
+/** The offset of the grain in the world, from the seed alone: the same seed, the same grain. */
+export function grainOffset(seed: number): Triple {
+  const part = (by: number) => ((Math.imul(seed ^ by, 2654435761) >>> 0) % 4096) / 16;
+  return [part(0x9e37), part(0x85eb), part(0xc2b2)];
+}
+
+// The place of a corner in its shape's own space at rest, in metres: `position` is the corner before any skeleton
+// bends it, and the lengths of the model matrix's columns are the sizes the shape is drawn at.
+const OWN_PLACE = 'vLookOwn = position * vec3(length(modelMatrix[0].xyz), length(modelMatrix[1].xyz), length(modelMatrix[2].xyz));';
+
+/**
+ * The material of one surface. `name` is a key of `surfaces.byName` in the look file, or null for a grey
+ * stand-in that has no surface yet (the look's `standIn`). `own` is the material a built model came with:
+ * its maps (colour, normal) are kept under the recipe. `moves` says the mesh is bent by a skeleton: its grain is
+ * then laid in the shape's own space at rest, as it is for every surface the look file calls carried.
+ */
+export function surfaceMaterial(name: string | null, look: LookNumbers, facts: SurfaceFacts, grain: GrainFrom, own: THREE.MeshStandardMaterial | null = null, moves = false): THREE.MeshStandardMaterial {
+  const s = look.surfaces;
+  const grey = look.standIn.albedo01;
+  const material = new THREE.MeshStandardMaterial({ color: colourOf([grey, grey, grey]), roughness: look.standIn.roughness01, metalness: 0 });
+  if (own) {
+    material.normalMap = own.normalMap;
+    material.normalScale.copy(own.normalScale);
+    material.vertexColors = own.vertexColors;
+    material.side = own.side;
+  }
+  let numbers = null;
+  if (name !== null) {
+    if (!Object.hasOwn(s.byName, name)) throw new Error(`The look file has no surface "${name}" (surfaces.byName). The surfaces are: ${Object.keys(s.byName).join(', ')}.`);
+    numbers = s.byName[name];
+  }
+  const n = numbers;
+  if (n) {
+    // A metal mirrors what stands around it in its own colour; a flame gives its colour as light, and nothing else does.
+    material.metalness = n.metal01;
+    material.emissive = colourOf(n.colour);
+    material.emissiveIntensity = n.glow;
+  }
+  const uniforms: Record<string, { value: unknown }> = {
+    ...facts.pass,
+    uSfOn: { value: n ? 1 : 0 },
+    uSfSeed: { value: new THREE.Vector3(...grainOffset(facts.seed)) },
+    uSfColour: { value: new THREE.Vector3(...(n ? n.colour : [grey, grey, grey])) },
+    uSfDark: { value: new THREE.Vector3(...(n ? n.darkColour : [grey, grey, grey])) },
+    uSfGrain: { value: n ? new THREE.Vector4(n.grainM[0], n.grainM[1], n.furrow01, n.reliefM) : new THREE.Vector4(1, 1, 0, 0) },
+    uSfMore: { value: n ? new THREE.Vector4(n.seamM, n.moss01, n.lichen01, n.roughness01) : new THREE.Vector4(0, 0, 0, look.standIn.roughness01) },
+    uSfMoss: { value: new THREE.Vector3(...s.mossColour) },
+    uSfLichen: { value: new THREE.Vector4(...s.lichenColour, s.lichenFarShare01) },
+    uSfSheet: { value: new THREE.Vector4(...(n ? n.sheetTint : [1, 1, 1]), n ? n.through01 : 0) },
+    // The model's moss mask weighs by the look's one number, times the surface's own: a stone asks for more of it than a plank.
+    uSfPatch: { value: new THREE.Vector4(s.mossPatchM, s.mossMask01 * (n ? n.mossMaskTimes : 1), s.lichenM, s.fineM) },
+    uSfMossWhere: { value: new THREE.Vector4(s.mossUp, s.mossLow, s.mossLowM, s.mossEdge) },
+    uSfWet: { value: new THREE.Vector4(s.wetBandM, s.wetDarken01, s.wetRoughness01, s.hollowDarken01) },
+    uSfTone: { value: new THREE.Vector4(s.furrowWidth01, s.plankVary01, s.seamWidth01, s.seamFaceSin) },
+    uSfCluster: { value: new THREE.Vector2(s.lichenClusterM, s.lichenCluster01) },
+  };
+  // The grain of a shape that moves goes with the shape.
+  const ownSpace = moves || (n !== null && n.carried01 > 0);
+  material.onBeforeCompile = (shader) => {
+    Object.assign(shader.uniforms, uniforms);
+    const grainLine = grain === 'attribute' ? 'vLookGrain = aLookGrain;' : grain === 'tangent' ? (ownSpace ? 'vLookGrain = normalize(tangent.xyz);' : 'vLookGrain = normalize(mat3(modelMatrix) * tangent.xyz);') : 'vLookGrain = vec3(0.0, 1.0, 0.0);';
+    shader.vertexShader = shader.vertexShader
+      .replace('#include <common>', `#include <common>\nvarying vec3 vLookWorld;\nvarying vec3 vLookGrain;${ownSpace ? '\nvarying vec3 vLookOwn;' : ''}${grain === 'attribute' ? '\nattribute vec3 aLookGrain;' : grain === 'tangent' ? '\n#ifndef USE_TANGENT\nattribute vec4 tangent;\n#endif' : ''}`)
+      .replace('#include <project_vertex>', `#include <project_vertex>\nvLookWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;\n${ownSpace ? `${OWN_PLACE}\n` : ''}${grainLine}`);
+    shader.fragmentShader = shader.fragmentShader
+      .replace('#include <common>', `#include <common>\n${ownSpace ? '#define LOOK_OWN_SPACE\n' : ''}${SURFACE_PARS}`)
+      .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>\n${SURFACE_BODY}`)
+      .replace('#include <lights_fragment_end>', `#include <lights_fragment_end>\n${THROUGH}`)
+      .replace('#include <opaque_fragment>', `#include <opaque_fragment>\n${SEE_INTO}`);
+  };
+  // One program for each way the grain is found, shared by every surface: the surfaces differ by their numbers alone.
+  material.customProgramCacheKey = () => `look-surface-${grain}${ownSpace ? '-own' : ''}`;
+  material.name = name ?? '';
+  return material;
+}
+
+/** The names of the surfaces the look file has. */
+export function surfaceNames(look: LookNumbers): string[] {
+  return Object.keys(look.surfaces.byName);
+}

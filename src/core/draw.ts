@@ -157,16 +157,79 @@ export interface Words {
   why?: string;
 }
 
-/** A built model, named by its file. Room for what comes after the blockout: nobody builds it now. */
+/**
+ * A built model, named by its file. The engine loads the file with the maps it names and draws it where its
+ * pose puts it (./models.ts; the lead's ruling of 7:54 AM MT, Dec 3, 2026).
+ *
+ * What the file must be: binary glTF (`.glb`) under `public/`, in metres, +y up, in the frame of
+ * world/layout.json when its pose is no turn at [0, 0, 0] (so -z is into the site; glTF's own +z is the
+ * model's front). Its origin is the point the pose places; the pose turns and places and never scales, so the
+ * file holds the model at its true size. Its maps lie inside the file or beside it, named from its own folder.
+ *
+ * The colours a file gives its corners (`COLOR_0` of glTF) are the look's masks, never a colour (the lead's
+ * ruling of 9:00 AM MT, Dec 3, 2026): red where moss gathers, green where wet gathers, blue how open the skin
+ * is. The drawer leaves them out of the file's own material, so a model with no look on it shows its plain
+ * colour, and hands them to the look on the shapes it dresses (./look-hook.ts, `dressModel`: the attribute
+ * `color` of each mesh's geometry).
+ */
 export interface BuiltModel {
   is: 'model';
   part: string;
   unit: string;
   standIn: false;
+  /** A label of the scene's own beside the part (one part in two files, "whole" and "cut"). It names nothing in the file. */
   piece?: string;
-  /** The model's file, as a path from the root of the repo. */
+  /**
+   * Where it is given, the name of one node of the file: that node alone is drawn at the pose, and its rest
+   * place in the file is not read (a body in parts on pivots, each part placed by a rig). A name the file does
+   * not hold is not drawn, and is said. Where it is left out the whole file is drawn.
+   */
+  node?: string;
+  /**
+   * For a file that carries a skin (a skeleton that bends its mesh): the bones the unit sets at this tick, each
+   * by the name the file gives it. A bone that is not named rests as the file has it. Nothing is kept from one
+   * tick to the next: every bone is put back to its rest and then set from this list, so the same list gives
+   * the same shape whatever was drawn before. No action of the file is played and no clock is read. A name the
+   * file's skeleton does not hold is not drawn, and is said. A thing names bones or a node, not both.
+   */
+  bones?: Readonly<Record<string, BoneSet>>;
+  /** The model's file, as a path from the root of the repo: a `.glb` under `public/`, in plain names. */
   file: string;
   pose: Pose;
+}
+
+/**
+ * Where a unit sets one bone, in the frame of the bone's parent in the file (as glTF holds a node): its turn,
+ * and its place in metres where the bone also moves. Where `p` is left out the bone stays at its rest place and
+ * only turns, about its own origin: a joint.
+ */
+export interface BoneSet {
+  q: Quat;
+  p?: Vec3;
+}
+
+/**
+ * The light of one group, as the drawer of models takes it. Colours are linear, 0 to 1 a channel and more
+ * where a light is brighter than white paper; `strength` multiplies them.
+ *   far   light from far off, like the sun: `to` points from the world at the light.
+ *   dome  soft light from all round: the colour from above and the colour from below.
+ *   point light from one place, like a flame: `at` in the world, in metres; it reaches `reachM` and no further.
+ */
+export type GroupLight =
+  | { kind: 'far'; to: Vec3; colour: Vec3; strength: number }
+  | { kind: 'dome'; above: Vec3; below: Vec3; strength: number }
+  | { kind: 'point'; at: Vec3; colour: Vec3; strength: number; reachM: number };
+
+/** The light at a tick, by the name of its group (`look.lightGroups` of the config). A group left out is off. */
+export type Lights = Readonly<Record<string, GroupLight>>;
+
+/**
+ * The look (src/world/, the quality team's), as plain data: the light by group, pure, by tick, from the same
+ * world every folder's drawing reads. What of the look draws is in ./look-hook.ts, where the page finds it too.
+ */
+export interface WorldLook {
+  /** The light groups at a tick. */
+  lights(tick: number, world: World): Lights;
 }
 
 /** One thing to draw. */
@@ -253,6 +316,8 @@ export function faultsOf(list: DrawList, units: readonly string[]): string[] {
     if (thing.is !== 'standin' && thing.is !== 'model') return say(`"${String((thing as { is?: unknown }).is)}" is not a kind of thing of the contract`);
     if (!named(thing.part)) say('it names no part');
     if (thing.piece !== undefined && !named(thing.piece)) say('its piece has an empty name');
+    if (thing.is === 'model' && thing.node !== undefined && !named(thing.node)) say('its node has an empty name');
+    if (thing.is === 'model' && thing.node !== undefined && thing.bones !== undefined) say('it names a node and bones: a thing names one of the two');
     const key = `${thing.part}\u0000${thing.piece ?? ''}`;
     if (seen.has(key)) say(`the part and piece "${thing.part}"${thing.piece ? ` / "${thing.piece}"` : ''} stand twice in the list`);
     seen.add(key);
