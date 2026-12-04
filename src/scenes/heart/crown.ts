@@ -1,9 +1,14 @@
-// The crown of the giant tree of the heart: what `LOOK` shows over the temple front and no thing of the layout is
-// (the lead's ruling of Dec 3, 2026, 3:27 PM MT). A crown is no solid of the layout: no point and no solid moves, it
-// stops nobody, and the trunk stands where the layout has it. Until the lead has judged the made shape it is drawn
-// in the page as one grey stand-in at the crown's place. Its top is the top of the layout's trunk, read here by
-// code. Its lower edge and its width are the bake's (the table at `units.heart.build.models` of the config, written by the
-// script that the recipe beside the bake names; `crown.test.ts` holds this file's import to the config's path): read off `LOOK` and carried by `LOOK`'s camera to the upright plane through the trunk's axis.
+// The crown of the giant tree of the heart: built first on the lead's ruling of Dec 3, 2026, 3:27 PM MT. The manager
+// ruled since (Dec 3, 2026, 5:04 PM MT; the lead's note of 5:28 PM MT): `LOOK` is no target for this crown; what `LOOK`
+// shows over the temple front hangs on the roof trunk's limbs and is the gate's. The heart's trunk and crown stay the
+// layout's, behind and above, and their targets are the pictures the config names for the unit (`units.heart.keys`).
+// A crown is no solid of the layout: no point and no solid moves, it stops nobody, and the trunk stands where the
+// layout has it. Until the lead has judged the made shape it is drawn in the page as one grey stand-in at the crown's
+// place. Its top is the top of the layout's trunk, read here by code. Its lower edge and its width are the bake's (the
+// table at `units.heart.build.models` of the config, written by the script that the recipe beside the bake names;
+// `crown.test.ts` holds this file's import to the config's path). They were read off `LOOK` before that ruling and
+// carried by `LOOK`'s camera to the upright plane through the trunk's axis; they stand as the build's starting numbers
+// and rest on no picture of the unit: the camera of the unit's judged view sees the trunk and not the crown.
 import { NO_TURN, type StandIn } from '../../core/draw.ts';
 import type { WalkSources } from '../../walk/sources.ts';
 import { METHOD, partId, thingsOf, type OwnPart, type Thing } from '../logrun/blockout.ts';
