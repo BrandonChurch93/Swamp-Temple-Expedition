@@ -1,0 +1,47 @@
+{
+ "unit": "heart",
+ "seed": 1936,
+ "blender": "4.5.17 LTS",
+ "frame": "the frame of world/layout.json, metres, +y up; every file stands at its place with no pose",
+ "parts": [
+  {
+   "part": "heart.giant-tree-of-the-heart-crown",
+   "file": "giant-tree-of-the-heart-crown.glb",
+   "materials": [
+    "bark-of-the-heart-tree",
+    "canopy-leaf",
+    "hanging-moss"
+   ],
+   "triangles": 49791,
+   "bytes": 3474864,
+   "sha256": "ba23f9e5205ccf3a4a64b653fb8064cfdeddd22c2796a6af2cf6fd85476fa4ce"
+  }
+ ],
+ "maps": {},
+ "crown": {
+  "axis": [
+   -0.10000000149011612,
+   -47.70000076293945
+  ],
+  "topM": 22.0,
+  "boundsTopM": 22,
+  "lowerEdgeM": 11.605452537536621,
+  "widthM": 15.01995038986206,
+  "leftM": -7.5685319900512695,
+  "rightM": 7.451418399810791,
+  "trunkRadiusM": 0.75,
+  "fromLookCameraM": 93.70002175626901,
+  "topOfLooksFrameAtTheTrunkM": 16.61077117919922,
+  "limbs": 8,
+  "sprays": 124,
+  "leafPieces": 11537,
+  "twigs": 874,
+  "mossStrands": 110,
+  "built": {
+   "lowestM": 10.983431816101074,
+   "highestM": 22.0,
+   "leftM": -7.5685319900512695,
+   "rightM": 7.451418399810791
+  }
+ }
+}

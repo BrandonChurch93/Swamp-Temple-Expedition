@@ -131,6 +131,12 @@ export interface MechanismRow {
   lastsSeconds?: number;
   /** The cues of the sound list that it sets off, by their ids there. */
   cues?: string[];
+  /**
+   * Its change comes after the act that sets it off, at a moment of the world's (the wave that is born as the boat
+   * leaves, reaches the boat, and has passed it): the unit's system gives its cues then, each once, by `cue` of the
+   * step (./contract.ts), and the walk gives none of them at the act.
+   */
+  cuesLater?: true;
   open?: OpenMark;
 }
 
