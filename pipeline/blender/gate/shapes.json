@@ -364,7 +364,7 @@
    28,
    65
   ],
-  "crownRadiusM": 5.0, "rimDroopM": 2.0, "rimDroopNote": "Roof tree, take 6 (the lead's note n2200 of Dec 4, 2026, point 5: the crown's lowest leaves lower, so that some show under the frame's top edge; LOOK goes first). MEASURED by code: from the camera of boardwalk.look the frame's top edge passes 8.8 m over the water at the tree and 8.1 m at the crown's near rim, and the leaves began at 7.4 m. rimDroopM: how far the crown's underside hangs down at its rim, under leavesOverForkM; it grows with the square of the way out from the trunk, so the fork stays bare. crownRadiusM 4.0 before: LOOK's crown is wider than the temple's top.",
+  "crownRadiusM": 5.0, "rimDroopM": 0.6, "rimDroopNote": "Roof tree, take 6 (the lead's note n2200 of Dec 4, 2026, point 5: the crown's lowest leaves lower, so that some show under the frame's top edge; LOOK goes first). MEASURED by code: from the camera of boardwalk.look the frame's top edge passes 8.8 m over the water at the tree and 8.1 m at the crown's near rim, and the leaves began at 7.4 m. rimDroopM: how far the crown's underside hangs down at its rim, under leavesOverForkM; it grows with the square of the way out from the trunk, so the fork stays bare. 2.0 in take 6 hid the fork from that camera (STATED, from the page frame); 0.6 from take 7. crownRadiusM 4.0 before: LOOK's crown is wider than the temple's top.",
   "leavesOverForkM": 0.5,
   "underDomeRise01": 0.1,
   "massRadiusM": [
