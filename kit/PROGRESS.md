@@ -28,7 +28,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: owed by the build: the stone's place for Phase 3's clip (addendum 008, rule 15).
 - Open step: the quality team's looks go to Brandon unopened tonight; the lead opens each and names its faults once Brandon is up.
 - Open step: the boardwalk's built things draw on the page head `fd70c267`, its four running; onto `main` with batch 20; then its judged frames go to fresh reviewers.
-- Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the hall's mural surface, an arch before its webs; the landing's tick.
+- Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the landing's tick.
 - Open step: rulings owed, more: a set-back row at the fight for `S08`'s still; addendum 009's lift at E15; views showing one part; the far end's dark leaf masses; the two cues the world's take lost.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -1424,6 +1424,8 @@ none
 - Dec 4, 2026, 2:21 AM MT: `agent/creatures` `ecfeb841` and `agent/hero` `6c7c0430` (v84) are green, laid in batch 20 by note n2270; `agent/perform` `c7f6ebea` is green, its head over `main` runs (MEASURED by their builders).
 - Dec 4, 2026, 2:21 AM MT: the world's take on batch 19's tree: 39,416 ticks, 189 cues, 77 of 77 acts (MEASURED by `tools_builder`); two cues fewer than batch 18's, cause UNKNOWN: note n2270 has it traced.
 - Dec 4, 2026, 2:21 AM MT: status s2150 goes with eleven pictures, none opened by the lead: six of the walker's view at the vine curtain and walking up, five of the far end, a trial.
+- Dec 4, 2026, 2:25 AM MT: compaction, the hundred-and-forty-seventh. The check of the approved pictures passed, 26 of 26. After its summary, before its reading, a fault: status s2150 sent.
+- Dec 4, 2026, 2:35 AM MT: compaction, the hundred-and-forty-eighth. The check of the approved pictures passed, 26 of 26. After its summary, before its reading, a fault: three mails logged, one picture copied, notes n2290 sent to six helpers.
 
 ## From planning (Dec 1, 2026)
 
