@@ -793,7 +793,11 @@
       "build": {
         "note": "The flooded room's own numbers (src/scenes/flooded/). Each the build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of the far scenes.",
         "doorSinkSeconds": 2,
-        "doorSinkSecondsNote": "The seconds the far door and the head it carries take to sink by the whole of the travel world/layout.json gives them (2.6 m down), from the tick the last catch holds; the door stops the body until it is wholly down. The kit and the layout give the travel and no time; 2 s is that travel at the walking speed of the config. The build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/flooded/ (Dec 3, 2026)."
+        "doorSinkSecondsNote": "The seconds the far door and the head it carries take to sink by the whole of the travel world/layout.json gives them (2.6 m down), from the tick the last catch holds; the door stops the body until it is wholly down. The kit and the layout give the travel and no time; 2 s is that travel at the walking speed of the config. The build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/flooded/ (Dec 3, 2026).",
+        "models": "public/models/flooded/models.json",
+        "modelsNote": "The table of the unit's built models, from the root of the repo (src/scenes/flooded/made.ts): the files it names lie in its own folder, written by the bake that pipeline/blender/flooded/RECIPE.md names. A path, no number. The build's starting number (addendum 005, rule 23), set by the builder of src/scenes/flooded/ on the lead's word of Dec 4, 2026, 1:35 PM MT (note n2482, point 1: hand in as under public/models/roots/).",
+        "files": { "rough": "public/models/flooded/rough/models.json" },
+        "filesNote": "The tables of the unit's smaller sets, by the name of a tier of `tiers`, each from the root of the repo and beside the files it names: the same things in the same places as the full set of `models`, made by the same run of the script that pipeline/blender/flooded/RECIPE.md names, with a stone's faces cut coarser. A tier that is not named here takes the full set. Paths, no number; set as `models` was."
       }
     },
     "sideroom": {
