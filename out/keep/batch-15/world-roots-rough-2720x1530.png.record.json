@@ -1,10 +1,10 @@
 {
   "tool": "keep",
-  "when": "Dec 3, 2026, 7:34 PM MT",
+  "when": "Dec 3, 2026, 8:07 PM MT",
   "code": {
-    "commit": "f70c18dd7dc61b76bc3bd8bd23c2caa725979541",
-    "short": "f70c18d",
-    "branch": "HEAD",
+    "commit": "5b8aa37578e417e3b284d6e0bac35fdc4f4011f8",
+    "short": "5b8aa37",
+    "branch": "agent/tools-batch15",
     "changed": false,
     "hashes": {
       "tools": {
@@ -12,8 +12,8 @@
         "sha256": "954b699f9dafba27b5dc4359d37c5f6e23109a0d9cb30bb9537960c3c807ae17"
       },
       "src": {
-        "files": 285,
-        "sha256": "22606d42fc6fcad03e8198c421ad2c8d6f52abdcad449480c484a46822d168eb"
+        "files": 286,
+        "sha256": "7784b7f923dc8abd4335ddb41dcff8ee616d5e3f226c316cde25212fec8139e5"
       }
     }
   },
@@ -31,11 +31,11 @@
   "madeWith": {
     "file": "out/work/stills/world-roots-rough-2720x1530.json",
     "record": {
-      "made": "2026-12-04T02:34:08.644Z",
+      "made": "2026-12-04T03:07:58.100Z",
       "code": {
-        "commit": "f70c18dd7dc61b76bc3bd8bd23c2caa725979541",
+        "commit": "5b8aa37578e417e3b284d6e0bac35fdc4f4011f8",
         "commitDirty": false,
-        "config": "e4b42e936f1ea48476dc7c06bdf021c813941133232fbe13a86de0d83d790611",
+        "config": "972e81fdb375a062b452d7283b31c25dd2889256e53f00ed2cfac972aed81fb9",
         "layout": "1959033dc7b6598519ec6a1bdcec058c0dc2aa3191c8ed32534227dc8bf15684",
         "inventory": "03a2ea5bc6fa2c2f2db6b4d9678fa3ca787db45f5d0ca63bdcb7be19bfeb0e80"
       },
@@ -919,12 +919,6 @@
           "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
         },
         {
-          "part": "gate.giant-tree-on-the-roof-front-trunk",
-          "unit": "gate",
-          "pieces": 1,
-          "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
-        },
-        {
           "part": "gate.trunk-in-the-fog-left-of-the-front",
           "unit": "gate",
           "pieces": 1,
@@ -1767,8 +1761,8 @@
       "height": 1530,
       "tier": "rough",
       "diagnostic": null,
-      "seconds": 2.542,
-      "loadSeconds": 1.304,
+      "seconds": 2.576,
+      "loadSeconds": 1.312,
       "drawn": {
         "kind": "frame",
         "index": 0,
@@ -1786,7 +1780,7 @@
         "scene": "world",
         "standIn": true,
         "drawCalls": 163,
-        "triangles": 242615
+        "triangles": 114543
       },
       "take": {
         "id": "be2bdd48701f667fa74146bbfbb291fcd930dc28a684068d40fd43e4c2e25efc",
@@ -1802,7 +1796,7 @@
       },
       "view": null,
       "drawnBy": {
-        "commit": "f70c18dd7dc61b76bc3bd8bd23c2caa725979541",
+        "commit": "5b8aa37578e417e3b284d6e0bac35fdc4f4011f8",
         "changed": false,
         "tools": {
           "files": 63,
