@@ -1,9 +1,11 @@
 // The dressed alligator never touches the walker (kit/02-SUBJECT.md: "The alligator is a presence: it is seen, and
 // it never touches the walker"; kit/03-METHOD.md, The creatures: "The alligator never touches the walker"). The
 // line of its pass crosses the walker's path and the built body is wider than its rough solid, so this is held by
-// times and not by places (the lead's words of Dec 3, 2026, 11:35 and 11:58 AM MT): the performer's whole take is
-// played from its start through the pass, and at every tick the skin as the rig poses it is measured against the
-// walker's body. While it glides the rig lays the legs back along the flanks. What that is worth is measured beside
+// times and not by places (the lead's words of Dec 3, 2026, 11:35 and 11:58 AM MT): a walker who stands at the stop
+// at the broken end, where the set-back of the state the pass starts in puts him, is stepped through the whole pass
+// on the walk's state alone (the lead's ruling of Dec 3, 2026, 8:03 PM MT), and at every tick the skin as the rig
+// poses it is measured against the walker's body. The loose check over the film's own take, the least of the skin
+// from the performer's body wherever the pass falls in it, lives with the performer's tests. While it glides the rig lays the legs back along the flanks. What that is worth is measured beside
 // the animal itself and not by where a play has the walker stand: since addendum 009 the performer holds the
 // layout's stop on the deck while the pass goes by, so his play no longer comes near the legs (tools_builder's run
 // of Dec 3, 2026, 4:08 PM MT). Over a net of standing places round one gliding animal a walker's body is met by the
@@ -14,20 +16,19 @@ import { resolve } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
 import type { Vec3, WorldState } from '../../src/walk/contract.ts';
 import { add, turned } from '../../src/creatures/math.ts';
-import { slotOf } from '../../src/walk/state.ts';
-import { buildOf } from '../../src/perform/numbers.ts';
-import { worldOf } from '../../src/perform/perform-node.ts';
-import { perform } from '../../src/perform/take.ts';
+import { makeState, makeWorld, slotOf, stepState, stillInputs } from '../../src/walk/state.ts';
+import { gatherSystems } from '../../src/walk/systems.ts';
 import { modelFile } from '../../src/creatures/alligator/draw.ts';
+import { passNow } from '../../src/creatures/alligator/pass.ts';
 import { ALLIGATOR, BEATS, alligatorNumbers, shows, type AlligatorSlot, type Animal } from '../../src/creatures/alligator/rig.ts';
 import { skinOf, type SpineRecord } from '../../src/creatures/alligator/skin.ts';
 import { animalClearM, posedSkin, readSkin, skinClearM, toWalkerM, type SkinFile } from '../../src/creatures/alligator/touch.ts';
 import { skinWatch } from '../../src/creatures/skin-node.ts';
 import body from '../../src/creatures/alligator/body.json';
-import { ROOT } from './hall.ts';
+import { ROOT, sources } from './hall.ts';
 import { bent, unpack } from './model.ts';
 
-const world = worldOf(ROOT);
+const world = makeWorld(sources, gatherSystems());
 const n = alligatorNumbers(world);
 const bytes = new Uint8Array(readFileSync(resolve(ROOT, modelFile(world))));
 const skin = readSkin(bytes);
@@ -38,6 +39,8 @@ const legsAtRest: SpineRecord = { ...body, legs: [] };
 /** How far two readings of one point may lie apart, in metres, and how long the play through the pass may take on a busy machine, in milliseconds: the test's own. */
 const SAME_M = 1e-5;
 const PLAY_MS = 600000;
+/** The most ticks a pass may take before the test gives up on it: the test's own. */
+const MOST_TICKS = 6000;
 /** Of the ticks of the play, every so many is measured both ways (answered early, and point by point): the test's own. */
 const EVERY = 16;
 
@@ -47,7 +50,6 @@ const lesser = (was: Least | null, clearM: number | null, tick: number): Least |
 
 /** What the play through the pass gave: the least as posed, what the watch for a play gave, the ticks played, and where an early answer was more than the true one. */
 const seen: { posed: Least | null; watched: Least | null; names: Set<string>; ticks: number; over: string[]; overBroken: number; passTicks: number } = { posed: null, watched: null, names: new Set(), ticks: 0, over: [], overBroken: 0, passTicks: 0 };
-const END = new Error('the pass is over');
 
 beforeAll(() => {
   const watch = skinWatch(world, ROOT);
@@ -56,22 +58,23 @@ beforeAll(() => {
   const whole: SkinFile = { ...skin, lengthM: Infinity };
   // Broken: a skin said to have no length and no reach answers early where its tail and its flank are nearer than its nose.
   const short: SkinFile = { ...skin, lengthM: 0, reachM: 0 };
-  try {
-    perform(world, buildOf(world).wholeTake, world.sources.config.seed, (_was, _inputs, state: WorldState) => {
-      const slot = slotOf<AlligatorSlot>(state, ALLIGATOR);
-      if (slot.beat > pass) throw END;
-      seen.ticks += 1;
-      if (slot.beat === pass) seen.passTicks += 1;
-      const clearM = skinClearM(world, state, skin);
-      seen.posed = lesser(seen.posed, clearM, state.tick);
-      for (const row of watch(state)) { seen.names.add(row.creature); seen.watched = lesser(seen.watched, row.clearM, state.tick); }
-      if (state.tick % EVERY === 0 && clearM !== null) {
-        const true_ = skinClearM(world, state, whole) as number;
-        if (clearM > true_ + SAME_M) seen.over.push(`tick ${state.tick}: ${clearM} m answered, ${true_} m measured`);
-        if ((skinClearM(world, state, short) as number) > true_ + SAME_M) seen.overBroken += 1;
-      }
-    });
-  } catch (stop) { if (stop !== END) throw stop; }
+  // The walker stands where the set-back of the state the pass starts in puts him, and the pass begins with him there.
+  let state: WorldState = makeState(world, world.sources.config.seed, `setback.${n.states.pass}`);
+  const still = stillInputs(world);
+  while (passNow(world, state) !== 'over' && seen.ticks < MOST_TICKS) {
+    state = stepState(world, state, still).state;
+    const slot = slotOf<AlligatorSlot>(state, ALLIGATOR);
+    seen.ticks += 1;
+    if (slot.beat === pass) seen.passTicks += 1;
+    const clearM = skinClearM(world, state, skin);
+    seen.posed = lesser(seen.posed, clearM, state.tick);
+    for (const row of watch(state)) { seen.names.add(row.creature); seen.watched = lesser(seen.watched, row.clearM, state.tick); }
+    if (state.tick % EVERY === 0 && clearM !== null) {
+      const true_ = skinClearM(world, state, whole) as number;
+      if (clearM > true_ + SAME_M) seen.over.push(`tick ${state.tick}: ${clearM} m answered, ${true_} m measured`);
+      if ((skinClearM(world, state, short) as number) > true_ + SAME_M) seen.overBroken += 1;
+    }
+  }
 }, PLAY_MS);
 
 /**
@@ -134,8 +137,9 @@ describe('the dressed alligator against the walker\'s body', () => {
     expect(toWalkerM([feet[0] + halfM, feet[1] + 2 * halfM, feet[2]], feet, top, halfM)).toBeCloseTo(0, 9);
   });
 
-  it('over the pass of the performer\'s whole take the skin as the rig poses it never meets the walker\'s body; beside the gliding animal the legs at the file\'s rest meet a body that the legs laid back leave clear', () => {
+  it('over the whole pass the skin as the rig poses it never meets the body of the walker who stands at the broken end; beside the gliding animal the legs at the file\'s rest meet a body that the legs laid back leave clear', () => {
     expect(seen.passTicks).toBeGreaterThan(0);
+    expect(seen.ticks).toBeLessThan(MOST_TICKS);
     expect(seen.posed).not.toBeNull();
     expect(seen.posed!.clearM).toBeGreaterThan(0);
     // The least is a measure point by point, not an early answer: those are all more than the skin is long.
