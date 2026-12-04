@@ -150,7 +150,46 @@ def tube(sh, rows, around, row, across):
         c = sh.point(at[0], strip_uv(row, 0.5, at[2]))
         for j in range(around): sh.face([ring[j], ring[j + 1], c], lerp(at[0], inward[0], LG['capInside01']))
 
-def limb(sh, joints, names, thick, row, outlines):
+def chance(*at):
+    """A number from 0 to 1 that is the same at every run for the same place (no dice are thrown)."""
+    v = math.sin(sum(n * k for n, k in zip(at, (12.9898, 78.233, 37.719, 4.581)))) * 43758.5453
+    return v - math.floor(v)
+
+def hairs(sh, rows, row, across):
+    """The hair of a leg (legs.hair; the lead's note of Dec 3, 2026, 11:00 PM MT, point 4): at each ring of the leg and between the rings a round of bristles, each a thin
+    spike of three sides that stands out of the skin and leans toward the foot. A bristle is held by the bones of the ring it stands on, so it bends with
+    its part of the leg and with nothing else; it is part of the one skin and takes the leg's place on the sheet. None at the hip's cap or at the toe."""
+    H, kind = LG['hair'], sh.tag
+    sh.tag = 'hair'
+    thick = BUILD['legThickM'] * LG['radiusThick']
+    # A round stands at each ring and, between two rings, at each of legs.hair.between places more, on the bones of the ring before it.
+    rounds = []
+    for i, (p, radius, v, bind) in enumerate(rows):
+        if i < H['skipFirst'] or i >= len(rows) - H['skipLast']: continue
+        along = (rows[min(i + 1, len(rows) - 1)][0] - rows[max(i - 1, 0)][0]).normalized()
+        q, radius_q, v_q, _ = rows[i + 1]
+        for m in range(H['between'] + 1):
+            k = m / (H['between'] + 1)
+            rounds.append((lerp(p, q, k), lerp(radius, radius_q, k), lerp(v, v_q, k), bind, along))
+    for i, (p, radius, v, bind, along) in enumerate(rounds):
+        sidev = (across - along * across.dot(along)).normalized()
+        upv = sidev.cross(along).normalized()
+        sh.bind = bind
+        for j in range(H['around']):
+            a = TWO_PI * (j + (i % 2) / 2 + (chance(row, i, j, 0) - 0.5) * H['stray01']) / H['around']
+            out = sidev * math.cos(a) + upv * math.sin(a)
+            across_it = along.cross(out)
+            foot = p + out * (radius * (1 - H['sunk01']))
+            long_m = (H['longRadii'] * radius + H['longThick01'] * thick) * (1 - H['differ01'] * chance(row, i, j, 1))
+            lean = math.radians(H['leanDeg'] * (1 - H['differ01'] * chance(row, i, j, 2)))
+            wide = H['wideRadii'] * radius
+            uv = strip_uv(row, (a / TWO_PI) % 1, v)
+            base = [sh.point(foot + across_it * (wide / 2) - along * (wide / 2), uv), sh.point(foot - across_it * (wide / 2) - along * (wide / 2), uv), sh.point(foot + along * (wide / 2), uv)]
+            tip = sh.point(foot + (out * math.cos(lean) + along * math.sin(lean)) * long_m, uv)
+            for k in range(3): sh.face([base[k], base[(k + 1) % 3], tip], p)
+    sh.tag = kind
+
+def limb(sh, joints, names, thick, row, outlines, hairy=False):
     """A limb of two or three parts as one run of skin: no seam at a joint. Each part is hard: its rings are held by that part's bone alone, but for
     a short band at a joint (legs.bandRadii of the limb's radius there, to each side of it), where a ring is shared with the bone of the part beyond it,
     half and half at the joint itself: the skin bends there and nowhere else (addendum 015; kit/04-LOOK.md, "joints that work"). The band has rings of
@@ -177,6 +216,7 @@ def limb(sh, joints, names, thick, row, outlines):
             elif b1 and u > 1 - b1: k = (1 + (1 - u) / b1) / 2; bind = {names[i]: k, names[i + 1]: 1 - k}
             rows.append((lerp(joints[i], joints[i + 1], u) + bow * ((bowed if i == parts - 1 else 0.0) * math.sin(math.pi * u)), eased(outlines[i], u) * thick, (i + u) / parts, bind))
     tube(sh, rows, LG['around'], row, hinge)
+    if hairy and LG.get('hair'): hairs(sh, rows, row, hinge)
 
 def ankle_of(hip, foot):
     """Where the ankle stands over a foot, by rule: the foot's part, footLong01 of the config's lower leg long, stands footSteepDeg steep to the floor
@@ -214,7 +254,7 @@ def build():
             knee = knee_of(hip, ankle, side)
             name = leg_name(side, pair)
             sh.tag = 'leg'
-            limb(sh, [hip, knee, ankle, foot], [name + SK['upper'], name + SK['lower'], name + SK['foot']], thick, row, (LG['upper01'], LG['shin01'], LG['foot01'])); row += 1
+            limb(sh, [hip, knee, ankle, foot], [name + SK['upper'], name + SK['lower'], name + SK['foot']], thick, row, (LG['upper01'], LG['shin01'], LG['foot01']), hairy=True); row += 1
             bones.append((name + SK['upper'], hip, knee, BODY))
             bones.append((name + SK['lower'], knee, ankle, name + SK['upper']))
             bones.append((name + SK['foot'], ankle, foot, name + SK['lower']))
