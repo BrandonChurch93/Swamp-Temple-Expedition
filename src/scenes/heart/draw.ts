@@ -1,9 +1,33 @@
-// The heart (area 8) as grey stand-ins: every thing world/layout.json names for it, at its size and place, without
-// the roots that were cut from round the idol, and without the idol in every state: the idol is the hands' thing,
-// and src/hands/ draws it where it lies in the heart, taken and carried (the lead's ruling of Dec 3, 2026, 4:20 AM MT).
-// Over the tree's trunk stands its crown, a part of the heart's own and no thing of the layout (./crown.ts).
-import { goneDrawing } from '../logrun/takes.ts';
+// The heart (area 8): every thing world/layout.json names for it, at its size and place, without the roots that
+// were cut from round the idol, and without the idol in every state: the idol is the hands' thing, and src/hands/
+// draws it where it lies in the heart, taken and carried (the lead's ruling of Dec 3, 2026, 4:20 AM MT). A thing
+// of stone that the bake's table holds a made file for is drawn as that file (./stone.ts; the lead's note n2500
+// of Dec 4, 2026, 2:38 PM MT, a first built pass): it stands in the layout's own frame, so it is drawn with no
+// turn at the layout's origin, and it goes down with the temple as the stand-ins do. A thing the table holds no
+// file for stays a grey stand-in. Over the tree's trunk stands its crown, a part of the heart's own and no thing
+// of the layout (./crown.ts).
+import type { DrawThing, FolderDrawing } from '../../core/draw.ts';
+import { goneDrawing, type GoneSlot } from '../logrun/takes.ts';
 import { crownStandIns } from './crown.ts';
+import { stoneOf } from './stone.ts';
 import { UNIT } from './system.ts';
 
-export const drawing = goneDrawing(UNIT, (sources) => crownStandIns(sources));
+/** The heart as stand-ins alone, as the state has it: what is cut or taken is gone, what the temple took down is lower. */
+const grey = goneDrawing(UNIT, (sources) => crownStandIns(sources));
+
+export const drawing: FolderDrawing<GoneSlot | undefined> = {
+  slot: grey.slot,
+  draw: (part, tick, world) => {
+    const downM = part?.sink?.downM ?? 0;
+    const made = new Set<string>();
+    const list: DrawThing[] = [];
+    for (const thing of grey.draw(part, tick, world)) {
+      if (thing.is !== 'standin') { list.push(thing); continue; }
+      const built = stoneOf(world.sources, thing.part, downM);
+      // A thing with no made file stays grey; one with a file is drawn once as that file, however many stand-ins it had.
+      if (!built) list.push(thing);
+      else if (!made.has(thing.part)) { made.add(thing.part); list.push(built); }
+    }
+    return list;
+  },
+};

@@ -5,120 +5,200 @@
       "id": "heart.step-up-to-the-heart-1",
       "name": "Step up to the heart 1",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/heart/draw.ts"
-        ]
+          "public/models/heart/stone/step-up-to-the-heart-1.glb",
+          "public/models/heart/stone/models.json",
+          "src/scenes/heart/draw.ts",
+          "src/scenes/heart/stone.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "404e0df0",
+          "path": "pipeline/blender/heart/stone.py"
+        }
       }
     },
     {
       "id": "heart.step-up-to-the-heart-2",
       "name": "Step up to the heart 2",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/heart/draw.ts"
-        ]
+          "public/models/heart/stone/step-up-to-the-heart-2.glb",
+          "public/models/heart/stone/models.json",
+          "src/scenes/heart/draw.ts",
+          "src/scenes/heart/stone.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "404e0df0",
+          "path": "pipeline/blender/heart/stone.py"
+        }
       }
     },
     {
       "id": "heart.step-up-to-the-heart-3",
       "name": "Step up to the heart 3",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/heart/draw.ts"
-        ]
+          "public/models/heart/stone/step-up-to-the-heart-3.glb",
+          "public/models/heart/stone/models.json",
+          "src/scenes/heart/draw.ts",
+          "src/scenes/heart/stone.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "404e0df0",
+          "path": "pipeline/blender/heart/stone.py"
+        }
       }
     },
     {
       "id": "heart.step-up-to-the-heart-4",
       "name": "Step up to the heart 4",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/heart/draw.ts"
-        ]
+          "public/models/heart/stone/step-up-to-the-heart-4.glb",
+          "public/models/heart/stone/models.json",
+          "src/scenes/heart/draw.ts",
+          "src/scenes/heart/stone.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "404e0df0",
+          "path": "pipeline/blender/heart/stone.py"
+        }
       }
     },
     {
       "id": "heart.step-up-to-the-heart-5",
       "name": "Step up to the heart 5",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/heart/draw.ts"
-        ]
+          "public/models/heart/stone/step-up-to-the-heart-5.glb",
+          "public/models/heart/stone/models.json",
+          "src/scenes/heart/draw.ts",
+          "src/scenes/heart/stone.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "404e0df0",
+          "path": "pipeline/blender/heart/stone.py"
+        }
       }
     },
     {
       "id": "heart.step-up-to-the-heart-6",
       "name": "Step up to the heart 6",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/heart/draw.ts"
-        ]
+          "public/models/heart/stone/step-up-to-the-heart-6.glb",
+          "public/models/heart/stone/models.json",
+          "src/scenes/heart/draw.ts",
+          "src/scenes/heart/stone.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "404e0df0",
+          "path": "pipeline/blender/heart/stone.py"
+        }
       }
     },
     {
       "id": "heart.passage-wall-left",
       "name": "Passage wall, left",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/heart/draw.ts"
-        ]
+          "public/models/heart/stone/passage-wall-left.glb",
+          "public/models/heart/stone/models.json",
+          "src/scenes/heart/draw.ts",
+          "src/scenes/heart/stone.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "404e0df0",
+          "path": "pipeline/blender/heart/stone.py"
+        }
       }
     },
     {
       "id": "heart.passage-wall-right",
       "name": "Passage wall, right",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/heart/draw.ts"
-        ]
+          "public/models/heart/stone/passage-wall-right.glb",
+          "public/models/heart/stone/models.json",
+          "src/scenes/heart/draw.ts",
+          "src/scenes/heart/stone.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "404e0df0",
+          "path": "pipeline/blender/heart/stone.py"
+        }
       }
     },
     {
       "id": "heart.passage-roof",
       "name": "Passage roof",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/heart/draw.ts"
-        ]
+          "public/models/heart/stone/passage-roof.glb",
+          "public/models/heart/stone/models.json",
+          "src/scenes/heart/draw.ts",
+          "src/scenes/heart/stone.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "404e0df0",
+          "path": "pipeline/blender/heart/stone.py"
+        }
       }
     },
     {
       "id": "heart.passage-landing",
       "name": "Passage landing",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/heart/draw.ts"
-        ]
+          "public/models/heart/stone/passage-landing.glb",
+          "public/models/heart/stone/models.json",
+          "src/scenes/heart/draw.ts",
+          "src/scenes/heart/stone.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "404e0df0",
+          "path": "pipeline/blender/heart/stone.py"
+        }
       }
     },
     {
@@ -137,216 +217,360 @@
       "id": "heart.chamber-paving",
       "name": "Chamber paving",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/heart/draw.ts"
-        ]
+          "public/models/heart/stone/chamber-paving.glb",
+          "public/models/heart/stone/models.json",
+          "src/scenes/heart/draw.ts",
+          "src/scenes/heart/stone.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "404e0df0",
+          "path": "pipeline/blender/heart/stone.py"
+        }
       }
     },
     {
       "id": "heart.chamber-wall-run-1",
       "name": "Chamber wall, run 1",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/heart/draw.ts"
-        ]
+          "public/models/heart/stone/chamber-wall-run-1.glb",
+          "public/models/heart/stone/models.json",
+          "src/scenes/heart/draw.ts",
+          "src/scenes/heart/stone.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "404e0df0",
+          "path": "pipeline/blender/heart/stone.py"
+        }
       }
     },
     {
       "id": "heart.chamber-wall-run-2",
       "name": "Chamber wall, run 2",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/heart/draw.ts"
-        ]
+          "public/models/heart/stone/chamber-wall-run-2.glb",
+          "public/models/heart/stone/models.json",
+          "src/scenes/heart/draw.ts",
+          "src/scenes/heart/stone.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "404e0df0",
+          "path": "pipeline/blender/heart/stone.py"
+        }
       }
     },
     {
       "id": "heart.chamber-wall-run-3",
       "name": "Chamber wall, run 3",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/heart/draw.ts"
-        ]
+          "public/models/heart/stone/chamber-wall-run-3.glb",
+          "public/models/heart/stone/models.json",
+          "src/scenes/heart/draw.ts",
+          "src/scenes/heart/stone.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "404e0df0",
+          "path": "pipeline/blender/heart/stone.py"
+        }
       }
     },
     {
       "id": "heart.chamber-wall-run-4",
       "name": "Chamber wall, run 4",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/heart/draw.ts"
-        ]
+          "public/models/heart/stone/chamber-wall-run-4.glb",
+          "public/models/heart/stone/models.json",
+          "src/scenes/heart/draw.ts",
+          "src/scenes/heart/stone.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "404e0df0",
+          "path": "pipeline/blender/heart/stone.py"
+        }
       }
     },
     {
       "id": "heart.chamber-wall-run-5",
       "name": "Chamber wall, run 5",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/heart/draw.ts"
-        ]
+          "public/models/heart/stone/chamber-wall-run-5.glb",
+          "public/models/heart/stone/models.json",
+          "src/scenes/heart/draw.ts",
+          "src/scenes/heart/stone.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "404e0df0",
+          "path": "pipeline/blender/heart/stone.py"
+        }
       }
     },
     {
       "id": "heart.chamber-wall-run-6",
       "name": "Chamber wall, run 6",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/heart/draw.ts"
-        ]
+          "public/models/heart/stone/chamber-wall-run-6.glb",
+          "public/models/heart/stone/models.json",
+          "src/scenes/heart/draw.ts",
+          "src/scenes/heart/stone.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "404e0df0",
+          "path": "pipeline/blender/heart/stone.py"
+        }
       }
     },
     {
       "id": "heart.chamber-wall-run-7",
       "name": "Chamber wall, run 7",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/heart/draw.ts"
-        ]
+          "public/models/heart/stone/chamber-wall-run-7.glb",
+          "public/models/heart/stone/models.json",
+          "src/scenes/heart/draw.ts",
+          "src/scenes/heart/stone.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "404e0df0",
+          "path": "pipeline/blender/heart/stone.py"
+        }
       }
     },
     {
       "id": "heart.chamber-wall-run-8",
       "name": "Chamber wall, run 8",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/heart/draw.ts"
-        ]
+          "public/models/heart/stone/chamber-wall-run-8.glb",
+          "public/models/heart/stone/models.json",
+          "src/scenes/heart/draw.ts",
+          "src/scenes/heart/stone.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "404e0df0",
+          "path": "pipeline/blender/heart/stone.py"
+        }
       }
     },
     {
       "id": "heart.chamber-wall-run-9",
       "name": "Chamber wall, run 9",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/heart/draw.ts"
-        ]
+          "public/models/heart/stone/chamber-wall-run-9.glb",
+          "public/models/heart/stone/models.json",
+          "src/scenes/heart/draw.ts",
+          "src/scenes/heart/stone.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "404e0df0",
+          "path": "pipeline/blender/heart/stone.py"
+        }
       }
     },
     {
       "id": "heart.chamber-wall-run-10",
       "name": "Chamber wall, run 10",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/heart/draw.ts"
-        ]
+          "public/models/heart/stone/chamber-wall-run-10.glb",
+          "public/models/heart/stone/models.json",
+          "src/scenes/heart/draw.ts",
+          "src/scenes/heart/stone.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "404e0df0",
+          "path": "pipeline/blender/heart/stone.py"
+        }
       }
     },
     {
       "id": "heart.chamber-wall-run-11",
       "name": "Chamber wall, run 11",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/heart/draw.ts"
-        ]
+          "public/models/heart/stone/chamber-wall-run-11.glb",
+          "public/models/heart/stone/models.json",
+          "src/scenes/heart/draw.ts",
+          "src/scenes/heart/stone.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "404e0df0",
+          "path": "pipeline/blender/heart/stone.py"
+        }
       }
     },
     {
       "id": "heart.chamber-wall-run-12",
       "name": "Chamber wall, run 12",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/heart/draw.ts"
-        ]
+          "public/models/heart/stone/chamber-wall-run-12.glb",
+          "public/models/heart/stone/models.json",
+          "src/scenes/heart/draw.ts",
+          "src/scenes/heart/stone.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "404e0df0",
+          "path": "pipeline/blender/heart/stone.py"
+        }
       }
     },
     {
       "id": "heart.chamber-wall-run-13",
       "name": "Chamber wall, run 13",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/heart/draw.ts"
-        ]
+          "public/models/heart/stone/chamber-wall-run-13.glb",
+          "public/models/heart/stone/models.json",
+          "src/scenes/heart/draw.ts",
+          "src/scenes/heart/stone.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "404e0df0",
+          "path": "pipeline/blender/heart/stone.py"
+        }
       }
     },
     {
       "id": "heart.chamber-wall-run-14",
       "name": "Chamber wall, run 14",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/heart/draw.ts"
-        ]
+          "public/models/heart/stone/chamber-wall-run-14.glb",
+          "public/models/heart/stone/models.json",
+          "src/scenes/heart/draw.ts",
+          "src/scenes/heart/stone.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "404e0df0",
+          "path": "pipeline/blender/heart/stone.py"
+        }
       }
     },
     {
       "id": "heart.chamber-wall-run-15",
       "name": "Chamber wall, run 15",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/heart/draw.ts"
-        ]
+          "public/models/heart/stone/chamber-wall-run-15.glb",
+          "public/models/heart/stone/models.json",
+          "src/scenes/heart/draw.ts",
+          "src/scenes/heart/stone.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "404e0df0",
+          "path": "pipeline/blender/heart/stone.py"
+        }
       }
     },
     {
       "id": "heart.fluted-pier-near-left",
       "name": "Fluted pier, near left",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/heart/draw.ts"
-        ]
+          "public/models/heart/stone/fluted-pier-near-left.glb",
+          "public/models/heart/stone/models.json",
+          "src/scenes/heart/draw.ts",
+          "src/scenes/heart/stone.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "404e0df0",
+          "path": "pipeline/blender/heart/stone.py"
+        }
       }
     },
     {
       "id": "heart.pier-with-roots-near-right",
       "name": "Pier with roots, near right",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/heart/draw.ts"
-        ]
+          "public/models/heart/stone/pier-with-roots-near-right.glb",
+          "public/models/heart/stone/models.json",
+          "src/scenes/heart/draw.ts",
+          "src/scenes/heart/stone.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "404e0df0",
+          "path": "pipeline/blender/heart/stone.py"
+        }
       }
     },
     {
@@ -377,12 +601,20 @@
       "id": "heart.altar-under-the-tree",
       "name": "Altar under the tree",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/heart/draw.ts"
-        ]
+          "public/models/heart/stone/altar-under-the-tree.glb",
+          "public/models/heart/stone/models.json",
+          "src/scenes/heart/draw.ts",
+          "src/scenes/heart/stone.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "404e0df0",
+          "path": "pipeline/blender/heart/stone.py"
+        }
       }
     },
     {
@@ -413,12 +645,20 @@
       "id": "heart.stepping-slabs-in-front-of-the-altar",
       "name": "Stepping slabs in front of the altar",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/heart/draw.ts"
-        ]
+          "public/models/heart/stone/stepping-slabs-in-front-of-the-altar.glb",
+          "public/models/heart/stone/models.json",
+          "src/scenes/heart/draw.ts",
+          "src/scenes/heart/stone.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "404e0df0",
+          "path": "pipeline/blender/heart/stone.py"
+        }
       }
     },
     {
@@ -437,24 +677,40 @@
       "id": "heart.fallen-slab-carved-with-ripple-rings-near-left",
       "name": "Fallen slab carved with ripple rings, near left",
       "method": "Scenery from the pictures",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/heart/draw.ts"
-        ]
+          "public/models/heart/stone/fallen-slab-carved-with-ripple-rings-near-left.glb",
+          "public/models/heart/stone/models.json",
+          "src/scenes/heart/draw.ts",
+          "src/scenes/heart/stone.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "404e0df0",
+          "path": "pipeline/blender/heart/stone.py"
+        }
       }
     },
     {
       "id": "heart.fallen-fragment-carved-with-ripple-rings-near-right",
       "name": "Fallen fragment carved with ripple rings, near right",
       "method": "Scenery from the pictures",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/heart/draw.ts"
-        ]
+          "public/models/heart/stone/fallen-fragment-carved-with-ripple-rings-near-right.glb",
+          "public/models/heart/stone/models.json",
+          "src/scenes/heart/draw.ts",
+          "src/scenes/heart/stone.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "404e0df0",
+          "path": "pipeline/blender/heart/stone.py"
+        }
       }
     },
     {

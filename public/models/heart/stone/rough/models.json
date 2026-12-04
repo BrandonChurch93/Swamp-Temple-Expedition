@@ -1,0 +1,338 @@
+{
+ "unit": "heart",
+ "seed": 1936,
+ "blender": "4.5.17 LTS",
+ "frame": "the frame of world/layout.json, metres, +y up; every file stands at its place with no pose",
+ "parts": [
+  {
+   "part": "heart.altar-under-the-tree",
+   "file": "altar-under-the-tree.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 192,
+   "bytes": 13080,
+   "sha256": "9f5fb1f2bda4ac6aa58ae34cc01aca5523b867705f3c794642e92876a638b60d"
+  },
+  {
+   "part": "heart.chamber-paving",
+   "file": "chamber-paving.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 11435,
+   "bytes": 702544,
+   "sha256": "1c3175f8873ffa89ff4f92af2ca7af1e52ad85df55fa56c0023703996fc38d0b"
+  },
+  {
+   "part": "heart.chamber-wall-run-1",
+   "file": "chamber-wall-run-1.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 1656,
+   "bytes": 106716,
+   "sha256": "c1d1c0dc324205051080cd83b305554df541cb7a755884553a2528933390537a"
+  },
+  {
+   "part": "heart.chamber-wall-run-10",
+   "file": "chamber-wall-run-10.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 1631,
+   "bytes": 106064,
+   "sha256": "afbde8c825b5c63e280a2817b6f34e7348892c2b09d437d91805ce8b429ca747"
+  },
+  {
+   "part": "heart.chamber-wall-run-11",
+   "file": "chamber-wall-run-11.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 1647,
+   "bytes": 105264,
+   "sha256": "f0ce90bbc9ff5ea439887f2cfd0a6e7aaa21b159970dadbbee18988392b11c59"
+  },
+  {
+   "part": "heart.chamber-wall-run-12",
+   "file": "chamber-wall-run-12.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 1993,
+   "bytes": 129012,
+   "sha256": "937d1a9083025e280f77ea14c1e0996d796ec2c32187a2e0677b4b01c213117e"
+  },
+  {
+   "part": "heart.chamber-wall-run-13",
+   "file": "chamber-wall-run-13.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 1706,
+   "bytes": 111332,
+   "sha256": "e3275190ce70dce8103ba23d1b5060031b7a3be56569e2523842f49b24b66706"
+  },
+  {
+   "part": "heart.chamber-wall-run-14",
+   "file": "chamber-wall-run-14.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 1740,
+   "bytes": 111928,
+   "sha256": "62d071cb6fffa573a3484e5c9fd881c17eaf1ff985b48d5c8242f007e59eb15a"
+  },
+  {
+   "part": "heart.chamber-wall-run-15",
+   "file": "chamber-wall-run-15.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 1815,
+   "bytes": 118036,
+   "sha256": "5765897cd62662f4826e64d35ee2f8bb943502fe1bc2b5cab2e5fe8d08aff3d2"
+  },
+  {
+   "part": "heart.chamber-wall-run-2",
+   "file": "chamber-wall-run-2.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 1845,
+   "bytes": 117876,
+   "sha256": "ad1b1393f86939ba58cb6f3ab336ffe22577edb4816ddaeb6fcef7fa085aa69c"
+  },
+  {
+   "part": "heart.chamber-wall-run-3",
+   "file": "chamber-wall-run-3.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 1665,
+   "bytes": 108172,
+   "sha256": "0a58d2d459771e4922e04b60f40b1c67a3757b3d8a0d442082cf1cf7bbbfb3a4"
+  },
+  {
+   "part": "heart.chamber-wall-run-4",
+   "file": "chamber-wall-run-4.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 1736,
+   "bytes": 111676,
+   "sha256": "c314223b9fac603a607c29198e48feda02511632654e1dce425d56e7b7a91597"
+  },
+  {
+   "part": "heart.chamber-wall-run-5",
+   "file": "chamber-wall-run-5.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 1938,
+   "bytes": 123864,
+   "sha256": "68d016b73e7b532e686f383125a83cf1112b00a874a50b7811504d7f5561c8b7"
+  },
+  {
+   "part": "heart.chamber-wall-run-6",
+   "file": "chamber-wall-run-6.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 1467,
+   "bytes": 95052,
+   "sha256": "5f9ec293ee265629a0f91bc9753a88bda12bd8be0531f6043d3f4309c3ff343b"
+  },
+  {
+   "part": "heart.chamber-wall-run-7",
+   "file": "chamber-wall-run-7.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 1833,
+   "bytes": 120100,
+   "sha256": "4dab0643bd5266de1c21ccfa26602b8ce258eda962a1ac89dde9a25b39f7e5fc"
+  },
+  {
+   "part": "heart.chamber-wall-run-8",
+   "file": "chamber-wall-run-8.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 1617,
+   "bytes": 105420,
+   "sha256": "608b8b847eefdaaef15fc8ec66d3fb4ef82c6b73dd5a16e0ba580d8e3b60ca8e"
+  },
+  {
+   "part": "heart.chamber-wall-run-9",
+   "file": "chamber-wall-run-9.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 1740,
+   "bytes": 112600,
+   "sha256": "6be7842e17c9cb424134020723d1a56ec3ef040288c0deebd08fcd3f0afbdc6c"
+  },
+  {
+   "part": "heart.fallen-fragment-carved-with-ripple-rings-near-right",
+   "file": "fallen-fragment-carved-with-ripple-rings-near-right.glb",
+   "materials": [
+    "ripple-ring-carved-stone"
+   ],
+   "triangles": 912,
+   "bytes": 39504,
+   "sha256": "cde0d24709dc9849fe54806c5630d9ff0481718010863f334920b6d90d48ef80"
+  },
+  {
+   "part": "heart.fallen-slab-carved-with-ripple-rings-near-left",
+   "file": "fallen-slab-carved-with-ripple-rings-near-left.glb",
+   "materials": [
+    "ripple-ring-carved-stone"
+   ],
+   "triangles": 1962,
+   "bytes": 77960,
+   "sha256": "18afb32ba66d14b0e8895a97a83fe21ccd42709079702e0c848ff38dcbea33cf"
+  },
+  {
+   "part": "heart.fluted-pier-near-left",
+   "file": "fluted-pier-near-left.glb",
+   "materials": [
+    "ripple-ring-carved-stone"
+   ],
+   "triangles": 282,
+   "bytes": 18116,
+   "sha256": "eee430e2845d72f31e1cd65beea72a6d50f6fc5335fc898b93de278e58fdae60"
+  },
+  {
+   "part": "heart.passage-landing",
+   "file": "passage-landing.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 240,
+   "bytes": 15152,
+   "sha256": "3387c303727857962836efb7e13aacc4df3f1f949cb7e33a0b99c3e4c9896710"
+  },
+  {
+   "part": "heart.passage-roof",
+   "file": "passage-roof.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 390,
+   "bytes": 22764,
+   "sha256": "1520ee5532b4ee45e01b652c49b01668d93f471676d0094359375d309ebe59d3"
+  },
+  {
+   "part": "heart.passage-wall-left",
+   "file": "passage-wall-left.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 1764,
+   "bytes": 124384,
+   "sha256": "7aa3b2bb01934f116fc0b0329e08ebe4214737306ca9944eb5f4cc90a88805bd"
+  },
+  {
+   "part": "heart.passage-wall-right",
+   "file": "passage-wall-right.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 1794,
+   "bytes": 123728,
+   "sha256": "2903654cd4af77641b840b649e2450fefcf55f4021f07a3d0bfa93f940355e24"
+  },
+  {
+   "part": "heart.pier-with-roots-near-right",
+   "file": "pier-with-roots-near-right.glb",
+   "materials": [
+    "ripple-ring-carved-stone"
+   ],
+   "triangles": 444,
+   "bytes": 27164,
+   "sha256": "34d25fffe9c23c5107fcb8aa151ae722f36f0ccf163aed490ca5d7ac52d06087"
+  },
+  {
+   "part": "heart.step-up-to-the-heart-1",
+   "file": "step-up-to-the-heart-1.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 192,
+   "bytes": 13088,
+   "sha256": "0fefd0be9811a028a0236430895a0ebf88097559f23bcce09ad98186195ca7cb"
+  },
+  {
+   "part": "heart.step-up-to-the-heart-2",
+   "file": "step-up-to-the-heart-2.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 192,
+   "bytes": 13084,
+   "sha256": "7836e6e98b48e287ca5f266bbd7140ce0f42504c8122510684b22d90dbd4cf07"
+  },
+  {
+   "part": "heart.step-up-to-the-heart-3",
+   "file": "step-up-to-the-heart-3.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 192,
+   "bytes": 13084,
+   "sha256": "73349d3d68234ee2b9fb09532e13801f061dcaad9e9aa95f2e87891d98b6afa7"
+  },
+  {
+   "part": "heart.step-up-to-the-heart-4",
+   "file": "step-up-to-the-heart-4.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 192,
+   "bytes": 13084,
+   "sha256": "516260ab644abb738220ca6db4c5d01ad6c81ecfe750222a585ac17657862429"
+  },
+  {
+   "part": "heart.step-up-to-the-heart-5",
+   "file": "step-up-to-the-heart-5.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 240,
+   "bytes": 15168,
+   "sha256": "efc5ad28013359871e55fb4bb87d6fc027506643164e785651d050bf8a4105eb"
+  },
+  {
+   "part": "heart.step-up-to-the-heart-6",
+   "file": "step-up-to-the-heart-6.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 240,
+   "bytes": 15168,
+   "sha256": "ece137c358de0827241361efcae3d46e5d8b59f49a89915df21d8b96eb3fe5f3"
+  },
+  {
+   "part": "heart.stepping-slabs-in-front-of-the-altar",
+   "file": "stepping-slabs-in-front-of-the-altar.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 207,
+   "bytes": 14380,
+   "sha256": "cd888fd08c330d24f79f5f4ba1012ed525b3a7c893540c1849a5c1029416047d"
+  }
+ ],
+ "held": [],
+ "maps": {},
+ "triangles": 46899,
+ "dressing": [],
+ "stone": {
+  "solids": 32,
+  "blocks": 598,
+  "leftOpen": [],
+  "paving": 185
+ }
+}

@@ -9,12 +9,13 @@ import { describe, expect, it } from 'vitest';
 import type { DrawList } from '../../core/draw.ts';
 import { readWalkSources } from '../../walk/sources-node.ts';
 import { makeWorld } from '../../walk/state.ts';
-import { areaOf, groundOf, slotAt, statesOf, walkedInto } from '../logrun/blockout.ts';
+import { areaOf, groundOf, partRows, slotAt, statesOf, walkedInto } from '../logrun/blockout.ts';
 import { drawnFaults, floorWorld, frameFaults, partsFaults, reportFaults, takeFaults, walkFaults, withOneMoved, withoutFloorAt } from '../logrun/checks.ts';
-import { GRIPPING, carriedOf, goneList, handsParts, takeReaches, takesOf } from '../logrun/takes.ts';
+import { GRIPPING, carriedOf, goneDrawing, goneList, handsParts, takeReaches, takesOf, type GoneSlot } from '../logrun/takes.ts';
 import { reach } from './system.ts';
-import { crown } from './crown.ts';
+import { crown, crownStandIns } from './crown.ts';
 import { drawing } from './draw.ts';
+import { handedIn } from './stone.ts';
 import { mechanism, system, UNIT } from './system.ts';
 
 const ROOT = resolve(__dirname, '../../..');
@@ -26,6 +27,16 @@ const foreign = (row: { verb: string }) => GRIPPING.includes(row.verb);
 
 /** The idol: the one thing of the heart that the hands carry off, and so the hands' to draw in every state. */
 const idol = handsParts(world, UNIT);
+// THE MADE STONE (./stone.ts; the lead's note n2500 of Dec 4, 2026, 2:38 PM MT). A thing of the layout that the
+// bake made a file for is drawn as that file and no longer as its grey box. The checks of size and place read
+// stand-ins, so each made thing is read here as the grey box the layout gives it (what the page drew before the
+// file); `stone.test.ts` holds each made file to its thing's box and to its place in the drawing.
+const grey = goneDrawing(UNIT, (src) => crownStandIns(src));
+const greyOf = (list: DrawList, slot?: GoneSlot): DrawList => {
+  const under = grey.draw(slot, 0, world);
+  return list.flatMap((t) => (t.is === 'model' ? under.filter((u) => u.is === 'standin' && u.part === t.part) : [t]));
+};
+const greyAt = (slot?: GoneSlot): DrawList => greyOf(drawing.draw(slot, 0, world), slot);
 
 /** What of the idol a drawing of the heart draws, at every state of the table. */
 function idolDrawn(draw: (slot: ReturnType<typeof mechanism.rest>) => DrawList): string[] {
@@ -38,10 +49,14 @@ function idolDrawn(draw: (slot: ReturnType<typeof mechanism.rest>) => DrawList):
 
 describe('the heart, drawn', () => {
   it('draws every thing of the layout at its size and place, but the idol, which is the hands\' to draw', () => {
-    expect(drawnFaults(sources, UNIT, drawing.draw(undefined, 0, world), {}, idol, [crown.part])).toEqual([]);
+    expect(drawnFaults(sources, UNIT, greyAt(), {}, idol, [crown.part])).toEqual([]);
+    // And the made stone stands in the drawing itself: a model for each handed-in file, and no grey box of its thing.
+    const drawnNow = drawing.draw(undefined, 0, world);
+    expect(handedIn.length).toBeGreaterThan(0);
+    expect(handedIn.filter((row) => drawnNow.filter((t) => t.is === 'model' && t.part === row.part).length !== 1 || drawnNow.some((t) => t.is === 'standin' && t.part === row.part)).map((row) => row.part)).toEqual([]);
   });
   it('fails on a broken copy: one thing moved, one left out', () => {
-    const list = drawing.draw(undefined, 0, world);
+    const list = greyAt();
     expect(drawnFaults(sources, UNIT, withOneMoved(list, list[0].is === 'standin' ? list[0].part : ''), {}, idol, [crown.part])).not.toEqual([]);
     expect(drawnFaults(sources, UNIT, list.slice(1), {}, idol, [crown.part])).not.toEqual([]);
     // The crown is the heart's own and no thing of the layout: a check that is not told so finds it.
@@ -68,8 +83,25 @@ describe('the heart, drawn', () => {
     expect(frameFaults(broken, [0, 7, 240])).not.toEqual([]);
   });
   it('keeps a parts.json that is the list of what it draws, and a list with a row less is caught', () => {
-    const file = JSON.parse(readFileSync(resolve(ROOT, 'src/scenes', UNIT, 'parts.json'), 'utf8'));
-    const list = drawing.draw(undefined, 0, world);
+    const onDisk = JSON.parse(readFileSync(resolve(ROOT, 'src/scenes', UNIT, 'parts.json'), 'utf8')) as { unit: string; parts: { id: string; state: string; madeOf: { by: string; files: string[]; script?: { branch?: string; commit?: string; path?: string } } }[] };
+    // A row of a part that the page draws as its made file reads `built` (addendum 005, rules 54 to 56): made by
+    // script, its files the made file and its table, its script named with its branch and commit; no other row
+    // does. The list of the layout is held with each built row read as the row it began as.
+    const partsConfig = (sources.config as unknown as { tools: { parts: { madeBy: Record<string, string[]>; scriptMade: string } } }).tools.parts;
+    const builtStates = Object.keys(partsConfig.madeBy).filter((state) => partsConfig.madeBy[state].includes(partsConfig.scriptMade));
+    const builtFaults = (rows: typeof onDisk.parts): string[] => rows.flatMap((row) => {
+      const made = handedIn.find((r) => r.part === row.id);
+      if (!made) return builtStates.includes(row.state) || row.madeOf.script ? [`${row.id}: it reads built and no made file is handed in for it`] : [];
+      const out: string[] = [];
+      if (!builtStates.includes(row.state) || row.madeOf.by !== partsConfig.scriptMade) out.push(`${row.id}: a made file is drawn for it and its row does not read built by script`);
+      if (!row.madeOf.script?.branch || !row.madeOf.script?.path || !/^[0-9a-f]{7,40}$/.test(row.madeOf.script?.commit ?? '')) out.push(`${row.id}: its script is not named with branch, commit and path`);
+      return out;
+    });
+    expect(builtFaults(onDisk.parts)).toEqual([]);
+    expect(builtFaults(onDisk.parts.map((row) => (row.id === handedIn[0].part ? { ...row, madeOf: { ...row.madeOf, script: undefined } } : row)))).not.toEqual([]);
+    const asked = partRows(sources, UNIT, [crown], idol) as { parts: { id: string }[] };
+    const file = { ...onDisk, parts: onDisk.parts.map((row) => (handedIn.some((r) => r.part === row.id) ? asked.parts.find((a) => a.id === row.id) ?? row : row)) };
+    const list = greyAt();
     expect(partsFaults(sources, UNIT, file, list, [crown], idol)).toEqual([]);
     expect(partsFaults(sources, UNIT, { ...file, parts: file.parts.slice(1) }, list, [crown], idol)).not.toEqual([]);
     // The broken copy of the crown's row: a list without it.
@@ -101,11 +133,11 @@ describe('the roots round the idol, and the idol', () => {
   it('stand until their act of the table is taken and are gone from then on, at every state that names them and in the escape', () => {
     expect(takesOf(sources, world.table, UNIT).map((t) => [t.by, t.gone, t.parts.length])).toEqual([['tool', true, 1]]);
     expect(carriedOf(sources, world.table, UNIT).map((t) => t.parts.length)).toEqual([1]);
-    expect(takeFaults(sources, world, UNIT, mechanism, (slot) => drawing.draw(slot, 0, world), (slot) => system.moving!(slot, 0, world).shapes, [crown.part])).toEqual([]);
+    expect(takeFaults(sources, world, UNIT, mechanism, (slot) => greyAt(slot), (slot) => system.moving!(slot, 0, world).shapes, [crown.part])).toEqual([]);
   });
   it('fail on a broken copy: a mechanism that takes no row of the table', () => {
     const broken = { ...mechanism, on: (slot: ReturnType<typeof mechanism.rest>) => slot };
-    expect(takeFaults(sources, world, UNIT, broken, (slot) => drawing.draw(slot, 0, world), (slot) => system.moving!(slot, 0, world).shapes, [crown.part])).not.toEqual([]);
+    expect(takeFaults(sources, world, UNIT, broken, (slot) => greyAt(slot), (slot) => system.moving!(slot, 0, world).shapes, [crown.part])).not.toEqual([]);
   });
 });
 

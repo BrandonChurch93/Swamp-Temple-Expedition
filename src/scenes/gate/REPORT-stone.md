@@ -21,3 +21,17 @@ My report of this round lies here and no longer in `src/scenes/logrun/REPORT-far
 - On `620261b5`: 22 things of the flooded room are made files (`public/models/flooded/`, read by `src/scenes/flooded/made.ts` through `units.flooded.build.models` and `.files`; bake `pipeline/blender/flooded/build.py` on `agent/scenes-far-bake` at `7fc82198`): the ten steps down, the stair's two side walls and roof, the entry wall above, left and right of the stair mouth, the back wall left, right and above the far door, the far door, the roof slabs. They were made for what the hall of roots shows through its way on, not for the room's own view.
 - Half done: the ten steps, the far door and the entry wall above the stair mouth are each one plain box of stone, no blocks cut. Not begun: the three carved heads on the back wall, the rings, the water, everything else of the room; the room's own view was never set beside its picture.
 - The side room: nothing built by me; every row a stand-in.
+
+## The heart: the stone, take 1 (written 3:06 PM MT)
+
+- What: 32 things of `world/layout.json` are drawn as made files in the place of their grey boxes: six steps up, the passage's two walls, roof and landing, the chamber's paving and the fifteen runs of its wall, two piers, the altar, the stepping slabs, the two fallen carved pieces. Full set 71,099 triangles, 3,824,212 bytes; rough set 46,899 triangles, 2,944,564 bytes (MEASURED from the tables).
+- Where: `public/models/heart/stone/` (and `rough/`), `src/scenes/heart/stone.ts`, `draw.ts`, `parts.json` (32 rows now `built`, by script), `stone.test.ts` (new, 5 tests, each with its broken copy), `heart.test.ts` (the checks of size and place read each made thing as the grey box the layout gives it; a new check holds every built row to its script).
+- Script: `pipeline/blender/heart/stone.py` with `stone-shapes.json` on `agent/scenes-far-bake` at `404e0df0`.
+- Key added, on the lead's word (n2510, point 1): `units.heart.build.stone` (`models`, `files.rough`, `proudM` 0.15 with its note) and `stoneNote`.
+- A reading of mine to rule on: the two fallen pieces' rows name Scenery from the pictures, which is off; I made them the baseline way (The places) and left the rows' `method` as it stands.
+- Still stand-ins at the heart: the tree's flare and trunk, the crown, the thick root, the roots round the idol, the two waters.
+
+## Slips of this round
+
+- 54: after the memory cut of about 2:47 PM MT I made four tool calls (the gate's `stone.ts`, `draw.ts`, `parts.json`, two test runs) before reading the note, the brief and my memory file.
+- 55: at about 2:58 PM MT a search over `src/scenes/flooded/draw.ts` printed three lines of it, though I keep away from the flooded room; nothing of it was used.
