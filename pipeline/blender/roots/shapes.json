@@ -96,6 +96,14 @@
   "chipNote": "How deep a corner is knocked off, and the share of corners that are.",
   "backM": 0.06,
   "backNote": "A plain core stands this far behind the blocks' faces, so that no joint shows the sky.",
+  "behind": {
+   "masks": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "note": "What stands behind a solid's blocks (backM behind their faces) is the same stone, seen deep in the joints: it takes the stone's own material name and these masks of the look at every corner (red moss, green wet, blue how open the skin is): no moss, wet, shut. Until take 23 it had a working name of its own, 'core', which is no name of the kit; the lead ruled on Dec 3, 2026, 9:48 PM MT (note n2100, point 2) that it becomes wet-wall-block-stone. The bake's own starting numbers."
+  },
   "sliverM": 0.08,
   "sliverNote": "A piece thinner than this beside a hole of the layout is left out.",
   "brokenM": 0.2,
@@ -156,6 +164,12 @@
   "skyStrength": 0.6,
   "lampW": 140.0,
   "beyondM": 1.2,
+  "beyondColour": [
+   0.012,
+   0.012,
+   0.01
+  ],
+  "beyondColourNote": "The working render alone: the colour of the dark boxes that stand beyond the hall (the ground it stands in and the mass at its corners), so that no joint and no hole shows a lit sky. Until take 23 this stood as the colour of the working name 'core'. No file of the unit holds it.",
   "fillW": 22.0,
   "fillHeight01": 0.45,
   "earthBelowFloorM": 0.09,
@@ -179,11 +193,6 @@
     0.105,
     0.05,
     0.022
-   ],
-   "core": [
-    0.012,
-    0.012,
-    0.01
    ],
    "leaf-litter": [
     0.14,

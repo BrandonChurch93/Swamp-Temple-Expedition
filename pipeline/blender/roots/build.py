@@ -145,9 +145,15 @@ def block(sh, lo, hi, rng, tile=1.0, unseen=(), seen=(), deep=None, of=None, car
                     F.append([k0, k1, k2, k3] if sgn > 0 else [k0, k3, k2, k1])
     sh.add(V, F, UV, C)
 
-def plain(sh, lo, hi):
+def plain(sh, lo, hi, masks=None):
+    """A plain box. With `masks` it is what lies behind a solid's blocks: each face has corners of its own, so that it is shaded flat among shapes that are shaded round,
+    and every corner carries those masks of the look."""
     V = [(x, y, z) for x in (lo[0], hi[0]) for y in (lo[1], hi[1]) for z in (lo[2], hi[2])]
-    sh.add(V, [[0, 1, 3, 2], [4, 6, 7, 5], [0, 4, 5, 1], [2, 3, 7, 6], [0, 2, 6, 4], [1, 5, 7, 3]], [(0, 0)] * 8)
+    F = [[0, 1, 3, 2], [4, 6, 7, 5], [0, 4, 5, 1], [2, 3, 7, 6], [0, 2, 6, 4], [1, 5, 7, 3]]
+    if masks is None: sh.add(V, F, [(0, 0)] * 8); return
+    for f in F:
+        thin = min(range(3), key=lambda a: max(V[i][a] for i in f) - min(V[i][a] for i in f)); b, d = (thin + 1) % 3, (thin + 2) % 3   # the face's own two ways: the sheet lies on it in metres, as on the blocks
+        sh.add([V[i] for i in f], [[0, 1, 2, 3]], [(V[i][b], V[i][d]) for i in f], [tuple(masks)] * 4)
 
 def laid(s):
     """How a solid of the layout is laid up: which axis its courses run along, which its blocks, and from which ranges."""
@@ -250,7 +256,7 @@ def build():
         for v in VOIDS: core = [piece for b in core for piece in without(b[0], b[1], v[0], v[1])]
         for c_lo, c_hi in core:
             l2 = [c_lo[a] + ST['backM'] for a in range(3)]; h2 = [c_hi[a] - ST['backM'] for a in range(3)]
-            if all(h2[a] > l2[a] for a in range(3)): plain(shape(part, 'core'), l2, h2)
+            if all(h2[a] > l2[a] for a in range(3)): plain(sh, l2, h2, ST['behind']['masks'])       # what is seen between the blocks is the same stone, deep in its joints: shut, wet and bare
     return facts
 
 def sides_for(r):
@@ -632,7 +638,7 @@ def to_blender():
             uv = me.uv_layers.new(name='UVMap'); col = me.color_attributes.new('Color', 'FLOAT_COLOR', 'POINT')
             for vi, c in enumerate(sh.col): col.data[vi].color = (c[0], c[1], c[2], 1.0)
             for li, loop in enumerate(me.loops): uv.data[li].uv = sh.uv[loop.vertex_index]
-            for poly in me.polygons: poly.use_smooth = mat != 'core'
+            for poly in me.polygons: poly.use_smooth = True
             if mat not in mats: mats[mat] = bpy.data.materials.new(mat)
             me.materials.append(mats[mat]); me.update()
             ob = bpy.data.objects.new(f'{part}:{mat}', me); ob['part'] = part
@@ -720,7 +726,7 @@ def render(mats, png, view):
     so.rotation_euler = Vector((SUN.x, -SUN.z, SUN.y)).to_track_quat('Z', 'Y').to_euler()
     lamp = bpy.data.lights.new('lamp at the eye', 'POINT'); lamp.energy = Rr['lampW']; lamp.color = Rr['lampColour']; lamp.shadow_soft_size = 0.1
     lo = bpy.data.objects.new('lamp at the eye', lamp); sc.collection.objects.link(lo); lf = Rr['lampFromEyeM']; lo.location = (p[0] + lf[0], -(p[2] + lf[2]), p[1] + lf[1])
-    dark = bpy.data.materials.new('dark beyond'); dark.use_nodes = True; dark.node_tree.nodes.get('Principled BSDF').inputs['Base Color'].default_value = (*Rr['colours']['core'], 1)
+    dark = bpy.data.materials.new('dark beyond'); dark.use_nodes = True; dark.node_tree.nodes.get('Principled BSDF').inputs['Base Color'].default_value = (*Rr['beyondColour'], 1)
     b0, b1 = AREA['bounds']['min'], AREA['bounds']['max']; m = Rr['beyondM']
     def dark_box(lo, hi):
         bpy.ops.mesh.primitive_cube_add(size=1.0, location=((lo[0] + hi[0]) / 2, -(lo[2] + hi[2]) / 2, (lo[1] + hi[1]) / 2)); o = bpy.context.object
