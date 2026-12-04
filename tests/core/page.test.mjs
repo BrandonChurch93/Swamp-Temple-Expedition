@@ -49,6 +49,43 @@ const test = (name, run) => it(name, run, TEST_MS);
 /** Waits until the page itself says so: `ask` runs in the page and answers true. */
 const waitOnPage = (page, ask, arg) => page.waitForFunction(ask, arg, { polling: ASK_EVERY_MS, timeout: PAGE_WAIT_MS });
 
+// A session draws the world into each eye at every frame of the display, and on a machine that draws by its
+// processor alone such a frame takes long and holds every question to the page back behind it. So a test of a
+// session hands the display's frames out itself, as the tests hand out the ticks: from `handOutFrames` on, a frame
+// that the page or the emulator asks for waits in a list, and `window.frame()` runs that list once, as the display
+// would. Nothing is in flight when the emulator is changed, so the one frame asked after a change is a frame that
+// holds the change. A test waits for that frame itself, never for a time, and draws no frame that it does not read.
+const handOutFrames = (page) => page.evaluate(() => {
+  const waiting = new Map();
+  let handle = Number.MAX_SAFE_INTEGER;
+  window.requestAnimationFrame = (each) => { handle -= 1; waiting.set(handle, each); return handle; };
+  window.cancelAnimationFrame = (which) => { waiting.delete(which); };
+  window.frame = () => {
+    const asked = [...waiting.values()];
+    waiting.clear();
+    const now = performance.now();
+    for (const each of asked) each(now);
+    return asked.length;
+  };
+});
+// The emulator's next frame, read by the page: asked of the page and counted by the page. The device says how many
+// frames of the session it has read; the frame asked here is one more.
+const seenOn = async (page) => {
+  const read = await page.evaluate(() => {
+    const from = window.showcase.info().world.device.frames;
+    const ran = window.frame();
+    return { from, ran, now: window.showcase.info().world.device.frames };
+  });
+  expect(read.ran, 'a frame of the session waited to be run').toBeGreaterThan(0);
+  expect(read.now, 'the device read the frame the test asked for').toBe(read.from + 1);
+};
+// The eyes of the session as its next frame draws them: asked, and that one frame handed out in the same step.
+const eyesOn = (page) => page.evaluate(() => {
+  const asked = window.showcase.headsetEyes();
+  window.frame();
+  return asked;
+});
+
 // Two test files build the site at the same time, each into a folder of its own; the bundler would refuse
 // the second build of one project while the first runs, so each build is told that it may run alongside.
 const ALONGSIDE = ['--bypass-lock'];
@@ -431,6 +468,51 @@ const WALK_TAKE = {
 };
 
 describe('the world on the page', () => {
+  test('state() after a refused drawing: from the tick at which the contract refuses a folder\'s list, state() gives the walk\'s state as at any other tick and beside it the fault (the refusal\'s words, its tick, the part\'s name); a still asked there is refused as before', async () => {
+    const { FAULT_WORD, FAULT_PART } = await import('./small-world/small-world.ts');
+    const FROM = 5;
+    const view = Object.keys(CONFIG.views)[0];
+    const faulty = await worldPage({ [FAULT_WORD]: FROM });
+    const whole = await worldPage();
+    const at = (page, ticks) => page.evaluate((t) => {
+      window.showcase.step(t);
+      return window.showcase.state();
+    }, ticks);
+    const stillOf = (page) => page.evaluate((v) => window.showcase.still(v).then((r) => ({ drawn: r.drawCalls > 0 }), (e) => ({ refused: e.message })), view);
+    // Before the tick of the fault the two pages say the same, and neither names a fault.
+    const before = [await at(faulty.page, FROM - 1), await at(whole.page, FROM - 1)];
+    expect(before[0].tick).toBe(FROM - 1);
+    expect('fault' in before[0]).toBe(false);
+    expect(before[0]).toEqual(before[1]);
+    expect(await stillOf(faulty.page)).toEqual({ drawn: true });
+    // At the tick of the fault and after it: the walk's state, tick for tick that of the page whose list is whole.
+    for (const ticks of [1, 3]) {
+      const [got, want] = [await at(faulty.page, ticks), await at(whole.page, ticks)];
+      const { fault, standIn, ...state } = got;
+      const { standIn: wholeStandIn, ...wanted } = want;
+      expect(got.tick).toBe(want.tick);
+      expect(got.tick).toBeGreaterThanOrEqual(FROM);
+      expect(state).toEqual(wanted);
+      expect('fault' in want).toBe(false);
+      expect(typeof wholeStandIn).toBe('boolean');
+      // Whether a stand-in is drawn is not known where no list was taken.
+      expect(standIn).toBeNull();
+      // The fault beside it: the words of the refusal as the page always said them, its tick, the part's name.
+      expect(fault.tick).toBe(got.tick);
+      expect(fault.part).toBe(FAULT_PART);
+      expect(fault.parts).toEqual([FAULT_PART]);
+      expect(fault.slot).toBe('small');
+      expect(fault.words).toMatch(new RegExp(`^The drawing of the slot "small" hands over a list the drawing contract finds fault in at tick ${got.tick}:`));
+      expect(fault.words).toContain(`"${FAULT_PART}" stand twice in the list`);
+      // A still asked at a tick with a fault is refused as before, by the same words: no picture of a frame the page did not draw whole.
+      expect(await stillOf(faulty.page)).toEqual({ refused: fault.words });
+      expect(await stillOf(whole.page)).toEqual({ drawn: true });
+    }
+    expect(faulty.said.filter((line) => !line.includes('silent-world'))).toEqual([]);
+    await done(faulty.page);
+    await done(whole.page);
+  });
+
   test('state(), step(ticks), inputs(list) and events() answer from the one state, made and stepped by src/walk/', async () => {
     const { page, said } = await worldPage();
     const got = await page.evaluate((hz) => {
@@ -2558,11 +2640,8 @@ describe('the page in the headset emulator', () => {
     const state = () => page.evaluate(() => window.showcase.state());
     const step = (ticks) => page.evaluate((t) => window.showcase.step(t), ticks);
     const device = async () => (await page.evaluate(() => window.showcase.info())).world.device;
-    // The emulator's next frames, read by the page: asked of the page, never slept for.
-    const seen = async () => {
-      const from = (await device()).frames;
-      await waitOnPage(page, (n) => window.showcase.info().world.device.frames >= n + 2, from);
-    };
+    // The emulator's next frame, read by the page: handed out by the test and counted by the page, never slept for.
+    const seen = () => seenOn(page);
     const E = CONFIG.engine;
     const T = CONFIG.walk.turn;
     const turnBetween = (a, b) => ((((b.walker.rig.yawDeg - a.walker.rig.yawDeg) % 360) + 540) % 360) - 180;
@@ -2589,6 +2668,7 @@ describe('the page in the headset emulator', () => {
       e.controllers.right.position.set(0.25, 1.1, -0.4);
       e.controllers.left.position.set(-0.25, 1.0, -0.3);
     });
+    await handOutFrames(page);
     expect(await page.evaluate(() => window.showcase.enterHeadset())).toMatchObject({ inSession: true });
     await seen();
     expect(await device()).toMatchObject({ used: true, inSession: true });
@@ -2671,14 +2751,13 @@ describe('the page in the headset emulator', () => {
       const { page, said } = await openAt({ mode: 'capture', tier: 'rough', scene: 'world', device: 'headset', ...(word === null ? {} : { [TURN_WORD]: word }) }, EMULATOR, SIZE, 'light');
       const state = () => page.evaluate(() => window.showcase.state());
       const device = async () => (await page.evaluate(() => window.showcase.info())).world.device;
-      const seen = async () => {
-        const from = (await device()).frames;
-        await waitOnPage(page, (n) => window.showcase.info().world.device.frames >= n + 2, from);
-      };
+      // The emulator's next frame, read by the page: handed out by the test and counted by the page, never slept for.
+      const seen = () => seenOn(page);
       await page.evaluate(() => {
         window.emulator.primaryInputMode = 'controller';
         window.emulator.position.set(0, 1.6, 0);
       });
+      await handOutFrames(page);
       expect(await page.evaluate(() => window.showcase.enterHeadset())).toMatchObject({ inSession: true });
       await seen();
       await page.evaluate(() => window.showcase.step(1));
@@ -2719,10 +2798,8 @@ describe('the page in the headset emulator', () => {
     const { page, said } = await openAt({ mode: 'capture', tier: 'rough', scene: 'world', device: 'headset' }, EMULATOR, SIZE, 'shipped');
     const state = () => page.evaluate(() => window.showcase.state());
     const step = (ticks) => page.evaluate((t) => window.showcase.step(t), ticks);
-    const seen = async () => {
-      const from = (await page.evaluate(() => window.showcase.info())).world.device.frames;
-      await waitOnPage(page, (n) => window.showcase.info().world.device.frames >= n + 2, from);
-    };
+    // The emulator's next frame, read by the page: handed out by the test and counted by the page, never slept for.
+    const seen = () => seenOn(page);
     const far = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
     const less = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
     // The head read from the rig's point: where the world's start has the walker on a floor that moves (a boat that
@@ -2733,6 +2810,7 @@ describe('the page in the headset emulator', () => {
       window.emulator.primaryInputMode = 'controller';
       window.emulator.position.set(0, 1.6, 0);
     });
+    await handOutFrames(page);
     expect(await page.evaluate(() => window.showcase.enterHeadset())).toMatchObject({ inSession: true });
     await seen();
     await step(1);
@@ -2785,7 +2863,7 @@ describe('the page in the headset emulator', () => {
   test('an emulator run: the world is drawn into the session, both eyes; each eye holds drawn pixels, the two differ, the picture follows the rig of the state, and only the scene\'s pass ran', async () => {
     const { page, said } = await openAt({ mode: 'capture', tier: 'rough', scene: 'world', device: 'headset' }, EMULATOR, SIZE, 'light');
     const step = (ticks) => page.evaluate((t) => window.showcase.step(t), ticks);
-    const eyes = () => page.evaluate(() => window.showcase.headsetEyes());
+    const eyes = () => eyesOn(page);
     await page.evaluate(() => {
       window.emulator.stereoEnabled = true;
       window.emulator.primaryInputMode = 'controller';
@@ -2794,6 +2872,7 @@ describe('the page in the headset emulator', () => {
     const flat = () => page.evaluate((view) => window.showcase.still(view).then((r) => ({ width: r.width, height: r.height, drawCalls: r.drawCalls > 0 })), Object.keys(CONFIG.views)[0]);
     const flatBefore = await flat();
     expect(flatBefore.drawCalls).toBe(true);
+    await handOutFrames(page);
     await page.evaluate(() => window.showcase.enterHeadset());
     const first = await eyes();
     expect(first.eyes.length).toBe(2);
@@ -2811,7 +2890,7 @@ describe('the page in the headset emulator', () => {
     const again = await eyes();
     expect(again.eyes.map((e) => e.mark)).toEqual(first.eyes.map((e) => e.mark));
     await page.evaluate(() => window.emulator.controllers.left.updateAxes('thumbstick', 0, -1));
-    await waitOnPage(page, (n) => window.showcase.info().world.device.frames >= n + 2, (await page.evaluate(() => window.showcase.info())).world.device.frames);
+    await seenOn(page);
     await step(HZ);
     const walked = await eyes();
     expect(walked.tick).toBe(first.tick + HZ);
@@ -2847,8 +2926,9 @@ describe('the page in the headset emulator', () => {
         window.emulator.primaryInputMode = 'controller';
         window.emulator.position.set(0, eyeHeightM, 0);
       }, CONFIG.walk.eyeHeightM);
+      await handOutFrames(page);
       await page.evaluate(() => window.showcase.enterHeadset());
-      const got = await page.evaluate(() => window.showcase.headsetEyes());
+      const got = await eyesOn(page);
       const scene = (await page.evaluate(() => window.showcase.info())).scene;
       expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
       return { ...got, words: scene.words, drawnWords: scene.wordsDrawn.length };
@@ -2877,9 +2957,10 @@ describe('the page in the headset emulator', () => {
         window.emulator.primaryInputMode = 'controller';
         window.emulator.position.set(0, eyeHeightM, 0);
       }, CONFIG.walk.eyeHeightM);
+      await handOutFrames(page);
       await page.evaluate(() => window.showcase.enterHeadset());
       const seen = [];
-      const marks = async () => (await page.evaluate(() => window.showcase.headsetEyes())).eyes.map((eye) => ({ mark: eye.mark, drawn: eye.drawn }));
+      const marks = async () => (await eyesOn(page)).eyes.map((eye) => ({ mark: eye.mark, drawn: eye.drawn }));
       seen.push(await marks());
       for (const on of calls) {
         expect(await page.evaluate((to) => window.showcase.setWords(to), on)).toEqual({ words: on });
@@ -2928,8 +3009,9 @@ describe('the page in the headset emulator', () => {
       }
       // A colour of the flat view counts where it fills more than a speck of the picture.
       const flatColours = [...counted.entries()].filter(([, n]) => n >= 16).map(([c]) => [c >> 16, (c >> 8) & 255, c & 255]);
+      await handOutFrames(page);
       await page.evaluate(() => window.showcase.enterHeadset());
-      const got = await page.evaluate(() => window.showcase.headsetEyes());
+      const got = await eyesOn(page);
       // Where a look draws the flat view it draws the eyes too (the test above); without one the scene is drawn plain.
       const lookDraws = (await page.evaluate(() => window.showcase.info())).scene.lookDraws;
       expect(got.passes).toEqual(lookDraws ? [...SESSION_PASSES_LOOK] : [...SESSION_PASSES]);
@@ -2979,8 +3061,9 @@ describe('the page in the headset emulator', () => {
       expect(sky[2] - sky[0], `the flat view's first colour ${sky}`).toBeGreaterThan(SKY_BLUE_OVER_RED);
       skies.push(sky);
       const before = await page.evaluate((seen) => ({ ...window[seen] }), LOOK_SEEN);
+      await handOutFrames(page);
       await page.evaluate(() => window.showcase.enterHeadset());
-      const got = await page.evaluate(() => window.showcase.headsetEyes());
+      const got = await eyesOn(page);
       const after = await page.evaluate((seen) => ({ ...window[seen] }), LOOK_SEEN);
       expect(got.passes).toEqual([...SESSION_PASSES_LOOK]);
       expect(got.eyes.length).toBe(2);
@@ -3034,8 +3117,9 @@ describe('the page in the headset emulator', () => {
       window.emulator.position.set(0, eyeHeightM, 0);
     }, CONFIG.walk.eyeHeightM);
     const before = await page.evaluate((seen) => ({ ...window[seen] }), LOOK_SEEN);
+    await handOutFrames(page);
     await page.evaluate(() => window.showcase.enterHeadset());
-    const got = await page.evaluate(() => window.showcase.headsetEyes());
+    const got = await eyesOn(page);
     const after = await page.evaluate((seen) => ({ ...window[seen] }), LOOK_SEEN);
     expect(got.passes).toEqual([...SESSION_PASSES_LOOK]);
     expect(got.eyes.length).toBe(2);
@@ -3092,10 +3176,8 @@ describe('the page in the headset emulator', () => {
     // With a session: the emulator's head and hands stand, one tick is made, then the other hand's stick walks.
     const { page } = await openAt(address, EMULATOR, SIZE, 'light');
     const state = (on) => on.evaluate(() => window.showcase.state());
-    const seen = async () => {
-      const from = (await page.evaluate(() => window.showcase.info())).world.device.frames;
-      await waitOnPage(page, (n) => window.showcase.info().world.device.frames >= n + 2, from);
-    };
+    // The emulator's next frame, read by the page: handed out by the test and counted by the page, never slept for.
+    const seen = () => seenOn(page);
     await page.evaluate(() => {
       const e = window.emulator;
       e.primaryInputMode = 'controller';
@@ -3103,6 +3185,7 @@ describe('the page in the headset emulator', () => {
       e.controllers.right.position.set(0.25, 1.1, -0.4);
       e.controllers.left.position.set(-0.25, 1.0, -0.3);
     });
+    await handOutFrames(page);
     await page.evaluate(() => window.showcase.enterHeadset());
     await seen();
     await page.evaluate(() => window.showcase.step(1));
