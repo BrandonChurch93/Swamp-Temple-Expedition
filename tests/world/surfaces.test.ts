@@ -148,6 +148,32 @@ describe('a surface of the look', () => {
     expect(reed.through01).toBeGreaterThan(0);
   });
 
+  it('gives the giant spider a surface of its own: dark warm brown hair, matte, with a fringe that catches the light, carried with the body, and no light of its own (the lead\'s note n2483 of Dec 4, 1:48 PM MT)', () => {
+    // The name is the build's, as the spider's built file carries it.
+    const spider = look.surfaces.byName['spider-hair-and-fangs'];
+    expect(names).toContain('spider-hair-and-fangs');
+    expect(surfaceMaterial('spider-hair-and-fangs', look, facts, 'attribute').name).toBe('spider-hair-and-fangs');
+    // Warm brown, as T-E has it: red over green over blue, and dark.
+    expect(spider.colour[0]).toBeGreaterThan(spider.colour[1]);
+    expect(spider.colour[1]).toBeGreaterThan(spider.colour[2]);
+    expect(Math.max(...spider.colour)).toBeLessThan(0.25);
+    // Between the hairs it is far darker.
+    for (let i = 0; i < 3; i += 1) expect(spider.darkColour[i]).toBeLessThan(spider.colour[i] / 4);
+    // A coat of hair: matte, no metal, nothing clear, a fuzz that takes the rim of light.
+    expect(spider.roughness01).toBeGreaterThanOrEqual(0.8);
+    expect(spider.metal01).toBe(0);
+    expect(spider.clear01).toBe(0);
+    expect(spider.rim01).toBeGreaterThan(0.5);
+    // The hairs are long and fine: longer along than across.
+    expect(spider.grainM[0]).toBeGreaterThan(spider.grainM[1] * 3);
+    // It moves by itself: its grain goes with the body.
+    expect(spider.carried01).toBe(1);
+    // Nothing in this world glows by itself except a flame and a firefly; no moss grows on it.
+    expect(spider.glow).toBe(0);
+    expect(spider.moss01).toBe(0);
+    expect(spider.mossMaskTimes).toBe(0);
+  });
+
   it('gives the pale mushrooms of the hall a surface of their own: pale cream beside the bracket fungus\'s tan, a little light through the cap, and no light of its own (the lead\'s note n2390 of Dec 4, 5:20 AM MT)', () => {
     // The name is the build's, as the mushrooms' built files carry it.
     const pale = look.surfaces.byName['pale-fungus'];
