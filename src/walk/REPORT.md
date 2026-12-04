@@ -48,6 +48,7 @@ Result: found and mended in `src/walk/`; no tick of the performer's take moves; 
 
 - MEASURED, check 69, 2:11 to 2:43 PM MT, nothing run beside them: `npm run build` exit 0; `npm test` exit 0, "Test Files  192 passed (192)", "Tests  2081 passed | 1 expected fail | 2 skipped (2084)", "Duration  1826.51s"; `npm run determinism` exit 0, "determinism: PASS", take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`; `npx tsc --noEmit` exit 0, no output.
 - The 1 expected fail is the kerbs' waiting test in `edges.test.ts`, as it stands.
+- MEASURED after the four, 2:44 to 2:50 PM MT: main `4b54c2f2` merged as `8dbb4efb`; no file under `src/walk/` differs from `adfa19c0` but this report; `npx tsc --noEmit` exit 0, no output; `npx vitest run src/walk`, "Test Files  43 passed (43)", "Tests  399 passed | 1 expected fail (400)", "Duration  344.67s". The four were not run again on that merge.
 - In that whole run `src/walk/boats.test.ts` took 75.3 s of tests (about 95 s in check 68) and the creatures' take test 492.0 s (479 s in check 68; it is unchanged).
 - The logs are kept under `out/work/logs/check69/` and `out/work/logs/n2481/` (git ignores both).
 
