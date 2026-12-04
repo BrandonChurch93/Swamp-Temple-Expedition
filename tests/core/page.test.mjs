@@ -1842,15 +1842,18 @@ describe('the world on the page', () => {
     expect(mean(graded.rgb, filled)[0]).toBeLessThan(mean(bare.rgb, filled)[0] - 20);
   });
 
-  test('the last pass turns its contrast about the middle and cuts no channel that held light to nothing: a dark colour with red over green and blue keeps all three through it, at the contrast of the look file and at a stronger one', async () => {
+  test('the last pass turns its contrast about the middle and cuts no channel that held light to nothing: a dark colour with red over green and blue keeps all three through it, at a mild contrast, at a stronger one and at the look file\'s own where that is over 1', async () => {
     const { LOOK_WORD } = await import('./small-world/small-look.ts');
-    // The contrast is the look file's own number, read by code; the stronger one and the colour are the tests' own.
+    // The two contrasts and the colour are the tests' own: the mild one is the number the look file held on Dec 3,
+    // 2026 when the dark water was cut to black, and the test does not hang on what the look file holds now. The
+    // look file's own number, read by code, is 1 or more, and is turned too where it is over 1.
     const contrast = JSON.parse(readFileSync(rootPath(...CONFIG.look.file.split('/')), 'utf8')).grade.contrast;
-    expect(contrast).toBeGreaterThan(1);
+    expect(contrast).toBeGreaterThanOrEqual(1);
+    const MILD = 1.04;
     const STRONGER = 1.5;
     // Linear light, as the dark water of the world's start has it: red over green over blue, all three small.
     // Through the filmic curve the green and the blue lie under the 0.02 that a straight line about the middle
-    // takes from every channel at the look file's contrast, and the red over it.
+    // takes from every channel at the mild contrast, and the red over it.
     const DARK = [0.06, 0.025, 0.012];
     const drawn = async (query) => {
       const { page, said } = await worldPage(query);
@@ -1878,7 +1881,7 @@ describe('the world on the page', () => {
     expect(least(plain)[1]).toBeGreaterThan(most(plain)[2]);
     // A contrast of 1 leaves it as it is, byte for byte.
     expect((await at(1)).equals(plain)).toBe(true);
-    for (const k of [contrast, STRONGER]) {
+    for (const k of [...new Set([MILD, STRONGER, contrast])].filter((k) => k > 1)) {
       const turned = await at(k);
       // It is another picture: the contrast reached the last pass.
       expect(turned.equals(plain), `contrast ${k}`).toBe(false);
