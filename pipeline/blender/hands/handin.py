@@ -125,6 +125,11 @@ def lighter_in(hand, under, lighter):
 SKIN_SHEETS = ('colour', 'height')     # the pictures of the skin's one sheet, as build.py names them in its record and as the look reads them
 OF_HAND = 'hand'                       # how a row of the folder's table says that it is the hands' own, so that a hand-in of the things keeps it
 
+def skins_of(path):
+    """The names of the nodes of a hand's file that carry a mesh: what wears the skin."""
+    raw = open(path, 'rb').read(); size = struct.unpack('<I', raw[12:16])[0]
+    return [n['name'] for n in json.loads(raw[20:20 + size])['nodes'] if 'mesh' in n]
+
 def skin_sheet(hand, root, under, models, lighter, config):
     """The skin's own sheet: its pictures to the folder of the hands' files, its row into that folder's table under
     `maps` by the material's name, as the look reads sheets (src/world/maps.ts), and what the record says of it:
@@ -148,7 +153,7 @@ def skin_sheet(hand, root, under, models, lighter, config):
             (fills if tier is None else fills.setdefault(tier, {}))[key] = rec['unwrap']['fill01']
     table = json.load(open(path))
     table['maps'][row['material']] = dict({k: row[k] for k in SKIN_SHEETS}, sizePx=row['sizePx'], bytes={k: files[k]['bytes'] for k in SKIN_SHEETS},
-                                         wornBy=read_glb(os.path.join(hand, 'hand-right.glb'))['nodes'], of=OF_HAND, reads=row['reads'])
+                                         wornBy=skins_of(os.path.join(hand, 'hand-right.glb')), of=OF_HAND, reads=row['reads'])
     dump(table, path)
     return {'material': row['material'], 'sizePx': row['sizePx'], 'files': files, 'fill01': fills,
             'note': 'The skin\'s own sheet (the lead\'s ruling of Dec 3, 2026, 5:38 PM MT, note n1740, point 4 (b)): its colour and its height, made by rule by build.py with the full file, one sheet for every file of the two hands, which all lie on the same places of it. files: each picture as it lies in the folder of the hands\' files; its row stands in that folder\'s table under maps, by the material\'s name, and the look reads it there. fill01: the share of the sheet\'s square the faces of each file fill, as the bake measured it.'}
