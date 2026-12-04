@@ -85,14 +85,14 @@
   "leanNote": "How far a face leans in over its length: no face is true."
  },
  "render": {
-  "note": "The working look: the hall's stone and uncut roots, lit by the daylight of each opening the layout names in `fires` (a light outside each hole, aimed as its note says, the hole's own stone cutting its edges), in mist that shows the shafts, with one small warm lamp at the eye (S07's key note: the orange light on the near wall is the walker's lantern) and a weak working lamp in the hall's middle; dark ground and dark mass stand where the layout has other rooms or nothing, and each way in or on is a dark threshold. The colours are working stand-ins for the materials' sheets, which are the look's. No webs, no murals, no mushrooms, no puddles: those are other rows. Never the world's own frame.",
+  "note": "The working look: the hall's stone and uncut roots, lit by the daylight of each opening the layout names in `fires` (a light outside each hole, aimed as its note says, the hole's own stone cutting its edges), in mist that shows the shafts, with one small warm lamp beside and over the eye, where a walker's hand would hold a lantern (lampFromEyeM; S07's key note: the orange light on the near wall is the walker's lantern) and a weak working lamp in the hall's middle; dark ground and dark mass stand where the layout has other rooms or nothing, and each way in or on is a dark threshold. The colours are working stand-ins for the materials' sheets, which are the look's. No webs, no murals, no mushrooms, no puddles: those are other rows. Never the world's own frame.",
   "samples": 96,
   "scale": 0.5,
   "sun": 3.0,
   "skyStrength": 0.6,
-  "lampW": 60.0,
+  "lampW": 140.0,
   "beyondM": 1.2,
-  "fillW": 10.0,
+  "fillW": 22.0,
   "fillHeight01": 0.45,
   "earthBelowFloorM": 0.09,
   "lampColour": [
@@ -102,19 +102,19 @@
   ],
   "colours": {
    "wet-wall-block-stone": [
-    0.04,
-    0.042,
-    0.037
+    0.07,
+    0.071,
+    0.062
    ],
    "ripple-ring-carved-stone": [
-    0.06,
-    0.058,
-    0.048
+    0.085,
+    0.082,
+    0.068
    ],
    "hanging-root-curtain": [
-    0.12,
-    0.055,
-    0.024
+    0.105,
+    0.05,
+    0.022
    ],
    "core": [
     0.012,
@@ -130,9 +130,9 @@
   "surfaces": {
    "wet-wall-block-stone": {
     "second": [
-     0.022,
-     0.045,
-     0.012
+     0.03,
+     0.06,
+     0.016
     ],
     "patchM": 0.6,
     "share01": 0.45,
@@ -201,7 +201,12 @@
      "note": "Where the shaft of this opening lands, for the working look: the middle of the patch of the manager's reading of Dec 3, 2026, 5:49 PM MT, in the lead's note of 5:54 PM MT (ESTIMATED by his reader on S07: on the floor at x -0.1 to 0.8, z -17.2 to -16.7). The shaft comes in through the void of that name; the layout's entries are mended in its ninth pass."
     }
    }
-  }
+  },
+  "lampFromEyeM": [
+   -0.7,
+   0.85,
+   -0.5
+  ]
  },
  "roots": {
   "note": "How a root solid of the layout is filled with roots, as they stand uncut. Counts and thicknesses lean on world/inventory.json, area 6, Hanging roots (about 40 thick strands at the near left, about 60 thin ones across the hall, 5 thick at the right; 0.01 to 0.15 thick, 3 to 6 long) and Roots sprawling over the floor (about 12; 0.03 to 0.12 thick, 1 to 4 long), by eye beside S07. A hanging root stays inside its solid's box; a lying one keeps the solid's height and its run along it, turned as the layout turns the solid, and wanders across it past the edge (fanM), as dressing. Among the strands the inventory counts hang fine ones (finePerSquareM), by eye beside S07.",
@@ -213,7 +218,7 @@
     0.01,
     0.034
    ],
-   "stoutShare01": 0.2,
+   "stoutShare01": 0.3,
    "stoutTimes": 1.7,
    "length01": [
     0.8,
@@ -228,7 +233,7 @@
    "note": "A curtain of thick roots: so many a square metre of the solid seen from above (the near left solid, 3.5 square metres, gives about 40), one in five stout.",
    "wobbleM": 0.035,
    "wobbleScaleM": 0.35,
-   "finePerSquareM": 70,
+   "finePerSquareM": 28,
    "fineRadiusM": [
     0.003,
     0.008
@@ -273,13 +278,28 @@
     1.0,
     3.0
    ],
-   "tip01": 0.25,
+   "tip01": 0.15,
    "sides": 5,
    "stepM": 0.1,
    "swayM": 0.22,
    "swayScaleM": 0.4,
-   "note": "Roots that lie over the floor: a root solid lower than flatBelowM. Half their thickness is the most the solid's height lets them have.",
-   "fanM": 0.5
+   "note": "Roots that lie over the floor: a root solid lower than flatBelowM. Half their thickness is the most the solid's height lets them have. Each winds on two scales (meanderM over meanderScaleM, swayM over swayScaleM), thins to a point and throws one or two side roots (forks) that turn off it and thin out, so that it reads as a root and not as a laid length, by eye beside S07.",
+   "fanM": 0.9,
+   "meanderM": 0.28,
+   "meanderScaleM": 1.3,
+   "forks": [
+    1,
+    2
+   ],
+   "forkLengthM": [
+    0.3,
+    0.9
+   ],
+   "forkTurnDeg": [
+    20,
+    55
+   ],
+   "forkRadius01": 0.55
   }
  },
  "litter": {
@@ -305,15 +325,15 @@
   "note": "Strands down the wall faces, as dressing: the manager's ruling of Dec 3, 2026, 6:21 PM MT (the lead's note n1825). Not cut, no state, no stop of the body; no solid of the layout. The places along the hall, the counts, the heights and the flare are his reader's on S07 (places MEASURED by the solved camera, counts and extents ESTIMATED); a count given as a range is drawn from by the seed. Which face is meant is read from the layout's solid of that name, by code: the face toward the hall's middle. Thicknesses, the hold to the wall and the winding are the build's own starting numbers, by eye beside S07. The left face's run starts at the far end of the layout's thick solid at that wall, so that it runs on without a gap.",
   "material": "Hanging root curtain",
   "thickRadiusM": [
-   0.028,
-   0.06
+   0.035,
+   0.075
   ],
   "thinRadiusM": [
-   0.005,
-   0.014
+   0.006,
+   0.018
   ],
   "tip01": 0.55,
-  "thickSides": 6,
+  "thickSides": 7,
   "thinSides": 3,
   "stepM": 0.22,
   "offWallM": [
@@ -417,6 +437,19 @@
      2.4
     ]
    }
-  ]
+  ],
+  "companions": [
+   1,
+   3
+  ],
+  "companionRadius01": [
+   0.18,
+   0.34
+  ],
+  "companionTurns": [
+   0.6,
+   1.6
+  ],
+  "companionsNote": "A thick trunk is a few stems grown together: beside each thick one, one to three thinner stems wind round it down to the floor (companions), their thickness a share of the trunk's, by eye beside S07."
  }
 }

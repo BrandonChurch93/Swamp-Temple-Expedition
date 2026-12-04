@@ -208,7 +208,17 @@ def build_roots():
                 for i in range(m + 1):
                     t = i / m; r = r0 * lerp(1.0, K['tip01'], t); x = x0 + L * t
                     z = z0 + lean * (t - 0.5) + noise.noise(Vector((x / K['swayScaleM'], off, 0))) * K['swayM']; y = lo[1] + r + (hi[1] - lo[1] - 2 * r) * (0.5 + 0.5 * noise.noise(Vector((x / K['swayScaleM'], off, 7.7))))
+                    z += noise.noise(Vector((x / K['meanderScaleM'], off, 3.3))) * K['meanderM']
                     q = keep([x, y, z], r); q[2] = z; pts.append(placed(q)); radii.append(r)
+                tube(sh, pts, radii, K['sides'], R['tileM']); facts['roots'] += 1
+                for _f in range(rng.randint(*K['forks'])):                                                          # a side root turns off it and thins out
+                    i0 = rng.randrange(1, max(2, len(pts) - 2)); a = math.radians(rng.uniform(*K['forkTurnDeg'])) * rng.choice((-1, 1)); Lf = rng.uniform(*K['forkLengthM']); k = max(2, round(Lf / K['stepM']))
+                    d = Vector(pts[i0 + 1]) - Vector(pts[i0]); d.y = 0; d.normalize(); d = Vector((d.x * math.cos(a) - d.z * math.sin(a), 0, d.x * math.sin(a) + d.z * math.cos(a))); rf = radii[i0] * K['forkRadius01']; fp, fr = [], []
+                    for j in range(k + 1):
+                        t = j / k; q = Vector(pts[i0]) + d * (Lf * t); side = Vector((-d.z, 0, d.x)) * (noise.noise(Vector((off + 31 * (_f + 1), Lf * t / K['swayScaleM'], 2.2))) * K['swayM'] * t)
+                        rr = rf * lerp(1.0, K['tip01'], t); fp.append([q.x + side.x, lo[1] + rr, q.z + side.z]); fr.append(rr)
+                    tube(sh, fp, fr, 4, R['tileM']); facts['roots'] += 1
+                return
             else:
                 L = (hi[1] - lo[1]) * rng.uniform(*K['length01']); x0 = rng.uniform(lo[0] + r0, hi[0] - r0); z0 = rng.uniform(lo[2] + r0, hi[2] - r0); m = max(2, round(L / (K['stepM'] * (K.get('fineStepTimes', 1) if fine else 1))))
                 for i in range(m + 1):
@@ -242,6 +252,13 @@ def build_wall_strands():
                 for i in range(1, k + 1):
                     t = i / k; r = r0 * lerp(1.0, 0.3, t); pts.append([x + inward * run * t, foot + r, z + bend * run * t]); radii.append(r)
             tube(sh, pts, radii, sides, SH['roots']['tileM']); facts['strands'] += 1
+            if flare:                                                                                              # a thick trunk is a few stems grown together: thinner ones wind round it
+                for _c in range(rng.randint(*W['companions'])):
+                    share = rng.uniform(*W['companionRadius01']); a0 = rng.uniform(0, 2 * math.pi); turns = rng.uniform(*W['companionTurns']) * rng.choice((-1, 1)); cp, cr = [], []
+                    for i, q in enumerate(pts[:m + 1]):
+                        a = a0 + 2 * math.pi * turns * i / m; rc = radii[i] * share; out = radii[i] + rc * 0.5
+                        cp.append([q[0] + inward * abs(math.cos(a)) * out, max(q[1], foot + rc), q[2] + math.sin(a) * out]); cr.append(rc)
+                    tube(sh, cp, cr, 4, SH['roots']['tileM']); facts['strands'] += 1
         if 'twist' in G:                                                                                           # strands that wind into one trunk and go to the floor as one
             n = rng.randint(*G['twist']); zc = s['centre'][2]; m = max(3, round((top - floor) / (W['stepM'] / 2)))
             for j in range(n):
@@ -340,7 +357,7 @@ def render(mats, png, view):
     sun = bpy.data.lights.new('sun', 'SUN'); sun.energy = Rr['sun']; sun.angle = math.radians(2); so = bpy.data.objects.new('sun', sun); sc.collection.objects.link(so)
     so.rotation_euler = Vector((SUN.x, -SUN.z, SUN.y)).to_track_quat('Z', 'Y').to_euler()
     lamp = bpy.data.lights.new('lamp at the eye', 'POINT'); lamp.energy = Rr['lampW']; lamp.color = Rr['lampColour']; lamp.shadow_soft_size = 0.1
-    lo = bpy.data.objects.new('lamp at the eye', lamp); sc.collection.objects.link(lo); lo.location = (p[0], -p[2], p[1] + 0.3)
+    lo = bpy.data.objects.new('lamp at the eye', lamp); sc.collection.objects.link(lo); lf = Rr['lampFromEyeM']; lo.location = (p[0] + lf[0], -(p[2] + lf[2]), p[1] + lf[1])
     dark = bpy.data.materials.new('dark beyond'); dark.use_nodes = True; dark.node_tree.nodes.get('Principled BSDF').inputs['Base Color'].default_value = (*Rr['colours']['core'], 1)
     b0, b1 = AREA['bounds']['min'], AREA['bounds']['max']; m = Rr['beyondM']
     def dark_box(lo, hi):
