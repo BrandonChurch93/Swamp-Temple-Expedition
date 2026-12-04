@@ -117,3 +117,105 @@ those I may open; the target is the note's words.
   alone) and pushed 48b6cce7 three minutes later. The four ran on 48b6cce7.
 - The first two frames I drew failed with a fault of the drawing's list. The cause was my stale build from
   before main was merged; after `npm run build` they drew. No folder's fault.
+
+## The carrying hand lowered: the frames and the measure (note n2481)
+
+For the lead. Answers note n2481 (Dec 4, 2026, 1:28 PM MT), points 2 to 4. Nothing here changes the code of
+this branch: the trial was made on a scratch tree over 48b6cce7 (local branch `scratch/hand-lowered`, pushed
+nowhere, its patch kept at `out/work/perform/scratch-hand-lowered.patch`, which git ignores). No key was added.
+The four did not run on any of it. `tests/hands/reading.test.mjs` was not run.
+
+### What the scratch does (STATED)
+
+- `Performer` gets a depth by which a hand's rest is lowered. The glance eases the depth of the hand that holds a
+  thing down with the head's led turn to the animal, keeps it while he looks, and eases it back up as the head is
+  led back.
+- Three switches of the scratch alone, read from the environment: the depth in metres, an angle by which he aims
+  to the side of the animal's middle (the look past the thing), and the end of the glance as the animal begins
+  to go under.
+
+### The four frames, tick 38120, film tier, unmarked
+
+Side by side, left to right as it is, 0.10 m, 0.20 m, 0.30 m:
+`out/work/perform/send/mail-lowered/perform-escape-glance-tick-38120-lowered-000-010-020-030-side-by-side-film.png`
+(the four single frames lie beside it). Each is drawn by `npm run still` from a whole take of the scratch:
+38788 ticks, 77 of the 77 acts, 0 set-backs in each.
+
+| lowered | take (sha256, first 8) | the thing over the animal's middle, of the 56 ticks | the thing covers of his frame at 38120 | of the thing inside his frame |
+|---|---|---|---|---|
+| 0 (as it is) | 1760098a | 56 | 36.9 % | 64 % |
+| 0.10 m | 488d505f | 48 | 24.3 % | 44 % |
+| 0.12 m | 4b8a615f | 0 | 22.0 % | 39 % |
+| 0.20 m | 044b5083 | 0 | 13.2 % | 22 % |
+| 0.30 m | daba3c29 | 0 | 5.0 % | 7 % |
+
+All MEASURED (`scratch/held3-000.log`, `held3-lowered.log`, `held3-012.log`). The middle column counts the ticks
+at which the straight line from his eyes to the middle of the animal's body passes through the carried thing's
+block (0.3 m each way). The last two columns come from 96 by 54 rays through his frame; the means over the 56
+ticks lie within one point of the numbers at tick 38120.
+
+What covers what (SEEN in the frames):
+
+- As it is: the carried thing covers the right half of the frame from the lower edge to above the middle, and the
+  animal's body and head with it. Only the animal's tail end shows, left of the thing, dim on the dark water.
+- 0.10 m: the top of the thing lies just under the middle of the frame. It still covers the animal's back and
+  head; the tail end and a sliver of the back's ridge show.
+- 0.20 m: the animal shows whole along its back, from the tail to the head, above the thing. The thing covers the
+  water under it and the animal's near flank and legs.
+- 0.30 m: the animal shows whole, with water beneath it. The thing is a strip at the lower edge.
+
+### The measure (point 3)
+
+- MEASURED: the least lowering at which nothing of the carried thing lies over the animal's middle in the 56
+  ticks before it goes under (38098 to 38153) is **0.12 m**, to the nearest 0.01 m. Two ways agree: the take as
+  it is with the block moved down in steps of 0.01 m (0.11 m: over the middle at 25 of the 56; 0.12 m: at none),
+  and a whole take with the hand lowered 0.12 m (at none; with the block 0.01 m higher: at 25).
+- STATED: 0.12 m frees the one point and no more. The frame at 0.10 m shows how little of the animal is seen
+  near that depth; the animal as a whole is first seen at 0.20 m.
+- MEASURED: the hand is at its full depth from tick 38087 to 38222, so through all 56 ticks.
+- MEASURED, short of the note's word: the hand's rest is back up at tick 38282, the hand is not. It settles
+  after its rest (`handSettleSeconds`), and a fifth of the depth is left at 38282 (0.02, 0.04, 0.06 m at the
+  three depths); it is within 5 mm from tick 38296, 38300, 38302. Mend, if a depth is ruled: begin the way up
+  sooner, so that the hand is up at 38282.
+- MEASURED: the head is as before in all three (fastest turn 75.8 degrees a second at tick 38281; the animal's
+  middle in the middle third of his view at the same 56 ticks).
+
+### The look past the thing to its left (point 2, the added frame)
+
+`out/work/perform/send/mail-lowered/perform-escape-glance-tick-38120-look-past-left-20deg-take-5b5e9d1c.png`,
+film tier, the hand not lowered, his aim 20 degrees left of the animal's middle.
+
+- MEASURED (`scratch/held3-m13.log`, `held3-m20.log`): the carried thing turns with him, so the look past gains
+  little. Aimed 13 degrees left, the thing lies over the animal's middle at 21 of 50 ticks; aimed 20 degrees
+  left, at 4 of 45. The middle stands in the middle third at 50 and at 45 ticks, not 56. The thing covers 38 %
+  of his frame as before.
+- SEEN: the tail and the hind part of the body show left of the thing; the fore part and the head stay behind
+  it at both angles.
+- STATED: the look past is the weaker way. It shows less of the animal than 0.20 m of lowering and keeps the
+  thing across a third of the frame.
+
+### Whether the glance should end as the animal sinks (point 4)
+
+- STATED, my proposal: yes. He turns back when it begins to go under (tick 38154). The 56 clear ticks stay
+  whole; after them the animal hardly shows, and from tick 38165 a trunk stands across it.
+- MEASURED on a scratch take with that switch (take 549d2581, hand not lowered): he begins to turn back at tick
+  38156 instead of 38215, about a second sooner, and his head is still again at 38302 instead of 38378. The
+  take ends as before: 38788 ticks, 0 set-backs.
+- Frame: `out/work/perform/send/mail-lowered/perform-escape-glance-tick-38160-lowered-020-take-044b5083.png`
+  (film tier, hand lowered 0.20 m, six ticks after it begins to go under). SEEN: reeds, floating leaves and
+  the near trunk across the right of the frame; the animal is not to be made out.
+
+### The key I would add (named, not added)
+
+- `performer.build.glanceCarryLowerM`: how far the hand that carries a thing is lowered while he glances at the
+  animals, in metres. I would set what the lead rules from the frames; my own pick is 0.20.
+- Only if the look past is ruled instead: `performer.build.glancePastCarriedDeg`.
+- The end of the glance as the animal sinks needs no key.
+
+### Also seen, not mine
+
+- SEEN in the film tier: the animal is dark on dark water and reads faintly even where nothing covers it.
+- SEEN: three small black specks by the animal's head, in the frames where the thing does not cover them.
+  UNKNOWN what draws them.
+- A slip in my section above ("Not mended"): I wrote that the fore part of the animal shows left of the block.
+  The film frames show it is the tail end; the head lies to the right.
