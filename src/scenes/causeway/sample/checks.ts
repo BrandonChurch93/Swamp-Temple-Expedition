@@ -448,6 +448,30 @@ export function grainFaults(bytes: Uint8Array, material: string, row: string, un
   return faults;
 }
 
+/**
+ * The count of points a model file holds for the mesh of `material`, held under `under`: with fewer a triangle names its three points in two
+ * bytes each, and the file says so (the data file's `stonePointsUnder`; the bake stops at that count).
+ */
+export function pointCountFaults(bytes: Uint8Array, material: string, under: number): string[] {
+  const glb = readGlb(bytes);
+  const faults: string[] = [];
+  let points = 0;
+  let found = false;
+  for (const mesh of glb.json.meshes ?? []) {
+    for (const prim of mesh.primitives) {
+      if (glb.json.materials?.[prim.material ?? -1]?.name !== material) continue;
+      found = true;
+      points += glb.json.accessors?.[prim.attributes.POSITION]?.count ?? 0;
+      const list = prim.indices === undefined ? undefined : glb.json.accessors?.[prim.indices];
+      if (!list) faults.push(`the mesh of "${material}" has no list of its triangles' points.`);
+      else if (list.componentType !== USHORT) faults.push(`the mesh of "${material}" names its triangles' points in other than two bytes each.`);
+    }
+  }
+  if (!found) faults.push(`no mesh of "${material}" in the file.`);
+  if (points >= under) faults.push(`the mesh of "${material}" holds ${points} points in the file, not under ${under}.`);
+  return faults;
+}
+
 export interface HeadData {
   numbers: Record<string, { v?: unknown; note?: string }>;
   sheet: Record<string, unknown>;

@@ -10,7 +10,7 @@ import { cutToPaths, gatherConfigPaths, pathsForFolders } from '../../../build/p
 import { readRawConfig } from '../../../core/config-facts.ts';
 import { areaOf } from '../../area.ts';
 import { UNIT } from '../system.ts';
-import { blenderFaults, dataFaults, grainFaults, groundText, unseenFaults, type UnseenRecord, mapSidesOf, modelFaults, placeFaults, readGlb, rowsOf, sheetFaults, tierFaults, walkedGround, writeGlb, type Glb, type HeadData, type ModelLimits, type ModelRecord, type TierRecord } from './checks.ts';
+import { blenderFaults, dataFaults, grainFaults, pointCountFaults, groundText, unseenFaults, type UnseenRecord, mapSidesOf, modelFaults, placeFaults, readGlb, rowsOf, sheetFaults, tierFaults, walkedGround, writeGlb, type Glb, type HeadData, type ModelLimits, type ModelRecord, type TierRecord } from './checks.ts';
 import { filesFaults, fullTier, headRecord, headTable, sampleHead, sampleHeadKeys, sampleHeadSolid, tierNames } from './head.ts';
 import { faceLooks, faceMiddle, headViewCandidate, headViewWords, squarest, standingPlaces } from './head-view.ts';
 import { closeWorkingCamera, heightOfView, nearestOnPath, sideThePathPasses } from './working-frame.ts';
@@ -451,6 +451,18 @@ describe('the sample causeway head: a file for each tier', () => {
     expect(told((c) => { c.tiers[FULL]!.file = 'public/elsewhere/head.glb'; }, /not the one the config names/)).toBe(true);
     expect(told((c) => { c.tiers.other = c.tiers[t]; }, /no tier of the config/)).toBe(true);
     expect(has(tierFaults(headTable, { ...keys, triangles: { ...keys.triangles, [t]: 1 } }, TIERS, FULL), /over the config's/)).toBe(true);
+  });
+
+  it("keeps the stone of every tier's file under the data file's count of points, its triangles naming their points in two bytes each; told from a lower count and from a copy whose list is four bytes a point", () => {
+    const under = numberOf('stonePointsUnder');
+    for (const t of TIERS) {
+      const b = new Uint8Array(readFileSync(join(ROOT, headRecord(sources, t).file)));
+      expect(pointCountFaults(b, data.materials.stone, under), t).toEqual([]);
+    }
+    const stonePoints = readGlb(bytes).json.accessors![primOf(readGlb(bytes), data.materials.stone).attributes.POSITION].count;
+    expect(has(pointCountFaults(bytes, data.materials.stone, stonePoints), /points in the file, not under/)).toBe(true);
+    expect(has(pointCountFaults(broken((g) => { g.json.accessors![primOf(g, data.materials.stone).indices!].componentType = 5125; }), data.materials.stone, under), /other than two bytes/)).toBe(true);
+    expect(has(pointCountFaults(bytes, 'no-such-material', under), /no mesh of/)).toBe(true);
   });
 
   it('has each lighter file as its record has it, in the agreed form, inside the same box, and is told from a copy of another length', () => {

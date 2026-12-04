@@ -324,8 +324,8 @@
    "note": "Starting number. How far before the skin the middle of a spall stands, as a part of its radius (near 1 a shallow spall)."
   },
   "keptTriangles": {
-   "v": 111000,
-   "note": "Starting number. Triangles of the kept model's stone (90000 until v70; fewer since v71, when the roots' row `_ALONG` came into the file with 12 bytes a point: the far side is thinned first, so the walker's side still has more than in v69). Since v88 87500 (84000 from v71 to v87): the far side is thinned less (thinAwayFactor), and what no eye of the walker sees is thinned after the maps are made (unseenThin), which pays for it under the bound of a file the site ships. Since v89 114000: the file holds no TANGENT any more, and its bytes go first to the far side, which is thinned no harder than the near one (thinAwayFactor). Since v93 3,000 fewer, so that the stone's points in the film file stay under stonePointsUnder with room for a seam that falls otherwise (v92: 65,319 points at 114,000, 217 under the bound by chance) (the lead's note n2450, point 4, Dec 4, 2026) (before: 114000)."
+   "v": 106500,
+   "note": "Starting number. Triangles of the kept model's stone (90000 until v70; fewer since v71, when the roots' row `_ALONG` came into the file with 12 bytes a point: the far side is thinned first, so the walker's side still has more than in v69). Since v88 87500 (84000 from v71 to v87): the far side is thinned less (thinAwayFactor), and what no eye of the walker sees is thinned after the maps are made (unseenThin), which pays for it under the bound of a file the site ships. Since v89 114000: the file holds no TANGENT any more, and its bytes go first to the far side, which is thinned no harder than the near one (thinAwayFactor). Since v93 106500, 7,500 fewer than v92's 114000, so that the stone's points in the film file stay under `stonePointsUnder` (the lead's note n2450, point 4, Dec 4, 2026: \"hold it under 65,536 by your own choice of the stone's density, and say what it cost\"). A first bake of v93 at 111000 wrote 66,981 points for the stone (MEASURED, 12:16 PM MT) and was stopped by the bake's own count: the harder edges and the sunk eye split more points along their seams than v92's form did (65,319 points at 114000). (before: 114000)"
   },
   "uvAngleDeg": {
    "v": 72,
@@ -1744,7 +1744,18 @@
   },
   "stonePointsUnder": {
    "v": 65536,
-   "note": "The count of points the stone's mesh in a made file stays under: with fewer, a triangle names its three points in 16 bits each, with more in 32 bits (v92's film file was 657,864 bytes smaller for it). The bake stops when a file's stone holds this many or more. New with v93 (the lead's note n2450, point 4, Dec 4, 2026): the count was a chance until then."
+   "note": "Starting number. The count of points the stone's mesh in a made file stays under: with fewer, a triangle names its three points in 16 bits each, with more in 32 bits (v92's film file was 657,864 bytes smaller for it). The bake stops when a file's stone holds this many or more. New with v93 (the lead's note n2450, point 4, Dec 4, 2026): the count was a chance until then."
+  },
+  "browShade": {
+   "v": [
+    0.16,
+    8,
+    0.6,
+    0.02,
+    50,
+    68
+   ],
+   "note": "Starting number, STATED by eye from the eye of T-G and of S04 held beside the page's frame from the ruled close place, unmarked. Since v93 (the lead's note n2450, point 4, Dec 4, 2026: the eye's shade under the brow): the shade of what stands over a point of the stone, written into the hollow measure (the blue of the point colours) alone: the reach of a way in metres, the steps of a way, how dark a point is whose every way is shut (0.6: the blue falls to 0.4 of its number), the lift off the skin in metres, then the angles of the ways, in degrees up from the skin's own outward lean. A way that meets stone is shut. The moss and the wet do not know it. A first trial at the preview tier with a reach of 0.3 m and ways at 45, 65 and 80 degrees darkened the whole face (the part's median 38, 34, 23 against 55, 50, 35): the reach is short and the ways lean out so that the shade stays under what overhangs. (before: no such number; the eye sunk under the brow read fainter in the page than v92's, with no shade.)"
   }
  },
  "sheet": {
