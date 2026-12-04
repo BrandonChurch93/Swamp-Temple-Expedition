@@ -477,7 +477,13 @@
      0.04,
      0.12
     ],
-    null,
+    [
+     68,
+     76,
+     0.03,
+     0.02,
+     0.16
+    ],
     [
      42,
      66,
@@ -506,7 +512,13 @@
      0.02,
      0.18
     ],
-    null,
+    [
+     108,
+     114,
+     0.022,
+     0.015,
+     0.2
+    ],
     [
      124,
      132,
@@ -543,7 +555,7 @@
      0.25
     ]
    ],
-   "note": "Starting number, STATED from the sheet (a thick root down the temple between the eye and the ear, one slanting over the brow to the side of the nose, thin ones slanting over the cheek and the side, thick ones behind the ear). Each root: [where round the head it leaves the trunk in degrees from the front toward the head's left, where round the head it reaches the foot, its radius at the trunk in metres, its radius at the foot, how much it wanders]. The count is the length of the list. Since v65 the second root leaves the trunk 6 degrees further toward the ear: in v64 it left at the same 55 degrees as the first (the jitter) and the two fused into one broad strap down the temple (before: [[52, 56, 0.065, 0.045, 0.12], [60, 64, 0.05, 0.036, 0.16], [42, 66, 0.042, 0.03, 0.18], [12, -24, 0.06, 0.04, 0.14], [-22, -44, 0.03, 0.02, 0.2], [-72, -84, 0.07, 0.05, 0.15], [-112, -128, 0.045, 0.032, 0.18], [92, 104, 0.03, 0.022, 0.18], [124, 132, 0.075, 0.05, 0.14], [176, 158, 0.05, 0.036, 0.16], [-152, -168, 0.06, 0.04, 0.2], [-60, -100, 0.022, 0.012, 0.3], [150, 142, 0.018, 0.011, 0.25]]). Since v66 the second root runs down behind the ear, where the side was bare: beside the first it joined it under the band (v64 as one strap, v65 as a loop over the band with a knot under it), where the sheet has one thick root that forks at the cheek (before: [[52, 56, 0.065, 0.045, 0.12], [66, 70, 0.05, 0.036, 0.16], [42, 66, 0.042, 0.03, 0.18], [12, -24, 0.06, 0.04, 0.14], [-22, -44, 0.03, 0.02, 0.2], [-72, -84, 0.07, 0.05, 0.15], [-112, -128, 0.045, 0.032, 0.18], [92, 104, 0.03, 0.022, 0.18], [124, 132, 0.075, 0.05, 0.14], [176, 158, 0.05, 0.036, 0.16], [-152, -168, 0.06, 0.04, 0.2], [-60, -100, 0.022, 0.012, 0.3], [150, 142, 0.018, 0.011, 0.25]]). Since v72 every radius is 0.62 of what it was, none under the thinnest there was (0.011 m): from the candidate camera in the page the roots read as thick fingers beside the sheet and `S04`, where they are slender cords; MEASURED on the sheet by code (pale ridges that run on over rows, the stone's 1064 rows taken as the layout's height): middle 0.012 to 0.015 m across, nine in ten under 0.03 m, the widest 0.068 m, and the window sheet.rootWindow on the thick root is 0.08 m wide (before: [[52, 56, 0.065, 0.045, 0.12], [108, 114, 0.05, 0.036, 0.16], [42, 66, 0.042, 0.03, 0.18], [12, -24, 0.06, 0.04, 0.14], [-22, -44, 0.03, 0.02, 0.2], [-72, -84, 0.07, 0.05, 0.15], [-112, -128, 0.045, 0.032, 0.18], [92, 104, 0.03, 0.022, 0.18], [124, 132, 0.075, 0.05, 0.14], [176, 158, 0.05, 0.036, 0.16], [-152, -168, 0.06, 0.04, 0.2], [-60, -100, 0.022, 0.012, 0.3], [150, 142, 0.018, 0.011, 0.25]]). Since v77 (the lead on v75, 9:48 PM MT, Dec 3: thin roots fork as an even net across eyes and mouth; fewer roots, thick main roots that frame an open face, eyes, nose and mouth left free) the thick root that slanted over the brow to the side of the nose runs down the far temple and frames the face there, and the thin one beside it is gone (before: [[52, 56, 0.04, 0.028, 0.12], [108, 114, 0.031, 0.022, 0.16], [42, 66, 0.026, 0.019, 0.18], [12, -24, 0.037, 0.025, 0.14], [-22, -44, 0.019, 0.012, 0.2], [-72, -84, 0.043, 0.031, 0.15], [-112, -128, 0.028, 0.02, 0.18], [92, 104, 0.019, 0.014, 0.18], [124, 132, 0.046, 0.031, 0.14], [176, 158, 0.031, 0.022, 0.16], [-152, -168, 0.037, 0.025, 0.2], [-60, -100, 0.014, 0.011, 0.3], [150, 142, 0.011, 0.011, 0.25]]). Since v82 for the lead's note n2150, point 4(c), the near side's bundle (few roots of unlike thickness, as T-G has): the first root thicker (before: [52, 56, 0.04, 0.028, 0.12]), the third thinner (before: [42, 66, 0.026, 0.019, 0.18]), the second and the seventh taken out (before: [108, 114, 0.031, 0.022, 0.16] and [92, 104, 0.019, 0.014, 0.18]). A place that reads null is a root taken out: its place stays empty so that every other root keeps its place and with it its chance stream."
+   "note": "Starting number, STATED from the sheet (a thick root down the temple between the eye and the ear, one slanting over the brow to the side of the nose, thin ones slanting over the cheek and the side, thick ones behind the ear). Each root: [where round the head it leaves the trunk in degrees from the front toward the head's left, where round the head it reaches the foot, its radius at the trunk in metres, its radius at the foot, how much it wanders]. The count is the length of the list. Since v65 the second root leaves the trunk 6 degrees further toward the ear: in v64 it left at the same 55 degrees as the first (the jitter) and the two fused into one broad strap down the temple (before: [[52, 56, 0.065, 0.045, 0.12], [60, 64, 0.05, 0.036, 0.16], [42, 66, 0.042, 0.03, 0.18], [12, -24, 0.06, 0.04, 0.14], [-22, -44, 0.03, 0.02, 0.2], [-72, -84, 0.07, 0.05, 0.15], [-112, -128, 0.045, 0.032, 0.18], [92, 104, 0.03, 0.022, 0.18], [124, 132, 0.075, 0.05, 0.14], [176, 158, 0.05, 0.036, 0.16], [-152, -168, 0.06, 0.04, 0.2], [-60, -100, 0.022, 0.012, 0.3], [150, 142, 0.018, 0.011, 0.25]]). Since v66 the second root runs down behind the ear, where the side was bare: beside the first it joined it under the band (v64 as one strap, v65 as a loop over the band with a knot under it), where the sheet has one thick root that forks at the cheek (before: [[52, 56, 0.065, 0.045, 0.12], [66, 70, 0.05, 0.036, 0.16], [42, 66, 0.042, 0.03, 0.18], [12, -24, 0.06, 0.04, 0.14], [-22, -44, 0.03, 0.02, 0.2], [-72, -84, 0.07, 0.05, 0.15], [-112, -128, 0.045, 0.032, 0.18], [92, 104, 0.03, 0.022, 0.18], [124, 132, 0.075, 0.05, 0.14], [176, 158, 0.05, 0.036, 0.16], [-152, -168, 0.06, 0.04, 0.2], [-60, -100, 0.022, 0.012, 0.3], [150, 142, 0.018, 0.011, 0.25]]). Since v72 every radius is 0.62 of what it was, none under the thinnest there was (0.011 m): from the candidate camera in the page the roots read as thick fingers beside the sheet and `S04`, where they are slender cords; MEASURED on the sheet by code (pale ridges that run on over rows, the stone's 1064 rows taken as the layout's height): middle 0.012 to 0.015 m across, nine in ten under 0.03 m, the widest 0.068 m, and the window sheet.rootWindow on the thick root is 0.08 m wide (before: [[52, 56, 0.065, 0.045, 0.12], [108, 114, 0.05, 0.036, 0.16], [42, 66, 0.042, 0.03, 0.18], [12, -24, 0.06, 0.04, 0.14], [-22, -44, 0.03, 0.02, 0.2], [-72, -84, 0.07, 0.05, 0.15], [-112, -128, 0.045, 0.032, 0.18], [92, 104, 0.03, 0.022, 0.18], [124, 132, 0.075, 0.05, 0.14], [176, 158, 0.05, 0.036, 0.16], [-152, -168, 0.06, 0.04, 0.2], [-60, -100, 0.022, 0.012, 0.3], [150, 142, 0.018, 0.011, 0.25]]). Since v77 (the lead on v75, 9:48 PM MT, Dec 3: thin roots fork as an even net across eyes and mouth; fewer roots, thick main roots that frame an open face, eyes, nose and mouth left free) the thick root that slanted over the brow to the side of the nose runs down the far temple and frames the face there, and the thin one beside it is gone (before: [[52, 56, 0.04, 0.028, 0.12], [108, 114, 0.031, 0.022, 0.16], [42, 66, 0.026, 0.019, 0.18], [12, -24, 0.037, 0.025, 0.14], [-22, -44, 0.019, 0.012, 0.2], [-72, -84, 0.043, 0.031, 0.15], [-112, -128, 0.028, 0.02, 0.18], [92, 104, 0.019, 0.014, 0.18], [124, 132, 0.046, 0.031, 0.14], [176, 158, 0.031, 0.022, 0.16], [-152, -168, 0.037, 0.025, 0.2], [-60, -100, 0.014, 0.011, 0.3], [150, 142, 0.011, 0.011, 0.25]]). Since v82 for the lead's note n2150, point 4(c), the near side's bundle (few roots of unlike thickness, as T-G has): the first root thicker (before: [52, 56, 0.04, 0.028, 0.12]), the third thinner (before: [42, 66, 0.026, 0.019, 0.18]), the second and the seventh taken out (before: [108, 114, 0.031, 0.022, 0.16] and [92, 104, 0.019, 0.014, 0.18]). A place that reads null is a root taken out: its place stays empty so that every other root keeps its place and with it its chance stream. Since v87 for the lead's note n2290, point 3 (the near side's bundle, few roots of unlike thickness): the two empty places of the list are filled, a root of middle thickness between the thick one down the temple and the ear, and a thinner one behind the ear, so that the side the walker passes carries a thick, a middle and thin roots beside each other as T-G's does; each root has a chance stream of its own, so the others lie as before (before: both null)."
   },
   "rootAngleJitterDeg": {
    "v": 5,
@@ -638,8 +650,8 @@
    "note": "Starting number, STATED from the sheet by eye, held beside it. The brow's edge as [metres from the middle, height over the measured edge of the brow as a part of the head's height]."
   },
   "browOutM": {
-   "v": 0.12,
-   "note": "Starting number, STATED from the sheet by eye, held beside it. How far the brow's shelf stands out at its edge. Since v64 for the lead's point (b) of 3:06 PM MT, Dec 3, the carving plainer than the sheet (before: 0.085). Since v81 for the eyes (the lead's note n2150, point 4(b): the eyes lie flat; deepen the socket under the brow and the lids' line so that each eye throws its own shade), STATED by eye beside T-G, unmarked (before: 0.1)."
+   "v": 0.0,
+   "note": "Starting number, STATED from the sheet by eye, held beside it. How far the brow's shelf stands out at its edge. Since v64 for the lead's point (b) of 3:06 PM MT, Dec 3, the carving plainer than the sheet (before: 0.085). Since v81 for the eyes (the lead's note n2150, point 4(b): the eyes lie flat; deepen the socket under the brow and the lids' line so that each eye throws its own shade), STATED by eye beside T-G, unmarked (before: 0.1). Since v86 for the lead's note n2290, point 2 (the brim): no shelf: the forehead under the band lies in the face's own plane, so that the band alone stands over the brow as T-G's does; with the shelf the band and the forehead under it stood over the eyes and the cheeks as one cap's brim (trial looks at 0.07, 0.03 and 0; before: 0.12)."
   },
   "socketLowZ": {
    "v": 0.52,
@@ -1170,10 +1182,10 @@
   "trunkBreak": {
    "v": [
     0.5,
-    0.25,
+    0.15,
     0.03
    ],
-   "note": "Starting number. The broken top of the trunk: how far the break slants over the radius, how tall its splinters, how wide one fibre, in metres."
+   "note": "Starting number. The broken top of the trunk: how far the break slants over the radius, how tall its splinters, how wide one fibre, in metres. Since v87 the splinters are 0.15 m tall: in v87's first bake the thinned mesh of the preview tier stood 5.062 m over the head's foot at the trunk's top, 0.012 m over the reach the test holds (rootsReachM, 2.45 m over the box's top), where the film tier's stood at 5.008 m: the thinning had thrown one point of a splinter upward. That bake was not shipped (before: [0.5, 0.25, 0.03])."
   },
   "trunkJoinM": {
    "v": 0.1,
