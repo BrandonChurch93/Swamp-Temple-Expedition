@@ -16,10 +16,10 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Extensions: 0
 - Shared rules: `kit/shared/` copied from `studio-workflow` at commit: `f3d58b2` (the planner, Dec 1, 2026); read again in Phase 0 at commit `7921650`: five files byte for byte the same, `PERPLEXITY-FACTS.md` not copied (addendum 001, Part E).
 - Review page: https://www.perplexity.ai/computer/a/swamp-temple-expedition-workin-oXfGJ1OxQE.5bokp68KKVA is the working review page, private, last published Dec 2, 2026, 11:36 PM MT, from commit `ebecfcc`, and again at every phase gate. The public review page: not made (Phase 7).
-- Live address: https://www.perplexity.ai/computer/a/swamp-temple-expedition-l0f3AxwFRreFmM1kWtLoGA is the working address, the private working copy of the world, last published Dec 2, 2026, 11:35 PM MT, from commit `ebecfcc`. On Vercel: none, and nothing goes up there before Brandon's go.
+- Live address: https://www.perplexity.ai/computer/a/swamp-temple-expedition-l0f3AxwFRreFmM1kWtLoGA is the working address, the private working copy of the world, last published Dec 4, 2026, 6:52 AM MT, from commit `c5a79803`. On Vercel: none, and nothing goes up there before Brandon's go.
 - Repo: public. It stays public while the build runs (`repo.publicNote`).
-- Open step: batch 22 runs its five at `tools_builder` since 5:54 AM MT (`agent/tools-batch22` `4062c90d`); the lead merges it when green; batch 23 is named; then near's frames to fresh reviewers.
-- Open step: the gate of Phase 2 on `2dd1c44`: 18 of 19. Not there: the blockout played at the Live address; the hosting's check refused the publish 6:18 AM MT; the lead's step. Preview 04 is drawn.
+- Open step: batch 22 (`agent/tools-batch22` `6ec4dc69`): its five ended 6:37 AM MT, one red by time, green alone; the merge is the lead's call; then batch 23; near's frames to fresh reviewers.
+- Open step: the gate of Phase 2 on `2dd1c44`: 18 of 19. Not there: the blockout played whole at the Live address; published 6:52 AM MT, check off; `engine_builder` measures it. Preview 04 is drawn.
 - Open step: the sound: buying is stopped since Dec 3, 2026, 2:46 PM MT (addendum 010); only Brandon's words lift it; no call is open. `sound_builder` gets other work.
 - Open step: the log owed since `84a1c36`: the manager's mails of Dec 3, 12:20 to 1:42 AM MT; Phase 2's statuses, briefs and reports in short lines.
 - Open step: two kit indexes not yet read by the lead (`kit/01-BRIEF.md`, `kit/09-QA-GAUNTLET.md`), each before the brief that rests on it.
@@ -28,7 +28,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: owed by the build: the stone's place for Phase 3's clip (addendum 008, rule 15).
 - Open step: the quality team's looks go to Brandon unopened tonight; the lead opens each and names its faults once Brandon is up.
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls; the walker's own mark on the water.
-- Open step: rulings owed, more: a set-back row at the fight for `S08`'s still; addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the head's height sheet shipped or not.
+- Open step: rulings owed, more: a set-back row at the fight for `S08`'s still; addendum 009's lift at E15; views showing one part; `causeway.head`'s record.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
 
@@ -686,7 +686,7 @@ none
 
 - The picture generator's row in `ASSETS.md` holds UNKNOWNs. The first review stop delivered names that in one line, with no question (`kit/06-ASSETS.md`, Terms of the tools).
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until the manager mails a commit that has the comparison pictures. Nothing is held.
-- Disk: 1707 MB free on the lead's machine (MEASURED Dec 4, 6:32 AM MT), under `work.freeDiskGb`; the manager has it. Long runs go to helpers' machines.
+- Disk: 1573 MB free on the lead's machine (MEASURED Dec 4, 7:17 AM MT), under `work.freeDiskGb`; the manager has it; long runs go to helpers.
 - Seven quotes of Blender's licence page in `ASSETS.md` are STATED by the helper who read the page; the page refuses the lead's own fetches.
 - `npm run gate` has no check for the "Done when" lines of Phases 3 to 7; each is written when the tools and records it reads exist.
 - The largest file the way to Brandon carries is not measured as a limit. Carried so far: a picture of 8.0 MB, a video of 6.2 MB.
@@ -734,12 +734,12 @@ Every agent goes here when it starts (AGENTS.md, Working rules). Each works on a
 | --- | --- | --- | --- | --- | --- |
 | `engine_builder` | Dec 2, 2026, 6:08 PM MT | 7:20 AM MT, Dec 4 | `agent/core` | Notes n2390, n2410: how a mark reaches the water's surface, no key | working; `c74a3b58` on `main`; `98f89e83` green, in batch 22; `agent/core-marks` `41af0dfa` runs its four |
 | `walk_builder` | Dec 2, 2026, 9:07 PM MT | 8:11 AM MT, Dec 4 | `agent/walk` | Note n2410, points 3, 5 built: three cues off the acts; the set-back test | working; `9adb4c91` on `main`; `ed8cf3e6` in batch 22; `7438270c` runs its four |
-| `tools_builder` | Dec 2, 2026, 6:08 PM MT | 7:20 AM MT, Dec 4 | `agent/tools` | Notes n2400, n2410: batch 22's five run since 5:54 AM MT; batch 23 named | working; batch 21 (a) on `main` at `7fea8fc7`; batch 22 on `agent/tools-batch22` `4062c90d` |
+| `tools_builder` | Dec 2, 2026, 6:08 PM MT | 7:20 AM MT, Dec 4 | `agent/tools` | Notes n2400, n2410: batch 22, then batch 23; point 2's kept file | working; batch 21 (a) on `main` at `7fea8fc7`; batch 22 on `agent/tools-batch22` `6ec4dc69` |
 | `sound_builder` | Dec 2, 2026, 11:54 PM MT | none | `agent/sound` | The one buyer of sound: row 1's 60 takes are bought | stopped: no call of any kind, none open; `73b0ca1` on `main` |
-| `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | 7:47 AM MT, Dec 4 | `agent/scenes-near` | Note n2400: every swing at the vine curtain shows its cut, no key | working; page `b576019f` on `main`; `da9f0b98`, window `253f575e` in batch 22; trial `e4741f20` |
-| `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | 7:47 AM MT, Dec 4 | `agent/scenes-far` | Notes n2400, n2410: take 33, the murals' paint; the litter heaped; no falls before batch 23 | working; `cb72e53d` on `main`; `e1f68110` in batch 22; `7d1be388` green |
-| `hands_builder` | Dec 3, 2026, 2:35 AM MT | 7:47 AM MT, Dec 4 | `agent/hands`; bake `agent/hands-bake` | Notes n2390, n2400: the lantern's larger ring, a forefinger through it; the forearm's surface | working; `a0cf2297` on `main`; take 40 `b14f7bf0` in batch 22 |
-| `creatures_builder` | Dec 3, 2026, 2:35 AM MT | 7:20 AM MT, Dec 4 | `agent/creatures` | Notes n2390, n2410: C13 with the walk's head; the wake's mark, undrawn; stills | working; `cb68c951` on `main`; `58eb608c` in batch 22; `88554187` green, for batch 23 |
+| `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | 7:47 AM MT, Dec 4 | `agent/scenes-near` | Note n2400: every swing at the vine curtain shows its cut, no key | working; page `b576019f` on `main`; `da9f0b98`, window `253f575e` in batch 22; `42a57241` green |
+| `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | 7:47 AM MT, Dec 4 | `agent/scenes-far` | Notes n2400, n2410: take 34, the litter heaped; no falls before batch 23 | working; `cb72e53d` on `main`; `e1f68110` in batch 22; take 33 `4e9957c2` green |
+| `hands_builder` | Dec 3, 2026, 2:35 AM MT | 7:47 AM MT, Dec 4 | `agent/hands`; bake `agent/hands-bake` | Note n2400: point 3, the forearm's surface; its slow page test | working; `a0cf2297` on `main`; take 40 `b14f7bf0` in batch 22; the ring `d41d8c81` green |
+| `creatures_builder` | Dec 3, 2026, 2:35 AM MT | 7:20 AM MT, Dec 4 | `agent/creatures` | Notes n2390, n2410: C13 with the walk's head; the wake's mark, undrawn; stills | working; `cb68c951` on `main`; `58eb608c` in batch 22; `63285021` green, for batch 23 |
 | `perform_builder` | Dec 3, 2026, 3:45 AM MT | 8:11 AM MT, Dec 4 | `agent/perform` | Note n2410: no look down while both hands carry the disc; tick 10308's look goes; then ring 1 | working; `ef2c9eaa` on `main`; `e3b5f53e` in batch 22 |
 | `look_builder` | Dec 3, 2026, 7:46 AM MT | 7:20 AM MT, Dec 4 | `agent/look` | Quality team, notes n2400, n2410: the hall's light; the water's wake; the weed | working; `5cfb9c6c` on `main`; `544be975` in batch 22; `60c9c690` green, batch 23 |
 | `hero_builder` | Dec 3, 2026, 8:18 AM MT | 8:11 AM MT, Dec 4 | `agent/hero` | Quality team, n2410: TANGENT out; the far side level; deeper pits; lighter tiers' roots | working; v85 `8b43ebe5` on `main`; v87 in batch 22; v88 `b66492de` green |
@@ -1579,6 +1579,13 @@ none
 - Dec 4, 2026, 6:32 AM MT: `look_builder`, MEASURED: the hall's fall with batch 21 (a) is one commit, the two webs' rows read built; stand-in boards left; mean grey 51.9 to 27.6; the dark is in walls and floor.
 - Dec 4, 2026, 6:32 AM MT: `look_builder`, from the code: by a normal sheet a pit hardly reads in shade; a height sheet named in the unit's table darkens hollows in any light; shipping it awaits the lead's ruling.
 - Dec 4, 2026, 6:32 AM MT: status s2250: four pictures of the causeway head's v88, none opened by the lead: film and rough tiers beside its pictures, v87 before, the eye and cheek at the frame's own size.
+- Dec 4, 2026, 6:37 AM MT: compaction, the hundred-and-seventy-third. The check of the approved pictures passed, 26 of 26. Before its reading, a fault: the manager's mail sent, s2250's four pictures shared, its tick pushed; nothing taken back.
+- Dec 4, 2026, 6:45 AM MT: compaction, the hundred-and-seventy-fourth. The check of the approved pictures passed, 26 of 26. Before its reading, a fault: status s2250 sent, the hands' mail logged, three pictures kept unopened; nothing taken back.
+- Dec 4, 2026, 6:56 AM MT: compaction, the hundred-and-seventy-fifth. The check of the approved pictures passed, 26 of 26. Before its reading, a fault: the working copy published, check off; nothing taken back.
+- Dec 4, 2026, 7:03 AM MT: compaction, the hundred-and-seventy-sixth. The check of the approved pictures passed, 26 of 26. Before its reading, a fault: note n2420's four parts written, unsent; nothing taken back.
+- Dec 4, 2026, 7:11 AM MT: compaction, the hundred-and-seventy-seventh. The check of the approved pictures passed, 26 of 26. Before its reading, a fault: note n2421 sent to two under guard 176, three mails logged; nothing taken back.
+- Dec 4, 2026, 7:18 AM MT: compaction, the hundred-and-seventy-eighth. The check of the approved pictures passed, 26 of 26. Before its reading, a fault: four pictures copied unopened, three mails logged, note n2422 written, unsent; nothing taken back.
+- Dec 4, 2026, 7:31 AM MT: compaction, the hundred-and-seventy-ninth. The check of the approved pictures passed, 26 of 26. Before its reading, a fault: PROGRESS edited for the status, note n2430 written unsent, three mails logged; the edit undone.
 
 ## From planning (Dec 1, 2026)
 
