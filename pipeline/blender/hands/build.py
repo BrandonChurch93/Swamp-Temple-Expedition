@@ -399,6 +399,9 @@ def unwrap(hand):
     me.vertices.foreach_set('co', was.ravel()); me.update()
     rim = U['rimPx'] / P['skin']['sheet']['sizePx']        # every place is drawn in from the sheet's rim: a sheet is read with its far rim beside its near one
     uv = np.empty(len(me.loops) * 2, np.float32); me.uv_layers.active.data.foreach_get('uv', uv)
+    # The packing may lay an island past the sheet's own square (hand take 31 did, by 0.036): the whole layout is then drawn in by one share, so that every place lies on the sheet; a layout that fits is left as it is.
+    low = min(0.0, float(uv.min())); span = max(1.0, float(uv.max())) - low
+    if low < 0.0 or span > 1.0: uv = ((uv - low) / span).astype(np.float32)
     me.uv_layers.active.data.foreach_set('uv', rim + uv * (1 - 2 * rim))
     fill, lo, hi = filled(me)
     return {'fill01': fill, 'least': lo, 'most': hi}
