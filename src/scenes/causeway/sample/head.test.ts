@@ -10,7 +10,7 @@ import { cutToPaths, gatherConfigPaths, pathsForFolders } from '../../../build/p
 import { readRawConfig } from '../../../core/config-facts.ts';
 import { areaOf } from '../../area.ts';
 import { UNIT } from '../system.ts';
-import { blenderFaults, dataFaults, modelFaults, placeFaults, readGlb, rowsOf, tierFaults, walkedGround, writeGlb, type Glb, type HeadData, type ModelLimits, type ModelRecord, type TierRecord } from './checks.ts';
+import { blenderFaults, dataFaults, mapSidesOf, modelFaults, placeFaults, readGlb, rowsOf, tierFaults, walkedGround, writeGlb, type Glb, type HeadData, type ModelLimits, type ModelRecord, type TierRecord } from './checks.ts';
 import { fullTier, headRecord, headTable, sampleHead, sampleHeadKeys, sampleHeadSolid, tierNames } from './head.ts';
 import { closeWorkingCamera, heightOfView, nearestOnPath } from './working-frame.ts';
 
@@ -113,6 +113,19 @@ describe('the sample causeway head: its model', () => {
       expect(told.filter((f) => /no normal map/.test(f) && f.includes(name)).length).toBe(1);
     }
     expect(has(faultsOf(bytes, { ...record, meshes: record.meshes.map((m) => ({ ...m, triangles: m.triangles + 1 })) }), /triangles, its record/)).toBe(true);
+  });
+
+  it('holds its maps inside at the side its record says, and is told from a record of another side', () => {
+    const sides = mapSidesOf(readGlb(bytes));
+    expect(sides.length).toBe(2);
+    const said = headRecord(sources).mapSize;
+    for (const side of sides) expect(side).toEqual([said, said]);
+    expect(said).toBe(keys.mapSide[FULL]);
+    expect(has(faultsOf(bytes, { ...record, mapSize: said + 1 }), /px, its record says/)).toBe(true);
+    for (const t of TIERS) {
+      const r = headRecord(sources, t);
+      for (const side of mapSidesOf(readGlb(new Uint8Array(readFileSync(join(ROOT, r.file)))))) expect(side, t).toEqual([keys.mapSide[t], keys.mapSide[t]]);
+    }
   });
 
   it('has its ferns: each clump at its foot on the skin, every leaf with a back, and is told from a copy without', () => {
