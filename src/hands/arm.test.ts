@@ -51,7 +51,6 @@ const NO_CLOCK = 0;
 const ALONG = 32;
 
 beforeAll(() => {
-  const eyesUp = world.sources.config.walk.eyeHeightM;
   perform(world, performBuild(world).wholeTake, world.sources.config.seed, (_was, _inputs, state) => {
     const slot = slotOf<HandsSlot>(state, HANDS);
     const head = state.walker.head;
@@ -62,9 +61,9 @@ beforeAll(() => {
       const end = armEnd(world, slot, hand);
       const points = end.filter((at) => inFrame(framed(world, head, at))).length;
       if (points > 0) seen.push({ tick: state.tick, hand, holds, points });
-      // The elbow the forearm aims at lies below the eyes.
+      // The elbow the forearm aims at lies below the eyes, where they are at this tick (ducked, they are lower than the standing height).
       const elbow = elbowOf(world, slot, hand);
-      if (!(elbow[1] < slot.body.feet[1] + eyesUp)) elbowsUp.push({ tick: state.tick, hand, holds });
+      if (!(elbow[1] < head.p[1])) elbowsUp.push({ tick: state.tick, hand, holds });
       // The elbow of the arm: the forearm's own length from the wrist, and within the reach the upper arm's length from the shoulder.
       const side = hand === 'main' ? MAIN_HAND_SIDE : OTHER_HAND_SIDE;
       const fore = Math.hypot(...(skin.hands[side].arm.elbow as [number, number, number]));
