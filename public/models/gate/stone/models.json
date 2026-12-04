@@ -1,0 +1,160 @@
+{
+ "unit": "gate",
+ "seed": 1936,
+ "blender": "4.5.17 LTS",
+ "frame": "the frame of world/layout.json, metres, +y up; every file stands at its place with no pose",
+ "parts": [
+  {
+   "part": "gate.door-jamb-left",
+   "file": "door-jamb-left.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 715,
+   "bytes": 35200,
+   "sha256": "05a332e6a78fa82a2b007f43b5adb0dee39d1921f251c5f383f376ebe6017f4f"
+  },
+  {
+   "part": "gate.door-jamb-right",
+   "file": "door-jamb-right.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 1178,
+   "bytes": 60772,
+   "sha256": "3db6cc836ebb2cb2cacbc5683dbfc23b8caf2baa3effadf392a093b1a239c981"
+  },
+  {
+   "part": "gate.door-lintel",
+   "file": "door-lintel.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 784,
+   "bytes": 35432,
+   "sha256": "9cd959f9e3454165188219c454615146fcf70f28b24da076cab0ac743267a11e"
+  },
+  {
+   "part": "gate.forecourt-paving",
+   "file": "forecourt-paving.glb",
+   "materials": [
+    "causeway-paving"
+   ],
+   "triangles": 9388,
+   "bytes": 523256,
+   "sha256": "7e12236b4f0cc036308bb166a66066a7794b59070b91d6fa1a9b96858e8f671f"
+  },
+  {
+   "part": "gate.sill-slabs-under-the-door",
+   "file": "sill-slabs-under-the-door.glb",
+   "materials": [
+    "causeway-paving"
+   ],
+   "triangles": 1148,
+   "bytes": 65756,
+   "sha256": "773462dee5555a46b2802bc3df5b243e2653a2c759995fba2e4b3f23d8c3ca27"
+  },
+  {
+   "part": "gate.temple-front-base-tier-left",
+   "file": "temple-front-base-tier-left.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 13526,
+   "bytes": 558992,
+   "sha256": "c986f5053742bc6610d97398d7e1aef195bddc84fd16b60769bd2153f35298b9"
+  },
+  {
+   "part": "gate.temple-front-base-tier-right",
+   "file": "temple-front-base-tier-right.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 17873,
+   "bytes": 761760,
+   "sha256": "d3c5f2da6a4450f35a01f376ea86e756cf1ab4b1f70b18d1604ef3ca89e304fb"
+  },
+  {
+   "part": "gate.temple-front-second-tier-left",
+   "file": "temple-front-second-tier-left.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 12050,
+   "bytes": 496768,
+   "sha256": "ecf8324b180f12ef9ecce945e75ea21d5498487b7b4ef59ca21e2d046e5137a4"
+  },
+  {
+   "part": "gate.temple-front-second-tier-right",
+   "file": "temple-front-second-tier-right.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 11844,
+   "bytes": 486628,
+   "sha256": "698ef221c5eff8759a44f9148ddd127bb0eeb332b1cc9d13c3a8c23b864a7918"
+  },
+  {
+   "part": "gate.temple-front-third-tier-left",
+   "file": "temple-front-third-tier-left.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 2802,
+   "bytes": 139432,
+   "sha256": "996612e4cec4af6853e9cc420d743322ccdde46d9c070542f058df4d760c7f8b"
+  },
+  {
+   "part": "gate.temple-front-third-tier-right",
+   "file": "temple-front-third-tier-right.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 2742,
+   "bytes": 137056,
+   "sha256": "c6220f31eb6fec82b9cc5e4a76ece424e7f7d0e3efdf53e7e23839f07b89deb6"
+  },
+  {
+   "part": "gate.top-blocks-left",
+   "file": "top-blocks-left.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 2558,
+   "bytes": 130324,
+   "sha256": "52b5c6f71691065f7ef2dd114719c0e07e79b0dfc4e2f79ae6cd14f9b3c1f02f"
+  },
+  {
+   "part": "gate.top-blocks-right",
+   "file": "top-blocks-right.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 2506,
+   "bytes": 128220,
+   "sha256": "4cb7d467788fd3d913c0f71b692983c362b6f5106932f94391fba18ab40ba5a4"
+  },
+  {
+   "part": "gate.wall-above-the-lintel",
+   "file": "wall-above-the-lintel.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 2256,
+   "bytes": 112620,
+   "sha256": "4daaaf3a2eb6033f38b1799fde54964ab12cc2389a5baf18be1fae7f9c4c7b04"
+  }
+ ],
+ "held": [],
+ "maps": {},
+ "triangles": 81370,
+ "dressing": [],
+ "stone": {
+  "solids": 14,
+  "blocks": 264,
+  "leftOpen": [
+   "Pocket for the round door"
+  ],
+  "paving": 106
+ }
+}
