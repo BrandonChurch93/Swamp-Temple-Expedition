@@ -13,6 +13,7 @@ import { areaOf, groundOf, slotAt, statesOf, walkedInto } from '../logrun/blocko
 import { drawnFaults, floorWorld, frameFaults, partsFaults, reportFaults, takeFaults, walkFaults, withOneMoved, withoutFloorAt } from '../logrun/checks.ts';
 import { GRIPPING, carriedOf, goneList, handsParts, takeReaches, takesOf } from '../logrun/takes.ts';
 import { reach } from './system.ts';
+import { crown } from './crown.ts';
 import { drawing } from './draw.ts';
 import { mechanism, system, UNIT } from './system.ts';
 
@@ -37,12 +38,14 @@ function idolDrawn(draw: (slot: ReturnType<typeof mechanism.rest>) => DrawList):
 
 describe('the heart, drawn', () => {
   it('draws every thing of the layout at its size and place, but the idol, which is the hands\' to draw', () => {
-    expect(drawnFaults(sources, UNIT, drawing.draw(undefined, 0, world), {}, idol)).toEqual([]);
+    expect(drawnFaults(sources, UNIT, drawing.draw(undefined, 0, world), {}, idol, [crown.part])).toEqual([]);
   });
   it('fails on a broken copy: one thing moved, one left out', () => {
     const list = drawing.draw(undefined, 0, world);
-    expect(drawnFaults(sources, UNIT, withOneMoved(list, list[0].is === 'standin' ? list[0].part : ''), {}, idol)).not.toEqual([]);
-    expect(drawnFaults(sources, UNIT, list.slice(1), {}, idol)).not.toEqual([]);
+    expect(drawnFaults(sources, UNIT, withOneMoved(list, list[0].is === 'standin' ? list[0].part : ''), {}, idol, [crown.part])).not.toEqual([]);
+    expect(drawnFaults(sources, UNIT, list.slice(1), {}, idol, [crown.part])).not.toEqual([]);
+    // The crown is the heart's own and no thing of the layout: a check that is not told so finds it.
+    expect(drawnFaults(sources, UNIT, list, {}, idol)).not.toEqual([]);
   });
   it('draws no idol at any state of the table, lists none in its parts, and still hands in the shape a hand reaches it by while it lies there', () => {
     expect(idol.length).toBe(1);
@@ -67,10 +70,12 @@ describe('the heart, drawn', () => {
   it('keeps a parts.json that is the list of what it draws, and a list with a row less is caught', () => {
     const file = JSON.parse(readFileSync(resolve(ROOT, 'src/scenes', UNIT, 'parts.json'), 'utf8'));
     const list = drawing.draw(undefined, 0, world);
-    expect(partsFaults(sources, UNIT, file, list, [], idol)).toEqual([]);
-    expect(partsFaults(sources, UNIT, { ...file, parts: file.parts.slice(1) }, list, [], idol)).not.toEqual([]);
+    expect(partsFaults(sources, UNIT, file, list, [crown], idol)).toEqual([]);
+    expect(partsFaults(sources, UNIT, { ...file, parts: file.parts.slice(1) }, list, [crown], idol)).not.toEqual([]);
+    // The broken copy of the crown's row: a list without it.
+    expect(partsFaults(sources, UNIT, { ...file, parts: file.parts.filter((row: { id: string }) => row.id !== crown.part) }, list, [crown], idol)).not.toEqual([]);
     // The broken copy of the idol's row: a list that still holds it, as the layout alone gives it.
-    expect(partsFaults(sources, UNIT, file, list)).not.toEqual([]);
+    expect(partsFaults(sources, UNIT, file, list, [crown])).not.toEqual([]);
   });
 });
 
@@ -96,11 +101,11 @@ describe('the roots round the idol, and the idol', () => {
   it('stand until their act of the table is taken and are gone from then on, at every state that names them and in the escape', () => {
     expect(takesOf(sources, world.table, UNIT).map((t) => [t.by, t.gone, t.parts.length])).toEqual([['tool', true, 1]]);
     expect(carriedOf(sources, world.table, UNIT).map((t) => t.parts.length)).toEqual([1]);
-    expect(takeFaults(sources, world, UNIT, mechanism, (slot) => drawing.draw(slot, 0, world), (slot) => system.moving!(slot, 0, world).shapes)).toEqual([]);
+    expect(takeFaults(sources, world, UNIT, mechanism, (slot) => drawing.draw(slot, 0, world), (slot) => system.moving!(slot, 0, world).shapes, [crown.part])).toEqual([]);
   });
   it('fail on a broken copy: a mechanism that takes no row of the table', () => {
     const broken = { ...mechanism, on: (slot: ReturnType<typeof mechanism.rest>) => slot };
-    expect(takeFaults(sources, world, UNIT, broken, (slot) => drawing.draw(slot, 0, world), (slot) => system.moving!(slot, 0, world).shapes)).not.toEqual([]);
+    expect(takeFaults(sources, world, UNIT, broken, (slot) => drawing.draw(slot, 0, world), (slot) => system.moving!(slot, 0, world).shapes, [crown.part])).not.toEqual([]);
   });
 });
 

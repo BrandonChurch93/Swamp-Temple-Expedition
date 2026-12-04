@@ -17,17 +17,18 @@ import { sheetsOf } from '../world/maps.ts';
 import { surfaceMaterial, surfaceNames } from '../world/surfaces.ts';
 import { bladePose, lightPose, sheathPose, thingBox, thingFile, thingMaterials, type BuiltThing } from './built.ts';
 import { drawing, partOf } from './draw.ts';
-import { buildOf } from './numbers.ts';
+import { HANDS, buildOf } from './numbers.ts';
 import { bodyOf, gripPoint, kindOf, ridePoint, topOfThing } from './places.ts';
+import { handFile } from './rig.ts';
 import { settle } from './slot.ts';
 import { ROOT, Walk, sources } from './testing.ts';
 import record from './model.json';
 
 const THINGS: readonly BuiltThing[] = ['blade', 'sheath', 'light'];
 const PLACES: readonly ToolPlace[] = ['found', 'hand', 'rides', 'down', 'lost', 'done'];
-const config = sources.config as unknown as { seed: number; units: Record<string, unknown>; look: { file: string; lightGroups: string[] } };
+const config = sources.config as unknown as { seed: number; units: Record<string, { build?: { models?: string } }>; look: { file: string; lightGroups: string[] } };
 const units = Object.keys(config.units);
-const lookFile = JSON.parse(readFileSync(resolve(ROOT, config.look.file), 'utf8')) as { surfaces: { sheets: { tableFile: string } } };
+const lookFile = JSON.parse(readFileSync(resolve(ROOT, config.look.file), 'utf8')) as Record<string, unknown>;
 const look = readLook(lookFile, config.look.lightGroups, sources.layout.areas.map((a) => String(a.id)));
 const tools = record.tools as unknown as {
   branch: string; commit: string;
@@ -115,7 +116,14 @@ describe('the built things the hands hold', () => {
     // The table lies in the folder of the files, under the name the look file gives a table; every sheet lies beside it.
     const folder = dirname(resolve(ROOT, thingFile(w.world, THINGS[0])));
     for (const thing of THINGS) expect(dirname(resolve(ROOT, thingFile(w.world, thing)))).toBe(folder);
-    expect(resolve(ROOT, tools.table.file)).toBe(resolve(folder, lookFile.surfaces.sheets.tableFile));
+    // The table is the one the hands' own unit names in the config (`units.hands.build.models`), a path from the
+    // root of the repo: the look asks for it by that key, and the record of the hand-in names the same file.
+    const key = config.units[HANDS]?.build?.models;
+    expect(typeof key).toBe('string');
+    expect(resolve(ROOT, key as string)).toBe(resolve(ROOT, tools.table.file));
+    expect(dirname(resolve(ROOT, key as string))).toBe(folder);
+    // The two hands lie in that folder too: one table for every built file of the unit.
+    for (const hand of ['main', 'other'] as const) expect(dirname(resolve(ROOT, handFile(w.world, hand))), hand).toBe(folder);
     const table = readFileSync(resolve(ROOT, tools.table.file));
     expect(table.length).toBe(tools.table.bytes);
     expect(sha(table)).toBe(tools.table.sha256);
@@ -127,6 +135,18 @@ describe('the built things the hands hold', () => {
     }
     expect(tools.branch).toBe(record.branch);
     expect(record.scripts.some((path) => existsSync(resolve(ROOT, path)))).toBe(false);       // the scripts live on their bake branch alone
+  });
+
+  it('are read only from beside the table their unit names: a config whose unit names no table, or one in another folder, stops the hands by the key\'s name', () => {
+    const copyOf = (change: (unit: { build?: { models?: string } }) => void) => {
+      const copy = structuredClone(sources.config) as unknown as typeof config;
+      change(copy.units[HANDS]);
+      return { sources: { ...sources, config: copy } } as unknown as Parameters<typeof buildOf>[0];
+    };
+    const key = new RegExp(`units\\.${HANDS}\\.build\\.models`);
+    expect(() => buildOf(copyOf(() => undefined))).not.toThrow();
+    expect(() => buildOf(copyOf((unit) => { delete unit.build; }))).toThrow(key);
+    expect(() => buildOf(copyOf((unit) => { (unit.build as { models: string }).models = `${dirname(dirname(config.units[HANDS].build?.models as string))}/elsewhere/models.json`; }))).toThrow(key);
   });
 
   it('wear only surfaces of the look file, which draws nothing for a name it does not know and says so by name; each sheet is found by its material\'s name, a square picture its faces lie inside', () => {

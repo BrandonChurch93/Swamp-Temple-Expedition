@@ -3,19 +3,26 @@
 // the scene reports (cut, fit, turn, and the hands' letting go of a part-turned disc) and none of another folder, and the same frame from the same tick. And the
 // round door in the escape (the lead's ruling of Dec 3, 2026, 3:18 AM MT): it follows the walker to its last
 // gap, the gate reports the walker through it once, and it slams shut behind him for good.
+import { existsSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { standInsOf } from '../../core/draw.ts';
+import { faultsOf, standInsOf, type BuiltModel, type DrawList } from '../../core/draw.ts';
 import { areaOf, buildOf, partOf, pointAt, shapeOf, solidOf, thingOf } from '../area.ts';
 import { cutBuildOf, cutRow } from '../cut.ts';
 import { reachAt } from '../reach.ts';
 import { makeState, makeWorld, movingOf, stillInputs } from '../../walk/state.ts';
 import { allActs } from '../../walk/table.ts';
 import { systems } from '../systems.ts';
-import { actsIn, bladeHand, cutFaults, drawn, fallTicks, farFrom, handAt, lastStateOf, layoutFaults, partsFaults, pathFaults, pathOf, refusedIn, SEED, sources, stateIn, swing, tableBefore, tableIn, tick, walkTo, wayStates, world } from '../../../tests/scenes/checks.ts';
+import { actsIn, bladeHand, cutFaults, drawn, fallTicks, farFrom, handAt, lastStateOf, layoutFaults, pathFaults, pathOf, refusedIn, ROOT, SEED, sources, stateIn, swing, tableBefore, tableIn, tick, walkTo, wayStates, world } from '../../../tests/scenes/checks.ts';
 import type { TickEvent, TickInputs, Vec3, World, WorldState } from '../../walk/contract.ts';
 import { UNIT, closedShareAt, discRows, doorState, gapPoint, insideM, isThrough, rollTicks, shutRows, slamTicks, socketShape, system, type GateBuild, type GateSlot } from './system.ts';
 
 const slotOf = (state: WorldState) => state.slots[UNIT] as GateSlot;
+const modelsOf = (list: DrawList): BuiltModel[] => list.filter((t): t is BuiltModel => t.is === 'model');
+const json = <T>(...path: string[]): T => JSON.parse(readFileSync(resolve(ROOT, ...path), 'utf8')) as T;
+interface PartsRow { id: string; name: string; method: string; state: string; madeOf: { by: string; files: string[]; script?: { branch: string; commit: string; path: string } } }
+const partsOf = json<{ tools: { parts: { madeBy: Record<string, string[]>; scriptMade: string; file: string } } }>('config', 'showcase.json').tools.parts;
+const partsFile = json<{ unit: string; parts: PartsRow[] }>('src', 'scenes', UNIT, partsOf.file);
 const door = thingOf(sources, UNIT, 'door');
 const part = partOf(UNIT, door.name);
 const travel = door.travel as number[];
@@ -54,12 +61,46 @@ function turnDisc(state: WorldState, toDeg: number, events: TickEvent[], hands: 
 }
 
 describe('the gate', () => {
-  it('draws every thing of its area of the layout at its size and place, as a stand-in under its part id', () => {
-    expect(layoutFaults(UNIT, drawn(UNIT, makeState(world, SEED, UNIT)))).toEqual([]);
+  it('draws every thing of its area of the layout at its size and place, as a stand-in under its part id, and beside them the built dressing, which stands for none of them', () => {
+    const list = drawn(UNIT, makeState(world, SEED, UNIT));
+    const models = modelsOf(list);
+    expect(faultsOf(list, Object.keys(sources.config.units))).toEqual([]);
+    expect(models.length).toBeGreaterThan(0);
+    expect(models.every((m) => m.unit === UNIT && m.standIn === false)).toBe(true);
+    expect(standInsOf(list).filter((s) => models.some((m) => m.part === s.part)).map((s) => s.part)).toEqual([]);
+    expect(layoutFaults(UNIT, standInsOf(list))).toEqual([]);
   });
 
-  it('lists in parts.json every part it draws, each a stand-in under a heading of the kit', () => {
-    expect(partsFaults(UNIT, wayStates().map((s) => drawn(UNIT, stateIn(UNIT, s))))).toEqual([]);
+  it('lists in parts.json every part it draws: a model as built by the script of the bake, with its files; the rest as stand-ins under a heading of the kit', () => {
+    const lists = wayStates().map((s) => drawn(UNIT, stateIn(UNIT, s)));
+    const models = lists.flatMap(modelsOf);
+    const standIns = new Set(lists.flatMap((list) => standInsOf(list).map((t) => t.part)));
+    const headings = new Set([...readFileSync(resolve(ROOT, 'kit', '03-METHOD.md'), 'utf8').matchAll(/^#{2,3} (.+)$/gm)].map((m) => m[1].trim()));
+    const ids = partsFile.parts.map((p) => p.id);
+    expect(partsFile.unit).toBe(UNIT);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const row of partsFile.parts) {
+      const files = [...new Set(models.filter((m) => m.part === row.id).map((m) => m.file))];
+      expect(row.id.startsWith(`${UNIT}.`) && !/\s/.test(row.id), row.id).toBe(true);
+      expect(headings.has(row.method), `${row.id}: ${row.method}`).toBe(true);
+      expect(row.name, row.id).toBeTruthy();
+      expect(row.madeOf.files.length, row.id).toBeGreaterThan(0);
+      expect(row.madeOf.files.filter((f) => !existsSync(resolve(ROOT, f))), row.id).toEqual([]);
+      expect(partsOf.madeBy[row.state], `${row.id}: ${row.state}`).toContain(row.madeOf.by);
+      if (files.length) {
+        expect(row.madeOf.by, row.id).toBe(partsOf.scriptMade);
+        expect(standIns.has(row.id), `${row.id} is a model and a stand-in`).toBe(false);
+        expect(files.filter((f) => !row.madeOf.files.includes(f)), row.id).toEqual([]);
+        expect(row.madeOf.script?.branch, row.id).toBeTruthy();
+        expect(row.madeOf.script?.path, row.id).toBeTruthy();
+        expect(row.madeOf.script?.commit ?? '', row.id).toMatch(/^[0-9a-f]{7,40}$/);
+      } else {
+        expect(standIns.has(row.id), `${row.id} is in parts.json and is never drawn`).toBe(true);
+        expect(Object.keys(partsOf.madeBy).filter((state) => partsOf.madeBy[state].includes(partsOf.scriptMade)), row.id).not.toContain(row.state);
+        expect(row.madeOf.script, row.id).toBeUndefined();
+      }
+    }
+    expect([...new Set([...models.map((m) => m.part), ...standIns])].filter((part) => !ids.includes(part))).toEqual([]);
   });
 
   it('holds the walker on its floors from the forecourt through the open door, and stops him at the door while it is shut', () => {

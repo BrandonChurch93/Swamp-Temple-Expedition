@@ -1,5 +1,5 @@
 // The escape (area 9): the way back out as the water rises. Its own mechanisms are the water of each room, the
-// blocks that fall in the hall, the flat boat that the wave carries off, and the wave. Each is moved by the state
+// blocks that fall in the hall, the flat boat that the water carries off, and the wave that follows it. Each is moved by the state
 // of the table and by the tick: the water of a room goes on from where it stood when the walker himself comes
 // into the room (it climbs to the room's floor, fast and smooth, where it stood below it), and stands as high as
 // world/layout.json has it where the room is made at once (a preset, a set-back); it gains on a walker who stops, never catches one who keeps moving and never
@@ -8,7 +8,7 @@
 import type { Floor, Ground, Place, Shape, System, Vec3, Water, World } from '../../walk/contract.ts';
 import type { WalkSources } from '../../walk/sources.ts';
 import { actsFrom } from '../../walk/step.ts';
-import { buildWalkTable } from '../../walk/table.ts';
+import { allMechanisms, buildWalkTable } from '../../walk/table.ts';
 import { inside, topOf } from '../../walk/geometry.ts';
 import { standingRiseMps, waterNext } from '../../walk/timing.ts';
 import type { ActRow, WalkTable } from '../../walk/types.ts';
@@ -17,7 +17,7 @@ import { GRIPPING } from '../logrun/takes.ts';
 import { placesOf as heartPlaces } from '../heart/system.ts';
 import { alongOf, lengthOf, lowestBetween, pointAlong, UNIT, wayOut } from './way.ts';
 import { sinkingOf, sunkAtMake, sunkAtTick } from './sinking.ts';
-import { BY_WALKER, START_UNIT_KEY } from '../logrun/words.ts';
+import { BY_WALKER, KIND, START_UNIT_KEY } from '../logrun/words.ts';
 import { doorState, shutRows, UNIT as GATE, type GateSlot } from '../gate/system.ts';
 
 export { alongOf, lengthOf, pointAlong, UNIT, wayOut };
@@ -30,8 +30,8 @@ const buildOf = (sources: WalkSources): EscapeBuild => (sources.config.units as 
  * The slot of the escape: the state of the table it last saw; the room whose water stands (its place in the
  * rooms, or -1 outside) and that water's surface; how far along the way out the walker was a tick ago; how far
  * the boat has gone along its line; the parts that have fallen, and for each the share of its fall it has made
- * (`units.escape.build.blockFallSeconds` for the whole of it); and the furthest share of the stretch between the
- * release and the boarding that the wave's front has reached (it never runs back). And how the room's water goes
+ * (`units.escape.build.blockFallSeconds` for the whole of it). The wave has no number of its own in it: it goes by
+ * the boat's metres alone (addendum 009, rule 2). And how the room's water goes
  * on: its rise for a walker who stands, in metres a second, as it was set when the room's water took over; and
  * the climb of the sheet to the room's floor where the walker himself came into a room whose floor lay over it:
  * from where, to where, in how many ticks, and how many of them are done (all 0 where there is none). And
@@ -39,7 +39,7 @@ const buildOf = (sources: WalkSources): EscapeBuild => (sources.config.units as 
  * the sheet of the last room is drawn as it stood for so long, neither rising nor falling (the lead's ruling of
  * Dec 3, 2026, 11:58 AM MT: the sheet never goes at once where he can see it).
  */
-export interface EscapeSlot extends Seen { water: number; surfaceYM: number; alongM: number; boatM: number; fell: string[]; fallen: number[]; waveShare: number; riseMps: number; climbFromYM: number; climbToYM: number; climbTicks: number; climbedTicks: number; kept: boolean }
+export interface EscapeSlot extends Seen { water: number; surfaceYM: number; alongM: number; boatM: number; fell: string[]; fallen: number[]; riseMps: number; climbFromYM: number; climbToYM: number; climbTicks: number; climbedTicks: number; kept: boolean }
 
 /** How the gate's door stands when nothing can be seen through it any more (src/scenes/gate/system.ts, DoorState). */
 const SHUT_FOR_GOOD: ReturnType<typeof doorState>['stands'] = 'shut for good';
@@ -157,13 +157,13 @@ function boatAfresh(sources: WalkSources): Thing & { line: number[][] } {
 
 /**
  * The act of the table at the boat (the walker boards it); the states in which the boat is carried off: every
- * state from that act on; and the state he boards it from, in which the one wave has rolled out behind him.
+ * state from that act on; the state he boards it from; and the id of the row of that act in the table.
  */
-export function boarding(sources: WalkSources, table: WalkTable): { verb: string; thing: string; carried: string[]; from: string } {
+export function boarding(sources: WalkSources, table: WalkTable): { verb: string; thing: string; carried: string[]; from: string; act: string } {
   return kept(table, 'the boarding', () => boardingAfresh(sources, table), sources);
 }
 
-function boardingAfresh(sources: WalkSources, table: WalkTable): { verb: string; thing: string; carried: string[]; from: string } {
+function boardingAfresh(sources: WalkSources, table: WalkTable): { verb: string; thing: string; carried: string[]; from: string; act: string } {
   const boat = boatOf(sources);
   const act = thingActs(table, sources, UNIT).find((a) => !GRIPPING.includes(a.verb) && thingsNamed([boat], a.thing).length > 0);
   const area = areaOf(sources, UNIT);
@@ -171,11 +171,11 @@ function boardingAfresh(sources: WalkSources, table: WalkTable): { verb: string;
   if (!act || !row) throw new Error('The escape: the walk\'s table has no act at the boat.');
   const carried = [row.to];
   for (let i = 0; i < carried.length; i += 1) for (const next of actsFrom(table, carried[i])) if (!carried.includes(next.to)) carried.push(next.to);
-  return { verb: act.verb, thing: act.thing, carried, from: row.from };
+  return { verb: act.verb, thing: act.thing, carried, from: row.from, act: row.id };
 }
 
 /** How far the boat stands from its place in the layout with this slot: along its line by as much as it has gone. */
-export function boatBy(slot: EscapeSlot, sources: WalkSources): Vec3 {
+export function boatBy(slot: Pick<EscapeSlot, 'boatM'>, sources: WalkSources): Vec3 {
   const line = boatOf(sources).line;
   const at = pointAlong(line, slot.boatM);
   return [at[0] - line[0][0], at[1] - line[0][1], at[2] - line[0][2]];
@@ -197,6 +197,17 @@ export function boatBy(slot: EscapeSlot, sources: WalkSources): Vec3 {
  * state, at a preset or behind a set-back, has the boat here. No state is added and no number of the layout moves.
  */
 export function boatLeftLanding(slot: Pick<EscapeSlot, 'at'>, world: Pick<World, 'sources' | 'table'>): boolean {
+  return begun(slot, world);
+}
+
+/**
+ * Whether the escape has begun: the table stands in a state of the escape's own area, which the idol lifted off
+ * the altar leads into. What is the escape's alone is in the scene only from then: the boat at the foot of the
+ * flight (`boatLeftLanding`), and the blocks of a room, which stand in the hole of its roof until their fall is
+ * set off and are not drawn on the way in (the lead's ruling of Dec 3, 2026, 3:06 PM MT: "it stands in the
+ * roof's hole or is not drawn"). The walker is in the heart when it begins, so nothing is made before his eyes.
+ */
+export function begun(slot: Pick<EscapeSlot, 'at'>, world: Pick<World, 'sources' | 'table'>): boolean {
   return kept(world.table, 'the states the boat is here in', () => new Set(statesOf(world.table, world.sources, UNIT).map((s) => s.id)), world.sources).has(slot.at);
 }
 
@@ -211,14 +222,13 @@ export function travellers(world: World): { thing: Thing; inRoom: number }[] {
 }
 
 /**
- * Whether the escape has released what runs with the boat (the wave): from the act of the table that leads to
- * the state the boat is boarded from (src/walk/WALK.md: "one wave rolls out", set off by the run into the
- * forecourt) on. Before that nothing of it is in the scene, in no state and at no height (./draw.ts; the lead's
- * rulings of Dec 3, 2026, 4:20 and 4:36 AM MT).
+ * Whether the wave is in the scene: in every state of the table in which the water carries the boat, from the
+ * boarding on, and in none before (addendum 009, rule 2: "no wave is in the scene before the boat leaves the
+ * flight"). The boat leaves the flight in the tick the walker boards it, so the wave is born in that tick, at its
+ * place in world/layout.json. Before that nothing of it is in the scene, in no state and at no height (./draw.ts).
  */
-export function released(slot: Pick<EscapeSlot, 'at'>, world: World): boolean {
-  const board = boarding(world.sources, world.table);
-  return slot.at === board.from || board.carried.includes(slot.at);
+export function released(slot: Pick<EscapeSlot, 'at'>, world: Pick<World, 'sources' | 'table'>): boolean {
+  return boarding(world.sources, world.table).carried.includes(slot.at);
 }
 
 /** A point's place along the way a thing travels, seen from above: its metres along the travel's direction. */
@@ -226,62 +236,111 @@ const alongTravel = (travel: readonly number[], p: readonly number[]): number =>
 /** Half of a box's depth along the way a thing travels (a box that is not turned). */
 const halfAlong = (travel: readonly number[], size: readonly number[]): number => { const far = Math.hypot(travel[0], travel[2]); return far === 0 ? 0 : (Math.abs(travel[0]) * size[0] + Math.abs(travel[2]) * size[2]) / (2 * far); };
 
-/**
- * The wave between its release and the boarding: where its front stands, in metres along its travel, by where
- * the walker is on the way out and by no clock (as the round door follows the walker). At the release the front
- * stands where the walker came out of the temple (the last point of the way out before the place of the state he
- * is released in); when he is at the point he boards the boat from (the last point of the way out before the
- * boat's part of it) the front has come to the boat's near face. Between, it goes by his share of that stretch.
- * So it is behind him in every tick until the boarding, and at the boat at the boarding.
- * The front keeps the furthest place it has reached: a walker who walks back does not draw it back (`waveShare`;
- * the lead's ruling of Dec 3, 2026, 5:08 AM MT).
- */
-export function waveFront(slot: Pick<EscapeSlot, 'alongM'> & Partial<Pick<EscapeSlot, 'waveShare'>>, world: World, wave: Thing): { frontM: number; restM: number; fromM: number; toM: number; share: number } {
-  const sources = world.sources;
-  const way = wayOut(sources);
-  const travel = wave.solid.travel!;
-  const boat = boatOf(sources);
-  const from = boarding(sources, world.table).from;
-  const places = world.ground.places.filter((p) => p.state === from);
-  const first = way.findIndex((p) => places.some((pl) => inside(pl.shape, p[0], p[2])));
-  const boatFrom = areaOf(sources, UNIT).boat_from_index!;
-  if (first < 1 || boatFrom < 1) throw new Error('The escape: the way out has no point before the place the wave is released in, or none before the boat.');
-  const [a, b] = [alongOf(way, way[first]), alongOf(way, way[boatFrom - 1])];
-  const share = Math.max(slot.waveShare ?? 0, b > a ? Math.max(0, Math.min(1, (slot.alongM - a) / (b - a))) : 1);
-  const fromM = alongTravel(travel, way[first - 1]);
-  const toM = alongTravel(travel, boat.solid.centre) - halfAlong(travel, boat.solid.size!);
-  const restM = alongTravel(travel, wave.solid.centre) + halfAlong(travel, wave.solid.size!);
-  return { frontM: fromM + (toM - fromM) * share, restM, fromM, toM, share };
+/** The one thing of the layout that runs with the boat and stands in no room: the wave. */
+function waveOf(world: World): Thing {
+  const wave = travellers(world).find((t) => t.inRoom < 0);
+  if (!wave) throw new Error('The escape: world/layout.json has no wave that runs with the boat.');
+  return wave.thing;
 }
 
 /**
- * How far a traveller stands from its place in the layout with this slot. A block of a room stands by the share
- * of its fall it has made. Between its release and the boarding the wave stands behind the walker, as
- * `waveFront` has it. From the boarding it goes on from where that rule left it, with no jump: by the boat's
- * share of its line it makes up the way to its place in the layout while that place goes by the layout's travel,
- * so that at the end of the boat's line it stands where the layout's travel ends (the lead's ruling of Dec 3,
- * 2026, 5:08 AM MT).
+ * The wave and the boat when the boat has gone so many metres along its line, each in metres along the wave's
+ * travel, seen from above (addendum 009, rule 2: "The boat metres govern"): the wave's front, which stands at the
+ * front face of its box at `centre` plus `travel` times the boat's share of its line; and the two ends of the boat,
+ * the temple-side one and the far one, with the boat carried along its line without turning, as its entry in
+ * world/layout.json has it. `middle` is the middle of the wave's box where it stands then.
  */
-export function travelBy(slot: EscapeSlot, world: World, of: { thing: Thing; inRoom: number }): Vec3 {
+export function waveAt(boatM: number, world: World): { frontM: number; nearM: number; farM: number; share: number; middle: Vec3 } {
+  const wave = waveOf(world);
+  const boat = boatOf(world.sources);
+  const travel = wave.solid.travel!;
+  const share = boatM / lengthOf(boat.line);
+  const c = wave.solid.centre;
+  const middle: Vec3 = [c[0] + travel[0] * share, c[1] + travel[1] * share, c[2] + travel[2] * share];
+  const by = boatBy({ boatM }, world.sources);
+  const boatAt = alongTravel(travel, [boat.solid.centre[0] + by[0], boat.solid.centre[1] + by[1], boat.solid.centre[2] + by[2]]);
+  const half = halfAlong(travel, boat.solid.size!);
+  return { frontM: alongTravel(travel, middle) + halfAlong(travel, wave.solid.size!), nearM: boatAt - half, farM: boatAt + half, share, middle };
+}
+
+/**
+ * The wave's three moments that lie behind a boat that has gone so many metres, in their order (addendum 009,
+ * rule 8): it is born (the boat has left the flight); its front has reached the boat's temple-side end; it has
+ * passed the boat (its front is beyond the boat's far end). Each is a fact of the metres and of no clock.
+ */
+export function waveMoments(boatM: number, world: World): boolean[] {
+  const left = boatM > 0;
+  const at = waveAt(boatM, world);
+  return [left, left && at.frontM >= at.nearM, left && at.frontM > at.farM];
+}
+
+/**
+ * The cues of the wave's moments, in their order: the one cue of each row of the walk's table that the boarding
+ * sets off and whose cues the walk leaves to this system (`cuesLater`, src/walk/types.ts: "the unit's system
+ * gives its cues then, each once"). The ids are the table's; none is written here.
+ */
+export function waveCues(world: Pick<World, 'sources' | 'table'>): string[] {
+  return kept(world.table, 'the cues of the wave', () => {
+    const act = boarding(world.sources, world.table).act;
+    return allMechanisms(world.table).filter((m) => m.cuesLater && m.setOffBy.includes(act)).flatMap((m) => m.cues ?? []);
+  }, world.sources);
+}
+
+/**
+ * The cues that fall in a tick in which the boat goes from one place on its line to another: the cue of every
+ * moment of the wave that lay ahead at the first and lies behind at the second, each with the place it is heard
+ * from: the wave's middle where it is born and where it has passed, the boat's temple-side end where the front
+ * meets it. A boat that stands gives none, and a moment that lies behind is not given again.
+ */
+export function waveCuesBetween(wasM: number, boatM: number, world: World): { cue: string; p: Vec3 }[] {
+  if (boatM === wasM) return [];
+  const [was, now] = [waveMoments(wasM, world), waveMoments(boatM, world)];
+  const at = waveAt(boatM, world);
+  const boat = boatOf(world.sources);
+  const by = boatBy({ boatM }, world.sources);
+  const travel = waveOf(world).solid.travel!;
+  const far = Math.hypot(travel[0], travel[2]);
+  const half = halfAlong(travel, boat.solid.size!);
+  const end: Vec3 = [boat.solid.centre[0] + by[0] - (far === 0 ? 0 : (travel[0] / far) * half), boat.solid.centre[1] + by[1], boat.solid.centre[2] + by[2] - (far === 0 ? 0 : (travel[2] / far) * half)];
+  const places: Vec3[] = [at.middle, end, at.middle];
+  return waveCues(world).flatMap((cue, i) => (i < now.length && !was[i] && now[i] ? [{ cue, p: places[i] }] : []));
+}
+
+/**
+ * How high over its place in the layout a block of a room stands before its fall: with its middle at the height of the
+ * underside of the hole in the room's roof that it lies under, seen from above (the lead's ruling of Dec 3, 2026,
+ * 3:06 PM MT: the layout's entry is the block halfway down, as picture 13 has it in the air; its fall runs from
+ * the roof's hole to the floor; before its fall nothing of it hangs in the air). Nought where the room's roof has
+ * no hole over it. world/layout.json's own travel from there ends on the room's floor (./escape.test.ts holds both ends).
+ */
+export function fallFromM(world: World, of: { thing: Thing; inRoom: number }, rooms: Room[] = roomsOf(world)): number {
+  if (of.inRoom < 0) return 0;
+  const c = of.thing.solid.centre;
+  const under = rooms[of.inRoom].area.solids
+    .filter((s) => s.kind === KIND.void && s.size !== undefined && Math.abs(c[0] - s.centre[0]) <= s.size[0] / 2 && Math.abs(c[2] - s.centre[2]) <= s.size[2] / 2)
+    .map((s) => s.centre[1] - s.size![1] / 2)
+    .filter((y) => y >= c[1]);
+  return under.length === 0 ? 0 : Math.min(...under) - c[1];
+}
+
+/**
+ * How far a traveller stands from its place in the layout with this slot. A block of a room stands in the roof's
+ * hole over it (`fallFromM`) and from there by the share of its fall it has made. The wave stands at its place in
+ * the layout when the boat leaves the flight, and from then by the layout's travel times the boat's share of its
+ * line (addendum 009, rule 2), so that at the end of the boat's line it stands where the layout's travel ends.
+ */
+export function travelBy(slot: Pick<EscapeSlot, 'boatM' | 'fell' | 'fallen'>, world: World, of: { thing: Thing; inRoom: number }): Vec3 {
   const travel = of.thing.solid.travel!;
   if (of.inRoom >= 0) {
     const share = slot.fallen[slot.fell.indexOf(of.thing.part)] ?? 0;
-    return [travel[0] * share, travel[1] * share, travel[2] * share];
+    return [travel[0] * share, fallFromM(world, of) + travel[1] * share, travel[2] * share];
   }
-  const board = boarding(world.sources, world.table);
-  const far = Math.hypot(travel[0], travel[2]);
-  const aboard = slot.at !== board.from;
-  const front = waveFront(aboard ? { alongM: slot.alongM, waveShare: slot.waveShare } : slot, world, of.thing);
-  // Where the rule left it, in shares of its travel from its place in the layout (behind that place: below nought).
-  const left = far === 0 ? 0 : (front.fromM + (front.toM - front.fromM) * (aboard ? slot.waveShare : front.share) - front.restM) / far;
-  if (!aboard) return [travel[0] * left, 0, travel[2] * left];
   const share = slot.boatM / lengthOf(boatOf(world.sources).line);
-  const by = left * (1 - share) + share;
-  return [travel[0] * by, travel[1] * share, travel[2] * by];
+  return [travel[0] * share, travel[1] * share, travel[2] * share];
 }
 
 export const mechanism: Mechanism<EscapeSlot> = {
-  rest: (world) => ({ at: world.table.first, water: -1, surfaceYM: 0, alongM: 0, boatM: 0, fell: [], fallen: [], waveShare: 0, riseMps: 0, ...NO_CLIMB, kept: false }),
+  rest: (world) => ({ at: world.table.first, water: -1, surfaceYM: 0, alongM: 0, boatM: 0, fell: [], fallen: [], riseMps: 0, ...NO_CLIMB, kept: false }),
   on(slot, row: ActRow, world) {
     const rooms = roomsOf(world);
     const water = roomAt(world, row.to);
@@ -297,10 +356,6 @@ export const mechanism: Mechanism<EscapeSlot> = {
       const comes = live && row.by === BY_WALKER && water >= 0;
       next = { ...next, kept: false, water, ...(water < 0 ? { surfaceYM: 0, riseMps: 0, ...NO_CLIMB } : comes ? comeInto(world, rooms[water], slot.water < 0 ? undefined : slot.surfaceYM) : { surfaceYM: rooms[water].fromYM, riseMps: rooms[water].riseMps, ...NO_CLIMB }) };
     }
-    const board = boarding(world.sources, world.table);
-    // The wave is released with nothing of its way made; a slot made aboard has the whole of it behind it.
-    if (row.to === board.from) next = { ...next, waveShare: 0 };
-    else if (board.carried.includes(row.to) && !live) next = { ...next, waveShare: 1 };
     // The blocks of a room start to fall at the act by which the table sets their fall off, when it leads into their room.
     const falls = fallActs(world).includes(row.id) ? travellers(world).filter((t) => t.inRoom >= 0 && t.inRoom === water && !next.fell.includes(t.thing.part)).map((t) => t.thing.part) : [];
     return falls.length === 0 ? next : { ...next, fell: [...next.fell, ...falls], fallen: [...next.fallen, ...falls.map(() => (live ? 0 : 1))] };
@@ -495,12 +550,12 @@ export const system: System<EscapeSlot> = {
       : waterNext(world, slot.surfaceYM, tick.walker.head.p[1], alongM - slot.alongM, slot.riseMps, eyesAhead(world, room, alongM, tick.walker.head.p[1] - tick.walker.feet[1]));
     const length = lengthOf(boatOf(world.sources).line);
     const boatM = boarding(world.sources, world.table).carried.includes(at) ? Math.min(length, slot.boatM + buildOf(world.sources).boatSpeedMps * world.tickSeconds) : slot.boatM;
-    // A block falls by the tick, in the seconds the config gives the fall; the wave's front keeps the furthest share it has reached.
+    // The wave goes by the boat's metres: the cue of each of its moments falls in the tick the boat carries him past it, once (addendum 009, rule 8).
+    for (const given of waveCuesBetween(slot.boatM, boatM, world)) tick.cue(given.cue, given.p);
+    // A block falls by the tick, in the seconds the config gives the fall.
     const perTick = world.tickSeconds / buildOf(world.sources).blockFallSeconds;
     const fallen = slot.fallen.some((f) => f < 1) ? slot.fallen.map((f) => (f + perTick >= 1 - 1e-9 ? 1 : f + perTick)) : slot.fallen;
-    const wave = travellers(world).find((t) => t.inRoom < 0);
-    const waveShare = wave && at === boarding(world.sources, world.table).from ? waveFront({ alongM, waveShare: slot.waveShare }, world, wave.thing).share : slot.waveShare;
-    return sunkAtTick({ ...slot, surfaceYM, climbedTicks, alongM, boatM, fallen, waveShare }, before, tick);
+    return sunkAtTick({ ...slot, surfaceYM, climbedTicks, alongM, boatM, fallen }, before, tick);
   },
   moving(slot, _tick, world) {
     // No floor of the boat, and no step onto it, stands at the foot of the flight before the boat has come there.
@@ -514,6 +569,6 @@ export const system: System<EscapeSlot> = {
     // A sheet kept at the round door is behind the flash: the state he is put back to says which water stands.
     const next = went.kept ? { ...went, kept: false, water: roomAt(back.world, back.row.to), surfaceYM: 0 } : went;
     const room = roomsOf(back.world)[next.water];
-    return { ...next, surfaceYM: room ? room.fromYM : next.surfaceYM, riseMps: room ? room.riseMps : next.riseMps, ...NO_CLIMB, alongM: alongOf(wayOut(back.world.sources), back.walker.feet), fallen: next.fallen.map(() => 1), waveShare: released(next, back.world) ? next.waveShare : 0 };
+    return { ...next, surfaceYM: room ? room.fromYM : next.surfaceYM, riseMps: room ? room.riseMps : next.riseMps, ...NO_CLIMB, alongM: alongOf(wayOut(back.world.sources), back.walker.feet), fallen: next.fallen.map(() => 1) };
   },
 };
