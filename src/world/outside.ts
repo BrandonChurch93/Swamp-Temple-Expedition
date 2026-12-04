@@ -17,7 +17,7 @@ import { marchStepsOf } from './look.ts';
 import type { LookNumbers, Triple } from './look.ts';
 import { cutCards, cutOfSample } from './maps.ts';
 import { shoreMap, type ShoreFoot } from './shore.ts';
-import { FIELD_ATTRIBUTE, TINT_ATTRIBUTE, TONE_ATTRIBUTE, grainFrom, surfaceMaterial } from './surfaces.ts';
+import { FIELD_ATTRIBUTE, TINT_ATTRIBUTE, TONE_ATTRIBUTE, grainFrom, leastDecayOf, surfaceMaterial } from './surfaces.ts';
 
 /** What the look of the outside is made from, beside the look's numbers. */
 export interface OutsideFacts {
@@ -732,6 +732,9 @@ export class OutsideLook implements DrawableScene {
     // The carried light: a small warm flame that reaches a few steps (kit/04-LOOK.md, 2. What sells the subject, 8).
     const lantern = look.lantern;
     this.lamp = new THREE.PointLight(colour(lantern.colour), lantern.strength, lantern.reachM);
+    // Its least distance rides as the drawer of models carries it (./surfaces.ts, leastDecayOf).
+    const lampDecay = leastDecayOf(lantern.leastM);
+    if (lampDecay !== null) this.lamp.decay = lampDecay;
     this.lamp.visible = false;
     this.world.add(this.sun, this.sun.target, this.skyLight, this.lamp);
 
