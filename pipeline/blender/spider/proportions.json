@@ -4,6 +4,8 @@
   "material": { "note": "The one material of the body. Its name is kit/02-SUBJECT.md, Materials, Creature and body: \"Spider hair and fangs\", written lower case with hyphens, as the form of a model has it.", "name": "spider-hair-and-fangs" },
   "body": {
     "note": "One skin from the front of the carapace to the end of the abdomen, narrow at the waist where the abdomen turns. from/waist/to: where it begins, where the waist stands and where it ends, as shares of the solid's length from its middle (ahead is less than nothing). The carapace is low and wide and covers the hips; the abdomen is round and stands higher. round: how square each lump is along its length (2 is an ellipse). The body passes the solid behind by what to01 says over a half.",
+    "hangTall01": 0.18,
+    "hangNote": "The lead's note of Dec 3, 2026, 11:00 PM MT, point 4: beside T-E the animal stands too high; the body is to hang lower between the knees. hangTall01: how much lower than the rig's stand-in the middle of the body is carried, as a share of the solid's height (0.144 m of its 0.6 m over the floor; more, and the fangs would stand in the floor). A number of the working take alone: in the page the height is the rig's (standM, from the layout's solid), and a key for it waits for the lead's word. The builder's starting number, by the pair beside T-E.",
     "fromLong01": -0.365, "waistLong01": 0.225, "toLong01": 0.56,
     "carapace": { "halfWide01": 0.36, "topTall01": 0.2, "bottomTall01": 0.18, "midTall01": -0.02, "round": 2.6 },
     "abdomen": { "halfWide01": 0.34, "topTall01": 0.4, "bottomTall01": 0.3, "midTall01": 0.1, "round": 2.2 },

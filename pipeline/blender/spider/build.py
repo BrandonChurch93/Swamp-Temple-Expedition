@@ -28,7 +28,10 @@ SOLID = [s for s in AREA['solids'] if s.get('moves') and 'travel' in s and 'size
 WIDE, TALL, LONG = SOLID['size']
 # How high the middle of the body stands over the floor when it has landed: as the rig has it (src/creatures/spider/rig.ts, standM).
 STAND = SOLID['centre'][1] + SOLID['travel'][1] - AREA['floor_y']
-GROUND = -STAND
+# The body hangs lower between the knees than the rig's stand-in carries it (body.hangTall01 of the solid's height; the lead's note of Dec 3, 2026,
+# 11:00 PM MT, point 4): the floor lies that much nearer under it, the feet stay at their homes, and the knees stand higher over the hips.
+HANG = PR['body'].get('hangTall01', 0.0) * TALL
+GROUND = -(STAND - HANG)
 MATERIAL = PR['material']['name']
 BD, JW, EY, PL, LG, SK, UVS, BEND = PR['body'], PR['jaws'], PR['eyes'], PR['palps'], PR['legs'], PR['skeleton'], PR['uv'], PR['bend']
 TWO_PI = 2 * math.pi
@@ -423,7 +426,7 @@ if out:
     half = (WIDE / 2, TALL / 2, LONG / 2)
     past = [(max(0.0, -half[k] - body_low_high[k][0]), max(0.0, body_low_high[k][1] - half[k])) for k in range(3)]
     # What the rig needs of the file and cannot read on the page: each bone, the bone it hangs on, where its two ends stand in the animal's frame at rest, and its rest place and turn in the file; and the pose the skin was proved by.
-    json.dump({'skin': UNIT, 'skeleton': SK['name'], 'material': HELD['materials'], 'standsOverFloorM': round(STAND, 5), 'foot': {'long01': LG['footLong01'], 'steepDeg': LG['footSteepDeg']},
+    json.dump({'skin': UNIT, 'skeleton': SK['name'], 'material': HELD['materials'], 'standsOverFloorM': round(STAND - HANG, 5), 'hangsUnderTheRigM': round(HANG, 5), 'foot': {'long01': LG['footLong01'], 'steepDeg': LG['footSteepDeg']},
                'bones': [{'name': name, 'on': parent, 'head': rnd(head), 'tail': rnd(tail), 'rest': {'p': HELD['bones'][name]['p'], 'q': HELD['bones'][name]['q']}} for name, head, tail, parent in BONES],
                'bodyPassesSolidM': {'side': rnd(past[0]), 'downUp': rnd(past[1]), 'aheadBehind': rnd(past[2])},
                'bend': {'degrees': {k: v for k, v in BEND.items() if k != 'note'}, 'bones': bones_for_the_page(HELD['bones'], POSE), 'skinFollowsWithinM': round(apart, 6)}},
@@ -431,7 +434,7 @@ if out:
     two = sum(1 for bind in SKIN.w if len([w for w in bind.values() if w > 0]) > 1)
     kinds = {t: SKIN.t.count(t) for t in sorted(set(SKIN.t))}
     print(f'{UNIT}: {file}, {os.path.getsize(file)} bytes: one skin of {len(SKIN.v)} points and {SKIN.tris()} triangles over a skeleton of {len(BONES)} bones ({", ".join(name for name, _, _, _ in BONES)}); {two} points are held by two bones, the rest by one; points by kind: {kinds}')
-    print(f'{UNIT}: the solid of world/layout.json is {WIDE} x {TALL} x {LONG} m; the body, its jaws and its eyes span x {body_low_high[0][0]:+.3f} to {body_low_high[0][1]:+.3f}, y {body_low_high[1][0]:+.3f} to {body_low_high[1][1]:+.3f}, z {body_low_high[2][0]:+.3f} to {body_low_high[2][1]:+.3f} m and pass the solid by {past[0][1]:.3f} m to a side, {past[1][0]:.3f} m down, {past[1][1]:.3f} m up, {past[2][0]:.3f} m ahead and {past[2][1]:.3f} m behind; with its legs, feelers and fangs the animal spans {low_high[0][1] - low_high[0][0]:.3f} x {low_high[1][1] - low_high[1][0]:.3f} x {low_high[2][1] - low_high[2][0]:.3f} m; its lowest point stands {low_high[1][0] - GROUND:+.3f} m from the floor, which lies {STAND:.3f} m under its middle; behind its place in the webs the hall has {SOLID["centre"][2] - AREA["bounds"]["min"][2]:.2f} m, the abdomen ends {body_low_high[2][1]:.3f} m behind its middle')
+    print(f'{UNIT}: the solid of world/layout.json is {WIDE} x {TALL} x {LONG} m; the body, its jaws and its eyes span x {body_low_high[0][0]:+.3f} to {body_low_high[0][1]:+.3f}, y {body_low_high[1][0]:+.3f} to {body_low_high[1][1]:+.3f}, z {body_low_high[2][0]:+.3f} to {body_low_high[2][1]:+.3f} m and pass the solid by {past[0][1]:.3f} m to a side, {past[1][0]:.3f} m down, {past[1][1]:.3f} m up, {past[2][0]:.3f} m ahead and {past[2][1]:.3f} m behind; with its legs, feelers and fangs the animal spans {low_high[0][1] - low_high[0][0]:.3f} x {low_high[1][1] - low_high[1][0]:.3f} x {low_high[2][1] - low_high[2][0]:.3f} m; its lowest point stands {low_high[1][0] - GROUND:+.3f} m from the floor, which lies {STAND - HANG:.3f} m under its middle ({HANG:.3f} m nearer than under the stand-in of the rig); behind its place in the webs the hall has {SOLID["centre"][2] - AREA["bounds"]["min"][2]:.2f} m, the abdomen ends {body_low_high[2][1]:.3f} m behind its middle')
     print(f"{UNIT}: read back from the file: {HELD['skins']} skin on {HELD['meshes']} mesh, material {', '.join(HELD['materials'])}, {len(HELD['bones'])} joints, each named as built and hung on the bone built for it: {all(HELD['bones'][name]['on'] == parent for name, _, _, parent in BONES)}; each bone's rest place in the file lies within {off * 1000:.3f} mm of the head the script built")
     print(f"{UNIT}: bent (abdomen {BEND['abdomenDeg']}, fangs {BEND['fangDeg']}, hips {BEND['hipDeg']}, knees {BEND['kneeDeg']}, ankles {BEND['ankleDeg']} degrees): the skin as Blender bends it lies within {apart * 1000:.3f} mm of where the code's sum puts each of its {len(SKIN.v)} points")
 if flag('render'): render(flag('render')); print(f'{UNIT}: render {flag("render")}')
