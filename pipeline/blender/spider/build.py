@@ -237,6 +237,37 @@ def knee_of(hip, ankle, side):
     out = (out - u * out.dot(u)).normalized()
     return hip + u * x + out * math.sqrt(max(0.0, a * a - x * x))
 
+FEET = []
+
+def coat_of(p, tag):
+    """How long the look draws the coat at a point (coat of proportions.json): 0 none, 1 its full length. By the point's kind; on a leg it falls
+    to nought at the foot's tip, over coat.tipBareM."""
+    C = PR['coat']
+    most = C['byKind'].get(tag, 0.0)
+    if tag != 'leg' or most <= 0: return most
+    near = min((Vector(p) - foot).length for foot in FEET)
+    k = max(0.0, min(1.0, near / C['tipBareM']))
+    return most * k * k * (3 - 2 * k)
+
+def file_coat(file):
+    """The coat's numbers as the written file holds them, read back from it: how many, the least, the most, and how many stand over nought."""
+    name = PR['coat']['attribute']
+    with open(file, 'rb') as f:
+        f.seek(struct.calcsize('<4sII'))
+        size, _ = struct.unpack('<I4s', f.read(struct.calcsize('<I4s')))
+        doc = json.loads(f.read(size).decode('utf8'))
+        size, _ = struct.unpack('<I4s', f.read(struct.calcsize('<I4s')))
+        blob = f.read(size)
+    prims = [prim for mesh in doc['meshes'] for prim in mesh['primitives']]
+    if len(prims) != 1 or name not in prims[0]['attributes']: raise RuntimeError(f'the file does not hold {name} on its one skin')
+    acc = doc['accessors'][prims[0]['attributes'][name]]
+    if acc['type'] != 'SCALAR' or acc['componentType'] != 5126: raise RuntimeError(f'{name} is not one float a point in the file')
+    view = doc['bufferViews'][acc['bufferView']]
+    at = view.get('byteOffset', 0) + acc.get('byteOffset', 0)
+    step = view.get('byteStride', 4)
+    v = [struct.unpack_from('<f', blob, at + i * step)[0] for i in range(acc['count'])]
+    return {'attribute': name, 'count': acc['count'], 'least': round(min(v), 5), 'most': round(max(v), 5), 'over0': sum(1 for x in v if x > 0)}
+
 def build():
     """The one skin, and the skeleton under it: each bone as (its name, its head and its tail in the animal's frame, the bone it hangs on or None)."""
     sh = Shell()
@@ -250,6 +281,7 @@ def build():
             r = math.radians(deg)
             hip = Vector((side * math.sin(r) * BUILD['hipRadiusM'], 0, -math.cos(r) * BUILD['hipRadiusM']))
             foot = Vector((side * math.sin(r) * BUILD['legSpanM'] / 2, GROUND, -math.cos(r) * BUILD['legSpanM'] / 2))
+            FEET.append(foot)
             ankle = ankle_of(hip, foot)
             knee = knee_of(hip, ankle, side)
             name = leg_name(side, pair)
@@ -306,6 +338,10 @@ def make_objects(sh, bones):
     me.materials.append(mat)
     me.update()
     if len(me.vertices) != len(sh.v): raise RuntimeError('the mesh does not hold the points as they were built')
+    # The coat, one number a point, in an attribute of its own (coat of proportions.json), as the look reads it: a mask, not a drawing.
+    me.attributes.new(PR['coat']['attribute'], 'FLOAT', 'POINT')
+    coat = me.attributes[PR['coat']['attribute']]
+    for i, v in enumerate(sh.v): coat.data[i].value = coat_of(v, sh.t[i])
     skin_ob = bpy.data.objects.new(UNIT, me)
     bpy.context.scene.collection.objects.link(skin_ob)
     arm = bpy.data.armatures.new(SK['name'])
@@ -336,7 +372,7 @@ def export(objects, folder):
     for ob in objects: ob.select_set(True)
     bpy.context.view_layer.objects.active = objects[0]
     bpy.ops.export_scene.gltf(filepath=file, export_format='GLB', use_selection=True, export_yup=True, export_tangents=True, export_skins=True,
-                              export_extras=False, export_animations=False, export_cameras=False, export_lights=False)
+                              export_extras=False, export_attributes=True, export_animations=False, export_cameras=False, export_lights=False)
     return file
 
 def file_bones(file):
@@ -454,6 +490,9 @@ if out:
     POSE = bend_pose()
     apart = skin_follows(SKIN_OB, RIG, POSE)
     HELD = file_bones(file)
+    COAT = file_coat(file)
+    # The file holds a point once for each place of the sheet it has, so it holds no fewer than the skin was built with.
+    if COAT['count'] < len(SKIN.v): raise RuntimeError('the coat is not held on every point of the file')
     if HELD['skins'] != 1 or HELD['meshes'] != 1 or not HELD['outerStill'] or sorted(HELD['bones']) != sorted(name for name, _, _, _ in BONES):
         raise RuntimeError(f"the file is not one skin over the skeleton built: {HELD['skins']} skins, {HELD['meshes']} meshes, bones {sorted(HELD['bones'])}, what the skeleton hangs on stands still: {HELD['outerStill']}")
     # The rest places the file holds are those the script built: each bone's head, through the bones it hangs on.
@@ -466,7 +505,7 @@ if out:
     half = (WIDE / 2, TALL / 2, LONG / 2)
     past = [(max(0.0, -half[k] - body_low_high[k][0]), max(0.0, body_low_high[k][1] - half[k])) for k in range(3)]
     # What the rig needs of the file and cannot read on the page: each bone, the bone it hangs on, where its two ends stand in the animal's frame at rest, and its rest place and turn in the file; and the pose the skin was proved by.
-    json.dump({'skin': UNIT, 'skeleton': SK['name'], 'material': HELD['materials'], 'standsOverFloorM': round(STAND - HANG, 5), 'hangsUnderTheRigM': round(HANG, 5), 'foot': {'long01': LG['footLong01'], 'steepDeg': LG['footSteepDeg']},
+    json.dump({'skin': UNIT, 'skeleton': SK['name'], 'material': HELD['materials'], 'standsOverFloorM': round(STAND - HANG, 5), 'hangsUnderTheRigM': round(HANG, 5), 'coat': {**COAT, 'note': PR['coat']['recordNote']}, 'foot': {'long01': LG['footLong01'], 'steepDeg': LG['footSteepDeg']},
                'bones': [{'name': name, 'on': parent, 'head': rnd(head), 'tail': rnd(tail), 'rest': {'p': HELD['bones'][name]['p'], 'q': HELD['bones'][name]['q']}} for name, head, tail, parent in BONES],
                'bodyPassesSolidM': {'side': rnd(past[0]), 'downUp': rnd(past[1]), 'aheadBehind': rnd(past[2])},
                'bend': {'degrees': {k: v for k, v in BEND.items() if k != 'note'}, 'bones': bones_for_the_page(HELD['bones'], POSE), 'skinFollowsWithinM': round(apart, 6)}},
@@ -475,6 +514,7 @@ if out:
     kinds = {t: SKIN.t.count(t) for t in sorted(set(SKIN.t))}
     print(f'{UNIT}: {file}, {os.path.getsize(file)} bytes: one skin of {len(SKIN.v)} points and {SKIN.tris()} triangles over a skeleton of {len(BONES)} bones ({", ".join(name for name, _, _, _ in BONES)}); {two} points are held by two bones, the rest by one; points by kind: {kinds}')
     print(f'{UNIT}: the solid of world/layout.json is {WIDE} x {TALL} x {LONG} m; the body, its jaws and its eyes span x {body_low_high[0][0]:+.3f} to {body_low_high[0][1]:+.3f}, y {body_low_high[1][0]:+.3f} to {body_low_high[1][1]:+.3f}, z {body_low_high[2][0]:+.3f} to {body_low_high[2][1]:+.3f} m and pass the solid by {past[0][1]:.3f} m to a side, {past[1][0]:.3f} m down, {past[1][1]:.3f} m up, {past[2][0]:.3f} m ahead and {past[2][1]:.3f} m behind; with its legs, feelers and fangs the animal spans {low_high[0][1] - low_high[0][0]:.3f} x {low_high[1][1] - low_high[1][0]:.3f} x {low_high[2][1] - low_high[2][0]:.3f} m; its lowest point stands {low_high[1][0] - GROUND:+.3f} m from the floor, which lies {STAND - HANG:.3f} m under its middle ({HANG:.3f} m nearer than under the stand-in of the rig); behind its place in the webs the hall has {SOLID["centre"][2] - AREA["bounds"]["min"][2]:.2f} m, the abdomen ends {body_low_high[2][1]:.3f} m behind its middle')
+    print(f"{UNIT}: the coat, read back from the file: {COAT['attribute']}, one float a point on the file's {COAT['count']} points, {COAT['least']} to {COAT['most']}, over nought on {COAT['over0']}")
     print(f"{UNIT}: read back from the file: {HELD['skins']} skin on {HELD['meshes']} mesh, material {', '.join(HELD['materials'])}, {len(HELD['bones'])} joints, each named as built and hung on the bone built for it: {all(HELD['bones'][name]['on'] == parent for name, _, _, parent in BONES)}; each bone's rest place in the file lies within {off * 1000:.3f} mm of the head the script built")
     print(f"{UNIT}: bent (abdomen {BEND['abdomenDeg']}, fangs {BEND['fangDeg']}, hips {BEND['hipDeg']}, knees {BEND['kneeDeg']}, ankles {BEND['ankleDeg']} degrees): the skin as Blender bends it lies within {apart * 1000:.3f} mm of where the code's sum puts each of its {len(SKIN.v)} points")
 if flag('render'): render(flag('render')); print(f'{UNIT}: render {flag("render")}')

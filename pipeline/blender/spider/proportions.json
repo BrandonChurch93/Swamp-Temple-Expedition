@@ -27,7 +27,7 @@
     "radiusThick": 1.25, "shinBow01": 0.05,
     "hair": {
       "note": "The legs' hair (the lead's note of Dec 3, 2026, 11:00 PM MT, point 4; T-E: every leg is shaggy to the foot). At each ring of a leg, and between the rings, stands a round of bristles, each a thin spike of three sides, part of the one skin and held by the bones of its ring. around: how many to a round, each second round turned half a place; between: how many rounds more stand between two rings. longRadii and longThick01: a bristle's length as a multiple of the leg's radius there plus a share of the leg's thickest radius, so that the thin foot keeps hair that is seen. wideRadii: its width at the root as a multiple of the radius there. leanDeg: how far it leans from square to the leg toward the foot. differ01: how much shorter and less leaning one bristle may be than the next; stray01: how far it may stand from its place in the round, as a share of the place; both the same at every run. sunk01: how deep its root sits in the skin, as a share of the radius. skipFirst and skipLast: the rings at the hip and at the toe that carry none. The legs are not made thicker by it. The builder's starting numbers, by the pair beside T-E.",
-      "around": 9, "between": 1, "longRadii": 0.8, "longThick01": 0.3, "wideRadii": 0.16, "leanDeg": 62, "differ01": 0.5, "stray01": 0.8, "sunk01": 0.15, "skipFirst": 1, "skipLast": 3
+      "around": 5, "between": 0, "longRadii": 1.3, "longThick01": 0.45, "wideRadii": 0.14, "leanDeg": 62, "differ01": 0.5, "stray01": 0.8, "sunk01": 0.15, "skipFirst": 1, "skipLast": 3
     },
     "upper01": [[0, 0.7], [0.08, 1.0], [0.35, 0.95], [0.8, 0.72], [0.93, 0.7], [1, 0.8]],
     "lower01": [[0, 0.9], [0.1, 0.8], [0.42, 0.74], [0.47, 0.66], [0.53, 0.7], [0.78, 0.6], [0.82, 0.54], [0.86, 0.58], [1, 0.4]],
@@ -37,6 +37,13 @@
     "footLong01": 0.32, "footSteepDeg": 62,
     "shin01": [[0, 0.8], [0.07, 0.66], [0.5, 0.6], [0.9, 0.5], [0.96, 0.48], [1, 0.54]],
     "foot01": [[0, 0.54], [0.1, 0.44], [0.6, 0.36], [0.9, 0.28], [1, 0.16]]
+  },
+  "coat": {
+    "note": "The coat's mask (the lead's note n2155 of Dec 3, 2026, 11:55 PM MT, point 2; T-E: a dense soft coat over the whole animal). One float a point, carried in the file as the alligator's _TINT is: how long the look draws the coat there, 0 none, 1 its full length. The drawing is the look's (shells over the skin, or a sheet with hair in it); this is only where and how much. byKind: the number by the point's kind: the body, a leg, a feeler, a jaw; nought on the eyes, on the fangs and on the bristles, which are hairs already. tipBareM: on a leg the number falls to nought at the foot's tip over this many metres. Since this note the bristles of legs.hair are few: the long guard hairs over the coat; the dense hair is not made of points. The builder's starting numbers.",
+    "attribute": "_COAT",
+    "byKind": { "skin": 1.0, "leg": 0.8, "palp": 0.8, "jaw": 0.5, "eye": 0.0, "fang": 0.0, "hair": 0.0 },
+    "tipBareM": 0.12,
+    "recordNote": "How long the look draws the coat at each point of the skin: 0 none, 1 its full length. Nought on the eyes, the fangs, the bristles and the tips of the feet."
   },
   "skeleton": {
     "note": "The skeleton under the one skin (kit/06-ASSETS.md, Built assets; the lead's ruling of Dec 3, 2026, 9:12 AM MT: the spider the same way as the alligator). The body's bone is the root and stands at the middle of the solid, where the rig has the body; the abdomen hangs on it at the waist; each fang hangs on it at the lower end of its jaw; each leg has an upper bone, a lower bone and a bone for the foot's part, the upper on the body at the hip. Names hold letters, digits and hyphens only (engine_builder, Dec 3, 2026, 9:24 AM MT).",
