@@ -363,9 +363,37 @@ def trunk(s, part, rng):
                     Lt = lt.uniform(*TW['lengthM']); r0 = radii_[j0] * TW['radiusOfStem']; tr = TW['rings']; bt = math.tan(math.radians(lt.uniform(*TW['bendDeg']) * lt.choice((-1, 1))))
                     ts = Vector((-g0.z, 0, g0.x)); ts = ts.normalized() if ts.length > 1e-6 else fl
                     tp = [line[j0] + g0 * (Lt * t / tr) + ts * (bt * Lt * max(0.0, t / tr - TW['bendAtOfLength'])) + Vector((0, -TW['droop'] * Lt * (t / tr) ** 2, 0)) for t in range(tr + 1)]
+                    # The lead's note n2490 (Dec 4, 2026, 2:14 PM MT), point 3: a bend in the thinnest twigs, which read straight as needles in take 65.
+                    # A twig wavers along its length, more toward its tip; from what it has drawn already, so that no draw of the stream is added.
+                    wv = TW.get('waver')
+                    if wv:
+                        tk = j0 * 7.3 + Lt * 11.1
+                        tp = [p_ + (ts * nz(tk, t * wv['waves'] / tr, 0.2) + Vector((0, nz(0.4, tk, t * wv['waves'] / tr), 0))) * (wv['ofLength'] * Lt * t / tr) for t, p_ in enumerate(tp)]
                     trd = [max(TW['leastRadiusM'], r0 * (1 - (1 - TW['tipOfBase']) * t / tr)) for t in range(tr + 1)]
                     tube(sh, tp, trd, segs=TW['around'], tile=T['uvTileM'], moss=limb_moss)
                     print('LIMB', json.dumps({'part': part, 'fork': True, 'twig': True, 'pts': [[round(v, 4) for v in p] for p in tp], 'rad': [round(r_, 4) for r_ in trd]}))
+            # The same note, point 3: moss tresses on the limbs, as the crossing's picture hangs them. The limb's own line had them already; here they hang
+            # from its branches too, by a stream of their own (no draw of another stream moves), each a card as under the limb, and under the same rule:
+            # none where it would hang from nothing that a judged frame sees.
+            FT = LS.get('forkTresses')
+            def fork_tresses(line, radii_, tag):
+                r = rng_for(f'{part}:fork tresses:{li}:{tag}'); mm = len(line) - 1
+                for _ in range(r.randint(*FT['clumps'])):
+                    j = min(mm, max(1, int(round(r.uniform(*FT['atOfLength']) * mm)))); base = line[j]
+                    for ti in range(r.randint(*FT['tresses'])):
+                        card = mcards[r.randrange(len(mcards))]; u0, v0, u1, v1 = card['uv']
+                        Hc = r.uniform(*FT['lengthM']); Wc = Hc * card['px'][0] / card['px'][1] * r.uniform(*M['tressWide'])
+                        if r.random() < 0.5: u0, u1 = u1, u0
+                        ya = r.uniform(0, math.pi); side = Vector((math.cos(ya), 0, math.sin(ya))); across = Vector((-side.z, 0, side.x)); kk = r.random() * 99
+                        o = base + Vector((r.uniform(-0.5, 0.5) * radii_[j], 0, r.uniform(-0.5, 0.5) * radii_[j]))  # its top inside the branch
+                        if M.get('whereALimbIsSeen') and hangs_from_nothing(o, o + Vector((0, -Hc, 0))): MOSS['left'] += 1; MOSS['leftBy'][part] = MOSS['leftBy'].get(part, 0) + 1; continue
+                        MOSS['laid'] += 1; MOSS['laidBy'][part] = MOSS['laidBy'].get(part, 0) + 1; tip = M.get('tressTip01', 1.0)
+                        Pm, UVm, Cm = [], [], []
+                        for st in range(M['tressRows'] + 1):
+                            g = st / M['tressRows']; cen = o + Vector((0, -Hc * g, 0)) + across * (M['tressBowM'] * g * nz(kk, g * 2, 0)) + side * (M['tressBowM'] * g * nz(0, g * 2, kk))
+                            half = Wc / 2 * (1 - (1 - tip) * g ** 1.5)
+                            Pm.append([tuple(cen - side * half), tuple(cen + side * half)]); UVm.append([(u0, v1 + (v0 - v1) * g), (u1, v1 + (v0 - v1) * g)]); Cm.append([(1, 0, 0), (1, 0, 0)])
+                        msh.grid(Pm, UVm, Cm, tuple(o + across))
             crooks = [(lr.uniform(*LS['crookAtOfLength']), math.tan(math.radians(lr.uniform(*LS['crookDeg']) * lr.choice((-1, 1)))), math.tan(math.radians(lr.uniform(*LS['crookUpDeg'])))) for _ in range(lr.randint(*LS['crooks']))]
             forks = sorted(lr.uniform(*LS['forkAtOfLength']) for _ in range(lr.randint(*LS['forks']))); fork_side = [lr.choice((-1, 1)) for _ in forks]
             crooks += [(qf, -sd * math.tan(math.radians(LS['forkTurnsLimbDeg'])), 0.0) for qf, sd in zip(forks, fork_side)]
@@ -390,6 +418,7 @@ def trunk(s, part, rng):
                             past = max(0.0, j / m - at_) * Lf; fp[j] += fs * (s_ * past) + Vector((0, u_ * past - FC['droop'] * Lf * max(0.0, j / m - at_) ** 2, 0))
                 tube(sh, fp, fr, segs=T.get('limbAround', 10), tile=T['uvTileM'], moss=limb_moss, lump=T.get('limbLump', 0.0), rough=LS.get('bark'))
                 if TW: twigs(fp, fr, lt.randint(*TW['perFork']))
+                if FT and mcards: fork_tresses(fp, fr, round(qf, 4))
                 print('LIMB', json.dumps({'part': part, 'fork': True, 'pts': [[round(v, 4) for v in p] for p in fp], 'rad': [round(r_, 4) for r_ in fr]}))  # for a measure by code (look_builder, Dec 4, 2026, 11:40 AM MT): where a limb lies
         # limbLump (a trunk of another unit, the lead's note n2440, point 4): a limb is no true round, it has the knots and flats of the trunk it grows from.
         if LS: print('LIMB', json.dumps({'part': part, 'fork': False, 'pts': [[round(v, 4) for v in p] for p in pts], 'rad': [round(r_, 4) for r_ in rad]}))
@@ -422,7 +451,7 @@ def trunk(s, part, rng):
                     if r.random() < 0.5: u0, u1 = u1, u0
                     ya = r.uniform(0, math.pi); side = Vector((math.cos(ya), 0, math.sin(ya))); across = Vector((-side.z, 0, side.x)); kk = r.random() * 99
                     o = base + Vector((r.uniform(-0.5, 0.5) * rad[i], 0, r.uniform(-0.5, 0.5) * rad[i]))  # its top inside the limb, so that no tress starts in open air
-                    if M.get('whereALimbIsSeen') and hangs_from_nothing(o, o + Vector((0, -Hc, 0))): MOSS['left'] += 1; continue
+                    if M.get('whereALimbIsSeen') and hangs_from_nothing(o, o + Vector((0, -Hc, 0))): MOSS['left'] += 1; MOSS['leftBy'][part] = MOSS['leftBy'].get(part, 0) + 1; continue
                     MOSS['laid'] += 1; tip = M.get('tressTip01', 1.0)
                     Pm, UVm, Cm = [], [], []
                     for st in range(M['tressRows'] + 1):
@@ -500,7 +529,7 @@ def in_frame(cam, p):
 def hangs_from_nothing(top, low):
     """A tress that shows in a judged frame while the point of the limb it hangs from lies outside that frame: there it would hang from nothing that is seen."""
     return any(not in_frame(cam, top) and any(in_frame(cam, top.lerp(low, t)) for t in (0.25, 0.5, 0.75, 1.0)) for cam in JUDGED)
-JUDGED = judged_cameras(); MOSS = {'laid': 0, 'left': 0}
+JUDGED = judged_cameras(); MOSS = {'laid': 0, 'left': 0, 'leftBy': {}, 'laidBy': {}}
 
 # The look limbs (the lead's note n2340, Dec 4, 2026, 3:55 AM MT, point 4: thin limbs with moss at the top edge of the look picture's frame).
 # Read from `units.<unit>.build.lookLimbs` of the config; where the key is not there, nothing of this is built.
@@ -1473,7 +1502,7 @@ def build():
     for s in solids:
         if s['kind'] == 'prop' and 'curtain' in s['name'].lower(): curtain(s, f"{UNIT}.{slug(s['name'])}", rng_for(s['name']), trees)
     reeds(f'{UNIT}.reeds', trees, door or [AREA['solids'][0]['centre'][0], 0, AREA['solids'][0]['centre'][2]])
-    print('MOSS', json.dumps({'tressesLaid': MOSS['laid'], 'leftOutWhereNoLimbIsSeen': MOSS['left'], 'judgedCameras': len(JUDGED)}))
+    print('MOSS', json.dumps({'tressesLaid': MOSS['laid'], 'leftOutWhereNoLimbIsSeen': MOSS['left'], 'leftOutByPart': MOSS['leftBy'], 'laidUnderForksByPart': MOSS['laidBy'], 'judgedCameras': len(JUDGED)}))
 
 def to_blender():
     for o in list(bpy.data.objects): bpy.data.objects.remove(o, do_unlink=True)
