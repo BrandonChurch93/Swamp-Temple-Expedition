@@ -597,7 +597,11 @@
     "stepM": 0.07,
     "tipOfRadius": 0.5,
     "note": "Take 34: the girth is 0.02 to 0.036 m (before 0.013 to 0.03) and the wander 0.2 m (before 0.1), because the lengths of this girth that lie cut on the planks are thick and bent in LOOK and lay as thin straight sticks. Working numbers of the bake, set by eye beside LOOK. Take 41: the girth is 0.027 to 0.04 m (LOOK's lying lengths are about as thick as a wrist; the lead, Dec 3, 2026, 3:08 PM MT); liesOnPlanks: of how many stems of the class the cut length lies single on the planks (curtain.lying).",
-    "liesOnPlanks": 8
+    "material": "swamp-trunk-bark",
+    "materialNote": "Take 57 (the lead's note n2430, point 2: the lying lengths in the hanging stems' own bark and brown, so that they read as cut from this curtain): the middle stems wear the bark of the thick ones, hanging and lying, where they wore the leafy vines' sheet and lay pale yellow-green. Their girths stand.",
+    "liesOnPlanks": 9,
+    "liesUpToRadiusM": 0.025,
+    "liesNote": "Takes 54, 55 (the lead's note n2430, point 2): of the middle stems few lie cut on the planks (before 8 of 9): only those no thicker than liesUpToRadiusM, the thinnest three, as LOOK's lying lengths are about as thick; most of the lying lengths are the thin stems'. The girths of the hanging stems stand."
    },
    {
     "name": "thin",
@@ -625,7 +629,11 @@
      1.5
     ],
     "stepM": 0.06,
-    "tipOfRadius": 0.35
+    "tipOfRadius": 0.35,
+    "material": "swamp-trunk-bark",
+    "materialNote": "Take 57 (n2430, point 2): as the middle stems: the bark of the thick ones, hanging and lying. Their girths stand.",
+    "liesOnPlanks": 6,
+    "liesNote": "Take 54 (the lead's note n2430, point 2): the cut lengths of the thin stems lie single and bent on the planks, in the stems' own skin; of how many stems. Their count and lengths by eye beside LOOK, unmarked. The girths of the hanging stems stand."
    },
    {
     "name": "beside",
@@ -1241,9 +1249,23 @@
    0.6
   ],
   "stubM": [
-   0.2,
-   0.34
+   0.36,
+   0.5
   ],
+  "stubLow": {
+   "note": "Take 55 (the lead's note n2430 of Dec 4, 2026, 7:35 AM MT, point 3): the stub of the limb is bent and lies low, as the break picture's side limb, where it stood up straight like a stick. side: to which side of the branch it leaves (1 or -1, along the solid's short axis); asideOfLength and alongOfLength: how far its end lies aside of the branch and along it, as shares of its length; bendPow: how late it turns along the branch; downBy: by which share of its length it has come down onto the planks; humpM: how far it rises before it comes down; taper: how much thinner its end is; liftM: the air under it. stubM is its length now (before 0.2 to 0.34). Working numbers of the bake, set by eye beside the break picture, unmarked.",
+   "rings": 10,
+   "side": 1,
+   "asideOfLength": 0.45,
+   "alongOfLength": 0.8,
+   "bendPow": 1.6,
+   "downBy": 0.6,
+   "humpM": 0.015,
+   "taper": 0.35,
+   "liftM": 0.004
+  },
+  "girthOfSolid": 0.7,
+  "girthNote": "Take 55 (n2430, point 3): the branch is thinner than the solid the layout gives it, toward the break picture; the solid stands where and as it is. The twigs keep their girth.",
   "stubOfRadius": [
    0.26,
    0.36
@@ -1275,10 +1297,12 @@
   "endShut": 0.001,
   "skin": {
    "moss": [
-    0.7,
-    1.0
+    0.05,
+    0.3
    ],
-   "upGain": 1.2,
+   "mossGain": 0.3,
+   "mossNote": "Takes 55 to 58 (the lead's note n2430, point 3: less moss, toward the break picture): moss was 0.7 to 1.0 and upGain 1.2; mossGain is a share of all the moss the branch would wear, that of every face that lies up too.",
+   "upGain": 0.6,
    "northGain": 0.0,
    "wet": [
     0.3,

@@ -79,6 +79,8 @@ def mask(p, normal, extra_moss=0.0, skin=None, hollow=0.0):
         lo, hi = skin['moss']; side = clamp(0.5 + skin['upGain'] * normal[1] + skin['northGain'] * (north - 0.5))
         moss = clamp(max(moss, side * (lo + (hi - lo) * clamp(0.5 + 0.9 * fbm(p[0] * 2.3 + 11, p[1] * 1.1, p[2] * 2.3)))) + extra_moss)
         wl, wh = skin['wet']; wet = max(wet, wl + (wh - wl) * clamp(0.5 + 0.9 * fbm(p[0] * 1.7, p[1] * 0.8 + 5, p[2] * 1.7)))
+        # A thing that wears less moss than the swamp gives everything that lies face up (the fallen branch; the lead's note n2430, point 3).
+        moss *= skin.get('mossGain', 1.0)
     return (moss, wet, hollow)
 
 def tube(sh, pts, radii, segs=8, tile=1.0, broken_end=0.0, rng=None, moss=0.0, grain_along=False, torn_start=0.0, end_sh=None, lump=0.0, skin=None, hollow=None, core=-0.6, shut=0.02, heart=None):
@@ -727,7 +729,7 @@ def curtain(s, part, rng, trees):
                 for j in range(len(pts)):
                     g = clamp((pts[0] - pts[j]).length / cls['neckM']); rad[j] *= cls['neckOfRadius'] + (1 - cls['neckOfRadius']) * g * g * (3 - 2 * g)
             lie = 0
-            if i < cls.get('liesOnPlanks', 0):
+            if i < cls.get('liesOnPlanks', 0) and rr <= cls.get('liesUpToRadiusM', rr):
                 # A stem whose cut length lies single on the planks: that length hangs in a bow, as LOOK's lengths lie bent. From a stream of its own.
                 Ly = Cu['lying']; rb = rng_for(key + ':lies'); last = len(pts) - 1; over = [j for j, p_ in enumerate(pts) if p_.y >= cut_y]
                 if len(over) >= 3:
@@ -860,6 +862,7 @@ def cut_stems(s, part, stems, c, ax, w, door):
                         return not any((px - lx) ** 2 + (pz - lz) ** 2 < (pr + lr_ + Ly['clearM']) ** 2 for lx, lz, lr_ in laid)
                     if all(fits(*pt) for pt in here):
                         on_deck = True; q_laid = q; rest = Vector((at_.x, 0, at_.z)); laid += here; break
+                print('LIES', st['cls'], node, 'on the planks' if on_deck else 'into the water', 'lengthM', round(sum((local[j + 1] - local[j]).length for j in range(len(local) - 1)), 2), 'girthM', round(2 * max(lr), 3), 'material', st['material'])
                 if not on_deck:
                     # No room left for it on the planks: it goes into the water like the others.
                     rest = foot + ax * (side * (half + rs.uniform(*Mv['offEdgeM']) - abs(x))); th = math.radians(rs.uniform(*Mv['outwardDeg']))
@@ -1096,10 +1099,12 @@ def branch(s, part, rng):
     """The fallen branch across the deck: bark over a body that is no true round and turns at its knots, a broken end with bare old wood and its fibres,
     the stub of a limb, broken stubs of twigs, moss on its upper side (the lead, Dec 3, 2026, 3:21 PM MT: a fallen branch, not a smooth pipe)."""
     Br = SH['branch']; sh = shape(part, 'swamp-trunk-bark'); wood = shape(part, Br['endMaterial']); c, ax, az = frame_of(s); L = s['size'][0]; r = s['size'][1] / 2; n = Br['rings']; k = rng.random() * 30
+    # Thinner than its solid (the lead's note n2430, point 3): the solid of the layout stands; the wood is a share of its girth and lies as much lower, on the planks.
+    thin = Br.get('girthOfSolid', 1.0); sunk = Vector((0, r * (1 - thin), 0)); r *= thin
     Ft = Br.get('foot')
     knots = sorted(rng.uniform(0.12, 0.9) for _ in range(rng.randint(*Br['knots']))); turns = [rng.uniform(-1, 1) * Br['turnM'] for _ in knots]
     def aside(q): return sum(t * max(0.0, q - kq) for kq, t in zip(knots, turns)) * L
-    pts = [c + ax * ((i / n - 0.5) * L) + az * (0.22 * math.sin(i / n * 2.6 + 0.4) - 0.1 + 0.05 * nz(k, i * 0.3, 0) + aside(i / n) - aside(0.5)) + Vector((0, 0.035 * nz(0, i * 0.3, k) + (0.0 if Ft and i / n < 0.5 else -(r * 2.2) * clamp((abs(i / n - 0.5) * 2 - 0.55) / 0.45) ** 2), 0)) for i in range(n + 1)]
+    pts = [c - sunk + ax * ((i / n - 0.5) * L) + az * (0.22 * math.sin(i / n * 2.6 + 0.4) - 0.1 + 0.05 * nz(k, i * 0.3, 0) + aside(i / n) - aside(0.5)) + Vector((0, 0.035 * nz(0, i * 0.3, k) + (0.0 if Ft and i / n < 0.5 else -(r * 2.2) * clamp((abs(i / n - 0.5) * 2 - 0.55) / 0.45) ** 2), 0)) for i in range(n + 1)]
     swell = lambda q: 1 + Br['knotSwell'] * sum(math.exp(-((q - kq) / 0.025) ** 2) for kq in knots)
     rad = [r * (1.25 - 0.7 * i / n) * (1 + 0.12 * nz(k, i * 0.5, 4)) * swell(i / n) for i in range(n + 1)]
     # The foot (addendum 012, rule 1; the lead's note n1845, point 6): the thick end lies at the deck's side edge; from it the branch goes on over the edge and down
@@ -1120,10 +1125,23 @@ def branch(s, part, rng):
     # The stub of a limb that broke off: short, thick, standing up and aside, its end bare.
     i = int(n * rng.uniform(*Br['stubAt'])); a = rng.uniform(-0.9, 0.9); ln = rng.uniform(*Br['stubM']); rs = rad[i] * rng.uniform(*Br['stubOfRadius'])
     d = (ax * (0.35 * rng.choice((-1, 1))) + az * math.sin(a) + Vector((0, math.cos(a), 0))).normalized()
-    tube(sh, [pts[i] + d * (rad[i] * 0.5 + ln * q / 4) for q in range(5)], [rs * (1 - 0.12 * q) for q in range(5)], segs=8, tile=0.5, broken_end=rs * Br['tornOfRadius'], end_sh=wood, lump=Br['lump'], skin=Br['skin'], core=Br['endCore'], shut=Br['endShut'])
+    Sl = Br.get('stubLow')
+    if Sl:
+        # Bent and lying low, as the break picture's side limb (the lead's note n2430, point 3): it leaves the branch at its side, turns along it
+        # and comes down onto the planks, where its end lies; none of it under the planks.
+        m = Sl['rings']; sd = az * Sl['side']; al = ax * (1.0 if i / n < 0.5 else -1.0); root = pts[i] + sd * (rad[i] * 0.5); low = []
+        for j in range(m + 1):
+            q = j / m; rq = rs * (1 - Sl['taper'] * q); g = clamp(q / Sl['downBy']); g = g * g * (3 - 2 * g)
+            p_ = root + sd * (ln * Sl['asideOfLength'] * math.sin(q * math.pi / 2)) + al * (ln * Sl['alongOfLength'] * q ** Sl['bendPow'])
+            p_.y = max(DECK_Y + rq + Sl['liftM'], root.y + (DECK_Y + rq + Sl['liftM'] - root.y) * g + Sl['humpM'] * math.sin(math.pi * q) * (1 - g))
+            low.append((p_, rq))
+        tube(sh, [p_ for p_, _ in low], [rq for _, rq in low], segs=8, tile=0.5, broken_end=low[-1][1] * Br['tornOfRadius'], end_sh=wood, lump=Br['lump'], skin=Br['skin'], core=Br['endCore'], shut=Br['endShut'])
+        print('LIMB', {'lengthM': round(sum((low[j + 1][0] - low[j][0]).length for j in range(m)), 3), 'girthM': [round(2 * low[0][1], 3), round(2 * low[-1][1], 3)], 'endOverPlanksM': round(low[-1][0].y - low[-1][1] - DECK_Y, 3), 'branchGirthM': [round(2 * rad[0], 3), round(2 * rad[-1], 3)]})
+    else:
+        tube(sh, [pts[i] + d * (rad[i] * 0.5 + ln * q / 4) for q in range(5)], [rs * (1 - 0.12 * q) for q in range(5)], segs=8, tile=0.5, broken_end=rs * Br['tornOfRadius'], end_sh=wood, lump=Br['lump'], skin=Br['skin'], core=Br['endCore'], shut=Br['endShut'])
     # Stubs of twigs, each broken off short, at the knots and between them: none lies under the planks.
     for t in range(rng.randint(*Br['twigs'])):
-        i = min(n - 2, max(2, int(n * (knots[t] if t < len(knots) else rng.uniform(0.15, 0.92))))); a = rng.uniform(-1.3, 1.3); ln = rng.uniform(*Br['twigM']); rt = rad[i] * rng.uniform(*Br['twigOfRadius'])
+        i = min(n - 2, max(2, int(n * (knots[t] if t < len(knots) else rng.uniform(0.15, 0.92))))); a = rng.uniform(-1.3, 1.3); ln = rng.uniform(*Br['twigM']); rt = rad[i] / thin * rng.uniform(*Br['twigOfRadius'])  # the twigs stay as thick as they were
         d = (ax * rng.uniform(-0.5, 0.5) + az * math.sin(a) + Vector((0, max(0.25, math.cos(a)), 0))).normalized()
         # A twig, not a peg (the lead's note n2380, point 4): thin, bent aside and a little down along its length, drawn out to a fine tip that wears the bark; no bare broken end.
         Tw = Br['twigShape']; m = Tw['rings']; aside = rng.uniform(-1, 1)
