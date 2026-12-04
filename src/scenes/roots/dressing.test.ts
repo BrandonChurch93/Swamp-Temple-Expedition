@@ -13,6 +13,7 @@ import { standInsOf, type DrawList } from '../../core/draw.ts';
 import { readWalkSources } from '../../walk/sources-node.ts';
 import { makeWorld } from '../../walk/state.ts';
 import { areaOf, boundsOf, partId, slotAt, statesOf, thingsOf } from '../logrun/blockout.ts';
+import { KIND } from '../logrun/words.ts';
 import { bake, clearOf, dressing, dressingFaults, handedIn, handedInBy, madeFaults, type Dressed, type Made } from './dressing.ts';
 import { drawing } from './draw.ts';
 import { mechanism, system, UNIT } from './system.ts';
@@ -76,9 +77,19 @@ describe('the dressing of the hall of roots', () => {
     // Over the hall's roof, clear of the solid it names.
     expect(faultsOf(withOne(movedBy(first, [0, 2 * (first.max[1] - first.min[1]), 0])))).not.toEqual([]);
     expect(faultsOf(withOne({ ...first, at: `${first.at}, twice` }))).not.toEqual([]);
+    // A part that names an open place of the layout (what hangs from a hole of the roof, inside the hall's bounds):
+    // it meets that place and is asked for no wall's face; set clear of the place it names, it is caught.
+    const area = areaOf(sources, UNIT);
+    const bounds = boundsOf(area);
+    const hung = bake.dressing.filter((d) => area.solids.some((s) => s.name === d.at && s.kind === KIND.void) && [0, 1, 2].every((k) => d.min[k] >= bounds.min[k] && d.max[k] <= bounds.max[k]));
+    expect(hung.length).toBeGreaterThan(0);
+    for (const d of hung) {
+      const others = bake.dressing.filter((o) => o !== d);
+      expect(faultsOf([...others, d]), d.part).toEqual([]);
+      expect(faultsOf([...others, movedBy(d, [0, 0, 2 * (d.max[2] - d.min[2])])]).some((fault) => fault.startsWith(`${d.part}: `) && fault.includes('does not meet')), d.part).toBe(true);
+    }
     expect(faultsOf([...bake.dressing, first])).not.toEqual([]);
     // A part that stands past the hall's bounds (the far end's, a roof hole's) meets what it names: moved off it by its own length along the hall and a body more, it is caught.
-    const bounds = boundsOf(areaOf(sources, UNIT));
     const past = bake.dressing.filter((d) => [0, 1, 2].some((k) => d.min[k] < bounds.min[k] || d.max[k] > bounds.max[k]));
     expect(past.length).toBeGreaterThan(0);
     for (const d of past) expect(faultsOf(withOne(movedBy(d, [0, 0, (d.max[2] - d.min[2]) + 2 * body + (bounds.max[2] - bounds.min[2])]))), d.part).not.toEqual([]);

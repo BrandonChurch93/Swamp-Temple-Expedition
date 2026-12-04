@@ -426,14 +426,24 @@
    "sha256": "79307197ff49a03a5ff939d6c0e61bc6265f489376faf38198e9b83616323f12"
   },
   {
+   "part": "roots.veil-of-web-hole-in-the-roof-above-the-webs",
+   "file": "veil-of-web-hole-in-the-roof-above-the-webs.glb",
+   "materials": [
+    "spider-web"
+   ],
+   "triangles": 2825,
+   "bytes": 142704,
+   "sha256": "a7125aa7d7ee1b99959de52244928664ee246687ed27ac326237632438145c1d"
+  },
+  {
    "part": "roots.web-sheets-on-the-left-wall",
    "file": "web-sheets-on-the-left-wall.glb",
    "materials": [
     "spider-web"
    ],
-   "triangles": 8772,
-   "bytes": 416920,
-   "sha256": "99a924eeaf86c49df20473582f97af6597b802c10412b75d62c9b16fad97dda8"
+   "triangles": 9538,
+   "bytes": 443300,
+   "sha256": "e96156cf3e7549528bcd420c5b418e3cdc2830807152fba9cb637053041a22a7"
   },
   {
    "part": "roots.webs-across-the-far-end",
@@ -442,13 +452,13 @@
     "leaf-litter",
     "spider-web"
    ],
-   "triangles": 19636,
-   "bytes": 888648,
-   "sha256": "d46147dae1bf0f7243ed86500aba02a51df01510e6b152cf4c1a667b7ff024c4"
+   "triangles": 20960,
+   "bytes": 934224,
+   "sha256": "db50f97b99d443807aa79587708ce69d0854a6dc1b3dba09b82143834743c121"
   }
  ],
  "maps": {},
- "triangles": 277356,
+ "triangles": 282271,
  "dressing": [
   {
    "part": "roots.strands-down-the-left-wall",
@@ -523,6 +533,21 @@
     -1.8613,
     5.504,
     -19.0969
+   ]
+  },
+  {
+   "part": "roots.veil-of-web-hole-in-the-roof-above-the-webs",
+   "name": "Veil of web: Hole in the roof above the webs",
+   "at": "Hole in the roof above the webs",
+   "min": [
+    -1.15,
+    4.9943,
+    -27.2485
+   ],
+   "max": [
+    1.1274,
+    6.7744,
+    -26.2502
    ]
   },
   {
@@ -651,9 +676,18 @@
    "pieces": 702
   },
   "webs": {
-   "cells": 8002,
+   "cells": 9063,
+   "cut": 1845,
    "threads": 110,
    "leaves": 20
+  },
+  "veil": {
+   "cells": 910,
+   "cut": 401,
+   "threads": 24,
+   "halfTopM": 0.66,
+   "halfFootM": 1.15,
+   "widerFromY": 5.643
   },
   "murals": {
    "stones": 3,

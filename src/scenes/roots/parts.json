@@ -585,7 +585,7 @@
         ],
         "script": {
           "branch": "agent/scenes-far-bake",
-          "commit": "718e6625",
+          "commit": "03150114",
           "path": "pipeline/blender/roots/build.py"
         }
       }
@@ -604,7 +604,7 @@
         ],
         "script": {
           "branch": "agent/scenes-far-bake",
-          "commit": "aedaf530",
+          "commit": "03150114",
           "path": "pipeline/blender/roots/build.py"
         }
       }
@@ -736,6 +736,25 @@
         "script": {
           "branch": "agent/scenes-far-bake",
           "commit": "718e6625",
+          "path": "pipeline/blender/roots/build.py"
+        }
+      }
+    },
+    {
+      "id": "roots.veil-of-web-hole-in-the-roof-above-the-webs",
+      "name": "Veil of web: Hole in the roof above the webs",
+      "method": "The places",
+      "state": "built",
+      "madeOf": {
+        "by": "script",
+        "files": [
+          "public/models/roots/veil-of-web-hole-in-the-roof-above-the-webs.glb",
+          "public/models/roots/models.json",
+          "src/scenes/roots/draw.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "03150114",
           "path": "pipeline/blender/roots/build.py"
         }
       }
