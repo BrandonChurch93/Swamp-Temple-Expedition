@@ -147,6 +147,31 @@ describe('a surface of the look', () => {
     expect(reed.through01).toBeGreaterThan(0);
   });
 
+  it('gives the murals one paint: red by itself, white where the second tint lies, matt, and no light of its own (the lead\'s ruling of Dec 4, 2:31 AM MT)', () => {
+    // The name is the build's, after the kit's one paint ("Mural paint, red and white on stone").
+    const paint = look.surfaces.byName['mural-paint'];
+    expect(names).toContain('mural-paint');
+    expect(surfaceMaterial('mural-paint', look, facts, 'attribute').name).toBe('mural-paint');
+    // Red by itself: far more red than green, and more green than blue.
+    expect(paint.colour[0]).toBeGreaterThan(paint.colour[1] * 2);
+    expect(paint.colour[1]).toBeGreaterThan(paint.colour[2]);
+    // White where the mesh's own tint is 1: the three parts near each other, paler than the red, and no brighter than chalk.
+    const white = paint.colour.map((part, i) => part * paint.secondTint[i]);
+    expect(Math.min(...white) / Math.max(...white)).toBeGreaterThan(0.75);
+    expect(Math.min(...white)).toBeGreaterThan(paint.colour[0]);
+    expect(Math.max(...white)).toBeLessThan(0.8);
+    // The paint in the grain keeps the red's hue, so that the same tint turns it to a dim white and to no colour of its own.
+    const dim = paint.darkColour.map((part, i) => part * paint.secondTint[i]);
+    expect(Math.min(...dim) / Math.max(...dim)).toBeGreaterThan(0.75);
+    expect(Math.max(...dim)).toBeLessThan(Math.min(...white));
+    // Matt mineral paint: no metal, no shine, no light of its own, nothing seen or lit through it.
+    expect(paint.roughness01).toBeGreaterThanOrEqual(0.8);
+    expect(paint.metal01).toBe(0);
+    expect(paint.glow).toBe(0);
+    expect(paint.through01).toBe(0);
+    expect(paint.clear01).toBe(0);
+  });
+
   it('is as much a metal as the look file says, and gives light by itself only where it is a flame or a firefly', () => {
     let metals = 0;
     let lit = 0;
