@@ -1,4 +1,83 @@
-# The hands: report for the lead's note n2450
+# The hands: report for the lead's note n2480
+
+Written 1:51 PM MT, Dec 4, 2026, from the clock. Each line is MEASURED unless it says STATED or UNKNOWN. The report for note n2450 (hand take 45) stands below, as it was written.
+
+## The result in one line
+
+The hold's turn at 30, 60 and 90, drawn on a scratch tree with no bake: at 30 the ring shows under a flat-lying fist and the wrist runs straight; at 60 and 90 the fist tips up, hides the ring and bends the wrist back. My ask of 12:43 PM MT rested on a wrong guess: more turn shows more of the back of the hand, not the hooked finger.
+
+## Branch and commits
+
+- `agent/hands`: the four passed alone on `2d9eeac274857227c096871578be9d3a0c100d44` (12:48:52 to 1:19:40 PM MT: 191 files, 2070 passed, 1 expected fail, 2 skipped; determinism PASS; `tsc` exit 0). The commit that changes this file lies next on it and changes this file alone, which no build reads.
+- Nothing else is pushed. No number of the config is changed. No take is baked. The bake stays `agent/hands-bake` at `0af0ddb5`.
+
+## How the three were drawn
+
+A scratch working copy beside the tree, at `2d9eeac2`, never committed and now clean again. In it alone the number `hands.build.lanternHoldTurnDeg` was set to 30, 60 and 90, the page built, and four frames drawn from his eyes at the film tier with my working tool (a short take of its own: he walks from the start to the two things on the dock, takes both and stands; the hand with the light is then put before the eyes or where a hand rests). Hand take 45 in all.
+
+## What the wrist does, one line each
+
+- 30: the wrist runs nearly straight on from the forearm (bent 6 degrees held up, 11 held up near, 13 at rest); the fist lies flat over the cap, its back up, and the ring shows under it.
+- 60: the wrist is bent back (27 degrees held up, 21 near, 28 at rest); the fist tips up, its back half to the eyes, sinks to the cap and hides the ring.
+- 90: the wrist is folded back like a hand that says stop (58 degrees held up, 52 near, 60 at rest); the fist stands upright with the knuckles on top, its back full to the eyes, and hides the ring and part of the cap's top.
+
+The degrees are measured in node by a scratch test, never committed: the angle between the forearm as the elbow puts it and the forearm as the file has it at rest, in the hand's own frame. UNKNOWN: whether the skin stands in the cap at 60 and 90; by the eye the fist lies on it.
+
+## The pictures, unmarked, 30 left, 60 middle, 90 right, film tier, his own eyes
+
+They lie in `out/work/hands/send/`, which git ignores; copies go with the mail. Each name ends `film-hand-take-45-hold-turn-30-left-60-middle-90-right.png`.
+
+1. `lantern-held-up-near-hand-close-...` (the near frame cut to the hand, at the frame's own size)
+   - Seen: the fist over the lantern's cap, three times.
+   - Differs from its target: no picture shows his hand at the lantern (`kit/02-SUBJECT.md`). Against a man's own hand holding a ring: left the ring hangs under the fist as it would; middle and right the fist covers the ring and rests on the lantern itself.
+   - Mend next: nothing before the lead's word; by my eye 30 stays.
+2. `lantern-held-up-near-...` (the whole near frame)
+   - Seen: the same with the forearm and the dock.
+   - Differs: middle and right the forearm meets the hand in a kink at the wrist.
+   - Mend next: the same.
+3. `lantern-held-up-...`
+   - Seen: the whole raised arm and the lantern.
+   - Differs: at this distance the three differ little; right the fist stands over the lantern like a knocking fist.
+   - Mend next: the same.
+4. `lantern-held-up-close-...`
+   - Seen: the fist at the frame's left edge over the cap.
+   - Differs: left the ring shows; middle and right the fist lies on the cap.
+   - Mend next: the same.
+5. `lantern-at-rest-...` and `lantern-at-rest-hand-close-...` (the corner with the hand, one and a half times the size)
+   - Seen: the fist low at the frame's left; the lantern hangs under the frame's edge and is not seen at rest in any of the three.
+   - Differs: left the knuckles lie calm along the edge; right the backs of the fingers face the eyes with their broad folds.
+   - Mend next: the same.
+
+## The three largest gaps of forearm and hand at take 45 to a real arm seen from one's own eyes
+
+1. The skin is smooth and even as wax: no hair is seen at an arm's length, no cord or vein on the back of the hand, no bone at the wrist. It would take one bake take on the sheet (hairs and veins in the colour) and the normal map let out from behind its flag, which is the lead's word; perhaps a sheet of 2,048 px.
+2. The fist reads as one lump: the four fingers are barely parted on its back, the knuckles are soft, the folds over the joints are broad. It would take one bake take on the hand's shape (deeper gaps between the fingers, sharper knuckles); no key.
+3. The forearm is a tube: nearly as thick at the wrist as at its middle, with a bump on its upper outline when the lantern is held up. It would take one bake take on the forearm's shape and on how the skin follows the two bones at the wrist; no key.
+
+## The walker's skin as agent/look has it (n2480, point 2)
+
+- Main has, for `walker-skin`: sheetTint [1, 1, 1], roughness01 0.5, through01 0.12. agent/look has [0.62, 0.6, 0.58], 0.8 and 0.04.
+- None of the three fights take 45 or take 44. Take 44's one tint over the sheet holds the sheet's own mean colour where take 43 had it; the look's tint lies over that and moves no shape.
+- Drawn on the scratch tree at turn 30 (two pictures in `send/`, names ending `skin-as-on-main-left-skin-as-on-agent-look-right.png`): with the look's numbers the hand is darker and less pale, and the fist's shape reads better (the thumb's bent knuckle, the fingers). I changed none of the three.
+
+## A finding for the pair that look_builder draws
+
+The whole take has no tick with the lantern held up before his eyes. The wrist of the hand with the light stands in the frame at 180 ticks only: 1653 to 1774 (on the dock, as he takes it), 2920 to 2942 and 15575 to 15609 (both at the frame's lower left corner). My pictures named "lantern held up" come from my working tool's short take. Told to look_builder at 1:34 PM MT, with a copy of the tool.
+
+## What I ask
+
+Nothing. My ask of 12:43 PM MT is answered by the pictures: by my eye 30 stays. The word is the lead's.
+
+## Open, not done
+
+- The hairs and the forearm's relief, the ring's fold and the belt hook: wait for the lead's next note.
+- No side frame of the ring on the belt (failed twice, stopped).
+- The normal map stays behind its flag; one sheet of 1,024 px for every tier.
+- The disc and the idol are stand-ins; the elbow's limits; the lantern stays lit in water.
+
+---
+
+# The report for the note n2450, as written at 12:42 PM MT
 
 Written 12:42 PM MT, Dec 4, 2026, from the clock. Each line is MEASURED unless it says STATED or UNKNOWN.
 
