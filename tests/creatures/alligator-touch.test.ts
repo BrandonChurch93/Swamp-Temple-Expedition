@@ -22,7 +22,7 @@ import { modelFile } from '../../src/creatures/alligator/draw.ts';
 import { passNow } from '../../src/creatures/alligator/pass.ts';
 import { ALLIGATOR, BEATS, alligatorNumbers, shows, type AlligatorSlot, type Animal } from '../../src/creatures/alligator/rig.ts';
 import { skinOf, type SpineRecord } from '../../src/creatures/alligator/skin.ts';
-import { animalClearM, posedSkin, readSkin, skinClearM, toWalkerM, type SkinFile } from '../../src/creatures/alligator/touch.ts';
+import { animalClearM, keptSkins, posedSkin, readSkin, skinClearM, toWalkerM, type SkinFile } from '../../src/creatures/alligator/touch.ts';
 import { skinWatch } from '../../src/creatures/skin-node.ts';
 import body from '../../src/creatures/alligator/body.json';
 import { ROOT, sources } from './hall.ts';
@@ -48,8 +48,8 @@ const EVERY = 16;
 interface Least { clearM: number; tick: number }
 const lesser = (was: Least | null, clearM: number | null, tick: number): Least | null => (clearM !== null && (was === null || clearM < was.clearM) ? { clearM, tick } : was);
 
-/** What the play through the pass gave: the least as posed, what the watch for a play gave, the ticks played, and where an early answer was more than the true one. */
-const seen: { posed: Least | null; watched: Least | null; names: Set<string>; ticks: number; over: string[]; overBroken: number; passTicks: number } = { posed: null, watched: null, names: new Set(), ticks: 0, over: [], overBroken: 0, passTicks: 0 };
+/** What the play through the pass gave: the least as posed, what the watch for a play gave, the ticks played, where an early answer was more than the true one, and at how many ticks a keep of posed skins, and a broken one, answered otherwise. */
+const seen: { posed: Least | null; watched: Least | null; names: Set<string>; ticks: number; over: string[]; overBroken: number; passTicks: number; keptOff: number; keptBroken: number } = { posed: null, watched: null, names: new Set(), ticks: 0, over: [], overBroken: 0, passTicks: 0, keptOff: 0, keptBroken: 0 };
 
 beforeAll(() => {
   const watch = skinWatch(world, ROOT);
@@ -58,6 +58,9 @@ beforeAll(() => {
   const whole: SkinFile = { ...skin, lengthM: Infinity };
   // Broken: a skin said to have no length and no reach answers early where its tail and its flank are nearer than its nose.
   const short: SkinFile = { ...skin, lengthM: 0, reachM: 0 };
+  // A keep of posed skins; and, broken, one that knows an animal by its line alone and so hands the skin of another place.
+  const kept = keptSkins();
+  const byLine = keptSkins(undefined, (animal) => String(animal.line));
   // The walker stands where the set-back of the state the pass starts in puts him, and the pass begins with him there.
   let state: WorldState = makeState(world, world.sources.config.seed, `setback.${n.states.pass}`);
   const still = stillInputs(world);
@@ -68,6 +71,8 @@ beforeAll(() => {
     if (slot.beat === pass) seen.passTicks += 1;
     const clearM = skinClearM(world, state, skin);
     seen.posed = lesser(seen.posed, clearM, state.tick);
+    if (skinClearM(world, state, skin, undefined, kept) !== clearM) seen.keptOff += 1;
+    if (skinClearM(world, state, skin, undefined, byLine) !== clearM) seen.keptBroken += 1;
     for (const row of watch(state)) { seen.names.add(row.creature); seen.watched = lesser(seen.watched, row.clearM, state.tick); }
     if (state.tick % EVERY === 0 && clearM !== null) {
       const true_ = skinClearM(world, state, whole) as number;
@@ -181,5 +186,30 @@ describe('the dressed alligator against the walker\'s body', () => {
     const early = animalClearM(skin, far, n, feet, feet[1] + 1, halfM);
     expect(early).toBeGreaterThan(skin.lengthM);
     expect(early).toBeLessThanOrEqual(animalClearM({ ...skin, lengthM: Infinity }, far, n, feet, feet[1] + 1, halfM));
+  });
+
+  it('measures from a kept skin the same, number for number, and poses an animal that lies still once', () => {
+    // Over the whole pass, tick by tick: with a keep and with none the answer is the same number.
+    expect(seen.ticks).toBeGreaterThan(0);
+    expect(seen.keptOff).toBe(0);
+    // Broken: a keep that knows an animal by its line alone answers otherwise as the animal glides on.
+    expect(seen.keptBroken).toBeGreaterThan(0);
+    // One animal that lies still, the walker at three places: posed once, each answer as with no keep.
+    const kept = keptSkins();
+    const still: Animal = { line: 0, alongM: n.size[2], deepM: 0 };
+    const nose = skinOf(still, n, body).pose.p;
+    for (const k of [1, 2, 3]) {
+      const feet: Vec3 = [nose[0] + 3 * k * halfM, nose[1] - 1, nose[2]];
+      expect(animalClearM(skin, still, n, feet, feet[1] + 2, halfM, body, kept)).toBe(animalClearM(skin, still, n, feet, feet[1] + 2, halfM));
+    }
+    expect(kept.by.size).toBe(1);
+    // A keep holds no more than it is made for: the oldest leaves for a new one, and the answer stays the same.
+    const one = keptSkins(1);
+    const feet: Vec3 = [nose[0] + 3 * halfM, nose[1] - 1, nose[2]];
+    for (const alongM of [n.size[2], n.size[2] + 0.5, n.size[2]]) {
+      const animal: Animal = { ...still, alongM };
+      expect(animalClearM(skin, animal, n, feet, feet[1] + 2, halfM, body, one)).toBe(animalClearM(skin, animal, n, feet, feet[1] + 2, halfM));
+      expect(one.by.size).toBe(1);
+    }
   });
 });
