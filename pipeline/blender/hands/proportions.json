@@ -855,12 +855,12 @@
    "note": " Take 26 (the lead's note n2100, point 1): inCrease 0.45 to 0.72, with the tone's crease: a crease read as a dark stroke drawn on."
   },
   "knuckle": {
-   "height": 0.016,
+   "height": 0.019,
    "wideAcross": 0.036,
    "wideAlong": 0.05,
-   "valley": 0.009,
+   "valley": 0.017,
    "valleyWide": 0.022,
-   "valleyLong": 0.07,
+   "valleyLong": 0.11, "valleyNote": "Hand take 39: the hollows between the knuckles are deeper (0.017 where 0.009 was) and run further back onto the hand (0.11 where 0.07 was), and the domes over the roots are a little higher (0.019 where 0.016 was), so that from the walker's eyes the shut hand reads as four fingers side by side and not as one mound.",
    "secondHeight": 0.009,
    "secondWide": 0.026,
    "thumbHeight": 0.02,
