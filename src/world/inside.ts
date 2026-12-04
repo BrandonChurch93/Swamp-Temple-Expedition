@@ -214,7 +214,7 @@ export class InsideLook {
       return cone;
     });
     // The daylight the room throws back: from above in the openings' colour, from below a share of it.
-    this.soft = new THREE.HemisphereLight(colour, colour.clone().multiplyScalar(n.bounceBelow01), light.strength * n.bounce01);
+    this.soft = new THREE.HemisphereLight(colour, colour.clone().multiplyScalar(n.bounceBelowTimes), light.strength * n.bounce01);
     this.soft.name = 'the daylight the room throws back';
     this.rig.add(this.soft);
   }
