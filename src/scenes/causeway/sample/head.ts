@@ -1,38 +1,94 @@
 // The sample causeway head (kit/03-METHOD.md, Hero things; kit/08-BUILD-ORDER.md, Phase 3, One hero thing):
 // one head of the causeway as a built model, sculpted by Blender script from its sheet, placed where
 // world/layout.json has the head it stands for. It draws nothing itself: it returns the thing the
-// causeway's own drawing hands to the engine (src/core/draw.ts, `BuiltModel`). The model's file, its
-// sha256 and the name of the layout's thing stand in model.json, the table the bake writes.
+// causeway's own drawing hands to the engine (src/core/draw.ts, `BuiltModel`). Which thing of the layout
+// it is, the model's file and how light it is at a lighter tier are the config's
+// (`units.<unit>.build.sampleHead`); the table of the made files, one record a tier, is the one the
+// config names (`units.<unit>.build.models`), written by the bake; it lies beside the files it names, where
+// the look reads the same table for the sheets of a material (`maps`: none, the head's maps lie in its files).
 import { turnAboutY, type BuiltModel } from '../../../core/draw.ts';
 import type { LayoutSolid, WalkSources } from '../../../walk/sources.ts';
 import { areaOf, partOf, solidOf } from '../../area.ts';
 import { UNIT } from '../system.ts';
-import record from './model.json';
+import table from '../../../../public/models/causeway/models.json';
 
-/** The table of the made model, as the bake wrote it. */
-export const headRecord = record;
+/** One made file of the head, as the bake recorded it. */
+export interface HeadRecord {
+  tier: string; file: string; bytes: number; sha256: string; layoutSolid: string;
+  meshes: { material: string; triangles: number; points: number }[];
+  mapSize: number;
+}
+
+/** The table of the made models, as the bake wrote it: a record for each tier. */
+export const headTable = table as unknown as { maps: Record<string, unknown>; tiers: Record<string, HeadRecord> };
+
+/** What the config holds of the sample head. */
+export interface SampleHeadKeys {
+  /** The path of the table of the made models, from the root of the repo. */
+  models: string;
+  /** The thing of the layout the head stands for, by its name there. */
+  solid: string;
+  /** The file of the heaviest tier, from the root of the repo. */
+  file: string;
+  /** The most triangles of the whole model at each lighter tier. */
+  triangles: Record<string, number>;
+  /** The side of the maps at each tier, in pixels. */
+  mapSide: Record<string, number>;
+}
+
+function fail(what: string): never {
+  throw new Error(`src/scenes/${UNIT}/sample: ${what}`);
+}
+
+/** The keys of the sample head, read from the config. */
+export function sampleHeadKeys(sources: WalkSources): SampleHeadKeys {
+  const build = (sources.config.units as unknown as Record<string, { build?: { models?: string; sampleHead?: Omit<SampleHeadKeys, 'models'> } }>)[UNIT]?.build;
+  if (!build?.models || !build.sampleHead) return fail(`the config has no units.${UNIT}.build.models or no units.${UNIT}.build.sampleHead.`);
+  return { models: build.models, ...build.sampleHead };
+}
+
+/** The tiers of the config, by name. */
+export function tierNames(sources: WalkSources): string[] {
+  const tiers = (sources.config as unknown as { tiers: Record<string, unknown> }).tiers;
+  return Object.keys(tiers).filter((name) => typeof tiers[name] === 'object' && tiers[name] !== null);
+}
+
+/** The tier whose model is the heaviest: the one tier the config gives no count of triangles. */
+export function fullTier(sources: WalkSources): string {
+  const keys = sampleHeadKeys(sources);
+  const full = tierNames(sources).filter((name) => !(name in keys.triangles));
+  if (full.length !== 1) return fail(`the config leaves ${full.length} tiers without a count of triangles; it must be one.`);
+  return full[0];
+}
+
+/** The record of the file made for a tier; left out, the heaviest tier's. A tier the config or the table does not hold stops the build. */
+export function headRecord(sources: WalkSources, tier: string = fullTier(sources)): HeadRecord {
+  if (!tierNames(sources).includes(tier)) return fail(`"${tier}" is not a tier of the config.`);
+  return headTable.tiers[tier] ?? fail(`the table of the made models has no record for the tier "${tier}".`);
+}
 
 /** The thing of the layout the sample head stands for. */
 export function sampleHeadSolid(sources: WalkSources): LayoutSolid {
-  return solidOf(areaOf(sources, UNIT), record.layoutSolid);
+  return solidOf(areaOf(sources, UNIT), sampleHeadKeys(sources).solid);
 }
 
 /**
- * The sample head as a thing to draw: the model's file, standing with the middle of its foot on the
- * middle of the foot of the layout's box, turned as the layout turns it. The model is in true metres
- * and the pose never scales it.
+ * The sample head as a thing to draw at a tier (by the tier's name; left out, the heaviest): the tier's
+ * file, standing with the middle of its foot on the middle of the foot of the layout's box, turned as the
+ * layout turns it. A tier changes how heavy the file is, never where the head stands. The model is in true
+ * metres and the pose never scales it.
  */
-export function sampleHead(sources: WalkSources): BuiltModel {
+export function sampleHead(sources: WalkSources, tier?: string): BuiltModel {
   const solid = sampleHeadSolid(sources);
   const [x, y, z] = solid.centre;
   const tall = solid.size?.[1];
-  if (tall === undefined) throw new Error(`src/scenes/${UNIT}/sample: "${solid.name}" of world/layout.json has no size.`);
+  if (tall === undefined) return fail(`"${solid.name}" of world/layout.json has no size.`);
   return {
     is: 'model',
     part: partOf(UNIT, solid.name),
     unit: UNIT,
     standIn: false,
-    file: record.file,
+    file: headRecord(sources, tier).file,
     pose: { p: [x, y - tall / 2, z], q: turnAboutY(solid.turn_y_deg ?? 0) },
   };
 }
