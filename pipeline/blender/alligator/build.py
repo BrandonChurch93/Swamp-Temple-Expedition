@@ -642,7 +642,10 @@ def build():
         else:
             k = (s - SC['oneCrestFrom01']) / (SC['to01'] - SC['oneCrestFrom01'])
             rows, wide, tall = [0.0], SC['oneCrestWide01'], lerp(SC['crestTall01'], SC['tipCrestTall01'], k) * TALL
-        for across in rows: scute(sh, s, across, step * SC['long01'], wide, tall, None, SC.get('crestPadUp01'))
+        # The crest's teeth are smaller and more than the plates of the back: crestPerStep of them stand in one step of the back's rows.
+        per = SC.get('crestPerStep', 1)
+        for j in range(per):
+            for across in rows: scute(sh, s + step * ((j + 0.5) / per - 0.5), across, step * SC['long01'] / per, wide, tall, None, SC.get('crestPadUp01'))
     jaw_piece(sh)
     teeth(sh)
     # The skeleton: the spine and the tail as one chain along the spine's line, from the nose to the tip of the tail; the lower jaw on the head; a leg of three bones on the bone of the spine at its shoulder or its hip.

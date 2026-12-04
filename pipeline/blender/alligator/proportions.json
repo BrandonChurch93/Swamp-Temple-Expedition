@@ -55,7 +55,7 @@
     "noseRound01": 0.06,
     "noseSmall01": 0.18,
     "tailTipTop01": 0.1,
-    "tailEase": 2.2,
+    "tailEase": 1.8,
     "thinnest01": 0.02,
     "under01": [
       [
@@ -216,6 +216,8 @@
     "wide01": 0.92,
     "tall01": 0.05,
     "crestTall01": 0.12,
+    "crestPerStep": 2,
+    "crestPerStepNote": "How many teeth of the tail's crest stand in one step of the back's rows: the sheet's crest is of many small teeth, smaller than the plates of the back. The build's starting number, by eye beside T-F.",
     "tipCrestTall01": 0.05,
     "sink01": 0.25,
     "ridgeFrontAt01": 0.15,
