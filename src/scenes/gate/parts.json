@@ -249,7 +249,7 @@
         ],
         "script": {
           "branch": "agent/scenes-near-bake",
-          "commit": "e0cdbef",
+          "commit": "c81932fe",
           "path": "pipeline/blender/gate/build.py"
         }
       }
@@ -313,7 +313,7 @@
         ],
         "script": {
           "branch": "agent/scenes-near-bake",
-          "commit": "e0cdbef",
+          "commit": "c81932fe",
           "path": "pipeline/blender/gate/build.py"
         }
       }

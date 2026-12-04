@@ -363,6 +363,25 @@
           "across01": [0.3, 0.58],
           "down01": [0.0, 0.4],
           "ragged01": 0.04
+        },
+        "lookLimbs": {
+          "note": "A TRIAL: thin bare limbs with moss at the top edge of the look picture's frame (the lead's note n2340, Dec 4, 2026, 3:55 AM MT, point 4). The picture has fine strands of moss hanging at its top, left and right of the temple, from thin limbs that reach in over the water. The bake of this unit (pipeline/blender/boardwalk/build.py on the bake branch) grows one such limb from the trunk of this unit that stands nearest ahead of the view's camera on each side of its line, and hangs moss only from the length of the limb that the camera sees; src/scenes/boardwalk/look-limbs.test.ts holds the built files to it. view: the view whose camera it is. moss: the name of the surface the moss wears, by which the test finds the built file that holds it. across01 and down01: the band of the frame, from 0 to 1 across and down, in which the limbs' seen lengths and their moss stand. ends01: where the end of the left limb and of the right limb stands across the frame. endDown01: how far under the frame's top edge an end stands. lengthM: how far an end stands from its trunk's bark, in metres. rootOverEndM: how much higher than its end a limb leaves the trunk. bowM and wanderM: how far it bows up and wanders aside on its way. radiusM: its radius at the trunk and at its end. mossFromOfLength: the share of its length from which moss may hang. clumpEveryM: the distance from one clump to the next. tresses: how many hang at a clump. mossLengthM: how long a tress is. endAboveWaterM: no tress ends lower than this over the water line. Working numbers of a trial, set by eye beside the look picture, unmarked. Added in Phase 3 by the builder of src/scenes/boardwalk/.",
+          "view": "boardwalk.look",
+          "moss": "hanging-moss",
+          "across01": [0.2, 0.8],
+          "down01": [0.0, 0.35],
+          "ends01": [0.37, 0.62],
+          "endDown01": 0.06,
+          "lengthM": 6.3,
+          "rootOverEndM": 0.0,
+          "bowM": 0.15,
+          "wanderM": 0.12,
+          "radiusM": [0.09, 0.02],
+          "mossFromOfLength": 0.45,
+          "clumpEveryM": [0.25, 0.5],
+          "tresses": [5, 9],
+          "mossLengthM": [0.5, 1.4],
+          "endAboveWaterM": 2.4
         }
       }
     },
@@ -609,6 +628,8 @@
       "pending": [],
       "build": {
         "note": "The gate's own numbers (src/scenes/gate/, src/scenes/area.ts). Each is the build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
+        "crownFromM": 7.4,
+        "crownFromNote": "The height of the world, in metres, from which the limbs of the roof tree's fork carry leaves (the key is named in the lead's note n2380 of Dec 4, 2026, 5:00 AM MT, point 1: the crown begins lower, leafy boughs on the fork's limbs from where the limbs part, and hanging moss from them). The build's starting number (addendum 005, rule 23): the bake of the gate prints that the limbs stand parted from 7.38 m (ROOF TREE FORK, limbsPartedFromM), and the layout's camera of boardwalk.look cuts the tree's axis at about 8.8 m, so what begins here shows under the top edge of that frame. The tree stays the layout's tree; no point of the layout is moved. The bake (pipeline/blender/gate/build.py on the bake branch) reads it; src/scenes/gate/crown.test.ts holds the built file to it.",
         "kinds": {
           "floors": [
             "floor"

@@ -78,8 +78,8 @@
    "materials": [
     "hanging-moss"
    ],
-   "triangles": 9832,
-   "bytes": 748852
+   "triangles": 9936,
+   "bytes": 756756
   },
   {
    "part": "boardwalk.lianas",
@@ -106,8 +106,8 @@
    "materials": [
     "swamp-trunk-bark"
    ],
-   "triangles": 36976,
-   "bytes": 2333128
+   "triangles": 37360,
+   "bytes": 2359624
   },
   {
    "part": "boardwalk.near-trunk-right-of-the-break",
@@ -115,8 +115,8 @@
    "materials": [
     "swamp-trunk-bark"
    ],
-   "triangles": 36400,
-   "bytes": 2297192
+   "triangles": 36784,
+   "bytes": 2323688
   },
   {
    "part": "boardwalk.reeds",
