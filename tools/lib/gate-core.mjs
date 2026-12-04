@@ -983,8 +983,8 @@ export function sheetLine(ctx) {
   const naming = ctx.list(ADDENDA).filter((f) => /\/\d+[^/]*\.md$/.test(f) && names(ctx.read(f) || '')).sort();
   const newer = naming.filter((f) => (when(f) ?? Infinity) > made);
   if (newer.length) {
-    // The lead's note n2000 of Dec 3, 2026, 8:03 PM MT, point 2(d): a sheet whose bytes an addendum does not change passes. No command of the build
-    // writes the sheet (its owner's script does), so the check reads what the sheet is made from, at the sheet's last commit and in the tree.
+    // The lead's note n2000 of Dec 3, 2026, 8:03 PM MT, point 2(d): a sheet whose bytes an addendum does not change passes. The check reads
+    // what the sheet is made from, at the sheet's last commit and in the tree (`npm run sheet -- --unit <unit>` makes a sheet again: note n2100).
     const since = sheetSourcesSince(ctx, { file, sheet, unit });
     const older = `${file} is older than ${newer.join(', ')}, which name${newer.length === 1 ? 's' : ''} the unit`;
     if (since.changed.length) return fail(`${older}, and since its last commit ${since.commit ?? '(not found)'} this has changed: ${since.changed.join('; ')}: the sheet is made again after any addendum that names the unit`);

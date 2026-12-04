@@ -35,6 +35,7 @@ export const configPaths: readonly string[] = [
   'walk.build.escapeWaterHeldBelowEyesM',
   'walk.build.wadeFullDepthM',
   'walk.build.stepRiseM',
+  'walk.build.freeWalkers',
   'walk.eyeHeightM',
   'walk.bodyWidthM',
   'walk.walkSpeedMps',

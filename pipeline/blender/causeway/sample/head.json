@@ -473,96 +473,96 @@
     [
      52,
      56,
-     0.065,
-     0.045,
+     0.04,
+     0.028,
      0.12
     ],
     [
      108,
      114,
-     0.05,
-     0.036,
+     0.031,
+     0.022,
      0.16
     ],
     [
      42,
      66,
-     0.042,
-     0.03,
+     0.026,
+     0.019,
      0.18
     ],
     [
      12,
      -24,
-     0.06,
-     0.04,
+     0.037,
+     0.025,
      0.14
     ],
     [
      -22,
      -44,
-     0.03,
-     0.02,
+     0.019,
+     0.012,
      0.2
     ],
     [
      -72,
      -84,
-     0.07,
-     0.05,
+     0.043,
+     0.031,
      0.15
     ],
     [
      -112,
      -128,
-     0.045,
-     0.032,
+     0.028,
+     0.02,
      0.18
     ],
     [
      92,
      104,
-     0.03,
-     0.022,
+     0.019,
+     0.014,
      0.18
     ],
     [
      124,
      132,
-     0.075,
-     0.05,
+     0.046,
+     0.031,
      0.14
     ],
     [
      176,
      158,
-     0.05,
-     0.036,
+     0.031,
+     0.022,
      0.16
     ],
     [
      -152,
      -168,
-     0.06,
-     0.04,
+     0.037,
+     0.025,
      0.2
     ],
     [
      -60,
      -100,
-     0.022,
-     0.012,
+     0.014,
+     0.011,
      0.3
     ],
     [
      150,
      142,
-     0.018,
+     0.011,
      0.011,
      0.25
     ]
    ],
-   "note": "Starting number, STATED from the sheet (a thick root down the temple between the eye and the ear, one slanting over the brow to the side of the nose, thin ones slanting over the cheek and the side, thick ones behind the ear). Each root: [where round the head it leaves the trunk in degrees from the front toward the head's left, where round the head it reaches the foot, its radius at the trunk in metres, its radius at the foot, how much it wanders]. The count is the length of the list. Since v65 the second root leaves the trunk 6 degrees further toward the ear: in v64 it left at the same 55 degrees as the first (the jitter) and the two fused into one broad strap down the temple (before: [[52, 56, 0.065, 0.045, 0.12], [60, 64, 0.05, 0.036, 0.16], [42, 66, 0.042, 0.03, 0.18], [12, -24, 0.06, 0.04, 0.14], [-22, -44, 0.03, 0.02, 0.2], [-72, -84, 0.07, 0.05, 0.15], [-112, -128, 0.045, 0.032, 0.18], [92, 104, 0.03, 0.022, 0.18], [124, 132, 0.075, 0.05, 0.14], [176, 158, 0.05, 0.036, 0.16], [-152, -168, 0.06, 0.04, 0.2], [-60, -100, 0.022, 0.012, 0.3], [150, 142, 0.018, 0.011, 0.25]]). Since v66 the second root runs down behind the ear, where the side was bare: beside the first it joined it under the band (v64 as one strap, v65 as a loop over the band with a knot under it), where the sheet has one thick root that forks at the cheek (before: [[52, 56, 0.065, 0.045, 0.12], [66, 70, 0.05, 0.036, 0.16], [42, 66, 0.042, 0.03, 0.18], [12, -24, 0.06, 0.04, 0.14], [-22, -44, 0.03, 0.02, 0.2], [-72, -84, 0.07, 0.05, 0.15], [-112, -128, 0.045, 0.032, 0.18], [92, 104, 0.03, 0.022, 0.18], [124, 132, 0.075, 0.05, 0.14], [176, 158, 0.05, 0.036, 0.16], [-152, -168, 0.06, 0.04, 0.2], [-60, -100, 0.022, 0.012, 0.3], [150, 142, 0.018, 0.011, 0.25]])."
+   "note": "Starting number, STATED from the sheet (a thick root down the temple between the eye and the ear, one slanting over the brow to the side of the nose, thin ones slanting over the cheek and the side, thick ones behind the ear). Each root: [where round the head it leaves the trunk in degrees from the front toward the head's left, where round the head it reaches the foot, its radius at the trunk in metres, its radius at the foot, how much it wanders]. The count is the length of the list. Since v65 the second root leaves the trunk 6 degrees further toward the ear: in v64 it left at the same 55 degrees as the first (the jitter) and the two fused into one broad strap down the temple (before: [[52, 56, 0.065, 0.045, 0.12], [60, 64, 0.05, 0.036, 0.16], [42, 66, 0.042, 0.03, 0.18], [12, -24, 0.06, 0.04, 0.14], [-22, -44, 0.03, 0.02, 0.2], [-72, -84, 0.07, 0.05, 0.15], [-112, -128, 0.045, 0.032, 0.18], [92, 104, 0.03, 0.022, 0.18], [124, 132, 0.075, 0.05, 0.14], [176, 158, 0.05, 0.036, 0.16], [-152, -168, 0.06, 0.04, 0.2], [-60, -100, 0.022, 0.012, 0.3], [150, 142, 0.018, 0.011, 0.25]]). Since v66 the second root runs down behind the ear, where the side was bare: beside the first it joined it under the band (v64 as one strap, v65 as a loop over the band with a knot under it), where the sheet has one thick root that forks at the cheek (before: [[52, 56, 0.065, 0.045, 0.12], [66, 70, 0.05, 0.036, 0.16], [42, 66, 0.042, 0.03, 0.18], [12, -24, 0.06, 0.04, 0.14], [-22, -44, 0.03, 0.02, 0.2], [-72, -84, 0.07, 0.05, 0.15], [-112, -128, 0.045, 0.032, 0.18], [92, 104, 0.03, 0.022, 0.18], [124, 132, 0.075, 0.05, 0.14], [176, 158, 0.05, 0.036, 0.16], [-152, -168, 0.06, 0.04, 0.2], [-60, -100, 0.022, 0.012, 0.3], [150, 142, 0.018, 0.011, 0.25]]). Since v72 every radius is 0.62 of what it was, none under the thinnest there was (0.011 m): from the candidate camera in the page the roots read as thick fingers beside the sheet and `S04`, where they are slender cords; MEASURED on the sheet by code (pale ridges that run on over rows, the stone's 1064 rows taken as the layout's height): middle 0.012 to 0.015 m across, nine in ten under 0.03 m, the widest 0.068 m, and the window sheet.rootWindow on the thick root is 0.08 m wide (before: [[52, 56, 0.065, 0.045, 0.12], [108, 114, 0.05, 0.036, 0.16], [42, 66, 0.042, 0.03, 0.18], [12, -24, 0.06, 0.04, 0.14], [-22, -44, 0.03, 0.02, 0.2], [-72, -84, 0.07, 0.05, 0.15], [-112, -128, 0.045, 0.032, 0.18], [92, 104, 0.03, 0.022, 0.18], [124, 132, 0.075, 0.05, 0.14], [176, 158, 0.05, 0.036, 0.16], [-152, -168, 0.06, 0.04, 0.2], [-60, -100, 0.022, 0.012, 0.3], [150, 142, 0.018, 0.011, 0.25]])."
   },
   "rootAngleJitterDeg": {
    "v": 5,
@@ -581,8 +581,8 @@
    "note": "Starting number. How far out of the skin a root's middle sits, as a part of its radius."
   },
   "rootLump": {
-   "v": 0.35,
-   "note": "Starting number. How much a root's thickness swells and thins along it, as a part of its radius (eased along the root)."
+   "v": 0.1,
+   "note": "Starting number. How much a root's thickness swells and thins along it, as a part of its radius (eased along the root). Since v72 0.1: the sheet's roots keep their width along their length; at 0.35 they read as knuckled fingers from the candidate camera (before: 0.35)."
   },
   "rootMoss": {
    "v": 0.15,
@@ -1076,10 +1076,10 @@
     0.55,
     18,
     52,
-    0.016,
+    0.011,
     1
    ],
-   "note": "Starting number. How the roots fork: the most forks of one root, between which shares of the way down the head, the child's share of the thickness, how far it parts round the head in degrees (least, most), the thinnest root in metres, and how deep forks of forks go. Since v65 no chance fork above the brow: in v64 one began at z 2.00 m, under the band's lower edge, and its joint stood there as a knuckle (the lead's point (c)) (before: [2, 0.15, 0.7, 0.55, 18, 52, 0.016, 1])."
+   "note": "Starting number. How the roots fork: the most forks of one root, between which shares of the way down the head, the child's share of the thickness, how far it parts round the head in degrees (least, most), the thinnest root in metres, and how deep forks of forks go. Since v65 no chance fork above the brow: in v64 one began at z 2.00 m, under the band's lower edge, and its joint stood there as a knuckle (the lead's point (c)) (before: [2, 0.15, 0.7, 0.55, 18, 52, 0.016, 1]). Since v72 the thinnest root is 0.011 m, the thinnest of the list `roots`, so that the slimmer roots fork as often as before (before: [2, 0.3, 0.7, 0.55, 18, 52, 0.016, 1])."
   },
   "rootForkAt": {
    "v": [
@@ -1478,38 +1478,38 @@
   "ferns": {
    "v": [
     [
-     54,
-     0.43,
-     7,
-     0.33,
-     14,
-     0.09
+     46,
+     0.355,
+     6,
+     0.27,
+     12,
+     0.07
     ],
     [
      70,
      0.53,
-     5,
-     0.22,
-     10,
-     0.065
+     4,
+     0.17,
+     9,
+     0.05
     ]
    ],
-   "note": "Starting number, STATED: read from the sheet by eye and held beside it. The ferns, a clump each: where round the head in degrees (as rootsOpen counts them: 0 the middle of the face, toward the left of the head), where up the head (a share of its height), how many fronds, the length of a frond in metres, the pairs of leaflets on a frond at the heaviest tier, the longest leaflet in metres. On T-G one clump hangs at the cheek beside the thick root and a smaller one above it toward the ear."
+   "note": "Starting number, STATED: read from the sheet by eye and held beside it. The ferns, a clump each: where round the head in degrees (as rootsOpen counts them: 0 the middle of the face, toward the left of the head), where up the head (a share of its height), how many fronds, the length of a frond in metres, the pairs of leaflets on a frond at the heaviest tier, the longest leaflet in metres. On T-G one clump hangs at the cheek beside the thick root and a smaller one above it toward the ear. Since v73 the clumps are the sheet's size, MEASURED on the sheet by code (its green pixels gathered in clusters, the stone's 1064 rows taken as the layout's height): the clump at the cheek 0.38 m wide and 0.32 m tall, the smaller one 0.27 m by 0.18 m; the model's of v72, MEASURED in its file: 0.47 m wide, 0.24 m tall and standing 0.31 m out of the skin, 0.30 m by 0.17 m the smaller one. A frond is about half a clump's width (before: [[54, 0.43, 7, 0.33, 14, 0.09], [70, 0.53, 5, 0.22, 10, 0.065]]). Since v74 the fronds are 0.27 m and 0.17 m and the clump at the cheek roots at 46 degrees, on the stone before the thick root, as on the sheet: v73's clumps, MEASURED in its file, were under the sheet's (0.31 m wide and 0.22 m tall; 0.27 m by 0.15 m), and at 54 degrees the clump rooted on the thick root down the temple and stood half behind it (before: [[54, 0.43, 6, 0.21, 12, 0.06], [70, 0.53, 4, 0.15, 9, 0.045]]). Since v76 the clump at the cheek begins lower (0.355 of the height; before: 0.43): MEASURED on the sheet by code, its clump spans 0.33 to 0.45 of the stone's height, and v75's, MEASURED in its file, 0.41 to 0.52."
   },
   "fernFanDeg": {
    "v": 80,
    "note": "Starting number. How far the fronds of a clump fan out to each side of straight up, in degrees."
   },
   "fernRise": {
-   "v": 1.5,
-   "note": "Starting number. How far a frond leans off the line straight out of the skin where it begins (0: straight out; 1: half way to lying along the skin)."
+   "v": 3.0,
+   "note": "Starting number. How far a frond leans off the line straight out of the skin where it begins (0: straight out; 1: half way to lying along the skin). Since v73 the fronds lie nearer the skin: from the candidate camera in the page the clump of v72 stood straight out of the cheek as a shelf, where the sheet's fronds fan out over the stone and lift their ends off it (before: 1.5)."
   },
   "fernDroop": {
    "v": [
-    1.1,
+    0.45,
     1.5
    ],
-   "note": "Starting number. How a frond hangs: how strongly its end is pulled down beside its first direction, and the power by which that grows along it."
+   "note": "Starting number. How a frond hangs: how strongly its end is pulled down beside its first direction, and the power by which that grows along it. Since v73 the fronds hang less, for the same reason as fernRise (before: [1.1, 1.5]). Since v74 0.45: the sheet's clump is nearly as tall as it is wide (before: [0.6, 1.5])."
   },
   "fernLeaflet": {
    "v": [
@@ -1554,8 +1554,8 @@
    "note": "Starting number. A count: the finer steps the line of a frond is found in, inside each length of its stem."
   },
   "fernBladeUp": {
-   "v": 0.3,
-   "note": "Starting number. How far the flat of a frond faces up (1) and how far out from the skin (0)."
+   "v": 0.15,
+   "note": "Starting number. How far the flat of a frond faces up (1) and how far out from the skin (0). Since v73 the flat of a frond faces more out of the skin, as the sheet's fronds show their flat to who stands before the cheek (before: 0.3)."
   },
   "fernFoot": {
    "v": [
@@ -1639,6 +1639,81 @@
   "viewLatticeStepM": {
    "v": 0.05,
    "note": "Starting number. How far apart, in metres, the places lie at which the candidate camera of the close view of the head is tried (src/scenes/causeway/sample/head-view.ts): a lattice over the ground the walker walks."
+  },
+  "rootsThin": {
+   "v": [
+    [
+     6,
+     16,
+     0.011,
+     0.011,
+     0.2
+    ],
+    [
+     26,
+     32,
+     0.013,
+     0.011,
+     0.25
+    ],
+    [
+     40,
+     24,
+     0.011,
+     0.011,
+     0.3
+    ],
+    [
+     60,
+     74,
+     0.014,
+     0.011,
+     0.25
+    ],
+    [
+     84,
+     70,
+     0.012,
+     0.011,
+     0.3
+    ],
+    [
+     100,
+     118,
+     0.013,
+     0.011,
+     0.25
+    ],
+    [
+     -4,
+     -14,
+     0.011,
+     0.011,
+     0.25
+    ],
+    [
+     -34,
+     -30,
+     0.013,
+     0.011,
+     0.25
+    ],
+    [
+     -52,
+     -66,
+     0.012,
+     0.011,
+     0.3
+    ],
+    [
+     -90,
+     -76,
+     0.012,
+     0.011,
+     0.3
+    ]
+   ],
+   "note": "Starting number, STATED from the sheet and from S04, held beside them (v75; the lead on v72, 8:44 PM MT, Dec 3: the roots on the face are few, where both pictures have many from the crown over brow, cheek and jaw). Thin roots, each as a root of the list `roots`: [where round the head it leaves the trunk in degrees from the front toward the left of the head, where round the head it reaches the foot, its radius at the trunk in metres, its radius at the foot, how much it wanders]. They are not held off what the others leave open (rootsOpen): the first three cross the face (one from the middle of the brow past the inner corner of the eye and beside the nose to the corner of the mouth, one over the outer part of the eye and down the cheek, one slanting from the temple over the cheek toward the mouth), three run down the side the walker passes, four down the other side of the face. They are laid after every other root and its forks, so that those lie as they lay without these. The count is the length of the list."
   }
  },
  "sheet": {
