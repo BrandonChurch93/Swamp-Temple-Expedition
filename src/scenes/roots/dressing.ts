@@ -15,8 +15,10 @@
 // surface the look does not hold yet waits the same way (the lead's note of Dec 4, 2026, 5:01 AM MT, point 2: the
 // pale mushrooms and the surface `pale-fungus`): the script holds its file out of the set (no file may lie under
 // public/models/ with a material the look does not dress), the bake's table names the part under `held` and says
-// in its dressing row which surface it waits for, its row in `parts.json` reads a stand-in's, and the page draws
-// nothing of it, for dressing has no stand-in.
+// in its dressing row which surface it waits for, it has no row in `parts.json` until the page draws it (the lead's
+// note of Dec 4, 2026, 5:47 AM MT, point 1), and the page draws nothing of it, for dressing has no stand-in.
+// The murals' paint shows the order of the rings (kit/02-SUBJECT.md, line 100). That order is the walk's: the bake
+// read it from the walk's table and its table says what it painted; `orderFaults` holds the two together.
 import { NO_TURN, type BuiltModel, type DrawList, type DrawThing } from '../../core/draw.ts';
 import type { WalkSources } from '../../walk/sources.ts';
 import { buildOf, type UnitBuild } from '../area.ts';
@@ -57,8 +59,43 @@ export const handedInBy = (list: { parts: readonly { id: string; madeOf: { files
 /** The made files that the page draws: the rows of the bake's table that this folder's `parts.json` hands in. */
 export const handedIn: Made[] = handedInBy(rows);
 
-/** The dressing as parts of the unit's own: no things of the layout, shapes of the place made under "The places". */
-export const dressing: OwnPart[] = bake.dressing.map((d) => ({ part: d.part, name: d.name, method: METHOD.place }));
+/**
+ * The dressing as parts of the unit's own: no things of the layout, shapes of the place made under "The places".
+ * A part that waits for a surface of the look and is not handed in is none yet: the page draws nothing of it, and
+ * no row is written before the page draws its part.
+ */
+export const dressing: OwnPart[] = bake.dressing.filter((d) => d.waitsFor === undefined || handedIn.some((m) => m.part === d.part)).map((d) => ({ part: d.part, name: d.name, method: METHOD.place }));
+
+/** One ring's sign on the murals as the bake painted it: the layout's name of the ring, its turn, and the dots that count it. */
+export interface RingSign { ring: string; turn: number; dots: number }
+
+/** What the bake's table says of the murals' paint: the surface it wears, the rings in the order painted, and each ring's sign. */
+export interface MuralPaint { surface: string; order: string[]; signs: RingSign[] }
+
+/** The murals' paint as the bake's table has it, or nothing where the bake made none. */
+export function muralPaint(of: unknown = table): MuralPaint | undefined {
+  const paint = (of as { stone?: { murals?: { paint?: Partial<MuralPaint> | string } } }).stone?.murals?.paint;
+  return typeof paint === 'object' && Array.isArray(paint.order) && Array.isArray(paint.signs) && typeof paint.surface === 'string' ? { surface: paint.surface, order: paint.order, signs: paint.signs } : undefined;
+}
+
+/**
+ * What is wrong between the order of the rings as the walk pulls them (the names of the layout's rings, first
+ * pulled first: `ringsOf` of the flooded room's system) and the order the murals' paint shows: no fault where the
+ * paint shows each ring of the walk once, in the walk's order, its sign counting its turn in dots. The walk's
+ * order is written in no file of this folder; where the walk changes it, this names the bake to be run again.
+ */
+export function orderFaults(walks: readonly string[], paint: MuralPaint | null = muralPaint() ?? null, made: readonly Made[] = bake.parts): string[] {
+  if (!paint) return ['the murals: the bake painted no order of the rings'];
+  const faults: string[] = [];
+  if (!made.some((m) => m.materials.includes(paint.surface))) faults.push(`the murals: no made file of the set wears the paint's surface \"${paint.surface}\"`);
+  if (paint.order.length !== walks.length || paint.order.some((name, i) => name !== walks[i])) faults.push(`the murals show the rings as ${paint.order.join('; ')}, and the walk pulls them as ${walks.join('; ')}: the bake is to be run again`);
+  if (paint.signs.length !== paint.order.length) faults.push(`the murals: ${paint.signs.length} signs for ${paint.order.length} rings`);
+  paint.signs.forEach((s, i) => {
+    if (s.ring !== paint.order[i] || s.turn !== i + 1) faults.push(`the murals: the sign of ${s.ring} stands for turn ${s.turn} where the order has ${paint.order[i]} at turn ${i + 1}`);
+    if (s.dots !== s.turn) faults.push(`the murals: the sign of ${s.ring} counts ${s.dots} dots at turn ${s.turn}`);
+  });
+  return faults;
+}
 
 /** The folder a table lies in, from the root of the repo: the files a table names lie beside it. */
 const folderOf = (tablePath: string): string => tablePath.slice(0, tablePath.lastIndexOf('/'));

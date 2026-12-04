@@ -14,7 +14,8 @@ import { readWalkSources } from '../../walk/sources-node.ts';
 import { makeWorld } from '../../walk/state.ts';
 import { areaOf, boundsOf, partId, slotAt, statesOf, thingsOf } from '../logrun/blockout.ts';
 import { KIND } from '../logrun/words.ts';
-import { bake, clearOf, dressing, dressingFaults, handedIn, handedInBy, madeFaults, ON_FLOOR_M, type Dressed, type Made } from './dressing.ts';
+import { ringsOf } from '../flooded/system.ts';
+import { bake, clearOf, dressing, dressingFaults, handedIn, handedInBy, madeFaults, muralPaint, ON_FLOOR_M, orderFaults, type Dressed, type Made } from './dressing.ts';
 import { drawing } from './draw.ts';
 import { mechanism, system, UNIT } from './system.ts';
 
@@ -194,6 +195,24 @@ describe('the dressing of the hall of roots', () => {
       expect(named(faultsOf(withOne({ ...d, groups: [] })), 'has none'), d.part).toBe(true);
     }
   });
+  it('shows on the murals the order of the rings as the walk pulls them: each ring of the walk once, in its turn, its sign counting that turn; another order, a ring left out, a sign that miscounts and a paint no file wears are caught', () => {
+    // The lead's note of Dec 4, 2026, 5:47 AM MT, point 4: the order the paint shows is the walk's own, read by code.
+    const walks = ringsOf(sources, world.table).map((r) => r.part.name);
+    const paint = muralPaint()!;
+    expect(walks.length).toBeGreaterThan(1);
+    expect(orderFaults(walks)).toEqual([]);
+    expect(new Set(paint.order).size).toBe(paint.order.length);
+    // The broken copies: the walk pulls the rings another way round; the paint shows two of them the other way round;
+    // one ring is not painted; a sign counts a dot too many; the bake painted none; no file wears the paint.
+    const swapped = [paint.order[1], paint.order[0], ...paint.order.slice(2)];
+    expect(orderFaults([...walks].reverse()).some((fault) => fault.includes('the bake is to be run again'))).toBe(true);
+    expect(orderFaults(walks, { ...paint, order: swapped }).some((fault) => fault.includes('the bake is to be run again'))).toBe(true);
+    expect(orderFaults(walks, { ...paint, order: paint.order.slice(1), signs: paint.signs.slice(1) })).not.toEqual([]);
+    expect(orderFaults(walks, { ...paint, signs: paint.signs.map((s, i) => (i === 0 ? { ...s, dots: s.dots + 1 } : s)) }).some((fault) => fault.includes('dots'))).toBe(true);
+    expect(orderFaults(walks, muralPaint({ stone: { murals: { paint: 'not made' } } }) ?? null)).toEqual(['the murals: the bake painted no order of the rings']);
+    expect(orderFaults(walks, paint, bake.parts.map((m) => ({ ...m, materials: m.materials.filter((name) => name !== paint.surface) }))).some((fault) => fault.includes('wears'))).toBe(true);
+  });
+
   it('is no solid, no floor and nothing a hand reaches: nothing of the walk is named for it, at rest or at any state, and it is drawn the same at every state', () => {
     const named = (id: string): boolean => dressing.some((d) => id === d.part || id === d.name);
     expect(world.ground.solids.filter((s: { id: string }) => named(s.id))).toEqual([]);

@@ -189,11 +189,12 @@
    "part": "roots.murals-on-the-right-wall",
    "file": "murals-on-the-right-wall.glb",
    "materials": [
+    "mural-paint",
     "ripple-ring-carved-stone"
    ],
-   "triangles": 4042,
-   "bytes": 160428,
-   "sha256": "5435a1ce0507cf42e776a4ca46aa8bf968131bc152d3f1c4404629ba3f9e2c91"
+   "triangles": 5498,
+   "bytes": 432760,
+   "sha256": "379a026c1760880d7ceaa64a3d242da5223929d786e8d6712e37534958965e46"
   },
   {
    "part": "roots.right-wall-lower",
@@ -473,7 +474,7 @@
   }
  ],
  "maps": {},
- "triangles": 154731,
+ "triangles": 156187,
  "dressing": [
   {
    "part": "roots.strands-down-the-left-wall",
@@ -824,7 +825,47 @@
   },
   "murals": {
    "stones": 3,
-   "paint": "not made: no surface in the look file for \"Mural paint, red and white on stone\""
+   "paint": {
+    "surface": "mural-paint",
+    "triangles": 1456,
+    "order": [
+     "Ring under the surface",
+     "Ring, right wall far head (half in the water)",
+     "Ring, back wall right head",
+     "Ring, back wall left head"
+    ],
+    "waterLineUpM": 0.0454,
+    "signs": [
+     {
+      "ring": "Ring under the surface",
+      "turn": 1,
+      "dots": 1,
+      "rightM": -0.0011,
+      "upM": -0.18
+     },
+     {
+      "ring": "Ring, right wall far head (half in the water)",
+      "turn": 2,
+      "dots": 2,
+      "rightM": 0.3,
+      "upM": 0.0454
+     },
+     {
+      "ring": "Ring, back wall right head",
+      "turn": 3,
+      "dots": 3,
+      "rightM": 0.2118,
+      "upM": 0.18
+     },
+     {
+      "ring": "Ring, back wall left head",
+      "turn": 4,
+      "dots": 4,
+      "rightM": -0.3,
+      "upM": 0.18
+     }
+    ]
+   }
   },
   "farEnd": {
    "archStones": 11,

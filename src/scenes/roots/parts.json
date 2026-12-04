@@ -547,7 +547,7 @@
         ],
         "script": {
           "branch": "agent/scenes-far-bake",
-          "commit": "aedaf530",
+          "commit": "5c441459",
           "path": "pipeline/blender/roots/build.py"
         }
       }
@@ -890,18 +890,6 @@
           "commit": "2dc7ab22",
           "path": "pipeline/blender/roots/build.py"
         }
-      }
-    },
-    {
-      "id": "roots.pale-mushrooms-at-the-foot-of-the-roots",
-      "name": "Pale mushrooms at the foot of the roots",
-      "method": "The places",
-      "state": "stand-in",
-      "madeOf": {
-        "by": "stand-in",
-        "files": [
-          "src/scenes/roots/draw.ts"
-        ]
       }
     }
   ]
