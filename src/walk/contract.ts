@@ -189,7 +189,7 @@ export interface WalkerPart {
   headUnder?: true;
 }
 
-/** The slots of the systems, by their names. The folder that owns a system declares the type of its slot. */
+/** The slots of the systems, by their names. The folder that owns a system declares the type of its slot. One more is the walk's own (./marks.ts, WALKER_SLOT): the walker's mark on the water, there only at a tick that has one. */
 export interface Slots { [system: string]: unknown }
 
 /** The one state. Plain data: it can be copied, compared and written down. */
