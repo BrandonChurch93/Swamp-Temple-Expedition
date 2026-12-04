@@ -211,6 +211,42 @@ function lastLook(p: Performer): { at: Vec3; seconds: number } | null {
   return best === null ? null : { at: [best[0], best[1] - sinkingOf(p.world).settledM, best[2]], seconds: stop.stop_s ?? 0 };
 }
 
+/** A row of a mechanism as far as this reads it: the acts that set it off, its cues, and the walk's mark that its cues come later (src/walk/types.ts, `cuesLater`, where the table has it). */
+export interface LaterRow { setOffBy: string[]; cues?: string[]; cuesLater?: true }
+
+/**
+ * The cues that are still owed: those of the mechanisms an act of the play has set off whose change comes after
+ * the act, at a moment of the world's, so that the unit's own system gives them when it happens (the wave that is
+ * born as the boat leaves, reaches the boat, and has passed it), and that no tick of the play has given yet. A table
+ * that marks no such row owes none.
+ */
+export function owedLater(rows: readonly LaterRow[], events: readonly ({ kind: 'cue'; cue: string } | { kind: 'table'; act?: string } | { kind: 'setBack' | 'touch' | 'refused' })[]): string[] {
+  const played = new Set<string>();
+  const given = new Set<string>();
+  for (const e of events) {
+    if (e.kind === 'table' && e.act !== undefined) played.add(e.act);
+    if (e.kind === 'cue') given.add(e.cue);
+  }
+  return rows.filter((row) => row.cuesLater === true && row.setOffBy.some((act) => played.has(act))).flatMap((row) => row.cues ?? []).filter((cue) => !given.has(cue));
+}
+
+/**
+ * He rides on, his look held where it is, past the front of the wave: for as long as a cue of the route is still
+ * owed by the world (`owedLater`) and the boat under his feet still carries him. It ends at the tick the last of
+ * them is given, or where the boat has come to rest. The lead's note of Dec 3, 2026, 4:21 PM MT, point 8: "the
+ * take then runs on past the front".
+ */
+function ridesOn(p: Performer): void {
+  const rows = p.world.table.areas.flatMap((a) => a.mechanisms as LaterRow[]);
+  let floor = aboard(p);
+  while (floor !== null && owedLater(rows, p.events).length > 0) {
+    p.wait(p.dt);
+    const now = aboard(p);
+    if (now === null || (now.centre[0] === floor.centre[0] && now.centre[2] === floor.centre[2])) break;
+    floor = now;
+  }
+}
+
 /** What the acts share: the performer, the way, and the table's walker as the route so far leaves him. */
 interface Ctx { p: Performer; r: Route; want: Walker; pace?: () => void; after?: Input }
 
@@ -1292,9 +1328,10 @@ export function wholeRoute(p: Performer): Told {
     if (p.setBacks > 0) { stoppedAt = nameOf(act); why = `a set-back took the walker (tick ${p.state.tick})`; break; }
   }
   halt(p);
-  // The last look back lasts the stop's seconds while the boat carries him on; the take ends with it.
+  // The last look back lasts the stop's seconds while the boat carries him on; then he rides on, looking back, until
+  // the world has given every cue it owes the route (the wave has passed the boat) or the boat rests. The take ends there.
   const back = stoppedAt === null && aboard(p) !== null ? lastLook(p) : null;
-  if (back) { p.gaze = back.at; p.wait(back.seconds); }
+  if (back) { p.gaze = back.at; p.wait(back.seconds); ridesOn(p); }
   else { if (stoppedAt === null) lookAround(p, 2); p.wait(1); }
   // A whole take ends on an even count of ticks: where it would be odd, he holds still one tick more.
   if (p.inputs.length % 2 !== 0) p.wait(p.dt);

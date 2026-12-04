@@ -25,7 +25,7 @@ import { clearOf } from './performer.ts';
 import { skinRowsOf, worldOf } from './perform-node.ts';
 import { perform, type Performed } from './take.ts';
 import { framed, inFrame, viewWatch } from './view.ts';
-import { stopNearM } from './whole.ts';
+import { owedLater, stopNearM, type LaterRow } from './whole.ts';
 
 const root = resolve(import.meta.dirname, '..', '..');
 const world = worldOf(root);
@@ -52,7 +52,9 @@ const inGap = { ticks: 0, mostOffM: 0 };
 const gapBefore = gapPoint(world.sources, world.sources.config.walk.bodyWidthM);
 const toGap = { ticks: 0, mostOffM: 0, came: false, side: 0 };
 /** On the boat as it is carried off: the ticks he is on its floor, how far from its middle he stands at the last, and the ticks his inputs ask a step after he has come to stand there. */
-const onBoat = { ticks: 0, lastOffM: Infinity, stood: false, stepsAfter: 0 };
+const onBoat = { ticks: 0, lastOffM: Infinity, stood: false, stepsAfter: 0, at: null as number[] | null, movedM: Infinity };
+/** The rows of the table's mechanisms whose cues the walk leaves to the unit's own system, given when the change comes (src/walk/types.ts, `cuesLater`): none where the table marks none. */
+const laterRows = world.table.areas.flatMap((a) => a.mechanisms as LaterRow[]).filter((row) => row.cuesLater === true);
 /**
  * The stops the layout gives the walker on the way in (`stop_s` at a point of an area's path, every area of the
  * table but its last, which is the way out), each with the ticks his feet stand by its point while the table
@@ -125,6 +127,8 @@ beforeAll(() => {
       const floor = movingOf(world, state).flatMap((m) => m.moving.floors).find((f) => inside(f.shape, state.walker.feet[0], state.walker.feet[2]));
       if (floor) {
         onBoat.ticks += 1;
+        onBoat.movedM = onBoat.at === null ? Infinity : Math.hypot(floor.shape.centre[0] - onBoat.at[0], floor.shape.centre[2] - onBoat.at[1]);
+        onBoat.at = [floor.shape.centre[0], floor.shape.centre[2]];
         onBoat.lastOffM = Math.hypot(state.walker.feet[0] - floor.shape.centre[0], state.walker.feet[2] - floor.shape.centre[2]);
         const steps = inputs.move.forward !== 0 || inputs.move.right !== 0;
         if (onBoat.stood && steps) onBoat.stepsAfter += 1;
@@ -318,9 +322,40 @@ describe('the first whole take', () => {
     expect(onBoat.lastOffM).toBeLessThanOrEqual(n.arriveWithinM);
   });
 
+  it.skipIf(laterRows.length === 0)('rides on past the front: the take does not end while the world still owes the route a cue that its own system gives when the change comes (the wave born, at the boat, and past it), unless the boat under him has come to rest', () => {
+    const owed = owedLater(laterRows, run.played.events);
+    console.info(`the whole take: at its end the world still owes ${owed.length === 0 ? 'no cue' : `the cues ${owed.join(', ')}`} of the ${laterRows.flatMap((row) => row.cues ?? []).length} it gives later; the boat moved ${onBoat.movedM.toFixed(4)} m in the last tick he stood on it.`);
+    expect(run.told?.endedIn).toBe(world.table.last);
+    expect(onBoat.movedM === 0 ? [] : owed).toEqual([]);
+  });
+
   it('presses against nothing: the walk never holds his feet back, in one go, by more than performer.build.passWithinM of the way his inputs ask', () => {
     console.info(`the whole take: held back by ${watch.measures.mostHeldBackM.toFixed(3)} m at the most, in one go.`);
     expect(watch.measures.mostHeldBackM).toBeLessThanOrEqual(n.passWithinM);
+  });
+});
+
+describe('the cues the world still owes the route', () => {
+  const rows: LaterRow[] = [
+    { setOffBy: ['made-up:board'], cues: ['L1'], cuesLater: true },
+    { setOffBy: ['made-up:board'], cues: ['L2', 'L3'], cuesLater: true },
+    { setOffBy: ['made-up:board'], cues: ['N1'] },
+    { setOffBy: ['made-up:other'], cues: ['L4'], cuesLater: true },
+  ];
+  const act = (id: string) => ({ kind: 'table' as const, act: id });
+  const cue = (id: string) => ({ kind: 'cue' as const, cue: id });
+
+  it('owes nothing before the act that sets a row off, and nothing for a row whose cues come at the act', () => {
+    expect(owedLater(rows, [])).toEqual([]);
+    expect(owedLater(rows, [cue('N1')])).toEqual([]);
+    expect(owedLater([rows[2]], [act('made-up:board')])).toEqual([]);
+  });
+
+  it('owes, from the act on, each cue that is given later and has not come, and none that has', () => {
+    expect(owedLater(rows, [act('made-up:board')])).toEqual(['L1', 'L2', 'L3']);
+    expect(owedLater(rows, [act('made-up:board'), cue('L2'), { kind: 'touch' }])).toEqual(['L1', 'L3']);
+    expect(owedLater(rows, [act('made-up:board'), cue('L1'), cue('L2'), cue('L3')])).toEqual([]);
+    expect(owedLater(rows, [act('made-up:board'), act('made-up:other'), cue('L1'), cue('L2'), cue('L3')])).toEqual(['L4']);
   });
 });
 
