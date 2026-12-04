@@ -38,8 +38,12 @@ export interface WorldSeam<S = unknown, I = unknown> {
   still(state: S): I;
   /** An input of a list, as it was written down, read as the inputs of a tick. Throws, in words, on one that is none. */
   read(written: Record<string, unknown>, state: S): I;
-  /** What stands in the world with this state: the things of every folder, the walker's eyes, and what the views show. */
-  picture(state: S): WorldPicture;
+  /**
+   * What stands in the world with this state: the things of every folder, the walker's eyes, and what the views show.
+   * With `leave.hands` nothing of the hands' folder is in the list, and the picture names what was left out
+   * (`handsLeftOut`): the stills of the look sample (kit/04-LOOK.md, 4. The lens and camera).
+   */
+  picture(state: S, leave?: { hands?: boolean }): WorldPicture;
   /** The state as plain data, for state(). */
   plain(state: S): Record<string, unknown>;
 }
@@ -75,6 +79,14 @@ const RIG_FOLDER = /^\.\.\/creatures\//;
  */
 export function gatherRigSlots(files: Record<string, { drawing?: FolderDrawing }> = found): string[] {
   return Object.keys(files).sort().filter((path) => RIG_FOLDER.test(path)).flatMap((path) => (typeof files[path].drawing?.slot === 'string' ? [files[path].drawing!.slot] : []));
+}
+
+/** Where the drawing of the walker's hands and tools lies. */
+const HANDS_FOLDER = /^\.\.\/hands\//;
+
+/** The slots of the walker's hands and tools: those whose `draw.ts` lies in the hands' folder, told by its place. */
+export function gatherHandsSlots(files: Record<string, { drawing?: FolderDrawing }> = found): string[] {
+  return Object.keys(files).sort().filter((path) => HANDS_FOLDER.test(path)).flatMap((path) => (typeof files[path].drawing?.slot === 'string' ? [files[path].drawing!.slot] : []));
 }
 
 /** Every folder's drawing, in the order of their paths, which is the same on every machine. */

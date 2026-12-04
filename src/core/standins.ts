@@ -82,6 +82,11 @@ export interface WorldPicture {
   tick?: number;
   /** The light at this tick, by group, where the look hands it in (./draw.ts, WorldLook): the built models stand under it. */
   lights?: Lights;
+  /**
+   * Where the list was made without the walker's hands and tools (a still of the look sample): the parts of the
+   * hands' folder that are not in `things`, and how many of its lines of words.
+   */
+  handsLeftOut?: { parts: readonly string[]; words: number };
 }
 
 // The colours of the diagnostic views. They are marks, no setting of the world and no part of the look:
