@@ -12,6 +12,40 @@ import { areaOf, buildOf, partOf, pointAt, stairsOf, type UnitBuild } from '../a
 import { builtModels, modelsFolder, type ModelTable } from '../boardwalk/models.ts';
 import { ownParts, stairPart, stillStandIns } from '../standins.ts';
 import { UNIT } from './system.ts';
+import { MAPS_BY_FILE, sheetsOf } from '../../world/maps.ts';
+
+/** The table of the folder as this file reads it: the sheets of the folder by material, and the rows for one file alone. */
+type SheetRow = { colour?: string | null; normal?: string | null; height?: string | null };
+type FolderTable = ModelTable & { [MAPS_BY_FILE]?: Record<string, Record<string, SheetRow>> };
+
+/**
+ * What is wrong with the rows a folder's table holds for the files of this unit alone: a row for a file this unit's
+ * table does not name, or for a material that file does not wear or the folder has no sheets for; a colour sheet
+ * that is not in the folder or is the folder's own; a relief that is not the folder's own for that material; and a
+ * file of this unit that wears a material some row names and has no row for it.
+ */
+function ownSheetFaults(folder: FolderTable, parts: ModelTable['parts'], there: (name: string) => boolean): string[] {
+  const out: string[] = []; const byFile = folder[MAPS_BY_FILE] ?? {}; const named = new Set<string>();
+  for (const [file, row] of Object.entries(byFile)) {
+    const part = parts.find((p) => p.file === file);
+    if (part === undefined) { out.push(`${file}: no file of this unit's table`); continue; }
+    for (const [material, sheets] of Object.entries(row)) {
+      named.add(material);
+      const common = folder.maps[material];
+      if (!part.materials.includes(material)) out.push(`${file}: does not wear ${material}`);
+      if (common === undefined) { out.push(`${file}: the folder has no sheets for ${material}`); continue; }
+      if (typeof sheets.colour !== 'string' || !there(sheets.colour)) out.push(`${file}: the colour sheet ${String(sheets.colour)} of ${material} is not in the folder`);
+      if (sheets.colour === common.colour) out.push(`${file}: the colour sheet of ${material} is the folder's own`);
+      if (sheets.normal !== common.normal || sheets.height !== common.height) out.push(`${file}: the relief of ${material} is not the folder's own`);
+    }
+  }
+  for (const part of parts) {
+    for (const material of part.materials) {
+      if (named.has(material) && byFile[part.file]?.[material] === undefined) out.push(`${part.file}: wears ${material} and has no row for it`);
+    }
+  }
+  return out;
+}
 
 const json = <T>(...path: string[]): T => JSON.parse(readFileSync(resolve(ROOT, ...path), 'utf8')) as T;
 const config = json<{ repo: { hostedFileMaxMb: number }; units: Record<string, { build?: { models?: string } } | string> }>('config', 'showcase.json');
@@ -192,5 +226,37 @@ describe('the built way down off the broken end', () => {
       const pushed = footOf(Float32Array.from(points, (v, i) => (i % 3 === 0 ? v + (solid.size ?? [])[0] : v)), solid, eyeHeightM);
       expect(pushed.middleOff, 'the copy pushed aside').toBeGreaterThan(0);
     }
+  });
+
+  it('names for its own files a colour sheet in the place of the folder\'s, with the folder\'s own relief, and a copy with a row lost, a sheet that is not there or another relief is found', () => {
+    // The lead's note n2480 (Dec 4, 2026, 1:21 PM MT), point 4: the bark of the crossing's trunks read orange in the frame. Their files wear a colour
+    // sheet of their own, named in the table of the folder under each file's name (`mapsByFile`, src/world/maps.ts); the material keeps its name.
+    const beside = Object.values(config.units).flatMap((unit) => (typeof unit === 'object' && unit.build?.models && unit.build.models !== tablePath && modelsFolder(unit.build.models) === modelsFolder(tablePath) ? [unit.build.models] : []));
+    const folder = json<FolderTable>(beside[0]);
+    const there = (name: string): boolean => existsSync(resolve(ROOT, modelsFolder(tablePath), name));
+    expect(ownSheetFaults(folder, table.parts, there)).toEqual([]);
+    const rows = Object.entries(folder[MAPS_BY_FILE] ?? {});
+    expect(rows.length).toBeGreaterThan(0);
+    for (const [file, row] of rows) {
+      for (const material of Object.keys(row)) {
+        const own = sheetsOf(folder, material, file); const common = sheetsOf(folder, material);
+        expect(own?.colour, file).not.toBe(common?.colour);
+        expect([own?.normal, own?.height], file).toEqual([common?.normal, common?.height]);
+        expect(statSync(resolve(ROOT, modelsFolder(tablePath), own?.colour ?? '')).size, file).toBeLessThanOrEqual(config.repo.hostedFileMaxMb * 1024 * 1024);
+      }
+    }
+    // The broken copies: one file's row lost, a colour sheet that is not in the folder, the folder's own colour again, a relief of another name.
+    const copy = (): FolderTable => JSON.parse(JSON.stringify(folder)) as FolderTable;
+    const [file, row] = rows[0]; const material = Object.keys(row)[0];
+    const lost = copy(); delete lost[MAPS_BY_FILE]![file];
+    expect(ownSheetFaults(lost, table.parts, there)).not.toEqual([]);
+    const missing = copy(); missing[MAPS_BY_FILE]![file][material].colour = `no-sheet-of-${material}.colour.png`;
+    expect(ownSheetFaults(missing, table.parts, there)).not.toEqual([]);
+    const same = copy(); same[MAPS_BY_FILE]![file][material].colour = folder.maps[material].colour;
+    expect(ownSheetFaults(same, table.parts, there)).not.toEqual([]);
+    const relief = copy(); relief[MAPS_BY_FILE]![file][material].normal = missing[MAPS_BY_FILE]![file][material].colour;
+    expect(ownSheetFaults(relief, table.parts, there)).not.toEqual([]);
+    const stray = copy(); stray[MAPS_BY_FILE]!['no-file-of-the-table.glb'] = row;
+    expect(ownSheetFaults(stray, table.parts, there)).not.toEqual([]);
   });
 });

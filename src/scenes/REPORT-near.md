@@ -2,6 +2,42 @@
 
 Written Dec 4, 2026, 10:51 AM MT (clock). The lead reads here what its step rests on (the lead's note n2441, point 3). Newest landing first.
 
+## agent/scenes-near-crossing: take 65, the limbs less straight and the bark less orange (n2480 point 4), a trial
+
+Written 2:07 PM MT (clock). Bake take 65, script at `f2182e8d` on `agent/scenes-near-bake`. Laid over b78fdff1 (d1c174ef, green, with main f18f7f26 merged).
+
+MEASURED
+- The six trunks alone changed, and one colour sheet is new; every other file of the folder keeps its bytes.
+- The trunk behind the platform: 26,012 triangles, 1,699,136 bytes (take 64: 23,912; half of take 60 is 27,456). The other five, each lighter: 18,240; 17,640; 21,368; 23,800; 19,460 triangles.
+- The colour sheet of the bark of these six files, `public/models/boardwalk/swamp-trunk-bark-grey.colour.png`: median 82, 80, 79 of 255; the folder's own sheet has 124, 95, 81. 7,442,762 bytes.
+- In the view `causeway.head`, film tier, by code from a flat-colour frame that was never opened, take 64 then take 65: the limbs alone, median 62, 28, 11 then 34, 21, 11 (55,579 points of the picture); the trunk alone 67, 33, 15 then 41, 28, 15; its brightest twentieth 187, 116, 62 then 151, 106, 65. Red over green of the limbs: 2.2 then 1.6; the whole frame of take 64 had 1.2.
+- New test in `src/scenes/crossing/models.test.ts`: the rows the folder's table holds for this unit's files alone (a file of the table, a material it wears, a colour sheet that lies in the folder and is not the folder's own, the folder's own relief, no file that wears the material left without a row); five broken copies are each found. The file: 5 passed; `npx tsc --noEmit -p .` 0.
+
+STATED
+- Shape: the limb's line wanders between its crooks; a branch has one or two crooks of its own and sinks past each; two to four twigs leave each limb and two or three each branch; more moss gathers on a limb (the red of the vertex colour; the look lays the moss). Working keys `trunksOfOtherUnitsBuild.trunk.limbShape`: `wander`, `forkCrooks`, `twigs`, `moss`. The crooks and the forks are those of take 64 (the new draws come from a second stream).
+- Colour: where a colour sheet lies, the look's own colour for that material is not used (`src/world/maps.ts`), so the orange was my sheet under the warm light. The six files of the crossing wear a sheet with a tenth of the colour and 0.8 of the brightness, made by `pipeline/generated/boardwalk/sheets.py` (`tone`) from the same generated picture; no picture was generated; no key of the look and no key of `config/showcase.json` is touched. `public/models/boardwalk/models.json` names it under each file (`mapsByFile`).
+- MY CALL, for the lead to rule: the sheet lies on the crossing's six trunks alone, so no picture of a landed batch changes. The trunks of the boardwalk keep the red-brown sheet and will read more orange than these beside them.
+
+UNKNOWN
+- The cost of one more sheet of 2048 by 2048 on a graphics card.
+- Whether the right trunks of the crossing stand in the frame of `crossing.test`: not looked into.
+
+PICTURES (copies in `out/work/near/mail/`, unmarked, film tier)
+1. `crossing-test-limbs-and-bark-take65-film-target-and-trial.jpg`, the view `crossing.test` beside its target S03.
+   - Seen: at the left edge the fluted trunk, dark brown with a little orange on its lit ridges; from it a dark limb with forks and twigs; one thin dark limb with twigs across the top right; platform, steps and heads still grey blocks.
+   - Differs from the target: its trunks stand at both sides, grey-brown, hung with long moss, and no bare limb crosses the top; ours is one trunk at the left, its limbs bare of moss, and orange stays where the sun strikes it.
+   - Mend next: moss tresses on the limbs; the orange of the lit ridges is the light's (look_builder's row); the right trunks' place in the frame.
+2. `crossing-test-limbs-and-bark-take64-and-take65-film.jpg`: the same view, left take 64, right take 65.
+   - Seen: the trunk went from bright orange-red to dark brown; the limbs from orange spars to dark, bent limbs with twigs.
+   - Differs: nothing else in the frame changed.
+   - Mend next: as picture 1.
+3. `causeway-head-limbs-and-bark-take64-and-take65-film.jpg`, the view `causeway.head`: left take 64, right take 65.
+   - Seen: left of the stone head the trunk, dark brown with orange only on lit ridges; its limbs dark, wavering, with thin twigs; the tress of moss before the trunk.
+   - Differs from take 64: there trunk and limbs were bright orange and the limbs smooth forked spars.
+   - Mend next: the thinnest twigs are straight as needles and want a bend and a fork; the tress still hides the trunk's bark.
+
+FAULTS OF MINE since the last section: three python calls that ran nothing (about 1:29, 1:31, 1:33 PM MT) and one here-document (about 1:35 PM MT) beside the four of 60f2dac5.
+
 ## After the four of d1c174ef (written 1:03 PM MT, clock)
 
 MEASURED
