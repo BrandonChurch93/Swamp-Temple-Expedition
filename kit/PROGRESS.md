@@ -1524,6 +1524,8 @@ none
 - Dec 4, 2026, 5:09 AM MT: `engine_builder`'s mended head `agent/core` `98f89e83` (the page test takes its part as the list stands, stand-in or built) runs its five alone; `causeway.head`'s place holds numbers there.
 - Dec 4, 2026, 5:09 AM MT: batch 21 (a) green by its five at `tools_builder`: `agent/tools-batch21a` `a5ee2f40` (`55ae5b3e` with `main`); 51 keys over `main`, twenty under `performer.build`; the lead merges it after the readings.
 - Dec 4, 2026, 5:09 AM MT: green by its four: `agent/look` `4096af10` (an opening's light cut by its own edges; the webs' thread cool), for batch 22 in `84ca749c`'s place; its keys `inside.shaftEdgeSoftM`, `inside.shaftCutCells` named.
+- Dec 4, 2026, 5:14 AM MT: compaction, the hundred-and-sixty-third. The check of the approved pictures passed, 26 of 26. After its summary, before its reading, a fault: batch 21 (a) merged, `7fea8fc7` pushed under guard 162; nothing taken back.
+- Dec 4, 2026, 5:22 AM MT: compaction, the hundred-and-sixty-fourth. The check of the approved pictures passed, 26 of 26. After its summary, before its reading, a fault: note n2390 sent to seven under guard 163, logged; nothing taken back.
 
 ## From planning (Dec 1, 2026)
 
