@@ -17,7 +17,7 @@ import { marchStepsOf } from './look.ts';
 import type { LookNumbers, Triple } from './look.ts';
 import { cutCards, cutOfSample } from './maps.ts';
 import { shoreMap, type ShoreFoot } from './shore.ts';
-import { TONE_ATTRIBUTE, grainFrom, surfaceMaterial } from './surfaces.ts';
+import { FIELD_ATTRIBUTE, TINT_ATTRIBUTE, TONE_ATTRIBUTE, grainFrom, surfaceMaterial } from './surfaces.ts';
 
 /** What the look of the outside is made from, beside the look's numbers. */
 export interface OutsideFacts {
@@ -906,11 +906,11 @@ export class OutsideLook implements DrawableScene {
   dressModel(object: THREE.Object3D, sheets: { dress(material: THREE.MeshStandardMaterial): void } | null = null): void {
     const made = new Map<string, THREE.MeshStandardMaterial>();
     // The grain runs along the maker's own direction where the file has one, else along a mesh's tangents; a mesh that has neither takes it upward.
-    const dressed = (own: THREE.Material, grain: 'along' | 'tangent' | 'up', masks: boolean, moves: boolean, tone: boolean): THREE.MeshStandardMaterial => {
-      const key = `${own.uuid} ${grain} ${masks} ${moves} ${tone}`;
+    const dressed = (own: THREE.Material, grain: 'along' | 'tangent' | 'up', masks: boolean, moves: boolean, tone: boolean, field: boolean, tint: boolean): THREE.MeshStandardMaterial => {
+      const key = `${own.uuid} ${grain} ${masks} ${moves} ${tone} ${field} ${tint}`;
       let have = made.get(key);
       if (!have) {
-        have = surfaceMaterial(own.name, this.facts.look, { seed: this.facts.seed, waterY: this.facts.waterY, pass: this.into }, grain, (own as THREE.MeshStandardMaterial).isMeshStandardMaterial ? (own as THREE.MeshStandardMaterial) : null, moves, tone);
+        have = surfaceMaterial(own.name, this.facts.look, { seed: this.facts.seed, waterY: this.facts.waterY, pass: this.into }, grain, (own as THREE.MeshStandardMaterial).isMeshStandardMaterial ? (own as THREE.MeshStandardMaterial) : null, moves, tone, field, tint);
         have.vertexColors = masks;
         // The maker's sheets for this name, where the folder of the model's file lists them: laid once they are read.
         sheets?.dress(have);
@@ -928,7 +928,10 @@ export class OutsideLook implements DrawableScene {
       const moves = (mesh as THREE.Mesh & { isSkinnedMesh?: boolean }).isSkinnedMesh === true;
       // The maker's tone: one number a point, where the file has it (./surfaces.ts, toneOf).
       const tone = Boolean(mesh.geometry.getAttribute(TONE_ATTRIBUTE));
-      mesh.material = Array.isArray(mesh.material) ? mesh.material.map((own) => dressed(own, grain, masks, moves, tone)) : dressed(mesh.material, grain, masks, moves, tone);
+      // The maker's field (which of two sets of sheets lies at a point) and tint (how far a point wears the second tint), where the file has them.
+      const field = Boolean(mesh.geometry.getAttribute(FIELD_ATTRIBUTE));
+      const tint = Boolean(mesh.geometry.getAttribute(TINT_ATTRIBUTE));
+      mesh.material = Array.isArray(mesh.material) ? mesh.material.map((own) => dressed(own, grain, masks, moves, tone, field, tint)) : dressed(mesh.material, grain, masks, moves, tone, field, tint);
       mesh.castShadow = true;
       mesh.receiveShadow = true;
     });

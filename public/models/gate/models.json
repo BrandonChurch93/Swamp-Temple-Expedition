@@ -9,10 +9,11 @@
    "part": "gate.far-canopy",
    "file": "far-canopy.glb",
    "materials": [
-    "canopy-leaf"
+    "canopy-leaf",
+    "swamp-trunk-bark"
    ],
-   "triangles": 56320,
-   "bytes": 2032280
+   "triangles": 68740,
+   "bytes": 8079688
   },
   {
    "part": "gate.giant-tree-on-the-roof-front-trunk",
@@ -21,8 +22,8 @@
     "canopy-leaf",
     "pale-root-bark-of-the-temple-tree"
    ],
-   "triangles": 45918,
-   "bytes": 4233900
+   "triangles": 40046,
+   "bytes": 3630728
   },
   {
    "part": "gate.hanging-moss",
@@ -30,8 +31,8 @@
    "materials": [
     "hanging-moss"
    ],
-   "triangles": 6208,
-   "bytes": 473412
+   "triangles": 5456,
+   "bytes": 416256
   },
   {
    "part": "gate.more-trunks-in-the-fog",
