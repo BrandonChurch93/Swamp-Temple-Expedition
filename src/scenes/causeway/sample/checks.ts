@@ -467,3 +467,54 @@ export function dataFaults(data: HeadData, unit: string, heightsInOrder: readonl
 export function blenderFaults(files: readonly { name: string; text: string }[]): string[] {
   return files.filter((f) => /^\s*(import|from)\s+bpy\b/m.test(f.text)).map((f) => `${f.name} imports bpy: such a file lives only on the bake branch.`);
 }
+
+/** What the bake recorded of thinning the triangles of the stone that no eye of the walker sees (the heaviest tier alone). */
+export interface UnseenRecord {
+  /** The sha256 of the table of the walk's ground that the bake read. */
+  floorsSha256: string;
+  eyePlaces: number; trianglesBefore: number; unseen: number;
+  /** The unseen triangles that share a point with a seen one (the ring, kept as it is), and those inside it that hold a point that may move. */
+  ringKept: number; thinnedFrom: number; gone: number;
+  nearestEyePlaceM: number;
+  /** Triangles in sight that the thinning moved, triangles of the ring that it moved, and triangles it brought into sight: the bake stops unless all are 0. */
+  seenTrianglesMoved: number; ringTrianglesMoved: number; cameIntoSight: number;
+}
+
+/**
+ * The walk's own ground as the bake reads it, as one line of text: the floors and the solids the walk makes of
+ * the layout, the height of the walker's eyes and the width of his body. The copy that lies beside the data
+ * file is this text; the bake names the copy it read by its sha256.
+ */
+export function groundText(ground: { floors: unknown; solids: unknown }, walk: { eyeHeightM: number; bodyWidthM: number }): string {
+  return JSON.stringify({ eyeHeightM: walk.eyeHeightM, floors: ground.floors, solids: ground.solids, bodyWidthM: walk.bodyWidthM });
+}
+
+/**
+ * What is wrong with the thinning of what no eye sees, as the table of the made models records it: the
+ * heaviest tier alone was thinned so; the bake read the table of the walk's ground that lies beside the data
+ * file (`committed`, with its sha256 `committedSha256`), and that table is what the walk makes of the layout
+ * today (`today`); no triangle in sight moved, none of the ring round them moved and none came into sight;
+ * what went lay inside the ring; and the stone of the file has the triangles that were left.
+ */
+export function unseenFaults(
+  table: { tiers: Record<string, (TierRecord & { unseen?: UnseenRecord }) | undefined> },
+  full: string, stone: string, committed: string, committedSha256: string, today: string,
+): string[] {
+  const faults: string[] = [];
+  if (committed.trim() !== today) faults.push("the table of the walk's ground beside the data file is not what the walk makes of the layout today: the bake has to run again.");
+  for (const [tier, r] of Object.entries(table.tiers)) {
+    if (tier !== full && r?.unseen !== undefined) faults.push(`the tier "${tier}" was thinned by what no eye sees: the heaviest tier alone is.`);
+  }
+  const u = table.tiers[full]?.unseen;
+  if (!u) { faults.push(`the record of "${full}" does not say what was thinned out of sight.`); return faults; }
+  if (u.floorsSha256 !== committedSha256) faults.push("the bake read another table of the walk's ground than the one that lies beside the data file.");
+  if (u.seenTrianglesMoved !== 0) faults.push(`the thinning moved ${u.seenTrianglesMoved} triangles that an eye sees.`);
+  if (u.ringTrianglesMoved !== 0) faults.push(`the thinning moved ${u.ringTrianglesMoved} triangles of the ring round what is seen.`);
+  if (u.cameIntoSight !== 0) faults.push(`the thinning brought ${u.cameIntoSight} new triangles into sight.`);
+  if (!(u.eyePlaces > 0)) faults.push('the bake had no eye place.');
+  if (!(u.gone > 0 && u.gone <= u.thinnedFrom && u.ringKept > 0 && u.thinnedFrom + u.ringKept <= u.unseen && u.unseen < u.trianglesBefore)) faults.push(`the counts do not hold: ${u.gone} went of ${u.thinnedFrom} thinned inside a ring of ${u.ringKept}, ${u.unseen} unseen of ${u.trianglesBefore}.`);
+  if (!(u.nearestEyePlaceM > 0)) faults.push('the nearest eye place to a thinned triangle is not said.');
+  const left = table.tiers[full]?.meshes.find((m) => m.material === stone)?.triangles;
+  if (left !== u.trianglesBefore - u.gone) faults.push(`the stone has ${left} triangles, the thinning left ${u.trianglesBefore - u.gone}.`);
+  return faults;
+}
