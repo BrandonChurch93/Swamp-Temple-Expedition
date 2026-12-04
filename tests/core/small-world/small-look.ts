@@ -7,7 +7,7 @@ import { passMaterial } from '../../../src/core/renderer.ts';
 import { SMALL_MODEL } from './small-world.ts';
 
 /** The words of the address the small look reads. */
-export const LOOK_WORD = { far: 'far', dome: 'dome', point: 'point', draws: 'look', dress: 'dress', grade: 'grade', air: 'air', contrast: 'contrast', sky: 'sky' } as const;
+export const LOOK_WORD = { far: 'far', dome: 'dome', point: 'point', least: 'least', draws: 'look', dress: 'dress', grade: 'grade', air: 'air', contrast: 'contrast', sky: 'sky' } as const;
 /** What a test finds on the page of what the look was handed: `window[LOOK_SEEN]`. */
 export const LOOK_SEEN = 'lookOfTheTests';
 /** The colour the small look clears its sample to, where it draws: linear, and no grey. */
@@ -78,7 +78,8 @@ export function smallLookOf(address: URLSearchParams): LookHook {
   // round; and a small flame half a metre in front of the model. A group the address does not name is off.
   if (far) lights[far] = { kind: 'far', to: [1, 0.5, 1], colour: [1, 1, 1], strength: 3 };
   if (dome) lights[dome] = { kind: 'dome', above: [1, 1, 1], below: [0.2, 0.2, 0.2], strength: 1 };
-  if (point) lights[point] = { kind: 'point', at: [SMALL_MODEL.at[0], SMALL_MODEL.at[1], SMALL_MODEL.at[2] + 0.5], colour: [1, 1, 1], strength: 2, reachM: 3 };
+  // The word `least` gives the flame a least distance, in metres: the address without it hands the light as it was before the field was.
+  if (point) lights[point] = { kind: 'point', at: [SMALL_MODEL.at[0], SMALL_MODEL.at[1], SMALL_MODEL.at[2] + 0.5], colour: [1, 1, 1], strength: 2, reachM: 3, ...(address.has(LOOK_WORD.least) ? { leastM: Number(address.get(LOOK_WORD.least)) } : {}) };
   const seen: Seen = { pictures: 0, lastTick: null, frames: 0, tiers: [], samples: 0, views: [], groups: [], dressed: [], things: [], airReads: [], wordsShown: [], lightsHanded: null, carried: 'none' };
   (globalThis as unknown as Record<string, unknown>)[LOOK_SEEN] = seen;
   // The light the walker carries: where the seam hands its place, the flame of the small look stands there, and
