@@ -1519,6 +1519,7 @@ none
 - Dec 4, 2026, 5:03 AM MT: n2380 also: the hall's pale mushrooms are a new part, the surface's key `pale-fungus` named for `look_builder`; the roof tree's crown begins lower, key `units.gate.build.crownFromM` named; the layout's tree and camera stay.
 - Dec 4, 2026, 5:03 AM MT: far's take 30 (the paving) on `agent/scenes-far` `e1f68110`, its four running; take 31's roots withdrawn by it on addendum 014, rule 5. `walk.headUnderBandM` named for the walk, if its code needs a band.
 - Dec 4, 2026, 5:03 AM MT: status s2220: six pictures, none opened by the lead: the hall's takes 29 and 30 on the page, the roof tree's bare-fork trial twice, two views before and after the far wall's window.
+- Dec 4, 2026, 5:06 AM MT: compaction, the hundred-and-sixty-second. The check of the approved pictures passed, 26 of 26. After its summary, before its reading, a fault: s2220's two scripts ran, `f8caf1c9` pushed; nothing taken back.
 
 ## From planning (Dec 1, 2026)
 
