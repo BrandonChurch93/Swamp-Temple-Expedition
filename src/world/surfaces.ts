@@ -54,6 +54,7 @@ uniform vec4 uSfTone;
 uniform vec2 uSfCluster;
 uniform vec2 uSfLichenOwn;
 uniform float uSfWetOwn;
+uniform float uSfFace;
 uniform vec3 uSfSecondTint;
 #ifdef LOOK_TINT
   varying float vLookTint;
@@ -161,14 +162,16 @@ if (uSfOn > 0.5 && uLookPlain < 0.5) {
   #ifdef USE_BUMPMAP
     // A height sheet of the maker's (./maps.ts): dark in its furrows, the surface's own colour on its ridges, in place of the made grain.
     sfH = texture2D(bumpMap, vBumpMapUv).r;
-    // Darker deep in a furrow than the height alone says, and each stretch of the surface a little its own.
-    sfAlbedo = mix(uSfDark, uSfColour, sfH * sfH) * (1.0 + uSfTone.y * (sfFbm(sfP / uSfPatch.x + 5.0) - 0.5));
+    // The sheet's face (height 1) takes the share of the surface's colour that the made grain has in the mean (uSfFace,
+    // faceShareOf below): a surface keeps the colour it has without a sheet. From there a hollow falls to the dark colour,
+    // darker deep in it than the height alone says, and each stretch of the surface a little its own.
+    sfAlbedo = mix(uSfDark, uSfColour, uSfFace * sfH * sfH) * (1.0 + uSfTone.y * (sfFbm(sfP / uSfPatch.x + 5.0) - 0.5));
     sfSeam = 0.0;
   #endif
   #if defined(LOOK_FIELD) && defined(USE_BUMPMAP)
     // The second set's height where the field says so: the same two lines as the first set's.
     float sfSecondH = texture2D(uSfSecondHeight, vBumpMapUv).r;
-    sfAlbedo = mix(sfAlbedo, mix(uSfDark, uSfColour, sfSecondH * sfSecondH) * (1.0 + uSfTone.y * (sfFbm(sfP / uSfPatch.x + 5.0) - 0.5)), sfSecond.z);
+    sfAlbedo = mix(sfAlbedo, mix(uSfDark, uSfColour, uSfFace * sfSecondH * sfSecondH) * (1.0 + uSfTone.y * (sfFbm(sfP / uSfPatch.x + 5.0) - 0.5)), sfSecond.z);
     sfH = mix(sfH, sfSecondH, sfSecond.z);
   #endif
   #ifdef USE_MAP
@@ -391,6 +394,76 @@ export function tintOf(colour: Triple, secondTint: Triple, tint: number): Triple
   return [colour[0] * (1 + (secondTint[0] - 1) * share), colour[1] * (1 + (secondTint[1] - 1) * share), colour[2] * (1 + (secondTint[2] - 1) * share)];
 }
 
+/** The made grain's noise at a point: the same lines as the shader's sfHash, sfNoise and sfFbm. */
+function grainHash(x: number, y: number, z: number): number {
+  const fract = (v: number): number => v - Math.floor(v);
+  const a = fract(x * 0.3183099 + 0.71) * 17;
+  const b = fract(y * 0.3183099 + 0.113) * 17;
+  const c = fract(z * 0.3183099 + 0.419) * 17;
+  return fract(a * b * c * (a + b + c));
+}
+function grainNoise(x: number, y: number, z: number): number {
+  const ix = Math.floor(x), iy = Math.floor(y), iz = Math.floor(z);
+  const smooth = (f: number): number => f * f * (3 - 2 * f);
+  const fx = smooth(x - ix), fy = smooth(y - iy), fz = smooth(z - iz);
+  const mix = (a: number, b: number, t: number): number => a + (b - a) * t;
+  const at = (dx: number, dy: number, dz: number): number => grainHash(ix + dx, iy + dy, iz + dz);
+  return mix(
+    mix(mix(at(0, 0, 0), at(1, 0, 0), fx), mix(at(0, 1, 0), at(1, 1, 0), fx), fy),
+    mix(mix(at(0, 0, 1), at(1, 0, 1), fx), mix(at(0, 1, 1), at(1, 1, 1), fx), fy),
+    fz);
+}
+function grainFbm(x: number, y: number, z: number): number {
+  let a = 0.5;
+  let s = 0;
+  for (let i = 0; i < 4; i++) {
+    s += a * grainNoise(x, y, z);
+    x = x * 2.03 + 11.3;
+    y = y * 2.03 + 5.1;
+    z = z * 2.03 + 7.7;
+    a *= 0.5;
+  }
+  return s / 0.9375;
+}
+
+/** How many points of the made grain the mean is taken over: the same points on every machine and in every run. */
+const GRAIN_MEAN_POINTS = 4096;
+const grainMeans = new Map<number, { grain: number; furrow: number }>();
+
+/**
+ * The mean of the made grain's two parts near the eye, by the look's one width of a furrow: the plain grain, and the
+ * furrowed one (the shader's sfN1 and sfFurrow where a pixel is no wider than the grain). Taken once for a width, over
+ * points laid by a fixed rule, with the shader's own lines: no number of it is written down anywhere.
+ */
+export function grainMeanOf(furrowWidth01: number): { grain: number; furrow: number } {
+  const known = grainMeans.get(furrowWidth01);
+  if (known) return known;
+  let grain = 0;
+  let furrow = 0;
+  for (let i = 0; i < GRAIN_MEAN_POINTS; i++) {
+    // Points spread evenly through a block of the grain's own space, by three steps that share no period.
+    const x = ((i * 0.8191725134) % 1) * 64, y = ((i * 0.6710436067) % 1) * 64, z = ((i * 0.5497004779) % 1) * 64;
+    const n1 = grainFbm(x, y, z);
+    const t = furrowWidth01 > 0 ? clamp01(Math.abs(2 * grainFbm(x * 0.5 + 3.7, y * 0.5 + 3.7, z * 0.5 + 3.7) - 1) / furrowWidth01) : 1;
+    grain += n1;
+    furrow += t * t * (3 - 2 * t) * (0.7 + 0.3 * n1);
+  }
+  const means = { grain: grain / GRAIN_MEAN_POINTS, furrow: furrow / GRAIN_MEAN_POINTS };
+  grainMeans.set(furrowWidth01, means);
+  return means;
+}
+
+/**
+ * The share of a surface's colour that the face of a maker's height sheet takes (height 1), between its dark colour (0)
+ * and its colour (1): the share the made grain has in the mean, by the surface's own furrows. So a surface keeps the
+ * colour it has without a sheet when a maker brings one, whatever the unit, and no row's number moves for it. The
+ * shader's line: mix(dark, colour, share * height * height).
+ */
+export function faceShareOf(furrow01: number, furrowWidth01: number): number {
+  const means = grainMeanOf(furrowWidth01);
+  return means.grain + (means.furrow - means.grain) * clamp01(furrow01);
+}
+
 /** The key under which a surface of the look keeps the holders of its second set of sheets (laySecond in ./maps.ts fills them). */
 export const SECOND_SHEETS = 'lookSecondSheets';
 
@@ -489,6 +562,8 @@ export function surfaceMaterial(name: string | null, look: LookNumbers, facts: S
     uSfCluster: { value: new THREE.Vector2(s.lichenClusterM, s.lichenCluster01) },
     uSfLichenOwn: { value: new THREE.Vector2(n ? n.lichenMore : 0, s.lichenUp) },
     uSfWetOwn: { value: n ? n.wetGloss01 : 1 },
+    // Read only under a height sheet of the maker's: the share of the colour its face takes (faceShareOf).
+    uSfFace: { value: faceShareOf(n ? n.furrow01 : 0, s.furrowWidth01) },
     uSfSecondTint: { value: new THREE.Vector3(...(n ? n.secondTint : [1, 1, 1])) },
     uSfRim: { value: new THREE.Vector4(n ? s.rimGain * n.rim01 : 0, s.rimPower, s.rimAir01, s.rimWrap) },
   };

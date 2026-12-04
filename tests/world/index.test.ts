@@ -525,7 +525,7 @@ describe('the tint and the field of a built shape', () => {
     expect(body.split('vec3 sfSecond = clamp(vLookField, 0.0, 1.0) * uSfSecondHas;')).toHaveLength(2);
     expect(body).toMatch(/#if defined\(LOOK_FIELD\) && defined\(USE_MAP\)\s*\/\/[^\n]*\n\s*sfAlbedo = mix\(sfAlbedo, texture2D\(uSfSecondMap, vMapUv\)\.rgb \* uSfSheet\.rgb, sfSecond\.x\);\s*#endif/);
     expect(body).toMatch(/#ifdef USE_NORMALMAP_TANGENTSPACE\s*vec3 sfSecondN = texture2D\(uSfSecondNormal, vNormalMapUv\)\.xyz \* 2\.0 - 1\.0;\s*sfSecondN\.xy \*= normalScale;\s*normal = normalize\(mix\(normal, normalize\(tbn \* sfSecondN\), sfSecond\.y\)\);\s*#endif/);
-    expect(body).toMatch(/#if defined\(LOOK_FIELD\) && defined\(USE_BUMPMAP\)[^#]*float sfSecondH = texture2D\(uSfSecondHeight, vBumpMapUv\)\.r;\s*sfAlbedo = mix\(sfAlbedo, mix\(uSfDark, uSfColour, sfSecondH \* sfSecondH\)[^;]*, sfSecond\.z\);\s*sfH = mix\(sfH, sfSecondH, sfSecond\.z\);\s*#endif/);
+    expect(body).toMatch(/#if defined\(LOOK_FIELD\) && defined\(USE_BUMPMAP\)[^#]*float sfSecondH = texture2D\(uSfSecondHeight, vBumpMapUv\)\.r;\s*sfAlbedo = mix\(sfAlbedo, mix\(uSfDark, uSfColour, uSfFace \* sfSecondH \* sfSecondH\)[^;]*, sfSecond\.z\);\s*sfH = mix\(sfH, sfSecondH, sfSecond\.z\);\s*#endif/);
     // The second normal bends the normal before the surface reads it; the second colour lies after the first and before the tone.
     expect(body.indexOf('normal = normalize(mix(normal, normalize(tbn * sfSecondN), sfSecond.y));')).toBeLessThan(body.indexOf('vec3 sfN = inverseTransformDirection(normal, viewMatrix);'));
     expect(body.indexOf('texture2D(uSfSecondMap, vMapUv)')).toBeGreaterThan(body.indexOf('sfAlbedo = texture2D(map, vMapUv).rgb * uSfSheet.rgb;'));
