@@ -14,7 +14,7 @@
 // forearm leaves the view by the top at the low heights.
 import { describe, expect, it } from 'vitest';
 import type { Pose, Vec3 } from '../core/draw.ts';
-import { handAtRest, handHeld, handResting, lookOf, turnOf, type HandRestKeys, type HandRestingKeys } from '../capture/hand-rest.ts';
+import { HAND_REST_PATHS, HAND_RESTING_PATHS, handAtRest, handHeld, handResting, lookOf, turnOf, type HandRestKeys, type HandRestingKeys } from '../capture/hand-rest.ts';
 import { framed, inFrame } from '../perform/view.ts';
 import { HAND_NAMES, buildOf, type HandName } from './numbers.ts';
 import { kindOf } from './places.ts';
@@ -39,7 +39,10 @@ describe('the walker\'s arm while he ducks', () => {
     const n = buildOf(world);
     // The keys of `engine` this file reads: where a hand is held and where it rests (src/capture/hand-rest.ts), the head's lowered height, the limit of its tilt, and the farthest a hand is reached out.
     const engine = world.sources.config.engine as unknown as HandRestKeys & HandRestingKeys & { desktopLoweredHeadM: number; desktopPitchLimitDegrees: number; desktopHandFarM: number };
-    for (const key of ['desktopLoweredHeadM', 'desktopPitchLimitDegrees', 'desktopHandFarM', 'desktopHandRestDownM', 'desktopHandRestNearM'] as const) expect(Number.isFinite(engine[key]) && engine[key] > 0, `engine.${key}`).toBe(true);
+    // The keys of a hand's place are named by the engine's own lists and written nowhere here (tests/core/hand-rest.test.ts: no other folder of src/ names the two keys of a hand that rests).
+    const own = ['desktopLoweredHeadM', 'desktopPitchLimitDegrees', 'desktopHandFarM'];
+    const asked = [...new Set([...HAND_REST_PATHS, ...HAND_RESTING_PATHS].map((path) => path.split('.')[1]).concat(own))];
+    for (const key of asked) expect(Number.isFinite((engine as unknown as Record<string, number>)[key]) && (engine as unknown as Record<string, number>)[key] > 0, `engine.${key}`).toBe(true);
     const standingM = world.sources.config.walk.eyeHeightM;
     const loweredM = engine.desktopLoweredHeadM;
     expect(loweredM).toBeLessThan(standingM);
