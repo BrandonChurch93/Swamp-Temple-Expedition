@@ -12,7 +12,7 @@ import { resolve } from 'node:path';
 import type { Moving, System, TickInputs, Vec3, World, WorldState } from './contract.ts';
 import { drawing } from './draw.ts';
 import { headingOf } from './geometry.ts';
-import { marksOf, walkerOnWater, WALKER_PART, WALKER_SLOT, type WalkerOnWater, type WalkerWaterMark } from './marks.ts';
+import { marksOf, walkerOnWater, WALKER_PART, WALKER_SLOT, type WalkerOnWater, type WalkerWater, type WalkerWaterMark } from './marks.ts';
 import { readWalkSources } from './sources-node.ts';
 import { makeState, makeWorld, presetPlace, setBackPresets, stepState, stillInputs } from './state.ts';
 import { headUnder } from './steps.ts';
@@ -49,8 +49,14 @@ function worldOf(depthM: number | ((tick: number) => number), at: Vec3 = base.p,
   };
   return makeWorld(sources, [site]);
 }
-const slotOf = (state: WorldState): WalkerOnWater | undefined => state.slots[WALKER_SLOT] as WalkerOnWater | undefined;
-const handed = (world: World, state: WorldState): readonly WalkerWaterMark[] => drawing.marks(slotOf(state), state.tick, world);
+const waterOf = (state: WorldState): WalkerWater | undefined => state.slots[WALKER_SLOT] as WalkerWater | undefined;
+/** His mark of the tick, in the walk's slot. */
+const slotOf = (state: WorldState): WalkerOnWater | undefined => waterOf(state)?.mark;
+/** What the drawing hands for his mark of the tick: the list less the rings he has left, which lie after it (./rings.test.ts holds those). */
+const handed = (world: World, state: WorldState): readonly WalkerWaterMark[] => {
+  const list = drawing.marks(waterOf(state), state.tick, world);
+  return list.slice(0, list.length - (waterOf(state)?.rings?.length ?? 0));
+};
 /** The states of a walker over some ticks, each with the state before it. */
 function run(world: World, ticks: number, inputs: (still: TickInputs, tick: number) => TickInputs, preset = PRESET): { before: WorldState; after: WorldState }[] {
   const still = stillInputs(world);
@@ -109,7 +115,7 @@ describe('the walker\'s mark on the water', () => {
     expect(moved).toBe(ticks);
     // The folder hands the engine nothing to draw.
     expect(drawing.slot).toBe(WALKER_SLOT);
-    expect(drawing.draw(slotOf(states[0].after), states[0].after.tick, world)).toEqual([]);
+    expect(drawing.draw(waterOf(states[0].after), states[0].after.tick, world)).toEqual([]);
   });
 
   it('a walker who stands in water hands his mark without a heading and a speed, at the tick he is made and at every tick after', async () => {
@@ -218,10 +224,13 @@ describe('the walker\'s mark on the water', () => {
     let state = makeState(world, cfg.seed, PRESET);
     for (let t = 0; t < hz; t += 1) {
       const a = stepState(world, state, forward(still));
-      // The state before, with the walk's slot taken out of it: what a tick reads of the state does not hold the mark.
+      // The state before, with the walk's slot taken out of it: a tick reads of that slot the rings he has left and
+      // nothing else, so the walker, the systems' slots and the events are the same without it.
       const { [WALKER_SLOT]: _mark, ...rest } = state.slots;
       const b = stepState(world, { ...state, slots: rest }, forward(still));
-      expect(JSON.stringify(b)).toBe(JSON.stringify(a));
+      const less = (x: typeof a) => { const { [WALKER_SLOT]: _own, ...others } = x.state.slots; return JSON.stringify({ ...x, state: { ...x.state, slots: others } }); };
+      expect(less(b)).toBe(less(a));
+      expect(slotOf(b.state)).toEqual(slotOf(a.state));
       state = a.state;
     }
   });
