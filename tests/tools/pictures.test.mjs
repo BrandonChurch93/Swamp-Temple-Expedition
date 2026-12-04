@@ -6,7 +6,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync
 import { readConfig, rootPath } from '../../tools/lib/config.mjs';
 import { coveringCrops, cropOf, fittedSize, holdsUnmarked, nameInBand, patchMean, patchPlaces, patchRect, patchesAgainst, pictureOf, placeInWords, plain, pngOf, scaled, sideBySide } from '../../tools/lib/picture-core.mjs';
 import { picturesSettings } from '../../tools/lib/picture-run.mjs';
-import { compareFileName, compareNames, comparePlan, keepPlan, packFolder, packNames, probeAddress, probeLabel, stillSays } from '../../tools/lib/judge-core.mjs';
+import { compareFileName, compareNames, comparePlan, keepPlan, keptNameFault, recordsBeside, stillViewOf, tickWord, packFolder, packNames, probeAddress, probeLabel, stillSays } from '../../tools/lib/judge-core.mjs';
 import { rectsOf, runCrops } from '../../tools/crops.mjs';
 import { runCompare } from '../../tools/compare.mjs';
 import { sha256OfFile } from '../../tools/lib/record.mjs';
@@ -276,15 +276,15 @@ describe('the commands, run on made-up pictures', () => {
     expect(flagged.standIn).toBe(true);
     expect(flagged.pictures[0].name).toMatch(/, a stand-in$/);
     // That record says nothing of a view or a state, and the record of the comparison says so.
-    expect(flagged.still).toEqual({ view: null, state: null, tick: null });
+    expect(flagged.still).toEqual({ view: null, state: null, tick: null, tickAsked: null, ofState: null });
     // The still's own record names its view and the state of the world it was drawn in (npm run still, a view of
     // the world): the record of the comparison carries both, for the gate of Phase 3 to hold against views.<view>.state.
     const state = { preset: 'a.preset.of.the.test', tick: 12 };
-    const own = { sha256: sha256OfFile(rootPath(at('still.png'))), drawn: { standIn: false, view: withPicture, tick: state.tick, state }, view: { id: withPicture, state, camera: null, note: null } };
+    const own = { sha256: sha256OfFile(rootPath(at('still.png'))), drawn: { standIn: false, view: withPicture, tick: state.tick, state }, view: { id: withPicture, state, camera: null, note: null, tick: state.tick, tickAsked: null, ofState: true } };
     writeFileSync(rootPath(at('still.json')), JSON.stringify(own));
     const judged = JSON.parse(readFileSync(rootPath(`${runCompare(made, { view: withPicture, still: at('still.png') }).file}.json`), 'utf8'));
     expect(judged.standIn).toBe(false);
-    expect(judged.still).toEqual({ view: withPicture, state, tick: state.tick });
+    expect(judged.still).toEqual({ view: withPicture, state, tick: state.tick, tickAsked: null, ofState: true });
     // A record that names another file's sha256 is not this still's record: nothing is taken from it.
     writeFileSync(rootPath(at('still.json')), JSON.stringify({ ...own, sha256: 'f'.repeat(64) }));
     const stale = JSON.parse(readFileSync(rootPath(`${runCompare(made, { view: withPicture, still: at('still.png') }).file}.json`), 'utf8'));
@@ -297,9 +297,28 @@ describe('the commands, run on made-up pictures', () => {
     const silent = JSON.parse(readFileSync(rootPath(`${runCompare(made, { view: withPicture, still: at('still.png') }).file}.json`), 'utf8'));
     expect(silent.standIn).toBeNull();
     expect(silent.standInSays).toMatch(/^UNKNOWN.*does not say/);
-    expect(silent.still).toEqual({ view: withPicture, state, tick: state.tick });
+    expect(silent.still).toEqual({ view: withPicture, state, tick: state.tick, tickAsked: null, ofState: true });
+    // A working still (npm run still -- --tick <n>: not the state its view names) is put beside no picture, and one
+    // whose record of a view does not say `ofState` is not either: nothing is written of them.
+    const compared = () => readdirSync(rootPath(made.tools.pictures.folders.compare)).filter((name) => /\.png(\.json)?$/.test(name)).map((name) => `${name} ${sha256OfFile(rootPath(made.tools.pictures.folders.compare, name))}`).sort();
+    const stood = compared();
+    const asked = state.tick + 467;
+    const working = { ...own, drawn: { ...own.drawn, tick: asked, tickAsked: asked, ofState: false }, view: { ...own.view, tick: asked, tickAsked: asked, ofState: false } };
+    writeFileSync(rootPath(at('still.json')), JSON.stringify(working));
+    expect(() => runCompare(made, { view: withPicture, still: at('still.png') })).toThrow(new RegExp(`still\\.png: the still is a working one, by its own record: it was drawn at tick ${asked}, the tick asked for, and the state its view names is the preset ${state.preset} at tick ${state.tick}\\. A working still is never the judged one and is put beside no picture\\. Draw the view without --tick\\. Nothing is written\\.`));
+    expect(stillSays(working, working.sha256)).toMatchObject({ refuse: expect.stringMatching(/working one/), still: { tickAsked: asked, ofState: false } });
+    const { ofState: _was, ...viewBefore } = own.view;
+    writeFileSync(rootPath(at('still.json')), JSON.stringify({ ...own, view: viewBefore }));
+    expect(() => runCompare(made, { view: withPicture, still: at('still.png') })).toThrow(/does not say that it was drawn in the state its view names \(no view\.ofState\).*Draw the still again.*Nothing is written\./);
+    for (const word of ['true', 1, null]) expect(stillSays({ ...own, view: { ...own.view, ofState: word } }, own.sha256).refuse).toMatch(/does not say/);
+    expect(compared()).toEqual(stood);
+    // The still's own record in the state its view names is taken as before; one with no record, another file's
+    // record, or a record that is no view of the world is not refused here.
+    expect(stillSays(own, own.sha256).refuse).toBeNull();
+    expect(stillSays({ drawn: { standIn: true } }, 'a').refuse).toBeNull();
+    expect(stillSays({ ...working, sha256: 'f'.repeat(64) }, own.sha256).refuse).toBeNull();
     for (const word of ['yes', 1, null]) expect(stillSays({ drawn: { standIn: word } }, 'a').standIn).toBeNull();
-    expect(stillSays(null, 'a')).toEqual({ standIn: null, says: expect.stringMatching(/^UNKNOWN: no record/), still: null });
+    expect(stillSays(null, 'a')).toEqual({ standIn: null, says: expect.stringMatching(/^UNKNOWN: no record/), still: null, refuse: null });
     rmSync(rootPath(at('still.json')));
     expect(() => runCompare(made, { view: walkersStill, still: at('still.png') })).toThrow(/walker's still/);
     expect(() => runCompare(made, { view: withPicture, still: at('no-such.png') })).toThrow(/no such file/);
@@ -342,6 +361,58 @@ describe('the commands, run on made-up pictures', () => {
     for (const f of got.files.filter((k) => k.crop)) expect(read(`${got.folder}/${f.name}`).data.equals(cropOf(large, f.crop).data)).toBe(true);
     expect(readFileSync(rootPath(got.folder, 'picture-01.png')).equals(readFileSync(rootPath(at('still.png'))))).toBe(true);
     expect(existsSync(rootPath(got.keyFile))).toBe(true);
+  });
+
+  it('keep: copies a working still as what it is, with the tick in its name and in its record, and refuses a name that drops the tick', () => {
+    // The lead's ruling of Dec 3, 2026, 7:19 PM MT. The still's record lies beside it as `npm run still` writes it: the same name with .json.
+    const to = `${scratch}/kept`;
+    const free = { ignores: () => false };
+    const tick = 479;
+    const recordOf = (view) => JSON.stringify({ tool: 'still', made: '2026-12-03T19:00:00.000Z', drawn: { kind: 'still', standIn: true }, standIns: [], view });
+    const working = `view-${withPicture}${tickWord(tick)}-rough.png`;
+    writeFileSync(rootPath(at(working)), pngOf(stillPicture));
+    writeFileSync(rootPath(at(working.replace(/\.png$/, '.json'))), recordOf({ id: withPicture, state: { preset: 'a.preset', tick: 12 }, tick, tickAsked: tick, ofState: false }));
+    expect(recordsBeside(at(working))).toContain(at(working.replace(/\.png$/, '.json')));
+    const got = runKeep(config, { file: at(working), to }, free);
+    expect(got.to).toBe(`${to}/${working}`);
+    const record = JSON.parse(readFileSync(rootPath(got.record), 'utf8'));
+    expect(record.view).toEqual({ id: withPicture, tick, tickAsked: tick, ofState: false });
+    expect(record.working).toMatch(new RegExp(`a working still: the view ${withPicture.replace('.', '\\.')} at tick ${tick}, the tick asked for, NOT the state the view names`));
+    expect(record.madeWith.record.view).toMatchObject({ tick, tickAsked: tick, ofState: false });
+    // A name that drops the tick is refused, and nothing is written; one that holds it is taken.
+    expect(() => runKeep(config, { file: at(working), to, name: `view-${withPicture}.png` }, free)).toThrow(/drops the tick: the still is of the view .* at tick 479, the tick asked for.*view\.ofState is false.*Nothing was kept/);
+    expect(existsSync(rootPath(to, `view-${withPicture}.png`))).toBe(false);
+    expect(runKeep(config, { file: at(working), to, name: `chosen${tickWord(tick)}.png` }, free).to).toBe(`${to}/chosen${tickWord(tick)}.png`);
+    // The record itself, kept as a file, is held to the same rule.
+    expect(() => runKeep(config, { file: at(working.replace(/\.png$/, '.json')), to, name: 'judged.json' }, free)).toThrow(/drops the tick/);
+    // A still in the state its view names takes any name, and its kept record says so; a file with no record beside it is kept as before.
+    writeFileSync(rootPath(at('judged.png')), pngOf(stillPicture));
+    writeFileSync(rootPath(at('judged.json')), recordOf({ id: withPicture, state: { preset: 'a.preset', tick: 12 }, tick: 12, tickAsked: null, ofState: true }));
+    const judged = runKeep(config, { file: at('judged.png'), to, name: 'any-name.png' }, free);
+    const judgedRecord = JSON.parse(readFileSync(rootPath(judged.record), 'utf8'));
+    expect(judgedRecord.view).toEqual({ id: withPicture, tick: 12, tickAsked: null, ofState: true });
+    expect(judgedRecord.working).toBeUndefined();
+    const bare = JSON.parse(readFileSync(rootPath(runKeep(config, { file: at('s0.png'), to }, free).record), 'utf8'));
+    expect(bare.view).toBeUndefined();
+    expect(bare.madeWith).toMatch(/no record lay beside/);
+    // The words of the record alone decide: a tick asked for with no word of the state is held too; no tick asked, nothing to drop.
+    expect(keptNameFault(stillViewOf({ view: { id: 'a.view', tick: 5, tickAsked: 5 } }), 'a.png')).toMatch(/view\.ofState is not there/);
+    expect(keptNameFault(stillViewOf({ view: { id: 'a.view', tick: 5, tickAsked: 5, ofState: true } }), 'a.png')).toBeNull();
+    expect(keptNameFault(stillViewOf({ view: { id: 'a.view' } }), 'a.png')).toBeNull();
+    expect(keptNameFault(stillViewOf({ drawn: {} }), 'a.png')).toBeNull();
+    // Only a record that says so itself makes a working still: one with no word of the state is not called one.
+    expect(stillViewOf({ view: { id: 'a.view', tick: 5 } })).toEqual({ id: 'a.view', tick: 5, tickAsked: null, ofState: null, working: false });
+  });
+
+  it('pack: takes a working still, and the private key alone says beside its source that it is one and at which tick', () => {
+    const unit = config.views[withPicture].unit;
+    const tick = 479;
+    const working = `view-${withPicture}${tickWord(tick)}-rough.png`;
+    const got = runPack(made, { unit, round: 2, files: [at(working), at('judged.png'), at('still.png')] });
+    const key = JSON.parse(readFileSync(rootPath(got.keyFile), 'utf8'));
+    expect(key.files.map((f) => [f.source, f.working])).toEqual([[at(working), `a working still, at tick ${tick}`], [at('judged.png'), undefined], [at('still.png'), undefined]]);
+    expect(got.keyFile.startsWith(`${got.folder}/`)).toBe(false);
+    expect(readdirSync(rootPath(got.folder)).sort()).toEqual(['picture-01.png', 'picture-02.png', 'picture-03.png']);
   });
 
   it('keep: refuses a place git ignores and a folder that is none of its own, and writes nothing there', () => {

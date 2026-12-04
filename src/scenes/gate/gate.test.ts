@@ -9,6 +9,7 @@ import { describe, expect, it } from 'vitest';
 import { faultsOf, standInsOf, type BuiltModel, type DrawList } from '../../core/draw.ts';
 import { areaOf, buildOf, partOf, pointAt, shapeOf, solidOf, thingOf } from '../area.ts';
 import { cutBuildOf, cutRow } from '../cut.ts';
+import { standInOf } from '../standins.ts';
 import { reachAt } from '../reach.ts';
 import { makeState, makeWorld, movingOf, stillInputs } from '../../walk/state.ts';
 import { allActs } from '../../walk/table.ts';
@@ -61,14 +62,21 @@ function turnDisc(state: WorldState, toDeg: number, events: TickEvent[], hands: 
 }
 
 describe('the gate', () => {
-  it('draws every thing of its area of the layout at its size and place, as a stand-in under its part id, and beside them the built dressing, which stands for none of them', () => {
+  it('draws every thing of its area of the layout at its size and place, as a stand-in under its part id or, where a model is built for it, as that model and no stand-in beside it; and with them the built dressing, which stands for none of them', () => {
     const list = drawn(UNIT, makeState(world, SEED, UNIT));
     const models = modelsOf(list);
     expect(faultsOf(list, Object.keys(sources.config.units))).toEqual([]);
     expect(models.length).toBeGreaterThan(0);
     expect(models.every((m) => m.unit === UNIT && m.standIn === false)).toBe(true);
     expect(standInsOf(list).filter((s) => models.some((m) => m.part === s.part)).map((s) => s.part)).toEqual([]);
-    expect(layoutFaults(UNIT, standInsOf(list))).toEqual([]);
+    // The things of the layout a model is built for: a tree and nothing else (the roof tree; `models.test.ts` holds
+    // its model to the layout's cylinder). Its stand-in is made here, to count it among the things of the layout
+    // at its size and place; the scene draws the model in its stead.
+    const built = areaOf(sources, UNIT).solids.filter((solid) => models.some((m) => m.part === partOf(UNIT, solid.name)));
+    expect(built.map((solid) => solid.kind)).toEqual(['tree']);
+    expect(layoutFaults(UNIT, [...standInsOf(list), ...built.map((solid) => standInOf(UNIT, solid))])).toEqual([]);
+    // And no thing of the layout is left out without a model: the stand-ins alone lack exactly those.
+    expect(layoutFaults(UNIT, standInsOf(list)).length).toBe(built.length);
   });
 
   it('lists in parts.json every part it draws: a model as built by the script of the bake, with its files; the rest as stand-ins under a heading of the kit', () => {
