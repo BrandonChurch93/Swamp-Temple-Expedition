@@ -1282,6 +1282,27 @@ def snapped_post(s, part, rng):
         tube(sh, pts, [r * (1.1 - 0.1 * i / n) for i in range(n + 1)], segs=10, tile=0.5, broken_end=SH['deck']['postTornM'], grain_along=True, end_sh=ends_of(sh))
         splinters(ends_of(sh) or sh, pts[-1], (pts[-1] - pts[-2]).normalized(), r, f"{s['name']}:top:{off.x}", of=SH['deck']['postSplinters'])
 
+def dock_post(s, part, rng):
+    """A post of a dock that stands whole (the lead's note n2500, Dec 4, 2026, 2:38 PM MT, point 2: the landing's posts): one round of the deck's wood from under the
+    bed to its top in the layout, no true round and never plumb, its top worn and a little torn, not cut square. A post whose name says it leans, leans more."""
+    P = SH['dockPost']; sh = planks(part); c = Vector(s['centre']); r = s['size'][0] / 2; hgt = s['size'][1]; n = P['rings']
+    y0, y1 = BED_Y - P['belowBedM'], c.y + hgt / 2 + rng.uniform(*P['topM']); k = rng.random() * 61
+    a = rng.uniform(0, 2 * math.pi); lean = math.tan(math.radians(rng.uniform(*(P['leaningDeg'] if 'leaning' in s['name'].lower() else P['leanDeg']))))
+    way = Vector((math.cos(a), 0, math.sin(a)))
+    # It leans about the deck's height, so that it stands where the layout has it there, and bows a little on its way up.
+    pts = [Vector((c.x, y0 + (y1 - y0) * i / n, c.z)) + way * (lean * (y0 + (y1 - y0) * i / n - DECK_Y)) + Vector((P['bowM'] * nz(k, i * 0.35, 0), 0, P['bowM'] * nz(0, i * 0.35, k))) for i in range(n + 1)]
+    girth = rng.uniform(*P['girth'])
+    rad = [r * girth * (P['footOfGirth'] - (P['footOfGirth'] - 1) * i / n) * (1 + P['lumpOfGirth'] * nz(k, i * 0.6, 3)) for i in range(n + 1)]
+    tube(sh, pts, rad, segs=P['around'], tile=0.5, broken_end=rng.uniform(*P['topTornM']), grain_along=True, end_sh=ends_of(sh))
+    if rng.random() < P['splinterChance']: splinters(ends_of(sh) or sh, pts[-1], (pts[-1] - pts[-2]).normalized(), rad[-1], f"{part}:top", of=SH['deck']['postSplinters'])
+
+def sunken_plank(s, part, rng):
+    """A board that lies sunk beside a dock (the same note): one board of the deck's wood where the layout has it, long as the solid's longest side, a little askew and tipped, a torn end."""
+    sh = planks(part); c, ax, az = frame_of(s); w, th, length = s['size']
+    along, across = (az, ax) if length >= w else (ax, az); L, Wd = max(length, w), min(length, w)
+    yaw = math.radians(rng.uniform(-6, 6)); al = (along * math.cos(yaw) + across * math.sin(yaw)).normalized(); ac = Vector((0, 1, 0)).cross(al).normalized()
+    plank(sh, c + Vector((0, th / 2, 0)), al, ac, L, Wd, th, rng, ragged=0.02, sag=0.02, tilt=(math.radians(rng.uniform(-4, 4)), math.radians(rng.uniform(-6, 6))), jag=(0, SH['deck']['standingTornM']), nv=4)
+
 def bed(s, part, trees):
     sh = shape(part, 'silt-floor'); c = Vector(s['centre']); sx, _, sz = s['size']; cell = SH['bed']['cellM']
     nx, nzz = int(sx / cell), int(sz / cell); P, UV, C = [], [], []
@@ -1476,7 +1497,7 @@ def build():
     # A trunk of that unit is the trunk of this one, stood where the layout has it: its water and its bed are that area's, and its widest root runs toward that area's walk.
     # Its first limb reaches toward that area's door. What hangs from it or grows on it (its moss, its lianas, its bracket fungus) is laid into the trunk's own file, since that unit's table has no row for them.
     for unit_, names in (SH.get('trunksOfOtherUnits') or {}).items():
-        if unit_ == 'note': continue
+        if unit_.lower().endswith('note'): continue
         there = [a for a in LAY['areas'] if a.get('unit') == unit_][0]
         if there['water_level_y'] != WATER_Y or there['bed_y'] != BED_Y: raise SystemExit(f'the water or the bed of {unit_} is not this unit\'s: its trunks need their own heights')
         here, AREA, door_here, DOOR = AREA, there, DOOR, (there['doors'][0]['p'] if there.get('doors') else None)
@@ -1497,6 +1518,28 @@ def build():
                         PARTS[part_][material] = sh_
                 print('TRUNK OF', unit_, s['name'], sorted(PARTS[part_]))
         finally: AREA, DOOR = here, door_here; SH['trunk'], SH['liana'] = own_trunk, own_liana
+    # The lead's note n2500 (Dec 4, 2026, 2:38 PM MT), point 2: a first built pass over another unit whose things are this unit's kinds of thing (the landing: its dock,
+    # its posts, its sunken plank, its bed), by the names world/layout.json gives them; each is made by this bake's own way for its kind, from a stream of its own
+    # (the unit's name stands in the stream's name, so that no thing reads as a copy of a thing of this unit), and lies in this folder with a row in that unit's table.
+    for unit_, of in (SH.get('partsOfOtherUnits') or {}).items():
+        if unit_.lower().endswith('note'): continue
+        there = [a for a in LAY['areas'] if a.get('unit') == unit_][0]
+        if there['water_level_y'] != WATER_Y or there['bed_y'] != BED_Y or there.get('floor_y', DECK_Y) != DECK_Y: raise SystemExit(f'the water, the bed or the deck of {unit_} is not at this unit\'s height')
+        here, AREA = AREA, there
+        try:
+            trees_ = [s for s in there['solids'] if s['kind'] == 'tree']; known = {s['name'] for s in there['solids']}
+            for kind_, names_ in of.items():
+                for name_ in names_:
+                    if name_ not in known: raise SystemExit(f'{unit_} has no solid named {name_}')
+            for s in there['solids']:
+                part_ = f"{unit_}.{slug(s['name'])}"; r_ = rng_for(f"{unit_}:{s['name']}")
+                if s['name'] in (of.get('decks') or []): deck(s, part_, r_)
+                elif s['name'] in (of.get('posts') or []): dock_post(s, part_, r_)
+                elif s['name'] in (of.get('planks') or []): sunken_plank(s, part_, r_)
+                elif s['name'] in (of.get('beds') or []): bed(s, part_, trees_)
+                else: continue
+                print('PART OF', unit_, s['name'], sorted(PARTS[part_]))
+        finally: AREA = here
     if door and SH.get('climb'): climb(door, AREA['doors'][0]['width'])
     # The curtain last: its cut lengths lie clear of what lies on the planks, so that must be made before them.
     for s in solids:
