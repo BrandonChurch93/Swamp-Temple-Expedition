@@ -110,11 +110,11 @@
       "note": "The direction a shaft's light travels, by the name of its entry of `fires` in world/layout.json, in the layout's frame. A name here that the layout does not carry is a loud failure.",
       "Gap high in the right wall": {
         "along": [
-          -0.591,
-          -0.748,
-          0.302
+          -0.656,
+          -0.7,
+          0.283
         ],
-        "alongNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any frame of the inside was drawn or measured against a picture; it is tuned by measuring, and every change is logged. STATED by scenes_far_builder for its working take of the hall of roots (its mail of 10:18 PM MT, Dec 3, 2026): the line from the middle of the gap's opening on the wall's inner face, (2.5, 2.72, -18.05), to the bright patch of the layout's note, (0.35, 0, -16.95); 48.4 degrees over the floor. The shaft passes the middle of that face, which the code finds from the layout's void."
+        "alongNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any frame of the inside was drawn or measured against a picture; it is tuned by measuring, and every change is logged. The manager's answer of 11:00 PM MT, Dec 3, 2026 (the lead's note of 11:18 PM MT): from the place of the layout's entry, (2.9, 2.72, -18.05), which is the middle of the gap's void, to the bright patch of the layout's note, (0.35, 0, -16.95): a fall of 44.4 degrees; \"a start, aimed by the still beside S07\". Not yet aimed by a still: none of the hall is drawn under the look. Before it, until 11:30 PM MT: [-0.591, -0.748, 0.302], scenes_far_builder's line from the middle of the wall's inner face to the same patch (48.4 degrees). The direction as aimed is mailed to the lead, who logs it in kit/PROGRESS.md."
       }
     },
     "shaftHalfWidthM": 0.6,
