@@ -1487,6 +1487,7 @@ none
 - Dec 4, 2026, 4:22 AM MT: green by their builders' fours, for batch 22: `agent/core` `df65856d`, `agent/creatures` `58eb608c`, `agent/scenes-far` `8fa3f4bd` (take 28). `agent/core` `f1e01a2e` sets `landing.test` to the start, tick 600; its lines run.
 - Dec 4, 2026, 4:22 AM MT: the two of the escape are built in `creatures_builder`'s scratch tree by the walk's timetable: one cue, C05, moves 485 ticks later (MEASURED by it); laid after batch 21.
 - Dec 4, 2026, 4:22 AM MT: status s2200: four pictures, none opened by the lead: the head on near's page, `landing.test` at tick 600, the hall's takes 27 and 28 on the page.
+- Dec 4, 2026, 4:27 AM MT: compaction, the hundred-and-fifty-eighth. The check of the approved pictures passed, 26 of 26. After its summary, before its reading, a fault: s2200's edit pushed, two mails logged, n2360 written unsent; nothing taken back.
 
 ## From planning (Dec 1, 2026)
 
