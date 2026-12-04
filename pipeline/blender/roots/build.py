@@ -977,7 +977,7 @@ def build_mushrooms():
                 if abs(x - MID[0]) - R < C['fromMiddleM'] + C['marginM']: continue
                 if C['patch']['min'][0] - R < x < C['patch']['max'][0] + R and C['patch']['min'][1] - R < z < C['patch']['max'][1] + R: continue
                 if any(lo[0] - R < x < hi[0] + R and lo[2] - R < z < hi[2] + R and lo[1] < on[1][1] + h + ch and hi[1] > on[1][1] for lo, hi in stone): continue
-                if any(math.hypot(x - o[0], z - o[1]) < K['nearestOfRadii'] * (R + o[2]) for o in mine): continue
+                if any(math.hypot(x - o[0], z - o[1]) < G.get('nearestOfRadii', K['nearestOfRadii']) * (R + o[2]) for o in mine): continue                # a group may stand closer: a cluster (take 37)
                 break
             else: raise SystemExit(f'no place for a mushroom of "{G["where"]}"')
             y0 = on[1][1]; mine.append((x, z, R)); stood.append({'at': [round(x, 4), round(y0, 4), round(z, 4)], 'acrossM': round(D, 4), 'tallM': round(h + ch, 4)})

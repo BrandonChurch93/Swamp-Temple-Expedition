@@ -1207,8 +1207,8 @@
    0.2
   ],
   "stemHeightOfAcross": [
-   0.3,
-   0.55
+   0.45,
+   0.95
   ],
   "stemRadiusOfAcross": [
    0.1,
@@ -1250,6 +1250,32 @@
   },
   "groups": [
    {
+    "where": "the left side, on the clear stone between the feet of the roots that sprawl from the left wall",
+    "x": [
+     -1.9,
+     -1.65
+    ],
+    "z": [
+     -18.75,
+     -18.5
+    ],
+    "count": 5,
+    "nearestOfRadii": 0.55
+   },
+   {
+    "where": "the right side, on the clear stone before the feet of the strands down the right wall",
+    "x": [
+     1.75,
+     2.1
+    ],
+    "z": [
+     -17.95,
+     -17.6
+    ],
+    "count": 4,
+    "nearestOfRadii": 0.55
+   },
+   {
     "where": "the left wall's foot, among the flares of the thick near-left trunks",
     "x": [
      -2.15,
@@ -1259,45 +1285,10 @@
      -15.95,
      -15.5
     ],
-    "count": 3
-   },
-   {
-    "where": "the near left, where the roots' feet end on the floor",
-    "x": [
-     -1.95,
-     -1.5
-    ],
-    "z": [
-     -14.15,
-     -13.75
-    ],
-    "count": 3
-   },
-   {
-    "where": "the right wall's foot, at the foot of the roots that hang before the murals",
-    "x": [
-     1.55,
-     2.05
-    ],
-    "z": [
-     -17.1,
-     -16.65
-    ],
-    "count": 2
-   },
-   {
-    "where": "the near right corner, at the wall's foot",
-    "x": [
-     1.6,
-     2.1
-    ],
-    "z": [
-     -14.3,
-     -13.85
-    ],
     "count": 2
    }
-  ]
+  ],
+  "take37Note": "Take 37 (the lead's note n2480, Dec 4, 2026, 1:21 PM MT, point 4: on the page the pale caps read as a few specks on the paving). MEASURED on the page's frame of roots.test (out/work/roots/feet.py, from the still's own camera): of take 36's four groups two stood behind that camera, one left of the frame, and one at its right edge, each cap apart from the next on bare stone. Now three groups, 11 caps (the inventory: about 10, 0.08 to 0.2 across): two close clusters where that camera sees them, on stone that is clear of every other part's low points in both sets (out/work/roots/clear-spots.py), between the feet of the roots that sprawl from the left wall and before the feet of the strands down the right wall, and a pair at the near left for the walker as he passes. In a cluster the caps stand closer than their rounds (nearestOfRadii of the group), on stems of unlike height (stemHeightOfAcross was 0.3 to 0.55), so that they stand in tiers as in S07. The clear ground of addendum 014, rules 1 and 5, is kept as it was."
  },
  "fullTier": "film",
  "tiers": {
