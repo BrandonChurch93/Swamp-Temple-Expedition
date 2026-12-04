@@ -10,6 +10,8 @@ export interface LookSampleFacts {
   directionToSun: [number, number, number];
   waterY: number;
   covers: { min: [number, number, number]; max: [number, number, number] };
+  /** The outside's areas with their solids, as world/layout.json has them: what the shore of the water is read from. */
+  shoreLayout: unknown;
   /** The box that every area of world/layout.json fills. */
   around: { min: [number, number, number]; max: [number, number, number] };
   sampleUnit: string;

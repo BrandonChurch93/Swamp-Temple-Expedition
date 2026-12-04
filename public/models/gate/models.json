@@ -1,0 +1,140 @@
+{
+ "unit": "gate",
+ "seed": 1936,
+ "blender": "4.5.17 LTS",
+ "frame": "the frame of world/layout.json, metres, +y up; every file stands at its place with no pose",
+ "vertexColour": "red: where moss gathers; green: where wet gathers; blue: how open the skin is (1 on every shape of this unit)",
+ "parts": [
+  {
+   "part": "gate.far-canopy",
+   "file": "far-canopy.glb",
+   "materials": [
+    "canopy-leaf"
+   ],
+   "triangles": 56320,
+   "bytes": 2032280
+  },
+  {
+   "part": "gate.hanging-moss",
+   "file": "hanging-moss.glb",
+   "materials": [
+    "hanging-moss"
+   ],
+   "triangles": 4528,
+   "bytes": 345728
+  },
+  {
+   "part": "gate.more-trunks-in-the-fog",
+   "file": "more-trunks-in-the-fog.glb",
+   "materials": [
+    "swamp-trunk-bark"
+   ],
+   "triangles": 6912,
+   "bytes": 462416
+  },
+  {
+   "part": "gate.roots-over-the-temple-top",
+   "file": "roots-over-the-temple-top.glb",
+   "materials": [
+    "pale-root-bark-of-the-temple-tree"
+   ],
+   "triangles": 22496,
+   "bytes": 1553908
+  },
+  {
+   "part": "gate.thin-bare-limbs",
+   "file": "thin-bare-limbs.glb",
+   "materials": [
+    "swamp-trunk-bark"
+   ],
+   "triangles": 5928,
+   "bytes": 428716
+  },
+  {
+   "part": "gate.thin-roots-beside-the-door",
+   "file": "thin-roots-beside-the-door.glb",
+   "materials": [
+    "pale-root-bark-of-the-temple-tree"
+   ],
+   "triangles": 4528,
+   "bytes": 314104
+  }
+ ],
+ "maps": {
+  "hanging-moss": {
+   "colour": "hanging-moss.colour.png",
+   "alpha": true,
+   "sizePx": [
+    1254,
+    1254
+   ],
+   "bytes": {
+    "colour": 1474067
+   },
+   "from": "hanging-moss.generated.png",
+   "cards": [
+    {
+     "uv": [
+      0.0,
+      0.037480063795853225,
+      0.18740031897926634,
+      1.0
+     ],
+     "px": [
+      235,
+      1207
+     ]
+    },
+    {
+     "uv": [
+      0.18740031897926634,
+      0.11722488038277512,
+      0.2902711323763955,
+      1.0
+     ],
+     "px": [
+      129,
+      1107
+     ]
+    },
+    {
+     "uv": [
+      0.2902711323763955,
+      0.17065390749601272,
+      0.4266347687400319,
+      1.0
+     ],
+     "px": [
+      171,
+      1040
+     ]
+    },
+    {
+     "uv": [
+      0.4266347687400319,
+      0.1762360446570973,
+      0.6299840510366826,
+      1.0
+     ],
+     "px": [
+      255,
+      1033
+     ]
+    },
+    {
+     "uv": [
+      0.6299840510366826,
+      0.46411483253588515,
+      0.8397129186602871,
+      1.0
+     ],
+     "px": [
+      263,
+      672
+     ]
+    }
+   ],
+   "reads": "colour: sRGB with alpha, 8 bits a channel: the sprigs of a generated picture (pipeline/generated/boardwalk/RECIPE.md) at their own size and with their own alpha, laid out again in rows so that each has a box to itself, the colour of the nearest leaf written under the clear pixels. cards: the box of each sprig as u0, v0, u1, v1 (row 0 of the file is v = 1) and its size in pixels. It does not repeat."
+  }
+ }
+}

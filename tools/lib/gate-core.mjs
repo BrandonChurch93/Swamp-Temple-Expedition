@@ -16,7 +16,7 @@
 import { thingsOf } from './things.mjs';
 import { pngSize } from './png.mjs';
 import { checkCut, cuesText, gridMap, keptListText } from './cut-core.mjs';
-import { gatherParts, partsSettings, registerText, standInState } from './parts-core.mjs';
+import { gatherParts, partsSettings, registerText, standInState, statesOf } from './parts-core.mjs';
 import { judgedCheck, judgedList } from './judged-core.mjs';
 import { besideNone } from './judge-core.mjs';
 import { WORLD_ADDRESS } from './preset-core.mjs';
@@ -548,10 +548,25 @@ export function worldDeterminismLine(ctx) {
   return runTool(ctx, 'determinism', ['--scene', WORLD_ADDRESS.scene, '--take', take], said);
 }
 
+// The line "every part registered", as the manager ruled it on Dec 3, 2026, 5:49 PM MT (the lead's note n1810): "The
+// line passes when every part has its row, every mark is one of the three, every `built` row holds by rule 54 of addendum
+// 005 and passes its rule 56, and every `fallback` row is one by the fallback chain." "It fails on a part without a row
+// and on a `built` row that fails rule 56." What a row must hold is read by parts-core.mjs, the same check as npm run
+// parts; here git is asked which files it tracks, once and only where a built row stands, and no answer is a fault.
 export function partsLine(ctx) {
   const settings = partsSettings(ctx.config);
   const under = (path) => ctx.list(path);
+  let known;
+  const tracked = (path) => {
+    if (known === undefined) {
+      let got = null;
+      try { got = ctx.run('git', ['ls-files', '-z']); } catch { got = null; }
+      known = got && got.code === 0 && typeof got.out === 'string' ? new Set(got.out.split('\0').filter(Boolean)) : null;
+    }
+    return known === null ? null : known.has(path);
+  };
   const repo = {
+    tracked,
     exists: (path) => ctx.read(path) !== null,
     isFolder: (path) => under(path).length > 0,
     read: (path) => ctx.read(path),
@@ -569,10 +584,8 @@ export function partsLine(ctx) {
   const rows = Object.entries(got.register.units).flatMap(([unit, body]) => body.parts.map((row) => ({ unit, ...row })));
   const empty = settings.units.filter((unit) => !rows.some((row) => row.unit === unit));
   if (empty.length) return fail(`a unit lists no part: ${empty.join(', ')}`);
-  const standIn = standInState(settings);
-  const other = rows.filter((row) => row.state !== standIn);
-  if (other.length) return fail(`in Phase 2 every part is listed as \`${standIn}\` (step 8); ${other.length} read otherwise: ${short(other.map((row) => `${row.id} (${row.state})`).join(', '), 140)}`);
-  return pass(`${rows.length} parts of ${settings.units.length} units in ${settings.register}, each listed as \`${standIn}\`; the register is as the folders' lists stand`);
+  const counts = statesOf(settings).map((state) => `${rows.filter((row) => row.state === state).length} \`${state}\``).join(', ');
+  return pass(`${rows.length} parts of ${settings.units.length} units in ${settings.register}: ${counts}; every row holds what its state asks (addendum 005, rules 54 to 56), git holds the files of every built row, and the register is as the folders' lists stand`);
 }
 
 export function judgedLine(ctx) {

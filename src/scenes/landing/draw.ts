@@ -5,9 +5,10 @@
 import type { FolderDrawing } from '../../core/draw.ts';
 import { thingOf } from '../area.ts';
 import { standInOf, stillStandIns } from '../standins.ts';
-import { UNIT } from './system.ts';
+import { UNIT, boatHere, type LandingSlot } from './system.ts';
 
-export const drawing: FolderDrawing<null> = {
+export const drawing: FolderDrawing<LandingSlot> = {
   slot: UNIT,
-  draw: (_slot, _tick, world) => [...stillStandIns(world.sources, UNIT), standInOf(UNIT, thingOf(world.sources, UNIT, 'boat'))],
+  // One flat boat (addendum 009, rule 12): drawn here until it stands at the foot of the flight, and not after.
+  draw: (slot, _tick, world) => [...stillStandIns(world.sources, UNIT), ...(boatHere(slot, world) ? [standInOf(UNIT, thingOf(world.sources, UNIT, 'boat'))] : [])],
 };

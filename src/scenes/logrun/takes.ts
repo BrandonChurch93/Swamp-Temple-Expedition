@@ -241,14 +241,15 @@ export function wallStandIns(world: World, unit: string, away: readonly string[]
 
 /**
  * The drawing of a unit of plain mechanisms: its things without those a take took away, and never one that is the
- * hands' to draw; and beside a thing that is held in the way its stand-ins to the walls, as long as it stands.
+ * hands' to draw; and beside a thing that is held in the way its stand-ins to the walls, as long as it stands. `more`
+ * gives what the unit draws of its own in every state (a crown over its tree): it goes down with the rest.
  */
-export function goneDrawing(unit: string): FolderDrawing<GoneSlot | undefined> {
+export function goneDrawing(unit: string, more: (sources: WalkSources) => StandIn[] = () => []): FolderDrawing<GoneSlot | undefined> {
   return {
     slot: unit,
     draw: (part, _tick, world) => {
       const away = part ? awayAt(part, world, unit) : [];
-      return lowered([...goneList(world.sources, unit, [...away, ...handsParts(world, unit)]), ...wallStandIns(world, unit, away)], part?.sink);
+      return lowered([...goneList(world.sources, unit, [...away, ...handsParts(world, unit)]), ...wallStandIns(world, unit, away), ...more(world.sources)], part?.sink);
     },
   };
 }

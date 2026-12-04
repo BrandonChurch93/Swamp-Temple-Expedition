@@ -332,7 +332,7 @@
  ],
  "check": {
   "points": 4000,
-  "seeTheSun": 188,
+  "seeTheSun": 190,
   "ofThoseOutsideEveryShaft": 9,
   "note": "points by the seed between the water and 6 m over the outside areas; rays against the shapes of this script and the plain solids of the other outside things of world/layout.json; outside means more than a shaft radius and 1.5 m from every axis"
  }

@@ -456,6 +456,18 @@
           "src/scenes/heart/draw.ts"
         ]
       }
+    },
+    {
+      "id": "heart.giant-tree-of-the-heart-crown",
+      "name": "Giant tree of the heart, crown",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/heart/draw.ts"
+        ]
+      }
     }
   ]
 }
