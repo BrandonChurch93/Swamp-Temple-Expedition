@@ -1581,6 +1581,8 @@ none
 - Dec 4, 2026, 6:32 AM MT: status s2250: four pictures of the causeway head's v88, none opened by the lead: film and rough tiers beside its pictures, v87 before, the eye and cheek at the frame's own size.
 - Dec 4, 2026, 6:37 AM MT: compaction, the hundred-and-seventy-third. The check of the approved pictures passed, 26 of 26. Before its reading, a fault: the manager's mail sent, s2250's four pictures shared, its tick pushed; nothing taken back.
 - Dec 4, 2026, 6:45 AM MT: compaction, the hundred-and-seventy-fourth. The check of the approved pictures passed, 26 of 26. Before its reading, a fault: status s2250 sent, the hands' mail logged, three pictures kept unopened; nothing taken back.
+- Dec 4, 2026, 6:56 AM MT: compaction, the hundred-and-seventy-fifth. The check of the approved pictures passed, 26 of 26. Before its reading, a fault: the working copy published, check off; nothing taken back.
+- Dec 4, 2026, 7:03 AM MT: compaction, the hundred-and-seventy-sixth. The check of the approved pictures passed, 26 of 26. Before its reading, a fault: note n2420's four parts written, unsent; nothing taken back.
 
 ## From planning (Dec 1, 2026)
 
