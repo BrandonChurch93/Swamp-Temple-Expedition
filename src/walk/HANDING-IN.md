@@ -19,7 +19,7 @@ For the builders of `src/scenes/`, `src/hands/` and `src/creatures/`. Written by
    - `waters`: `contract.ts` 95 to 96 (`Water`). Water that stands. With his feet in it his gait is `wade`; his speed is `speedInWaterMps` (`timing.ts`).
 5. **The places.** `contract.ts` 97 to 98 (`Place`): where a state of the table is, seen from above. A going with no
    thing happens at the tick his feet stand in a place of the state it leads to; a state with no place is never walked
-   into. Not so the step back of the fight and the head under water: his feet and his eyes tell them. States that need one:
+   into. Of two states joined by such a going each way, the one to the earlier state waits till his feet have left the place of the state he is in: where the two places share ground the table never steps back. Not so the step back of the fight and the head under water: his feet and his eyes tell them. States that need one:
    - landing: `landing.dock`, `landing.run`. Boardwalk: `boardwalk.curtain`, `boardwalk.end`. Crossing:
      `crossing.water`, `crossing.shallows`, `crossing.climb`. Causeway: `causeway.flight`, `causeway.vines`.
    - gate: `gate.vines`, `gate.socket`, `gate.backCauseway`, `gate.backFlight`, `gate.backShallows`.
