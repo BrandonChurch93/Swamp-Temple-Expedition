@@ -19,6 +19,7 @@ CFG = json.load(open(os.path.join(ROOT, 'config', 'showcase.json'), encoding='ut
 LAY = json.load(open(os.path.join(ROOT, CFG['world']['layout']['path']), encoding='utf8'))
 SH = json.load(open(flag('shapes') or os.path.join(HERE, 'shapes.json'), encoding='utf8'))
 SEED = CFG['seed']
+LOOK_FILE = json.load(open(os.path.join(ROOT, CFG['look']['file']), encoding='utf8'))   # read for the working look alone: the moss colour the look lays on the page
 AREA = [a for a in LAY['areas'] if a.get('unit') == UNIT][0]
 SUN = Vector(LAY['sun']['on_arrival']['direction_to_sun'])
 ST = SH['stone']
@@ -32,11 +33,12 @@ def slug(name):
 
 class Shape:
     """The triangles of one material of one part, gathered in the layout's frame."""
-    def __init__(self): self.v, self.f, self.uv = [], [], []
-    def add(self, V, F, UV):
-        base = len(self.v); self.v += V; self.uv += UV
+    def __init__(self): self.v, self.f, self.uv, self.col = [], [], [], []
+    def add(self, V, F, UV, C=None):
+        base = len(self.v); self.v += V; self.uv += UV; self.col += C if C is not None else [OPEN] * len(V)
         self.f += [[base + i for i in f] for f in F]
 
+OPEN = (0.0, 0.0, 1.0)  # the look's masks of a corner where no moss and no wet gather and the skin lies open (src/core/draw.ts: red moss, green wet, blue open)
 PARTS = {}  # part id -> material name -> Shape
 DRESSING = []  # the parts that are dressing and no thing of the layout: part id, name, the layout's solid each lies against
 def shape(part, material): return PARTS.setdefault(part, {}).setdefault(material, Shape())
@@ -65,9 +67,13 @@ def ticks(h, r, cell):
     n = max(1, round((2 * (h - r)) / cell)); inner = [-(h - r) + 2 * (h - r) * i / n for i in range(n + 1)]
     return [-h] + inner + [h]
 
-def block(sh, lo, hi, rng, tile=1.0, unseen=()):
+def block(sh, lo, hi, rng, tile=1.0, unseen=(), seen=(), deep=None):
     """One stone: a box with worn edges, its faces worn in and out by a field of its place, a corner knocked off here and there,
-    an edge broken away on a few. A face named in `unseen` (axis, side) lies against the solid's core and is not made."""
+    an edge broken away on a few. A face named in `unseen` (axis, side) lies against the solid's core, or under the stone above, and is not made.
+    A face named in `seen` looks into the hall; every other face lies in a joint. Where `deep` (axis, side of the face that is seen) is given,
+    a joint face has along that axis only its seen edge, the line where the worn edge begins, and its far end: the eye sees no further into a joint.
+    Every corner carries the look's masks: moss gathers in the joints, low on a wall and on what looks up; wet on the paving, low on a wall and in runs down it."""
+    M = ST['masks']; floor = AREA['floor_y']
     c = [(lo[i] + hi[i]) / 2 for i in range(3)]; h = [(hi[i] - lo[i]) / 2 for i in range(3)]
     r = min(rng.uniform(*ST['edgeM']), min(h) * 0.45); off = rng.uniform(0, 1000)
     chips = {k: rng.uniform(0.3, 1.0) * ST['chipM'] for k in range(8) if rng.random() < ST['chipShare01']}
@@ -87,22 +93,36 @@ def block(sh, lo, hi, rng, tile=1.0, unseen=()):
         w = Vector(c) + p; s = ST['wearScaleM']
         n = Vector((noise.noise(Vector((w.x / s, w.y / s, w.z / s + off))), noise.noise(Vector((w.x / s + 31.7, w.y / s, w.z / s + off))), noise.noise(Vector((w.x / s, w.y / s + 17.3, w.z / s + off)))))
         return tuple(w + n * ST['wearM'])
-    V, F, UV = [], [], []
+    def masks(q, w, a, sgn):
+        b, d = (a + 1) % 3, (a + 2) % 3; joint = (a, sgn) not in seen
+        e = max((abs(q[b]) - (h[b] - r)) / r, (abs(q[d]) - (h[d] - r)) / r) if r > 1e-9 else -1.0     # under 0 on the face, 0 where the worn edge begins, 1 at the joint
+        edge = 1.0 if joint or e > 0.5 else M['wornLine01'] if e > -1e-6 else 0.0
+        low = max(0.0, min(1.0, 1.0 - (w[1] - floor) / M['lowOverM'])); up = 1.0 if a == 1 and sgn > 0 else 0.0
+        n = 0.5 + 0.5 * noise.noise(Vector((w[0] / M['patchM'], w[1] / M['patchM'], w[2] / M['patchM'] + 71.3)))
+        moss = edge * lerp(M['jointHigh01'], 1.0, low) * min(1.0, 2 * n) + (1 - edge) * (M['faceLow01'] * low + M['faceUp01'] * up) * max(0.0, 2 * n - 0.8)
+        pool = 0.5 + 0.5 * noise.noise(Vector((w[0] / M['poolM'], 3.7, w[2] / M['poolM'])))
+        run = 0.5 + 0.5 * noise.noise(Vector((w[0] / M['runM'], w[1] / (M['runM'] * M['runLong']), w[2] / M['runM'] + 13.1)))
+        wet = M['floorWet01'] + (pool - 0.5) * M['poolTimes'] if up else low * M['wallLowWet01'] + max(0.0, run - 0.55) * 2 * M['run01']
+        return (max(0.0, min(1.0, moss)), max(0.0, min(1.0, wet)), 1.0 - M['shut01'] * edge)
+    def along(axis, a):
+        if deep is not None and axis == deep[0] and a != deep[0]: return sorted([deep[1] * h[axis], deep[1] * (h[axis] - r), -deep[1] * h[axis]])
+        return ticks(h[axis], r, ST['cellM'])
+    V, F, UV, C = [], [], [], []
     for a in range(3):
-        b, d = (a + 1) % 3, (a + 2) % 3; tb, td = ticks(h[b], r, ST['cellM']), ticks(h[d], r, ST['cellM'])
+        b, d = (a + 1) % 3, (a + 2) % 3; tb, td = along(b, a), along(d, a)
         for sgn in (-1, 1):
             if (a, sgn) in unseen: continue
             base = len(V)
             for i in tb:
                 for j in td:
                     q = [0, 0, 0]; q[a] = sgn * h[a]; q[b] = i; q[d] = j
-                    V.append(place(q)); UV.append(((c[b] + i) / tile, (c[d] + j) / tile))
+                    w = place(q); V.append(w); UV.append(((c[b] + i) / tile, (c[d] + j) / tile)); C.append(masks(q, w, a, sgn))
             nb, nd = len(tb), len(td)
             for i in range(nb - 1):
                 for j in range(nd - 1):
                     k0, k1, k2, k3 = base + i * nd + j, base + (i + 1) * nd + j, base + (i + 1) * nd + j + 1, base + i * nd + j + 1
                     F.append([k0, k1, k2, k3] if sgn > 0 else [k0, k3, k2, k1])
-    sh.add(V, F, UV)
+    sh.add(V, F, UV, C)
 
 def plain(sh, lo, hi):
     V = [(x, y, z) for x in (lo[0], hi[0]) for y in (lo[1], hi[1]) for z in (lo[2], hi[2])]
@@ -158,7 +178,12 @@ def build():
                 if a == thin: l2[a] += max(0.0, -proud) ; h2[a] -= max(0.0, -proud)
                 else: l2[a] += j; h2[a] -= j
             away = 1 if (lo[thin] + hi[thin]) / 2 > MID[thin] else -1          # the side of the solid that looks away from the hall's middle
-            block(sh, l2, h2, rng, unseen=((thin, away),) if kind in ('wall', 'floor') else ()); facts['blocks'] += 1
+            inner = -1 if (lo[0] + hi[0]) / 2 > MID[0] else 1                   # the side that looks across the hall, toward its middle line
+            if kind in ('wall', 'floor'): faces = dict(unseen=((thin, away),), seen=((thin, -away),), deep=(thin, -away))
+            elif kind == 'vault': faces = dict(unseen=((1, 1),), seen=((1, -1), (0, inner)))        # a stone of the vault shows its underside and the riser toward the middle; the step above lies on its top
+            elif kind == 'capstone': faces = dict(unseen=((1, 1),), seen=((1, -1),))
+            else: faces = dict(seen=((0, -1), (0, 1), (2, -1), (2, 1)))                             # a pier's course shows its four sides
+            block(sh, l2, h2, rng, **faces); facts['blocks'] += 1
         core = [(list(lo), list(hi))]
         for v in VOIDS: core = [piece for b in core for piece in without(b[0], b[1], v[0], v[1])]
         for c_lo, c_hi in core:
@@ -166,15 +191,31 @@ def build():
             if all(h2[a] > l2[a] for a in range(3)): plain(shape(part, 'core'), l2, h2)
     return facts
 
-def tube(sh, pts, radii, sides, tile, both=False):
-    """One root: a tube along its points, a ring of `sides` at each, closed at its tip, and at its start too where that end lies open to the eye (`both`)."""
+def sides_for(r):
+    """How many sides the ring of a root has, by its greatest radius: a thick trunk is round, and only the thinnest strands keep three sides
+    (the lead's bound of note n2000, Dec 3, 2026, 8:03 PM MT: thin where the eye does not see it; a six-sided trunk is not handed in)."""
+    return next((n for below, n in SH['roots']['sidesByRadiusM'] if r < below), SH['roots']['sidesByRadiusM'][-1][1])
+
+def knot_for(rng):
+    """The gnarl of one thick root: a few cords grown into one, winding round it, and lumps of its place. Drawn from a seed of its own, so that no root moves for it."""
+    K = SH['roots']['knots']
+    return {'cords': rng.choice(K['cords']), 'cord01': rng.uniform(*K['cord01']), 'turnsPerM': rng.uniform(*K['turnsPerM']) * rng.choice((-1, 1)), 'phase': rng.uniform(0, 2 * math.pi), 'lump01': K['lump01'], 'lumpM': K['lumpM'], 'fromSides': K['fromSides']}
+
+def tube(sh, pts, radii, sides, tile, both=False, knot=None):
+    """One root: a tube along its points, a ring of `sides` at each, closed at its tip, and at its start too where that end lies open to the eye (`both`).
+    With `knot` and sides enough to show it, the ring is no circle: cords wind round the root and it is lumpy."""
     V, F, UV, along = [], [], [], 0.0
+    if knot and sides < knot['fromSides']: knot = None
     for i, p in enumerate(pts):
         p = Vector(p); d = (Vector(pts[min(i + 1, len(pts) - 1)]) - Vector(pts[max(i - 1, 0)])).normalized()
         u = d.cross(Vector((1, 0, 0)) if abs(d.x) < 0.9 else Vector((0, 0, 1))).normalized(); v = d.cross(u)
         if i: along += (p - Vector(pts[i - 1])).length
         for k in range(sides):
-            t = 2 * math.pi * k / sides; V.append(tuple(p + (u * math.cos(t) + v * math.sin(t)) * radii[i])); UV.append((k / sides, along / tile))
+            t = 2 * math.pi * k / sides; out = u * math.cos(t) + v * math.sin(t); rr = radii[i]
+            if knot:
+                w = (p + out * rr) / knot['lumpM']
+                rr *= 1 + knot['cord01'] * math.cos(knot['cords'] * t + knot['phase'] + 2 * math.pi * knot['turnsPerM'] * along) + knot['lump01'] * noise.noise(Vector((w.x + knot['phase'], w.y, w.z)))
+            V.append(tuple(p + out * rr)); UV.append((k / sides, along / tile))
     for i in range(len(pts) - 1):
         for k in range(sides):
             a, b = i * sides + k, i * sides + (k + 1) % sides; F.append([a, b, b + sides, a + sides])
@@ -194,7 +235,7 @@ def build_roots():
     R = SH['roots']; facts = {'solids': 0, 'roots': 0}
     for s in AREA['solids']:
         if s['kind'] != 'root': continue
-        how = hung(s); K = R[how]; lo, hi = box_of(s); rng = rng_for(s['name']); part = f'{UNIT}.{slug(s["name"])}'; sh = shape(part, slug(R['material'])); facts['solids'] += 1
+        how = hung(s); K = R[how]; lo, hi = box_of(s); rng = rng_for(s['name']); rng_k = rng_for(s['name'] + ':knots'); part = f'{UNIT}.{slug(s["name"])}'; sh = shape(part, slug(R['material'])); facts['solids'] += 1
         turn = math.radians(s.get('turn_y_deg', 0)); c = s['centre']
         def placed(q):
             """A point given along and across the solid, as it stands in the hall: turned about the solid's middle as the layout turns it."""
@@ -228,7 +269,7 @@ def build_roots():
                     x = x0 + noise.noise(Vector((off, y / K['swayScaleM'], 0))) * sway + noise.noise(Vector((off, y / K['wobbleScaleM'], 3.1))) * K['wobbleM']
                     z = z0 + noise.noise(Vector((off, y / K['swayScaleM'], 5.3))) * sway + noise.noise(Vector((off, y / K['wobbleScaleM'], 9.2))) * K['wobbleM']
                     q = keep([x, y, z], r); q[1] = y; pts.append(placed(q)); radii.append(r)
-            tube(sh, pts, radii, 3 if fine else K['sides'], R['tileM']); facts['roots'] += 1
+            tube(sh, pts, radii, 3 if fine else max(K['sides'], sides_for(max(radii))) if how == 'thick' else K['sides'], R['tileM'], knot=knot_for(rng_k) if how == 'thick' and not fine else None); facts['roots'] += 1
         area = (hi[0] - lo[0]) * (hi[2] - lo[2])
         for _ in range(max(1, round(K['perSquareM'] * area)) if how != 'lying' else K['count']): one(K, how)
         for _ in range(round(K.get('finePerSquareM', 0) * area)): one(K, how, True)
@@ -239,7 +280,7 @@ def build_wall_strands():
     are no solid, carry no state and are never cut. A thick one flares out over the floor at its foot; in front of a void only thin ones hang."""
     W = SH['wallStrands']; solids = {s['name']: s for s in AREA['solids']}; facts = {'groups': 0, 'strands': 0}; floor = AREA['floor_y']
     for G in W['groups']:
-        s = solids[G['at']]; lo, hi = box_of(s); rng = rng_for('strands:' + G['name']); part = f'{UNIT}.{slug(G["name"])}'; sh = shape(part, slug(W['material'])); facts['groups'] += 1
+        s = solids[G['at']]; lo, hi = box_of(s); rng = rng_for('strands:' + G['name']); rng_k = rng_for('strands:' + G['name'] + ':knots'); part = f'{UNIT}.{slug(G["name"])}'; sh = shape(part, slug(W['material'])); facts['groups'] += 1
         DRESSING.append({'part': part, 'name': G['name'], 'at': G['at']})
         inward = 1 if s['centre'][0] < MID[0] else -1; face = hi[0] if inward > 0 else lo[0]                       # the face toward the hall's middle
         z0 = G.get('zFrom', box_of(solids[G['runsOnFrom']])[0][2] if 'runsOnFrom' in G else hi[2]); z1 = G.get('zTo', lo[2]); top = floor + G['topM']
@@ -255,7 +296,7 @@ def build_wall_strands():
                 run = rng.uniform(*W['flareRunM']); bend = rng.uniform(-0.6, 0.6); x, y, z = pts[-1]; k = max(2, round(run / W['stepM']))
                 for i in range(1, k + 1):
                     t = i / k; r = r0 * lerp(1.0, 0.3, t); pts.append([x + inward * run * t, foot + r, z + bend * run * t]); radii.append(r)
-            tube(sh, pts, radii, sides, SH['roots']['tileM']); facts['strands'] += 1
+            tube(sh, pts, radii, max(sides, sides_for(max(radii))) if flare else sides, SH['roots']['tileM'], knot=knot_for(rng_k) if flare else None); facts['strands'] += 1
             if flare:                                                                                              # a thick trunk is a few stems grown together: thinner ones wind round it
                 for _c in range(rng.randint(*W['companions'])):
                     share = rng.uniform(*W['companionRadius01']); a0 = rng.uniform(0, 2 * math.pi); turns = rng.uniform(*W['companionTurns']) * rng.choice((-1, 1)); cp, cr = [], []
@@ -308,7 +349,8 @@ def to_blender():
         for mat, sh in by_mat.items():
             if not sh.f: continue
             me = bpy.data.meshes.new(f'{part}:{mat}'); me.from_pydata([(p[0], -p[2], p[1]) for p in sh.v], [], sh.f)
-            uv = me.uv_layers.new(name='UVMap')
+            uv = me.uv_layers.new(name='UVMap'); col = me.color_attributes.new('Color', 'FLOAT_COLOR', 'POINT')
+            for vi, c in enumerate(sh.col): col.data[vi].color = (c[0], c[1], c[2], 1.0)
             for li, loop in enumerate(me.loops): uv.data[li].uv = sh.uv[loop.vertex_index]
             for poly in me.polygons: poly.use_smooth = mat != 'core'
             if mat not in mats: mats[mat] = bpy.data.materials.new(mat)
@@ -326,7 +368,7 @@ def export(objects, out, facts):
         bpy.context.view_layer.objects.active = mine[0]
         file = os.path.join(out, part.split('.', 1)[1] + '.glb')
         bpy.ops.export_scene.gltf(filepath=file, export_format='GLB', use_selection=True, export_yup=True, export_apply=True, export_tangents=True, export_normals=True,
-                                  export_texcoords=True, export_materials='EXPORT', export_extras=False, export_animations=False, export_cameras=False, export_lights=False)
+                                  export_texcoords=True, export_materials='EXPORT', export_vertex_color='ACTIVE', export_all_vertex_colors=True, export_extras=False, export_animations=False, export_cameras=False, export_lights=False)
         table.append({'part': part, 'file': os.path.basename(file), 'materials': sorted({o.data.materials[0].name for o in mine}),
                       'triangles': sum(len(p.vertices) - 2 for o in mine for p in o.data.polygons), 'bytes': os.path.getsize(file),
                       'sha256': hashlib.sha256(open(file, 'rb').read()).hexdigest()})
@@ -355,6 +397,20 @@ def render(mats, png, view):
         ramp.color_ramp.elements[0].position = 0.5 - look['share01'] * 0.25; ramp.color_ramp.elements[1].position = 0.5 + (1 - look['share01']) * 0.25
         mix.inputs['Color1'].default_value = (*Rr['colours'][name], 1); mix.inputs['Color2'].default_value = (*look['second'], 1)
         nt.links.new(co.outputs['Object'], nz.inputs['Vector']); nt.links.new(nz.outputs['Fac'], ramp.inputs['Fac']); nt.links.new(ramp.outputs['Color'], mix.inputs['Fac']); nt.links.new(mix.outputs['Color'], bsdf.inputs['Base Color'])
+        if look.get('masks'):
+            # and the look's masks, as a working stand-in for what the look lays by them on the page (src/core/draw.ts): moss where the file's red is full,
+            # in the look's own moss colour (config/look.json, read by code), and wet where its green is full: darker and smooth, so that it mirrors the light.
+            K = look['masks']; vc = nt.nodes.new('ShaderNodeVertexColor'); vc.layer_name = 'Color'; sep = nt.nodes.new('ShaderNodeSeparateColor'); nt.links.new(vc.outputs['Color'], sep.inputs['Color'])
+            def times(socket, by):
+                m = nt.nodes.new('ShaderNodeMath'); m.operation = 'MULTIPLY'; m.use_clamp = True; m.inputs[1].default_value = by; nt.links.new(socket, m.inputs[0]); return m.outputs['Value']
+            damp = nt.nodes.new('ShaderNodeMixRGB'); damp.blend_type = 'MULTIPLY'; damp.inputs['Color2'].default_value = (K['wetDark01'],) * 3 + (1,)
+            nt.links.new(times(sep.outputs['Green'], K['wet01']), damp.inputs['Fac']); nt.links.new(mix.outputs['Color'], damp.inputs['Color1'])
+            green = nt.nodes.new('ShaderNodeMixRGB'); green.inputs['Color2'].default_value = (*[v * K['mossBright'] for v in LOOK_FILE['surfaces']['mossColour']], 1)
+            nt.links.new(times(sep.outputs['Red'], K['moss01']), green.inputs['Fac']); nt.links.new(damp.outputs['Color'], green.inputs['Color1']); nt.links.new(green.outputs['Color'], bsdf.inputs['Base Color'])
+            dry = nt.nodes.new('ShaderNodeMapRange'); dry.inputs['To Min'].default_value = look['roughness']; dry.inputs['To Max'].default_value = K['wetRoughness']
+            nt.links.new(times(sep.outputs['Green'], K['wet01']), dry.inputs['Value'])
+            rough = nt.nodes.new('ShaderNodeMapRange'); rough.inputs['To Max'].default_value = K['mossRoughness']
+            nt.links.new(times(sep.outputs['Red'], K['moss01']), rough.inputs['Value']); nt.links.new(dry.outputs['Result'], rough.inputs['To Min']); nt.links.new(rough.outputs['Result'], bsdf.inputs['Roughness'])
         if look.get('grainM'):
             # and its grain, a working stand-in for the sheet's normal map: small pits and ridges, so that a face does not read as poured
             gz = nt.nodes.new('ShaderNodeTexNoise'); bump = nt.nodes.new('ShaderNodeBump'); gz.inputs['Scale'].default_value = 1.0 / look['grainM']; gz.inputs['Detail'].default_value = 10.0; gz.inputs['Roughness'].default_value = 0.7

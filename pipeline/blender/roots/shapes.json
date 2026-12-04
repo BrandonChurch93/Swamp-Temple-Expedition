@@ -52,18 +52,18 @@
    ]
   },
   "jointM": [
-   0.012,
-   0.035
+   0.02,
+   0.05
   ],
   "jointNote": "The open joint between two blocks.",
   "proudM": [
-   -0.07,
-   0.03
+   -0.04,
+   0.02
   ],
   "proudNote": "How far a block's face stands before or behind its neighbours'.",
   "edgeM": [
-   0.008,
-   0.03
+   0.015,
+   0.045
   ],
   "edgeNote": "The radius of a block's worn edge.",
   "cellM": 0.4,
@@ -81,8 +81,26 @@
   "brokenM": 0.2,
   "brokenShare01": 0.14,
   "brokenNote": "A block with an edge broken away: how deep, and the share of blocks that have one.",
-  "leanM": 0.035,
-  "leanNote": "How far a face leans in over its length: no face is true."
+  "leanM": 0.02,
+  "leanNote": "How far a face leans in over its length: no face is true.",
+  "masks": {
+   "wornLine01": 0.55,
+   "lowOverM": 2.4,
+   "patchM": 0.7,
+   "jointHigh01": 0.35,
+   "faceLow01": 0.5,
+   "faceUp01": 0.45,
+   "poolM": 1.3,
+   "poolTimes": 2.2,
+   "floorWet01": 0.55,
+   "wallLowWet01": 0.7,
+   "runM": 0.35,
+   "runLong": 9.0,
+   "run01": 0.6,
+   "shut01": 0.85
+  },
+  "masksNote": "The look's masks, written at every corner of a stone as its vertex colour (src/core/draw.ts: red where moss gathers, green where wet gathers, blue how open the skin is), by kit/03-METHOD.md, The places (\"Dirt, wear and damp go where water, feet and growth would put them\") and kit/04-LOOK.md, 2. Moss (red): full in a joint near the floor, falling to jointHigh01 of it lowOverM metres up, a share of wornLine01 on the line where a stone's worn edge begins, broken into patches of patchM; on a stone's open face only low down (faceLow01) and where it looks up (faceUp01), in patches. Wet (green): on what looks up, floorWet01 with pools of poolM (poolTimes how sharply a pool stands off); on a wall, wallLowWet01 at the floor falling to none lowOverM up, and runs down it of runM across and runLong times that long (run01). Open (blue): one on a face, less by shut01 in a joint. All the build's own starting numbers, by eye beside S07.",
+  "take11Note": "Take 11 (the lead's note n2000, Dec 3, 2026, 8:03 PM MT: thin where the eye does not see it; then the stone's joints, worn edges and what grows in the joints): a face that lies in a joint of a wall or of the floor keeps along the stone's depth only its seen edge, the line where the worn edge begins and its far end, and the top of a vault stone, on which the step above lies, is not made; the triangles that saves go to round thick trunks. The joints are wider (jointM was [0.012, 0.035]) and the edges more worn (edgeM was [0.008, 0.03]), a stone stands back or proud less (proudM was [-0.07, 0.03]) and leans less (leanM was 0.035): in take 10 the wall read as tilted smooth slabs with no joint between them."
  },
  "render": {
   "note": "The working look: the hall's stone and uncut roots, lit by the daylight of each opening the layout names in `fires` (a light outside each hole, aimed as its note says, the hole's own stone cutting its edges), in mist that shows the shafts, with one small warm lamp beside and over the eye, where a walker's hand would hold a lantern (lampFromEyeM; S07's key note: the orange light on the near wall is the walker's lantern) and a weak working lamp in the hall's middle; dark ground and dark mass stand where the layout has other rooms or nothing, and each way in or on is a dark threshold. The colours are working stand-ins for the materials' sheets, which are the look's. No webs, no murals, no mushrooms, no puddles: those are other rows. Never the world's own frame.",
@@ -139,7 +157,15 @@
     "roughness": 0.38,
     "grainM": 0.12,
     "grain01": 0.8,
-    "grainDeepM": 0.02
+    "grainDeepM": 0.02,
+    "masks": {
+     "moss01": 1.0,
+     "mossBright": 1.6,
+     "wet01": 1.0,
+     "wetDark01": 0.45,
+     "wetRoughness": 0.06,
+     "mossRoughness": 0.95
+    }
    },
    "ripple-ring-carved-stone": {
     "second": [
@@ -152,7 +178,15 @@
     "roughness": 0.42,
     "grainM": 0.12,
     "grain01": 0.8,
-    "grainDeepM": 0.02
+    "grainDeepM": 0.02,
+    "masks": {
+     "moss01": 1.0,
+     "mossBright": 1.6,
+     "wet01": 1.0,
+     "wetDark01": 0.45,
+     "wetRoughness": 0.06,
+     "mossRoughness": 0.95
+    }
    },
    "hanging-root-curtain": {
     "second": [
@@ -222,7 +256,8 @@
    -0.7,
    0.85,
    -0.5
-  ]
+  ],
+  "masksNote": "masks: how the working look shows the look's masks of the stone, a stand-in for what the look lays by them on the page: moss01 and wet01 how much of each mask shows, mossBright times the look's own moss colour (config/look.json, surfaces.mossColour, read by code), wetDark01 how dark wet stone is beside dry, wetRoughness and mossRoughness the roughness of each. The working look's own numbers; nothing of them is exported."
  },
  "roots": {
   "note": "How a root solid of the layout is filled with roots, as they stand uncut. Counts and thicknesses lean on world/inventory.json, area 6, Hanging roots (about 40 thick strands at the near left, about 60 thin ones across the hall, 5 thick at the right; 0.01 to 0.15 thick, 3 to 6 long) and Roots sprawling over the floor (about 12; 0.03 to 0.12 thick, 1 to 4 long), by eye beside S07. A hanging root stays inside its solid's box; a lying one keeps the solid's height and its run along it, turned as the layout turns the solid, and wanders across it past the edge (fanM), as dressing. Among the strands the inventory counts hang fine ones (finePerSquareM), by eye beside S07.",
@@ -319,7 +354,53 @@
    "start01": 0.3,
    "startOver01": 0.18,
    "take9Note": "Take 9, by the lead's eye on take 8 beside S07 (note n1920): inside the layout's box of the lying roots fewer, thinner, curved lengths, with paving showing between them; the box itself stays."
-  }
+  },
+  "sidesByRadiusM": [
+   [
+    0.007,
+    3
+   ],
+   [
+    0.013,
+    4
+   ],
+   [
+    0.02,
+    5
+   ],
+   [
+    0.03,
+    6
+   ],
+   [
+    0.042,
+    8
+   ],
+   [
+    9.0,
+    10
+   ]
+  ],
+  "sidesNote": "How many sides the ring of a root has, by its greatest radius in metres (under the first number of a pair: the second): a thick trunk near the walker is round and only the thinnest strands keep three sides (the lead's bound of note n2000). A thick root of a layout's curtain has never fewer than its own `sides`, a trunk down a wall never fewer than wallStrands.thickSides.",
+  "knots": {
+   "cords": [
+    2,
+    3,
+    3
+   ],
+   "cord01": [
+    0.1,
+    0.22
+   ],
+   "turnsPerM": [
+    0.25,
+    0.9
+   ],
+   "lump01": 0.24,
+   "lumpM": 0.07,
+   "fromSides": 6
+  },
+  "knotsNote": "The gnarl of a thick root (the lead's eye, notes n1920 and n2000: the roots read as smooth tubes; S07 has gnarled trunks): its ring is no circle. A few cords grown into one wind round it (cords, each cord01 of the radius deep, turnsPerM turns a metre, either way) and it is lumpy (lump01 of the radius, lumps of lumpM). Only a root with fromSides sides or more shows it. Drawn from a seed of its own, so that no root moved for it. The build's own starting numbers, by eye beside S07."
  },
  "litter": {
   "note": "Leaves and twigs on the floor, by eye beside S07: so many flat pieces a square metre of the floor at the walls, a share of that on the middle line, each a lozenge of two triangles lying a little over the slabs, two edges curled up. The material name is a working name of the build, not ruled.",
@@ -352,7 +433,7 @@
    0.018
   ],
   "tip01": 0.55,
-  "thickSides": 6,
+  "thickSides": 8,
   "thinSides": 3,
   "stepM": 0.22,
   "offWallM": [
@@ -476,6 +557,7 @@
   "kinkM": 0.035,
   "kinkScaleM": 0.28,
   "take9Note": "Take 9, by the lead's eye on take 8 beside S07 (note n1920, Dec 3, 2026, 7:16 PM MT: smooth putty tubes of one thickness; the left wall's trunks too few and too fat at the foot): a thick trunk's radius is drawn from thickRadiusM with the draw raised to thickRadiusPower, so that most are slim and a few are stout; every strand swells and narrows along its length by gnarl01 of its radius over gnarlScaleM and kinks sideways by kinkM over kinkScaleM. The counts of the two wall groups are raised over the manager's reader's (ESTIMATED) counts on the same word; the places stay his.",
-  "take10Note": "Take 10: take 9 came to 203,125 triangles, over budgets.rough; the thin strands of the two wall groups are fewer again and a thick trunk has thickSides 6, and the stoutest trunk is slimmer (the lead's eye, note n1920: too fat at the foot)."
+  "take10Note": "Take 10: take 9 came to 203,125 triangles, over budgets.rough; the thin strands of the two wall groups are fewer again and a thick trunk has thickSides 6, and the stoutest trunk is slimmer (the lead's eye, note n1920: too fat at the foot).",
+  "take11Note": "Take 11: a thick trunk has thickSides 8 or more by its radius (roots.sidesByRadiusM) and is corded and lumpy (roots.knots); the lead's bound of note n2000: a six-sided trunk is not handed in."
  }
 }
