@@ -1,5 +1,5 @@
-// The dressing of the hall of roots, as the page draws it until the made shapes are judged: one grey box for each
-// part, where the bake built it, against the wall or the pier it names, clear of the walker's way, stopping
+// The dressing of the hall of roots, as the page draws it: each part as the file the bake made of it, where the
+// bake built it, against the wall, the pier or the opening it names, clear of the walker's way, stopping
 // nobody and carrying no state. And the hall's made files: each is the file the bake's table names, the table is
 // the one the config names. The hall has two sets from one run of its script (the lead's note of Dec 3, 2026,
 // 8:44 PM MT, point 3): the full set, which no live budget thins, and a smaller one for each tier that
@@ -9,11 +9,11 @@ import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, relative, resolve, sep } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { standInsOf } from '../../core/draw.ts';
+import { standInsOf, type DrawList } from '../../core/draw.ts';
 import { readWalkSources } from '../../walk/sources-node.ts';
 import { makeWorld } from '../../walk/state.ts';
-import { partId, slotAt, statesOf, thingsOf } from '../logrun/blockout.ts';
-import { bake, clearOf, dressing, dressingFaults, dressingStandIns, type Dressed } from './dressing.ts';
+import { areaOf, boundsOf, partId, slotAt, statesOf, thingsOf } from '../logrun/blockout.ts';
+import { bake, clearOf, dressing, dressingFaults, madeFaults, type Dressed } from './dressing.ts';
 import { drawing } from './draw.ts';
 import { mechanism, system, UNIT } from './system.ts';
 
@@ -21,7 +21,7 @@ const ROOT = resolve(__dirname, '../../..');
 const sources = readWalkSources(ROOT);
 const world = makeWorld(sources, [system]);
 const body = sources.config.walk.bodyWidthM;
-const atRest = (): ReturnType<typeof standInsOf> => standInsOf(drawing.draw(undefined, 0, world));
+const atRest = (): DrawList => drawing.draw(undefined, 0, world);
 const config = JSON.parse(readFileSync(resolve(ROOT, 'config/showcase.json'), 'utf8')) as { repo: { hostedFileMaxMb: number }; tiers: Record<string, unknown>; budgets: Record<string, { triangles?: number }>; units: Record<string, { build: { models: string; files: Record<string, string> } }> };
 /** The path of the bake's table, from the root of the repo: the config's. The files the table names lie beside it. */
 const tablePath = config.units[UNIT].build.models;
@@ -38,24 +38,34 @@ const movedBy = (d: Dressed, by: readonly number[]): Dressed => ({ ...d, min: d.
 const withOne = (other: Dressed): Dressed[] => bake.dressing.map((d) => (d.part === other.part ? other : d));
 
 describe('the dressing of the hall of roots', () => {
-  it('is drawn as one grey box for each part where the bake built it, against the solid it names, inside the hall and clear of the walker\'s way', () => {
+  it('is drawn as the made file of each part where the bake built it, against the solid it names or in the opening it names, and clear of the walker\'s way', () => {
     expect(bake.dressing.length).toBeGreaterThan(0);
     expect(dressingFaults(sources, atRest(), body)).toEqual([]);
+    expect(madeFaults(sources, atRest())).toEqual([]);
+    // No part that the bake made a file of is drawn grey any more.
+    expect(standInsOf(atRest()).filter((t) => bake.parts.some((row) => row.part === t.part))).toEqual([]);
     expect(bake.unit).toBe(UNIT);
     for (const d of dressing) expect(d.part).toBe(partId(UNIT, d.name));
     // No part of the dressing is a thing of the layout: nothing of world/layout.json is drawn twice or moved by it.
     expect(thingsOf(sources, UNIT).filter((t) => dressing.some((d) => d.part === t.part || d.name === t.name))).toEqual([]);
   });
-  it('fails on a broken copy: a part left out, one drawn twice, one drawn elsewhere than built, one off its wall, one in the wall, one in the walker\'s way, one outside the hall, one against a solid the layout has not', () => {
+  it('fails on a broken copy: a part left out, one drawn twice, one drawn elsewhere than built, one from another file, one drawn grey, one off its wall, one in the wall, one in the walker\'s way, one outside the hall that does not meet what it names, one against a solid the layout has not', () => {
     const list = atRest();
     const first = bake.dressing[0];
-    const mine = list.find((s) => s.part === first.part)!;
-    const others = list.filter((s) => s !== mine);
-    const drawnAs = (table: Dressed[]) => [...list.filter((s) => !table.some((d) => d.part === s.part)), ...dressingStandIns(sources, table)];
-    const faultsOf = (table: Dressed[]): string[] => dressingFaults(sources, drawnAs(table), body, table);
+    const mine = list.find((t) => t.is === 'model' && t.part === first.part)!;
+    if (mine.is !== 'model') throw new Error('the first part of the dressing is not drawn as a made file');
+    const others = list.filter((t) => t !== mine);
+    const grey = standInsOf(list)[0];
+    const faultsOf = (table: Dressed[]): string[] => dressingFaults(sources, list, body, table);
     expect(dressingFaults(sources, others, body)).not.toEqual([]);
     expect(dressingFaults(sources, [...list, mine], body)).not.toEqual([]);
-    expect(dressingFaults(sources, [...others, { ...mine, pose: { ...mine.pose, p: [mine.pose.p[0], mine.pose.p[1] + body, mine.pose.p[2]] as [number, number, number] } }], body)).not.toEqual([]);
+    expect(dressingFaults(sources, [...others, { ...mine, pose: { ...mine.pose, p: [mine.pose.p[0] + body, mine.pose.p[1], mine.pose.p[2]] as [number, number, number] } }], body)).not.toEqual([]);
+    expect(dressingFaults(sources, [...others, { ...mine, file: `${mine.file}.old` }], body)).not.toEqual([]);
+    expect(dressingFaults(sources, [...others, { ...grey, part: mine.part }], body)).not.toEqual([]);
+    // The made shapes by themselves: one left out, one twice, one that the table does not name.
+    expect(madeFaults(sources, others)).not.toEqual([]);
+    expect(madeFaults(sources, [...list, mine])).not.toEqual([]);
+    expect(madeFaults(sources, [...list, { ...mine, part: `${mine.part}-twice` }])).not.toEqual([]);
     const deep = first.max[0] - first.min[0];
     const inward = first.min[0] + first.max[0] < 0 ? 1 : -1;
     // Off its wall by more than it is deep; and into the wall.
@@ -63,9 +73,15 @@ describe('the dressing of the hall of roots', () => {
     expect(faultsOf(withOne(movedBy(first, [-inward * body, 0, 0])))).not.toEqual([]);
     // Into the walker's way: set across the hall's middle line.
     expect(faultsOf(withOne({ ...first, min: [Math.min(first.min[0], -body), first.min[1], first.min[2]], max: [Math.max(first.max[0], body), first.max[1], first.max[2]] }))).not.toEqual([]);
-    // Over the hall's roof.
+    // Over the hall's roof, clear of the solid it names.
     expect(faultsOf(withOne(movedBy(first, [0, 2 * (first.max[1] - first.min[1]), 0])))).not.toEqual([]);
     expect(faultsOf(withOne({ ...first, at: `${first.at}, twice` }))).not.toEqual([]);
+    expect(faultsOf([...bake.dressing, first])).not.toEqual([]);
+    // A part that stands past the hall's bounds (the far end's, a roof hole's) meets what it names: moved off it by its own length along the hall and a body more, it is caught.
+    const bounds = boundsOf(areaOf(sources, UNIT));
+    const past = bake.dressing.filter((d) => [0, 1, 2].some((k) => d.min[k] < bounds.min[k] || d.max[k] > bounds.max[k]));
+    expect(past.length).toBeGreaterThan(0);
+    for (const d of past) expect(faultsOf(withOne(movedBy(d, [0, 0, (d.max[2] - d.min[2]) + 2 * body + (bounds.max[2] - bounds.min[2])]))), d.part).not.toEqual([]);
     // And the measure itself: a leg that runs through a box is 0 m from it, one that passes beside it is as far off as it passes.
     expect(clearOf(first, [first.min[0] - body, 0, first.min[2]], [first.max[0] + body, 0, first.max[2]])).toBeCloseTo(0, 9);
     expect(clearOf(first, [first.max[0] + body, 0, first.min[2] - body], [first.max[0] + body, 0, first.max[2] + body])).toBeCloseTo(body, 6);
@@ -77,7 +93,7 @@ describe('the dressing of the hall of roots', () => {
     for (const state of statesOf(world.table, sources, UNIT)) {
       const slot = slotAt(mechanism, world, sources.config.seed, state.id);
       expect(system.moving!(slot, 0, world).shapes.filter((m) => named(m.id)), state.id).toEqual([]);
-      expect(dressingFaults(sources, standInsOf(drawing.draw(slot, 0, world)), body), state.id).toEqual([]);
+      expect(dressingFaults(sources, drawing.draw(slot, 0, world), body), state.id).toEqual([]);
     }
     // The broken copy of the first check: a list of solids that names a part of the dressing is caught by the same filter.
     expect([...world.ground.solids, { id: dressing[0].part }].filter((s: { id: string }) => named(s.id))).not.toEqual([]);

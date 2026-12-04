@@ -915,6 +915,11 @@
       "unit": "roots",
       "camera": "world/layout.json, the camera of S07",
       "beside": "S07",
+      "state": {
+        "preset": "roots",
+        "tick": 0,
+        "note": "The build's own reading (the lead's note n2100 of Dec 3, 2026, 9:48 PM MT, point 2, and note n2150 of 11:53 PM MT, point 1): the hall as the walk's table has it at the preset roots and its first tick, before any act of the hall: every curtain of roots uncut and the webs across the far end whole, as picture 07 has them. The camera is the view's own, the camera of S07, and not the walker's eye. Added Dec 4, 2026, 12:17 AM MT, with the hand-in that makes the page draw the hall's made files."
+      },
       "note": "A low view: the camera stands 0.28 m over the floor, more than 1 m below walk.eyeHeightM. Its still is judged by R1 only; roots.walker is judged by every other critic."
     },
     "roots.walker": {

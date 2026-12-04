@@ -5,336 +5,532 @@
       "id": "roots.floor-slabs",
       "name": "Floor slabs",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
+          "public/models/roots/floor-slabs.glb",
+          "public/models/roots/models.json",
           "src/scenes/roots/draw.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "718e6625",
+          "path": "pipeline/blender/roots/build.py"
+        }
       }
     },
     {
       "id": "roots.left-wall",
       "name": "Left wall",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
+          "public/models/roots/left-wall.glb",
+          "public/models/roots/models.json",
           "src/scenes/roots/draw.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "718e6625",
+          "path": "pipeline/blender/roots/build.py"
+        }
       }
     },
     {
       "id": "roots.right-wall-lower",
       "name": "Right wall, lower",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
+          "public/models/roots/right-wall-lower.glb",
+          "public/models/roots/models.json",
           "src/scenes/roots/draw.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "718e6625",
+          "path": "pipeline/blender/roots/build.py"
+        }
       }
     },
     {
       "id": "roots.right-wall-upper-near",
       "name": "Right wall, upper, near",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
+          "public/models/roots/right-wall-upper-near.glb",
+          "public/models/roots/models.json",
           "src/scenes/roots/draw.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "718e6625",
+          "path": "pipeline/blender/roots/build.py"
+        }
       }
     },
     {
       "id": "roots.right-wall-upper-far",
       "name": "Right wall, upper, far",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
+          "public/models/roots/right-wall-upper-far.glb",
+          "public/models/roots/models.json",
           "src/scenes/roots/draw.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "718e6625",
+          "path": "pipeline/blender/roots/build.py"
+        }
       }
     },
     {
       "id": "roots.stepped-vault-course-1-left",
       "name": "Stepped vault, course 1, left",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
+          "public/models/roots/stepped-vault-course-1-left.glb",
+          "public/models/roots/models.json",
           "src/scenes/roots/draw.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "718e6625",
+          "path": "pipeline/blender/roots/build.py"
+        }
       }
     },
     {
       "id": "roots.stepped-vault-course-1-right",
       "name": "Stepped vault, course 1, right",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
+          "public/models/roots/stepped-vault-course-1-right.glb",
+          "public/models/roots/models.json",
           "src/scenes/roots/draw.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "718e6625",
+          "path": "pipeline/blender/roots/build.py"
+        }
       }
     },
     {
       "id": "roots.stepped-vault-course-2-left",
       "name": "Stepped vault, course 2, left",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
+          "public/models/roots/stepped-vault-course-2-left.glb",
+          "public/models/roots/models.json",
           "src/scenes/roots/draw.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "718e6625",
+          "path": "pipeline/blender/roots/build.py"
+        }
       }
     },
     {
       "id": "roots.stepped-vault-course-2-right",
       "name": "Stepped vault, course 2, right",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
+          "public/models/roots/stepped-vault-course-2-right.glb",
+          "public/models/roots/models.json",
           "src/scenes/roots/draw.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "718e6625",
+          "path": "pipeline/blender/roots/build.py"
+        }
       }
     },
     {
       "id": "roots.stepped-vault-course-3-left",
       "name": "Stepped vault, course 3, left",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
+          "public/models/roots/stepped-vault-course-3-left.glb",
+          "public/models/roots/models.json",
           "src/scenes/roots/draw.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "718e6625",
+          "path": "pipeline/blender/roots/build.py"
+        }
       }
     },
     {
       "id": "roots.stepped-vault-course-3-right",
       "name": "Stepped vault, course 3, right",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
+          "public/models/roots/stepped-vault-course-3-right.glb",
+          "public/models/roots/models.json",
           "src/scenes/roots/draw.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "718e6625",
+          "path": "pipeline/blender/roots/build.py"
+        }
       }
     },
     {
       "id": "roots.vault-crown-entry-end",
       "name": "Vault crown, entry end",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
+          "public/models/roots/vault-crown-entry-end.glb",
+          "public/models/roots/models.json",
           "src/scenes/roots/draw.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "718e6625",
+          "path": "pipeline/blender/roots/build.py"
+        }
       }
     },
     {
       "id": "roots.vault-crown-middle",
       "name": "Vault crown, middle",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
+          "public/models/roots/vault-crown-middle.glb",
+          "public/models/roots/models.json",
           "src/scenes/roots/draw.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "718e6625",
+          "path": "pipeline/blender/roots/build.py"
+        }
       }
     },
     {
       "id": "roots.far-wall-left-of-the-way-on",
       "name": "Far wall, left of the way on",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
+          "public/models/roots/far-wall-left-of-the-way-on.glb",
+          "public/models/roots/models.json",
           "src/scenes/roots/draw.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "718e6625",
+          "path": "pipeline/blender/roots/build.py"
+        }
       }
     },
     {
       "id": "roots.far-wall-right-of-the-way-on",
       "name": "Far wall, right of the way on",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
+          "public/models/roots/far-wall-right-of-the-way-on.glb",
+          "public/models/roots/models.json",
           "src/scenes/roots/draw.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "718e6625",
+          "path": "pipeline/blender/roots/build.py"
+        }
       }
     },
     {
       "id": "roots.far-wall-above-the-way-on",
       "name": "Far wall, above the way on",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
+          "public/models/roots/far-wall-above-the-way-on.glb",
+          "public/models/roots/models.json",
           "src/scenes/roots/draw.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "718e6625",
+          "path": "pipeline/blender/roots/build.py"
+        }
       }
     },
     {
       "id": "roots.entry-wall-left-of-the-way-in",
       "name": "Entry wall, left of the way in",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
+          "public/models/roots/entry-wall-left-of-the-way-in.glb",
+          "public/models/roots/models.json",
           "src/scenes/roots/draw.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "718e6625",
+          "path": "pipeline/blender/roots/build.py"
+        }
       }
     },
     {
       "id": "roots.entry-wall-right-of-the-way-in",
       "name": "Entry wall, right of the way in",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
+          "public/models/roots/entry-wall-right-of-the-way-in.glb",
+          "public/models/roots/models.json",
           "src/scenes/roots/draw.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "718e6625",
+          "path": "pipeline/blender/roots/build.py"
+        }
       }
     },
     {
       "id": "roots.entry-wall-above-the-way-in",
       "name": "Entry wall, above the way in",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
+          "public/models/roots/entry-wall-above-the-way-in.glb",
+          "public/models/roots/models.json",
           "src/scenes/roots/draw.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "718e6625",
+          "path": "pipeline/blender/roots/build.py"
+        }
       }
     },
     {
       "id": "roots.square-pier-left-1",
       "name": "Square pier, left 1",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
+          "public/models/roots/square-pier-left-1.glb",
+          "public/models/roots/models.json",
           "src/scenes/roots/draw.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "718e6625",
+          "path": "pipeline/blender/roots/build.py"
+        }
       }
     },
     {
       "id": "roots.square-pier-left-2",
       "name": "Square pier, left 2",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
+          "public/models/roots/square-pier-left-2.glb",
+          "public/models/roots/models.json",
           "src/scenes/roots/draw.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "718e6625",
+          "path": "pipeline/blender/roots/build.py"
+        }
       }
     },
     {
       "id": "roots.square-pier-left-3",
       "name": "Square pier, left 3",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
+          "public/models/roots/square-pier-left-3.glb",
+          "public/models/roots/models.json",
           "src/scenes/roots/draw.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "718e6625",
+          "path": "pipeline/blender/roots/build.py"
+        }
       }
     },
     {
       "id": "roots.square-pier-right-1",
       "name": "Square pier, right 1",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
+          "public/models/roots/square-pier-right-1.glb",
+          "public/models/roots/models.json",
           "src/scenes/roots/draw.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "718e6625",
+          "path": "pipeline/blender/roots/build.py"
+        }
       }
     },
     {
       "id": "roots.square-pier-right-2",
       "name": "Square pier, right 2",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
+          "public/models/roots/square-pier-right-2.glb",
+          "public/models/roots/models.json",
           "src/scenes/roots/draw.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "718e6625",
+          "path": "pipeline/blender/roots/build.py"
+        }
       }
     },
     {
       "id": "roots.square-pier-right-3",
       "name": "Square pier, right 3",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
+          "public/models/roots/square-pier-right-3.glb",
+          "public/models/roots/models.json",
           "src/scenes/roots/draw.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "718e6625",
+          "path": "pipeline/blender/roots/build.py"
+        }
       }
     },
     {
       "id": "roots.hanging-roots-thick-near-left",
       "name": "Hanging roots, thick, near left",
       "method": "The hands and the tools",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
+          "public/models/roots/hanging-roots-thick-near-left.glb",
+          "public/models/roots/models.json",
           "src/scenes/roots/draw.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "718e6625",
+          "path": "pipeline/blender/roots/build.py"
+        }
       }
     },
     {
       "id": "roots.hanging-roots-thin-across-the-hall",
       "name": "Hanging roots, thin, across the hall",
       "method": "The hands and the tools",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
+          "public/models/roots/hanging-roots-thin-across-the-hall.glb",
+          "public/models/roots/models.json",
           "src/scenes/roots/draw.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "718e6625",
+          "path": "pipeline/blender/roots/build.py"
+        }
       }
     },
     {
       "id": "roots.hanging-roots-thick-right-over-the-murals",
       "name": "Hanging roots, thick, right (over the murals)",
       "method": "The hands and the tools",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
+          "public/models/roots/hanging-roots-thick-right-over-the-murals.glb",
+          "public/models/roots/models.json",
           "src/scenes/roots/draw.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "718e6625",
+          "path": "pipeline/blender/roots/build.py"
+        }
       }
     },
     {
@@ -353,24 +549,38 @@
       "id": "roots.roots-sprawling-over-the-floor-on-the-path",
       "name": "Roots sprawling over the floor on the path",
       "method": "Scenery from the pictures",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
+          "public/models/roots/roots-sprawling-over-the-floor-on-the-path.glb",
+          "public/models/roots/models.json",
           "src/scenes/roots/draw.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "718e6625",
+          "path": "pipeline/blender/roots/build.py"
+        }
       }
     },
     {
       "id": "roots.webs-across-the-far-end",
       "name": "Webs across the far end",
       "method": "The hands and the tools",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
+          "public/models/roots/webs-across-the-far-end.glb",
+          "public/models/roots/models.json",
           "src/scenes/roots/draw.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "718e6625",
+          "path": "pipeline/blender/roots/build.py"
+        }
       }
     },
     {
@@ -425,60 +635,228 @@
       "id": "roots.strands-down-the-left-wall",
       "name": "Strands down the left wall",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
+          "public/models/roots/strands-down-the-left-wall.glb",
+          "public/models/roots/models.json",
           "src/scenes/roots/draw.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "718e6625",
+          "path": "pipeline/blender/roots/build.py"
+        }
       }
     },
     {
       "id": "roots.strands-down-the-right-wall",
       "name": "Strands down the right wall",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
+          "public/models/roots/strands-down-the-right-wall.glb",
+          "public/models/roots/models.json",
           "src/scenes/roots/draw.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "718e6625",
+          "path": "pipeline/blender/roots/build.py"
+        }
       }
     },
     {
       "id": "roots.strands-twisting-into-one-trunk-at-the-pier",
       "name": "Strands twisting into one trunk at the pier",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
+          "public/models/roots/strands-twisting-into-one-trunk-at-the-pier.glb",
+          "public/models/roots/models.json",
           "src/scenes/roots/draw.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "718e6625",
+          "path": "pipeline/blender/roots/build.py"
+        }
       }
     },
     {
       "id": "roots.clinging-roots-on-the-left-wall",
       "name": "Clinging roots on the left wall",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
+          "public/models/roots/clinging-roots-on-the-left-wall.glb",
+          "public/models/roots/models.json",
           "src/scenes/roots/draw.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "718e6625",
+          "path": "pipeline/blender/roots/build.py"
+        }
       }
     },
     {
       "id": "roots.loose-strands-before-the-pier",
       "name": "Loose strands before the pier",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
+          "public/models/roots/loose-strands-before-the-pier.glb",
+          "public/models/roots/models.json",
           "src/scenes/roots/draw.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "718e6625",
+          "path": "pipeline/blender/roots/build.py"
+        }
+      }
+    },
+    {
+      "id": "roots.arched-head-way-on-behind-the-webs",
+      "name": "Arched head: Way on behind the webs",
+      "method": "The places",
+      "state": "built",
+      "madeOf": {
+        "by": "script",
+        "files": [
+          "public/models/roots/arched-head-way-on-behind-the-webs.glb",
+          "public/models/roots/models.json",
+          "src/scenes/roots/draw.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "718e6625",
+          "path": "pipeline/blender/roots/build.py"
+        }
+      }
+    },
+    {
+      "id": "roots.broken-left-jamb-way-on-behind-the-webs",
+      "name": "Broken left jamb: Way on behind the webs",
+      "method": "The places",
+      "state": "built",
+      "madeOf": {
+        "by": "script",
+        "files": [
+          "public/models/roots/broken-left-jamb-way-on-behind-the-webs.glb",
+          "public/models/roots/models.json",
+          "src/scenes/roots/draw.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "718e6625",
+          "path": "pipeline/blender/roots/build.py"
+        }
+      }
+    },
+    {
+      "id": "roots.broken-right-jamb-way-on-behind-the-webs",
+      "name": "Broken right jamb: Way on behind the webs",
+      "method": "The places",
+      "state": "built",
+      "madeOf": {
+        "by": "script",
+        "files": [
+          "public/models/roots/broken-right-jamb-way-on-behind-the-webs.glb",
+          "public/models/roots/models.json",
+          "src/scenes/roots/draw.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "718e6625",
+          "path": "pipeline/blender/roots/build.py"
+        }
+      }
+    },
+    {
+      "id": "roots.broken-edge-hole-in-the-roof-above-the-webs",
+      "name": "Broken edge: Hole in the roof above the webs",
+      "method": "The places",
+      "state": "built",
+      "madeOf": {
+        "by": "script",
+        "files": [
+          "public/models/roots/broken-edge-hole-in-the-roof-above-the-webs.glb",
+          "public/models/roots/models.json",
+          "src/scenes/roots/draw.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "718e6625",
+          "path": "pipeline/blender/roots/build.py"
+        }
+      }
+    },
+    {
+      "id": "roots.broken-edge-near-hole-in-the-roof",
+      "name": "Broken edge: Near hole in the roof",
+      "method": "The places",
+      "state": "built",
+      "madeOf": {
+        "by": "script",
+        "files": [
+          "public/models/roots/broken-edge-near-hole-in-the-roof.glb",
+          "public/models/roots/models.json",
+          "src/scenes/roots/draw.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "718e6625",
+          "path": "pipeline/blender/roots/build.py"
+        }
+      }
+    },
+    {
+      "id": "roots.roots-through-near-hole-in-the-roof",
+      "name": "Roots through: Near hole in the roof",
+      "method": "The places",
+      "state": "built",
+      "madeOf": {
+        "by": "script",
+        "files": [
+          "public/models/roots/roots-through-near-hole-in-the-roof.glb",
+          "public/models/roots/models.json",
+          "src/scenes/roots/draw.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "718e6625",
+          "path": "pipeline/blender/roots/build.py"
+        }
+      }
+    },
+    {
+      "id": "roots.roots-through-hole-in-the-roof-above-the-webs",
+      "name": "Roots through: Hole in the roof above the webs",
+      "method": "The places",
+      "state": "built",
+      "madeOf": {
+        "by": "script",
+        "files": [
+          "public/models/roots/roots-through-hole-in-the-roof-above-the-webs.glb",
+          "public/models/roots/models.json",
+          "src/scenes/roots/draw.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "718e6625",
+          "path": "pipeline/blender/roots/build.py"
+        }
       }
     }
   ]
