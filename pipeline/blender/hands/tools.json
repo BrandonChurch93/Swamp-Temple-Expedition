@@ -970,11 +970,12 @@
    "at01": 0.375
   },
   "ring": {
-   "radius01": 0.11,
-   "wire01": 0.02,
+   "radius01": 0.197,
+   "wire01": 0.022,
    "at01": 0.955,
    "sides": 8,
-   "around": 24
+   "around": 32,
+   "note": "The ring of wire the lantern hangs by, standing up from the cap, as shares of the lantern's radius: the radius of the wire's middle line and the radius of the wire. On a lantern 0.16 m across that is a ring 35 mm across outside and 28 mm inside, as the lantern's picture has it against its cap (about 0.41 of the cap's width), so that one finger passes through it (the lead's note n2390 of Dec 4, 2026, 5:20 AM MT, point 2a). Before it stood 20.8 mm outside and 14.4 mm inside, and no finger passed it."
   },
   "tubes": {
    "wide01": 0.2,

@@ -123,6 +123,7 @@ def tone_of(path, name):
     if len(values) != points: raise SystemExit('%s: %d numbers of %s for %d points' % (path, len(values), name, points))
     return {'attribute': name, 'points': points, 'least': min(values), 'most': max(values), 'mean': sum(values) / len(values)}
 
+HOOK_FINGER = 'index_1'       # the bone at whose head the finger begins that hooks a ring of wire (the lantern's): the forefinger
 LIGHTER_SAME = ('unit', 'side', 'bones', 'poses', 'turns', 'rest', 'grip')     # what the record of a lighter file must hold exactly as the full file's record does
 
 def lighter_in(hand, under, lighter):
@@ -186,12 +187,13 @@ def hand_in(hand, root, under, models, lighter, branch, commit, was, config):
     for side in ('right', 'left'):
         rec = json.load(open(os.path.join(hand, 'hand-%s.nodes.json' % side)))
         hands[side] = {'open': {k: r6(q) for k, q in rec['turns']['open'].items()}, 'closed': {k: r6(q) for k, q in rec['turns']['closed'].items()},
-                       'grip': {'centre': r6(rec['grip']['centre']), 'axis': r6(rec['grip']['axis']), 'radiusM': rec['grip']['radiusM']},
+                       'grip': {'centre': r6(rec['grip']['centre']), 'axis': r6(rec['grip']['axis']), 'radiusM': rec['grip']['radiusM'],
+                                'hookAlongM': round(sum((h - c) * a for h, c, a in zip(next(b['head'] for b in rec['bones'] if b['name'] == HOOK_FINGER), rec['grip']['centre'], rec['grip']['axis'])), 6)},
                        'arm': arm_end(os.path.join(hand, 'hand-%s.glb' % side))}
     right = json.load(open(os.path.join(hand, 'hand-right.nodes.json')))
     skin = {'note': 'What the rig (./rig.ts) reads of the two built hands, and nothing else: this file goes onto the page, its record ./model.json does not. Written by the hand-in script from what the bake wrote beside each file (hand-right.nodes.json, hand-left.nodes.json); ./model.json names the scripts and their commit. No path of a file stands here: the paths are the config\'s, hands.build.models.',
             'turnsNote': 'For each hand, the turn of every bone of its skin with the hand open and with the hand shut round a grip of hands.build.macheteGripM, each as [x, y, z, w] in the frame of the bone\'s parent, as the file holds a node (the turn at rest is inside it). The left hand is the right one mirrored: a file of its own, with its own turns.',
-            'gripNote': right['grip']['note'],
+            'gripNote': right['grip']['note'] + ' hookAlongM: how far along that rod from its middle, toward the little finger\'s side (so less than nothing toward the thumb\'s), the root of the forefinger stands: there the finger lies that hooks a ring of wire, and the rig lays the ring\'s top under it.',
             'armNote': 'In the frame of the file: the far end of the forearm, as the points of the skin round it and its middle last; the two bones that carry the forearm, the second hanging from the first, both turning about the wrist; `upper`, the bone of the upper arm, which hangs from the forearm\'s and turns about the elbow, whose place is `elbow`; and the turn of each at rest, as [x, y, z, w] in its parent\'s frame. The rig says from these where the end of the arm stands at a tick, and tests/hands holds it outside the walker\'s view.',
             'hands': hands}
     dump(skin, os.path.join(root, 'src', 'hands', 'skin.json'))
