@@ -2,6 +2,26 @@
 
 Written Dec 4, 2026, 10:51 AM MT (clock). The lead reads here what its step rests on (the lead's note n2441, point 3). Newest landing first.
 
+## agent/scenes-near-landing: the landing's first built pass (n2500 point 2, n2510 points 2 and 3)
+
+Written 3:16 PM MT (clock). Nothing here is called finished: it is a first pass, shown rough.
+
+MEASURED
+- 18 of the landing's 22 rows are built files now, in the place of their grey stand-ins: seven trunks, the platform, the first run of the boardwalk, the bed, seven posts, the sunken plank. Together 186,120 triangles and 11,643,984 bytes; the largest file is 1,780,496 bytes. Take 66 of the boardwalk's bake, script at `a0a44c91` on `agent/scenes-near-bake`, 26 s.
+- Four rows stay stand-ins and are named so: `landing.flat-boat`, `landing.pale-roots-under-the-surface-beside-the-dock`, `landing.step-off` (the bow step), `landing.swamp-water-landing`.
+- The key, granted in n2510 point 2: `units.landing.build.models` = `public/models/boardwalk/landing.models.json`, with `modelsNote`. No other key.
+- The view `landing.test`, film tier, 1360 by 765, tick 600: the list names 103 built models of 103 parts and 222 stand-in pieces of 205 parts in the whole world; sha256 of the still `46c9884dd07efa87710f791331fae02c61be14d02162629c92c88373f9b49836`.
+- Tests: `src/scenes/landing/models.test.ts` is new (three tests; each fails on a broken copy of the table or of the list); `landing.test.ts` counts a built file as drawn; `src/scenes/crossing/models.test.ts` passes over a table without sheets of its own.
+
+STATED
+- The posts are plain squared timbers of 204 triangles each: no moss, no lantern hook, no machete in the near post's top. The boat is written in the bake (`flat_boat()`), and its list is empty: its place at each tick is the walk's, to be asked of walk_builder.
+- The bark, the moss and the planks are the boardwalk's and the crossing's, used again; no sheet was made.
+
+The pair `landing-test-S01-and-first-built-pass-take-66-film.jpg` (S01 left, the build right):
+- Seen: three wide red-brown trunks stand close and fill the frame to its top, moss strands hang green from above, a pale grey planked platform and run with thin plain posts, a small lantern on a post at the platform's near corner, the boat a plain pale slab at the bottom, dark water with orange flecks.
+- Differs from target, the three largest gaps: (1) the light: S01 is a gold backlit haze with sun rays through far trunks and bright rippled water; ours is dark, without haze or rays, and the trunks read red-brown and near where S01's are grey-brown and stand back in mist. (2) The dock: S01's posts are thick, squared, mossy and taller than the deck, the lantern hangs large on the near post with the machete in its top, the planks are green with moss; ours are thin bare posts and clean pale planks. (3) The boat: S01's is a weathered grey boat with a bow seat and a rope coil across the foreground; ours is a flat stand-in.
+- Mend next: moss and wear on the planks and posts, thicker posts with the hook and the machete; the boat, once its place per tick is known; the haze, the rays and the weed's colour are the look's.
+
 ## agent/scenes-near-crossing 4ee2eae9: take 65 with main merged, the four green; the trial of the grey sheet's reach
 
 Written 3:11 PM MT (clock). This section changes this file only; the four ran on `4ee2eae9`, the commit before it.

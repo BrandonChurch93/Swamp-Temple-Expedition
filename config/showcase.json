@@ -192,6 +192,8 @@
       "pending": [],
       "build": {
         "note": "The landing's own numbers (src/scenes/landing/, src/scenes/area.ts). Each is the build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
+        "models": "public/models/boardwalk/landing.models.json",
+        "modelsNote": "The table of the unit's built models, from the root of the repo (src/scenes/landing/draw.ts, src/scenes/boardwalk/models.ts): the files it names, a first built pass over the things of area 1 of world/layout.json (the dock's platform and the first run, the posts, the trunks, the sunken plank and the bed; the lead's note n2500, Dec 4, 2026, 2:38 PM MT, point 2), lie in the boardwalk's folder beside it, where the bake that pipeline/blender/boardwalk/RECIPE.md names writes them, and where the look finds their sheets in the boardwalk's own table by the name of the material. A path, no number. Added by the builder of src/scenes/landing/ on the lead's word of Dec 4, 2026, 2:59 PM MT (note n2510, point 2).",
         "kinds": {
           "floors": [
             "floor",

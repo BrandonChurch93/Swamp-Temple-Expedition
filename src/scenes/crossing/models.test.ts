@@ -140,7 +140,7 @@ describe('the built way down off the broken end', () => {
     expect(models.every((thing) => thing.unit === UNIT && thing.standIn === false)).toBe(true);
     expect(standInsOf(list).filter((thing) => models.some((model) => model.part === thing.part))).toEqual([]);
     // The sheets of a file are those of the table a unit names for the file's folder (src/world/maps.ts): the other table beside this one.
-    const beside = Object.values(config.units).flatMap((unit) => (typeof unit === 'object' && unit.build?.models && unit.build.models !== tablePath && modelsFolder(unit.build.models) === modelsFolder(tablePath) ? [unit.build.models] : []));
+    const beside = Object.values(config.units).flatMap((unit) => (typeof unit === 'object' && unit.build?.models && unit.build.models !== tablePath && modelsFolder(unit.build.models) === modelsFolder(tablePath) && Object.keys(json<ModelTable>(unit.build.models).maps ?? {}).length > 0 ? [unit.build.models] : []));
     expect(beside.length).toBe(1);
     const sheets = Object.keys(json<ModelTable>(beside[0]).maps);
     // A material that wears no sheet (the bracket fungus: its colour is in its points) is one a part of that table wears too.
@@ -231,7 +231,7 @@ describe('the built way down off the broken end', () => {
   it('names for its own files a colour sheet in the place of the folder\'s, with the folder\'s own relief, and a copy with a row lost, a sheet that is not there or another relief is found', () => {
     // The lead's note n2480 (Dec 4, 2026, 1:21 PM MT), point 4: the bark of the crossing's trunks read orange in the frame. Their files wear a colour
     // sheet of their own, named in the table of the folder under each file's name (`mapsByFile`, src/world/maps.ts); the material keeps its name.
-    const beside = Object.values(config.units).flatMap((unit) => (typeof unit === 'object' && unit.build?.models && unit.build.models !== tablePath && modelsFolder(unit.build.models) === modelsFolder(tablePath) ? [unit.build.models] : []));
+    const beside = Object.values(config.units).flatMap((unit) => (typeof unit === 'object' && unit.build?.models && unit.build.models !== tablePath && modelsFolder(unit.build.models) === modelsFolder(tablePath) && Object.keys(json<ModelTable>(unit.build.models).maps ?? {}).length > 0 ? [unit.build.models] : []));
     const folder = json<FolderTable>(beside[0]);
     const there = (name: string): boolean => existsSync(resolve(ROOT, modelsFolder(tablePath), name));
     expect(ownSheetFaults(folder, table.parts, there)).toEqual([]);
