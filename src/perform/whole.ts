@@ -17,7 +17,7 @@ import { boarding } from '../scenes/escape/system.ts';
 import { sinkingOf } from '../scenes/escape/sinking.ts';
 import { buildOf as unitBuild } from '../scenes/area.ts';
 import { bodyShapes } from '../creatures/reach.ts';
-import { ALLIGATOR, alligatorNumbers, noseOf, shows, type AlligatorSlot } from '../creatures/alligator/rig.ts';
+import { ALLIGATOR, alligatorNumbers, noseOf, piecesOf, shows, type Animal, type AlligatorNumbers, type AlligatorSlot } from '../creatures/alligator/rig.ts';
 import { handsRead } from '../creatures/hands.ts';
 import { SPIDER, spiderNumbers, spiderPose, standing, type SpiderAction, type SpiderSlot } from '../creatures/spider/rig.ts';
 import { glide } from './motion.ts';
@@ -212,6 +212,13 @@ function lastLook(p: Performer): { at: Vec3; seconds: number } | null {
   return best === null ? null : { at: [best[0], best[1] - sinkingOf(p.world).settledM, best[2]], seconds: stop.stop_s ?? 0 };
 }
 
+/** The middle of an alligator's body as it lies at a tick: the mean of where its pieces are, from the nose to the tip of the tail. */
+export function middleOf(animal: Animal, n: AlligatorNumbers): Vec3 {
+  const pieces = piecesOf(animal, n);
+  const sum = pieces.reduce((at, piece) => [at[0] + piece.p[0], at[1] + piece.p[1], at[2] + piece.p[2]], [0, 0, 0]);
+  return [sum[0] / pieces.length, sum[1] / pieces.length, sum[2] / pieces.length];
+}
+
 /** His look back from the boat, by performer: one look, kept from the step onto the boat to the end of the take. */
 const looksBack = new WeakMap<Performer, () => Vec3>();
 
@@ -219,8 +226,9 @@ const looksBack = new WeakMap<Performer, () => Vec3>();
  * The look back from the boat with the glance in it (the lead's note n2450 of Dec 4, 2026, 11:46 AM MT, point 3;
  * kit/addenda/009-the-layouts-seventh-pass.md, rule 9: the two make off along their lines as the wave comes in
  * sight). His look rests on what the last stop names (`back`). As the two make off, his head turns to the nearer of
- * them, to where its nose is at each tick, and stays on it until it is wholly under; then it turns back to what it
- * rested on. Once, and never again. Each turn is led at an even pace, eased in and out: the head's whole turn to a
+ * them (the nearer by its nose), to the middle of its body as it lies at each tick, and stays on it until it is
+ * wholly under; then it turns back to what it rested on. The middle of the body, and not the nose: the nose goes
+ * behind a trunk beside the water well before the animal is under, and the body is what there is to see. Once, and never again. Each turn is led at an even pace, eased in and out: the head's whole turn to a
  * side (performer.build.headMaxYawDeg) in the time of the shortest look (performer.build.lookSeconds), so that a
  * turn across more of his view takes that much longer and is no faster.
  */
@@ -270,11 +278,11 @@ function lookBackWithGlance(p: Performer, back: Vec3): () => Vec3 {
       animals.forEach((animal, k) => { if (animal.alongM > 0 && shows(animal, n) && (seen < 0 || apart(noseOf(animal, n), p.state.walker.head.p) < apart(noseOf(animals[seen], n), p.state.walker.head.p))) seen = k; });
       if (seen < 0) return back;
       phase = 'to';
-      lead(noseOf(animals[seen], n));
+      lead(middleOf(animals[seen], n));
     }
     if (phase === 'to') {
       const animal = animals[seen];
-      if (animal !== undefined && shows(animal, n)) return ledTo(noseOf(animal, n));
+      if (animal !== undefined && shows(animal, n)) return ledTo(middleOf(animal, n));
       phase = 'from';
       lead(back);
     }
