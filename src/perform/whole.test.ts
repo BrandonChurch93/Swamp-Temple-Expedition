@@ -295,8 +295,8 @@ describe('the first whole take', () => {
     // count is the same as the watch of the touchings has for the touchings of that kind.
     const within = touch.touchings.filter((t) => t.act !== null && !t.tool && t.thingWithin);
     console.info(`the whole take: ${watch.faults.length} faults of the motion watch in ${watch.measures.ticks} ticks; ${watch.measures.withinByActTicks} ticks of a hand at the solid that the thing of its act lies within, said and not failed${within.map((t) => ` (\`${t.act}\`: the ${t.hand} hand at \`${t.solid}\`, ticks ${t.from} to ${t.from + t.ticks - 1})`).join('')}.`);
-    expect(watch.measures.withinByActTicks).toBe(within.reduce((sum, t) => sum + t.ticks, 0));
     expect(watch.faults).toEqual([]);
+    expect(watch.measures.withinByActTicks).toBe(within.reduce((sum, t) => sum + t.ticks, 0));
   });
 
   // The lead's word of Dec 3, 2026, 11:58 AM MT: the take's count of touchings reads the layout's rough solids; a
