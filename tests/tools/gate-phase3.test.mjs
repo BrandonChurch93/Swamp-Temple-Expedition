@@ -45,7 +45,7 @@ const placed = placedViews(config);
 const keepFolder = `${config.tools.keep.folders[0]}/keep/phase-3`;
 const keptFile = (id) => `${keepFolder}/compare-${id}.png`;
 const stateOf = (id) => ({ preset: config.views[id].state.preset, tick: config.views[id].state.tick });
-const keptRecord = (id, { standInStill = false, beside = config.keys[config.views[id].beside].sha256, sha = `sha-of:png of ${id}`, still = { view: id, state: stateOf(id), tick: stateOf(id).tick } } = {}) => JSON.stringify({
+const keptRecord = (id, { standInStill = false, beside = config.keys[config.views[id].beside].sha256, sha = `sha-of:png of ${id}`, still = { view: id, state: stateOf(id), tick: stateOf(id).tick, tickAsked: null, ofState: true } } = {}) => JSON.stringify({
   tool: 'keep', kept: keptFile(id), sha256: sha,
   madeWith: { file: `out/work/compare/compare-${id}.png.json`, record: { tool: 'compare', view: id, unit, standIn: standInStill, still, sha256: sha, pictures: [{ what: 'still', sha256: 'a' }, { what: config.views[id].beside, sha256: beside }] } },
 });
@@ -75,7 +75,8 @@ const register = ({ own = [partRow(unit)], others = [partRow('another', { mark }
 const sheet = (sections = sheetSections) => ['# The sheet', '', ...sections.flatMap((s) => [`## ${s}`, '', 'a line with its file and heading', ''])].join('\n');
 const addendum = { [`${ADDENDA}/001-a-pass.md`]: `It moves a post of \`${unit}\`.`, [`${ADDENDA}/002-other.md`]: 'It names another unit.', [`${ADDENDA}/README.md`]: `The addenda; one names \`${unit}\`.` };
 
-function repo({ more = {}, without = [], uncommitted = [], times = {}, whole = true, config: cfg = config } = {}) {
+const sheetCommit = 'abcdef1234567';
+function repo({ more = {}, without = [], uncommitted = [], times = {}, whole = true, config: cfg = config, then = null } = {}) {
   const base = whole ? {
     [progressFile]: progress(), [faultsFile]: faultsText(judged), [sheetFile]: sheet(), [cfg.look.file]: real(config.look.file),
     [parts.register]: register(), ...keptFiles(), ...addendum,
@@ -94,6 +95,8 @@ function repo({ more = {}, without = [], uncommitted = [], times = {}, whole = t
     run: (cmd, args) => {
       if (cmd === 'npx') return { code: 0, out: '\n Test Files  1 passed (1)\n      Tests  7 passed (7)\n' };
       if (cmd === 'git' && args[0] === 'ls-tree') return { code: 0, out: Object.keys(files).filter((f) => cfg.tools.keep.folders.some((folder) => f.startsWith(`${folder}/`)) && !uncommitted.includes(f)).join('\0') };
+      if (cmd === 'git' && args[0] === 'rev-list') return { code: 0, out: then === null ? '' : `${sheetCommit}\n` };
+      if (cmd === 'git' && args[0] === 'show') { const path = args[1].slice(sheetCommit.length + 1); const was = then && path in then ? then[path] : files[path]; return was === null || was === undefined ? { code: 128, out: 'fatal: no such path' } : { code: 0, out: was }; }
       if (cmd === 'git' && args[0] === 'log') { const path = args[args.length - 1]; return { code: 0, out: path in files && when[path] !== null ? `${when[path] ?? 10}\n` : '' }; }
       return { code: 0, out: '' };
     },
@@ -172,6 +175,9 @@ describe('comparison images committed', () => {
     expect(lineOf(repo({ more: keptFiles({ [first]: { still: { view: first, state: null } } }) }), line)).toMatchObject({ status: FAIL, evidence: expect.stringContaining('does not say') });
     expect(statusOf(repo({ more: keptFiles({ [first]: { still: null } }) }), line)).toBe(FAIL);
     expect(statusOf(repo({ more: keptFiles({ [first]: { still: { view: 'another.view', state: want } } }) }), line)).toBe(FAIL);
+    // Only a still whose record says it was drawn in the state its view names is judged: a working still and one from before that word are not.
+    expect(lineOf(repo({ more: keptFiles({ [first]: { still: { view: first, state: want, tick: want.tick, tickAsked: want.tick + 3, ofState: false } } }) }), line)).toMatchObject({ status: FAIL, evidence: expect.stringContaining('a working still, never the judged one') });
+    expect(lineOf(repo({ more: keptFiles({ [first]: { still: { view: first, state: want, tick: want.tick } } }) }), line)).toMatchObject({ status: FAIL, evidence: expect.stringContaining('drawn before that word') });
     expect(lineOf(repo(), line)).toMatchObject({ status: PASS, evidence: expect.stringContaining(`the preset ${want.preset} at tick ${want.tick}`) });
   });
   it('fails where a view of the look sample names no state, and where the two name two states: the stills are taken at one tick', () => {
@@ -283,6 +289,68 @@ describe('the sheet of the look-sample unit', () => {
   });
 });
 
+describe('a sheet that is older than an addendum which changes nothing of it', () => {
+  // The lead's note n2000 of Dec 3, 2026, 8:03 PM MT, point 2(d): a sheet whose bytes an addendum does not change passes.
+  const line = 'the sheet of the look-sample unit written';
+  // The files a sheet is made from are the ones it cites at the head of a line: the made-up sheet cites the ones the real sheet cites.
+  const cited = [...new Set(real(sheetFile).split('\n').map((r) => (r.match(/^`([^`\s]+\.[a-z]+)`[,:]/) || [])[1]).filter(Boolean))];
+  const layoutFile = config.world.layout.path;
+  const configFile = cited.find((f) => /\.json$/.test(f) && f !== layoutFile);
+  const words = cited.filter((f) => !/\.json$/.test(f));
+  const citing = (files = cited) => [sheet(), ...files.map((f) => `\`${f}\`, a heading, line 1:`), `\`views["${unit}.test"]\`:`].join('\n');
+  const sources = Object.fromEntries(cited.map((f) => [f, real(f)]));
+  const newer = { [`${ADDENDA}/001-a-pass.md`]: 150 };
+  const tree = (o = {}) => repo({ more: { [sheetFile]: citing(), ...sources, ...(o.more ?? {}) }, times: newer, then: o.then ?? {} });
+  const changedConfig = (change) => { const doc = JSON.parse(real(configFile)); change(doc); return JSON.stringify(doc); };
+  const changedLayout = (change) => { const doc = JSON.parse(real(layoutFile)); change(doc); return JSON.stringify(doc); };
+  const area = config.units[unit].area;
+
+  it('cites the config, the layout and at least one file of words in the real sheet', () => {
+    expect(configFile).toBeTruthy();
+    expect(cited).toContain(layoutFile);
+    expect(words.length).toBeGreaterThan(0);
+  });
+  it('passes where nothing the sheet is made from has changed since the sheet\'s last commit, and says what it read', () => {
+    const got = lineOf(tree(), line);
+    expect(got).toMatchObject({ status: PASS, evidence: expect.stringContaining('001-a-pass.md') });
+    expect(got.evidence).toContain(`since its last commit ${sheetCommit.slice(0, 7)}`);
+    for (const f of cited) expect(got.evidence).toContain(f);
+  });
+  it('passes where the unit\'s own build numbers alone, a view of another unit or another area of the layout have changed', () => {
+    const other = Object.keys(config.views).find((id) => config.views[id].unit !== unit && !real(sheetFile).includes(`views["${id}"]`));
+    const then = {
+      [configFile]: changedConfig((doc) => { doc.units[unit].build = { changed: true }; doc.views[other].note = 'another note'; }),
+      [layoutFile]: changedLayout((doc) => { doc.areas.find((x) => String(x.id) !== String(area)).name = 'another name'; }),
+    };
+    expect(lineOf(tree({ then }), line)).toMatchObject({ status: PASS });
+  });
+  it('fails where a file of words the sheet cites has changed, and names it', () => {
+    expect(lineOf(tree({ then: { [words[0]]: `${real(words[0])}\none line more` } }), line)).toMatchObject({ status: FAIL, evidence: expect.stringContaining(`${words[0]} (its bytes differ)`) });
+  });
+  it('fails where a view of the unit, the unit\'s words, a key of the unit or a settled point has changed in the config', () => {
+    const cases = [
+      [(doc) => { doc.views[`${unit}.test`].camera = 'another camera'; }, 'views'],
+      [(doc) => { delete doc.views[`${unit}.test`]; }, 'views'],
+      [(doc) => { doc.units[unit].what = 'another thing'; }, `units.${unit} without build`],
+      [(doc) => { doc.keys[config.units[unit].keys[0]].shows = 'another picture'; }, 'keys'],
+      [(doc) => { doc.settled = []; }, 'settled'],
+    ];
+    for (const [change, name] of cases) {
+      const got = lineOf(tree({ then: { [configFile]: changedConfig(change) } }), line);
+      expect(got, name).toMatchObject({ status: FAIL, evidence: expect.stringContaining(`${configFile}: ${name}`) });
+    }
+  });
+  it('fails where the unit\'s area or the differences of the layout have changed', () => {
+    expect(lineOf(tree({ then: { [layoutFile]: changedLayout((doc) => { doc.areas.find((x) => String(x.id) === String(area)).name = 'another name'; }) } }), line)).toMatchObject({ status: FAIL, evidence: expect.stringContaining(`area ${area}`) });
+    expect(lineOf(tree({ then: { [layoutFile]: changedLayout((doc) => { doc.differences = []; }) } }), line)).toMatchObject({ status: FAIL, evidence: expect.stringContaining('differences') });
+  });
+  it('fails where it cannot read what the sheet is made from: no commit, a file that was not there, a sheet that cites nothing', () => {
+    expect(lineOf(repo({ more: { [sheetFile]: citing(), ...sources }, times: newer }), line)).toMatchObject({ status: FAIL, evidence: expect.stringContaining('git does not give the last commit') });
+    expect(lineOf(tree({ then: { [words[0]]: null } }), line)).toMatchObject({ status: FAIL, evidence: expect.stringContaining(`${words[0]} cannot be read`) });
+    expect(lineOf(repo({ times: newer, then: {} }), line)).toMatchObject({ status: FAIL, evidence: expect.stringContaining('cites no file') });
+  });
+});
+
 describe('config/look.json created', () => {
   const line = `\`${config.look.file}\` created`;
   const look = () => JSON.parse(real(config.look.file));
@@ -315,6 +383,14 @@ describe('the REVIEW block of the stop, with no stand-in', () => {
     const ctx = repo({ more: { [parts.register]: register({ own: [partRow(unit), { id: `${unit}.water`, state: standIn, mark: null }] }) } });
     expect(lineOf(ctx, none)).toMatchObject({ status: FAIL, evidence: expect.stringContaining(`${unit}.water`) });
     expect(lineOf(ctx, block)).toMatchObject({ status: FAIL, evidence: expect.stringContaining('never shows a stand-in') });
+  });
+  it('passes over a row that carries the mark of an ended part, in the look sample and among the other units (addendum 012, rule 7)', () => {
+    const gone = { state: standIn, mark: parts.endedMark, ended: { addendum: '012-an-ended-part.md', rule: 7, commit: 'abc1234' } };
+    const ctx = repo({ more: { [parts.register]: register({ own: [partRow(unit), { id: `${unit}.web`, ...gone }], others: [partRow('another', { mark }), { id: 'another.web', ...gone }] }) } });
+    expect(lineOf(ctx, none)).toMatchObject({ status: PASS, evidence: expect.stringContaining(`none of the 1 parts of \`${unit}\``) });
+    // The same row without the mark is a stand-in that still stands, and fails.
+    const still = repo({ more: { [parts.register]: register({ own: [partRow(unit), { id: `${unit}.web`, state: standIn, mark: null }] }) } });
+    expect(lineOf(still, none)).toMatchObject({ status: FAIL, evidence: expect.stringContaining(`${unit}.web`) });
   });
   it('fails on a stand-in among the parts of other units built for the frames of the stop, and waits while none carries the mark', () => {
     expect(lineOf(repo({ more: { [parts.register]: register({ others: [partRow('another', { mark, state: standIn })] }) } }), none)).toMatchObject({ status: FAIL, evidence: expect.stringContaining('another.body') });

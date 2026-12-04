@@ -130,6 +130,22 @@ describe('a surface of the look', () => {
     expect(() => surfaceMaterial('a surface the look file lacks', look, facts, 'attribute')).toThrow(/has no surface "a surface the look file lacks"/);
   });
 
+  it('gives the reeds a surface of their own, gold in the light where the ferns are green (the lead\'s ruling of Dec 3, 7:19 PM MT)', () => {
+    // The names are the materials' own, as the reeds' and the ferns' built files carry them.
+    const reed = look.surfaces.byName['reed'];
+    const fern = look.surfaces.byName['fern'];
+    expect(names).toContain('reed');
+    expect(surfaceMaterial('reed', look, facts, 'attribute').name).toBe('reed');
+    // Gold: more red than green and little blue; a fern: more green than red.
+    expect(reed.colour[0]).toBeGreaterThan(reed.colour[1]);
+    expect(reed.colour[1]).toBeGreaterThan(reed.colour[2] * 2);
+    expect(fern.colour[1]).toBeGreaterThan(fern.colour[0]);
+    // In its dark the reed is grey-green, never gold: the shade side of a blade.
+    expect(reed.darkColour[1]).toBeGreaterThanOrEqual(reed.darkColour[0]);
+    // Light comes through a blade as through a fern's.
+    expect(reed.through01).toBeGreaterThan(0);
+  });
+
   it('is as much a metal as the look file says, and gives light by itself only where it is a flame or a firefly', () => {
     let metals = 0;
     let lit = 0;

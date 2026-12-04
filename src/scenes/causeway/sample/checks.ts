@@ -14,7 +14,7 @@ export interface GltfJson {
   meshes?: { name?: string; primitives: Primitive[] }[];
   accessors?: Accessor[];
   bufferViews?: { buffer: number; byteOffset?: number; byteLength: number; byteStride?: number }[];
-  images?: { mimeType?: string; uri?: string }[];
+  images?: { mimeType?: string; uri?: string; bufferView?: number }[];
   skins?: unknown[];
 }
 
@@ -93,6 +93,36 @@ export function rowsOf(glb: Glb, index: number): number[][] {
   return rows;
 }
 
+/**
+ * The width and height, in pixels, of each map that lies inside the file, read from the map's own first
+ * bytes (WebP of each of its three kinds, or PNG); null where a map is of another kind or lies outside.
+ */
+export function mapSidesOf(glb: Glb): ([number, number] | null)[] {
+  return (glb.json.images ?? []).map((image) => {
+    const bv = image.bufferView === undefined ? undefined : glb.json.bufferViews?.[image.bufferView];
+    if (!bv) return null;
+    const at = glb.bin.byteOffset + (bv.byteOffset ?? 0);
+    if (bv.byteLength < 30 || (bv.byteOffset ?? 0) + 30 > glb.bin.byteLength) return null;
+    const view = new DataView(glb.bin.buffer, at, 30);
+    const word = (from: number): string => String.fromCharCode(view.getUint8(from), view.getUint8(from + 1), view.getUint8(from + 2), view.getUint8(from + 3));
+    if (word(0) === 'RIFF' && word(8) === 'WEBP') {
+      const kind = word(12);
+      if (kind === 'VP8 ') return [view.getUint16(26, true) & 0x3fff, view.getUint16(28, true) & 0x3fff];
+      if (kind === 'VP8L') {
+        const bits = view.getUint32(21, true);
+        return [(bits & 0x3fff) + 1, ((bits >>> 14) & 0x3fff) + 1];
+      }
+      if (kind === 'VP8X') {
+        const three = (from: number): number => view.getUint8(from) + view.getUint8(from + 1) * 256 + view.getUint8(from + 2) * 65536;
+        return [three(24) + 1, three(27) + 1];
+      }
+      return null;
+    }
+    if (view.getUint32(0) === 0x89504e47 && word(12) === 'IHDR') return [view.getUint32(16), view.getUint32(20)];
+    return null;
+  });
+}
+
 /** The corners of the triangles of a mesh: the whole numbers of its index accessor, as they stand. */
 export function cornersOf(glb: Glb, index: number): number[] {
   const a = glb.json.accessors?.[index];
@@ -115,6 +145,8 @@ export interface ModelRecord {
   meshes: { material: string; triangles: number; points: number }[];
   /** Where each clump of ferns roots on the skin, in the sculpt's own axes (x right, y back, z up), metres. */
   plantFeet?: number[][];
+  /** The side of the maps inside the file, in pixels, as the bake recorded it. */
+  mapSize?: number;
 }
 export interface ModelLimits {
   /** `repo.hostedFileMaxMb` of the config. */
@@ -200,6 +232,12 @@ export function modelFaults(bytes: Uint8Array, sha256: string, record: ModelReco
   for (const image of json.images ?? []) {
     if (image.uri !== undefined) faults.push('a map lies outside the file by a uri.');
     if (!['image/png', 'image/jpeg', 'image/webp'].includes(image.mimeType ?? '')) faults.push(`a map is of the kind ${image.mimeType}.`);
+  }
+  if (record.mapSize !== undefined) {
+    for (const side of mapSidesOf(glb)) {
+      if (side === null) faults.push('a map inside the file gives no size that this check reads.');
+      else if (side[0] !== record.mapSize || side[1] !== record.mapSize) faults.push(`a map inside the file is ${side[0]} by ${side[1]} px, its record says ${record.mapSize} px a side.`);
+    }
   }
   const size = solid.size ?? [0, 0, 0];
   const seen: string[] = [];
@@ -363,6 +401,41 @@ export function tierFaults(
     if (heaviest && !(count(r) < count(heaviest))) faults.push(`the model of "${tier}" is no lighter than that of "${full}".`);
   }
   for (const tier of Object.keys(table.tiers)) if (!tiers.includes(tier)) faults.push(`the table has a record for "${tier}", which is no tier of the config.`);
+  return faults;
+}
+
+/**
+ * What is wrong with the row that tells the page which way the wood runs (`row`, as the data file names it)
+ * on the mesh of `material`: it is there, three floats a point, each of length 1 within `unitTolerance`,
+ * and it lies in the skin: over the whole mesh the mean of |row · normal| is at most `offSkinMost`.
+ */
+export function grainFaults(bytes: Uint8Array, material: string, row: string, unitTolerance: number, offSkinMost: number): string[] {
+  const glb = readGlb(bytes);
+  const faults: string[] = [];
+  let found = false;
+  for (const mesh of glb.json.meshes ?? []) {
+    for (const prim of mesh.primitives) {
+      if (glb.json.materials?.[prim.material ?? -1]?.name !== material) continue;
+      found = true;
+      const index = prim.attributes[row];
+      const a = index === undefined ? undefined : glb.json.accessors?.[index];
+      if (!a) { faults.push(`the mesh of "${material}" has no ${row}.`); continue; }
+      if (a.type !== 'VEC3' || a.componentType !== FLOAT) { faults.push(`${row} of "${material}" is not three floats a point.`); continue; }
+      const rows = rowsOf(glb, index as number);
+      const normals = rowsOf(glb, prim.attributes.NORMAL);
+      if (rows.length !== normals.length) { faults.push(`${row} of "${material}" has ${rows.length} rows for ${normals.length} points.`); continue; }
+      let notUnit = 0;
+      let off = 0;
+      rows.forEach((r, i) => {
+        if (!(Math.abs(Math.hypot(r[0], r[1], r[2]) - 1) <= unitTolerance)) notUnit += 1;
+        off += Math.abs(r[0] * normals[i][0] + r[1] * normals[i][1] + r[2] * normals[i][2]);
+      });
+      if (notUnit > 0) faults.push(`${notUnit} of ${rows.length} rows of ${row} of "${material}" are not of length 1.`);
+      const mean = rows.length ? off / rows.length : 1;
+      if (!(mean <= offSkinMost)) faults.push(`${row} of "${material}" stands ${mean.toFixed(3)} out of the skin in the mean, over ${offSkinMost}.`);
+    }
+  }
+  if (!found) faults.push(`the file has no mesh of the material "${material}".`);
   return faults;
 }
 
