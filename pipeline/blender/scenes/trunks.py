@@ -11,17 +11,24 @@ def trunk(rng, P, R, H, under):
     places on the bark's sheet. R: its half-width above its foot. H: its height over the water. under: how far its foot goes
     under the water. P: the numbers of the shape (the caller's data; ringsOverWaterM and the fins' heights are given for a
     trunk ofHeightM tall and are drawn out with H)."""
-    k = H / P['ofHeightM']; ys = [-under] + [h * k for h in P['ringsOverWaterM']]; n = P['around']
+    k = H / P['ofHeightM']; ys = [-under] + [h * k for h in P['ringsOverWaterM']]
     fins = rng.randint(*P['fins']); at = rng.uniform(0, 2 * math.pi)
-    fin = [(at + (i + rng.uniform(-P['finStray'], P['finStray'])) * 2 * math.pi / fins, rng.uniform(*P['finStrength']), rng.uniform(*P['finHeightM']) * k, rng.uniform(-P['finTwist'], P['finTwist'])) for i in range(fins)]
+    fin = sorted((at + (i + rng.uniform(-P['finStray'], P['finStray'])) * 2 * math.pi / fins, rng.uniform(*P['finStrength']), rng.uniform(*P['finHeightM']) * k) for i in range(fins))
     wide = rng.uniform(*P['finWide']); la = rng.uniform(0, 2 * math.pi); lean = rng.uniform(*P['leanOfWidth']) * R; ph = [rng.uniform(0, 2 * math.pi) for _ in range(4)]
+    twist = rng.uniform(-P['finTwist'], P['finTwist']); th = sum(f[2] for f in fin) / fins
+    # The points round a ring stand where the fins are: one on each fin's ridge, one on each of its flanks, one in each valley between two fins. So a fin is a blade, not a swelling.
+    angles = []
+    for i, (fa, fs, fh) in enumerate(fin):
+        gap = (fin[(i + 1) % fins][0] - fa) % (2 * math.pi) or 2 * math.pi; back = (fa - fin[i - 1][0]) % (2 * math.pi) or 2 * math.pi
+        angles += [fa - min(P['finHalfWidthRad'], back * P['finMostOfGap']), fa, fa + min(P['finHalfWidthRad'], gap * P['finMostOfGap']), fa + gap / 2]
+    n = len(angles)
     def at_(i, j):
-        y = ys[i]; a = 2 * math.pi * (j % n) / n; q = max(y, 0.0) / H
+        y = ys[i]; a0 = angles[j % n]; q = max(y, 0.0) / H; a = a0 + twist * (1 - math.exp(-max(y, 0.0) / th))
         core = R * (1 - (1 - P['topOfWidth']) * q ** P['taperPow'])
         out = 0.0
-        for fa, fs, fh, ft in fin:
-            c = math.cos(a - fa - ft * (1 - math.exp(-max(y, 0.0) / fh)))
-            if c > 0: out += fs * c ** P['finSharp'] * (math.exp(-max(y, 0.0) / fh) + P['finUnderWater'] * (min(-y, under) / max(under, 1e-6) if y < 0 else 0.0))
+        for fa, fs, fh in fin:
+            dlt = (a0 - fa + math.pi) % (2 * math.pi) - math.pi
+            out += fs * math.exp(-(dlt / P['finHalfWidthRad']) ** 2) * (math.exp(-max(y, 0.0) / fh) + P['finUnderWater'] * (min(-y, under) / max(under, 1e-6) if y < 0 else 0.0))
         r = core * (1 + wide * out) * (1 + P['lump'] * (math.sin(3 * a + ph[0] + 5 * q) * 0.6 + math.sin(7 * a + ph[1] - 9 * q) * 0.4))
         cx = math.cos(la) * lean * q * q + P['wanderOfWidth'] * R * math.sin(ph[2] + 6 * q); cz = math.sin(la) * lean * q * q + P['wanderOfWidth'] * R * math.sin(ph[3] + 5 * q)
         return (cx + r * math.cos(a), y, cz + r * math.sin(a))
@@ -36,8 +43,8 @@ def trunk(rng, P, R, H, under):
             row.append((nx / ln, ny / ln, nz_ / ln))
         normals.append(row)
     uv = [[(P['sheetAround'] * j / n, P['sheetUpPerM'] * P['ofHeightM'] * (ys[i] / H)) for j in range(n + 1)] for i in range(len(ys))]
-    reach = R * (1 + wide * max(fs for _, fs, _, _ in fin))
-    return {'rows': rows, 'normals': normals, 'uv': uv, 'reach': reach, 'fins': fins}
+    reach = R * (1 + wide * max(fs for _, fs, _ in fin))
+    return {'rows': rows, 'normals': normals, 'uv': uv, 'reach': reach, 'fins': fins, 'around': n}
 
 def triangles(rings, around):
     """The triangles of a trunk's skin, by the numbers of its points row after row, wound so that each faces outward. The top stays open: it lies over every view."""

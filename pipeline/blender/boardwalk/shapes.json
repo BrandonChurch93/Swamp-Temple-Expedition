@@ -572,7 +572,7 @@
     "apartM": 0.09,
     "apartFromRadiusM": 0.013,
     "apartTries": 60,
-    "partedNote": "The stubs' seventh run, fourth mend (the lead's note n2150, Dec 3, 2026, 11:53 PM MT, point 2(d): 'Part the curtain's thin standing stems and let them wander, unlike in girth and lean'; the ribbed length before the left trunk was a stem of the class middle, hang-05, with two thin ones beside it, found by a ray from the camera of LOOK). leanM: how far across its foot may hang from under its top, to either side (0.08 before, for every class); apartM, apartFromRadiusM, apartTries: it hangs no nearer across than apartM to any stem already hung whose radius is at least apartFromRadiusM, its place drawn again up to apartTries times, and never within apartM of where a stub's foot hangs beside the way (LOOK: beside a stub hangs its liana and nothing else); \"wanderM\": 0.2 before; radiusM 0.027 to 0.04 before. The build's starting numbers.",
+    "partedNote": "The stubs' seventh run, fourth mend (the lead's note n2150, Dec 3, 2026, 11:53 PM MT, point 2(d): 'Part the curtain's thin standing stems and let them wander, unlike in girth and lean'; the ribbed length before the left trunk was a stem of the class middle, hang-05, with two thin ones beside it, found by a ray from the camera of LOOK). leanM: how far across its foot may hang from under its top, to either side (0.08 before, for every class); apartM, apartFromRadiusM, apartTries: it hangs no nearer across than apartM to any stem already hung whose radius is at least apartFromRadiusM, its place drawn again up to apartTries times, and never within apartM of where a stub's foot hangs beside the way (LOOK: beside a stub hangs its liana and nothing else); wanderM stays 0.2 (0.34 was tried: the lengths of this class that lie single on the planks then lay bent out of the flat and rose higher over the planks than the one thick length, which the page's test of the thickest lying length caught); radiusM 0.027 to 0.04 before. The build's starting numbers.",
     "count": 9,
     "radiusM": [
      0.013,
@@ -582,7 +582,7 @@
     "twin": 0.45,
     "leaves": 0.6,
     "leafyShare": 0.7,
-    "wanderM": 0.34,
+    "wanderM": 0.2,
     "kinks": [
      2,
      4

@@ -20,7 +20,7 @@ def put(data, fmt, kind, count, target, lo=None, hi=None):
     accessors.append({'bufferView': len(views) - 1, 'componentType': fmt, 'count': count, 'type': kind, **({'min': lo, 'max': hi} if lo else {})}); return len(accessors) - 1
 for k in range(F['nodes']):
     t = trunks.trunk(random.Random(f"{SEED}:far-trunks:{k}"), P, 1.0, 1.0, F['underOfHeight'])
-    pos = [p for row in t['rows'] for p in row]; nor = [v for row in t['normals'] for v in row]; uv = [v for row in t['uv'] for v in row]; tri = trunks.triangles(len(t['rows']), P['around'])
+    pos = [p for row in t['rows'] for p in row]; nor = [v for row in t['normals'] for v in row]; uv = [v for row in t['uv'] for v in row]; tri = trunks.triangles(len(t['rows']), t['around'])
     if len(tri) > F['mostTrianglesANode']: raise SystemExit(f"{len(tri)} triangles in a node: more than {F['mostTrianglesANode']}")
     a_pos = put(b''.join(struct.pack('<3f', *p) for p in pos), 5126, 'VEC3', len(pos), 34962, [min(p[i] for p in pos) for i in range(3)], [max(p[i] for p in pos) for i in range(3)])
     a_nor = put(b''.join(struct.pack('<3f', *v) for v in nor), 5126, 'VEC3', len(nor), 34962)
