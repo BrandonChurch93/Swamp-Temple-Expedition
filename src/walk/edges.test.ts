@@ -131,7 +131,7 @@ describe('the lists off the edges of the dry ways', () => {
 
   it('are made at a preset of the table and walked to their place, and press on for the press of rule 4', () => {
     for (const list of lists) {
-      expect(list.put, list.name).toBeUndefined();
+      expect(list.leavesAtTick, list.name).toBeUndefined();
       expect(list.inputs.length, list.name).toBeGreaterThanOrEqual(figures.pressTicks);
       expect(list.inputs.slice(-figures.pressTicks).every((i) => Math.hypot(i.move.forward, i.move.right) > 0), list.name).toBe(true);
       expect(list.setBackTick, list.name).toBeNull();

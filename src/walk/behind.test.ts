@@ -207,8 +207,8 @@ describe('the corners of the crossing\'s bed with no water over them', () => {
   it('hold a list each that presses into it for the press of rule 4: he is in the water at every tick, comes nearer, stands still at its edge, and at no tick are his feet in the corner', () => {
     expect(corners.length).toBe(boxes.length);
     for (const [i, list] of corners.entries()) {
-      // Made at the unit's preset and waded there: no state is put.
-      expect(list.put, list.name).toBeUndefined();
+      // Made at the unit's preset and waded there.
+      expect(list.leavesAtTick, list.name).toBeUndefined();
       expect(list.inputs.length, list.name).toBeGreaterThan(figures.pressTicks);
       expect(list.inputs.slice(-figures.pressTicks).every((x) => Math.hypot(x.move.forward, x.move.right) > 0), list.name).toBe(true);
       const all: WorldState[] = [];

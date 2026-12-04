@@ -560,12 +560,9 @@ function rigAt(world: World, preset: string, at: string): WalkerPart['rig'] {
 }
 
 /** Makes the whole state: the world's fixed part, a seed and a preset in; the state at tick 0 out. */
-export function makeState(world: World, seed: number, preset: string, put?: Put): WorldState {
-  const table = put ? tableWhere(world, seed, (row) => row.id === put.state) : tableAt(world, seed, preset);
-  if (table === null) throw new Error(`The walk makes no state in \`${put?.state}\`: the outline of the table never stands in it.`);
-  const rig = put
-    ? { p: [put.p[0], floorAt(world.ground, put.p[0], put.p[2]) ?? put.p[1], put.p[2]] as Vec3, yawDeg: headingOf(put.faces[0] - put.p[0], put.faces[2] - put.p[2]) }
-    : rigAt(world, preset, table.at);
+export function makeState(world: World, seed: number, preset: string): WorldState {
+  const table = tableAt(world, seed, preset);
+  const rig = rigAt(world, preset, table.at);
   const walkerAt = (at: WalkerPart['rig']): WalkerPart => {
     const stands = placed(world, at, stillInputs(world), { gait: 'still', flashTicks: 0, table }, world.ground.waters);
     // A state that a step of the feet leaves: the step is counted from where he is made.
@@ -594,7 +591,7 @@ export function makeState(world: World, seed: number, preset: string, put?: Put)
   // The ride (rideIn): where a moving floor lies at the start of the line his place's solid comes in along, the
   // solid is there and not yet at his place, and he is made on it there; it carries him in. Where none lies there
   // (a system that lays the solid at the line's end, or none), he is made at his place as before.
-  const ride = put || setBackPresets(world).some((x) => x.name === preset) ? null : rideIn(world.sources, preset, indexOf(world).states.get(table.at)?.stop);
+  const ride = setBackPresets(world).some((x) => x.name === preset) ? null : rideIn(world.sources, preset, indexOf(world).states.get(table.at)?.stop);
   const rides = ride ? lifts(ride.from[0], ride.from[2]) : null;
   const top = ride && rides !== null ? rides : lifts(rig.p[0], rig.p[2]);
   const at: Vec3 | null = ride && rides !== null ? [ride.from[0], rides, ride.from[2]] : top !== null && top !== rig.p[1] ? [rig.p[0], top, rig.p[2]] : null;
@@ -650,14 +647,6 @@ function facesOf(world: World, row: SetBackRow, fallback: number): number {
   }
   return fallback;
 }
-
-/**
- * Where a state is made other than at a preset's place: the table in a state of its own, reached by the outline of
- * the route with what it holds there, the walker at a point of the plan (on the floor of the ground there, where
- * one lies), facing another. Every system is made to fit, as behind a set-back; nothing rides in. The tests' and
- * the free walkers' lists' (./boats.ts): a walk in the world begins at the table's first state.
- */
-export interface Put { state: string; p: readonly number[]; faces: readonly number[] }
 
 /** Steps the state one tick: the state of the tick before and the inputs of this tick in; the state and what happened out. */
 export function stepState(world: World, before: WorldState, inputs: TickInputs): Stepped {

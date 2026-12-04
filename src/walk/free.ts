@@ -14,7 +14,7 @@
 import type { Floor, Shape, TickInputs, WalkerPart, World, WorldState } from './contract.ts';
 import { awayFrom, moveToward, REACHED_M } from './drive.ts';
 import { gapTo, inside, topOf } from './geometry.ts';
-import { floorsIn, makeState, noFloorBoxes, setBackPresets, stepState, stillInputs, type Put } from './state.ts';
+import { floorsIn, makeState, noFloorBoxes, setBackPresets, stepState, stillInputs } from './state.ts';
 import { allStates } from './table.ts';
 
 /** A hair, in metres, for the sums of the floats. */
@@ -120,8 +120,13 @@ export interface FreeList {
   gait: FreeGait;
   seed: number;
   preset: string;
-  /** Where he is made, where that is not the preset's place (./state.ts, makeState: the lists of the escape, ./boats.ts). */
-  put?: Put;
+  /**
+   * Where the list follows the performer's list first (addendum 013, rule 4: "A list may follow the performer's
+   * list up to a tick and leave it there"): the tick of his list at which it leaves it. Its inputs are its own,
+   * from that tick on, and it is played from the state his list has brought the world to at that tick (the lists
+   * of the escape, ./boats.ts). No state is made for it.
+   */
+  leavesAtTick?: number;
   inputs: TickInputs[];
   /** The tick his feet first stand on a dry tread of the way down, as the list was made; none where he never did. */
   firstDownTick: number | null;
@@ -691,9 +696,18 @@ export function behindLists(world: World, of: Animal): FreeList[] {
   return out;
 }
 
-/** Plays a list in a world, from its preset and seed: the state after every tick is handed to `each`. */
-export function playFree(world: World, list: FreeList, each: (state: WorldState) => void): WorldState {
-  let state = makeState(world, list.seed, list.preset, list.put);
+/**
+ * Plays a list in a world: the state after every tick is handed to `each`. A list is played from its preset and
+ * seed; one that leaves the performer's list at a tick is played from the state of his list at that tick, which
+ * the caller hands in (`from`).
+ */
+export function playFree(world: World, list: FreeList, each: (state: WorldState) => void, from?: WorldState): WorldState {
+  if (list.leavesAtTick === undefined ? from !== undefined : from?.tick !== list.leavesAtTick) {
+    throw new Error(list.leavesAtTick === undefined
+      ? `The free walkers: \`${list.name}\` is played from its preset; no state is handed in for it.`
+      : `The free walkers: \`${list.name}\` leaves the performer's list at tick ${list.leavesAtTick}; it is played from his state at that tick, and ${from ? `the state handed in is of tick ${from.tick}` : 'none was handed in'}.`);
+  }
+  let state = from ?? makeState(world, list.seed, list.preset);
   each(state);
   for (const inputs of list.inputs) {
     state = stepState(world, state, inputs).state;
