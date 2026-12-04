@@ -7,7 +7,7 @@
     "hangNote": "How much lower than the layout's solid the middle of the body is carried is no number of this file any more: it is creatures.spider.build.standLowerM of config/showcase.json (0.144 m), the one number by which the rig carries the body in the page and this script hangs the skin (the lead's note n2170 of Dec 4, 2026).",
     "fromLong01": -0.365, "waistLong01": 0.225, "toLong01": 0.56,
     "carapace": { "halfWide01": 0.36, "topTall01": 0.2, "bottomTall01": 0.18, "midTall01": -0.02, "round": 2.6 },
-    "abdomen": { "halfWide01": 0.34, "topTall01": 0.4, "bottomTall01": 0.3, "midTall01": 0.1, "round": 2.2 },
+    "abdomen": { "halfWide01": 0.44, "topTall01": 0.52, "bottomTall01": 0.3, "midTall01": 0.1, "round": 2.2 },
     "waistWide01": 0.09, "waistTall01": 0.1, "waistReachLong01": 0.07, "blendLong01": 0.04,
     "rings": 18, "around": 28, "sectionRound": 2.0
   },
@@ -23,7 +23,7 @@
   },
   "legs": {
     "note": "A leg is one run of skin over three bones: the upper (the thigh, creatures.spider.build.upperLegM long), the lower (the shin) and the foot's part; the shin and the foot's part together are the config's lowerLegM long. At rest it stands as the rig stands it: the hip on the circle of hipRadiusM, the foot at its home on the circle of legSpanM, the knee up and out. radiusThick: the leg's radius at its thickest as a multiple of the config's legThickM (the stand-in's thickness). upper01 and lower01: the radius along each part as [share of the part, share of the thickest], eased: the thick thigh, the swell of the knee, the shin with its joints, the thin foot. shinBow01: how far the middle of the lower part bows away from the body, as a share of its length; its bone runs straight. bandRadii: each part of a leg is hard, held by its own bone alone, but for a short band at a joint where the skin bends: so many of the leg's radii at that joint long, to each side of it, and never more than bandMost01 of the part (addendum 015 and the lead's note of Dec 3, 2026, 9:32 PM MT; kit/04-LOOK.md: joints that work). The builder's starting numbers, by the bent still beside T-E.",
-    "radiusThick": 1.25, "shinBow01": 0.05,
+    "radiusThick": 1.7, "shinBow01": 0.05,
     "hair": {
       "note": "The legs' hair (the lead's note of Dec 3, 2026, 11:00 PM MT, point 4; T-E: every leg is shaggy to the foot). At each ring of a leg, and between the rings, stands a round of bristles, each a thin spike of three sides, part of the one skin and held by the bones of its ring. around: how many to a round, each second round turned half a place; between: how many rounds more stand between two rings. longRadii and longThick01: a bristle's length as a multiple of the leg's radius there plus a share of the leg's thickest radius, so that the thin foot keeps hair that is seen. wideRadii: its width at the root as a multiple of the radius there. leanDeg: how far it leans from square to the leg toward the foot. differ01: how much shorter and less leaning one bristle may be than the next; stray01: how far it may stand from its place in the round, as a share of the place; both the same at every run. sunk01: how deep its root sits in the skin, as a share of the radius. skipFirst and skipLast: the rings at the hip and at the toe that carry none. The legs are not made thicker by it. The builder's starting numbers, by the pair beside T-E.",
       "around": 5, "between": 0, "longRadii": 1.3, "longThick01": 0.45, "wideRadii": 0.14, "leanDeg": 62, "differ01": 0.5, "stray01": 0.8, "sunk01": 0.15, "skipFirst": 1, "skipLast": 3

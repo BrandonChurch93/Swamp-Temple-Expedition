@@ -944,6 +944,11 @@
       "unit": "roots",
       "camera": "world/layout.json, the camera of S07",
       "beside": "S07",
+      "state": {
+        "preset": "roots",
+        "tick": 0,
+        "note": "The build's own reading (the lead's note n2100 of Dec 3, 2026, 9:48 PM MT, point 2, and note n2150 of 11:53 PM MT, point 1): the hall as the walk's table has it at the preset roots and its first tick, before any act of the hall: every curtain of roots uncut and the webs across the far end whole, as picture 07 has them. The camera is the view's own, the camera of S07, and not the walker's eye. Added Dec 4, 2026, 12:17 AM MT, with the hand-in that makes the page draw the hall's made files."
+      },
       "note": "A low view: the camera stands 0.28 m over the floor, more than 1 m below walk.eyeHeightM. Its still is judged by R1 only; roots.walker is judged by every other critic."
     },
     "roots.walker": {
@@ -1798,12 +1803,12 @@
         "legAnglesDegreesNote": "Where the four legs of a side stand around the body, in degrees from straight ahead. The build's starting number (addendum 005, rule 23), free to tune.",
         "hipRadiusM": 0.35,
         "hipRadiusMNote": "How far from the middle of the body a hip sits, in metres. The build's starting number (addendum 005, rule 23), free to tune.",
-        "upperLegM": 0.7,
-        "upperLegMNote": "The length of the upper bone of a leg, in metres. The build's starting number (addendum 005, rule 23), free to tune. 0.7 since the lead's note n2155 of Dec 3, 2026, 11:55 PM MT; 0.65 before.",
-        "lowerLegM": 1.05,
-        "lowerLegMNote": "The length of the lower bone of a leg, in metres. The build's starting number (addendum 005, rule 23), free to tune. 1.05 since the lead's note n2155 of Dec 3, 2026, 11:55 PM MT; 0.9 before. The note names 1.0: with 1.0 and the span of 3.0 a hind leg falls 10 mm short of its foot in the strike and a fore leg 22 mm short in the stumble of a hit, so the least length that reaches every foot stands here.",
+        "upperLegM": 1.05,
+        "upperLegMNote": "The length of the upper bone of a leg, in metres. The build's starting number (addendum 005, rule 23), free to tune. A TRIAL on the bake branch alone (the lead's ruling n2260 of Dec 4, 2026, point 2): 1.05, with lowerLegM 0.7, brings the highest knee at the stand from 0.856 m over the floor, as high as the back's top, down to 0.673 m; main holds 0.7 (since the lead's note n2155 of Dec 3, 2026, 11:55 PM MT; 0.65 before).",
+        "lowerLegM": 0.7,
+        "lowerLegMNote": "The length of the lower bone of a leg, in metres. The build's starting number (addendum 005, rule 23), free to tune. A TRIAL on the bake branch alone (the lead's ruling n2260 of Dec 4, 2026, point 2): 0.7, with upperLegM 1.05: the two lengths of main changed about, so that the nearest and the farthest a leg reaches stay as they are on main, where every foot is reached; main holds 1.05 (since the lead's note n2155 of Dec 3, 2026, 11:55 PM MT; 0.9 before; 1.0 with upperLegM 0.7 falls short of a foot in the strike and in the stumble of a hit).",
         "standLowerM": 0.144,
-        "standLowerMNote": "How far under the stand that world/layout.json gives its solid the body is carried on its legs, in metres: 0.144 hangs the body between its knees as the spider's sheet shows it, and the bake hangs the skin by the same number; the layout's solid is not moved, and what the fight lifts or lowers the body by (rearLiftM, standOffLowerM) is counted from the layout's stand as before (from the low stand the floor holds its abdomen as it rears and strikes). The build's starting number (addendum 005, rule 23); allowed by the lead's notes n2160 and n2170 of Dec 4, 2026.",
+        "standLowerMNote": "How far under the stand that world/layout.json gives its solid the body is carried on its legs, in metres: 0.144 hangs the body between its knees as the spider's sheet shows it, and the bake hangs the skin by the same number; the layout's solid is not moved; it lowers the stand alone (standing and walking). The fight's lifts (the rear, the stand-off, the strike and the flinch) stay counted from the layout's stand, as before this key, by the lead's ruling n2260 of Dec 4, 2026 (from the low stand the floor holds its abdomen as it rears and strikes). The build's starting number (addendum 005, rule 23); allowed by the lead's notes n2160 and n2170 of Dec 4, 2026.",
         "legThickM": 0.08,
         "legThickMNote": "How thick the grey box of a leg bone is, in metres. The build's starting number (addendum 005, rule 23), free to tune.",
         "kneeMinDegrees": 20,
@@ -1893,7 +1898,7 @@
         "fallCurlUpM": 0.5,
         "fallCurlUpMNote": "How high above the middle of the body the curled feet lie, in metres: 0.5 (0.3 before) draws the feet up over the body, so that the legs lie 1.455 m wide and not 1.88 m. The build's starting number (addendum 005, rule 23); the number allowed by the lead's note n2185 of Dec 4, 2026.",
         "fallAsideM": 1.4,
-        "fallAsideMNote": "How far to its own right the body goes over as it falls, in metres: 1.4 lays it between the walker's way through the hall and the piers, no part of it nearer to the performer's middle line than half of walk.bodyWidthM and 0.1 m more (0.364 m, MEASURED over his whole take) and none in a solid (0.33 m from the pier's face); tests/creatures/spider-falls-aside.test.ts holds it. The build's starting number (addendum 005, rule 23); allowed by the lead's notes n2170 and n2185 of Dec 4, 2026.",
+        "fallAsideMNote": "How far to its own right the body goes over as it falls, in metres: 1.4 lays it between the walker's way through the hall and the piers, no part of it nearer to the performer's middle line than half of walk.bodyWidthM and 0.1 m more (0.327 m, MEASURED over his whole take) and none in a solid (0.33 m from the pier's face); tests/creatures/spider-falls-aside.test.ts holds it. The build's starting number (addendum 005, rule 23); allowed by the lead's notes n2170 and n2185 of Dec 4, 2026.",
         "tremorM": 0.004,
         "tremorMNote": "How far the body shakes up and down while it holds a pose (reared, standing off, flinching), in metres: a hold is never only a slow sway (kit/03-METHOD.md, The creatures, point 2 of the list). The build's starting number (addendum 005, rule 23), free to tune.",
         "tremorDegrees": 0.5,
