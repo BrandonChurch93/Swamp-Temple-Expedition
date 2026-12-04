@@ -38,9 +38,10 @@ export interface HandsBuild {
   wordsMoveMps: number;
   /**
    * The walker's arm behind each hand: the elbow the forearm aims at, a place on the body below his eyes, to the
-   * hand's side of his middle and behind it (./rig.ts, elbowOf).
+   * hand's side of his middle and behind it (./rig.ts, elbowOf); and the shoulder his upper arm hangs from, a place
+   * on the body as well, with the upper arm's length (./rig.ts, shoulderOf and elbowAt).
    */
-  arm: { elbowBelowEyesM: number; elbowToSideM: number; elbowBehindM: number };
+  arm: { elbowBelowEyesM: number; elbowToSideM: number; elbowBehindM: number; shoulderToSideM: number; shoulderBelowEyesM: number; shoulderBehindM: number; upperArmM: number };
   /** The files of the built hands, each a path under the folder the site is served from. */
   models: { handRight: string; handLeft: string };
   /** The same hands as lighter files, by the name of the tier of the page that draws them: each a path under the folder the site is served from. */
@@ -58,7 +59,7 @@ const THINGS = ['bladeThing', 'lightThing'] as const;
 const MODELS = ['handRight', 'handLeft'] as const;
 const KINDS = ['blade', 'light', 'plain'] as const;
 const TOOL_MODELS = ['blade', 'sheath', 'light'] as const;
-const ARM = ['elbowBelowEyesM', 'elbowToSideM', 'elbowBehindM'] as const;
+const ARM = ['elbowBelowEyesM', 'elbowToSideM', 'elbowBehindM', 'shoulderToSideM', 'shoulderBelowEyesM', 'shoulderBehindM', 'upperArmM'] as const;
 
 const cache = new WeakMap<object, HandsBuild>();
 

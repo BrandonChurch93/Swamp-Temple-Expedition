@@ -37,6 +37,12 @@ export interface ViewCameras {
   without: Record<string, string>;
   states: Record<string, ViewState>;
   statesWithout: Record<string, string>;
+  /**
+   * The views whose stills draw no hands and no tools (kit/04-LOOK.md, 4. The lens and camera: the two stills of
+   * the look sample): the views of the unit the config marks as the look sample (`units.<unit>.lookSample`). Left
+   * out where there is none.
+   */
+  handsLeftOut?: readonly string[];
 }
 
 const minus = (a: Vec3, b: Vec3): Vec3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
