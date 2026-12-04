@@ -1198,7 +1198,11 @@
     ],
     "thickRadiusPower": 1.0,
     "feet": false,
-    "note": "Take 38 (the lead's note n2550, point 4): a heavier mass of roots down this wall at the far end, between the last pier and the webs, as dressing like the strands (never cut, no state, no stop of the body). thickRadiusM and thickRadiusPower are this group's own; feet false keeps the floor's litter and the mushrooms where they lie. The build's own starting numbers, by eye beside S07."
+    "note": "Take 38 (the lead's note n2550, point 4): a heavier mass of roots down this wall at the far end, between the last pier and the webs, as dressing like the strands (never cut, no state, no stop of the body). thickRadiusM, thickRadiusPower and offWallM are this group's own (a gnarled trunk is wider than its radius by its cords and lumps, so it stands so far off the face that none of it is in the wall); feet false keeps the floor's litter and the mushrooms where they lie. The build's own starting numbers, by eye beside S07.",
+    "offWallM": [
+     0.11,
+     0.18
+    ]
    },
    {
     "name": "Root mass down the right wall at the far end",
@@ -1224,7 +1228,11 @@
     ],
     "thickRadiusPower": 1.0,
     "feet": false,
-    "note": "Take 38 (the lead's note n2550, point 4): a heavier mass of roots down this wall at the far end, between the last pier and the webs, as dressing like the strands (never cut, no state, no stop of the body). thickRadiusM and thickRadiusPower are this group's own; feet false keeps the floor's litter and the mushrooms where they lie. The build's own starting numbers, by eye beside S07."
+    "note": "Take 38 (the lead's note n2550, point 4): a heavier mass of roots down this wall at the far end, between the last pier and the webs, as dressing like the strands (never cut, no state, no stop of the body). thickRadiusM, thickRadiusPower and offWallM are this group's own (a gnarled trunk is wider than its radius by its cords and lumps, so it stands so far off the face that none of it is in the wall); feet false keeps the floor's litter and the mushrooms where they lie. The build's own starting numbers, by eye beside S07.",
+    "offWallM": [
+     0.11,
+     0.18
+    ]
    }
   ],
   "companions": [

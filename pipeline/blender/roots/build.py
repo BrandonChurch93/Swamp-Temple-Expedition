@@ -453,7 +453,7 @@ def build_wall_strands():
         inward = 1 if s['centre'][0] < MID[0] else -1; face = hi[0] if inward > 0 else lo[0]                       # the face toward the hall's middle
         z0 = G.get('zFrom', box_of(solids[G['runsOnFrom']])[0][2] if 'runsOnFrom' in G else hi[2]); z1 = G.get('zTo', lo[2]); top = floor + G['topM']
         def strand(r0, sides, z, foot, flare=0.0, off=None):
-            seedv = rng.uniform(0, 1000); off = rng.uniform(*W['offWallM']) if off is None else off; m = max(3, round((top - foot) / W['stepM'])); pts, radii = [], []
+            seedv = rng.uniform(0, 1000); off = rng.uniform(*G.get('offWallM', W['offWallM'])) if off is None else off; m = max(3, round((top - foot) / W['stepM'])); pts, radii = [], []
             for i in range(m + 1):
                 t = i / m; y = top - (top - foot) * t; r = r0 * lerp(W['tip01'], 1.0, t) if flare else r0 * lerp(1.0, W['tip01'], t)
                 r *= 1 + W.get('gnarl01', 0) * noise.noise(Vector((seedv, y / W.get('gnarlScaleM', 1), 4.4)))        # it swells and narrows along its length
