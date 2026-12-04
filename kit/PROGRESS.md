@@ -22,7 +22,6 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: owed: the rest of note n2471 (rulings for far, near, hands, creatures, look, tools; new limits before 1:31 PM MT); Blocked turns' last three things; a fresh helper for E15's plan.
 - Open step: the gate of Phase 2 on `2dd1c44`: 18 of 19. Not there: the blockout played whole at the Live address: the lead, with `engine_builder`'s probe, after the new publish. Preview 04 is drawn.
 - Open step: the sound: buying is stopped since Dec 3, 2026, 2:46 PM MT (addendum 010); only Brandon's words lift it; no call is open. `sound_builder` gets other work.
-- Open step: the log owed since `84a1c36`: the manager's mails of Dec 3, 12:20 to 1:42 AM MT; Phase 2's statuses, briefs and reports in short lines.
 - Open step: two kit indexes not yet read by the lead (`kit/01-BRIEF.md`, `kit/09-QA-GAUNTLET.md`), each before the brief that rests on it.
 - Open step: `ASSETS.md` rows for `@fontsource/literata` 5.3.0, `opentype.js` 2.0.0, `iwer` 2.9.2 and the audiomap packages, asked of the idle `terms_reader`; the literals in two tests of the tools.
 - Open step: stills of four more set-back places go to Brandon, drawn fresh on `main`.
@@ -551,6 +550,7 @@ none
 - Dec 4, 2026, 12:21 PM MT: the lead, on the heart's seven unnamed floors ("Step up to the heart 1" to "6", "Passage landing"), by note n2460: they are `stone` (`kit/12-SOUND.md`, row F09, "Wet stone: Causeway and temple floors"); litter (F11) stays the hall of roots and the heart's paving; where water stands the walk picks by depth.
 - Dec 4, 2026, 12:21 PM MT: the lead, on the rings the walker leaves behind, by note n2470 (12:15 PM MT): built. `kit/04-LOOK.md`, The water: "It answers everything: rings round the walker". The walk keeps a list of his rings in a slot of its own in the state (place, tick of birth, strength; no heading), born at each step that falls in water and where he comes to a stand in water, gone when older than `walk.ringKeepSeconds`, a new key of `config/showcase.json` that the note names: 18, three times the look's `water.ringLifeSeconds`; the walk never reads the look's file, so the look's tuning cannot move the state.
 - Dec 4, 2026, 12:41 PM MT: the lead, on how the last point of Phase 2's gate is measured, by note n2471 (12:38 PM MT) to `engine_builder`: `kit/08-BUILD-ORDER.md`, Phase 2, Done when: "the blockout plays from the deployed address"; the gate (`tools/lib/gate-core.mjs`) measures nothing itself and looks for one logged line. Two measures, neither in the other's place: the lead's at the address, after a new publish from `main`, with `engine_builder`'s probe; `engine_builder`'s on the same bytes (the published files compared by sha256), the whole take with the draw calls made. The gate's line is written from the first. Why: a build on a helper's machine proves the bytes and the take, not the host (its frame, paths, headers, file limits), and the kit's sentence is about the host; the address is private and answers a helper's machine with a refusal.
+- Dec 4, 2026, 12:55 PM MT: Brandon's word of Dec 4, 12:49 PM MT (Notes from Brandon): the manager is out and he speaks with the lead directly. From that minute the lead sends no mail to the manager (the mail with the disk's figures, written 12:50 PM MT, is not sent); a line the kit sends to the manager is the lead's own call, logged here, or is asked of Brandon where it changes what he approved; the kit's rules stand as written. The log owed since `84a1c36` (the manager's mails of Dec 3 and Phase 2's notes in short lines) is dropped: the sent-log and git hold them.
 
 ## Calls by the manager
 
@@ -678,6 +678,7 @@ Later calls:
 - Dec 3, 2026, 2:46 PM MT, in the manager's chat (https://www.perplexity.ai/computer/tasks/e3024a60-59ab-4d07-9194-addf68eb2230), two parts, each whole, as addendum 010 gives them: "I think at this point I wanna stop. I wanna know what prompts we used to actually generate these sounds. I think we need to take a different approach." "If the swamp chat is still generating tokens from 11 labs using the same method, it needs to stop right now we need to unify what sounds good and how to prompt things to get the results that we want before we burn more tokens" Applied: no call to ElevenLabs since that minute; only his words lift the stop.
 - Dec 3, 2026, 8:50 PM MT, in this chat: "Please keep working until you are completely finished". Applied: the build carries on without a stop; no step waits for him but the prompt text.
 - Dec 4, 2026, 12:12 AM MT, in this chat, after the notice that a turn was blocked: "Please continue with the build until it's finished". Applied: his message lifted the stop of the blocked turn; the build carries on, and no step waits for him but the prompt text.
+- Dec 4, 2026, 12:49 PM MT, in this chat: "I have fired your manager. Now I will communicate with you directly. Can you please give me an update on where you are in the process, what's left to build, if you're missing anything, and what your ETA is on completion? Are you still in the quality phase? If so, how many more hours do you have approved??" Applied: no mail goes to the manager from that minute; his questions are answered in this chat; what waited for the manager is the lead's call, or asked of him.
 
 ## Blocked turns
 
@@ -704,7 +705,7 @@ none
 
 - The picture generator's row in `ASSETS.md` holds UNKNOWNs. The first review stop delivered names that in one line, with no question (`kit/06-ASSETS.md`, Terms of the tools).
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until the manager mails a commit that has the comparison pictures. Nothing is held.
-- Disk: 1180 MB free on the lead's machine (MEASURED Dec 4, 12:41 PM MT), under `work.freeDiskGb`; the manager has it; long runs go to helpers.
+- Disk: 1155 MB free on the lead's machine (MEASURED Dec 4, 12:48 PM MT), under `work.freeDiskGb`; the cure is the lead's own now; long runs go to helpers.
 - Seven quotes of Blender's licence page in `ASSETS.md` are STATED by the helper who read the page; the page refuses the lead's own fetches.
 - `npm run gate` has no check for the "Done when" lines of Phases 3 to 7; each is written when the tools and records it reads exist.
 - The largest file the way to Brandon carries is not measured as a limit. Carried so far: a picture of 8.0 MB, a video of 6.2 MB.
@@ -713,7 +714,6 @@ none
 - The entry into a headset runs through the page's own renderer, each eye drawn through the look and grade, tried on the emulator only (addendum 008, rule 16); a real headset: UNKNOWN.
 - `@iwsdk/core` is installed and no code of it is in the built site: five packages on its notices file (MEASURED Dec 3, 6:05 AM MT). The repo's text says so on `main`; `AGENTS.md`, `kit/` and `walk.move.headset` are the manager's.
 - How the letters read in the brightest and the darkest real place is UNKNOWN: no place has its light yet. The emulator's view of the words waits for the headset rulings.
-- Two places found with the cut check, inside `kit/01-BRIEF.md` and between it and `kit/02-SUBJECT.md` (Decisions made by the Builder, Dec 2, 2026, 9:32 PM MT), go to the manager, one line each. Nothing waits.
 - KTX2: no tool that writes it is installed and the kit names none. Textures and baked maps are PNG or WebP (`kit/06-ASSETS.md`, line 142), and each entry of `ASSETS.md` says so.
 - The headset permission (`host.xrCheck`) is not measured at the working address, where the world is shown inside a frame. The result that counts is the one at the live address on Vercel at delivery.
 - The live loop draws every display frame at full window size (STATED by `engine_builder`). In software it plays a take at about 0.58 of real time (MEASURED by it). On a graphics card: UNKNOWN; the build has none.
@@ -750,17 +750,17 @@ Every agent goes here when it starts (AGENTS.md, Working rules). Each works on a
 
 | Agent | Started | Limit | Branch | Work | State |
 | --- | --- | --- | --- | --- | --- |
-| `engine_builder` | Dec 2, 2026, 6:08 PM MT | 2:37 PM MT, Dec 4 | `agent/core` | Note n2471: the play on the same bytes, drawn; its probe for the address; the headset tests | working; `187a0d68` on `main`; `agent/core-state` `b93facf8` for batch 26 |
+| `engine_builder` | Dec 2, 2026, 6:08 PM MT | 2:37 PM MT, Dec 4 | `agent/core` | Note n2471: the play on the same bytes, drawn; its probe for the address; the headset tests | working; `187a0d68` on `main`; `agent/core-state` `90ec0edd`: probe, batch 26 |
 | `walk_builder` | Dec 2, 2026, 9:07 PM MT | 1:46 PM MT, Dec 4 | `agent/walk` | Note n2470: the rings he leaves behind, a list in the state | working; `466ade90`: no tick of the take moves; its four run, for batch 26 |
 | `tools_builder` | Dec 2, 2026, 6:08 PM MT | 1:31 PM MT, Dec 4 | `agent/tools` | Note n2450, point 3: a stale `dist/` refused; then batch 26 | working; `agent/tools` `bed8142e`, its four to about 1:00 PM MT |
 | `sound_builder` | Dec 2, 2026, 11:54 PM MT | none | `agent/sound` | The one buyer of sound: row 1's 60 takes are bought | stopped: no call of any kind, none open; `73b0ca1` on `main` |
-| `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | 1:46 PM MT, Dec 4 | `agent/scenes-near` | Notes n2450, n2460: take 64's limbs; floors' `ground` | working; `453b21d9` on `main`; `-crossing` `d1c174ef` runs its four to 12:46 PM MT; `-ground` `614c51d2` next |
+| `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | 1:46 PM MT, Dec 4 | `agent/scenes-near` | Notes n2450, n2460: take 64's limbs; floors' `ground` | working; `453b21d9` on `main`; `-crossing` `d1c174ef` green; `-ground` `c8b2578d`, its four to 1:21 PM MT |
 | `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | 1:46 PM MT, Dec 4 | `agent/scenes-far` | Notes n2450, n2460: the floors' ground; E06, E07; take 36 | working; `597ef1d5`, its four since 12:26 PM MT; E09 to E11 ruled in the next note |
-| `hands_builder` | Dec 3, 2026, 2:35 AM MT | 1:46 PM MT, Dec 4 | `agent/hands`; bake `agent/hands-bake` | Note n2450: its largest fault at the lantern, one take | working; `e9d567fb` on `main`, take 44; the ring's rulings owed |
+| `hands_builder` | Dec 3, 2026, 2:35 AM MT | 1:46 PM MT, Dec 4 | `agent/hands`; bake `agent/hands-bake` | Note n2472: `main` merged in, its four on take 45 | working; take 44 on `main`; take 45 `7d68b181`; rulings owed |
 | `creatures_builder` | Dec 3, 2026, 2:35 AM MT | 1:46 PM MT, Dec 4 | `agent/creatures` | Note n2450: the gives-way test's two times, then its mend | working; `eb176ad8` on `main`; `f47887cf` green for batch 26; three rulings owed |
 | `perform_builder` | Dec 3, 2026, 3:45 AM MT | 1:46 PM MT, Dec 4 | `agent/perform` | Note n2450: the glance at the nearer alligator in the escape | working; `551d4a03` on `main` |
 | `look_builder` | Dec 3, 2026, 7:46 AM MT | 1:46 PM MT, Dec 4 | `agent/look` | Quality team, note n2450: the wake at S01's camera; the roof; the stone darker, wetter | working; `00c435d9` on `main` |
-| `hero_builder` | Dec 3, 2026, 8:18 AM MT | 1:46 PM MT, Dec 4 | `agent/hero` | Quality team, notes n2450, n2460: v93: socket, fork, pits, edges | working; v90 `e8fcac07` on `main`; v92 `a4709b30`, `agent/hero-groundtext` `a2910d61` for batch 26 |
+| `hero_builder` | Dec 3, 2026, 8:18 AM MT | 1:46 PM MT, Dec 4 | `agent/hero` | Quality team, notes n2450, n2460: v93: socket, fork, pits, edges | working; v90 `e8fcac07` on `main`; v93 `54eec4a5`, its four running; `browShade`'s ruling owed |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts that import `bpy`; never merged into `main` (addendum 004, rule 13), read from the branch.
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`.
@@ -1659,6 +1659,11 @@ none
 - Dec 4, 2026, 12:41 PM MT: one look opened by the lead, the hall's take 36: its pale caps are a few specks on the paving; no shaft or dust in the air; the far end a white patch.
 - Dec 4, 2026, 12:41 PM MT: the status of this turn follows this commit, with one file (Latest pictures), opened by the lead; the clock ticked once; a mail to the manager goes before it.
 - Dec 4, 2026, 12:45 PM MT: compaction, the hundred-and-ninety-fifth. The check of the approved pictures passed, 26 of 26. After the summary stand the tick's commit, the manager's mail, one attached file, log lines; side of the cut: UNKNOWN.
+- Dec 4, 2026, 12:55 PM MT: Brandon, 12:49 PM MT, in this chat: the manager is out; he speaks with the lead directly (Notes from Brandon). The mail with the disk's figures is not sent; none goes there again.
+- Dec 4, 2026, 12:55 PM MT: `hero_builder` (12:43 PM MT): v93 `54eec4a5`, its four running, asks a ruling on `browShade`. `hands_builder` (12:43 PM MT): take 45 `7d68b181`; note n2472 (12:47 PM MT): `main` merged in, its four.
+- Dec 4, 2026, 12:55 PM MT: `engine_builder` (12:44, 12:45 PM MT): the address probe on `agent/core-state` `90ec0edd`; in software the whole take needs about 3 hours, tab in front; node and browser differ in a sine's last bit.
+- Dec 4, 2026, 12:55 PM MT: `scenes_near_builder` (12:49 PM MT): `-crossing` `d1c174ef` green for batch 26; `-ground` `c8b2578d`, its four to about 1:21 PM MT. The lead drops the log owed since `84a1c36`: sent-log and git hold it.
+- Dec 4, 2026, 12:55 PM MT: the answer to Brandon's questions follows this commit, the turn's last message; the clock ticked once; no file goes with it; six unopened pictures go with the next status.
 
 ## From planning (Dec 1, 2026)
 
