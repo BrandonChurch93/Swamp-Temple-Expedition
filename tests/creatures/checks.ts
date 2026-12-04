@@ -680,27 +680,23 @@ export function dropFaults(world: World, ticks: readonly (SpiderTick & { feet: V
 }
 
 /**
- * The cues of the stand-off come once for each time the spider stands off (kit/addenda/006, C13): from the tick
- * after the stand-off before it (or from the run's first tick) to the last tick of a stand-off, each of them is set
- * off once, by the table's row with the step back or by the spider as its strike ends, never by both.
+ * The cues of the stand-off (kit/addenda/006, C13; the lead's ruling n2350 of Dec 4, 2026): they have one sender,
+ * `sender`, the spider's system. Each comes once, from it, at the tick a stand-off begins after another action, and
+ * at no other tick; from another sender (the table's row of the step back, as it was) at no tick at all. A stand-off
+ * that the state was made in, or that the run begins in, has no beginning in the run: nothing is asked of it.
  */
-export function standOffCueFaults(ticks: readonly { tick: number; spider: SpiderSlot; events: readonly TickEvent[] }[], cues: readonly string[]): string[] {
+export function standOffCueFaults(ticks: readonly { tick: number; spider: SpiderSlot; events: readonly TickEvent[] }[], cues: readonly string[], sender: string): string[] {
   const out: string[] = [];
-  let from = 0;
   for (let i = 0; i < ticks.length; i += 1) {
-    if (ticks[i].spider.action !== 'standOff' || (i > 0 && ticks[i - 1].spider.action === 'standOff')) continue;
-    // A stand-off that the state was made in, or that the run begins in, has no strike before it: nothing is asked of it.
-    let to = i;
-    while (to + 1 < ticks.length && ticks[to + 1].spider.action === 'standOff') to += 1;
-    const span = ticks.slice(from, to + 1);
-    if (i > 0) {
-      for (const id of cues) {
-        const at = span.flatMap((t) => t.events.flatMap((e) => (e.kind === 'cue' && e.cue === id ? [t.tick] : [])));
-        if (at.length !== 1) out.push(`the stand-off that begins at tick ${ticks[i].tick}: ${id} is set off ${at.length} times (${at.length > 0 ? `at ticks ${at.join(', ')}` : 'at no tick'}), and once is asked`);
-      }
+    const begins = i > 0 && ticks[i].spider.action === 'standOff' && ticks[i - 1].spider.action !== 'standOff';
+    for (const id of cues) {
+      const from = ticks[i].events.flatMap((e) => (e.kind === 'cue' && e.cue === id ? [e.from] : []));
+      const others = from.filter((f) => f !== sender);
+      const own = from.length - others.length;
+      if (others.length > 0) out.push(`tick ${ticks[i].tick}: ${id} is set off by ${others.join(', ')}, and its one sender is ${sender}`);
+      if (begins && own !== 1) out.push(`the stand-off that begins at tick ${ticks[i].tick}: ${id} is set off ${own} times by ${sender}, and once is asked`);
+      if (!begins && own > 0) out.push(`tick ${ticks[i].tick}: ${id} is set off by ${sender}, and no stand-off begins there`);
     }
-    from = to + 1;
-    i = to;
   }
   return out;
 }
