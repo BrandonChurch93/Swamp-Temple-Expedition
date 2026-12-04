@@ -30,8 +30,14 @@ My report of this round lies here and no longer in `src/scenes/logrun/REPORT-far
 - Key added, on the lead's word (n2510, point 1): `units.heart.build.stone` (`models`, `files.rough`, `proudM` 0.15 with its note) and `stoneNote`.
 - A reading of mine to rule on: the two fallen pieces' rows name Scenery from the pictures, which is off; I made them the baseline way (The places) and left the rows' `method` as it stands.
 - Still stand-ins at the heart: the tree's flare and trunk, the crown, the thick root, the roots round the idol, the two waters.
+- The pair: view `heart.test` (the camera of S12, the preset heart at tick 0), half size 1360x765, film tier, 227.62 s to draw, sha256 17fb98ac...575d (MEASURED), beside the picture S12, unmarked. The still reads: STAND-IN in part.
+- Its three largest gaps, by my eye, nothing judged:
+  1. The middle is white stand-ins and the top is black: the tree with its flare, its roots round the idol and the thick root is plain white boxes, the water in front a white sheet, and over the wall there is no crown and no sky; the picture's middle is the mossy trunk gripping the altar under an open, sunlit crown with shafts of light.
+  2. The round wall is plain coursed blocks with a level top: the picture's wall is carved with large ripple rings from end to end, broken and stepped at its top, with moss and hanging roots on it. The fallen ring-carved piece at the front does not read in the frame at all.
+  3. The stone is dark, bare and unlit, on flat dark paving: the picture has warm sun on grey-green mossy stone, the piers fluted and weathered, and a floor of earth, leaves, ferns and a shallow pool.
 
 ## Slips of this round
 
 - 54: after the memory cut of about 2:47 PM MT I made four tool calls (the gate's `stone.ts`, `draw.ts`, `parts.json`, two test runs) before reading the note, the brief and my memory file.
 - 55: at about 2:58 PM MT a search over `src/scenes/flooded/draw.ts` printed three lines of it, though I keep away from the flooded room; nothing of it was used.
+- 56: after the memory cut of about 3:09 PM MT five calls of the escape's bake stand before my reading of the notes, the brief and my memory file; whether they ran before or after the cut is UNKNOWN.
