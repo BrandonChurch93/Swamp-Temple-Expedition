@@ -12,7 +12,7 @@ import { beatTicks, spiderDropTicks } from '../../src/walk/timing.ts';
 import { distFlat, dot, len, solveLeg, sub } from '../../src/creatures/math.ts';
 import { bodyShapes, spiderShapes } from '../../src/creatures/reach.ts';
 import { beatOf, beatsOf, creatureOf } from '../../src/creatures/table.ts';
-import { SPIDER_PARTS, drawing } from '../../src/creatures/spider/draw.ts';
+import { SPIDER_BOXES, SPIDER_PART, boxes, drawing } from '../../src/creatures/spider/draw.ts';
 import { PAIRS, SIDES, SPIDER, SPIDER_DOES, buckle01, spiderNumbers, spiderPose, type SpiderAction, type SpiderPose, type SpiderSlot } from '../../src/creatures/spider/rig.ts';
 import { abdomenFaults, abdomenHeldFaults, abdomenUnderMm, actFaults, ballFaults, bodyFaults, buckleFaults, dropFaults, fangsShownFaults, floorFaults, followFaults, holdLifeFaults, jointFaults, kneesOutFaults, limitsOf, ontoWalkerFaults, plantAgainFaults, reachFaults, sameFrameFaults, slideFaults, spiderTicks, stumbleFaults, touchFaults, unisonFaults, standOffCueFaults } from './checks.ts';
 import { ROOT, atCutWebs, fighter, hallWorld, inputsOf, run, sources, type Drive, type Tick } from './hall.ts';
@@ -151,12 +151,18 @@ describe('the spider: the checks of the method on a legged rig', () => {
         for (const thing of list) if ('part' in thing) parts.add(thing.part);
       }
     }
-    expect([...parts].sort()).toEqual(Object.values(SPIDER_PARTS).sort());
-    // The rows of its parts.json are these parts and no other, every one a stand-in, under the spider's unit.
+    expect([...parts]).toEqual([SPIDER_PART]);
+    // The drawn part is a row of its parts.json, the built body, under the spider's unit.
     const file = JSON.parse(readFileSync(resolve(ROOT, 'src/creatures', SPIDER, 'parts.json'), 'utf8')) as { unit: string; parts: { id: string; state: string }[] };
     expect(file.unit).toBe(spiderNumbers(runs.fight.world).unit);
-    expect(file.parts.map((row) => row.id).sort()).toEqual([...parts].sort());
-    expect(new Set(file.parts.map((row) => row.state))).toEqual(new Set(['stand-in']));
+    // No row leaves the register (addendum 012, rule 7): the rows of the fangs and the legs stand as they stood, untouched
+    // until the lead rules on them (its note n2450, point 3); the drawn part's row reads as built.
+    expect(file.parts.map((row) => row.id).sort()).toEqual([SPIDER_PART, 'spider.fangs', 'spider.legs'].sort());
+    expect(file.parts.find((row) => row.id === [...parts][0])?.state).toBe('built');
+    // The grey boxes the fight is measured by keep the contract too, and go by their own three names.
+    const grey = boxes(runs.fight.ticks[0].spider, runs.fight.ticks[0].state.tick, runs.fight.world);
+    expect(faultsOf(grey, units)).toEqual([]);
+    expect([...new Set(grey.map((thing) => thing.part))].sort()).toEqual(Object.values(SPIDER_BOXES).sort());
     // Broken: a thing of a unit the config does not have.
     const list = drawing.draw(runs.fight.ticks[0].spider, runs.fight.ticks[0].state.tick, runs.fight.world);
     expect(faultsOf([{ ...list[0], unit: `${list[0].unit} of nowhere` }], units).join('\n')).toMatch(/is not a unit of the config/);

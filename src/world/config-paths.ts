@@ -11,5 +11,6 @@ export const configPaths: readonly string[] = [
   'units.heart.build.models',
   'units.roots.build.models',
   'units.alligator.build.models',
+  'units.spider.build.models',
   'units.hands.build.models',
 ];

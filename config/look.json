@@ -1958,8 +1958,8 @@
           0.115
         ],
         "darkColourNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The colour in its grain, cracks and furrows.",
-        "roughness01": 0.5,
-        "roughness01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How rough it is, dry.",
+        "roughness01": 0.8,
+        "roughness01Note": "The build's starting number, ruled by the lead's note n2480 (Dec 4, 2026, 1:21 PM MT), to be judged by the eye at the next look; it is tuned by measuring, and every change is logged. How rough it is, dry. It was 0.5, which laid a sheen on the wrist and the knuckles that skin in a swamp's shade does not have.",
         "grainM": [
           0.006,
           0.006
@@ -1980,13 +1980,13 @@
         "glow": 0,
         "glowNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The light it gives by itself, as a share of its colour: 0 for everything but a flame and a firefly.",
         "sheetTint": [
-          1,
-          1,
-          1
+          0.62,
+          0.6,
+          0.58
         ],
-        "sheetTintNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. What a maker's colour sheet is multiplied by on this surface, red, green and blue: the sheet gives the pattern, the look gives how light the surface is; 1 leaves the sheet as it is.",
-        "through01": 0.12,
-        "through01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of the light that falls on the far face of this surface comes through it to the near one: a leaf held against the sun is lit from behind; 0 for everything that is not thin.",
+        "sheetTintNote": "The build's starting number, ruled by the lead's note n2480 (Dec 4, 2026, 1:21 PM MT), to be judged by the eye at the next look; it is tuned by measuring, and every change is logged. What a maker's colour sheet is multiplied by on this surface, red, green and blue. It was [1, 1, 1]: under it the walker's forearm at the vine curtain stood at 103 of 255 where the vines round it stand at 62 to 75, and read orange; a trial with this number, the roughness at 0.8 and no light through brought it to 73 (film tier, tick 3214 of the whole take, Dec 4, 2026).",
+        "through01": 0.04,
+        "through01Note": "The build's starting number, ruled by the lead's note n2480 (Dec 4, 2026, 1:21 PM MT), to be judged by the eye at the next look; it is tuned by measuring, and every change is logged. How much of the light that falls on the far face of this surface comes through it to the eye. It was 0.12. The warm edge belongs where light stands behind the arm and must not show in the shade (the lead's words). The surface tells the two apart for the sun alone: the sun's share is cut where a shadow lies on the point. The soft light from all round comes through in the shade as well, and the carried light gives no share through at all. Measured on the forearm at the vine curtain, in the curtain's shade (rough tier, tick 3214 of the whole take, Dec 4, 2026): 56 of 255 with no light through, 56 at 0.04, 58 at 0.12; on the wrist 66, 67, 70. The surface has no measure of how thin it is, so the share comes through the whole far face and not at the thin edges alone.",
         "carried01": 1,
         "carried01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. 1 where the shape that wears this surface is carried or moves by itself (a hand, a tool, a creature): its grain is laid in the shape's own space and goes with it. 0 where the shape stands still in the world.",
         "mossMaskTimes": 1,
@@ -3159,6 +3159,70 @@
           9.45
         ],
         "secondTintNote": "The build's starting number, set by the quality team on Dec 4, 2026, from the kit's words and S07 before any frame of the murals was drawn under the look; it is tuned by measuring beside S07, and every change is logged. What the surface's own colour is multiplied by, red, green and blue, where the mesh's own tint (the file's `_TINT`, one number a point) is 1: the white paint, a chalk white of about 0.62, 0.58, 0.52 out of the red; between 0 and 1 the tint is laid by its share."
+      },
+      "spider-hair-and-fangs": {
+        "note": "Spider hair and fangs: the giant spider's one surface, a coat of dark warm brown hair over the body and the legs, matte, paler where the light rakes it, and the fangs at the mouth; as T-E and S08 have it. The name is the build's, as the spider's built file carries it (creatures_builder; the lead's note n2483 of Dec 4, 2026, 1:48 PM MT). Nothing in it gives light by itself.",
+        "colour": [
+          0.11,
+          0.07,
+          0.05
+        ],
+        "colourNote": "The build's starting number, set by the quality team on Dec 4, 2026, by the eye and by code from T-E (the spider's abdomen reads 78, 62, 55 of 255 in its lightest quarter and 26, 18, 14 in its darkest, a leg 75, 57, 47 and 21, 12, 9, measured by code at 1280 wide) before any frame of the spider was drawn under the look (the lead's note n2483 of Dec 4, 2026, 1:48 PM MT); it is judged at the spider's first look on the page beside T-E and S08, and every change is logged. The colour of the surface where it is lightest.",
+        "darkColour": [
+          0.012,
+          0.007,
+          0.005
+        ],
+        "darkColourNote": "The build's starting number, set by the quality team on Dec 4, 2026, by the eye and by code from T-E (the spider's abdomen reads 78, 62, 55 of 255 in its lightest quarter and 26, 18, 14 in its darkest, a leg 75, 57, 47 and 21, 12, 9, measured by code at 1280 wide) before any frame of the spider was drawn under the look (the lead's note n2483 of Dec 4, 2026, 1:48 PM MT); it is judged at the spider's first look on the page beside T-E and S08, and every change is logged. The colour in its grain, cracks and furrows: here between the hairs.",
+        "roughness01": 0.9,
+        "roughness01Note": "The build's starting number, set by the quality team on Dec 4, 2026, by the eye and by code from T-E (the spider's abdomen reads 78, 62, 55 of 255 in its lightest quarter and 26, 18, 14 in its darkest, a leg 75, 57, 47 and 21, 12, 9, measured by code at 1280 wide) before any frame of the spider was drawn under the look (the lead's note n2483 of Dec 4, 2026, 1:48 PM MT); it is judged at the spider's first look on the page beside T-E and S08, and every change is logged. How rough it is, dry: a coat of hair has no shine.",
+        "grainM": [
+          0.02,
+          0.003
+        ],
+        "grainMNote": "The build's starting number, set by the quality team on Dec 4, 2026, by the eye and by code from T-E (the spider's abdomen reads 78, 62, 55 of 255 in its lightest quarter and 26, 18, 14 in its darkest, a leg 75, 57, 47 and 21, 12, 9, measured by code at 1280 wide) before any frame of the spider was drawn under the look (the lead's note n2483 of Dec 4, 2026, 1:48 PM MT); it is judged at the spider's first look on the page beside T-E and S08, and every change is logged. The length of its grain along and across, in metres: here the hairs, long and fine.",
+        "furrow01": 0,
+        "furrow01Note": "The build's starting number, set by the quality team on Dec 4, 2026, by the eye and by code from T-E (the spider's abdomen reads 78, 62, 55 of 255 in its lightest quarter and 26, 18, 14 in its darkest, a leg 75, 57, 47 and 21, 12, 9, measured by code at 1280 wide) before any frame of the spider was drawn under the look (the lead's note n2483 of Dec 4, 2026, 1:48 PM MT); it is judged at the spider's first look on the page beside T-E and S08, and every change is logged. How much of its relief is furrows (bark) and how much plain grain (0).",
+        "reliefM": 0.001,
+        "reliefMNote": "The build's starting number, set by the quality team on Dec 4, 2026, by the eye and by code from T-E (the spider's abdomen reads 78, 62, 55 of 255 in its lightest quarter and 26, 18, 14 in its darkest, a leg 75, 57, 47 and 21, 12, 9, measured by code at 1280 wide) before any frame of the spider was drawn under the look (the lead's note n2483 of Dec 4, 2026, 1:48 PM MT); it is judged at the spider's first look on the page beside T-E and S08, and every change is logged. The depth of its relief, in metres.",
+        "seamM": 0,
+        "seamMNote": "The build's starting number, set by the quality team on Dec 4, 2026, by the eye and by code from T-E (the spider's abdomen reads 78, 62, 55 of 255 in its lightest quarter and 26, 18, 14 in its darkest, a leg 75, 57, 47 and 21, 12, 9, measured by code at 1280 wide) before any frame of the spider was drawn under the look (the lead's note n2483 of Dec 4, 2026, 1:48 PM MT); it is judged at the spider's first look on the page beside T-E and S08, and every change is logged. The width of a plank between two seams, in metres; 0 where it has none.",
+        "moss01": 0,
+        "moss01Note": "The build's starting number, set by the quality team on Dec 4, 2026, by the eye and by code from T-E (the spider's abdomen reads 78, 62, 55 of 255 in its lightest quarter and 26, 18, 14 in its darkest, a leg 75, 57, 47 and 21, 12, 9, measured by code at 1280 wide) before any frame of the spider was drawn under the look (the lead's note n2483 of Dec 4, 2026, 1:48 PM MT); it is judged at the spider's first look on the page beside T-E and S08, and every change is logged. How readily moss takes it.",
+        "lichen01": 0,
+        "lichen01Note": "The build's starting number, set by the quality team on Dec 4, 2026, by the eye and by code from T-E (the spider's abdomen reads 78, 62, 55 of 255 in its lightest quarter and 26, 18, 14 in its darkest, a leg 75, 57, 47 and 21, 12, 9, measured by code at 1280 wide) before any frame of the spider was drawn under the look (the lead's note n2483 of Dec 4, 2026, 1:48 PM MT); it is judged at the spider's first look on the page beside T-E and S08, and every change is logged. How much lichen specks it.",
+        "metal01": 0,
+        "metal01Note": "The build's starting number, set by the quality team on Dec 4, 2026, by the eye and by code from T-E (the spider's abdomen reads 78, 62, 55 of 255 in its lightest quarter and 26, 18, 14 in its darkest, a leg 75, 57, 47 and 21, 12, 9, measured by code at 1280 wide) before any frame of the spider was drawn under the look (the lead's note n2483 of Dec 4, 2026, 1:48 PM MT); it is judged at the spider's first look on the page beside T-E and S08, and every change is logged. How much of a metal it is: 1 mirrors what stands around it in its own colour, 0 is no metal.",
+        "glow": 0,
+        "glowNote": "The build's starting number, set by the quality team on Dec 4, 2026, by the eye and by code from T-E (the spider's abdomen reads 78, 62, 55 of 255 in its lightest quarter and 26, 18, 14 in its darkest, a leg 75, 57, 47 and 21, 12, 9, measured by code at 1280 wide) before any frame of the spider was drawn under the look (the lead's note n2483 of Dec 4, 2026, 1:48 PM MT); it is judged at the spider's first look on the page beside T-E and S08, and every change is logged. The light it gives by itself, as a share of its colour: 0 for everything but a flame and a firefly.",
+        "sheetTint": [
+          1,
+          1,
+          1
+        ],
+        "sheetTintNote": "The build's starting number, set by the quality team on Dec 4, 2026, by the eye and by code from T-E (the spider's abdomen reads 78, 62, 55 of 255 in its lightest quarter and 26, 18, 14 in its darkest, a leg 75, 57, 47 and 21, 12, 9, measured by code at 1280 wide) before any frame of the spider was drawn under the look (the lead's note n2483 of Dec 4, 2026, 1:48 PM MT); it is judged at the spider's first look on the page beside T-E and S08, and every change is logged. What a maker's colour sheet is multiplied by on this surface, red, green and blue: the sheet gives the pattern, the look gives how light the surface is; 1 leaves the sheet as it is.",
+        "through01": 0,
+        "through01Note": "The build's starting number, set by the quality team on Dec 4, 2026, by the eye and by code from T-E (the spider's abdomen reads 78, 62, 55 of 255 in its lightest quarter and 26, 18, 14 in its darkest, a leg 75, 57, 47 and 21, 12, 9, measured by code at 1280 wide) before any frame of the spider was drawn under the look (the lead's note n2483 of Dec 4, 2026, 1:48 PM MT); it is judged at the spider's first look on the page beside T-E and S08, and every change is logged. How much of the light that falls on the far face of this surface comes through it to the near one: a leaf held against the sun is lit from behind; 0 for everything that is not thin.",
+        "carried01": 1,
+        "carried01Note": "The build's starting number, set by the quality team on Dec 4, 2026, by the eye and by code from T-E (the spider's abdomen reads 78, 62, 55 of 255 in its lightest quarter and 26, 18, 14 in its darkest, a leg 75, 57, 47 and 21, 12, 9, measured by code at 1280 wide) before any frame of the spider was drawn under the look (the lead's note n2483 of Dec 4, 2026, 1:48 PM MT); it is judged at the spider's first look on the page beside T-E and S08, and every change is logged. 1 where the shape that wears this surface is carried or moves by itself (a hand, a tool, a creature): its grain is laid in the shape's own space and goes with it. 0 where the shape stands still in the world.",
+        "mossMaskTimes": 0,
+        "mossMaskTimesNote": "The build's starting number, set by the quality team on Dec 4, 2026, by the eye and by code from T-E (the spider's abdomen reads 78, 62, 55 of 255 in its lightest quarter and 26, 18, 14 in its darkest, a leg 75, 57, 47 and 21, 12, 9, measured by code at 1280 wide) before any frame of the spider was drawn under the look (the lead's note n2483 of Dec 4, 2026, 1:48 PM MT); it is judged at the spider's first look on the page beside T-E and S08, and every change is logged. How many times the look's one weight of a model's moss mask (surfaces.mossMask01) counts on this surface.",
+        "rim01": 0.7,
+        "rim01Note": "The build's starting number, set by the quality team on Dec 4, 2026, by the eye and by code from T-E (the spider's abdomen reads 78, 62, 55 of 255 in its lightest quarter and 26, 18, 14 in its darkest, a leg 75, 57, 47 and 21, 12, 9, measured by code at 1280 wide) before any frame of the spider was drawn under the look (the lead's note n2483 of Dec 4, 2026, 1:48 PM MT); it is judged at the spider's first look on the page beside T-E and S08, and every change is logged. How much of the look's rim of sunlight (surfaces.rimGain) this surface takes at its edge when it is seen against the sun: 1 for a surface with a fuzz, 0 for one with none. T-E has a pale fringe of hair along the legs against the light.",
+        "clear01": 0,
+        "clear01Note": "The build's starting number, set by the quality team on Dec 4, 2026, by the eye and by code from T-E (the spider's abdomen reads 78, 62, 55 of 255 in its lightest quarter and 26, 18, 14 in its darkest, a leg 75, 57, 47 and 21, 12, 9, measured by code at 1280 wide) before any frame of the spider was drawn under the look (the lead's note n2483 of Dec 4, 2026, 1:48 PM MT); it is judged at the spider's first look on the page beside T-E and S08, and every change is logged. How much of what lies behind this surface is seen through it: 0 for everything that is not clear.",
+        "lichenSizeTimes": 1,
+        "lichenSizeTimesNote": "The build's starting number, set by the quality team on Dec 4, 2026, by the eye and by code from T-E (the spider's abdomen reads 78, 62, 55 of 255 in its lightest quarter and 26, 18, 14 in its darkest, a leg 75, 57, 47 and 21, 12, 9, measured by code at 1280 wide) before any frame of the spider was drawn under the look (the lead's note n2483 of Dec 4, 2026, 1:48 PM MT); it is judged at the spider's first look on the page beside T-E and S08, and every change is logged. How many times the look's one size of a lichen speck (surfaces.lichenM) a speck measures on this surface: 1 as everywhere.",
+        "lichenMore": 0,
+        "lichenMoreNote": "The build's starting number, set by the quality team on Dec 4, 2026, by the eye and by code from T-E (the spider's abdomen reads 78, 62, 55 of 255 in its lightest quarter and 26, 18, 14 in its darkest, a leg 75, 57, 47 and 21, 12, 9, measured by code at 1280 wide) before any frame of the spider was drawn under the look (the lead's note n2483 of Dec 4, 2026, 1:48 PM MT); it is judged at the spider's first look on the page beside T-E and S08, and every change is logged. How much is added on this surface to the field the lichen grows from, before its threshold: 0 as everywhere.",
+        "wetGloss01": 0.2,
+        "wetGloss01Note": "The build's starting number, set by the quality team on Dec 4, 2026, by the eye and by code from T-E (the spider's abdomen reads 78, 62, 55 of 255 in its lightest quarter and 26, 18, 14 in its darkest, a leg 75, 57, 47 and 21, 12, 9, measured by code at 1280 wide) before any frame of the spider was drawn under the look (the lead's note n2483 of Dec 4, 2026, 1:48 PM MT); it is judged at the spider's first look on the page beside T-E and S08, and every change is logged. How much of the wet's gloss (surfaces.wetRoughness01) this surface takes where it is wet: 1 as everywhere, less for a surface that stays matte.",
+        "secondTint": [
+          1,
+          1,
+          1
+        ],
+        "secondTintNote": "The build's starting number, set by the quality team on Dec 4, 2026, by the eye and by code from T-E (the spider's abdomen reads 78, 62, 55 of 255 in its lightest quarter and 26, 18, 14 in its darkest, a leg 75, 57, 47 and 21, 12, 9, measured by code at 1280 wide) before any frame of the spider was drawn under the look (the lead's note n2483 of Dec 4, 2026, 1:48 PM MT); it is judged at the spider's first look on the page beside T-E and S08, and every change is logged. What the surface's own colour is multiplied by, red, green and blue, where the mesh's own tint (the file's `_TINT`, one number a point) is 1; 1, 1, 1 leaves the surface as it is. The fangs, black and smooth in T-E, have no number of their own yet: one material covers hair and fangs in the spider's file."
       }
     },
     "mossMask01": 0.5,

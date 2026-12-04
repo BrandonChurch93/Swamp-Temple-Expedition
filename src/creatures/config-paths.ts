@@ -10,6 +10,7 @@ export const configPaths: readonly string[] = [
   'creatures.spider.unit',
   'units.spider.area',
   'creatures.spider.does',
+  'creatures.spider.build.model',
   'creatures.spider.build.legSpanM',
   'creatures.spider.build.legAnglesDegrees',
   'creatures.spider.build.hipRadiusM',

@@ -327,6 +327,20 @@ export function wakeOf(animal: Animal, n: AlligatorNumbers): WakeMark | null {
   return { p: on.p, yawDeg: on.yawDeg, speedMps: animal.wentM / n.tickSeconds, strong01: Math.min(1, Math.max(0, 1 - animal.deepM / n.underDepthM)) };
 }
 
+/**
+ * The mark of an animal at its rest at the landing (the lead's ruling n2483, Dec 4, 2026): there while it is at its
+ * rest on the way in, the first of the lines, drawn, and lay still in the tick, so as it comes up there and while it
+ * lies there. It has the fields of a wake's mark: `p` is where its middle lies on the water, `yawDeg` the way its
+ * body heads, `speedMps` 0, since it does not go on, and `strong01` as a wake has it. None for an animal anywhere
+ * else, for one that went on along its line in the tick (`wakeOf` has that one) and for one wholly under. No clock
+ * is read.
+ */
+export function restMarkOf(animal: Animal, n: AlligatorNumbers): WakeMark | null {
+  if (animal.line !== 0 || animal.alongM !== n.restM || (animal.wentM !== undefined && animal.wentM > 0) || !shows(animal, n)) return null;
+  const on = onLine(n.lines[0], n.restM - n.size[2] / 2);
+  return { p: on.p, yawDeg: on.yawDeg, speedMps: 0, strong01: Math.min(1, Math.max(0, 1 - animal.deepM / n.underDepthM)) };
+}
+
 /** Where an animal's nose is. */
 export function noseOf(animal: Animal, n: AlligatorNumbers): Vec3 {
   const on = onLine(n.lines[animal.line], animal.alongM);

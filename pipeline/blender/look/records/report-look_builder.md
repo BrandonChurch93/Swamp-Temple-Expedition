@@ -1,121 +1,121 @@
-# Report of look_builder: the round of the lead's note n2450
+# Report of look_builder: the rounds of the lead's notes n2480, n2482 and n2483
 
-Written 12:32:02 PM MT, Dec 4, 2026 (the clock). Branch `agent/look`. Times are Mountain Time, read from the clock.
+Written 1:56:37 PM MT, Dec 4, 2026 (the clock). Branch `agent/look`. Times are Mountain Time, read from the clock.
 Each line is labelled MEASURED (by me, by code or by a run), STATED (told to me, or not proved) or UNKNOWN.
+The report of the round before (note n2450) is this file as it stands at commit bf949726; its open points are carried at the end.
 
 ## The head offered
 
-- The head offered is the commit of `agent/look` that the four ran on; the mail names it, and the section below does once the four have ended. It holds, over the green head 00c435d9 (which lies in batch 25): 2facec5a (the roof's number), 59e4f60b (the wake), ec6966f0 (the head's stone), c3d8d265 (the wake softer), 36441a38 (the trunk's tint), the still of `roots.test` with its record, this file, and `main` merged.
-- It is offered as a set of two with the head's take v92 (`agent/hero` e56d5645), for batch 26, as the note's point 1 has it.
+- The head offered is the commit that first holds this file in this form; its name stands in the mail and, after the four, in the section below. Over the green head a4d55ced (which lies in batch 26) it holds: bf949726 (the last report's text), 168392c8 (the three numbers of the walker's skin), 2bb89384 (the note of `through01`), 6add729c (the spider's surface), this file, and `main` as it stood at the push.
+- NOT in the head offered: the hall's take H1 (the stand-ins lit by the inside's light). It lies in a commit of its own on top, pushed with "the four have NOT run", since it changes what the inside draws for every stand-in and another folder's test may read that. It is asked of the lead below.
 
 ## The four on it, as printed
 
-- Not run yet at this writing. They run alone on the commit that holds this file, after its push; their printed ends are written here by a later commit that changes this file only, and the mail names both commits.
+NOT RUN YET when this was first written. A later commit, which changes this file only, fills these lines.
 
 ## The folders under /tmp
 
-- MEASURED before the four: 0 folders `/tmp/sound-test-*` (none went, none was there); 1.5G free on `/tmp`. The reading after the four comes with their lines.
+- MEASURED before the run: 0 folders `sound-test-*`; 1.2G free on /tmp.
 
-## What this round built, by the note's points
+## What these rounds built, by the notes' points
 
-### 3. The wake
+### n2480, point 2: the walker's skin
 
-- MEASURED. The wake is drawn in the water's own surface, beside the rings (`src/world/outside.ts`: `Wake`, `wakeSlots`, `wakeCrestAt`, the uniforms `uWakes`, `uWakeRun`, `uWake`, `uWakeCrest`, `setWakes`). No mesh of a wake lies on the water. `src/world/index.ts` reads the marks of a picture (`wakesOf(picture.waterMarks)`) at every picture.
-- MEASURED. Six keys in `config/look.json`, in its water block, each with its note: `wakeMax` 4, `wakeHalfAngleDeg` 19.5, `wakeLifeSeconds` 4, `wakeSlope` 0.3, `wakeCrestWidthM` 0.25, `wakeCrests` 3. The first four began at the trial's numbers (4, 19.5, 6, 1.6); three moved after the first still with the real mark (below). The two crest keys are in use: they are the two the note named.
-- MEASURED. Five tests (`tests/world/outside.test.ts`, "the wake behind what moves through the water", three; `tests/world/index.test.ts`, "the wakes the look reads from a picture", two), each red on a broken copy of what it guards: eleven broken copies in all.
-- MEASURED. A frame without a mark keeps its bytes: `landing.test`, rough tier, 1280 by 720, the same sha256 before and after the wake's code (484a58c6…da4e).
-- MEASURED, by code, on a scratch tree (my head with `agent/creatures` f47887cf, never pushed). **At S01's camera no mark lies in the frame at any tick.** The view `landing.test` stands in the preset `start` at tick 600. In that preset the alligator gives marks at ticks 1 to 389, on a line at z 82.3 to 83.9. The camera of S01 stands at z 67.6 and looks toward smaller z: the marks lie about 15 m behind it. I searched ticks 1 to 1500: none is in the frame. No key of the view was changed.
-- MEASURED, by code, same scratch. Where a mark does lie in a frame: in the preset `setback.boardwalk.end` the alligator gives marks at ticks 1 to 517 (2.2 m/s). They lie in the frame of S02's camera (`boardwalk.test`) at ticks 319 to 517, and of LOOK's camera (`boardwalk.look`) at ticks 284 to 517. Both views stand in that preset at tick 479, so both have the mark in the frame as they are. From S01's camera the same marks are in the frame at ticks 32 to 517, 25 m and more away.
-- MEASURED. On `main` at 610c1239 no drawing hands a mark to the page: the member is there, but the alligator's drawing with marks is on `agent/creatures` f47887cf, which is not on `main` and not in batch 25 (eb176ad8). STATED: so on `main` the wake draws nothing until that head lands.
-- So the still is drawn at `boardwalk.test` beside S02, not at S01's camera. The picture is named below.
+- MEASURED. On the branch since 168392c8: `surfaces.byName.walker-skin.sheetTint` [0.62, 0.6, 0.58], `roughness01` 0.8, `through01` 0.04, each with its note.
+- The lead's question: can the surface tell light that stands behind the arm from shade? ANSWER, by the code (`src/world/surfaces.ts`, the lines of the light that comes through) and MEASURED: for the SUN alone, yes: its share through the arm is cut by the shadow map, so none comes through in a shadow. For the soft light from all round, no: it comes through in the shade too. The carried light gives nothing through. And the surface has no measure of how thin it is: the share comes through the whole far face, a wrist as much as the web of a thumb.
+- MEASURED, rough tier, the arm in the curtain's shade at tick 3214, `through01` 0 | 0.04 | 0.12: forearm 56 | 56 | 58, wrist 66 | 67 | 70 (grey of 255). At 0.04 nothing shows in the shade; the number is safe as ruled.
+- What it would take, NAMED and not built: (a) a number by surface for the soft light's share through (for the skin 0), or the soft light's part scaled by the place's share of `surround.softLightByPlace`; (b) the carried light's share through, in code, no key; (c) a value of thinness at each point, baked by hands_builder into the hands' file (an attribute read as the masks are), so that the warm edge stands at fingers and the hand's edge and not on the forearm.
+- The pair: see the pictures. The whole take holds NO tick with the lantern held up before the eyes (MEASURED by hands_builder, its mail of 1:34 PM MT). The lantern half is drawn with hands_builder's own tool and short take (tick 688, the walker on the dock, film). No key picture shows the walker's skin: the arm stands beside T-A (the blade's picture), the lantern beside T-B.
 
-### 5. The causeway head's stone
+### n2480, point 3
 
-- MEASURED. `surfaces.byName.causeway-head-stone-pitted-with-lichen`: `colour` [0.162, 0.168, 0.163] to [0.085, 0.105, 0.11]; `darkColour` [0.046, 0.048, 0.0465] to [0.024, 0.03, 0.032]; `wetGloss01` 0.3 to 0.6; `roughness01` 0.97 to 0.9. Notes written in the file.
-- MEASURED at the ruled close camera (`causeway.head`, preset `causeway`, tick 0), film tier, with the head's take v92 (e56d5645) on a scratch tree: the cheek's median (59, 51, 37) before, (39, 39, 29) after; the brow (37, 39, 27) before, (28, 32, 21) after. STATED (hero_builder's measure): S04's cheek is (38, 39, 30), T-G's (57, 62, 50).
-- The edges and the pits are hero_builder's; nothing of them was touched.
+- No key of a view was changed.
 
-### 6. The limbs of the crossing's trunks
+### n2480, point 4: the boardwalk's two judged views on batch 26
 
-- MEASURED. `surfaces.byName.swamp-trunk-bark.sheetTint` [0.7, 0.42, 0.26] to [0.5, 0.42, 0.3]. At `boardwalk.test`, rough tier, the sunlit bark of the trunk at the right: median (73, 33, 12) before, (58, 34, 15) after. S02's trunks, by my boxes: (42, 37, 23) to (69, 57, 30).
-- MEASURED. The cost at the judged view: at `boardwalk.look`, preview tier, the kit's colour distance beside LOOK rose from 35.72 to 36.13. Greyer tints cost more there ([0.42, 0.45, 0.42]: 36.51) and take little more red out of the bark (51 against 58).
-- STATED. The red that is left comes from the sun's own colour on the bark, not from the tint. UNKNOWN: how the limbs of scenes_near_builder's take 63 read with it at `causeway.head`; I did not draw that head.
+- MEASURED. Drawn on `agent/tools-batch26` at 3be89b13 (it held tools 3b83f7e5, scenes-far 597ef1d5, scenes-near-crossing d1c174ef, creatures b1b82b38, look a4d55ced; the head's v93 54eec4a5 and hands 2d9eeac2 were NOT in it yet at that commit; the branch moved to a10a8370 afterwards, which holds v93). Film tier, 1280 by 720. `boardwalk.look` 167.90 s, sha256 501942a3…a6eb; `boardwalk.test` 135.80 s, sha256 d352d9f8…ff61. Both records: "85 built models of 85 parts, and 240 stand-in pieces of 223 parts drawn grey".
+- MEASURED by the kit's measure (`npm run measure`): `boardwalk.look` beside LOOK: light, mean difference -0.01443, unsigned 0.04365; darkest to brightest patch 0.42502 against LOOK's 0.31187; colour, mean distance 32.64, largest 99.56 (the upper right patch: ours (58, 43, 23), LOOK (116, 99, 81)). `boardwalk.test` beside S02: light -0.11283; span 0.44069 against 0.65236; colour 59.91, largest 117.84 (the middle patch: ours (77, 60, 46), S02 (148, 131, 107)).
 
-### 4. The three numbers of the walker's skin (none is on the branch)
+## The five largest gaps to the picture, in order of size
 
-They are named in the mail, one line each. `surfaces.byName.walker-skin`: `sheetTint` [1, 1, 1] wanted [0.62, 0.6, 0.58]; `through01` 0.12 wanted 0; `roughness01` 0.5 wanted 0.8. No reach key was added to `surround.softLightByPlace`.
+1. The far end. Ours: grey stand-in boxes and one dark slab where the temple front, its steps and the stone heads should stand. LOOK and S02: the stepped temple under its tree and the carved heads in bright haze. Whose: scenes_near's (the temple front, the gate's dressing) and hero's (the heads).
+2. The light and the air. Ours: grey, and darker (`boardwalk.test` 0.11 darker in the mean). Both pictures: a warm gold-green glow behind the trunks, bright air at the far end. Whose: mine.
+3. No green. Ours: trunks, roots and deck are bare brown bark and pale dry planks. S02: trunks furred with moss, moss hanging from the limbs, the deck dark, wet and stained. Whose: the moss on surfaces and the wet are mine; the hanging moss and the broken planks are scenes_near's.
+4. Orange. Ours: the weed lies as bright orange flecks, the cut faces and chips are bright orange. The pictures: olive duckweed, dull tan cut wood. Whose: mine.
+5. The alligator. Ours: large, beside the deck's end, a pale ribbed band half under water. S02: small, dark, far out, with a thin V behind it; LOOK: whole, in the middle water. Whose: creatures' (its way); the hide under water is mine.
 
-### 2. The roof of the hall
+Next after the five: straight ruled lines across the middle water (mine); no hanging moss (scenes_near's).
 
-- MEASURED. `inside.bounceBelowTimes` 1.8 to 2.4 (the test's bound stays under 3). At `spider.test`, film tier: the roof 40 to 47 (S08: 67); the left wall 85 to 90; the right wall 69 to 73; the frame 74.5 to 78.9 (S08: 77.9); darker than 10: 2.0 to 0.9 in 100.
-- MEASURED. At `roots.test`, rough tier, the same step: the top fifth 47.6 to 53.4 (S07: 76); the far part 141 to 152.5 (S07: 102, so it is further over); the lower third 93.6 to 95.5 (S07: 84.5).
-- STATED. The roof is still 20 short of S08, and one more step of this number would push the far end and the floor further over their pictures. The roof needs light of its own kind: the mist inside with the beam in it, which stays a pass of its own.
+### n2482: the hall of roots, the far end, beside S07
 
-### 7. Film pairs for 2a and 2b on the head that holds main
+- FOUND, MEASURED by two trials and by the code. The inside draws NO sky: where nothing stands, its pass clears to black. What reads white through the roof's holes and at the far end is the drawer's STAND-INS, drawn unlit in fixed flat greys (`src/core/standins.ts`: "plain and unlit ... Each face has one fixed flat grey"). With every daylight of the inside turned off (`lightGroups.openings.strength` 0; the frame's mean grey 77.7 to 12.8) the pale shapes STAY: through the near roof hole pixels of exactly (191, 191, 191), at the far end (190, 190, 190), and one box of (65, 65, 65) in the middle.
+- BUILT, take H1 (in the commit on top, NOT in the head offered): the stand-ins take the inside's light, on the look file's one plain grey (`standIn.albedo01` 0.25, `standIn.roughness01` 0.95), as they do outside. No new key. `InsideLook.lightStandIns` in `src/world/inside.ts`, called in `src/world/index.ts`; each stand-in wears its own material again after the draw, also where the draw throws; in the view of the light alone a stand-in is white, as every surface is.
+- MEASURED, `roots.test`, film, 1280 by 720, before | after (S07): pixels of one flat pale grey over 150: 0.34 % | 0.00 %. The pieces that stood at 191 and 190 now read (121, 114, 98) and (123, 116, 101); the dark box in the middle 61 | 114 (S07 140 there). The far end's part 140 | 132 (S07 102). 2.17 % of the frame's pixels moved by more than 12; the frame's mean 79.9 | 79.6 (S07 85.1).
+- It is a small step. The far end stays flat and pale. MEASURED why: most of its pale pixels are the webs and the veil themselves, lit by the far hole's light, and the stand-ins behind them now stand at one even grey of about 110, lit by the light the room throws back, which reaches them where no real light would.
+- Rough trials, NOT committed (numbers in hand; nothing changed for them): `surfaces.byName.spider-web.clear01` 0.25 to 0.6: the far end's part 130 to 115; with the far hole's light starting 3 m behind instead of 1 m (`inside.shaftFromMByFire`): 112. S07 has 102. I did not take them: scenes_far_builder builds the stair mouth in stone there now, and the web is tuned against what stands behind it.
+- NOT BUILT in this round: the shaft in the mist, the dust in the air, the low mist at the far end. They are one pass: a march through the inside's air that gathers each cone's light on the way to the eye, as the outside's fog gathers the sun's. The numbers of `fog` and `dust` in the look file are in hand for a first take; a share of the fog for the inside, if it needs one, would be named first.
+- A slip of order: the hall's before-frame was drawn, and two rough trials were run, before the two points of n2480 were done, against the note's "not before them".
 
-- MEASURED. Both pairs were drawn again at the film tier on 36441a38 (my head with `main` 610c1239): 2a, the lantern at rest inside, out and lit, at `roots.test`, `spider.test` and `escape.test` (take N3); 2b, the arm at the vine curtain, the place's share at 1 and at 0.5 (take P2, on a scratch tree with the head's take v92). The numbers stand as the lead ruled them: `inside.lanternTimes` 3, the curtain's share 0.5. The measures are under the pictures below.
-- MEASURED. `escape.test` changed with batches 23a and 24: its frame's mean grey was 124.4 on 00c435d9 and is 83.9 now, lantern out. STATED: the cause is the scene's, not a number of mine; I did not look for it.
+### n2483
+
+- Point 1: I added no line to `src/world/config-paths.ts`.
+- Point 2: the name `spider-hair-and-fangs` is TAKEN as creatures_builder's file has it. `surfaces.byName.spider-hair-and-fangs` is on the branch since 6add729c: colour [0.11, 0.07, 0.05], dark [0.012, 0.007, 0.005], `roughness01` 0.9, `rim01` 0.7, `carried01` 1, the hairs' grain 0.02 by 0.003 m. Starting numbers by the eye and by code from T-E (its abdomen reads 78, 62, 55 of 255 in its lightest quarter, 26, 18, 14 in its darkest). Its test in `tests/world/surfaces.test.ts` was shown red on five broken copies of the row. One material covers hair and fangs: the fangs, black and smooth in T-E, have no number of their own. UNKNOWN how it reads on the page: no frame of the spider was drawn under it.
 
 ## The still and the record of roots.test
 
-- MEASURED. The still: `out/look/hall-of-roots-roots.test-film-2720x1530-on-87da51c1.png` (film tier, 2720 by 1530, 316.72 s to draw, sha256 48a18d48…c76f). Its record: `out/look/hall-of-roots-roots.test-film-2720x1530-on-87da51c1.png.record.json`; the record names the commit 87da51c1 for the code and for the drawing, and `lookLeftOut` is empty. 87da51c1 is 36441a38 with `main` ac3f4a60 merged; what came after it on the branch is this still, this file and newer merges of `main`.
-- MEASURED on it, beside the still it takes the place of (drawn on 7f039f54, removed in the same commit): darker than 10 of 255: 1.5 to 0.6 in 100; mean grey 77.3 to 80.6; the top fifth 53.7 to 58.7; the lower third 94.3 to 97.1; the left third 74.2 to 75.1.
-- The view keeps the layout's camera. The record says the frame is a stand-in in part (78 built models, 246 stand-in pieces drawn grey).
+- STATED. `out/look/hall-of-roots-roots.test-film-2720x1530-on-87da51c1.png` and `.png.record.json`, drawn on 87da51c1, are not redrawn on the head offered: the walker's skin and the spider's row are not in that frame. The take H1, which does change that frame, is not in the head offered.
 
 ## The pictures, each with its three lines
 
-Copies lie under `out/work/mail/` on my machine and are attached to the mail. Each was opened by me.
+Copies lie under `out/work/mail/` (git ignores it) and go with the mail.
 
-### `wake-alligator-real-mark-take-W3-boardwalk.test-tick-479-film-without-with-beside-S02.png` (and its own-size part)
+`walkers-skin-take-A2-arm-at-the-vine-curtain-tick-3214-and-lantern-held-up-film-before-after-beside-T-A-and-T-B.png`
+- Seen: top row, the arm with the blade among the vines, before | after | T-A; bottom row, the hand on the lantern's ring on the dock, before | after | T-B. After, the skin is a darker, duller brown and no longer the brightest thing in the frame. MEASURED, film: at the curtain the forearm 82 (110, 76, 47) to 57 (81, 51, 28), the wrist 97 to 68, the fist 55 to 41; vines, bark, deck and steel unchanged. With the lantern the hand 86 (112, 81, 51) to 59 (80, 54, 32), the forearm 91 to 63; tin and glass unchanged.
+- Differs: no key shows the walker's skin, so there is no target for it. Beside T-A the blade is paler and flatter and the grip near black. Beside T-B the lantern's glass is milky, its tin rust red, and it stands among grey stand-ins. The skin is still smooth and evenly lit: no shade between the fingers, no warm edge.
+- Next: the thinness at each point with hands_builder, if the lead takes way (c); the grip's wood lighter, the glass clearer, the tin greyer.
 
-- Seen: the broken end of the boardwalk from S02's camera, film tier, tick 479, drawn on a scratch tree that holds the alligator's real mark. Left without the wake, middle with it, right S02. With it, three or four thin pale straight lines lie on the dark water at the middle right, behind the place where the alligator swims. MEASURED: 0.63 in 100 pixels moved by more than 12.
-- Differs from S02: S02 shows a small alligator far off with a short V of soft curved ripples. Ours are straight ruled lines, and only one arm of the V is seen. Our water carries orange flecks of weed, the trunk at the right is red, and the temple is grey stand-ins.
-- Next: break the crests up along the arm so that they read as ripples; then the weed.
+`boardwalk-look-take-B26a-on-tools-batch26-3be89b13-film-beside-LOOK.png`
+- Seen: the boardwalk from its start on batch 26, beside LOOK: dark water with orange flecks, brown trunks and vines, pale rays from the upper right, grey boxes at the far end.
+- Differs: the five gaps above; the largest patch difference is the upper right, where LOOK has bright air.
+- Next: the weed's and the cut faces' orange; the air's warmth; the moss.
 
-### `causeway-head-stone-darker-cooler-wetter-take-K3-causeway.head-film-before-after-beside-S04-and-T-G-on-94f3b010-with-v92.png` (and its own-size part)
+`boardwalk-test-take-B26a-on-tools-batch26-3be89b13-film-beside-S02.png`
+- Seen: the boardwalk at the walker's stop on batch 26, beside S02: the deck's end, the alligator beside it, stand-in boxes far off.
+- Differs: 0.11 darker in the mean, grey where S02 glows gold-green; no moss; the alligator large and pale beside the deck.
+- Next: as above; the hide under water.
 
-- Seen: the causeway head at the ruled close camera, film tier, with the head's take v92. Left before, then after, then S04, then T-G. After, the stone is dark grey-green instead of sand-brown; the pits are darker dots; the roots stand off the stone as pale beige. MEASURED: the cheek's median (59, 51, 37) before, (39, 39, 29) after.
-- Differs from S04 and T-G: their stone is charcoal with a wet sheen and cut edges at brow, nose and lips; their roots are barked grey. Ours shows no sheen on the face in shade, the lower face is still a little olive, and the roots are smooth and beige.
-- Next: the roots' bark greyer; the wet where the sky's light meets a run of water. The edges and the pits are hero_builder's.
-
-### `hall-roof-toward-S08-inside-bounceBelowTimes-1.8-and-2.4-take-R1-spider.test-film-before-after-beside-S08.png`
-
-- Seen: the hall at `spider.test`, film tier. Left with the number at 1.8, middle at 2.4, right S08. Block walls, a dark coffered roof that is a little lighter after, a pale flat sheet of web at the far end, orange hanging roots. MEASURED: the roof 40 to 47; the frame 74.5 to 78.9.
-- Differs from S08: S08 has a large spider in warm backlight, haze and a beam in the air, and darker red-brown walls. Our roof is 20 darker than S08's (67), our floor is brighter, and there is no haze.
-- Next: the mist inside with the beam in it, as a pass of its own; then the far end.
-
-### `walkers-arm-at-the-vine-curtain-tick-3214-film-soft-light-by-place-take-P2-share-1-and-0.5-on-36441a38-with-main.png`
-
-- Seen: the walker's arm with the carried tool among the hanging vines, from the walker's eyes at tick 3214 of the whole take, film tier, on a scratch tree of my head with `main` and the head's take v92. Left with the place's share at 1, right at 0.5 as the branch has it. At 0.5 the arm, the fist and the tool sit a step darker, in the vines' shade. MEASURED: forearm 100 to 80; wrist 119 to 96; fist 75 to 57; the vines 56 and 47 to 49 and 36; the bark 46 to 34; the tool 85 to 65.
-- Differs from its target: there is no picture among the keys of the arm at the curtain. Beside the vines round it the skin is still pale, smooth and evenly lit, and it glows a little at its edges.
-- Next: the three numbers of the walker's skin, when the lead says; they are not on the branch.
-
-### `hall-lantern-at-rest-inside-lanternTimes-3-take-N3-roots.test-film-out-and-lit-on-36441a38-with-main.png` (and the same at `spider.test` and `escape.test`)
-
-- Seen: the hall from each of the three views, film tier, on my head with `main`. Left the lantern out, right lit with `inside.lanternTimes` 3. Lit, the hanging roots at the near left and right and the near paving turn warm; the far end and the roof stay as they are; nothing is burnt out. MEASURED (out to lit): `roots.test` frame 72.9 to 79.9, 29.9 in 100 pixels moved by more than 12, the near left paving 69 to 83, pixels at 250 or over 0 and 0; `spider.test` 71.6 to 77.9, 27.7 in 100, 69 to 83, 0 and 0; `escape.test` 83.9 to 86.1, 10.4 in 100, 0 and 0.
-- Differs from S07 and S08: the pictures have warm haze and a beam in the air, a darker and redder stone, and at S08 the spider. Ours has a hard-edged yellow patch of daylight on the floor, a pale flat web at the far end, and at `escape.test` grey stand-ins fill the lower third.
-- Next: the mist inside with the beam in it, as a pass of its own.
+`hall-of-roots-stand-ins-lit-by-the-insides-light-take-H1-roots.test-film-before-after-beside-S07.png`
+- Seen: the hall from `roots.test`, before | after | S07. After, the white square through the roof's hole and the white panel at the far end are grey, and the dark box in the middle is a mid grey.
+- Differs: S07 is dark behind the webs, with a bright glow at the top of the far end and a beam in the mist; ours is still flat and pale there, with no mist and no beam.
+- Next: the mist's pass inside (the shaft in the mist, the dust, the low mist); then the web's surface against the stair mouth in stone.
 
 ## Lines that read against each other
 
-- The note n2160 asks three plain lines with every picture I mail. The note n2450 asks a short mail: the result in one line, the branch and the commit, what I ask, the path of the report. I took the newer: the three lines of each picture stand in this file, under the picture's name.
-- The note n2450, point 3, says `main` holds "the alligator's mark with the engine's member". MEASURED: `main` holds the member; no drawing on `main` fills it (see the wake, above).
+- The note n2482 says of the far end's pale pixels with no box behind: "the sky through the roof's holes, yours", "which reads white". MEASURED: the inside draws no sky; with its daylight off those pixels stay pale; they are stand-in pieces and the lit webs.
+- The note n2480, point 2, asks for "the lantern held up" in the pair. MEASURED by hands_builder: the whole take has no such tick. I drew its short take.
+- The note n2480, point 1, says batch 26's tree holds the head's v93. MEASURED: at 3be89b13, where I drew, it did not; at a10a8370 it does.
+- The note n2160 asks three lines with every picture mailed; the note n2450 asks a short mail. As before I took the newer: the three lines stand here.
 
 ## Slips, to name
 
-- The brief was read again late after a memory cut twice in this round: at 11:50:52 AM MT (the fourteenth time) and at 12:00:47 PM MT (the fifteenth), each after the first steps of work instead of before them.
-- A note of mine carried the words "to about 12:02", written without the clock; it was mended to the clock's reading at once.
-- And a third time: at 12:31:07 PM MT (the sixteenth), again after the first steps (the lantern pictures' three lines and a wait on a still).
+- The brief was read again late after a memory cut four times in these rounds, each after the first steps instead of before them: at 1:25:43 PM MT (the seventeenth time), at 1:37:14 PM MT (the eighteenth), at 1:48:09 PM MT (the nineteenth) and at 1:56:49 PM MT (the twentieth: this report's first writing came before it).
+- A note of mine carried the stamp "1:37", written without the clock; it was mended to 1:35.
+- The hall's before-frame and two of its rough trials were run before the two points of n2480 were done (above).
 
 ## Open points
 
-- The wake reads as straight ruled lines. S02's is short curved crests. The crests should break up along the arm; that can be tried inside the six keys.
-- The wake cannot be shown at S01's camera with the real mark: the alligator crosses behind that camera.
-- The head's stone: no wet sheen is seen on the face in shade; the lower face is still a little olive beside S04's charcoal. The roots are pale beige where S04's are barked grey.
-- The hall: the roof is 20 short of S08; the far end at `roots.test` is over S07; the floor is brighter than S08's. The mist with the beam is not built.
-- `escape.test` shows stand-ins. `surround.softLightByPlace` has one row; the spider's place has none.
+New in these rounds:
+- The walker's skin: the warm edge needs a measure of thinness, or a number for the soft light through (the three ways above).
+- The hall: the take H1 waits for the lead's word. The mist's pass inside is not built. The far end is over S07 by 30 of 255.
+- The spider's surface has not been seen on the page. Its fangs have no number of their own.
+- The boardwalk beside its pictures: the five gaps above.
+
+Carried from the round of n2450:
+- The wake reads as straight ruled lines; S02's is short curved crests.
+- The wake cannot be shown at S01's camera with the real mark.
+- The head's stone: no wet sheen in shade; the roots pale beige where S04's are barked grey.
+- The hall: the roof is 20 short of S08; the floor is brighter than S08's.
+- `escape.test` shows stand-ins. `surround.softLightByPlace` has one row.
 - No environment for metal yet; the lantern's ring and the blade read dark in shade. The spider's soft coat (`_COAT`) is not drawn.
-- The weed at the near left of the boardwalk reads as bright orange flecks beside LOOK and S02.
-- The cut faces of the vines are still too orange (scenes_near_builder's measure of 5:47 AM MT).
-- A furrowed surface is paler far off than near (the made grain goes to 0.7 far off; its near mean is 0.464).
-- The three numbers of the walker's skin wait for the lead's word.
+- The weed at the near left reads as bright orange flecks. The cut faces of the vines are too orange.
+- A furrowed surface is paler far off than near.
