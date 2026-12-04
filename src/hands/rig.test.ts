@@ -18,6 +18,7 @@ import { sheetsOf } from '../world/maps.ts';
 import { TONE_ATTRIBUTE } from '../world/surfaces.ts';
 import { drawing, partOf } from './draw.ts';
 import { HAND_NAMES, buildOf, type HandName } from './numbers.ts';
+import { thingBox } from './built.ts';
 import { gripPoint, kindOf } from './places.ts';
 import { between, bonesOf, curlOf, gripTurn, handFile, handFiles, handModel, ringTurn, sideOfHand, skinPose } from './rig.ts';
 import { ROOT, Walk, sources } from './testing.ts';
@@ -143,13 +144,23 @@ describe('the built hands', () => {
     for (const hand of HAND_NAMES) {
       const side = sideOfHand(hand);
       const held = toolOf(w, w.hands.hands[hand].holds as string);
-      const of = (skin.hands as Record<string, { grip: { centre: number[]; axis: number[] } }>)[side].grip;
+      const of = (skin.hands as Record<string, { grip: { centre: number[]; axis: number[]; radiusM: number; hookAlongM: number } }>)[side].grip;
       const pose = skinPose(w.world, w.hands, hand);
-      // The grip of the file lies on the point of the thing a hand closes on.
       const centre = turnedBy(of.centre as Vec3, pose.q);
       const on = gripPoint(w.world, held, w.hands.things[held.id].pose as Pose);
-      for (const i of [0, 1, 2]) expect(pose.p[i] + centre[i], `${hand} ${i}`).toBeCloseTo(on[i], 9);
+      // The grip of the file lies on the point of the thing a hand closes on: of a blade. A light hangs by its ring from the forefinger.
+      if (kindOf(w.world, held.id) !== 'light') for (const i of [0, 1, 2]) expect(pose.p[i] + centre[i], `${hand} ${i}`).toBeCloseTo(on[i], 9);
       if (kindOf(w.world, held.id) === 'light') {
+        // The ring's top lies in the crook of the forefinger: the place on the rod of the fist where that finger lies stands the
+        // rod's radius straight over the top of the ring, which is the highest point of the light's file, over its middle.
+        const ringTop = thingBox('light').max[1];
+        const rodAt = turnedBy([0, 1, 2].map((i) => of.centre[i] + of.axis[i] * of.hookAlongM) as Vec3, pose.q);
+        expect(ringTop, 'the ring stands up over the top the hold has').toBeGreaterThan(0);
+        expect(of.radiusM).toBeGreaterThan(0);
+        expect(of.hookAlongM, 'the forefinger lies on the thumb\'s side of the rod\'s middle').toBeLessThan(0);
+        expect(pose.p[0] + rodAt[0], `${hand}: over the ring, across`).toBeCloseTo(on[0], 9);
+        expect(pose.p[1] + rodAt[1], `${hand}: the rod's radius over the ring's top`).toBeCloseTo(on[1] + ringTop + of.radiusM, 9);
+        expect(pose.p[2] + rodAt[2], `${hand}: over the ring, along`).toBeCloseTo(on[2], 9);
         // On the ring of the light: the rod of the fist lies where the hold has it, and round it the hand is turned, fingers up, by the degrees of the config.
         const hold = w.hands.hands[hand].pose.q as Quat;
         const rod = turnedBy(of.axis as Vec3, hold);

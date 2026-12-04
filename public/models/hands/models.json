@@ -46,8 +46,8 @@
     "rusted-tin",
     "lantern-flame"
    ],
-   "triangles": 47844,
-   "bytes": 2467136
+   "triangles": 47972,
+   "bytes": 2474620
   }
  ],
  "maps": {
@@ -91,7 +91,7 @@
    "colour": "tool-brass.colour.png",
    "sizePx": 256,
    "bytes": {
-    "colour": 65382
+    "colour": 65386
    },
    "wornBy": [
     "machete",
@@ -127,7 +127,7 @@
    "colour": "lantern-tin.colour.png",
    "sizePx": 1024,
    "bytes": {
-    "colour": 807406
+    "colour": 805941
    },
    "wornBy": [
     "lantern"
@@ -138,7 +138,7 @@
    "colour": "rusted-tin.colour.png",
    "sizePx": 512,
    "bytes": {
-    "colour": 17339
+    "colour": 17378
    },
    "wornBy": [
     "lantern"
