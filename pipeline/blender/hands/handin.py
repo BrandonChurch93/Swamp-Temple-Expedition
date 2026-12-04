@@ -211,7 +211,7 @@ def tools_in(tools, root, under, served, config, branch, commit):
         row = dict(row, bytes=dict(row.get('bytes', {}), colour=sheets[row['colour']]['bytes']))
         maps[material] = row
     table = {'unit': rec['unit'],
-             'note': 'The table of the things the walker\'s hands hold: the files of this folder that pipeline/blender/hands/tools.py wrote on its bake branch (src/hands/model.json names the branch and its commit), and under maps the colour sheet of each material, by the material\'s name, as the look reads sheets (src/world/maps.ts). The two hands lie in this folder too: the row of their skin's sheet (of: hand) is written by the hand-in of the hands and kept by the hand-in of the things.',
+             'note': 'The table of the things the walker\'s hands hold: the files of this folder that pipeline/blender/hands/tools.py wrote on its bake branch (src/hands/model.json names the branch and its commit), and under maps the colour sheet of each material, by the material\'s name, as the look reads sheets (src/world/maps.ts). The two hands lie in this folder too: the row of the sheet of their skin (of: hand) is written by the hand-in of the hands and kept by the hand-in of the things.',
              'frame': 'metres, +y up. The machete: its length along -z (the hand\'s forward), its edge toward -y, its origin at the middle of the grip, where it is held. The sheath: the same axes, its origin at its mouth. The lantern: its origin at its top, where it hangs; its flame is a node of its own in the same file.',
              'parts': rows, 'maps': maps}
     dump(table, os.path.join(folder, table_name))
