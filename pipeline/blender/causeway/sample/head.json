@@ -1602,6 +1602,20 @@
   "fernLeanMost": {
    "v": 0.001,
    "note": "Starting number. What the test holds of the leaves: the share of their area by which their faces and their backs may fail to cancel (the file keeps places as short floats)."
+  },
+  "thinAway": {
+   "v": [
+    90,
+    -0.15,
+    -0.65,
+    0.001,
+    4
+   ],
+   "note": "Starting number. The far side of the head is thinned before the near one, so that the outlines the walker sees near are rounder for the same weight of file: where round the head the walker passes (degrees, counted as the roots are: 0 the middle of the face, 90 the side of his path; a test holds it to the layout), the cosine to that side from which a point counts as turned away and the cosine at which it is so fully, how hard the far side is thinned first (the factor of the thinning for its weights), and the steps of weight (a count)."
+  },
+  "fileMapQuality": {
+   "v": 95,
+   "note": "Starting number. The quality at which the maps are written into the file as WebP (0 to 100)."
   }
  },
  "sheet": {
