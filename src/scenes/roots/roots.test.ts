@@ -2,7 +2,7 @@
 // along the path, the roots and the webs as the state has them at every state of the table that names them, each
 // act of the folder reported once and none of another folder's, and the same frame from the same tick. Each test
 // also shows a broken copy of what it guards failing.
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import type { DrawList } from '../../core/draw.ts';
@@ -19,6 +19,7 @@ import { dressing } from './dressing.ts';
 import { drawing } from './draw.ts';
 import { mechanism, system, UNIT } from './system.ts';
 import { BY_DANGER, BY_WALKER, KIND } from '../logrun/words.ts';
+import { partsFaults as listFaults } from '../../../tests/scenes/checks.ts';
 
 
 const ROOT = resolve(__dirname, '../../..');
@@ -114,7 +115,7 @@ describe('the hall of roots, drawn', () => {
     expect(frameFaults(broken, [0, 7, 240])).not.toEqual([]);
   });
   it('keeps a parts.json that is the list of what it draws, with the rows of the stand-ins to the walls where the webs leave gaps and none drawn where they leave none; a list with a row less is caught', () => {
-    const file = JSON.parse(readFileSync(resolve(ROOT, 'src/scenes', UNIT, 'parts.json'), 'utf8')) as { unit: string; parts: { id: string; name: string; state: string }[] };
+    const file = JSON.parse(readFileSync(resolve(ROOT, 'src/scenes', UNIT, 'parts.json'), 'utf8')) as { unit: string; parts: { id: string; name: string; state: string; ended?: { addendum: string; rule: number; commit: string } }[] };
     const wallRow = (row: { name: string; state: string }): boolean => row.state === 'stand-in' && heldNames.some((name) => row.name.startsWith(`${TO_THE_WALL}: ${name},`));
     // The file as it lies, against the layout as it stands. Where the layout's webs reach from wall to wall, a row
     // of a stand-in to their wall may still lie in the file and is let stand, named here: it is the row of what the
@@ -128,6 +129,15 @@ describe('the hall of roots, drawn', () => {
     // Nothing is let stand where the layout leaves gaps, and nothing but a row of a stand-in to the wall anywhere:
     // a row of anything else that nothing draws is caught.
     if (gapped) expect(letStand).toEqual([]);
+    // A row that is let stand is the row of a part that an addendum of the manager's ended by name (addendum 012,
+    // rule 7): it carries `ended`, with the addendum's file, which lies in the kit. One without it is caught.
+    const unmarked = (rows: typeof letStand): string[] => rows.filter((row) => row.ended === undefined || !existsSync(resolve(ROOT, 'kit/addenda', row.ended.addendum))).map((row) => row.id);
+    expect(unmarked(letStand)).toEqual([]);
+    if (!gapped) {
+      expect(letStand.length).toBeGreaterThan(0);
+      expect(unmarked(letStand.map(({ ended: _gone, ...row }) => row))).toEqual(letStand.map((row) => row.id));
+      expect(unmarked(letStand.map((row) => ({ ...row, ended: { ...row.ended!, addendum: `${row.ended!.addendum}.gone` } })))).toEqual(letStand.map((row) => row.id));
+    }
     const stray = { ...sifted.parts[0], id: `${sifted.parts[0].id}-twice`, name: `${sifted.parts[0].name}, twice` };
     expect(partsFaults(sources, UNIT, { ...sifted, parts: [...sifted.parts, stray] }, list, own)).not.toEqual([]);
     // Under either width: the list that layout asks for is the list of what is drawn, and it holds a row for every
@@ -146,6 +156,25 @@ describe('the hall of roots, drawn', () => {
     // Where they reach from wall to wall, none is asked for, and the list of the narrower webs is caught as it is.
     expect(wallToWall.ownIds).toEqual([]);
     expect(partsFaults(wallToWall.src, UNIT, wide, drawing.draw(undefined, 0, wallToWall.world), dressing)).not.toEqual([]);
+  });
+  it('has an ended row asked the other way round by the list check that every folder shares: not drawn is no fault, drawn is the fault, and a row that is not ended and not drawn stays one', () => {
+    const file = JSON.parse(readFileSync(resolve(ROOT, 'src/scenes', UNIT, 'parts.json'), 'utf8')) as { parts: { id: string; ended?: unknown }[] };
+    const ended = file.parts.filter((row) => row.ended !== undefined).map((row) => row.id);
+    const live = file.parts.filter((row) => row.ended === undefined).map((row) => row.id);
+    const list = drawing.draw(undefined, 0, world);
+    const naming = (faults: string[], ids: string[]): string[] => ids.filter((id) => faults.some((fault) => fault.startsWith(`${id} `)));
+    // As the layout stands the webs reach from wall to wall: nothing of an ended part is drawn, and none is named.
+    if (!gapped) {
+      expect(ended.length).toBeGreaterThan(0);
+      expect(naming(listFaults(UNIT, [list]), ended)).toEqual([]);
+      // Nothing drawn at all: every row that is not ended is named as never drawn, and no ended row is.
+      expect(naming(listFaults(UNIT, [[]]), ended)).toEqual([]);
+      expect(naming(listFaults(UNIT, [[]]), live)).toEqual(live);
+      // A broken copy: the drawing with a stand-in that carries an ended part's id. Ended and drawn is the fault.
+      const one = list.find((thing) => thing.is === 'standin');
+      expect(one).toBeDefined();
+      for (const id of ended) expect(naming(listFaults(UNIT, [[...list, { ...one!, part: id } as DrawList[number]]]), ended), id).toEqual([id]);
+    }
   });
 });
 

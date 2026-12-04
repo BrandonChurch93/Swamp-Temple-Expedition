@@ -395,6 +395,12 @@
         "files": [
           "src/scenes/roots/draw.ts"
         ]
+      },
+      "mark": "ended",
+      "ended": {
+        "addendum": "012-the-fallen-branch-a-close-view-an-ended-part.md",
+        "rule": 7,
+        "commit": "1dac84b"
       }
     },
     {
@@ -407,6 +413,12 @@
         "files": [
           "src/scenes/roots/draw.ts"
         ]
+      },
+      "mark": "ended",
+      "ended": {
+        "addendum": "012-the-fallen-branch-a-close-view-an-ended-part.md",
+        "rule": 7,
+        "commit": "1dac84b"
       }
     },
     {
