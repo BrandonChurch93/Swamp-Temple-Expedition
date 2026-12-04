@@ -47,10 +47,14 @@ export function sampleHeadKeys(sources: WalkSources): SampleHeadKeys {
   return { models: build.models, ...build.sampleHead };
 }
 
-/** The tiers of the config, by name. */
+/**
+ * The tiers, by name: the names under which the config gives the side of the head's maps, one for each tier
+ * (`units.<unit>.build.sampleHead.mapSide`). The page carries the unit's build keys and not the config's
+ * `tiers` (src/build/page-cut.ts), so the names are read here; the test beside this file holds them to the
+ * tiers of the whole config, name for name.
+ */
 export function tierNames(sources: WalkSources): string[] {
-  const tiers = (sources.config as unknown as { tiers: Record<string, unknown> }).tiers;
-  return Object.keys(tiers).filter((name) => typeof tiers[name] === 'object' && tiers[name] !== null);
+  return Object.keys(sampleHeadKeys(sources).mapSide);
 }
 
 /** The tier whose model is the heaviest: the one tier the config gives no count of triangles. */
