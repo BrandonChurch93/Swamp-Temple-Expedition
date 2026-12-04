@@ -1,5 +1,6 @@
 // The numbers of the hands, read from config/showcase.json (hands.build) by code: no number of the hands is
 // written here. Each of them is the build's starting number (addendum 005, rule 23).
+import { PUBLIC_DIR } from '../core/public-dir.ts';
 import type { Vec3, World } from '../walk/contract.ts';
 
 /** The unit of this folder, a key of `units` in the config, and the name of its slot in the one state. */
@@ -78,6 +79,13 @@ export function buildOf(world: Pick<World, 'sources'>): HandsBuild {
   const toolModels = from.toolModels as Record<string, unknown> | null | undefined;
   if (toolModels === null || typeof toolModels !== 'object' || !TOOL_MODELS.every((key) => typeof toolModels[key] === 'string' && (toolModels[key] as string).length > 0)) wrong.push('toolModels');
   if (wrong.length) throw new Error(`The hands: \`hands.build\` of config/showcase.json does not hold ${wrong.map((k) => `\`${k}\``).join(', ')} as the hands read ${wrong.length === 1 ? 'it' : 'them'}.`);
+  // The table of the unit's built files, which the look asks for by name (`units.hands.build.models`, a path from
+  // the root of the repo): every file the hands draw lies beside it, or the look would dress it from no table.
+  const table = (config.units[HANDS] as { build?: { models?: unknown } } | null)?.build?.models;
+  if (typeof table !== 'string' || !table.startsWith(`${PUBLIC_DIR}/`)) throw new Error(`The hands: \`units.${HANDS}.build.models\` of config/showcase.json names no table of the unit's built files under \`${PUBLIC_DIR}/\`.`);
+  const folderOf = (path: string) => path.slice(0, path.lastIndexOf('/'));
+  const astray = [...MODELS.map((key) => (models as Record<string, string>)[key]), ...TOOL_MODELS.map((key) => (toolModels as Record<string, string>)[key])].filter((file) => folderOf(`${PUBLIC_DIR}/${file}`) !== folderOf(table));
+  if (astray.length) throw new Error(`The hands: ${astray.map((f) => `\`${f}\``).join(', ')} of \`hands.build\` ${astray.length === 1 ? 'does' : 'do'} not lie beside the table \`units.${HANDS}.build.models\` names (\`${table}\`).`);
   const build = from as unknown as HandsBuild;
   cache.set(config, build);
   return build;

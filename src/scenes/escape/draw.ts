@@ -1,11 +1,11 @@
 // The escape (area 9) as grey stand-ins: every thing world/layout.json names for it, at its size and place: the
 // flat boat where it has been carried to along its line (in the scene only once it has left the landing: the trigger
 // stands at `boatLeftLanding` in ./system.ts), the blocks of the hall where they fell, and the rising
-// water of the rooms as a sheet at the height the walk is handed. The wave is drawn only from the tick the escape
-// releases it (the run into the forecourt): before that nothing of it is drawn, in no state and at no height. From
-// then it rolls out behind the walker by where he is on the way out and never runs back; from the boarding it goes on
-// from there with the boat, with no jump, to where the layout's travel ends (the lead's rulings of Dec 3, 2026,
-// 4:20, 4:36 and 5:08 AM MT). Outside, where the temple has gone down, the swamp stands over its rooms at the height
+// water of the rooms as a sheet at the height the walk is handed. The wave is not in the scene before the boat leaves the flight
+// (addendum 009, rule 2): before the boarding nothing of it is drawn, in no state and at no height. From the tick
+// the water carries the boat off it stands at its place in the layout plus the layout's travel times the boat's
+// share of its line: it is born at the round door, follows the boat, catches it up and passes it, by the boat's
+// metres and by no clock. Outside, where the temple has gone down, the swamp stands over its rooms at the height
 // it holds. The blocks of the hall are drawn only in the escape: in the hole of the roof until their fall is set off, then falling to the floor in the seconds the config gives their fall. The round door is the gate's to draw; the creatures are the creatures'.
 import type { FolderDrawing, PlanPoint, StandIn } from '../../core/draw.ts';
 import type { World } from '../../walk/contract.ts';
@@ -35,7 +35,7 @@ export const drawing: FolderDrawing<EscapeSlot | undefined> = {
       if (thing.part === boat) return boatLeftLanding(slot, world) ? [standIn(thing, boatBy(slot, world.sources))] : [];
       const of = moved.find((m) => m.thing.part === thing.part);
       if (!of) return undefined;
-      // What runs with the boat (the wave) is not in the scene until it is released.
+      // What runs with the boat (the wave) is not in the scene until the boat leaves the flight.
       if (of.inRoom < 0 && !released(slot, world)) return [];
       // A block of a room is the escape's alone: on the way in none is drawn; from the escape's first state it stands in the hole of the roof until it falls.
       if (of.inRoom >= 0 && !begun(slot, world)) return [];

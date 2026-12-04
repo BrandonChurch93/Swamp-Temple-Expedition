@@ -39,8 +39,8 @@ const walkNotes = { [g.walkNotes]: `# The walk\n\nThe walk starts in \`the.first
 const methodText = ['# Method', '## The parts register and fallback chain', '### The places'].join('\n');
 const drawOf = (unit) => `${folderOfUnit(parts, unit)}/draw.ts`;
 const partsRow = (unit, more = {}) => ({ id: `${unit}.body`, name: `the body of ${unit}`, method: 'The places', state: standInState(parts), madeOf: { by: parts.madeBy[standInState(parts)][0], files: [drawOf(unit)] }, ...more });
-function partsFiles({ units = parts.units, rowOf = partsRow } = {}) {
-  const files = { [parts.methodFile]: methodText };
+function partsFiles({ units = parts.units, rowOf = partsRow, beside = {} } = {}) {
+  const files = { [parts.methodFile]: methodText, ...beside };
   for (const unit of units) {
     files[drawOf(unit)] = `// the drawing of ${unit}`;
     files[`${folderOfUnit(parts, unit)}/${parts.file}`] = JSON.stringify({ unit, parts: [rowOf(unit)] });
@@ -312,7 +312,7 @@ describe('the logged lines of steps 3 to 6 and of the live address', () => {
 
 describe('every part registered', () => {
   const line = 'every part registered';
-  const [standIn, built] = statesOf(parts);
+  const [standIn, built, fallback] = statesOf(parts);
 
   it('passes on a register that is as the lists stand, each row a stand-in', () => {
     const got = lineOf(repo(), line);
@@ -342,11 +342,51 @@ describe('every part registered', () => {
     expect(lineOf(repo({ without: [file] }), line).status).toBe(FAIL);
   });
 
-  it('fails in Phase 2 on a row that does not read as a stand-in', () => {
-    const rowOf = (unit) => (unit === parts.units[0] ? partsRow(unit, { state: built, madeOf: { by: parts.madeBy[built][0], files: [drawOf(unit)] } }) : partsRow(unit));
-    const got = lineOf(repo({ more: partsFiles({ rowOf }) }), line);
-    expect(got.status).toBe(FAIL);
-    expect(got.evidence).toMatch(new RegExp(`listed as \`${standIn}\`|fault`));
+  // The manager's ruling of Dec 3, 2026, 5:49 PM MT: a built row that holds by rule 54 and passes rule 56 may stand.
+  const first = parts.units[0];
+  const model = 'public/models/body.glb';
+  const script = { branch: 'work/blender', commit: '0123abc', path: 'blender/body.py' };
+  const builtRow = (more = {}) => partsRow(first, { state: built, madeOf: { by: parts.scriptMade, files: [drawOf(first), model], script }, ...more });
+  const withRow = (rowOf, without = []) => repo({ more: partsFiles({ rowOf: (unit) => (unit === first ? rowOf(unit) : partsRow(unit)), beside: { [model]: 'a model' } }), without });
+  const git = (ctx, answer) => ({ ...ctx, run: (cmd, args) => (cmd === 'git' ? (ctx.ran.push([cmd, ...args].join(' ')), answer === null ? { code: 128, out: 'fatal: not a git repository' } : { code: 0, out: answer.map((f) => `${f}\0`).join('') }) : ctx.run(cmd, args)) });
+
+  it('passes with a built row that names its script and whose files git holds, and says how many rows read which state', () => {
+    const ctx = git(withRow(() => builtRow()), [drawOf(first), model]);
+    const got = lineOf(ctx, line);
+    expect(got.status).toBe(PASS);
+    expect(got.evidence).toContain(`${parts.units.length - 1} \`${standIn}\`, 1 \`${built}\`, 0 \`${fallback}\``);
+    // Git is asked once for the built rows, beside what the gate's other lines ask of it, and not at all where no row reads built.
+    const plain = repo();
+    expect(lineOf(plain, line).status).toBe(PASS);
+    const asked = (of) => of.ran.filter((text) => text === 'git ls-files -z').length;
+    expect(asked(ctx)).toBe(asked(plain) + 1);
+  });
+
+  it('fails on a built row that fails rule 56: a file git does not hold, git giving no answer, a file not there, no script named', () => {
+    const loose = lineOf(git(withRow(() => builtRow()), [drawOf(first)]), line);
+    expect(loose).toMatchObject({ status: FAIL, evidence: expect.stringMatching(/fault\(s\) in the lists of parts/) });
+    expect(loose.evidence).toMatch(/not tracked by git/);
+    const silent = lineOf(git(withRow(() => builtRow()), null), line);
+    expect(silent).toMatchObject({ status: FAIL, evidence: expect.stringMatching(/git gave no answer/) });
+    expect(lineOf(git(withRow(() => builtRow(), [model]), [drawOf(first), model]), line)).toMatchObject({ status: FAIL, evidence: expect.stringMatching(/its file is not in the repo/) });
+    const unnamed = lineOf(git(withRow(() => partsRow(first, { state: built, madeOf: { by: parts.scriptMade, files: [drawOf(first)] } })), [drawOf(first)]), line);
+    expect(unnamed).toMatchObject({ status: FAIL, evidence: expect.stringMatching(/does not name the script's branch, commit and path/) });
+  });
+
+  it('fails on a built row that does not hold by rule 54: made as a stand-in is, or by code with no line of the kit that plans code for it', () => {
+    const asStandIn = lineOf(git(withRow(() => partsRow(first, { state: built })), [drawOf(first)]), line);
+    expect(asStandIn).toMatchObject({ status: FAIL, evidence: expect.stringMatching(/fault\(s\) in the lists of parts/) });
+    const coded = (planned) => lineOf(git(withRow(() => partsRow(first, { state: built, madeOf: { by: parts.codeMade, files: [drawOf(first)], ...(planned ? { planned } : {}) } })), [drawOf(first)]), line);
+    expect(coded(null)).toMatchObject({ status: FAIL, evidence: expect.stringMatching(/made by code and does not give the line of the kit/) });
+    expect(coded('kit/03-METHOD.md, The places: made in code').status).toBe(PASS);
+  });
+
+  it('takes a fallback row that says which fallback was taken and where it is logged, and fails on one that does not', () => {
+    const fell = (more) => partsRow(first, { state: fallback, madeOf: { by: parts.madeBy[fallback][0], files: [drawOf(first)] }, ...more });
+    const good = lineOf(withRow(() => fell({ fallback: { named: 'a simpler shape', logged: 'kit/PROGRESS.md, Decisions' } })), line);
+    expect(good.status).toBe(PASS);
+    expect(good.evidence).toContain(`1 \`${fallback}\``);
+    expect(lineOf(withRow(() => fell({})), line)).toMatchObject({ status: FAIL, evidence: expect.stringMatching(/does not say which fallback was taken/) });
   });
 });
 

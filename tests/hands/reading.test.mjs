@@ -42,12 +42,14 @@ const out = (name) => rootPath('out', 'work', 'hands', 'reading', name);
 const TEST_MS = 1800000;
 const DEG = 180 / Math.PI;
 /**
- * The page that walks the way to each reading is opened this many times smaller each way than the preview's. Every
- * frame a page is asked for is drawn, and a frame under a look is slow where the processor alone draws it; of the
- * way to a reading only the state is read, and what the state says does not hang on how large the picture is. The
- * two pages whose pictures are read stay at the preview's size and draw the frame of a reading alone. At each
- * reading the small page is asked for the same frame of the same take, and its state must be theirs. The file's
- * own, no number of the world.
+ * The page that walks the way to each reading is opened this many times smaller each way than the preview's. Of the
+ * way to a reading only the state is read, and what the state says does not hang on how large the picture is, nor
+ * on whether a picture is drawn: so a tick ahead of the page's own is reached by the page's `step`, which makes the
+ * ticks from the take's inputs and draws nothing, and only a tick behind it by `frame`, which draws (MEASURED on
+ * this machine, Dec 3, 2026, 5:30 PM MT, on the page with the built hands and things: a frame of the small page
+ * 314 ms, a step to the same tick 16 ms, and the state the same in every key). The two pages whose pictures are
+ * read stay at the preview's size and draw the frame of a reading alone. At each reading the small page stands at
+ * the same frame of the same take, and its state must be theirs. The file's own, no number of the world.
  */
 const SMALLER = 8;
 const small = { width: Math.round(config.formats.preview.width / SMALLER), height: Math.round(config.formats.preview.height / SMALLER) };
@@ -126,8 +128,17 @@ describe('the pick-up messages read on the built page, in the desktop view', () 
       await bare.evaluate((take) => window.showcase.loadTake(take), { preset, seed: config.seed, inputs });
       return drawnOn(bare, frame);
     };
-    /** The state at a frame of the take on the small page: every step of a way is asked here, and no picture of it is read. */
-    const stateAt = (frame) => walker.evaluate(async (f) => { await window.showcase.frame(f); return window.showcase.state(); }, frame);
+    /**
+     * The state at a frame of the take on the small page: every step of a way is asked here, and no picture of it is
+     * read. A tick ahead is stepped to and nothing is drawn; a tick behind, or one that is no whole tick, is asked as
+     * a frame.
+     */
+    const stateAt = (frame) => walker.evaluate(async ({ f, tick }) => {
+      const at = window.showcase.state().tick;
+      if (Number.isInteger(tick) && tick >= at) window.showcase.step(tick - at);
+      else await window.showcase.frame(f);
+      return window.showcase.state();
+    }, { f: frame, tick: tickOf(frame) });
     // The hands rest where a desktop rests them, before and below the eyes, so that the eyes are in neither.
     const eye = config.walk.eyeHeightM;
     const hands = Object.fromEntries(HAND_NAMES.map((hand) => [hand, handHeld(hand, [0, eye, 0], 0, config.engine, { yawDeg: 0, pitchDeg: 0, reachM: config.engine.desktopHandNearM })]));
@@ -155,6 +166,8 @@ describe('the pick-up messages read on the built page, in the desktop view', () 
       const head = { p: [0, eye, 0], q: turnOf(0, tilt) };
       const looks = [...base, { tick: stopTick, ...held, head, turnDeg }, { tick: stopTick + 1, ...held, head }];
       expect((await loadOn(page, looks)).presetBuilt, `${name}: the take on the page that is read`).toBe(true);
+      // The page without the words draws the same frame meanwhile: two pages, each its own, drawn side by side in time.
+      const bareDrawn = drawnBare(looks, frameOf(stopTick + 1) + 1);
       const got = await drawn(frameOf(stopTick + 1) + 1);
       const state = got.state;
       // The small page that walked here, at the same frame of the same take: its state is the state of the page that is read.
@@ -164,7 +177,7 @@ describe('the pick-up messages read on the built page, in the desktop view', () 
       expect(walked.walker, `${name}: the small page's walker`).toEqual(state.walker);
       expect(walked.slots[HANDS], `${name}: the small page's hands`).toEqual(state.slots[HANDS]);
       // The ground alone, at the same tick of the same take: the state is the same, the lines are in it and none is drawn.
-      const gotBare = await drawnBare(looks, frameOf(stopTick + 1) + 1);
+      const gotBare = await bareDrawn;
       expect(gotBare.state.tick).toBe(state.tick);
       expect(gotBare.state.walker.head).toEqual(state.walker.head);
       expect(gotBare.state.slots[HANDS].messages).toEqual(state.slots[HANDS].messages);
