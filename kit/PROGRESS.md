@@ -20,7 +20,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Repo: public. It stays public while the build runs (`repo.publicNote`).
 - Open step: batch 15 (`agent/tools-batch15` `812d929`, with `main` and the mend `3ef2c45`): its five deciding lines run since 9:15 PM MT. Batch 16: glide, look, near, perform, giving way, hands, hero, curve.
 - Open step: the gate of Phase 2 on `a7c608f`: 17 of 19 in `tools_builder`'s run. The judged list is mended since. Not there: the blockout played at the Live address, the publish owed. Preview 04 is drawn.
-- Open step: addendum 013: the giving way is `872fedd1`, four green; `walk_builder`: check 53 on `9e8fe3f`, the rest to come. Addendum 015's note (n2100) is owed.
+- Open step: addendum 013: `walk_builder`'s check 53 on `9e8fe3f`, the rest to come. Addendum 015's note (n2100) is owed.
 - Open step: the sound: buying is stopped since Dec 3, 2026, 2:46 PM MT (addendum 010); only Brandon's words lift it; no call is open. `sound_builder` gets other work.
 - Open step: the log owed since `84a1c36`: the manager's mails of Dec 3, 12:20 to 1:42 AM MT; Phase 2's statuses, briefs and reports in short lines.
 - Open step: two kit indexes not yet read by the lead (`kit/01-BRIEF.md`, `kit/09-QA-GAUNTLET.md`), each before the brief that rests on it.
@@ -652,14 +652,14 @@ Every agent goes here when it starts (AGENTS.md, Working rules). Each works on a
 
 | Agent | Started | Limit | Branch | Work | State |
 | --- | --- | --- | --- | --- | --- |
-| `engine_builder` | Dec 2, 2026, 6:08 PM MT | 10:03 PM MT, Dec 3 | `agent/core` | The four on `agent/core-grade` `db894b4` since 9:19 PM MT; `main` into it after batch 15; the two hands files | working; the mend `3ef2c45` in batch 15 |
+| `engine_builder` | Dec 2, 2026, 6:08 PM MT | 10:03 PM MT, Dec 3 | `agent/core` | The four on `agent/core-grade` `db894b4` since 9:19 PM MT; `main` into it after batch 15; the two hands files | working |
 | `walk_builder` | Dec 2, 2026, 9:07 PM MT | 10:03 PM MT, Dec 3 | `agent/walk` | Addendum 013: check 53 (the four) on `9e8fe3f`, points (4) and (6) built; (5), (7), the corners, the head low | working; the glide's set `dc9c902`: four green |
-| `tools_builder` | Dec 2, 2026, 6:08 PM MT | 10:03 PM MT, Dec 3 | `agent/tools` | Batch 15 (`agent/tools-batch15` `812d929`): the five lines since 9:15 PM MT | working; the gate: 17 of 19 |
+| `tools_builder` | Dec 2, 2026, 6:08 PM MT | 10:03 PM MT, Dec 3 | `agent/tools` | Batch 15 (`agent/tools-batch15` `812d929`): the five lines since 9:15 PM MT | working |
 | `sound_builder` | Dec 2, 2026, 11:54 PM MT | none | `agent/sound` | The one buyer of sound: row 1's 60 takes are bought | stopped: no call of any kind, none open; `73b0ca1` on `main` |
 | `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | 10:03 PM MT, Dec 3 | `agent/scenes-near` | The four on `8d74cdd`; the stubs' fifth run (`agent/scenes-near-stubs` `fee105b`); the dome's first picture | working; `2b86e19` for batch 16, two lines STATED |
 | `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | 10:03 PM MT, Dec 3 | `agent/scenes-far` | The hall of roots, take 15: the four on `9ea4108` since 9:15 PM MT; the page trial's grey gaps | working; `b70d08a` in batch 15 |
 | `hands_builder` | Dec 3, 2026, 2:35 AM MT | 10:03 PM MT, Dec 3 | `agent/hands`; bake `agent/hands-bake` | The blade's take; then veins, and the thumb wrapped round the grip | working; `bb26ad0` (takes 22 to 24): four green, for batch 16 |
-| `creatures_builder` | Dec 3, 2026, 2:35 AM MT | 10:03 PM MT, Dec 3 | `agent/creatures` | The alligator's new body (`agent/creatures-bake` `d1c1a352`): its hand-in with the four; then the head's lids and scales | working; `872fedd1` (the giving way): four green, for batch 16 |
+| `creatures_builder` | Dec 3, 2026, 2:35 AM MT | 11:32 PM MT, Dec 3 | `agent/creatures` | The alligator's new body (`agent/creatures-bake` `d1c1a352`): its hand-in with the four; then the head's lids and scales | working; `872fedd1` (the giving way): four green, for batch 16 |
 | `perform_builder` | Dec 3, 2026, 3:45 AM MT | 10:03 PM MT, Dec 3 | `agent/perform` | The four on its head `d049e65` to about 9:38 PM MT; the hands' touch rows for `hands_builder` | working; `2b5c847`: four green, for batch 16 |
 | `look_builder` | Dec 3, 2026, 7:46 AM MT | 10:03 PM MT, Dec 3 | `agent/look` | Quality team: the stone's wet gloss; the four alone on it (`b7a4229e` red: runs beside it); the dome's sampler | working; `07fdb5c4`: four green, for batch 16 |
 | `hero_builder` | Dec 3, 2026, 8:18 AM MT | 10:03 PM MT, Dec 3 | `agent/hero` | Quality team: v75's frame on look's newest head; v76, the fern at the cheek lower; roots fewer and thicker | working; `76696fda` (v75): four green, for batch 16 |
@@ -1281,6 +1281,7 @@ none
 - Dec 3, 2026, 9:29 PM MT: for batch 16, the four green, each alone (MEASURED by their builders): `agent/look` `07fdb5c4`, `agent/perform` `2b5c847`, `agent/hands` `bb26ad0`, `agent/hero` `76696fda`. `agent/scenes-near` `2b86e19`: two of its lines STATED; `8d74cdd` runs.
 - Dec 3, 2026, 9:29 PM MT: the manager, 9:24 PM MT (Calls by the manager): `LOOK` goes first for the roof tree's fork, the first split at y 6.85 to 7.0; built with the tree's next take.
 - Dec 3, 2026, 9:29 PM MT: seventeen pictures go with the status, each opened first (Latest pictures). Named from them: grey gaps in the hall's page trial, the alligator's head in large plates, the head's roots an even net.
+- Dec 3, 2026, 9:35 PM MT: compaction, the hundred-and-twenty-first. The check of the approved pictures passed, 26 of 26. Before this reading, a fault: note n2095 and status s2030 with seventeen files, sent 9:34 PM MT under guard 120.
 
 ## From planning (Dec 1, 2026)
 
