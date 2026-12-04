@@ -188,8 +188,9 @@ export class Performer {
   /** The thing both of his hands carry, and the tick from which they have carried it without a break; null while they carry none together. Kept at every tick. */
   holding: { id: string; from: number } | null = null;
 
-  /** The thing that both of his hands carry at this tick (the stone disc, carried before his chest), by its id; null where they carry none together. */
+  /** The thing that both of his hands carry at this tick (the stone disc, carried before his chest), by its id; null where they carry none together, and where the state has no hands at all (a world played without them). */
   carried(): string | null {
+    if (!(HANDS in this.state.slots)) return null;
     const hands = slotOf<HandsSlot>(this.state, HANDS).hands;
     const id = hands[HAND_NAMES[0]].holds;
     return id !== null && HAND_NAMES.every((name) => hands[name].holds === id) ? id : null;
