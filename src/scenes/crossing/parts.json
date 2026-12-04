@@ -135,78 +135,114 @@
       "id": "crossing.trunk-crossing-left",
       "name": "Trunk, crossing left",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/crossing/draw.ts",
-          "src/scenes/standins.ts"
-        ]
+          "public/models/boardwalk/crossing-trunk-crossing-left.glb",
+          "public/models/boardwalk/crossing.models.json",
+          "src/scenes/crossing/draw.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-near-bake",
+          "commit": "8a91e23f",
+          "path": "pipeline/blender/boardwalk/build.py"
+        }
       }
     },
     {
       "id": "crossing.trunk-crossing-right-1",
       "name": "Trunk, crossing right 1",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/crossing/draw.ts",
-          "src/scenes/standins.ts"
-        ]
+          "public/models/boardwalk/crossing-trunk-crossing-right-1.glb",
+          "public/models/boardwalk/crossing.models.json",
+          "src/scenes/crossing/draw.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-near-bake",
+          "commit": "8a91e23f",
+          "path": "pipeline/blender/boardwalk/build.py"
+        }
       }
     },
     {
       "id": "crossing.trunk-crossing-right-2",
       "name": "Trunk, crossing right 2",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/crossing/draw.ts",
-          "src/scenes/standins.ts"
-        ]
+          "public/models/boardwalk/crossing-trunk-crossing-right-2.glb",
+          "public/models/boardwalk/crossing.models.json",
+          "src/scenes/crossing/draw.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-near-bake",
+          "commit": "8a91e23f",
+          "path": "pipeline/blender/boardwalk/build.py"
+        }
       }
     },
     {
       "id": "crossing.trunk-crossing-left-far",
       "name": "Trunk, crossing left far",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/crossing/draw.ts",
-          "src/scenes/standins.ts"
-        ]
+          "public/models/boardwalk/crossing-trunk-crossing-left-far.glb",
+          "public/models/boardwalk/crossing.models.json",
+          "src/scenes/crossing/draw.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-near-bake",
+          "commit": "8a91e23f",
+          "path": "pipeline/blender/boardwalk/build.py"
+        }
       }
     },
     {
       "id": "crossing.trunk-crossing-right-far",
       "name": "Trunk, crossing right far",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/crossing/draw.ts",
-          "src/scenes/standins.ts"
-        ]
+          "public/models/boardwalk/crossing-trunk-crossing-right-far.glb",
+          "public/models/boardwalk/crossing.models.json",
+          "src/scenes/crossing/draw.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-near-bake",
+          "commit": "8a91e23f",
+          "path": "pipeline/blender/boardwalk/build.py"
+        }
       }
     },
     {
       "id": "crossing.trunk-behind-the-platform-left",
       "name": "Trunk behind the platform, left",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/crossing/draw.ts",
-          "src/scenes/standins.ts"
-        ]
+          "public/models/boardwalk/crossing-trunk-behind-the-platform-left.glb",
+          "public/models/boardwalk/crossing.models.json",
+          "src/scenes/crossing/draw.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-near-bake",
+          "commit": "8a91e23f",
+          "path": "pipeline/blender/boardwalk/build.py"
+        }
       }
     },
     {
