@@ -252,10 +252,12 @@ export function modelFaults(bytes: Uint8Array, sha256: string, record: ModelReco
       const plant = name === limits.materials.plant;
       const row = record.meshes.find((m) => m.material === name);
       if (!row) { faults.push(`the record has no mesh of the material "${name}".`); continue; }
-      // the stone and the roots each carry a normal map baked to their own unwrap (the stone's marks, the roots' bark), so each needs tangents; the ferns carry none
-      const need = plant ? ['POSITION', 'NORMAL', 'TEXCOORD_0', 'COLOR_0'] : ['POSITION', 'NORMAL', 'TEXCOORD_0', 'COLOR_0', 'TANGENT'];
+      // the stone and the roots each carry a normal map baked to their own unwrap (the stone's marks, the roots' bark); the ferns carry none.
+      // No mesh carries TANGENT since run head.v89: the page draws a normal sheet from the unwrap and the normal alone (the recipe has the pair of frames that proves it), and its bytes went to the stone
+      const need = ['POSITION', 'NORMAL', 'TEXCOORD_0', 'COLOR_0'];
       const missing = need.filter((k) => prim.attributes[k] === undefined);
       if (missing.length > 0) { faults.push(`the mesh of "${name}" has no ${missing.join(', ')}.`); continue; }
+      if (prim.attributes.TANGENT !== undefined) faults.push(`the mesh of "${name}" carries TANGENT: the page reads none, and the file holds none.`);
       if (!plant && material?.normalTexture === undefined) faults.push(`the mesh of "${name}" has no normal map bound in the file.`);
       const triangles = (json.accessors?.[prim.indices ?? -1]?.count ?? 0) / 3;
       if (triangles !== row.triangles) faults.push(`the mesh of "${name}" has ${triangles} triangles, its record ${row.triangles}.`);
@@ -379,9 +381,12 @@ export function tierFaults(
   keys: { solid: string; file: string; triangles: Record<string, number>; mapSide: Record<string, number> },
   tiers: readonly string[],
   full: string,
+  /** The split of a lighter tier is its own: of the config's triangles for the tier, less its ferns, its roots hold at least `leastShare` (head.json, `lighterRootShare`). */
+  split?: { roots: string; plant: string; leastShare: number },
 ): string[] {
   const faults: string[] = [];
   const count = (r: TierRecord): number => r.meshes.reduce((sum, m) => sum + m.triangles, 0);
+  const of = (r: TierRecord, material: string): number => r.meshes.filter((m) => m.material === material).reduce((sum, m) => sum + m.triangles, 0);
   const files = new Set<string>();
   for (const tier of tiers) {
     const r = table.tiers[tier];
@@ -399,6 +404,10 @@ export function tierFaults(
     if (!(count(r) <= most)) faults.push(`the model of "${tier}" has ${count(r)} triangles, over the config's ${most}.`);
     const heaviest = table.tiers[full];
     if (heaviest && !(count(r) < count(heaviest))) faults.push(`the model of "${tier}" is no lighter than that of "${full}".`);
+    if (split) {
+      const least = Math.round((most - of(r, split.plant)) * split.leastShare);
+      if (!(of(r, split.roots) >= least)) faults.push(`the roots of "${tier}" have ${of(r, split.roots)} triangles, under their share of the tier (${least}).`);
+    }
   }
   for (const tier of Object.keys(table.tiers)) if (!tiers.includes(tier)) faults.push(`the table has a record for "${tier}", which is no tier of the config.`);
   return faults;

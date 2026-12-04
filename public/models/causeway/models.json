@@ -6,20 +6,20 @@
   "rough": {
    "tier": "rough",
    "file": "public/models/causeway/head-wrapped-in-roots.rough.glb",
-   "bytes": 2255872,
-   "sha256": "81093559d1c4e53c084242a2eacc14db1a108fd89b84e592f23c2af39958a154",
+   "bytes": 1910844,
+   "sha256": "be2c3adead3781210f8bf1b4e2596bff26a54c418a7c84eef117b08434f54fdf",
    "layoutSolid": "Near left head (wrapped in roots)",
    "sheetKey": "T-G",
    "meshes": [
     {
      "material": "causeway-head-stone-pitted-with-lichen",
-     "triangles": 11303,
-     "points": 5654
+     "triangles": 10741,
+     "points": 5373
     },
     {
      "material": "pale-root-bark-of-the-temple-tree",
-     "triangles": 7649,
-     "points": 3591
+     "triangles": 8209,
+     "points": 3871
     },
     {
      "material": "fern",
@@ -29,13 +29,13 @@
    ],
    "plantFeet": [
     [
-     0.7339,
-     -0.5647,
+     0.7345,
+     -0.5653,
      0.923
     ],
     [
-     0.8966,
-     -0.1823,
+     0.8967,
+     -0.1824,
      1.378
     ]
    ],
@@ -59,20 +59,20 @@
   "preview": {
    "tier": "preview",
    "file": "public/models/causeway/head-wrapped-in-roots.preview.glb",
-   "bytes": 6175712,
-   "sha256": "407301d6c1f67dedf36ec6a5899e4dba5e1e4e6eca55c6e34b8c9759c514fb4d",
+   "bytes": 5317440,
+   "sha256": "3de5646ce2508e849feb0054480cf859bbbd950a618c447599a704ef8da5ee49",
    "layoutSolid": "Near left head (wrapped in roots)",
    "sheetKey": "T-G",
    "meshes": [
     {
      "material": "causeway-head-stone-pitted-with-lichen",
-     "triangles": 34655,
-     "points": 17330
+     "triangles": 32935,
+     "points": 16470
     },
     {
      "material": "pale-root-bark-of-the-temple-tree",
-     "triangles": 23931,
-     "points": 11731
+     "triangles": 25649,
+     "points": 12590
     },
     {
      "material": "fern",
@@ -82,8 +82,8 @@
    ],
    "plantFeet": [
     [
-     0.7347,
-     -0.5655,
+     0.7349,
+     -0.5657,
      0.923
     ],
     [
@@ -112,20 +112,20 @@
   "film": {
    "tier": "film",
    "file": "public/models/causeway/head-wrapped-in-roots.glb",
-   "bytes": 10358580,
-   "sha256": "1e6ad284f149f537551fff04a19f3d3a62130852f68e790b4b42069b8f445489",
+   "bytes": 10035844,
+   "sha256": "3e2431801a717951ffe5772e6e5d78188103fa16c5cea4a12bcfdb466a4ff602",
    "layoutSolid": "Near left head (wrapped in roots)",
    "sheetKey": "T-G",
    "meshes": [
     {
      "material": "causeway-head-stone-pitted-with-lichen",
-     "triangles": 84034,
-     "points": 42019
+     "triangles": 109810,
+     "points": 54907
     },
     {
      "material": "pale-root-bark-of-the-temple-tree",
-     "triangles": 60781,
-     "points": 30151
+     "triangles": 62782,
+     "points": 31151
     },
     {
      "material": "fern",
@@ -140,8 +140,8 @@
      0.923
     ],
     [
-     0.8977,
-     -0.1827,
+     0.8978,
+     -0.1828,
      1.378
     ]
    ],
@@ -166,13 +166,13 @@
     "floorsSha256": "889e2e082a07e87ca7bda914ab32cf250385991ce817b25e16528ae4667c3cd5",
     "eyePlaces": 10108,
     "eyePlacesLeftOutInsideASolid": 2116,
-    "trianglesBefore": 87499,
-    "unseen": 10309,
-    "thinnedFrom": 4620,
-    "gone": 3465,
+    "trianglesBefore": 113999,
+    "unseen": 12720,
+    "thinnedFrom": 5583,
+    "gone": 4189,
     "turns": 1,
-    "ringKept": 5215,
-    "nearestEyePlaceM": 0.443,
+    "ringKept": 6481,
+    "nearestEyePlaceM": 0.445,
     "seenTrianglesMoved": 0,
     "ringTrianglesMoved": 0,
     "cameIntoSight": 0
