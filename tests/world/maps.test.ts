@@ -165,6 +165,26 @@ describe('the sheets of a dressed model', () => {
     expect(loader.asked).toHaveLength(before);
     expect([stone.map, other.map]).toEqual([null, null]);
     expect(sheets.without).toEqual([{ file: 'models/a-third-unit/', why: NO_TABLE }]);
+    // A unit's smaller set lies in a folder under its table's: it is read by the same table, its sheets lie beside the table, nothing is asked in its own folder and it is not listed.
+    const under = folder + 'a-smaller-set/';
+    const smaller = surface(bark);
+    const deepLoader = memory(table);
+    const deep = new Sheets(deepLoader, numbers, [unitTable, 'public/models/another-unit/models-of-another.json']);
+    const deepFile = `public/${under}a-trunk.glb`;
+    expect(deep.tableNameOf(deepFile)).toBe(tableName);
+    expect(deep.tableFolderOf(deepFile)).toBe(folder);
+    expect(deep.tableFolderOf(file)).toBe(folder);
+    deep.dress(deepFile, smaller);
+    await deep.settled();
+    expect(smaller.map).not.toBeNull();
+    expect(deepLoader.asked.sort()).toEqual([folder + tableName, `${folder}bark.colour.png`].sort());
+    expect(deep.without).toEqual([]);
+    // A table in the smaller set's own folder is the nearer one and wins; a folder beside the table's, or above it, has none.
+    const nearer = new Sheets(memory(table), numbers, [unitTable, `public/${under}its-own.json`]);
+    expect(nearer.tableNameOf(deepFile)).toBe('its-own.json');
+    expect(nearer.tableFolderOf(deepFile)).toBe(under);
+    expect(nearer.tableNameOf(file)).toBe(tableName);
+    expect(deep.tableNameOf('public/models/a-stone.glb')).toBeNull();
     // With no unit's table at all, the same holds for every folder: the look file names no table of its own.
     const alone = new Sheets(loader, numbers);
     expect(alone.tableNameOf(file)).toBeNull();
