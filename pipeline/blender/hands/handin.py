@@ -11,6 +11,9 @@
 #   python3 pipeline/blender/hands/handin.py <folder of the hand's take, or -> <folder of the tools' take, or -> <root of the tree that takes them> <the folder of that tree the site is served from> <branch> <commit>
 # A side given as - is left as the tree has it: its files, its records and its rows of src/hands/model.json stay.
 # Only the files the config names are copied: a thing the config does not name yet stays on its bake branch.
+# The lighter files of the hands, one pair for a tier of the page (hands.build.lighterModels, by the tier's name),
+# are taken from <folder of the hand's take>/<tier>/, where build.py --tier <tier> and mirror.py wrote them, and
+# go in only where each is the same hand as the full file: the same bones, turns and grip, to the last digit.
 import hashlib, json, os, shutil, struct, sys
 
 TOOL_FILES = {'blade': 'machete', 'sheath': 'sheath', 'light': 'lantern'}       # the key of hands.build.toolModels, and the name tools.py gives the thing's file and its row of the record
@@ -84,7 +87,25 @@ def arm_end(path):
     return {'bones': list(ARM_BONES), 'rest': {name: r6(rest[name]) for name in ARM_BONES},
             'end': [r6(best[k][1]) for k in sorted(best)] + [r6([mid[0], mid[1], far])], 'lengthM': round(far, 6)}
 
-def hand_in(hand, root, under, models, branch, commit, was):
+LIGHTER_SAME = ('unit', 'side', 'bones', 'poses', 'turns', 'rest', 'grip')     # what the record of a lighter file must hold exactly as the full file's record does
+
+def lighter_in(hand, under, lighter):
+    """The lighter files of the two hands for each tier the config names: copied to where the config names them, each
+    only if it is the same hand as the full file (its bones, the turns of every bone open, shut and at rest, and the
+    grip, as build.py wrote them beside each file) with fewer triangles."""
+    out = {}
+    for tier, models in lighter.items():
+        folder = os.path.join(hand, tier); rows = {}
+        for side, key in (('right', 'handRight'), ('left', 'handLeft')):
+            full = json.load(open(os.path.join(hand, 'hand-%s.nodes.json' % side))); light = json.load(open(os.path.join(folder, 'hand-%s.nodes.json' % side)))
+            differ = [k for k in LIGHTER_SAME if full[k] != light[k]]
+            if differ: raise SystemExit('%s: the %s hand of the tier %s is not the full file\'s hand: %s differ' % (folder, side, tier, differ))
+            if not light['triangles'] < full['triangles']: raise SystemExit('%s: the %s hand of the tier %s has %d triangles, the full file %d: it is no lighter' % (folder, side, tier, light['triangles'], full['triangles']))
+            rows[key] = dict(put(os.path.join(folder, 'hand-%s.glb' % side), os.path.join(under, models[key])), vertices=light['vertices'], triangles=light['triangles'])
+        out[tier] = rows
+    return out
+
+def hand_in(hand, root, under, models, lighter, branch, commit, was):
     made = {'handRight': os.path.join(hand, 'hand-right.glb'), 'handLeft': os.path.join(hand, 'hand-left.glb')}
     files = {key: put(src, os.path.join(under, models[key])) for key, src in made.items() if key in models}
     r6 = lambda v: [round(float(x), 6) for x in v]
@@ -101,10 +122,12 @@ def hand_in(hand, root, under, models, branch, commit, was):
             'armNote': 'In the frame of the file: the far end of the forearm, as the points of the skin round it and its middle last; the two bones that carry it, the second hanging from the first, both turning about the wrist; and the turn of each at rest, as [x, y, z, w] in its parent\'s frame. The rig says from these where the end of the arm stands at a tick, and tests/hands holds it outside the walker\'s view.',
             'hands': hands}
     dump(skin, os.path.join(root, 'src', 'hands', 'skin.json'))
+    lighter_files = lighter_in(hand, under, lighter)
     return {'note': NOTE, 'branch': branch, 'commit': commit, 'scripts': SCRIPTS,
-            'commands': ['<blender 4.5.17> -b --python pipeline/blender/hands/build.py -- --out <take>/model', 'python3 pipeline/blender/hands/mirror.py <take>/model',
-                         'python3 pipeline/blender/hands/handin.py <take>/model - <root> <served folder> <branch> <commit>'],
-            'files': files,
+            'commands': ['<blender 4.5.17> -b --python pipeline/blender/hands/build.py -- --out <take>/model', 'python3 pipeline/blender/hands/mirror.py <take>/model']
+                        + [c for tier in lighter_files for c in ('<blender 4.5.17> -b --python pipeline/blender/hands/build.py -- --out <take>/model/%s --tier %s' % (tier, tier), 'python3 pipeline/blender/hands/mirror.py <take>/model/%s' % tier)]
+                        + ['python3 pipeline/blender/hands/handin.py <take>/model - <root> <served folder> <branch> <commit>'],
+            'files': files, 'lighter': lighter_files,
             'hand': {k: right[k] for k in ('vertices', 'triangles', 'boxM', 'handBoxM', 'masks')}, 'bones': [b['name'] for b in right['bones']],
             'tools': was.get('tools', {})}
 
@@ -153,11 +176,11 @@ def main(hand, tools, root, served, branch, commit):
     hand = None if hand == '-' else hand; tools = None if tools == '-' else tools
     config = json.load(open(os.path.join(root, 'config', 'showcase.json'))); under = os.path.join(root, served)
     path = os.path.join(root, 'src', 'hands', 'model.json'); was = json.load(open(path)) if os.path.exists(path) else {}
-    record = hand_in(hand, root, under, config['hands']['build']['models'], branch, commit, was) if hand else was
+    record = hand_in(hand, root, under, config['hands']['build']['models'], config['hands']['build'].get('lighterModels', {}), branch, commit, was) if hand else was
     if not record: raise SystemExit('no record of the hands stands at %s, and no take of the hand was given' % path)
     record['note'] = NOTE
     if tools: record['tools'] = tools_in(tools, root, under, served, config, branch, commit)
     dump(record, path)
-    print('HANDIN', json.dumps({'files': record['files'], 'tools': {k: record['tools'].get(k) for k in ('files', 'sheets', 'table')} if record.get('tools') else {}}))
+    print('HANDIN', json.dumps({'files': record['files'], 'lighter': record.get('lighter', {}), 'tools': {k: record['tools'].get(k) for k in ('files', 'sheets', 'table')} if record.get('tools') else {}}))
 
 main(*sys.argv[1:7])

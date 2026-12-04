@@ -292,7 +292,8 @@ def masks(hand, crease):
 
 def thin(hand):
     """Folds away the triangles that carry the least shape, down to the share proportions.json names; the masks go with their points."""
-    keep = float(flag('keep', P['skin'].get('keep01', 1.0)))
+    tier = flag('tier')            # the lighter file of a tier of the page: the same hand with the share of triangles proportions.json names for it
+    keep = float(flag('keep', P['skin']['lighter'][tier]['keep01'] if tier else P['skin'].get('keep01', 1.0)))
     if keep >= 1.0: return
     bpy.ops.object.select_all(action='DESELECT'); hand.select_set(True); bpy.context.view_layer.objects.active = hand
     d = hand.modifiers.new('fewer', 'DECIMATE'); d.decimate_type = 'COLLAPSE'; d.ratio = keep

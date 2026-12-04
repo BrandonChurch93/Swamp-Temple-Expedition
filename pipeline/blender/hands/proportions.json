@@ -17,7 +17,13 @@
   "around": 28,
   "step": 0.016,
   "keep01": 0.2,
-  "keepNote": "The share of the skin's triangles the model file keeps: the skin is drawn fine, the relief is pressed in, and then the triangles that carry the least shape are folded away, so that two hands at every tick cost the drawer less."
+  "keepNote": "The share of the skin's triangles the model file keeps: the skin is drawn fine, the relief is pressed in, and then the triangles that carry the least shape are folded away, so that two hands at every tick cost the drawer less.",
+  "lighter": {
+   "rough": {
+    "keep01": 0.02
+   }
+  },
+  "lighterNote": "The same hand as a lighter file for a tier of the page, by the tier's name (the lead's ruling of Dec 3, 2026, 5:38 PM MT, note n1740, point 7): build.py --tier <name> folds the same skin down to this share of its triangles in place of keep01 and changes nothing else, so the bones, their turns open and shut and the grip are the full file's own (handin.py stops where they are not). A tier not named here is drawn from the full file. The build's starting number, set so that a page that is drawn by the processor alone draws the two hands at a tenth of the full file's triangles."
  },
  "palm": {
   "end": 0.578,
