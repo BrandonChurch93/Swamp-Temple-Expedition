@@ -1894,6 +1894,85 @@ describe('the world on the page', () => {
     expect(sheetOf(missing.frames[1].rgb, bare.frames[1].rgb).most).toBe('red');
   });
 
+  test('built models are drawn in the order of the list, whichever file was read first: two sheets that lie in one plane give the same frame with the first file held back and with the second, and the later of the list shows', async () => {
+    const { sheetGlb } = await import('./small-world/glb.mjs');
+    const { PUBLIC_DIR, MODEL_ENDING } = await import('../../src/core/models.ts');
+    const { MODEL_WORD } = await import('./small-world/small-world.ts');
+    const folder = 'models-of-the-tests';
+    mkdirSync(join(dirs.light, folder), { recursive: true });
+    // Two files of one sheet, told apart by their colour, handed in at one place: the first of the list warm, the second blue.
+    const sheets = { first: [0.9, 0.5, 0.1], second: [0.1, 0.3, 0.9] };
+    for (const [name, colour] of Object.entries(sheets)) writeFileSync(join(dirs.light, folder, `order-${name}${MODEL_ENDING}`), sheetGlb({ colour, normal: [0, 0, 1] }));
+    const file = (name) => `${PUBLIC_DIR}/${folder}/order-${name}${MODEL_ENDING}`;
+    const [far, dome] = CONFIG.look.lightGroups;
+    const query = { mode: 'capture', tier: 'rough', scene: 'world', [MODEL_WORD.key]: file('first'), [MODEL_WORD.also]: file('second'), [MODEL_WORD.far]: far, [MODEL_WORD.dome]: dome };
+    // Runs in the page before its own code: the file whose name ends as told is asked of the site only after the
+    // other model's file has come in and has had time to be read through. The page keeps the order they came in.
+    const holdBack = (held, ending, waitMs) => {
+      const ask = window.fetch.bind(window);
+      const came = [];
+      let otherIsIn = () => {};
+      const other = new Promise((done) => { otherIsIn = done; });
+      window.modelsCame = came;
+      window.fetch = async (what, ...more) => {
+        const address = String(typeof what === 'string' ? what : what.url ?? what);
+        if (!address.endsWith(ending)) return ask(what, ...more);
+        if (address.endsWith(held)) {
+          await other;
+          await new Promise((done) => setTimeout(done, waitMs));
+        }
+        const answer = await ask(what, ...more);
+        came.push(address.slice(address.lastIndexOf('/') + 1));
+        if (!address.endsWith(held)) otherIsIn();
+        return answer;
+      };
+    };
+    const view = Object.keys(CONFIG.views)[0];
+    const drawn = async (held) => {
+      const init = held === null ? undefined : `(${holdBack.toString()})(${JSON.stringify(`order-${held}${MODEL_ENDING}`)}, ${JSON.stringify(MODEL_ENDING)}, 400)`;
+      const { page, said } = await openAt(query, init, SIZE, 'light');
+      const got = await page.evaluate(async ({ view, size }) => {
+        await window.showcase.ready;
+        window.showcase.setFormat(size);
+        await window.showcase.still(view);
+        return { base64: window.showcase.pixels().base64, scene: window.showcase.info().scene, came: window.modelsCame ?? null };
+      }, { view, size: SIZE });
+      return { ...got, rgb: Buffer.from(got.base64, 'base64'), said };
+    };
+    const { page: barePage } = await worldPage({});
+    const bare = Buffer.from(await barePage.evaluate(async (view) => {
+      await window.showcase.still(view);
+      return window.showcase.pixels().base64;
+    }, view), 'base64');
+    // The largest of the three channels over the pixels the models change: which sheet shows.
+    const sheetOf = (rgb) => {
+      const sum = [0, 0, 0];
+      let count = 0;
+      for (let i = 0; i < rgb.length; i += 3) {
+        if (rgb[i] === bare[i] && rgb[i + 1] === bare[i + 1] && rgb[i + 2] === bare[i + 2]) continue;
+        count += 1;
+        for (let c = 0; c < 3; c += 1) sum[c] += rgb[i + c];
+      }
+      return { count, most: count === 0 ? null : ['red', 'green', 'blue'][sum.indexOf(Math.max(...sum))] };
+    };
+    const firstLate = await drawn('first');
+    const secondLate = await drawn('second');
+    const free = await drawn(null);
+    // The holding back held: the files came in the two orders.
+    expect(firstLate.came).toEqual([`order-second${MODEL_ENDING}`, `order-first${MODEL_ENDING}`]);
+    expect(secondLate.came).toEqual([`order-first${MODEL_ENDING}`, `order-second${MODEL_ENDING}`]);
+    for (const one of [firstLate, secondLate, free]) {
+      expect(one.scene.modelsDrawn).toMatchObject({ named: 2, drawn: 2, loading: 0, failed: [] });
+      expect(one.said.filter((line) => !line.includes('silent-world'))).toEqual([]);
+    }
+    // The second of the list is drawn later and shows, whichever file came first; and the frames are the same bytes.
+    expect(sheetOf(firstLate.rgb), 'with the first file held back').toMatchObject({ most: 'blue' });
+    expect(sheetOf(secondLate.rgb), 'with the second file held back').toMatchObject({ most: 'blue' });
+    expect(sheetOf(firstLate.rgb).count).toBeGreaterThan(100);
+    expect(firstLate.rgb.equals(secondLate.rgb), 'the frame with the first file held back is the frame with the second held back').toBe(true);
+    expect(free.rgb.equals(secondLate.rgb), 'the frame with the files left free is the same frame').toBe(true);
+  });
+
   test('the look is told the tier by its name before every frame: the page\'s tier with its count of samples, and the same name with one sample where a diagnostic view is drawn, so that a number kept by tier is never found by the count', async () => {
     const { LOOK_WORD, LOOK_SEEN } = await import('./small-world/small-look.ts');
     const tiers = Object.keys(CONFIG.tiers).filter((name) => typeof CONFIG.tiers[name] === 'object');
@@ -2197,6 +2276,11 @@ describe('the page in the headset emulator', () => {
       await waitOnPage(page, (n) => window.showcase.info().world.device.frames >= n + 2, from);
     };
     const far = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+    const less = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+    // The head read from the rig's point: where the world's start has the walker on a floor that moves (a boat that
+    // glides in), the floor carries the rig and the head with it from tick to tick, and the head's own move is what
+    // is left of it over the rig.
+    const over = (s) => less(s.walker.head.p, s.walker.rig.p);
     await page.evaluate(() => {
       window.emulator.primaryInputMode = 'controller';
       window.emulator.position.set(0, 1.6, 0);
@@ -2204,10 +2288,15 @@ describe('the page in the headset emulator', () => {
     expect(await page.evaluate(() => window.showcase.enterHeadset())).toMatchObject({ inSession: true });
     await seen();
     await step(1);
+    const before = await state();
+    await step(1);
     const entered = await state();
+    // What the world carried the rig in a tick with the head still: nothing on a floor that lies still.
+    const carried = less(entered.walker.rig.p, before.walker.rig.p);
     expect(entered.walker.grip.main).toBe(false);
     // The head is 1.6 m over the rig's point on the floor, wherever the world's start has the rig.
-    expect(entered.walker.head.p[1] - entered.walker.rig.p[1]).toBeCloseTo(1.6, 5);
+    expect(over(entered)[1]).toBeCloseTo(1.6, 5);
+    expect(far(over(entered), over(before))).toBeCloseTo(0, 5);
     // The head goes 0.4 m down, and the head in the world with it. It goes to no side here: a step of the head to a
     // side is a step of the body, which the walk lets onto a floor only (src/walk/state.ts), and the world as it ships
     // has a floor only once a folder hands one in. The step to a side is played in the run on the small world, above.
@@ -2218,9 +2307,13 @@ describe('the page in the headset emulator', () => {
     await seen();
     await step(1);
     const moved = await state();
-    expect(far(moved.walker.head.p, entered.walker.head.p)).toBeCloseTo(0.4, 5);
-    expect(entered.walker.head.p[1] - moved.walker.head.p[1]).toBeCloseTo(0.4, 5);
-    expect(moved.walker.rig.p).toEqual(entered.walker.rig.p);
+    expect(far(over(moved), over(entered))).toBeCloseTo(0.4, 5);
+    expect(over(entered)[1] - over(moved)[1]).toBeCloseTo(0.4, 5);
+    // The head's move moves no rig: the rig goes on as the world carried it the tick before, to under a millimetre
+    // (a floor that slows or gathers way changes its step a little from tick to tick), and stays where it was on a
+    // floor that lies still.
+    expect(far(less(moved.walker.rig.p, entered.walker.rig.p), carried)).toBeLessThan(0.001);
+    if (far(carried, [0, 0, 0]) === 0) expect(moved.walker.rig.p).toEqual(entered.walker.rig.p);
     expect(moved.walker.grip.main).toBe(true);
     expect(moved.walker.grip.other).toBe(false);
     const info = await page.evaluate(() => window.showcase.info());
@@ -2325,6 +2418,40 @@ describe('the page in the headset emulator', () => {
       expect(eye.drawn).toBeGreaterThan(plain.eyes[i].drawn);
       expect(eye.mark).not.toBe(plain.eyes[i].mark);
     });
+  });
+
+  test('an emulator run: the call that turns the floating words off and on holds in the session too: each eye with the call off is the eye of the page opened without them, and on again the eye it was', async () => {
+    const size = CONFIG.formats.preview;
+    const eyesOf = async (query, calls) => {
+      const { page, said } = await openAt({ mode: 'capture', tier: 'rough', scene: 'world', device: 'headset', reading: 1, ...query }, EMULATOR, size, 'light');
+      await page.evaluate((eyeHeightM) => {
+        window.emulator.stereoEnabled = true;
+        window.emulator.primaryInputMode = 'controller';
+        window.emulator.position.set(0, eyeHeightM, 0);
+      }, CONFIG.walk.eyeHeightM);
+      await page.evaluate(() => window.showcase.enterHeadset());
+      const seen = [];
+      const marks = async () => (await page.evaluate(() => window.showcase.headsetEyes())).eyes.map((eye) => ({ mark: eye.mark, drawn: eye.drawn }));
+      seen.push(await marks());
+      for (const on of calls) {
+        expect(await page.evaluate((to) => window.showcase.setWords(to), on)).toEqual({ words: on });
+        seen.push(await marks());
+      }
+      expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
+      await done(page);
+      return seen;
+    };
+    const [shown, off, onAgain] = await eyesOf({}, [false, true]);
+    const [hidden, on] = await eyesOf({ [WORDS_WORD]: WORDS_OFF }, [true]);
+    expect(shown.length).toBe(2);
+    // The lines of the reading test are in each eye of the page opened with the words, or the test would tell nothing.
+    shown.forEach((eye, i) => {
+      expect(eye.mark).not.toBe(hidden[i].mark);
+      expect(eye.drawn).toBeGreaterThan(hidden[i].drawn);
+    });
+    expect(off).toEqual(hidden);
+    expect(onAgain).toEqual(shown);
+    expect(on).toEqual(shown);
   });
 
   test('an emulator run: the greys of the stand-ins in a session are the flat view\'s, within one step of 255: the drawer applies the flat view\'s curve and the display\'s transfer itself where no last pass runs', async () => {

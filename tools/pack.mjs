@@ -13,7 +13,7 @@ import { makeRecord, sha256Of, sha256OfFile, writeJson } from './lib/record.mjs'
 import { pngSize } from './lib/png.mjs';
 import { coveringCrops, cropOf, placeInWords } from './lib/picture-core.mjs';
 import { picturesSettings, readPicture, writePicture } from './lib/picture-run.mjs';
-import { packFolder, packNames } from './lib/judge-core.mjs';
+import { packFolder, packNames, recordsBeside, stillViewOf } from './lib/judge-core.mjs';
 
 export function runPack(config, { unit, round, files }) {
   const settings = picturesSettings(config);
@@ -27,6 +27,12 @@ export function runPack(config, { unit, round, files }) {
   const key = [];
   for (const { source, name: neutral } of packNames(files)) {
     const isPng = /\.png$/i.test(source);
+    // A working still is packed like any other; the private key says beside its source that it is one and at which
+    // tick (the lead's ruling of Dec 3, 2026, 7:19 PM MT). Nothing of it reaches the pack.
+    const beside = recordsBeside(source).find((f) => existsSync(rootPath(f)));
+    let view = null;
+    if (beside) { try { view = stillViewOf(JSON.parse(readFileSync(rootPath(beside), 'utf8'))); } catch { view = null; } }
+    const working = view && view.working ? { working: `a working still, at tick ${view.tick ?? view.tickAsked}` } : {};
     const size = isPng ? pngSize(readFileSync(rootPath(source)).subarray(0, 33)) : null;
     if (isPng && !size) throw new Error(`${source} is not a PNG this tool can read`);
     if (size && (size.width > most || size.height > most)) {
@@ -35,11 +41,11 @@ export function runPack(config, { unit, round, files }) {
       coveringCrops(picture, most).forEach((rect, i) => {
         const cropName = neutral.replace(/\.png$/i, `-crop-${String(i + 1).padStart(2, '0')}.png`);
         const png = writePicture(join(folder, cropName), cropOf(picture, rect));
-        key.push({ name: cropName, source, crop: rect, where: placeInWords(rect, picture), sha256: sha256Of(png), size: `${rect.width}x${rect.height}` });
+        key.push({ name: cropName, source, ...working, crop: rect, where: placeInWords(rect, picture), sha256: sha256Of(png), size: `${rect.width}x${rect.height}` });
       });
     } else {
       copyFileSync(rootPath(source), rootPath(folder, neutral));
-      key.push({ name: neutral, source, crop: null, where: null, sha256: sha256OfFile(rootPath(source)), size: size ? `${size.width}x${size.height}` : null, bytes: statSync(rootPath(source)).size });
+      key.push({ name: neutral, source, ...working, crop: null, where: null, sha256: sha256OfFile(rootPath(source)), size: size ? `${size.width}x${size.height}` : null, bytes: statSync(rootPath(source)).size });
     }
   }
   const keyFile = join(settings.folders.packKeys, `${name}.json`);

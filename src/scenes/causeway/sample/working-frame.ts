@@ -34,6 +34,24 @@ export function nearestOnPath(path: readonly { p: number[] }[], x: number, z: nu
   return best;
 }
 
+/**
+ * Which of the four sides of a block the path passes, in degrees round the block's own upright, counted in
+ * the block's own space as the bake counts round the head: 0 its front (its own +z), a quarter turn its own
+ * +x, and on. The block is turned as the layout turns it. The bake thins the side turned away from this
+ * one first, so its data file's number is held to this by a test.
+ */
+export function sideThePathPasses(solid: { centre: number[]; turn_y_deg?: number }, path: readonly { p: number[] }[]): number {
+  const on = nearestOnPath(path, solid.centre[0], solid.centre[2]);
+  const [dx, dz] = [on[0] - solid.centre[0], on[2] - solid.centre[2]];
+  if (dx === 0 && dz === 0) throw new Error('The path runs through the middle of the block: it passes no side of it.');
+  const turn = ((solid.turn_y_deg ?? 0) * Math.PI) / 180;
+  const [mx, mz] = [dx * Math.cos(turn) - dz * Math.sin(turn), dx * Math.sin(turn) + dz * Math.cos(turn)];
+  const quarter = Math.PI / 2;
+  const sides = (2 * Math.PI) / quarter;
+  const side = ((Math.round(Math.atan2(mx, mz) / quarter) % sides) + sides) % sides;
+  return (side * quarter * 180) / Math.PI;
+}
+
 /** The height of a view in degrees that is `wideDeg` wide in a frame of the shape `width` to `height`. */
 export function heightOfView(wideDeg: number, width: number, height: number): number {
   if (!(wideDeg > 0 && wideDeg < 180 && width > 0 && height > 0)) throw new Error('A view needs a width in degrees between 0 and 180 and a frame with a width and a height.');
