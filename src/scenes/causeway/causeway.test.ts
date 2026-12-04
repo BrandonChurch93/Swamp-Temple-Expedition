@@ -11,7 +11,7 @@ import { standInOf } from '../standins.ts';
 import { makeState } from '../../walk/state.ts';
 import { actsIn, bladeHand, cutFaults, drawn, fallTicks, farFrom, lastStateOf, layoutFaults, partsFaults, pathFaults, pathOf, ROOT, SEED, sources, stateIn, swing, tableBefore, walkTo, wayStates, world } from '../../../tests/scenes/checks.ts';
 import type { TickEvent } from '../../walk/contract.ts';
-import { builtHeads, fallenHeadSolids, filesFaults, otherHeadSolids, sampleHeadSolid } from './sample/head.ts';
+import { builtHeads, fallenHeadSolids, filesFaults, otherHeadSolids, plinthSolids, sampleHeadSolid } from './sample/head.ts';
 import { UNIT, type CausewaySlot } from './system.ts';
 
 const vinesOf = (slot: unknown) => (slot as CausewaySlot).vines;
@@ -21,16 +21,16 @@ describe('the causeway', () => {
     const list = drawn(UNIT, makeState(world, SEED, UNIT));
     const models = list.filter((thing): thing is BuiltModel => thing.is === 'model');
     const heads = builtHeads(sources);
-    const solids = [sampleHeadSolid(sources), ...otherHeadSolids(sources), ...fallenHeadSolids(sources)];
+    const solids = [sampleHeadSolid(sources), ...otherHeadSolids(sources), ...plinthSolids(sources), ...fallenHeadSolids(sources)];
     // The built models are the heads as hero_builder's folder hands them in with no tier named (the sample head, and
-    // the other upright heads as variants of it: the lead's note n2500, Dec 4, 2026, point 2): the drawer takes the
+    // the other upright heads as variants of it, the plinths under them and the fallen heads: the lead's note n2500, Dec 4, 2026, points 2 and 3): the drawer takes the
     // file of the page's tier from each one's list.
     expect(models).toEqual(heads);
     expect(heads.length).toBe(solids.length);
     for (const model of models) expect(filesFaults(model, sources), model.part).toEqual([]);
     expect(list.filter((thing) => thing.is !== 'model' && thing.is !== 'standin')).toEqual([]);
     expect(standInsOf(list).filter((s) => heads.some((head) => head.part === s.part))).toEqual([]);
-    // Each is held to its solid in ./sample/head.test.ts, ./sample/others.test.ts and ./sample/fallen.test.ts. Here the layout's own stand-in
+    // Each is held to its solid in ./sample/head.test.ts, ./sample/others.test.ts, ./sample/plinth.test.ts and ./sample/fallen.test.ts. Here the layout's own stand-in
     // of each head takes the model's place, so that the one check of the layout reads the whole area.
     const stood = solids.map((solid) => standInOf(UNIT, solid));
     expect(layoutFaults(UNIT, [...standInsOf(list), ...stood])).toEqual([]);
