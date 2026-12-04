@@ -1228,6 +1228,7 @@ none
 - Dec 3, 2026, 7:06 PM MT: notes n1845 to five builders, n1850 to two, n1900 to one. `walk_tester`: `2d28caf` green. Ruled: the keys `tools.parts.endedMark` and `units.roots.build.models` (Decisions made by the Builder). The manager was mailed, 6:55 PM MT (`8fe4aa7c`).
 - Dec 3, 2026, 7:06 PM MT: the glide's pair is not green (`perform_builder`, MEASURED): six reds in the hands' and the engine's tests; it stays for batch 15. Nine pictures go with the status, each opened first (Latest pictures).
 - Dec 3, 2026, 7:06 PM MT: the mark `ended` is built (`tools_builder`, `68b34b0`, tests of the tools 439 passed, MEASURED by it), for batch 15. `scenes_far_builder`'s `5c521a1`: its own folders green; three reds are 012's, mended in batch 14.
+- Dec 3, 2026, 7:16 PM MT: compaction, the hundred-and-eighth. The check of the approved pictures passed, 26 of 26. Note n1920, five logged mails, three opened pictures follow its summary, under guard 107: made before it, by that number.
 
 ## From planning (Dec 1, 2026)
 
