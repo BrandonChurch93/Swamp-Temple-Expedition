@@ -20,6 +20,7 @@ import { MAIN_HAND_SIDE, OTHER_HAND_SIDE } from '../../src/capture/hand-side.ts'
 import { HANDS, buildOf } from '../../src/hands/numbers.ts';
 import { apart, bodyOf, gripPoint, ridePoint } from '../../src/hands/places.ts';
 import { Walk, inRig } from '../../src/hands/testing.ts';
+import { glideTicks } from './glide.mjs';
 
 const config = readConfig();
 const dir = rootPath('out', 'work', 'test-hands', 'dist');
@@ -113,16 +114,18 @@ describe('the hands on the built page', () => {
     const drawnAt = (tick) => page.evaluate(async (frame) => { await window.showcase.frame(frame); return window.showcase.state(); }, frameOf(tick));
     const placeOf = (state, tool) => state.walker.table.tools[tool.id];
 
-    // The walker walks ahead from the boat until the table has him where the tools are found.
-    const walk = { tick: 0, move: { forward: 1 } };
+    // The walker stands in the boat until it lies at the dock (from tick 0 where no glide is built), then walks
+    // ahead from it until the table has him where the tools are found.
+    const start = tickOf(frameOf(glideTicks(config)));
+    const walk = { tick: start, move: { forward: 1 } };
     const loaded = await load([walk]);
     expect(loaded.presetBuilt).toBe(true);
     const foundIn = tools[0].foundIn;
     for (const tool of tools) expect(tool.foundIn).toBe(foundIn);
-    let state = await at(0);
+    let state = await at(start);
     expect(state.walker.table.at).not.toBe(foundIn);
     for (const tool of tools) expect(placeOf(state, tool)).toBe('found');
-    const bound = config.clock.tickHz * config.messages.returnSeconds;
+    const bound = start + config.clock.tickHz * config.messages.returnSeconds;
     while (state.walker.table.at !== foundIn && state.tick < bound) state = await at(state.tick + 1);
     expect(state.walker.table.at).toBe(foundIn);
 
@@ -208,11 +211,13 @@ describe('the hands on the built page', () => {
 
     await fresh(middle[0], middle[1]);
 
-    // W walks ahead from the boat until the table has the walker where the tools are found.
+    // He stands in the boat until it lies at the dock; then W walks ahead from it until the table has the walker
+    // where the tools are found.
     const foundIn = tools[0].foundIn;
+    if (glideTicks(config) > 0) await step(glideTicks(config));
     let s = await state();
     expect(s.walker.table.at).not.toBe(foundIn);
-    const bound = config.clock.tickHz * config.messages.returnSeconds;
+    const bound = glideTicks(config) + config.clock.tickHz * config.messages.returnSeconds;
     await page.keyboard.down('KeyW');
     s = await stepUntilAt(page, foundIn, bound);
     await page.keyboard.up('KeyW');
@@ -372,11 +377,13 @@ describe('the hands on the built page', () => {
     expect((await device()).used).toBe(true);
     for (const tool of tools) expect(placeOf(s, tool)).toBe('found');
 
-    // The stick of the other hand, pushed away, walks ahead from the boat until the table has the walker where the tools are found.
+    // He stands in the boat until it lies at the dock; then the stick of the other hand, pushed away, walks ahead
+    // from it until the table has the walker where the tools are found.
+    if (glideTicks(config) > 0) { await step(glideTicks(config)); s = await state(); }
     const stick = (side, x, y) => page.evaluate(([c, ax, ay]) => window.emulator.controllers[c].updateAxes('thumbstick', ax, ay), [side, x, y]);
     const foundIn = tools[0].foundIn;
     expect(s.walker.table.at).not.toBe(foundIn);
-    const bound = config.clock.tickHz * config.messages.returnSeconds;
+    const bound = glideTicks(config) + config.clock.tickHz * config.messages.returnSeconds;
     await stick(sideOfHand('other'), 0, -1);
     await seen();
     s = await stepUntilAt(page, foundIn, bound);

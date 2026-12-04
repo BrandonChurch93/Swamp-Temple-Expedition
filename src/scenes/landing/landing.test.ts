@@ -1,6 +1,6 @@
-// The landing (src/scenes/landing/): what it draws against world/layout.json, its floors from the boat to the
-// first run, the machete and the lantern at every state of the table (the hands draw them and take them), the cue of
-// the start of the walk set off once at the bow, the one flat boat (here on the way in, gone in the tick the
+// The landing (src/scenes/landing/): what it draws against world/layout.json, the boat gliding in along the
+// layout's line with the walker on it, its floors from the boat to the first run, the machete and the lantern at every state of the table (the hands draw them and take them), the cue of
+// the start of the walk set off once at the bow in the tick the bow meets the dock, the one flat boat (here on the way in, gone in the tick the
 // escape's folder has it at the foot of the flight, and neither place in sight from the walker's eyes at that
 // tick), and the same frame from the same tick.
 import { describe, expect, it } from 'vitest';
@@ -8,14 +8,15 @@ import { standInsOf } from '../../core/draw.ts';
 import { buildOf, groundOf, grown, partOf, shapeOf, thingOf, within } from '../area.ts';
 import { reachAt } from '../reach.ts';
 import { bottomOf, gapTo, topOf, turned } from '../../walk/geometry.ts';
-import { floorAt, makeState, stillInputs } from '../../walk/state.ts';
+import { floorAt, makeState, presetPlace, rideIn, setBackPresets, stillInputs } from '../../walk/state.ts';
 import { step } from '../../walk/step.ts';
 import { actsIn, drawn, foundIn, handAt, lastStateOf, layoutFaults, partsFaults, pathFaults, pathOf, SEED, sources, stateIn, tableIn, tick, wayStates, world } from '../../../tests/scenes/checks.ts';
 import type { TickEvent, WorldState } from '../../walk/contract.ts';
 import { boatOf as waitingBoatOf, UNIT as ESCAPE } from '../escape/system.ts';
 import { allStates } from '../../walk/table.ts';
 import type { Shape } from '../../walk/contract.ts';
-import { UNIT, boatFloor, boatHere, bowPoint, system, underWater, type LandingBuild, type LandingSlot } from './system.ts';
+import { START_PRESET } from '../../capture/presets.ts';
+import { UNIT, boatAway, boatFloor, boatHere, bowPoint, glideTicks, system, underWater, type LandingBuild, type LandingSlot } from './system.ts';
 
 const build = buildOf<LandingBuild>(sources, UNIT);
 /** The things the table has found here, each with the act that takes it and where a hand grips it (the hands' own measure). */
@@ -23,9 +24,19 @@ const tools = foundIn(UNIT);
 const post = partOf(UNIT, thingOf(sources, UNIT, 'post').name);
 const toolsDrawn = (state: WorldState) => standInsOf(drawn(UNIT, state)).filter((t) => t.part === post && t.piece !== undefined).map((t) => t.piece).sort();
 
+/** The walk made at the landing, stood still for a number of ticks. */
+const stoodStill = (ticks: number, events: TickEvent[] = [], preset: string = UNIT): WorldState => {
+  let state = makeState(world, SEED, preset);
+  for (let i = 0; i < ticks; i++) state = tick(state, stillInputs(world), events);
+  return state;
+};
+const GLIDE = glideTicks(sources);
+
 describe('the landing', () => {
-  it('draws every thing of its area of the layout at its size and place, as a stand-in under its part id', () => {
-    expect(layoutFaults(UNIT, drawn(UNIT, makeState(world, SEED, UNIT)))).toEqual([]);
+  it('draws every thing of its area of the layout at its size and place, as a stand-in under its part id, once the boat has come in', () => {
+    expect(layoutFaults(UNIT, drawn(UNIT, stoodStill(GLIDE)))).toEqual([]);
+    // And in a walk made further along the way, from its first tick.
+    expect(layoutFaults(UNIT, drawn(UNIT, stateIn(UNIT, lastStateOf(UNIT))))).toEqual([]);
   });
 
   it('lists in parts.json every part it draws, each a stand-in under a heading of the kit', () => {
@@ -33,29 +44,30 @@ describe('the landing', () => {
   });
 
   it('stands the walker in the boat at the height the layout gives, and holds him from the boat to the first run', () => {
-    const start = makeState(world, SEED, UNIT);
-    expect(start.walker.feet).toEqual(pathOf(UNIT)[0]);
+    const landed = stoodStill(GLIDE);
+    pathOf(UNIT)[0].forEach((v, i) => expect(landed.walker.feet[i]).toBeCloseTo(v, 9));
     const floor = boatFloor(sources);
     expect(floor.shape.centre[1] + (floor.shape.kind === 'box' ? floor.shape.size[1] : 0) / 2).toBeCloseTo(pathOf(UNIT)[build.boatFloorPoint][1], 9);
     expect(pathFaults(stateIn(UNIT, lastStateOf(UNIT)), pathOf(UNIT))).toEqual([]);
   });
 
-  it('hands in no floor under its water: the bed under the landing is drawn and holds nobody, and every other floor stays', () => {
+  it('hands in no floor under its water: the bed the config names is drawn and holds nobody, and the boat\'s floor is the one that moves', () => {
     // The landing's water is no floor of the walk (the manager's mail of Dec 3, 2026, 5:49 PM MT; the lead's note of 7:19 PM MT, point 4).
     const ground = system.ground?.(sources);
     if (ground === undefined) throw new Error('the landing hands in no ground');
     expect(ground.floors.filter((floor) => underWater(floor, ground.waters)).map((floor) => floor.id)).toEqual([]);
-    // The layout has such a floor here, and it is drawn as before.
-    const all = groundOf(sources, UNIT).floors;
-    const beds = all.filter((floor) => underWater(floor, ground.waters));
-    expect(beds.length).toBeGreaterThan(0);
-    const parts = new Set(standInsOf(drawn(UNIT, makeState(world, SEED, UNIT))).map((t) => t.part));
-    for (const bed of beds.filter((floor) => !floor.id.includes('/'))) expect(parts.has(bed.id), bed.id).toBe(true);
-    // Every floor over the water stays, and the boat's with them.
+    // The config names the bed (`noFloor` under the unit's `build`: addendum 013, rule 3; `groundOf` in ../area.ts leaves it out): it is no floor of the ground and it is drawn as before.
+    const off = ((build as LandingBuild & { noFloor?: string[] }).noFloor ?? []).map((name) => partOf(UNIT, name));
+    expect(off.length).toBeGreaterThan(0);
     const kept = new Set(ground.floors.map((floor) => floor.id));
-    for (const floor of all.filter((f) => !beds.includes(f))) expect(kept.has(floor.id), floor.id).toBe(true);
-    expect(kept.has(boatFloor(sources).id)).toBe(true);
-    expect(ground.floors.length).toBe(all.length - beds.length + 1);
+    const parts = new Set(standInsOf(drawn(UNIT, makeState(world, SEED, UNIT))).map((t) => t.part));
+    for (const id of off) {
+      expect(kept.has(id), id).toBe(false);
+      expect(parts.has(id), id).toBe(true);
+    }
+    // The boat's floor is a floor that moves (the glide) and no floor of the ground; the ground still holds floors over the water.
+    expect(kept.has(boatFloor(sources).id)).toBe(false);
+    expect(ground.floors.length).toBeGreaterThan(0);
   });
 
   it('keeps no state of the tools found at the post, hands over no shape for them, and draws neither in any state the route stands in', () => {
@@ -63,7 +75,7 @@ describe('the landing', () => {
     for (const stateId of wayStates()) {
       const state = stateIn(UNIT, stateId);
       // The scene keeps nothing of them (the lead's ruling of 7:25 AM MT): its slot holds the table's state and no more.
-      expect(state.slots[UNIT], stateId).toEqual({ at: stateId });
+      expect(state.slots[UNIT], stateId).toEqual({ at: stateId, glides: stateId === world.table.first });
       // The tools are the hands' to draw in every state (the lead's ruling 5): the scene draws neither.
       expect(toolsDrawn(state), stateId).toEqual([]);
       // The taking is the hands' act, by the hands' own measure (the lead's ruling of 6:01 AM MT): the scene hands over no shape for it.
@@ -76,7 +88,7 @@ describe('the landing', () => {
       expect(taken.ok, tool.id).toBe(true);
       const before = stateIn(UNIT, dock.at);
       const after = tick({ ...before, walker: { ...before.walker, table: taken.walker } }, stillInputs(world));
-      expect(after.slots[UNIT], tool.id).toEqual({ at: taken.walker.at });
+      expect(after.slots[UNIT], tool.id).toEqual({ at: taken.walker.at, glides: false });
       expect(toolsDrawn(before)).toEqual([]);
       expect(toolsDrawn(after)).toEqual([]);
     }
@@ -92,15 +104,21 @@ describe('the landing', () => {
     expect(actsIn(events)).toEqual([]);
   });
 
-  it('sets off the cue of the start of the walk once, at the bow of the boat, at the first tick of a walk that starts in the boat', () => {
+  it('sets off the cue of the start of the walk once, at the bow of the boat, in the tick that brings the bow to the dock', () => {
     // The table names the cue (src/walk/WALK.md, the start of the walk); the scene draws the boat, so it sets it off.
     const cues = world.table.start.cues;
     expect(cues.length).toBeGreaterThan(0);
     const mine = (events: TickEvent[]) => events.flatMap((e) => (e.kind === 'cue' && e.from === UNIT ? [e] : []));
     const events: TickEvent[] = [];
-    const start = makeState(world, SEED, UNIT);
-    expect(start.walker.table.at).toBe(world.table.first);
-    let state = tick(start, stillInputs(world), events);
+    expect(GLIDE).toBeGreaterThan(1);
+    // Not while the boat is on its way: through every tick but the last of the glide.
+    let state = stoodStill(GLIDE - 1, events);
+    expect(state.walker.table.at).toBe(world.table.first);
+    expect(mine(events)).toEqual([]);
+    expect(boatAway(state.slots[UNIT] as LandingSlot, state.tick, sources)).not.toEqual([0, 0, 0]);
+    // In the tick after which the boat lies at its rest.
+    state = tick(state, stillInputs(world), events);
+    expect(boatAway(state.slots[UNIT] as LandingSlot, state.tick, sources)).toEqual([0, 0, 0]);
     expect(mine(events).map((e) => e.cue)).toEqual(cues);
     // Where: at the rim of the boat's hull, in the middle of the end that lies toward the platform of the dock.
     const hull = shapeOf(thingOf(sources, UNIT, 'boat'));
@@ -113,13 +131,81 @@ describe('the landing', () => {
     expect(Math.hypot(bow[0] - hull.centre[0], bow[2] - hull.centre[2])).toBeCloseTo(Math.max(hull.size[0], hull.size[2]) / 2, 9);
     const stern = [2 * hull.centre[0] - bow[0], bow[1], 2 * hull.centre[2] - bow[2]];
     expect(gapTo(dock, bow[0], bow[2])).toBeLessThan(gapTo(dock, stern[0], stern[2]));
-    // Once: not again while he stands in the boat, and not in a walk that begins further along the way.
+    // Once: not again while he stands in the boat at the dock, and not in a walk that begins further along the way.
     for (let i = 0; i < 120; i++) state = tick(state, stillInputs(world), events);
     expect(mine(events).length).toBe(cues.length);
     for (const stateId of wayStates().filter((s) => s !== world.table.first)) {
       const later: TickEvent[] = [];
       tick(stateIn(UNIT, stateId), stillInputs(world), later);
       expect(mine(later), stateId).toEqual([]);
+    }
+  });
+
+  // The glide in (kit/addenda/009-the-layouts-seventh-pass.md, rule 6; src/walk/ride.test.ts holds the walk's half).
+  const boatThing = thingOf(sources, UNIT, 'boat');
+  const boatId = partOf(UNIT, boatThing.name);
+  const floorOf = (state: WorldState) => system.moving!(state.slots[UNIT] as LandingSlot, state.tick, world).floors;
+  const drawnBoat = (state: WorldState) => standInsOf(drawn(UNIT, state)).filter((t) => t.part === boatId);
+
+  it('glides the boat in along the layout\'s line with the walker on it: at tick 0 its floor lies at the line\'s start under him, it slows all the way, and after the config\'s time it lies where the layout has it', () => {
+    const line = boatThing.line_in as number[][];
+    const [from, to] = [line[0], line[line.length - 1]];
+    const way = Math.hypot(from[0] - to[0], from[2] - to[2]);
+    expect(way).toBeGreaterThan(0);
+    expect(GLIDE).toBe(Math.round(build.glideInS * sources.config.clock.tickHz));
+    for (const preset of [UNIT, START_PRESET]) {
+      const ride = rideIn(sources, preset);
+      if (!ride) throw new Error(`the walk has no ride for ${preset}`);
+      let state = makeState(world, SEED, preset);
+      // Tick 0: one floor, under its own id, with its middle at the start of the line, and the walker on it there.
+      expect(floorOf(state).map((f) => f.id), preset).toEqual([boatId]);
+      const first = floorOf(state)[0].shape;
+      expect([first.centre[0], first.centre[2]], preset).toEqual([from[0], from[2]]);
+      expect(within(grown(first, 1e-9), [ride.from[0], first.centre[1], ride.from[2]]), preset).toBe(true);
+      expect(state.walker.feet, preset).toEqual([ride.from[0], topOf(first), ride.from[2]]);
+      expect(world.ground.floors.some((f) => f.id === boatId), preset).toBe(false);
+      // Every tick of the glide: nearer its rest than the tick before, by less than in the tick before, the walker carried by as much, and the stand-in drawn where the floor is.
+      let [left, stride] = [way, Infinity];
+      for (let n = 1; n <= GLIDE; n++) {
+        const before = state;
+        state = tick(state, stillInputs(world));
+        const [was, now] = [floorOf(before)[0].shape, floorOf(state)[0].shape];
+        expect(floorOf(state)[0].id).toBe(boatId);
+        const lies = Math.hypot(now.centre[0] - boatThing.centre[0], now.centre[2] - boatThing.centre[2]);
+        const went = left - lies;
+        expect(went, `${preset}, tick ${n}`).toBeGreaterThan(0);
+        // It slows: each tick it goes less far than in the tick before.
+        expect(went, `${preset}, tick ${n}`).toBeLessThan(stride);
+        [left, stride] = [lies, went];
+        for (const i of [0, 2]) expect(state.walker.feet[i] - before.walker.feet[i], `${preset}, tick ${n}`).toBeCloseTo(now.centre[i] - was.centre[i], 12);
+        const drawnAt = drawnBoat(state);
+        expect(drawnAt.length).toBe(1);
+        for (const i of [0, 2]) expect(drawnAt[0].pose.p[i], `${preset}, tick ${n}`).toBeCloseTo(now.centre[i], 12);
+      }
+      // At the end: the boat where the layout has it, the walker at the place of the preset, and both still from then on.
+      expect(left, preset).toBe(0);
+      const place = presetPlace(sources, preset).p;
+      place.forEach((v, i) => expect(state.walker.feet[i], preset).toBeCloseTo(v, 9));
+      const later = tick(state, stillInputs(world));
+      expect(floorOf(later), preset).toEqual(floorOf(state));
+      expect(later.walker.feet, preset).toEqual(state.walker.feet);
+    }
+  });
+
+  it('has the boat at the dock from the first tick in a walk made further along the way or behind a set-back', () => {
+    const rest = boatFloor(sources);
+    const later = wayStates().filter((s) => s !== world.table.first && boatHere({ at: s, glides: false }, world));
+    expect(later.length).toBeGreaterThan(0);
+    for (const stateId of later) {
+      const state = stateIn(UNIT, stateId);
+      expect((state.slots[UNIT] as LandingSlot).glides, stateId).toBe(false);
+      expect(floorOf(state), stateId).toEqual([rest]);
+      expect(drawnBoat(state).map((t) => [t.pose.p[0], t.pose.p[2]]), stateId).toEqual([[boatThing.centre[0], boatThing.centre[2]]]);
+    }
+    for (const back of setBackPresets(world)) {
+      const state = makeState(world, SEED, back.name);
+      expect((state.slots[UNIT] as LandingSlot).glides, back.name).toBe(false);
+      expect(floorOf(state).filter((f) => f.id === boatId).every((f) => f.shape.centre[0] === rest.shape.centre[0] && f.shape.centre[2] === rest.shape.centre[2]), back.name).toBe(true);
     }
   });
 
@@ -132,7 +218,7 @@ describe('the landing', () => {
   /** The moment the boat leaves the landing, by the landing's own word: the first state of the route in which it is not here, and the state before it. */
   const trigger = (() => {
     const way = wayStates();
-    const to = way.findIndex((s) => !boatHere({ at: s }, world));
+    const to = way.findIndex((s) => !boatHere({ at: s, glides: false }, world));
     return { from: way[to - 1], to: way[to] };
   })();
 
