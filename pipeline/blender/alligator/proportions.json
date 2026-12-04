@@ -556,7 +556,12 @@
       }
     ],
     "sagNote": "The sag of loose skin behind the foreleg (the lead's note of Dec 3, 2026, 1:10 PM MT): creases cut into the skin of the lower flank and the belly there (cutIn), leaning back as they climb (lean), so that the skin between them reads as hanging rolls and the body's breadth does not grow. The builder's starting numbers.",
-    "cutInNote": "After the play through the pass (the lead's ruling of Dec 3, 2026, 1:10 PM MT: the breadth to a side goes back until the walker's way holds): the folds of the neck are creases cut into the skin (cutIn) and no longer rolls standing out of it; the nearest point of the skin to the walker lay on the neck's flank."
+    "cutInNote": "After the play through the pass (the lead's ruling of Dec 3, 2026, 1:10 PM MT: the breadth to a side goes back until the walker's way holds): the folds of the neck are creases cut into the skin (cutIn) and no longer rolls standing out of it; the nearest point of the skin to the walker lay on the neck's flank.",
+    "unevenWaves": [
+      1.7,
+      2.3
+    ],
+    "unevenNote": "uneven01 of a row (the lead's eye of Dec 3, 2026, 4:21 PM MT: the flank is still even ribs): each fold of the row stands at its own distance from the next and is of its own depth, by that share; unevenWaves says how many times along a row the spacing and the depth swing. The builder's starting numbers, by eye beside the sheet."
   },
   "hide": {
     "note": "The hide's tone and its wet, written into the file (the lead, Dec 3, 2026, 4:52 PM MT, point 4; the name agreed with look_builder the same day, 4:57 PM MT). TONE: one number a point in an attribute of its own (attribute), which the look multiplies onto the sheet's colour: 1 is the sheet as it is, under 1 darker, over 1 lighter. After the sheet (T-F): near black on the back, paler bands on flank and tail, pale under the jaw. By how high a point lies in the body's own section at its place along the length (0 the underside, 1 the top): from darkFrom01 up to darkTo01 the tone falls to darkest01; from paleTo01 down to paleFrom01 it rises by up to paleLift01, in so many bands along the body from bandsFrom01 of the length to the tail's tip, a band's gap keeping bandLow01 of the rise; before bandsFrom01 (the head and the throat) the rise is whole. A kind named in byKind has one tone on all its points; a kind named in dryKinds is never wet. WET: the green of the look's masks (masks: the colour attribute's name in Blender, written as COLOR_0; red no moss, blue open): patches of wetMost01 where a field of three waves over the skin (waves: turns a metre along, across and up, and a shift, each) stands over wetFrom01, eased in up to wetTo01. The builder's starting numbers, by eye beside the sheet.",

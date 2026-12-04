@@ -208,7 +208,12 @@ def fold(s, theta):
         k = (s - a) / (b - a)
         window = math.sin(math.pi * k) ** row['ease']
         # lean: the folds do not run straight round the body but lean back as they climb, by this many folds from the belly's middle to the top.
-        ridge = (0.5 - 0.5 * math.cos(TWO_PI * (row['count'] * k + row.get('lean', 0.0) * abs(math.sin(theta / 2))))) ** row['sharp']
+        # uneven01: the folds of a row are not one fold told over: each stands at its own distance from the next and is of its own depth,
+        # by this share (the waves of proportions.json, folds.unevenWaves: how many times along the row the spacing and the depth swing).
+        un = row.get('uneven01', 0.0)
+        ku = k + un * math.sin(TWO_PI * FD['unevenWaves'][0] * k + 1.0) / max(row['count'], 1.0)
+        deep = 1 + un * math.sin(TWO_PI * FD['unevenWaves'][1] * k + 2.0)
+        ridge = deep * (0.5 - 0.5 * math.cos(TWO_PI * (row['count'] * ku + row.get('lean', 0.0) * abs(math.sin(theta / 2))))) ** row['sharp']
         # cutIn: the fold is a crease cut into the skin, not a roll standing out of it: the body's breadth does not grow by it.
         # hang: the fold is loose skin that hangs low on the flank: it is nothing at the body's widest line and at the belly's middle and fullest
         # between the two, so that the body's breadth does not grow by it; the number shapes how narrow that band is.
