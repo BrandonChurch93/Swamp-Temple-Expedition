@@ -905,6 +905,54 @@ export function placedViewsLine(ctx) {
   return pass(`recorded under "${heading}" of ${file}, each with its place: ${fine.join('; ')}`);
 }
 
+/**
+ * What a unit's sheet is made from (`kit/08-BUILD-ORDER.md`, Phase 3: "the unit's rows of `kit/02-SUBJECT.md` ..., its views, its keys and any
+ * picture of `keysPending`, its settled points, and its area in `world/layout.json`"), read at the sheet's last commit and in the tree.
+ * The files are the ones the sheet itself cites at the head of a line. A file of words is held whole, byte for byte: the sheet copies its
+ * lines by their numbers, so a line that moved changes the sheet. The config and the layout are held by value in the parts the sheet copies,
+ * the unit's own `build` left out as the sheet leaves it out. What cannot be read counts as changed: the line never passes by silence.
+ */
+function sheetSourcesSince(ctx, { file, sheet, unit }) {
+  const got = ctx.run('git', ['rev-list', '-1', 'HEAD', '--', file]);
+  const commit = got.code === 0 ? String(got.out).trim().split('\n')[0] : '';
+  if (!/^[0-9a-f]{7,40}$/.test(commit)) return { commit: null, same: [], changed: [`git does not give the last commit of ${file}`] };
+  const then = (path) => { const was = ctx.run('git', ['show', `${commit}:${path}`]); return was.code === 0 ? String(was.out) : null; };
+  const cited = [...new Set(sheet.split('\n').map((r) => (r.match(/^`([^`\s]+\.[a-z]+)`[,:]/) || [])[1]).filter(Boolean))].sort();
+  const same = []; const changed = [];
+  if (cited.length === 0) changed.push(`${file} cites no file at the head of a line, so what it is made from cannot be read`);
+  const json = (text) => { try { return JSON.parse(text); } catch { return null; } };
+  const equal = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  const layoutFile = ctx.config.world?.layout?.path;
+  for (const path of cited) {
+    const now = ctx.read(path); const was = then(path);
+    if (now === null || was === null) { changed.push(`${path} cannot be read ${now === null ? 'in the tree' : `at ${commit.slice(0, 7)}`}`); continue; }
+    if (!/\.json$/.test(path)) { (now === was ? same : changed).push(now === was ? `${path} the same bytes` : `${path} (its bytes differ)`); continue; }
+    const a = json(was); const b = json(now);
+    if (a === null || b === null) { changed.push(`${path} does not parse`); continue; }
+    const parts = [];
+    if (path === layoutFile) {
+      const area = (doc) => (doc.areas || []).find((x) => String(x.id) === String(ctx.config.units[unit]?.area)) ?? null;
+      parts.push(['differences', a.differences, b.differences], [`area ${ctx.config.units[unit]?.area}`, area(a), area(b)]);
+      if (area(b) === null) { changed.push(`${path} has no area ${ctx.config.units[unit]?.area}`); continue; }
+    } else if (b.units && b.units[unit]) {
+      const own = (doc) => { const { build, ...rest } = doc.units?.[unit] ?? {}; return rest; };
+      parts.push([`units.${unit} without build`, own(a), own(b)]);
+      // Its views are the ones the sheet cites and the ones that name the unit; its keys are the ones the sheet cites and the unit names.
+      const ids = (pattern) => [...sheet.matchAll(pattern)].map((m) => m[1]);
+      const views = (doc) => { const all = doc.views ?? {}; const mine = new Set([...ids(/`views\["([^"]+)"\]`/g), ...Object.keys(a.views ?? {}).filter((id) => a.views[id]?.unit === unit), ...Object.keys(b.views ?? {}).filter((id) => b.views[id]?.unit === unit)]); return [...mine].sort().map((id) => [id, all[id] ?? null]); };
+      const keys = (doc) => { const mine = new Set([...ids(/`keys\.([^`\s]+)`/g), ...(a.units?.[unit]?.keys ?? []), ...(b.units?.[unit]?.keys ?? []), ...(a.units?.[unit]?.pending ?? []), ...(b.units?.[unit]?.pending ?? [])]); return [...mine].sort().map((id) => [id, doc.keys?.[id] ?? null]); };
+      const was = { views: new Map(views(a)), keys: new Map(keys(a)) };
+      for (const [id, view] of views(b)) parts.push([`views["${id}"]`, was.views.get(id), view]);
+      for (const [id, key] of keys(b)) parts.push([`keys.${id}`, was.keys.get(id), key]);
+      for (const key of ['keysPending', 'settled']) parts.push([key, a[key], b[key]]);
+    } else { changed.push(`${path} is neither the config nor the layout, so the check does not know what the sheet copies from it`); continue; }
+    const moved = parts.filter(([, x, y]) => !equal(x, y)).map(([name]) => name);
+    if (moved.length) changed.push(`${path}: ${moved.join(', ')}`);
+    else same.push(`${path}: ${parts.map(([name]) => name).join(', ')} the same by value`);
+  }
+  return { commit: commit.slice(0, 7), same, changed };
+}
+
 export function sheetLine(ctx) {
   const unit = lookSampleUnit(ctx.config);
   const text = phase3Text(ctx);
@@ -926,7 +974,14 @@ export function sheetLine(ctx) {
   const names = (text) => text.includes(`\`${unit}\``) || (name !== '' && text.toLowerCase().includes(name));
   const naming = ctx.list(ADDENDA).filter((f) => /\/\d+[^/]*\.md$/.test(f) && names(ctx.read(f) || '')).sort();
   const newer = naming.filter((f) => (when(f) ?? Infinity) > made);
-  if (newer.length) return fail(`${file} is older than ${newer.join(', ')}, which name${newer.length === 1 ? 's' : ''} the unit: the sheet is made again after any addendum that names the unit`);
+  if (newer.length) {
+    // The lead's note n2000 of Dec 3, 2026, 8:03 PM MT, point 2(d): a sheet whose bytes an addendum does not change passes. No command of the build
+    // writes the sheet (its owner's script does), so the check reads what the sheet is made from, at the sheet's last commit and in the tree.
+    const since = sheetSourcesSince(ctx, { file, sheet, unit });
+    const older = `${file} is older than ${newer.join(', ')}, which name${newer.length === 1 ? 's' : ''} the unit`;
+    if (since.changed.length) return fail(`${older}, and since its last commit ${since.commit ?? '(not found)'} this has changed: ${since.changed.join('; ')}: the sheet is made again after any addendum that names the unit`);
+    return pass(`${file} holds the ${sections.length} sections the kit names; ${older}, and nothing the sheet is made from has changed since its last commit ${since.commit}, so made again it would hold the same lines: ${since.same.join('; ')}`);
+  }
   return pass(`${file} holds the ${sections.length} sections the kit names; committed after the ${naming.length} addend${naming.length === 1 ? 'um' : 'a'} that name${naming.length === 1 ? 's' : ''} \`${unit}\``);
 }
 
