@@ -19,7 +19,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Live address: https://www.perplexity.ai/computer/a/swamp-temple-expedition-l0f3AxwFRreFmM1kWtLoGA is the working address, the private working copy of the world, last published Dec 4, 2026, 6:52 AM MT, from commit `c5a79803`. On Vercel: none, and nothing goes up there before Brandon's go.
 - Repo: public. It stays public while the build runs (`repo.publicNote`).
 - Open step: near's frames go to fresh reviewers.
-- Open step: owed: batch 27's merge; a third scene builder's brief; far's E09 to E11; Blocked turns' last three things; a fresh helper for E15's plan.
+- Open step: owed: a third scene builder's brief; far's E09 to E11; Blocked turns' last three things; a fresh helper for E15's plan.
 - Open step: the gate of Phase 2 on `2dd1c44`: 18 of 19. Not there: the blockout played whole at the Live address; the lead publishes `main` anew, then `engine_builder`'s probe plays it.
 - Open step: the sound: buying is stopped since Dec 3, 2026, 2:46 PM MT (addendum 010); only Brandon's words lift it; no call is open. `sound_builder` gets other work.
 - Open step: two kit indexes not yet read by the lead (`kit/01-BRIEF.md`, `kit/09-QA-GAUNTLET.md`), each before the brief that rests on it.
@@ -28,8 +28,8 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: owed by the build: the stone's place for Phase 3's clip (addendum 008, rule 15).
 - Open step: the looks that went to Brandon unopened in the night: the lead opens each and names its faults, newest first.
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
-- Open step: rulings owed, more: a set-back row at the fight for `S08`'s still; addendum 009's lift at E15; views showing one part; `causeway.head`'s record.
-- Open step: owed to Brandon, late: the sound prompts' list; asked of him: one status an hour?
+- Open step: rulings owed, more: a set-back row at the fight for `S08`'s still; addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
+- Open step: asked of Brandon: one status an hour?
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
 
@@ -149,6 +149,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 4, 2026, 3:01 PM MT, with the same status: two files more, not opened by the lead, under their builder's words; copies under `out/work/share/s2331/send/`: Swamp Temple Expedition - Escape, the Glance at Tick 38120, Before Then Built with the Carrying Hand 0.20 m Lower, a Grey Stand-In Block in His Hand, the Animal Dark on Dark Water, Film Tier, Working Frame, Unreviewed - 2584x720; Swamp Temple Expedition - Escape, the Glance at Tick 38150, Before Then Built with the Carrying Hand 0.20 m Lower, a Grey Stand-In Block in His Hand, the Animal Faint behind Reeds, Film Tier, Working Frame, Unreviewed - 2584x720.
 - Dec 4, 2026, 3:08 PM MT, with the same status: three files more, not opened by the lead, under their builder's words; copies under `out/work/share/s2332/send/`: Swamp Temple Expedition - Walker's Free Hand Reaching at the Gate's Socket, Tick 12410, Hand Take 45 beside Take 46 with Fine Hairs on the Arm, from the Walker's Eyes, Film Tier, Working Frame, Unreviewed - 2560x720; Swamp Temple Expedition - Walker's Two Free Hands, One Large from Below, Tick 13532, Hand Take 45 beside Take 46, from the Walker's Eyes, Film Tier, Working Frame, Unreviewed - 2560x720; Swamp Temple Expedition - Fist on the Lantern's Ring, Near View, Hand Take 45 beside Take 46 with Cords on Its Back, Film Tier, Working Frame, Unreviewed - 2560x720.
 - Dec 4, 2026, 3:08 PM MT, with the same status: two files more, not opened by the lead, under their builders' words; copies under `out/work/share/s2333/send/`: Swamp Temple Expedition - Gate and Temple Front, First Built Stone, Take 1, the Test View Then Its Picture, the Round Door, Vines and Water Still Grey Stand-Ins, Its Builder Says, Working Frame, Unreviewed - 2720x765; Swamp Temple Expedition - Walker's Skin with the Lantern's Light through It, Take T1, the Lantern Held Up Near, Without Then With, Grey Stand-Ins around, Film Tier, Working Frame, Unreviewed - 1290x360.
+- Dec 4, 2026, 3:29 PM MT, with the status of that hour: the list of the sound prompts as sent and three pictures, the pictures not opened by the lead, under their builders' words; copies under `out/work/share/s2334/`: Swamp Temple Expedition - Sound Prompts As Sent - All 69 Calls.md; Swamp Temple Expedition - Causeway's Row of Heads, Take 1, the Judged View at the Rough Tier beside Its Picture, Fallen Heads, Plinths and Steps Still Grey Stand-Ins, Its Builder Says, Working Frame, Unreviewed - 2720x765.jpg; Swamp Temple Expedition - Spider's Built Body in the Fight, Take 1, Tick 512, Its Picture Then the Page, No Coat Drawn Yet, Its Builder Says, Film Tier, Working Frame, Unreviewed - 2216x619.jpg; Swamp Temple Expedition - Heart, First Built Stone, Take 1, the Test View Then Its Picture, the Tree, Its Roots and the Water Still Stand-Ins, Its Builder Says, Working Frame, Unreviewed - 2720x765.png.
 
 ## Clock
 
@@ -585,6 +586,15 @@ none
 - Dec 4, 2026, 3:01 PM MT: notes n2510: keys granted, each with its note: `units.landing.build.models`; four under `hands.build.toolModels`; `swimInM` and `swimInMps` under `creatures.alligator.build`; three under `inside` in `config/look.json`; far's two stand.
 - Dec 4, 2026, 3:01 PM MT: notes n2510: the log run goes to `scenes_near_builder`; v95 `a53ee1d8` taken on its builder's lines; the alligator's rest stays, the gap to picture 01 at tick 600 open; batch 28 ordered.
 - Dec 4, 2026, 3:01 PM MT: `hands.messages`: the drawing stays with `engine_builder`; `hands_builder` owns words, place, size, time and the reading test. `walk_builder`'s next step: the whole test timed file by file, the slowest mended.
+- Dec 4, 2026, 3:29 PM MT: the sound prompts go to Brandon from the lead: his words of Dec 3, 2:46 PM MT, ask for them; addendum 010's rule 7 named the manager, ended by his word.
+- Dec 4, 2026, 3:29 PM MT: the list of 3:27 PM MT: made by code from the records and the ledger, each text as sent; none reworded, none new; no sound file, no call; the stop stands.
+- Dec 4, 2026, 3:41 PM MT: note n2530: n2500 point 2 holds over the brief's line: the causeway's folder is `hero_builder`'s whole; `scenes_near_builder` keeps out of it.
+- Dec 4, 2026, 3:41 PM MT: the weed flecks on the water and the spider's coat are `look_builder`'s to mend; keys `units.gate.build.stone`, `units.heart.build.stone`, `units.escape.build.stone` granted to `scenes_far_builder` in the shape that stands.
+- Dec 4, 2026, 3:41 PM MT: the hands' normal map: rough files carry a map, full files the height sheet's relief, as `hands_builder` set it; no table value more until `look_builder` says whether both can work together.
+- Dec 4, 2026, 3:41 PM MT: rows a builder sets `built` read so on its branch; they reach `main` with a batch only after the lead's reading of the score rules and its own look at the pair.
+- Dec 4, 2026, 3:48 PM MT: batch 27 merged whole at `d900c36a`, the kept take's file as `tools_builder` wrote it anew: the take moves with the heads laid; which head moved the landing's three pictures stays UNKNOWN.
+- Dec 4, 2026, 3:48 PM MT: note n2540: of the words' five asks `engine_builder` builds the stronger shadow, the fade and the line never cut; it traces the headset's dimmer letters and blur or bloom at film tier.
+- Dec 4, 2026, 3:48 PM MT: the escape's boat keeps its table under `units.escape.build.stone`, with its note; no second key now.
 
 ## Calls by the manager
 
@@ -780,17 +790,17 @@ Every agent goes here when it starts (AGENTS.md, Working rules). Each works on a
 
 | Agent | Started | Limit | Branch | Work | State |
 | --- | --- | --- | --- | --- | --- |
-| `engine_builder` | Dec 2, 2026, 6:08 PM MT | 4:03 PM MT, Dec 4 | `agent/core` | Note n2485: the published bytes built, compared, played, also at the address; the headset tests | waits for the lead's publish; `187a0d68` on `main`; `90ec0edd` in batch 27 |
-| `walk_builder` | Dec 2, 2026, 9:07 PM MT | 4:59 PM MT, Dec 4 | `agent/walk` | Note n2510: the whole test timed file by file; the landing's boat for near | `466ade90` in batch 27; `bdbea672` for batch 28 |
-| `tools_builder` | Dec 2, 2026, 6:08 PM MT | 4:59 PM MT, Dec 4 | `agent/tools` | Note n2510: batch 28's trial tree, five heads, its four alone | batch 27 green, the lead merges `d900c36a`; batch 28 under way |
+| `engine_builder` | Dec 2, 2026, 6:08 PM MT | 5:47 PM MT, Dec 4 | `agent/core` | Notes n2485, n2540: the published bytes played at the address; the words' shadow, fade and depth | waits for the lead's publish; `90ec0edd` on `main` |
+| `walk_builder` | Dec 2, 2026, 9:07 PM MT | 4:59 PM MT, Dec 4 | `agent/walk` | Note n2510: the whole test timed file by file; the landing's boat for near | `466ade90` on `main`; `bdbea672` in batch 28 |
+| `tools_builder` | Dec 2, 2026, 6:08 PM MT | 4:59 PM MT, Dec 4 | `agent/tools` | Note n2510: batch 28's trial tree, five heads, its four alone | batch 27 on `main`; batch 28 `2a60cd55` under its four; batch 29 ordered |
 | `sound_builder` | Dec 2, 2026, 11:54 PM MT | none | `agent/sound` | The one buyer of sound: row 1's 60 takes are bought | stopped: no call of any kind, none open; `73b0ca1` on `main` |
-| `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | 4:38 PM MT, Dec 4 | `agent/scenes-near` | Note n2500: the landing, the log run, then the crossing's rest | `d1c174ef` on `main`; `60f2dac5` in batch 27; `4ee2eae9` under its four |
-| `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | 4:38 PM MT, Dec 4 | `agent/scenes-far` | Note n2500: the gate and the temple front, the heart, the escape | `597ef1d5` on `main`; `620261b5` for batch 28; `644b6fae` under its four |
-| `hands_builder` | Dec 3, 2026, 2:35 AM MT | 4:38 PM MT, Dec 4 | `agent/hands`; bake `agent/hands-bake` | Notes n2500, n2510: its five stand-ins, the hooks first; fist, forearm | take 45 `2d9eeac2` on `main`; take 46 `b436f055`, its four not run |
-| `creatures_builder` | Dec 3, 2026, 2:35 AM MT | 4:38 PM MT, Dec 4 | `agent/creatures` | Note n2500: the spider's body handed in; the alligator as its picture has it; three specks | `b1b82b38` on `main`; `844a051c` under its four, for batch 28 |
-| `perform_builder` | Dec 3, 2026, 3:45 AM MT | 4:38 PM MT, Dec 4 | `agent/perform` | Notes n2485, n2500: the lantern raised into view where he stops to look in the dark places | working; `551d4a03` on `main`; `48b6cce7` in batch 27 |
-| `look_builder` | Dec 3, 2026, 7:46 AM MT | 4:38 PM MT, Dec 4 | `agent/look` | Quality team, note n2500: every area as its first pass lands; the skin's through light | `a4d55ced` on `main`; `f4d0e7d1` for batch 28; `3d6f0b2a` under its four |
-| `hero_builder` | Dec 3, 2026, 8:18 AM MT | 4:38 PM MT, Dec 4 | `agent/hero` | Quality team, note n2500: every head and plinth of the causeway, after v95's four | v93 `54eec4a5` on `main`; v95 `a53ee1d8` taken, for batch 28 |
+| `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | 4:38 PM MT, Dec 4 | `agent/scenes-near` | Note n2500: the landing, the log run, then the crossing's rest | `60f2dac5` on `main`; `4ee2eae9` green, in batch 28 |
+| `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | 4:38 PM MT, Dec 4 | `agent/scenes-far` | Note n2500: the gate and the temple front, the heart, the escape | `620261b5` in batch 28; `644b6fae` green, for batch 29; the heart `88033d3d` under its four |
+| `hands_builder` | Dec 3, 2026, 2:35 AM MT | 4:38 PM MT, Dec 4 | `agent/hands`; bake `agent/hands-bake` | Notes n2500, n2510: its five stand-ins, the hooks first; fist, forearm | take 45 `2d9eeac2` on `main`; take 46 `b436f055` green, for batch 29 |
+| `creatures_builder` | Dec 3, 2026, 2:35 AM MT | 4:38 PM MT, Dec 4 | `agent/creatures` | Note n2500: the spider's body handed in; the alligator as its picture has it; three specks | `b1b82b38` on `main`; `844a051c` green, in batch 28 |
+| `perform_builder` | Dec 3, 2026, 3:45 AM MT | 4:38 PM MT, Dec 4 | `agent/perform` | Notes n2485, n2500: the lantern raised into view where he stops to look in the dark places | working; `48b6cce7` on `main` |
+| `look_builder` | Dec 3, 2026, 7:46 AM MT | 4:38 PM MT, Dec 4 | `agent/look` | Quality team, note n2500: every area as its first pass lands; the skin's through light | `a4d55ced` on `main`; `f4d0e7d1` in batch 28; `3d6f0b2a` green, for batch 29 |
+| `hero_builder` | Dec 3, 2026, 8:18 AM MT | 4:38 PM MT, Dec 4 | `agent/hero` | Quality team, note n2500: every head and plinth of the causeway | v95 `a53ee1d8` in batch 28; `71b10875` green, for batch 29; fallen heads `b7408b8d` under its four |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts that import `bpy`; never merged into `main` (addendum 004, rule 13), read from the branch.
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`.
@@ -1741,6 +1751,16 @@ none
 - Dec 4, 2026, 3:12 PM MT: compaction, the two-hundred-and-tenth. The check of the approved pictures passed, 26 of 26. After the summary stand the status given, one mail logged and the sound's readings; side of the cut: UNKNOWN.
 - Dec 4, 2026, 3:16 PM MT: compaction, the two-hundred-and-eleventh. The check of the approved pictures passed, 26 of 26. After the summary stand the sound's records read, a mail logged, note n2520 sent; side of the cut: UNKNOWN.
 - Dec 4, 2026, 3:24 PM MT: compaction, the two-hundred-and-twelfth. The check of the approved pictures passed, 26 of 26. After the summary stand the sound readings and three copies; side of the cut: UNKNOWN.
+- Dec 4, 2026, 3:29 PM MT: `hero_builder` (3:09 PM MT): the causeway's row of upright heads, `71b10875`, under its four. `scenes_near_builder` (3:10 PM MT): `4ee2eae9` green; the weed flecks are the look's; the landing's bake runs.
+- Dec 4, 2026, 3:29 PM MT: `scenes_far_builder` (3:11, 3:22 PM MT): asks key `units.escape.build.stone`; the heart's first built pass, `88033d3d`. `creatures_builder` (3:12, 3:19 PM MT): `844a051c` green; the built spider drawn in the fight.
+- Dec 4, 2026, 3:29 PM MT: `tools_builder` (3:13, 3:16 PM MT): batch 28 laid, five heads, `2a60cd55`, under its four since 3:16 PM MT. Note n2520 (3:15 PM MT) to it: near's `4ee2eae9` goes in.
+- Dec 4, 2026, 3:29 PM MT: the status follows this push: the sound prompts as sent, all 69 calls, given to Brandon 3:27 PM MT on his words of Dec 3 (Decisions); three pictures more, unopened (Latest pictures).
+- Dec 4, 2026, 3:37 PM MT: compaction, the two-hundred-and-thirteenth. The check of the approved pictures passed, 26 of 26. After the summary stand note n2530 made, one mail logged; side of the cut: UNKNOWN.
+- Dec 4, 2026, 3:41 PM MT: `hands_builder` (3:33, 3:39 PM MT): `b436f055` green; the pick-up messages measured, five asks for the engine. `look_builder` (3:35 PM MT): `3d6f0b2a` green.
+- Dec 4, 2026, 3:41 PM MT: `hero_builder` (3:38 PM MT): the row of heads `71b10875` green. Notes n2530 (3:39 PM MT) to six: the rulings (Decisions); batch 29 ordered.
+- Dec 4, 2026, 3:45 PM MT: compaction, the two-hundred-and-fourteenth. The check of the approved pictures passed, 26 of 26. After the summary stands batch 27's merge on `main`; side of the cut: UNKNOWN.
+- Dec 4, 2026, 3:48 PM MT: batch 27 merged at 3:43 PM MT: `main` `b1404784` holds `scenes_near_builder`'s ground, `walk_builder`, `perform_builder` and the engine's report; no row newly built; the kept take's file written anew.
+- Dec 4, 2026, 3:48 PM MT: `hero_builder` (3:44 PM MT): two fallen heads' first form, `b7408b8d`, under its four. `scenes_far_builder` (3:44 PM MT): the gate `644b6fae` green. Notes n2540 (3:47 PM MT): the words' list to the engine.
 
 ## From planning (Dec 1, 2026)
 
