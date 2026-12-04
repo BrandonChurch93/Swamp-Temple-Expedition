@@ -1148,7 +1148,13 @@ describe('the world on the page', () => {
     expect(one.state.walker.head.p).toEqual(none.state.walker.head.p);
   });
 
-  test('autopilot plays a take that is handed in as a file of the site named in the address: it ends in the state and at the tick that `npm run walk` gives for its inputs, and holds there; the page makes no take', async () => {
+  // The four tests that follow were one test until Dec 4, 2026: nine pages of the site as it ships, opened one after
+  // the other, 276 s and 292 s of its 364 s in two whole runs alone and over them in batch 24's. Each part is a test of
+  // its own now, with the expectations it had; the limit of a test is what it was.
+  /** The take those tests hand the site: made once, by the code of `npm run walk`, and laid in a folder of the site as the lead hands one in. */
+  let turnTake = null;
+  const turnTakeOnTheSite = async () => {
+    if (turnTake !== null) return turnTake;
     const { runWalk } = await import('../../src/walk/play-node.ts');
     const { INPUT_LIST_FORMAT } = await import('../../src/walk/inputs.ts');
     const { tickHz, captureFps } = CONFIG.clock;
@@ -1167,7 +1173,38 @@ describe('the world on the page', () => {
     expect(ticks).toBeGreaterThan(tickHz / 2 + 1);
     // Handed in as the lead hands one in: a copy of the take's file in a folder of the site.
     mkdirSync(join(dirs.shipped, 'takes'), { recursive: true });
-    writeFileSync(join(dirs.shipped, 'takes', 'core-test.take.json'), JSON.stringify(walked.take));
+    const plainText = JSON.stringify(walked.take);
+    writeFileSync(join(dirs.shipped, 'takes', 'core-test.take.json'), plainText);
+    // The same take packed with gzip (the lead's ruling of 7:46 AM MT, Dec 3, 2026: a whole take is over the size a
+    // hosted file may have), under its own name, under a plain name, and cut short.
+    const packedBytes = gzipSync(Buffer.from(plainText));
+    writeFileSync(join(dirs.shipped, 'takes', 'core-test.take.json.gz'), packedBytes);
+    writeFileSync(join(dirs.shipped, 'takes', 'core-test-packed.take.json'), packedBytes);
+    writeFileSync(join(dirs.shipped, 'takes', 'core-test-cut.take.json.gz'), packedBytes.subarray(0, Math.floor(packedBytes.length / 2)));
+    // A file of the site that holds no take.
+    writeFileSync(join(dirs.shipped, 'takes', 'core-test-none.json'), JSON.stringify({ format: walked.take.format, take: { preset: START_PRESET, inputs: [] } }));
+    turnTake = { walked, ticks, ended, tickHz, plainText, packedBytes, playedId: null };
+    return turnTake;
+  };
+  /** Opens the site in autopilot with a file as its take, steps it past the take's end and says what the page holds. */
+  const idAndEndOf = async (file, ticks) => {
+    const opened = await openAt({ mode: 'autopilot', tier: 'rough', take: file });
+    const answer = await opened.page.evaluate(async (t) => {
+      const ready = await window.showcase.ready;
+      if (!ready.world.autopilot.loaded) return { autopilot: ready.world.autopilot, id: ready.take ? ready.take.id : null };
+      window.showcase.step(0);
+      window.showcase.step(t);
+      const info = window.showcase.info();
+      const state = window.showcase.state();
+      return { autopilot: info.world.autopilot, id: info.take.id, tick: state.tick, feet: state.walker.feet, yawDeg: state.walker.rig.yawDeg };
+    }, ticks);
+    await done(opened.page);
+    return answer;
+  };
+
+  test('autopilot plays a take that is handed in as a file of the site named in the address: it ends in the state and at the tick that `npm run walk` gives for its inputs, and holds there; the page makes no take', async () => {
+    const take = await turnTakeOnTheSite();
+    const { ticks, ended, tickHz } = take;
     const { page, said } = await openAt({ mode: 'autopilot', tier: 'rough', take: 'takes/core-test.take.json', stats: '1' });
     await page.evaluate(() => window.showcase.ready);
     // Played in real time to its end, in whole ticks. The line of `?stats=1` says the take and its end, on the page itself.
@@ -1188,8 +1225,14 @@ describe('the world on the page', () => {
     const info = await page.evaluate(() => window.showcase.info());
     expect(info.world.autopilot).toMatchObject({ take: 'takes/core-test.take.json', loaded: true, endTick: ticks, ended: true, fault: null });
     expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
+    // The take is known by the hash of what it holds; the packed copies' test holds its own to this one.
+    expect(info.take.id).toMatch(/^[0-9a-f]{64}$/);
+    take.playedId = info.take.id;
     await done(page);
-    // A file that is not there, and a word that is no file of the site: said, and the walker stands at the start.
+  });
+
+  test('autopilot with a take that is not there, or a word that is no file of the site: the page says that it is not played, and the walker stands at the start', async () => {
+    const { ended } = await turnTakeOnTheSite();
     for (const word of ['takes/none.take.json', 'https://elsewhere.invalid/a.json', '../a.json']) {
       const other = await openAt({ mode: 'autopilot', tier: 'rough', take: word, stats: '1' });
       await waitOnPage(other.page, (words) => document.getElementById('stats').textContent.includes(words), `take ${word}: not played`);
@@ -1206,43 +1249,31 @@ describe('the world on the page', () => {
       expect(got.state.walker.rig.yawDeg).not.toBe(ended.headingDeg);
       await done(other.page);
     }
-    // The same take packed with gzip (the lead's ruling of 7:46 AM MT, Dec 3, 2026: a whole take is over the size a
-    // hosted file may have): told by its bytes, unpacked by the browser, and the same take inside, by its id and its end.
-    const plainText = JSON.stringify(walked.take);
-    const packedBytes = gzipSync(Buffer.from(plainText));
-    writeFileSync(join(dirs.shipped, 'takes', 'core-test.take.json.gz'), packedBytes);
-    // A packed file under a plain name is told all the same; a packed file cut short is a fault and is not played.
-    writeFileSync(join(dirs.shipped, 'takes', 'core-test-packed.take.json'), packedBytes);
-    writeFileSync(join(dirs.shipped, 'takes', 'core-test-cut.take.json.gz'), packedBytes.subarray(0, Math.floor(packedBytes.length / 2)));
-    const idAndEnd = async (file) => {
-      const opened = await openAt({ mode: 'autopilot', tier: 'rough', take: file });
-      const answer = await opened.page.evaluate(async (t) => {
-        const ready = await window.showcase.ready;
-        if (!ready.world.autopilot.loaded) return { autopilot: ready.world.autopilot, id: ready.take ? ready.take.id : null };
-        window.showcase.step(0);
-        window.showcase.step(t);
-        const info = window.showcase.info();
-        const state = window.showcase.state();
-        return { autopilot: info.world.autopilot, id: info.take.id, tick: state.tick, feet: state.walker.feet, yawDeg: state.walker.rig.yawDeg };
-      }, ticks + tickHz);
-      await done(opened.page);
-      return answer;
-    };
+  });
+
+  test('autopilot plays a take that is packed with gzip: told by its bytes, under its own name and under a plain one, unpacked by the browser, and the same take inside, by its id and its end', async () => {
+    const { ticks, tickHz, plainText, packedBytes, playedId } = await turnTakeOnTheSite();
+    const idAndEnd = (file) => idAndEndOf(file, ticks + tickHz);
     const plain = await idAndEnd('takes/core-test.take.json');
     expect(plain.autopilot).toMatchObject({ loaded: true, ended: true, endTick: ticks, packed: false, bytes: Buffer.byteLength(plainText) });
-    expect(plain.id).toBe(info.take.id);
+    // The id is the one the page gave the take it played in real time, where that test ran ahead of this one (in a run of the whole file it does).
+    expect(plain.id).toMatch(/^[0-9a-f]{64}$/);
+    expect(plain.id).toBe(playedId ?? plain.id);
     for (const file of ['takes/core-test.take.json.gz', 'takes/core-test-packed.take.json']) {
       const packed = await idAndEnd(file);
       expect(packed.autopilot, file).toMatchObject({ loaded: true, ended: true, endTick: ticks, packed: true, bytes: packedBytes.length, fault: null });
       expect({ ...packed, autopilot: null }, file).toEqual({ ...plain, autopilot: null });
     }
     expect(packedBytes.length).toBeLessThan(Buffer.byteLength(plainText));
-    const cut = await idAndEnd('takes/core-test-cut.take.json.gz');
+  });
+
+  test('autopilot with a file of the site that cannot be played, a packed file cut short or a file that holds no take: the page says the fault and plays nothing', async () => {
+    const { ticks, tickHz } = await turnTakeOnTheSite();
+    const cut = await idAndEndOf('takes/core-test-cut.take.json.gz', ticks + tickHz);
     expect(cut.autopilot).toMatchObject({ loaded: false, ended: false, packed: true });
     expect(cut.autopilot.fault).toMatch(/is not played: it is packed with gzip and cannot be unpacked/);
     expect(cut.id).toBeNull();
     // A file of the site that holds no take is said too.
-    writeFileSync(join(dirs.shipped, 'takes', 'core-test-none.json'), JSON.stringify({ format: walked.take.format, take: { preset: START_PRESET, inputs: [] } }));
     const empty = await openAt({ mode: 'autopilot', tier: 'rough', take: 'takes/core-test-none.json' });
     const none = await empty.page.evaluate(async () => (await window.showcase.ready).world.autopilot);
     expect(none.loaded).toBe(false);
