@@ -41,7 +41,7 @@ describe('the surfaces the layout gives', () => {
     expect(s['1'].planM2).toBe(100);
   });
 
-  it('names what lies wholly under the water\'s level, and still counts it', () => {
+  it('names what lies wholly under the water\'s surface, and still counts it', () => {
     const wet = { ...area('1', [box('floor', [10, 0.2, 10], { centre: [0, -2.3, 0] }), box('platform', [2, 0.1, 4], { centre: [0, -0.75, 0] })]), water_level_y: -1.2 };
     const s = layoutSurfaces({ areas: [wet] });
     expect(s['1'].underWaterM2).toBe(100);
@@ -129,6 +129,15 @@ describe('the estimate for the whole world', () => {
     expect(e.groups.sun.at[16].texelsLayoutOnly).toBeGreaterThan(0);
     expect(e.groups.sun.at[16].atlases).toBeNull();
     expect(sentences(e).join('\n')).toMatch(/UNKNOWN here/);
+  });
+
+  it('uses none of the three words the build does not use, with a bake measured and without one, so that a new record does not bring one back', () => {
+    // The words are put together here from their halves, so that this file does not hold them either.
+    const barred = new RegExp(`\\b(${[['ga', 'me'], ['le', 'vel'], ['pla', 'yer']].map((halves) => halves.join('')).join('|')})s?\\b`, 'i');
+    expect(barred.test(`a ${['le', 'vel'].join('')} b`)).toBe(true);
+    for (const e of [estimate({ layout, config, runs, scene }), estimate({ layout, config, runs: [], scene: null })]) {
+      for (const sentence of sentences(e)) expect(sentence).not.toMatch(barred);
+    }
   });
 
   it('labels what it says and holds it against the config\'s own budgets', () => {
