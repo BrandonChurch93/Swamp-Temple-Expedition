@@ -292,6 +292,7 @@
       "name": "Near left head (wrapped in roots)",
       "method": "Hero things",
       "state": "built",
+      "mark": "sample",
       "madeOf": {
         "by": "script",
         "files": [
