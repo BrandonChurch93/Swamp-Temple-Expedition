@@ -431,6 +431,39 @@ describe('the built models of the boardwalk', () => {
     expect(nearest).toBeGreaterThan(half);
   });
 
+  it('ends the stubs that hang lower than his eyes at unlike heights: no row of cuts at one height, and their ends spread over more than half the width of his body', () => {
+    // The lead's note n2440 (Dec 4, 2026, 10:24 AM MT), point 3: each strand is cut where the tool's tip crosses it, unlike from strand to strand.
+    const wood = (material: string): boolean => table.maps[material]?.alpha !== true;
+    const eyes = area.floor_y + config.walk.eyeHeightM;
+    const ends: number[] = [];
+    for (const row of table.parts.filter((part) => part.nodes !== undefined)) {
+      const glb = readGlb(resolve(ROOT, folder, row.file));
+      for (const node of (row.nodes ?? []).filter((n) => n.moves?.kind === 'swing')) {
+        const heights = pointsOf(glb, node.node, wood).map((p) => p[1]);
+        if (heights.length === 0) continue;
+        const end = heights.reduce((a, b) => Math.min(a, b), Infinity);
+        if (end < eyes) ends.push(end);
+      }
+    }
+    const WINDOW = 0.01; // metres: two ends nearer than this stand at one height
+    const SHARE = 0.3; // a row: more than this share of the ends at one height (by chance a quarter of them stand within two centimetres on take 62)
+    const faults = (heights: number[]): string[] => {
+      const found: string[] = [];
+      const most = Math.max(...heights.map((h) => heights.filter((other) => Math.abs(other - h) < WINDOW).length));
+      if (most > SHARE * heights.length) found.push('row');
+      if (Math.max(...heights) - Math.min(...heights) <= config.walk.bodyWidthM / 2) found.push('spread');
+      return found;
+    };
+    expect(ends.length).toBeGreaterThan(1 / SHARE);
+    expect(faults(ends)).toEqual([]);
+    // Broken copies: every end at one height; every second end at one height; the ends squeezed together.
+    const mean = ends.reduce((a, b) => a + b, 0) / ends.length;
+    expect(faults(ends.map(() => mean))).toContain('row');
+    expect(faults(ends.map((h, i) => (i % 2 === 0 ? ends[0] : h)))).toContain('row');
+    const least = Math.min(...ends); const span = Math.max(...ends) - least;
+    expect(faults(ends.map((h) => least + ((h - least) / span) * (config.walk.bodyWidthM / 2)))).toContain('spread');
+  });
+
   it('shows the two thick cut stubs in a view of the unit, one at each side of the way: the bark of both hangs whole inside the frame of the layout\'s camera of one picture the unit is judged beside', () => {
     // LOOK has two short cut log ends hanging from the lianas at the top of its frame (the lead, Dec 3, 2026, 3:08 and 4:21 PM MT).
     // The cameras are the layout's, of the pictures the views of this unit are judged beside. The bark is the surface the trunks wear.

@@ -1,10 +1,11 @@
+import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import type { FolderDrawing } from '../../src/core/draw.ts';
 import { walkSeam } from '../../src/capture/walked.ts';
 import { MODES } from '../../src/capture/interface.ts';
 import { START_PRESET } from '../../src/capture/presets.ts';
-import { checkWritten, drawAll, drawEach, gatherDrawings, gatherRigSlots, partsOfSlots, sceneByDefault, WorldRun, type WrittenInput } from '../../src/capture/world.ts';
+import { checkWritten, drawAll, drawEach, DrawingRefused, gatherDrawings, gatherRigSlots, partsAtFault, partsOfSlots, sceneByDefault, WorldRun, type WrittenInput } from '../../src/capture/world.ts';
 import type { System, TickInputs, WorldState } from '../../src/walk/contract.ts';
 import { readWalkSources } from '../../src/walk/sources-node.ts';
 import { partOf } from '../../src/scenes/area.ts';
@@ -12,7 +13,7 @@ import { inside } from '../../src/walk/geometry.ts';
 import { floorAt, makeState, makeWorld, movingOf, SET_BACK_PRESET, setBackPresets, stillInputs } from '../../src/walk/state.ts';
 import { gatherSystems } from '../../src/walk/systems.ts';
 import { testWorld } from '../../src/walk/testworld.ts';
-import { SMALL_RIG, smallRig, smallWorld, UNREAD_WORLD, type SmallPart } from './small-world/small-world.ts';
+import { FAULT_PART, SMALL_RIG, smallRig, smallWorld, UNREAD_WORLD, type SmallPart } from './small-world/small-world.ts';
 import { BOX, smallSources, smallSystem } from './small-world/system.ts';
 
 const ROOT = resolve(__dirname, '..', '..');
@@ -161,6 +162,42 @@ describe('the gathering of the folders\' drawings', () => {
     expect(list.length).toBe(9);
     const bad: FolderDrawing = { slot: 'bad', draw: () => [{ is: 'standin', part: 'x', unit: 'nowhere', standIn: true, shape: { kind: 'box', size: [1, 1, 1] }, pose: { p: [0, 0, 0], q: [0, 0, 0, 1] } }] };
     expect(() => drawAll([folder, bad], { small: { swingTicks: 240, taken: false } }, 12, UNREAD_WORLD, units)).toThrow(/slot "bad"[\s\S]*not a unit of the config/);
+  });
+
+  it('refuses a list with a refusal that carries the folder\'s slot, the tick and the names of the parts at fault, each once, in the list\'s order', () => {
+    const part = { swingTicks: 240, taken: false };
+    // The small world with its box twice from tick 5.
+    const faulty = smallWorld(units[0], undefined, 5) as FolderDrawing;
+    expect(drawAll([faulty], { small: part }, 4, UNREAD_WORLD, units).length).toBe(9);
+    const second: FolderDrawing = { slot: 'second', draw: () => [] };
+    let refused: unknown = null;
+    try {
+      drawAll([second, faulty], { small: part }, 7, UNREAD_WORLD, units);
+    } catch (e) {
+      refused = e;
+    }
+    // The first folder's list is whole; the second's is refused, by its own slot's name.
+    expect(refused).toBeInstanceOf(DrawingRefused);
+    const r = refused as DrawingRefused;
+    expect([r.slot, r.tick, r.parts]).toEqual(['small', 7, [FAULT_PART]]);
+    expect(r.message).toMatch(/^The drawing of the slot "small" hands over a list the drawing contract finds fault in at tick 7:\n- thing 8 \(small\.box\): /);
+    // The names are read from the things the faults name: a part, the id of words, and nothing for a fault of the whole list.
+    const list = [{ part: 'a' }, { id: 'words.b' }, { part: '' }, null, { part: 'a' }];
+    expect(partsAtFault(list, ['thing 4 (a): x', 'thing 1: y', 'thing 0 (a): z', 'thing 2: no name', 'thing 3: not a thing', 'The marks on the water are not a list.', 'Mark 1 holds a key'])).toEqual(['a', 'words.b']);
+    expect(partsAtFault('no list', ['thing 0: x'])).toEqual([]);
+  });
+
+  it('looks for the walk\'s own drawing at src/walk/draw.ts, beside the units\', the creatures\' and the hands\'', () => {
+    // The file is the walk's to lay there; until it does, what can be held is the list of places the build looks in.
+    const source = readFileSync(resolve(ROOT, 'src', 'capture', 'world.ts'), 'utf8');
+    const places = /const found = import\.meta\.glob<[^>]*>\(\[([^\]]*)\]/.exec(source);
+    expect(places).not.toBeNull();
+    expect(places![1].split(',').map((place) => place.trim().replace(/'/g, ''))).toEqual(['../scenes/*/draw.ts', '../creatures/*/draw.ts', '../hands/draw.ts', '../walk/draw.ts']);
+    // A drawing at that place is gathered like any other: after the others, by the order of the paths, and it is no rig.
+    const walks: FolderDrawing = { slot: 'walkmarks', draw: () => [], marks: () => [] };
+    const files = { '../walk/draw.ts': { drawing: walks }, '../scenes/zeta/draw.ts': { drawing: folder } };
+    expect(gatherDrawings(files).map((d) => d.slot)).toEqual(['small', 'walkmarks']);
+    expect(gatherRigSlots(files)).toEqual([]);
   });
 });
 
