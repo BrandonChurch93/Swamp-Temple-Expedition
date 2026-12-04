@@ -95,13 +95,22 @@ export function walkSeam(world: World, drawings: readonly FolderDrawing[], optio
         const place = placeOf(preset);
         let why: string | null = null;
         if ('no' in place) why = place.no;
-        else if (floorAt(world.ground, place.p[0], place.p[2]) === null) {
-          why = `No folder hands in a floor at ${place.where} yet (x ${place.p[0]}, z ${place.p[2]}): the walker would stand on nothing, and the view would be empty there.`;
-        } else {
+        else {
+          // The state first: a floor that moves (a boat) is known only in a state, and the walker of a preset may
+          // stand on one where the ground hands in no floor under it (addendum 013, rule 3: the bed is no floor).
+          let state: WorldState | null = null;
           try {
-            makeState(world, config.seed, preset);
+            state = makeState(world, config.seed, preset);
           } catch (e) {
             why = `The walk makes no state for it: ${(e as Error).message}`;
+          }
+          // The floor is asked where that state puts the walker's feet (the boat he starts in lies out on the water,
+          // not at the first point of the path). Where no state can be made, the ground alone is asked at the place.
+          const feet = state === null ? place.p : state.walker.feet;
+          const floors = [...world.ground.floors, ...(state === null ? [] : movingOf(world, state).flatMap((m) => m.moving.floors))];
+          if (floorAt({ floors }, feet[0], feet[2]) === null) {
+            const there = feet[0] === place.p[0] && feet[2] === place.p[2] ? `at ${place.where}` : `where the state of the preset puts the walker, away from ${place.where}`;
+            why = `No folder hands in a floor ${there} yet (x ${feet[0]}, z ${feet[2]}), on the ground or moving in that state: the walker would stand on nothing, and the view would be empty there.`;
           }
         }
         lacks.set(preset, why);
