@@ -1,0 +1,32 @@
+{
+ "note": "The picture for the painted dome beyond the fog (kit/03-METHOD.md, The places: far things are real geometry out to where fog hides them, and a painted dome beyond that; the lead's note n2040, Dec 3, 2026, 8:44 PM MT, point 5). One picture for the outdoor areas, painted by pipeline/blender/scenes/dome.py: far trunks and canopy masses as faint shapes round the whole horizon, as LOOK has them behind the temple. Up: the upward part of the eye ray, from the water's line at the picture's foot to topUp01 at its top. The picture has one channel: how much a far shape covers the sky behind it (0 none, 255 whole), fainter the farther; the look tints it from its own keys (look_builder, Dec 3, 2026, 8:58 PM MT). Across, the middle of the picture looks along -z and the angle grows toward +x; the seam lies at +z. The trunks' girth, flare, height and the distances between which they stand are the look's own far trunks' (farTrunks) and the sky dome's radius (sky.domeRadiusM), read by code. Every number below is a working number of the script, set by eye beside the picture, the build's starting number.",
+ "size": [4096, 1024],
+ "topUp01": 0.8,
+ "trunks": {
+  "count": 220,
+  "coverNear01": 0.34,
+  "coverFar01": 0.07,
+  "nearerPower": 1.8,
+  "edgePx": 1.2,
+  "leanRadPerUp": 0.05,
+  "footFade01": 0.25
+ },
+ "crowns": {
+  "radiusM": [9.0, 16.0],
+  "flat": 0.5,
+  "coverOfTrunk": 1.1,
+  "lobes": [5, 9],
+  "lobeOfRadius": [0.35, 0.7],
+  "spread": 0.9,
+  "soft": 0.9
+ },
+ "roof": {
+  "fromUp01": 0.3,
+  "fullUp01": 0.6,
+  "cover01": 0.45,
+  "ragged": 0.45,
+  "thin01": 0.35,
+  "holes": [0.35, 0.6],
+  "clumps": [[24, 6, 0.5], [60, 14, 0.3], [150, 36, 0.2]]
+ }
+}
