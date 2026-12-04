@@ -243,6 +243,9 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
           }
         });
         inside.showAlone(ctx.diagnostic === LIGHT_VIEW ? ((ctx as { lightGroup?: string | null }).lightGroup ?? null) : null);
+        // The stand-ins take the inside's light on the look file's one plain grey, as they do outside: the drawer's
+        // own fixed pale greys stood unlit in the dark of a room.
+        const asTheyWere = inside.lightStandIns(scene.group, ctx.diagnostic === LIGHT_VIEW);
         scene.group.add(inside.rig);
         try {
           r.setRenderTarget(ctx.sceneTarget);
@@ -251,6 +254,7 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
           r.render(scene.group, ctx.camera);
         } finally {
           scene.group.remove(inside.rig);
+          asTheyWere();
           for (const o of dark) o.visible = true;
         }
         ctx.accumulate();

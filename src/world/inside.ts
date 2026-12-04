@@ -6,6 +6,7 @@
 // run almost side by side as the sun's do, and it lights what stands in it and a patch where it lands. The soft
 // light is the same daylight thrown back by the room: a small share of it, from all round.
 //
+// The grey stand-ins take this light on the look file's one plain grey (`lightStandIns`).
 // Not here yet, and said so: the cone casts no shadow (a root in the shaft does not shade the floor under it);
 // the shaft in the mist and the dust; the lantern; the heart's sun through the leaves; the net of light on the
 // roof of the flooded room.
@@ -182,6 +183,9 @@ export class InsideLook {
   private readonly strength: number;
   private readonly share: number;
   private readonly group: string;
+  private readonly standIn: LookNumbers['standIn'];
+  /** The one plain grey a stand-in wears under the inside's light. */
+  readonly plain: THREE.MeshStandardMaterial;
 
   constructor(facts: { look: LookNumbers; layout: unknown; openings: string }) {
     const { look, layout, openings } = facts;
@@ -190,6 +194,8 @@ export class InsideLook {
     const n = look.inside;
     const colour = new THREE.Color().setRGB(light.colour[0], light.colour[1], light.colour[2], THREE.LinearSRGBColorSpace);
     this.group = openings;
+    this.standIn = look.standIn;
+    this.plain = new THREE.MeshStandardMaterial({ roughness: look.standIn.roughness01, metalness: 0, side: THREE.DoubleSide });
     this.strength = light.strength;
     this.share = n.bounce01;
     this.shafts = shaftsOf(layout, n);
@@ -224,5 +230,28 @@ export class InsideLook {
     const on = group === null || group === this.group ? 1 : 0;
     for (const cone of this.cones) cone.intensity = this.strength * on;
     this.soft.intensity = this.strength * this.share * on;
+  }
+
+  /**
+   * Lays the inside's light on the grey stand-ins of a group for one sample, and hands back what puts them as they
+   * were. The drawer draws a stand-in unlit, in a fixed pale grey for each way a face looks: inside, under the
+   * inside's own light, such a box stood out pale and flat in a dark room. Here it wears the one plain grey the look
+   * file gives a stand-in (`standIn`), as it does outside, so that a box in the dark is dark. In the view that shows
+   * the light without surfaces (`white`) it is white.
+   */
+  lightStandIns(group: THREE.Object3D, white: boolean): () => void {
+    const grey = white ? 1 : this.standIn.albedo01;
+    this.plain.color.setRGB(grey, grey, grey, THREE.LinearSRGBColorSpace);
+    const were: [THREE.Mesh, THREE.Material | THREE.Material[]][] = [];
+    group.traverse((o) => {
+      const mesh = o as THREE.Mesh;
+      if (mesh.isMesh === true && (o.userData as { standIn?: unknown }).standIn === true) {
+        were.push([mesh, mesh.material]);
+        mesh.material = this.plain;
+      }
+    });
+    return () => {
+      for (const [mesh, material] of were) mesh.material = material;
+    };
   }
 }
