@@ -209,6 +209,16 @@ def tone_of(p, tag):
     if HD: lift = lerp(lift, HD.get('paleLift01', lift), h)
     return dark * (1 + lift * pale * band)
 
+def tint_of(p, tag):
+    """How far the hide's colour goes toward the look's second tint at a point (hide.tint; 0 the hide's own colour, 1 the tint: the grey goes tan):
+    most on the belly and under the jaw, eased out up the flank. None on a leg, a tooth or an eye."""
+    T = HIDE.get('tint')
+    if not T or tag in T['noneOn']: return 0.0
+    s = clamp((p[2] + LONG / 2) / LONG)
+    _, lo, _, hi = section(s)
+    k = clamp(((p[1] - lo) / (hi - lo) - T['from01']) / (T['to01'] - T['from01']))
+    return T['most01'] * (1 - k * k * (3 - 2 * k))
+
 def fleck_of(p, tag):
     """How much moss lies on a point, for the red of the look's masks (0 none, the hide as it is; up to 1 in a fleck): small green flecks strewn over
     the back, the head's top and the upper flank, in drifts, the same at every run. None on a tooth or an eye."""
@@ -903,8 +913,14 @@ def make_objects(sh, bones):
     # The hide's tone, one number a point, in an attribute of its own; and the look's masks as the mesh's colour (never a colour: red moss, green wet, blue open).
     tone = me.attributes.new(HIDE['attribute'], 'FLOAT', 'POINT')
     masks = me.color_attributes.new(HIDE['masks'], 'FLOAT_COLOR', 'POINT')
+    # The tint, one number a point, in an attribute of its own (hide.tint), as the look reads it: only where the table has it.
+    tint = me.attributes.new(HIDE['tint']['attribute'], 'FLOAT', 'POINT') if HIDE.get('tint') else None
+    # Each is fetched again by its name once all are made: a handle taken before a later one was made no longer holds.
+    tone, masks = me.attributes[HIDE['attribute']], me.color_attributes[HIDE['masks']]
+    if tint: tint = me.attributes[HIDE['tint']['attribute']]
     for i, (p, tag) in enumerate(zip(sh.v, sh.t)):
         tone.data[i].value = tone_of(p, tag)
+        if tint: tint.data[i].value = tint_of(p, tag)
         masks.data[i].color = (fleck_of(p, tag), 0.0 if tag in HIDE['dryKinds'] else wet_of(p), 1.0, 1.0)
     me.color_attributes.active_color = masks; me.color_attributes.render_color_index = 0
     skin_ob = bpy.data.objects.new(UNIT, me)
@@ -966,6 +982,10 @@ def file_hide(file):
             if HIDE['attribute'] in prim['attributes']:
                 acc, v = numbers(prim['attributes'][HIDE['attribute']])
                 row['tone'] = {'type': acc['type'], 'component': acc['componentType'], 'count': acc['count'], 'least': min(x[0] for x in v), 'most': max(x[0] for x in v)}
+            if HIDE.get('tint') and HIDE['tint']['attribute'] in prim['attributes']:
+                acc, v = numbers(prim['attributes'][HIDE['tint']['attribute']])
+                row['tint'] = {'type': acc['type'], 'component': acc['componentType'], 'count': acc['count'], 'least': min(x[0] for x in v), 'most': max(x[0] for x in v),
+                               'over0': sum(1 for x in v if x[0] > 0), 'overHalf': sum(1 for x in v if x[0] > 0.5)}
             if MASKS_IN_FILE in prim['attributes']:
                 acc, v = numbers(prim['attributes'][MASKS_IN_FILE])
                 row['masks'] = {'type': acc['type'], 'component': acc['componentType'], 'normalized': bool(acc.get('normalized')), 'count': acc['count'],
@@ -1198,6 +1218,15 @@ def render(png):
             tree.links.new(tone.outputs['Fac'], both.inputs[0]); tree.links.new(wet.outputs['Result'], both.inputs[1])
             toned = tree.nodes.new('ShaderNodeVectorMath'); toned.operation = 'SCALE'
             tree.links.new(tex.outputs['Color'], toned.inputs[0]); tree.links.new(both.outputs['Value'], toned.inputs['Scale'])
+            # The tint, as the look lays it: the colour times a mix from white to the look's second tint by the point's number (hide.tint).
+            if HIDE.get('tint') and 'secondTint' in T:
+                by = tree.nodes.new('ShaderNodeAttribute'); by.attribute_name = HIDE['tint']['attribute']
+                tan = tree.nodes.new('ShaderNodeMix'); tan.data_type = 'RGBA'
+                tan.inputs[6].default_value = (1, 1, 1, 1); tan.inputs[7].default_value = (*T['secondTint'], 1)
+                tree.links.new(by.outputs['Fac'], tan.inputs[0])
+                tinted = tree.nodes.new('ShaderNodeVectorMath'); tinted.operation = 'MULTIPLY'
+                tree.links.new(toned.outputs['Vector'], tinted.inputs[0]); tree.links.new(tan.outputs[2], tinted.inputs[1])
+                toned = tinted
             tree.links.new(toned.outputs['Vector'], bsdf.inputs['Base Color'])
             # The flecks, for the take's picture only: where the masks' red says moss, the colour goes toward a green (in the page the look draws the moss itself).
             if 'mossColour' in T:
@@ -1265,4 +1294,5 @@ if out:
 if out:
     for row in HIDE_HELD:
         print(f"{UNIT}: the hide in the file: {row['material']}: {row['points']} points; {HIDE['attribute']} {row['tone']['type']} of component {row['tone']['component']}, from {row['tone']['least']:.3f} to {row['tone']['most']:.3f}; {MASKS_IN_FILE} {row['masks']['type']} of component {row['masks']['component']}{' normalised' if row['masks']['normalized'] else ''}: red at most {row['masks']['redMost']:.3f}, green {row['masks']['greenLeast']:.3f} to {row['masks']['greenMost']:.3f}, blue at least {row['masks']['blueLeast']:.3f}")
+        if 'tint' in row: print(f"{UNIT}: the tint in the file: {HIDE['tint']['attribute']} {row['tint']['type']} of component {row['tint']['component']} on {row['tint']['count']} points, from {row['tint']['least']:.3f} to {row['tint']['most']:.3f}; over 0 on {row['tint']['over0']}, over 0.5 on {row['tint']['overHalf']}")
 if flag('render'): render(flag('render')); print(f'{UNIT}: render {flag("render")}')

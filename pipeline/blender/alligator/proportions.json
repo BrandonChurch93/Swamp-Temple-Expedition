@@ -531,6 +531,12 @@
       "note": "The working render with --tone on wears what the file holds, as the look will lay it: the sheet's colour times the point's tone (hide.attribute), darkened by wetDark01 where the masks' green says wet, and smoother there (wetRough01 against rough01).",
       "rough01": 0.38,
       "wetRough01": 0.16,
+      "secondTint": [
+        1,
+        0.76,
+        0.51
+      ],
+      "secondTintNote": "For the take's picture only: look_builder's number of Dec 3, 2026, 10:11 PM MT (its secondTint, which it tunes on its own still), copied here so that the working render lays the tint as the look does: the colour times a mix from white to this by the point's _TINT. The page reads the look's own number, never this one.",
       "mossColour": [
         0.16,
         0.24,
@@ -684,6 +690,20 @@
     "note": "The hide's tone and its wet, written into the file (the lead, Dec 3, 2026, 4:52 PM MT, point 4; the name agreed with look_builder the same day, 4:57 PM MT). TONE: one number a point in an attribute of its own (attribute), which the look multiplies onto the sheet's colour: 1 is the sheet as it is, under 1 darker, over 1 lighter. After the sheet (T-F): near black on the back, paler bands on flank and tail, pale under the jaw. By how high a point lies in the body's own section at its place along the length (0 the underside, 1 the top): from darkFrom01 up to darkTo01 the tone falls to darkest01; from paleTo01 down to paleFrom01 it rises by up to paleLift01, in so many bands along the body from bandsFrom01 of the length to the tail's tip, a band's gap keeping bandLow01 of the rise; before bandsFrom01 (the head and the throat) the rise is whole. A kind named in byKind has one tone on all its points; a kind named in dryKinds is never wet. WET: the green of the look's masks (masks: the colour attribute's name in Blender, written as COLOR_0; red no moss, blue open): patches of wetMost01 where a field of three waves over the skin (waves: turns a metre along, across and up, and a shift, each) stands over wetFrom01, eased in up to wetTo01. The builder's starting numbers, by eye beside the sheet.",
     "attribute": "_TONE",
     "masks": "Color",
+    "tint": {
+      "attribute": "_TINT",
+      "from01": 0.1,
+      "to01": 0.5,
+      "most01": 1.0,
+      "noneOn": [
+        "tooth",
+        "ball",
+        "pupil",
+        "lid",
+        "leg"
+      ],
+      "note": "The lead's notes of Dec 3, 2026, 9:32 and 9:48 PM MT (T-F: tan on the lower jaw and the belly), and look_builder's mail of Dec 3, 2026, 10:11 PM MT: _TINT is one float a point, 0 the hide's own colour, 1 the colour times the look's second tint (the grey goes tan). Here: most01 at and under from01 of the body's height at the point's place along the length, eased to 0 at to01 of it, so the belly, the underside of the jaw and the lower flank are tan and the back is not. None on the kinds of noneOn. The builder's starting numbers, by eye beside T-F; how it reads in the page is the look's."
+    },
     "darkFrom01": 0.3,
     "darkTo01": 0.7,
     "darkest01": 0.15,
