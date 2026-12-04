@@ -1,11 +1,13 @@
 // The dressing of the hall of roots, as the page draws it until the made shapes are judged: one grey box for each
 // part, where the bake built it, against the wall or the pier it names, clear of the walker's way, stopping
 // nobody and carrying no state. And the hall's made files: each is the file the bake's table names, the table is
-// the one the config names, and together they keep under the rough tier's triangles. Each check fails on a broken
-// copy of what it guards.
+// the one the config names. The hall has two sets from one run of its script (the lead's note of Dec 3, 2026,
+// 8:44 PM MT, point 3): the full set, which no live budget thins, and a smaller one for each tier that
+// `units.<unit>.build.files` names, with the same things in the same places, inside that tier's budget. Each check
+// fails on a broken copy of what it guards.
 import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
-import { relative, resolve, sep } from 'node:path';
+import { dirname, relative, resolve, sep } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { standInsOf } from '../../core/draw.ts';
 import { readWalkSources } from '../../walk/sources-node.ts';
@@ -20,10 +22,14 @@ const sources = readWalkSources(ROOT);
 const world = makeWorld(sources, [system]);
 const body = sources.config.walk.bodyWidthM;
 const atRest = (): ReturnType<typeof standInsOf> => standInsOf(drawing.draw(undefined, 0, world));
-const config = JSON.parse(readFileSync(resolve(ROOT, 'config/showcase.json'), 'utf8')) as { repo: { hostedFileMaxMb: number }; budgets: { rough: { triangles: number } }; units: Record<string, { build: { models: string } }> };
+const config = JSON.parse(readFileSync(resolve(ROOT, 'config/showcase.json'), 'utf8')) as { repo: { hostedFileMaxMb: number }; tiers: Record<string, unknown>; budgets: Record<string, { triangles?: number }>; units: Record<string, { build: { models: string; files: Record<string, string> } }> };
 /** The path of the bake's table, from the root of the repo: the config's. The files the table names lie beside it. */
 const tablePath = config.units[UNIT].build.models;
 const folder = resolve(ROOT, tablePath, '..');
+/** The tables of the smaller sets, by the tier's name: the config's. Each lies beside the files it names. */
+const smallerPaths = config.units[UNIT].build.files;
+type Table = typeof bake;
+const readTable = (path: string): Table => JSON.parse(readFileSync(resolve(ROOT, path), 'utf8')) as Table;
 /** What `dressing.ts` imports as its table, as a path from the root of the repo. */
 const importedTable = (code: string): string[] => [...code.matchAll(/^import table from '([^']+)';$/gm)].map((m) => relative(ROOT, resolve(__dirname, m[1])).split(sep).join('/'));
 const sha = (bytes: Uint8Array): string => createHash('sha256').update(bytes).digest('hex');
@@ -76,20 +82,25 @@ describe('the dressing of the hall of roots', () => {
     // The broken copy of the first check: a list of solids that names a part of the dressing is caught by the same filter.
     expect([...world.ground.solids, { id: dressing[0].part }].filter((s: { id: string }) => named(s.id))).not.toEqual([]);
   });
-  it('has every made file beside its table as the table names it, byte for byte, no file beside it that the table does not name, and all of them under the rough tier\'s triangles', () => {
-    const faults = (rows: typeof bake.parts): string[] => rows.flatMap((row) => {
-      const file = resolve(folder, row.file);
+  /** What is wrong between a table's rows and the files beside it: a size, the bytes, a file too large for the repo. */
+  const fileFaults = (rows: typeof bake.parts, beside: string): string[] => rows.flatMap((row) => {
+      const file = resolve(beside, row.file);
       const out: string[] = [];
       if (statSync(file).size !== row.bytes) out.push(`${row.file}: ${statSync(file).size} bytes on disk, ${row.bytes} in the table`);
       if (sha(readFileSync(file)) !== row.sha256) out.push(`${row.file}: not the bytes the table names`);
       if (statSync(file).size >= config.repo.hostedFileMaxMb * 1024 * 1024) out.push(`${row.file}: over the largest file the repo hosts`);
       return out;
     });
+  const triangles = (rows: typeof bake.parts): number => rows.reduce((sum, row) => sum + row.triangles, 0);
+  it('has every made file of the full set beside its table as the table names it, byte for byte, and no file beside it that neither the table nor a smaller set names', () => {
+    const faults = (rows: typeof bake.parts): string[] => fileFaults(rows, folder);
     expect(faults(bake.parts)).toEqual([]);
     expect(faults(bake.parts.map((row, i) => (i === 0 ? { ...row, bytes: row.bytes + 1 } : row)))).not.toEqual([]);
     expect(faults(bake.parts.map((row, i) => (i === 0 ? { ...row, sha256: sha(new Uint8Array([i])) } : row)))).not.toEqual([]);
     const tableName = relative(folder, resolve(ROOT, tablePath));
-    const strays = (names: string[]): string[] => names.filter((name) => name !== tableName && !bake.parts.some((row) => row.file === name));
+    // The folder of a smaller set lies in the full set's folder, and is no stray there.
+    const smallerFolders = Object.values(smallerPaths).map((path) => relative(folder, dirname(resolve(ROOT, path))).split(sep)[0]);
+    const strays = (names: string[]): string[] => names.filter((name) => name !== tableName && !smallerFolders.includes(name) && !bake.parts.some((row) => row.file === name));
     expect(strays(readdirSync(folder))).toEqual([]);
     expect(strays([...readdirSync(folder), `${bake.parts[0].file}.old`])).not.toEqual([]);
     // Every file hangs on a part: a thing of the layout that the unit draws, or a part of the dressing.
@@ -98,11 +109,72 @@ describe('the dressing of the hall of roots', () => {
     expect(orphans(bake.parts)).toEqual([]);
     expect(orphans([...bake.parts, { ...bake.parts[0], part: `${bake.parts[0].part}-twice` }])).not.toEqual([]);
     for (const d of dressing) expect(bake.parts.filter((row) => row.part === d.part).length, d.part).toBe(1);
-    // The budget of the rough tier (the lead's note of Dec 3, 2026, 5:54 PM MT): met before the files are offered.
-    const triangles = (rows: typeof bake.parts): number => rows.reduce((sum, row) => sum + row.triangles, 0);
+    // The table's own sum is the sum of its rows. The full set is held to no live budget (the lead's note of Dec 3,
+    // 2026, 8:03 PM MT: the film tier's shapes are not thinned to meet the rough tier's).
     expect(triangles(bake.parts)).toBe(bake.triangles);
-    expect(triangles(bake.parts)).toBeLessThanOrEqual(config.budgets.rough.triangles);
-    expect(triangles([...bake.parts, { ...bake.parts[0], triangles: config.budgets.rough.triangles }])).toBeGreaterThan(config.budgets.rough.triangles);
+    expect(triangles([...bake.parts, bake.parts[0]])).not.toBe(bake.triangles);
+  });
+  /** What is wrong with a smaller set beside the full one: a tier the config has not, a budget passed, a thing left out or added, another file, material or place, a row heavier than the full set's. */
+  const smallerFaults = (tier: string, small: Table, full: Table = bake): string[] => {
+    const out: string[] = [];
+    if (!(tier in config.tiers)) out.push(`${tier}: no tier of the config`);
+    const budget = config.budgets[tier]?.triangles;
+    if (budget === undefined) out.push(`${tier}: the config holds no budget of triangles for it`);
+    else if (triangles(small.parts) > budget) out.push(`${tier}: ${triangles(small.parts)} triangles, over the tier's ${budget}`);
+    if (triangles(small.parts) !== small.triangles) out.push(`${tier}: the table's sum is not the sum of its rows`);
+    if (small.unit !== full.unit) out.push(`${tier}: the table of another unit`);
+    for (const row of full.parts) {
+      const mine = small.parts.filter((r) => r.part === row.part);
+      if (mine.length !== 1) { out.push(`${tier}: ${row.part} stands ${mine.length} times in the smaller set`); continue; }
+      if (mine[0].file !== row.file) out.push(`${tier}: ${row.part} lies in another file`);
+      if (mine[0].materials.join() !== row.materials.join()) out.push(`${tier}: ${row.part} wears other materials`);
+      if (mine[0].triangles > row.triangles) out.push(`${tier}: ${row.part} is heavier than in the full set`);
+    }
+    for (const row of small.parts) if (!full.parts.some((r) => r.part === row.part)) out.push(`${tier}: ${row.part} is no part of the full set`);
+    for (const d of full.dressing) {
+      const mine = small.dressing.filter((r) => r.part === d.part);
+      if (mine.length !== 1) { out.push(`${tier}: the dressing ${d.part} stands ${mine.length} times in the smaller set`); continue; }
+      if (mine[0].at !== d.at || mine[0].name !== d.name) out.push(`${tier}: ${d.part} lies against another solid`);
+      // The same place: no face of its box stands a body's width or more from the full set's.
+      if ([...d.min, ...d.max].some((v, k) => Math.abs(v - [...mine[0].min, ...mine[0].max][k]) >= body)) out.push(`${tier}: ${d.part} lies elsewhere than in the full set`);
+    }
+    return out;
+  };
+  it('has for each tier that the config names a smaller set of the same things in the same places, its files beside its table byte for byte, inside that tier\'s budget', () => {
+    const tiers = Object.entries(smallerPaths);
+    expect(tiers.length).toBeGreaterThan(0);
+    for (const [tier, path] of tiers) {
+      const small = readTable(path);
+      const beside = dirname(resolve(ROOT, path));
+      expect(smallerFaults(tier, small), tier).toEqual([]);
+      expect(fileFaults(small.parts, beside), tier).toEqual([]);
+      const tableName = relative(beside, resolve(ROOT, path));
+      expect(readdirSync(beside).filter((name) => name !== tableName && !small.parts.some((row) => row.file === name)), tier).toEqual([]);
+      // It is a smaller set and no copy of the full one.
+      expect(triangles(small.parts), tier).toBeLessThan(triangles(bake.parts));
+    }
+  });
+  it('fails on a broken copy of a smaller set: a tier the config has not, the budget passed, a thing left out, one added, another file, another material, a heavier row, a part of the dressing left out or set elsewhere, and bytes that are not the table\'s', () => {
+    const [tier, path] = Object.entries(smallerPaths)[0];
+    const small = readTable(path);
+    const beside = dirname(resolve(ROOT, path));
+    const withRow = (row: Table['parts'][number]): Table => ({ ...small, parts: small.parts.map((r, i) => (i === 0 ? row : r)) });
+    const first = small.parts[0];
+    expect(smallerFaults(`${tier}-twice`, small)).not.toEqual([]);
+    expect(smallerFaults(tier, { ...small, parts: [...small.parts, { ...first, part: `${first.part}-twice`, triangles: config.budgets[tier].triangles! }] })).not.toEqual([]);
+    expect(smallerFaults(tier, { ...small, parts: small.parts.slice(1), triangles: small.triangles - first.triangles })).not.toEqual([]);
+    expect(smallerFaults(tier, { ...small, parts: [...small.parts, { ...first, part: `${first.part}-twice`, triangles: 0 }] })).not.toEqual([]);
+    expect(smallerFaults(tier, withRow({ ...first, file: `${first.file}.old` }))).not.toEqual([]);
+    expect(smallerFaults(tier, withRow({ ...first, materials: [...first.materials, first.materials[0]] }))).not.toEqual([]);
+    const fullFirst = bake.parts.find((r) => r.part === first.part)!;
+    expect(smallerFaults(tier, { ...withRow({ ...first, triangles: fullFirst.triangles + first.triangles }), triangles: small.triangles + fullFirst.triangles })).not.toEqual([]);
+    expect(smallerFaults(tier, { ...small, dressing: small.dressing.slice(1) })).not.toEqual([]);
+    expect(smallerFaults(tier, { ...small, dressing: small.dressing.map((d, i) => (i === 0 ? movedBy(d, [body, 0, 0]) : d)) })).not.toEqual([]);
+    expect(smallerFaults(tier, { ...small, triangles: small.triangles + first.triangles })).not.toEqual([]);
+    expect(fileFaults(withRow({ ...first, bytes: first.bytes + first.bytes }).parts, beside)).not.toEqual([]);
+    expect(fileFaults(withRow({ ...first, sha256: fullFirst.sha256 }).parts, beside)).not.toEqual([]);
+    // The full set's own files are no smaller set: read from the full set's folder, the smaller table's rows do not hold.
+    expect(fileFaults(small.parts, folder)).not.toEqual([]);
   });
   it('reads the table the config names (`units.<unit>.build.models`), and a table read from another place is caught', () => {
     const code = readFileSync(resolve(__dirname, 'dressing.ts'), 'utf8');

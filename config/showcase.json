@@ -721,7 +721,9 @@
       "pending": [],
       "build": {
         "models": "public/models/roots/models.json",
-        "modelsNote": "The table of the unit's built models, from the root of the repo (src/scenes/roots/dressing.ts): the files it names lie in its own folder, written by the bake that pipeline/blender/roots/RECIPE.md names. A path, no number. The build's starting number (addendum 005, rule 23), set by the builder of src/scenes/roots/ on the lead's word of Dec 3, 2026, 6:45 PM MT (note n1845, point 2)."
+        "modelsNote": "The table of the unit's built models, from the root of the repo (src/scenes/roots/dressing.ts): the files it names lie in its own folder, written by the bake that pipeline/blender/roots/RECIPE.md names. A path, no number. The build's starting number (addendum 005, rule 23), set by the builder of src/scenes/roots/ on the lead's word of Dec 3, 2026, 6:45 PM MT (note n1845, point 2).",
+        "files": { "rough": "public/models/roots/rough/models.json" },
+        "filesNote": "The tables of the unit's smaller sets, by the name of a tier of `tiers`, each from the root of the repo and beside the files it names: the same things in the same places as the full set of `models`, made by the same run of the script that pipeline/blender/roots/RECIPE.md names, with fewer sides and segments and the thin strands merged. A tier that is not named here takes the full set. The set named for `rough` keeps inside `budgets.rough` (src/scenes/roots/dressing.test.ts). Paths, no number. The build's starting number (addendum 005, rule 23), set by the builder of src/scenes/roots/ on the lead's word of Dec 3, 2026, 8:44 PM MT (note n2040, point 3)."
       }
     },
     "flooded": {
