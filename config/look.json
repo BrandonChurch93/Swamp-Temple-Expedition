@@ -130,6 +130,17 @@
         "fromMNote": "The build's starting number, set by the quality team on Dec 4, 2026, with the stills of the hall's far end beside S07 (view roots.test, the webs and the veil of scenes_far_builder's take 26 laid in a scratch tree; the lead's notes n2290, point 3, and n2310, point 4); it is tuned by measuring, and every change is logged. The layout's note on this opening is \"A soft glow through the webs\": the daylight of a hole open to the sky, which spreads below it, where the gap in the right wall gives the sun's own beam. MEASURED in the far end's part of the frame (preview tier, 1280 by 720, grey of 255, fifth, middle and ninety-fifth of a hundred): from 30 m behind, as every shaft before, 20 / 62 / 173; from 3 m 21 / 69 / 173; from 1.2 m 24 / 76 / 173; from 0.8 m 25 / 78 / 173; from 0.5 m 30 / 79 / 173, with the whole hall lifted (mean grey 26.4 to 31.3); S07 has 74 / 99 / 134 there. 1 m is kept: nearer gains little at the far end and lights the hall. What S07 has more is the mist that glows in this light, which the inside does not draw yet."
       }
     },
+    "shaftTintByFire": {
+      "note": "What the light of the group `openings` is multiplied by in one shaft, red, green and blue, by the name of its entry of `fires` in world/layout.json; a shaft that is not named here takes the group's light as it is. The sun's own beam through a gap is gold and strong; the daylight of a hole open to the sky is pale. A name here that the layout does not carry is a loud failure.",
+      "Gap high in the right wall": {
+        "tint": [
+          6.4,
+          4.6,
+          2.6
+        ],
+        "tintNote": "The build's starting number, set by the quality team on 5:11 AM MT, Dec 4, 2026, with stills of the hall beside S07 (view roots.test, 1280 by 720, scenes_far_builder's d093116b laid on this branch in a scratch tree); it is tuned by measuring, and every change is logged. In S07 the gap high in the right wall throws the sun's own beam, gold, onto a bright warm patch on the paving, where the holes in the roof give pale daylight; with one light for all openings the patch stood grey and dim. MEASURED on the patch the gap's light lays on the floor and on what stands in it (the brightest three tenths of the pixels this light moves; mean red, green, blue of 255): with the group's light as it is 111, 103, 87 (red to blue 1.27); [2.6, 2.0, 1.25] gave 150, 131, 94 (1.61); [4.0, 2.9, 1.6] 169, 149, 104 (1.63); [5.0, 3.7, 2.15] 178, 160, 117 (1.52); [6.0, 4.5, 2.7] 184, 168, 128 (1.44), no pixel of the frame at 250 or over; S07's patch has 200, 170, 132 (1.51) and its brightest hundredth 254, 247, 203. The far end's part and the gauze keep their numbers: this light does not reach them."
+      }
+    },
     "shaftSoft01": 0.35,
     "shaftSoft01Note": "The build's starting number, set by the quality team on Dec 3, 2026, before any frame of the inside was drawn or measured against a picture; it is tuned by measuring, and every change is logged. How soft the rim of a shaft is: the share of its half width over which it fades (0 a hard rim, 1 soft to the middle).",
     "shaftEdgeSoftM": 0.1,
