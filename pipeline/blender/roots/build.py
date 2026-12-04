@@ -225,8 +225,13 @@ def grown(sh, kind, l2, h2, j, thin, sgn, lo, hi, rng):
 def build():
     facts = {'solids': 0, 'blocks': 0, 'leftOpen': [s['name'] for s in AREA['solids'] if s['kind'] == 'void']}
     shift = 0   # take 30: what grows in the joints is drawn by the count of stones laid before it; the paving counts as it did (seedStones), so that the walls' files stay the same bytes
+    only, pl = SH.get('only'), ST.get('plain')   # a unit may name the solids this script builds (`only`), and those it lays as one plain box of the wall's stone (`stone.plain`): the hall of roots names neither
     for s in AREA['solids']:
+        if only is not None and s['name'] not in only: continue
         how = laid(s)
+        if pl and (s['kind'] in pl.get('kinds', ()) or s['name'] in pl.get('names', ()) or (how and min(s['size']) < pl['thinnerThanM'])):
+            p_lo, p_hi = box_of(s); plain(shape(f'{UNIT}.{slug(s["name"])}', slug(ST['wall']['material'])), p_lo, p_hi, pl.get('masks', ST['behind']['masks']))
+            facts['solids'] += 1; facts['plain'] = facts.get('plain', 0) + 1; continue
         if not how: continue
         before = facts['blocks']
         kind, course, run, course_r, run_r = how; part = f'{UNIT}.{slug(s["name"])}'; rng = rng_for(s['name']); lo, hi = box_of(s)
