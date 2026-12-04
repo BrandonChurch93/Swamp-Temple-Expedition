@@ -20,7 +20,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Repo: public. It stays public while the build runs (`repo.publicNote`).
 - Open step: batch 13 is on `main` at `0340a44`. Batch 14 is merged next as `lead/batch14` from eight green heads; `engine_builder` runs the five lines; tools' head and the glide's pair wait for batch 15.
 - Open step: the gate of Phase 2: 17 of 19; red: "every part registered", mended by the manager's reading (`tools_builder`, by about 6:45 PM MT); not there: the blockout played at the Live address. Preview 04 is drawn.
-- Open step: the manager's rulings: 013 brings no hold on the deck; 012 brings three reds; `walk_tester` measures `walk_builder`'s `2d28caf` once (since 6:06 PM MT); the gate's line by his reading (`tools_builder`).
+- Open step: the manager's rulings: 013 brings no hold on the deck; 012 brings three reds; `walk_tester` measures `walk_builder`'s `2d28caf` once (since 6:06 PM MT); the gate's line by his reading (`tools_builder`); the hall's dressing (far).
 - Open step: the sound: buying is stopped since Dec 3, 2026, 2:46 PM MT (addendum 010); only Brandon's words lift it; no call is open. `sound_builder` gets other work.
 - Open step: the log owed since `84a1c36`: the manager's mails of Dec 3, 12:20 to 1:42 AM MT; Phase 2's statuses, briefs and reports in short lines.
 - Open step: two kit indexes not yet read by the lead (`kit/01-BRIEF.md`, `kit/09-QA-GAUNTLET.md`), each before the brief that rests on it.
@@ -28,7 +28,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: stills of four more set-back places go to Brandon, drawn fresh on `main`.
 - Open step: owed by the build: the stone's place for Phase 3's clip (addendum 008, rule 15).
 - Open step: the quality team's looks: the lead opens each and sends it.
-- Open step: rulings owed: near's moss take; the register's points (b) to (d) of `tools_builder`; the canopy's leaves by alpha; far trunks; the page copy's name; the slow mover's lane; `walk_builder`'s points.
+- Open step: rulings owed: near's moss take; the register's points (b) to (d) of `tools_builder`; the canopy's leaves by alpha; far trunks; the page copy's name; the slow mover's lane; `walk_builder`'s points; the far canopy's shade.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
 
@@ -440,6 +440,8 @@ none
 - Dec 3, 2026, 6:18 PM MT: the rim on bark stays on as `look_builder` built it (`surfaces.rimAir01` 0.6, `rimWrap` 0.45): at the rough tier it costs nothing it can measure (a still 8.0 to 8.3 s with it, 8.1 to 8.3 s without; MEASURED by it). Judged again in the stills beside `LOOK`.
 - Dec 3, 2026, 6:18 PM MT: the table's one start cue, `B01` "Bow nudges the dock", sounds in the tick that brings the bow to the dock once the boat glides in (near's `d0ff44e`), not at tick 0. Addendum 006 has no row for it; `sound/cues.json` names the bow's wood on wood; it stays before the walker's first act (`src/walk/WALK.md`, line 7; MEASURED by `perform_builder`: B01 at tick 600, the first step asked at tick 743). The comment of `beginsWalk` in `src/walk/timing.ts` is brought in line by `walk_builder`.
 - Dec 3, 2026, 6:18 PM MT: the glide of the boat goes onto `main` as a pair in batch 15 (near's `d0ff44e`, the walk's `2d28caf` once measured, the performer's ride in), not in batch 14. `perform_builder`'s 60 s (`RIDE_WAIT_SECONDS`) stays a number in its code: a fault's limit, not a tuned value.
+- Dec 3, 2026, 6:24 PM MT: by the manager's ruling of 6:21 PM MT the strands that `S07` shows down both wall faces of the hall of roots are dressed geometry (addendum 009, line 112): not cut, no state, no stop of the body, save a thick trunk at the wall that the builder may let stop the body, logged, with the path, the murals' stop and the fight's ground clear. Nothing in `world/layout.json` moves. The hall's shaft comes in through the void, aimed by `kit/03-METHOD.md`, line 192, the direction logged by its builder. Note n1825 went to `scenes_far_builder` at 6:24 PM MT with his points 3 and 4 word for word.
+- Dec 3, 2026, 6:24 PM MT: `look_builder` MEASURED that the far canopy of near's `571b7ee` puts the far end of `boardwalk.look` in shade (colour distance 45.04 against 28.85 without the gate's models). `571b7ee` stays out of batch 15 until the lead has opened its three pictures and ruled between the two ways (near opens the canopy's shape, or the look cuts gaps in its shade). Batch 15 takes hero's measured head `4193bf6`.
 
 ## Calls by the manager
 
@@ -544,6 +546,8 @@ Later calls:
 - The same mail, a reading: "the void stands and the fire's point follows it." "The shaft comes in through the void"; "The layout's entries are mended in its ninth pass, in an addendum after 013. Build on this reading until then."
 - The same mail, a reading: "the landing's water is no floor of the walk. While the boat glides in, its deck is the walker's floor and its edge is shut on every side"; "The way off is onto the platform, at the boat's rest"; "No set-back and no words are added." "It comes as a rule of 013 too, with its test."
 - The same mail: "013 will have no hold on the deck. The alligator gives way: before a walker in the water or on the way down comes to it, or it to him, it has slid under and is no longer shown. The walker is never held for it." "Build nothing on the hold."
+- Dec 3, 2026, 6:21 PM MT, by mail, answering the lead's of 6:08 PM MT (whole in the lead's clone, `out/work/mails/in-manager-1821.txt`): `walk_tester` and the wait of `walk_builder` are taken; the moving floor's edge is taken, "It is rule 3 of 013, which lands after 012". The hall's shafts need no ruling: `kit/03-METHOD.md`, line 192, has it, read with the ruling of 5:49 PM MT: "the shaft comes in through the void". By `S07` the opening's middle lies near [2.5, 2.63, -18.04] and the patch on the floor about x -0.1 to 0.8, z -17.2 to -16.7; "a fall of about 47 degrees over the floor, down to the left and toward the entry. It is a start. The direction is the builder's to aim and log."
+- The same mail, on the root curtains of `S07`: "No move in the layout." The two thick solids "stay, with their cut and the murals". "What `S07` shows on the walls is dressing, by the picture: strands down both wall faces." "It is not cut and carries no state. It stops no body. Where an eye could pass into a thick trunk at the wall, the builder may let that trunk stop the body, logged, with the path, the murals' stop and the fight's ground clear." "The painted blocks that `S07` shows at z -17.25 to -18.7 are the wall's surface." "The layout's width stands." The places and counts stand in the mail; it gets a line in the ninth pass's addendum, after 013.
 
 ## Notes from Brandon
 
@@ -1212,6 +1216,7 @@ none
 - Dec 3, 2026, 6:18 PM MT: Preview 04 is drawn again by `tools_builder` at `7c939e4`: 44 s, 1,320 frames, 2,740,279 bytes, sha256 `fe91cee2…`. Fifteen files go with the status, each opened first (the preview by four frames).
 - Dec 3, 2026, 6:18 PM MT: near's glide of the boat is on `agent/scenes-near-glide` `d0ff44e`, a pair for batch 15. Ruled: B01 sounds when the bow meets the dock; the rim on bark stays on.
 - Dec 3, 2026, 6:21 PM MT: compaction, the hundred-and-fourth. The check of the approved pictures passed, 26 of 26. A mail's logging, edits 105 and 106 and the clock's tick stood before the reading: a fault.
+- Dec 3, 2026, 6:27 PM MT: the manager's mail of 6:21 PM MT is in (Calls by the manager): the hall's shaft comes through the void; `S07`'s wall strands are dressing. Note n1825 to `scenes_far_builder`.
 
 ## From planning (Dec 1, 2026)
 
