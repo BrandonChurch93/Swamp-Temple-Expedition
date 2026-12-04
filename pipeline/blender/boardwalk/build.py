@@ -786,13 +786,27 @@ def branch(s, part, rng):
     """The fallen branch across the deck: bark over a body that is no true round and turns at its knots, a broken end with bare old wood and its fibres,
     the stub of a limb, broken stubs of twigs, moss on its upper side (the lead, Dec 3, 2026, 3:21 PM MT: a fallen branch, not a smooth pipe)."""
     Br = SH['branch']; sh = shape(part, 'swamp-trunk-bark'); wood = shape(part, Br['endMaterial']); c, ax, az = frame_of(s); L = s['size'][0]; r = s['size'][1] / 2; n = Br['rings']; k = rng.random() * 30
+    Ft = Br.get('foot')
     knots = sorted(rng.uniform(0.12, 0.9) for _ in range(rng.randint(*Br['knots']))); turns = [rng.uniform(-1, 1) * Br['turnM'] for _ in knots]
     def aside(q): return sum(t * max(0.0, q - kq) for kq, t in zip(knots, turns)) * L
-    pts = [c + ax * ((i / n - 0.5) * L) + az * (0.22 * math.sin(i / n * 2.6 + 0.4) - 0.1 + 0.05 * nz(k, i * 0.3, 0) + aside(i / n) - aside(0.5)) + Vector((0, 0.035 * nz(0, i * 0.3, k) + (-(r * 2.2) * clamp((abs(i / n - 0.5) * 2 - 0.55) / 0.45) ** 2), 0)) for i in range(n + 1)]
+    pts = [c + ax * ((i / n - 0.5) * L) + az * (0.22 * math.sin(i / n * 2.6 + 0.4) - 0.1 + 0.05 * nz(k, i * 0.3, 0) + aside(i / n) - aside(0.5)) + Vector((0, 0.035 * nz(0, i * 0.3, k) + (0.0 if Ft and i / n < 0.5 else -(r * 2.2) * clamp((abs(i / n - 0.5) * 2 - 0.55) / 0.45) ** 2), 0)) for i in range(n + 1)]
     swell = lambda q: 1 + Br['knotSwell'] * sum(math.exp(-((q - kq) / 0.025) ** 2) for kq in knots)
     rad = [r * (1.25 - 0.7 * i / n) * (1 + 0.12 * nz(k, i * 0.5, 4)) * swell(i / n) for i in range(n + 1)]
-    tube(sh, pts, rad, segs=Br['segs'], tile=0.5, torn_start=rad[0] * Br['tornOfRadius'], broken_end=rad[-1] * Br['tornOfRadius'], end_sh=wood, lump=Br['lump'], skin=Br['skin'], core=Br['endCore'], shut=Br['endShut'])
-    splinters(wood, pts[0], (pts[0] - pts[1]).normalized(), rad[0], f"{s['name']}:splinters:thick end")
+    # The foot (addendum 012, rule 1; the lead's note n1845, point 6): the thick end lies at the deck's side edge; from it the branch goes on over the edge and down
+    # through the water to the bed, as the picture of the broken end shows it. It lies outside the layout's box and beside the deck, never over the planks; it stops no body.
+    allp, allr = pts, rad
+    if Ft:
+        out = pts[0] - pts[-1]; out.y = 0; out.normalize(); t0 = (pts[0] - pts[1]).normalized(); m = Ft['rings']
+        B = Vector((pts[0].x, BED_Y, pts[0].z)) + out * (Ft['outM'] + Ft['underOutM'])
+        C1 = pts[0] + t0 * (Ft['outM'] * Ft['lead']); C2 = B + Vector((0, Ft['riseM'], 0)) - out * Ft['underOutM']
+        def bez(q): return pts[0] * (1 - q) ** 3 + C1 * (3 * q * (1 - q) ** 2) + C2 * (3 * q * q * (1 - q)) + B * q ** 3
+        fp = [bez(j / m) + az * (Ft['strayM'] * nz(k, j * 0.4, 7)) for j in range(m, 0, -1)]
+        fr = [rad[0] * (1 + (Ft['swell'] - 1) * (j / m)) * (1 + 0.1 * nz(k, j * 0.5, 9)) for j in range(m, 0, -1)]
+        allp, allr = fp + pts, fr + rad
+        wet = next((q for q in fp[::-1] if q.y < WATER_Y), fp[0])
+        print('FOOT', {'rings': m, 'meetsTheWaterAt': [round(v, 3) for v in wet], 'bedAt': [round(v, 3) for v in fp[0]], 'girthAtBedM': round(fr[0] * 2, 3)})
+    tube(sh, allp, allr, segs=Br['segs'], tile=0.5, torn_start=allr[0] * Br['tornOfRadius'], broken_end=rad[-1] * Br['tornOfRadius'], end_sh=wood, lump=Br['lump'], skin=Br['skin'], core=Br['endCore'], shut=Br['endShut'])
+    if not Ft: splinters(wood, pts[0], (pts[0] - pts[1]).normalized(), rad[0], f"{s['name']}:splinters:thick end")
     # The stub of a limb that broke off: short, thick, standing up and aside, its end bare.
     i = int(n * rng.uniform(*Br['stubAt'])); a = rng.uniform(-0.9, 0.9); ln = rng.uniform(*Br['stubM']); rs = rad[i] * rng.uniform(*Br['stubOfRadius'])
     d = (ax * (0.35 * rng.choice((-1, 1))) + az * math.sin(a) + Vector((0, math.cos(a), 0))).normalized()

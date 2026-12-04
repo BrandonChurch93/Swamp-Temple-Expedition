@@ -1093,6 +1093,8 @@
     0.6
    ]
   },
+  "foot": {"outM": 0.7, "underOutM": 0.2, "lead": 0.35, "riseM": 1.0, "rings": 20, "swell": 1.5, "strayM": 0.02},
+  "footNote": "The foot (addendum 012, rule 1; the lead's note n1845, point 6): from the thick end at the deck's side edge the branch goes on over the edge and down through the water to the bed (world/layout.json gives the water's level and the bed's), outside the layout's box. outM: how far out from the thick end it meets its last bend above the bed; underOutM: how far further out it stands on the bed; lead: how far it runs on level over the edge before it bends down, as a part of outM; riseM: how high over the bed the last bend lies; rings: how finely it is cut; swell: its girth on the bed as a multiple of the thick end's; strayM: how far it strays aside. With a foot the thick end does not dip into the planks and has no torn end. Working numbers of the bake, set by eye beside the picture of the broken end.",
   "takeNote": "Take 42 (the lead, Dec 3, 2026, 3:21 PM MT: it reads as a fallen branch, not as a smooth pipe): rings: how finely its length is cut; knots: how many knots it has, at each of which it turns aside by up to turnM of its length for each part of its length and swells by knotSwell; twigs: how many stubs of twigs stand on it, each twigM long and twigOfRadius of the branch's girth there, broken at its end; endCore and endShut: as the curtain's; skin: its masks, moss on its upper side and none underneath (as curtain.stemSkin). Its place and its size stay those of world/layout.json. Working numbers of the bake, set by eye."
  }
 }
