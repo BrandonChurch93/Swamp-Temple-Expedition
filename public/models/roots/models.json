@@ -131,9 +131,9 @@
     "leaf-litter",
     "wet-wall-block-stone"
    ],
-   "triangles": 18523,
-   "bytes": 1122996,
-   "sha256": "be22d1eef171b03be31a3883b1b57e0d6e10a7d65bfc54550cdda9530fbbc8ab"
+   "triangles": 21103,
+   "bytes": 1269524,
+   "sha256": "12ce4e4929343bfbde42b070d2c855f8c3eb319d48c42ac9a59c02a7141103ff"
   },
   {
    "part": "roots.hanging-roots-thick-near-left",
@@ -458,7 +458,7 @@
   }
  ],
  "maps": {},
- "triangles": 276739,
+ "triangles": 279319,
  "dressing": [
   {
    "part": "roots.strands-down-the-left-wall",
@@ -658,12 +658,13 @@
  ],
  "stone": {
   "solids": 25,
-  "blocks": 1114,
+  "blocks": 1142,
   "leftOpen": [
    "Gap high in the right wall",
    "Near hole in the roof",
    "Hole in the roof above the webs"
   ],
+  "paving": 182,
   "roots": {
    "solids": 4,
    "roots": 353
@@ -673,7 +674,7 @@
    "strands": 158
   },
   "litter": {
-   "pieces": 702
+   "pieces": 708
   },
   "webs": {
    "cells": 9063,
