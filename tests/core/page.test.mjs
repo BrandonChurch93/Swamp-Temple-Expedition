@@ -1967,6 +1967,35 @@ describe('the world on the page', () => {
     if (filled.length) console.log(`Views that name a state and in which one part fills the frame, in the view of the parts (said, not held):\n${filled.join('\n')}`);
   });
 
+  test('on the site as it ships, the still of the landing keeps what waits on the hands\' post and names it: the machete, the lantern on its hook and the hook on the post stay in the still beside its picture, and what is on the walker is left out; where he carries the two things, they are left out and wait no more', async () => {
+    // The lead's note n2160 (Dec 4, 2026, 12:30 AM MT, point 1a): what waits on the hands' post stays in the
+    // landing's test, marked as waiting. The hands' `waiting` is on main since batch 20 (the lead's note n2310).
+    const POST = ['hands.machete', 'hands.lantern', 'hands.postHook'];
+    // The view the note names: it names no state, so it is drawn where the page starts, before the walker acts.
+    const landing = 'landing.test';
+    expect(CONFIG.keys[CONFIG.views[landing].beside]).toBeDefined();
+    expect(CONFIG.views[landing].state).toBeUndefined();
+    const [sample] = Object.entries(CONFIG.units).find(([, unit]) => unit.lookSample === true);
+    const carried = Object.entries(CONFIG.views).find(([, described]) => described.unit === sample && CONFIG.keys[described.beside] && described.state)[0];
+    const { page, said } = await worldPage({}, 'shipped');
+    const record = (view) => page.evaluate(async (view) => (await window.showcase.still(view)).handsLeftOut, view);
+    const first = await record(landing);
+    expect(first.why).toMatch(/sits beside a picture/);
+    for (const part of POST) expect(first.waiting, part).toContain(part);
+    // Nothing is both left out and kept, and what is left out is on him: his hands, the sheath, the hook on his belt.
+    for (const part of first.waiting) expect(first.parts, part).not.toContain(part);
+    expect(first.parts.length).toBeGreaterThan(0);
+    for (const part of POST) expect(first.parts, part).not.toContain(part);
+    // Where he carries both, neither waits: they are of the hands and are left out of the still beside its picture.
+    const later = await record(carried);
+    for (const part of POST.slice(0, 2)) {
+      expect(later.waiting, part).not.toContain(part);
+      expect(later.parts, part).toContain(part);
+    }
+    expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
+    console.log(`What waits in the still of ${landing} on the site as it ships: ${first.waiting.join(', ')}; left out: ${first.parts.join(', ')}. In ${carried}: waiting ${later.waiting.join(', ') || 'nothing'}; left out: ${later.parts.join(', ')}.`);
+  });
+
   test('on the site as it ships, a look is of the part it is given: with the two words `npm run look -- --part <id>` puts in the address, the still of the unit\'s view is drawn from that view\'s own camera turned to the part\'s middle, and with the part alone the view is whole', async () => {
     // kit/05-ARCHITECTURE.md, The helper commands: "`npm run look -- --part <id>` draws one look", and "A look is a
     // low-tier still that an agent draws to see what it is tuning". The tool (tools/lib/look-run.mjs) opens the page
