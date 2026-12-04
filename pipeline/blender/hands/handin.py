@@ -53,6 +53,7 @@ def read_glb(path):
     return {'nodes': [n['name'] for n in doc['nodes'] if 'mesh' in n], 'materials': names, 'boxM': {'min': [round(v, 6) for v in lo], 'max': [round(v, 6) for v in hi]}}
 
 ARM_BONES = ('palm', 'wrist')     # the forearm's bone and the bone it hangs from, as pipeline/blender/hands/build.py names them
+ARM_UPPER = 'upper'                # the upper arm's bone, hanging from the forearm's at the elbow, where the file has one
 ARM_END_WITHIN = 0.02              # of the end of the arm: the points of the skin within this share of the forearm's own length of its far end
 ARM_END_AROUND = 16                # how many of them are kept: the farthest from the arm's line in each of this many slices round it
 
@@ -84,8 +85,19 @@ def arm_end(path):
     moved = [n['name'] for n in doc['nodes'] if n.get('name') in ARM_BONES and any(abs(v) > 1e-9 for v in n.get('translation', [0, 0, 0]))]
     if moved: raise SystemExit('%s: %s do not turn about the wrist, the origin of the file' % (path, moved))
     r6 = lambda v: [round(float(x), 6) for x in v]
-    return {'bones': list(ARM_BONES), 'rest': {name: r6(rest[name]) for name in ARM_BONES},
-            'end': [r6(best[k][1]) for k in sorted(best)] + [r6([mid[0], mid[1], far])], 'lengthM': round(far, 6)}
+    out = {'bones': list(ARM_BONES), 'rest': {name: r6(rest[name]) for name in ARM_BONES},
+           'end': [r6(best[k][1]) for k in sorted(best)] + [r6([mid[0], mid[1], far])], 'lengthM': round(far, 6)}
+    upper = [n for n in doc['nodes'] if n.get('name') == ARM_UPPER]
+    if upper:
+        # The elbow: where the upper arm's bone hangs from the forearm's, brought into the file's own frame by the turns at rest of the bones before it.
+        def times(a, b): return [a[3] * b[0] + a[0] * b[3] + a[1] * b[2] - a[2] * b[1], a[3] * b[1] - a[0] * b[2] + a[1] * b[3] + a[2] * b[0], a[3] * b[2] + a[0] * b[1] - a[1] * b[0] + a[2] * b[3], a[3] * b[3] - a[0] * b[0] - a[1] * b[1] - a[2] * b[2]]
+        q = [0.0, 0.0, 0.0, 1.0]
+        for name in ARM_BONES: q = times(q, rest[name])
+        t = list(upper[0].get('translation', [0, 0, 0])) + [0.0]
+        at = times(times(q, t), [-q[0], -q[1], -q[2], q[3]])[:3]
+        if at[2] <= 0 or at[2] >= far: raise SystemExit('%s: the elbow does not lie on the arm behind the wrist' % path)
+        out['upper'] = ARM_UPPER; out['rest'][ARM_UPPER] = r6(upper[0].get('rotation', [0, 0, 0, 1])); out['elbow'] = r6(at)
+    return out
 
 def tone_of(path, name):
     """The tone of a hand's file as the file holds it: one float a point of its one skin under the attribute the bake
@@ -172,7 +184,7 @@ def hand_in(hand, root, under, models, lighter, branch, commit, was, config):
     skin = {'note': 'What the rig (./rig.ts) reads of the two built hands, and nothing else: this file goes onto the page, its record ./model.json does not. Written by the hand-in script from what the bake wrote beside each file (hand-right.nodes.json, hand-left.nodes.json); ./model.json names the scripts and their commit. No path of a file stands here: the paths are the config\'s, hands.build.models.',
             'turnsNote': 'For each hand, the turn of every bone of its skin with the hand open and with the hand shut round a grip of hands.build.macheteGripM, each as [x, y, z, w] in the frame of the bone\'s parent, as the file holds a node (the turn at rest is inside it). The left hand is the right one mirrored: a file of its own, with its own turns.',
             'gripNote': right['grip']['note'],
-            'armNote': 'In the frame of the file: the far end of the forearm, as the points of the skin round it and its middle last; the two bones that carry it, the second hanging from the first, both turning about the wrist; and the turn of each at rest, as [x, y, z, w] in its parent\'s frame. The rig says from these where the end of the arm stands at a tick, and tests/hands holds it outside the walker\'s view.',
+            'armNote': 'In the frame of the file: the far end of the forearm, as the points of the skin round it and its middle last; the two bones that carry the forearm, the second hanging from the first, both turning about the wrist; `upper`, the bone of the upper arm, which hangs from the forearm\'s and turns about the elbow, whose place is `elbow`; and the turn of each at rest, as [x, y, z, w] in its parent\'s frame. The rig says from these where the end of the arm stands at a tick, and tests/hands holds it outside the walker\'s view.',
             'hands': hands}
     dump(skin, os.path.join(root, 'src', 'hands', 'skin.json'))
     lighter_files = lighter_in(hand, under, lighter)

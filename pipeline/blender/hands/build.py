@@ -352,6 +352,12 @@ def thin(hand):
     d = hand.modifiers.new('fewer', 'DECIMATE'); d.decimate_type = 'COLLAPSE'; d.ratio = keep
     bpy.ops.object.modifier_apply(modifier=d.name)
     for p in hand.data.polygons: p.use_smooth = True
+    # Folding may carry a corner's place past the sheet's own square (hand take 31 did, by 0.036; src/hands/rig.test.ts refused the file): such a place is set back onto the sheet's rim.
+    me = hand.data
+    if me.uv_layers:
+        rim = P['skin']['unwrap']['rimPx'] / P['skin']['sheet']['sizePx']
+        uv = np.empty(len(me.loops) * 2, np.float32); me.uv_layers.active.data.foreach_get('uv', uv)
+        if float(uv.min()) < rim or float(uv.max()) > 1 - rim: me.uv_layers.active.data.foreach_set('uv', np.clip(uv, rim, 1 - rim))
 
 def filled(me):
     """The share of the sheet's square the skin's faces fill, read from the mesh's own TEXCOORD_0."""
@@ -526,6 +532,8 @@ def bone_list(CH):
     mid = CH['middle']; stub = m(P['forearm']['stations'][-1]['along'])
     out = [('palm', None, Vector((0, 0, 0)), Vector((0, mid.base.y, 0)), Z),
            ('wrist', 'palm', Vector((0, 0, 0)), Vector((0, stub, 0)), Z)]
+    E = P['forearm'].get('elbow')      # the elbow: the forearm's bone carries the skin from the wrist to it, the upper arm's bone the skin behind it, and turns about it
+    if E: out.append(('upper', 'wrist', Vector((m(arm_at('across', E['along'])), m(E['along']), m(arm_at('up', E['along'])))), Vector((0, stub, 0)), Z))
     for name, c in CH.items():
         parent = 'palm'
         for i in range(3):
@@ -552,6 +560,10 @@ def weigh(hand, CH, bones):
     W = np.zeros((n, len(names)))
     h = m(P['wristBlend']); wp = sstep(-h, h, co[:, 1])
     body = np.zeros((n, len(names))); body[:, col['palm']] = wp; body[:, col['wrist']] = 1 - wp
+    E = P['forearm'].get('elbow')
+    if E:       # across the elbow the skin goes over from the forearm's bone to the upper arm's
+        over = sstep(m(-E['along'] - E['blend']), m(-E['along'] + E['blend']), -co[:, 1])
+        body[:, col['upper']] = (1 - wp) * over; body[:, col['wrist']] = (1 - wp) * (1 - over)
     def along(c):
         rel = co - np.array(c.base); s = rel @ np.array(c.dir)
         r = np.linalg.norm(rel - np.outer(s, np.array(c.dir)), axis=1)
