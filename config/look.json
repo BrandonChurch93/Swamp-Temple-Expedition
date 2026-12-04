@@ -636,11 +636,11 @@
         "glow": 0,
         "glowNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The light it gives by itself, as a share of its colour: 0 for everything but a flame and a firefly.",
         "sheetTint": [
-          0.7,
+          0.5,
           0.42,
-          0.26
+          0.3
         ],
-        "sheetTintNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. What a maker's colour sheet is multiplied by on this surface, red, green and blue: the sheet gives the pattern, the look gives how light the surface is; 1 leaves the sheet as it is.",
+        "sheetTintNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. What a maker's colour sheet is multiplied by on this surface, red, green and blue: the sheet gives the pattern, the look gives how light the surface is; 1 leaves the sheet as it is. Less red at 12:13 PM MT, Dec 4, 2026 ([0.7, 0.42, 0.26] before; the lead's notes n2440, point 4, and n2450, point 6: the limbs of the crossing's trunks read orange-red): MEASURED at boardwalk.test, rough tier, the sunlit bark of the trunk at the right: median (73,33,12) before, (58,34,15) after, where S02's trunks lie at (42,37,23) to (69,57,30); at boardwalk.look the kit's colour distance rose from 35.72 to 36.13. The red that is left comes from the sun's own colour on the bark.",
         "through01": 0,
         "through01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of the light that falls on the far face of this surface comes through it to the near one: a leaf held against the sun is lit from behind; 0 for everything that is not thin.",
         "carried01": 0,
