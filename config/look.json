@@ -162,7 +162,7 @@
     "marchStepsByTierNote": "The build's starting number for each tier, set by the quality team on Dec 3, 2026. How many steps the march through the fog takes along each pixel's ray, one whole number under the name of each tier of `tiers` in config/showcase.json and under no other name (the lead's ruling of Dec 3, 2026, 3:50 PM MT: the same scene, materials and code, with this one number by tier). The engine hands the tier's name at beginFrame; where no name is handed the most steps of these are marched. The film tier's number is the one the look was tuned at (48, measured beside LOOK) and is never lowered for speed; 12 at rough reads as fine grain in the upper fog at one sample, MEASURED on Dec 3, 2026 to save about 0.7 s of a 1280x720 still on four processors without a graphics card.",
     "maxDistanceM": 150,
     "maxDistanceMNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. How far along an eye ray the fog is marched, in metres.",
-    "sunScatter": 0.3,
+    "sunScatter": 0.27,
     "sunScatterNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. How much of the sun group the fog turns toward the eye: the brightness of a shaft against the fog.",
     "skyScatter": 0.06,
     "skyScatterNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. How much of the sky group the fog turns toward the eye: the glow of the fog itself.",
