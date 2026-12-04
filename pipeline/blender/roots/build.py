@@ -441,7 +441,37 @@ def build_roots():
         area = (hi[0] - lo[0]) * (hi[2] - lo[2])
         for _ in range(max(1, round(K['perSquareM'] * area)) if how != 'lying' else rng.randint(*K['laid']['count']) if K.get('laid') else K['count']): one(K, how)
         for _ in range(round(K.get('finePerSquareM', 0) * area)): one(K, how, True)
+        T = K.get('trunks', {}).get(s['name'])
+        if T: facts['trunks'] = facts.get('trunks', 0) + trunks_of(s, T, sh, placed)
     return facts
+
+def trunks_of(s, T, sh, placed):
+    """Trunks grown together inside a thick hanging curtain (take 39; the lead's note n2550, point 4): they start apart under the roof, are bound into one mass at the
+    solid the shapes name, lower down, and their feet run out over the floor. Every point of them keeps inside the root solid's box; they are drawn from seeds of
+    their own, so that every root of the curtain stays where it was."""
+    R = SH['roots']; lo, hi = box_of(s); rt = rng_for(s['name'] + ':trunks'); rk = rng_for(s['name'] + ':trunks:knots'); P = {o['name']: o for o in AREA['solids']}[T['at']]; zc = P['centre'][2]
+    inward = 1 if P['centre'][0] < MID[0] else -1; side = lo[0] if inward > 0 else hi[0]; made = 0; H = hi[1] - lo[1]
+    def kept(q, r): return [max(lo[a] + r, min(hi[a] - r, q[a])) for a in range(3)]
+    for _ in range(rt.randint(*T['count'])):
+        r0 = rt.uniform(*T['radiusM']); off = rt.uniform(0, 1000); xt = side + inward * (r0 + rt.uniform(*T['offM'])); zt = zc + rt.uniform(-1, 1) * T['spreadTopM']
+        xb = side + inward * (r0 + rt.uniform(*T['offM'])); zb = zc + rt.uniform(-1, 1) * T['spreadM']; flare = rt.uniform(*T['flareM']); m = max(4, round(H / T['stepM'])); pts, radii = [], []
+        for i in range(m + 1):
+            t = i / m; y = hi[1] - H * t; b = min(1.0, t / T['boundBy01']); b = b * b * (3 - 2 * b)
+            r = r0 * lerp(T['top01'], 1.0, t) * (1 + T['gnarl01'] * noise.noise(Vector((off, y / T['gnarlScaleM'], 4.4))))
+            out = flare * max(0.0, 1 - (y - lo[1]) / T['flareOverM']) ** 2
+            x = lerp(xt, xb, b) + inward * (out + abs(noise.noise(Vector((off, y / T['bendScaleM'], 1.3)))) * T['bendM']); z = lerp(zt, zb, b) + noise.noise(Vector((off, y / T['bendScaleM'], 6.1))) * T['bendM']
+            pts.append(kept([x, y, z], r * T['keepTimes'])); radii.append(r)
+        run = rt.uniform(*T['footRunM']); a = math.radians(rt.uniform(-1, 1) * T['footFanDeg']); x, y, z = pts[-1]; k = max(2, round(run / T['stepM']))   # its foot runs out over the floor
+        for i in range(1, k + 1):
+            t = i / k; r = radii[m] * lerp(1.0, T['footTip01'], t); pts.append(kept([x + inward * math.cos(a) * run * t, lo[1], z + math.sin(a) * run * t], r * T['keepTimes'])); radii.append(r)
+        tube(sh, [placed(q) for q in pts], radii, max(T['sides'], sides_for(max(radii))), R['tileM'], knot=knot_for(rk)); made += 1
+        for _c in range(rt.randint(*T['companions'])):                                                             # thinner stems wind round it and go down its foot with it
+            share = rt.uniform(*T['companionRadius01']); a0 = rt.uniform(0, 2 * math.pi); turns = rt.uniform(*T['companionTurns']) * rt.choice((-1, 1)); cp, cr = [], []
+            for i, q in enumerate(pts):
+                a = a0 + 2 * math.pi * turns * min(i, m) / m; rc = radii[i] * share; o = radii[i] + rc * 0.5
+                cp.append(kept([q[0] + inward * abs(math.cos(a)) * o, q[1], q[2] + math.sin(a) * o], rc * T['keepTimes'])); cr.append(rc)
+            tube(sh, [placed(q) for q in cp], cr, max(4, sides_for(max(cr))), R['tileM'], knot=knot_for(rk)); made += 1
+    return made
 
 def build_wall_strands():
     """Strands down the wall faces, as dressing (the manager's ruling of Dec 3, 2026, 6:21 PM MT): they lie against the face of the layout's solid each group names,
@@ -1002,6 +1032,34 @@ def build_hole_roots():
         if made: DRESSING.append({'part': part, 'name': name, 'at': s['name']}); facts['holes'] += 1; facts['roots'] += made
     return facts
 
+def build_vault_roots():
+    """Roots hanging from the vault across the far end, before the webs, as dressing (take 39; the lead's notes n2550, point 4, and n2570, point 2: the roots in front).
+    Each starts at the underside of the vault's stone over it (read from the layout by code) and hangs free; none ends lower than the clear height the roots through
+    the holes keep over the floor; over a thing of the area a root ends above it. No solid of the layout, no state, no cut, no stop of the body."""
+    V = SH['vaultRoots']; H = SH['holeRoots']; mat = slug(SH['roots']['material']); floor = AREA['floor_y']; solids = {s['name']: s for s in AREA['solids']}; grow = H['keepClearM']
+    b_lo, b_hi = box_of(solids[V['before']]); w_lo, w_hi = box_of(solids[V['at']]); left = w_hi[0]; right = min(box_of(s)[0][0] for s in AREA['solids'] if s['kind'] == 'wall' and s['centre'][0] > MID[0] and box_of(s)[0][2] < b_hi[2] < box_of(s)[1][2] and s['size'][2] > s['size'][0])
+    stone = [box_of(s) for s in AREA['solids'] if s['kind'] == 'ceiling']; things = [box_of(s) for s in AREA['solids'] if s['kind'] not in ('wall', 'ceiling', 'floor', 'void')]
+    inside = lambda b, x, z, g=0.0: b[0][0] - g < x < b[1][0] + g and b[0][2] - g < z < b[1][2] + g
+    rng = rng_for('vaultRoots'); rng_k = rng_for('vaultRoots:knots'); part = f'{UNIT}.{slug(V["name"])}'; sh = shape(part, mat); facts = {'roots': 0, 'notMade': 0, 'leastOverFloorM': None, 'longestM': 0.0}
+    for thick in (True, False):
+        for _ in range(rng.randint(*V['thick' if thick else 'thin'])):
+            r0 = rng.uniform(*V['thickRadiusM' if thick else 'thinRadiusM']); length = rng.uniform(*V['thickLengthM' if thick else 'thinLengthM']); seedv = rng.uniform(0, 1000)
+            reach = r0 * (1 + H['gnarl01']) + H['swayM'] + H['kinkM'] + V['offWallM']; x = rng.uniform(left + reach, right - reach); z = b_hi[2] + rng.uniform(*V['beforeM'])
+            over = [b[0][1] for b in stone if inside(b, x, z)]
+            if not over: facts['notMade'] += 1; continue                                                            # under an open place of the roof: the roots through the holes hang there
+            top = min(over); foot = max([top - length, floor + H['clearOverFloorM']] + [b[1][1] + H['overM'] for b in things if inside(b, x, z, grow)])
+            if top - foot < H['leastLengthM']: facts['notMade'] += 1; continue
+            m = max(3, round((top - foot) / H['stepM'])); pts, radii = [], []
+            for i in range(m + 1):
+                t = i / m; y = top + V['intoStoneM'] - (top + V['intoStoneM'] - foot) * t; free = min(1.0, max(0.0, (top - y) / H['swayAfterM']))
+                n = lambda a, scale: max(-1.0, min(1.0, noise.noise(Vector((seedv, y / scale, a)))))
+                r = r0 * lerp(1.0, V['tip01'], t) * (1 + H['gnarl01'] * n(4.4, H['gnarlScaleM']))
+                pts.append([x + free * (n(1.3, H['swayScaleM']) * H['swayM'] + n(8.8, H['kinkScaleM']) * H['kinkM']), y, z + free * (n(6.1, H['swayScaleM']) * H['swayM'] + n(2.7, H['kinkScaleM']) * H['kinkM'])]); radii.append(r)
+            tube(sh, pts, radii, sides_for(max(radii)) if thick else H['thinSides'], SH['roots']['tileM'], knot=knot_for(rng_k) if thick else None); facts['roots'] += 1
+            o = round(foot - floor, 3); facts['leastOverFloorM'] = o if facts['leastOverFloorM'] is None else min(facts['leastOverFloorM'], o); facts['longestM'] = max(facts['longestM'], round(top - foot, 3))
+    if facts['roots']: DRESSING.append({'part': part, 'name': V['name'], 'at': V['at']})
+    return facts
+
 def build_mushrooms():
     """The pale mushrooms at the foot of the roots (world/inventory.json, area 6; the lead's ruling of note n2380): one part of the dressing, caps and stems,
     no two of one size, in small groups, each standing on the stone of the paving under it as that stone is laid. Placed from seeds of the part's own, the
@@ -1284,6 +1342,7 @@ def build_set(tier):
     if 'murals' in SH: facts = {**facts, 'murals': build_murals()}; print('MURALS', tier, json.dumps(facts['murals']))
     if 'farEnd' in SH: facts = {**facts, 'farEnd': build_far_end()}; print('FAR END', tier, json.dumps(facts['farEnd']))
     if 'holeRoots' in SH: facts = {**facts, 'holeRoots': build_hole_roots()}; print('HOLE ROOTS', tier, json.dumps(facts['holeRoots']))
+    if 'vaultRoots' in SH: facts = {**facts, 'vaultRoots': build_vault_roots()}; print('VAULT ROOTS', tier, json.dumps(facts['vaultRoots']))
     if 'mushrooms' in SH: facts = {**facts, 'mushrooms': build_mushrooms()}; print('MUSHROOMS', tier, json.dumps(facts['mushrooms']))
     if 'boards' in SH: facts = {**facts, 'boards': build_boards()}; print('BOARDS', tier, json.dumps(facts['boards']))
     objects, mats = to_blender()
