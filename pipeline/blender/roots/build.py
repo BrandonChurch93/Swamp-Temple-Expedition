@@ -490,6 +490,88 @@ def build_webs():
                 lf.add(P, [[0, 1, 2], [0, 2, 3], [0, 3, 4], [0, 4, 5]], [(0.0, 0.5), (0.4, 0.0), (0.7, 0.15), (1.0, 0.5), (0.7, 0.85), (0.4, 1.0)]); facts['leaves'] += 1
     return facts
 
+def build_far_end():
+    """Dressing at the hall's far end (the lead's note n2100, point 1 (ii): "an arched head and broken edges on the far wall and round the two roof holes, as dressing"):
+    stones of an arch in the head of the opening that lies furthest from the path's first point, broken stones down its two jambs, and broken stones round every
+    open place of the roof. No solid of the layout, no state, no stop of the body: the walk's solids stay as the layout has them."""
+    W = SH['farEnd']; mat = slug(W['material']); facts = {'archStones': 0, 'jambStones': 0, 'rimStones': 0}; ALL = tuple((a, s) for a in range(3) for s in (-1, 1)); half_j = ST['jointM'][0] / 2
+    walls = [s for s in AREA['solids'] if s['kind'] == 'wall']
+    # the arch and the jambs
+    A = W['arch']; J = A['jamb']; start = AREA['path'][0]['p']; op = max(AREA['openings'], key=lambda o: sum((o['centre'][i] - start[i]) ** 2 for i in range(3)))
+    half = op['width'] / 2; y0 = op['centre'][1] - op['height'] / 2; top = y0 + op['height']; mid = op['centre'][0]
+    over = min([s for s in walls if abs(box_of(s)[0][1] - top) < 1e-6 and box_of(s)[0][0] <= mid <= box_of(s)[1][0]], key=lambda s: abs(s['centre'][2] - op['centre'][2]))
+    if over['size'][2] > over['size'][0]: raise SystemExit('the arch is written for an opening that lies across x; this one does not')
+    w_lo, w_hi = box_of(over)[0][2], box_of(over)[1][2]; rise = half * A['rise01']; ys = top - rise; squash = rise / half
+    ring = max(A['ringM'], math.hypot(half, half) - half + A['coverM']); n = A['stones']; rng = rng_for('farEnd:arch')
+    part = f'{UNIT}.{slug(A["name"] + ": " + op["name"])}'; sh = shape(part, mat); DRESSING.append({'part': part, 'name': A['name'] + ': ' + op['name'], 'at': over['name']})
+    for i in range(n):
+        t0, t1 = math.pi * i / n, math.pi * (i + 1) / n; tm = (t0 + t1) / 2
+        d_in = rng.uniform(*A['brokenInM']) if rng.random() < A['brokenShare01'] else rng.uniform(*A['inM']); d_out = ring + rng.uniform(*A['outM'])
+        Rm = half + (d_in + d_out) / 2; w = Rm * (t1 - t0) - 2 * half_j; d = d_out - d_in; ca = mid + Rm * math.cos(tm); yc = ys + squash * Rm * math.sin(tm)
+        tmp = Shape(); block(tmp, [ca - w / 2, yc - d / 2, w_lo - rng.uniform(*A['proudM'])], [ca + w / 2, yc + d / 2, w_hi + rng.uniform(*A['proudM'])], rng, of=ST['wall'], seen=ALL)
+        V = []
+        for v in tmp.v:   # the stone, laid as a box, is bent onto the arch: along the box is along the arc, up the box is away from the arch's middle
+            th = tm - (v[0] - ca) / Rm; R = Rm + (v[1] - yc); V.append((mid + R * math.cos(th), ys + squash * R * math.sin(th), v[2]))
+        sh.add(V, tmp.f, tmp.uv, tmp.col); facts['archStones'] += 1
+    body = CFG['walk']['bodyWidthM'] / 2; facts['archClearM'] = round(ys + squash * math.sqrt((half + A['inM'][0]) ** 2 - body ** 2) - y0, 3)   # the arch's least height over the edge of a body on the opening's middle line
+    for side, name in zip((-1, 1), J['names']):
+        beside = min([s for s in walls if box_of(s)[0][1] <= y0 + 1e-6 and abs((box_of(s)[1][0] if side < 0 else box_of(s)[0][0]) - (mid + side * half)) < 1e-6], key=lambda s: abs(s['centre'][2] - op['centre'][2]))
+        part = f'{UNIT}.{slug(name + ": " + op["name"])}'; sh = shape(part, mat); rng = rng_for('farEnd:jamb:' + name); rows = cuts(y0, ys, J['courseM'], rng); made = 0
+        for k in range(len(rows) - 1):
+            if rng.random() >= J['share01']: continue
+            reach = rng.uniform(*J['reachM']); edge = mid + side * half
+            block(sh, [min(edge, edge - side * reach), rows[k] + half_j, w_lo - rng.uniform(*A['proudM'])], [max(edge, edge - side * reach), rows[k + 1] - half_j, w_hi + rng.uniform(*A['proudM'])], rng, of=ST['wall'], seen=ALL)
+            made += 1
+        if made: DRESSING.append({'part': part, 'name': name + ': ' + op['name'], 'at': beside['name']}); facts['jambStones'] += made
+    # the rims of the roof's open places: where no stone of the roof lies over the hall
+    R = W['rims']; cell = R['cellM']; roofed = [s for s in AREA['solids'] if s['kind'] in ('wall', 'ceiling')]; boxes = [box_of(s) for s in roofed]
+    x0, x1 = min(b[0][0] for b in boxes), max(b[1][0] for b in boxes); z0, z1 = min(b[0][2] for b in boxes), max(b[1][2] for b in boxes)
+    roof_from = min(box_of(s)[0][1] for s in AREA['solids'] if s['kind'] == 'ceiling'); wall_top = max(box_of(s)[1][1] for s in walls)
+    holes = [s for s in AREA['solids'] if s['kind'] == 'void' and box_of(s)[0][1] >= wall_top - 1e-6]
+    nx, nz = round((x1 - x0) / cell), round((z1 - z0) / cell); B = AREA['bounds']
+    def column(i, k):
+        """The topmost run of stone over one place of the plan, as (underside, top), or None where the roof is open there."""
+        x, z = x0 + (i + 0.5) * cell, z0 + (k + 0.5) * cell; runs = [(b[0][1], b[1][1]) for b in boxes if b[0][0] <= x <= b[1][0] and b[0][2] <= z <= b[1][2]]
+        for v in VOIDS:
+            if v[0][0] <= x <= v[1][0] and v[0][2] <= z <= v[1][2]: runs = [p for a, b in runs for p in ((a, min(b, v[0][1])), (max(a, v[1][1]), b)) if p[1] - p[0] > 1e-6]
+        runs.sort(); merged = []
+        for a, b in runs:
+            if merged and a - merged[-1][1] < R['sameM']: merged[-1] = (merged[-1][0], max(merged[-1][1], b))
+            else: merged.append((a, b))
+        merged = [m for m in merged if m[1] > roof_from + 1e-6]
+        return merged[-1] if merged else None
+    col = {(i, k): column(i, k) for i in range(nx) for k in range(nz)}
+    is_open = lambda i, k: col.get((i, k), 0) is None and B['min'][0] <= x0 + (i + 0.5) * cell <= B['max'][0] and B['min'][2] <= z0 + (k + 0.5) * cell <= B['max'][2]
+    edges = {}   # (the way to the stone beside, the line's index) -> the places along the line where an open place meets stone
+    for i in range(nx):
+        for k in range(nz):
+            if not is_open(i, k): continue
+            for di, dk in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                if col.get((i + di, k + dk)) is not None: edges.setdefault((di, dk, i if di else k), []).append(k if di else i)
+    cells = [(i, k) for i in range(nx) for k in range(nz) if is_open(i, k)]
+    facts['openM2'] = round(len(cells) * cell * cell, 3); facts['openX'] = [round(x0 + min(i for i, _ in cells) * cell, 3), round(x0 + (max(i for i, _ in cells) + 1) * cell, 3)]; facts['openZ'] = [round(z0 + min(k for _, k in cells) * cell, 3), round(z0 + (max(k for _, k in cells) + 1) * cell, 3)]
+    rng = rng_for('farEnd:rims'); by_hole = {}
+    for (di, dk, line), along in sorted(edges.items()):
+        along.sort(); runs = [[along[0], along[0]]]
+        for a in along[1:]:
+            if a == runs[-1][1] + 1: runs[-1][1] = a
+            else: runs.append([a, a])
+        t_from = z0 if di else x0; n_from = x0 if di else z0; way = di or dk; at_line = n_from + (line + (1 if way > 0 else 0)) * cell
+        for a0, a1 in runs:
+            pieces = cuts(t_from + a0 * cell, t_from + (a1 + 1) * cell, R['alongM'], rng)
+            for p in range(len(pieces) - 1):
+                if rng.random() >= R['share01']: continue
+                tm = (pieces[p] + pieces[p + 1]) / 2; it = int((tm - t_from) / cell); under, up_to = col[(line + di, it)] if di else col[(it, line + dk)]
+                reach = rng.uniform(*R['brokenReachM']) if rng.random() < R['brokenShare01'] else rng.uniform(*R['reachM'])
+                y_lo = max(under, up_to - rng.uniform(*R['deepM'])) - rng.uniform(*R['hangM']); y_hi = up_to + rng.uniform(*R['upM'])
+                n_lo, n_hi = sorted((at_line, at_line - way * reach)); t_lo, t_hi = pieces[p] + half_j, pieces[p + 1] - half_j
+                if t_hi - t_lo < ST['sliverM']: continue
+                lo = [n_lo, y_lo, t_lo] if di else [t_lo, y_lo, n_lo]; hi = [n_hi, y_hi, t_hi] if di else [t_hi, y_hi, n_hi]; c = [(lo[0] + hi[0]) / 2, (lo[2] + hi[2]) / 2]
+                hole = min(holes, key=lambda h: math.hypot(max(box_of(h)[0][0] - c[0], 0, c[0] - box_of(h)[1][0]), max(box_of(h)[0][2] - c[1], 0, c[1] - box_of(h)[1][2])))
+                part = f'{UNIT}.{slug(R["name"] + ": " + hole["name"])}'; block(shape(part, mat), lo, hi, rng, of=ST['capstone'], seen=ALL); by_hole[hole['name']] = part; facts['rimStones'] += 1
+    for name, part in by_hole.items(): DRESSING.append({'part': part, 'name': R['name'] + ': ' + name, 'at': name})
+    return facts
+
 def to_blender():
     for o in list(bpy.data.objects): bpy.data.objects.remove(o, do_unlink=True)
     for m in list(bpy.data.materials): bpy.data.materials.remove(m)                                           # a set made after another keeps the kit's material names: none left over to push a suffix onto a new one
@@ -677,6 +759,7 @@ def build_set(tier):
     if 'wallStrands' in SH: facts = {**facts, 'wallStrands': build_wall_strands()}; print('STRANDS', tier, json.dumps(facts['wallStrands']))
     if 'litter' in SH: facts = {**facts, 'litter': build_litter()}; print('LITTER', tier, json.dumps(facts['litter']))
     if 'webs' in SH: facts = {**facts, 'webs': build_webs()}; print('WEBS', tier, json.dumps(facts['webs']))
+    if 'farEnd' in SH: facts = {**facts, 'farEnd': build_far_end()}; print('FAR END', tier, json.dumps(facts['farEnd']))
     objects, mats = to_blender()
     if flag('out'):
         where = TIER.get('folder'); out = os.path.join(flag('out'), where) if where else flag('out')

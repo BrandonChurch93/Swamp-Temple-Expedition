@@ -604,6 +604,89 @@
    }
   }
  },
+ "farEnd": {
+  "note": "Dressing at the hall's far end: the lead's note n2100 of Dec 3, 2026, 9:48 PM MT, point 1 (ii): an arched head and broken edges on the far wall and round the two roof holes, as dressing; no point and no solid of world/layout.json moves, and what stops the walker stays as it is. Which opening, which walls and which open places of the roof are meant is read from the layout by code: the opening furthest from the path's first point, the walls that frame it, and every place of the plan inside the area's bounds over which no stone of a wall or of the roof lies. Every number here is the build's own starting number, by eye beside S07; metres; a range is drawn from by the seed.",
+  "material": "Wet wall block stone",
+  "arch": {
+   "name": "Arched head",
+   "nameNote": "The part's name is this and the opening's own name from the layout.",
+   "rise01": 1.0,
+   "riseNote": "The arch's rise as a share of half the opening's width: 1 is a half circle whose crown meets the opening's own head.",
+   "stones": 11,
+   "ringM": 0.5,
+   "coverM": 0.05,
+   "ringNote": "The stones' depth away from the arch: at least so much that the ring covers the opening's two upper corners (coverM past them).",
+   "inM": [
+    -0.03,
+    0.05
+   ],
+   "outM": [
+    -0.03,
+    0.03
+   ],
+   "brokenShare01": 0.2,
+   "brokenInM": [
+    0.08,
+    0.2
+   ],
+   "brokenNote": "A share of the stones has lost its inner end: the arch's line is broken there.",
+   "proudM": [
+    0.03,
+    0.07
+   ],
+   "proudNote": "How far a stone stands before the wall's two faces: it lies over the wall's own blocks and never in one plane with them.",
+   "jamb": {
+    "names": [
+     "Broken left jamb",
+     "Broken right jamb"
+    ],
+    "courseM": [
+     0.3,
+     0.55
+    ],
+    "share01": 0.7,
+    "reachM": [
+     0.03,
+     0.14
+    ],
+    "note": "Stones that stand into the opening down each jamb, from the floor to where the arch springs; a share of the courses has none."
+   }
+  },
+  "rims": {
+   "name": "Broken edge",
+   "nameNote": "The part's name is this and the name of the nearest void of the layout in the roof.",
+   "cellM": 0.05,
+   "sameM": 0.02,
+   "cellNote": "The plan is read in cells of cellM; two runs of stone one over the other closer than sameM are one.",
+   "alongM": [
+    0.22,
+    0.55
+   ],
+   "share01": 0.88,
+   "reachM": [
+    0.05,
+    0.3
+   ],
+   "brokenShare01": 0.25,
+   "brokenReachM": [
+    0.3,
+    0.55
+   ],
+   "deepM": [
+    0.3,
+    0.55
+   ],
+   "hangM": [
+    0.0,
+    0.22
+   ],
+   "upM": [
+    0.0,
+    0.08
+   ],
+   "note": "Along every edge where an open place of the roof meets stone: stones alongM long that stand reachM into the open place (a share of them further: brokenReachM), as deep as the stone beside them or deepM, hanging hangM under it and standing upM over it."
+  }
+ },
  "wallStrands": {
   "note": "Strands down the wall faces, as dressing: the manager's ruling of Dec 3, 2026, 6:21 PM MT (the lead's note n1825). Not cut, no state, no stop of the body; no solid of the layout. The places along the hall, the counts, the heights and the flare are his reader's on S07 (places MEASURED by the solved camera, counts and extents ESTIMATED); a count given as a range is drawn from by the seed. Which face is meant is read from the layout's solid of that name, by code: the face toward the hall's middle. Thicknesses, the hold to the wall and the winding are the build's own starting numbers, by eye beside S07. The left face's run starts at the far end of the layout's thick solid at that wall, so that it runs on without a gap.",
   "material": "Hanging root curtain",
