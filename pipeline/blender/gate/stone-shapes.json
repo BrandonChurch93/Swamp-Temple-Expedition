@@ -1,0 +1,363 @@
+{
+ "note": "The shapes of the gate's stone, read by pipeline/blender/gate/stone.py, which runs the hall of roots' script (pipeline/blender/roots/build.py) for the unit `gate`. `only` names the solids of world/layout.json that this script builds; every other thing of the area is another script's or stays a stand-in.",
+ "only": [
+  "Forecourt paving",
+  "Sill slabs under the door",
+  "Temple front, base tier, left",
+  "Temple front, base tier, right",
+  "Temple front, second tier, left",
+  "Temple front, second tier, right",
+  "Temple front, third tier, left",
+  "Temple front, third tier, right",
+  "Top blocks, left",
+  "Top blocks, right",
+  "Door jamb, left",
+  "Door jamb, right",
+  "Door lintel",
+  "Wall above the lintel"
+ ],
+ "stone": {
+  "jointM": [
+   0.02,
+   0.05
+  ],
+  "proudM": [
+   -0.04,
+   0.02
+  ],
+  "edgeM": [
+   0.015,
+   0.045
+  ],
+  "cellM": 0.4,
+  "wearM": 0.02,
+  "wearScaleM": 0.8,
+  "chipM": 0.07,
+  "chipShare01": 0.3,
+  "backM": 0.06,
+  "behind": {
+   "masks": [
+    0.0,
+    1.0,
+    0.0
+   ]
+  },
+  "sliverM": 0.08,
+  "brokenM": 0.2,
+  "brokenShare01": 0.14,
+  "leanM": 0.02,
+  "masks": {
+   "wornLine01": 0.0,
+   "lowOverM": 2.4,
+   "patchM": 0.7,
+   "jointHigh01": 0.35,
+   "faceLow01": 0.3,
+   "faceUp01": 0.08,
+   "poolM": 1.3,
+   "poolTimes": 3.0,
+   "floorWet01": 0.8,
+   "wallLowWet01": 0.7,
+   "runM": 0.35,
+   "runLong": 9.0,
+   "run01": 0.9,
+   "shut01": 0.85,
+   "stainM": 1.1,
+   "stainLong": 2.5,
+   "stainFrom01": 0.25,
+   "stainWet01": 1.0,
+   "stainMoss01": 1.0
+  },
+  "growth": {
+   "belowM": 2.4,
+   "perM": 3.0,
+   "radiusM": [
+    0.04,
+    0.1
+   ],
+   "bulge01": 0.55,
+   "sides": 5,
+   "floorPerM": 1.8,
+   "floorFromShare01": 0.5,
+   "wet01": 0.3,
+   "open01": 0.3,
+   "tileM": 0.5
+  },
+  "note": "The temple front, the forecourt's paving and the sill as stone, first pass (the lead's note n2500 of Dec 4, 2026, 2:38 PM MT: every area gets a first built look in place of its grey stand-ins). The numbers without a note of their own are the hall of roots' as they stood at take 37 (pipeline/blender/roots/shapes.json, `stone`): the same wear, joints, masks and growth. Metres. The build's own starting numbers, by eye beside S05; nothing here is judged.",
+  "wall": {
+   "material": "Wet wall block stone",
+   "courseM": [
+    0.26,
+    0.4
+   ],
+   "blockM": [
+    0.45,
+    0.95
+   ],
+   "note": "The tiers of S05 are laid in low courses, about four to the base tier."
+  },
+  "floor": {
+   "material": "Causeway paving",
+   "rowsAcross": true,
+   "jointM": [
+    0.008,
+    0.03
+   ],
+   "edgeM": [
+    0.01,
+    0.03
+   ],
+   "crackShare01": 0.2,
+   "crackAt01": [
+    0.3,
+    0.7
+   ],
+   "acrossM": [
+    0.5,
+    0.9
+   ],
+   "blockM": [
+    0.5,
+    0.9
+   ],
+   "proudM": [
+    -0.02,
+    0.0
+   ],
+   "leanM": 0.008,
+   "wearM": 0.008,
+   "note": "world/layout.json: slabs 0.5 to 0.9, top at y 0, level with the causeway; the kit's Causeway paving."
+  },
+  "faces": [
+   {
+    "match": "^Temple front, base tier",
+    "thin": 2,
+    "away": -1,
+    "seen": [
+     [
+      2,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      0,
+      -1
+     ],
+     [
+      0,
+      1
+     ]
+    ],
+    "unseen": [
+     [
+      2,
+      -1
+     ]
+    ],
+    "of": {
+     "rings": {
+      "axis": 2,
+      "sgn": 1,
+      "centres": [
+       [
+        -3.45,
+        0.5,
+        0.3
+       ],
+       [
+        3.45,
+        0.5,
+        0.3
+       ]
+      ],
+      "rings": 5,
+      "pitchM": 0.095,
+      "deepM": 0.03,
+      "cellM": 0.024,
+      "moss01": 0.6
+     }
+    }
+   },
+   {
+    "match": "^Temple front, second tier",
+    "thin": 2,
+    "away": -1,
+    "seen": [
+     [
+      2,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      0,
+      -1
+     ],
+     [
+      0,
+      1
+     ]
+    ],
+    "unseen": [
+     [
+      2,
+      -1
+     ]
+    ],
+    "of": {
+     "rings": {
+      "axis": 2,
+      "sgn": 1,
+      "centres": [
+       [
+        -3.3,
+        1.7,
+        -0.5
+       ],
+       [
+        3.3,
+        1.7,
+        -0.5
+       ]
+      ],
+      "rings": 5,
+      "pitchM": 0.095,
+      "deepM": 0.03,
+      "cellM": 0.024,
+      "moss01": 0.6
+     }
+    }
+   },
+   {
+    "match": "^Temple front|^Top blocks|^Wall above",
+    "thin": 2,
+    "away": -1,
+    "seen": [
+     [
+      2,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      0,
+      -1
+     ],
+     [
+      0,
+      1
+     ]
+    ],
+    "unseen": [
+     [
+      2,
+      -1
+     ]
+    ]
+   },
+   {
+    "match": "^Door jamb",
+    "thin": 2,
+    "away": -1,
+    "seen": [
+     [
+      2,
+      1
+     ],
+     [
+      0,
+      -1
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      -1
+     ]
+    ],
+    "unseen": [],
+    "run": null,
+    "blockM": null,
+    "courseM": [
+     1.2,
+     1.9
+    ],
+    "of": {
+     "edgeM": [
+      0.03,
+      0.06
+     ]
+    }
+   },
+   {
+    "match": "^Door lintel",
+    "thin": 2,
+    "away": -1,
+    "seen": [
+     [
+      2,
+      1
+     ],
+     [
+      1,
+      -1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      0,
+      -1
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      -1
+     ]
+    ],
+    "unseen": [],
+    "run": null,
+    "blockM": null,
+    "courseM": null,
+    "of": {
+     "edgeM": [
+      0.03,
+      0.06
+     ]
+    }
+   },
+   {
+    "match": "^Sill slabs|^Forecourt paving",
+    "thin": 1,
+    "away": -1
+   }
+  ],
+  "facesNote": "How each solid of the temple front is faced (pipeline/blender/roots/build.py, facing): the tiers, the top blocks and the wall above the lintel show their front (+z, toward the forecourt), their top (the ledge of each step back) and their ends, and their back is not made; one ripple-ring relief on each side of the base tier and of the second tier (world/layout.json: ripple-ring relief panels on its face; S05 shows one large set of rings each side on both), cut into the stones' own faces and running on over the joints; each jamb is laid of one or two tall stones and the lintel is one stone, as S05 shows them, with every face made; the paving and the sill are floors whose top is seen."
+ },
+ "fullTier": "film",
+ "tiers": {
+  "rough": {
+   "folder": "rough",
+   "cellM": 0.8,
+   "ringCellM": 0.05,
+   "cushionSides": 3
+  },
+  "film": {
+   "cellM": 0.3,
+   "ringCellM": 0.024
+  }
+ },
+ "tiersNote": "Two sets from one source (kit/06-ASSETS.md, Built assets): the same stones in the same places, drawn from the same seeds; the rough set cuts each face in fewer points and each ring coarser."
+}

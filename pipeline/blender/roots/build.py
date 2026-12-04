@@ -1,0 +1,1274 @@
+# Builds the stone and the roots of the unit whose folder this file lies in, from world/layout.json and config/showcase.json,
+# and writes it as binary glTF (kit/03-METHOD.md, The places; kit/06-ASSETS.md, Built assets: the script is the recipe).
+#   blender -b --python pipeline/blender/<unit>/build.py -- --out <folder> [--render <png>] [--view <view of the config>]
+# Lives only on the bake branch: it imports bpy. What it writes goes onto the unit's branch with this branch and commit named.
+# The frame of world/layout.json is +y up, -z into the site; Blender's is +z up: a point (x, y, z) stands at (x, -z, y).
+# Every solid of the layout keeps its box: the blocks fill it and none stands outside it. A hole of the layout (kind void) is left open.
+# A root solid of the layout is filled with roots as they stand uncut; what a hand does to them is the unit's system's, not this file's.
+import bpy, hashlib, json, math, os, random, re, sys
+from mathutils import Vector, noise
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+UNIT = os.path.basename(HERE)
+ARGS = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
+def flag(name, default=None):
+    return ARGS[ARGS.index('--' + name) + 1] if '--' + name in ARGS else default
+
+CFG = json.load(open(os.path.join(ROOT, 'config', 'showcase.json'), encoding='utf8'))
+LAY = json.load(open(os.path.join(ROOT, CFG['world']['layout']['path']), encoding='utf8'))
+INV = json.load(open(os.path.join(ROOT, CFG['world']['inventory']['path']), encoding='utf8'))
+SH = json.load(open(flag('shapes') or os.path.join(HERE, 'shapes.json'), encoding='utf8'))
+SEED = CFG['seed']
+LOOK_FILE = json.load(open(os.path.join(ROOT, CFG['look']['file']), encoding='utf8'))   # read for the working look alone: the moss colour the look lays on the page
+AREA = [a for a in LAY['areas'] if a.get('unit') == UNIT][0]
+INV_AREA = [a for a in INV['areas'] if str(a.get('id', a.get('area'))) == str(AREA.get('id', AREA.get('area')))][0]
+SUN = Vector(LAY['sun']['on_arrival']['direction_to_sun'])
+ST = SH['stone']
+TIER = {}   # the set that is being built: how its shapes are cut (shapes.json, `tiers`). The things and their places are the same in every set.
+THIN = {'seen': 0}   # how many thin strands the set has met: where a set merges them, it keeps one of so many, thicker
+
+def rng_for(name): return random.Random(f'{SEED}:{UNIT}:{name}')
+def lerp(a, b, t): return a + (b - a) * t
+def slug(name):
+    s = ''.join(c.lower() if c.isalnum() else '-' for c in name)
+    while '--' in s: s = s.replace('--', '-')
+    return s.strip('-')
+
+class Shape:
+    """The triangles of one material of one part, gathered in the layout's frame."""
+    def __init__(self): self.v, self.f, self.uv, self.col, self.tint = [], [], [], [], []   # tint: where a shape gives it, how far each point wears the surface's second tint (`_TINT`)
+    def add(self, V, F, UV, C=None):
+        base = len(self.v); self.v += V; self.uv += UV; self.col += C if C is not None else [OPEN] * len(V)
+        self.f += [[base + i for i in f] for f in F]
+
+OPEN = (0.0, 0.0, 1.0)  # the look's masks of a corner where no moss and no wet gather and the skin lies open (src/core/draw.ts: red moss, green wet, blue open)
+PAVING = []  # each stone of the paving as laid, (lo, hi): what lies on the floor lies on its stone
+PARTS = {}  # part id -> material name -> Shape
+RIM_STONES = []  # the stones of a rim laid round, as (lo, hi) of each as it is laid: the roots through that hole hang clear of them (build_hole_roots)
+DRESSING = []  # the parts that are dressing and no thing of the layout: part id, name, the layout's solid each lies against
+def shape(part, material): return PARTS.setdefault(part, {}).setdefault(material, Shape())
+
+def box_of(s): return [s['centre'][i] - s['size'][i] / 2 for i in range(3)], [s['centre'][i] + s['size'][i] / 2 for i in range(3)]
+VOIDS = [box_of(s) for s in AREA['solids'] if s['kind'] == 'void']
+MID = [(AREA['bounds']['min'][a] + AREA['bounds']['max'][a]) / 2 for a in range(3)]
+
+def without(lo, hi, vlo, vhi):
+    """A box less a hole of the layout: the pieces that are left."""
+    if any(vhi[a] <= lo[a] or vlo[a] >= hi[a] for a in range(3)): return [(lo, hi)]
+    out, lo, hi = [], list(lo), list(hi)
+    for a in range(3):
+        if vlo[a] > lo[a]: h = list(hi); h[a] = vlo[a]; out.append((list(lo), h)); lo[a] = vlo[a]
+        if vhi[a] < hi[a]: l = list(lo); l[a] = vhi[a]; out.append((l, list(hi))); hi[a] = vhi[a]
+    return out
+
+def cuts(a0, a1, between, rng, first=None):
+    """Where the joints fall along a length: steps drawn from a range, the last one taking what is left."""
+    at, p = [a0], a0 + (first if first is not None else rng.uniform(*between))
+    while a1 - p > between[0] * 0.75: at.append(p); p += rng.uniform(*between)
+    return at + [a1]
+
+def ticks(h, r, cell):
+    """The points along one edge of a face: the two ends, the two lines where the worn edge begins, and even steps between."""
+    n = max(1, round((2 * (h - r)) / cell)); inner = [-(h - r) + 2 * (h - r) * i / n for i in range(n + 1)]
+    return [-h] + inner + [h]
+
+def axis_up(axis): return 1                                                                # of a carved face's two ways, the one that is up: y, for a face of a wall
+
+def block(sh, lo, hi, rng, tile=1.0, unseen=(), seen=(), deep=None, of=None, carve=None):
+    """One stone: a box with worn edges, its faces worn in and out by a field of its place, a corner knocked off here and there,
+    an edge broken away on a few. A face named in `unseen` (axis, side) lies against the solid's core, or under the stone above, and is not made.
+    A face named in `seen` looks into the hall; every other face lies in a joint. Where `deep` (axis, side of the face that is seen) is given,
+    a joint face has along that axis only its seen edge, the line where the worn edge begins, and its far end: the eye sees no further into a joint.
+    `carve` cuts ripple rings into one face: rings about a point of the hall, so that they run on over the joints from stone to stone.
+    Every corner carries the look's masks: moss gathers in the joints, low on a wall and on what looks up; wet on the paving, low on a wall and in runs down it."""
+    M = ST['masks']; floor = AREA['floor_y']; of = of or {}; lean_m, wear_m = of.get('leanM', ST['leanM']), of.get('wearM', ST['wearM'])   # a kind of stone may have its own lean and wear (the paving: it is walked on)
+    c = [(lo[i] + hi[i]) / 2 for i in range(3)]; h = [(hi[i] - lo[i]) / 2 for i in range(3)]
+    r = min(rng.uniform(*of.get('edgeM', ST['edgeM'])), min(h) * 0.45); off = rng.uniform(0, 1000)
+    chips = {k: rng.uniform(0.3, 1.0) * ST['chipM'] for k in range(8) if rng.random() < ST['chipShare01']}
+    if rng.random() < ST['brokenShare01']:   # a broken edge: two corners that share it, knocked off deep
+        k = rng.randrange(8); chips[k] = chips[k ^ (1 << rng.randrange(3))] = rng.uniform(0.6, 1.0) * ST['brokenM']
+    lean = [rng.uniform(-1, 1) * lean_m for _ in range(3)]   # a face that is not true: it leans in over its length
+    def place(q):
+        inner = [max(-(h[i] - r), min(h[i] - r, q[i])) for i in range(3)]; d = Vector([q[i] - inner[i] for i in range(3)])
+        p = Vector(inner) + (d.normalized() * r if d.length > 1e-9 else Vector((0, 0, 0)))
+        k = (q[0] > 0) + 2 * (q[1] > 0) + 4 * (q[2] > 0)
+        if k in chips:   # a knocked-off corner: the nearer the corner, the further in
+            corner = Vector([h[i] if q[i] > 0 else -h[i] for i in range(3)]); near = max(0.0, 1.0 - (Vector(q) - corner).length / (chips[k] * 4))
+            p -= corner.normalized() * chips[k] * near * near
+        for a in range(3):   # always inward: the block stays inside its box
+            t = 0.5 + 0.5 * (q[(a + 1) % 3] / h[(a + 1) % 3]) * (1 if lean[a] > 0 else -1)
+            p[a] -= (1 if q[a] > 0 else -1) * abs(lean[a]) * t * (abs(q[a]) / h[a])
+        if carve and q[carve['axis']] * carve['sgn'] >= h[carve['axis']] - 1e-9: p[carve['axis']] -= carve['sgn'] * carve['deepM'] * groove(q)
+        w = Vector(c) + p; s = ST['wearScaleM']
+        n = Vector((noise.noise(Vector((w.x / s, w.y / s, w.z / s + off))), noise.noise(Vector((w.x / s + 31.7, w.y / s, w.z / s + off))), noise.noise(Vector((w.x / s, w.y / s + 17.3, w.z / s + off)))))
+        return tuple(w + n * wear_m)
+    def groove(q):
+        """How deep the carving is at a point of the carved face, 0 to 1: rings of one pitch about the carving's middle, none beyond the last ring."""
+        b, d = (carve['axis'] + 1) % 3, (carve['axis'] + 2) % 3; u, v = c[b] + q[b] - carve['centre'][b], c[d] + q[d] - carve['centre'][d]; rho = math.hypot(u, v)
+        G = carve.get('figure')
+        if G:   # a figure left standing in a sunk field: the field is cut away round a disc and, under it, a crescent with its horns up
+            soft = lambda x: max(0.0, min(1.0, 0.5 + x / (2 * G['edgeM'])))                              # 0 outside an edge, 1 inside, over the edge's width
+            if axis_up(carve['axis']) != b: u, v = v, u
+            field = soft(G['fieldHalfM'] - max(abs(u), abs(v)))
+            disc = soft(G['discM'] - math.hypot(u - G['discUpM'], v))
+            moon = min(soft(G['moonM'] - math.hypot(u - G['moonUpM'], v)), 1.0 - soft(G['moonM'] * G['moonInner01'] - math.hypot(u - G['moonUpM'] - G['moonBiteUpM'], v)))
+            return field * (1.0 - max(disc, moon))
+        return 0.5 - 0.5 * math.cos(2 * math.pi * rho / carve['pitchM']) if rho < carve['rings'] * carve['pitchM'] else 0.0
+    def masks(q, w, a, sgn):
+        b, d = (a + 1) % 3, (a + 2) % 3; joint = (a, sgn) not in seen
+        e = max((abs(q[b]) - (h[b] - r)) / r, (abs(q[d]) - (h[d] - r)) / r) if r > 1e-9 else -1.0     # under 0 on the face, 0 where the worn edge begins, 1 at the joint
+        edge = 1.0 if joint or e > 0.5 else M['wornLine01'] if e > -1e-6 else 0.0
+        low = max(0.0, min(1.0, 1.0 - (w[1] - floor) / M['lowOverM'])); up = 1.0 if a == 1 and sgn > 0 else 0.0
+        n = 0.5 + 0.5 * noise.noise(Vector((w[0] / M['patchM'], w[1] / M['patchM'], w[2] / M['patchM'] + 71.3)))
+        moss = edge * lerp(M['jointHigh01'], 1.0, low) * min(1.0, 2 * n) + (1 - edge) * (M['faceUp01'] if up else M['faceLow01'] * low) * max(0.0, 2 * n - 0.8)
+        if carve and a == carve['axis'] and sgn == carve['sgn']: moss += carve['moss01'] * groove(q) * min(1.0, 2 * n)     # green gathers in the rings
+        pool = 0.5 + 0.5 * noise.noise(Vector((w[0] / M['poolM'], 3.7, w[2] / M['poolM'])))
+        run = 0.5 + 0.5 * noise.noise(Vector((w[0] / M['runM'], w[1] / (M['runM'] * M['runLong']), w[2] / M['runM'] + 13.1)))
+        wet = M['floorWet01'] + (pool - 0.5) * M['poolTimes'] if up else low * M['wallLowWet01'] + max(0.0, run - 0.55) * 2 * M['run01']
+        if 'stainM' in M and not up:    # a wall is stained at every height: broad damp patches that run down it, dark, with green in them
+            stain = 0.5 + 0.5 * noise.noise(Vector((w[0] / M['stainM'], w[1] / (M['stainM'] * M['stainLong']), w[2] / M['stainM'] + 47.9)))
+            wet += max(0.0, stain - M['stainFrom01']) * 2 * M['stainWet01']; moss += (1 - edge) * M['stainMoss01'] * max(0.0, 2 * stain - 1.0) * min(1.0, 2 * n)
+        return (max(0.0, min(1.0, moss)), max(0.0, min(1.0, wet)), 1.0 - M['shut01'] * edge)
+    def along(axis, a):
+        if deep is not None and axis == deep[0] and a != deep[0]: return sorted([deep[1] * h[axis], deep[1] * (h[axis] - r), -deep[1] * h[axis]])
+        t = ticks(h[axis], r, TIER.get('cellM', ST['cellM']))
+        if carve and axis != carve['axis']:   # finer where the rings lie, and the same on every face that shares the edge
+            reach = carve['rings'] * carve['pitchM']; a0 = max(-(h[axis] - r), carve['centre'][axis] - reach - c[axis]); a1 = min(h[axis] - r, carve['centre'][axis] + reach - c[axis])
+            if a1 > a0:
+                n = max(1, round((a1 - a0) / carve['cellM'])); fine = [a0 + (a1 - a0) * i / n for i in range(n + 1)]
+                t = sorted([v for v in t if not (a0 - carve['cellM'] * 0.5 < v < a1 + carve['cellM'] * 0.5)] + fine)
+        return t
+    V, F, UV, C = [], [], [], []
+    for a in range(3):
+        b, d = (a + 1) % 3, (a + 2) % 3; tb, td = along(b, a), along(d, a)
+        for sgn in (-1, 1):
+            if (a, sgn) in unseen: continue
+            base = len(V)
+            for i in tb:
+                for j in td:
+                    q = [0, 0, 0]; q[a] = sgn * h[a]; q[b] = i; q[d] = j
+                    w = place(q); V.append(w); UV.append(((c[b] + i) / tile, (c[d] + j) / tile)); C.append(masks(q, w, a, sgn))
+            nb, nd = len(tb), len(td)
+            for i in range(nb - 1):
+                for j in range(nd - 1):
+                    k0, k1, k2, k3 = base + i * nd + j, base + (i + 1) * nd + j, base + (i + 1) * nd + j + 1, base + i * nd + j + 1
+                    F.append([k0, k1, k2, k3] if sgn > 0 else [k0, k3, k2, k1])
+    sh.add(V, F, UV, C)
+
+def plain(sh, lo, hi, masks=None):
+    """A plain box. With `masks` it is what lies behind a solid's blocks: each face has corners of its own, so that it is shaded flat among shapes that are shaded round,
+    and every corner carries those masks of the look."""
+    V = [(x, y, z) for x in (lo[0], hi[0]) for y in (lo[1], hi[1]) for z in (lo[2], hi[2])]
+    F = [[0, 1, 3, 2], [4, 6, 7, 5], [0, 4, 5, 1], [2, 3, 7, 6], [0, 2, 6, 4], [1, 5, 7, 3]]
+    if masks is None: sh.add(V, F, [(0, 0)] * 8); return
+    for f in F:
+        thin = min(range(3), key=lambda a: max(V[i][a] for i in f) - min(V[i][a] for i in f)); b, d = (thin + 1) % 3, (thin + 2) % 3   # the face's own two ways: the sheet lies on it in metres, as on the blocks
+        sh.add([V[i] for i in f], [[0, 1, 2, 3]], [(V[i][b], V[i][d]) for i in f], [tuple(masks)] * 4)
+
+def laid(s):
+    """How a solid of the layout is laid up: which axis its courses run along, which its blocks, and from which ranges."""
+    k, z = s['kind'], s['size']; run = 2 if z[2] >= z[0] else 0
+    if k == 'wall': return 'wall', 1, run, ST['wall']['courseM'], ST['wall']['blockM']
+    if k == 'pillar': return 'pier', 1, None, ST['pier']['courseM'], None
+    if k == 'floor': return ('floor', 2, 0, ST['floor']['blockM'], ST['floor']['acrossM']) if ST['floor'].get('rowsAcross') else ('floor', 0, 2, ST['floor']['acrossM'], ST['floor']['blockM'])   # take 30: the paving's rows run across the hall, so that no joint runs straight down its length
+    if k == 'ceiling':
+        spans = abs(s['centre'][0]) < z[0] / 2    # a course that lies over the hall's middle line is the crown: stones that span it
+        return ('capstone', 0, 2, None, ST['capstone']['blockM']) if spans else ('vault', 0, 2, ST['vault']['acrossM'], ST['vault']['blockM'])
+    return None
+
+def steps_of(s):
+    """A course of the stepped vault as finer steps, each inside the course's own box: the lowest reaches least, the top one fills the course's width."""
+    lo, hi = box_of(s); n = ST['vault']['stepsPerCourse']; side = 1 if s['centre'][0] > 0 else -1; w = s['size'][0]
+    below = max([o['size'][0] for o in AREA['solids'] if o['kind'] == 'ceiling' and (o['centre'][0] > 0) == (s['centre'][0] > 0) and abs(o['centre'][0]) >= o['size'][0] / 2 and o['size'][0] < w], default=0.0)
+    out = []
+    for k in range(n):
+        reach = below + (w - below) * (k + 1) / n; s_lo, s_hi = list(lo), list(hi)
+        s_lo[1] = lo[1] + (hi[1] - lo[1]) * k / n; s_hi[1] = lo[1] + (hi[1] - lo[1]) * (k + 1) / n
+        if side > 0: s_lo[0] = hi[0] - reach
+        else: s_hi[0] = lo[0] + reach
+        out.append((s_lo, s_hi))
+    return out
+
+def cushion(sh, at, axis, sgn, r, rng):
+    """One cushion of moss in a joint: a low dome of two rings and a crown, uneven, bulging out of the joint along `axis` toward `sgn`. Its corners carry the moss mask full."""
+    G = ST['growth']; n = TIER.get('cushionSides', G['sides']); b, d = (axis + 1) % 3, (axis + 2) % 3; V, F, UV = [], [], []; t0 = rng.uniform(0, 2 * math.pi)
+    def pt(rad, t, out):
+        q = list(at); q[b] += math.cos(t) * rad; q[d] += math.sin(t) * rad; q[axis] += sgn * out; return tuple(q)
+    for ring, (share, out) in enumerate(((1.0, -0.15), (0.6, 0.75))):
+        for k in range(n): V.append(pt(r * share * rng.uniform(0.75, 1.25), t0 + 2 * math.pi * (k + 0.5 * ring) / n, r * G['bulge01'] * out))
+    V.append(pt(0.0, 0.0, r * G['bulge01']))
+    for k in range(n):
+        k1 = (k + 1) % n; F.append([k, k1, n + k] if sgn > 0 else [k, n + k, k1]); F.append([k1, n + k1, n + k] if sgn > 0 else [k1, n + k, n + k1]); F.append([n + k, n + k1, 2 * n] if sgn > 0 else [n + k, 2 * n, n + k1])
+    tile = SH['roots']['tileM'] if 'roots' in SH else G['tileM']   # a unit whose shapes name no roots gives the cushions' tile with the growth
+    for v in V: UV.append((v[b] / tile, v[d] / tile))
+    sh.add(V, F, UV, [(1.0, G['wet01'], G['open01'])] * len(V))
+
+def grown(sh, kind, l2, h2, j, thin, sgn, lo, hi, rng):
+    """What grows in the joints (the lead's note n2000, point 2c: "what grows in the joints, as `S07` shows them"; its note n1920, point 5: the moss is missing): cushions of moss in the bed joint
+    under a wall stone, many near the floor and none above belowM, and in the joints of the paving at the walls' feet, none on the middle line the walker takes."""
+    G = ST.get('growth')
+    if not G or kind not in ('wall', 'floor'): return
+    other = [a for a in range(3) if a not in (thin, 1)][0] if thin != 1 else 2
+    if kind == 'wall':
+        low = 1.0 - (l2[1] - AREA['floor_y']) / G['belowM']
+        if low <= 0: return
+        face = h2[thin] if sgn > 0 else l2[thin]
+        for _ in range(int(G['perM'] * (h2[other] - l2[other]) * low * low + rng.random())):
+            r = rng.uniform(*G['radiusM']); at = [0.0, 0.0, 0.0]; at[thin] = face - sgn * r * 0.2; at[1] = l2[1] - j * rng.uniform(0.0, 1.0); at[other] = rng.uniform(l2[other], h2[other])
+            cushion(sh, at, thin, sgn, r, rng)
+    else:
+        mid, half = (lo[0] + hi[0]) / 2, (hi[0] - lo[0]) / 2; near = (abs((l2[0] + h2[0]) / 2 - mid) / half - G['floorFromShare01']) / (1 - G['floorFromShare01'])
+        if near <= 0: return
+        for _ in range(int(G['floorPerM'] * (h2[2] - l2[2]) * near + rng.random())):
+            r = rng.uniform(*G['radiusM']); side = rng.choice((0, 1)); cushion(sh, [(l2[0] - j, h2[0] + j)[side], h2[1] - r * 0.2, rng.uniform(l2[2], h2[2])], 1, 1, r, rng)
+
+def facing(s):
+    """What a unit's shapes say of one solid of the layout by its name (`stone.faces`, a list; the first row whose `match` finds the name holds): the kind it is laid as (`as`),
+    its thin way and the side of it that looks away (`thin`, `away`), the faces that are seen and those not made (`seen`, `unseen`, `deep`), the ways its courses and its blocks run and
+    their ranges (`course`, `run`, `courseM`, `blockM`; null: one stone that way), and numbers of its own over those of its kind (`of`). The hall of roots names none: {} for every solid."""
+    for row in ST.get('faces', ()):
+        if re.search(row['match'], s['name']): return row
+    return {}
+
+def turned(p, about, deg):
+    """A point turned about the upright through `about` by the layout's `turn_y_deg` (src/core/draw.ts, turnAboutY: +y up, right-handed)."""
+    t = math.radians(deg); x, z = p[0] - about[0], p[2] - about[2]
+    return (about[0] + x * math.cos(t) + z * math.sin(t), p[1], about[2] - x * math.sin(t) + z * math.cos(t))
+
+def build():
+    facts = {'solids': 0, 'blocks': 0, 'leftOpen': [s['name'] for s in AREA['solids'] if s['kind'] == 'void']}
+    shift = 0   # take 30: what grows in the joints is drawn by the count of stones laid before it; the paving counts as it did (seedStones), so that the walls' files stay the same bytes
+    only, pl = SH.get('only'), ST.get('plain')   # a unit may name the solids this script builds (`only`), and those it lays as one plain box of the wall's stone (`stone.plain`): the hall of roots names neither
+    for s in AREA['solids']:
+        if only is not None and s['name'] not in only: continue
+        ov = facing(s); how = laid({**s, 'kind': ov['as']}) if ov.get('as') else laid(s)
+        if pl and (s['kind'] in pl.get('kinds', ()) or s['name'] in pl.get('names', ()) or (how and min(s['size']) < pl['thinnerThanM'])):
+            p_lo, p_hi = box_of(s); plain(shape(f'{UNIT}.{slug(s["name"])}', slug(ST['wall']['material'])), p_lo, p_hi, pl.get('masks', ST['behind']['masks']))
+            facts['solids'] += 1; facts['plain'] = facts.get('plain', 0) + 1; continue
+        if not how: continue
+        before = facts['blocks']
+        kind, course, run, course_r, run_r = how; part = f'{UNIT}.{slug(s["name"])}'; rng = rng_for(s['name']); lo, hi = box_of(s)
+        K = {**ST[kind], **ov.get('of', {})} if ov else ST[kind]   # the numbers of the solid's kind, with its own over them where the unit gives some
+        if ov: course, run, course_r, run_r = ov.get('course', course), ov.get('run', run), ov.get('courseM', course_r), ov.get('blockM', run_r)
+        sh = shape(part, slug(K['material'])); facts['solids'] += 1; first_point = len(sh.v)
+        boxes = []
+        for s_lo, s_hi in steps_of(s) if kind == 'vault' else [(lo, hi)]:
+            rows = cuts(s_lo[course], s_hi[course], course_r, rng) if course_r else [s_lo[course], s_hi[course]]
+            for i in range(len(rows) - 1):
+                runs = cuts(s_lo[run], s_hi[run], run_r, rng, first=rng.uniform(run_r[0] * 0.5, run_r[1])) if run_r else ([s_lo[run], s_hi[run]] if run is not None else [None, None])
+                for j in range(len(runs) - 1):
+                    b_lo, b_hi = list(s_lo), list(s_hi); b_lo[course], b_hi[course] = rows[i], rows[i + 1]
+                    if run is not None: b_lo[run], b_hi[run] = runs[j], runs[j + 1]
+                    boxes.append((b_lo, b_hi))
+        for v in VOIDS: boxes = [piece for b in boxes for piece in without(b[0], b[1], v[0], v[1])]
+        if kind == 'floor' and K.get('crackShare01'):   # take 30: a share of the paving's stones lies cracked in two, off its middle, across its longer way
+            whole, boxes = boxes, []
+            for b_lo, b_hi in whole:
+                if rng.random() >= K['crackShare01']: boxes.append((b_lo, b_hi)); continue
+                a = 0 if b_hi[0] - b_lo[0] >= b_hi[2] - b_lo[2] else 2; at = lerp(b_lo[a], b_hi[a], rng.uniform(*K['crackAt01']))
+                one_hi, two_lo = list(b_hi), list(b_lo); one_hi[a] = at; two_lo[a] = at; boxes += [(list(b_lo), one_hi), (two_lo, list(b_hi))]
+        round_r = s['size'][0] / 2 if s.get('shape') == 'cylinder' and s.get('axis', 'y') == 'y' else None
+        if round_r is not None:   # a round floor of the layout: a stone that would pass the round is drawn in along its longer way from the middle until it lies inside it, or left out
+            whole, boxes = boxes, []
+            for b_lo, b_hi in whole:
+                far = lambda a: max(abs(b_lo[a] - s['centre'][a]), abs(b_hi[a] - s['centre'][a]))
+                if math.hypot(far(0), far(2)) <= round_r: boxes.append((b_lo, b_hi)); continue
+                a = 0 if far(0) >= far(2) else 2; o = 2 - a
+                if far(o) >= round_r: continue
+                reach = math.sqrt(round_r ** 2 - far(o) ** 2); n_lo, n_hi = list(b_lo), list(b_hi)
+                if (b_lo[a] + b_hi[a]) / 2 >= s['centre'][a]: n_hi[a] = min(b_hi[a], s['centre'][a] + reach)
+                else: n_lo[a] = max(b_lo[a], s['centre'][a] - reach)
+                if n_hi[a] - n_lo[a] > 0: boxes.append((n_lo, n_hi))
+        for b_lo, b_hi in boxes:
+            if min(b_hi[a] - b_lo[a] for a in range(3)) < K.get('sliverM', ST['sliverM']): continue
+            j = rng.uniform(*K.get('jointM', ST['jointM'])) / 2; proud = rng.uniform(*K.get('proudM', ST['proudM']))
+            thin = ov.get('thin', min(range(3), key=lambda a: hi[a] - lo[a]))       # the solid's thin way: its face. A block stands back from it or up to it, never past the solid's box
+            l2, h2 = list(b_lo), list(b_hi)
+            for a in range(3):
+                if a == thin: l2[a] += max(0.0, -proud) ; h2[a] -= max(0.0, -proud)
+                else: l2[a] += j; h2[a] -= j
+            away = ov.get('away', 1 if (lo[thin] + hi[thin]) / 2 > MID[thin] else -1)          # the side of the solid that looks away from the hall's middle
+            inner = -1 if (lo[0] + hi[0]) / 2 > MID[0] else 1                   # the side that looks across the hall, toward its middle line
+            if kind in ('wall', 'floor'): faces = dict(unseen=((thin, away),), seen=((thin, -away),), deep=(thin, -away))
+            elif kind == 'vault': faces = dict(unseen=((1, 1),), seen=((1, -1), (0, inner)))        # a stone of the vault shows its underside and the riser toward the middle; the step above lies on its top
+            elif kind == 'capstone': faces = dict(unseen=((1, 1),), seen=((1, -1),))
+            else:
+                faces = dict(seen=((0, -1), (0, 1), (2, -1), (2, 1)))                               # a pier's course shows its four sides,
+                back = hi[0] if inner < 0 else lo[0]                                                # but not the one a wall of the layout stands against
+                if any(o['kind'] == 'wall' and abs((box_of(o)[0][0] if inner < 0 else box_of(o)[1][0]) - back) < 1e-6 and box_of(o)[0][2] <= lo[2] and box_of(o)[1][2] >= hi[2] and box_of(o)[0][1] <= lo[1] for o in AREA['solids']):
+                    faces = dict(unseen=((0, -inner),), seen=((0, inner), (2, -1), (2, 1)))
+            if ov.get('seen') is not None:   # a unit names the faces of this solid that are seen and those that are not made
+                faces = dict(unseen=tuple(tuple(f) for f in ov.get('unseen', ())), seen=tuple(tuple(f) for f in ov['seen']))
+                if ov.get('deep'): faces['deep'] = tuple(ov['deep'])
+            RG = K.get('rings')
+            if RG and 'centres' in RG:   # ripple rings on a face the unit names (`axis`, `sgn`), about the nearest of the points it names on that face: they run on over the joints
+                mid = [(l2[a] + h2[a]) / 2 for a in range(3)]; b_ax, d_ax = (RG['axis'] + 1) % 3, (RG['axis'] + 2) % 3
+                faces['carve'] = {**RG, 'cellM': TIER.get('ringCellM', RG['cellM']), 'centre': list(min(RG['centres'], key=lambda c: math.hypot(c[b_ax] - mid[b_ax], c[d_ax] - mid[d_ax])))}
+            elif RG and s['name'] in RG['on']:   # ripple rings on the pier's face toward the hall's middle line, about one point of that face
+                faces['carve'] = {**RG, 'cellM': TIER.get('ringCellM', RG['cellM']), 'axis': 0, 'sgn': inner, 'centre': [0.0, AREA['floor_y'] + RG['centreUpM'], s['centre'][2]]}
+            block(sh, l2, h2, rng, of=K, **faces); facts['blocks'] += 1
+            if kind == 'floor': PAVING.append((l2, h2)); facts['paving'] = facts.get('paving', 0) + 1
+            grown(sh, kind, l2, h2, j, thin, -away, lo, hi, rng_for(f"{s['name']}:growth:{facts['blocks'] + shift}"))
+        if kind == 'floor' and 'seedStones' in ST['floor']: shift += ST['floor']['seedStones'] - (facts['blocks'] - before)
+        core = [(list(lo), list(hi))]
+        for v in VOIDS: core = [piece for b in core for piece in without(b[0], b[1], v[0], v[1])]
+        for c_lo, c_hi in core:
+            l2 = [c_lo[a] + ST['backM'] for a in range(3)]; h2 = [c_hi[a] - ST['backM'] for a in range(3)]
+            if round_r is not None:   # under a round floor's stones: a round of the same stone, its top where a box's core would have it
+                n = ST.get('roundSides', 32); r = round_r - ST['backM']; top = h2[1]; ring = [(s['centre'][0] + r * math.cos(2 * math.pi * k / n), top, s['centre'][2] - r * math.sin(2 * math.pi * k / n)) for k in range(n)]
+                if top > l2[1]: sh.add(ring + [(s['centre'][0], top, s['centre'][2])], [[k, (k + 1) % n, n] for k in range(n)], [(v[0], v[2]) for v in ring] + [(s['centre'][0], s['centre'][2])], [tuple(ST['behind']['masks'])] * (n + 1))
+            elif all(h2[a] > l2[a] for a in range(3)): plain(sh, l2, h2, ST['behind']['masks'])       # what is seen between the blocks is the same stone, deep in its joints: shut, wet and bare
+        if s.get('turn_y_deg'):   # a solid the layout turns about its own upright is laid up square and then turned with all that lies in its joints
+            sh.v[first_point:] = [turned(v, s['centre'], s['turn_y_deg']) for v in sh.v[first_point:]]
+    return facts
+
+def sides_for(r):
+    """How many sides the ring of a root has, by its greatest radius: a thick trunk is round, and only the thinnest strands keep three sides
+    (the lead's bound of note n2000, Dec 3, 2026, 8:03 PM MT: thin where the eye does not see it; a six-sided trunk is not handed in)."""
+    T = TIER.get('sidesByRadiusM', SH['roots']['sidesByRadiusM']); return next((n for below, n in T if r < below), T[-1][1])
+
+def knot_for(rng):
+    """The gnarl of one thick root: a few cords grown into one, winding round it, and lumps of its place. Drawn from a seed of its own, so that no root moves for it."""
+    K = SH['roots']['knots']
+    return {'cords': rng.choice(K['cords']), 'cord01': rng.uniform(*K['cord01']), 'turnsPerM': rng.uniform(*K['turnsPerM']) * rng.choice((-1, 1)), 'phase': rng.uniform(0, 2 * math.pi), 'lump01': K['lump01'], 'lumpM': K['lumpM'], 'fromSides': K['fromSides'], 'least01': K['least01']}
+
+def tube(sh, pts, radii, sides, tile, both=False, knot=None, tone=True):
+    """One root: a tube along its points, a ring of `sides` at each, closed at its tip, and at its start too where that end lies open to the eye (`both`).
+    With `knot` and sides enough to show it, the ring is no circle: cords wind round the root and it is lumpy.
+    With `tone` its corners carry the look's masks, so that the roots are not of one colour: each root is damp or dry as a whole, by the place it starts at,
+    damper or drier along its length, and green gathers on it in patches. The same root has the same masks in every set."""
+    V, F, UV, C, along = [], [], [], [], 0.0
+    T = SH['roots'].get('tone') if tone else None
+    if T:
+        q = Vector(pts[0]) / T['rootScaleM']; damp = lerp(T['wet01'][0], T['wet01'][1], max(0.0, min(1.0, 0.5 + T['spread'] * noise.noise(Vector((q.x, q.y + 53.9, q.z))))))
+    def masks_at(p):
+        if not T: return OPEN
+        wet = max(0.0, min(1.0, damp + T['alongWet01'] * noise.noise(Vector((p.x / T['alongScaleM'] + 9.1, p.y / T['alongScaleM'], p.z / T['alongScaleM']))) ))
+        moss = max(0.0, min(1.0, (0.5 + 0.5 * noise.noise(Vector((p.x / T['mossScaleM'], p.y / T['mossScaleM'] + 27.4, p.z / T['mossScaleM']))) - T['mossFrom01']) * T['mossTimes']))
+        return (moss, wet, OPEN[2])
+    if TIER.get('capSides'): sides = max(3, min(sides, sides_for(max(radii))))                     # a smaller set: no root has more sides than its thickness asks
+    mg = TIER.get('mergeThin')
+    if mg and max(radii) < mg['belowM']:                                                           # a smaller set: of so many thin strands one stands, thicker, where it stood
+        THIN['seen'] += 1
+        if THIN['seen'] % mg['of']: return
+        radii = [r * math.sqrt(mg['of']) for r in radii]
+    n = TIER.get('everyPoint', 1)
+    if n > 1 and len(pts) > 3:                                                                     # a smaller set: longer segments, the same ends
+        keep = sorted(set(range(0, len(pts), n)) | {len(pts) - 1}); pts = [pts[i] for i in keep]; radii = [radii[i] for i in keep]
+    if knot and sides < knot['fromSides']: knot = None
+    for i, p in enumerate(pts):
+        p = Vector(p); d = (Vector(pts[min(i + 1, len(pts) - 1)]) - Vector(pts[max(i - 1, 0)])).normalized()
+        u = d.cross(Vector((1, 0, 0)) if abs(d.x) < 0.9 else Vector((0, 0, 1))).normalized(); v = d.cross(u)
+        if i: along += (p - Vector(pts[i - 1])).length
+        C += [masks_at(p)] * sides
+        for k in range(sides):
+            t = 2 * math.pi * k / sides; out = u * math.cos(t) + v * math.sin(t); rr = radii[i]
+            if knot:
+                w = (p + out * rr) / knot['lumpM']
+                rr *= max(knot['least01'], 1 + knot['cord01'] * math.cos(knot['cords'] * t + knot['phase'] + 2 * math.pi * knot['turnsPerM'] * along) + knot['lump01'] * noise.noise(Vector((w.x + knot['phase'], w.y, w.z))))
+            V.append(tuple(p + out * rr)); UV.append((k / sides, along / tile))
+    for i in range(len(pts) - 1):
+        for k in range(sides):
+            a, b = i * sides + k, i * sides + (k + 1) % sides; F.append([a, b, b + sides, a + sides])
+    V.append(tuple(pts[-1])); UV.append((0.5, along / tile)); C.append(masks_at(Vector(pts[-1]))); tip = len(V) - 1; last = (len(pts) - 1) * sides
+    F += [[last + (k + 1) % sides, last + k, tip] for k in range(sides)]
+    if both: V.append(tuple(pts[0])); UV.append((0.5, 0.0)); C.append(masks_at(Vector(pts[0]))); F += [[k, (k + 1) % sides, len(V) - 1] for k in range(sides)]
+    sh.add(V, F, UV, C)
+
+def hung(s):
+    """How a root solid of the layout is filled: as roots that hang from its top, or as roots that lie along it."""
+    R = SH['roots']
+    if s['size'][1] <= R['lying']['flatBelowM']: return 'lying'
+    return 'thin' if s['size'][2] <= R['thin']['sheetBelowM'] else 'thick'
+
+def build_roots():
+    """The roots of the layout's root solids, as they stand before any hand has cut them: a hanging root stays inside its solid's box; a lying one keeps its height and its run, and wanders across."""
+    R = SH['roots']; facts = {'solids': 0, 'roots': 0}
+    for s in AREA['solids']:
+        if s['kind'] != 'root': continue
+        how = hung(s); K = R[how]; lo, hi = box_of(s); rng = rng_for(s['name']); rng_k = rng_for(s['name'] + ':knots'); part = f'{UNIT}.{slug(s["name"])}'; sh = shape(part, slug(R['material'])); facts['solids'] += 1
+        turn = math.radians(s.get('turn_y_deg', 0)); c = s['centre']
+        def placed(q):
+            """A point given along and across the solid, as it stands in the hall: turned about the solid's middle as the layout turns it."""
+            dx, dz = q[0] - c[0], q[2] - c[2]
+            return [c[0] + dx * math.cos(turn) + dz * math.sin(turn), q[1], c[2] - dx * math.sin(turn) + dz * math.cos(turn)]
+        def one(K, how, fine=False):
+            r0 = rng.uniform(*(K['fineRadiusM'] if fine else K['radiusM'])) * (1.0 if fine or rng.random() > K.get('stoutShare01', 0) else K.get('stoutTimes', 1)); off = rng.uniform(0, 1000); pts, radii = [], []
+            keep = lambda q, r: [max(lo[a] + r, min(hi[a] - r, q[a])) for a in range(3)]
+            if how == 'lying':
+                # Its gnarl is drawn first: with its cords and lumps at their most it still keeps the solid's height.
+                # A lying root keeps the solid's height and its run along the solid; across it, it wanders past the solid's edge as dressing (the layout's box is 0.4 m across).
+                kn = knot_for(rng_k); r0 = min(r0, (hi[1] - lo[1]) / 2 / (1 + kn['cord01'] + kn['lump01'])); L = min(rng.uniform(*K['lengthM']), hi[0] - lo[0]); x0 = rng.uniform(lo[0], hi[0] - L); z0 = rng.uniform(lo[2] + r0, hi[2] - r0); m = max(2, round(L / K['stepM']))
+                lean = rng.uniform(-1, 1) * K['fanM']
+                if K.get('laid'):
+                    # Laid by the picture (addendum 014, rule 5: the layout's box is a start): each runs from the foot of the roots down the wall, over the floor,
+                    # to an end short of the point the addendum names, so that the floor under the gap's patch stays bare and nothing of it stands before the patch.
+                    D = K['laid']; G = [g for g in SH['wallStrands']['groups'] if g['name'] == D['from']][0]; wall = {o['name']: o for o in AREA['solids']}[G['at']]; w_lo, w_hi = box_of(wall)
+                    inward = 1 if wall['centre'][0] < MID[0] else -1; face = w_hi[0] if inward > 0 else w_lo[0]; za = box_of({o['name']: o for o in AREA['solids']}[G['runsOnFrom']])[0][2]; zb = G['zTo']
+                    S = Vector((face + inward * rng.uniform(*D['offWallM']), 0, lerp(za, zb, rng.uniform(*D['along01'])))); E = Vector((D['to'][0] - inward * rng.uniform(*D['shortM']), 0, D['to'][1] + rng.uniform(*D['endSpreadM'])))
+                    r0 = min(rng.uniform(*D['radiusM']), (hi[1] - lo[1]) / 2 / (1 + kn['cord01'] + kn['lump01'])); L = (E - S).length; m = max(3, round(L / K['stepM'])); side = Vector((-(E - S).z, 0, (E - S).x)).normalized(); bow = rng.uniform(*D['bowM'])
+                    for i in range(m + 1):
+                        t = i / m; r = r0 * lerp(1.0, K['tip01'], t ** D['tipPower']); swing = math.sin(math.pi * t)
+                        q = S.lerp(E, t) + side * (bow * swing + noise.noise(Vector((L * t / K['meanderScaleM'], off, 3.3))) * D['meanderM'] * swing + noise.noise(Vector((L * t / K['swayScaleM'], off, 0))) * D['swayM'] * swing)
+                        if inward * (q.x - D['to'][0]) > -r - D['shortM'][0]: q.x = D['to'][0] - inward * (r + D['shortM'][0])     # never past the line the addendum's sum has clear of the patch
+                        pts.append([q.x, AREA['floor_y'] + r * (1 + D['liftAtWall01'] * (1 - t) ** 3), q.z]); radii.append(r)
+                for i in range(m + 1) if not K.get('laid') else ():
+                    t = i / m; r = r0 * lerp(1.0, K['tip01'], t) * lerp(K['start01'], 1.0, min(1.0, t / K['startOver01'])); x = x0 + L * t
+                    z = z0 + lean * (t - 0.5) + noise.noise(Vector((x / K['swayScaleM'], off, 0))) * K['swayM']; y = lo[1] + r + (hi[1] - lo[1] - 2 * r) * (0.5 + 0.5 * noise.noise(Vector((x / K['swayScaleM'], off, 7.7))))
+                    z += noise.noise(Vector((x / K['meanderScaleM'], off, 3.3))) * K['meanderM']
+                    q = keep([x, y, z], r); q[2] = z; pts.append(placed(q)); radii.append(r)
+                tube(sh, pts, radii, max(K['sides'], sides_for(max(radii))), R['tileM'], both=True, knot=kn); facts['roots'] += 1
+                for _f in range(rng.randint(*K['forks'])):                                                          # a side root turns off it and thins out
+                    i0 = rng.randrange(1, max(2, len(pts) - 2)); a = math.radians(rng.uniform(*K['forkTurnDeg'])) * rng.choice((-1, 1)); Lf = rng.uniform(*K['forkLengthM']); k = max(2, round(Lf / K['stepM']))
+                    d = Vector(pts[i0 + 1]) - Vector(pts[i0]); d.y = 0; d.normalize(); d = Vector((d.x * math.cos(a) - d.z * math.sin(a), 0, d.x * math.sin(a) + d.z * math.cos(a))); rf = radii[i0] * K['forkRadius01']; fp, fr = [], []
+                    for j in range(k + 1):
+                        t = j / k; q = Vector(pts[i0]) + d * (Lf * t); side = Vector((-d.z, 0, d.x)) * (noise.noise(Vector((off + 31 * (_f + 1), Lf * t / K['swayScaleM'], 2.2))) * K['swayM'] * t)
+                        rr = rf * lerp(1.0, K['tip01'], t); fx = q.x + side.x
+                        if K.get('laid') and inward * (fx - K['laid']['to'][0]) > -rr - K['laid']['shortM'][0]: fx = K['laid']['to'][0] - inward * (rr + K['laid']['shortM'][0])   # a side root keeps the patch clear too
+                        fp.append([fx, lo[1] + rr, q.z + side.z]); fr.append(rr)
+                    tube(sh, fp, fr, 4, R['tileM']); facts['roots'] += 1
+                return
+            else:
+                L = (hi[1] - lo[1]) * rng.uniform(*K['length01']); x0 = rng.uniform(lo[0] + r0, hi[0] - r0); z0 = rng.uniform(lo[2] + r0, hi[2] - r0); m = max(2, round(L / (K['stepM'] * (K.get('fineStepTimes', 1) if fine else 1))))
+                for i in range(m + 1):
+                    t = i / m; r = r0 * lerp(1.0, K['tip01'], t); y = hi[1] - L * t; sway = K['swayM'] * min(1.0, (L * t) / K['swayAfterM'])
+                    x = x0 + noise.noise(Vector((off, y / K['swayScaleM'], 0))) * sway + noise.noise(Vector((off, y / K['wobbleScaleM'], 3.1))) * K['wobbleM']
+                    z = z0 + noise.noise(Vector((off, y / K['swayScaleM'], 5.3))) * sway + noise.noise(Vector((off, y / K['wobbleScaleM'], 9.2))) * K['wobbleM']
+                    q = keep([x, y, z], r); q[1] = y; pts.append(placed(q)); radii.append(r)
+            tube(sh, pts, radii, 3 if fine else max(K['sides'], sides_for(max(radii))) if how == 'thick' else K['sides'], R['tileM'], knot=knot_for(rng_k) if how == 'thick' and not fine else None); facts['roots'] += 1
+        area = (hi[0] - lo[0]) * (hi[2] - lo[2])
+        for _ in range(max(1, round(K['perSquareM'] * area)) if how != 'lying' else rng.randint(*K['laid']['count']) if K.get('laid') else K['count']): one(K, how)
+        for _ in range(round(K.get('finePerSquareM', 0) * area)): one(K, how, True)
+    return facts
+
+def build_wall_strands():
+    """Strands down the wall faces, as dressing (the manager's ruling of Dec 3, 2026, 6:21 PM MT): they lie against the face of the layout's solid each group names,
+    are no solid, carry no state and are never cut. A thick one flares out over the floor at its foot; in front of a void only thin ones hang."""
+    W = SH['wallStrands']; solids = {s['name']: s for s in AREA['solids']}; facts = {'groups': 0, 'strands': 0}; floor = AREA['floor_y']
+    for G in W['groups']:
+        s = solids[G['at']]; lo, hi = box_of(s); rng = rng_for('strands:' + G['name']); rng_k = rng_for('strands:' + G['name'] + ':knots'); part = f'{UNIT}.{slug(G["name"])}'; sh = shape(part, slug(W['material'])); facts['groups'] += 1
+        DRESSING.append({'part': part, 'name': G['name'], 'at': G['at']})
+        inward = 1 if s['centre'][0] < MID[0] else -1; face = hi[0] if inward > 0 else lo[0]                       # the face toward the hall's middle
+        z0 = G.get('zFrom', box_of(solids[G['runsOnFrom']])[0][2] if 'runsOnFrom' in G else hi[2]); z1 = G.get('zTo', lo[2]); top = floor + G['topM']
+        def strand(r0, sides, z, foot, flare=0.0, off=None):
+            seedv = rng.uniform(0, 1000); off = rng.uniform(*W['offWallM']) if off is None else off; m = max(3, round((top - foot) / W['stepM'])); pts, radii = [], []
+            for i in range(m + 1):
+                t = i / m; y = top - (top - foot) * t; r = r0 * lerp(W['tip01'], 1.0, t) if flare else r0 * lerp(1.0, W['tip01'], t)
+                r *= 1 + W.get('gnarl01', 0) * noise.noise(Vector((seedv, y / W.get('gnarlScaleM', 1), 4.4)))        # it swells and narrows along its length
+                out = flare * max(0.0, 1 - (y - foot) / W['flareOverM']) ** 2
+                x = face + inward * (r + off + out + abs(noise.noise(Vector((seedv, y / W['windScaleM'], 1.3)))) * W['windM'] * 0.5 + abs(noise.noise(Vector((seedv, y / W.get('kinkScaleM', 1), 8.8)))) * W.get('kinkM', 0))
+                pts.append([x, max(y, foot + r), z + noise.noise(Vector((seedv, y / W['windScaleM'], 6.1))) * W['windM'] + noise.noise(Vector((seedv, y / W.get('kinkScaleM', 1), 2.7))) * W.get('kinkM', 0)]); radii.append(r)
+            if flare:                                                                                              # and its foot runs out over the floor
+                run = rng.uniform(*W['flareRunM']); bend = rng.uniform(-0.6, 0.6); x, y, z = pts[-1]; k = max(2, round(run / W['stepM']))
+                for i in range(1, k + 1):
+                    t = i / k; r = r0 * lerp(1.0, 0.3, t); pts.append([x + inward * run * t, foot + r, z + bend * run * t]); radii.append(r)
+            tube(sh, pts, radii, max(sides, sides_for(max(radii))) if flare else sides, SH['roots']['tileM'], knot=knot_for(rng_k) if flare else None); facts['strands'] += 1
+            if flare:                                                                                              # a thick trunk is a few stems grown together: thinner ones wind round it
+                for _c in range(rng.randint(*W['companions'])):
+                    share = rng.uniform(*W['companionRadius01']); a0 = rng.uniform(0, 2 * math.pi); turns = rng.uniform(*W['companionTurns']) * rng.choice((-1, 1)); cp, cr = [], []
+                    for i, q in enumerate(pts[:m + 1]):
+                        a = a0 + 2 * math.pi * turns * i / m; rc = radii[i] * share; out = radii[i] + rc * 0.5
+                        cp.append([q[0] + inward * abs(math.cos(a)) * out, max(q[1], foot + rc), q[2] + math.sin(a) * out]); cr.append(rc)
+                    tube(sh, cp, cr, max(4, sides_for(max(cr))), SH['roots']['tileM'], knot=knot_for(rng_k)); facts['strands'] += 1
+        if 'twist' in G:                                                                                           # strands that wind into one trunk and go to the floor as one
+            n = rng.randint(*G['twist']); zc = s['centre'][2]; m = max(3, round((top - floor) / (W['stepM'] / 2)))
+            for j in range(n):
+                a0 = 2 * math.pi * j / n; r0 = rng.uniform(*W['thinRadiusM']) * 1.6; zs = zc + rng.uniform(-1, 1) * G['spreadM']; pts, radii = [], []
+                for i in range(m + 1):
+                    t = i / m; y = top - (top - floor) * t; b = min(1.0, (top - y) / G['boundByM']); b = b * b * (3 - 2 * b); a = a0 + 2 * math.pi * G['turns'] * t
+                    cx = face + inward * (G['boundM'] + r0); x = lerp(face + inward * (r0 + 0.02), cx + math.cos(a) * G['boundM'] * 0.7, b); z = lerp(zs, zc + math.sin(a) * G['boundM'], b)
+                    pts.append([x, max(y, floor + r0), z]); radii.append(r0 * lerp(1.0, 1.25, t))
+                tube(sh, pts, radii, 4, SH['roots']['tileM']); facts['strands'] += 1
+            continue
+        holes = [v for v in VOIDS if v[0][2] < max(z0, z1) and v[1][2] > min(z0, z1)] if G.get('letThrough') else []
+        for _ in range(rng.randint(*G['thick'])):
+            z = rng.uniform(min(z0, z1), max(z0, z1))
+            for _try in range(20):
+                if not any(v[0][2] - 0.08 < z < v[1][2] + 0.08 for v in holes): break
+                z = rng.uniform(min(z0, z1), max(z0, z1))
+            else: continue
+            strand(lerp(W['thickRadiusM'][0], W['thickRadiusM'][1], rng.random() ** W.get('thickRadiusPower', 1)), W['thickSides'], z, floor, rng.uniform(*G['flareM']))
+        for _ in range(rng.randint(*G['thin'])):
+            foot = floor + (rng.uniform(*G['endsUpM']) if 'endsUpM' in G else 0.0)
+            strand(rng.uniform(*G.get('clingRadiusM', W['thinRadiusM'])), W['thinSides'] if 'clingRadiusM' not in G else 5, rng.uniform(min(z0, z1), max(z0, z1)), foot, 0.0, rng.uniform(0.05, 0.3) if 'endsUpM' in G else None)
+    return facts
+
+def feet_boxes():
+    """Where the roots' feet stand on the floor, seen from above, by the layout and the shapes' own numbers alone (so every set has the same):
+    the thick hanging roots' solids that reach the floor, and the runs of the strands down the walls and at the piers, so deep from the face they hang on."""
+    K = SH['litter']['feet']; solids = {s['name']: s for s in AREA['solids']}; out = []
+    for name in K['roots']: lo, hi = box_of(solids[name]); out.append((lo[0], lo[2], hi[0], hi[2]))
+    for G in SH.get('wallStrands', {}).get('groups', []):
+        s = solids[G['at']]; lo, hi = box_of(s); inward = 1 if s['centre'][0] < MID[0] else -1; face = hi[0] if inward > 0 else lo[0]
+        z0 = G.get('zFrom', box_of(solids[G['runsOnFrom']])[0][2] if 'runsOnFrom' in G else hi[2]); z1 = G.get('zTo', lo[2])
+        out.append((min(face, face + inward * K['strandDepthM']), min(z0, z1), max(face, face + inward * K['strandDepthM']), max(z0, z1)))
+    return out
+
+def build_litter():
+    """Leaves and twigs on the floor's slabs (world/inventory.json, area 6: "Floor of wet slabs with puddles, leaves and twigs"): leaves of six corners
+    and thin bent twigs lying on the floor, thicker toward the walls, thickest at the roots' feet, thin on the middle line the walker takes, and none
+    under the gap's patch (addendum 014, rule 1). They stop nobody and are no solid of the layout."""
+    K = SH['litter']; n = 0; at_feet = 0; twigs = 0; heaps = 0; heaped = 0; feet = feet_boxes() if 'feet' in K else []; bare = K.get('bare')
+    def lies(x, z, half):
+        """The stone of the paving a piece lies whole on, as that stone is laid; none where it would reach under the gap's patch."""
+        if bare and bare['min'][0] - half - bare['marginM'] < x < bare['max'][0] + half + bare['marginM'] and bare['min'][1] - half - bare['marginM'] < z < bare['max'][1] + half + bare['marginM']: return None
+        return next((b for b in PAVING if b[0][0] + half < x < b[1][0] - half and b[0][2] + half < z < b[1][2] - half), None)
+    def near_feet(x, z):
+        d = min((math.hypot(max(x0 - x, 0, x - x1), max(z0 - z, 0, z - z1)) for x0, z0, x1, z1 in feet), default=None)
+        return 0.0 if d is None else math.exp(-(d / K['feet']['reachM']) ** 2)
+    for s in AREA['solids']:
+        if s['kind'] != 'floor': continue
+        lo, hi = box_of(s); rng = rng_for(s['name'] + ':litter'); part = f'{UNIT}.{slug(s["name"])}'; sh = shape(part, slug(K['material'])); half = (hi[0] - lo[0]) / 2; mid = (lo[0] + hi[0]) / 2
+        area = (hi[0] - lo[0]) * (hi[2] - lo[2]); spread = lambda x: lerp(K['middleShare01'], 1.0, (abs(x - mid) / half) ** K['gatherPower'])
+        def leaf(x, z, rng, heap=None):
+            L = rng.uniform(*K['pieceM']); W = L * rng.uniform(*K['widthOfLength']); t = rng.uniform(0, 2 * math.pi); curl = rng.uniform(0, K['curlM']); over = rng.uniform(*K['overFloorM'])
+            if heap is not None:
+                # a leaf of a heap: it lies on the leaves under it, so high as the heap stands there, tilted as it leans on them, and it may lie over a joint
+                if bare and bare['min'][0] - L / 2 - bare['marginM'] < x < bare['max'][0] + L / 2 + bare['marginM'] and bare['min'][1] - L / 2 - bare['marginM'] < z < bare['max'][1] + L / 2 + bare['marginM']: return 0
+                tops = [b[1][1] for b in PAVING if b[0][0] - L / 2 <= x <= b[1][0] + L / 2 and b[0][2] - L / 2 <= z <= b[1][2] + L / 2]
+                if not tops: return 0
+                su, sv = rng.uniform(-1, 1) * heap['tilt'] * L / 2, rng.uniform(-1, 1) * heap['tilt'] * W / 2
+                y = max(tops) + over + heap['lift'] + abs(su) + abs(sv); ux, uz = math.cos(t) * L / 2, math.sin(t) * L / 2; vx, vz = -math.sin(t) * W / 2, math.cos(t) * W / 2
+                sh.add([(x + ux * ku + vx * kv, y + curl * c + su * ku + sv * kv, z + uz * ku + vz * kv) for ku, kv, c in ((-1, 0, 0), (-0.25, 1, 1), (0.45, 0.7, 1), (1, 0, 0.5), (0.45, -0.7, 1), (-0.25, -1, 1))],
+                       [[0, 1, 2], [0, 2, 3], [0, 3, 4], [0, 4, 5]], [(0.0, 0.5), (0.4, 0.0), (0.7, 0.15), (1.0, 0.5), (0.7, 0.85), (0.4, 1.0)]); return 1
+            on = lies(x, z, L / 2)
+            if on is None: return 0
+            y = on[1][1] + over; ux, uz = math.cos(t) * L / 2, math.sin(t) * L / 2; vx, vz = -math.sin(t) * W / 2, math.cos(t) * W / 2
+            # a leaf: pointed at both ends, widest before its middle, its rim curled up a little; a fan of four triangles round its stalk end
+            sh.add([(x - ux, y, z - uz), (x - ux * 0.25 + vx, y + curl, z - uz * 0.25 + vz), (x + ux * 0.45 + vx * 0.7, y + curl, z + uz * 0.45 + vz * 0.7), (x + ux, y + curl * 0.5, z + uz),
+                    (x + ux * 0.45 - vx * 0.7, y + curl, z + uz * 0.45 - vz * 0.7), (x - ux * 0.25 - vx, y + curl, z - uz * 0.25 - vz)],
+                   [[0, 1, 2], [0, 2, 3], [0, 3, 4], [0, 4, 5]], [(0.0, 0.5), (0.4, 0.0), (0.7, 0.15), (1.0, 0.5), (0.7, 0.85), (0.4, 1.0)]); return 1
+        for _ in range(round(K['perSquareM'] * area)):
+            x, z = rng.uniform(lo[0], hi[0]), rng.uniform(lo[2], hi[2])
+            if rng.random() > spread(x): continue
+            n += leaf(x, z, rng)
+        if feet:
+            f_rng = rng_for(s['name'] + ':litter:feet')
+            for _ in range(round(K['feet']['perSquareM'] * area)):
+                x, z = f_rng.uniform(lo[0], hi[0]), f_rng.uniform(lo[2], hi[2])
+                if f_rng.random() > near_feet(x, z): continue
+                made = leaf(x, z, f_rng); n += made; at_feet += made
+        if 'heaps' in K:
+            # Heaps: where the leaves have drifted together, at the feet of the roots and along the feet of the walls, they lie on one another.
+            H = K['heaps']; h_rng = rng_for(s['name'] + ':litter:heaps'); piers_h = [box_of(o) for o in AREA['solids'] if o['kind'] in ('pillar', 'plinth', 'statue')]; centres = []
+            for side in (-1, 1):                                        # along each wall's foot
+                z = lo[2] + h_rng.uniform(0, H['alongWallGapM'][1])           # take 35: a gap of its own before each heap, short or long
+                while z < hi[2]:
+                    centres.append(((lo[0] if side < 0 else hi[0]) - side * h_rng.uniform(*H['fromWallM']), z)); z += h_rng.uniform(*H['alongWallGapM'])
+            for x0, z0, x1, z1 in feet:                                 # round each foot of the roots
+                for _ in range(h_rng.randint(*H['perFoot'])): centres.append((h_rng.uniform(x0 - H['aroundFootM'], x1 + H['aroundFootM']), h_rng.uniform(z0 - H['aroundFootM'], z1 + H['aroundFootM'])))
+            for cx, cz in centres:
+                big = h_rng.random() ** H['sizePower']                    # take 35: most heaps small, a few large; a large one stands higher
+                R = H['radiusM'][0] + (H['radiusM'][1] - H['radiusM'][0]) * big; high = H['highM'][0] + (H['highM'][1] - H['highM'][0]) * big * h_rng.uniform(0.6, 1.0); count = round(H['leavesPerSquareM'] * math.pi * R * R); made = 0
+                if abs(cx - mid) - R < H['clearOfMiddleM']: continue      # the walker's way through the hall stays as it was
+                for _ in range(count):
+                    d = R * h_rng.random() ** H['gatherPower']; a = h_rng.uniform(0, 2 * math.pi); x, z = cx + d * math.cos(a), cz + d * math.sin(a)
+                    if not (lo[0] + K['pieceM'][1] / 2 < x < hi[0] - K['pieceM'][1] / 2 and lo[2] + K['pieceM'][1] / 2 < z < hi[2] - K['pieceM'][1] / 2) or any(b0[0] < x < b1[0] and b0[2] < z < b1[2] for b0, b1 in piers_h): continue
+                    made += leaf(x, z, h_rng, heap={'lift': high * (1 - (d / R) ** 2) * h_rng.uniform(H['fill01'], 1.0), 'tilt': H['tiltOfLength']})
+                if made: heaps += 1; heaped += made; n += made
+        if 'twigs' in K:
+            T = K['twigs']; t_rng = rng_for(s['name'] + ':litter:twigs'); S = TIER.get('twigSides', T['sides']); piers = [box_of(o) for o in AREA['solids'] if o['kind'] in ('pillar', 'plinth', 'statue')]
+            def stick(pts, r0, r1):
+                """A thin stick along its points, closed at both ends, lying on the floor."""
+                V, F, UV = [], [], []
+                for i, p in enumerate(pts):
+                    p = Vector(p); d = (Vector(pts[min(i + 1, len(pts) - 1)]) - Vector(pts[max(i - 1, 0)])).normalized(); u = d.cross(Vector((0, 1, 0))).normalized(); v = u.cross(d); r = lerp(r0, r1, i / (len(pts) - 1))
+                    for k in range(S):
+                        a = 2 * math.pi * (k + 0.5) / S; V.append(tuple(p + (u * math.cos(a) + v * math.sin(a)) * r)); UV.append((k / S, i / (len(pts) - 1)))
+                for i in range(len(pts) - 1):
+                    for k in range(S):
+                        a, b = i * S + k, i * S + (k + 1) % S; F.append([a, a + S, b + S, b])
+                last = (len(pts) - 1) * S
+                V.append(tuple(pts[0])); UV.append((0.5, 0.0)); F += [[(k + 1) % S, len(V) - 1, k] for k in range(S)]
+                V.append(tuple(pts[-1])); UV.append((0.5, 1.0)); F += [[last + k, len(V) - 1, last + (k + 1) % S] for k in range(S)]
+                sh.add(V, F, UV)
+            for _ in range(round(T['perSquareM'] * area)):
+                x, z = t_rng.uniform(lo[0], hi[0]), t_rng.uniform(lo[2], hi[2]); keep = t_rng.random()
+                L = t_rng.uniform(*T['lengthM']); r = t_rng.uniform(*T['radiusM']); t = t_rng.uniform(0, 2 * math.pi); bend = t_rng.uniform(-1, 1) * T['bendOfLength'] * L
+                fork = t_rng.random() < T['forkShare01']; fl = L * t_rng.uniform(*T['forkOfLength']); ft = t + t_rng.choice((-1, 1)) * t_rng.uniform(*T['forkTurn']); fa = t_rng.uniform(0.35, 0.65)
+                if keep > max(spread(x), near_feet(x, z)): continue
+                # a twig may lie across a joint: it rests on the highest stone under it, and stays clear of the gap's patch, the walls and the piers
+                ux, uz = math.cos(t), math.sin(t); flat = [(x - ux * L / 2, z - uz * L / 2), (x - uz * bend, z + ux * bend), (x + ux * L / 2, z + uz * L / 2)]
+                fx, fz = lerp(flat[1][0], flat[2][0], fa), lerp(flat[1][1], flat[2][1], fa); tip = (fx + math.cos(ft) * fl, fz + math.sin(ft) * fl)
+                ends = flat + ([tip] if fork else [])
+                if any(not (lo[0] + r < px < hi[0] - r and lo[2] + r < pz < hi[2] - r) or any(b0[0] < px < b1[0] and b0[2] < pz < b1[2] for b0, b1 in piers) for px, pz in ends): continue
+                if bare and any(bare['min'][0] - bare['marginM'] < px < bare['max'][0] + bare['marginM'] and bare['min'][1] - bare['marginM'] < pz < bare['max'][1] + bare['marginM']
+                                for e0, e1 in zip(ends, ends[1:] + [ends[1]]) for k in range(9) for px, pz in [(lerp(e0[0], e1[0], k / 8), lerp(e0[1], e1[1], k / 8))]): continue
+                tops = [b[1][1] for px, pz in ends for b in PAVING if b[0][0] <= px <= b[1][0] and b[0][2] <= pz <= b[1][2]]
+                if not tops: continue
+                y = max(tops) + r * 0.85; pts = [(px, y, pz) for px, pz in flat]
+                stick(pts, r, r * T['tip01']); twigs += 1
+                if fork:
+                    fr = r * lerp(1.0, T['tip01'], 0.5 + fa / 2); stick([(fx, y, fz), (tip[0], y, tip[1])], fr * 0.8, fr * 0.45)
+    return {'pieces': n, 'leavesAtTheFeet': at_feet, 'twigs': twigs, 'heaps': heaps, 'leavesInHeaps': heaped, 'feet': [[round(v, 3) for v in f] for f in feet]}
+
+def gauze(nu, nv, over, place):
+    """One layer of gauze: a net of nu by nv cells with its torn edge cut on the slant. over(i, j) says how far the gauze's cover stands over the layer's own at a
+    corner of the net; the gauze stands where that is not under nothing. A cell that the edge crosses keeps the piece on the gauze's side of it, cut where the
+    cover crosses along each side: so the outline follows the tear and does not run in steps of whole cells. place(u, v) gives a point of the net and its place
+    on the surface's tile, in cells from the net's first corner. Returns the points, the faces, the places on the tile, the cells kept and the cells cut."""
+    idx = {}; val = {}; V, F, UV, NET = [], [], [], []; cells = cut = 0
+    def stands(i, j):
+        if (i, j) not in val: val[(i, j)] = over(i, j)
+        return val[(i, j)]
+    def point(key, u, v):
+        if key not in idx: q, t = place(u, v); idx[key] = len(V); V.append(q); UV.append(t); NET.append((u, v))
+        return idx[key]
+    def crossing(p, q):
+        (i0, j0), (i1, j1) = key = (min(p, q), max(p, q)); t = stands(i0, j0) / (stands(i0, j0) - stands(i1, j1)); return point(key, lerp(i0, i1, t), lerp(j0, j1, t))
+    for i in range(nu):
+        for j in range(nv):
+            ring = [(i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1)]; piece = []
+            for k in range(4):
+                p, q = ring[k], ring[(k + 1) % 4]
+                if stands(*p) >= 0: piece.append(point(p, *p))
+                if (stands(*p) >= 0) != (stands(*q) >= 0): piece.append(crossing(p, q))
+            if len(piece) < 3: continue
+            F += [piece] if len(piece) <= 4 else [[piece[0], piece[k], piece[k + 1]] for k in range(1, len(piece) - 1)]; cells += 1; cut += any(stands(*p) < 0 for p in ring)
+    gauze.net = NET   # where on the net each point lies, a corner or a place on the torn edge: for the cover (web_cover)
+    return V, F, UV, cells, cut
+
+def web_cover(over_at, where, layer):
+    """The cover of a web's gauze at a point, 0 to 1, for the fourth value of the colour the file carries at every point (the lead's note n2310 of Dec 4, 2026,
+    3:18 AM MT, point 5: "a cover that is denser along the strands than between them"). Full along strands, which are the lines where a noise of the place turns
+    from one side to the other, drawn out along the way the web hangs; thinner between them; and falling to nothing at the torn edge, by how far the gauze's
+    cover stands over the layer's own there. over_at is that standing at the point; where is the point across the web and up it, in metres."""
+    K = SH['webs']['cover']; n = noise.noise(Vector((where[0] / K['strandOverM'][0] + 13.1 * layer, where[1] / K['strandOverM'][1], 4.9 + 3.3 * layer)))
+    strand = max(0.0, 1 - abs(n) / K['strandHalf01']); edge = max(0.0, min(1.0, over_at / K['edgeOver01']))
+    return round(edge * lerp(K['between01'], 1.0, strand * strand * (3 - 2 * strand)), 4)
+def covered(net, over, where, layer):
+    """The colours of a layer of gauze: the look's masks as every web point has them, and the cover as the fourth value."""
+    out = []
+    for u, v in net:
+        on_corner = abs(u - round(u)) < 1e-9 and abs(v - round(v)) < 1e-9
+        out.append((OPEN[0], OPEN[1], OPEN[2], web_cover(over(round(u), round(v)) if on_corner else 0.0, where(u, v), layer)))
+    return out
+
+def build_webs():
+    """The webs of the layout's web solids, as they hang before any hand has cut them (world/inventory.json, area 6: "Webs across the far end", one mass with
+    dead leaves caught in it; addendum 009, rule 4: the thick sheet in the middle, thinner sheets and anchor strands from its edges to both walls).
+    Gauze in layers, each a net of small cells with ragged holes whose torn edge is cut on the slant through the cells it crosses, and threads from its rim to the walls, the roof side and the floor. All of it stays inside its solid's box."""
+    W = SH['webs']; facts = {'cells': 0, 'cut': 0, 'threads': 0, 'leaves': 0}
+    if W['material'] not in [m['name'] for m in INV['materials']]: raise SystemExit(f'shapes.json names the material "{W["material"]}" for the webs, which world/inventory.json does not list')
+    for s in AREA['solids']:
+        G = W['on'].get(s['name'])
+        if not G: continue
+        lo, hi = box_of(s); part = f'{UNIT}.{slug(s["name"])}'; sh = shape(part, slug(W['material'])); thin = min(range(3), key=lambda a: s['size'][a]); across = 0 if thin == 2 else 2
+        mid = (lo[across] + hi[across]) / 2; half = (hi[across] - lo[across]) / 2; deep = (hi[thin] - lo[thin]) / 2 - W['insideM']; cell = W['cellM'] * TIER.get('webCellTimes', 1)
+        def at(a, y, d):
+            q = [0.0, 0.0, 0.0]; q[across] = a; q[1] = y; q[thin] = (lo[thin] + hi[thin]) / 2 + max(-deep, min(deep, d)); return tuple(q)
+        def cover(a, y, layer):
+            """How much of the gauze stands at a place, 0 to 1: full in the thick middle sheet, less toward the walls, and torn by holes of the place."""
+            m = abs(a - mid); base = 1.0 if m < G['middleHalfM'] else lerp(G['sideCover01'], 0.0, ((m - G['middleHalfM']) / max(half - G['middleHalfM'], 1e-6)) ** 2)
+            base *= lerp(G['lowCover01'], 1.0, min(1.0, (y - lo[1]) / G['lowBelowM'])) * lerp(1.0, G['highCover01'], max(0.0, (y - lo[1] - G['highFromM']) / (hi[1] - lo[1] - G['highFromM'])))
+            return base - W['tear01'] * (0.5 + 0.5 * noise.noise(Vector((a / W['tearM'] + 31.7 * layer, y / W['tearM'], 7.3 * layer))))
+        def drape(a, y, layer):
+            return G['layerM'][layer] + W['drapeM'] * noise.noise(Vector((a / W['drapeOverM'], y / W['drapeOverM'], 3.1 + 5.7 * layer)))
+        rims = []
+        for layer in range(len(G['layerM'])):
+            na = max(2, round((hi[across] - lo[across]) / cell)); ny = max(2, round((hi[1] - lo[1]) / cell))
+            keep = G['keepOver01'][layer]
+            def place(u, v):
+                a = lerp(lo[across], hi[across], u / na); y = lerp(lo[1], hi[1], v / ny); return at(a, y, drape(a, y, layer)), ((a - lo[across]) / W['tileM'], (y - lo[1]) / W['tileM'])
+            over = lambda i, j: cover(lerp(lo[across], hi[across], i / na), lerp(lo[1], hi[1], j / ny), layer) - keep
+            V, F, UV, cells, cut = gauze(na, ny, over, place); facts['cells'] += cells; facts['cut'] += cut
+            C = covered(gauze.net, over, lambda u, v: (lerp(lo[across], hi[across], u / na), lerp(lo[1], hi[1], v / ny)), layer); facts['coverMean'] = round(facts.get('coverMean', 0) + sum(c[3] for c in C) / len(C) / len(G['layerM']) / len(W['on']), 4)
+            for i in range(na):                                                                    # the threads start where they did: at the cells whose middle stands in the gauze, along its rims
+                for j in range(ny):
+                    a = lerp(lo[across], hi[across], (i + 0.5) / na); y = lerp(lo[1], hi[1], (j + 0.5) / ny)
+                    if cover(a, y, layer) >= keep and (abs(abs(a - mid) - G['middleHalfM']) < cell or y > hi[1] - 2 * cell or y < lo[1] + G['lowBelowM']): rims.append((a, y, drape(a, y, layer)))
+            sh.add(V, F, UV, C)
+        rng = rng_for(s['name'] + ':threads')
+        for _ in range(G['threads']):                                                              # an anchor thread: from the gauze's rim to a wall, to the solid's top or to the floor, sagging
+            a, y, d = rng.choice(rims); to = rng.random(); far = rng.uniform(-deep, deep)
+            if to < G['toWalls01']: end = at(lo[across] if a < mid else hi[across], min(hi[1], max(lo[1], y + rng.uniform(*G['wallRiseM']))), far)
+            elif to < G['toWalls01'] + G['toTop01']: end = at(a + rng.uniform(-1, 1) * G['spreadM'], hi[1], far)
+            else: end = at(a + rng.uniform(-1, 1) * G['spreadM'], lo[1], far)
+            a0 = Vector(at(a, y, d)); a1 = Vector(end); n = max(2, round((a1 - a0).length / (W['threadStepM'] * TIER.get('webCellTimes', 1)))); sag = rng.uniform(*W['sag01']) * (a1 - a0).length
+            pts = [tuple(a0.lerp(a1, k / n) - Vector((0, sag * 4 * (k / n) * (1 - k / n), 0))) for k in range(n + 1)]
+            pts = [(q[0], max(lo[1], q[1]), q[2]) for q in pts]; r = rng.uniform(*W['threadRadiusM'])
+            tube(sh, pts, [r] * len(pts), W['threadSides'], W['tileM'], both=True, tone=False); facts['threads'] += 1
+        count = re.search(r'(\d+) dead leaves', next((f['count'] for f in INV_AREA['fixed'] if f['name'] == s['name']), ''))   # the inventory's own count of the leaves caught in this mass
+        if count and 'litter' in SH:
+            K = SH['litter']; lf = shape(part, slug(K['material'])); rng = rng_for(s['name'] + ':leaves')
+            for _ in range(int(count.group(1))):
+                a = mid + rng.uniform(-1, 1) * G['middleHalfM']; y = rng.uniform(lo[1] + G['leavesFromM'], hi[1] - G['leavesBelowTopM']); layer = rng.randrange(len(G['layerM']))
+                c = Vector(at(a, y, drape(a, y, layer) + W['leafProudM'])); L = rng.uniform(*W['leafM']) / 2; Wd = L * rng.uniform(*K['widthOfLength'])
+                def any_way():
+                    while True:
+                        v = Vector((rng.uniform(-1, 1), rng.uniform(-1, 1), rng.uniform(-1, 1)))
+                        if 0.05 < v.length <= 1: return v.normalized()
+                u = any_way(); v = u.cross(any_way()).normalized(); cup = u.cross(v) * (L * W['leafCup01'])
+                P = [c - u * L, c - u * L * 0.25 + v * Wd + cup, c + u * L * 0.45 + v * Wd * 0.7 + cup, c + u * L, c + u * L * 0.45 - v * Wd * 0.7 + cup, c - u * L * 0.25 - v * Wd + cup]
+                P = [tuple(max(lo[k], min(hi[k], q[k])) for k in range(3)) for q in P]
+                lf.add(P, [[0, 1, 2], [0, 2, 3], [0, 3, 4], [0, 4, 5]], [(0.0, 0.5), (0.4, 0.0), (0.7, 0.15), (1.0, 0.5), (0.7, 0.85), (0.4, 1.0)]); facts['leaves'] += 1
+    return facts
+
+def build_veil():
+    """The veil of web under the hole in the roof above the webs (the lead's note n2290 of Dec 4, 2026, 2:31 AM MT, point 1 (i)): torn, open gauze and threads from
+    the hole's rim down to the top of the webs' box, as dressing. No solid of the layout, no state, no cut, no stop of the body. It hangs round the front and the
+    two sides of the air under the hole and is open behind; it is as wide as the hole while stone stands beside it, and wider under that stone, down to its foot
+    in the webs' box. No point of it lies in stone: its width at every height is held inside the air between the stones beside the hole, read from the layout."""
+    W = SH['webs']; K = W['veil']; facts = {'cells': 0, 'cut': 0, 'threads': 0}; solids = {s['name']: s for s in AREA['solids']}
+    h_lo, h_hi = box_of(solids[K['under']]); w_lo, w_hi = box_of(solids[K['onto']]); top, foot = h_lo[1], w_hi[1]; cx = (h_lo[0] + h_hi[0]) / 2; cell = W['cellM'] * TIER.get('webCellTimes', 1)
+    stones = [box_of(s) for s in AREA['solids'] if s['kind'] in ('wall', 'ceiling')]
+    def clear_half(y):
+        """Half the width of the air under the hole at a height: to the nearest stone beside the hole's middle line, less the veil's clear distance."""
+        return min([min(abs(b[0][0] - cx), abs(b[1][0] - cx)) for b in stones if b[0][1] <= y <= b[1][1] and b[0][2] < h_hi[2] and b[1][2] > h_lo[2] and not b[0][0] < cx < b[1][0]] + [K['footHalfM'] + K['clearM']]) - K['clearM']
+    half = (h_hi[0] - h_lo[0]) / 2 - K['clearM']; nv = max(2, round((top - foot) / cell)); free = min(1.0, max([(j + 1) / nv for j in range(nv + 1) if clear_half(lerp(top, foot, j / nv)) <= half + 1e-6] + [0.0]))   # from the rim down to here stone stands beside the veil
+    def half_at(t):
+        f = max(0.0, (t - free) / max(1 - free, 1e-6)); return min(lerp(half, K['footHalfM'], f * f * (3 - 2 * f)), clear_half(lerp(top, foot, t)))
+    span = math.radians(K['spanDegrees']); nu = max(2, round(span * (half + K['footHalfM']) / 2 / cell))
+    z_top, z_foot = (h_lo[2] + h_hi[2]) / 2, (w_lo[2] + w_hi[2]) / 2; d_top, d_foot = (h_hi[2] - h_lo[2]) / 2 - K['clearM'], (w_hi[2] - w_lo[2]) / 2 - W['insideM']
+    part = f'{UNIT}.{slug(K["name"] + ": " + K["under"])}'; sh = shape(part, slug(W['material'])); DRESSING.append({'part': part, 'name': K['name'] + ': ' + K['under'], 'at': K['under']}); kept = []
+    for layer in range(len(K['layerM'])):
+        def at(u, v, layer=layer):
+            th = lerp(-span / 2, span / 2, u / nu); t = 1 - v / nv; y = lerp(top, foot, t)
+            off = K['layerM'][layer] + W['drapeM'] * noise.noise(Vector((u * cell / W['drapeOverM'], v * cell / W['drapeOverM'], 9.7 + 5.7 * layer)))
+            x = cx + max(-clear_half(y), min(clear_half(y), (half_at(t) + off) * math.sin(th))); return (x, y, lerp(z_top, z_foot, t) + max(0.0, lerp(d_top, d_foot, t) + off) * math.cos(th))
+        def over(i, j, layer=layer):
+            return lerp(K['footCover01'], K['topCover01'], j / nv) - W['tear01'] * (0.5 + 0.5 * noise.noise(Vector((i * cell / K['tearM'] + 17.3 * layer, j * cell / K['tearM'], 11.9 + 7.3 * layer)))) - K['keepOver01'][layer]
+        V, F, UV, cells, cut = gauze(nu, nv, over, lambda u, v: (at(u, v), (u * cell / W['tileM'], v * cell / W['tileM']))); facts['cells'] += cells; facts['cut'] += cut
+        sh.add(V, F, UV, covered(gauze.net, over, lambda u, v: (u * cell, v * cell), layer))
+        kept += [at(i + 0.5, j + 0.5) for i in range(nu) for j in range(nv) if over(i, j) >= 0 and over(i + 1, j + 1) >= 0]
+    rng = rng_for('veil:threads')
+    for _ in range(K['threads'] if kept else 0):                                                   # a thread: up into the hole from the gauze that hangs in its own width, else down to the webs' top
+        a0 = Vector(rng.choice(kept)); up = abs(a0[0] - cx) <= half and a0[1] > lerp(top, foot, free) and rng.random() < K['up01']
+        if up: a1 = Vector((a0[0], top + rng.uniform(*K['upM']), a0[2]))
+        else:                                                                                      # one that starts beside stone stays in the hole's own width all the way down
+            reach = half if a0[1] > lerp(top, foot, free) else clear_half(foot)
+            a1 = Vector((cx + max(-reach, min(reach, a0[0] - cx + rng.uniform(-1, 1) * K['spreadM'])), foot, rng.uniform(w_lo[2] + W['insideM'], w_hi[2] - W['insideM'])))
+        n = max(2, round((a1 - a0).length / (W['threadStepM'] * TIER.get('webCellTimes', 1)))); sag = rng.uniform(*W['sag01']) * (a1 - a0).length
+        pts = [tuple(a0.lerp(a1, k / n) - Vector((0, sag * 4 * (k / n) * (1 - k / n), 0))) for k in range(n + 1)]; r = rng.uniform(*W['threadRadiusM'])
+        tube(sh, pts, [r] * len(pts), W['threadSides'], W['tileM'], both=True, tone=False); facts['threads'] += 1
+    facts['halfTopM'] = round(half, 3); facts['halfFootM'] = round(half_at(1.0), 3); facts['widerFromY'] = round(lerp(top, foot, free), 3)
+    return facts
+
+def build_murals():
+    """The carved stones of the layout's mural solids (world/inventory.json, area 6: "3 visible: a ripple-ring relief with red in its grooves, a block with a red
+    disc above a white crescent, a block with red patches", 0.7 to 1.0 across). Each is one stone set against the wall, inside the layout's box, its carving on the
+    face toward the hall's middle line. The paint (the lead's note n2400, point 4) lies on the stones as the look's one surface for it, red where `_TINT`
+    is 0 and white where it is 1: red in the grooves of the ring relief, the red disc and the white crescent, and on the third stone the order of the rings."""
+    U = SH['murals']; facts = {'stones': 0, 'paint': 'not made: no surface in the look file for "%s"' % U['paint']}
+    P = U.get('paintOn'); painted = bool(P) and P['surface'] in LOOK_FILE['surfaces']['byName']
+    if painted: facts['paint'] = {'surface': P['surface'], 'triangles': 0}
+    for name in (U['material'], U['paint']):
+        if name not in [m['name'] for m in INV['materials']]: raise SystemExit(f'shapes.json names the material "{name}" for the murals, which world/inventory.json does not list')
+    for s in AREA['solids']:
+        G = U['on'].get(s['name'])
+        if not G: continue
+        lo, hi = box_of(s); part = f'{UNIT}.{slug(s["name"])}'; sh = shape(part, slug(U['material'])); thin = min(range(3), key=lambda a: s['size'][a]); run = 2 if thin == 0 else 0
+        inner = -1 if (lo[thin] + hi[thin]) / 2 > MID[thin] else 1
+        for i, K in enumerate(G['stones']):
+            rng = rng_for(f"{s['name']}:stone:{i}"); mid = lerp(lo[run], hi[run], K['along01']); up = lerp(lo[1], hi[1], K['up01'])
+            l2, h2 = list(lo), list(hi); l2[run], h2[run] = max(lo[run], mid - K['acrossM'] / 2), min(hi[run], mid + K['acrossM'] / 2); l2[1], h2[1] = max(lo[1], up - K['highM'] / 2), min(hi[1], up + K['highM'] / 2)
+            centre = [0.0, 0.0, 0.0]; centre[run] = (l2[run] + h2[run]) / 2; centre[1] = (l2[1] + h2[1]) / 2
+            carve = None
+            if K['figure'] == 'rings': carve = {**U['rings'], 'cellM': TIER.get('ringCellM', U['rings']['cellM']), 'axis': thin, 'sgn': inner, 'centre': centre}
+            elif K['figure'] == 'disc over crescent':
+                F = U['discOverCrescent']; carve = {'figure': F, 'rings': 1, 'pitchM': F['fieldHalfM'] + F['edgeM'], 'deepM': F['deepM'], 'moss01': F['moss01'], 'cellM': TIER.get('ringCellM', F['cellM']), 'axis': thin, 'sgn': inner, 'centre': centre}
+            block(sh, l2, h2, rng, of=U, unseen=((thin, -inner),), seen=((thin, inner), (1, -1), (1, 1), (run, -1), (run, 1)), carve=carve); facts['stones'] += 1
+            if not painted: continue
+            # The paint: flat pieces in the plane of the stone's carved face, `a` toward the right hand of one who faces the stone, `b` up, from the stone's middle;
+            # `out` how far before the face (under 0: behind it, in a groove, where the stone itself hides what does not lie in the groove).
+            psh = shape(part, P['surface']); face = h2[thin] if inner > 0 else l2[thin]; rs = (-inner if thin == 0 else inner); prng = rng_for(f"{s['name']}:paint:{i}"); n0 = len(psh.f)
+            def tri(q, tint, out):
+                W3 = []
+                for a, b in q:
+                    w = [0.0, 0.0, 0.0]; w[run] = centre[run] + a * rs; w[1] = centre[1] + b; w[thin] = face + inner * out; W3.append(tuple(w))
+                e1 = [W3[1][k] - W3[0][k] for k in range(3)]; e2 = [W3[2][k] - W3[0][k] for k in range(3)]
+                nrm = [e1[1] * e2[2] - e1[2] * e2[1], e1[2] * e2[0] - e1[0] * e2[2], e1[0] * e2[1] - e1[1] * e2[0]]
+                if nrm[thin] * inner < 0: W3[1], W3[2] = W3[2], W3[1]; q = [q[0], q[2], q[1]]
+                psh.add(W3, [[0, 1, 2]], [(a, b) for a, b in q]); psh.tint += [tint] * 3
+            def annulus(ca, cb, r0, r1, n, tint, out, worn):
+                for k in range(n):
+                    if prng.random() < worn: continue
+                    t0, t1 = 2 * math.pi * k / n, 2 * math.pi * (k + 1) / n
+                    A = [(ca + r * math.cos(t), cb + r * math.sin(t)) for t in (t0, t1) for r in (r0, r1)]
+                    tri([A[0], A[1], A[3]], tint, out); tri([A[0], A[3], A[2]], tint, out)
+            def disc(ca, cb, r, n, tint, out):
+                for k in range(n):
+                    t0, t1 = 2 * math.pi * k / n, 2 * math.pi * (k + 1) / n
+                    tri([(ca, cb), (ca + r * math.cos(t0), cb + r * math.sin(t0)), (ca + r * math.cos(t1), cb + r * math.sin(t1))], tint, out)
+            def cells(inside, a0, a1, b0, b1, tint, out, worn):
+                c = P['cellM']; na = max(1, round((a1 - a0) / c)); nb = max(1, round((b1 - b0) / c))
+                for ia in range(na):
+                    for ib in range(nb):
+                        x0, x1, y0, y1 = a0 + (a1 - a0) * ia / na, a0 + (a1 - a0) * (ia + 1) / na, b0 + (b1 - b0) * ib / nb, b0 + (b1 - b0) * (ib + 1) / nb
+                        if not inside((x0 + x1) / 2, (y0 + y1) / 2) or prng.random() < worn: continue
+                        tri([(x0, y0), (x1, y0), (x1, y1)], tint, out); tri([(x0, y0), (x1, y1), (x0, y1)], tint, out)
+            if K['figure'] == 'rings':                                  # red in the grooves: a band in each groove, set behind the face at a share of the groove's depth
+                R = U['rings']; Gp = P['grooves']
+                for k in range(R['rings']): annulus(0.0, 0.0, R['pitchM'] * (k + 0.5 - Gp['halfWidthOfPitch']), R['pitchM'] * (k + 0.5 + Gp['halfWidthOfPitch']), Gp['segments'], 0.0, -R['deepM'] * Gp['depth01'], P['worn01'])
+            elif K['figure'] == 'disc over crescent':                   # the red disc and, under it, the white crescent, on the figure that is left standing
+                F = U['discOverCrescent']; rd = F['discM'] - F['edgeM']; ro = F['moonM'] - F['edgeM']; ri = F['moonM'] * F['moonInner01'] + F['edgeM']
+                cells(lambda a, b: math.hypot(a, b - F['discUpM']) < rd, -rd, rd, F['discUpM'] - rd, F['discUpM'] + rd, 0.0, P['proudM'], P['worn01'])
+                cells(lambda a, b: math.hypot(a, b - F['moonUpM']) < ro and math.hypot(a, b - F['moonUpM'] - F['moonBiteUpM']) > ri, -ro, ro, F['moonUpM'] - ro, F['moonUpM'] + ro, 1.0, P['proudM'], P['worn01'])
+            elif K['figure'] == 'patches':                              # the order of the rings, as the walk has it (ORDER: read by code from the walk, never written here)
+                O = P['order']; names = ring_order(); rings = []
+                for nm in names:
+                    hit = [(a2, s2) for a2 in LAY['areas'] for s2 in a2['solids'] if s2['name'] == nm and s2.get('moves')]
+                    if len(hit) != 1: raise SystemExit(f'the walk names the ring "{nm}", which the layout has {len(hit)} times as a moving solid')
+                    rings.append(hit[0])
+                room = rings[0][0]
+                if any(a2 is not room for a2, _ in rings): raise SystemExit('the rings of the walk lie in more than one area of the layout')
+                start = room['path'][0]['p']; mean = [sum(s2['centre'][k] for _, s2 in rings) / len(rings) for k in range(3)]
+                fa = 0 if abs(mean[0] - start[0]) > abs(mean[2] - start[2]) else 2; fs = 1.0 if mean[fa] > start[fa] else -1.0
+                Fv = [0.0, 0.0, 0.0]; Fv[fa] = fs; Rv = (-Fv[2], 0.0, Fv[0])       # the right hand of one who comes into that room and faces its far end
+                across = [sum(s2['centre'][k] * Rv[k] for k in range(3)) for _, s2 in rings]; high = [s2['centre'][1] for _, s2 in rings] + [room['water_level_y']]
+                am, bm = (min(across) + max(across)) / 2, (min(high) + max(high)) / 2
+                sa = 2 * O['fieldHalfM'][0] / (max(across) - min(across)); sb = 2 * O['fieldHalfM'][1] / (max(high) - min(high))
+                at = [((across[k] - am) * sa, (rings[k][1]['centre'][1] - bm) * sb) for k in range(len(rings))]; r0, r1 = O['markM'][1], O['markM'][0]
+                near = min(math.hypot(at[x][0] - at[y][0], at[x][1] - at[y][1]) for x in range(len(at)) for y in range(x))
+                if near < 2 * r1 + O['clearM']: raise SystemExit(f'two ring signs of the mural would lie {near:.3f} m apart, nearer than they are wide')
+                d = O['dotOffM']; DOTS = {1: [(0, 0)], 2: [(-d, 0), (d, 0)], 3: [(0, d), (-d, -0.7 * d), (d, -0.7 * d)], 4: [(-0.8 * d, 0.8 * d), (0.8 * d, 0.8 * d), (-0.8 * d, -0.8 * d), (0.8 * d, -0.8 * d)]}
+                if len(rings) not in DOTS: raise SystemExit(f'the mural counts a ring\'s turn in 1 to {len(DOTS)} dots; the walk has {len(rings)} rings')
+                for turn, (ca, cb) in enumerate(at, 1):                 # a red ring for each ring of the room, where one who faces the room's far end sees it; in it, white dots: its turn
+                    annulus(ca, cb, r0, r1, O['segments'], 0.0, P['proudM'], P['worn01'] * O['wornShare01'])
+                    for da, db in DOTS[turn]: disc(ca + da, cb + db, O['dotM'], O['dotSides'], 1.0, P['proudM'])
+                Wl = O['water']; wb = (room['water_level_y'] - bm) * sb; half = O['fieldHalfM'][0] + r1; n = max(2, round(2 * half / (Wl['lengthM'] / 2)))
+                for k in range(n):                                      # the water's surface as a white wavy line, broken where a ring's sign lies on it
+                    x0, x1 = -half + 2 * half * k / n, -half + 2 * half * (k + 1) / n; y0, y1 = wb + Wl['waveM'] * (1 if k % 2 else -1) / 2, wb + Wl['waveM'] * (-1 if k % 2 else 1) / 2
+                    if any(math.hypot((x0 + x1) / 2 - ca, wb - cb) < r1 + O['clearM'] for ca, cb in at): continue
+                    tri([(x0, y0 - Wl['widthM'] / 2), (x1, y1 - Wl['widthM'] / 2), (x1, y1 + Wl['widthM'] / 2)], 1.0, P['proudM']); tri([(x0, y0 - Wl['widthM'] / 2), (x1, y1 + Wl['widthM'] / 2), (x0, y0 + Wl['widthM'] / 2)], 1.0, P['proudM'])
+                facts['paint']['order'] = names; facts['paint']['waterLineUpM'] = round(wb, 4)
+                facts['paint']['signs'] = [{'ring': names[k], 'turn': k + 1, 'dots': k + 1, 'rightM': round(at[k][0], 4), 'upM': round(at[k][1], 4)} for k in range(len(at))]
+            facts['paint']['triangles'] += len(psh.f) - n0
+    return facts
+
+def ring_order():
+    """The names of the rings in the order the walk pulls them: the file `--order` names, which pipeline/blender/roots/ring-order.ts prints from the walk's own
+    table (src/scenes/flooded/system.ts, ringsOf). The order is written nowhere in this folder."""
+    if not flag('order'): raise SystemExit('the murals\' paint shows the order of the rings: give --order <the file ring-order.ts printed> (RECIPE.md)')
+    names = json.load(open(flag('order'), encoding='utf8'))
+    if not (isinstance(names, list) and names and all(isinstance(nm, str) for nm in names)): raise SystemExit('--order: a list of the rings\' names is expected')
+    return names
+
+def build_far_end():
+    """Dressing at the hall's far end (the lead's note n2100, point 1 (ii): "an arched head and broken edges on the far wall and round the two roof holes, as dressing"):
+    stones of an arch in the head of the opening that lies furthest from the path's first point, broken stones down its two jambs, and broken stones round every
+    open place of the roof. No solid of the layout, no state, no stop of the body: the walk's solids stay as the layout has them."""
+    W = SH['farEnd']; mat = slug(W['material']); facts = {'archStones': 0, 'jambStones': 0, 'rimStones': 0}; ALL = tuple((a, s) for a in range(3) for s in (-1, 1)); half_j = ST['jointM'][0] / 2
+    walls = [s for s in AREA['solids'] if s['kind'] == 'wall']
+    # the arch and the jambs
+    A = W['arch']; J = A['jamb']; start = AREA['path'][0]['p']; op = max(AREA['openings'], key=lambda o: sum((o['centre'][i] - start[i]) ** 2 for i in range(3)))
+    half = op['width'] / 2; y0 = op['centre'][1] - op['height'] / 2; top = y0 + op['height']; mid = op['centre'][0]
+    over = min([s for s in walls if abs(box_of(s)[0][1] - top) < 1e-6 and box_of(s)[0][0] <= mid <= box_of(s)[1][0]], key=lambda s: abs(s['centre'][2] - op['centre'][2]))
+    if over['size'][2] > over['size'][0]: raise SystemExit('the arch is written for an opening that lies across x; this one does not')
+    w_lo, w_hi = box_of(over)[0][2], box_of(over)[1][2]; rise = half * A['rise01']; ys = top - rise; squash = rise / half
+    ring = max(A['ringM'], math.hypot(half, half) - half + A['coverM']); n = A['stones']; rng = rng_for('farEnd:arch')
+    part = f'{UNIT}.{slug(A["name"] + ": " + op["name"])}'; sh = shape(part, mat); DRESSING.append({'part': part, 'name': A['name'] + ': ' + op['name'], 'at': over['name']})
+    for i in range(n):
+        t0, t1 = math.pi * i / n, math.pi * (i + 1) / n; tm = (t0 + t1) / 2
+        d_in = rng.uniform(*A['brokenInM']) if rng.random() < A['brokenShare01'] else rng.uniform(*A['inM']); d_out = ring + rng.uniform(*A['outM'])
+        Rm = half + (d_in + d_out) / 2; w = Rm * (t1 - t0) - 2 * half_j; d = d_out - d_in; ca = mid + Rm * math.cos(tm); yc = ys + squash * Rm * math.sin(tm)
+        tmp = Shape(); block(tmp, [ca - w / 2, yc - d / 2, w_lo - rng.uniform(*A['proudM'])], [ca + w / 2, yc + d / 2, w_hi + rng.uniform(*A['proudM'])], rng, of=ST['wall'], seen=ALL)
+        V = []
+        for v in tmp.v:   # the stone, laid as a box, is bent onto the arch: along the box is along the arc, up the box is away from the arch's middle
+            th = tm - (v[0] - ca) / Rm; R = Rm + (v[1] - yc); V.append((mid + R * math.cos(th), ys + squash * R * math.sin(th), v[2]))
+        sh.add(V, tmp.f, tmp.uv, tmp.col); facts['archStones'] += 1
+    body = CFG['walk']['bodyWidthM'] / 2; facts['archClearM'] = round(ys + squash * math.sqrt((half + A['inM'][0]) ** 2 - body ** 2) - y0, 3)   # the arch's least height over the edge of a body on the opening's middle line
+    for side, name in zip((-1, 1), J['names']):
+        beside = min([s for s in walls if box_of(s)[0][1] <= y0 + 1e-6 and abs((box_of(s)[1][0] if side < 0 else box_of(s)[0][0]) - (mid + side * half)) < 1e-6], key=lambda s: abs(s['centre'][2] - op['centre'][2]))
+        part = f'{UNIT}.{slug(name + ": " + op["name"])}'; sh = shape(part, mat); rng = rng_for('farEnd:jamb:' + name); rows = cuts(y0, ys, J['courseM'], rng); made = 0
+        for k in range(len(rows) - 1):
+            if rng.random() >= J['share01']: continue
+            reach = rng.uniform(*J['reachM']); edge = mid + side * half
+            block(sh, [min(edge, edge - side * reach), rows[k] + half_j, w_lo - rng.uniform(*A['proudM'])], [max(edge, edge - side * reach), rows[k + 1] - half_j, w_hi + rng.uniform(*A['proudM'])], rng, of=ST['wall'], seen=ALL)
+            made += 1
+        if made: DRESSING.append({'part': part, 'name': name + ': ' + op['name'], 'at': beside['name']}); facts['jambStones'] += made
+    # the rims of the roof's open places: where no stone of the roof lies over the hall
+    R = W['rims']; cell = R['cellM']; roofed = [s for s in AREA['solids'] if s['kind'] in ('wall', 'ceiling')]; boxes = [box_of(s) for s in roofed]
+    x0, x1 = min(b[0][0] for b in boxes), max(b[1][0] for b in boxes); z0, z1 = min(b[0][2] for b in boxes), max(b[1][2] for b in boxes)
+    roof_from = min(box_of(s)[0][1] for s in AREA['solids'] if s['kind'] == 'ceiling'); wall_top = max(box_of(s)[1][1] for s in walls)
+    holes = [s for s in AREA['solids'] if s['kind'] == 'void' and box_of(s)[0][1] >= wall_top - 1e-6]
+    nx, nz = round((x1 - x0) / cell), round((z1 - z0) / cell); B = AREA['bounds']
+    def column(i, k):
+        """The topmost run of stone over one place of the plan, as (underside, top), or None where the roof is open there."""
+        x, z = x0 + (i + 0.5) * cell, z0 + (k + 0.5) * cell; runs = [(b[0][1], b[1][1]) for b in boxes if b[0][0] <= x <= b[1][0] and b[0][2] <= z <= b[1][2]]
+        for v in VOIDS:
+            if v[0][0] <= x <= v[1][0] and v[0][2] <= z <= v[1][2]: runs = [p for a, b in runs for p in ((a, min(b, v[0][1])), (max(a, v[1][1]), b)) if p[1] - p[0] > 1e-6]
+        runs.sort(); merged = []
+        for a, b in runs:
+            if merged and a - merged[-1][1] < R['sameM']: merged[-1] = (merged[-1][0], max(merged[-1][1], b))
+            else: merged.append((a, b))
+        merged = [m for m in merged if m[1] > roof_from + 1e-6]
+        return merged[-1] if merged else None
+    col = {(i, k): column(i, k) for i in range(nx) for k in range(nz)}
+    is_open = lambda i, k: col.get((i, k), 0) is None and B['min'][0] <= x0 + (i + 0.5) * cell <= B['max'][0] and B['min'][2] <= z0 + (k + 0.5) * cell <= B['max'][2]
+    edges = {}   # (the way to the stone beside, the line's index) -> the places along the line where an open place meets stone
+    for i in range(nx):
+        for k in range(nz):
+            if not is_open(i, k): continue
+            for di, dk in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                if col.get((i + di, k + dk)) is not None: edges.setdefault((di, dk, i if di else k), []).append(k if di else i)
+    cells = [(i, k) for i in range(nx) for k in range(nz) if is_open(i, k)]
+    facts['openM2'] = round(len(cells) * cell * cell, 3); facts['openX'] = [round(x0 + min(i for i, _ in cells) * cell, 3), round(x0 + (max(i for i, _ in cells) + 1) * cell, 3)]; facts['openZ'] = [round(z0 + min(k for _, k in cells) * cell, 3), round(z0 + (max(k for _, k in cells) + 1) * cell, 3)]
+    rng = rng_for('farEnd:rims'); by_hole = {}; Q = R.get('round'); facts['roundStones'] = 0; facts['roundY'] = [1e9, -1e9]
+    nearest = lambda c: min(holes, key=lambda h: math.hypot(max(box_of(h)[0][0] - c[0], 0, c[0] - box_of(h)[1][0]), max(box_of(h)[0][2] - c[1], 0, c[1] - box_of(h)[1][2])))
+    for (di, dk, line), along in sorted(edges.items()):
+        along.sort(); runs = [[along[0], along[0]]]
+        for a in along[1:]:
+            if a == runs[-1][1] + 1: runs[-1][1] = a
+            else: runs.append([a, a])
+        t_from = z0 if di else x0; n_from = x0 if di else z0; way = di or dk; at_line = n_from + (line + (1 if way > 0 else 0)) * cell
+        for a0, a1 in runs:
+            pieces = cuts(t_from + a0 * cell, t_from + (a1 + 1) * cell, R['alongM'], rng)
+            for p in range(len(pieces) - 1):
+                if rng.random() >= R['share01']: continue
+                tm = (pieces[p] + pieces[p + 1]) / 2; it = int((tm - t_from) / cell); under, up_to = col[(line + di, it)] if di else col[(it, line + dk)]
+                reach = rng.uniform(*R['brokenReachM']) if rng.random() < R['brokenShare01'] else rng.uniform(*R['reachM'])
+                y_lo = max(under, up_to - rng.uniform(*R['deepM'])) - rng.uniform(*R['hangM']); y_hi = up_to + rng.uniform(*R['upM'])
+                n_lo, n_hi = sorted((at_line, at_line - way * reach)); t_lo, t_hi = pieces[p] + half_j, pieces[p + 1] - half_j
+                if t_hi - t_lo < ST['sliverM']: continue
+                lo = [n_lo, y_lo, t_lo] if di else [t_lo, y_lo, n_lo]; hi = [n_hi, y_hi, t_hi] if di else [t_hi, y_hi, n_hi]; c = [(lo[0] + hi[0]) / 2, (lo[2] + hi[2]) / 2]
+                hole = nearest(c)
+                if Q and hole['name'] == Q['of']: block(Shape(), lo, hi, rng, of=ST['capstone'], seen=ALL); continue   # this hole's rim is laid round, below: the straight stone is drawn from the seed as before and not kept, so that the other holes' stones stay the stones they were
+                part = f'{UNIT}.{slug(R["name"] + ": " + hole["name"])}'; block(shape(part, mat), lo, hi, rng, of=ST['capstone'], seen=ALL); by_hole[hole['name']] = part; facts['rimStones'] += 1
+    # the hole whose outline is to read round from below (the lead's note n2290 of Dec 4, 2026, 2:31 AM MT, point 1 (ii)): stones to an oval's line, inside the void's own box only
+    rng = rng_for('farEnd:rims:round')
+    for (di, dk, line), along in sorted(edges.items()) if Q else ():
+        along.sort(); runs = [[along[0], along[0]]]
+        for a in along[1:]:
+            if a == runs[-1][1] + 1: runs[-1][1] = a
+            else: runs.append([a, a])
+        t_from = z0 if di else x0; n_from = x0 if di else z0; way = di or dk; at_line = n_from + (line + (1 if way > 0 else 0)) * cell
+        for a0, a1 in runs:
+            tr = t_from + (a0 + a1 + 1) / 2 * cell; near = nearest((at_line, tr) if di else (tr, at_line))
+            if near['name'] != Q['of']: continue
+            h_lo, h_hi = box_of(near); na, ta = (0, 2) if di else (2, 0); ra, rb = (h_hi[na] - h_lo[na]) / 2, (h_hi[ta] - h_lo[ta]) / 2; tc = (h_lo[ta] + h_hi[ta]) / 2; ins = Q['insideM']
+            gap = lambda t: ra * (1 - math.sqrt(max(0.0, 1 - ((t - tc) / rb) ** 2)))   # from the hole's straight edge in to the oval that touches its four sides
+            pieces = cuts(max(t_from + a0 * cell, h_lo[ta] + ins), min(t_from + (a1 + 1) * cell, h_hi[ta] - ins), Q['alongM'], rng)
+            for p in range(len(pieces) - 1):
+                t_lo, t_hi = pieces[p] + half_j, pieces[p + 1] - half_j
+                if t_hi - t_lo < ST['sliverM']: continue
+                reach = min(ra, (gap(pieces[p]) + gap(pieces[p + 1])) / 2 + rng.uniform(*Q['offM']))   # the stone ends on the oval's line, a little before it or past it
+                if reach < Q['leastM']: continue
+                n_lo, n_hi = sorted((at_line - way * ins, at_line - way * reach)); y_lo = h_lo[1] + ins + rng.uniform(*Q['thinM']); y_hi = h_hi[1] - ins - rng.uniform(*Q['thinM'])
+                lo = [n_lo, y_lo, t_lo] if di else [t_lo, y_lo, n_lo]; hi = [n_hi, y_hi, t_hi] if di else [t_hi, y_hi, n_hi]
+                part = f'{UNIT}.{slug(R["name"] + ": " + near["name"])}'; sh = shape(part, mat); n0 = len(sh.v); block(sh, lo, hi, rng, of=ST['capstone'], seen=ALL); by_hole[near['name']] = part; facts['rimStones'] += 1; facts['roundStones'] += 1; RIM_STONES.append((lo, hi))
+                if any(v[i] < h_lo[i] - 1e-6 or v[i] > h_hi[i] + 1e-6 for v in sh.v[n0:] for i in range(3)): raise SystemExit(f'a stone of the round rim leaves the box of "{near["name"]}"')
+                facts['roundY'] = [round(min(facts['roundY'][0], y_lo), 3), round(max(facts['roundY'][1], y_hi), 3)]
+    for name, part in by_hole.items(): DRESSING.append({'part': part, 'name': R['name'] + ': ' + name, 'at': name})
+    return facts
+
+def build_hole_roots():
+    """Roots hanging down through the roof's holes, as dressing (the lead's note n2100, point 1 (iii)): they start in the daylight over a hole, most of them along its
+    edges, and hang free into the hall. No solid of the layout, no state, no cut, no stop of the body. None ends lower than a clear height over the floor; over a
+    thing of the area that hangs or stands under a hole a root ends above it; where a moving solid of another area stands inside this one, none hangs in its way."""
+    H = SH['holeRoots']; mat = slug(SH['roots']['material']); floor = AREA['floor_y']; B = AREA['bounds']; grow = H['keepClearM']
+    wall_top = max(box_of(s)[1][1] for s in AREA['solids'] if s['kind'] == 'wall')
+    holes = [s for s in AREA['solids'] if s['kind'] == 'void' and box_of(s)[0][1] >= wall_top - 1e-6]
+    things = [box_of(s) for s in AREA['solids'] if s['kind'] not in ('wall', 'ceiling', 'floor', 'void')]
+    movers = [box_of(s) for a in LAY['areas'] if a is not AREA for s in a.get('solids', []) if s.get('moves') and all(B['min'][i] <= s['centre'][i] <= B['max'][i] for i in range(3))]
+    inside = lambda b, x, z: b[0][0] - grow < x < b[1][0] + grow and b[0][2] - grow < z < b[1][2] + grow
+    facts = {'holes': 0, 'roots': 0, 'notMade': 0, 'leastOverFloorM': None, 'longestM': 0.0}
+    for s in holes:
+        lo, hi = box_of(s); rng = rng_for('holeRoots:' + s['name']); rng_k = rng_for('holeRoots:' + s['name'] + ':knots'); name = H['name'] + ': ' + s['name']; part = f'{UNIT}.{slug(name)}'; sh = shape(part, mat); made = 0
+        for thick in (True, False):
+            for _ in range(rng.randint(*H['thick' if thick else 'thin'])):
+                r0 = rng.uniform(*H['thickRadiusM' if thick else 'thinRadiusM']); length = rng.uniform(*H['thickLengthM' if thick else 'thinLengthM']); seedv = rng.uniform(0, 1000); up = rng.uniform(*H['aboveM'])
+                x, z = rng.uniform(lo[0] + r0, hi[0] - r0), rng.uniform(lo[2] + r0, hi[2] - r0)
+                if rng.random() < H['rimShare01']:                                                                  # down along one of the hole's four edges
+                    d = rng.uniform(*H['rimInM']); e = rng.randrange(4)
+                    if e < 2: x = lo[0] + d if e == 0 else hi[0] - d
+                    else: z = lo[2] + d if e == 2 else hi[2] - d
+                Q = SH['farEnd']['rims'].get('round')
+                if Q and s['name'] == Q['of']:   # this hole's rim is laid round (build_far_end): a root that would pass through its stones hangs inside the oval, by its own thickness and the clear distance
+                    cx, cz = (lo[0] + hi[0]) / 2, (lo[2] + hi[2]) / 2; back = H['roundClearM'] + r0 * (1 + H['gnarl01'])
+                    k = math.hypot((x - cx) / max((hi[0] - lo[0]) / 2 - Q['offM'][1] - back, 1e-6), (z - cz) / max((hi[2] - lo[2]) / 2 - Q['offM'][1] - back, 1e-6))
+                    moved = k > 1
+                    if moved: x, z = cx + (x - cx) / k, cz + (z - cz) / k
+                    near = lambda: any(a[0] - back < x < b[0] + back and a[2] - back < z < b[2] + back for a, b in RIM_STONES)   # a stone's straight end stands inside the oval at one of its corners
+                    while near() and math.hypot(x - cx, z - cz) > H['roundStepM']:
+                        d = math.hypot(x - cx, z - cz); x, z = cx + (x - cx) * (d - H['roundStepM']) / d, cz + (z - cz) * (d - H['roundStepM']) / d; moved = True
+                    if near(): raise SystemExit(f'a root through "{s["name"]}" finds no place clear of the rim\'s stones')
+                    if moved: facts['broughtIn'] = facts.get('broughtIn', 0) + 1
+                if any(inside(b, x, z) for b in movers): facts['notMade'] += 1; continue
+                foot = max([hi[1] - length, floor + H['clearOverFloorM']] + [b[1][1] + H['overM'] for b in things if inside(b, x, z)])
+                if hi[1] - foot < H['leastLengthM']: facts['notMade'] += 1; continue
+                top = hi[1] + up; m = max(3, round((top - foot) / H['stepM'])); pts, radii = [], []
+                for i in range(m + 1):
+                    t = i / m; y = top - (top - foot) * t; free = min(1.0, max(0.0, (hi[1] - y) / H['swayAfterM']))   # it hangs free below the hole: the further down, the more it sways
+                    n = lambda a, scale: max(-1.0, min(1.0, noise.noise(Vector((seedv, y / scale, a)))))
+                    r = r0 * lerp(1.0, H['tip01'], t) * (1 + H['gnarl01'] * n(4.4, H['gnarlScaleM']))
+                    pts.append([x + free * (n(1.3, H['swayScaleM']) * H['swayM'] + n(8.8, H['kinkScaleM']) * H['kinkM']), y, z + free * (n(6.1, H['swayScaleM']) * H['swayM'] + n(2.7, H['kinkScaleM']) * H['kinkM'])]); radii.append(r)
+                tube(sh, pts, radii, sides_for(max(radii)) if thick else H['thinSides'], SH['roots']['tileM'], knot=knot_for(rng_k) if thick else None); made += 1
+                over = round(foot - floor, 3); facts['leastOverFloorM'] = over if facts['leastOverFloorM'] is None else min(facts['leastOverFloorM'], over); facts['longestM'] = max(facts['longestM'], round(top - foot, 3))
+        if made: DRESSING.append({'part': part, 'name': name, 'at': s['name']}); facts['holes'] += 1; facts['roots'] += made
+    return facts
+
+def build_mushrooms():
+    """The pale mushrooms at the foot of the roots (world/inventory.json, area 6; the lead's ruling of note n2380): one part of the dressing, caps and stems,
+    no two of one size, in small groups, each standing on the stone of the paving under it as that stone is laid. Placed from seeds of the part's own, the
+    same in every set and every run: where one stands hangs on the paving and the layout alone, never on how a set cuts its shapes. None stands on the
+    fight's ground, on the walker's path or under the gap's patch (addendum 014, rules 1 and 5), and none in a wall or a pier."""
+    K = SH['mushrooms']; part = f'{UNIT}.{slug(K["name"])}'; mat = slug(K['material']); sh = shape(part, mat); rng = rng_for('mushrooms'); C = K['clear']
+    total = sum(g['count'] for g in K['groups']); lo_d, hi_d = K['acrossM']
+    across = [lo_d + (i + rng.uniform(0.15, 0.85)) * (hi_d - lo_d) / total for i in range(total)]; rng.shuffle(across)       # one from each of as many steps of the range: no two of one size
+    stone = [box_of(s) for s in AREA['solids'] if s['kind'] in ('wall', 'pillar', 'plinth', 'statue')]
+    S = TIER.get('mushroomSides', K['sides']); rings = TIER.get('mushroomRings', K['rings']); groups, stood, n = [], [], 0
+    for gi, G in enumerate(K['groups']):
+        g_rng = rng_for(f'mushrooms:{gi}'); mine = []; first = len(sh.v)
+        for _ in range(G['count']):
+            D = across[n]; R = D / 2; n += 1; m_rng = rng_for(f'mushrooms:{gi}:{len(mine)}')
+            rs = D * m_rng.uniform(*K['stemRadiusOfAcross']); h = D * m_rng.uniform(*K['stemHeightOfAcross']); ch = D * m_rng.uniform(*K['capHeightOfAcross'])
+            for _try in range(K['tries']):
+                x, z = g_rng.uniform(*G['x']), g_rng.uniform(*G['z']); foot = rs * K['footOfStem']
+                on = next((b for b in PAVING if b[0][0] + foot < x < b[1][0] - foot and b[0][2] + foot < z < b[1][2] - foot), None)     # its foot stands whole on one stone of the paving
+                if on is None: continue
+                if abs(x - MID[0]) - R < C['fromMiddleM'] + C['marginM']: continue
+                if C['patch']['min'][0] - R < x < C['patch']['max'][0] + R and C['patch']['min'][1] - R < z < C['patch']['max'][1] + R: continue
+                if any(lo[0] - R < x < hi[0] + R and lo[2] - R < z < hi[2] + R and lo[1] < on[1][1] + h + ch and hi[1] > on[1][1] for lo, hi in stone): continue
+                if any(math.hypot(x - o[0], z - o[1]) < G.get('nearestOfRadii', K['nearestOfRadii']) * (R + o[2]) for o in mine): continue                # a group may stand closer: a cluster (take 37)
+                break
+            else: raise SystemExit(f'no place for a mushroom of "{G["where"]}"')
+            y0 = on[1][1]; mine.append((x, z, R)); stood.append({'at': [round(x, 4), round(y0, 4), round(z, 4)], 'acrossM': round(D, 4), 'tallM': round(h + ch, 4)})
+            lean = [m_rng.uniform(-1, 1) * D * K['leanOfAcross'] for _ in range(2)]; tilt = [m_rng.uniform(-1, 1) * K['tilt'] for _ in range(2)]
+            wave = m_rng.uniform(*K['rimWave01']); lobes = m_rng.randint(*K['rimLobes']); ph = m_rng.uniform(0, 2 * math.pi); cx, cz = x + lean[0], z + lean[1]
+            rim = lambda t: 1 + wave * (math.sin(lobes * t + ph) - 1) / 2                                                           # the widest of a cap is its size across; its rim draws in between
+            # the rings of its outline, from the floor up: the stem's foot, the stem under the cap, the cap's rim, the cap's back up to its crown
+            prof = [(x, z, rs * K['footOfStem'], y0, False), (cx, cz, rs, y0 + h * 0.92, False), (cx, cz, R, y0 + h, True)]
+            prof += [(cx, cz, R * math.cos(math.pi / 2 * j / (rings + 1)), y0 + h + ch * math.sin(math.pi / 2 * j / (rings + 1)), True) for j in range(1, rings + 1)]
+            V, F, UV = [], [], []
+            for i, (px, pz, r, y, of_cap) in enumerate(prof):
+                for k in range(S):
+                    t = 2 * math.pi * k / S; rr = r * (rim(t) if of_cap else 1); dx, dz = rr * math.cos(t), rr * math.sin(t)
+                    V.append((px + dx, y + ((tilt[0] * dx + tilt[1] * dz) if of_cap else 0.0), pz + dz)); UV.append((k / S, i / (len(prof))))
+            for i in range(len(prof) - 1):
+                for k in range(S):
+                    a, b = i * S + k, i * S + (k + 1) % S; F.append([a, a + S, b + S, b])
+            V.append((cx, y0 + h + ch, cz)); UV.append((0.5, 1.0)); last = (len(prof) - 1) * S
+            F += [[last + k, len(V) - 1, last + (k + 1) % S] for k in range(S)]
+            sh.add(V, F, UV)
+        its = sh.v[first:]; groups.append({'where': G['where'], 'min': [round(min(v[a] for v in its), 4) for a in range(3)], 'max': [round(max(v[a] for v in its), 4) for a in range(3)]})
+    # how much of the other parts' shapes stands in the round of each cap, between the floor and its crown: a number for the builder's eye, read off the full set
+    low = [v for other, by_mat in PARTS.items() if other != part for m, o in by_mat.items() if m != slug(SH['litter']['material']) and not other.endswith(slug(K['on'])) for v in o.v if v[1] < 0.35]
+    inside = [sum(1 for v in low if math.hypot(v[0] - s['at'][0], v[2] - s['at'][2]) < s['acrossM'] / 2 and s['at'][1] < v[1] < s['at'][1] + s['tallM']) for s in stood]
+    DRESSING.append({'part': part, 'name': K['name'], 'at': K['on'], 'waitsFor': mat, 'groups': groups})
+    return {'mushrooms': len(stood), 'groups': len(groups), 'acrossM': [min(s['acrossM'] for s in stood), max(s['acrossM'] for s in stood)], 'sizes': len({s['acrossM'] for s in stood}),
+            'pointsOfOtherPartsInside': inside, 'stand': stood}
+
+def to_blender():
+    for o in list(bpy.data.objects): bpy.data.objects.remove(o, do_unlink=True)
+    for m in list(bpy.data.materials): bpy.data.materials.remove(m)                                           # a set made after another keeps the kit's material names: none left over to push a suffix onto a new one
+    mats, made = {}, []
+    for part, by_mat in PARTS.items():
+        for mat, sh in by_mat.items():
+            if not sh.f: continue
+            me = bpy.data.meshes.new(f'{part}:{mat}'); me.from_pydata([(p[0], -p[2], p[1]) for p in sh.v], [], sh.f)
+            uv = me.uv_layers.new(name='UVMap'); col = me.color_attributes.new('Color', 'FLOAT_COLOR', 'POINT')
+            for vi, c in enumerate(sh.col): col.data[vi].color = (c[0], c[1], c[2], c[3] if len(c) > 3 else 1.0)   # the fourth value: a web's cover where the script gives one (web_cover), else 1
+            for li, loop in enumerate(me.loops): uv.data[li].uv = sh.uv[loop.vertex_index]
+            if sh.tint:
+                if len(sh.tint) != len(sh.v): raise SystemExit(f'{part}:{mat}: a tint for {len(sh.tint)} of {len(sh.v)} points')
+                tint = me.attributes.new('_TINT', 'FLOAT', 'POINT')
+                for vi, tv in enumerate(sh.tint): tint.data[vi].value = tv
+            for poly in me.polygons: poly.use_smooth = True
+            if mat not in mats: mats[mat] = bpy.data.materials.new(mat)
+            me.materials.append(mats[mat]); me.update()
+            ob = bpy.data.objects.new(f'{part}:{mat}', me); ob['part'] = part
+            bpy.context.scene.collection.objects.link(ob); made.append(ob)
+    bpy.context.view_layer.update()
+    return made, mats
+
+def export(objects, out, facts):
+    """The set's files and its table. A part with a material that the look file holds no surface for is HELD: the page fails loudly on such a name
+    (tests/world/tables.test.ts), so its file is written into `held/` beside the set and not among the set's files, and its row stands under `held` in the
+    table, not under `parts`. Once the look holds the surface, the same script writes the file into the set (the lead's note n2380, point 2: pale-fungus)."""
+    os.makedirs(out, exist_ok=True); table = []; held = []
+    look = set(json.load(open(os.path.join(ROOT, CFG['look']['file']), encoding='utf8'))['surfaces']['byName'])
+    for part in sorted({o['part'] for o in objects}):
+        bpy.ops.object.select_all(action='DESELECT'); mine = [o for o in objects if o['part'] == part]
+        for o in mine: o.select_set(True)
+        bpy.context.view_layer.objects.active = mine[0]
+        waits = sorted({o.data.materials[0].name for o in mine} - look); into = os.path.join(out, 'held') if waits else out; os.makedirs(into, exist_ok=True)
+        file = os.path.join(into, part.split('.', 1)[1] + '.glb')
+        bpy.ops.export_scene.gltf(filepath=file, export_format='GLB', use_selection=True, export_yup=True, export_apply=True, export_tangents=True, export_normals=True,
+                                  export_texcoords=True, export_materials='EXPORT', export_vertex_color='ACTIVE', export_all_vertex_colors=True, export_attributes=True, export_extras=False, export_animations=False, export_cameras=False, export_lights=False)
+        (held if waits else table).append({'part': part, 'file': os.path.basename(file), 'materials': sorted({o.data.materials[0].name for o in mine}),
+                      'triangles': sum(len(p.vertices) - 2 for o in mine for p in o.data.polygons), 'bytes': os.path.getsize(file),
+                      'sha256': hashlib.sha256(open(file, 'rb').read()).hexdigest(), **({'waitsFor': waits} if waits else {})})
+    dressing = []                                                                                              # where each dressing part lies as built: its box, in the layout's frame
+    for d in DRESSING:
+        V = [v for sh in PARTS[d['part']].values() for v in sh.v]
+        dressing.append({**d, 'min': [round(min(v[a] for v in V), 4) for a in range(3)], 'max': [round(max(v[a] for v in V), 4) for a in range(3)]})
+    json.dump({'unit': UNIT, 'seed': SEED, 'blender': bpy.app.version_string, 'frame': 'the frame of world/layout.json, metres, +y up; every file stands at its place with no pose',
+               'parts': table, 'held': held, 'maps': {}, 'triangles': sum(r['triangles'] for r in table), 'dressing': dressing, 'stone': facts},
+              open(os.path.join(out, 'models.json'), 'w', encoding='utf8'), indent=1)
+    for r in held: print('HELD', r['file'], r['triangles'], 'triangles', r['bytes'], 'bytes', 'waits for', r['waitsFor'])
+    return table
+
+def render(mats, png, view):
+    """A working look at the stone alone, from the camera the layout gives the view's picture. Never the world's own frame."""
+    Rr = SH['render']; sc = bpy.context.scene
+    cam_of = [c for a in LAY['areas'] for c in a.get('cameras', []) if c['picture'] == CFG['keys'][CFG['views'][view]['beside']]['now']][0]
+    p, la = cam_of['p'], cam_of['look_at']
+    if flag('eye'): p = [float(v) for v in flag('eye').split(',')]; la = [float(v) for v in flag('at').split(',')]
+    for name, m in mats.items():
+        m.use_nodes = True; nt = m.node_tree; bsdf = nt.nodes.get('Principled BSDF'); look = Rr['surfaces'].get(name)
+        bsdf.inputs['Base Color'].default_value = (*Rr['colours'].get(name, [0.4, 0.4, 0.4]), 1); bsdf.inputs['Roughness'].default_value = look['roughness'] if look else 0.85
+        if not look: continue
+        # a working stand-in for the material's sheet, which is the look's: its ground colour broken by a second one in patches of the place
+        co = nt.nodes.new('ShaderNodeTexCoord'); nz = nt.nodes.new('ShaderNodeTexNoise'); ramp = nt.nodes.new('ShaderNodeValToRGB'); mix = nt.nodes.new('ShaderNodeMixRGB')
+        nz.inputs['Scale'].default_value = 1.0 / look['patchM']; nz.inputs['Detail'].default_value = 8.0; nz.inputs['Roughness'].default_value = 0.65
+        ramp.color_ramp.elements[0].position = 0.5 - look['share01'] * 0.25; ramp.color_ramp.elements[1].position = 0.5 + (1 - look['share01']) * 0.25
+        mix.inputs['Color1'].default_value = (*Rr['colours'][name], 1); mix.inputs['Color2'].default_value = (*look['second'], 1)
+        nt.links.new(co.outputs['Object'], nz.inputs['Vector']); nt.links.new(nz.outputs['Fac'], ramp.inputs['Fac']); nt.links.new(ramp.outputs['Color'], mix.inputs['Fac']); nt.links.new(mix.outputs['Color'], bsdf.inputs['Base Color'])
+        if look.get('masks'):
+            # and the look's masks, as a working stand-in for what the look lays by them on the page (src/core/draw.ts): moss where the file's red is full,
+            # in the look's own moss colour (config/look.json, read by code), and wet where its green is full: darker and smooth, so that it mirrors the light.
+            K = look['masks']; vc = nt.nodes.new('ShaderNodeVertexColor'); vc.layer_name = 'Color'; sep = nt.nodes.new('ShaderNodeSeparateColor'); nt.links.new(vc.outputs['Color'], sep.inputs['Color'])
+            def times(socket, by):
+                m = nt.nodes.new('ShaderNodeMath'); m.operation = 'MULTIPLY'; m.use_clamp = True; m.inputs[1].default_value = by; nt.links.new(socket, m.inputs[0]); return m.outputs['Value']
+            damp = nt.nodes.new('ShaderNodeMixRGB'); damp.blend_type = 'MULTIPLY'; damp.inputs['Color2'].default_value = (K['wetDark01'],) * 3 + (1,)
+            nt.links.new(times(sep.outputs['Green'], K['wet01']), damp.inputs['Fac']); nt.links.new(mix.outputs['Color'], damp.inputs['Color1'])
+            green = nt.nodes.new('ShaderNodeMixRGB'); green.inputs['Color2'].default_value = (*[v * K['mossBright'] for v in LOOK_FILE['surfaces']['mossColour']], 1)
+            nt.links.new(times(sep.outputs['Red'], K['moss01']), green.inputs['Fac']); nt.links.new(damp.outputs['Color'], green.inputs['Color1']); nt.links.new(green.outputs['Color'], bsdf.inputs['Base Color'])
+            dry = nt.nodes.new('ShaderNodeMapRange'); dry.inputs['To Min'].default_value = look['roughness']; dry.inputs['To Max'].default_value = K['wetRoughness']
+            nt.links.new(times(sep.outputs['Green'], K['wet01']), dry.inputs['Value'])
+            rough = nt.nodes.new('ShaderNodeMapRange'); rough.inputs['To Max'].default_value = K['mossRoughness']
+            nt.links.new(times(sep.outputs['Red'], K['moss01']), rough.inputs['Value']); nt.links.new(dry.outputs['Result'], rough.inputs['To Min']); nt.links.new(rough.outputs['Result'], bsdf.inputs['Roughness'])
+        if look.get('grainM'):
+            # and its grain, a working stand-in for the sheet's normal map: small pits and ridges, so that a face does not read as poured
+            gz = nt.nodes.new('ShaderNodeTexNoise'); bump = nt.nodes.new('ShaderNodeBump'); gz.inputs['Scale'].default_value = 1.0 / look['grainM']; gz.inputs['Detail'].default_value = 10.0; gz.inputs['Roughness'].default_value = 0.7
+            bump.inputs['Strength'].default_value = look['grain01']; bump.inputs['Distance'].default_value = look['grainDeepM']
+            if look.get('masks') and 'wetGrain01' in look['masks']:
+                # standing water lies flat over the stone's grain: where the wet mask is full only wetGrain01 of the grain is left, so that a pool mirrors what is lit beyond it
+                flat = nt.nodes.new('ShaderNodeMapRange'); flat.inputs['To Min'].default_value = look['grain01']; flat.inputs['To Max'].default_value = look['grain01'] * look['masks']['wetGrain01']
+                nt.links.new(times(sep.outputs['Green'], look['masks']['wet01']), flat.inputs['Value']); nt.links.new(flat.outputs['Result'], bump.inputs['Strength'])
+            nt.links.new(co.outputs['Object'], gz.inputs['Vector']); nt.links.new(gz.outputs['Fac'], bump.inputs['Height']); nt.links.new(bump.outputs['Normal'], bsdf.inputs['Normal'])
+            if look.get('fibre'):
+                # bark, as a working stand-in for the sheet: the grain runs along the root (by the file's own UV: round it and along it), ridges and dark furrows
+                Fb = look['fibre']; mp = nt.nodes.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (Fb['round'], Fb['along'], 1.0); gz.inputs['Scale'].default_value = 1.0; bump.inputs['Distance'].default_value = Fb['deepM']
+                nt.links.new(co.outputs['UV'], mp.inputs['Vector']); nt.links.new(mp.outputs['Vector'], gz.inputs['Vector'])
+                was = bsdf.inputs['Base Color'].links[0].from_socket; furrow = nt.nodes.new('ShaderNodeMapRange'); furrow.inputs['From Min'].default_value = 0.6; furrow.inputs['From Max'].default_value = 0.35
+                dark = nt.nodes.new('ShaderNodeMixRGB'); dark.blend_type = 'MULTIPLY'; dark.inputs['Color2'].default_value = (Fb['dark01'],) * 3 + (1,)
+                nt.links.new(gz.outputs['Fac'], furrow.inputs['Value']); nt.links.new(furrow.outputs['Result'], dark.inputs['Fac']); nt.links.new(was, dark.inputs['Color1']); nt.links.new(dark.outputs['Color'], bsdf.inputs['Base Color'])
+        if look.get('gauze'):
+            # gauze, as a working stand-in for the sheet's own cut-out: the skin is seen through, more in some places than in others, so that what is lit behind it glows through
+            Gz = look['gauze']; az = nt.nodes.new('ShaderNodeTexNoise'); thin = nt.nodes.new('ShaderNodeMapRange'); az.inputs['Scale'].default_value = 1.0 / Gz['overM']; az.inputs['Detail'].default_value = 6.0
+            thin.inputs['From Min'].default_value = Gz['from01']; thin.inputs['From Max'].default_value = Gz['to01']; thin.inputs['To Min'].default_value = Gz['least01']; thin.inputs['To Max'].default_value = Gz['most01']
+            nt.links.new(co.outputs['Object'], az.inputs['Vector']); nt.links.new(az.outputs['Fac'], thin.inputs['Value']); nt.links.new(thin.outputs['Result'], bsdf.inputs['Alpha'])
+    cam = bpy.data.cameras.new('view'); ob = bpy.data.objects.new('view', cam); sc.collection.objects.link(ob); sc.camera = ob
+    ob.location = (p[0], -p[2], p[1])
+    d = Vector((la[0] - p[0], -(la[2] - p[2]), la[1] - p[1])); ob.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler()
+    cam.sensor_fit = 'VERTICAL'; cam.angle_y = math.radians(float(flag('vfov', cam_of['vfov_deg']))); cam.clip_start = 0.02; cam.clip_end = 200
+    sun = bpy.data.lights.new('sun', 'SUN'); sun.energy = Rr['sun']; sun.angle = math.radians(2); so = bpy.data.objects.new('sun', sun); sc.collection.objects.link(so)
+    so.rotation_euler = Vector((SUN.x, -SUN.z, SUN.y)).to_track_quat('Z', 'Y').to_euler()
+    lamp = bpy.data.lights.new('lamp at the eye', 'POINT'); lamp.energy = Rr['lampW']; lamp.color = Rr['lampColour']; lamp.shadow_soft_size = 0.1
+    lo = bpy.data.objects.new('lamp at the eye', lamp); sc.collection.objects.link(lo); lf = Rr['lampFromEyeM']; lo.location = (p[0] + lf[0], -(p[2] + lf[2]), p[1] + lf[1])
+    dark = bpy.data.materials.new('dark beyond'); dark.use_nodes = True; dark.node_tree.nodes.get('Principled BSDF').inputs['Base Color'].default_value = (*Rr['beyondColour'], 1)
+    b0, b1 = AREA['bounds']['min'], AREA['bounds']['max']; m = Rr['beyondM']
+    def dark_box(lo, hi):
+        bpy.ops.mesh.primitive_cube_add(size=1.0, location=((lo[0] + hi[0]) / 2, -(lo[2] + hi[2]) / 2, (lo[1] + hi[1]) / 2)); o = bpy.context.object
+        o.scale = (hi[0] - lo[0], hi[2] - lo[2], hi[1] - lo[1]); o.data.materials.append(dark)
+    dark_box([b0[0] - m, AREA['floor_y'] - m, b0[2] - m], [b1[0] + m, AREA['floor_y'] - Rr['earthBelowFloorM'], b1[2] + m])     # the ground the hall stands in
+    inner = min(abs(s['centre'][0]) - s['size'][0] / 2 for s in AREA['solids'] if s['kind'] == 'wall' and s['size'][2] > s['size'][0])   # the side walls' inner faces
+    for sx in (-1, 1):                                                                                                       # what stands beyond the hall: the ground beside it, and the mass at its four corners
+        x0, x1 = sorted((sx * b1[0], sx * (b1[0] + m)))
+        dark_box([x0, AREA['floor_y'] - m, b0[2] - m], [x1, AREA['floor_y'] + Rr['earthBelowFloorM'], b1[2] + m])
+        x0, x1 = sorted((sx * inner, sx * (b1[0] + m)))
+        dark_box([x0, AREA['floor_y'] - m, b0[2] - m], [x1, b1[1], b0[2]]); dark_box([x0, AREA['floor_y'] - m, b1[2]], [x1, b1[1], b1[2] + m])
+    fill = bpy.data.lights.new('working fill', 'POINT'); fill.energy = Rr['fillW']; fill.shadow_soft_size = 0.5
+    fo = bpy.data.objects.new('working fill', fill); sc.collection.objects.link(fo)
+    fo.location = ((b0[0] + b1[0]) / 2, -(b0[2] + b1[2]) / 2, lerp(AREA['floor_y'], b1[1], Rr['fillHeight01']))
+    # The daylight of each opening (kit/03-METHOD.md, Fog and sun shafts: inside, a shaft is the daylight of one opening, with a light of its own).
+    # The layout names each in `fires`. The light stands outside, behind the hole of the layout that lies nearest its point, and the hole's own stone cuts its edges.
+    Sh = Rr['shafts']; holes = [s for s in AREA['solids'] if s['kind'] == 'void']
+    for f in AREA.get('fires', []):
+        hole = min(holes, key=lambda s: (Vector(s['centre']) - Vector(f['p'])).length); c = Vector(hole['centre']); thin = min(range(3), key=lambda a: hole['size'][a])
+        said = [float(v) for v in re.findall(r'-?\d+(?:\.\d+)?', f['note'].split('(')[-1])] if '(' in f['note'] else None    # a patch the note gives as a point
+        to = Vector(said[:3]) if said and len(said) >= 3 else Vector((c.x, AREA['floor_y'], c.z)) if thin == 1 else None
+        if f['name'] in Sh.get('lands', {}): to = Vector(Sh['lands'][f['name']]['at'])                                       # a reading newer than the fire's note
+        if to is None: continue
+        land = Sh.get('lands', {}).get(f['name'], {}); behind = Sh['behindM']; face = land.get('cutOnInnerFace') and thin != 1
+        if face:
+            # Addendum 014, rules 1 and 3: the edge that cuts this shaft is the void's edge on the wall's inner face; the wall's thickness behind that face cuts nothing.
+            # So the light is aimed through the middle of the opening on that face, stands far off so that its rays run nearly side by side, and of the stone
+            # only a mask in the plane of that face, with the opening's own hole, stands in its way; what hangs in the hall cuts it as before.
+            side = -1 if c[thin] > MID[thin] else 1; c = c.copy(); c[thin] += side * hole['size'][thin] / 2; behind = land['behindM']
+        d = (to - c).normalized()
+        along = LOOK_FILE.get('inside', {}).get('shaftAlongByFire', {}).get(f['name'], {}).get('along') if isinstance(LOOK_FILE.get('inside', {}).get('shaftAlongByFire', {}).get(f['name']), dict) else None
+        if along: d = Vector(along).normalized()                                                                             # the light's direction is the look's number (the lead's note n2170, point 3): read, never set here
+        print('SHAFT', f['name'], 'direction', [round(v, 3) for v in d], 'fall %.1f degrees' % math.degrees(math.asin(-d.y)), 'from the look file' if along else 'from the patch of shapes.json or the note')
+        at = c - d * behind; far = behind / Sh['behindM']
+        sp = bpy.data.lights.new('daylight: ' + f['name'], 'SPOT'); sp.energy = Sh['watts'] * far * far; sp.color = Sh['colour']; sp.shadow_soft_size = Sh['softM'] * far
+        sp.spot_size = 2 * math.atan(max(hole['size']) * Sh['coneTimes'] / 2 / behind); sp.spot_blend = 0.3
+        so2 = bpy.data.objects.new(sp.name, sp); sc.collection.objects.link(so2); so2.location = (at.x, -at.z, at.y)
+        if face:
+            o1, o2 = [a for a in range(3) if a != thin]; deep = c[thin] - side * land['maskInM']; big = land['maskM']; V = []
+            for half in ((big, big), (hole['size'][o1] / 2, hole['size'][o2] / 2)):
+                for s1, s2 in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
+                    q = [0.0, 0.0, 0.0]; q[thin] = deep; q[o1] = hole['centre'][o1] + s1 * half[0]; q[o2] = hole['centre'][o2] + s2 * half[1]; V.append((q[0], -q[2], q[1]))
+            me = bpy.data.meshes.new('mask of ' + f['name']); me.from_pydata(V, [], [[k, (k + 1) % 4, 4 + (k + 1) % 4, 4 + k] for k in range(4)]); me.update()
+            mask = bpy.data.objects.new(me.name, me); sc.collection.objects.link(mask); mask.visible_camera = False
+            kinds = {f'{UNIT}.{slug(o["name"])}': o['kind'] for o in AREA['solids']}; stops = bpy.data.collections.new('what stands in the way of ' + sp.name); stops.objects.link(mask)
+            for o in sc.collection.objects:
+                if o.type == 'MESH' and 'part' in o.keys() and kinds.get(o['part']) not in ('wall', 'ceiling'): stops.objects.link(o)
+            so2.light_linking.blocker_collection = stops
+        so2.rotation_euler = Vector((d.x, -d.z, d.y)).to_track_quat('-Z', 'Y').to_euler()
+        print('SHAFT', f['name'], 'through', hole['name'], 'toward', [round(v, 2) for v in to], 'direction', [round(v, 3) for v in d], 'fall over the floor, degrees', round(math.degrees(math.asin(-d.y)), 1))
+        dust = Sh.get('dust')
+        if dust:
+            # Dust in the shaft, for the working look only: small pale flecks that hang in the air between the opening and where its light lands.
+            # A fleck shows where the daylight meets it and is lost in the dark beside the shaft. Never a file of the hall: nothing of it is exported.
+            rng = rng_for('dust: ' + f['name']); side = d.cross(Vector((0, 1, 0))).normalized(); over = side.cross(d); far = (to - c).length; verts = []; faces = []
+            def any_way():
+                while True:
+                    v = Vector((rng.uniform(-1, 1), rng.uniform(-1, 1), rng.uniform(-1, 1)))
+                    if 0.05 < v.length <= 1: return v.normalized()
+            for _ in range(int(dust['count'])):
+                turn = rng.uniform(0, 2 * math.pi); out = dust['acrossM'] * math.sqrt(rng.random())
+                q = c + d * rng.uniform(0, far) + side * (out * math.cos(turn)) + over * (out * math.sin(turn)); size = rng.uniform(*dust['sizeM'])
+                e1 = any_way(); e2 = e1.cross(any_way()).normalized()
+                for corner in (e1 * size, e2 * size * 0.8 - e1 * size * 0.5, -e2 * size * 0.8 - e1 * size * 0.5):
+                    w = q + corner; verts.append((w.x, -w.z, w.y))
+                faces.append((len(verts) - 3, len(verts) - 2, len(verts) - 1))
+            me = bpy.data.meshes.new('dust: ' + f['name']); me.from_pydata(verts, [], faces); fleck = bpy.data.materials.new('dust'); fleck.use_nodes = True
+            fb = fleck.node_tree.nodes.get('Principled BSDF'); fb.inputs['Base Color'].default_value = (*dust['colour'], 1); fb.inputs['Roughness'].default_value = 0.9
+            me.materials.append(fleck); sc.collection.objects.link(bpy.data.objects.new(me.name, me))
+            print('DUST', f['name'], len(faces), 'flecks within', dust['acrossM'], 'm of the shaft\'s middle line,', round(far, 2), 'm long')
+    air = bpy.data.materials.new('mist and dust'); air.use_nodes = True; nt = air.node_tree; nt.nodes.remove(nt.nodes.get('Principled BSDF'))
+    vol = nt.nodes.new('ShaderNodeVolumeScatter'); vol.inputs['Density'].default_value = Sh['mistPerM']; vol.inputs['Anisotropy'].default_value = Sh['mistForward01']
+    nt.links.new(vol.outputs['Volume'], nt.nodes['Material Output'].inputs['Volume'])
+    bpy.ops.mesh.primitive_cube_add(size=1.0, location=((b0[0] + b1[0]) / 2, -(b0[2] + b1[2]) / 2, (AREA['floor_y'] + b1[1]) / 2)); o = bpy.context.object
+    o.scale = (b1[0] - b0[0], b1[2] - b0[2], b1[1] - AREA['floor_y']); o.data.materials.append(air)
+    for op in AREA['openings']:                                                                                              # a way in or on is a dark threshold
+        c = op['centre']; out = -1 if c[2] < (b0[2] + b1[2]) / 2 else 1
+        dark_box([c[0] - op['width'], c[1] - op['height'], c[2] + out * m], [c[0] + op['width'], c[1] + op['height'], c[2] + out * (m + 0.2)])
+    sc.world = bpy.data.worlds.new('plain sky'); sc.world.use_nodes = True; sc.world.node_tree.nodes['Background'].inputs['Strength'].default_value = Rr['skyStrength']
+    sc.world.node_tree.nodes['Background'].inputs['Color'].default_value = (0.8, 0.82, 0.8, 1)
+    sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = int(flag('samples', Rr['samples'])); sc.cycles.use_denoising = True
+    scale = float(flag('scale', Rr['scale']))
+    sc.render.resolution_x = int(cam_of['picture_size'][0] * scale); sc.render.resolution_y = int(cam_of['picture_size'][1] * scale); sc.render.resolution_percentage = 100
+    sc.render.image_settings.file_format = 'PNG'; sc.render.filepath = png; sc.view_settings.view_transform = 'Standard'
+    bpy.ops.render.render(write_still=True)
+
+def build_set(tier):
+    """One set of the unit's models (kit/06-ASSETS.md, Built assets: two sets from one source; the lead's ruling of note n2040, Dec 3, 2026, 8:44 PM MT):
+    the same things in the same places, drawn from the same seeds; a set differs only in how its shapes are cut."""
+    TIER.clear(); TIER.update(SH.get('tiers', {}).get(tier, {})); THIN['seen'] = 0; PARTS.clear(); PAVING.clear(); DRESSING.clear(); RIM_STONES.clear()
+    facts = build(); print('STONE', tier, json.dumps(facts))
+    if 'roots' in SH: facts = {**facts, 'roots': build_roots()}; print('ROOTS', tier, json.dumps(facts['roots']))
+    if 'wallStrands' in SH: facts = {**facts, 'wallStrands': build_wall_strands()}; print('STRANDS', tier, json.dumps(facts['wallStrands']))
+    if 'litter' in SH: facts = {**facts, 'litter': build_litter()}; print('LITTER', tier, json.dumps(facts['litter']))
+    if 'webs' in SH: facts = {**facts, 'webs': build_webs()}; print('WEBS', tier, json.dumps(facts['webs']))
+    if 'veil' in SH.get('webs', {}): facts = {**facts, 'veil': build_veil()}; print('VEIL', tier, json.dumps(facts['veil']))
+    if 'murals' in SH: facts = {**facts, 'murals': build_murals()}; print('MURALS', tier, json.dumps(facts['murals']))
+    if 'farEnd' in SH: facts = {**facts, 'farEnd': build_far_end()}; print('FAR END', tier, json.dumps(facts['farEnd']))
+    if 'holeRoots' in SH: facts = {**facts, 'holeRoots': build_hole_roots()}; print('HOLE ROOTS', tier, json.dumps(facts['holeRoots']))
+    if 'mushrooms' in SH: facts = {**facts, 'mushrooms': build_mushrooms()}; print('MUSHROOMS', tier, json.dumps(facts['mushrooms']))
+    objects, mats = to_blender()
+    if flag('out'):
+        where = TIER.get('folder'); out = os.path.join(flag('out'), where) if where else flag('out')
+        for row in export(objects, out, facts): print('MADE', tier, row['file'], row['triangles'], 'triangles', row['bytes'], 'bytes', row['materials'])
+    return mats
+
+# The smaller sets first; the full set last, so that the working look is of the full set.
+for tier in SH.get('tiers', {}):
+    if tier not in CFG['tiers']: raise SystemExit(f'shapes.json names a set for "{tier}", which is no tier of config/showcase.json')
+for tier in [t for t in SH.get('tiers', {}) if t != SH.get('fullTier')]: build_set(tier)
+mats = build_set(SH.get('fullTier', 'film'))
+if flag('render'): render(mats, flag('render'), flag('view', 'roots.test'))
