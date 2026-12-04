@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { readRawConfig } from './config-facts.ts';
 import { finalSize } from './page-config.ts';
 import { facing, fill, letterPicture, lineSize, lineWidth, type LetterFont, type LetterNumbers, type PathStep } from './letters.ts';
-import { wordsNumbers } from './words.ts';
+import { fadeOf, strongerShareAt, wordsNumbers } from './words.ts';
 import { wordsFont } from './words-font.ts';
 
 const ROOT = resolve(__dirname, '..', '..');
@@ -168,7 +168,7 @@ describe('the font of the words', () => {
   });
 
   it('sets the longest message inside the widest picture at the size of the config', () => {
-    const n = wordsNumbers(CONFIG.engine);
+    const n = wordsNumbers(CONFIG.engine, CONFIG.clock.tickHz);
     for (const text of messageTexts()) {
       const p = lineSize(font, text, n);
       expect(Math.ceil(p.widthLetterHeights * n.pixelsPerLetterHeight)).toBeLessThanOrEqual(n.maxWidthPx);
@@ -188,27 +188,73 @@ describe('the font of the words', () => {
   });
 });
 
+describe('a line of words comes and goes softly', () => {
+  const look = wordsNumbers(CONFIG.engine, CONFIG.clock.tickHz);
+  it('shows whole where the list says neither how long it has stood nor when it goes, as before the fade was built', () => {
+    expect(fadeOf({}, look)).toBe(1);
+    expect(fadeOf({ shownTicks: 0 }, { fadeInTicks: 0, fadeOutTicks: 0 })).toBe(1);
+    expect(fadeOf({ goesInTicks: 0 }, { fadeInTicks: 0, fadeOutTicks: 0 })).toBe(1);
+  });
+  it('comes from nothing at its first tick to whole after engine.wordsFadeInSeconds, never falling on the way, and stays whole', () => {
+    const steps = Array.from({ length: Math.ceil(look.fadeInTicks) + 3 }, (_, ticks) => fadeOf({ shownTicks: ticks }, look));
+    expect(steps[0]).toBe(0);
+    for (let i = 1; i < steps.length; i += 1) expect(steps[i]).toBeGreaterThanOrEqual(steps[i - 1]);
+    expect(steps[Math.floor(look.fadeInTicks / 2)]).toBeGreaterThan(0.2);
+    expect(steps[Math.floor(look.fadeInTicks / 2)]).toBeLessThan(0.8);
+    expect(steps[Math.ceil(look.fadeInTicks)]).toBe(1);
+    expect(steps[steps.length - 1]).toBe(1);
+    // Softly: the first step and the last are smaller than the one in the middle.
+    const mid = Math.floor(look.fadeInTicks / 2);
+    expect(steps[1] - steps[0]).toBeLessThan(steps[mid + 1] - steps[mid]);
+  });
+  it('goes from whole to nothing over engine.wordsFadeOutSeconds before the tick it is gone, and the two meet as a product', () => {
+    expect(fadeOf({ goesInTicks: Math.ceil(look.fadeOutTicks) }, look)).toBe(1);
+    expect(fadeOf({ goesInTicks: 0 }, look)).toBe(0);
+    const half = fadeOf({ goesInTicks: Math.round(look.fadeOutTicks / 2) }, look);
+    expect(half).toBeGreaterThan(0.2);
+    expect(half).toBeLessThan(0.8);
+    const coming = fadeOf({ shownTicks: Math.round(look.fadeInTicks / 2) }, look);
+    expect(fadeOf({ shownTicks: Math.round(look.fadeInTicks / 2), goesInTicks: Math.round(look.fadeOutTicks / 2) }, look)).toBeCloseTo(coming * half, 12);
+  });
+});
+
+
 describe('the numbers of the words\' look', () => {
   it('are the keys of engine, and the stronger shadow of the fallback is one key', () => {
     const e = CONFIG.engine;
-    const look = wordsNumbers(e);
+    const look = wordsNumbers(e, CONFIG.clock.tickHz);
     expect(look.colour).toEqual([e.wordsColourRed01, e.wordsColourGreen01, e.wordsColourBlue01]);
     expect(look.pixelsPerLetterHeight).toBe(e.wordsPictureLetterHeightPx);
     expect(look.maxWidthPx).toBe(e.wordsPictureMaxWidthPx);
     expect(look.shadowReachLetterHeights).toBe(e.wordsShadowReachLetterHeights);
     expect(look.shadowDropLetterHeights).toBe(e.wordsShadowDropLetterHeights);
-    const none = wordsNumbers({ ...e, wordsStrongerShadow01: 0 });
-    const full = wordsNumbers({ ...e, wordsStrongerShadow01: 1 });
-    const half = wordsNumbers({ ...e, wordsStrongerShadow01: 0.5 });
-    expect([none.shadowStrength01, none.shadowSpreadTimes]).toEqual([e.wordsShadowStrength01, e.wordsShadowSpreadTimes]);
-    expect([full.shadowStrength01, full.shadowSpreadTimes]).toEqual([e.wordsStrongerShadowStrength01, e.wordsStrongerShadowSpreadTimes]);
-    expect(half.shadowStrength01).toBeCloseTo((e.wordsShadowStrength01 + e.wordsStrongerShadowStrength01) / 2, 12);
-    expect(half.shadowSpreadTimes).toBeCloseTo((e.wordsShadowSpreadTimes + e.wordsStrongerShadowSpreadTimes) / 2, 12);
+    // The shadow of the look and the stronger shadow of the fallback stand side by side: which of them a place of a
+    // line gets is read from what lies behind it (strongerShareAt), and the key says how far the stronger one may come in.
+    const hz = CONFIG.clock.tickHz;
+    expect([look.shadowStrength01, look.shadowSpreadTimes]).toEqual([e.wordsShadowStrength01, e.wordsShadowSpreadTimes]);
+    expect([look.strongerStrength01, look.strongerSpreadTimes]).toEqual([e.wordsStrongerShadowStrength01, e.wordsStrongerShadowSpreadTimes]);
+    expect(look.strongerShare01).toBe(e.wordsStrongerShadow01);
+    expect(look.strongerShare01).toBeGreaterThan(0);
     // The fallback is stronger, and a share past its ends is held to them.
-    expect(full.shadowStrength01).toBeGreaterThan(none.shadowStrength01);
-    expect(full.shadowSpreadTimes).toBeGreaterThan(none.shadowSpreadTimes);
-    expect(wordsNumbers({ ...e, wordsStrongerShadow01: 7 })).toEqual(full);
-    expect(wordsNumbers({ ...e, wordsStrongerShadow01: -1 })).toEqual(none);
+    expect(look.strongerStrength01).toBeGreaterThan(look.shadowStrength01);
+    expect(look.strongerSpreadTimes).toBeGreaterThan(look.shadowSpreadTimes);
+    expect(wordsNumbers({ ...e, wordsStrongerShadow01: 7 }, hz).strongerShare01).toBe(1);
+    expect(wordsNumbers({ ...e, wordsStrongerShadow01: -1 }, hz).strongerShare01).toBe(0);
+    // Before the dark there is none of the stronger shadow; it grows with the light behind the line; and where the
+    // ground is as bright as the letters, or brighter, it is all the key allows.
+    const grey = (v: number): [number, number, number] => [v, v, v];
+    expect(strongerShareAt(grey(0), look)).toBe(0);
+    const shares = [0.05, 0.2, 0.5, 0.8].map((v) => strongerShareAt(grey(v), look));
+    for (let i = 1; i < shares.length; i += 1) expect(shares[i]).toBeGreaterThan(shares[i - 1]);
+    expect(shares[0]).toBeGreaterThan(0);
+    expect(strongerShareAt(look.colour, look)).toBeCloseTo(look.strongerShare01, 12);
+    expect(strongerShareAt(grey(40), look)).toBe(look.strongerShare01);
+    expect(strongerShareAt(grey(1), { colour: look.colour, strongerShare01: 0 })).toBe(0);
+    // An arm's length is the one the engine has for the desktop's hand; the fade's lengths are the keys', in ticks.
+    expect(look.overM).toBe(e.desktopHandFarM);
+    expect([look.fadeInTicks, look.fadeOutTicks]).toEqual([e.wordsFadeInSeconds * hz, e.wordsFadeOutSeconds * hz]);
+    expect(look.fadeInTicks).toBeGreaterThan(1);
+    expect(look.fadeOutTicks).toBeGreaterThan(1);
     // Sharp at the film tier: at the film's final size a capital at messages.readDistanceM fills no more pixels of the
     // frame than it has in its picture, so the picture is never stretched there.
     const final = finalSize(CONFIG as { film: { finalResolution: string } });

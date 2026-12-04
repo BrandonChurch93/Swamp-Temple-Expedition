@@ -945,7 +945,9 @@ describe('the world on the page', () => {
       const sheets = aired.info.scene.wordsDrawn.map((w) => {
         const [cx, cy] = fall(w.at);
         const far = eyes[2] - w.at[2];
-        const [halfW, halfH] = [(perM * w.sheetM[0]) / far / 2 + 2, (perM * w.sheetM[1]) / far / 2 + 2];
+        // Three pixels more than the sheet as it falls from its middle: a sheet off the picture's middle stands a little turned, and a sample's own shift moves its edge by up to a pixel.
+        // MEASURED Dec 4, 2026: with the stronger shadow one pixel a row below the box's line (962, 546, by one step of 255) lay outside a margin of two.
+        const [halfW, halfH] = [(perM * w.sheetM[0]) / far / 2 + 3, (perM * w.sheetM[1]) / far / 2 + 3];
         return [cx - halfW, cy - halfH, cx + halfW, cy + halfH];
       });
       let [differing, inside] = [0, 0];
@@ -968,6 +970,179 @@ describe('the world on the page', () => {
     expect(outside(many, manyBare)).toMatchObject({ differing: 0 });
     expect(outside(many, manyBare).inside).toBeGreaterThan(200);
   });
+
+  // The three tests of the words in the world (the lead's note n2540, Dec 4, 2026), each on the small world's two
+  // lines at messages.readDistanceM, under the small look, where a line is laid over the look's picture.
+  const wordsUnderLook = async (query, ticks) => {
+    const { LOOK_WORD } = await import('./small-world/small-look.ts');
+    const size = CONFIG.formats.preview;
+    const { page, said } = await worldPage({ [LOOK_WORD.draws]: 1, ...query });
+    const frames = await page.evaluate(async ({ size, preset, ticks, perFrame }) => {
+      const s = window.showcase;
+      s.setFormat({ width: size.width, height: size.height });
+      await s.loadTake({ preset, frames: Math.max(...ticks) / perFrame + 2, inputs: [] });
+      const out = [];
+      for (const tick of ticks) {
+        await s.frame(tick / perFrame);
+        out.push({ tick: s.state().tick, state: s.state(), words: s.info().scene.wordsDrawn, px: s.pixels() });
+      }
+      return out;
+    }, { size, preset: START_PRESET, ticks, perFrame: HZ / CONFIG.clock.captureFps });
+    expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
+    expect(frames.map((f) => f.tick)).toEqual(ticks);
+    await done(page);
+    return frames.map((f) => ({ ...f, rgb: Buffer.from(f.px.base64, 'base64') }));
+  };
+  /** The readers of a preview picture of those lines: the light of a pixel as the screen shows it, where a point of the world falls, and the band of a line. */
+  const readerOf = (state) => {
+    const [W, H] = [CONFIG.formats.preview.width, CONFIG.formats.preview.height];
+    const light = (byte) => (byte <= 10 ? byte / 3294.6 : ((byte / 255 + 0.055) / 1.055) ** 2.4);
+    const lightAt = (rgb, x, y) => 0.2126 * light(rgb[3 * (y * W + x)]) + 0.7152 * light(rgb[3 * (y * W + x) + 1]) + 0.0722 * light(rgb[3 * (y * W + x) + 2]);
+    const perM = W / 2 / Math.tan((CONFIG.formats.captureFovDegrees * Math.PI) / 360);
+    const eyes = state.walker.head.p;
+    const fall = (p) => [W / 2 + (perM * (p[0] - eyes[0])) / (eyes[2] - p[2]), H / 2 - (perM * (p[1] - eyes[1])) / (eyes[2] - p[2])];
+    // The pixels of the rectangle that lies `wideM` by `highM` about a point of the world, at that point's distance.
+    const boxAbout = (p, wideM, highM) => {
+      const [cx, cy] = fall(p);
+      const far = eyes[2] - p[2];
+      return { x0: Math.max(0, Math.floor(cx - (perM * wideM) / far / 2)), x1: Math.min(W, Math.ceil(cx + (perM * wideM) / far / 2)), y0: Math.max(0, Math.floor(cy - (perM * highM) / far / 2)), y1: Math.min(H, Math.ceil(cy + (perM * highM) / far / 2)) };
+    };
+    // How many pixels of a box differ between two pictures by more than a rounding, and by how much in all.
+    const differ = (a, b, box) => {
+      let count = 0;
+      let sum = 0;
+      for (let y = box.y0; y < box.y1; y += 1) {
+        for (let x = box.x0; x < box.x1; x += 1) {
+          const by = Math.abs(a[3 * (y * W + x)] - b[3 * (y * W + x)]) + Math.abs(a[3 * (y * W + x) + 1] - b[3 * (y * W + x) + 1]) + Math.abs(a[3 * (y * W + x) + 2] - b[3 * (y * W + x) + 2]);
+          if (by > 6) count += 1;
+          sum += by;
+        }
+      }
+      return { count, sum };
+    };
+    return { W, H, lightAt, fall, boxAbout, differ };
+  };
+  /** The least a line's letters stand against what is round them, as (letters + 0.05) / (ground + 0.05): the lead's note n2540 of Dec 4, 2026. A constant of the tests. */
+  const WORDS_LEAST = 4.5;
+  const dumpWords = (name, frame, json) => {
+    if (!process.env.WORDS_DUMP) return;
+    mkdirSync(process.env.WORDS_DUMP, { recursive: true });
+    writeFileSync(join(process.env.WORDS_DUMP, `${name}.rgb`), frame.rgb);
+    writeFileSync(join(process.env.WORDS_DUMP, `${name}.json`), JSON.stringify(json, null, 1));
+  };
+
+  test('before a bright ground a line of words gets the stronger shadow, by the light that lies behind it: its letters stand at 4.5 to 1 or more against what is round them, and before the dark the shadow is the look\'s own', async () => {
+    const { LOOK_WORD } = await import('./small-world/small-look.ts');
+    const E = CONFIG.engine;
+    // The upper line stands before the small look's sky: once as bright as a white wall in the sun, once black.
+    const [bright] = await wordsUnderLook({ reading: 1, [LOOK_WORD.sky]: '1,1,1' }, [0]);
+    const [dark] = await wordsUnderLook({ reading: 1, [LOOK_WORD.sky]: '0,0,0' }, [0]);
+    const [bare] = await wordsUnderLook({ reading: 1, [LOOK_WORD.sky]: '1,1,1', [WORDS_WORD]: WORDS_OFF }, [0]);
+    const { W, lightAt, boxAbout } = readerOf(bright.state);
+    const upper = bright.words.find((w) => w.id === 'small.read.dark');
+    const band = boxAbout(upper.at, upper.lineM, upper.sheetM[1]);
+    // The letters are the brightest of the band where the ground is dark; on both pages they stand at the same pixels.
+    const measure = (frame, ground) => {
+      const face = [];
+      for (let y = band.y0; y < band.y1; y += 1) for (let x = band.x0; x < band.x1; x += 1) if (lightAt(dark.rgb, x, y) > 0.35) face.push([x, y]);
+      const isFace = new Set(face.map(([x, y]) => y * W + x));
+      // Round them: every pixel that is no letter's and no neighbour of one, and has a letter two pixels from it.
+      const near = (x, y, by) => { for (let dy = -by; dy <= by; dy += 1) for (let dx = -by; dx <= by; dx += 1) if (isFace.has((y + dy) * W + x + dx)) return true; return false; };
+      const round = [];
+      for (let y = band.y0; y < band.y1; y += 1) for (let x = band.x0; x < band.x1; x += 1) if (!near(x, y, 1) && near(x, y, 2)) round.push(lightAt(frame.rgb, x, y));
+      const middle = (list) => [...list].sort((a, b) => a - b)[Math.floor(list.length / 2)];
+      const letters = middle(face.map(([x, y]) => lightAt(frame.rgb, x, y)));
+      const shadow = middle(round);
+      return { faces: face.length, round: round.length, letters, shadow, ground, ratio: (letters + 0.05) / (shadow + 0.05), toGround: (letters + 0.05) / (ground + 0.05) };
+    };
+    // The ground behind the line, read on the page without the words, in the middle of the band.
+    const groundOf = (frame) => lightAt(frame.rgb, Math.round((band.x0 + band.x1) / 2), Math.round((band.y0 + band.y1) / 2));
+    const onBright = measure(bright, groundOf(bare));
+    const onDark = measure(dark, 0);
+    dumpWords('stronger-bright', bright, { onBright, onDark, band });
+    dumpWords('stronger-dark', dark, { onBright, onDark, band });
+    expect(onBright.faces).toBeGreaterThan(400);
+    expect(onBright.round).toBeGreaterThan(400);
+    // The ground is brighter than the letters: without a shadow the line could not be read at all.
+    expect(onBright.ground).toBeGreaterThan(onBright.letters);
+    expect(onBright.ratio, `letters ${onBright.letters} against ${onBright.shadow} round them before a ground of ${onBright.ground}`).toBeGreaterThanOrEqual(WORDS_LEAST);
+    // The shadow of the look alone leaves that much light of a ground: the stronger one leaves less than half of it.
+    expect(onBright.shadow).toBeLessThan(0.5 * (1 - E.wordsShadowStrength01) * onBright.ground);
+    // Before the dark the letters are as bright as before the bright ground: the shadow takes nothing from them.
+    expect(Math.abs(onDark.letters - onBright.letters)).toBeLessThan(0.05);
+    expect(onDark.ratio).toBeGreaterThanOrEqual(WORDS_LEAST);
+  });
+
+  test('a line of words comes and goes softly: it shows by how long it has stood and by how soon it is gone, over engine.wordsFadeInSeconds and engine.wordsFadeOutSeconds, and whole it is the same picture as a line that says neither', async () => {
+    const { READING_ASK, READING_GONE_AT } = await import('./small-world/small-world.ts');
+    const E = CONFIG.engine;
+    const [inTicks, outTicks] = [E.wordsFadeInSeconds * HZ, E.wordsFadeOutSeconds * HZ];
+    const whole = Math.ceil(inTicks / 2) * 2;
+    expect(whole).toBeLessThanOrEqual(READING_GONE_AT - outTicks);
+    // The upper line comes at tick 0; the lower one is gone at READING_GONE_AT.
+    const halfIn = Math.round(inTicks / 4) * 2;
+    const halfOut = READING_GONE_AT - Math.round(outTicks / 4) * 2;
+    const ticks = [0, halfIn, whole, halfOut, READING_GONE_AT];
+    const fading = await wordsUnderLook({ reading: READING_ASK.fade }, ticks);
+    const plain = await wordsUnderLook({ reading: 1 }, [whole]);
+    const bare = await wordsUnderLook({ reading: 1, [WORDS_WORD]: WORDS_OFF }, [whole]);
+    const { boxAbout, differ } = readerOf(fading[0].state);
+    const [upper, lower] = ['small.read.dark', 'small.read.bright'].map((id) => fading[0].words.find((w) => w.id === id));
+    const [upBox, lowBox] = [upper, lower].map((w) => boxAbout(w.at, w.sheetM[0], w.sheetM[1]));
+    // How much of a line is in a picture: by how much its box differs from the page without the words (the small world stands still there).
+    const shown = fading.map((f) => ({ tick: f.tick, upper: differ(f.rgb, bare[0].rgb, upBox).sum, lower: differ(f.rgb, bare[0].rgb, lowBox).sum, says: Object.fromEntries(f.words.filter((w) => w.id.startsWith('small.read.')).map((w) => [w.id, w.shows01])) }));
+    const wholeOf = { upper: differ(plain[0].rgb, bare[0].rgb, upBox).sum, lower: differ(plain[0].rgb, bare[0].rgb, lowBox).sum };
+    dumpWords('fade-coming', fading[1], { shown, wholeOf, ticks });
+    dumpWords('fade-whole', fading[2], { shown, wholeOf, ticks });
+    expect(wholeOf.upper).toBeGreaterThan(10000);
+    expect(wholeOf.lower).toBeGreaterThan(10000);
+    // Coming: nothing, a part, whole; and it stays whole while the other goes.
+    expect(shown[0].upper).toBe(0);
+    expect(shown[0].says['small.read.dark']).toBe(0);
+    expect(shown[1].upper).toBeGreaterThan(0.15 * wholeOf.upper);
+    expect(shown[1].upper).toBeLessThan(0.85 * wholeOf.upper);
+    expect(shown[1].says['small.read.dark']).toBeGreaterThan(0);
+    expect(shown[1].says['small.read.dark']).toBeLessThan(1);
+    for (const i of [2, 3, 4]) expect(shown[i].upper).toBe(wholeOf.upper);
+    // Going: whole, a part, nothing.
+    for (const i of [0, 1, 2]) expect(shown[i].lower).toBe(wholeOf.lower);
+    expect(shown[3].lower).toBeGreaterThan(0.15 * wholeOf.lower);
+    expect(shown[3].lower).toBeLessThan(0.85 * wholeOf.lower);
+    expect(shown[4].lower).toBe(0);
+    expect(shown[4].says['small.read.bright']).toBe(0);
+    // Whole, the two lines are the picture of two lines that say nothing of a fade, byte for byte.
+    expect(fading[2].rgb.equals(plain[0].rgb)).toBe(true);
+  });
+
+  test('a line of words is not cut by a thing beside it: it is drawn over what stands within engine.desktopHandFarM before it, and a wall further off before it still hides it', async () => {
+    const { READING_ASK, READING_BESIDE, READING_POST_BEFORE_M, READING_WALL_BEFORE_M } = await import('./small-world/small-world.ts');
+    expect(READING_POST_BEFORE_M).toBeLessThan(CONFIG.engine.desktopHandFarM);
+    expect(READING_WALL_BEFORE_M).toBeGreaterThan(CONFIG.engine.desktopHandFarM);
+    const [beside] = await wordsUnderLook({ reading: READING_ASK.beside }, [0]);
+    const [bare] = await wordsUnderLook({ reading: READING_ASK.beside, [WORDS_WORD]: WORDS_OFF }, [0]);
+    const [free] = await wordsUnderLook({ reading: 1 }, [0]);
+    const [freeBare] = await wordsUnderLook({ reading: 1, [WORDS_WORD]: WORDS_OFF }, [0]);
+    const { boxAbout, differ } = readerOf(beside.state);
+    const lower = beside.words.find((w) => w.id === 'small.read.bright');
+    // The inner part of where each thing covers the line: the letters behind it, and not its edge.
+    const inner = 0.7;
+    const at = (x) => boxAbout([lower.at[0] + x, lower.at[1], lower.at[2]], inner * READING_BESIDE.wideM, Math.min(lower.sheetM[1], inner * READING_BESIDE.highM));
+    const [postBox, wallBox] = [at(READING_BESIDE.postX), at(READING_BESIDE.wallX)];
+    // The thing stands there: the page without the words differs there from the page that has neither words nor things.
+    const stands = { post: differ(bare.rgb, freeBare.rgb, postBox).count, wall: differ(bare.rgb, freeBare.rgb, wallBox).count };
+    const size = (box) => (box.x1 - box.x0) * (box.y1 - box.y0);
+    expect(stands.post).toBe(size(postBox));
+    expect(stands.wall).toBe(size(wallBox));
+    // The letters a free line has at each place, and the letters this line has there.
+    const letters = { freePost: differ(free.rgb, freeBare.rgb, postBox).count, freeWall: differ(free.rgb, freeBare.rgb, wallBox).count, post: differ(beside.rgb, bare.rgb, postBox).count, wall: differ(beside.rgb, bare.rgb, wallBox).count };
+    dumpWords('beside', beside, { stands, letters, postBox, wallBox });
+    expect(letters.freePost).toBeGreaterThan(100);
+    expect(letters.freeWall).toBeGreaterThan(100);
+    // Over the post, an arm or less before it, the line is whole; behind the wall there is nothing of it.
+    expect(letters.post).toBeGreaterThan(0.9 * letters.freePost);
+    expect(letters.wall).toBe(0);
+  });
+
 
   test('a frame of a run of a list of inputs is drawn from the state at its tick: in any order, and frame B after frame A equals B on a fresh load', async () => {
     const [A, B] = [20, 100];

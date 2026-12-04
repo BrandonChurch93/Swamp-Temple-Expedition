@@ -24,7 +24,7 @@ export async function loadWorld(config: PageConfig): Promise<WorldSeam | null> {
   const none = address.get(NO_DRAWING.key) === NO_DRAWING.value;
   // `reading` in the address adds the two lines of the reading test, at the letter size and the distance of the config.
   const reading = address.has('reading')
-    ? { letterHeightM: config.engine.wordsLetterHeightM, readDistanceM: config.messages.readDistanceM, eyeHeightM: config.walk.eyeHeightM }
+    ? { letterHeightM: config.engine.wordsLetterHeightM, readDistanceM: config.messages.readDistanceM, eyeHeightM: config.walk.eyeHeightM, ask: address.get('reading') }
     : undefined;
   // `fault=<tick>` makes the small world's list one the drawing contract refuses, from that tick on.
   const faultFrom = address.has(FAULT_WORD) ? Number(address.get(FAULT_WORD)) : null;

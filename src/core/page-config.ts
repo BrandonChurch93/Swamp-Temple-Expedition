@@ -60,6 +60,8 @@ export interface PageConfig {
     wordsStrongerShadowSpreadTimes: number;
     wordsPictureLetterHeightPx: number;
     wordsPictureMaxWidthPx: number;
+    wordsFadeInSeconds: number;
+    wordsFadeOutSeconds: number;
     headsetStickDeadZone01: number;
     headsetSnapStick01: number;
     headsetGripClosed01: number;
@@ -150,6 +152,8 @@ export const PAGE_PATHS: Record<string, 'number' | 'string'> = {
   'engine.wordsStrongerShadowSpreadTimes': 'number',
   'engine.wordsPictureLetterHeightPx': 'number',
   'engine.wordsPictureMaxWidthPx': 'number',
+  'engine.wordsFadeInSeconds': 'number',
+  'engine.wordsFadeOutSeconds': 'number',
   'engine.headsetStickDeadZone01': 'number',
   'engine.headsetSnapStick01': 'number',
   'engine.headsetGripClosed01': 'number',
