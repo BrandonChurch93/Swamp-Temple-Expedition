@@ -1,0 +1,166 @@
+{
+ "what": "The table of the made models of the sample causeway head: a record for each tier of the config, each written by the bake (sculpt_head.py --export --record --tier) and joined by join_records.py. It lies beside the files it names. Read by code by src/scenes/causeway/sample/ and its test.",
+ "maps": {},
+ "mapsNote": "The sheets that lie beside the files, by material name, as the look reads them: none, since the maps of the head lie inside its files.",
+ "tiers": {
+  "rough": {
+   "tier": "rough",
+   "file": "public/models/causeway/head-wrapped-in-roots.rough.glb",
+   "bytes": 2184980,
+   "sha256": "d885f88473e8f23eab41ce6f634694d263bcebc108a99c5250f879c87c206e86",
+   "layoutSolid": "Near left head (wrapped in roots)",
+   "sheetKey": "T-G",
+   "meshes": [
+    {
+     "material": "causeway-head-stone-pitted-with-lichen",
+     "triangles": 11911,
+     "points": 5958
+    },
+    {
+     "material": "pale-root-bark-of-the-temple-tree",
+     "triangles": 6652,
+     "points": 3435
+    },
+    {
+     "material": "fern",
+     "triangles": 1072,
+     "points": 3216
+    }
+   ],
+   "plantFeet": [
+    [
+     0.8446,
+     -0.4697,
+     1.118
+    ],
+    [
+     0.8961,
+     -0.1822,
+     1.378
+    ]
+   ],
+   "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
+   "mapSize": 1024,
+   "voxelM": 0.007,
+   "seed": 1936,
+   "boxMin": [
+    -1.0,
+    -0.8725,
+    -0.0
+   ],
+   "boxMax": [
+    0.9982,
+    0.9545,
+    2.5899
+   ],
+   "boxNote": "The sculpt's own box in Blender's axes (x right, y back, z up), metres, the head's foot at z 0.",
+   "blender": "4.5.17 LTS"
+  },
+  "preview": {
+   "tier": "preview",
+   "file": "public/models/causeway/head-wrapped-in-roots.preview.glb",
+   "bytes": 6143476,
+   "sha256": "fb060d4a0edab379a5aa0257b245ef2256c8f87a7525d95606ac7e34246de39f",
+   "layoutSolid": "Near left head (wrapped in roots)",
+   "sheetKey": "T-G",
+   "meshes": [
+    {
+     "material": "causeway-head-stone-pitted-with-lichen",
+     "triangles": 36773,
+     "points": 18389
+    },
+    {
+     "material": "pale-root-bark-of-the-temple-tree",
+     "triangles": 21295,
+     "points": 10756
+    },
+    {
+     "material": "fern",
+     "triangles": 1568,
+     "points": 4704
+    }
+   ],
+   "plantFeet": [
+    [
+     0.8447,
+     -0.4697,
+     1.118
+    ],
+    [
+     0.8975,
+     -0.1827,
+     1.378
+    ]
+   ],
+   "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
+   "mapSize": 2048,
+   "voxelM": 0.007,
+   "seed": 1936,
+   "boxMin": [
+    -1.0,
+    -0.8725,
+    -0.0
+   ],
+   "boxMax": [
+    0.9982,
+    0.9545,
+    2.5899
+   ],
+   "boxNote": "The sculpt's own box in Blender's axes (x right, y back, z up), metres, the head's foot at z 0.",
+   "blender": "4.5.17 LTS"
+  },
+  "film": {
+   "tier": "film",
+   "file": "public/models/causeway/head-wrapped-in-roots.glb",
+   "bytes": 10069356,
+   "sha256": "088f1e12ae510e4f910fbbbd03d6ada8f4392539c328d59a20fdde0d04de2032",
+   "layoutSolid": "Near left head (wrapped in roots)",
+   "sheetKey": "T-G",
+   "meshes": [
+    {
+     "material": "causeway-head-stone-pitted-with-lichen",
+     "triangles": 89999,
+     "points": 45002
+    },
+    {
+     "material": "pale-root-bark-of-the-temple-tree",
+     "triangles": 52640,
+     "points": 26428
+    },
+    {
+     "material": "fern",
+     "triangles": 1568,
+     "points": 4704
+    }
+   ],
+   "plantFeet": [
+    [
+     0.8448,
+     -0.4698,
+     1.118
+    ],
+    [
+     0.8978,
+     -0.1828,
+     1.378
+    ]
+   ],
+   "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
+   "mapSize": 2048,
+   "voxelM": 0.007,
+   "seed": 1936,
+   "boxMin": [
+    -1.0,
+    -0.8725,
+    -0.0
+   ],
+   "boxMax": [
+    0.9982,
+    0.9545,
+    2.5899
+   ],
+   "boxNote": "The sculpt's own box in Blender's axes (x right, y back, z up), metres, the head's foot at z 0.",
+   "blender": "4.5.17 LTS"
+  }
+ }
+}

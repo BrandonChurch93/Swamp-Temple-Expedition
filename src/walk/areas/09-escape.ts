@@ -76,15 +76,16 @@ export function escape(b: AreaBuilder): void {
   const rolls = b.mechanism('Stone disc, socket and round door', [run[6]], 'the door follows the walker: it rolls as he comes down the log run, and is at its last gap as he reaches it; it never shuts him in');
   const shuts = b.mechanism('Stone disc, socket and round door', [squeeze], 'the door slams shut behind the walker, and never opens again');
   const sinks = b.mechanism('Collapse, sinking and the wave', [squeeze], 'outside, the temple sinks behind the walker until only the crown of the tree shows');
-  const wave = b.mechanism(
-    'Collapse, sinking and the wave', [out], 'giant air bubbles break the surface where the temple went down, and one wave rolls out, over the causeway and through the trees',
-    nearest('the bubbles and the wave follow the sinking as the walker runs down the causeway to the boat'),
+  const bubbles = b.mechanism(
+    'Collapse, sinking and the wave', [out], 'giant air bubbles break the surface where the temple went down',
+    nearest('the bubbles follow the sinking as the walker runs down the causeway to the boat'),
   );
-  const reaches = b.mechanism('Collapse, sinking and the wave', [board], 'the wave reaches the boat: the hull lifts and knocks, and the boat is carried off; the alligators scatter from the wave');
-  const settles = b.mechanism(
-    'Collapse, sinking and the wave', [look], 'the last bubbles rise as the water settles',
-    nearest('the water settles at the last look back'),
-  );
+  // The wave, in the order of addendum 009, rule 8: all three come after the one act of boarding, each at its own
+  // moment of the boat's way, so the escape's system gives their cues and the walk gives none at the act (`later`).
+  const born = b.mechanism('Collapse, sinking and the wave', [board], 'the water turns and carries the boat off from the flight, and one wave is born at the round door and rolls out after it, over the causeway and through the trees');
+  const reaches = b.mechanism('Collapse, sinking and the wave', [board], 'the wave\'s front reaches the temple-side end of the boat: the hull lifts and knocks; the alligators scatter from the wave');
+  const settles = b.mechanism('Collapse, sinking and the wave', [board], 'the wave has passed the boat: the last bubbles rise as the water settles');
+  b.later(born, reaches, settles);
   b.mechanism('Flash and set-back', caught, 'the picture flashes; the walker stands at the point of the room furthest toward the way out that he has come into, the idol in the hand; that room\'s water starts again; what he did stays done');
 
   b.message(idol, 'dropped', 'let go outside the round door and down for messages.dropSeconds, above the thing; once more, at reading distance, beyond messages.dropFarM', 'picked up. Under the water of the escape it shows no words and is back in the hand after messages.returnSeconds');
@@ -108,7 +109,8 @@ export function escape(b: AreaBuilder): void {
   b.sound(rolls, 'Round door rolling');
   b.sound(shuts, 'Round door slams shut');
   b.sound(sinks, 'The temple sinks');
-  b.sound(wave, 'Giant air bubbles break the surface', 'The wave');
+  b.sound(bubbles, 'Giant air bubbles break the surface');
+  b.sound(born, 'The wave');
   b.sound(board, 'Stepping into the boat', 'Boat deck');
   b.sound(reaches, 'Wave reaches the boat');
   b.sound(scatter, 'Alligators thrash away');

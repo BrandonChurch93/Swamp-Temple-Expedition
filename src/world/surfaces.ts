@@ -22,6 +22,9 @@ export type GrainFrom = 'attribute' | 'tangent' | 'up';
 
 const SURFACE_PARS = /* glsl */ `
 varying vec3 vLookWorld;
+#ifdef LOOK_TONE
+  varying float vLookTone;
+#endif
 #ifdef LOOK_OWN_SPACE
   varying vec3 vLookOwn;
 #endif
@@ -41,9 +44,11 @@ uniform vec4 uSfLichen;
 uniform vec4 uSfSheet;
 uniform vec4 uSfPatch;
 uniform vec4 uSfMossWhere;
+uniform vec3 uSfMossEdge;
 uniform vec4 uSfWet;
 uniform vec4 uSfTone;
 uniform vec2 uSfCluster;
+uniform vec4 uSfRim;
 float sfHash(vec3 p) {
   p = fract(p * 0.3183099 + vec3(0.71, 0.113, 0.419));
   p *= 17.0;
@@ -138,6 +143,10 @@ if (uSfOn > 0.5 && uLookPlain < 0.5) {
     sfAlbedo = texture2D(map, vMapUv).rgb * uSfSheet.rgb;
     sfSeam = 0.0;
   #endif
+  #ifdef LOOK_TONE
+    // The maker's tone, one number a point of the mesh (toneOf): onto the surface's own colour, before lichen, moss and wet.
+    sfAlbedo *= vLookTone;
+  #endif
   float sfRough = uSfMore.w;
   // Lichen: pale specks on what has stood long in the air. Where a pixel is wider than a speck the specks go to their mean:
   // the share of the surface they cover, so that a stone keeps its pale tone far off.
@@ -148,8 +157,9 @@ if (uSfOn > 0.5 && uLookPlain < 0.5) {
   sfAlbedo = mix(sfAlbedo, uSfLichen.rgb * (0.7 + 0.6 * sfFine), sfLichen);
   // Moss: where a face looks up, near the water, and where the model's own mask (red) says so.
   float sfLow = 1.0 - smoothstep(0.0, uSfMossWhere.z, sfOverWater);
-  float sfField = sfFbm(sfP / uSfPatch.x + 31.0) + uSfMossWhere.x * sfN.y + uSfMossWhere.y * sfLow + uSfPatch.y * sfMask.r + uSfMore.y - 1.0;
-  float sfMoss = smoothstep(uSfMossWhere.w, uSfMossWhere.w + 0.2, sfField) * step(0.001, uSfMore.y + sfMask.r);
+  // Its edge is soft and broken by the fine grain, and the fine grain thins it, so the skin under it shows through (T-G).
+  float sfField = sfFbm(sfP / uSfPatch.x + 31.0) + uSfMossWhere.x * sfN.y + uSfMossWhere.y * sfLow + uSfPatch.y * sfMask.r + uSfMore.y - 1.0 + uSfMossEdge.y * (sfFine - 0.5);
+  float sfMoss = smoothstep(uSfMossWhere.w, uSfMossWhere.w + uSfMossEdge.x, sfField) * (1.0 - uSfMossEdge.z * (1.0 - sfFine)) * step(0.001, uSfMore.y + sfMask.r);
   sfAlbedo = mix(sfAlbedo, uSfMoss * (0.45 + 1.1 * sfFine * sfN1), sfMoss);
   sfRough = mix(sfRough, 1.0, sfMoss);
   sfH = mix(sfH, 0.6 + 0.4 * sfFine, sfMoss);
@@ -194,6 +204,36 @@ if (uSfOn > 0.5 && uLookPlain < 0.5 && uSfSheet.w > 0.0) {
 }
 `;
 
+// The rim: where a surface with a fuzz (bark, moss, a vine) is seen against the sun, the sunlight that falls on it
+// catches its edge. It is the sun's own light, under the sun's own shadow: where no sun falls there is no rim.
+// rimShare below is the same line.
+const RIM = /* glsl */ `
+if (uSfOn > 0.5 && uLookPlain < 0.5 && uSfRim.x > 0.0) {
+  #if NUM_DIR_LIGHTS > 0
+    float sfRim = pow(1.0 - clamp(dot(geometryNormal, geometryViewDir), 0.0, 1.0), uSfRim.y) * max(-dot(directionalLights[0].direction, geometryViewDir), 0.0) * clamp((dot(geometryNormal, directionalLights[0].direction) + uSfRim.w) / max(uSfRim.w, 0.0001), 0.0, 1.0);
+    #if defined(USE_SHADOWMAP) && NUM_DIR_LIGHT_SHADOWS > 0
+      // The lit air behind a shape gives its share of the rim in the shade too; the sun's own share goes out there.
+      if (receiveShadow) sfRim *= uSfRim.z + (1.0 - uSfRim.z) * getShadow(directionalShadowMap[0], directionalLightShadows[0].shadowMapSize, directionalLightShadows[0].shadowIntensity, directionalLightShadows[0].shadowBias, directionalLightShadows[0].shadowRadius, vDirectionalShadowCoord[0]);
+    #endif
+    reflectedLight.directDiffuse += uSfRim.x * sfRim * directionalLights[0].color * BRDF_Lambert(material.diffuseColor);
+  #endif
+}
+`;
+
+/**
+ * The share of the sun's light a surface's edge catches when it is seen against the sun. `normalToEye` is the
+ * cosine between the surface's normal and the way to the eye (0 at the very edge), `sunBehind` the cosine between
+ * the way to the sun and the way the eye looks (1 looking straight at the sun), `normalToSun` the cosine between
+ * the normal and the way to the sun, `power` how narrow the rim is. `wrap` is how far round a shape the rim reaches:
+ * the sun in haze is a wide lamp, so a face turned a little from the sun still takes it; the rim is whole on a
+ * face turned to the sun, falls evenly to none where the cosine is minus `wrap`, and with 0 a face turned from the
+ * sun has none at all.
+ */
+export function rimShare(normalToEye: number, sunBehind: number, normalToSun: number, power: number, wrap: number): number {
+  const round = Math.min(1, Math.max(0, (normalToSun + wrap) / Math.max(wrap, 0.0001)));
+  return Math.pow(1 - Math.min(1, Math.max(0, normalToEye)), power) * Math.max(sunBehind, 0) * round;
+}
+
 // What stands in the water is seen a hand's depth into it and no deeper: its light is lost with the length of the way under the surface.
 const SEE_INTO = /* glsl */ `
 if (uLookOn > 0.5 && vLookWorld.y < uLookWaterY && cameraPosition.y > uLookWaterY) {
@@ -204,10 +244,50 @@ if (uLookOn > 0.5 && vLookWorld.y < uLookWaterY && cameraPosition.y > uLookWater
 
 const colourOf = (t: Triple) => new THREE.Color().setRGB(t[0], t[1], t[2], THREE.LinearSRGBColorSpace);
 
+/**
+ * How much of a point is moss: the same two lines as the shader's. `field` is the moss's field there before the
+ * fine grain (the wide patches, how far the face looks up, how near the water, the model's mask), `fine` the fine
+ * grain (0 to 1; one half far off, where it is filtered away). The edge begins at `edge` and is `soft` wide; the
+ * fine grain moves the field by `breakBy` and takes up to `thin` of the moss away, so the skin shows through.
+ */
+export function mossShare(field: number, fine: number, edge: number, soft: number, breakBy: number, thin: number): number {
+  const t = Math.min(1, Math.max(0, (field + breakBy * (fine - 0.5) - edge) / soft));
+  return t * t * (3 - 2 * t) * (1 - thin * (1 - fine));
+}
+
 /** The offset of the grain in the world, from the seed alone: the same seed, the same grain. */
 export function grainOffset(seed: number): Triple {
   const part = (by: number) => ((Math.imul(seed ^ by, 2654435761) >>> 0) % 4096) / 16;
   return [part(0x9e37), part(0x85eb), part(0xc2b2)];
+}
+
+/**
+ * How much of the rim stands under the sun's shadow. `lit01` is how much of the sun reaches the place (1 in the sun,
+ * 0 in full shade) and `air01` the look file's share of the rim that the lit air behind the shape gives: the haze
+ * the sun shines through lights an edge seen against it whether or not the sun itself reaches that edge.
+ */
+export function rimUnderShadow(lit01: number, air01: number): number {
+  return air01 + (1 - air01) * lit01;
+}
+
+/** How much of a clear surface's own colour is laid over what is behind it: what is left of the whole when the share seen through is taken. */
+export function clearOpacity(clear01: number): number {
+  return 1 - Math.min(1, Math.max(0, clear01));
+}
+
+/**
+ * The name, on the page, of the attribute that holds a built shape's tone (agreed with the maker of the creatures,
+ * Dec 3, 2026): the file has it as `_TONE`, one float a point, and the reader of the file hands it on in small letters.
+ */
+export const TONE_ATTRIBUTE = '_tone';
+
+/**
+ * A surface's own colour under the maker's tone: the same line as the shader's. 1 leaves the colour as it is, less
+ * darkens it, more makes it paler; it is laid in linear light, before lichen, moss, wet and the light, and nothing
+ * is clamped. A mesh without the attribute is drawn by a program that has no such line: it reads as 1.
+ */
+export function toneOf(colour: Triple, tone: number): Triple {
+  return [colour[0] * tone, colour[1] * tone, colour[2] * tone];
 }
 
 // The place of a corner in its shape's own space at rest, in metres: `position` is the corner before any skeleton
@@ -218,9 +298,10 @@ const OWN_PLACE = 'vLookOwn = position * vec3(length(modelMatrix[0].xyz), length
  * The material of one surface. `name` is a key of `surfaces.byName` in the look file, or null for a grey
  * stand-in that has no surface yet (the look's `standIn`). `own` is the material a built model came with:
  * its maps (colour, normal) are kept under the recipe. `moves` says the mesh is bent by a skeleton: its grain is
- * then laid in the shape's own space at rest, as it is for every surface the look file calls carried.
+ * then laid in the shape's own space at rest, as it is for every surface the look file calls carried. `tone` says
+ * the mesh has the attribute `${TONE_ATTRIBUTE}` (see toneOf): one number a point, laid onto the surface's own colour.
  */
-export function surfaceMaterial(name: string | null, look: LookNumbers, facts: SurfaceFacts, grain: GrainFrom, own: THREE.MeshStandardMaterial | null = null, moves = false): THREE.MeshStandardMaterial {
+export function surfaceMaterial(name: string | null, look: LookNumbers, facts: SurfaceFacts, grain: GrainFrom, own: THREE.MeshStandardMaterial | null = null, moves = false, tone = false): THREE.MeshStandardMaterial {
   const s = look.surfaces;
   const grey = look.standIn.albedo01;
   const material = new THREE.MeshStandardMaterial({ color: colourOf([grey, grey, grey]), roughness: look.standIn.roughness01, metalness: 0 });
@@ -241,6 +322,13 @@ export function surfaceMaterial(name: string | null, look: LookNumbers, facts: S
     material.metalness = n.metal01;
     material.emissive = colourOf(n.colour);
     material.emissiveIntensity = n.glow;
+    // A clear surface (a lantern's glass): what lies behind it is seen through it by its share. It is drawn after
+    // the others and over them, and writes no depth: the flame inside stands, and the fog reads what is behind.
+    if (n.clear01 > 0) {
+      material.transparent = true;
+      material.opacity = clearOpacity(n.clear01);
+      material.depthWrite = false;
+    }
   }
   const uniforms: Record<string, { value: unknown }> = {
     ...facts.pass,
@@ -256,9 +344,11 @@ export function surfaceMaterial(name: string | null, look: LookNumbers, facts: S
     // The model's moss mask weighs by the look's one number, times the surface's own: a stone asks for more of it than a plank.
     uSfPatch: { value: new THREE.Vector4(s.mossPatchM, s.mossMask01 * (n ? n.mossMaskTimes : 1), s.lichenM, s.fineM) },
     uSfMossWhere: { value: new THREE.Vector4(s.mossUp, s.mossLow, s.mossLowM, s.mossEdge) },
+    uSfMossEdge: { value: new THREE.Vector3(s.mossSoft, s.mossBreak, s.mossThin01) },
     uSfWet: { value: new THREE.Vector4(s.wetBandM, s.wetDarken01, s.wetRoughness01, s.hollowDarken01) },
     uSfTone: { value: new THREE.Vector4(s.furrowWidth01, s.plankVary01, s.seamWidth01, s.seamFaceSin) },
     uSfCluster: { value: new THREE.Vector2(s.lichenClusterM, s.lichenCluster01) },
+    uSfRim: { value: new THREE.Vector4(n ? s.rimGain * n.rim01 : 0, s.rimPower, s.rimAir01, s.rimWrap) },
   };
   // The grain of a shape that moves goes with the shape.
   const ownSpace = moves || (n !== null && n.carried01 > 0);
@@ -266,16 +356,16 @@ export function surfaceMaterial(name: string | null, look: LookNumbers, facts: S
     Object.assign(shader.uniforms, uniforms);
     const grainLine = grain === 'attribute' ? 'vLookGrain = aLookGrain;' : grain === 'tangent' ? (ownSpace ? 'vLookGrain = normalize(tangent.xyz);' : 'vLookGrain = normalize(mat3(modelMatrix) * tangent.xyz);') : 'vLookGrain = vec3(0.0, 1.0, 0.0);';
     shader.vertexShader = shader.vertexShader
-      .replace('#include <common>', `#include <common>\nvarying vec3 vLookWorld;\nvarying vec3 vLookGrain;${ownSpace ? '\nvarying vec3 vLookOwn;' : ''}${grain === 'attribute' ? '\nattribute vec3 aLookGrain;' : grain === 'tangent' ? '\n#ifndef USE_TANGENT\nattribute vec4 tangent;\n#endif' : ''}`)
-      .replace('#include <project_vertex>', `#include <project_vertex>\nvLookWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;\n${ownSpace ? `${OWN_PLACE}\n` : ''}${grainLine}`);
+      .replace('#include <common>', `#include <common>\nvarying vec3 vLookWorld;\nvarying vec3 vLookGrain;${ownSpace ? '\nvarying vec3 vLookOwn;' : ''}${tone ? `\nattribute float ${TONE_ATTRIBUTE};\nvarying float vLookTone;` : ''}${grain === 'attribute' ? '\nattribute vec3 aLookGrain;' : grain === 'tangent' ? '\n#ifndef USE_TANGENT\nattribute vec4 tangent;\n#endif' : ''}`)
+      .replace('#include <project_vertex>', `#include <project_vertex>\nvLookWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;\n${ownSpace ? `${OWN_PLACE}\n` : ''}${tone ? `vLookTone = ${TONE_ATTRIBUTE};\n` : ''}${grainLine}`);
     shader.fragmentShader = shader.fragmentShader
-      .replace('#include <common>', `#include <common>\n${ownSpace ? '#define LOOK_OWN_SPACE\n' : ''}${SURFACE_PARS}`)
+      .replace('#include <common>', `#include <common>\n${ownSpace ? '#define LOOK_OWN_SPACE\n' : ''}${tone ? '#define LOOK_TONE\n' : ''}${SURFACE_PARS}`)
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>\n${SURFACE_BODY}`)
-      .replace('#include <lights_fragment_end>', `#include <lights_fragment_end>\n${THROUGH}`)
+      .replace('#include <lights_fragment_end>', `#include <lights_fragment_end>\n${THROUGH}\n${RIM}`)
       .replace('#include <opaque_fragment>', `#include <opaque_fragment>\n${SEE_INTO}`);
   };
   // One program for each way the grain is found, shared by every surface: the surfaces differ by their numbers alone.
-  material.customProgramCacheKey = () => `look-surface-${grain}${ownSpace ? '-own' : ''}`;
+  material.customProgramCacheKey = () => `look-surface-${grain}${ownSpace ? '-own' : ''}${tone ? '-tone' : ''}`;
   material.name = name ?? '';
   return material;
 }
