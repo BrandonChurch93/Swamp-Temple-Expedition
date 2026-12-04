@@ -18,7 +18,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Review page: https://www.perplexity.ai/computer/a/swamp-temple-expedition-workin-oXfGJ1OxQE.5bokp68KKVA is the working review page, private, last published Dec 2, 2026, 11:36 PM MT, from commit `ebecfcc`, and again at every phase gate. The public review page: not made (Phase 7).
 - Live address: https://www.perplexity.ai/computer/a/swamp-temple-expedition-l0f3AxwFRreFmM1kWtLoGA is the working address, the private working copy of the world, last published Dec 2, 2026, 11:35 PM MT, from commit `ebecfcc`. On Vercel: none, and nothing goes up there before Brandon's go.
 - Repo: public. It stays public while the build runs (`repo.publicNote`).
-- Open step: batch 16 (`agent/tools-batch16` `c87c385`, laid by `tools_builder`): look, perform, the alligator's body, hero, hands, hall of roots, the curve, the walk's check 55 with near's laying and the engine's mend; the five lines run.
+- Open step: batch 16 (`agent/tools-batch16` `81e78ea`, laid by `tools_builder`): look, perform, the alligator's body, hero, hands, hall of roots, the curve's head `bd8a47d`, the walk's check 55 with near's laying; the five lines run to about 11:06 PM MT.
 - Open step: the gate of Phase 2 on `2dd1c44`: 18 of 19 in `tools_builder`'s run. Not there: the blockout played at the Live address, the publish owed. Preview 04 is drawn.
 - Open step: addendum 013: check 55 green on `5e1458c` (the landing's bed, the mend `76855fa`), in batch 16; then (5) the boat's edge, (7), the corners, the lowered head.
 - Open step: the sound: buying is stopped since Dec 3, 2026, 2:46 PM MT (addendum 010); only Brandon's words lift it; no call is open. `sound_builder` gets other work.
@@ -605,7 +605,7 @@ none
 
 - The picture generator's row in `ASSETS.md` holds UNKNOWNs. The first review stop delivered names that in one line, with no question (`kit/06-ASSETS.md`, Terms of the tools).
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until the manager mails a commit that has the comparison pictures. Nothing is held.
-- Disk: 2,958 MB free on the lead's machine (MEASURED Dec 3, 6:14 PM MT), under `work.freeDiskGb`; the manager has it. Long renders and deciding runs go to helpers' machines.
+- Disk: 2709 MB free on the lead's machine (MEASURED Dec 3, 10:47 PM MT), under `work.freeDiskGb`; the manager has it. Long renders and deciding runs go to helpers' machines.
 - Seven quotes of Blender's licence page in `ASSETS.md` are STATED by the helper who read the page; the page refuses the lead's own fetches.
 - `npm run gate` has no check for the "Done when" lines of Phases 3 to 7; each is written when the tools and records it reads exist.
 - `npm run look -- --part` shows the whole view until the engine reads the part it is given.
@@ -653,17 +653,17 @@ Every agent goes here when it starts (AGENTS.md, Working rules). Each works on a
 
 | Agent | Started | Limit | Branch | Work | State |
 | --- | --- | --- | --- | --- | --- |
-| `engine_builder` | Dec 2, 2026, 6:08 PM MT | 11:48 PM MT, Dec 3 | `agent/core` | The fifth line on the curve's head `bd8a47d`; then `lookWithout` in a still's record | working; `bd8a47d`: four green, for batch 17; the mend `76855fa` in batch 16 |
+| `engine_builder` | Dec 2, 2026, 6:08 PM MT | 11:48 PM MT, Dec 3 | `agent/core` | The fifth line on `bd8a47d`; hands and tools out of the look sample's two stills; `lookWithout` | working; `bd8a47d`: four green, in batch 16 |
 | `walk_builder` | Dec 2, 2026, 9:07 PM MT | 11:48 PM MT, Dec 3 | `agent/walk` | Addendum 013: (5) the boat's edge, (7), the two waterless corners, the head low | working; `5e1458c`: check 55 green, in batch 16 |
-| `tools_builder` | Dec 2, 2026, 6:08 PM MT | 11:48 PM MT, Dec 3 | `agent/tools` | Batch 16, `agent/tools-batch16` `c87c385`: the five lines, their end about 11:00 PM MT | working; the gate: 18 of 19; the sheet's tool built |
+| `tools_builder` | Dec 2, 2026, 6:08 PM MT | 11:48 PM MT, Dec 3 | `agent/tools` | Batch 16, `agent/tools-batch16` `81e78ea`: the five lines, their end about 11:06 PM MT | working; the gate: 18 of 19; the sheet's tool built |
 | `sound_builder` | Dec 2, 2026, 11:54 PM MT | none | `agent/sound` | The one buyer of sound: row 1's 60 takes are bought | stopped: no call of any kind, none open; `73b0ca1` on `main` |
 | `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | 11:48 PM MT, Dec 3 | `agent/scenes-near` | The stubs' sixth run: the four on `ececbd23`; the left tree's straight ribs; the fork; the dome | working; the laying `e72f63a` green, in walk's `5e1458c` |
 | `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | 11:48 PM MT, Dec 3 | `agent/scenes-far` | The hall of roots: stained walls (take 20), the entry's pair, wet floor, thicker roots | working; `9ea4108` in batch 16; takes 17 to 19 working |
-| `hands_builder` | Dec 3, 2026, 2:35 AM MT | 11:48 PM MT, Dec 3 | `agent/hands`; bake `agent/hands-bake` | The four alone on `1c06317` (takes 27 to 29, blade take 19) | working; `cdf112e`: four green, in batch 16 |
-| `creatures_builder` | Dec 3, 2026, 2:35 AM MT | 11:32 PM MT, Dec 3 | `agent/creatures` | The alligator, one fault a take: tone, tail, flecks, toes; then `_FIELD`, `_TINT` | working; `c97b9585` (the new body): four green, in batch 16 |
+| `hands_builder` | Dec 3, 2026, 2:35 AM MT | 12:45 AM MT, Dec 4 | `agent/hands`; bake `agent/hands-bake` | The thumb's outer knuckle; the elbow, the rig in code; its four | working; `1c06317`: four green, for batch 17 |
+| `creatures_builder` | Dec 3, 2026, 2:35 AM MT | 11:32 PM MT, Dec 3 | `agent/creatures` | The alligator, one fault a take: toes with a web; then `_TINT`, `_FIELD` | working; `c97b9585`: four green, in batch 16; four takes not handed in |
 | `perform_builder` | Dec 3, 2026, 3:45 AM MT | 11:48 PM MT, Dec 3 | `agent/perform` | The boardwalk's stretch against the kit's lines on human motion: three moments; ring 1's faults | working; `d049e65` in batch 16; `01c744b` green, for batch 17 |
 | `look_builder` | Dec 3, 2026, 7:46 AM MT | 11:48 PM MT, Dec 3 | `agent/look` | Quality team: the head's stone; the hall's inside from `S07`, first light; the dome's sampler | working; `e8724659`: four green, in batch 16 |
-| `hero_builder` | Dec 3, 2026, 8:18 AM MT | 11:48 PM MT, Dec 3 | `agent/hero` | Quality team: v78, thick roots over the band's front; the wet runs as a trial | working; `ac3595ca` (v76): four green, in batch 16; v77 not run |
+| `hero_builder` | Dec 3, 2026, 8:18 AM MT | 11:48 PM MT, Dec 3 | `agent/hero` | Quality team: v79, the lids; the band's edges; the four on its last head | working; `ac3595ca` (v76): four green, in batch 16; v78 `140d1d59` not run |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts that import `bpy`; never merged into `main` (addendum 004, rule 13), read from the branch.
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`.
@@ -1306,6 +1306,13 @@ none
 - Dec 3, 2026, 10:39 PM MT: the manager's word of 9:34 PM MT is met: its label in the 9:24 PM MT entry (Calls by the manager) reads rows ESTIMATED, heights MEASURED.
 - Dec 3, 2026, 10:39 PM MT: fourteen pictures go with the status, each opened first (Latest pictures). Named from them: the hall's far end stacked bars, the head's face near black, the alligator's eye small, arm and tools hanging.
 - Dec 3, 2026, 10:42 PM MT: compaction, the hundred-and-twenty-eighth. The check of the approved pictures passed, 26 of 26. Two mail-log lines, the PROGRESS edit `cbe47d2` and the tick `f414c88` follow its summary under guard 127: made before it.
+- Dec 3, 2026, 10:47 PM MT: batch 16's head moved: `agent/tools-batch16` `81e78ea` = `c87c385` + `agent/core-grade` `bd8a47d` + `main` `f414c88` (laid by `tools_builder`). Its five lines run alone since 10:40 PM MT.
+- Dec 3, 2026, 10:47 PM MT: `bd8a47d`'s fifth line (the world's take, frames 0, 45, 90): green, 12 draws the same bytes (MEASURED by `engine_builder`, 10:38 to 10:45 PM MT).
+- Dec 3, 2026, 10:47 PM MT: `agent/hands` `1c06317` (the arm's takes 26 to 29, blade take 19): four green (MEASURED by `hands_builder`); for batch 17. Note n2130: the thumb's knuckle, the elbow; limit 12:45 AM MT, Dec 4.
+- Dec 3, 2026, 10:47 PM MT: note n2130 to `engine_builder`: the look sample's two stills draw no hands and no tools, the carried light stays (`kit/04-LOOK.md`, line 62); the take unchanged.
+- Dec 3, 2026, 10:47 PM MT: the causeway head's wet runs trial (`agent/hero-wet-runs` `18669fd9`): with and without read as one picture (STATED by `hero_builder`); nothing handed in. v78 (`agent/hero` `140d1d59`): not run.
+- Dec 3, 2026, 10:47 PM MT: the alligator's working takes, not handed in (`agent/creatures-bake`): the shoulder's tone `8af1721d`, the tail `12bd80bd`, moss flecks by red of COLOR_0 `cd496dc1`, webbed toes `eeb41a9d`.
+- Dec 3, 2026, 10:47 PM MT: the lead's disk, read on the manager's mail of 10:45 PM MT: 2709 MB free (MEASURED); over 2,000 MB, so nothing is removed.
 
 ## From planning (Dec 1, 2026)
 
