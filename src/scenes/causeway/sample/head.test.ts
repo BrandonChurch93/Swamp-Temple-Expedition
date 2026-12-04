@@ -6,18 +6,21 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { ROOT, sources } from '../../../../tests/scenes/checks.ts';
+import { cutToPaths, gatherConfigPaths, pathsForFolders } from '../../../build/page-cut.ts';
+import { readRawConfig } from '../../../core/config-facts.ts';
 import { areaOf } from '../../area.ts';
 import { UNIT } from '../system.ts';
-import { blenderFaults, dataFaults, modelFaults, placeFaults, readGlb, rowsOf, tierFaults, walkedGround, writeGlb, type Glb, type HeadData, type ModelLimits, type ModelRecord, type TierRecord } from './checks.ts';
-import { fullTier, headRecord, headTable, sampleHead, sampleHeadKeys, sampleHeadSolid, tierNames } from './head.ts';
-import { closeWorkingCamera, heightOfView, nearestOnPath } from './working-frame.ts';
+import { blenderFaults, dataFaults, grainFaults, mapSidesOf, modelFaults, placeFaults, readGlb, rowsOf, tierFaults, walkedGround, writeGlb, type Glb, type HeadData, type ModelLimits, type ModelRecord, type TierRecord } from './checks.ts';
+import { filesFaults, fullTier, headRecord, headTable, sampleHead, sampleHeadKeys, sampleHeadSolid, tierNames } from './head.ts';
+import { faceLooks, faceMiddle, headViewCandidate, headViewWords, squarest, standingPlaces } from './head-view.ts';
+import { closeWorkingCamera, heightOfView, nearestOnPath, sideThePathPasses } from './working-frame.ts';
 
 const HERE = resolve(__dirname);
 const BAKE = join(ROOT, 'pipeline', 'blender', UNIT, 'sample');
 const keys = sampleHeadKeys(sources);
 const TIERS = tierNames(sources);
 const FULL = fullTier(sources);
-const data = { ...JSON.parse(readFileSync(join(BAKE, 'head.json'), 'utf8')), modelFile: keys.file } as HeadData & { materials: { stone: string; roots: string; plant: string } };
+const data = { ...JSON.parse(readFileSync(join(BAKE, 'head.json'), 'utf8')), modelFile: keys.file } as HeadData & { materials: { stone: string; roots: string; plant: string }; attributes: { along: string } };
 const numberOf = (name: string): number => data.numbers[name].v as number;
 const heightOf = (name: string): number => (data.measured[name] as { v: number }).v;
 const HEIGHTS = ['bandTopZ', 'bandBottomZ', 'browEdgeZ', 'noseBaseZ', 'mouthZ', 'underLipZ'] as const;
@@ -113,6 +116,19 @@ describe('the sample causeway head: its model', () => {
     expect(has(faultsOf(bytes, { ...record, meshes: record.meshes.map((m) => ({ ...m, triangles: m.triangles + 1 })) }), /triangles, its record/)).toBe(true);
   });
 
+  it('holds its maps inside at the side its record says, and is told from a record of another side', () => {
+    const sides = mapSidesOf(readGlb(bytes));
+    expect(sides.length).toBe(2);
+    const said = headRecord(sources).mapSize;
+    for (const side of sides) expect(side).toEqual([said, said]);
+    expect(said).toBe(keys.mapSide[FULL]);
+    expect(has(faultsOf(bytes, { ...record, mapSize: said + 1 }), /px, its record says/)).toBe(true);
+    for (const t of TIERS) {
+      const r = headRecord(sources, t);
+      for (const side of mapSidesOf(readGlb(new Uint8Array(readFileSync(join(ROOT, r.file)))))) expect(side, t).toEqual([keys.mapSide[t], keys.mapSide[t]]);
+    }
+  });
+
   it('has its ferns: each clump at its foot on the skin, every leaf with a back, and is told from a copy without', () => {
     const { plant } = limits.materials;
     expect((record.plantFeet ?? []).length).toBeGreaterThan(0);
@@ -130,6 +146,27 @@ describe('the sample causeway head: its model', () => {
     expect(has(faultsOf(broken((g) => { g.json.accessors![primOf(g, plant).indices!].count = 3; })), /not every leaf of .* has a back/)).toBe(true);
     // a leaf needs no tangent and no normal map; its place, its normal, its unwrap and its colour it needs
     expect(has(faultsOf(broken((g) => { delete primOf(g, plant).attributes.COLOR_0; })), /has no COLOR_0/)).toBe(true);
+  });
+
+  it("tells the page which way the wood runs: a row a point on the roots at every tier, of length 1, in the skin; told from a copy without", () => {
+    const { roots } = limits.materials;
+    const row = data.attributes.along;
+    const [unit, off] = [numberOf('grainRowUnitTolerance'), numberOf('grainRowOffSkinMost')];
+    for (const t of TIERS) {
+      const b = new Uint8Array(readFileSync(join(ROOT, headRecord(sources, t).file)));
+      expect(grainFaults(b, roots, row, unit, off), t).toEqual([]);
+    }
+    const grain = (b: Uint8Array): string[] => grainFaults(b, roots, row, unit, off);
+    // the row gone, or under another name
+    expect(has(grain(broken((g) => { delete primOf(g, roots).attributes[row]; })), new RegExp(`has no ${row}`))).toBe(true);
+    expect(has(grain(broken((g) => { const a = primOf(g, roots).attributes; a[`${row}_2`] = a[row]; delete a[row]; })), new RegExp(`has no ${row}`))).toBe(true);
+    // rows of another length
+    expect(has(grain(broken((g) => changeRows(g, primOf(g, roots).attributes[row], (r) => r.map((v) => v * 2)))), /are not of length 1/)).toBe(true);
+    // rows that stand straight out of the skin: the normals handed in as the wood's run
+    expect(has(grain(broken((g) => { const a = primOf(g, roots).attributes; a[row] = a.NORMAL; })), /out of the skin in the mean/)).toBe(true);
+    // rows of another kind (the point colour, four parts a point), and a file with no roots
+    expect(has(grain(broken((g) => { const a = primOf(g, roots).attributes; a[row] = a.COLOR_0; })), /not three floats a point/)).toBe(true);
+    expect(has(grain(broken((g) => { g.json.materials!.find((m) => m.name === roots)!.name = 'some-other-bark'; })), /has no mesh of the material/)).toBe(true);
   });
 
   it('is told from a copy that is too large, too small, inside out, turned away or of one flat colour', () => {
@@ -218,6 +255,121 @@ describe('the sample causeway head: the camera of its close working frame', () =
     // a point between two points of a path is found, not only its ends
     expect(nearestOnPath([{ p: [0, 0, 0] }, { p: [0, 2, 10] }], 3, 5)).toEqual([0, 1, 5]);
   });
+
+  it("spares in the bake the side of the head that the layout's path passes: the far side is thinned first", () => {
+    const [spared] = data.numbers.thinAway.v as number[];
+    expect(sideThePathPasses(solid, area.path)).toBeCloseTo(spared, 9);
+    // a head the layout turned, or one that stood across the path, would be thinned on the walker's side: told
+    const half = sideThePathPasses({ centre: [0, 0, 0] }, [{ p: [0, 0, -1] }, { p: [0, 0, -2] }]);
+    expect(sideThePathPasses({ ...solid, turn_y_deg: (solid.turn_y_deg ?? 0) + half }, area.path)).not.toBeCloseTo(spared, 9);
+    const on = nearestOnPath(area.path, solid.centre[0], solid.centre[2]);
+    const across = { ...solid, centre: [2 * on[0] - solid.centre[0], solid.centre[1], 2 * on[2] - solid.centre[2]] };
+    expect(sideThePathPasses(across, [{ p: on }, { p: [on[0] + (solid.centre[2] - on[2]), on[1], on[2] + (on[0] - solid.centre[0])] }])).not.toBeCloseTo(spared, 9);
+    // the four sides, each in the block's own space; a path through the middle passes none
+    expect([[0, 1], [1, 0], [0, -1], [-1, 0]].map(([x, z]) => sideThePathPasses({ centre: [0, 0, 0] }, [{ p: [x, 0, z] }]) / half)).toEqual([0, 0.5, 1, 1.5]);
+    expect(sideThePathPasses({ centre: [0, 0, 0], turn_y_deg: half / 2 }, [{ p: [1, 0, 0] }])).toBeCloseTo(0, 9);
+    expect(() => sideThePathPasses({ centre: [1, 0, 1] }, [{ p: [1, 0, 1] }])).toThrow(/passes no side/);
+  });
+});
+
+describe('the sample causeway head: a candidate for the camera of its close view', () => {
+  const area = areaOf(sources, UNIT);
+  const still = (sources.config.formats as unknown as { sceneStill: { width: number; height: number } }).sceneStill;
+  const { eyeHeightM } = sources.config.walk as { eyeHeightM: number };
+  const step = numberOf('viewLatticeStepM');
+  const candidate = headViewCandidate(sources, still.width, still.height, step);
+  const places = standingPlaces(area, BODY, step);
+
+  it("follows the view's own words in the config: the one view of the unit whose look targets name the head's sheet, and its most distance", () => {
+    const views = sources.config.views as unknown as Record<string, { unit: string; camera: string; lookTargets?: string[]; tier?: string }>;
+    const words = headViewWords(sources);
+    expect(candidate.view).toBe(words.view);
+    expect(views[words.view].unit).toBe(UNIT);
+    expect(views[words.view].tier).toBe(FULL);
+    expect(views[words.view].camera).toContain(`no further than ${words.mostM} m`);
+    expect(views[words.view].camera).toContain('walk.eyeHeightM');
+    expect(candidate.mostM).toBe(words.mostM);
+    // told from a config whose view says nothing of a distance, or that has no such view
+    const without = (change: (v: { camera: string; lookTargets?: string[] }) => void) => {
+      const copy = JSON.parse(JSON.stringify(sources.config)) as typeof sources.config;
+      change((copy.views as unknown as Record<string, { camera: string; lookTargets?: string[] }>)[words.view]);
+      return () => headViewWords({ ...sources, config: copy });
+    };
+    expect(without((v) => { v.camera = 'somewhere near the head'; })).toThrow(/name no most distance/);
+    expect(without((v) => { v.lookTargets = []; })).toThrow(/0 views of the unit/);
+  });
+
+  it("stands at the walker's eye height on a thing of the layout his path runs over, his whole body on such ground, in front of the face and within the view's distance, looking at the middle of the face", () => {
+    const under = area.solids.find((s) => s.name === candidate.standsOn)!;
+    const size = under.size as number[];
+    expect(candidate.floorY).toBeCloseTo(under.centre[1] + size[1] / 2, 9);
+    expect(candidate.p[1]).toBeCloseTo(candidate.floorY + eyeHeightM, 9);
+    expect(Math.abs(candidate.p[0] - under.centre[0])).toBeLessThanOrEqual(size[0] / 2 + 1e-9);
+    expect(Math.abs(candidate.p[2] - under.centre[2])).toBeLessThanOrEqual(size[2] / 2 + 1e-9);
+    // his body's four sides lie on walked ground: inside the plans widened by nothing
+    const walked = walkedGround(area, 0);
+    expect(walked.some((b) => b.name === candidate.standsOn)).toBe(true);
+    for (const [dx, dz] of [[BODY / 2, 0], [-BODY / 2, 0], [0, BODY / 2], [0, -BODY / 2]]) {
+      const [x, z] = [candidate.p[0] + dx, candidate.p[2] + dz];
+      expect(walked.some((b) => x >= b.x[0] - 1e-9 && x <= b.x[1] + 1e-9 && z >= b.z[0] - 1e-9 && z <= b.z[1] + 1e-9)).toBe(true);
+    }
+    // the face: the middle of the block's own +z side, turned as the layout turns it
+    const face = faceMiddle(solid);
+    const size0 = solid.size as number[];
+    expect(Math.hypot(face[0] - solid.centre[0], face[2] - solid.centre[2])).toBeCloseTo(size0[2] / 2, 9);
+    expect(face[1]).toBe(solid.centre[1]);
+    expect(candidate.lookAt).toEqual(face);
+    const [lx, lz] = faceLooks(solid);
+    const [dx, dy, dz] = [candidate.p[0] - face[0], candidate.p[1] - face[1], candidate.p[2] - face[2]];
+    expect(dx * lx + dz * lz).toBeGreaterThan(0);
+    expect(candidate.distanceM).toBeCloseTo(Math.hypot(dx, dy, dz), 9);
+    expect(candidate.distanceM).toBeLessThanOrEqual(candidate.mostM);
+    expect(candidate.offFrontDeg).toBeCloseTo((Math.atan2(Math.abs(dx * lz - dz * lx), dx * lx + dz * lz) * 180) / Math.PI, 9);
+    expect(candidate.upDeg).toBeCloseTo((Math.asin(-dy / candidate.distanceM) * 180) / Math.PI, 9);
+    expect(candidate.vfovDeg).toBeCloseTo(heightOfView((sources.config.formats as { captureFovDegrees: number }).captureFovDegrees, still.width, still.height), 9);
+  });
+
+  it('is the squarest of them: no place where the walker can stand within that distance looks at the face more squarely', () => {
+    expect(places.length).toBeGreaterThan(0);
+    const face = faceMiddle(solid);
+    const [lx, lz] = faceLooks(solid);
+    let within = 0;
+    for (const place of places) {
+      const [dx, dy, dz] = [place.x - face[0], place.floorY + eyeHeightM - face[1], place.z - face[2]];
+      const ahead = dx * lx + dz * lz;
+      if (!(ahead > 0) || Math.hypot(dx, dy, dz) > candidate.mostM) continue;
+      within += 1;
+      expect((Math.atan2(Math.abs(dx * lz - dz * lx), ahead) * 180) / Math.PI).toBeGreaterThanOrEqual(candidate.offFrontDeg - 1e-9);
+    }
+    expect(within).toBeGreaterThan(1);
+    // no place on the head's own block, its plinth or the platform it stands on: the path runs over none of them
+    for (const place of places) expect(Math.hypot(place.x - solid.centre[0], place.z - solid.centre[2])).toBeGreaterThan((solid.size as number[])[0] / 2);
+  });
+
+  it('follows the layout and the config: another turn of the head, another eye height, a shorter reach, another candidate; out of reach, none', () => {
+    const at = (s: typeof solid, eye = eyeHeightM, most = candidate.mostM) => squarest(places, s, eye, most);
+    const same = at(solid)!;
+    expect([same.x, same.floorY + eyeHeightM, same.z]).toEqual(candidate.p);
+    // the head turned half round looks away from every place that was in front of it
+    const half = sideThePathPasses({ centre: [0, 0, 0] }, [{ p: [0, 0, -1] }, { p: [0, 0, -2] }]);
+    const turnedHead = at({ ...solid, turn_y_deg: (solid.turn_y_deg ?? 0) + half });
+    expect(turnedHead === undefined || turnedHead.x !== same.x || turnedHead.z !== same.z).toBe(true);
+    // the eye higher or lower: another distance to the same face
+    expect(at(solid, eyeHeightM + 0.1)!.distanceM).not.toBeCloseTo(same.distanceM, 6);
+    // a shorter reach than the nearest place: none; a reach just under the candidate's: a less square place
+    const nearest = Math.min(...places.map((p) => Math.hypot(p.x - faceMiddle(solid)[0], p.floorY + eyeHeightM - faceMiddle(solid)[1], p.z - faceMiddle(solid)[2])));
+    expect(at(solid, eyeHeightM, nearest / 2)).toBeUndefined();
+    const shorter = at(solid, eyeHeightM, same.distanceM - 1e-6);
+    expect(shorter === undefined || shorter.offFrontDeg > same.offFrontDeg).toBe(true);
+    // a head set square before a place: the angle is 0 there
+    const before = places[0];
+    const square = squarest([before], { ...solid, centre: [before.x, before.floorY + eyeHeightM, before.z - 2], turn_y_deg: 0 }, eyeHeightM, 5)!;
+    expect(square.offFrontDeg).toBeCloseTo(0, 9);
+    expect(square.distanceM).toBeCloseTo(2 - (solid.size as number[])[2] / 2, 9);
+    expect(() => standingPlaces(area, BODY, 0)).toThrow(/step above zero/);
+    // an area whose path runs over nothing has no standing place
+    expect(standingPlaces({ ...area, path: area.path.map((q) => ({ ...q, p: [q.p[0], q.p[1] + 50, q.p[2]] })) }, BODY, step)).toEqual([]);
+  });
 });
 
 describe('the sample causeway head: its place', () => {
@@ -284,16 +436,45 @@ describe('the sample causeway head: a file for each tier', () => {
     }
   });
 
-  it('hands in the tier\'s file at the same place, the heaviest where no tier is named, and stops on a name that is no tier', () => {
+  it('hands in the file of every tier where no tier is named, the tier\'s file alone where one is, at the same place, and stops on a name that is no tier', () => {
     const whole = sampleHead(sources);
     expect(whole.file).toBe(headRecord(sources, FULL).file);
+    // the list the drawer reads (src/core/draw.ts, `BuiltModel.files`): every tier of the config, each with its own file of the table
+    expect(Object.keys(whole.files ?? {}).sort()).toEqual([...TIERS].sort());
     for (const t of TIERS) {
+      expect(whole.files?.[t], t).toBe(headRecord(sources, t).file);
       const thing = sampleHead(sources, t);
       expect(thing.file).toBe(headRecord(sources, t).file);
-      expect({ ...thing, file: whole.file }).toEqual(whole);
+      expect(thing.files, t).toBeUndefined();
+      expect({ ...thing, file: whole.file, files: whole.files }).toEqual(whole);
     }
+    expect(filesFaults(whole, sources)).toEqual([]);
+    // broken copies: a tier left out, a tier under another tier's file, a name that is no tier, no list at all
+    const { [TIERS[0]]: _gone, ...fewer } = whole.files ?? {};
+    expect(has(filesFaults({ ...whole, files: fewer }, sources), /names no file for the tier/)).toBe(true);
+    expect(has(filesFaults({ ...whole, files: { ...whole.files, [TIERS[0]]: headRecord(sources, FULL).file } }, sources), /not the file the table has/)).toBe(TIERS[0] !== FULL);
+    expect(has(filesFaults({ ...whole, files: { ...whole.files, 'no-such-tier': whole.file } }, sources), /is no tier of the config/)).toBe(true);
+    expect(has(filesFaults({ ...whole, files: undefined }, sources), /hands in no list of files by tier/)).toBe(true);
     expect(new Set(TIERS.map((t) => sampleHead(sources, t).file)).size).toBe(TIERS.length);
     expect(() => sampleHead(sources, 'no-such-tier')).toThrow(/not a tier of the config/);
+  });
+});
+
+describe('the sample causeway head: in the page', () => {
+  it('names the tiers as the whole config has them', () => {
+    const whole = (sources.config as unknown as { tiers: Record<string, unknown> }).tiers;
+    expect([...TIERS].sort()).toEqual(Object.keys(whole).filter((name) => typeof whole[name] === 'object' && whole[name] !== null).sort());
+  });
+
+  it('is the same thing from the cut of the config that the page carries as from the whole config, at every tier', async () => {
+    const paths = pathsForFolders(await gatherConfigPaths(ROOT));
+    const page = { ...sources, config: cutToPaths(readRawConfig(ROOT), paths) } as unknown as typeof sources;
+    expect((page.config as unknown as { tiers?: unknown }).tiers, 'the page carries the tiers of the config now: this test may read them').toBeUndefined();
+    expect(sampleHead(page)).toEqual(sampleHead(sources));
+    for (const t of TIERS) expect(sampleHead(page, t), t).toEqual(sampleHead(sources, t));
+    const { sceneStill } = sources.config.formats;
+    const [W, H] = [sceneStill.width ?? 0, sceneStill.height ?? 0];
+    expect(closeWorkingCamera(page, W, H)).toEqual(closeWorkingCamera(sources, W, H));
   });
 });
 

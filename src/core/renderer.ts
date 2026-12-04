@@ -4,6 +4,7 @@
 // Nothing here reads a clock: the time of a frame is handed in.
 import * as THREE from 'three';
 import type { Sample } from './sampler.ts';
+import { seenThroughOrder, solidOrder } from './draw-order.ts';
 
 /**
  * The height of the view in degrees, for a view `widthDegrees` wide in a picture `aspect` times as wide as it
@@ -305,6 +306,9 @@ export class FrameRenderer {
 
     this.renderer = new THREE.WebGLRenderer({ canvas, context: gl, antialias: false, alpha: false, preserveDrawingBuffer: true });
     this.renderer.setPixelRatio(1);
+    // The shapes of a frame are drawn in an order that the list gives, not the moment a file was read (./draw-order.ts).
+    this.renderer.setOpaqueSort(solidOrder);
+    this.renderer.setTransparentSort(seenThroughOrder);
     this.renderer.autoClear = false;
     this.renderer.toneMapping = THREE.NoToneMapping;
     this.renderer.outputColorSpace = THREE.LinearSRGBColorSpace;

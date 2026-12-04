@@ -12,7 +12,7 @@ import type { SampleContext } from '../../src/core/renderer.ts';
 import { configPaths } from '../../src/world/config-paths.ts';
 import { areaAt, areasOf, makeLook, sheetsOfThePage, unitTablesOf } from '../../src/world/index.ts';
 import { readLook } from '../../src/world/look.ts';
-import { TONE_ATTRIBUTE, surfaceMaterial, surfaceNames, toneOf } from '../../src/world/surfaces.ts';
+import { ALONG_ATTRIBUTE, TONE_ATTRIBUTE, grainFrom, lichenLift, surfaceMaterial, surfaceNames, toneOf } from '../../src/world/surfaces.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const config = readRawConfig(root) as unknown as Record<string, unknown> & { seed: number; look: { file: string; lightGroups: string[] }; world: { layout: { path: string } } };
@@ -211,6 +211,42 @@ describe('the tone of a built shape', () => {
     // The name on the page is the file's `_TONE` in small letters, as the reader of the file hands it on.
     expect(TONE_ATTRIBUTE).toBe('_TONE'.toLowerCase());
   });
+
+  it('lays the grain along the maker\'s own direction where a mesh has it, turned with the model as it is placed, and a mesh without it keeps its tangents, letter for letter', () => {
+    const hook = makeLook(facts);
+    const name = surfaceNames(look)[0];
+    const own = new THREE.MeshStandardMaterial({ name });
+    const box = () => {
+      const shape = new THREE.BoxGeometry(1, 1, 1);
+      shape.setAttribute('tangent', new THREE.BufferAttribute(new Float32Array(shape.getAttribute('position').count * 4).fill(1), 4));
+      return shape;
+    };
+    const directed = box();
+    directed.setAttribute(ALONG_ATTRIBUTE, new THREE.BufferAttribute(new Float32Array(directed.getAttribute('position').count * 3).fill(1), 3));
+    const withAlong = new THREE.Mesh(directed, own);
+    const without = new THREE.Mesh(box(), own);
+    hook.dressModel(null, new THREE.Group().add(withAlong, without));
+    const a = withAlong.material as THREE.MeshStandardMaterial;
+    const b = without.material as THREE.MeshStandardMaterial;
+    expect(a).not.toBe(b);
+    expect(a.customProgramCacheKey()).not.toBe(b.customProgramCacheKey());
+    const [sa, sb] = [compiled(a), compiled(b)];
+    // The file's own direction reaches the pixel, in the world's space; the tangents of the unwrap are not asked for the grain.
+    expect(sa.vertexShader).toContain(`attribute vec3 ${ALONG_ATTRIBUTE};`);
+    expect(sa.vertexShader.match(new RegExp(`vLookGrain = normalize\\(mat3\\(modelMatrix\\) \\* ${ALONG_ATTRIBUTE}\\);`, 'g'))).toHaveLength(1);
+    expect(sa.vertexShader.match(/vLookGrain = /g)).toHaveLength(1);
+    expect(sa.vertexShader).not.toContain('tangent.xyz');
+    // The pixel's side is the same text: only where the grain comes from differs.
+    expect(sa.fragmentShader).toBe(sb.fragmentShader);
+    // The mesh without it: its tangents, as before.
+    expect(sb.vertexShader).not.toContain(ALONG_ATTRIBUTE);
+    expect(sb.vertexShader).toBe(compiled(surfaceMaterial(name, look, { seed: config.seed, waterY: 0, pass }, 'tangent', own)).vertexShader);
+    // The order: the maker's direction, then the tangents, then up; and the name is the file's `_ALONG` in small letters.
+    expect(grainFrom((n) => n === ALONG_ATTRIBUTE || n === 'tangent')).toBe('along');
+    expect(grainFrom((n) => n === 'tangent')).toBe('tangent');
+    expect(grainFrom(() => false)).toBe('up');
+    expect(ALONG_ATTRIBUTE).toBe('_ALONG'.toLowerCase());
+  });
 });
 
 describe('the masks of a surface', () => {
@@ -267,6 +303,42 @@ describe('the masks of a surface', () => {
     expect(shader.fragmentShader).toMatch(/float sfGather = uSfCluster\.y \* \(2\.0 \* sfFbm\(sfP \/ uSfCluster\.x \+ [0-9.]+\) - [0-9.]+\);/);
     // The specks' own field is moved by it, and the pale tone far off goes with the same field.
     expect(shader.fragmentShader).toMatch(/sfLichen = mix\(smoothstep\([0-9.]+, [0-9.]+, sfFbm\(sfP \/ uSfPatch\.z \+ [0-9.]+\) \+ sfGather\), uSfLichen\.w \* clamp\([^;]*sfGather[^;]*\), smoothstep/);
+  });
+
+  it('give a surface its own size of fleck and its own more of lichen, and more of it on a face that looks up, by the look file\'s numbers', () => {
+    const made = (name: string | null) => {
+      const s = { uniforms: {} as Record<string, { value: THREE.Vector4 }>, vertexShader: THREE.ShaderLib.standard.vertexShader, fragmentShader: THREE.ShaderLib.standard.fragmentShader };
+      surfaceMaterial(name, look, { seed: config.seed, waterY: 0, pass }, 'up').onBeforeCompile(s as never, null as never);
+      return s;
+    };
+    const names = surfaceNames(look);
+    for (const name of names) {
+      const n = look.surfaces.byName[name];
+      const s = made(name);
+      expect(s.uniforms.uSfPatch.value.z).toBe(look.surfaces.lichenM * n.lichenSizeTimes);
+      const own = s.uniforms.uSfLichenOwn.value as unknown as THREE.Vector2;
+      expect([own.x, own.y]).toEqual([n.lichenMore, look.surfaces.lichenUp]);
+      expect(n.lichenSizeTimes).toBeGreaterThan(0);
+    }
+    // At least one surface has flecks of its own size and one its own more, or the two numbers would guard nothing.
+    expect(names.some((name) => look.surfaces.byName[name].lichenSizeTimes !== 1)).toBe(true);
+    expect(names.some((name) => look.surfaces.byName[name].lichenMore !== 0)).toBe(true);
+    expect(look.surfaces.lichenUp).toBeGreaterThan(0);
+    // A grey stand-in has no surface: the look's one size, and nothing more of its own.
+    const grey = made(null);
+    expect(grey.uniforms.uSfPatch.value.z).toBe(look.surfaces.lichenM);
+    expect((grey.uniforms.uSfLichenOwn.value as unknown as THREE.Vector2).x).toBe(0);
+    // The line stands once, after the gathering field and before the flecks are cut from it.
+    const body = shader.fragmentShader;
+    const line = 'sfGather += uSfLichenOwn.x + uSfLichenOwn.y * max(sfN.y, 0.0);';
+    expect(body.split(line)).toHaveLength(2);
+    expect(body.indexOf(line)).toBeGreaterThan(body.indexOf('float sfGather ='));
+    expect(body.indexOf(line)).toBeLessThan(body.indexOf('float sfLichen ='));
+    // The same line by numbers: a flat top takes the whole of the look's more, a wall none, a face that looks down none.
+    expect(lichenLift(0.1, 0.2, 1)).toBeCloseTo(0.3, 12);
+    expect(lichenLift(0.1, 0.2, 0)).toBeCloseTo(0.1, 12);
+    expect(lichenLift(0.1, 0.2, -1)).toBeCloseTo(0.1, 12);
+    expect(lichenLift(0, 0.2, 0.5)).toBeCloseTo(0.1, 12);
   });
 
   it('multiply a colour sheet of the maker by the tint the look file gives the surface, and by nothing else', () => {

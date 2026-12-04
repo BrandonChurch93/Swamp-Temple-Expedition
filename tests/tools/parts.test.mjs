@@ -2,8 +2,8 @@
 // of `npm run parts`. They run on a made-up repo held in memory; the last ones read the real one.
 import { describe, it, expect } from 'vitest';
 import { readConfig } from '../../tools/lib/config.mjs';
-import { builtState, folderOfUnit, gatherParts, headingsOf, partsFileFaults, partsSettings, registerText, standInState, statesOf } from '../../tools/lib/parts-core.mjs';
-import { readParts, repoOnDisk, trackedFiles } from '../../tools/lib/parts-run.mjs';
+import { ADDENDA, builtState, folderOfUnit, gatherParts, headingsOf, layoutSaysOf, partsFileFaults, partsSettings, registerText, ruleText, sourceFolder, standInState, statesOf } from '../../tools/lib/parts-core.mjs';
+import { commitBehindHead, commitWithin, readParts, repoOnDisk, trackedFiles } from '../../tools/lib/parts-run.mjs';
 
 const config = readConfig();
 const settings = partsSettings(config);
@@ -28,6 +28,7 @@ function repo(lists, more = {}) {
   for (const [path, text] of Object.entries(more)) { if (text === null) delete files[path]; else files[path] = text; }
   const under = (path) => Object.keys(files).filter((f) => f.startsWith(`${path}/`));
   return {
+    all: () => Object.keys(files),
     exists: (path) => path in files,
     isFolder: (path) => under(path).length > 0,
     read: (path) => (path in files ? files[path] : null),
@@ -46,6 +47,17 @@ describe('the format of a folder\'s list of parts', () => {
   it('names a state the kit does not have', () => {
     const faults = faultsOfFile({ unit: sceneUnit, parts: [row(sceneUnit, 'a.floor', { state: 'done' })] });
     expect(faults.join('\n')).toMatch(/part 1 \(a\.floor\): its state "done" is not a state of the kit/);
+  });
+
+  // Addendum 014, rule 6: a mark stands beside a row's state and is no state; a row that carries one does not fail for it.
+  it('takes the mark of the stop\'s frames beside any state, counts the row in its state, and takes neither mark as a state', () => {
+    const mark = settings.marks[0];
+    expect(faultsOfFile({ unit: sceneUnit, parts: [row(sceneUnit, 'a.floor', { mark }), row(sceneUnit, 'a.wall', { mark: null })] })).toEqual([]);
+    const got = gather({ [sceneUnit]: [row(sceneUnit, 'a.floor', { mark }), row(sceneUnit, 'a.wall')] });
+    expect(got.faults).toEqual([]);
+    expect(got.register.units[sceneUnit].parts.map((part) => [part.state, part.mark])).toEqual([[standIn, mark], [standIn, null]]);
+    expect(got.register.counts).toEqual({ [standIn]: 2, [built]: 0, [fallback]: 0, [settings.endedMark]: 0 });
+    for (const word of [mark, settings.endedMark]) expect(faultsOfFile({ unit: sceneUnit, parts: [row(sceneUnit, 'a.floor', { state: word })] }).join('\n')).toMatch(/is not a state of the kit/);
   });
 
   it('does not let a row read as built over a part that is a stand-in or staging in code (addendum 005, rules 54 and 55)', () => {
@@ -123,7 +135,7 @@ describe('npm run parts: the gathering', () => {
     expect(floor).toMatchObject({ id: 'a.floor', unit: sceneUnit, state: standIn, madeOf: { by: plain }, standInSha256: null });
     expect(floor.files).toEqual([{ path: drawOf(sceneUnit), sha256: `sha-of:// the drawing of ${sceneUnit}` }]);
     expect(got.register.units[settings.handsUnit].parts[0].usedBy).toEqual([sceneUnit]);
-    expect(got.register.counts).toEqual({ [standIn]: 3, [built]: 0, [fallback]: 0 });
+    expect(got.register.counts).toEqual({ [standIn]: 3, [built]: 0, [fallback]: 0, [settings.endedMark]: 0 });
     expect(got.register.states).toEqual(statesOf(settings));
     expect(standInState(settings)).toBe(standIn);
     expect(JSON.parse(registerText(got.register))).toEqual(got.register);
@@ -207,6 +219,209 @@ describe('npm run parts: the gathering', () => {
     delete broken.tools.parts.file;
     broken.tools.parts.madeBy = {};
     expect(() => partsSettings(broken)).toThrow(/tools\.parts\.madeBy.*tools\.parts\.file|tools\.parts\.file.*tools\.parts\.madeBy/);
+  });
+});
+
+// Addendum 012, rule 7: a part that an addendum ends keeps its row, as it last stood, with the mark and the three.
+describe('a part that an addendum ends (addendum 012, rule 7)', () => {
+  const ended = settings.endedMark;
+  const commit = 'abc1234';
+  const addendum = '012-an-ended-part.md';
+  const rules = ['# Addendum 012', '', 'Rule 6. A view. It names "the a.floor".', '', 'Rule 7. A part that an addendum ends.', '', '- This rule ends the rows whose names begin "the a.web".', '', '## What is whose', '', 'A heading ends the rule: "the a.wall".'].join('\n');
+  const three = { addendum, rule: 7, commit };
+  const web = (more = {}) => row(sceneUnit, 'a.web', { mark: ended, ended: three, ...more });
+  const view = Object.keys(settings.views).find((id) => settings.views[id] === sceneUnit);
+  const record = (made, parts, more = {}) => JSON.stringify({ made, view: { id: view, ofState: true }, drawn: { standIn: false }, standIns: parts === null ? undefined : parts.map((part) => ({ part, unit: sceneUnit, pieces: 1 })), ...more });
+  // What stands beside the lists where the mark stands: the layout with the unit's area and no solid of the web's name, and a kept record of a still of a view of the unit, without the web.
+  const [keptFolder] = settings.keptFolders;
+  const kept = `${keptFolder}/keep/still.json`;
+  const area = settings.areas[sceneUnit];
+  const box = (name, centre, size, more = {}) => ({ name, kind: 'prop', shape: 'box', centre, size, turn_y_deg: 0, ...more });
+  const layoutOf = (solids, more = []) => JSON.stringify({ areas: [{ id: area, solids }, ...more] });
+  const beside = () => ({ [settings.layout]: layoutOf([box('Floor', [0, -0.1, 0], [4, 0.2, 4])]), [kept]: record('2026-12-03T12:00:00.000Z', ['a.floor']) });
+  /** The made-up repo with git's answers: every file is tracked, and `behind` are the commits that lie behind the head. */
+  const withGit = (lists, more = {}, { behind = [commit], tracked = true, git = true } = {}) => {
+    const plain = repo(lists, { [`${ADDENDA}/${addendum}`]: rules, ...more });
+    if (!git) return plain;
+    return { ...plain, trackedUnder: (folder) => (tracked ? plain.all().filter((f) => f.startsWith(`${folder}/`)) : null), behindHead: (c) => behind.includes(c), within: (c, of) => (of === 'unknown0' ? null : of.startsWith('with')) };
+  };
+  // The register as it last stood: the web and the floor, both stand-ins, the drawing as it then was.
+  const before = () => gather({ [sceneUnit]: [row(sceneUnit, 'a.floor'), row(sceneUnit, 'a.web')] }).register;
+  const after = (webRow = web(), more = {}, git = {}) => gatherParts({ settings, repo: withGit({ [sceneUnit]: [row(sceneUnit, 'a.floor'), webRow] }, { [drawOf(sceneUnit)]: '// the drawing, without the web', ...beside(), ...more }, git), before: before() });
+
+  it('asks a row with the mark for the three and no more, and a row with the three for the mark', () => {
+    expect(faultsOfFile({ unit: sceneUnit, parts: [web()] })).toEqual([]);
+    for (const broken of [undefined, { addendum, rule: 7 }, { addendum, commit }, { rule: 7, commit }, { addendum: `kit/${addendum}`, rule: 7, commit }, { addendum, rule: '7', commit }, { addendum, rule: 0, commit }, { addendum, rule: 7, commit: 'main' }, { ...three, why: 'no place for it' }]) {
+      expect(faultsOfFile({ unit: sceneUnit, parts: [web({ ended: broken })] }).join('\n')).toMatch(/does not give the three, and no more/);
+    }
+    expect(faultsOfFile({ unit: sceneUnit, parts: [row(sceneUnit, 'a.web', { ended: three })] }).join('\n')).toMatch(new RegExp(`has \`ended\` and does not carry the mark \`${ended}\``));
+    expect(faultsOfFile({ unit: sceneUnit, parts: [row(sceneUnit, 'a.web', { mark: settings.marks[0], ended: three })] }).join('\n')).toMatch(/does not carry the mark/);
+  });
+
+  it('keeps the row as the register last had it, with the mark and the three, and counts it apart', () => {
+    const was = before().units[sceneUnit].parts.find((r) => r.id === 'a.web');
+    // The drawing has changed since, and a file of the row may be gone: the row's files are not read again.
+    const got = after(web({ madeOf: { by: plain, files: ['src/gone.ts'] } }));
+    expect(got.faults).toEqual([]);
+    const rows = got.register.units[sceneUnit].parts;
+    expect(rows.find((r) => r.id === 'a.web')).toEqual({ ...was, mark: ended, ended: three });
+    expect(rows.find((r) => r.id === 'a.web').files).toEqual([{ path: drawOf(sceneUnit), sha256: `sha-of:// the drawing of ${sceneUnit}` }]);
+    expect(rows.find((r) => r.id === 'a.floor').files[0].sha256).toBe('sha-of:// the drawing, without the web');
+    expect(rows.find((r) => r.id === 'a.floor').ended).toBeUndefined();
+    expect(got.register.counts).toEqual({ [standIn]: 1, [built]: 0, [fallback]: 0, [ended]: 1 });
+    expect(got.register.row.ended).toContain(ended);
+    // Written again on top of itself, the register reads the same: the hashes froze at the last writing before the mark.
+    const again = gatherParts({ settings, repo: withGit({ [sceneUnit]: [row(sceneUnit, 'a.floor'), web()] }, { [drawOf(sceneUnit)]: '// the drawing, without the web' }), before: got.register });
+    expect(registerText(again.register)).toBe(registerText(got.register));
+  });
+
+  it('fails on an ended row that never stood in the register, and on one that is not as it last stood', () => {
+    const never = gatherParts({ settings, repo: withGit({ [sceneUnit]: [row(sceneUnit, 'a.floor'), web()] }), before: null });
+    expect(never.faults.join('\n')).toMatch(new RegExp(`part \\(a\\.web\\): it carries the mark \`${ended}\` and never stood in the register`));
+    expect(after(web({ name: 'the a.web of the test, renamed' })).faults.join('\n')).toMatch(/its name is not as the register last had it/);
+    expect(after(web({ madeOf: { by: staging, files: [drawOf(sceneUnit)] } })).faults.join('\n')).toMatch(/its madeOf\.by is not as the register last had it/);
+    expect(after(web({ method: 'Hero things', name: 'the a.web' })).faults.join('\n')).toMatch(/its name, method are not as the register last had them/);
+  });
+
+  it('lets the mark stand only when the addendum lies in the kit and ends the part by name under the rule named', () => {
+    expect(after().faults).toEqual([]);
+    expect(after(web(), { [`${ADDENDA}/${addendum}`]: null }).faults.join('\n')).toMatch(new RegExp(`the addendum it names, ${ADDENDA}/${addendum}, is not there`));
+    expect(after(web({ ended: { ...three, rule: 9 } })).faults.join('\n')).toMatch(/has no rule 9/);
+    // Rule 6 quotes another name, and so does the text under the next heading: neither ends the web.
+    expect(after(web({ ended: { ...three, rule: 6 } })).faults.join('\n')).toMatch(/rule 6 of .* holds no name in double quotes that the name of this part is or begins with/);
+    expect(after(web(), { [`${ADDENDA}/${addendum}`]: rules.replace('"the a.web"', 'the a.web').replace('"the a.wall"', '"the a.web"') }).faults.join('\n')).toMatch(/does not end it by name/);
+    expect(ruleText(rules, 7)).toBe('Rule 7. A part that an addendum ends.\n\n- This rule ends the rows whose names begin "the a.web".\n');
+    expect(ruleText(rules, 70)).toBeNull();
+  });
+
+  it('lets the mark stand only when its commit is one git knows and lies behind the head', () => {
+    expect(after(web(), {}, { behind: [] }).faults.join('\n')).toMatch(/the commit abc1234 is not one git knows that lies behind the head of the tree/);
+    const silent = after(web(), {}, { git: false }).faults.join('\n');
+    expect(silent).toMatch(/git gave no answer on the commit abc1234/);
+    expect(silent).toMatch(new RegExp(`git gave no answer on the files it tracks under ${sourceFolder(settings)}`));
+    expect(after(web(), {}, { tracked: false }).faults.join('\n')).toMatch(/git gave no answer on the files it tracks/);
+  });
+
+  it('fails where the id of the ended part still stands in a tracked file of the source that is not its folder\'s list', () => {
+    const drawing = { [drawOf(sceneUnit)]: "// the drawing\nthings.push({ part: 'a.web' });" };
+    expect(after(web(), drawing).faults.join('\n')).toMatch(new RegExp(`its id still stands in 1 file\\(s\\) under ${sourceFolder(settings)}, the first: ${drawOf(sceneUnit)}`));
+    // Its own list holds the id, and so may a file outside the source.
+    expect(after(web(), { 'kit/PROGRESS.md': 'the row a.web is ended' }).faults).toEqual([]);
+  });
+
+  it('reads the newest kept record of a still of a view of the unit that lists its stand-ins: fails where the part is among them, and where no such record is kept', () => {
+    // UNKNOWN does not let the mark stand (the lead's ruling of Dec 3, 2026, 7:16 PM MT): the fault names the record that is missing.
+    const none = after(web(), { [kept]: null });
+    expect(none.faults).toHaveLength(1);
+    expect(none.faults[0]).toMatch(new RegExp(`part \\(a\\.web\\): the mark \`${ended}\` does not stand: a record is missing: no kept record lists the stand-ins of \`${sceneUnit}\`, so whether the standins view flags a pixel of the part is UNKNOWN\\..* a still of a view of the unit \\(.*${view.replace('.', '\\.')}.*\\) whose view\\.ofState is true, or a still of the world at the preset ${sceneUnit} with no tick asked for \\(npm run still -- --scene world --preset ${sceneUnit}\\)`));
+    expect(none.ended).toEqual({ rows: 1, lines: [] });
+    const old = { [kept]: null, [`${keptFolder}/keep/old.json`]: record('2026-12-03T10:00:00.000Z', ['a.floor', 'a.web']) };
+    expect(after(web(), old).faults.join('\n')).toMatch(/the newest kept record that lists the stand-ins of .* \(.*old\.json, a still of the view .*, drawn in the state the view names\) holds the part among the stand-ins of the list it was drawn from/);
+    const newer = { ...old, [`${keptFolder}/keep/new.json`]: record('2026-12-03T19:00:00.000Z', ['a.floor']) };
+    const clean = after(web(), newer);
+    expect(clean.faults).toEqual([]);
+    expect(clean.ended).toEqual({ rows: 1, lines: [{ id: 'a.web', says: expect.stringMatching(/the record read: .*new\.json, a still of the view .*, drawn in the state the view names, made 2026-12-03T19:00:00\.000Z: it holds 1 stand-ins and the part is not among them; the record names no commit it was drawn at$/) }] });
+    // The record of npm run keep holds the still's record as `madeWith.record`: it is read as the still's own.
+    const byKeep = (parts) => ({ [kept]: null, [`${keptFolder}/keep/still.png.record.json`]: JSON.stringify({ made: '2026-12-03T22:00:00.000Z', kept: `${keptFolder}/keep/still.png`, madeWith: { file: 'still.json', record: JSON.parse(record('2026-12-03T19:00:00.000Z', parts)) } }) });
+    expect(after(web(), byKeep(['a.floor'])).faults).toEqual([]);
+    expect(after(web(), byKeep(['a.web'])).faults.join('\n')).toMatch(/still\.png\.record\.json, a still of the view .*\) holds the part among the stand-ins/);
+    // A record that lists no stand-ins, one of another unit's view, a working still (the lead's ruling of 7:19 PM MT: only a
+    // record whose view.ofState is true is taken) and one that is no record of a still say nothing: the record is missing.
+    const says = { [`${keptFolder}/keep/mute.json`]: record('2026-12-03T20:00:00.000Z', null), [`${keptFolder}/keep/other.json`]: record('2026-12-03T21:00:00.000Z', ['a.floor'], { view: { id: 'no.view', ofState: true } }), [`${keptFolder}/keep/working.json`]: record('2026-12-03T21:30:00.000Z', ['a.floor'], { view: { id: view, tick: 100, tickAsked: 100, ofState: false } }), [`${keptFolder}/keep/unsaid.json`]: record('2026-12-03T21:40:00.000Z', ['a.floor'], { view: { id: view } }), [`${keptFolder}/keep/list.json`]: '[1, 2]' };
+    expect(after(web(), { ...says, [kept]: null }).faults.join('\n')).toMatch(/a record is missing/);
+    // None of them hides an older record that does say, and a newer working still that holds the part does not fail the mark.
+    expect(after(web(), says).faults).toEqual([]);
+    expect(after(web(), { [`${keptFolder}/keep/working.json`]: record('2026-12-03T21:30:00.000Z', ['a.web'], { view: { id: view, tick: 100, tickAsked: 100, ofState: false } }) }).faults).toEqual([]);
+  });
+
+  it('takes a kept still of the world at the unit\'s own preset as well, says which of the two kinds it read, and holds the record to the commit that ends the part', () => {
+    // The lead's ruling of Dec 3, 2026, 7:22 PM MT: such a record holds the list of the whole world that the standins view flags from.
+    const atPreset = (made, parts, drawn = {}, more = {}) => JSON.stringify({ made, drawn: { kind: 'frame', index: 0, tick: 0, scene: 'world', preset: sceneUnit, ...drawn }, standIns: parts.map((part) => ({ part, unit: sceneUnit, pieces: 1 })), ...more });
+    const world = `${keptFolder}/keep/world.json`;
+    const alone = (text) => after(web(), { [kept]: null, [world]: text });
+    const clean = alone(atPreset('2026-12-03T19:00:00.000Z', ['a.floor']));
+    expect(clean.faults).toEqual([]);
+    expect(clean.ended.lines[0].says).toMatch(new RegExp(`the record read: ${world}, a still of the world at the preset ${sceneUnit}, no tick asked for, made 2026-12-03T19:00:00\\.000Z: it holds 1 stand-ins and the part is not among them`));
+    expect(alone(atPreset('2026-12-03T19:00:00.000Z', ['a.floor', 'a.web'])).faults.join('\n')).toMatch(new RegExp(`\\(${world}, a still of the world at the preset ${sceneUnit}, no tick asked for\\) holds the part among the stand-ins`));
+    // The still's own record writes `view: null` where no view was asked for: taken as well.
+    expect(alone(atPreset('2026-12-03T19:00:00.000Z', ['a.floor'], {}, { view: null })).faults).toEqual([]);
+    expect(alone(atPreset('2026-12-03T19:00:00.000Z', ['a.floor'], {}, { view: { id: 'no.view.of.the.config', ofState: true } })).faults.join('\n')).toMatch(/a record is missing/);
+    // Not such a record: another scene, another unit's preset, a preset that is no unit's own, a frame of a take, a tick.
+    for (const drawn of [{ scene: 'testscene' }, { preset: settings.units.find((u) => u !== sceneUnit) }, { preset: `setback.${sceneUnit}.end` }, { index: 3 }, { tick: 90 }]) {
+      expect(alone(atPreset('2026-12-03T19:00:00.000Z', ['a.floor'], drawn)).faults.join('\n'), JSON.stringify(drawn)).toMatch(/a record is missing/);
+    }
+    // The newest of the two kinds is the one read.
+    expect(after(web(), { [world]: atPreset('2026-12-03T19:00:00.000Z', ['a.floor', 'a.web']) }).faults.join('\n')).toMatch(/world\.json, a still of the world/);
+    expect(after(web(), { [world]: atPreset('2026-12-03T09:00:00.000Z', ['a.floor', 'a.web']) }).faults).toEqual([]);
+    // The commit the record was drawn at: git says whether the commit that ends the part is in it (the made-up git: yes for "with…", no answer for "unknown0", no otherwise).
+    const drawnAt = (code) => alone(atPreset('2026-12-03T19:00:00.000Z', ['a.floor'], {}, { code: { commit: code } }));
+    expect(drawnAt('with123').faults).toEqual([]);
+    expect(drawnAt('with123').ended.lines[0].says).toMatch(/it was drawn at with123, which holds the commit abc1234$/);
+    expect(drawnAt('before1').faults.join('\n')).toMatch(/was drawn at the commit before1, and the commit abc1234 that ends the part is not in it: the record is of the tree before the part was ended/);
+    expect(drawnAt('unknown0').faults).toEqual([]);
+    expect(drawnAt('unknown0').ended.lines[0].says).toMatch(/it was drawn at unknown0, of which git could not tell whether it holds the commit abc1234$/);
+    // A repo that cannot ask git this (no `within`) is no fault either, and says so.
+    const plain = withGit({ [sceneUnit]: [row(sceneUnit, 'a.floor'), web()] }, { [drawOf(sceneUnit)]: '// the drawing', ...beside(), [kept]: null, [world]: atPreset('2026-12-03T19:00:00.000Z', ['a.floor'], {}, { code: { commit: 'before1' } }) });
+    delete plain.within;
+    expect(gatherParts({ settings, repo: plain, before: before() }).ended.lines[0].says).toMatch(/git could not tell/);
+  });
+
+  it('measures the layout by code, with no browser: fails on a solid of the part\'s name, on room left between the solids its name names, and on a layout it cannot read', () => {
+    expect(after().ended.lines[0].says).toContain(`no solid of the 1 areas of the layout carries its name; its name names 0 solid(s) of area ${area}, so nothing between two solids was measured (${settings.layout})`);
+    expect(after(web(), { [settings.layout]: null }).faults.join('\n')).toMatch(new RegExp(`the layout cannot be read, or has no area \\(${settings.layout}\\)`));
+    expect(after(web(), { [settings.layout]: '{ not json' }).faults.join('\n')).toMatch(/the layout cannot be read/);
+    // A solid of the part's name, in whichever area: something still stops a body under that name.
+    const named = layoutOf([], [{ id: 'far', solids: [box('the a.web of the test', [0, 1, 0], [1, 2, 0.3])] }]);
+    expect(after(web(), { [settings.layout]: named }).faults.join('\n')).toMatch(/the layout still holds a solid of its name, in area far/);
+    // The measure itself, on a part named as a stand-in to the wall is: after the thing it widens and the wall it reaches.
+    const part = { name: 'STAND-IN to the wall: Webs, as far as Left wall' };
+    const wall = box('Left wall', [-2.9, 3.25, -20], [0.8, 6.5, 15]);
+    const lay = (...solids) => JSON.parse(layoutOf(solids));
+    const wide = layoutSaysOf(part, lay(wall, box('Webs', [0, 2.5, -27], [5, 5, 0.3])), area);
+    expect(wide.faults).toEqual([]);
+    expect(wide.says).toBe(`no solid of the 1 areas of the layout carries its name; "Webs" and "Left wall" of area ${area} leave 0.000 m open between them (along x their faces meet)`);
+    const narrow = layoutSaysOf(part, lay(wall, box('Webs', [0, 2.5, -27], [4, 5, 0.3])), area);
+    expect(narrow.faults).toEqual([`the layout leaves 0.500 m open along x between "Webs" and "Left wall" in area ${area}: a part named after both could still stand there`]);
+    expect(layoutSaysOf(part, lay(wall, box('Webs', [0, 2.5, -27], [6, 5, 0.3])), area).says).toContain('along x their faces overlap by 0.500 m');
+    // Solids that do not face each other, a turned one and one of another area are said, and are no fault.
+    expect(layoutSaysOf(part, lay(wall, box('Webs', [0, 20, -27], [4, 5, 0.3])), area)).toMatchObject({ faults: [], says: expect.stringContaining('do not face each other (they lie apart along x and y)') });
+    expect(layoutSaysOf(part, lay(wall, box('Webs', [0, 2.5, -27], [4, 5, 0.3], { turn_y_deg: 30 })), area)).toMatchObject({ faults: [], says: expect.stringContaining('were not measured: one of them is no box square to the axes') });
+    expect(layoutSaysOf(part, lay(wall, box('Webs', [0, 2.5, -27], [4, 5, 0.3])), 'no such area')).toMatchObject({ faults: [], says: expect.stringContaining('its unit has no one area of the layout') });
+    // A wall named "Right wall, lower" is one solid, not it and a "Right wall" beside it.
+    const lower = layoutSaysOf({ name: 'STAND-IN to the wall: Webs, as far as Right wall, lower' }, lay(box('Right wall', [9, 0, 0], [1, 1, 1]), box('Right wall, lower', [2.9, 2.45, -20], [0.8, 4.9, 15]), box('Webs', [0, 2.5, -27], [4, 5, 0.3])), area);
+    expect(lower.faults).toEqual([`the layout leaves 0.500 m open along x between "Webs" and "Right wall, lower" in area ${area}: a part named after both could still stand there`]);
+    // Through the check: the made-up web is named after two solids of its area that leave room.
+    const room = layoutOf([box('a.web', [0, 1, 0], [2, 2, 0.3]), box('the', [-3, 1, 0], [1, 2, 4])]);
+    expect(after(web(), { [settings.layout]: room }).faults.join('\n')).toMatch(new RegExp(`does not stand: the layout leaves 1\\.500 m open along x between "the" and "a\\.web" in area ${area}: a part named after both could still stand there \\(${settings.layout}\\)`));
+  });
+
+  it('reads the mark from the config, and refuses one that is also a mark or a state', () => {
+    const { endedMark: _gone, ...rest } = config.tools.parts;
+    expect(() => partsSettings({ ...config, tools: { ...config.tools, parts: rest } })).toThrow(/tools\.parts\.endedMark/);
+    for (const taken of [settings.marks[0], standIn]) expect(() => partsSettings({ ...config, tools: { ...config.tools, parts: { ...config.tools.parts, endedMark: taken } } })).toThrow(/is also a mark of tools\.parts\.marks or a state/);
+  });
+
+  it('asks git itself whether a commit lies in another: yes, no, and no answer for a commit git does not know', () => {
+    const asked = [];
+    expect(commitWithin('abc1234', 'def5678', (args) => { asked.push(args); return { status: 0 }; })).toBe(true);
+    expect(asked).toEqual([['merge-base', '--is-ancestor', 'abc1234^{commit}', 'def5678^{commit}']]);
+    expect(commitWithin('abc1234', 'def5678', () => ({ status: 1 }))).toBe(false);
+    expect(commitWithin('abc1234', 'def5678', () => ({ status: 128 }))).toBeNull();
+    expect(commitWithin('abc1234', 'def5678', () => { throw new Error('no git'); })).toBeNull();
+  });
+
+  it('asks git itself whether a commit lies behind the head, and gives no answer where git gives none', () => {
+    const asked = [];
+    expect(commitBehindHead(commit, (args) => { asked.push(args); return { status: 0 }; })).toBe(true);
+    expect(asked).toEqual([['merge-base', '--is-ancestor', `${commit}^{commit}`, 'HEAD']]);
+    expect(commitBehindHead(commit, () => ({ status: 1 }))).toBe(false);
+    expect(commitBehindHead(commit, () => ({ status: 128 }))).toBe(false);
+    expect(commitBehindHead(commit, () => ({ status: null }))).toBeNull();
+    expect(commitBehindHead(commit, () => { throw new Error('no git'); })).toBeNull();
+    // The real git: the head lies behind itself; a commit git does not know does not.
+    expect(repoOnDisk().behindHead('HEAD')).toBe(true);
+    expect(repoOnDisk().behindHead('0000000000000000000000000000000000000000')).toBe(false);
+    expect(repoOnDisk().trackedUnder(sourceFolder(settings)).length).toBeGreaterThan(0);
   });
 });
 
