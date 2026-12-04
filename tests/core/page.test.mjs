@@ -1915,7 +1915,7 @@ describe('the world on the page', () => {
     expect(refused).toMatch(/answers in capture mode only/);
   });
 
-  test('on the site as it ships, every view of the config that names a state is drawn in it, from its camera, and is not blind: no one part fills most of its frame', async () => {
+  test('on the site as it ships, every view of the config that names a state is drawn in it, from its camera or, beside no picture, from a walker\'s eyes; the views the look sample is judged by are not blind: no one part fills most of their frame', async () => {
     // What "most of a frame" is here: a camera that stands behind one stand-in sees that part and little else.
     const MOST_OF_A_FRAME = 0.5;
     const stated = Object.entries(CONFIG.views).filter(([, described]) => described.state);
@@ -1923,8 +1923,11 @@ describe('the world on the page', () => {
     const [sample] = Object.entries(CONFIG.units).find(([, unit]) => unit.lookSample === true);
     const judged = Object.entries(CONFIG.views).filter(([, described]) => described.unit === sample && CONFIG.keys[described.beside]).map(([name]) => name);
     for (const view of judged) expect(stated.map(([name]) => name), view).toContain(view);
+    const { viewCameras } = await import('../../src/build/view-cameras.ts');
+    const layoutCameras = viewCameras(CONFIG, JSON.parse(readFileSync(rootPath(...CONFIG.world.layout.path.split('/')), 'utf8'))).cameras;
     // In the view of the parts, where every part has one colour of its own and nothing is black but the empty frame.
     const { page, said } = await worldPage({ view: 'ids' }, 'shipped');
+    const filled = [];
     for (const [view, described] of stated) {
       const got = await page.evaluate(async (view) => {
         const record = await window.showcase.still(view);
@@ -1932,7 +1935,12 @@ describe('the world on the page', () => {
       }, view);
       expect(got.record.state, view).toEqual({ preset: described.state.preset, tick: described.state.tick });
       expect(got.record.tick, view).toBe(described.state.tick);
-      expect(got.record.camera, view).not.toBeNull();
+      // From the camera the layout carries for it; a view without one sits beside no picture and is a walker's eyes.
+      if (layoutCameras[view]) expect(got.record.camera, view).not.toBeNull();
+      else {
+        expect(got.record.camera, view).toBeNull();
+        expect(CONFIG.keys[described.beside], `${view}: a view beside a picture has a camera of the layout`).toBeUndefined();
+      }
       // The page's own run is not moved by it.
       expect(got.tick, view).toBe(0);
       expect(got.preset, view).toBe(START_PRESET);
@@ -1943,10 +1951,20 @@ describe('the world on the page', () => {
         if (colour !== 0) counted.set(colour, (counted.get(colour) ?? 0) + 1);
       }
       const most = Math.max(...counted.values()) / (rgb.length / 3);
+      expect(counted.size, view).toBeGreaterThan(0);
+      // Held for the views the look sample is judged by, as before the other views named a state (the lead's
+      // notes n2160 and n2205, Dec 4, 2026). Of every other view the test says, and does not hold, where one part
+      // fills its frame: a walker's still may stand close before the one thing it shows (causeway.head), and a
+      // camera of the layout that sees one part alone in its view's state is a finding for the lead, not a mend here.
+      if (!judged.includes(view)) {
+        if (counted.size <= 2 || most >= MOST_OF_A_FRAME) filled.push(`${view}: ${counted.size} part${counted.size === 1 ? '' : 's'} seen, the largest fills ${most.toFixed(3)} of the frame`);
+        continue;
+      }
       expect(counted.size, view).toBeGreaterThan(2);
       expect(most, `${view}: one part fills ${most} of the frame`).toBeLessThan(MOST_OF_A_FRAME);
     }
     expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
+    if (filled.length) console.log(`Views that name a state and in which one part fills the frame, in the view of the parts (said, not held):\n${filled.join('\n')}`);
   });
 
   test('the look reaches the drawer through one hook: it is handed the picture, the frame and the drawer\'s group, draws the sample and its own views, dresses a model and grades the frame', async () => {
