@@ -203,6 +203,8 @@ def tone_of(p, tag):
     dark = lerp(1.0, HIDE['darkest01'], ease(clamp((up - dark_from) / (dark_to - dark_from))))
     pale = 1 - ease(clamp((up - HIDE['paleFrom01']) / (pale_to - HIDE['paleFrom01'])))
     band = 1.0 if s <= HIDE['bandsFrom01'] else lerp(HIDE['bandLow01'], 1.0, 0.5 + 0.5 * math.cos(TWO_PI * HIDE['bands'] * (s - HIDE['bandsFrom01']) / (1 - HIDE['bandsFrom01'])))
+    # The bands grow from none to whole over bandsEase01 of the length: the first of them is no hard step behind the head.
+    if 'bandsEase01' in HIDE: band = lerp(1.0, band, ease(clamp((s - HIDE['bandsFrom01']) / HIDE['bandsEase01'])))
     lift = lerp(HIDE['paleLift01'], TL.get('paleLift01', HIDE['paleLift01']), t) if TL else HIDE['paleLift01']
     if HD: lift = lerp(lift, HD.get('paleLift01', lift), h)
     return dark * (1 + lift * pale * band)

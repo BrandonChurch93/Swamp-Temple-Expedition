@@ -677,6 +677,8 @@
     "paleLift01": 1.2,
     "bands": 14,
     "bandsFrom01": 0.2,
+    "bandsEase01": 0.3,
+    "stepNote": "The lead's eye of Dec 3, 2026, 9:48 PM MT: head and neck were paler than the body, with a hard step at the shoulder, so that the head read as another material. bandsEase01: the dark bands of the flank grow from none to whole over this share of the length behind bandsFrom01. The head's own tone (head.over01, head.paleLift01, head.paleTo01) eases back to the trunk's over a longer way and stands nearer to it. The builder's numbers, by eye beside T-F.",
     "bandLow01": 0.3,
     "byKind": {
       "leg": 0.4,
@@ -721,11 +723,11 @@
     "tailNote": "The tail (the lead's eye of Dec 3, 2026, 3:06 PM MT: near black on the back with paler bands on flank and tail): over over01 of the length behind the trunk the tone's heights ease to these, so that the pale bands climb the tail's flat sides nearly to the crest and the dark of the back narrows to the crest's foot. STATED, read off the sheet by eye: starting numbers. paleLift01, where given, is the tail's own rise of the pale (the sheet's lower rows on the tail are paler than the flank's).",
     "head": {
       "to01": 0.17,
-      "over01": 0.07,
+      "over01": 0.22,
       "darkFrom01": 0.58,
       "darkTo01": 1.0,
-      "paleTo01": 0.72,
-      "paleLift01": 1.6
+      "paleTo01": 0.66,
+      "paleLift01": 1.4
     },
     "headNote": "The head (the sheet, T-F: the skull's top and the snout's top are near black, the sides of both jaws pale down from there, palest under the jaw): before to01 of the length the tone's heights are these, and they ease back to the trunk's over over01 of the length behind it. paleLift01, where given, is the head's own rise of the pale. STATED, read off the sheet by eye: starting numbers."
   }
