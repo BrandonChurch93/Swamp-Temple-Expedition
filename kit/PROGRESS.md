@@ -18,7 +18,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Review page: https://www.perplexity.ai/computer/a/swamp-temple-expedition-workin-oXfGJ1OxQE.5bokp68KKVA is the working review page, private, last published Dec 2, 2026, 11:36 PM MT, from commit `ebecfcc`, and again at every phase gate. The public review page: not made (Phase 7).
 - Live address: https://www.perplexity.ai/computer/a/swamp-temple-expedition-l0f3AxwFRreFmM1kWtLoGA is the working address, the private working copy of the world, last published Dec 2, 2026, 11:35 PM MT, from commit `ebecfcc`. On Vercel: none, and nothing goes up there before Brandon's go.
 - Repo: public. It stays public while the build runs (`repo.publicNote`).
-- Open step: batch 20 on `agent/tools-batch20` `522d7ebe`, five heads: its five lines run; the lead merges it once green. Batch 21 after it: walk `e50f01a4`, hero `8b43ebe5`, hands `a0cf2297`, more once green.
+- Open step: batch 20 on `agent/tools-batch20` `522d7ebe`: its five lines run; the lead merges it once green. Batch 21 after it: the heads whose rows say so.
 - Open step: the gate of Phase 2 on `2dd1c44`: 18 of 19 in `tools_builder`'s run. Not there: the blockout played at the Live address, the publish owed. Preview 04 is drawn.
 - Open step: the sound: buying is stopped since Dec 3, 2026, 2:46 PM MT (addendum 010); only Brandon's words lift it; no call is open. `sound_builder` gets other work.
 - Open step: the log owed since `84a1c36`: the manager's mails of Dec 3, 12:20 to 1:42 AM MT; Phase 2's statuses, briefs and reports in short lines.
@@ -27,7 +27,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: stills of four more set-back places go to Brandon, drawn fresh on `main`.
 - Open step: owed by the build: the stone's place for Phase 3's clip (addendum 008, rule 15).
 - Open step: the quality team's looks go to Brandon unopened tonight; the lead opens each and names its faults once Brandon is up.
-- Open step: the boardwalk's built things draw on the page head `b576019f`, its four running; once green it goes into a batch, then its judged frames go to fresh reviewers.
+- Open step: the boardwalk's built things draw on the page head `b576019f` (for batch 21, with the hands' mend); then its judged frames go to fresh reviewers.
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the landing's tick.
 - Open step: rulings owed, more: a set-back row at the fight for `S08`'s still; addendum 009's lift at E15; views showing one part; the canopy's dark far wall; how the arrival's animal goes under; `causeway.head`'s record.
 
@@ -691,7 +691,7 @@ Every agent goes here when it starts (AGENTS.md, Working rules). Each works on a
 | `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | 4:11 AM MT, Dec 4 | `agent/scenes-near` | Note n2260: `crossing.climb`, thinner moss laid; the canopy's far wall opened, a trial | working; `486891cb` on `main`; page `b576019f`: its four run |
 | `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | 4:11 AM MT, Dec 4 | `agent/scenes-far` | Notes n2260, n2290: the hall's take 26, torn web edges; a torn veil under the roof hole | working; `309fca6a` on `main`; take 25 `cb72e53d`: its four run |
 | `hands_builder` | Dec 3, 2026, 2:35 AM MT | 4:31 AM MT, Dec 4 | `agent/hands`; bake `agent/hands-bake` | Note n2290: the forearm leaner, take 35; three film pairs | working; `a80f1949` green, in batch 20; `a0cf2297` mends its line test, for batch 21 |
-| `creatures_builder` | Dec 3, 2026, 2:35 AM MT | 4:11 AM MT, Dec 4 | `agent/creatures` | Note n2300: the alligator's body; the spider's two cues; the arrival by the old glide, begun later | working; `275ed3da` on `main`; `ecfeb841` green, in batch 20 |
+| `creatures_builder` | Dec 3, 2026, 2:35 AM MT | 4:11 AM MT, Dec 4 | `agent/creatures` | Note n2300: the alligator's body; the arrival by the old glide, begun later | working; `275ed3da` on `main`; `ecfeb841` in batch 20; `cb68c951`: its four run |
 | `perform_builder` | Dec 3, 2026, 3:45 AM MT | 4:11 AM MT, Dec 4 | `agent/perform` | Note n2260: keys under `performer.build`; two look mends; the water at the curtain | working; `71026bdf` green, in batch 20; tip `ef2c9eaa`: its four run |
 | `look_builder` | Dec 3, 2026, 7:46 AM MT | 4:11 AM MT, Dec 4 | `agent/look` | Quality team, notes n2290, n2300: the alligator's light; light through `spider-web`; the far end's glow | working; `eb4a1ec5` on `main`; `f26d44c1`: its four by 3:40 AM MT |
 | `hero_builder` | Dec 3, 2026, 8:18 AM MT | 4:31 AM MT, Dec 4 | `agent/hero` | Quality team, note n2290: the band's brim toward its picture's; more roots | working; v83 on `main`; v84 `6c7c0430` in batch 20; v85 `8b43ebe5` green, for batch 21 |
@@ -1448,6 +1448,7 @@ none
 - Dec 4, 2026, 3:04 AM MT: the hands' line test is red on near's tree by its own reading of pale letters before haze, mended in `agent/hands` `a0cf2297`, three test files (MEASURED by its builder); for batch 21.
 - Dec 4, 2026, 3:04 AM MT: `agent/look` `f26d44c1`: a unit's table serves folders under it, `mural-paint` with its test; its four not run. Rule 9 as `main` has it: both animals leave at the boarding (MEASURED by `walk_builder`).
 - Dec 4, 2026, 3:04 AM MT: ruled on addendum 014, rule 7: `causeway.head`'s camera stays as `engine_builder` set it, on the flight's left edge at z 21.05, 2.46 m from the face; the third step is the addendum's example.
+- Dec 4, 2026, 3:05 AM MT: the spider's two cues were one doubled C13 and one rear of 4 ticks; with the lower stand every stand-off and every rear has its cue (MEASURED by `creatures_builder`).
 
 ## From planning (Dec 1, 2026)
 
