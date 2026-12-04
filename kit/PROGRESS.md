@@ -653,17 +653,17 @@ Every agent goes here when it starts (AGENTS.md, Working rules). Each works on a
 
 | Agent | Started | Limit | Branch | Work | State |
 | --- | --- | --- | --- | --- | --- |
-| `engine_builder` | Dec 2, 2026, 6:08 PM MT | 11:48 PM MT, Dec 3 | `agent/core` | The fifth line on `bd8a47d`; hands and tools out of the look sample's two stills; `lookWithout` | working; `bd8a47d`: four green, in batch 16 |
+| `engine_builder` | Dec 2, 2026, 6:08 PM MT | 11:48 PM MT, Dec 3 | `agent/core` | Hands and tools out of the look sample's two stills; `lookWithout`; its four | working; `bd8a47d`: four and the fifth line green, in batch 16 |
 | `walk_builder` | Dec 2, 2026, 9:07 PM MT | 11:48 PM MT, Dec 3 | `agent/walk` | Addendum 013: (5) the boat's edge, (7), the two waterless corners, the head low | working; `5e1458c`: check 55 green, in batch 16 |
 | `tools_builder` | Dec 2, 2026, 6:08 PM MT | 11:48 PM MT, Dec 3 | `agent/tools` | Batch 16, `agent/tools-batch16` `81e78ea`: the five lines, their end about 11:06 PM MT | working; the gate: 18 of 19; the sheet's tool built |
 | `sound_builder` | Dec 2, 2026, 11:54 PM MT | none | `agent/sound` | The one buyer of sound: row 1's 60 takes are bought | stopped: no call of any kind, none open; `73b0ca1` on `main` |
-| `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | 11:48 PM MT, Dec 3 | `agent/scenes-near` | The stubs' sixth run: the four on `ececbd23`; the left tree's straight ribs; the fork; the dome | working; the laying `e72f63a` green, in walk's `5e1458c` |
-| `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | 11:48 PM MT, Dec 3 | `agent/scenes-far` | The hall of roots: stained walls (take 20), the entry's pair, wet floor, thicker roots | working; `9ea4108` in batch 16; takes 17 to 19 working |
+| `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | 11:48 PM MT, Dec 3 | `agent/scenes-near` | Plank and post ends on `broken-plank-wood`, a trial branch; the dome's third take; roof tree take 5 | working; `ececbd23` (stubs, sixth run): four green, for batch 17 |
+| `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | 11:48 PM MT, Dec 3 | `agent/scenes-far` | The hall of roots: wet floor (take 21), thicker roots (22), the stone behind the blocks (23) | working; `9ea4108` in batch 16; takes 17 to 20 working |
 | `hands_builder` | Dec 3, 2026, 2:35 AM MT | 12:45 AM MT, Dec 4 | `agent/hands`; bake `agent/hands-bake` | The thumb's outer knuckle; the elbow, the rig in code; its four | working; `1c06317`: four green, for batch 17 |
-| `creatures_builder` | Dec 3, 2026, 2:35 AM MT | 11:32 PM MT, Dec 3 | `agent/creatures` | The alligator, one fault a take: toes with a web; then `_TINT`, `_FIELD` | working; `c97b9585`: four green, in batch 16; four takes not handed in |
-| `perform_builder` | Dec 3, 2026, 3:45 AM MT | 11:48 PM MT, Dec 3 | `agent/perform` | The boardwalk's stretch against the kit's lines on human motion: three moments; ring 1's faults | working; `d049e65` in batch 16; `01c744b` green, for batch 17 |
+| `creatures_builder` | Dec 3, 2026, 2:35 AM MT | 11:32 PM MT, Dec 3 | `agent/creatures` | The alligator, one fault a take: the tail's end; final report by 11:28 PM MT | working; `c97b9585`: four green, in batch 16; working takes not handed in |
+| `perform_builder` | Dec 3, 2026, 3:45 AM MT | 11:48 PM MT, Dec 3 | `agent/perform` | Note n2135: the turn-about after the cut, the three swings, then the walk up to the curtain | working; `d049e65` in batch 16; `01c744b` green, for batch 17 |
 | `look_builder` | Dec 3, 2026, 7:46 AM MT | 11:48 PM MT, Dec 3 | `agent/look` | Quality team: the head's stone; the hall's inside from `S07`, first light; the dome's sampler | working; `e8724659`: four green, in batch 16 |
-| `hero_builder` | Dec 3, 2026, 8:18 AM MT | 11:48 PM MT, Dec 3 | `agent/hero` | Quality team: v79, the lids; the band's edges; the four on its last head | working; `ac3595ca` (v76): four green, in batch 16; v78 `140d1d59` not run |
+| `hero_builder` | Dec 3, 2026, 8:18 AM MT | 11:48 PM MT, Dec 3 | `agent/hero` | Quality team: v79's lids, the front root probed; then the four on v79 or v78 | working; `ac3595ca` (v76): four green, in batch 16; v78 `140d1d59` not run |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts that import `bpy`; never merged into `main` (addendum 004, rule 13), read from the branch.
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`.
@@ -1313,6 +1313,14 @@ none
 - Dec 3, 2026, 10:47 PM MT: the causeway head's wet runs trial (`agent/hero-wet-runs` `18669fd9`): with and without read as one picture (STATED by `hero_builder`); nothing handed in. v78 (`agent/hero` `140d1d59`): not run.
 - Dec 3, 2026, 10:47 PM MT: the alligator's working takes, not handed in (`agent/creatures-bake`): the shoulder's tone `8af1721d`, the tail `12bd80bd`, moss flecks by red of COLOR_0 `cd496dc1`, webbed toes `eeb41a9d`.
 - Dec 3, 2026, 10:47 PM MT: the lead's disk, read on the manager's mail of 10:45 PM MT: 2709 MB free (MEASURED); over 2,000 MB, so nothing is removed.
+- Dec 3, 2026, 10:55 PM MT: compaction, the hundred-and-twenty-ninth. The check of the approved pictures passed, 26 of 26. After its summary's end (10:47 PM MT), under guard 128, before this reading: commit `dd6ed88`, the manager's mail, note n2135.
+- Dec 3, 2026, 10:55 PM MT: mailed to the manager, 10:51 PM MT (commit `dd6ed88`): the disk, batches 15 and 16; four questions: the head's step, hands in judged views, a sun shaft's direction, the roof hole's fire.
+- Dec 3, 2026, 10:55 PM MT: `agent/scenes-near` `ececbd23` (the stubs' sixth run): four green (MEASURED by `scenes_near_builder`, 10:35 to 10:50 PM MT); for batch 17. Whether its five mends hold beside `LOOK`: the lead's eye, owed.
+- Dec 3, 2026, 10:55 PM MT: the boardwalk's stretch on `01c744b`, three moments reading least human (MEASURED by `perform_builder`): the turn-about after the cut, the three swings, the even walk up. Ruled: faults; note n2135, mended in that order.
+- Dec 3, 2026, 10:55 PM MT: the turn-about's cause (STATED by `perform_builder` from the code, `src/perform/whole.ts`, lines 325 to 340): a path point passed at 0.36 m stays the next point, `performer.build.passWithinM` being 0.3. Its to mend.
+- Dec 3, 2026, 10:55 PM MT: the hall of roots, take 20 (`agent/scenes-far-bake` `5a1a33f`, not handed in): wall stains by masks alone. STATED by its builder: the walls still read clean; the smaller set reads alike from the entry.
+- Dec 3, 2026, 10:55 PM MT: the alligator's working takes, not handed in (`agent/creatures-bake`): `_TINT` `19e2e6e4`, the tail's rings `668b11bb`. STATED by its builder: the tail's end blunt, the crest's scutes small square blocks, flecks drawn into streaks.
+- Dec 3, 2026, 10:55 PM MT: the causeway head v78 in the page's frame (MEASURED by `hero_builder`): cheek stone median (24, 27, 25), `S04`'s (38, 39, 30). v79's lids moved every root (one chance stream): not shipped as baked.
 
 ## From planning (Dec 1, 2026)
 
