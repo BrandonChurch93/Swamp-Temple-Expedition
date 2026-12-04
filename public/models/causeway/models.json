@@ -102,6 +102,46 @@
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
+  },
+  "fallen-head-in-the-water-left.preview.glb": {
+   "causeway-head-stone-pitted-with-lichen": {
+    "height": "fallen-head-in-the-water-left.preview.stone-height.png",
+    "sizePx": 2048,
+    "bytes": {
+     "height": 1353019
+    },
+    "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
+   }
+  },
+  "fallen-head-in-the-water-left.rough.glb": {
+   "causeway-head-stone-pitted-with-lichen": {
+    "height": "fallen-head-in-the-water-left.rough.stone-height.png",
+    "sizePx": 1024,
+    "bytes": {
+     "height": 478484
+    },
+    "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
+   }
+  },
+  "fallen-head-in-the-water-right.preview.glb": {
+   "causeway-head-stone-pitted-with-lichen": {
+    "height": "fallen-head-in-the-water-right.preview.stone-height.png",
+    "sizePx": 2048,
+    "bytes": {
+     "height": 1369680
+    },
+    "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
+   }
+  },
+  "fallen-head-in-the-water-right.rough.glb": {
+   "causeway-head-stone-pitted-with-lichen": {
+    "height": "fallen-head-in-the-water-right.rough.stone-height.png",
+    "sizePx": 1024,
+    "bytes": {
+     "height": 476865
+    },
+    "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
+   }
   }
  },
  "mapsByFileNote": "The sheets that lie beside one file alone, by the file's last name and then by material name, as the look reads them (its field of Dec 4, 2026, on the lead's note n2422): the height sheet of the stone of each tier's file.",
@@ -1109,5 +1149,430 @@
    }
   }
  },
- "othersNote": "The other heads of the unit that have a built form, by their names in world/layout.json: for each, the record of the file drawn at each tier of the config. Each is a variant of the sample head, baked by the same script from a data file that variants.py wrote (its draws stand in the record under variant). Where a record's own tier is lighter than the tier it stands under, that head has no file of the heavier tier and draws the lighter one there."
+ "othersNote": "The other heads of the unit that have a built form, by their names in world/layout.json: for each, the record of the file drawn at each tier of the config. Each is a variant of the sample head, baked by the same script from a data file that variants.py wrote (its draws stand in the record under variant). Where a record's own tier is lighter than the tier it stands under, that head has no file of the heavier tier and draws the lighter one there.",
+ "fallen": {
+  "Fallen head in the water, left": {
+   "tiers": {
+    "rough": {
+     "tier": "rough",
+     "file": "public/models/causeway/fallen-head-in-the-water-left.rough.glb",
+     "bytes": 753868,
+     "sha256": "a6fbf66f7490f1abcd47bfacf26cf483882e9fc8b1e433417163a86e5fce32ba",
+     "layoutSolid": "Fallen head in the water, left",
+     "sheetKey": "T-G",
+     "meshes": [
+      {
+       "material": "causeway-head-stone-pitted-with-lichen",
+       "triangles": 10735,
+       "points": 5377
+      }
+     ],
+     "plantFeet": [],
+     "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
+     "mapSize": 1024,
+     "voxelM": 0.007,
+     "seed": 48459,
+     "boxMin": [
+      -0.9091,
+      -0.8136,
+      -0.0
+     ],
+     "boxMax": [
+      0.9151,
+      0.8888,
+      2.2075
+     ],
+     "boxNote": "The sculpt's own box in Blender's axes (x right, y back, z up), metres, the head's foot at z 0.",
+     "blender": "4.5.17 LTS",
+     "variant": {
+      "head": "Fallen head in the water, left",
+      "seedAdd": 46523,
+      "roots": {
+       "takenOut": [
+        5,
+        18
+       ],
+       "turned": 17
+      },
+      "rootsNotHeldOff": {
+       "takenOut": [],
+       "turned": 2
+      },
+      "bandBreakAt": -0.526,
+      "chipCount": 17,
+      "keptTriangles": 100000,
+      "note": "What variants.py drew for this head from its own chance stream (the config's seed and the head's name in the layout); every other number is the sample head's.",
+      "lying": true
+     },
+     "lying": {
+      "tall": 2.2,
+      "wide": 1.6,
+      "deep": 1.6,
+      "note": "A fallen head: the stone alone, upright in its file (its foot at the origin), its height the long side of the layout's box; the scene lays it on its side inside that box. Metres."
+     },
+     "heightSheet": {
+      "file": "public/models/causeway/fallen-head-in-the-water-left.rough.stone-height.png",
+      "material": "causeway-head-stone-pitted-with-lichen",
+      "sizePx": 1024,
+      "bytes": 478484,
+      "sha256": "fd9a4b7d0df79cb96edcd505bd712f8e450c1b762925cb0787175157d3b6f27f",
+      "depthM": 0.03,
+      "pitShadeUnder": 0.0
+     }
+    },
+    "preview": {
+     "tier": "preview",
+     "file": "public/models/causeway/fallen-head-in-the-water-left.preview.glb",
+     "bytes": 2295524,
+     "sha256": "479ae14d6e0b58423aeeaf58b68b12fdc71e01173c637cc63c51fe47b238303c",
+     "layoutSolid": "Fallen head in the water, left",
+     "sheetKey": "T-G",
+     "meshes": [
+      {
+       "material": "causeway-head-stone-pitted-with-lichen",
+       "triangles": 32931,
+       "points": 16474
+      }
+     ],
+     "plantFeet": [],
+     "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
+     "mapSize": 2048,
+     "voxelM": 0.007,
+     "seed": 48459,
+     "boxMin": [
+      -0.9091,
+      -0.8136,
+      -0.0
+     ],
+     "boxMax": [
+      0.9151,
+      0.8888,
+      2.2075
+     ],
+     "boxNote": "The sculpt's own box in Blender's axes (x right, y back, z up), metres, the head's foot at z 0.",
+     "blender": "4.5.17 LTS",
+     "variant": {
+      "head": "Fallen head in the water, left",
+      "seedAdd": 46523,
+      "roots": {
+       "takenOut": [
+        5,
+        18
+       ],
+       "turned": 17
+      },
+      "rootsNotHeldOff": {
+       "takenOut": [],
+       "turned": 2
+      },
+      "bandBreakAt": -0.526,
+      "chipCount": 17,
+      "keptTriangles": 100000,
+      "note": "What variants.py drew for this head from its own chance stream (the config's seed and the head's name in the layout); every other number is the sample head's.",
+      "lying": true
+     },
+     "lying": {
+      "tall": 2.2,
+      "wide": 1.6,
+      "deep": 1.6,
+      "note": "A fallen head: the stone alone, upright in its file (its foot at the origin), its height the long side of the layout's box; the scene lays it on its side inside that box. Metres."
+     },
+     "heightSheet": {
+      "file": "public/models/causeway/fallen-head-in-the-water-left.preview.stone-height.png",
+      "material": "causeway-head-stone-pitted-with-lichen",
+      "sizePx": 2048,
+      "bytes": 1353019,
+      "sha256": "2ef63f149b3b4f795f29b8fa3578592028d6c92b74911531256766ef0a4d8834",
+      "depthM": 0.03,
+      "pitShadeUnder": 0.0
+     }
+    },
+    "film": {
+     "tier": "preview",
+     "file": "public/models/causeway/fallen-head-in-the-water-left.preview.glb",
+     "bytes": 2295524,
+     "sha256": "479ae14d6e0b58423aeeaf58b68b12fdc71e01173c637cc63c51fe47b238303c",
+     "layoutSolid": "Fallen head in the water, left",
+     "sheetKey": "T-G",
+     "meshes": [
+      {
+       "material": "causeway-head-stone-pitted-with-lichen",
+       "triangles": 32931,
+       "points": 16474
+      }
+     ],
+     "plantFeet": [],
+     "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
+     "mapSize": 2048,
+     "voxelM": 0.007,
+     "seed": 48459,
+     "boxMin": [
+      -0.9091,
+      -0.8136,
+      -0.0
+     ],
+     "boxMax": [
+      0.9151,
+      0.8888,
+      2.2075
+     ],
+     "boxNote": "The sculpt's own box in Blender's axes (x right, y back, z up), metres, the head's foot at z 0.",
+     "blender": "4.5.17 LTS",
+     "variant": {
+      "head": "Fallen head in the water, left",
+      "seedAdd": 46523,
+      "roots": {
+       "takenOut": [
+        5,
+        18
+       ],
+       "turned": 17
+      },
+      "rootsNotHeldOff": {
+       "takenOut": [],
+       "turned": 2
+      },
+      "bandBreakAt": -0.526,
+      "chipCount": 17,
+      "keptTriangles": 100000,
+      "note": "What variants.py drew for this head from its own chance stream (the config's seed and the head's name in the layout); every other number is the sample head's.",
+      "lying": true
+     },
+     "lying": {
+      "tall": 2.2,
+      "wide": 1.6,
+      "deep": 1.6,
+      "note": "A fallen head: the stone alone, upright in its file (its foot at the origin), its height the long side of the layout's box; the scene lays it on its side inside that box. Metres."
+     },
+     "heightSheet": {
+      "file": "public/models/causeway/fallen-head-in-the-water-left.preview.stone-height.png",
+      "material": "causeway-head-stone-pitted-with-lichen",
+      "sizePx": 2048,
+      "bytes": 1353019,
+      "sha256": "2ef63f149b3b4f795f29b8fa3578592028d6c92b74911531256766ef0a4d8834",
+      "depthM": 0.03,
+      "pitShadeUnder": 0.0
+     }
+    }
+   }
+  },
+  "Fallen head in the water, right": {
+   "tiers": {
+    "rough": {
+     "tier": "rough",
+     "file": "public/models/causeway/fallen-head-in-the-water-right.rough.glb",
+     "bytes": 764516,
+     "sha256": "2bed575d887002c33ef5bd923e1fcd08dd1a674d7d1c028ebba3d2380724218b",
+     "layoutSolid": "Fallen head in the water, right",
+     "sheetKey": "T-G",
+     "meshes": [
+      {
+       "material": "causeway-head-stone-pitted-with-lichen",
+       "triangles": 10739,
+       "points": 5381
+      }
+     ],
+     "plantFeet": [],
+     "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
+     "mapSize": 1024,
+     "voxelM": 0.007,
+     "seed": 46198,
+     "boxMin": [
+      -0.9026,
+      -0.8106,
+      -0.0
+     ],
+     "boxMax": [
+      0.8976,
+      0.8621,
+      2.2008
+     ],
+     "boxNote": "The sculpt's own box in Blender's axes (x right, y back, z up), metres, the head's foot at z 0.",
+     "blender": "4.5.17 LTS",
+     "variant": {
+      "head": "Fallen head in the water, right",
+      "seedAdd": 44262,
+      "roots": {
+       "takenOut": [
+        1,
+        2,
+        5,
+        10,
+        16,
+        18
+       ],
+       "turned": 14
+      },
+      "rootsNotHeldOff": {
+       "takenOut": [],
+       "turned": 2
+      },
+      "bandBreakAt": -0.062,
+      "chipCount": 17,
+      "keptTriangles": 100000,
+      "note": "What variants.py drew for this head from its own chance stream (the config's seed and the head's name in the layout); every other number is the sample head's.",
+      "lying": true
+     },
+     "lying": {
+      "tall": 2.2,
+      "wide": 1.6,
+      "deep": 1.6,
+      "note": "A fallen head: the stone alone, upright in its file (its foot at the origin), its height the long side of the layout's box; the scene lays it on its side inside that box. Metres."
+     },
+     "heightSheet": {
+      "file": "public/models/causeway/fallen-head-in-the-water-right.rough.stone-height.png",
+      "material": "causeway-head-stone-pitted-with-lichen",
+      "sizePx": 1024,
+      "bytes": 476865,
+      "sha256": "41c408081cf37c67d2894f786f503a6337162cbb07fb4183534314bc8c4234cc",
+      "depthM": 0.03,
+      "pitShadeUnder": 0.0
+     }
+    },
+    "preview": {
+     "tier": "preview",
+     "file": "public/models/causeway/fallen-head-in-the-water-right.preview.glb",
+     "bytes": 2337816,
+     "sha256": "cde2c5321c0978d62794e525e99b75312d32ebbe9557242a9d1b5b033d64ae80",
+     "layoutSolid": "Fallen head in the water, right",
+     "sheetKey": "T-G",
+     "meshes": [
+      {
+       "material": "causeway-head-stone-pitted-with-lichen",
+       "triangles": 32934,
+       "points": 16478
+      }
+     ],
+     "plantFeet": [],
+     "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
+     "mapSize": 2048,
+     "voxelM": 0.007,
+     "seed": 46198,
+     "boxMin": [
+      -0.9026,
+      -0.8106,
+      -0.0
+     ],
+     "boxMax": [
+      0.8976,
+      0.8621,
+      2.2008
+     ],
+     "boxNote": "The sculpt's own box in Blender's axes (x right, y back, z up), metres, the head's foot at z 0.",
+     "blender": "4.5.17 LTS",
+     "variant": {
+      "head": "Fallen head in the water, right",
+      "seedAdd": 44262,
+      "roots": {
+       "takenOut": [
+        1,
+        2,
+        5,
+        10,
+        16,
+        18
+       ],
+       "turned": 14
+      },
+      "rootsNotHeldOff": {
+       "takenOut": [],
+       "turned": 2
+      },
+      "bandBreakAt": -0.062,
+      "chipCount": 17,
+      "keptTriangles": 100000,
+      "note": "What variants.py drew for this head from its own chance stream (the config's seed and the head's name in the layout); every other number is the sample head's.",
+      "lying": true
+     },
+     "lying": {
+      "tall": 2.2,
+      "wide": 1.6,
+      "deep": 1.6,
+      "note": "A fallen head: the stone alone, upright in its file (its foot at the origin), its height the long side of the layout's box; the scene lays it on its side inside that box. Metres."
+     },
+     "heightSheet": {
+      "file": "public/models/causeway/fallen-head-in-the-water-right.preview.stone-height.png",
+      "material": "causeway-head-stone-pitted-with-lichen",
+      "sizePx": 2048,
+      "bytes": 1369680,
+      "sha256": "653c93f6d1923ea2929291f743e71f02a800cbb5b22e48a30bc541515ec239f2",
+      "depthM": 0.03,
+      "pitShadeUnder": 0.0
+     }
+    },
+    "film": {
+     "tier": "preview",
+     "file": "public/models/causeway/fallen-head-in-the-water-right.preview.glb",
+     "bytes": 2337816,
+     "sha256": "cde2c5321c0978d62794e525e99b75312d32ebbe9557242a9d1b5b033d64ae80",
+     "layoutSolid": "Fallen head in the water, right",
+     "sheetKey": "T-G",
+     "meshes": [
+      {
+       "material": "causeway-head-stone-pitted-with-lichen",
+       "triangles": 32934,
+       "points": 16478
+      }
+     ],
+     "plantFeet": [],
+     "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
+     "mapSize": 2048,
+     "voxelM": 0.007,
+     "seed": 46198,
+     "boxMin": [
+      -0.9026,
+      -0.8106,
+      -0.0
+     ],
+     "boxMax": [
+      0.8976,
+      0.8621,
+      2.2008
+     ],
+     "boxNote": "The sculpt's own box in Blender's axes (x right, y back, z up), metres, the head's foot at z 0.",
+     "blender": "4.5.17 LTS",
+     "variant": {
+      "head": "Fallen head in the water, right",
+      "seedAdd": 44262,
+      "roots": {
+       "takenOut": [
+        1,
+        2,
+        5,
+        10,
+        16,
+        18
+       ],
+       "turned": 14
+      },
+      "rootsNotHeldOff": {
+       "takenOut": [],
+       "turned": 2
+      },
+      "bandBreakAt": -0.062,
+      "chipCount": 17,
+      "keptTriangles": 100000,
+      "note": "What variants.py drew for this head from its own chance stream (the config's seed and the head's name in the layout); every other number is the sample head's.",
+      "lying": true
+     },
+     "lying": {
+      "tall": 2.2,
+      "wide": 1.6,
+      "deep": 1.6,
+      "note": "A fallen head: the stone alone, upright in its file (its foot at the origin), its height the long side of the layout's box; the scene lays it on its side inside that box. Metres."
+     },
+     "heightSheet": {
+      "file": "public/models/causeway/fallen-head-in-the-water-right.preview.stone-height.png",
+      "material": "causeway-head-stone-pitted-with-lichen",
+      "sizePx": 2048,
+      "bytes": 1369680,
+      "sha256": "653c93f6d1923ea2929291f743e71f02a800cbb5b22e48a30bc541515ec239f2",
+      "depthM": 0.03,
+      "pitShadeUnder": 0.0
+     }
+    }
+   }
+  }
+ },
+ "fallenNote": "The fallen heads of the unit that have a built form, by their names in world/layout.json: for each, the record of the file drawn at each tier of the config. Each is the stone of a variant of the sample head, upright in its file (the record's lying: its height, width and depth in metres); the scene lays it on its side inside its box of the layout. No roots and no ferns yet. Where a record's own tier is lighter than the tier it stands under, that tier draws the lighter file."
 }

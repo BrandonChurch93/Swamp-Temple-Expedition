@@ -414,26 +414,46 @@
       "id": "causeway.fallen-head-in-the-water-left",
       "name": "Fallen head in the water, left",
       "method": "Hero things",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/causeway/draw.ts",
-          "src/scenes/standins.ts"
-        ]
+          "public/models/causeway/fallen-head-in-the-water-left.rough.glb",
+          "public/models/causeway/fallen-head-in-the-water-left.rough.stone-height.png",
+          "public/models/causeway/fallen-head-in-the-water-left.preview.glb",
+          "public/models/causeway/fallen-head-in-the-water-left.preview.stone-height.png",
+          "public/models/causeway/models.json",
+          "src/scenes/causeway/sample/head.ts",
+          "src/scenes/causeway/draw.ts"
+        ],
+        "script": {
+          "branch": "agent/hero-bake",
+          "commit": "9210b685a45d166c449888a25380904f263f15d1",
+          "path": "pipeline/blender/causeway/sample/sculpt_head.py"
+        }
       }
     },
     {
       "id": "causeway.fallen-head-in-the-water-right",
       "name": "Fallen head in the water, right",
       "method": "Hero things",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/causeway/draw.ts",
-          "src/scenes/standins.ts"
-        ]
+          "public/models/causeway/fallen-head-in-the-water-right.rough.glb",
+          "public/models/causeway/fallen-head-in-the-water-right.rough.stone-height.png",
+          "public/models/causeway/fallen-head-in-the-water-right.preview.glb",
+          "public/models/causeway/fallen-head-in-the-water-right.preview.stone-height.png",
+          "public/models/causeway/models.json",
+          "src/scenes/causeway/sample/head.ts",
+          "src/scenes/causeway/draw.ts"
+        ],
+        "script": {
+          "branch": "agent/hero-bake",
+          "commit": "9210b685a45d166c449888a25380904f263f15d1",
+          "path": "pipeline/blender/causeway/sample/sculpt_head.py"
+        }
       }
     },
     {

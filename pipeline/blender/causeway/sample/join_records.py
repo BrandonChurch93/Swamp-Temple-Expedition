@@ -1,7 +1,7 @@
 """Joins the records the bake wrote, one a tier (sculpt_head.py --export --record, on the bake branch), into
 the table of the made models that the config names (units.<unit>.build.models, the unit being the folder
 this script lies under). A record whose head is not the sample head goes under `others`, by its head's name in
-the layout. Run from the root of the repo: python3 join_records.py <record> <record> ...
+the layout, and under `fallen` where the record says the head lies (sculpt_head.py --lying). Run from the root of the repo: python3 join_records.py <record> <record> ...
 Imports nothing of Blender."""
 import json
 import os
@@ -18,10 +18,11 @@ lighter = C["units"][unit]["build"]["sampleHead"]["triangles"]  # the most trian
 heavy = sorted(names, key=lambda t: -lighter[t] if t in lighter else float("-inf"))  # the tiers, the heaviest first
 tiers = {}
 others = {}  # the other heads (the lead's note n2500 of Dec 4, 2026, point 2), by their names in the layout: a record a tier
+fallen = {}  # the fallen heads, by their names in the layout: a record a tier, each the stone alone
 for path in sys.argv[1:]:
     with open(path) as f:
         r = json.load(f)
-    into = tiers if r["layoutSolid"] == sample else others.setdefault(r["layoutSolid"], {})
+    into = tiers if r["layoutSolid"] == sample else (fallen if r.get("lying") else others).setdefault(r["layoutSolid"], {})
     if r["tier"] in into:
         raise SystemExit("two records of " + r["layoutSolid"] + " for the tier " + r["tier"])
     with open(os.path.join(ROOT, r["file"]), "rb") as f:
@@ -37,12 +38,12 @@ for path in sys.argv[1:]:
 missing = [t for t in names if t not in tiers]
 if missing:
     raise SystemExit("no record for: " + ", ".join(missing))
-for name, made in others.items():  # a tier another head has no file for draws the file of the next lighter tier that has one (the far heads may be lighter files)
+for name, made in list(others.items()) + list(fallen.items()):  # a tier another head has no file for draws the file of the next lighter tier that has one (the far heads may be lighter files)
     if heavy[-1] not in made:
         raise SystemExit("no record of " + name + " for the lightest tier, " + heavy[-1])
     for i in range(len(heavy) - 2, -1, -1):
         made.setdefault(heavy[i], made[heavy[i + 1]])
-every = list(tiers.values()) + [r for made in others.values() for r in {id(x): x for x in made.values()}.values()]
+every = list(tiers.values()) + [r for made in list(others.values()) + list(fallen.values()) for r in {id(x): x for x in made.values()}.values()]
 table = {
     "what": "The table of the made models of the sample causeway head: a record for each tier of the config, each written by the bake (sculpt_head.py --export --record --tier) and joined by join_records.py. It lies beside the files it names. Read by code by src/scenes/" + unit + "/sample/ and its test.",
     "maps": {},
@@ -57,6 +58,9 @@ table = {
 if others:
     table["others"] = {name: {"tiers": {t: made[t] for t in names}} for name, made in others.items()}
     table["othersNote"] = "The other heads of the unit that have a built form, by their names in world/layout.json: for each, the record of the file drawn at each tier of the config. Each is a variant of the sample head, baked by the same script from a data file that variants.py wrote (its draws stand in the record under variant). Where a record's own tier is lighter than the tier it stands under, that head has no file of the heavier tier and draws the lighter one there."
+if fallen:
+    table["fallen"] = {name: {"tiers": {t: made[t] for t in names}} for name, made in fallen.items()}
+    table["fallenNote"] = "The fallen heads of the unit that have a built form, by their names in world/layout.json: for each, the record of the file drawn at each tier of the config. Each is the stone of a variant of the sample head, upright in its file (the record's lying: its height, width and depth in metres); the scene lays it on its side inside its box of the layout. No roots and no ferns yet. Where a record's own tier is lighter than the tier it stands under, that tier draws the lighter file."
 out = os.path.join(ROOT, C["units"][unit]["build"]["models"])
 with open(out, "w") as f:
     json.dump(table, f, indent=1)

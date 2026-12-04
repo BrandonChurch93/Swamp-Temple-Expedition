@@ -169,6 +169,8 @@ export interface ModelLimits {
   noseBetween: [number, number];
   /** A triangle whose area is under the square of this length, in metres, has no area (head.json, `meshNoAreaM`). */
   noAreaM: number;
+  /** True for a fallen head: its file holds the stone alone, no roots and no ferns. */
+  stoneAlone?: boolean;
 }
 
 /** A plan in the world: from and to along x and along z, in metres. */
@@ -332,7 +334,8 @@ export function modelFaults(bytes: Uint8Array, sha256: string, record: ModelReco
       if (col.some((c) => c.length === 4 && c[3] < 0.999)) faults.push(`the vertex colour's alpha of "${name}" is not one.`);
     }
   }
-  for (const want of [limits.materials.stone, limits.materials.roots, limits.materials.plant]) if (!seen.includes(want)) faults.push(`the file has no mesh of the material "${want}".`);
+  for (const want of [limits.materials.stone, ...(limits.stoneAlone ? [] : [limits.materials.roots, limits.materials.plant])]) if (!seen.includes(want)) faults.push(`the file has no mesh of the material "${want}".`);
+  if (limits.stoneAlone) for (const name of seen) if (name !== limits.materials.stone) faults.push(`the file of a fallen head has a mesh of the material "${name}": it holds the stone alone.`);
   // a fern grows out of the head: each clump begins at its foot, and its foot lies on the stone or on a root
   const leaves = placed.get(limits.materials.plant);
   if (leaves) {
@@ -629,6 +632,119 @@ export function sheetFaults(
 /** A record of another head of the unit, with what variants.py drew for it as the bake wrote it down. */
 export interface OtherRecord extends TierRecord {
   variant?: { head: string; seedAdd: number; lean: [number, number]; bandBreakAt: number; chipCount: number };
+}
+
+/** One record of a fallen head: the stone alone, upright in its file, with the head's own measures as the bake wrote them. */
+export interface FallenRecord extends TierRecord {
+  lying?: { tall: number; wide: number; deep: number };
+  variant?: { head: string; seedAdd: number };
+}
+
+/**
+ * What is wrong with the fallen heads of the table of the made models (`fallen`, by the head's name in the
+ * layout; the lead's note n2500 of Dec 4, 2026, point 2) against the layout and the config. Nothing where:
+ * every thing of the area that is of the sample head's kind and that the layout turns has an entry, and no
+ * other name has one; each entry holds a record for every tier, made for that thing, of the tier it stands
+ * under or of a lighter one, no heavier than the config's count for the record's own tier and with that tier's
+ * side of maps; each record says the head lies, its height the long side of the layout's box (the box's x),
+ * its width the box's height and its depth the box's depth; and no file and no sha256 stands under two heads.
+ */
+export function fallenFaults(
+  fallen: Record<string, { tiers: Record<string, FallenRecord | undefined> }>,
+  solids: readonly LayoutSolid[],
+  keys: { solid: string; triangles: Record<string, number>; mapSide: Record<string, number> },
+  tiers: readonly string[],
+  full: string,
+): string[] {
+  const faults: string[] = [];
+  const sample = solids.find((s) => s.name === keys.solid);
+  if (!sample) return [`the layout has no thing "${keys.solid}".`];
+  const due = solids.filter((s) => s.kind === sample.kind && s.name !== sample.name && (s.turn_y_deg ?? 0) !== 0);
+  for (const s of due) if (!Object.hasOwn(fallen, s.name)) faults.push(`"${s.name}" lies in the layout as a fallen head and has no built form in the table.`);
+  const weight = (tier: string): number => (tier === full ? Infinity : keys.triangles[tier]);
+  const heavyFirst = [...tiers].sort((a, b) => weight(b) - weight(a));
+  const seen = { file: new Map<string, string>(), sha: new Map<string, string>() };
+  const once = (map: Map<string, string>, key: string, name: string, what: string): void => {
+    const before = map.get(key);
+    if (before !== undefined && before !== name) faults.push(`"${name}" and "${before}" have the same ${what}: one is a copy of the other.`);
+    map.set(key, name);
+  };
+  for (const [name, entry] of Object.entries(fallen)) {
+    const solid = due.find((s) => s.name === name);
+    if (!solid) { faults.push(`"${name}" has a built form among the fallen heads and is no turned thing of the sample head's kind in the layout.`); continue; }
+    const size = solid.size ?? [0, 0, 0];
+    let lightest = -1;
+    for (const tier of heavyFirst) {
+      const r = entry.tiers[tier];
+      if (!r) { faults.push(`"${name}" has no record for the tier "${tier}".`); continue; }
+      const own = heavyFirst.indexOf(r.tier);
+      if (own < 0) { faults.push(`the record of "${name}" under "${tier}" says it is of "${r.tier}", which is no tier of the config.`); continue; }
+      if (own < heavyFirst.indexOf(tier)) faults.push(`the record of "${name}" under "${tier}" is of the heavier tier "${r.tier}".`);
+      if (own < lightest) faults.push(`"${name}" draws a heavier file at "${tier}" than at a heavier tier.`);
+      lightest = Math.max(lightest, own);
+      if (r.layoutSolid !== name) faults.push(`the record of "${name}" under "${tier}" was made for "${r.layoutSolid}".`);
+      const count = r.meshes.reduce((sum, m) => sum + m.triangles, 0);
+      if (r.tier !== full && !(count <= keys.triangles[r.tier])) faults.push(`the model of "${name}" under "${tier}" has ${count} triangles, over the config's ${keys.triangles[r.tier]} for "${r.tier}".`);
+      if (r.mapSize !== keys.mapSide[r.tier]) faults.push(`the maps of "${name}" under "${tier}" are ${r.mapSize} px a side, the config has ${keys.mapSide[r.tier]} for "${r.tier}".`);
+      once(seen.file, r.file, name, 'file');
+      once(seen.sha, r.sha256, name, 'sha256');
+      const l = r.lying;
+      if (!l) { faults.push(`the record of "${name}" under "${tier}" does not say that the head lies.`); continue; }
+      if (Math.abs(l.tall - size[0]) > 1e-9) faults.push(`the head of "${name}" under "${tier}" is ${l.tall} m tall, which is not the long side of its box, ${size[0]} m.`);
+      if (Math.abs(l.wide - size[1]) > 1e-9 || Math.abs(l.deep - size[2]) > 1e-9) faults.push(`the head of "${name}" under "${tier}" is ${l.wide} by ${l.deep} m across, its box ${size[1]} by ${size[2]} m.`);
+      if (r.variant && r.variant.head !== name) faults.push(`the draws of the record of "${name}" under "${tier}" are those of "${r.variant.head}".`);
+    }
+    for (const tier of Object.keys(entry.tiers)) if (!tiers.includes(tier)) faults.push(`"${name}" has a record under "${tier}", which is no tier of the config.`);
+  }
+  return faults;
+}
+
+/** A direction as a turn leaves it (the turn a unit quaternion [x, y, z, w]). */
+function turnedAs(q: readonly number[], v: readonly number[]): number[] {
+  const [x, y, z, w] = q;
+  const t = [2 * (y * v[2] - z * v[1]), 2 * (z * v[0] - x * v[2]), 2 * (x * v[1] - y * v[0])];
+  return [v[0] + w * t[0] + y * t[2] - z * t[1], v[1] + w * t[1] + z * t[0] - x * t[2], v[2] + w * t[2] + x * t[1] - y * t[0]];
+}
+
+/**
+ * What is wrong with a fallen head as a thing to draw against the layout's thing: nothing where it is a built
+ * model of the unit with the record's file; its pose turns and never scales; the head lies (the file's own
+ * upright line is flat in the world); and every point of the file's stone, posed, stands inside the layout's
+ * box, turned as the layout turns it, by no more than `outM`, and reaches each face of it within `fillM`.
+ */
+export function lyingFaults(thing: BuiltModel, bytes: Uint8Array, solid: LayoutSolid, unit: string, file: string, stone: string, outM: number, fillM: number): string[] {
+  const faults: string[] = [];
+  const size = solid.size ?? [0, 0, 0];
+  if (thing.is !== 'model' || thing.standIn !== false) faults.push('the thing is not a built model.');
+  if (thing.unit !== unit || !thing.part.startsWith(`${unit}.`)) faults.push(`the thing is not a part of the unit ${unit}.`);
+  if (thing.file !== file) faults.push('the thing does not name the file of the record.');
+  const q = thing.pose.q;
+  if (Math.abs(Math.hypot(q[0], q[1], q[2], q[3]) - 1) > 1e-9) faults.push('the pose is no plain turn: it would scale the model.');
+  if (Math.abs(turnedAs(q, [0, 1, 0])[1]) > 1e-9) faults.push('the head does not lie: its own upright line is not flat.');
+  let glb: Glb;
+  try { glb = readGlb(bytes); } catch (e) { return [...faults, (e as Error).message]; }
+  const half = (-(solid.turn_y_deg ?? 0) * Math.PI) / 360;
+  const back = [0, Math.sin(half), 0, Math.cos(half)];
+  const min = [Infinity, Infinity, Infinity];
+  const max = [-Infinity, -Infinity, -Infinity];
+  let meshes = 0;
+  for (const mesh of glb.json.meshes ?? []) {
+    for (const prim of mesh.primitives) {
+      if (glb.json.materials?.[prim.material ?? -1]?.name !== stone) continue;
+      meshes += 1;
+      for (const point of rowsOf(glb, prim.attributes.POSITION)) {
+        const w = turnedAs(q, point);
+        const d = turnedAs(back, [w[0] + thing.pose.p[0] - solid.centre[0], w[1] + thing.pose.p[1] - solid.centre[1], w[2] + thing.pose.p[2] - solid.centre[2]]);
+        for (const k of [0, 1, 2]) { min[k] = Math.min(min[k], d[k]); max[k] = Math.max(max[k], d[k]); }
+      }
+    }
+  }
+  if (meshes === 0) return [...faults, `the file has no mesh of the material "${stone}".`];
+  for (const k of [0, 1, 2]) {
+    if (min[k] < -size[k] / 2 - outM || max[k] > size[k] / 2 + outM) faults.push(`the lying stone stands out of the layout's box along its ${'xyz'[k]}: ${min[k].toFixed(3)} to ${max[k].toFixed(3)} m about its middle.`);
+    if (min[k] > -size[k] / 2 + fillM || max[k] < size[k] / 2 - fillM) faults.push(`the lying stone does not fill the layout's box along its ${'xyz'[k]}: ${min[k].toFixed(3)} to ${max[k].toFixed(3)} m about its middle.`);
+  }
+  return faults;
 }
 
 /**
