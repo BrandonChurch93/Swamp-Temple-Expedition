@@ -435,12 +435,32 @@ def skin_colour(N, g, lo, seed, height_name=None, sheet=False):
     marks = fine_hollow(N, lo, height_name) if height_name and "pitShade" in N.n else np.zeros(nv)  # the moss and the wet keep the shape's own measure; the blue alone knows the marks
     if sheet and "pitShadeUnderSheet" in N.n:
         marks = marks * N("pitShadeUnderSheet")  # where a height sheet goes with the file, the page darkens the marks by the sheet: the blue is turned down so that the two do not double
-    col = np.stack([moss, wet, open_ * (1.0 - marks), np.ones(nv)], 1).astype(np.float32)
+    lit = np.ones(nv)
+    if "browShade" in N.n:
+        # the shade of what stands over a point (the brow over the eye, the band over the brow, the nose over the lip): from the point, up
+        # and outward at a few angles, a way of a named reach is walked in steps; a way that meets stone is shut. The blue alone knows it:
+        # the moss and the wet keep the shape's own measure.
+        bs = N("browShade")  # the reach in metres, the steps of a way, how dark a point with every way shut is, the lift off the skin in metres, then the angles up in degrees
+        reach, steps, dark, lift = float(bs[0]), int(bs[1]), float(bs[2]), float(bs[3])
+        flat = no.copy()
+        flat[:, 2] = 0.0
+        ln = np.linalg.norm(flat, axis=1, keepdims=True)
+        flat = np.where(ln > 1e-6, flat / np.maximum(ln, 1e-6), 0.0)
+        shut = np.zeros(nv)
+        for a in bs[4:]:
+            way = flat * math.cos(math.radians(a))
+            way[:, 2] = math.sin(math.radians(a))
+            hit = np.zeros(nv, bool)
+            for step in np.linspace(reach / steps, reach, steps):
+                hit |= sample_field(g, co + no * lift + way * step) < 0.0
+            shut += hit
+        lit = 1.0 - dark * shut / len(bs[4:])
+    col = np.stack([moss, wet, open_ * (1.0 - marks) * lit, np.ones(nv)], 1).astype(np.float32)
     ca = me.color_attributes.new("Color", "FLOAT_COLOR", "POINT")
     ca.data.foreach_set("color", col.ravel())
     me.color_attributes.active_color = ca
     me.color_attributes.render_color_index = me.color_attributes.find("Color")
-    return {"moss": float(moss.mean()), "wet": float(wet.mean()), "open": float(open_.mean()), "marks": float(marks.mean()), "pointsInAMark": int((marks > 0.25).sum())}
+    return {"moss": float(moss.mean()), "wet": float(wet.mean()), "open": float(open_.mean()), "marks": float(marks.mean()), "pointsInAMark": int((marks > 0.25).sum()), "lit": float(lit.mean()), "pointsInShade": int((lit < 0.75).sum())}
 
 
 def bark_material(N, name="bark-detail"):
