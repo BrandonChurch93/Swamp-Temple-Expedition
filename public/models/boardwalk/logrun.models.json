@@ -1,0 +1,83 @@
+{
+ "unit": "logrun",
+ "seed": 1936,
+ "blender": "4.5.17 LTS",
+ "frame": "the frame of world/layout.json, metres, +y up; every file stands at its place with no pose",
+ "vertexColour": "as the hall of roots' script writes it (pipeline/blender/roots/build.py)",
+ "note": "The files of the unit logrun that the hall of roots' script makes for it (pipeline/blender/logrun/stone.py on the bake branch), laid in this folder under the unit's name: they wear no sheet of models.json beside this table; their surfaces are the look's, by the names of their materials.",
+ "parts": [
+  {
+   "part": "logrun.beam-between-the-piers",
+   "file": "logrun-beam-between-the-piers.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 228,
+   "bytes": 13524
+  },
+  {
+   "part": "logrun.floor-slabs",
+   "file": "logrun-floor-slabs.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 6063,
+   "bytes": 332184
+  },
+  {
+   "part": "logrun.left-wall",
+   "file": "logrun-left-wall.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 11288,
+   "bytes": 638668
+  },
+  {
+   "part": "logrun.right-wall",
+   "file": "logrun-right-wall.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 11711,
+   "bytes": 661704
+  },
+  {
+   "part": "logrun.roof-slabs-far",
+   "file": "logrun-roof-slabs-far.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 1364,
+   "bytes": 65080
+  },
+  {
+   "part": "logrun.roof-slabs-near",
+   "file": "logrun-roof-slabs-near.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 3308,
+   "bytes": 152076
+  },
+  {
+   "part": "logrun.wall-pier-left",
+   "file": "logrun-wall-pier-left.glb",
+   "materials": [
+    "ripple-ring-carved-stone"
+   ],
+   "triangles": 462,
+   "bytes": 27032
+  },
+  {
+   "part": "logrun.wall-pier-right",
+   "file": "logrun-wall-pier-right.glb",
+   "materials": [
+    "ripple-ring-carved-stone"
+   ],
+   "triangles": 408,
+   "bytes": 23568
+  }
+ ],
+ "maps": {}
+}

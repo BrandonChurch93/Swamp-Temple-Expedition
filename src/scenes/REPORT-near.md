@@ -2,6 +2,10 @@
 
 Written Dec 4, 2026, 10:51 AM MT (clock). The lead reads here what its step rests on (the lead's note n2441, point 3). Newest landing first.
 
+## agent/scenes-near-logrun: the log run's first built pass (n2500 point 2, n2510 point 1)
+
+Written 3:55 PM MT (clock). The whole of it lies in `src/scenes/logrun/REPORT-near.md`, beside `REPORT-far.md`. In short, MEASURED: 8 of the log run's 11 rows are built stone (34,832 triangles, 1,913,836 bytes), the three spiked logs stay stand-ins; the key `units.logrun.build.models` = `public/models/boardwalk/logrun.models.json`; the pair `logrun-test-S06-and-first-built-pass-take-1-film.jpg` with its three lines is in that file. The landing's head `167e9d5e` is green: the four alone, 3:19:29 to 3:48:50 PM MT, build 0; 195 files of 195, 2,109 tests passed, 1 expected fail, 2 skipped; tsc 0; determinism PASS.
+
 ## agent/scenes-near-landing: the landing's first built pass (n2500 point 2, n2510 points 2 and 3)
 
 Written 3:16 PM MT (clock). Nothing here is called finished: it is a first pass, shown rough.
