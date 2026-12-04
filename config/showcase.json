@@ -2152,6 +2152,14 @@
       "logPaceGainPerMNote": "How much of the walking speed he adds or takes off for each metre he is behind or ahead of his planned place on the line along the logs. The build's starting number, set in Phase 2 (addendum 005, rule 23), free to tune.",
       "stayLookTimes": 1.3,
       "stayLookTimesNote": "How long a look at one of the stays lasts beside a plain look (lookSeconds). The build's starting number, set in Phase 2 (addendum 005, rule 23), free to tune.",
+      "curtainStandBackM": 0.9,
+      "curtainStandBackMNote": "How far from the face of vines that are cut (the boardwalk's curtain, and the vines after it) he stands to cut them, in metres: so far that the arm, out as far as it goes (armReachM), still brings the outer third of the blade to them at the far end of a pass, and that the hand stays within the scene's reach of them (units.<unit>.build.cut.reachM) through each pass. The build's starting number, set in Phase 2 (addendum 005, rule 23), free to tune.",
+      "curtainPasses": [
+        { "from": [0.28, -0.1], "to": [-0.26, -0.32], "bow": [0.05, 0.1], "times": 1 },
+        { "from": [-0.3, -0.3], "to": [0.26, -0.1], "bow": [0.02, -0.08], "times": 0.56 },
+        { "from": [0.1, -0.09], "to": [-0.06, -0.34], "bow": [0.09, 0.02], "times": 0.92 }
+      ],
+      "curtainPassesNote": "The passes of the blade through vines that are cut, in their order, taken again from the first where the vines take more passes than these: from where to where the blade is drawn across their face (each a pair: metres to the side of the hand with the blade from the point of the face straight before him, and metres over his eyes), how the hand's way bows beside the straight one (to that side, and up, in metres), and how fast the pass is beside the scene's own (times). No two alike: down across from his own side, back across and up, and a chop down the middle. The build's starting number, set in Phase 2 (addendum 005, rule 23), free to tune.",
       "feelVeerMostDeg": 90,
       "feelVeerMostDegNote": "The most he turns off the straight way to his point, to either side, to go round a thing that stands in it, in degrees; where no heading within it is free he stops before the thing. The build's starting number, set in Phase 2 (addendum 005, rule 23), free to tune.",
       "brakeWayShare01": 0.9,

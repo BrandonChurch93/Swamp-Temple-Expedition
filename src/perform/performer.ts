@@ -76,6 +76,8 @@ export class Performer {
   private speed = 0; private travelYaw = 0; private stepPhase = 0; private duck = 0; private duckV = 0;
   /** What the eyes are on: a point of the world, or nothing (the way ahead). */
   gaze: Vec3 | (() => Vec3) | null = null;
+  /** A share of his pace for a while: he walks slower while he looks at a thing beside the way. 1 is his pace. */
+  paceNow = 1;
   /** How far the head is asked to be lowered, in metres. */
   duckM = 0;
   private way: [number, number][] = [];
@@ -177,6 +179,16 @@ export class Performer {
     const waters = [...this.world.ground.waters, ...movingOf(this.world, this.state).flatMap((m) => m.moving.waters)];
     const tops = waters.filter((w) => inside(w.shape, x, z) && topOf(w.shape) > floor).map((w) => topOf(w.shape));
     return tops.length > 0 ? Math.max(...tops) : null;
+  }
+
+  /** The surface of open water at a place: water that no floor lies over; null where there is none. */
+  openWaterAt(x: number, z: number): number | null {
+    const waters = [...this.world.ground.waters, ...movingOf(this.world, this.state).flatMap((m) => m.moving.waters)];
+    const tops = waters.filter((w) => inside(w.shape, x, z)).map((w) => topOf(w.shape));
+    if (tops.length === 0) return null;
+    const top = Math.max(...tops);
+    const floor = floorAt(this.world.ground, x, z);
+    return floor !== null && floor >= top ? null : top;
   }
 
   /** The solid things as they stand at this tick. */
@@ -517,7 +529,7 @@ export class Performer {
       const facingIt = this.ask.back === true ? 1 : clamp((100 - off) / 60, 0.15, 1);
       // No speed is held: the pace rises and falls with each step and drifts slowly.
       const pace = 1 - n.paceVary01 * (0.5 + 0.25 * Math.sin(TURN * this.stepPhase) + 0.25 * this.paceDrift[1](t));
-      top = Math.min(here, ahead) * share * facingIt * pace;
+      top = Math.min(here, ahead) * share * facingIt * pace * this.paceNow;
       if (this.ask.stop !== false) top = Math.min(top, Math.sqrt(2 * n.brakeMps2 * left * n.brakeWayShare01));
       // He brakes before what stops the body, as before a point he stops at, and does not walk into it.
       if (way && way.free < brakeWay) {
