@@ -431,6 +431,22 @@ export function rideIn(sources: WalkSources, preset: string, stop = 0): { from: 
   return null;
 }
 
+const floorsBy = new WeakMap<World, Map<string, readonly Floor[]>>();
+
+/**
+ * The floors of the ground that are his in a state of the table: all but those marked as no floor in the state's
+ * unit (./contract.ts, Floor, `notIn`).
+ */
+export function floorsIn(world: World, at: string): readonly Floor[] {
+  if (!world.ground.floors.some((f) => f.notIn !== undefined)) return world.ground.floors;
+  const unit = indexOf(world).states.get(at)?.unit ?? '';
+  let by = floorsBy.get(world);
+  if (!by) floorsBy.set(world, (by = new Map()));
+  let floors = by.get(unit);
+  if (!floors) by.set(unit, (floors = world.ground.floors.filter((f) => !f.notIn?.includes(unit))));
+  return floors;
+}
+
 /**
  * The floor the walker comes in on, or null: a moving floor he stands on that is on its way in along the line of a
  * solid of the layout (`line_in` of world/layout.json, a solid of the unit of the state he is in), short of the
@@ -619,7 +635,7 @@ export function stepState(world: World, before: WorldState, inputs: TickInputs):
   // The deck of a boat that comes in is his one floor till it lies at its rest, and the deck of one that carries
   // him off from the tick it has left its place: its edge is shut on every side.
   const deck = comingIn(world, before, was) ?? goingOut(world, before, was);
-  const floors = deck ? [deck] : [...world.ground.floors, ...was.flatMap((m) => m.moving.floors)];
+  const floors = deck ? [deck] : [...floorsIn(world, before.walker.table.at), ...was.flatMap((m) => m.moving.floors)];
 
   // 1. The walker turns and moves. A turn of the rig is about the body, so that a turn alone moves nobody.
   const y0 = before.walker.feet[1];

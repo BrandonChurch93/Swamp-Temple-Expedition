@@ -7,20 +7,26 @@
 // Its broken copy, "a boat whose edge is open", was run by hand on Dec 3, 2026, 10:32 PM MT: with `goingOut` of
 // ./state.ts left out of the step (the walk as it was), the test of the ride out fails
 // ("escape/press/ride/ahead-right: expected [ Array(601) ] to deeply equal []"): he leaves the boat over the
-// corner of its bow. The glide's broken copies are ./deck.test.ts's. The lists that press off the flight before he boards are not built yet, and this file says
-// nothing of them. No number of the layout or the config is written down here.
+// corner of its bow. The glide's broken copies are ./deck.test.ts's.
+//
+// The crossing's bed in the escape (rule 3; the ruling's point 7; the mark `notIn` of ./contract.ts and the key
+// `noFloorIn` of the unit's `build`): "In the escape they come onto the crossing's bed at no tick", with the lists
+// that press off the flight beside the boat before he boards, down to its last step. Its broken copy stands in
+// this file: "the crossing's bed as his floor in the escape", a world in which the key names nothing.
+// No number of the layout or the config is written down here.
 import { describe, expect, it, vi } from 'vitest';
 import { resolve } from 'node:path';
 import { boarding, boatOf } from '../scenes/escape/system.ts';
-import type { World, WorldState } from './contract.ts';
+import type { Shape, World, WorldState } from './contract.ts';
 import { REACHED_M } from './drive.ts';
-import { boatLists, deckUnder, glideIn, rideLists, rideSite, type Ride } from './boats.ts';
+import { boatLists, deckUnder, flightLists, glideIn, rideLists, rideSite, type Ride } from './boats.ts';
 import { freeFigures, playFree, type FreeList } from './free.ts';
 import { inside, topOf } from './geometry.ts';
 import { readWalkSources } from './sources-node.ts';
 import { makeState, makeWorld, stepState, stillInputs } from './state.ts';
 import { moveToward } from './drive.ts';
 import { gatherSystems } from './systems.ts';
+import { allStates } from './table.ts';
 import { SLOW_TEST_MS } from './testworld.ts';
 
 vi.setConfig({ testTimeout: SLOW_TEST_MS, hookTimeout: SLOW_TEST_MS });
@@ -34,6 +40,38 @@ const told = boarding(sources, world.table);
 const ride: Ride = { from: told.from, carried: told.carried, line: boatOf(sources).line };
 const site = rideSite(world, ride);
 const out = rideLists(world, ride);
+const flight = flightLists(world, ride);
+
+/** The floors of the layout that the config marks as no floor in the states of other units: each with its units. */
+const marked: { name: string; units: string[]; shape: Shape }[] = sources.layout.areas.flatMap((area) => {
+  const build = (sources.config.units as unknown as Record<string, { build?: { noFloorIn?: Record<string, string[]> } } | undefined>)[area.unit]?.build;
+  return Object.entries(build?.noFloorIn ?? {}).map(([name, units]) => {
+    const s = area.solids.find((x) => x.name === name)!;
+    return { name, units, shape: { kind: 'box' as const, centre: [s.centre[0], s.centre[1], s.centre[2]] as [number, number, number], size: [s.size![0], s.size![1], s.size![2]] as [number, number, number], turnYDeg: s.turn_y_deg ?? 0 } };
+  });
+});
+
+/** The site with no floor marked: the crossing's bed his floor in the escape too. */
+function unmarked(): World {
+  const config = structuredClone(sources.config);
+  for (const unit of Object.values(config.units as unknown as Record<string, { build?: { noFloorIn?: unknown } }>)) if (unit.build?.noFloorIn !== undefined) unit.build.noFloorIn = {};
+  return makeWorld({ ...sources, config }, gatherSystems());
+}
+
+/** The ticks of a list at which his feet stand on a marked floor, in a state of a unit it is marked for, with no other floor of the ground under them there. */
+function onMarked(w: World, list: FreeList): string[] {
+  const faults: string[] = [];
+  const unitOf = new Map(allStates(w.table).map((s) => [s.id, s.unit]));
+  playFree(w, list, (s) => {
+    const [x, y, z] = s.walker.feet;
+    const held = (shape: Shape): boolean => Math.abs(topOf(shape) - y) <= REACHED_M && inside(shape, x, z);
+    for (const m of marked) {
+      if (!m.units.includes(unitOf.get(s.walker.table.at) ?? '') || !held(m.shape)) continue;
+      if (!w.ground.floors.some((f) => JSON.stringify(f.shape) !== JSON.stringify(m.shape) && f.notIn === undefined && held(f.shape))) faults.push(`${list.name}: at tick ${s.tick} his feet stand on "${m.name}"`);
+    }
+  });
+  return faults;
+}
 
 /** A list played once: the tick his feet first stood on a floor that moves, the ticks after it at which they stood on none, and its states. */
 function ridden(w: World, list: FreeList): { firstOn: number | null; off: number[]; states: WorldState[] } {
@@ -135,3 +173,42 @@ describe('the lists on the boat in the escape', () => {
     expect(state.walker.table.at).toBe(ride.from);
   });
 });
+
+describe('the crossing\'s bed in the escape', () => {
+  it('is marked as no floor in the states of the escape, and is a floor of the ground as ever', () => {
+    expect(marked.length).toBeGreaterThan(0);
+    for (const m of marked) {
+      const floor = world.ground.floors.find((f) => JSON.stringify(f.shape) === JSON.stringify(m.shape));
+      expect(floor, m.name).toBeDefined();
+      expect(floor!.notIn, m.name).toEqual(m.units);
+      expect(m.units, m.name).toContain(site.unit);
+    }
+  });
+
+  it('holds the lists that press off the flight beside the boat: two on each side, down to its last step, none boards, each stands still through its press, and at no tick do his feet come onto the bed', () => {
+    expect(flight.map((l) => l.name).sort()).toEqual(['left', 'right'].flatMap((s) => ['down', 'side'].map((l) => `escape/press/flight/${s}/${l}`)).sort());
+    for (const list of flight) {
+      expect(onMarked(world, list), list.name).toEqual([]);
+      const states: WorldState[] = [];
+      playFree(world, list, (s) => states.push(s));
+      expect(states.every((s) => s.walker.table.at === ride.from), list.name).toBe(true);
+      expect(states.every((s) => onGround(world, s)), list.name).toBe(true);
+      const pressed = states.slice(-figures.pressTicks);
+      if (list.name.endsWith('/down')) {
+        const [first, last] = [pressed[0].walker.feet, pressed[pressed.length - 1].walker.feet];
+        expect(Math.hypot(last[0] - first[0], last[2] - first[2]), list.name).toBeLessThan(REACHED_M);
+      }
+      // Down the flight: he ends lower than he was made, and stands where he stood a tick before.
+      expect(states[states.length - 1].walker.feet[1], list.name).toBeLessThan(states[0].walker.feet[1]);
+      expect(states[states.length - 1].walker.feet, list.name).toEqual(states[states.length - 2].walker.feet);
+      expect(list.setBackTick, list.name).toBeNull();
+    }
+    for (const list of out) expect(onMarked(world, list), list.name).toEqual([]);
+  });
+
+  it('fails on the broken copy with the crossing\'s bed as his floor in the escape: there the lists that press on down the flight stand on it', () => {
+    const broken = unmarked();
+    for (const list of flight.filter((l) => l.name.endsWith('/down'))) expect(onMarked(broken, list).length, list.name).toBeGreaterThan(0);
+  });
+});
+

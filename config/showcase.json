@@ -448,6 +448,12 @@
         "stairsNote": "Ways of steps that world/layout.json does not give and the walk needs: the way down off the broken end of the boardwalk into the water, 1.5 m in 8 rises over 0.65 m, 0.8 m across. A stretch as in places, with rises of one height. Each is the build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
         "falls": [],
         "fallsNote": "Floors a fall ends on: none of the crossing's own (the bed in front of the broken end is the boardwalk's). The build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
+        "noFloorIn": {
+          "Bed under the crossing": [
+            "escape"
+          ]
+        },
+        "noFloorInNote": "Floors of world/layout.json that are no floor of the walk while the table stands in a state of another unit: the solid's name, and the units (addendum 013, rule 3: in the escape the crossing is not waded, the layout has it then as crossed by boat, not on foot, so the crossing's bed is no floor of the walk in the escape; from the flight he steps onto the boat or back up, and not onto the bed; the lead's ruling of Dec 3, 2026, 8:44 PM MT, point 7). The floor takes the mark notIn (src/walk/contract.ts, Floor; groundOf in src/scenes/area.ts), and so does every seam found only with it. It is drawn as ever, and on the way in it is his floor. The build's starting choice (addendum 005, rule 23), set by the builder of src/walk/.",
         "handThrough": {
           "verb": "hand through",
           "thing": "water",
