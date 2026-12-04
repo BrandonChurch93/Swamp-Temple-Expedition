@@ -97,6 +97,20 @@ export function gripTurn(side: Side): Quat {
   return turnOfRows([-n[0], -n[1], -n[2]], f, a);
 }
 
+/**
+ * How the skin of a hand is turned to the hold while it is shut round the ring of the light: about the rod of
+ * its own grip, which is the ring's wire, by hands.build.lanternHoldTurnDeg, the fingers up. The fist stays on
+ * the ring where the hold has it; the back of the hand comes to stand along the forearm that rises to it.
+ */
+export function ringTurn(world: World, side: Side): Quat {
+  const a = toUnit(SKINS[side].grip.axis as unknown as Vec3);
+  if (!a) return [0, 0, 0, 1];
+  // The rod runs toward the little finger's side: on the right hand a turn about it lifts the fingers, on the left one lowers them.
+  const half = ((a[0] >= 0 ? 1 : -1) * buildOf(world).lanternHoldTurnDeg * Math.PI) / 360;
+  const s = Math.sin(half);
+  return [a[0] * s, a[1] * s, a[2] * s, Math.cos(half)];
+}
+
 /** Where the skin of a hand stands at this tick: the place and the turn of its file's origin, the wrist. */
 export function skinPose(world: World, slot: HandsSlot, hand: HandName): Pose {
   const n = buildOf(world);
@@ -106,8 +120,8 @@ export function skinPose(world: World, slot: HandsSlot, hand: HandName): Pose {
   const thing = held ? slot.things[held.id] : undefined;
   const kind: ThingKind | null = held ? kindOf(world, held.id) : null;
   if (held && thing?.pose && kind !== 'plain') {
-    // Shut round the grip of a blade or the top of a light: the grip of the file lies on the point of the thing a hand closes on.
-    const q = kind === 'blade' ? quatTimes(part.pose.q, gripTurn(side)) : part.pose.q;
+    // Shut round the grip of a blade or the ring of a light: the grip of the file lies on the point of the thing a hand closes on.
+    const q = quatTimes(part.pose.q, kind === 'blade' ? gripTurn(side) : ringTurn(world, side));
     const on = gripPoint(world, held, thing.pose);
     const off = turnedBy(SKINS[side].grip.centre as unknown as Vec3, q);
     return { p: [on[0] - off[0], on[1] - off[1], on[2] - off[2]], q: [q[0], q[1], q[2], q[3]] };
