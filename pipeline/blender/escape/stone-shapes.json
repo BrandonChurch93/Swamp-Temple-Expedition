@@ -1,5 +1,5 @@
 {
- "note": "The shapes of the escape's stone, read by pipeline/blender/escape/stone.py, which runs the hall of roots' script (pipeline/blender/roots/build.py) for the unit `escape`. `only` names the solids of world/layout.json that this script builds: the block that falls in the hall. The boat, the wave and the waters are not made here.",
+ "note": "The shapes of what the escape has made by script, read by pipeline/blender/escape/stone.py, which runs the hall of roots' script (pipeline/blender/roots/build.py) for the unit `escape`. `only` names the solids of world/layout.json that are laid as stone: the block that falls in the hall. `boards` names the things made of boards: the flat boat. The wave and the waters are not made here.",
  "only": [
   "Falling blocks in the hall"
  ],
@@ -147,13 +147,11 @@
      "jointM": [
       0.0,
       0.0
-     ],
-     "chipShare01": 1.0,
-     "brokenShare01": 1.0
+     ]
     }
    }
   ],
-  "facesNote": "The falling block is one stone with all six faces made (pipeline/blender/roots/build.py, facing): no joint is taken off it, so that it fills the layout's box; it is chipped and broken at its edges as a stone torn from the roof.",
+  "facesNote": "The falling block is one stone with all six faces made (pipeline/blender/roots/build.py, facing): no joint is taken off it, so that it fills the layout's box; its wear and its chips are the hall's wall stone's.",
   "pier": {
    "material": "Wet wall block stone",
    "courseM": [
@@ -184,5 +182,217 @@
    "ringCellM": 0.024
   }
  },
- "tiersNote": "Two sets from one source (kit/06-ASSETS.md, Built assets): the same stones in the same places, drawn from the same seeds; the rough set cuts each face in fewer points and each ring coarser."
+ "tiersNote": "Two sets from one source (kit/06-ASSETS.md, Built assets): the same stones in the same places, drawn from the same seeds; the rough set cuts each face in fewer points and each ring coarser.",
+ "boards": {
+  "note": "The flat boat, first pass (the lead's note n2500 of Dec 4, 2026, 2:38 PM MT; kit/03-METHOD.md, Hero things: by Blender script). A flat-bottomed boat of boards inside its box of world/layout.json: a bottom of boards, a deck of boards with its top at the height the layout's path has the walker stand at in the boat, ribs between them, two sides of two strakes each, a board across each end, and a rail along each side. Every board is one worn box, set by shares of the thing's box (`from01`, `to01`: x across, y up, z along); a row is cut into `count` boards across the axis `across` with `gapM` between them. `over` holds the wear, chips and edges of a board in the place of a stone's. The ends are square: the boat's rake is not made. Metres. The build's own starting numbers; nothing here is judged.",
+  "things": {
+   "Flat boat, waiting": {
+    "material": "Dock and boardwalk wood",
+    "over": {
+     "wearM": 0.004,
+     "wearScaleM": 0.5,
+     "chipM": 0.012,
+     "chipShare01": 0.25,
+     "brokenM": 0.03,
+     "brokenShare01": 0.1,
+     "leanM": 0.004,
+     "edgeM": [
+      0.004,
+      0.009
+     ]
+    },
+    "boards": [
+     {
+      "what": "the bottom",
+      "from01": [
+       0.04,
+       0.0,
+       0.02
+      ],
+      "to01": [
+       0.96,
+       0.09,
+       0.98
+      ],
+      "count": 5,
+      "across": 0,
+      "gapM": 0.006
+     },
+     {
+      "what": "a rib",
+      "from01": [
+       0.05,
+       0.09,
+       0.144
+      ],
+      "to01": [
+       0.95,
+       0.48,
+       0.156
+      ]
+     },
+     {
+      "what": "a rib",
+      "from01": [
+       0.05,
+       0.09,
+       0.319
+      ],
+      "to01": [
+       0.95,
+       0.48,
+       0.331
+      ]
+     },
+     {
+      "what": "a rib",
+      "from01": [
+       0.05,
+       0.09,
+       0.494
+      ],
+      "to01": [
+       0.95,
+       0.48,
+       0.506
+      ]
+     },
+     {
+      "what": "a rib",
+      "from01": [
+       0.05,
+       0.09,
+       0.669
+      ],
+      "to01": [
+       0.95,
+       0.48,
+       0.681
+      ]
+     },
+     {
+      "what": "a rib",
+      "from01": [
+       0.05,
+       0.09,
+       0.844
+      ],
+      "to01": [
+       0.95,
+       0.48,
+       0.856
+      ]
+     },
+     {
+      "what": "the deck",
+      "deck": true,
+      "thickM": 0.03,
+      "from01": [
+       0.05,
+       0.0,
+       0.03
+      ],
+      "to01": [
+       0.95,
+       0.0,
+       0.97
+      ],
+      "count": 6,
+      "across": 0,
+      "gapM": 0.008
+     },
+     {
+      "what": "the left side",
+      "from01": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "to01": [
+       0.045,
+       0.94,
+       1.0
+      ],
+      "count": 2,
+      "across": 1,
+      "gapM": 0.005
+     },
+     {
+      "what": "the right side",
+      "from01": [
+       0.955,
+       0.0,
+       0.0
+      ],
+      "to01": [
+       1.0,
+       0.94,
+       1.0
+      ],
+      "count": 2,
+      "across": 1,
+      "gapM": 0.005
+     },
+     {
+      "what": "the end toward the temple",
+      "from01": [
+       0.045,
+       0.0,
+       0.0
+      ],
+      "to01": [
+       0.955,
+       0.94,
+       0.012
+      ],
+      "count": 2,
+      "across": 1,
+      "gapM": 0.005
+     },
+     {
+      "what": "the far end",
+      "from01": [
+       0.045,
+       0.0,
+       0.988
+      ],
+      "to01": [
+       0.955,
+       0.94,
+       1.0
+      ],
+      "count": 2,
+      "across": 1,
+      "gapM": 0.005
+     },
+     {
+      "what": "the left rail",
+      "from01": [
+       0.0,
+       0.94,
+       0.0
+      ],
+      "to01": [
+       0.075,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "what": "the right rail",
+      "from01": [
+       0.925,
+       0.94,
+       0.0
+      ],
+      "to01": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    ]
+   }
+  }
+ }
 }

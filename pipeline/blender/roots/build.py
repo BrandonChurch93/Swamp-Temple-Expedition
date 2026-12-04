@@ -1051,6 +1051,28 @@ def build_mushrooms():
     return {'mushrooms': len(stood), 'groups': len(groups), 'acrossM': [min(s['acrossM'] for s in stood), max(s['acrossM'] for s in stood)], 'sizes': len({s['acrossM'] for s in stood}),
             'pointsOfOtherPartsInside': inside, 'stand': stood}
 
+def build_boards():
+    """Things made of boards (`boards` in the shapes: a flat boat): each board one worn box as a stone is (block), every face made, set in its thing's box of the layout
+    by shares of that box. A row of boards is one span cut into `count` boards across one axis, a gap between them. A board named `deck` lies with its top at the height
+    the layout's path has the walker stand at inside the thing's plan. While a thing's boards are made, the numbers its shapes give over the stone's (`over`: the wear,
+    the chips and the edges of a board are finer than a stone's) stand in the stone's place; they are put back after it. The hall of roots names no boards."""
+    B = SH['boards']; solids = {s['name']: s for s in AREA['solids']}; facts = {'things': 0, 'boards': 0}
+    six = tuple((a, sgn) for a in range(3) for sgn in (-1, 1))
+    for name, T in B['things'].items():
+        s = solids[name]; lo, hi = box_of(s); rng = rng_for('boards:' + name); sh = shape(f'{UNIT}.{slug(name)}', slug(T['material'])); facts['things'] += 1
+        stood = [p['p'][1] for p in AREA.get('path', ()) if lo[0] <= p['p'][0] <= hi[0] and lo[2] <= p['p'][2] <= hi[2]]
+        deck = stood[0] if stood else hi[1]
+        was = {k: ST[k] for k in T.get('over', {})}; ST.update(T.get('over', {}))
+        for row in T['boards']:
+            l = [lerp(lo[i], hi[i], row['from01'][i]) for i in range(3)]; h = [lerp(lo[i], hi[i], row['to01'][i]) for i in range(3)]
+            if row.get('deck'): h[1] = deck; l[1] = deck - row['thickM']
+            n, ax, gap = row.get('count', 1), row.get('across', 0), row.get('gapM', 0.0); w = (h[ax] - l[ax]) / n
+            for i in range(n):
+                b_lo, b_hi = list(l), list(h); b_lo[ax] = l[ax] + i * w + (gap / 2 if i else 0.0); b_hi[ax] = l[ax] + (i + 1) * w - (gap / 2 if i < n - 1 else 0.0)
+                block(sh, b_lo, b_hi, rng, seen=six, of=T.get('of')); facts['boards'] += 1
+        ST.update(was)
+    return facts
+
 def to_blender():
     for o in list(bpy.data.objects): bpy.data.objects.remove(o, do_unlink=True)
     for m in list(bpy.data.materials): bpy.data.materials.remove(m)                                           # a set made after another keeps the kit's material names: none left over to push a suffix onto a new one
@@ -1261,6 +1283,7 @@ def build_set(tier):
     if 'farEnd' in SH: facts = {**facts, 'farEnd': build_far_end()}; print('FAR END', tier, json.dumps(facts['farEnd']))
     if 'holeRoots' in SH: facts = {**facts, 'holeRoots': build_hole_roots()}; print('HOLE ROOTS', tier, json.dumps(facts['holeRoots']))
     if 'mushrooms' in SH: facts = {**facts, 'mushrooms': build_mushrooms()}; print('MUSHROOMS', tier, json.dumps(facts['mushrooms']))
+    if 'boards' in SH: facts = {**facts, 'boards': build_boards()}; print('BOARDS', tier, json.dumps(facts['boards']))
     objects, mats = to_blender()
     if flag('out'):
         where = TIER.get('folder'); out = os.path.join(flag('out'), where) if where else flag('out')
