@@ -634,14 +634,15 @@
      0.46
     ],
     "cutM": [
-     1.35,
-     1.37
+     1.365,
+     1.385
     ],
     "material": "swamp-trunk-bark",
     "note": "Two thick stems that hang one at each side of the walker's way, nearer to it than the others of their girth, as LOOK has two thick cut stubs hanging at the top of its frame. wayXM: how far from the middle of the way each hangs (half the walker's body is walk.bodyWidthM / 2; their girth and their wander stay clear of it). cutM: the height over the planks at which the blade parts them, lower than the strands in the way (cutHighM), so that their stubs show from the camera of the view boardwalk.look. Both are working numbers of the bake, set by the eye beside LOOK. The class stands last so that the stems before it are those of the take before. Take 42: each hangs from the heavy liana that sweeps across on its side (curtain.sweep), not from the curtain's top; girth 0.06 to 0.07 m (before 0.045 to 0.06), a point every 0.05 m (0.09), cut 1.2 to 1.27 m over the planks (1.28 to 1.38), so that a short thick stub hangs under the liana inside the view. Take 45 (the lead, Dec 3, 2026, 3:50 PM MT: the stubs were as thick as barrels and straight, LOOK's cut ends are a third of that, tapered, on thin vines): girth 0.028 to 0.032 m where it hangs (a third of take 43's at the cut end); stubTaper: how much of that girth it loses down to its cut end; fibres: the numbers of its torn end, over the curtain's of the same names, so that an end this thin still frays. Take 46 (the lead, 4:21 PM MT: take 45's stubs read as long flat splintered slats; LOOK's are short round cut log ends with a pale cut face, about twice their liana's thickness, the liana grown into the top): girth 0.036 to 0.042 m, cut 1.31 to 1.34 m over the planks so that the stub is short, a point every 0.02 m; neckM and neckOfRadius: the top is that part of the girth and swells to the whole within neckM, and it begins in the liana's middle (sweep.hangsUnder 0); towardWalker: how far the lower end leans to the side the walker comes from, for each metre it hangs, so that the cut face shows to him; fibres: a short fringe round the rim, the face left pale.",
     "hangsFromSweep": true,
     "stubTaper": 0.1,
     "fromTopThroughSweep": true,
+    "behindSweep": true,
     "plumbUnderCutM": 0.08,
     "wayXBySideM": [
      [
@@ -662,24 +663,24 @@
      0.09
     ],
     "endCore": -4.0,
-    "besideLookNote": "Beside LOOK's upper corners (the lead's note n1935, Dec 3, 2026, 7:31 PM MT, point 2(c)); every number here is a working number of the bake, read by eye from the picture's corners beside a working render, unmarked. fromTopThroughSweep: the stub is the lower end of a thick stem that comes down from the curtain's top, out of the top of the view, in the curtain's own plane to the place where its liana passes, and turns there toward the walker; what is over the liana stays still with the curtain, and only the stub under it hangs and swings, about the place where the liana holds it (before: it hung from the liana and its top showed in the frame as a neck). plumbUnderCutM: this far under the lower stroke of the blade the stem hangs plumb again, so that its lean is the stub's alone and the length that falls starts on its own side of the way. wayXBySideM: how far from the middle of the way each of the two hangs, the left one first; the right one stands nearer the way than before, as in the picture, and stays clear of the walker's body (walk.bodyWidthM / 2) by its girth and more. girthBySide: the left one's girth is this many times the class's, the right one's too. leanBySide: how far each leans, its lower end toward the way, as a part of its height (before: curtain.sweep.stubLean for both). endCore: the middle of the cut face stands back inside the stem by this part of how deep the end is torn, a dark hollow heart inside a ragged rim (the curtain's own endCore stands proud and closes the end).",
+    "besideLookNote": "Beside LOOK's upper corners (the lead's note n1935, Dec 3, 2026, 7:31 PM MT, point 2(c)); every number here is a working number of the bake, read by eye from the picture's corners beside a working render, unmarked. fromTopThroughSweep: the stub is the lower end of a thick stem that comes down from the curtain's top, out of the top of the view, in the curtain's own plane to the place where its liana passes, and turns there toward the walker; what is over the liana stays still with the curtain, and only the stub under it hangs and swings, about the place where the liana holds it (before: it hung from the liana and its top showed in the frame as a neck). behindSweep: the log stands behind its liana, skin to skin, so that the liana passes in front of it as in the picture (the lead's note n2000, Dec 3, 2026, 8:03 PM MT, point 2(c)); with it the fibres of the two faces are more, longer, finer and nearer the rim (before: 26 to 36 of them, 0.25 to 0.8 of the girth long, 0.05 to 0.12 wide, from 0.7 of the radius out), and the lianas' strands are thinner (curtain.sweep.strandRadiusM, before 0.007 to 0.009 m). The step back in depth carries each face 0.02 of the frame's height down in LOOK's camera; cutM (before 1.35 to 1.37 m) and the two heights of curtain.sweep.hangBySideM (before 1.5 and 1.45 m) are 0.015 m higher for it. plumbUnderCutM: this far under the lower stroke of the blade the stem hangs plumb again, so that its lean is the stub's alone and the length that falls starts on its own side of the way. wayXBySideM: how far from the middle of the way each of the two hangs, the left one first; the right one stands nearer the way than before, as in the picture, and stays clear of the walker's body (walk.bodyWidthM / 2) by its girth and more. girthBySide: the left one's girth is this many times the class's, the right one's too. leanBySide: how far each leans, its lower end toward the way, as a part of its height (before: curtain.sweep.stubLean for both). endCore: the middle of the cut face stands back inside the stem by this part of how deep the end is torn, a dark hollow heart inside a ragged rim (the curtain's own endCore stands proud and closes the end).",
     "fibres": {
      "splinterFromRadiusM": 0.0,
      "splinters": [
-      26,
-      36
+      44,
+      58
      ],
      "splinterAtRadius": [
-      0.7,
-      0.97
+      0.82,
+      0.99
      ],
      "splinterOfRadius": [
-      0.25,
-      0.8
+      0.45,
+      1.4
      ],
      "splinterWideOfRadius": [
-      0.05,
-      0.12
+      0.03,
+      0.08
      ]
     },
     "neckM": 0.05,
@@ -858,11 +859,11 @@
    "hangBySideM": [
     [
      0.53,
-     1.5
+     1.515
     ],
     [
      0.33,
-     1.45
+     1.465
     ]
    ],
    "hangBySideNote": "Beside LOOK's upper corners (the lead's note n1935, Dec 3, 2026, 7:31 PM MT, point 2(c)): where each liana passes its thick stem, the left one first: how far from the middle of the way, and how high over the planks. Where it stands it is read in the place of hangXM and hangOverDeckM. Working numbers of the bake, by eye beside the picture.",
@@ -890,8 +891,8 @@
    "apartM": 0.11,
    "strands": 2,
    "strandRadiusM": [
-    0.007,
-    0.009
+    0.005,
+    0.0065
    ],
    "windOfRadius": 1.0,
    "turnsPerM": [

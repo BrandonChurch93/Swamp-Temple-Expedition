@@ -459,7 +459,11 @@ def curtain(s, part, rng, trees):
                 sw = sweeps[1 if x > 0 else -1]; H = min(sw['line'], key=lambda p_: abs((p_ - c).dot(ax) - x) + (0 if p_.y < DECK_Y + Cu['sweep']['overWayM'][0] else 1e6))
                 A = H - Vector((0, sw['r'] * Cu['sweep']['hangsUnder'], 0)); B = c + ax * ((A - c).dot(ax) - math.copysign((cls['leanBySide'][0 if x < 0 else 1] if cls.get('leanBySide') else Cu['sweep']['stubLean']) * (A.y - end_y), x)) + az * (A - c).dot(az); B.y = end_y
                 # Its lower end leans to the side the walker comes from, so that he sees the pale face of the cut (LOOK).
-                came = Vector(AREA['path'][0]['p']) - c; B += (az if az.dot(came) > 0 else -az) * (cls.get('towardWalker', 0.0) * (A.y - end_y))
+                came = Vector(AREA['path'][0]['p']) - c
+                if cls.get('behindSweep'):
+                    # LOOK: the liana winds past each log in front of it. The log stands behind its liana, on the side away from where the walker comes from, skin to skin.
+                    A = A - (az if az.dot(came) > 0 else -az) * (rr + sw['r'] * (1 + Cu['sweep']['windOfRadius'])); B = c + ax * (B - c).dot(ax) + az * (A - c).dot(az); B.y = end_y
+                B += (az if az.dot(came) > 0 else -az) * (cls.get('towardWalker', 0.0) * (A.y - end_y))
                 if cls.get('fromTopThroughSweep'):
                     # LOOK: the stub is the lower end of a thick stem that comes down from over the top of the view, and the liana winds past it. From the curtain's top it comes down
                     # in the curtain's own plane, leaning as its stub leans, to the place where its liana passes; there it turns toward the walker.
