@@ -649,6 +649,8 @@
         "discNote": "The stone disc at the socket of the round door: tool is the thing of the table; from is the unit whose layout gives the disc its size (the socket is as wide as the disc); fitVerb and turnVerb are the table's rows; reachM is how far around the socket a hand counts as at it, in metres; turnHomeDeg is how far the disc is turned, by both hands, until it locks, in degrees (kit/02-SUBJECT.md, Mechanisms: how far the disc is turned is a number for the config in Phase 2). Each The build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
         "doorRollSeconds": 5,
         "doorRollSecondsNote": "How long the round door rolls aside once the disc is turned home, in seconds (world/layout.json, area 4, path: the door rolls aside, 5 s). The build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
+        "models": "public/models/gate/models.json",
+        "modelsNote": "The table of the unit's built models, from the root of the repo (src/scenes/gate/draw.ts, src/scenes/boardwalk/models.ts): the dressing of the temple front that no thing of world/layout.json stands for (roots over the temple top and beside the door, bare limbs with hanging moss, more trunks in the fog, a far canopy); the files it names lie in its own folder, written by the bake that pipeline/blender/gate/RECIPE.md names. A path, no number. The build's starting number (addendum 005, rule 23), set in Phase 3 by the builder of src/scenes/gate/ on the lead's ruling of Dec 3, 2026, 4:52 PM MT (note n1700, points 1 and 2).",
         "shut": {
           "from": "escape",
           "verb": "squeeze through",

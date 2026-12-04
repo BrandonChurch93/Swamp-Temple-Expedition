@@ -273,6 +273,120 @@
           "src/scenes/standins.ts"
         ]
       }
+    },
+    {
+      "id": "gate.far-canopy",
+      "name": "Far canopy: a pale wall of leaves behind and beside the temple",
+      "method": "The places",
+      "state": "built",
+      "madeOf": {
+        "by": "script",
+        "files": [
+          "public/models/gate/far-canopy.glb",
+          "public/models/gate/models.json",
+          "src/scenes/gate/draw.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-near-bake",
+          "commit": "65d0dec",
+          "path": "pipeline/blender/gate/build.py"
+        }
+      }
+    },
+    {
+      "id": "gate.hanging-moss",
+      "name": "Hanging moss on the bare limbs beside the temple",
+      "method": "The places",
+      "state": "built",
+      "madeOf": {
+        "by": "script",
+        "files": [
+          "public/models/gate/hanging-moss.glb",
+          "public/models/gate/models.json",
+          "src/scenes/gate/draw.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-near-bake",
+          "commit": "65d0dec",
+          "path": "pipeline/blender/gate/build.py"
+        }
+      }
+    },
+    {
+      "id": "gate.more-trunks-in-the-fog",
+      "name": "More trunks in the fog beside and behind the temple",
+      "method": "The places",
+      "state": "built",
+      "madeOf": {
+        "by": "script",
+        "files": [
+          "public/models/gate/more-trunks-in-the-fog.glb",
+          "public/models/gate/models.json",
+          "src/scenes/gate/draw.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-near-bake",
+          "commit": "65d0dec",
+          "path": "pipeline/blender/gate/build.py"
+        }
+      }
+    },
+    {
+      "id": "gate.roots-over-the-temple-top",
+      "name": "The roof tree's roots over the temple top and down both sides to the second tier",
+      "method": "The places",
+      "state": "built",
+      "madeOf": {
+        "by": "script",
+        "files": [
+          "public/models/gate/roots-over-the-temple-top.glb",
+          "public/models/gate/models.json",
+          "src/scenes/gate/draw.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-near-bake",
+          "commit": "65d0dec",
+          "path": "pipeline/blender/gate/build.py"
+        }
+      }
+    },
+    {
+      "id": "gate.thin-bare-limbs",
+      "name": "Thin bare limbs beside the temple, which the moss hangs from",
+      "method": "The places",
+      "state": "built",
+      "madeOf": {
+        "by": "script",
+        "files": [
+          "public/models/gate/thin-bare-limbs.glb",
+          "public/models/gate/models.json",
+          "src/scenes/gate/draw.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-near-bake",
+          "commit": "65d0dec",
+          "path": "pipeline/blender/gate/build.py"
+        }
+      }
+    },
+    {
+      "id": "gate.thin-roots-beside-the-door",
+      "name": "Thinner roots beside the door frame",
+      "method": "The places",
+      "state": "built",
+      "madeOf": {
+        "by": "script",
+        "files": [
+          "public/models/gate/thin-roots-beside-the-door.glb",
+          "public/models/gate/models.json",
+          "src/scenes/gate/draw.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-near-bake",
+          "commit": "65d0dec",
+          "path": "pipeline/blender/gate/build.py"
+        }
+      }
     }
   ]
 }
