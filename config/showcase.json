@@ -191,7 +191,7 @@
       ],
       "pending": [],
       "build": {
-        "note": "The landing's own numbers (src/scenes/landing/, src/scenes/area.ts). Each The build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
+        "note": "The landing's own numbers (src/scenes/landing/, src/scenes/area.ts). Each is the build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
         "kinds": {
           "floors": [
             "floor",
@@ -234,7 +234,7 @@
             }
           ]
         },
-        "placesNote": "Where each state of the table is, seen from above (src/walk/HANDING-IN.md, 5), under the state's name: stretches of the route's path (path counts the path points from the first of this unit's area, -1 being the last of the area before; widthM across; trimStartM and trimEndM shorten an end, below zero lengthen it), or a thing of `things` by its key. Each The build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
+        "placesNote": "Where each state of the table is, seen from above (src/walk/HANDING-IN.md, 5), under the state's name: stretches of the route's path (path counts the path points from the first of this unit's area, -1 being the last of the area before; widthM across; trimStartM and trimEndM shorten an end, below zero lengthen it), or a thing of `things` by its key. Each is the build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
         "stairs": {
           "step-off": {
             "path": [
@@ -246,7 +246,7 @@
             "rises": 2
           }
         },
-        "stairsNote": "Ways of steps that world/layout.json does not give and the walk needs (a rise over walk.build.stepRiseM is no step): the bow of the boat as one step between the boat's floor and the platform, 0.4 m higher and 0.55 m away. A stretch as in places, with rises of one height. Each The build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
+        "stairsNote": "Ways of steps that world/layout.json does not give and the walk needs (a rise over walk.build.stepRiseM is no step): the bow of the boat as one step between the boat's floor and the platform, 0.4 m higher and 0.55 m away. A stretch as in places, with rises of one height. Each is the build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
         "falls": [],
         "fallsNote": "Floors a fall ends on: none at the landing. The build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
         "noStop": [],
@@ -268,7 +268,7 @@
       ],
       "pending": [],
       "build": {
-        "note": "The boardwalk's own numbers (src/scenes/boardwalk/, src/scenes/area.ts). Each The build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
+        "note": "The boardwalk's own numbers (src/scenes/boardwalk/, src/scenes/area.ts). Each is the build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
         "kinds": {
           "floors": [
             "floor",
@@ -313,7 +313,7 @@
             }
           ]
         },
-        "placesNote": "Where each state of the table is, seen from above (src/walk/HANDING-IN.md, 5), under the state's name: stretches of the route's path (path counts the path points from the first of this unit's area, -1 being the last of the area before; widthM across; trimStartM and trimEndM shorten an end, below zero lengthen it), or a thing of `things` by its key. Each The build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
+        "placesNote": "Where each state of the table is, seen from above (src/walk/HANDING-IN.md, 5), under the state's name: stretches of the route's path (path counts the path points from the first of this unit's area, -1 being the last of the area before; widthM across; trimStartM and trimEndM shorten an end, below zero lengthen it), or a thing of `things` by its key. Each is the build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
         "stairs": {},
         "stairsNote": "Ways of steps that world/layout.json does not give: none on the boardwalk (the way down off the broken end is the crossing's). The build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
         "falls": [
@@ -327,7 +327,7 @@
             "trimEndM": -0.6
           }
         ],
-        "fallsNote": "Floors a fall ends on (src/walk/HANDING-IN.md, 4: a drop beyond a step only onto a floor marked as a fall): the bed in front of the broken end, 3 m across and 1.2 m out, where a walker who steps off beside the way down falls into the water. A stretch as in places. Each The build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
+        "fallsNote": "Floors a fall ends on (src/walk/HANDING-IN.md, 4: a drop beyond a step only onto a floor marked as a fall): the bed in front of the broken end, 3 m across and 1.2 m out, where a walker who steps off beside the way down falls into the water. A stretch as in places. Each is the build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
         "noStop": [
           "Fallen branch across the planks"
         ],
@@ -345,7 +345,7 @@
           "fallSeconds": 1.2,
           "pieces": 6
         },
-        "cutNote": "The vines that are cut (src/scenes/cut.ts): verb and thing are the table's row; swings is how many swings of the machete cut them through; swingMps is how fast the hand with the blade moves in a swing, in metres a second; reachM is how far beyond the vines the blade still cuts, in metres; fallSeconds is how long the cut pieces fall; pieces is how many pieces the grey stand-in falls in. world/layout.json gives 5 s for the cutting. Each The build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/."
+        "cutNote": "The vines that are cut (src/scenes/cut.ts): verb and thing are the table's row; swings is how many swings of the machete cut them through; swingMps is how fast the hand with the blade moves in a swing, in metres a second; reachM is how far beyond the vines the blade still cuts, in metres; fallSeconds is how long the cut pieces fall; pieces is how many pieces the grey stand-in falls in. world/layout.json gives 5 s for the cutting. Each is the build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/."
       }
     },
     "crossing": {
@@ -358,7 +358,7 @@
       ],
       "pending": [],
       "build": {
-        "note": "The crossing's own numbers (src/scenes/crossing/, src/scenes/area.ts). Each The build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
+        "note": "The crossing's own numbers (src/scenes/crossing/, src/scenes/area.ts). Each is the build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
         "kinds": {
           "floors": [
             "floor"
@@ -423,7 +423,7 @@
             }
           ]
         },
-        "placesNote": "Where each state of the table is, seen from above (src/walk/HANDING-IN.md, 5), under the state's name: stretches of the route's path (path counts the path points from the first of this unit's area, -1 being the last of the area before; widthM across; trimStartM and trimEndM shorten an end, below zero lengthen it), or a thing of `things` by its key. Each The build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
+        "placesNote": "Where each state of the table is, seen from above (src/walk/HANDING-IN.md, 5), under the state's name: stretches of the route's path (path counts the path points from the first of this unit's area, -1 being the last of the area before; widthM across; trimStartM and trimEndM shorten an end, below zero lengthen it), or a thing of `things` by its key. Each is the build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
         "stairs": {
           "climb": {
             "path": [
@@ -435,7 +435,7 @@
             "rises": 8
           }
         },
-        "stairsNote": "Ways of steps that world/layout.json does not give and the walk needs: the way down off the broken end of the boardwalk into the water, 1.5 m in 8 rises over 0.65 m, 0.8 m across. A stretch as in places, with rises of one height. Each The build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
+        "stairsNote": "Ways of steps that world/layout.json does not give and the walk needs: the way down off the broken end of the boardwalk into the water, 1.5 m in 8 rises over 0.65 m, 0.8 m across. A stretch as in places, with rises of one height. Each is the build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
         "falls": [],
         "fallsNote": "Floors a fall ends on: none of the crossing's own (the bed in front of the broken end is the boardwalk's). The build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
         "handThrough": {
@@ -444,7 +444,7 @@
           "mps": 0.4,
           "againSeconds": 1
         },
-        "handThroughNote": "The hand drawn through the water (src/scenes/water.ts), kept here for every water of the world, the crossing's being the first on the way: verb and thing are the table's row; mps is how fast a hand under the surface must move, by its own going and not by the walker's, to count as drawn through, in metres a second; againSeconds is how long after it was said the same hand is not said again, in seconds. Each The build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
+        "handThroughNote": "The hand drawn through the water (src/scenes/water.ts), kept here for every water of the world, the crossing's being the first on the way: verb and thing are the table's row; mps is how fast a hand under the surface must move, by its own going and not by the walker's, to count as drawn through, in metres a second; againSeconds is how long after it was said the same hand is not said again, in seconds. Each is the build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
         "joinM": 0.05,
         "joinMNote": "How near two floors of one height, or of heights no more than a step's rise apart (the treads of a flight), lie, in metres, to be joined over the seam between them. The build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/."
       }
@@ -461,7 +461,7 @@
       ],
       "pending": [],
       "build": {
-        "note": "The causeway's own numbers (src/scenes/causeway/, src/scenes/area.ts). Each The build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
+        "note": "The causeway's own numbers (src/scenes/causeway/, src/scenes/area.ts). Each is the build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
         "kinds": {
           "floors": [
             "floor",
@@ -508,7 +508,7 @@
             }
           ]
         },
-        "placesNote": "Where each state of the table is, seen from above (src/walk/HANDING-IN.md, 5), under the state's name: stretches of the route's path (path counts the path points from the first of this unit's area, -1 being the last of the area before; widthM across; trimStartM and trimEndM shorten an end, below zero lengthen it), or a thing of `things` by its key. Each The build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
+        "placesNote": "Where each state of the table is, seen from above (src/walk/HANDING-IN.md, 5), under the state's name: stretches of the route's path (path counts the path points from the first of this unit's area, -1 being the last of the area before; widthM across; trimStartM and trimEndM shorten an end, below zero lengthen it), or a thing of `things` by its key. Each is the build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
         "stairs": {},
         "stairsNote": "Ways of steps that world/layout.json does not give: none (the flight is the layout's). The build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
         "falls": [],
@@ -524,7 +524,7 @@
           "fallSeconds": 1.2,
           "pieces": 8
         },
-        "cutNote": "The vines that are cut (src/scenes/cut.ts): verb and thing are the table's row; swings is how many swings of the machete cut them through; swingMps is how fast the hand with the blade moves in a swing, in metres a second; reachM is how far beyond the vines the blade still cuts, in metres; fallSeconds is how long the cut pieces fall; pieces is how many pieces the grey stand-in falls in. world/layout.json gives 5 s for the cutting. Each The build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
+        "cutNote": "The vines that are cut (src/scenes/cut.ts): verb and thing are the table's row; swings is how many swings of the machete cut them through; swingMps is how fast the hand with the blade moves in a swing, in metres a second; reachM is how far beyond the vines the blade still cuts, in metres; fallSeconds is how long the cut pieces fall; pieces is how many pieces the grey stand-in falls in. world/layout.json gives 5 s for the cutting. Each is the build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
         "models": "public/models/causeway/models.json",
         "modelsNote": "The table of the unit's built models, from the root of the repo, beside the files it names (so the look finds it in their folder): today the table of the sample head alone (src/scenes/causeway/sample/head.ts): under tiers a record for each tier, written by the bake that pipeline/blender/causeway/sample/RECIPE.md names, each naming its file from the root of the repo; under maps the sheets beside the files by material name, none today, since the head's maps lie inside its files. A path, no number. The build's starting number (addendum 005, rule 23), set in Phase 3 by the builder of the sample head (src/scenes/causeway/sample/) on the lead's word of Dec 3, 2026, 3:50 PM MT.",
         "sampleHead": {
@@ -540,7 +540,7 @@
             "rough": 1024
           }
         },
-        "sampleHeadNote": "The sample causeway head (kit/08-BUILD-ORDER.md, Phase 3, One hero thing): solid is the thing of world/layout.json it stands for, by its name there; file is the model of the tier that has no count under triangles, from the root of the repo, and a lighter tier's file has the tier's name before the ending; triangles is the most triangles the whole model (stone and wood) may have at a lighter tier, made by the same script from the same sculpt (the heaviest tier's own counts are numbers of the shape in pipeline/blender/causeway/sample/head.json); mapSide is the side of its maps in pixels at each tier. budgets is the kit's and stays. Each The build's starting number (addendum 005, rule 23), set in Phase 3 by the builder of the sample head (src/scenes/causeway/sample/) on the lead's word of Dec 3, 2026, 3:50 PM MT."
+        "sampleHeadNote": "The sample causeway head (kit/08-BUILD-ORDER.md, Phase 3, One hero thing): solid is the thing of world/layout.json it stands for, by its name there; file is the model of the tier that has no count under triangles, from the root of the repo, and a lighter tier's file has the tier's name before the ending; triangles is the most triangles the whole model (stone and wood) may have at a lighter tier, made by the same script from the same sculpt (the heaviest tier's own counts are numbers of the shape in pipeline/blender/causeway/sample/head.json); mapSide is the side of its maps in pixels at each tier. budgets is the kit's and stays. Each is the build's starting number (addendum 005, rule 23), set in Phase 3 by the builder of the sample head (src/scenes/causeway/sample/) on the lead's word of Dec 3, 2026, 3:50 PM MT."
       }
     },
     "gate": {
@@ -555,7 +555,7 @@
       ],
       "pending": [],
       "build": {
-        "note": "The gate's own numbers (src/scenes/gate/, src/scenes/area.ts). Each The build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
+        "note": "The gate's own numbers (src/scenes/gate/, src/scenes/area.ts). Each is the build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
         "kinds": {
           "floors": [
             "floor"
@@ -641,7 +641,7 @@
             }
           ]
         },
-        "placesNote": "Where each state of the table is, seen from above (src/walk/HANDING-IN.md, 5), under the state's name: stretches of the route's path (path counts the path points from the first of this unit's area, -1 being the last of the area before; widthM across; trimStartM and trimEndM shorten an end, below zero lengthen it), or a thing of `things` by its key. Each The build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
+        "placesNote": "Where each state of the table is, seen from above (src/walk/HANDING-IN.md, 5), under the state's name: stretches of the route's path (path counts the path points from the first of this unit's area, -1 being the last of the area before; widthM across; trimStartM and trimEndM shorten an end, below zero lengthen it), or a thing of `things` by its key. Each is the build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
         "stairs": {},
         "stairsNote": "Ways of steps that world/layout.json does not give: none at the gate. The build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
         "falls": [],
@@ -657,7 +657,7 @@
           "fallSeconds": 1.2,
           "pieces": 6
         },
-        "cutNote": "The vines that are cut (src/scenes/cut.ts): verb and thing are the table's row; swings is how many swings of the machete cut them through; swingMps is how fast the hand with the blade moves in a swing, in metres a second; reachM is how far beyond the vines the blade still cuts, in metres; fallSeconds is how long the cut pieces fall; pieces is how many pieces the grey stand-in falls in. world/layout.json gives 6 s for hacking the vines off the door. Each The build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
+        "cutNote": "The vines that are cut (src/scenes/cut.ts): verb and thing are the table's row; swings is how many swings of the machete cut them through; swingMps is how fast the hand with the blade moves in a swing, in metres a second; reachM is how far beyond the vines the blade still cuts, in metres; fallSeconds is how long the cut pieces fall; pieces is how many pieces the grey stand-in falls in. world/layout.json gives 6 s for hacking the vines off the door. Each is the build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
         "disc": {
           "tool": "disc",
           "from": "crossing",
@@ -666,7 +666,7 @@
           "reachM": 0.35,
           "turnHomeDeg": 90
         },
-        "discNote": "The stone disc at the socket of the round door: tool is the thing of the table; from is the unit whose layout gives the disc its size (the socket is as wide as the disc); fitVerb and turnVerb are the table's rows; reachM is how far around the socket a hand counts as at it, in metres; turnHomeDeg is how far the disc is turned, by both hands, until it locks, in degrees (kit/02-SUBJECT.md, Mechanisms: how far the disc is turned is a number for the config in Phase 2). Each The build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
+        "discNote": "The stone disc at the socket of the round door: tool is the thing of the table; from is the unit whose layout gives the disc its size (the socket is as wide as the disc); fitVerb and turnVerb are the table's rows; reachM is how far around the socket a hand counts as at it, in metres; turnHomeDeg is how far the disc is turned, by both hands, until it locks, in degrees (kit/02-SUBJECT.md, Mechanisms: how far the disc is turned is a number for the config in Phase 2). Each is the build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
         "doorRollSeconds": 5,
         "doorRollSecondsNote": "How long the round door rolls aside once the disc is turned home, in seconds (world/layout.json, area 4, path: the door rolls aside, 5 s). The build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
         "models": "public/models/gate/models.json",
@@ -860,7 +860,7 @@
       "state": {
         "preset": "setback.boardwalk.end",
         "tick": 479,
-        "note": "The state the still of this view is drawn in, the state LOOK shows (the lead's ruling of 10:04 AM MT and word of 10:12 AM MT, Dec 3, 2026): the world made anew from the preset, with the config's seed and no inputs, at this tick after it. The preset is the set-back point at the boardwalk's broken end: the vine curtain is cut and its pieces have come to rest (curtain.cut true, fallenTicks past the fall), the walker stands at the broken end, and the alligator glides on its line (scenes_near_builder read the same off LOOK at 10:08 AM MT, Dec 3). The tick is 479 (the lead's ruling of 3:06 PM MT, Dec 3, 2026, on kit/07-QUALITY-BAR.md, Judged views; changed from 348 by creatures_builder on that word): the last tick of the walker's 8 s stop at the broken end, which is world/layout.json's (the stop_s of the path point the preset puts him on, by clock.tickHz: ticks 0 to 479 after the preset; walk_builder, 3:09 PM MT, Dec 3, 2026). The built alligator lies afloat with every dry point of it right of the deck from both cameras from tick 467 to tick 493 after the preset (with creatures.alligator.build.underAfterPassM and the body handed in from the bake at 830cca5; from tick 466 with the body of ca76a73 before it), and of the ticks that lie in that row and in the stop this is the one at which the largest share of its skin's points shows from the camera of LOOK: the share rises with every tick as its tail comes out from behind the deck. tests/creatures/alligator-judged.test.ts holds all three and prints the shares; it is to be run again when the body handed in or the layout changes. Before it the tick was 348, found by code at 10:19 AM MT, Dec 3, 2026 on the page of agent/core with the stand-in alligator: of the even ticks 0 to 960 the one at which most pixels of a 1280x720 still from the camera of LOOK were the stand-in's own (15,730); the built alligator of the 1:43 PM MT ruling has not yet passed the deck's end at that tick. boardwalk.test carries the same state: one tick fixes the state of the world for both stills."
+        "note": "The state the still of this view is drawn in, the state LOOK shows (the lead's ruling of 10:04 AM MT and word of 10:12 AM MT, Dec 3, 2026): the world made anew from the preset, with the config's seed and no inputs, at this tick after it. The preset is the set-back point at the boardwalk's broken end: the vine curtain is cut and its pieces have come to rest (curtain.cut true, fallenTicks past the fall), the walker stands at the broken end, and the alligator glides on its line (scenes_near_builder read the same off LOOK at 10:08 AM MT, Dec 3). The tick is 479 (the lead's ruling of 3:06 PM MT, Dec 3, 2026, on kit/07-QUALITY-BAR.md, Judged views; changed from 348 by creatures_builder on that word): the last tick of the walker's 8 s stop at the broken end, which is world/layout.json's (the stop_s of the path point the preset puts him on, by clock.tickHz: ticks 0 to 479 after the preset; walk_builder, 3:09 PM MT, Dec 3, 2026). The built alligator lies afloat with every dry point of it right of the deck from both cameras from tick 466 to tick 493 after the preset (with creatures.alligator.build.underAfterPassM and the body handed in from the bake at df9f92b0; from tick 467 with the body of 830cca5 before it, from tick 466 with that of ca76a73), and of the ticks that lie in that row and in the stop this is the one at which the largest share of its skin's points shows from the camera of LOOK: the share rises with every tick as its tail comes out from behind the deck. tests/creatures/alligator-judged.test.ts holds all three and prints the shares; it is to be run again when the body handed in or the layout changes. Before it the tick was 348, found by code at 10:19 AM MT, Dec 3, 2026 on the page of agent/core with the stand-in alligator: of the even ticks 0 to 960 the one at which most pixels of a 1280x720 still from the camera of LOOK were the stand-in's own (15,730); the built alligator of the 1:43 PM MT ruling has not yet passed the deck's end at that tick. boardwalk.test carries the same state: one tick fixes the state of the world for both stills."
       },
       "note": "The look-sample view: the look-sample unit seen from the camera of the key LOOK, judged beside LOOK. It is taken at the same tick as boardwalk.test: one tick fixes the state of the world for both stills. The walker's hands and tools are not drawn in them. The carried light is placed for each still at that still's own camera: where it rides on a walker standing at the camera's place in plan. The builder records the tick and the place of the light in kit/PROGRESS.md. A still's take need not be the film's take. The state of the world at that tick: the vine curtain is cut and its pieces lie on the planks, and the tick lies within the walker's 8 s stop at the broken end, where the alligator, on its line, has passed the deck's end and glides off to the right of the deck; the builder picks the tick, through both cameras, at which most of the alligator shows from the camera of LOOK. Full text: kit/07-QUALITY-BAR.md, Judged views. The manager's call (Dec 2, 2026)."
     },
@@ -1631,7 +1631,20 @@
         "light": 1,
         "plain": 0.35
       },
-      "gripCurl01Note": "How far a hand is shut on a thing of each kind it holds, from 0 (open) to 1 (shut round a grip of hands.build.macheteGripM, as the hand's file has it): the grip of the blade, the ring of the light, and a plain thing that is wider than a hand and lies in it. The code of src/hands/ sets every bone of the hand between its open and its shut turn by this share at every tick (the lead's ruling of Dec 3, 2026, 9:12 AM MT). The build's starting number (addendum 005, rule 23), free to tune."
+      "gripCurl01Note": "How far a hand is shut on a thing of each kind it holds, from 0 (open) to 1 (shut round a grip of hands.build.macheteGripM, as the hand's file has it): the grip of the blade, the ring of the light, and a plain thing that is wider than a hand and lies in it. The code of src/hands/ sets every bone of the hand between its open and its shut turn by this share at every tick (the lead's ruling of Dec 3, 2026, 9:12 AM MT). The build's starting number (addendum 005, rule 23), free to tune.",
+      "arm": {
+        "elbowBelowEyesM": 0.45,
+        "elbowToSideM": 0.19,
+        "elbowBehindM": 0.6
+      },
+      "armNote": "The walker's arm behind each hand (the lead's ruling of Dec 3, 2026, 5:38 PM MT, note n1740, point 3): the forearm of each hand aims at an elbow below the eyes on the hand's own side, for both hands and in every hold. The elbow is one place on the body: elbowBelowEyesM under the eyes (walk.eyeHeightM above the feet), elbowToSideM from the body's middle to the hand's side, elbowBehindM behind the body's middle, drawn back as an arm at rest holds it. Read by src/hands/rig.ts (elbowOf), which turns the forearm's bone toward it; the forearm of the file runs on past it so that its end is never in the frame (src/hands/arm.test.ts). CHOSEN by the builder of src/hands/, MEASURED over the whole take on Dec 3, 2026: of 32 places tried, each with two lengths of forearm, only the four that lie 0.6 m behind and 0.45 m below (the farthest tried each way) keep the arm's end out of the frame at every tick and the arm from coming in at the top at every tick; of their two widths the nearer to the body is taken. Each is the build's starting number (addendum 005, rule 23), set in Phase 3.",
+      "lighterModels": {
+        "rough": {
+          "handRight": "models/hands/hand-right.rough.glb",
+          "handLeft": "models/hands/hand-left.rough.glb"
+        }
+      },
+      "lighterModelsNote": "The walker's built hands once more as lighter files, by the name of the tier of the page that draws them (a key of tiers): the same hand, the same bones, the same turns and the same grip, with fewer triangles, written by the same Blender script on its bake branch (src/hands/model.json names the branch and its commit, and under lighter the bytes of each file). Each is a path under the folder the build copies into the site, beside the full files of hands.build.models; a tier not named here is drawn from the full file. Read by src/hands/rig.ts, which hands each in under files, as src/core/draw.ts takes a file for a tier (the lead's ruling of Dec 3, 2026, 5:38 PM MT, note n1740, point 7; src/hands/rig.test.ts holds that each is the same hand). Added by the hands' builder with the hand-in of the files; the build's starting names (addendum 005, rule 23), set in Phase 3."
     },
     "bothHandsFree": "For the moments both hands are wanted, such as turning the stone disc, the machete goes in its sheath and the lantern on its belt hook. The stone disc is carried in two hands, and the machete is needed twice on the way to the gate: at the thick vines on the causeway and at the vines on the door. The walker sets the disc down within reach, on the stone, while the machete works, and picks it up again. The performer does it this way in the film (the manager's call (Dec 2, 2026)).",
     "look": "What the walker's own hands and arms look like is not settled by any picture. The planner's call (Dec 1, 2026): plain bare hands in the look of the pictures' period, no gloves unless a picture shows them, until Brandon says otherwise: the hands are among the things he checks at Review stop 1, with no question of their own.",
@@ -2819,6 +2832,8 @@
       "scriptMade": "script",
       "codeMade": "code",
       "marks": ["sample"],
+      "endedMark": "ended",
+      "endedMarkNote": "The mark of a part that an addendum of the manager's ended by name (addendum 012, rule 7): a row that carries it also gives, in `ended`, the addendum, its rule and the commit at which the last of the part left the drawing, the solids and the code. Such a row stays as it last stood and is counted under this word in the register's counts, in no state's count. Added by the tools on the lead's word (note of Dec 3, 2026, 6:47 PM MT); the word is the addendum's own.",
       "note": "What npm run parts (tools/parts.mjs) reads; the build's starting names (Dec 3, 2026), none Brandon's or the manager's. register is the file it writes. file is the name of the list of parts that the owner of a folder keeps beside its drawing. folders are where those folders stand, as the drawing contract (src/core/draw.ts) has them: under scenes one folder for each unit of an area, under creatures one for each unit that is a key of creatures, and hands is the one folder of the unit handsUnit. methodFile is the kit file whose headings a row's method names. madeBy gives, for each state of the kit (kit/03-METHOD.md, The parts register and fallback chain; addendum 005, rules 54 and 55), the ways a part in that state may be made; a row made the way scriptMade names gives the branch and the commit of its script (addendum 005, rule 56), and one made the way codeMade names gives the line of the kit that plans code for it. marks are the marks a row may carry (kit/05-ARCHITECTURE.md, Folders)."
     },
     "hostcheck": {

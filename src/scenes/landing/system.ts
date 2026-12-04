@@ -11,8 +11,8 @@
 // stays a floor of the ground: the walk stands the walker at a preset by the ground's floors alone
 // (src/walk/state.ts), and the walk begins in the boat. The scene keeps of its own only the table's state it
 // stands in, to ask that; it imports no drawing.
-import type { Floor, System, Vec3, World } from '../../walk/contract.ts';
-import { topOf, turned } from '../../walk/geometry.ts';
+import type { Floor, System, Vec3, Water, World } from '../../walk/contract.ts';
+import { inside, topOf, turned } from '../../walk/geometry.ts';
 import { beginsWalk } from '../../walk/timing.ts';
 import type { WalkSources } from '../../walk/sources.ts';
 import { buildOf, groundOf, partOf, pointAt, shapeOf, thingOf, type UnitBuild } from '../area.ts';
@@ -56,11 +56,22 @@ export function bowPoint(sources: WalkSources): Vec3 {
   return far(ends[0]) <= far(ends[1]) ? ends[0] : ends[1];
 }
 
+/**
+ * Whether a floor is the bed of a water: its top lies under the surface of a water of the unit that lies over its
+ * middle. The landing's water is no floor of the walk (the manager's mail of Dec 3, 2026, 5:49 PM MT; the lead's
+ * note of 7:19 PM MT, point 4): no fall ends in this area (`falls` of the unit is empty), so the bed under it
+ * holds nobody. It stays drawn.
+ */
+export function underWater(floor: Floor, waters: readonly Water[]): boolean {
+  const [x, , z] = floor.shape.centre;
+  return waters.some((water) => inside(water.shape, x, z) && topOf(floor.shape) < topOf(water.shape));
+}
+
 export const system: System<LandingSlot> = {
   name: UNIT,
   ground: (sources) => {
     const ground = groundOf(sources, UNIT);
-    return { ...ground, floors: [...ground.floors, boatFloor(sources)] };
+    return { ...ground, floors: [...ground.floors.filter((floor) => !underWater(floor, ground.waters)), boatFloor(sources)] };
   },
   make: (at) => ({ at: at.table.at }),
   step: (before, tick) => {

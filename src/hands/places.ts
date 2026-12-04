@@ -119,7 +119,7 @@ export const bodyOf = (walker: { feet: Vec3; head: Pose }): Body => ({ feet: [wa
 export const sideOf = (hand: HandName): number => ((hand === 'main') === (MAIN_HAND_SIDE === 'right') ? 1 : -1);
 
 /** A place on the body, given as metres to a hand's side, above the feet and behind the middle. */
-function onBody(body: Body, hand: HandName, at: Vec3): Vec3 {
+export function onBody(body: Body, hand: HandName, at: Vec3): Vec3 {
   const [x, z] = turned(sideOf(hand) * at[0], at[2], body.yawDeg);
   return [body.feet[0] + x, body.feet[1] + at[1], body.feet[2] + z];
 }
