@@ -17,7 +17,7 @@
     "sheath-leather"
    ],
    "triangles": 16464,
-   "bytes": 1063340
+   "bytes": 1063328
   },
   {
    "thing": "sheath",
@@ -56,8 +56,8 @@
    "height": "walker-skin.height.png",
    "sizePx": 1024,
    "bytes": {
-    "colour": 956152,
-    "height": 694608
+    "colour": 990889,
+    "height": 697561
    },
    "wornBy": [
     "hand"
@@ -69,7 +69,7 @@
    "colour": "machete-steel.colour.png",
    "sizePx": 1024,
    "bytes": {
-    "colour": 316025
+    "colour": 300645
    },
    "wornBy": [
     "machete"
