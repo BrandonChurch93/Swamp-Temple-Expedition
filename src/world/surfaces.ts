@@ -52,6 +52,7 @@ uniform vec4 uSfWet;
 uniform vec4 uSfTone;
 uniform vec2 uSfCluster;
 uniform vec2 uSfLichenOwn;
+uniform float uSfWetOwn;
 uniform vec4 uSfRim;
 float sfHash(vec3 p) {
   p = fract(p * 0.3183099 + vec3(0.71, 0.113, 0.419));
@@ -172,7 +173,8 @@ if (uSfOn > 0.5 && uLookPlain < 0.5) {
   // Wet: the dark band at the water line, and where the model's own mask (green) says so.
   float sfWet = clamp(1.0 - smoothstep(0.0, uSfWet.x, sfOverWater) + sfMask.g, 0.0, 1.0);
   sfAlbedo *= (1.0 - uSfWet.y * sfWet) * mix(uSfWet.w, 1.0, sfMask.b);
-  sfRough = mix(sfRough, uSfWet.z, sfWet * (1.0 - sfMoss));
+  // The wet's gloss, as far as this surface takes it: a pitted stone stays matte under a run of water, a plank shines (wetRoughness below is the same line).
+  sfRough = mix(sfRough, uSfWet.z, sfWet * (1.0 - sfMoss) * uSfWetOwn);
   // The small relief: the height, bent into the normal, and let go where a pixel is wider than the grain.
   float sfHm = sfH * uSfGrain.w * (1.0 - smoothstep(0.04, 0.3, sfWide / uSfGrain.y)) * (1.0 - sfSeam) - sfSeam * uSfGrain.w;
   #if defined(USE_NORMALMAP) || defined(USE_BUMPMAP)
@@ -276,6 +278,16 @@ export function rimUnderShadow(lit01: number, air01: number): number {
   return air01 + (1 - air01) * lit01;
 }
 
+/**
+ * How rough a surface is where it is wet. `rough01` is its own roughness, `wetRough01` the look file's roughness of a
+ * wet surface, `wet01` how wet the place is, `moss01` how much moss lies there (moss takes no gloss) and `gloss01`
+ * the surface's own share of the wet's gloss: 1 as everywhere, 0 for a surface that darkens under water and never shines.
+ */
+export function wetRoughness(rough01: number, wetRough01: number, wet01: number, moss01: number, gloss01: number): number {
+  const share = wet01 * (1 - moss01) * gloss01;
+  return rough01 + (wetRough01 - rough01) * share;
+}
+
 /** How much of a clear surface's own colour is laid over what is behind it: what is left of the whole when the share seen through is taken. */
 export function clearOpacity(clear01: number): number {
   return 1 - Math.min(1, Math.max(0, clear01));
@@ -376,6 +388,7 @@ export function surfaceMaterial(name: string | null, look: LookNumbers, facts: S
     uSfTone: { value: new THREE.Vector4(s.furrowWidth01, s.plankVary01, s.seamWidth01, s.seamFaceSin) },
     uSfCluster: { value: new THREE.Vector2(s.lichenClusterM, s.lichenCluster01) },
     uSfLichenOwn: { value: new THREE.Vector2(n ? n.lichenMore : 0, s.lichenUp) },
+    uSfWetOwn: { value: n ? n.wetGloss01 : 1 },
     uSfRim: { value: new THREE.Vector4(n ? s.rimGain * n.rim01 : 0, s.rimPower, s.rimAir01, s.rimWrap) },
   };
   // The grain of a shape that moves goes with the shape.

@@ -12,7 +12,7 @@ import type { SampleContext } from '../../src/core/renderer.ts';
 import { configPaths } from '../../src/world/config-paths.ts';
 import { areaAt, areasOf, makeLook, sheetsOfThePage, unitTablesOf } from '../../src/world/index.ts';
 import { readLook } from '../../src/world/look.ts';
-import { ALONG_ATTRIBUTE, TONE_ATTRIBUTE, grainFrom, lichenLift, surfaceMaterial, surfaceNames, toneOf } from '../../src/world/surfaces.ts';
+import { ALONG_ATTRIBUTE, TONE_ATTRIBUTE, grainFrom, lichenLift, surfaceMaterial, surfaceNames, toneOf, wetRoughness } from '../../src/world/surfaces.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const config = readRawConfig(root) as unknown as Record<string, unknown> & { seed: number; look: { file: string; lightGroups: string[] }; world: { layout: { path: string } } };
@@ -303,6 +303,36 @@ describe('the masks of a surface', () => {
     expect(shader.fragmentShader).toMatch(/float sfGather = uSfCluster\.y \* \(2\.0 \* sfFbm\(sfP \/ uSfCluster\.x \+ [0-9.]+\) - [0-9.]+\);/);
     // The specks' own field is moved by it, and the pale tone far off goes with the same field.
     expect(shader.fragmentShader).toMatch(/sfLichen = mix\(smoothstep\([0-9.]+, [0-9.]+, sfFbm\(sfP \/ uSfPatch\.z \+ [0-9.]+\) \+ sfGather\), uSfLichen\.w \* clamp\([^;]*sfGather[^;]*\), smoothstep/);
+  });
+
+  it('give a surface its own share of the wet\'s gloss, by the look file\'s number: a pitted stone stays matte under a run of water', () => {
+    const made = (name: string | null) => {
+      const s = { uniforms: {} as Record<string, { value: unknown }>, vertexShader: THREE.ShaderLib.standard.vertexShader, fragmentShader: THREE.ShaderLib.standard.fragmentShader };
+      surfaceMaterial(name, look, { seed: config.seed, waterY: 0, pass }, 'up').onBeforeCompile(s as never, null as never);
+      return s;
+    };
+    const names = surfaceNames(look);
+    for (const name of names) {
+      const n = look.surfaces.byName[name];
+      expect(made(name).uniforms.uSfWetOwn.value).toBe(n.wetGloss01);
+      expect(n.wetGloss01).toBeGreaterThanOrEqual(0);
+      expect(n.wetGloss01).toBeLessThanOrEqual(1);
+    }
+    // At least one surface takes less of the gloss than the others, or the number would guard nothing.
+    expect(names.some((name) => look.surfaces.byName[name].wetGloss01 < 1)).toBe(true);
+    // A grey stand-in has no surface: the whole of the gloss, as everywhere.
+    expect(made(null).uniforms.uSfWetOwn.value).toBe(1);
+    // The shader's line: the wet takes the roughness to the look's wet roughness by the wet, less the moss, times the surface's own share.
+    expect(made(names[0]).fragmentShader).toMatch(/sfRough = mix\(sfRough, uSfWet\.z, sfWet \* \(1\.0 - sfMoss\) \* uSfWetOwn\);/);
+    // The same line in numbers: dry keeps its own; wet with the whole share is the wet roughness; no share keeps its own; moss takes none.
+    const w = look.surfaces.wetRoughness01;
+    const own = 0.9;
+    expect(wetRoughness(own, w, 0, 0, 1)).toBe(own);
+    expect(wetRoughness(own, w, 1, 0, 1)).toBeCloseTo(w, 12);
+    expect(wetRoughness(own, w, 1, 0, 0)).toBe(own);
+    expect(wetRoughness(own, w, 1, 1, 1)).toBe(own);
+    expect(wetRoughness(own, w, 1, 0, 0.5)).toBeCloseTo((own + w) / 2, 12);
+    expect(wetRoughness(own, w, 0.5, 0.5, 1)).toBeCloseTo(own + (w - own) * 0.25, 12);
   });
 
   it('give a surface its own size of fleck and its own more of lichen, and more of it on a face that looks up, by the look file\'s numbers', () => {

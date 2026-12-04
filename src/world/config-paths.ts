@@ -6,4 +6,9 @@ export const configPaths: readonly string[] = [
   'look.lightGroups',
   'engine.standInRoundSidesCount',
   'units.boardwalk.build.models',
+  'units.causeway.build.models',
+  'units.gate.build.models',
+  'units.heart.build.models',
+  'units.alligator.build.models',
+  'units.hands.build.models',
 ];
