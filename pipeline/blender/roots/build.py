@@ -25,6 +25,7 @@ AREA = [a for a in LAY['areas'] if a.get('unit') == UNIT][0]
 INV_AREA = [a for a in INV['areas'] if str(a.get('id', a.get('area'))) == str(AREA.get('id', AREA.get('area')))][0]
 SUN = Vector(LAY['sun']['on_arrival']['direction_to_sun'])
 ST = SH['stone']
+if AREA.get('floor_y') is None and ST.get('floorOfUnit'): AREA['floor_y'] = [a for a in LAY['areas'] if a.get('unit') == ST['floorOfUnit']][0]['floor_y']   # an area with no floor of its own (the escape runs over other units' floors): its stone stands over the floor of the unit its shapes name
 TIER = {}   # the set that is being built: how its shapes are cut (shapes.json, `tiers`). The things and their places are the same in every set.
 THIN = {'seen': 0}   # how many thin strands the set has met: where a set merges them, it keeps one of so many, thicker
 

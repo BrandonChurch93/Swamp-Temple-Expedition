@@ -1,0 +1,188 @@
+{
+ "note": "The shapes of the escape's stone, read by pipeline/blender/escape/stone.py, which runs the hall of roots' script (pipeline/blender/roots/build.py) for the unit `escape`. `only` names the solids of world/layout.json that this script builds: the block that falls in the hall. The boat, the wave and the waters are not made here.",
+ "only": [
+  "Falling blocks in the hall"
+ ],
+ "stone": {
+  "jointM": [
+   0.02,
+   0.05
+  ],
+  "proudM": [
+   -0.04,
+   0.02
+  ],
+  "edgeM": [
+   0.015,
+   0.045
+  ],
+  "cellM": 0.4,
+  "wearM": 0.02,
+  "wearScaleM": 0.8,
+  "chipM": 0.07,
+  "chipShare01": 0.3,
+  "backM": 0.06,
+  "behind": {
+   "masks": [
+    0.0,
+    1.0,
+    0.0
+   ]
+  },
+  "sliverM": 0.08,
+  "brokenM": 0.2,
+  "brokenShare01": 0.14,
+  "leanM": 0.02,
+  "masks": {
+   "wornLine01": 0.0,
+   "lowOverM": 2.4,
+   "patchM": 0.7,
+   "jointHigh01": 0.35,
+   "faceLow01": 0.3,
+   "faceUp01": 0.08,
+   "poolM": 1.3,
+   "poolTimes": 3.0,
+   "floorWet01": 0.8,
+   "wallLowWet01": 0.7,
+   "runM": 0.35,
+   "runLong": 9.0,
+   "run01": 0.9,
+   "shut01": 0.85,
+   "stainM": 1.1,
+   "stainLong": 2.5,
+   "stainFrom01": 0.25,
+   "stainWet01": 1.0,
+   "stainMoss01": 1.0
+  },
+  "note": "The block that falls from the roof of the hall of roots in the escape, first pass (the lead's note n2500 of Dec 4, 2026, 2:38 PM MT). One stone of the hall's wall stone, with the hall's wear and chips, every face made: it is seen from every side as it falls. The numbers without a note of their own are the hall of roots' as they stood at take 37. Metres. The build's own starting numbers; nothing here is judged.",
+  "wall": {
+   "material": "Wet wall block stone",
+   "courseM": [
+    0.3,
+    0.5
+   ],
+   "blockM": [
+    0.5,
+    1.1
+   ],
+   "note": "S12's wall is laid in courses of large blocks, about eight to its height."
+  },
+  "floor": {
+   "material": "Wet wall block stone",
+   "rowsAcross": true,
+   "jointM": [
+    0.008,
+    0.03
+   ],
+   "edgeM": [
+    0.01,
+    0.03
+   ],
+   "crackShare01": 0.2,
+   "crackAt01": [
+    0.3,
+    0.7
+   ],
+   "acrossM": [
+    0.6,
+    1.1
+   ],
+   "blockM": [
+    0.6,
+    1.1
+   ],
+   "proudM": [
+    -0.02,
+    0.0
+   ],
+   "leanM": 0.008,
+   "wearM": 0.008,
+   "note": "The chamber is paved with large worn slabs (world/layout.json; S12). No surface of the look is the chamber's own paving yet: it wears the temple's wall stone."
+  },
+  "faces": [
+   {
+    "match": "^Falling blocks",
+    "as": "pillar",
+    "thin": 2,
+    "seen": [
+     [
+      0,
+      -1
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      -1
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      -1
+     ]
+    ],
+    "unseen": [],
+    "course": 1,
+    "courseM": null,
+    "run": null,
+    "blockM": null,
+    "of": {
+     "edgeM": [
+      0.03,
+      0.07
+     ],
+     "proudM": [
+      0.0,
+      0.0
+     ],
+     "jointM": [
+      0.0,
+      0.0
+     ],
+     "chipShare01": 1.0,
+     "brokenShare01": 1.0
+    }
+   }
+  ],
+  "facesNote": "The falling block is one stone with all six faces made (pipeline/blender/roots/build.py, facing): no joint is taken off it, so that it fills the layout's box; it is chipped and broken at its edges as a stone torn from the roof.",
+  "pier": {
+   "material": "Wet wall block stone",
+   "courseM": [
+    0.7,
+    1.0
+   ]
+  },
+  "capstone": {
+   "material": "Wet wall block stone",
+   "blockM": [
+    0.5,
+    0.95
+   ]
+  },
+  "floorOfUnit": "roots",
+  "floorOfUnitNote": "The escape has no floor of its own in world/layout.json (it runs over the floors of areas 8 to 3): the block falls in the hall of roots, and its masks are counted from that hall's floor, read from the layout by code."
+ },
+ "fullTier": "film",
+ "tiers": {
+  "rough": {
+   "folder": "rough",
+   "cellM": 0.8,
+   "ringCellM": 0.05,
+   "cushionSides": 3
+  },
+  "film": {
+   "cellM": 0.3,
+   "ringCellM": 0.024
+  }
+ },
+ "tiersNote": "Two sets from one source (kit/06-ASSETS.md, Built assets): the same stones in the same places, drawn from the same seeds; the rough set cuts each face in fewer points and each ring coarser."
+}
