@@ -2,6 +2,44 @@
 
 Written Dec 4, 2026, 10:51 AM MT (clock). The lead reads here what its step rests on (the lead's note n2441, point 3). Newest landing first.
 
+## agent/scenes-near-landing: the landing's first built pass (n2500 point 2, n2510 points 2 and 3)
+
+Written 3:16 PM MT (clock). Nothing here is called finished: it is a first pass, shown rough.
+
+MEASURED
+- 18 of the landing's 22 rows are built files now, in the place of their grey stand-ins: seven trunks, the platform, the first run of the boardwalk, the bed, seven posts, the sunken plank. Together 186,120 triangles and 11,643,984 bytes; the largest file is 1,780,496 bytes. Take 66 of the boardwalk's bake, script at `a0a44c91` on `agent/scenes-near-bake`, 26 s.
+- Four rows stay stand-ins and are named so: `landing.flat-boat`, `landing.pale-roots-under-the-surface-beside-the-dock`, `landing.step-off` (the bow step), `landing.swamp-water-landing`.
+- The key, granted in n2510 point 2: `units.landing.build.models` = `public/models/boardwalk/landing.models.json`, with `modelsNote`. No other key.
+- The view `landing.test`, film tier, 1360 by 765, tick 600: the list names 103 built models of 103 parts and 222 stand-in pieces of 205 parts in the whole world; sha256 of the still `46c9884dd07efa87710f791331fae02c61be14d02162629c92c88373f9b49836`.
+- Tests: `src/scenes/landing/models.test.ts` is new (three tests; each fails on a broken copy of the table or of the list); `landing.test.ts` counts a built file as drawn; `src/scenes/crossing/models.test.ts` passes over a table without sheets of its own.
+
+STATED
+- The posts are plain squared timbers of 204 triangles each: no moss, no lantern hook, no machete in the near post's top. The boat is written in the bake (`flat_boat()`), and its list is empty: its place at each tick is the walk's, to be asked of walk_builder.
+- The bark, the moss and the planks are the boardwalk's and the crossing's, used again; no sheet was made.
+
+The pair `landing-test-S01-and-first-built-pass-take-66-film.jpg` (S01 left, the build right):
+- Seen: three wide red-brown trunks stand close and fill the frame to its top, moss strands hang green from above, a pale grey planked platform and run with thin plain posts, a small lantern on a post at the platform's near corner, the boat a plain pale slab at the bottom, dark water with orange flecks.
+- Differs from target, the three largest gaps: (1) the light: S01 is a gold backlit haze with sun rays through far trunks and bright rippled water; ours is dark, without haze or rays, and the trunks read red-brown and near where S01's are grey-brown and stand back in mist. (2) The dock: S01's posts are thick, squared, mossy and taller than the deck, the lantern hangs large on the near post with the machete in its top, the planks are green with moss; ours are thin bare posts and clean pale planks. (3) The boat: S01's is a weathered grey boat with a bow seat and a rope coil across the foreground; ours is a flat stand-in.
+- Mend next: moss and wear on the planks and posts, thicker posts with the hook and the machete; the boat, once its place per tick is known; the haze, the rays and the weed's colour are the look's.
+
+## agent/scenes-near-crossing 4ee2eae9: take 65 with main merged, the four green; the trial of the grey sheet's reach
+
+Written 3:11 PM MT (clock). This section changes this file only; the four ran on `4ee2eae9`, the commit before it.
+
+MEASURED
+- `b1003ca3` (take 65 `e3099cf2` + main `baf510e2`), the four alone, 2:07:34 to 2:35:28 PM MT: RED by one test. `tests/hands/reading.test.mjs` ended after 208 s with "page.evaluate: Target page, context or browser has been closed"; 190 of 191 files passed, 2,071 tests passed, 1 failed, 1 expected fail, 2 skipped; tsc 0; determinism PASS. No out-of-memory line in the kernel's log. The cause is UNKNOWN.
+- `4ee2eae9` (`b1003ca3` + main `32ee6606`), the four alone, 2:41:27 to 3:09:57 PM MT: GREEN. Build 0; 194 files passed of 194, 2,106 tests passed, 1 expected fail, 2 skipped; tsc 0; determinism PASS, take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`. The same hands test passed.
+- The reach of the grey bark sheet (n2490 point 2), a trial that was not handed in: view `boardwalk.look`, film tier, the bark of the two near trunks alone (106,205 points of the picture, found by code in a flat-colour frame that was never opened). Median as built 49, 31, 16; with the grey sheet 31, 26, 16; the same patches of the approved picture 73, 41, 18. Distance from the picture: 26.1 as built, 44.6 with the grey sheet (left trunk 49.1 and 66.8; right trunk 32.3 and 12.2).
+
+STATED
+- The reach stays at the crossing's six trunks: on the boardwalk the grey sheet stands farther from the picture than the sheet it has. The lead ruled so in n2510, point 4.
+- The weed flecks on the crossing's water (n2510 point 5) are the look's, not a model's: the duckweed's colour, cover and light are keys of `config/look.json` and are drawn on the water in `src/world/look.ts`. No file and no table of this folder holds them. This is read from the code; no picture was measured for it.
+
+The trial's three pictures side by side (as built, grey sheet, approved picture):
+- Seen: the two near trunks of the boardwalk, darker and greyer with the grey sheet.
+- Differs from target: the picture's trunks are lighter and warmer than both; the grey sheet moves the left trunk further from it.
+- Mend next: none here; the left trunk's light is look_builder's (n2510 point 4).
+
 ## agent/scenes-near-crossing: take 65, the limbs less straight and the bark less orange (n2480 point 4), a trial
 
 Written 2:07 PM MT (clock). Bake take 65, script at `f2182e8d` on `agent/scenes-near-bake`. Laid over b78fdff1 (d1c174ef, green, with main f18f7f26 merged).
