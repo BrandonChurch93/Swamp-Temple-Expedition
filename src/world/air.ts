@@ -1,0 +1,392 @@
+// The air of the inside (kit/04-LOOK.md, 3. The light: "Daylight falls through the holes in the roof in pale
+// gold-white shafts"; kit/03-METHOD.md, Fog and sun shafts: the shafts are not baked, they are the light in the
+// drifting air). Three things, each from the look file's numbers and from what world/layout.json gives:
+// a thin mist all through a room, in which the daylight of each opening stands as a shaft; a low mist that lies
+// on the floor; and the dust, a few specks that drift through each shaft and light up in it.
+//
+// The mist is the last pass of a sample, as the fog is outside: marched from the eye to what the pixel shows,
+// through the part of the way that lies in the room's own box. At each step the air takes the light of every
+// shaft that reaches it (`beamShareAt`: the same cut by the opening's own edges that lights the surfaces) and a
+// little of the light the room throws back.
+//
+// Not here yet, and said so: a thing that stands in a shaft does not shade the air behind it (the inside has no
+// shadow yet); the carried light does not glow in this mist.
+import * as THREE from 'three';
+import { Random } from '../core/random.ts';
+import { passMaterial, type SampleContext } from '../core/renderer.ts';
+import type { Shaft } from './inside.ts';
+import type { LookNumbers, Triple } from './look.ts';
+
+/** A box of the layout: an area's bounds. */
+export interface AirBox { min: Triple; max: Triple }
+
+/** One shaft as the air reads it: where its light starts, and either the face of its opening or its round cone. */
+export interface Beam {
+  from: Triple;
+  along: Triple;
+  /** The opening's face the light leaves by: its middle, the way out through it, its two sides and their half lengths. Null for a round cone. */
+  face: { at: Triple; out: Triple; sideA: Triple; sideB: Triple; half: [number, number] } | null;
+  /** The cosines of the round cone's edge and of where its soft rim begins. */
+  cone: [number, number];
+}
+
+const AXES: readonly Triple[] = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
+
+/** The beam of a shaft: the same place of the light, the same face and the same cone as ./inside.ts gives its lamp. */
+export function beamOf(shaft: Shaft, soft01: number): Beam {
+  const from: Triple = [shaft.through[0] - shaft.along[0] * shaft.fromM, shaft.through[1] - shaft.along[1] * shaft.fromM, shaft.through[2] - shaft.along[2] * shaft.fromM];
+  const angle = Math.atan2(shaft.halfWidthM, shaft.fromM);
+  const cone: [number, number] = [Math.cos(angle), Math.cos(angle * (1 - soft01))];
+  if (!shaft.opening) return { from, along: shaft.along, face: null, cone };
+  const { centre, size, out } = shaft.opening;
+  const way = Math.sign(shaft.along[out]);
+  const sides = [0, 1, 2].filter((i) => i !== out);
+  const at: [number, number, number] = [centre[0], centre[1], centre[2]];
+  at[out] = centre[out] + way * size[out] / 2;
+  const outward: Triple = [out === 0 ? way : 0, out === 1 ? way : 0, out === 2 ? way : 0];
+  return { from, along: shaft.along, face: { at, out: outward, sideA: AXES[sides[0]], sideB: AXES[sides[1]], half: [size[sides[0]] / 2, size[sides[1]] / 2] }, cone };
+}
+
+const dot = (a: Triple, b: Triple): number => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const ease = (t: number): number => t * t * (3 - 2 * t);
+
+/**
+ * How much of a shaft's light stands at a point of the air, 0 to 1. Through an opening: nothing before the face
+ * the light leaves by; beyond it, the ray from the light's place to the point meets the face inside the opening
+ * (the whole light), outside it (none), or within `softM` of its edge (eased between): the cut of `cutOf` in
+ * ./inside.ts, which lights the surfaces. Without an opening: the round cone with its soft rim.
+ * The pass and the specks work the same lines out on the card (BEAM_SHARE).
+ */
+export function beamShareAt(beam: Beam, p: Triple, softM: number): number {
+  const ray: Triple = [p[0] - beam.from[0], p[1] - beam.from[1], p[2] - beam.from[2]];
+  if (!beam.face) {
+    const length = Math.hypot(ray[0], ray[1], ray[2]);
+    if (!(length > 0)) return 1;
+    const c = dot(ray, beam.along) / length;
+    return ease(Math.min(1, Math.max(0, (c - beam.cone[0]) / (beam.cone[1] - beam.cone[0]))));
+  }
+  const f = beam.face;
+  const ahead = dot([p[0] - f.at[0], p[1] - f.at[1], p[2] - f.at[2]], f.out);
+  if (!(ahead > 0)) return 0;
+  const reach = dot([f.at[0] - beam.from[0], f.at[1] - beam.from[1], f.at[2] - beam.from[2]], f.out) / dot(ray, f.out);
+  const hit: Triple = [beam.from[0] + ray[0] * reach - f.at[0], beam.from[1] + ray[1] * reach - f.at[1], beam.from[2] + ray[2] * reach - f.at[2]];
+  const inA = f.half[0] - Math.abs(dot(hit, f.sideA));
+  const inB = f.half[1] - Math.abs(dot(hit, f.sideB));
+  return ease(Math.min(1, Math.max(0, Math.min(inA, inB) / softM + 0.5)));
+}
+
+/** The same share on the card, for one beam handed in whole. */
+const BEAM_SHARE = /* glsl */ `
+float beamShare(vec3 p, vec3 from, vec3 along, vec3 faceAt, vec3 faceOut, vec3 sideA, vec3 sideB, vec2 halfSize, vec2 cone, float softM) {
+  vec3 ray = p - from;
+  if (halfSize.x < 0.0) {
+    float c = dot(normalize(ray), along);
+    float t = clamp((c - cone.x) / (cone.y - cone.x), 0.0, 1.0);
+    return t * t * (3.0 - 2.0 * t);
+  }
+  float ahead = dot(p - faceAt, faceOut);
+  if (ahead <= 0.0) return 0.0;
+  float reach = dot(faceAt - from, faceOut) / dot(ray, faceOut);
+  vec3 hit = from + ray * reach - faceAt;
+  float inA = halfSize.x - abs(dot(hit, sideA));
+  float inB = halfSize.y - abs(dot(hit, sideB));
+  float t = clamp(min(inA, inB) / softM + 0.5, 0.0, 1.0);
+  return t * t * (3.0 - 2.0 * t);
+}
+`;
+
+/**
+ * How dense the air of a room is at a height over its floor, for one value of the drifting noise (0 to 1): the
+ * thin mist all through, and the low mist that thins by its own height (`inside.mistPerM`, `inside.lowMistPerM`,
+ * `inside.lowMistHeightM`), both in the fog's own drifting grain (`fog.noiseFloor01`, `fog.noiseGain`).
+ */
+export function mistAt(look: LookNumbers, overFloorM: number, noise01: number): number {
+  const n = look.inside;
+  return (n.mistPerM + n.lowMistPerM * Math.exp(-Math.max(overFloorM, 0) / n.lowMistHeightM)) * (look.fog.noiseFloor01 + look.fog.noiseGain * noise01);
+}
+
+/** The mist's pass: `steps` steps of the way inside the room's box, `shafts` beams. */
+export const airFrag = (steps: number, shafts: number) => /* glsl */ `
+precision highp float;
+precision highp sampler3D;
+uniform sampler2D tColor;
+uniform sampler2D tDepth;
+uniform sampler3D tNoise;
+uniform mat4 uInvViewProj;
+uniform vec3 uCamPos;
+uniform vec2 uResolution;
+uniform float uTime;
+uniform float uDither;
+uniform float uWeight;
+uniform vec3 uNoiseScale;
+uniform vec3 uDrift;
+uniform vec2 uNoise;
+uniform vec3 uBoxMin;
+uniform vec3 uBoxMax;
+uniform vec4 uMist;
+uniform vec3 uAmbient;
+uniform float uSoftM;
+uniform vec3 uFrom[${Math.max(shafts, 1)}];
+uniform vec3 uAlong[${Math.max(shafts, 1)}];
+uniform vec3 uFaceAt[${Math.max(shafts, 1)}];
+uniform vec3 uFaceOut[${Math.max(shafts, 1)}];
+uniform vec3 uSideA[${Math.max(shafts, 1)}];
+uniform vec3 uSideB[${Math.max(shafts, 1)}];
+uniform vec2 uHalf[${Math.max(shafts, 1)}];
+uniform vec2 uCone[${Math.max(shafts, 1)}];
+uniform vec3 uLight[${Math.max(shafts, 1)}];
+out vec4 outColor;
+const int STEPS = ${steps};
+const int SHAFTS = ${shafts};
+${BEAM_SHARE}
+void main() {
+  ivec2 px = ivec2(gl_FragCoord.xy);
+  vec3 col = texelFetch(tColor, px, 0).rgb;
+  float depth = texelFetch(tDepth, px, 0).r;
+  vec2 ndc = gl_FragCoord.xy / uResolution * 2.0 - 1.0;
+  vec4 wp = uInvViewProj * vec4(ndc, depth * 2.0 - 1.0, 1.0);
+  vec3 ray = wp.xyz / wp.w - uCamPos;
+  float dist = length(ray);
+  vec3 dir = ray / dist;
+  // The part of the way that lies in the room's own box: the air of a room ends at its walls.
+  vec3 safe = mix(dir, vec3(0.000001), lessThan(abs(dir), vec3(0.000001)));
+  vec3 t0 = (uBoxMin - uCamPos) / safe;
+  vec3 t1 = (uBoxMax - uCamPos) / safe;
+  vec3 lo = min(t0, t1);
+  vec3 hi = max(t0, t1);
+  float tIn = max(max(lo.x, lo.y), max(lo.z, 0.0));
+  float tOut = min(min(hi.x, hi.y), min(hi.z, dist));
+  if (tOut <= tIn) {
+    outColor = vec4(col * uWeight, uWeight);
+    return;
+  }
+  // One fixed value a pixel from whole-number arithmetic, as the fog's march has it: what is left of the steps reads as fine grain.
+  uint hx = uint(px.x) * 1664525u + uint(px.y) * 1013904223u + 374761393u;
+  hx ^= hx >> 15; hx *= 2246822519u; hx ^= hx >> 13; hx *= 3266489917u; hx ^= hx >> 16;
+  float jitter = fract(float(hx >> 8) / 16777216.0 + uDither);
+  float stepLen = (tOut - tIn) / float(STEPS);
+  float T = 1.0;
+  vec3 L = vec3(0.0);
+  for (int i = 0; i < STEPS; i++) {
+    vec3 p = uCamPos + dir * (tIn + (float(i) + jitter) * stepLen);
+    float n = texture(tNoise, p * uNoiseScale + uDrift * uTime).r;
+    float dens = (uMist.x + uMist.y * exp(-max(p.y - uMist.w, 0.0) / uMist.z)) * (uNoise.x + uNoise.y * n);
+    vec3 S = uAmbient;
+    for (int k = 0; k < SHAFTS; k++) S += uLight[k] * beamShare(p, uFrom[k], uAlong[k], uFaceAt[k], uFaceOut[k], uSideA[k], uSideB[k], uHalf[k], uCone[k], uSoftM);
+    float a = exp(-dens * stepLen);
+    L += T * S * (1.0 - a);
+    T *= a;
+  }
+  outColor = vec4((col * T + L) * uWeight, uWeight);
+}
+`;
+
+const DUST_VERT = /* glsl */ `
+uniform vec3 uBoxMin;
+uniform vec3 uBoxSize;
+uniform vec3 uVelocity;
+uniform float uTime;
+uniform float uSizeM;
+uniform float uPxPerM;
+uniform vec3 uFrom;
+uniform vec3 uAlong;
+uniform vec3 uFaceAt;
+uniform vec3 uFaceOut;
+uniform vec3 uSideA;
+uniform vec3 uSideB;
+uniform vec2 uHalf;
+uniform vec2 uCone;
+uniform float uSoftM;
+varying float vLight;
+${BEAM_SHARE}
+void main() {
+  // A speck drifts with the air and comes in again at the other side of its shaft's box: it lights up in the shaft alone.
+  vec3 p = uBoxMin + mod(position + uVelocity * uTime, uBoxSize);
+  vec4 mv = viewMatrix * vec4(p, 1.0);
+  gl_Position = projectionMatrix * mv;
+  float px = uSizeM * uPxPerM / max(-mv.z, 0.001);
+  gl_PointSize = max(px, 1.0);
+  // A speck smaller than a pixel is drawn a pixel wide and as much dimmer as it is smaller.
+  float cover = min(px, 1.0);
+  vLight = beamShare(p, uFrom, uAlong, uFaceAt, uFaceOut, uSideA, uSideB, uHalf, uCone, uSoftM) * cover * cover;
+}
+`;
+
+const DUST_FRAG = /* glsl */ `
+uniform vec3 uColour;
+varying float vLight;
+void main() {
+  vec2 d = gl_PointCoord - 0.5;
+  float disc = 1.0 - smoothstep(0.2, 0.25, dot(d, d));
+  gl_FragColor = vec4(uColour * (vLight * disc), 1.0);
+}
+`;
+
+/** The box a shaft's specks drift in: from the face of its opening (or its place) along the light to where it leaves the room, as wide as the light and its soft edge. */
+export function dustBoxOf(shaft: Shaft, room: AirBox, softM: number): AirBox {
+  const start = shaft.through;
+  let reach = Infinity;
+  for (let i = 0; i < 3; i += 1) {
+    if (shaft.along[i] > 0) reach = Math.min(reach, (room.max[i] - start[i]) / shaft.along[i]);
+    if (shaft.along[i] < 0) reach = Math.min(reach, (room.min[i] - start[i]) / shaft.along[i]);
+  }
+  if (!(reach > 0) || !Number.isFinite(reach)) reach = 0;
+  const end: Triple = [start[0] + shaft.along[0] * reach, start[1] + shaft.along[1] * reach, start[2] + shaft.along[2] * reach];
+  // The light spreads from its place: at the far end it is as much wider as the way is longer.
+  const widen = (shaft.fromM + reach) / shaft.fromM;
+  const half: Triple = shaft.opening ? [shaft.opening.size[0] / 2, shaft.opening.size[1] / 2, shaft.opening.size[2] / 2] : [shaft.halfWidthM, shaft.halfWidthM, shaft.halfWidthM];
+  const min: [number, number, number] = [0, 0, 0];
+  const max: [number, number, number] = [0, 0, 0];
+  for (let i = 0; i < 3; i += 1) {
+    const out = shaft.opening ? shaft.opening.out === i : false;
+    const a = out ? 0 : half[i] + softM;
+    min[i] = Math.max(room.min[i], Math.min(start[i] - a, end[i] - a * widen));
+    max[i] = Math.min(room.max[i], Math.max(start[i] + a, end[i] + a * widen));
+  }
+  return { min, max };
+}
+
+/** The specks of one shaft: their places in its box, from the seed and the shaft's name alone; `perCubicM` of them to a cubic metre of the box. */
+export function specksOf(seed: number, shaft: Shaft, box: AirBox, perCubicM: number): Float32Array {
+  const size: Triple = [box.max[0] - box.min[0], box.max[1] - box.min[1], box.max[2] - box.min[2]];
+  const count = Math.round(Math.max(size[0], 0) * Math.max(size[1], 0) * Math.max(size[2], 0) * perCubicM);
+  const s = new Random(seed).stream(`world.look.dust/${shaft.name}`);
+  const places = new Float32Array(count * 3);
+  for (let i = 0; i < count; i += 1) for (let k = 0; k < 3; k += 1) places[i * 3 + k] = s.next() * size[k];
+  return places;
+}
+
+const vec = (t: Triple, by = 1) => new THREE.Vector3(t[0] * by, t[1] * by, t[2] * by);
+
+/** The floor of each area of the layout that names one (`floor_y`), by the area's id. */
+export function floorsOf(layout: unknown): Record<string, number> {
+  const areas = layout !== null && typeof layout === 'object' && Array.isArray((layout as { areas?: unknown }).areas) ? (layout as { areas: unknown[] }).areas : [];
+  const floors: Record<string, number> = {};
+  for (const a of areas) {
+    const area = a as { id?: unknown; floor_y?: unknown };
+    if (area !== null && typeof area === 'object' && typeof area.floor_y === 'number') floors[String(area.id)] = area.floor_y;
+  }
+  return floors;
+}
+
+interface RoomAir { pass: THREE.RawShaderMaterial; shafts: number; dust: THREE.Group; specks: THREE.ShaderMaterial[] }
+
+/** The air of the rooms: for each inside area its mist's pass and its specks, made when the eyes first stand in it. */
+export class InsideAir {
+  private readonly rooms = new Map<string, RoomAir>();
+  private steps: number;
+  private readonly invViewProj = new THREE.Matrix4();
+
+  constructor(private readonly facts: { look: LookNumbers; seed: number; shafts: readonly Shaft[]; floors: Readonly<Record<string, number>>; noise: THREE.Data3DTexture; openings: string; steps: number }) {
+    if (!facts.look.lightGroups[facts.openings]) throw new Error(`The look file has no light group "${facts.openings}": the air of the inside has no daylight.`);
+    const n = facts.look.inside;
+    if (!(n.mistPerM >= 0) || !(n.lowMistPerM >= 0)) throw new Error(`The mist of the inside is ${n.mistPerM} and ${n.lowMistPerM} a metre in the look file: a mist is 0 or more.`);
+    if (!(n.lowMistHeightM > 0)) throw new Error(`The low mist of the inside is ${n.lowMistHeightM} m high in the look file: it thins over a height over 0.`);
+    this.steps = facts.steps;
+  }
+
+  /** How many steps the mist's march takes: the fog's own number for the tier. */
+  setSteps(steps: number): void {
+    if (steps === this.steps) return;
+    this.steps = steps;
+    for (const room of this.rooms.values()) {
+      room.pass.fragmentShader = airFrag(steps, room.shafts);
+      room.pass.needsUpdate = true;
+    }
+  }
+
+  private room(id: string, box: AirBox): RoomAir {
+    const have = this.rooms.get(id);
+    if (have) return have;
+    const { look, seed, noise, openings } = this.facts;
+    const n = look.inside;
+    const light = look.lightGroups[openings];
+    const shafts = this.facts.shafts.filter((s) => s.area === id);
+    const beams = shafts.map((s) => beamOf(s, n.shaftSoft01));
+    const none: Triple = [0, 0, 0];
+    // What a shaft's light is where it falls: the group's colour and strength, times the shaft's own tint.
+    const lightOf = (s: Shaft): Triple => [light.colour[0] * light.strength * s.tint[0], light.colour[1] * light.strength * s.tint[1], light.colour[2] * light.strength * s.tint[2]];
+    const list = <T>(of: (b: Beam, i: number) => T, empty: T): T[] => (beams.length > 0 ? beams.map(of) : [empty]);
+    // The light the room throws back, as the air meets it from all round: the soft light's mean of above and below,
+    // on the look file's one plain grey (the room's own grey has no number of its own).
+    const back = light.strength * n.bounce01 * (1 + n.bounceBelowTimes) / 2 / Math.PI * look.standIn.albedo01;
+    const floor = this.facts.floors[id] ?? box.min[1];
+    const pass = passMaterial(airFrag(this.steps, beams.length), {
+      tColor: { value: null }, tDepth: { value: null }, tNoise: { value: noise },
+      uInvViewProj: { value: new THREE.Matrix4() }, uCamPos: { value: new THREE.Vector3() }, uResolution: { value: new THREE.Vector2(1, 1) },
+      uTime: { value: 0 }, uDither: { value: 0 }, uWeight: { value: 1 },
+      uNoiseScale: { value: vec(look.fog.noiseScalePerM) }, uDrift: { value: vec(look.fog.driftPerSecond) }, uNoise: { value: new THREE.Vector2(look.fog.noiseFloor01, look.fog.noiseGain) },
+      uBoxMin: { value: vec(box.min) }, uBoxMax: { value: vec(box.max) },
+      uMist: { value: new THREE.Vector4(n.mistPerM, n.lowMistPerM, n.lowMistHeightM, floor) },
+      uAmbient: { value: vec(light.colour, back) }, uSoftM: { value: n.shaftEdgeSoftM },
+      uFrom: { value: list((b) => vec(b.from), vec(none)) }, uAlong: { value: list((b) => vec(b.along), vec(none)) },
+      uFaceAt: { value: list((b) => vec(b.face ? b.face.at : none), vec(none)) }, uFaceOut: { value: list((b) => vec(b.face ? b.face.out : none), vec(none)) },
+      uSideA: { value: list((b) => vec(b.face ? b.face.sideA : none), vec(none)) }, uSideB: { value: list((b) => vec(b.face ? b.face.sideB : none), vec(none)) },
+      uHalf: { value: list((b) => new THREE.Vector2(b.face ? b.face.half[0] : -1, b.face ? b.face.half[1] : -1), new THREE.Vector2(-1, -1)) },
+      uCone: { value: list((b) => new THREE.Vector2(b.cone[0], b.cone[1]), new THREE.Vector2(0, 1)) },
+      // The air sends a shaft's light to all sides alike: a share of one in the whole sphere.
+      uLight: { value: list((_b, i) => vec(lightOf(shafts[i]), 1 / (4 * Math.PI)), vec(none)) },
+    }, true);
+    // The specks: one cloud for each shaft, in the shaft's own box, riding the mist's drift.
+    const dust = new THREE.Group();
+    dust.name = 'the dust in the shafts';
+    const specks: THREE.ShaderMaterial[] = [];
+    const drift = look.fog.driftPerSecond;
+    const scale = look.fog.noiseScalePerM;
+    const velocity: Triple = [scale[0] !== 0 ? -drift[0] / scale[0] : 0, scale[1] !== 0 ? -drift[1] / scale[1] : 0, scale[2] !== 0 ? -drift[2] / scale[2] : 0];
+    shafts.forEach((shaft, i) => {
+      const b = beams[i];
+      const dustBox = dustBoxOf(shaft, box, n.shaftEdgeSoftM);
+      const places = specksOf(seed, shaft, dustBox, look.dust.perCubicM);
+      if (places.length === 0) return;
+      const geometry = new THREE.BufferGeometry();
+      geometry.setAttribute('position', new THREE.BufferAttribute(places, 3));
+      const material = new THREE.ShaderMaterial({
+        vertexShader: DUST_VERT, fragmentShader: DUST_FRAG, transparent: true, depthTest: true, depthWrite: false, blending: THREE.AdditiveBlending,
+        uniforms: {
+          uBoxMin: { value: vec(dustBox.min) }, uBoxSize: { value: new THREE.Vector3(dustBox.max[0] - dustBox.min[0], dustBox.max[1] - dustBox.min[1], dustBox.max[2] - dustBox.min[2]) },
+          uVelocity: { value: vec(velocity) }, uTime: { value: 0 }, uSizeM: { value: look.dust.sizeM }, uPxPerM: { value: 1 },
+          uFrom: { value: vec(b.from) }, uAlong: { value: vec(b.along) }, uFaceAt: { value: vec(b.face ? b.face.at : none) }, uFaceOut: { value: vec(b.face ? b.face.out : none) },
+          uSideA: { value: vec(b.face ? b.face.sideA : none) }, uSideB: { value: vec(b.face ? b.face.sideB : none) },
+          uHalf: { value: new THREE.Vector2(b.face ? b.face.half[0] : -1, b.face ? b.face.half[1] : -1) }, uCone: { value: new THREE.Vector2(b.cone[0], b.cone[1]) },
+          uSoftM: { value: n.shaftEdgeSoftM },
+          // A speck gives the light back to all sides as a plain surface does, `dust.brightness` of it.
+          uColour: { value: vec(lightOf(shaft), look.dust.brightness / Math.PI) },
+        },
+      });
+      const cloud = new THREE.Points(geometry, material);
+      cloud.name = `the dust in "${shaft.name}"`;
+      cloud.frustumCulled = false;
+      dust.add(cloud);
+      specks.push(material);
+    });
+    const made: RoomAir = { pass, shafts: beams.length, dust, specks };
+    this.rooms.set(id, made);
+    return made;
+  }
+
+  /** The specks of a room for one sample, set to the sample's time and picture: laid into the scene before it is drawn. */
+  dustOf(id: string, box: AirBox, ctx: SampleContext): THREE.Group {
+    const room = this.room(id, box);
+    for (const material of room.specks) {
+      material.uniforms.uTime.value = ctx.time ?? 0;
+      // How many pixels a metre is at one metre from the eye.
+      material.uniforms.uPxPerM.value = ctx.height * ctx.camera.projectionMatrix.elements[5] / 2;
+    }
+    return room.dust;
+  }
+
+  /** The mist's pass of a room for one sample: it reads the sample's picture and its depth, and adds the sample to the frame. */
+  passOf(id: string, box: AirBox, ctx: SampleContext): THREE.RawShaderMaterial {
+    const u = this.room(id, box).pass.uniforms;
+    u.tColor.value = ctx.sceneTarget.texture;
+    u.tDepth.value = ctx.sceneTarget.depthTexture;
+    this.invViewProj.copy(ctx.camera.matrixWorld).multiply(ctx.camera.projectionMatrixInverse);
+    u.uInvViewProj.value.copy(this.invViewProj);
+    u.uCamPos.value.setFromMatrixPosition(ctx.camera.matrixWorld);
+    u.uResolution.value.set(ctx.width, ctx.height);
+    u.uDither.value = ctx.sample.dither;
+    u.uTime.value = ctx.time ?? 0;
+    return this.room(id, box).pass;
+  }
+}
