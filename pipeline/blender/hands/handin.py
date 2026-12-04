@@ -267,6 +267,9 @@ def hand_in(hand, root, under, models, lighter, branch, commit, was, config):
             'files': files, 'lighter': lighter_files,
             'tone': dict({key: tone_of(src, right['tone']['attribute']) for key, src in made.items() if key in models},
                          note='The skin\'s own tone as each full file holds it (the lead\'s ruling of Dec 3, 2026, 5:38 PM MT, note n1740, point 4 (a)): one float a point under the attribute named, read back out of the file\'s bytes by the hand-in script. 1 leaves the surface\'s own colour as it is, less is darker (a crease, a hollow, the wrinkled skin over a knuckle), more is paler (the nail\'s plate, the palm\'s side). The lighter files hold theirs under lighter.'),
+            'thin': dict({key: tone_of(os.path.join(under, models[key]), right['thin']['attribute']) for key in made if key in models},
+                         lighter={tier: {key: tone_of(os.path.join(under, path), right['thin']['attribute']) for key, path in of.items()} for tier, of in lighter.items() if tier in lighter_files},
+                         note='How thin the body is under each point of the skin, as each file holds it (the lead\'s note n2500 of Dec 4, 2026, 2:38 PM MT, point 1): one float a point under the attribute named, read back out of the file\'s bytes by the hand-in script. 0 is thick, 1 is thin: the fingers\' edges, the web of the thumb, the ear of the fist. The look\'s skin reads it for the carried light passing through the thin parts. The lighter files hold theirs under lighter, by the tier\'s name.'),
             'hand': {k: right[k] for k in ('vertices', 'triangles', 'boxM', 'handBoxM', 'masks')}, 'bones': [b['name'] for b in right['bones']],
             'skinSheet': skin_sheet(hand, root, under, models, lighter, config),
             'tools': was.get('tools', {})}
