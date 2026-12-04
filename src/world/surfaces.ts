@@ -16,7 +16,81 @@ export interface SurfaceFacts {
   waterY: number;
   /** The uniforms the look sets by pass: the water's height, how far the eye sees into the water, and 1 in the world's own pass (0 in the mirror). */
   pass: { uLookWaterY: { value: number }; uLookSee: { value: number }; uLookOn: { value: number }; uLookPlain: { value: number } };
+  /** The places where less of the soft light from all round reaches a thing (softPlacesOf). Left out, it is whole everywhere. */
+  soft?: readonly SoftPlace[];
 }
+
+/** A place of `surround.softLightByPlace` of the look file: the box of its solid in world/layout.json and the share of the soft light that reaches a thing there. */
+export interface SoftPlace {
+  name: string;
+  /** The middle of the box, m. */
+  at: Triple;
+  /** Half its size along each axis of the world, m. */
+  half: Triple;
+  /** Beyond the box the soft light eases back to whole over this length, m: the box's own largest half size. */
+  reachM: number;
+  share01: number;
+}
+
+const isBox = (s: unknown): s is { name: string; centre: number[]; size: number[]; turn_y_deg?: number } => {
+  const r = s as { name?: unknown; centre?: unknown; size?: unknown } | null;
+  const three = (v: unknown) => Array.isArray(v) && v.length === 3 && v.every((n) => typeof n === 'number' && Number.isFinite(n));
+  return typeof r === 'object' && r !== null && typeof r.name === 'string' && three(r.centre) && three(r.size);
+};
+
+/**
+ * The places of `surround.softLightByPlace` as the surfaces take them: each name is the name of a solid of
+ * world/layout.json, and the place is that solid's box (turned about the upright axis as the layout turns it, and
+ * then the box along the world's axes that holds it). A share outside 0 to 1, or a name that no solid of the
+ * layout carries, is a loud failure.
+ */
+export function softPlacesOf(layout: unknown, byPlace: Readonly<Record<string, number>>): SoftPlace[] {
+  const areas = (layout as { areas?: unknown } | null)?.areas;
+  const solids = (Array.isArray(areas) ? areas : []).flatMap((a) => (Array.isArray((a as { solids?: unknown })?.solids) ? (a as { solids: unknown[] }).solids : [])).filter(isBox);
+  return Object.entries(byPlace).map(([name, share01]) => {
+    if (!(share01 >= 0 && share01 <= 1)) throw new Error(`\`surround.softLightByPlace\` of the look file gives "${name}" the share ${share01}: a share is 0 to 1.`);
+    const solid = solids.find((s) => s.name === name);
+    if (!solid) throw new Error(`\`surround.softLightByPlace\` of the look file names "${name}", and no solid of world/layout.json with a box carries that name.`);
+    const turn = ((solid.turn_y_deg ?? 0) * Math.PI) / 180;
+    const [c, sn] = [Math.abs(Math.cos(turn)), Math.abs(Math.sin(turn))];
+    const [hx, hy, hz] = solid.size.map((n) => n / 2);
+    const half: Triple = [hx * c + hz * sn, hy, hx * sn + hz * c];
+    return { name, at: [solid.centre[0], solid.centre[1], solid.centre[2]], half, reachM: Math.max(...half), share01 };
+  });
+}
+
+/** The share of the soft light from all round that reaches the point `p` of the world: the shader's own lines (SOFT), for the tests and the notes. */
+export function softLightAt(places: readonly SoftPlace[], p: Triple): number {
+  let share = 1;
+  for (const place of places) {
+    const off = Math.hypot(...[0, 1, 2].map((i) => Math.max(Math.abs(p[i] - place.at[i]) - place.half[i], 0)));
+    const t = Math.min(Math.max(off / place.reachM, 0), 1);
+    share *= place.share01 + (1 - place.share01) * (t * t * (3 - 2 * t));
+  }
+  return share;
+}
+
+// The soft light from all round (what the surroundings give back, mirrored and not, and the sky's dome) by the
+// place a point stands in: laid before three.js hands that light to the surface.
+const softPars = (count: number) => (count > 0 ? `#define LOOK_SOFT_PLACES ${count}\nuniform vec3 uSfSoftAt[LOOK_SOFT_PLACES];\nuniform vec3 uSfSoftHalf[LOOK_SOFT_PLACES];\nuniform vec2 uSfSoftShare[LOOK_SOFT_PLACES];\n` : '');
+const SOFT = /* glsl */ `
+#ifdef LOOK_SOFT_PLACES
+{
+  float sfSoft = 1.0;
+  for (int i = 0; i < LOOK_SOFT_PLACES; i++) {
+    float sfOff = length(max(abs(vLookWorld - uSfSoftAt[i]) - uSfSoftHalf[i], 0.0));
+    sfSoft *= mix(uSfSoftShare[i].x, 1.0, smoothstep(0.0, uSfSoftShare[i].y, sfOff));
+  }
+  #if defined( RE_IndirectDiffuse )
+    irradiance *= sfSoft;
+    iblIrradiance *= sfSoft;
+  #endif
+  #if defined( RE_IndirectSpecular )
+    radiance *= sfSoft;
+  #endif
+}
+#endif
+`;
 
 /**
  * Where the grain of a surface runs: along an attribute of the mesh in the world's space (`aLookGrain`), along the
@@ -54,6 +128,7 @@ uniform vec4 uSfTone;
 uniform vec2 uSfCluster;
 uniform vec2 uSfLichenOwn;
 uniform float uSfWetOwn;
+uniform float uSfFace;
 uniform vec3 uSfSecondTint;
 #ifdef LOOK_TINT
   varying float vLookTint;
@@ -161,14 +236,16 @@ if (uSfOn > 0.5 && uLookPlain < 0.5) {
   #ifdef USE_BUMPMAP
     // A height sheet of the maker's (./maps.ts): dark in its furrows, the surface's own colour on its ridges, in place of the made grain.
     sfH = texture2D(bumpMap, vBumpMapUv).r;
-    // Darker deep in a furrow than the height alone says, and each stretch of the surface a little its own.
-    sfAlbedo = mix(uSfDark, uSfColour, sfH * sfH) * (1.0 + uSfTone.y * (sfFbm(sfP / uSfPatch.x + 5.0) - 0.5));
+    // The sheet's face (height 1) takes the share of the surface's colour that the made grain has in the mean (uSfFace,
+    // faceShareOf below): a surface keeps the colour it has without a sheet. From there a hollow falls to the dark colour,
+    // darker deep in it than the height alone says, and each stretch of the surface a little its own.
+    sfAlbedo = mix(uSfDark, uSfColour, uSfFace * sfH * sfH) * (1.0 + uSfTone.y * (sfFbm(sfP / uSfPatch.x + 5.0) - 0.5));
     sfSeam = 0.0;
   #endif
   #if defined(LOOK_FIELD) && defined(USE_BUMPMAP)
     // The second set's height where the field says so: the same two lines as the first set's.
     float sfSecondH = texture2D(uSfSecondHeight, vBumpMapUv).r;
-    sfAlbedo = mix(sfAlbedo, mix(uSfDark, uSfColour, sfSecondH * sfSecondH) * (1.0 + uSfTone.y * (sfFbm(sfP / uSfPatch.x + 5.0) - 0.5)), sfSecond.z);
+    sfAlbedo = mix(sfAlbedo, mix(uSfDark, uSfColour, uSfFace * sfSecondH * sfSecondH) * (1.0 + uSfTone.y * (sfFbm(sfP / uSfPatch.x + 5.0) - 0.5)), sfSecond.z);
     sfH = mix(sfH, sfSecondH, sfSecond.z);
   #endif
   #ifdef USE_MAP
@@ -391,6 +468,76 @@ export function tintOf(colour: Triple, secondTint: Triple, tint: number): Triple
   return [colour[0] * (1 + (secondTint[0] - 1) * share), colour[1] * (1 + (secondTint[1] - 1) * share), colour[2] * (1 + (secondTint[2] - 1) * share)];
 }
 
+/** The made grain's noise at a point: the same lines as the shader's sfHash, sfNoise and sfFbm. */
+function grainHash(x: number, y: number, z: number): number {
+  const fract = (v: number): number => v - Math.floor(v);
+  const a = fract(x * 0.3183099 + 0.71) * 17;
+  const b = fract(y * 0.3183099 + 0.113) * 17;
+  const c = fract(z * 0.3183099 + 0.419) * 17;
+  return fract(a * b * c * (a + b + c));
+}
+function grainNoise(x: number, y: number, z: number): number {
+  const ix = Math.floor(x), iy = Math.floor(y), iz = Math.floor(z);
+  const smooth = (f: number): number => f * f * (3 - 2 * f);
+  const fx = smooth(x - ix), fy = smooth(y - iy), fz = smooth(z - iz);
+  const mix = (a: number, b: number, t: number): number => a + (b - a) * t;
+  const at = (dx: number, dy: number, dz: number): number => grainHash(ix + dx, iy + dy, iz + dz);
+  return mix(
+    mix(mix(at(0, 0, 0), at(1, 0, 0), fx), mix(at(0, 1, 0), at(1, 1, 0), fx), fy),
+    mix(mix(at(0, 0, 1), at(1, 0, 1), fx), mix(at(0, 1, 1), at(1, 1, 1), fx), fy),
+    fz);
+}
+function grainFbm(x: number, y: number, z: number): number {
+  let a = 0.5;
+  let s = 0;
+  for (let i = 0; i < 4; i++) {
+    s += a * grainNoise(x, y, z);
+    x = x * 2.03 + 11.3;
+    y = y * 2.03 + 5.1;
+    z = z * 2.03 + 7.7;
+    a *= 0.5;
+  }
+  return s / 0.9375;
+}
+
+/** How many points of the made grain the mean is taken over: the same points on every machine and in every run. */
+const GRAIN_MEAN_POINTS = 4096;
+const grainMeans = new Map<number, { grain: number; furrow: number }>();
+
+/**
+ * The mean of the made grain's two parts near the eye, by the look's one width of a furrow: the plain grain, and the
+ * furrowed one (the shader's sfN1 and sfFurrow where a pixel is no wider than the grain). Taken once for a width, over
+ * points laid by a fixed rule, with the shader's own lines: no number of it is written down anywhere.
+ */
+export function grainMeanOf(furrowWidth01: number): { grain: number; furrow: number } {
+  const known = grainMeans.get(furrowWidth01);
+  if (known) return known;
+  let grain = 0;
+  let furrow = 0;
+  for (let i = 0; i < GRAIN_MEAN_POINTS; i++) {
+    // Points spread evenly through a block of the grain's own space, by three steps that share no period.
+    const x = ((i * 0.8191725134) % 1) * 64, y = ((i * 0.6710436067) % 1) * 64, z = ((i * 0.5497004779) % 1) * 64;
+    const n1 = grainFbm(x, y, z);
+    const t = furrowWidth01 > 0 ? clamp01(Math.abs(2 * grainFbm(x * 0.5 + 3.7, y * 0.5 + 3.7, z * 0.5 + 3.7) - 1) / furrowWidth01) : 1;
+    grain += n1;
+    furrow += t * t * (3 - 2 * t) * (0.7 + 0.3 * n1);
+  }
+  const means = { grain: grain / GRAIN_MEAN_POINTS, furrow: furrow / GRAIN_MEAN_POINTS };
+  grainMeans.set(furrowWidth01, means);
+  return means;
+}
+
+/**
+ * The share of a surface's colour that the face of a maker's height sheet takes (height 1), between its dark colour (0)
+ * and its colour (1): the share the made grain has in the mean, by the surface's own furrows. So a surface keeps the
+ * colour it has without a sheet when a maker brings one, whatever the unit, and no row's number moves for it. The
+ * shader's line: mix(dark, colour, share * height * height).
+ */
+export function faceShareOf(furrow01: number, furrowWidth01: number): number {
+  const means = grainMeanOf(furrowWidth01);
+  return means.grain + (means.furrow - means.grain) * clamp01(furrow01);
+}
+
 /** The key under which a surface of the look keeps the holders of its second set of sheets (laySecond in ./maps.ts fills them). */
 export const SECOND_SHEETS = 'lookSecondSheets';
 
@@ -489,9 +636,19 @@ export function surfaceMaterial(name: string | null, look: LookNumbers, facts: S
     uSfCluster: { value: new THREE.Vector2(s.lichenClusterM, s.lichenCluster01) },
     uSfLichenOwn: { value: new THREE.Vector2(n ? n.lichenMore : 0, s.lichenUp) },
     uSfWetOwn: { value: n ? n.wetGloss01 : 1 },
+    // Read only under a height sheet of the maker's: the share of the colour its face takes (faceShareOf).
+    uSfFace: { value: faceShareOf(n ? n.furrow01 : 0, s.furrowWidth01) },
     uSfSecondTint: { value: new THREE.Vector3(...(n ? n.secondTint : [1, 1, 1])) },
     uSfRim: { value: new THREE.Vector4(n ? s.rimGain * n.rim01 : 0, s.rimPower, s.rimAir01, s.rimWrap) },
   };
+  const soft = facts.soft ?? [];
+  if (soft.length > 0) {
+    Object.assign(uniforms, {
+      uSfSoftAt: { value: soft.map((p) => new THREE.Vector3(...p.at)) },
+      uSfSoftHalf: { value: soft.map((p) => new THREE.Vector3(...p.half)) },
+      uSfSoftShare: { value: soft.map((p) => new THREE.Vector2(p.share01, p.reachM)) },
+    });
+  }
   if (field) {
     // The second set of sheets: none until the table's are read and laid (./maps.ts, laySecond).
     const second: SecondSheets = { colour: { value: NO_SHEET }, normal: { value: NO_SHEET }, height: { value: NO_SHEET }, has: { value: new THREE.Vector3(0, 0, 0) } };
@@ -507,13 +664,13 @@ export function surfaceMaterial(name: string | null, look: LookNumbers, facts: S
       .replace('#include <common>', `#include <common>\nvarying vec3 vLookWorld;\nvarying vec3 vLookGrain;${ownSpace ? '\nvarying vec3 vLookOwn;' : ''}${tone ? `\nattribute float ${TONE_ATTRIBUTE};\nvarying float vLookTone;` : ''}${field ? `\nattribute float ${FIELD_ATTRIBUTE};\nvarying float vLookField;` : ''}${tint ? `\nattribute float ${TINT_ATTRIBUTE};\nvarying float vLookTint;` : ''}${grain === 'attribute' ? '\nattribute vec3 aLookGrain;' : grain === 'along' ? `\nattribute vec3 ${ALONG_ATTRIBUTE};` : grain === 'tangent' ? '\n#ifndef USE_TANGENT\nattribute vec4 tangent;\n#endif' : ''}`)
       .replace('#include <project_vertex>', `#include <project_vertex>\nvLookWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;\n${ownSpace ? `${OWN_PLACE}\n` : ''}${tone ? `vLookTone = ${TONE_ATTRIBUTE};\n` : ''}${field ? `vLookField = ${FIELD_ATTRIBUTE};\n` : ''}${tint ? `vLookTint = ${TINT_ATTRIBUTE};\n` : ''}${grainLine}`);
     shader.fragmentShader = shader.fragmentShader
-      .replace('#include <common>', `#include <common>\n${ownSpace ? '#define LOOK_OWN_SPACE\n' : ''}${tone ? '#define LOOK_TONE\n' : ''}${field ? '#define LOOK_FIELD\n' : ''}${tint ? '#define LOOK_TINT\n' : ''}${SURFACE_PARS}`)
+      .replace('#include <common>', `#include <common>\n${ownSpace ? '#define LOOK_OWN_SPACE\n' : ''}${tone ? '#define LOOK_TONE\n' : ''}${field ? '#define LOOK_FIELD\n' : ''}${tint ? '#define LOOK_TINT\n' : ''}${softPars(soft.length)}${SURFACE_PARS}`)
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>\n${SURFACE_BODY}`)
-      .replace('#include <lights_fragment_end>', `#include <lights_fragment_end>\n${THROUGH}\n${RIM}`)
+      .replace('#include <lights_fragment_end>', `${soft.length > 0 ? SOFT : ''}#include <lights_fragment_end>\n${THROUGH}\n${RIM}`)
       .replace('#include <opaque_fragment>', `#include <opaque_fragment>\n${SEE_INTO}`);
   };
   // One program for each way the grain is found, shared by every surface: the surfaces differ by their numbers alone.
-  material.customProgramCacheKey = () => `look-surface-${grain}${ownSpace ? '-own' : ''}${tone ? '-tone' : ''}${field ? '-field' : ''}${tint ? '-tint' : ''}`;
+  material.customProgramCacheKey = () => `look-surface-${grain}${ownSpace ? '-own' : ''}${tone ? '-tone' : ''}${field ? '-field' : ''}${tint ? '-tint' : ''}${soft.length > 0 ? `-soft${soft.length}` : ''}`;
   material.name = name ?? '';
   return material;
 }
