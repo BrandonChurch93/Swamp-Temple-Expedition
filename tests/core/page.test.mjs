@@ -74,6 +74,20 @@ async function openAt(query, init, size = SIZE, site = 'shipped') {
   return { page, said };
 }
 
+/**
+ * Closes a page as soon as its last question is asked, where a test opens another after it. A page that draws by
+ * itself (in a session, live, autopilot) goes on drawing while it is open, and takes the processors from the next:
+ * MEASURED Dec 3, 2026 on the site as it ships at the preview's size, the second page of a test opened in 8.7 s and
+ * drew its first frame in 20.6 s beside a first page left in its session; in 3.4 s and 1.3 s with the first closed.
+ * No check is left out for it: every question of the page is asked before.
+ */
+async function done(page) {
+  const context = page.context();
+  const at = open.indexOf(context);
+  if (at >= 0) open.splice(at, 1);
+  await context.close().catch(() => undefined);
+}
+
 async function capturePage() {
   const { page, said } = await openAt({ mode: 'capture', tier: 'rough' });
   await page.evaluate(async (size) => {
@@ -1034,6 +1048,7 @@ describe('the world on the page', () => {
     const info = await page.evaluate(() => window.showcase.info());
     expect(info.world.autopilot).toMatchObject({ take: 'takes/core-test.take.json', loaded: true, endTick: ticks, ended: true, fault: null });
     expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
+    await done(page);
     // A file that is not there, and a word that is no file of the site: said, and the walker stands at the start.
     for (const word of ['takes/none.take.json', 'https://elsewhere.invalid/a.json', '../a.json']) {
       const other = await openAt({ mode: 'autopilot', tier: 'rough', take: word, stats: '1' });
@@ -1049,6 +1064,7 @@ describe('the world on the page', () => {
       expect(got.info.world.autopilot.fault, word).toMatch(/is not played/);
       expect(got.state.tick).toBe(got.stood + 30);
       expect(got.state.walker.rig.yawDeg).not.toBe(ended.headingDeg);
+      await done(other.page);
     }
     // The same take packed with gzip (the lead's ruling of 7:46 AM MT, Dec 3, 2026: a whole take is over the size a
     // hosted file may have): told by its bytes, unpacked by the browser, and the same take inside, by its id and its end.
@@ -1060,7 +1076,7 @@ describe('the world on the page', () => {
     writeFileSync(join(dirs.shipped, 'takes', 'core-test-cut.take.json.gz'), packedBytes.subarray(0, Math.floor(packedBytes.length / 2)));
     const idAndEnd = async (file) => {
       const opened = await openAt({ mode: 'autopilot', tier: 'rough', take: file });
-      return opened.page.evaluate(async (t) => {
+      const answer = await opened.page.evaluate(async (t) => {
         const ready = await window.showcase.ready;
         if (!ready.world.autopilot.loaded) return { autopilot: ready.world.autopilot, id: ready.take ? ready.take.id : null };
         window.showcase.step(0);
@@ -1069,6 +1085,8 @@ describe('the world on the page', () => {
         const state = window.showcase.state();
         return { autopilot: info.world.autopilot, id: info.take.id, tick: state.tick, feet: state.walker.feet, yawDeg: state.walker.rig.yawDeg };
       }, ticks + tickHz);
+      await done(opened.page);
+      return answer;
     };
     const plain = await idAndEnd('takes/core-test.take.json');
     expect(plain.autopilot).toMatchObject({ loaded: true, ended: true, endTick: ticks, packed: false, bytes: Buffer.byteLength(plainText) });
@@ -2294,6 +2312,7 @@ describe('the page in the headset emulator', () => {
       }
       expect((await page.evaluate(() => window.showcase.info())).world.device.colour).toMatch(/filmic curve and the display's transfer/);
       expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
+      await done(page);
     }
   });
 
@@ -2366,6 +2385,7 @@ describe('the page in the headset emulator', () => {
       });
       expect(again).toBe(flat.base64);
       expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
+      await done(page);
     }
     // The grade reaches the eye: the two skies differ, as the two flat views do.
     expect(skies[0]).not.toEqual(skies[1]);
