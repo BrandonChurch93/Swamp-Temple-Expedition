@@ -205,6 +205,8 @@ describe('the built models of the boardwalk', () => {
     // The look's two working names for the curtain's leaf and for the bare wood of a cut end (the lead's note of 10:04 AM MT, Dec 3).
     names.add('vine-leaf');
     names.add('cut-vine-wood');
+    // The bare wood of the planks' break faces and cut ends, a second surface of the deck's wood (the lead's note n2100 of Dec 3, 2026, point 3; look_builder took the name at 10:48 PM MT).
+    names.add('broken-plank-wood');
     // The reeds' own name, so that the look can tint them apart from the ferns (the lead's ruling of 7:19 PM MT, Dec 3, 2026, point 2).
     names.add('reed');
     things.forEach((thing, i) => {
@@ -244,6 +246,64 @@ describe('the built models of the boardwalk', () => {
         for (const card of row.cards ?? []) for (const edge of card.uv) { expect(edge, name).toBeGreaterThanOrEqual(0); expect(edge, name).toBeLessThanOrEqual(1); }
       }
     }
+  });
+
+  it('lays the bare wood of a break face or a cut end on a surface of its own, which wears the sheets of the wood it belongs to', () => {
+    // The lead's note n2100 of Dec 3, 2026, point 3: the planks' break faces and cut ends on a second surface, which the look dresses by its name.
+    // A row of the sheets that says whose sheets it wears (`sheetsOf`) is such a second surface.
+    const count = (file: string, material: string): number => {
+      const glb = readGlb(resolve(ROOT, folder, file));
+      let triangles = 0;
+      for (const mesh of glb.json.meshes) for (const prim of mesh.primitives) {
+        if ((glb.json.materials ?? [])[prim.material ?? -1]?.name !== material) continue;
+        triangles += glb.json.accessors[prim.indices ?? prim.attributes.POSITION].count / 3;
+      }
+      return triangles;
+    };
+    const faults = (t: ModelTable, tris: (file: string, material: string) => number): string[] => {
+      const out: string[] = [];
+      for (const [name, row] of Object.entries(t.maps)) {
+        if (row.sheetsOf === undefined) continue;
+        const of = t.maps[row.sheetsOf];
+        if (of === undefined || of.sheetsOf !== undefined) { out.push(`${name}: ${row.sheetsOf} has no sheets of its own`); continue; }
+        for (const key of ['colour', 'normal', 'height', 'sizePx', 'reliefSizePx', 'tileM', 'reliefM', 'bytes'] as const) {
+          if (JSON.stringify(row[key]) !== JSON.stringify(of[key])) out.push(`${name}: ${key} is not that of ${row.sheetsOf}`);
+        }
+        // It is the second surface of a thing of that wood, never a thing's only one; and a model that is of that wood alone has its ends on it.
+        if (!t.parts.some((part) => part.materials.includes(name))) out.push(`${name}: no model wears it`);
+        for (const part of t.parts) {
+          const body = part.materials.includes(row.sheetsOf); const ends = part.materials.includes(name);
+          const alone = body && part.materials.every((m) => m === row.sheetsOf || m === name);
+          if (ends && !body) { out.push(`${part.file}: wears ${name} without ${row.sheetsOf}`); continue; }
+          if (alone && !ends) { out.push(`${part.file}: is of ${row.sheetsOf} alone and wears no ${name}`); continue; }
+          if (!ends) continue;
+          const [e, b] = [tris(part.file, name), tris(part.file, row.sheetsOf)];
+          if (!(e > 0 && b > 0)) out.push(`${part.file}: ${e} triangles of ${name} beside ${b} of ${row.sheetsOf}`);
+        }
+      }
+      return out;
+    };
+    const second = Object.entries(table.maps).filter(([, row]) => row.sheetsOf !== undefined);
+    expect(second.length).toBeGreaterThan(0);
+    expect(faults(table, count)).toEqual([]);
+    // Broken copies, each caught.
+    const copy = (): ModelTable => JSON.parse(JSON.stringify(table)) as ModelTable;
+    const [name, row] = second[0];
+    const owner = row.sheetsOf as string;
+    const otherSheet = copy(); otherSheet.maps[name].colour = `${name}.colour.png`;
+    expect(faults(otherSheet, count).length).toBeGreaterThan(0);
+    const chained = copy(); chained.maps[owner].sheetsOf = name;
+    expect(faults(chained, count).length).toBeGreaterThan(0);
+    const worn = table.parts.findIndex((part) => part.materials.includes(name));
+    const noEnds = copy(); noEnds.parts[worn].materials = noEnds.parts[worn].materials.filter((m) => m !== name);
+    expect(faults(noEnds, count).length).toBeGreaterThan(0);
+    // The ends back on the wood's own surface: no triangle wears the second name.
+    expect(faults(table, (file, material) => (material === name ? 0 : count(file, material))).length).toBeGreaterThan(0);
+    // All of a model on the second surface: nothing is left of the wood's own.
+    expect(faults(table, (file, material) => (material === owner ? 0 : count(file, material))).length).toBeGreaterThan(0);
+    // The second surface alone on a model.
+    const onlyEnds = copy(); onlyEnds.parts[worn].materials = [name];
+    expect(faults(onlyEnds, count).length).toBeGreaterThan(0);
   });
 
   it('hangs the wood of every stub of the cut curtain clear of the walker: no point of it lower than his eyes comes nearer to the middle line of the path than half his body', () => {
