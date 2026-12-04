@@ -125,10 +125,10 @@
   "masksTake12Note": "Take 12: faceUp01 was 0.45 and faceLow01 0.5: the whole paving read green. Moss gathers in the joints; an open face has little.",
   "growth": {
    "belowM": 2.4,
-   "perM": 2.6,
+   "perM": 3.0,
    "radiusM": [
-    0.025,
-    0.065
+    0.04,
+    0.1
    ],
    "bulge01": 0.55,
    "sides": 5,
@@ -137,8 +137,9 @@
    "wet01": 0.3,
    "open01": 0.3
   },
-  "growthNote": "What grows in the joints, take 13 (the lead's note n2000, point 2c: joints, worn edges and what grows in the joints, as S07 shows them; kit/02-SUBJECT.md, area 6: moss and algae on the walls; kit/03-METHOD.md, The places: thick where they would gather, thin on the path, never in rows): cushions of moss, each a low uneven dome of `sides` sides, radiusM across, bulging bulge01 of its radius out of the joint. Under a wall stone perM a metre of its bed joint at the floor, falling with the square of the height to none belowM up. In the paving's joints floorPerM a metre at the walls' feet, none nearer the middle line than floorFromShare01 of the half width. They are part of the stone's own file and material, with the moss mask full (wet01 and open01 their other two masks), so that the look paints them; they are no solid, stop nobody and carry no state. 'Joint moss' is a working name of the build: the kit has no name for it, and no key is added for it. The build's own starting numbers, by eye beside S07.",
-  "masksTake14Note": "Take 14: wornLine01 was 0.55. The masks stand at a stone's corners and run evenly between them, and the next line of corners inside the worn edge lies up to cellM (0.4 m) in: with any moss on the worn line the green ran that far into the open face and the whole paving read olive. Now the moss runs out over the worn edge alone."
+  "growthNote": "What grows in the joints, take 13 (the lead's note n2000, point 2c: joints, worn edges and what grows in the joints, as S07 shows them; its note n1920, point 5: the moss is missing; kit/03-METHOD.md, The places: thick where they would gather, thin on the path, never in rows): cushions of moss, each a low uneven dome of `sides` sides, radiusM across, bulging bulge01 of its radius out of the joint. Under a wall stone perM a metre of its bed joint at the floor, falling with the square of the height to none belowM up. In the paving's joints floorPerM a metre at the walls' feet, none nearer the middle line than floorFromShare01 of the half width. They are part of the stone's own file and material, with the moss mask full (wet01 and open01 their other two masks), so that the look paints them; they are no solid, stop nobody and carry no state. 'Joint moss' is a working name of the build: the kit has no name for it, and no key is added for it. The build's own starting numbers, by eye beside S07. Put right in take 15: this note named kit/02-SUBJECT.md's line on moss and algae on the walls for the hall; that line is area 5's, the log run's. Area 6's line has wet floor, puddles and scattered leaves. The ground for moss in the hall is S07 and the lead's two notes.",
+  "masksTake14Note": "Take 14: wornLine01 was 0.55. The masks stand at a stone's corners and run evenly between them, and the next line of corners inside the worn edge lies up to cellM (0.4 m) in: with any moss on the worn line the green ran that far into the open face and the whole paving read olive. Now the moss runs out over the worn edge alone.",
+  "growthTake15Note": "Take 15: bigger cushions (radiusM was [0.025, 0.065]) and a few more (perM was 2.6): from S07's camera take 14's were too small to read."
  },
  "render": {
   "note": "The working look: the hall's stone and uncut roots, lit by the daylight of each opening the layout names in `fires` (a light outside each hole, aimed as its note says, the hole's own stone cutting its edges), in mist that shows the shafts, with one small warm lamp beside and over the eye, where a walker's hand would hold a lantern (lampFromEyeM; S07's key note: the orange light on the near wall is the walker's lantern) and a weak working lamp in the hall's middle; dark ground and dark mass stand where the layout has other rooms or nothing, and each way in or on is a dark threshold. The colours are working stand-ins for the materials' sheets, which are the look's. No webs, no murals, no mushrooms, no puddles: those are other rows. Never the world's own frame.",
@@ -238,7 +239,13 @@
     "grainM": 0.014,
     "grain01": 1.0,
     "grainDeepM": 0.012,
-    "take10Note": "Take 10, a working stand-in for the bark the look's sheet will bring (the lead's eye, note n1920: smooth putty tubes): a finer, deeper grain, a rougher face and a warmer ground colour. Render only; nothing of it is in the hall's files."
+    "take10Note": "Take 10, a working stand-in for the bark the look's sheet will bring (the lead's eye, note n1920: smooth putty tubes): a finer, deeper grain, a rougher face and a warmer ground colour. Render only; nothing of it is in the hall's files.",
+    "fibre": {
+     "round": 12.0,
+     "along": 1.4,
+     "dark01": 0.3,
+     "deepM": 0.008
+    }
    },
    "leaf-litter": {
     "second": [
@@ -286,7 +293,12 @@
       0.0,
       -16.95
      ],
-     "note": "Where the shaft of this opening lands, for the working look: the middle of the patch of the manager's reading of Dec 3, 2026, 5:49 PM MT, in the lead's note of 5:54 PM MT (ESTIMATED by his reader on S07: on the floor at x -0.1 to 0.8, z -17.2 to -16.7). The shaft comes in through the void of that name; the layout's entries are mended in its ninth pass."
+     "note": "Where the shaft of this opening lands, for the working look: the middle of the patch of the manager's reading of Dec 3, 2026, 5:49 PM MT, in the lead's note of 5:54 PM MT (ESTIMATED by his reader on S07: on the floor at x -0.1 to 0.8, z -17.2 to -16.7). The shaft comes in through the void of that name; the layout's entries are mended in its ninth pass.",
+     "cutOnInnerFace": true,
+     "behindM": 30.0,
+     "maskInM": 0.045,
+     "maskM": 8.0,
+     "take15Note": "Take 15 (the lead's note n2040, point 2; addendum 014, rules 1 and 3): the gap's light is aimed through the middle of the void's opening on the wall's inner face toward `at`, and is cut by that opening's edge alone: cutOnInnerFace; the light stands behindM behind that point so that its rays run nearly side by side (its power and softness are raised so that the floor is lit as from shafts.behindM); of the hall's stone only a mask stands in its way, a sheet with the opening's own hole, maskM half across, maskInM inside the wall behind its inner face (behind the deepest stone face, so that no other light meets it; the camera does not see it). The roots and the piers cut the light as before. The direction and the fall are printed by the script (SHAFT) and go into the hand-in."
     }
    }
   },
@@ -297,7 +309,8 @@
   ],
   "masksNote": "masks: how the working look shows the look's masks of the stone, a stand-in for what the look lays by them on the page: moss01 and wet01 how much of each mask shows, mossBright times the look's own moss colour (config/look.json, surfaces.mossColour, read by code), wetDark01 how dark wet stone is beside dry, wetRoughness and mossRoughness the roughness of each. The working look's own numbers; nothing of them is exported.",
   "take12Note": "Take 12: the stone's second working colour is a damp dark stain (it was a green, [0.03, 0.06, 0.016], which with the masks' moss made the whole hall olive); the green now comes from the moss mask alone. The leaves are darker (they were [0.2, 0.11, 0.035]).",
-  "take13Note": "Take 13: wet stone is darker (wetDark01 was 0.45) and a little less of a mirror (wetRoughness was 0.06: the paving mirrored the mist and read pale); the leaves a little lighter than take 12's, which read as holes."
+  "take13Note": "Take 13: wet stone is darker (wetDark01 was 0.45) and a little less of a mirror (wetRoughness was 0.06: the paving mirrored the mist and read pale); the leaves a little lighter than take 12's, which read as holes.",
+  "take15Note": "Take 15: fibre, on the roots' working surface: a stand-in for the bark of the material's sheet, which is the look's (kit/04-LOOK.md, 2, line 6: woody stems with bark; smooth tubes give it away). The grain runs along the root by the file's own UV: `round` ridges round it, `along` how many a tile of its length, dark01 how dark a furrow, deepM how deep the working bump. Nothing of it is exported."
  },
  "roots": {
   "note": "How a root solid of the layout is filled with roots, as they stand uncut. Counts and thicknesses lean on world/inventory.json, area 6, Hanging roots (about 40 thick strands at the near left, about 60 thin ones across the hall, 5 thick at the right; 0.01 to 0.15 thick, 3 to 6 long) and Roots sprawling over the floor (about 12; 0.03 to 0.12 thick, 1 to 4 long), by eye beside S07. A hanging root stays inside its solid's box; a lying one keeps the solid's height and its run along it, turned as the layout turns the solid, and wanders across it past the edge (fanM), as dressing. Among the strands the inventory counts hang fine ones (finePerSquareM), by eye beside S07.",
@@ -393,7 +406,47 @@
    "forkRadius01": 0.55,
    "start01": 0.3,
    "startOver01": 0.18,
-   "take9Note": "Take 9, by the lead's eye on take 8 beside S07 (note n1920): inside the layout's box of the lying roots fewer, thinner, curved lengths, with paving showing between them; the box itself stays."
+   "take9Note": "Take 9, by the lead's eye on take 8 beside S07 (note n1920): inside the layout's box of the lying roots fewer, thinner, curved lengths, with paving showing between them; the box itself stays.",
+   "laid": {
+    "from": "Strands down the left wall",
+    "to": [
+     -0.1,
+     -16.2
+    ],
+    "count": [
+     4,
+     5
+    ],
+    "offWallM": [
+     0.15,
+     0.5
+    ],
+    "along01": [
+     0.25,
+     0.9
+    ],
+    "shortM": [
+     0.05,
+     0.8
+    ],
+    "endSpreadM": [
+     -0.45,
+     0.3
+    ],
+    "radiusM": [
+     0.014,
+     0.03
+    ],
+    "bowM": [
+     -0.45,
+     0.45
+    ],
+    "meanderM": 0.3,
+    "swayM": 0.12,
+    "tipPower": 1.6,
+    "liftAtWall01": 1.5
+   },
+   "laidNote": "Take 15, the roots over the floor laid by the picture (addendum 014, rule 5, Dec 3, 2026, 8:27 PM MT: the layout's box of \"Roots sprawling over the floor on the path\" is a start; S07 has 4 to 5 roots running from the foot of the left wall's roots over the floor to about x -0.1 at z -16.2, the floor under the gap's patch stays bare and nothing of them hides the patch from the camera of picture 07). `from` names the wallStrands group at whose foot they start (offWallM from the wall's face, along01 of the group's stretch along the hall); `to` is the addendum's point [x, z], and each root ends shortM short of it on the wall's side, endSpreadM along the hall, and never passes that line; count, radiusM at the wall, how far it bows (bowM), winds (meanderM, swayM), how late it thins (tipPower) and how it comes down off the wall's foot (liftAtWall01 of its radius) are the build's own, by eye beside S07. While `laid` stands, `count`, `lengthM`, `fanM` of this block are not used; the part keeps its name and its row. In the WORKING take only until the lead rules."
   },
   "sidesByRadiusM": [
    [
@@ -608,5 +661,77 @@
   "take10Note": "Take 10: take 9 came to 203,125 triangles, over budgets.rough; the thin strands of the two wall groups are fewer again and a thick trunk has thickSides 6, and the stoutest trunk is slimmer (the lead's eye, note n1920: too fat at the foot).",
   "take11Note": "Take 11: a thick trunk has thickSides 8 or more by its radius (roots.sidesByRadiusM) and is corded and lumpy (roots.knots); the lead's bound of note n2000: a six-sided trunk is not handed in.",
   "take12Note": "Take 12 (the lead's eye, note n1920: the left wall's trunks are too few and too fat at the foot): more trunks down the left wall (thick was [9, 11]), thinner (thickRadiusM was [0.014, 0.046]), flaring less at the foot (flareM was [0.3, 0.6]); more and thicker stems wound round each (companions was [1, 3], companionRadius01 [0.18, 0.34])."
- }
+ },
+ "fullTier": "film",
+ "tiers": {
+  "rough": {
+   "folder": "rough",
+   "sidesByRadiusM": [
+    [
+     0.012,
+     3
+    ],
+    [
+     0.02,
+     4
+    ],
+    [
+     0.03,
+     5
+    ],
+    [
+     0.042,
+     6
+    ],
+    [
+     9.0,
+     8
+    ]
+   ],
+   "capSides": true,
+   "everyPoint": 2,
+   "mergeThin": {
+    "belowM": 0.0065,
+    "of": 2
+   },
+   "cellM": 0.8,
+   "ringCellM": 0.034,
+   "cushionSides": 3
+  },
+  "film": {
+   "sidesByRadiusM": [
+    [
+     0.006,
+     3
+    ],
+    [
+     0.01,
+     4
+    ],
+    [
+     0.014,
+     5
+    ],
+    [
+     0.019,
+     6
+    ],
+    [
+     0.026,
+     8
+    ],
+    [
+     0.036,
+     10
+    ],
+    [
+     9.0,
+     12
+    ]
+   ],
+   "cellM": 0.3,
+   "ringCellM": 0.017
+  }
+ },
+ "tiersNote": "Two sets from one run (kit/06-ASSETS.md, Built assets: \"Two sets from one source: the full set for the film and preview tiers, and a smaller set for rough inside budgets.rough. A tier changes how a thing is drawn, never what it is, where it is or what it does\"; the lead's ruling of note n2040, Dec 3, 2026, 8:44 PM MT). The names are the tiers' of config/showcase.json; fullTier's set is written into the out folder itself, every other set into its `folder` under it, each with its own models.json. Every set is drawn from the same seeds: the same stones, roots, leaves and cushions in the same places. A set differs in: sidesByRadiusM (how many sides a root's ring has by its radius; with capSides no root has more than that), everyPoint (of a root's points along its length every so-manieth is kept, and its ends), mergeThin (of `of` strands thinner than belowM one stands, thicker by the root of `of`), cellM (how fine a stone's face is cut), ringCellM (how fine the ring carving), cushionSides. The build's own starting numbers."
 }

@@ -23,6 +23,8 @@ LOOK_FILE = json.load(open(os.path.join(ROOT, CFG['look']['file']), encoding='ut
 AREA = [a for a in LAY['areas'] if a.get('unit') == UNIT][0]
 SUN = Vector(LAY['sun']['on_arrival']['direction_to_sun'])
 ST = SH['stone']
+TIER = {}   # the set that is being built: how its shapes are cut (shapes.json, `tiers`). The things and their places are the same in every set.
+THIN = {'seen': 0}   # how many thin strands the set has met: where a set merges them, it keeps one of so many, thicker
 
 def rng_for(name): return random.Random(f'{SEED}:{UNIT}:{name}')
 def lerp(a, b, t): return a + (b - a) * t
@@ -114,7 +116,7 @@ def block(sh, lo, hi, rng, tile=1.0, unseen=(), seen=(), deep=None, of=None, car
         return (max(0.0, min(1.0, moss)), max(0.0, min(1.0, wet)), 1.0 - M['shut01'] * edge)
     def along(axis, a):
         if deep is not None and axis == deep[0] and a != deep[0]: return sorted([deep[1] * h[axis], deep[1] * (h[axis] - r), -deep[1] * h[axis]])
-        t = ticks(h[axis], r, ST['cellM'])
+        t = ticks(h[axis], r, TIER.get('cellM', ST['cellM']))
         if carve and axis != carve['axis']:   # finer where the rings lie, and the same on every face that shares the edge
             reach = carve['rings'] * carve['pitchM']; a0 = max(-(h[axis] - r), carve['centre'][axis] - reach - c[axis]); a1 = min(h[axis] - r, carve['centre'][axis] + reach - c[axis])
             if a1 > a0:
@@ -168,7 +170,7 @@ def steps_of(s):
 
 def cushion(sh, at, axis, sgn, r, rng):
     """One cushion of moss in a joint: a low dome of two rings and a crown, uneven, bulging out of the joint along `axis` toward `sgn`. Its corners carry the moss mask full."""
-    G = ST['growth']; n = G['sides']; b, d = (axis + 1) % 3, (axis + 2) % 3; V, F, UV = [], [], []; t0 = rng.uniform(0, 2 * math.pi)
+    G = ST['growth']; n = TIER.get('cushionSides', G['sides']); b, d = (axis + 1) % 3, (axis + 2) % 3; V, F, UV = [], [], []; t0 = rng.uniform(0, 2 * math.pi)
     def pt(rad, t, out):
         q = list(at); q[b] += math.cos(t) * rad; q[d] += math.sin(t) * rad; q[axis] += sgn * out; return tuple(q)
     for ring, (share, out) in enumerate(((1.0, -0.15), (0.6, 0.75))):
@@ -180,7 +182,7 @@ def cushion(sh, at, axis, sgn, r, rng):
     sh.add(V, F, UV, [(1.0, G['wet01'], G['open01'])] * len(V))
 
 def grown(sh, kind, l2, h2, j, thin, sgn, lo, hi, rng):
-    """What grows in the joints (the lead's note n2000, point 2c; kit/02-SUBJECT.md, area 6: "moss and algae on the walls"): cushions of moss in the bed joint
+    """What grows in the joints (the lead's note n2000, point 2c: "what grows in the joints, as `S07` shows them"; its note n1920, point 5: the moss is missing): cushions of moss in the bed joint
     under a wall stone, many near the floor and none above belowM, and in the joints of the paving at the walls' feet, none on the middle line the walker takes."""
     G = ST.get('growth')
     if not G or kind not in ('wall', 'floor'): return
@@ -235,7 +237,7 @@ def build():
                     faces = dict(unseen=((0, -inner),), seen=((0, inner), (2, -1), (2, 1)))
             RG = ST[kind].get('rings')
             if RG and s['name'] in RG['on']:   # ripple rings on the pier's face toward the hall's middle line, about one point of that face
-                faces['carve'] = {**RG, 'axis': 0, 'sgn': inner, 'centre': [0.0, AREA['floor_y'] + RG['centreUpM'], s['centre'][2]]}
+                faces['carve'] = {**RG, 'cellM': TIER.get('ringCellM', RG['cellM']), 'axis': 0, 'sgn': inner, 'centre': [0.0, AREA['floor_y'] + RG['centreUpM'], s['centre'][2]]}
             block(sh, l2, h2, rng, of=ST[kind], **faces); facts['blocks'] += 1
             if kind == 'floor': PAVING.append((l2, h2))
             grown(sh, kind, l2, h2, j, thin, -away, lo, hi, rng_for(f"{s['name']}:growth:{facts['blocks']}"))
@@ -249,7 +251,7 @@ def build():
 def sides_for(r):
     """How many sides the ring of a root has, by its greatest radius: a thick trunk is round, and only the thinnest strands keep three sides
     (the lead's bound of note n2000, Dec 3, 2026, 8:03 PM MT: thin where the eye does not see it; a six-sided trunk is not handed in)."""
-    return next((n for below, n in SH['roots']['sidesByRadiusM'] if r < below), SH['roots']['sidesByRadiusM'][-1][1])
+    T = TIER.get('sidesByRadiusM', SH['roots']['sidesByRadiusM']); return next((n for below, n in T if r < below), T[-1][1])
 
 def knot_for(rng):
     """The gnarl of one thick root: a few cords grown into one, winding round it, and lumps of its place. Drawn from a seed of its own, so that no root moves for it."""
@@ -260,6 +262,15 @@ def tube(sh, pts, radii, sides, tile, both=False, knot=None):
     """One root: a tube along its points, a ring of `sides` at each, closed at its tip, and at its start too where that end lies open to the eye (`both`).
     With `knot` and sides enough to show it, the ring is no circle: cords wind round the root and it is lumpy."""
     V, F, UV, along = [], [], [], 0.0
+    if TIER.get('capSides'): sides = max(3, min(sides, sides_for(max(radii))))                     # a smaller set: no root has more sides than its thickness asks
+    mg = TIER.get('mergeThin')
+    if mg and max(radii) < mg['belowM']:                                                           # a smaller set: of so many thin strands one stands, thicker, where it stood
+        THIN['seen'] += 1
+        if THIN['seen'] % mg['of']: return
+        radii = [r * math.sqrt(mg['of']) for r in radii]
+    n = TIER.get('everyPoint', 1)
+    if n > 1 and len(pts) > 3:                                                                     # a smaller set: longer segments, the same ends
+        keep = sorted(set(range(0, len(pts), n)) | {len(pts) - 1}); pts = [pts[i] for i in keep]; radii = [radii[i] for i in keep]
     if knot and sides < knot['fromSides']: knot = None
     for i, p in enumerate(pts):
         p = Vector(p); d = (Vector(pts[min(i + 1, len(pts) - 1)]) - Vector(pts[max(i - 1, 0)])).normalized()
@@ -304,7 +315,19 @@ def build_roots():
                 # A lying root keeps the solid's height and its run along the solid; across it, it wanders past the solid's edge as dressing (the layout's box is 0.4 m across).
                 kn = knot_for(rng_k); r0 = min(r0, (hi[1] - lo[1]) / 2 / (1 + kn['cord01'] + kn['lump01'])); L = min(rng.uniform(*K['lengthM']), hi[0] - lo[0]); x0 = rng.uniform(lo[0], hi[0] - L); z0 = rng.uniform(lo[2] + r0, hi[2] - r0); m = max(2, round(L / K['stepM']))
                 lean = rng.uniform(-1, 1) * K['fanM']
-                for i in range(m + 1):
+                if K.get('laid'):
+                    # Laid by the picture (addendum 014, rule 5: the layout's box is a start): each runs from the foot of the roots down the wall, over the floor,
+                    # to an end short of the point the addendum names, so that the floor under the gap's patch stays bare and nothing of it stands before the patch.
+                    D = K['laid']; G = [g for g in SH['wallStrands']['groups'] if g['name'] == D['from']][0]; wall = {o['name']: o for o in AREA['solids']}[G['at']]; w_lo, w_hi = box_of(wall)
+                    inward = 1 if wall['centre'][0] < MID[0] else -1; face = w_hi[0] if inward > 0 else w_lo[0]; za = box_of({o['name']: o for o in AREA['solids']}[G['runsOnFrom']])[0][2]; zb = G['zTo']
+                    S = Vector((face + inward * rng.uniform(*D['offWallM']), 0, lerp(za, zb, rng.uniform(*D['along01'])))); E = Vector((D['to'][0] - inward * rng.uniform(*D['shortM']), 0, D['to'][1] + rng.uniform(*D['endSpreadM'])))
+                    r0 = min(rng.uniform(*D['radiusM']), (hi[1] - lo[1]) / 2 / (1 + kn['cord01'] + kn['lump01'])); L = (E - S).length; m = max(3, round(L / K['stepM'])); side = Vector((-(E - S).z, 0, (E - S).x)).normalized(); bow = rng.uniform(*D['bowM'])
+                    for i in range(m + 1):
+                        t = i / m; r = r0 * lerp(1.0, K['tip01'], t ** D['tipPower']); swing = math.sin(math.pi * t)
+                        q = S.lerp(E, t) + side * (bow * swing + noise.noise(Vector((L * t / K['meanderScaleM'], off, 3.3))) * D['meanderM'] * swing + noise.noise(Vector((L * t / K['swayScaleM'], off, 0))) * D['swayM'] * swing)
+                        if inward * (q.x - D['to'][0]) > -r - D['shortM'][0]: q.x = D['to'][0] - inward * (r + D['shortM'][0])     # never past the line the addendum's sum has clear of the patch
+                        pts.append([q.x, AREA['floor_y'] + r * (1 + D['liftAtWall01'] * (1 - t) ** 3), q.z]); radii.append(r)
+                for i in range(m + 1) if not K.get('laid') else ():
                     t = i / m; r = r0 * lerp(1.0, K['tip01'], t) * lerp(K['start01'], 1.0, min(1.0, t / K['startOver01'])); x = x0 + L * t
                     z = z0 + lean * (t - 0.5) + noise.noise(Vector((x / K['swayScaleM'], off, 0))) * K['swayM']; y = lo[1] + r + (hi[1] - lo[1] - 2 * r) * (0.5 + 0.5 * noise.noise(Vector((x / K['swayScaleM'], off, 7.7))))
                     z += noise.noise(Vector((x / K['meanderScaleM'], off, 3.3))) * K['meanderM']
@@ -315,7 +338,9 @@ def build_roots():
                     d = Vector(pts[i0 + 1]) - Vector(pts[i0]); d.y = 0; d.normalize(); d = Vector((d.x * math.cos(a) - d.z * math.sin(a), 0, d.x * math.sin(a) + d.z * math.cos(a))); rf = radii[i0] * K['forkRadius01']; fp, fr = [], []
                     for j in range(k + 1):
                         t = j / k; q = Vector(pts[i0]) + d * (Lf * t); side = Vector((-d.z, 0, d.x)) * (noise.noise(Vector((off + 31 * (_f + 1), Lf * t / K['swayScaleM'], 2.2))) * K['swayM'] * t)
-                        rr = rf * lerp(1.0, K['tip01'], t); fp.append([q.x + side.x, lo[1] + rr, q.z + side.z]); fr.append(rr)
+                        rr = rf * lerp(1.0, K['tip01'], t); fx = q.x + side.x
+                        if K.get('laid') and inward * (fx - K['laid']['to'][0]) > -rr - K['laid']['shortM'][0]: fx = K['laid']['to'][0] - inward * (rr + K['laid']['shortM'][0])   # a side root keeps the patch clear too
+                        fp.append([fx, lo[1] + rr, q.z + side.z]); fr.append(rr)
                     tube(sh, fp, fr, 4, R['tileM']); facts['roots'] += 1
                 return
             else:
@@ -327,7 +352,7 @@ def build_roots():
                     q = keep([x, y, z], r); q[1] = y; pts.append(placed(q)); radii.append(r)
             tube(sh, pts, radii, 3 if fine else max(K['sides'], sides_for(max(radii))) if how == 'thick' else K['sides'], R['tileM'], knot=knot_for(rng_k) if how == 'thick' and not fine else None); facts['roots'] += 1
         area = (hi[0] - lo[0]) * (hi[2] - lo[2])
-        for _ in range(max(1, round(K['perSquareM'] * area)) if how != 'lying' else K['count']): one(K, how)
+        for _ in range(max(1, round(K['perSquareM'] * area)) if how != 'lying' else rng.randint(*K['laid']['count']) if K.get('laid') else K['count']): one(K, how)
         for _ in range(round(K.get('finePerSquareM', 0) * area)): one(K, how, True)
     return facts
 
@@ -384,8 +409,8 @@ def build_wall_strands():
     return facts
 
 def build_litter():
-    """Leaves and twigs on the floor's slabs (world/inventory.json, area 6: "Floor of wet slabs with puddles, leaves and twigs"): flat pieces of two
-    triangles lying on the floor, thicker toward the walls and thin on the middle line the walker takes. They stop nobody and are no solid of the layout."""
+    """Leaves and twigs on the floor's slabs (world/inventory.json, area 6: "Floor of wet slabs with puddles, leaves and twigs"): leaves of six corners
+    lying on the floor, thicker toward the walls and thin on the middle line the walker takes. They stop nobody and are no solid of the layout."""
     K = SH['litter']; n = 0
     for s in AREA['solids']:
         if s['kind'] != 'floor': continue
@@ -477,6 +502,13 @@ def render(mats, png, view):
             gz = nt.nodes.new('ShaderNodeTexNoise'); bump = nt.nodes.new('ShaderNodeBump'); gz.inputs['Scale'].default_value = 1.0 / look['grainM']; gz.inputs['Detail'].default_value = 10.0; gz.inputs['Roughness'].default_value = 0.7
             bump.inputs['Strength'].default_value = look['grain01']; bump.inputs['Distance'].default_value = look['grainDeepM']
             nt.links.new(co.outputs['Object'], gz.inputs['Vector']); nt.links.new(gz.outputs['Fac'], bump.inputs['Height']); nt.links.new(bump.outputs['Normal'], bsdf.inputs['Normal'])
+            if look.get('fibre'):
+                # bark, as a working stand-in for the sheet: the grain runs along the root (by the file's own UV: round it and along it), ridges and dark furrows
+                Fb = look['fibre']; mp = nt.nodes.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (Fb['round'], Fb['along'], 1.0); gz.inputs['Scale'].default_value = 1.0; bump.inputs['Distance'].default_value = Fb['deepM']
+                nt.links.new(co.outputs['UV'], mp.inputs['Vector']); nt.links.new(mp.outputs['Vector'], gz.inputs['Vector'])
+                was = bsdf.inputs['Base Color'].links[0].from_socket; furrow = nt.nodes.new('ShaderNodeMapRange'); furrow.inputs['From Min'].default_value = 0.6; furrow.inputs['From Max'].default_value = 0.35
+                dark = nt.nodes.new('ShaderNodeMixRGB'); dark.blend_type = 'MULTIPLY'; dark.inputs['Color2'].default_value = (Fb['dark01'],) * 3 + (1,)
+                nt.links.new(gz.outputs['Fac'], furrow.inputs['Value']); nt.links.new(furrow.outputs['Result'], dark.inputs['Fac']); nt.links.new(was, dark.inputs['Color1']); nt.links.new(dark.outputs['Color'], bsdf.inputs['Base Color'])
     cam = bpy.data.cameras.new('view'); ob = bpy.data.objects.new('view', cam); sc.collection.objects.link(ob); sc.camera = ob
     ob.location = (p[0], -p[2], p[1])
     d = Vector((la[0] - p[0], -(la[2] - p[2]), la[1] - p[1])); ob.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler()
@@ -509,10 +541,27 @@ def render(mats, png, view):
         to = Vector(said[:3]) if said and len(said) >= 3 else Vector((c.x, AREA['floor_y'], c.z)) if thin == 1 else None
         if f['name'] in Sh.get('lands', {}): to = Vector(Sh['lands'][f['name']]['at'])                                       # a reading newer than the fire's note
         if to is None: continue
-        d = (to - c).normalized(); at = c - d * Sh['behindM']
-        sp = bpy.data.lights.new('daylight: ' + f['name'], 'SPOT'); sp.energy = Sh['watts']; sp.color = Sh['colour']; sp.shadow_soft_size = Sh['softM']
-        sp.spot_size = 2 * math.atan(max(hole['size']) * Sh['coneTimes'] / 2 / Sh['behindM']); sp.spot_blend = 0.3
+        land = Sh.get('lands', {}).get(f['name'], {}); behind = Sh['behindM']; face = land.get('cutOnInnerFace') and thin != 1
+        if face:
+            # Addendum 014, rules 1 and 3: the edge that cuts this shaft is the void's edge on the wall's inner face; the wall's thickness behind that face cuts nothing.
+            # So the light is aimed through the middle of the opening on that face, stands far off so that its rays run nearly side by side, and of the stone
+            # only a mask in the plane of that face, with the opening's own hole, stands in its way; what hangs in the hall cuts it as before.
+            side = -1 if c[thin] > MID[thin] else 1; c = c.copy(); c[thin] += side * hole['size'][thin] / 2; behind = land['behindM']
+        d = (to - c).normalized(); at = c - d * behind; far = behind / Sh['behindM']
+        sp = bpy.data.lights.new('daylight: ' + f['name'], 'SPOT'); sp.energy = Sh['watts'] * far * far; sp.color = Sh['colour']; sp.shadow_soft_size = Sh['softM'] * far
+        sp.spot_size = 2 * math.atan(max(hole['size']) * Sh['coneTimes'] / 2 / behind); sp.spot_blend = 0.3
         so2 = bpy.data.objects.new(sp.name, sp); sc.collection.objects.link(so2); so2.location = (at.x, -at.z, at.y)
+        if face:
+            o1, o2 = [a for a in range(3) if a != thin]; deep = c[thin] - side * land['maskInM']; big = land['maskM']; V = []
+            for half in ((big, big), (hole['size'][o1] / 2, hole['size'][o2] / 2)):
+                for s1, s2 in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
+                    q = [0.0, 0.0, 0.0]; q[thin] = deep; q[o1] = hole['centre'][o1] + s1 * half[0]; q[o2] = hole['centre'][o2] + s2 * half[1]; V.append((q[0], -q[2], q[1]))
+            me = bpy.data.meshes.new('mask of ' + f['name']); me.from_pydata(V, [], [[k, (k + 1) % 4, 4 + (k + 1) % 4, 4 + k] for k in range(4)]); me.update()
+            mask = bpy.data.objects.new(me.name, me); sc.collection.objects.link(mask); mask.visible_camera = False
+            kinds = {f'{UNIT}.{slug(o["name"])}': o['kind'] for o in AREA['solids']}; stops = bpy.data.collections.new('what stands in the way of ' + sp.name); stops.objects.link(mask)
+            for o in sc.collection.objects:
+                if o.type == 'MESH' and 'part' in o.keys() and kinds.get(o['part']) not in ('wall', 'ceiling'): stops.objects.link(o)
+            so2.light_linking.blocker_collection = stops
         so2.rotation_euler = Vector((d.x, -d.z, d.y)).to_track_quat('-Z', 'Y').to_euler()
         print('SHAFT', f['name'], 'through', hole['name'], 'toward', [round(v, 2) for v in to], 'direction', [round(v, 3) for v in d], 'fall over the floor, degrees', round(math.degrees(math.asin(-d.y)), 1))
         dust = Sh.get('dust')
@@ -551,12 +600,23 @@ def render(mats, png, view):
     sc.render.image_settings.file_format = 'PNG'; sc.render.filepath = png; sc.view_settings.view_transform = 'Standard'
     bpy.ops.render.render(write_still=True)
 
-facts = build()
-print('STONE', json.dumps(facts))
-if 'roots' in SH: facts = {**facts, 'roots': build_roots()}; print('ROOTS', json.dumps(facts['roots']))
-if 'wallStrands' in SH: facts = {**facts, 'wallStrands': build_wall_strands()}; print('STRANDS', json.dumps(facts['wallStrands']))
-if 'litter' in SH: facts = {**facts, 'litter': build_litter()}; print('LITTER', json.dumps(facts['litter']))
-objects, mats = to_blender()
-if flag('out'):
-    for row in export(objects, flag('out'), facts): print('MADE', row['file'], row['triangles'], 'triangles', row['bytes'], 'bytes', row['materials'])
+def build_set(tier):
+    """One set of the unit's models (kit/06-ASSETS.md, Built assets: two sets from one source; the lead's ruling of note n2040, Dec 3, 2026, 8:44 PM MT):
+    the same things in the same places, drawn from the same seeds; a set differs only in how its shapes are cut."""
+    TIER.clear(); TIER.update(SH.get('tiers', {}).get(tier, {})); THIN['seen'] = 0; PARTS.clear(); PAVING.clear(); DRESSING.clear()
+    facts = build(); print('STONE', tier, json.dumps(facts))
+    if 'roots' in SH: facts = {**facts, 'roots': build_roots()}; print('ROOTS', tier, json.dumps(facts['roots']))
+    if 'wallStrands' in SH: facts = {**facts, 'wallStrands': build_wall_strands()}; print('STRANDS', tier, json.dumps(facts['wallStrands']))
+    if 'litter' in SH: facts = {**facts, 'litter': build_litter()}; print('LITTER', tier, json.dumps(facts['litter']))
+    objects, mats = to_blender()
+    if flag('out'):
+        where = TIER.get('folder'); out = os.path.join(flag('out'), where) if where else flag('out')
+        for row in export(objects, out, facts): print('MADE', tier, row['file'], row['triangles'], 'triangles', row['bytes'], 'bytes', row['materials'])
+    return mats
+
+# The smaller sets first; the full set last, so that the working look is of the full set.
+for tier in SH.get('tiers', {}):
+    if tier not in CFG['tiers']: raise SystemExit(f'shapes.json names a set for "{tier}", which is no tier of config/showcase.json')
+for tier in [t for t in SH.get('tiers', {}) if t != SH.get('fullTier')]: build_set(tier)
+mats = build_set(SH.get('fullTier', 'film'))
 if flag('render'): render(mats, flag('render'), flag('view', 'roots.test'))
