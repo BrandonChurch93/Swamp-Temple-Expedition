@@ -167,7 +167,17 @@ export function walkSeam(world: World, drawings: readonly FolderDrawing[], optio
       // A still of the look sample: nothing the hands' folder hands in is drawn, and the picture names it.
       const ofHands = leave?.hands ? all.filter((e) => handsSlots.includes(e.slot)) : [];
       const each = leave?.hands ? all.filter((e) => !handsSlots.includes(e.slot)) : all;
+      // The light the walker carries: where the folder that hands one in says its flame is, at this state or, for a
+      // still that sits beside a picture, on a walker standing at the camera's place. No folder hands one: no field.
+      let carried: Vec3 | null | undefined;
+      for (const d of drawings) {
+        if (typeof d.light !== 'function') continue;
+        const at = d.light(state.slots[d.slot], state.tick, world, leave?.standing);
+        if (at !== null && !(Array.isArray(at) && at.length === 3 && at.every((n) => typeof n === 'number' && Number.isFinite(n)))) throw new Error(`The drawing of the slot "${d.slot}" hands over a place of the carried light that is neither three numbers nor null at tick ${state.tick}.`);
+        carried = at === null ? null : [at[0], at[1], at[2]];
+      }
       return {
+        ...(carried === undefined ? {} : { carriedLight: carried }),
         ...(leave?.hands ? { handsLeftOut: { parts: partsOfSlots(ofHands, handsSlots).sort(), words: ofHands.flatMap((e) => e.list).filter((thing) => thing.is === 'words').length } } : {}),
         tick: state.tick,
         things: each.flatMap((e) => e.list),
@@ -181,7 +191,7 @@ export function walkSeam(world: World, drawings: readonly FolderDrawing[], optio
         path,
         floor: floors,
         readDistanceM: config.messages.readDistanceM,
-        ...(options.look ? { lights: options.look.lights(state.tick, world) } : {}),
+        ...(options.look ? { lights: carried === undefined ? options.look.lights(state.tick, world) : options.look.lights(state.tick, world, carried) } : {}),
       };
     },
     plain: (state) => JSON.parse(JSON.stringify({ walker: state.walker, slots: state.slots })) as Record<string, unknown>,
