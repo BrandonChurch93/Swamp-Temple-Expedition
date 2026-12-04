@@ -62,8 +62,8 @@
   ],
   "proudNote": "How far a block's face stands before or behind its neighbours'.",
   "edgeM": [
-   0.03,
-   0.09
+   0.015,
+   0.05
   ],
   "edgeNote": "The radius of a block's worn edge.",
   "cellM": 0.22,
@@ -72,7 +72,7 @@
   "wearScaleM": 0.35,
   "wearNote": "How far a face is worn in and out, and over what length.",
   "chipM": 0.11,
-  "chipShare01": 0.5,
+  "chipShare01": 0.65,
   "chipNote": "How deep a corner is knocked off, and the share of corners that are.",
   "backM": 0.06,
   "backNote": "A plain core stands this far behind the blocks' faces, so that no joint shows the sky.",
@@ -90,7 +90,7 @@
   "scale": 0.5,
   "sun": 3.0,
   "skyStrength": 0.6,
-  "lampW": 30.0,
+  "lampW": 110.0,
   "beyondM": 1.2,
   "fillW": 18.0,
   "fillHeight01": 0.45,
@@ -102,9 +102,9 @@
   ],
   "colours": {
    "wet-wall-block-stone": [
-    0.045,
-    0.047,
-    0.04
+    0.04,
+    0.042,
+    0.037
    ],
    "ripple-ring-carved-stone": [
     0.06,
@@ -112,8 +112,8 @@
     0.048
    ],
    "hanging-root-curtain": [
-    0.3,
-    0.115,
+    0.2,
+    0.09,
     0.035
    ],
    "core": [
@@ -125,13 +125,13 @@
   "surfaces": {
    "wet-wall-block-stone": {
     "second": [
-     0.03,
-     0.055,
-     0.016
+     0.022,
+     0.045,
+     0.012
     ],
-    "patchM": 0.9,
-    "share01": 0.4,
-    "roughness": 0.5
+    "patchM": 0.6,
+    "share01": 0.45,
+    "roughness": 0.38
    },
    "ripple-ring-carved-stone": {
     "second": [
@@ -141,13 +141,13 @@
     ],
     "patchM": 0.7,
     "share01": 0.3,
-    "roughness": 0.55
+    "roughness": 0.42
    },
    "hanging-root-curtain": {
     "second": [
-     0.16,
-     0.07,
-     0.03
+     0.085,
+     0.045,
+     0.022
     ],
     "patchM": 0.25,
     "share01": 0.5,
@@ -170,14 +170,14 @@
   }
  },
  "roots": {
-  "note": "How a root solid of the layout is filled with roots, as they stand uncut. Counts and thicknesses lean on world/inventory.json, area 6, Hanging roots (about 40 thick strands at the near left, about 60 thin ones across the hall, 5 thick at the right; 0.01 to 0.15 thick, 3 to 6 long) and Roots sprawling over the floor (about 12; 0.03 to 0.12 thick, 1 to 4 long), by eye beside S07. Every root stays inside its solid's box.",
+  "note": "How a root solid of the layout is filled with roots, as they stand uncut. Counts and thicknesses lean on world/inventory.json, area 6, Hanging roots (about 40 thick strands at the near left, about 60 thin ones across the hall, 5 thick at the right; 0.01 to 0.15 thick, 3 to 6 long) and Roots sprawling over the floor (about 12; 0.03 to 0.12 thick, 1 to 4 long), by eye beside S07. A hanging root stays inside its solid's box; a lying one keeps the solid's height and its run along it, turned as the layout turns the solid, and wanders across it past the edge (fanM), as dressing. Among the strands the inventory counts hang fine ones (finePerSquareM), by eye beside S07.",
   "material": "Hanging root curtain",
   "tileM": 0.5,
   "thick": {
    "perSquareM": 11.5,
    "radiusM": [
-    0.012,
-    0.045
+    0.01,
+    0.034
    ],
    "stoutShare01": 0.2,
    "stoutTimes": 1.7,
@@ -187,11 +187,18 @@
    ],
    "tip01": 0.45,
    "sides": 6,
-   "stepM": 0.3,
-   "swayM": 0.16,
+   "stepM": 0.18,
+   "swayM": 0.26,
    "swayScaleM": 1.1,
    "swayAfterM": 1.2,
-   "note": "A curtain of thick roots: so many a square metre of the solid seen from above (the near left solid, 3.5 square metres, gives about 40), one in five stout."
+   "note": "A curtain of thick roots: so many a square metre of the solid seen from above (the near left solid, 3.5 square metres, gives about 40), one in five stout.",
+   "wobbleM": 0.035,
+   "wobbleScaleM": 0.35,
+   "finePerSquareM": 38,
+   "fineRadiusM": [
+    0.003,
+    0.008
+   ]
   },
   "thin": {
    "sheetBelowM": 0.5,
@@ -206,18 +213,25 @@
    ],
    "tip01": 0.5,
    "sides": 3,
-   "stepM": 0.35,
-   "swayM": 0.1,
+   "stepM": 0.2,
+   "swayM": 0.16,
    "swayScaleM": 1.4,
    "swayAfterM": 1.5,
-   "note": "A sheet of thin roots across the hall: a root solid thinner than sheetBelowM along the hall (the layout's sheet, 1.32 square metres, gives about 60)."
+   "note": "A sheet of thin roots across the hall: a root solid thinner than sheetBelowM along the hall (the layout's sheet, 1.32 square metres, gives about 60).",
+   "wobbleM": 0.025,
+   "wobbleScaleM": 0.4,
+   "finePerSquareM": 30,
+   "fineRadiusM": [
+    0.0025,
+    0.005
+   ]
   },
   "lying": {
    "flatBelowM": 0.2,
    "count": 12,
    "radiusM": [
     0.015,
-    0.05
+    0.045
    ],
    "lengthM": [
     1.0,
@@ -226,9 +240,10 @@
    "tip01": 0.35,
    "sides": 5,
    "stepM": 0.2,
-   "swayM": 0.14,
-   "swayScaleM": 0.8,
-   "note": "Roots that lie over the floor: a root solid lower than flatBelowM. Half their thickness is the most the solid's height lets them have."
+   "swayM": 0.3,
+   "swayScaleM": 0.9,
+   "note": "Roots that lie over the floor: a root solid lower than flatBelowM. Half their thickness is the most the solid's height lets them have.",
+   "fanM": 1.5
   }
  }
 }

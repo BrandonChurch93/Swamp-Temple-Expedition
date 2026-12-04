@@ -188,28 +188,38 @@ def hung(s):
     return 'thin' if s['size'][2] <= R['thin']['sheetBelowM'] else 'thick'
 
 def build_roots():
-    """The roots of the layout's root solids, as they stand before any hand has cut them: every root stays inside its solid's box."""
+    """The roots of the layout's root solids, as they stand before any hand has cut them: a hanging root stays inside its solid's box; a lying one keeps its height and its run, and wanders across."""
     R = SH['roots']; facts = {'solids': 0, 'roots': 0}
     for s in AREA['solids']:
         if s['kind'] != 'root': continue
         how = hung(s); K = R[how]; lo, hi = box_of(s); rng = rng_for(s['name']); part = f'{UNIT}.{slug(s["name"])}'; sh = shape(part, slug(R['material'])); facts['solids'] += 1
-        n = max(1, round(K['perSquareM'] * (hi[0] - lo[0]) * (hi[2] - lo[2]))) if how != 'lying' else K['count']
-        for _ in range(n):
-            r0 = rng.uniform(*K['radiusM']) * (1.0 if rng.random() > K.get('stoutShare01', 0) else K.get('stoutTimes', 1)); off = rng.uniform(0, 1000); pts, radii = [], []
+        turn = math.radians(s.get('turn_y_deg', 0)); c = s['centre']
+        def placed(q):
+            """A point given along and across the solid, as it stands in the hall: turned about the solid's middle as the layout turns it."""
+            dx, dz = q[0] - c[0], q[2] - c[2]
+            return [c[0] + dx * math.cos(turn) + dz * math.sin(turn), q[1], c[2] - dx * math.sin(turn) + dz * math.cos(turn)]
+        def one(K, how, fine=False):
+            r0 = rng.uniform(*(K['fineRadiusM'] if fine else K['radiusM'])) * (1.0 if fine or rng.random() > K.get('stoutShare01', 0) else K.get('stoutTimes', 1)); off = rng.uniform(0, 1000); pts, radii = [], []
             keep = lambda q, r: [max(lo[a] + r, min(hi[a] - r, q[a])) for a in range(3)]
             if how == 'lying':
+                # A lying root keeps the solid's height and its run along the solid; across it, it wanders past the solid's edge as dressing (the layout's box is 0.4 m across).
                 r0 = min(r0, (hi[1] - lo[1]) / 2); L = min(rng.uniform(*K['lengthM']), hi[0] - lo[0]); x0 = rng.uniform(lo[0], hi[0] - L); z0 = rng.uniform(lo[2] + r0, hi[2] - r0); m = max(2, round(L / K['stepM']))
+                lean = rng.uniform(-1, 1) * K['fanM']
                 for i in range(m + 1):
                     t = i / m; r = r0 * lerp(1.0, K['tip01'], t); x = x0 + L * t
-                    z = z0 + noise.noise(Vector((x / K['swayScaleM'], off, 0))) * K['swayM']; y = lo[1] + r + (hi[1] - lo[1] - 2 * r) * (0.5 + 0.5 * noise.noise(Vector((x / K['swayScaleM'], off, 7.7))))
-                    pts.append(keep([x, y, z], r)); radii.append(r)
+                    z = z0 + lean * (t - 0.5) + noise.noise(Vector((x / K['swayScaleM'], off, 0))) * K['swayM']; y = lo[1] + r + (hi[1] - lo[1] - 2 * r) * (0.5 + 0.5 * noise.noise(Vector((x / K['swayScaleM'], off, 7.7))))
+                    q = keep([x, y, z], r); q[2] = z; pts.append(placed(q)); radii.append(r)
             else:
                 L = (hi[1] - lo[1]) * rng.uniform(*K['length01']); x0 = rng.uniform(lo[0] + r0, hi[0] - r0); z0 = rng.uniform(lo[2] + r0, hi[2] - r0); m = max(2, round(L / K['stepM']))
                 for i in range(m + 1):
                     t = i / m; r = r0 * lerp(1.0, K['tip01'], t); y = hi[1] - L * t; sway = K['swayM'] * min(1.0, (L * t) / K['swayAfterM'])
-                    x = x0 + noise.noise(Vector((off, y / K['swayScaleM'], 0))) * sway; z = z0 + noise.noise(Vector((off, y / K['swayScaleM'], 5.3))) * sway
-                    q = keep([x, y, z], r); q[1] = y; pts.append(q); radii.append(r)
-            tube(sh, pts, radii, K['sides'], R['tileM']); facts['roots'] += 1
+                    x = x0 + noise.noise(Vector((off, y / K['swayScaleM'], 0))) * sway + noise.noise(Vector((off, y / K['wobbleScaleM'], 3.1))) * K['wobbleM']
+                    z = z0 + noise.noise(Vector((off, y / K['swayScaleM'], 5.3))) * sway + noise.noise(Vector((off, y / K['wobbleScaleM'], 9.2))) * K['wobbleM']
+                    q = keep([x, y, z], r); q[1] = y; pts.append(placed(q)); radii.append(r)
+            tube(sh, pts, radii, 3 if fine else K['sides'], R['tileM']); facts['roots'] += 1
+        area = (hi[0] - lo[0]) * (hi[2] - lo[2])
+        for _ in range(max(1, round(K['perSquareM'] * area)) if how != 'lying' else K['count']): one(K, how)
+        for _ in range(round(K.get('finePerSquareM', 0) * area)): one(K, how, True)
     return facts
 
 def to_blender():
