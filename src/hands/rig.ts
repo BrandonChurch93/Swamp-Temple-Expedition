@@ -28,6 +28,16 @@ export function handFile(world: World, hand: HandName): string {
   return `${PUBLIC_DIR}/${sideOfHand(hand) === 'right' ? models.handRight : models.handLeft}`;
 }
 
+/**
+ * The lighter files of a hand's skin, by the name of the tier of the page that draws each (hands.build.lighterModels):
+ * the same hand with fewer triangles, each as a path from the root of the repo. The drawer takes a tier's file where
+ * the page stands at that tier and the hand's own file at every other (../core/draw.ts, `files`).
+ */
+export function handFiles(world: World, hand: HandName): Record<string, string> {
+  const right = sideOfHand(hand) === 'right';
+  return Object.fromEntries(Object.entries(buildOf(world).lighterModels).map(([tier, models]) => [tier, `${PUBLIC_DIR}/${right ? models.handRight : models.handLeft}`]));
+}
+
 const unit = (q: Quat): Quat => { const n = Math.hypot(q[0], q[1], q[2], q[3]); return [q[0] / n, q[1] / n, q[2] / n, q[3] / n]; };
 
 /** From one turn to another by the shortest way: a at 0, b at 1. */
@@ -183,5 +193,5 @@ export function armEnd(world: World, slot: HandsSlot, hand: HandName): Vec3[] {
 /** A hand as a thing to draw: its skin's file at the wrist's pose, every bone set from the state. */
 export function handModel(world: World, slot: HandsSlot, hand: HandName, part: string): BuiltModel {
   const pose = skinPose(world, slot, hand);
-  return { is: 'model', part, unit: HANDS, standIn: false, file: handFile(world, hand), pose, bones: bonesAt(world, slot, hand, pose) };
+  return { is: 'model', part, unit: HANDS, standIn: false, file: handFile(world, hand), files: handFiles(world, hand), pose, bones: bonesAt(world, slot, hand, pose) };
 }

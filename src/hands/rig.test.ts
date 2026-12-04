@@ -1,7 +1,10 @@
 // The rig of the walker's hands (./rig.ts): the built file of each hand is the one its record names, every bone
 // the rig sets is a bone of that file's skin, the bones go from their open turn to their shut one with the grip
 // of the thing a hand holds, and the skin lies on the hold: its grip on the point a hand closes on, the blade
-// leaving the fist on the thumb's side. Each test here fails on a broken copy of what it guards.
+// leaving the fist on the thumb's side. The lighter file a tier of the page draws is the same hand: the same
+// bones bound the same way, the same skin with fewer triangles (the lead's ruling of Dec 3, 2026, 5:38 PM MT,
+// note n1740, point 7). Every file carries the skin's own tone, one float a point, under the name the look reads
+// (the same note, point 4 (a)). Each test here fails on a broken copy of what it guards.
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -11,10 +14,11 @@ import type { Pose, Vec3 } from '../walk/contract.ts';
 import { turnedBy } from '../walk/geometry.ts';
 import type { ToolRow } from '../walk/types.ts';
 import type { WalkSources } from '../walk/sources.ts';
+import { TONE_ATTRIBUTE } from '../world/surfaces.ts';
 import { drawing, partOf } from './draw.ts';
 import { HAND_NAMES, buildOf, type HandName } from './numbers.ts';
 import { gripPoint, kindOf } from './places.ts';
-import { between, bonesOf, curlOf, gripTurn, handFile, handModel, sideOfHand, skinPose } from './rig.ts';
+import { between, bonesOf, curlOf, gripTurn, handFile, handFiles, handModel, sideOfHand, skinPose } from './rig.ts';
 import { ROOT, Walk, sources } from './testing.ts';
 import skin from './skin.json';
 import record from './model.json';
@@ -172,5 +176,210 @@ describe('the built hands', () => {
     for (const other of built.filter((t) => t.bones === undefined)) expect(HAND_NAMES.map((hand) => handFile(w.world, hand))).not.toContain(other.file);
     expect(faultsOf(list, Object.keys(sources.config.units))).toEqual([]);
     expect(JSON.stringify(drawing.draw(w.hands, w.state.tick, w.world))).toBe(JSON.stringify(list));
+  });
+});
+
+/**
+ * How far a point of a lighter skin may lie from the nearest point of the full skin, in metres, on the hand (ahead
+ * of the wrist, the origin of the file, toward -z): the file's own bound, no number of the world. MEASURED on the
+ * hands of Dec 3, 2026 (the rough tier's file keeps a tenth of the full file's triangles): the farthest lies
+ * 1.6 mm off; a finger bent or placed otherwise is tens of millimetres off. The box of the whole skin is held
+ * by the same bound.
+ */
+const SAME_SKIN_M = 0.004;
+/**
+ * The same behind the wrist, on the forearm: one long tapering form that both files draw with few and long
+ * triangles, so that the nearest point of the full skin lies farther off though the skin is the same (MEASURED:
+ * 16.3 mm at the farthest). The file's own bound.
+ */
+const SAME_ARM_M = 0.03;
+/**
+ * The least share of a lighter skin's points that hang most from the same bone as the nearest point of the full
+ * skin: the file's own bound. Where two bones meet, the nearest point may hang a little more from the neighbour
+ * (MEASURED: 0.978 of the points of the rough tier's file hang most from the same bone).
+ */
+const SAME_BONE_SHARE = 0.9;
+
+interface Hand {
+  nodes: Record<string, { rotation: number[] | null; translation: number[] | null; scale: number[] | null; children: string[]; mesh: boolean; skin: boolean }>;
+  joints: string[];
+  bind: number[];
+  materials: string[];
+  attributes: string[];
+  triangles: number;
+  points: Float32Array;
+  /** For each point of the skin, the bone it hangs from most. */
+  bone: string[];
+  /** A table of the skin by its name in the file, or null where the file has none of that name: how many numbers a point, of which kind, and the numbers. */
+  tableOf: (name: string) => { rows: number; wide: number; kind: number; values: number[] } | null;
+}
+
+/** What a `.glb` of a hand holds that makes it the hand it is: its nodes, the one skin and how it is bound, the one mesh. */
+function handOf(bytes: Buffer): Hand {
+  const length = bytes.readUInt32LE(12);
+  interface Node { name: string; rotation?: number[]; translation?: number[]; scale?: number[]; children?: number[]; mesh?: number; skin?: number }
+  const doc = JSON.parse(bytes.subarray(20, 20 + length).toString('utf8')) as {
+    nodes: Node[]; skins: { joints: number[]; inverseBindMatrices: number }[]; materials: { name: string }[];
+    meshes: { primitives: { attributes: Record<string, number>; indices: number; material: number }[] }[];
+    accessors: { bufferView: number; byteOffset?: number; componentType: number; count: number; type: string }[];
+    bufferViews: { byteOffset?: number; byteStride?: number }[];
+  };
+  const body = bytes.subarray(20 + length + 8);
+  const WIDTH: Record<string, number> = { SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 4, MAT4: 16 };
+  const READ: Record<number, [number, (at: number) => number]> = {
+    5121: [1, (at) => body.readUInt8(at)], 5123: [2, (at) => body.readUInt16LE(at)], 5125: [4, (at) => body.readUInt32LE(at)], 5126: [4, (at) => body.readFloatLE(at)],
+  };
+  /** A table of the file, row after row. */
+  const table = (i: number): { rows: number; wide: number; values: number[] } => {
+    const a = doc.accessors[i];
+    const view = doc.bufferViews[a.bufferView];
+    const [size, read] = READ[a.componentType];
+    const wide = WIDTH[a.type];
+    const step = view.byteStride ?? size * wide;
+    const from = (view.byteOffset ?? 0) + (a.byteOffset ?? 0);
+    const values: number[] = [];
+    for (let row = 0; row < a.count; row += 1) for (let k = 0; k < wide; k += 1) values.push(read(from + row * step + k * size));
+    return { rows: a.count, wide, values };
+  };
+  expect(doc.skins.length).toBe(1);
+  expect(doc.meshes.length).toBe(1);
+  expect(doc.meshes[0].primitives.length).toBe(1);
+  const prim = doc.meshes[0].primitives[0];
+  const joints = doc.skins[0].joints.map((i) => doc.nodes[i].name);
+  const [at, weights] = [table(prim.attributes.JOINTS_0), table(prim.attributes.WEIGHTS_0)];
+  const bone: string[] = [];
+  for (let row = 0; row < at.rows; row += 1) {
+    let most = 0;
+    for (let k = 1; k < at.wide; k += 1) if (weights.values[row * at.wide + k] > weights.values[row * at.wide + most]) most = k;
+    bone.push(joints[at.values[row * at.wide + most]]);
+  }
+  return {
+    nodes: Object.fromEntries(doc.nodes.map((n) => [n.name, { rotation: n.rotation ?? null, translation: n.translation ?? null, scale: n.scale ?? null, children: (n.children ?? []).map((i) => doc.nodes[i].name).sort(), mesh: n.mesh !== undefined, skin: n.skin !== undefined }])),
+    joints,
+    bind: table(doc.skins[0].inverseBindMatrices).values,
+    materials: doc.materials.map((m) => m.name),
+    attributes: Object.keys(prim.attributes).sort(),
+    triangles: table(prim.indices).rows / 3,
+    points: Float32Array.from(table(prim.attributes.POSITION).values),
+    bone,
+    tableOf: (name) => (prim.attributes[name] === undefined ? null : { ...table(prim.attributes[name]), kind: doc.accessors[prim.attributes[name]].componentType }),
+  };
+}
+
+describe('the lighter files of the built hands', () => {
+  it('are, for each tier the config names, the files their record names, byte for byte, and the same hand as the full file: the same bones at the same rest, bound the same way, one skin of the same material that lies on the full skin and hangs from the same bones, with fewer triangles', () => {
+    const w = new Walk();
+    const lighter = buildOf(w.world).lighterModels;
+    const tiers = Object.keys(lighter);
+    const whole = JSON.parse(readFileSync(resolve(ROOT, 'config', 'showcase.json'), 'utf8')) as { tiers: Record<string, unknown> };
+    expect(tiers.length).toBeGreaterThan(0);
+    for (const tier of tiers) expect(Object.keys(whole.tiers), `the tier ${tier}`).toContain(tier);
+    const records = record.lighter as Record<string, Record<string, { bytes: number; sha256: string; vertices: number; triangles: number }>>;
+    expect(Object.keys(records).sort()).toEqual([...tiers].sort());
+    const seen = new Set<string>();
+    for (const hand of HAND_NAMES) {
+      const side = sideOfHand(hand);
+      const full = handOf(readFileSync(resolve(ROOT, handFile(w.world, hand))));
+      const model = handModel(w.world, w.hands, hand, partOf(hand));
+      expect(model.files).toEqual(handFiles(w.world, hand));
+      expect(Object.keys(model.files ?? {}).sort()).toEqual([...tiers].sort());
+      for (const tier of tiers) {
+        const path = (model.files as Record<string, string>)[tier];
+        expect(path.endsWith(lighter[tier][KEY[side]])).toBe(true);
+        expect(path).not.toBe(model.file);
+        const bytes = readFileSync(resolve(ROOT, path));
+        const of = records[tier][KEY[side]];
+        expect(bytes.length, path).toBe(of.bytes);
+        expect(createHash('sha256').update(bytes).digest('hex'), path).toBe(of.sha256);
+        seen.add(of.sha256);
+        const light = handOf(bytes);
+        // The same bones: every node of the file by its name, with its turn and its place at rest and what hangs from it.
+        expect(light.nodes, `${path}: the nodes`).toEqual(full.nodes);
+        // Bound the same way: the same joints in the same order, and the same matrix for each, to the last digit.
+        expect(light.joints, `${path}: the joints`).toEqual(full.joints);
+        expect(light.bind, `${path}: how the skin is bound`).toEqual(full.bind);
+        // One skin of the same material, with the same tables a point (the masks, the unwrapping, the tangents).
+        expect(light.materials).toEqual(full.materials);
+        expect(light.attributes).toEqual(full.attributes);
+        // Fewer triangles, as many as the record says.
+        expect(light.triangles).toBe(of.triangles);
+        expect(light.triangles).toBeLessThan(full.triangles);
+        // The same skin: every point of the lighter one lies on the full one, and hangs most from the same bone
+        // as the full skin does there. So the hand that is shut round a grip by the same turns is shut round the same grip.
+        let [farthest, farthestOnArm, same] = [0, 0, 0];
+        for (let i = 0; i < light.points.length; i += 3) {
+          let [least, nearest] = [Infinity, -1];
+          for (let j = 0; j < full.points.length; j += 3) {
+            const [dx, dy, dz] = [light.points[i] - full.points[j], light.points[i + 1] - full.points[j + 1], light.points[i + 2] - full.points[j + 2]];
+            const far = dx * dx + dy * dy + dz * dz;
+            if (far < least) { least = far; nearest = j / 3; }
+          }
+          if (light.points[i + 2] > 0) farthestOnArm = Math.max(farthestOnArm, Math.sqrt(least));
+          else farthest = Math.max(farthest, Math.sqrt(least));
+          if (light.bone[i / 3] === full.bone[nearest]) same += 1;
+        }
+        const boxOf = (points: Float32Array): number[] => [0, 1, 2].flatMap((k) => { const of = points.filter((_, at) => at % 3 === k); return [of.reduce((a, b) => Math.min(a, b)), of.reduce((a, b) => Math.max(a, b))]; });
+        const [lightBox, fullBox] = [boxOf(light.points), boxOf(full.points)];
+        for (const [k, edge] of lightBox.entries()) expect(Math.abs(edge - fullBox[k]), `${path}: edge ${k} of the skin's box`).toBeLessThan(SAME_SKIN_M);
+        expect(farthest, `${path}: the farthest point of the lighter skin from the full skin on the hand, in metres`).toBeLessThan(SAME_SKIN_M);
+        expect(farthestOnArm, `${path}: the farthest point of the lighter skin from the full skin on the forearm, in metres`).toBeLessThan(SAME_ARM_M);
+        expect(same / (light.points.length / 3), `${path}: the share of points that hang most from the same bone`).toBeGreaterThan(SAME_BONE_SHARE);
+      }
+    }
+    // A file for each side at each tier: no file is another one once more.
+    expect(seen.size).toBe(tiers.length * HAND_NAMES.length);
+  });
+});
+
+/** The kind of number a `.glb` holds as a float (glTF 2.0, componentType): the format's own number, no number of the world. */
+const GLB_FLOAT = 5126;
+/** How far a number read out of a file may stand from the same number in the file's record: the file's own bound, the last digits of a float. */
+const SAME_TONE = 1e-6;
+
+describe("the skin's own tone in the built hands", () => {
+  it('is in every file, the full and the lighter alike, as one float a point under the name the look reads, as its record has it: darker than the surface in some places and paler in others, the same on both hands, and a lighter file holds no tone its full file does not', () => {
+    const w = new Walk();
+    const tones = record.tone as unknown as Record<string, { attribute: string; points: number; least: number; most: number; mean: number }>;
+    const lighter = record.lighter as unknown as Record<string, Record<string, { tone: { attribute: string; points: number; least: number; most: number; mean: number } }>>;
+    const read: Record<string, number[]> = {};
+    const held = (path: string, of: { attribute: string; points: number; least: number; most: number; mean: number }): number[] => {
+      const hand = handOf(readFileSync(resolve(ROOT, path)));
+      // The name the look reads: the reader of a file hands a table's name on in small letters.
+      expect(of.attribute.toLowerCase(), `${path}: the tone's name`).toBe(TONE_ATTRIBUTE);
+      const table = hand.tableOf(of.attribute);
+      expect(table, `${path}: the table ${of.attribute}`).not.toBeNull();
+      const { rows, wide, kind, values } = table as { rows: number; wide: number; kind: number; values: number[] };
+      // One float a point of the skin.
+      expect([wide, kind], `${path}: one float`).toEqual([1, GLB_FLOAT]);
+      expect(rows, `${path}: a number for every point`).toBe(hand.points.length / 3);
+      expect(rows).toBe(of.points);
+      for (const v of values) expect(Number.isFinite(v) && v > 0, `${path}: a tone of ${v}`).toBe(true);
+      // As the record has it, read out of the file by the hand-in script.
+      const [least, most] = [values.reduce((a, b) => Math.min(a, b)), values.reduce((a, b) => Math.max(a, b))];
+      expect(Math.abs(least - of.least), `${path}: the darkest`).toBeLessThan(SAME_TONE);
+      expect(Math.abs(most - of.most), `${path}: the palest`).toBeLessThan(SAME_TONE);
+      expect(Math.abs(values.reduce((a, b) => a + b, 0) / rows - of.mean), `${path}: the mean`).toBeLessThan(SAME_TONE);
+      // A tone, not one number all over: darker than the surface's own colour in a crease, paler on a nail.
+      expect(least, `${path}: its darkest point`).toBeLessThan(1);
+      expect(most, `${path}: its palest point`).toBeGreaterThan(1);
+      return values;
+    };
+    for (const hand of HAND_NAMES) {
+      const key = KEY[sideOfHand(hand)];
+      const full = held(handFile(w.world, hand), tones[key]);
+      read[key] = full;
+      const [darkest, palest] = [full.reduce((a, b) => Math.min(a, b)), full.reduce((a, b) => Math.max(a, b))];
+      for (const [tier, path] of Object.entries(handFiles(w.world, hand))) {
+        const light = held(path, lighter[tier][key].tone);
+        expect(lighter[tier][key].tone.attribute).toBe(tones[key].attribute);
+        // The points that stay keep their tone: none is darker or paler than the full skin is anywhere.
+        expect(light.reduce((a, b) => Math.min(a, b)), `${path}: darker than the full file`).toBeGreaterThanOrEqual(darkest - SAME_TONE);
+        expect(light.reduce((a, b) => Math.max(a, b)), `${path}: paler than the full file`).toBeLessThanOrEqual(palest + SAME_TONE);
+        read[`${tier} ${key}`] = light;
+      }
+    }
+    // The other hand is the built one mirrored: the same tone, point for point.
+    const names = Object.keys(read);
+    for (const name of names.filter((n) => n.endsWith(KEY[SIDES[0]]))) expect(read[name.replace(KEY[SIDES[0]], KEY[SIDES[1]])], name).toEqual(read[name]);
   });
 });
