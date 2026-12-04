@@ -53,6 +53,20 @@ My report of this round lies here and no longer in `src/scenes/logrun/REPORT-far
 - The boat has not been seen on the page: no view shows the foot of the causeway's flight in a state of the escape (the set-back points of the escape are all inside, and no view stands beside S14). Its pair is the file alone, drawn by Blender with one plain colour and no surface, beside the picture S01, which shows the same boat at the dock. Its three largest gaps, by my eye: (1) plain even boards with no wear, wet, moss or gaps, where the picture's are grey, split and wet; (2) no seat across it, no rope, no flare of the sides and no rake at the bow; (3) it is not seen in its water, at dusk, with the temple going down behind it, which is what S14 shows. A view beside S14 is the lead's to give.
 - For the hall of roots, when it comes round (n2530, point 6; n2540, point 3): the far end behind the web, my stair mouth, a stand-in that reads flat and pale, is first on the list of its next take.
 
+## The hall of roots: take 38, heavier roots (written 4:38 PM MT)
+
+- On the lead's note n2550, point 4 (look_builder's reading beside S07: ours are thin pale strands where the picture has heavy masses; the shape is mine, the colour the look's).
+- What changed, four files of 48 in each set, every other file the same bytes (MEASURED by the hand-in script): the two thick hanging curtains (`hanging-roots-thick-near-left` 24,862 triangles, `hanging-roots-thick-right-over-the-murals` 14,033) keep every root at its place, each thicker (radius 0.02 to 0.06 m, more than a third stout, up to 2.3 times that; before 0.014 to 0.044, three in ten, 1.7 times); and two new parts of dressing, `roots.root-mass-down-the-left-wall-at-the-far-end` (17,850) and `roots.root-mass-down-the-right-wall-at-the-far-end` (15,864): trunks of 0.05 to 0.12 m radius with flared feet, between the last pier and the webs. The full set: 338,617 triangles.
+- Script: `pipeline/blender/roots/build.py` with `shapes.json` on `agent/scenes-far-bake` at 6775919e (a group of strands may now have a thickness, a flare and a hold off the wall of its own, and may leave the floor's litter where it lies). No key of the config is added. Rows: two new, built, in `src/scenes/roots/parts.json`.
+- What I left alone: the pale blocks behind the web are the stair down, files of `public/models/flooded/`, which are the third builder's now (n2500, point 3).
+- The pair: view `roots.test` (the camera of S07), half size 1360x765, film tier, 925.93 s to draw beside a running four, sha256 55e962a6...f6d6 (MEASURED), beside the picture S07, unmarked. The still reads: STAND-IN in part (155 built models, 172 stand-in pieces).
+- Seen: the two near curtains read thicker than in take 36, and a brown mass of trunks stands at each side of the web at the far end, where there was bare wall.
+- Its three largest gaps, by my eye, nothing judged:
+  1. At the near left the picture has trunks as thick as a leg, grown into one mass that clings to the pier, with flared feet running out over the floor: ours is still a curtain of separate, nearly straight strands, the thickest about an arm thick.
+  2. The far end is a flat pale sheet of web with pale blocks behind it, and nothing hangs across it: the picture's far end is dark, behind many lit roots that hang across the whole width. The two new masses stand only at the walls.
+  3. At the near right the picture has a few dark thick roots that snake down the wall and bend out at the foot: ours hang straight as a curtain and hide more of the murals than before.
+- What I mend next: trunks grown together at the near left, with feet over the floor; roots hanging from the vault across the far end, before the webs.
+
 ## Slips of this round
 
 - 54: after the memory cut of about 2:47 PM MT I made four tool calls (the gate's `stone.ts`, `draw.ts`, `parts.json`, two test runs) before reading the note, the brief and my memory file.

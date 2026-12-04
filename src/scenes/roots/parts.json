@@ -490,7 +490,7 @@
         ],
         "script": {
           "branch": "agent/scenes-far-bake",
-          "commit": "718e6625",
+          "commit": "6775919e",
           "path": "pipeline/blender/roots/build.py"
         }
       }
@@ -528,7 +528,7 @@
         ],
         "script": {
           "branch": "agent/scenes-far-bake",
-          "commit": "718e6625",
+          "commit": "6775919e",
           "path": "pipeline/blender/roots/build.py"
         }
       }
@@ -736,6 +736,44 @@
         "script": {
           "branch": "agent/scenes-far-bake",
           "commit": "718e6625",
+          "path": "pipeline/blender/roots/build.py"
+        }
+      }
+    },
+    {
+      "id": "roots.root-mass-down-the-left-wall-at-the-far-end",
+      "name": "Root mass down the left wall at the far end",
+      "method": "The places",
+      "state": "built",
+      "madeOf": {
+        "by": "script",
+        "files": [
+          "public/models/roots/root-mass-down-the-left-wall-at-the-far-end.glb",
+          "public/models/roots/models.json",
+          "src/scenes/roots/draw.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "6775919e",
+          "path": "pipeline/blender/roots/build.py"
+        }
+      }
+    },
+    {
+      "id": "roots.root-mass-down-the-right-wall-at-the-far-end",
+      "name": "Root mass down the right wall at the far end",
+      "method": "The places",
+      "state": "built",
+      "madeOf": {
+        "by": "script",
+        "files": [
+          "public/models/roots/root-mass-down-the-right-wall-at-the-far-end.glb",
+          "public/models/roots/models.json",
+          "src/scenes/roots/draw.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "6775919e",
           "path": "pipeline/blender/roots/build.py"
         }
       }

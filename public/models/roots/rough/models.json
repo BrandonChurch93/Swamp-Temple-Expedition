@@ -141,9 +141,9 @@
    "materials": [
     "hanging-root-curtain"
    ],
-   "triangles": 7296,
-   "bytes": 385756,
-   "sha256": "ab0d7629d8cc61fb017f11ac59d0fb76f567f71a4c16b3384c3bb57a6dd7d9e3"
+   "triangles": 8360,
+   "bytes": 426132,
+   "sha256": "c95cfa83d210aade9df9e15d3406bb1f17fddd4a52df2d5ba9b65c5f6c21f799"
   },
   {
    "part": "roots.hanging-roots-thick-right-over-the-murals",
@@ -151,9 +151,9 @@
    "materials": [
     "hanging-root-curtain"
    ],
-   "triangles": 4046,
-   "bytes": 220212,
-   "sha256": "428cfbe68bbd6bee4f6915a1cdce4deb0a3e5dc6dbf3a367ac6961432f08f744"
+   "triangles": 4632,
+   "bytes": 242492,
+   "sha256": "0182ffff9210d9c34113bc0357c5b51905508f044a485c5426081ec02306ead0"
   },
   {
    "part": "roots.hanging-roots-thin-across-the-hall",
@@ -235,6 +235,26 @@
    "triangles": 1068,
    "bytes": 66732,
    "sha256": "6b029a7cd5279b5e9cb641f0419a2e4e10b34e24848e36f3813c9ad50d9ca26a"
+  },
+  {
+   "part": "roots.root-mass-down-the-left-wall-at-the-far-end",
+   "file": "root-mass-down-the-left-wall-at-the-far-end.glb",
+   "materials": [
+    "hanging-root-curtain"
+   ],
+   "triangles": 5998,
+   "bytes": 286424,
+   "sha256": "ab5dbb7c9fdb6775107d77d9e39dce24dfc81dc8fda5012c10e718deb857c125"
+  },
+  {
+   "part": "roots.root-mass-down-the-right-wall-at-the-far-end",
+   "file": "root-mass-down-the-right-wall-at-the-far-end.glb",
+   "materials": [
+    "hanging-root-curtain"
+   ],
+   "triangles": 5539,
+   "bytes": 272636,
+   "sha256": "6903f334d699cc52ef64f0c5973432dccea37f9ba6fb8b36b5014f2fd785da94"
   },
   {
    "part": "roots.roots-sprawling-over-the-floor-on-the-path",
@@ -470,7 +490,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 165217,
+ "triangles": 178404,
  "dressing": [
   {
    "part": "roots.strands-down-the-left-wall",
@@ -545,6 +565,36 @@
     -1.8613,
     5.5029,
     -19.1162
+   ]
+  },
+  {
+   "part": "roots.root-mass-down-the-left-wall-at-the-far-end",
+   "name": "Root mass down the left wall at the far end",
+   "at": "Left wall",
+   "min": [
+    -2.4061,
+    -0.0131,
+    -26.5936
+   ],
+   "max": [
+    -1.1121,
+    5.5081,
+    -24.5456
+   ]
+  },
+  {
+   "part": "roots.root-mass-down-the-right-wall-at-the-far-end",
+   "name": "Root mass down the right wall at the far end",
+   "at": "Right wall, lower",
+   "min": [
+    1.194,
+    -0.0095,
+    -26.5978
+   ],
+   "max": [
+    2.3788,
+    5.5054,
+    -24.5246
    ]
   },
   {
@@ -739,8 +789,8 @@
    "roots": 353
   },
   "wallStrands": {
-   "groups": 5,
-   "strands": 158
+   "groups": 7,
+   "strands": 236
   },
   "litter": {
    "pieces": 3968,
