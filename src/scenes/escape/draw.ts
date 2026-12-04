@@ -7,7 +7,7 @@
 // share of its line: it is born at the round door, follows the boat, catches it up and passes it, by the boat's
 // metres and by no clock. Outside, where the temple has gone down, the swamp stands over its rooms at the height
 // it holds. The blocks of the hall are drawn only in the escape: in the hole of the roof until their fall is set off, then falling to the floor in the seconds the config gives their fall. The round door is the gate's to draw; the creatures are the creatures'.
-// The block of the hall is drawn as its made file (./made.ts), a first built pass; the boat, the wave and the waters are grey stand-ins.
+// The block of the hall and the flat boat are drawn as their made files (./made.ts), a first built pass; the wave and the waters are grey stand-ins.
 import type { DrawList, FolderDrawing, PlanPoint, StandIn } from '../../core/draw.ts';
 import type { World } from '../../walk/contract.ts';
 import { drawThings, standIn, thingsOf } from '../logrun/blockout.ts';
