@@ -683,17 +683,17 @@
   },
   "lidOuterM": {
    "v": [
-    0.285,
-    0.115
+    0.245,
+    0.12
    ],
-   "note": "Starting number, STATED from the sheet by eye, held beside it. The almond of the lids: half across, half tall."
+   "note": "Starting number, STATED from the sheet by eye, held beside it. The almond of the lids: half across, half tall. Since v79 for the lids (the lead's note of 9:48 PM MT, Dec 3, point 4), STATED by eye from the eye of T-G and of S04 held beside the page's frame from the candidate camera, unmarked: there the eye is a rounder, shorter mound under one heavy upper fold, about a quarter of the face's width across; v78's was a long flat almond, about a third of it (before: [0.285, 0.115])."
   },
   "lidInnerM": {
    "v": [
-    0.235,
-    0.08
+    0.2,
+    0.085
    ],
-   "note": "Starting number, STATED from the sheet by eye, held beside it. The almond of the blank ball inside the lids."
+   "note": "Starting number, STATED from the sheet by eye, held beside it. The almond of the blank ball inside the lids. Since v79 for the lids (the lead's note of 9:48 PM MT, Dec 3, point 4), STATED by eye from the eye of T-G and of S04 held beside the page's frame from the candidate camera, unmarked: there the eye is a rounder, shorter mound under one heavy upper fold, about a quarter of the face's width across; v78's was a long flat almond, about a third of it (before: [0.235, 0.08])."
   },
   "lidBandM": {
    "v": -0.008,
@@ -702,9 +702,9 @@
   "lidBallM": {
    "v": [
     -0.03,
-    0.055
+    0.07
    ],
-   "note": "Starting number, STATED from the sheet by eye, held beside it. The ball: its height at its rim, and how far its middle swells from there. Since v64 for the lead's point (b) of 3:06 PM MT, Dec 3, the carving plainer than the sheet: the ball fuller between the lids (before: [-0.03, 0.04])."
+   "note": "Starting number, STATED from the sheet by eye, held beside it. The ball: its height at its rim, and how far its middle swells from there. Since v64 for the lead's point (b) of 3:06 PM MT, Dec 3, the carving plainer than the sheet: the ball fuller between the lids (before: [-0.03, 0.04]). Since v79 for the lids (the lead's note of 9:48 PM MT, Dec 3, point 4), STATED by eye from the eye of T-G and of S04 held beside the page's frame from the candidate camera, unmarked: there the eye is a rounder, shorter mound under one heavy upper fold, about a quarter of the face's width across; v78's was a long flat almond, about a third of it (before: [-0.03, 0.055])."
   },
   "noseRootDz": {
    "v": -0.03,
@@ -975,10 +975,10 @@
   },
   "lidRidgeM": {
    "v": [
-    0.06,
+    0.07,
     0.03
    ],
-   "note": "Starting number. How far the fold of the lid stands out, in metres: over the eye, under the eye. Since v64 for the lead's point (b) of 3:06 PM MT, Dec 3, the carving plainer than the sheet: the lids heavier (before: [0.046, 0.022])."
+   "note": "Starting number. How far the fold of the lid stands out, in metres: over the eye, under the eye. Since v64 for the lead's point (b) of 3:06 PM MT, Dec 3, the carving plainer than the sheet: the lids heavier (before: [0.046, 0.022]). Since v79 for the lids (the lead's note of 9:48 PM MT, Dec 3, point 4), STATED by eye from the eye of T-G and of S04 held beside the page's frame from the candidate camera, unmarked: there the eye is a rounder, shorter mound under one heavy upper fold, about a quarter of the face's width across; v78's was a long flat almond, about a third of it (before: [0.06, 0.03])."
   },
   "lidTurnM": {
    "v": 0.04,
@@ -1664,14 +1664,14 @@
      0.3
     ],
     [
-     -8,
-     -20,
+     -12,
+     -24,
      0.034,
      0.024,
      0.1
     ]
    ],
-   "note": "Starting number, STATED from the sheet and from S04, held beside them (v75; the lead on v72, 8:44 PM MT, Dec 3: the roots on the face are few, where both pictures have many from the crown over brow, cheek and jaw). Thin roots, each as a root of the list `roots`: [where round the head it leaves the trunk in degrees from the front toward the left of the head, where round the head it reaches the foot, its radius at the trunk in metres, its radius at the foot, how much it wanders]. They are not held off what the others leave open (rootsOpen): the first three cross the face (one from the middle of the brow past the inner corner of the eye and beside the nose to the corner of the mouth, one over the outer part of the eye and down the cheek, one slanting from the temple over the cheek toward the mouth), three run down the side the walker passes, four down the other side of the face. They are laid after every other root and its forks, so that those lie as they lay without these. The count is the length of the list. Since v77 none of them crosses the face or the ear: four are left, two down each side (before: [[6, 16, 0.011, 0.011, 0.2], [26, 32, 0.013, 0.011, 0.25], [40, 24, 0.011, 0.011, 0.3], [60, 74, 0.014, 0.011, 0.25], [84, 70, 0.012, 0.011, 0.3], [100, 118, 0.013, 0.011, 0.25], [-4, -14, 0.011, 0.011, 0.25], [-34, -30, 0.013, 0.011, 0.25], [-52, -66, 0.012, 0.011, 0.3], [-90, -76, 0.012, 0.011, 0.3]]). Since v78 the list's last entry is one main root, as thick as the sheet's (its radius within the widths measured on the sheet), that crosses the open face on purpose: T-G and S04 each have a thick root over the front of the band that runs down past the inner corner of an eye, beside the nose and past the corner of the mouth, and v77 had none in front (the lead, 9:48 PM MT, Dec 3: thick main roots that frame an open face). The list's name says thin; it holds every root that is not held off the open places (before: [[60, 74, 0.014, 0.011, 0.25], [100, 118, 0.013, 0.011, 0.25], [-52, -66, 0.012, 0.011, 0.3], [-90, -76, 0.012, 0.011, 0.3]])."
+   "note": "Starting number, STATED from the sheet and from S04, held beside them (v75; the lead on v72, 8:44 PM MT, Dec 3: the roots on the face are few, where both pictures have many from the crown over brow, cheek and jaw). Thin roots, each as a root of the list `roots`: [where round the head it leaves the trunk in degrees from the front toward the left of the head, where round the head it reaches the foot, its radius at the trunk in metres, its radius at the foot, how much it wanders]. They are not held off what the others leave open (rootsOpen): the first three cross the face (one from the middle of the brow past the inner corner of the eye and beside the nose to the corner of the mouth, one over the outer part of the eye and down the cheek, one slanting from the temple over the cheek toward the mouth), three run down the side the walker passes, four down the other side of the face. They are laid after every other root and its forks, so that those lie as they lay without these. The count is the length of the list. Since v77 none of them crosses the face or the ear: four are left, two down each side (before: [[6, 16, 0.011, 0.011, 0.2], [26, 32, 0.013, 0.011, 0.25], [40, 24, 0.011, 0.011, 0.3], [60, 74, 0.014, 0.011, 0.25], [84, 70, 0.012, 0.011, 0.3], [100, 118, 0.013, 0.011, 0.25], [-4, -14, 0.011, 0.011, 0.25], [-34, -30, 0.013, 0.011, 0.25], [-52, -66, 0.012, 0.011, 0.3], [-90, -76, 0.012, 0.011, 0.3]]). Since v78 the list's last entry is one main root, as thick as the sheet's (its radius within the widths measured on the sheet), that crosses the open face on purpose: T-G and S04 each have a thick root over the front of the band that runs down past the inner corner of an eye, beside the nose and past the corner of the mouth, and v77 had none in front (the lead, 9:48 PM MT, Dec 3: thick main roots that frame an open face). The list's name says thin; it holds every root that is not held off the open places (before: [[60, 74, 0.014, 0.011, 0.25], [100, 118, 0.013, 0.011, 0.25], [-52, -66, 0.012, 0.011, 0.3], [-90, -76, 0.012, 0.011, 0.3]]). Since v79 that root leaves the trunk 4 degrees further from the front: on v79's lids, baked with [-8, -20, 0.034, 0.024, 0.1], it ran down the middle over the nose and the mouth (the roots share one chance stream, so a change of the sculpt under them moves them), and a rough probe with [-17, -29, 0.034, 0.024, 0.1] ran over the far eye."
   }
  },
  "sheet": {
