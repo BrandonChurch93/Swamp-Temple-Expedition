@@ -237,8 +237,30 @@ export type Lights = Readonly<Record<string, GroupLight>>;
  * world every folder's drawing reads. What of the look draws is in ./look-hook.ts, where the page finds it too.
  */
 export interface WorldLook {
-  /** The light groups at a tick. */
-  lights(tick: number, world: World): Lights;
+  /**
+   * The light groups at a tick. `carriedLight` is where the light the walker carries is at this tick (the place a
+   * folder's `light` gives, below); it is handed only where a folder hands one in, and is null where none is
+   * carried or lit. The look hands its group for it as a light from one place, with its own colour, strength and
+   * reach: the engine holds no number of the light.
+   */
+  lights(tick: number, world: World, carriedLight?: Vec3 | null): Lights;
+}
+
+/** What a picture holds of the light the walker carries (src/core/standins.ts, WorldPicture). */
+export interface Carried {
+  /**
+   * Where the light the walker carries is at this tick, in the world, in metres; null where none is carried or
+   * lit. Left out where no folder hands in such a place (FolderDrawing.light, below): the picture is then drawn
+   * byte for byte as it was before the field.
+   */
+  carriedLight?: Vec3 | null;
+}
+
+/** Where a walker stands in plan for a still: x and z in the world, in metres, and the way he faces, in degrees, as the walk's `yawOf` reads a turn. */
+export interface Standing {
+  x: number;
+  z: number;
+  yawDeg: number;
 }
 
 /** One thing to draw. */
@@ -256,6 +278,14 @@ export interface FolderDrawing<Part = unknown> {
    * the whole walk (its `sources`: the config, the layout, the inventory, the sound list) to the things to draw. Pure.
    */
   draw(part: Part, tick: number, world: World): DrawList;
+  /**
+   * Left out by every folder but the one whose thing gives the light the walker carries (the hands'). Where the
+   * flame of that light is in the world at this part of the state, in metres; null where none is carried or lit.
+   * With `standing`: where it rides on a walker who stands at that place in plan and faces that way, whatever the
+   * state says of where he is (the stills that sit beside a picture, kit/04-LOOK.md, 4. The lens and camera).
+   * Pure, like `draw`. A folder that hands none leaves the picture as it is: no field, the same bytes.
+   */
+  light?(part: Part, tick: number, world: World, standing?: Standing): Vec3 | null;
 }
 
 /** Every stand-in of a list: the one place the `standins` view, info() and the checks take them from. */

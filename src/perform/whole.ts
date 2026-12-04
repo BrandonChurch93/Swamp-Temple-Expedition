@@ -527,6 +527,24 @@ function pickUp(p: Performer, thing: string): void {
   p.gaze = null;
 }
 
+/**
+ * He comes to a thing along the way (the lead's ruling of Dec 3, 2026, 10:51 PM MT: after the cut and his looks he
+ * goes on and does not turn back): the points of the way that lie before the thing, each nearer to it than the one
+ * before and than he stands, and none inside it, are walked first and are behind him from then. Without this the way's
+ * next point stays one he has come past on a straight line to the thing, and he walks back to it when he goes on.
+ */
+function alongTo(p: Performer, r: Route, shape: Shape): void {
+  const gap = (at: readonly number[]): number => gapTo(shape, at[0], at[2]);
+  let last = r.next - 1;
+  let nearest = gap(p.feet);
+  while (last + 1 < r.points.length && gap(r.points[last + 1]) > 0 && gap(r.points[last + 1]) < nearest) { last += 1; nearest = gap(r.points[last]); }
+  if (last < r.next) return;
+  p.walk(r.points.slice(r.next, last + 1), { stop: false });
+  r.goal = r.points[last];
+  r.next = last + 1;
+  p.until(() => !p.walking, p.n.comeSeconds);
+}
+
 /** Comes to within `gapM` of a shape, seen from above, toward its middle. */
 function comeTo(p: Performer, shape: Shape, gapM: number): void {
   if (gapTo(shape, p.feet[0], p.feet[2]) <= gapM) return;
@@ -1261,7 +1279,7 @@ function play(c: Ctx, act: Input, done: () => boolean, run: boolean, goesOn: boo
   if (!found) { onward(p, r, done, run); return; }
   const units = p.world.sources.config.units as unknown as Record<string, { build?: { cut?: { verb?: string; thing?: string } } }>;
   const near = units[found.unit]?.build?.cut;
-  if (near && near.verb === act.verb && near.thing === thing && handsOf(p).blade) { cut(p, act, done, undefined, backsAway(p, r, found.shape)); return; }
+  if (near && near.verb === act.verb && near.thing === thing && handsOf(p).blade) { alongTo(p, r, found.shape); cut(p, act, done, undefined, backsAway(p, r, found.shape)); return; }
   const disc = discRows(p.world);
   if (disc.fit.verb === act.verb && disc.fit.thing === thing) { fit(c, act, done); return; }
   if (disc.turn.verb === act.verb && disc.turn.thing === thing) { turn(c, act, done); return; }
