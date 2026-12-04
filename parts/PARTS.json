@@ -2511,31 +2511,31 @@
           "files": [
             {
               "path": "public/models/causeway/head-wrapped-in-roots.glb",
-              "sha256": "fd3ee2218802e084f6f53f65ad52432fd3935481af82beb56e649c17646af180"
+              "sha256": "814699193cade9a1958ba949ffaea4a0bb35258d1e66f09d2108ee0921a71fb8"
             },
             {
               "path": "public/models/causeway/head-wrapped-in-roots.rough.glb",
-              "sha256": "6cff64eb531de840de9d150537a35a36d34519a39867c722a50eed1eccd679dc"
+              "sha256": "4f6e4bc653df5f74e45e8e6b5d824bc871072e60b8230334d93bcb625f2a264b"
             },
             {
               "path": "public/models/causeway/head-wrapped-in-roots.preview.glb",
-              "sha256": "afbb78ac50157320fb790f05543342858581f68fc5a81828338385919e8798f5"
+              "sha256": "aeb2d69184b6eda8da2631cedd65e61012aefbd2f08539d53d8cd987aaa8e043"
             },
             {
               "path": "public/models/causeway/head-wrapped-in-roots.rough.stone-height.png",
-              "sha256": "b09bf2a7c10ec1635473c3fcce1b1f5a90c2294ede7d589123c8ace8fcdd9979"
+              "sha256": "b6c7ed04311b989e51586e4acecc1f559b8a164e4c7348920b61eb2a24877373"
             },
             {
               "path": "public/models/causeway/head-wrapped-in-roots.preview.stone-height.png",
-              "sha256": "913fc9a7c5d99cb2a7201021ee372d0fc0841cf509cd7c56382d8232e82c0d5f"
+              "sha256": "72f91407a5628172b03e7fb6b6e40d40083dd845affad92f08c7eb8fc21aef69"
             },
             {
               "path": "public/models/causeway/head-wrapped-in-roots.stone-height.png",
-              "sha256": "e59f24a8321951cfcec9f0afde3613086e8a8cea4e7e67b1a274a22a9b724a9d"
+              "sha256": "b746c38285db18f9a560e8990a76fd87fa88484a08e67098e78c43edd8e255a0"
             },
             {
               "path": "public/models/causeway/models.json",
-              "sha256": "11914b5568ef426109ae00a1ff2cffe3cedf32a1460b9608ff119146fe75e62a"
+              "sha256": "74876b304b8eddc9ead5e0e2244d5bd82b6f914944388db574d5d0885d769e21"
             },
             {
               "path": "src/scenes/causeway/sample/head.ts",

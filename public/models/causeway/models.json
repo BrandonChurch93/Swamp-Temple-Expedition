@@ -8,7 +8,7 @@
     "height": "head-wrapped-in-roots.rough.stone-height.png",
     "sizePx": 1024,
     "bytes": {
-     "height": 490561
+     "height": 491744
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -18,7 +18,7 @@
     "height": "head-wrapped-in-roots.preview.stone-height.png",
     "sizePx": 2048,
     "bytes": {
-     "height": 1422594
+     "height": 1425137
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -28,7 +28,7 @@
     "height": "head-wrapped-in-roots.stone-height.png",
     "sizePx": 2048,
     "bytes": {
-     "height": 1369398
+     "height": 1373013
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -39,8 +39,8 @@
   "rough": {
    "tier": "rough",
    "file": "public/models/causeway/head-wrapped-in-roots.rough.glb",
-   "bytes": 1875016,
-   "sha256": "6cff64eb531de840de9d150537a35a36d34519a39867c722a50eed1eccd679dc",
+   "bytes": 1866432,
+   "sha256": "4f6e4bc653df5f74e45e8e6b5d824bc871072e60b8230334d93bcb625f2a264b",
    "layoutSolid": "Near left head (wrapped in roots)",
    "sheetKey": "T-G",
    "meshes": [
@@ -51,8 +51,8 @@
     },
     {
      "material": "pale-root-bark-of-the-temple-tree",
-     "triangles": 8264,
-     "points": 3890
+     "triangles": 8241,
+     "points": 3876
     },
     {
      "material": "fern",
@@ -92,8 +92,8 @@
     "file": "public/models/causeway/head-wrapped-in-roots.rough.stone-height.png",
     "material": "causeway-head-stone-pitted-with-lichen",
     "sizePx": 1024,
-    "bytes": 490561,
-    "sha256": "b09bf2a7c10ec1635473c3fcce1b1f5a90c2294ede7d589123c8ace8fcdd9979",
+    "bytes": 491744,
+    "sha256": "b6c7ed04311b989e51586e4acecc1f559b8a164e4c7348920b61eb2a24877373",
     "depthM": 0.03,
     "pitShadeUnder": 0.0
    }
@@ -101,8 +101,8 @@
   "preview": {
    "tier": "preview",
    "file": "public/models/causeway/head-wrapped-in-roots.preview.glb",
-   "bytes": 5229732,
-   "sha256": "afbb78ac50157320fb790f05543342858581f68fc5a81828338385919e8798f5",
+   "bytes": 5235988,
+   "sha256": "aeb2d69184b6eda8da2631cedd65e61012aefbd2f08539d53d8cd987aaa8e043",
    "layoutSolid": "Near left head (wrapped in roots)",
    "sheetKey": "T-G",
    "meshes": [
@@ -113,8 +113,8 @@
     },
     {
      "material": "pale-root-bark-of-the-temple-tree",
-     "triangles": 25701,
-     "points": 12609
+     "triangles": 25677,
+     "points": 12595
     },
     {
      "material": "fern",
@@ -154,8 +154,8 @@
     "file": "public/models/causeway/head-wrapped-in-roots.preview.stone-height.png",
     "material": "causeway-head-stone-pitted-with-lichen",
     "sizePx": 2048,
-    "bytes": 1422594,
-    "sha256": "913fc9a7c5d99cb2a7201021ee372d0fc0841cf509cd7c56382d8232e82c0d5f",
+    "bytes": 1425137,
+    "sha256": "72f91407a5628172b03e7fb6b6e40d40083dd845affad92f08c7eb8fc21aef69",
     "depthM": 0.03,
     "pitShadeUnder": 0.0
    }
@@ -163,20 +163,20 @@
   "film": {
    "tier": "film",
    "file": "public/models/causeway/head-wrapped-in-roots.glb",
-   "bytes": 9189688,
-   "sha256": "fd3ee2218802e084f6f53f65ad52432fd3935481af82beb56e649c17646af180",
+   "bytes": 9181708,
+   "sha256": "814699193cade9a1958ba949ffaea4a0bb35258d1e66f09d2108ee0921a71fb8",
    "layoutSolid": "Near left head (wrapped in roots)",
    "sheetKey": "T-G",
    "meshes": [
     {
      "material": "causeway-head-stone-pitted-with-lichen",
-     "triangles": 102694,
-     "points": 51347
+     "triangles": 101930,
+     "points": 50965
     },
     {
      "material": "pale-root-bark-of-the-temple-tree",
-     "triangles": 65838,
-     "points": 32670
+     "triangles": 65812,
+     "points": 32656
     },
     {
      "material": "fern",
@@ -217,12 +217,12 @@
     "floorsSha256": "889e2e082a07e87ca7bda914ab32cf250385991ce817b25e16528ae4667c3cd5",
     "eyePlaces": 10108,
     "eyePlacesLeftOutInsideASolid": 2116,
-    "trianglesBefore": 106499,
-    "unseen": 12043,
-    "thinnedFrom": 5071,
-    "gone": 3805,
-    "turns": 2,
-    "ringKept": 6163,
+    "trianglesBefore": 105799,
+    "unseen": 11886,
+    "thinnedFrom": 5157,
+    "gone": 3869,
+    "turns": 1,
+    "ringKept": 6136,
     "nearestEyePlaceM": 0.444,
     "seenTrianglesMoved": 0,
     "ringTrianglesMoved": 0,
@@ -232,8 +232,8 @@
     "file": "public/models/causeway/head-wrapped-in-roots.stone-height.png",
     "material": "causeway-head-stone-pitted-with-lichen",
     "sizePx": 2048,
-    "bytes": 1369398,
-    "sha256": "e59f24a8321951cfcec9f0afde3613086e8a8cea4e7e67b1a274a22a9b724a9d",
+    "bytes": 1373013,
+    "sha256": "b746c38285db18f9a560e8990a76fd87fa88484a08e67098e78c43edd8e255a0",
     "depthM": 0.03,
     "pitShadeUnder": 0.0
    }
