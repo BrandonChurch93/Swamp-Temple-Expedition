@@ -10,7 +10,7 @@ import { systems } from '../../src/scenes/systems.ts';
 import type { TickEvent, TickInputs, Vec3, World, WorldState } from '../../src/walk/contract.ts';
 import { headingOf, turned } from '../../src/walk/geometry.ts';
 import { readWalkSources } from '../../src/walk/sources-node.ts';
-import { makeState, makeWorld, stepState, stillInputs } from '../../src/walk/state.ts';
+import { makeState, makeWorld, rideIn, setBackPresets, stepState, stillInputs } from '../../src/walk/state.ts';
 import { startWalk, step } from '../../src/walk/step.ts';
 import { allActs, allStates, outlineOf } from '../../src/walk/table.ts';
 import type { ActRow, ToolRow, Walker } from '../../src/walk/types.ts';
@@ -90,10 +90,30 @@ export function statesOnTheWay(unit: string): string[] {
 export function stateIn(preset: string, stateId: string | Walker, of: World = world): WorldState {
   const base = makeState(of, SEED, preset);
   const table = typeof stateId === 'string' ? tableIn(stateId) : stateId;
-  const walker = { ...base.walker, table };
+  // A preset whose walk begins with a ride (src/walk/state.ts, rideIn: the flat boat gliding in) makes the walker
+  // on the floor that carries him. In any other state of the table that floor lies at its rest from the first
+  // tick, so he stands where the ride sets him down.
+  const walker = { ...(table.at === base.walker.table.at ? base.walker : carriedIn(of, preset, base)), table };
   const slots: WorldState['slots'] = {};
   for (const s of of.systems) slots[s.name] = s.make({ world: of, seed: SEED, preset, table, walker, stream: (part?: string) => new Stream(SEED, `${s.name}/test/${part ?? ''}`) });
   return { ...base, walker, slots };
+}
+
+const carried = new WeakMap<World, Map<string, WorldState['walker']>>();
+/** The walker of a preset's state after its ride, standing still: as made, where nothing carries him. */
+function carriedIn(of: World, preset: string, base: WorldState): WorldState['walker'] {
+  let by = carried.get(of);
+  if (!by) carried.set(of, (by = new Map()));
+  let walker = by.get(preset);
+  if (!walker) {
+    // Only the walk's own ride counts: a floor that carries him at another preset (the boat of the escape) is that state's own.
+    const rides = !setBackPresets(of).some((back) => back.name === preset) && rideIn(of.sources, preset) !== null;
+    const moved = (a: WorldState, b: WorldState): boolean => a.walker.feet.some((v, i) => v !== b.walker.feet[i]);
+    let [was, now] = [base, base];
+    if (rides) do [was, now] = [now, stepState(of, now, stillInputs(of)).state]; while (moved(was, now));
+    by.set(preset, (walker = now.walker));
+  }
+  return walker;
 }
 
 /** One tick with given inputs; the events are added to `events`. */

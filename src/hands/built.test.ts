@@ -178,8 +178,10 @@ describe('the built things the hands hold', () => {
       }
     }
     // Every row of the table is worn by a thing, and every sheet of the record is a row's.
-    expect([...sheeted].sort()).toEqual(Object.keys(table.maps).sort());
-    expect(Object.keys(tools.sheets).sort()).toEqual(Object.keys(table.maps).map((name) => sheetsOf(table, name)?.colour).sort());
+    // (The hands' own row, the sheet of their skin, lies in the same table: ./rig.test.ts holds it.)
+    const ofThings = Object.keys(table.maps).filter((name) => name !== (record as unknown as { skinSheet?: { material: string } }).skinSheet?.material);
+    expect([...sheeted].sort()).toEqual(ofThings.sort());
+    expect(Object.keys(tools.sheets).sort()).toEqual(ofThings.map((name) => sheetsOf(table, name)?.colour).sort());
     // What the look does with a name it does not know: no surface is made, and the name is said. So no file of the hands may wear one.
     const strange = `${[...worn][0]}-of-no-look`;
     expect(known).not.toContain(strange);
