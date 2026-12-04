@@ -18,28 +18,31 @@
    "part": "boardwalk.boardwalk-bend-1",
    "file": "boardwalk-bend-1.glb",
    "materials": [
+    "broken-plank-wood",
     "dock-and-boardwalk-wood"
    ],
    "triangles": 10024,
-   "bytes": 558392
+   "bytes": 559764
   },
   {
    "part": "boardwalk.boardwalk-bend-2",
    "file": "boardwalk-bend-2.glb",
    "materials": [
+    "broken-plank-wood",
     "dock-and-boardwalk-wood"
    ],
    "triangles": 6660,
-   "bytes": 355644
+   "bytes": 357008
   },
   {
    "part": "boardwalk.boardwalk-last-run-to-the-break",
    "file": "boardwalk-last-run-to-the-break.glb",
    "materials": [
+    "broken-plank-wood",
     "dock-and-boardwalk-wood"
    ],
    "triangles": 10588,
-   "bytes": 560456
+   "bytes": 561852
   },
   {
    "part": "boardwalk.bracket-fungus",
@@ -91,10 +94,11 @@
    "part": "boardwalk.loose-plank-standing-on-end-at-the-break",
    "file": "loose-plank-standing-on-end-at-the-break.glb",
    "materials": [
+    "broken-plank-wood",
     "dock-and-boardwalk-wood"
    ],
    "triangles": 260,
-   "bytes": 14400
+   "bytes": 15780
   },
   {
    "part": "boardwalk.near-trunk-left-of-the-break",
@@ -127,19 +131,21 @@
    "part": "boardwalk.snapped-posts-at-the-break",
    "file": "snapped-posts-at-the-break.glb",
    "materials": [
+    "broken-plank-wood",
     "dock-and-boardwalk-wood"
    ],
    "triangles": 1268,
-   "bytes": 123048
+   "bytes": 124428
   },
   {
    "part": "boardwalk.torn-planks-at-the-break",
    "file": "torn-planks-at-the-break.glb",
    "materials": [
+    "broken-plank-wood",
     "dock-and-boardwalk-wood"
    ],
    "triangles": 1892,
-   "bytes": 104164
+   "bytes": 105540
   },
   {
    "part": "boardwalk.trunk-boardwalk-left",
@@ -2827,6 +2833,26 @@
     }
    ],
    "reads": "colour: sRGB with alpha, 8 bits a channel: the sprigs of a generated picture (pipeline/generated/boardwalk/RECIPE.md) at their own size and with their own alpha, laid out again in rows so that each has a box to itself, the colour of the nearest leaf written under the clear pixels. cards: the box of each sprig as u0, v0, u1, v1 (row 0 of the file is v = 1) and its size in pixels. It does not repeat."
+  },
+  "broken-plank-wood": {
+   "colour": "dock-and-boardwalk-wood.colour.png",
+   "normal": "dock-and-boardwalk-wood.normal.png",
+   "height": "dock-and-boardwalk-wood.height.png",
+   "sizePx": 2048,
+   "reliefSizePx": 1024,
+   "tileM": [
+    1.0,
+    1.0
+   ],
+   "reliefM": 0.004,
+   "bytes": {
+    "colour": 8874314,
+    "normal": 2122729,
+    "height": 706485
+   },
+   "from": "dock-and-boardwalk-wood.generated.png",
+   "reads": "colour: sRGB, 8 bits a channel, made out of a generated picture (pipeline/generated/boardwalk/RECIPE.md), laid over its own middle at the edges so that it repeats; the furrows of the picture are dark in it. normal and height: linear, made by script from the brightness of that colour sheet; the normal map has +y up in the map, in the tangent frame of the mesh; the height is 0 at the deepest and 1 at the highest, reliefM metres between. Row 0 of each file is v = 1; each sheet repeats.",
+   "sheetsOf": "dock-and-boardwalk-wood"
   }
  }
 }
