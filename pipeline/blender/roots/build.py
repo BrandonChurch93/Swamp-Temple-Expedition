@@ -430,6 +430,7 @@ def build_litter():
 
 def to_blender():
     for o in list(bpy.data.objects): bpy.data.objects.remove(o, do_unlink=True)
+    for m in list(bpy.data.materials): bpy.data.materials.remove(m)                                           # a set made after another keeps the kit's material names: none left over to push a suffix onto a new one
     mats, made = {}, []
     for part, by_mat in PARTS.items():
         for mat, sh in by_mat.items():
