@@ -216,6 +216,35 @@ export interface WayLook {
   pitchDeg: number;
   /** At how many of its ticks a near plain face is in his view (`nearFace`). */
   faceTicks: number;
+  /** At how many of its ticks the middle of his view lies on a carved head that stands upright beside the causeway (`onCarvedHead`). */
+  headTicks: number;
+}
+
+/** The carved heads that stand upright beside the causeway, as world/layout.json has them: the solids of the kind `statue` of that unit that are taller than they are wide. */
+export function carvedHeads(world: World): { centre: number[]; size: number[] }[] {
+  const areas = (world.sources.layout as unknown as { areas: { unit?: string; solids?: { kind?: string; centre: number[]; size: number[] }[] }[] }).areas;
+  return areas.filter((area) => area.unit === 'causeway').flatMap((area) => (area.solids ?? []).filter((x) => x.kind === 'statue' && x.size[1] > Math.max(x.size[0], x.size[2])));
+}
+
+/**
+ * Whether the middle of his view lies on one of `heads` as his head is turned: one no further off than the far end
+ * of performer.build.wayTrunkFarM, whose width holds the line his head points along. Measured by code from the
+ * layout; no picture is drawn.
+ */
+export function onCarvedHead(world: World, state: WorldState, heads: readonly { centre: number[]; size: number[] }[]): boolean {
+  const n = buildOf(world);
+  const head = state.walker.head;
+  const [x, y, z, w] = head.q;
+  const toward = Math.atan2(-2 * (x * z + w * y), 2 * (x * x + y * y) - 1);
+  for (const one of heads) {
+    const d: [number, number] = [one.centre[0] - head.p[0], one.centre[2] - head.p[2]];
+    const far = Math.hypot(d[0], d[1]);
+    const half = Math.max(one.size[0], one.size[2]) / 2;
+    if (far > n.wayTrunkFarM[1] || far <= half) continue;
+    const turn = Math.atan2(d[0], d[1]) - toward;
+    if (Math.abs(Math.atan2(Math.sin(turn), Math.cos(turn))) <= Math.asin(half / far)) return true;
+  }
+  return false;
 }
 
 /**
@@ -256,11 +285,12 @@ export function wayWatch(world: World): { see: (was: WorldState, inputs: unknown
   const least = Math.cos((n.wayTrunkOffDeg[0] * Math.PI) / 180);
   const looks: WayLook[] = [];
   const states: string[] = [];
-  let open: { state: string; tick: number; side: 'left' | 'right'; pitches: number[]; faceTicks: number } | null = null;
+  let open: { state: string; tick: number; side: 'left' | 'right'; pitches: number[]; faceTicks: number; headTicks: number } | null = null;
+  const heads = carvedHeads(world);
   const still = world.ground.solids.map((s) => s.shape);
   const close = (): void => {
     if (open !== null && open.pitches.length * world.tickSeconds >= n.wayLookSeconds[0] / 2) {
-      looks.push({ state: open.state, tick: open.tick, ticks: open.pitches.length, side: open.side, pitchDeg: open.pitches[Math.floor(open.pitches.length / 2)], faceTicks: open.faceTicks });
+      looks.push({ state: open.state, tick: open.tick, ticks: open.pitches.length, side: open.side, pitchDeg: open.pitches[Math.floor(open.pitches.length / 2)], faceTicks: open.faceTicks, headTicks: open.headTicks });
     }
     open = null;
   };
@@ -276,10 +306,11 @@ export function wayWatch(world: World): { see: (was: WorldState, inputs: unknown
     if (!(went > n.arriveWithinM * world.tickSeconds) || !(flat > 0) || (dx * ahead[0] + dz * ahead[2]) / (went * flat) > least) { close(); return; }
     const side = dx * ahead[2] - dz * ahead[0] > 0 ? 'right' : 'left';
     if (open !== null && open.side !== side) close();
-    if (open === null) open = { state: at, tick: state.tick, side, pitches: [], faceTicks: 0 };
+    if (open === null) open = { state: at, tick: state.tick, side, pitches: [], faceTicks: 0, headTicks: 0 };
     open.pitches.push((Math.asin(Math.min(1, Math.max(-1, ahead[1]))) * 180) / Math.PI);
     const solids = [...still, ...movingOf(world, state).flatMap((m) => m.moving.shapes.filter((s) => s.solid).map((s) => s.shape))];
     if (nearFace(world, state, solids, n.wayLookSolidMostShare01)) open.faceTicks += 1;
+    if (onCarvedHead(world, state, heads)) open.headTicks += 1;
   };
   return { see, looks, states };
 }
@@ -309,6 +340,25 @@ export function wayFaults(world: World, watch: { looks: readonly WayLook[]; stat
  * a look itself is counted from: half the least look (performer.build.wayLookSeconds). Shorter than that the face
  * is in his view only as his head turns away from it.
  */
+/**
+ * What is wrong with his look at a carved head on the causeway (the lead's note n2340, point 5), in words. Nothing
+ * where, among his looks begun in the states of the unit `causeway`, one keeps the middle of his view on a carved
+ * head that stands upright beside the way for as long as the shortest look beside the way lasts (the low end of
+ * performer.build.wayLookSeconds), as he walks: long enough to read as a look and not as a glance.
+ */
+export function headLookFaults(world: World, watch: { looks: readonly WayLook[] }): string[] {
+  const n = buildOf(world);
+  const looks = watch.looks.filter((look) => look.state.startsWith('causeway.'));
+  const most = Math.max(0, ...looks.map((look) => look.headTicks)) * world.tickSeconds;
+  return most >= n.wayLookSeconds[0] ? [] : [`no look of his on the causeway rests on a carved head as he passes it: ${most.toFixed(2)} s at the most, of ${looks.length} looks`];
+}
+
+/** His looks on the causeway that rest on a carved head as long as `headLookFaults` asks. */
+export function headLooks(world: World, watch: { looks: readonly WayLook[] }): WayLook[] {
+  const n = buildOf(world);
+  return watch.looks.filter((look) => look.state.startsWith('causeway.') && look.headTicks * world.tickSeconds >= n.wayLookSeconds[0]);
+}
+
 export function waySpanFaults(world: World, watch: { looks: readonly WayLook[]; states: readonly string[] }, state: string, tick: number): string[] {
   const n = buildOf(world);
   const before = watch.states[watch.states.indexOf(state) - 1];
