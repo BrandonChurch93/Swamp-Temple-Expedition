@@ -492,6 +492,33 @@
   "moss01": 0.35,
   "mossScaleM": 0.6,
   "wetLow01": 0.6,
-  "wetOverM": 1.2
+  "wetOverM": 1.2,
+  "lying": {
+   "Thick root across the altar front": {
+    "strands": [
+     [
+      0.95,
+      1.0
+     ],
+     [
+      0.45,
+      0.55
+     ],
+     [
+      0.4,
+      0.8
+     ]
+    ],
+    "humpFrom01": 0.2,
+    "humpTo01": 0.9,
+    "weaves": 1.5,
+    "end01": 0.5,
+    "gnarl01": 0.2,
+    "gnarlScaleM": 0.3,
+    "stepM": 0.06,
+    "sides": 12
+   }
+  },
+  "lyingNote": "A root of the tree that lies along a box of the layout, under the box's own name (the thick root across the altar front, a white stand-in till now): strands side by side along the box, each [its radius as a share of half the box's depth, how high of the box's height it climbs]; the first runs straight along the box's middle, the others weave beside it `weaves` times; all rise in one hump between humpFrom01 and humpTo01 of the length, and thin to end01 at the two ends. The build's own starting numbers, by eye beside S12; nothing here is judged."
  }
 }

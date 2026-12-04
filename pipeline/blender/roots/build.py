@@ -1064,6 +1064,16 @@ def build_tree():
     def heights(lo, hi, step):
         m = max(2, round((hi - lo) / step)); ys = [lerp(lo, hi, i / m) for i in range(m + 1)]; keep = sorted(set(range(0, m + 1, every)) | {m}); return [ys[i] for i in keep]
     facts = {'sides': sides, 'flareRings': loft(f'{UNIT}.{slug(fl["name"])}', heights(f_lo[1], f_hi[1], T['flareStepM']), False), 'trunkRings': loft(f'{UNIT}.{slug(tr["name"])}', heights(t_lo[1], t_hi[1], T['trunkStepM']), True)}
+    for name, K in T.get('lying', {}).items():                                                                  # a root of the tree that lies along its own box of the layout: strands side by side, humped where the shapes say
+        s = solids[name]; lo, hi = box_of(s); sh = shape(f'{UNIT}.{slug(name)}', mat); rl = rng_for('tree:' + name); zc = s['centre'][2]; half = (hi[2] - lo[2]) / 2; L = hi[0] - lo[0]
+        for n, (share, lift) in enumerate(K['strands']):
+            r0 = half * share; m = max(4, round(L / K['stepM'])); off = rl.uniform(0, 1000); ph = rl.uniform(0, 2 * math.pi); pts, radii = [], []
+            for i in range(m + 1):
+                u = i / m; r = r0 * (1 + K['gnarl01'] * noise.noise(Vector((off, u * L / K['gnarlScaleM'], 1.1)))) * lerp(K['end01'], 1.0, math.sin(math.pi * u) ** 0.5)
+                hump = 0.5 - 0.5 * math.cos(2 * math.pi * min(1.0, max(0.0, (u - K['humpFrom01']) / (K['humpTo01'] - K['humpFrom01']))))
+                pts.append([lerp(lo[0] + r, hi[0] - r, u), lo[1] + r + (hi[1] - lo[1] - 2 * r) * lift * hump, zc + (half - r0) * math.sin(ph + 2 * math.pi * K['weaves'] * u) * (1 if n else 0)]); radii.append(min(r, half))
+            tube(sh, pts, radii, max(6, round(K['sides'] * TIER.get('treeSides01', 1))), T['tileM'], both=True, tone=False)
+        facts['lying'] = facts.get('lying', 0) + len(K['strands'])
     return facts
 
 def build_vault_roots():
