@@ -49,6 +49,17 @@ describe('the format of a folder\'s list of parts', () => {
     expect(faults.join('\n')).toMatch(/part 1 \(a\.floor\): its state "done" is not a state of the kit/);
   });
 
+  // Addendum 014, rule 6: a mark stands beside a row's state and is no state; a row that carries one does not fail for it.
+  it('takes the mark of the stop\'s frames beside any state, counts the row in its state, and takes neither mark as a state', () => {
+    const mark = settings.marks[0];
+    expect(faultsOfFile({ unit: sceneUnit, parts: [row(sceneUnit, 'a.floor', { mark }), row(sceneUnit, 'a.wall', { mark: null })] })).toEqual([]);
+    const got = gather({ [sceneUnit]: [row(sceneUnit, 'a.floor', { mark }), row(sceneUnit, 'a.wall')] });
+    expect(got.faults).toEqual([]);
+    expect(got.register.units[sceneUnit].parts.map((part) => [part.state, part.mark])).toEqual([[standIn, mark], [standIn, null]]);
+    expect(got.register.counts).toEqual({ [standIn]: 2, [built]: 0, [fallback]: 0, [settings.endedMark]: 0 });
+    for (const word of [mark, settings.endedMark]) expect(faultsOfFile({ unit: sceneUnit, parts: [row(sceneUnit, 'a.floor', { state: word })] }).join('\n')).toMatch(/is not a state of the kit/);
+  });
+
   it('does not let a row read as built over a part that is a stand-in or staging in code (addendum 005, rules 54 and 55)', () => {
     for (const by of [plain, staging]) {
       const faults = faultsOfFile({ unit: sceneUnit, parts: [row(sceneUnit, 'a.floor', { state: built, madeOf: { by, files: [drawOf(sceneUnit)] } })] });
