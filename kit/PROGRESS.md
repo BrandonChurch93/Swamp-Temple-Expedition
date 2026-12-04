@@ -679,7 +679,7 @@ Every agent goes here when it starts (AGENTS.md, Working rules). Each works on a
 | Agent | Started | Limit | Branch | Work | State |
 | --- | --- | --- | --- | --- | --- |
 | `engine_builder` | Dec 2, 2026, 6:08 PM MT | 2:30 AM MT, Dec 4 | `agent/core` | Notes n2160, n2190, n2205: the views' states as keys; the lantern's place in a still | working; `6691a3a` in batch 18; `dc90b21b`: run to 1:51 AM MT |
-| `walk_builder` | Dec 2, 2026, 9:07 PM MT | 2:40 AM MT, Dec 4 | `agent/walk` | Addendum 013: no list is made with `put`; addendum 009's escape work read | report in, waits for a note; `e0b32cc9` green, in batch 19 |
+| `walk_builder` | Dec 2, 2026, 9:07 PM MT | 3:36 AM MT, Dec 4 | `agent/walk` | Note n2250: the plan for the hull's lift at E15; what the take hash is taken over | working; `e0b32cc9` green, in batch 19 |
 | `tools_builder` | Dec 2, 2026, 6:08 PM MT | 3:18 AM MT, Dec 4 | `agent/tools` | Notes n2230, n2240, n2245: batch 19 on `agent/tools-batch19`; its run by 1:55 AM MT | working; batch 18 green; the gate: 18 of 19 |
 | `sound_builder` | Dec 2, 2026, 11:54 PM MT | none | `agent/sound` | The one buyer of sound: row 1's 60 takes are bought | stopped: no call of any kind, none open; `73b0ca1` on `main` |
 | `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | 2:56 AM MT, Dec 4 | `agent/scenes-near` | Note n2200: the boardwalk's built things onto the page; then the far trunk rows, a trial | working; `486891cb` in batch 19; `agent/scenes-near-page` `556ee709`: four running |
@@ -1404,6 +1404,7 @@ none
 - Dec 4, 2026, 1:34 AM MT: `agent/hands` `cfcf7445` is red by a test of its own (MEASURED by `hands_builder`): not taken; a mended head with its four follows, about 2:25 AM MT (STATED).
 - Dec 4, 2026, 1:34 AM MT: the manager ruled (1:31 AM MT): the causeway's kerbs stay as laid, the walk is right; `roots.test` keeps the layout's camera; addendum 016 by day. Its newest still and record land under `out/`.
 - Dec 4, 2026, 1:34 AM MT: status s2130 goes with thirty-seven pictures; eighteen more came after its list was closed and go with the next (Decisions).
+- Dec 4, 2026, 1:36 AM MT: note n2250: `walk_builder` plans the hull's lift at E15 (addendum 009, rule 8), builds none of it, and reads what the take hash is taken over; its limit is 3:36 AM MT.
 
 ## From planning (Dec 1, 2026)
 
