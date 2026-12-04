@@ -6,8 +6,8 @@
   "material": [
     "alligator-hide"
   ],
-  "bytes": 1219568,
-  "sha256": "5a99b619acfc48747029a9fed2ef6efb95399b05c21735fd80e96f1aec94cee7",
+  "bytes": 1283492,
+  "sha256": "639dc1491a9e340285a6a42e88d1f84533bd86e01186228e2365c9c81389ef56",
   "bones": [
     "head",
     "trunk-1",
@@ -261,12 +261,12 @@
   ],
   "restSpanM": {
     "low": [
-      -1.179,
+      -1.22386,
       -0.35544,
       -1.9
     ],
     "high": [
-      1.179,
+      1.22386,
       0.25824,
       1.9
     ]
@@ -278,10 +278,10 @@
     "by": [
       {
         "material": "alligator-hide",
-        "toneFrom": 0.06,
-        "toneTo": 2.7,
+        "toneFrom": 0.0531,
+        "toneTo": 5.2774,
         "wetMost": 0.8,
-        "mossShare": 0.0136
+        "mossShare": 0.0134
       }
     ]
   }

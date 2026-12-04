@@ -4,8 +4,13 @@
 // the words of the first thing are messages.readDistanceM from his eyes, and the page is read back as a picture.
 // The letters are read as a pair: the same page, in the same session at the same tick, is then told to leave the
 // floating words out (`setWords(false)`, the engine's call for capture) and is read back once more, and a pixel is
-// of the words where the two pictures differ. So the reading holds on grey stand-ins and under a look alike: what
-// the world's own colours are, and what a look does to a session's picture, is in both pictures and falls out.
+// of the words where the two pictures differ (./lines.mjs, held by ./lines.test.mjs). So the reading holds on grey
+// stand-ins and under a look alike: what the world's own colours are, and what a look does to a session's
+// picture, is in both pictures and falls out.
+// Before each of the two pictures the page's own word is waited for that no file of a built model is on its way
+// (info().scene.modelsDrawn.loading): a session's frames, unlike a still, are drawn without waiting for them, and a
+// model that came between the two pictures would be read as words. Waited for is that word and the session's next
+// frames, never a time.
 // One session serves both pictures (the lead's word of Dec 3, 2026, 6:10 PM MT): the walk is walked once.
 // Held of the picture drawn here: both pictures are of the same tick with the same eyes; the letters of every
 // start message that shows stand in it, each line in rows of its own, and brighter than the ground they float
@@ -26,12 +31,12 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { launchBrowser, openPage } from '../../tools/lib/browser.mjs';
 import { writeOut } from '../../tools/lib/capture.mjs';
 import { readConfig, rootPath } from '../../tools/lib/config.mjs';
-import { decodePng } from '../../tools/lib/png.mjs';
 import { serveDist } from '../../tools/lib/serve.mjs';
 import { handHeld } from '../../src/capture/hand-rest.ts';
 import { MAIN_HAND_SIDE, OTHER_HAND_SIDE } from '../../src/capture/hand-side.ts';
 import { HANDS, HAND_NAMES } from '../../src/hands/numbers.ts';
 import { glideTicks } from './glide.mjs';
+import { linesOf } from './lines.mjs';
 
 const config = readConfig();
 const dir = rootPath('out', 'work', 'test-hands-emulator', 'dist');
@@ -48,8 +53,9 @@ const TEST_MS = 600000;
 const AS_BRIGHT = 0.02;
 /**
  * How far an edge of a line of the kept still may stand from the same line drawn here, in pixels: the file's own
- * bound. On a dark ground the rim of a letter is read a pixel or two wider than on a light one (MEASURED: 2 px
- * between the grey stand-ins and the look of batch 12); a still drawn from another place is tens of pixels off.
+ * bound. A look leaves a faint edge a pixel wide around a letter (MEASURED on Dec 4, 2026, with every differing
+ * pixel read as of the words: 1 px between the kept pair, the grey stand-ins under batch 19's look, and
+ * scenes_near's dock before a lit haze); a still drawn from another place is tens of pixels off.
  */
 const AS_PLACED_PX = 4;
 let server;
@@ -68,50 +74,6 @@ afterAll(async () => {
   await launched?.browser.close().catch(() => undefined);
   await server?.close();
 }, TEST_MS);
-
-/** How bright a pixel is, from 0 to 1: the relative luminance of sRGB. */
-const bright = (r, g, b) => {
-  const lin = (v) => { const x = v / 255; return x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; };
-  return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
-};
-const middle = (list) => [...list].sort((a, b) => a - b)[Math.floor(list.length / 2)];
-
-/**
- * The lines of letters in a picture, read against the same tick drawn without the floating words. The words are
- * drawn light with a dark rim. A pixel of the words, rim and all, is one that differs from the same pixel of the
- * picture without them, either way, by more than a quarter of the most any pixel differs. Each run of rows that
- * hold pixels of the words is a line. A pixel of a letter's face is one of the words that is lighter than without
- * them (a line with none has letters of brightness 0, which no ground is under); the line's ground is every other
- * pixel of the box its words fill: the rims, and what shows between the letters.
- */
-function linesOf(png, groundPng) {
-  const got = decodePng(png);
-  const bare = decodePng(groundPng);
-  const { width, height, channels, data } = got;
-  expect([bare.width, bare.height, bare.channels], 'the picture without the words is as large').toEqual([width, height, channels]);
-  const px = (from, x, y) => { const p = (y * width + x) * channels; return [from.data[p], from.data[p + 1], from.data[p + 2]]; };
-  const gain = (x, y) => { const [a, b] = [px(got, x, y), px(bare, x, y)]; return Math.max(a[0] - b[0], a[1] - b[1], a[2] - b[2]); };
-  const differs = (x, y) => { const [a, b] = [px(got, x, y), px(bare, x, y)]; return Math.max(Math.abs(a[0] - b[0]), Math.abs(a[1] - b[1]), Math.abs(a[2] - b[2])); };
-  let [most, mostEitherWay] = [0, 0];
-  for (let y = 0; y < height; y += 1) for (let x = 0; x < width; x += 1) { most = Math.max(most, gain(x, y)); mostEitherWay = Math.max(mostEitherWay, differs(x, y)); }
-  const ofWords = (x, y) => differs(x, y) > mostEitherWay / 4;
-  const rows = [];
-  for (let y = 0; y < height; y += 1) { let any = false; for (let x = 0; x < width && !any; x += 1) any = ofWords(x, y); rows.push(any); }
-  const lines = [];
-  for (let y = 0; y < height; y += 1) {
-    if (!rows[y] || (y > 0 && rows[y - 1])) continue;
-    let to = y;
-    while (to + 1 < height && rows[to + 1]) to += 1;
-    let [from, till] = [width, -1];
-    for (let row = y; row <= to; row += 1) for (let x = 0; x < width; x += 1) if (ofWords(x, row)) { from = Math.min(from, x); till = Math.max(till, x); }
-    // The faces of this line's letters are its pixels of the words that are lighter than without them; every other
-    // pixel of the box is its ground: the rims, and what shows between the letters.
-    const [letters, ground] = [[], []];
-    for (let row = y; row <= to; row += 1) for (let x = from; x <= till; x += 1) (ofWords(x, row) && gain(x, row) > 0 ? letters : ground).push(bright(...px(got, x, row)));
-    lines.push({ fromRow: y, toRow: to, fromColumn: from, toColumn: till, lettersBrightness: letters.length > 0 ? middle(letters) : 0, groundBrightness: middle(ground) });
-  }
-  return { width, height, lightest: most, lines };
-}
 
 describe('the pick-up messages in the headset emulator\'s view', () => {
   it('stand in the picture of a session, each start message in rows of its own and brighter than its ground, and the stills kept beside this test are that picture', async () => {
@@ -144,6 +106,12 @@ describe('the pick-up messages in the headset emulator\'s view', () => {
       const seen = async () => {
         const from = (await info()).world.device.frames;
         await page.waitForFunction((count) => window.showcase.info().world.device.frames >= count + 2, from);
+      };
+      // The page's word that every built model of the picture is there (or has failed, and is named as left out),
+      // and then the session's next frames, which draw it: asked of the page, never slept for.
+      const whole = async () => {
+        await page.waitForFunction(() => { const models = window.showcase.info().scene?.modelsDrawn; return !models || models.loading === 0; });
+        await seen();
       };
 
       // A walker of the config's eye height enters the session, the controllers before him.
@@ -186,7 +154,7 @@ describe('the pick-up messages in the headset emulator\'s view', () => {
 
       // The page as the session draws it, read back: the floating words are drawn.
       where = 'the picture with the words';
-      await seen();
+      await whole();
       const first = await info();
       expect(first.words.drawn, 'the floating words are drawn in the first picture').toBe(true);
       const png = await page.screenshot({ type: 'png' });
@@ -196,7 +164,7 @@ describe('the pick-up messages in the headset emulator\'s view', () => {
       // more when the session has drawn its next frames: the ground alone.
       where = 'the picture without the words';
       expect(await page.evaluate(() => window.showcase.setWords(false))).toEqual({ words: false });
-      await seen();
+      await whole();
       const second = await info();
       expect(second.words.drawn, 'the floating words are not drawn in the second picture').toBe(false);
       const ground = await page.screenshot({ type: 'png' });
@@ -233,7 +201,7 @@ describe('the pick-up messages in the headset emulator\'s view', () => {
 
     const drawn = linesOf(withWords.png, without.png);
     expect(drawn.lightest, 'letters in the picture').toBeGreaterThan(0);
-    expect(drawn.lines.length, 'each start message in rows of its own').toBe(showing.length);
+    expect(drawn.lines.length, 'each start message in rows of its own (a run of rows more is a place where the two pictures differ and no words are)').toBe(showing.length);
     for (const line of drawn.lines) expect(line.lettersBrightness, `the letters of rows ${line.fromRow} to ${line.toRow}`).toBeGreaterThan(line.groundBrightness);
 
     // The stills kept beside this test are that picture.
