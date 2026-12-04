@@ -10,7 +10,8 @@ import { describe, expect, it } from 'vitest';
 import { readRawConfig } from '../../src/core/config-facts.ts';
 import type { SampleContext } from '../../src/core/renderer.ts';
 import { configPaths } from '../../src/world/config-paths.ts';
-import { areaAt, areasOf, carriedLightOf, carriedPlaceOf, makeLook, sheetsOfThePage, unitTablesOf } from '../../src/world/index.ts';
+import { areaAt, areasOf, carriedLightOf, carriedPlaceOf, makeLook, sheetsOfThePage, unitTablesOf, wakesOf } from '../../src/world/index.ts';
+import { headingOf } from '../../src/walk/geometry.ts';
 import { readLook } from '../../src/world/look.ts';
 import { ALONG_ATTRIBUTE, FIELD_ATTRIBUTE, TINT_ATTRIBUTE, TONE_ATTRIBUTE, fieldOf, grainFrom, lichenLift, softPlacesOf, surfaceMaterial, surfaceNames, tintOf, toneOf, wetRoughness } from '../../src/world/surfaces.ts';
 
@@ -613,5 +614,35 @@ describe('the tint and the field of a built shape', () => {
     expect(fieldOf(first, second, 4, 1)).toEqual(fieldOf(first, second, 1, 1));
     expect(fieldOf(first, second, -1, 1)).toEqual(first);
     expect(fieldOf(first, second, 1, 0)).toEqual(first);
+  });
+});
+
+// The marks on the water (the drawing contract's `marks`, laid into the tick's picture as `waterMarks`): the look
+// draws a wake of each that moves (the lead's notes n2410 and n2450 of Dec 4, 2026).
+describe('the wakes the look reads from a picture', () => {
+  const mark = (more: Record<string, unknown>) => ({ part: 'a.part', unit: 'a-unit', at: [1, -1.2, 5] as [number, number, number], bornTick: 0, strength: 0.75, ...more });
+
+  it('takes each mark that moves, heading as the walk reads a turn, and none that lies still', () => {
+    // A thing that goes from (1, 5) toward (-4, -2) in plan: its turn as the walk's own reader names it.
+    const turn = headingOf(-5, -7);
+    const wakes = wakesOf([mark({ headingDeg: turn, speedMps: 0.9 }), mark({}), mark({ headingDeg: 30 }), mark({ headingDeg: 30, speedMps: 0 })]);
+    expect(wakes).toHaveLength(1);
+    expect(wakes[0].x).toBe(1);
+    expect(wakes[0].z).toBe(5);
+    expect(wakes[0].speedMps).toBe(0.9);
+    expect(wakes[0].strong01).toBe(0.75);
+    const length = Math.hypot(5, 7);
+    expect(wakes[0].heading[0]).toBeCloseTo(-5 / length, 9);
+    expect(wakes[0].heading[1]).toBeCloseTo(-7 / length, 9);
+    // 0 degrees looks down -z, and a quarter turn to the left looks down -x.
+    expect(wakesOf([mark({ headingDeg: 0, speedMps: 1 })])[0].heading[1]).toBeCloseTo(-1, 9);
+    expect(wakesOf([mark({ headingDeg: 90, speedMps: 1 })])[0].heading[0]).toBeCloseTo(-1, 9);
+  });
+
+  it('has none where the picture carries no marks, and the page hands them to the water at every picture', () => {
+    expect(wakesOf(undefined)).toEqual([]);
+    expect(wakesOf([])).toEqual([]);
+    const source = readFileSync(resolve(dirname(fileURLToPath(import.meta.url)), '..', '..', 'src/world/index.ts'), 'utf8');
+    expect(source).toContain('outside.setWakes(wakesOf(picture.waterMarks));');
   });
 });
