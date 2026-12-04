@@ -103,7 +103,12 @@ describe('the sound list against the state table', () => {
     const under = table.beds.find((b) => b.cue === cue('Under the water'))!;
     expect(acts.get(under.starts)!.verb).toBe('duck');
     expect(under.ends.length).toBeGreaterThan(0);
-    for (const e of under.ends) expect(acts.get(e)!.cues).toContain(cue('Head comes up'));
+    for (const e of under.ends) expect(acts.get(e)!.head).toBe('up');
+    // The two cues of the head are on no act of the room: the walk gives them itself, at every water and in every state (./steps.ts).
+    for (const name of ['Head goes under', 'Head comes up']) {
+      expect(allActs(table).filter((r) => (r.cues ?? []).includes(cue(name))), name).toEqual([]);
+      expect(table.free.filter((f) => f.cues.includes(cue(name))).map((f) => f.holds), name).toEqual(['every state']);
+    }
     // One bed runs to the end of the walk: it starts at the act that leads to the last state.
     const last = table.beds.filter((b) => b.ends.length === 0);
     expect(last.map((b) => acts.get(b.starts)!.to)).toEqual([table.last]);
@@ -194,7 +199,7 @@ describe('the rows the cue check asked for', () => {
     const right = allActs(table).filter((r) => r.turn === 'right');
     const first = right.find((r) => !right.some((x) => x.to === r.from) && (r.cues ?? []).includes(cue('Ring pulled under water')))!;
     expect(first).toBeDefined();
-    const rise = allActs(table).find((r) => r.from === first.to && (r.cues ?? []).includes(cue('Head comes up')))!;
+    const rise = allActs(table).find((r) => r.from === first.to && r.head === 'up')!;
     expect(rise).toBeDefined();
     const second = right.find((r) => r.from === rise.to)!;
     expect(second).toBeDefined();

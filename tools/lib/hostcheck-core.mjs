@@ -138,3 +138,15 @@ export function hostcheckEnd({ site, live, delivery = false }) {
   if (!delivery && live.result !== PASS) words.push('that result is recorded and does not pass: the one that counts is measured at delivery (npm run hostcheck -- --delivery)');
   return { green, text: `${green ? 'green' : 'NOT green'}: ${words.join('; ')}` };
 }
+
+/**
+ * The build the check runs. With no mode it is `npm run build`, as the live address is built. With a mode
+ * (`npm run hostcheck -- --mode <name>`) the name is handed on to the build, as the working address is built:
+ * `npm run build -- --mode <name>`. A `--mode` with no name, or one that the build would read as another
+ * flag, is refused: the check never builds another site than the one that was asked for.
+ */
+export function buildCall(mode) {
+  if (mode === undefined || mode === false) return { mode: null, args: ['run', 'build'], text: 'npm run build' };
+  if (typeof mode !== 'string' || !/^[a-z0-9][a-z0-9-]*$/i.test(mode)) throw new Error('--mode names no mode of the build: write it as --mode <name>');
+  return { mode, args: ['run', 'build', '--', '--mode', mode], text: `npm run build -- --mode ${mode}` };
+}

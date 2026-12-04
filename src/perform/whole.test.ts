@@ -24,7 +24,7 @@ import { buildOf } from './numbers.ts';
 import { clearOf } from './performer.ts';
 import { skinRowsOf, worldOf } from './perform-node.ts';
 import { perform, type Performed } from './take.ts';
-import { framed, inFrame, passFaults, passWatch, viewWatch, wayFaults, wayWatch } from './view.ts';
+import { asideSpanFaults, carryFaults, carryWatch, framed, headLookFaults, headLooks, inFrame, passFaults, passWatch, viewWatch, wayFaults, waySpanFaults, wayWatch } from './view.ts';
 import { owedLater, stopNearM, type LaterRow } from './whole.ts';
 
 const root = resolve(import.meta.dirname, '..', '..');
@@ -41,6 +41,8 @@ const body = bodyWatch(world);
 const cuts = passWatch(world);
 /** His looks beside the way as he walks: the runs of ticks his head is turned off the way his feet go. */
 const ways = wayWatch(world);
+/** The thing he carries in both hands: the spans of ticks he carries it, and the ticks at which the middle of his view lies on its face. */
+const carry = carryWatch(world);
 let run: Performed;
 /**
  * No limit by the clock on the wall for a play of the take (the lead's note of Dec 3, 2026, 11:18 AM MT: a red by time
@@ -132,7 +134,7 @@ beforeAll(() => {
   const atGap = shutRows(world).follows;
   const carried = boarding(world.sources, world.table).carried;
   run = perform(world, n.wholeTake, world.sources.config.seed, (was, inputs, state) => {
-    watch.see(was, inputs, state); view.see(was, inputs, state); touch.see(was, inputs, state); skin.see(was, inputs, state); body.see(was, inputs, state); cuts.see(was, inputs, state); ways.see(was, inputs, state);
+    watch.see(was, inputs, state); view.see(was, inputs, state); touch.see(was, inputs, state); skin.see(was, inputs, state); body.see(was, inputs, state); cuts.see(was, inputs, state); ways.see(was, inputs, state); carry.see(was, inputs, state);
     if (!rideIn.over) {
       if (rideIn.first === '') rideIn.first = was.walker.table.at;
       const under = (at: typeof state) => movingOf(world, at).flatMap((m) => m.moving.floors).find((f) => inside(f.shape, at.walker.feet[0], at.walker.feet[2]))?.shape.centre;
@@ -338,6 +340,121 @@ describe('the first whole take', () => {
     expect(faults.some((line) => line.includes('the water to his left'))).toBe(true);
     expect(faults.some((line) => line.includes('the water to his right'))).toBe(true);
     expect(faults.some((line) => line.includes('up at a trunk'))).toBe(true);
+  }, NO_CLOCK);
+
+  it('holds no look beside the way on a near plain face, along the whole span of the look, on the walk up to the first vines he cuts (the lead\'s note n2340, point 4): where one comes into his view the look ends early or he turns to the next thing', () => {
+    for (const look of ways.looks.filter((l) => l.tick < cuts.passes[0].tick)) console.info(`the whole take: the look beside the way from tick ${look.tick} (${look.ticks} ticks, to his ${look.side}): a near plain face in his view at ${look.faceTicks} of its ticks.`);
+    expect(waySpanFaults(world, ways, cuts.passes[0].state, cuts.passes[0].tick)).toEqual([]);
+  });
+
+  it('a broken copy fails: where he takes no face beside the way for near and plain (performer.build.wayLookSolidMostShare01 at 1), a look that has one in his view is named, judged by the number of the config', () => {
+    class Enough extends Error {}
+    const config = world.sources.config as unknown as { performer: { build: Record<string, unknown> } };
+    const copy = { ...world, sources: { ...world.sources, config: { ...config, performer: { ...config.performer, build: { ...config.performer.build, wayLookSolidMostShare01: 1 } } } } } as unknown as typeof world;
+    // He walks by the copy; the watch judges by the world as it is.
+    const [passes, watch] = [passWatch(copy), wayWatch(world)];
+    try {
+      perform(copy, n.wholeTake, world.sources.config.seed, (was, inputs, state) => {
+        passes.see(was, inputs, state);
+        watch.see(was, inputs, state);
+        if (passes.passes.length > 0) throw new Enough();
+      });
+    } catch (e) {
+      if (!(e instanceof Enough)) throw e;
+    }
+    const faults = waySpanFaults(world, watch, passes.passes[0].state, passes.passes[0].tick);
+    expect(faults.some((line) => line.includes('has a near plain face in his view for'))).toBe(true);
+  }, NO_CLOCK);
+
+  it('holds no look aside on a near plain face that comes into it, over the whole take (the lead\'s note n2370, point 3): each look he began on the way at a trunk, at the water or at a carved head, by his own record, judged tick by tick from the world and the turn of his head', () => {
+    const log = run.performer.wayLooks?.log ?? [];
+    const aside = log.filter((one) => one.kind !== 'footing');
+    for (const one of aside) {
+      const runs = ways.looks.filter((look) => look.tick <= one.until && look.tick + look.ticks > one.tick);
+      console.info(`the whole take: the look aside at the ${one.kind}, ticks ${one.tick} to ${one.until}: ${runs.map((look) => `his head turned to his ${look.side} for ${look.ticks} ticks from tick ${look.tick} in \`${look.state}\`, a face come into his view at ${new Set(Object.values(look.came).flat()).size} of them`).join('; ') || 'no run of the watch (his head was not turned as long as half the shortest look)'}.`);
+    }
+    for (const kind of ['trunk', 'water', 'head']) expect(aside.some((one) => one.kind === kind)).toBe(true);
+    expect(asideSpanFaults(world, ways, log)).toEqual([]);
+  });
+
+  it('a broken copy fails: where he does not know of the solid that cuts a look of the take short (the first that comes into a look aside of his), he holds that look to its end and the look is named, judged by the world as it is', () => {
+    class Enough extends Error {}
+    // The first near plain face that comes into a look aside of the take as it is: there he ends the look early.
+    const log = run.performer.wayLooks?.log ?? [];
+    const cut = log.filter((one) => one.kind !== 'footing').flatMap((one) => ways.looks.filter((look) => look.tick <= one.until && look.tick + look.ticks > one.tick).flatMap((look) => Object.keys(look.came).map((id) => ({ id, one }))))[0];
+    expect(cut).toBeDefined();
+    const copy = { ...world, ground: { ...world.ground, solids: world.ground.solids.filter((solid) => solid.id !== cut.id) } } as unknown as typeof world;
+    // He walks by the copy; the watch judges by the world as it is.
+    const watch = wayWatch(world);
+    let his: Performed['performer'] | null = null;
+    try {
+      perform(copy, n.wholeTake, world.sources.config.seed, (was, inputs, state) => {
+        watch.see(was, inputs, state);
+        if (state.tick > cut.one.until + 2 * Math.round(n.wayLookSeconds[1] / world.tickSeconds)) throw new Enough();
+      }, (performer) => { his = performer; });
+    } catch (e) {
+      if (!(e instanceof Enough)) throw e;
+    }
+    const faults = asideSpanFaults(world, watch, (his as Performed['performer'] | null)?.wayLooks?.log ?? []);
+    console.info(`the whole take, broken: ${faults.join('; ')}`);
+    expect(faults.some((line) => line.includes('has a near plain face come into his view for') && line.includes(cut.id))).toBe(true);
+  }, NO_CLOCK);
+
+  it('looks at a carved head as he passes it on the causeway (the lead\'s note n2340, point 5): one look of his there keeps the middle of his view on a head that stands upright beside the way for as long as the shortest look beside the way lasts', () => {
+    for (const look of headLooks(world, ways)) console.info(`the whole take: the look at a carved head from tick ${look.tick} (${look.ticks} ticks, to his ${look.side}, in \`${look.state}\`): the middle of his view on the head at ${look.headTicks} of its ticks.`);
+    expect(headLookFaults(world, ways)).toEqual([]);
+    expect(headLooks(world, ways).length).toBe(1);
+  });
+
+  it('a broken copy fails: where he knows of no carved head beside the causeway (a layout whose heads there are of another kind), no look of his is named as resting on one', () => {
+    class Enough extends Error {}
+    const layout = structuredClone(world.sources.layout) as unknown as { areas: { unit?: string; solids?: { kind?: string }[] }[] };
+    for (const area of layout.areas) if (area.unit === 'causeway') for (const solid of area.solids ?? []) if (solid.kind === 'statue') solid.kind = 'stone';
+    const copy = { ...world, sources: { ...world.sources, layout } } as unknown as typeof world;
+    // He walks by the copy; the watch judges by the world as it is.
+    const watch = wayWatch(world);
+    try {
+      perform(copy, n.wholeTake, world.sources.config.seed, (was, inputs, state) => {
+        watch.see(was, inputs, state);
+        if (state.walker.table.at.startsWith('gate.')) throw new Enough();
+      });
+    } catch (e) {
+      if (!(e instanceof Enough)) throw e;
+    }
+    expect(watch.looks.some((look) => look.state.startsWith('causeway.'))).toBe(true);
+    expect(headLookFaults(world, watch).some((line) => line.includes('rests on a carved head as he passes it'))).toBe(true);
+  }, NO_CLOCK);
+
+  it('looks down at nothing beside or below him while both of his hands carry one thing, and looks once at that thing itself, on the causeway (the lead\'s note n2410, points 1 and 2): no look of his record at the water or at his footing lies in a span he carries it, and at his one look at it the middle of his view lies on its face', () => {
+    const log = run.performer.wayLooks?.log ?? [];
+    for (const span of carry.spans) console.info(`the whole take: both hands carry \`${span.thing}\` from tick ${span.from} to ${span.to}; his looks on the way in that span: ${log.filter((one) => one.tick >= span.from && one.tick <= span.to).map((one) => `${one.kind} ${one.tick} to ${one.until}`).join(', ') || 'none'}.`);
+    const held = log.filter((one) => one.kind === 'held');
+    for (const one of held) console.info(`the whole take: the look at the thing he carries, ticks ${one.tick} to ${one.until}, in \`${carry.states.filter((state) => state.tick <= one.tick).pop()?.at}\`: the middle of his view on its face at ${carry.onFace.filter((tick) => tick >= one.tick && tick <= one.until).length} of its ticks.`);
+    expect(carry.spans.length).toBeGreaterThan(0);
+    expect(carryFaults(world, carry, log)).toEqual([]);
+    expect(held.length).toBe(1);
+    expect(carry.states.filter((state) => state.tick <= held[0].tick).pop()?.at.startsWith('causeway.')).toBe(true);
+    // The looks level and upward stay while he carries it: at a carved head and at a trunk.
+    for (const kind of ['head', 'trunk']) expect(log.some((one) => one.kind === kind && carry.spans.some((span) => one.tick >= span.from && one.tick <= span.to))).toBe(true);
+  });
+
+  it('a broken copy fails: a performer who does not know that both of his hands carry a thing looks down at the water and at his footing while he carries it and never at the thing itself, and each is named, judged by the watch of the world as it is', () => {
+    class Enough extends Error {}
+    const watch = carryWatch(world);
+    let his: Performed['performer'] | null = null;
+    try {
+      perform(world, n.wholeTake, world.sources.config.seed, (was, inputs, state) => {
+        watch.see(was, inputs, state);
+        if (state.walker.table.at.startsWith('gate.')) throw new Enough();
+      }, (performer) => { his = performer; performer.carried = () => null; });
+    } catch (e) {
+      if (!(e instanceof Enough)) throw e;
+    }
+    const faults = carryFaults(world, watch, (his as Performed['performer'] | null)?.wayLooks?.log ?? []);
+    console.info(`the whole take, broken: ${faults.join('; ')}`);
+    expect(faults.some((line) => line.includes('he looks down at the water from tick'))).toBe(true);
+    expect(faults.some((line) => line.includes('he looks down at his footing from tick'))).toBe(true);
+    expect(faults.some((line) => line.includes('his record has 0 looks on the way at'))).toBe(true);
   }, NO_CLOCK);
 
   it('keeps the hands clear of the world: a hand touches a solid only where an act of the table has it touch that thing, and it is inside none', () => {

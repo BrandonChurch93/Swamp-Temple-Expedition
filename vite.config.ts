@@ -154,10 +154,29 @@ function thirdPartyNotices(): Plugin {
   };
 }
 
+/**
+ * The build for the working address (the lead's note n2420 of 7:06 AM MT, Dec 4, 2026): `npm run build -- --mode working`.
+ * The working copy is shown inside the hosting's frame, which gives the mouse over to no page, and the hosting's
+ * check of a publish refuses a script that names the browser's interface for holding it. So this build takes
+ * src/capture/mouse-free.ts in the place of src/capture/mouse-held.ts, the one file that names that interface:
+ * its scripts do not hold the names at all. `npm run build`, the build for the live address, keeps them.
+ */
+export const WORKING_MODE = 'working';
+const MOUSE_HELD = /^\.\/mouse-held\.ts$/;
+
+function mouseOfTheBuild(): Plugin {
+  return {
+    name: 'showcase-mouse',
+    config(_config, { mode }) {
+      return mode === WORKING_MODE ? { resolve: { alias: [{ find: MOUSE_HELD, replacement: resolve(root, 'src/capture/mouse-free.ts') }] } } : undefined;
+    },
+  };
+}
+
 export default defineConfig({
   root,
   base: './',
-  plugins: [showcaseFacts(), showcaseWorld(), thirdPartyNotices()],
+  plugins: [showcaseFacts(), showcaseWorld(), thirdPartyNotices(), mouseOfTheBuild()],
   // What the world loads ships from the public folder (kit/05-ARCHITECTURE.md, Folders): the files of the
   // build's own pipeline, copied into the site as they lie, each at its path under that folder. They are no
   // package's files, so the notices, which list the packages of the bundle, name none of them.

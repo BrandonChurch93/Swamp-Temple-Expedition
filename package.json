@@ -38,6 +38,7 @@
     "pack": "node tools/pack.mjs",
     "keep": "node tools/keep.mjs",
     "probe": "node tools/probe.mjs",
+    "take": "node tools/take.mjs",
     "sound": "node pipeline/sound/sound.mjs"
   },
   "dependencies": {

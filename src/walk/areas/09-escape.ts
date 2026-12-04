@@ -83,14 +83,23 @@ export function escape(b: AreaBuilder): void {
   // The wave, in the order of addendum 009, rule 8: all three come after the one act of boarding, each at its own
   // moment of the boat's way, so the escape's system gives their cues and the walk gives none at the act (`later`).
   const born = b.mechanism('Collapse, sinking and the wave', [board], 'the water turns and carries the boat off from the flight, and one wave is born at the round door and rolls out after it, over the causeway and through the trees');
-  const reaches = b.mechanism('Collapse, sinking and the wave', [board], 'the wave\'s front reaches the temple-side end of the boat: the hull lifts and knocks; the alligators scatter from the wave');
+  const reaches = b.mechanism('Collapse, sinking and the wave', [board], 'the wave\'s front reaches the temple-side end of the boat: the hull lifts and knocks');
   const settles = b.mechanism('Collapse, sinking and the wave', [board], 'the wave has passed the boat: the last bubbles rise as the water settles');
   b.later(born, reaches, settles);
+  // What falls: none of its cues sounds at the tick a run begins. The escape's system gives each at the tick and the place of
+  // its own event, as it gives the wave's three (the lead's ruling of Dec 4, 2026, 5:00 AM MT, on addendum 009, rule 8).
+  // The mark is its own, not the wave's: a cue of the wave is a moment the route waits for, and a block that falls is not.
+  b.atEvents(falls);
   b.mechanism('Flash and set-back', caught, 'the picture flashes; the walker stands at the point of the room furthest toward the way out that he has come into, the idol in the hand; that room\'s water starts again; what he did stays done');
 
   b.message(idol, 'dropped', 'let go outside the round door and down for messages.dropSeconds, above the thing; once more, at reading distance, beyond messages.dropFarM', 'picked up. Under the water of the escape it shows no words and is back in the hand after messages.returnSeconds');
 
   const scatter = b.beat('alligator', 'in the escape two alligators', boat, { point: '18', reading: 'two alligators scatter: the big one and one more; the dark shapes in the wave are logs and wreckage', ruled: true });
+  // What the build does (the lead's ruling of Dec 4, 2026, 3:55 AM MT; addendum 009, rule 9): the two lie at their
+  // rests when he boards, and C05 falls when the wave has come in sight from the boat, at the start of the walk's
+  // timetable (../scatter.ts). Its metre and the two speeds are read here from the config and the layout.
+  const told = b.scatterTold();
+  scatter.then = `both lie at their rests until the wave is in sight from the boat (kit/addenda/009-the-layouts-seventh-pass.md, rule 9). They make off, and the cue falls, when it has come in sight: when the boat has gone ${told.startBoatM} m along its line (walk.build.scatter.startBoatM; src/walk/scatter.ts refuses a start that lies before the first metre at which the wave is in sight). The two keep their timetable in the boat's metres, so a tuned boat speed moves their speeds with it: at units.${told.unit}.build.boatSpeedMps, ${told.boatSpeedMps} m/s, the second animal makes off at ${told.speedsMps[0].toFixed(2)} m/s and the big one at ${told.speedsMps[1].toFixed(2)} m/s`;
   b.small('fireflies', boat);
   // The bats, after the burst: one now and then in the hall of roots and in the log run as the walker runs through them.
   const bats = {
