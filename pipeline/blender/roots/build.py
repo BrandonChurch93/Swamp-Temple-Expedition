@@ -115,6 +115,9 @@ def block(sh, lo, hi, rng, tile=1.0, unseen=(), seen=(), deep=None, of=None, car
         pool = 0.5 + 0.5 * noise.noise(Vector((w[0] / M['poolM'], 3.7, w[2] / M['poolM'])))
         run = 0.5 + 0.5 * noise.noise(Vector((w[0] / M['runM'], w[1] / (M['runM'] * M['runLong']), w[2] / M['runM'] + 13.1)))
         wet = M['floorWet01'] + (pool - 0.5) * M['poolTimes'] if up else low * M['wallLowWet01'] + max(0.0, run - 0.55) * 2 * M['run01']
+        if 'stainM' in M and not up:    # a wall is stained at every height: broad damp patches that run down it, dark, with green in them
+            stain = 0.5 + 0.5 * noise.noise(Vector((w[0] / M['stainM'], w[1] / (M['stainM'] * M['stainLong']), w[2] / M['stainM'] + 47.9)))
+            wet += max(0.0, stain - M['stainFrom01']) * 2 * M['stainWet01']; moss += (1 - edge) * M['stainMoss01'] * max(0.0, 2 * stain - 1.0) * min(1.0, 2 * n)
         return (max(0.0, min(1.0, moss)), max(0.0, min(1.0, wet)), 1.0 - M['shut01'] * edge)
     def along(axis, a):
         if deep is not None and axis == deep[0] and a != deep[0]: return sorted([deep[1] * h[axis], deep[1] * (h[axis] - r), -deep[1] * h[axis]])
