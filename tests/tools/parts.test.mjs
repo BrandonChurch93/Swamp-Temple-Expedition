@@ -2,8 +2,8 @@
 // of `npm run parts`. They run on a made-up repo held in memory; the last ones read the real one.
 import { describe, it, expect } from 'vitest';
 import { readConfig } from '../../tools/lib/config.mjs';
-import { folderOfUnit, gatherParts, headingsOf, partsFileFaults, partsSettings, registerText, standInState, statesOf } from '../../tools/lib/parts-core.mjs';
-import { readParts } from '../../tools/lib/parts-run.mjs';
+import { builtState, folderOfUnit, gatherParts, headingsOf, partsFileFaults, partsSettings, registerText, standInState, statesOf } from '../../tools/lib/parts-core.mjs';
+import { readParts, repoOnDisk, trackedFiles } from '../../tools/lib/parts-run.mjs';
 
 const config = readConfig();
 const settings = partsSettings(config);
@@ -145,6 +145,40 @@ describe('npm run parts: the gathering', () => {
     expect(gather({ [sceneUnit]: [row(sceneUnit, 'a.floor', { madeOf: { by: plain, files: ['src/nowhere.ts'] } })] }).faults.join('\n')).toMatch(/its file is not in the repo: src\/nowhere\.ts/);
   });
 
+  it('fails on a built part whose file lies on the disk and is not tracked by git, and where git gives no answer (addendum 005, rule 56)', () => {
+    const model = 'public/models/head.glb';
+    const head = row(sceneUnit, 'a.head', { state: built, method: 'Hero things', madeOf: { by: settings.scriptMade, files: [drawOf(sceneUnit), model], script: { branch: 'work/blender', commit: '0123abc', path: 'blender/head.py' } } });
+    const made = (rows, tracked) => gatherParts({ settings, repo: { ...repo({ [sceneUnit]: rows }, { [model]: 'a model' }), tracked }, before: null });
+    const good = made([head], () => true);
+    expect(good.faults).toEqual([]);
+    expect(good.register.units[sceneUnit].parts.map((part) => part.id)).toEqual(['a.head']);
+    const loose = made([head], (path) => path !== model);
+    expect(loose.faults).toHaveLength(1);
+    expect(loose.faults[0]).toMatch(new RegExp(`part \\(a\\.head\\): it reads \`${built}\` and its file lies on the disk but is not tracked by git, so it is not on main \\(addendum 005, rule 56\\): public/models/head\\.glb$`));
+    expect(loose.register.units[sceneUnit].parts).toEqual([]);
+    const silent = made([head], () => null);
+    expect(silent.faults).toHaveLength(1);
+    expect(silent.faults[0]).toMatch(/git gave no answer on whether its files are tracked/);
+    expect(silent.register.units[sceneUnit].parts).toEqual([]);
+    // A built part made by code is asked of git as one made by script is; a stand-in is not asked.
+    const coded = row(sceneUnit, 'a.water', { state: built, madeOf: { by: settings.codeMade, files: [drawOf(sceneUnit)], planned: 'kit/03-METHOD.md, The places: the water is made in code' } });
+    expect(made([coded], () => true).faults).toEqual([]);
+    expect(made([coded], () => false).faults.join('\n')).toMatch(/part \(a\.water\): .* is not tracked by git/);
+    expect(made([row(sceneUnit, 'a.floor')], () => false).faults).toEqual([]);
+    expect(builtState(settings)).toBe(built);
+  });
+
+  it('asks git itself which files it tracks, and gives no answer where git gives none', () => {
+    expect([...trackedFiles(() => ({ status: 0, stdout: 'a/b.glb\0c d.png\0' }))]).toEqual(['a/b.glb', 'c d.png']);
+    expect(trackedFiles(() => ({ status: 128, stdout: '' }))).toBeNull();
+    expect(trackedFiles(() => { throw new Error('no git'); })).toBeNull();
+    const calls = [];
+    const disk = repoOnDisk({ tracked: () => { calls.push(1); return new Set(['a/b.glb']); } });
+    expect([disk.tracked('a/b.glb'), disk.tracked('a/other.glb')]).toEqual([true, false]);
+    expect(calls).toHaveLength(1);
+    expect(repoOnDisk({ tracked: () => null }).tracked('a/b.glb')).toBeNull();
+  });
+
   it('fails on a list in a folder that is the folder of no unit', () => {
     const stray = `${settings.folders.scenes}/attic/${settings.file}`;
     expect(gather({ [sceneUnit]: [row(sceneUnit, 'a.floor')] }, { [stray]: listOf('attic', [row(sceneUnit, 'x.y')]) }).faults).toEqual([`${stray} lies in a folder that is the folder of no unit of the config`]);
@@ -181,6 +215,14 @@ describe('the lists of the repo as it stands', () => {
 
   it('have no fault: every folder that is there has a list in the format', () => {
     expect(got.faults).toEqual([]);
+  });
+
+  it('rest, for every built part, on files that git tracks (addendum 005, rule 56)', () => {
+    const tracked = trackedFiles();
+    expect(tracked).not.toBeNull();
+    expect(tracked.has(settings.register)).toBe(true);
+    const rows = Object.values(got.register.units).flatMap((body) => body.parts).filter((part) => part.state === built);
+    expect(rows.flatMap((part) => part.files.map((file) => file.path)).filter((path) => !tracked.has(path))).toEqual([]);
   });
 
   it('give a register with every unit of the config, in the config\'s order', () => {

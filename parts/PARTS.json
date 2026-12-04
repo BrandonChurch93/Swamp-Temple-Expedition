@@ -25,8 +25,8 @@
     "fallback": "for a part in state `fallback`: which named fallback of the kit was taken, and where it is logged; else null"
   },
   "counts": {
-    "stand-in": 290,
-    "built": 0,
+    "stand-in": 285,
+    "built": 5,
     "fallback": 0
   },
   "waiting": [],
@@ -3174,7 +3174,7 @@
           "name": "Spiked log 1",
           "unit": "logrun",
           "usedBy": [],
-          "method": "Hero things",
+          "method": "Determinism and simulation caching",
           "state": "stand-in",
           "mark": null,
           "madeOf": {
@@ -3198,7 +3198,7 @@
           "name": "Spiked log 2",
           "unit": "logrun",
           "usedBy": [],
-          "method": "Hero things",
+          "method": "Determinism and simulation caching",
           "state": "stand-in",
           "mark": null,
           "madeOf": {
@@ -3222,7 +3222,7 @@
           "name": "Spiked log 3",
           "unit": "logrun",
           "usedBy": [],
-          "method": "Hero things",
+          "method": "Determinism and simulation caching",
           "state": "stand-in",
           "mark": null,
           "madeOf": {
@@ -3852,7 +3852,7 @@
           "name": "Hanging roots, thick, near left",
           "unit": "roots",
           "usedBy": [],
-          "method": "Scenery from the pictures",
+          "method": "The hands and the tools",
           "state": "stand-in",
           "mark": null,
           "madeOf": {
@@ -3876,7 +3876,7 @@
           "name": "Hanging roots, thin, across the hall",
           "unit": "roots",
           "usedBy": [],
-          "method": "Scenery from the pictures",
+          "method": "The hands and the tools",
           "state": "stand-in",
           "mark": null,
           "madeOf": {
@@ -3900,7 +3900,7 @@
           "name": "Hanging roots, thick, right (over the murals)",
           "unit": "roots",
           "usedBy": [],
-          "method": "Scenery from the pictures",
+          "method": "The hands and the tools",
           "state": "stand-in",
           "mark": null,
           "madeOf": {
@@ -3972,7 +3972,7 @@
           "name": "Webs across the far end",
           "unit": "roots",
           "usedBy": [],
-          "method": "Hero things",
+          "method": "The hands and the tools",
           "state": "stand-in",
           "mark": null,
           "madeOf": {
@@ -3996,7 +3996,7 @@
           "name": "Web sheets on the left wall",
           "unit": "roots",
           "usedBy": [],
-          "method": "Hero things",
+          "method": "The hands and the tools",
           "state": "stand-in",
           "mark": null,
           "madeOf": {
@@ -4020,7 +4020,7 @@
           "name": "STAND-IN to the wall: Webs across the far end, as far as Left wall",
           "unit": "roots",
           "usedBy": [],
-          "method": "Hero things",
+          "method": "The hands and the tools",
           "state": "stand-in",
           "mark": null,
           "madeOf": {
@@ -4044,7 +4044,7 @@
           "name": "STAND-IN to the wall: Webs across the far end, as far as Right wall, lower",
           "unit": "roots",
           "usedBy": [],
-          "method": "Hero things",
+          "method": "The hands and the tools",
           "state": "stand-in",
           "mark": null,
           "madeOf": {
@@ -5010,7 +5010,7 @@
           "name": "Carved head on the back wall, left (ring)",
           "unit": "flooded",
           "usedBy": [],
-          "method": "Scenery from the pictures",
+          "method": "Hero things",
           "state": "stand-in",
           "mark": null,
           "madeOf": {
@@ -5058,7 +5058,7 @@
           "name": "Carved head on the back wall, right (ring)",
           "unit": "flooded",
           "usedBy": [],
-          "method": "Scenery from the pictures",
+          "method": "Hero things",
           "state": "stand-in",
           "mark": null,
           "madeOf": {
@@ -5082,7 +5082,7 @@
           "name": "Carved head on the right wall, far (ring half in the water)",
           "unit": "flooded",
           "usedBy": [],
-          "method": "Scenery from the pictures",
+          "method": "Hero things",
           "state": "stand-in",
           "mark": null,
           "madeOf": {
@@ -5130,7 +5130,7 @@
           "name": "Ring head under the surface, in the pool",
           "unit": "flooded",
           "usedBy": [],
-          "method": "Scenery from the pictures",
+          "method": "Hero things",
           "state": "stand-in",
           "mark": null,
           "madeOf": {
@@ -5154,7 +5154,7 @@
           "name": "Ring, back wall left head",
           "unit": "flooded",
           "usedBy": [],
-          "method": "Hero things",
+          "method": "The hands and the tools",
           "state": "stand-in",
           "mark": null,
           "madeOf": {
@@ -5178,7 +5178,7 @@
           "name": "Ring, back wall right head",
           "unit": "flooded",
           "usedBy": [],
-          "method": "Hero things",
+          "method": "The hands and the tools",
           "state": "stand-in",
           "mark": null,
           "madeOf": {
@@ -5202,7 +5202,7 @@
           "name": "Ring, right wall far head (half in the water)",
           "unit": "flooded",
           "usedBy": [],
-          "method": "Hero things",
+          "method": "The hands and the tools",
           "state": "stand-in",
           "mark": null,
           "madeOf": {
@@ -5226,7 +5226,7 @@
           "name": "Ring under the surface",
           "unit": "flooded",
           "usedBy": [],
-          "method": "Hero things",
+          "method": "The hands and the tools",
           "state": "stand-in",
           "mark": null,
           "madeOf": {
@@ -6846,7 +6846,7 @@
           "name": "Roots round the idol",
           "unit": "heart",
           "usedBy": [],
-          "method": "Scenery from the pictures",
+          "method": "The hands and the tools",
           "state": "stand-in",
           "mark": null,
           "madeOf": {
@@ -7008,7 +7008,7 @@
           "files": [
             {
               "path": "src/scenes/escape/draw.ts",
-              "sha256": "fd0d4ed8d7e343bcb0cd512f2cdb7c8be54521e5896667bb5237535e9db84b0f"
+              "sha256": "acae711d8c5e40d91143424010eb9fe107523cdb5073a79b804694555734322c"
             }
           ],
           "standInSha256": null,
@@ -7020,7 +7020,7 @@
           "name": "The wave",
           "unit": "escape",
           "usedBy": [],
-          "method": "Water",
+          "method": "Rooms that break",
           "state": "stand-in",
           "mark": null,
           "madeOf": {
@@ -7032,7 +7032,7 @@
           "files": [
             {
               "path": "src/scenes/escape/draw.ts",
-              "sha256": "fd0d4ed8d7e343bcb0cd512f2cdb7c8be54521e5896667bb5237535e9db84b0f"
+              "sha256": "acae711d8c5e40d91143424010eb9fe107523cdb5073a79b804694555734322c"
             }
           ],
           "standInSha256": null,
@@ -7056,7 +7056,7 @@
           "files": [
             {
               "path": "src/scenes/escape/draw.ts",
-              "sha256": "fd0d4ed8d7e343bcb0cd512f2cdb7c8be54521e5896667bb5237535e9db84b0f"
+              "sha256": "acae711d8c5e40d91143424010eb9fe107523cdb5073a79b804694555734322c"
             }
           ],
           "standInSha256": null,
@@ -7068,7 +7068,7 @@
           "name": "The rising water",
           "unit": "escape",
           "usedBy": [],
-          "method": "Water",
+          "method": "Rooms that break",
           "state": "stand-in",
           "mark": null,
           "madeOf": {
@@ -7080,7 +7080,7 @@
           "files": [
             {
               "path": "src/scenes/escape/draw.ts",
-              "sha256": "fd0d4ed8d7e343bcb0cd512f2cdb7c8be54521e5896667bb5237535e9db84b0f"
+              "sha256": "acae711d8c5e40d91143424010eb9fe107523cdb5073a79b804694555734322c"
             }
           ],
           "standInSha256": null,
@@ -7092,7 +7092,7 @@
           "name": "The swamp over the temple",
           "unit": "escape",
           "usedBy": [],
-          "method": "Water",
+          "method": "Rooms that break",
           "state": "stand-in",
           "mark": null,
           "madeOf": {
@@ -7104,7 +7104,7 @@
           "files": [
             {
               "path": "src/scenes/escape/draw.ts",
-              "sha256": "fd0d4ed8d7e343bcb0cd512f2cdb7c8be54521e5896667bb5237535e9db84b0f"
+              "sha256": "acae711d8c5e40d91143424010eb9fe107523cdb5073a79b804694555734322c"
             }
           ],
           "standInSha256": null,
@@ -7119,7 +7119,7 @@
       "parts": [
         {
           "id": "alligator.big",
-          "name": "the big alligator: its grey body from the nose to the tip of the tail, and its two eye bumps",
+          "name": "the big alligator: its body from the nose to the tip of the tail, one skin over a skeleton, a working shape not yet the alligator of its sheet",
           "unit": "alligator",
           "usedBy": [],
           "method": "The creatures",
@@ -7134,11 +7134,23 @@
           "files": [
             {
               "path": "src/creatures/alligator/draw.ts",
-              "sha256": "3838805fd308c7271b7aee60e47f3884eab8c99cd8e5e80a613d483db2015bf8"
+              "sha256": "6d20bb22576f2b69a8b627490cdba581245d63e4c279eb15b4177504b6985f88"
             },
             {
               "path": "src/creatures/alligator/rig.ts",
-              "sha256": "526fa090e3ab89f5ec5b8fe7ddbfa842a0c547e334c8ecbce9099222c009e8d1"
+              "sha256": "8dc865fd03ebe62a71a23c1a83da8bb729e2d1f23dd307f8f226156a63bbaaa6"
+            },
+            {
+              "path": "src/creatures/alligator/skin.ts",
+              "sha256": "8b28364be06d6d6a0109457fd683aa0fb5c998bad638f9d9e6cd764ba2a03c9a"
+            },
+            {
+              "path": "src/creatures/alligator/body.json",
+              "sha256": "71e94ac6f7c0c5c257c868c9e498e8531d5d8199ab91a127e9b06ed890d41a3a"
+            },
+            {
+              "path": "src/creatures/alligator/model.json",
+              "sha256": "00ea1ea84875ba241dbcab8467f80c12d182c40a8b55c076c0ec1a07d6933025"
             }
           ],
           "standInSha256": null,
@@ -7147,7 +7159,7 @@
         },
         {
           "id": "alligator.second",
-          "name": "the second alligator of the escape: the same grey body on its own line",
+          "name": "the second alligator of the escape: the same body on its own line",
           "unit": "alligator",
           "usedBy": [],
           "method": "The creatures",
@@ -7162,11 +7174,23 @@
           "files": [
             {
               "path": "src/creatures/alligator/draw.ts",
-              "sha256": "3838805fd308c7271b7aee60e47f3884eab8c99cd8e5e80a613d483db2015bf8"
+              "sha256": "6d20bb22576f2b69a8b627490cdba581245d63e4c279eb15b4177504b6985f88"
             },
             {
               "path": "src/creatures/alligator/rig.ts",
-              "sha256": "526fa090e3ab89f5ec5b8fe7ddbfa842a0c547e334c8ecbce9099222c009e8d1"
+              "sha256": "8dc865fd03ebe62a71a23c1a83da8bb729e2d1f23dd307f8f226156a63bbaaa6"
+            },
+            {
+              "path": "src/creatures/alligator/skin.ts",
+              "sha256": "8b28364be06d6d6a0109457fd683aa0fb5c998bad638f9d9e6cd764ba2a03c9a"
+            },
+            {
+              "path": "src/creatures/alligator/body.json",
+              "sha256": "71e94ac6f7c0c5c257c868c9e498e8531d5d8199ab91a127e9b06ed890d41a3a"
+            },
+            {
+              "path": "src/creatures/alligator/model.json",
+              "sha256": "00ea1ea84875ba241dbcab8467f80c12d182c40a8b55c076c0ec1a07d6933025"
             }
           ],
           "standInSha256": null,
@@ -7271,133 +7295,234 @@
       "parts": [
         {
           "id": "hands.main",
-          "name": "the walker's main hand",
+          "name": "the walker's main hand: one skin over a skeleton, its bones set from the state",
           "unit": "hands",
           "usedBy": [],
           "method": "The hands and the tools",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "staging in code",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/hands-bake",
+              "commit": "05b89d0",
+              "path": "pipeline/blender/hands/build.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
               "path": "src/hands/draw.ts",
-              "sha256": "2d5658215e0eddd53b35d4e073549ce2d4f850b38021377a814e0fbb1e76d161"
+              "sha256": "0d70acbd7547ecae7fa1d9897e7faca372acc836c4971c713822d552c2634cee"
+            },
+            {
+              "path": "src/hands/rig.ts",
+              "sha256": "c50eb99fbbb52e5f936a9a52ae93070248b2ab11e70622972e2f486df4295adc"
+            },
+            {
+              "path": "src/hands/skin.json",
+              "sha256": "d7639a1577c9c9096050273185ec0527d60060e9369f88b469ed4737e171ebe9"
+            },
+            {
+              "path": "src/hands/model.json",
+              "sha256": "5c163be70cc9c5691d15f0f3773a23336465d57560299e0076902077efae011d"
+            },
+            {
+              "path": "public/models/hands/hand-right.glb",
+              "sha256": "f1d882cee5e42d424dacb54251d2f5a6312802b0cd46e04cd59aa60624c75293"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/hands/draw.ts": "2d5658215e0eddd53b35d4e073549ce2d4f850b38021377a814e0fbb1e76d161"
+          },
           "light": null,
           "fallback": null
         },
         {
           "id": "hands.other",
-          "name": "the walker's other hand",
+          "name": "the walker's other hand: one skin over a skeleton, its bones set from the state",
           "unit": "hands",
           "usedBy": [],
           "method": "The hands and the tools",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "staging in code",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/hands-bake",
+              "commit": "05b89d0",
+              "path": "pipeline/blender/hands/build.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
               "path": "src/hands/draw.ts",
-              "sha256": "2d5658215e0eddd53b35d4e073549ce2d4f850b38021377a814e0fbb1e76d161"
+              "sha256": "0d70acbd7547ecae7fa1d9897e7faca372acc836c4971c713822d552c2634cee"
+            },
+            {
+              "path": "src/hands/rig.ts",
+              "sha256": "c50eb99fbbb52e5f936a9a52ae93070248b2ab11e70622972e2f486df4295adc"
+            },
+            {
+              "path": "src/hands/skin.json",
+              "sha256": "d7639a1577c9c9096050273185ec0527d60060e9369f88b469ed4737e171ebe9"
+            },
+            {
+              "path": "src/hands/model.json",
+              "sha256": "5c163be70cc9c5691d15f0f3773a23336465d57560299e0076902077efae011d"
+            },
+            {
+              "path": "public/models/hands/hand-left.glb",
+              "sha256": "6d056b290a960e068e1854976b1ecbdb67e35d62fb9aec89e36dc5c9301f2364"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/hands/draw.ts": "2d5658215e0eddd53b35d4e073549ce2d4f850b38021377a814e0fbb1e76d161"
+          },
           "light": null,
           "fallback": null
         },
         {
           "id": "hands.machete",
-          "name": "the machete: a grip and a blade",
+          "name": "the machete: a grip and a blade, one built file laid on the place the state gives",
           "unit": "hands",
           "usedBy": [],
           "method": "The hands and the tools",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "staging in code",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/hands-bake",
+              "commit": "349a5f8",
+              "path": "pipeline/blender/hands/tools.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
               "path": "src/hands/draw.ts",
-              "sha256": "2d5658215e0eddd53b35d4e073549ce2d4f850b38021377a814e0fbb1e76d161"
+              "sha256": "0d70acbd7547ecae7fa1d9897e7faca372acc836c4971c713822d552c2634cee"
             },
             {
-              "path": "src/hands/places.ts",
-              "sha256": "80dbea546ffe4d1789ce2d619f7fde2e9d9c0cb4ea4beafa7db8cc954e65e7a4"
+              "path": "src/hands/built.ts",
+              "sha256": "adc681595ccfcf216396ba4db75f80760da6d168c19ef4867c6958ca0bbcf5ec"
+            },
+            {
+              "path": "src/hands/things.json",
+              "sha256": "e1bd03f713d8bc36d41e24495dbe1cbcfea068eebbf27bddfd5a5cd67d52eb54"
+            },
+            {
+              "path": "src/hands/model.json",
+              "sha256": "5c163be70cc9c5691d15f0f3773a23336465d57560299e0076902077efae011d"
+            },
+            {
+              "path": "public/models/hands/machete.glb",
+              "sha256": "86ba3a0776193fa5534225125936714230295ceb363eecf944bb6451eb7a0ba1"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/hands/draw.ts": "2d5658215e0eddd53b35d4e073549ce2d4f850b38021377a814e0fbb1e76d161",
+            "src/hands/places.ts": "80dbea546ffe4d1789ce2d619f7fde2e9d9c0cb4ea4beafa7db8cc954e65e7a4"
+          },
           "light": null,
           "fallback": null
         },
         {
           "id": "hands.sheath",
-          "name": "the sheath on the hip, where the machete rides",
+          "name": "the sheath on the hip, where the machete rides: a built file",
           "unit": "hands",
           "usedBy": [],
           "method": "The hands and the tools",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "staging in code",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/hands-bake",
+              "commit": "349a5f8",
+              "path": "pipeline/blender/hands/tools.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
               "path": "src/hands/draw.ts",
-              "sha256": "2d5658215e0eddd53b35d4e073549ce2d4f850b38021377a814e0fbb1e76d161"
+              "sha256": "0d70acbd7547ecae7fa1d9897e7faca372acc836c4971c713822d552c2634cee"
             },
             {
-              "path": "src/hands/places.ts",
-              "sha256": "80dbea546ffe4d1789ce2d619f7fde2e9d9c0cb4ea4beafa7db8cc954e65e7a4"
+              "path": "src/hands/built.ts",
+              "sha256": "adc681595ccfcf216396ba4db75f80760da6d168c19ef4867c6958ca0bbcf5ec"
+            },
+            {
+              "path": "src/hands/things.json",
+              "sha256": "e1bd03f713d8bc36d41e24495dbe1cbcfea068eebbf27bddfd5a5cd67d52eb54"
+            },
+            {
+              "path": "src/hands/model.json",
+              "sha256": "5c163be70cc9c5691d15f0f3773a23336465d57560299e0076902077efae011d"
+            },
+            {
+              "path": "public/models/hands/sheath.glb",
+              "sha256": "eaa577996e121a9fed9d08ff1768227234c83b13a97c3a7777dccbec5613545c"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/hands/draw.ts": "2d5658215e0eddd53b35d4e073549ce2d4f850b38021377a814e0fbb1e76d161",
+            "src/hands/places.ts": "80dbea546ffe4d1789ce2d619f7fde2e9d9c0cb4ea4beafa7db8cc954e65e7a4"
+          },
           "light": null,
           "fallback": null
         },
         {
           "id": "hands.lantern",
-          "name": "the lantern",
+          "name": "the lantern: its body and its flame, one built file hung by its top",
           "unit": "hands",
           "usedBy": [],
           "method": "The hands and the tools",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "staging in code",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/hands-bake",
+              "commit": "349a5f8",
+              "path": "pipeline/blender/hands/tools.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
               "path": "src/hands/draw.ts",
-              "sha256": "2d5658215e0eddd53b35d4e073549ce2d4f850b38021377a814e0fbb1e76d161"
+              "sha256": "0d70acbd7547ecae7fa1d9897e7faca372acc836c4971c713822d552c2634cee"
             },
             {
-              "path": "src/hands/places.ts",
-              "sha256": "80dbea546ffe4d1789ce2d619f7fde2e9d9c0cb4ea4beafa7db8cc954e65e7a4"
+              "path": "src/hands/built.ts",
+              "sha256": "adc681595ccfcf216396ba4db75f80760da6d168c19ef4867c6958ca0bbcf5ec"
+            },
+            {
+              "path": "src/hands/things.json",
+              "sha256": "e1bd03f713d8bc36d41e24495dbe1cbcfea068eebbf27bddfd5a5cd67d52eb54"
+            },
+            {
+              "path": "src/hands/model.json",
+              "sha256": "5c163be70cc9c5691d15f0f3773a23336465d57560299e0076902077efae011d"
+            },
+            {
+              "path": "public/models/hands/lantern.glb",
+              "sha256": "9ecc0c77fc4b0179b41ab3505c3ca062c952afed022df75e4baa3bd4b8376469"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/hands/draw.ts": "2d5658215e0eddd53b35d4e073549ce2d4f850b38021377a814e0fbb1e76d161",
+            "src/hands/places.ts": "80dbea546ffe4d1789ce2d619f7fde2e9d9c0cb4ea4beafa7db8cc954e65e7a4"
+          },
           "light": "lantern",
           "fallback": null
         },
@@ -7418,7 +7543,7 @@
           "files": [
             {
               "path": "src/hands/draw.ts",
-              "sha256": "2d5658215e0eddd53b35d4e073549ce2d4f850b38021377a814e0fbb1e76d161"
+              "sha256": "0d70acbd7547ecae7fa1d9897e7faca372acc836c4971c713822d552c2634cee"
             },
             {
               "path": "src/hands/places.ts",
@@ -7448,7 +7573,7 @@
           "files": [
             {
               "path": "src/hands/draw.ts",
-              "sha256": "2d5658215e0eddd53b35d4e073549ce2d4f850b38021377a814e0fbb1e76d161"
+              "sha256": "0d70acbd7547ecae7fa1d9897e7faca372acc836c4971c713822d552c2634cee"
             },
             {
               "path": "src/hands/places.ts",
@@ -7479,7 +7604,7 @@
           "files": [
             {
               "path": "src/hands/draw.ts",
-              "sha256": "2d5658215e0eddd53b35d4e073549ce2d4f850b38021377a814e0fbb1e76d161"
+              "sha256": "0d70acbd7547ecae7fa1d9897e7faca372acc836c4971c713822d552c2634cee"
             },
             {
               "path": "src/hands/places.ts",
@@ -7510,7 +7635,7 @@
           "files": [
             {
               "path": "src/hands/draw.ts",
-              "sha256": "2d5658215e0eddd53b35d4e073549ce2d4f850b38021377a814e0fbb1e76d161"
+              "sha256": "0d70acbd7547ecae7fa1d9897e7faca372acc836c4971c713822d552c2634cee"
             },
             {
               "path": "src/hands/places.ts",
@@ -7538,7 +7663,7 @@
           "files": [
             {
               "path": "src/hands/draw.ts",
-              "sha256": "2d5658215e0eddd53b35d4e073549ce2d4f850b38021377a814e0fbb1e76d161"
+              "sha256": "0d70acbd7547ecae7fa1d9897e7faca372acc836c4971c713822d552c2634cee"
             },
             {
               "path": "src/hands/messages.ts",
