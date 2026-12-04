@@ -2,7 +2,31 @@
  "note": "The numbers of the boardwalk's shapes, read by build.py. Each is the build's starting number, set in Phase 3 by the owner of the look-sample unit, judged beside LOOK and S02; none is a size or place of world/layout.json, which the script reads from that file. Metres, degrees, counts.",
  "trunksOfOtherUnits": {
   "note": "The lead's note n2430 (Dec 4, 2026, 7:35 AM MT), point 5: the trunks of another unit that this bake makes with its own trunk's numbers, by the names world/layout.json gives them; their files lie in this folder and their rows in that unit's table beside this one. Beginning with the trunk that stands behind the head's nose in causeway.head.",
-  "crossing": ["Trunk behind the platform, left"]
+  "crossing": ["Trunk behind the platform, left", "Trunk, crossing left", "Trunk, crossing right 1", "Trunk, crossing right 2", "Trunk, crossing left far", "Trunk, crossing right far"]
+ },
+ "trunksOfOtherUnitsBuild": {
+  "note": "The lead's note n2440 (Dec 4, 2026, 10:24 AM MT), point 4: the three faults of the trial trunk (take 60). While a trunk of another unit is made, the keys under trunk stand in for those of this unit's trunk and the keys under liana for those of its liana; this unit's own trunks keep every byte. Working numbers of the bake. trunk: around and ringStepM, fewer faces round the trunk and fewer rings up it, since most of it stands hidden behind the head (the file at half of take 60's 54,912 triangles or less); limbRings and limbAround, the rings along a limb and the faces round it; limbLump, how far a limb's girth swells and thins along it, the knots and flats of the trunk it grows from, so that it does not read as turned wood. liana: wraps and hung, fewer of them (one winds up the trunk; from each limb hangs one or none); hungToTrunkM, between which heights over the water a hung liana meets the trunk's skin again; hungAsideOfTurn, how far round the trunk from under its limb, as a part of half a turn; hungSlackOfLength, how far under the straight line its lowest place hangs, as a part of its length, so that each hangs slack in a curve; wrapRings and hungRings, the rings along each.",
+  "byNameNote": "byName: the keys of one trunk alone, over those of all of them. The trunk behind the platform was the first made (take 60) and is the heaviest of the six; the lead's note n2440, point 4: the other five trunks of the crossing, each lighter than this one.",
+  "byName": {
+   "Trunk behind the platform, left": {"trunk": {"around": 96, "ringStepM": [0.2, 0.8], "limbRings": 24}}
+  },
+  "trunk": {
+   "around": 80,
+   "ringStepM": [0.25, 0.9],
+   "limbRings": 20,
+   "limbAround": 8,
+   "limbLump": 0.28,
+   "knees": [4, 8]
+  },
+  "liana": {
+   "wraps": [1, 1],
+   "hung": [0, 1],
+   "hungToTrunkM": [1.2, 3.6],
+   "hungAsideOfTurn": 0.15,
+   "hungSlackOfLength": [0.12, 0.26],
+   "wrapRings": 40,
+   "hungRings": 28
+  }
  },
  "trunk": {
   "aboveButtressOfWidth": 0.4,

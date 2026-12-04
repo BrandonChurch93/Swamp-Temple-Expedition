@@ -333,7 +333,7 @@ def trunk(s, part, rng):
             # The first limb reaches towards the walk before the break and stops short of it, low enough that what hangs from it shows from the walk.
             reach = math.hypot(DOOR[0] - cx, DOOR[2] + 1.0 - cz); a = math.atan2(DOOR[2] + 1.0 - cz, DOOR[0] - cx) + rng.uniform(-0.2, 0.2)
             Ln = max(T['limbLengthM'][0], min(T['limbLengthM'][1], reach - Rt * 0.7 - rng.uniform(*T['limbShortOfWalkM']))); y0 = WATER_Y + T['limbHeightM'][0] + rng.uniform(0, 0.8)
-        dirn = Vector((math.cos(a), 0, math.sin(a))); bend = rng.uniform(-0.5, 0.5); n = 18
+        dirn = Vector((math.cos(a), 0, math.sin(a))); bend = rng.uniform(-0.5, 0.5); n = T.get('limbRings', 18)
         pts, rad = [], []
         for i in range(n + 1):
             q = i / n; out = Rt * 0.7 + Ln * q
@@ -341,7 +341,8 @@ def trunk(s, part, rng):
             c = centre(y0)
             pts.append(Vector((c.x, y0 + Ln * (0.28 * q - 0.42 * q * q) + 0.1 * nz(k + li, q * 3, 0), c.z)) + dd * out + Vector((0.12 * nz(q * 3, k, li), 0, 0.12 * nz(li, q * 3, k))))
             rad.append(T['limbRadiusM'][0] + (T['limbRadiusM'][1] - T['limbRadiusM'][0]) * q ** 0.7)
-        tube(sh, pts, rad, segs=10, tile=T['uvTileM'], moss=0.35); LIMB_ENDS.append(pts[int(n * rng.uniform(0.35, 0.8))].copy())
+        # limbLump (a trunk of another unit, the lead's note n2440, point 4): a limb is no true round, it has the knots and flats of the trunk it grows from.
+        tube(sh, pts, rad, segs=T.get('limbAround', 10), tile=T['uvTileM'], moss=0.35, lump=T.get('limbLump', 0.0)); LIMB_ENDS.append(pts[int(n * rng.uniform(0.35, 0.8))].copy())
         run = rng.uniform(0.5, 1.0)
         while run < Ln:
             q = run / Ln; i = min(n - 1, int(q * n)); base = pts[i].lerp(pts[i + 1], q * n - i)
@@ -383,7 +384,7 @@ def trunk(s, part, rng):
     # Lianas: one or two wind up the trunk, others hang from the limbs to the water.
     Lz = SH['liana']; vsh = shape(part.rsplit('.', 1)[0] + '.lianas', 'leafy-door-vines')
     for vi in range(rng.randint(*Lz['wraps'])):
-        a = rng.uniform(0, 2 * math.pi); topy = WATER_Y + rng.uniform(*Lz['topM']); r0 = rng.uniform(*Lz['radiusM']); turns = rng.uniform(*Lz['turns']) * rng.choice((-1, 1)); n = 70; kk = rng.random() * 77
+        a = rng.uniform(0, 2 * math.pi); topy = WATER_Y + rng.uniform(*Lz['topM']); r0 = rng.uniform(*Lz['radiusM']); turns = rng.uniform(*Lz['turns']) * rng.choice((-1, 1)); n = Lz.get('wrapRings', 70); kk = rng.random() * 77
         pts = []
         for i in range(n + 1):
             q = i / n; y = WATER_Y - 0.6 + (topy - WATER_Y + 0.6) * q; th = a + turns * 2 * math.pi * q + 0.25 * nz(kk, q * 7, 0)
@@ -393,7 +394,14 @@ def trunk(s, part, rng):
     for A in LIMB_ENDS:
       for hv in range(rng.randint(*Lz['hung'])):
         A = A + Vector((rng.uniform(-0.5, 0.5), 0, rng.uniform(-0.5, 0.5))); ha = rng.uniform(0, 2 * math.pi); hd = rng.uniform(*Lz['footOutM'])
-        vine_run(vsh, A, Vector((A.x + hd * math.cos(ha), BED_Y, A.z + hd * math.sin(ha))), rng.uniform(0.0, 0.5), rng.uniform(*Lz['radiusM']) * 0.8, rng, strands=rng.choice((1, 1, 2)))
+        h_b = Vector((A.x + hd * math.cos(ha), BED_Y, A.z + hd * math.sin(ha))); h_sag = rng.uniform(0.0, 0.5); h_r = rng.uniform(*Lz['radiusM']) * 0.8; h_n = rng.choice((1, 1, 2)); h_at = (False, False)
+        if Lz.get('hungToTrunkM'):
+            # A trunk of another unit (the lead's note n2440, point 4): each liana hangs slack in a curve, one strand, from its limb down to the trunk's own skin
+            # on the limb's side, its lowest place a part of its length under the straight line. The same draws of the stream as the plumb run to the bed takes.
+            lo_, hi_ = Lz['hungToTrunkM']; y_ = WATER_Y + lo_ + (hi_ - lo_) * clamp(hd / max(1e-6, Lz['footOutM'][1])); c_ = centre(y_)
+            h_b = point(y_, math.atan2(A.z - c_.z, A.x - c_.x) + (ha - math.pi) * Lz['hungAsideOfTurn']); lo_, hi_ = Lz['hungSlackOfLength']
+            h_sag = (h_b - A).length * (lo_ + (hi_ - lo_) * h_sag / 0.5); h_n = 1; h_at = (False, True)
+        vine_run(vsh, A, h_b, h_sag, h_r, rng, strands=h_n, n=Lz.get('hungRings', 48), at_trunk=h_at)
     del LIMB_ENDS[:]
     # Knees round the foot, out of the walker's way.
     for ki in range(rng.randint(*T['knees'])):
@@ -1391,9 +1399,15 @@ def build():
         there = [a for a in LAY['areas'] if a.get('unit') == unit_][0]
         if there['water_level_y'] != WATER_Y or there['bed_y'] != BED_Y: raise SystemExit(f'the water or the bed of {unit_} is not this unit\'s: its trunks need their own heights')
         here, AREA, door_here, DOOR = AREA, there, DOOR, (there['doors'][0]['p'] if there.get('doors') else None)
+        # The lead's note n2440 (Dec 4, 2026, 10:24 AM MT), point 4: such a trunk is lighter than this unit's and its limbs and lianas are its own (`trunksOfOtherUnitsBuild`):
+        # the keys named there stand in for the trunk's and the liana's while it is made, and this unit's own trunks, made before, keep every byte.
+        Ov = SH.get('trunksOfOtherUnitsBuild') or {}; own_trunk, own_liana = SH['trunk'], SH['liana']
+        SH['trunk'] = {**own_trunk, **(Ov.get('trunk') or {})}; SH['liana'] = {**own_liana, **(Ov.get('liana') or {})}
         try:
             for s in there['solids']:
                 if s['kind'] != 'tree' or s['name'] not in names: continue
+                By = (Ov.get('byName') or {}).get(s['name']) or {}  # the keys of one trunk alone, over those of all of them
+                SH['trunk'] = {**own_trunk, **(Ov.get('trunk') or {}), **(By.get('trunk') or {})}; SH['liana'] = {**own_liana, **(Ov.get('liana') or {}), **(By.get('liana') or {})}
                 part_ = f"{unit_}.{slug(s['name'])}"; trunk(s, part_, rng_for(s['name']))
                 for hung in ('hanging-moss', 'lianas', 'bracket-fungus'):
                     for material, sh_ in (PARTS.pop(f'{unit_}.{hung}', None) or {}).items():
@@ -1401,7 +1415,7 @@ def build():
                         if material in PARTS[part_]: raise SystemExit(f'{part_} wears {material} already')
                         PARTS[part_][material] = sh_
                 print('TRUNK OF', unit_, s['name'], sorted(PARTS[part_]))
-        finally: AREA, DOOR = here, door_here
+        finally: AREA, DOOR = here, door_here; SH['trunk'], SH['liana'] = own_trunk, own_liana
     if door and SH.get('climb'): climb(door, AREA['doors'][0]['width'])
     # The curtain last: its cut lengths lie clear of what lies on the planks, so that must be made before them.
     for s in solids:
