@@ -5,27 +5,66 @@
 // keeps nothing of them and hands over no shape for them (the lead's rulings of Dec 3, 2026, 6:01 and 7:25 AM
 // MT). The scene draws the boat, so it sets off the cue of the start of the walk, the bow against the dock, at
 // the bow (the lead's ruling of Dec 3, 2026, 5:08 AM MT: a cue is set off by the one who draws its source, at
-// the source's place). It keeps no state of its own, and it imports no drawing.
-import type { Floor, System, Vec3 } from '../../walk/contract.ts';
+// the source's place). There is one flat boat (kit/addenda/009-the-layouts-seventh-pass.md, rule 12): it lies here
+// on the way in, and from the moment the escape's folder has it at the foot of the flight the landing draws
+// none. Both folders ask the same function of the escape's, so the two switch in one tick. The boat glides in
+// (kit/addenda/009-the-layouts-seventh-pass.md, rule 6; the lead's notes of Dec 3, 2026, 4:21 PM and 4:52 PM MT):
+// in a walk made at the table's first state its floor starts at the start of the layout's line for it and comes
+// to its rest in the time the config gives, slowing all the way; the walk makes the walker on it there and it
+// carries him in (src/walk/state.ts, rideIn). So the boat's floor is a floor that moves (src/walk/contract.ts,
+// Moving) and no floor of the ground. In a walk made further along the way, or behind a set-back, the boat lies
+// at its rest from the first tick. The scene keeps of its own only the table's state it stands in and whether
+// its walk began with the glide; it imports no drawing.
+import type { Floor, System, Vec3, World } from '../../walk/contract.ts';
+import { setBackPresets } from '../../walk/state.ts';
 import { topOf, turned } from '../../walk/geometry.ts';
 import { beginsWalk } from '../../walk/timing.ts';
 import type { WalkSources } from '../../walk/sources.ts';
 import { buildOf, groundOf, partOf, pointAt, shapeOf, thingOf, type UnitBuild } from '../area.ts';
+import { boatLeftLanding } from '../escape/system.ts';
 
 export const UNIT = 'landing';
 
-export interface LandingBuild extends UnitBuild { boatFloorPoint: number }
+export interface LandingBuild extends UnitBuild { boatFloorPoint: number; glideInS: number }
+
+/** What the landing keeps: the state of the table it stands in, and whether its walk began with the boat gliding in. */
+export interface LandingSlot { at: string; glides: boolean }
+
+/** Whether the boat lies at the landing: until the escape's folder has it at the foot of the flight, and never after. */
+export function boatHere(slot: LandingSlot, world: Pick<World, 'sources' | 'table'>): boolean {
+  return !boatLeftLanding(slot, world);
+}
 
 const build = (sources: WalkSources) => buildOf<LandingBuild>(sources, UNIT);
 
-/** The floor of the boat at its rest: the boat's outline, from its underside up to the height the walker stands at in it. */
-export function boatFloor(sources: WalkSources): Floor {
+/** How many ticks the boat takes to glide in: the config's time for it on the world's clock. */
+export function glideTicks(sources: WalkSources): number {
+  return Math.round(build(sources).glideInS * sources.config.clock.tickHz);
+}
+
+/**
+ * How far from its rest the boat lies at a tick, along the straight way from the start of its line of the layout
+ * to the line's end: the whole way at tick 0 of a walk that began with the glide, nothing from the tick the glide
+ * ends, and nothing at all in any other walk. Its speed falls evenly to nothing at the dock ("slowing to nudge
+ * the dock", the layout's note on the boat).
+ */
+export function boatAway(slot: Pick<LandingSlot, 'glides'>, tick: number, sources: WalkSources): Vec3 {
+  const line = thingOf(sources, UNIT, 'boat').line_in;
+  const ticks = glideTicks(sources);
+  if (!slot.glides || !line || line.length < 2 || !(ticks > 0) || tick >= ticks) return [0, 0, 0];
+  const left = 1 - tick / ticks;
+  const [start, end] = [line[0], line[line.length - 1]];
+  return [(start[0] - end[0]) * left * left, 0, (start[2] - end[2]) * left * left];
+}
+
+/** The floor of the boat, at its rest or as far from it as `away` says: the boat's outline, from its underside up to the height the walker stands at in it. */
+export function boatFloor(sources: WalkSources, away: Vec3 = [0, 0, 0]): Floor {
   const boat = thingOf(sources, UNIT, 'boat');
   const hull = shapeOf(boat);
   if (hull.kind !== 'box') throw new Error('src/scenes/landing: the boat of the layout is no box.');
   const top = pointAt(sources, UNIT, build(sources).boatFloorPoint)[1];
   const bottom = hull.centre[1] - hull.size[1] / 2;
-  return { id: partOf(UNIT, boat.name), shape: { ...hull, centre: [hull.centre[0], (top + bottom) / 2, hull.centre[2]], size: [hull.size[0], top - bottom, hull.size[2]] } };
+  return { id: partOf(UNIT, boat.name), shape: { ...hull, centre: [hull.centre[0] + away[0], (top + bottom) / 2, hull.centre[2] + away[2]], size: [hull.size[0], top - bottom, hull.size[2]] } };
 }
 
 /**
@@ -42,17 +81,22 @@ export function bowPoint(sources: WalkSources): Vec3 {
   return far(ends[0]) <= far(ends[1]) ? ends[0] : ends[1];
 }
 
-export const system: System<null> = {
+export const system: System<LandingSlot> = {
   name: UNIT,
-  ground: (sources) => {
-    const ground = groundOf(sources, UNIT);
-    return { ...ground, floors: [...ground.floors, boatFloor(sources)] };
-  },
-  make: () => null,
-  step: (slot, tick) => {
-    // The boat stands at its rest from the first tick (its drifting in is not built): the bow meets the dock at
-    // the one tick that begins the walk (src/walk/timing.ts), and at no other.
-    if (beginsWalk(tick.world, tick.before)) for (const cue of tick.world.table.start.cues) tick.cue(cue, bowPoint(tick.world.sources));
+  ground: (sources) => groundOf(sources, UNIT),
+  // The boat glides in where the walk begins at the table's first state and is no set-back's (the walk rides it
+  // on the same word: src/walk/state.ts, makeState).
+  make: (at) => ({ at: at.table.at, glides: at.table.at === at.world.table.first && !setBackPresets(at.world).some((back) => back.name === at.preset) }),
+  step: (before, tick) => {
+    const at = tick.table().at;
+    const slot = before.at === at ? before : { ...before, at };
+    // The cues of the table's start (the bow against the dock) are set off in the tick that brings the bow to the
+    // dock: the last tick of the glide, and with no glide the one tick that begins the walk (src/walk/timing.ts).
+    const sources = tick.world.sources;
+    const meets = before.glides ? tick.before.tick === Math.max(0, glideTicks(sources) - 1) : beginsWalk(tick.world, tick.before);
+    if (meets) for (const cue of tick.world.table.start.cues) tick.cue(cue, bowPoint(sources));
     return slot;
   },
+  // The one flat boat's floor, where it is at this tick; none from the moment the escape's folder has the boat.
+  moving: (slot, tick, world) => ({ shapes: [], waters: [], floors: boatHere(slot, world) ? [boatFloor(world.sources, boatAway(slot, tick, world.sources))] : [] }),
 };
