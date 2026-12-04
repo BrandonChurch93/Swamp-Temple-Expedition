@@ -218,7 +218,10 @@ def detail(hand, CH):
         if name == 'thumb': continue
         b = np.array(c.base)[:2]; a0 = np.array([m(T['from'][0]), m(T['from'][1])]); b = b - (b - a0) / np.linalg.norm(b - a0) * m(T['endBeforeKnuckle'])
         d, t = seg_dist(p2, a0, b)
-        move += m(T['height']) * bump(d, m(T['wide'])) * top * sstep(0.0, 0.25, t) * (1 - sstep(0.8, 1.0, t))
+        E = T.get('each', {}).get(name, {}); ab = b - a0; aside = np.array([ab[1], -ab[0]]) / np.linalg.norm(ab)
+        # a cord of its own: it bows aside on its way, is as high and as wide as its share says, and fades out where its share says
+        d = np.where((t > 0) & (t < 1), np.abs((p2 - a0) @ aside - m(E.get('bow', 0.0)) * np.sin(np.pi * t)), d)
+        move += m(T['height']) * E.get('height01', 1.0) * bump(d, m(T['wide']) * E.get('wide01', 1.0)) * top * sstep(0.0, 0.25, t) * (1 - sstep(E.get('fadeFrom01', 0.8), 1.0, t))
     # the knuckles: a dome over each finger's root on the back, a valley between two, a smaller dome on the second joint
     K = D['knuckle']; fingers = [c for k, c in CH.items() if k != 'thumb']
     for c in fingers:

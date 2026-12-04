@@ -49,6 +49,41 @@ def read_glb(path):
             lo = [min(a, b) for a, b in zip(lo, acc['min'])]; hi = [max(a, b) for a, b in zip(hi, acc['max'])]
     return {'nodes': [n['name'] for n in doc['nodes'] if 'mesh' in n], 'materials': names, 'boxM': {'min': [round(v, 6) for v in lo], 'max': [round(v, 6) for v in hi]}}
 
+ARM_BONES = ('palm', 'wrist')     # the forearm's bone and the bone it hangs from, as pipeline/blender/hands/build.py names them
+ARM_END_WITHIN = 0.02              # of the end of the arm: the points of the skin within this share of the forearm's own length of its far end
+ARM_END_AROUND = 16                # how many of them are kept: the farthest from the arm's line in each of this many slices round it
+
+def arm_end(path):
+    """The end of the forearm of a hand's file, in the file's own frame (the wrist at its origin, the forearm along
+    +z): the points of the skin round its far end, and its middle; and the turns at rest of the bones that carry
+    it, so that the rig can say where the end stands at a tick."""
+    import math
+    raw = open(path, 'rb').read(); size = struct.unpack('<I', raw[12:16])[0]; doc = json.loads(raw[20:20 + size]); body = raw[20 + size + 8:]
+    points = []
+    for mesh in doc['meshes']:
+        for prim in mesh['primitives']:
+            acc = doc['accessors'][prim['attributes']['POSITION']]; view = doc['bufferViews'][acc['bufferView']]
+            if acc['componentType'] != 5126 or acc['type'] != 'VEC3': raise SystemExit('%s: POSITION is not three floats a point' % path)
+            start = view.get('byteOffset', 0) + acc.get('byteOffset', 0); stride = view.get('byteStride', 12)
+            points += [struct.unpack_from('<3f', body, start + i * stride) for i in range(acc['count'])]
+    far = max(p[2] for p in points)
+    if far <= 0: raise SystemExit('%s: no point of the skin lies behind the wrist, so the file has no forearm' % path)
+    near = [p for p in points if p[2] >= far * (1 - ARM_END_WITHIN)]
+    mid = [sum(p[k] for p in near) / len(near) for k in (0, 1)]
+    best = {}
+    for p in near:
+        turn = math.atan2(p[1] - mid[1], p[0] - mid[0]); slot = int((turn + math.pi) / (2 * math.pi) * ARM_END_AROUND) % ARM_END_AROUND
+        out = math.hypot(p[0] - mid[0], p[1] - mid[1])
+        if slot not in best or out > best[slot][0]: best[slot] = (out, p)
+    rest = {n['name']: n.get('rotation', [0, 0, 0, 1]) for n in doc['nodes'] if n.get('name') in ARM_BONES}
+    for name in ARM_BONES:
+        if name not in rest: raise SystemExit('%s: no bone named %s' % (path, name))
+    moved = [n['name'] for n in doc['nodes'] if n.get('name') in ARM_BONES and any(abs(v) > 1e-9 for v in n.get('translation', [0, 0, 0]))]
+    if moved: raise SystemExit('%s: %s do not turn about the wrist, the origin of the file' % (path, moved))
+    r6 = lambda v: [round(float(x), 6) for x in v]
+    return {'bones': list(ARM_BONES), 'rest': {name: r6(rest[name]) for name in ARM_BONES},
+            'end': [r6(best[k][1]) for k in sorted(best)] + [r6([mid[0], mid[1], far])], 'lengthM': round(far, 6)}
+
 def hand_in(hand, root, under, models, branch, commit, was):
     made = {'handRight': os.path.join(hand, 'hand-right.glb'), 'handLeft': os.path.join(hand, 'hand-left.glb')}
     files = {key: put(src, os.path.join(under, models[key])) for key, src in made.items() if key in models}
@@ -57,11 +92,13 @@ def hand_in(hand, root, under, models, branch, commit, was):
     for side in ('right', 'left'):
         rec = json.load(open(os.path.join(hand, 'hand-%s.nodes.json' % side)))
         hands[side] = {'open': {k: r6(q) for k, q in rec['turns']['open'].items()}, 'closed': {k: r6(q) for k, q in rec['turns']['closed'].items()},
-                       'grip': {'centre': r6(rec['grip']['centre']), 'axis': r6(rec['grip']['axis']), 'radiusM': rec['grip']['radiusM']}}
+                       'grip': {'centre': r6(rec['grip']['centre']), 'axis': r6(rec['grip']['axis']), 'radiusM': rec['grip']['radiusM']},
+                       'arm': arm_end(os.path.join(hand, 'hand-%s.glb' % side))}
     right = json.load(open(os.path.join(hand, 'hand-right.nodes.json')))
     skin = {'note': 'What the rig (./rig.ts) reads of the two built hands, and nothing else: this file goes onto the page, its record ./model.json does not. Written by the hand-in script from what the bake wrote beside each file (hand-right.nodes.json, hand-left.nodes.json); ./model.json names the scripts and their commit. No path of a file stands here: the paths are the config\'s, hands.build.models.',
             'turnsNote': 'For each hand, the turn of every bone of its skin with the hand open and with the hand shut round a grip of hands.build.macheteGripM, each as [x, y, z, w] in the frame of the bone\'s parent, as the file holds a node (the turn at rest is inside it). The left hand is the right one mirrored: a file of its own, with its own turns.',
             'gripNote': right['grip']['note'],
+            'armNote': 'In the frame of the file: the far end of the forearm, as the points of the skin round it and its middle last; the two bones that carry it, the second hanging from the first, both turning about the wrist; and the turn of each at rest, as [x, y, z, w] in its parent\'s frame. The rig says from these where the end of the arm stands at a tick, and tests/hands holds it outside the walker\'s view.',
             'hands': hands}
     dump(skin, os.path.join(root, 'src', 'hands', 'skin.json'))
     return {'note': NOTE, 'branch': branch, 'commit': commit, 'scripts': SCRIPTS,
