@@ -117,14 +117,17 @@
   "stepM": 0.16,
   "cards": true,
   "tresses": [
-   5,
-   9
+   9,
+   15
   ],
   "tressWide": [
-   0.45,
-   0.75
+   0.16,
+   0.3
   ],
   "tressRows": 4,
+  "tressTip01": 0.2,
+  "whereALimbIsSeen": true,
+  "take47Note": "Take 47 (the lead's note n2260, Dec 4, 2026, 2:11 AM MT, point 1: narrower, thinner strands, hung where a limb is seen; the look picture's fine pale strands decide. On the page of 1:27 AM MT the tresses read as flat green strips with square lower ends, hanging in the air under limbs that lie over the frame's top edge): a card is 0.16 to 0.3 of its picture's width (before 0.45 to 0.75), so its strands are drawn thinner, and 9 to 15 hang at a place (before 5 to 9); tressTip01: the share of its width a tress keeps at its lower end, to which it narrows (before: a card of one width, with a square end); whereALimbIsSeen: a tress is left out where it would show in the frame of a picture this unit is judged beside (config/showcase.json, views; world/layout.json, the cameras) while the point of the limb it hangs from lies outside that frame. Working numbers of the bake, set by eye beside LOOK.",
   "tressBowM": 0.12,
   "cardsNote": "cards: the moss is cards that wear the tresses of the moss sheet (pipeline/generated/boardwalk on agent/scenes-near, the surface hanging-moss), where the look cuts a card by its alpha; false: thin strands of their own, strands a clump, widthM wide, in steps of stepM. tresses: how many cards hang at one place of a limb. lengthM: the length of a tress, the long side of its card. tressWide: how much wider than its picture a card may be. tressRows: the rows of a card down its length. tressBowM: how far a card leaves the flat at its lower end. Take 46 (look_builder, Dec 3, 2026, 3:33 PM MT: the moss read as broad curtains on its page; the lead, 3:08 PM MT: LOOK's is long and fine): a card is 0.45 to 0.75 of its picture's width (before 1.0 to 1.5) and 5 to 9 hang at a place (before 3 to 6), so that each tress is narrower and the place as full. Working numbers of the bake, set by eye beside LOOK."
  },
@@ -1112,6 +1115,7 @@
   ],
   "besideTheWalkClearM": 0.9
  },
+ "climb": {"note": "The way down off the broken end (the lead's note n2260, Dec 4, 2026, 2:11 AM MT, point 2: broken planks slanting into the water, in place of the seven stand-in pieces). Where and how steep is no number of this file: the bake reads the way of steps a unit lays off this unit's opening from config/showcase.json (units.<unit>.build.stairs) as src/scenes/area.ts reads it, and lays boards of the deck's wood on the one line under which no board touches the walk's footing: from one rise under the deck at the upper edge of the first step to the bed at the far edge of the last. CHOSEN, working numbers of the bake: boards (how many lie side by side), gapM (between two), edgeM (kept free at each side of the steps' width), underFootM (how far under that line the highest board's face lies at least), dropM (how much further under it a board may lie), rollDeg (how far a board is rolled about its length, either way; the roll is added to its depth under the line), snappedFrom01 (where a board's snapped upper end is, as a part of the line's length from its top), snappedM (how deep the snapped end is jagged), intoBedM (how far the lower end goes on into the bed), raggedM (its edges), rows (the rows of a board down its length).", "boards": 3, "gapM": 0.03, "edgeM": 0.03, "underFootM": 0.03, "dropM": 0.05, "rollDeg": 5.0, "snappedFrom01": [0.0, 0.12], "snappedM": [0.05, 0.14], "intoBedM": 0.08, "raggedM": 0.012, "rows": 12},
  "tornPlanks": {
   "note": "Places are metres from the door point of the area (the broken end), x to the right seen from the boardwalk, z towards the boardwalk.",
   "standing": [

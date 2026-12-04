@@ -366,10 +366,13 @@ def trunk(s, part, rng):
                     if r.random() < 0.5: u0, u1 = u1, u0
                     ya = r.uniform(0, math.pi); side = Vector((math.cos(ya), 0, math.sin(ya))); across = Vector((-side.z, 0, side.x)); kk = r.random() * 99
                     o = base + Vector((r.uniform(-0.5, 0.5) * rad[i], 0, r.uniform(-0.5, 0.5) * rad[i]))  # its top inside the limb, so that no tress starts in open air
+                    if M.get('whereALimbIsSeen') and hangs_from_nothing(o, o + Vector((0, -Hc, 0))): MOSS['left'] += 1; continue
+                    MOSS['laid'] += 1; tip = M.get('tressTip01', 1.0)
                     Pm, UVm, Cm = [], [], []
                     for st in range(M['tressRows'] + 1):
                         g = st / M['tressRows']; cen = o + Vector((0, -Hc * g, 0)) + across * (M['tressBowM'] * g * nz(kk, g * 2, 0)) + side * (M['tressBowM'] * g * nz(0, g * 2, kk))
-                        Pm.append([tuple(cen - side * (Wc / 2)), tuple(cen + side * (Wc / 2))]); UVm.append([(u0, v1 + (v0 - v1) * g), (u1, v1 + (v0 - v1) * g)]); Cm.append([(1, 0, 0), (1, 0, 0)])
+                        half = Wc / 2 * (1 - (1 - tip) * g ** 1.5)  # a tress narrows to its lower end
+                        Pm.append([tuple(cen - side * half), tuple(cen + side * half)]); UVm.append([(u0, v1 + (v0 - v1) * g), (u1, v1 + (v0 - v1) * g)]); Cm.append([(1, 0, 0), (1, 0, 0)])
                     msh.grid(Pm, UVm, Cm, tuple(o + across))
             run += rng.uniform(*M['clumpEveryM'])
     # Lianas: one or two wind up the trunk, others hang from the limbs to the water.
@@ -416,6 +419,23 @@ def trunk(s, part, rng):
                 fsh.grid([[at(i, j, top) for j in range(nr + 1)] for i in range(na + 1)], [[(i / na, j / nr) for j in range(nr + 1)] for i in range(na + 1)],
                          [[(0, 0, 0)] * (nr + 1)] * (na + 1), tuple(base + out * (dp * 0.4) + Vector((0, tk * 0.1 if not top else -tk * 0.3, 0))))
 
+def judged_cameras():
+    """The cameras of the pictures this unit is judged beside (config/showcase.json, views of this unit; world/layout.json, the camera of the key's picture)."""
+    out = []
+    for view in CFG['views'].values():
+        if not isinstance(view, dict) or view.get('unit') != UNIT or view.get('beside') not in CFG['keys']: continue
+        for c in AREA.get('cameras') or []:
+            if c['picture'] != CFG['keys'][view['beside']]['now']: continue
+            ahead = (Vector(c['look_at']) - Vector(c['p'])).normalized(); right = ahead.cross(Vector((0, 1, 0))).normalized()
+            out.append((Vector(c['p']), ahead, right, right.cross(ahead), math.tan(math.radians(c['vfov_deg']) / 2), c['picture_size'][0] / c['picture_size'][1]))
+    return out
+def in_frame(cam, p):
+    at, ahead, right, up, tv, aspect = cam; v = Vector(p) - at; depth = v.dot(ahead)
+    return depth > 0.1 and abs(v.dot(right)) <= depth * tv * aspect and abs(v.dot(up)) <= depth * tv
+def hangs_from_nothing(top, low):
+    """A tress that shows in a judged frame while the point of the limb it hangs from lies outside that frame: there it would hang from nothing that is seen."""
+    return any(not in_frame(cam, top) and any(in_frame(cam, top.lerp(low, t)) for t in (0.25, 0.5, 0.75, 1.0)) for cam in JUDGED)
+JUDGED = judged_cameras(); MOSS = {'laid': 0, 'left': 0}
 LIMB_ENDS = []
 DOOR = AREA['doors'][0]['p'] if AREA.get('doors') else None
 def in_the_way(x, z, clear=1.3):
@@ -947,6 +967,54 @@ def torn_planks(part, door, rng):
         yaw = r2.uniform(0, math.pi); ax = Vector((math.cos(yaw), 0, math.sin(yaw))); az = Vector((-ax.z, 0, ax.x))
         plank(sh, Vector((d.x + x, BED_Y + r2.uniform(*Tp['sunkenOverBedM']), d.z + z)), ax, az, ln, r2.uniform(*D['plankWidthM']), D['plankThickM'], r2, ragged=0.03, tilt=(r2.uniform(-0.12, 0.12), r2.uniform(-0.05, 0.05)), ends=(-0.02, -0.02))
 
+def ways_down(door, width):
+    """The ways of steps a unit lays off this unit's opening (config/showcase.json, units.<unit>.build.stairs), read as src/scenes/area.ts reads them
+    (routeOf, lineOf, stairsOf): a stretch between two path points of the route, counted from the first point of the unit's own area, its ends trimmed,
+    in `rises` rises of one height. Each with its part id (src/scenes/standins.ts, stairPart), its upper end and its lower end."""
+    points, first = [], {}
+    for area in LAY['areas']:
+        if area.get('unit') is not None: first.setdefault(area['unit'], len(points))
+        for at in area.get('path') or []: points.append(Vector(at['p']))
+    out = []
+    for unit, U in CFG['units'].items():
+        if not isinstance(U, dict) or unit not in first: continue
+        for key, s in ((U.get('build') or {}).get('stairs') or {}).items():
+            i0, i1 = s['path']
+            if i1 - i0 != 1 or first[unit] + i0 < 0: continue
+            a, b = points[first[unit] + i0].copy(), points[first[unit] + i1].copy(); d = Vector((b.x - a.x, 0, b.z - a.z))
+            if d.length > 0: d.normalize(); a += d * s.get('trimStartM', 0); b -= d * s.get('trimEndM', 0)
+            if a.y > b.y and abs(a.y - DECK_Y) < 1e-6 and math.hypot(a.x - door[0], a.z - door[2]) <= width: out.append((f'{unit}.{key}', a, b, s))
+    return out
+
+def climb(door, width):
+    """The way down off the broken end, where a unit lays one at this unit's opening: broken boards that slant from under the deck's edge into the water and down to the bed
+    (the lead's note n2260, Dec 4, 2026, 2:11 AM MT, point 2), in place of plain steps. The walk's footing stays the steps the config gives; no board is higher than it anywhere,
+    and none lies beside the steps: checked here on every point of the boards, and the bake stops where one is."""
+    Cl = SH['climb']; D = SH['deck']
+    for part, a, b, s in ways_down(door, width):
+        rng = rng_for(f'climb:{part}'); sh = planks(part); rises = s['rises']; steps = rises - 1; drop = b.y - a.y
+        d = Vector((b.x - a.x, 0, b.z - a.z)); run = d.length; d.normalize(); across = Vector((-d.z, 0, d.x))
+        def along_of(p): return (p[0] - a.x) * d.x + (p[2] - a.z) * d.z
+        def footing(p):
+            t = along_of(p) / run
+            return a.y if t < 0 else b.y if t >= 1 else a.y + drop * (min(steps - 1, int(t * steps)) + 1) / rises
+        # The line no board may pass: from one rise under the upper floor, at the upper edge of the first step, to the lower floor at the far edge of the last.
+        # It meets each step at its upper edge and lies under it everywhere else; a board over it by h would stand h over a tread at that tread's upper edge.
+        P0 = Vector((a.x, a.y + drop / rises, a.z)); P1 = b.copy(); L = (P1 - P0).length; along = (P1 - P0).normalized(); up = across.cross(along)
+        if up.y < 0: up = -up
+        n = Cl['boards']; w = (s['widthM'] - 2 * Cl['edgeM'] - (n - 1) * Cl['gapM']) / n
+        for i in range(n):
+            off = -s['widthM'] / 2 + Cl['edgeM'] + w / 2 + i * (w + Cl['gapM']); roll = math.tan(math.radians(rng.uniform(-Cl['rollDeg'], Cl['rollDeg'])))
+            under = Cl['underFootM'] + abs(roll) * w / 2 + rng.uniform(0, Cl['dropM']); s0 = L * rng.uniform(*Cl['snappedFrom01']); s1 = L + Cl['intoBedM']
+            plank(sh, P0 + along * ((s0 + s1) / 2) + across * off - up * under, along, across, s1 - s0, w, D['plankThickM'], rng, ragged=Cl['raggedM'], tilt=(0, roll), up=up,
+                  jag=(rng.uniform(*Cl['snappedM']), 0), nu=Cl['rows'])
+        pts = [p for shp in PARTS[part].values() for p in shp.v]
+        over = max(pts, key=lambda p: p[1] - footing(p)); wide = max(abs((p[0] - a.x) * across.x + (p[2] - a.z) * across.z) for p in pts); top = max(p[1] for p in pts)
+        print('CLIMB', json.dumps({'part': part, 'boards': n, 'boardWidthM': round(w, 3), 'slantDeg': round(math.degrees(math.asin(-along.y)), 1), 'lengthOfTheLineM': round(L, 3),
+                                   'nearestUnderTheFootingM': round(footing(over) - over[1], 4), 'there': [round(v, 3) for v in over], 'widestFromTheMiddleM': round(wide, 3), 'halfTheStepsWidthM': s['widthM'] / 2,
+                                   'highestM': round(top, 3), 'waterM': WATER_Y, 'upperFloorM': a.y, 'lowerFloorM': b.y}))
+        if over[1] - footing(over) >= 0 or wide > s['widthM'] / 2: raise SystemExit(f'a board of {part} lies over the footing or beside the steps')
+
 def branch(s, part, rng):
     """The fallen branch across the deck: bark over a body that is no true round and turns at its knots, a broken end with bare old wood and its fibres,
     the stub of a limb, broken stubs of twigs, moss on its upper side (the lead, Dec 3, 2026, 3:21 PM MT: a fallen branch, not a smooth pipe)."""
@@ -1185,10 +1253,12 @@ def build():
         elif kind == 'prop' and 'plank' in name: standing_plank(s, part, rng)
         # The water's sheet is look_builder's.
     if door: torn_planks(f'{UNIT}.torn-planks-at-the-break', door, rng_for('torn planks'))
+    if door and SH.get('climb'): climb(door, AREA['doors'][0]['width'])
     # The curtain last: its cut lengths lie clear of what lies on the planks, so that must be made before them.
     for s in solids:
         if s['kind'] == 'prop' and 'curtain' in s['name'].lower(): curtain(s, f"{UNIT}.{slug(s['name'])}", rng_for(s['name']), trees)
     reeds(f'{UNIT}.reeds', trees, door or [AREA['solids'][0]['centre'][0], 0, AREA['solids'][0]['centre'][2]])
+    print('MOSS', json.dumps({'tressesLaid': MOSS['laid'], 'leftOutWhereNoLimbIsSeen': MOSS['left'], 'judgedCameras': len(JUDGED)}))
 
 def to_blender():
     for o in list(bpy.data.objects): bpy.data.objects.remove(o, do_unlink=True)
@@ -1224,23 +1294,29 @@ def nodes_of(part):
 
 def export(objects, out):
     os.makedirs(out, exist_ok=True)
-    table = []
+    table = []; others = {}
     for part in sorted({o['part'] for o in objects}):
         bpy.ops.object.select_all(action='DESELECT')
         mine = [o for o in objects if o['part'] == part]
         for o in mine: o.select_set(True)
         bpy.context.view_layer.objects.active = mine[0]
-        file = os.path.join(out, part.split('.', 1)[1].replace('#', '.') + '.glb')
+        own = part.split('.', 1)[0] == UNIT  # a part of another unit that this bake makes (the way down off the broken end) goes into a table of that unit's, beside this one
+        file = os.path.join(out, (part.split('.', 1)[1] if own else part.replace('.', '-')).replace('#', '.') + '.glb')
         bpy.ops.export_scene.gltf(filepath=file, export_format='GLB', use_selection=True, export_yup=True, export_apply=True, export_tangents=True,
                                   export_normals=True, export_texcoords=True, export_materials='EXPORT', export_vertex_color='ACTIVE', export_all_vertex_colors=True,
                                   export_active_vertex_color_when_no_material=True, export_extras=False, export_animations=False, export_cameras=False, export_lights=False)
-        table.append({'part': part.split('#')[0], **({'piece': part.split('#')[1]} if '#' in part else {}), 'file': os.path.basename(file), 'materials': sorted({o.data.materials[0].name for o in mine if o.type == 'MESH'}),
+        (table if own else others.setdefault(part.split('.', 1)[0], [])).append({'part': part.split('#')[0], **({'piece': part.split('#')[1]} if '#' in part else {}), 'file': os.path.basename(file), 'materials': sorted({o.data.materials[0].name for o in mine if o.type == 'MESH'}),
                       'triangles': sum(len(p.vertices) - 2 for o in mine if o.type == 'MESH' for p in o.data.polygons), 'bytes': os.path.getsize(file),
                       **({'nodes': nodes_of(part)} if nodes_of(part) else {})})
     made_maps = maps(out) if flag('maps') else json.load(open(os.path.join(out, 'models.json'), encoding='utf8')).get('maps', {}) if os.path.exists(os.path.join(out, 'models.json')) else {}
     json.dump({'unit': UNIT, 'seed': SEED, 'blender': bpy.app.version_string, 'frame': "the frame of world/layout.json, metres, +y up; every file stands at its place with no pose", 'vertexColour': 'red: where moss gathers; green: where wet gathers; blue: how open the skin is (1 open, 0 deep in a hollow): below 1 only in the valleys between the flutes of the trunks, from the bed up to the top of the buttress, and there no lower than 1 less trunk.hollowDeep of shapes.json of the bake; 1 at every other vertex', 'parts': table, 'maps': made_maps}, open(os.path.join(out, 'models.json'), 'w', encoding='utf8'), indent=1)
+    for unit, rows in others.items():
+        json.dump({'unit': unit, 'seed': SEED, 'blender': bpy.app.version_string, 'frame': "the frame of world/layout.json, metres, +y up; every file stands at its place with no pose",
+                   'vertexColour': 'red: where moss gathers; green: where wet gathers; blue: how open the skin is (1 open); as in models.json beside this table',
+                   'note': f'The files of the unit {unit} that the bake of the unit {UNIT} makes, and that lie in its folder: their sheets are those of models.json beside this table, by the names of their materials.',
+                   'parts': rows, 'maps': {}}, open(os.path.join(out, f'{unit}.models.json'), 'w', encoding='utf8'), indent=1)
     json.dump(GAPS, open(os.path.join(out, 'canopy-gaps.json'), 'w', encoding='utf8'), indent=1)
-    return table
+    return table + [row for rows in others.values() for row in rows]
 
 def render(mats, png, view):
     """A working look at the shapes alone: one sun at the layout's own direction over a plain even ground. Never the world's own frame."""
