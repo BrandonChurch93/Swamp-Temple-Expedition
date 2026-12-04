@@ -705,8 +705,8 @@ export function playFree(world: World, list: FreeList, each: (state: WorldState)
 /**
  * The lists of the corners of a bed with no water over them (`noFloorBoxesM` under a unit's `build`; the lead's
  * ruling of Dec 3, 2026, 8:44 PM MT, point 6: "A list presses into each corner for 10 s"). One for each box: a
- * walker made in the first state of the box's unit, a body's width off one of its sides, where a floor of his
- * lies under a water of the ground, who presses toward the middle of the box for the press of rule 4.
+ * walker made at the preset of the box's unit, who wades to a place a body's width off one of its sides, where a
+ * floor of his lies under a water of the ground, and presses toward the middle of the box for the press of rule 4.
  */
 export function cornerLists(world: World): FreeList[] {
   const figures = freeFigures(world);
@@ -727,10 +727,10 @@ export function cornerLists(world: World): FreeList[] {
       return tops.length > 0 && world.ground.waters.some((w) => inside(w.shape, p[0], p[1]) && topOf(w.shape) > Math.max(...tops));
     });
     if (!from) throw new Error(`The free walkers: beside the box ${i} of \`units.${box.unit}.build.noFloorBoxesM\` no floor of the walk lies under a water of the ground.`);
-    const put: Put = { state: row.id, p: [from[0], 0, from[1]], faces: [cx, 0, cz] };
-    const d = new Driven(world, makeState(world, seed, box.unit, put));
+    const d = new Driven(world, makeState(world, seed, box.unit));
+    if (!d.to(from, false) || d.setBackTick !== null) throw new Error(`The free walkers: from the preset of \`${box.unit}\` a walker does not come beside the box ${i} of its \`noFloorBoxesM\` (he stands at x ${d.state.walker.feet[0]}, z ${d.state.walker.feet[2]} at tick ${d.state.tick}).`);
     d.press([cx, cz], figures.pressTicks);
-    out.push({ name: `corner/press/${box.unit}/${i}`, group: 'corner', kind: 'press', gait: 'walk', seed, preset: box.unit, put, inputs: d.inputs, firstDownTick: d.firstDownTick, firstWetTick: d.firstWetTick, setBackTick: d.setBackTick });
+    out.push({ name: `corner/press/${box.unit}/${i}`, group: 'corner', kind: 'press', gait: 'walk', seed, preset: box.unit, inputs: d.inputs, firstDownTick: d.firstDownTick, firstWetTick: d.firstWetTick, setBackTick: d.setBackTick });
   }
   return out;
 }
