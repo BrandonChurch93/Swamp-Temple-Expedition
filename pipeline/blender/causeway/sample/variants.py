@@ -1,0 +1,102 @@
+"""The other heads of the causeway, each a variant of the sample head (the lead's note n2500 of Dec 4, 2026,
+point 2: every head gets a first built form from the one that stands, "each with a break, lean and root run
+of its own"). For every thing of world/layout.json that is of the sample head's kind in its area and is not
+the sample head, this writes a data file: the sample head's own (head.json) with a few numbers drawn anew
+from a chance stream of that head's own, which is the config's seed and the head's name in the layout. How
+far each number may move stands in head.json under `numbers`, each with its name and its note. A thing the
+layout turns is left out and named (the bake's footing is not worked out for a turned head).
+
+Run from the root of the repo: python3 pipeline/blender/causeway/sample/variants.py <folder for the data files>
+It prints, for each head, the file it wrote and the head's name in the layout, a tab between them.
+Imports nothing of Blender."""
+import copy
+import hashlib
+import json
+import os
+import re
+import sys
+
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, "..", "..", "..", ".."))
+
+
+def slug(name):
+    """A layout name as a file's name: lower case, a hyphen for every run of other signs (as the bake has it)."""
+    return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+
+
+def others(config, layout, unit):
+    """The other heads: (those that get a variant, those the layout turns), in the layout's order."""
+    sample = config["units"][unit]["build"]["sampleHead"]["solid"]
+    area = [a for a in layout["areas"] if a.get("unit") == unit][0]
+    kind = [s["kind"] for s in area["solids"] if s["name"] == sample][0]
+    same = [s for s in area["solids"] if s["kind"] == kind and s["name"] != sample]
+    return [s for s in same if s.get("turn_y_deg", 0) == 0], [s for s in same if s.get("turn_y_deg", 0) != 0]
+
+
+def variant(data, seed, name):
+    """The data of one other head: a deep copy of the sample head's with its own draws. Returns (data, what was drawn)."""
+    d = copy.deepcopy(data)
+    n = d["numbers"]
+    own = int(hashlib.sha256(name.encode("utf-8")).hexdigest()[:8], 16)
+    rng = np.random.default_rng([seed, own])
+    v = lambda key: n[key]["v"]
+    said = {"head": name, "seedAdd": int(rng.integers(1, v("variantSeedMost") + 1))}
+    turn, keep, thick, side, least = v("variantRootTurnDeg"), v("variantRootKeep"), v("variantRootThick"), v("variantRootSideDeg"), v("variantRootLeastM")
+    for key in ("roots", "rootsNotHeldOff"):
+        gone, moved = [], 0
+        rows = v(key)
+        for i, row in enumerate(rows):
+            if row is None:
+                continue
+            draws = rng.random(3)  # three draws a root, whatever becomes of it, so that one root's lot does not move the next root's
+            if i > 0 and draws[0] > keep:  # the first root of a list stays: the sure fork is named by its place
+                rows[i] = None
+                gone.append(i)
+                continue
+            if abs(row[0]) >= side and abs(row[1]) >= side:  # a root of the side or the back is turned about the head; a root of the face keeps its line, so the face stays as open
+                by = (2 * draws[1] - 1) * turn
+                row[0], row[1] = round(row[0] + by, 2), round(row[1] + by, 2)
+                moved += 1
+            by = thick[0] + (thick[1] - thick[0]) * draws[2]
+            row[2], row[3] = round(max(row[2] * by, least), 4), round(max(row[3] * by, least), 4)
+        said[key] = {"takenOut": gone, "turned": moved}
+    lo, hi = v("variantLeanDeg")
+    d["lean"] = [round(float(lo + (hi - lo) * rng.random()), 2), round(float(360 * rng.random()), 1)]
+    lo, hi = v("variantBandBreakAt")
+    n["bandBreak"]["v"][0] = round(float(lo + (hi - lo) * rng.random()), 3)
+    lo, hi = v("variantChips")
+    n["chipCount"]["v"] = int(rng.integers(lo, hi + 1))
+    n["keptTriangles"]["v"] = v("variantKeptTriangles")
+    d["seedAdd"] = said["seedAdd"]
+    said.update({"lean": d["lean"], "bandBreakAt": n["bandBreak"]["v"][0], "chipCount": n["chipCount"]["v"], "keptTriangles": n["keptTriangles"]["v"]})
+    said["note"] = "What variants.py drew for this head from its own chance stream (the config's seed and the head's name in the layout); every other number is the sample head's."
+    d["variant"] = said
+    return d, said
+
+
+def main():
+    out = sys.argv[1]
+    os.makedirs(out, exist_ok=True)
+    with open(os.path.join(ROOT, "config", "showcase.json")) as f:
+        config = json.load(f)
+    with open(os.path.join(ROOT, "world", "layout.json")) as f:
+        layout = json.load(f)
+    with open(os.path.join(HERE, "head.json"), encoding="utf-8") as f:
+        data = json.load(f)
+    unit = os.path.basename(os.path.dirname(HERE))
+    stand, turned = others(config, layout, unit)
+    for s in stand:
+        d, _ = variant(data, config["seed"], s["name"])
+        path = os.path.join(out, slug(s["name"]) + ".json")
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(json.dumps(d, indent=1, ensure_ascii=False) + "\n")
+        print(path + "\t" + s["name"])
+    for s in turned:
+        print("LEFT OUT, turned in the layout\t" + s["name"], file=sys.stderr)
+
+
+if __name__ == "__main__":
+    main()
