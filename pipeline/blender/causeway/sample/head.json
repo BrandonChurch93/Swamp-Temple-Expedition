@@ -1213,8 +1213,8 @@
    "note": "Starting number. The cell of the field of the wood for the kept model, in metres."
   },
   "rootTriangles": {
-   "v": 53000,
-   "note": "Starting number. A count: triangles of the kept mesh of the trunk and the roots (64000 until v56; fewer since the deeper bark of v58 made the file's maps larger and the file must stay under repo.hostedFileMaxMb). Since v65 fewer, so that the file stays under 10,000,000 bytes as well as under repo.hostedFileMaxMb (v64: 10,019,192 bytes) (before: 56000)."
+   "v": 64500,
+   "note": "Starting number. A count: triangles of the kept mesh of the trunk and the roots (64000 until v56; 56000, then 53000 from v65 to v69, for the file's weight). Since v70 as many as keep the mesh under 65,536 points in the file, seams counted (a root is a thin tube and nearly every point of it lies on a seam and is written twice: MEASURED 58,897 points for 29,678 of the mesh's own at 59,138 triangles): over that count every corner of every triangle is written in four bytes instead of two."
   },
   "rootDive": {
    "v": [
@@ -1324,11 +1324,11 @@
    "v": [
     30,
     14,
-    0.008,
+    0.011,
     150,
-    0.0015
+    0.002
    ],
-   "note": "Starting number, STATED from the sheet (bark, not hose). The bark of the roots, baked into their normal map: fibres a metre across a root, how many times longer than wide they run with an upright root, the depth of the furrows between them in metres, the grain a metre, and its depth in metres."
+   "note": "Starting number, STATED from the sheet (bark, not hose). The bark of the roots, baked into their normal map: fibres a metre across a root, how many times longer than wide they run with an upright root, the depth of the furrows between them in metres, the grain a metre, and its depth in metres. Deeper since v70 (before: 0.008 and 0.0015): in the page the roots read smooth."
   },
   "rootBakeCageM": {
    "v": 0.012,
@@ -1582,11 +1582,11 @@
   },
   "fileFernColour": {
    "v": [
-    0.07,
-    0.16,
-    0.035
+    0.12,
+    0.162,
+    0.051
    ],
-   "note": "Starting number, STATED: a green read from the fern of the sheet by eye. The colour of the stand-by material of the ferns in the file, drawn only until the recipe of look_builder dresses the material by its name."
+   "note": "Starting number, MEASURED on the sheet by code (v70): the middle colour of the sheet's green pixels (green over 1.02 of red, over 1.5 of blue, over 90 of 255), sRGB (97, 112, 64), made linear. It is a lit colour taken as the leaf's own, so the leaf draws darker than the sheet's: STATED as near enough. Until v69 a green set by eye, (0.07, 0.16, 0.035), which read too fresh and yellow. The colour of the stand-by material of the ferns in the file, drawn only until the recipe of look_builder dresses the material by its name."
   },
   "fileFernRoughness": {
    "v": 0.85,
@@ -1608,14 +1608,25 @@
     90,
     -0.15,
     -0.65,
-    0.001,
-    4
+    4,
+    0.5
    ],
-   "note": "Starting number. The far side of the head is thinned before the near one, so that the outlines the walker sees near are rounder for the same weight of file: where round the head the walker passes (degrees, counted as the roots are: 0 the middle of the face, 90 the side of his path; a test holds it to the layout), the cosine to that side from which a point counts as turned away and the cosine at which it is so fully, how hard the far side is thinned first (the factor of the thinning for its weights), and the steps of weight (a count)."
+   "note": "Starting number. The far side of the head is thinned before the near one, so that the outlines the walker sees near are rounder for the same weight of file: where round the head the walker passes (degrees, counted as the roots are: 0 the middle of the face, 90 the side of his path; a test holds it to the layout), the cosine to that side from which a point counts as turned away and the cosine at which it is so fully, the steps of weight between the two (a count), and the weight of a point on the walker's side (a point of weight 0 would never be thinned at all)."
   },
   "fileMapQuality": {
-   "v": 95,
-   "note": "Starting number. The quality at which the maps are written into the file as WebP (0 to 100)."
+   "v": 90,
+   "note": "Starting number. The quality at which the maps are written into the file as WebP (0 to 100). 95 until v69, as a number written in the script; 90 since v70: the bytes saved go to the roots (the two maps came to 2.68 MB at 95)."
+  },
+  "thinAwayFactor": {
+   "v": [
+    0.006,
+    0.15
+   ],
+   "note": "Starting number, set by trial runs (v70): how hard the far side is thinned before the near one, as the factor of the thinning for its weights: the stone's, the roots'. MEASURED in the trials, the share of triangles on the walker's side, in front and behind: the stone 0.60 without, 0.71 at 0.001, 0.78 at 0.003; the roots 0.67 without and at 0.001, 0.70 at 0.01, 0.80 at 0.05 (their edges are shorter, so they need more)."
+  },
+  "rootUvMargin": {
+   "v": 0.0008,
+   "note": "Starting number, set by a trial (v70): the gap between two islands of the roots' sheet, as a share of the sheet's side. The roots are thin tubes and their sheet is thousands of narrow islands, so the gap decides how much of the map they get: MEASURED on v70's roots, the islands cover 0.062 of the sheet at 0.003 (the stone's gap, used for the roots until v69), 0.166 at 0.001, 0.227 at 0.0005. At 0.0008 the gap is 1.6 px of a map 2048 px a side."
   }
  },
  "sheet": {
