@@ -11,7 +11,7 @@ import { makeLook, unitTablesOf } from '../../src/world/index.ts';
 import { readLook } from '../../src/world/look.ts';
 import { cutCards, cutOfSample, folderOfModel, laySecond, MAPS_BY_FILE, NO_TABLE, rowsOfFile, secondOf, Sheets, sheetsOf, type SheetLoader } from '../../src/world/maps.ts';
 import { OutsideLook } from '../../src/world/outside.ts';
-import { surfaceMaterial, surfaceNames } from '../../src/world/surfaces.ts';
+import { faceShareOf, grainMeanOf, surfaceMaterial, surfaceNames } from '../../src/world/surfaces.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const config = readRawConfig(root) as unknown as Record<string, unknown> & { seed: number; look: { file: string; lightGroups: string[] }; world: { layout: { path: string } } };
@@ -202,7 +202,7 @@ describe('the sheets of a dressed model', () => {
     surface(bark).onBeforeCompile(shader as never, null as never);
     const body = shader.fragmentShader;
     expect(body).toMatch(/#ifdef USE_MAP[^#]*sfAlbedo = texture2D\(map, vMapUv\)\.rgb \* uSfSheet\.rgb;\s*sfSeam = 0\.0;\s*#endif/);
-    expect(body).toMatch(/#ifdef USE_BUMPMAP[^#]*sfH = texture2D\(bumpMap, vBumpMapUv\)\.r;[^#]*sfAlbedo = mix\(uSfDark, uSfColour, sfH \* sfH\)[^#]*sfSeam = 0\.0;\s*#endif/);
+    expect(body).toMatch(/#ifdef USE_BUMPMAP[^#]*sfH = texture2D\(bumpMap, vBumpMapUv\)\.r;[^#]*sfAlbedo = mix\(uSfDark, uSfColour, uSfFace \* sfH \* sfH\)[^#]*sfSeam = 0\.0;\s*#endif/);
     expect(body).toMatch(/#if defined\(USE_NORMALMAP\) \|\| defined\(USE_BUMPMAP\)[^#]*sfHm \*= sfMoss;\s*#endif/);
     // The colour sheet is read after the height, so it wins where both lie.
     expect(body.indexOf('#ifdef USE_BUMPMAP')).toBeLessThan(body.indexOf('#ifdef USE_MAP'));
@@ -218,6 +218,61 @@ describe('the sheets of a dressed model', () => {
     surface(bark).onBeforeCompile(shader as never, null as never);
     const body = shader.fragmentShader;
     expect(body).toMatch(/roughnessFactor = sfRough;\s*\}\s*#ifdef USE_COLOR\s*else \{[^}]*diffuseColor\.rgb = diffuse;\s*\}\s*#endif/);
+  });
+});
+
+describe('the colour of a surface under a height sheet', () => {
+  // The lead's note n2440 of Dec 4, 2026: a surface with a sheet keeps the colour it has without one, in the look's
+  // code, for every unit that brings a sheet, and no row's number moves for it.
+  const shaderOf = (name: string): { body: string; uniforms: Record<string, { value: unknown }> } => {
+    const shader = { uniforms: {} as Record<string, { value: unknown }>, vertexShader: '#include <common>\n#include <project_vertex>', fragmentShader: '#include <common>\n#include <normal_fragment_maps>\n#include <opaque_fragment>' };
+    surface(name).onBeforeCompile(shader as never, null as never);
+    return { body: shader.fragmentShader, uniforms: shader.uniforms };
+  };
+
+  it('is, on the sheet\'s face, the made grain\'s own mean between the dark colour and the colour, and falls to the dark colour in a hollow', () => {
+    const width = look.surfaces.furrowWidth01;
+    const means = grainMeanOf(width);
+    // The plain grain lies about its middle; a furrowed one lies lower, since a furrow is dark.
+    expect(means.grain).toBeGreaterThan(0.47);
+    expect(means.grain).toBeLessThan(0.53);
+    expect(means.furrow).toBeGreaterThan(0.3);
+    expect(means.furrow).toBeLessThan(means.grain);
+    expect(faceShareOf(0, width)).toBe(means.grain);
+    expect(faceShareOf(1, width)).toBe(means.furrow);
+    expect(faceShareOf(0.5, width)).toBeCloseTo((means.grain + means.furrow) / 2, 12);
+    expect(faceShareOf(7, width)).toBe(means.furrow);
+    // The same mean at every asking: the points are laid by a fixed rule.
+    expect(grainMeanOf(width)).toEqual(means);
+    // A wider furrow darkens more of the surface.
+    expect(grainMeanOf(width * 2).furrow).toBeLessThan(means.furrow);
+    // The mean is taken with the shader's own lines: if one of them changes, this must be read again with it.
+    const { body } = shaderOf(bark);
+    for (const line of [
+      'p = fract(p * 0.3183099 + vec3(0.71, 0.113, 0.419));',
+      'return fract(p.x * p.y * p.z * (p.x + p.y + p.z));',
+      'p = p * 2.03 + vec3(11.3, 5.1, 7.7);',
+      'return s / 0.9375;',
+      'float sfN1 = mix(sfFbm(sfGp), 0.5, sfFar);',
+      'float sfFurrow = mix(smoothstep(0.0, uSfTone.x, abs(2.0 * sfFbm(sfGp * 0.5 + 3.7) - 1.0)) * (0.7 + 0.3 * sfN1), 0.7, sfFar);',
+      'float sfH = mix(sfN1, sfFurrow, uSfGrain.z);',
+      'vec3 sfAlbedo = mix(uSfDark, uSfColour, clamp(sfH * (0.75 + 0.5 * sfFine), 0.0, 1.0))',
+    ]) expect(body, line).toContain(line);
+  });
+
+  it('is handed to every surface by its own furrows, and both sets of sheets read it', () => {
+    for (const name of surfaceNames(look)) {
+      const { body, uniforms } = shaderOf(name);
+      const share = faceShareOf(look.surfaces.byName[name].furrow01, look.surfaces.furrowWidth01);
+      expect(uniforms.uSfFace.value, name).toBe(share);
+      expect(share, name).toBeGreaterThan(0.3);
+      expect(share, name).toBeLessThan(0.53);
+      expect(body).toContain('uniform float uSfFace;');
+      expect(body.split('mix(uSfDark, uSfColour, uSfFace * sfH * sfH)')).toHaveLength(2);
+      expect(body.split('mix(uSfDark, uSfColour, uSfFace * sfSecondH * sfSecondH)')).toHaveLength(2);
+      // Nowhere does a sheet's height reach the colour without it.
+      expect(body).not.toMatch(/uSfColour, sf(Second)?H \* sf/);
+    }
   });
 });
 

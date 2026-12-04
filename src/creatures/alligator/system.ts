@@ -21,7 +21,7 @@
 //   its eyes in the crossing       the walker's wade into the crossing: it comes up until only its eyes and the
 //                                  tips of its back show, and glides to the end of its line, off to one side.
 //   two scatter from the wave      the table comes to the state of the boat in the escape: two animals lie at
-//                                  the starts of the two lines of the escape, eyes up. From there the walk's
+//                                  the starts of the two lines of the escape, afloat. From there the walk's
 //                                  timetable lays them by the metres the boat has gone along its line, and by no
 //                                  tick (src/walk/scatter.ts; kit/addenda/009, rule 9): both stay at their rests
 //                                  until the boat is beyond the timetable's start, each then makes off along its
@@ -71,7 +71,8 @@ function depthIn(beat: AlligatorBeat, animal: Animal, n: AlligatorNumbers): numb
   if (beat === 'wake') return 0;
   if (beat === 'pass') return animal.alongM >= n.passAtM + n.underAfterPassM ? n.underDepthM : 0;
   if (beat === 'eyes') return n.eyesDepthM;
-  return animal.alongM >= n.lines[animal.line].lengthM ? n.underDepthM : n.eyesDepthM;
+  // The two of the escape lie afloat, as the one at the landing lies, until they are at the ends of their lines.
+  return animal.alongM >= n.lines[animal.line].lengthM ? n.underDepthM : 0;
 }
 
 /** How far along its line a beat takes an animal. */
@@ -91,9 +92,9 @@ function afterBeat(index: number, n: AlligatorNumbers): Animal[] {
   });
 }
 
-/** The animals as a beat finds them: as the beat before left them; the two of the escape at the starts of their lines, eyes up. */
+/** The animals as a beat finds them: as the beat before left them; the two of the escape at the starts of their lines, afloat as the one at the landing lies. */
 function beginBeat(index: number, n: AlligatorNumbers): AlligatorSlot {
-  if (BEATS[index] === 'scatter') return { beat: index, animals: n.scatterLines.map((line) => ({ line, alongM: 0, deepM: n.eyesDepthM })) };
+  if (BEATS[index] === 'scatter') return { beat: index, animals: n.scatterLines.map((line) => ({ line, alongM: 0, deepM: 0 })) };
   return { beat: index, animals: afterBeat(index - 1, n) };
 }
 
@@ -103,9 +104,9 @@ function laid(at: ArrivalAt, n: AlligatorNumbers): Animal {
   return at.where === 'line' ? { line: n.crossLine, alongM: at.alongM, deepM } : { line: WAY, alongM: n.restM, deepM };
 }
 
-/** One of the two of the escape as the walk's timetable has it: so far along its own line, and from its eyes up at its rest to wholly under by the timetable's share. */
+/** One of the two of the escape as the walk's timetable has it: so far along its own line, and from afloat at its rest (eyes, nostrils and the tips of its plates over the water) to wholly under by the timetable's share. */
 function scattered(line: number, at: ScatterAt, n: AlligatorNumbers): Animal {
-  const deepM = at.drawn ? n.eyesDepthM + Math.min(Math.max(at.under01, 0), 1) * (n.underDepthM - n.eyesDepthM) : n.underDepthM;
+  const deepM = at.drawn ? Math.min(Math.max(at.under01, 0), 1) * n.underDepthM : n.underDepthM;
   return { line, alongM: at.where === 'under' ? n.lines[line].lengthM : Math.min(at.alongM, n.lines[line].lengthM), deepM };
 }
 
