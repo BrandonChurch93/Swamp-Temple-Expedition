@@ -78,6 +78,12 @@ function indexOf(world: World): StepIndex {
   return ix;
 }
 
+/** Whether a cue is one of his steps: a cue of a surface in the row of the steps. An act gives one only on a floor that names no kind (./state.ts, cuesOf). */
+export function isStepCue(world: World, cue: string): boolean {
+  for (const c of indexOf(world).cues.values()) if (c === cue) return true;
+  return false;
+}
+
 /** The floor under his feet: the one whose top he stands on, there. Null where he stands on none of the list. */
 export function floorUnder(floors: readonly Floor[], x: number, z: number, y: number, epsM: number): Floor | null {
   let best: Floor | null = null;

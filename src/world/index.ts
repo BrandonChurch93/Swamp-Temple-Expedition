@@ -18,6 +18,7 @@ import { readLook, type LookNumbers, type Triple } from './look.ts';
 import { Sheets, pageSheets, type SheetLoader } from './maps.ts';
 import { LIGHT_VIEW, OutsideLook } from './outside.ts';
 import { shoreFeet } from './shore.ts';
+import { softPlacesOf } from './surfaces.ts';
 
 /** What the page hands the look at its start. */
 export interface LookFactsIn {
@@ -50,9 +51,10 @@ export function carriedPlaceOf(picture: WorldPicture): Triple | null {
  * The carried light as the drawer of models takes it: a point light at the flame, colour, strength and reach from
  * the look's file, and its least distance where the file has one (a surface nearer the flame than `leastM` metres is
  * lit as if it stood that far away). With no least distance the light is handed as it was before the key stood.
+ * Inside, where the lantern is the walker's own light, its strength is the file's times `inside.lanternTimes`.
  */
-export function carriedLightOf(look: LookNumbers, at: Triple): GroupLightOut {
-  const light = { kind: 'point' as const, at, colour: look.lantern.colour, strength: look.lantern.strength, reachM: look.lantern.reachM };
+export function carriedLightOf(look: LookNumbers, at: Triple, inside = false): GroupLightOut {
+  const light = { kind: 'point' as const, at, colour: look.lantern.colour, strength: look.lantern.strength * (inside ? look.inside.lanternTimes : 1), reachM: look.lantern.reachM };
   return look.lantern.leastM > 0 ? { ...light, leastM: look.lantern.leastM } : light;
 }
 
@@ -174,7 +176,7 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
   // The groups the outside draws are found by their place in the config's list, as ./look.ts finds them.
   const [sun, sky, openings, lantern] = groups as string[];
   const inside = new InsideLook({ look, layout: facts.layout, openings });
-  const outside = new OutsideLook({ seed, look, groups: { sun, sky, lantern }, directionToSun, waterY: wet.waterY, covers, around, roundSides, exposure: look.exposure.byArea[wet.id], shore: shoreFeet(facts.layout, look.water.weedShoreUnderM, look.water.weedShoreRiseM) });
+  const outside = new OutsideLook({ seed, look, groups: { sun, sky, lantern }, directionToSun, waterY: wet.waterY, covers, around, roundSides, exposure: look.exposure.byArea[wet.id], shore: shoreFeet(facts.layout, look.water.weedShoreUnderM, look.water.weedShoreRiseM), soft: softPlacesOf(facts.layout, look.surround.softLightByPlace) });
   outside.shadowWithSample = true;
   // The units' tables are read from the config whether or not sheets are bound, so that a cut that lacks one says so.
   const unitTables = unitTablesOf(facts.config);
@@ -192,7 +194,8 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
     get grade(): GradeNumbers | undefined {
       return area?.outside ? { ...outside.grade, exposure: look.exposure.byArea[area.id] } : undefined;
     },
-    lights: (_tick: number, _world: unknown, carriedLight?: Triple | null) => carriedLight ? { ...lights, [lantern]: carriedLightOf(look, carriedLight) } : lights,
+    // The flame is inside where it stands in an area of the layout that is not outside; between areas it burns as outside.
+    lights: (_tick: number, _world: unknown, carriedLight?: Triple | null) => carriedLight ? { ...lights, [lantern]: carriedLightOf(look, carriedLight, areaAt(areas, carriedLight)?.outside === false) } : lights,
     setPicture(picture: WorldPicture): void {
       // The carried light moves with the walker, tick by tick, while the list of stand-ins stays: its place is
       // taken before anything below returns early. A picture without the field is one where no light is carried.

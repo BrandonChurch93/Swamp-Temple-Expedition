@@ -1219,7 +1219,13 @@ function withGrip(c: Ctx, act: Input, done: () => boolean): void {
   bendFor(p, at[1]);
   p.duckM = Math.max(p.duckM, under);
   headUnder(p, at[1]);
-  lookAt(p, at, 0.7);
+  // With his eyes under the water his look stays on the thing itself through the pull, not on the point his hand
+  // closes on (the lead's note n2440, point 2, fault 5): the middle between where the thing lay as he came and
+  // where the scene has it at each tick, so that it stands in the middle of his view before and after it gives.
+  const surface = p.surfaceAt(p.feet[0], p.feet[2]);
+  const lay = found.shape.centre;
+  const middle = (): Vec3 => { const now = (shapesFor(p, act)[0]?.shape ?? found.shape).centre; return [(lay[0] + now[0]) / 2, (lay[1] + now[1]) / 2, (lay[2] + now[2]) / 2]; };
+  lookAt(p, surface !== null && p.state.walker.head.p[1] < surface ? middle : at, 0.7);
   handTo(p, hand, at, 0.07, 1.2);
   p.grip(hand, true);
   p.wait(0.35);
@@ -1507,6 +1513,39 @@ function staysOf(p: Performer): { stays: Stay[]; times: number } {
 }
 
 /**
+ * What lies under the water that his eyes are under (world/layout.json, the stop at the kerb of the flooded room:
+ * "Head under: look into the pool, find the ring on the sunken head among fish and sunken statues"): the things of
+ * the unit he stands in whose top lies under that water's surface, a point in the upper half of each, the furthest
+ * first and the nearest last. None where his eyes are over the water.
+ */
+function sunken(p: Performer): Vec3[] {
+  const w = p.state.walker;
+  const eye = w.head.p;
+  const surface = p.surfaceAt(p.feet[0], p.feet[2]);
+  if (surface === null || eye[1] >= surface) return [];
+  const unit = w.table.at.split('.')[0];
+  const areas = p.world.sources.layout.areas as unknown as { unit?: string; solids?: { kind?: string; centre: number[]; size: number[] }[] }[];
+  const things = areas.filter((a) => a.unit === unit).flatMap((a) => a.solids ?? [])
+    .filter((s) => Array.isArray(s.centre) && Array.isArray(s.size) && ['statue', 'rock', 'prop', 'root'].includes(s.kind ?? ''))
+    .filter((s) => (s.centre[1] as number) + (s.size[1] as number) / 2 < surface);
+  const far = (s: { centre: number[] }): number => Math.hypot((s.centre[0] as number) - eye[0], (s.centre[2] as number) - eye[2]);
+  return things.sort((a, b) => far(b) - far(a)).map((s): Vec3 => [s.centre[0] as number, (s.centre[1] as number) + (s.size[1] as number) / 4, s.centre[2] as number]);
+}
+
+/** The seconds the layout plans for the stop of the way that lies nearest to his feet in the unit he stands in (`stop_s`); 0 where that unit has no stop. */
+function stopSecondsHere(p: Performer): number {
+  const unit = p.state.walker.table.at.split('.')[0];
+  const areas = p.world.sources.layout.areas as unknown as { unit?: string; path?: { p: number[]; stop_s?: number }[] }[];
+  let best: { far: number; seconds: number } | null = null;
+  for (const a of areas) if (a.unit === unit) for (const point of a.path ?? []) {
+    if (!((point.stop_s ?? 0) > 0)) continue;
+    const far = Math.hypot(point.p[0] - p.feet[0], point.p[point.p.length - 1] - p.feet[2]);
+    if (best === null || far < best.far) best = { far, seconds: point.stop_s as number };
+  }
+  return best?.seconds ?? 0;
+}
+
+/**
  * More time at what already stands (kit/03-METHOD.md, The performer, the named fallback of the length of the
  * play): he stands and looks, at the thing and about him by turns, each look as far and as long as the seed
  * draws. He is not slowed, nothing is added, and the pause is never frozen: the head, the breath and the hands go on.
@@ -1514,6 +1553,19 @@ function staysOf(p: Performer): { stays: Stay[]; times: number } {
 function stay(c: Ctx, looks: number, times: number, shape: SceneReach['shape'] | undefined): void {
   const p = c.p;
   settle(p, c.r);
+  const sunk = shape === undefined ? sunken(p) : [];
+  if (sunk.length > 0) {
+    // Under the water he does not linger (the lead's note n2440 of Dec 4, 2026, 10:24 AM MT, point 2, faults 1 and
+    // 2): each look is the shortest look (performer.build.lookSeconds), at a thing that lies sunken in the pool, and
+    // there are as many as the seconds the layout plans for the stop hold beside one longest look, which is left
+    // for the look the grip itself gives the thing. The furthest thing first; then the nearest ones, the nearest
+    // of all (the ring) last.
+    const [least, most] = p.n.lookSeconds;
+    const count = Math.min(looks, sunk.length, Math.max(1, Math.floor((stopSecondsHere(p) - most) / least)));
+    const seen = count <= 1 ? sunk.slice(-1) : count >= sunk.length ? sunk : [sunk[0] as Vec3, ...sunk.slice(sunk.length - (count - 1))];
+    for (const at of seen) { p.gaze = at; p.wait(least); }
+    return;
+  }
   for (let i = 0; i < looks; i += 1) {
     if (shape !== undefined && i % 2 === 0) lookAt(p, pointIn(p, shape, 0.1), times);
     else { const [least, most] = p.n.lookSeconds; lookAround(p, 1); p.wait((least + (most - least) * p.stream('stay').next()) * (times - 1)); }

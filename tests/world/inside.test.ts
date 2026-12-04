@@ -319,11 +319,11 @@ describe('the lights of the inside', () => {
     // From below against from above: over 0, and under 3. The first bound, under 1 (less from below), was set before a
     // frame of the hall's roof was measured: with 0.6 the roof at spider.test read 24 of 255 beside S08's 67, since the
     // daylight comes down as shafts onto the floor and the vault has only what the floor throws back (the lead's note
-    // n2422 of Dec 4, 2026; the measures stand in the note of bounceBelow01 in the look file). At 3 and over the
+    // n2422 of Dec 4, 2026; the measures stand in the note of bounceBelowTimes in the look file). At 3 and over the
     // undersides would outshine the lit floor's own soft light threefold: no picture of the inside shows that.
-    expect(n.bounceBelow01).toBeGreaterThan(0);
-    expect(n.bounceBelow01).toBeLessThan(3);
-    expect(inside.soft.groundColor.r).toBeCloseTo(inside.soft.color.r * n.bounceBelow01, 6);
+    expect(n.bounceBelowTimes).toBeGreaterThan(0);
+    expect(n.bounceBelowTimes).toBeLessThan(3);
+    expect(inside.soft.groundColor.r).toBeCloseTo(inside.soft.color.r * n.bounceBelowTimes, 6);
     const lights: THREE.Object3D[] = [];
     inside.rig.traverse((o) => { if ((o as THREE.Light).isLight) lights.push(o); });
     expect(lights.length).toBe(fires.length + 1);

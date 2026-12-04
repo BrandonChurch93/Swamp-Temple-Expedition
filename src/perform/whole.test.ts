@@ -15,6 +15,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { SPIDER } from '../creatures/spider/rig.ts';
 import { boarding } from '../scenes/escape/system.ts';
 import { gapPoint, shutRows } from '../scenes/gate/system.ts';
+import { reachAt } from '../scenes/reach.ts';
 import type { Pose, Vec3, WorldState } from '../walk/contract.ts';
 import { inside } from '../walk/geometry.ts';
 import { TAKE_FORMAT } from '../walk/play.ts';
@@ -128,13 +129,132 @@ const lineInM = (() => {
 /** Where each hand stood at each tick of the way in, as the states of the take have them: the tick, then the main hand's point and the other's. */
 const handsIn: number[] = [];
 
+/** The lead's note n2440 of Dec 4, 2026, 10:24 AM MT, point 2, in its own numbers: "bring his time under the water from 20.5 s to 12 s at most"; "under the water no head turn faster than half of today's fastest (207 degrees a second)". */
+const UNDER_MOST_S = 12;
+const UNDER_TURN_MOST_DPS = 207 / 2;
+/**
+ * The watch of his head under the water on the way in (the lead's note n2440, point 2: the stop at the kerb of the
+ * flooded room). At each tick his eyes are under the water he stands in: which sunken things of the unit (the
+ * solids of world/layout.json of the kinds statue, rock, prop and root whose top lies under that water) stand in
+ * the frame drawn from his head, which of them stand within its middle third (the nearest to him first), how fast
+ * his head turns, and, while a hand of his that closed under the water is closed, where the thing it closed on
+ * stands in the frame: where the scene has it as the hand closes, and where the scene has it at that tick.
+ */
+function poolWatch(of: typeof world) {
+  type Row = { tick: number; at: string; seen: string[]; mid: string[]; dps: number; pull: { lay: boolean; now: boolean } | null };
+  const rows: Row[] = [];
+  const areas = of.sources.layout.areas as unknown as { unit?: string; solids?: { name?: string; kind?: string; centre: number[]; size: number[] }[] }[];
+  const third = (f: ReturnType<typeof framed>): boolean => f.ahead && Math.abs(f.x) <= 1 / 3 && Math.abs(f.y) <= 1 / 3;
+  let before: number[] | null = null;
+  let gripped: { verb: string; thing: string; lay: Vec3 } | null = null;
+  // The hand that closed while his eyes were under, and whether each hand was closed at the tick before.
+  let closed: 'main' | 'other' | null = null;
+  const held = { main: false, other: false };
+  // Where the scene had each thing a hand can reach as his eyes went under: before any of them gave.
+  const lay = new Map<string, Vec3>();
+  const firstThird = new Map<string, number>();
+  let furthest: { name: string; far: number } | null = null;
+  return {
+    rows, firstThird,
+    get furthest() { return furthest?.name ?? null; },
+    get gripped() { return gripped?.thing ?? null; },
+    under: (state: WorldState): boolean => !wayOut.has(state.walker.table.at) && state.walker.waterYM !== null && state.walker.waterYM !== undefined && state.walker.head.p[1] < state.walker.waterYM,
+    see(_was: WorldState, inputs: { grip: Record<'main' | 'other', boolean> } | null, state: WorldState): void {
+      const w = state.walker;
+      const [qx, qy, qz, qw] = w.head.q;
+      const ahead = [-2 * (qx * qz + qw * qy), -2 * (qy * qz - qw * qx), -(1 - 2 * (qx * qx + qy * qy))];
+      const was = before;
+      before = ahead;
+      const grip = inputs?.grip ?? { main: false, other: false };
+      const under = this.under(state);
+      for (const name of ['main', 'other'] as const) {
+        if (under && closed === null && grip[name] && !held[name]) closed = name;
+        if (closed === name && !grip[name]) closed = null;
+        held[name] = grip[name];
+      }
+      if (!under) return;
+      const unit = w.table.at.split('.')[0];
+      const things = areas.filter((a) => a.unit === unit).flatMap((a) => a.solids ?? []).filter((solid) => ['statue', 'rock', 'prop', 'root'].includes(solid.kind ?? '') && solid.centre[1] + solid.size[1] / 2 < (w.waterYM as number));
+      const seen: string[] = [];
+      const mid: { name: string; far: number }[] = [];
+      for (const thing of things) {
+        const name = thing.name ?? '';
+        const f = framed(of, w.head, thing.centre as unknown as Vec3);
+        const far = Math.hypot(thing.centre[0] - w.head.p[0], thing.centre[2] - w.head.p[2]);
+        if (rows.length === 0 && (furthest === null || far > furthest.far)) furthest = { name, far };
+        if (!inFrame(f)) continue;
+        seen.push(name);
+        if (!third(f)) continue;
+        mid.push({ name, far });
+        if (!firstThird.has(name)) firstThird.set(name, state.tick);
+      }
+      const dot = was === null ? 1 : Math.max(-1, Math.min(1, ahead[0] * was[0] + ahead[1] * was[1] + ahead[2] * was[2]));
+      if (rows.length === 0) for (const one of reachAt(of, state)) if (one.by === 'scene') lay.set(`${one.verb} ${one.thing}`, [one.shape.centre[0], one.shape.centre[1], one.shape.centre[2]]);
+      let pull: Row['pull'] = null;
+      const hand = closed;
+      if (hand !== null) {
+        const reach = reachAt(of, state).filter((one) => one.by === 'scene');
+        if (gripped === null) {
+          const gap = (one: (typeof reach)[number]): number => Math.hypot(one.shape.centre[0] - w.hands[hand].p[0], one.shape.centre[1] - w.hands[hand].p[1], one.shape.centre[2] - w.hands[hand].p[2]);
+          const one = [...reach].sort((a, b) => gap(a) - gap(b))[0];
+          if (one !== undefined) gripped = { verb: one.verb, thing: one.thing, lay: lay.get(`${one.verb} ${one.thing}`) ?? [one.shape.centre[0], one.shape.centre[1], one.shape.centre[2]] };
+        }
+        if (gripped !== null) {
+          const its = gripped;
+          const now = reach.find((one) => one.verb === its.verb && one.thing === its.thing)?.shape.centre ?? its.lay;
+          pull = { lay: third(framed(of, w.head, its.lay)), now: third(framed(of, w.head, [now[0], now[1], now[2]])) };
+        }
+      }
+      rows.push({ tick: state.tick, at: w.table.at, seen, mid: mid.sort((a, b) => a.far - b.far).map((one) => one.name), dps: (Math.acos(dot) * 180) / Math.PI / of.tickSeconds, pull });
+    },
+  };
+}
+/** What each second under the water shows, in words: what stood within the middle third of his view for half of it or more (the nearest to him first), and what else stood in his view in it. */
+function poolSeconds(of: typeof world, watch: ReturnType<typeof poolWatch>): string[] {
+  const per = Math.round(1 / of.tickSeconds);
+  const out: string[] = [];
+  for (let i = 0; i < watch.rows.length; i += per) {
+    const part = watch.rows.slice(i, i + per);
+    const count = new Map<string, number>();
+    for (const row of part) for (const name of row.mid) count.set(name, (count.get(name) ?? 0) + 1);
+    const mid = [...count.entries()].filter((one) => one[1] * 2 >= part.length).map((one) => one[0]);
+    const else_ = [...new Set(part.flatMap((row) => row.seen))].filter((name) => !mid.includes(name));
+    out.push(`second ${i / per + 1} (ticks ${part[0].tick} to ${part[part.length - 1].tick}${part.some((row) => row.pull !== null) ? ', his hand closed on the thing' : ''}): in the middle third of his view, ${mid.join(' | ') || 'no sunken thing (his head is turning)'}; else in his view, ${else_.join(' | ') || 'no other'}`);
+  }
+  return out;
+}
+/** What the watch of his head under the water holds against him, one line for each. */
+function poolFaults(of: typeof world, watch: ReturnType<typeof poolWatch>): string[] {
+  const rows = watch.rows;
+  const out: string[] = [];
+  if (rows.length === 0) return ['his eyes are never under the water on the way in'];
+  const seconds = rows.length * of.tickSeconds;
+  if (seconds > UNDER_MOST_S) out.push(`his eyes are under the water for ${seconds.toFixed(1)} s from tick ${rows[0].tick}: over ${UNDER_MOST_S} s`);
+  const per = Math.round(1 / of.tickSeconds);
+  for (let i = 0; i + per <= rows.length; i += per) {
+    const blank = rows.slice(i, i + per).filter((row) => row.seen.length === 0).length;
+    if (blank * 2 > per) out.push(`second ${i / per + 1} under the water (from tick ${rows[i].tick}) shows no sunken thing at ${blank} of its ${per} ticks`);
+  }
+  const pull = rows.filter((row) => row.pull !== null);
+  const far = watch.furthest === null ? undefined : watch.firstThird.get(watch.furthest);
+  if (pull.length === 0) out.push('no hand of his closes on a thing under the water');
+  else if (far === undefined || far >= pull[0].tick) out.push(`the furthest sunken thing (${watch.furthest}) does not stand in the middle third of his view before his hand closes at tick ${pull[0].tick}`);
+  const fast = rows.filter((row) => row.dps > UNDER_TURN_MOST_DPS);
+  const most = rows.reduce((a, b) => (b.dps > a.dps ? b : a));
+  if (fast.length > 0) out.push(`his head turns ${most.dps.toFixed(1)} degrees a second at tick ${most.tick} under the water: over ${UNDER_TURN_MOST_DPS}, at ${fast.length} ticks`);
+  const off = pull.filter((row) => row.pull !== null && !(row.pull.lay && row.pull.now));
+  if (off.length > 0) out.push(`through the pull (ticks ${pull[0].tick} to ${pull[pull.length - 1].tick}) what his hand closed on (${watch.gripped}) stands outside the middle third of his view at ${off.length} of ${pull.length} ticks, first at ${off[0].tick}`);
+  return out;
+}
+const pool = poolWatch(world);
+
 beforeAll(() => {
   const halfM = Math.hypot(gapInside[0] - gapMiddle[0], gapInside[2] - gapMiddle[2]);
   const [ux, uz] = [(gapInside[0] - gapMiddle[0]) / halfM, (gapInside[2] - gapMiddle[2]) / halfM];
   const atGap = shutRows(world).follows;
   const carried = boarding(world.sources, world.table).carried;
   run = perform(world, n.wholeTake, world.sources.config.seed, (was, inputs, state) => {
-    watch.see(was, inputs, state); view.see(was, inputs, state); touch.see(was, inputs, state); skin.see(was, inputs, state); body.see(was, inputs, state); cuts.see(was, inputs, state); ways.see(was, inputs, state); carry.see(was, inputs, state);
+    watch.see(was, inputs, state); view.see(was, inputs, state); touch.see(was, inputs, state); skin.see(was, inputs, state); body.see(was, inputs, state); cuts.see(was, inputs, state); ways.see(was, inputs, state); carry.see(was, inputs, state); pool.see(was, inputs, state);
     if (!rideIn.over) {
       if (rideIn.first === '') rideIn.first = was.walker.table.at;
       const under = (at: typeof state) => movingOf(world, at).flatMap((m) => m.moving.floors).find((f) => inside(f.shape, at.walker.feet[0], at.walker.feet[2]))?.shape.centre;
@@ -455,6 +575,37 @@ describe('the first whole take', () => {
     expect(faults.some((line) => line.includes('he looks down at the water from tick'))).toBe(true);
     expect(faults.some((line) => line.includes('he looks down at his footing from tick'))).toBe(true);
     expect(faults.some((line) => line.includes('his record has 0 looks on the way at'))).toBe(true);
+  }, NO_CLOCK);
+
+  it('looks into the pool with his head under the water, and not long (the lead\'s note n2440, point 2, faults 1, 2, 4 and 5): his eyes are under for 12 s at most; each second shows a sunken thing; the furthest sunken thing stands in the middle third of his view before his hand closes; his head turns no faster than 103.5 degrees a second; and through the pull the ring stands within the middle third of his view, where it lay and where the scene has it', () => {
+    for (const line of poolSeconds(world, pool)) console.info(`the whole take, under the water: ${line}.`);
+    const most = pool.rows.reduce((a, b) => (b.dps > a.dps ? b : a));
+    const pull = pool.rows.filter((row) => row.pull !== null);
+    console.info(`the whole take: his eyes are under the water from tick ${pool.rows[0].tick} to ${pool.rows[pool.rows.length - 1].tick}, ${(pool.rows.length * world.tickSeconds).toFixed(2)} s; his fastest head turn there, ${most.dps.toFixed(1)} degrees a second at tick ${most.tick}; a hand that closed under the water is closed from tick ${pull[0]?.tick} to ${pull[pull.length - 1]?.tick} on \`${pool.gripped}\`; the furthest sunken thing, ${pool.furthest}, first in the middle third at tick ${pool.furthest === null ? undefined : pool.firstThird.get(pool.furthest)}.`);
+    expect(poolFaults(world, pool)).toEqual([]);
+    expect(pool.rows[pool.rows.length - 1].tick - pool.rows[0].tick).toBe(pool.rows.length - 1);
+  });
+
+  it('a broken copy fails: a performer who, once his eyes are under, no longer knows of the water he stands in looks about him as he does in the air, and each is named: the time under, the seconds that show no sunken thing, the furthest thing never in the middle, the head\'s turn, and the ring outside the middle third through the pull', () => {
+    class Enough extends Error {}
+    const watch = poolWatch(world);
+    let his: Performed['performer'] | null = null;
+    try {
+      perform(world, n.wholeTake, world.sources.config.seed, (was, inputs, state) => {
+        watch.see(was, inputs, state);
+        if (watch.under(state) && his !== null) his.surfaceAt = () => null;
+        if (watch.rows.length > 0 && !watch.under(state)) throw new Enough();
+      }, (performer) => { his = performer; });
+    } catch (e) {
+      if (!(e instanceof Enough)) throw e;
+    }
+    const faults = poolFaults(world, watch);
+    console.info(`the whole take, broken: ${faults.join('; ')}`);
+    expect(faults.some((line) => line.includes(`over ${UNDER_MOST_S} s`))).toBe(true);
+    expect(faults.some((line) => line.includes('shows no sunken thing'))).toBe(true);
+    expect(faults.some((line) => line.includes('does not stand in the middle third of his view before his hand closes'))).toBe(true);
+    expect(faults.some((line) => line.includes('degrees a second at tick'))).toBe(true);
+    expect(faults.some((line) => line.includes('stands outside the middle third of his view'))).toBe(true);
   }, NO_CLOCK);
 
   it('keeps the hands clear of the world: a hand touches a solid only where an act of the table has it touch that thing, and it is inside none', () => {
