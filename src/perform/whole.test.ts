@@ -289,6 +289,16 @@ describe('the first whole take', () => {
     expect(touch.faults).toEqual([]);
   });
 
+  it('moves without a fault of the motion watch at any tick of the whole take: the head leads the body, the feet, the turns, the head and the hands change smoothly, no pause is frozen, the hands and the head keep clear of each other and of the world; a hand at the solid that the thing of its act itself lies within (addendum 009, rule 11: ring 1 on the sunken head in the deep pool) is counted and said, not failed', () => {
+    // The lead's ruling of Dec 3, 2026, 8:04 AM MT on ring 1: the check counts and says those ticks, fails on none
+    // of them only where the thing of the act lies within that solid, and lets no other touching through. The
+    // count is the same as the watch of the touchings has for the touchings of that kind.
+    const within = touch.touchings.filter((t) => t.act !== null && !t.tool && t.thingWithin);
+    console.info(`the whole take: ${watch.faults.length} faults of the motion watch in ${watch.measures.ticks} ticks; ${watch.measures.withinByActTicks} ticks of a hand at the solid that the thing of its act lies within, said and not failed${within.map((t) => ` (\`${t.act}\`: the ${t.hand} hand at \`${t.solid}\`, ticks ${t.from} to ${t.from + t.ticks - 1})`).join('')}.`);
+    expect(watch.measures.withinByActTicks).toBe(within.reduce((sum, t) => sum + t.ticks, 0));
+    expect(watch.faults).toEqual([]);
+  });
+
   // The lead's word of Dec 3, 2026, 11:58 AM MT: the take's count of touchings reads the layout's rough solids; a
   // dressed creature's skin is measured by the creatures' own function, and a take in which one touches him fails.
   // Where this tree has no such measure the test is passed over, and shows as passed over: it never says clear.
