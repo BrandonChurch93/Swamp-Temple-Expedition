@@ -126,12 +126,17 @@ const toUnit = (v: Vec3): Vec3 | null => { const n = length(v); return n > 1e-9 
 
 /**
  * The elbow a hand's forearm aims at (the lead's ruling of Dec 3, 2026, 5:38 PM MT, point 3): a place on the
- * walker's body below his eyes and on the hand's own side, drawn back behind his middle (hands.build.arm; the eyes
- * are walk.eyeHeightM above his feet). It moves with the body alone: nothing is kept from tick to tick.
+ * walker's body below his eyes and on the hand's own side, drawn back behind his middle (hands.build.arm). It is
+ * placed from where his eyes are at the tick (the body's `eyesUpM` over his feet), not from the standing eye
+ * height (the lead's note n2180 of Dec 4, 2026, 12:51 AM MT, point 1): while he ducks or crouches it comes down
+ * with his head, so that the forearm comes into his view from below or from the side in every state. Placed from
+ * the standing height it stood 0.60 m over the eyes of a walker ducked under the water, and the forearm of a
+ * hand in his view ran up out of the top of it (MEASURED by perform_builder on `agent/perform` `5c7f71ae`, 18
+ * ticks). It moves with the body alone: nothing is kept from tick to tick.
  */
 export function elbowOf(world: World, slot: HandsSlot, hand: HandName): Vec3 {
   const arm = buildOf(world).arm;
-  return onBody(slot.body, hand, [arm.elbowToSideM, world.sources.config.walk.eyeHeightM - arm.elbowBelowEyesM, arm.elbowBehindM]);
+  return onBody(slot.body, hand, [arm.elbowToSideM, slot.body.eyesUpM - arm.elbowBelowEyesM, arm.elbowBehindM]);
 }
 
 /** The turn that brings one direction onto another by the shortest way (each of length 1). */
@@ -152,11 +157,12 @@ const chained = (names: string[], of: (name: string) => Quat): Quat => names.red
 /**
  * The walker's shoulder on a hand's side (the lead's note n2130 of Dec 3, 2026, 10:45 PM MT, point 2): a place on
  * his body under his eyes, to the hand's side and a little behind his middle (hands.build.arm). The upper arm
- * hangs from it. It moves with the body alone.
+ * hangs from it. Like the elbow it is placed from where his eyes are at the tick (the body's `eyesUpM`), and
+ * comes down with his head while he ducks. It moves with the body alone.
  */
 export function shoulderOf(world: World, slot: HandsSlot, hand: HandName): Vec3 {
   const arm = buildOf(world).arm;
-  return onBody(slot.body, hand, [arm.shoulderToSideM, world.sources.config.walk.eyeHeightM - arm.shoulderBelowEyesM, arm.shoulderBehindM]);
+  return onBody(slot.body, hand, [arm.shoulderToSideM, slot.body.eyesUpM - arm.shoulderBelowEyesM, arm.shoulderBehindM]);
 }
 
 /**
@@ -169,7 +175,7 @@ export function shoulderOf(world: World, slot: HandsSlot, hand: HandName): Vec3 
  */
 export function behindShoulderOf(world: World, slot: HandsSlot, hand: HandName): Vec3 {
   const arm = buildOf(world).arm;
-  return onBody(slot.body, hand, [arm.shoulderToSideM, world.sources.config.walk.eyeHeightM - arm.shoulderBelowEyesM, arm.elbowBehindM]);
+  return onBody(slot.body, hand, [arm.shoulderToSideM, slot.body.eyesUpM - arm.shoulderBelowEyesM, arm.elbowBehindM]);
 }
 
 const plus = (a: Vec3, b: Vec3, times = 1): Vec3 => [a[0] + b[0] * times, a[1] + b[1] * times, a[2] + b[2] * times];
