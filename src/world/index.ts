@@ -14,7 +14,7 @@ import type { FrameRenderer, GradeNumbers, SampleContext } from '../core/rendere
 import type { WorldPicture } from '../core/standins.ts';
 import { configPaths } from './config-paths.ts';
 import { InsideLook } from './inside.ts';
-import { readLook, type Triple } from './look.ts';
+import { readLook, type LookNumbers, type Triple } from './look.ts';
 import { Sheets, pageSheets, type SheetLoader } from './maps.ts';
 import { LIGHT_VIEW, OutsideLook } from './outside.ts';
 import { shoreFeet } from './shore.ts';
@@ -30,7 +30,8 @@ export interface LookFactsIn {
 /** The light of one group, as the drawer of models takes it (src/core/draw.ts, GroupLight). */
 export type GroupLightOut =
   | { kind: 'far'; to: Triple; colour: Triple; strength: number }
-  | { kind: 'dome'; above: Triple; below: Triple; strength: number };
+  | { kind: 'dome'; above: Triple; below: Triple; strength: number }
+  | { kind: 'point'; at: Triple; colour: Triple; strength: number; reachM: number };
 
 /** What the look is handed to draw a sample from. */
 export interface LookSceneIn {
@@ -39,11 +40,28 @@ export interface LookSceneIn {
   picture: WorldPicture;
 }
 
+/** Where the flame of the carried light is, by the picture of a tick: null where the picture names none. */
+export function carriedPlaceOf(picture: WorldPicture): Triple | null {
+  const at = (picture as { carriedLight?: readonly number[] | null }).carriedLight;
+  return Array.isArray(at) && at.length === 3 && at.every((n) => Number.isFinite(n)) ? [at[0], at[1], at[2]] : null;
+}
+
+/** The carried light as the drawer of models takes it: a point light at the flame, colour, strength and reach from the look's file. */
+export function carriedLightOf(look: LookNumbers, at: Triple): GroupLightOut {
+  return { kind: 'point', at, colour: look.lantern.colour, strength: look.lantern.strength, reachM: look.lantern.reachM };
+}
+
 /** The hook the page is handed. */
 export interface LookOut {
   readonly grade?: GradeNumbers;
   readonly views: readonly string[];
-  lights(tick: number, world: unknown): Readonly<Record<string, GroupLightOut>>;
+  /**
+   * The light groups at a tick. `carriedLight` is where the flame of the carried light is in the world, in metres:
+   * with a place the group of the carried light is handed too, as a point light with the look file's numbers; with
+   * none (left out, or null) the list is the one of a world where no light is carried, the same object every time.
+   */
+  lights(tick: number, world: unknown, carriedLight?: Triple | null): Readonly<Record<string, GroupLightOut>>;
+  /** Takes the picture of a tick. Its `carriedLight`, where it has one, is where the flame is: the look lights from there. */
   setPicture(picture: WorldPicture): void;
   beginFrame(frame: FrameRenderer, seconds: number, tierSamples: number, tier?: string): void;
   drawSample(ctx: SampleContext, scene: LookSceneIn): void;
@@ -169,8 +187,11 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
     get grade(): GradeNumbers | undefined {
       return area?.outside ? { ...outside.grade, exposure: look.exposure.byArea[area.id] } : undefined;
     },
-    lights: () => lights,
+    lights: (_tick: number, _world: unknown, carriedLight?: Triple | null) => carriedLight ? { ...lights, [lantern]: carriedLightOf(look, carriedLight) } : lights,
     setPicture(picture: WorldPicture): void {
+      // The carried light moves with the walker, tick by tick, while the list of stand-ins stays: its place is
+      // taken before anything below returns early. A picture without the field is one where no light is carried.
+      outside.setLantern(carriedPlaceOf(picture));
       area = areaAt(areas, picture.eyes.p);
       if (!area?.outside) return;
       // The look lays the stand-ins out itself, once for each list that differs: the things move at ticks, not at frames.
@@ -191,7 +212,8 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
         // (the sun and the sky of the outside) are hidden for the sample and the inside's own stand in the group.
         const dark: THREE.Object3D[] = [];
         scene.group.traverse((o) => {
-          if ((o as THREE.Light).isLight === true && o.visible) {
+          // The carried light stays: it is the walker's own, inside as outside, and the drawer has it from `lights`.
+          if ((o as THREE.Light).isLight === true && o.visible && (o as THREE.PointLight).isPointLight !== true) {
             o.visible = false;
             dark.push(o);
           }
