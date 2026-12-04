@@ -161,7 +161,7 @@ def roof_tree():
     bark.grid(P, UV, C, (c[0], (foot + yf) / 2, c[2]))
     # The crown: a dome over the fork. Its top is the top of the layout's tree; its width and its lower edge are CHOSEN (shapes.json).
     R = T['crownRadiusM']; yl, yt = yf + T['leavesOverForkM'], top; ax, az = c[0], c[2]; rf = Rt * T['forkOfTrunk']
-    def under(rho): return yl + (yt - yl) * T['underDomeRise01'] * (1 - min(rho, 1.0)) ** 1.5
+    def under(rho): return yl + (yt - yl) * T['underDomeRise01'] * (1 - min(rho, 1.0)) ** 1.5 - T['rimDroopM'] * min(rho, 1.0) ** 2
     def over(rho): return yl + (yt - yl) * math.sqrt(max(0.0, 1 - min(rho, 1.0) ** 2.2))
     def lerp(a, b, t): return a + (b - a) * t
     ends, bones, mossy, mains = [], [], [], []
@@ -197,7 +197,7 @@ def roof_tree():
     pieces = 0; sq = T['massSquash']
     for cen, wgt in ends:
         r = rng.uniform(*T['massRadiusM']) * wgt; rho = math.hypot(cen.x - ax, cen.z - az) / R; tall = r * sq
-        cy = max(min(max(cen.y + tall * 0.35, under(rho) + tall * 0.5), yt - tall), yl + tall)
+        cy = max(min(max(cen.y + tall * 0.35, under(rho) + tall * 0.5), yt - tall), yl - T['rimDroopM'] * min(rho, 1.0) ** 2 + tall)
         far = math.hypot(cen.x - ax, cen.z - az); most = R - r
         if far > most > 0: cen = Vector((ax + (cen.x - ax) * most / far, cen.y, az + (cen.z - az) * most / far))
         cen = Vector((cen.x, cy, cen.z))
@@ -220,7 +220,7 @@ def roof_tree():
             # One small flat leaf piece: a lozenge that lies along `out`, flat to `up` (the heart tree's crown has the same).
             side = out.cross(up).normalized(); tip = out * length / 2
             V = [at - tip, at + side * width / 2, at + tip, at - side * width / 2]
-            leaf.tris([(v.x, max(v.y, yl), v.z) for v in V], [(0, 1, 2), (0, 2, 3)], [(0.0, 0.5), (0.5, 0.0), (1.0, 0.5), (0.5, 1.0)], [(0, 0, 0)] * 4); pieces += 1
+            leaf.tris([(v.x, max(v.y, yl - T['rimDroopM']), v.z) for v in V], [(0, 1, 2), (0, 2, 3)], [(0.0, 0.5), (0.5, 0.0), (1.0, 0.5), (0.5, 1.0)], [(0, 0, 0)] * 4); pieces += 1
     # Hanging moss on the tree's own limbs (the lead's note of 5:28 PM MT: "What LOOK shows over the front hangs on
     # this trunk's limbs."): tresses of the sheet's cards under each limb and bough, from a way out from the fork,
     # each ending over the stone it hangs above and no lower than the moss of the other limbs.
@@ -280,6 +280,8 @@ def fog_rows(made):
     measured here: inside the box its areas fill and up to the reach of look_builder's far trunks beyond it (which begin there), outside every outside area's own box and
     off every room by the reach of their own feet, apart from every tree of the layout and from each other. They move no point and no solid; nobody walks there."""
     Rw = G['fogRows']; sh = B.shape(part_of('fogTrunks'), Rw['material']); T = json.load(open(os.path.join(HERE, '..', 'scenes', Rw['shapeFile']), encoding='utf8'))['shape']
+    # The rows' own numbers of the shape stand over those of the shared file (shapeOver): the file of far shapes keeps its bytes.
+    T = {**T, **{k: v for k, v in Rw.get('shapeOver', {}).items() if k != 'note'}}
     look = os.path.join(B.ROOT, CFG['look']['file']) if isinstance(CFG.get('look'), dict) and CFG['look'].get('file') else None
     far = json.load(open(look, encoding='utf8')).get('farTrunks') if look and os.path.exists(look) else None; beyond = far['nearM'] if far else Rw['beyondBoxM']
     x0 = min(a['bounds']['min'][0] for a in LAY['areas']) - beyond; x1 = max(a['bounds']['max'][0] for a in LAY['areas']) + beyond

@@ -176,7 +176,7 @@
   "clearOfReach": 1.0,
   "apartM": 4.6,
   "beyondBoxM": 5.0,
-  "namedFrom": "boardwalk.look",
+  "shapeOver": {"note": "Rows, take 2 (the lead's note n2200 of Dec 4, 2026, point 5: the rows' trunks unlike in lean and flare). The rows' own numbers of the shape, which stand over those of scenes/far-trunks.json for the rows alone, so that the file of far shapes keeps its bytes. tiltOfHeight: how far a trunk stands off its foot for each metre of its height, least and most (0.09 reads: five degrees aslant); the lean of the shared shape grows with the square of the height and shows only over every view, so it could not be seen. finWide, finHeightM, finStrength: the feet reach unlike far and unlike high, so that a foot that stands free shows its flare from afar. wanderOfWidth, topOfWidth: the middle line wanders more and the trunk tapers more.", "tiltOfHeight": [0.0, 0.09], "finWide": [1.2, 2.8], "finHeightM": [2.0, 7.0], "finStrength": [0.35, 1.0], "wanderOfWidth": 0.3, "topOfWidth": 0.6}, "namedFrom": "boardwalk.look",
   "shapeFile": "far-trunks.json"
  },
  "limbs": {
@@ -364,7 +364,7 @@
    28,
    65
   ],
-  "crownRadiusM": 4.0,
+  "crownRadiusM": 5.0, "rimDroopM": 2.0, "rimDroopNote": "Roof tree, take 6 (the lead's note n2200 of Dec 4, 2026, point 5: the crown's lowest leaves lower, so that some show under the frame's top edge; LOOK goes first). MEASURED by code: from the camera of boardwalk.look the frame's top edge passes 8.8 m over the water at the tree and 8.1 m at the crown's near rim, and the leaves began at 7.4 m. rimDroopM: how far the crown's underside hangs down at its rim, under leavesOverForkM; it grows with the square of the way out from the trunk, so the fork stays bare. crownRadiusM 4.0 before: LOOK's crown is wider than the temple's top.",
   "leavesOverForkM": 0.5,
   "underDomeRise01": 0.1,
   "massRadiusM": [

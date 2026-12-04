@@ -16,6 +16,9 @@ def trunk(rng, P, R, H, under):
     fin = sorted((at + (i + rng.uniform(-P['finStray'], P['finStray'])) * 2 * math.pi / fins, rng.uniform(*P['finStrength']), rng.uniform(*P['finHeightM']) * k) for i in range(fins))
     wide = rng.uniform(*P['finWide']); la = rng.uniform(0, 2 * math.pi); lean = rng.uniform(*P['leanOfWidth']) * R; ph = [rng.uniform(0, 2 * math.pi) for _ in range(4)]
     twist = rng.uniform(-P['finTwist'], P['finTwist']); th = sum(f[2] for f in fin) / fins
+    # A trunk that stands aslant from its foot up (tiltOfHeight, where the caller's data has it: how far it stands off its foot for each metre of height, to one side).
+    # It is drawn last and only where the key stands, so that a caller without it gets the shapes it had.
+    tilt = rng.uniform(*P['tiltOfHeight']) if 'tiltOfHeight' in P else 0.0; ta = rng.uniform(0, 2 * math.pi) if 'tiltOfHeight' in P else 0.0
     # The points round a ring stand where the fins are: one on each fin's ridge, one on each of its flanks, one in each valley between two fins. So a fin is a blade, not a swelling.
     angles = []
     for i, (fa, fs, fh) in enumerate(fin):
@@ -30,7 +33,7 @@ def trunk(rng, P, R, H, under):
             dlt = (a0 - fa + math.pi) % (2 * math.pi) - math.pi
             out += fs * math.exp(-(dlt / P['finHalfWidthRad']) ** 2) * (math.exp(-max(y, 0.0) / fh) + P['finUnderWater'] * (min(-y, under) / max(under, 1e-6) if y < 0 else 0.0))
         r = core * (1 + wide * out) * (1 + P['lump'] * (math.sin(3 * a + ph[0] + 5 * q) * 0.6 + math.sin(7 * a + ph[1] - 9 * q) * 0.4))
-        cx = math.cos(la) * lean * q * q + P['wanderOfWidth'] * R * math.sin(ph[2] + 6 * q); cz = math.sin(la) * lean * q * q + P['wanderOfWidth'] * R * math.sin(ph[3] + 5 * q)
+        cx = math.cos(la) * lean * q * q + P['wanderOfWidth'] * R * math.sin(ph[2] + 6 * q) + math.cos(ta) * tilt * max(y, 0.0); cz = math.sin(la) * lean * q * q + P['wanderOfWidth'] * R * math.sin(ph[3] + 5 * q) + math.sin(ta) * tilt * max(y, 0.0)
         return (cx + r * math.cos(a), y, cz + r * math.sin(a))
     rows = [[at_(i, j) for j in range(n + 1)] for i in range(len(ys))]
     def sub(a, b): return (a[0] - b[0], a[1] - b[1], a[2] - b[2])
