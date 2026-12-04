@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { faultsOf } from '../../src/core/draw.ts';
-import type { Vec3, World } from '../../src/walk/contract.ts';
+import type { Vec3, World, WorldState } from '../../src/walk/contract.ts';
 import { makeState, slotOf, stepState, stillInputs } from '../../src/walk/state.ts';
 import { beatTicks, spiderDropTicks } from '../../src/walk/timing.ts';
 import { distFlat, dot, len, solveLeg, sub } from '../../src/creatures/math.ts';
@@ -14,7 +14,7 @@ import { bodyShapes, spiderShapes } from '../../src/creatures/reach.ts';
 import { beatOf, beatsOf, creatureOf } from '../../src/creatures/table.ts';
 import { SPIDER_PARTS, drawing } from '../../src/creatures/spider/draw.ts';
 import { PAIRS, SIDES, SPIDER, SPIDER_DOES, buckle01, spiderNumbers, spiderPose, type SpiderAction, type SpiderPose, type SpiderSlot } from '../../src/creatures/spider/rig.ts';
-import { abdomenFaults, abdomenHeldFaults, abdomenUnderMm, actFaults, ballFaults, bodyFaults, buckleFaults, dropFaults, fangsShownFaults, floorFaults, followFaults, holdLifeFaults, jointFaults, kneesOutFaults, limitsOf, ontoWalkerFaults, plantAgainFaults, reachFaults, sameFrameFaults, slideFaults, spiderTicks, stumbleFaults, touchFaults, unisonFaults } from './checks.ts';
+import { abdomenFaults, abdomenHeldFaults, abdomenUnderMm, actFaults, ballFaults, bodyFaults, buckleFaults, dropFaults, fangsShownFaults, floorFaults, followFaults, holdLifeFaults, jointFaults, kneesOutFaults, limitsOf, ontoWalkerFaults, plantAgainFaults, reachFaults, sameFrameFaults, slideFaults, spiderTicks, stumbleFaults, touchFaults, unisonFaults, standOffCueFaults } from './checks.ts';
 import { ROOT, atCutWebs, fighter, hallWorld, inputsOf, run, sources, type Drive, type Tick } from './hall.ts';
 
 /** The action each line of `does` starts, by the line's first words. */
@@ -546,6 +546,111 @@ describe('the spider: every line of its `does` is played, each started by the ta
     const rears = begins(ticks, 'rear');
     expect(off.length).toBeGreaterThan(1);
     expect(rears.find((t) => t > off[0])).toBe(off[0] + (length as number));
+  });
+
+  it('sets off the cues of the stand-off itself, once, at the tick each stand-off begins, however it began: the walker\'s step back brings none, with the rear, midway in a strike or after its end', () => {
+    const world = runs.fight.world;
+    const n = spiderNumbers(world);
+    const cues = beatOf(world, SPIDER, SPIDER_DOES.standsOff).cues ?? [];
+    expect(cues.length).toBeGreaterThan(0);
+    const withAll = (ticks: readonly Tick[]) => ticks.map((t) => ({ tick: t.state.tick, spider: t.spider, events: t.events }));
+    const faults = (ticks: readonly Tick[]): string[] => standOffCueFaults(withAll(ticks), cues, SPIDER);
+    /** The cues of the stand-off at a tick, each with its sender. */
+    const heard = (t: Tick): string[] => t.events.flatMap((e) => (e.kind === 'cue' && cues.includes(e.cue) ? [`${e.cue} from ${e.from}`] : []));
+    const own = cues.map((id) => `${id} from ${SPIDER}`);
+    const stepsBack = (t: Tick): boolean => t.events.some((e) => e.kind === 'table' && e.event.kind === 'moved' && e.event.from === n.states.rears && e.event.to === n.states.opening);
+    // In every run of these tests: once for each stand-off, at its first tick, from the spider, and from no other sender at any tick.
+    for (const [name, r] of Object.entries(runs)) expect(faults(r.ticks), name).toEqual([]);
+    for (const name of ['fight', 'onePlace', 'lantern', 'noHit']) expect(begins(runs[name].ticks, 'standOff').length, name).toBeGreaterThan(1);
+    // The step back that comes with the rear (the table carries the strike): it brings none; they come as the strike ends.
+    const carried = runs.fight.ticks.findIndex((t, i) => stepsBack(t) && i > 0 && runs.fight.ticks[i - 1].spider.action === 'rear');
+    expect(carried).toBeGreaterThan(0);
+    expect(heard(runs.fight.ticks[carried])).toEqual([]);
+    const carriedOff = runs.fight.ticks.findIndex((t, i) => i > carried && t.spider.action === 'standOff');
+    expect(heard(runs.fight.ticks[carriedOff])).toEqual(own);
+    // A walker who stands through the rear and backs off only as it runs out, `lead` ticks before its end: the strike
+    // begins by itself, and the table's step back comes while it lasts. The run ends with the stand-off.
+    const base = fighter(world, { hits: false, stepsBack: false });
+    const late = (lead: number, from: WorldState = atCutWebs(world, seed)): Tick[] => {
+      let stoodOff = false;
+      return run(world, from, MAX_TICKS, (state, spider) => {
+        if (spider.action === 'standOff') stoodOff = true;
+        else if (stoodOff) return null;
+        const drive = base(state, spider);
+        if (drive === null) return null;
+        const runsOut = spider.action === 'rear' && state.tick - spider.since >= n.rearTicks - lead;
+        return state.walker.table.at === n.states.rears && (runsOut || spider.action === 'strike') ? { ...drive, forward: -1 } : drive;
+      });
+    };
+    // The first lead with which his step back falls into the strike, after its first tick, and the strike does not get him.
+    let found: { lead: number; ticks: Tick[]; joined: number } | undefined;
+    for (let lead = 0; lead <= n.rearTicks && found === undefined; lead += 1) {
+      const ticks = late(lead);
+      const joined = ticks.findIndex((t, i) => stepsBack(t) && t.spider.action === 'strike' && i > 0 && ticks[i - 1].spider.action === 'strike');
+      if (joined >= 0 && !ticks.some((t) => t.events.some((e) => e.kind === 'setBack'))) found = { lead, ticks, joined };
+    }
+    expect(found).toBeDefined();
+    const { lead, ticks, joined } = found!;
+    // The strike began by itself, with no step back: it is one that gets a walker in its reach.
+    const strike = ticks.findIndex((t, i) => t.spider.action === 'strike' && ticks[i - 1].spider.action === 'rear');
+    expect(strike).toBeLessThan(joined);
+    expect(ticks[strike].spider.catches).toBe(true);
+    expect(ticks[strike].state.walker.table.at).toBe(n.states.rears);
+    // The step back joins midway and brings none; the spider sets them off as the strike ends, where the stand-off begins.
+    expect(heard(ticks[joined])).toEqual([]);
+    const off = ticks.findIndex((t) => t.spider.action === 'standOff');
+    expect(off).toBe(strike + n.strikeTicks);
+    expect(heard(ticks[off])).toEqual(own);
+    expect(ticks.flatMap(heard)).toEqual(own);
+    expect(faults(ticks)).toEqual([]);
+    // A step back after the strike's end, while the spider stands off: he backs off for `k` ticks as the rear runs
+    // out, far enough to be out of the strike's reach and not so far that the table takes his step back; he stands
+    // while the strike lasts and backs off again once the spider stands off. The longest such `k`.
+    const held = (k: number): Tick[] => {
+      let backedFor = 0;
+      let stoodOff = false;
+      return run(world, atCutWebs(world, seed), MAX_TICKS, (state, spider) => {
+        const drive = base(state, spider);
+        if (drive === null) return null;
+        if (stoodOff && (spider.action !== 'standOff' || state.walker.table.at !== n.states.rears)) return null;
+        if (state.walker.table.at !== n.states.rears) return drive;
+        if (spider.action === 'standOff') {
+          stoodOff = true;
+          return { ...drive, forward: -1 };
+        }
+        const runsOut = spider.action === 'rear' && state.tick - spider.since >= n.rearTicks - lead;
+        if (!(runsOut || spider.action === 'strike') || backedFor >= k) return drive;
+        backedFor += 1;
+        return { ...drive, forward: -1 };
+      });
+    };
+    let after: { ticks: Tick[]; stepped: number } | undefined;
+    for (let k = joined - strike + lead; k >= 1 && after === undefined; k -= 1) {
+      const list = held(k);
+      const stepped = list.findIndex((t, i) => stepsBack(t) && i > 0 && list[i - 1].spider.action === 'standOff');
+      if (stepped >= 0 && !list.some((t) => t.events.some((e) => e.kind === 'setBack'))) after = { ticks: list, stepped };
+    }
+    expect(after).toBeDefined();
+    const offAfter = after!.ticks.findIndex((t) => t.spider.action === 'standOff');
+    expect(offAfter).toBeLessThan(after!.stepped);
+    expect(after!.ticks[offAfter].state.walker.table.at).toBe(n.states.rears);
+    expect(heard(after!.ticks[offAfter])).toEqual(own);
+    expect(after!.ticks[after!.stepped].spider.action).toBe('standOff');
+    expect(heard(after!.ticks[after!.stepped])).toEqual([]);
+    expect(after!.ticks.flatMap(heard)).toEqual(own);
+    expect(faults(after!.ticks)).toEqual([]);
+    // Broken: the table's row sets them off with the step back, as in the days before: a second sender, after the strike's end and midway in it.
+    const rowToo = (list: readonly Tick[], at: number): Tick[] => list.map((t, i) => (i === at ? { ...t, events: [...t.events, ...cues.map((id) => ({ kind: 'cue' as const, cue: id, from: `${SPIDER}/row` }))] } : t));
+    expect(faults(rowToo(after!.ticks, after!.stepped)).join('\n')).toMatch(new RegExp(`is set off by ${SPIDER}/row, and its one sender is ${SPIDER}`));
+    expect(faults(rowToo(ticks, joined)).join('\n')).toMatch(new RegExp(`is set off by ${SPIDER}/row, and its one sender is ${SPIDER}`));
+    // Broken: the spider sets them off with the step back too, where no stand-off begins.
+    const twice = ticks.map((t, i) => (i === joined ? { ...t, events: [...t.events, ...cues.map((id) => ({ kind: 'cue' as const, cue: id, from: SPIDER }))] } : t));
+    expect(faults(twice).join('\n')).toMatch(new RegExp(`is set off by ${SPIDER}, and no stand-off begins there`));
+    // Broken: a stand-off whose cues are taken away, and one whose cues come twice at its first tick.
+    const mute = ticks.map((t) => ({ ...t, events: t.events.filter((e) => e.kind !== 'cue') }));
+    expect(faults(mute).join('\n')).toMatch(new RegExp(`is set off 0 times by ${SPIDER}, and once is asked`));
+    const doubled = ticks.map((t, i) => (i === off ? { ...t, events: [...t.events, ...t.events.filter((e) => e.kind === 'cue' && cues.includes(e.cue))] } : t));
+    expect(faults(doubled).join('\n')).toMatch(new RegExp(`is set off 2 times by ${SPIDER}, and once is asked`));
   });
 
   it('sets off the cues of its beats: each of them in the runs, and none twice in one tick', () => {

@@ -13,7 +13,9 @@ import { standInsOf, type DrawList } from '../../core/draw.ts';
 import { readWalkSources } from '../../walk/sources-node.ts';
 import { makeWorld } from '../../walk/state.ts';
 import { areaOf, boundsOf, partId, slotAt, statesOf, thingsOf } from '../logrun/blockout.ts';
-import { bake, clearOf, dressing, dressingFaults, handedIn, handedInBy, madeFaults, type Dressed, type Made } from './dressing.ts';
+import { KIND } from '../logrun/words.ts';
+import { ringsOf } from '../flooded/system.ts';
+import { bake, clearOf, dressing, dressingFaults, handedIn, handedInBy, madeFaults, muralPaint, ON_FLOOR_M, orderFaults, type Dressed, type Made } from './dressing.ts';
 import { drawing } from './draw.ts';
 import { mechanism, system, UNIT } from './system.ts';
 
@@ -36,6 +38,51 @@ const sha = (bytes: Uint8Array): string => createHash('sha256').update(bytes).di
 /** A part of the dressing set elsewhere: its box moved by so many metres. */
 const movedBy = (d: Dressed, by: readonly number[]): Dressed => ({ ...d, min: d.min.map((v, k) => v + by[k]), max: d.max.map((v, k) => v + by[k]) });
 const withOne = (other: Dressed): Dressed[] => bake.dressing.map((d) => (d.part === other.part ? other : d));
+/** The cover one material of a made file carries: the fourth value of the colour at its corners (`COLOR_0`), its least and its most, 0 to 1. */
+type Cover = { file: string; material: string; least: number; most: number };
+/** The covers of a made file, read from its own bytes: a line for each material of it. A file whose corners carry no colour of four values is no file of the hall. */
+function coversOf(beside: string, file: string): Cover[] {
+  const bytes = readFileSync(resolve(beside, file));
+  const jsonLength = bytes.readUInt32LE(12);
+  const gltf = JSON.parse(bytes.subarray(20, 20 + jsonLength).toString('utf8')) as { meshes: { primitives: { attributes: Record<string, number>; material: number }[] }[]; materials: { name: string }[]; accessors: { bufferView: number; byteOffset?: number; componentType: number; count: number; type: string; normalized?: boolean }[]; bufferViews: { byteOffset?: number; byteStride?: number }[] };
+  const bin = 20 + jsonLength + 8;
+  const UNSIGNED_SHORT = 5123;
+  const FLOAT = 5126;
+  const lines = new Map<string, Cover>();
+  for (const mesh of gltf.meshes) for (const primitive of mesh.primitives) {
+    const accessor = gltf.accessors[primitive.attributes.COLOR_0];
+    if (accessor === undefined || accessor.type !== 'VEC4' || (accessor.componentType !== UNSIGNED_SHORT && accessor.componentType !== FLOAT)) throw new Error(`${file}: its corners carry no colour of four values`);
+    const view = gltf.bufferViews[accessor.bufferView];
+    const each = accessor.componentType === FLOAT ? 4 : 2;
+    const stride = view.byteStride ?? 4 * each;
+    const from = bin + (view.byteOffset ?? 0) + (accessor.byteOffset ?? 0) + 3 * each;
+    const material = gltf.materials[primitive.material].name;
+    const line = lines.get(material) ?? { file, material, least: 1, most: 0 };
+    for (let i = 0; i < accessor.count; i++) {
+      const value = accessor.componentType === FLOAT ? bytes.readFloatLE(from + i * stride) : bytes.readUInt16LE(from + i * stride) / 65535;
+      line.least = Math.min(line.least, value);
+      line.most = Math.max(line.most, value);
+    }
+    lines.set(material, line);
+  }
+  return [...lines.values()];
+}
+/**
+ * What is wrong with the covers of a set: one material alone carries a cover (the gauze of the webs: the lead's
+ * note n2310 of Dec 4, 2026, 3:18 AM MT, point 5), every file that wears it carries one that is not one value at
+ * every point and that falls to nothing somewhere (the torn edge), and every other material is whole at every point.
+ */
+function coverFaults(rows: Table['parts'], covers: readonly Cover[]): string[] {
+  const out: string[] = [];
+  const thin = [...new Set(covers.filter((c) => c.least < 1).map((c) => c.material))];
+  if (thin.length !== 1) out.push(`${thin.length} materials carry a cover that is not whole (${thin.join(', ')}): one is asked for, the webs' gauze`);
+  for (const row of rows.filter((r) => r.materials.includes(thin[0]))) {
+    const line = covers.find((c) => c.file === row.file && c.material === thin[0]);
+    if (!line) out.push(`${row.file}: no cover is read for ${thin[0]}`);
+    else if (line.least > 0 || line.most < 1) out.push(`${row.file}: its cover runs from ${line.least} to ${line.most}, not from nothing at the torn edge to whole along a strand`);
+  }
+  return out;
+}
 
 describe('the dressing of the hall of roots', () => {
   it('is drawn as the made file of each part where the bake built it, against the solid it names or in the opening it names, and clear of the walker\'s way', () => {
@@ -76,9 +123,19 @@ describe('the dressing of the hall of roots', () => {
     // Over the hall's roof, clear of the solid it names.
     expect(faultsOf(withOne(movedBy(first, [0, 2 * (first.max[1] - first.min[1]), 0])))).not.toEqual([]);
     expect(faultsOf(withOne({ ...first, at: `${first.at}, twice` }))).not.toEqual([]);
+    // A part that names an open place of the layout (what hangs from a hole of the roof, inside the hall's bounds):
+    // it meets that place and is asked for no wall's face; set clear of the place it names, it is caught.
+    const area = areaOf(sources, UNIT);
+    const bounds = boundsOf(area);
+    const hung = bake.dressing.filter((d) => area.solids.some((s) => s.name === d.at && s.kind === KIND.void) && [0, 1, 2].every((k) => d.min[k] >= bounds.min[k] && d.max[k] <= bounds.max[k]));
+    expect(hung.length).toBeGreaterThan(0);
+    for (const d of hung) {
+      const others = bake.dressing.filter((o) => o !== d);
+      expect(faultsOf([...others, d]), d.part).toEqual([]);
+      expect(faultsOf([...others, movedBy(d, [0, 0, 2 * (d.max[2] - d.min[2])])]).some((fault) => fault.startsWith(`${d.part}: `) && fault.includes('does not meet')), d.part).toBe(true);
+    }
     expect(faultsOf([...bake.dressing, first])).not.toEqual([]);
     // A part that stands past the hall's bounds (the far end's, a roof hole's) meets what it names: moved off it by its own length along the hall and a body more, it is caught.
-    const bounds = boundsOf(areaOf(sources, UNIT));
     const past = bake.dressing.filter((d) => [0, 1, 2].some((k) => d.min[k] < bounds.min[k] || d.max[k] > bounds.max[k]));
     expect(past.length).toBeGreaterThan(0);
     for (const d of past) expect(faultsOf(withOne(movedBy(d, [0, 0, (d.max[2] - d.min[2]) + 2 * body + (bounds.max[2] - bounds.min[2])]))), d.part).not.toEqual([]);
@@ -86,6 +143,79 @@ describe('the dressing of the hall of roots', () => {
     expect(clearOf(first, [first.min[0] - body, 0, first.min[2]], [first.max[0] + body, 0, first.max[2]])).toBeCloseTo(0, 9);
     expect(clearOf(first, [first.max[0] + body, 0, first.min[2] - body], [first.max[0] + body, 0, first.max[2] + body])).toBeCloseTo(body, 6);
   });
+  it('lets a part of the dressing wait for a surface the look does not hold yet, and no other part: the table names the surface, its made file wears it, the file is handed in only where the look holds it, and a part that stands in groups stands on its floor, clear of the walker\'s way', () => {
+    // The lead's note of Dec 4, 2026, 5:01 AM MT, points 1 and 2: the pale mushrooms name the surface `pale-fungus`,
+    // which is the look's to write; until it stands, the part is drawn the way the table draws such a surface: not at all.
+    const lookFile = (config as unknown as { look: { file: string } }).look.file;
+    const surfaces = (JSON.parse(readFileSync(resolve(ROOT, lookFile), 'utf8')) as { surfaces: { byName: Record<string, unknown> } }).surfaces.byName;
+    const waitingFaults = (list: readonly Dressed[], held: Record<string, unknown>, handed: readonly Made[] = handedIn): string[] => list.flatMap((d) => {
+      const made = [...bake.parts, ...(bake.held ?? [])].find((m) => m.part === d.part);
+      const isHanded = handed.some((m) => m.part === d.part);
+      const isHeld = (bake.held ?? []).some((m) => m.part === d.part);
+      if (d.waitsFor === undefined) return [...(isHanded ? [] : [`${d.part}: it waits for no surface and is not handed in`]), ...(isHeld ? [`${d.part}: it is held and waits for no surface`] : [])];
+      const out: string[] = [];
+      if (!made || !made.materials.includes(d.waitsFor)) out.push(`${d.part}: its made file does not wear \"${d.waitsFor}\"`);
+      if (isHeld && bake.parts.some((m) => m.part === d.part)) out.push(`${d.part}: it is held and has a file in the set`);
+      if (!Object.hasOwn(held, d.waitsFor) && isHanded) out.push(`${d.part}: it is handed in, and the look holds no \"${d.waitsFor}\"`);
+      return out;
+    });
+    expect(waitingFaults(bake.dressing, surfaces)).toEqual([]);
+    const faultsOf = (list: Dressed[]): string[] => dressingFaults(sources, atRest(), body, list);
+    expect(faultsOf(bake.dressing)).toEqual([]);
+    const waiting = bake.dressing.filter((d) => d.waitsFor !== undefined && !handedIn.some((m) => m.part === d.part));
+    for (const d of waiting) {
+      // Nothing of a waiting part is drawn, as a made file or as a stand-in: dressing has no stand-in.
+      expect(atRest().filter((t) => 'part' in t && t.part === d.part), d.part).toEqual([]);
+      // The broken copies: the mark taken off; the file
+      // handed in while the look has no such surface; the mark naming a surface the file does not wear; and the part drawn.
+      // The look given the surface while the file is not handed in yet is no fault: the look's row and the hall's file
+      // come to main on two heads, and neither may be red beside the other (tools_builder, Dec 4, 2026, 7:42 AM MT:
+      // batch 23 was red by a line that held it so). The part waits, undrawn, until its file is handed in.
+      expect(waitingFaults(bake.dressing, { ...surfaces, [d.waitsFor!]: {} })).toEqual([]);
+      expect(waitingFaults(withOne({ ...d, waitsFor: undefined }), surfaces)).not.toEqual([]);
+      const lacking = Object.fromEntries(Object.entries(surfaces).filter(([name]) => name !== d.waitsFor));
+      expect(waitingFaults(bake.dressing, lacking, [...handedIn, { ...handedIn[0], part: d.part }])).not.toEqual([]);
+      expect(waitingFaults(withOne({ ...d, waitsFor: `${d.waitsFor}-of-no-file` }), surfaces)).not.toEqual([]);
+      expect(faultsOf(withOne({ ...d, waitsFor: undefined })).some((fault) => fault === `${d.part}: no made file is handed in for it`), d.part).toBe(true);
+      const grey = standInsOf(atRest())[0];
+      expect(dressingFaults(sources, [...atRest(), { ...grey, part: d.part }], body).some((fault) => fault.startsWith(`${d.part}: `) && fault.includes('is drawn')), d.part).toBe(true);
+    }
+    // A part that stands in groups: each group on the floor it names, inside the hall, the way clear of it.
+    const grouped = bake.dressing.filter((d) => d.groups !== undefined);
+    for (const d of grouped) {
+      const g = d.groups![0];
+      const withGroup = (other: { min: number[]; max: number[] }): Dressed[] => withOne({ ...d, groups: [other, ...d.groups!.slice(1)] });
+      const named = (faults: string[], word: string): boolean => faults.some((fault) => fault.startsWith(`${d.part}: `) && fault.includes(word));
+      expect(d.groups!.length, d.part).toBeGreaterThan(0);
+      // Lifted off the floor; sunk into it; set on the hall's middle line, where the walker goes; set past the hall's wall; a floor that is none; no group at all.
+      expect(named(faultsOf(withGroup({ min: [g.min[0], g.min[1] + 2 * ON_FLOOR_M, g.min[2]], max: [g.max[0], g.max[1] + 2 * ON_FLOOR_M, g.max[2]] })), 'off the top'), d.part).toBe(true);
+      expect(named(faultsOf(withGroup({ min: [g.min[0], g.min[1] - 2 * ON_FLOOR_M, g.min[2]], max: g.max })), 'off the top'), d.part).toBe(true);
+      const acrossM = g.max[0] - g.min[0];
+      expect(named(faultsOf(withGroup({ min: [-acrossM / 2, g.min[1], g.min[2]], max: [acrossM / 2, g.max[1], g.max[2]] })), 'the walker\'s way passes its group'), d.part).toBe(true);
+      const hall = boundsOf(areaOf(sources, UNIT));
+      expect(named(faultsOf(withGroup({ min: [hall.max[0], g.min[1], g.min[2]], max: [hall.max[0] + acrossM, g.max[1], g.max[2]] })), 'outside the hall'), d.part).toBe(true);
+      expect(named(faultsOf(withOne({ ...d, at: bake.dressing[0].at })), 'no floor'), d.part).toBe(true);
+      expect(named(faultsOf(withOne({ ...d, groups: [] })), 'has none'), d.part).toBe(true);
+    }
+  });
+  it('shows on the murals the order of the rings as the walk pulls them: each ring of the walk once, in its turn, its sign counting that turn; another order, a ring left out, a sign that miscounts and a paint no file wears are caught', () => {
+    // The lead's note of Dec 4, 2026, 5:47 AM MT, point 4: the order the paint shows is the walk's own, read by code.
+    const walks = ringsOf(sources, world.table).map((r) => r.part.name);
+    const paint = muralPaint()!;
+    expect(walks.length).toBeGreaterThan(1);
+    expect(orderFaults(walks)).toEqual([]);
+    expect(new Set(paint.order).size).toBe(paint.order.length);
+    // The broken copies: the walk pulls the rings another way round; the paint shows two of them the other way round;
+    // one ring is not painted; a sign counts a dot too many; the bake painted none; no file wears the paint.
+    const swapped = [paint.order[1], paint.order[0], ...paint.order.slice(2)];
+    expect(orderFaults([...walks].reverse()).some((fault) => fault.includes('the bake is to be run again'))).toBe(true);
+    expect(orderFaults(walks, { ...paint, order: swapped }).some((fault) => fault.includes('the bake is to be run again'))).toBe(true);
+    expect(orderFaults(walks, { ...paint, order: paint.order.slice(1), signs: paint.signs.slice(1) })).not.toEqual([]);
+    expect(orderFaults(walks, { ...paint, signs: paint.signs.map((s, i) => (i === 0 ? { ...s, dots: s.dots + 1 } : s)) }).some((fault) => fault.includes('dots'))).toBe(true);
+    expect(orderFaults(walks, muralPaint({ stone: { murals: { paint: 'not made' } } }) ?? null)).toEqual(['the murals: the bake painted no order of the rings']);
+    expect(orderFaults(walks, paint, bake.parts.map((m) => ({ ...m, materials: m.materials.filter((name) => name !== paint.surface) }))).some((fault) => fault.includes('wears'))).toBe(true);
+  });
+
   it('is no solid, no floor and nothing a hand reaches: nothing of the walk is named for it, at rest or at any state, and it is drawn the same at every state', () => {
     const named = (id: string): boolean => dressing.some((d) => id === d.part || id === d.name);
     expect(world.ground.solids.filter((s: { id: string }) => named(s.id))).toEqual([]);
@@ -148,7 +278,14 @@ describe('the dressing of the hall of roots', () => {
     const orphans = (rows: typeof bake.parts): string[] => rows.filter((row) => !known.has(row.part)).map((row) => row.part);
     expect(orphans(bake.parts)).toEqual([]);
     expect(orphans([...bake.parts, { ...bake.parts[0], part: `${bake.parts[0].part}-twice` }])).not.toEqual([]);
-    for (const d of dressing) expect(bake.parts.filter((row) => row.part === d.part).length, d.part).toBe(1);
+    // A part of the dressing has one file in the set, or, held out of it for a surface the look lacks, none in the set and one row under `held`.
+    const heldParts = (bake.held ?? []).map((row) => row.part);
+    for (const d of dressing) expect([bake.parts.filter((row) => row.part === d.part).length, heldParts.filter((part) => part === d.part).length], d.part).toEqual(heldParts.includes(d.part) ? [0, 1] : [1, 0]);
+    // No held file lies in the set's folder, and a held row is a part of the dressing that says what it waits for.
+    for (const row of bake.held ?? []) {
+      expect(readdirSync(folder).includes(row.file), row.file).toBe(false);
+      expect(bake.dressing.find((d) => d.part === row.part)?.waitsFor, row.part).toBe(row.waitsFor[0]);
+    }
     // The table's own sum is the sum of its rows. The full set is held to no live budget (the lead's note of Dec 3,
     // 2026, 8:03 PM MT: the film tier's shapes are not thinned to meet the rough tier's).
     expect(triangles(bake.parts)).toBe(bake.triangles);
@@ -192,6 +329,19 @@ describe('the dressing of the hall of roots', () => {
       expect(readdirSync(beside).filter((name) => name !== tableName && !small.parts.some((row) => row.file === name)), tier).toEqual([]);
       // It is a smaller set and no copy of the full one.
       expect(triangles(small.parts), tier).toBeLessThan(triangles(bake.parts));
+    }
+  });
+  it('carries a cover on the gauze of the webs and on nothing else, in every set: nothing at the torn edge, whole along a strand; one value everywhere, or a second material thinned, is caught', () => {
+    const sets: [string, Table, string][] = [['full', bake, folder], ...Object.entries(smallerPaths).map(([tier, path]): [string, Table, string] => [tier, readTable(path), dirname(resolve(ROOT, path))])];
+    for (const [name, table, beside] of sets) {
+      const covers = table.parts.flatMap((row) => coversOf(beside, row.file));
+      expect(coverFaults(table.parts, covers), name).toEqual([]);
+      const gauze = covers.find((c) => c.least < 1)!;
+      // The broken copies: the gauze of one file as clear everywhere (one value at every point), and a stone thinned.
+      expect(coverFaults(table.parts, covers.map((c) => (c === gauze ? { ...c, least: c.most } : c))), name).not.toEqual([]);
+      expect(coverFaults(table.parts, covers.map((c) => (c === gauze ? { ...c, least: 0.5, most: 0.5 } : c))), name).not.toEqual([]);
+      const whole = covers.find((c) => c.material !== gauze.material)!;
+      expect(coverFaults(table.parts, covers.map((c) => (c === whole ? { ...c, least: 0.5 } : c))), name).not.toEqual([]);
     }
   });
   it('fails on a broken copy of a smaller set: a tier the config has not, the budget passed, a thing left out, one added, another file, another material, a heavier row, a part of the dressing left out or set elsewhere, and bytes that are not the table\'s', () => {

@@ -266,6 +266,29 @@ export interface Standing {
   yawDeg: number;
 }
 
+/**
+ * A mark on the water at a tick (kit/03-METHOD.md, Water; the lead's note n2410, Dec 4, 2026, 6:11 AM MT, point 2):
+ * whoever moves through the water gives it and draws nothing of it. The look draws it in the water's own surface.
+ * Plain data, in metres, in the world's frame. The engine keeps nothing between pictures: what is seen of a mark
+ * at a tick is in the marks of that tick. A ring names the tick it was born at and spreads from its place since
+ * then; a body that moves hands its mark anew at every tick, with that tick, its heading and its speed.
+ */
+export interface WaterMark {
+  /** The id of the part that gives the mark (its row in parts/PARTS.json), and its unit (a key of `units` in the config). */
+  part: string;
+  unit: string;
+  /** Where it meets the water. */
+  at: Vec3;
+  /** The tick of the fixed clock at which it was made: a whole number, 0 or more, and never after the picture's tick. */
+  bornTick: number;
+  /** How strong, from 0 (none) to 1. */
+  strength: number;
+  /** Which way it moves in plan, in degrees, as the walk's `yawOf` reads a turn. Left out: it does not move (a ring). */
+  headingDeg?: number;
+  /** How fast it moves along that heading, in metres a second, 0 or more. Left out: it does not move. */
+  speedMps?: number;
+}
+
 /** One thing to draw. */
 export type DrawThing = StandIn | Words | BuiltModel;
 
@@ -307,6 +330,35 @@ export interface FolderDrawing<Part = unknown> {
    * has it.
    */
   stand?(part: Part, world: World, standing: Standing): Part | null;
+  /**
+   * Left out by every folder whose things do not move through the water. The marks its things leave on the water
+   * at this part of the state (`WaterMark`, above): the engine lays them into the picture of the tick as
+   * `waterMarks` (src/core/standins.ts, WorldPicture), every folder's after the other in the folders' own order,
+   * and draws nothing of them. Pure, like `draw`. Where no folder has the member the picture has no such field
+   * and is the same bytes as before it.
+   */
+  marks?(part: Part, tick: number, world: World): readonly WaterMark[];
+}
+
+/** What is wrong with a list of marks on the water handed in at a tick, in words; an empty list where nothing is. */
+export function markFaultsOf(list: unknown, tick: number, units: readonly string[]): string[] {
+  if (!Array.isArray(list)) return ['The marks on the water are not a list.'];
+  const faults: string[] = [];
+  const number = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
+  list.forEach((mark: Partial<WaterMark> | null, i) => {
+    const at = `Mark ${i}`;
+    if (mark === null || typeof mark !== 'object') { faults.push(`${at} is not an object.`); return; }
+    if (typeof mark.part !== 'string' || mark.part === '') faults.push(`${at} names no part.`);
+    if (typeof mark.unit !== 'string' || !units.includes(mark.unit)) faults.push(`${at} names the unit "${String(mark.unit)}", which is no key of \`units\` in the config.`);
+    if (!Array.isArray(mark.at) || mark.at.length !== 3 || !mark.at.every(number)) faults.push(`${at} has no place of three numbers.`);
+    if (!Number.isInteger(mark.bornTick) || (mark.bornTick as number) < 0 || (mark.bornTick as number) > tick) faults.push(`${at} was born at tick ${String(mark.bornTick)}: a whole number from 0 to the picture's tick ${tick} is asked.`);
+    if (!number(mark.strength) || mark.strength < 0 || mark.strength > 1) faults.push(`${at} has the strength ${String(mark.strength)}: a number from 0 to 1 is asked.`);
+    if (mark.headingDeg !== undefined && !number(mark.headingDeg)) faults.push(`${at} has a heading that is no number.`);
+    if (mark.speedMps !== undefined && (!number(mark.speedMps) || mark.speedMps < 0)) faults.push(`${at} has the speed ${String(mark.speedMps)}: a number of 0 or more is asked.`);
+    const strange = Object.keys(mark).filter((k) => !['part', 'unit', 'at', 'bornTick', 'strength', 'headingDeg', 'speedMps'].includes(k));
+    if (strange.length) faults.push(`${at} holds ${strange.map((k) => `\`${k}\``).join(', ')}, which a mark on the water does not have.`);
+  });
+  return faults;
 }
 
 /** Every stand-in of a list: the one place the `standins` view, info() and the checks take them from. */

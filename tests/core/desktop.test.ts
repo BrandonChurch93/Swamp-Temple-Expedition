@@ -2,7 +2,9 @@
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { readRawConfig } from '../../src/core/config-facts.ts';
-import { DESKTOP_KEYS, DesktopDevice, keyLines, type DesktopNumbers } from '../../src/capture/desktop.ts';
+import { attachDesktop, DESKTOP_KEYS, DesktopDevice, keyLines, type DesktopNumbers } from '../../src/capture/desktop.ts';
+import { mouseHold as mouseFree } from '../../src/capture/mouse-free.ts';
+import { mouseHold as mouseHeld } from '../../src/capture/mouse-held.ts';
 
 const ROOT = resolve(__dirname, '..', '..');
 const config = readRawConfig(ROOT) as { walk: { eyeHeightM: number }; engine: Record<string, number> };
@@ -126,5 +128,72 @@ describe('the desktop as a device', () => {
     expect(keyLines().length).toBe(DESKTOP_KEYS.length);
     expect(new Set(DESKTOP_KEYS.map((k) => k.with)).size).toBe(DESKTOP_KEYS.length);
     for (const line of keyLines()) expect(line).not.toMatch(/game|level|player/i);
+  });
+});
+
+// The mouse on the page (src/capture/mouse-held.ts and src/capture/mouse-free.ts; the lead's note n2420 of
+// 7:06 AM MT, Dec 4, 2026): the build for the live address asks the browser to hold it, the build for the
+// working address asks for nothing. A page of the test's own: what hears, and what the canvas is asked.
+function pageOfTheTest() {
+  const heard = new Map<string, ((e: unknown) => void)[]>();
+  const hears = { addEventListener: (name: string, f: (e: unknown) => void) => { heard.set(name, [...(heard.get(name) ?? []), f]); }, removeEventListener: (name: string, f: (e: unknown) => void) => { heard.set(name, (heard.get(name) ?? []).filter((g) => g !== f)); } };
+  const asked = { times: 0, answer: undefined as Promise<void> | undefined };
+  const doc = { ...hears, pointerLockElement: null as unknown, defaultView: { ...hears } };
+  const canvas = { ...hears, ownerDocument: doc, requestPointerLock: () => { asked.times += 1; return asked.answer; } };
+  const send = (name: string, e: Record<string, unknown> = {}) => { for (const f of heard.get(name) ?? []) f({ preventDefault: () => undefined, ...e }); };
+  return { canvas: canvas as unknown as HTMLCanvasElement, doc, asked, send, listening: () => [...heard.entries()].filter(([, list]) => list.length > 0).map(([name]) => name).sort() };
+}
+
+describe('the mouse on the page', () => {
+  it('is asked of the browser by the first click where the build holds it: that click closes no hand, and the mouse turns the view only once it is held or refused', async () => {
+    const page = pageOfTheTest();
+    const d = device();
+    const off = attachDesktop(d, page.canvas, { free: false, onList: () => undefined, hold: mouseHeld });
+    page.send('mousemove', { movementX: 40, movementY: 0 });
+    expect(d.take().turnDeg).toBe(0);
+    page.send('mousedown', { button: 0 });
+    expect(page.asked.times).toBe(1);
+    expect(d.take().grip.main).toBe(false);
+    // Held: the mouse turns, and a press closes the hand.
+    page.doc.pointerLockElement = page.canvas;
+    page.send('mousemove', { movementX: 40, movementY: 0 });
+    expect(d.take().turnDeg).toBeCloseTo(-40 * numbers.mouseDegreesPerPixel, 12);
+    page.send('mousedown', { button: 0 });
+    expect(d.take().grip.main).toBe(true);
+    expect(page.asked.times).toBe(1);
+    off();
+    expect(page.listening()).toEqual([]);
+    // Refused, as a frame refuses it: from then on the mouse counts without being held.
+    const framed = pageOfTheTest();
+    framed.asked.answer = Promise.reject(new Error('the frame gives the mouse to no page'));
+    const e = device();
+    attachDesktop(e, framed.canvas, { free: false, onList: () => undefined, hold: mouseHeld });
+    framed.send('mousedown', { button: 0 });
+    await Promise.resolve();
+    await Promise.resolve();
+    framed.send('mousemove', { movementX: 40, movementY: 0 });
+    expect(e.take().turnDeg).toBeCloseTo(-40 * numbers.mouseDegreesPerPixel, 12);
+    expect(mouseHeld.holds).toBe(true);
+  });
+
+  it('is asked of nobody where the build does not hold it: the mouse turns the view at once, the first click closes the hand, and the canvas is never asked', () => {
+    const page = pageOfTheTest();
+    const d = device();
+    const off = attachDesktop(d, page.canvas, { free: false, onList: () => undefined, hold: mouseFree });
+    page.send('mousemove', { movementX: 40, movementY: 0 });
+    expect(d.take().turnDeg).toBeCloseTo(-40 * numbers.mouseDegreesPerPixel, 12);
+    page.send('mousedown', { button: 0 });
+    expect(d.take().grip.main).toBe(true);
+    expect(page.asked.times).toBe(0);
+    expect(mouseFree.holds).toBe(false);
+    expect(mouseFree.isHeld(page.canvas)).toBe(false);
+    // It hears nothing of the browser's refusal, having asked for nothing.
+    expect(page.listening()).toEqual(['blur', 'contextmenu', 'keydown', 'keyup', 'mousedown', 'mousemove', 'wheel']);
+    off();
+    expect(page.listening()).toEqual([]);
+    // The list of the keys is the build's own: this test runs on the files as they lie, where the mouse is held.
+    expect(keyLines().join('\n')).toContain(mouseHeld.words);
+    expect(mouseFree.words).not.toBe(mouseHeld.words);
+    for (const words of [mouseFree.words, mouseHeld.words]) expect(words).not.toMatch(/game|level|player/i);
   });
 });

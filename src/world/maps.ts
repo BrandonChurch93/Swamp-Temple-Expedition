@@ -67,12 +67,39 @@ export function folderOfModel(file: string): string | null {
   return address === null ? null : address.slice(0, address.lastIndexOf('/') + 1);
 }
 
+/** The field of a folder's table that names sheets for one model file alone, beside `maps`. */
+export const MAPS_BY_FILE = 'mapsByFile';
+
+/**
+ * The rows a folder's table holds for one model file alone (`mapsByFile`, keyed by the file's last name, rows by
+ * material as `maps` has them): undefined where the table has no such field or names nothing for this file. A
+ * unit whose tiers are files of their own, each with its own unwrap, names there the sheets that fit each file
+ * (the lead's ruling of Dec 4, 2026, 7:20 AM MT). A field that is no object, a key in it that is no plain file
+ * name, or rows that are no object throw, with the name.
+ */
+export function rowsOfFile(table: unknown, file: string): Record<string, unknown> | undefined {
+  const byFile = (table as Record<string, unknown> | null)?.[MAPS_BY_FILE];
+  if (byFile === undefined || byFile === null) return undefined;
+  if (typeof byFile !== 'object' || Array.isArray(byFile)) throw new Error(`\`${MAPS_BY_FILE}\` of the table is no object.`);
+  for (const name of Object.keys(byFile)) {
+    if (!PLAIN_NAME.test(name)) throw new Error(`\`${MAPS_BY_FILE}\` of the table names ${JSON.stringify(name)}: it is no plain file name of the table's own folder or of one under it.`);
+  }
+  const last = file.slice(file.lastIndexOf('/') + 1);
+  if (!Object.hasOwn(byFile, last)) return undefined;
+  const rows = (byFile as Record<string, unknown>)[last];
+  if (typeof rows !== 'object' || rows === null || Array.isArray(rows)) throw new Error(`\`${MAPS_BY_FILE}\` of the table holds no object for "${last}".`);
+  return rows as Record<string, unknown>;
+}
+
 /**
  * What a folder's table says of the sheets of one material: null where it names none. A name that is not a
- * plain file name of the folder throws, with the name.
+ * plain file name of the folder throws, with the name. With `file`, the model file that is drawn: where the table
+ * holds a row for this material under the file's own name (`mapsByFile`), that row is read whole in the place of
+ * the one in `maps`: a kind it does not name, or names as null, is none for that file. Else `maps` holds.
  */
-export function sheetsOf(table: unknown, material: string): SheetEntry | null {
-  const maps = (table as { maps?: unknown } | null)?.maps;
+export function sheetsOf(table: unknown, material: string, file?: string): SheetEntry | null {
+  const own = file === undefined ? undefined : rowsOfFile(table, file);
+  const maps = own !== undefined && Object.hasOwn(own, material) ? own : (table as { maps?: unknown } | null)?.maps;
   if (typeof maps !== 'object' || maps === null || !Object.hasOwn(maps, material)) return null;
   const entry = (maps as Record<string, unknown>)[material];
   if (typeof entry !== 'object' || entry === null) throw new Error(`The table's entry for the sheets of "${material}" is no object.`);
@@ -287,7 +314,8 @@ export class Sheets {
     }
     const work = this.table(beside, tableName)
       .then(async (table) => {
-        const entry = sheetsOf(table, material.name);
+        // The drawn file's own row first, where the table has one (`mapsByFile`); else the unit's.
+        const entry = sheetsOf(table, material.name, file);
         if (entry === null) return;
         const one = (name: string | null) => (name === null ? null : this.picture(beside + name));
         // The second set is read only for a surface whose mesh has the field: no other reads it.
