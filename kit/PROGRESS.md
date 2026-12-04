@@ -1699,6 +1699,7 @@ none
 - Dec 4, 2026, 1:52 PM MT: notes n2483 (1:48 PM MT) to `creatures_builder`, `scenes_far_builder` and `look_builder` carry the lead's rulings (Decisions); limits stand, 3:21 PM MT.
 - Dec 4, 2026, 1:52 PM MT: the status follows this commit with twenty-three files (Latest pictures): the twenty-one named before and `hero_builder`'s two of v94; no second tick.
 - Dec 4, 2026, 1:54 PM MT: `hands_builder` (1:52 PM MT, two mails): the lantern's hold drawn at 30, 60 and 90 degrees, 30 kept by the lead; its eight pictures, unopened, go with the same status: thirty-one files.
+- Dec 4, 2026, 2:01 PM MT: compaction, the two-hundred-and-second. The check of the approved pictures passed, 26 of 26. After the summary stand two mails logged and thirty-one files shared; side of the cut: UNKNOWN.
 
 ## From planning (Dec 1, 2026)
 
