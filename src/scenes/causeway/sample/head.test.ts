@@ -105,10 +105,15 @@ describe('the sample causeway head: its model', () => {
     const { stone, roots } = limits.materials;
     expect(has(faultsOf(broken((g) => { g.json.materials!.find((m) => m.name === stone)!.name = 'Stone 01'; })), /lower case with hyphens/)).toBe(true);
     expect(has(faultsOf(broken((g) => { g.json.materials!.find((m) => m.name === roots)!.name = 'some-other-bark'; })), /has no mesh of the material/)).toBe(true);
-    for (const key of ['NORMAL', 'TEXCOORD_0', 'COLOR_0', 'TANGENT']) {
+    for (const key of ['NORMAL', 'TEXCOORD_0', 'COLOR_0']) {
       expect(has(faultsOf(broken((g) => { delete primOf(g, stone).attributes[key]; })), new RegExp(`has no .*${key}`))).toBe(true);
     }
-    expect(has(faultsOf(broken((g) => { delete primOf(g, roots).attributes.TANGENT; })), /has no TANGENT/)).toBe(true);
+    // no mesh carries TANGENT (the page draws the normal sheets without it): a copy with it put back on the stone or on the roots is told
+    expect(has(faultsOf(bytes), /TANGENT/)).toBe(false);
+    for (const name of [stone, roots]) {
+      const told = faultsOf(broken((g) => { primOf(g, name).attributes.TANGENT = primOf(g, name).attributes.NORMAL; }));
+      expect(told.filter((f) => /carries TANGENT/.test(f) && f.includes(name)).length).toBe(1);
+    }
     for (const name of [stone, roots]) {
       const told = faultsOf(broken((g) => { delete g.json.materials!.find((m) => m.name === name)!.normalTexture; }));
       expect(told.filter((f) => /no normal map/.test(f) && f.includes(name)).length).toBe(1);
@@ -256,7 +261,7 @@ describe('the sample causeway head: the camera of its close working frame', () =
     expect(nearestOnPath([{ p: [0, 0, 0] }, { p: [0, 2, 10] }], 3, 5)).toEqual([0, 1, 5]);
   });
 
-  it("spares in the bake the side of the head that the layout's path passes: the far side is thinned first", () => {
+  it("spares in the bake the side of the head that the layout's path passes: what is thinned by its side (the roots, since run head.v89) is thinned on the far one first", () => {
     const [spared] = data.numbers.thinAway.v as number[];
     expect(sideThePathPasses(solid, area.path)).toBeCloseTo(spared, 9);
     // a head the layout turned, or one that stood across the path, would be thinned on the walker's side: told
@@ -396,6 +401,7 @@ describe('the sample causeway head: its place', () => {
 describe('the sample causeway head: a file for each tier', () => {
   const copy = (): { tiers: Record<string, TierRecord | undefined> } => JSON.parse(JSON.stringify(headTable)) as { tiers: Record<string, TierRecord> };
   const lighter = TIERS.filter((t) => t !== FULL);
+  const split = { roots: data.materials.roots, plant: data.materials.plant, leastShare: (data.numbers.lighterRootShare.v as number[])[1] };
 
   it('has the table the config names, with a record a tier: the config\'s thing, the config\'s file, counts and map sides', () => {
     expect(JSON.parse(readFileSync(join(ROOT, keys.models), 'utf8'))).toEqual(headTable);
@@ -403,7 +409,29 @@ describe('the sample causeway head: a file for each tier', () => {
     expect(dirname(keys.models)).toBe(dirname(keys.file));
     expect(headTable.maps).toEqual({});
     expect(lighter.length).toBeGreaterThan(0);
-    expect(tierFaults(headTable, keys, TIERS, FULL)).toEqual([]);
+    expect(tierFaults(headTable, keys, TIERS, FULL, split)).toEqual([]);
+  });
+
+  it("gives each lighter tier a split of its own: its roots hold their share of the tier whatever the heaviest tier's split is; told from a table whose roots were thinned for the stone", () => {
+    expect(split.leastShare).toBeGreaterThan(0);
+    expect(split.leastShare).toBeLessThanOrEqual((data.numbers.lighterRootShare.v as number[])[0]);
+    for (const t of lighter) {
+      const table = copy();
+      const rows = table.tiers[t]!.meshes;
+      const wood = rows.find((m) => m.material === split.roots)!;
+      const rock = rows.find((m) => m.material === data.materials.stone)!;
+      const least = Math.round((keys.triangles[t] - rows.find((m) => m.material === split.plant)!.triangles) * split.leastShare);
+      expect(wood.triangles, t).toBeGreaterThanOrEqual(least);
+      // the same tier with as many triangles, its roots just under their share and the stone given the rest: told, and only for that tier
+      rock.triangles += wood.triangles - (least - 1);
+      wood.triangles = least - 1;
+      const told = tierFaults(table, keys, TIERS, FULL, split);
+      expect(told.filter((f) => /under their share/.test(f)), t).toEqual([expect.stringContaining(`"${t}"`)]);
+      // the heaviest tier's split binds no lighter tier: with the heaviest tier's roots at any count the lighter tiers still hold
+      const other = copy();
+      other.tiers[FULL]!.meshes.find((m) => m.material === split.roots)!.triangles += 1;
+      expect(has(tierFaults(other, keys, TIERS, FULL, split), /under their share/), t).toBe(false);
+    }
   });
 
   it('is told from a table with a tier missing, misnamed, too heavy, with other maps, for another thing, or with one file twice', () => {
