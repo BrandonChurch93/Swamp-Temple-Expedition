@@ -26,8 +26,8 @@
     "ended": "only on a row that carries the mark `ended`: `addendum`, the file in kit/addenda that ends the part by name; `rule`, the number of its rule; `commit`, the commit at which the last of the part left the drawing, the solids and the code. Such a row stays as it last stood: its state, its files and their hashes are those of the last writing before the mark, and it is counted under `ended` in `counts` and in no state's count"
   },
   "counts": {
-    "stand-in": 229,
-    "built": 86,
+    "stand-in": 206,
+    "built": 109,
     "fallback": 0,
     "ended": 2
   },
@@ -3965,7 +3965,7 @@
             },
             {
               "path": "public/models/roots/models.json",
-              "sha256": "33461774765da4f74e39e6cf5d653a4e88114b3e59ca855fc43265b9625aeef1"
+              "sha256": "8b2dfab9e1dc0af651b768d79b5d76938dda78ce589102a2800e9c4729c4a208"
             },
             {
               "path": "src/scenes/roots/draw.ts",
@@ -4003,7 +4003,7 @@
             },
             {
               "path": "public/models/roots/models.json",
-              "sha256": "33461774765da4f74e39e6cf5d653a4e88114b3e59ca855fc43265b9625aeef1"
+              "sha256": "8b2dfab9e1dc0af651b768d79b5d76938dda78ce589102a2800e9c4729c4a208"
             },
             {
               "path": "src/scenes/roots/draw.ts",
@@ -4041,7 +4041,7 @@
             },
             {
               "path": "public/models/roots/models.json",
-              "sha256": "33461774765da4f74e39e6cf5d653a4e88114b3e59ca855fc43265b9625aeef1"
+              "sha256": "8b2dfab9e1dc0af651b768d79b5d76938dda78ce589102a2800e9c4729c4a208"
             },
             {
               "path": "src/scenes/roots/draw.ts",
@@ -4079,7 +4079,7 @@
             },
             {
               "path": "public/models/roots/models.json",
-              "sha256": "33461774765da4f74e39e6cf5d653a4e88114b3e59ca855fc43265b9625aeef1"
+              "sha256": "8b2dfab9e1dc0af651b768d79b5d76938dda78ce589102a2800e9c4729c4a208"
             },
             {
               "path": "src/scenes/roots/draw.ts",
@@ -4117,7 +4117,7 @@
             },
             {
               "path": "public/models/roots/models.json",
-              "sha256": "33461774765da4f74e39e6cf5d653a4e88114b3e59ca855fc43265b9625aeef1"
+              "sha256": "8b2dfab9e1dc0af651b768d79b5d76938dda78ce589102a2800e9c4729c4a208"
             },
             {
               "path": "src/scenes/roots/draw.ts",
@@ -4155,7 +4155,7 @@
             },
             {
               "path": "public/models/roots/models.json",
-              "sha256": "33461774765da4f74e39e6cf5d653a4e88114b3e59ca855fc43265b9625aeef1"
+              "sha256": "8b2dfab9e1dc0af651b768d79b5d76938dda78ce589102a2800e9c4729c4a208"
             },
             {
               "path": "src/scenes/roots/draw.ts",
@@ -4193,7 +4193,7 @@
             },
             {
               "path": "public/models/roots/models.json",
-              "sha256": "33461774765da4f74e39e6cf5d653a4e88114b3e59ca855fc43265b9625aeef1"
+              "sha256": "8b2dfab9e1dc0af651b768d79b5d76938dda78ce589102a2800e9c4729c4a208"
             },
             {
               "path": "src/scenes/roots/draw.ts",
@@ -4231,7 +4231,7 @@
             },
             {
               "path": "public/models/roots/models.json",
-              "sha256": "33461774765da4f74e39e6cf5d653a4e88114b3e59ca855fc43265b9625aeef1"
+              "sha256": "8b2dfab9e1dc0af651b768d79b5d76938dda78ce589102a2800e9c4729c4a208"
             },
             {
               "path": "src/scenes/roots/draw.ts",
@@ -4269,7 +4269,7 @@
             },
             {
               "path": "public/models/roots/models.json",
-              "sha256": "33461774765da4f74e39e6cf5d653a4e88114b3e59ca855fc43265b9625aeef1"
+              "sha256": "8b2dfab9e1dc0af651b768d79b5d76938dda78ce589102a2800e9c4729c4a208"
             },
             {
               "path": "src/scenes/roots/draw.ts",
@@ -4307,7 +4307,7 @@
             },
             {
               "path": "public/models/roots/models.json",
-              "sha256": "33461774765da4f74e39e6cf5d653a4e88114b3e59ca855fc43265b9625aeef1"
+              "sha256": "8b2dfab9e1dc0af651b768d79b5d76938dda78ce589102a2800e9c4729c4a208"
             },
             {
               "path": "src/scenes/roots/draw.ts",
@@ -4345,7 +4345,7 @@
             },
             {
               "path": "public/models/roots/models.json",
-              "sha256": "33461774765da4f74e39e6cf5d653a4e88114b3e59ca855fc43265b9625aeef1"
+              "sha256": "8b2dfab9e1dc0af651b768d79b5d76938dda78ce589102a2800e9c4729c4a208"
             },
             {
               "path": "src/scenes/roots/draw.ts",
@@ -4383,7 +4383,7 @@
             },
             {
               "path": "public/models/roots/models.json",
-              "sha256": "33461774765da4f74e39e6cf5d653a4e88114b3e59ca855fc43265b9625aeef1"
+              "sha256": "8b2dfab9e1dc0af651b768d79b5d76938dda78ce589102a2800e9c4729c4a208"
             },
             {
               "path": "src/scenes/roots/draw.ts",
@@ -4421,7 +4421,7 @@
             },
             {
               "path": "public/models/roots/models.json",
-              "sha256": "33461774765da4f74e39e6cf5d653a4e88114b3e59ca855fc43265b9625aeef1"
+              "sha256": "8b2dfab9e1dc0af651b768d79b5d76938dda78ce589102a2800e9c4729c4a208"
             },
             {
               "path": "src/scenes/roots/draw.ts",
@@ -4459,7 +4459,7 @@
             },
             {
               "path": "public/models/roots/models.json",
-              "sha256": "33461774765da4f74e39e6cf5d653a4e88114b3e59ca855fc43265b9625aeef1"
+              "sha256": "8b2dfab9e1dc0af651b768d79b5d76938dda78ce589102a2800e9c4729c4a208"
             },
             {
               "path": "src/scenes/roots/draw.ts",
@@ -4497,7 +4497,7 @@
             },
             {
               "path": "public/models/roots/models.json",
-              "sha256": "33461774765da4f74e39e6cf5d653a4e88114b3e59ca855fc43265b9625aeef1"
+              "sha256": "8b2dfab9e1dc0af651b768d79b5d76938dda78ce589102a2800e9c4729c4a208"
             },
             {
               "path": "src/scenes/roots/draw.ts",
@@ -4535,7 +4535,7 @@
             },
             {
               "path": "public/models/roots/models.json",
-              "sha256": "33461774765da4f74e39e6cf5d653a4e88114b3e59ca855fc43265b9625aeef1"
+              "sha256": "8b2dfab9e1dc0af651b768d79b5d76938dda78ce589102a2800e9c4729c4a208"
             },
             {
               "path": "src/scenes/roots/draw.ts",
@@ -4573,7 +4573,7 @@
             },
             {
               "path": "public/models/roots/models.json",
-              "sha256": "33461774765da4f74e39e6cf5d653a4e88114b3e59ca855fc43265b9625aeef1"
+              "sha256": "8b2dfab9e1dc0af651b768d79b5d76938dda78ce589102a2800e9c4729c4a208"
             },
             {
               "path": "src/scenes/roots/draw.ts",
@@ -4611,7 +4611,7 @@
             },
             {
               "path": "public/models/roots/models.json",
-              "sha256": "33461774765da4f74e39e6cf5d653a4e88114b3e59ca855fc43265b9625aeef1"
+              "sha256": "8b2dfab9e1dc0af651b768d79b5d76938dda78ce589102a2800e9c4729c4a208"
             },
             {
               "path": "src/scenes/roots/draw.ts",
@@ -4649,7 +4649,7 @@
             },
             {
               "path": "public/models/roots/models.json",
-              "sha256": "33461774765da4f74e39e6cf5d653a4e88114b3e59ca855fc43265b9625aeef1"
+              "sha256": "8b2dfab9e1dc0af651b768d79b5d76938dda78ce589102a2800e9c4729c4a208"
             },
             {
               "path": "src/scenes/roots/draw.ts",
@@ -4687,7 +4687,7 @@
             },
             {
               "path": "public/models/roots/models.json",
-              "sha256": "33461774765da4f74e39e6cf5d653a4e88114b3e59ca855fc43265b9625aeef1"
+              "sha256": "8b2dfab9e1dc0af651b768d79b5d76938dda78ce589102a2800e9c4729c4a208"
             },
             {
               "path": "src/scenes/roots/draw.ts",
@@ -4725,7 +4725,7 @@
             },
             {
               "path": "public/models/roots/models.json",
-              "sha256": "33461774765da4f74e39e6cf5d653a4e88114b3e59ca855fc43265b9625aeef1"
+              "sha256": "8b2dfab9e1dc0af651b768d79b5d76938dda78ce589102a2800e9c4729c4a208"
             },
             {
               "path": "src/scenes/roots/draw.ts",
@@ -4763,7 +4763,7 @@
             },
             {
               "path": "public/models/roots/models.json",
-              "sha256": "33461774765da4f74e39e6cf5d653a4e88114b3e59ca855fc43265b9625aeef1"
+              "sha256": "8b2dfab9e1dc0af651b768d79b5d76938dda78ce589102a2800e9c4729c4a208"
             },
             {
               "path": "src/scenes/roots/draw.ts",
@@ -4801,7 +4801,7 @@
             },
             {
               "path": "public/models/roots/models.json",
-              "sha256": "33461774765da4f74e39e6cf5d653a4e88114b3e59ca855fc43265b9625aeef1"
+              "sha256": "8b2dfab9e1dc0af651b768d79b5d76938dda78ce589102a2800e9c4729c4a208"
             },
             {
               "path": "src/scenes/roots/draw.ts",
@@ -4839,7 +4839,7 @@
             },
             {
               "path": "public/models/roots/models.json",
-              "sha256": "33461774765da4f74e39e6cf5d653a4e88114b3e59ca855fc43265b9625aeef1"
+              "sha256": "8b2dfab9e1dc0af651b768d79b5d76938dda78ce589102a2800e9c4729c4a208"
             },
             {
               "path": "src/scenes/roots/draw.ts",
@@ -4877,7 +4877,7 @@
             },
             {
               "path": "public/models/roots/models.json",
-              "sha256": "33461774765da4f74e39e6cf5d653a4e88114b3e59ca855fc43265b9625aeef1"
+              "sha256": "8b2dfab9e1dc0af651b768d79b5d76938dda78ce589102a2800e9c4729c4a208"
             },
             {
               "path": "src/scenes/roots/draw.ts",
@@ -4915,7 +4915,7 @@
             },
             {
               "path": "public/models/roots/models.json",
-              "sha256": "33461774765da4f74e39e6cf5d653a4e88114b3e59ca855fc43265b9625aeef1"
+              "sha256": "8b2dfab9e1dc0af651b768d79b5d76938dda78ce589102a2800e9c4729c4a208"
             },
             {
               "path": "src/scenes/roots/draw.ts",
@@ -4953,7 +4953,7 @@
             },
             {
               "path": "public/models/roots/models.json",
-              "sha256": "33461774765da4f74e39e6cf5d653a4e88114b3e59ca855fc43265b9625aeef1"
+              "sha256": "8b2dfab9e1dc0af651b768d79b5d76938dda78ce589102a2800e9c4729c4a208"
             },
             {
               "path": "src/scenes/roots/draw.ts",
@@ -4991,7 +4991,7 @@
             },
             {
               "path": "public/models/roots/models.json",
-              "sha256": "33461774765da4f74e39e6cf5d653a4e88114b3e59ca855fc43265b9625aeef1"
+              "sha256": "8b2dfab9e1dc0af651b768d79b5d76938dda78ce589102a2800e9c4729c4a208"
             },
             {
               "path": "src/scenes/roots/draw.ts",
@@ -5029,7 +5029,7 @@
             },
             {
               "path": "public/models/roots/models.json",
-              "sha256": "33461774765da4f74e39e6cf5d653a4e88114b3e59ca855fc43265b9625aeef1"
+              "sha256": "8b2dfab9e1dc0af651b768d79b5d76938dda78ce589102a2800e9c4729c4a208"
             },
             {
               "path": "src/scenes/roots/draw.ts",
@@ -5067,7 +5067,7 @@
             },
             {
               "path": "public/models/roots/models.json",
-              "sha256": "33461774765da4f74e39e6cf5d653a4e88114b3e59ca855fc43265b9625aeef1"
+              "sha256": "8b2dfab9e1dc0af651b768d79b5d76938dda78ce589102a2800e9c4729c4a208"
             },
             {
               "path": "src/scenes/roots/draw.ts",
@@ -5105,7 +5105,7 @@
             },
             {
               "path": "public/models/roots/models.json",
-              "sha256": "33461774765da4f74e39e6cf5d653a4e88114b3e59ca855fc43265b9625aeef1"
+              "sha256": "8b2dfab9e1dc0af651b768d79b5d76938dda78ce589102a2800e9c4729c4a208"
             },
             {
               "path": "src/scenes/roots/draw.ts",
@@ -5143,7 +5143,7 @@
             },
             {
               "path": "public/models/roots/models.json",
-              "sha256": "33461774765da4f74e39e6cf5d653a4e88114b3e59ca855fc43265b9625aeef1"
+              "sha256": "8b2dfab9e1dc0af651b768d79b5d76938dda78ce589102a2800e9c4729c4a208"
             },
             {
               "path": "src/scenes/roots/draw.ts",
@@ -5239,7 +5239,7 @@
             },
             {
               "path": "public/models/roots/models.json",
-              "sha256": "33461774765da4f74e39e6cf5d653a4e88114b3e59ca855fc43265b9625aeef1"
+              "sha256": "8b2dfab9e1dc0af651b768d79b5d76938dda78ce589102a2800e9c4729c4a208"
             },
             {
               "path": "src/scenes/roots/draw.ts",
@@ -5277,7 +5277,7 @@
             },
             {
               "path": "public/models/roots/models.json",
-              "sha256": "33461774765da4f74e39e6cf5d653a4e88114b3e59ca855fc43265b9625aeef1"
+              "sha256": "8b2dfab9e1dc0af651b768d79b5d76938dda78ce589102a2800e9c4729c4a208"
             },
             {
               "path": "src/scenes/roots/draw.ts",
@@ -5315,7 +5315,7 @@
             },
             {
               "path": "public/models/roots/models.json",
-              "sha256": "33461774765da4f74e39e6cf5d653a4e88114b3e59ca855fc43265b9625aeef1"
+              "sha256": "8b2dfab9e1dc0af651b768d79b5d76938dda78ce589102a2800e9c4729c4a208"
             },
             {
               "path": "src/scenes/roots/draw.ts",
@@ -5353,7 +5353,7 @@
             },
             {
               "path": "public/models/roots/models.json",
-              "sha256": "33461774765da4f74e39e6cf5d653a4e88114b3e59ca855fc43265b9625aeef1"
+              "sha256": "8b2dfab9e1dc0af651b768d79b5d76938dda78ce589102a2800e9c4729c4a208"
             },
             {
               "path": "src/scenes/roots/draw.ts",
@@ -5391,7 +5391,7 @@
             },
             {
               "path": "public/models/roots/models.json",
-              "sha256": "33461774765da4f74e39e6cf5d653a4e88114b3e59ca855fc43265b9625aeef1"
+              "sha256": "8b2dfab9e1dc0af651b768d79b5d76938dda78ce589102a2800e9c4729c4a208"
             },
             {
               "path": "src/scenes/roots/draw.ts",
@@ -5429,7 +5429,7 @@
             },
             {
               "path": "public/models/roots/models.json",
-              "sha256": "33461774765da4f74e39e6cf5d653a4e88114b3e59ca855fc43265b9625aeef1"
+              "sha256": "8b2dfab9e1dc0af651b768d79b5d76938dda78ce589102a2800e9c4729c4a208"
             },
             {
               "path": "src/scenes/roots/draw.ts",
@@ -5465,7 +5465,7 @@
             },
             {
               "path": "public/models/roots/models.json",
-              "sha256": "33461774765da4f74e39e6cf5d653a4e88114b3e59ca855fc43265b9625aeef1"
+              "sha256": "8b2dfab9e1dc0af651b768d79b5d76938dda78ce589102a2800e9c4729c4a208"
             },
             {
               "path": "src/scenes/roots/draw.ts",
@@ -5501,7 +5501,7 @@
             },
             {
               "path": "public/models/roots/models.json",
-              "sha256": "33461774765da4f74e39e6cf5d653a4e88114b3e59ca855fc43265b9625aeef1"
+              "sha256": "8b2dfab9e1dc0af651b768d79b5d76938dda78ce589102a2800e9c4729c4a208"
             },
             {
               "path": "src/scenes/roots/draw.ts",
@@ -5537,7 +5537,7 @@
             },
             {
               "path": "public/models/roots/models.json",
-              "sha256": "33461774765da4f74e39e6cf5d653a4e88114b3e59ca855fc43265b9625aeef1"
+              "sha256": "8b2dfab9e1dc0af651b768d79b5d76938dda78ce589102a2800e9c4729c4a208"
             },
             {
               "path": "src/scenes/roots/draw.ts",
@@ -5573,7 +5573,7 @@
             },
             {
               "path": "public/models/roots/models.json",
-              "sha256": "33461774765da4f74e39e6cf5d653a4e88114b3e59ca855fc43265b9625aeef1"
+              "sha256": "8b2dfab9e1dc0af651b768d79b5d76938dda78ce589102a2800e9c4729c4a208"
             },
             {
               "path": "src/scenes/roots/draw.ts",
@@ -5609,7 +5609,7 @@
             },
             {
               "path": "public/models/roots/models.json",
-              "sha256": "33461774765da4f74e39e6cf5d653a4e88114b3e59ca855fc43265b9625aeef1"
+              "sha256": "8b2dfab9e1dc0af651b768d79b5d76938dda78ce589102a2800e9c4729c4a208"
             },
             {
               "path": "src/scenes/roots/draw.ts",
@@ -5645,7 +5645,7 @@
             },
             {
               "path": "public/models/roots/models.json",
-              "sha256": "33461774765da4f74e39e6cf5d653a4e88114b3e59ca855fc43265b9625aeef1"
+              "sha256": "8b2dfab9e1dc0af651b768d79b5d76938dda78ce589102a2800e9c4729c4a208"
             },
             {
               "path": "src/scenes/roots/draw.ts",
@@ -5681,7 +5681,7 @@
             },
             {
               "path": "public/models/roots/models.json",
-              "sha256": "33461774765da4f74e39e6cf5d653a4e88114b3e59ca855fc43265b9625aeef1"
+              "sha256": "8b2dfab9e1dc0af651b768d79b5d76938dda78ce589102a2800e9c4729c4a208"
             },
             {
               "path": "src/scenes/roots/draw.ts",
@@ -5704,7 +5704,7 @@
             "by": "script",
             "script": {
               "branch": "agent/scenes-far-bake",
-              "commit": "26a76877",
+              "commit": "7857ea9d",
               "path": "pipeline/blender/roots/build.py"
             },
             "planned": null,
@@ -5713,11 +5713,11 @@
           "files": [
             {
               "path": "public/models/roots/pale-mushrooms-at-the-foot-of-the-roots.glb",
-              "sha256": "e5b73bd902c0c44fbb22a57f071b96fc126329aad7f5aa033b1f7a652efae166"
+              "sha256": "3fa395f0f4ad113257c7241d03ae79163f7e078cf8eb3481429a8c6750cd22c0"
             },
             {
               "path": "public/models/roots/models.json",
-              "sha256": "33461774765da4f74e39e6cf5d653a4e88114b3e59ca855fc43265b9625aeef1"
+              "sha256": "8b2dfab9e1dc0af651b768d79b5d76938dda78ce589102a2800e9c4729c4a208"
             },
             {
               "path": "src/scenes/roots/draw.ts",
@@ -5740,21 +5740,35 @@
           "unit": "flooded",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-far-bake",
+              "commit": "7fc82198",
+              "path": "pipeline/blender/flooded/build.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
+              "path": "public/models/flooded/step-down-1.glb",
+              "sha256": "eee9148edd123f6ba3a0eff374f7a411c23db3ff705896e9350ae5d610727070"
+            },
+            {
+              "path": "public/models/flooded/models.json",
+              "sha256": "591875101dc4890416449ff5de05ab69dccb2d2350d48ee30ab08e0ef533aa50"
+            },
+            {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "fbc79d36a99ff6bf2120743d58ca3d954c3c0e9b46ab33d607642e3f506e8e86"
+              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/flooded/draw.ts": "fbc79d36a99ff6bf2120743d58ca3d954c3c0e9b46ab33d607642e3f506e8e86"
+          },
           "light": null,
           "fallback": null
         },
@@ -5764,21 +5778,35 @@
           "unit": "flooded",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-far-bake",
+              "commit": "7fc82198",
+              "path": "pipeline/blender/flooded/build.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
+              "path": "public/models/flooded/step-down-2.glb",
+              "sha256": "e039bcccba38add63feed26e6caf7c1dee975d424dcf946a190a7b11a19b76ab"
+            },
+            {
+              "path": "public/models/flooded/models.json",
+              "sha256": "591875101dc4890416449ff5de05ab69dccb2d2350d48ee30ab08e0ef533aa50"
+            },
+            {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "fbc79d36a99ff6bf2120743d58ca3d954c3c0e9b46ab33d607642e3f506e8e86"
+              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/flooded/draw.ts": "fbc79d36a99ff6bf2120743d58ca3d954c3c0e9b46ab33d607642e3f506e8e86"
+          },
           "light": null,
           "fallback": null
         },
@@ -5788,21 +5816,35 @@
           "unit": "flooded",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-far-bake",
+              "commit": "7fc82198",
+              "path": "pipeline/blender/flooded/build.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
+              "path": "public/models/flooded/step-down-3.glb",
+              "sha256": "9c9e2af1d87faab55efd96455d93052410cb75da7ce0400a5d8e9cd6e43e802c"
+            },
+            {
+              "path": "public/models/flooded/models.json",
+              "sha256": "591875101dc4890416449ff5de05ab69dccb2d2350d48ee30ab08e0ef533aa50"
+            },
+            {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "fbc79d36a99ff6bf2120743d58ca3d954c3c0e9b46ab33d607642e3f506e8e86"
+              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/flooded/draw.ts": "fbc79d36a99ff6bf2120743d58ca3d954c3c0e9b46ab33d607642e3f506e8e86"
+          },
           "light": null,
           "fallback": null
         },
@@ -5812,21 +5854,35 @@
           "unit": "flooded",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-far-bake",
+              "commit": "7fc82198",
+              "path": "pipeline/blender/flooded/build.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
+              "path": "public/models/flooded/step-down-4.glb",
+              "sha256": "97cf0e7f5479b66dfd120329fdfca50e31581ee103a7129e31d08ff1e6ee20ac"
+            },
+            {
+              "path": "public/models/flooded/models.json",
+              "sha256": "591875101dc4890416449ff5de05ab69dccb2d2350d48ee30ab08e0ef533aa50"
+            },
+            {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "fbc79d36a99ff6bf2120743d58ca3d954c3c0e9b46ab33d607642e3f506e8e86"
+              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/flooded/draw.ts": "fbc79d36a99ff6bf2120743d58ca3d954c3c0e9b46ab33d607642e3f506e8e86"
+          },
           "light": null,
           "fallback": null
         },
@@ -5836,21 +5892,35 @@
           "unit": "flooded",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-far-bake",
+              "commit": "7fc82198",
+              "path": "pipeline/blender/flooded/build.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
+              "path": "public/models/flooded/step-down-5.glb",
+              "sha256": "4ed5c498008d6f087678ca21ddb0aa7b1342f04c5c6e043f4b9254d1c123c5c7"
+            },
+            {
+              "path": "public/models/flooded/models.json",
+              "sha256": "591875101dc4890416449ff5de05ab69dccb2d2350d48ee30ab08e0ef533aa50"
+            },
+            {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "fbc79d36a99ff6bf2120743d58ca3d954c3c0e9b46ab33d607642e3f506e8e86"
+              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/flooded/draw.ts": "fbc79d36a99ff6bf2120743d58ca3d954c3c0e9b46ab33d607642e3f506e8e86"
+          },
           "light": null,
           "fallback": null
         },
@@ -5860,21 +5930,35 @@
           "unit": "flooded",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-far-bake",
+              "commit": "7fc82198",
+              "path": "pipeline/blender/flooded/build.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
+              "path": "public/models/flooded/step-down-6.glb",
+              "sha256": "fb8b51081077e90e216ba860e791983fc35473b1618d02787c79af894d4171e7"
+            },
+            {
+              "path": "public/models/flooded/models.json",
+              "sha256": "591875101dc4890416449ff5de05ab69dccb2d2350d48ee30ab08e0ef533aa50"
+            },
+            {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "fbc79d36a99ff6bf2120743d58ca3d954c3c0e9b46ab33d607642e3f506e8e86"
+              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/flooded/draw.ts": "fbc79d36a99ff6bf2120743d58ca3d954c3c0e9b46ab33d607642e3f506e8e86"
+          },
           "light": null,
           "fallback": null
         },
@@ -5884,21 +5968,35 @@
           "unit": "flooded",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-far-bake",
+              "commit": "7fc82198",
+              "path": "pipeline/blender/flooded/build.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
+              "path": "public/models/flooded/step-down-7.glb",
+              "sha256": "79fe5e1a235b5ce3366c9fb22911956c50cc588dfc00fcf0c928687863f5f6c3"
+            },
+            {
+              "path": "public/models/flooded/models.json",
+              "sha256": "591875101dc4890416449ff5de05ab69dccb2d2350d48ee30ab08e0ef533aa50"
+            },
+            {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "fbc79d36a99ff6bf2120743d58ca3d954c3c0e9b46ab33d607642e3f506e8e86"
+              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/flooded/draw.ts": "fbc79d36a99ff6bf2120743d58ca3d954c3c0e9b46ab33d607642e3f506e8e86"
+          },
           "light": null,
           "fallback": null
         },
@@ -5908,21 +6006,35 @@
           "unit": "flooded",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-far-bake",
+              "commit": "7fc82198",
+              "path": "pipeline/blender/flooded/build.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
+              "path": "public/models/flooded/step-down-8.glb",
+              "sha256": "6c95df48b10f4ced857f1132f2e487b0b3cd3342d7185edfba609145f51d1930"
+            },
+            {
+              "path": "public/models/flooded/models.json",
+              "sha256": "591875101dc4890416449ff5de05ab69dccb2d2350d48ee30ab08e0ef533aa50"
+            },
+            {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "fbc79d36a99ff6bf2120743d58ca3d954c3c0e9b46ab33d607642e3f506e8e86"
+              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/flooded/draw.ts": "fbc79d36a99ff6bf2120743d58ca3d954c3c0e9b46ab33d607642e3f506e8e86"
+          },
           "light": null,
           "fallback": null
         },
@@ -5932,21 +6044,35 @@
           "unit": "flooded",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-far-bake",
+              "commit": "7fc82198",
+              "path": "pipeline/blender/flooded/build.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
+              "path": "public/models/flooded/step-down-9.glb",
+              "sha256": "a4679a1ccfcf347d7bf15a9e306fba86a412b75c844c7e0887f8876d64466f3f"
+            },
+            {
+              "path": "public/models/flooded/models.json",
+              "sha256": "591875101dc4890416449ff5de05ab69dccb2d2350d48ee30ab08e0ef533aa50"
+            },
+            {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "fbc79d36a99ff6bf2120743d58ca3d954c3c0e9b46ab33d607642e3f506e8e86"
+              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/flooded/draw.ts": "fbc79d36a99ff6bf2120743d58ca3d954c3c0e9b46ab33d607642e3f506e8e86"
+          },
           "light": null,
           "fallback": null
         },
@@ -5956,21 +6082,35 @@
           "unit": "flooded",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-far-bake",
+              "commit": "7fc82198",
+              "path": "pipeline/blender/flooded/build.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
+              "path": "public/models/flooded/step-down-10.glb",
+              "sha256": "c5aaef4f555725d668e4eddc3a2b6165bce3f1a22d3a662ffcca571996ca14f8"
+            },
+            {
+              "path": "public/models/flooded/models.json",
+              "sha256": "591875101dc4890416449ff5de05ab69dccb2d2350d48ee30ab08e0ef533aa50"
+            },
+            {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "fbc79d36a99ff6bf2120743d58ca3d954c3c0e9b46ab33d607642e3f506e8e86"
+              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/flooded/draw.ts": "fbc79d36a99ff6bf2120743d58ca3d954c3c0e9b46ab33d607642e3f506e8e86"
+          },
           "light": null,
           "fallback": null
         },
@@ -5980,21 +6120,35 @@
           "unit": "flooded",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-far-bake",
+              "commit": "7fc82198",
+              "path": "pipeline/blender/flooded/build.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
+              "path": "public/models/flooded/stair-side-wall-left.glb",
+              "sha256": "e291f7fab145c68519cd0766653ba7a37e748607fe440e6ecc3820cf694a1481"
+            },
+            {
+              "path": "public/models/flooded/models.json",
+              "sha256": "591875101dc4890416449ff5de05ab69dccb2d2350d48ee30ab08e0ef533aa50"
+            },
+            {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "fbc79d36a99ff6bf2120743d58ca3d954c3c0e9b46ab33d607642e3f506e8e86"
+              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/flooded/draw.ts": "fbc79d36a99ff6bf2120743d58ca3d954c3c0e9b46ab33d607642e3f506e8e86"
+          },
           "light": null,
           "fallback": null
         },
@@ -6004,21 +6158,35 @@
           "unit": "flooded",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-far-bake",
+              "commit": "7fc82198",
+              "path": "pipeline/blender/flooded/build.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
+              "path": "public/models/flooded/stair-side-wall-right.glb",
+              "sha256": "9b050849946158426ae79409976c0b99940501b08210cdd66622e2d4b4533f22"
+            },
+            {
+              "path": "public/models/flooded/models.json",
+              "sha256": "591875101dc4890416449ff5de05ab69dccb2d2350d48ee30ab08e0ef533aa50"
+            },
+            {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "fbc79d36a99ff6bf2120743d58ca3d954c3c0e9b46ab33d607642e3f506e8e86"
+              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/flooded/draw.ts": "fbc79d36a99ff6bf2120743d58ca3d954c3c0e9b46ab33d607642e3f506e8e86"
+          },
           "light": null,
           "fallback": null
         },
@@ -6028,21 +6196,35 @@
           "unit": "flooded",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-far-bake",
+              "commit": "7fc82198",
+              "path": "pipeline/blender/flooded/build.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
+              "path": "public/models/flooded/stair-roof.glb",
+              "sha256": "4c6a6f862803f610fde0ef7a7267625d1bb3337cca5f68a49710826d2996cec1"
+            },
+            {
+              "path": "public/models/flooded/models.json",
+              "sha256": "591875101dc4890416449ff5de05ab69dccb2d2350d48ee30ab08e0ef533aa50"
+            },
+            {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "fbc79d36a99ff6bf2120743d58ca3d954c3c0e9b46ab33d607642e3f506e8e86"
+              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/flooded/draw.ts": "fbc79d36a99ff6bf2120743d58ca3d954c3c0e9b46ab33d607642e3f506e8e86"
+          },
           "light": null,
           "fallback": null
         },
@@ -6052,21 +6234,35 @@
           "unit": "flooded",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-far-bake",
+              "commit": "7fc82198",
+              "path": "pipeline/blender/flooded/build.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
+              "path": "public/models/flooded/entry-wall-of-the-room-above-the-stair-mouth.glb",
+              "sha256": "4e4adc19e382f94877b15196782b5ad6082c02f8bdef9da8e784c5f35037c698"
+            },
+            {
+              "path": "public/models/flooded/models.json",
+              "sha256": "591875101dc4890416449ff5de05ab69dccb2d2350d48ee30ab08e0ef533aa50"
+            },
+            {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "fbc79d36a99ff6bf2120743d58ca3d954c3c0e9b46ab33d607642e3f506e8e86"
+              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/flooded/draw.ts": "fbc79d36a99ff6bf2120743d58ca3d954c3c0e9b46ab33d607642e3f506e8e86"
+          },
           "light": null,
           "fallback": null
         },
@@ -6076,21 +6272,35 @@
           "unit": "flooded",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-far-bake",
+              "commit": "7fc82198",
+              "path": "pipeline/blender/flooded/build.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
+              "path": "public/models/flooded/entry-wall-left-of-the-stair-mouth.glb",
+              "sha256": "cee82ce8dd8701b27d4015e18b7525976c636cf99778fbebebde6912aa2dd2a6"
+            },
+            {
+              "path": "public/models/flooded/models.json",
+              "sha256": "591875101dc4890416449ff5de05ab69dccb2d2350d48ee30ab08e0ef533aa50"
+            },
+            {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "fbc79d36a99ff6bf2120743d58ca3d954c3c0e9b46ab33d607642e3f506e8e86"
+              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/flooded/draw.ts": "fbc79d36a99ff6bf2120743d58ca3d954c3c0e9b46ab33d607642e3f506e8e86"
+          },
           "light": null,
           "fallback": null
         },
@@ -6100,21 +6310,35 @@
           "unit": "flooded",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-far-bake",
+              "commit": "7fc82198",
+              "path": "pipeline/blender/flooded/build.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
+              "path": "public/models/flooded/entry-wall-right-of-the-stair-mouth.glb",
+              "sha256": "f5de339dd8ea59a77db30ca91cb3e5193093bd936e2d97cabbda62cd87c58c2f"
+            },
+            {
+              "path": "public/models/flooded/models.json",
+              "sha256": "591875101dc4890416449ff5de05ab69dccb2d2350d48ee30ab08e0ef533aa50"
+            },
+            {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "fbc79d36a99ff6bf2120743d58ca3d954c3c0e9b46ab33d607642e3f506e8e86"
+              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/flooded/draw.ts": "fbc79d36a99ff6bf2120743d58ca3d954c3c0e9b46ab33d607642e3f506e8e86"
+          },
           "light": null,
           "fallback": null
         },
@@ -6135,7 +6359,7 @@
           "files": [
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "fbc79d36a99ff6bf2120743d58ca3d954c3c0e9b46ab33d607642e3f506e8e86"
+              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
             }
           ],
           "standInSha256": null,
@@ -6159,7 +6383,7 @@
           "files": [
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "fbc79d36a99ff6bf2120743d58ca3d954c3c0e9b46ab33d607642e3f506e8e86"
+              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
             }
           ],
           "standInSha256": null,
@@ -6183,7 +6407,7 @@
           "files": [
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "fbc79d36a99ff6bf2120743d58ca3d954c3c0e9b46ab33d607642e3f506e8e86"
+              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
             }
           ],
           "standInSha256": null,
@@ -6207,7 +6431,7 @@
           "files": [
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "fbc79d36a99ff6bf2120743d58ca3d954c3c0e9b46ab33d607642e3f506e8e86"
+              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
             }
           ],
           "standInSha256": null,
@@ -6231,7 +6455,7 @@
           "files": [
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "fbc79d36a99ff6bf2120743d58ca3d954c3c0e9b46ab33d607642e3f506e8e86"
+              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
             }
           ],
           "standInSha256": null,
@@ -6255,7 +6479,7 @@
           "files": [
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "fbc79d36a99ff6bf2120743d58ca3d954c3c0e9b46ab33d607642e3f506e8e86"
+              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
             }
           ],
           "standInSha256": null,
@@ -6279,7 +6503,7 @@
           "files": [
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "fbc79d36a99ff6bf2120743d58ca3d954c3c0e9b46ab33d607642e3f506e8e86"
+              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
             }
           ],
           "standInSha256": null,
@@ -6303,7 +6527,7 @@
           "files": [
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "fbc79d36a99ff6bf2120743d58ca3d954c3c0e9b46ab33d607642e3f506e8e86"
+              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
             }
           ],
           "standInSha256": null,
@@ -6327,7 +6551,7 @@
           "files": [
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "fbc79d36a99ff6bf2120743d58ca3d954c3c0e9b46ab33d607642e3f506e8e86"
+              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
             }
           ],
           "standInSha256": null,
@@ -6351,7 +6575,7 @@
           "files": [
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "fbc79d36a99ff6bf2120743d58ca3d954c3c0e9b46ab33d607642e3f506e8e86"
+              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
             }
           ],
           "standInSha256": null,
@@ -6375,7 +6599,7 @@
           "files": [
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "fbc79d36a99ff6bf2120743d58ca3d954c3c0e9b46ab33d607642e3f506e8e86"
+              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
             }
           ],
           "standInSha256": null,
@@ -6399,7 +6623,7 @@
           "files": [
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "fbc79d36a99ff6bf2120743d58ca3d954c3c0e9b46ab33d607642e3f506e8e86"
+              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
             }
           ],
           "standInSha256": null,
@@ -6423,7 +6647,7 @@
           "files": [
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "fbc79d36a99ff6bf2120743d58ca3d954c3c0e9b46ab33d607642e3f506e8e86"
+              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
             }
           ],
           "standInSha256": null,
@@ -6447,7 +6671,7 @@
           "files": [
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "fbc79d36a99ff6bf2120743d58ca3d954c3c0e9b46ab33d607642e3f506e8e86"
+              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
             }
           ],
           "standInSha256": null,
@@ -6471,7 +6695,7 @@
           "files": [
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "fbc79d36a99ff6bf2120743d58ca3d954c3c0e9b46ab33d607642e3f506e8e86"
+              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
             }
           ],
           "standInSha256": null,
@@ -6495,7 +6719,7 @@
           "files": [
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "fbc79d36a99ff6bf2120743d58ca3d954c3c0e9b46ab33d607642e3f506e8e86"
+              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
             }
           ],
           "standInSha256": null,
@@ -6508,21 +6732,35 @@
           "unit": "flooded",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-far-bake",
+              "commit": "7fc82198",
+              "path": "pipeline/blender/flooded/build.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
+              "path": "public/models/flooded/back-wall-left-of-the-far-door.glb",
+              "sha256": "3fff235d28f09cbdd96c362e5801ed650f23740caca4bc00b9c5fc85d6653228"
+            },
+            {
+              "path": "public/models/flooded/models.json",
+              "sha256": "591875101dc4890416449ff5de05ab69dccb2d2350d48ee30ab08e0ef533aa50"
+            },
+            {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "fbc79d36a99ff6bf2120743d58ca3d954c3c0e9b46ab33d607642e3f506e8e86"
+              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/flooded/draw.ts": "fbc79d36a99ff6bf2120743d58ca3d954c3c0e9b46ab33d607642e3f506e8e86"
+          },
           "light": null,
           "fallback": null
         },
@@ -6532,21 +6770,35 @@
           "unit": "flooded",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-far-bake",
+              "commit": "7fc82198",
+              "path": "pipeline/blender/flooded/build.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
+              "path": "public/models/flooded/back-wall-right-of-the-far-door.glb",
+              "sha256": "e460392254aa8cea7a8410116e9800e90de501a19605f06406c2c723b0ede79e"
+            },
+            {
+              "path": "public/models/flooded/models.json",
+              "sha256": "591875101dc4890416449ff5de05ab69dccb2d2350d48ee30ab08e0ef533aa50"
+            },
+            {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "fbc79d36a99ff6bf2120743d58ca3d954c3c0e9b46ab33d607642e3f506e8e86"
+              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/flooded/draw.ts": "fbc79d36a99ff6bf2120743d58ca3d954c3c0e9b46ab33d607642e3f506e8e86"
+          },
           "light": null,
           "fallback": null
         },
@@ -6556,21 +6808,35 @@
           "unit": "flooded",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-far-bake",
+              "commit": "7fc82198",
+              "path": "pipeline/blender/flooded/build.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
+              "path": "public/models/flooded/back-wall-above-the-far-door.glb",
+              "sha256": "cbc276b7f8a62c1a5087663cb826cd490f0cee86ed6257e19831db7211a430b9"
+            },
+            {
+              "path": "public/models/flooded/models.json",
+              "sha256": "591875101dc4890416449ff5de05ab69dccb2d2350d48ee30ab08e0ef533aa50"
+            },
+            {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "fbc79d36a99ff6bf2120743d58ca3d954c3c0e9b46ab33d607642e3f506e8e86"
+              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/flooded/draw.ts": "fbc79d36a99ff6bf2120743d58ca3d954c3c0e9b46ab33d607642e3f506e8e86"
+          },
           "light": null,
           "fallback": null
         },
@@ -6580,21 +6846,35 @@
           "unit": "flooded",
           "usedBy": [],
           "method": "Hero things",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-far-bake",
+              "commit": "7fc82198",
+              "path": "pipeline/blender/flooded/build.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
+              "path": "public/models/flooded/far-door-the-block-that-carries-the-middle-head.glb",
+              "sha256": "5bd25cfacd14979702cd66a81a2c3b0dd81c9db4968558521afbb995ab3b6045"
+            },
+            {
+              "path": "public/models/flooded/models.json",
+              "sha256": "591875101dc4890416449ff5de05ab69dccb2d2350d48ee30ab08e0ef533aa50"
+            },
+            {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "fbc79d36a99ff6bf2120743d58ca3d954c3c0e9b46ab33d607642e3f506e8e86"
+              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/flooded/draw.ts": "fbc79d36a99ff6bf2120743d58ca3d954c3c0e9b46ab33d607642e3f506e8e86"
+          },
           "light": null,
           "fallback": null
         },
@@ -6604,21 +6884,35 @@
           "unit": "flooded",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-far-bake",
+              "commit": "7fc82198",
+              "path": "pipeline/blender/flooded/build.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
+              "path": "public/models/flooded/roof-slabs-main.glb",
+              "sha256": "7ebbbfc78bee7768a2f4d03a3c620788cd8a765a6b89b93c95c6e3d8167ea21d"
+            },
+            {
+              "path": "public/models/flooded/models.json",
+              "sha256": "591875101dc4890416449ff5de05ab69dccb2d2350d48ee30ab08e0ef533aa50"
+            },
+            {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "fbc79d36a99ff6bf2120743d58ca3d954c3c0e9b46ab33d607642e3f506e8e86"
+              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/flooded/draw.ts": "fbc79d36a99ff6bf2120743d58ca3d954c3c0e9b46ab33d607642e3f506e8e86"
+          },
           "light": null,
           "fallback": null
         },
@@ -6628,21 +6922,35 @@
           "unit": "flooded",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-far-bake",
+              "commit": "7fc82198",
+              "path": "pipeline/blender/flooded/build.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
+              "path": "public/models/flooded/roof-slabs-back-strip.glb",
+              "sha256": "5847331203e579ab77051643d61e1dba31a47c0a629f25aa717e29c5f4bfc5f6"
+            },
+            {
+              "path": "public/models/flooded/models.json",
+              "sha256": "591875101dc4890416449ff5de05ab69dccb2d2350d48ee30ab08e0ef533aa50"
+            },
+            {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "fbc79d36a99ff6bf2120743d58ca3d954c3c0e9b46ab33d607642e3f506e8e86"
+              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/flooded/draw.ts": "fbc79d36a99ff6bf2120743d58ca3d954c3c0e9b46ab33d607642e3f506e8e86"
+          },
           "light": null,
           "fallback": null
         },
@@ -6663,7 +6971,7 @@
           "files": [
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "fbc79d36a99ff6bf2120743d58ca3d954c3c0e9b46ab33d607642e3f506e8e86"
+              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
             }
           ],
           "standInSha256": null,
@@ -6687,7 +6995,7 @@
           "files": [
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "fbc79d36a99ff6bf2120743d58ca3d954c3c0e9b46ab33d607642e3f506e8e86"
+              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
             }
           ],
           "standInSha256": null,
@@ -6711,7 +7019,7 @@
           "files": [
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "fbc79d36a99ff6bf2120743d58ca3d954c3c0e9b46ab33d607642e3f506e8e86"
+              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
             }
           ],
           "standInSha256": null,
@@ -6735,7 +7043,7 @@
           "files": [
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "fbc79d36a99ff6bf2120743d58ca3d954c3c0e9b46ab33d607642e3f506e8e86"
+              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
             }
           ],
           "standInSha256": null,
@@ -6759,7 +7067,7 @@
           "files": [
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "fbc79d36a99ff6bf2120743d58ca3d954c3c0e9b46ab33d607642e3f506e8e86"
+              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
             }
           ],
           "standInSha256": null,
@@ -6783,7 +7091,7 @@
           "files": [
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "fbc79d36a99ff6bf2120743d58ca3d954c3c0e9b46ab33d607642e3f506e8e86"
+              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
             }
           ],
           "standInSha256": null,
@@ -6807,7 +7115,7 @@
           "files": [
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "fbc79d36a99ff6bf2120743d58ca3d954c3c0e9b46ab33d607642e3f506e8e86"
+              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
             }
           ],
           "standInSha256": null,
@@ -6831,7 +7139,7 @@
           "files": [
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "fbc79d36a99ff6bf2120743d58ca3d954c3c0e9b46ab33d607642e3f506e8e86"
+              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
             }
           ],
           "standInSha256": null,
@@ -6855,7 +7163,7 @@
           "files": [
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "fbc79d36a99ff6bf2120743d58ca3d954c3c0e9b46ab33d607642e3f506e8e86"
+              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
             }
           ],
           "standInSha256": null,
@@ -6879,7 +7187,7 @@
           "files": [
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "fbc79d36a99ff6bf2120743d58ca3d954c3c0e9b46ab33d607642e3f506e8e86"
+              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
             }
           ],
           "standInSha256": null,
@@ -6903,7 +7211,7 @@
           "files": [
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "fbc79d36a99ff6bf2120743d58ca3d954c3c0e9b46ab33d607642e3f506e8e86"
+              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
             }
           ],
           "standInSha256": null,
@@ -6927,7 +7235,7 @@
           "files": [
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "fbc79d36a99ff6bf2120743d58ca3d954c3c0e9b46ab33d607642e3f506e8e86"
+              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
             }
           ],
           "standInSha256": null,
@@ -6951,7 +7259,7 @@
           "files": [
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "fbc79d36a99ff6bf2120743d58ca3d954c3c0e9b46ab33d607642e3f506e8e86"
+              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
             }
           ],
           "standInSha256": null,
@@ -6975,7 +7283,7 @@
           "files": [
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "fbc79d36a99ff6bf2120743d58ca3d954c3c0e9b46ab33d607642e3f506e8e86"
+              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
             }
           ],
           "standInSha256": null,
@@ -6999,7 +7307,7 @@
           "files": [
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "fbc79d36a99ff6bf2120743d58ca3d954c3c0e9b46ab33d607642e3f506e8e86"
+              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
             }
           ],
           "standInSha256": null,
@@ -7023,7 +7331,7 @@
           "files": [
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "fbc79d36a99ff6bf2120743d58ca3d954c3c0e9b46ab33d607642e3f506e8e86"
+              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
             }
           ],
           "standInSha256": null,
@@ -7047,7 +7355,7 @@
           "files": [
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "fbc79d36a99ff6bf2120743d58ca3d954c3c0e9b46ab33d607642e3f506e8e86"
+              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
             }
           ],
           "standInSha256": null,
@@ -7071,7 +7379,7 @@
           "files": [
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "fbc79d36a99ff6bf2120743d58ca3d954c3c0e9b46ab33d607642e3f506e8e86"
+              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
             }
           ],
           "standInSha256": null,
@@ -7095,7 +7403,7 @@
           "files": [
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "fbc79d36a99ff6bf2120743d58ca3d954c3c0e9b46ab33d607642e3f506e8e86"
+              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
             }
           ],
           "standInSha256": null,
@@ -8827,11 +9135,11 @@
           "files": [
             {
               "path": "src/creatures/alligator/draw.ts",
-              "sha256": "0cf875b7946ab36a8e0017fbfe253599e4eca4083d6ad03be67868c6b19ee47d"
+              "sha256": "a1006d22440eb1b093a72b76c3b41bcdad25443abef97e01e865b805103e2b55"
             },
             {
               "path": "src/creatures/alligator/rig.ts",
-              "sha256": "442a6c5875ceb523c902dc5f4b6065b539449836430279c9e507248a478635b5"
+              "sha256": "eb70fe8a621064dbc07c81a5f2fec395b56b93005cb0a320eb53a454e4af7545"
             },
             {
               "path": "src/creatures/alligator/skin.ts",
@@ -8881,11 +9189,11 @@
           "files": [
             {
               "path": "src/creatures/alligator/draw.ts",
-              "sha256": "0cf875b7946ab36a8e0017fbfe253599e4eca4083d6ad03be67868c6b19ee47d"
+              "sha256": "a1006d22440eb1b093a72b76c3b41bcdad25443abef97e01e865b805103e2b55"
             },
             {
               "path": "src/creatures/alligator/rig.ts",
-              "sha256": "442a6c5875ceb523c902dc5f4b6065b539449836430279c9e507248a478635b5"
+              "sha256": "eb70fe8a621064dbc07c81a5f2fec395b56b93005cb0a320eb53a454e4af7545"
             },
             {
               "path": "src/creatures/alligator/skin.ts",
@@ -8922,29 +9230,52 @@
       "parts": [
         {
           "id": "spider.body",
-          "name": "the spider's body: the front piece and the abdomen",
+          "name": "the spider's body: the front piece and the abdomen, with its fangs and its legs one skin over a skeleton, a working shape not yet the spider of its sheet",
           "unit": "spider",
           "usedBy": [],
           "method": "The creatures",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/creatures-bake",
+              "commit": "6bf1031ef5f4506bcdc86363138f7e6334cd6906",
+              "path": "pipeline/blender/spider/build.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
               "path": "src/creatures/spider/draw.ts",
-              "sha256": "aeb99d8bbcbb3dc8a18bd5f610acff7a95d722790be7505cd1774a2325dc76a9"
+              "sha256": "2e23895450bcee31db16f0a977c1741789da6dd8074bc9cdc7b9f169d6fa5e81"
             },
             {
               "path": "src/creatures/spider/rig.ts",
-              "sha256": "3fdaddb82ac04379d32d52417293d8a7164641bdb80b66af1a4e81d92d40a3ea"
+              "sha256": "833fa4a1235c2a855a8907e4a91a21d32e5b98f53fe8550f140071d720ad96ea"
+            },
+            {
+              "path": "src/creatures/spider/skin.ts",
+              "sha256": "93fa806d18a11955a888105485e1751795e13d800731069744f8ec7b10fc0197"
+            },
+            {
+              "path": "src/creatures/spider/body.json",
+              "sha256": "9626c7bf42b042dd172ab893daf69e36b747f659cadf59706bc59833a3187ede"
+            },
+            {
+              "path": "src/creatures/spider/model.json",
+              "sha256": "a29f468040877fd34970a36dade9a5bb6c61815304576a32b492639779bf10d1"
+            },
+            {
+              "path": "public/models/spider/spider.glb",
+              "sha256": "d780c4b11b39c78fcc1b9992850ce1597f178b97838f6d4029db705c1930c962"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/creatures/spider/draw.ts": "aeb99d8bbcbb3dc8a18bd5f610acff7a95d722790be7505cd1774a2325dc76a9",
+            "src/creatures/spider/rig.ts": "3fdaddb82ac04379d32d52417293d8a7164641bdb80b66af1a4e81d92d40a3ea"
+          },
           "light": null,
           "fallback": null
         },
@@ -8965,11 +9296,11 @@
           "files": [
             {
               "path": "src/creatures/spider/draw.ts",
-              "sha256": "aeb99d8bbcbb3dc8a18bd5f610acff7a95d722790be7505cd1774a2325dc76a9"
+              "sha256": "2e23895450bcee31db16f0a977c1741789da6dd8074bc9cdc7b9f169d6fa5e81"
             },
             {
               "path": "src/creatures/spider/rig.ts",
-              "sha256": "3fdaddb82ac04379d32d52417293d8a7164641bdb80b66af1a4e81d92d40a3ea"
+              "sha256": "833fa4a1235c2a855a8907e4a91a21d32e5b98f53fe8550f140071d720ad96ea"
             }
           ],
           "standInSha256": null,
@@ -8993,11 +9324,11 @@
           "files": [
             {
               "path": "src/creatures/spider/draw.ts",
-              "sha256": "aeb99d8bbcbb3dc8a18bd5f610acff7a95d722790be7505cd1774a2325dc76a9"
+              "sha256": "2e23895450bcee31db16f0a977c1741789da6dd8074bc9cdc7b9f169d6fa5e81"
             },
             {
               "path": "src/creatures/spider/rig.ts",
-              "sha256": "3fdaddb82ac04379d32d52417293d8a7164641bdb80b66af1a4e81d92d40a3ea"
+              "sha256": "833fa4a1235c2a855a8907e4a91a21d32e5b98f53fe8550f140071d720ad96ea"
             }
           ],
           "standInSha256": null,
