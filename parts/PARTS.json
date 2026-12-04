@@ -2511,15 +2511,15 @@
           "files": [
             {
               "path": "public/models/causeway/head-wrapped-in-roots.glb",
-              "sha256": "814699193cade9a1958ba949ffaea4a0bb35258d1e66f09d2108ee0921a71fb8"
+              "sha256": "5b7144541e254fc651d2df280f9427087f38ef77e3afb288784dfcf92d98479c"
             },
             {
               "path": "public/models/causeway/head-wrapped-in-roots.rough.glb",
-              "sha256": "4f6e4bc653df5f74e45e8e6b5d824bc871072e60b8230334d93bcb625f2a264b"
+              "sha256": "ef96b1c4bf791daad8d35c7def6e2f3a94d88dda0e8f2f1ee9df02925e818101"
             },
             {
               "path": "public/models/causeway/head-wrapped-in-roots.preview.glb",
-              "sha256": "aeb2d69184b6eda8da2631cedd65e61012aefbd2f08539d53d8cd987aaa8e043"
+              "sha256": "cc2b92a7aad77db8a3871bc52d9b1c8cddf1afe738c12ba771a9f91a2cb5786c"
             },
             {
               "path": "public/models/causeway/head-wrapped-in-roots.rough.stone-height.png",
@@ -2535,7 +2535,7 @@
             },
             {
               "path": "public/models/causeway/models.json",
-              "sha256": "74876b304b8eddc9ead5e0e2244d5bd82b6f914944388db574d5d0885d769e21"
+              "sha256": "94c5380ba1172cf24c937a67b7e7fb0172b1fc1807e5ea58c339c08ffc9d9c38"
             },
             {
               "path": "src/scenes/causeway/sample/head.ts",

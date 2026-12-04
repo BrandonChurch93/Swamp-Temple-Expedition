@@ -39,8 +39,8 @@
   "rough": {
    "tier": "rough",
    "file": "public/models/causeway/head-wrapped-in-roots.rough.glb",
-   "bytes": 1866432,
-   "sha256": "4f6e4bc653df5f74e45e8e6b5d824bc871072e60b8230334d93bcb625f2a264b",
+   "bytes": 1948172,
+   "sha256": "ef96b1c4bf791daad8d35c7def6e2f3a94d88dda0e8f2f1ee9df02925e818101",
    "layoutSolid": "Near left head (wrapped in roots)",
    "sheetKey": "T-G",
    "meshes": [
@@ -51,8 +51,8 @@
     },
     {
      "material": "pale-root-bark-of-the-temple-tree",
-     "triangles": 8241,
-     "points": 3876
+     "triangles": 8325,
+     "points": 3651
     },
     {
      "material": "fern",
@@ -101,8 +101,8 @@
   "preview": {
    "tier": "preview",
    "file": "public/models/causeway/head-wrapped-in-roots.preview.glb",
-   "bytes": 5235988,
-   "sha256": "aeb2d69184b6eda8da2631cedd65e61012aefbd2f08539d53d8cd987aaa8e043",
+   "bytes": 5335676,
+   "sha256": "cc2b92a7aad77db8a3871bc52d9b1c8cddf1afe738c12ba771a9f91a2cb5786c",
    "layoutSolid": "Near left head (wrapped in roots)",
    "sheetKey": "T-G",
    "meshes": [
@@ -113,8 +113,8 @@
     },
     {
      "material": "pale-root-bark-of-the-temple-tree",
-     "triangles": 25677,
-     "points": 12595
+     "triangles": 25762,
+     "points": 12370
     },
     {
      "material": "fern",
@@ -163,20 +163,20 @@
   "film": {
    "tier": "film",
    "file": "public/models/causeway/head-wrapped-in-roots.glb",
-   "bytes": 9181708,
-   "sha256": "814699193cade9a1958ba949ffaea4a0bb35258d1e66f09d2108ee0921a71fb8",
+   "bytes": 9334132,
+   "sha256": "5b7144541e254fc651d2df280f9427087f38ef77e3afb288784dfcf92d98479c",
    "layoutSolid": "Near left head (wrapped in roots)",
    "sheetKey": "T-G",
    "meshes": [
     {
      "material": "causeway-head-stone-pitted-with-lichen",
-     "triangles": 101930,
-     "points": 50965
+     "triangles": 102234,
+     "points": 51117
     },
     {
      "material": "pale-root-bark-of-the-temple-tree",
-     "triangles": 65812,
-     "points": 32656
+     "triangles": 65901,
+     "points": 32431
     },
     {
      "material": "fern",
@@ -218,12 +218,12 @@
     "eyePlaces": 10108,
     "eyePlacesLeftOutInsideASolid": 2116,
     "trianglesBefore": 105799,
-    "unseen": 11886,
-    "thinnedFrom": 5157,
-    "gone": 3869,
+    "unseen": 11300,
+    "thinnedFrom": 4752,
+    "gone": 3565,
     "turns": 1,
-    "ringKept": 6136,
-    "nearestEyePlaceM": 0.444,
+    "ringKept": 6039,
+    "nearestEyePlaceM": 0.441,
     "seenTrianglesMoved": 0,
     "ringTrianglesMoved": 0,
     "cameIntoSight": 0
