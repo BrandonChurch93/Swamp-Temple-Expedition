@@ -13,6 +13,7 @@ import { CUT, cutBuildOf, cutRow } from '../scenes/cut.ts';
 import { grown, shapeOf, thingOf, within } from '../scenes/area.ts';
 import { gapTo } from '../walk/geometry.ts';
 import { less } from './motion.ts';
+import { buildOf } from './numbers.ts';
 
 /** A place in the frame: `x` to the right and `y` up from its middle, each 1 at the frame's edge; `ahead` is false for a point behind the head. */
 export interface Framed { x: number; y: number; ahead: boolean }
@@ -200,5 +201,74 @@ export function passFaults(world: World, passes: readonly Pass[], standBackM: nu
       if (pass.grip < pass.ticks) out.push(`${name}: the grip is in his view at ${pass.grip} of its ticks`);
     });
   }
+  return out;
+}
+
+/** A look beside the way as he walks: a run of ticks at which his feet go on and his head is turned off the way they go, to one side. */
+export interface WayLook {
+  /** The state of the table it began in. */
+  state: string;
+  /** The tick it begins at, and its ticks. */
+  tick: number;
+  ticks: number;
+  side: 'left' | 'right';
+  /** How his head is tilted at its middle tick, in degrees: under 0 is down. */
+  pitchDeg: number;
+}
+
+/**
+ * The watch of his looks beside the way (the lead's notes n2135, point 3, and n2260, points 2 and 5). It is shown
+ * every tick and keeps each run of ticks at which his feet go on and his head is turned off the way they go by the
+ * least a trunk beside the way stands off it (performer.build.wayTrunkOffDeg) or more, to one side: the state of
+ * the table it began in, its ticks, its side, and how his head is tilted at its middle. A run shorter than half
+ * the least look (performer.build.wayLookSeconds) is none: a head that leads into a bend. `states` are the states
+ * of the table in the order it came to them. No picture is drawn.
+ */
+export function wayWatch(world: World): { see: (was: WorldState, inputs: unknown, state: WorldState) => void; looks: WayLook[]; states: string[] } {
+  const n = buildOf(world);
+  const least = Math.cos((n.wayTrunkOffDeg[0] * Math.PI) / 180);
+  const looks: WayLook[] = [];
+  const states: string[] = [];
+  let open: { state: string; tick: number; side: 'left' | 'right'; pitches: number[] } | null = null;
+  const close = (): void => {
+    if (open !== null && open.pitches.length * world.tickSeconds >= n.wayLookSeconds[0] / 2) {
+      looks.push({ state: open.state, tick: open.tick, ticks: open.pitches.length, side: open.side, pitchDeg: open.pitches[Math.floor(open.pitches.length / 2)] });
+    }
+    open = null;
+  };
+  const see = (was: WorldState, _inputs: unknown, state: WorldState): void => {
+    const at = state.walker.table.at;
+    if (states[states.length - 1] !== at) states.push(at);
+    const [dx, dz] = [state.walker.feet[0] - was.walker.feet[0], state.walker.feet[2] - was.walker.feet[2]];
+    const went = Math.hypot(dx, dz);
+    const [x, y, z, w] = state.walker.head.q;
+    // Where his head's turn carries "ahead" (-z).
+    const ahead: Vec3 = [-2 * (x * z + w * y), 2 * (w * x - y * z), 2 * (x * x + y * y) - 1];
+    const flat = Math.hypot(ahead[0], ahead[2]);
+    if (!(went > n.arriveWithinM * world.tickSeconds) || !(flat > 0) || (dx * ahead[0] + dz * ahead[2]) / (went * flat) > least) { close(); return; }
+    const side = dx * ahead[2] - dz * ahead[0] > 0 ? 'right' : 'left';
+    if (open !== null && open.side !== side) close();
+    if (open === null) open = { state: at, tick: state.tick, side, pitches: [] };
+    open.pitches.push((Math.asin(Math.min(1, Math.max(-1, ahead[1]))) * 180) / Math.PI);
+  };
+  return { see, looks, states };
+}
+
+/**
+ * What is wrong with his looks on the walk up to vines he cuts, in words: those begun in `state`, the state of the
+ * table the cut leaves from, and in the state before it, before `tick`. Nothing where he looks down at the water
+ * to his left and to his right, each at least as steeply as the furthest place of the water that is tried lies
+ * under eyes that are their height over it (performer.build.wayWaterAheadM, wayWaterAsideM), and up at a trunk.
+ */
+export function wayFaults(world: World, watch: { looks: readonly WayLook[]; states: readonly string[] }, state: string, tick: number): string[] {
+  const n = buildOf(world);
+  const before = watch.states[watch.states.indexOf(state) - 1];
+  const looks = watch.looks.filter((look) => (look.state === state || look.state === before) && look.tick < tick);
+  const downDeg = (-Math.atan(world.sources.config.walk.eyeHeightM / Math.hypot(n.wayWaterAheadM[1], n.wayWaterAsideM[1])) * 180) / Math.PI;
+  const out: string[] = [];
+  for (const side of ['left', 'right'] as const) {
+    if (!looks.some((look) => look.side === side && look.pitchDeg <= downDeg)) out.push(`no look down at the water to his ${side} on the walk up to \`${state}\``);
+  }
+  if (!looks.some((look) => look.pitchDeg > 0)) out.push(`no look up at a trunk on the walk up to \`${state}\``);
   return out;
 }

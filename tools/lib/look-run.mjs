@@ -95,6 +95,7 @@ export async function runLook({ flags, config, root, capture, read }) {
   // draws its test scene in the view's place and flags it; a look says so too, in its lines and its record.
   const drew = still.record && typeof still.record === 'object' ? still.record : null;
   const standsIn = Boolean(drew && drew.standIn);
+  const ofPart = lookOfPart(part, drew);
   const seconds = Math.round(Number(still.seconds) * 1000) / 1000;
 
   const file = lookFile(part, round, count.next, diagnostic);
@@ -103,7 +104,7 @@ export async function runLook({ flags, config, root, capture, read }) {
   const record = makeRecord('look', {
     drawn: true, judged: false, part, unit, round, look: count.next, of: limit, view, tier: LOOK_TIER, samples: config.tiers[LOOK_TIER].samples,
     format: { width, height }, diagnostic, seconds, sha256, file, freeDiskGb: free, drawnBy: capture.standIn ? `a stand-in (${capture.path})` : capture.path,
-    sceneStandIn: standsIn, drew, engine,
+    sceneStandIn: standsIn, ofPart: ofPart.ofPart, drew, engine,
     site: site ? { page: site.page, builtAt: site.builtAt, inputs: site.inputs, newer: site.newer.length } : null,
   });
   writeJson(at(file.replace(/\.png$/, '.json')), record);
@@ -114,8 +115,26 @@ export async function runLook({ flags, config, root, capture, read }) {
   return { code: 0, record, lines: [
     `look: ${part} (${unit}), round ${round}, look ${count.next} of ${limit}: ${view} at ${width}x${height}, the ${LOOK_TIER} tier${diagnostic ? `, the diagnostic view ${diagnostic} (flat colour: read it by code, do not open it)` : ''}, ${seconds} s. ${file}`,
     ...(standsIn ? [`look: STAND-IN. ${drew.note ? drew.note : `The engine drew a stand-in scene${drew.standsInFor ? ` in place of the view ${drew.standsInFor}, which is not built` : ''}.`} It shows nothing of the part ${part} yet, and it still counts as a look.`] : []),
+    ofPart.line,
     ...(site ? [`look: drawn from the site as built ${site.builtAt}; none of the ${site.inputs} files it is built from is newer.`] : []),
     ...(tight ? [`look: the disk has ${free} GB free, under work.freeDiskGb (${config.work.freeDiskGb}). This look is one small file and was drawn; no long render should start here.`] : []),
     `look: ${left === 0 ? `that was the last look of ${part} in round ${round}` : `${left} left for ${part} in round ${round}`}. A look is never a judged view.${capture.standIn ? ' Drawn by a stand-in, not by the engine.' : ''}`,
   ] };
+}
+
+/**
+ * Whether the look that was drawn is of the part asked for, from what the engine's record says of it
+ * (`record.look`, which the page writes when the address names a part): `ofPart` true where the list drew
+ * the part and the camera was turned to it, false where the engine says otherwise, null where it says
+ * nothing. Silence is never read as a yes.
+ */
+export function lookOfPart(part, drew) {
+  const says = drew && typeof drew.look === 'object' && drew.look !== null ? drew.look : null;
+  if (!says) return { ofPart: null, line: `look: UNKNOWN whether this is a look of the part ${part}: the engine's record says nothing of the part (no \`look\` in it), so the view may be drawn whole.` };
+  if (says.part !== part) return { ofPart: false, line: `look: NOT a look of the part ${part}: the engine's record names the part ${JSON.stringify(says.part ?? null)}.` };
+  if (says.drawn === true && Array.isArray(says.lookAt)) {
+    return { ofPart: true, line: `look: of the part asked for, ${part}: the camera is turned to it${typeof says.from === 'string' ? `, from ${says.from}` : ''}${Number.isFinite(says.awayM) ? `, ${says.awayM} m away` : ''}.` };
+  }
+  const why = typeof says.why === 'string' && says.why ? says.why : says.drawn === true ? 'the engine names no point the camera looks at' : 'the engine drew nothing of the part';
+  return { ofPart: false, line: `look: NOT a look of the part ${part}, the view is drawn as it is: ${why}` };
 }
