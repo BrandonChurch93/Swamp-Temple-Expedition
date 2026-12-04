@@ -1,0 +1,461 @@
+{
+ "note": "The shapes of the heart's stone, read by pipeline/blender/heart/stone.py, which runs the hall of roots' script (pipeline/blender/roots/build.py) for the unit `heart`. `only` names the solids of world/layout.json that this script builds; every other thing of the area (the tree, its crown, the roots, the idol, the waters) is another script's or stays a stand-in.",
+ "only": [
+  "Step up to the heart 1",
+  "Step up to the heart 2",
+  "Step up to the heart 3",
+  "Step up to the heart 4",
+  "Step up to the heart 5",
+  "Step up to the heart 6",
+  "Passage wall, left",
+  "Passage wall, right",
+  "Passage roof",
+  "Passage landing",
+  "Chamber paving",
+  "Chamber wall, run 1",
+  "Chamber wall, run 2",
+  "Chamber wall, run 3",
+  "Chamber wall, run 4",
+  "Chamber wall, run 5",
+  "Chamber wall, run 6",
+  "Chamber wall, run 7",
+  "Chamber wall, run 8",
+  "Chamber wall, run 9",
+  "Chamber wall, run 10",
+  "Chamber wall, run 11",
+  "Chamber wall, run 12",
+  "Chamber wall, run 13",
+  "Chamber wall, run 14",
+  "Chamber wall, run 15",
+  "Fluted pier, near left",
+  "Pier with roots, near right",
+  "Altar under the tree",
+  "Stepping slabs in front of the altar",
+  "Fallen slab carved with ripple rings, near left",
+  "Fallen fragment carved with ripple rings, near right"
+ ],
+ "stone": {
+  "jointM": [
+   0.02,
+   0.05
+  ],
+  "proudM": [
+   -0.04,
+   0.02
+  ],
+  "edgeM": [
+   0.015,
+   0.045
+  ],
+  "cellM": 0.4,
+  "wearM": 0.02,
+  "wearScaleM": 0.8,
+  "chipM": 0.07,
+  "chipShare01": 0.3,
+  "backM": 0.06,
+  "behind": {
+   "masks": [
+    0.0,
+    1.0,
+    0.0
+   ]
+  },
+  "sliverM": 0.08,
+  "brokenM": 0.2,
+  "brokenShare01": 0.14,
+  "leanM": 0.02,
+  "masks": {
+   "wornLine01": 0.0,
+   "lowOverM": 2.4,
+   "patchM": 0.7,
+   "jointHigh01": 0.35,
+   "faceLow01": 0.3,
+   "faceUp01": 0.08,
+   "poolM": 1.3,
+   "poolTimes": 3.0,
+   "floorWet01": 0.8,
+   "wallLowWet01": 0.7,
+   "runM": 0.35,
+   "runLong": 9.0,
+   "run01": 0.9,
+   "shut01": 0.85,
+   "stainM": 1.1,
+   "stainLong": 2.5,
+   "stainFrom01": 0.25,
+   "stainWet01": 1.0,
+   "stainMoss01": 1.0
+  },
+  "growth": {
+   "belowM": 2.4,
+   "perM": 3.0,
+   "radiusM": [
+    0.04,
+    0.1
+   ],
+   "bulge01": 0.55,
+   "sides": 5,
+   "floorPerM": 1.8,
+   "floorFromShare01": 0.5,
+   "wet01": 0.3,
+   "open01": 0.3,
+   "tileM": 0.5
+  },
+  "note": "The heart's chamber, its passage and the things of stone that stand in it, first pass (the lead's note n2500 of Dec 4, 2026, 2:38 PM MT: every area gets a first built look in place of its grey stand-ins). The numbers without a note of their own are the hall of roots' as they stood at take 37 (pipeline/blender/roots/shapes.json, `stone`): the same wear, joints, masks and growth. Metres. The build's own starting numbers, by eye beside S12; nothing here is judged.",
+  "wall": {
+   "material": "Wet wall block stone",
+   "courseM": [
+    0.3,
+    0.5
+   ],
+   "blockM": [
+    0.5,
+    1.1
+   ],
+   "note": "S12's wall is laid in courses of large blocks, about eight to its height."
+  },
+  "floor": {
+   "material": "Wet wall block stone",
+   "rowsAcross": true,
+   "jointM": [
+    0.008,
+    0.03
+   ],
+   "edgeM": [
+    0.01,
+    0.03
+   ],
+   "crackShare01": 0.2,
+   "crackAt01": [
+    0.3,
+    0.7
+   ],
+   "acrossM": [
+    0.6,
+    1.1
+   ],
+   "blockM": [
+    0.6,
+    1.1
+   ],
+   "proudM": [
+    -0.02,
+    0.0
+   ],
+   "leanM": 0.008,
+   "wearM": 0.008,
+   "note": "The chamber is paved with large worn slabs (world/layout.json; S12). No surface of the look is the chamber's own paving yet: it wears the temple's wall stone."
+  },
+  "faces": [
+   {
+    "match": "^Step up to the heart|^Passage landing",
+    "as": "floor",
+    "thin": 1,
+    "away": -1,
+    "seen": [
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      1
+     ]
+    ],
+    "unseen": [
+     [
+      1,
+      -1
+     ]
+    ],
+    "course": 2,
+    "run": 0,
+    "courseM": null,
+    "blockM": [
+     0.5,
+     0.9
+    ],
+    "of": {
+     "crackShare01": 0.0
+    }
+   },
+   {
+    "match": "^Chamber wall",
+    "thin": 2,
+    "away": 1,
+    "seen": [
+     [
+      2,
+      -1
+     ]
+    ],
+    "unseen": [
+     [
+      2,
+      1
+     ]
+    ],
+    "deep": [
+     2,
+     -1
+    ]
+   },
+   {
+    "match": "^Chamber paving",
+    "thin": 1,
+    "away": -1
+   },
+   {
+    "match": "^Stepping slabs",
+    "thin": 1,
+    "away": -1,
+    "of": {
+     "sliverM": 0.01,
+     "proudM": [
+      0.0,
+      0.0
+     ],
+     "crackShare01": 0.0,
+     "leanM": 0.0,
+     "edgeM": [
+      0.006,
+      0.014
+     ],
+     "acrossM": [
+      0.5,
+      0.7
+     ],
+     "blockM": [
+      0.7,
+      1.0
+     ]
+    }
+   },
+   {
+    "match": "^Altar",
+    "as": "pillar",
+    "thin": 2,
+    "seen": [
+     [
+      0,
+      -1
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      -1
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    "unseen": [
+     [
+      1,
+      -1
+     ]
+    ],
+    "course": 1,
+    "courseM": null,
+    "run": 0,
+    "blockM": [
+     0.6,
+     1.0
+    ],
+    "of": {
+     "material": "Wet wall block stone",
+     "edgeM": [
+      0.02,
+      0.05
+     ]
+    }
+   },
+   {
+    "match": "^Fallen slab",
+    "as": "pillar",
+    "thin": 2,
+    "seen": [
+     [
+      0,
+      -1
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      -1
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    "unseen": [
+     [
+      1,
+      -1
+     ]
+    ],
+    "course": 1,
+    "courseM": null,
+    "run": null,
+    "blockM": null,
+    "of": {
+     "rings": {
+      "axis": 2,
+      "sgn": 1,
+      "centres": [
+       [
+        -2.6,
+        -0.5,
+        -43.6
+       ]
+      ],
+      "rings": 5,
+      "pitchM": 0.085,
+      "deepM": 0.025,
+      "cellM": 0.024,
+      "moss01": 0.6
+     },
+     "edgeM": [
+      0.03,
+      0.07
+     ]
+    }
+   },
+   {
+    "match": "^Fallen fragment",
+    "as": "pillar",
+    "thin": 2,
+    "seen": [
+     [
+      0,
+      -1
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      -1
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    "unseen": [
+     [
+      1,
+      -1
+     ]
+    ],
+    "course": 1,
+    "courseM": null,
+    "run": null,
+    "blockM": null,
+    "of": {
+     "rings": {
+      "axis": 2,
+      "sgn": 1,
+      "centres": [
+       [
+        2.9,
+        -0.7,
+        -43.4
+       ]
+      ],
+      "rings": 3,
+      "pitchM": 0.085,
+      "deepM": 0.025,
+      "cellM": 0.024,
+      "moss01": 0.6
+     },
+     "edgeM": [
+      0.03,
+      0.07
+     ]
+    }
+   },
+   {
+    "match": "pier",
+    "thin": 2,
+    "seen": [
+     [
+      0,
+      -1
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      -1
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    "unseen": [
+     [
+      1,
+      -1
+     ]
+    ]
+   }
+  ],
+  "facesNote": "How each solid of the heart is faced (pipeline/blender/roots/build.py, facing): each step up and the landing is a floor of one row of stones whose top and riser toward the flooded room are seen; each run of the chamber's wall is laid square in its own box and turned as the layout turns it, and shows the face that looks to the chamber's middle; the paving is a round floor; the stepping slabs are thin slabs lying on it; the altar is one course of two or three stones; each fallen piece is one stone with ripple rings cut into its broad face (world/layout.json names both carved with ripple rings), about the middle of that face; the piers are laid in courses with every side seen.",
+  "pier": {
+   "material": "Ripple-ring carved stone",
+   "courseM": [
+    0.7,
+    1.0
+   ]
+  },
+  "capstone": {
+   "material": "Wet wall block stone",
+   "blockM": [
+    0.5,
+    0.95
+   ]
+  }
+ },
+ "fullTier": "film",
+ "tiers": {
+  "rough": {
+   "folder": "rough",
+   "cellM": 0.8,
+   "ringCellM": 0.05,
+   "cushionSides": 3
+  },
+  "film": {
+   "cellM": 0.3,
+   "ringCellM": 0.024
+  }
+ },
+ "tiersNote": "Two sets from one source (kit/06-ASSETS.md, Built assets): the same stones in the same places, drawn from the same seeds; the rough set cuts each face in fewer points and each ring coarser."
+}
