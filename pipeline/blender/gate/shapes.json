@@ -239,6 +239,96 @@
   "ragged": 0.2,
   "clearOfRoomsM": 1.0
  },
+ "roofTree": {
+  "note": "The roof tree itself (the lead's note of Dec 3, 2026, 5:28 PM MT; the manager's ruling of 5:04 PM MT). Its place, its thickness at the roof line and its top are the layout's, read by code. flanges (the manager: 4 to 6, from S05), forkOverRoofM (the manager: about 1.6 to 2.4 m over the roof line, from LOOK and S04) and limbs (3 to 6) are CHOSEN inside what he gives. footBroadOfTrunk: how far the longest flange reaches at the roof line, in the trunk's radii (the lead's note of 4:21 PM MT: the foot twice as broad). The crown: crownRadiusM, leavesOverForkM and the dome's top are CHOSEN: no picture shows a top; crownRadiusM is ESTIMATED by eye from LOOK, unmarked (the crown about nine tenths as wide as the temple's base tier). By the layout's own sum nothing above y 8.8 is bare trunk: underDomeRise01 keeps the leaves' underside under that at the trunk. The leaf pieces, the sprays, the twigs and their numbers are those of the heart tree's crown (pipeline/blender/heart/shapes.json on agent/scenes-far-bake, at c58d7b0, take 6, as scenes_far_builder sent it at 5:34 PM MT), so that both crowns are of one kind. The crown is fuller low down than the heart's: LOOK has it dense and dark from the fork up, so the rings of sprays stand from the underside up (shellHeight01) and closer (shellSpacingM).",
+  "barkMaterial": "pale-root-bark-of-the-temple-tree",
+  "leafMaterial": "canopy-leaf",
+  "flanges": 5,
+  "flangeJitterRad": 0.22,
+  "flangeReach01": [
+   0.75,
+   1.0
+  ],
+  "flangeWidthRad": 0.2,
+  "flangeHeightM": 1.7,
+  "flangeFall": 1.6,
+  "footBroadOfTrunk": 2.0,
+  "flutes": 9,
+  "fluteOfRadius": 0.05,
+  "lump": 0.06,
+  "moss": 0.15,
+  "around": 72,
+  "rings": 14,
+  "uvTileM": 2.0,
+  "forkOverRoofM": 2.0,
+  "forkOfTrunk": 0.82,
+  "shoulderM": 0.7,
+  "limbs": 5,
+  "limbRootUnderForkM": 0.5,
+  "limbRadiusOfFork": [
+   0.42,
+   0.55
+  ],
+  "limbReach01": [
+   0.72,
+   0.96
+  ],
+  "limbRise": 0.62,
+  "limbEndRadiusM": 0.07,
+  "limbWanderM": 0.55,
+  "twigs": [
+   2,
+   4
+  ],
+  "twigLength01": [
+   0.3,
+   0.5
+  ],
+  "twigTurnDeg": [
+   28,
+   65
+  ],
+  "crownRadiusM": 5.6,
+  "leavesOverForkM": 0.5,
+  "underDomeRise01": 0.1,
+  "massRadiusM": [
+   1.0,
+   1.7
+  ],
+  "massSquash": 0.5,
+  "sprayTwigs": [
+   5,
+   8
+  ],
+  "twigRadiusM": [
+   0.035,
+   0.06
+  ],
+  "leafPiecesPerM2": [
+   55,
+   80
+  ],
+  "leafPieceM": [
+   0.35,
+   0.7
+  ],
+  "leafPieceWidthOfLength": [
+   0.45,
+   0.7
+  ],
+  "leafScatterOfRadius": 0.22,
+  "leafTiltDeg": 32,
+  "topMasses": [
+   7,
+   9
+  ],
+  "shellRings": 5,
+  "shellSpacingM": 1.6,
+  "shellHeight01": [
+   0.02,
+   0.7
+  ]
+ },
  "render": {
   "note": "The working look only (never the world's own frame): the grey of the layout's plain solids, the colours of this unit's surfaces, the box of the frame that --far renders (x from, x to, y from, y to, as shares of the frame from its lower left), and the air laid in by depth: none nearer than airFromM, airMost of it at airToM and beyond.",
   "standIn": [
@@ -256,6 +346,11 @@
     0.2,
     0.17,
     0.13
+   ],
+   "canopy-leaf": [
+    0.16,
+    0.22,
+    0.1
    ]
   },
   "farBox": [

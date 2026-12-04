@@ -2,7 +2,10 @@
 # note n1700, point 2): the roof tree's roots over the temple top and down both sides to the second tier, thinner ones
 # beside the door frame, thin bare limbs with hanging moss, more trunks in the fog than the two rows of the layout, and a
 # far canopy behind and beside the temple. It moves no point and no solid of world/layout.json: every shape lies on or
-# beyond the layout's own solids, read by code. The roof tree's foot and fork are not built here (with the manager).
+# beyond the layout's own solids, read by code. And the roof tree itself (the lead's note of 5:28 PM MT, with the manager's
+# ruling of 5:04 PM MT: "the roof tree forks low and bears leaves of its own"; "The layout's cylinder is its solid, not
+# its shape"): a foot of big flanges, a fork low over the roof line, limbs, and a crown of small flat leaf pieces of the
+# kind of the heart tree's crown (scenes_far_builder's pipeline/blender/heart/build.py on agent/scenes-far-bake).
 #
 #   blender -b --python pipeline/blender/gate/build.py -- --out <folder> --maps 1 --sheets <sheets> [--render <png> --view <view> --far 1 --with-boardwalk 1]
 #
@@ -129,6 +132,93 @@ def roots():
             start = Vector((c[0] + Rt * Rz['startOfRadius'] * math.cos(a), foot + rng.uniform(*D_['leaveTrunkM']), c[2] + Rt * Rz['startOfRadius'] * math.sin(a)))
             root(dsh, rng, start, (tx, 0, f + r0), r0, r0 * D_['tipOfRadius'], rng.uniform(*D_['fall']), rng.uniform(*D_['hangM']), {**Rz, **D_}, f'door:{sign}:{i}')
 
+def slug(name): return ''.join(ch.lower() if ch.isalnum() else '-' for ch in name).strip('-').replace('--', '-').replace('--', '-')
+
+def roof_tree():
+    """The roof tree: the layout's place and its thickness at the roof line; a foot of flanges, a low fork, limbs, and leaves of its own."""
+    T = G['roofTree']; c = ROOF_TREE['centre']; Rt = ROOF_TREE['size'][0] / 2; foot = c[1] - ROOF_TREE['size'][1] / 2; top = c[1] + ROOF_TREE['size'][1] / 2
+    part = f"{UNIT}.{slug(ROOF_TREE['name'])}"; bark = B.shape(part, T['barkMaterial']); leaf = B.shape(part, T['leafMaterial']); rng = rng_for('roof tree')
+    yf = foot + T['forkOverRoofM']; N = T['flanges']; kk = rng.random() * 99
+    # The flanges: the first comes straight to the front (+z), the others stand round the foot.
+    angs = [math.pi / 2 + 2 * math.pi * k / N + rng.uniform(-T['flangeJitterRad'], T['flangeJitterRad']) * (k > 0) for k in range(N)]
+    reach = [rng.uniform(*T['flangeReach01']) for _ in range(N)]
+    def radius(a, y):
+        s = clamp((y - foot) / T['flangeHeightM']); core = Rt * (1 - (1 - T['forkOfTrunk']) * clamp((y - foot) / (yf - foot)))
+        w = max(ln * math.exp(-(math.atan2(math.sin(a - ak), math.cos(a - ak)) / T['flangeWidthRad']) ** 2) for ak, ln in zip(angs, reach))
+        flute = T['fluteOfRadius'] * math.sin(a * T['flutes'] + 2 * nz(kk, y * 0.4, 0)) * (1 - 0.5 * s)
+        return core * (1 + (T['footBroadOfTrunk'] - 1) * (1 - s) ** T['flangeFall'] * w + flute + T['lump'] * nz(kk + math.cos(a) * 1.7, y * 0.9, math.sin(a) * 1.7))
+    segs, rows = T['around'], T['rings']; P, UV, C = [], [], []; tile = T['uvTileM']
+    # From the roof line up to the fork, then the shoulder where the limbs leave: it closes over the fork.
+    ys = [(foot + (yf - foot) * i / rows, 1.0) for i in range(rows + 1)] + [(yf + T['shoulderM'] * q, math.sqrt(max(1 - q * q, 0)) * 0.98 + 0.02) for q in (0.35, 0.65, 0.85, 1.0)]
+    for y, scale in ys:
+        row, uvr, cr = [], [], []
+        for j in range(segs + 1):
+            a = 2 * math.pi * j / segs; r = radius(a, min(y, yf)) * scale; p = (c[0] + math.cos(a) * r, y, c[2] + math.sin(a) * r)
+            row.append(p); uvr.append((j / segs * max(1, round(2 * math.pi * Rt / tile)), (y - foot) / tile)); cr.append(B.mask(p, (math.cos(a), 0.2, math.sin(a)), T['moss']))
+        P.append(row); UV.append(uvr); C.append(cr)
+    bark.grid(P, UV, C, (c[0], (foot + yf) / 2, c[2]))
+    # The crown: a dome over the fork. Its top is the top of the layout's tree; its width and its lower edge are CHOSEN (shapes.json).
+    R = T['crownRadiusM']; yl, yt = yf + T['leavesOverForkM'], top; ax, az = c[0], c[2]; rf = Rt * T['forkOfTrunk']
+    def under(rho): return yl + (yt - yl) * T['underDomeRise01'] * (1 - min(rho, 1.0)) ** 1.5
+    def over(rho): return yl + (yt - yl) * math.sqrt(max(0.0, 1 - min(rho, 1.0) ** 2.2))
+    def lerp(a, b, t): return a + (b - a) * t
+    ends, bones = [], []
+    def limb(start, azim, far, rise_to, rad0, depth=0):
+        n = 14 if depth == 0 else 9; pts, radii = [], []; k = rng.random() * 50
+        for i in range(n + 1):
+            t = i / n; d = far * t ** 0.9; w = T['limbWanderM'] * t * (1 if depth == 0 else 0.6)
+            pts.append(Vector((start.x + math.cos(azim) * d + w * nz(k, t * 2.3, 0), lerp(start.y, rise_to, t ** T['limbRise']) + w * 0.6 * nz(k, 0, t * 2.1), start.z + math.sin(azim) * d + w * nz(0, k, t * 2.3))))
+            radii.append(lerp(rad0, T['limbEndRadiusM'], t ** 0.8))
+        B.tube(bark, pts, radii, segs=10 if depth == 0 else 7, tile=tile, lump=T['lump'], moss=T['moss'])
+        bones.extend(pts[2:])
+        for t, wgt in ((0.62, 0.8), (0.82, 1.0), (1.0, 0.9)) if depth == 0 else ((0.7, 0.75), (1.0, 0.85)): ends.append((pts[round(t * n)], wgt))
+        if depth == 0:
+            for q in range(rng.randint(*T['twigs'])):
+                t = rng.uniform(0.32, 0.8); at = pts[round(t * n)]; turn = math.radians(rng.uniform(*T['twigTurnDeg'])) * rng.choice((-1, 1))
+                rho = math.hypot(at.x - ax, at.z - az) / R; length = far * rng.uniform(*T['twigLength01']); rho_end = min(1.0, rho + length / R * 0.8)
+                limb(at, azim + turn, length, lerp(under(rho_end), over(rho_end), rng.uniform(0.35, 0.75)), radii[round(t * n)] * 0.62, 1)
+    count = T['limbs']
+    for i in range(count):
+        # The limbs leave the fork all round it, the first to one side of the front, so that the fork reads from before the temple.
+        azim = 2 * math.pi * (i + 0.5 + rng.uniform(-0.2, 0.2)) / count; far = R * rng.uniform(*T['limbReach01']); rho = far / R
+        start = Vector((ax + math.cos(azim) * rf * 0.35, yf - T['limbRootUnderForkM'], az + math.sin(azim) * rf * 0.35))
+        limb(start, azim, far, lerp(under(rho), over(rho), rng.uniform(0.3, 0.6)), rf * rng.uniform(*T['limbRadiusOfFork']))
+    for i in range(rng.randint(*T['topMasses'])):
+        a = rng.uniform(0, 2 * math.pi); rho = rng.uniform(0.0, 0.5)
+        ends.append((Vector((ax + math.cos(a) * rho * R, lerp(under(rho), over(rho), rng.uniform(0.6, 0.85)), az + math.sin(a) * rho * R)), 1.15))
+    for k in range(T['shellRings']):
+        rho = (k + 0.5) / T['shellRings']; n = max(3, round(2 * math.pi * rho * R / T['shellSpacingM'])); a0 = rng.uniform(0, 2 * math.pi)
+        for i in range(n):
+            a = a0 + 2 * math.pi * (i + rng.uniform(-0.3, 0.3)) / n; q = min(1.0, max(0.0, rho + rng.uniform(-0.4, 0.4) / T['shellRings']))
+            ends.append((Vector((ax + math.cos(a) * q * R, lerp(under(q), over(q), rng.uniform(*T['shellHeight01'])), az + math.sin(a) * q * R)), rng.uniform(0.7, 1.0)))
+    pieces = 0; sq = T['massSquash']
+    for cen, wgt in ends:
+        r = rng.uniform(*T['massRadiusM']) * wgt; rho = math.hypot(cen.x - ax, cen.z - az) / R; tall = r * sq
+        cy = max(min(max(cen.y + tall * 0.35, under(rho) + tall * 0.5), yt - tall), yl + tall)
+        far = math.hypot(cen.x - ax, cen.z - az); most = R - r
+        if far > most > 0: cen = Vector((ax + (cen.x - ax) * most / far, cen.y, az + (cen.z - az) * most / far))
+        cen = Vector((cen.x, cy, cen.z))
+        near = min(bones, key=lambda b: (b - cen).length_squared)
+        if (near - cen).length > 0.3:
+            B.tube(bark, [near.lerp(cen, t) + Vector((0, -0.12 * math.sin(math.pi * t), 0)) for t in (0, 0.33, 0.66, 1)], [T['twigRadiusM'][1], T['twigRadiusM'][1], T['twigRadiusM'][0], T['twigRadiusM'][0]], segs=4, tile=tile)
+        arms = []
+        for q in range(rng.randint(*T['sprayTwigs'])):
+            d = Vector((rng.gauss(0, 1), rng.gauss(0.15, 0.45), rng.gauss(0, 1))).normalized(); end = cen + Vector((d.x * r, d.y * r * sq, d.z * r)) * rng.uniform(0.7, 1.0)
+            B.tube(bark, [cen, cen.lerp(end, 0.5) + Vector((0, 0.06 * r, 0)), end], [T['twigRadiusM'][0], T['twigRadiusM'][0] * 0.7, T['twigRadiusM'][0] * 0.35], segs=3, tile=tile)
+            arms.append((d, end))
+        for q in range(round(rng.uniform(*T['leafPiecesPerM2']) * r * r)):
+            d, end = rng.choice(arms); t = rng.uniform(0.25, 1.05) ** 0.7
+            at = cen.lerp(end, t) + Vector((rng.gauss(0, 1), rng.gauss(0, 0.5), rng.gauss(0, 1))) * (T['leafScatterOfRadius'] * r * (0.4 + 0.6 * t))
+            tilt = math.radians(T['leafTiltDeg']); up = Vector((math.sin(tilt) * rng.gauss(0, 1), 1.0, math.sin(tilt) * rng.gauss(0, 1))).normalized()
+            out = Vector((d.x + rng.gauss(0, 0.5), 0.0, d.z + rng.gauss(0, 0.5)))
+            if out.length < 1e-3: out = Vector((1, 0, 0))
+            out = (out - up * out.dot(up)).normalized(); length = rng.uniform(*T['leafPieceM']); width = length * rng.uniform(*T['leafPieceWidthOfLength'])
+            # One small flat leaf piece: a lozenge that lies along `out`, flat to `up` (the heart tree's crown has the same).
+            side = out.cross(up).normalized(); tip = out * length / 2
+            V = [at - tip, at + side * width / 2, at + tip, at - side * width / 2]
+            leaf.tris([(v.x, max(v.y, yl), v.z) for v in V], [(0, 1, 2), (0, 2, 3)], [(0.0, 0.5), (0.5, 0.0), (1.0, 0.5), (0.5, 1.0)], [(0, 0, 0)] * 4); pieces += 1
+    print('ROOF TREE', json.dumps({'footM': foot, 'forkM': yf, 'topM': yt, 'leavesFromM': yl, 'crownRadiusM': R, 'flanges': N, 'limbs': count, 'sprays': len(ends), 'leafPieces': pieces}))
+
 def fog_trunks():
     """More trunks in the fog than the two rows of the layout: beside and behind the temple, off every room and off the water the walker can reach."""
     F = G['fogTrunks']; sh = B.shape(part_of('fogTrunks'), F['material']); rng = rng_for('fog trunks'); b = AREA['bounds']; made = []
@@ -237,7 +327,7 @@ def stand_ins():
     built = {s['name'] for a in LAY['areas'] if a.get('unit') == B.UNIT for s in a['solids']} | {u['build']['things']['cut'] for u in CFG['units'].values() if isinstance(u, dict) and u.get('build', {}).get('things', {}).get('cut')}
     for a in OUTSIDE:
         for s in a['solids']:
-            if s['kind'] in ('water', 'void') or s['name'] in built: continue
+            if s['kind'] in ('water', 'void') or s['name'] in built or s is ROOF_TREE: continue
             c, ax, az = B.frame_of(s); hx, hy, hz = [v / 2 for v in s['size']]; base = len(V)
             for dx in (-1, 1):
                 for dy in (-1, 1):
@@ -261,10 +351,12 @@ def working_look(mats, png, view):
     mr.inputs['From Min'].default_value = Rr['airFromM']; mr.inputs['From Max'].default_value = Rr['airToM']; mr.inputs['To Min'].default_value = 0.0; mr.inputs['To Max'].default_value = Rr['airMost']; mr.use_clamp = True
     mix.inputs[2].default_value = (*Rr['air'], 1)
     nt.links.new(rl.outputs['Depth'], mr.inputs['Value']); nt.links.new(mr.outputs['Value'], mix.inputs[0]); nt.links.new(rl.outputs['Image'], mix.inputs[1]); nt.links.new(mix.outputs['Image'], out.inputs['Image'])
+    # A view of another unit (the roof tree beside the pictures that show it): the boardwalk's render finds its camera among those of every area.
+    B.AREA = {**B.AREA, 'cameras': [cam for a in LAY['areas'] for cam in a.get('cameras', [])]}
     B.render(mats, png, view)
 
 if flag('with-boardwalk'): B.build()
-roots(); extra = fog_trunks(); limbs_and_moss(extra); far_canopy()
+roots(); roof_tree(); extra = fog_trunks(); limbs_and_moss(extra); far_canopy()
 objects, mats = B.to_blender()
 if flag('out'):
     for row in export(objects, flag('out')): print('MADE', row['file'], row['triangles'], 'triangles', row['bytes'], 'bytes', row['materials'])
