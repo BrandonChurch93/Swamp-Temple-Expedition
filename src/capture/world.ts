@@ -9,7 +9,7 @@
 //      A tick asked for twice, alone or after any other, is the same state.
 import type { LookHook } from '../core/look-hook.ts';
 import type { ViewCameras } from '../core/view-camera.ts';
-import { faultsOf, type DrawList, type FolderDrawing } from '../core/draw.ts';
+import { faultsOf, type DrawList, type FolderDrawing, type Standing } from '../core/draw.ts';
 import type { WorldPicture } from '../core/standins.ts';
 import type { World } from '../walk/contract.ts';
 
@@ -41,9 +41,10 @@ export interface WorldSeam<S = unknown, I = unknown> {
   /**
    * What stands in the world with this state: the things of every folder, the walker's eyes, and what the views show.
    * With `leave.hands` nothing of the hands' folder is in the list, and the picture names what was left out
-   * (`handsLeftOut`): the stills of the look sample (kit/04-LOOK.md, 4. The lens and camera).
+   * (`handsLeftOut`): the stills of the look sample (kit/04-LOOK.md, 4. The lens and camera). With
+   * `leave.standing` the carried light is asked for a walker who stands there, in place of where the state has it.
    */
-  picture(state: S, leave?: { hands?: boolean }): WorldPicture;
+  picture(state: S, leave?: { hands?: boolean; standing?: Standing }): WorldPicture;
   /** The state as plain data, for state(). */
   plain(state: S): Record<string, unknown>;
 }
