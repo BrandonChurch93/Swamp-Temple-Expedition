@@ -374,13 +374,13 @@
           "endDown01": 0.06,
           "lengthM": 6.3,
           "rootOverEndM": 0.0,
-          "bowM": 0.15,
-          "wanderM": 0.12,
+          "bowM": -0.25,
+          "wanderM": 0.25,
           "radiusM": [0.09, 0.02],
           "mossFromOfLength": 0.45,
-          "clumpEveryM": [0.25, 0.5],
-          "tresses": [5, 9],
-          "mossLengthM": [0.5, 1.4],
+          "clumpEveryM": [0.1, 0.2],
+          "tresses": [8, 14],
+          "mossLengthM": [0.4, 1.1],
           "endAboveWaterM": 2.4
         }
       }
