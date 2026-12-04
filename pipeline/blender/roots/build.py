@@ -572,6 +572,41 @@ def build_far_end():
     for name, part in by_hole.items(): DRESSING.append({'part': part, 'name': R['name'] + ': ' + name, 'at': name})
     return facts
 
+def build_hole_roots():
+    """Roots hanging down through the roof's holes, as dressing (the lead's note n2100, point 1 (iii)): they start in the daylight over a hole, most of them along its
+    edges, and hang free into the hall. No solid of the layout, no state, no cut, no stop of the body. None ends lower than a clear height over the floor; over a
+    thing of the area that hangs or stands under a hole a root ends above it; where a moving solid of another area stands inside this one, none hangs in its way."""
+    H = SH['holeRoots']; mat = slug(SH['roots']['material']); floor = AREA['floor_y']; B = AREA['bounds']; grow = H['keepClearM']
+    wall_top = max(box_of(s)[1][1] for s in AREA['solids'] if s['kind'] == 'wall')
+    holes = [s for s in AREA['solids'] if s['kind'] == 'void' and box_of(s)[0][1] >= wall_top - 1e-6]
+    things = [box_of(s) for s in AREA['solids'] if s['kind'] not in ('wall', 'ceiling', 'floor', 'void')]
+    movers = [box_of(s) for a in LAY['areas'] if a is not AREA for s in a.get('solids', []) if s.get('moves') and all(B['min'][i] <= s['centre'][i] <= B['max'][i] for i in range(3))]
+    inside = lambda b, x, z: b[0][0] - grow < x < b[1][0] + grow and b[0][2] - grow < z < b[1][2] + grow
+    facts = {'holes': 0, 'roots': 0, 'notMade': 0, 'leastOverFloorM': None, 'longestM': 0.0}
+    for s in holes:
+        lo, hi = box_of(s); rng = rng_for('holeRoots:' + s['name']); rng_k = rng_for('holeRoots:' + s['name'] + ':knots'); name = H['name'] + ': ' + s['name']; part = f'{UNIT}.{slug(name)}'; sh = shape(part, mat); made = 0
+        for thick in (True, False):
+            for _ in range(rng.randint(*H['thick' if thick else 'thin'])):
+                r0 = rng.uniform(*H['thickRadiusM' if thick else 'thinRadiusM']); length = rng.uniform(*H['thickLengthM' if thick else 'thinLengthM']); seedv = rng.uniform(0, 1000); up = rng.uniform(*H['aboveM'])
+                x, z = rng.uniform(lo[0] + r0, hi[0] - r0), rng.uniform(lo[2] + r0, hi[2] - r0)
+                if rng.random() < H['rimShare01']:                                                                  # down along one of the hole's four edges
+                    d = rng.uniform(*H['rimInM']); e = rng.randrange(4)
+                    if e < 2: x = lo[0] + d if e == 0 else hi[0] - d
+                    else: z = lo[2] + d if e == 2 else hi[2] - d
+                if any(inside(b, x, z) for b in movers): facts['notMade'] += 1; continue
+                foot = max([hi[1] - length, floor + H['clearOverFloorM']] + [b[1][1] + H['overM'] for b in things if inside(b, x, z)])
+                if hi[1] - foot < H['leastLengthM']: facts['notMade'] += 1; continue
+                top = hi[1] + up; m = max(3, round((top - foot) / H['stepM'])); pts, radii = [], []
+                for i in range(m + 1):
+                    t = i / m; y = top - (top - foot) * t; free = min(1.0, max(0.0, (hi[1] - y) / H['swayAfterM']))   # it hangs free below the hole: the further down, the more it sways
+                    n = lambda a, scale: max(-1.0, min(1.0, noise.noise(Vector((seedv, y / scale, a)))))
+                    r = r0 * lerp(1.0, H['tip01'], t) * (1 + H['gnarl01'] * n(4.4, H['gnarlScaleM']))
+                    pts.append([x + free * (n(1.3, H['swayScaleM']) * H['swayM'] + n(8.8, H['kinkScaleM']) * H['kinkM']), y, z + free * (n(6.1, H['swayScaleM']) * H['swayM'] + n(2.7, H['kinkScaleM']) * H['kinkM'])]); radii.append(r)
+                tube(sh, pts, radii, sides_for(max(radii)) if thick else H['thinSides'], SH['roots']['tileM'], knot=knot_for(rng_k) if thick else None); made += 1
+                over = round(foot - floor, 3); facts['leastOverFloorM'] = over if facts['leastOverFloorM'] is None else min(facts['leastOverFloorM'], over); facts['longestM'] = max(facts['longestM'], round(top - foot, 3))
+        if made: DRESSING.append({'part': part, 'name': name, 'at': s['name']}); facts['holes'] += 1; facts['roots'] += made
+    return facts
+
 def to_blender():
     for o in list(bpy.data.objects): bpy.data.objects.remove(o, do_unlink=True)
     for m in list(bpy.data.materials): bpy.data.materials.remove(m)                                           # a set made after another keeps the kit's material names: none left over to push a suffix onto a new one
@@ -760,6 +795,7 @@ def build_set(tier):
     if 'litter' in SH: facts = {**facts, 'litter': build_litter()}; print('LITTER', tier, json.dumps(facts['litter']))
     if 'webs' in SH: facts = {**facts, 'webs': build_webs()}; print('WEBS', tier, json.dumps(facts['webs']))
     if 'farEnd' in SH: facts = {**facts, 'farEnd': build_far_end()}; print('FAR END', tier, json.dumps(facts['farEnd']))
+    if 'holeRoots' in SH: facts = {**facts, 'holeRoots': build_hole_roots()}; print('HOLE ROOTS', tier, json.dumps(facts['holeRoots']))
     objects, mats = to_blender()
     if flag('out'):
         where = TIER.get('folder'); out = os.path.join(flag('out'), where) if where else flag('out')
