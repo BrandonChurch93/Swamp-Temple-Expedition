@@ -23,14 +23,14 @@ import record from '../../src/creatures/alligator/model.json';
 import body from '../../src/creatures/alligator/body.json';
 import { ROOT, sources } from './hall.ts';
 import sheets from '../../src/creatures/alligator/sheets.json';
-import { bent, hideFaults, modelFaults, pack, passesM, sharesOf, sheetFaults, spanOf, standing, unpack, SHEET_KINDS, WHOLE_BYTE, WHOLE_SHORT, type Gltf, type HideRecord, type ModelBar, type ModelRecord, type SheetRow } from './model.ts';
+import { bent, hideFaults, modelFaults, pack, passesM, sharesOf, sheetFaults, spanOf, standing, unpack, SHEET_KINDS, WHOLE_BYTE, WHOLE_SHORT, type Gltf, type HideRecord, type ModelBar, type ModelRecord, type SheetRow, type SpineRow } from './model.ts';
 
 const world = makeWorld(sources, systems);
 const n = alligatorNumbers(world);
 const repo = (sources.config as unknown as { repo: { hostedFileMaxMb: number; branch: string } }).repo;
 const bar: ModelBar = { unit: n.unit, size: n.size, maxMb: repo.hostedFileMaxMb, mainBranch: repo.branch };
 // The file's path is the config's, under the folder its record names.
-const kept: ModelRecord = { ...body, script: record.script, command: record.command, file: modelFile(world) };
+const kept: ModelRecord & { nose: readonly number[]; spine: readonly SpineRow[] } = { ...body, script: record.script, command: record.command, file: modelFile(world) };
 const bytes = new Uint8Array(readFileSync(resolve(ROOT, kept.file)));
 const file = unpack(bytes);
 
