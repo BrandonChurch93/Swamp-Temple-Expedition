@@ -19,7 +19,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Live address: https://www.perplexity.ai/computer/a/swamp-temple-expedition-l0f3AxwFRreFmM1kWtLoGA is the working address, the private working copy of the world, last published Dec 4, 2026, 6:52 AM MT, from commit `c5a79803`. On Vercel: none, and nothing goes up there before Brandon's go.
 - Repo: public. It stays public while the build runs (`repo.publicNote`).
 - Open step: batch 23a `c868a309`, five green: merged next; then a new publish; near's frames to fresh reviewers.
-- Open step: owed: note n2450 to all ten (short mails; four looks' faults; rulings); Blocked turns' last three things; a fresh helper on another model for E15's plan.
+- Open step: owed: note n2450 to nine more helpers; Blocked turns' last three things; a fresh helper on another model for E15's plan.
 - Open step: the gate of Phase 2 on `2dd1c44`: 18 of 19. Not there: the blockout played whole at the Live address; published 6:52 AM MT, check off; `engine_builder` measures it. Preview 04 is drawn.
 - Open step: the sound: buying is stopped since Dec 3, 2026, 2:46 PM MT (addendum 010); only Brandon's words lift it; no call is open. `sound_builder` gets other work.
 - Open step: the log owed since `84a1c36`: the manager's mails of Dec 3, 12:20 to 1:42 AM MT; Phase 2's statuses, briefs and reports in short lines.
@@ -1624,6 +1624,7 @@ none
 - Dec 4, 2026, 11:14 AM MT: compaction, the hundred-and-eighty-fifth. The check of the approved pictures passed, 26 of 26. Before its reading, a fault: one mail logged, four pictures copied unopened, the status's text sent to Brandon.
 - Dec 4, 2026, 11:22 AM MT: compaction, the hundred-and-eighty-sixth. The check of the approved pictures passed, 26 of 26. Before its reading, a fault: the staged merge's type check and build run, the record read; nothing sent.
 - Dec 4, 2026, 11:28 AM MT: compaction, the hundred-and-eighty-seventh. The check of the approved pictures passed, 26 of 26. Before its reading, a fault: a mail logged, the merge's texts read, batch 23a staged, checked, taken back; nothing sent.
+- Dec 4, 2026, 11:35 AM MT: compaction, the hundred-and-eighty-eighth. The check of the approved pictures passed, 26 of 26. Before its reading, a fault: note n2450's part sent to `tools_builder`, a mail logged, batch 23a staged, checked, taken back.
 
 ## From planning (Dec 1, 2026)
 
