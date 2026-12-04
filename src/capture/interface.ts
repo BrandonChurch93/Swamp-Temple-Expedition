@@ -29,7 +29,7 @@ import type { TickInputs } from '../walk/contract.ts';
 import { headingOf, yawOf } from '../walk/geometry.ts';
 import type { Standing, Vec3 } from '../core/draw.ts';
 import { endOfTake, handedText, hasEnded, isPacked, isSiteTake, TAKE_WORD, textOfTake, type Handed } from './handed.ts';
-import { checkWritten, sceneByDefault, WorldRun, type WorldSeam, type WrittenInput } from './world.ts';
+import { checkWritten, DrawingRefused, sceneByDefault, WorldRun, type WorldSeam, type WrittenInput } from './world.ts';
 
 /** The devices the address can ask for (`device`). */
 const DEVICES: readonly string[] = ['desktop', 'headset'];
@@ -280,6 +280,32 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     const picture = seam!.picture(run!.state, leaves());
     // From the camera of the judged view; or from the eyes of a walker at the view's place, turned to the point the place names; or from the walker's eyes.
     grey!.show(viewCamera ? { ...picture, eyes: eyesLookingAt(viewCamera.p, viewCamera.lookAt), viewHeightDegrees: viewCamera.vfovDeg } : placeLook ? { ...picture, eyes: eyesLookingAt(picture.eyes.p, placeLook) } : picture);
+  };
+  /**
+   * A drawing that was refused, as state() names it beside the walk's state: the refusal's words, its tick, and
+   * the name of the part the fault was found in (the first, with every one in `parts`; null where the refusal
+   * names no part), with the slot of the folder that handed the list over.
+   */
+  type DrawingFault = { words: string; tick: number; part: string | null; parts: string[]; slot: string | null };
+  const faultOf = (e: unknown, tick: number): DrawingFault =>
+    e instanceof DrawingRefused
+      ? { words: e.message, tick: e.tick, part: e.parts[0] ?? null, parts: [...e.parts], slot: e.slot }
+      : { words: (e as Error).message, tick, part: null, parts: [], slot: null };
+  /** The fault that stopped the page's own drawing (live, autopilot): it stands from then on. */
+  let stoppedBy: DrawingFault | null = null;
+  /**
+   * The fault of the drawing at the tick the run is at, or null where the list is whole. The state is the walk's
+   * and is made whatever the folders draw of it; a list the contract refuses is no reason to hide the state, and
+   * is never passed over: state() names it. Anything else that fails is thrown as before.
+   */
+  const faultNow = (): DrawingFault | null => {
+    try {
+      showWorld();
+      return null;
+    } catch (e) {
+      if (e instanceof DrawingRefused) return faultOf(e, run!.tick);
+      throw e;
+    }
   };
   /**
    * Waits for the files of the built models that stand in the world at this tick: a frame or a still that is
@@ -961,6 +987,9 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     /** The state as plain data at the current tick. */
     state(): Record<string, unknown> {
       if (run) {
+        // Where the drawing of this tick is refused, the state is given all the same, with the fault beside it;
+        // whether a stand-in is drawn is then not known, since no list was taken for this tick.
+        const fault = faultNow() ?? stoppedBy;
         return {
           tick: run.tick,
           seconds: secondsNow(),
@@ -970,9 +999,10 @@ export async function startShowcase(o: StartOptions): Promise<void> {
           presetBuilt: presetLacks(run.preset) === null,
           presetLacks: presetLacks(run.preset),
           scene: scene.name,
-          standIn: (showWorld(), scene.standIn),
+          standIn: fault ? null : scene.standIn,
           inputsRun: run.inputCount,
           ...seam!.plain(run.state),
+          ...(fault ? { fault } : {}),
         };
       }
       return {
@@ -991,6 +1021,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
         escape: null,
         inputsRun,
         notBuilt: [NOT_BUILT.walker],
+        ...(stoppedBy ? { fault: stoppedBy } : {}),
       };
     },
 
@@ -1168,7 +1199,9 @@ export async function startShowcase(o: StartOptions): Promise<void> {
         drawAt(secondsNow(), { kind: mode });
       } catch (e) {
         // A frame the graphics side refused is never shown as if it were whole: the drawing stops and says why.
+        // What was drawn last stays on the canvas under the notice; state() names the fault from here on.
         stop();
+        stoppedBy = faultOf(e, tickNow());
         o.fail(`Swamp Temple Expedition stopped drawing. ${(e as Error).message}`);
       }
       countShown();
