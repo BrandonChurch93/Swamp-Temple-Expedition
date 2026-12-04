@@ -217,7 +217,7 @@
       0.165,
       0.31
     ],
-    "snoutRound": 2.1,
+    "snoutRound": 1.8,
     "snoutRoundNote": "How square the snout's top is across, before the table of the skull eases in (tableFrom01): rounder than the table, so that the snout's tip closes round and is no box. STATED: by eye beside the sheet."
   },
   "scutes": {
@@ -522,7 +522,7 @@
     "lowerToothTall01": 0.7,
     "mouthBack01": 0.62,
     "mouthEase": 1.6,
-    "tuck01": 0.055,
+    "tuck01": 0.08,
     "tuckShrink01": 0.985,
     "narrowEase": 3.0,
     "narrowEaseNote": "The jaw's narrowing (narrow01) holds at the nose and eases out to none at the hinge, by this power of the share of the way: no step where the jaw ends against the neck. The builder's starting number.",
@@ -547,7 +547,7 @@
       "to01": 1.22,
       "ease": 1.0,
       "deep01": 0.3,
-      "out01": 0.1
+      "out01": 0.13
     },
     "jowlNote": "The jowl behind the corner of the mouth: from from01 to to01 of the way from the nose to the hinge (over 1: behind the hinge) the section under the widest line hangs deep01 deeper and stands out01 further between that line and the belly's middle; at the widest line itself the breadth does not grow, so the pass keeps its room. The builder's starting numbers, by eye beside T-F."
   },
@@ -654,7 +654,7 @@
     "bandLow01": 0.3,
     "byKind": {
       "leg": 0.4,
-      "tooth": 1.0
+      "tooth": 2.3
     },
     "dryKinds": [
       "tooth"
