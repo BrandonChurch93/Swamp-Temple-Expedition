@@ -1,6 +1,16 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 3:54 PM MT, Dec 4, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 4:01 PM MT, Dec 4, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+
+## 4:01 PM MT: two working takes of the spider's gaps on the bake branch, each beside T-E (note n2500, point 1)
+
+- Branch `agent/creatures-bake`, pushed: the legs' take `2ace9d8b`, the front's take `df4878e6` on top of it. Both change `pipeline/blender/spider/proportions.json` alone. Neither is handed in and neither is in the page: no file of a take lies on `agent/creatures`, its near tests and the four have not run on one.
+- MEASURED by the bake for both: one skin of 9,893 points and 13,520 triangles over 28 bones; the lowest point 0.008 m under the floor, as it was; the rig's numbers untouched.
+- THE LEGS' TAKE: `legs.radiusThick` 1.7 to 1.15 (the thigh's radius 0.136 m to 0.092 m), the outlines of thigh, shin and foot's part with a swell at knee and ankle and a blunt foot, the guard hairs kept at their length. Pair mailed at 4:02 PM MT: `spider-legs-take-1-clay-beside-T-E.jpg`. Its three largest gaps to T-E (STATED, my eye): the sheet's legs are thick with dense fur to the foot, the take's bare and thin under sparse spikes; the sheet's legs arch low and wide with the knees near the back's height, the take's knees stand high over the body and the lower legs drop steep and straight (the rig's numbers, which stay by note n2300); the sheet's feet are soft round tips, the take's narrow pegs.
+- THE FRONT'S TAKE: the fang holders smaller (`jaws.halfWide01` and `halfLong01` 0.075 to 0.055, `halfTall01` 0.21 to 0.17), the feelers thinner (`palps.thick01` to 0.8). Pair mailed with it: `spider-front-take-1-clay-beside-T-E.jpg`. Its three largest gaps to T-E (STATED): the sheet's fore body is a broad furry dome carried low, the take's a smooth narrow wedge held high; the sheet's feelers are short thick furry limbs held forward, the take's thin bent tubes; the hind body is a smooth egg with a few spikes where the sheet has a round furry ball.
+- THE COAT, corrected: in my mail of 3:19 PM MT and in the entry below I wrote that I would lay the coat as hair in the skin. The bake's own note has the coat drawn by the look from the file's `_COAT` and the skin's hairs kept few (it cites the lead's note n2155 of Dec 3; STATED from that note of the file, I did not read n2155 again). So the coat is not baked into the skin without the lead's word. MEASURED: no file under `src/world` or `src/core` reads `_COAT` today.
+- ASKED of the lead at 4:02 PM MT: which take is laid on `agent/creatures` next, and whose the coat is. Also asked at 3:58 PM MT: the batch for `66a42503`, and the word for a still from S01's own camera.
+- SLIP 83 (3:57 PM MT): I pushed the report's commit `4d8312ad` though my check that main was in had not printed (main had moved in that same fetch). Mended within the minute: main merged, pushed again as `55b6c50f`. Said by mail at 3:58 PM MT.
 
 ## 3:54 PM MT: the alligator swims in to its rest at the landing; the built spider in the fight beside S08; the three specks (notes n2500 and n2510)
 
