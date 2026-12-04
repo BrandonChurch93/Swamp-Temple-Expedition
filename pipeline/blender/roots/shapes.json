@@ -238,7 +238,7 @@
     0.003,
     0.008
    ],
-   "fineStepTimes": 3
+   "fineStepTimes": 2
   },
   "thin": {
    "sheetBelowM": 0.5,
@@ -283,7 +283,7 @@
    "stepM": 0.1,
    "swayM": 0.22,
    "swayScaleM": 0.4,
-   "note": "Roots that lie over the floor: a root solid lower than flatBelowM. Half their thickness is the most the solid's height lets them have. Each winds on two scales (meanderM over meanderScaleM, swayM over swayScaleM), thins to a point and throws one or two side roots (forks) that turn off it and thin out, so that it reads as a root and not as a laid length, by eye beside S07.",
+   "note": "Roots that lie over the floor: a root solid lower than flatBelowM. Half their thickness is the most the solid's height lets them have. Each winds on two scales (meanderM over meanderScaleM, swayM over swayScaleM), rises from a thin start (start01 of its thickness, over startOver01 of its length), thins to a point and throws one or two side roots (forks) that turn off it and thin out, so that it reads as a root and not as a laid length, by eye beside S07.",
    "fanM": 0.9,
    "meanderM": 0.28,
    "meanderScaleM": 1.3,
@@ -299,7 +299,9 @@
     20,
     55
    ],
-   "forkRadius01": 0.55
+   "forkRadius01": 0.55,
+   "start01": 0.3,
+   "startOver01": 0.18
   }
  },
  "litter": {

@@ -165,8 +165,8 @@ def build():
             if all(h2[a] > l2[a] for a in range(3)): plain(shape(part, 'core'), l2, h2)
     return facts
 
-def tube(sh, pts, radii, sides, tile):
-    """One root: a tube along its points, a ring of `sides` at each, closed at its tip."""
+def tube(sh, pts, radii, sides, tile, both=False):
+    """One root: a tube along its points, a ring of `sides` at each, closed at its tip, and at its start too where that end lies open to the eye (`both`)."""
     V, F, UV, along = [], [], [], 0.0
     for i, p in enumerate(pts):
         p = Vector(p); d = (Vector(pts[min(i + 1, len(pts) - 1)]) - Vector(pts[max(i - 1, 0)])).normalized()
@@ -179,6 +179,7 @@ def tube(sh, pts, radii, sides, tile):
             a, b = i * sides + k, i * sides + (k + 1) % sides; F.append([a, b, b + sides, a + sides])
     V.append(tuple(pts[-1])); UV.append((0.5, along / tile)); tip = len(V) - 1; last = (len(pts) - 1) * sides
     F += [[last + (k + 1) % sides, last + k, tip] for k in range(sides)]
+    if both: V.append(tuple(pts[0])); UV.append((0.5, 0.0)); F += [[k, (k + 1) % sides, len(V) - 1] for k in range(sides)]
     sh.add(V, F, UV)
 
 def hung(s):
@@ -206,11 +207,11 @@ def build_roots():
                 r0 = min(r0, (hi[1] - lo[1]) / 2); L = min(rng.uniform(*K['lengthM']), hi[0] - lo[0]); x0 = rng.uniform(lo[0], hi[0] - L); z0 = rng.uniform(lo[2] + r0, hi[2] - r0); m = max(2, round(L / K['stepM']))
                 lean = rng.uniform(-1, 1) * K['fanM']
                 for i in range(m + 1):
-                    t = i / m; r = r0 * lerp(1.0, K['tip01'], t); x = x0 + L * t
+                    t = i / m; r = r0 * lerp(1.0, K['tip01'], t) * lerp(K['start01'], 1.0, min(1.0, t / K['startOver01'])); x = x0 + L * t
                     z = z0 + lean * (t - 0.5) + noise.noise(Vector((x / K['swayScaleM'], off, 0))) * K['swayM']; y = lo[1] + r + (hi[1] - lo[1] - 2 * r) * (0.5 + 0.5 * noise.noise(Vector((x / K['swayScaleM'], off, 7.7))))
                     z += noise.noise(Vector((x / K['meanderScaleM'], off, 3.3))) * K['meanderM']
                     q = keep([x, y, z], r); q[2] = z; pts.append(placed(q)); radii.append(r)
-                tube(sh, pts, radii, K['sides'], R['tileM']); facts['roots'] += 1
+                tube(sh, pts, radii, K['sides'], R['tileM'], both=True); facts['roots'] += 1
                 for _f in range(rng.randint(*K['forks'])):                                                          # a side root turns off it and thins out
                     i0 = rng.randrange(1, max(2, len(pts) - 2)); a = math.radians(rng.uniform(*K['forkTurnDeg'])) * rng.choice((-1, 1)); Lf = rng.uniform(*K['forkLengthM']); k = max(2, round(Lf / K['stepM']))
                     d = Vector(pts[i0 + 1]) - Vector(pts[i0]); d.y = 0; d.normalize(); d = Vector((d.x * math.cos(a) - d.z * math.sin(a), 0, d.x * math.sin(a) + d.z * math.cos(a))); rf = radii[i0] * K['forkRadius01']; fp, fr = [], []
