@@ -4,6 +4,7 @@
 import { describe, expect, it } from 'vitest';
 import { resolve } from 'node:path';
 import { configPaths } from './config-paths.ts';
+import { freeFigures } from './free.ts';
 import { logList, logRunOf } from './logline.ts';
 import { playList, takeOf } from './play.ts';
 import { readWalkSources } from './sources-node.ts';
@@ -73,6 +74,8 @@ function made(config: WalkConfig): string {
     // The water one tick on at the room's rise, and at a rise that would take it to his eyes in that tick: the second is held under them.
     timing: [spiderDropTicks(world), rise, waterNext(world, room.fromYM, room.eyesYM, 1, rise, room.eyesYM), waterNext(world, room.fromYM, room.eyesYM, 1, (room.eyesYM - room.fromYM) / world.tickSeconds, room.eyesYM)],
     words: wordsPlace(world.table.numbers, far, [0, config.walk.eyeHeightM, 0]),
+    // The figures of the lists of free walkers (./free.ts), as the lists read them.
+    free: freeFigures(world),
   });
 }
 

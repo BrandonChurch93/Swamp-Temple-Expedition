@@ -1372,6 +1372,14 @@
       "escapeWaterHeldNote": "While the walker comes nearer the way out, however slowly, the water of his room rises no higher than this far below his eyes, in metres, so that he is never caught while he keeps moving; it rises freely in every tick in which he stops or turns back (kit/02-SUBJECT.md, How danger works: the water gains on a walker who stops or turns back; this is not a race against a clock). The build's starting number: the water at his chin.",
       "wadeFullDepthM": 0.2,
       "wadeFullDepthNote": "The depth of water at the walker's feet, in metres, at which his speed is the full wading speed (walk.wadeSpeedMps). At dry feet it is the speed his inputs ask for on dry ground; between dry feet and this depth it changes in a straight line with the depth, the same way coming out, so that water that comes up over a floor does not change his speed in one tick (the lead's ruling of Dec 3, 2026, 10:04 AM MT). A step down a riser as deep as this still takes the whole change at once. The build's starting number, held by the lead (Dec 3, 2026, 10:12 AM MT): the first step under the surface of every flight of world/layout.json stands this deep, so every pool and every room of the escape is waded as before from that step on; only the puddle before the altar, 0.01 m deep, is crossed at nearly the dry speed.",
+      "freeWalkers": {
+        "startsApartSeconds": 0.25,
+        "standSeconds": 30,
+        "pressSeconds": 10,
+        "headBelowM": 1.4,
+        "atLeastLists": 3
+      },
+      "freeWalkersNote": "The figures of rule 4 of kit/addenda/013-the-alligator-gives-way-the-boat-is-not-left.md for the lists of free walkers that the tests of that addendum play (src/walk/free.ts), and nothing else. startsApartSeconds: the first steps down the way at the pass come not more than this far apart, in seconds. standSeconds: how long a walker of a list stands where it says he stands, in seconds. pressSeconds: how long a walker of a list presses on against an edge, in seconds. headBelowM: the height of the head over the feet under which the one walker at the deck's end goes, in metres. atLeastLists: the least count of lists where it says three or more; no unit, a count. The addendum's own figures, the manager's: none is the build's to tune.",
       "stepRiseM": 0.25,
       "stepRiseNote": "The highest rise or drop the walker takes in one step, in metres. A floor that stands higher above his feet than this stops him like a wall; a floor that lies lower than this below his feet is left only where its owner marks a fall. The build's starting number: the risers of world/layout.json are 0.2 m, and this stands a little over them."
     },

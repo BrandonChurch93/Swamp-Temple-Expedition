@@ -51,6 +51,8 @@ export interface WalkBuild {
   escapeWaterHeldBelowEyesM: number;
   /** The depth of water at the feet at which the wading speed is full; from dry feet to it the speed comes in with the depth. */
   wadeFullDepthM: number;
+  /** The figures of rule 4 of addendum 013 for the lists of free walkers (./free.ts). */
+  freeWalkers: { startsApartSeconds: number; standSeconds: number; pressSeconds: number; headBelowM: number; atLeastLists: number };
 }
 
 /** The config as the table reads it. */
