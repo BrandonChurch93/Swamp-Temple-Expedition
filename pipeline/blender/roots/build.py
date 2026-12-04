@@ -509,13 +509,14 @@ def build_litter():
             # Heaps: where the leaves have drifted together, at the feet of the roots and along the feet of the walls, they lie on one another.
             H = K['heaps']; h_rng = rng_for(s['name'] + ':litter:heaps'); piers_h = [box_of(o) for o in AREA['solids'] if o['kind'] in ('pillar', 'plinth', 'statue')]; centres = []
             for side in (-1, 1):                                        # along each wall's foot
-                z = lo[2] + h_rng.uniform(0, H['alongWallEveryM'])
+                z = lo[2] + h_rng.uniform(0, H['alongWallGapM'][1])           # take 35: a gap of its own before each heap, short or long
                 while z < hi[2]:
-                    centres.append(((lo[0] if side < 0 else hi[0]) - side * h_rng.uniform(*H['fromWallM']), z)); z += H['alongWallEveryM'] * h_rng.uniform(0.6, 1.4)
+                    centres.append(((lo[0] if side < 0 else hi[0]) - side * h_rng.uniform(*H['fromWallM']), z)); z += h_rng.uniform(*H['alongWallGapM'])
             for x0, z0, x1, z1 in feet:                                 # round each foot of the roots
-                for _ in range(H['perFoot']): centres.append((h_rng.uniform(x0 - H['aroundFootM'], x1 + H['aroundFootM']), h_rng.uniform(z0 - H['aroundFootM'], z1 + H['aroundFootM'])))
+                for _ in range(h_rng.randint(*H['perFoot'])): centres.append((h_rng.uniform(x0 - H['aroundFootM'], x1 + H['aroundFootM']), h_rng.uniform(z0 - H['aroundFootM'], z1 + H['aroundFootM'])))
             for cx, cz in centres:
-                R = h_rng.uniform(*H['radiusM']); high = h_rng.uniform(*H['highM']); count = round(H['leavesPerSquareM'] * math.pi * R * R); made = 0
+                big = h_rng.random() ** H['sizePower']                    # take 35: most heaps small, a few large; a large one stands higher
+                R = H['radiusM'][0] + (H['radiusM'][1] - H['radiusM'][0]) * big; high = H['highM'][0] + (H['highM'][1] - H['highM'][0]) * big * h_rng.uniform(0.6, 1.0); count = round(H['leavesPerSquareM'] * math.pi * R * R); made = 0
                 if abs(cx - mid) - R < H['clearOfMiddleM']: continue      # the walker's way through the hall stays as it was
                 for _ in range(count):
                     d = R * h_rng.random() ** H['gatherPower']; a = h_rng.uniform(0, 2 * math.pi); x, z = cx + d * math.cos(a), cz + d * math.sin(a)

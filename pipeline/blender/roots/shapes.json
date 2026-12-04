@@ -650,27 +650,34 @@
    "marginM": 0.03
   },
   "heaps": {
-   "note": "Take 34 (the lead's note n2400, Dec 4, 2026, 5:47 AM MT, point 5: \"Heaped and overlapping at the roots' feet and along the walls' feet, not single flat leaves evenly strewn\"). Heaps of leaves where they have drifted together: one every alongWallEveryM (more or less) along the foot of each wall, fromWallM from it, and perFoot round each foot of the roots (within aroundFootM of the foot's box). A heap is radiusM across its half and highM high at its middle; its leaves lie on one another, each lifted as high as the heap stands there (from fill01 of that up), tilted by up to tiltOfLength of its own half length, gathered toward the heap's middle (gatherPower), and may lie over a joint. No heap reaches nearer than clearOfMiddleM to the hall's middle line, and no leaf of one lies under the gap's patch. The strewn leaves and the twigs of the takes before stay as they were. Every number is the build's own starting number.",
-   "alongWallEveryM": 0.75,
+   "note": "Take 34 (the lead's note n2400, Dec 4, 2026, 5:47 AM MT, point 5: \"Heaped and overlapping at the roots' feet and along the walls' feet, not single flat leaves evenly strewn\"). Heaps of leaves where they have drifted together: one every alongWallEveryM (more or less) along the foot of each wall, fromWallM from it, and perFoot round each foot of the roots (within aroundFootM of the foot's box). A heap is radiusM across its half and highM high at its middle; its leaves lie on one another, each lifted as high as the heap stands there (from fill01 of that up), tilted by up to tiltOfLength of its own half length, gathered toward the heap's middle (gatherPower), and may lie over a joint. No heap reaches nearer than clearOfMiddleM to the hall's middle line, and no leaf of one lies under the gap's patch. The strewn leaves and the twigs of the takes before stay as they were. Take 35 (the lead's note n2430, Dec 4, 2026, 7:35 AM MT, point 2: \"fewer heaps, more unlike in size and spacing\"; on the page the heaps of take 34 ran into one even band along each wall's foot): along a wall each heap has a gap of its own before it, anywhere in alongWallGapM; a foot of the roots has perFoot heaps, a number of its own between the two; a heap's size is its own between the two of radiusM, most small and a few large (sizePower), and a large one stands higher (highM). Every number is the build's own starting number.",
+   "alongWallGapM": [
+    0.9,
+    3.4
+   ],
    "fromWallM": [
     0.08,
     0.3
    ],
-   "perFoot": 3,
+   "perFoot": [
+    0,
+    2
+   ],
    "aroundFootM": 0.15,
    "radiusM": [
-    0.14,
-    0.3
+    0.12,
+    0.5
    ],
    "highM": [
     0.015,
-    0.045
+    0.09
    ],
    "leavesPerSquareM": 450,
    "fill01": 0.15,
    "tiltOfLength": 0.35,
    "gatherPower": 0.7,
-   "clearOfMiddleM": 0.6
+   "clearOfMiddleM": 0.6,
+   "sizePower": 2.0
   }
  },
  "webs": {
