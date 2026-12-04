@@ -448,6 +448,35 @@
         "stairsNote": "Ways of steps that world/layout.json does not give and the walk needs: the way down off the broken end of the boardwalk into the water, 1.5 m in 8 rises over 0.65 m, 0.8 m across. A stretch as in places, with rises of one height. Each is the build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
         "falls": [],
         "fallsNote": "Floors a fall ends on: none of the crossing's own (the bed in front of the broken end is the boardwalk's). The build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
+        "noFloorIn": {
+          "Bed under the crossing": [
+            "escape"
+          ]
+        },
+        "noFloorInNote": "Floors of world/layout.json that are no floor of the walk while the table stands in a state of another unit: the solid's name, and the units (addendum 013, rule 3: in the escape the crossing is not waded, the layout has it then as crossed by boat, not on foot, so the crossing's bed is no floor of the walk in the escape; from the flight he steps onto the boat or back up, and not onto the bed; the lead's ruling of Dec 3, 2026, 8:44 PM MT, point 7). The floor takes the mark notIn (src/walk/contract.ts, Floor; groundOf in src/scenes/area.ts), and so does every seam found only with it. It is drawn as ever, and on the way in it is his floor. The build's starting choice (addendum 005, rule 23), set by the builder of src/walk/.",
+        "noFloorBoxesM": [
+          {
+            "xM": [
+              -10,
+              -9
+            ],
+            "zM": [
+              20,
+              21.75
+            ]
+          },
+          {
+            "xM": [
+              9,
+              10
+            ],
+            "zM": [
+              20,
+              21.75
+            ]
+          }
+        ],
+        "noFloorBoxesMNote": "Boxes of the plan in which nothing is a floor of the walk, in any state, each from x to x and from z to z in metres of world/layout.json: the two corners of the crossing's bed that no water lies over (the bed begins at z 20 and reaches to x 10 on each side; the crossing's water begins at z 21.75, and the causeway's waters beside it end at x 9). Addendum 013, rule 3; the lead's ruling of Dec 3, 2026, 8:44 PM MT, point 6. The key leaves when a pass of the layout lays water there. Read by the walk's step (src/walk/state.ts, noFloorBoxes); the bed is handed in and drawn as ever. The build's starting choice (addendum 005, rule 23), set by the builder of src/walk/.",
         "handThrough": {
           "verb": "hand through",
           "thing": "water",

@@ -14,7 +14,7 @@
 import type { Floor, Shape, TickInputs, WalkerPart, World, WorldState } from './contract.ts';
 import { awayFrom, moveToward, REACHED_M } from './drive.ts';
 import { gapTo, inside, topOf } from './geometry.ts';
-import { makeState, setBackPresets, stepState, stillInputs } from './state.ts';
+import { floorsIn, makeState, noFloorBoxes, setBackPresets, stepState, stillInputs, type Put } from './state.ts';
 import { allStates } from './table.ts';
 
 /** A hair, in metres, for the sums of the floats. */
@@ -109,17 +109,19 @@ export interface Animal {
 }
 
 export type FreeGait = 'walk' | 'run';
-export type FreeKind = 'middle' | 'edge' | 'stand' | 'ahead' | 'end' | 'drop' | 'press';
+export type FreeKind = 'middle' | 'edge' | 'stand' | 'ahead' | 'end' | 'drop' | 'press' | 'off';
 
 /** One free walker's list: where he is made, and his inputs tick by tick from there. */
 export interface FreeList {
   /** Said in a failing test: the group, the kind, the side where there is one, the gait and the tick of his first step down after the pass's start. */
   name: string;
-  group: 'pass' | 'crossing' | 'drop' | 'behind';
+  group: 'pass' | 'crossing' | 'drop' | 'behind' | 'boat' | 'escape' | 'corner';
   kind: FreeKind;
   gait: FreeGait;
   seed: number;
   preset: string;
+  /** Where he is made, where that is not the preset's place (./state.ts, makeState: the lists of the escape, ./boats.ts). */
+  put?: Put;
   inputs: TickInputs[];
   /** The tick his feet first stand on a dry tread of the way down, as the list was made; none where he never did. */
   firstDownTick: number | null;
@@ -254,12 +256,12 @@ function siteOf(world: World): Site {
 }
 
 /** A walker who is driven: every input he is given is kept. */
-class Driven {
+export class Driven {
   readonly inputs: TickInputs[] = [];
   firstDownTick: number | null = null;
   firstWetTick: number | null = null;
   setBackTick: number | null = null;
-  private readonly still: TickInputs;
+  private still: TickInputs;
 
   constructor(private readonly world: World, public state: WorldState) {
     this.still = stillInputs(world);
@@ -279,6 +281,11 @@ class Driven {
 
   stand(ticks: number): void {
     for (let i = 0; i < ticks; i++) this.step(this.still);
+  }
+
+  /** From here on he holds his head so high over his feet. */
+  lower(headM: number): void {
+    this.still = { ...this.still, head: { ...this.still.head, p: [this.still.head.p[0], headM, this.still.head.p[2]] } };
   }
 
   /** Toward a place for so many ticks, whether he comes nearer or not. */
@@ -605,7 +612,10 @@ export function dropList(world: World, of: Animal): FreeList {
  * (Rule 4 has "along z 39"; the near trunks stand on that line, and this one runs clear of them.)
  * `beyond`: beside the unit after the way's, "toward the temple ... outside the head platform": in the middle of
  * the water between the side of the bed that lies off the walk there and the first dry floor inward.
- * The lists with his head low, and those of the two corners of the bed with no water over them, are not here yet.
+ * `under`, one list, on the left: "One goes at the deck's end with his head lower than 1.40 m over his feet". He
+ * comes along the bed's edge from beside the deck, lowers his head under the bound of rule 4 by the rise of a
+ * step, goes in under the deck's side, between the way and the side, and presses back from there.
+ * The lists of the two corners of the bed with no water over them are `cornerLists`, below.
  */
 export function behindLists(world: World, of: Animal): FreeList[] {
   const site = siteOf(world);
@@ -650,6 +660,18 @@ export function behindLists(world: World, of: Animal): FreeList[] {
     pressOn(strip, side);
     out.push(listOf(world, of, strip, 'behind', 'press', 'walk', `strip/${name}`));
 
+    if (sign < 0) {
+      const low = figures.headBelowM - w.build.stepRiseM;
+      if (!(low > 0)) throw new Error(`The free walkers: \`walk.build.freeWalkers.headBelowM\` less a step's rise is ${low}; above zero is wanted.`);
+      const edge = off(site.foot, back, Math.max(0, behindM - body / 2));
+      const under = downAfterPass(world, of);
+      go(under, `under/${name}`, ahead, off(ahead, side, besideM), off(edge, side, besideM));
+      under.lower(low);
+      go(under, `under/${name}`, off(edge, side, (site.edgeM + body / 2 + deckHalfM(world, of, side)) / 2));
+      pressOn(under, back);
+      out.push(listOf(world, of, under, 'behind', 'press', 'walk', `under/${name}`));
+    }
+
     if (beyond) {
       // From the side of that bed inward, as far as the ground has neither a floor over the bed nor a solid there.
       const open = (p: Plan): boolean => inside(beyond.shape, p[0], p[1])
@@ -671,7 +693,7 @@ export function behindLists(world: World, of: Animal): FreeList[] {
 
 /** Plays a list in a world, from its preset and seed: the state after every tick is handed to `each`. */
 export function playFree(world: World, list: FreeList, each: (state: WorldState) => void): WorldState {
-  let state = makeState(world, list.seed, list.preset);
+  let state = makeState(world, list.seed, list.preset, list.put);
   each(state);
   for (const inputs of list.inputs) {
     state = stepState(world, state, inputs).state;
@@ -679,3 +701,37 @@ export function playFree(world: World, list: FreeList, each: (state: WorldState)
   }
   return state;
 }
+
+/**
+ * The lists of the corners of a bed with no water over them (`noFloorBoxesM` under a unit's `build`; the lead's
+ * ruling of Dec 3, 2026, 8:44 PM MT, point 6: "A list presses into each corner for 10 s"). One for each box: a
+ * walker made in the first state of the box's unit, a body's width off one of its sides, where a floor of his
+ * lies under a water of the ground, who presses toward the middle of the box for the press of rule 4.
+ */
+export function cornerLists(world: World): FreeList[] {
+  const figures = freeFigures(world);
+  const body = world.sources.config.walk.bodyWidthM;
+  const seed = world.sources.config.seed;
+  const boxes = noFloorBoxes(world);
+  const out: FreeList[] = [];
+  for (const [i, box] of boxes.entries()) {
+    const row = allStates(world.table).find((s) => s.unit === box.unit);
+    if (!row) throw new Error(`The free walkers: the table has no state of the unit \`${box.unit}\`, whose key \`noFloorBoxesM\` holds a box.`);
+    const floors = floorsIn(world, row.id);
+    const [cx, , cz] = box.shape.centre;
+    const [sx, , sz] = box.shape.size;
+    const sides: Plan[] = [[0, 1], [0, -1], [1, 0], [-1, 0]];
+    const from = sides.map((s): Plan => [cx + s[0] * (sx / 2 + body), cz + s[1] * (sz / 2 + body)]).find((p) => {
+      if (boxes.some((b) => inside(b.shape, p[0], p[1]))) return false;
+      const tops = floors.filter((f) => inside(f.shape, p[0], p[1])).map((f) => topOf(f.shape));
+      return tops.length > 0 && world.ground.waters.some((w) => inside(w.shape, p[0], p[1]) && topOf(w.shape) > Math.max(...tops));
+    });
+    if (!from) throw new Error(`The free walkers: beside the box ${i} of \`units.${box.unit}.build.noFloorBoxesM\` no floor of the walk lies under a water of the ground.`);
+    const put: Put = { state: row.id, p: [from[0], 0, from[1]], faces: [cx, 0, cz] };
+    const d = new Driven(world, makeState(world, seed, box.unit, put));
+    d.press([cx, cz], figures.pressTicks);
+    out.push({ name: `corner/press/${box.unit}/${i}`, group: 'corner', kind: 'press', gait: 'walk', seed, preset: box.unit, put, inputs: d.inputs, firstDownTick: d.firstDownTick, firstWetTick: d.firstWetTick, setBackTick: d.setBackTick });
+  }
+  return out;
+}
+
