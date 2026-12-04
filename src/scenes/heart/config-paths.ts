@@ -3,6 +3,8 @@
 // nothing and exports one constant.
 export const configPaths: readonly string[] = [
   'units.heart.area',
+  'units.heart.build',
+  'units.logrun.build',
   'clock.tickHz',
   'walk.bodyWidthM',
   'walk.build.stepRiseM',

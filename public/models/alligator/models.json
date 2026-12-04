@@ -1,0 +1,9 @@
+{
+  "maps": {
+    "alligator-hide": {
+      "colour": "alligator-hide.colour.png",
+      "normal": "alligator-hide.normal.png",
+      "height": "alligator-hide.height.png"
+    }
+  }
+}

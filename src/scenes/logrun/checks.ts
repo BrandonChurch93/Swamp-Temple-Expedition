@@ -13,7 +13,7 @@ import { allActs } from '../../walk/table.ts';
 import type { ActRow } from '../../walk/types.ts';
 import { carriedOf, heldOf, takesOf, wallParts, type GoneSlot } from './takes.ts';
 import { idleSystem } from '../../walk/testworld.ts';
-import { actsOn, areaOf, FLOOR_KINDS, groundOf, holds, joinsOf, partRows, poseOf, routeAreas, shapeOf, slotAt, statesOf, thingsOf, walkShape, wayOf, wayTo, type FarArea, type Mechanism, type OwnPart, type Reach } from './blockout.ts';
+import { actsOn, areaOf, farBuild, FLOOR_KINDS, groundOf, holds, joinsOf, partRows, poseOf, routeAreas, shapeOf, slotAt, statesOf, thingsOf, walkShape, wayOf, wayTo, type FarArea, type Mechanism, type OwnPart, type Reach } from './blockout.ts';
 import { BY_WALKER, TOOL_IN_HAND, TOOL_RIDES } from './words.ts';
 
 const EPS = 1e-9;
@@ -156,6 +156,21 @@ export function partsFaults(sources: WalkSources, unit: string, file: unknown, l
   return faults;
 }
 
+/**
+ * A folder's parts.json names for each thing of the layout the heading under which it is made to act
+ * (kit/03-METHOD.md, The parts register and fallback chain; ruled by the lead, Dec 3, 2026, 1:09 PM MT): `rule`
+ * gives the heading of a part, and a row that names another is a fault.
+ */
+export function methodFaults(sources: WalkSources, unit: string, file: unknown, rule: (part: string) => string): string[] {
+  const rows = (file as { parts?: { id: string; method: string }[] }).parts ?? [];
+  const faults: string[] = [];
+  for (const thing of thingsOf(sources, unit)) {
+    const row = rows.find((r) => r.id === thing.part);
+    if (row && row.method !== rule(thing.part)) faults.push(`${row.id}: its row names "${row.method}", and it is made to act under "${rule(thing.part)}"`);
+  }
+  return faults;
+}
+
 /** A list with one thing moved by a metre: the broken copy for the test of sizes and places. */
 export function withOneMoved(list: DrawList, part: string): DrawList {
   return list.map((t) => (t.is === 'standin' && t.part === part ? { ...t, pose: { ...t.pose, p: [t.pose.p[0] + 1, t.pose.p[1], t.pose.p[2]] as Vec3 } } : t));
@@ -279,11 +294,12 @@ export function reportFaults<S>(sources: WalkSources, sys: System<S>, unit: stri
     const tools = (place: (tool: string) => string) => Object.fromEntries(Object.keys(base.walker.table.tools).map((t) => [t, found.includes(t) ? 'found' : place(t)]));
     const placed = { ...base, walker: { ...base.walker, rig: { ...base.walker.rig, p: [...stand] }, feet: [...stand], table: { ...base.walker.table, at: at.id, tools: tools(() => 'rides') } } } as WorldState;
     // He rests standing. Where the state does not hold him so and he stands in water, it is a state under the water
-    // (the walk tells it by his eyes against the surface): he rests with his eyes halfway down the water at his feet.
+    // (the walk tells it by his eyes against the surface): he rests with his eyes down the water at his feet
+    // by the share the config gives (`units.logrun.build.restEyesDepthShare`).
     let rest = stillInputs(w);
     let rested = stepState(w, placed, rest).state;
     if (rested.walker.table.at !== at.id && rested.walker.depthM > 0) {
-      rest = { ...rest, head: { ...rest.head, p: [rest.head.p[0], rested.walker.depthM / 2, rest.head.p[2]] } };
+      rest = { ...rest, head: { ...rest.head, p: [rest.head.p[0], rested.walker.depthM * farBuild(w.sources).restEyesDepthShare, rest.head.p[2]] } };
       rested = stepState(w, placed, rest).state;
     }
     if (rested.walker.table.at !== at.id) { faults.push(`${at.id}: the walker at rest left the state for ${rested.walker.table.at}`); continue; }

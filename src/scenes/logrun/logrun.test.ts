@@ -10,6 +10,9 @@ import { topOf } from '../../walk/geometry.ts';
 import { swingAt } from '../../walk/logline.ts';
 import { readWalkSources } from '../../walk/sources-node.ts';
 import { makeState, makeWorld, slotOf, stepState, stillInputs } from '../../walk/state.ts';
+import { startWalk } from '../../walk/step.ts';
+import { allActs } from '../../walk/table.ts';
+import type { ActRow } from '../../walk/types.ts';
 import { areaOf, groundOf, rowsBetween, slotAt, stateRow, statesOf, thingActs, walkedInto, type Mechanism } from './blockout.ts';
 import { drawnFaults, floorWorld, frameFaults, partsFaults, walkFaults, withHandAt, withOneMoved, withoutFloorAt, type Moved } from './checks.ts';
 import { drawing } from './draw.ts';
@@ -109,6 +112,24 @@ function logFaults(mech: Mechanism<LogRunSlot>): string[] {
   }
   return faults;
 }
+
+describe('the rows between two states', () => {
+  const ended = allActs(world.table).filter((r) => r.toWhenDown !== undefined);
+  it('reach the state behind a fight by the hit that ends it, for every hit of the table', () => {
+    expect(ended.length).toBeGreaterThan(0);
+    for (const hit of ended) {
+      expect(rowsBetween(world.table, hit.from, hit.toWhenDown!).map((r) => r.id), hit.id).toEqual([hit.id]);
+      // And on from there: the state behind the fight is joined to the first state of the walk.
+      const way = rowsBetween(world.table, startWalk(world.table, seed).walker.at, hit.toWhenDown!);
+      expect(way.length, hit.id).toBeGreaterThan(0);
+      expect(way[way.length - 1].id, hit.id).toBe(hit.id);
+    }
+  });
+  it('fail on a broken copy: rows followed by the state they name first alone give none across the fight', () => {
+    const byToAlone = (row: ActRow): string[] => [row.to];
+    for (const hit of ended) expect(rowsBetween(world.table, hit.from, hit.toWhenDown!, byToAlone), hit.id).toEqual([]);
+  });
+});
 
 describe('the three logs', () => {
   it('stand as the state says at every state of the table that names them: a cut log down, the others swinging by the tick', () => {

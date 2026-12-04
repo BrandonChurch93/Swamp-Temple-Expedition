@@ -14,6 +14,7 @@ import { Random } from '../core/random.ts';
 import { passMaterial, type DrawableScene, type FrameRenderer, type GradeNumbers, type SampleContext } from '../core/renderer.ts';
 import { trianglesOf, type WorldPicture } from '../core/standins.ts';
 import type { LookNumbers, Triple } from './look.ts';
+import { cutCards, cutOfSample } from './maps.ts';
 import { surfaceMaterial } from './surfaces.ts';
 
 /** What the look of the outside is made from, beside the look's numbers. */
@@ -30,6 +31,8 @@ export interface OutsideFacts {
   covers: { min: Triple; max: Triple };
   /** The count of sides of a round stand-in (engine.standInRoundSidesCount). */
   roundSides: number;
+  /** The box that every area of world/layout.json fills: the far trunks stand beyond it. Left out, none stand. */
+  around?: { min: Triple; max: Triple };
   /** The exposure of the area the view stands in (exposure.byArea of the look file). */
   exposure: number;
 }
@@ -95,6 +98,7 @@ uniform vec3 uSunDir;
 uniform vec3 uSunColor;
 uniform vec3 uSkyColor;
 uniform vec3 uDeep;
+uniform float uDeepSun;
 uniform vec3 uWeed;
 uniform vec2 uFresnel;
 uniform vec2 uFade;
@@ -102,6 +106,7 @@ uniform vec4 uCalm;
 uniform vec2 uBend;
 uniform vec4 uWeedShape;
 uniform vec4 uWeedSpeck;
+uniform vec2 uWeedSlant;
 uniform float uShadowBias;
 uniform vec4 uWaves[${waves}];
 uniform vec4 uRings[${rings}];
@@ -156,14 +161,19 @@ void main() {
     gl_FragColor = vec4(mix(uMurk * uUnder.w, light * uUnder.z, window), 1.0);
     return;
   }
-  // The black water: almost nothing comes back from under it.
-  vec3 col = uDeep * light * (1.0 - fres) + refl * fres;
+  // The black water: almost nothing comes back from under it. Of the sun's own light it gives back a share only
+  // (the look file's): stained water swallows a beam, so a sunlit stretch stays dark, while the sky's light keeps
+  // a shaded stretch seen steeply from going flat black.
+  vec3 deepLit = uSkyColor + uSunColor * (lit * max(uSunDir.y, 0.0) * uDeepSun);
+  vec3 col = uDeep * deepLit * (1.0 - fres) + refl * fres;
   // Duckweed in drifts, with loose specks near a drift.
-  float a = texture(tNoise, vec3(vWorld.xz * uWeedShape.x, 0.77)).r;
-  float b = texture(tNoise, vec3(vWorld.xz * uWeedShape.y, 0.13)).r;
+  // Each field crosses the noise's cube on a slanted plane (the look file's slant): read flat, the cube came back
+  // after one field's length and the drifts stood as a regular net of squares on the water.
+  float a = texture(tNoise, vec3(vWorld.xz * uWeedShape.x, 0.77 + dot(vWorld.xz, uWeedSlant) * uWeedShape.x)).r;
+  float b = texture(tNoise, vec3(vWorld.xz * uWeedShape.y, 0.13 + dot(vWorld.xz, uWeedSlant) * uWeedShape.y)).r;
   float at = a * (1.0 - uWeedShape.z) + b * uWeedShape.z;
   float weed = smoothstep(uWeedShape.w - uWeedSpeck.x, uWeedShape.w + uWeedSpeck.x, at);
-  float speck = smoothstep(0.62, 0.7, texture(tNoise, vec3(vWorld.xz * uWeedSpeck.y, 0.5)).r) * smoothstep(uWeedShape.w - 4.0 * uWeedSpeck.x, uWeedShape.w, at);
+  float speck = smoothstep(0.62, 0.7, texture(tNoise, vec3(vWorld.xz * uWeedSpeck.y, 0.5 + dot(vWorld.xz, uWeedSlant) * uWeedSpeck.y)).r) * smoothstep(uWeedShape.w - 4.0 * uWeedSpeck.x, uWeedShape.w, at);
   weed = max(weed, speck * uWeedSpeck.z);
   vec3 weedCol = uWeed * (0.75 + 0.5 * b) * light;
   col = mix(col, weedCol + refl * uWeedSpeck.w, weed);
@@ -172,7 +182,7 @@ void main() {
 }
 `;
 
-const fogFrag = (steps: number) => /* glsl */ `
+export const fogFrag = (steps: number) => /* glsl */ `
 precision highp float;
 precision highp sampler3D;
 precision highp sampler2DShadow;
@@ -199,6 +209,7 @@ uniform vec3 uNoiseScale;
 uniform vec3 uDrift;
 uniform vec2 uNoise;
 uniform vec4 uPhase;
+uniform vec3 uNear;
 uniform vec3 uLampPos;
 uniform vec3 uLampColor;
 uniform vec2 uLamp;
@@ -253,7 +264,10 @@ void main() {
     vec3 p = uCamPos + dir * t;
     float h = max(p.y - uWaterY, 0.0);
     float n = texture(tNoise, p * uNoiseScale + uDrift * uTime).r;
-    float dens = uDensity * ((1.0 - uHigh) * exp(-h / uFalloff) + uHigh) * (uNoise.x + uNoise.y * n);
+    // The air is clearer round the eye and takes its whole fog farther off: what stands near keeps its darks,
+    // and what stands far sinks into the haze (airNearTheEye below is the same line).
+    float nearAir = uNear.z + (1.0 - uNear.z) * smoothstep(uNear.x, uNear.y, t);
+    float dens = uDensity * ((1.0 - uHigh) * exp(-h / uFalloff) + uHigh) * (uNoise.x + uNoise.y * n) * nearAir;
     vec4 sc = uShadowMatrix * vec4(p, 1.0);
     float lit = 1.0;
     if (sc.x > 0.0 && sc.x < 1.0 && sc.y > 0.0 && sc.y < 1.0 && sc.z < 1.0) lit = texture(tShadow, vec3(sc.xy, sc.z - uShadowBias));
@@ -274,6 +288,21 @@ void main() {
   outColor = vec4(shown(col * T + L) * uWeight, uWeight);
 }
 `;
+
+/**
+ * How much of the fog's own density stands at a distance from the eye: the share of the look file up to `nearClearM`,
+ * the whole of it from `nearFullM` on, eased between. The fog's pass reads the same three numbers (fogNear).
+ */
+export function airNearTheEye(distanceM: number, fog: LookNumbers['fog']): number {
+  const [clearM, fullM, share] = fogNear(fog);
+  const x = Math.min(1, Math.max(0, (distanceM - clearM) / (fullM - clearM)));
+  return share + (1 - share) * x * x * (3 - 2 * x);
+}
+
+/** What the fog's pass is handed for it: where the clear air ends, where the whole fog begins, the share at the eye. */
+export function fogNear(fog: LookNumbers['fog']): Triple {
+  return [fog.nearClearM, fog.nearFullM, fog.nearShare01];
+}
 
 /** The cube of drifting noise that the fog and the water read: from the seed alone, and it repeats without a seam. */
 export function noiseCube(seed: number, side: number, shares: Triple, contrast: readonly [number, number]): Uint8Array {
@@ -356,8 +385,31 @@ export function fogBankColour(look: LookNumbers, groups: { sun: string; sky: str
   const sun = look.lightGroups[groups.sun];
   const sky = look.lightGroups[groups.sky];
   const all = 1 / (4 * Math.PI);
-  return [0, 1, 2].map((i) => sky.colour[i] * sky.strength * look.fog.skyScatter + sun.colour[i] * sun.strength * look.fog.sunScatter * all) as unknown as Triple;
+  const lit = fogSunLight(sun, look.fog);
+  return [0, 1, 2].map((i) => sky.colour[i] * sky.strength * look.fog.skyScatter + lit[i] * all) as unknown as Triple;
 }
+
+/**
+ * Where a field of the duckweed reads the noise's cube at a place on the water: across the cube by the field's
+ * length, and up through it by the look file's slant, so that the field does not come back after its own length.
+ * The water's shader reads the cube at the same place.
+ */
+export function weedCubePlace(x: number, z: number, lengthM: number, slot: number, slant: readonly [number, number]): Triple {
+  return [x / lengthM, z / lengthM, slot + (x * slant[0] + z * slant[1]) / lengthM];
+}
+
+/**
+ * The sun's light as the fog gives it back: droplets turn every colour alike and the light goes from one to
+ * the next many times, so the fog is paler than the low sun that lights it. The share of the look file takes the
+ * sun's colour toward a grey of the same brightness; 0 is the sun's own colour. The fog's pass and the bank read this.
+ */
+export function fogSunLight(sun: { colour: Triple; strength: number }, fog: LookNumbers['fog']): Triple {
+  const grey = LUMA[0] * sun.colour[0] + LUMA[1] * sun.colour[1] + LUMA[2] * sun.colour[2];
+  return sun.colour.map((c) => (c + (grey - c) * fog.sunPale01) * sun.strength * fog.sunScatter) as unknown as Triple;
+}
+
+/** How bright each of red, green and blue reads to the eye, in linear light (Rec. 709): the colour space's own numbers, no number of the look. */
+export const LUMA: Triple = [0.2126, 0.7152, 0.0722];
 
 /**
  * What comes back from one direction of the surroundings, in linear light: the fog bank at eye height, brighter
@@ -497,6 +549,73 @@ export function standInSurfaces(picture: WorldPicture, roundSides: number, wornB
   return { positions: new Float32Array(positions), grains: new Float32Array(grains), runs };
 }
 
+/**
+ * The far trunks of the outside: giant buttressed trunks beyond the box the areas fill, placed by the seed
+ * alone, thicker near than far, never nearer to the box than `nearM`. The fog makes them the flat grey shapes
+ * of the far swamp. Returns the middle of each at the water and its half-width, and the triangles of them all.
+ */
+export function farTrunks(seed: number, around: { min: Triple; max: Triple }, waterY: number, t: LookNumbers['farTrunks']): {
+  trunks: { x: number; z: number; girthM: number }[]; positions: Float32Array;
+} {
+  // A small generator of numbers from the seed (mulberry32): the same seed, the same trunks.
+  let state = (Math.floor(seed) ^ 0x7f4a7c15) >>> 0;
+  const next = (): number => {
+    state = (state + 0x6d2b79f5) >>> 0;
+    let r = Math.imul(state ^ (state >>> 15), 1 | state);
+    r = (r + Math.imul(r ^ (r >>> 7), 61 | r)) ^ r;
+    return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
+  };
+  const trunks: { x: number; z: number; girthM: number }[] = [];
+  const positions: number[] = [];
+  const spanX = around.max[0] - around.min[0] + 2 * t.farM;
+  const spanZ = around.max[2] - around.min[2] + 2 * t.farM;
+  const reach = t.farM - t.nearM;
+  // Each try draws the same count of numbers, whether it is kept or not: a trunk more or less moves no other.
+  for (let tries = 0; trunks.length < t.count && tries < t.count * FAR_TRUNK_TRIES && reach > 0; tries += 1) {
+    const x = around.min[0] - t.farM + next() * spanX;
+    const z = around.min[2] - t.farM + next() * spanZ;
+    const keep = next();
+    const girthM = t.girthM[0] + next() * (t.girthM[1] - t.girthM[0]);
+    const turn = next() * Math.PI * 2;
+    // The distance from the box the areas fill, on the ground.
+    const away = Math.hypot(Math.max(around.min[0] - x, 0, x - around.max[0]), Math.max(around.min[2] - z, 0, z - around.max[2]));
+    if (away < t.nearM + girthM * t.flare || away > t.farM) continue;
+    const thin = (t.farM - away) / reach;
+    if (keep > thin * thin) continue;
+    trunks.push({ x, z, girthM });
+    // The rings of one trunk, from under the water to its top: the wide foot, its narrowing, the trunk, the top.
+    const rings: [number, number][] = [
+      [waterY - t.sinkM, girthM * t.flare * FAR_TRUNK_UNDER],
+      [waterY, girthM * t.flare],
+      [waterY + t.flareHeightM * FAR_TRUNK_KNEE[0], girthM * (1 + (t.flare - 1) * FAR_TRUNK_KNEE[1])],
+      [waterY + t.flareHeightM, girthM],
+      [waterY + t.heightM, girthM * t.topShare01],
+    ];
+    const at = (ring: [number, number], side: number): [number, number, number] => {
+      const a = turn + (side / t.sides) * Math.PI * 2;
+      return [x + Math.cos(a) * ring[1], ring[0], z + Math.sin(a) * ring[1]];
+    };
+    for (let r = 0; r + 1 < rings.length; r += 1) {
+      for (let s = 0; s < t.sides; s += 1) {
+        const a = at(rings[r], s);
+        const b = at(rings[r], s + 1);
+        const c = at(rings[r + 1], s + 1);
+        const d = at(rings[r + 1], s);
+        // Wound so that each face looks outward.
+        positions.push(...a, ...c, ...b, ...a, ...d, ...c);
+      }
+    }
+  }
+  return { trunks, positions: new Float32Array(positions) };
+}
+
+/** How many places are tried for each far trunk before the count is let go: the box and the thinning turn most away. */
+const FAR_TRUNK_TRIES = 200;
+/** The foot of a far trunk under the water, as a share of its width at the water. */
+const FAR_TRUNK_UNDER = 1.15;
+/** The knee of the foot's curve: at this share of the foot's height the trunk still has this share of the foot's extra width. */
+const FAR_TRUNK_KNEE: readonly [number, number] = [0.3, 0.38];
+
 const vec = (t: Triple, by = 1) => new THREE.Vector3(t[0] * by, t[1] * by, t[2] * by);
 const colour = (t: Triple) => new THREE.Color().setRGB(t[0], t[1], t[2], THREE.LinearSRGBColorSpace);
 
@@ -545,6 +664,7 @@ export class OutsideLook implements DrawableScene {
   /** The one light group that is drawn alone, or null for all of them. */
   private alone: string | null = null;
   private triangles = 0;
+  private farTriangles = 0;
 
   constructor(facts: OutsideFacts) {
     this.facts = facts;
@@ -594,6 +714,23 @@ export class OutsideLook implements DrawableScene {
     this.solid.frustumCulled = false;
     this.world.add(this.solid);
 
+    // The far trunks beyond the areas: they take the light and the fog and stand in the water's mirror; they are
+    // too far to cut the sun for the view, and stay out of its shadow map.
+    if (facts.around && look.farTrunks.count > 0) {
+      const far = farTrunks(facts.seed, facts.around, facts.waterY, look.farTrunks);
+      const shape = new THREE.BufferGeometry();
+      shape.setAttribute('position', new THREE.BufferAttribute(far.positions, 3));
+      shape.computeVertexNormals();
+      const up = new Float32Array(far.positions.length);
+      for (let i = 1; i < up.length; i += 3) up[i] = 1;
+      shape.setAttribute('aLookGrain', new THREE.BufferAttribute(up, 3));
+      const trunks = new THREE.Mesh(shape, this.surface(look.farTrunks.surface));
+      trunks.receiveShadow = true;
+      trunks.frustumCulled = false;
+      this.world.add(trunks);
+      this.farTriangles = far.positions.length / 9;
+    }
+
     // The sky: a dome that also stands in the water's mirror.
     const seen = look.skySeen;
     this.skyMaterial = new THREE.ShaderMaterial({
@@ -622,11 +759,12 @@ export class OutsideLook implements DrawableScene {
         tMirror: { value: null }, tNoise: { value: noise }, tShadow: { value: null }, uShadowMatrix: { value: new THREE.Matrix4() },
         uResolution: { value: new THREE.Vector2(1, 1) }, uTime: { value: 0 }, uSunDir: { value: this.sunDir.clone() },
         uSunColor: { value: vec(sun.colour, sun.strength) }, uSkyColor: { value: vec(sky.colour, sky.strength) },
-        uDeep: { value: vec(w.deepColour) }, uWeed: { value: vec(w.weedColour, w.weedLight) }, uFresnel: { value: new THREE.Vector2(w.fresnelFloor01, w.fresnelPower) },
+        uDeep: { value: vec(w.deepColour) }, uDeepSun: { value: w.deepSun01 }, uWeed: { value: vec(w.weedColour, w.weedLight) }, uFresnel: { value: new THREE.Vector2(w.fresnelFloor01, w.fresnelPower) },
         uFade: { value: new THREE.Vector2(...w.rippleFade) }, uCalm: { value: new THREE.Vector4(1 / w.calmPatchM, w.calmDriftPerSecond, w.calmFloor01, w.calmGain) },
         uBend: { value: new THREE.Vector2(w.rippleBend, w.bendFadePerM) },
         uWeedShape: { value: new THREE.Vector4(1 / w.weedPatchM, 1 / w.weedFineM, w.weedFineShare01, 1 - w.weedCover01) },
         uWeedSpeck: { value: new THREE.Vector4(w.weedEdge01, 1 / w.weedSpeckM, w.weedSpeckShare01, w.weedMirror01) },
+        uWeedSlant: { value: new THREE.Vector2(...w.weedSlant) },
         uShadowBias: { value: w.shadowBias }, uWaves: { value: ripples(facts.seed, w).map((r) => new THREE.Vector4(...r)) },
         uRings: { value: Array.from({ length: w.ringMax }, () => new THREE.Vector4(0, 0, 0, 0)) },
         uRing: { value: new THREE.Vector4(w.ringSpeedMps, w.ringLengthM, w.ringWidthM, w.ringLifeSeconds) }, uRingSlope: { value: new THREE.Vector2(w.ringSlope, 0) },
@@ -643,11 +781,11 @@ export class OutsideLook implements DrawableScene {
       tColor: { value: null }, tDepth: { value: null }, tShadow: { value: null }, tNoise: { value: noise },
       uShadowMatrix: { value: new THREE.Matrix4() }, uInvViewProj: { value: new THREE.Matrix4() }, uCamPos: { value: new THREE.Vector3() },
       uResolution: { value: new THREE.Vector2(1, 1) }, uSunDir: { value: this.sunDir.clone() },
-      uSunColor: { value: vec(sun.colour, sun.strength * fog.sunScatter) }, uAmbient: { value: vec(sky.colour, sky.strength * fog.skyScatter) },
+      uSunColor: { value: vec(fogSunLight(sun, fog)) }, uAmbient: { value: vec(sky.colour, sky.strength * fog.skyScatter) },
       uDensity: { value: fog.densityPerM }, uFalloff: { value: fog.lowFalloffM }, uHigh: { value: fog.highShare01 }, uWaterY: { value: facts.waterY },
       uTime: { value: 0 }, uDither: { value: 0 }, uMaxDist: { value: fog.maxDistanceM }, uShadowBias: { value: look.shadow.fogBias },
       uNoiseScale: { value: vec(fog.noiseScalePerM) }, uDrift: { value: vec(fog.driftPerSecond) }, uNoise: { value: new THREE.Vector2(fog.noiseFloor01, fog.noiseGain) },
-      uPhase: { value: new THREE.Vector4(fog.forwardG, fog.forwardShare01, fog.wideG, fog.wideShare01) }, uWeight: { value: 1 }, uEncode: { value: 0 },
+      uPhase: { value: new THREE.Vector4(fog.forwardG, fog.forwardShare01, fog.wideG, fog.wideShare01) }, uNear: { value: vec(fogNear(fog)) }, uWeight: { value: 1 }, uEncode: { value: 0 },
       uLampPos: { value: new THREE.Vector3() }, uLampColor: { value: new THREE.Vector3() }, uLamp: { value: new THREE.Vector2(lantern.nearM, lantern.reachM) },
       uMurk: { value: new THREE.Vector4(0, 0, 0, w.murkSightM) },
     }, true);
@@ -724,11 +862,11 @@ export class OutsideLook implements DrawableScene {
   dressModel(object: THREE.Object3D, sheets: { dress(material: THREE.MeshStandardMaterial): void } | null = null): void {
     const made = new Map<string, THREE.MeshStandardMaterial>();
     // The grain runs along a mesh's tangents; a mesh that has none takes it upward.
-    const dressed = (own: THREE.Material, grain: 'tangent' | 'up', masks: boolean): THREE.MeshStandardMaterial => {
-      const key = `${own.uuid} ${grain} ${masks}`;
+    const dressed = (own: THREE.Material, grain: 'tangent' | 'up', masks: boolean, moves: boolean): THREE.MeshStandardMaterial => {
+      const key = `${own.uuid} ${grain} ${masks} ${moves}`;
       let have = made.get(key);
       if (!have) {
-        have = surfaceMaterial(own.name, this.facts.look, { seed: this.facts.seed, waterY: this.facts.waterY, pass: this.into }, grain, (own as THREE.MeshStandardMaterial).isMeshStandardMaterial ? (own as THREE.MeshStandardMaterial) : null);
+        have = surfaceMaterial(own.name, this.facts.look, { seed: this.facts.seed, waterY: this.facts.waterY, pass: this.into }, grain, (own as THREE.MeshStandardMaterial).isMeshStandardMaterial ? (own as THREE.MeshStandardMaterial) : null, moves);
         have.vertexColors = masks;
         // The maker's sheets for this name, where the folder of the model's file lists them: laid once they are read.
         sheets?.dress(have);
@@ -742,7 +880,9 @@ export class OutsideLook implements DrawableScene {
       const grain = mesh.geometry.getAttribute('tangent') ? 'tangent' : 'up';
       // The masks are the mesh's own vertex colour (red moss, green wet, blue open), whatever its file's material does with it.
       const masks = Boolean(mesh.geometry.getAttribute('color'));
-      mesh.material = Array.isArray(mesh.material) ? mesh.material.map((own) => dressed(own, grain, masks)) : dressed(mesh.material, grain, masks);
+      // A mesh a skeleton bends (a hand, a creature) carries its grain with it.
+      const moves = (mesh as THREE.Mesh & { isSkinnedMesh?: boolean }).isSkinnedMesh === true;
+      mesh.material = Array.isArray(mesh.material) ? mesh.material.map((own) => dressed(own, grain, masks, moves)) : dressed(mesh.material, grain, masks, moves);
       mesh.castShadow = true;
       mesh.receiveShadow = true;
     });
@@ -811,7 +951,7 @@ export class OutsideLook implements DrawableScene {
     wu.uSunColor.value.copy(vec(s.colour, s.strength * on(sun)));
     wu.uSkyColor.value.copy(vec(k.colour, k.strength * on(sky)));
     const fu = this.fogMaterial.uniforms;
-    fu.uSunColor.value.copy(vec(s.colour, s.strength * look.fog.sunScatter * on(sun)));
+    fu.uSunColor.value.copy(vec(fogSunLight(s, look.fog), on(sun)));
     fu.uAmbient.value.copy(vec(k.colour, k.strength * look.fog.skyScatter * on(sky)));
     // The carried light: its flame gives and takes a little, as a function of the time alone.
     const l = look.lantern;
@@ -890,6 +1030,20 @@ export class OutsideLook implements DrawableScene {
     const r = ctx.frame.renderer;
     const camera = ctx.camera;
     if (this.shadowStale) this.castShadows(r);
+    // The cards of the world (a maker's sheets with alpha) are cut where this sample of the frame cuts, after the
+    // shadow's map is drawn with the one cut, and stand at the one cut again when the sample is drawn.
+    const uncut = cutCards(this.world, cutOfSample(ctx.sample.index, ctx.sample.count, this.facts.look.surfaces.sheets.alphaCut01));
+    try {
+      this.drawCut(ctx);
+    } finally {
+      uncut();
+    }
+  }
+
+  /** One sample of the outside, its cards cut already: the mirror, the world, the fog. */
+  private drawCut(ctx: SampleContext): void {
+    const r = ctx.frame.renderer;
+    const camera = ctx.camera;
     if (ctx.diagnostic !== null && ctx.diagnostic !== LIGHT_VIEW) throw new Error(`The look of the outside cannot draw the view "${ctx.diagnostic}".`);
     this.setGroups(ctx.diagnostic === LIGHT_VIEW ? (this.alone ?? this.facts.groups.sun) : this.alone);
     const shadowTexture = this.sun.shadow.map ? this.sun.shadow.map.depthTexture : null;
@@ -948,7 +1102,7 @@ export class OutsideLook implements DrawableScene {
   /** What the look is, for info(). */
   describe(): Record<string, unknown> {
     return {
-      name: this.name, standIn: true, seed: this.facts.seed, triangles: this.triangles,
+      name: this.name, standIn: true, seed: this.facts.seed, triangles: this.triangles, farTrunkTriangles: this.farTriangles,
       passesASample: ['mirror', 'world', 'fog and shafts'], shadowMap: this.facts.look.shadow.mapSize, diagnostics: [LIGHT_VIEW],
     };
   }

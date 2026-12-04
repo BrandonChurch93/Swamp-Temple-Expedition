@@ -3,6 +3,7 @@
 export const configPaths: readonly string[] = [
   'units.flooded.area',
   'units.flooded.build',
+  'units.logrun.build',
   'seed',
   'clock.tickHz',
   'walk.bodyWidthM',
