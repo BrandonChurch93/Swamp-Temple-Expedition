@@ -2,6 +2,24 @@
 
 Written Dec 4, 2026, 10:51 AM MT (clock). The lead reads here what its step rests on (the lead's note n2441, point 3). Newest landing first.
 
+## agent/scenes-near-crossing 4ee2eae9: take 65 with main merged, the four green; the trial of the grey sheet's reach
+
+Written 3:11 PM MT (clock). This section changes this file only; the four ran on `4ee2eae9`, the commit before it.
+
+MEASURED
+- `b1003ca3` (take 65 `e3099cf2` + main `baf510e2`), the four alone, 2:07:34 to 2:35:28 PM MT: RED by one test. `tests/hands/reading.test.mjs` ended after 208 s with "page.evaluate: Target page, context or browser has been closed"; 190 of 191 files passed, 2,071 tests passed, 1 failed, 1 expected fail, 2 skipped; tsc 0; determinism PASS. No out-of-memory line in the kernel's log. The cause is UNKNOWN.
+- `4ee2eae9` (`b1003ca3` + main `32ee6606`), the four alone, 2:41:27 to 3:09:57 PM MT: GREEN. Build 0; 194 files passed of 194, 2,106 tests passed, 1 expected fail, 2 skipped; tsc 0; determinism PASS, take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`. The same hands test passed.
+- The reach of the grey bark sheet (n2490 point 2), a trial that was not handed in: view `boardwalk.look`, film tier, the bark of the two near trunks alone (106,205 points of the picture, found by code in a flat-colour frame that was never opened). Median as built 49, 31, 16; with the grey sheet 31, 26, 16; the same patches of the approved picture 73, 41, 18. Distance from the picture: 26.1 as built, 44.6 with the grey sheet (left trunk 49.1 and 66.8; right trunk 32.3 and 12.2).
+
+STATED
+- The reach stays at the crossing's six trunks: on the boardwalk the grey sheet stands farther from the picture than the sheet it has. The lead ruled so in n2510, point 4.
+- The weed flecks on the crossing's water (n2510 point 5) are the look's, not a model's: the duckweed's colour, cover and light are keys of `config/look.json` and are drawn on the water in `src/world/look.ts`. No file and no table of this folder holds them. This is read from the code; no picture was measured for it.
+
+The trial's three pictures side by side (as built, grey sheet, approved picture):
+- Seen: the two near trunks of the boardwalk, darker and greyer with the grey sheet.
+- Differs from target: the picture's trunks are lighter and warmer than both; the grey sheet moves the left trunk further from it.
+- Mend next: none here; the left trunk's light is look_builder's (n2510 point 4).
+
 ## agent/scenes-near-crossing: take 65, the limbs less straight and the bark less orange (n2480 point 4), a trial
 
 Written 2:07 PM MT (clock). Bake take 65, script at `f2182e8d` on `agent/scenes-near-bake`. Laid over b78fdff1 (d1c174ef, green, with main f18f7f26 merged).
