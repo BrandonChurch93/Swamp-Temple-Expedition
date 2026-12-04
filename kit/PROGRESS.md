@@ -750,15 +750,15 @@ Every agent goes here when it starts (AGENTS.md, Working rules). Each works on a
 
 | Agent | Started | Limit | Branch | Work | State |
 | --- | --- | --- | --- | --- | --- |
-| `engine_builder` | Dec 2, 2026, 6:08 PM MT | 2:37 PM MT, Dec 4 | `agent/core` | Note n2471: the play on the same bytes, drawn; its probe for the address; the headset tests | working; `187a0d68` on `main`; `agent/core-state` `90ec0edd`: probe, batch 26 |
-| `walk_builder` | Dec 2, 2026, 9:07 PM MT | 1:46 PM MT, Dec 4 | `agent/walk` | Note n2470: the rings he leaves behind, a list in the state | working; `466ade90`: no tick of the take moves; its four run, for batch 26 |
-| `tools_builder` | Dec 2, 2026, 6:08 PM MT | 3:21 PM MT, Dec 4 | `agent/tools` | Note n2480: batch 26's trial tree of seven heads, its four alone | working on `agent/tools-batch26`; the lead checks, then merges |
+| `engine_builder` | Dec 2, 2026, 6:08 PM MT | 2:37 PM MT, Dec 4 | `agent/core` | Note n2471: the play on the same bytes, drawn; its probe for the address; the headset tests | working; `187a0d68` on `main`; `agent/core-state` `90ec0edd`: probe, batch 27 |
+| `walk_builder` | Dec 2, 2026, 9:07 PM MT | 3:28 PM MT, Dec 4 | `agent/walk` | Note n2481: the 35 s in `src/walk/boats.ts` | working; `466ade90` for batch 27; three ring calls owed the lead's word |
+| `tools_builder` | Dec 2, 2026, 6:08 PM MT | 3:21 PM MT, Dec 4 | `agent/tools` | Note n2481: batch 26's trial tree, seven heads laid, its four alone | working; `agent/tools-batch26` `a10a8370`; the lead checks, then merges |
 | `sound_builder` | Dec 2, 2026, 11:54 PM MT | none | `agent/sound` | The one buyer of sound: row 1's 60 takes are bought | stopped: no call of any kind, none open; `73b0ca1` on `main` |
-| `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | 3:21 PM MT, Dec 4 | `agent/scenes-near` | Note n2480: take 65; `-ground` `7042dad3`'s four | working; `-crossing` `d1c174ef` in batch 26; `-ground` next batch |
-| `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | 3:21 PM MT, Dec 4 | `agent/scenes-far` | Note n2480: take 37 at three faults of take 36 | working; `597ef1d5` in batch 26; E09 to E11's ruling owed |
+| `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | 3:21 PM MT, Dec 4 | `agent/scenes-near` | Note n2480: take 65; `-ground` `60f2dac5`'s four | working; `-crossing` `d1c174ef` in batch 26; `-ground` for batch 27 |
+| `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | 3:21 PM MT, Dec 4 | `agent/scenes-far` | Note n2480: take 37 at three faults of take 36 | working; `597ef1d5` in batch 26; asks the flooded room's folder; E09 to E11's ruling owed |
 | `hands_builder` | Dec 3, 2026, 2:35 AM MT | 3:21 PM MT, Dec 4 | `agent/hands`; bake `agent/hands-bake` | Note n2480: the ring's hold at 30, 60, 90, side by side | working; take 45 `2d9eeac2` in batch 26; two rulings owed |
 | `creatures_builder` | Dec 3, 2026, 2:35 AM MT | 3:21 PM MT, Dec 4 | `agent/creatures` | Note n2480: the spider's whole scratch four; the alligator's way at S01 | working; `eb176ad8` on `main`; `b1b82b38` in batch 26; three rulings owed |
-| `perform_builder` | Dec 3, 2026, 3:45 AM MT | 1:46 PM MT, Dec 4 | `agent/perform` | Note n2450: the glance at the nearer alligator in the escape | working; `551d4a03` on `main` |
+| `perform_builder` | Dec 3, 2026, 3:45 AM MT | 3:28 PM MT, Dec 4 | `agent/perform` | Note n2481: the carrying hand lowered, by the eye | working; `551d4a03` on `main`; `48b6cce7` for batch 27 |
 | `look_builder` | Dec 3, 2026, 7:46 AM MT | 3:21 PM MT, Dec 4 | `agent/look` | Quality team, note n2480: the walker's skin; the boardwalk's five largest gaps | working; `00c435d9` on `main`; `a4d55ced` in batch 26 |
 | `hero_builder` | Dec 3, 2026, 8:18 AM MT | 3:21 PM MT, Dec 4 | `agent/hero` | Quality team, note n2480: v94, the lids in the sunk socket; thinner roots | working; v90 on `main`; v93 `54eec4a5` in batch 26 |
 
@@ -1667,6 +1667,7 @@ none
 - Dec 4, 2026, 12:58 PM MT: compaction, the hundred-and-ninety-sixth. The check of the approved pictures passed, 26 of 26. After the summary stand a tick, PROGRESS's edit and commit `bd4da9a2`; side of the cut: UNKNOWN.
 - Dec 4, 2026, 1:16 PM MT: compaction, the hundred-and-ninety-seventh. The check of the approved pictures passed, 26 of 26. After the summary stand log lines and the answer to Brandon; side of the cut: UNKNOWN.
 - Dec 4, 2026, 1:26 PM MT: compaction, the hundred-and-ninety-eighth. The check of the approved pictures passed, 26 of 26. After the summary stand two mails logged and notes n2480 sent to seven helpers; side of the cut: UNKNOWN.
+- Dec 4, 2026, 1:32 PM MT: compaction, the hundred-and-ninety-ninth. The check of the approved pictures passed, 26 of 26. After the summary stand the log lines of notes n2481 and two listings; side of the cut: UNKNOWN.
 
 ## From planning (Dec 1, 2026)
 
