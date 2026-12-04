@@ -645,8 +645,8 @@
     "plumbUnderCutM": 0.08,
     "wayXBySideM": [
      [
-      0.48,
-      0.5
+      0.52,
+      0.54
      ],
      [
       0.32,
@@ -661,7 +661,7 @@
      0.38,
      0.09
     ],
-    "endCore": -0.8,
+    "endCore": -4.0,
     "besideLookNote": "Beside LOOK's upper corners (the lead's note n1935, Dec 3, 2026, 7:31 PM MT, point 2(c)); every number here is a working number of the bake, read by eye from the picture's corners beside a working render, unmarked. fromTopThroughSweep: the stub is the lower end of a thick stem that comes down from the curtain's top, out of the top of the view, in the curtain's own plane to the place where its liana passes, and turns there toward the walker; what is over the liana stays still with the curtain, and only the stub under it hangs and swings, about the place where the liana holds it (before: it hung from the liana and its top showed in the frame as a neck). plumbUnderCutM: this far under the lower stroke of the blade the stem hangs plumb again, so that its lean is the stub's alone and the length that falls starts on its own side of the way. wayXBySideM: how far from the middle of the way each of the two hangs, the left one first; the right one stands nearer the way than before, as in the picture, and stays clear of the walker's body (walk.bodyWidthM / 2) by its girth and more. girthBySide: the left one's girth is this many times the class's, the right one's too. leanBySide: how far each leans, its lower end toward the way, as a part of its height (before: curtain.sweep.stubLean for both). endCore: the middle of the cut face stands back inside the stem by this part of how deep the end is torn, a dark hollow heart inside a ragged rim (the curtain's own endCore stands proud and closes the end).",
     "fibres": {
      "splinterFromRadiusM": 0.0,
@@ -857,7 +857,7 @@
    "hangOverDeckM": 1.47,
    "hangBySideM": [
     [
-     0.49,
+     0.53,
      1.5
     ],
     [
