@@ -1,0 +1,31 @@
+{
+ "view": "boardwalk.look",
+ "alone": null,
+ "frame": null,
+ "tier": "film",
+ "width": 1280,
+ "height": 720,
+ "seconds": 58.33,
+ "sha256": "6559f497451ccc214d2fbfd72cc8396ac6522dfa1b934c855f997fcb705b8c82",
+ "pixelSha256": "951a632947b800b6684d1c30f347789b2a50bee3d86ede1d6c8da30e035024c6",
+ "record": {
+  "kind": "still",
+  "view": "boardwalk.look",
+  "tick": 0,
+  "standIn": true,
+  "standsInFor": "boardwalk.look",
+  "note": "The view \"boardwalk.look\" is not built: its camera, state and tick are the world's. This is the heavy test scene standing in, at its own camera.",
+  "seconds": 0,
+  "width": 1280,
+  "height": 720,
+  "format": "1280x720",
+  "tier": "film",
+  "samples": 16,
+  "diagnostic": null,
+  "preset": "start",
+  "scene": "outside",
+  "drawCalls": 715,
+  "triangles": 5189798
+ },
+ "drawnIn": "a worktree of agent/look 1259ad98 (it holds main with batch 15), with the scratch's own still page laid in: the causeway's sample head stands in the boardwalk's light, the face in shade, eye -1.8,0.85,21.1 to -3.4,1.9,19.5. Numbers of config/look.json as committed with this file."
+}

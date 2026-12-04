@@ -88,8 +88,12 @@ export type Shape = BoxShape | RoundShape;
  * The top of a shape is a floor: the walker may stand on it. He comes onto it by a rise or a drop he can step.
  * `fall` marks a floor he can also come down onto from any height above it: where a fall is in the plan
  * (the bed beside the broken end of the boardwalk). What a fall does is its system's to say (`setBack`).
+ * `notIn` names units of the table: while the table stands in a state of one of them it is no floor of the walk
+ * (the bed under the crossing in the escape, where the crossing is "crossed by boat, not on foot":
+ * kit/addenda/013-the-alligator-gives-way-the-boat-is-not-left.md, rule 3; the lead's ruling of Dec 3, 2026,
+ * 8:44 PM MT, point 7). It is drawn as ever, and in every other state it is a floor like any.
  */
-export interface Floor { id: string; shape: Shape; fall?: boolean }
+export interface Floor { id: string; shape: Shape; fall?: boolean; notIn?: readonly string[] }
 /** A shape that stops the walker's body: a wall, a pillar, a thing in the way. */
 export interface Solid { id: string; shape: Shape }
 /** Water: the top of the shape is its surface. How deep it is at a place is the surface less the floor there. */

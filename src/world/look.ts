@@ -21,6 +21,11 @@ export interface LookNumbers {
   sky: GroupNumbers & { groundColour: Triple; awayFromSunColour: Triple };
   lantern: GroupNumbers & { reachM: number; flickerShare01: number; flickerHz: number; fogScatter: number; nearM: number };
   exposure: { byArea: Record<string, number>; easeSeconds: number };
+  /** The first light of the inside (./inside.ts): the daylight through the openings world/layout.json gives. */
+  inside: {
+    shaftState: string; openingKind: string; shaftAlong: Triple; shaftAlongByFire: Record<string, Triple>;
+    shaftHalfWidthM: number; shaftFromM: number; shaftSoft01: number; bounce01: number; bounceBelow01: number;
+  };
   toneCurve: { a: number; b: number; c: number; d: number; e: number };
   grade: { shadowTint: Triple; highlightTint: Triple; saturation: number; contrast: number; vignette: number; grain01: number };
   fog: {
@@ -177,6 +182,8 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
   if (!sameSet(Object.keys(byArea), areaIds)) {
     throw new Error(`The look file gives an exposure to the areas ${Object.keys(byArea).join(', ') || 'none'}; world/layout.json has the areas ${areaIds.join(', ')}. Each area has one, and no other id.`);
   }
+  const inside = top.child('inside');
+  const alongByFire = inside.child('shaftAlongByFire');
   const tone = top.child('toneCurve');
   const grade = top.child('grade');
   const fog = top.child('fog');
@@ -217,6 +224,12 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
     sky: { ...group('sky'), groundColour: sky.triple('groundColour'), awayFromSunColour: sky.triple('awayFromSunColour') },
     lantern: { ...group('lantern'), reachM: lantern.number('reachM'), flickerShare01: lantern.number('flickerShare01'), flickerHz: lantern.number('flickerHz'), fogScatter: lantern.number('fogScatter'), nearM: lantern.number('nearM') },
     exposure: { byArea, easeSeconds: exposure.number('easeSeconds') },
+    inside: {
+      shaftState: inside.text('shaftState'), openingKind: inside.text('openingKind'), shaftAlong: inside.triple('shaftAlong'),
+      shaftAlongByFire: Object.fromEntries(alongByFire.names().map((name) => [name, alongByFire.child(name).triple('along')])),
+      shaftHalfWidthM: inside.number('shaftHalfWidthM'), shaftFromM: inside.number('shaftFromM'), shaftSoft01: inside.number('shaftSoft01'),
+      bounce01: inside.number('bounce01'), bounceBelow01: inside.number('bounceBelow01'),
+    },
     toneCurve: { a: tone.number('a'), b: tone.number('b'), c: tone.number('c'), d: tone.number('d'), e: tone.number('e') },
     grade: {
       shadowTint: grade.triple('shadowTint'), highlightTint: grade.triple('highlightTint'), saturation: grade.number('saturation'),
