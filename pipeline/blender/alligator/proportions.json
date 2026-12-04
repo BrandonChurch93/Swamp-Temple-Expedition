@@ -54,8 +54,8 @@
     "scuteRoom01": 0.09,
     "noseRound01": 0.07,
     "noseSmall01": 0.18,
-    "tailTipTop01": 0.1,
-    "tailEase": 1.25,
+    "tailTipTop01": 0.13,
+    "tailEase": 1.9,
     "thinnest01": 0.02,
     "under01": [
       [
@@ -92,11 +92,11 @@
       ],
       [
         0.8,
-        0.03
+        0.014
       ],
       [
         1.0,
-        0.05
+        0.02
       ]
     ],
     "tailRound": 7.0,
@@ -680,10 +680,11 @@
     ],
     "tail": {
       "over01": 0.12,
-      "darkFrom01": 0.3,
+      "darkFrom01": 0.42,
       "darkTo01": 0.85,
-      "paleTo01": 0.42
+      "paleTo01": 0.5,
+      "paleLift01": 1.3
     },
-    "tailNote": "The tail (the lead's eye of Dec 3, 2026, 3:06 PM MT: near black on the back with paler bands on flank and tail): over over01 of the length behind the trunk the tone's heights ease to these, so that the pale bands climb the tail's flat sides nearly to the crest and the dark of the back narrows to the crest's foot. STATED, read off the sheet by eye: starting numbers."
+    "tailNote": "The tail (the lead's eye of Dec 3, 2026, 3:06 PM MT: near black on the back with paler bands on flank and tail): over over01 of the length behind the trunk the tone's heights ease to these, so that the pale bands climb the tail's flat sides nearly to the crest and the dark of the back narrows to the crest's foot. STATED, read off the sheet by eye: starting numbers. paleLift01, where given, is the tail's own rise of the pale (the sheet's lower rows on the tail are paler than the flank's)."
   }
 }

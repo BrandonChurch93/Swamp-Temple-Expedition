@@ -198,7 +198,8 @@ def tone_of(p, tag):
     dark = lerp(1.0, HIDE['darkest01'], ease(clamp((up - dark_from) / (dark_to - dark_from))))
     pale = 1 - ease(clamp((up - HIDE['paleFrom01']) / (pale_to - HIDE['paleFrom01'])))
     band = 1.0 if s <= HIDE['bandsFrom01'] else lerp(HIDE['bandLow01'], 1.0, 0.5 + 0.5 * math.cos(TWO_PI * HIDE['bands'] * (s - HIDE['bandsFrom01']) / (1 - HIDE['bandsFrom01'])))
-    return dark * (1 + HIDE['paleLift01'] * pale * band)
+    lift = lerp(HIDE['paleLift01'], TL.get('paleLift01', HIDE['paleLift01']), t) if TL else HIDE['paleLift01']
+    return dark * (1 + lift * pale * band)
 
 def wet_of(p):
     """How wet the hide is at a point, for the green of the look's masks: patches, the same at every run."""
