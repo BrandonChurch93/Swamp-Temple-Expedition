@@ -11,6 +11,7 @@ import { readRawConfig } from '../../src/core/config-facts.ts';
 import type { SampleContext } from '../../src/core/renderer.ts';
 import { areaAt, areasOf, makeLook } from '../../src/world/index.ts';
 import { InsideLook, cutOf, shaftsOf } from '../../src/world/inside.ts';
+import { LIGHT_VIEW } from '../../src/world/outside.ts';
 import { readLook } from '../../src/world/look.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -381,6 +382,43 @@ describe('a sample of the inside', () => {
     expect(own.visible).toBe(true);
     expect(off.visible).toBe(false);
     expect(group.children).toEqual(before);
+  });
+
+  it('lights the grey stand-ins with the inside\'s own light on the look file\'s one plain grey, where the drawer\'s fixed pale greys stood unlit in the dark of a room; a built thing keeps its surface, and afterwards each wears its own again, also where the draw throws (the lead\'s note n2482 of Dec 4, 1:35 PM MT)', () => {
+    const hook = makeLook({ config, layout, inventory: null, lookFile }, null);
+    hook.setPicture(eyesAt(middle(insideArea)));
+    const group = new THREE.Scene();
+    const own = new THREE.MeshBasicMaterial();
+    const standIn = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), own);
+    standIn.userData.standIn = true;
+    const builtOwn = new THREE.MeshBasicMaterial();
+    const built = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), builtOwn);
+    group.add(standIn, built);
+    const camera = new THREE.PerspectiveCamera();
+    const worn: { lit: boolean; grey: number[]; rough: number; built: boolean }[] = [];
+    const draw = (diagnostic: string | null, fail = false) => {
+      const renderer = {
+        setRenderTarget: () => undefined, setClearColor: () => undefined, clear: () => undefined,
+        render: () => {
+          const m = standIn.material as unknown as THREE.MeshStandardMaterial;
+          worn.push({ lit: m.isMeshStandardMaterial === true, grey: m.color.toArray(), rough: m.roughness, built: built.material === builtOwn });
+          if (fail) throw new Error('the draw broke');
+        },
+      };
+      const ctx = { frame: { renderer }, camera, sceneTarget: null, diagnostic, lightGroup: null, accumulate: () => undefined } as unknown as SampleContext;
+      hook.drawSample(ctx, { group, camera, picture: eyesAt(middle(insideArea)) });
+    };
+    draw(null);
+    const a = look.standIn.albedo01;
+    expect(worn).toEqual([{ lit: true, grey: [a, a, a], rough: look.standIn.roughness01, built: true }]);
+    expect(standIn.material).toBe(own);
+    // In the view that shows the light alone a stand-in is white, as every surface is there.
+    draw(LIGHT_VIEW);
+    expect(worn[1].grey).toEqual([1, 1, 1]);
+    expect(standIn.material).toBe(own);
+    expect(() => draw(null, true)).toThrow(/the draw broke/);
+    expect(standIn.material).toBe(own);
+    expect(built.material).toBe(builtOwn);
   });
 
   it('puts the drawer\'s lights back and takes its own out where the draw throws', () => {

@@ -11,7 +11,7 @@ import { NO_TURN, turnAboutY, type StandIn } from '../../src/core/draw.ts';
 import { LEAST_DISTANCE_CHUNK } from '../../src/core/models.ts';
 import { readLook } from '../../src/world/look.ts';
 import { standInSurfaces, type Worn } from '../../src/world/outside.ts';
-import { clearOpacity, grainOffset, leastDecayOf, mossShare, rimShare, rimUnderShadow, softLightAt, softPlacesOf, surfaceMaterial, surfaceNames, throughLines } from '../../src/world/surfaces.ts';
+import { clearOpacity, grainOffset, leastDecayOf, mossShare, rimShare, rimUnderShadow, lampThroughLines, lampThroughOf, softLightAt, softPlacesOf, surfaceMaterial, surfaceNames, throughLines } from '../../src/world/surfaces.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const config = readRawConfig(root) as { seed: number; look: { file: string; lightGroups: string[] }; world: { layout: { path: string } }; engine: { standInRoundSidesCount: number } };
@@ -100,7 +100,8 @@ describe('the rim of sunlight', () => {
     expect(rimUnderShadow(0, 0)).toBe(0);
     expect(rimUnderShadow(0, 1)).toBe(1);
     expect(source.match(/reflectedLight\.directDiffuse \+= uSfRim\.x \* sfRim \* directionalLights\[0\]\.color \* BRDF_Lambert\(material\.diffuseColor\);/g)).toHaveLength(1);
-    expect(source.match(/\$\{THROUGH\}\\n\$\{RIM\}/g)).toHaveLength(1);
+    // The rim comes after the light through a leaf and after the carried light through the skin's thin parts.
+    expect(source.match(/\$\{THROUGH\}\\n\$\{LAMP_THROUGH\}\\n\$\{RIM\}/g)).toHaveLength(1);
     let withRim = 0;
     for (const name of names) {
       const m = surfaceMaterial(name, look, facts, 'attribute');
@@ -172,6 +173,25 @@ describe('a surface of the look', () => {
     expect(spider.glow).toBe(0);
     expect(spider.moss01).toBe(0);
     expect(spider.mossMaskTimes).toBe(0);
+  });
+
+  it('gives the round door at the gate a surface of its own: the temple\'s grey stone out in the weather, matte, with lichen, and no light of its own (the lead\'s note n2510 of Dec 4, 2:59 PM MT)', () => {
+    // The name is the build's, as the gate's built files carry it.
+    const door = look.surfaces.byName['round-door-stone'];
+    expect(names).toContain('round-door-stone');
+    expect(surfaceMaterial('round-door-stone', look, facts, 'attribute').name).toBe('round-door-stone');
+    // Stone: no metal in it, matte, and grey (its three parts near each other), darker than chalk.
+    expect(door.metal01).toBe(0);
+    expect(door.roughness01).toBeGreaterThanOrEqual(0.6);
+    expect(Math.min(...door.colour) / Math.max(...door.colour)).toBeGreaterThan(0.7);
+    expect(Math.max(...door.colour)).toBeLessThan(0.4);
+    for (let i = 0; i < 3; i += 1) expect(door.darkColour[i]).toBeLessThan(door.colour[i]);
+    // Out in the weather it carries lichen, which the hall's stone in the dark does not.
+    expect(door.lichen01).toBeGreaterThan(look.surfaces.byName['wet-wall-block-stone'].lichen01);
+    // Nothing in this world glows by itself except a flame and a firefly; stone lets no light through.
+    expect(door.glow).toBe(0);
+    expect(door.through01).toBe(0);
+    expect(door.clear01).toBe(0);
   });
 
   it('gives the pale mushrooms of the hall a surface of their own: pale cream beside the bracket fungus\'s tan, a little light through the cap, and no light of its own (the lead\'s note n2390 of Dec 4, 5:20 AM MT)', () => {
@@ -517,5 +537,56 @@ describe('the soft light from all round, by place', () => {
     expect(share.map((v) => [v.x, v.y])).toEqual(places.map((p) => [p.share01, p.reachM]));
     expect(at.map((v) => v.toArray())).toEqual(places.map((p) => p.at));
     expect(half.map((v) => v.toArray())).toEqual(places.map((p) => p.half));
+  });
+});
+
+describe('the carried light through the thin parts of the walker\'s skin', () => {
+  // The lead's note n2490 of Dec 4, 2026, point 1: the lantern's light passes through the thin parts of the skin; until
+  // hands_builder's thinness value at each point is on a branch the term stands on a number by surface, and no other
+  // surface takes the term.
+  const file = read(config.look.file).surfaces.lanternThroughByName as Record<string, { share01: number; share01Note: string } | string>;
+  const rows = Object.keys(file).filter((k) => k !== 'note');
+  const compile = (m: THREE.MeshStandardMaterial) => {
+    const shader = { uniforms: {} as Record<string, { value: unknown }>, vertexShader: THREE.ShaderLib.standard.vertexShader, fragmentShader: THREE.ShaderLib.standard.fragmentShader };
+    m.onBeforeCompile(shader as never, null as never);
+    return shader;
+  };
+
+  it('is a table of the look file with one row, the walker\'s skin: a share over 0 and at most 1 with its note, and no other surface takes the term', () => {
+    expect(rows).toEqual(['walker-skin']);
+    expect(Object.keys(look.surfaces.lanternThroughByName)).toEqual(rows);
+    const row = file['walker-skin'] as { share01: number; share01Note: string };
+    expect(row.share01).toBeGreaterThan(0);
+    expect(row.share01).toBeLessThanOrEqual(1);
+    expect(row.share01Note).toContain('The build\'s starting number');
+    expect(lampThroughOf(look, 'walker-skin')).toBe(row.share01);
+    for (const name of names) if (name !== 'walker-skin') expect(lampThroughOf(look, name), name).toBe(0);
+    expect(lampThroughOf(look, null)).toBe(0);
+  });
+
+  it('hands the share to the skin\'s shader and none to another surface\'s, and lets through each point light\'s light on the far face, read by the drawer\'s own lines', () => {
+    const skin = compile(surfaceMaterial('walker-skin', look, facts, 'attribute'));
+    expect(skin.uniforms.uSfLampThrough.value).toBe(look.surfaces.lanternThroughByName['walker-skin']);
+    expect(skin.fragmentShader.split(lampThroughLines)).toHaveLength(2);
+    expect(skin.fragmentShader).toContain('uniform float uSfLampThrough;');
+    for (const name of names) if (name !== 'walker-skin') expect(compile(surfaceMaterial(name, look, facts, 'attribute')).uniforms.uSfLampThrough.value, name).toBe(0);
+    // Only where a point light stands and the surface has a share; every point light is asked, by the drawer's own count.
+    expect(lampThroughLines).toContain('#if NUM_POINT_LIGHTS > 0');
+    expect(lampThroughLines).toContain('uSfLampThrough > 0.0');
+    expect(lampThroughLines).toContain('for (int sfJ = 0; sfJ < NUM_POINT_LIGHTS; sfJ++)');
+    expect(lampThroughLines).toContain('getPointLightInfo(pointLights[sfJ], geometryPosition, sfLamp);');
+    expect(lampThroughLines).toContain('if (sfLamp.visible)');
+    // The far face, the light's own direction and colour, the surface's share and its own colour.
+    expect(lampThroughLines.split('uSfLampThrough * max(dot(-geometryNormal, sfLamp.direction), 0.0) * sfLamp.color * BRDF_Lambert(material.diffuseColor)')).toHaveLength(2);
+    expect(THREE.ShaderChunk.lights_pars_begin).toContain('void getPointLightInfo( const in PointLight pointLight, const in vec3 geometryPosition, out IncidentLight light )');
+  });
+
+  it('fails loudly on a row for a surface the look file does not have, and on a share that is not from 0 to 1', () => {
+    const unknown = read(config.look.file);
+    unknown.surfaces.lanternThroughByName['a surface that is not there'] = { ...unknown.surfaces.lanternThroughByName['walker-skin'] };
+    expect(() => readLook(unknown, config.look.lightGroups, areaIds)).toThrow(/lanternThroughByName.*a surface that is not there.*no surface of that name/);
+    const over = read(config.look.file);
+    over.surfaces.lanternThroughByName['walker-skin'].share01 = 1.5;
+    expect(() => readLook(over, config.look.lightGroups, areaIds)).toThrow(/share01/);
   });
 });

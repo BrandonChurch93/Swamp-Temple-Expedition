@@ -59,6 +59,8 @@ export interface LookNumbers {
     wetBandM: number; wetDarken01: number; wetRoughness01: number; hollowDarken01: number; furrowWidth01: number; plankVary01: number; seamWidth01: number; seamFaceSin: number;
     /** The sheets a maker lays beside a unit's models (./maps.ts). */
     sheets: { alphaCut01: number; anisotropy: number };
+    /** `lanternThroughByName`: the share of the carried light on the far face of a surface that comes through its thin parts, by the surface's name; a surface without a row lets none through. It stands in for a thinness value at each point until the hands' file carries one. */
+    lanternThroughByName: Record<string, number>;
     /** One entry for each material name the look draws. */
     byName: Record<string, SurfaceNumbers>;
   };
@@ -201,6 +203,13 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
   const lens = top.child('lens');
   const surfaces = top.child('surfaces');
   const byName = surfaces.child('byName');
+  const lampThrough = surfaces.child('lanternThroughByName');
+  for (const name of lampThrough.names()) if (!byName.names().includes(name)) throw new Error(`\`surfaces.lanternThroughByName\` of the look file names "${name}", and the look file has no surface of that name (surfaces.byName).`);
+  const shareOf = (r: Reader, key: string): number => {
+    const n = r.number(key);
+    if (n < 0 || n > 1) throw new Error(`\`${key}\` of the look file (surfaces.lanternThroughByName) is not a share from 0 to 1.`);
+    return n;
+  };
   const sheets = surfaces.child('sheets');
   const surface = (name: string): SurfaceNumbers => {
     const s = byName.child(name);
@@ -287,6 +296,7 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
       wetBandM: surfaces.number('wetBandM'), wetDarken01: surfaces.number('wetDarken01'), wetRoughness01: surfaces.number('wetRoughness01'), hollowDarken01: surfaces.number('hollowDarken01'),
       furrowWidth01: surfaces.number('furrowWidth01'), plankVary01: surfaces.number('plankVary01'), seamWidth01: surfaces.number('seamWidth01'), seamFaceSin: surfaces.number('seamFaceSin'),
       sheets: { alphaCut01: sheets.number('alphaCut01'), anisotropy: sheets.number('anisotropy') },
+      lanternThroughByName: Object.fromEntries(lampThrough.names().map((name) => [name, shareOf(lampThrough.child(name), 'share01')])),
       byName: Object.fromEntries(byName.names().map((name) => [name, surface(name)])),
     },
   };
