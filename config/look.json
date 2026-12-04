@@ -2927,17 +2927,17 @@
       "spider-web": {
         "note": "Spider web: the webs that hang across the hall of roots, wide veils of fine thread, pale grey, that catch the light of the roof hole behind them and let it through; dead leaves hang caught in them (S07, opened by the lead's word of 10:32 PM MT, Dec 3, 2026). The name is the build's, ruled by the lead on Dec 4, 2026, 12:39 AM MT (its note n2170, point 5). Nothing in it gives light by itself. Starting numbers, set from S07 before any frame of the webs was drawn under the look.",
         "colour": [
-          0.5,
-          0.5,
-          0.46
+          0.57,
+          0.62,
+          0.76
         ],
-        "colourNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The colour of the surface where it is lightest.",
+        "colourNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The colour of the surface where it is lightest. 4:36 AM MT, Dec 4, 2026 (the lead's note n2350, point 4: S07's gauze is cool grey, ours stood warm yellow), MEASURED at roots.test, 1280 by 720, on scenes_far_builder's webs with their cover (agent/scenes-far d093116b laid on this branch in a scratch tree), the gauze's patch of the frame under the far hole (mean red, green, blue; S07 98, 96, 95, red to blue 1.03): [0.5, 0.5, 0.46] gave 83, 77, 61, red to blue 1.37, since the openings' light is warm ([1, 0.9, 0.72]); [0.44, 0.47, 0.66] gave 77, 74, 78 (1.00); [0.5, 0.55, 0.85] gave 83, 82, 91 (0.91, too blue); [0.56, 0.62, 0.78] gave 89, 88, 86 (1.03), the middle of the far end's box 101, 101, 100 against S07's 102, 100, 97; [0.7, 0.78, 0.95] gave 102, 101, 97 with that middle at 115, brighter than S07's. [0.57, 0.62, 0.76] stands: the thread's own colour is cool so that the warm light leaves it grey.",
         "darkColour": [
-          0.2,
-          0.2,
-          0.185
+          0.228,
+          0.248,
+          0.304
         ],
-        "darkColourNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The colour in its grain, cracks and furrows.",
+        "darkColourNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The colour in its grain, cracks and furrows. 4:36 AM MT, Dec 4, 2026: [0.2, 0.2, 0.185] to [0.228, 0.248, 0.304], four tenths of the surface's colour as before, cool with it (see the colour's note).",
         "roughness01": 1,
         "roughness01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How rough it is, dry.",
         "grainM": [
