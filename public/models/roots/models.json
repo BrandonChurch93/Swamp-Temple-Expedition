@@ -20,9 +20,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 1752,
-   "bytes": 94952,
-   "sha256": "6e9d24dfb1342210f665b0f47a6c61c7bedb726bcfa17dc8c3324b526e1f6cfb"
+   "triangles": 2400,
+   "bytes": 135240,
+   "sha256": "986ff367383c2e2d829ecf0493589c7cdda5ad5923262265af110a3057823e88"
   },
   {
    "part": "roots.broken-edge-near-hole-in-the-roof",
@@ -458,7 +458,7 @@
   }
  ],
  "maps": {},
- "triangles": 282271,
+ "triangles": 282919,
  "dressing": [
   {
    "part": "roots.strands-down-the-left-wall",
@@ -596,21 +596,6 @@
    ]
   },
   {
-   "part": "roots.broken-edge-hole-in-the-roof-above-the-webs",
-   "name": "Broken edge: Hole in the roof above the webs",
-   "at": "Hole in the roof above the webs",
-   "min": [
-    -0.7102,
-    5.7599,
-    -28.0103
-   ],
-   "max": [
-    0.7075,
-    6.9649,
-    -26.1935
-   ]
-  },
-  {
    "part": "roots.broken-edge-near-hole-in-the-roof",
    "name": "Broken edge: Near hole in the roof",
    "at": "Near hole in the roof",
@@ -623,6 +608,21 @@
     0.7073,
     6.9739,
     -21.0455
+   ]
+  },
+  {
+   "part": "roots.broken-edge-hole-in-the-roof-above-the-webs",
+   "name": "Broken edge: Hole in the roof above the webs",
+   "at": "Hole in the roof above the webs",
+   "min": [
+    -0.6886,
+    6.5165,
+    -27.9847
+   ],
+   "max": [
+    0.6869,
+    6.884,
+    -26.2145
    ]
   },
   {
@@ -696,7 +696,7 @@
   "farEnd": {
    "archStones": 11,
    "jambStones": 6,
-   "rimStones": 30,
+   "rimStones": 39,
    "archClearM": 3.353,
    "openM2": 5.535,
    "openX": [
@@ -706,6 +706,11 @@
    "openZ": [
     -28.0,
     -21.05
+   ],
+   "roundStones": 22,
+   "roundY": [
+    6.521,
+    6.879
    ]
   },
   "holeRoots": {

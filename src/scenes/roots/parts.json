@@ -817,25 +817,6 @@
       }
     },
     {
-      "id": "roots.broken-edge-hole-in-the-roof-above-the-webs",
-      "name": "Broken edge: Hole in the roof above the webs",
-      "method": "The places",
-      "state": "built",
-      "madeOf": {
-        "by": "script",
-        "files": [
-          "public/models/roots/broken-edge-hole-in-the-roof-above-the-webs.glb",
-          "public/models/roots/models.json",
-          "src/scenes/roots/draw.ts"
-        ],
-        "script": {
-          "branch": "agent/scenes-far-bake",
-          "commit": "718e6625",
-          "path": "pipeline/blender/roots/build.py"
-        }
-      }
-    },
-    {
       "id": "roots.broken-edge-near-hole-in-the-roof",
       "name": "Broken edge: Near hole in the roof",
       "method": "The places",
@@ -850,6 +831,25 @@
         "script": {
           "branch": "agent/scenes-far-bake",
           "commit": "718e6625",
+          "path": "pipeline/blender/roots/build.py"
+        }
+      }
+    },
+    {
+      "id": "roots.broken-edge-hole-in-the-roof-above-the-webs",
+      "name": "Broken edge: Hole in the roof above the webs",
+      "method": "The places",
+      "state": "built",
+      "madeOf": {
+        "by": "script",
+        "files": [
+          "public/models/roots/broken-edge-hole-in-the-roof-above-the-webs.glb",
+          "public/models/roots/models.json",
+          "src/scenes/roots/draw.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "53a9f33a",
           "path": "pipeline/blender/roots/build.py"
         }
       }
