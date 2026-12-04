@@ -490,7 +490,7 @@
         ],
         "script": {
           "branch": "agent/scenes-far-bake",
-          "commit": "6775919e",
+          "commit": "d06b5dae",
           "path": "pipeline/blender/roots/build.py"
         }
       }
@@ -926,6 +926,25 @@
         "script": {
           "branch": "agent/scenes-far-bake",
           "commit": "2dc7ab22",
+          "path": "pipeline/blender/roots/build.py"
+        }
+      }
+    },
+    {
+      "id": "roots.roots-hanging-from-the-vault-before-the-webs",
+      "name": "Roots hanging from the vault before the webs",
+      "method": "The places",
+      "state": "built",
+      "madeOf": {
+        "by": "script",
+        "files": [
+          "public/models/roots/roots-hanging-from-the-vault-before-the-webs.glb",
+          "public/models/roots/models.json",
+          "src/scenes/roots/draw.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "d06b5dae",
           "path": "pipeline/blender/roots/build.py"
         }
       }

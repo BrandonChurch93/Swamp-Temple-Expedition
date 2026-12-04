@@ -141,9 +141,9 @@
    "materials": [
     "hanging-root-curtain"
    ],
-   "triangles": 24862,
-   "bytes": 1130460,
-   "sha256": "1d3b6065471fd282101f89ca48d99d2266bf15e431e10b6f136c744a45b22290"
+   "triangles": 49364,
+   "bytes": 2123356,
+   "sha256": "fa2bb1778195d492e3ce484dc5fa4a608a5e6ae412b79205014e095e8f366e04"
   },
   {
    "part": "roots.hanging-roots-thick-right-over-the-murals",
@@ -255,6 +255,16 @@
    "triangles": 15864,
    "bytes": 687000,
    "sha256": "1676cce10ed95eb93242494eb596770b7a1497180beb923434d57a5c5505e9cf"
+  },
+  {
+   "part": "roots.roots-hanging-from-the-vault-before-the-webs",
+   "file": "roots-hanging-from-the-vault-before-the-webs.glb",
+   "materials": [
+    "hanging-root-curtain"
+   ],
+   "triangles": 7331,
+   "bytes": 362624,
+   "sha256": "f59c4e0b8278b6f74b70869de9f0da0e13ff869a3ce539c8c63eb09e9bbb9ecb"
   },
   {
    "part": "roots.roots-sprawling-over-the-floor-on-the-path",
@@ -490,7 +500,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 338617,
+ "triangles": 370450,
  "dressing": [
   {
    "part": "roots.strands-down-the-left-wall",
@@ -718,6 +728,21 @@
    ]
   },
   {
+   "part": "roots.roots-hanging-from-the-vault-before-the-webs",
+   "name": "Roots hanging from the vault before the webs",
+   "at": "Left wall",
+   "min": [
+    -2.3322,
+    2.5986,
+    -26.4631
+   ],
+   "max": [
+    2.3169,
+    6.5623,
+    -25.2829
+   ]
+  },
+  {
    "part": "roots.pale-mushrooms-at-the-foot-of-the-roots",
    "name": "Pale mushrooms at the foot of the roots",
    "at": "Floor slabs",
@@ -786,7 +811,8 @@
   "paving": 182,
   "roots": {
    "solids": 4,
-   "roots": 353
+   "roots": 353,
+   "trunks": 35
   },
   "wallStrands": {
    "groups": 7,
@@ -930,6 +956,12 @@
    "longestM": 3.743,
    "broughtIn": 18
   },
+  "vaultRoots": {
+   "roots": 70,
+   "notMade": 4,
+   "leastOverFloorM": 2.6,
+   "longestM": 3.866
+  },
   "mushrooms": {
    "mushrooms": 11,
    "groups": 3,
@@ -949,7 +981,7 @@
     0,
     0,
     0,
-    0
+    50
    ],
    "stand": [
     {

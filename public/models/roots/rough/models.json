@@ -141,9 +141,9 @@
    "materials": [
     "hanging-root-curtain"
    ],
-   "triangles": 8360,
-   "bytes": 426132,
-   "sha256": "c95cfa83d210aade9df9e15d3406bb1f17fddd4a52df2d5ba9b65c5f6c21f799"
+   "triangles": 15854,
+   "bytes": 767288,
+   "sha256": "6d3afc67f162ac05fe459c14f5f78759e005e6021e0fc307b0dfcab5fae61fb5"
   },
   {
    "part": "roots.hanging-roots-thick-right-over-the-murals",
@@ -255,6 +255,16 @@
    "triangles": 5539,
    "bytes": 272636,
    "sha256": "6903f334d699cc52ef64f0c5973432dccea37f9ba6fb8b36b5014f2fd785da94"
+  },
+  {
+   "part": "roots.roots-hanging-from-the-vault-before-the-webs",
+   "file": "roots-hanging-from-the-vault-before-the-webs.glb",
+   "materials": [
+    "hanging-root-curtain"
+   ],
+   "triangles": 2986,
+   "bytes": 173980,
+   "sha256": "5970dca97169a33ad8cbe89086858461f77bde0301277bb692b8c3e09846a0a8"
   },
   {
    "part": "roots.roots-sprawling-over-the-floor-on-the-path",
@@ -490,7 +500,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 178404,
+ "triangles": 188884,
  "dressing": [
   {
    "part": "roots.strands-down-the-left-wall",
@@ -718,6 +728,21 @@
    ]
   },
   {
+   "part": "roots.roots-hanging-from-the-vault-before-the-webs",
+   "name": "Roots hanging from the vault before the webs",
+   "at": "Left wall",
+   "min": [
+    -2.3322,
+    2.5987,
+    -26.4596
+   ],
+   "max": [
+    2.3012,
+    6.5616,
+    -25.2829
+   ]
+  },
+  {
    "part": "roots.pale-mushrooms-at-the-foot-of-the-roots",
    "name": "Pale mushrooms at the foot of the roots",
    "at": "Floor slabs",
@@ -786,7 +811,8 @@
   "paving": 182,
   "roots": {
    "solids": 4,
-   "roots": 353
+   "roots": 353,
+   "trunks": 35
   },
   "wallStrands": {
    "groups": 7,
@@ -930,6 +956,12 @@
    "longestM": 3.743,
    "broughtIn": 18
   },
+  "vaultRoots": {
+   "roots": 70,
+   "notMade": 4,
+   "leastOverFloorM": 2.6,
+   "longestM": 3.866
+  },
   "mushrooms": {
    "mushrooms": 11,
    "groups": 3,
@@ -949,7 +981,7 @@
     0,
     0,
     0,
-    0
+    7
    ],
    "stand": [
     {
