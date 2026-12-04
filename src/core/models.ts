@@ -26,6 +26,39 @@ export { PUBLIC_DIR };
 /** The ending of a model's file: binary glTF (kit/06-ASSETS.md, Sizes and formats). */
 export const MODEL_ENDING = '.glb';
 
+/**
+ * The least distance of a light from one place (./draw.ts, GroupLight, `leastM`; the lead's note n2160, Dec 4,
+ * 2026, 12:30 AM MT). three.js has none: its line for such a light lets the light grow without end towards the
+ * flame. So that one line of its chunk `lights_pars_begin` is changed here, once, at the load of this file: a
+ * light whose `decay` is under 0 carries its least distance as the decay's size, and falls with the square of
+ * the distance held from below at it, the fade to its reach read at the true distance; a light whose decay is 0
+ * or more runs three's own line as it stood. A three.js whose chunk has no such line stops the load in words.
+ */
+export const LEAST_DISTANCE_CHUNK = {
+  chunk: 'lights_pars_begin',
+  was: 'light.color *= getDistanceAttenuation( lightDistance, pointLight.distance, pointLight.decay );',
+  now: [
+    'if ( pointLight.decay < 0.0 ) {',
+    '\t\t\tfloat heldDistance = max( lightDistance, - pointLight.decay );',
+    '\t\t\tfloat heldFall = 1.0 / max( heldDistance * heldDistance, 0.01 );',
+    '\t\t\tif ( pointLight.distance > 0.0 ) heldFall *= pow2( saturate( 1.0 - pow4( lightDistance / pointLight.distance ) ) );',
+    '\t\t\tlight.color *= heldFall;',
+    '\t\t} else {',
+    '\t\t\tlight.color *= getDistanceAttenuation( lightDistance, pointLight.distance, pointLight.decay );',
+    '\t\t}',
+  ].join('\n'),
+} as const;
+
+/** The chunk with the least distance in it: the text given, changed in its one line. Throws where the line is not there once. */
+export function withLeastDistance(chunk: string): string {
+  if (chunk.includes(LEAST_DISTANCE_CHUNK.now)) return chunk;
+  const found = chunk.split(LEAST_DISTANCE_CHUNK.was).length - 1;
+  if (found !== 1) throw new Error(`The light chunk of three.js (${LEAST_DISTANCE_CHUNK.chunk}) holds the line of a light from one place ${found} times, not once: the least distance of such a light cannot be carried.`);
+  return chunk.replace(LEAST_DISTANCE_CHUNK.was, LEAST_DISTANCE_CHUNK.now);
+}
+
+(THREE.ShaderChunk as Record<string, string>)[LEAST_DISTANCE_CHUNK.chunk] = withLeastDistance(THREE.ShaderChunk[LEAST_DISTANCE_CHUNK.chunk]);
+
 /** The names of a path: plain, with a slash between, no step up and no address of another place. */
 const PLAIN_PATH = /^[A-Za-z0-9_-][A-Za-z0-9._-]*(\/[A-Za-z0-9_-][A-Za-z0-9._-]*)*$/;
 
@@ -333,6 +366,11 @@ export class ModelsDrawer {
       // Light from one place: it falls off with the square of the distance and ends at its reach.
       const point = new THREE.PointLight(colour(light.colour), light.strength, light.reachM);
       point.position.set(light.at[0], light.at[1], light.at[2]);
+      // A least distance rides to the shader as a decay under 0 (LEAST_DISTANCE_CHUNK, above). None: three's own decay, untouched.
+      if (light.leastM !== undefined && light.leastM !== 0) {
+        if (!(Number.isFinite(light.leastM) && light.leastM > 0)) throw new Error(`The least distance of a light from one place is ${String(light.leastM)}: it is left out, 0, or a length over 0 in metres.`);
+        point.decay = -light.leastM;
+      }
       return point;
     }
     throw new Error(`The drawer of models knows no light of the kind "${String((light as { kind?: unknown }).kind)}".`);

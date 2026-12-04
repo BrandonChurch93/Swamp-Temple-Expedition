@@ -1,7 +1,7 @@
 // The seam to the one state, filled from src/walk/ (./world.ts): the state is made by makeState and stepped by
 // stepState, the inputs of a tick are the walk's TickInputs and no other type, and the things to draw come from
 // the folders' draw.ts files (src/core/draw.ts). Nothing here knows a device or draws a pixel.
-import { turnAboutY, type FolderDrawing, type PlanPoint, type StandInShape, type Vec3 } from '../core/draw.ts';
+import { turnAboutY, type DrawThing, type FolderDrawing, type PlanPoint, type StandInShape, type Vec3 } from '../core/draw.ts';
 import { MAKE_LOOK, type LookFacts, type LookHook } from '../core/look-hook.ts';
 import type { ViewCameras } from '../core/view-camera.ts';
 import type { ColliderPicture } from '../core/standins.ts';
@@ -163,27 +163,99 @@ export function walkSeam(world: World, drawings: readonly FolderDrawing[], optio
     viewCameras: options.viewCameras ?? null,
     picture(state, leave) {
       const moving = movingOf(world, state).flatMap((m) => m.moving.shapes.filter((shape) => shape.solid || shape.touch).map((shape) => asCollider(shape.shape)));
-      const all = drawEach(drawings, state.slots, state.tick, world, units);
-      // A still that sits beside a picture: nothing the hands' folder hands in is drawn, and the picture names it.
-      const ofHands = leave?.hands ? all.filter((e) => handsSlots.includes(e.slot)) : [];
-      const each = leave?.hands ? all.filter((e) => !handsSlots.includes(e.slot)) : all;
+      // A still beside no picture whose view names a place: a walker stands there, in place of the state's own.
+      // His feet are on the floor under the place (the ground's, or one that moves in this state), his eyes at the
+      // config's eye height over it, looking straight ahead, and each folder that knows how (`stand`: the hands') hands in its
+      // part as it is on him. No still is drawn from a place where nobody could stand: that stops it, in words.
+      const stood = leave?.stood;
+      let slots = state.slots;
+      let eyes = state.walker.head;
+      let stoodAt: Vec3 | undefined;
+      if (stood) {
+        const under = floorAt({ floors: [...world.ground.floors, ...movingOf(world, state).flatMap((m) => m.moving.floors)] }, stood.x, stood.z);
+        if (under === null) throw new Error(`No floor lies under the place the still is taken from (x ${stood.x}, z ${stood.z}) at tick ${state.tick}, on the ground or moving in that state: a walker cannot stand there.`);
+        stoodAt = [stood.x, under, stood.z];
+        eyes = { p: [stood.x, under + config.walk.eyeHeightM, stood.z], q: turnAboutY(stood.yawDeg) };
+        slots = { ...state.slots };
+        for (const d of drawings) {
+          if (typeof d.stand !== 'function') continue;
+          const there = d.stand(state.slots[d.slot], world, stood);
+          if (there !== null) slots[d.slot] = there;
+        }
+      }
+      const all = drawEach(drawings, slots, state.tick, world, units);
+      // A still that sits beside a picture: what the hands' folder hands in is not drawn, and the picture names it.
+      // What that folder says is not on the walker (`waiting`: on its post, on its hook, lying) stays, and is named too.
+      const waits = new Set<string>();
+      if (leave?.hands) for (const d of drawings) if (handsSlots.includes(d.slot) && typeof d.waiting === 'function') for (const part of d.waiting(state.slots[d.slot], state.tick, world)) waits.add(part);
+      const stays = (thing: DrawThing): boolean => thing.is !== 'words' && waits.has(thing.part);
+      const ofHands = leave?.hands ? all.filter((e) => handsSlots.includes(e.slot)).map((e) => ({ slot: e.slot, list: e.list.filter((thing) => !stays(thing)) })) : [];
+      const kept = leave?.hands ? all.filter((e) => handsSlots.includes(e.slot)).map((e) => ({ slot: e.slot, list: e.list.filter(stays) })) : [];
+      const each = leave?.hands ? all.map((e) => (handsSlots.includes(e.slot) ? { slot: e.slot, list: e.list.filter(stays) } : e)) : all;
       // The light the walker carries: where the folder that hands one in says its flame is, at this state or, for a
       // still that sits beside a picture, on a walker standing at the camera's place. No folder hands one: no field.
       let carried: Vec3 | null | undefined;
+      let carriedBy: 'state' | 'eyes' | 'stands' | undefined;
+      const standing = leave?.standing;
       for (const d of drawings) {
         if (typeof d.light !== 'function') continue;
-        const at = d.light(state.slots[d.slot], state.tick, world, leave?.standing);
+        // On a walker who stands at a place of his own the light is where his part has it: the lantern that is seen.
+        let at = standing ? null : d.light(slots[d.slot], state.tick, world);
+        if (standing) {
+          const part = state.slots[d.slot];
+          // A place where the ground has a floor, to ask the folder at: under the camera, under the state's walker, or on the path.
+          const asked: [number, number][] = [[standing.x, standing.z], [state.walker.feet[0], state.walker.feet[2]], ...path.flat().map((p): [number, number] => [p[0], p[2]])];
+          const ref = asked.find(([x, z]) => floorAt(world.ground, x, z) !== null);
+          // Is the lantern on the walker? A folder that knows `stand` says so without a name: what is on him turns
+          // with him, and what hangs or lies in the world does not. Turned once round by half, the light of his
+          // part stays where it was only where the lantern is not on him.
+          let onWalker = true;
+          if (ref && typeof d.stand === 'function') {
+            const one = d.stand(part, world, { x: ref[0], z: ref[1], yawDeg: standing.yawDeg });
+            const other = d.stand(part, world, { x: ref[0], z: ref[1], yawDeg: standing.yawDeg + 180 });
+            if (one !== null && other !== null) {
+              const a = d.light(one, state.tick, world);
+              const b = d.light(other, state.tick, world);
+              onWalker = !(a === null || b === null ? a === b : a[0] === b[0] && a[1] === b[1] && a[2] === b[2]);
+            }
+          }
+          if (!onWalker) {
+            // It hangs or lies in the world: the light is at the lantern, where the state has it.
+            at = d.light(part, state.tick, world);
+            carriedBy = 'state';
+          } else if (standing.eyesY === undefined) {
+            // He carries it, and the camera is not his eyes: he stands on the floor at the camera's place in plan,
+            // and the light is where his part has it there: the lantern as the walker's still of the pair shows it.
+            const st = { x: standing.x, z: standing.z, yawDeg: standing.yawDeg };
+            const there = typeof d.stand === 'function' ? d.stand(part, world, st) : null;
+            at = there === null ? d.light(part, state.tick, world, st) : d.light(there, state.tick, world);
+            carriedBy = 'stands';
+          } else if (ref) {
+            // He carries it, and the camera is his eyes: the folder is asked where a floor lies, and the place it
+            // gives is carried over from the eyes of the walker it stood there to the eyes at the camera. The
+            // light keeps one offset from the camera in every such view, whatever lies under it in plan.
+            const on = d.light(part, state.tick, world, { x: ref[0], z: ref[1], yawDeg: standing.yawDeg });
+            const eyesThere = (floorAt(world.ground, ref[0], ref[1]) as number) + config.walk.eyeHeightM;
+            at = on === null ? null : [standing.x + (on[0] - ref[0]), standing.eyesY + (on[1] - eyesThere), standing.z + (on[2] - ref[1])];
+            carriedBy = 'eyes';
+          } else {
+            at = d.light(part, state.tick, world, { x: standing.x, z: standing.z, yawDeg: standing.yawDeg });
+            carriedBy = 'eyes';
+          }
+        }
         if (at !== null && !(Array.isArray(at) && at.length === 3 && at.every((n) => typeof n === 'number' && Number.isFinite(n)))) throw new Error(`The drawing of the slot "${d.slot}" hands over a place of the carried light that is neither three numbers nor null at tick ${state.tick}.`);
         carried = at === null ? null : [at[0], at[1], at[2]];
       }
       return {
         ...(carried === undefined ? {} : { carriedLight: carried }),
-        ...(leave?.hands ? { handsLeftOut: { parts: partsOfSlots(ofHands, handsSlots).sort(), words: ofHands.flatMap((e) => e.list).filter((thing) => thing.is === 'words').length } } : {}),
+        ...(carried === undefined || carriedBy === undefined ? {} : { carriedBy }),
+        ...(leave?.hands ? { handsLeftOut: { parts: partsOfSlots(ofHands, handsSlots).sort(), words: ofHands.flatMap((e) => e.list).filter((thing) => thing.is === 'words').length, waiting: partsOfSlots(kept, handsSlots).sort() } } : {}),
         tick: state.tick,
         things: each.flatMap((e) => e.list),
         rigParts: partsOfSlots(each, options.rigSlots ?? []),
-        // The camera is the walker's eyes: the head of the state, in the world's frame.
-        eyes: state.walker.head,
+        ...(stoodAt === undefined ? {} : { stoodAt }),
+        // The camera is the walker's eyes: the head of the state, in the world's frame; or of the walker who stands at a place of his own.
+        eyes,
         // The rig a session stands its eyes on: the state's, at this tick.
         rig: { p: state.walker.rig.p, q: turnAboutY(state.walker.rig.yawDeg) },
         colliders: [...solids, ...moving],

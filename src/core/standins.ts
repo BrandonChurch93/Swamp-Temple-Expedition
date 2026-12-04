@@ -87,9 +87,28 @@ export interface WorldPicture extends Carried {
   lights?: Lights;
   /**
    * Where the list was made without the walker's hands and tools (a still that sits beside a picture): the parts of the
-   * hands' folder that are not in `things`, and how many of its lines of words.
+   * hands' folder that are not in `things`, and how many of its lines of words; and in `waiting` the parts of
+   * that folder that are in `things`, since they are not on the walker: they wait or lie in the world.
    */
-  handsLeftOut?: { parts: readonly string[]; words: number };
+  handsLeftOut?: { parts: readonly string[]; words: number; waiting: readonly string[] };
+  /**
+   * Only in a picture asked with `leave.standing` (a still that sits beside a picture) and holding a carried
+   * light: how its place was found. `state`: the lantern is not on the walker (it hangs or lies in the world),
+   * and the light is at the lantern where the state has it (kit/04-LOOK.md: "it lights from where it is").
+   * `eyes`: he carries it, and the camera is taken as his eyes: the light is where the hands' folder has it for
+   * a walker whose eyes are at the camera (the lead's note n2190, Dec 4, 2026, 12:56 AM MT, points 1 and 2).
+   * `stands`: he carries it, and the camera is not his eyes (a view whose camera is low, one of a pair with a
+   * walker's still): the light is where the hands' folder has it on a walker who stands on the floor at the
+   * camera's place in plan, facing as it looks, the place the walker's still of the pair has it (the lead's note
+   * n2205, Dec 4, 2026, 1:08 AM MT, point 4).
+   */
+  carriedBy?: 'state' | 'eyes' | 'stands';
+  /**
+   * Only in a picture that was asked for a walker who stands at a place of his own (a still beside no picture
+   * whose view names a place): where his feet are, on the floor under that place. `eyes` are then his, at the
+   * config's eye height over it, looking straight ahead, and the hands' things and the carried light are his too.
+   */
+  stoodAt?: Vec3;
 }
 
 // The colours of the diagnostic views. They are marks, no setting of the world and no part of the look:
