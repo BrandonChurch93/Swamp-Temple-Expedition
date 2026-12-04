@@ -43,6 +43,10 @@ T = D['trunks']; Cr = D['crowns']; Ms = D['moss']; r = rng_for('trunks')
 # Leaves: two fine fields over the whole picture. The first frays every mass's edge, the second opens gaps of sky in it.
 LEAF = [field(f'leaf:{k}', ca, cu) for k, (ca, cu) in enumerate(Cr['leafCells'])]
 def cols_of(x0, n): return (x0 + np.arange(n)) % W
+def wander(rs, cells):
+    """A soft wandering line up the picture, about 0: one value a cell of the rise, eased between them. No trunk is ruled straight."""
+    v = rs.normal(size=cells + 2); x = UP / TOP * cells; i = np.clip(x.astype(int), 0, cells); f = x - i; f = f * f * (3 - 2 * f)
+    return v[i] * (1 - f) + v[i + 1] * f
 # Where the sky shows through: wide openings (the third field) with torn edges (the second), by the share Cr['gapWide01'].
 GAPS = Cr['gapWide01'] * LEAF[2] + (1 - Cr['gapWide01']) * LEAF[1]
 trunks = []
@@ -65,12 +69,15 @@ for t in sorted(trunks, key=lambda t: -t['d']):  # the farthest first
     # Its half width at each row: the foot flares at the water as the look's far trunks do, the top is narrower.
     g = np.clip(UP / max(1e-9, flare_up), 0, 1); wide = half * (1 + (far['flare'] - 1) * (1 - g) ** 2) * (1 - (1 - far['topShare01']) * np.clip(UP / max(1e-9, top_up), 0, 1))
     mid = (t['lean'] * UP + t['bow'] * UP * UP) * px_per_rad  # where its middle stands at each row, from its foot: it leans and bows
+    # Take 3: its line wanders a little as it rises and its girth swells and narrows, so that no edge is a ruled line (T['wanderM'], T['girthWander01']).
+    rw = rng_for(f"wander:{t['k']:.3f}"); mid = mid + wander(rw, T['wanderCells']) * (T['wanderM'] / t['d'] * px_per_rad) * np.clip(UP / max(1e-9, flare_up), 0, 1)
+    wide = wide * (1 + T['girthWander01'] * wander(rw, T['wanderCells']))
     fork_up = top_up * t['fork'] if t['fork'] else None
     part = (t['apart'] * np.clip(UP - fork_up, 0, None) * px_per_rad) if t['fork'] else None  # how far each limb stands from the middle above the fork
     reach = int(math.ceil(half * far['flare'] + (abs(t['lean']) * TOP + abs(t['bow']) * TOP * TOP + (t['apart'] * TOP if t['fork'] else 0)) * px_per_rad + 3)); xs = np.arange(-reach, reach + 1)
     if t['fork']:
         # Above its fork it is two limbs, each thinner, that part as they rise.
-        limb = np.where(UP > fork_up, T['limbOfTrunk'], 1.0) * wide
+        limb = (1 - (1 - T['limbOfTrunk']) * smooth(fork_up, fork_up + T['forkBlendOfHeight'] * top_up, UP)) * wide  # take 3: the limbs thin over a stretch, with no step in girth at the fork
         block = c * np.maximum(smooth(0, T['edgePx'], limb[:, None] - np.abs(xs[None, :] - (mid + part)[:, None]) + T['edgePx'] / 2), smooth(0, T['edgePx'], limb[:, None] - np.abs(xs[None, :] - (mid - part)[:, None]) + T['edgePx'] / 2))
     else: block = c * smooth(0, T['edgePx'], wide[:, None] - np.abs(xs[None, :] - mid[:, None]) + T['edgePx'] / 2)
     block *= (1 - smooth(top_up * 0.95, top_up * 1.05, UP))[:, None] * (T['footFade01'] + (1 - T['footFade01']) * smooth(0, flare_up, UP))[:, None]
@@ -104,6 +111,8 @@ clumps = clumps / share
 roof = R['cover01'] * smooth(R['fromUp01'], R['fullUp01'], UP[:, None] + (clumps - 0.5) * R['ragged'] + (LEAF[0] - 0.5) * R['fray']) * (R['thin01'] + (1 - R['thin01']) * smooth(R['holes'][0], R['holes'][1], clumps))
 # Broken leaf masses with gaps of sky (the lead's note n2100, point 5): the leaves' second field opens the roof too.
 roof *= R['gapThin01'] + (1 - R['gapThin01']) * smooth(R['gaps'][0], R['gaps'][1], GAPS)
+# Take 3: the mass itself is broken into leaves by the finest field, so that it reads as foliage and not as soft blots.
+roof *= R['leafThin01'] + (1 - R['leafThin01']) * smooth(R['leaf'][0], R['leaf'][1], LEAF[0])
 cover[:, :] = 1 - (1 - cover) * (1 - roof)
 
 # One channel (look_builder, Dec 3, 2026, 8:58 PM MT): the value is how much of the sky the far shape covers, 0 none, 255 whole;

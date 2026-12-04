@@ -156,6 +156,8 @@
   ]
  },
  "deck": {
+  "endMaterial": "broken-plank-wood",
+  "endMaterialNote": "The surface of the deck's break faces and cut ends (the lead's note n2100 of Dec 3, 2026, point 3): both end faces of every board and beam, the torn tops of the posts and their fibres. The tops, undersides and long sides keep dock-and-boardwalk-wood. A working name of the build: the kit's list of materials has none for it; the look dresses it by this name. Without the key the ends wear the planks' own surface, as before.",
   "plankWidthM": [
    0.2,
    0.3
@@ -1114,6 +1116,10 @@
   ]
  },
  "maps": {
+  "sameSheets": {
+   "broken-plank-wood": "dock-and-boardwalk-wood"
+  },
+  "sameSheetsNote": "A surface that wears the sheets of another: its row in models.json names the same files (and says whose they are, sheetsOf), so that no picture is made twice. The look tells the two apart by their names.",
   "note": "One height map and its normal map for each surface kind that carries relief, by the material's name (look_builder's ask of Dec 3: per kind, no atlas, linear; 2048 for trunks and deck, 1024 for vines). tileM is what one tile covers on the mesh, about, along u and v; reliefM the depth the height spans. Where the bake is given sheets made out of generated pictures (--sheets), those stand in for the maps by rule of the same material.",
   "swamp-trunk-bark": {
    "kind": "bark",

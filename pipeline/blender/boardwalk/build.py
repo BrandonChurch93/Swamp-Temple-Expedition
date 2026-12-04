@@ -57,6 +57,14 @@ class Shape:
 PARTS = {}  # part id -> material name -> Shape
 NODES = {}  # part id of a node of a file ('<part>#<piece>@<node>') -> its name, its pivot, where it rests and how it moves
 def shape(part, material): return PARTS.setdefault(part, {}).setdefault(material, Shape())
+ENDS = {}  # by a shape of the deck's wood: the shape of the same part that wears the surface of its break faces and cut ends
+def planks(part):
+    """The wood of the deck for one part. Where the deck names a surface for break faces and cut ends (deck.endMaterial), the part has a second shape for them:
+    the ends of its boards and beams and the torn tops of its posts go there, so that the look can dress the bare wood apart from the weathered face."""
+    sh = shape(part, 'dock-and-boardwalk-wood'); name = SH['deck'].get('endMaterial')
+    if name and name != 'dock-and-boardwalk-wood': ENDS[id(sh)] = shape(part, name)
+    return sh
+def ends_of(sh): return ENDS.get(id(sh))
 
 def mask(p, normal, extra_moss=0.0, skin=None, hollow=0.0):
     """Vertex colour (look_builder's masks): red where moss gathers (up-facing, north side, low), green where wet gathers (the water line); the third number is how deep in a hollow (0: open), written to the file as blue = 1 - it."""
@@ -132,10 +140,10 @@ def tube(sh, pts, radii, segs=8, tile=1.0, broken_end=0.0, rng=None, moss=0.0, g
         if len(rings[k + 1]) > 2 and heart.get('wallOfSkin') and rings[k + 1][2] > heart['mouthBackOfRadius']: torn = False
         (end_sh if torn else sh).grid(P[k:k + 2], UV[k:k + 2], C[k:k + 2], inner)
 
-def box(sh, f, nu=8, nv=2, nw=1, tile=1.0, size=(1, 1, 1), moss=0.0, dry_top=0.0, face_moss=1.0, top_skin=None):
+def box(sh, f, nu=8, nv=2, nw=1, tile=1.0, size=(1, 1, 1), moss=0.0, dry_top=0.0, face_moss=1.0, top_skin=None, end_sh=None):
     """A bent box: f(u, v, w) gives the point for u, v, w in 0..1 (length, width, thickness). Six sides, hard edges between them."""
     inside = f(0.5, 0.5, 0.5)
-    def side(g, na, nb, sa, sb, dry=0.0, fm=1.0, top=None):
+    def side(g, na, nb, sa, sb, dry=0.0, fm=1.0, top=None, to=None):
         P = [[g(a / na, b / nb) for b in range(nb + 1)] for a in range(na + 1)]
         UV = [[(a / na * sa / tile, b / nb * sb / tile) for b in range(nb + 1)] for a in range(na + 1)]
         C = []
@@ -155,11 +163,12 @@ def box(sh, f, nu=8, nv=2, nw=1, tile=1.0, size=(1, 1, 1), moss=0.0, dry_top=0.0
                 # The face of a board sheds the wet and holds less moss; both stay in the seams and at the ends (dry: how much of the wet the face sheds; fm: the share of the moss it keeps).
                 row.append((m[0] * fm, m[1] * (1 - dry), m[2]) if 0 < a < na and 0 < b < nb else m)
             C.append(row)
-        sh.grid(P, UV, C, inside)
+        (sh if to is None else to).grid(P, UV, C, inside)
     L, W, T = size
     side(lambda a, b: f(a, b, 1), nu, nv, L, W, dry_top, face_moss, top_skin); side(lambda a, b: f(a, b, 0), nu, nv, L, W)
     side(lambda a, b: f(a, 0, b), nu, nw, L, T); side(lambda a, b: f(a, 1, b), nu, nw, L, T)
-    side(lambda a, b: f(0, a, b), nv, nw, W, T); side(lambda a, b: f(1, a, b), nv, nw, W, T)
+    # The two ends of the length: on a surface of their own where one is given (end_sh).
+    side(lambda a, b: f(0, a, b), nv, nw, W, T, to=end_sh); side(lambda a, b: f(1, a, b), nv, nw, W, T, to=end_sh)
 
 def frame_of(s):
     """The axes of a solid of the layout: its centre, its own x and z seen from above, turned about +y."""
@@ -181,10 +190,10 @@ def plank(sh, c, ax, az, length, width, thick, rng, ragged=0.012, sag=0.0, tilt=
         if w == 1: y += 0.003 * (2 * v - 1) ** 2 + 0.0025 * nz(k + x * 2.5, z * 70, 0) + 0.004 * nz(k + x * 0.8, z * 6, 3)
         else: y -= thick * (1 + 0.15 * nz(k + x, z * 5, 7))
         return tuple(c + ax * x + az * (z * (1 + 0.04 * nz(k, x * 1.5, 1)) + 0.006 * nz(k + 3, x * 2, 0)) + up * y)
-    box(sh, f, nu=nu, nv=nv, nw=1, tile=SH['trunk']['uvTileM'] / 2, size=(length, width, thick), dry_top=SH['deck']['dryFace'], face_moss=SH['deck']['mossFace'], top_skin=top_skin)
+    box(sh, f, nu=nu, nv=nv, nw=1, tile=SH['trunk']['uvTileM'] / 2, size=(length, width, thick), dry_top=SH['deck']['dryFace'], face_moss=SH['deck']['mossFace'], top_skin=top_skin, end_sh=ends_of(sh))
 
 def deck(s, part, rng, break_at=None):
-    D = SH['deck']; sh = shape(part, 'dock-and-boardwalk-wood')
+    D = SH['deck']; sh = planks(part)
     c, ax, az = frame_of(s); w, _, length = s['size']
     top = Vector((c.x, DECK_Y, c.z)); rb = rng_for(s['name'] + ':ends')
     z = -length / 2
@@ -231,8 +240,8 @@ def deck(s, part, rng, break_at=None):
             lean = Vector((rng.uniform(-0.03, 0.03), 0, rng.uniform(-0.03, 0.03)))
             n = 14
             pts = [Vector((foot.x, y0 + (y1 - y0) * i / n, foot.z)) + lean * ((y0 + (y1 - y0) * i / n) - y0) + Vector((0.012 * nz(foot.x, i * 0.4, foot.z), 0, 0.012 * nz(foot.z, i * 0.4, foot.x))) for i in range(n + 1)]
-            tube(sh, pts, [r0 * (1.08 - 0.12 * i / n) * (1 + 0.05 * nz(foot.x * 3, i * 0.7, 2)) for i in range(n + 1)], segs=10, tile=0.5, broken_end=D['postTornM'] if rise > 0.2 else 0.008, grain_along=True)
-            if rise > 0.2: splinters(sh, pts[-1], (pts[-1] - pts[-2]).normalized(), r0 * 0.96, f"{s['name']}:post:{zq:.3f}:{sx}", of=D['postSplinters'])
+            tube(sh, pts, [r0 * (1.08 - 0.12 * i / n) * (1 + 0.05 * nz(foot.x * 3, i * 0.7, 2)) for i in range(n + 1)], segs=10, tile=0.5, broken_end=D['postTornM'] if rise > 0.2 else 0.008, grain_along=True, end_sh=ends_of(sh))
+            if rise > 0.2: splinters(ends_of(sh) or sh, pts[-1], (pts[-1] - pts[-2]).normalized(), r0 * 0.96, f"{s['name']}:post:{zq:.3f}:{sx}", of=D['postSplinters'])
 
 def trunk(s, part, rng):
     T = SH['trunk']; sh = shape(part, 'swamp-trunk-bark')
@@ -828,7 +837,7 @@ def reeds(part, trees, door):
 
 def torn_planks(part, door, rng):
     """At the break: boards that stand on end beside it, and boards that float (the outline asks for both; world/layout.json, the note of the loose plank)."""
-    Tp = SH['tornPlanks']; sh = shape(part, 'dock-and-boardwalk-wood'); D = SH['deck']; d = Vector(door)
+    Tp = SH['tornPlanks']; sh = planks(part); D = SH['deck']; d = Vector(door)
     for x, z in Tp['standing']:
         lean = Vector((rng.uniform(-0.12, 0.12), 1, rng.uniform(-0.1, 0.1))).normalized(); across = Vector((1, 0, 0)); thick = lean.cross(across).normalized()
         hgt = rng.uniform(*Tp['standM']); foot = Vector((d.x + x, DECK_Y - 0.5, d.z + z))
@@ -880,16 +889,16 @@ def branch(s, part, rng):
         tube(sh, tw, [rt * (1 - 0.1 * q) for q in range(5)], segs=7, tile=0.5, broken_end=rt * Br['tornOfRadius'], end_sh=wood, lump=Br['lump'], skin=Br['skin'], core=Br['endCore'], shut=Br['endShut'])
 
 def standing_plank(s, part, rng):
-    sh = shape(part, 'dock-and-boardwalk-wood'); c, ax, az = frame_of(s); w, hgt, th = s['size']
+    sh = planks(part); c, ax, az = frame_of(s); w, hgt, th = s['size']
     lean = Vector((0.07, 1, -0.05)).normalized(); across = ax; thick = lean.cross(across).normalized()
     plank(sh, c + thick * (th / 2), lean, across, hgt, w, th, rng, ragged=0.03, ends=(0, -0.02), up=thick, jag=(0, SH['deck']['standingTornM']), nv=5)
 
 def snapped_post(s, part, rng):
-    sh = shape(part, 'dock-and-boardwalk-wood'); c = Vector(s['centre']); r = s['size'][0] / 2; hgt = s['size'][1]; n = 12
+    sh = planks(part); c = Vector(s['centre']); r = s['size'][0] / 2; hgt = s['size'][1]; n = 12
     for off in (Vector((0, 0, 0)), Vector((1.35, 0, 0.05))):
         pts = [c + off + Vector((0.02 * nz(i * 0.4, off.x, 0), -hgt / 2 - 0.3 + (hgt + 0.3 + (0.25 if off.x else 0)) * i / n, 0.03 * i / n)) for i in range(n + 1)]
-        tube(sh, pts, [r * (1.1 - 0.1 * i / n) for i in range(n + 1)], segs=10, tile=0.5, broken_end=SH['deck']['postTornM'], grain_along=True)
-        splinters(sh, pts[-1], (pts[-1] - pts[-2]).normalized(), r, f"{s['name']}:top:{off.x}", of=SH['deck']['postSplinters'])
+        tube(sh, pts, [r * (1.1 - 0.1 * i / n) for i in range(n + 1)], segs=10, tile=0.5, broken_end=SH['deck']['postTornM'], grain_along=True, end_sh=ends_of(sh))
+        splinters(ends_of(sh) or sh, pts[-1], (pts[-1] - pts[-2]).normalized(), r, f"{s['name']}:top:{off.x}", of=SH['deck']['postSplinters'])
 
 def bed(s, part, trees):
     sh = shape(part, 'silt-floor'); c = Vector(s['centre']); sx, _, sz = s['size']; cell = SH['bed']['cellM']
@@ -1061,6 +1070,9 @@ def maps(out):
         table[name] = {**files, 'sizePx': n, 'tileM': M['tileM'], 'reliefM': M['reliefM'], 'bytes': {k: os.path.getsize(os.path.join(out, f)) for k, f in files.items()},
                        'reads': 'linear, 8 bits a channel; the normal map has +y up in the map (the green of OpenGL), in the tangent frame of the mesh; the height is 0 at the deepest and 1 at the highest, reliefM metres between; row 0 of the file is v = 1; each map tiles; made by rule and by the seed, not sculpted by a hand'}
         print('MAP', name, table[name]['bytes'])
+    # A surface that wears another's sheets (maps.sameSheets): its row names the same files, so that no picture is made twice and the look dresses the two apart by their names.
+    for name, of in SH['maps'].get('sameSheets', {}).items():
+        if name in worn and name not in table and of in table: table[name] = dict(table[of], sheetsOf=of); print('SHEET', name, 'wears the sheets of', of)
     return table
 
 GAPS = None
@@ -1142,7 +1154,8 @@ def render(mats, png, view):
     for name, m in mats.items():
         m.use_nodes = True; bsdf = m.node_tree.nodes.get('Principled BSDF'); cc = Rr['colours'].get(name, [0.4, 0.4, 0.4])
         bsdf.inputs['Base Color'].default_value = (cc[0], cc[1], cc[2], 1); bsdf.inputs['Roughness'].default_value = 0.85
-        colour = os.path.join(flag('out') or '', f'{name}.colour.png')
+        name_ = SH['maps'].get('sameSheets', {}).get(name, name)  # a surface that wears another's sheets wears them in the working look too
+        colour = os.path.join(flag('out') or '', f'{name_}.colour.png')
         if os.path.exists(colour):
             # Where a colour sheet lies beside the models the working look wears it, cut by its alpha where it is a card.
             cimg = bpy.data.images.load(colour); ctex = m.node_tree.nodes.new('ShaderNodeTexImage'); ctex.image = cimg
@@ -1158,7 +1171,7 @@ def render(mats, png, view):
                 deep = nt.nodes.new('ShaderNodeMath'); deep.operation = 'MULTIPLY_ADD'; deep.inputs[1].default_value = Lk['hollowDarken01']; deep.inputs[2].default_value = 1 - Lk['hollowDarken01']; nt.links.new(sep.outputs['Blue'], deep.inputs[0])
                 dark = nt.nodes.new('ShaderNodeVectorMath'); dark.operation = 'SCALE'; nt.links.new(mix.outputs['Color'], dark.inputs[0]); nt.links.new(deep.outputs[0], dark.inputs['Scale'])
                 nt.links.new(dark.outputs['Vector'], bsdf.inputs['Base Color'])
-        relief = os.path.join(flag('out') or '', f'{name}.normal.png')
+        relief = os.path.join(flag('out') or '', f'{name_}.normal.png')
         if os.path.exists(relief):
             # The shapes carry their own relief maps in this look, nothing else.
             img = bpy.data.images.load(relief); img.colorspace_settings.name = 'Non-Color'

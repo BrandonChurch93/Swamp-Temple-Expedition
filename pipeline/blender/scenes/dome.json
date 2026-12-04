@@ -34,7 +34,11 @@
   "limbOfTrunk": 0.7,
   "groupShare": 0.45,
   "groupPx": 60,
-  "groupDeep": 0.08
+  "groupDeep": 0.08,
+  "wanderM": 0.5,
+  "wanderCells": 7,
+  "girthWander01": 0.16,
+  "forkBlendOfHeight": 0.25
  },
  "crowns": {
   "radiusM": [
@@ -89,17 +93,17 @@
    [
     24,
     6,
-    0.5
+    0.3
    ],
    [
     60,
     14,
-    0.3
+    0.35
    ],
    [
     150,
     36,
-    0.2
+    0.35
    ]
   ],
   "fray": 0.08,
@@ -107,7 +111,12 @@
    0.38,
    0.48
   ],
-  "gapThin01": 0.3
+  "gapThin01": 0.3,
+  "leafThin01": 0.62,
+  "leaf": [
+   0.3,
+   0.7
+  ]
  },
  "moss": {
   "strands": [
@@ -127,5 +136,6 @@
   "coverOfTrunk": 0.8,
   "swayPx": 1.5
  },
- "take2Note": "The second take (the lead's note n2100, Dec 3, 2026, 9:48 PM MT, point 5: the first take's trunks stood too straight and too even, like posts with flared feet, and its canopy was round cloud puffs). trunks: girthSpread (each girth times e to a number between the two), leanRadPerUp and bowRadPerUp2 (how far each leans and bows, drawn round nothing), heightShare (each its own height as a share of the look's), forkShare, forkAt, forkApartRadPerUp and limbOfTrunk (how many fork, how high up the trunk, how fast the two limbs part and how thick each is beside the trunk), groupShare, groupPx and groupDeep (how many stand by one made before, how near across and in distance). crowns: leafCells (the cells of the three leaf fields, across and up: the first frays edges, the second and third open the gaps, the third wide and the second torn, mixed by gapWide01), fray (how far the first field frays a mass's edge, as a share of its lobe), gaps and thin01 (between which values of the second field the sky shows through, and how much cover is left there). moss: strands under each lobe, their length and width in metres at the trunk's distance, minPx (no strand thinner), fade (how it thins to its lower end), coverOfTrunk and swayPx. roof: fray, gaps and gapThin01 as for the crowns. All working numbers of the script, set by eye, the build's starting numbers."
+ "take2Note": "The second take (the lead's note n2100, Dec 3, 2026, 9:48 PM MT, point 5: the first take's trunks stood too straight and too even, like posts with flared feet, and its canopy was round cloud puffs). trunks: girthSpread (each girth times e to a number between the two), leanRadPerUp and bowRadPerUp2 (how far each leans and bows, drawn round nothing), heightShare (each its own height as a share of the look's), forkShare, forkAt, forkApartRadPerUp and limbOfTrunk (how many fork, how high up the trunk, how fast the two limbs part and how thick each is beside the trunk), groupShare, groupPx and groupDeep (how many stand by one made before, how near across and in distance). crowns: leafCells (the cells of the three leaf fields, across and up: the first frays edges, the second and third open the gaps, the third wide and the second torn, mixed by gapWide01), fray (how far the first field frays a mass's edge, as a share of its lobe), gaps and thin01 (between which values of the second field the sky shows through, and how much cover is left there). moss: strands under each lobe, their length and width in metres at the trunk's distance, minPx (no strand thinner), fade (how it thins to its lower end), coverOfTrunk and swayPx. roof: fray, gaps and gapThin01 as for the crowns. All working numbers of the script, set by eye, the build's starting numbers.",
+ "take3Note": "The third take (my own reading of take 2's middle part, Dec 3, 2026: the trunks still stood like posts, with a step in girth where one forked, and the roof read as soft blots). trunks.wanderM, wanderCells, girthWander01: how far a trunk's line strays from its lean as it rises (metres at its own distance), over how many stretches, and by what share its girth swells and narrows. trunks.forkBlendOfHeight: the share of the trunk's height over which the limbs thin above the fork. roof.leaf, roof.leafThin01: the finest leaf field breaks the roof's mass into leaves, down to this share of its cover. roof.clumps: more of the weight on the finer clumps. Each is the build's starting number."
 }
