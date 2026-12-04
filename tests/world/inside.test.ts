@@ -10,7 +10,7 @@ import { describe, expect, it } from 'vitest';
 import { readRawConfig } from '../../src/core/config-facts.ts';
 import type { SampleContext } from '../../src/core/renderer.ts';
 import { areaAt, areasOf, makeLook } from '../../src/world/index.ts';
-import { InsideLook, shaftsOf } from '../../src/world/inside.ts';
+import { InsideLook, cutOf, shaftsOf } from '../../src/world/inside.ts';
 import { readLook } from '../../src/world/look.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -26,6 +26,29 @@ const n = look.inside;
 // What the layout holds, counted here apart from the code under test.
 const fires = layout.areas.filter((a) => typeof a.fog_end_m !== 'number').flatMap((a) => (a.fires ?? []).filter((f) => f.state === n.shaftState).map((f) => ({ area: String(a.id), fire: f, solids: a.solids ?? [] })));
 const length = (v: readonly number[]) => Math.hypot(v[0], v[1], v[2]);
+// The opening a fire's place lies in, and the face of it the light leaves by, found here apart from the code under test.
+const openingOf = (f: (typeof fires)[number], along: readonly number[]) => {
+  const holds = f.solids.find((s) => s.kind === n.openingKind && s.centre && s.size && s.centre.every((c, k) => Math.abs(f.fire.p[k] - c) <= s.size![k] / 2));
+  if (!holds) return null;
+  const centre = holds.centre!;
+  const size = holds.size!;
+  const out = size.indexOf(Math.min(...size));
+  const sides = [0, 1, 2].filter((k) => k !== out);
+  return { centre, size, out, sides, face: centre[out] + (along[out] > 0 ? 1 : -1) * size[out] / 2 };
+};
+// The widest angle between a cone's axis and the corners of its opening on that face.
+const cornersWithin = (from: readonly number[], along: readonly number[], o: NonNullable<ReturnType<typeof openingOf>>) => {
+  let widest = 0;
+  for (const a of [-1, 1]) for (const b of [-1, 1]) {
+    const corner = [0, 0, 0];
+    corner[o.out] = o.face;
+    corner[o.sides[0]] = o.centre[o.sides[0]] + a * o.size[o.sides[0]] / 2;
+    corner[o.sides[1]] = o.centre[o.sides[1]] + b * o.size[o.sides[1]] / 2;
+    const to = [corner[0] - from[0], corner[1] - from[1], corner[2] - from[2]];
+    widest = Math.max(widest, Math.acos((to[0] * along[0] + to[1] * along[1] + to[2] * along[2]) / length(to)));
+  }
+  return widest;
+};
 
 describe('the shafts of daylight of the inside', () => {
   it('reads one for each entry of an inside area\'s fires in the look file\'s state, at the layout\'s place, and none of the outside', () => {
@@ -100,7 +123,16 @@ describe('the lights of the inside', () => {
       expect(length([s.through[0] - from[0], s.through[1] - from[1], s.through[2] - from[2]])).toBeCloseTo(s.fromM, 6);
       const axis = [to[0] - from[0], to[1] - from[1], to[2] - from[2]];
       for (const k of [0, 1, 2]) expect(axis[k] / length(axis)).toBeCloseTo(s.along[k], 6);
-      expect(Math.tan(cone.angle) * s.fromM).toBeCloseTo(s.halfWidthM, 6);
+      const opening = openingOf(fires[i], s.along);
+      if (opening) {
+        // Cut by its opening: the whole opening lies inside the cone's full middle, the round soft rim outside it.
+        expect(cornersWithin(from, s.along, opening)).toBeLessThan(cone.angle * (1 - cone.penumbra));
+        expect(cone.angle).toBeLessThan(Math.PI / 2);
+        expect(cone.map).not.toBeNull();
+      } else {
+        expect(Math.tan(cone.angle) * s.fromM).toBeCloseTo(s.halfWidthM, 6);
+        expect(cone.map).toBeNull();
+      }
       expect(cone.penumbra).toBe(n.shaftSoft01);
       expect(cone.decay).toBe(0);
       expect(cone.distance).toBe(0);
@@ -122,10 +154,12 @@ describe('the lights of the inside', () => {
       expect(n.shaftFromMByFire[name]).toBeLessThan(n.shaftFromM);
     }
     const inside = new InsideLook({ look, layout, openings });
-    const wide = (name: string) => Math.tan(inside.cones[inside.shafts.findIndex((s) => s.name === name)].angle);
-    for (const s of inside.shafts) {
-      // As wide as the opening where it passes it, whatever the length; a length's width below that grows by the length's own slope.
-      expect(wide(s.name)).toBeCloseTo(s.halfWidthM / (n.shaftFromMByFire[s.name] ?? n.shaftFromM), 9);
+    for (const [i, s] of inside.shafts.entries()) {
+      // The light starts its own length behind the middle of the opening, whatever the length; what passes the
+      // opening then parts by the length's own slope: the opening's half width over the length.
+      const from = inside.cones[i].position.toArray();
+      expect(length([s.through[0] - from[0], s.through[1] - from[1], s.through[2] - from[2]])).toBeCloseTo(n.shaftFromMByFire[s.name] ?? n.shaftFromM, 6);
+      if (!openingOf(fires[i], s.along)) expect(Math.tan(inside.cones[i].angle)).toBeCloseTo(s.halfWidthM / s.fromM, 9);
     }
     // The same hole with the common length in the place of its own is the narrow beam again; with its own, wider.
     const plain = new InsideLook({ look: { ...look, inside: { ...n, shaftFromMByFire: {} } }, layout, openings });
@@ -144,6 +178,94 @@ describe('the lights of the inside', () => {
     // A name the layout does not carry, and a light that starts in or before its opening, are loud failures.
     expect(() => shaftsOf(layout, { ...n, shaftFromMByFire: { ...n.shaftFromMByFire, 'a hole nobody cut': 2 } })).toThrow(/a hole nobody cut/);
     expect(() => shaftsOf(layout, { ...n, shaftFromMByFire: { [named[0]]: 0 } })).toThrow(/starts 0 m behind/);
+  });
+
+  it('cuts a shaft by the edges of its own opening, on the face the light leaves by: inside the opening the light passes whole, outside it none, with a soft edge between, and a shaft in no opening stays a round cone (kit/addenda/014, rule 1; the lead\'s note n2350, point 4)', () => {
+    const inside = new InsideLook({ look, layout, openings });
+    let cutOnes = 0;
+    const shapes = new Set<string>();
+    for (const [i, s] of inside.shafts.entries()) {
+      const cone = inside.cones[i];
+      const opening = openingOf(fires[i], s.along);
+      const cut = cutOf(s, n.shaftEdgeSoftM, n.shaftSoft01, n.shaftCutCells);
+      if (!opening) {
+        expect(cut).toBeNull();
+        continue;
+      }
+      cutOnes += 1;
+      expect(cut).not.toBeNull();
+      expect(cut!.cells).toBe(n.shaftCutCells);
+      expect(cut!.share.length).toBe(n.shaftCutCells * n.shaftCutCells);
+      expect(cone.angle).toBe(cut!.angle);
+      // The cone's sheet is that cut: grey, plain numbers, smooth between its cells.
+      const sheet = cone.map as THREE.DataTexture;
+      expect(sheet.image.width).toBe(cut!.cells);
+      expect(sheet.image.height).toBe(cut!.cells);
+      expect(sheet.colorSpace).toBe(THREE.NoColorSpace);
+      expect(sheet.magFilter).toBe(THREE.LinearFilter);
+      expect(sheet.minFilter).toBe(THREE.LinearFilter);
+      const bytes = sheet.image.data as Uint8Array;
+      for (const at of [0, cut!.share.length >> 1, cut!.share.length - 1, (cut!.cells >> 1) * cut!.cells + (cut!.cells >> 1)]) {
+        expect([bytes[at * 4], bytes[at * 4 + 1], bytes[at * 4 + 2], bytes[at * 4 + 3]]).toEqual([cut!.share[at], cut!.share[at], cut!.share[at], 255]);
+      }
+      // The drawer lays a spot light's sheet through the light's own camera: at the light, looking at its target,
+      // twice the cone's angle high and as wide. Each cell's ray, found with such a camera here, meets the face's plane.
+      const camera = new THREE.PerspectiveCamera(THREE.MathUtils.radToDeg(2 * cone.angle), 1, 0.5, 500);
+      camera.position.copy(cone.position);
+      camera.lookAt(cone.target.position);
+      camera.updateMatrixWorld();
+      camera.updateProjectionMatrix();
+      const from = cone.position.toArray();
+      let whole = 0;
+      let none = 0;
+      let between = 0;
+      const wholeAcross = [new Set<number>(), new Set<number>()];
+      for (let j = 0; j < cut!.cells; j += 1) {
+        for (let k = 0; k < cut!.cells; k += 1) {
+          const point = new THREE.Vector3((k + 0.5) / cut!.cells * 2 - 1, (j + 0.5) / cut!.cells * 2 - 1, 0).unproject(camera).toArray();
+          const ray = [point[0] - from[0], point[1] - from[1], point[2] - from[2]];
+          const reach = (opening.face - from[opening.out]) / ray[opening.out];
+          const inA = opening.size[opening.sides[0]] / 2 - Math.abs(from[opening.sides[0]] + ray[opening.sides[0]] * reach - opening.centre[opening.sides[0]]);
+          const inB = opening.size[opening.sides[1]] / 2 - Math.abs(from[opening.sides[1]] + ray[opening.sides[1]] * reach - opening.centre[opening.sides[1]]);
+          const deep = reach > 0 ? Math.min(inA, inB) : -Infinity;
+          const share = cut!.share[j * cut!.cells + k];
+          const slack = 1e-6;
+          if (deep > n.shaftEdgeSoftM / 2 + slack) {
+            expect(share).toBe(255);
+            whole += 1;
+            wholeAcross[0].add(k);
+            wholeAcross[1].add(j);
+          } else if (deep < -n.shaftEdgeSoftM / 2 - slack) {
+            expect(share).toBe(0);
+            none += 1;
+          } else if (Math.abs(deep) > slack) {
+            between += 1;
+            // Across the edge the light fades: more than half inside the opening's edge, less than half outside it.
+            if (deep > 0.05 * n.shaftEdgeSoftM) expect(share).toBeGreaterThan(127);
+            if (deep < -0.05 * n.shaftEdgeSoftM) expect(share).toBeLessThan(128);
+          }
+        }
+      }
+      expect(whole).toBeGreaterThan(0);
+      expect(none).toBeGreaterThan(whole);
+      expect(between).toBeGreaterThan(0);
+      shapes.add(`${wholeAcross[0].size} by ${wholeAcross[1].size}`);
+      // The light that passes the middle of that face passes whole.
+      const middle = [0, 0, 0];
+      middle[opening.out] = opening.face;
+      middle[opening.sides[0]] = opening.centre[opening.sides[0]];
+      middle[opening.sides[1]] = opening.centre[opening.sides[1]];
+      const seen = new THREE.Vector3(middle[0], middle[1], middle[2]).project(camera);
+      const cell = (v: number) => Math.min(cut!.cells - 1, Math.max(0, Math.floor((v + 1) / 2 * cut!.cells)));
+      expect(cut!.share[cell(seen.y) * cut!.cells + cell(seen.x)]).toBe(255);
+    }
+    expect(cutOnes).toBeGreaterThan(0);
+    // The openings of this world are not all of one shape seen from their lights, and the sheets are not either.
+    expect(shapes.size).toBeGreaterThan(1);
+    // An edge with no softness and a sheet with no whole count of cells are loud failures.
+    const first = inside.shafts.find((s) => s.opening)!;
+    expect(() => cutOf(first, 0, n.shaftSoft01, n.shaftCutCells)).toThrow(/0 m soft/);
+    expect(() => cutOf(first, n.shaftEdgeSoftM, n.shaftSoft01, 1.5)).toThrow(/1\.5 cells/);
   });
 
   it('throws back a small share of the daylight from all round, less from below, and nothing else lights', () => {

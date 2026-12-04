@@ -23,7 +23,73 @@ export interface Shaft {
   halfWidthM: number;
   /** How far behind its opening the light starts: far for the sun's own beam, whose sides run side by side; near for the daylight of a hole, which spreads below it. */
   fromM: number;
+  /** The opening the light comes in by, where its place lies in one: the box's middle, its sizes, and the axis the wall or the roof is cut through. */
+  opening?: { centre: Triple; size: Triple; out: number };
 }
+
+/** The cut of one shaft by the edges of its opening: the cone's angle that holds the whole opening, and a square sheet of shares the cone's light is laid through. */
+export interface ShaftCut {
+  /** The cone's half angle: wide enough that its soft rim lies outside the opening. */
+  angle: number;
+  cells: number;
+  /** `cells` by `cells` shares, 0 to 255, row by row from the sheet's low edge: how much of the light passes at that place of the cone. */
+  share: Uint8Array;
+}
+
+/**
+ * The edge that cuts a shaft is the edge of its opening on the face the light leaves by (kit/addenda/014, rule 1:
+ * "The wall's thickness behind that face cuts nothing of the light"). For each cell of a square sheet laid across
+ * the cone, as the drawer lays a spot light's sheet (the light's own camera: it looks along the light, the layout's
+ * up is its up, and its field is twice the cone's angle), the ray from the light's place through that cell meets
+ * the face's plane; inside the opening the light passes, outside it does not, and across `softM` metres at the
+ * edge it fades. A shaft whose place lies in no opening has no cut and stays a round cone.
+ */
+export function cutOf(shaft: Shaft, softM: number, soft01: number, cells: number): ShaftCut | null {
+  if (!shaft.opening) return null;
+  if (!(softM > 0)) throw new Error(`The edge of a shaft's cut is ${softM} m soft in the look file: an edge fades over a length over 0.`);
+  if (!(Number.isInteger(cells) && cells >= 2)) throw new Error(`The sheet of a shaft's cut has ${cells} cells a side in the look file: it needs a whole number, 2 or more.`);
+  const { centre, size, out } = shaft.opening;
+  const sides = [0, 1, 2].filter((i) => i !== out);
+  const from: Triple = [shaft.through[0] - shaft.along[0] * shaft.fromM, shaft.through[1] - shaft.along[1] * shaft.fromM, shaft.through[2] - shaft.along[2] * shaft.fromM];
+  const face = centre[out] + Math.sign(shaft.along[out]) * size[out] / 2;
+  // The cone holds the opening's four corners and the soft edge beyond them, inside its own soft rim.
+  let widest = 0;
+  for (const a of [-1, 1]) for (const b of [-1, 1]) {
+    const corner = [0, 0, 0];
+    corner[out] = face;
+    corner[sides[0]] = centre[sides[0]] + a * (size[sides[0]] / 2 + softM);
+    corner[sides[1]] = centre[sides[1]] + b * (size[sides[1]] / 2 + softM);
+    const to = unit([corner[0] - from[0], corner[1] - from[1], corner[2] - from[2]], `The way from the light of "${shaft.name}" to a corner of its opening`);
+    widest = Math.max(widest, Math.acos(Math.min(1, to[0] * shaft.along[0] + to[1] * shaft.along[1] + to[2] * shaft.along[2])));
+  }
+  const angle = Math.min(widest / (1 - soft01), WIDEST_CONE);
+  const frame = new THREE.Matrix4().lookAt(new THREE.Vector3(...from), new THREE.Vector3(from[0] + shaft.along[0], from[1] + shaft.along[1], from[2] + shaft.along[2]), new THREE.Vector3(0, 1, 0));
+  const right = new THREE.Vector3().setFromMatrixColumn(frame, 0);
+  const up = new THREE.Vector3().setFromMatrixColumn(frame, 1);
+  // The camera's own way ahead, not the shaft's direction: straight down the two differ by the camera's small lean.
+  const ahead = new THREE.Vector3().setFromMatrixColumn(frame, 2).negate();
+  const spread = Math.tan(angle);
+  const share = new Uint8Array(cells * cells);
+  for (let j = 0; j < cells; j += 1) {
+    for (let i = 0; i < cells; i += 1) {
+      const u = ((i + 0.5) / cells * 2 - 1) * spread;
+      const v = ((j + 0.5) / cells * 2 - 1) * spread;
+      const ray: Triple = [ahead.x + right.x * u + up.x * v, ahead.y + right.y * u + up.y * v, ahead.z + right.z * u + up.z * v];
+      const reach = (face - from[out]) / ray[out];
+      if (!(reach > 0) || !Number.isFinite(reach)) continue;
+      const inA = size[sides[0]] / 2 - Math.abs(from[sides[0]] + ray[sides[0]] * reach - centre[sides[0]]);
+      const inB = size[sides[1]] / 2 - Math.abs(from[sides[1]] + ray[sides[1]] * reach - centre[sides[1]]);
+      const t = Math.min(1, Math.max(0, Math.min(inA, inB) / softM + 0.5));
+      share[j * cells + i] = Math.round(t * t * (3 - 2 * t) * FULL_SHARE);
+    }
+  }
+  return { angle, cells, share };
+}
+
+/** A cone is narrower than a half turn's half: the widest the drawer's light can be. */
+const WIDEST_CONE = Math.PI / 2 - 1 / 64;
+/** A share of 1 in a sheet of bytes. */
+const FULL_SHARE = 255;
 
 const isRecord = (v: unknown): v is Record<string, unknown> => v !== null && typeof v === 'object' && !Array.isArray(v);
 const isTriple = (v: unknown): v is Triple => Array.isArray(v) && v.length === 3 && v.every((n) => typeof n === 'number' && Number.isFinite(n));
@@ -62,6 +128,7 @@ export function shaftsOf(layout: unknown, inside: LookNumbers['inside']): Shaft[
       if (!(fromM > 0)) throw new Error(`The shaft "${fire.name}" starts ${fromM} m behind its opening in the look file: a light starts behind the opening it comes in by.`);
       let through: Triple = p;
       let halfWidthM = inside.shaftHalfWidthM;
+      let opening: Shaft['opening'];
       if (holds) {
         const centre = holds.centre as Triple;
         const size = holds.size as Triple;
@@ -71,9 +138,10 @@ export function shaftsOf(layout: unknown, inside: LookNumbers['inside']): Shaft[
         const out = size.indexOf(Math.min(...size));
         if (along[out] === 0) throw new Error(`The shaft "${fire.name}" runs along the wall or the roof its opening is cut through: it never comes in.`);
         through = [centre[0], centre[1], centre[2]];
+        opening = { centre: [centre[0], centre[1], centre[2]], size: [size[0], size[1], size[2]], out };
         halfWidthM = [0, 1, 2].filter((i) => i !== out).reduce((sum, i) => sum + size[i], 0) / 4;
       }
-      shafts.push({ area: String(area.id), name: fire.name, at: p, through, along, halfWidthM, fromM });
+      shafts.push({ area: String(area.id), name: fire.name, at: p, through, along, halfWidthM, fromM, ...(opening ? { opening } : {}) });
     }
   }
   for (const name of Object.keys(inside.shaftAlongByFire)) {
@@ -83,6 +151,19 @@ export function shaftsOf(layout: unknown, inside: LookNumbers['inside']): Shaft[
     if (!shafts.some((s) => s.name === name)) throw new Error(`\`inside.shaftFromMByFire\` of the look file names "${name}", and no inside area of world/layout.json has such an entry of \`fires\` in the state "${inside.shaftState}".`);
   }
   return shafts;
+}
+
+/** The sheet of a cut as the drawer's spot light takes it: grey, plain numbers, smooth between its cells. */
+function sheetOf(cut: ShaftCut): THREE.DataTexture {
+  const bytes = new Uint8Array(cut.share.length * 4);
+  for (let i = 0; i < cut.share.length; i += 1) bytes.set([cut.share[i], cut.share[i], cut.share[i], FULL_SHARE], i * 4);
+  const sheet = new THREE.DataTexture(bytes, cut.cells, cut.cells, THREE.RGBAFormat);
+  sheet.colorSpace = THREE.NoColorSpace;
+  sheet.magFilter = THREE.LinearFilter;
+  sheet.minFilter = THREE.LinearFilter;
+  sheet.generateMipmaps = false;
+  sheet.needsUpdate = true;
+  return sheet;
 }
 
 /** The lights of the inside, as one group the look lays into the drawer's scene for a sample and takes out again. */
@@ -110,7 +191,11 @@ export class InsideLook {
       // The cone starts behind the opening and is as wide as the opening where it passes it. From far behind
       // (`shaftFromM`) its sides run side by side, a beam of the sun; from near behind (the look file's own length for
       // that opening, `shaftFromMByFire`) it spreads below the opening, the soft daylight of a hole.
-      const cone = new THREE.SpotLight(colour, light.strength, 0, Math.atan2(shaft.halfWidthM, shaft.fromM), n.shaftSoft01, 0);
+      // Where the light comes in by an opening, the opening's own edges cut it (`cutOf`): the cone is laid through a
+      // sheet of shares, and is wide enough that its round soft rim lies outside the opening.
+      const cut = cutOf(shaft, n.shaftEdgeSoftM, n.shaftSoft01, n.shaftCutCells);
+      const cone = new THREE.SpotLight(colour, light.strength, 0, cut ? cut.angle : Math.atan2(shaft.halfWidthM, shaft.fromM), n.shaftSoft01, 0);
+      if (cut) cone.map = sheetOf(cut);
       cone.name = shaft.name;
       const t = shaft.through;
       cone.position.set(t[0] - shaft.along[0] * shaft.fromM, t[1] - shaft.along[1] * shaft.fromM, t[2] - shaft.along[2] * shaft.fromM);

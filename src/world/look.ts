@@ -24,7 +24,7 @@ export interface LookNumbers {
   /** The first light of the inside (./inside.ts): the daylight through the openings world/layout.json gives. */
   inside: {
     shaftState: string; openingKind: string; shaftAlong: Triple; shaftAlongByFire: Record<string, Triple>; shaftFromMByFire: Record<string, number>;
-    shaftHalfWidthM: number; shaftFromM: number; shaftSoft01: number; bounce01: number; bounceBelow01: number;
+    shaftHalfWidthM: number; shaftFromM: number; shaftSoft01: number; shaftEdgeSoftM: number; shaftCutCells: number; bounce01: number; bounceBelow01: number;
   };
   toneCurve: { a: number; b: number; c: number; d: number; e: number };
   grade: { shadowTint: Triple; highlightTint: Triple; saturation: number; contrast: number; vignette: number; grain01: number };
@@ -230,6 +230,7 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
       shaftAlongByFire: Object.fromEntries(alongByFire.names().map((name) => [name, alongByFire.child(name).triple('along')])),
       shaftFromMByFire: Object.fromEntries(fromByFire.names().map((name) => [name, fromByFire.child(name).number('fromM')])),
       shaftHalfWidthM: inside.number('shaftHalfWidthM'), shaftFromM: inside.number('shaftFromM'), shaftSoft01: inside.number('shaftSoft01'),
+      shaftEdgeSoftM: inside.number('shaftEdgeSoftM'), shaftCutCells: inside.number('shaftCutCells'),
       bounce01: inside.number('bounce01'), bounceBelow01: inside.number('bounceBelow01'),
     },
     toneCurve: { a: tone.number('a'), b: tone.number('b'), c: tone.number('c'), d: tone.number('d'), e: tone.number('e') },
