@@ -20,7 +20,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Repo: public. It stays public while the build runs (`repo.publicNote`).
 - Open step: batch 16 (`agent/tools-batch16`, laid by `tools_builder` on the new `main`): look, perform, giving way, hero, hands, hall of roots, the curve, near's laying; then the five lines.
 - Open step: the gate of Phase 2 on `a7c608f`: 17 of 19 in `tools_builder`'s run. The judged list is mended since. Not there: the blockout played at the Live address, the publish owed. Preview 04 is drawn.
-- Open step: addendum 013: `walk_builder`'s check 53 on `9e8fe3f` red by one cause, mended by `engine_builder` (`agent/core` `76855fa`); check 54 on `2b33aa4`; the rest to come.
+- Open step: addendum 013: check 54 green on `2b33aa4`; the landing's bed with the mend `76855fa` (check 55); then (5), (7), the corners, the lowered head.
 - Open step: the sound: buying is stopped since Dec 3, 2026, 2:46 PM MT (addendum 010); only Brandon's words lift it; no call is open. `sound_builder` gets other work.
 - Open step: the log owed since `84a1c36`: the manager's mails of Dec 3, 12:20 to 1:42 AM MT; Phase 2's statuses, briefs and reports in short lines.
 - Open step: two kit indexes not yet read by the lead (`kit/01-BRIEF.md`, `kit/09-QA-GAUNTLET.md`), each before the brief that rests on it.
@@ -628,7 +628,7 @@ none
 - The layout's seventh pass (addendum 009) is on `main` at `1dac84b`. Owed before Phase 4: the escape's table, system, tests and note, to the wave's order. The eyes' place against picture 14 waits for the next pass.
 - Ring 1's faults of the performer's whole take stand (batch 13: 38,900 ticks, 77 of 77 acts, no set-back; MEASURED).
 - The audiomap tool's Python environment (never committed, never shipped) is allowed by the manager's call of 3:24 AM MT. Its 35 packages, each with version and licence, stand in the config (`tools.audiomap.skill.licences`); the `ASSETS.md` row is owed.
-- The drop off the broken end (addendum 013, rule 2): once the table has `crossing.water` it sets nothing off, against `kit/02-SUBJECT.md`, line 266; `walk_builder` mends it by its ruled plan. Rule 1 covers him until then.
+- The drop off the broken end (addendum 013, rule 2): mended on `agent/walk` `2b33aa4`, on `main` with batch 16. Rule 1 covers him until then.
 
 ## Review items not done
 
@@ -653,16 +653,16 @@ Every agent goes here when it starts (AGENTS.md, Working rules). Each works on a
 | Agent | Started | Limit | Branch | Work | State |
 | --- | --- | --- | --- | --- | --- |
 | `engine_builder` | Dec 2, 2026, 6:08 PM MT | 11:48 PM MT, Dec 3 | `agent/core` | The four on `76855fa` (the mend of `presetLacks`); then the curve's merge and run; the still's record | working; the curve `db894b4`: four green |
-| `walk_builder` | Dec 2, 2026, 9:07 PM MT | 11:48 PM MT, Dec 3 | `agent/walk` | Addendum 013: check 54 (the four) on `2b33aa4`; then (5), (7), the corners, the head low | working; check 53 red by one cause, `engine_builder` mends it |
+| `walk_builder` | Dec 2, 2026, 9:07 PM MT | 11:48 PM MT, Dec 3 | `agent/walk` | Addendum 013: check 55 with the mend `76855fa`; then (5), (7), the corners, the head low | working; `2b33aa4`: check 54 green, for batch 16 |
 | `tools_builder` | Dec 2, 2026, 6:08 PM MT | 11:48 PM MT, Dec 3 | `agent/tools` | Batch 16 on `agent/tools-batch16`; the gate of Phase 2 once; the sheet's tool | working; batch 15 on `main` |
 | `sound_builder` | Dec 2, 2026, 11:54 PM MT | none | `agent/sound` | The one buyer of sound: row 1's 60 takes are bought | stopped: no call of any kind, none open; `73b0ca1` on `main` |
 | `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | 11:48 PM MT, Dec 3 | `agent/scenes-near` | The four on the second laying `e72f63a`; the stubs, one fault a take; the fork; the dome | working; `8d74cdd`: four green, for batch 16 |
-| `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | 11:48 PM MT, Dec 3 | `agent/scenes-far` | The hall's far end: webs, an arched head, broken edges, roots through the holes | working; `9ea4108` for batch 16, one red to prove gone |
-| `hands_builder` | Dec 3, 2026, 2:35 AM MT | 11:48 PM MT, Dec 3 | `agent/hands`; bake `agent/hands-bake` | One fault a take: veins, thumb, forearm; then the blade | working; `cdf112e`: four green |
-| `creatures_builder` | Dec 3, 2026, 2:35 AM MT | 11:32 PM MT, Dec 3 | `agent/creatures` | The alligator: body hand-in `4f33970f`, the four on `c97b9585`; the head's fine take; then flecks by red | working; `872fedd1` (the giving way) for batch 16 |
+| `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | 11:48 PM MT, Dec 3 | `agent/scenes-far` | The hall's far end: the webs, take 17 beside `S07` | working; `9ea4108` for batch 16, one red to prove gone |
+| `hands_builder` | Dec 3, 2026, 2:35 AM MT | 11:48 PM MT, Dec 3 | `agent/hands`; bake `agent/hands-bake` | One fault a take: thumb, forearm; then the blade | working; `cdf112e`: four green; take 27 (veins) not run |
+| `creatures_builder` | Dec 3, 2026, 2:35 AM MT | 11:32 PM MT, Dec 3 | `agent/creatures` | The alligator: the four on `c97b9585`; the head's fine take; then flecks by red | working; `872fedd1` (the giving way) for batch 16 |
 | `perform_builder` | Dec 3, 2026, 3:45 AM MT | 11:48 PM MT, Dec 3 | `agent/perform` | The hand inside the body: the measure, two frames at the worst ticks | working; `d049e65` for batch 16 |
-| `look_builder` | Dec 3, 2026, 7:46 AM MT | 11:48 PM MT, Dec 3 | `agent/look` | Quality team: the head's stone; the hall's first light; `_FIELD`, `_TINT`; the dome's sampler | working; `0a47f31f`: four green, for batch 16 |
-| `hero_builder` | Dec 3, 2026, 8:18 AM MT | 11:48 PM MT, Dec 3 | `agent/hero` | Quality team: v76 `ac3595ca`, its four; roots fewer and thicker; the wet mask as a trial | working; `76696fda` (v75) for batch 16 |
+| `look_builder` | Dec 3, 2026, 7:46 AM MT | 11:48 PM MT, Dec 3 | `agent/look` | Quality team: the head's stone; the hall's first light; `_FIELD`, `_TINT`; the dome's sampler | working; `f8e6e96c`: four green, for batch 16 |
+| `hero_builder` | Dec 3, 2026, 8:18 AM MT | 11:48 PM MT, Dec 3 | `agent/hero` | Quality team: v77, the net off eyes and mouth; the thick roots; the narrow runs as a trial | working; `ac3595ca` (v76): four green, for batch 16 |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts that import `bpy`; never merged into `main` (addendum 004, rule 13), read from the branch.
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`.
@@ -1285,6 +1285,7 @@ none
 - Dec 3, 2026, 9:44 PM MT: compaction, the hundred-and-twenty-second. The check of the approved pictures passed, 26 of 26. Before this reading, a fault: one look at the code's log, and note n2100's script written, not run; nothing sent.
 - Dec 3, 2026, 9:59 PM MT: compaction, the hundred-and-twenty-third. The check of the approved pictures passed, 26 of 26. Thirteen pictures opened and batch 15's merge staged, uncommitted, follow its summary, under guard 122: made before it.
 - Dec 3, 2026, 9:59 PM MT: batch 15 is on `main` with this line's commit (merge of `agent/tools-batch15` `e12da35`): five lines green on `812d929`, alone (MEASURED by `tools_builder`, 9:18 to 9:37 PM MT); fourteen parts read `built`.
+- Dec 3, 2026, 10:06 PM MT: compaction, the hundred-and-twenty-fourth. The check of the approved pictures passed, 26 of 26. Batch 15's push (`71fdb51`), ten mail-log lines and note n2110's draft follow its summary, under guard 123: made before it.
 
 ## From planning (Dec 1, 2026)
 
