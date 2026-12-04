@@ -5,15 +5,21 @@
 //                                  with the arrival (kit/addenda/009, rule 6) the walk's timetable lays it, tick
 //                                  by tick (src/walk/arrival.ts): it crosses behind the boat on the layout's
 //                                  `line_before`, goes under as it comes to that line's end, is wholly under and
-//                                  not drawn from there, and comes up at its rest. In every other walk it lies
-//                                  afloat at its rest. It stays at its rest while the walker is at the landing.
+//                                  not drawn from there, and comes up behind its rest and swims in to it. In
+//                                  every other walk it lies afloat at its rest. Once at its rest it stays there
+//                                  while the walker is at the landing.
 //   it leaves its rest             the table comes to the state creatures.alligator.build.leaveRest names (the
 //                                  walker leaves the landing for the boardwalk), or stands past it: it glides
 //                                  along its line to the line's first corner, at the speed of its glide, and
 //                                  waits there. This is no beat of the table and has no cue: the stretch of the
 //                                  wake that the arrival does not take (the lead's ruling n2300, Dec 4, 2026).
-// How it comes up (the builder's, logged): straight up at its rest, where it lies, from wholly under to afloat as
-// the timetable's ticks have it; it is drawn from the first tick of its way up, and it glides nowhere as it comes.
+// How it comes up (the builder's, logged; the lead's ruling n2500, Dec 4, 2026: the landing's picture rules what
+// is seen in the landing's judged view, where it swims, heading away, with a wake): it comes up behind its rest, on
+// the way in carried straight back past its start, and swims in along it at creatures.alligator.build.swimInMps,
+// from wholly under to afloat as the timetable's ticks have it. At the tick the timetable has it afloat, the tick
+// of the judged view, its nose is creatures.alligator.build.swimInM short of its rest; it swims on, comes to its
+// rest and lies there. It is drawn from the first tick of its way up and gives the water a moving mark (`wentM`)
+// at every tick of its swim; at its rest it gives the still one (./rig.ts, `restMarkOf`).
 //   glides past the broken end     the table comes to the state of the end of the boardwalk: it glides on past
 //                                  the broken end, and slides under a little past it. It glides on from where it
 //                                  is: from the corner where it waits, or, where the walker is at the broken end
@@ -98,10 +104,29 @@ function beginBeat(index: number, n: AlligatorNumbers): AlligatorSlot {
   return { beat: index, animals: afterBeat(index - 1, n) };
 }
 
-/** The animal of the arrival as the walk's timetable has it at a tick: on the line of the crossing by its nose, then at its rest; as deep as the timetable's share of its own depth under. */
-function laid(at: ArrivalAt, n: AlligatorNumbers): Animal {
+/**
+ * How far short of its rest the nose of the arrival's animal is at a tick, as it swims in (the lead's ruling n2500,
+ * Dec 4, 2026; kit/addenda/009, rule 6: "How it comes up is the builder's"): `swimInM` at the tick the timetable has
+ * it afloat, the tick of the landing's judged view; further back before it and nearer after it by its way of a
+ * tick; no further back than where it comes up, where it lies under and still until the timetable brings it up;
+ * and 0 from the tick it is at its rest.
+ */
+export function shortOfRestM(world: World, tick: number, n: AlligatorNumbers): number {
+  const a = arrivalOf(world);
+  const short = n.swimInM + (a.afloatTick - Math.max(tick, a.upFromTick)) * n.swimInTickM;
+  // Less than a hair short is at its rest: the sum of its ticks' ways leaves no last step of a rounding's size.
+  return short > 1e-9 ? short : 0;
+}
+
+/**
+ * The animal of the arrival as the walk's timetable has it at a tick: on the line of the crossing by its nose; then
+ * on the way in, short of its rest by `shortOfRestM`, where the timetable has it at its rest; as deep as the
+ * timetable's share of its own depth under. The timetable says when it is under, when it comes up and when it is
+ * afloat; where it comes up and that it swims in from there is the animal's own.
+ */
+function laid(at: ArrivalAt, n: AlligatorNumbers, world: World, tick: number): Animal {
   const deepM = at.drawn ? Math.min(at.under01, 1) * n.underDepthM : n.underDepthM;
-  return at.where === 'line' ? { line: n.crossLine, alongM: at.alongM, deepM } : { line: WAY, alongM: n.restM, deepM };
+  return at.where === 'line' ? { line: n.crossLine, alongM: at.alongM, deepM } : { line: WAY, alongM: n.restM - shortOfRestM(world, tick, n), deepM };
 }
 
 /** One of the two of the escape as the walk's timetable has it: so far along its own line, and from afloat at its rest (eyes, nostrils and the tips of its plates over the water) to wholly under by the timetable's share. */
@@ -134,7 +159,7 @@ function make(world: World, ctx: MakeContext): AlligatorSlot {
   // state or past it has it at the corner, where it waits for the pass.
   if (n.states[BEATS[last]] !== at) return { beat: last, animals: afterBeat(BEATS[last] === 'wake' && here < n.leaveRestAt ? -1 : last, n) };
   // A walk that begins with the arrival: the animal lies where the timetable has it before the first tick, and the timetable lays it from there.
-  const begun: AlligatorSlot = BEATS[last] === 'wake' && arrivalBegins(world, ctx) ? { beat: last, animals: [laid(arrivalAt(world, 0), n)], arrives: true } : beginBeat(last, n);
+  const begun: AlligatorSlot = BEATS[last] === 'wake' && arrivalBegins(world, ctx) ? { beat: last, animals: [laid(arrivalAt(world, 0), n, world, 0)], arrives: true } : beginBeat(last, n);
   return cuesHere(n, last).length > 0 ? { ...begun, owes: true } : begun;
 }
 
@@ -195,7 +220,7 @@ function moved(a: Animal, beat: AlligatorBeat, n: AlligatorNumbers, ctx: TickCon
  * its ticks, and comes up as slowly as it slides under, never higher than the timetable has it.
  */
 function arrived(a: Animal, at: ArrivalAt, n: AlligatorNumbers, ctx: TickContext, cause: Cause): Animal {
-  return timed(a, laid(at, n), 'wake', n, ctx, cause);
+  return timed(a, laid(at, n, ctx.world, ctx.tick), 'wake', n, ctx, cause);
 }
 
 /** An animal that a timetable of the walk lays, a tick on: `plain` is where and how deep the timetable has it; it gives way as the lines over `arrived` say. */
@@ -253,10 +278,10 @@ function stepped(cause: Cause, slot: AlligatorSlot, ctx: TickContext): Alligator
     if (!waits) for (const id of cuesHere(n, i)) ctx.cue(id, noseOf(now.animals[0], n));
   });
   if (now.beat < 0) return now;
-  // The arrival: the timetable lays the animal until it lies afloat at its rest; a later beat that has begun ends it.
+  // The arrival: the timetable lays the animal until it lies afloat at its rest, where its swim in ends; a later beat that has begun ends it.
   if (slot.arrives && now.beat === slot.beat) {
     const animal = arrived(slot.animals[0], arrivalAt(world, ctx.tick), n, ctx, cause);
-    if (ctx.tick >= arrivalOf(world).afloatTick && animal.gave === undefined) return { beat: now.beat, animals: [animal] };
+    if (ctx.tick >= arrivalOf(world).afloatTick && animal.alongM === n.restM && animal.gave === undefined) return { beat: now.beat, animals: [animal] };
     return owed ? { beat: now.beat, animals: [animal], arrives: true, owes: true } : { beat: now.beat, animals: [animal], arrives: true };
   }
   const beat = BEATS[now.beat];
