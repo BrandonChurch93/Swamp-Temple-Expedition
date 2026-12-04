@@ -38,22 +38,30 @@
 //                   never takes it, nor a run of frames at a tier other than tools.seq.tier, and the record says where
 //                   the figure came from.
 //
+// The site is drawn only where dist/ was built from the tree's head: where the page names another commit than git
+// does, nothing is drawn and the two commits are named (tools/lib/site-head.mjs).
+// The folder of a run is cleared once the page is open and let through, never ahead of a refusal.
+//
 // A frame is written as the drawing buffer gave it. Nothing is drawn on or across a frame: no label, no mark.
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync, rmSync, statSync } from 'node:fs';
 import { relative, resolve } from 'node:path';
 import { runnerImport } from 'vite';
 import { readConfig, readFlags, rootPath } from './lib/config.mjs';
-import { checkFreeDisk, drawFrame, freeDiskGb, loadTake, openShowcase, recordOf, standInTake, writeOut } from './lib/capture.mjs';
+import { checkFreeDisk, drawFrame, freeDiskGb, loadTake, openShowcase as openSite, recordOf, standInTake, writeOut } from './lib/capture.mjs';
 import { HandsAtHead, WORLD_ADDRESS, mayKeep, mayRecord } from './lib/preset-core.mjs';
 import { roughCutNumbers } from './lib/animatic-core.mjs';
 import { measureFilm } from './lib/animatic-page.mjs';
 import { previewName } from './lib/cut-core.mjs';
 import { readToolState, sha256OfFile } from './lib/record.mjs';
+import { ofHead } from './lib/site-head.mjs';
 import { blockoutPlan, diskFigure, encodeArgs, frameName, motionPlan, motionSettings, routeAreas, runOf, seqSettings, takeFaults, takeFormatOf, walkTakeOf, worldFaults } from './lib/seq-core.mjs';
 
 // The address that asks the page for the world stands once, in tools/lib/preset-core.mjs.
 const WORLD = WORLD_ADDRESS;
+// The page is opened through the door of the head (tools/lib/site-head.mjs): a site built from another commit is closed,
+// nothing is drawn and the two commits are named.
+const openShowcase = ofHead(openSite);
 
 /** The name of the format of the walk's take file, from the walk's own module (TypeScript, so through Vite's runner). */
 async function walkTakeFormat() {
@@ -138,14 +146,13 @@ async function main() {
   const name = check ? 'blockout-check' : trial ? own ?? (motion ? 'motion-trial' : 'blockout-trial') : motion ? 'motion' : flags.blockout ? 'blockout' : typeof flags.name === 'string' ? flags.name.replace(/[^\w.-]+/g, '-') : `frames-${runs[0].from}-${runs[0].from + runs[0].count - 1}`;
   const outDir = rootPath(settings.folder, name);
   const framesDir = `${outDir}/frames`;
-  rmSync(framesDir, { recursive: true, force: true });
-  mkdirSync(framesDir, { recursive: true });
-
   const inWorld = Boolean(walkFile) || flags.scene === WORLD.scene;
   const query = inWorld ? WORLD : {};
   const session = await openShowcase({ mode: 'capture', width: settings.width, height: settings.height, tier, query });
   const frames = []; let drawSeconds = 0; let loaded; let record; let world = null;
   try {
+    rmSync(framesDir, { recursive: true, force: true });
+    mkdirSync(framesDir, { recursive: true });
     if (inWorld) {
       // The take of a walk is played only where the page draws the world. What the page says of itself is read first.
       world = session.info.world ?? null;

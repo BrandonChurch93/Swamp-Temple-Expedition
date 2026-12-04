@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest';
 import * as THREE from 'three';
 import { readRawConfig } from '../../src/core/config-facts.ts';
 import { marchStepsOf, readLook } from '../../src/world/look.ts';
-import { LUMA, airNearTheEye, farTrunks, fogBankColour, fogFrag, fogNear, fogSunLight, noiseCube, ripples, sunFrame, surroundColour, surroundPicture, weedCubePlace, weedFleck } from '../../src/world/outside.ts';
+import { LUMA, airNearTheEye, farTrunks, fogBankColour, fogFrag, fogNear, fogSunLight, noiseCube, ripples, sunFrame, surroundColour, surroundPicture, wakeCrestAt, wakeSlots, weedCubePlace, weedFleck } from '../../src/world/outside.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const config = readRawConfig(root) as { seed: number; look: { file: string; lightGroups: string[] }; world: { layout: { path: string } } };
@@ -384,5 +384,83 @@ describe('the fog\'s march by tier', () => {
     // Outside beginFrame the class knows no tier at all, and the count of samples sizes nothing.
     expect((source.slice(0, start) + source.slice(start + body.length)).match(/\btier\b/g)).toBeNull();
     expect(source.match(/_tierSamples\b/g)).toHaveLength(1);
+  });
+});
+
+// The wake (kit/04-LOOK.md, The water: "rings round the walker, a V behind the alligator"; the lead's notes n2410
+// and n2450 of Dec 4, 2026): drawn in the water's own surface from the marks of the tick, with no mesh on the water.
+describe('the wake behind what moves through the water', () => {
+  const w = look.water;
+  const wake = (x: number, strong01: number, speedMps = 1) => ({ x, z: 0, heading: [0, -3] as const, speedMps, strong01 });
+
+  it('draws the strongest marks first, as many as the look names, and none of a mark that lies still or has no strength', () => {
+    const slots = wakeSlots([wake(1, 0.2), wake(2, 0.9), wake(3, 0.5, 0), wake(4, 0), wake(5, 0.9), wake(6, 3)], 3, w.wakeLifeSeconds);
+    expect(slots).toHaveLength(3);
+    // The strongest first; of two as strong the one further left; a strength over 1 is 1 in the water.
+    expect(slots.map((slot) => slot.at[0])).toEqual([6, 2, 5]);
+    expect(slots[0].run[1]).toBe(1);
+    // The heading is one long, whatever length it came in; the arms reach back the way it came in the wake's life.
+    expect(slots[1].at.slice(2)).toEqual([0, -1]);
+    expect(slots[1].run[0]).toBeCloseTo(1 * w.wakeLifeSeconds, 9);
+    // A slot no mark fills is all noughts, and so are all where nothing moves.
+    expect(wakeSlots([wake(3, 0.5, 0), wake(4, 0)], 2, w.wakeLifeSeconds)).toEqual([{ at: [0, 0, 0, 0], run: [0, 0] }, { at: [0, 0, 0, 0], run: [0, 0] }]);
+    expect(Number.isInteger(w.wakeMax) && w.wakeMax >= 1).toBe(true);
+  });
+
+  it('opens as a V behind the mark: nothing before it, two arms alike at the half angle, crests side by side that fade with the way behind', () => {
+    const [slot] = wakeSlots([{ x: 2, z: -5, heading: [0, -1], speedMps: 1, strong01: 1 }], 1, w.wakeLifeSeconds);
+    const tan = Math.tan((w.wakeHalfAngleDeg * Math.PI) / 180);
+    // The highest the crests stand along a line across the wake, a way behind the mark, and where.
+    const across = (behindM: number, from: number, to: number) => {
+      let best = { high: 0, aside: 0 };
+      for (let aside = from; aside <= to; aside += 0.005) {
+        const high = Math.abs(wakeCrestAt(2 + aside, -5 + behindM, slot, w));
+        if (high > best.high) best = { high, aside };
+      }
+      return best;
+    };
+    // Before the mark, and at it, the water lies as it lay.
+    expect(across(-1, -4, 4).high).toBe(0);
+    expect(wakeCrestAt(2, -5, slot, w)).toBe(0);
+    // Behind it the crests stand highest near each arm, which lies aside by the way behind times the tangent.
+    const right = across(3, 0, 4);
+    const left = across(3, -4, 0);
+    expect(right.high).toBeGreaterThan(0.3);
+    expect(Math.abs(right.aside - 3 * tan)).toBeLessThan(w.wakeCrestWidthM);
+    expect(left.high).toBeCloseTo(right.high, 6);
+    expect(left.aside).toBeCloseTo(-right.aside, 2);
+    // More than one crest lies across an arm: the height changes its sign several times on the way across.
+    let turns = 0;
+    for (let aside = 0.005, last = 0; aside <= 4; aside += 0.005) {
+      const high = wakeCrestAt(2 + aside, -2, slot, w);
+      if (Math.abs(high) > 0.05) { if (last !== 0 && Math.sign(high) !== last) turns += 1; last = Math.sign(high); }
+    }
+    expect(turns).toBeGreaterThanOrEqual(2);
+    expect(w.wakeCrests).toBeGreaterThanOrEqual(2);
+    // And the wake fades with the way behind, to under a tenth past twice its arms' length.
+    expect(across(1.5 * slot.run[0], 0, 8).high).toBeLessThan(right.high);
+    expect(across(3 * slot.run[0], 0, 12).high).toBeLessThan(0.1);
+    // A weaker mark stands lower by its strength.
+    const [weak] = wakeSlots([{ x: 2, z: -5, heading: [0, -1], speedMps: 1, strong01: 0.5 }], 1, w.wakeLifeSeconds);
+    expect(Math.abs(wakeCrestAt(2 + right.aside, -2, weak, w))).toBeCloseTo(right.high / 2, 6);
+  });
+
+  it('is drawn in the water\'s own surface, by the look\'s numbers: the shader tilts the same surface the rings tilt, and no mesh of a wake is made', () => {
+    const source = readFileSync(resolve(root, 'src/world/outside.ts'), 'utf8');
+    const start = source.indexOf('const waterFrag = (waves: number, rings: number, wakes: number) =>');
+    expect(start).toBeGreaterThan(0);
+    const frag = source.slice(start, source.indexOf('`;', start));
+    // One loop over the look's count of wakes, which adds to the slope `g` that the rings add to, before the normal is made of it.
+    expect(frag).toContain('for (int i = 0; i < ${wakes}; i++) {');
+    const loop = frag.indexOf('for (int i = 0; i < ${wakes}; i++) {');
+    expect(frag.indexOf('g += out2 * (uWake.y * run.y * band', loop)).toBeGreaterThan(loop);
+    expect(frag.indexOf('vec3 n = normalize(vec3(-g.x, 1.0, -g.y));')).toBeGreaterThan(loop);
+    // The numbers reach it from the look file and from nowhere else.
+    expect(source).toContain('fragmentShader: waterFrag(w.rippleCount, w.ringMax, w.wakeMax)');
+    expect(source).toContain('uWake: { value: new THREE.Vector4(Math.tan(w.wakeHalfAngleDeg * Math.PI / 180), w.wakeSlope, Math.cos(w.wakeHalfAngleDeg * Math.PI / 180), Math.sin(w.wakeHalfAngleDeg * Math.PI / 180)) }');
+    expect(source).toContain('uWakeCrest: { value: new THREE.Vector2(w.wakeCrestWidthM, w.wakeCrests * w.wakeCrestWidthM / 2) }');
+    expect(source).toContain('wakeSlots(wakes, at.length, this.facts.look.water.wakeLifeSeconds)');
+    // No shape is made for a wake: the word stands in no geometry and no mesh.
+    expect(source.match(/new THREE\.(Mesh|[A-Za-z]*Geometry)\([^)]*[Ww]ake/g)).toBeNull();
   });
 });
