@@ -2327,6 +2327,40 @@ describe('the page in the headset emulator', () => {
     });
   });
 
+  test('an emulator run: the call that turns the floating words off and on holds in the session too: each eye with the call off is the eye of the page opened without them, and on again the eye it was', async () => {
+    const size = CONFIG.formats.preview;
+    const eyesOf = async (query, calls) => {
+      const { page, said } = await openAt({ mode: 'capture', tier: 'rough', scene: 'world', device: 'headset', reading: 1, ...query }, EMULATOR, size, 'light');
+      await page.evaluate((eyeHeightM) => {
+        window.emulator.stereoEnabled = true;
+        window.emulator.primaryInputMode = 'controller';
+        window.emulator.position.set(0, eyeHeightM, 0);
+      }, CONFIG.walk.eyeHeightM);
+      await page.evaluate(() => window.showcase.enterHeadset());
+      const seen = [];
+      const marks = async () => (await page.evaluate(() => window.showcase.headsetEyes())).eyes.map((eye) => ({ mark: eye.mark, drawn: eye.drawn }));
+      seen.push(await marks());
+      for (const on of calls) {
+        expect(await page.evaluate((to) => window.showcase.setWords(to), on)).toEqual({ words: on });
+        seen.push(await marks());
+      }
+      expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
+      await done(page);
+      return seen;
+    };
+    const [shown, off, onAgain] = await eyesOf({}, [false, true]);
+    const [hidden, on] = await eyesOf({ [WORDS_WORD]: WORDS_OFF }, [true]);
+    expect(shown.length).toBe(2);
+    // The lines of the reading test are in each eye of the page opened with the words, or the test would tell nothing.
+    shown.forEach((eye, i) => {
+      expect(eye.mark).not.toBe(hidden[i].mark);
+      expect(eye.drawn).toBeGreaterThan(hidden[i].drawn);
+    });
+    expect(off).toEqual(hidden);
+    expect(onAgain).toEqual(shown);
+    expect(on).toEqual(shown);
+  });
+
   test('an emulator run: the greys of the stand-ins in a session are the flat view\'s, within one step of 255: the drawer applies the flat view\'s curve and the display\'s transfer itself where no last pass runs', async () => {
     const size = CONFIG.formats.preview;
     // The two presets the greys were measured at on the site as it ships: the start, and the hall of roots.
