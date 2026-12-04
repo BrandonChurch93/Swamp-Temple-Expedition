@@ -448,6 +448,30 @@ export function grainFaults(bytes: Uint8Array, material: string, row: string, un
   return faults;
 }
 
+/**
+ * The count of points a model file holds for the mesh of `material`, held under `under`: with fewer a triangle names its three points in two
+ * bytes each, and the file says so (the data file's `stonePointsUnder`; the bake stops at that count).
+ */
+export function pointCountFaults(bytes: Uint8Array, material: string, under: number): string[] {
+  const glb = readGlb(bytes);
+  const faults: string[] = [];
+  let points = 0;
+  let found = false;
+  for (const mesh of glb.json.meshes ?? []) {
+    for (const prim of mesh.primitives) {
+      if (glb.json.materials?.[prim.material ?? -1]?.name !== material) continue;
+      found = true;
+      points += glb.json.accessors?.[prim.attributes.POSITION]?.count ?? 0;
+      const list = prim.indices === undefined ? undefined : glb.json.accessors?.[prim.indices];
+      if (!list) faults.push(`the mesh of "${material}" has no list of its triangles' points.`);
+      else if (list.componentType !== USHORT) faults.push(`the mesh of "${material}" names its triangles' points in other than two bytes each.`);
+    }
+  }
+  if (!found) faults.push(`no mesh of "${material}" in the file.`);
+  if (points >= under) faults.push(`the mesh of "${material}" holds ${points} points in the file, not under ${under}.`);
+  return faults;
+}
+
 export interface HeadData {
   numbers: Record<string, { v?: unknown; note?: string }>;
   sheet: Record<string, unknown>;
@@ -492,10 +516,17 @@ export interface UnseenRecord {
 /**
  * The walk's own ground as the bake reads it, as one line of text: the floors and the solids the walk makes of
  * the layout, the height of the walker's eyes and the width of his body. The copy that lies beside the data
- * file is this text; the bake names the copy it read by its sha256.
+ * file is this text; the bake names the copy it read by its sha256. Of a floor the text holds what tells where
+ * his eyes can be: its id, its shape, whether he can fall onto it and the units in whose states it is no floor.
+ * What the floor is made of (its ground kind, for the sound of his steps) moves no eye and is left out, so that
+ * no bake runs again for it (the lead's note n2460, Dec 4, 2026).
  */
-export function groundText(ground: { floors: unknown; solids: unknown }, walk: { eyeHeightM: number; bodyWidthM: number }): string {
-  return JSON.stringify({ eyeHeightM: walk.eyeHeightM, floors: ground.floors, solids: ground.solids, bodyWidthM: walk.bodyWidthM });
+export function groundText(
+  ground: { floors: readonly { id: string; shape: unknown; fall?: boolean; notIn?: readonly string[] }[]; solids: unknown },
+  walk: { eyeHeightM: number; bodyWidthM: number },
+): string {
+  const floors = ground.floors.map((f) => ({ id: f.id, shape: f.shape, fall: f.fall, notIn: f.notIn }));
+  return JSON.stringify({ eyeHeightM: walk.eyeHeightM, floors, solids: ground.solids, bodyWidthM: walk.bodyWidthM });
 }
 
 /**

@@ -44,6 +44,63 @@ export interface OutsideFacts {
   soft?: readonly SoftPlace[];
 }
 
+/**
+ * A wake on the water at a tick: where the thing that moves parts the water, the way it heads there in plan
+ * (x and z, any length), how fast it goes, and how strong (1 = afloat, less as it lies deeper).
+ */
+export interface Wake {
+  x: number;
+  z: number;
+  heading: readonly [number, number];
+  speedMps: number;
+  strong01: number;
+}
+
+/** One wake as the water's shader takes it: the place and the heading (x, z, heading x, heading z), and its run (the arms' length in metres, the strength). */
+export interface WakeSlot {
+  at: readonly [number, number, number, number];
+  run: readonly [number, number];
+}
+
+/**
+ * The wakes the water draws of those handed in: the first `max`, the strongest first (then by place, so that the
+ * order never rests on the order of the list), each with its heading made one long and its arms as long as the
+ * way the thing comes in `lifeSeconds`. A mark that stands still or has no strength draws nothing; an empty slot
+ * is all noughts.
+ */
+export function wakeSlots(wakes: readonly Wake[], max: number, lifeSeconds: number): WakeSlot[] {
+  const drawn = wakes.filter((wake) => wake.speedMps > 0 && wake.strong01 > 0 && Math.hypot(wake.heading[0], wake.heading[1]) > 0)
+    .sort((a, b) => b.strong01 - a.strong01 || a.x - b.x || a.z - b.z);
+  return Array.from({ length: max }, (_, i): WakeSlot => {
+    const wake = drawn[i];
+    if (!wake) return { at: [0, 0, 0, 0], run: [0, 0] };
+    const length = Math.hypot(wake.heading[0], wake.heading[1]);
+    return { at: [wake.x, wake.z, wake.heading[0] / length, wake.heading[1] / length], run: [wake.speedMps * lifeSeconds, Math.min(1, wake.strong01)] };
+  });
+}
+
+/**
+ * How high a wake's crests stand at a place on the water, from -1 to 1 times the strength, in plain numbers for
+ * the tests: the shader (`waterFrag`, Wakes) lays the slope of this height across the arm (its cosine is this
+ * sine's slope), with the same band, the same fade and the same arms. Nought before the mark; behind it two arms
+ * open at the half angle, the crests side by side across each arm, fading with the way behind.
+ */
+export function wakeCrestAt(x: number, z: number, slot: WakeSlot, w: { wakeHalfAngleDeg: number; wakeCrestWidthM: number; wakeCrests: number }): number {
+  const [armM, strong] = slot.run;
+  if (armM <= 0 || strong <= 0) return 0;
+  const off = [x - slot.at[0], z - slot.at[1]];
+  const behind = -(off[0] * slot.at[2] + off[1] * slot.at[3]);
+  if (behind <= 0) return 0;
+  const aside = [-slot.at[3], slot.at[2]];
+  const side = off[0] * aside[0] + off[1] * aside[1] < 0 ? -1 : 1;
+  const half = (w.wakeHalfAngleDeg * Math.PI) / 180;
+  const out = [side * aside[0] * Math.cos(half) + slot.at[2] * Math.sin(half), side * aside[1] * Math.cos(half) + slot.at[3] * Math.sin(half)];
+  const u = off[0] * out[0] + off[1] * out[1];
+  const bandM = (w.wakeCrests * w.wakeCrestWidthM) / 2;
+  const rise = Math.min(1, Math.max(0, behind / w.wakeCrestWidthM));
+  return strong * Math.exp(-(u * u) / (bandM * bandM)) * Math.exp(-behind / armM) * rise * rise * (3 - 2 * rise) * Math.sin((2 * Math.PI * u) / w.wakeCrestWidthM);
+}
+
 /** A ring on the water: where it started, when (in seconds of the clock), and how strong (1 = a thrown stone). */
 export interface Ring {
   x: number;
@@ -92,7 +149,7 @@ void main() {
   gl_Position = projectionMatrix * viewMatrix * w;
 }
 `;
-const waterFrag = (waves: number, rings: number) => /* glsl */ `
+const waterFrag = (waves: number, rings: number, wakes: number) => /* glsl */ `
 precision highp sampler3D;
 precision highp sampler2DShadow;
 uniform sampler2D tMirror;
@@ -123,6 +180,10 @@ uniform vec4 uWaves[${waves}];
 uniform vec4 uRings[${rings}];
 uniform vec4 uRing;
 uniform vec2 uRingSlope;
+uniform vec4 uWakes[${wakes}];
+uniform vec2 uWakeRun[${wakes}];
+uniform vec4 uWake;
+uniform vec2 uWakeCrest;
 uniform vec4 uUnder;
 uniform vec3 uMurk;
 varying vec3 vWorld;
@@ -154,6 +215,25 @@ void main() {
     float band = exp(-(u * u) / (uRing.z * uRing.z)) * exp(-age / uRing.w) / (1.0 + d);
     float fine = (abs(dx.x) + abs(dx.y) + abs(dy.x) + abs(dy.y)) * 6.2831853 / uRing.y;
     g += (off / d) * (uRingSlope.x * ring.w * band * cos(6.2831853 * u / uRing.y) * (1.0 - smoothstep(uFade.x, uFade.y, fine)));
+  }
+  // Wakes: behind each thing that moves through the water two arms of crests open as a V and fade with the way
+  // it has come. The mark gives the place, the heading, the speed and the strength; the water draws the rest.
+  for (int i = 0; i < ${wakes}; i++) {
+    vec4 wake = uWakes[i];
+    vec2 run = uWakeRun[i];
+    if (run.x <= 0.0 || run.y <= 0.0) continue;
+    vec2 off = vWorld.xz - wake.xy;
+    float behind = -dot(off, wake.zw);
+    if (behind <= 0.0) continue;
+    vec2 aside = vec2(-wake.w, wake.z);
+    float side = dot(off, aside) < 0.0 ? -1.0 : 1.0;
+    // Out from the arm, square to it: the arm lies where the way aside is the way behind times the opening's tangent.
+    vec2 out2 = side * aside * uWake.z + wake.zw * uWake.w;
+    float u = dot(off, out2);
+    // The crests lie side by side across the arm, uWakeCrest.x apart, over a band uWakeCrest.y to either side.
+    float band = exp(-(u * u) / (uWakeCrest.y * uWakeCrest.y)) * exp(-behind / run.x) * smoothstep(0.0, uWakeCrest.x, behind);
+    float fine = (abs(dx.x) + abs(dx.y) + abs(dy.x) + abs(dy.y)) * 6.2831853 / uWakeCrest.x;
+    g += out2 * (uWake.y * run.y * band * cos(6.2831853 * u / uWakeCrest.x) * (1.0 - smoothstep(uFade.x, uFade.y, fine)));
   }
   vec3 n = normalize(vec3(-g.x, 1.0, -g.y));
   float cosV = max(dot(n, V), 0.0);
@@ -799,7 +879,7 @@ export class OutsideLook implements DrawableScene {
     shoreTexture.needsUpdate = true;
     const noise = noiseTexture(noiseCube(facts.seed, look.fog.noiseSide, look.fog.noiseOctaveShares, look.fog.noiseContrast), look.fog.noiseSide);
     this.waterMaterial = new THREE.ShaderMaterial({
-      vertexShader: WATER_VERT, fragmentShader: waterFrag(w.rippleCount, w.ringMax), fog: false, side: THREE.DoubleSide,
+      vertexShader: WATER_VERT, fragmentShader: waterFrag(w.rippleCount, w.ringMax, w.wakeMax), fog: false, side: THREE.DoubleSide,
       // The surface lies over what stands in the water and lets it through by the share the shader gives.
       transparent: true, depthWrite: true, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor,
       uniforms: {
@@ -817,6 +897,10 @@ export class OutsideLook implements DrawableScene {
         uShadowBias: { value: w.shadowBias }, uWaves: { value: ripples(facts.seed, w).map((r) => new THREE.Vector4(...r)) },
         uRings: { value: Array.from({ length: w.ringMax }, () => new THREE.Vector4(0, 0, 0, 0)) },
         uRing: { value: new THREE.Vector4(w.ringSpeedMps, w.ringLengthM, w.ringWidthM, w.ringLifeSeconds) }, uRingSlope: { value: new THREE.Vector2(w.ringSlope, 0) },
+        uWakes: { value: Array.from({ length: w.wakeMax }, () => new THREE.Vector4(0, 0, 0, 0)) },
+        uWakeRun: { value: Array.from({ length: w.wakeMax }, () => new THREE.Vector2(0, 0)) },
+        uWake: { value: new THREE.Vector4(Math.tan(w.wakeHalfAngleDeg * Math.PI / 180), w.wakeSlope, Math.cos(w.wakeHalfAngleDeg * Math.PI / 180), Math.sin(w.wakeHalfAngleDeg * Math.PI / 180)) },
+        uWakeCrest: { value: new THREE.Vector2(w.wakeCrestWidthM, w.wakeCrests * w.wakeCrestWidthM / 2) },
         uUnder: { value: new THREE.Vector4(w.underWindowCos, w.underWindowSoft, w.underWindowLight, w.underMirror01) }, uMurk: { value: new THREE.Vector3() },
       },
     });
@@ -958,6 +1042,19 @@ export class OutsideLook implements DrawableScene {
   setRings(rings: readonly Ring[]): void {
     this.rings = [...rings].sort((x, y) => y.bornSeconds - x.bornSeconds || x.x - y.x || x.z - y.z);
     this.placeRings();
+  }
+
+  /**
+   * Hands the wakes of the water at this tick: of the marks handed in, the first `water.wakeMax` are drawn, the
+   * strongest first. A mark that stands still or has no strength draws nothing.
+   */
+  setWakes(wakes: readonly Wake[]): void {
+    const at = this.waterMaterial.uniforms.uWakes.value as THREE.Vector4[];
+    const run = this.waterMaterial.uniforms.uWakeRun.value as THREE.Vector2[];
+    wakeSlots(wakes, at.length, this.facts.look.water.wakeLifeSeconds).forEach((slot, i) => {
+      at[i].set(...slot.at);
+      run[i].set(...slot.run);
+    });
   }
 
   private placeRings(): void {

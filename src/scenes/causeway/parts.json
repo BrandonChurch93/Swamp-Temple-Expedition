@@ -308,7 +308,7 @@
         ],
         "script": {
           "branch": "agent/hero-bake",
-          "commit": "73c65d23",
+          "commit": "0b237d9c",
           "path": "pipeline/blender/causeway/sample/sculpt_head.py"
         }
       }
