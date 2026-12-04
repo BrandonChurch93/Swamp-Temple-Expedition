@@ -63,7 +63,7 @@ export interface ArrivalAt {
   where: 'line' | 'under' | 'rest';
   /** How far along the line of the crossing its nose is, in metres: the whole line from the tick it is under. */
   alongM: number;
-  /** Its nose's place on the plan, at the layout's own height there: on the line, and at its rest from the tick it is under. */
+  /** Its place on the plan, at the layout's own height there: on the line its nose's; from the tick it is under its rest, the `centre` of its solid in the layout, which is its middle. */
   p: Vec3;
   /** How far under it lies, as a share of the depth at which its own code has it wholly under: 0 afloat, 1 wholly under. */
   under01: number;
