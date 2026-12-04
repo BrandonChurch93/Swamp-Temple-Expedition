@@ -410,6 +410,37 @@ export function rideIn(sources: WalkSources, preset: string, stop = 0): { from: 
   return null;
 }
 
+/**
+ * The floor the walker comes in on, or null: a moving floor he stands on that is on its way in along the line of a
+ * solid of the layout (`line_in` of world/layout.json, a solid of the unit of the state he is in), short of the
+ * line's end. While it is, it is the one floor of his move, so that its edge is shut on every side, as the side
+ * edges of a deck with nothing beside it are: he slides along it and leaves it nowhere, whatever floor it passes.
+ * From the tick it lies at the line's end, its rest, the floors beside it are his again and he steps off onto
+ * them (the manager's ruling of Dec 3, 2026, 5:49 PM MT). A state of another unit is not ruled by this: the ride
+ * out of the escape is the escape's. No set-back and no words come of it.
+ */
+function comingIn(world: World, state: WorldState, moving: readonly { moving: Moving }[]): Floor | null {
+  const unit = indexOf(world).states.get(state.walker.table.at)?.unit;
+  const lines = world.sources.layout.areas.filter((a) => a.unit === unit).flatMap((a) => a.solids.filter((s) => s.moves && s.line_in && s.line_in.length > 1).map((s) => s.line_in!));
+  if (lines.length === 0) return null;
+  const [x, y, z] = state.walker.feet;
+  for (const f of moving.flatMap((m) => m.moving.floors)) {
+    if (!inside(f.shape, x, z) || topOf(f.shape) !== y) continue;
+    const [cx, cz] = [f.shape.centre[0], f.shape.centre[2]];
+    for (const line of lines) {
+      const [a, b] = [line[0], line[line.length - 1]];
+      const [lx, lz] = [b[0] - a[0], b[2] - a[2]];
+      const length = Math.hypot(lx, lz);
+      if (length <= EPS_M) continue;
+      // How far along the line its middle lies, and how far off it to the side.
+      const on = ((cx - a[0]) * lx + (cz - a[2]) * lz) / length;
+      const off = Math.abs((cx - a[0]) * lz - (cz - a[2]) * lx) / length;
+      if (off <= EPS_M && on >= -EPS_M && on < length - EPS_M) return f;
+    }
+  }
+  return null;
+}
+
 function rigAt(world: World, preset: string, at: string): WalkerPart['rig'] {
   const back = setBackPresets(world).find((x) => x.name === preset);
   // The stop of the state the preset makes; presetPlace holds it to the preset's own unit.
@@ -515,7 +546,9 @@ export function stepState(world: World, before: WorldState, inputs: TickInputs):
   const events: TickEvent[] = [];
   const was = movingOf(world, before);
   const waters = [...world.ground.waters, ...was.flatMap((m) => m.moving.waters)];
-  const floors = [...world.ground.floors, ...was.flatMap((m) => m.moving.floors)];
+  // The deck of a boat that comes in is his one floor till it lies at its rest: its edge is shut on every side.
+  const deck = comingIn(world, before, was);
+  const floors = deck ? [deck] : [...world.ground.floors, ...was.flatMap((m) => m.moving.floors)];
 
   // 1. The walker turns and moves. A turn of the rig is about the body, so that a turn alone moves nobody.
   const y0 = before.walker.feet[1];

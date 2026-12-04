@@ -35,7 +35,7 @@ For the builders of `src/scenes/`, `src/hands/` and `src/creatures/`. Written by
    - `shapes`: `contract.ts` 111 to 120 (`MovingShape`). `solid` stops the body. `touch` sets the walker back when
      the shape meets his body; the walk finds that from the shapes at every tick, so hand in the true shape.
    - `waters`: water that rises. It gets the walker at the tick its surface closes over his eyes.
-   - `floors`: the two boats and nothing else. A walker who stands on one is carried by as much as it moved. One under a preset's place, or at the start of its ride (`rideIn`, `state.ts`), is where he is made; `make` then runs once more, with him on it.
+   - `floors`: the two boats and nothing else. A walker who stands on one is carried by as much as it moved. One under a preset's place, or at the start of its ride (`rideIn`, `state.ts`), is where he is made; `make` then runs once more, with him on it. One that comes in along a `line_in` of his state's unit is his one floor till it lies at the line's end: its edge is shut on every side, and he steps off at its rest.
 
 ## What a system does at a tick
 
@@ -74,7 +74,7 @@ The walk itself reports only the goings that name no thing (point 5) and the dan
 
 - `timing.ts`: `spiderDropTicks(world)`, the least wait from a return to the spider's next drop; `standingRiseMps(world, room)` and `waterNext(world,
   surfaceYM, eyesYM, gainedM, riseMps, eyesAheadYM)`, a room's water one tick on (it never falls; the caller hands in his eyes on the lowest floor ahead); `speedInWaterMps(world, dryMps, depthM)`: his speed at a depth, from the dry speed to `walk.wadeSpeedMps` at `walk.build.wadeFullDepthM`; `cueTimesInTicks`, `beatTicks`, `changeTicks(world, act)`:
-  the swarm's, the tap's, the stand-off's and a mechanism's times; `beginsWalk(world, before)`: the one tick for the cues of the start.
+  the swarm's, the tap's, the stand-off's and a mechanism's times; `beginsWalk(world, before)`: the walk's first tick in the first state (the bow's cue sounds when the bow meets the dock, by the landing's system).
 - `words.ts`: `wordsPlace(numbers, thing, eyes, atShutWay)`, where the words of a dropped thing stand.
 - `logline.ts`: `logRunOf(sources)`, `swingAt(swing, log, seconds)`, `logShape(log, spikeReachM, acrossM)`: the swing and
   the shape that `logs.test.ts` passes. It takes the unit's own logs once a system hands in a `touch` shape in the log run.
