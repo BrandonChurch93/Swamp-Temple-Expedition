@@ -23,7 +23,7 @@ export interface PerformBuild {
   roundTo: number; paceVary01: number; wanderDeg: number; heldSeconds: number;
   lookSeconds: [number, number];
   feelVeerMostDeg: number; brakeWayShare01: number; stepBackMostSteps: number; cutRopeShortOfReachM: number; cutRopeDropM: number;
-  comeSeconds: number; wayOnSeconds: number; headActSeconds: number; bendBelowM: number;
+  comeSeconds: number; wayOnSeconds: number; headActSeconds: number; bendBelowM: number; glanceCarryLowerM: number;
   stepBackStepTimes: [number, number]; logSlacksM: number[];
   curtainStandBackM: number; curtainPasses: PassRow[];
   curtainHandUnderM: number; curtainEyesLowShare01: number; curtainEyesAsideM: number; curtainPassSmoothTimes: number;
@@ -46,7 +46,7 @@ const NUMBERS = [
   'idleHeadDeg', 'idleHandM', 'armSwingM', 'handSettleSeconds', 'swingSettleSeconds', 'reachSecondsPerM', 'reachLeastSeconds', 'reachBulge01', 'reachVary01',
   'armReachM', 'standOffM', 'gripWithin01', 'liftM', 'duckM', 'swingSpeedTimes', 'swingLengthM', 'walkLookDownDeg', 'clearHeadHandM', 'clearHandsM', 'clearWorldM',
   'smoothFeetMps2', 'smoothTurnDegPerSecond2', 'smoothHeadDegPerSecond2', 'smoothHandMps2', 'roundTo', 'paceVary01', 'wanderDeg', 'heldSeconds',
-  'feelVeerMostDeg', 'brakeWayShare01', 'stepBackMostSteps', 'cutRopeShortOfReachM', 'cutRopeDropM', 'comeSeconds', 'wayOnSeconds', 'headActSeconds', 'bendBelowM', 'curtainStandBackM',
+  'feelVeerMostDeg', 'brakeWayShare01', 'stepBackMostSteps', 'cutRopeShortOfReachM', 'cutRopeDropM', 'comeSeconds', 'wayOnSeconds', 'headActSeconds', 'bendBelowM', 'glanceCarryLowerM', 'curtainStandBackM',
   'curtainHandUnderM', 'curtainEyesLowShare01', 'curtainEyesAsideM', 'curtainPassSmoothTimes', 'wayTrunkTallTimes', 'wayTrunkMostShare01', 'wayLookSolidMostShare01',
 ] as const;
 
