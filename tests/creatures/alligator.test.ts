@@ -10,6 +10,7 @@ import { faultsOf } from '../../src/core/draw.ts';
 import type { System, TickEvent, Vec3, World, WorldState } from '../../src/walk/contract.ts';
 import type { Input } from '../../src/walk/types.ts';
 import { arrivalAt, arrivalBegins, arrivalOf } from '../../src/walk/arrival.ts';
+import { scatterAt, scatterOf } from '../../src/walk/scatter.ts';
 import { makeState, makeWorld, setBackPresets, slotOf, stepState, stillInputs } from '../../src/walk/state.ts';
 import { distFlat } from '../../src/creatures/math.ts';
 import { systems } from '../../src/creatures/systems.ts';
@@ -24,15 +25,18 @@ import { ROOT, sources } from './hall.ts';
 const MAX_TICKS = 3000;
 const FIRST_ACT = 20;
 const GUIDE = 'test guide';
+/** The speed at which the two of the escape made off in the old way, the days before the walk's timetable laid them, in metres a second: the test's own, for its broken copy alone. No key of the config holds it any more. */
+const OLD_WAY_SCATTER_MPS = 3;
 
-interface ATick { tick: number; at: string; events: TickEvent[]; slot: AlligatorSlot }
+/** `boatWasM`: the metres the boat of the escape had gone at the tick before, as the world's part of that name kept them; 0 where the world has none. */
+interface ATick { tick: number; at: string; events: TickEvent[]; slot: AlligatorSlot; boatWasM: number }
 interface Played { world: World; ticks: ATick[] }
 
 const seed = sources.config.seed;
 const limits = limitsOf();
 
 /** A world with the creatures and a guide before them, who does the walker's acts of a script at their ticks, as the scenes' own systems will. */
-function worldWith(script: Record<number, Input>): World {
+function worldWith(script: Record<number, Input>, boat?: System<{ boatM: number }>): World {
   const guide: System<{ guide: true }> = {
     name: GUIDE,
     make: () => ({ guide: true }),
@@ -42,7 +46,15 @@ function worldWith(script: Record<number, Input>): World {
       return slot;
     },
   };
-  return makeWorld(sources, [guide, ...systems]);
+  return makeWorld(sources, boat === undefined ? [guide, ...systems] : [guide, boat, ...systems]);
+}
+
+/**
+ * A stand-in for the boat of the escape: the part of the state that keeps the metres the boat has gone, under the
+ * name of the escape's unit. It goes on by so much a tick while the table stands in the state of the boat.
+ */
+function boatOf(unit: string, state: string, tickM: number): System<{ boatM: number }> {
+  return { name: unit, make: () => ({ boatM: 0 }), step: (slot, ctx) => (ctx.table().at === state ? { boatM: slot.boatM + tickM } : slot) };
 }
 
 /** The state of a preset with the table set to a state of that preset's unit: where the walker has come to on his way through it. */
@@ -54,10 +66,12 @@ function stateAt(world: World, preset: string, at?: string): WorldState {
 function play(world: World, from: WorldState, ticks: number): Played {
   const out: ATick[] = [];
   let state = from;
+  const boatUnit = alligatorNumbers(world).boatUnit;
   for (let i = 0; i < ticks; i += 1) {
+    const kept = (state.slots[boatUnit] as { boatM?: number } | undefined)?.boatM;
     const stepped = stepState(world, state, stillInputs(world));
     state = stepped.state;
-    out.push({ tick: state.tick, at: state.walker.table.at, events: stepped.events, slot: slotOf<AlligatorSlot>(state, ALLIGATOR) });
+    out.push({ tick: state.tick, at: state.walker.table.at, events: stepped.events, slot: slotOf<AlligatorSlot>(state, ALLIGATOR), boatWasM: kept ?? 0 });
   }
   return { world, ticks: out };
 }
@@ -132,13 +146,21 @@ function lineFaults(run: Played, lines: Vec3[][] = layoutLines().all): string[] 
   return out;
 }
 
-/** Never by a clock of its own: an animal moves only toward where its beat takes it, no faster than the config's speeds, and a new beat begins only at a tick the table moved. */
+/**
+ * Never by a clock of its own: an animal moves only toward where its beat takes it, no faster than the config's speed
+ * of its glide, and a new beat begins only at a tick the table moved. The two of the escape go by the boat's metres:
+ * each no further in a tick than its share of its line for the metres the boat went on between the two ticks. The
+ * animal of the arrival goes by the walk's timetable, tick by tick.
+ */
 function clockFaults(run: Played, before: AlligatorSlot): string[] {
   const n = alligatorNumbers(run.world);
-  const fastest = Math.max(n.glideTickM, n.scatterTickM);
   const out: string[] = [];
   let was = before;
+  let wasBoatM: number | undefined;
   for (const t of run.ticks) {
+    const two = BEATS[t.slot.beat] === 'scatter' ? scatterOf(run.world) : undefined;
+    const boatWentM = wasBoatM === undefined ? 0 : t.boatWasM - wasBoatM;
+    wasBoatM = t.boatWasM;
     const moved = t.events.some((e) => e.kind === 'table' && e.event.kind === 'moved');
     if (t.slot.beat !== was.beat && !moved) out.push(`tick ${t.tick}: beat ${t.slot.beat} begins and the table has not moved`);
     if (t.slot.beat === was.beat) {
@@ -146,7 +168,10 @@ function clockFaults(run: Played, before: AlligatorSlot): string[] {
         // It leaves one line for another only wholly under, where it is not drawn (the arrival: from the end of its crossing to its rest).
         if (a.line !== was.animals[i].line) { if (shows(a, n)) out.push(`tick ${t.tick}: animal ${i} leaves line ${was.animals[i].line} for line ${a.line} and shows`); return; }
         const step = a.alongM - was.animals[i].alongM;
-        if (step < 0 || step > fastest + 1e-12) out.push(`tick ${t.tick}: animal ${i} moves ${step.toFixed(4)} m in a tick`);
+        // The animal of the arrival goes by the walk's timetable: no further in a tick than the timetable has its nose go on its line.
+        const [timedWas, timedNow] = t.slot.arrives === true ? [arrivalAt(run.world, t.tick - 1), arrivalAt(run.world, t.tick)] : [undefined, undefined];
+        const fastest = two !== undefined ? (n.lines[a.line].lengthM * boatWentM) / (two.underBoatM - two.startBoatM) : timedNow === undefined ? n.glideTickM : timedNow.where === 'line' && timedWas.where === 'line' ? timedNow.alongM - timedWas.alongM : 0;
+        if (step < 0 || step > fastest + 1e-9) out.push(`tick ${t.tick}: animal ${i} moves ${step.toFixed(4)} m in a tick`);
         if (a.alongM > n.lines[a.line].lengthM + 1e-9) out.push(`tick ${t.tick}: animal ${i} is past the end of its line`);
       });
     }
@@ -178,6 +203,42 @@ function arrivalFaults(run: Played): string[] {
       if (animal.line !== 0 || distFlat(middle, at.p) > 1e-6) out.push(`tick ${t.tick}: its middle is ${distFlat(middle, at.p).toFixed(3)} m from its rest (line ${animal.line})`);
     }
     if ((t.slot.arrives === true) !== t.tick < a.afloatTick) out.push(`tick ${t.tick}: the timetable's mark is ${t.slot.arrives === true ? 'on' : 'off'} the slot`);
+  }
+  return out;
+}
+
+/**
+ * The two of the escape (kit/addenda/009, rule 9) as the walk's timetable has them (src/walk/scatter.ts), by the
+ * metres the boat had gone at the tick before: each at its rest, eyes up, until the boat is beyond the timetable's
+ * start; then so far along its own line, its nose where the timetable has it; from its eyes up to wholly under by
+ * the timetable's share; drawn where the timetable says drawn and nowhere else; under, each, when the wave's front
+ * stands at the end of its line; and the beat's cues once, at the first tick the boat is beyond the start.
+ * The two follow the boat one tick behind, and that stands (the lead's note n2350, Dec 4, 2026): the walk's contract hands a system the state of the tick before and no other part of this tick, so the timetable is held here at the metres of the tick before, 0.022 m of the boat short of this tick's; a test of another folder that holds the two against the boat allows that one tick.
+ */
+function scatterFaults(run: Played): string[] {
+  const n = alligatorNumbers(run.world);
+  const s = scatterOf(run.world);
+  const out: string[] = [];
+  let told = false;
+  for (const t of run.ticks) {
+    if (BEATS[t.slot.beat] !== 'scatter') continue;
+    const table = scatterAt(run.world, t.boatWasM);
+    const beyond = t.boatWasM > s.startBoatM;
+    const cues = cuesFrom(t, ALLIGATOR);
+    if (cues.length > 0 !== (beyond && !told)) out.push(`tick ${t.tick}: the beat's cues ${cues.length > 0 ? 'fall' : 'do not fall'}, and the boat is ${beyond ? '' : 'not '}beyond the timetable's start${told ? ', where they have fallen before' : ''}`);
+    if (cues.length > 0) told = true;
+    if ((t.slot.owes === true) === told) out.push(`tick ${t.tick}: the mark of the cues owed is ${t.slot.owes === true ? 'on' : 'off'} the slot`);
+    if (t.slot.animals.length !== table.length) { out.push(`tick ${t.tick}: ${t.slot.animals.length} animals`); continue; }
+    t.slot.animals.forEach((animal, i) => {
+      const k = n.escapeLines.indexOf(animal.line);
+      if (k < 0) { out.push(`tick ${t.tick}: animal ${i} is on line ${animal.line}, none of the two of the escape`); return; }
+      const at = table[k];
+      const deepM = n.eyesDepthM + at.under01 * (n.underDepthM - n.eyesDepthM);
+      if (shows(animal, n) !== at.drawn) out.push(`tick ${t.tick}: animal ${i} ${shows(animal, n) ? 'shows' : 'does not show'}, and the timetable has it ${at.drawn ? 'drawn' : 'not drawn'}`);
+      if (Math.abs(animal.deepM - deepM) > 1e-9) out.push(`tick ${t.tick}: animal ${i} lies ${animal.deepM.toFixed(4)} m deep, and the timetable has it ${deepM.toFixed(4)} m deep`);
+      if (distFlat(noseOf(animal, n), at.p) > 1e-6) out.push(`tick ${t.tick}: the nose of animal ${i} is ${distFlat(noseOf(animal, n), at.p).toFixed(3)} m from where the timetable has it on its line`);
+      if (t.boatWasM >= s.animals[k].frontBoatM && shows(animal, n)) out.push(`tick ${t.tick}: animal ${i} shows, and the wave's front stands at the end of its line`);
+    });
   }
   return out;
 }
@@ -501,13 +562,17 @@ describe('the alligator: every line of its `does` is played, each started by the
     expect(lineFaults(run)).toEqual([]);
   });
 
-  it('in the escape two alligators scatter from the wave as the boat passes: two animals, each on its own line of the layout, and under at its end', () => {
+  it('in the escape two alligators scatter from the wave as the boat passes: the walk\'s timetable lays the two by the boat\'s metres, each on its own line of the layout, and each is under at its end before the wave\'s front is there', () => {
     const scratch = worldWith({});
     const n0 = alligatorNumbers(scratch);
     const into = actInto(scratch, n0.states.scatter);
-    const world = worldWith({ [FIRST_ACT]: input(scratch, into.id) });
+    // The boat of the test: it goes on from the tick the table stands in the state of the boat, and is where the wave's front stands at the further line's end at half the run.
+    const farM = Math.max(...scatterOf(scratch).animals.map((a) => a.frontBoatM));
+    const world = worldWith({ [FIRST_ACT]: input(scratch, into.id) }, boatOf(n0.boatUnit, n0.states.scatter, farM / (MAX_TICKS / 2)));
     const n = alligatorNumbers(world);
+    const s = scatterOf(world);
     const beat = beatOfName(world, 'scatter');
+    expect(n.boatUnit).toBe(unitOfArea(world, beat.area));
     const from = stateAt(world, unitOfArea(world, beat.area), into.from);
     const first = startSlot(world, from);
     expect(first.beat).toBe(BEATS.indexOf('eyes'));
@@ -515,17 +580,50 @@ describe('the alligator: every line of its `does` is played, each started by the
     const begun = run.ticks[FIRST_ACT - 1];
     expect(begun.at).toBe(n.states.scatter);
     expect(begun.slot.beat).toBe(BEATS.indexOf('scatter'));
-    expect(begun.slot.animals.length).toBe(2);
-    expect(begun.slot.animals.map((a) => a.line)).toEqual(n.scatterLines);
+    // As the beat begins the two lie at the starts of their lines, eyes up, and stay there: no cue falls yet.
+    expect(begun.slot.animals).toEqual(n.scatterLines.map((line) => ({ line, alongM: 0, deepM: n.eyesDepthM })));
     expect(new Set(n.scatterLines).size).toBe(2);
-    expect(cuesFrom(begun, ALLIGATOR)).toEqual(beat.cues);
-    expect(run.ticks.filter((t) => cuesFrom(t, ALLIGATOR).length > 0).map((t) => t.tick)).toEqual([begun.tick]);
-    // Both are drawn while they move off, each as its own part; at the ends of their lines they are under, and nothing is drawn.
-    const mid = run.ticks[FIRST_ACT + 5];
+    expect(cuesFrom(begun, ALLIGATOR)).toEqual([]);
+    // The lines of the timetable are the animal's own two, in the layout's order.
+    n.escapeLines.forEach((line, k) => expect(n.lines[line].lengthM).toBeCloseTo(s.animals[k].lengthM, 9));
+    expect([...n.escapeLines].sort()).toEqual([...n.scatterLines].sort());
+    // The beat's cues fall once, at the first tick the boat is beyond the timetable's start; there each makes off.
+    const off = run.ticks.find((t) => t.boatWasM > s.startBoatM)!;
+    expect(off.tick).toBeGreaterThan(begun.tick);
+    expect(cuesFrom(off, ALLIGATOR)).toEqual(beat.cues);
+    expect(run.ticks.filter((t) => cuesFrom(t, ALLIGATOR).length > 0).map((t) => t.tick)).toEqual([off.tick]);
+    expect(run.ticks[off.tick - 2].slot.animals.every((a) => a.alongM === 0 && a.deepM === n.eyesDepthM)).toBe(true);
+    expect(off.slot.animals.every((a) => a.alongM > 0)).toBe(true);
+    expect(scatterFaults(run)).toEqual([]);
+    // Each is under before the wave's front stands at the end of its line (rule 9), by the timetable's own metres and by the run.
+    s.animals.forEach((a) => expect(s.underBoatM).toBeLessThan(a.frontBoatM));
+    const under = run.ticks.find((t) => t.slot.animals.every((a) => !shows(a, n)))!;
+    expect(under.boatWasM).toBeLessThan(Math.min(...s.animals.map((a) => a.frontBoatM)));
+    expect(run.ticks.at(-1)!.boatWasM).toBeGreaterThan(farM);
+    // Both are drawn while they make off, each as its own part; at the ends of their lines they are under, and nothing is drawn.
+    const mid = run.ticks.find((t) => t.boatWasM > (s.startBoatM + s.underFromBoatM) / 2)!;
     expect(new Set(drawing.draw(mid.slot, mid.tick, world).map((t) => ('part' in t ? t.part : '')))).toEqual(new Set(ALLIGATOR_PARTS));
     const last = run.ticks.at(-1)!;
     expect(last.slot.animals).toEqual(n.scatterLines.map((line) => ({ line, alongM: n.lines[line].lengthM, deepM: n.underDepthM })));
     expect(drawing.draw(last.slot, last.tick, world)).toEqual([]);
+    // In a world with no part that keeps the boat's metres no boat has gone a metre: the two stay at their rests, and the cues stay owed.
+    const boatless = play(worldWith({ [FIRST_ACT]: input(scratch, into.id) }), stateAt(scratch, unitOfArea(scratch, beat.area), into.from), MAX_TICKS / 4);
+    expect(boatless.ticks.at(-1)!.slot).toEqual({ beat: BEATS.indexOf('scatter'), animals: n.scatterLines.map((line) => ({ line, alongM: 0, deepM: n.eyesDepthM })), owes: true });
+    expect(boatless.ticks.flatMap((t) => cuesFrom(t, ALLIGATOR))).toEqual([]);
+    // Broken: the scatter of the days before (both make off as the beat begins, at the old way's speed, and the cues fall there).
+    const before = (t: ATick): ATick => (t.tick < begun.tick ? t : { ...t, events: t.tick === begun.tick ? off.events : t.tick === off.tick ? [] : t.events, slot: { beat: t.slot.beat, animals: n.scatterLines.map((line) => { const alongM = Math.min(n.lines[line].lengthM, OLD_WAY_SCATTER_MPS * world.tickSeconds * (t.tick - begun.tick + 1)); return { line, alongM, deepM: alongM < n.lines[line].lengthM ? n.eyesDepthM : n.underDepthM }; }) } });
+    const old = scatterFaults({ world, ticks: run.ticks.map(before) }).join('\n');
+    expect(old).toMatch(new RegExp(`tick ${begun.tick}: the beat's cues fall, and the boat is not beyond the timetable's start`));
+    expect(old).toMatch(/from where the timetable has it on its line/);
+    expect(old).toMatch(/does not show, and the timetable has it drawn/);
+    // Broken: the two a second late; the two afloat at the ends of their lines; the cues a second time.
+    const late = scatterFaults({ world, ticks: run.ticks.map((t, i) => (i < 60 ? t : { ...t, slot: run.ticks[i - 60].slot })) }).join('\n');
+    expect(late).toMatch(/from where the timetable has it on its line/);
+    const afloat = scatterFaults({ world, ticks: run.ticks.map((t) => (t.boatWasM < s.underBoatM ? t : { ...t, slot: { ...t.slot, animals: t.slot.animals.map((a) => ({ ...a, deepM: n.eyesDepthM })) } })) }).join('\n');
+    expect(afloat).toMatch(/shows, and the timetable has it not drawn/);
+    expect(afloat).toMatch(/shows, and the wave's front stands at the end of its line/);
+    const twice = scatterFaults({ world, ticks: run.ticks.map((t) => (t.tick === off.tick + 1 ? { ...t, events: off.events } : t)) });
+    expect(twice).toEqual([`tick ${off.tick + 1}: the beat's cues fall, and the boat is beyond the timetable's start, where they have fallen before`]);
     // The two lines are the layout's own two of the escape.
     const escape = layoutLines().escape;
     expect(escape.length).toBe(2);

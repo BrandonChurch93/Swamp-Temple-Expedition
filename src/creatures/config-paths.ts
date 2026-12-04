@@ -77,7 +77,6 @@ export const configPaths: readonly string[] = [
   'creatures.alligator.does',
   'creatures.alligator.build.glideSpeedMps',
   'creatures.alligator.build.leaveRest',
-  'creatures.alligator.build.scatterSpeedMps',
   'creatures.alligator.build.widths01',
   'creatures.alligator.build.waveLengthM',
   'creatures.alligator.build.waveReachM',

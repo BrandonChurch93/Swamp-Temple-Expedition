@@ -69,6 +69,13 @@ export interface AlligatorNumbers {
   leaveRestAt: number;
   /** The lines the two animals of the escape move off along, the big one's first. */
   scatterLines: [number, number];
+  /** The same two lines in the layout's order (`line`, then `line_2`): the order of the walk's timetable of the two (src/walk/scatter.ts). */
+  escapeLines: [number, number];
+  /**
+   * The unit of the area of the escape's beat in the table: the name of the part of the state in which the metres
+   * the boat has gone along its line are kept (`boatM`), by which the walk's timetable lays the two.
+   */
+  boatUnit: string;
   /** Where along the way in the nose passes the broken end of the boardwalk, and the broken end. */
   passAtM: number;
   brokenEnd: Vec3;
@@ -77,7 +84,6 @@ export interface AlligatorNumbers {
   states: Record<AlligatorBeat, string>;
   toM: Record<AlligatorBeat, number>;
   glideTickM: number;
-  scatterTickM: number;
   sinkTickM: number;
   /** The giving way (kit/addenda/013, rule 1): how near a walker in the water or on the way down may come before it starts, how far it goes under in a tick then, and how many ticks it stays under after its cause is gone. */
   giveWayM: number;
@@ -227,6 +233,8 @@ export function alligatorNumbers(world: World): AlligatorNumbers {
     lines,
     // The big one moves off along the second line of the escape, which starts where the way in left it lying, turned end for end (kit/addenda/008, rule 6); the other along the first.
     scatterLines: [SECOND_LINE, FIRST_LINE],
+    escapeLines: [FIRST_LINE, SECOND_LINE],
+    boatUnit: (world.table.areas.find((a) => a.area === beats.scatter.area) ?? fail(`the table has no area \`${beats.scatter.area}\`, where the beat of the escape has the two.`)).unit,
     crossLine: CROSS_LINE,
     restM,
     leaveRest,
@@ -237,7 +245,6 @@ export function alligatorNumbers(world: World): AlligatorNumbers {
     states,
     toM: { wake: way.at[1], pass: pastPass, eyes: way.lengthM, scatter: 0 },
     glideTickM: n('glideSpeedMps') * world.tickSeconds,
-    scatterTickM: n('scatterSpeedMps') * world.tickSeconds,
     sinkTickM: n('sinkMps') * world.tickSeconds,
     giveWayM: n('giveWayM'),
     giveTickM: n('giveWaySinkMps') * world.tickSeconds,
