@@ -12,15 +12,15 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Review stop 3 (Phase 6, holds the final render and `BUILD COMPLETE`): not reached
 - Opener hold: none
 - Quality check: not reached
-- Wake-up: set. "Swamp Temple Expedition build wake-up", every 15 minutes: a second one, set Dec 4, 2026, 12:26 AM MT, active (MEASURED 12:59 AM MT). The first stays paused: only Brandon can resume it.
+- Wake-up: set. "Swamp Temple Expedition build wake-up", every 15 minutes: a second one, set Dec 4, 2026, 12:26 AM MT, active (MEASURED 1:32 AM MT). The first stays paused: only Brandon can resume it.
 - Extensions: 0
 - Shared rules: `kit/shared/` copied from `studio-workflow` at commit: `f3d58b2` (the planner, Dec 1, 2026); read again in Phase 0 at commit `7921650`: five files byte for byte the same, `PERPLEXITY-FACTS.md` not copied (addendum 001, Part E).
 - Review page: https://www.perplexity.ai/computer/a/swamp-temple-expedition-workin-oXfGJ1OxQE.5bokp68KKVA is the working review page, private, last published Dec 2, 2026, 11:36 PM MT, from commit `ebecfcc`, and again at every phase gate. The public review page: not made (Phase 7).
 - Live address: https://www.perplexity.ai/computer/a/swamp-temple-expedition-l0f3AxwFRreFmM1kWtLoGA is the working address, the private working copy of the world, last published Dec 2, 2026, 11:35 PM MT, from commit `ebecfcc`. On Vercel: none, and nothing goes up there before Brandon's go.
 - Repo: public. It stays public while the build runs (`repo.publicNote`).
-- Open step: batch 18 is green on `agent/tools-batch18` `fe257bc2` (five lines, MEASURED by `tools_builder`): the lead merges `31f92eb4` next. Batch 19 is laid on `agent/tools-batch19` (note n2230).
+- Open step: batch 18 is green (`agent/tools-batch18` `fe257bc2`, MEASURED by `tools_builder`): the lead merges `31f92eb4` next. Batch 19 (notes n2230, n2240, n2245): near, hero, walk, look, far, creatures; its run starts by 1:55 AM MT.
 - Open step: the gate of Phase 2 on `2dd1c44`: 18 of 19 in `tools_builder`'s run. Not there: the blockout played at the Live address, the publish owed. Preview 04 is drawn.
-- Open step: addendum 013: the waterless corners and the lowered head are on `main`; `0abaa38` is in batch 18; `e0b32cc9` (no list made with `put`): check 59 running, for batch 19.
+- Open step: addendum 013: the waterless corners and the lowered head are on `main`; `0abaa38` is in batch 18; `e0b32cc9` (no list made with `put`) is green, in batch 19.
 - Open step: the sound: buying is stopped since Dec 3, 2026, 2:46 PM MT (addendum 010); only Brandon's words lift it; no call is open. `sound_builder` gets other work.
 - Open step: the log owed since `84a1c36`: the manager's mails of Dec 3, 12:20 to 1:42 AM MT; Phase 2's statuses, briefs and reports in short lines.
 - Open step: two kit indexes not yet read by the lead (`kit/01-BRIEF.md`, `kit/09-QA-GAUNTLET.md`), each before the brief that rests on it.
@@ -478,6 +478,7 @@ none
 - Dec 4, 2026, 1:13 AM MT: the carried light's least distance (`agent/look` `eb4a1ec5`): 3 m, strength 8, reach 5.5 m. `look_builder` names the risk itself (STATED): within 3 m the light no longer falls off with distance, and `kit/04-LOOK.md` names light with no falloff as a thing that gives a lantern away. The lead lets the take stand as a working one; it is judged in a walked take before the number stands.
 - Dec 4, 2026, 1:13 AM MT: `agent/perform` `8fd79892` and the emulator's test (notes n2215, n2220): its four alone gave one red, `tests/hands/emulator.test.mjs` (23 lines of a null read), green alone on the same head right after (MEASURED by `perform_builder`); cause UNKNOWN. Ruled: the head goes into batch 19 with the red named, no second four, and the batch's own five lines decide; `hands_builder` finds where the test can read a null under load and makes it wait for the thing itself; a longer timeout is no mend.
 - Dec 4, 2026, 1:13 AM MT: the elbow (note n2220): built on `agent/hands` `cfcf7445` over the forearm's work (the green `6cef4f8`); the order stands and nothing is laid alone onto `main`. MEASURED by `hands_builder`: the 18 red ticks of `agent/perform` `5c7f71ae` are red only with the hands of batch 16; with batch 17's they pass, so `perform_builder` merges `main` and does not wait. The take hash: `main` at `3c4126e` gives `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81` (MEASURED by `hands_builder` and by `scenes_far_builder`, each on its own machine); the older `3a370aa4...` on record ended with batch 16 or 17. A helper hands in on "the same as main's own".
+- Dec 4, 2026, 1:34 AM MT: ruled: a picture that reaches the lead after a status's "Latest pictures" line is committed goes with the next status, so that no status waits for a picture. Tonight's eighteen (the forearm, the causeway head v83, the boardwalk built on the page, the hall's take 25) go with the next one, unopened by the lead, under their builders' words.
 
 ## Calls by the manager
 
@@ -630,7 +631,7 @@ none
 
 - The picture generator's row in `ASSETS.md` holds UNKNOWNs. The first review stop delivered names that in one line, with no question (`kit/06-ASSETS.md`, Terms of the tools).
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until the manager mails a commit that has the comparison pictures. Nothing is held.
-- Disk: 2287 MB free on the lead's machine (MEASURED Dec 4, 1:16 AM MT), under `work.freeDiskGb`; the manager has it. Long renders and deciding runs go to helpers' machines.
+- Disk: 2272 MB free on the lead's machine (MEASURED Dec 4, 1:27 AM MT), under `work.freeDiskGb`; the manager has it. Long runs go to helpers' machines.
 - Seven quotes of Blender's licence page in `ASSETS.md` are STATED by the helper who read the page; the page refuses the lead's own fetches.
 - `npm run gate` has no check for the "Done when" lines of Phases 3 to 7; each is written when the tools and records it reads exist.
 - `npm run look -- --part` shows the whole view until the engine reads the part it is given.
@@ -651,7 +652,7 @@ none
 - The cue list of addendum 006 is in line on `main`. Left: the places where its rules read two ways, as `walk_builder` named them, beyond H23, F14 and P06, which the manager ruled.
 - Grey stand-ins of all eleven areas stand on `main`. Fourteen parts read `built` by their method; their looks are not finished. The page draws none of the boardwalk's built things yet (MEASURED Dec 4; note n2200).
 - The trunk the sixth pass moved (addendum 008): whether its shadow hurts the landing beside picture 01 is UNKNOWN until the landing has its light; then one line to the manager.
-- The layout's seventh pass (addendum 009) is on `main` at `1dac84b`. Owed before Phase 4: the escape's table, system, tests and note, to the wave's order. The eyes' place against picture 14 waits for the next pass.
+- Addendum 009 is on `main`. Owed before Phase 4, as `walk_builder` read it: the hull's lift at E15, the alligators' scatter to rule 9, the arrival's crossing. The eyes' place against picture 14 waits for the next pass.
 - Ring 1's faults of the performer's whole take stand (batch 13: 38,900 ticks, 77 of 77 acts, no set-back; MEASURED).
 - The audiomap tool's Python environment (never committed, never shipped) is allowed by the manager's call of 3:24 AM MT. Its 35 packages, each with version and licence, stand in the config (`tools.audiomap.skill.licences`); the `ASSETS.md` row is owed.
 
@@ -678,16 +679,16 @@ Every agent goes here when it starts (AGENTS.md, Working rules). Each works on a
 | Agent | Started | Limit | Branch | Work | State |
 | --- | --- | --- | --- | --- | --- |
 | `engine_builder` | Dec 2, 2026, 6:08 PM MT | 2:30 AM MT, Dec 4 | `agent/core` | Notes n2160, n2190, n2205: the views' states as keys; the lantern's place in a still | working; `6691a3a` in batch 18; `dc90b21b`: run to 1:51 AM MT |
-| `walk_builder` | Dec 2, 2026, 9:07 PM MT | 2:40 AM MT, Dec 4 | `agent/walk` | Addendum 013: no list is made with `put`; then addendum 009's escape work read | working; `0abaa38` in batch 18; `e0b32cc9`: check 59 running, for batch 19 |
-| `tools_builder` | Dec 2, 2026, 6:08 PM MT | 3:18 AM MT, Dec 4 | `agent/tools` | Note n2230: batch 19 on `agent/tools-batch19`; its run by 1:45 AM MT | working; batch 18 green; the gate: 18 of 19 |
+| `walk_builder` | Dec 2, 2026, 9:07 PM MT | 3:36 AM MT, Dec 4 | `agent/walk` | Note n2250: the plan for the hull's lift at E15; what the take hash is taken over | working; `e0b32cc9` green, in batch 19 |
+| `tools_builder` | Dec 2, 2026, 6:08 PM MT | 3:18 AM MT, Dec 4 | `agent/tools` | Notes n2230, n2240, n2245: batch 19 on `agent/tools-batch19`; its run by 1:55 AM MT | working; batch 18 green; the gate: 18 of 19 |
 | `sound_builder` | Dec 2, 2026, 11:54 PM MT | none | `agent/sound` | The one buyer of sound: row 1's 60 takes are bought | stopped: no call of any kind, none open; `73b0ca1` on `main` |
-| `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | 2:56 AM MT, Dec 4 | `agent/scenes-near` | Note n2200: the boardwalk's built things onto the page; then the far trunk rows, a trial | working; `486891cb` green, in batch 19; `agent/scenes-near-page` not pushed |
-| `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | 2:40 AM MT, Dec 4 | `agent/scenes-far` | The hall of roots on the page: its webs and murals as made shapes | working; `309fca6a` for batch 19 behind the look's; take 25 bakes |
-| `hands_builder` | Dec 3, 2026, 2:35 AM MT | 2:51 AM MT, Dec 4 | `agent/hands`; bake `agent/hands-bake` | Notes n2180, n2220: the elbow from his eyes; the emulator test's red | working; `6cef4f8` green; `cfcf7445` (the elbow): four running, for batch 19 |
-| `creatures_builder` | Dec 3, 2026, 2:35 AM MT | 2:30 AM MT, Dec 4 | `agent/creatures` | Notes n2170, n2185, n2225: the fallen spider beside the way; the alligator's takes; the spider's still | working; `300c354e` in batch 18; `d43abee0`: four not run |
-| `perform_builder` | Dec 3, 2026, 3:45 AM MT | 2:51 AM MT, Dec 4 | `agent/perform` | Note n2180: the curtain from a stand 0.9 m back, three passes | working; `8fd79892` for batch 19, one red named (hands' test, green alone); `5c7f71ae` merges `main` |
-| `look_builder` | Dec 3, 2026, 7:46 AM MT | 2:30 AM MT, Dec 4 | `agent/look` | Quality team: the hall's light beside `S07`; the carried light's least distance | working; `6542b8f8` in batch 18; `eb4a1ec5`: four running, for batch 19 |
-| `hero_builder` | Dec 3, 2026, 8:18 AM MT | 3:18 AM MT, Dec 4 | `agent/hero` | Quality team: the causeway head v80, v81, next v82 | working; `8f732dcf` on `main`; `eb940983`: four not run |
+| `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | 2:56 AM MT, Dec 4 | `agent/scenes-near` | Note n2200: the boardwalk's built things onto the page; then the far trunk rows, a trial | working; `486891cb` in batch 19; `agent/scenes-near-page` `556ee709`: four running |
+| `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | 2:40 AM MT, Dec 4 | `agent/scenes-far` | The hall of roots on the page: its webs and murals as made shapes | working; `309fca6a` in batch 19 behind the look's; take 25 (`9603f2d0`): four running |
+| `hands_builder` | Dec 3, 2026, 2:35 AM MT | 2:51 AM MT, Dec 4 | `agent/hands`; bake `agent/hands-bake` | Notes n2180, n2220: the elbow from his eyes; the emulator test's red | working; `6cef4f8` green; `cfcf7445` red by its own test, mended next |
+| `creatures_builder` | Dec 3, 2026, 2:35 AM MT | 2:30 AM MT, Dec 4 | `agent/creatures` | Notes n2170, n2185, n2225: the fallen spider beside the way; the alligator's takes; the spider's still | working; `300c354e` in batch 18; `275ed3da` green, in batch 19 |
+| `perform_builder` | Dec 3, 2026, 3:45 AM MT | 2:51 AM MT, Dec 4 | `agent/perform` | Note n2180: the curtain from a stand 0.9 m back, three passes | working; `8fd79892` in batch 19 brings no byte; `5d1f2610`: its four owed |
+| `look_builder` | Dec 3, 2026, 7:46 AM MT | 2:30 AM MT, Dec 4 | `agent/look` | Quality team: the hall's light beside `S07`; the carried light in the hall's dark | working; `6542b8f8` in batch 18; `eb4a1ec5` green, in batch 19 |
+| `hero_builder` | Dec 3, 2026, 8:18 AM MT | 3:18 AM MT, Dec 4 | `agent/hero` | Quality team: the causeway head v83, next v84 (the band) | working; `1239f3dd` (v83) green, in batch 19 |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts that import `bpy`; never merged into `main` (addendum 004, rule 13), read from the branch.
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`.
@@ -1397,6 +1398,14 @@ none
 - Dec 4, 2026, 1:23 AM MT: the hall on the page: the pale panel at its far end is the webs' stand-in, not the next area (MEASURED by `scenes_far_builder`). Two more pictures: thirty-seven.
 - Dec 4, 2026, 1:23 AM MT: note n2235: `hero_builder`'s limit is 3:18 AM MT. `agent/core` `dc90b21b` holds n2205's keys; its run ends about 1:51 AM MT (STATED by `engine_builder`).
 - Dec 4, 2026, 1:23 AM MT: the causeway's kerbs and `roots.test`'s camera went to the manager by mail, 1:22 AM MT, main `dd6f83b8`.
+- Dec 4, 2026, 1:30 AM MT: compaction, the hundred-and-forty-second. The check of the approved pictures passed, 26 of 26. After its summary, before its reading, a fault: note n2240 sent, four mails logged, status s2130's thirty-seven files attached.
+- Dec 4, 2026, 1:34 AM MT: note n2240: `agent/perform` `8fd79892` brings no byte (MEASURED by `tools_builder`); its newer heads wait for a four of their own. `agent/hero` `1239f3dd` (v83) is green (MEASURED by `hero_builder`), in batch 19.
+- Dec 4, 2026, 1:34 AM MT: check 59 is green on `agent/walk` `e0b32cc9`; the fours on `agent/look` `eb4a1ec5` and `agent/creatures` `275ed3da` are green (MEASURED by their builders). Note n2245 lays them and `agent/scenes-far` `309fca6a` in batch 19.
+- Dec 4, 2026, 1:34 AM MT: `agent/hands` `cfcf7445` is red by a test of its own (MEASURED by `hands_builder`): not taken; a mended head with its four follows, about 2:25 AM MT (STATED).
+- Dec 4, 2026, 1:34 AM MT: the manager ruled (1:31 AM MT): the causeway's kerbs stay as laid, the walk is right; `roots.test` keeps the layout's camera; addendum 016 by day. Its newest still and record land under `out/`.
+- Dec 4, 2026, 1:34 AM MT: status s2130 goes with thirty-seven pictures; eighteen more came after its list was closed and go with the next (Decisions).
+- Dec 4, 2026, 1:36 AM MT: note n2250: `walk_builder` plans the hull's lift at E15 (addendum 009, rule 8), builds none of it, and reads what the take hash is taken over; its limit is 3:36 AM MT.
+- Dec 4, 2026, 1:38 AM MT: compaction, the hundred-and-forty-third. The check of the approved pictures passed, 26 of 26. After its summary, before its reading, a fault: this file committed twice, note n2250 sent, one mail logged.
 
 ## From planning (Dec 1, 2026)
 
