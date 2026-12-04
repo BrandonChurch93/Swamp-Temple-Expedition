@@ -1958,8 +1958,8 @@
           0.115
         ],
         "darkColourNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The colour in its grain, cracks and furrows.",
-        "roughness01": 0.5,
-        "roughness01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How rough it is, dry.",
+        "roughness01": 0.8,
+        "roughness01Note": "The build's starting number, ruled by the lead's note n2480 (Dec 4, 2026, 1:21 PM MT), to be judged by the eye at the next look; it is tuned by measuring, and every change is logged. How rough it is, dry. It was 0.5, which laid a sheen on the wrist and the knuckles that skin in a swamp's shade does not have.",
         "grainM": [
           0.006,
           0.006
@@ -1980,13 +1980,13 @@
         "glow": 0,
         "glowNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The light it gives by itself, as a share of its colour: 0 for everything but a flame and a firefly.",
         "sheetTint": [
-          1,
-          1,
-          1
+          0.62,
+          0.6,
+          0.58
         ],
-        "sheetTintNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. What a maker's colour sheet is multiplied by on this surface, red, green and blue: the sheet gives the pattern, the look gives how light the surface is; 1 leaves the sheet as it is.",
-        "through01": 0.12,
-        "through01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of the light that falls on the far face of this surface comes through it to the near one: a leaf held against the sun is lit from behind; 0 for everything that is not thin.",
+        "sheetTintNote": "The build's starting number, ruled by the lead's note n2480 (Dec 4, 2026, 1:21 PM MT), to be judged by the eye at the next look; it is tuned by measuring, and every change is logged. What a maker's colour sheet is multiplied by on this surface, red, green and blue. It was [1, 1, 1]: under it the walker's forearm at the vine curtain stood at 103 of 255 where the vines round it stand at 62 to 75, and read orange; a trial with this number, the roughness at 0.8 and no light through brought it to 73 (film tier, tick 3214 of the whole take, Dec 4, 2026).",
+        "through01": 0.04,
+        "through01Note": "The build's starting number, ruled by the lead's note n2480 (Dec 4, 2026, 1:21 PM MT), to be judged by the eye at the next look; it is tuned by measuring, and every change is logged. How much of the light that falls on the far face of this surface comes through it to the eye. It was 0.12. The warm edge belongs where light stands behind the arm and must not show in the shade (the lead's words): the sun's share is cut where a shadow lies on the point, so it shows only where the sun stands behind the arm; the surface has no measure of how thin it is, so the share comes through the whole far face and not at the thin edges alone.",
         "carried01": 1,
         "carried01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. 1 where the shape that wears this surface is carried or moves by itself (a hand, a tool, a creature): its grain is laid in the shape's own space and goes with it. 0 where the shape stands still in the world.",
         "mossMaskTimes": 1,
