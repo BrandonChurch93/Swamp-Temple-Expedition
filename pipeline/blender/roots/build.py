@@ -263,10 +263,20 @@ def knot_for(rng):
     K = SH['roots']['knots']
     return {'cords': rng.choice(K['cords']), 'cord01': rng.uniform(*K['cord01']), 'turnsPerM': rng.uniform(*K['turnsPerM']) * rng.choice((-1, 1)), 'phase': rng.uniform(0, 2 * math.pi), 'lump01': K['lump01'], 'lumpM': K['lumpM'], 'fromSides': K['fromSides'], 'least01': K['least01']}
 
-def tube(sh, pts, radii, sides, tile, both=False, knot=None):
+def tube(sh, pts, radii, sides, tile, both=False, knot=None, tone=True):
     """One root: a tube along its points, a ring of `sides` at each, closed at its tip, and at its start too where that end lies open to the eye (`both`).
-    With `knot` and sides enough to show it, the ring is no circle: cords wind round the root and it is lumpy."""
-    V, F, UV, along = [], [], [], 0.0
+    With `knot` and sides enough to show it, the ring is no circle: cords wind round the root and it is lumpy.
+    With `tone` its corners carry the look's masks, so that the roots are not of one colour: each root is damp or dry as a whole, by the place it starts at,
+    damper or drier along its length, and green gathers on it in patches. The same root has the same masks in every set."""
+    V, F, UV, C, along = [], [], [], [], 0.0
+    T = SH['roots'].get('tone') if tone else None
+    if T:
+        q = Vector(pts[0]) / T['rootScaleM']; damp = lerp(T['wet01'][0], T['wet01'][1], max(0.0, min(1.0, 0.5 + T['spread'] * noise.noise(Vector((q.x, q.y + 53.9, q.z))))))
+    def masks_at(p):
+        if not T: return OPEN
+        wet = max(0.0, min(1.0, damp + T['alongWet01'] * noise.noise(Vector((p.x / T['alongScaleM'] + 9.1, p.y / T['alongScaleM'], p.z / T['alongScaleM']))) ))
+        moss = max(0.0, min(1.0, (0.5 + 0.5 * noise.noise(Vector((p.x / T['mossScaleM'], p.y / T['mossScaleM'] + 27.4, p.z / T['mossScaleM']))) - T['mossFrom01']) * T['mossTimes']))
+        return (moss, wet, OPEN[2])
     if TIER.get('capSides'): sides = max(3, min(sides, sides_for(max(radii))))                     # a smaller set: no root has more sides than its thickness asks
     mg = TIER.get('mergeThin')
     if mg and max(radii) < mg['belowM']:                                                           # a smaller set: of so many thin strands one stands, thicker, where it stood
@@ -281,6 +291,7 @@ def tube(sh, pts, radii, sides, tile, both=False, knot=None):
         p = Vector(p); d = (Vector(pts[min(i + 1, len(pts) - 1)]) - Vector(pts[max(i - 1, 0)])).normalized()
         u = d.cross(Vector((1, 0, 0)) if abs(d.x) < 0.9 else Vector((0, 0, 1))).normalized(); v = d.cross(u)
         if i: along += (p - Vector(pts[i - 1])).length
+        C += [masks_at(p)] * sides
         for k in range(sides):
             t = 2 * math.pi * k / sides; out = u * math.cos(t) + v * math.sin(t); rr = radii[i]
             if knot:
@@ -290,10 +301,10 @@ def tube(sh, pts, radii, sides, tile, both=False, knot=None):
     for i in range(len(pts) - 1):
         for k in range(sides):
             a, b = i * sides + k, i * sides + (k + 1) % sides; F.append([a, b, b + sides, a + sides])
-    V.append(tuple(pts[-1])); UV.append((0.5, along / tile)); tip = len(V) - 1; last = (len(pts) - 1) * sides
+    V.append(tuple(pts[-1])); UV.append((0.5, along / tile)); C.append(masks_at(Vector(pts[-1]))); tip = len(V) - 1; last = (len(pts) - 1) * sides
     F += [[last + (k + 1) % sides, last + k, tip] for k in range(sides)]
-    if both: V.append(tuple(pts[0])); UV.append((0.5, 0.0)); F += [[k, (k + 1) % sides, len(V) - 1] for k in range(sides)]
-    sh.add(V, F, UV)
+    if both: V.append(tuple(pts[0])); UV.append((0.5, 0.0)); C.append(masks_at(Vector(pts[0]))); F += [[k, (k + 1) % sides, len(V) - 1] for k in range(sides)]
+    sh.add(V, F, UV, C)
 
 def hung(s):
     """How a root solid of the layout is filled: as roots that hang from its top, or as roots that lie along it."""
@@ -476,7 +487,7 @@ def build_webs():
             a0 = Vector(at(a, y, d)); a1 = Vector(end); n = max(2, round((a1 - a0).length / (W['threadStepM'] * TIER.get('webCellTimes', 1)))); sag = rng.uniform(*W['sag01']) * (a1 - a0).length
             pts = [tuple(a0.lerp(a1, k / n) - Vector((0, sag * 4 * (k / n) * (1 - k / n), 0))) for k in range(n + 1)]
             pts = [(q[0], max(lo[1], q[1]), q[2]) for q in pts]; r = rng.uniform(*W['threadRadiusM'])
-            tube(sh, pts, [r] * len(pts), W['threadSides'], W['tileM'], both=True); facts['threads'] += 1
+            tube(sh, pts, [r] * len(pts), W['threadSides'], W['tileM'], both=True, tone=False); facts['threads'] += 1
         count = re.search(r'(\d+) dead leaves', next(f['count'] for f in INV_AREA['fixed'] if f['name'] == s['name']))   # the inventory's own count of the leaves caught in this mass
         if count and 'litter' in SH:
             K = SH['litter']; lf = shape(part, slug(K['material'])); rng = rng_for(s['name'] + ':leaves')

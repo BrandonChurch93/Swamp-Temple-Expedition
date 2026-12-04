@@ -176,9 +176,9 @@
     0.068
    ],
    "hanging-root-curtain": [
-    0.15,
-    0.06,
-    0.02
+    0.105,
+    0.05,
+    0.022
    ],
    "core": [
     0.012,
@@ -243,9 +243,9 @@
    },
    "hanging-root-curtain": {
     "second": [
-     0.05,
-     0.028,
-     0.015
+     0.04,
+     0.024,
+     0.014
     ],
     "patchM": 0.25,
     "share01": 0.5,
@@ -257,9 +257,18 @@
     "fibre": {
      "round": 12.0,
      "along": 1.4,
-     "dark01": 0.3,
-     "deepM": 0.008
-    }
+     "dark01": 0.2,
+     "deepM": 0.012
+    },
+    "masks": {
+     "moss01": 1.0,
+     "mossBright": 1.0,
+     "wet01": 1.0,
+     "wetDark01": 0.3,
+     "wetRoughness": 0.5,
+     "mossRoughness": 0.95
+    },
+    "take22Note": "Take 22, the working look of the roots: a darker ground (the colour was [0.15, 0.06, 0.02], its second [0.05, 0.028, 0.015]), the look's masks read from the corners (a damp root darker and a little smoother, green in patches), and deeper, darker furrows in the bark (fibre dark01 was 0.3, deepM 0.008). Render only; nothing of it is in the hall's files but the masks."
    },
    "leaf-litter": {
     "second": [
@@ -352,8 +361,8 @@
   "thick": {
    "perSquareM": 11.5,
    "radiusM": [
-    0.01,
-    0.034
+    0.014,
+    0.044
    ],
    "stoutShare01": 0.3,
    "stoutTimes": 1.7,
@@ -381,8 +390,8 @@
    "sheetBelowM": 0.5,
    "perSquareM": 45,
    "radiusM": [
-    0.005,
-    0.012
+    0.007,
+    0.016
    ],
    "length01": [
     0.55,
@@ -532,7 +541,22 @@
    "least01": 0.4
   },
   "knotsNote": "The gnarl of a thick root (the lead's eye, notes n1920 and n2000: the roots read as smooth tubes; S07 has gnarled trunks): its ring is no circle. A few cords grown into one wind round it (cords, each cord01 of the radius deep, turnsPerM turns a metre, either way) and it is lumpy (lump01 of the radius, lumps of lumpM). Only a root with fromSides sides or more shows it. Drawn from a seed of its own, so that no root moved for it. The build's own starting numbers, by eye beside S07.",
-  "knotsTake12Note": "Take 12: deeper cords and lumps (cord01 was [0.1, 0.22], lump01 0.24: beside S07 the trunks still read as smooth hoses); least01 is the least share of its radius a knot leaves a root. A lying root and a stem wound round a trunk take their sides by thickness too and are gnarled where they have six or more."
+  "knotsTake12Note": "Take 12: deeper cords and lumps (cord01 was [0.1, 0.22], lump01 0.24: beside S07 the trunks still read as smooth hoses); least01 is the least share of its radius a knot leaves a root. A lying root and a stem wound round a trunk take their sides by thickness too and are gnarled where they have six or more.",
+  "tone": {
+   "wet01": [
+    0.0,
+    0.95
+   ],
+   "spread": 1.1,
+   "rootScaleM": 0.045,
+   "alongWet01": 0.3,
+   "alongScaleM": 0.7,
+   "mossFrom01": 0.62,
+   "mossTimes": 3.0,
+   "mossScaleM": 0.5
+  },
+  "toneNote": "Take 22 (the lead's note n2100, point 3: the roots thin and of one colour; its note n2040, point 1 (iii): S07's are barked, dark in the shade and orange only where the shaft meets them). Every root, strand and lying root carries the look's masks in its corners (red moss, green wet, blue open, as the stone does): a root is damp or dry as a whole, by noise at the place it starts (rootScaleM, spread, between wet01's two ends), damper or drier along its length (alongWet01, alongScaleM), and green gathers on it in patches (mossFrom01, mossTimes, mossScaleM). The same root has the same masks in the full set and in the smaller one. The web's threads carry none. The build's own starting numbers, by eye beside S07.",
+  "thickerTake22Note": "Take 22, the same point of the note (the roots thin): the hanging roots, the strands down the walls and the roots through the roof's holes are thicker, and more of the wall's trunks are of middle thickness. The numbers before: {\"roots.thick.radiusM\": [0.01, 0.034], \"roots.thin.radiusM\": [0.005, 0.012], \"wallStrands.thickRadiusM\": [0.012, 0.036], \"wallStrands.thinRadiusM\": [0.006, 0.018], \"wallStrands.thickRadiusPower\": 2.2, \"holeRoots.thickRadiusM\": [0.012, 0.03], \"holeRoots.thinRadiusM\": [0.004, 0.01]}. Whether the left wall's strands still clear the fight's ground and the spider's legs is not measured in the bake: the page's test of the dressing measures it before a hand-in."
  },
  "litter": {
   "note": "Leaves and twigs on the floor, by eye beside S07: so many flat pieces a square metre of the floor at the walls, a share of that on the middle line, each a lozenge of two triangles lying a little over the slabs, two edges curled up. The material name is a working name of the build, not ruled.",
@@ -711,12 +735,12 @@
   ],
   "countNote": "How many roots hang through one hole, thick and thin.",
   "thickRadiusM": [
-   0.012,
-   0.03
+   0.016,
+   0.042
   ],
   "thinRadiusM": [
-   0.004,
-   0.01
+   0.006,
+   0.014
   ],
   "tip01": 0.35,
   "thickLengthM": [
@@ -757,12 +781,12 @@
   "note": "Strands down the wall faces, as dressing: the manager's ruling of Dec 3, 2026, 6:21 PM MT (the lead's note n1825). Not cut, no state, no stop of the body; no solid of the layout. The places along the hall, the counts, the heights and the flare are his reader's on S07 (places MEASURED by the solved camera, counts and extents ESTIMATED); a count given as a range is drawn from by the seed. Which face is meant is read from the layout's solid of that name, by code: the face toward the hall's middle. Thicknesses, the hold to the wall and the winding are the build's own starting numbers, by eye beside S07. The left face's run starts at the far end of the layout's thick solid at that wall, so that it runs on without a gap.",
   "material": "Hanging root curtain",
   "thickRadiusM": [
-   0.012,
-   0.036
+   0.014,
+   0.044
   ],
   "thinRadiusM": [
-   0.006,
-   0.018
+   0.008,
+   0.022
   ],
   "tip01": 0.55,
   "thickSides": 8,
@@ -883,7 +907,7 @@
    1.6
   ],
   "companionsNote": "A thick trunk is a few stems grown together: beside each thick one, one to three thinner stems wind round it down to the floor (companions), their thickness a share of the trunk's, by eye beside S07.",
-  "thickRadiusPower": 2.2,
+  "thickRadiusPower": 1.8,
   "gnarl01": 0.38,
   "gnarlScaleM": 0.16,
   "kinkM": 0.035,
