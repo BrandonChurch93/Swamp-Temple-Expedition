@@ -598,6 +598,13 @@
       "anisotropy": 8,
       "anisotropyNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How many samples a sheet is read with where it is seen at a flat angle."
     },
+    "lanternThroughByName": {
+      "note": "The share of the carried light (the lantern's) on the far face of a surface that comes through its thin parts to the near one, by the surface's name: a table taken by the lead's note n2490 of Dec 4, 2026, point 1 (\"build the term on a number by surface standing in for it ... No other surface takes the term\"). It stands in for a thinness value at each point, which hands_builder bakes into the hands' file; until that value is read the share comes through the whole far face of the surface. Every point light that the drawer hands to the surface passes by this share, not the lantern's alone (the lead's note n2500, point 1). A surface without a row lets none through; a row for a name that `byName` does not carry is a loud failure.",
+      "walker-skin": {
+        "share01": 0.3,
+        "share01Note": "The build's starting number, set by the quality team on Dec 4, 2026 (the lead's note n2490, point 1); it is tuned by measuring, and every change is logged. How much of the lantern's light on the far face of the walker's skin comes through to the near one: a warm edge at a finger held before the flame. It is to be judged by a film pair at the lantern held up near, without and with."
+      }
+    },
     "byName": {
       "note": "One entry for each material name the look draws.",
       "swamp-trunk-bark": {

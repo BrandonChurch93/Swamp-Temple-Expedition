@@ -141,6 +141,7 @@ uniform vec3 uSfSecondTint;
   uniform vec3 uSfSecondHas;
 #endif
 uniform vec4 uSfRim;
+uniform float uSfLampThrough;
 float sfHash(vec3 p) {
   p = fract(p * 0.3183099 + vec3(0.71, 0.113, 0.419));
   p *= 17.0;
@@ -335,6 +336,29 @@ if (uSfOn > 0.5 && uLookPlain < 0.5 && uSfSheet.w > 0.0) {
 
 /** The lines of the shader that let light through a thin sheet: the sun, the cones of the inside's openings, and what stands around. */
 export const throughLines: string = THROUGH;
+
+// The carried light through the thin parts of a surface (the walker's skin at a finger's edge and at the web of the
+// thumb): a share of each point light's light on the far face comes through, in the surface's own colour. The share is
+// the look file's number by the surface's name (`surfaces.lanternThroughByName`): it stands in for a thinness value at
+// each point until the hands' file carries one, so it comes through the whole far face until then. A surface without a
+// row lets none through. The light keeps its own fall with distance and its least distance: the drawer's own lines read it.
+const LAMP_THROUGH = /* glsl */ `
+#if NUM_POINT_LIGHTS > 0
+if (uSfOn > 0.5 && uLookPlain < 0.5 && uSfLampThrough > 0.0) {
+  IncidentLight sfLamp;
+  for (int sfJ = 0; sfJ < NUM_POINT_LIGHTS; sfJ++) {
+    getPointLightInfo(pointLights[sfJ], geometryPosition, sfLamp);
+    if (sfLamp.visible) reflectedLight.directDiffuse += uSfLampThrough * max(dot(-geometryNormal, sfLamp.direction), 0.0) * sfLamp.color * BRDF_Lambert(material.diffuseColor);
+  }
+}
+#endif
+`;
+
+/** The lines of the shader that let the carried light through the thin parts of a surface. */
+export const lampThroughLines: string = LAMP_THROUGH;
+
+/** The share of the carried light that comes through a surface's thin parts: the look file's row for its name, and none where it has no row. */
+export const lampThroughOf = (look: LookNumbers, name: string | null): number => (name !== null && Object.hasOwn(look.surfaces.lanternThroughByName, name) ? look.surfaces.lanternThroughByName[name] : 0);
 
 // The rim: where a surface with a fuzz (bark, moss, a vine) is seen against the sun, the sunlight that falls on it
 // catches its edge. It is the sun's own light, under the sun's own shadow: where no sun falls there is no rim.
@@ -640,6 +664,7 @@ export function surfaceMaterial(name: string | null, look: LookNumbers, facts: S
     uSfFace: { value: faceShareOf(n ? n.furrow01 : 0, s.furrowWidth01) },
     uSfSecondTint: { value: new THREE.Vector3(...(n ? n.secondTint : [1, 1, 1])) },
     uSfRim: { value: new THREE.Vector4(n ? s.rimGain * n.rim01 : 0, s.rimPower, s.rimAir01, s.rimWrap) },
+    uSfLampThrough: { value: lampThroughOf(look, name) },
   };
   const soft = facts.soft ?? [];
   if (soft.length > 0) {
@@ -666,7 +691,7 @@ export function surfaceMaterial(name: string | null, look: LookNumbers, facts: S
     shader.fragmentShader = shader.fragmentShader
       .replace('#include <common>', `#include <common>\n${ownSpace ? '#define LOOK_OWN_SPACE\n' : ''}${tone ? '#define LOOK_TONE\n' : ''}${field ? '#define LOOK_FIELD\n' : ''}${tint ? '#define LOOK_TINT\n' : ''}${softPars(soft.length)}${SURFACE_PARS}`)
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>\n${SURFACE_BODY}`)
-      .replace('#include <lights_fragment_end>', `${soft.length > 0 ? SOFT : ''}#include <lights_fragment_end>\n${THROUGH}\n${RIM}`)
+      .replace('#include <lights_fragment_end>', `${soft.length > 0 ? SOFT : ''}#include <lights_fragment_end>\n${THROUGH}\n${LAMP_THROUGH}\n${RIM}`)
       .replace('#include <opaque_fragment>', `#include <opaque_fragment>\n${SEE_INTO}`);
   };
   // One program for each way the grain is found, shared by every surface: the surfaces differ by their numbers alone.
