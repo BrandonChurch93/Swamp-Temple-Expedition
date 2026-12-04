@@ -7,6 +7,8 @@
 // A beat marked `cuesLater` is left out in the same way: it begins at a moment of its creature's (the spider's
 // stand-off, which begins as its strike ends, before the walker's step back or after it), the creature's own code
 // gives its cues then, from its body, and the walk gives none with the act (the lead's ruling of Dec 4, 2026, 4:19 AM MT).
+// A row marked `cuesAtEvents` is left out as well: its unit's system gives each of its cues at the tick and the place
+// of an event of its own, as often as it happens (what falls in the escape; the lead's ruling of Dec 4, 2026, 5:00 AM MT).
 import { describe, expect, it } from 'vitest';
 import { resolve } from 'node:path';
 import { readWalkSources } from './sources-node.ts';
@@ -22,7 +24,7 @@ const rows = allMechanisms(table);
 const named = new Set(rows.map((m) => m.id));
 /** The rows that an act sets off, in the table's order. */
 const setOffBy = (act: string): MechanismRow[] => rows.filter((m) => m.setOffBy.includes(act));
-const cuesOfRows = (of: MechanismRow[]) => of.flatMap((m) => (m.cuesLater ? [] : m.cues ?? []).map((cue) => ({ cue, from: m.id })));
+const cuesOfRows = (of: MechanismRow[]) => of.flatMap((m) => (m.cuesLater || m.cuesAtEvents ? [] : m.cues ?? []).map((cue) => ({ cue, from: m.id })));
 /** A broken copy of the walk's rule: the mark is not read, so a row's cues fall at the act whatever it says. */
 const cuesOfRowsUnmarked = (of: MechanismRow[]) => of.flatMap((m) => (m.cues ?? []).map((cue) => ({ cue, from: m.id })));
 /** The cues a step gives for its mechanisms: those that name a mechanism as where they come from. */
@@ -79,7 +81,7 @@ describe('the cues of a mechanism are those of the row the act set off', () => {
       const r: StepResult = { ok: true, walker: startWalk(table, sources.config.seed).walker, act, events: setOffBy(act).map((m) => ({ kind: 'mechanism', id: m.id, area: m.area })) };
       for (const c of given(r)) out.add(c.cue);
     }
-    for (const m of rows) if (m.setOffBy.length > 0 && !m.cuesLater) for (const cue of m.cues ?? []) expect(out.has(cue), `${m.area}/${m.id}: ${cue}`).toBe(true);
+    for (const m of rows) if (m.setOffBy.length > 0 && !m.cuesLater && !m.cuesAtEvents) for (const cue of m.cues ?? []) expect(out.has(cue), `${m.area}/${m.id}: ${cue}`).toBe(true);
   });
 
   it('a row whose cues fall later gives none of them at the act that sets it off, and the act\'s other rows give theirs', () => {
@@ -105,6 +107,30 @@ describe('the cues of a mechanism are those of the row the act set off', () => {
     for (const act of acts) {
       const r: StepResult = { ok: true, walker: startWalk(table, sources.config.seed).walker, act, events: setOffBy(act).map((x) => ({ kind: 'mechanism', id: x.id, area: x.area })) };
       expect(given(r), act).not.toEqual(cuesOfRowsUnmarked(setOffBy(act)));
+    }
+  });
+
+  it('what falls in the escape: the five cues stay on their row, and none sounds at the act of a run (the lead\'s ruling of Dec 4, 2026, 5:00 AM MT)', () => {
+    const names = ['Block falls and breaks on the floor', 'Block falls into water', 'Small debris patters down', 'Roots whip and snap overhead', 'Shudder'];
+    const five = names.map((name) => sources.cues.find((c) => c.name === name)!.id);
+    // One row holds the five, in the sound list's order, and is marked: the escape's system gives each at the tick and the place of its own event.
+    const falls = rows.filter((m) => five.some((id) => (m.cues ?? []).includes(id)));
+    expect(falls.length).toBe(1);
+    expect(falls[0].cues).toEqual(five);
+    expect(falls[0].cuesAtEvents).toBe(true);
+    expect(rows.filter((m) => m.cuesAtEvents)).toEqual(falls);
+    // It is not marked as the wave's rows are: a cue so marked is a moment the route waits for (src/perform/whole.ts, owedLater),
+    // and whether a block falls into water in a walk, and how often, is the system's.
+    expect(falls[0].cuesLater).toBeUndefined();
+    // The runs set it off: more acts than one, each on the outline.
+    expect(falls[0].setOffBy.length).toBeGreaterThan(1);
+    const runs = steps.filter((r) => r.act !== undefined && falls[0].setOffBy.includes(r.act));
+    expect(runs.map((r) => r.act)).toEqual(falls[0].setOffBy);
+    for (const r of runs) {
+      expect(given(r).filter((c) => five.includes(c.cue)), r.act).toEqual([]);
+      expect(given(r), r.act).toEqual(cuesOfRows(setOffBy(r.act!)));
+      // Fails on a broken copy: with the mark unread the five fall at the tick the run begins.
+      expect(cuesOfRowsUnmarked(setOffBy(r.act!)).filter((c) => five.includes(c.cue)).map((c) => c.cue), r.act).toEqual(five);
     }
   });
 
