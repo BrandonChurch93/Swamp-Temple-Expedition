@@ -45,6 +45,7 @@ class Shape:
 OPEN = (0.0, 0.0, 1.0)  # the look's masks of a corner where no moss and no wet gather and the skin lies open (src/core/draw.ts: red moss, green wet, blue open)
 PAVING = []  # each stone of the paving as laid, (lo, hi): what lies on the floor lies on its stone
 PARTS = {}  # part id -> material name -> Shape
+RIM_STONES = []  # the stones of a rim laid round, as (lo, hi) of each as it is laid: the roots through that hole hang clear of them (build_hole_roots)
 DRESSING = []  # the parts that are dressing and no thing of the layout: part id, name, the layout's solid each lies against
 def shape(part, material): return PARTS.setdefault(part, {}).setdefault(material, Shape())
 
@@ -727,7 +728,7 @@ def build_far_end():
                 if reach < Q['leastM']: continue
                 n_lo, n_hi = sorted((at_line - way * ins, at_line - way * reach)); y_lo = h_lo[1] + ins + rng.uniform(*Q['thinM']); y_hi = h_hi[1] - ins - rng.uniform(*Q['thinM'])
                 lo = [n_lo, y_lo, t_lo] if di else [t_lo, y_lo, n_lo]; hi = [n_hi, y_hi, t_hi] if di else [t_hi, y_hi, n_hi]
-                part = f'{UNIT}.{slug(R["name"] + ": " + near["name"])}'; sh = shape(part, mat); n0 = len(sh.v); block(sh, lo, hi, rng, of=ST['capstone'], seen=ALL); by_hole[near['name']] = part; facts['rimStones'] += 1; facts['roundStones'] += 1
+                part = f'{UNIT}.{slug(R["name"] + ": " + near["name"])}'; sh = shape(part, mat); n0 = len(sh.v); block(sh, lo, hi, rng, of=ST['capstone'], seen=ALL); by_hole[near['name']] = part; facts['rimStones'] += 1; facts['roundStones'] += 1; RIM_STONES.append((lo, hi))
                 if any(v[i] < h_lo[i] - 1e-6 or v[i] > h_hi[i] + 1e-6 for v in sh.v[n0:] for i in range(3)): raise SystemExit(f'a stone of the round rim leaves the box of "{near["name"]}"')
                 facts['roundY'] = [round(min(facts['roundY'][0], y_lo), 3), round(max(facts['roundY'][1], y_hi), 3)]
     for name, part in by_hole.items(): DRESSING.append({'part': part, 'name': R['name'] + ': ' + name, 'at': name})
@@ -754,6 +755,17 @@ def build_hole_roots():
                     d = rng.uniform(*H['rimInM']); e = rng.randrange(4)
                     if e < 2: x = lo[0] + d if e == 0 else hi[0] - d
                     else: z = lo[2] + d if e == 2 else hi[2] - d
+                Q = SH['farEnd']['rims'].get('round')
+                if Q and s['name'] == Q['of']:   # this hole's rim is laid round (build_far_end): a root that would pass through its stones hangs inside the oval, by its own thickness and the clear distance
+                    cx, cz = (lo[0] + hi[0]) / 2, (lo[2] + hi[2]) / 2; back = H['roundClearM'] + r0 * (1 + H['gnarl01'])
+                    k = math.hypot((x - cx) / max((hi[0] - lo[0]) / 2 - Q['offM'][1] - back, 1e-6), (z - cz) / max((hi[2] - lo[2]) / 2 - Q['offM'][1] - back, 1e-6))
+                    moved = k > 1
+                    if moved: x, z = cx + (x - cx) / k, cz + (z - cz) / k
+                    near = lambda: any(a[0] - back < x < b[0] + back and a[2] - back < z < b[2] + back for a, b in RIM_STONES)   # a stone's straight end stands inside the oval at one of its corners
+                    while near() and math.hypot(x - cx, z - cz) > H['roundStepM']:
+                        d = math.hypot(x - cx, z - cz); x, z = cx + (x - cx) * (d - H['roundStepM']) / d, cz + (z - cz) * (d - H['roundStepM']) / d; moved = True
+                    if near(): raise SystemExit(f'a root through "{s["name"]}" finds no place clear of the rim\'s stones')
+                    if moved: facts['broughtIn'] = facts.get('broughtIn', 0) + 1
                 if any(inside(b, x, z) for b in movers): facts['notMade'] += 1; continue
                 foot = max([hi[1] - length, floor + H['clearOverFloorM']] + [b[1][1] + H['overM'] for b in things if inside(b, x, z)])
                 if hi[1] - foot < H['leastLengthM']: facts['notMade'] += 1; continue
@@ -957,7 +969,7 @@ def render(mats, png, view):
 def build_set(tier):
     """One set of the unit's models (kit/06-ASSETS.md, Built assets: two sets from one source; the lead's ruling of note n2040, Dec 3, 2026, 8:44 PM MT):
     the same things in the same places, drawn from the same seeds; a set differs only in how its shapes are cut."""
-    TIER.clear(); TIER.update(SH.get('tiers', {}).get(tier, {})); THIN['seen'] = 0; PARTS.clear(); PAVING.clear(); DRESSING.clear()
+    TIER.clear(); TIER.update(SH.get('tiers', {}).get(tier, {})); THIN['seen'] = 0; PARTS.clear(); PAVING.clear(); DRESSING.clear(); RIM_STONES.clear()
     facts = build(); print('STONE', tier, json.dumps(facts))
     if 'roots' in SH: facts = {**facts, 'roots': build_roots()}; print('ROOTS', tier, json.dumps(facts['roots']))
     if 'wallStrands' in SH: facts = {**facts, 'wallStrands': build_wall_strands()}; print('STRANDS', tier, json.dumps(facts['wallStrands']))

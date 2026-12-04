@@ -929,7 +929,10 @@
   "thinSides": 3,
   "clearOverFloorM": 2.6,
   "keepClearM": 0.15,
-  "overM": 0.15
+  "overM": 0.15,
+  "roundClearM": 0.05,
+  "roundClearNote": "At the hole whose rim is laid round (farEnd.rims.round.of): a root that would hang past the oval of the rim's stones is brought in along the line to the hole's middle, to this far inside the stones' furthest reach, and its own thickness more, and then by steps of roundStepM until it stands this far and its own thickness clear of every stone of the rim as laid, so that no root passes through a stone of the rim (the lead's note n2330 of Dec 4, 2026, 3:37 AM MT, point 2). It covers the root's sway inside the hole's own height. Metres; the build's own number.",
+  "roundStepM": 0.02
  },
  "wallStrands": {
   "note": "Strands down the wall faces, as dressing: the manager's ruling of Dec 3, 2026, 6:21 PM MT (the lead's note n1825). Not cut, no state, no stop of the body; no solid of the layout. The places along the hall, the counts, the heights and the flare are his reader's on S07 (places MEASURED by the solved camera, counts and extents ESTIMATED); a count given as a range is drawn from by the seed. Which face is meant is read from the layout's solid of that name, by code: the face toward the hall's middle. Thicknesses, the hold to the wall and the winding are the build's own starting numbers, by eye beside S07. The left face's run starts at the far end of the layout's thick solid at that wall, so that it runs on without a gap.",
