@@ -17,8 +17,11 @@ export interface SurfaceFacts {
   pass: { uLookWaterY: { value: number }; uLookSee: { value: number }; uLookOn: { value: number }; uLookPlain: { value: number } };
 }
 
-/** Where the grain of a surface runs: along an attribute of the mesh (`aLookGrain`), along its tangents, or up. */
-export type GrainFrom = 'attribute' | 'tangent' | 'up';
+/**
+ * Where the grain of a surface runs: along an attribute of the mesh in the world's space (`aLookGrain`), along the
+ * maker's own direction a point in the mesh's space (`along`, the attribute ALONG_ATTRIBUTE), along its tangents, or up.
+ */
+export type GrainFrom = 'attribute' | 'along' | 'tangent' | 'up';
 
 const SURFACE_PARS = /* glsl */ `
 varying vec3 vLookWorld;
@@ -282,6 +285,18 @@ export function clearOpacity(clear01: number): number {
 export const TONE_ATTRIBUTE = '_tone';
 
 /**
+ * The maker's direction of the grain: a built model's own attribute `_ALONG` (three numbers a point, in the
+ * mesh's own space: the way a root, a limb or a plank runs there), as the reader of the file hands it on. Where a
+ * mesh has it, the grain runs along it and the tangents of the mesh's unwrap are not asked (see grainFrom).
+ */
+export const ALONG_ATTRIBUTE = '_along';
+
+/** Where the grain of a built mesh runs: along the maker's own direction where the file has one, else along its tangents, else up. */
+export function grainFrom(has: (attribute: string) => boolean): 'along' | 'tangent' | 'up' {
+  return has(ALONG_ATTRIBUTE) ? 'along' : has('tangent') ? 'tangent' : 'up';
+}
+
+/**
  * A surface's own colour under the maker's tone: the same line as the shader's. 1 leaves the colour as it is, less
  * darkens it, more makes it paler; it is laid in linear light, before lichen, moss, wet and the light, and nothing
  * is clamped. A mesh without the attribute is drawn by a program that has no such line: it reads as 1.
@@ -354,9 +369,9 @@ export function surfaceMaterial(name: string | null, look: LookNumbers, facts: S
   const ownSpace = moves || (n !== null && n.carried01 > 0);
   material.onBeforeCompile = (shader) => {
     Object.assign(shader.uniforms, uniforms);
-    const grainLine = grain === 'attribute' ? 'vLookGrain = aLookGrain;' : grain === 'tangent' ? (ownSpace ? 'vLookGrain = normalize(tangent.xyz);' : 'vLookGrain = normalize(mat3(modelMatrix) * tangent.xyz);') : 'vLookGrain = vec3(0.0, 1.0, 0.0);';
+    const grainLine = grain === 'attribute' ? 'vLookGrain = aLookGrain;' : grain === 'along' ? (ownSpace ? `vLookGrain = normalize(${ALONG_ATTRIBUTE});` : `vLookGrain = normalize(mat3(modelMatrix) * ${ALONG_ATTRIBUTE});`) : grain === 'tangent' ? (ownSpace ? 'vLookGrain = normalize(tangent.xyz);' : 'vLookGrain = normalize(mat3(modelMatrix) * tangent.xyz);') : 'vLookGrain = vec3(0.0, 1.0, 0.0);';
     shader.vertexShader = shader.vertexShader
-      .replace('#include <common>', `#include <common>\nvarying vec3 vLookWorld;\nvarying vec3 vLookGrain;${ownSpace ? '\nvarying vec3 vLookOwn;' : ''}${tone ? `\nattribute float ${TONE_ATTRIBUTE};\nvarying float vLookTone;` : ''}${grain === 'attribute' ? '\nattribute vec3 aLookGrain;' : grain === 'tangent' ? '\n#ifndef USE_TANGENT\nattribute vec4 tangent;\n#endif' : ''}`)
+      .replace('#include <common>', `#include <common>\nvarying vec3 vLookWorld;\nvarying vec3 vLookGrain;${ownSpace ? '\nvarying vec3 vLookOwn;' : ''}${tone ? `\nattribute float ${TONE_ATTRIBUTE};\nvarying float vLookTone;` : ''}${grain === 'attribute' ? '\nattribute vec3 aLookGrain;' : grain === 'along' ? `\nattribute vec3 ${ALONG_ATTRIBUTE};` : grain === 'tangent' ? '\n#ifndef USE_TANGENT\nattribute vec4 tangent;\n#endif' : ''}`)
       .replace('#include <project_vertex>', `#include <project_vertex>\nvLookWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;\n${ownSpace ? `${OWN_PLACE}\n` : ''}${tone ? `vLookTone = ${TONE_ATTRIBUTE};\n` : ''}${grainLine}`);
     shader.fragmentShader = shader.fragmentShader
       .replace('#include <common>', `#include <common>\n${ownSpace ? '#define LOOK_OWN_SPACE\n' : ''}${tone ? '#define LOOK_TONE\n' : ''}${SURFACE_PARS}`)
