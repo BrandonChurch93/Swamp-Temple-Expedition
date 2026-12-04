@@ -143,6 +143,15 @@ uniform int uPlain;
 out vec4 outColor;
 
 ${DISPLAY_GLSL}
+// The contrast, about the middle of the curve's range: a power on each half. Nothing, the middle and the top stay
+// where they are, the slope at the middle is the contrast, and at a contrast of 1 a colour is left as it is. No
+// channel that holds light is cut to nothing: a straight line through the middle takes the same from every channel
+// of a dark colour and leaves the highest alone, red over black (MEASURED Dec 3, 2026, at the start of the world).
+vec3 contrastAbout(vec3 c, float contrast) {
+  vec3 lo = 0.5 * pow(2.0 * c, vec3(contrast));
+  vec3 hi = 1.0 - 0.5 * pow(2.0 * (1.0 - c), vec3(contrast));
+  return mix(lo, hi, step(vec3(0.5), c));
+}
 // A fixed pattern of half a step, so that smooth ramps do not band at 8 bits.
 float pattern(vec2 p) {
   return fract(52.9829189 * fract(dot(p, vec2(0.06711056, 0.00583715)))) - 0.5;
@@ -160,7 +169,7 @@ void main() {
   float t = clamp(luma * 2.0, 0.0, 1.0);
   c *= mix(uShadowTint, uHighlightTint, t);
   c = filmic(c);
-  c = clamp(mix(vec3(0.5), c, uContrast), 0.0, 1.0);
+  c = contrastAbout(c, uContrast);
   c = pow(c, vec3(mix(1.0, 1.0 / uContrast, 0.5)));
   c = toSrgb(c);
   c += pattern(gl_FragCoord.xy) / 255.0;

@@ -109,7 +109,7 @@ describe('HANDING-IN.md', () => {
   });
 
   it('names functions that the files it names export', () => {
-    for (const [file, names] of Object.entries({ 'timing.ts': ['spiderDropTicks', 'standingRiseMps', 'waterNext'], 'words.ts': ['wordsPlace'], 'logline.ts': ['logRunOf', 'swingAt', 'logShape'], 'state.ts': ['slotOf', 'floorAt', 'makeWorld', 'makeState', 'stepState'] })) {
+    for (const [file, names] of Object.entries({ 'timing.ts': ['spiderDropTicks', 'standingRiseMps', 'waterNext'], 'words.ts': ['wordsPlace'], 'logline.ts': ['logRunOf', 'swingAt', 'logShape'], 'state.ts': ['slotOf', 'floorAt', 'makeWorld', 'makeState', 'stepState'], 'free.ts': ['wetOf', 'passLists', 'crossingLists', 'playFree'] })) {
       const source = readFileSync(resolve(__dirname, file), 'utf8');
       for (const name of names) {
         expect(text.includes(`\`${name}`), name).toBe(true);

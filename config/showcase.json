@@ -249,12 +249,18 @@
         "stairsNote": "Ways of steps that world/layout.json does not give and the walk needs (a rise over walk.build.stepRiseM is no step): the bow of the boat as one step between the boat's floor and the platform, 0.4 m higher and 0.55 m away. A stretch as in places, with rises of one height. Each is the build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
         "falls": [],
         "fallsNote": "Floors a fall ends on: none at the landing. The build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
+        "noFloor": [
+          "Bed under the landing"
+        ],
+        "noFloorNote": "Floors of world/layout.json that are no floor of the walk, by the solid's name (addendum 013, rule 3: the water at the landing, behind the broken end, beside the boardwalk and beside the causeway is not walked; the lead's ruling of Dec 3, 2026, 8:44 PM MT). The solid keeps its kind in the layout and is drawn, as the bottom that is seen through the water; the walk gets no floor from it (groundOf in src/scenes/area.ts), so that the edge of the crossing's bed stops the walker. The floor a fall ends on is still read off the unit's bed (falls): nothing of the fall changes. The build's starting choice (addendum 005, rule 23), set by the builder of src/walk/.",
         "noStop": [],
         "noStopNote": "Things of the layout that are drawn and do not stop the body. None since the layout's sixth pass (addendum 008, rule 2): the third point of the landing's path (index 2) moved to (3.28, -0.7, 60.4), and the walker's body clears \"Dock post, leaning, left\" by 0.11 m (MEASURED by the manager, Dec 3, 2026). Before that pass the list held that post, because the path ran into it. The post stays drawn where the layout has it. The build's starting choice (addendum 005, rule 23), set in Phase 2.",
         "joinM": 0.05,
         "joinMNote": "How near two floors of one height, or of heights no more than a step's rise apart (the treads of a flight), lie, in metres, to be joined over the seam between them, so that the walker does not stick in a seam of the layout's boxes. The build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
         "boatFloorPoint": 0,
-        "boatFloorPointNote": "The path point of the area whose height is the floor of the boat the walker stands on (world/layout.json: in the boat, floor about 0.1 above the water). The boat stands at its rest at the landing in Phase 2: its drifting in is not built. The build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/."
+        "boatFloorPointNote": "The path point of the area whose height is the floor of the boat the walker stands on (world/layout.json: in the boat, floor about 0.1 above the water). The boat glides in along its line and comes to its rest at the landing (`glideInS` beside this key; src/scenes/landing/system.ts), and this is its floor's height all the way. The build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
+        "glideInS": 10,
+        "glideInSNote": "How long the flat boat takes to glide in along its line (world/layout.json, the boat's line_in), in seconds, from tick 0 of a walk made at the table's first state to the tick its bow meets the dock; its speed falls evenly to nothing there. The layout's note on the boat: 'not more than about 10 to 12 s' (kit/addenda/009-the-layouts-seventh-pass.md, rule 6). CHOSEN: 10. From this key on the boat's drifting in is built, whatever boatFloorPointNote says of it. The build's starting number (addendum 005, rule 23), set by the builder of src/scenes/."
       }
     },
     "boardwalk": {
@@ -328,6 +334,10 @@
           }
         ],
         "fallsNote": "Floors a fall ends on (src/walk/HANDING-IN.md, 4: a drop beyond a step only onto a floor marked as a fall): the bed in front of the broken end, 3 m across and 1.2 m out, where a walker who steps off beside the way down falls into the water. A stretch as in places. Each is the build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
+        "noFloor": [
+          "Bed under the boardwalk"
+        ],
+        "noFloorNote": "Floors of world/layout.json that are no floor of the walk, by the solid's name (addendum 013, rule 3: the water at the landing, behind the broken end, beside the boardwalk and beside the causeway is not walked; the lead's ruling of Dec 3, 2026, 8:44 PM MT). The solid keeps its kind in the layout and is drawn, as the bottom that is seen through the water; the walk gets no floor from it (groundOf in src/scenes/area.ts), so that the edge of the crossing's bed stops the walker. The floor a fall ends on is still read off the unit's bed (falls): nothing of the fall changes. The build's starting choice (addendum 005, rule 23), set by the builder of src/walk/.",
         "noStop": [
           "Fallen branch across the planks"
         ],
@@ -513,6 +523,10 @@
         "stairsNote": "Ways of steps that world/layout.json does not give: none (the flight is the layout's). The build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
         "falls": [],
         "fallsNote": "Floors a fall ends on: none on the causeway. The build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
+        "noFloor": [
+          "Bed beside the causeway"
+        ],
+        "noFloorNote": "Floors of world/layout.json that are no floor of the walk, by the solid's name (addendum 013, rule 3: the water at the landing, behind the broken end, beside the boardwalk and beside the causeway is not walked; the lead's ruling of Dec 3, 2026, 8:44 PM MT). The solid keeps its kind in the layout and is drawn, as the bottom that is seen through the water; the walk gets no floor from it (groundOf in src/scenes/area.ts), so that the edge of the crossing's bed stops the walker. The floor a fall ends on is still read off the unit's bed (falls): nothing of the fall changes. The build's starting choice (addendum 005, rule 23), set by the builder of src/walk/.",
         "joinM": 0.05,
         "joinMNote": "How near two floors of one height, or of heights no more than a step's rise apart (the treads of a flight), lie, in metres, to be joined over the seam between them. The build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
         "cut": {
@@ -721,7 +735,9 @@
       "pending": [],
       "build": {
         "models": "public/models/roots/models.json",
-        "modelsNote": "The table of the unit's built models, from the root of the repo (src/scenes/roots/dressing.ts): the files it names lie in its own folder, written by the bake that pipeline/blender/roots/RECIPE.md names. A path, no number. The build's starting number (addendum 005, rule 23), set by the builder of src/scenes/roots/ on the lead's word of Dec 3, 2026, 6:45 PM MT (note n1845, point 2)."
+        "modelsNote": "The table of the unit's built models, from the root of the repo (src/scenes/roots/dressing.ts): the files it names lie in its own folder, written by the bake that pipeline/blender/roots/RECIPE.md names. A path, no number. The build's starting number (addendum 005, rule 23), set by the builder of src/scenes/roots/ on the lead's word of Dec 3, 2026, 6:45 PM MT (note n1845, point 2).",
+        "files": { "rough": "public/models/roots/rough/models.json" },
+        "filesNote": "The tables of the unit's smaller sets, by the name of a tier of `tiers`, each from the root of the repo and beside the files it names: the same things in the same places as the full set of `models`, made by the same run of the script that pipeline/blender/roots/RECIPE.md names, with fewer sides and segments and the thin strands merged. A tier that is not named here takes the full set. The set named for `rough` keeps inside `budgets.rough` (src/scenes/roots/dressing.test.ts). Paths, no number. The build's starting number (addendum 005, rule 23), set by the builder of src/scenes/roots/ on the lead's word of Dec 3, 2026, 8:44 PM MT (note n2040, point 3)."
       }
     },
     "flooded": {
@@ -858,7 +874,7 @@
       "state": {
         "preset": "setback.boardwalk.end",
         "tick": 479,
-        "note": "The state the still of this view is drawn in, the state LOOK shows (the lead's ruling of 10:04 AM MT and word of 10:12 AM MT, Dec 3, 2026): the world made anew from the preset, with the config's seed and no inputs, at this tick after it. The preset is the set-back point at the boardwalk's broken end: the vine curtain is cut and its pieces have come to rest (curtain.cut true, fallenTicks past the fall), the walker stands at the broken end, and the alligator glides on its line (scenes_near_builder read the same off LOOK at 10:08 AM MT, Dec 3). The tick is 479 (the lead's ruling of 3:06 PM MT, Dec 3, 2026, on kit/07-QUALITY-BAR.md, Judged views; changed from 348 by creatures_builder on that word): the last tick of the walker's 8 s stop at the broken end, which is world/layout.json's (the stop_s of the path point the preset puts him on, by clock.tickHz: ticks 0 to 479 after the preset; walk_builder, 3:09 PM MT, Dec 3, 2026). The built alligator lies afloat with every dry point of it right of the deck from both cameras from tick 466 to tick 493 after the preset (with creatures.alligator.build.underAfterPassM and the body handed in from the bake at df9f92b0; from tick 467 with the body of 830cca5 before it, from tick 466 with that of ca76a73), and of the ticks that lie in that row and in the stop this is the one at which the largest share of its skin's points shows from the camera of LOOK: the share rises with every tick as its tail comes out from behind the deck. tests/creatures/alligator-judged.test.ts holds all three and prints the shares; it is to be run again when the body handed in or the layout changes. Before it the tick was 348, found by code at 10:19 AM MT, Dec 3, 2026 on the page of agent/core with the stand-in alligator: of the even ticks 0 to 960 the one at which most pixels of a 1280x720 still from the camera of LOOK were the stand-in's own (15,730); the built alligator of the 1:43 PM MT ruling has not yet passed the deck's end at that tick. boardwalk.test carries the same state: one tick fixes the state of the world for both stills."
+        "note": "The state the still of this view is drawn in, the state LOOK shows (the lead's ruling of 10:04 AM MT and word of 10:12 AM MT, Dec 3, 2026): the world made anew from the preset, with the config's seed and no inputs, at this tick after it. The preset is the set-back point at the boardwalk's broken end: the vine curtain is cut and its pieces have come to rest (curtain.cut true, fallenTicks past the fall), the walker stands at the broken end, and the alligator glides on its line (scenes_near_builder read the same off LOOK at 10:08 AM MT, Dec 3). The tick is 479 (the lead's ruling of 3:06 PM MT, Dec 3, 2026, on kit/07-QUALITY-BAR.md, Judged views; changed from 348 by creatures_builder on that word): the last tick of the walker's 8 s stop at the broken end, which is world/layout.json's (the stop_s of the path point the preset puts him on, by clock.tickHz: ticks 0 to 479 after the preset; walk_builder, 3:09 PM MT, Dec 3, 2026). The built alligator lies afloat with every dry point of it right of the deck from both cameras from tick 464 to tick 493 after the preset (with creatures.alligator.build.underAfterPassM and the body handed in from the bake at d1c1a352; from tick 466 with the body of df9f92b0 before it, from tick 467 with that of 830cca5, from tick 466 with that of ca76a73), and of the ticks that lie in that row and in the stop this is the one at which the largest share of its skin's points shows from the camera of LOOK: the share rises with every tick as its tail comes out from behind the deck. tests/creatures/alligator-judged.test.ts holds all three and prints the shares; it is to be run again when the body handed in or the layout changes. Before it the tick was 348, found by code at 10:19 AM MT, Dec 3, 2026 on the page of agent/core with the stand-in alligator: of the even ticks 0 to 960 the one at which most pixels of a 1280x720 still from the camera of LOOK were the stand-in's own (15,730); the built alligator of the 1:43 PM MT ruling has not yet passed the deck's end at that tick. boardwalk.test carries the same state: one tick fixes the state of the world for both stills."
       },
       "note": "The look-sample view: the look-sample unit seen from the camera of the key LOOK, judged beside LOOK. It is taken at the same tick as boardwalk.test: one tick fixes the state of the world for both stills. The walker's hands and tools are not drawn in them. The carried light is placed for each still at that still's own camera: where it rides on a walker standing at the camera's place in plan. The builder records the tick and the place of the light in kit/PROGRESS.md. A still's take need not be the film's take. The state of the world at that tick: the vine curtain is cut and its pieces lie on the planks, and the tick lies within the walker's 8 s stop at the broken end, where the alligator, on its line, has passed the deck's end and glides off to the right of the deck; the builder picks the tick, through both cameras, at which most of the alligator shows from the camera of LOOK. Full text: kit/07-QUALITY-BAR.md, Judged views. The manager's call (Dec 2, 2026)."
     },
@@ -1374,6 +1390,14 @@
       "escapeWaterHeldNote": "While the walker comes nearer the way out, however slowly, the water of his room rises no higher than this far below his eyes, in metres, so that he is never caught while he keeps moving; it rises freely in every tick in which he stops or turns back (kit/02-SUBJECT.md, How danger works: the water gains on a walker who stops or turns back; this is not a race against a clock). The build's starting number: the water at his chin.",
       "wadeFullDepthM": 0.2,
       "wadeFullDepthNote": "The depth of water at the walker's feet, in metres, at which his speed is the full wading speed (walk.wadeSpeedMps). At dry feet it is the speed his inputs ask for on dry ground; between dry feet and this depth it changes in a straight line with the depth, the same way coming out, so that water that comes up over a floor does not change his speed in one tick (the lead's ruling of Dec 3, 2026, 10:04 AM MT). A step down a riser as deep as this still takes the whole change at once. The build's starting number, held by the lead (Dec 3, 2026, 10:12 AM MT): the first step under the surface of every flight of world/layout.json stands this deep, so every pool and every room of the escape is waded as before from that step on; only the puddle before the altar, 0.01 m deep, is crossed at nearly the dry speed.",
+      "freeWalkers": {
+        "startsApartSeconds": 0.25,
+        "standSeconds": 30,
+        "pressSeconds": 10,
+        "headBelowM": 1.4,
+        "atLeastLists": 3
+      },
+      "freeWalkersNote": "The figures of rule 4 of kit/addenda/013-the-alligator-gives-way-the-boat-is-not-left.md for the lists of free walkers that the tests of that addendum play (src/walk/free.ts), and nothing else. startsApartSeconds: the first steps down the way at the pass come not more than this far apart, in seconds. standSeconds: how long a walker of a list stands where it says he stands, in seconds. pressSeconds: how long a walker of a list presses on against an edge, in seconds. headBelowM: the height of the head over the feet under which the one walker at the deck's end goes, in metres. atLeastLists: the least count of lists where it says three or more; no unit, a count. The addendum's own figures, the manager's: none is the build's to tune.",
       "stepRiseM": 0.25,
       "stepRiseNote": "The highest rise or drop the walker takes in one step, in metres. A floor that stands higher above his feet than this stops him like a wall; a floor that lies lower than this below his feet is left only where its owner marks a fall. The build's starting number: the risers of world/layout.json are 0.2 m, and this stands a little over them."
     },
@@ -1909,7 +1933,13 @@
         "eyesDepthM": 0.1,
         "eyesDepthMNote": "How far below its gliding height it lies in the crossing, where only the eyes and the tips of its back show, in metres. The build's starting number (addendum 005, rule 23), free to tune.",
         "sinkMps": 0.4,
-        "sinkMpsNote": "How fast it slides under or comes up, in metres a second. The build's starting number (addendum 005, rule 23), free to tune."
+        "sinkMpsNote": "How fast it slides under or comes up, in metres a second. The build's starting number (addendum 005, rule 23), free to tune.",
+        "giveWayM": 3.0,
+        "giveWayMNote": "How near a walker who is in the water or on the way down may come to an alligator before it starts to give way and slide under, in metres (addendum 013, rule 1: the key of that rule). Measured along the ground from his body to the rough pieces of its rig, the tick's own sum; the skin as built is measured by the tests. While it glides past the broken end it does not wait for this distance: it gives way to such a walker at once. The build's starting number (addendum 005, rule 23), free to tune; its bound is the performer's least in the water, 4.05 m (addendum 013, rule 4).",
+        "giveWaySinkMps": 1.0,
+        "giveWaySinkMpsNote": "How fast it goes under when it gives way, in metres a second: faster than sinkMps, and drawn at every tick of the way under (addendum 013, rule 1). The tightest case measured at the pass asks 0.75 or more (addendum 013, rule 4). The build's starting number (addendum 005, rule 23), free to tune.",
+        "giveWayStaySeconds": 3,
+        "giveWayStaySecondsNote": "How long it stays under after the walker it gave way to is no longer in the water or on the way down, or is further off than giveWayM, in seconds; then it comes up at sinkMps. The build's starting number (addendum 005, rule 23), free to tune."
       },
       "ifItGetsTheWalker": "it never does",
       "never": [
