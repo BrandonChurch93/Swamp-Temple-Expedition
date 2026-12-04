@@ -13,6 +13,10 @@ export interface LayoutSolid {
   line_in?: number[][];
   /** A thing that goes along a line from where the layout has it: the line of its centre, from its place on (the flat boat that waits in the escape). */
   line?: number[][];
+  /** A thing that crosses the water before the walk's first act: the line it crosses on, from its start to its end (the animal of the landing's arrival; ./arrival.ts). */
+  line_before?: number[][];
+  /** A second thing of the same solid that goes along a line of its own: that line, from its rest on (the big one of the two alligators of the escape; ./scatter.ts). */
+  line_2?: number[][];
 }
 export interface LayoutArea { id: string; name: string; unit: string; obstacles: LayoutObstacle[]; solids: LayoutSolid[]; path: { p: number[]; stop_s?: number }[]; bounds?: { min: number[]; max: number[] } }
 export interface WorldLayout { areas: LayoutArea[] }
@@ -55,6 +59,10 @@ export interface WalkBuild {
   wadeFullDepthM: number;
   /** The figures of rule 4 of addendum 013 for the lists of free walkers (./free.ts). */
   freeWalkers: { startsApartSeconds: number; standSeconds: number; pressSeconds: number; headBelowM: number; atLeastLists: number };
+  /** The walk's timetable of the landing's arrival, in seconds (addendum 009, rule 6; ./arrival.ts). */
+  arrival: { crossSeconds: number; underSeconds: number; hiddenSeconds: number; upSeconds: number };
+  /** The walk's timetable of the two alligators of the escape, in metres of the boat's line (addendum 009, rule 9; ./scatter.ts). */
+  scatter: { startBoatM: number; runBoatM: number; sinkBoatM: number };
 }
 
 /** The config as the table reads it. */

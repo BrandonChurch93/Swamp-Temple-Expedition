@@ -537,60 +537,107 @@ function pickUp(p: Performer, thing: string): void {
  * things, the water, the trunks, his footing, and his speed changes). `look` is called before every tick of such a
  * walk, `end` after it. Between two looks his eyes are on the way ahead, as on any walk. A look is at one of three
  * things, taken in turn from a start the seed draws, each only where it is there: what stands tall to a side of the
- * way ahead of him (a trunk: a solid at least twice as tall as it is wide whose top is over his head), the water to
- * a side of the way, the floor some steps before his feet. He walks slower while he looks aside, and a little
- * slower or faster after each look. No look begins where he is nearly at `to`: there he looks at what he comes to.
+ * way ahead of him (a trunk), the open water to a side of the way, the floor some steps before his feet. He walks
+ * slower while he looks aside, and a little slower or faster after each look. No look begins where he is nearly at
+ * `to`: there he looks at what he comes to. No look lands on a near plain face (the lead's note n2260, point 2): a
+ * trunk is looked at from so far that it fills a small share of his view, and the water where nothing near stands
+ * in the way. Which thing comes next, the side of the last look at the water and the trunks he has looked at stay
+ * with him from one leg of a walk to the next (`Performer.wayLooks`). Every number is of performer.build.
  */
 function looksOnTheWay(p: Performer, to: readonly number[]): { look: () => void; end: () => void } {
   const s = p.stream('way');
-  const [least, most] = p.n.lookSeconds;
+  const n = p.n;
   const walk = p.world.sources.config.walk;
-  const eyeM = walk.eyeHeightM;
+  const between = ([least, most]: readonly [number, number]): number => least + (most - least) * s.next();
   const ticksOf = (seconds: number): number => Math.round(seconds / p.dt);
   const farTo = (at: readonly number[]): number => Math.hypot(at[0] - p.feet[0], at[at.length - 1] - p.feet[2]);
+  const kept = (p.wayLooks ??= { turn: Math.floor(3 * s.next()), side: s.next() < 0.5 ? 1 : -1, seen: new Set<Shape>() });
   let was: Vec3 = [...p.feet];
   let heading: [number, number] | null = null;
   let mine: Vec3 | (() => Vec3) | null = null;
   let until = 0;
-  let next = p.state.tick + ticksOf(least * (0.4 + s.next()));
-  let turn = Math.floor(3 * s.next());
-  let side = s.next() < 0.5 ? 1 : -1;
-  const seen = new Set<Shape>();
-  // What stands tall to a side of the way ahead: the nearest he has not looked at yet, a little over his eyes.
+  let next = p.state.tick + ticksOf(between(n.wayLookFirstSeconds));
+  const halfView = Math.atan(viewOf(p.world).halfWide);
+  /**
+   * What of his view the solids fill as he looks at a point, as a share of its width: those that stand over his
+   * eyes and no further than the far end of wayTrunkFarM. Infinity where one of them fills more than
+   * wayLookSolidMostShare01 of it, or where one other than `own` stands between him and the point.
+   */
+  const filled = (at: Vec3, own: Shape | null): number => {
+    const head = p.state.walker.head.p;
+    const toAt = Math.atan2(at[0] - head[0], at[2] - head[2]);
+    const farAt = Math.hypot(at[0] - head[0], at[2] - head[2]);
+    const spans: [number, number][] = [];
+    for (const shape of p.solids()) {
+      const [half, high] = shape.kind === 'box' ? [Math.max(shape.size[0], shape.size[2]) / 2, shape.size[1]] : [shape.radiusM, shape.heightM];
+      if (shape.centre[1] + high / 2 < head[1]) continue;
+      const d: [number, number] = [shape.centre[0] - head[0], shape.centre[2] - head[2]];
+      const far = Math.hypot(d[0], d[1]);
+      if (far - half > n.wayTrunkFarM[1]) continue;
+      const wide = far <= half ? Math.PI : Math.asin(half / far);
+      const turn = Math.atan2(d[0], d[1]) - toAt;
+      const off = Math.atan2(Math.sin(turn), Math.cos(turn));
+      const [lo, hi] = [Math.max(-halfView, off - wide), Math.min(halfView, off + wide)];
+      if (hi <= lo) continue;
+      if (hi - lo > n.wayLookSolidMostShare01 * 2 * halfView) return Infinity;
+      if (shape !== own && lo < 0 && hi > 0 && far - half < farAt) return Infinity;
+      spans.push([lo, hi]);
+    }
+    spans.sort((x, y) => x[0] - y[0]);
+    let sum = 0;
+    let end = -halfView;
+    for (const [lo, hi] of spans) { if (hi > end) { sum += hi - Math.max(lo, end); end = hi; } }
+    return sum / (2 * halfView);
+  };
+  // What stands tall to a side of the way ahead: the nearest he has not looked at yet that fills no more of his view than a look may, a little over his eyes.
   const tall = (h: [number, number]): Vec3 | null => {
     const head = p.state.walker.head.p;
+    const [offLeast, offMost] = n.wayTrunkOffDeg;
+    const [farLeast, farMost] = n.wayTrunkFarM;
     let best: Shape | null = null;
     let bestFar = Infinity;
     for (const shape of p.solids()) {
-      if (seen.has(shape)) continue;
+      if (kept.seen.has(shape)) continue;
       const [wide, high] = shape.kind === 'box' ? [Math.max(shape.size[0], shape.size[2]), shape.size[1]] : [2 * shape.radiusM, shape.heightM];
-      if (high < 2 * wide || shape.centre[1] + high / 2 < head[1] + eyeM) continue;
+      if (high < n.wayTrunkTallTimes * wide || shape.centre[1] + high / 2 < head[1] + walk.eyeHeightM) continue;
       const d: [number, number] = [shape.centre[0] - head[0], shape.centre[2] - head[2]];
       const far = Math.hypot(d[0], d[1]);
-      if (far - wide / 2 < eyeM || far > 10 * eyeM || far >= bestFar) continue;
-      // Ahead and to a side: between a sixth and two thirds of a quarter turn off the way he goes.
+      if (far - wide / 2 < farLeast || far > farMost || far >= bestFar) continue;
+      // So far off that it fills no more of his view than a trunk may.
+      if (Math.asin(wide / 2 / far) > n.wayTrunkMostShare01 * halfView) continue;
+      // Ahead and to a side of the way he goes.
       const along = (d[0] * h[0] + d[1] * h[1]) / far;
-      if (along > Math.cos(Math.PI / 12) || along < Math.cos(Math.PI / 3)) continue;
+      if (along > Math.cos((offLeast * Math.PI) / 180) || along < Math.cos((offMost * Math.PI) / 180)) continue;
+      if (filled([shape.centre[0], head[1], shape.centre[2]], shape) === Infinity) continue;
       best = shape;
       bestFar = far;
     }
     if (best === null) return null;
-    seen.add(best);
-    return [best.centre[0], head[1] + eyeM * (0.3 + 1.1 * s.next()), best.centre[2]];
+    kept.seen.add(best);
+    return [best.centre[0], head[1] + between(n.wayTrunkOverEyesM), best.centre[2]];
   };
-  // The water to a side of the way, some steps ahead: on the side he did not look to last, where water stands there.
+  // The open water to a side of the way, some steps ahead: on the side he did not look to last, else on the other; of the places tried, the one where the least stands in his view.
   const water = (h: [number, number]): Vec3 | null => {
-    const [ahead, aside] = [eyeM * (1.6 + 1.2 * s.next()), eyeM * (1.5 + 1.2 * s.next())];
-    for (const sideways of [side, -side]) {
-      const [x, z] = [p.feet[0] + h[0] * ahead - h[1] * sideways * aside, p.feet[2] + h[1] * ahead + h[0] * sideways * aside];
-      const y = p.openWaterAt(x, z);
-      if (y !== null) { side = -sideways; return [x, y, z]; }
+    const tried = ([least, most]: readonly [number, number]): number[] => [least, (least + most) / 2, most];
+    for (const sideways of [kept.side, -kept.side]) {
+      let best: Vec3 | null = null;
+      let least = Infinity;
+      for (const ahead of tried(n.wayWaterAheadM)) {
+        for (const aside of tried(n.wayWaterAsideM)) {
+          const [x, z] = [p.feet[0] + h[0] * ahead - h[1] * sideways * aside, p.feet[2] + h[1] * ahead + h[0] * sideways * aside];
+          const y = p.openWaterAt(x, z);
+          if (y === null) continue;
+          const fills = filled([x, y, z], null);
+          if (fills < least) { least = fills; best = [x, y, z]; }
+        }
+      }
+      if (best !== null) { kept.side = -sideways; return best; }
     }
     return null;
   };
   // His footing: the floor some steps before his feet, as he goes.
   const footing = (): (() => Vec3) => {
-    const ahead = eyeM * (1.6 + 0.6 * s.next());
+    const ahead = between(n.wayFootingAheadM);
     return () => { const h = heading ?? [0, 0]; return [p.feet[0] + h[0] * ahead, p.feet[1], p.feet[2] + h[1] * ahead]; };
   };
   const end = (): void => {
@@ -608,22 +655,22 @@ function looksOnTheWay(p: Performer, to: readonly number[]): { look: () => void;
       if (tick < until && p.gaze === mine) return;
       end();
       // After a look he goes on a little slower or faster than before it.
-      p.paceNow = 0.9 + 0.18 * s.next();
-      next = tick + ticksOf(most * (0.4 + 0.6 * s.next()));
+      p.paceNow = between(n.wayAfterLookPaceTimes);
+      next = tick + ticksOf(between(n.wayLookGapSeconds));
       return;
     }
     if (tick < next || p.gaze !== null || heading === null || !p.walking) return;
-    const seconds = least + (most - least) * 0.3 * s.next();
-    if (farTo(to) < walk.walkSpeedMps * (seconds + least)) return;
+    const seconds = between(n.wayLookSeconds);
+    if (farTo(to) < walk.walkSpeedMps * (seconds + n.wayLookSeconds[0])) return;
     for (let i = 0; i < 3 && mine === null; i += 1) {
-      const kind = (turn + i) % 3;
+      const kind = (kept.turn + i) % 3;
       const at = kind === 0 ? tall(heading) : kind === 1 ? water(heading) : footing();
       if (at === null) continue;
       mine = at;
       p.gaze = at;
-      p.paceNow = kind === 2 ? 0.8 + 0.12 * s.next() : 0.6 + 0.2 * s.next();
-      until = tick + ticksOf(kind === 2 ? least * (0.7 + 0.3 * s.next()) : seconds);
-      turn = kind + 1;
+      p.paceNow = between(kind === 2 ? n.wayLookFootingPaceTimes : n.wayLookAsidePaceTimes);
+      until = tick + ticksOf(kind === 2 ? between(n.wayLookFootingSeconds) : seconds);
+      kept.turn = kind + 1;
     }
   };
   return { look, end };
@@ -868,7 +915,7 @@ function cutThrough(p: Performer, act: Input, done: () => boolean, away: boolean
   const face = (x: number, y: number): Vec3 => [x0 + fx * faceM + rx * x * side, eye + y, z0 + fz * faceM + rz * x * side];
   /** Where the hand is as the middle of the blade's outer third meets a point of the face: to its own side of it, under it, as far out as the arm goes. */
   const hand = (x: number, y: number, backM: number): Vec3 => {
-    const [xh, yh] = [x * 0.45 + 0.17, y - 0.08];
+    const [xh, yh] = [x * 0.45 + 0.17, y - p.n.curtainHandUnderM];
     const short = Math.sqrt(Math.max(0, meetM * meetM - (x - xh) * (x - xh) - (y - yh) * (y - yh)));
     const ahead = Math.min(faceM - short, p.n.armReachM) - backM;
     return [x0 + fx * ahead + rx * xh * side, eye + yh, z0 + fz * ahead + rz * xh * side];
@@ -884,10 +931,10 @@ function cutThrough(p: Performer, act: Input, done: () => boolean, away: boolean
   const along = (w: PassRow, u: number): [number, number] => [w.from[0] + (w.to[0] - w.from[0]) * u, w.from[1] + (w.to[1] - w.from[1]) * u];
   /** Where his eyes rest through a pass: on the face of the vines over the middle of its line, a little to the hand's side, and so far down that the hand and the grip stay in his view to the end of it (the lead's note n2180, point 4), with the blade over them. */
   const eyesOn = (w: PassRow): Vec3 => {
-    // Where the hand is lowest in the pass, with the end of the grip under it: that stands well inside the lower edge of his view (0.88 of the half view under its middle).
+    // Where the hand is lowest in the pass, with the end of the grip under it: that stands inside the lower edge of his view (performer.build.curtainEyesLowShare01 of the half view under its middle).
     const low = hand(...(w.to[1] < w.from[1] ? w.to : w.from), drawM);
-    const down = Math.atan2(eye - low[1] + hands.macheteGripM[2] / 2, (low[0] - x0) * fx + (low[2] - z0) * fz) - 0.88 * Math.atan(viewOf(p.world).halfHigh);
-    return face(along(w, 0.5)[0] + 0.05, -Math.tan(down) * faceM);
+    const down = Math.atan2(eye - low[1] + hands.macheteGripM[2] / 2, (low[0] - x0) * fx + (low[2] - z0) * fz) - p.n.curtainEyesLowShare01 * Math.atan(viewOf(p.world).halfHigh);
+    return face(along(w, 0.5)[0] + p.n.curtainEyesAsideM, -Math.tan(down) * faceM);
   };
   /** Where the blade points at a share of a swing: behind the line's start before it, along the line through it, past its end after it. */
   const points = (w: PassRow, u: number): Vec3 => face(...along(w, -0.2 + 1.45 * u));
@@ -910,14 +957,16 @@ function cutThrough(p: Performer, act: Input, done: () => boolean, away: boolean
     const far = apart(p.handAt(blade), end);
     // The fastest of a glide is 1.875 times its mean speed.
     const [bx, bz] = turned(rx * w.bow[0] * side + fx * (drawM + throughM + 0.05), rz * w.bow[0] * side + fz * (drawM + throughM + 0.05), -p.state.walker.rig.yawDeg);
-    // No shorter than the hand may change its speed in (performer.build.smoothHandMps2): the fastest change of speed of a glide is under 6 times its way over its seconds squared, and the bowed way is longer than the straight one by no more than the bow.
-    const seconds = Math.max((1.875 * far) / (p.n.swingSpeedTimes * swingMps * w.times), Math.sqrt((6 * (far + Math.hypot(bx, w.bow[1], bz))) / p.n.smoothHandMps2));
+    // No shorter than the hand may change its speed in (performer.build.smoothHandMps2): the fastest change of speed of a glide is under 6 times its way over its seconds squared (performer.build.curtainPassSmoothTimes), and the bowed way is longer than the straight one by no more than the bow.
+    const seconds = Math.max((1.875 * far) / (p.n.swingSpeedTimes * swingMps * w.times), Math.sqrt((p.n.curtainPassSmoothTimes * (far + Math.hypot(bx, w.bow[1], bz))) / p.n.smoothHandMps2));
     const [from, ticks] = [p.state.tick, Math.max(2, Math.round(seconds / p.world.tickSeconds))];
     p.pointTo(blade, () => points(w, glide((p.state.tick - from) / ticks)), p.n.swingSettleSeconds);
     p.reach(blade, end, { seconds, settleSeconds: p.n.swingSettleSeconds, bow: [bx, w.bow[1], bz] });
     p.reach(other, aside(Math.sign(w.to[0] - w.from[0]), Math.sign(w.to[1] - w.from[1])), { seconds: 2 * seconds });
     p.until(() => !p.handBusy(blade), 4);
     if (away && done()) break;
+    // The vines cut, no pass comes after this one: his eyes leave where it ended and go to the way ahead, through where they hung (the lead's note n2260, point 5).
+    if (done()) { p.gaze = null; break; }
     // His eyes go ahead to where the next swing ends, while the blade comes to rest.
     next = drawn(i + 1);
     p.gaze = eyesOn(next);

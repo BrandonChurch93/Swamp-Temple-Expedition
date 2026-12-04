@@ -363,11 +363,11 @@
     "rippleBend": 0.1,
     "rippleBendNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. How far a ripple bends the mirror, as a share of the picture.",
     "weedColour": [
-      0.34,
-      0.21,
-      0.06
+      0.4,
+      0.15,
+      0.03
     ],
-    "weedColourNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. The duckweed, green-gold.",
+    "weedColourNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. The duckweed, green-gold. Dec 4, 2026, 1:33 AM MT: from [0.34, 0.21, 0.06] to [0.4, 0.15, 0.03], redder and less green, by the lower left patch of boardwalk.look beside LOOK (0.1 across, 0.833 down; LOOK (114, 58, 16)), which is the flecks on the water and not the deck: MEASURED at the preview tier, batch 16's world, the lamp at the hands' place: the patch (99, 71, 34) before, (102, 66, 31) after, its distance of colour 26.9 before, 19.9 after; the patch beside it (0.3 across) 18.6 before, 16.0 after; all fifteen patches' colour 24.37 before, 23.77 after, their light 0.02909 before, 0.02884 after. [0.46, 0.14, 0.022] measured nearer still (the patch 17.0, all patches 23.73) and was not taken: by eye its flecks stand out as bright orange dots, which LOOK's dull rust leaves do not.",
     "weedCover01": 0.36,
     "weedCover01Note": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. About how much of the surface the duckweed and the scum cover.",
     "weedPatchM": 9,
@@ -1989,19 +1989,19 @@
         "glow": 0,
         "glowNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The light it gives by itself, as a share of its colour: 0 for everything but a flame and a firefly.",
         "sheetTint": [
-          1,
-          1,
-          1
+          2.2,
+          2.2,
+          2.0
         ],
-        "sheetTintNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. What a maker's colour sheet is multiplied by on this surface, red, green and blue: the sheet gives the pattern, the look gives how light the surface is; 1 leaves the sheet as it is.",
+        "sheetTintNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. What a maker's colour sheet is multiplied by on this surface, red, green and blue: the sheet gives the pattern, the look gives how light the surface is; 1 leaves the sheet as it is. Dec 4, 2026, 3:05 AM MT (the lead's note n2260, point 3): [1, 1, 1] to [2.2, 2.2, 2]. MEASURED at boardwalk.test, the walker's stop, 5 to 7 m off: the hide's sheet is dark (its mean is 0.08, 0.071, 0.057 in linear light) and the animal lies in the canopy's shade, so that tripling the sheet moved its pixels by 5 of 255 in the mean: of the light that the eye gets from its place, the sky gives about six parts in ten, the sun about four, the fog under two, and the sheet's own colour one in ten. With this and rim01 0.6, at film: the mean of its pixels (51, 44, 32) to (64, 53, 37), their brightest twentieth 59 to 79, the fine contrast in them (the grey less its own blur over 6 pixels, as a spread) 12.1 to 16.9; the frame outside them holds its mean (99.7, 90.1, 76.2) to (99.8, 90.2, 76.2).",
         "through01": 0,
         "through01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of the light that falls on the far face of this surface comes through it to the near one: a leaf held against the sun is lit from behind; 0 for everything that is not thin.",
         "carried01": 1,
         "carried01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. 1 where the shape that wears this surface is carried or moves by itself (a hand, a tool, a creature): its grain is laid in the shape's own space and goes with it. 0 where the shape stands still in the world.",
         "mossMaskTimes": 1,
         "mossMaskTimesNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How many times the look's one weight of a model's moss mask (surfaces.mossMask01) counts on this surface.",
-        "rim01": 0,
-        "rim01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of the look's rim of sunlight (surfaces.rimGain) this surface takes at its edge when it is seen against the sun: 1 for a surface with a fuzz, 0 for one with none.",
+        "rim01": 0.6,
+        "rim01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of the look's rim of sunlight (surfaces.rimGain) this surface takes at its edge when it is seen against the sun: 1 for a surface with a fuzz, 0 for one with none. Dec 4, 2026, 3:05 AM MT (the lead's note n2260, point 3): 0 to 0.6, so that the low sun catches the ridges of the plates on the back and the head where the animal is seen against it; the numbers stand in sheetTintNote of this surface.",
         "clear01": 0,
         "clear01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of what lies behind this surface is seen through it: 0 for everything that is not clear; a lantern's glass lets the flame inside it be seen. A clear surface is drawn after the others, over them, and hides nothing behind it from the fog.",
         "lichenSizeTimes": 1,
@@ -2954,16 +2954,16 @@
           1
         ],
         "sheetTintNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. What a maker's colour sheet is multiplied by on this surface, red, green and blue: the sheet gives the pattern, the look gives how light the surface is; 1 leaves the sheet as it is.",
-        "through01": 0.6,
-        "through01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of the light that falls on the far face of this surface comes through it to the near one: a leaf held against the sun is lit from behind; 0 for everything that is not thin.",
+        "through01": 0.8,
+        "through01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of the light that falls on the far face of this surface comes through it to the near one: a leaf held against the sun is lit from behind; 0 for everything that is not thin. Dec 4, 2026, 3:10 AM MT (the lead's note n2290, point 2), MEASURED at roots.test, film, on scenes_far_builder's webs (agent/scenes-far 338ab168 laid on this branch in a scratch tree), in the far end's box of the frame beside S07 (grey, its darkest twentieth / middle / brightest twentieth; S07 74 / 100 / 135): 0.6 to 0.8, with the cones of the inside's openings let through as the sun is (src/world/surfaces.ts). Against 0 it moves 0.33 in 100 of the frame's pixels by more than 3 of 255, the largest by 14: the cones fall straight down along the hanging sheets, so little of their light meets the far face. The room's soft light is not let through yet.",
         "carried01": 0,
         "carried01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. 1 where the shape that wears this surface is carried or moves by itself (a hand, a tool, a creature): its grain is laid in the shape's own space and goes with it. 0 where the shape stands still in the world.",
         "mossMaskTimes": 0,
         "mossMaskTimesNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How many times the look's one weight of a model's moss mask (surfaces.mossMask01) counts on this surface.",
         "rim01": 1,
         "rim01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of the look's rim of sunlight (surfaces.rimGain) this surface takes at its edge when it is seen against the sun: 1 for a surface with a fuzz, 0 for one with none.",
-        "clear01": 0.35,
-        "clear01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of what lies behind this surface is seen through it: 0 for everything that is not clear; a lantern's glass lets the flame inside it be seen. A clear surface is drawn after the others, over them, and hides nothing behind it from the fog.",
+        "clear01": 0.5,
+        "clear01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of what lies behind this surface is seen through it: 0 for everything that is not clear; a lantern's glass lets the flame inside it be seen. A clear surface is drawn after the others, over them, and hides nothing behind it from the fog. Dec 4, 2026, 3:10 AM MT (the lead's note n2290, point 2), MEASURED at roots.test, film, on scenes_far_builder's webs (agent/scenes-far 338ab168 laid on this branch in a scratch tree), in the far end's box of the frame beside S07 (grey, its darkest twentieth / middle / brightest twentieth; S07 74 / 100 / 135): 0.35 gave 27 / 85 / 121, a board; 0.7 gave 26 / 67 / 162, the bright way on behind showing through but the gauze itself dark; 0.5 gives 27 / 81 / 140 and stands. The webs' file carries no cover of its own (no sheet, one value of COLOR_0 at every point), so the sheet is as clear everywhere.",
         "lichenSizeTimes": 1,
         "lichenSizeTimesNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How many times the look's one size of a lichen speck (surfaces.lichenM) a speck measures on this surface: 1 as everywhere, more for larger flecks on a stone that has stood long.",
         "lichenMore": 0,
@@ -2976,6 +2976,70 @@
           1
         ],
         "secondTintNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. What the surface's own colour is multiplied by, red, green and blue, where the mesh's own tint (the file's `_TINT`, one number a point) is 1; between 0 and 1 the tint is laid by its share, and 1, 1, 1 leaves the surface as it is (no mesh of this surface has a tint, or its second colour is not set yet)."
+      },
+      "mural-paint": {
+        "note": "Mural paint: the red and white paint of the murals behind the hanging roots in the hall of roots, old mineral paint on carved stone, matt, worn thin (kit/02-SUBJECT.md, line 217: \"Mural paint, red and white on stone\"; kit/04-LOOK.md, line 35: \"mural paint in red and white under the hanging roots\"). The name and the way are the lead's ruling of Dec 4, 2026, 2:31 AM MT (its note n2290, point 1): one name, since the kit counts one paint; the surface's own colour is the red, and the white is its second tint where the file's `_TINT` is 1. Nothing in it gives light by itself.",
+        "colour": [
+          0.36,
+          0.1,
+          0.055
+        ],
+        "colourNote": "The build's starting number, set by the quality team on Dec 4, 2026, from the kit's words and S07 before any frame of the murals was drawn under the look; it is tuned by measuring beside S07, and every change is logged. The red where the paint is whole: a red ochre, as the traces on the right wall of S07 read.",
+        "darkColour": [
+          0.13,
+          0.036,
+          0.02
+        ],
+        "darkColourNote": "The build's starting number, set by the quality team on Dec 4, 2026, from the kit's words and S07 before any frame of the murals was drawn under the look; it is tuned by measuring beside S07, and every change is logged. The paint in the stone's pits and grain: the same red, darker. It keeps the red's own hue, so that the second tint turns it to a dim white and not to a colour of its own (proposed to the lead at 2:26 AM MT as a stone grey, 0.2, 0.19, 0.17; a grey times the second tint would be blue, so the worn-through stone is the mesh's own, where the paint's patches end).",
+        "roughness01": 0.9,
+        "roughness01Note": "The build's starting number, set by the quality team on Dec 4, 2026, from the kit's words and S07 before any frame of the murals was drawn under the look; it is tuned by measuring beside S07, and every change is logged. Matt: chalky mineral paint has no shine.",
+        "grainM": [
+          0.25,
+          0.25
+        ],
+        "grainMNote": "The build's starting number, set by the quality team on Dec 4, 2026, from the kit's words and S07 before any frame of the murals was drawn under the look; it is tuned by measuring beside S07, and every change is logged. The length of the paint's own unevenness, along and across: brush and wear, finer than the stone's.",
+        "furrow01": 0.1,
+        "furrow01Note": "The build's starting number, set by the quality team on Dec 4, 2026, from the kit's words and S07 before any frame of the murals was drawn under the look; it is tuned by measuring beside S07, and every change is logged. How far the grain runs as furrows: hardly; paint lies in patches.",
+        "reliefM": 0.001,
+        "reliefMNote": "The build's starting number, set by the quality team on Dec 4, 2026, from the kit's words and S07 before any frame of the murals was drawn under the look; it is tuned by measuring beside S07, and every change is logged. The depth of its relief: a skin of paint, a millimetre.",
+        "seamM": 0,
+        "seamMNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The width of a plank between two seams, in metres; 0 where it has none.",
+        "moss01": 0,
+        "moss01Note": "The build's starting number, set by the quality team on Dec 4, 2026, from the kit's words and S07 before any frame of the murals was drawn under the look; it is tuned by measuring beside S07, and every change is logged. No moss on the paint: it lies under the roots, out of the rain.",
+        "lichen01": 0.2,
+        "lichen01Note": "The build's starting number, set by the quality team on Dec 4, 2026, from the kit's words and S07 before any frame of the murals was drawn under the look; it is tuned by measuring beside S07, and every change is logged. A little lichen: pale specks over old paint.",
+        "metal01": 0,
+        "metal01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of a metal it is: 1 mirrors what stands around it in its own colour, 0 is no metal.",
+        "glow": 0,
+        "glowNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The light it gives by itself, as a share of its colour: 0 for everything but a flame and a firefly.",
+        "sheetTint": [
+          1,
+          1,
+          1
+        ],
+        "sheetTintNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. What a maker's colour sheet is multiplied by on this surface, red, green and blue: the sheet gives the pattern, the look gives how light the surface is; 1 leaves the sheet as it is.",
+        "through01": 0,
+        "through01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of the light that falls on the far face of this surface comes through it to the near one: a leaf held against the sun is lit from behind; 0 for everything that is not thin.",
+        "carried01": 0,
+        "carried01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. 1 where the shape that wears this surface is carried or moves by itself (a hand, a tool, a creature): its grain is laid in the shape's own space and goes with it. 0 where the shape stands still in the world.",
+        "mossMaskTimes": 1,
+        "mossMaskTimesNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How many times the look's one weight of a model's moss mask (surfaces.mossMask01) counts on this surface.",
+        "rim01": 0,
+        "rim01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of the look's rim of sunlight (surfaces.rimGain) this surface takes at its edge when it is seen against the sun: 1 for a surface with a fuzz, 0 for one with none.",
+        "clear01": 0,
+        "clear01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of what lies behind this surface is seen through it: 0 for everything that is not clear; a lantern's glass lets the flame inside it be seen. A clear surface is drawn after the others, over them, and hides nothing behind it from the fog.",
+        "lichenSizeTimes": 1,
+        "lichenSizeTimesNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How many times the look's one size of a lichen speck (surfaces.lichenM) a speck measures on this surface: 1 as everywhere, more for larger flecks on a stone that has stood long.",
+        "lichenMore": 0,
+        "lichenMoreNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much is added on this surface to the field the lichen grows from, before its threshold: 0 as everywhere, more for more flecks and wider blotches, less than 0 for fewer. It changes how much of the surface the lichen covers; how pale a fleck stands is lichen01.",
+        "wetGloss01": 0.3,
+        "wetGloss01Note": "The build's starting number, set by the quality team on Dec 4, 2026, from the kit's words and S07 before any frame of the murals was drawn under the look; it is tuned by measuring beside S07, and every change is logged. How far wet makes it glossy: little; the paint drinks the water.",
+        "secondTint": [
+          1.72,
+          5.8,
+          9.45
+        ],
+        "secondTintNote": "The build's starting number, set by the quality team on Dec 4, 2026, from the kit's words and S07 before any frame of the murals was drawn under the look; it is tuned by measuring beside S07, and every change is logged. What the surface's own colour is multiplied by, red, green and blue, where the mesh's own tint (the file's `_TINT`, one number a point) is 1: the white paint, a chalk white of about 0.62, 0.58, 0.52 out of the red; between 0 and 1 the tint is laid by its share."
       }
     },
     "mossMask01": 0.5,
