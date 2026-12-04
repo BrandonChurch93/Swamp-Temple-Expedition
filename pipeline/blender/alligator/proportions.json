@@ -60,27 +60,27 @@
     "under01": [
       [
         0,
-        0.11
+        0.07
       ],
       [
         0.04,
-        0.075
+        0.042
       ],
       [
         0.08,
-        0.045
+        0.024
       ],
       [
         0.14,
-        0.025
+        0.012
       ],
       [
         0.2,
-        0.02
+        0.01
       ],
       [
         0.3,
-        0.012
+        0.006
       ],
       [
         0.45,
@@ -131,14 +131,18 @@
     "taller01": [
       [
         0,
-        1.12
+        1.18
       ],
       [
         0.03,
-        1.06
+        1.11
       ],
       [
         0.06,
+        1.03
+      ],
+      [
+        0.1,
         1.0
       ],
       [
@@ -549,7 +553,7 @@
   },
   "afloat": {
     "note": "The rest pose in the water, found by the script and set in the skeleton: the head's bone pitched, the nose up, until an eye and a nostril stand at one height, the nose lifted until the water stands at awash01 of their height; the bones of the trunk and the tail pitched from the neck on until the highest point of the skin of the back lies skinUnderM under the water; each bone of the tail in turn pitched tailPitchDeg more. mostPitchDeg bounds the search for a pitch, halvings is how often it is halved. The script names what is dry then, by kind of point and by the bone that holds it.",
-    "awash01": 0.82,
+    "awash01": 0.87,
     "mostPitchDeg": 45,
     "halvings": 40,
     "tailPitchDeg": 0,
