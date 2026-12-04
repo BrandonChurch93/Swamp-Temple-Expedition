@@ -22,8 +22,13 @@
 // fails. Not held where a look draws: the kept pair was drawn without one, and how bright a look leaves the
 // ground is the look's own. The pictures drawn here are written, unmarked, to out/work/hands/reading/.
 // Not held here: how high a capital stands in an eye (the emulator's own lens is not this test's to measure).
-// The walk is asked of the page in runs of ticks, not tick by tick: a session draws while it is asked, and a
-// drawn frame under a look is slow where the picture is drawn by the processor alone.
+// The walk is asked of the page in runs of ticks, not tick by tick.
+// A session draws the world into each eye at every frame of the display, and on a machine that draws by its
+// processor alone such a frame takes long and holds every question to the page back behind it. So this test hands
+// the frames out itself, as tests/hands/page.test.mjs does: from the entering of the session on, the page's display
+// frames wait until the test asks for one, and the test asks for one after each change of the emulator or of the
+// page and reads from the page that the device read it. It waits for that frame itself, never for a time, and it
+// draws no frame that it does not read.
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -49,6 +54,8 @@ const KEPT_GROUND = fileURLToPath(new URL('./stills/messages-emulator.ground.png
  * draws one page in one session; under a look, where the processor alone draws, that takes about a minute.
  */
 const TEST_MS = 600000;
+/** How often the driver asks the page for its word on the models while the test holds the display's frames, in milliseconds: the file's own, no number of the world. */
+const ASK_MS = 50;
 /** How far the brightness of the kept still may stand from the picture drawn here, of 1: the file's own bound. */
 const AS_BRIGHT = 0.02;
 /**
@@ -102,16 +109,42 @@ describe('the pick-up messages in the headset emulator\'s view', () => {
       const state = () => page.evaluate(() => window.showcase.state());
       const step = (ticks) => page.evaluate((t) => window.showcase.step(t), ticks);
       const info = () => page.evaluate(() => window.showcase.info());
-      // The emulator's next frames, read by the page: asked of the page, never slept for.
+      // From here on the test hands out the page's display frames: a frame that the page or the emulator asks for
+      // waits in a list, and `frame()` runs the list once, as the display would. Nothing is in flight when the
+      // emulator or the page is changed, so the one frame asked after a change is a frame that holds the change.
+      await page.evaluate(() => {
+        const waiting = new Map();
+        let handle = Number.MAX_SAFE_INTEGER;
+        window.requestAnimationFrame = (each) => { handle -= 1; waiting.set(handle, each); return handle; };
+        window.cancelAnimationFrame = (which) => { waiting.delete(which); };
+        window.frame = () => {
+          const asked = [...waiting.values()];
+          waiting.clear();
+          const now = performance.now();
+          for (const each of asked) each(now);
+          return asked.length;
+        };
+      });
+      // The emulator's next frame, read by the page: asked of the page and counted by the page, never slept for.
+      // The device says how many frames of the session it has read; the frame asked here is one more.
       const seen = async () => {
-        const from = (await info()).world.device.frames;
-        await page.waitForFunction((count) => window.showcase.info().world.device.frames >= count + 2, from);
+        const read = await page.evaluate(() => {
+          const from = window.showcase.info().world.device.frames;
+          const ran = window.frame();
+          return { from, ran, now: window.showcase.info().world.device.frames };
+        });
+        expect(read.ran, 'a frame of the session waited to be run').toBeGreaterThan(0);
+        expect(read.now, 'the device read the frame the test asked for').toBe(read.from + 1);
       };
       // The page's word that every built model of the picture is there (or has failed, and is named as left out),
-      // and then the session's next frames, which draw it: asked of the page, never slept for.
+      // and then one frame of the session, which draws it; and once more if that frame sent for another file.
+      // The word is asked of the page by the driver's own clock, since the display's frames are held by the test.
+      const loading = () => { const models = window.showcase.info().scene?.modelsDrawn; return models ? models.loading : 0; };
       const whole = async () => {
-        await page.waitForFunction(() => { const models = window.showcase.info().scene?.modelsDrawn; return !models || models.loading === 0; });
-        await seen();
+        do {
+          await page.waitForFunction(`(${loading})() === 0`, undefined, { polling: ASK_MS });
+          await seen();
+        } while (await page.evaluate(`(${loading})()`) !== 0);
       };
 
       // A walker of the config's eye height enters the session, the controllers before him.
@@ -176,12 +209,12 @@ describe('the pick-up messages in the headset emulator\'s view', () => {
       // lost context is null, and it reads its first number): on a loaded machine the closing takes many frames
       // (perform_builder's run of Dec 4, 2026: 23 lines "Cannot read properties of null (reading '0')").
       // Waited for is the thing itself, never a time: the page's word that no session runs, and a count of the
-      // device's frames that stands still over two frames of the page.
+      // device's frames that stands still over two frames of the page, handed out by the test as the others are.
       where = 'the session is left';
       expect(await page.evaluate(() => window.showcase.leaveHeadset())).toEqual({ inSession: false });
-      await page.waitForFunction(() => window.showcase.info().world.device.inSession === false);
+      expect((await info()).world.device.inSession, 'the page says that the session is left').toBe(false);
       const framesAtItsEnd = (await info()).world.device.frames;
-      await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(() => done(null)))));
+      await page.evaluate(() => { window.frame(); window.frame(); });
       expect((await info()).world.device.frames, 'no frame of the session comes after its end').toBe(framesAtItsEnd);
       where = 'the page is closed';
       await opened.context.close();

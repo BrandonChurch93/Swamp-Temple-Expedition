@@ -360,19 +360,25 @@
      0.004
     ],
     [
+     38,
+     0.3,
+     0.5,
+     0.01
+    ],
+    [
      22,
      0.36,
-     0.6,
+     0.45,
      0.02
     ],
     [
      9,
      0.3,
-     0.45,
+     0.3,
      0.03
     ]
    ],
-   "note": "Starting number, STATED from the sheet (pitted stone): each [cells a metre, radius of a pit as a part of a cell, part of the cells that hold a pit, depth in metres]. Until v87 the two larger sizes were [22, 0.24, 0.4, 0.008] and [7, 0.22, 0.3, 0.016]: from the close view's place they did not read; wider, more of them and deeper since v88. Since v89 the middle size is deeper and wider and the large one smaller and more ([22, 0.34, 0.6, 0.014] and [7, 0.3, 0.5, 0.03] in v88): in v88 they read only at the frame's own size."
+   "note": "Starting number, STATED from the sheet (pitted stone): each [cells a metre, radius of a pit as a part of a cell, part of the cells that hold a pit, depth in metres]. Until v87 the two larger sizes were [22, 0.24, 0.4, 0.008] and [7, 0.22, 0.3, 0.016]: from the close view's place they did not read; wider, more of them and deeper since v88. Since v89 the middle size is deeper and wider and the large one smaller and more ([22, 0.34, 0.6, 0.014] and [7, 0.3, 0.5, 0.03] in v88): in v88 they read only at the frame's own size. Since v91 four sizes in place of three, a size of about 8 mm between the fine and the middle one, fewer of the middle and of the large (the lead's note n2421, point 3: more unlike sizes); in v89 the pits that read were of nearly one size."
   },
   "toolSlantDeg": {
    "v": 28,
@@ -1208,8 +1214,8 @@
    "note": "Starting number. The cell of the field of the wood for the kept model, in metres."
   },
   "rootTriangles": {
-   "v": 63000,
-   "note": "Starting number. A count: triangles of the kept mesh of the trunk and the roots (64000 until v56; 56000, then 53000 from v65 to v69, for the file's weight). Since v70 as many as keep the mesh under 65,536 points in the file, seams counted (a root is a thin tube and nearly every point of it lies on a seam and is written twice: MEASURED 58,897 points for 29,678 of the mesh's own at 59,138 triangles): over that count every corner of every triangle is written in four bytes instead of two. 64500 in v70; 61000 since v71, for the weight of the row `_ALONG`. Since v89 63000 (61000 until v88): smoother roots from the bytes that TANGENT left, after the far side and the pits."
+   "v": 66000,
+   "note": "Starting number. A count: triangles of the kept mesh of the trunk and the roots (64000 until v56; 56000, then 53000 from v65 to v69, for the file's weight). Since v70 as many as keep the mesh under 65,536 points in the file, seams counted (a root is a thin tube and nearly every point of it lies on a seam and is written twice: MEASURED 58,897 points for 29,678 of the mesh's own at 59,138 triangles): over that count every corner of every triangle is written in four bytes instead of two. 64500 in v70; 61000 since v71, for the weight of the row `_ALONG`. Since v89 63000 (61000 until v88): smoother roots from the bytes that TANGENT left, after the far side and the pits. Since v91 66000 (63000 in v89): the bytes left under the bound of a file the site ships go to the roots (n2421, point 3); the count stays where the roots' points still fit 16-bit corner numbers."
   },
   "rootDive": {
    "v": [
@@ -1713,6 +1719,14 @@
     2
    ],
    "note": "Starting number. The pits and cracks of the fine surface in the hollow measure (the blue of the point colours, which the look darkens): [the depth in metres at which a mark counts as a full hollow, how much of the open measure it takes there, half the side in texels of the box of the height map read at a point]. Until v88 the blue knew the shape's hollows alone, and a pit in the shade of the face did not read (MEASURED on v88's normal sheet: 0.118 of its texels tilted over 40 degrees, 0.033 in v87's, and the frame hardly differed)."
+  },
+  "sheetDepthM": {
+   "v": 0.03,
+   "note": "Starting number. The height sheet that lies beside the model of a tier (since v90; the lead's notes n2421 and n2422 of Dec 4, 2026): the depth under the stone's face, in metres, that the sheet writes as 0, the deepest; the face and what stands over it is 1, and the grey between is linear. It is the depth of the deepest pits of `pits` and of the cracks' floors, and half of `heightRangeM`: the sheet holds the whole lower half of the height map and cuts nothing off, so a pit keeps its bowl from rim to floor. A first bake of v90 had 0.02: from the ruled close place every pit of 0.02 m or deeper then read as one flat dark disc (the builder's eye on the preview and rough frames, Dec 4, 2026, 7:44 AM MT). The page darkens the stone by the sheet (look_builder's recipe, its mail of Dec 4, 2026, 6:26 AM MT); how dark is the look's to tune."
+  },
+  "pitShadeUnderSheet": {
+   "v": 0.0,
+   "note": "Starting number. How much of the pits and cracks stays in the hollow measure (the blue of the point colours, `pitShade`) at a tier whose file has a height sheet beside it: 0, none. The page darkens the marks by the sheet there, and the two would double (the lead's note n2422; look_builder's mail of Dec 4, 2026, 7:15 AM MT). The shape's own hollows (the eye's socket, under the brow and the band), which the sheet does not hold, stay in the blue."
   }
  },
  "sheet": {
@@ -1937,5 +1951,9 @@
  "attributes": {
   "along": "_ALONG",
   "alongNote": "The name of the row of the roots' mesh that holds, for each point, the way the wood runs there (a line of length 1 in the file's own space, its sign of no meaning): along the nearest root, upright on the trunk. Named by look_builder (its mail of Dec 3, 2026, 6:40 PM MT): the page reads it as `_along` and lays the bark's grain along it."
+ },
+ "heightSheet": {
+  "note": "The height sheet of the stone that lies beside the model's file of each tier, written by that tier's own bake from its own unwrap (bake.py, height_sheet): a PNG of one grey channel, 8 bits, linear, 1 on the stone's face, 0 at `sheetDepthM` or deeper, an empty texel 1, row 0 of the file v = 1. Its name is the model file's name with `ending` in place of the model's own ending. The table names it under `mapsByFile`, by the model file's last name and the stone's material name, as the look reads it.",
+  "ending": ".stone-height.png"
  }
 }
