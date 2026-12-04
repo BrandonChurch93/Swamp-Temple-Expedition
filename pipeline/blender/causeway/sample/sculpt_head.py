@@ -60,9 +60,9 @@ def from_config(repo, N, tier):
         import fern
         N.j["tierTriangles"] = head["triangles"][tier]
         left = head["triangles"][tier] - fern.count(N, head["triangles"][tier])  # the ferns' triangles are known before they are built
-        stone, wood = N("keptTriangles"), N("rootTriangles")
-        for name, part in (("keptTriangles", stone), ("rootTriangles", wood)):
-            N.n[name] = {"v": int(round(left * part / (stone + wood))), "note": "From the config, less the ferns, shared out as the heaviest tier's are."}
+        wood = int(round(left * N("lighterRootShare")[0]))  # the split of a lighter tier is its own: it does not follow the heaviest tier's counts (the lead's note n2410, point 2)
+        for name, count in (("keptTriangles", left - wood), ("rootTriangles", wood)):
+            N.n[name] = {"v": count, "note": "From the config, less the ferns, shared out by lighterRootShare of the data file."}
     return tier
 
 
@@ -318,7 +318,7 @@ def main():
         print("STONE'S SHEET " + bake.uv_report(lo))
         print("LIGHTER triangles %d verts %d, unwrapped, in %.1fs; on the walker's side, in front and behind: %.3f of them" % (len(lo.data.polygons), len(lo.data.vertices), time.time() - t, bake.share_near(N, lo, g.y0)))
         mat, paths = bake.bake(N, ob, lo, a.out, a.name)
-        print("SKIN", bake.skin_colour(N, g, lo, seed))
+        print("SKIN", bake.skin_colour(N, g, lo, seed, a.name + ".height"))
         ob.hide_render = True
         gc = g if not a.fine else form.build(N, (W, H, D), N("voxelM"), seed=seed)  # the roots are laid over the coarser field
         foot = footing(a.repo, solid, body_width(a.repo))

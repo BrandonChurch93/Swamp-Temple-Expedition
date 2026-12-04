@@ -287,8 +287,46 @@ def bake(N, hi, lo, out_dir, stem):
 from roots import sample_field  # noqa: E402
 
 
-def skin_colour(N, g, lo, seed):
-    """Moss (red), wet (green), hollow measure (blue, 1 open) at every corner point, from the shape alone."""
+def fine_hollow(N, lo, height_name):
+    """For each point of the lighter mesh, how deep it lies in a pit or a crack of the fine surface: 0 on the face, 1 at the
+    depth the data names or deeper. Read from the height map as it was baked (the mean of a small box of texels at the point's
+    place in the unwrap), so that the hollow measure knows the marks that are only in the maps."""
+    depth, strength, box = N("pitShade")  # the depth in metres at which a mark counts as a full hollow, how much of the open measure it takes there, half the side of the box of texels read
+    img = bpy.data.images.get(height_name)
+    me = lo.data
+    nv = len(me.vertices)
+    if img is None or strength <= 0.0:
+        return np.zeros(nv)
+    w, h = img.size
+    px = np.empty(w * h * 4, np.float32)
+    img.pixels.foreach_get(px)
+    val = px.reshape(h, w, 4)[:, :, 0].astype(np.float64)
+    nl = len(me.loops)
+    lv = np.empty(nl, np.int32)
+    me.loops.foreach_get("vertex_index", lv)
+    uv = np.empty(nl * 2, np.float32)
+    me.uv_layers.active.data.foreach_get("uv", uv)
+    uv = uv.reshape(-1, 2)
+    first = np.full(nv, -1, np.int64)
+    first[lv[::-1]] = np.arange(nl)[::-1]  # a point takes the place of its first corner in the unwrap
+    ok = first >= 0
+    x = np.clip((uv[first[ok], 0] * w).astype(np.int64), 0, w - 1)
+    y = np.clip((uv[first[ok], 1] * h).astype(np.int64), 0, h - 1)
+    box = int(box)
+    acc = np.zeros(ok.sum())
+    for dy in range(-box, box + 1):
+        for dx in range(-box, box + 1):
+            acc += val[np.clip(y + dy, 0, h - 1), np.clip(x + dx, 0, w - 1)]
+    mean = acc / float((2 * box + 1) ** 2)
+    metres = (mean - 0.5) * N("heightRangeM")  # as the height map is written: 0.5 the mean, heightRangeM from black to white
+    out = np.zeros(nv)
+    out[ok] = strength * np.clip(-metres / depth, 0.0, 1.0)
+    return out
+
+
+def skin_colour(N, g, lo, seed, height_name=None):
+    """Moss (red), wet (green), hollow measure (blue, 1 open) at every corner point: from the shape, and for the blue also from the
+    pits and cracks of the fine surface (fine_hollow), which the shape's field does not hold."""
     me = lo.data
     nv = len(me.vertices)
     co = np.empty(nv * 3, np.float32)
@@ -340,12 +378,13 @@ def skin_colour(N, g, lo, seed):
         along = np.clip((co[:, 2] - (top - run)) / (run * (1.0 - dv[2])), 0.0, 1.0) * (co[:, 2] < top)
         drips = np.maximum(drips, ds * rng.uniform(dv[1][0], dv[1][1]) * np.exp(-(da / w_k) ** 2) * along)
     wet = np.clip((N("wetBase") + streak + drips) * upright + N("wetInHollow") * (1.0 - open_), 0, 1)
-    col = np.stack([moss, wet, open_, np.ones(nv)], 1).astype(np.float32)
+    marks = fine_hollow(N, lo, height_name) if height_name and "pitShade" in N.n else np.zeros(nv)  # the moss and the wet keep the shape's own measure; the blue alone knows the marks
+    col = np.stack([moss, wet, open_ * (1.0 - marks), np.ones(nv)], 1).astype(np.float32)
     ca = me.color_attributes.new("Color", "FLOAT_COLOR", "POINT")
     ca.data.foreach_set("color", col.ravel())
     me.color_attributes.active_color = ca
     me.color_attributes.render_color_index = me.color_attributes.find("Color")
-    return {"moss": float(moss.mean()), "wet": float(wet.mean()), "open": float(open_.mean())}
+    return {"moss": float(moss.mean()), "wet": float(wet.mean()), "open": float(open_.mean()), "marks": float(marks.mean()), "pointsInAMark": int((marks > 0.25).sum())}
 
 
 def bark_material(N, name="bark-detail"):
@@ -531,7 +570,8 @@ def export_glb(obs, path, quality):
     bpy.context.view_layer.objects.active = obs[0]
     bpy.ops.export_scene.gltf(
         filepath=path, export_format="GLB", use_selection=True, export_yup=True,
-        export_tangents=True, export_vertex_color="ACTIVE", export_all_vertex_colors=False,
+        export_tangents=False,  # since run head.v89 the file holds no TANGENT: the page draws the normal sheets without it (MEASURED on a pair of frames; the look's own word of Dec 4, 5:10 AM MT), and the roots' grain runs along `_ALONG`
+        export_vertex_color="ACTIVE", export_all_vertex_colors=False,
         export_image_format="WEBP", export_image_quality=int(quality), export_apply=True,
         export_attributes=True,  # the roots' `_ALONG` (an attribute whose name begins with an underscore goes into the file as it stands)
         export_draco_mesh_compression_enable=False, export_animations=False, export_cameras=False, export_lights=False,
