@@ -20,6 +20,8 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Repo: public. It stays public while the build runs (`repo.publicNote`).
 - Open step: batch 13 is on `main` at `0340a44` (Dec 3, 2026, 4:55 PM MT). Batch 14 is being gathered: each named head runs its four merged with `main` first.
 - Open step: the gate of Phase 2 runs again on batch 13 (`tools_builder`), then Preview 04 once, alone. Left after it: the blockout played at the Live address, logged MEASURED.
+- Open step: `main`'s register check is red: the hands' five rows read `built`, unruled; the lead rules after the quality bar's reading.
+- Open step: the manager's rulings of 5:04 PM MT: the roof tree's fork and leaves get a builder (the lead's note); the deck's hold waits for addendum 013; 012 brings three reds to mend.
 - Open step: the sound: buying is stopped since Dec 3, 2026, 2:46 PM MT (addendum 010); only Brandon's words lift it; no call is open. `sound_builder` gets other work.
 - Open step: the log owed since `84a1c36`: the manager's mails of Dec 3, 12:20 to 1:42 AM MT under Calls by the manager; Phase 2's statuses, briefs and reports in short lines.
 - Open step: two kit indexes not yet read by the lead (`kit/01-BRIEF.md`, `kit/09-QA-GAUNTLET.md`), each before the brief that rests on it.
@@ -429,6 +431,9 @@ none
 - Dec 3, 2026, 3:58 PM MT: batch 13 goes onto `main` only green. `tools_builder`'s deciding run on `1b9581c` shows five red tests in `tests/core/page.test.mjs` (MEASURED by it, 3:54 PM MT; by time or by assertion: UNKNOWN until its run ends). `engine_builder` reads them before the steps by tier.
 - Dec 3, 2026, 4:22 PM MT, note n1630 to ten builders: batch 13 takes the hands' head (`426391e`, then `e75290d`, its seven colour sheets turned as the look reads them) and the alligator's touch test of `6e781da`. Rule 6's glide of addendum 009 is built for batch 14 in this order: the walk's start state, the boat drawn from it, the animal on `line_before`, the take. The boat's floor leaves the ground at the switch. The escape's cues go to 009's order, and the take runs on past the front. The last look back from the boat goes into the performer's head. No flap behind the causeway head's ear. Each unit with models names its table under `units.<unit>.build.models`; then the look's fallback and `surfaces.sheets.tableFile` go.
 - Dec 3, 2026, 4:55 PM MT, note n1700 to ten builders (new round to 6:50 PM MT, the hands to 6:45): hand take 12 goes in; a key inside a builder's own unit holds, named in its mail (`units.gate.build.models`, the glide's time); the temple front's dressing is built by script and judged in `boardwalk.look` beside `LOOK`, nothing for the roof tree's foot and fork; the alligator's tone is one number a point in its file, multiplied by the look; `line_in` enters the walk's type of a solid; the escape's config note is mended to addendum 009's words by its unit's builder; the gate runs before Preview 04, each alone; `hero_builder` writes its own row of `ASSETS.md`.
+- Dec 3, 2026, 5:10 PM MT, the wave's start (addendum 009, rule 8), CHOSEN by `scenes_far_builder` and STATED by it, read by the lead at the merge: the wave is born in the tick of the boarding (`escape.flight:board:boat`) and goes by the boat's metres alone; E14 in that tick, E15 at boat metre 22.506, E16 at 26.863 (the boat as its box, not turned).
+- Dec 3, 2026, 5:15 PM MT, after the manager's mail of 5:04 PM MT, point 4: the lead commits and pushes on `main` only by one command of its own (`out/work/commit.sh`, with the number of the compaction now), which refuses unless the Session log holds that compaction's line. A git hook for the same was refused by the workspace's action check and is not tried another way.
+- Dec 3, 2026, 5:23 PM MT, after the ninety-ninth compaction: the mail to the manager, two notes to helpers and nineteen attached files went out before the reading; the commit's guard of 5:15 PM MT holds a commit and a push only. From now every cell of the lead's that sends a mail, a note or a file starts with `out/work/guard.sh` and the compaction's number, and stops when it refuses (the same test as `out/work/commit.sh`). Both stand at the head of the lead's notes.
 
 ## Calls by the manager
 
@@ -527,6 +532,7 @@ Later calls:
 - Dec 3, 2026, 3:46 PM MT: addendum 011, lines of the stop put right, on `main` at `40a3fcc`; read whole 3:47 PM MT. Addendum 011 puts four places of addendum 010 right and changes nothing of the stop.
 - Dec 3, 2026, 3:46 PM MT, his mail: he has ruled on the fallen branch, and the ruling comes as layout addendum 012: a short flat box on the deck at the broken end, on `noStop`, with `S02` as its target and `LOOK` as no target for it. Until 012 is on `main` the branch stays as laid, nothing is changed for it, and no still is judged against it.
 - Dec 3, 2026, 4:11 PM MT, his mail, on the lead's of 4:01 PM MT: the fog's steps by tier stand: "How many steps a march takes is how a thing is drawn, so a tier may set it: no pass left out at any tier, the film tier's number and bytes unchanged, kept by a test." Addendum 012 will lay the fallen branch short at the broken end (`S02` its look target, `LOOK` none), add the view `causeway.head` to `views` ("It is not a frame of Review stop 1.") and the register's mark `ended` ("No row leaves the register."). Until 012 is on `main` nothing is built for it, and take 43 stays stopped.
+- Dec 3, 2026, 5:04 PM MT, the manager's mail (kept whole in `out/work/mails/in-manager-1704.txt`). Ruled: the roof tree forks low and bears leaves of its own: its place and size are the layout's, its shape the pictures' (the foot from `S05`, the fork and the leaves from `LOOK` and `S04`), its top the builder's, CHOSEN and logged; `LOOK` is no target for the heart's crown; who builds it is the lead's; a test or table that holds its model to the cylinder is named to the manager. Ruled: the walk holds him on the deck from the pass's start until the animal is no longer shown, as a rule of addendum 013, built when it is on `main`; a shown animal meets no walker anywhere in the crossing. Asked: the next status says what changes so that no work stands before the reading after a compaction. Addendum 012 brings three reds for the build to mend (`tests/tools/world.test.mjs`, lines 16 and 24; `src/scenes/boardwalk/models.test.ts`, line 149).
 
 ## Notes from Brandon
 
@@ -568,7 +574,7 @@ none
 - The words in the world: a line's length comes from the font's own measure and the letters' pair adjustments from the font (STATED by `engine_builder`, on `main`). How they read to the eye: an open point of `hands`.
 - The entry into a headset runs through the page's own renderer, each eye drawn through the look and grade (in batch 12), tried on the emulator only (addendum 008, rule 16); a real headset: UNKNOWN.
 - `@iwsdk/core` is installed and no code of it is in the built site: five packages on its notices file (MEASURED Dec 3, 6:05 AM MT). The repo's text says so on `main`; `AGENTS.md`, `kit/` and `walk.move.headset` are the manager's.
-- Preview 04 is a clip of grey stand-ins from batch 11's take, 44.0 s. Its remake is stopped: outdoors a frame under the look costs 1.6 to 3.6 s in software, indoors 0.14 s (MEASURED by `tools_builder`).
+- Preview 04 is a clip of grey stand-ins from batch 11's take, 44.0 s; it is made again once, after the gate (Status).
 - How the letters read in the brightest and the darkest real place is UNKNOWN: no place has its light yet. The emulator's view of the words waits for the headset rulings.
 - Two places found with the cut check, inside `kit/01-BRIEF.md` and between it and `kit/02-SUBJECT.md` (Decisions made by the Builder, Dec 2, 2026, 9:32 PM MT), go to the manager, one line each. Nothing waits.
 - KTX2: no tool that writes it is installed and the kit names none. Textures and baked maps are PNG or WebP (`kit/06-ASSETS.md`, line 142), and each entry of `ASSETS.md` says so.
@@ -608,20 +614,20 @@ Every agent goes here when it starts (AGENTS.md, Working rules). Each works on a
 
 | Agent | Started | Limit | Branch | Work | State |
 | --- | --- | --- | --- | --- | --- |
-| `engine_builder` | Dec 2, 2026, 6:08 PM MT | 6:50 PM MT, Dec 3 | `agent/core` | What a built file's load costs the page; a model's file by tier; the fog's pair with the look | working; `18be5ee` on `main`; `05f011d` runs its four |
-| `walk_builder` | Dec 2, 2026, 9:07 PM MT | 6:50 PM MT, Dec 3 | `agent/walk` | The start preset on the gliding boat; the escape's cues; nothing for the manager's cue points | working; `dddbb3d` on `main`; `ed3a628` waits for far's system |
+| `engine_builder` | Dec 2, 2026, 6:08 PM MT | 6:50 PM MT, Dec 3 | `agent/core` | What a built file's load costs the page; a model's file by tier; the fog's pair with the look | working; `18be5ee` on `main`; `05f011d` green, STATED |
+| `walk_builder` | Dec 2, 2026, 9:07 PM MT | 6:50 PM MT, Dec 3 | `agent/walk` | The start preset on the gliding boat; the escape's cues; nothing for the manager's cue points | working; `dddbb3d` on `main`; `ae5be4b` is in far's pair `9a0e4fd` |
 | `tools_builder` | Dec 2, 2026, 6:08 PM MT | 6:50 PM MT, Dec 3 | `agent/tools` | The gate of Phase 2 on batch 13, then Preview 04 once; each slow test file's bound | working; `1c7fc4c` on `main` |
 | `sound_builder` | Dec 2, 2026, 11:54 PM MT | none | `agent/sound` | The one buyer of sound: row 1's 60 takes are bought | stopped: no call of any kind, none open; `73b0ca1` on `main` |
-| `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | 6:50 PM MT | `agent/scenes-near` | Quality team: the temple front's dressing in `boardwalk.look` beside `LOOK`; the gliding boat with walk | working; `7cd363b` on `main`; take 46 `fc92068` for batch 14 |
-| `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | 6:50 PM MT | `agent/scenes-far` | The escape's system giving E14 to E16; the hall of roots' stone beside `S07`; the heart's crown | working; `ddb85f6` on `main`; crown take 6 `b71cb46`, its four run |
-| `hands_builder` | Dec 3, 2026, 2:35 AM MT | 6:45 PM MT | `agent/hands`; bake `agent/hands-bake` | The hand's skin and the arm's end in the page; the lantern's flame; hand take 12; its models' key | working; `e75290d` on `main` |
-| `creatures_builder` | Dec 3, 2026, 2:35 AM MT | 6:50 PM MT | `agent/creatures` | The alligator beside `T-F`: head, flank, tail; the hide's tone as a number a point | working; `2dbcaca` on `main`; hand-in `a4c5f66` waits for the lead's reading |
-| `perform_builder` | Dec 3, 2026, 3:45 AM MT | 6:50 PM MT | `agent/perform` | The last look back from the boat, for batch 14; then ring 1's faults | working; `9609f12` on `main`; `cd6a20b` runs its four |
-| `look_builder` | Dec 3, 2026, 7:46 AM MT | 6:50 PM MT | `agent/look` | Quality team at `boardwalk.look` beside `LOOK`: weed as flecks, the rim on bark, the hide's tone, the lantern's flame | working; `d4cced9` on `main`; `7ed0c66` runs its four |
-| `hero_builder` | Dec 3, 2026, 8:18 AM MT | 6:50 PM MT | `agent/hero` | Quality team: one causeway head with its roots by Blender script from `T-G`; lichen and fern next | working; v58 `84c151f` on `main`; v68 `c322972` runs its four |
+| `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | 6:50 PM MT | `agent/scenes-near` | Quality team: the temple front's dressing in `boardwalk.look` beside `LOOK`; the gliding boat with walk | working; `7cd363b` on `main`; take 46 `3d51642` for batch 14 |
+| `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | 6:50 PM MT | `agent/scenes-far` | The escape's system giving E14 to E16; the hall of roots' stone beside `S07`; the heart's crown | working; `ddb85f6` on `main`; `9a0e4fd` (pair with walk) runs its four |
+| `hands_builder` | Dec 3, 2026, 2:35 AM MT | 6:45 PM MT | `agent/hands`; bake `agent/hands-bake` | The hand's skin and the arm's end in the page; the lantern's flame; hand take 12; its models' key | working; `e75290d` on `main`; `3fef937`, no four yet |
+| `creatures_builder` | Dec 3, 2026, 2:35 AM MT | 6:50 PM MT | `agent/creatures` | The alligator beside `T-F`: head, flank, tail; the hide's tone as a number a point | working; `2dbcaca` on `main`; `d28de6b` green, STATED; rows' words unruled |
+| `perform_builder` | Dec 3, 2026, 3:45 AM MT | 6:50 PM MT | `agent/perform` | The last look back from the boat, for batch 14; then ring 1's faults | working; `9609f12` on `main`; `cd6a20b` green, STATED |
+| `look_builder` | Dec 3, 2026, 7:46 AM MT | 6:50 PM MT | `agent/look` | Quality team at `boardwalk.look` beside `LOOK`: weed as flecks, the rim on bark, the hide's tone, the lantern's flame | working; `d4cced9` on `main`; `7ed0c66` green, STATED |
+| `hero_builder` | Dec 3, 2026, 8:18 AM MT | 6:50 PM MT | `agent/hero` | Quality team: one causeway head with its roots by Blender script from `T-G`; lichen and fern next | working; v58 `84c151f` on `main`; v68 `c322972` green, STATED |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts that import `bpy`; never merged into `main` (addendum 004, rule 13), read from the branch.
-- Bake branches (`bpy`), never merged, read from the branch: `agent/scenes-near-bake` `65e2389`, `agent/scenes-far-bake` `9c4a423`, `agent/creatures-bake` `7860c18`, `agent/hero-bake` `7ac303c`, `agent/hands-bake` `a9851c3`.
+- Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`.
 - `agent/index-a` and `agent/index-b`: the indexes and checks of the kit that two readers wrote; never merged, read by the lead from the branch.
 
 The helpers of the picture rounds of planning are left idle and are not used by the build (Calls by the manager, Dec 2, 2026, 5:34 PM MT).
@@ -1179,6 +1185,8 @@ none
 - Dec 3, 2026, 5:02 PM MT: limit reports of creatures, near and walk are in; each stays. The whole test takes 20 minutes; its slow files are named.
 - Dec 3, 2026, 5:02 PM MT: nineteen pictures go with the status, each opened first. A walker who steps off the moving boat is named to the manager.
 - Dec 3, 2026, 5:03 PM MT: compaction, the ninety-eighth. The check of the approved pictures passed, 26 of 26. Two mails' logging, edit 85 with the clock's tick, its commit and push stood before it: a fault.
+- Dec 3, 2026, 5:23 PM MT: compaction, the ninety-ninth. The check of the approved pictures passed, 26 of 26. The manager's mail, two notes, the status's writing and nineteen attached files stood before it: a fault.
+- Dec 3, 2026, 5:23 PM MT: that mail and both notes went out wrapped in a tool's braces, their words whole; not sent again. From now a guard, `out/work/guard.sh`, heads every cell that sends.
 
 ## From planning (Dec 1, 2026)
 
