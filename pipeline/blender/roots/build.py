@@ -84,7 +84,7 @@ def block(sh, lo, hi, rng, tile=1.0, unseen=(), seen=(), deep=None, of=None, car
     Every corner carries the look's masks: moss gathers in the joints, low on a wall and on what looks up; wet on the paving, low on a wall and in runs down it."""
     M = ST['masks']; floor = AREA['floor_y']; of = of or {}; lean_m, wear_m = of.get('leanM', ST['leanM']), of.get('wearM', ST['wearM'])   # a kind of stone may have its own lean and wear (the paving: it is walked on)
     c = [(lo[i] + hi[i]) / 2 for i in range(3)]; h = [(hi[i] - lo[i]) / 2 for i in range(3)]
-    r = min(rng.uniform(*ST['edgeM']), min(h) * 0.45); off = rng.uniform(0, 1000)
+    r = min(rng.uniform(*of.get('edgeM', ST['edgeM'])), min(h) * 0.45); off = rng.uniform(0, 1000)
     chips = {k: rng.uniform(0.3, 1.0) * ST['chipM'] for k in range(8) if rng.random() < ST['chipShare01']}
     if rng.random() < ST['brokenShare01']:   # a broken edge: two corners that share it, knocked off deep
         k = rng.randrange(8); chips[k] = chips[k ^ (1 << rng.randrange(3))] = rng.uniform(0.6, 1.0) * ST['brokenM']
@@ -171,7 +171,7 @@ def laid(s):
     k, z = s['kind'], s['size']; run = 2 if z[2] >= z[0] else 0
     if k == 'wall': return 'wall', 1, run, ST['wall']['courseM'], ST['wall']['blockM']
     if k == 'pillar': return 'pier', 1, None, ST['pier']['courseM'], None
-    if k == 'floor': return 'floor', 0, 2, ST['floor']['acrossM'], ST['floor']['blockM']
+    if k == 'floor': return ('floor', 2, 0, ST['floor']['blockM'], ST['floor']['acrossM']) if ST['floor'].get('rowsAcross') else ('floor', 0, 2, ST['floor']['acrossM'], ST['floor']['blockM'])   # take 30: the paving's rows run across the hall, so that no joint runs straight down its length
     if k == 'ceiling':
         spans = abs(s['centre'][0]) < z[0] / 2    # a course that lies over the hall's middle line is the crown: stones that span it
         return ('capstone', 0, 2, None, ST['capstone']['blockM']) if spans else ('vault', 0, 2, ST['vault']['acrossM'], ST['vault']['blockM'])
@@ -224,9 +224,11 @@ def grown(sh, kind, l2, h2, j, thin, sgn, lo, hi, rng):
 
 def build():
     facts = {'solids': 0, 'blocks': 0, 'leftOpen': [s['name'] for s in AREA['solids'] if s['kind'] == 'void']}
+    shift = 0   # take 30: what grows in the joints is drawn by the count of stones laid before it; the paving counts as it did (seedStones), so that the walls' files stay the same bytes
     for s in AREA['solids']:
         how = laid(s)
         if not how: continue
+        before = facts['blocks']
         kind, course, run, course_r, run_r = how; part = f'{UNIT}.{slug(s["name"])}'; rng = rng_for(s['name']); lo, hi = box_of(s)
         sh = shape(part, slug(ST[kind]['material'])); facts['solids'] += 1
         boxes = []
@@ -239,9 +241,15 @@ def build():
                     if run is not None: b_lo[run], b_hi[run] = runs[j], runs[j + 1]
                     boxes.append((b_lo, b_hi))
         for v in VOIDS: boxes = [piece for b in boxes for piece in without(b[0], b[1], v[0], v[1])]
+        if kind == 'floor' and ST['floor'].get('crackShare01'):   # take 30: a share of the paving's stones lies cracked in two, off its middle, across its longer way
+            whole, boxes = boxes, []
+            for b_lo, b_hi in whole:
+                if rng.random() >= ST['floor']['crackShare01']: boxes.append((b_lo, b_hi)); continue
+                a = 0 if b_hi[0] - b_lo[0] >= b_hi[2] - b_lo[2] else 2; at = lerp(b_lo[a], b_hi[a], rng.uniform(*ST['floor']['crackAt01']))
+                one_hi, two_lo = list(b_hi), list(b_lo); one_hi[a] = at; two_lo[a] = at; boxes += [(list(b_lo), one_hi), (two_lo, list(b_hi))]
         for b_lo, b_hi in boxes:
             if min(b_hi[a] - b_lo[a] for a in range(3)) < ST['sliverM']: continue
-            j = rng.uniform(*ST['jointM']) / 2; proud = rng.uniform(*ST[kind].get('proudM', ST['proudM']))
+            j = rng.uniform(*ST[kind].get('jointM', ST['jointM'])) / 2; proud = rng.uniform(*ST[kind].get('proudM', ST['proudM']))
             thin = min(range(3), key=lambda a: hi[a] - lo[a])       # the solid's thin way: its face. A block stands back from it or up to it, never past the solid's box
             l2, h2 = list(b_lo), list(b_hi)
             for a in range(3):
@@ -261,8 +269,9 @@ def build():
             if RG and s['name'] in RG['on']:   # ripple rings on the pier's face toward the hall's middle line, about one point of that face
                 faces['carve'] = {**RG, 'cellM': TIER.get('ringCellM', RG['cellM']), 'axis': 0, 'sgn': inner, 'centre': [0.0, AREA['floor_y'] + RG['centreUpM'], s['centre'][2]]}
             block(sh, l2, h2, rng, of=ST[kind], **faces); facts['blocks'] += 1
-            if kind == 'floor': PAVING.append((l2, h2))
-            grown(sh, kind, l2, h2, j, thin, -away, lo, hi, rng_for(f"{s['name']}:growth:{facts['blocks']}"))
+            if kind == 'floor': PAVING.append((l2, h2)); facts['paving'] = facts.get('paving', 0) + 1
+            grown(sh, kind, l2, h2, j, thin, -away, lo, hi, rng_for(f"{s['name']}:growth:{facts['blocks'] + shift}"))
+        if kind == 'floor' and 'seedStones' in ST['floor']: shift += ST['floor']['seedStones'] - (facts['blocks'] - before)
         core = [(list(lo), list(hi))]
         for v in VOIDS: core = [piece for b in core for piece in without(b[0], b[1], v[0], v[1])]
         for c_lo, c_hi in core:
