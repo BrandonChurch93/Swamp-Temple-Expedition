@@ -47,7 +47,7 @@ export function crossing(b: AreaBuilder): void {
   });
 
   b.sound(down, 'Climbing down into the water');
-  b.sound([wade, across], 'Wading, waist-deep');
+  // The wade has no cue of its own: its steps are the walk's, picked by the water's depth at his feet (../steps.ts; the lead's ruling of Dec 4, 2026, 6:11 AM MT).
   // The first lifting of the disc, and only that: a disc picked up again sets this cue off nowhere.
   b.sound(takeDisc, 'Stone disc lifted out of the shallows');
   b.sound(brush, 'Something brushes past your legs');

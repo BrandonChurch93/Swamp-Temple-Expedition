@@ -1,7 +1,8 @@
 // The measuring of `npm run hostcheck`, on sites held in memory. Nothing is built and no address is opened.
 import { describe, expect, it } from 'vitest';
-import { readConfig } from '../../tools/lib/config.mjs';
-import { FAIL, MEGABYTE, PASS, UNKNOWN, firstLoadFiles, hostcheckEnd, hostcheckSettings, siteLines, xrLine } from '../../tools/lib/hostcheck-core.mjs';
+import { readFileSync } from 'node:fs';
+import { readConfig, rootPath } from '../../tools/lib/config.mjs';
+import { FAIL, MEGABYTE, PASS, UNKNOWN, buildCall, firstLoadFiles, hostcheckEnd, hostcheckSettings, siteLines, xrLine } from '../../tools/lib/hostcheck-core.mjs';
 
 const config = readConfig();
 const settings = hostcheckSettings(config);
@@ -126,5 +127,29 @@ describe('the end of the check', () => {
     expect(hostcheckEnd({ site: good, live: live(PASS), delivery: true }).green).toBe(true);
     expect(hostcheckEnd({ site: good, live: live(UNKNOWN), delivery: true }).green).toBe(false);
     expect(hostcheckEnd({ site: good, live: live(FAIL), delivery: true }).green).toBe(false);
+  });
+});
+
+describe('the build the check runs', () => {
+  it('is the build of today with no argument and hands a named mode on to it; a mode with no name is refused, and a tool that drops the mode is caught', () => {
+    // No argument: the very call of today, word for word.
+    expect(buildCall(undefined)).toEqual({ mode: null, args: ['run', 'build'], text: 'npm run build' });
+    // A mode: handed on behind npm's own `--`, so that the build reads it and npm does not.
+    const mode = 'a-mode-of-the-test';
+    const call = buildCall(mode);
+    expect(call.mode).toBe(mode);
+    expect(call.args).toEqual([...buildCall(undefined).args, '--', '--mode', mode]);
+    expect(call.text).toBe(`npm run build -- --mode ${mode}`);
+    // Broken copies of the argument: no name behind the flag, an empty one, one the build would read as a flag, one with a blank.
+    for (const broken of [true, '', '--other', 'two words', 7]) expect(() => buildCall(broken), String(broken)).toThrow(/--mode names no mode/);
+    // The tool itself: it reads the flag, runs the call it was given and names it in its line. A broken copy of the
+    // tool, with today's call put back in the place of the one it was given, is told from it.
+    const source = readFileSync(rootPath('tools', 'hostcheck.mjs'), 'utf8');
+    const handsTheModeOn = (text) => /buildCall\(flags\.mode\)/.test(text) && /execFileSync\('npm', call\.args,/.test(text) && !/execFileSync\('npm', \['run', 'build'\]/.test(text) && text.includes('${call.text}, into an emptied dist/');
+    expect(handsTheModeOn(source)).toBe(true);
+    const brokenTool = source.replace("execFileSync('npm', call.args,", "execFileSync('npm', ['run', 'build'],");
+    expect(brokenTool).not.toBe(source);
+    expect(handsTheModeOn(brokenTool)).toBe(false);
+    expect(handsTheModeOn(source.replace('buildCall(flags.mode)', 'buildCall(undefined)'))).toBe(false);
   });
 });

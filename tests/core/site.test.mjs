@@ -278,3 +278,49 @@ describe('the notices of the packages that ship', () => {
     }
   });
 });
+
+// The build for the working address (the lead's note n2420 of 7:06 AM MT, Dec 4, 2026; addendum 005, rule 11):
+// the hosting's check of a publish refuses a script that names the browser's holding of the mouse, and its
+// frame gives the mouse over to no page. So that build is made without the one file that names it
+// (vite.config.ts, WORKING_MODE: src/capture/mouse-free.ts in the place of src/capture/mouse-held.ts). The
+// names are counted in the files as they are built: nothing is split, encoded or put together at run time.
+describe('the build for the working address', () => {
+  const working = rootPath('out', 'work', 'test-site', 'working-dist');
+  /** The two names the hosting's check refuses, and the word every name of that interface holds, in any case of letters. */
+  const NAMES = ['requestPointerLock', 'pointerLockElement'];
+  const INTERFACE = /pointerlock/gi;
+  /** The scripts and the pages of a built site, with their text. */
+  const readable = (at) => filesUnder(at).filter((file) => /\.(js|mjs|html|css)$/.test(file)).map((file) => ({ name: relative(at, file).split('\\').join('/'), text: readFileSync(file, 'utf8') }));
+  const count = (files, what) => files.reduce((sum, f) => sum + (typeof what === 'string' ? f.text.split(what).length - 1 : (f.text.match(what) ?? []).length), 0);
+  let mode = '';
+
+  beforeAll(async () => {
+    mode = (await import('../../vite.config.ts')).WORKING_MODE;
+    execFileSync(process.execPath, [rootPath('node_modules', 'vite', 'bin', 'vite.js'), 'build', '--mode', mode, '--outDir', working, '--emptyOutDir', '--logLevel', 'error', ...ALONGSIDE], { cwd: ROOT, stdio: 'pipe' });
+  }, BUILD_MS);
+
+  it('holds the two names of the holding of the mouse as none, and no other name of that interface, in any script or page', () => {
+    const files = readable(working);
+    expect(files.some((f) => f.name.endsWith('.js'))).toBe(true);
+    expect(mode).toBe('working');
+    for (const name of NAMES) expect(`${name}: ${count(files, name)}`).toBe(`${name}: 0`);
+    expect(count(files, INTERFACE)).toBe(0);
+    // It says so in its list of the keys, and does not tell a visitor to click for what it never asks.
+    expect(count(files, 'The page does not hold the mouse here')).toBe(1);
+    expect(count(files, 'so that the mouse is held by the page')).toBe(0);
+  });
+
+  it('is the only build without them: the build for the live address names each once, and tells of the click', () => {
+    const files = readable(dir);
+    for (const name of NAMES) expect(`${name}: ${count(files, name)}`).toBe(`${name}: 1`);
+    expect(count(files, 'so that the mouse is held by the page')).toBe(1);
+    expect(count(files, 'The page does not hold the mouse here')).toBe(0);
+  });
+
+  it('differs from the build for the live address in its scripts and its page alone: every other file has the same bytes', () => {
+    const others = (at) => filesUnder(at).filter((file) => !/\.(js|mjs|html)$/.test(file)).map((file) => `${relative(at, file).split('\\').join('/')} ${readFileSync(file).toString('base64').length} ${readFileSync(file).toString('base64').slice(0, 64)}`);
+    expect(others(working).length).toBeGreaterThan(0);
+    expect(others(working)).toEqual(others(dir));
+    expect(filesUnder(working).length).toBe(filesUnder(dir).length);
+  });
+});

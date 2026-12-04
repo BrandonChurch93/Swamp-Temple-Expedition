@@ -2,10 +2,10 @@
 // takes it, and the spider is in the frame as it begins to drop. The frame is the one the capture draws from his
 // head: formats.captureFovDegrees wide (addendum 005, rule 19), as high as the preview's shape makes it. No
 // picture is drawn here: a place in the frame is a sum from the head's pose.
-import type { Pose, Quat, Vec3, World, WorldState } from '../walk/contract.ts';
-import { slotOf } from '../walk/state.ts';
+import type { Pose, Quat, Shape, Vec3, World, WorldState } from '../walk/contract.ts';
+import { movingOf, slotOf } from '../walk/state.ts';
 import { HANDS, HAND_NAMES } from '../hands/numbers.ts';
-import { gripPoint } from '../hands/places.ts';
+import { gripPoint, sizeOf } from '../hands/places.ts';
 import type { HandsSlot } from '../hands/slot.ts';
 import { add, turned } from '../creatures/math.ts';
 import { SPIDER, bodyBoxes, spiderNumbers, spiderPose, type SpiderAction, type SpiderSlot } from '../creatures/spider/rig.ts';
@@ -214,6 +214,74 @@ export interface WayLook {
   side: 'left' | 'right';
   /** How his head is tilted at its middle tick, in degrees: under 0 is down. */
   pitchDeg: number;
+  /** At how many of its ticks a near plain face is in his view (`nearFace`). */
+  faceTicks: number;
+  /**
+   * The near plain faces that come into his view while it lasts: by the name of the solid, the ticks, counted from
+   * its first, at which that solid is one (`nearFaces`) and was none at the first tick of the look. A face that is
+   * in his view before he turns his head (what he walks toward) is not brought in by the look and is not here.
+   */
+  came: Record<string, number[]>;
+  /** At how many of its ticks the middle of his view lies on a carved head that stands upright beside the causeway (`onCarvedHead`). */
+  headTicks: number;
+}
+
+/** The carved heads that stand upright beside the causeway, as world/layout.json has them: the solids of the kind `statue` of that unit that are taller than they are wide. */
+export function carvedHeads(world: World): { centre: number[]; size: number[] }[] {
+  const areas = (world.sources.layout as unknown as { areas: { unit?: string; solids?: { kind?: string; centre: number[]; size: number[] }[] }[] }).areas;
+  return areas.filter((area) => area.unit === 'causeway').flatMap((area) => (area.solids ?? []).filter((x) => x.kind === 'statue' && x.size[1] > Math.max(x.size[0], x.size[2])));
+}
+
+/**
+ * Whether the middle of his view lies on one of `heads` as his head is turned: one no further off than the far end
+ * of performer.build.wayTrunkFarM, whose width holds the line his head points along. Measured by code from the
+ * layout; no picture is drawn.
+ */
+export function onCarvedHead(world: World, state: WorldState, heads: readonly { centre: number[]; size: number[] }[]): boolean {
+  const n = buildOf(world);
+  const head = state.walker.head;
+  const [x, y, z, w] = head.q;
+  const toward = Math.atan2(-2 * (x * z + w * y), 2 * (x * x + y * y) - 1);
+  for (const one of heads) {
+    const d: [number, number] = [one.centre[0] - head.p[0], one.centre[2] - head.p[2]];
+    const far = Math.hypot(d[0], d[1]);
+    const half = Math.max(one.size[0], one.size[2]) / 2;
+    if (far > n.wayTrunkFarM[1] || far <= half) continue;
+    const turn = Math.atan2(d[0], d[1]) - toward;
+    if (Math.abs(Math.atan2(Math.sin(turn), Math.cos(turn))) <= Math.asin(half / far)) return true;
+  }
+  return false;
+}
+
+/**
+ * Whether a near plain face is in his view as his head is turned: a solid that stands over his eyes, no further off
+ * than the far end of performer.build.wayTrunkFarM, and fills more of the width of his view than `most` of it
+ * (performer.build.wayLookSolidMostShare01). Measured from the solids of the scene by code; no picture is drawn.
+ */
+export function nearFace(world: World, state: WorldState, solids: readonly Shape[], most: number): boolean {
+  return nearFaces(world, state, solids.map((shape) => ({ id: '', shape })), most).length > 0;
+}
+
+/** The solids that are a near plain face in his view as his head is turned (`nearFace`), by name. */
+export function nearFaces(world: World, state: WorldState, solids: readonly { id: string; shape: Shape }[], most: number): string[] {
+  const n = buildOf(world);
+  const halfView = Math.atan(viewOf(world).halfWide);
+  const head = state.walker.head;
+  const [x, y, z, w] = head.q;
+  const toward = Math.atan2(-2 * (x * z + w * y), 2 * (x * x + y * y) - 1);
+  const out: string[] = [];
+  for (const { id, shape } of solids) {
+    const [half, high] = shape.kind === 'box' ? [Math.max(shape.size[0], shape.size[2]) / 2, shape.size[1]] : [shape.radiusM, shape.heightM];
+    if (shape.centre[1] + high / 2 < head.p[1]) continue;
+    const d: [number, number] = [shape.centre[0] - head.p[0], shape.centre[2] - head.p[2]];
+    const far = Math.hypot(d[0], d[1]);
+    if (far - half > n.wayTrunkFarM[1]) continue;
+    const wide = far <= half ? Math.PI : Math.asin(half / far);
+    const turn = Math.atan2(d[0], d[1]) - toward;
+    const off = Math.atan2(Math.sin(turn), Math.cos(turn));
+    if (Math.min(halfView, off + wide) - Math.max(-halfView, off - wide) > most * 2 * halfView) out.push(id);
+  }
+  return out;
 }
 
 /**
@@ -229,10 +297,12 @@ export function wayWatch(world: World): { see: (was: WorldState, inputs: unknown
   const least = Math.cos((n.wayTrunkOffDeg[0] * Math.PI) / 180);
   const looks: WayLook[] = [];
   const states: string[] = [];
-  let open: { state: string; tick: number; side: 'left' | 'right'; pitches: number[] } | null = null;
+  let open: { state: string; tick: number; side: 'left' | 'right'; pitches: number[]; faceTicks: number; headTicks: number; first: Set<string>; came: Record<string, number[]> } | null = null;
+  const heads = carvedHeads(world);
+  const still = world.ground.solids.map((s) => ({ id: s.id, shape: s.shape }));
   const close = (): void => {
     if (open !== null && open.pitches.length * world.tickSeconds >= n.wayLookSeconds[0] / 2) {
-      looks.push({ state: open.state, tick: open.tick, ticks: open.pitches.length, side: open.side, pitchDeg: open.pitches[Math.floor(open.pitches.length / 2)] });
+      looks.push({ state: open.state, tick: open.tick, ticks: open.pitches.length, side: open.side, pitchDeg: open.pitches[Math.floor(open.pitches.length / 2)], faceTicks: open.faceTicks, headTicks: open.headTicks, came: open.came });
     }
     open = null;
   };
@@ -248,8 +318,13 @@ export function wayWatch(world: World): { see: (was: WorldState, inputs: unknown
     if (!(went > n.arriveWithinM * world.tickSeconds) || !(flat > 0) || (dx * ahead[0] + dz * ahead[2]) / (went * flat) > least) { close(); return; }
     const side = dx * ahead[2] - dz * ahead[0] > 0 ? 'right' : 'left';
     if (open !== null && open.side !== side) close();
-    if (open === null) open = { state: at, tick: state.tick, side, pitches: [] };
+    const solids = [...still, ...movingOf(world, state).flatMap((m) => m.moving.shapes.filter((s) => s.solid).map((s) => ({ id: s.id, shape: s.shape })))];
+    const faces = nearFaces(world, state, solids, n.wayLookSolidMostShare01);
+    if (open === null) open = { state: at, tick: state.tick, side, pitches: [], faceTicks: 0, headTicks: 0, first: new Set(faces), came: {} };
     open.pitches.push((Math.asin(Math.min(1, Math.max(-1, ahead[1]))) * 180) / Math.PI);
+    if (faces.length > 0) open.faceTicks += 1;
+    for (const id of faces) if (!open.first.has(id)) (open.came[id] ??= []).push(open.pitches.length - 1);
+    if (onCarvedHead(world, state, heads)) open.headTicks += 1;
   };
   return { see, looks, states };
 }
@@ -270,5 +345,131 @@ export function wayFaults(world: World, watch: { looks: readonly WayLook[]; stat
     if (!looks.some((look) => look.side === side && look.pitchDeg <= downDeg)) out.push(`no look down at the water to his ${side} on the walk up to \`${state}\``);
   }
   if (!looks.some((look) => look.pitchDeg > 0)) out.push(`no look up at a trunk on the walk up to \`${state}\``);
+  return out;
+}
+
+/**
+ * What is wrong along the span of his looks on the walk up to vines he cuts (the lead's note n2340, point 4), in
+ * words: those of `wayFaults`. Nothing where no look has a near plain face in his view (`nearFace`) for as long as
+ * a look itself is counted from: half the least look (performer.build.wayLookSeconds). Shorter than that the face
+ * is in his view only as his head turns away from it.
+ */
+/**
+ * What is wrong with his look at a carved head on the causeway (the lead's note n2340, point 5), in words. Nothing
+ * where, among his looks begun in the states of the unit `causeway`, one keeps the middle of his view on a carved
+ * head that stands upright beside the way for as long as the shortest look beside the way lasts (the low end of
+ * performer.build.wayLookSeconds), as he walks: long enough to read as a look and not as a glance.
+ */
+export function headLookFaults(world: World, watch: { looks: readonly WayLook[] }): string[] {
+  const n = buildOf(world);
+  const looks = watch.looks.filter((look) => look.state.startsWith('causeway.'));
+  const most = Math.max(0, ...looks.map((look) => look.headTicks)) * world.tickSeconds;
+  return most >= n.wayLookSeconds[0] ? [] : [`no look of his on the causeway rests on a carved head as he passes it: ${most.toFixed(2)} s at the most, of ${looks.length} looks`];
+}
+
+/** His looks on the causeway that rest on a carved head as long as `headLookFaults` asks. */
+export function headLooks(world: World, watch: { looks: readonly WayLook[] }): WayLook[] {
+  const n = buildOf(world);
+  return watch.looks.filter((look) => look.state.startsWith('causeway.') && look.headTicks * world.tickSeconds >= n.wayLookSeconds[0]);
+}
+
+/**
+ * What is wrong with his looks aside along their whole span, over a whole take (the lead's note n2370, point 3), in
+ * words. `log` is his own record of the looks he began on the way (`Performer.wayLooks.log`): those at a trunk, at
+ * the water and at a carved head are judged, each by the runs of the watch that fall into its ticks. Nothing where
+ * no near plain face that the look brought into his view (`WayLook.came`) is in it for half as long as the shortest
+ * look beside the way lasts (the low end of performer.build.wayLookSeconds) or longer. Judged by the world as it is
+ * and by the turn of his head, tick by tick; no picture is drawn.
+ */
+export function asideSpanFaults(world: World, watch: { looks: readonly WayLook[] }, log: readonly { tick: number; until: number; kind: string }[]): string[] {
+  const n = buildOf(world);
+  const out: string[] = [];
+  for (const one of log) {
+    if (one.kind === 'footing' || one.kind === 'held') continue;
+    const until = one.until < 0 ? Infinity : one.until;
+    for (const look of watch.looks) {
+      if (look.tick > until || look.tick + look.ticks <= one.tick) continue;
+      const ticks = new Set(Object.values(look.came).flat());
+      const seconds = ticks.size * world.tickSeconds;
+      if (seconds >= n.wayLookSeconds[0] / 2) out.push(`the look aside at the ${one.kind} from tick ${one.tick} has a near plain face come into his view for ${seconds.toFixed(2)} s of the ${(look.ticks * world.tickSeconds).toFixed(2)} s his head is turned: ${Object.keys(look.came).join(', ')}`);
+    }
+  }
+  return out;
+}
+
+/** What the watch of the carried thing keeps: the spans of ticks at which both of his hands carry one thing, the ticks of those at which the middle of his view lies on that thing's face, and the states of the table with the tick each began at. */
+export interface Carry {
+  spans: { thing: string; from: number; to: number }[];
+  onFace: number[];
+  states: { tick: number; at: string }[];
+}
+
+/**
+ * The watch of the thing he carries in both hands (the lead's note n2410 of Dec 4, 2026, 6:11 AM MT). It is shown
+ * every tick. The middle of his view lies on the thing's face where the line from his eyes, the way his head is
+ * turned, meets the level of the thing's middle no further from that middle than half the thing's lesser width
+ * (its size in world/layout.json, as the hands read it): the thing is carried flat. No picture is drawn.
+ */
+export function carryWatch(world: World): Carry & { see: (was: WorldState, inputs: unknown, state: WorldState) => void } {
+  const spans: Carry['spans'] = [];
+  const onFace: number[] = [];
+  const states: Carry['states'] = [];
+  const half = new Map(world.table.tools.map((tool) => { const size = sizeOf(world, tool); return [tool.id, Math.min(size[0], size[2]) / 2]; }));
+  const see = (_was: WorldState, _inputs: unknown, state: WorldState): void => {
+    const at = state.walker.table.at;
+    if (states[states.length - 1]?.at !== at) states.push({ tick: state.tick, at });
+    const slot = slotOf<HandsSlot>(state, HANDS);
+    const id = slot.hands[HAND_NAMES[0]].holds;
+    if (id === null || !HAND_NAMES.every((name) => slot.hands[name].holds === id)) return;
+    const last = spans[spans.length - 1];
+    if (last !== undefined && last.thing === id && last.to === state.tick - 1) last.to = state.tick; else spans.push({ thing: id, from: state.tick, to: state.tick });
+    const pose = slot.things[id]?.pose;
+    if (!pose) return;
+    const [x, y, z, w] = state.walker.head.q;
+    // Where his head's turn carries "ahead" (-z).
+    const ahead: Vec3 = [-2 * (x * z + w * y), 2 * (w * x - y * z), 2 * (x * x + y * y) - 1];
+    const eye = state.walker.head.p;
+    if (!(ahead[1] < 0) || !(eye[1] > pose.p[1])) return;
+    const far = (eye[1] - pose.p[1]) / -ahead[1];
+    if (Math.hypot(eye[0] + ahead[0] * far - pose.p[0], eye[2] + ahead[2] * far - pose.p[2]) <= (half.get(id) ?? 0)) onFace.push(state.tick);
+  };
+  return { see, spans, onFace, states };
+}
+
+/**
+ * What is wrong with his looks on the way while both of his hands carry one thing (the lead's note n2410, points
+ * 1 and 2), in words: of the looks of his record (`Performer.wayLooks.log`), judged by the spans the watch saw.
+ * Nothing where no look down at the water or at his footing lies in such a span, and where his record has one look
+ * at the thing he carries, at which the middle of his view lies on the thing's face for as long as a look is
+ * counted from: half the shortest look at his footing (performer.build.wayLookFootingSeconds).
+ */
+export function carryFaults(world: World, watch: Carry, log: readonly { tick: number; until: number; kind: string }[]): string[] {
+  const n = buildOf(world);
+  const out: string[] = [];
+  const span = (tick: number): Carry['spans'][number] | undefined => watch.spans.find((one) => one.from <= tick && tick <= one.to);
+  for (const one of log) {
+    const carried = span(one.tick);
+    if ((one.kind === 'water' || one.kind === 'footing') && carried !== undefined) out.push(`he looks down at ${one.kind === 'water' ? 'the water' : 'his footing'} from tick ${one.tick} while both of his hands carry \`${carried.thing}\``);
+    if (one.kind !== 'held') continue;
+    const until = one.until < 0 ? Infinity : one.until;
+    const seconds = watch.onFace.filter((tick) => tick >= one.tick && tick <= until).length * world.tickSeconds;
+    if (seconds < n.wayLookFootingSeconds[0] / 2) out.push(`the look at the thing he carries from tick ${one.tick} has the middle of his view on its face for ${seconds.toFixed(2)} s only`);
+  }
+  for (const thing of new Set(watch.spans.map((one) => one.thing))) {
+    const looks = log.filter((one) => one.kind === 'held' && span(one.tick)?.thing === thing).length;
+    if (looks !== 1) out.push(`his record has ${looks} looks on the way at \`${thing}\`, which he carries in both hands: one is asked`);
+  }
+  return out;
+}
+
+export function waySpanFaults(world: World, watch: { looks: readonly WayLook[]; states: readonly string[] }, state: string, tick: number): string[] {
+  const n = buildOf(world);
+  const before = watch.states[watch.states.indexOf(state) - 1];
+  const out: string[] = [];
+  for (const look of watch.looks) {
+    if ((look.state !== state && look.state !== before) || look.tick >= tick) continue;
+    const seconds = look.faceTicks * world.tickSeconds;
+    if (seconds >= n.wayLookSeconds[0] / 2) out.push(`the look to his ${look.side} from tick ${look.tick} has a near plain face in his view for ${seconds.toFixed(2)} s of its ${(look.ticks * world.tickSeconds).toFixed(2)} s`);
+  }
   return out;
 }
