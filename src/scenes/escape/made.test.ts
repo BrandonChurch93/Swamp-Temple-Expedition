@@ -1,4 +1,4 @@
-// The made stone of the escape (./stone.ts; the lead's note n2500 of Dec 4, 2026, 2:38 PM MT, a first built pass):
+// The made things of the escape, the falling block and the flat boat (./made.ts; the lead's note n2500 of Dec 4, 2026, 2:38 PM MT, a first built pass):
 // the table the config names is the one the code reads; every row of it is a file the drawer reads as it stands,
 // its bytes the table's, its surfaces the look's; every file lies in its own thing's box of world/layout.json,
 // within the share the config lets a stone stand proud or fall short; the page draws each handed-in file at every
@@ -17,7 +17,7 @@ import { sinkingOf } from './sinking.ts';
 import { drawing, greyDrawing } from './draw.ts';
 import { ROOT, SEED, sources, world } from '../../../tests/scenes/checks.ts';
 import { pointsOf, readGlb, type Glb } from '../../../tests/scenes/glb.ts';
-import { bake, handedIn, handedInBy, stoneOf, type Made } from './stone.ts';
+import { bake, handedIn, handedInBy, madeOf, type Made } from './made.ts';
 import { mechanism, UNIT, type EscapeSlot } from './system.ts';
 import rows from './parts.json';
 
@@ -66,9 +66,9 @@ function boxFaults(row: Made, min: number[], max: number[], proudM: number): str
   return [...faults, ...short.flatMap((v, i) => (v > proudM ? [`${row.part}: falls ${v} m short of its box on axis ${i}`] : []))];
 }
 
-describe('the made stone of the escape', () => {
+describe('the made things of the escape', () => {
   it('reads the table the config names (`units.escape.build.stone.models`), and a table read from another place is caught', () => {
-    const code = readFileSync(resolve(__dirname, 'stone.ts'), 'utf8');
+    const code = readFileSync(resolve(__dirname, 'made.ts'), 'utf8');
     expect(importedTable(code)).toEqual([stone.models]);
     expect(importedTable(code.replace(/^import table from '[^']+';$/m, "import table from '../../../public/models/heart/stone/models.json';"))).not.toEqual([stone.models]);
     expect(bake.unit).toBe(UNIT);
@@ -148,7 +148,7 @@ describe('the made stone of the escape', () => {
           const by = box.pose.p.map((v, k) => v - centre[k]);
           if (by.some((v) => v !== 0)) moved += 1;
           if (files[i].pose.p.some((v, k) => Math.abs(v - by[k]) > 1e-12) || files[i].pose.q.some((v, k) => v !== [0, 0, 0, 1][k])) faults.push(`${slot.at}: ${row.part} is drawn moved by ${files[i].pose.p.join(' ')}, and the escape has it moved by ${by.join(' ')}`);
-          if (files[i].file !== stoneOf(sources, row.part)!.file || files[i].unit !== UNIT || files[i].standIn !== false) faults.push(`${slot.at}: ${row.part} is not drawn as its handed-in file`);
+          if (files[i].file !== madeOf(sources, row.part)!.file || files[i].unit !== UNIT || files[i].standIn !== false) faults.push(`${slot.at}: ${row.part} is not drawn as its handed-in file`);
         });
       }
     }
@@ -161,16 +161,16 @@ describe('the made stone of the escape', () => {
   it('is drawn at every state of the table wherever the escape has its thing, once, moved as the thing is moved (in the roof\'s hole, falling, on the floor, down with the room), and no grey box of that thing beside it; a made file whose row of parts.json does not name it is not handed in', () => {
     expect(handedIn.length).toBe(bake.parts.length);
     expect(placedFaults((slot) => drawing.draw(slot, 0, world))).toEqual([]);
-    expect(stoneOf(sources, `${handedIn[0].part}-of-no-thing`)).toBeUndefined();
-    expect(stoneOf(sources, handedIn[0].part)?.pose).toEqual({ p: [0, 0, 0], q: [0, 0, 0, 1] });
-    expect(stoneOf(sources, handedIn[0].part, [1, -2, 3])?.pose.p).toEqual([1, -2, 3]);
-    for (const row of handedIn) expect(existsSync(resolve(ROOT, stoneOf(sources, row.part)!.file)), row.file).toBe(true);
+    expect(madeOf(sources, `${handedIn[0].part}-of-no-thing`)).toBeUndefined();
+    expect(madeOf(sources, handedIn[0].part)?.pose).toEqual({ p: [0, 0, 0], q: [0, 0, 0, 1] });
+    expect(madeOf(sources, handedIn[0].part, [1, -2, 3])?.pose.p).toEqual([1, -2, 3]);
+    for (const row of handedIn) expect(existsSync(resolve(ROOT, madeOf(sources, row.part)!.file)), row.file).toBe(true);
     // Red on broken copies: the file left at its place in the layout however the thing has moved; the grey box left in its place; the file drawn beside its grey box; the file drawn in every state.
-    const atRest = (slot: EscapeSlot): DrawList => drawing.draw(slot, 0, world).map((t) => (t.is === 'model' ? stoneOf(sources, t.part) ?? t : t));
+    const atRest = (slot: EscapeSlot): DrawList => drawing.draw(slot, 0, world).map((t) => (t.is === 'model' ? madeOf(sources, t.part) ?? t : t));
     expect(placedFaults(atRest)).not.toEqual([]);
     expect(placedFaults((slot) => greyDrawing(slot, world))).not.toEqual([]);
     expect(placedFaults((slot) => [...drawing.draw(slot, 0, world), ...greyDrawing(slot, world)])).not.toEqual([]);
-    const always = (slot: EscapeSlot): DrawList => { const list = drawing.draw(slot, 0, world); return modelsOf(list).length > 0 ? list : [...list, ...handedIn.map((row) => stoneOf(sources, row.part)!)]; };
+    const always = (slot: EscapeSlot): DrawList => { const list = drawing.draw(slot, 0, world); return modelsOf(list).length > 0 ? list : [...list, ...handedIn.map((row) => madeOf(sources, row.part)!)]; };
     expect(placedFaults(always)).not.toEqual([]);
     // Red on a broken copy: a row that no longer names the made file hands nothing in for its part, and the others stay.
     const first = handedIn[0];
@@ -193,7 +193,7 @@ describe('the made stone of the escape', () => {
         expect(existsSync(file), `${tier}: ${row.file}`).toBe(true);
         expect(statSync(file).size, `${tier}: ${row.file}`).toBe(row.bytes);
       }
-      for (const m of handedIn.map((row) => stoneOf(sources, row.part)!)) expect(m.files?.[tier], `${tier}: ${m.part}`).toBe(`${dirname(path)}/${m.file.slice(m.file.lastIndexOf('/') + 1)}`);
+      for (const m of handedIn.map((row) => madeOf(sources, row.part)!)) expect(m.files?.[tier], `${tier}: ${m.part}`).toBe(`${dirname(path)}/${m.file.slice(m.file.lastIndexOf('/') + 1)}`);
     }
   });
 });

@@ -7,12 +7,12 @@
 // share of its line: it is born at the round door, follows the boat, catches it up and passes it, by the boat's
 // metres and by no clock. Outside, where the temple has gone down, the swamp stands over its rooms at the height
 // it holds. The blocks of the hall are drawn only in the escape: in the hole of the roof until their fall is set off, then falling to the floor in the seconds the config gives their fall. The round door is the gate's to draw; the creatures are the creatures'.
-// The block of the hall is drawn as its made file (./stone.ts), a first built pass; the boat, the wave and the waters are grey stand-ins.
+// The block of the hall is drawn as its made file (./made.ts), a first built pass; the boat, the wave and the waters are grey stand-ins.
 import type { DrawList, FolderDrawing, PlanPoint, StandIn } from '../../core/draw.ts';
 import type { World } from '../../walk/contract.ts';
 import { drawThings, standIn, thingsOf } from '../logrun/blockout.ts';
 import { goesDown, lowered, swampOver } from './sinking.ts';
-import { stoneOf } from './stone.ts';
+import { madeOf } from './made.ts';
 import { begun, boatBy, boatLeftLanding, boatOf, mechanism, released, rising, travelBy, travellers, UNIT, waterOf, type EscapeSlot } from './system.ts';
 
 /** The rising water where it stands at a slot: one sheet at its surface, over what the walk is handed as water. None where none stands. */
@@ -53,7 +53,7 @@ export function greyDrawing(part: EscapeSlot | undefined, world: World): DrawLis
 export const drawing: FolderDrawing<EscapeSlot | undefined> = {
   slot: UNIT,
   draw(part, _tick, world) {
-    // A thing of stone that the bake's table holds a made file for is drawn as that file (./stone.ts; the lead's
+    // A thing of stone that the bake's table holds a made file for is drawn as that file (./made.ts; the lead's
     // note n2500 of Dec 4, 2026, 2:38 PM MT, a first built pass): the file stands at its thing's place in the
     // layout, so it is moved by what the escape has moved its stand-in from that place (into the roof's hole,
     // along its fall, down with the room). A thing the table holds no file for stays a grey stand-in.
@@ -61,7 +61,7 @@ export const drawing: FolderDrawing<EscapeSlot | undefined> = {
     return greyDrawing(part, world).map((thing) => {
       if (thing.is !== 'standin') return thing;
       const [at, p] = [places.get(thing.part), thing.pose.p];
-      return (at && stoneOf(world.sources, thing.part, [p[0] - at[0], p[1] - at[1], p[2] - at[2]])) || thing;
+      return (at && madeOf(world.sources, thing.part, [p[0] - at[0], p[1] - at[1], p[2] - at[2]])) || thing;
     });
   },
 };

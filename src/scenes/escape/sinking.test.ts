@@ -36,6 +36,9 @@ const without = (slot: Seen): Seen => { const { sink: _was, ...rest } = slot; re
 /** The things of a room that stand at a place: its stand-ins and its made files alike. A room whose things are all made files has no stand-in left to ask. */
 const placedOf = (list: DrawList): Extract<DrawList[number], { is: 'standin' | 'model' }>[] => list.flatMap((t) => (t.is === 'standin' || t.is === 'model' ? [t] : []));
 
+/** A broken drawing: everything that stands at a place, stand-in and made file alike, lower by the metres the temple is down. */
+const allDown = (list: DrawList, sink: Sink | undefined): DrawList => list.map((t) => (t.is === 'standin' || t.is === 'model' ? { ...t, pose: { ...t.pose, p: [t.pose.p[0], t.pose.p[1] - (sink?.downM ?? 0), t.pose.p[2]] } } : t));
+
 /** Where a thing of the escape stands: a stand-in at its pose; a made file of the escape, which stands at its thing's place in the layout and is moved by its pose, at that place moved by it. */
 const boxes = new Map(thingsOf(sources, UNIT).map((thing) => [thing.part, thing.solid.centre]));
 const placeOf = (t: { is: string; unit: string; part: string; pose: { p: readonly number[] } }): number[] => {
@@ -174,7 +177,7 @@ describe('the temple going down outside the round door', () => {
     const down = { ...state, slots: Object.fromEntries(Object.entries(state.slots).map(([unit, slot]) => [unit, MINE.includes(unit) ? { ...(slot as Seen), sink: { fromM: rule.fromM, downM: settled } } : slot])) } as WorldState;
     expect(drawnFaults(down, world)).toEqual([]);
     for (const unit of rule.whole) expect(drawnFaults(down, world, (u, slot, at, of) => own(u, u === unit ? without(slot) : slot, at, of))).not.toEqual([]);
-    expect(drawnFaults(down, world, (u, slot, at, of) => (u === UNIT ? lowered(own(u, without(slot), at, of), slot.sink) : own(u, slot, at, of)))).not.toEqual([]);
+    expect(drawnFaults(down, world, (u, slot, at, of) => (u === UNIT ? allDown(own(u, without(slot), at, of), slot.sink) : own(u, slot, at, of)))).not.toEqual([]);
   });
 });
 

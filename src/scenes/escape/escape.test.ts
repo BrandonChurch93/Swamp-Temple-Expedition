@@ -17,7 +17,7 @@ import { systems } from '../systems.ts';
 import { areaOf, boundsOf, follow, partRows, routeAreas, slotAt, standIn, statesOf, thingsOf, walkedInto, type FarArea } from '../logrun/blockout.ts';
 import { drawnFaults, frameFaults, partsFaults, withOneMoved, withoutFloorAt, type Moved } from '../logrun/checks.ts';
 import { drawing as page, risingOf } from './draw.ts';
-import { handedIn } from './stone.ts';
+import { handedIn } from './made.ts';
 import { sinkingOf, swamp } from './sinking.ts';
 import { alongOf, begun, boarding, boatFloor, boatLeftLanding, boatOf, comeInto, eased, EASE_PEAK, eyesAhead, fallActs, fallCues, fallCuesBetween, lengthOf, mechanism, pointAlong, reachOf, released, rising, risesAt, roomAt, roomsOf, system, travelBy, travellers, waveAt, waveCues, waveCuesBetween, waveMoments, underWater, UNIT, waterOf, wayOut, type EscapeSlot } from './system.ts';
 import { BY_WALKER, KIND } from '../logrun/words.ts';
@@ -29,11 +29,11 @@ import { shutRows } from '../gate/system.ts';
 
 const ROOT = resolve(__dirname, '../../..');
 const sources = readWalkSources(ROOT);
-// THE MADE STONE (./stone.ts; the lead's note n2500 of Dec 4, 2026, 2:38 PM MT). A thing of the layout that the
+// THE MADE STONE (./made.ts; the lead's note n2500 of Dec 4, 2026, 2:38 PM MT). A thing of the layout that the
 // bake made a file for is drawn as that file and no longer as its grey box. The checks of size and place read
 // stand-ins, so each made thing is read here as the grey box of the layout moved by what its file is moved from
 // its place in the layout: the tests below hold the made file to every place they held the box to (the roof's
-// hole, the fall, the room's floor, down with the room). `stone.test.ts` holds each made file to its thing's box.
+// hole, the fall, the room's floor, down with the room). `made.test.ts` holds each made file to its thing's box.
 const boxes = new Map(thingsOf(sources, UNIT).map((thing) => [thing.part, thing]));
 const greyOf = (list: DrawList): DrawList => list.map((t) => (t.is === 'model' && boxes.has(t.part) ? standIn(boxes.get(t.part)!, t.pose.p) : t));
 const drawing: FolderDrawing<EscapeSlot | undefined> = { slot: page.slot, draw: (part, tick, of) => greyOf(page.draw(part, tick, of)) };
@@ -272,7 +272,7 @@ describe('the escape, drawn', () => {
     expect(handedIn.length).toBeGreaterThan(0);
     expect(builtFaults(onDisk.parts)).toEqual([]);
     expect(builtFaults(onDisk.parts.map((row) => (row.id === handedIn[0].part ? { ...row, madeOf: { ...row.madeOf, script: undefined } } : row)))).not.toEqual([]);
-    expect(builtFaults(onDisk.parts.map((row) => (row.id === boat.part ? { ...row, state: builtStates[0] } : row)))).not.toEqual([]);
+    expect(builtFaults(onDisk.parts.map((row) => (row.id === rising.part ? { ...row, state: builtStates[0] } : row)))).not.toEqual([]);
     const asked = partRows(sources, UNIT, [rising, swamp]) as { parts: { id: string }[] };
     const file: { unit: string; parts: { id: string }[] } = { ...onDisk, parts: onDisk.parts.map((row) => (handedIn.some((r) => r.part === row.id) ? asked.parts.find((a) => a.id === row.id) ?? row : row)) };
     // The list with everything of the escape in it: the first slot that has the wave in the scene.
