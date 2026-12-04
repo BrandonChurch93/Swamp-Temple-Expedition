@@ -464,13 +464,22 @@ def curtain(s, part, rng, trees):
                     # LOOK: the stub is the lower end of a thick stem that comes down from over the top of the view, and the liana winds past it. From the curtain's top it comes down
                     # in the curtain's own plane, leaning as its stub leans, to the place where its liana passes; there it turns toward the walker.
                     bend = A.copy(); A = bend + ax * math.copysign((cls['leanBySide'][0 if x < 0 else 1] if cls.get('leanBySide') else Cu['sweep']['stubLean']) * (top - bend.y), x); A.y = top
-            ln = (B - A).length if bend is None else (bend - A).length + (B - bend).length; qb = None if bend is None else (bend - A).length / ln; n = max(10, int(ln / cls['stepM'])); kk = r.random() * 99
+            way = [A, B]
+            if bend is not None:
+                # Under the stroke of the blade it hangs plumb again: its lean is the stub's, and the length that falls starts on its own side of the way.
+                yc = DECK_Y + cls['cutM'][0] - cls.get('plumbUnderCutM', 0.0); C = bend.lerp(B, clamp((bend.y - yc) / max(1e-6, bend.y - end_y))); B = Vector((C.x, end_y, C.z)); way = [A, bend, C, B]
+            runs = [0.0]
+            for j in range(1, len(way)): runs.append(runs[-1] + (way[j] - way[j - 1]).length)
+            ln = runs[-1]; qb = None if bend is None else runs[1] / ln
+            def on_way(q):
+                d = q * ln; k = max(k_ for k_ in range(len(way) - 1) if runs[k_] <= d + 1e-12); return way[k].lerp(way[k + 1], clamp((d - runs[k]) / max(1e-9, runs[k + 1] - runs[k])))
+            n = max(10, int(ln / cls['stepM'])); kk = r.random() * 99
             knots = [(0.0, 0.0, 0.0)] + sorted((r.uniform(0.08, 0.95), r.uniform(-1, 1), r.uniform(-1, 1)) for _ in range(r.randint(*cls['kinks']))) + [(1.0, r.uniform(-0.5, 0.5), r.uniform(-0.5, 0.5))]
             pts, rad = [], []
             for j in range(n + 1):
                 q = j / n; k1 = max(k_ for k_ in range(len(knots) - 1) if knots[k_][0] <= q); a_, b_ = knots[k1], knots[k1 + 1]; f = (q - a_[0]) / max(1e-6, b_[0] - a_[0])
                 ox = a_[1] + (b_[1] - a_[1]) * f + 0.35 * nz(kk, q * ln * 1.6, 0); oz = a_[2] + (b_[2] - a_[2]) * f + 0.35 * nz(0, q * ln * 1.6, kk)
-                pts.append((A.lerp(B, q) if bend is None else A.lerp(bend, q / qb) if q < qb else bend.lerp(B, (q - qb) / (1 - qb))) + (ax * ox + az * (oz * 0.5)) * (cls['wanderM'] * min(1.0, q * 4)))
+                pts.append(on_way(q) + (ax * ox + az * (oz * 0.5)) * (cls['wanderM'] * min(1.0, q * 4)))
                 rad.append(rr * (1 - (1 - cls['tipOfRadius']) * q ** 1.5) * (0.88 + 0.3 * abs(nz(kk, q * ln * 2.2, 3))))
             cut_y = DECK_Y + (r.uniform(*cls['cutM']) if cls.get('cutM') else r.uniform(*Cu['cutHighM']) if abs(x) < Cu['wayHalfM'] else r.uniform(*Cu['cutLowM']))
             if cls.get('stubTaper'):
