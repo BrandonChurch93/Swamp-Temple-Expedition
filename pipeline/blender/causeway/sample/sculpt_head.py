@@ -75,10 +75,17 @@ def layout_solid(repo, name):
     raise SystemExit("no solid of that name in the layout: " + name)
 
 
-def footing(repo, solid):
+def body_width(repo):
+    """The walker's body's width, the config's."""
+    with open(os.path.join(repo, "config", "showcase.json")) as f:
+        return json.load(f)["walk"]["bodyWidthM"]
+
+
+def footing(repo, solid, body):
     """What the head stands on, from the layout by code, in the head's own frame (Blender's axes, the
     head's foot at z 0): the plinth (the solid whose top carries the head) as x from, x to, y from, y to
-    and its height, and the reach the roots have on the ground: the plan of the solid the plinth stands on."""
+    and its height, and the reach the roots have on the ground: the plan of the solid the plinth stands on; and the ground
+    the walker walks in the head's area, as plans widened by half his body (body, the config's): no root may lie over it."""
     with open(os.path.join(repo, "world", "layout.json")) as f:
         L = json.load(f)
     area = [a for a in L["areas"] if any(s["name"] == solid["name"] for s in a.get("solids", []))][0]
@@ -97,8 +104,31 @@ def footing(repo, solid):
         return (q["centre"][0] - q["size"][0] / 2 - solid["centre"][0], q["centre"][0] + q["size"][0] / 2 - solid["centre"][0],
                 -(q["centre"][2] + q["size"][2] / 2 - solid["centre"][2]), -(q["centre"][2] - q["size"][2] / 2 - solid["centre"][2]))
 
+    def walked(q):  # as the rule beside the scene's code has it (its walked ground): a still solid whose plan the walker's path runs over at the height of its top
+        top = q["centre"][1] + q["size"][1] / 2
+        for a, b in zip(area["path"][:-1], area["path"][1:]):
+            a, b = a["p"], b["p"]
+            if top < min(a[1], b[1]) - 1e-6 or top > max(a[1], b[1]) + 1e-6:
+                continue
+            t0, t1 = 0.0, 1.0
+            for i in (0, 2):
+                lo, hi, d = q["centre"][i] - q["size"][i] / 2, q["centre"][i] + q["size"][i] / 2, b[i] - a[i]
+                if abs(d) < 1e-6:
+                    if a[i] < lo or a[i] > hi:
+                        t1 = -1.0
+                    continue
+                u0, u1 = (lo - a[i]) / d, (hi - a[i]) / d
+                t0, t1 = max(t0, min(u0, u1)), min(t1, max(u0, u1))
+            if t0 <= t1:
+                return True
+        return False
+
+    def wide(b):  # by half the walker's body, as the test beside the scene's code holds it
+        return (b[0] - body / 2, b[1] + body / 2, b[2] - body / 2, b[3] + body / 2)
+
     pl = under(solid)
-    return {"plinth": plan(pl) + (pl["size"][1],), "reach": plan(under(pl))}
+    return {"plinth": plan(pl) + (pl["size"][1],), "reach": plan(under(pl)),
+            "walked": [wide(plan(q)) for q in area["solids"] if q.get("size") and not q.get("moves") and walked(q)]}
 
 
 def stand_ins(N, foot):
@@ -290,7 +320,7 @@ def main():
         print("SKIN", bake.skin_colour(N, g, lo, seed))
         ob.hide_render = True
         gc = g if not a.fine else form.build(N, (W, H, D), N("voxelM"), seed=seed)  # the roots are laid over the coarser field
-        foot = footing(a.repo, solid)
+        foot = footing(a.repo, solid, body_width(a.repo))
         t = time.time()
         rt, nroots = bake.roots_object(N, gc, (W, H, D), seed, foot, mesh_from_field, fine=a.fine, kept=True, out_dir=a.out, stem=a.name)
         print("ROOTS %d lines, triangles %d in %.1fs; on the walker's side, in front and behind: %.3f of them" % (nroots, len(rt.data.polygons), time.time() - t, bake.share_near(N, rt, g.y0)))
@@ -331,7 +361,7 @@ def main():
             import bake
             t = time.time()
             gc = g if not a.fine else form.build(N, (W, H, D), N("voxelM"), seed=seed)
-            foot = footing(a.repo, solid)
+            foot = footing(a.repo, solid, body_width(a.repo))
             rt, nroots = bake.roots_object(N, gc, (W, H, D), seed, foot, mesh_from_field, fine=a.fine)
             print("ROOTS %d lines, triangles %d in %.1fs" % (nroots, len(rt.data.polygons), time.time() - t))
             stand_ins(N, foot)

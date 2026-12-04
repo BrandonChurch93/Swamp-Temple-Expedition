@@ -132,6 +132,21 @@ def lay(N, L, size, foot, seed):
     rx0, rx1, ry0, ry1 = foot["reach"]
     run, inn = N("rootRunOutM"), N("rootReachInM")
     lim = (max(px0 - run, rx0 + inn), min(px1 + run, rx1 - inn), max(py0 - run, ry0 + inn), min(py1 + run, ry1 - inn))
+    off = N("rootOffWalkedM")  # how far a root's line stays off the ground the walker walks
+    walked = [(b[0] - off, b[1] + off, b[2] - off, b[3] + off) for b in foot.get("walked", [])]
+    print("ROOTS KEEP inside %s, off the walked ground %s" % (np.round(lim, 3).tolist(), np.round(np.array(walked), 3).tolist()))
+
+    def off_walked(q):
+        """q moved out of the walked ground to its nearest edge, and whether it lay over it."""
+        over = False
+        for x0, x1, y0, y1 in walked:
+            if x0 < q[0] < x1 and y0 < q[1] < y1:
+                over = True
+                gaps = (q[0] - x0, x1 - q[0], q[1] - y0, y1 - q[1])
+                k = int(np.argmin(gaps))
+                q = q.copy()
+                q[k // 2] = (x0, x1, y0, y1)[k]
+        return q, over
 
     def val(p):
         return float(sample_field(L, p, Fc)[0])
@@ -297,6 +312,9 @@ def lay(N, L, size, foot, seed):
                 q = p + (d - np.dot(d, o) * o * 0.8) * step
                 q[0] = min(max(q[0], lim[0]), lim[1])
                 q[1] = min(max(q[1], lim[2]), lim[3])
+            q, over = off_walked(q)  # nor over the ground the walker walks, at any step, the dive's own among them
+            if over and dive < 0:
+                dive = 0
             p = q
         if len(pts) > 4:
             pts = np.array(pts)
