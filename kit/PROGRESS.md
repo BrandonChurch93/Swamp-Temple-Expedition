@@ -297,14 +297,15 @@ First numbers (Phase 0, step 14), Dec 2, 2026. All on the heavy test scene, a st
 
 ## Judged list
 
-Written from `views` of `config/showcase.json` by `npm run judged`; the rules are those of `kit/07-QUALITY-BAR.md`, Judged views. 18 stills, 14 clips and 1 view of the whole piece.
+Written from `views` of `config/showcase.json` by `npm run judged`; the rules are those of `kit/07-QUALITY-BAR.md`, Judged views. 19 stills, 14 clips and 1 view of the whole piece.
 
 Stills:
 - `landing.test` (unit `landing`): a still, beside `S01`; film tier, 2720x1530 (the file of S01), as wide as the camera of S01 in world/layout.json; judged by every critic.
 - `boardwalk.test` (unit `boardwalk`): a still, beside `S02`; film tier, 2720x1530 (the file of S02), as wide as the camera of S02 in world/layout.json; judged by every critic.
 - `boardwalk.look` (unit `boardwalk`): a still, beside `LOOK`; film tier, 2720x1530 (the file of LOOK), as wide as the camera of LOOK in world/layout.json; judged by every critic.
 - `crossing.test` (unit `crossing`): a still, beside `S03`; film tier, 2720x1530 (the file of S03), as wide as the camera of S03 in world/layout.json; judged by every critic.
-- `causeway.test` (unit `causeway`): a still, beside `S04`; film tier, 2720x1530 (the file of S04), as wide as the camera of S04 in world/layout.json; judged by every critic.
+- `causeway.test` (unit `causeway`): the test still of a low view, beside `S04`; film tier, 2720x1530 (the file of S04), as wide as the camera of S04 in world/layout.json; judged by R1 only.
+- `causeway.head` (unit `causeway`): the walker's still of a low view, beside no picture; look targets `S04`, `T-G`; film tier, 2720x1530 (`formats.sceneStill`), 70 degrees wide (`formats.captureFovDegrees`); judged by every critic but R1.
 - `gate.test` (unit `gate`): a still, beside `S05`; film tier, 2720x1530 (the file of S05), as wide as the camera of S05 in world/layout.json; judged by every critic.
 - `logrun.test` (unit `logrun`): a still, beside `S06`; film tier, 2480x1395 (the file of S06), as wide as the camera of S06 in world/layout.json; judged by every critic.
 - `roots.test` (unit `roots`): the test still of a low view, beside `S07`; film tier, 2720x1530 (the file of S07), as wide as the camera of S07 in world/layout.json; judged by R1 only.
@@ -1245,6 +1246,7 @@ none
 - Dec 3, 2026, 7:48 PM MT: three more pictures go with the status (thirteen), each opened first: the boardwalk look with gold reeds, the causeway head's face before and after a lighter stone (`look_builder`). Note n1945 to `walk_builder`.
 - Dec 3, 2026, 7:51 PM MT: compaction, the hundred-and-eleventh. The check of the approved pictures passed, 26 of 26. Status s1900 with thirteen files and one logged mail follow its summary, under guard 110: made before it.
 - Dec 3, 2026, 8:01 PM MT: compaction, the hundred-and-twelfth. The check of the approved pictures passed, 26 of 26. Addendum 013's reading and edits of note n2000's parts, unsent, follow its summary, under guard 111: made before it.
+- Dec 3, 2026, 8:11 PM MT: compaction, the hundred-and-thirteenth. The check of the approved pictures passed, 26 of 26. Five opened pictures, note n2012 and two logged mails follow its summary, under guard 112: made before it.
 
 ## From planning (Dec 1, 2026)
 
