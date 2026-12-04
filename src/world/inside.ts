@@ -36,9 +36,9 @@ function unit(v: Triple, what: string): Triple {
  * The shafts of daylight of the inside, from world/layout.json: for each area without a fog, each entry of its
  * `fires` whose `state` is `inside.shaftState`. The direction is the look file's for that name
  * (`inside.shaftAlongByFire`), or `inside.shaftAlong` where it names none. The opening is the solid of the kind
- * `inside.openingKind` whose box holds the place: the light's middle passes the middle of the face of that box
- * the light leaves by (across the box's thinnest side, the wall's or the roof's inner face: the edge that cuts the light), and the shaft is as
- * wide as that face (half the mean of its two sides). Where no opening holds the place the light passes the
+ * `inside.openingKind` whose box holds the place: the light's middle passes the middle of that box, and the shaft
+ * is as wide as the opening's face (the face across the box's thinnest side, the wall's or the roof's: half the
+ * mean of its two sides). What cuts the light to the opening's own edge is the shapes' shadow, which is not drawn yet. Where no opening holds the place the light passes the
  * place itself, `inside.shaftHalfWidthM` wide. A name in the look file's table that no such entry of the layout
  * carries is a loud failure.
  */
@@ -60,11 +60,12 @@ export function shaftsOf(layout: unknown, inside: LookNumbers['inside']): Shaft[
       if (holds) {
         const centre = holds.centre as Triple;
         const size = holds.size as Triple;
-        // An opening is a hole through a wall or a roof, and its box is thinnest through it: the light leaves by the
-        // face across that side, on the side it travels to (the wall's or the roof's inner face).
+        // An opening is a hole through a wall or a roof, and its box is thinnest through it. The shaft's middle passes
+        // the middle of the opening (kit/03-METHOD.md, Fog and sun shafts; the manager's answer of 11:00 PM MT, Dec 3,
+        // 2026: "light the whole opening, straight down, with the shaft's middle under the void's centre").
         const out = size.indexOf(Math.min(...size));
         if (along[out] === 0) throw new Error(`The shaft "${fire.name}" runs along the wall or the roof its opening is cut through: it never comes in.`);
-        through = [0, 1, 2].map((i) => (i === out ? centre[i] + Math.sign(along[i]) * size[i] / 2 : centre[i])) as unknown as Triple;
+        through = [centre[0], centre[1], centre[2]];
         halfWidthM = [0, 1, 2].filter((i) => i !== out).reduce((sum, i) => sum + size[i], 0) / 4;
       }
       shafts.push({ area: String(area.id), name: fire.name, at: p, through, along, halfWidthM });
