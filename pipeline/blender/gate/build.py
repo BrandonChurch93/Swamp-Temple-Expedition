@@ -306,6 +306,7 @@ def limbs_and_moss(extra):
 def far_canopy():
     """A far canopy: leaf masses behind and beside the temple, beyond what the walker reaches, over or off every room."""
     Cn = G['farCanopy']; sh = B.shape(part_of('farCanopy'), Cn['material']); rng = rng_for('far canopy'); b = AREA['bounds']; V0, F0 = B.ico(Cn['icoSteps']); made = 0; tries = 0
+    bsh = B.shape(part_of('farCanopy'), Cn['leaves']['boughMaterial']) if Cn.get('leaves') else None; pieces = 0
     # Open to the sun (look_builder's finding of Dec 3, 2026, 6:22 and 6:32 PM MT: the look casts this file's shade by
     # its triangles, and the low masses between the low sun behind the temple and the far end took about half of the
     # far end's glow, where LOOK's far end is its palest part). Rays go from the low air (from the water up to
@@ -337,13 +338,35 @@ def far_canopy():
         if len(shaded | hit) > most: continue
         shaded |= hit
         made += 1; kk = rng.random() * 99; turn = rng.uniform(0, 2 * math.pi)
+        if Cn.get('leaves'):
+            # Take 6: no lumpy round. The mass is boughs and sprays of leaf pieces, the made pieces of the roof tree's crown, laid by the seed
+            # inside the same round (so what it may shade is what was tested above): thick at its heart, the sky through its rim.
+            Lf = Cn['leaves']; bound = R * (1 + Cn['lump'] + Cn['ragged']) * 0.98; mid = Vector((x, y, z)); heart = Vector((x, y - R * sq * Cn['flatUnder'] * 0.6, z))
+            def inside(p_):
+                o = p_ - mid; q = math.sqrt((o.x / bound) ** 2 + (o.y / (bound * sq)) ** 2 + (o.z / bound) ** 2)
+                return p_ if q <= 1 else mid + o / q
+            for si in range(max(3, round(Lf['spraysPerM2'] * R * R))):
+                d = Vector((rng.gauss(0, 1), rng.gauss(0, 1), rng.gauss(0, 1))).normalized() * math.sqrt(rng.uniform(0.05, 0.8)); rho = d.length
+                lump = 1 + Cn['lump'] * fbm(d.x * 1.3 + kk, d.y * 1.3, d.z * 1.3)
+                cen = inside(Vector((x + d.x * R * lump, y + d.y * R * sq * lump * (1.0 if d.y > 0 else Cn['flatUnder']), z + d.z * R * lump))); r = R * rng.uniform(*Lf['sprayOfRadius'])
+                if si < Lf['boughs']:
+                    B.tube(bsh, [heart.lerp(cen, t) + Vector((0, -0.25 * math.sin(math.pi * t), 0)) for t in (0, 0.33, 0.66, 1)], [Lf['boughRadiusM'][0], Lf['boughRadiusM'][0] * 0.8, Lf['boughRadiusM'][1] * 1.5, Lf['boughRadiusM'][1]], segs=5, tile=2.0)
+                for q in range(round(rng.uniform(*Lf['leafPiecesPerM2']) * r * r * (1.0 + (Lf['rimLeaves01'] - 1.0) * rho ** 2))):
+                    at = inside(cen + Vector((rng.gauss(0, 1), rng.gauss(0, 1) * sq, rng.gauss(0, 1))) * (Lf['scatterOfRadius'] * r))
+                    tilt = math.radians(Lf['leafTiltDeg']); up = Vector((math.sin(tilt) * rng.gauss(0, 1), 1.0, math.sin(tilt) * rng.gauss(0, 1))).normalized()
+                    out = Vector((rng.gauss(0, 1), 0.0, rng.gauss(0, 1)))
+                    if out.length < 1e-3: out = Vector((1, 0, 0))
+                    out = (out - up * out.dot(up)).normalized(); length = rng.uniform(*Lf['leafPieceM']); width = length * rng.uniform(*Lf['leafPieceWidthOfLength'])
+                    side = out.cross(up).normalized(); tip = out * length / 2; P4 = [at - tip, at + side * width / 2, at + tip, at - side * width / 2]
+                    sh.tris([(v.x, v.y, v.z) for v in P4], [(0, 1, 2), (0, 2, 3)], [(0.0, 0.5), (0.5, 0.0), (1.0, 0.5), (0.5, 1.0)], [(0, 0, 0)] * 4); pieces += 1
+            continue
         V = []
         for v in V0:
             d = Vector(v); lump = 1 + Cn['lump'] * fbm(d.x * 1.3 + kk, d.y * 1.3, d.z * 1.3) + Cn['ragged'] * nz(d.x * 5 + kk, d.y * 5, d.z * 5)
             V.append((x + d.x * R * lump, y + d.y * R * sq * lump * (1.0 if d.y > 0 else Cn['flatUnder']), z + d.z * R * lump))
         sh.tris(V, F0, [(0.5 + math.atan2(v[2], v[0]) / (2 * math.pi), 0.5 + v[1] * 0.5) for v in V0], [(0, 0, 0)] * len(V))
     if made < Cn['count']: raise SystemExit(f"only {made} of {Cn['count']} masses of the far canopy found a place")
-    print('FAR CANOPY', json.dumps({'masses': made, 'rays': len(rays), 'openToSun': round(1 - len(shaded) / len(rays), 4), 'tries': tries}))
+    print('FAR CANOPY', json.dumps({'leafPieces': pieces, 'masses': made, 'rays': len(rays), 'openToSun': round(1 - len(shaded) / len(rays), 4), 'tries': tries}))
 
 def export(objects, out):
     """One file a part, in the frame of the layout, and the table beside them: as the boardwalk's bake writes its own."""
