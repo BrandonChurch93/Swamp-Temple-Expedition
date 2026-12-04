@@ -6,7 +6,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { readRawConfig } from '../../src/core/config-facts.ts';
-import { readLook } from '../../src/world/look.ts';
+import { marchStepsOf, readLook } from '../../src/world/look.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const config = readRawConfig(root) as { look: { file: string; lightGroups: string[] }; world: { layout: { path: string } } };
@@ -24,7 +24,25 @@ describe('the look file', () => {
       expect(look.lightGroups[g].strength).toBeGreaterThan(0);
       expect(look.lightGroups[g].colour).toHaveLength(3);
     }
-    expect(look.fog.marchSteps).toBeGreaterThanOrEqual(1);
+    expect(marchStepsOf(look.fog)).toBeGreaterThanOrEqual(1);
+  });
+
+  it('gives the fog\'s march one whole number of steps under each tier\'s name and no other, the most at the tier with the most samples, and that one where no name is handed', () => {
+    const tiers = Object.entries((readRawConfig(root) as unknown as { tiers: Record<string, unknown> }).tiers)
+      .filter((e): e is [string, { samples: number }] => typeof e[1] === 'object' && e[1] !== null && typeof (e[1] as { samples?: unknown }).samples === 'number');
+    const look = readLook(raw(), groups, areaIds);
+    expect(Object.keys(look.fog.marchStepsByTier).sort()).toEqual(tiers.map(([name]) => name).sort());
+    const best = tiers.reduce((a, b) => (b[1].samples > a[1].samples ? b : a))[0];
+    for (const [name] of tiers) {
+      expect(Number.isInteger(marchStepsOf(look.fog, name))).toBe(true);
+      if (name !== best) expect(marchStepsOf(look.fog, name)).toBeLessThan(marchStepsOf(look.fog, best));
+    }
+    // A caller that hands no name (a page of an older engine) marches as the best tier does: never fewer steps.
+    expect(marchStepsOf(look.fog)).toBe(marchStepsOf(look.fog, best));
+    expect(() => marchStepsOf(look.fog, `${best}-unknown`)).toThrow(/gives no steps of the fog's march to the tier/);
+    const half = raw();
+    (half.fog.marchStepsByTier as Record<string, number>)[best] = 0.5;
+    expect(() => readLook(half, groups, areaIds)).toThrow(/not a whole number/);
   });
 
   it('has no fill group, and says so when one is added', () => {
@@ -61,7 +79,8 @@ describe('the look file', () => {
         if (k.endsWith('Note')) {
           expect(String(v), `${path}.${k}`).toMatch(/the build's starting number/i);
         } else if (v && typeof v === 'object' && !Array.isArray(v)) {
-          if (k !== 'byArea') walk(v as Record<string, unknown>, `${path}.${k}`);
+          // A table of one number a name (an area's id, a tier's name) has one note for the table.
+          if (k !== 'byArea' && k !== 'marchStepsByTier') walk(v as Record<string, unknown>, `${path}.${k}`);
         } else {
           expect(typeof o[`${k}Note`], `${path}.${k} has no note`).toBe('string');
         }

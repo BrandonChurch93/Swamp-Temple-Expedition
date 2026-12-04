@@ -46,10 +46,12 @@ export function floorUnder(layout, areaId, p) {
 
 /**
  * The camera of one view, found in the layout. Returns { ok, how, evidence }.
- * A view's `camera` in the config is words. Four kinds of words are known:
+ * A view's `camera` in the config is words. Five kinds of words are known:
  *   "world/layout.json, the camera of S01"       a camera of the layout, by its picture
  *   "... of roots.test, raised to walk.eyeHeightM over the floor, ..."     a walker's still, from its test view
  *   "... (world/layout.json: the path point [x, y, z]) ..."                a point of the layout's path
+ *   "... at a place where the walker can stand, in front of the <thing> made from <key> and no further than <n> m from its face ..."
+ *                                                 a close view the builder places in the view's own unit (addendum 012, rule 6)
  *   the hands' view and the film: no camera in the layout; the builder places the one, the take gives the other
  */
 export function findViewCamera(viewId, config, layout) {
@@ -91,6 +93,29 @@ export function findViewCamera(viewId, config, layout) {
     if (!hit) return { ok: false, how: 'path point', evidence: `the layout's path holds no point [${p.join(', ')}]` };
     if (unitAreas && !unitAreas.includes(hit.id)) return { ok: false, how: 'path point', evidence: `the path point [${p.join(', ')}] is in area ${hit.id}, which is not an area of the unit ${view.unit}` };
     return { ok: true, how: 'path point', area: hit.id, evidence: `the path point [${p.join(', ')}] is in area ${hit.id}; the builder places the view there and records it (the config's own words)` };
+  }
+
+  // A close view that stands at no picture's camera (addendum 012, rule 6). The layout has no camera for it; what
+  // the layout and the config can be held to is that the picture named is one of the unit's and one of the view's
+  // look targets, that the unit has a floor with a path for the walker to stand on, and that its area has the thing.
+  const close = words.match(/at a place where the walker can stand, in front of the (.+?) made from (\S+) and no further than (\S+) m from its face/);
+  if (close) {
+    const [, thing, keyId, far] = close;
+    const how = 'placed';
+    const unit = config.units[view.unit];
+    if (!unit || !unitAreas) return { ok: false, how, evidence: `its unit ${view.unit} is no unit of the config, so there is no area to place it in` };
+    if (!(config.keys[keyId] || (config.keysPending || {})[keyId])) return { ok: false, how, evidence: `names the picture ${keyId}, which is not in keys` };
+    if (!(unit.keys || []).includes(keyId)) return { ok: false, how, evidence: `the ${thing} is made from ${keyId}, which is not a picture of the unit ${view.unit} (${(unit.keys || []).join(', ')})` };
+    if (!(view.lookTargets || []).includes(keyId)) return { ok: false, how, evidence: `the ${thing} is made from ${keyId}, which is not one of the view's look targets (${(view.lookTargets || []).join(', ') || 'none'})` };
+    const farM = Number(far);
+    if (!(Number.isFinite(farM) && farM > 0)) return { ok: false, how, evidence: `"no further than ${far} m" is no distance over zero` };
+    const areas = unitAreas.map((id) => layout.areas.find((a) => a.id === id)).filter(Boolean);
+    const stand = areas.find((a) => typeof a.floor_y === 'number' && (a.path || []).length);
+    if (!stand) return { ok: false, how, evidence: `the unit ${view.unit} has no area with a floor and a path in the layout for the walker to stand on` };
+    const word = thing.trim().toLowerCase();
+    const things = areas.flatMap((a) => (a.solids || []).filter((solid) => String(solid.name || '').toLowerCase().split(/[^a-z0-9]+/).includes(word)));
+    if (!things.length) return { ok: false, how, evidence: `no solid of area ${areas.map((a) => a.id).join(', ')} in the layout is a ${thing} by its name, so there is none to stand in front of` };
+    return { ok: true, how, area: stand.id, evidence: `no camera in the layout: the builder places it in its own unit ${view.unit} (area ${stand.id}, a floor and ${stand.path.length} path points), at walk.eyeHeightM over the floor, no further than ${farM} m from the face of the ${thing} made from ${keyId} (a picture of the unit and a look target of the view; ${things.length} solids of the area carry "${word}" in their names), and records the place, the state and the tick` };
   }
 
   if (viewId === 'whole.film') return { ok: true, how: 'take', evidence: 'no camera of its own: the performer\'s take gives it, cut as the film is cut' };

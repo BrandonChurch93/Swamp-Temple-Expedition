@@ -194,8 +194,9 @@ export function withHandAt<I extends { hands: Record<string, { p: number[]; q: n
  * The takes of a unit at every state of the table that can name them (the states of its own area, and those of
  * the last area, where what was cut stays cut): a thing whose act lies on the walker's way to the state is neither
  * drawn nor in the walk, every other thing is drawn at its size and place, and one that can be taken away stops the body.
+ * `ownParts` are the parts the unit draws of its own in every state, which are no things of the layout.
  */
-export function takeFaults(sources: WalkSources, world: World, unit: string, mech: Mechanism<GoneSlot>, drawAt: (slot: GoneSlot) => DrawList, movingAt: (slot: GoneSlot) => MovingShape[]): string[] {
+export function takeFaults(sources: WalkSources, world: World, unit: string, mech: Mechanism<GoneSlot>, drawAt: (slot: GoneSlot) => DrawList, movingAt: (slot: GoneSlot) => MovingShape[], ownParts: readonly string[] = []): string[] {
   const faults: string[] = [];
   const seed = sources.config.seed;
   const takes = takesOf(sources, world.table, unit).filter((t) => t.gone);
@@ -216,7 +217,7 @@ export function takeFaults(sources: WalkSources, world: World, unit: string, mec
     const slot = slotAt(mech, world, seed, state.id);
     const list = drawAt(slot);
     const hands = carried.flatMap((t) => t.parts.map((p) => p.part));
-    for (const fault of drawnFaults(sources, unit, list, {}, [...new Set([...gone, ...hands])], wallParts(world, unit).map((wall) => wall.own.part))) faults.push(`${state.id}: ${fault}`);
+    for (const fault of drawnFaults(sources, unit, list, {}, [...new Set([...gone, ...hands])], [...wallParts(world, unit).map((wall) => wall.own.part), ...ownParts])) faults.push(`${state.id}: ${fault}`);
     const drawn = new Set(standInsOf(list).map((s) => s.part));
     const solid = new Set(movingAt(slot).filter((m) => m.solid).map((m) => m.id));
     for (const take of takes.concat(carried)) for (const part of take.parts) {
