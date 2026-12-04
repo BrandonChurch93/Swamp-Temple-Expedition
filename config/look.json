@@ -46,15 +46,15 @@
     },
     "lantern": {
       "strength": 3.5,
-      "strengthNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. The strength of the group lantern: the carried light at its flame.",
+      "strengthNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. The strength of the group lantern: the carried light at its flame. It is the strength the look's own lamp burns with outside and the strength of the point light handed to the drawer of models (src/world/index.ts, carriedLightOf). The kit's own lines: kit/04-LOOK.md, line 34 (\"It puts a glint on wet wood and stone and brings out the grain of what is near. Gives it away: a lantern that lights a whole room\"). Not yet set beside LOOK with the light lit.",
       "colour": [
         1,
         0.6,
         0.3
       ],
-      "colourNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. The colour of the group lantern, in linear light.",
+      "colourNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. The colour of the group lantern, in linear light. The kit's own lines: kit/04-LOOK.md, line 34 (\"Warm orange, close, gone within a few steps\") and line 48 (\"One warm orange flame behind glass\"). Not yet set beside LOOK with the light lit: no still has had the carried light's place until the lead's note of 10:58 PM MT, Dec 3, 2026.",
       "reachM": 5.5,
-      "reachMNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. How far the carried light reaches before it is gone, in metres: a few steps (kit/04-LOOK.md, 2. What sells the subject, 8).",
+      "reachMNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. How far the carried light reaches before it is gone, in metres: a few steps (kit/04-LOOK.md, 2. What sells the subject, 8). Also kit/04-LOOK.md, line 48: \"It lights the walker's side of things within a few steps and no further.\" The same reach is handed to the drawer of models with the point light.",
       "flickerShare01": 0.07,
       "flickerShare01Note": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. How much of the strength the flame gives and takes as it flickers, a function of the tick and the seed.",
       "flickerHz": 7,
