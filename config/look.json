@@ -987,19 +987,19 @@
       "causeway-head-stone-pitted-with-lichen": {
         "note": "Causeway head stone, pitted with lichen.",
         "colour": [
-          0.162,
-          0.168,
-          0.163
+          0.085,
+          0.105,
+          0.11
         ],
-        "colourNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The colour of the surface where it is lightest. Blue raised at 11:52 PM MT, Dec 3, 2026 ([0.14, 0.146, 0.13] and [0.04, 0.042, 0.037] before): hero_builder MEASURED the cheek from its candidate camera at blue 24 against 30 in S04; MEASURED here in batch 15's world, preview tier: the cheek in shade (35, 35, 26) -> (35, 35, 27), blue to green 0.77 as S04's (38, 39, 30); roots to stone 1.41 and 1.21; the sunlit stone (190, 171, 128) -> (190, 171, 132). Raised and greyer at 12:26 AM MT, Dec 4, 2026 ([0.14, 0.146, 0.138] and [0.04, 0.042, 0.0395] before), the lead's note of 11:53 PM MT, point 6 (\"olive-brown and darker than the grey of S04 and of T-G\"): MEASURED on batch 16's world under the curve, the light off; the numbers are in the commit's message and the lead's mail.",
+        "colourNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The colour of the surface where it is lightest. Blue raised at 11:52 PM MT, Dec 3, 2026 ([0.14, 0.146, 0.13] and [0.04, 0.042, 0.037] before): hero_builder MEASURED the cheek from its candidate camera at blue 24 against 30 in S04; MEASURED here in batch 15's world, preview tier: the cheek in shade (35, 35, 26) -> (35, 35, 27), blue to green 0.77 as S04's (38, 39, 30); roots to stone 1.41 and 1.21; the sunlit stone (190, 171, 128) -> (190, 171, 132). Raised and greyer at 12:26 AM MT, Dec 4, 2026 ([0.14, 0.146, 0.138] and [0.04, 0.042, 0.0395] before), the lead's note of 11:53 PM MT, point 6 (\"olive-brown and darker than the grey of S04 and of T-G\"): MEASURED on batch 16's world under the curve, the light off; the numbers are in the commit's message and the lead's mail. Darker and cooler at 12:06 PM MT, Dec 4, 2026 ([0.162, 0.168, 0.163] before; the lead's note n2450, point 5: the stone read sand-brown where S04 and T-G show charcoal, wet stone): MEASURED at the ruled close camera (causeway.head, preset causeway, tick 0, film tier, with the head's take v92): the cheek's median (59,51,37) before, (39,39,29) after, against S04's cheek (38,39,30) by hero_builder's measure.",
         "darkColour": [
-          0.046,
-          0.048,
-          0.0465
+          0.024,
+          0.03,
+          0.032
         ],
-        "darkColourNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The colour in its grain, cracks and furrows.",
-        "roughness01": 0.97,
-        "roughness01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How rough it is, dry.",
+        "darkColourNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The colour in its grain, cracks and furrows. Moved with the colour at 12:06 PM MT, Dec 4, 2026 ([0.046, 0.048, 0.0465] before), in the same share.",
+        "roughness01": 0.9,
+        "roughness01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How rough it is, dry. Lowered at 12:06 PM MT, Dec 4, 2026 (0.97 before), with the wet's gloss, toward the wet stone of S04 and T-G.",
         "grainM": [
           0.12,
           0.12
@@ -1039,8 +1039,8 @@
         "lichenSizeTimesNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How many times the look's one size of a lichen speck (surfaces.lichenM) a speck measures on this surface: 1 as everywhere, more for larger flecks on a stone that has stood long.",
         "lichenMore": 0.045,
         "lichenMoreNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much is added on this surface to the field the lichen grows from, before its threshold: 0 as everywhere, more for more flecks and wider blotches, less than 0 for fewer. It changes how much of the surface the lichen covers; how pale a fleck stands is lichen01.",
-        "wetGloss01": 0.3,
-        "wetGloss01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of the wet's gloss (surfaces.wetRoughness01) this surface takes where it is wet: 1 as everywhere, less for a pitted stone that darkens under a run of water and stays matte.",
+        "wetGloss01": 0.6,
+        "wetGloss01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of the wet's gloss (surfaces.wetRoughness01) this surface takes where it is wet: 1 as everywhere, less for a pitted stone that darkens under a run of water and stays matte. Raised at 12:06 PM MT, Dec 4, 2026 (0.3 before; the lead's note n2450, point 5: wetter): no sheen is seen on the face in shade at the ruled close camera; it shows where the sun or the sky's light meets a wet run.",
         "secondTint": [
           1,
           1,
