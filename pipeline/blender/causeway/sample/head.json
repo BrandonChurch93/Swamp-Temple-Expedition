@@ -1474,6 +1474,134 @@
   "mossBandUpright": {
    "v": 0.5,
    "note": "Starting number. A point of the stone counts as upright for the share of mossHigh where its normal's upward part, as a magnitude, is under this."
+  },
+  "ferns": {
+   "v": [
+    [
+     54,
+     0.43,
+     7,
+     0.33,
+     14,
+     0.09
+    ],
+    [
+     70,
+     0.53,
+     5,
+     0.22,
+     10,
+     0.065
+    ]
+   ],
+   "note": "Starting number, STATED: read from the sheet by eye and held beside it. The ferns, a clump each: where round the head in degrees (as rootsOpen counts them: 0 the middle of the face, toward the left of the head), where up the head (a share of its height), how many fronds, the length of a frond in metres, the pairs of leaflets on a frond at the heaviest tier, the longest leaflet in metres. On T-G one clump hangs at the cheek beside the thick root and a smaller one above it toward the ear."
+  },
+  "fernFanDeg": {
+   "v": 80,
+   "note": "Starting number. How far the fronds of a clump fan out to each side of straight up, in degrees."
+  },
+  "fernRise": {
+   "v": 1.5,
+   "note": "Starting number. How far a frond leans off the line straight out of the skin where it begins (0: straight out; 1: half way to lying along the skin)."
+  },
+  "fernDroop": {
+   "v": [
+    1.1,
+    1.5
+   ],
+   "note": "Starting number. How a frond hangs: how strongly its end is pulled down beside its first direction, and the power by which that grows along it."
+  },
+  "fernLeaflet": {
+   "v": [
+    0.35,
+    0.95,
+    28,
+    10,
+    0.7
+   ],
+   "note": "Starting number. A leaflet: where it is widest (a share of its length), how much of the room between two pairs it fills, how far it leans toward the frond tip in degrees, how far it folds up out of the frond flat in degrees, and its greatest width as a share of its length."
+  },
+  "fernLeafletProfile": {
+   "v": [
+    0.45,
+    0.25,
+    0.12,
+    0.8
+   ],
+   "note": "Starting number. The length of the leaflets along a frond: the first one share of the longest, where the longest stands (a share of the way out), the last one share of the longest, and the power of the fall toward the tip."
+  },
+  "fernLeafletsBetween": {
+   "v": [
+    0.1,
+    0.98
+   ],
+   "note": "Starting number. From where to where along a frond leaflets stand (shares of its length)."
+  },
+  "fernStemM": {
+   "v": 0.008,
+   "note": "Starting number. The width of a frond stem at its foot, in metres."
+  },
+  "fernStemThin": {
+   "v": 0.7,
+   "note": "Starting number. By what share a frond stem thins to its end."
+  },
+  "fernStemSteps": {
+   "v": 8,
+   "note": "Starting number. A count: the lengths a frond stem is drawn in."
+  },
+  "fernDrawSteps": {
+   "v": 4,
+   "note": "Starting number. A count: the finer steps the line of a frond is found in, inside each length of its stem."
+  },
+  "fernBladeUp": {
+   "v": 0.3,
+   "note": "Starting number. How far the flat of a frond faces up (1) and how far out from the skin (0)."
+  },
+  "fernFoot": {
+   "v": [
+    0.02,
+    0.35,
+    0.4
+   ],
+   "note": "Starting number. A frond foot: how deep it begins under the skin in metres, the vertex colour blue at its foot (1 is open; the look darkens what is less), and the share of the frond after which blue is 1."
+  },
+  "fernJitter": {
+   "v": [
+    0.15,
+    9
+   ],
+   "note": "Starting number. How far fronds and leaflets differ from one another: in length (a share) and in direction (degrees), drawn from the config seed."
+  },
+  "fernFullAt": {
+   "v": 60000,
+   "note": "Starting number. A count: a tier of this many triangles or more has every pair of leaflets; a lighter tier has fewer, by the square root of its share."
+  },
+  "fernLeastPairs": {
+   "v": 5,
+   "note": "Starting number. A count: the fewest pairs of leaflets a frond keeps at any tier."
+  },
+  "fileFernColour": {
+   "v": [
+    0.07,
+    0.16,
+    0.035
+   ],
+   "note": "Starting number, STATED: a green read from the fern of the sheet by eye. The colour of the stand-by material of the ferns in the file, drawn only until the recipe of look_builder dresses the material by its name."
+  },
+  "fileFernRoughness": {
+   "v": 0.85,
+   "note": "Starting number."
+  },
+  "fernFootReachM": {
+   "v": [
+    0.05,
+    0.08
+   ],
+   "note": "Starting number. What the test holds of a clump of ferns: how far its nearest point may lie from its foot, and how far its foot may lie from the nearest point of the stone or of a root, in metres (a foot lies on a triangle between points, so this is wider than the mesh is fine at the lightest tier)."
+  },
+  "fernLeanMost": {
+   "v": 0.001,
+   "note": "Starting number. What the test holds of the leaves: the share of their area by which their faces and their backs may fail to cancel (the file keeps places as short floats)."
   }
  },
  "sheet": {
@@ -1690,7 +1818,9 @@
   "note": "The material names of the model's meshes: the names of kit/02-SUBJECT.md, Materials, lower case with hyphens, as look_builder draws them (config/look.json, surfaces).",
   "stone": "causeway-head-stone-pitted-with-lichen",
   "roots": "pale-root-bark-of-the-temple-tree",
-  "rootsNote": "STATED: world/inventory.json gives the roots of the giant tree (pale grey-tan root bark) as also in area 3, the causeway; look_builder draws both root barks."
+  "rootsNote": "STATED: world/inventory.json gives the roots of the giant tree (pale grey-tan root bark) as also in area 3, the causeway; look_builder draws both root barks.",
+  "plant": "fern",
+  "plantNote": "kit/02-SUBJECT.md, Materials, Plants and fungus: Fern; look_builder draws it (config/look.json, surfaces.byName.fern)."
  },
  "configNote": "Which thing of world/layout.json the head stands for, the model's file, the side of its maps at each tier and the triangles of the lighter tiers are the config's (units.causeway.build.sampleHead, since Dec 3, 2026, 4:00 PM MT, on the lead's word of 3:50 PM MT); the bake reads them there, and this file no longer repeats them. keptTriangles and rootTriangles below are the heaviest tier's."
 }
