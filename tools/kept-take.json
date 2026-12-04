@@ -1,7 +1,7 @@
 {
  "format": "kept-take/1",
  "what": "The performer's whole take as the last batch on main made it: its count of ticks and its sum. The world's line of the five fails where the take a batch makes differs from this file. A head that means to move the take writes this file again in its own commit (npm run take -- --file <take> --write) and says why in the message.",
- "ticks": 39238,
- "sha256": "41b2fef8e25d2a5a94218a9861fd56834a56a23d917078136a7b88b8a504586b",
+ "ticks": 39344,
+ "sha256": "4eb321bfcd88a3448d93c02c37814f074a2fdbfd115473eec2219095a9661267",
  "sha256Of": "sha256 of the take (its preset, seed, inputs and frames, as loadTake of the page takes them) written as JSON on one line, the keys of every object in the order of their letters"
 }
