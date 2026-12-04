@@ -301,7 +301,9 @@ def skin(s, theta, shrink=1.0, part='upper'):
     p = whole_skin(s, theta, shrink, part)
     # Toward the hinge the skull's floor draws in to the head's own outline at the height of the mouth (lipFadeFrom01): the lip's overhang over the lower jaw
     # is gone at the corner of the mouth, so the wall behind the jaw's end stands inside the outline and no fin of it shows beside the jaw.
-    if part == 'upper' and 'lipFadeFrom01' in JW and JW['lipFadeFrom01'] * HINGE < s < HINGE and p.y <= mouth(s)[0] + 1e-9 and abs(p.x) > 0:
+    # The point's height is held in 32 bits: it is compared with the mouth's line a micrometre loose, never tighter than those bits can tell (at 1e-9 the lip
+    # was drawn in on some rings and left at its full overhang on others, which stood as a fin before the hinge: the dark line back from the mouth's corner).
+    if part == 'upper' and 'lipFadeFrom01' in JW and JW['lipFadeFrom01'] * HINGE < s < HINGE and p.y <= mouth(s)[0] + 1e-6 and abs(p.x) > 0:
         e = clamp((s / HINGE - JW['lipFadeFrom01']) / (1 - JW['lipFadeFrom01'])); e = e * e * (3 - 2 * e)
         a, b = math.pi / 2, math.pi
         for _ in range(24):
