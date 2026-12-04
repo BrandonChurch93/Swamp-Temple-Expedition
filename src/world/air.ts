@@ -105,6 +105,14 @@ export function mistAt(look: LookNumbers, overFloorM: number, noise01: number): 
   return (n.mistPerM + n.lowMistPerM * Math.exp(-Math.max(overFloorM, 0) / n.lowMistHeightM)) * (look.fog.noiseFloor01 + look.fog.noiseGain * noise01);
 }
 
+/**
+ * What the mist sends toward the eyes of a shaft's light that stands in it, to one unit of that light: one share in
+ * the whole sphere, times the look file's gain for a shaft (`inside.shaftMistTimes`).
+ */
+export function beamGainOf(look: LookNumbers): number {
+  return look.inside.shaftMistTimes / (4 * Math.PI);
+}
+
 /** The mist's pass: `steps` steps of the way inside the room's box, `shafts` beams. */
 export const airFrag = (steps: number, shafts: number) => /* glsl */ `
 precision highp float;
@@ -282,6 +290,7 @@ export class InsideAir {
     const n = facts.look.inside;
     if (!(n.mistPerM >= 0) || !(n.lowMistPerM >= 0)) throw new Error(`The mist of the inside is ${n.mistPerM} and ${n.lowMistPerM} a metre in the look file: a mist is 0 or more.`);
     if (!(n.lowMistHeightM > 0)) throw new Error(`The low mist of the inside is ${n.lowMistHeightM} m high in the look file: it thins over a height over 0.`);
+    if (!(n.shaftMistTimes >= 0)) throw new Error(`The mist of the inside sends ${n.shaftMistTimes} times a shaft's light toward the eyes in the look file: that share is 0 or more.`);
     this.steps = facts.steps;
   }
 
@@ -324,8 +333,11 @@ export class InsideAir {
       uSideA: { value: list((b) => vec(b.face ? b.face.sideA : none), vec(none)) }, uSideB: { value: list((b) => vec(b.face ? b.face.sideB : none), vec(none)) },
       uHalf: { value: list((b) => new THREE.Vector2(b.face ? b.face.half[0] : -1, b.face ? b.face.half[1] : -1), new THREE.Vector2(-1, -1)) },
       uCone: { value: list((b) => new THREE.Vector2(b.cone[0], b.cone[1]), new THREE.Vector2(0, 1)) },
-      // The air sends a shaft's light to all sides alike: a share of one in the whole sphere.
-      uLight: { value: list((_b, i) => vec(lightOf(shafts[i]), 1 / (4 * Math.PI)), vec(none)) },
+      // Air that sent a shaft's light to all sides alike would give a share of one in the whole sphere. Mist does not:
+      // its drops send most of the light on along its way and to the sides near it, so a beam seen across the room
+      // stands bright against the haze beside it. `inside.shaftMistTimes` is that gain, for the shafts alone; the
+      // light the room throws back (uAmbient) meets the mist from all round and keeps its plain share.
+      uLight: { value: list((_b, i) => vec(lightOf(shafts[i]), beamGainOf(look)), vec(none)) },
     }, true);
     // The specks: one cloud for each shaft, in the shaft's own box, riding the mist's drift.
     const dust = new THREE.Group();

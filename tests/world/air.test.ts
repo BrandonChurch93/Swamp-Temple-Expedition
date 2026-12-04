@@ -9,7 +9,7 @@ import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
 import { readRawConfig } from '../../src/core/config-facts.ts';
 import type { SampleContext } from '../../src/core/renderer.ts';
-import { InsideAir, airFrag, beamOf, beamShareAt, dustBoxOf, floorsOf, mistAt, specksOf } from '../../src/world/air.ts';
+import { InsideAir, airFrag, beamGainOf, beamOf, beamShareAt, dustBoxOf, floorsOf, mistAt, specksOf } from '../../src/world/air.ts';
 import { areaAt, areasOf, makeLook } from '../../src/world/index.ts';
 import { InsideLook, type Shaft } from '../../src/world/inside.ts';
 import { marchStepsOf, readLook } from '../../src/world/look.ts';
@@ -133,6 +133,7 @@ describe('the mist of a room', () => {
     expect(with_({ mistPerM: -0.01 })).toThrow(/mist/);
     expect(with_({ lowMistPerM: -0.01 })).toThrow(/mist/);
     expect(with_({ lowMistHeightM: 0 })).toThrow(/low mist/);
+    expect(with_({ shaftMistTimes: -1 })).toThrow(/shaft's light/);
     expect(with_({})).not.toThrow();
   });
 });
@@ -173,7 +174,7 @@ describe('the mist\'s pass', () => {
     expect(u.uLight.value.length).toBe(roomShafts.length);
     roomShafts.forEach((s, i) => {
       const b = beamOf(s, n.shaftSoft01);
-      for (let k = 0; k < 3; k += 1) expect(u.uLight.value[i].toArray()[k]).toBeCloseTo(light.colour[k] * light.strength * s.tint[k] / (4 * Math.PI), 12);
+      for (let k = 0; k < 3; k += 1) expect(u.uLight.value[i].toArray()[k]).toBeCloseTo(light.colour[k] * light.strength * s.tint[k] * n.shaftMistTimes / (4 * Math.PI), 12);
       expect(u.uFrom.value[i].toArray()).toEqual(b.from);
       expect(u.uAlong.value[i].toArray()).toEqual([...s.along]);
       expect(u.uHalf.value[i].toArray()).toEqual(b.face ? b.face.half : [-1, -1]);
@@ -182,6 +183,26 @@ describe('the mist\'s pass', () => {
     // What the room throws back, on the look file's one plain grey: the mean of the soft light above and below.
     const back = light.strength * n.bounce01 * (1 + n.bounceBelowTimes) / 2 / Math.PI * look.standIn.albedo01;
     for (let k = 0; k < 3; k += 1) expect(u.uAmbient.value.toArray()[k]).toBeCloseTo(light.colour[k] * back, 12);
+  });
+
+  it('sends a shaft\'s light toward the eyes by the look file\'s gain, and leaves the light the room throws back as it is', () => {
+    // One share in the whole sphere, times the gain: the beam stands against the haze beside it.
+    expect(n.shaftMistTimes).toBeGreaterThanOrEqual(1);
+    expect(beamGainOf(look)).toBeCloseTo(n.shaftMistTimes / (4 * Math.PI), 12);
+    const of = (times: number) => {
+      const other = { ...look, inside: { ...n, shaftMistTimes: times } };
+      return new InsideAir({ look: other, seed: config.seed, shafts, floors: floorsOf(layout), noise, openings, steps: marchStepsOf(look.fog) }).passOf(room.id, room.bounds, ctx).uniforms;
+    };
+    const one = of(1);
+    const three = of(3);
+    expect(roomShafts.length).toBeGreaterThan(0);
+    roomShafts.forEach((_s, i) => {
+      for (let k = 0; k < 3; k += 1) expect(three.uLight.value[i].toArray()[k]).toBeCloseTo(3 * one.uLight.value[i].toArray()[k], 12);
+    });
+    expect(three.uAmbient.value.toArray()).toEqual(one.uAmbient.value.toArray());
+    expect(three.uMist.value.toArray()).toEqual(one.uMist.value.toArray());
+    // No gain leaves no beam in the mist.
+    for (const v of of(0).uLight.value) expect(v.toArray()).toEqual([0, 0, 0]);
   });
 
   it('is handed the sample: its picture and depth, its size, its time, its share of the dither and the eye', () => {
