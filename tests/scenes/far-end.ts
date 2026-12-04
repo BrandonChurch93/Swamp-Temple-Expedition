@@ -26,13 +26,14 @@ const dot = (a: number[], b: number[]): number => a[0] * b[0] + a[1] * b[1] + a[
 const cross = (a: number[], b: number[]): number[] => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
 const unit = (a: number[]): number[] => a.map((v) => v / Math.hypot(a[0], a[1], a[2]));
 
-export function farEndOf(unitName: string): FarEnd {
+/** The window a unit's build names under `key`; a window with no ragged rim of its own has none. */
+export function farEndOf(unitName: string, key = 'openFarEnd'): FarEnd {
   const config = json<{
     world: { layout: { path: string } }; keys: Record<string, { now: string }>; views: Record<string, { unit: string; beside: string }>;
-    units: Record<string, { area: string; build: { openFarEnd: OpenFarEnd } }>;
+    units: Record<string, { area: string; build: Record<string, OpenFarEnd> }>;
   }>('config', 'showcase.json');
   const layout = json<{ areas: { id: string; cameras?: { picture: string; picture_size: number[]; p: number[]; look_at: number[]; vfov_deg: number }[] }[] }>(config.world.layout.path);
-  const open = config.units[unitName].build.openFarEnd; const view = config.views[open.view];
+  const open = config.units[unitName].build[key]; const view = config.views[open.view];
   const area = layout.areas.filter((a) => a.id === config.units[view.unit].area)[0];
   const camera = (area.cameras ?? []).filter((c) => c.picture === config.keys[view.beside].now)[0];
   if (!camera) throw new Error(`The view ${open.view} has no camera in the layout.`);

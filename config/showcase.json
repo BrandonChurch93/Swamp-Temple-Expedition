@@ -609,6 +609,16 @@
       "pending": [],
       "build": {
         "note": "The gate's own numbers (src/scenes/gate/, src/scenes/area.ts). Each is the build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
+        "bareFork": {
+          "note": "A TRIAL on the branch agent/scenes-near-farend only (the lead's note n2340, Dec 4, 2026, 3:55 AM MT, point 4: \"thin its limbs and leaves to a bare fork, then the thin limbs with moss at the top edge ... toward the look picture's one clear tree with a pale trunk against open bright fog\"). The roof tree thinned before the look picture: where the camera of the view sees them inside this window of its frame, the built file of the part holds no leaf piece but a share, and none of the small pieces of bark that carried the leaves; the trunk, its foot, the fork and the limbs stay as built. pipeline/blender/gate/bare_fork.py on the bake branch leaves them out of the built file, and src/scenes/gate/bare-fork.test.ts holds the file to it. view: the view whose camera sees the window. part: the part whose file it is. leaves: the material of the leaf pieces in that file. across01, down01: the window, in parts of the frame from its left and from its top; here the whole frame. leavesKept01: the share of the leaf pieces kept inside the window, by the metre they lie in (0: none). twigsOfAtMostTriangles: a piece of the bark that hangs together and has no more triangles than this is a twig of a spray and is left out when its middle is seen inside the window. Each is the build's starting number (addendum 005, rule 23), set on Dec 4, 2026, by the builder of src/scenes/ beside the far end of LOOK; tuned by measuring.",
+          "view": "boardwalk.look",
+          "part": "gate.giant-tree-on-the-roof-front-trunk",
+          "leaves": "canopy-leaf",
+          "across01": [0.0, 1.0],
+          "down01": [0.0, 1.0],
+          "leavesKept01": 0.0,
+          "twigsOfAtMostTriangles": 64
+        },
         "kinds": {
           "floors": [
             "floor"
