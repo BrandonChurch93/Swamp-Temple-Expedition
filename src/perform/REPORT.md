@@ -219,3 +219,73 @@ film tier, the hand not lowered, his aim 20 degrees left of the animal's middle.
   UNKNOWN what draws them.
 - A slip in my section above ("Not mended"): I wrote that the fore part of the animal shows left of the block.
   The film frames show it is the tail end; the head lies to the right.
+
+## The carrying hand lowered, built; the glance ends as the animal goes under (note n2485)
+
+Built on `agent/perform` in commit 3c9fef25, over 48b6cce7 and main; head 3ae8ce35 (main 3795d6a3 merged in).
+
+### What is built
+
+- The key `performer.build.glanceCarryLowerM` = 0.2 in `config/showcase.json`, with its note; named by the
+  lead's note n2485. MEASURED: the check of the config's paths (`tests/core/config-paths.test.ts`, 5 tests)
+  passes with the key in and asked for no line, so I added none: `src/perform/config-paths.ts` lists
+  `performer.build` whole. Nothing else outside `src/perform/`.
+- `src/perform/whole.ts`, `lookBackWithGlance`: a hand that holds a thing goes down by that depth, eased with
+  the led turn to the animal, and comes up eased with the led turn back. The look stays on the middle of the
+  animal's body only until it begins to go under; then he turns back.
+- `src/perform/performer.ts`: `lowered`, taken from the rest of each hand. `src/perform/numbers.ts` reads the key.
+
+### The measure (MEASURED; take 9bd76fea of commit 3c9fef25, and the test's own lines)
+
+- The middle of the animal's body stands in the middle third of his view, nothing between, at ticks 38097 to
+  38164; 57 of them before it begins to go under (tick 38154). The 56 clear ticks are whole, and one more.
+- The thing he carries lies over that middle at 0 of the 57 (before this build: at all of them).
+- He turns back from tick 38156 (his head turns 2.4 degrees a second at 38154, 5.0 at 38156, 15.1 at 38161).
+  As the animal goes under (60 ticks) its middle is still in the middle third at 20, the last tick 38173,
+  while his head is already turning away.
+- The hand: at the full depth from tick 38088 to 38159; nothing of the depth left from tick 38237 on, so
+  nothing at tick 38282. Measured against a take with the same head and no lowering
+  (`out/work/perform/scratch/ends-000.inputs.json`). It moves at most 6.2 mm a tick on the way: no snap.
+- His fastest head turn from tick 38034 on: 72.8 degrees a second (the bound is 103.5).
+- The take ends as before: 38788 ticks, 0 set-backs.
+- A measure, no fault: on the way down and up the thing lies over the middle at 46 of the 180 ticks the
+  animals make off; none of them is one of the 57 clear ticks.
+
+### The test and its broken copies
+
+- `src/perform/whole.test.ts`, the glance test, now also fails where a thing he carries lies over the middle
+  of the animal's body at any of the clear ticks, and where the middle stays in the middle third at 30 or
+  more of the ticks in which it goes under.
+- The new broken copy: a performer whose carrying hand stays at its place and who does not see the animal
+  begin to go under. MEASURED, it is named twice: "a thing he carries (idol) lies over the middle of its body
+  at 57 of the 57 ticks" and "he looks on as it goes under ... at 60 of the 60 ticks ... not under 30".
+- The broken copy from before (a performer who does not know of the alligators) is still named.
+
+### The frames (film tier, unmarked, before on the left, built on the right)
+
+- `out/work/perform/send/mail-built/perform-escape-glance-tick-38120-before-take-1760098a-beside-built-take-9bd76fea.png`
+  SEEN: on the left the grey block he carries covers the animal but for its tail end; on the right the
+  block stands lower and the animal shows whole along its back, tail to head, above it.
+- `out/work/perform/send/mail-built/perform-escape-glance-tick-38150-before-take-1760098a-beside-built-take-9bd76fea.png`
+  SEEN: on the left the block covers the right half of the frame and no animal shows; on the right the
+  block stands lower and the animal's back shows faintly above it, behind reeds, by the near trunk.
+- No target picture exists for this beat. The frames were drawn from take 9bd76fea, made on the tree of
+  commit 3c9fef25 before main 3795d6a3 was merged in. MEASURED: the take of the head
+  3ae8ce35 has the same hash, 9bd76fea, so the frames are the head's.
+- The animal is dark on dark water in both, and the black specks by its head show at tick 38120: the
+  lead's, by note n2485, not mine.
+
+### The four on 3ae8ce35, run alone
+
+RED, by one test of mine; mended in the commit after.
+
+- MEASURED (gate30, nothing beside it, 2:20 to 2:47 PM MT, Dec 4; log `out/work/perform/gates/gate30-3ae8ce35-RED.log`):
+  tsc clean; the build clean; tests: 192 files passed and 1 failed, 2106 tests passed, 1 failed, 1 expected
+  fail, 2 skipped (`tests/hands/reading.test.mjs` left out, as ruled); determinism PASS (9 draws in 4 fresh
+  browser processes); the take: 38788 ticks, 10.77 min, 77 of 77 acts, 0 set-backs, 366 cues, 194 steps of
+  the table, hash 9bd76feace2418f4a0dc80c67cc5668843d757d1b5a21ecb488ef6761fa92e25, inputs a581a2e0.
+- The one red: `src/perform/perform.test.ts`, "every number of it has its note". The note of the new key
+  did not carry the words that test asks of every note ("addendum 005, rule 23"). A slip of mine: before the
+  gate I ran the three glance tests and not that file. The note is mended; that file then passes (14 tests).
+- I stopped the gate after the take; `tests/hands/reading.test.mjs` did not run on this head.
+- The four run again, alone, on the head that carries the lantern build of note n2500.

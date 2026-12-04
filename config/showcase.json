@@ -2400,7 +2400,7 @@
       "bendBelowM": 0.8,
       "bendBelowMNote": "A thing lower than this over his feet, in metres, has him lower his head to it (by duckM at the most). The build's starting number, set in Phase 2 (addendum 005, rule 23), free to tune.",
       "glanceCarryLowerM": 0.2,
-      "glanceCarryLowerMNote": "How far the hand that carries a thing is lowered while he glances at the alligators as they make off, in metres, so that the thing does not stand between his eyes and the animal. Ruled by the lead from the frames (note n2485 of Dec 4, 2026), free to tune."
+      "glanceCarryLowerMNote": "How far the hand that carries a thing is lowered while he glances at the alligators as they make off, in metres, so that the thing does not stand between his eyes and the animal. Ruled by the lead from the frames (note n2485 of Dec 4, 2026); a number of the build (addendum 005, rule 23), free to tune."
     }
   },
   "method": {
