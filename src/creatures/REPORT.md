@@ -1,6 +1,27 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 1:45 PM MT, Dec 4, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 2:28 PM MT, Dec 4, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+
+## 2:28 PM MT: the alligator's mark at its rest, in S01's frame, and the spider's table (note n2483, points 1, 3 and 4)
+
+- Branch `agent/creatures`. Offered, green: head `1ee0e7caa5b0f249c997f910445bb85a41dde583` (main `ae3ac11f` in it). The branch's tip is this report over it, with main `3795d6a3` merged (batch 26 in it); the four have not run on the tip. On the offered head, over `c747c6fd`:
+  - POINT 3, two commits, in my folder and its test alone: `14a71cfa` (the mark at its rest) and `1ee0e7ca`, the head itself (the same mark handed with its body's heading and the speed 0). The note asked for one commit; the second mends the first, which was pushed already (see below).
+  - POINT 1, one commit, `9afca6a8`: the key `units.spider.build.models` with its note in `config/showcase.json`; the table `public/models/spider/models.json` (`{"maps": {}}`: the spider's one material has no sheets of its own); ONE LINE in `src/world/config-paths.ts`, `'units.spider.build.models',`, beside the alligator's, and nothing else in that file; the test `tests/creatures/spider-table.test.ts` with its broken copies. MEASURED by reading `src/world/index.ts`: the look reads a unit's table only where that file names its key (`unitTablesOf`), so the line was needed.
+- THE FOUR, alone on `1ee0e7ca`, MEASURED 2:00:14 PM to 2:28:25 PM MT: GREEN:
+  - npx tsc --noEmit -p . : exit 0, no output.
+  - npm run build : exit 0; last line "built in 2.01s".
+  - npm test : exit 0; "Test Files  193 passed (193)"; "Tests  2079 passed | 1 expected fail | 2 skipped (2082)"; "Duration  1632.96s".
+  - npm run determinism : exit 0; "determinism: PASS: 9 draws in 4 fresh browser processes, every frame the same bytes alone, in a run and out of order"; "take hash 03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81".
+  The logs lie in `out/work/creatures/four-1ee0e7ca/`.
+- THE MARK (`restMarkOf` in `src/creatures/alligator/rig.ts`; `marks` in `src/creatures/alligator/draw.ts`). The animal that lies at its rest at the landing hands the water one mark at every tick from the first tick it is drawn there and while it lies there: where its middle lies on the water, the way its body heads, the speed 0, its strength the share of it above the water (rising as it comes up, 1 afloat), born at the picture's tick. None while it is wholly under; when it glides off, the moving mark again. The walk's timetable, the rest and the crossing stay as they are. The state has no new field: the take hash is the same.
+- MEASURED by `tests/creatures/alligator-marks.test.ts` (6 tests): no mark at ticks 390 to 480; the first mark at its rest at tick 481, whole at tick 600; in S01's picture (its camera read from `world/layout.json` by code) the mark lies 2.0% across and 47.6% down, 12.19 m ahead of the camera, at every tick from 481 on and at none before; the marks of the crossing lie 13.77 to 16.52 m behind that camera. Broken copies fail: no mark at the rest, one at the rest that moves, one off its middle, one with no heading; and with `restMarkOf` itself broken 5 of the 6 tests were red (run once, restored).
+- WHY TWO COMMITS. The first had the mark with no heading and no speed. By `src/core/draw.ts` such a mark is a ring, which spreads from the tick it was born at; mine is handed anew at every tick, so it would be a ring of no age at every tick. I stopped the four that had run one minute on `22e5a732`, gave the mark its body's heading and the speed 0, so that the look can tell it from a ring and from a body that goes on, and began the four anew on `1ee0e7ca`. look_builder has the fields by a line of 2:00 PM MT.
+- WHAT STILL DIFFERS FROM PICTURE S01 after it:
+  1. Where: the mark and the body lie in the frame's left edge (the mark 2.0% across; the body from 0.1% to 4.4%, MEASURED). The picture has the animal about 12% across and 46% down (STATED from the key, opened unmarked): about a tenth of the width, about 1.7 m at that depth, further right. The rest is the layout's and is not moved.
+  2. What it does: the picture has it swimming away from the boat; the build has it lying still at its rest until the walker leaves the landing, and then gliding out over the left edge.
+  3. The wake: the picture has a long wake fanning toward the boat over the lower left of the water (about 0 to 30% across, 46 to 90% down). The build has one still mark at the rest's place and no wake toward the boat. What is drawn from a still mark is the look's: UNKNOWN until it draws it.
+- THE SPIDER'S BODY: nothing of it is offered. On the scratch tree (never pushed) the first of the two reds of `tests/world/tables.test.ts` is answered by the key and the table; the second ("spider/spider.glb: spider-hair-and-fangs") stands red there until look_builder's head with that surface is in my tree. look_builder mailed at 1:58 PM MT: the row is on `agent/look` (head `f4d0e7d1`, its four not ended then). The spider's whole scratch four runs again when that head is green.
+- SLIP 79: after a cut at about 1:52 PM MT my first steps were two edits in the tree (the mark's code and its test, uncommitted) and one tsc, before the reread. No commit, push or mail lay in them. The reread was done at 1:54 PM MT and the work went on from there. Slips 1 to 79 are said.
 
 ## 1:45 PM MT: the spider's whole scratch four, and the alligator against picture S01 (note n2480, points 3 and 5)
 
